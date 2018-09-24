@@ -1,4 +1,4 @@
-// LINT_TAG 253ECF83D592D6C4EC86F698F6F20B6A60AB7FD0425AA912B626345945C60FC2
+// LINT_TAG E3A1E6EA66C64DCDF8A089FA5BE3C93FA8DEE4C8ECDB1A3131E168111295FA7A
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -60,6 +60,7 @@ class OperationCustomDataCaptureController extends OperationCodeController {
                 "moduleName":        "SN",
                 "loginId":           this.userData.loginId,
                 "uiElementsPks":     uiElementsPks,
+                "screenName":        "shopData",
                 "businessUnit":      this.userData.businessUnit
             };
             this.operationCustomDataCaptureService.updateRecordsToElementsRelation( params ).then( data => {

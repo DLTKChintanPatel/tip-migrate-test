@@ -1,3 +1,4 @@
+// LINT_TAG A6681EA23481595EEB235783A488BA6BB95246A00C0B4785A40F5839CFF35B54
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -12,8 +13,9 @@ class SupplierManagementController extends ComponentController{
             this.initLanguage($timeout);
         }  
         this.userData = this.dataService.getUser().getUserData();
+        let self = this;
         $scope.$on('UPDATE_LANG',function(event,arg){
-            this.vari = this.dataService.returnLanguage();
+            self.vari = self.dataService.returnLanguage();
         });   
         
         $scope.$on('tip:logout', (event) => {

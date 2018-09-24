@@ -1,4 +1,4 @@
-// LINT_TAG 948782A87A823E36E8969349AE99B5CBF200B46319355DD3716577EB84AE9EE3
+// LINT_TAG 4363AE857474694871DB7CAA2D8C7A434E2BF1A7E98FC3BC9ED8E128DBD57B53
 // As we include all the HTML as part of the bundle ng-include will not be able to find the html files and will get 404 error
 // So we have put the template html's as part of bundle. Then we need to put them  in templateCache to use by ng-include directive
 // Please see the ng-include documentation from here: https://docs.angularjs.org/api/ng/directive/ngInclude
@@ -20,8 +20,9 @@ import clockONOFFhandler from './sfe/clockONOFFhandler.html!text';
 import auditTrail from './global/auditTrail.html!text';
 import validationSetup from './global/validationSetup.html!text';
 import validationTypeInfo from './global/validationTypeInfo.html!text';
+import appModule from './../../app';
 
-let templateCache = angular.module( 'app' )
+appModule
 .run( function( $templateCache ) {
     $templateCache.put('./app/common/html/admin/userpref/changeLanguage.html', changeLanguage);
     $templateCache.put('./app/common/html/admin/userpref/enableLanguage.html', enableLanguage);
@@ -38,4 +39,4 @@ let templateCache = angular.module( 'app' )
     $templateCache.put('./app/common/html/global/validationTypeInfo.html', validationTypeInfo);
 } );
 
-export default templateCache;
+//export default templateCache;

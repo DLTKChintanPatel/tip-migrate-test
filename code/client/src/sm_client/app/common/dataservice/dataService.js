@@ -1,4 +1,4 @@
-// LINT_TAG E7D8A3AFC647EE65D272A596A05C4B3EB0EAD5DE9E82E845E783334BC0E073A8
+// LINT_TAG 3F55B88475B0DBCC651B8EAFA401E1260D4865EABBE664FD89AB303F842E7267
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -181,7 +181,6 @@ class DataService {
     }
 
     updateLanguagePreferanceToDB ( language ) {
-        this.MRU.language = language;
         let lang = {
             "language": language
         };
@@ -1846,6 +1845,14 @@ class DataService {
 
     getNcTypeListForCodeMaintenance ( params ) {
         return this.doPut( 'maint/getNcTypeListForBU', params );
+    }
+
+    getCauseCodesForNcType ( params ) {
+        return this.doPut( 'nc/getCauseCodesForNcType', params );
+    }
+
+    getDispositionCodesForNcType ( params ) {
+        return this.doPut( 'nc/getDispositionCodesForNcType', params );
     }
 
     findSupplierList ( params ) {
@@ -3757,12 +3764,28 @@ class DataService {
         return this.doPut( 'ncGeneral/deleteProjectToNcrApprovalCode', params );
     }
 
+    getFactoryDispCommentsData ( params ) {
+        return this.doPut( 'ncGeneral/getFactoryDispCommentsData', params );
+    }
+
+	saveFactoryToDispComment ( params ) {
+        return this.doPut( 'ncGeneral/saveFactoryToDispComment', params );
+    }
+
+    deleteFactoryToDispositionComment ( params ) {
+        return this.doPut( 'ncGeneral/deleteFactoryToDispositionComment', params );
+    }
+
     getNcProcessReportTypeList( params ){
         return this.doPut( 'nc/getNcProcessReportTypeList', params );
     }
 
     saveUpdateNcProcessReportType( params ){
         return this.doPut( 'nc/saveUpdateNcProcessReportType', params );
+    }
+
+    getLoginIdExportLicenseList ( params ) {
+        return this.doPut( 'getLoginIdExportLicenseList', params );
     }
 
     static factory ( $q, $http, restService ) {

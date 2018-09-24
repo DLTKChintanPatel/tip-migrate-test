@@ -1,3 +1,4 @@
+// LINT_TAG AF03C4D36F6024CAA5E2FCB3BE5D9625B3A3ECAF7C91C885A672EC47E874D28B
 'use strict';
 import $log from 'hlog';
 import PurchasingDetailController from '../purchasingDetail.controller';
@@ -16,10 +17,10 @@ class ReceiptsController extends PurchasingDetailController{
 
         this.gridContainer = 'gridContainer';
         this.purchaseReceiptsGenericName = this.enums.SUPPLIER_PURCHASE_RECEIPT_GENERIC_NAME;
+        let self = this;
         if (this.vari) {
             this.gridConfig = this.listGridConfig(this.vari);
         } else {
-            let self = this;
             $scope.$on('LANGUAGE_READY', function (event, arg) {
                 self.vari = self.dataService.returnLanguage();
                 self.gridConfig = self.listGridConfig(self.vari);
@@ -27,7 +28,7 @@ class ReceiptsController extends PurchasingDetailController{
         }
         this.gridcanedit = false;
         $scope.$on('UPDATE_LANG',function(event,arg){
-            this.vari = this.dataService.returnLanguage();
+            self.vari = self.dataService.returnLanguage();
         });                             
     }
 

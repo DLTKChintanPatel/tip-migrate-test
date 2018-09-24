@@ -1,4 +1,4 @@
-// LINT_TAG 6C1151CEC2C4496EAD8272453504799C45DC9AF05B37C8B0C8A999B4509CE61D
+// LINT_TAG ADDACFD9E41D4CE40EE84582F9ACFBB9469C37EFE9C28932B8F981C8B36AC790
 'use strict';
 import $log from 'hlog';
 import contractToLocationRelationController from '../contractToLocationRelation.controller';

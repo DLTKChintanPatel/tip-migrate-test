@@ -1,4 +1,4 @@
-// LINT_TAG 506D2D8C7DF7784C39B39928C896FFFEC16F2637C0290D043F46A8718481AE47
+// LINT_TAG A991939F34257C3C4B332318719AB75017368ECE7BAB21800C4D2BBA9B8409C3
 'use strict';
 
 class Enums {
@@ -279,6 +279,10 @@ class Enums {
         this.IP_COMMON_CRITERIA_HISTORY_LIST_GRID_CONTAINER = "ipCommonCriteriaHistoryListGridContainer";
         this.IP_COMMON_CRITERIA_HISTORY_LIST_GENERIC_NAME = "ipCommonCriteriaHistoryList";
 
+        //NC Type
+        this.NC_TYPE_LIST_GRID_CONTAINER = "ncTypeListGridContainer"
+        this.NC_TYPE_LIST_GRID_GENERIC_NAME = "ncTypeList";
+
         //Item Master
         this.ITEM_MASTER_LIST_GRID_CONTAINER = "itemMasterListGridContainer";
         this.ITEM_MASTER_LIST_GENERIC_NAME = "itemMasterListGenericName";
@@ -290,6 +294,9 @@ class Enums {
         this.ITEM_MASTER_CONTROL_LIST_GENERIC_NAME = "itemMasterControlListGenericName";
         this.ITEM_MASTER_CONTROL_AUDIT_LIST_GRID_CONTAINER = "itemMasterControlAuditListGridContainer"
         this.ITEM_MASTER_CONTROL__AUDIT_LIST_GENERIC_NAME = "itemMasterControlAuditListGenericName";
+        /** DM VIEWER GRID CONFIG */
+        this.DV_LIST_GRID_CONTAINER = "dvListGridContainer";
+        this.DV_LIST_GENERIC_NAME = "dvListGenericName";
     }
 }
 

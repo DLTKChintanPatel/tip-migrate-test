@@ -1,3 +1,4 @@
+// LINT_TAG AA2F689FD976788FCE1BFFF14BB5667E22DA736507D88B4F85FC63308B191D92
 'use strict';
 import $log from 'hlog';
 import ProcessMonthlyResultsController from '../processMonthlyResults.controller';
@@ -9,26 +10,27 @@ class PmrCorrectiveActionController extends ProcessMonthlyResultsController {
         super('processMonthlyResults', dataService, processmonthlyresultsdomain, pmrCorrectiveActionService, $state, $stateParams, $q, $scope, $timeout);
 
         this.vari = this.dataService.returnLanguage();
-        $scope.$on('UPDATE_LANG',function(event,arg){
-            this.vari = this.dataService.returnLanguage();
-        }); 
+        
 
         this.domain = processmonthlyresultsdomain;
         this.pmrCorrectiveActionService = pmrCorrectiveActionService;
         this.gridContainer = 'gridContainer';
         this.pmrCorrectiveActionGenericName = this.enums.SUPPLIER_PMR_CORRECTIVE_GENERIC_NAME;
         this.gridInstance = null;
+        let self = this;
         if (this.vari) {
             this.gridConfig = this.listGridConfig(this.vari);
         } else {
-            let self = this;
             $scope.$on('LANGUAGE_READY', function (event, arg) {
                 self.vari = self.dataService.returnLanguage();
                 self.gridConfig = self.listGridConfig(self.vari);
             });
         }
+        $scope.$on( 'UPDATE_LANG', function () {
+            self.vari = self.dataService.returnLanguage();
+            self.gridConfig = self.listGridConfig(self.vari);
+        });
         this.userData = this.dataService.getUser().getUserData();
-        var self = this;
         this.activate(self);        
         this.gridCanEdit = false;
         this.isRecordViewOnly = true;

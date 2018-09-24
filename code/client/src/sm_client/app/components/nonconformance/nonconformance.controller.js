@@ -1,4 +1,4 @@
-// LINT_TAG 73DB142ABCE02602636305BCFBFCB4E18F400301EF9F4996309AD5BA6554A97C
+// LINT_TAG AFAA63B385FD70F38C4D43A864BF0A9DE6CA6C22D9C5BD58777FF922EA70EA39
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -55,9 +55,9 @@ class NonconformanceController extends ComponentController {
         this.domain.userHasEditAccess = this.getUserHasEditAccess( this );
 
         this.setReassignButton();
-
+        let self = this;
         $scope.$on( 'UPDATE_LANG', function () {
-            this.vari = this.dataService.returnLanguage();
+            self.vari = self.dataService.returnLanguage();
         } );
 
         if ( this.objectIsEmpty( this.userData.menuAccessMap.NCfrmNcProcess65 ) || this.userData.menuAccessMap.NCfrmNcProcess65 == 'N' ) {
@@ -274,6 +274,10 @@ class NonconformanceController extends ComponentController {
     saveAndCleanup ( request, cleanup ) {
         this.ncDataWasSaved() ;
         return this.dataService.saveAndCleanupNc( request, cleanup );
+    }
+
+    processReport () {
+        angular.element( '#processReport' ).modal( 'show' );
     }
 
     downloadReport () {
@@ -1330,6 +1334,7 @@ class NonconformanceController extends ComponentController {
             if (!this.keyDataGridConfig) {
                 this.keyDataGridConfig = this.getKeyDataGridConfig();
             }
+            this.keyDataGridData = [];
             this.keyDataModified = false;
             this.keyDataModifiedRow = null;
             this.keyDataSavedRow = null;
@@ -1540,12 +1545,13 @@ class NonconformanceController extends ComponentController {
                             lotCode: row2.lotCode,
                             traceCode: row2.traceCode
                         };
-                        params.updates.push(row2);
+                        params.updates.push(saveRow);
                     }
                     break;
                 }
             }
         }
+        console.log(`STUFF: ${JSON.stringify(params)}`);
         this.nonconformanceservice.updateNcKeyData(params).then(data => {
             if(data.message) {
                 this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
@@ -1676,7 +1682,7 @@ class NonconformanceController extends ComponentController {
         let uiElementsPks = {};
         for ( let element in this.lookUpUIElementById) {
             if( this.lookUpUIElementById[element].isCustomElement ) {
-                uiElementsPks[this.lookUpUIElementById[element].id] = this.lookUpUIElementById[element].isRequired ? "T" : "F";
+                uiElementsPks[this.lookUpUIElementById[element].guiElementsPk] = this.lookUpUIElementById[element].isRequired ? "T" : "F";
             }
         }
         if ( this.hasCustomElement && this.isCustomElementUpdated ) {
