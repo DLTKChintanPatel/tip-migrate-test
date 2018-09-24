@@ -1,14 +1,16 @@
-// LINT_TAG 81D2D996794A9ACA1B2BD0429DA521F98D7BCFF47D1905D977BE5E8CCFB2F8D5
+// LINT_TAG CE640BB09522AE64DF61344EA5BCB000A17E21860221C808036E82C1053962C4
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
 import com.tiptech.tipqadatamodel.dto.LoginIdDTO;
+import com.tiptech.tipqadatamodel.dto.LoginIdExportLicenseDTO;
 import com.tiptech.tipqadatamodel.dto.LoginIdQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.LoginIdQueryResponseDTO;
 import java.util.List;
 
 import com.tiptech.tipqadatamodel.dto.LoginIdSupplierAccessDTO;
-import com.tiptech.tipqaservices.dto.LoginIdSupplierAccessRequestDTO;
+import com.tiptech.tipqaservices.dto.BaseLoginIdRequestDTO;
+import com.tiptech.tipqaservices.dto.LoginIdExportLicenseResponseDTO;
 import com.tiptech.tipqaservices.dto.LoginIdSupplierAccessResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveOrUpdateLoginIdSupplierAccessRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveOrUpdateLoginIdSupplierAccessResponseDTO;
@@ -35,7 +37,7 @@ public class AccessControlService {
         return response;
     }
 
-    public LoginIdSupplierAccessResponseDTO getLoginIdSupplierAccess(LoginIdSupplierAccessRequestDTO request) {
+    public LoginIdSupplierAccessResponseDTO getLoginIdSupplierAccess(BaseLoginIdRequestDTO request) {
         LoginIdSupplierAccessResponseDTO response = new LoginIdSupplierAccessResponseDTO();
         List<LoginIdSupplierAccessDTO> loginIdSupplierAccessDTOs= accessControlDAO
                 .getLoginIdSupplierAccess(request.getLoginId(), request.getBusinessUnit());
@@ -65,4 +67,11 @@ public class AccessControlService {
         response.setLoginIdSupplierAccess(loginIdSupplierAccessDTO);
         return response;
     }
+            
+    public LoginIdExportLicenseResponseDTO getLoginIdExportLicenseList(BaseLoginIdRequestDTO request) {
+        LoginIdExportLicenseResponseDTO response = new LoginIdExportLicenseResponseDTO();
+        List<LoginIdExportLicenseDTO> loginIdExportLicenseDTOs = accessControlDAO.getLoginIdExportLicenseList(request.getLoginId(), request.getBusinessUnit(), request.getMasterBusinessUnit());
+        response.setExportLicenseList(loginIdExportLicenseDTOs);
+        return response;
+    }        
 }

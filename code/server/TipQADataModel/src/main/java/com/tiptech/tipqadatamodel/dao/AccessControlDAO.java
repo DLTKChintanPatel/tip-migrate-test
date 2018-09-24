@@ -1,11 +1,13 @@
-// LINT_TAG BFCEC34E7A6BC2F76DE9D2781F9CA1EB11FB71CBC5EF64E1A735E717F544FF2F
+// LINT_TAG 90F390B656FB49005E01A429BD48FC33AF538FCEC29A47322E60A92F0015DF3B
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.dto.LoginIdDTO;
+import com.tiptech.tipqadatamodel.dto.LoginIdExportLicenseDTO;
 import com.tiptech.tipqadatamodel.dto.LoginIdQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.LoginIdSupplierAccessDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.util.ArrayList;
+import java.util.Calendar;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -253,5 +255,41 @@ public class AccessControlDAO extends BaseDAO{
     public LoginIdSupplierAccessDTO updateLoginIdSupplierAccess(
             String acIdSupplierRelPk, String loginId, String supplier, String supplierName, String isDefault) {
         return new LoginIdSupplierAccessDTO();
+    }
+    
+    public List<LoginIdExportLicenseDTO> getLoginIdExportLicenseList(String loginid, String businessUnit, String masterBusinessUnit) {
+        StringBuilder sql = new StringBuilder();
+
+        sql.append(" SELECT EXPORT_LICENSE, EXPORT_LICENSE_DESC, BUSINESS_UNIT ");
+        sql.append(" FROM AC_EXPORT_LICENSE ");
+        sql.append(" WHERE LOGINID = :loginid ");
+        sql.append(" AND BUSINESS_UNIT IN (:businessUnit, :masterBusinessUnit) ");
+        sql.append(" AND R_STATUS = :rstatus ");
+        sql.append(" (EXPORT_DATE_VALID IS NULL OR EXPORT_DATE_VALID >= :datevalid) ");
+        sql.append(" AND (ELSN IN (SELECT ELSN FROM AC_EXPORT_LICENSE_DETAIL " );
+        sql.append(" WHERE ((LOGINID = :loginid) OR (COUNTRY_CODE IN (SELECT " );
+        sql.append(" COUNTRY_CODE FROM AC_ID_COUNTRY_CODE_REL WHERE LOGINID = :loginid))) ");
+        sql.append(" AND BUSINESS_UNIT IN (:businessUnit, :masterBusinessUnit)))");
+
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+
+        query.setParameter("loginid", loginid);
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("masterbusinessUnit", masterBusinessUnit);        
+        query.setParameter("rstatus", "A");
+        
+        Calendar calendar = Calendar.getInstance(); // this would default to now
+        query.setParameter("datevalid", calendar.getTime());
+
+        List<Object[]> resultList = query.list();
+
+        List<LoginIdExportLicenseDTO> result = resultList
+                .stream()
+                .map(loginIdExportLicenseSingleResult -> new LoginIdExportLicenseDTO(loginIdExportLicenseSingleResult))
+                .collect(Collectors.toList());
+
+        return result;
+
     }
 }

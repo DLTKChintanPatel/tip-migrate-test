@@ -5124,4 +5124,7 @@ ONLY_PRINT_SELECTED_LINES_ON_REPORT = Only Print Selected Lines on Report
 PRINT_LIST_OF_ALL_NONCONFORMANCES_IN_CURRENT_QUERY = print list of all Nonconformance in current query
 PRINT_CURRENTLY_SELECTED_NONCONFORMANCE = Print currently Selected Nonconformance
 PRINT_ALL_NONCONFORMANCES_IN_CURRENT_QUERY = Print all Nonconformances in current query
-PRINT_SELECTED_NONCONFORMANCES = Print Selected Nonconformances
+PRINT_SELECTED_NONCONFORMANCES = Print Selected NonconformancesDEFAULT_TO_BUSINESS_UNIT = Default to Business Unit
+EXPORT_LICENSE_LIST = Export License List
+EXPORT_LICENSE = Export License
+EXPORT_LICENSE_DESCRIPTION = Description
