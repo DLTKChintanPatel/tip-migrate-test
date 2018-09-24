@@ -276,6 +276,10 @@ class NonconformanceController extends ComponentController {
         return this.dataService.saveAndCleanupNc( request, cleanup );
     }
 
+    processReport () {
+        angular.element( '#processReport' ).modal( 'show' );
+    }
+
     downloadReport () {
         if ( this.validateRequestData() ) {
             let form = this.constructDownloadForm();
