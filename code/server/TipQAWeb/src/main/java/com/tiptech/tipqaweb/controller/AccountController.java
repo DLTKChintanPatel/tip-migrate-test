@@ -1,10 +1,11 @@
-// LINT_TAG 2F29AC1BC195F255D6AFF33B38A57702E2C0B2B37FF223A9D96050F1487FB339
+// LINT_TAG 6BA5E194E73C243BC4350576574048E09C5C6F8F1916362EE86A69721DAA5946
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.LoginIdQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.LoginIdQueryResponseDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
-import com.tiptech.tipqaservices.dto.LoginIdSupplierAccessRequestDTO;
+import com.tiptech.tipqaservices.dto.BaseLoginIdRequestDTO;
+import com.tiptech.tipqaservices.dto.LoginIdExportLicenseResponseDTO;
 import com.tiptech.tipqaservices.dto.LoginIdSupplierAccessResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveOrUpdateLoginIdSupplierAccessRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveOrUpdateLoginIdSupplierAccessResponseDTO;
@@ -40,7 +41,7 @@ public class AccountController {
     }
 
     @RequestMapping(value = "/getLoginIdSupplierAccess", method = RequestMethod.PUT)
-    LoginIdSupplierAccessResponseDTO getLoginIdSupplierAccess(@RequestBody LoginIdSupplierAccessRequestDTO request) {
+    LoginIdSupplierAccessResponseDTO getLoginIdSupplierAccess(@RequestBody BaseLoginIdRequestDTO request) {
         LoginIdSupplierAccessResponseDTO response = null;
         try {
             response = accessControlService.getLoginIdSupplierAccess(request);
@@ -69,5 +70,19 @@ public class AccountController {
 
         return response;
     }
+            
+    @RequestMapping(value = "getLoginIdExportLicenseList", method = RequestMethod.PUT)
+    LoginIdExportLicenseResponseDTO getLoginIdExportLicenseList(@RequestBody BaseLoginIdRequestDTO request) {
+        LoginIdExportLicenseResponseDTO response = null;
+        try {
+            response = accessControlService.getLoginIdExportLicenseList(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new LoginIdExportLicenseResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }        
 
 }

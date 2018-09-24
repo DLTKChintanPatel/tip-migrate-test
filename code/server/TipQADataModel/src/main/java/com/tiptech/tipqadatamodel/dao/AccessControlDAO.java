@@ -1,11 +1,13 @@
-// LINT_TAG 88BC93D8F159B66A2B9E3BB181D5E85AFCE0AB5EB37B796C53808072161885FA
+// LINT_TAG C68D296AC310E9B2E933D2745C7413670CD89D0D49C31AA25F37DD7B486B02F2
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.dto.LoginIdDTO;
+import com.tiptech.tipqadatamodel.dto.LoginIdExportLicenseDTO;
 import com.tiptech.tipqadatamodel.dto.LoginIdQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.LoginIdSupplierAccessDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.util.ArrayList;
+import java.util.Calendar;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -23,9 +25,12 @@ public class AccessControlDAO extends BaseDAO{
         sql.append("SELECT AC_IDS.AC_IDS_PK, AC_IDS.LOGINID, AC_IDS_BUM.BUSINESS_UNIT, AC_IDS.FIRSTNAME, AC_IDS.LASTNAME, AC_IDS.DFLT_BUSINESS_UNIT, AC_IDS_BUM.DEPT_NUM,")
                 .append(" AC_IDS_BUM.SUPERVISOR, AC_IDS.INSP_STAMP_ID, AC_IDS_BUM.RESTRICT_CUSTOMER, G_CUSTOMER.CUSTOMER_NAME, AC_IDS.LAST_LOGGED_IN_DATE, AC_IDS.FAILED_LOGINS,")
                 .append(" AC_IDS.CHG_PW_NEXT_LOGIN, AC_IDS.PART_BUYER, AC_IDS.PART_PLANNER, AC_IDS.LOGINID_ALIAS, AC_IDS.PERSONNEL_ID, AC_IDS_BUM.WORK_SHIFT")
-                .append(" FROM AC_IDS, AC_IDS_BUM, G_CUSTOMER WHERE (AC_IDS.LOGINID = AC_IDS_BUM.LOGINID(+))")
-                .append(" AND (AC_IDS_BUM.RESTRICT_CUSTOMER = G_CUSTOMER.CUSTOMER_NUMBER(+)) AND (AC_IDS_BUM.BUSINESS_UNIT = G_CUSTOMER.BUSINESS_UNIT(+))")
-                .append(" AND (AC_IDS_BUM.ALLOW_BU_ACCESS = 'T')");
+                .append(" FROM AC_IDS ")
+                .append(" LEFT OUTER JOIN AC_IDS_BUM ON AC_IDS.LOGINID = AC_IDS_BUM.LOGINID ")
+                .append(" LEFT OUTER JOIN G_CUSTOMER ON AC_IDS_BUM.RESTRICT_CUSTOMER = G_CUSTOMER.CUSTOMER_NUMBER ")
+                .append(" AND AC_IDS_BUM.BUSINESS_UNIT = G_CUSTOMER.BUSINESS_UNIT")
+                .append(" WHERE ")
+                .append(" (AC_IDS_BUM.ALLOW_BU_ACCESS = 'T')");
         
         if(!StringHelper.isNullorEmpty(request.getSecurityGroupId())) {
             sql.append(" AND (AC_IDS.LOGINID IN (SELECT LOGINID FROM AC_ID_SECGRP_REL WHERE (SECURITY_GROUP = :securityGroupId)");
@@ -120,7 +125,7 @@ public class AccessControlDAO extends BaseDAO{
             sql.append(" AND (AC_IDS.R_STATUS = :rStatus)");
         }
         
-        sql.append(" ORDER BY AC_IDS.LOGINID");
+        //sql.append(" ORDER BY AC_IDS.LOGINID");
         
         
         Session session = sessionFactory.getCurrentSession();
@@ -253,5 +258,41 @@ public class AccessControlDAO extends BaseDAO{
     public LoginIdSupplierAccessDTO updateLoginIdSupplierAccess(
             String acIdSupplierRelPk, String loginId, String supplier, String supplierName, String isDefault) {
         return new LoginIdSupplierAccessDTO();
+    }
+    
+    public List<LoginIdExportLicenseDTO> getLoginIdExportLicenseList(String loginid, String businessUnit, String masterBusinessUnit) {
+        StringBuilder sql = new StringBuilder();
+
+        sql.append(" SELECT EXPORT_LICENSE, EXPORT_LICENSE_DESC, BUSINESS_UNIT ");
+        sql.append(" FROM AC_EXPORT_LICENSE ");
+        sql.append(" WHERE LOGINID = :loginid ");
+        sql.append(" AND BUSINESS_UNIT IN (:businessUnit, :masterBusinessUnit) ");
+        sql.append(" AND R_STATUS = :rstatus ");
+        sql.append(" (EXPORT_DATE_VALID IS NULL OR EXPORT_DATE_VALID >= :datevalid) ");
+        sql.append(" AND (ELSN IN (SELECT ELSN FROM AC_EXPORT_LICENSE_DETAIL " );
+        sql.append(" WHERE ((LOGINID = :loginid) OR (COUNTRY_CODE IN (SELECT " );
+        sql.append(" COUNTRY_CODE FROM AC_ID_COUNTRY_CODE_REL WHERE LOGINID = :loginid))) ");
+        sql.append(" AND BUSINESS_UNIT IN (:businessUnit, :masterBusinessUnit)))");
+
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+
+        query.setParameter("loginid", loginid);
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("masterbusinessUnit", masterBusinessUnit);        
+        query.setParameter("rstatus", "A");
+        
+        Calendar calendar = Calendar.getInstance(); // this would default to now
+        query.setParameter("datevalid", calendar.getTime());
+
+        List<Object[]> resultList = query.list();
+
+        List<LoginIdExportLicenseDTO> result = resultList
+                .stream()
+                .map(loginIdExportLicenseSingleResult -> new LoginIdExportLicenseDTO(loginIdExportLicenseSingleResult))
+                .collect(Collectors.toList());
+
+        return result;
+
     }
 }

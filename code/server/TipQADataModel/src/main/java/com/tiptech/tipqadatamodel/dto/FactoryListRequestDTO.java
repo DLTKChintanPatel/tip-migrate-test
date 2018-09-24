@@ -1,4 +1,4 @@
-// LINT_TAG 8F9477A1F5DA7339F8CB4B79E78E81ABE8794B23BE000B68D8751685C3504B59
+// LINT_TAG 43AB1B83B52B751DDADFB4117C3DFB59C8FD502DCBB432A5003BCF35C0BBD030
 
 package com.tiptech.tipqadatamodel.dto;
 
@@ -8,6 +8,7 @@ package com.tiptech.tipqadatamodel.dto;
  */
 public class FactoryListRequestDTO extends BaseRequestDTO{
     private String factoryCode;
+    private String factoryDesc;
 
     public String getFactoryCode() {
         return factoryCode;
@@ -16,4 +17,13 @@ public class FactoryListRequestDTO extends BaseRequestDTO{
     public void setFactoryCode(String factoryCode) {
         this.factoryCode = factoryCode;
     }
+
+    public String getFactoryDesc() {
+        return factoryDesc;
+    }
+
+    public void setFactoryDesc(String factoryDesc) {
+        this.factoryDesc = factoryDesc;
+    }
+
 }

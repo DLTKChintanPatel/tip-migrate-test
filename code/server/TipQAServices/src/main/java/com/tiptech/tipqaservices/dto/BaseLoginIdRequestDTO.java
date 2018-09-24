@@ -1,12 +1,13 @@
-// LINT_TAG 219859444979603D88E9840DC90CC614379C33A50844F09DD785721023A9DCBC
+// LINT_TAG 652AFB10DD7726AAA359AAF45918AAB07263A5EC2A06D863468C30C3504AB50E
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 
-public class LoginIdSupplierAccessRequestDTO extends BaseDTO {
+public class BaseLoginIdRequestDTO extends BaseDTO {
 
     private String loginId;
     private String businessUnit;
+    private String masterBusinessUnit;
 
     public String getLoginId() {
         return loginId;
@@ -23,4 +24,13 @@ public class LoginIdSupplierAccessRequestDTO extends BaseDTO {
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
     }
+
+    public String getMasterBusinessUnit() {
+        return masterBusinessUnit;
+    }
+
+    public void setMasterBusinessUnit(String masterBusinessUnit) {
+        this.masterBusinessUnit = masterBusinessUnit;
+    }
+
 }

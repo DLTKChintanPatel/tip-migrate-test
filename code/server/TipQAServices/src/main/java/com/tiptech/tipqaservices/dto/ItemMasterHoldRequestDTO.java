@@ -1,3 +1,4 @@
+// LINT_TAG 657C793669431486EE53D901DBD60E9B52F13E16A1ECF1C5C5AF316EC7C0EFE7
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.enums.ItemMasterHoldCheck;
