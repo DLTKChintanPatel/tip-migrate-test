@@ -5128,3 +5128,5 @@ PRINT_SELECTED_NONCONFORMANCES = Print Selected NonconformancesDEFAULT_TO_BUSINE
 EXPORT_LICENSE_LIST = Export License List
 EXPORT_LICENSE = Export License
 EXPORT_LICENSE_DESCRIPTION = Description
+FROM_HOST_WARNING = The Associated Inspection linked to this Nonconformance traceability is flagged as "From Host" traceability. Do you wish to continue?
+PLEASE_REVIEW_ANY_ADDITIONAL_RECORDS = Please review any additional records such as Traceable Configurations, Serial Number Assignments, other Nonconformance, or Inspections that may also require modification
