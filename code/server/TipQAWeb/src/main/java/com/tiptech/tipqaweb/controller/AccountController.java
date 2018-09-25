@@ -1,13 +1,13 @@
-// LINT_TAG A70926AA1D6736980C406A27FFBC977F36A507A310099C30F90B2B4BCC43AB69
+// LINT_TAG D321CE2D2F7D9258244DB2CBA3B708F5AE918AD711D471E2FACFB21C2BA3E706
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.LoginIdQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.LoginIdQueryResponseDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.LoginIdSecurityGroupListResponseDTO;
-import com.tiptech.tipqaservices.dto.LoginIdSupplierAccessRequestDTO;
 import com.tiptech.tipqaservices.dto.BaseLoginIdRequestDTO;
 import com.tiptech.tipqaservices.dto.LoginIdExportLicenseResponseDTO;
+import com.tiptech.tipqaservices.dto.LoginIdSecurityGroupListRequestDTO;
 import com.tiptech.tipqaservices.dto.LoginIdSupplierAccessResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveOrUpdateLoginIdSupplierAccessRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveOrUpdateLoginIdSupplierAccessResponseDTO;
@@ -91,7 +91,7 @@ public class AccountController {
     }
 
     @RequestMapping(value = "/getLoginIdSecurityGroupListAuditTrailData", method = RequestMethod.PUT)
-    SecurityGroupAuditTrailResponseDTO getLoginIdSecurityGroupListAuditTrailData(@RequestBody LoginIdSupplierAccessRequestDTO request) {
+    SecurityGroupAuditTrailResponseDTO getLoginIdSecurityGroupListAuditTrailData(@RequestBody LoginIdSecurityGroupListRequestDTO request) {
         SecurityGroupAuditTrailResponseDTO response = null;
         try {
             response = accessControlService.getLoginIdSecurityGroupListAuditTrailData(request);
@@ -106,7 +106,7 @@ public class AccountController {
     }
 
     @RequestMapping(value = "/getLoginIdSecurityGroupListData", method = RequestMethod.PUT)
-    LoginIdSecurityGroupListResponseDTO getLoginIdSecurityGroupListData(@RequestBody LoginIdSupplierAccessRequestDTO request) {
+    LoginIdSecurityGroupListResponseDTO getLoginIdSecurityGroupListData(@RequestBody LoginIdSecurityGroupListRequestDTO request) {
         LoginIdSecurityGroupListResponseDTO response = null;
         try {
             response = accessControlService.getLoginIdSecurityGroupListData(request);

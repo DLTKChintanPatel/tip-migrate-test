@@ -1,4 +1,4 @@
-// LINT_TAG CBCD18884950AD4B0E1094297AF379F43269E7095737BB878035FA5948DAB558
+// LINT_TAG 4BEB5F4F0429F8E41970754C0966FEB43E9176208F838BE7AE2ADB5E203ACAEF
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -10,9 +10,9 @@ import java.util.List;
 
 import com.tiptech.tipqadatamodel.dto.LoginIdSupplierAccessDTO;
 import com.tiptech.tipqaservices.dto.LoginIdSecurityGroupListResponseDTO;
-import com.tiptech.tipqaservices.dto.LoginIdSupplierAccessRequestDTO;
 import com.tiptech.tipqaservices.dto.BaseLoginIdRequestDTO;
 import com.tiptech.tipqaservices.dto.LoginIdExportLicenseResponseDTO;
+import com.tiptech.tipqaservices.dto.LoginIdSecurityGroupListRequestDTO;
 import com.tiptech.tipqaservices.dto.LoginIdSupplierAccessResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveOrUpdateLoginIdSupplierAccessRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveOrUpdateLoginIdSupplierAccessResponseDTO;
@@ -77,13 +77,13 @@ public class AccessControlService {
         return response;
     }
 
-    public SecurityGroupAuditTrailResponseDTO getLoginIdSecurityGroupListAuditTrailData(LoginIdSupplierAccessRequestDTO request) {
+    public SecurityGroupAuditTrailResponseDTO getLoginIdSecurityGroupListAuditTrailData(LoginIdSecurityGroupListRequestDTO request) {
         SecurityGroupAuditTrailResponseDTO response = new SecurityGroupAuditTrailResponseDTO();
         response.setAuditTrail(accessControlDAO.getLoginIdSecurityGroupListAuditTrailData(request.getLoginId(), request.getBusinessUnit()));
         return response;
     }
 
-    public LoginIdSecurityGroupListResponseDTO getLoginIdSecurityGroupListData(LoginIdSupplierAccessRequestDTO request) {
+    public LoginIdSecurityGroupListResponseDTO getLoginIdSecurityGroupListData(LoginIdSecurityGroupListRequestDTO request) {
         LoginIdSecurityGroupListResponseDTO response = new LoginIdSecurityGroupListResponseDTO();
         response.setSecurityGroupList(accessControlDAO.getLoginIdSecurityGroupListData(request.getLoginId(), request.getBusinessUnit()));
         return response;
