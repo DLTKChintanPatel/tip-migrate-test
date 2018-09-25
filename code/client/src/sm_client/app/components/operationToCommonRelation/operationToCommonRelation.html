@@ -38,6 +38,12 @@
     </div>
     <div class="Header-drawable-wrapper">
         <ul class="nav nav-tabs" role="tablist">
+            <li id="operationToCommonQuery" role="presentation" ui-sref-active="active" style="max-width:6em">
+                <a id="opCommonQuery" ng-attr-title="{{vm.vari[0].SFE_INSTRUCTIONS}}" class="inner_tab wrap-lablel" ui-sref="app.operationtocommonrelation.operationtocommonquery"
+                    aria-controls="tab_disposition" role="tab">
+                                Query<!-- {{vm.vari[0].SFE_INSTRUCTIONS}} -->
+                </a>
+            </li>
             <li id="operationCodeList" role="presentation" ui-sref-active="active" style="max-width:12em">
                 <a id="op_code_list" ng-attr-title="{{vm.vari[0].LISTING}}" class="inner_tab wrap-lablel" ui-sref="app.operationtocommonrelation.operationtocommonlist"
                     aria-controls="tab_disposition" role="tab">
@@ -48,12 +54,6 @@
                 <a id="criteriaRelation" ng-attr-title="{{vm.vari[0].SFE_OPERATIONS}}" class="inner_tab wrap-lablel" ui-sref="app.operationtocommonrelation.operationtocommoncriteria"
                     aria-controls="tab_disposition" role="tab">
                         Common Criteria Relation<!-- {{vm.vari[0].SFE_OPERATIONS}} -->
-                </a>
-            </li>
-            <li id="operationToCommonQuery" role="presentation" ui-sref-active="active" style="max-width:6em">
-                <a id="opCommonQuery" ng-attr-title="{{vm.vari[0].SFE_INSTRUCTIONS}}" class="inner_tab wrap-lablel" ui-sref="app.operationtocommonrelation.operationtocommonquery"
-                    aria-controls="tab_disposition" role="tab">
-                        Query<!-- {{vm.vari[0].SFE_INSTRUCTIONS}} -->
                 </a>
             </li>
         </ul>

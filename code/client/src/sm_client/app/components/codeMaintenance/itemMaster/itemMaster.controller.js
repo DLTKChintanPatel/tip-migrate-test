@@ -1,4 +1,4 @@
-// LINT_TAG 52BB1FE8681950AE765D6565A12346DFEAACBF686F9E148771891C40FA465C49
+// LINT_TAG 7C596BF8EE5B8002FFC2C7DEDE7044A597499872C43EA4EB8AACC68559F0DBE7
 
 'use strict';
 import $log from 'hlog';
@@ -115,19 +115,26 @@ class ItemMasterController extends ComponentController {
         this.itemMasterScope.$broadcast( 'RECORD_CHANGED_OR_SAVED_OR_CANCELED' );
     }
 
+    activateRecord(){
+        this.deleteData(true);
+    }
+
     deleteRecord(){
-        this.warningMessage = this.vari[0].DELETE_RECORD
+        this.warningYesNoMessage = this.vari[0].DELETE_RECORD
         angular.element( "#itemMasterYesNoParentWarningModal" ).modal( "show" );
         this.softWarningMessageClickYes = this.deleteData
     }
 
-    deleteData () {
+    deleteData (isActivate) {
         if ( this.domain.selectedListRow && this.domain.selectedListRow.gitemMasterPk > 0 ) {
             let params = {
                 "gItemMaster":  this.domain.selectedListRow,
-                "businessUnit": this.domain.selectedListRow.businessUnit
+                "businessUnit": this.domain.selectedListRow.businessUnit,
+                "isCreating":   false,
+                "isUpdating":   false,
+                "isActivate":   isActivate ? isActivate: false
             };
-            this.dataService.deleteItemMasterRecord( params ).then( data =>{
+            this.dataService.activateDeactivateItemMasterRecord( params ).then( data =>{
                 if ( data.data.message ) {
                     this.warningMessage = data.data.message;
                     angular.element( "#itemMasterParentWarningModal" ).modal( "show" );
@@ -162,9 +169,10 @@ class ItemMasterController extends ComponentController {
         $log.info( "saveDataToDb" );
         if(!this.validatePnScreenFields(this.domain.modifiedItemMasterRecord)){
             let params = {
-                "gItemMaster":           this.domain.modifiedItemMasterRecord,
+                "gItemMaster":          this.domain.modifiedItemMasterRecord,
                 "isCreating":           ( this.domain.modifiedItemMasterRecord.gitemMasterPk != 0 && this.domain.modifiedItemMasterRecord.gitemMasterPk > 0 ) ? false : true,
                 "isUpdating":           this.domain.modifiedItemMasterRecord.gitemMasterPk > 0 ? true : false,
+                "isActivate":           false
                 // "userAcceptedWarnings": this.domain.userAcceptedWarnings
             };
             this.dataService.createOrUpdateItemMaster( params ).then( data =>{

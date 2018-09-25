@@ -1,4 +1,4 @@
-// LINT_TAG A42903D76DDFAA360E540DEB3EFF62399893A36E1697C30CAA24BF0ED073FEC6
+// LINT_TAG FC808D953E4B3133BF0797BAD36719DC7DE4F646221CC070A2BF64D3E5760930
 'use strict';
 import $log from 'hlog';
 import ItemMasterController from '../itemMaster.controller';
@@ -139,6 +139,7 @@ class ItemMasterListController extends ItemMasterController {
                     self.itemmasterdomain.setSelectedListRow( self.itemMasterRow );
                     this.itemmasterdomain.currentItemMasterRecordIndex = this.itemmasterdomain.currentGridResults.indexOf( self.itemMasterRow );
                     self.updateHeaderInfo(self.itemMasterRow);
+                    this.storeCurrentBuDataInDomain(this.itemmasterdomain.selectedListRow);
                 } else if ( lastSelectedRow ) {
                     this.changeSelectedRow();
                 }
@@ -202,6 +203,7 @@ class ItemMasterListController extends ItemMasterController {
         dataGrid.selectRows( this.itemmasterdomain.selectedListRow, false );
         this.scrollToSelectedListRow( dataGrid, this.itemmasterdomain.currentItemMasterRecordIndex );
         this.updateHeaderInfo(this.itemmasterdomain.selectedListRow);
+        this.storeCurrentBuDataInDomain(this.itemmasterdomain.selectedListRow);
     }
 
     // www.devexpress.com/Support/Center/Question/Details/T501746/dxdatagrid-how-to-scroll-to-the-selected-row-on-another-page
@@ -222,19 +224,38 @@ class ItemMasterListController extends ItemMasterController {
         
     }
 
+    storeCurrentBuDataInDomain(record){
+        if(record && record.businessUnit){
+            let params = {
+                businessUnit: record.businessUnit
+            }
+            this.itemMasterListService.getBUObject(params).then(data =>{
+                if(data.message){
+                    this.warningMessage = data.message;
+                    angular.element("#itemMasterListWarningModal").modal("show");
+                }
+                else{
+                    this.itemmasterdomain.buObject = data
+                }
+            });
+        }
+
+    }
+
 
     //Mass Update Code
-
     massUpdateButtonClicked(){
-        let dataGrid = getGridInstance( this.itemMasterListGridContainer );
-        let keys = dataGrid.getSelectedRowKeys();
-        if(keys && keys.length > 1){
-            this.initializeMassUpdatePrompt();
-            angular.element("#massUpdateModal").modal("show")
-        }
-        else{
-            this.warningMessage = this.vari[0].SELECT_MORE_THAN_ONE_RECORDS
-            angular.element("#itemMasterListWarningModal").modal("show")
+        if(this.itemmasterdomain.selectedListRow && this.itemmasterdomain.selectedListRow.RStatus == 'A'){
+            let dataGrid = getGridInstance( this.itemMasterListGridContainer );
+            let keys = dataGrid.getSelectedRowKeys();
+            if(keys && keys.length > 1){
+                this.initializeMassUpdatePrompt();
+                angular.element("#massUpdateModal").modal("show")
+            }
+            else{
+                this.warningMessage = this.vari[0].SELECT_MORE_THAN_ONE_RECORDS
+                angular.element("#itemMasterListWarningModal").modal("show")
+            }
         }
     }
 
@@ -311,8 +332,10 @@ class ItemMasterListController extends ItemMasterController {
 
     //Find Forms
     openPartFind () {
-        angular.element( '#partNumberQuery' ).modal( 'show' );
-        openPartNumberFindForm( this, true );
+        if(this.userData.consolidatedSecurityGroup.itarAllowFindPartForm == "T" || this.clearPartFamily == "F"){
+            angular.element( '#partNumberQuery' ).modal( 'show' );
+            openPartNumberFindForm( this, true );
+        }
     }
 
     partNumberFindFormGridClickOK ( rowData ) {
@@ -328,8 +351,10 @@ class ItemMasterListController extends ItemMasterController {
     }
 
     openPartGroupForm(){
-        angular.element( '#partGroupQuery' ).modal( 'show' );
-        openPartGroupFindForm( this );
+        if(this.clearPartGroup == "F"){
+            angular.element( '#partGroupQuery' ).modal( 'show' );
+            openPartGroupFindForm( this );
+        }
     }
 
     partGroupFindFormGridClickOK( selectedRow ){
@@ -340,8 +365,10 @@ class ItemMasterListController extends ItemMasterController {
     }
 
     openRouteFindForm(){
-        angular.element( '#routeCodeQuery' ).modal( 'show' );
-        openRouteCodeFindForm( this );
+        if(this.clearRouteCode == "F"){
+            angular.element( '#routeCodeQuery' ).modal( 'show' );
+            openRouteCodeFindForm( this );
+        }
     }
 
     routeCodeFindFormGridClickOK( selectedRow ){
@@ -353,8 +380,10 @@ class ItemMasterListController extends ItemMasterController {
     }
 
     openCountryCodeFind(){
-        angular.element('#countryCodeQuery').modal('show');
-        openCountryCodeFindForm( this );
+        if(this.clearCountryCode == "F"){
+            angular.element('#countryCodeQuery').modal('show');
+            openCountryCodeFindForm( this );
+        }
     }
     
     countryCodeFindFormGridClickOK ( selectedRow ) {

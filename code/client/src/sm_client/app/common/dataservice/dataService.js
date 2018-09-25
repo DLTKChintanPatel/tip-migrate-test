@@ -1,4 +1,4 @@
-// LINT_TAG CE18CDB3E3CD0AF50B117F2FF75563D62CB0D971E0AB9E2C212F031E8B75C5FA
+// LINT_TAG EDF455A42FBF497F6D0B1CBAB85FB52D3DB7F1E5A2DCC62FC7BAF65F0F98927A
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -181,7 +181,6 @@ class DataService {
     }
 
     updateLanguagePreferanceToDB ( language ) {
-        this.MRU.language = language;
         let lang = {
             "language": language
         };
@@ -1848,6 +1847,14 @@ class DataService {
         return this.doPut( 'maint/getNcTypeListForBU', params );
     }
 
+    getCauseCodesForNcType ( params ) {
+        return this.doPut( 'nc/getCauseCodesForNcType', params );
+    }
+
+    getDispositionCodesForNcType ( params ) {
+        return this.doPut( 'nc/getDispositionCodesForNcType', params );
+    }
+
     findSupplierList ( params ) {
         return this.doPut( 'find/supplierList', params );
     }
@@ -2890,8 +2897,8 @@ class DataService {
         return this.doPut( 'itemMaster/massUpdateItemMaster', params );
     }
 
-    deleteItemMasterRecord ( params ) {
-        return this.doPut( 'itemMaster/deleteItemMasterRecord', params );
+    activateDeactivateItemMasterRecord ( params ) {
+        return this.doPut( 'itemMaster/deactivateActivateItemMasterRecord', params );
     }
 
     saveOrUpdateOpportunityCount ( params ) {
@@ -3075,9 +3082,31 @@ class DataService {
         return this.doPut( 'getLoginIdSupplierAccess', params );
     }
 
+    getLoginIdSupplierAccessAuditTrail ( params ) {
+        return this.doPut( 'getLoginIdSupplierAccessAuditTrail', params );
+    }
+
+    getLoginIdSupplierAccessAllBusinessUnits ( params ) {
+        return this.doPut( 'getLoginIdSupplierAccessAllBusinessUnits', params );
+    }
+
+    setDefaultLoginIdSupplierAccess ( params ) {
+        return this.doPut( 'setDefaultLoginIdSupplierAccess', params );
+    }
+
+    addLoginIdSupplierAccess ( params ) {
+        return this.doPut( 'saveOrUpdateLoginIdSupplierAccess', params );
+    }
+
+    deleteLoginIdSupplierAccess ( params ) {
+        return this.doPut( 'deleteLoginIdSupplierAccess', params );
+    }
+
+
     saveOrUpdateAccessControlModule( params ) {
         return this.doPut( 'saveaccesscontrolmoduledata', params );
     }
+
     getOperationCodeAuditTrail ( params ) {
         return this.doPut( '/getOperationCodeAuditTrail', params );
     }
@@ -3569,18 +3598,18 @@ class DataService {
     }
 
     saveUpdateStandardDisposition( params ){
-       return this.doPut( 'cm/updateSaveStandardDisposition', params ); 
+       return this.doPut( 'cm/updateSaveStandardDisposition', params );
     }
 
     saveUpdateTaskCode( params ){
-        return this.doPut( 'cm/updateSaveTaskCode', params ); 
+        return this.doPut( 'cm/updateSaveTaskCode', params );
     }
 
     getTaskCodeList( params ){
-        return this.doPut( 'cm/getTaskCodeList', params ); 
+        return this.doPut( 'cm/getTaskCodeList', params );
     }
 
-	    
+
     getNcTaskPlanTemplateNameData ( params ) {
         return this.doPut( 'ncGeneral/getNcTaskPlanTemplateNameData', params );
     }
@@ -3592,7 +3621,7 @@ class DataService {
     saveNcTaskPlanTaskCodeTemplate ( params ) {
         return this.doPut( 'ncGeneral/saveNcTaskPlanTaskCodeTemplate', params );
     }
-    
+
     deleteTaskCodeTemplateData ( params ) {
         return this.doPut( 'ncGeneral/deleteTaskCodeTemplateData', params );
     }
@@ -3768,12 +3797,28 @@ class DataService {
         return this.doPut( 'ncGeneral/deleteProjectToNcrApprovalCode', params );
     }
 
+    getFactoryDispCommentsData ( params ) {
+        return this.doPut( 'ncGeneral/getFactoryDispCommentsData', params );
+    }
+
+	saveFactoryToDispComment ( params ) {
+        return this.doPut( 'ncGeneral/saveFactoryToDispComment', params );
+    }
+
+    deleteFactoryToDispositionComment ( params ) {
+        return this.doPut( 'ncGeneral/deleteFactoryToDispositionComment', params );
+    }
+
     getNcProcessReportTypeList( params ){
         return this.doPut( 'nc/getNcProcessReportTypeList', params );
     }
 
     saveUpdateNcProcessReportType( params ){
         return this.doPut( 'nc/saveUpdateNcProcessReportType', params );
+    }
+
+    getLoginIdExportLicenseList ( params ) {
+        return this.doPut( 'getLoginIdExportLicenseList', params );
     }
 
     static factory ( $q, $http, restService ) {

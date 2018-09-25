@@ -1,4 +1,4 @@
-// LINT_TAG 2E368979F0B2D2BB0DC834F25B4E4F81F76D5C987CDA5B4C6D1202B4038F5CBB
+// LINT_TAG FBEE7E0E3AEDD5E29CF9EBA876834E8C6FB67465F1C8700203A0E239637743F
 'use strict';
 import $log from 'hlog';
 import ItemMasterController from '../itemMaster.controller';
@@ -97,7 +97,7 @@ class ItemMasterOpportunityCount extends ItemMasterController {
         this.isScreenReadOnly = false;
         this.gridCanEdit = true;
         this.itemmasterdomain.saveDataDisable = this.itemmasterdomain.modifiedItemMasterRecord ? false : true;
-        if ( this.itemmasterdomain.accessType != "E" || ( this.itemMasterRecord && this.itemMasterRecord.businessUnit != this.userData.businessUnit ) ) {
+        if ( this.itemmasterdomain.accessType != "E" || (this.itemMasterRecord.businessUnit != this.userData.businessUnit || this.itemMasterRecord.RStatus != "A") ) {
             this.isScreenReadOnly = true;
             this.itemmasterdomain.deleteDisable = true
             if(this.itemmasterdomain.accessType != "E"){

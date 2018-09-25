@@ -1,4 +1,4 @@
-// LINT_TAG 69C33EC93ABE961AFC2FAC006CCAB6D10962F733E6FA9AD9E26B01A514C794DA
+// LINT_TAG 7B16A56D34121437ACB2F4226B47695917264598B254DBA8256F535685F7F37E
 'use strict';
 import $log from 'hlog';
 import ItemMasterController from '../itemMaster.controller';
@@ -45,21 +45,17 @@ class ItemMasterQueryController extends ItemMasterController {
 
         if($stateParams && $stateParams.accessType){
             this.itemmasterdomain.accessType = $stateParams.accessType
+            this.initializeVariables();
         }
-
-        this.initializeVariables();
-
+        this.mslLevelArray =['','1','2','3','3a','4','5','5a','6'];
+        this.itemmasterdomain.deleteDisable = true;
+        this.itemmasterdomain.createNewDisable = true;
+        this.itemmasterdomain.saveDataDisable = true;
     }
 
     initializeVariables(){
-        // this.operationMethodList ={
-        //     "": this.vari[0].BLANK,
-        //     "I": this.vari[0].IN_PROCESS_INSPECTION,
-        //     "S": this.vari[0].SIMPLE_TEST_INSPECTION,
-        //     "N": this.vari[0].NORMAL_MANUFACTURING,
-        // };
-        this.mslLevelArray =['','1','2','3','3a','4','5','5a','6'];
-        this.activeDeactive = true;
+        
+        this.itemmasterdomain.queryObj.activeDeactive = true;
 
         this.itemmasterdomain.queryObj.partNumber ="";
         this.itemmasterdomain.queryObj.partRevision = "";
@@ -145,10 +141,8 @@ class ItemMasterQueryController extends ItemMasterController {
         this.itemmasterdomain.queryObj.whoModified = "";
         this.itemmasterdomain.queryObj.dateModified = null;
         this.itemmasterdomain.queryObj.businessUnit = this.userData.businessUnit;
-        this.itemmasterdomain.queryObj.rStatus = "A"
-        this.itemmasterdomain.deleteDisable = true;
-        this.itemmasterdomain.createNewDisable = true;
-        this.itemmasterdomain.saveDataDisable = true;
+        this.itemmasterdomain.queryObj.RStatus = "A";
+        this.itemmasterdomain.queryObj.rStatus = "A";
     }
 
     performQuery(){
@@ -218,6 +212,8 @@ class ItemMasterQueryController extends ItemMasterController {
         queryParam.hazmatControlled = (this.itemmasterdomain.queryObj.hazmatControlled == true || this.itemmasterdomain.queryObj.hazmatControlled == false) ? ((this.itemmasterdomain.queryObj.hazmatControlled == true) ? "T" : "F") : undefined;   
         queryParam.cotsItem = (this.itemmasterdomain.queryObj.cotsItem == true || this.itemmasterdomain.queryObj.cotsItem == false) ? ((this.itemmasterdomain.queryObj.cotsItem == true) ? "T" : "F") : undefined;
         queryParam.lineReplaceableUnit = (this.itemmasterdomain.queryObj.lineReplaceableUnit == true || this.itemmasterdomain.queryObj.lineReplaceableUnit == false) ? ((this.itemmasterdomain.queryObj.lineReplaceableUnit == true) ? "T" : "F") : undefined;
+        queryParam.RStatus = this.itemmasterdomain.queryObj.activeDeactive ? "A" :"I";
+        queryParam.rStatus = this.itemmasterdomain.queryObj.activeDeactive ? "A" :"I";
     }
 
     clear(){

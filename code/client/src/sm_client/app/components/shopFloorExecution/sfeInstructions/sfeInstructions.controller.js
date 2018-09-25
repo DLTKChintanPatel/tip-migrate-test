@@ -1,4 +1,4 @@
-// LINT_TAG B0C00B862C4FAF3102E4FD80A6CD67980ED786943E2462F266A067901C9F7127
+// LINT_TAG 5D924F2CABAD26CD5AF0478018834D2EB68006E7D36B2058B6EA1C2627A22E43
 'use strict';
 import $log from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -79,6 +79,7 @@ class SfeInstructionsController extends ShopFloorExecutionController {
         } else {
             this.getSpecificInstructions();
         }
+        this.showSideBar();
     }
 
     getSpecificInstructions () {
@@ -129,7 +130,7 @@ class SfeInstructionsController extends ShopFloorExecutionController {
                 this.instructionAttachSettings.attachmentGrp = 0;
                 this.instructionAttachSettings.businessUnit = this.userData.businessUnit;
                 this.instructionAttachSettings.attachmentGrpList = this.instructionData.instructionConcatenated.attatchmentGrp;
-                $("#instructionsMemo").html(this.memoText);
+                //$("#instructionsMemo").html(this.memoText);
                 $("#panelTest").css("height", (this.instructionData.instructionConcatenated.visableAttatchment.length * 535) + 320);
                 $("#ShopFloorSplitter").css("height", (this.instructionData.instructionConcatenated.visableAttatchment.length * 535) + 320);
                 if(this.instructionData.instructionConcatenated.visableAttatchment.length == 0){
@@ -147,7 +148,7 @@ class SfeInstructionsController extends ShopFloorExecutionController {
                         $("#instructionsMemo").css("height", 735);
                     }
                     this.memoText = thisInstruction.memoText;
-                    $("#instructionsMemo").html(this.memoText);
+                    //$("#instructionsMemo").html(this.memoText);
                     this.instructionAttachSettings.attachmentGrpList = 0;
                     this.instructionAttachSettings.attachmentGrp = thisInstruction.attachmentGrp;
                     this.instructionAttachSettings.businessUnit = thisInstruction.attachmentGrpBusinessUnit;
