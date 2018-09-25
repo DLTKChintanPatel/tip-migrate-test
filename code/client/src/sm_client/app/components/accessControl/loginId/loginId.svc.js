@@ -1,4 +1,4 @@
-// LINT_TAG FC04229C228D75997FEF631EC3F12A48D4529F3CEFA3DFAA7C7124104D8055BD
+// LINT_TAG DD9332B68A9DE7D184786C689F258E760D797F37A779D4A4B714C3525005A84B
 'use strict';
 
 class LoginIdService {
@@ -31,6 +31,14 @@ class LoginIdService {
 
     setDefaultLoginIdSupplierAccess(currentDefaultSupplierData) {
         return this.dataService.setDefaultLoginIdSupplierAccess(currentDefaultSupplierData);
+    }
+
+    saveOrUpdateLoginId( params ) {
+        return this.dataService.saveOrUpdateLoginId(params).then(result => result.data);
+    }
+
+    getMemoText ( request ) {
+        return this.dataService.getMemo( request ).then( result => result.data );
     }
 
     static factory ( dataService ) {

@@ -1,4 +1,4 @@
-// LINT_TAG EDF455A42FBF497F6D0B1CBAB85FB52D3DB7F1E5A2DCC62FC7BAF65F0F98927A
+// LINT_TAG 7168165BBED5CF742E10EA24B8BF33E79FE13DB2C29BF5FF54171AFD0F032CB3
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -215,6 +215,10 @@ class DataService {
 
     changePassword ( userInfo ) {
         return this.doPut( 'changePassword', userInfo );
+    }
+
+    changeOtherPassword ( userInfo ) {
+        return this.doPut( 'changeOtherUserPassword', userInfo );
     }
 
     getBUObject ( businessUnit ) {
@@ -3077,6 +3081,31 @@ class DataService {
     getLoginIdQueryResult ( params ) {
         return this.doPut( 'getloginidqueryresult', params );
     }
+
+    getLoginIdData( params ) {
+        return this.doPut( 'getloginiddata', params);
+    }
+
+    saveOrUpdateLoginId( params ) {
+        return this.doPut( 'saveorupdateloginid', params);
+    }
+
+    deleteLoginId( params ) {
+        return this.doPut("deleteloginid", params);
+    }
+
+    clearFailedLoginCount(params) {
+        return this.doPut("clearfailedlogincount", params);
+    }
+
+    getLoginIdCountryCodeAuditTrail(params) {
+        return this.doPut("getloginidcountrycodeaudittrail", params);
+    }
+
+    getLoginIdAuditTrail(params) {
+        return this.doPut("getloginidaudittrail", params);
+    }
+
     // Supplier Access
     getLoginIdSupplierAccess ( params ) {
         return this.doPut( 'getLoginIdSupplierAccess', params );
