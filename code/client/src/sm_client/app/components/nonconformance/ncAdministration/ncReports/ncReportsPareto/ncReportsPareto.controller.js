@@ -1,4 +1,4 @@
-// LINT_TAG DEE45EBAD8185AFC442F91EED002EA9EAC307701661911A96E34204C63B838F
+// LINT_TAG EB553D9EEDBB90241BDDFC4644E528E334BC741D9024A4A7322E4A784962563F
 'use strict';
 //import $log from 'hlog';
 import ncReportsController from '../ncReports.controller';
@@ -10,7 +10,11 @@ class ncReportsParetoController extends ncReportsController {
         this.scope = $scope;
         this.domain = ncprocessreporttypedomain;
         this.ncReportsParetoService = ncReportsParetoService;
-       
+        this.record = [];
+        this.record.dateCreatedTo = new Date();
+        let fromDate = new Date();
+        fromDate.setDate(fromDate.getDate() - 180)
+        this.record.dateCreatedFrom = fromDate;
     }
 
     triggerReport(){
