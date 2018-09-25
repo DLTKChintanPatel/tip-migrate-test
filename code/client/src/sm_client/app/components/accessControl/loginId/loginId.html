@@ -17,10 +17,10 @@
                 <button class="btn" title="Back" ng-click="vm.prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
                 <button class="btn" title="Forward" ng-click="vm.nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
                 <button class="btn" title="End"  ng-click="vm.lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-                <button class="btn" title="New" ng-click="vm.createNewLoginId()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-                <button class="btn" title="Delete" ng-click="vm.deleteLoginId()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
-                <button class="btn" title="Save" ng-click="vm.saveData()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                <button class="btn" title="Cancel" ng-click="vm.cancelData()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+                <button class="btn" title="New" ng-click="vm.createNewLoginId()" ng-disabled="vm.domain.isEditMode || vm.domain.isCreatingNew"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                <button class="btn" title="Delete" ng-click="vm.deleteLoginId()" ng-disabled="vm.domain.isEditMode || vm.domain.isCreatingNew"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                <button class="btn" title="Save" ng-click="vm.saveData()" ng-disabled="!vm.domain.isEditMode"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                <button class="btn" title="Cancel" ng-click="vm.cancelData()" ng-disabled="!vm.domain.isEditMode"><i class="glyphicon glyphicon-remove noMargin"></i></button>
             </div>
         </div>
     </div>
@@ -54,10 +54,16 @@
                     {{vm.vari[0].CURRENT_BUSINESS_UNIT}}
                 </a>
             </li>
-            <li id="supplier-access" role="presentation" ui-sref-active="active" style="max-width:7em">
+            <li id="supplier-access" role="presentation" ui-sref-active="active" style="max-width:12em">
                 <a id="tab_7" ng-attr-title="{{vm.vari[0].SUPPLIER_ACCESS}}" class="inner_tab wrap-lablel" ui-sref="app.accesscontrol.loginid.loginidsupplieraccess" aria-controls="tab_disposition"
                     role="tab">
                     {{vm.vari[0].SUPPLIER_ACCESS}}
+                </a>
+            </li>
+            <li id="security-group-list" role="presentation" ui-sref-active="active">
+                <a id="tab_7" ng-attr-title="{{vm.vari[0].SECURITY_GROUP_LIST}}" class="inner_tab wrap-lablel" ui-sref="app.accesscontrol.loginid.loginidsecuritygrouplist" aria-controls="tab_disposition"
+                    role="tab">
+                    {{vm.vari[0].SECURITY_GROUP_LIST}}
                 </a>
             </li>
             <li id="export_license_list" role="presentation" ui-sref-active="active" style="max-width:12em">
@@ -68,5 +74,19 @@
             </li>
         </ul>
         <ui-view></ui-view>
+    </div>
+</div>
+
+<!-- Warning Modal -->
+<div class="modal fade" id="loginIdModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div></button>
+            </div>
+        </div>
     </div>
 </div>

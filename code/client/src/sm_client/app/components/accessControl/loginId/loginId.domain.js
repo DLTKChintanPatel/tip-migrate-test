@@ -1,4 +1,4 @@
-// LINT_TAG 6CCCA4A312F86B9640CE1FE2C7FA8C68B6434F5ECB14A369392083BD498F7E6E
+// LINT_TAG 8F7BC8ED6C1AD314F8AD67344679DD8A38DA51DFDD332F63E8199EABE387A933
 'use strict';
 import $log from 'hlog';
 
@@ -15,11 +15,13 @@ class LoginIdDomain {
         this.loginIdGridData = [];
         this.currentLoginIdGridResults = [];
         this.currentSelectedLoginIdRecord = {};
-        //TODO: Need to move this in Logins tab controller when we will start working on Login tab data load
-        this.loginIdCountryCodeGridData = [{'countryCode': 'BD', 'countryName': 'Bangladesh'}];
-        this.currentSelectedLoginIdCountryCodeRecord = {};
+        this.currentSelectedLoginIdDetail = {};
+        this.addedCountryCodeList = [];
+        this.deletedCountryCodeList = [];
         //TODO: Need to move this in current business unit tab controller when we will start working on current business unit tab data load
         this.workShifts = [{'id': 1, 'name': 'Day'}];
+        this.isEditMode = false;
+        this.isCreatingNew = false;
         this.loginIdQuery = {
             activeRecords: true
         };
