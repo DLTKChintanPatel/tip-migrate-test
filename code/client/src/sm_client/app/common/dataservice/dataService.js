@@ -1,4 +1,4 @@
-// LINT_TAG 3F55B88475B0DBCC651B8EAFA401E1260D4865EABBE664FD89AB303F842E7267
+// LINT_TAG EDF455A42FBF497F6D0B1CBAB85FB52D3DB7F1E5A2DCC62FC7BAF65F0F98927A
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -3082,9 +3082,31 @@ class DataService {
         return this.doPut( 'getLoginIdSupplierAccess', params );
     }
 
+    getLoginIdSupplierAccessAuditTrail ( params ) {
+        return this.doPut( 'getLoginIdSupplierAccessAuditTrail', params );
+    }
+
+    getLoginIdSupplierAccessAllBusinessUnits ( params ) {
+        return this.doPut( 'getLoginIdSupplierAccessAllBusinessUnits', params );
+    }
+
+    setDefaultLoginIdSupplierAccess ( params ) {
+        return this.doPut( 'setDefaultLoginIdSupplierAccess', params );
+    }
+
+    addLoginIdSupplierAccess ( params ) {
+        return this.doPut( 'saveOrUpdateLoginIdSupplierAccess', params );
+    }
+
+    deleteLoginIdSupplierAccess ( params ) {
+        return this.doPut( 'deleteLoginIdSupplierAccess', params );
+    }
+
+
     saveOrUpdateAccessControlModule( params ) {
         return this.doPut( 'saveaccesscontrolmoduledata', params );
     }
+
     getOperationCodeAuditTrail ( params ) {
         return this.doPut( '/getOperationCodeAuditTrail', params );
     }
@@ -3576,18 +3598,18 @@ class DataService {
     }
 
     saveUpdateStandardDisposition( params ){
-       return this.doPut( 'cm/updateSaveStandardDisposition', params ); 
+       return this.doPut( 'cm/updateSaveStandardDisposition', params );
     }
 
     saveUpdateTaskCode( params ){
-        return this.doPut( 'cm/updateSaveTaskCode', params ); 
+        return this.doPut( 'cm/updateSaveTaskCode', params );
     }
 
     getTaskCodeList( params ){
-        return this.doPut( 'cm/getTaskCodeList', params ); 
+        return this.doPut( 'cm/getTaskCodeList', params );
     }
 
-	    
+
     getNcTaskPlanTemplateNameData ( params ) {
         return this.doPut( 'ncGeneral/getNcTaskPlanTemplateNameData', params );
     }
@@ -3599,7 +3621,7 @@ class DataService {
     saveNcTaskPlanTaskCodeTemplate ( params ) {
         return this.doPut( 'ncGeneral/saveNcTaskPlanTaskCodeTemplate', params );
     }
-    
+
     deleteTaskCodeTemplateData ( params ) {
         return this.doPut( 'ncGeneral/deleteTaskCodeTemplateData', params );
     }

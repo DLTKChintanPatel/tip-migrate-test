@@ -1,4 +1,4 @@
-// LINT_TAG BA35875FC09353E9B52A9D496EAE9C309B97D8AB0B195FD6DA935112C0C1217A
+// LINT_TAG 4BF47464E993DB796118AE95CBB0CA85601A3F4B6F3A9945EFF160037FB08AA3
 'use strict';
 import template from './programToProjectRelation.html!text';
 import controller from './programToProjectRelationState.controller';
