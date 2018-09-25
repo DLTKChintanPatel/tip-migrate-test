@@ -2484,7 +2484,18 @@ class AppController extends ComponentController {
                         ]
                     },
                     {
-                        "menuName": "Reports"//TODO: need to cahange as lang.Server_Menu_Key_Name
+                        "menuName": "Reports",//TODO: need to cahange as lang.Server_Menu_Key_Name
+                        "ul": [
+                            {
+                                "li": [
+                                    {
+                                        "isVisible": true,
+                                        "name": "NC Pareto",
+                                        "url": "app.ncreports.ncreportspareto"
+                                    }
+                                ]
+                            }
+                        ]
                     },
                     {
                         "menuName": lang.ADMINISTRATION,
