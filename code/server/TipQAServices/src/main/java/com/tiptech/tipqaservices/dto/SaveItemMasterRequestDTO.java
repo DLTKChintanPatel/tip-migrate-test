@@ -1,4 +1,4 @@
-// LINT_TAG 8C5262F601BC1FB28204F4C5BEA3E0810FF7EFD9CFC244841A15CE1475F3450C
+// LINT_TAG 8F5C96C52BD2D3F3512BE3D11067423499006E23534D9ABC3B04BA00237FFD63
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -17,6 +17,7 @@ public class SaveItemMasterRequestDTO extends BaseDTO{
     private GItemMaster gItemMaster;
     private boolean isUpdating;
     private boolean isCreating;
+    private boolean isActivate;
     
 
     public GItemMaster getgItemMaster() {
@@ -42,6 +43,16 @@ public class SaveItemMasterRequestDTO extends BaseDTO{
     public void setIsCreating(boolean isCreating) {
         this.isCreating = isCreating;
     }
+
+    public boolean isIsActivate() {
+        return isActivate;
+    }
+
+    public void setIsActivate(boolean isActivate) {
+        this.isActivate = isActivate;
+    }
+    
+    
     
     @Override
     public boolean validate() throws Exception {

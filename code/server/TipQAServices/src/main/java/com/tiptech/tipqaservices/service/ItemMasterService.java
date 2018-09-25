@@ -1,4 +1,4 @@
-// LINT_TAG EDBC56515C8FCA7D64BB0B6FFFFF8990A36D90F755447FD1690E949C6B90E049
+// LINT_TAG 69C2E936037466174AC58FF5562E9D19B663BCE3BCD042CBBE742610065B53E2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -10,6 +10,7 @@ import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.GProcessCodesDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.domain.GAltItem;
+import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GPnToOperation;
 import com.tiptech.tipqadatamodel.domain.GProcessCodes;
@@ -117,7 +118,7 @@ public class ItemMasterService {
     
     
     public GetItemMasterQueryResponseDTO getItemMasterQueryResult(GetItemMasterQueryRequestDTO request){
-        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         GetItemMasterQueryResponseDTO response = itemDAO.getItemMasterQueryResult(request, businessUnitList);
         return response;
     }
@@ -168,6 +169,7 @@ public class ItemMasterService {
                             itemMasterRecord.setDateModified(dateUtils.getCurrentDBDate());
                             itemMasterRecord.setWhoModified(userInfo.getLoginId());
                             itemDAO.saveOrUpdateItemMaster(itemMasterRecord, false);
+                            this.performItemMasterSynchronization(itemMasterRecord);
                         }
                         else{
                             return response;                   
@@ -184,12 +186,33 @@ public class ItemMasterService {
         return response;
     }
     
-    public SaveItemMasterRequestDTO deleteItemMasterRecord(SaveItemMasterRequestDTO req) throws IllegalAccessException, InvocationTargetException, SQLException, Exception{
+    private void performItemMasterSynchronization(GItemMaster currentRecord){
+        GBusinessUnit buObj = businessUnitDAO.getGBusinessUnit(currentRecord.getBusinessUnit());
+        if(buObj.getBuIsMasterBu().equals("F") && !buObj.getParentBu().equals(buObj.getBusinessUnit()) && buObj.getAllowMassUpdateItemMaster().equals("T")){
+            List<String> businessUnitList = businessUnitService.getChildBusinessUnits(userInfo.getBusinessUnit());
+            List<GItemMaster> allItemMasterFromCBU = itemDAO.getItemMasterListFromAllCBUByPn(businessUnitList, currentRecord.getPartNumber());
+            if(!isNull(allItemMasterFromCBU)){
+                for(GItemMaster itemMaster: allItemMasterFromCBU){
+                    itemMaster.setPartGroup(currentRecord.getPartGroup());
+                    itemMaster.setInvCode(currentRecord.getInvCode());
+                    itemMaster.setDrawingNumber(currentRecord.getDrawingNumber());
+                    itemDAO.saveOrUpdateItemMaster(itemMaster, false);
+                }
+            }
+        }
+    }
+    
+    public SaveItemMasterRequestDTO activateDeactivateItemMasterRecord(SaveItemMasterRequestDTO req) throws IllegalAccessException, InvocationTargetException, SQLException, Exception{
         SaveItemMasterRequestDTO response = new SaveItemMasterRequestDTO();
         GItemMaster request = req.getgItemMaster();
         request.setDateModified(dateUtils.getCurrentDBDate());
         request.setWhoModified(userInfo.getLoginId());
-        request.setRStatus("I");
+        if(req.isIsActivate()){
+            request.setRStatus("A");
+        }
+        else{
+            request.setRStatus("I");
+        }
         itemDAO.saveOrUpdateItemMaster(request, false);
         return response;
     }

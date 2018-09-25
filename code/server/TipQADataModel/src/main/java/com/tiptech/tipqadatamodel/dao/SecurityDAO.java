@@ -1,4 +1,4 @@
-// LINT_TAG 3F5A19D9BD070CFD511192B8A67153620CD65484C632E270D9DB6067DB7630A6
+// LINT_TAG 89F7D4ADC0A6E92F68F664D4DDB3E7D720C5AC38ECF1CA3DF9953EAA30E861D9
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcIdSupplierRel;
@@ -9,7 +9,6 @@ import com.tiptech.tipqadatamodel.domain.IpPwadmin;
 import com.tiptech.tipqadatamodel.domain.NcPwadmin;
 import com.tiptech.tipqadatamodel.domain.SnPwadmin;
 import com.tiptech.tipqadatamodel.dto.AcMenuItemDTO;
-import com.tiptech.tipqadatamodel.dto.AcMenuItemListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GridConfigAccessDTO;
 import com.tiptech.tipqadatamodel.dto.MenuAccessDataDTO;
 import com.tiptech.tipqadatamodel.dto.MenuItemAccessSaveDTO;
@@ -199,10 +198,10 @@ public class SecurityDAO extends BaseDAO {
             if(row[1] != null){
                 bd = ((BigDecimal) row[1]);
                 menuItemDTO.setAcModuleAccessPk(bd.longValue());
-            }
-            else
+            } else {
                 menuItemDTO.setAcModuleAccessPk(-1);
-            
+            }
+
             bd = ((BigDecimal) row[2]);
             menuItemDTO.setMenuId(bd.longValue());
             menuItemDTO.setMenuItem((String) row[3]);
@@ -217,10 +216,10 @@ public class SecurityDAO extends BaseDAO {
             if(row[10] != null){
                  bd = ((BigDecimal) row[10]);
                 menuItemDTO.setAcGtsn(bd.longValue());
-            }
-            else
+            } else {
                 menuItemDTO.setAcGtsn(0);
-            
+            }
+
             bd = ((BigDecimal) row[11]);
             menuItemDTO.setModuleSeq(bd.longValue());
             menuItemList.add(menuItemDTO);
@@ -232,7 +231,6 @@ public class SecurityDAO extends BaseDAO {
         Transaction transaction = null;
         Session session = sessionFactory.openSession();
         List<MenuItemAccessSaveDTO> menuItemChanges = new ArrayList<MenuItemAccessSaveDTO>();
-        long accessModulePk = -1;
         try {
             transaction = session.beginTransaction();
             transaction.setTimeout( 1000 );
@@ -319,7 +317,6 @@ public class SecurityDAO extends BaseDAO {
     public NcPwadmin saveOrUpdateNonConformanceModule(NcPwadmin ncPwAdmin) {
         Transaction transaction = null;
         Session session = sessionFactory.openSession();
-        boolean isSuccess = false;
         try {
             transaction = session.beginTransaction();
             transaction.setTimeout( 1000 );
@@ -331,14 +328,12 @@ public class SecurityDAO extends BaseDAO {
             }
             transaction.commit();
             session.close();
-            isSuccess = true;
         } catch ( Exception e ) {
             if ( transaction != null ) {
                 transaction.rollback();
             }
 
             session.close();
-            isSuccess = false;
             throw e;
         }
 

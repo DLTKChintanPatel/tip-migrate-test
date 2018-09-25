@@ -1,3 +1,4 @@
+// LINT_TAG 4A9DC262218224C8012D518513570E8092C3B42102AD0B7D4927F9AA3918DE15
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -5,6 +6,7 @@
  */
 package com.tiptech.tipqadatamodel.dto;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
@@ -18,6 +20,8 @@ import java.util.Date;
  */
 public class GetItemMasterQueryRequestDTO extends BaseRequestDTO{
 
+    @JsonProperty("RStatus")
+    private String RStatus;
     private String partNumber;
     private String partDesc;
     private String commRefNum;
@@ -920,6 +924,13 @@ public class GetItemMasterQueryRequestDTO extends BaseRequestDTO{
     public void setEmailReceipt(String emailReceipt) {
         this.emailReceipt = emailReceipt;
     }
-    
+
+    public String getRStatus() {
+        return RStatus;
+    }
+
+    public void setRStatus(String RStatus) {
+        this.RStatus = RStatus;
+    }
     
 }

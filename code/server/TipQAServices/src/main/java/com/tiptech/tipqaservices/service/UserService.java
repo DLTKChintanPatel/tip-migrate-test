@@ -1,4 +1,4 @@
-// LINT_TAG 9FB09D4A47775C3BA0AABC5483CE9ABCFEA43A2E964D0709737C1037C3FF467C
+// LINT_TAG ED4E29A13EFB25AD77041A7664550C445B59D81E592E3BDE5F075F3A6FF32AED
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -56,6 +56,7 @@ import com.tiptech.tipqaservices.enums.AccessPrivilege;
 import com.tiptech.tipqadatamodel.util.EnumTypes.APPLICATION_ID;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.UserPref;
+import com.tiptech.tipqaservices.dto.OtherUserChangePasswordRequestDTO;
 import com.tiptech.tipqaservices.dto.TestInspectListRequestDTO;
 import com.tiptech.tipqaservices.dto.ValidateUserSkillsResponseDTO;
 import static com.tiptech.tipqaservices.service.LicenseService.TARGET_TIPQA_VERSION;
@@ -821,7 +822,33 @@ public class UserService {
         return allowDenyMap;
     }
     
-    public UserChangePasswordResponseDTO changepassword(UserChangePasswordRequestDTO userLoginRequestDTO, boolean isPortal) {
+    public UserChangePasswordResponseDTO changeOtherUserPassword(OtherUserChangePasswordRequestDTO request) {
+        UserChangePasswordResponseDTO userChangePasswordResponseDTO = new UserChangePasswordResponseDTO();
+        String strPwErrorMessage = null;
+        AcIds acIds = businessUnitDAO.getAcIds(request.getLoginId());
+        if(request.getPassword() == null || request.getNewpassword() == null || request.getConfirmpassword() == null){
+            strPwErrorMessage = "ALL_FIELDS_ARE_REQUIRED";
+        } else if(!validate(request.getLoginId(), request.getPassword(), acIds)) {
+                strPwErrorMessage = "INVALID_LOGINID_PASSWORD";
+        }
+        
+        if(StringHelper.isNullorEmpty(strPwErrorMessage)) {
+            UserChangePasswordRequestDTO userChangePasswordRequestDTO = new UserChangePasswordRequestDTO();
+            userChangePasswordRequestDTO.setLoginId(request.getLoginIdToChangePassword());
+            userChangePasswordRequestDTO.setPassword(request.getNewpassword());
+            userChangePasswordRequestDTO.setNewpassword(request.getNewpassword());
+            userChangePasswordRequestDTO.setConfirmpassword(request.getConfirmpassword());
+            
+            userChangePasswordResponseDTO = changepassword(userChangePasswordRequestDTO, true, true, request.getChgPwNextLogin());
+        } else {
+            userChangePasswordResponseDTO.setMessage(strPwErrorMessage);
+            userChangePasswordResponseDTO.setIsSuccess(false);
+        }
+        
+        return userChangePasswordResponseDTO;
+    }
+    
+    public UserChangePasswordResponseDTO changepassword(UserChangePasswordRequestDTO userLoginRequestDTO, boolean isPortal, boolean changingOtherPassword, String chgPwNextLogin) {
         if (isNull(userLoginRequestDTO)) {
             throw new IllegalArgumentException(DebugUtility.objToString(userLoginRequestDTO, UserChangePasswordRequestDTO.class));
         }
@@ -841,23 +868,23 @@ public class UserService {
         userChangePasswordResponseDTO.setMessage(strPwErrorMessage);
         if(password == null || newpassword == null || confirmpassword == null){
             strPwErrorMessage = "ALL_FIELDS_ARE_REQUIRED";
-        }
-        else if (!validate(loginId, password, acIds)) {
-            strPwErrorMessage = "INVALID_LOGINID_PASSWORD";
+        } else if (!changingOtherPassword && !validate(loginId, password, acIds)) {
+                strPwErrorMessage = "INVALID_LOGINID_PASSWORD";
         } else if (!(newpassword.equals(confirmpassword))) {
             strPwErrorMessage = "PASSWORD_DOES_NOT_MATCH";
         } else if (newpassword.isEmpty() || password.isEmpty()) {
             strPwErrorMessage = "PASSWORD_EMPTY_ERROR";
-        } else if (newpassword.equalsIgnoreCase(password)) {
+        } else if (!changingOtherPassword && newpassword.equalsIgnoreCase(password)) {
             strPwErrorMessage = "PASSWORD_SAME_AS_CURRENT_ONE";
         } else {
 
             GSetup gSetup = gSetupDAO.getGSetup();
-            
+
             if (gSetup.getPasswdMinLength() > 0 && newpassword.length() < gSetup.getPasswdMinLength()) {
                 strPwErrorMessage = "PASSWORD_LESSTHAN_REQUIRED_LENGTH";
             }
             if (strPwErrorMessage == null && "T".equals(gSetup.getPasswdDiffAlias()) && password.equalsIgnoreCase(acIds.getLoginidAlias())) {
+                //may be here we should use new password
                 strPwErrorMessage = "PASSWORD_SAME_AS_ALIAS";
             }
             if (strPwErrorMessage == null && gSetup.getPasswdMinAge() > 0 ) {
@@ -914,8 +941,13 @@ public class UserService {
                 }
             }
         }
+            
         if (strPwErrorMessage == null) {
-            final Boolean result = userDAO.UpdatePassword(loginId, hashedPassword, newPasswordSalt);
+            String whoModified = loginId;
+            if(changingOtherPassword) {
+                whoModified = userInfo.getLoginId();
+            }
+            final Boolean result = userDAO.UpdatePassword(loginId, hashedPassword, newPasswordSalt, whoModified, chgPwNextLogin);
             if (result) {
                 userChangePasswordResponseDTO.setIsSuccess(true);
                 userChangePasswordResponseDTO.setMessage("SUCCESS");
