@@ -1,4 +1,4 @@
-// LINT_TAG 43E64FB40E651668544EA1B2572345683F3682C490A9380B25B73A175E5906F4
+// LINT_TAG 52C3B8174991C4950692E63558F0DA76EA141A30A5369DA757E9AA9C221D89A1
 'use strict';
 import $log from 'hlog';
 import ItemMasterController from '../itemMaster.controller';
@@ -80,7 +80,7 @@ class ItemMasterIntegration extends ItemMasterController {
     manageScreenAccess () {
         this.isScreenReadOnly = false;
         this.itemmasterdomain.saveDataDisable = this.itemmasterdomain.modifiedItemMasterRecord ? false : true;
-        if ( this.itemmasterdomain.accessType != "E" || ( this.itemMasterRecord && this.itemMasterRecord.businessUnit != this.userData.businessUnit ) ) {
+        if ( this.itemmasterdomain.accessType != "E" || (this.itemMasterRecord.businessUnit != this.userData.businessUnit || this.itemMasterRecord.RStatus != "A") ) {
             this.isScreenReadOnly = true;
             this.itemmasterdomain.deleteDisable = true
             if(this.itemmasterdomain.accessType != "E"){

@@ -1,4 +1,4 @@
-// LINT_TAG BA4FADFF04FD2A8B8CD76605046AA4B96669ACDC3E0C9984FCEA4F62561C3BA5
+// LINT_TAG 91C4DF645B23E2FFEF29170572F8EF6AE708AA3B78B490CE696A158D78349401
 'use strict';
 
 class loginIdListService {
@@ -102,17 +102,30 @@ class loginIdListService {
     }
 
     dateToFrmtDate(dateObj) {
-        let date = new Date(dateObj);
-        var str = "" + (date.getMonth() + 1);
-        var pad = "00";
-        var month = pad.substring(0, pad.length - str.length) + str;
-        str = "" + date.getDate();
-        var day = pad.substring(0, pad.length - str.length) + str;
-        pad = "0000";
-        str = "" + date.getFullYear();
-        var year = pad.substring(0, pad.length - str.length) + str;
-        let frmtDate = (month + '/' + day + '/' +  year);
-        return frmtDate;
+        if ( dateObj ) {
+            let date = new Date( dateObj );
+            let str = "" + ( date.getMonth() + 1 );
+            let pad = "00";
+            let month = pad.substring( 0, pad.length - str.length ) + str;
+            str = "" + date.getDate();
+            let day = pad.substring( 0, pad.length - str.length ) + str;
+            pad = "0000";
+            str = "" + date.getFullYear();
+            let year = pad.substring( 0, pad.length - str.length ) + str;
+            pad = "00";
+            str = "" + date.getHours();
+            let hours = pad.substring( 0, pad.length - str.length ) + str;
+            str = "" + date.getMinutes();
+            let minutes = pad.substring( 0, pad.length - str.length ) + str;
+            str = "" + date.getSeconds();
+            let seconds = pad.substring( 0, pad.length - str.length ) + str;
+            let amOrPm = hours >= 12 ? ' pm' : ' am';
+
+            let frmtDate = ( month + '/' + day + '/' + year + " " + hours + ":" + minutes + ":" + seconds + amOrPm);
+            return frmtDate;
+        } else {
+            return null;
+        }
     }
 
 

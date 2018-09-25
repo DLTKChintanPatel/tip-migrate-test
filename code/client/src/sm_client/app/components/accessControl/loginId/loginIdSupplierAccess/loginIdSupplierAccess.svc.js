@@ -1,3 +1,4 @@
+// LINT_TAG 13C59FAB3E595C80CC5D484B6B828D435F62270AF56A1AE9A892D04D3C55C688
 'use strict';
 
 class loginIdSupplierAccessService {
@@ -6,12 +7,61 @@ class loginIdSupplierAccessService {
     }
 
     getListGridColumns(lang){
-        let self = this;
         let columns = [
             {
                 alignment: 'center',
                 dataField: 'isDefault',
-                caption: lang.DEFAULT
+                caption: lang.DEFAULT,
+                allowEditing: false,
+                calculateCellValue: data => data.isDefault === 'T'
+            },
+            {
+                alignment: 'center',
+                dataField: 'supplier',
+                caption: lang.SUPPLIER,
+                allowEditing: false
+            },
+            {
+                alignment: 'center',
+                dataField: 'supplierName',
+                caption: lang.SUPPLIER_NAME,
+                allowEditing: false
+            },
+            {
+                alignment: 'center',
+                dataField: 'siteCode',
+                caption: lang.SITE_CODE,
+                allowEditing: false
+            },
+            {
+                alignment: 'center',
+                dataField: 'whoModified',
+                caption: lang.REVISED_BY,
+                allowEditing: false
+            },
+            {
+                alignment: 'center',
+                dataField: 'dateModified',
+                caption: lang.DATE_REVISED,
+                allowEditing: false,
+                calculateCellValue: data => this.dateToFrmtDate(data.dateModified)
+            }
+        ];
+        return columns;
+    }
+
+    getHistoryGridColumns(lang) {
+        const columns = [
+            {
+                alignment: 'center',
+                dataField: 'whoModified',
+                caption: lang.REVISED_BY
+            },
+            {
+                alignment: 'center',
+                dataField: 'dateModified',
+                caption: lang.DATE_REVISED,
+                calculateCellValue: data => this.dateToFrmtDate(data.dateModified)
             },
             {
                 alignment: 'center',
@@ -25,18 +75,48 @@ class loginIdSupplierAccessService {
             },
             {
                 alignment: 'center',
-                dataField: 'whoModified',
-                caption: lang.REVISED_BY
+                dataField: 'siteCode',
+                caption: lang.SITE_CODE
             },
             {
                 alignment: 'center',
-                dataField: 'dateModified',
-                caption: lang.DATE_REVISED,
-                calculateCellValue: function (data) {
-                    return self.dateToFrmtDate(data.dateLastLoggedIn);
-                }
+                dataField: 'recordStatus',
+                caption: lang.RECORD_STATUS
             }
         ];
+
+        return columns;
+    }
+
+    getAllBusinessUnitsGridColumns(lang) {
+        const columns = [
+            {
+                alignment: 'center',
+                dataField: 'businessUnit',
+                caption: lang.BUSINESS_UNIT
+            },
+            {
+                alignment: 'center',
+                dataField: 'allowBuAccess',
+                caption: lang.ALLOW_ACCESS
+            },
+            {
+                alignment: 'center',
+                dataField: 'supplier',
+                caption: lang.SUPPLIER
+            },
+            {
+                alignment: 'center',
+                dataField: 'supplierName',
+                caption: lang.SUPPLIER_NAME
+            },
+            {
+                alignment: 'center',
+                dataField: 'siteCode',
+                caption: lang.SITE_CODE
+            }
+        ];
+
         return columns;
     }
 
@@ -59,6 +139,19 @@ class loginIdSupplierAccessService {
             .getLoginIdSupplierAccess(params)
             .then(result => result.data);
     }
+
+    getLoginIdSupplierAccessAuditTrail(params) {
+        return this.dataService
+            .getLoginIdSupplierAccessAuditTrail(params)
+            .then(result => result.data);
+    }
+
+    getLoginIdSupplierAccessAllBusinessUnits(params) {
+        return this.dataService
+            .getLoginIdSupplierAccessAllBusinessUnits(params)
+            .then(result => result.data);
+    }
+
 
     static factory ( dataService ) {
         return new loginIdSupplierAccessService( dataService );

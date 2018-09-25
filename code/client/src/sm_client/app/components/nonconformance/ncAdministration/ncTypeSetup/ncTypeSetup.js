@@ -1,4 +1,4 @@
-// LINT_TAG 910143870C930D6412DC7632798ABA0AE11BCA0D64FA31BC412A497628AC0A19
+// LINT_TAG 1B4F4F94B491A64B42A6CC5B1BAE79CCF7219FC8332558CD3553FF748567F054
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -16,13 +16,13 @@ import ncTypeSetupNcTypeList from './ncTypeSetupNcTypeList/ncTypeSetupNcTypeList
 import ncTypeSetupCodeUsage from './ncTypeSetupCodeUsage/ncTypeSetupCodeUsage';
 import ncTypeSetupPopup from './ncTypeSetupPopup/ncTypeSetupPopup';
 import ncTypeSetupValidation from './ncTypeSetupValidation/ncTypeSetupValidation';
-// import ncTypeSetupVoidRevReassign from './ncTypeSetupVoidRevReassign/ncTypeSetupVoidRevReassign';
+import ncTypeSetupVoidRevReassign from './ncTypeSetupVoidRevReassign/ncTypeSetupVoidRevReassign';
 // import ncTypeSetupApprovalGroup from './ncTypeSetupApprovalGroup/ncTypeSetupApprovalGroup';
 // import ncTypeSetupTaskPlanTemplate from './ncTypeSetupTaskPlanTemplate/ncTypeSetupTaskPlanTemplate';
 // import ncTypeSetupCATypeRelation from './ncTypeSetupCATypeRelation/ncTypeSetupCATypeRelation';
 // import ncTypeSetupProcessReportTypeRelation from './ncTypeSetupProcessReportTypeRelation/ncTypeSetupProcessReportTypeRelation';
 // import ncTypeSetupComments from './ncTypeSetupComments/ncTypeSetupComments';
-// import ncTypeSetupEscalation from './ncTypeSetupEscalation/ncTypeSetupEscalation';
+import ncTypeSetupEscalation from './ncTypeSetupEscalation/ncTypeSetupEscalation';
 // import ncTypeSetupHistory from './ncTypeSetupHistory/ncTypeSetupHistory';
 
 let nctypesetup = angular.module( 'app.nctypesetup', [
@@ -35,13 +35,13 @@ let nctypesetup = angular.module( 'app.nctypesetup', [
     ncTypeSetupCodeUsage.name,
 	ncTypeSetupPopup.name,
     ncTypeSetupValidation.name,
-    // ncTypeSetupVoidRevReassign.name,
+    ncTypeSetupVoidRevReassign.name,
     // ncTypeSetupApprovalGroup.name,
     // ncTypeSetupTaskPlanTemplate.name,
     // ncTypeSetupCATypeRelation.name,
     // ncTypeSetupProcessReportTypeRelation.name,
     // ncTypeSetupComments.name,
-    // ncTypeSetupEscalation.name,
+    ncTypeSetupEscalation.name,
     // ncTypeSetupHistory.name
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{

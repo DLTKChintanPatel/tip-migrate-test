@@ -1,4 +1,4 @@
-// LINT_TAG A35F36CBDC5F184CF9F0010E928F7DB1CDDCB43241DD46DEC939CF586D99A147
+// LINT_TAG 825010EF4DF47B181C5777F9933EC370CBE1E8865C5121C101BE019B114218BD
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2484,7 +2484,19 @@ class AppController extends ComponentController {
                         ]
                     },
                     {
-                        "menuName": "Reports"//TODO: need to cahange as lang.Server_Menu_Key_Name
+                        "menuName": "Reports",//TODO: need to cahange as lang.Server_Menu_Key_Name
+                        "ul": [
+                            {
+                                "li": [
+                                    {
+                                        "isVisible": this.userCanViewPage('NCfrmNcParetoRpt119'),
+                                        "name": "NC Pareto",
+                                        "url": "app.ncreports.ncreportspareto",
+                                        "accessType": this.userData.menuAccessMap["NCfrmNcParetoRpt119"] ? this.userData.menuAccessMap["NCfrmNcParetoRpt119"].accessType : "N"
+                                    }
+                                ]
+                            }
+                        ]
                     },
                     {
                         "menuName": lang.ADMINISTRATION,

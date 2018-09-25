@@ -1,4 +1,4 @@
-// LINT_TAG 7E714D791664E6960CE99D54691C0257881B9511B0DEF7BC5E733177FD0B2B65
+// LINT_TAG 3C153A33EAA625930503B7A5694895D46763F4C6E7F9EF65857CC0852DA7C0EA
 'use strict';
 import $log from 'hlog';
 import ItemMasterController from '../itemMaster.controller';
@@ -115,10 +115,8 @@ class ItemMasterControl extends ItemMasterController {
     manageScreenAccess () {
         this.isScreenReadOnly = false;
         this.itemmasterdomain.saveDataDisable = this.itemmasterdomain.modifiedItemMasterRecord ? false : true;
-        if ( this.itemmasterdomain.accessType != "E" || ( this.itemMasterRecord && this.itemMasterRecord.businessUnit != this.userData.businessUnit ) ) {
+        if ( this.itemmasterdomain.accessType != "E" || (this.itemMasterRecord.businessUnit != this.userData.businessUnit || this.itemMasterRecord.RStatus != "A") ) {
             this.isScreenReadOnly = true;
-            $('#reasonForHoldCurrentRecord').attr('contenteditable',!this.isScreenReadOnly);
-            this.itemHoldControlAttachSettings.isViewOnly = this.isScreenReadOnly
             this.itemmasterdomain.deleteDisable = true
             if(this.itemmasterdomain.accessType != "E"){
                 this.itemmasterdomain.createNewDisable = true

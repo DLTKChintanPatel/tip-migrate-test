@@ -1,3 +1,4 @@
+// LINT_TAG 1C0B431601584BEA025076C622B391DB68DF5D75B4F87ED82ACCDFF72411046D
 'use strict';
 import $log from 'hlog';
 import WorkOrderTypeController from '../workOrderType.controller'

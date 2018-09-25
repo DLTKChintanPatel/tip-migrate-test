@@ -1,4 +1,4 @@
-// LINT_TAG FEBEBDD161B5D903E299613736D2197381AA0F3CE55C1A3AB467AC1FE1FD1462
+// LINT_TAG 7264D9E18CE1FBE77F617F2F5B1CFB607CC188E6B274B66AB85722A7134DC517
 'use strict';
 import $log from 'hlog';
 import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumberFindForm.controller';

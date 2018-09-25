@@ -1,4 +1,4 @@
-// LINT_TAG 1ABB0BC2B7F036493EF34DC9233C9B3A6344395657519082ACFCDBA91B91A50C
+// LINT_TAG 3A1D262B381D7BD8CFB2A72ABFB4BEE9CD80E942B516AA762293A33F666A5E36
 'use strict';
 
 class LoginIdDetailsService {
@@ -20,6 +20,228 @@ class LoginIdDetailsService {
             }
         ];
         return columns;
+    }
+
+    getMemoText ( request ) {
+        return this.dataService.getMemo( request ).then( result => result.data );
+    }
+
+    getLoginIdData(params) {
+        return this.dataService.getLoginIdData(params).then(result => result.data);
+    }
+
+    clearFailedLoginCount(params) {
+        return this.dataService.clearFailedLoginCount(params).then(result => result.data);
+    }
+
+    getLoginIdCountryCodeAuditTrail(params) {
+        return this.dataService.getLoginIdCountryCodeAuditTrail(params).then(result => result.data);
+    }
+
+    getLoginIdAuditTrail(params) {
+        return this.dataService.getLoginIdAuditTrail(params).then(result => result.data);
+    }
+
+    getCountryCodeAuditTrailGridColumns(lang){
+        let self = this;
+        let columns = [
+            {            
+                alignment: 'center',
+                dataField: 'whoModified',
+                caption: lang.REVISED_BY
+            },
+            {            
+                alignment: 'center',
+                dataField: 'dateModified',
+                caption: lang.DATE_REVISED,
+                calculateCellValue: function (data) {
+                    return self.dateToFrmtDate(data.dateModified);
+                }
+            },
+            {            
+                alignment: 'center',
+                dataField: 'countryCode',
+                caption: lang.COUNTRY_CODE
+            },
+            {            
+                alignment: 'center',
+                dataField: 'countryName',
+                caption: lang.COUNTRY_NAME
+            },
+            {            
+                alignment: 'center',
+                dataField: 'recordStatus',
+                caption: lang.RECORD_STATUS
+            }
+        ];
+        return columns;
+    }
+
+    getLoginIdAuditTrailGridColumns(lang){
+        let self = this;
+        let columns = [
+            {            
+                alignment: 'center',
+                dataField: 'revision',
+                caption: lang.REVISION
+            },
+            {            
+                alignment: 'center',
+                dataField: 'loginid',
+                caption: lang.LOGIN_ID
+            },
+            {            
+                alignment: 'center',
+                dataField: 'loginidAlias',
+                caption: lang.LOGIN_ID_ALIAS
+            },
+            {            
+                alignment: 'center',
+                dataField: 'firstname',
+                caption: lang.FIRST_NAME
+            },
+            {            
+                alignment: 'center',
+                dataField: 'firstInitial',
+                caption: lang.FIRST_INITIAL
+            },
+            {            
+                alignment: 'center',
+                dataField: 'lastname',
+                caption: lang.LAST_NAME
+            },
+            {            
+                alignment: 'center',
+                dataField: 'phone',
+                caption: lang.PHONE_NUMBER
+            },
+            {            
+                alignment: 'center',
+                dataField: 'phoneExtension',
+                caption: lang.PHONE_EXTENSION
+            },
+            {            
+                alignment: 'center',
+                dataField: 'inspStampId',
+                caption: lang.INSPECTION_STAMP
+            },
+            {            
+                alignment: 'center',
+                dataField: 'email',
+                caption: lang.EMAIL
+            },
+            {            
+                alignment: 'center',
+                dataField: 'receiveAmEmail',
+                caption: lang.RECEIVE_AM_EMAIL
+            },
+            {            
+                alignment: 'center',
+                dataField: 'receiveCaEmail',
+                caption: lang.RECEIVE_CA_EMAIL
+            },
+            {            
+                alignment: 'center',
+                dataField: 'receiveChEmail',
+                caption: lang.RECEIVE_CH_EMAIL
+            },
+            {            
+                alignment: 'center',
+                dataField: 'receiveNcEmail',
+                caption: lang.RECEIVE_NC_EMAIL
+            },
+            {            
+                alignment: 'center',
+                dataField: 'receiveSprEmail',
+                caption: lang.RECEIVE_SPR_EMAIL
+            },
+            {            
+                alignment: 'center',
+                dataField: 'receiveTmEmail',
+                caption: lang.RECEIVE_TM_EMAIL
+            },
+            {            
+                alignment: 'center',
+                dataField: 'failedLogins',
+                caption: lang.FAILED_LOGIN_COUNT
+            },
+            {            
+                alignment: 'center',
+                dataField: 'chgPwNextLogin',
+                caption: lang.FORCE_CHANGE_NEXT_LOGIN
+            },
+            {            
+                alignment: 'center',
+                dataField: 'whoModified',
+                caption: lang.REVISED_BY
+            },
+            {            
+                alignment: 'center',
+                dataField: 'dateModified',
+                caption: lang.DATE_REVISED,
+                calculateCellValue: function (data) {
+                    return self.dateToFrmtDate(data.dateModified);
+                }
+            },
+            {            
+                alignment: 'center',
+                dataField: 'isTextRevised',
+                caption: lang.TEXT_REVISED
+            },
+            {            
+                alignment: 'center',
+                dataField: 'rstatus',
+                caption: lang.ACTIVE_STATUS
+            },
+            {            
+                alignment: 'center',
+                dataField: 'passwordChged',
+                caption: lang.IS_PASSWORD_CHANGED
+            },
+            {            
+                alignment: 'center',
+                dataField: 'personnelId',
+                caption: lang.PERSONEL_ID
+            },
+            {            
+                alignment: 'center',
+                dataField: 'partBuyer',
+                caption: lang.BUYER
+            },
+            {            
+                alignment: 'center',
+                dataField: 'partPlanner',
+                caption: lang.PLANNER
+            }
+        ];
+        return columns;
+    }
+
+    dateToFrmtDate(dateObj) {
+        if ( dateObj ) {
+            let date = new Date( dateObj );
+            let str = "" + ( date.getMonth() + 1 );
+            let pad = "00";
+            let month = pad.substring( 0, pad.length - str.length ) + str;
+            str = "" + date.getDate();
+            let day = pad.substring( 0, pad.length - str.length ) + str;
+            pad = "0000";
+            str = "" + date.getFullYear();
+            let year = pad.substring( 0, pad.length - str.length ) + str;
+            pad = "00";
+            str = "" + date.getHours();
+            let hours = pad.substring( 0, pad.length - str.length ) + str;
+            str = "" + date.getMinutes();
+            let minutes = pad.substring( 0, pad.length - str.length ) + str;
+            str = "" + date.getSeconds();
+            let seconds = pad.substring( 0, pad.length - str.length ) + str;
+            let amOrPm = hours >= 12 ? ' pm' : ' am';
+
+            let frmtDate = ( month + '/' + day + '/' + year + " " + hours + ":" + minutes + ":" + seconds + amOrPm);
+            return frmtDate;
+        } else {
+            return null;
+        }
     }
     
 

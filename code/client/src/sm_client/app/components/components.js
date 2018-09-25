@@ -1,4 +1,4 @@
-// LINT_TAG AB78B91AA2A93A16C51BBCAD84401EFC7FFB28989A3983D7B2E7CA38E7D8D1FD
+// LINT_TAG 7DA5493F0DD284E8C8475EEAF46FA5600C3D1D30D633A6F439B897F0FE0B0DBE
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 import './nonconformance/nonconformance';
@@ -18,6 +18,7 @@ import './nonconformance/ncadministration/ncGeneral/factoryToDispositionRelation
 import './nonconformance/ncadministration/ncGeneral/dayOfWeek/dayOfWeek';
 import './nonconformance/ncadministration/ncTypeSetup/ncTypeSetup';
 import './nonconformance/ncadministration/ncProcessReportType/ncProcessReportType';
+import './nonconformance/ncadministration/ncReports/ncReports';
 import './transfer/transfer';
 import './dashboard/dashboard';
 import './auditprocess/auditprocess';
@@ -110,6 +111,7 @@ export default angular.module( 'app.components', [
     'app.workinstruction',
     'app.itemmaster',
     'app.ncprocessreporttype',
+    'app.ncreports',
     error.name,
     'angularjs-dropdown-multiselect',
     'app.accessControl'

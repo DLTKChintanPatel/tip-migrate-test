@@ -1,4 +1,4 @@
-// LINT_TAG 5F85F303D1D734CBAEFBA80A46D46441F9A92713AA7E904589E1EA542969BC50
+// LINT_TAG 607AEAA1C9650643A24FE9ACE7AE54D3A85E742B96FBAFFEE1F8694CFD2E2887
 'use strict';
 import $log from 'hlog';
 import ItemMasterController from '../itemMaster.controller';
@@ -98,7 +98,7 @@ class ItemMasterPartNumber extends ItemMasterController {
     manageScreenAccess () {
         this.isScreenReadOnly = false;
         this.itemmasterdomain.saveDataDisable = this.itemmasterdomain.modifiedItemMasterRecord ? false : true;
-        if ( this.itemmasterdomain.accessType != "E" || ( this.itemMasterRecord && this.itemMasterRecord.businessUnit != this.userData.businessUnit ) ) {
+        if ( this.itemmasterdomain.accessType != "E" || ( this.itemMasterRecord && (this.itemMasterRecord.businessUnit != this.userData.businessUnit || this.itemMasterRecord.RStatus != "A")) ) {
             this.isScreenReadOnly = true;
             this.itemmasterdomain.deleteDisable = true
             if(this.itemmasterdomain.accessType != "E"){
@@ -110,6 +110,7 @@ class ItemMasterPartNumber extends ItemMasterController {
             this.itemmasterdomain.createNewDisable = true
             this.itemmasterdomain.deleteDisable = true
         }
+        this.handleBUSynchronizationParam();
     }
 
     convertStringToBoolean ( property ) {
@@ -120,9 +121,21 @@ class ItemMasterPartNumber extends ItemMasterController {
         return property == true ? "T" : "F";
     }
 
+    handleBUSynchronizationParam(){
+        this.syncFieldEnabled = false;
+        if(this.userData.businessUnit != this.itemMasterRecord.businessUnit && this.itemMasterRecord.RStatus == "A" 
+            && this.userData.businessUnitObj.buIsMasterBu == "T" && this.itemmasterdomain.buObject.allowMassUpdateItemMaster == "T"
+            && this.itemmasterdomain.accessType == "E"){
+            this.syncFieldEnabled =  true;
+        }
+        else if(this.userData.businessUnit == this.itemMasterRecord.businessUnit && this.itemMasterRecord.RStatus == "A" && this.itemmasterdomain.accessType == "E"){
+            this.syncFieldEnabled =  true;
+        }
+    }
+
     updateDomainItemMasterObjectOnTabChange () {
         if ( this.itemMasterRecord ) {
-            if ( this.isDataModified && !this.isScreenReadOnly ) {
+            if ( this.isDataModified && (!this.isScreenReadOnly || this.syncFieldEnabled )) {
                 // this.assignBooleanFieldToStringProperty();
                 // this.itemMasterRecord.dateExpires = this.dateToFrmtDate( this.itemMasterRecord.dateExpires );
                 this.itemmasterdomain.modifiedItemMasterRecord = this.itemMasterRecord;
@@ -134,7 +147,7 @@ class ItemMasterPartNumber extends ItemMasterController {
     }
 
     dataChanged () {
-        if ( !this.dataLoading && !this.isScreenReadOnly ) {
+        if ( !this.dataLoading && (!this.isScreenReadOnly || this.syncFieldEnabled)) {
             this.isDataModified = true;
             this.itemmasterdomain.saveDataDisable = false;
             this.itemmasterdomain.createNewDisable = true;

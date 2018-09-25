@@ -1,3 +1,4 @@
+// LINT_TAG 13ACC0B0D964FF73CA37C671B8DEF0DF90EC53E8DC9BD0236E62C64BE3F215A2
 'use strict';
 import $log from 'hlog';
 import ncTypeSetupController from '../../ncTypeSetup.controller';
@@ -12,6 +13,8 @@ class ncTypeSetupCodeUsageGeneralController extends ncTypeSetupController {
         this.ncTypeSetupCodeUsageGeneralService = ncTypeSetupCodeUsageGeneralService;
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
+
+        this.preventDispUseIfReworkArray = ["N","M","P"];
     }
 }
 
