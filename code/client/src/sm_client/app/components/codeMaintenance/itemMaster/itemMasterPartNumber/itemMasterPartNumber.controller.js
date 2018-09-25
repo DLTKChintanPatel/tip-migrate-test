@@ -1,9 +1,16 @@
-// LINT_TAG D6AE28FE0806E12165737C31B52A6C7C19AEFE9FB4B0E1BD5308F0DA5E36AB85
+// LINT_TAG 44FEF39DABEAD36611B1B5172D6DBCB27A10E82577AC8E8D24ACA2103F166D73
 'use strict';
 import $log from 'hlog';
 import ItemMasterController from '../itemMaster.controller';
 import GridController from '../../../grid/grid.controller';
-import { openOperationFindForm } from '../../../common/operationFindForm/operationFindForm.controller';
+import { openProductGroupFindForm } from '../../../common/productGroupFindForm/productGroupFindForm.controller';
+import { openProductSubGroupFindForm } from '../../../common/productSubGroupFindForm/productSubGroupFindForm.controller';
+import { openRouteCodeFindForm } from '../../../common/routeCodeFindForm/routeCodeFindForm.controller';
+import { openPartGroupFindForm } from '../../../common/partGroupFindForm/partGroupFindForm.controller';
+import { openFactoryFindForm } from '../../../common/factoryFindForm/factoryFindForm.controller';
+import { openCommodityFindForm } from '../../../common/commodityFindForm/commodityFindForm.controller';
+import { openPartCriticalityFindForm } from '../../../common/partCriticalityFindForm/partCriticalityFindForm.controller'
+import { showInfoDrilldown } from '../../../common/infoDrilldownForm/infoDrilldownForm.controller'
 
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig } from '../../../grid/grid.controller';
 
@@ -48,6 +55,10 @@ class ItemMasterPartNumber extends ItemMasterController {
 
         $scope.$on( 'CREATE_NEW_RECORD', function ( event, arg ) {
             self.createNewRecord();
+            setTimeout( function () {
+                $("#partNumber").focus();
+            }, 300 );
+            
         } );
 
         $scope.$on( 'RECORD_CHANGED_OR_SAVED_OR_CANCELED', function ( event, arg ) {
@@ -62,6 +73,8 @@ class ItemMasterPartNumber extends ItemMasterController {
 
         this.isDataModified = false
         this.loadDataOnScreen();
+        this.getSnSetUp();
+        
     }
 
     loadDataOnScreen () {
@@ -85,7 +98,7 @@ class ItemMasterPartNumber extends ItemMasterController {
     manageScreenAccess () {
         this.isScreenReadOnly = false;
         this.itemmasterdomain.saveDataDisable = this.itemmasterdomain.modifiedItemMasterRecord ? false : true;
-        if ( this.itemmasterdomain.accessType != "E" || ( this.itemMasterRecord && this.itemMasterRecord.businessUnit != this.userData.businessUnit ) ) {
+        if ( this.itemmasterdomain.accessType != "E" || ( this.itemMasterRecord && (this.itemMasterRecord.businessUnit != this.userData.businessUnit || this.itemMasterRecord.RStatus != "A")) ) {
             this.isScreenReadOnly = true;
             this.itemmasterdomain.deleteDisable = true
             if(this.itemmasterdomain.accessType != "E"){
@@ -97,6 +110,7 @@ class ItemMasterPartNumber extends ItemMasterController {
             this.itemmasterdomain.createNewDisable = true
             this.itemmasterdomain.deleteDisable = true
         }
+        this.handleBUSynchronizationParam();
     }
 
     convertStringToBoolean ( property ) {
@@ -107,9 +121,21 @@ class ItemMasterPartNumber extends ItemMasterController {
         return property == true ? "T" : "F";
     }
 
+    handleBUSynchronizationParam(){
+        this.syncFieldEnabled = false;
+        if(this.userData.businessUnit != this.itemMasterRecord.businessUnit && this.itemMasterRecord.RStatus == "A" 
+            && this.userData.businessUnitObj.buIsMasterBu == "T" && this.itemmasterdomain.buObject.allowMassUpdateItemMaster == "T"
+            && this.itemmasterdomain.accessType == "E"){
+            this.syncFieldEnabled =  true;
+        }
+        else if(this.userData.businessUnit == this.itemMasterRecord.businessUnit && this.itemMasterRecord.RStatus == "A" && this.itemmasterdomain.accessType == "E"){
+            this.syncFieldEnabled =  true;
+        }
+    }
+
     updateDomainItemMasterObjectOnTabChange () {
         if ( this.itemMasterRecord ) {
-            if ( this.isDataModified && !this.isScreenReadOnly ) {
+            if ( this.isDataModified && (!this.isScreenReadOnly || this.syncFieldEnabled )) {
                 // this.assignBooleanFieldToStringProperty();
                 // this.itemMasterRecord.dateExpires = this.dateToFrmtDate( this.itemMasterRecord.dateExpires );
                 this.itemmasterdomain.modifiedItemMasterRecord = this.itemMasterRecord;
@@ -121,7 +147,7 @@ class ItemMasterPartNumber extends ItemMasterController {
     }
 
     dataChanged () {
-        if ( !this.dataLoading && !this.isScreenReadOnly ) {
+        if ( !this.dataLoading && (!this.isScreenReadOnly || this.syncFieldEnabled)) {
             this.isDataModified = true;
             this.itemmasterdomain.saveDataDisable = false;
             this.itemmasterdomain.createNewDisable = true;
@@ -135,6 +161,7 @@ class ItemMasterPartNumber extends ItemMasterController {
         this.itemmasterdomain.createNewDisable = true;
         this.itemMasterRecord = {};
         this.itemMasterRecord.RStatus = "A";
+        this.itemMasterRecord.rStatus = "A";
         this.itemMasterRecord.partNumber = "";
         this.itemMasterRecord.partRevision = "";
         this.itemMasterRecord.partDesc = "";
@@ -157,6 +184,7 @@ class ItemMasterPartNumber extends ItemMasterController {
         this.itemMasterRecord.drawingNumber = "";
         this.itemMasterRecord.mslLevel ='1';
         this.itemMasterRecord.timeControlledItem = "F";
+        this.itemMasterRecord.lifeCycleDuration = null;
         this.itemMasterRecord.traceBySerialNumber = "F";
         this.itemMasterRecord.traceByLotCode = "F";
         this.itemMasterRecord.traceByDateCode = "F";
@@ -165,11 +193,12 @@ class ItemMasterPartNumber extends ItemMasterController {
         this.itemMasterRecord.traceByHeatCode = "F";
         this.itemMasterRecord.traceByWorkOrder = "F";
         this.itemMasterRecord.traceByUid = "F";
+        this.itemMasterRecord.shelfLife = 0;
         this.itemMasterRecord.itemType = "E";
         this.itemMasterRecord.appliesToFracas = "F";
         this.itemMasterRecord.hazmatControlled = "F";
         this.itemMasterRecord.softwareRequired = "F";
-        this.itemMasterRecord.configurationRequried = "F";
+        this.itemMasterRecord.configurationRequired = "F";
         this.itemMasterRecord.msdsNumber = "";
         this.itemMasterRecord.softwareType = "N";
         this.itemMasterRecord.lineReplaceableUnit = "F";
@@ -181,8 +210,9 @@ class ItemMasterPartNumber extends ItemMasterController {
         this.itemMasterRecord.lastSerialNumberUsed = "";
         this.itemMasterRecord.endingSerialNumber = "";
         this.itemMasterRecord.patternNumber = "";
-        this.itemMasterRecord.prromptCustSnInfo = "F";
+        this.itemMasterRecord.promptCustSnInfo = "F";
         this.itemMasterRecord.allowQtyGreaterThanOne = "F";
+        this.itemMasterRecord.externallyManaged = "F";
         this.itemMasterRecord.manageByAssetNumber = "F";
         this.itemMasterRecord.allowSnSpecialChars = "F";
         this.itemMasterRecord.allowDupLlForAQty = "F";
@@ -203,13 +233,170 @@ class ItemMasterPartNumber extends ItemMasterController {
         this.itemMasterRecord.itemMake = "T";
         this.itemMasterRecord.itemBuy = "F";
         this.itemMasterRecord.itemCfeGfe = "F";
-        this.itemMasterRecord.riPlanningRequried = "F";
+        this.itemMasterRecord.riPlanningRequired = "F";
+        this.itemMasterRecord.inspRequired = "T";
+        this.itemMasterRecord.partIsOnHold = "F";
+        this.itemMasterRecord.released = "F";
         this.itemMasterRecord.dateModified = null;
         this.itemMasterRecord.whoModified = this.userData.loginId;
         this.itemMasterRecord.businessUnit = this.userData.businessUnit
         this.itemMasterRecord.gitemMasterPk = 0;
+        this.setSerialNumberUniquess();
         this.updateHeaderInfo( this.itemMasterRecord );
         this.dataChanged();
+    }
+
+    setSerialNumberUniquess(){
+        if(this.itemmasterdomain.snSetupObj){
+            let snSetupObj = this.itemmasterdomain.snSetupObj;
+            if(snSetupObj.snSetupObj.snUniqueOrSnPn == "P"){
+                this.itemMasterRecord.serialNumberUniqueness = "P"
+            }
+            else if(snSetupObj.snSetupObj.snUniqueOrSnPn == "S"){
+                this.itemMasterRecord.serialNumberUniqueness = "S"
+            }
+        }
+    }
+
+    openProdGroupFindForm(){
+        angular.element('#productGroupQuery').modal('show');
+        openProductGroupFindForm( this );
+    }
+    
+    productGroupFindFormGridClickOK ( selectedRow ) {
+        angular.element( '#productGroupQuery' ).modal( 'hide' );
+        if(selectedRow && selectedRow[0].productGroup){
+            this.itemMasterRecord.prodGroup = selectedRow[0].productGroup;
+            this.dataChanged();
+        }
+    }
+
+    productGroupFindFormClickCancel(){
+        angular.element( '#productGroupQuery' ).modal( 'hide' );
+    }
+
+    openProductSubGroupFindForm(){
+        angular.element("#productSubGroupQuery").modal('show');
+        openProductSubGroupFindForm( this );
+    }
+
+    productSubGroupFindFormGridClickOK( selectedRow ){
+        angular.element( '#productSubGroupQuery' ).modal( 'hide' );
+        if(selectedRow && selectedRow[0].productSubgroup){
+            this.itemMasterRecord.productSubgroup = selectedRow[0].productSubgroup;
+            this.dataChanged();
+        }
+    }
+
+    openRouteFindForm(){
+        angular.element( '#routeCodeQuery' ).modal( 'show' );
+        openRouteCodeFindForm( this );
+    }
+
+    routeCodeFindFormGridClickOK( selectedRow ){
+        angular.element( '#routeCodeQuery' ).modal( 'hide' );
+        if(selectedRow){
+            this.itemMasterRecord.routeCodeSn = selectedRow.routeCode;
+            this.itemMasterRecord.routeNumber = selectedRow.routeNumber;
+            this.dataChanged();
+        }
+    }
+
+    openPartGroupForm(){
+        angular.element( '#partGroupQuery' ).modal( 'show' );
+        openPartGroupFindForm( this );
+    }
+
+    partGroupFindFormGridClickOK( selectedRow ){
+        angular.element( '#partGroupQuery' ).modal( 'hide' );
+        if(selectedRow && selectedRow[0].partGroup){
+            this.itemMasterRecord.partGroup = selectedRow[0].partGroup;
+            this.dataChanged();
+        }
+    }
+
+    openFactoryForm(){
+        angular.element( '#factoryQuery' ).modal( 'show' );
+        openFactoryFindForm( this );
+    }
+    
+    factoryFindFormGridClickOK( selectedRow ){
+        angular.element( '#factoryQuery' ).modal( 'hide' );
+        if(selectedRow && selectedRow[0].factoryCode){
+            this.itemMasterRecord.factoryCode = selectedRow[0].factoryCode;
+            this.dataChanged();
+        }
+    }
+
+    factoryFindFormClickCancel(){
+        angular.element( '#factoryQuery' ).modal( 'hide' );
+    }
+
+    openCommodityCodeFindForm(){
+        angular.element( '#commodityQuery' ).modal( 'show' );
+        openCommodityFindForm( this );
+    }
+
+    commodityFindFormGridClickOK(selectedRow){
+        angular.element( '#commodityQuery' ).modal( 'hide' );
+        if(selectedRow && selectedRow[0].commRefNum){
+            this.itemMasterRecord.commRefNum = selectedRow[0].commRefNum;
+            this.dataChanged();
+        }
+    }
+
+    openPartCriticalityForm(){
+        openPartCriticalityFindForm(this);
+    }
+
+    partCriticalityFindFormGridClickOK(selectedRow){
+        if(selectedRow && selectedRow.partCriticalityCode){
+            this.itemMasterRecord.partCriticalityCode = selectedRow.partCriticalityCode;
+            this.dataChanged();
+        }
+    }
+
+    showInfoDrilldownFrom(fieldData, caption, type){
+        if ( !this.isNullOrEmpty( fieldData ) && type != null) {
+            let params = {
+                "drilldownValue": fieldData,
+                "businessUnit":   this.itemMasterRecord.businessUnit,
+                "drilldownType":  type
+            };
+            showInfoDrilldown(this, caption,  params)
+        }
+    }
+
+    getSnSetUp () {
+        if(!this.itemmasterdomain.snSetupObj){
+            this.itemMasterPartNumberService.getSnSetup().then( data =>{
+                if ( data.message ) {
+                    this.warningMessage = data.message;
+                    angular.element( "#warningMess" ).modal( 'show' );
+                } else {
+                    this.itemmasterdomain.snSetupObj = data.snSetup;
+                }
+            } );
+        }
+    }
+
+    validatePnWhenCreation(){
+        if(this.itemMasterRecord.partNumber && this.itemMasterRecord.gitemMasterPk == 0){
+            let params ={
+                businessUnit: this.itemMasterRecord.businessUnit,
+                partNumber: this.itemMasterRecord.partNumber
+            }
+            this.itemMasterPartNumberService.validatePartNum(params).then(data =>{
+                if(data.isValidPartNumber){
+                    this.warningMessage = this.vari[0].DUPLICATE_PART_NUMBER_EXIST
+                    angular.element( '#warningMess' ).modal( 'show' );
+                    this.clickOk = function(){ 
+                                    setTimeout( function () {
+                                    $("#partNumber").focus();
+                                }, 300 );}
+                }
+            })
+        }
     }
     
 
@@ -223,7 +410,7 @@ class ItemMasterPartNumber extends ItemMasterController {
                 if ( this.isDataModified || this.itemmasterdomain.modifiedItemMasterRecord ) {
                     event.preventDefault();
                     this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
-                    angular.element( '#itemMasterPnWarningModal' ).modal( 'show' );
+                    angular.element( '#warningMess' ).modal( 'show' );
                 } else {
                     this.updateDomainItemMasterObjectOnTabChange();
                 }

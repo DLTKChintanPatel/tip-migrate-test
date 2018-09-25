@@ -1,4 +1,4 @@
-// LINT_TAG 1C95FC9E3F736E0E0AF658601696362D68CAE1C48A50053028A12A3A2BE717D4
+// LINT_TAG D3FBAB73528661066FEF5C5BEAED2CBA73261406E608A4164CB1ABB9E4F1AB47
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -33,7 +33,12 @@ class ContractToProgramRelationController extends ComponentController {
                     angular.element('#generalContractProgramWarningModal').modal('show');
                 }
                 else {
-                    this.domain.contractProgramData = data.data.contractProgramData;
+                    if(data.data.contractProgramData){
+                        this.domain.contractProgramData = data.data.contractProgramData;
+                    }else{
+                        this.domain.contractProgramData = [];
+                    }
+                    
                     if (onClick) {
                         this.navigateToProgramCodeRelTab();
                     } else {

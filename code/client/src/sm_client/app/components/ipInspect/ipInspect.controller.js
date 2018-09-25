@@ -1,4 +1,4 @@
-// LINT_TAG 55AC6DF9ED53CE48BDBEAFB2000A7F09B4CFFBBBFD0966C482669C68D2DF11EA
+// LINT_TAG 90E71B4DC1E5F9F9571175A2D1D0F64A383974D8DDCAD2C93DBA8DD03A23B08E
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -2259,7 +2259,7 @@ class IpInspectController extends ComponentController {
 
     selectOperationFind ( rowData ) {
         angular.element( '#operationQuery' ).modal( 'hide' );
-        this.newRec.operation = rowData.operationCode;
+        this.newRec.operation = rowData[0].operationCode;
     }
 
     openWorkCenterFind () {

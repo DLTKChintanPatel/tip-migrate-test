@@ -1,3 +1,4 @@
+// LINT_TAG DD73E83E478D9EC3AD71B5A9599DC5C28BEA6B57A0CBD1D9DB55836F699DF877
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -150,7 +151,7 @@ class ConditionFormatController extends ComponentController {
             "moduleType": self.moduleType
         };
         self.dataService.getConditionalFormatList(params).then(data => {
-            $log.info("getConditions: ", data);
+            $log.info("getConditionalFormatList: ", data);
             if (data.data.message) {
                 self.warningMessage = self.getVariMessage(data.data.message);
                 angular.element("#conditionFormatModal").modal("hide");
@@ -725,6 +726,7 @@ class ConditionFormatController extends ComponentController {
             } else {
                 this.populateCFList(self, data.data.list);
                 self.showList = true;
+                parentScope.refreshGrid();
             }
         });
     }
@@ -978,7 +980,7 @@ class ConditionFormatController extends ComponentController {
                             }
                             break;
                         case "number":
-                            if (!criteriaValue[0]) {
+                            if (criteriaValue[0] === null || criteriaValue[0] === "")  {
                                 isValid = false;
                                 break validate;
                             }

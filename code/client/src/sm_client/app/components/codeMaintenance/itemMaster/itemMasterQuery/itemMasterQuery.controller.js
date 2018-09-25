@@ -1,4 +1,4 @@
-// LINT_TAG 3C7F97F1EDCE040A1EC64868D89CA29D315E2C88A8F6AD55110670BBF0B2FB86
+// LINT_TAG 7B16A56D34121437ACB2F4226B47695917264598B254DBA8256F535685F7F37E
 'use strict';
 import $log from 'hlog';
 import ItemMasterController from '../itemMaster.controller';
@@ -9,6 +9,8 @@ import { openPartNumberFindForm } from '../../../common/partNumberFindForm/partN
 import { openRouteCodeFindForm } from '../../../common/routeCodeFindForm/routeCodeFindForm.controller';
 import { openPartGroupFindForm } from '../../../common/partGroupFindForm/partGroupFindForm.controller';
 import { openFactoryFindForm } from '../../../common/factoryFindForm/factoryFindForm.controller';
+import { openCommodityFindForm } from '../../../common/commodityFindForm/commodityFindForm.controller';
+
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig } from '../../../grid/grid.controller';
 
 class ItemMasterQueryController extends ItemMasterController {
@@ -43,21 +45,17 @@ class ItemMasterQueryController extends ItemMasterController {
 
         if($stateParams && $stateParams.accessType){
             this.itemmasterdomain.accessType = $stateParams.accessType
+            this.initializeVariables();
         }
-
-        this.initializeVariables();
-
+        this.mslLevelArray =['','1','2','3','3a','4','5','5a','6'];
+        this.itemmasterdomain.deleteDisable = true;
+        this.itemmasterdomain.createNewDisable = true;
+        this.itemmasterdomain.saveDataDisable = true;
     }
 
     initializeVariables(){
-        // this.operationMethodList ={
-        //     "": this.vari[0].BLANK,
-        //     "I": this.vari[0].IN_PROCESS_INSPECTION,
-        //     "S": this.vari[0].SIMPLE_TEST_INSPECTION,
-        //     "N": this.vari[0].NORMAL_MANUFACTURING,
-        // };
-        this.mslLevelArray =['','1','2','3','3a','4','5','5a','6'];
-        this.activeDeactive = true;
+        
+        this.itemmasterdomain.queryObj.activeDeactive = true;
 
         this.itemmasterdomain.queryObj.partNumber ="";
         this.itemmasterdomain.queryObj.partRevision = "";
@@ -143,10 +141,8 @@ class ItemMasterQueryController extends ItemMasterController {
         this.itemmasterdomain.queryObj.whoModified = "";
         this.itemmasterdomain.queryObj.dateModified = null;
         this.itemmasterdomain.queryObj.businessUnit = this.userData.businessUnit;
-        this.itemmasterdomain.queryObj.rStatus = "A"
-        // this.domain.deleteDisable = true;
-        // this.domain.createNewDisable = true;
-        // this.domain.saveDataDisable = true;
+        this.itemmasterdomain.queryObj.RStatus = "A";
+        this.itemmasterdomain.queryObj.rStatus = "A";
     }
 
     performQuery(){
@@ -158,13 +154,13 @@ class ItemMasterQueryController extends ItemMasterController {
         this.itemMasterQueryService.getItemMasterList(params.itemMasterQueryObj).then(data =>{
             if(data.message){
                 this.warningMessage = data.message;
-                angular.element("#itemMasterQueryWarningModal").modal("show")
+                angular.element("#warningMess").modal("show")
             }
             else{
                 this.itemmasterdomain.clear();
                 this.itemmasterdomain.itemMasterGridData = data.itemMasterList;
                 this.itemmasterdomain.newQueryExecuted = true
-                this.itemmasterdomain.modifiedCritRecord = null;
+                this.itemmasterdomain.modifiedItemMasterRecord = null;
                 // this.itemmasterdomain.clear();
                 this.$state.go( 'app.itemmaster.itemmasterlist' );
             }
@@ -216,6 +212,8 @@ class ItemMasterQueryController extends ItemMasterController {
         queryParam.hazmatControlled = (this.itemmasterdomain.queryObj.hazmatControlled == true || this.itemmasterdomain.queryObj.hazmatControlled == false) ? ((this.itemmasterdomain.queryObj.hazmatControlled == true) ? "T" : "F") : undefined;   
         queryParam.cotsItem = (this.itemmasterdomain.queryObj.cotsItem == true || this.itemmasterdomain.queryObj.cotsItem == false) ? ((this.itemmasterdomain.queryObj.cotsItem == true) ? "T" : "F") : undefined;
         queryParam.lineReplaceableUnit = (this.itemmasterdomain.queryObj.lineReplaceableUnit == true || this.itemmasterdomain.queryObj.lineReplaceableUnit == false) ? ((this.itemmasterdomain.queryObj.lineReplaceableUnit == true) ? "T" : "F") : undefined;
+        queryParam.RStatus = this.itemmasterdomain.queryObj.activeDeactive ? "A" :"I";
+        queryParam.rStatus = this.itemmasterdomain.queryObj.activeDeactive ? "A" :"I";
     }
 
     clear(){
@@ -230,7 +228,7 @@ class ItemMasterQueryController extends ItemMasterController {
     //     angular.element( '#operationQuery' ).modal( 'show' );
     // }
 
-    // selectOperationFind ( rowData ) {
+    // selectOperationFind ( rowData[0] ) {
     //     angular.element( '#operationQuery' ).modal( 'hide' );
     //     this.itemmasterdomain.queryObj.operationCode = rowData.operationCode;
     // }
@@ -252,7 +250,9 @@ class ItemMasterQueryController extends ItemMasterController {
 
     partNumberFindFormGridClickOK ( rowData ) {
         angular.element( '#partNumberQuery' ).modal( 'hide' );
-        this.itemmasterdomain.queryObj.partFamily = rowData[0].partNumber;
+        if(rowData && rowData[0].partNumber){
+            this.itemmasterdomain.queryObj.partFamily = rowData[0].partNumber;
+        }
     }
 
     partNumberFindFormClickCancel(){
@@ -274,9 +274,11 @@ class ItemMasterQueryController extends ItemMasterController {
         openProductGroupFindForm( this );
     }
     
-    customerFindFormGridClickOK ( selectedRow ) {
+    productGroupFindFormGridClickOK ( selectedRow ) {
         angular.element( '#productGroupQuery' ).modal( 'hide' );
-        this.itemmasterdomain.queryObj.prodGroup = selectedRow[0].productGroup;
+        if(selectedRow && selectedRow[0].productGroup){
+            this.itemmasterdomain.queryObj.prodGroup = selectedRow[0].productGroup;
+        }
     }
 
     productGroupFindFormClickCancel(){
@@ -290,7 +292,9 @@ class ItemMasterQueryController extends ItemMasterController {
 
     productSubGroupFindFormGridClickOK( selectedRow ){
         angular.element( '#productSubGroupQuery' ).modal( 'hide' );
-        this.itemmasterdomain.queryObj.productSubgroup = selectedRow[0].productSubgroup;
+        if(selectedRow && selectedRow[0].productSubgroup){
+            this.itemmasterdomain.queryObj.productSubgroup = selectedRow[0].productSubgroup;
+        }
     }
 
     openRouteFindForm(){
@@ -312,7 +316,9 @@ class ItemMasterQueryController extends ItemMasterController {
 
     partGroupFindFormGridClickOK( selectedRow ){
         angular.element( '#partGroupQuery' ).modal( 'hide' );
-        this.itemmasterdomain.queryObj.partGroup = selectedRow[0].partGroup;
+        if(selectedRow && selectedRow[0].partGroup){
+            this.itemmasterdomain.queryObj.partGroup = selectedRow[0].partGroup;
+        }
     }
 
     openFactoryForm(){
@@ -322,11 +328,26 @@ class ItemMasterQueryController extends ItemMasterController {
     
     factoryFindFormGridClickOK( selectedRow ){
         angular.element( '#factoryQuery' ).modal( 'hide' );
-        this.itemmasterdomain.queryObj.factoryCode = selectedRow[0].factoryCode;
+        if(selectedRow && selectedRow[0].factoryCode){
+            this.itemmasterdomain.queryObj.factoryCode = selectedRow[0].factoryCode;
+        }
     }
 
     factoryFindFormClickCancel(){
         angular.element( '#factoryQuery' ).modal( 'hide' );
+    }
+
+    openCommodityCodeFindForm(){
+        angular.element( '#commodityQuery' ).modal( 'show' );
+        openCommodityFindForm( this );
+    }
+
+    commodityFindFormGridClickOK(selectedRow){
+        angular.element( '#commodityQuery' ).modal( 'hide' );
+        if(selectedRow && selectedRow[0].commRefNum){
+            this.itemMasterRecord.commRefNum = selectedRow[0].commRefNum;
+            this.dataChanged();
+        }
     }
 
   

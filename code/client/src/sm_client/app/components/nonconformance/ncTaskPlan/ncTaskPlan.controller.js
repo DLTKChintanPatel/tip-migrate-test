@@ -1,4 +1,4 @@
-// LINT_TAG 317522484F5CECC5EAFC29BA2E0CE453448BCE9B1F782981F950F8D3494E5CF2
+// LINT_TAG EBF7A082392320751D66FBC75D8CCD295182DBA6017DE25DA91CE1B8FCB0D296
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -7,8 +7,8 @@ import { getGridInstance, gridSaveEditData, gridGetRowIndexByKey, gridGetSelecte
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
 
 class NcTaskPlanController extends NonconformanceController {
-    constructor ( ncTaskPlanService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $location, $filter ) {
-        super( 'ncTaskPlan', dataService, nonconformancedomain, ncTaskPlanService, $state, $stateParams, $q, $scope, $location );
+    constructor ( ncTaskPlanService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $location, $filter, $compile, $timeou ) {
+        super( 'ncTaskPlan', dataService, nonconformancedomain, ncTaskPlanService, $state, $stateParams, $q, $scope, $compile, $timeout, $location );
 
         this.fromState = $stateParams.fromState;
         this.ncTaskPlanService = ncTaskPlanService;

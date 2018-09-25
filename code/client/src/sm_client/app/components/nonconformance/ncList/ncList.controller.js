@@ -1,4 +1,4 @@
-// LINT_TAG 66C6DACBF92E98B0E51A6810B9AF77460A72640210859A4142A87D7ECFC8D6B3
+// LINT_TAG 4D8B19308CFBE8C9CDC22C7784DD92607F36F8BC189468CD55EB006B074E1E25
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -7,7 +7,7 @@ import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotG
 
 class NcListController extends NonconformanceController {
     constructor ( ncListService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $compile, $location, $timeout, shopfloorexecutiondomain ) {
-        super( 'ncList', dataService, nonconformancedomain, ncListService, $state, $stateParams, $q, $scope, $timeout, $location );
+        super( 'ncList', dataService, nonconformancedomain, ncListService, $state, $stateParams, $q, $scope, $compile, $timeout, $location );
 
         this.location = $location;
         this.fromState = $stateParams.fromState;
@@ -114,6 +114,7 @@ class NcListController extends NonconformanceController {
         }
 
         this.ncListgridCanEdit = this.gridCanEdit;
+        this.gridcanexport = false;
         this.userData = dataService.getUser().getUserData();
         this.domain.setIsStateFromNcUIConfig( false );
 
@@ -135,6 +136,21 @@ class NcListController extends NonconformanceController {
             self.domain.setSelectedListRow( null );
             self.loadNcListGrid( self.domain.query );
         } );
+    }
+
+    setGridOptions() {
+        let datagrid = getGridInstance(this.ncListGridContainer);
+        if ( this.domain && this.domain.pwAdmin && this.domain.pwAdmin.alwProcessGridExport == 'T' ) {
+            datagrid.option("export.enabled", true);
+        } else {
+            datagrid.option("export.enabled", false);
+        }
+        if ( this.domain && this.domain.pwAdmin && this.domain.pwAdmin.alwProcessRptPrint == 'T') {
+            datagrid.option("selection.mode", "multiple");
+        } else {
+            datagrid.option("selection.mode", "single");
+        }
+        datagrid.repaint();
     }
 
     drilldownAssignedTo(index) {
@@ -231,7 +247,7 @@ class NcListController extends NonconformanceController {
             "mode": 'row'
         };
         gridConfig.export = {
-            "enabled": true
+            "enabled": false
         };
         gridConfig.paging = {
             "enabled": false
@@ -387,6 +403,7 @@ class NcListController extends NonconformanceController {
                     } );
                     self.domain.pwAdmin = data.data.ncPwadmin;
                     self.ncPwAdmin = data.data.ncPwadmin;
+                    self.setGridOptions();
                     self.domain.setNcList( data.data.ncList );
                     self.domain.currentRecordIndex = 0;
                     self.firstLoad = true;

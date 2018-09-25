@@ -1,4 +1,4 @@
-// LINT_TAG BCF53B1FEECE4573047F208EE5BD5312981524DD62C58705275351A5AF1E3D2B
+// LINT_TAG 948CC43EEA8A4ADF57508AA5D5302D3D3E15CB2D83AD9639EE012ABFA37FA71F
 import $log from 'hlog';
 
 const OC = new WeakMap();
@@ -25,6 +25,7 @@ class MenuItemAccessDomain {
       this.isCreatingNewSpecificInstruction = false;
       this.moduleList = ["AC","AM","CA","CH","DM","GT","IP","NC","RI","SFE","SN","SPC","SR","TM","MD"];
       this.currentSelectedModule="";
+      this.accessTypeChanged = false;
     }
 
     clearDomain() {

@@ -1,3 +1,4 @@
+// LINT_TAG 62B3FAEEE23C66B5532D163F8E4FAB2B3EC117A001E0BB6AC22D590E9D44789E
 'use strict';
 import $log from 'hlog';
 import PurchasingDetailController from '../purchasingDetail.controller';
@@ -33,8 +34,9 @@ class PoLineController extends PurchasingDetailController{
         });
         this.gridcanedit = false;
 
+        let self = this;
         $scope.$on('UPDATE_LANG',function(event,arg){
-            this.vari = this.dataService.returnLanguage();
+            self.vari = self.dataService.returnLanguage();
         });
 
         if ( ! this.poLineService.routeCodeList || this.poLineService.routeCodeList.length == 0 ) {
@@ -207,7 +209,7 @@ class PoLineController extends PurchasingDetailController{
                     $log.info('selectedClauseNote return data', data);
                     this.selectedClauseNote = data;
                 }
-            });;
+            });
 
         }
     }

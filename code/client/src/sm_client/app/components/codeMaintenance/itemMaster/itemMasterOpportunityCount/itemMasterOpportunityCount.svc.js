@@ -1,4 +1,4 @@
-// LINT_TAG 71F73FA04784BB9C5BA16DF4640CABCE44B33E14515B0B2A04D8709FFA55B899
+// LINT_TAG 70B32E51956DE1AB6CB6EA52AE0A182459B497C31CF213A916298EB1632768A3
 'use strict';
 
 class itemMasterOpportunityCountService {
@@ -8,6 +8,14 @@ class itemMasterOpportunityCountService {
 
     getOpportunityCountDataForItemMaster(request){
         return this.dataService.getOpportunityCountDataForItemMaster(request).then(result => result.data);
+    }
+
+    saveOrUpdateOpportunityCount(request){
+        return this.dataService.saveOrUpdateOpportunityCount(request).then(result => result.data);
+    }
+
+    deleteOpportunityCount(request){
+        return this.dataService.deleteOpportunityCount(request).then(result => result.data);
     }
 
     static factory ( dataService ) {

@@ -1,4 +1,4 @@
-// LINT_TAG 51A36ABAED2463251B4FA96BA25F101513058267D1AF75109C94F6709DA9150E
+// LINT_TAG 2F931874C42C706F1FD6CC36CBFC0F1B5B201C29629AC9DB1E6A912019831331
 'use strict';
 import mdRoutingController from '../mdRouting.controller';
 import { openNonconformanceFindForm } from '../../../common/nonconformanceFindForm/nonconformanceFindForm.controller';
@@ -161,7 +161,7 @@ class mdRoutingQueryController extends mdRoutingController {
 
     selectOperationFind(rowData){
         angular.element('#operationQuery').modal('hide');
-        this.queryData.operationCode = rowData.operationCode;
+        this.queryData.operationCode = rowData[0].operationCode;
     }
 
     openWorkCenter() {

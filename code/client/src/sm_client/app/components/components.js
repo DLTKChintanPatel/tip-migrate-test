@@ -1,4 +1,4 @@
-// LINT_TAG 924B88569B2AEE1CE064B987DC40BBA88B28D27392D1336E2FBCCFA4477BEC2C
+// LINT_TAG 1E7AC9481659022DD639E660901249B656F3CA6084E6683CC1EA6F02808D960B
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 import './nonconformance/nonconformance';
@@ -7,7 +7,16 @@ import './nonconformance/ncadministration/ncGeneral/contractToProgramRelation/co
 import './nonconformance/ncadministration/ncGeneral/defectLocationToDefectRelation/defectLocationToDefectRelation';
 import './nonconformance/ncadministration/ncGeneral/ncTaskPlanTemplate/ncTaskPlanTemplate';
 import './nonconformance/ncadministration/ncGeneral/defectToFactoryRelation/defectToFactoryRelation';
+import './nonconformance/ncadministration/ncGeneral/factoryTodefectRelation/factoryTodefectRelation';
+import './nonconformance/ncadministration/ncGeneral/factoryToOperationRelation/factoryToOperationRelation';
+import './nonconformance/ncadministration/ncGeneral/processToDefectRelation/processToDefectRelation';
+import './nonconformance/ncadministration/ncGeneral/programToProjectRelation/programToProjectRelation';
+import './nonconformance/ncadministration/ncGeneral/projectToProgramRelation/projectToProgramRelation';
+import './nonconformance/ncadministration/ncGeneral/programToNcrApprovalRelation/programToNcrApprovalRelation';
+import './nonconformance/ncadministration/ncGeneral/projectToNcrApprovalRelation/projectToNcrApprovalRelation';
+import './nonconformance/ncadministration/ncGeneral/factoryToDispositionRelation/factoryToDispositionRelation';
 import './nonconformance/ncadministration/ncTypeSetup/ncTypeSetup';
+import './nonconformance/ncadministration/ncProcessReportType/ncProcessReportType';
 import './transfer/transfer';
 import './dashboard/dashboard';
 import './auditprocess/auditprocess';
@@ -56,6 +65,14 @@ export default angular.module( 'app.components', [
     'app.defectlocationtodefectrelation',
     'app.nctaskplantemplate',
     'app.defecttofactoryrelation',
+    'app.factorytodefectrelation',
+    'app.factorytooperationrelation',
+    'app.processtodefectrelation',
+    'app.programtoprojectrelation',
+    'app.projecttoprogramrelation',
+    'app.programtoncrapprovalrelation',
+    'app.projecttoncrapprovalrelation',
+    'app.factorytodispositionrelation',
     'app.auditprocess',
     'app.auditscheduling',
     'app.operationcode',
@@ -90,6 +107,7 @@ export default angular.module( 'app.components', [
     'app.datasegment',
     'app.workinstruction',
     'app.itemmaster',
+    'app.ncprocessreporttype',
     error.name,
     'angularjs-dropdown-multiselect',
     'app.accessControl'

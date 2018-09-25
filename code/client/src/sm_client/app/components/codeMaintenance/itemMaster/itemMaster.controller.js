@@ -1,4 +1,4 @@
-// LINT_TAG F0E4438B43D16C182C9787B568D973FDCA973BA1A8B264CBF3B9256DABF6563
+// LINT_TAG 7C596BF8EE5B8002FFC2C7DEDE7044A597499872C43EA4EB8AACC68559F0DBE7
 
 'use strict';
 import $log from 'hlog';
@@ -31,6 +31,11 @@ class ItemMasterController extends ComponentController {
         $scope.$on( 'LANGUAGE_READY', function () {
             self.vari = self.dataService.returnLanguage();
         } );
+
+        this.initAttachmentBars();
+        this.disableItemControlFields = true;
+        this.isDataModified = false;
+        this.currentHoldRecord ={};
         
     }
 
@@ -95,7 +100,7 @@ class ItemMasterController extends ComponentController {
         return this.domain.saveDataDisable;
     }
 
-    createNewCrit () {
+    createNewRecord () {
         this.domain.recordCreationInProcess = true;
         this.$state.go( 'app.itemmaster.itemmasterpartnumber', {}, { "reload": 'app.itemmaster.itemmasterpartnumber' } );
     }
@@ -110,23 +115,36 @@ class ItemMasterController extends ComponentController {
         this.itemMasterScope.$broadcast( 'RECORD_CHANGED_OR_SAVED_OR_CANCELED' );
     }
 
-    deleteRecord () {
+    activateRecord(){
+        this.deleteData(true);
+    }
+
+    deleteRecord(){
+        this.warningYesNoMessage = this.vari[0].DELETE_RECORD
+        angular.element( "#itemMasterYesNoParentWarningModal" ).modal( "show" );
+        this.softWarningMessageClickYes = this.deleteData
+    }
+
+    deleteData (isActivate) {
         if ( this.domain.selectedListRow && this.domain.selectedListRow.gitemMasterPk > 0 ) {
             let params = {
                 "gItemMaster":  this.domain.selectedListRow,
-                "businessUnit": this.domain.selectedListRow.businessUnit
+                "businessUnit": this.domain.selectedListRow.businessUnit,
+                "isCreating":   false,
+                "isUpdating":   false,
+                "isActivate":   isActivate ? isActivate: false
             };
-            this.dataService.deleteItemMasterRecord( params ).then( data =>{
+            this.dataService.activateDeactivateItemMasterRecord( params ).then( data =>{
                 if ( data.data.message ) {
                     this.warningMessage = data.data.message;
                     angular.element( "#itemMasterParentWarningModal" ).modal( "show" );
                 } else {
-                    if ( this.domain.criteriaGridData && this.domain.criteriaGridData.length > 0 ) {
-                        let rowIndex = this.domain.criteriaGridData.indexOf( this.domain.selectedListRow );
-                        if ( rowIndex > -1 ) {
-                            this.domain.criteriaGridData.splice( rowIndex, 1 );
-                        }
-                    }
+                    // if ( this.domain.itemMasterGridData && this.domain.itemMasterGridData.length > 0 ) {
+                    //     let rowIndex = this.domain.itemMasterGridData.indexOf( this.domain.selectedListRow );
+                    //     if ( rowIndex > -1 ) {
+                    //         this.domain.itemMasterGridData.splice( rowIndex, 1 );
+                    //     }
+                    // }
                     if ( this.domain.currentGridResults && this.domain.currentGridResults.length > 0 ) {
                         let rowIndex = this.domain.currentGridResults.indexOf( this.domain.selectedListRow );
                         if ( rowIndex > -1 ) {
@@ -144,78 +162,300 @@ class ItemMasterController extends ComponentController {
 
     saveRecord () {
         this.itemMasterScope.$broadcast( 'UPDATE_DOMAIN_OBJ' );
-        // if ( this.domain.modifiedItemMasterRecord ) {
-        //     this.domain.modifiedItemMasterRecord.instText = this.removeHeadAndBodyTagsFromHTML( this.domain.modifiedItemMasterRecord.instText );
-        //     this.domain.modifiedItemMasterRecord.reviewText = this.removeHeadAndBodyTagsFromHTML( this.domain.modifiedItemMasterRecord.reviewText );
-        //     if ( this.domain.recordCreationInProcess ) {
-        //         this.mergeHeaderInfoToDataToBeSaved( this.domain.headerData, this.domain.modifiedItemMasterRecord );
-        //         if ( !this.domain.modifiedItemMasterRecord.critCode || this.domain.modifiedItemMasterRecord.critCode.trim() == '' ) {
-        //             this.warningMessage = this.vari[0].ENTER_CRIT_CODE_BEFORE_CONTINUING;
-        //             angular.element( "#specCriteriaParentWarningModal" ).modal( "show" );
-        //             return;
-        //         } else if ( this.checkIfHeaderValuesEmpty() ) {
-        //             this.warningYesNoMessage = this.vari[0].NO_CRITERIA_LIMITATIONS_HAVE_BEEN_PROVIDED_WILL_APPLY_TO_ALL_INSPECTION;
-        //             angular.element( "#specCriteriaYesNoParentWarningModal" ).modal( "show" );
-        //             return;
-        //         }
-        //     }
-        //     this.domain.userAcceptedWarnings = [];
-            this.saveDataToDb();
-        // }
+        this.saveDataToDb();
     }
 
     saveDataToDb () {
         $log.info( "saveDataToDb" );
-        let params = {
-            "gItemMaster":           this.domain.modifiedItemMasterRecord,
-            "isCreating":           ( this.domain.modifiedItemMasterRecord.gitemMasterPk != 0 && this.domain.modifiedItemMasterRecord.gitemMasterPk > 0 ) ? false : true,
-            "isUpdating":           this.domain.modifiedItemMasterRecord.gitemMasterPk > 0 ? true : false,
-            // "userAcceptedWarnings": this.domain.userAcceptedWarnings
-        };
-        this.dataService.createOrUpdateItemMaster( params ).then( data =>{
-            $log.info( "createOrUpdateItemMaster result: ", data );
-            if ( data.data.message ) {
-                if ( data.data.message == "ITEM_MASTER_RECORD_NOT_FOUND" ) {
-                    this.warningMessage = this.vari[0][data.data.message];
-                    angular.element( "#itemMasterParentWarningModal" ).modal( "show" );
-                } else if ( data.data.message == "BUSINESS_UNIT_BLANK" ) {
-                    this.warningMessage = this.vari[0][data.data.message];
-                    angular.element( "#itemMasterParentWarningModal" ).modal( "show" );
+        if(!this.validatePnScreenFields(this.domain.modifiedItemMasterRecord)){
+            let params = {
+                "gItemMaster":          this.domain.modifiedItemMasterRecord,
+                "isCreating":           ( this.domain.modifiedItemMasterRecord.gitemMasterPk != 0 && this.domain.modifiedItemMasterRecord.gitemMasterPk > 0 ) ? false : true,
+                "isUpdating":           this.domain.modifiedItemMasterRecord.gitemMasterPk > 0 ? true : false,
+                "isActivate":           false
+                // "userAcceptedWarnings": this.domain.userAcceptedWarnings
+            };
+            this.dataService.createOrUpdateItemMaster( params ).then( data =>{
+                $log.info( "createOrUpdateItemMaster result: ", data );
+                if ( data.data.message ) {
+                    if ( data.data.message == "ITEM_MASTER_RECORD_NOT_FOUND" ) {
+                        this.warningMessage = this.vari[0][data.data.message];
+                        angular.element( "#itemMasterParentWarningModal" ).modal( "show" );
+                    } else if ( data.data.message == "BUSINESS_UNIT_BLANK" ) {
+                        this.warningMessage = this.vari[0][data.data.message];
+                        angular.element( "#itemMasterParentWarningModal" ).modal( "show" );
+                    } else if ( data.data.message.includes("SN_MATCH_PATTERN") ) {
+                        this.itemMasterScope.$broadcast( 'ERROR_ON_SAVE', data.data.message );
+                    }
+                    else {
+                        this.warningMessage = data.data.message;
+                        angular.element( "#itemMasterParentWarningModal" ).modal( "show" );
+                        // this.saveFunc = this.saveDataToDb;
+                        // this.handleValidationErrors( data.data.message );
+                    }
                 } else {
-                    // this.saveFunc = this.saveDataToDb;
-                    // this.handleValidationErrors( data.data.message );
+                    // this.domain.modifiedItemMasterRecord = null;
+                    if ( params.isUpdating ) {
+                        this.domain.currentGridResults[this.domain.currentItemMasterRecordIndex] = data.data.gItemMaster;
+                    } else {
+                        this.domain.currentGridResults.push( data.data.gItemMaster );
+                        this.domain.currentItemMasterRecordIndex = this.domain.currentGridResults.length - 1;
+                        // this.domain.criteriaGridData.push( data.data.critRecord );
+                        // this.domain.headerDisable = false
+                    }
+                    // if ( params.isUpdating ) {
+                    //     this.domain.criteriaGridData[this.domain.currentCritRecordIndex] = data.data.critRecord;
+                    // } else {
+                    //     this.domain.criteriaGridData.push( data.data.critRecord );
+                    //     this.domain.currentCritRecordIndex = this.domain.criteriaGridData.length - 1;
+                    //     this.domain.criteriaGridData.push(data.data.critRecord);
+                    // }
+                    this.setRecord( data.data.gItemMaster, this.Scope );
                 }
-            } else {
-                // this.domain.modifiedItemMasterRecord = null;
-                if ( params.isUpdating ) {
-                    this.domain.currentGridResults[this.domain.currentItemMasterRecordIndex] = data.data.gItemMaster;
-                } else {
-                    this.domain.currentGridResults.push( data.data.gItemMaster );
-                    this.domain.currentItemMasterRecordIndex = this.domain.currentGridResults.length - 1;
-                    // this.domain.criteriaGridData.push( data.data.critRecord );
-                    // this.domain.headerDisable = false
-                }
-                // if ( params.isUpdating ) {
-                //     this.domain.criteriaGridData[this.domain.currentCritRecordIndex] = data.data.critRecord;
-                // } else {
-                //     this.domain.criteriaGridData.push( data.data.critRecord );
-                //     this.domain.currentCritRecordIndex = this.domain.criteriaGridData.length - 1;
-                //     this.domain.criteriaGridData.push(data.data.critRecord);
-                // }
-                this.setRecord( data.data.gItemMaster, this.Scope );
-            }
-        } );
+            } );
+        }
+
     }
 
-    checkGoingToStateToSaveModifiedData () {
-        let goingToState = super.getGoingToState();
-        if ( goingToState == "app.itemmaster.itemmasterpartnumber"
-            || goingToState == "app.itemmaster.itemmastersncontrol"
-            || goingToState == "app.itemmaster.itemmasteropportunitycount"
-            || goingToState == "app.itemmaster.itemmasterintegration") {
-            return false;
+    validatePnScreenFields(record){
+        let error = false;
+        let showError = false;
+        if(!record.partNumber){
+            this.warningMessage = this.vari[0].PART_NUMBER_CANNOT_BE_EMPTY
+            error = true
+            showError = true
         }
-        return true;
+        else if(record.routeCodeSn && !(record.routeNumber > 0)){
+            this.warningMessage = this.vari[0].ROUTE_CODE_MUST_BE_GREATER_THAN_ZERO
+            error = true
+            showError = true
+            this.preventWarningMessageClickOk = function(){ 
+                                                    setTimeout( function () {
+                                                    $("#routeNumber").focus();
+                                                }, 300 );}
+        }
+        else if(!record.partFamily && record.serialNumberUniqueness =="F"){
+            this.itemMasterScope.$broadcast( 'ERROR_ON_SAVE', "ENTER_PART_FAMILY" );
+            error = true
+            showError = false
+        }
+        else if(this.userData.businessUnitObj.activateSnSpecialChars == "T" && record.allowSnSpecialChars == "F"){
+            let specialCharArray = this.userData.businessUnitObj.specialCharacters.split(',');
+            for(let i=0;i<specialCharArray.length && !error ;i++){
+                if(this.checkSpecialCharsInSerialNumber("startingSerialNumber",specialCharArray[i], record)){
+                    error = true
+                    showError = false
+                    this.itemMasterScope.$broadcast( 'ERROR_ON_SAVE', "SN_CONTAINS_PROHIBITED_SPECIAL_CHARACTERS_START_SN" );
+                }
+                else if(this.checkSpecialCharsInSerialNumber("lastSerialNumberUsed",specialCharArray[i], record)){
+                    error = true
+                    showError = false
+                    this.itemMasterScope.$broadcast( 'ERROR_ON_SAVE', "SN_CONTAINS_PROHIBITED_SPECIAL_CHARACTERS_LAST_SN" );
+                }
+                else if(this.checkSpecialCharsInSerialNumber("endingSerialNumber",specialCharArray[i], record)){
+                    error = true
+                    showError = false
+                    this.itemMasterScope.$broadcast( 'ERROR_ON_SAVE', "SN_CONTAINS_PROHIBITED_SPECIAL_CHARACTERS_END_SN" );
+                }
+            }
+        }
+        else if(record.autoGenSerialNumber != "O" && !record.startingSerialNumber){
+            error = true
+            showError = false
+            this.itemMasterScope.$broadcast( 'ERROR_ON_SAVE', "ENTER_VALID_SERIAL_NUMBER" );
+        }
+
+
+        
+        if(error && showError){
+            angular.element( "#itemMasterParentWarningModal" ).modal( "show" );
+        }
+        return error
+    }
+
+    checkSpecialCharsInSerialNumber(serialNumberProperty, specialChar, record){
+        if(record[serialNumberProperty] && record[serialNumberProperty].includes(specialChar)){
+            return true
+        }
+        return false;
+    }
+
+    // checkGoingToStateToSaveModifiedData () {
+    //     let goingToState = super.getGoingToState();
+    //     if ( goingToState == "app.itemmaster.itemmasterpartnumber"
+    //         || goingToState == "app.itemmaster.itemmastersncontrol"
+    //         || goingToState == "app.itemmaster.itemmasteropportunitycount"
+    //         || goingToState == "app.itemmaster.itemmasterintegration") {
+    //         return false;
+    //     }
+    //     return true;
+    // }
+
+
+    //Hold Release code
+    dataChanged () {
+        this.isDataModified = true; 
+    }
+
+    itemHoldAttachmentSaveEvent(attachmentGrp){
+        this.currentHoldRecord.attachGrpReason = attachmentGrp;
+        this.currentHoldRecord.isAttachmentRevised = "T";
+        this.dataChanged();
+    }
+
+    memoTextChanged(){
+        this.currentHoldRecord.isTextRevised = "T";
+        this.currentHoldRecord.memoText =  $('#reasonForHoldCurrentRecord').html();
+        this.dataChanged();
+    }
+
+    openCurrentRecordModal(data, isScreenReadOnly){
+        if(data){
+            this.scope.$parent.$parent.vm.currentHoldRecord ={}
+            angular.element("#itemMasterControlHoldModal").modal("show");
+            this.scope.$parent.$parent.vm.currentHoldRecord = angular.copy(data);
+            this.scope.$parent.$parent.vm.currentHoldRecord.isTextRevised = "F"
+            this.scope.$parent.$parent.vm.currentHoldRecord.isAttachmentRevised = "F"
+            this.scope.$parent.$parent.vm.itemHoldControlAttachSettings.attachmentGrp = this.scope.$parent.$parent.vm.currentHoldRecord.attachGrpReason
+            this.scope.$parent.$parent.vm.disableItemControlFields = true;
+            this.scope.$parent.$parent.vm.itemHoldControlAttachSettings.isViewOnly = true;
+           
+            if(data.highestRecord == "T" && data.activeHold == "T" &&  !isScreenReadOnly){
+                this.scope.$parent.$parent.vm.disableItemControlFields = false; 
+                this.scope.$parent.$parent.vm.itemHoldControlAttachSettings.isViewOnly = false;
+            }    
+            $('#reasonForHoldCurrentRecord').attr('contenteditable',!this.scope.$parent.$parent.vm.disableItemControlFields);
+            this.scope.$parent.$parent.vm.isDataModified = false; 
+            
+            this.scope.$parent.$parent.vm.loadMemoText(this.scope.$parent.$parent.vm.currentHoldRecord);
+            this.scope.$parent.$parent.vm.formatDates(this.scope.$parent.$parent.vm.currentHoldRecord);
+        }
+    }
+
+    holdPart(){
+        if(this.domain.selectedListRow && this.domain.selectedListRow.partIsOnHold == "F"){
+            let itemMasterHold = {
+                gItemMasterHoldPk: 0,
+                holdsn: 0,
+                partNumber: this.domain.selectedListRow.partNumber,
+                businessUnit: this.domain.selectedListRow.businessUnit,
+                revision: 1,
+                holdWoClose: "F",
+                holdSnAssign: "F",
+                holdCompleteConfig: "F",
+                holdDeviceApproval: "F",
+                holdConfigLower: "F",
+                holdInternalSn: "F",
+                holdScanStock: "F",
+                holdTestInspect: "F",
+                holdCompleteInspect: "F",
+                holdRiInspect: "F",
+                reasonForHoldMtsn: 0,
+                attachGrpReason: 0,
+                holdCompleteSfeOperation: "F",
+                holdBeginInspect: "F",
+                holdBeginRiInspect: "F",
+                holdBeginSfeOperation: "F",
+            //nonDB fields
+                isTextRevised: "F",
+                isAttachmentRevised: "F",
+                memoText: ""
+            }
+            this.currentHoldRecord ={};
+            this.currentHoldRecord = angular.copy(itemMasterHold);
+            this.disableItemControlFields = false; 
+            if(this.userData.consolidatedSecurityGroup.allowPartHoldRelease == "F"){
+                this.disableItemControlFields = true; 
+            }
+            $('#reasonForHoldCurrentRecord').attr('contenteditable',!this.disableItemControlFields);
+            this.isDataModified = true; 
+            angular.element("#itemMasterControlHoldModal").modal("show");
+            this.loadMemoText(this.currentHoldRecord);
+            this.formatDates(this.currentHoldRecord);
+            this.itemHoldControlAttachSettings.attachmentGrp = this.currentHoldRecord.attachGrpReason
+            this.itemHoldControlAttachSettings.isViewOnly = false;
+        }
+    }
+
+    holdOrReleasePartSaveData(){
+        if(this.currentHoldRecord && this.currentHoldRecord.gItemMasterHoldPk > 0){
+            this.saveItemControlData(this.currentHoldRecord, "");
+        }
+        else if(this.currentHoldRecord && this.currentHoldRecord.gItemMasterHoldPk == 0){
+            this.saveItemControlData(this.currentHoldRecord, "HOLD");
+        }
+        
+    }
+
+    saveItemControlData(currentHoldRecord, operationType){
+        if(this.isDataModified || operationType == "RELEASE"){
+            let params ={
+                isCreating: (currentHoldRecord && currentHoldRecord.gItemMasterHoldPk != 0 && currentHoldRecord.gItemMasterHoldPk > 0 ) ? false : true,
+                isUpdating: (currentHoldRecord && currentHoldRecord.gItemMasterHoldPk > 0) ? true : false,
+                gItemMasterHold: currentHoldRecord,
+                gItemMaster: this.domain.selectedListRow,
+                operationType: operationType
+            }
+            this.dataService.saveOrUpdateItemMasterHold(params).then(data =>{
+                if(data.data.message){
+                    this.warningMessage = data.data.message
+                    angular.element("#warningMess").modal("show");
+                }
+                else{
+                    //update itemmaster
+                    if((operationType == "HOLD" || operationType == "RELEASE") && data.data.gItemMaster){
+                        this.domain.currentGridResults[this.domain.currentItemMasterRecordIndex] = data.data.gItemMaster;
+                        this.domain.selectedListRow = data.data.gItemMaster;
+                    }
+                    this.itemMasterScope.$broadcast( 'LOAD_ITEM_MASTER_HOLD_DATA' );
+                }
+            })
+        }
+    }
+
+    formatDates(record){
+        this.dateModified = this.dateToFrmtDateDetailed(record.dateModified);
+        this.dateHeld = this.dateToFrmtDateDetailed(record.dateHeld);
+        this.dateReleased = this.dateToFrmtDateDetailed(record.dateReleased);
+    }
+
+    loadMemoText (cuurentRecord) {
+        if(cuurentRecord){
+            let memoRequestDto = {
+                "moduleType":   "G",
+                "rStatus":      "A",
+                "mtsn":         cuurentRecord.reasonForHoldMtsn,
+                "businessUnit": cuurentRecord.businessUnit
+            };
+            if ( memoRequestDto.mtsn != null && memoRequestDto.mtsn != 0 ) {
+                this.dataService.getMemo( memoRequestDto )
+                    .then( data => {
+                        $("#reasonForHoldCurrentRecord").html(data.data.memoHtml);
+                    } );
+            } else {
+                $("#reasonForHoldCurrentRecord").html("");
+            }
+        }
+        else{
+            $("#reasonForHoldCurrentRecord").html("");
+        }
+    }
+
+    initAttachmentBars () {
+
+        this.itemHoldControlAttachSettings ={
+            "isViewOnly":          false,
+            "moduleType":          "G",
+            "canInsertAttachment": false,
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        "",
+            "attachmentGrp":       0,
+            "viewingDoc":          false,
+        }
+
+        this.setupAttachBars( this.itemHoldControlAttachSettings );
     }
 
 

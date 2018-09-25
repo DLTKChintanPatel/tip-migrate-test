@@ -1,4 +1,4 @@
-// LINT_TAG F21287FA425C12C810C82F9F989F1CC2739285C35DDAD434F8ABBF70D611DD66
+// LINT_TAG 4260E9ADA5995C3791AE8315ECA0F181E8E7BC02C764EC026977320F9EB17E90
 'use strict';
 
 class dataSegmentListService {
@@ -30,6 +30,34 @@ class dataSegmentListService {
                 alignment: 'center',
                 dataField: 'businessUnit',
                 caption: lang.BUSINESS_UNIT
+            },
+            {            
+                alignment: 'center',
+                dataField: 'appliesToOperation',
+                caption: lang.APPLIES_TO_OPERATION,
+                dataType: 'boolean',
+                calculateCellValue: function (data) {
+                    let cellvalue = (data.appliesToOperation == 'T' || data.appliesToOperation == true)? true: false;
+                    return cellvalue;
+                }
+            },
+            {            
+                alignment: 'center',
+                dataField: 'appliesToNc',
+                caption: lang.APPLIES_TO_NC_NAME,
+                calculateCellValue: function (data) {
+                    let cellvalue = (data.appliesToNc == 'T' || data.appliesToNc == true)? true: false;
+                    return cellvalue;
+                }
+            },
+            {            
+                alignment: 'center',
+                dataField: 'appliesToRi',
+                caption: lang.APPLIES_TO_RI,
+                calculateCellValue: function (data) {
+                    let cellvalue = (data.appliesToRi == 'T' || data.appliesToRi == true)? true: false;
+                    return cellvalue;
+                }
             }
         ]
         return columns;

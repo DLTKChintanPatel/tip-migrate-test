@@ -1,4 +1,4 @@
-// LINT_TAG 3A41B7DF7DFE0E569E16F7EF24CCCA8CD3C6C5D0EFAA14FDB3BFBD4E5A57A325
+// LINT_TAG 689E583E7E19CDD8FFF2D887DBDD699E66BC4DAE1944CE9F4313BC88F96A5F6C
 'use strict';
 import $log from 'hlog';
 
@@ -24,14 +24,14 @@ class defectLocationToDefectRelationDefectCodeService {
             },
             {
                 "alignment":    'center',
-                "dataField":    'revisedBy' ? 'revisedBy' : null,
+                "dataField":    'whoModified' ? 'whoModified' : null,
                 "caption":      lang.REVISED_BY,
                 "allowEditing": false,
                 "cssClass":     'readonly'
             },
             {
                 "alignment":    'center',
-                "dataField":    'dateRevised' ? 'dateRevised' : null,
+                "dataField":    'dateModified' ? 'dateModified' : null,
                 "caption":      lang.DATE_REVISED,
                 "allowEditing": false,
                 "cssClass":     'readonly'

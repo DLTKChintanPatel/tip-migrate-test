@@ -1,3 +1,4 @@
+// LINT_TAG F988453BDB85D6B5C295B1ECA4533414C39DD5B3BA9990FB27C76BEA65A1A92B
 'use strict';
 import $log from 'hlog';
 import SupplierCommAdminController from '../supplierCommAdmin.controller';
@@ -13,8 +14,9 @@ class BodytextController extends SupplierCommAdminController{
         this.availablePeriods = this.bodytextService.getAvailablePeriods();
 
         $log.info(this.commAdminData);
+        let self = this;
         $scope.$on('UPDATE_LANG',function(event,arg){
-            this.vari = this.dataService.returnLanguage();
+            self.vari = self.dataService.returnLanguage();
         });          
                           
     }

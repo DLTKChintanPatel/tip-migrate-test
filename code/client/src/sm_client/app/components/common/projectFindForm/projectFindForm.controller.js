@@ -1,3 +1,4 @@
+// LINT_TAG 6B89E5B0DBD36A4FC8F7DFF5361B1272185AD74C13705A52BC060382D67A5E7A
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -5,6 +6,7 @@ import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '.
 
 var parentScope = {};
 var lookupParams = {};
+var multiSelect = false;
 
 class ProjectFindFormController{
 	constructor($stateParams, $state, $q, $scope, dataService){
@@ -70,7 +72,12 @@ class ProjectFindFormController{
         let superOnContentReady = gridConfig['onContentReady'];
         gridConfig['onContentReady'] = (e) => {   
             $log.info('onContentReady');
-            superOnContentReady(e); 
+            superOnContentReady(e);
+            if ( multiSelect ) {
+                getGridInstance( this.projectListGridContainer ).option( 'selection.mode', 'multiple' );
+            } else {
+                getGridInstance( this.projectListGridContainer ).option( 'selection.mode', 'single' );
+            }   
             var dataGrid = getGridInstance(this.projectListGridContainer);
             var keys = dataGrid.getSelectedRowKeys();
             if (keys.length == 0) {
@@ -147,15 +154,27 @@ class ProjectFindFormController{
 
 }
 
-export function openProjectFindForm(pageScope, params){
+export function openProjectFindForm(pageScope, params, selectionModeMultiple){
     angular.element('#fprojQuery').trigger('click');
     parentScope = pageScope;
+
+    if ( selectionModeMultiple ) {
+        if ( selectionModeMultiple == true ) {
+            multiSelect = true;
+        } else {
+            multiSelect = false;
+        }
+    } else {
+        multiSelect = false;
+    }
+
     openTab(event, 'findProjectQuery');
     if (params) {
         lookupParams = params;
     } else {
         lookupParams ={};
     }
+
 }
 
 export default ProjectFindFormController;

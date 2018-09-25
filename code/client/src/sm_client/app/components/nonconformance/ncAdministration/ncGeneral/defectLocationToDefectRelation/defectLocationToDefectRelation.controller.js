@@ -1,4 +1,4 @@
-// LINT_TAG 3474B48BEF9BFA65EB62FE8204BB539F59A5501206C229C49ACE54E3C1448A43
+// LINT_TAG EA399D1E3FFFDA2DBE382B59913BB732276C12D79A2E62A91C1724AC5EB94BB9
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -33,7 +33,12 @@ class DefectLocationToDefectRelationController extends ComponentController {
                     angular.element('#generalDefectLocationWarningModal').modal('show');
                 }
                 else {
-                    this.domain.defectLocationDefectData = data.data.defectLocationDefectData;
+                    if(data.data.defectLocationDefectData){
+                        this.domain.defectLocationDefectData = data.data.defectLocationDefectData;
+                    }else{
+                        this.domain.defectLocationDefectData = [];
+                    }
+                    
                     if (onClick) {
                         this.navigateToDefectCodeRelTab();
                     } else {

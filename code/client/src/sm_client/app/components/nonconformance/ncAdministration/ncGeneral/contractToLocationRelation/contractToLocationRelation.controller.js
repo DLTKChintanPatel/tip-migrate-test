@@ -1,4 +1,4 @@
-// LINT_TAG E0CDA1529871E59C2ED40DF36BB6466AD5E49132674198010912C70B7A91060
+// LINT_TAG DD6AEC5CBDBC61718E8554B7952F9BB48172A75F7399A79250E732A1FDDDAC22
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -33,7 +33,12 @@ class ContractToLocationRelationController extends ComponentController {
                     angular.element('#generalContractLocationWarningModal').modal('show');
                 }
                 else {
-                    this.domain.contractLocationData = data.data.contractLocationData;
+                    if(data.data.contractLocationData){
+                        this.domain.contractLocationData = data.data.contractLocationData;
+                    }else{
+                        this.domain.contractLocationData = [];
+                    }
+                    
                     if (onClick) {
                         this.navigateToLocationCodeRelTab();
                     } else {

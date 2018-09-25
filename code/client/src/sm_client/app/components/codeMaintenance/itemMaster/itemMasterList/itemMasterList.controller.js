@@ -1,9 +1,13 @@
-// LINT_TAG 16D6FAF74FD367D9DDAC91542BBC95EB632C287638259F00B8251B2AAFFCF8A
+// LINT_TAG FC808D953E4B3133BF0797BAD36719DC7DE4F646221CC070A2BF64D3E5760930
 'use strict';
 import $log from 'hlog';
 import ItemMasterController from '../itemMaster.controller';
 import GridController from '../../../grid/grid.controller';
-import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig } from '../../../grid/grid.controller';
+import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig, gridGetRowIndexByKey } from '../../../grid/grid.controller';
+import { openPartNumberFindForm } from '../../../common/partNumberFindForm/partNumberFindForm.controller';
+import { openRouteCodeFindForm } from '../../../common/routeCodeFindForm/routeCodeFindForm.controller';
+import { openCountryCodeFindForm } from '../../../common/countryCodeFindForm/countryCodeFindForm.controller';
+import { openPartGroupFindForm } from '../../../common/partGroupFindForm/partGroupFindForm.controller';
 
 class ItemMasterListController extends ItemMasterController {
     constructor(itemMasterListService, dataService, $state, itemmasterdomain, $stateParams, $q, $scope, $location, $timeout) {
@@ -25,6 +29,7 @@ class ItemMasterListController extends ItemMasterController {
         this.qyeryButton = false;
         this.repaintGrid = false;
         this.firstLoad = true;
+        this.cotsItemArray = ["","T","F"];
 
         var self = this;
 
@@ -56,8 +61,8 @@ class ItemMasterListController extends ItemMasterController {
          });
 
 
-        this.domain.createNewDisable = true;
-        this.domain.deleteDisable = true;
+        this.itemmasterdomain.createNewDisable = false;
+        this.itemmasterdomain.deleteDisable = true;
         this.loadListData()
         
 
@@ -76,6 +81,14 @@ class ItemMasterListController extends ItemMasterController {
             this.repaintGrid = true;
             this.itemmasterdomain.newQueryExecuted = false
             this.itemmasterdomain.currentRecordIndex = 0;
+            if(this.itemmasterdomain.accessType != 'E'){
+                this.itemmasterdomain.createNewDisable = true;
+                this.itemmasterdomain.deleteDisable = true;
+            }
+            else if(this.itemMasterList && this.itemMasterList.length > 0){
+                this.itemmasterdomain.createNewDisable = false;
+                this.itemmasterdomain.deleteDisable = false;
+            }
         }
         
     }
@@ -92,8 +105,9 @@ class ItemMasterListController extends ItemMasterController {
             "enabled": false
         };
         gridConfig.scrolling = {
-            "mode": "virtual"
+            "mode": "infinite"
         };
+        gridConfig.selection = { mode: 'multiple' },
         gridConfig.height = 500;
         gridConfig.pageSize = 10;
         gridConfig.bindingOptions = {
@@ -110,13 +124,13 @@ class ItemMasterListController extends ItemMasterController {
             if ( this.itemmasterdomain.itemMasterGridData && this.itemmasterdomain.itemMasterGridData.length > 0 && this.firstLoad ) {
                 this.firstLoad = false;
                 var dataGrid = getGridInstance( self.itemMasterListGridContainer );
-                let filter = dataGrid.getCombinedFilter();
-                $log.info( 'filter', filter );
-                let sortOptions = dataGrid.getDataSource().sort();
+                // let filter = dataGrid.getCombinedFilter();
+                // $log.info( 'filter', filter );
+                // let sortOptions = dataGrid.getDataSource().sort();
 
                 var lastSelectedRow = self.itemmasterdomain.getSelectedListRow();
-                self.mapSource.filter( filter ? filter : null );
-                self.mapSource.sort( sortOptions ? sortOptions : null );
+                // self.mapSource.filter( filter ? filter : null );
+                // self.mapSource.sort( sortOptions ? sortOptions : null );
                 self.itemmasterdomain.setCurrentGridResults( self.mapSource.store()._array );
                 var keys = dataGrid.getSelectedRowKeys();
                 if ( keys.length == 0 && lastSelectedRow == null ) {
@@ -125,28 +139,29 @@ class ItemMasterListController extends ItemMasterController {
                     self.itemmasterdomain.setSelectedListRow( self.itemMasterRow );
                     this.itemmasterdomain.currentItemMasterRecordIndex = this.itemmasterdomain.currentGridResults.indexOf( self.itemMasterRow );
                     self.updateHeaderInfo(self.itemMasterRow);
+                    this.storeCurrentBuDataInDomain(this.itemmasterdomain.selectedListRow);
                 } else if ( lastSelectedRow ) {
                     this.changeSelectedRow();
                 }
                 
 
-                let self_ = this;
-                if ( filter || sortOptions ) {
-                    self_.mapSource.load()
-                        .done( function ( items ) {
-                            $log.info( 'My filtered datasource', items );
-                            self_.itemmasterdomain.setCurrentGridResults( items );
-                            if ( !self_.firstLoad ) {
-                                self_.itemmasterdomain.currentRecordIndex = 0;
-                                // self_.setRecord( ( self.itemmasterdomain.getCurrentGridResults()[self_.itemmasterdomain.currentRecordIndex] ), self.parentScope );
-                                self_.changeSelectedRow();
-                                self_.itemmasterdomain.createNewDisable = true
-                            } 
-                            // else {
-                            //     self_.firstLoad = false;
-                            // }
-                        } );
-                } 
+                // let self_ = this;
+                // if ( filter || sortOptions ) {
+                //     self_.mapSource.load()
+                //         .done( function ( items ) {
+                //             $log.info( 'My filtered datasource', items );
+                //             self_.itemmasterdomain.setCurrentGridResults( items );
+                //             if ( !self_.firstLoad ) {
+                //                 self_.itemmasterdomain.currentRecordIndex = 0;
+                //                 // self_.setRecord( ( self.itemmasterdomain.getCurrentGridResults()[self_.itemmasterdomain.currentRecordIndex] ), self.parentScope );
+                //                 self_.changeSelectedRow();
+                //                 self_.itemmasterdomain.createNewDisable = true
+                //             } 
+                //             // else {
+                //             //     self_.firstLoad = false;
+                //             // }
+                //         } );
+                // } 
                 // else {
                 //     self_.firstLoad = false;
                 // }
@@ -188,6 +203,7 @@ class ItemMasterListController extends ItemMasterController {
         dataGrid.selectRows( this.itemmasterdomain.selectedListRow, false );
         this.scrollToSelectedListRow( dataGrid, this.itemmasterdomain.currentItemMasterRecordIndex );
         this.updateHeaderInfo(this.itemmasterdomain.selectedListRow);
+        this.storeCurrentBuDataInDomain(this.itemmasterdomain.selectedListRow);
     }
 
     // www.devexpress.com/Support/Center/Question/Details/T501746/dxdatagrid-how-to-scroll-to-the-selected-row-on-another-page
@@ -206,6 +222,175 @@ class ItemMasterListController extends ItemMasterController {
         //     this.$state.go( 'app.shopfloorexecution.sfeworkinstruction.sfeworkinstructionspecificcriteria.sfeworkinstructionspeccritdetail' ); 
         // }
         
+    }
+
+    storeCurrentBuDataInDomain(record){
+        if(record && record.businessUnit){
+            let params = {
+                businessUnit: record.businessUnit
+            }
+            this.itemMasterListService.getBUObject(params).then(data =>{
+                if(data.message){
+                    this.warningMessage = data.message;
+                    angular.element("#itemMasterListWarningModal").modal("show");
+                }
+                else{
+                    this.itemmasterdomain.buObject = data
+                }
+            });
+        }
+
+    }
+
+
+    //Mass Update Code
+    massUpdateButtonClicked(){
+        if(this.itemmasterdomain.selectedListRow && this.itemmasterdomain.selectedListRow.RStatus == 'A'){
+            let dataGrid = getGridInstance( this.itemMasterListGridContainer );
+            let keys = dataGrid.getSelectedRowKeys();
+            if(keys && keys.length > 1){
+                this.initializeMassUpdatePrompt();
+                angular.element("#massUpdateModal").modal("show")
+            }
+            else{
+                this.warningMessage = this.vari[0].SELECT_MORE_THAN_ONE_RECORDS
+                angular.element("#itemMasterListWarningModal").modal("show")
+            }
+        }
+    }
+
+    initializeMassUpdatePrompt(){
+        this.partFamily ="";
+        this.serialPattern = "";
+        this.partGroup = "";
+        this.routeCode = "";
+        this.routeNumber = null;
+        this.countryCode ="";
+        this.cotsItem ="";
+        this.clearPartFamily = "F";
+        this.clearRouteCode = "F";
+        this.clearPartGroup = "F";
+        this.clearCountryCode = "F";
+    }
+
+    massUpdateClickOk(){
+        //check for rputeNumber prompt
+        if(this.routeCode && (this.routeNumber == null || !(this.routeNumber > 0))){
+            angular.element("#routeNumberModal").modal("show");
+        }
+        else{
+            this.performMassUpdate();
+        } 
+    }
+
+    routeNumberClickOk(){
+        angular.element("#massUpdateModal").modal("show");
+    }
+
+    performMassUpdate(){
+        let dataGrid = getGridInstance( this.itemMasterListGridContainer );
+        let keys = dataGrid.getSelectedRowKeys();
+        if(keys && keys.length >0){
+            let params ={
+                partFamily:         this.partFamily,
+                serialPattern:      this.serialPattern,
+                partGroup :         this.partGroup,
+                routeCode :         this.routeCode,
+                routeNumber:        this.routeNumber,
+                countryCode:        this.countryCode,
+                cotsItem:           this.cotsItem,
+                clearPartFamily :   this.clearPartFamily,
+                clearRouteCode :    this.clearRouteCode,
+                clearPartGroup :    this.clearPartGroup,
+                clearCountryCode :  this.clearCountryCode,
+                itemMasterList:     keys
+
+            }
+            this.itemMasterListService.massUpdateItemMaster(params).then(data =>{
+                if(data.message){
+                    if(data.message.includes("_")){
+                        this.warningMessage = this.vari[0][data.message];
+                    }
+                    else{
+                        this.warningMessage = data.message;
+                    }
+                    angular.element("#itemMasterListWarningModal").modal("show");
+                }
+                else{
+                    if(data.itemMasterList && data.itemMasterList.length > 0){
+                        this.firstLoad = true;
+                        for(let i=0;i<data.itemMasterList.length;i++){
+                            this.domain.currentGridResults[gridGetRowIndexByKey(this.itemMasterListGridContainer, keys[i])] = data.itemMasterList[i];
+                        }
+                        this.itemmasterdomain.selectedListRow =  this.domain.currentGridResults[this.itemmasterdomain.currentItemMasterRecordIndex]
+                    }
+                }
+
+            });
+        }
+    }
+
+    //Find Forms
+    openPartFind () {
+        if(this.userData.consolidatedSecurityGroup.itarAllowFindPartForm == "T" || this.clearPartFamily == "F"){
+            angular.element( '#partNumberQuery' ).modal( 'show' );
+            openPartNumberFindForm( this, true );
+        }
+    }
+
+    partNumberFindFormGridClickOK ( rowData ) {
+        angular.element( '#partNumberQuery' ).modal( 'hide' );
+        if(rowData && rowData[0].partNumber){
+            this.partFamily = rowData[0].partNumber;
+            this.serialPattern = rowData[0].snPatternNumber;
+        }
+    }
+
+    partNumberFindFormClickCancel(){
+        angular.element( '#partNumberQuery' ).modal( 'hide' );
+    }
+
+    openPartGroupForm(){
+        if(this.clearPartGroup == "F"){
+            angular.element( '#partGroupQuery' ).modal( 'show' );
+            openPartGroupFindForm( this );
+        }
+    }
+
+    partGroupFindFormGridClickOK( selectedRow ){
+        angular.element( '#partGroupQuery' ).modal( 'hide' );
+        if(selectedRow && selectedRow[0].partGroup){
+            this.partGroup = selectedRow[0].partGroup;
+        }
+    }
+
+    openRouteFindForm(){
+        if(this.clearRouteCode == "F"){
+            angular.element( '#routeCodeQuery' ).modal( 'show' );
+            openRouteCodeFindForm( this );
+        }
+    }
+
+    routeCodeFindFormGridClickOK( selectedRow ){
+        angular.element( '#routeCodeQuery' ).modal( 'hide' );
+        if(selectedRow){
+            this.routeCode = selectedRow.routeCode;
+            this.routeNumber = selectedRow.routeNumber;
+        }
+    }
+
+    openCountryCodeFind(){
+        if(this.clearCountryCode == "F"){
+            angular.element('#countryCodeQuery').modal('show');
+            openCountryCodeFindForm( this );
+        }
+    }
+    
+    countryCodeFindFormGridClickOK ( selectedRow ) {
+        angular.element( '#countryCodeQuery' ).modal( 'hide' );
+        if(selectedRow && selectedRow[0].countryCode){
+            this.countryCode = selectedRow[0].countryCode;
+        }
     }
   
 }

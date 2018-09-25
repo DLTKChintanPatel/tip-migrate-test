@@ -1,4 +1,4 @@
-// LINT_TAG 543054EA0F4149AE1F1609368E48F79391F1BB903EBBFC8E3F215FB781455FD6
+// LINT_TAG D4FCAD6B0266EBCB83F69A6FB79E4690DF032D322A2D64183557077B732AC9A2
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -621,10 +621,8 @@ class ShopFloorExecutionController extends ComponentController {
 
     selectOperationFind ( selectedRow ) {
         $log.info( "selectOperationFind" );
-        if ( selectedRow ) {
-            this.QEValue = selectedRow.operationCode;
+            this.QEValue = selectedRow[0].operationCode;
             this.addQEMRUEntry( this.QEValue );
-        }
         angular.element( '#OperationFind' ).modal( 'hide' );
     }
 

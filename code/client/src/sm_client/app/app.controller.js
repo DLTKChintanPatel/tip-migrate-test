@@ -1,4 +1,4 @@
-// LINT_TAG ADDC2515631B6D6A379E66A8EFAEC64E15FD67EAD9F163625FAF08699878E294
+// LINT_TAG F6E1F9C0412E7BA5F507BB73041AAC5EF156D87357C2EB4D68EFD00383DE716E
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -217,7 +217,6 @@ class AppController extends ComponentController {
         //     }
         // }
         // this.isSFS = false;
-        // $timeout(function(){self.setInitialData();self.setHeaderFooterInfo();},10000);
         Layout.init();
         this.dropdownSettings = {
             "scrollableHeight": '300px',
@@ -241,39 +240,6 @@ class AppController extends ComponentController {
             return dashboardQueries;
         };
 
-        this.setInitialData = () => {
-            this.MRUData = this.dataService.getMRU().workorder;
-            this.vari = this.dataService.returnLanguage();
-            $("#txtworkOrder").removeAttr("readonly");
-            $("#refreshImage").removeClass("inactiveLink");
-        };
-
-        this.setHeaderFooterInfo = () => {
-            this.headerBusinessUnitImage = this.dataService.getUser().getUserData().businessUnitObj.reportHeaderImage ? "data:image/jpg;base64," + this.dataService.getUser().getUserData().businessUnitObj.reportHeaderImage : "images/default.png";
-            this.userObj.loginId = this.dataService.getUser().getUserData().loginId;
-            this.userObj.businessUnit = this.dataService.getUser().getUserData().businessUnitObj.businessUnit;
-            this.userObj.businessUnitDesc = this.dataService.getUser().getUserData().businessUnitObj.businessUnitDesc;
-            this.companyName = this.dataService.getUser().getUserData().businessUnitObj.businessName;
-        };
-
-        //this.loginId = super.getUser().getUserData().loginId;  uncomment when log in done
-        //this.BU = super.getUser().getUserData().businessUnit;  uncomment when log in done
-
-        // let userObj = dataService.getUserFromServer();
-        // dataService.setUser(userObj);
-        // console.log("User obj" + userObj);
-        $(document).on('UPDATE_HEADER_AND_FOOTER_LANGUAGE', () => {
-            console.log("UPDATE_HEADER_AND_FOOTER_LANGUAGE");
-            self.setInitialData();
-            self.setHeaderFooterInfo();
-        });
-        $(document).delegate('#txtworkOrder', 'keydown', (e) => {
-            var keyCode = e.keyCode || e.which;
-            if (keyCode == 9 || keyCode == 13) {
-                e.preventDefault();
-                this.getWorkOrderList();
-            }
-        });
         $(document).on('FORCE_PASSWORD_CHANGE', () => {
             this.frcPasswordChange = true;
             this.cleanData();
@@ -368,7 +334,7 @@ class AppController extends ComponentController {
                     }
                     this.dataService.setLanguage(result.data);
                     this.dataService.updateLanguagePreferanceToDB(this.languageLocaleCode);
-                    this.setInitialData();
+                    this.vari = this.dataService.returnLanguage();
                     angular.element("#selectLang").modal("hide");
                     super.updateLang();
                 });
@@ -394,7 +360,6 @@ class AppController extends ComponentController {
                     this.dataService.getUser().setUserData(result.data);
                     console.log("NEW Dataservice user Data", this.dataService.getUser().getUserData());
                     this.userData = this.dataService.getUser().getUserData();
-                    this.setHeaderFooterInfo();
                     super.updateUserData(this.newBU);
                     angular.element("#selectBU").modal("hide");
                     document.getElementById("defaultBUBtn").disabled = true;
@@ -2347,7 +2312,7 @@ class AppController extends ComponentController {
                             {
                                 "name": lang.CODE_MAINTENANCE,
                                 "li": [
-  
+
                                 ]
                             },
                             {
@@ -2546,6 +2511,12 @@ class AppController extends ComponentController {
                                         "accessType": this.userData.menuAccessMap["NCtsDisposition349"] ? this.userData.menuAccessMap["NCtsDisposition349"].accessType : "N"
                                     },
                                     {
+                                        "isVisible": this.userCanViewPage('NCfrmGItemMaster188'),
+                                        "name": "Item Master",
+                                        "url": "app.itemmaster.itemmasterquery",
+                                        "accessType":  this.userData.menuAccessMap["NCfrmGItemMaster188"]? this.userData.menuAccessMap["NCfrmGItemMaster188"].accessType : "N"
+                                    },
+                                    {
                                         "isVisible": this.userCanViewPage('NCfrmNcTaskCode188'),
                                         "name": lang.TASK_CODE,
                                         "url": "app.codemaintenance.taskcode.taskcodequery",
@@ -2555,16 +2526,27 @@ class AppController extends ComponentController {
                             },
                             {
                                 "name": "General", //TODO: need to cahange as lang.Server_Menu_Key_Name
-                                "ul": [
+                                "li": [
                                     {
-                                        "li": [
-                                            {
-                                                "isVisible": this.userCanViewPage('NCfrmNcTaskPlanTemplates199'),
-                                                "name": lang.TASK_PLAN_TEMPLATE,
-                                                "url": "app.nctaskplantemplate.nctaskplantemplatequery"
-                                            }
-                                        ]
-                                    }
+                                        "isVisible": this.userCanViewPage('NCfrmFactoryToDispCmnts199'),
+                                        "name": lang.FACTORY_DISP_COMMENTS_REL,
+                                        "url": "app.factorytodispositionrelation.factorytodispositionrelationquery"
+                                    },
+                                    {
+                                        "isVisible": this.userCanViewPage('NCfrmNcTaskPlanTemplates199'),
+                                        "name": lang.TASK_PLAN_TEMPLATE,
+                                        "url": "app.nctaskplantemplate.nctaskplantemplatequery"
+                                    },
+                                    {
+                                        "isVisible": this.userCanViewPage('NCfrmNcProgramToLogin199'),
+                                        "name": lang.PROGRAM_TO_NCR_APPROVAL_REL,
+                                        "url": "app.programtoncrapprovalrelation.programtoncrapprovalrelationquery"
+                                    },
+                                    {
+                                        "isVisible": this.userCanViewPage('NCfrmNcProLog199'),
+                                        "name": lang.PROJECT_TO_NCR_APPROVAL_RELATION,
+                                        "url": "app.projecttoncrapprovalrelation.projecttoncrapprovalrelationquery"
+                                    },
                                 ]
                             }
                         ]
@@ -2575,10 +2557,10 @@ class AppController extends ComponentController {
                             {
                                 "li": [
                                     {
-                                        "isVisible": this.userCanViewPage('NCfrmGItemMaster188'),
-                                        "name": "Item Master",
-                                        "url": "app.itemmaster.itemmasterquery",
-                                        "accessType": this.userData.menuAccessMap["NCfrmGItemMaster188"] ? this.userData.menuAccessMap["NCfrmGItemMaster188"].accessType : "N"
+                                        "isVisible": this.userCanViewPage('NCfrmNcProcessRptSetup372'),
+                                        "name": lang.NC_PROCESS_REPORT_TYPE,
+                                        "url": "app.ncprocessreporttype.ncprocessreporttypelist",
+                                        "accessType": this.userData.menuAccessMap["NCfrmNcProcessRptSetup372"] ? this.userData.menuAccessMap["NCfrmNcProcessRptSetup372"].accessType : "N"
                                     },
                                     {
                                         "isVisible": true,
@@ -2847,9 +2829,21 @@ class AppController extends ComponentController {
                                     },
                                     {
                                         "isVisible": this.userCanViewPage('NCfrmNcTaskCode188'),
+                                        "name": lang.PROGRAM_CODE,
+                                        "url": "app.codemaintenance.programcode.programcodequery",
+                                        "accessType": this.userData.menuAccessMap["NCfrmNcTaskCode188"] ? this.userData.menuAccessMap["NCfrmNcTaskCode188"].accessType : "N"
+                                    },
+                                    {
+                                        "isVisible": this.userCanViewPage('NCfrmNcTaskCode188'),
                                         "name": lang.WORK_CENTER,
                                         "url": "app.codemaintenance.workcenter.workcenterquery",
-                                        "accessType":   this.userData.menuAccessMap["NCfrmNcTaskCode188"]? this.userData.menuAccessMap["NCfrmNcTaskCode188"].accessType : "N"
+                                        "accessType": this.userData.menuAccessMap["NCfrmNcTaskCode188"] ? this.userData.menuAccessMap["NCfrmNcTaskCode188"].accessType : "N"
+                                    },
+                                    {
+                                        "isVisible": this.userCanViewPage('NCfrmNcTaskCode188'),
+                                        "name": lang.WORK_ORDER_TYPE,
+                                        "url": "app.codemaintenance.workordertype.workordertypequery",
+                                        "accessType": this.userData.menuAccessMap["NCfrmNcTaskCode188"] ? this.userData.menuAccessMap["NCfrmNcTaskCode188"].accessType : "N"
                                     },
                                 ]
                             }
@@ -2877,9 +2871,34 @@ class AppController extends ComponentController {
                                     },
                                     {
                                         "isVisible": this.userCanViewPage('NCfrmDefectToFactory199'),
-                                        "name": lang.DEFECT_TO_FACTORY_REL ,
+                                        "name": lang.DEFECT_TO_FACTORY_REL,
                                         "url": "app.defecttofactoryrelation.defecttofactoryrelationquery"
                                     },
+                                    {
+                                        "isVisible": this.userCanViewPage('NCfrmFactoryToDefect199'),
+                                        "name": lang.FACTORY_TO_DEFECT_RELATION,
+                                        "url": "app.factorytodefectrelation.factorytodefectrelationquery"
+                                    },
+                                    {
+                                        "isVisible": this.userCanViewPage('NCfrmGFactoryToOperation199'),
+                                        "name": lang.FACTORY_TO_OPERATION_RELATION,
+                                        "url": "app.factorytooperationrelation.factorytooperationrelationquery"
+                                    },
+                                    {
+                                        "isVisible": this.userCanViewPage('NCfrmNcProcessToDefect199'),
+                                        "name": lang.PROCESS_TO_DEFECT_RELATION,
+                                        "url": "app.processtodefectrelation.processtodefectrelationquery"
+                                    },
+                                    {
+                                        "isVisible": this.userCanViewPage('NCfrmProgramToProject199'),
+                                        "name": lang.PROGRAM_TO_PROJECT_RELATION,
+                                        "url": "app.programtoprojectrelation.programtoprojectrelationquery"
+                                    },
+                                    {
+                                        "isVisible": this.userCanViewPage('NCfrmProjectToProgram199'),
+                                        "name": lang.PROJECT_TO_PROGRAM_RELATION,
+                                        "url": "app.projecttoprogramrelation.projecttoprogramrelationquery"
+                                    }
                                 ]
                             }
                         ]

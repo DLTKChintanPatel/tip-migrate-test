@@ -1,3 +1,4 @@
+// LINT_TAG 86F57237E988187013E803F226C88A9D71D8B714844074706A218F727E5F050A
 'use strict';
 import 'angular-ui';
 import angular from 'angular';
@@ -29,6 +30,7 @@ import SupplierFindForm from '../../common/supplierFindForm/supplierFindForm';
 import WorkCenterFindForm from '../../common/workCenterFindForm/workCenterFindForm';
 import WorkOrderFindForm from '../../common/workOrderFindForm/workOrderFindForm';
 import ZoomMemoForm from '../../common/zoomMemoForm/zoomMemoForm';
+import DataSegmentFindForm from './../../common/dataSegmentFindForm/dataSegmentFindForm';
 
 
 let ncIdentification = angular.module('ncIdentification', [
@@ -36,7 +38,7 @@ let ncIdentification = angular.module('ncIdentification', [
     'ponumberfindform', 'zoommemoform', 'customerfindform', 'receiverfindform', 'workorderfindform',
     'infodrilldownform', 'locationfindform', 'programfindform', 'operationfindform', 'alternatepartfindform',
     'factoryfindform', 'productgroupfindform', 'productsubgroupfindform', 'workcenterfindform',
-    'projectfindform', 'contractfindform',
+    'projectfindform', 'contractfindform', 'datasegmentfindform'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

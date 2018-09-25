@@ -1,3 +1,4 @@
+// LINT_TAG C26D8F52D0A04B5D20EBD79C34CD69BB31943CD3DE70DDC4552F4C4F142D7BBE
 'use strict';
 import $log from 'hlog';
 import ViewMonthlyResultsController from '../viewMonthlyResults.controller';
@@ -14,10 +15,10 @@ class ByPartNumberController extends ViewMonthlyResultsController{
  
         this.gridContainer = "byPartNumberGridView";
         this.viewMonthByPartGenericName = this.enums.SUPPLIER_VIEWMONTH_BYPART_GENERIC_NAME;
+        let self = this;
         if (this.vari) {
             this.gridConfig = this.listGridConfig(this.vari);
         } else {
-            let self = this;
             $scope.$on('LANGUAGE_READY', function (event, arg) {
                 self.vari = self.dataService.returnLanguage();
                 self.gridConfig = self.listGridConfig(self.vari);
@@ -30,7 +31,7 @@ class ByPartNumberController extends ViewMonthlyResultsController{
         this.displayPartNumber = '';
         
         $scope.$on('UPDATE_LANG',function(event,arg){
-            this.vari = this.dataService.returnLanguage();
+            self.vari = self.dataService.returnLanguage();
         });          
                           
     }

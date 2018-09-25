@@ -1,4 +1,4 @@
-// LINT_TAG EB9A76CC1C4D383CD21AA553F065183900CE8900594B06B56150770D3789934B
+// LINT_TAG 98ECE15DDDDC6B9D479C7D4D2A9EDCD29287FC0A38A191C9A29B02ED9D5FE2EF
 'use strict';
 import $log from 'hlog';
 import MenuItemAccessController from '../menuItemAccess.controller';
@@ -44,7 +44,6 @@ class SecurityGroupListController extends MenuItemAccessController {
         this.securityGroupListService.getSecurityGroupList(params).then(data => {
             if (data.message) {
                 this.warningMessage = data.message;
-                // angular.element("#specificInstructionQueryWarningModal").modal("show");
             } else {
                 if (data.securityGroupList) {
                     this.domain.securityGroupGridData = data.securityGroupList;
@@ -54,16 +53,9 @@ class SecurityGroupListController extends MenuItemAccessController {
                         paginate: false
                     });
                 } else {
-                    this.domain.specificInstructionGridData = [];
+                    this.domain.securityGroupGridData = [];
                 }
                 this.domain.firstLoad = true;
-                // if (this.domain.securityGroupGridData.length == 1) {
-                //     this.domain.currentSelectedSpecificInstructionRecord = this.domain.securityGroupGridData[0];
-                //     this.$state.go("app.codemaintenance.specificinstruction.specificinstructiondetails");
-                // } else {
-                //     this.domain.currentSelectedSpecificInstructionRecord = {};
-                //     this.$state.go("app.codemaintenance.specificinstruction.specificinstructionlist");
-                // }
             }
         });
         this.securityGroupListGridConfig = this.listGetGridConfig(this);

@@ -1,3 +1,4 @@
+// LINT_TAG 5B9A8B73A947EEB774C30EA04D0FD3D01EA1F9DCFCFB9BDBFE1BFA52845DD416
 'use strict';
 import $log from 'hlog';
 import SupplierManagementController from '../supplierManagement.controller';
@@ -19,8 +20,9 @@ class PurchasingDetailController extends SupplierManagementController{
 
         this.gridViewDataGrid = this.pdService.gridViewDataGrid;
        
+        let self = this;
         $scope.$on('UPDATE_LANG',function(event,arg){
-            this.vari = this.dataService.returnLanguage();
+            self.vari = self.dataService.returnLanguage();
         });          
         
         this.pdService.shipFirst = false;

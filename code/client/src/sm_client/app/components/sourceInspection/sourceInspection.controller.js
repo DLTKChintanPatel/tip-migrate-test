@@ -1,3 +1,4 @@
+// LINT_TAG E79270FF7F5045DEBCD2FA4745443B03A09826FFA07E5DC99466CE62DF39B4B7
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -49,8 +50,9 @@ class SourceInspectionController extends ComponentController{
         this.saveHide = false;
         this.cancelHide = false;         
         this.userData = this.dataService.getUser().getUserData();
+        let self = this;
         $scope.$on('UPDATE_LANG',function(event,arg){
-            this.vari = this.dataService.returnLanguage();
+            self.vari = self.dataService.returnLanguage();
         });      
         
         $scope.$on('tip:logout', (event) => {
@@ -155,7 +157,7 @@ class SourceInspectionController extends ComponentController{
                     angular.element('#siCreate').modal('show');
                 }
             });
-    };
+    }
 
     openNcSupplierFindForm() {
         angular.element('#supplierQuery').modal('show');
@@ -614,7 +616,7 @@ class SourceInspectionController extends ComponentController{
             //this.unlockNc();
             this.domain.currentSiRecordIndex = 0;
             this.setRecord(this.domain.currentGridResults[this.domain.currentSiRecordIndex], this.Scope);
-            this.scope.$broadcast('SI_RECORD_CHANGED');;
+            this.scope.$broadcast('SI_RECORD_CHANGED');
         }
 
     }

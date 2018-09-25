@@ -1,4 +1,4 @@
-// LINT_TAG B38B9EBCD4387B96E82FE07388EA27707F1C2B967EE917D0727DED321A7DEA70
+// LINT_TAG DE4512915078A79F2E484C9F26559B77970E639795E41384202FBF71BE685AC2
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -7,12 +7,11 @@ import { getGridInstance } from '../../grid/grid.controller';
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
 
 class ncClosureController extends NonconformanceController {
-    constructor ( ncClosureService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $location, $timeout, nctypesetupdomain ) {
-        super( 'ncClosure', dataService, nonconformancedomain, ncClosureService, $state, $stateParams, $q, $scope, $timeout, $location );
+    constructor ( ncClosureService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $compile, $location, $timeout, nctypesetupdomain ) {
+        super( 'ncClosure', dataService, nonconformancedomain, ncClosureService, $state, $stateParams, $q, $scope, $compile, $timeout, $location );
         this.stateName = $state.current.name;
         // this.siState = this.domain.getSiStateData();
         this.processClick = false;
-        this.name = 'ncClosure';
         this.ncClosureService = ncClosureService;
         this.lookUp = {};
         this.siState = this.domain.getSiStateData();
@@ -739,83 +738,85 @@ class ncClosureController extends NonconformanceController {
 
     /** Load Ui layout from database. If there is not configuration exist in database it will load default config. */
     loadUILayout () {
-        let ncType = this.ncType.typeCode;
-        let typeRev = this.ncType.typeRev;
-        let params = {
-            "loginId":      this.userData.loginId,
-            "screenName":   this.name,
-            "typeCode":     ncType,
-            "typeRev":      typeRev,
-            "businessUnit": this.userData.businessUnit
-        };
-        super.loadUILayout( params ).then( result => {
-            if ( result && angular.isString( result.layoutObject ) ) {
-                this.defaultUiFields();
-                let uiLayoutObj = angular.fromJson( result.layoutObject );
-                if ( uiLayoutObj ) {
-                    $log.info( "Loading custom layout from server" );
-                    let allSavedElements = super.createAndLoadLookUpMap( [ uiLayoutObj.generalView, uiLayoutObj.standardView, uiLayoutObj.NCDrawerView ] );
-                    let allDefaultElements = super.createAndLoadLookUpMap( [ this.generalView, this.standardView, this.NCDrawerView ] );
-                    if ( uiLayoutObj.generalView ) {
-                        this.generalView = this.mergeUiLayout( uiLayoutObj.generalView, this.generalView, allSavedElements, allDefaultElements );
+        this.defaultUiFields();
+        let loadCustomElementPromise = this.loadCustomElements();
+        Promise.all( [ loadCustomElementPromise ] ).then( () => {
+            let ncType = this.ncType.typeCode;
+            let typeRev = this.ncType.typeRev;
+            let params = {
+                "loginId":      this.userData.loginId,
+                "screenName":   this.name,
+                "typeCode":     ncType,
+                "typeRev":      typeRev,
+                "businessUnit": this.userData.businessUnit
+            };
+            super.loadUILayout( params ).then( result => {
+                if ( result && angular.isString( result.layoutObject ) ) {
+                    let uiLayoutObj = angular.fromJson( result.layoutObject );
+                    if ( uiLayoutObj ) {
+                        $log.info( "Loading custom layout from server" );
+                        let allSavedElements = super.createAndLoadLookUpMap( [ uiLayoutObj.generalView, uiLayoutObj.standardView, uiLayoutObj.NCDrawerView ] );
+                        let allDefaultElements = super.createAndLoadLookUpMap( [ this.generalView, this.standardView, this.NCDrawerView ] );
+                        if ( uiLayoutObj.generalView ) {
+                            this.generalView = this.mergeUiLayout( uiLayoutObj.generalView, this.generalView, allSavedElements, allDefaultElements );
+                        }
+                        if ( uiLayoutObj.standardView ) {
+                            this.standardView = this.mergeUiLayout( uiLayoutObj.standardView, this.standardView, allSavedElements, allDefaultElements );
+                        }
+                        if ( uiLayoutObj.NCDrawerView ) {
+                            this.NCDrawerView = this.mergeUiLayout( uiLayoutObj.NCDrawerView, this.NCDrawerView, allSavedElements, allDefaultElements );
+                        }
                     }
-                    if ( uiLayoutObj.standardView ) {
-                        this.standardView = this.mergeUiLayout( uiLayoutObj.standardView, this.standardView, allSavedElements, allDefaultElements );
-                    }
-                    if ( uiLayoutObj.NCDrawerView ) {
-                        this.NCDrawerView = this.mergeUiLayout( uiLayoutObj.NCDrawerView, this.NCDrawerView, allSavedElements, allDefaultElements );
+                } else {
+                    $log.info( "using default UI Layout for screen:" + params.screenName + " type:" + ncType );
+                    if ( result && result.message ) {
+                        $log.warn( "Error from server on uiLoad: ", result.message );
                     }
                 }
-            } else {
-                this.defaultUiFields();
-                $log.info( "using default UI Layout for screen:" + params.screenName + " type:" + ncType );
-                if ( result && result.message ) {
-                    $log.warn( "Error from server on uiLoad: ", result.message );
+                this.assignViewDataSources( this.generalView, this.standardView, this.NCDrawerView );
+                let combinedArrayOfAllSection = [ this.generalView, this.standardView, this.NCDrawerView ];
+                this.lookUpUIElementById = super.createAndLoadLookUpMap( combinedArrayOfAllSection );
+                if ( this.isNullOrEmpty( this.ncData.nclinesD ) && !this.isFromNcUIConfig ) {
+                    this.setScreenViewOnly();
+                    this.isFirstLoad = true;
                 }
-            }
-            this.assignViewDataSources( this.generalView, this.standardView, this.NCDrawerView );
-            let combinedArrayOfAllSection = [ this.generalView, this.standardView, this.NCDrawerView ];
-            this.lookUpUIElementById = super.createAndLoadLookUpMap( combinedArrayOfAllSection );
-            if ( this.isNullOrEmpty( this.ncData.nclinesD ) && !this.isFromNcUIConfig ) {
-                this.setScreenViewOnly();
-                this.isFirstLoad = true;
-            }
-            super.setHeaderInfo( this.ncRecord, this.parentScope );
-            if ( this.isFromNcUIConfig ) {
-                this.setIsStatusViewOnly( true );
-            } else if ( !this.userData.restrictSupplier ) {
-                if ( this.ncRecord && this.ncRecord.ncStatus ) {
-                    if ( !this.domain.userHasEditAccess || this.ncRecord.ncStatus != 'WCL' || this.ncData.recordAlreadyLocked == true ) {
+                super.setHeaderInfo( this.ncRecord, this.parentScope );
+                if ( this.isFromNcUIConfig ) {
+                    this.setIsStatusViewOnly( true );
+                } else if ( !this.userData.restrictSupplier ) {
+                    if ( this.ncRecord && this.ncRecord.ncStatus ) {
+                        if ( !this.domain.userHasEditAccess || this.ncRecord.ncStatus != 'WCL' || this.ncData.recordAlreadyLocked == true ) {
+                            this.setScreenViewOnly();
+                        }
+                    } else {
+                        this.setScreenViewOnly();
+                    }
+                } else if ( this.userData.restrictSupplier ) {
+                    if ( this.ncRecord && this.ncRecord.ncStatus ) {
+                        //TODO: Need to remove after TUG
+                        // if(!this.userData.menuAccessMap.PStsClosure349 && this.userData.isWebAdmin != true){
+                        //     this.$state.go('error', { data: "User do not have access to the screen: Closure (CLS)" });
+                        // }
+                        // else if((this.userData.menuAccessMap.PStsClosure349.accessType == 'V' && this.userData.isWebAdmin != true) || this.ncRecord.ncStatus != 'WCL'){
+                        //     this.setScreenViewOnly();
+                        // }
+                        if ( !this.domain.userHasEditAccess || this.ncRecord.ncStatus != 'WCL' || this.ncData.recordAlreadyLocked == true || !this.isSameLoginIdOrValidApprGrpMember( this.userData.loginId, this.ncRecord.ncWhoResp, this.enums.MODULE_NAME.NC ) ) {
+                            this.setScreenViewOnly();
+                        }
+                    } else {
                         this.setScreenViewOnly();
                     }
                 } else {
                     this.setScreenViewOnly();
                 }
-            } else if ( this.userData.restrictSupplier ) {
-                if ( this.ncRecord && this.ncRecord.ncStatus ) {
-                    //TODO: Need to remove after TUG
-                    // if(!this.userData.menuAccessMap.PStsClosure349 && this.userData.isWebAdmin != true){
-                    //     this.$state.go('error', { data: "User do not have access to the screen: Closure (CLS)" });
-                    // }
-                    // else if((this.userData.menuAccessMap.PStsClosure349.accessType == 'V' && this.userData.isWebAdmin != true) || this.ncRecord.ncStatus != 'WCL'){
-                    //     this.setScreenViewOnly();
-                    // }
-                    if ( !this.domain.userHasEditAccess || this.ncRecord.ncStatus != 'WCL' || this.ncData.recordAlreadyLocked == true || !this.isSameLoginIdOrValidApprGrpMember( this.userData.loginId, this.ncRecord.ncWhoResp, this.enums.MODULE_NAME.NC ) ) {
-                        this.setScreenViewOnly();
-                    }
-                } else {
-                    this.setScreenViewOnly();
+                if ( this.isFromNcUIConfig != true ) {
+                    this.enableDisableFields();
                 }
-            } else {
-                this.setScreenViewOnly();
-            }
-            if ( this.isFromNcUIConfig != true ) {
-                this.enableDisableFields();
-            }
-
-            // this.updateViews();
-            this.drawAsterisks();
-        } );
+    
+                // this.updateViews();
+                this.drawAsterisks();
+            } );
+        });
     }
 
     openTaskPlanning () {
@@ -858,6 +859,7 @@ class ncClosureController extends NonconformanceController {
 
     /** Save UI layout configuration into the database */
     saveConfiguration () {
+        this.updateRecordsToElementsRelation();
         let ncType = this.ncType.typeCode;
         let typeRev = this.ncType.typeRev;
         let generalView = this.getViewWithoutDataSources( this.generalView );
@@ -1300,6 +1302,11 @@ class ncClosureController extends NonconformanceController {
         this.zoomElement = element;
         angular.element( "#zoomMemo" ).modal( "show" );
         openZoomMemoForm( this );
+    }
+
+    displayErrorMessage ( message ) {
+        this.warningMessage = message;
+        angular.element( '#warningMessNcClose' ).modal( 'show' );
     }
 }
 

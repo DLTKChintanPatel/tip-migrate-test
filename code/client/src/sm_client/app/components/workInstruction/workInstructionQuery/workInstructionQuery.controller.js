@@ -1,4 +1,4 @@
-// LINT_TAG B5EBDA088E4AF7C6AF7ADB033D5E66BB6125D0C91E231D8464B96525AA5BFE9F
+// LINT_TAG 2D70252B5ADB08032A06BAE698F282E53140949E57511E971EFC98FB2BBF3746
 'use strict';
 import WorkInstructionController from '../workInstruction.controller';
 import $log from 'hlog';
@@ -383,7 +383,7 @@ class WorkInstructionQueryController extends WorkInstructionController {
 
     selectOperationFind(rowData){
         angular.element('#operationQuery').modal('hide');
-        this.domain.queryData.operationCode = rowData.operationCode;
+        this.domain.queryData.operationCode = rowData[0].operationCode;
     }
 
     openWorkCenter() {

@@ -1,3 +1,4 @@
+// LINT_TAG 1D10F7EFF87BBBEB143FBA87646700EBA39DD19E63EAF47B8D6423705BC50AA2
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -18,7 +19,7 @@ class NcTaskCodeFindFormController {
 
 
         this.taskCodeAttachSettings = {
-            "isViewOnly": false,
+            "isViewOnly": true,
             "moduleType": "G",
             "canInsertAttachment": true,
             "maxAttachmentSize": 0,

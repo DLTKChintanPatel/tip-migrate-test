@@ -1,3 +1,4 @@
+// LINT_TAG 43E4DE848AE5F4F4673666D3F56545F64C36E5067F622EE4E9087A67D5A23022
 'use strict';
 import $log from 'hlog';
 import OperationToCommonRelationController from '../operationToCommonRelation.controller';
@@ -80,7 +81,7 @@ class OperationToCommonQueryController extends OperationToCommonRelationControll
 
     selectOperationFind ( rowData ) {
         angular.element( '#operationQuery' ).modal( 'hide' );
-        this.operationCode = rowData.operationCode;
+        this.operationCode = rowData[0].operationCode;
     }
 }
 

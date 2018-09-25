@@ -1,4 +1,4 @@
-// LINT_TAG 1243E8361A621FFD9DDA824606CDCD5884414A1E006BAF179087419385B964BF
+// LINT_TAG E69E3E52CA5991A11F23BBACB88E3F9547C85FEC4B30008B1ED21781DFBFCD98
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -60,6 +60,7 @@ class OperationCustomDataCaptureController extends OperationCodeController {
                 "moduleName":        "SN",
                 "loginId":           this.userData.loginId,
                 "uiElementsPks":     uiElementsPks,
+                "screenName":        "shopData",
                 "businessUnit":      this.userData.businessUnit
             };
             this.operationCustomDataCaptureService.updateRecordsToElementsRelation( params ).then( data => {
@@ -196,7 +197,10 @@ class OperationCustomDataCaptureController extends OperationCodeController {
 
     clickPlus () {
         // this.initializeVariables();
-        openDataSegmentFindForm(this);
+        let findFormParams = {
+            appliesTo: "OPERATION"
+        }
+        openDataSegmentFindForm(this, false, findFormParams);
     }
 
     openCustomElementEditingModal ( element ) {

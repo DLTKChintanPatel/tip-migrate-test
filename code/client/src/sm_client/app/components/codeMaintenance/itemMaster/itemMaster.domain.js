@@ -1,4 +1,4 @@
-// LINT_TAG C946BD3C2D133522E83384E7FF31DB15A145C8F74AF80F0FBBD10063A01C9EE9
+// LINT_TAG F445170E8B587C3EC15D1EDDECE35C9CD815D0BBF9F30DC806D53A72BF08B225
 'use strict';
 import $log from 'hlog';
 
@@ -24,6 +24,7 @@ class ItemMasterDomain {
         this.modifiedItemMasterRecord = null
 
         this.headerData = {}
+        this.snSetupObj = null
         // this.isFromSfeWorkIns = false
 
         this.queryObj = {}

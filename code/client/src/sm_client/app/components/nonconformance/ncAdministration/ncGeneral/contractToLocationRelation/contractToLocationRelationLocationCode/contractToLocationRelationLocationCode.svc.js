@@ -1,4 +1,4 @@
-// LINT_TAG FC2B5D155A378F014D703938DD5D9F3782E8A32087F55408D50A18904DFBA925
+// LINT_TAG 83F41433DE772C53D58DC6E2BB68FE39D77CFB30860B9E985E04673083FD37E2
 'use strict';
 import $log from 'hlog';
 
@@ -25,14 +25,14 @@ class contractToLocationRelationLocationCodeService {
             },
             {
                 "alignment":    'center',
-                "dataField":    'revisedBy' ? 'revisedBy' : null,
+                "dataField":    'whoModified' ? 'whoModified' : null,
                 "caption":      lang.REVISED_BY,
                 "allowEditing": false,
                 "cssClass":     'readonly'
             },
             {
                 "alignment":    'center',
-                "dataField":    'dateRevised' ? 'dateRevised' : null,
+                "dataField":    'dateModified' ? 'dateModified' : null,
                 "caption":      lang.DATE_REVISED,
                 "allowEditing": false,
                 "cssClass":     'readonly'

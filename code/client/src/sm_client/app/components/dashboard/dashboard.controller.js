@@ -1,3 +1,4 @@
+// LINT_TAG A7E57C79CEC55529FCF273975C6A841F0245F0F30760BEEA9779FE31F7A9ACA9
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -31,18 +32,9 @@ class DashboardController extends ComponentController {
             this.initLanguage($timeout);
         }
         
-        this.sfeDashboardGridContainer = 'sfeDashboardGridContainer';
-        this.sfeDashboardGridGenericName = 'sfeDashboardGrid';
-        this.sfeDashboardGridCanEdit = false;
-        this.sfeDashboardGridCanDelete = true;
         $scope.$on('LANGUAGE_READY',function(event,arg){
             self.vari = self.dataService.returnLanguage();
-            self.sfeDashboardGridConfig = self.opListGetGridConfig();
         });
-
-        if(self.vari){
-            self.sfeDashboardGridConfig = self.opListGetGridConfig();  
-        }
 
         $scope.$on('UPDATE_LANG',function(event,arg){
             self.vari = self.dataService.returnLanguage();
@@ -99,54 +91,6 @@ class DashboardController extends ComponentController {
         if(this.userData.isSupplier){
             this.loadSupplierPerformanceDashboard();            
         }
-        this.sfeDashboardGridData = this.dashboardService.getDashboardGridData(this.dateToFrmtDateDetailed);
-    }
-
-    // stopTheOperation() {
-    //     //Remove the rwo from grid
-    //     let dataGrid = getGridInstance( this.sfeDashboardGridContainer );
-    //     let selectedRows = dataGrid.getSelectedRowsData();
-    //     if(selectedRows && selectedRows.length >0){
-    //         let self = this;
-    //         angular.forEach(selectedRows, (row, key) => {
-    //             $log.info('clickDelete row', row);
-    //             let rIndex = gridGetRowIndexByKey(self.sfeDashboardGridContainer, row);
-    //             gridDeleteRow(self.sfeDashboardGridContainer, rIndex);
-    //         });
-    //     }
-    // }
-
-    opListGetGridConfig () {
-        var self = this;
-        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = this.dashboardService.getOpListGridColumns( this.vari[0] );
-        gridConfig.bindingOptions =  {
-            dataSource: 'vm.results',
-            'editing.allowDeleting': 'vm.gridcanedit'
-        }
-        gridConfig.editing = {
-            'texts' : {
-                confirmDeleteMessage : "Are you sure you want to stop?"
-            }
-        }
-        gridConfig.height = 500;
-        gridConfig.onCellPrepared = (e) => {
-            if(e.rowType === "data" && e.column.command === "edit") {
-                let editLink = e.cellElement.find(".dx-link:contains(Delete)");    
-                if(editLink){
-                    editLink.text("Stop");                   
-                }
-            } 
-        }
-        gridConfig.onRowRemoving = (e) => {
-            let gridInstance = e.component;
-            gridInstance.refresh();
-        }
-        gridConfig.stateStoring = initGridStateStoring( this, this.sfeDashboardGridContainer, this.sfeDashboardGridGenericName );
-        // gridConfig.onToolbarPreparing = ( e ) => {
-        //     getToolBarConfig( e, self, self.domain.opGridController, self.domain.sfeOperationsListGenericName, self.gridConfigList, self.vari[0], self.qyeryButton );
-        // };
-        return gridConfig;
     }
 
     loadSupplierPerformanceDashboard() {

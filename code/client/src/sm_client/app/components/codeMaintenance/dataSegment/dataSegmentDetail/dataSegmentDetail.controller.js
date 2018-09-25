@@ -1,4 +1,4 @@
-// LINT_TAG 131CA45CBB81C34F44FBC8FF9DF28E3AEA99007E01396F87A842AF375E8A12FD
+// LINT_TAG 53712D18EDAE2EEFA9C5D20A3856FAB668F67D5A1F890D805C66BF3AE67AD4D6
 'use strict';
 import $log from 'hlog';
 import DataSegmentController from './../dataSegment.controller';
@@ -102,6 +102,9 @@ class DataSegmentDetailController extends DataSegmentController {
         this.segmentRecord.radioGroupOptions = "";
         this.segmentRecord.dropDownOptions = "";
         this.segmentRecord.mruCapable = "F";
+        this.segmentRecord.appliesToOperation = "F";
+        this.segmentRecord.appliesToNc = "F";
+        this.segmentRecord.appliesToRi = "F";
         this.screenIsViewOnly = false;
     }
 
@@ -157,6 +160,9 @@ class DataSegmentDetailController extends DataSegmentController {
         newElement.isVisible = true;
         newElement.canDelete = true;
         newElement.mruCapable = this.segmentRecord.mruCapable;
+        newElement.appliesToOperation = this.segmentRecord.appliesToOperation;
+        newElement.appliesToNc = this.segmentRecord.appliesToNc;
+        newElement.appliesToRi = this.segmentRecord.appliesToRi;
         //Prepare data to send to server-- start
         let params = angular.copy( newElement );
         //create clob---Start

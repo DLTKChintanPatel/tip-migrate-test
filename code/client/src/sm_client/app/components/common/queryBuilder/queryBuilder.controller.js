@@ -1,4 +1,4 @@
-// LINT_TAG 600857F180DEF05672973FE70EDB890282A94641EA94D17A99F0E1A93E4EFA05
+// LINT_TAG D2B273325DDED4D5F645EB3DA061855461A10D4A805384B7922399912116E8DD
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -62,7 +62,8 @@ class QueryBuilderController extends ComponentController {
             });
         }
         $scope.$on('UPDATE_LANG',function(event,arg){
-            self1.vari = this.dataService.returnLanguage();
+            self1.vari = self1.dataService.returnLanguage();
+            self1.lang = self1.vari[0];
             self1.buildRelations(self1);
         });
 

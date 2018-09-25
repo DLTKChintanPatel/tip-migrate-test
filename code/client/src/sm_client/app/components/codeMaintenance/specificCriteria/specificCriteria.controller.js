@@ -1,4 +1,4 @@
-// LINT_TAG FDD0F4DEF580E45BDFD0E8387F4FEED63C5604834272A4525732EADA60028021
+// LINT_TAG 5D2CBE1634E03A13F3FD767792A8239EC60019FF95929845488C1C35D2CBE414
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -150,7 +150,7 @@ class SpecificCriteriaController extends ComponentController {
 
     selectOperationFind ( rowData ) {
         angular.element( '#operationQuery' ).modal( 'hide' );
-        this.domain.headerData.operationCode = rowData.operationCode;
+        this.domain.headerData.operationCode = rowData[0].operationCode;
     }
 
     openProcessCodeFindForm () {

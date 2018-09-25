@@ -1,3 +1,4 @@
+// LINT_TAG 1815B51EE2574942E462852B7C5663C2E85FF338E66307B15E2E5D898FEADC10
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -117,9 +118,7 @@ class CaListController extends CorrectiveActionController {
             'editing.allowDeleting': false,
             'editing.allowAdding':   false,
         };
-        gridConfig.paging = {
-            "pageSize": 10
-        };
+        
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             superOnContentReady( e );

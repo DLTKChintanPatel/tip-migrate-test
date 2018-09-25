@@ -1,4 +1,4 @@
-// LINT_TAG 82138C6122732A4299D9C5558BC688480AF3589A2D41172AAADBF2D0DD3AB295
+// LINT_TAG E9145375DC91601A8DA438C763DAD3A984A793E2A33402BEADBBA06AB0834013
 'use strict';
 
 class Enums {
@@ -275,13 +275,21 @@ class Enums {
 
         //Security Group List
         this.SECURITY_GROUP_LIST_GRID_CONTAINER = "securityGroupListGridContainer";
-        this.SECURITY_GROUP_LIST_GENERIC_NAME = "securityGroupListList";
+        this.SECURITY_GROUP_LIST_GENERIC_NAME = "securityGroupList";
+
+        //Menu Item Access List
+        this.MENU_ITEM_ACCESS_GRID_CONTAINER = "menuItemAccessListGridContainer";
+        this.MENU_ITEM_ACCESS_GENERIC_NAME = "menuItemAccessList";
 
         // IP Common Criteria
         this.IP_COMMON_CRITERIA_LIST_GRID_CONTAINER = "ipCommonCriteriaListGridContainer";
         this.IP_COMMON_CRITERIA_LIST_GENERIC_NAME = "ipCommonCriteriaList";
         this.IP_COMMON_CRITERIA_HISTORY_LIST_GRID_CONTAINER = "ipCommonCriteriaHistoryListGridContainer";
         this.IP_COMMON_CRITERIA_HISTORY_LIST_GENERIC_NAME = "ipCommonCriteriaHistoryList";
+
+        //NC Type
+        this.NC_TYPE_LIST_GRID_CONTAINER = "ncTypeListGridContainer"
+        this.NC_TYPE_LIST_GRID_GENERIC_NAME = "ncTypeList";
 
         //Item Master
         this.ITEM_MASTER_LIST_GRID_CONTAINER = "itemMasterListGridContainer";
@@ -292,6 +300,11 @@ class Enums {
         this.ALTERNATE_PARTS_LIST_GENERIC_NAME = "alternatePartsListGenericName";
         this.ITEM_MASTER_CONTROL_LIST_GRID_CONTAINER = "itemMasterControlListGridContainer";
         this.ITEM_MASTER_CONTROL_LIST_GENERIC_NAME = "itemMasterControlListGenericName";
+        this.ITEM_MASTER_CONTROL_AUDIT_LIST_GRID_CONTAINER = "itemMasterControlAuditListGridContainer"
+        this.ITEM_MASTER_CONTROL__AUDIT_LIST_GENERIC_NAME = "itemMasterControlAuditListGenericName";
+        /** DM VIEWER GRID CONFIG */
+        this.DV_LIST_GRID_CONTAINER = "dvListGridContainer";
+        this.DV_LIST_GENERIC_NAME = "dvListGenericName";
     }
 }
 
