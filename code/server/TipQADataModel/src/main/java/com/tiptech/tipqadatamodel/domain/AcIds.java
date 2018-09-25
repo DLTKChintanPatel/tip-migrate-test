@@ -51,15 +51,15 @@ public class AcIds  implements java.io.Serializable {
      private Clob commentsText;
      private String receiveGtEmail;
      private String passwordSalt;
-     private String dmLimitedUser;
+//     private String dmLimitedUser;
 
-    public void setDmLimitedUser(String dmLimitedUser) {
-        this.dmLimitedUser = dmLimitedUser;
-    }
-
-    public String getDmLimitedUser() {
-        return dmLimitedUser;
-    }
+//    public void setDmLimitedUser(String dmLimitedUser) {
+//        this.dmLimitedUser = dmLimitedUser;
+//    }
+//
+//    public String getDmLimitedUser() {
+//        return dmLimitedUser;
+//    }
 
     public AcIds() {
         super();

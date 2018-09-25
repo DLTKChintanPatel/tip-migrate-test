@@ -201,7 +201,7 @@ public class AccessControlService {
                 if(acIdsToSave.getAcIdsPk() == 0) {
                 acIdsToSave.setShowStatus("T");
                 acIdsToSave.setRStatus("A");
-                acIdsToSave.setDmLimitedUser("F");
+//                acIdsToSave.setDmLimitedUser("F");
                 acIdsToSave.setRevision(1);
                 createNew = true;
                 } else {
