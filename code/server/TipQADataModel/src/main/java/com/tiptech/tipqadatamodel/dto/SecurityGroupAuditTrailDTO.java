@@ -1,3 +1,4 @@
+// LINT_TAG C80B5CA8730AB0EF275BC2701DEB07F54D2688CB2024CE31543DDAC86AEE26C
 package com.tiptech.tipqadatamodel.dto;
 
 import com.tiptech.tipqadatamodel.util.StringHelper;

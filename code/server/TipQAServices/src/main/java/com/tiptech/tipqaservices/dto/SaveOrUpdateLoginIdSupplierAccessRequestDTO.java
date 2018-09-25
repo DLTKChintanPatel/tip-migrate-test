@@ -1,11 +1,10 @@
-// LINT_TAG 2A765EA6534497B238950F12CEE92C305CB33E725E754192F4DFED6F075D2BC9
+// LINT_TAG 869533174422E777435768C37E80099EC631D66D27766CFBD8A39EE242752D40
 package com.tiptech.tipqaservices.dto;
 
 public class SaveOrUpdateLoginIdSupplierAccessRequestDTO {
     private String loginId;
-    private String acIdSupplierRelPk;
+    private String businessUnit;
     private String supplier;
-    private String supplierName;
     private String isDefault;
 
     public String getLoginId() {
@@ -16,14 +15,6 @@ public class SaveOrUpdateLoginIdSupplierAccessRequestDTO {
         this.loginId = loginId;
     }
 
-    public String getAcIdSupplierRelPk() {
-        return acIdSupplierRelPk;
-    }
-
-    public void setAcIdSupplierRelPk(String acIdSupplierRelPk) {
-        this.acIdSupplierRelPk = acIdSupplierRelPk;
-    }
-
     public String getSupplier() {
         return supplier;
     }
@@ -32,12 +23,12 @@ public class SaveOrUpdateLoginIdSupplierAccessRequestDTO {
         this.supplier = supplier;
     }
 
-    public String getSupplierName() {
-        return supplierName;
+    public String getBusinessUnit() {
+        return businessUnit;
     }
 
-    public void setSupplierName(String supplierName) {
-        this.supplierName = supplierName;
+    public void setBusinessUnit(String businessUnit) {
+        this.businessUnit = businessUnit;
     }
 
     public String getIsDefault() {
