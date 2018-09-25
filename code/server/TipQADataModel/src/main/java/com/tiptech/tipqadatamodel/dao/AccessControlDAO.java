@@ -1,8 +1,9 @@
-// LINT_TAG 152D0404BE2E35458063781EFF301BB1C19A01A33FD0CCC7ADA29B9754A4B4AD
+// LINT_TAG 94BF3B5B59CF070561B986C7228F273CD85CE64E78FCE8E1AFA9E371CCE25838
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.dto.LoginIdDTO;
 import com.tiptech.tipqadatamodel.dto.LoginIdQueryRequestDTO;
+import com.tiptech.tipqadatamodel.dto.LoginIdSecurityGroupDTO;
 import com.tiptech.tipqadatamodel.dto.LoginIdSupplierAccessDTO;
 import com.tiptech.tipqadatamodel.dto.SecurityGroupAllBusinessUnitsDTO;
 import com.tiptech.tipqadatamodel.dto.SecurityGroupAuditTrailDTO;
@@ -281,6 +282,7 @@ public class AccessControlDAO extends BaseDAO{
         }
         return allBusinessUnits;
     }
+    
     public List<SecurityGroupAuditTrailDTO> getLoginIdSecurityGroupListAuditTrailData(String loginid, String businessUnit){
         StringBuilder sql = new StringBuilder();
 
@@ -306,5 +308,32 @@ public class AccessControlDAO extends BaseDAO{
             auditTrail.add(record);
         }
         return auditTrail;
+    }
+    
+    public List<LoginIdSecurityGroupDTO> getLoginIdSecurityGroupListData(String loginid, String businessUnit){
+        StringBuilder sql = new StringBuilder();
+
+        sql.append(" SELECT a.WHO_MODIFIED, a.DATE_MODIFIED, a.SECURITY_GROUP, s.SECURITY_DESC, a.ALLOW_MAINTAIN_PUBLIC_GRIDS ");
+        sql.append(" FROM AC_ID_SECGRP_REL a, AC_SECURITY_GROUP s ");
+        sql.append(" WHERE a.SECURITY_GROUP = s.SECURITY_GROUP ");
+        sql.append(" AND a.BUSINESS_UNIT = s.BUSINESS_UNIT ");
+        sql.append(" AND a.BUSINESS_UNIT = :BUSINESS_UNIT ");
+        sql.append(" AND a.LOGINID = :LOGINID ");
+        sql.append(" ORDER BY a.DATE_MODIFIED ");
+
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+
+        query.setParameter("LOGINID", loginid);
+        query.setParameter("BUSINESS_UNIT", businessUnit);
+        
+        List<LoginIdSecurityGroupDTO> securityGroupList = new ArrayList<LoginIdSecurityGroupDTO>();
+        
+        List<Object[]> resultList = query.list();
+        for(Object[] element: resultList) {
+            LoginIdSecurityGroupDTO record = new LoginIdSecurityGroupDTO(element);
+            securityGroupList.add(record);
+        }
+        return securityGroupList;
     }
 }

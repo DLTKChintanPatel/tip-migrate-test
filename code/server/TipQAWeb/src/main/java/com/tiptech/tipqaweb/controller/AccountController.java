@@ -1,9 +1,10 @@
-// LINT_TAG 13166AF6B44E00328D534FF5EB7CE7801CCBFB5001762F46FFBBF122EA8CF803
+// LINT_TAG 18F24EBF2451F15F888BAEFBA58D333A30592C4AE7C1AAF2963DB2CF9DAE96C6
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.LoginIdQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.LoginIdQueryResponseDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqaservices.dto.LoginIdSecurityGroupListResponseDTO;
 import com.tiptech.tipqaservices.dto.LoginIdSupplierAccessRequestDTO;
 import com.tiptech.tipqaservices.dto.LoginIdSupplierAccessResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveOrUpdateLoginIdSupplierAccessRequestDTO;
@@ -96,6 +97,21 @@ public class AccountController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new SecurityGroupAuditTrailResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+
+        return response;
+    }
+    
+    @RequestMapping(value = "/getLoginIdSecurityGroupListData", method = RequestMethod.PUT)
+    LoginIdSecurityGroupListResponseDTO getLoginIdSecurityGroupListData(@RequestBody LoginIdSupplierAccessRequestDTO request) {
+        LoginIdSecurityGroupListResponseDTO response = null;
+        try {
+            response = accessControlService.getLoginIdSecurityGroupListData(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new LoginIdSecurityGroupListResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }

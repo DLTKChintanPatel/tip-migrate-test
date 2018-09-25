@@ -1,3 +1,4 @@
+// LINT_TAG 5F334674661955F72090B8223B7AAEB4011E78F396CCB1DF5E5FC34D0706A344
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -25,7 +26,7 @@ public final class StringHelper {
     public static String IncRevLetter(String aLetter) {
         String tempLetter;
         
-        if (aLetter.equals("")) {
+        if ("".equals(aLetter)) {
             tempLetter = "A";
         } else {
             tempLetter = aLetter.toUpperCase();
@@ -147,7 +148,7 @@ public final class StringHelper {
         
         for (int i = 0; i < str.length(); i++) {
             Character ch = str.charAt(i);
-            if (!(Character.isSpaceChar(ch) || Character.isLetter(ch))) {
+            if (!(Character.isSpaceChar(ch) || Character.isLetter(ch) || Character.isDigit(ch) || '_' == ch)) {
                 list.add(ch);
             }
         }

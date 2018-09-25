@@ -1,4 +1,4 @@
-// LINT_TAG BDB02F80A772D2CCE15E122823903FBACB7E882E04DA96494D1776BB22C7BF3F
+// LINT_TAG E3CA65892E8CFB36D527BC4C127FF9F6D1FD9AD96D768C007F8FD6057DD27640
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -8,6 +8,7 @@ import com.tiptech.tipqadatamodel.dto.LoginIdQueryResponseDTO;
 import java.util.List;
 
 import com.tiptech.tipqadatamodel.dto.LoginIdSupplierAccessDTO;
+import com.tiptech.tipqaservices.dto.LoginIdSecurityGroupListResponseDTO;
 import com.tiptech.tipqaservices.dto.LoginIdSupplierAccessRequestDTO;
 import com.tiptech.tipqaservices.dto.LoginIdSupplierAccessResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveOrUpdateLoginIdSupplierAccessRequestDTO;
@@ -78,6 +79,12 @@ public class AccessControlService {
     public SecurityGroupAuditTrailResponseDTO getLoginIdSecurityGroupListAuditTrailData(LoginIdSupplierAccessRequestDTO request){
         SecurityGroupAuditTrailResponseDTO response = new SecurityGroupAuditTrailResponseDTO();
         response.setAuditTrail(accessControlDAO.getLoginIdSecurityGroupListAuditTrailData(request.getLoginId(),request.getBusinessUnit()));
+        return response;
+    }
+    
+    public LoginIdSecurityGroupListResponseDTO getLoginIdSecurityGroupListData(LoginIdSupplierAccessRequestDTO request){
+        LoginIdSecurityGroupListResponseDTO response = new LoginIdSecurityGroupListResponseDTO();
+        response.setSecurityGroupList(accessControlDAO.getLoginIdSecurityGroupListData(request.getLoginId(),request.getBusinessUnit()));
         return response;
     }
 }
