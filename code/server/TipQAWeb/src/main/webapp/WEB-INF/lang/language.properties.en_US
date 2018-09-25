@@ -5185,3 +5185,4 @@ VD_MULTI_SELECT = VD  | Void
 SHOW_BLANK_RECORDS_FOR_CAUSE_DISPOSITION_DEFECT = Show Blank Records For Disposition Defect
 INCLUDE_INACTIVE_TYPES = Include Inactive Types
 SHOW_SQL_QUERY_REPORT = Show SQL Query Report
+GROUP_BY = Group By
