@@ -1,4 +1,4 @@
-// LINT_TAG 3F55B88475B0DBCC651B8EAFA401E1260D4865EABBE664FD89AB303F842E7267
+// LINT_TAG 4FC1922A36EA6BB07827810C87DFD38B2BB1C66F0073AD365CA4A4B3FAB689E6
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -3788,6 +3788,17 @@ class DataService {
         return this.doPut( 'getLoginIdExportLicenseList', params );
     }
 
+    getDayOfWeekData ( params ) {
+        return this.doPut( 'getDayOfWeekData', params );
+    }
+
+    deleteDayData ( params ) {
+        return this.doPut( 'deleteDayData', params );
+    }
+    
+    saveDayData( params ){
+        return this.doPut( 'saveDayData', params );
+    }
     static factory ( $q, $http, restService ) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService( $q, $http, restService );

@@ -1,4 +1,4 @@
-// LINT_TAG B2898A621A3C2C0E9868DEBE2F066AE69BFC43E028A16AA918A3491AB6F1DFA2
+// LINT_TAG A35F36CBDC5F184CF9F0010E928F7DB1CDDCB43241DD46DEC939CF586D99A147
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2898,6 +2898,11 @@ class AppController extends ComponentController {
                                         "isVisible": this.userCanViewPage('NCfrmProjectToProgram199'),
                                         "name": lang.PROJECT_TO_PROGRAM_RELATION,
                                         "url": "app.projecttoprogramrelation.projecttoprogramrelationquery"
+                                    },
+                                    {
+                                        "isVisible": this.userCanViewPage('NCfrmGAgeHours199'),
+                                        "name": lang.DAY_OF_WEEK,
+                                        "url": "app.dayofweek"
                                     }
                                 ]
                             }
