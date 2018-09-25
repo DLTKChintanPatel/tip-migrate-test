@@ -1,4 +1,4 @@
-// LINT_TAG AC274AB94FAD7A3A528E2F45FF8E6F6B0464514910934C7F8F8EC713D8F98A7E
+// LINT_TAG 9DE6F5913A4087AA67533C3D1AD940F52B0715A62A6C1ADDC1F38E21ABEAE238
 'use strict';
 import $log from 'hlog';
 import LoginIdController from '../loginId.controller';
@@ -256,7 +256,7 @@ class loginIdSupplierAccessController extends LoginIdController {
     }
 
     validateSupplierAndGetSiteCodes() {
-        // Do thing for now
+        // Do nothing for now
     }
 
     getAuditTrailGridConfig() {
