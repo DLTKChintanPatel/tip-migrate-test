@@ -1,4 +1,4 @@
-// LINT_TAG B32EF4D977B41444A05085B5BE4BF4A1C733FD2ED2D1BB60022B05F15B7B354F
+// LINT_TAG A70926AA1D6736980C406A27FFBC977F36A507A310099C30F90B2B4BCC43AB69
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.LoginIdQueryRequestDTO;
@@ -6,6 +6,8 @@ import com.tiptech.tipqadatamodel.dto.LoginIdQueryResponseDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.LoginIdSecurityGroupListResponseDTO;
 import com.tiptech.tipqaservices.dto.LoginIdSupplierAccessRequestDTO;
+import com.tiptech.tipqaservices.dto.BaseLoginIdRequestDTO;
+import com.tiptech.tipqaservices.dto.LoginIdExportLicenseResponseDTO;
 import com.tiptech.tipqaservices.dto.LoginIdSupplierAccessResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveOrUpdateLoginIdSupplierAccessRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveOrUpdateLoginIdSupplierAccessResponseDTO;
@@ -44,7 +46,7 @@ public class AccountController {
     }
 
     @RequestMapping(value = "/getLoginIdSupplierAccess", method = RequestMethod.PUT)
-    LoginIdSupplierAccessResponseDTO getLoginIdSupplierAccess(@RequestBody LoginIdSupplierAccessRequestDTO request) {
+    LoginIdSupplierAccessResponseDTO getLoginIdSupplierAccess(@RequestBody BaseLoginIdRequestDTO request) {
         LoginIdSupplierAccessResponseDTO response = null;
         try {
             response = accessControlService.getLoginIdSupplierAccess(request);
@@ -115,6 +117,20 @@ public class AccountController {
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
 
+        return response;
+    }
+            
+    @RequestMapping(value = "getLoginIdExportLicenseList", method = RequestMethod.PUT)
+    LoginIdExportLicenseResponseDTO getLoginIdExportLicenseList(@RequestBody BaseLoginIdRequestDTO request) {
+        LoginIdExportLicenseResponseDTO response = null;
+        try {
+            response = accessControlService.getLoginIdExportLicenseList(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new LoginIdExportLicenseResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
         return response;
     }
 

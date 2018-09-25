@@ -1,4 +1,4 @@
-// LINT_TAG 5F345E4A21B4D0C5A87C0DC88A75B21A9F105948A79376473A124882740ADE81
+// LINT_TAG 883D8858D6D33E46A4C96B205F8A6B54F19A13FC290C46E40512F9859172C2F7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -176,8 +176,7 @@ public class GRouteCodeDAO {
             tx.setTimeout(1000); 
             if(isNew){
                 session.save(operationStep);
-            }
-            else{
+            } else{
                 session.update(operationStep);
             }
             tx.commit(); 

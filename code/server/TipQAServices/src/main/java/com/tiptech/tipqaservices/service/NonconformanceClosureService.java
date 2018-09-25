@@ -1,3 +1,4 @@
+// LINT_TAG 83AA47CC3DBEB35E53D1B31CE2F4ED89957060AA7385001B48AB1C06DC079115
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -7,20 +8,17 @@ import com.tiptech.tipqadatamodel.dao.InspectionDAO;
 import com.tiptech.tipqadatamodel.dao.MemosDAO;
 import com.tiptech.tipqadatamodel.dao.NcTypeDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceClosureDAO;
-import com.tiptech.tipqadatamodel.dao.NonconformanceDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceTaskDAO;
 import com.tiptech.tipqadatamodel.dao.SnProcDAO;
 import com.tiptech.tipqadatamodel.dao.TipqaNotificationsDAO;
 import com.tiptech.tipqadatamodel.dao.UserDAO;
 import com.tiptech.tipqadatamodel.dao.UtilDAO;
-import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
 import com.tiptech.tipqadatamodel.domain.AcIdsBum;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GContract;
 import com.tiptech.tipqadatamodel.domain.GHostTrans;
 import com.tiptech.tipqadatamodel.domain.GHostTransDisp;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
-import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
 import com.tiptech.tipqadatamodel.domain.IpRecord;
 import com.tiptech.tipqadatamodel.domain.IpTransact;
 import com.tiptech.tipqadatamodel.domain.NcPwadmin;
@@ -78,9 +76,6 @@ public class NonconformanceClosureService {
     private NonconformanceClosureDAO nonconformanceClosureDAO;
 
     @Autowired
-    private NonconformanceDAO nonconformanceDAO;
-
-    @Autowired
     private NcTypeDAO ncTypeDAO;
 
     @Autowired
@@ -129,9 +124,6 @@ public class NonconformanceClosureService {
     private SnProcDAO snProcDAO;
 
     @Autowired
-    private WorkOrderDAO workOrderDAO;
-
-    @Autowired
     InspectionUtilService inspectionUtilService;
 
     @Autowired
@@ -149,15 +141,23 @@ public class NonconformanceClosureService {
         String ncNumber = request.getNcNumber();
         Long ncsn = request.getNcsn();
         //DAO expects null, not empty strings:
-        if ("".equals(businessUnit)) businessUnit = null;
+        if ("".equals(businessUnit)) {
+            businessUnit = null;
+        }
         if (businessUnit != null) {
             businessUnits = businessUnitService.getBusinessUnitList(businessUnit);
         }
-        if ("".equals(loginId)) loginId = null;
-        if ("".equals(ncNumber)) ncNumber = null;
+        if ("".equals(loginId)) {
+            loginId = null;
+        }
+        if ("".equals(ncNumber)) {
+            ncNumber = null;
+        }
         NonconformCloseResponseDTO response = new NonconformCloseResponseDTO();
         Nonconform nonconform = nonconformanceClosureDAO.getNonconformanceInfo(businessUnit, ncNumber);
-        if (ncsn == null) ncsn = nonconform.getNcsn();
+        if (ncsn == null) {
+            ncsn = nonconform.getNcsn();
+        }
 
         pushHeaderInfoToResponse(nonconform, response);
 
@@ -201,10 +201,18 @@ public class NonconformanceClosureService {
         long attachmentGrp = request.getAttachmentGrp();
         NonconformCloseSaveResponseDTO response = new NonconformCloseSaveResponseDTO();
         //DAO expects null, not empty strings:
-        if ("".equals(businessUnit)) businessUnit = null;
-        if ("".equals(closureText)) closureText = null;
-        if ("".equals(isTextRevised)) isTextRevised = null;
-        if ("".equals(loginId)) loginId = null;
+        if ("".equals(businessUnit)) {
+            businessUnit = null;
+        }
+        if ("".equals(closureText)) {
+            closureText = null;
+        }
+        if ("".equals(isTextRevised)) {
+            isTextRevised = null;
+        }
+        if ("".equals(loginId)) {
+            loginId = null;
+        }
         if ("T".equals(isTextRevised)){
             closeMtsn = memosDAO.updateMemo("NC", closureText, businessUnit, closeMtsn);
         }
@@ -423,7 +431,7 @@ public class NonconformanceClosureService {
         //mwi 6/9/2015 #31965 - If the inspection is not already completed, check to see if we can complete it
         if(!"C".equals(ipInspection.getInspStatus())){
             BigDecimal openNcCount = nonconformanceClosureDAO.getOpenCriteriaCount(nonconformToUpdate.getModLinkSn(), businessUnit, ipTypeParameters[3]);
- 			if(openNcCount.compareTo(new BigDecimal(0)) == 0){
+            if (openNcCount.compareTo(BigDecimal.ZERO) == 0){
                 canCloseIP = true;
             }
         }
@@ -444,7 +452,7 @@ public class NonconformanceClosureService {
                     isPass = true;
                 }
 
-                BigDecimal inspectionQtyToAcceptOrScrap = snProcService.quantityToAddOrRemoveAsAccepedOrScrap(
+                BigDecimal inspectionQtyToAcceptOrScrap = snProcService.quantityToAddOrRemoveAsAcceptedOrScrap(
                     ipInspection.getWorkOrder(),
                     ipInspection.getOperationCode(),
                     ((ipInspection.getStepOrder() != null) ? ipInspection.getStepOrder(): 0),
@@ -465,7 +473,9 @@ public class NonconformanceClosureService {
 //         }
 //        BigDecimal inspectionQuantitiesToChange = new BigDecimal(BigInteger.ZERO);
 
-            long scrap = 0, accept = 0, mrb = 0;
+            long scrap = 0;
+            long accept = 0;
+            long mrb = 0;
             for (String[] affectedSerial : affectedSerials){
                 if (affectedSerial[0] == null || "".equals(affectedSerial[0])){//Error, method failed, clean up:
                     //Record must be unlocked.
@@ -617,10 +627,9 @@ public class NonconformanceClosureService {
         }
     }
 
-    private void saveSnGHostTrans(Nonconform nonconform, SnTransHist snTransHist, String masterBusinessUnit, long accept, long reject, long scrap, long destroy) throws Exception{
+    private void saveSnGHostTrans(Nonconform nonconform, SnTransHist snTransHist, long accept, long reject, long scrap, long destroy) throws Exception {
         if ((accept + scrap + reject + destroy) > 0){
-            GWorkOrderOperationSteps operationStep = workOrderDAO.getGWorkOrderOperationStep(snTransHist.getWorkOrder(), snTransHist.getOperation(), Long.toString(snTransHist.getStepOrder()), Long.toString(snTransHist.getStepOrderSub()), snTransHist.getBusinessUnit(), masterBusinessUnit);
-
+            
             GHostTrans gHostTrans = new GHostTrans();
             gHostTrans.setModuleCode("SN");
             gHostTrans.setTranstat("R");
@@ -706,7 +715,7 @@ public class NonconformanceClosureService {
                 }
 
                 if(isAcceptOrScrap){
-                    BigDecimal inspectionQtyToAcceptOrScrap = snProcService.quantityToAddOrRemoveAsAccepedOrScrap(
+                    BigDecimal inspectionQtyToAcceptOrScrap = snProcService.quantityToAddOrRemoveAsAcceptedOrScrap(
                         nonconform.getWorkOrder(),
                         nonconform.getOperationCode(),
                         ((nonconform.getStepOrder() != null) ? nonconform.getStepOrder(): 0),
@@ -738,7 +747,7 @@ public class NonconformanceClosureService {
                 currentDBDate);
 
 
-        saveSnGHostTrans(nonconform, snTransHist, masterBusinessUnit, accept, reject, scrap, destroy);
+        saveSnGHostTrans(nonconform, snTransHist, accept, reject, scrap, destroy);
 
         for (Object[] row : queryResponse){
             GHostTransDisp gHostTransDisp = new GHostTransDisp();
@@ -811,7 +820,7 @@ public class NonconformanceClosureService {
                 }
 
                 if(isAcceptOrScrap){
-                    BigDecimal inspectionQtyToAcceptOrScrap = snProcService.quantityToAddOrRemoveAsAccepedOrScrap(
+                    BigDecimal inspectionQtyToAcceptOrScrap = snProcService.quantityToAddOrRemoveAsAcceptedOrScrap(
                         nonconform.getWorkOrder(),
                         nonconform.getOperationCode(),
                         ((nonconform.getStepOrder() != null) ? nonconform.getStepOrder(): 0),
@@ -848,6 +857,6 @@ public class NonconformanceClosureService {
                         currentDBDate);
                 }
 //            }
-        saveSnGHostTrans(nonconform, snTransHist, masterBusinessUnit, accept, reject, scrap, destroy);
+        saveSnGHostTrans(nonconform, snTransHist, accept, reject, scrap, destroy);
     }
 }

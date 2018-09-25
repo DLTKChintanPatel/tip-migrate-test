@@ -1,3 +1,4 @@
+// LINT_TAG 89FB109CC78D58A7FB147EF22C669DA897B4A5918B689A74AB945F97F74B9110
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -134,6 +135,11 @@ public class BusinessUnitService {
         
         return businessUnitList;
         
+    }
+    
+    public List<String> getChildBusinessUnits(String businessUnit){
+        List<String> childBuList = businessUnitDao.getChildBusinessUnits(businessUnit);
+        return childBuList;
     }
 
 }

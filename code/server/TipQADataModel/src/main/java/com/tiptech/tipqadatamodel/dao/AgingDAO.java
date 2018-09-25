@@ -1,4 +1,4 @@
-// LINT_TAG C503995E60231ACFA324F0406B29D5C22D9C0F70762FBB6F6241AC57F0241030
+// LINT_TAG E1FA9E8BE88F7F5895003BF09FA941E913061105B9A2BA05D04D48CF6F3C44B4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -172,8 +172,8 @@ public class AgingDAO extends BaseDAO {
                     .append( " from G_WORK_DAYS gwd " )
                     .append( " join G_AGE_HOURS gah on to_char(gwd.CALENDAR_DATE, 'D') = gah.DOW and gwd.BUSINESS_UNIT = gah.BUSINESS_UNIT " )
                     .append( " where gwd.BUSINESS_UNIT = :BUSINESS_UNIT " )
-                    .append( " and WORK_DAY = 'T' and (CALENDAR_DATE > (select to_char(PREV_ACTION_DATE) from AGING) " )
-                    .append( " and CALENDAR_DATE < (select to_char(ACTION_DATE) from AGING))) " )
+                    .append( " and WORK_DAY = 'T' and (CALENDAR_DATE > (select PREV_ACTION_DATE from AGING) " )
+                    .append( " and CALENDAR_DATE < (select ACTION_DATE from AGING))) " )
                     .append( " union all " )
                     .append( " select COALESCE(60 * SUM(VALUE), 0) as MINUTES " )
                     .append( " from AGE_HOURS " )
@@ -215,13 +215,13 @@ public class AgingDAO extends BaseDAO {
             }
             sql.append( ") " );
             sql.append( "	select sum(BB.MINUTES) as DELAY_MIN from (  \n"
-                    + "	select COALESCE(60 * SUM(njp.HRS), 0) as MINUTES from (  \n"
+                    + "	select COALESCE(60 * SUM(AGHOURS.HRS), 0) as MINUTES from (  \n"
                     + "	select gwd.CALENDAR_DATE, gah.HRS  \n"
                     + "		from G_WORK_DAYS gwd  \n"
                     + "		join G_AGE_HOURS gah on DATEPART(DW, gwd.CALENDAR_DATE) = gah.DOW and gwd.BUSINESS_UNIT = gah.BUSINESS_UNIT \n"
                     + "			where gwd.BUSINESS_UNIT = :BUSINESS_UNIT  \n"
-                    + "			and WORK_DAY = 'T' and (CALENDAR_DATE > (select CONVERT(VARCHAR, PREV_ACTION_DATE) from AGING))  \n"
-                    + "			and CALENDAR_DATE < (select CONVERT(VARCHAR, ACTION_DATE) from AGING)) as njp \n"
+                    + "			and WORK_DAY = 'T' and (CALENDAR_DATE > (select PREV_ACTION_DATE from AGING))  \n"
+                    + "			and CALENDAR_DATE < (select ACTION_DATE from AGING)) as AGHOURS \n"
                     + "			union all  \n"
                     + "			select COALESCE(60 * SUM(VALUE), 0) as MINUTES  \n"
                     + "			from AGE_HOURS  \n"

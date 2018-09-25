@@ -1,4 +1,4 @@
-// LINT_TAG DDFBABA595909461BD12773461BEB47F26EED07E460E03D583E321160D583432
+// LINT_TAG 9DC3DC5116141F59EEFD1C5A825D03D0888DF4CD555F917C4FEEEFCFE5E5AD12
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -27,10 +27,12 @@ import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.ApprovalGroupRequestDTO;
 import com.tiptech.tipqaservices.dto.ApprovalGroupResponseDTO;
 import com.tiptech.tipqaservices.dto.BaseNonconformanceDTO;
+import com.tiptech.tipqaservices.dto.CauseCodeListResponseDTO;
 import com.tiptech.tipqaservices.dto.CheckModifyDTO;
 import com.tiptech.tipqaservices.dto.DefectCodeResponseDTO;
 import com.tiptech.tipqaservices.dto.DefectLocationResponseDTO;
 import com.tiptech.tipqaservices.dto.DispositionCodeResponseDTO;
+import com.tiptech.tipqaservices.dto.FindFormDispositionResponseDTO;
 import com.tiptech.tipqaservices.dto.GDefectCodeFromProcessCodeAndDefLocRequestDTO;
 import com.tiptech.tipqaservices.dto.GDefectCodesListDTO;
 import com.tiptech.tipqaservices.dto.GetTotalNcQtyForLinkedNCRequestDTO;
@@ -189,7 +191,7 @@ public class NonconformanceController {
         }
         return response;
     }
-    
+
     @RequestMapping(value = "/nc/getKeyData", method = RequestMethod.PUT)
     public @ResponseBody
     NcKeyDataGetResponseDTO getNcKeyData(@RequestBody NcKeyDataGetRequestDTO req) {
@@ -728,7 +730,35 @@ public class NonconformanceController {
         }
         return response;
     }
+    
+    @RequestMapping(value = "/nc/getCauseCodesForNcType", method = RequestMethod.PUT)
+    public @ResponseBody CauseCodeListResponseDTO getCauseCodesForNcType(@RequestBody SimpleCodeRequestDTO aRequest) {
+        CauseCodeListResponseDTO response = null;
+        try {
+            if (aRequest != null && aRequest.validate()) {
+                response = nonconformanceService.getCauseCodeByNcType(aRequest);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
 
+    @RequestMapping(value = "/nc/getDispositionCodesForNcType", method = RequestMethod.PUT)
+    public @ResponseBody FindFormDispositionResponseDTO getDispositionCodesForNcType(@RequestBody SimpleCodeRequestDTO aRequest) {
+        FindFormDispositionResponseDTO response = null;
+        try {
+            if (aRequest != null && aRequest.validate()) {
+                response = nonconformanceService.getDispositionCodeByNcType(aRequest);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
     @RequestMapping(value = "/nc/getDefectCodesFromProcessCode", method = RequestMethod.PUT)
     public @ResponseBody
     GDefectCodesListDTO getDefectCodesFromProcessCode(@RequestBody GDefectCodeFromProcessCodeAndDefLocRequestDTO req) {
@@ -1491,7 +1521,7 @@ public class NonconformanceController {
         try {
             if (req != null && req.validate()) {
                 response = nonconformanceService.getNcProcessReportTypeList(req);
-            }
+}
         } catch (Exception e) {
             response = new NcProcessReportTypeListResponseDTO();
             logger.error(e.getMessage(), e);

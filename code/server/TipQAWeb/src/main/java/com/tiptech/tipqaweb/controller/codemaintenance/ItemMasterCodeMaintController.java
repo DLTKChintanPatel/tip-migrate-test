@@ -1,4 +1,4 @@
-// LINT_TAG C129BF1C9DEF1EBA0C71443C2BBDC2058E168042D8360B8ECA6D0AAB42297741
+// LINT_TAG 3775949C31D6265C83ED30E8279716802F6847CC1AD5A97216BB8EBE1F53A17
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -70,12 +70,12 @@ public class ItemMasterCodeMaintController {
         return response;
     }
     
-    @RequestMapping(value = "itemMaster/deleteItemMasterRecord", method = RequestMethod.PUT)
-    public @ResponseBody SaveItemMasterRequestDTO deleteItemMasterRecord(@RequestBody SaveItemMasterRequestDTO req) {
+    @RequestMapping(value = "itemMaster/deactivateActivateItemMasterRecord", method = RequestMethod.PUT)
+    public @ResponseBody SaveItemMasterRequestDTO activateDeactivateItemMasterRecord(@RequestBody SaveItemMasterRequestDTO req) {
         SaveItemMasterRequestDTO response = null;
         try {
             if (req != null && req.validate()) {
-                response = itemMasterService.deleteItemMasterRecord(req);
+                response = itemMasterService.activateDeactivateItemMasterRecord(req);
             }
         } catch (Throwable e) {
             response = new SaveItemMasterRequestDTO();

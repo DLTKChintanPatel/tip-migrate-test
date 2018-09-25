@@ -1,4 +1,4 @@
-// LINT_TAG 9EC712609614D3C1EA42FDB2C0F1425A7E5812E1DA15B1733B3C070D15F53600
+// LINT_TAG 939C3064446A40F86D8C41CEB1C839D76359D850929C336DE09CEFD48DB2C067
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAltItem;
@@ -1337,7 +1337,7 @@ public class ItemDAO extends BaseDAO {
         sql.append("  FROM (  SELECT G_ITEM_MASTER.*, CAST ('xxx' AS VARCHAR2 (9)) AS MODEL_LOGINID \n" +
                                 " FROM G_ITEM_MASTER WHERE \n");
         sql.append(" (BUSINESS_UNIT IN (:businessUnitList))");
-        sql.append(" AND (R_STATUS = 'A') ");
+        sql.append(" AND (R_STATUS = :RStatus) ");
         if(!isNullorEmpty(request.getPartNumber())){
             if(request.getPartNumber().contains("_") || request.getPartNumber().contains("%")){
                 sql.append(" AND (PART_NUMBER like :partNumber) ");
@@ -1884,6 +1884,9 @@ public class ItemDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
         
+        if(!isNullorEmpty(request.getRStatus())){
+            query.setParameter("RStatus", request.getRStatus());
+        }
         if(!isNullorEmpty(request.getPartNumber())){
             query.setParameter("partNumber", request.getPartNumber());
         }
@@ -2149,6 +2152,16 @@ public class ItemDAO extends BaseDAO {
         
         response.setItemMasterList(itemMasterList);
         return response;
+    }
+    
+    public List<GItemMaster> getItemMasterListFromAllCBUByPn(List<String> businessUnitList, String partNumber) {
+        Session session = sessionFactory.getCurrentSession();
+        
+        Criteria cr = session.createCriteria(GItemMaster.class);
+        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        cr.add(Restrictions.eq("partNumber", partNumber));
+        
+        return (List<GItemMaster>)  cr.list();
     }
     
     public List<GPnToOperation> getPnToOperationByPnList(String businessUnit, String partNumber) {

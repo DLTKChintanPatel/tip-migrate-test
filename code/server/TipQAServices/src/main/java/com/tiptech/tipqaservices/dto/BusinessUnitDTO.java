@@ -1,3 +1,4 @@
+// LINT_TAG E19BBE71329966E01E4C193F4B951B84B476DC59E02CE715330B38D743C3F848
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,7 +8,6 @@ package com.tiptech.tipqaservices.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.sql.Blob;
@@ -166,6 +166,7 @@ public class BusinessUnitDTO{
      private String ipCreateOutboundOnComplete;  //34241/34161
      private String ipCreateOutboundOnUpdate;  //34241/34161     
      private String usePickListCreateConfig;
+     private String allowMassUpdateItemMaster;
 
     public long getGBusinessUnitPk() {
         return GBusinessUnitPk;
@@ -1338,5 +1339,15 @@ public class BusinessUnitDTO{
     public void setUsePickListCreateConfig(String usePickListCreateConfig) {
         this.usePickListCreateConfig = usePickListCreateConfig;
     }
+
+    public String getAllowMassUpdateItemMaster() {
+        return allowMassUpdateItemMaster;
+    }
+
+    public void setAllowMassUpdateItemMaster(String allowMassUpdateItemMaster) {
+        this.allowMassUpdateItemMaster = allowMassUpdateItemMaster;
+    }
+    
+    
     
 }
