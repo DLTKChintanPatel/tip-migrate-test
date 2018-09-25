@@ -2489,9 +2489,10 @@ class AppController extends ComponentController {
                             {
                                 "li": [
                                     {
-                                        "isVisible": true,
+                                        "isVisible": this.userCanViewPage('NCfrmNcParetoRpt119'),
                                         "name": "NC Pareto",
-                                        "url": "app.ncreports.ncreportspareto"
+                                        "url": "app.ncreports.ncreportspareto",
+                                        "accessType": this.userData.menuAccessMap["NCfrmNcParetoRpt119"] ? this.userData.menuAccessMap["NCfrmNcParetoRpt119"].accessType : "N"
                                     }
                                 ]
                             }

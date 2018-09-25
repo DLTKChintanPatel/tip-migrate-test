@@ -1,6 +1,6 @@
-// LINT_TAG EB553D9EEDBB90241BDDFC4644E528E334BC741D9024A4A7322E4A784962563F
+// LINT_TAG 5F804F06EB302697F0ABA8EED95714491C6D9C7A8DF82792332DEE087759ED44
 'use strict';
-//import $log from 'hlog';
+import $log from 'hlog';
 import ncReportsController from '../ncReports.controller';
 
 class ncReportsParetoController extends ncReportsController {
@@ -15,6 +15,21 @@ class ncReportsParetoController extends ncReportsController {
         let fromDate = new Date();
         fromDate.setDate(fromDate.getDate() - 180)
         this.record.dateCreatedFrom = fromDate;
+
+        this.activate();
+    }
+
+    activate(){
+        this.ncTypes = [];
+        this.ncReportsParetoService.getNcTypeList( "", "" )
+            .then( data => {
+                $log.info( 'Received: ', data );
+                if ( data.message ) {
+                    this.$state.go( 'error', { "data": data.message } );
+                } else {
+                    this.ncTypes = data.ncTypeList;
+                }
+            } );
     }
 
     triggerReport(){

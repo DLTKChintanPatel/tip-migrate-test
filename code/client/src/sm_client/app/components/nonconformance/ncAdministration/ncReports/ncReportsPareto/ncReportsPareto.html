@@ -9,7 +9,7 @@
     <div class="row">
         <div class="col-md-2 col-lg-1" style="height: -webkit-fill-available">
             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].NC_TYPE}}">{{vm.vari[0].NC_TYPE}}</label>
-            <select ng-model="vm.record.ncStatus" style="height:inherit" multiple class="form-control" ng-options="x for x in vm.ncTypes"></select>
+            <select ng-model="vm.record.ncType" style="height:inherit" multiple class="form-control" ng-options="x.typeCode for x in vm.ncTypes"></select>
         </div>
         <div class="col-md-10 col-lg-4">
             <div class="row">
@@ -388,20 +388,20 @@
                 </div>
                 <div class="row">
                     <div class="col-md-12">
-                        <label>{{vm.vari[0].SHOW_BLANK_RECORDS_FOR_CAUSE_DISPOSITION_DEFECT}}</label>
                         <input type="checkbox" ng-model="vm.record.showBlank"/>
+                        <label>{{vm.vari[0].SHOW_BLANK_RECORDS_FOR_CAUSE_DISPOSITION_DEFECT}}</label>
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-md-12">
-                        <label>{{vm.vari[0].INCLUDE_INACTIVE_TYPES}}</label>
                         <input type="checkbox" ng-model="vm.record.includeInactive"/>
+                        <label>{{vm.vari[0].INCLUDE_INACTIVE_TYPES}}</label>
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-md-12">
-                        <label>{{vm.vari[0].SHOW_SQL_QUERY_REPORT}}</label>
                         <input type="checkbox" ng-model="vm.record.showSql"/>
+                        <label>{{vm.vari[0].SHOW_SQL_QUERY_REPORT}}</label>
                     </div>
                 </div>
             </div>
