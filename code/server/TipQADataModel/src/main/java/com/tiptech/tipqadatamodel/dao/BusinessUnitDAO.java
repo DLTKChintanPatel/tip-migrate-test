@@ -1,3 +1,4 @@
+// LINT_TAG 9BD5412EFB460294ECE7B9C8303D4A5BA9B39B1DBD2D6D1D5C662394CA555D53
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcIds;
@@ -38,6 +39,15 @@ public class BusinessUnitDAO extends BaseDAO {
         Criteria cr = session.createCriteria(AcIdsBum.class);
         cr.add(Restrictions.eq("loginid", loginId));
         cr.add(Restrictions.eq("businessUnit", businessUnit));
+        AcIdsBum acIdsBum = (AcIdsBum) cr.uniqueResult();
+        return acIdsBum;
+    }
+    
+    public AcIdsBum getAcIdsBum(String loginId, List<String> businessUnitList) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(AcIdsBum.class);
+        cr.add(Restrictions.eq("loginid", loginId));
+        cr.add(Restrictions.in("businessUnit", businessUnitList));
         AcIdsBum acIdsBum = (AcIdsBum) cr.uniqueResult();
         return acIdsBum;
     }

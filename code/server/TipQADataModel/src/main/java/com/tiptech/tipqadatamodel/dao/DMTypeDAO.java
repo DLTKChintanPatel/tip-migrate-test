@@ -1,4 +1,4 @@
-// LINT_TAG 47F3DB7C362A78896C7F27BBDF1CE3BE199A2FDF712B3E473D7BBA672855484B
+// LINT_TAG 4A8DE83AC8EA454E739FEEDC5F856273B983F5D555EA9D8159B639CC598B814D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -43,7 +43,9 @@ public class DMTypeDAO {
         Session session = sessionFactory.getCurrentSession();
         Criteria ca = session.createCriteria( DmType.class );
         ca.add( Restrictions.eq( "businessUnit", businessUnit ) );
-        ca.add( Restrictions.in( "dmTypeCode", allowedTypes ) );
+        if(allowedTypes != null && !allowedTypes.isEmpty()) {
+            ca.add( Restrictions.in( "dmTypeCode", allowedTypes ) );
+         }
         List<DmType> dmTypeList = (List<DmType>) ca.list();
         return dmTypeList;
     }

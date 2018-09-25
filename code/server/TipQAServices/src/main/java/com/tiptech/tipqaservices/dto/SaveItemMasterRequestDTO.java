@@ -1,3 +1,4 @@
+// LINT_TAG 8F5C96C52BD2D3F3512BE3D11067423499006E23534D9ABC3B04BA00237FFD63
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -16,6 +17,7 @@ public class SaveItemMasterRequestDTO extends BaseDTO{
     private GItemMaster gItemMaster;
     private boolean isUpdating;
     private boolean isCreating;
+    private boolean isActivate;
     
 
     public GItemMaster getgItemMaster() {
@@ -40,6 +42,28 @@ public class SaveItemMasterRequestDTO extends BaseDTO{
 
     public void setIsCreating(boolean isCreating) {
         this.isCreating = isCreating;
+    }
+
+    public boolean isIsActivate() {
+        return isActivate;
+    }
+
+    public void setIsActivate(boolean isActivate) {
+        this.isActivate = isActivate;
+    }
+    
+    
+    
+    @Override
+    public boolean validate() throws Exception {
+        boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
+        if (this.getgItemMaster() == null) {
+            String message = "Request expects a value for the following : \nReceived the values :\n Item Master: " + getgItemMaster();
+            throw new IllegalArgumentException(message);
+        }
+        result = true;
+
+        return result;
     }
         
 }

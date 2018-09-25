@@ -1,3 +1,4 @@
+// LINT_TAG 4E4D1B82E666E50E1FF4A796B8AE7E525D9BF74ED12120C4912C716DCB68F621
 
 package com.tiptech.tipqadatamodel.dto;
 
@@ -10,6 +11,7 @@ public class DefectFactoryRelDTO {
     private String factoryCode;
     private String factoryDesc;
     private String defectCode;
+    private String defLongDesc;
     private String businessUnit;
     private String origBusinessUnit;
 
@@ -39,6 +41,14 @@ public class DefectFactoryRelDTO {
 
     public String getDefectCode() {
         return defectCode;
+    }
+
+    public String getDefLongDesc() {
+        return defLongDesc;
+    }
+
+    public void setDefLongDesc(String defLongDesc) {
+        this.defLongDesc = defLongDesc;
     }
 
     public void setDefectCode(String defectCode) {

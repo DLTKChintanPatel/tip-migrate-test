@@ -1,5 +1,9 @@
+// LINT_TAG 39C6CA4308672BA44955DC6937E3E7F42FF8601843B01368BD7D5513BD8D99CE
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
+
+import com.fasterxml.jackson.annotation.JsonProperty;
+
 
 
 
@@ -11,6 +15,7 @@ public class GProgramCode  implements java.io.Serializable {
 
      private long GProgramCodePk;
      private String programCode;
+     @JsonProperty("RStatus")
      private String RStatus;
      private String programDesc;
      private String businessUnit;

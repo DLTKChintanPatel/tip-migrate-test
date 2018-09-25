@@ -1,4 +1,4 @@
-// LINT_TAG F54F7B0EF010424A20AFA3F1E80429B8294CDD8251E9120E6462ACC89623EB06
+// LINT_TAG 1071E1AAF384D1E182FED2229E0A013778618C3B08AECFE3BCCBB5E9C2DF6C7C
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAltItem;
@@ -25,7 +25,6 @@ import com.tiptech.tipqadatamodel.dto.ItemApprovalRequest;
 import com.tiptech.tipqadatamodel.dto.LowerLevelResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PartNumberResponseDTO;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
-import com.tiptech.tipqadatamodel.util.StringHelper;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import java.math.BigDecimal;
 import java.util.ArrayList;
@@ -441,56 +440,56 @@ public class ItemDAO extends BaseDAO {
         Criteria cr = session.createCriteria(GAltItem.class);
         cr.add(Restrictions.in("businessUnit", businessUnits));
         cr.add(Restrictions.eq("RStatus", "A"));
-        if(!StringHelper.isNullorEmpty(partNumber)){
+        if(!isNullorEmpty(partNumber)){
            if(partNumber.contains("%") || partNumber.contains("_")){
                cr.add(Restrictions.like("partNumber", partNumber));
            }else{
                cr.add(Restrictions.eq("partNumber", partNumber));
            }
         }
-        if(!StringHelper.isNullorEmpty(preferredPart)){
+        if(!isNullorEmpty(preferredPart)){
            if(preferredPart.contains("%") || preferredPart.contains("_")){
                cr.add(Restrictions.like("preferredPart", preferredPart));
            }else{
                cr.add(Restrictions.eq("preferredPart", preferredPart));
            }
         }
-        if(!StringHelper.isNullorEmpty(supplier)){
+        if(!isNullorEmpty(supplier)){
            if(supplier.contains("%") || supplier.contains("_")){
                cr.add(Restrictions.like("supplier", supplier));
            }else{
                cr.add(Restrictions.eq("supplier", supplier));
            }
         }
-        if(!StringHelper.isNullorEmpty(supplierPartNumber)){
+        if(!isNullorEmpty(supplierPartNumber)){
            if(supplierPartNumber.contains("%") || supplierPartNumber.contains("_")){
                cr.add(Restrictions.like("supplierPartNumber", supplierPartNumber));
            }else{
                cr.add(Restrictions.eq("supplierPartNumber", supplierPartNumber));
            }
         }
-        if(!StringHelper.isNullorEmpty(supplierPartRev)){
+        if(!isNullorEmpty(supplierPartRev)){
            if(supplierPartRev.contains("%") || supplierPartRev.contains("_")){
                cr.add(Restrictions.like("supplierPartRev", supplierPartRev));
            }else{
                cr.add(Restrictions.eq("supplierPartRev", supplierPartRev));
            }
         }
-        if(!StringHelper.isNullorEmpty(manufacturer)){
+        if(!isNullorEmpty(manufacturer)){
            if(manufacturer.contains("%") || manufacturer.contains("_")){
                cr.add(Restrictions.like("manufacturer", manufacturer));
            }else{
                cr.add(Restrictions.eq("manufacturer", manufacturer));
            }
         }
-        if(!StringHelper.isNullorEmpty(mfgPartNumber)){
+        if(!isNullorEmpty(mfgPartNumber)){
            if(mfgPartNumber.contains("%") || mfgPartNumber.contains("_")){
                cr.add(Restrictions.like("mfgPartNumber", mfgPartNumber));
            }else{
                cr.add(Restrictions.eq("mfgPartNumber", mfgPartNumber));
            }
         }
-        if(!StringHelper.isNullorEmpty(mfgPartRev)){
+        if(!isNullorEmpty(mfgPartRev)){
            if(mfgPartRev.contains("%") || mfgPartRev.contains("_")){
                cr.add(Restrictions.like("mfgPartRev", mfgPartRev));
            }else{
@@ -591,7 +590,7 @@ public class ItemDAO extends BaseDAO {
         Criteria cr = session.createCriteria(GWorkOrdersPickList.class);
         cr.add(Restrictions.eq("workOrder", workOrder));
         cr.add(Restrictions.eq("component", llPartNumber));
-        if(!StringHelper.isNullorEmpty(llComponentBomConfigID)) {
+        if(!isNullorEmpty(llComponentBomConfigID)) {
             cr.add(Restrictions.eq("llComponentBomConfigId", llComponentBomConfigID));
         }
         cr.add(Restrictions.in("businessUnit", businessUnits));
@@ -890,57 +889,57 @@ public class ItemDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GItemMaster.class);
         cr.add(Restrictions.in("businessUnit", buList));
-        if(!StringHelper.isNullorEmpty(partNumber)){
+        if(!isNullorEmpty(partNumber)){
             if(partNumber.contains("%") || partNumber.contains("_")){
                 cr.add(Restrictions.like("partNumber", partNumber));
             }else{
                 cr.add(Restrictions.eq("partNumber", partNumber));
             }
         }
-        if(!StringHelper.isNullorEmpty(request.getPartDesc())){
+        if(!isNullorEmpty(request.getPartDesc())){
             if(request.getPartDesc().contains("%") || request.getPartDesc().contains("_")){
                 cr.add(Restrictions.like("partDesc", request.getPartDesc()));
             }else{
                 cr.add(Restrictions.eq("partDesc", request.getPartDesc()));
             }
         }
-        if(!StringHelper.isNullorEmpty(commodityCode)){
+        if(!isNullorEmpty(commodityCode)){
             if(commodityCode.contains("%") || commodityCode.contains("_")){
                 cr.add(Restrictions.like("commRefNum", commodityCode));
             }else{
                 cr.add(Restrictions.eq("commRefNum", commodityCode));
             }
         }
-        if(!StringHelper.isNullorEmpty(partGroup)){
+        if(!isNullorEmpty(partGroup)){
             if(partGroup.contains("%") || partGroup.contains("_")){
                 cr.add(Restrictions.like("partGroup", partGroup));
             }else{
                 cr.add(Restrictions.eq("partGroup", partGroup));
             }
         }
-        if(!StringHelper.isNullorEmpty(routeCode) ){
+        if(!isNullorEmpty(routeCode) ){
             if(routeCode.contains("%") || routeCode.contains("_")){
                 cr.add(Restrictions.like("routeCodeSn", routeCode));
             }else{
                 cr.add(Restrictions.eq("routeCodeSn", routeCode));
             }
         }
-        if(!StringHelper.isNullorEmpty(request.getItemMake()) ){
+        if(!isNullorEmpty(request.getItemMake()) ){
             cr.add(Restrictions.eq("itemMake", request.getItemMake()));
         }
-        if(!StringHelper.isNullorEmpty(request.getItemBuy()) ){
+        if(!isNullorEmpty(request.getItemBuy()) ){
             cr.add(Restrictions.eq("itemMake", request.getItemBuy()));
         }
-        if(!StringHelper.isNullorEmpty(request.getInspRequired()) ){
+        if(!isNullorEmpty(request.getInspRequired()) ){
             cr.add(Restrictions.eq("inspRequired", request.getInspRequired()));
         }
-        if(!StringHelper.isNullorEmpty(request.getRiPlanningRequired()) ){
+        if(!isNullorEmpty(request.getRiPlanningRequired()) ){
             cr.add(Restrictions.eq("riPlanningRequired", request.getRiPlanningRequired()));
         }
-        if(!StringHelper.isNullorEmpty(request.getItemType())){
+        if(!isNullorEmpty(request.getItemType())){
             cr.add(Restrictions.eq("itemType", request.getItemType()));
         }
-        if(!StringHelper.isNullorEmpty(altMfgPart)){
+        if(!isNullorEmpty(altMfgPart)){
             DetachedCriteria detachedCr = DetachedCriteria.forClass(GAltItem.class);
             detachedCr.add(Restrictions.in("businessUnit", buList));
             detachedCr.add(Restrictions.eq("RStatus", "A"));
@@ -1204,9 +1203,6 @@ public class ItemDAO extends BaseDAO {
     
     public SnBomUpper getsnBomUpperLevel(String partNumber,String workOrder, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
-        String partNum = partNumber;
-        String WO = workOrder;
-        String BU = businessUnit;
         DetachedCriteria maxRevisionQuery = DetachedCriteria.forClass(SnBomUpper.class);
         Projection proj = Projections.max("bomRevision");
         maxRevisionQuery.add(Restrictions.eq("businessUnit", businessUnit));
@@ -1341,7 +1337,7 @@ public class ItemDAO extends BaseDAO {
         sql.append("  FROM (  SELECT G_ITEM_MASTER.*, CAST ('xxx' AS VARCHAR2 (9)) AS MODEL_LOGINID \n" +
                                 " FROM G_ITEM_MASTER WHERE \n");
         sql.append(" (BUSINESS_UNIT IN (:businessUnitList))");
-        sql.append(" AND (R_STATUS = 'A') ");
+        sql.append(" AND (R_STATUS = :RStatus) ");
         if(!isNullorEmpty(request.getPartNumber())){
             if(request.getPartNumber().contains("_") || request.getPartNumber().contains("%")){
                 sql.append(" AND (PART_NUMBER like :partNumber) ");
@@ -1888,6 +1884,9 @@ public class ItemDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
         
+        if(!isNullorEmpty(request.getRStatus())){
+            query.setParameter("RStatus", request.getRStatus());
+        }
         if(!isNullorEmpty(request.getPartNumber())){
             query.setParameter("partNumber", request.getPartNumber());
         }
@@ -2155,6 +2154,16 @@ public class ItemDAO extends BaseDAO {
         return response;
     }
     
+    public List<GItemMaster> getItemMasterListFromAllCBUByPn(List<String> businessUnitList, String partNumber) {
+        Session session = sessionFactory.getCurrentSession();
+        
+        Criteria cr = session.createCriteria(GItemMaster.class);
+        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        cr.add(Restrictions.eq("partNumber", partNumber));
+        
+        return (List<GItemMaster>)  cr.list();
+    }
+    
     public List<GPnToOperation> getPnToOperationByPnList(String businessUnit, String partNumber) {
         Session session = sessionFactory.getCurrentSession();
         
@@ -2163,6 +2172,79 @@ public class ItemDAO extends BaseDAO {
         cr.add(Restrictions.eq("partNumber", partNumber));
         
         return (List<GPnToOperation>)  cr.list();
+    }
+    
+    public GPnToOperation getPnToOperation(String businessUnit, String partNumber, String operationCode, String processCode) {
+        Session session = sessionFactory.getCurrentSession();
+        
+        Criteria cr = session.createCriteria(GPnToOperation.class);
+        if(!isNullorEmpty(operationCode)){
+            cr.add(Restrictions.eq("operationCode", operationCode));
+        }
+        if(!isNullorEmpty(processCode)){
+            cr.add(Restrictions.eq("processCode", processCode));
+        }
+
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("partNumber", partNumber));
+        
+        return (GPnToOperation)  cr.uniqueResult();
+    }
+    
+    public void createOrUpdateGPnToOperationRecord(GPnToOperation gPnToOperation, boolean isNew) {
+        Session session = sessionFactory.openSession();
+        Transaction tx = session.beginTransaction();
+        tx.setTimeout(10000);
+
+        try {
+            if (isNew) {
+                session.save(gPnToOperation);
+            } else {
+                session.update(gPnToOperation);
+            }
+            tx.commit();
+            session.close();
+        } catch (Exception e) {
+            tx.rollback();
+            session.close();
+            throw e;
+        }
+    }
+    
+    public void deleteGPnToOperationRecord(GPnToOperation gPnToOperation) {
+        Session session = sessionFactory.openSession();
+        Transaction tx = session.beginTransaction();
+        tx.setTimeout(10000);
+
+        try {
+            session.delete(gPnToOperation);
+            tx.commit();
+            session.close();
+        } catch (Exception e) {
+            tx.rollback();
+            session.close();
+            throw e;
+        }
+    }
+    
+    public void massUpdateItemMsater(List<GItemMaster> itemMasterList){
+    Session session = sessionFactory.openSession();
+        Transaction tx = session.beginTransaction();
+        tx.setTimeout(10000);
+
+        try {
+            
+            for(GItemMaster gItemMaster: itemMasterList){
+                session.update(gItemMaster);
+            }
+            
+            tx.commit();
+            session.close();
+        } catch (Exception e) {
+            tx.rollback();
+            session.close();
+            throw e;
+        }
     }
      
 }

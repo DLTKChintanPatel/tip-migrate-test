@@ -1,7 +1,12 @@
+// LINT_TAG 380AFBB90828CC14DD38F5C0C5D440C7BB9CA92F4F1BED9969EC7A2412924AD
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
 import java.util.Date;
 
 /**
@@ -9,7 +14,7 @@ import java.util.Date;
  */
 public class GItemMasterHold  implements java.io.Serializable {
 
-    private long GItemMasterHoldPk;
+    private long gItemMasterHoldPk;
     private long holdsn;
     private String partNumber;
     private String businessUnit;
@@ -29,21 +34,32 @@ public class GItemMasterHold  implements java.io.Serializable {
     private Long reasonForHoldMtsn;
     private long attachGrpReason;
     private String whoHeld;
+    @JsonSerialize(using=JsonDateDetailedSerializer.class)
+    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
     private Date dateHeld;
     private String whoReleased;
+    @JsonSerialize(using=JsonDateDetailedSerializer.class)
+    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
     private Date dateReleased;
     private String whoModified;
+    @JsonSerialize(using=JsonDateDetailedSerializer.class)
+    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
     private Date dateModified;
     private String holdCompleteSfeOperation;
     private String holdBeginInspect;
     private String holdBeginRiInspect;
     private String holdBeginSfeOperation;
+    //nonDB fields
+    private String isTextRevised;
+    private String isAttachmentRevised;
+    private String memoText;
+    private String highestRecord;
 
     public GItemMasterHold() {
     }
        
-    public GItemMasterHold(long GItemMasterHoldPk, long holdsn, String partNumber, String businessUnit, long revision, String activeHold, String partIsOnHold, String holdWoClose, String holdSnAssign, String holdCompleteConfig, String holdDeviceApproval, String holdConfigLower, String holdInternalSn, String holdScanStock, String holdTestInspect, String holdCompleteInspect, String holdRiInspect, long attachGrpReason) {
-        this.GItemMasterHoldPk = GItemMasterHoldPk;
+    public GItemMasterHold(long gItemMasterHoldPk, long holdsn, String partNumber, String businessUnit, long revision, String activeHold, String partIsOnHold, String holdWoClose, String holdSnAssign, String holdCompleteConfig, String holdDeviceApproval, String holdConfigLower, String holdInternalSn, String holdScanStock, String holdTestInspect, String holdCompleteInspect, String holdRiInspect, long attachGrpReason) {
+        this.gItemMasterHoldPk = gItemMasterHoldPk;
         this.holdsn = holdsn;
         this.partNumber = partNumber;
         this.businessUnit = businessUnit;
@@ -63,8 +79,8 @@ public class GItemMasterHold  implements java.io.Serializable {
         this.attachGrpReason = attachGrpReason;
     }
     
-    public GItemMasterHold(long GItemMasterHoldPk, long holdsn, String partNumber, String businessUnit, long revision, String activeHold, String partIsOnHold, String holdWoClose, String holdSnAssign, String holdCompleteConfig, String holdDeviceApproval, String holdConfigLower, String holdInternalSn, String holdScanStock, String holdTestInspect, String holdCompleteInspect, String holdRiInspect, Long reasonForHoldMtsn, long attachGrpReason, String whoHeld, Date dateHeld, String whoReleased, Date dateReleased, String whoModified, Date dateModified) {
-       this.GItemMasterHoldPk = GItemMasterHoldPk;
+    public GItemMasterHold(long gItemMasterHoldPk, long holdsn, String partNumber, String businessUnit, long revision, String activeHold, String partIsOnHold, String holdWoClose, String holdSnAssign, String holdCompleteConfig, String holdDeviceApproval, String holdConfigLower, String holdInternalSn, String holdScanStock, String holdTestInspect, String holdCompleteInspect, String holdRiInspect, Long reasonForHoldMtsn, long attachGrpReason, String whoHeld, Date dateHeld, String whoReleased, Date dateReleased, String whoModified, Date dateModified) {
+       this.gItemMasterHoldPk = gItemMasterHoldPk;
        this.holdsn = holdsn;
        this.partNumber = partNumber;
        this.businessUnit = businessUnit;
@@ -89,47 +105,73 @@ public class GItemMasterHold  implements java.io.Serializable {
        this.dateReleased = dateReleased;
        this.whoModified = whoModified;
        this.dateModified = dateModified;
+    }
+
+    public GItemMasterHold(long gItemMasterHoldPk, long holdsn, String partNumber, String businessUnit, long revision, String activeHold, String partIsOnHold, String holdWoClose, String holdSnAssign, String holdCompleteConfig, String holdDeviceApproval, String holdConfigLower, String holdInternalSn, String holdScanStock, String holdTestInspect, String holdCompleteInspect, String holdRiInspect, Long reasonForHoldMtsn, long attachGrpReason, String whoHeld, Date dateHeld, String whoReleased, Date dateReleased, String whoModified, Date dateModified, String holdCompleteSfeOperation, String holdBeginInspect, String holdBeginRiInspect, String holdBeginSfeOperation, String isTextRevised, String isAttachmentRevised, String memoText, String highestRecord) {
+        this.gItemMasterHoldPk = gItemMasterHoldPk;
+        this.holdsn = holdsn;
+        this.partNumber = partNumber;
+        this.businessUnit = businessUnit;
+        this.revision = revision;
+        this.activeHold = activeHold;
+        this.partIsOnHold = partIsOnHold;
+        this.holdWoClose = holdWoClose;
+        this.holdSnAssign = holdSnAssign;
+        this.holdCompleteConfig = holdCompleteConfig;
+        this.holdDeviceApproval = holdDeviceApproval;
+        this.holdConfigLower = holdConfigLower;
+        this.holdInternalSn = holdInternalSn;
+        this.holdScanStock = holdScanStock;
+        this.holdTestInspect = holdTestInspect;
+        this.holdCompleteInspect = holdCompleteInspect;
+        this.holdRiInspect = holdRiInspect;
+        this.reasonForHoldMtsn = reasonForHoldMtsn;
+        this.attachGrpReason = attachGrpReason;
+        this.whoHeld = whoHeld;
+        this.dateHeld = dateHeld;
+        this.whoReleased = whoReleased;
+        this.dateReleased = dateReleased;
+        this.whoModified = whoModified;
+        this.dateModified = dateModified;
+        this.holdCompleteSfeOperation = holdCompleteSfeOperation;
+        this.holdBeginInspect = holdBeginInspect;
+        this.holdBeginRiInspect = holdBeginRiInspect;
+        this.holdBeginSfeOperation = holdBeginSfeOperation;
+        this.isTextRevised = isTextRevised;
+        this.isAttachmentRevised = isAttachmentRevised;
+        this.memoText = memoText;
+        this.highestRecord = highestRecord;
+    }
+
+
+
+    public String getIsTextRevised() {
+        return isTextRevised;
+    }
+
+    public void setIsTextRevised(String isTextRevised) {
+        this.isTextRevised = isTextRevised;
+    }
+
+    public String getIsAttachmentRevised() {
+        return isAttachmentRevised;
+    }
+
+    public void setIsAttachmentRevised(String isAttachmentRevised) {
+        this.isAttachmentRevised = isAttachmentRevised;
+    }
+
+    public long getgItemMasterHoldPk() {
+        return gItemMasterHoldPk;
+    }
+
+    public void setgItemMasterHoldPk(long gItemMasterHoldPk) {
+        this.gItemMasterHoldPk = gItemMasterHoldPk;
     }
    
-    public GItemMasterHold(long GItemMasterHoldPk, long holdsn, String partNumber, String businessUnit, long revision, String activeHold, String partIsOnHold, String holdWoClose, String holdSnAssign, String holdCompleteConfig, String holdDeviceApproval, String holdConfigLower, String holdInternalSn, String holdScanStock, String holdTestInspect, String holdCompleteInspect, String holdRiInspect, Long reasonForHoldMtsn, long attachGrpReason, String whoHeld, Date dateHeld, String whoReleased, Date dateReleased, String whoModified, Date dateModified, String holdCompleteSfeOperation, String holdBeginInspect, String holdBeginRiInspect, String holdBeginSfeOperation) {
-       this.GItemMasterHoldPk = GItemMasterHoldPk;
-       this.holdsn = holdsn;
-       this.partNumber = partNumber;
-       this.businessUnit = businessUnit;
-       this.revision = revision;
-       this.activeHold = activeHold;
-       this.partIsOnHold = partIsOnHold;
-       this.holdWoClose = holdWoClose;
-       this.holdSnAssign = holdSnAssign;
-       this.holdCompleteConfig = holdCompleteConfig;
-       this.holdDeviceApproval = holdDeviceApproval;
-       this.holdConfigLower = holdConfigLower;
-       this.holdInternalSn = holdInternalSn;
-       this.holdScanStock = holdScanStock;
-       this.holdTestInspect = holdTestInspect;
-       this.holdCompleteInspect = holdCompleteInspect;
-       this.holdRiInspect = holdRiInspect;
-       this.reasonForHoldMtsn = reasonForHoldMtsn;
-       this.attachGrpReason = attachGrpReason;
-       this.whoHeld = whoHeld;
-       this.dateHeld = dateHeld;
-       this.whoReleased = whoReleased;
-       this.dateReleased = dateReleased;
-       this.whoModified = whoModified;
-       this.dateModified = dateModified;
-       this.holdCompleteSfeOperation = holdCompleteSfeOperation;
-       this.holdBeginInspect = holdBeginInspect;
-       this.holdBeginRiInspect = holdBeginRiInspect;
-       this.holdBeginSfeOperation = holdBeginSfeOperation;
-    }
+
     
-    public long getGItemMasterHoldPk() {
-        return this.GItemMasterHoldPk;
-    }
-    
-    public void setGItemMasterHoldPk(long GItemMasterHoldPk) {
-        this.GItemMasterHoldPk = GItemMasterHoldPk;
-    }
+
     public long getHoldsn() {
         return this.holdsn;
     }
@@ -330,6 +372,24 @@ public class GItemMasterHold  implements java.io.Serializable {
     public void setHoldBeginSfeOperation(String holdBeginSfeOperation) {
         this.holdBeginSfeOperation = holdBeginSfeOperation;
     }
+
+    public String getMemoText() {
+        return memoText;
+    }
+
+    public void setMemoText(String memoText) {
+        this.memoText = memoText;
+    }
+
+    public String getHighestRecord() {
+        return highestRecord;
+    }
+
+    public void setHighestRecord(String highestRecord) {
+        this.highestRecord = highestRecord;
+    }
+    
+    
     
 }
 

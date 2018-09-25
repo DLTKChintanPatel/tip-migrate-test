@@ -1,4 +1,4 @@
-// LINT_TAG 10F787F8CA92BF27714016C04431E98408710357176EBCC1B50E517EFACD3B2F
+// LINT_TAG 17D94A6B2DDE196D1945307A0D2243B3060BDB3AB802A1709E20484E0227272C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -15,6 +15,9 @@ public class FindCustomElementsRequestDTO {
     private String label;
     private String elementType;
     private String businessUnit;
+    private String appliesToOperation;
+    private String appliesToNc;
+    private String appliesToRi;
 
     public String getLabel() {
         return label;
@@ -39,6 +42,30 @@ public class FindCustomElementsRequestDTO {
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
     }    
+
+    public String getAppliesToOperation() {
+        return appliesToOperation;
+    }
+
+    public void setAppliesToOperation(String appliesToOperation) {
+        this.appliesToOperation = appliesToOperation;
+    }
+
+    public String getAppliesToNc() {
+        return appliesToNc;
+    }
+
+    public void setAppliesToNc(String appliesToNc) {
+        this.appliesToNc = appliesToNc;
+    }
+
+    public String getAppliesToRi() {
+        return appliesToRi;
+    }
+
+    public void setAppliesToRi(String appliesToRi) {
+        this.appliesToRi = appliesToRi;
+    }
     
     public boolean validate() throws Exception {
         boolean result;

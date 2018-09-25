@@ -1,4 +1,4 @@
-// LINT_TAG FAABD17D5837BF16258FF3535A799FF30DBAE8CD86D502687ED97CE9A73BBA4C
+// LINT_TAG A333D72B7172998D80BF82D10999CE24D48AEAF7110DAC4041D674FAAA7BA1A0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -10,17 +10,23 @@ import com.tiptech.tipqadatamodel.domain.GHostTrans;
 import com.tiptech.tipqadatamodel.domain.GHostTransDisp;
 import com.tiptech.tipqadatamodel.domain.GSerialAssign;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
+import com.tiptech.tipqadatamodel.domain.IpRecord;
+import com.tiptech.tipqadatamodel.domain.IpTransact;
 import com.tiptech.tipqadatamodel.domain.NcAging;
 import com.tiptech.tipqadatamodel.domain.NcAppr;
 import com.tiptech.tipqadatamodel.domain.NcApprovals;
 import com.tiptech.tipqadatamodel.domain.NcMultipleReceivers;
 import com.tiptech.tipqadatamodel.domain.NcMultipleWorkOrders;
+import com.tiptech.tipqadatamodel.domain.NcProLog;
+import com.tiptech.tipqadatamodel.domain.NcProgramToLogin;
+import com.tiptech.tipqadatamodel.domain.NcProcessReport;
 import com.tiptech.tipqadatamodel.domain.NcPwadmin;
 import com.tiptech.tipqadatamodel.domain.NcSerialCls;
 import com.tiptech.tipqadatamodel.domain.NcSerialCreate;
 import com.tiptech.tipqadatamodel.domain.NcSerialDisp;
 import com.tiptech.tipqadatamodel.domain.NcSerialMaster;
 import com.tiptech.tipqadatamodel.domain.NcTaskCode;
+import com.tiptech.tipqadatamodel.domain.NcTypeRptTypeRel;
 import com.tiptech.tipqadatamodel.domain.Ncline;
 import com.tiptech.tipqadatamodel.domain.NclineC;
 import com.tiptech.tipqadatamodel.domain.NclineCHist;
@@ -31,15 +37,24 @@ import com.tiptech.tipqadatamodel.domain.NclineDHist;
 import com.tiptech.tipqadatamodel.domain.NclineHist;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
 import com.tiptech.tipqadatamodel.domain.NonconformHist;
+import com.tiptech.tipqadatamodel.domain.RiRecord;
+import com.tiptech.tipqadatamodel.domain.RiTransact;
+import com.tiptech.tipqadatamodel.domain.RiTransactHist;
+import com.tiptech.tipqadatamodel.domain.SnTransHist;
+import com.tiptech.tipqadatamodel.domain.SnTransHistAudit;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormNCRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormTaskCodeListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcApprovalResultDTO;
 import com.tiptech.tipqadatamodel.dto.NcApprovalResultListDTO;
 import com.tiptech.tipqadatamodel.dto.NcAssocWorkOrder;
+import com.tiptech.tipqadatamodel.dto.NcKeyDataDTO;
+import com.tiptech.tipqadatamodel.dto.NcKeyDataUpdateDTO;
 import com.tiptech.tipqadatamodel.dto.NcMutipleReceiversResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PortalRequestDTO;
 import com.tiptech.tipqadatamodel.enums.RecordStatus;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.lang.reflect.InvocationTargetException;
 import java.math.BigDecimal;
@@ -1513,6 +1528,14 @@ public class NonconformanceDAO extends BaseDAO {
         try {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
+            Criteria cr = session.createCriteria(NcAppr.class);
+            cr.add(Restrictions.eq("ncsn", ncAppr.getNcsn()));
+            cr.add(Restrictions.eq("businessUnit", ncAppr.getBusinessUnit()));
+            cr.add(Restrictions.eq("presp", ncAppr.getPresp()));
+            NcAppr result = (NcAppr)cr.uniqueResult();
+            if(result != null) {
+                ncAppr.setNcApprPk(result.getNcApprPk());
+            }
             session.saveOrUpdate(ncAppr);
             tx.commit();
             session.close();
@@ -2095,5 +2118,299 @@ public class NonconformanceDAO extends BaseDAO {
         List<NcTaskCode> taskCodes = cr.list();
         
         return taskCodes;
+    }
+    
+    public List<NcProgramToLogin> getProgramToNCRRelation(List<String> businessUnitList, String programCode) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(NcProgramToLogin.class);
+        cr.add(Restrictions.eq("programCode", programCode));
+        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        return (List<NcProgramToLogin>)cr.list();
+    }
+    
+    public List<NcProLog> getProjectToNCRRelation(List<String> businessUnitList, String project) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(NcProLog.class);
+        cr.add(Restrictions.eq("ncProject", project));
+        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        return (List<NcProLog>)cr.list();        
+    }
+    
+    public List<NcKeyDataDTO> getNcKeyData(long ncsn, List<String> businessUnitList) {
+        List<NcKeyDataDTO> response = new ArrayList<>();
+        Session session = sessionFactory.openSession();
+        Transaction tx = session.beginTransaction();
+        tx.setTimeout(10000);
+
+        try {
+            Criteria cr = session.createCriteria(NcSerialMaster.class);
+            cr.add(Restrictions.eq("ncsn", ncsn));
+            cr.add(Restrictions.in("businessUnit", businessUnitList));
+            List<NcSerialMaster> ncSerialMasters = (List<NcSerialMaster>) cr.list();
+            for (NcSerialMaster ncSerialMaster : ncSerialMasters) {
+                boolean isFromHost = false;
+                boolean found = false;
+                if("IP".equals(ncSerialMaster.getModLinkFrom())) {
+                    cr = session.createCriteria(IpTransact.class);
+                    cr.add(Restrictions.eq("serialNum", ncSerialMaster.getSn()));
+                    cr.add(Restrictions.eq("childNcsn", ncsn));
+                    cr.add(Restrictions.in("businessUnit", businessUnitList));
+                    IpTransact ipTransact = (IpTransact) cr.uniqueResult();
+                    if (ipTransact != null) {
+                        cr = session.createCriteria(IpRecord.class);
+                        cr.add(Restrictions.eq("ipsn", ipTransact.getIpsn()));
+                        cr.add(Restrictions.in("businessUnit", businessUnitList));
+                        IpRecord ipRecord = (IpRecord) cr.uniqueResult();
+                        if (ipRecord != null) {
+                            isFromHost = "T".equals(ipRecord.getSerializedFrmHst());
+                        }
+                        found = true;
+                    }
+                } else if ("RI".equals(ncSerialMaster.getModLinkFrom())) {
+                    cr = session.createCriteria(RiTransact.class);
+                    cr.add(Restrictions.eq("beginningSn", ncSerialMaster.getSn()));
+                    cr.add(Restrictions.eq("riNcsn", ncsn));
+                    cr.add(Restrictions.in("businessUnit", businessUnitList));
+                    RiTransact riTransact = (RiTransact) cr.uniqueResult();
+                    if (riTransact != null) {
+                        cr = session.createCriteria(RiRecord.class);
+                        cr.add(Restrictions.eq("receiverNum", riTransact.getReceiverNum()));
+                        cr.add(Restrictions.in("businessUnit", businessUnitList));
+                        RiRecord riRecord = (RiRecord) cr.uniqueResult();
+                        if (riRecord != null) {
+                            isFromHost = isFromHost || "T".equals(riRecord.getFromHost());
+                        }
+                        found = true;
+                    }
+                }
+                cr = session.createCriteria(SnTransHist.class);
+                cr.add(Restrictions.eq("serialnum", ncSerialMaster.getSn()));
+                cr.add(Restrictions.eq("ncsn", ncsn));
+                cr.add(Restrictions.in("businessUnit", businessUnitList));
+                SnTransHist snTransHist = (SnTransHist) cr.uniqueResult();
+                if (snTransHist != null) {
+                    found = true;
+                }
+                if (found) {
+                    NcKeyDataDTO keyData = new NcKeyDataDTO();
+                    keyData.setFromHost(isFromHost);
+                    keyData.setNcsn(ncsn);
+                    keyData.setSerialNum(ncSerialMaster.getSn());
+                    keyData.setDateCode(ncSerialMaster.getDateCode());
+                    keyData.setHeatCode(ncSerialMaster.getHeatCode());
+                    keyData.setLotCode(ncSerialMaster.getLotCode());
+                    keyData.setTraceCode(ncSerialMaster.getTraceCode());
+                    response.add(keyData);
+                }
+            }
+            tx.commit();
+            session.close();
+        } catch (Exception e) {
+            tx.rollback();
+            session.close();
+            throw e;
+        }
+        return response;
+    }
+    
+    public BaseDTO updateNcKeyData(List<NcKeyDataUpdateDTO> updates, List<String> businessUnitList) {
+        BaseDTO response = new BaseDTO();
+        Session session = sessionFactory.openSession();
+        Transaction tx = session.beginTransaction();
+        tx.setTimeout(10000);
+
+        try {
+            for(NcKeyDataUpdateDTO update : updates) {
+                Criteria cr = session.createCriteria(NcSerialMaster.class);
+                cr.add(Restrictions.eq("sn", update.getOldSerialNum()));
+                cr.add(Restrictions.eq("ncsn", update.getNcsn()));
+                cr.add(Restrictions.in("businessUnit", businessUnitList));
+                if (cr.list().size() != 1) {
+                    response.setMessage("CANNOT_FIND_SERIAL_NUMBER_IN_KEY_DATA");
+                    response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                    return response;
+                }
+                if (!update.getOldSerialNum().equals(update.getNewSerialNum())) {
+                    cr = session.createCriteria(NcSerialMaster.class);
+                    cr.add(Restrictions.eq("sn", update.getNewSerialNum()));
+                    cr.add(Restrictions.eq("ncsn", update.getNcsn()));
+                    cr.add(Restrictions.in("businessUnit", businessUnitList));
+                    if (cr.list().size() != 0) {
+                        response.setMessage("SERIAL_NUMBER_IS_NOT_UNIQUE_IN_KEY_DATA");
+                        response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                        return response;
+                    }
+                }
+            }
+            
+            for(NcKeyDataUpdateDTO update : updates) {
+                Criteria cr = session.createCriteria(NcSerialMaster.class);
+                cr.add(Restrictions.eq("sn", update.getOldSerialNum()));
+                cr.add(Restrictions.eq("ncsn", update.getNcsn()));
+                cr.add(Restrictions.in("businessUnit", businessUnitList));
+                NcSerialMaster ncSerialMaster = (NcSerialMaster)cr.uniqueResult();
+                String modLinkFrom = ncSerialMaster.getModLinkFrom();
+                ncSerialMaster.setSn(update.getNewSerialNum());
+                ncSerialMaster.setDateCode(update.getDateCode());
+                ncSerialMaster.setHeatCode(update.getHeatCode());
+                ncSerialMaster.setLotCode(update.getLotCode());
+                ncSerialMaster.setTraceCode(update.getTraceCode());
+                session.update(ncSerialMaster);
+                cr = session.createCriteria(Ncline.class);
+                cr.add(Restrictions.eq("dispPnSn", update.getOldSerialNum()));
+                cr.add(Restrictions.eq("ncsn", update.getNcsn()));
+                cr.add(Restrictions.in("businessUnit", businessUnitList));
+                List<Ncline> nclines = (List<Ncline>)cr.list();
+                for(Ncline ncline : nclines) {
+                    ncline.setDispPnSn(update.getNewSerialNum());
+                    ncline.setRevision(ncline.getRevision() + 1);
+                    NclineHist nclineHist = new NclineHist();
+                    BeanUtils.copyProperties(ncline, nclineHist);
+                    session.update(ncline);
+                    session.save(nclineHist);
+                }
+                cr = session.createCriteria(NclineD.class);
+                cr.add(Restrictions.eq("dispPnSn", update.getOldSerialNum()));
+                cr.add(Restrictions.eq("ncsn", update.getNcsn()));
+                cr.add(Restrictions.in("businessUnit", businessUnitList));
+                List<NclineD> nclineDs = (List<NclineD>)cr.list();
+                for(NclineD nclineD : nclineDs) {
+                    nclineD.setDispPnSn(update.getNewSerialNum());
+                    nclineD.setRevision(nclineD.getRevision() + 1);
+                    NclineDHist nclineDHist = new NclineDHist();
+                    BeanUtils.copyProperties(nclineD, nclineDHist);
+                    session.update(nclineD);
+                    session.save(nclineDHist);
+                }
+                if("IP".equals(modLinkFrom)) {
+                    cr = session.createCriteria(IpTransact.class);
+                    cr.add(Restrictions.eq("serialNum", update.getOldSerialNum()));
+                    cr.add(Restrictions.eq("childNcsn", update.getNcsn()));
+                    cr.add(Restrictions.in("businessUnit", businessUnitList));
+                    IpTransact ipTransact = (IpTransact) cr.uniqueResult();
+                    if (ipTransact != null) {
+                        ipTransact.setSerialNum(update.getNewSerialNum());
+                        ipTransact.setDateCode(update.getDateCode());
+                        ipTransact.setHeatCode(update.getHeatCode());
+                        ipTransact.setLotCode(update.getLotCode());
+                        session.update(ipTransact);
+                    }
+                } else if("RI".equals(modLinkFrom)) {
+                    cr = session.createCriteria(RiTransact.class);
+                    cr.add(Restrictions.eq("beginningSn", update.getOldSerialNum()));
+                    cr.add(Restrictions.eq("riNcsn", update.getNcsn()));
+                    cr.add(Restrictions.in("businessUnit", businessUnitList));
+                    RiTransact riTransact = (RiTransact)cr.uniqueResult();
+                    if (riTransact != null) {
+                        riTransact.setBeginningSn(update.getNewSerialNum());
+                        riTransact.setEndingSn(update.getNewSerialNum());
+                        riTransact.setDateCode(update.getDateCode());
+                        riTransact.setHeatCode(update.getHeatCode());
+                        riTransact.setLotCode(update.getLotCode());
+                        riTransact.setTraceCode(update.getTraceCode());
+                        riTransact.setRevision(riTransact.getRevision() + 1);
+                        RiTransactHist riTransactHist = new RiTransactHist();
+                        BeanUtils.copyProperties(riTransact, riTransactHist);
+                        session.save(riTransactHist);
+                        session.update(riTransact);
+                    }
+                }
+                cr = session.createCriteria(SnTransHist.class);
+                cr.add(Restrictions.eq("serialnum", update.getOldSerialNum()));
+                cr.add(Restrictions.eq("ncsn", update.getNcsn()));
+                cr.add(Restrictions.in("businessUnit", businessUnitList));
+                SnTransHist snTransHist = (SnTransHist) cr.uniqueResult();
+                if (snTransHist != null) {
+                    snTransHist.setSerialnum(update.getNewSerialNum());
+                    snTransHist.setDateCode(update.getDateCode());
+                    snTransHist.setHeatCode(update.getHeatCode());
+                    snTransHist.setLotCode(update.getLotCode());
+                    snTransHist.setTraceCode(update.getTraceCode());
+                    snTransHist.setRevision(snTransHist.getRevision() + 1);
+                    SnTransHistAudit snTransHistAudit = new SnTransHistAudit();
+                    BeanUtils.copyProperties(snTransHist, snTransHistAudit);
+                    session.save(snTransHistAudit);
+                    session.update(snTransHist);
+                }
+            }
+            tx.commit();
+            session.close();
+        } catch (Exception e) {
+            tx.rollback();
+            session.close();
+            throw e;
+        }
+        return response;
+    }
+
+    public List<NcProcessReport> getNcProcessReportTypeList( List<String> businessUnits) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(NcProcessReport.class);
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+        List<NcProcessReport> result = cr.list();
+        return result;
+    }
+    
+    public NcProcessReport getNcProcessReportType(String value, List<String> businessUnits) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(NcProcessReport.class);
+        cr.add(Restrictions.eq("ncRptType", value));
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+        NcProcessReport result = (NcProcessReport) cr.uniqueResult();
+        return result;
+    }
+    
+    public List<NcTypeRptTypeRel> getNcProcessReportTypeRel(String value, List<String> businessUnits) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(NcTypeRptTypeRel.class);
+        cr.add(Restrictions.eq("ncRptType", value));
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+        List<NcTypeRptTypeRel> result = cr.list();
+        return result;
+    }
+    
+    public void updateSaveNcProcessReportType(NcProcessReport processRecord, Boolean isNewRecord) throws Exception{
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+
+            if(isNewRecord){
+                session.save(processRecord);
+            }
+            else{
+                session.update(processRecord);
+            }
+
+            tx.commit();
+            session.close();
+        } catch (Exception e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            session.close();
+            throw e;
+        }
+    }
+    
+    public void deleteNcProcessReportType(NcProcessReport processRecord) throws Exception{
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+
+            session.remove(processRecord);
+
+            tx.commit();
+            session.close();
+        } catch (Exception e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            session.close();
+            throw e;
+        }
     }
 }

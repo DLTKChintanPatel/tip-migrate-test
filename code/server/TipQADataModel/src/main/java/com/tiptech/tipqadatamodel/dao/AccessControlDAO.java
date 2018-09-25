@@ -1,17 +1,22 @@
-// LINT_TAG 13AA2CF291C6FAE1DAC467EC9D3A1B4027D28425FC2549101798BF9252626373
+// LINT_TAG 9D3143104B57E1264D87BB2FE9094C2777BCBCD9F36477909FDC2E001F23700
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcIdSupplierRel;
 import com.tiptech.tipqadatamodel.domain.AcIdSupplierRelAudit;
 import com.tiptech.tipqadatamodel.dto.LoginIdDTO;
+import com.tiptech.tipqadatamodel.dto.LoginIdExportLicenseDTO;
 import com.tiptech.tipqadatamodel.dto.LoginIdQueryRequestDTO;
+import com.tiptech.tipqadatamodel.dto.LoginIdSecurityGroupDTO;
 import com.tiptech.tipqadatamodel.dto.LoginIdSupplierAccessBusinessUnitDTO;
 import com.tiptech.tipqadatamodel.dto.LoginIdSupplierAccessDTO;
 import com.tiptech.tipqadatamodel.dto.LoginIdSupplierAccessHistoryDTO;
+import com.tiptech.tipqadatamodel.dto.SecurityGroupAllBusinessUnitsDTO;
+import com.tiptech.tipqadatamodel.dto.SecurityGroupAuditTrailDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 
 import java.time.Instant;
 import java.util.ArrayList;
+import java.util.Calendar;
 import java.util.Date;
 import java.util.List;
 import java.util.stream.Collectors;
@@ -33,11 +38,14 @@ public class AccessControlDAO extends BaseDAO {
         sql.append("SELECT AC_IDS.AC_IDS_PK, AC_IDS.LOGINID, AC_IDS_BUM.BUSINESS_UNIT, AC_IDS.FIRSTNAME, AC_IDS.LASTNAME, AC_IDS.DFLT_BUSINESS_UNIT, AC_IDS_BUM.DEPT_NUM,")
                 .append(" AC_IDS_BUM.SUPERVISOR, AC_IDS.INSP_STAMP_ID, AC_IDS_BUM.RESTRICT_CUSTOMER, G_CUSTOMER.CUSTOMER_NAME, AC_IDS.LAST_LOGGED_IN_DATE, AC_IDS.FAILED_LOGINS,")
                 .append(" AC_IDS.CHG_PW_NEXT_LOGIN, AC_IDS.PART_BUYER, AC_IDS.PART_PLANNER, AC_IDS.LOGINID_ALIAS, AC_IDS.PERSONNEL_ID, AC_IDS_BUM.WORK_SHIFT")
-                .append(" FROM AC_IDS, AC_IDS_BUM, G_CUSTOMER WHERE (AC_IDS.LOGINID = AC_IDS_BUM.LOGINID(+))")
-                .append(" AND (AC_IDS_BUM.RESTRICT_CUSTOMER = G_CUSTOMER.CUSTOMER_NUMBER(+)) AND (AC_IDS_BUM.BUSINESS_UNIT = G_CUSTOMER.BUSINESS_UNIT(+))")
-                .append(" AND (AC_IDS_BUM.ALLOW_BU_ACCESS = 'T')");
-
-        if (!StringHelper.isNullorEmpty(request.getSecurityGroupId())) {
+                .append(" FROM AC_IDS ")
+                .append(" LEFT OUTER JOIN AC_IDS_BUM ON AC_IDS.LOGINID = AC_IDS_BUM.LOGINID ")
+                .append(" LEFT OUTER JOIN G_CUSTOMER ON AC_IDS_BUM.RESTRICT_CUSTOMER = G_CUSTOMER.CUSTOMER_NUMBER ")
+                .append(" AND AC_IDS_BUM.BUSINESS_UNIT = G_CUSTOMER.BUSINESS_UNIT")
+                .append(" WHERE ")
+                .append(" (AC_IDS_BUM.ALLOW_BU_ACCESS = 'T')");
+        
+        if(!StringHelper.isNullorEmpty(request.getSecurityGroupId())) {
             sql.append(" AND (AC_IDS.LOGINID IN (SELECT LOGINID FROM AC_ID_SECGRP_REL WHERE (SECURITY_GROUP = :securityGroupId)");
 
             if (StringHelper.isNullorEmpty(request.getAccesToBusinessUnit())) {
@@ -129,10 +137,10 @@ public class AccessControlDAO extends BaseDAO {
         if (!StringHelper.isNullorEmpty(request.getrStatus())) {
             sql.append(" AND (AC_IDS.R_STATUS = :rStatus)");
         }
-
-        sql.append(" ORDER BY AC_IDS.LOGINID");
-
-
+        
+        //sql.append(" ORDER BY AC_IDS.LOGINID");
+        
+        
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
 
@@ -449,5 +457,120 @@ public class AccessControlDAO extends BaseDAO {
         } finally {
             session.close();
         }
+    }
+    
+    public List<SecurityGroupAllBusinessUnitsDTO> getLoginIdSecurityGroupListAllBusinessUnitsData(String loginid){
+        StringBuilder sql = new StringBuilder();
+
+        sql.append(" SELECT REL.BUSINESS_UNIT, BUM.ALLOW_BU_ACCESS, REL.SECURITY_GROUP, AC.SECURITY_DESC ");
+        sql.append(" FROM AC_ID_SECGRP_REL REL, AC_SECURITY_GROUP AC, AC_IDS_BUM BUM ");
+        sql.append(" WHERE REL.SECURITY_GROUP = AC.SECURITY_GROUP ");
+        sql.append(" AND REL.LOGINID = :LOGINID ");
+        sql.append(" AND REL.BUSINESS_UNIT = AC.BUSINESS_UNIT ");
+        sql.append(" AND BUM.BUSINESS_UNIT = REL.BUSINESS_UNIT ");
+        sql.append(" AND BUM.LOGINID = :LOGINID ");
+
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+
+        query.setParameter("LOGINID", loginid);
+        List<SecurityGroupAllBusinessUnitsDTO> allBusinessUnits = new ArrayList<SecurityGroupAllBusinessUnitsDTO>();
+        
+        List<Object[]> resultList = query.list();
+        for(Object[] element: resultList) {
+            SecurityGroupAllBusinessUnitsDTO record = new SecurityGroupAllBusinessUnitsDTO(element);
+            allBusinessUnits.add(record);
+        }
+        return allBusinessUnits;
+    }
+    
+    public List<SecurityGroupAuditTrailDTO> getLoginIdSecurityGroupListAuditTrailData(String loginid, String businessUnit){
+        StringBuilder sql = new StringBuilder();
+
+        sql.append(" SELECT a.WHO_MODIFIED, a.DATE_MODIFIED, a.SECURITY_GROUP, s.SECURITY_DESC, a.ALLOW_MAINTAIN_PUBLIC_GRIDS, a.RECORD_STATUS ");
+        sql.append(" FROM AC_ID_SECGRP_REL_AUDIT a, AC_SECURITY_GROUP s ");
+        sql.append(" WHERE a.SECURITY_GROUP = s.SECURITY_GROUP ");
+        sql.append(" AND a.BUSINESS_UNIT = s.BUSINESS_UNIT ");
+        sql.append(" AND a.BUSINESS_UNIT = :BUSINESS_UNIT ");
+        sql.append(" AND a.LOGINID = :LOGINID ");
+        sql.append(" ORDER BY a.DATE_MODIFIED ");
+
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+
+        query.setParameter("LOGINID", loginid);
+        query.setParameter("BUSINESS_UNIT", businessUnit);
+        
+        List<SecurityGroupAuditTrailDTO> auditTrail = new ArrayList<SecurityGroupAuditTrailDTO>();
+        
+        List<Object[]> resultList = query.list();
+        for(Object[] element: resultList) {
+            SecurityGroupAuditTrailDTO record = new SecurityGroupAuditTrailDTO(element);
+            auditTrail.add(record);
+        }
+        return auditTrail;
+    }
+    
+    public List<LoginIdSecurityGroupDTO> getLoginIdSecurityGroupListData(String loginid, String businessUnit){
+        StringBuilder sql = new StringBuilder();
+
+        sql.append(" SELECT a.WHO_MODIFIED, a.DATE_MODIFIED, a.SECURITY_GROUP, s.SECURITY_DESC, a.ALLOW_MAINTAIN_PUBLIC_GRIDS ");
+        sql.append(" FROM AC_ID_SECGRP_REL a, AC_SECURITY_GROUP s ");
+        sql.append(" WHERE a.SECURITY_GROUP = s.SECURITY_GROUP ");
+        sql.append(" AND a.BUSINESS_UNIT = s.BUSINESS_UNIT ");
+        sql.append(" AND a.BUSINESS_UNIT = :BUSINESS_UNIT ");
+        sql.append(" AND a.LOGINID = :LOGINID ");
+        sql.append(" ORDER BY a.DATE_MODIFIED ");
+
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+
+        query.setParameter("LOGINID", loginid);
+        query.setParameter("BUSINESS_UNIT", businessUnit);
+        
+        List<LoginIdSecurityGroupDTO> securityGroupList = new ArrayList<LoginIdSecurityGroupDTO>();
+        
+        List<Object[]> resultList = query.list();
+        for(Object[] element: resultList) {
+            LoginIdSecurityGroupDTO record = new LoginIdSecurityGroupDTO(element);
+            securityGroupList.add(record);
+        }
+        return securityGroupList;
+    }
+
+    public List<LoginIdExportLicenseDTO> getLoginIdExportLicenseList(String loginid, String businessUnit, String masterBusinessUnit) {
+        StringBuilder sql = new StringBuilder();
+
+        sql.append(" SELECT EXPORT_LICENSE, EXPORT_LICENSE_DESC, BUSINESS_UNIT ");
+        sql.append(" FROM AC_EXPORT_LICENSE ");
+        sql.append(" WHERE LOGINID = :loginid ");
+        sql.append(" AND BUSINESS_UNIT IN (:businessUnit, :masterBusinessUnit) ");
+        sql.append(" AND R_STATUS = :rstatus ");
+        sql.append(" (EXPORT_DATE_VALID IS NULL OR EXPORT_DATE_VALID >= :datevalid) ");
+        sql.append(" AND (ELSN IN (SELECT ELSN FROM AC_EXPORT_LICENSE_DETAIL " );
+        sql.append(" WHERE ((LOGINID = :loginid) OR (COUNTRY_CODE IN (SELECT " );
+        sql.append(" COUNTRY_CODE FROM AC_ID_COUNTRY_CODE_REL WHERE LOGINID = :loginid))) ");
+        sql.append(" AND BUSINESS_UNIT IN (:businessUnit, :masterBusinessUnit)))");
+
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+
+        query.setParameter("loginid", loginid);
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("masterbusinessUnit", masterBusinessUnit);        
+        query.setParameter("rstatus", "A");
+        
+        Calendar calendar = Calendar.getInstance(); // this would default to now
+        query.setParameter("datevalid", calendar.getTime());
+
+        List<Object[]> resultList = query.list();
+
+        List<LoginIdExportLicenseDTO> result = resultList
+                .stream()
+                .map(loginIdExportLicenseSingleResult -> new LoginIdExportLicenseDTO(loginIdExportLicenseSingleResult))
+                .collect(Collectors.toList());
+
+        return result;
+
     }
 }

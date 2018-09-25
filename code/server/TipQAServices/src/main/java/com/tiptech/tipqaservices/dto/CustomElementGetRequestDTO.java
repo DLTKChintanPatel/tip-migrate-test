@@ -1,4 +1,4 @@
-// LINT_TAG 288D30CA47E0BC97C145D75A2030AF8D4DFF8B4659D298E067820AE8EF2C922B
+// LINT_TAG 1C4EF22C9163DCCAFE406FBDD7C20AF03850BCD3EA8AB2B843A8A0969197818A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -13,14 +13,16 @@ public class CustomElementGetRequestDTO {
     private long moduleFk;
     private long moduleRev;
     private String moduleName;
+    private String screenName;
 
     public CustomElementGetRequestDTO() {
     }
 
-    public CustomElementGetRequestDTO(long moduleFk, long moduleRev, String moduleName) {
+    public CustomElementGetRequestDTO(long moduleFk, long moduleRev, String moduleName, String screenName) {
         this.moduleFk = moduleFk;
         this.moduleRev = moduleRev;
         this.moduleName = moduleName;
+        this.screenName = screenName;
     }
 
     public long getModuleFk() {
@@ -45,6 +47,14 @@ public class CustomElementGetRequestDTO {
 
     public void setModuleName(String moduleName) {
         this.moduleName = moduleName;
+    }
+
+    public String getScreenName() {
+        return screenName;
+    }
+
+    public void setScreenName(String screenName) {
+        this.screenName = screenName;
     }
     
     public boolean validate() throws Exception {

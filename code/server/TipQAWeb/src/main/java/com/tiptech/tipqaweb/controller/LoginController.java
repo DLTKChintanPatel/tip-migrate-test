@@ -1,4 +1,4 @@
-// LINT_TAG 15D088E49023DB5DE89C867D28793AB6A563EF686FE64E660918265E0D0CCF6F
+// LINT_TAG 731AFF24E51F0A2A4BE87C09FB7CD30184CE9CA03C0A4885661321E3F3A3AF53
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.SQMDashboardPrefsDTO;
@@ -368,8 +368,9 @@ public class LoginController {
     }
     
     @RequestMapping(value = "/iframe/getLangProps", method = RequestMethod.PUT)
-    public Object iframegetLangProps(@RequestBody getLanguageRequestDTO languageDTO) throws FileNotFoundException, IOException { 
-            return PropertyUtil.getAllPropertyObjectsAsJSON(context.getRealPath(""), languageDTO.getLanguage());
+    public Object iframegetLangProps(@RequestBody getLanguageRequestDTO languageDTO) throws FileNotFoundException, IOException {
+        PropertyUtil.resetLoadedUIStrings();
+        return PropertyUtil.getAllPropertyObjectsAsJSON(context.getRealPath(""), languageDTO.getLanguage());
    }
     //mob: Added logout to cleanup GAudit
 

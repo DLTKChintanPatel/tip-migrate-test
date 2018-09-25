@@ -1,15 +1,18 @@
-// LINT_TAG 63A5BE46AEAF34CFBA7E712798FD182FA5C8F1A7F128C0B6AAFCCCD3C1A78C64
+// LINT_TAG CCC5A00DB04FA403184FA5BE495C6CBFA4FC3B96DDBD86AF285BBBF1C23A213
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.AcMenuItemListResponseDTO;
-import com.tiptech.tipqadatamodel.dto.AccessControlModuleRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AccessControlModuleResponseDTO;
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.MenuItemAccessRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SaveAccessControlModuleDTO;
 import com.tiptech.tipqadatamodel.dto.MenuItemAccessSaveResponceDTO;
+import com.tiptech.tipqadatamodel.dto.ModuleSetupRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SaveModuleAccessRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SaveNonConformanceModuleDTO;
 import com.tiptech.tipqadatamodel.dto.SecurityGroupListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SecurityGroupListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.ncPwAdminResponseDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.service.AccessService;
 import org.apache.logging.log4j.LogManager;
@@ -66,22 +69,6 @@ public class AccessController {
         return response;
     }
     
-    @RequestMapping(value = "/getaccesscontrolmoduledata", method = RequestMethod.PUT)
-    public AccessControlModuleResponseDTO getAccessControlModuleData(@RequestBody AccessControlModuleRequestDTO request) {
-        AccessControlModuleResponseDTO response = null;
-        
-        try{
-            response = accessService.getAccessControlModuleData(request);
-        } catch(Exception e) {
-            logger.error(e.getMessage(), e);
-            response = new AccessControlModuleResponseDTO();
-            response.setMessage(e.getMessage());
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-        }
-        
-        return response;
-    }
-    
     @RequestMapping(value = "/saveaccesscontrolmoduledata", method = RequestMethod.PUT)
     public AccessControlModuleResponseDTO saveOrUpdateAccessControlModule(@RequestBody SaveAccessControlModuleDTO request) {
         AccessControlModuleResponseDTO response = null;
@@ -109,6 +96,44 @@ public class AccessController {
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         
+        return response;
+    }
+    
+    @RequestMapping(value = "/getmodulesetupdata", method = RequestMethod.PUT)
+    public BaseDTO getModuleSetupData(@RequestBody ModuleSetupRequestDTO request) {
+        BaseDTO response = null;
+        
+        try{
+            switch(request.getModuleType()){
+                case "AC":
+                    response = accessService.getAccessControlModuleData(request);
+                    break;
+                case "NC":
+                    response = accessService.getNonConformanceModuleData(request);
+                    break;
+                default: break;
+            }
+        } catch(Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new BaseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        
+        return response;
+    }
+    
+    @RequestMapping(value = "/savenonconformancemoduledata", method = RequestMethod.PUT)
+    public ncPwAdminResponseDTO saveOrUpdateNonConformanceModule(@RequestBody SaveNonConformanceModuleDTO request) {
+        ncPwAdminResponseDTO response = null;
+        try {
+            response = accessService.saveOrUpdateNonConformanceModule(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new ncPwAdminResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
         return response;
     }
 }

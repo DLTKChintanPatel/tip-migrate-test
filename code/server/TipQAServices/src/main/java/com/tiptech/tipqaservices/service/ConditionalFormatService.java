@@ -1,3 +1,4 @@
+// LINT_TAG 306C9DADA7C2CA4FA69DC2A907E39D0F549E8E5F655FCEA015657486DF167282
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.ConditionalFormatDAO;
@@ -19,7 +20,7 @@ import java.util.List;
 import java.util.Set;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import org.codehaus.plexus.util.StringUtils;
+import org.apache.commons.lang.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
@@ -33,16 +34,13 @@ import org.springframework.stereotype.Service;
 public class ConditionalFormatService {
     
     final static Logger logger = LogManager.getLogger(ConditionalFormatService.class);
-    
-    @Autowired
-    private BusinessUnitService businessUnitService;
-    
+
     @Autowired
     private ConditionalFormatDAO conditionalFormatDAO;
-    
+
     @Autowired
     private UserInfo userInfo;
-    
+
     public ConditionalFormatListResultDTO getList(ConditionalFormatListRequestDTO request) throws Throwable {
         ConditionalFormatListResultDTO response = new ConditionalFormatListResultDTO();
         
@@ -128,8 +126,6 @@ public class ConditionalFormatService {
             format.setRecipients(userId);
         }
         format.setConditions(request.getConditions());
-        
-        boolean res = conditionalFormatDAO.save(request.getIsNew(), format);
         
         List<ConditionalFormat> result = conditionalFormatDAO.getList(userId, request.getModuleType());
         response.setList(result);

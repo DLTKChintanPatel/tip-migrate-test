@@ -1,4 +1,4 @@
-// LINT_TAG 35B6BA66035C269133C751A0C581FD9DF00F90C700AFC8B5A5B2EF17B9CA77C1
+// LINT_TAG CCC1D791C83359C8A81DFAD0037036C067BE6E662F4723FC3DED486E04EAA421
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -6,29 +6,35 @@ import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
 import java.util.List;
 
 import com.tiptech.tipqadatamodel.dto.LoginIdDTO;
+import com.tiptech.tipqadatamodel.dto.LoginIdExportLicenseDTO;
 import com.tiptech.tipqadatamodel.dto.LoginIdQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.LoginIdQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.LoginIdSupplierAccessBusinessUnitDTO;
 import com.tiptech.tipqadatamodel.dto.LoginIdSupplierAccessDTO;
+import com.tiptech.tipqaservices.dto.LoginIdSecurityGroupListResponseDTO;
+import com.tiptech.tipqaservices.dto.BaseLoginIdRequestDTO;
+import com.tiptech.tipqaservices.dto.LoginIdExportLicenseResponseDTO;
+import com.tiptech.tipqaservices.dto.LoginIdSecurityGroupListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.LoginIdSupplierAccessHistoryDTO;
 import com.tiptech.tipqaservices.dto.DeleteLoginIdSupplierAccessRequestDTO;
 import com.tiptech.tipqaservices.dto.LoginIdSupplierAccessAllBusinessUnitsRequestDTO;
 import com.tiptech.tipqaservices.dto.LoginIdSupplierAccessAllBusinessUnitsResponseDTO;
 import com.tiptech.tipqaservices.dto.LoginIdSupplierAccessHistoryRequestDTO;
 import com.tiptech.tipqaservices.dto.LoginIdSupplierAccessHistoryResponseDTO;
-import com.tiptech.tipqaservices.dto.LoginIdSupplierAccessRequestDTO;
 import com.tiptech.tipqaservices.dto.LoginIdSupplierAccessResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveOrUpdateLoginIdSupplierAccessRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveOrUpdateLoginIdSupplierAccessResponseDTO;
 import com.tiptech.tipqaservices.dto.SetDefaultLoginIdSupplierAccessRequestDTO;
+import com.tiptech.tipqaservices.dto.SecurityGroupAllBusinessUnitResponseDTO;
+import com.tiptech.tipqaservices.dto.SecurityGroupAllBusinessUnitsRequestDTO;
+import com.tiptech.tipqaservices.dto.SecurityGroupAuditTrailResponseDTO;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.stereotype.Service;
 import javax.inject.Singleton;
 import org.springframework.beans.factory.annotation.Autowired;
 
-
-@Service( value = "AccessControlService" )
+@Service(value = "AccessControlService")
 @Singleton
 public class AccessControlService {
 
@@ -50,7 +56,7 @@ public class AccessControlService {
         return response;
     }
 
-    public LoginIdSupplierAccessResponseDTO getLoginIdSupplierAccess(LoginIdSupplierAccessRequestDTO request) {
+    public LoginIdSupplierAccessResponseDTO getLoginIdSupplierAccess(BaseLoginIdRequestDTO request) {
         String loginId = request.getLoginId();
         String businessUnit = request.getBusinessUnit();
 
@@ -122,5 +128,30 @@ public class AccessControlService {
         String businessUnit = request.getBusinessUnit();
 
         accessControlDAO.setDefaultLoginIdSupplierAccess(loginId, businessUnit, acIdSupplierRelPk);
+    }
+
+    public SecurityGroupAllBusinessUnitResponseDTO getLoginIdSecurityGroupListAllBusinessUnitsData(SecurityGroupAllBusinessUnitsRequestDTO request) {
+        SecurityGroupAllBusinessUnitResponseDTO response = new SecurityGroupAllBusinessUnitResponseDTO();
+        response.setAllBusinessUnitsData(accessControlDAO.getLoginIdSecurityGroupListAllBusinessUnitsData(request.getLoginid()));
+        return response;
+    }
+
+    public SecurityGroupAuditTrailResponseDTO getLoginIdSecurityGroupListAuditTrailData(LoginIdSecurityGroupListRequestDTO request) {
+        SecurityGroupAuditTrailResponseDTO response = new SecurityGroupAuditTrailResponseDTO();
+        response.setAuditTrail(accessControlDAO.getLoginIdSecurityGroupListAuditTrailData(request.getLoginId(), request.getBusinessUnit()));
+        return response;
+    }
+
+    public LoginIdSecurityGroupListResponseDTO getLoginIdSecurityGroupListData(LoginIdSecurityGroupListRequestDTO request) {
+        LoginIdSecurityGroupListResponseDTO response = new LoginIdSecurityGroupListResponseDTO();
+        response.setSecurityGroupList(accessControlDAO.getLoginIdSecurityGroupListData(request.getLoginId(), request.getBusinessUnit()));
+        return response;
+    }
+
+    public LoginIdExportLicenseResponseDTO getLoginIdExportLicenseList(BaseLoginIdRequestDTO request) {
+        LoginIdExportLicenseResponseDTO response = new LoginIdExportLicenseResponseDTO();
+        List<LoginIdExportLicenseDTO> loginIdExportLicenseDTOs = accessControlDAO.getLoginIdExportLicenseList(request.getLoginId(), request.getBusinessUnit(), request.getMasterBusinessUnit());
+        response.setExportLicenseList(loginIdExportLicenseDTOs);
+        return response;
     }
 }

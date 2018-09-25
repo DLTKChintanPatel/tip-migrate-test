@@ -1,3 +1,4 @@
+// LINT_TAG F188A3CB16DB2EC5CAABE91B79C1388A1A5B5DB9F611EBB5C65CE2847402E370
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;

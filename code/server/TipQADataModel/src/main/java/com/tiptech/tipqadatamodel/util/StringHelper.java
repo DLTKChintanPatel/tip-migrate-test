@@ -1,3 +1,4 @@
+// LINT_TAG 8B2A65ADBA591E8BAB92BF9F3588BD576652200740A9FB4F2F35AC2306C72EBA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -25,7 +26,7 @@ public final class StringHelper {
     public static String IncRevLetter(String aLetter) {
         String tempLetter;
         
-        if (aLetter.equals("")) {
+        if ("".equals(aLetter)) {
             tempLetter = "A";
         } else {
             tempLetter = aLetter.toUpperCase();
@@ -141,26 +142,26 @@ public final class StringHelper {
     
     // make property key for menu item
     public static String removeSymbolsAndReplaceSpaceWithUnderScore(String str) {
-        
+
         String newString = str.trim();
         List<Character> list = new ArrayList<Character>();
-        
+
         for (int i = 0; i < str.length(); i++) {
             Character ch = str.charAt(i);
-            if (!(Character.isSpaceChar(ch) || Character.isLetter(ch))) {
+            if (!(Character.isSpaceChar(ch) || Character.isLetter(ch) || Character.isDigit(ch) || '_' == ch)) {
                 list.add(ch);
             }
         }
-        
-        for(Character ch : list){
-            newString = newString.replace(""+ch, "");
+
+        for (Character ch : list) {
+            newString = newString.replace("" + ch, "");
         }
-        
+
         newString = newString.toUpperCase();
         newString = newString.replace("   ", " ");
         newString = newString.replace("  ", " ");
         newString = newString.replace(' ', '_');
-        
+
         return newString;
     }
 }

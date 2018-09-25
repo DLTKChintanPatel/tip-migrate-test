@@ -1,3 +1,4 @@
+// LINT_TAG FCE3DB52FBBA40BE9F09D84CC37782331E4D0D70604F7D6E33C10882B6FD69BA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -18,6 +19,7 @@ public class AcMenuItemDTO {
     private String securityGroup;
     private String businessUnit;
     private long acGtsn;
+    private long moduleSeq;
 
     public String getBusinessUnit() {
         return businessUnit;
@@ -105,6 +107,14 @@ public class AcMenuItemDTO {
 
     public void setMenuItem(String menuItem) {
         this.menuItem = menuItem;
+    }
+
+    public long getModuleSeq() {
+        return moduleSeq;
+    }
+
+    public void setModuleSeq(long moduleSeq) {
+        this.moduleSeq = moduleSeq;
     }
 
 }

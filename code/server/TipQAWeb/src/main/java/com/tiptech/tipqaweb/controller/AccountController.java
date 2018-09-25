@@ -1,4 +1,4 @@
-// LINT_TAG 949D1558A746A7BBFD2FE5876AEC76EE9DBE40069FEDEF908D2ED9CFB4019858
+// LINT_TAG 7F64D4DF0953B8760E437800406703A41AAB52661BB7E79A77BA8BFEC037E3A8
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -11,11 +11,17 @@ import com.tiptech.tipqaservices.dto.LoginIdSupplierAccessAllBusinessUnitsReques
 import com.tiptech.tipqaservices.dto.LoginIdSupplierAccessAllBusinessUnitsResponseDTO;
 import com.tiptech.tipqaservices.dto.LoginIdSupplierAccessHistoryRequestDTO;
 import com.tiptech.tipqaservices.dto.LoginIdSupplierAccessHistoryResponseDTO;
-import com.tiptech.tipqaservices.dto.LoginIdSupplierAccessRequestDTO;
+import com.tiptech.tipqaservices.dto.BaseLoginIdRequestDTO;
+import com.tiptech.tipqaservices.dto.LoginIdSecurityGroupListResponseDTO;
+import com.tiptech.tipqaservices.dto.LoginIdExportLicenseResponseDTO;
+import com.tiptech.tipqaservices.dto.LoginIdSecurityGroupListRequestDTO;
 import com.tiptech.tipqaservices.dto.LoginIdSupplierAccessResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveOrUpdateLoginIdSupplierAccessRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveOrUpdateLoginIdSupplierAccessResponseDTO;
 import com.tiptech.tipqaservices.dto.SetDefaultLoginIdSupplierAccessRequestDTO;
+import com.tiptech.tipqaservices.dto.SecurityGroupAllBusinessUnitResponseDTO;
+import com.tiptech.tipqaservices.dto.SecurityGroupAllBusinessUnitsRequestDTO;
+import com.tiptech.tipqaservices.dto.SecurityGroupAuditTrailResponseDTO;
 import com.tiptech.tipqaservices.service.AccessControlService;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -48,7 +54,7 @@ public class AccountController {
     }
 
     @RequestMapping(value = "/getLoginIdSupplierAccess", method = RequestMethod.PUT)
-    LoginIdSupplierAccessResponseDTO getLoginIdSupplierAccess(@RequestBody LoginIdSupplierAccessRequestDTO request) {
+    LoginIdSupplierAccessResponseDTO getLoginIdSupplierAccess(@RequestBody BaseLoginIdRequestDTO request) {
         LoginIdSupplierAccessResponseDTO response = null;
         try {
             response = accessControlService.getLoginIdSupplierAccess(request);
@@ -63,8 +69,7 @@ public class AccountController {
     }
 
     @RequestMapping(value = "/saveOrUpdateLoginIdSupplierAccess", method = RequestMethod.PUT)
-    SaveOrUpdateLoginIdSupplierAccessResponseDTO saveOrUpdateLoginIdSupplierAccess
-            (@RequestBody SaveOrUpdateLoginIdSupplierAccessRequestDTO request) {
+    SaveOrUpdateLoginIdSupplierAccessResponseDTO saveOrUpdateLoginIdSupplierAccess(@RequestBody SaveOrUpdateLoginIdSupplierAccessRequestDTO request) {
         SaveOrUpdateLoginIdSupplierAccessResponseDTO response = null;
         try {
             response = accessControlService.saveOrUpdateLoginIdSupplierAccess(request);
@@ -138,6 +143,65 @@ public class AccountController {
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
 
+        return response;
+    }
+
+    @RequestMapping(value = "/getLoginIdSecurityGroupListAllBusinessUnitsData", method = RequestMethod.PUT)
+    SecurityGroupAllBusinessUnitResponseDTO getLoginIdSecurityGroupListAllBusinessUnitsData(@RequestBody SecurityGroupAllBusinessUnitsRequestDTO request) {
+        SecurityGroupAllBusinessUnitResponseDTO response = null;
+        try {
+            response = accessControlService.getLoginIdSecurityGroupListAllBusinessUnitsData(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new SecurityGroupAllBusinessUnitResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+
+        return response;
+    }
+
+    @RequestMapping(value = "/getLoginIdSecurityGroupListAuditTrailData", method = RequestMethod.PUT)
+    SecurityGroupAuditTrailResponseDTO getLoginIdSecurityGroupListAuditTrailData(@RequestBody LoginIdSecurityGroupListRequestDTO request) {
+        SecurityGroupAuditTrailResponseDTO response = null;
+        try {
+            response = accessControlService.getLoginIdSecurityGroupListAuditTrailData(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new SecurityGroupAuditTrailResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+
+        return response;
+    }
+
+    @RequestMapping(value = "/getLoginIdSecurityGroupListData", method = RequestMethod.PUT)
+    LoginIdSecurityGroupListResponseDTO getLoginIdSecurityGroupListData(@RequestBody LoginIdSecurityGroupListRequestDTO request) {
+        LoginIdSecurityGroupListResponseDTO response = null;
+        try {
+            response = accessControlService.getLoginIdSecurityGroupListData(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new LoginIdSecurityGroupListResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+
+        return response;
+    }
+            
+    @RequestMapping(value = "getLoginIdExportLicenseList", method = RequestMethod.PUT)
+    LoginIdExportLicenseResponseDTO getLoginIdExportLicenseList(@RequestBody BaseLoginIdRequestDTO request) {
+        LoginIdExportLicenseResponseDTO response = null;
+        try {
+            response = accessControlService.getLoginIdExportLicenseList(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new LoginIdExportLicenseResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
         return response;
     }
 

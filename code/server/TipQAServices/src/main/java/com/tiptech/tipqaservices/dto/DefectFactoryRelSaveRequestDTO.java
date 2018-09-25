@@ -1,3 +1,4 @@
+// LINT_TAG DEAC9537DC0F9683486EF1836C77C6CDAD87E8052E5B22CC346EDFDE12E7514B
 
 package com.tiptech.tipqaservices.dto;
 
@@ -12,6 +13,7 @@ import java.util.List;
 public class DefectFactoryRelSaveRequestDTO extends BaseRequestDTO{
     private List<GFctryDfctRel> gFctryDfctRel;
     private String defectCode;
+    private String factoryCode;
     private long oldRecordKey;
 
     public List<GFctryDfctRel> getgFctryDfctRel() {
@@ -22,6 +24,14 @@ public class DefectFactoryRelSaveRequestDTO extends BaseRequestDTO{
         this.gFctryDfctRel = gFctryDfctRel;
     }
 
+    public String getFactoryCode() {
+        return factoryCode;
+    }
+
+    public void setFactoryCode(String factoryCode) {
+        this.factoryCode = factoryCode;
+    }
+
     public String getDefectCode() {
         return defectCode;
     }
@@ -29,7 +39,7 @@ public class DefectFactoryRelSaveRequestDTO extends BaseRequestDTO{
     public void setDefectCode(String defectCode) {
         this.defectCode = defectCode;
     }
-
+    
     public long getOldRecordKey() {
         return oldRecordKey;
     }

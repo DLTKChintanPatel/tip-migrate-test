@@ -1,4 +1,4 @@
-// LINT_TAG 3503CFC783E18F7FDAD7672B07423B03944C125286ECC4E5F840600F4E115AD5
+// LINT_TAG D56F60E305605288D075FA98F0815758DA46A2C740ABA795376C59B566508B63
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
@@ -1346,6 +1346,77 @@ public class WorkOrderDAO extends BaseDAO {
         query.setParameterList("businessUnitList", businessUnit);
         query.setParameter("workOrder", workOrder);
         query.executeUpdate();
+    }
+    
+    public GWorkOrderType getWorkOrderType(String workOrderType, List<String> businessUnits) {
+        Session session = sessionFactory.getCurrentSession();
+        
+        Criteria cr = session.createCriteria(GWorkOrderType.class);
+        cr.add(Restrictions.eq("workOrderType", workOrderType));
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+        
+        return (GWorkOrderType) cr.uniqueResult();
+    }
+    
+    public void updateSaveWorkOrderType(GWorkOrderType workOrderType, Boolean isNewRecord) throws Exception{
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+
+            if(isNewRecord){
+                workOrderType.setRStatus("A");
+                session.save(workOrderType);
+            }
+            else{
+                session.update(workOrderType);
+            }
+
+            tx.commit();
+            session.close();
+        } catch (Exception e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            session.close();
+            throw e;
+        }
+    }
+    
+    public List<GWorkOrderType> getWorkOrderTypeList(String workOrderType, String workOrderTypeDesc, String autoAssignSerialNumbers, String suppressAutoCreateTc, String rStatus, List<String> businessUnits){
+        Session session = sessionFactory.getCurrentSession();
+        
+        Criteria cr = session.createCriteria(GWorkOrderType.class);
+        
+        if(!StringHelper.isNullorEmpty(rStatus)){
+            cr.add(Restrictions.eq("RStatus", rStatus));
+        }else{
+            cr.add(Restrictions.eq("RStatus", "A"));
+        }
+        if(!StringHelper.isNullorEmpty(workOrderType)){
+            if(workOrderType.contains("%") || workOrderType.contains("_")){
+                cr.add(Restrictions.like("workOrderType", workOrderType));
+            }else{
+                cr.add(Restrictions.eq("workOrderType", workOrderType));
+            }
+        }
+        if(!StringHelper.isNullorEmpty(workOrderTypeDesc)){
+            if(workOrderTypeDesc.contains("%") || workOrderTypeDesc.contains("_")){
+                cr.add(Restrictions.like("workOrderTypeDesc", workOrderTypeDesc));
+            }else{
+                cr.add(Restrictions.eq("workOrderTypeDesc", workOrderTypeDesc));
+            }
+        }
+        if(!StringHelper.isNullorEmpty(autoAssignSerialNumbers)){
+            cr.add(Restrictions.eq("autoAssignSerialNumbers", autoAssignSerialNumbers));
+        }
+        if(!StringHelper.isNullorEmpty(suppressAutoCreateTc)){
+            cr.add(Restrictions.eq("suppressAutoCreateTc", suppressAutoCreateTc));
+        }
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+        List<GWorkOrderType> response = cr.list();
+        return response;
     }
     
 }

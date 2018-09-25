@@ -1,7 +1,12 @@
+// LINT_TAG A8D8A9B4D0C07FC7B2AEE554F8911A799BC3EC360490D2933A32081865417889
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.util.Date;
 
 /**
@@ -15,8 +20,12 @@ public class GPnToOperation  implements java.io.Serializable {
      private String operationCode;
      private Long opportunityCount;
      private String loginid;
+     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date dateModified;
      private Long groupSize;
+     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date lastCalcDate;
      private String emailTo;
      private Long cpv;
@@ -25,6 +34,9 @@ public class GPnToOperation  implements java.io.Serializable {
      private String processDefault;
      private String applyToDpm;
      private String businessUnit;
+     //NonDB
+     private Boolean isNew;
+     private Boolean isModified;
 
     public GPnToOperation() {
     }
@@ -39,23 +51,35 @@ public class GPnToOperation  implements java.io.Serializable {
         this.applyToDpm = applyToDpm;
         this.businessUnit = businessUnit;
     }
-    public GPnToOperation(long GPnToOperationPk, String partNumber, String operationCode, Long opportunityCount, String loginid, Date dateModified, Long groupSize, Date lastCalcDate, String emailTo, Long cpv, Long calcFrequency, String processCode, String processDefault, String applyToDpm, String businessUnit) {
-       this.GPnToOperationPk = GPnToOperationPk;
-       this.partNumber = partNumber;
-       this.operationCode = operationCode;
-       this.opportunityCount = opportunityCount;
-       this.loginid = loginid;
-       this.dateModified = dateModified;
-       this.groupSize = groupSize;
-       this.lastCalcDate = lastCalcDate;
-       this.emailTo = emailTo;
-       this.cpv = cpv;
-       this.calcFrequency = calcFrequency;
-       this.processCode = processCode;
-       this.processDefault = processDefault;
-       this.applyToDpm = applyToDpm;
-       this.businessUnit = businessUnit;
+
+    public GPnToOperation(long GPnToOperationPk, String partNumber, String operationCode, Long opportunityCount, String loginid, Date dateModified, Long groupSize, Date lastCalcDate, String emailTo, Long cpv, Long calcFrequency, String processCode, String processDefault, String applyToDpm, String businessUnit, Boolean isNew) {
+        this.GPnToOperationPk = GPnToOperationPk;
+        this.partNumber = partNumber;
+        this.operationCode = operationCode;
+        this.opportunityCount = opportunityCount;
+        this.loginid = loginid;
+        this.dateModified = dateModified;
+        this.groupSize = groupSize;
+        this.lastCalcDate = lastCalcDate;
+        this.emailTo = emailTo;
+        this.cpv = cpv;
+        this.calcFrequency = calcFrequency;
+        this.processCode = processCode;
+        this.processDefault = processDefault;
+        this.applyToDpm = applyToDpm;
+        this.businessUnit = businessUnit;
+        this.isNew = isNew;
     }
+
+    public Boolean getIsNew() {
+        return isNew;
+    }
+
+    public void setIsNew(Boolean isNew) {
+        this.isNew = isNew;
+    }
+
+    
    
     public long getGPnToOperationPk() {
         return this.GPnToOperationPk;
@@ -161,6 +185,14 @@ public class GPnToOperation  implements java.io.Serializable {
     
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
+    }
+
+    public Boolean getIsModified() {
+        return isModified;
+    }
+
+    public void setIsModified(Boolean isModified) {
+        this.isModified = isModified;
     }
 
 
