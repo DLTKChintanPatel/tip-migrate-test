@@ -1,7 +1,9 @@
+// LINT_TAG AC274AB94FAD7A3A528E2F45FF8E6F6B0464514910934C7F8F8EC713D8F98A7E
 'use strict';
 import $log from 'hlog';
 import LoginIdController from '../loginId.controller';
 import GridController from '../../../grid/grid.controller';
+import { openSupplierFindForm } from '../../../common/supplierFindForm/supplierFindForm.controller';
 import {
     gridGetSelectedRowKeys,
     getGridInstance,
@@ -19,6 +21,17 @@ class loginIdSupplierAccessController extends LoginIdController {
         this.fromState = $stateParams.fromState;
         this.loginIdSupplierAccessService = loginIdSupplierAccessService;
         this.parentScope = $scope.$parent.$parent;
+        this.loginIdSupplierAccessGridContainer = this.enums.LOGIN_ID_SUPPLIER_ACCESS_GRID_CONTAINER;
+        this.loginIdSupplierAccessGenericName = this.enums.LOGIN_ID_SUPPLIER_ACCESS_GENERIC_NAME;
+        this.loginIdSupplierAccessGridData = [];
+        this.supplierHistoryGridContainer = this.enums.LOGIN_ID_SUPPLIER_HISTORY_GRID_CONTAINER;
+        this.supplierHistoryGenericName = this.enums.LOGIN_ID_SUPPLIER_HISTORY_GENERIC_NAME;
+        this.supplierHistoryData = [];
+        this.domain.defaultSupplier = {};
+        this.allBusinessUnitsGridContainer = this.enums.LOGIN_ID_ALL_BUSINESS_UNITS_GRID_CONTAINER;
+        this.allBusinessUnitsGenericName = this.enums.LOGIN_ID_ALL_BUSINESS_UNITS_GENERIC_NAME;
+        this.allBusinessUnitsData = [];
+        this.globalConfigList = {};
         this.loadData();
         var self = this;
 
@@ -36,6 +49,11 @@ class loginIdSupplierAccessController extends LoginIdController {
                 self.springlogout();
             }
         });
+
+        this.mapSource = new DevExpress.data.DataSource({
+            store: this.loginIdSupplierAccessGridData.slice(),
+            paginate: false
+        })
 
     }
 
@@ -56,6 +74,7 @@ class loginIdSupplierAccessController extends LoginIdController {
         gridConfig.scrolling = {
             mode: 'infinite'
         }
+
         gridConfig.height = 500
         gridConfig.bindingOptions = {
             dataSource: 'vm.results',
@@ -66,22 +85,22 @@ class loginIdSupplierAccessController extends LoginIdController {
             superOnContentReady(e);
             let dataGrid = getGridInstance(self.loginIdSupplierAccessGridContainer);
 
-            if (this.domain.loginIdSupplierAccessGridData.length > 0) {
+            if (this.loginIdSupplierAccessGridData.length > 0) {
                 let filter = dataGrid.getCombinedFilter();
                 $log.info('filter', filter);
                 let sortOptions = dataGrid.getDataSource().sort();
 
-                // let lastSelectedRow = self.domain.currentSelectedLoginIdRecord;
-                // let keys = dataGrid.getSelectedRowKeys();
-                // if (keys.length == 0 && (lastSelectedRow == null || angular.equals(lastSelectedRow, {}))) {
-                //     e.component.selectRowsByIndexes(0);
-                //     self.loginIdRowData = e.component.getSelectedRowsData(0)[0];
-                //     if (self.loginIdRowData) {
-                //         this.domain.currentSelectedLoginIdRecord = self.loginIdRowData
-                //     }
-                // } else if (lastSelectedRow) {
-                //     this.changeSelectedRow();
-                // }
+                let lastSelectedRow = self.domain.currentSelectedSupplierAccessRecord;
+                let keys = dataGrid.getSelectedRowKeys();
+                if (keys.length == 0 || !lastSelectedRow) {
+                    e.component.selectRowsByIndexes(0);
+                    self.supplierAccessRowData = e.component.getSelectedRowsData(0)[0];
+                    if (self.supplierAccessRowData) {
+                        this.domain.currentSelectedSupplierAccessRecord = self.supplierAccessRowData
+                    }
+                } else {
+                    this.changeSelectedRow();
+                }
 
                 self.mapSource.filter(filter ? filter : null);
                 self.mapSource.sort(sortOptions ? sortOptions : null);
@@ -94,8 +113,7 @@ class loginIdSupplierAccessController extends LoginIdController {
                             $log.info('My filtered datasource', items);
                             self.domain.currentLoginIdGridResults = items;
                             if (!self.domain.firstLoad) {
-                                self.domain.currentRecordIndex = 0;
-                                self.setRecord((self.domain.currentLoginIdGridResults[self.domain.currentRecordIndex]));
+                                this.currentSelectedSupplierAccessRecord = this.loginIdSupplierAccessGridData[0];
                                 self.changeSelectedRow();
                             }
                             else {
@@ -113,13 +131,30 @@ class loginIdSupplierAccessController extends LoginIdController {
 
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
-            // this.domain.currentSelectedLoginIdRecord = e.data
-            // this.domain.currentRecordIndex = this.domain.currentLoginIdGridResults.indexOf(e.data);
-            // this.$state.go("app.accesscontrol.loginid.loginiddetails");
+            this.domain.currentSelectedSupplierAccessRecord = e.data;
+            this.changeSelectedRow();
         }
 
-        gridConfig.onCellClick = e => {
-            e.data.selected = !e.data.selected;
+        gridConfig.onCellClick = (e) => {
+            if (e.column.dataField === "isDefault") {
+                // Set the other items to false as there can only be one default
+                this.loginIdSupplierAccessGridData.forEach(row => {
+                    row.isDefault = 'F';
+                })
+                e.data.isDefault = 'T';
+
+                // Save the data in domain for use when "Save" is pressed
+                this.domain.defaultSupplier.current = e.data;
+                this.domain.defaultSupplier.requestData = {
+                    acIdSupplierRelPk: e.data.acIdSupplierRelPk,
+                    loginId: this.domain.currentSelectedLoginIdRecord.loginid,
+                    businessUnit: this.domain.currentSelectedLoginIdRecord.businessUnit
+                };
+
+                // Select the clicked row
+                this.domain.currentSelectedSupplierAccessRecord = e.data;
+                this.changeSelectedRow();
+            }
         }
 
         gridConfig.stateStoring = initGridStateStoring(self, self.loginIdSupplierAccessGridContainer, self.loginIdSupplierAccessGenericName);
@@ -141,11 +176,15 @@ class loginIdSupplierAccessController extends LoginIdController {
                 .then(data => {
                     if (data.message) {
                         self.warningMessage = data.message;
-                        console.log(data.message);
-                        // angular.element("#loginIdQueryWarningModal").modal("show");
+                        angular.element("#loginIdSupplierAccessWarningModal").modal("show");
                     } else {
                         if (data.loginIdSupplierAccessList) {
-                            this.loginIdSupplierAccessGridData = data.loginIdSupplierAccessGridData;
+                            this.loginIdSupplierAccessGridData = data.loginIdSupplierAccessList;
+
+                            if (data.loginIdSupplierAccessList.length) {
+                                this.domain.defaultSupplier.original = data.loginIdSupplierAccessList
+                                    .find(supplier => supplier.isDefault === 'T');
+                            }
                         } else {
                             this.loginIdSupplierAccessGridData = [];
                         }
@@ -158,7 +197,150 @@ class loginIdSupplierAccessController extends LoginIdController {
 
     changeSelectedRow() {
         let dataGrid = getGridInstance(this.loginIdSupplierAccessGridContainer);
-        dataGrid.selectRows(this.domain.currentSelectedLoginIdRecord, false);
+        dataGrid.selectRows(this.domain.currentSelectedSupplierAccessRecord, false);
+    }
+
+    addSupplierAccess() {
+        // Show the supplier find form
+        angular.element('#supplierQuery').modal('show');
+        openSupplierFindForm(this);
+    }
+
+    deleteSupplierAccess() {
+        const deletedSupplierAccess = this.domain.currentSelectedSupplierAccessRecord;
+
+        if (this.deleteSupplierAccess.isDefault) {
+            return;
+        }
+
+        if (!deletedSupplierAccess.new) {
+            if (Array.isArray(this.domain.deletedSupplierAccessList)) {
+                this.domain.deletedSupplierAccessList.push(deletedSupplierAccess);
+            } else {
+                this.domain.deletedSupplierAccessList = [deletedSupplierAccess];
+            }
+        }
+
+        const deletedRowIndex = this.loginIdSupplierAccessGridData.indexOf(deletedSupplierAccess);
+        this.loginIdSupplierAccessGridData.splice(deletedRowIndex, 1);
+
+        const deletedNewSupplierIndex = this.domain.newSupplierAccessList.indexOf(deletedSupplierAccess);
+        this.domain.newSupplierAccessList.splice(deletedNewSupplierIndex, 1);
+
+        if (this.loginIdSupplierAccessGridData.length) {
+            this.domain.currentSelectedSupplierAccessRecord = this.loginIdSupplierAccessGridData[0];
+            this.changeSelectedRow();
+        }
+    }
+
+    supplierFindFormGridClickOK(data) {
+        const newSupplierAccess = {
+            isDefault: (this.loginIdSupplierAccessGridData && this.loginIdSupplierAccessGridData.length) ? 'F' : 'T',
+            supplier: data.supplierNumber,
+            supplierName: data.vName,
+            whoModified: this.dataService.getUser().getUserData().loginId,
+            dateModified: new Date().valueOf(),
+            siteCode: data.siteCode,
+            new: true,
+            loginId: this.domain.currentSelectedLoginIdRecord.loginid,
+            businessUnit: this.domain.currentSelectedLoginIdRecord.businessUnit
+        };
+
+        if (Array.isArray(this.domain.newSupplierAccessList)) {
+            this.domain.newSupplierAccessList.push(newSupplierAccess);
+        } else {
+            this.domain.newSupplierAccessList = [newSupplierAccess];
+        }
+
+        this.loginIdSupplierAccessGridData.push(newSupplierAccess);
+    }
+
+    validateSupplierAndGetSiteCodes() {
+        // Do thing for now
+    }
+
+    getAuditTrailGridConfig() {
+        let self = this;
+        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
+        gridConfig.columns = this.loginIdSupplierAccessService.getHistoryGridColumns(this.vari[0]);
+        gridConfig.height = 350;
+        gridConfig.stateStoring = initGridStateStoring(self, self.supplierHistoryGridContainer, self.supplierHistoryGridGenericName);
+        gridConfig.onToolbarPreparing = (e) => {
+            getToolBarConfig(
+                e,
+                self,
+                self.supplierHistoryGridContainer,
+                self.supplierHistoryGenericName,
+                self.gridConfigList,
+                self.vari[0]
+            );
+        }
+        return gridConfig;
+    }
+
+
+
+    openAuditTrailModal() {
+        this.supplierHistoryGridConfig = this.getAuditTrailGridConfig();
+        const params = {
+            loginId: this.domain.currentSelectedLoginIdRecord.loginid,
+            businessUnit: this.domain.currentSelectedLoginIdRecord.businessUnit
+        };
+        this.supplierHistoryData = [];
+        this.loginIdSupplierAccessService.getLoginIdSupplierAccessAuditTrail( params ).then( data => {
+            let message = data.message;
+            if ( message ) {
+                this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                angular.element( '#warningModal' ).modal( 'show' );
+            } else {
+                if ( data.loginIdSupplierAccessHistoryList ) {
+                    this.supplierHistoryData = data.loginIdSupplierAccessHistoryList;
+                }
+            }
+        } );
+        angular.element("#supplierAccessAuditTrail").modal('show');
+    }
+
+    getAllBusinessUnitsGridConfig() {
+        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
+        gridConfig.columns = this.loginIdSupplierAccessService.getAllBusinessUnitsGridColumns(this.vari[0]);
+        gridConfig.height = 350;
+        gridConfig.stateStoring = initGridStateStoring(
+            this,
+            this.allBusinessUnitsGridContainer,
+            this.allBusinessUnitsGridGenericName
+        );
+        gridConfig.onToolbarPreparing = (e) => {
+            getToolBarConfig(
+                e,
+                this,
+                this.allBusinessUnitsGridContainer,
+                this.allBusinessUnitsGenericName,
+                this.gridConfigList,
+                this.vari[0]
+            );
+        }
+        return gridConfig;
+    }
+
+    openAllBusinessUnitsModal() {
+        this.allBusinessUnitsGridConfig = this.getAllBusinessUnitsGridConfig();
+        const params = {
+            loginId: this.domain.currentSelectedLoginIdRecord.loginid
+        };
+        this.allBusinessUnitsData = [];
+        this.loginIdSupplierAccessService.getLoginIdSupplierAccessAllBusinessUnits( params ).then( data => {
+            let message = data.message;
+            if ( message ) {
+                this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                angular.element( '#warningModal' ).modal( 'show' );
+            } else {
+                if ( data.loginIdSupplierAccessBusinessUnitList ) {
+                    this.allBusinessUnitsData = data.loginIdSupplierAccessBusinessUnitList;
+                }
+            }
+        } );
+        angular.element("#supplierAccessAllBusinessUnits").modal('show');
     }
 
 }

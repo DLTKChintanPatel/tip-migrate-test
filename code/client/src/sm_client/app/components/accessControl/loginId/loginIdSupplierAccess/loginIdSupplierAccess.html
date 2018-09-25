@@ -1,10 +1,10 @@
 <div id="reporting" class=" white-bk" style="padding:20px">
     <div class="row equal-margin">
         <div class="col-sm-12 col-md-12 text-center">
-                <button class="btn" title="New" ng-click=""><i class="glyphicon glyphicon-plus noMargin"></i></button>
-                <button class="btn" title="Delete" ng-click=""><i class="glyphicon glyphicon-minus noMargin"></i></button>
-                <button class="btn" title="Save" ng-click=""><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                <button class="btn" title="Cancel" ng-click=""><i class="glyphicon glyphicon-remove noMargin"></i></button>
+                <button class="btn" title="New" ng-click="vm.addSupplierAccess()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                <button class="btn" title="Delete" ng-click="vm.deleteSupplierAccess()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                <button class="btn btn-md  btn-primary" ng-click="vm.openAuditTrailModal()" ng-attr-title="{{vm.vari[0].AUDIT_TRAIL}}">{{ vm.vari[0].AUDIT_TRAIL }}</button>
+                <button class="btn btn-md  btn-primary" ng-click="vm.openAllBusinessUnitsModal()" ng-attr-title="{{vm.vari[0].ALL_BUSINESS_UNITS}}">{{ vm.vari[0].ALL_BUSINESS_UNITS }}</button>
         </div>
     </div>
     <div class="row">
@@ -25,3 +25,76 @@
         </div>
     </div>
 </div>
+
+
+<!-- Warning Modal -->
+<div class="modal fade" id="loginIdSupplierAccessWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div></button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<!--Login ID Supplier Access Audit Trail -->
+<div class="modal" id="supplierAccessAuditTrail" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px; width:70%;">
+        <div class="modal-content">
+            <div class="modal-header">
+                {{vm.vari[0].AUDIT_TRAIL}}
+            </div>
+            <div class="modal-body">
+                <tipgrid
+                    gridcontainer="vm.supplierHistoryGridContainer"
+                    gridconfig="vm.supplierHistoryGridConfig"
+                    results="vm.supplierHistoryData"
+                    stategenericname="vm.supplierHistoryGenericName"
+                    selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.dataSegmentHistoryGridContainer]"
+                    savestate="vm.saveGridConfigOkClick"
+                    deletestate="vm.onGridConfigDeleteClick"
+                    securitygroups= "vm.securityGroups"
+                    pagescope="vm">
+                </tipgrid>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].OK}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<!--Login ID Supplier Access All Business Units -->
+<div class="modal" id="supplierAccessAllBusinessUnits" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px; width:70%;">
+        <div class="modal-content">
+            <div class="modal-header">
+                {{vm.vari[0].ALL_BUSINESS_UNITS}}
+            </div>
+            <div class="modal-body">
+                <tipgrid
+                    gridcontainer="vm.allBusinessUnitsGridContainer"
+                    gridconfig="vm.allBusinessUnitsGridConfig"
+                    results="vm.allBusinessUnitsData"
+                    stategenericname="vm.allBusinessUnitsGenericName"
+                    selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.dataSegmentHistoryGridContainer]"
+                    savestate="vm.saveGridConfigOkClick"
+                    deletestate="vm.onGridConfigDeleteClick"
+                    securitygroups= "vm.securityGroups"
+                    pagescope="vm">
+                </tipgrid>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].OK}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Supplier Find Form -->
+<tipsupplierfindform lang='vm.vari[0]' pagescope='vm'></tipsupplierfindform>

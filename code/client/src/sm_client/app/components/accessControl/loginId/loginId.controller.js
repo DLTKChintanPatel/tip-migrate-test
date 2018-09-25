@@ -1,4 +1,4 @@
-// LINT_TAG CE8B3C28C965CE494C891AC58586F9CE57AEE3D2B11C09893C6841ABE6E04D38
+// LINT_TAG 47DD524FF5596013CA44649DB13AC603E17894A852468E28C603DF69B698E848
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../components.controller';
@@ -59,7 +59,7 @@ class LoginIdController extends ComponentController {
     }
 
     saveData() {
-
+        return this.handleSupplierAccess();
     }
 
     cancelData() {
@@ -69,6 +69,36 @@ class LoginIdController extends ComponentController {
     setRecord(record){
         this.domain.currentSelectedLoginIdRecord = record;
         this.Scope.$broadcast('LOGIN_ID_RECORD_CHANGED');
+    }
+
+    handleSupplierAccess() {
+        const supplierAccessPromises = [];
+
+        if (this.domain.newSupplierAccessList && this.domain.newSupplierAccessList.length) {
+            const supplierAccessSavePromise = this.loginIdService.addSupplierAccess(this.domain.newSupplierAccessList);
+            supplierAccessPromises.push(supplierAccessSavePromise);
+        }
+
+        if (this.domain.deletedSupplierAccessList && this.domain.deletedSupplierAccessList.length) {
+            const supplierAccessDeletePromise = this.loginIdService.deleteSupplierAccess(this.domain.deletedSupplierAccessList);
+            supplierAccessPromises.push(supplierAccessDeletePromise);
+        }
+
+        this.domain.newSupplierAccessList = [];
+        this.domain.deletedSupplierAccessList = [];
+
+        return Promise
+            .all(supplierAccessPromises)
+            .then(() => {
+                const needUpdateDefault = this.domain.defaultSupplier.original &&
+                    this.domain.defaultSupplier.current &&
+                    this.domain.defaultSupplier.original.acIdSupplierRelPk !== this.domain.defaultSupplier.current.acIdSupplierRelPk &&
+                    !this.domain.defaultSupplier.current.new;
+
+                if (needUpdateDefault) {
+                    this.loginIdService.setDefaultLoginIdSupplierAccess(this.domain.defaultSupplier.requestData);
+                }
+            })
     }
 }
 
