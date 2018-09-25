@@ -18,13 +18,17 @@
     <mapping resource="com/tiptech/tipqadatamodel/domain/Nonconform.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/SrCommodityStatus.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/AcIdsBum.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/AcIdsBumAudit.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/AcIds.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/AcIdCountryCodeRel.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/AcIdCountryCodeRelAudit.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/AcPwadmin.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/AcIdsAudit.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/GBusinessUnit.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/AcIdSecgrpRel.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/AcSecurityGroup.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/AcIdSupplierRel.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/AcIdSupplierRelAudit.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/SnUpperLevel.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/SnLowerLevel.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/SnSetup.hbm.xml"/>

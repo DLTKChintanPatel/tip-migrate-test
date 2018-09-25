@@ -1,4 +1,4 @@
-// LINT_TAG DAA0BBC869FD1CB4D2F74549E68327CF38CD0860FD1AD425B3AF9A41B06ED3A7
+// LINT_TAG AD9EBC7936A9F30EEB8B4E0F0E90702648E700A1B9218EB0B555C5D586F6069E
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.SQMDashboardPrefsDTO;
@@ -9,6 +9,7 @@ import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import com.tiptech.tipqaservices.dto.BusinessUnitDTO;
 import com.tiptech.tipqaservices.dto.ChangeBURequestDTO;
 import com.tiptech.tipqaservices.dto.ChangeBUResponseDTO;
+import com.tiptech.tipqaservices.dto.OtherUserChangePasswordRequestDTO;
 import com.tiptech.tipqaservices.dto.SQMDashboardPrefsRequestDTO;
 import com.tiptech.tipqaservices.dto.TestInspectListRequestDTO;
 import com.tiptech.tipqaservices.dto.UserLoginRequestDTO;
@@ -394,7 +395,22 @@ public class LoginController {
         UserChangePasswordResponseDTO response = null;
         try {
             if (userChangePasswordRequestDTO != null && userChangePasswordRequestDTO.validate()) {
-                response = userService.changepassword(userChangePasswordRequestDTO, true);
+                response = userService.changepassword(userChangePasswordRequestDTO, true, false, null);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new UserChangePasswordResponseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/changeOtherUserPassword", method = RequestMethod.PUT)
+    public UserChangePasswordResponseDTO changeOtherUserPassword(@RequestBody OtherUserChangePasswordRequestDTO request) {
+        UserChangePasswordResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = userService.changeOtherUserPassword(request);
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);

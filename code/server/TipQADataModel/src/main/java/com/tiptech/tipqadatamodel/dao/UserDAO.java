@@ -1,3 +1,4 @@
+// LINT_TAG 2AB9450FBB6CA2E798AD24D9CB475791FED6195307CAA1016A966669081172A3
 package com.tiptech.tipqadatamodel.dao;
 
 import com.chilkatsoft.CkGlobal;
@@ -137,7 +138,7 @@ public class UserDAO extends BaseDAO {
         return response;      
     }
 
-    public Boolean UpdatePassword(String loginid, String password, String passwordSalt) {
+    public Boolean UpdatePassword(String loginid, String password, String passwordSalt, String whoModified, String chgPwNextLogin) {
         Date chgDate = dateUtils.getDate();
         boolean result = false;
 
@@ -150,7 +151,10 @@ public class UserDAO extends BaseDAO {
         acIds.setPasswordChgDate(chgDate);
         acIds.setChgPwNextLogin("F");
         acIds.setPasswordChged( "T" );
-        acIds.setWhoModified(loginid);
+        if(!StringHelper.isNullorEmpty(chgPwNextLogin)) {
+            acIds.setChgPwNextLogin(chgPwNextLogin);
+        }
+        acIds.setWhoModified(whoModified);
         acIds.setDateModified(chgDate);
         acIds.setRevision(acIds.getRevision() + 1);
         try {
@@ -161,9 +165,9 @@ public class UserDAO extends BaseDAO {
             session.save(acIdsAudit);
             result = true;
         } finally {
-            return result;
+            
         }
-
+        return result;
     }
 
     public String getPasswordSalt() {
@@ -287,9 +291,9 @@ public class UserDAO extends BaseDAO {
         cr.add(Restrictions.eq("specificName", SPECIFIC_NAME));
         cr.add(Restrictions.eq("SData", SDATA));
         
-        if (userType.equals("INTERNAL")) {
+        if ("INTERNAL".equals(userType)) {
             cr.add(Restrictions.eq("version", 1L));
-        } else if (userType.equals("SUPPLIER")) {
+        } else if ("SUPPLIER".equals(userType)) {
             cr.add(Restrictions.eq("version", 2L));
         }
         List l = cr.list();
@@ -306,7 +310,7 @@ public class UserDAO extends BaseDAO {
         String SDATA = "DashboardPrefs";
         Long VERSION = 1L;
         
-        if (userType.equals("SUPPLIER")) {
+        if ("SUPPLIER".equals(userType)) {
             VERSION = 2L;
         }
         

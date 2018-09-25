@@ -1,9 +1,8 @@
-// LINT_TAG 4B141CC4041940F604FF71596D7EAA692BED0183CDED5ACBD35E144DC4D2A51F
+// LINT_TAG CBCDEC7878BC73EAB603EFF8263558F535914BE3BA154D81C6AB49D5B5B7236
 package com.tiptech.tipqadatamodel.dto;
 
 public class NcKeyDataDTO {
-    private boolean ipTransact;
-    private boolean riTransact;
+    private boolean fromHost;
     private long ncsn;
     private String serialNum;
     private String heatCode;
@@ -11,20 +10,12 @@ public class NcKeyDataDTO {
     private String lotCode;
     private String traceCode;
 
-    public boolean isIpTransact() {
-        return ipTransact;
+    public boolean isFromHost() {
+        return fromHost;
     }
 
-    public void setIpTransact(boolean ipTransact) {
-        this.ipTransact = ipTransact;
-    }
-
-    public boolean isRiTransact() {
-        return riTransact;
-    }
-
-    public void setRiTransact(boolean riTransact) {
-        this.riTransact = riTransact;
+    public void setFromHost(boolean fromHost) {
+        this.fromHost = fromHost;
     }
 
     public long getNcsn() {

@@ -1,4 +1,4 @@
-// LINT_TAG 78838012287B372C734D54B43C455227CB9B9C66A0F79D7052B920D79A456705
+// LINT_TAG B66ADD743E26F00159641BBDBE7E34CC5EAFB6C29D993EB49B086BE8D77825D4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -10,6 +10,7 @@ import com.tiptech.tipqadatamodel.domain.GHostTrans;
 import com.tiptech.tipqadatamodel.domain.GHostTransDisp;
 import com.tiptech.tipqadatamodel.domain.GSerialAssign;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
+import com.tiptech.tipqadatamodel.domain.IpRecord;
 import com.tiptech.tipqadatamodel.domain.IpTransact;
 import com.tiptech.tipqadatamodel.domain.NcAging;
 import com.tiptech.tipqadatamodel.domain.NcAppr;
@@ -36,8 +37,11 @@ import com.tiptech.tipqadatamodel.domain.NclineDHist;
 import com.tiptech.tipqadatamodel.domain.NclineHist;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
 import com.tiptech.tipqadatamodel.domain.NonconformHist;
+import com.tiptech.tipqadatamodel.domain.RiRecord;
 import com.tiptech.tipqadatamodel.domain.RiTransact;
 import com.tiptech.tipqadatamodel.domain.RiTransactHist;
+import com.tiptech.tipqadatamodel.domain.SnTransHist;
+import com.tiptech.tipqadatamodel.domain.SnTransHistAudit;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormNCRequestDTO;
@@ -95,6 +99,9 @@ public class NonconformanceDAO extends BaseDAO {
 
     @Autowired
     private UserDAO userDAO;
+    
+    @Autowired
+    private UtilDAO utilDAO;
 
     //lgh - 12/3/2015: This query is specific to the portal. Please implement a general nonconformance request as a separate method
     public List<Nonconform> getPortalNonconformances(PortalRequestDTO portalRequest, List<String> allowedTypes) throws Exception {
@@ -2144,29 +2151,52 @@ public class NonconformanceDAO extends BaseDAO {
             cr.add(Restrictions.in("businessUnit", businessUnitList));
             List<NcSerialMaster> ncSerialMasters = (List<NcSerialMaster>) cr.list();
             for (NcSerialMaster ncSerialMaster : ncSerialMasters) {
-                boolean isIpTransact = false;
-                boolean isRiTransact = false;
+                boolean isFromHost = false;
                 boolean found = false;
-                cr = session.createCriteria(IpTransact.class);
-                cr.add(Restrictions.eq("serialNum", ncSerialMaster.getSn()));
-                cr.add(Restrictions.eq("childNcsn", ncsn));
-                cr.add(Restrictions.in("businessUnit", businessUnitList));
-                if (cr.uniqueResult() != null) {
-                    isIpTransact = true;
-                    found = true;
+                if("IP".equals(ncSerialMaster.getModLinkFrom())) {
+                    cr = session.createCriteria(IpTransact.class);
+                    cr.add(Restrictions.eq("serialNum", ncSerialMaster.getSn()));
+                    cr.add(Restrictions.eq("childNcsn", ncsn));
+                    cr.add(Restrictions.in("businessUnit", businessUnitList));
+                    IpTransact ipTransact = (IpTransact) cr.uniqueResult();
+                    if (ipTransact != null) {
+                        cr = session.createCriteria(IpRecord.class);
+                        cr.add(Restrictions.eq("ipsn", ipTransact.getIpsn()));
+                        cr.add(Restrictions.in("businessUnit", businessUnitList));
+                        IpRecord ipRecord = (IpRecord) cr.uniqueResult();
+                        if (ipRecord != null) {
+                            isFromHost = "T".equals(ipRecord.getSerializedFrmHst());
+                        }
+                        found = true;
+                    }
+                } else if ("RI".equals(ncSerialMaster.getModLinkFrom())) {
+                    cr = session.createCriteria(RiTransact.class);
+                    cr.add(Restrictions.eq("beginningSn", ncSerialMaster.getSn()));
+                    cr.add(Restrictions.eq("riNcsn", ncsn));
+                    cr.add(Restrictions.in("businessUnit", businessUnitList));
+                    RiTransact riTransact = (RiTransact) cr.uniqueResult();
+                    if (riTransact != null) {
+                        cr = session.createCriteria(RiRecord.class);
+                        cr.add(Restrictions.eq("receiverNum", riTransact.getReceiverNum()));
+                        cr.add(Restrictions.in("businessUnit", businessUnitList));
+                        RiRecord riRecord = (RiRecord) cr.uniqueResult();
+                        if (riRecord != null) {
+                            isFromHost = isFromHost || "T".equals(riRecord.getFromHost());
+                        }
+                        found = true;
+                    }
                 }
-                cr = session.createCriteria(RiTransact.class);
-                cr.add(Restrictions.eq("beginningSn", ncSerialMaster.getSn()));
-                cr.add(Restrictions.eq("riNcsn", ncsn));
+                cr = session.createCriteria(SnTransHist.class);
+                cr.add(Restrictions.eq("serialnum", ncSerialMaster.getSn()));
+                cr.add(Restrictions.eq("ncsn", ncsn));
                 cr.add(Restrictions.in("businessUnit", businessUnitList));
-                if (cr.uniqueResult() != null) {
-                    isRiTransact = true;
+                SnTransHist snTransHist = (SnTransHist) cr.uniqueResult();
+                if (snTransHist != null) {
                     found = true;
                 }
                 if (found) {
                     NcKeyDataDTO keyData = new NcKeyDataDTO();
-                    keyData.setIpTransact(isIpTransact);
-                    keyData.setRiTransact(isRiTransact);
+                    keyData.setFromHost(isFromHost);
                     keyData.setNcsn(ncsn);
                     keyData.setSerialNum(ncSerialMaster.getSn());
                     keyData.setDateCode(ncSerialMaster.getDateCode());
@@ -2186,59 +2216,19 @@ public class NonconformanceDAO extends BaseDAO {
         return response;
     }
     
-    public BaseDTO updateNcKeyData(List<NcKeyDataUpdateDTO> updates, List<String> businessUnitList) {
+    public BaseDTO updateNcKeyData(List<NcKeyDataUpdateDTO> updates, List<String> businessUnitList, String loginId) {
         BaseDTO response = new BaseDTO();
         Session session = sessionFactory.openSession();
         Transaction tx = session.beginTransaction();
         tx.setTimeout(10000);
 
         try {
+            Criteria cr;
+            long ncsn = -1;
+            
             for(NcKeyDataUpdateDTO update : updates) {
-                if(update.isIpTransact()) {
-                    Criteria cr = session.createCriteria(IpTransact.class);
-                    cr.add(Restrictions.eq("serialNum", update.getOldSerialNum()));
-                    cr.add(Restrictions.eq("childNcsn", update.getNcsn()));
-                    cr.add(Restrictions.in("businessUnit", businessUnitList));
-                    if(cr.list().size() != 1) {
-                        response.setMessage("CANNOT_FIND_SERIAL_NUMBER_IN_KEY_DATA");
-                        response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-                        return response;
-                    }
-                    if(!update.getOldSerialNum().equals(update.getNewSerialNum())) {
-                        cr = session.createCriteria(IpTransact.class);
-                        cr.add(Restrictions.eq("serialNum", update.getNewSerialNum()));
-                        cr.add(Restrictions.eq("childNcsn", update.getNcsn()));
-                        cr.add(Restrictions.in("businessUnit", businessUnitList));
-                        if(cr.list().size() != 0) {
-                            response.setMessage("SERIAL_NUMBER_IS_NOT_UNIQUE_IN_KEY_DATA");
-                            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-                            return response;                            
-                        }
-                    }
-                }
-                if(update.isRiTransact()) {
-                    Criteria cr = session.createCriteria(RiTransact.class);
-                    cr.add(Restrictions.eq("beginningSn", update.getOldSerialNum()));
-                    cr.add(Restrictions.eq("riNcsn", update.getNcsn()));
-                    cr.add(Restrictions.in("businessUnit", businessUnitList));
-                    if(cr.list().size() != 1) {
-                        response.setMessage("CANNOT_FIND_SERIAL_NUMBER_IN_KEY_DATA");
-                        response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-                        return response;
-                    }
-                    if(!update.getOldSerialNum().equals(update.getNewSerialNum())) {
-                        cr = session.createCriteria(RiTransact.class);
-                        cr.add(Restrictions.eq("beginningSn", update.getNewSerialNum()));
-                        cr.add(Restrictions.eq("riNcsn", update.getNcsn()));
-                        cr.add(Restrictions.in("businessUnit", businessUnitList));
-                        if(cr.list().size() != 0) {
-                            response.setMessage("SERIAL_NUMBER_IS_NOT_UNIQUE_IN_KEY_DATA");
-                            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-                            return response;                            
-                        }
-                    }
-                }
-                Criteria cr = session.createCriteria(NcSerialMaster.class);
+                ncsn = update.getNcsn();
+                cr = session.createCriteria(NcSerialMaster.class);
                 cr.add(Restrictions.eq("sn", update.getOldSerialNum()));
                 cr.add(Restrictions.eq("ncsn", update.getNcsn()));
                 cr.add(Restrictions.in("businessUnit", businessUnitList));
@@ -2259,49 +2249,110 @@ public class NonconformanceDAO extends BaseDAO {
                     }
                 }
             }
+            
+            if(ncsn != -1) {
+                cr = session.createCriteria(Nonconform.class);
+                cr.add(Restrictions.eq("ncsn", ncsn));
+                cr.add(Restrictions.in("businessUnit", businessUnitList));
+                Nonconform nonconform = (Nonconform)cr.uniqueResult();
+                nonconform.setWhoModified(loginId);
+                nonconform.setDateModified(utilDAO.getDBCurrentDate());
+                nonconform.setRevision(nonconform.getRevision() + 1);
+                NonconformHist nonconformHist = new NonconformHist();
+                BeanUtils.copyProperties(nonconform, nonconformHist);
+                session.save(nonconformHist);
+                session.update(nonconform);
+            }
+            
             for(NcKeyDataUpdateDTO update : updates) {
-                if(update.isIpTransact()) {
-                    Criteria cr = session.createCriteria(IpTransact.class);
-                    cr.add(Restrictions.eq("serialNum", update.getOldSerialNum()));
-                    cr.add(Restrictions.eq("childNcsn", update.getNcsn()));
-                    cr.add(Restrictions.in("businessUnit", businessUnitList));
-                    IpTransact ipTransact = (IpTransact)cr.uniqueResult();
-                    ipTransact.setSerialNum(update.getNewSerialNum());
-                    ipTransact.setDateCode(update.getDateCode());
-                    ipTransact.setHeatCode(update.getHeatCode());
-                    ipTransact.setLotCode(update.getLotCode());
-                    session.update(ipTransact);
-                }
-                if(update.isRiTransact())
-                {
-                    Criteria cr = session.createCriteria(RiTransact.class);
-                    cr.add(Restrictions.eq("beginningSn", update.getOldSerialNum()));
-                    cr.add(Restrictions.eq("riNcsn", update.getNcsn()));
-                    cr.add(Restrictions.in("businessUnit", businessUnitList));
-                    RiTransact riTransact = (RiTransact)cr.uniqueResult();
-                    riTransact.setBeginningSn(update.getNewSerialNum());
-                    riTransact.setEndingSn(update.getNewSerialNum());
-                    riTransact.setDateCode(update.getDateCode());
-                    riTransact.setHeatCode(update.getHeatCode());
-                    riTransact.setLotCode(update.getLotCode());
-                    riTransact.setTraceCode(update.getTraceCode());
-                    riTransact.setRevision(riTransact.getRevision() + 1);
-                    RiTransactHist riTransactHist = new RiTransactHist();
-                    BeanUtils.copyProperties(riTransact, riTransactHist);
-                    session.save(riTransactHist);
-                    session.update(riTransact);
-                }
-                Criteria cr = session.createCriteria(NcSerialMaster.class);
+                cr = session.createCriteria(NcSerialMaster.class);
                 cr.add(Restrictions.eq("sn", update.getOldSerialNum()));
                 cr.add(Restrictions.eq("ncsn", update.getNcsn()));
                 cr.add(Restrictions.in("businessUnit", businessUnitList));
                 NcSerialMaster ncSerialMaster = (NcSerialMaster)cr.uniqueResult();
+                String modLinkFrom = ncSerialMaster.getModLinkFrom();
                 ncSerialMaster.setSn(update.getNewSerialNum());
                 ncSerialMaster.setDateCode(update.getDateCode());
                 ncSerialMaster.setHeatCode(update.getHeatCode());
                 ncSerialMaster.setLotCode(update.getLotCode());
                 ncSerialMaster.setTraceCode(update.getTraceCode());
                 session.update(ncSerialMaster);
+                cr = session.createCriteria(Ncline.class);
+                cr.add(Restrictions.eq("dispPnSn", update.getOldSerialNum()));
+                cr.add(Restrictions.eq("ncsn", update.getNcsn()));
+                cr.add(Restrictions.in("businessUnit", businessUnitList));
+                List<Ncline> nclines = (List<Ncline>)cr.list();
+                for(Ncline ncline : nclines) {
+                    ncline.setDispPnSn(update.getNewSerialNum());
+                    ncline.setRevision(ncline.getRevision() + 1);
+                    NclineHist nclineHist = new NclineHist();
+                    BeanUtils.copyProperties(ncline, nclineHist);
+                    session.update(ncline);
+                    session.save(nclineHist);
+                }
+                cr = session.createCriteria(NclineD.class);
+                cr.add(Restrictions.eq("dispPnSn", update.getOldSerialNum()));
+                cr.add(Restrictions.eq("ncsn", update.getNcsn()));
+                cr.add(Restrictions.in("businessUnit", businessUnitList));
+                List<NclineD> nclineDs = (List<NclineD>)cr.list();
+                for(NclineD nclineD : nclineDs) {
+                    nclineD.setDispPnSn(update.getNewSerialNum());
+                    nclineD.setRevision(nclineD.getRevision() + 1);
+                    NclineDHist nclineDHist = new NclineDHist();
+                    BeanUtils.copyProperties(nclineD, nclineDHist);
+                    session.update(nclineD);
+                    session.save(nclineDHist);
+                }
+                if("IP".equals(modLinkFrom)) {
+                    cr = session.createCriteria(IpTransact.class);
+                    cr.add(Restrictions.eq("serialNum", update.getOldSerialNum()));
+                    cr.add(Restrictions.eq("childNcsn", update.getNcsn()));
+                    cr.add(Restrictions.in("businessUnit", businessUnitList));
+                    IpTransact ipTransact = (IpTransact) cr.uniqueResult();
+                    if (ipTransact != null) {
+                        ipTransact.setSerialNum(update.getNewSerialNum());
+                        ipTransact.setDateCode(update.getDateCode());
+                        ipTransact.setHeatCode(update.getHeatCode());
+                        ipTransact.setLotCode(update.getLotCode());
+                        session.update(ipTransact);
+                    }
+                } else if("RI".equals(modLinkFrom)) {
+                    cr = session.createCriteria(RiTransact.class);
+                    cr.add(Restrictions.eq("beginningSn", update.getOldSerialNum()));
+                    cr.add(Restrictions.eq("riNcsn", update.getNcsn()));
+                    cr.add(Restrictions.in("businessUnit", businessUnitList));
+                    RiTransact riTransact = (RiTransact)cr.uniqueResult();
+                    if (riTransact != null) {
+                        riTransact.setBeginningSn(update.getNewSerialNum());
+                        riTransact.setEndingSn(update.getNewSerialNum());
+                        riTransact.setDateCode(update.getDateCode());
+                        riTransact.setHeatCode(update.getHeatCode());
+                        riTransact.setLotCode(update.getLotCode());
+                        riTransact.setTraceCode(update.getTraceCode());
+                        riTransact.setRevision(riTransact.getRevision() + 1);
+                        RiTransactHist riTransactHist = new RiTransactHist();
+                        BeanUtils.copyProperties(riTransact, riTransactHist);
+                        session.save(riTransactHist);
+                        session.update(riTransact);
+                    }
+                }
+                cr = session.createCriteria(SnTransHist.class);
+                cr.add(Restrictions.eq("serialnum", update.getOldSerialNum()));
+                cr.add(Restrictions.eq("ncsn", update.getNcsn()));
+                cr.add(Restrictions.in("businessUnit", businessUnitList));
+                SnTransHist snTransHist = (SnTransHist) cr.uniqueResult();
+                if (snTransHist != null) {
+                    snTransHist.setSerialnum(update.getNewSerialNum());
+                    snTransHist.setDateCode(update.getDateCode());
+                    snTransHist.setHeatCode(update.getHeatCode());
+                    snTransHist.setLotCode(update.getLotCode());
+                    snTransHist.setTraceCode(update.getTraceCode());
+                    snTransHist.setRevision(snTransHist.getRevision() + 1);
+                    SnTransHistAudit snTransHistAudit = new SnTransHistAudit();
+                    BeanUtils.copyProperties(snTransHist, snTransHistAudit);
+                    session.save(snTransHistAudit);
+                    session.update(snTransHist);
+                }
             }
             tx.commit();
             session.close();

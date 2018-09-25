@@ -1,4 +1,4 @@
-// LINT_TAG D53F9CC0288C11882E45C8BBA53DD8992C125660473EBFB2DCAA42FB299BE2BA
+// LINT_TAG 56A9D77DF91DEF86E0473310B0B3601942B7F6842D46BACC64C6D811C49E6728
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,6 +6,7 @@
  */
 package com.tiptech.tipqadatamodel.dto;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
@@ -30,6 +31,7 @@ public class GetItemMasterQueryResponseObject {
     private String invCode;
     private String partBuyer;
     private String partPlanner;
+    @JsonProperty("RStatus")
     private String RStatus;
     private String prodGroup;
     private String routeCodeSn;
