@@ -1,4 +1,4 @@
-// LINT_TAG 90F390B656FB49005E01A429BD48FC33AF538FCEC29A47322E60A92F0015DF3B
+// LINT_TAG C68D296AC310E9B2E933D2745C7413670CD89D0D49C31AA25F37DD7B486B02F2
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.dto.LoginIdDTO;
@@ -25,9 +25,12 @@ public class AccessControlDAO extends BaseDAO{
         sql.append("SELECT AC_IDS.AC_IDS_PK, AC_IDS.LOGINID, AC_IDS_BUM.BUSINESS_UNIT, AC_IDS.FIRSTNAME, AC_IDS.LASTNAME, AC_IDS.DFLT_BUSINESS_UNIT, AC_IDS_BUM.DEPT_NUM,")
                 .append(" AC_IDS_BUM.SUPERVISOR, AC_IDS.INSP_STAMP_ID, AC_IDS_BUM.RESTRICT_CUSTOMER, G_CUSTOMER.CUSTOMER_NAME, AC_IDS.LAST_LOGGED_IN_DATE, AC_IDS.FAILED_LOGINS,")
                 .append(" AC_IDS.CHG_PW_NEXT_LOGIN, AC_IDS.PART_BUYER, AC_IDS.PART_PLANNER, AC_IDS.LOGINID_ALIAS, AC_IDS.PERSONNEL_ID, AC_IDS_BUM.WORK_SHIFT")
-                .append(" FROM AC_IDS, AC_IDS_BUM, G_CUSTOMER WHERE (AC_IDS.LOGINID = AC_IDS_BUM.LOGINID(+))")
-                .append(" AND (AC_IDS_BUM.RESTRICT_CUSTOMER = G_CUSTOMER.CUSTOMER_NUMBER(+)) AND (AC_IDS_BUM.BUSINESS_UNIT = G_CUSTOMER.BUSINESS_UNIT(+))")
-                .append(" AND (AC_IDS_BUM.ALLOW_BU_ACCESS = 'T')");
+                .append(" FROM AC_IDS ")
+                .append(" LEFT OUTER JOIN AC_IDS_BUM ON AC_IDS.LOGINID = AC_IDS_BUM.LOGINID ")
+                .append(" LEFT OUTER JOIN G_CUSTOMER ON AC_IDS_BUM.RESTRICT_CUSTOMER = G_CUSTOMER.CUSTOMER_NUMBER ")
+                .append(" AND AC_IDS_BUM.BUSINESS_UNIT = G_CUSTOMER.BUSINESS_UNIT")
+                .append(" WHERE ")
+                .append(" (AC_IDS_BUM.ALLOW_BU_ACCESS = 'T')");
         
         if(!StringHelper.isNullorEmpty(request.getSecurityGroupId())) {
             sql.append(" AND (AC_IDS.LOGINID IN (SELECT LOGINID FROM AC_ID_SECGRP_REL WHERE (SECURITY_GROUP = :securityGroupId)");
@@ -122,7 +125,7 @@ public class AccessControlDAO extends BaseDAO{
             sql.append(" AND (AC_IDS.R_STATUS = :rStatus)");
         }
         
-        sql.append(" ORDER BY AC_IDS.LOGINID");
+        //sql.append(" ORDER BY AC_IDS.LOGINID");
         
         
         Session session = sessionFactory.getCurrentSession();

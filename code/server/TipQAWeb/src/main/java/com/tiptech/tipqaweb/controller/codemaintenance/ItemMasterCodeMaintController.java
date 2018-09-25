@@ -70,12 +70,12 @@ public class ItemMasterCodeMaintController {
         return response;
     }
     
-    @RequestMapping(value = "itemMaster/deleteItemMasterRecord", method = RequestMethod.PUT)
-    public @ResponseBody SaveItemMasterRequestDTO deleteItemMasterRecord(@RequestBody SaveItemMasterRequestDTO req) {
+    @RequestMapping(value = "itemMaster/deactivateActivateItemMasterRecord", method = RequestMethod.PUT)
+    public @ResponseBody SaveItemMasterRequestDTO activateDeactivateItemMasterRecord(@RequestBody SaveItemMasterRequestDTO req) {
         SaveItemMasterRequestDTO response = null;
         try {
             if (req != null && req.validate()) {
-                response = itemMasterService.deleteItemMasterRecord(req);
+                response = itemMasterService.activateDeactivateItemMasterRecord(req);
             }
         } catch (Throwable e) {
             response = new SaveItemMasterRequestDTO();

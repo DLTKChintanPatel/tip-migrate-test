@@ -6,6 +6,7 @@
  */
 package com.tiptech.tipqadatamodel.dto;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
@@ -30,6 +31,7 @@ public class GetItemMasterQueryResponseObject {
     private String invCode;
     private String partBuyer;
     private String partPlanner;
+    @JsonProperty("RStatus")
     private String RStatus;
     private String prodGroup;
     private String routeCodeSn;

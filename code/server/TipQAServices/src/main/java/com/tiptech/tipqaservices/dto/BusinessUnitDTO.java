@@ -166,6 +166,7 @@ public class BusinessUnitDTO{
      private String ipCreateOutboundOnComplete;  //34241/34161
      private String ipCreateOutboundOnUpdate;  //34241/34161     
      private String usePickListCreateConfig;
+     private String allowMassUpdateItemMaster;
 
     public long getGBusinessUnitPk() {
         return GBusinessUnitPk;
@@ -1338,5 +1339,15 @@ public class BusinessUnitDTO{
     public void setUsePickListCreateConfig(String usePickListCreateConfig) {
         this.usePickListCreateConfig = usePickListCreateConfig;
     }
+
+    public String getAllowMassUpdateItemMaster() {
+        return allowMassUpdateItemMaster;
+    }
+
+    public void setAllowMassUpdateItemMaster(String allowMassUpdateItemMaster) {
+        this.allowMassUpdateItemMaster = allowMassUpdateItemMaster;
+    }
+    
+    
     
 }

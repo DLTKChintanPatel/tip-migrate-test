@@ -135,5 +135,10 @@ public class BusinessUnitService {
         return businessUnitList;
         
     }
+    
+    public List<String> getChildBusinessUnits(String businessUnit){
+        List<String> childBuList = businessUnitDao.getChildBusinessUnits(businessUnit);
+        return childBuList;
+    }
 
 }

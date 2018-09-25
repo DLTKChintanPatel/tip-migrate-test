@@ -5,6 +5,7 @@
  */
 package com.tiptech.tipqadatamodel.dto;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
@@ -18,6 +19,8 @@ import java.util.Date;
  */
 public class GetItemMasterQueryRequestDTO extends BaseRequestDTO{
 
+    @JsonProperty("RStatus")
+    private String RStatus;
     private String partNumber;
     private String partDesc;
     private String commRefNum;
@@ -920,6 +923,13 @@ public class GetItemMasterQueryRequestDTO extends BaseRequestDTO{
     public void setEmailReceipt(String emailReceipt) {
         this.emailReceipt = emailReceipt;
     }
-    
+
+    public String getRStatus() {
+        return RStatus;
+    }
+
+    public void setRStatus(String RStatus) {
+        this.RStatus = RStatus;
+    }
     
 }

@@ -17,6 +17,7 @@ public class SaveItemMasterRequestDTO extends BaseDTO{
     private GItemMaster gItemMaster;
     private boolean isUpdating;
     private boolean isCreating;
+    private boolean isActivate;
     
 
     public GItemMaster getgItemMaster() {
@@ -42,6 +43,16 @@ public class SaveItemMasterRequestDTO extends BaseDTO{
     public void setIsCreating(boolean isCreating) {
         this.isCreating = isCreating;
     }
+
+    public boolean isIsActivate() {
+        return isActivate;
+    }
+
+    public void setIsActivate(boolean isActivate) {
+        this.isActivate = isActivate;
+    }
+    
+    
     
     @Override
     public boolean validate() throws Exception {
