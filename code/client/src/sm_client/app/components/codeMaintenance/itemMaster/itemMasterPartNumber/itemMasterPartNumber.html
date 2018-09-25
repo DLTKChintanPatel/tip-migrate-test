@@ -53,7 +53,7 @@
                     </div>
                     <div class="row margin-btn-rows">
                         <div class="col-md-12 col-sm-12">
-                            <label>{{vm.vari[0].DRAWING_NUMBER }} </label> <span><input ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()" type="text" class="form-control" ng-model="vm.itemMasterRecord.drawingNumber" capitalize="true"></span>
+                            <label>{{vm.vari[0].DRAWING_NUMBER }} </label> <span><input ng-disabled="vm.isScreenReadOnly && !vm.syncFieldEnabled" ng-change="vm.dataChanged()" type="text" class="form-control" ng-model="vm.itemMasterRecord.drawingNumber" capitalize="true"></span>
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
@@ -186,12 +186,12 @@
                     </div>
                     <div class="row margin-btn-rows">
                         <div class="col-md-12 col-sm-12">
-                            <label>{{vm.vari[0].INVENTORY_CODE}} </label><span><input type="text" class="form-control" ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()" ng-model="vm.itemMasterRecord.invCode" capitalize="true"></span>
+                            <label>{{vm.vari[0].INVENTORY_CODE}} </label><span><input type="text" class="form-control" ng-disabled="vm.isScreenReadOnly && !vm.syncFieldEnabled" ng-change="vm.dataChanged()" ng-model="vm.itemMasterRecord.invCode" capitalize="true"></span>
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
                         <div class="col-md-12 col-sm-12 has-feedback">
-                            <label>{{vm.vari[0].PART_GROUP}} </label><span><input type="text" class="form-control" ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()" ng-model="vm.itemMasterRecord.partGroup" capitalize="true"><span ng-click="vm.openPartGroupForm()" ng-disabled="vm.isScreenReadOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span></span>
+                            <label>{{vm.vari[0].PART_GROUP}} </label><span><input type="text" class="form-control" ng-disabled="vm.isScreenReadOnly && !vm.syncFieldEnabled" ng-change="vm.dataChanged()" ng-model="vm.itemMasterRecord.partGroup" capitalize="true"><span ng-click="vm.openPartGroupForm()" ng-disabled="vm.isScreenReadOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span></span>
                         </div>
                     </div>
                     <div class="row margin-btn-rows">

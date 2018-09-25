@@ -1,7 +1,7 @@
 <div role="tabpanel" class="tab-pane active white-bk" id="tab_factoryToOperation">
     <div class="row ">
         <div class="col-md-8 col-xs-12">
-            <button class="btn btn-md btn-sm btn-primary ng-binding" ng-disabled="vm.domain.screenIsViewOnly" ng-click="">{{vm.vari[0].INSERT_MULTIPLE}}</button>
+            <button class="btn btn-md btn-sm btn-primary ng-binding" ng-disabled="vm.domain.screenIsViewOnly" ng-click="vm.openStandardDispositionFindForm()">{{vm.vari[0].INSERT_MULTIPLE}}</button>
         </div>
         <div class="col-md-4">
             <div class="pull-right">
@@ -44,9 +44,6 @@
     </div>
 </div>
 
-<!-- Find Form -->
-
-
 <!-- General Warning -->
 <div class="modal" id="factoryToDispCommentRelWarningModal" tabindex="-1" role="dialog" data-backdrop="static">
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
@@ -75,3 +72,6 @@
         </div>
     </div>
 </div>
+
+<!-- Find Form -->
+<tipstddispositionfindform lang="vm.vari[0]" pagescope="vm"></tipstddispositionfindform>

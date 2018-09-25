@@ -8,7 +8,7 @@
             <div class="modal-body">
                 <ul class="nav nav-tabs" role="tablist">
                     <li id="findDispositionDataQueryTab" role="presentation" class="tablinks active" onclick="openTab(event, 'findDispositionDataQuery')">
-                        <a id="fnddispositionDataQuery" ng-attr-title="{{vm.vari[0].GENERAL}}" class="inner_tab wrap-lablel " aria-controls="">
+                        <a id="fndDispositionDataQuery" ng-attr-title="{{vm.vari[0].GENERAL}}" class="inner_tab wrap-lablel " aria-controls="">
                             {{vm.vari[0].QUERY}}
                         </a>
                     </li>
@@ -30,6 +30,14 @@
                         </div>
                     </div>
                     </br>
+                    <div class="row margin-btn-rows">
+                        <div class="col-sm-3">
+                            <label>{{vm.vari[0].DESCRIPTION}}</label>
+                        </div>
+                        <div class="col-sm-9">
+                            <input type="text" class="form-control input-sm " ng-model="vm.findForm.shortDesc" />
+                        </div>
+                    </div>
                 </div>
                 <div id="findDispositionDataQueryResult" class="tabcontent white-bk">
                     <div class="row margin-btn-rows">
@@ -47,7 +55,7 @@
                     </div>
                     <div class="row margin-btn-rows">
                         <div class="col-sm-12 col-md-12 col-lg-12" id="approvalsContainer">
-                            <textarea ng-change="vm.updateText()" ng-disabled="vm.domain.screenIsViewOnly == true" id="instructionsMemo" class="form-control textarea-smaller"
+                            <textarea ng-disabled="vm.domain.screenIsViewOnly == true" id="instructionsMemo" class="form-control textarea-smaller"
                                 rows="7" ng-model="vm.dispositionDataNotes" ng-attr-title="{{vm.validations.resultRemarks.tooltip}}" readonly></textarea>
                         </div>
                     </div>
