@@ -1,4 +1,4 @@
-// LINT_TAG AFAA63B385FD70F38C4D43A864BF0A9DE6CA6C22D9C5BD58777FF922EA70EA39
+// LINT_TAG 572C1D887D47ACA79F70E49729ADECC13DA9BB022F0748BC2D17ADC718BF56F4
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -41,6 +41,9 @@ class NonconformanceController extends ComponentController {
         this.keyDataModified = false;
         this.keyDataModifiedRow = null;
         this.keyDataSavedRow = null;
+        this.yesAction = () => { angular.element('#warnignMessYesNoNc').modal('hide'); };
+        this.noAction = () => { angular.element('#warnignMessYesNoNc').modal('hide'); };
+        this.okAction = () => { angular.element('#warningMessNc').modal('hide'); };
         this.focusId = null;
         if ( !this.vari ) {
             this.initLanguage( $timeout );
@@ -567,11 +570,21 @@ class NonconformanceController extends ComponentController {
     }
 
     warningClickOk () {
-        if(this.focusId) {
-            let focusId = this.focusId;
-            setTimeout(() => { $('#' + focusId).focus(); }, 0);
-            this.focusId = null;
-        }
+        let okAction = this.okAction;
+        this.okAction = () => { angular.element('#warningMessNc').modal('hide'); };
+        okAction();
+    }
+
+    clickWarningYes () {
+        let yesAction = this.yesAction;
+        this.yesAction = () => { angular.element('#warningMessYesNoNc').modal('hide'); };
+        yesAction();
+    }
+
+    clickWarningNo () {
+        let noAction = this.noAction;
+        this.noAction = () => { angular.element('#warningMessYesNoNc').modal('hide'); };
+        noAction();
     }
 
     documentReversalClickRestore () {
@@ -583,7 +596,10 @@ class NonconformanceController extends ComponentController {
         if ( this.domain.getNcData().ncTypeObject && this.domain.getNcData().ncTypeObject.rvrsCmntPrmpt === 'T' ) {
             if ( this.domain.getNcData().ncTypeObject.forceReverseComment === 'T' && comments.trim() === '' ) {
                 this.warningMessage = this.vari[0].PLEASE_ENTER_A_REVERSAL_COMMENT_BEFORE_CONTINUING;
-                this.focusId = 'documentReversalComments';
+                this.okAction = () => {
+                    setTimeout(() => { $('#documentReversalComments').focus(); }, 0);
+                    angular.element('#warningMessNc').modal('hide');
+                }
                 angular.element('#warningMessNc').modal('show');
                 return;
             } else {
@@ -1360,7 +1376,29 @@ class NonconformanceController extends ComponentController {
     }
 
     modifyKeyDataClickOk () {
-        this.saveKeyDataToDb();
+        this.saveKeyData();
+        for(let row of this.keyDataCurrentData) {
+            if(row.fromHost) {
+                this.warningMessage = this.vari[0].FROM_HOST_WARNING;
+                this.yesAction = () => {
+                    angular.element('#warningMessYesNoNc').modal('hide')
+                    this.warningMessage = this.vari[0].PLEASE_REVIEW_ANY_ADDITIONAL_RECORDS;
+                    this.okAction = () => {
+                        angular.element('#warningMessNc').modal('hide');
+                        this.saveKeyDataToDb();
+                    }
+                    angular.element('#warningMessNc').modal('show');
+                };
+                angular.element('#warningMessYesNoNc').modal('show')
+                return;
+            }
+        }
+        this.warningMessage = this.vari[0].PLEASE_REVIEW_ANY_ADDITIONAL_RECORDS;
+        this.okAction = () => {
+            angular.element('#warningMessNc').modal('hide');
+            this.saveKeyDataToDb();
+        };
+        angular.element('#warningMessNc').modal('show');
     }
 
     modifyKeyDataClickCancel () {
@@ -1403,6 +1441,16 @@ class NonconformanceController extends ComponentController {
                 this.keyDataModified = true;
                 this.keyDataModifiedRow = data;
             });
+        };
+        gridConfig.onEditorPreparing = (e) => {
+            $log.info('onEditorPreparing',e);
+            if(e.parentType === 'dataRow') {
+                if ( this.keyDataModified && e.row.data.index != this.keyDataModifiedRow.index ) {
+                    e.editorOptions.disabled = true;
+                } else {
+                    e.editorOptions.disabled = false;
+                }
+            }
         };
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
@@ -1535,8 +1583,6 @@ class NonconformanceController extends ComponentController {
                     }
                     if(different) {
                         let saveRow = {
-                            ipTransact: row2.ipTransact,
-                            riTransact: row2.riTransact,
                             ncsn: row2.ncsn,
                             oldSerialNum: row1.serialNum,
                             newSerialNum: row2.serialNum,
