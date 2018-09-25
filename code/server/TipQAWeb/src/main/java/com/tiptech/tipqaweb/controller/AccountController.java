@@ -1,9 +1,11 @@
-// LINT_TAG 7F64D4DF0953B8760E437800406703A41AAB52661BB7E79A77BA8BFEC037E3A8
+// LINT_TAG 919F4749DC4133B16D7D90ABE2886CC802473F85EDC67C5EB503419710A99D73
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.LoginIdQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.LoginIdQueryResponseDTO;
+import com.tiptech.tipqadatamodel.dto.LoginIdRequestDTO;
+import com.tiptech.tipqadatamodel.dto.LoginIdResponseDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.DeleteLoginIdSupplierAccessRequestDTO;
 import com.tiptech.tipqaservices.dto.DeleteLoginIdSupplierAccessResponseDTO;
@@ -15,6 +17,11 @@ import com.tiptech.tipqaservices.dto.BaseLoginIdRequestDTO;
 import com.tiptech.tipqaservices.dto.LoginIdSecurityGroupListResponseDTO;
 import com.tiptech.tipqaservices.dto.LoginIdExportLicenseResponseDTO;
 import com.tiptech.tipqaservices.dto.LoginIdSecurityGroupListRequestDTO;
+import com.tiptech.tipqaservices.dto.AcIdCountryCodeRelAuditResponseDTO;
+import com.tiptech.tipqaservices.dto.AcIdsAuditResponseDTO;
+import com.tiptech.tipqaservices.dto.DeleteLoginIdRequestDTO;
+import com.tiptech.tipqaservices.dto.SaveLoginIdRequestDTO;
+import com.tiptech.tipqaservices.dto.SaveLoginIdResponseDTO;
 import com.tiptech.tipqaservices.dto.LoginIdSupplierAccessResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveOrUpdateLoginIdSupplierAccessRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveOrUpdateLoginIdSupplierAccessResponseDTO;
@@ -22,6 +29,7 @@ import com.tiptech.tipqaservices.dto.SetDefaultLoginIdSupplierAccessRequestDTO;
 import com.tiptech.tipqaservices.dto.SecurityGroupAllBusinessUnitResponseDTO;
 import com.tiptech.tipqaservices.dto.SecurityGroupAllBusinessUnitsRequestDTO;
 import com.tiptech.tipqaservices.dto.SecurityGroupAuditTrailResponseDTO;
+import com.tiptech.tipqaservices.dto.SuccessDTO;
 import com.tiptech.tipqaservices.service.AccessControlService;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -199,6 +207,91 @@ public class AccountController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new LoginIdExportLicenseResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+@RequestMapping(value = "/getloginiddata", method = RequestMethod.PUT)
+    LoginIdResponseDTO getLoginIdData(@RequestBody LoginIdRequestDTO request) {
+        LoginIdResponseDTO response = null;
+        try {
+            response = accessControlService.getLoginIdData(request);
+        } catch(Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new LoginIdResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/saveorupdateloginid", method = RequestMethod.PUT)
+    SaveLoginIdResponseDTO saveOrUpdateLoginId(@RequestBody SaveLoginIdRequestDTO request) {
+        SaveLoginIdResponseDTO response = null;
+        try {
+            response = accessControlService.saveOrUpdateLoginId(request);
+        } catch(Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new SaveLoginIdResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/deleteloginid", method = RequestMethod.PUT)
+    LoginIdResponseDTO deleteLoginId(@RequestBody DeleteLoginIdRequestDTO request) {
+        LoginIdResponseDTO response = null;
+        try {
+            response = accessControlService.deleteLoginId(request);
+        } catch(Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new LoginIdResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/clearfailedlogincount", method = RequestMethod.PUT)
+    SuccessDTO clearFailedLoginCount(@RequestBody LoginIdRequestDTO request) {
+        SuccessDTO response = null;
+        try {
+            response = accessControlService.clearFailedLoginCount(request);
+        } catch(Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new SuccessDTO();
+            response.setSuccess(false);
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/getloginidcountrycodeaudittrail", method = RequestMethod.PUT)
+    AcIdCountryCodeRelAuditResponseDTO getLoginIdCountryCodeAuditTrail(@RequestBody LoginIdRequestDTO request) {
+        AcIdCountryCodeRelAuditResponseDTO response = null;
+        try {
+            response = accessControlService.getLoginIdCountryCodeAuditTrail(request);
+        } catch(Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new AcIdCountryCodeRelAuditResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/getloginidaudittrail", method = RequestMethod.PUT)
+    AcIdsAuditResponseDTO getLoginIdAuditTrail(@RequestBody LoginIdRequestDTO request) {
+        AcIdsAuditResponseDTO response = null;
+        try {
+            response = accessControlService.getLoginIdAuditTrail(request);
+        } catch(Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new AcIdsAuditResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }

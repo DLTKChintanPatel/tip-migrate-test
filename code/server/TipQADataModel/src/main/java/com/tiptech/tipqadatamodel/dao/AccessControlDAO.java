@@ -1,8 +1,17 @@
-// LINT_TAG 9D3143104B57E1264D87BB2FE9094C2777BCBCD9F36477909FDC2E001F23700
+// LINT_TAG A83F9F3ABF954F01F2728CA5673F6927C8772E001FE78AD0E1DE755C215DDC8
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcIdSupplierRel;
 import com.tiptech.tipqadatamodel.domain.AcIdSupplierRelAudit;
+import com.tiptech.tipqadatamodel.domain.AcIdCountryCodeRel;
+import com.tiptech.tipqadatamodel.domain.AcIdCountryCodeRelAudit;
+import com.tiptech.tipqadatamodel.domain.AcIds;
+import com.tiptech.tipqadatamodel.domain.AcIdsAudit;
+import com.tiptech.tipqadatamodel.domain.AcIdsBum;
+import com.tiptech.tipqadatamodel.domain.AcIdsBumAudit;
+import com.tiptech.tipqadatamodel.domain.GCountryCode;
+import com.tiptech.tipqadatamodel.dto.AcIdCountryCodeRelAuditDTO;
+import com.tiptech.tipqadatamodel.dto.AcIdsDTO;
 import com.tiptech.tipqadatamodel.dto.LoginIdDTO;
 import com.tiptech.tipqadatamodel.dto.LoginIdExportLicenseDTO;
 import com.tiptech.tipqadatamodel.dto.LoginIdQueryRequestDTO;
@@ -12,6 +21,7 @@ import com.tiptech.tipqadatamodel.dto.LoginIdSupplierAccessDTO;
 import com.tiptech.tipqadatamodel.dto.LoginIdSupplierAccessHistoryDTO;
 import com.tiptech.tipqadatamodel.dto.SecurityGroupAllBusinessUnitsDTO;
 import com.tiptech.tipqadatamodel.dto.SecurityGroupAuditTrailDTO;
+import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 
 import java.time.Instant;
@@ -20,11 +30,12 @@ import java.util.Calendar;
 import java.util.Date;
 import java.util.List;
 import java.util.stream.Collectors;
-
 import org.hibernate.Criteria;
+
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
+import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Restrictions;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -572,5 +583,181 @@ public class AccessControlDAO extends BaseDAO {
 
         return result;
 
+    }
+
+public AcIds getLoginId(String loginid) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(AcIds.class);
+        cr.add(Restrictions.in("loginid", loginid));
+        AcIds acIds = (AcIds) cr.uniqueResult();
+        return acIds;
+    }
+    
+    public List<GCountryCode> getCountryCodeByLoginId(String loginid) {
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append("SELECT GCC.* FROM  G_COUNTRY_CODE GCC, AC_ID_COUNTRY_CODE_REL REL")
+                .append(" WHERE (GCC.COUNTRY_CODE = REL.COUNTRY_CODE) and (REL.LOGINID =  :loginid )");
+        
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameter("loginid", loginid);
+        List<Object[]> queryResult = query.list();
+        List<GCountryCode> response = new ArrayList();
+        
+        for(Object[] element : queryResult) {
+            GCountryCode gCountryCode = new GCountryCode();
+            gCountryCode.setCountryCode((String)element[0]);
+            gCountryCode.setCountryName((String)element[1]);
+            gCountryCode.setGCountryCodePk(((Number)element[5]).longValue());
+            response.add(gCountryCode);
+        }
+        
+        return response;
+    }
+    
+    public boolean saveOrUpdateLoginId(AcIds acIds, boolean isNew) {
+        Transaction transaction = null;
+        Session session = sessionFactory.openSession();
+        boolean isSuccess = false;
+        try {
+            transaction = session.beginTransaction();
+            transaction.setTimeout( 1000 );
+            if ( isNew ) {
+                session.save( acIds );
+            } else {
+                session.update( acIds );
+            }
+            
+            AcIdsAudit acIdsAudit = new AcIdsAudit();
+            PropertyHelper.copyProperties(acIds, acIdsAudit, PropertyHelper.getNullPropertyNames(acIds));
+            acIdsAudit.setAcIdsAuditPk(0);
+            session.save(acIdsAudit);
+
+            transaction.commit();
+            session.close();
+            isSuccess = true;
+        } catch ( Exception e ) {
+            if ( transaction != null ) {
+                transaction.rollback();
+            }
+
+            session.close();
+            isSuccess = false;
+            throw e;
+        }
+
+        return isSuccess;
+    }
+    
+    public boolean saveOrUpdateAcIdsBum(AcIdsBum acIdsBum, boolean isNew) {
+        Transaction transaction = null;
+        Session session = sessionFactory.openSession();
+        boolean isSuccess = false;
+        try {
+            transaction = session.beginTransaction();
+            transaction.setTimeout( 1000 );
+            if ( isNew ) {
+                session.save( acIdsBum );
+            } else {
+                session.update( acIdsBum );
+            }
+            
+            AcIdsBumAudit acIdsBumAudit = new AcIdsBumAudit();
+            PropertyHelper.copyProperties(acIdsBum, acIdsBumAudit, PropertyHelper.getNullPropertyNames(acIdsBum));
+            acIdsBumAudit.setAcIdsBumAuditPk(0);
+            session.save(acIdsBumAudit);
+
+            transaction.commit();
+            session.close();
+            isSuccess = true;
+        } catch ( Exception e ) {
+            if ( transaction != null ) {
+                transaction.rollback();
+            }
+
+            session.close();
+            isSuccess = false;
+            throw e;
+        }
+
+        return isSuccess;
+    }
+    
+    public boolean addOrDeleteAcIdCountryCode(AcIdCountryCodeRel countryCode, boolean added) {
+        Transaction transaction = null;
+        Session session = sessionFactory.openSession();
+        boolean isSuccess = false;
+        try {
+            transaction = session.beginTransaction();
+            transaction.setTimeout(1000);
+            if (added) {
+                session.save(countryCode);
+            } else {
+                session.delete(countryCode);
+            }
+            
+            AcIdCountryCodeRelAudit countryCodeAudit = new AcIdCountryCodeRelAudit();
+            PropertyHelper.copyProperties(countryCode, countryCodeAudit, PropertyHelper.getNullPropertyNames(countryCode));
+            countryCodeAudit.setAcIdCntryCodeRelAuditPk(0);
+            session.save(countryCodeAudit);
+
+            transaction.commit();
+            session.close();
+            isSuccess = true;
+        } catch ( Exception e ) {
+            if ( transaction != null ) {
+                transaction.rollback();
+            }
+
+            session.close();
+            isSuccess = false;
+            throw e;
+        }
+
+        return isSuccess;
+    }
+    
+    public AcIdCountryCodeRel getAcIdCountryCodeRelByLoginIdAndCountryCode(String loginid, String countryCode) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(AcIdCountryCodeRel.class);
+        cr.add(Restrictions.in("loginid", loginid));
+        cr.add(Restrictions.in("countryCode", countryCode));
+        AcIdCountryCodeRel acIdCountryCode = (AcIdCountryCodeRel) cr.uniqueResult();
+        return acIdCountryCode;
+    }
+    
+    public List<AcIdCountryCodeRelAuditDTO> getAcIdCountryCodeRelAuditByLoginId(String loginid) {
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append("SELECT AC_ID_COUNTRY_CODE_REL_AUDIT.*, G_COUNTRY_CODE.COUNTRY_NAME FROM AC_ID_COUNTRY_CODE_REL_AUDIT, G_COUNTRY_CODE")
+                .append(" WHERE (AC_ID_COUNTRY_CODE_REL_AUDIT.COUNTRY_CODE = G_COUNTRY_CODE.COUNTRY_CODE(+))")
+                .append(" AND (AC_ID_COUNTRY_CODE_REL_AUDIT.LOGINID = :loginid)")
+                .append(" ORDER BY AC_ID_COUNTRY_CODE_REL_AUDIT.DATE_MODIFIED, AC_ID_COUNTRY_CODE_REL_AUDIT.COUNTRY_CODE");
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameter("loginid", loginid);
+        
+        List<Object[]> queryResult = query.list();
+        List<AcIdCountryCodeRelAuditDTO> response = new ArrayList();
+        for(Object[] element: queryResult) {
+            AcIdCountryCodeRelAuditDTO record = new AcIdCountryCodeRelAuditDTO(element);
+            response.add(record);
+        }
+            
+        return response;
+    }
+    
+    public List<AcIdsDTO> getLoginIdAuditByLoginId(String loginid) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(AcIdsAudit.class);
+        cr.add(Restrictions.in("loginid", loginid));
+        cr.addOrder(Order.desc("revision"));
+        List<AcIdsAudit> acIdsAuditList = cr.list();
+        List<AcIdsDTO> response = new ArrayList();
+        for(AcIdsAudit acIdsAudit: acIdsAuditList) {
+            AcIdsDTO acIdsDTO = new AcIdsDTO();
+            PropertyHelper.copyProperties(acIdsAudit, acIdsDTO, PropertyHelper.getNullPropertyNames(acIdsAudit));
+            response.add(acIdsDTO);
+        }
+        return response;
     }
 }
