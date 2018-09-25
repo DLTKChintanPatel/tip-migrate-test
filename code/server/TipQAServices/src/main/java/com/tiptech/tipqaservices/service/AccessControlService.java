@@ -1,4 +1,4 @@
-// LINT_TAG E3CA65892E8CFB36D527BC4C127FF9F6D1FD9AD96D768C007F8FD6057DD27640
+// LINT_TAG 8045F066B6E3577AF9C29533B8FCC3F0D1B9A33BAC3E9A0A4A5E00607CD02000
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -22,16 +22,15 @@ import org.springframework.stereotype.Service;
 import javax.inject.Singleton;
 import org.springframework.beans.factory.annotation.Autowired;
 
-
-@Service( value = "AccessControlService" )
+@Service(value = "AccessControlService")
 @Singleton
 public class AccessControlService {
 
     final static Logger logger = LogManager.getLogger(AccessControlService.class);
-    
+
     @Autowired
     AccessControlDAO accessControlDAO;
-    
+
     public LoginIdQueryResponseDTO getLoginIdQueryResult(LoginIdQueryRequestDTO request) {
         LoginIdQueryResponseDTO response = new LoginIdQueryResponseDTO();
         List<LoginIdDTO> loginIdDTOs = accessControlDAO.getLoginIdQueryResult(request);
@@ -41,14 +40,13 @@ public class AccessControlService {
 
     public LoginIdSupplierAccessResponseDTO getLoginIdSupplierAccess(LoginIdSupplierAccessRequestDTO request) {
         LoginIdSupplierAccessResponseDTO response = new LoginIdSupplierAccessResponseDTO();
-        List<LoginIdSupplierAccessDTO> loginIdSupplierAccessDTOs= accessControlDAO
+        List<LoginIdSupplierAccessDTO> loginIdSupplierAccessDTOs = accessControlDAO
                 .getLoginIdSupplierAccess(request.getLoginId(), request.getBusinessUnit());
         response.setLoginIdSupplierAccessList(loginIdSupplierAccessDTOs);
         return response;
     }
 
-    public SaveOrUpdateLoginIdSupplierAccessResponseDTO saveOrUpdateLoginIdSupplierAccess
-            (SaveOrUpdateLoginIdSupplierAccessRequestDTO request) {
+    public SaveOrUpdateLoginIdSupplierAccessResponseDTO saveOrUpdateLoginIdSupplierAccess(SaveOrUpdateLoginIdSupplierAccessRequestDTO request) {
         SaveOrUpdateLoginIdSupplierAccessResponseDTO response = new SaveOrUpdateLoginIdSupplierAccessResponseDTO();
         LoginIdSupplierAccessDTO loginIdSupplierAccessDTO = null;
 
@@ -69,22 +67,22 @@ public class AccessControlService {
         response.setLoginIdSupplierAccess(loginIdSupplierAccessDTO);
         return response;
     }
-            
-    public SecurityGroupAllBusinessUnitResponseDTO getLoginIdSecurityGroupListAllBusinessUnitsData(SecurityGroupAllBusinessUnitsRequestDTO request){
+
+    public SecurityGroupAllBusinessUnitResponseDTO getLoginIdSecurityGroupListAllBusinessUnitsData(SecurityGroupAllBusinessUnitsRequestDTO request) {
         SecurityGroupAllBusinessUnitResponseDTO response = new SecurityGroupAllBusinessUnitResponseDTO();
         response.setAllBusinessUnitsData(accessControlDAO.getLoginIdSecurityGroupListAllBusinessUnitsData(request.getLoginid()));
         return response;
     }
-    
-    public SecurityGroupAuditTrailResponseDTO getLoginIdSecurityGroupListAuditTrailData(LoginIdSupplierAccessRequestDTO request){
+
+    public SecurityGroupAuditTrailResponseDTO getLoginIdSecurityGroupListAuditTrailData(LoginIdSupplierAccessRequestDTO request) {
         SecurityGroupAuditTrailResponseDTO response = new SecurityGroupAuditTrailResponseDTO();
-        response.setAuditTrail(accessControlDAO.getLoginIdSecurityGroupListAuditTrailData(request.getLoginId(),request.getBusinessUnit()));
+        response.setAuditTrail(accessControlDAO.getLoginIdSecurityGroupListAuditTrailData(request.getLoginId(), request.getBusinessUnit()));
         return response;
     }
-    
-    public LoginIdSecurityGroupListResponseDTO getLoginIdSecurityGroupListData(LoginIdSupplierAccessRequestDTO request){
+
+    public LoginIdSecurityGroupListResponseDTO getLoginIdSecurityGroupListData(LoginIdSupplierAccessRequestDTO request) {
         LoginIdSecurityGroupListResponseDTO response = new LoginIdSecurityGroupListResponseDTO();
-        response.setSecurityGroupList(accessControlDAO.getLoginIdSecurityGroupListData(request.getLoginId(),request.getBusinessUnit()));
+        response.setSecurityGroupList(accessControlDAO.getLoginIdSecurityGroupListData(request.getLoginId(), request.getBusinessUnit()));
         return response;
     }
 }

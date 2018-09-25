@@ -1,4 +1,4 @@
-// LINT_TAG 5F334674661955F72090B8223B7AAEB4011E78F396CCB1DF5E5FC34D0706A344
+// LINT_TAG BFDBC72646D38C24752FEFF9F6256D21DCD0248A505A6B8341BEA7F080673E2D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -142,26 +142,26 @@ public final class StringHelper {
     
     // make property key for menu item
     public static String removeSymbolsAndReplaceSpaceWithUnderScore(String str) {
-        
+
         String newString = str.trim();
         List<Character> list = new ArrayList<Character>();
-        
+
         for (int i = 0; i < str.length(); i++) {
             Character ch = str.charAt(i);
             if (!(Character.isSpaceChar(ch) || Character.isLetter(ch) || Character.isDigit(ch) || '_' == ch)) {
                 list.add(ch);
             }
         }
-        
-        for(Character ch : list){
-            newString = newString.replace(""+ch, "");
+
+        for (Character ch : list) {
+            newString = newString.replace("" + ch, "");
         }
-        
+
         newString = newString.toUpperCase();
         newString = newString.replace("   ", " ");
         newString = newString.replace("  ", " ");
         newString = newString.replace(' ', '_');
-        
+
         return newString;
     }
 }

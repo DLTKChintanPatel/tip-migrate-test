@@ -1,4 +1,4 @@
-// LINT_TAG 18F24EBF2451F15F888BAEFBA58D333A30592C4AE7C1AAF2963DB2CF9DAE96C6
+// LINT_TAG B32EF4D977B41444A05085B5BE4BF4A1C733FD2ED2D1BB60022B05F15B7B354F
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.LoginIdQueryRequestDTO;
@@ -59,8 +59,7 @@ public class AccountController {
     }
 
     @RequestMapping(value = "/saveOrUpdateLoginIdSupplierAccess", method = RequestMethod.PUT)
-    SaveOrUpdateLoginIdSupplierAccessResponseDTO saveOrUpdateLoginIdSupplierAccess
-            (@RequestBody SaveOrUpdateLoginIdSupplierAccessRequestDTO request) {
+    SaveOrUpdateLoginIdSupplierAccessResponseDTO saveOrUpdateLoginIdSupplierAccess(@RequestBody SaveOrUpdateLoginIdSupplierAccessRequestDTO request) {
         SaveOrUpdateLoginIdSupplierAccessResponseDTO response = null;
         try {
             response = accessControlService.saveOrUpdateLoginIdSupplierAccess(request);
@@ -103,7 +102,7 @@ public class AccountController {
 
         return response;
     }
-    
+
     @RequestMapping(value = "/getLoginIdSecurityGroupListData", method = RequestMethod.PUT)
     LoginIdSecurityGroupListResponseDTO getLoginIdSecurityGroupListData(@RequestBody LoginIdSupplierAccessRequestDTO request) {
         LoginIdSecurityGroupListResponseDTO response = null;
