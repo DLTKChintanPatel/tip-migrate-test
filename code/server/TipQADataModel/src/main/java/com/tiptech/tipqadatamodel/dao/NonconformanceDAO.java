@@ -1,4 +1,4 @@
-// LINT_TAG A333D72B7172998D80BF82D10999CE24D48AEAF7110DAC4041D674FAAA7BA1A0
+// LINT_TAG B66ADD743E26F00159641BBDBE7E34CC5EAFB6C29D993EB49B086BE8D77825D4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -99,6 +99,9 @@ public class NonconformanceDAO extends BaseDAO {
 
     @Autowired
     private UserDAO userDAO;
+    
+    @Autowired
+    private UtilDAO utilDAO;
 
     //lgh - 12/3/2015: This query is specific to the portal. Please implement a general nonconformance request as a separate method
     public List<Nonconform> getPortalNonconformances(PortalRequestDTO portalRequest, List<String> allowedTypes) throws Exception {
@@ -2213,15 +2216,19 @@ public class NonconformanceDAO extends BaseDAO {
         return response;
     }
     
-    public BaseDTO updateNcKeyData(List<NcKeyDataUpdateDTO> updates, List<String> businessUnitList) {
+    public BaseDTO updateNcKeyData(List<NcKeyDataUpdateDTO> updates, List<String> businessUnitList, String loginId) {
         BaseDTO response = new BaseDTO();
         Session session = sessionFactory.openSession();
         Transaction tx = session.beginTransaction();
         tx.setTimeout(10000);
 
         try {
+            Criteria cr;
+            long ncsn = -1;
+            
             for(NcKeyDataUpdateDTO update : updates) {
-                Criteria cr = session.createCriteria(NcSerialMaster.class);
+                ncsn = update.getNcsn();
+                cr = session.createCriteria(NcSerialMaster.class);
                 cr.add(Restrictions.eq("sn", update.getOldSerialNum()));
                 cr.add(Restrictions.eq("ncsn", update.getNcsn()));
                 cr.add(Restrictions.in("businessUnit", businessUnitList));
@@ -2243,8 +2250,22 @@ public class NonconformanceDAO extends BaseDAO {
                 }
             }
             
+            if(ncsn != -1) {
+                cr = session.createCriteria(Nonconform.class);
+                cr.add(Restrictions.eq("ncsn", ncsn));
+                cr.add(Restrictions.in("businessUnit", businessUnitList));
+                Nonconform nonconform = (Nonconform)cr.uniqueResult();
+                nonconform.setWhoModified(loginId);
+                nonconform.setDateModified(utilDAO.getDBCurrentDate());
+                nonconform.setRevision(nonconform.getRevision() + 1);
+                NonconformHist nonconformHist = new NonconformHist();
+                BeanUtils.copyProperties(nonconform, nonconformHist);
+                session.save(nonconformHist);
+                session.update(nonconform);
+            }
+            
             for(NcKeyDataUpdateDTO update : updates) {
-                Criteria cr = session.createCriteria(NcSerialMaster.class);
+                cr = session.createCriteria(NcSerialMaster.class);
                 cr.add(Restrictions.eq("sn", update.getOldSerialNum()));
                 cr.add(Restrictions.eq("ncsn", update.getNcsn()));
                 cr.add(Restrictions.in("businessUnit", businessUnitList));

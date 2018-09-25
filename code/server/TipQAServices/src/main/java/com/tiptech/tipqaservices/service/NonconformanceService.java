@@ -1,4 +1,4 @@
-// LINT_TAG EC0234F0072A0C59E904F4B58A2ADE2C8D0F4D6D8670A6CD23978FB9887B12F4
+// LINT_TAG AF5909E16C946A4F2E171A97DD7FADF1E229E51C1791AA3BE874945CB70EB087
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -839,7 +839,7 @@ public class NonconformanceService {
     
     public BaseDTO updateNcKeyData(NcKeyDataUpdateListRequestDTO req) {
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
-        return nonconformanceDAO.updateNcKeyData(req.getUpdates(), businessUnitList);
+        return nonconformanceDAO.updateNcKeyData(req.getUpdates(), businessUnitList, userInfo.getLoginId());
     }
 
     private long updateNonconformance(Nonconform updates, String... updateProperties) throws Exception {
