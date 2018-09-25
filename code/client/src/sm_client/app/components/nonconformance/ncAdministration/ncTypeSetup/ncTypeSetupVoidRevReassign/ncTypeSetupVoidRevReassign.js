@@ -15,7 +15,6 @@ let nctypesetupvoidrevreassign = angular.module( 'nctypesetupvoidrevreassign', [
 
         $stateProvider
             .state( 'app.nctypesetup.nctypesetupvoidrevreassign', {
-                //"abstract": true,
                 "url":      '/voidrevreassign',
                 "template": '<nctypesetupvoidrevreassign></nctypesetupvoidrevreassign>'
             } );

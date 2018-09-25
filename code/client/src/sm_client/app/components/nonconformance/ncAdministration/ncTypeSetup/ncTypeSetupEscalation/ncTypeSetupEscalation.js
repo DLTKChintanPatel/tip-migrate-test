@@ -15,7 +15,6 @@ let nctypesetupescalation = angular.module( 'nctypesetupescalation', [
 
         $stateProvider
             .state( 'app.nctypesetup.nctypesetupescalation', {
-                //"abstract": true,
                 "url":      '/escalation',
                 "template": '<nctypesetupescalation></nctypesetupescalation>'
             } );

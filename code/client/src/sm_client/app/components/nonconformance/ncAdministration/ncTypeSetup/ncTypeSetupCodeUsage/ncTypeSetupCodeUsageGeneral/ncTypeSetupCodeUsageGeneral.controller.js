@@ -12,6 +12,8 @@ class ncTypeSetupCodeUsageGeneralController extends ncTypeSetupController {
         this.ncTypeSetupCodeUsageGeneralService = ncTypeSetupCodeUsageGeneralService;
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
+
+        this.preventDispUseIfReworkArray = ["N","M","P"];
     }
 }
 

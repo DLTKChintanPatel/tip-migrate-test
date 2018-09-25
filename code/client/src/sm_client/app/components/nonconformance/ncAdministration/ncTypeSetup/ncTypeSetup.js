@@ -16,13 +16,13 @@ import ncTypeSetupNcTypeList from './ncTypeSetupNcTypeList/ncTypeSetupNcTypeList
 import ncTypeSetupCodeUsage from './ncTypeSetupCodeUsage/ncTypeSetupCodeUsage';
 import ncTypeSetupPopup from './ncTypeSetupPopup/ncTypeSetupPopup';
 import ncTypeSetupValidation from './ncTypeSetupValidation/ncTypeSetupValidation';
-// import ncTypeSetupVoidRevReassign from './ncTypeSetupVoidRevReassign/ncTypeSetupVoidRevReassign';
+import ncTypeSetupVoidRevReassign from './ncTypeSetupVoidRevReassign/ncTypeSetupVoidRevReassign';
 // import ncTypeSetupApprovalGroup from './ncTypeSetupApprovalGroup/ncTypeSetupApprovalGroup';
 // import ncTypeSetupTaskPlanTemplate from './ncTypeSetupTaskPlanTemplate/ncTypeSetupTaskPlanTemplate';
 // import ncTypeSetupCATypeRelation from './ncTypeSetupCATypeRelation/ncTypeSetupCATypeRelation';
 // import ncTypeSetupProcessReportTypeRelation from './ncTypeSetupProcessReportTypeRelation/ncTypeSetupProcessReportTypeRelation';
 // import ncTypeSetupComments from './ncTypeSetupComments/ncTypeSetupComments';
-// import ncTypeSetupEscalation from './ncTypeSetupEscalation/ncTypeSetupEscalation';
+import ncTypeSetupEscalation from './ncTypeSetupEscalation/ncTypeSetupEscalation';
 // import ncTypeSetupHistory from './ncTypeSetupHistory/ncTypeSetupHistory';
 
 let nctypesetup = angular.module( 'app.nctypesetup', [
@@ -35,13 +35,13 @@ let nctypesetup = angular.module( 'app.nctypesetup', [
     ncTypeSetupCodeUsage.name,
 	ncTypeSetupPopup.name,
     ncTypeSetupValidation.name,
-    // ncTypeSetupVoidRevReassign.name,
+    ncTypeSetupVoidRevReassign.name,
     // ncTypeSetupApprovalGroup.name,
     // ncTypeSetupTaskPlanTemplate.name,
     // ncTypeSetupCATypeRelation.name,
     // ncTypeSetupProcessReportTypeRelation.name,
     // ncTypeSetupComments.name,
-    // ncTypeSetupEscalation.name,
+    ncTypeSetupEscalation.name,
     // ncTypeSetupHistory.name
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
