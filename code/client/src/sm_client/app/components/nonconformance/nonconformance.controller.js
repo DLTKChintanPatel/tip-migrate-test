@@ -1,4 +1,4 @@
-// LINT_TAG C8A4A478B0C5AB82E404EDB60CF28807473E1768F23F49E512179BDD4B4E8748
+// LINT_TAG F64F43992A13B353A17A2EF03DAD0C2A152AA7F1BB0F6E85CD1D766102AAC5B0
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -401,7 +401,7 @@ class NonconformanceController extends ComponentController {
     }
 
     allowModifyKeyData () {
-        return this.ncSubscriptionNcsn && this.domain.getPwadmin().allowEditKeyData === 'T';
+        return this.keyDataNcsn && this.domain.getPwadmin().allowEditKeyData === 'T';
     }
 
     checkCurrentPage ( pageName ) {

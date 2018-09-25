@@ -1,0 +1,411 @@
+<div class="white-bk">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="pull-right">
+                <button class="btn" title="Download" ng-click="vm.triggerReport()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-2 col-lg-1" style="height: -webkit-fill-available">
+            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].NC_TYPE}}">{{vm.vari[0].NC_TYPE}}</label>
+            <select ng-model="vm.record.ncType" style="height:inherit" multiple class="form-control" ng-options="x.typeCode for x in vm.ncTypes"></select>
+        </div>
+        <div class="col-md-10 col-lg-4">
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="tipitem margin-betn-divs">
+                        <p>{{vm.vari[0].DATE_CREATED}}</p>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].FROM}}">{{vm.vari[0].FROM}}</label>
+                                <input type="date" class="form-control" ng-model="vm.record.dateCreatedFrom">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TO}}">{{vm.vari[0].TO}}</label>
+                                <input type="date" class="form-control" ng-model="vm.record.dateCreatedTo">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="tipitem margin-betn-divs">
+                        <p>{{vm.vari[0].GROUP_BY}}</p>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].NC_NUMBER}}">{{vm.vari[0].NC_NUMBER}}</label>
+                                <input type="text" class="form-control" ng-model="vm.record.ncsn">
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PART_NUMBER}}">{{vm.vari[0].PART_NUMBER}}</label>
+                                <input type="text" class="form-control" ng-model="vm.record.ncPn">
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].COMMODITY_CODE}}">{{vm.vari[0].COMMODITY_CODE}}</label>
+                                <input type="text" class="form-control" ng-model="vm.record.ncCommodity">
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].LOCATION_CODE}}">{{vm.vari[0].LOCATION_CODE}}</label>
+                                <input type="text" class="form-control" ng-model="vm.record.ncLocation">
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ASSIGNED_TO}}">{{vm.vari[0].ASSIGNED_TO}}</label>
+                                <input type="text" class="form-control" ng-model="vm.record.whoModified">
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ASSIGNEE_DEPARTMENT_NUMBER}}">{{vm.vari[0].ASSIGNEE_DEPARTMENT_NUMBER}}</label>
+                                <input type="text" class="form-control" ng-model="vm.record.ncDeptResp">
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].RECEIVER_NUMBER}}">{{vm.vari[0].RECEIVER_NUMBER}}</label>
+                                <input type="text" class="form-control" ng-model="vm.record.ncRecNum">
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PO_NUMBER}}">{{vm.vari[0].PO_NUMBER}}</label>
+                                <input type="text" class="form-control" ng-model="vm.record.ncPo">
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PO_LINE_NUMBER}}">{{vm.vari[0].PO_LINE_NUMBER}}</label>
+                                <input type="text" class="form-control" ng-model="vm.record.ncLn">
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SUPPLIER}}">{{vm.vari[0].SUPPLIER}}</label>
+                                <input type="text" class="form-control" ng-model="vm.record.ncSupplier">
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].FACTORY_CODE}}">{{vm.vari[0].FACTORY_CODE}}</label>
+                                <input type="text" class="form-control" ng-model="vm.record.ncFactoryCode">
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CUSTOMER}}">{{vm.vari[0].CUSTOMER}}</label>
+                                <input type="text" class="form-control" ng-model="vm.record.customerNumber">
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].OPERATION}}">{{vm.vari[0].OPERATION}}</label>
+                                <input type="text" class="form-control" ng-model="vm.record.operationCode">
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].MINIMUM_PARETO_QUANTITY_TO_PRINT}}">{{vm.vari[0].MINIMUM_PARETO_QUANTITY_TO_PRINT}}</label>
+                                <input type="number" class="form-control" ng-model="vm.record.minPareto">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-12 col-lg-7">
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="tipitem margin-betn-divs">
+                        <p>{{vm.vari[0].REPORT_OPTION}}</p>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <input type="radio" ng-model="vm.record.reportOption" value="S"/>
+                                <label>{{vm.vari[0].SUMMARY}}</label>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <input type="radio" ng-model="vm.record.reportOption" value="D"/>
+                                <label>{{vm.vari[0].DETAIL}}</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="tipitem margin-betn-divs">
+                        <p>{{vm.vari[0].REPORT_STYLE}}</p>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <input type="radio" ng-model="vm.record.reportStyle" value="R"/>
+                                <label>{{vm.vari[0].VIEW_REPORT}}</label>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <input type="radio" ng-model="vm.record.reportStyle" value="C"/>
+                                <label>{{vm.vari[0].VIEW_CHART}}</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="tipitem margin-betn-divs">
+                        <p>{{vm.vari[0].PARETO_OPTION}}</p>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <input type="radio" ng-model="vm.record.paretoOption" value="N"/>
+                                <label>{{vm.vari[0].NONCONFORMANCE_COUNT}}</label>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <input type="radio" ng-model="vm.record.paretoOption" value="Q"/>
+                                <label>{{vm.vari[0].QUANTITY_NONCONFORMING }}</label>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <input type="radio" ng-model="vm.record.paretoOption" value="D"/>
+                                <label>{{vm.vari[0].DEFECT_QUANTITY }}</label>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <input type="radio" ng-model="vm.record.paretoOption" value="C"/>
+                                <label>{{vm.vari[0].COST_OF_QUANTITY }}</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="tipitem margin-betn-divs">
+                        <p>{{vm.vari[0].GROUP_BY}}</p>
+                        <div class="row">
+                            <div class="col-md-4">
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <input type="radio" ng-model="vm.record.groupBy" value="partNumber"/>
+                                        <label>{{vm.vari[0].PART_NUMBER }}</label>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <input type="radio" ng-model="vm.record.groupBy" value="supplier"/>
+                                        <label>{{vm.vari[0].SUPPLIER }}</label>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <input type="radio" ng-model="vm.record.groupBy" value="causeCode"/>
+                                        <label>{{vm.vari[0].CAUSE_CODE }}</label>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <input type="radio" ng-model="vm.record.groupBy" value="dispositionCode"/>
+                                        <label>{{vm.vari[0].DISPOSITION_CODE }}</label>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <input type="radio" ng-model="vm.record.groupBy" value="ncType"/>
+                                        <label>{{vm.vari[0].NC_TYPE }}</label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <input type="radio" ng-model="vm.record.groupBy" value="factoryCode"/>
+                                        <label>{{vm.vari[0].FACTORY_CODE }}</label>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <input type="radio" ng-model="vm.record.groupBy" value="defectCode"/>
+                                        <label>{{vm.vari[0].DEFECT_CODE }}</label>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <input type="radio" ng-model="vm.record.groupBy" value="project"/>
+                                        <label>{{vm.vari[0].PROJECT }}</label>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <input type="radio" ng-model="vm.record.groupBy" value="contract"/>
+                                        <label>{{vm.vari[0].CONTRACT }}</label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <input type="radio" ng-model="vm.record.groupBy" value="workCenter"/>
+                                        <label>{{vm.vari[0].WORK_CENTER }}</label>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <input type="radio" ng-model="vm.record.groupBy" value="processCode"/>
+                                        <label>{{vm.vari[0].PROCESS_CODE }}</label>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <input type="radio" ng-model="vm.record.groupBy" value="defectLocation"/>
+                                        <label>{{vm.vari[0].DEFECT_LOCATION }}</label>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <input type="radio" ng-model="vm.record.groupBy" value="locationCode"/>
+                                        <label>{{vm.vari[0].LOCATION_CODE }}</label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="tipitem margin-betn-divs">
+                        <p>{{vm.vari[0].GROUP_BY}}</p>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].LOCATION_CODE}}">{{vm.vari[0].CONTRACT}}</label>
+                                <input type="text" class="form-control" ng-model="vm.record.ncContract">
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PROJECT}}">{{vm.vari[0].PROJECT}}</label>
+                                <input type="text" class="form-control" ng-model="vm.record.ncProject">
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PRIORITY_RATING}}">{{vm.vari[0].PRIORITY_RATING}}</label>
+                                <input type="text" class="form-control" ng-model="vm.record.ncPriority">
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PROGRAM_CODE}}">{{vm.vari[0].PROGRAM_CODE}}</label>
+                                <input type="text" class="form-control" ng-model="vm.record.ncProgramcode">
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].WORK_ORDER}}">{{vm.vari[0].WORK_ORDER}}</label>
+                                <input type="text" class="form-control" ng-model="vm.record.workOrder">
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].WORK_CENTER}}">{{vm.vari[0].WORK_CENTER}}</label>
+                                <input type="text" class="form-control" ng-model="vm.record.workCenter">
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PROCESS_CODE}}">{{vm.vari[0].PROCESS_CODE}}</label>
+                                <input type="text" class="form-control" ng-model="vm.record.processCode">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-12 col-lg-6">
+            <div class="tipitem margin-betn-divs">
+                <p>{{vm.vari[0].LINE_ITEM_FIELDS}}</p>
+                <div class="row">
+                    <div class="col-md-12">
+                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DEFECT_CODE}}">{{vm.vari[0].DEFECT_CODE}}</label>
+                        <input type="text" class="form-control" ng-model="vm.record.defectCode">
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DEFECT_LOCATION}}">{{vm.vari[0].DEFECT_LOCATION}}</label>
+                        <input type="text" class="form-control" ng-model="vm.record.defectLocation">
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DISPOSITION_CODE}}">{{vm.vari[0].DISPOSITION_CODE}}</label>
+                        <input type="text" class="form-control" ng-model="vm.record.dispositionCode">
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CAUSE_CODE}}">{{vm.vari[0].CAUSE_CODE}}</label>
+                        <input type="text" class="form-control" ng-model="vm.record.causeCode">
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].COMPLAINT_CODE}}">{{vm.vari[0].COMPLAINT_CODE}}</label>
+                        <input type="text" class="form-control" ng-model="vm.record.complaintCode">
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PROCESS_CODE}}">{{vm.vari[0].PROCESS_CODE}}</label>
+                        <input type="text" class="form-control" ng-model="vm.record.processCode">
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SUBASSY_COMPONENT_PART_NUMBER}}">{{vm.vari[0].SUBASSY_COMPONENT_PART_NUMBER}}</label>
+                        <input type="text" class="form-control" ng-model="vm.record.subassy">
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-12 col-lg-6">
+            <div class="tipitem margin-betn-divs">
+                <div class="row">
+                    <div class="col-md-12">
+                        <select ng-model="vm.record.ncStatus" style="height:200px" multiple class="form-control" ng-options="obj.text for obj in [{'value': 'NEW', 'text':'{{vm.vari[0].NEW_MULTI_SELECT}}'},{'value': 'SPR', 'text':'{{vm.vari[0].SPR_MULTI_SELECT}}'},{'value': 'WCA', 'text':'{{vm.vari[0].WCA_MULTI_SELECT}}'},{'value': 'WPD', 'text':'{{vm.vari[0].WPD_MULTI_SELECT}}'},{'value': 'WD', 'text':'{{vm.vari[0].WD_MULTI_SELECT}}'},{'value': 'WA', 'text':'{{vm.vari[0].WA_MULTI_SELECT}}'},{'value': 'WCL', 'text':'{{vm.vari[0].WCL_MULTI_SELECT}}'},{'value': 'CLS', 'text':'{{vm.vari[0].CLS_MULTI_SELECT}}'},{'value': 'VD', 'text':'{{vm.vari[0].VD_MULTI_SELECT}}'}] track by obj.value"></select>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <input type="checkbox" ng-model="vm.record.showBlank"/>
+                        <label>{{vm.vari[0].SHOW_BLANK_RECORDS_FOR_CAUSE_DISPOSITION_DEFECT}}</label>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <input type="checkbox" ng-model="vm.record.includeInactive"/>
+                        <label>{{vm.vari[0].INCLUDE_INACTIVE_TYPES}}</label>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <input type="checkbox" ng-model="vm.record.showSql"/>
+                        <label>{{vm.vari[0].SHOW_SQL_QUERY_REPORT}}</label>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+    
