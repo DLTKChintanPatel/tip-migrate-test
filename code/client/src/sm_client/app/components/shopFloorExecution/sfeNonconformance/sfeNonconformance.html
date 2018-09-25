@@ -263,7 +263,7 @@
                 {{vm.warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}" ng-click="vm.warningClickOk()"><div class="fixed-length" style="width: 30px;">{{ vm.vari[0].OK }}</div></button>
+                <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].OK }}" ng-click="vm.warningClickOk()"><div class="fixed-length" style="width: 30px;">{{ vm.vari[0].OK }}</div></button>
             </div>
         </div>
     </div>
@@ -346,14 +346,14 @@
             </div>
             <div class="modal-body" style="margin-left: 15px; margin-right: 15px;">
                 <div class="row" style="margin-bottom: 15px;">
-                        <div class="pull-right">
-                            <button class="btn" title="Beginning" ng-disabled="!vm.allowKeyDataFirst()" ng-click="vm.firstKeyData()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
-                            <button class="btn" title="Back" ng-disabled="!vm.allowKeyDataPrev()" ng-click="vm.prevKeyData()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
-                            <button class="btn" title="Forward" ng-disabled="!vm.allowKeyDataNext()" ng-click="vm.nextKeyData()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
-                            <button class="btn" title="End" ng-disabled="!vm.allowKeyDataLast()" ng-click="vm.lastKeyData()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-                            <button class="btn" title="Save" ng-disabled="!vm.canSaveKeyData()" ng-click="vm.saveKeyData()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                            <button class="btn" title="Cancel" ng-disabled="!vm.canCancelKeyData()" ng-click="vm.cancelKeyDataChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
-                        </div>
+                    <div class="pull-right">
+                        <button class="btn" title="Beginning" ng-disabled="!vm.allowKeyDataFirst()" ng-click="vm.firstKeyData()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+                        <button class="btn" title="Back" ng-disabled="!vm.allowKeyDataPrev()" ng-click="vm.prevKeyData()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+                        <button class="btn" title="Forward" ng-disabled="!vm.allowKeyDataNext()" ng-click="vm.nextKeyData()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+                        <button class="btn" title="End" ng-disabled="!vm.allowKeyDataLast()" ng-click="vm.lastKeyData()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+                        <button class="btn" title="Save" ng-disabled="!vm.canSaveKeyData()" ng-click="vm.saveKeyData()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                        <button class="btn" title="Cancel" ng-disabled="!vm.canCancelKeyData()" ng-click="vm.cancelKeyDataChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+                    </div>
                 </div>
                 <div class="row">
                     <tipgrid
@@ -367,6 +367,21 @@
             <div class="modal-footer">
                 <button type="button" class="btn btn-default" ng-click="vm.modifyKeyDataClickOk()">{{vm.vari[0].OK}}</button>
                 <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click="vm.modifyKeyDataClickCancel()">{{vm.vari[0].CANCEL}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Yes/No Warning Model -->
+<div class="modal2" id="warningMessYesNoNc" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel" style="margin-top: 40px;">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default"  ng-attr-title="{{vm.vari[0].YES}}" ng-click="vm.clickWarningYes()"><div class="fixed-length" style="width: 55px;">{{ vm.vari[0].YES}}</div></button>
+                <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].NO}}" ng-click="vm.clickWarningNo()"><div class="fixed-length" style="width: 30px;" >{{vm.vari[0].NO}}</div></button>
             </div>
         </div>
     </div>

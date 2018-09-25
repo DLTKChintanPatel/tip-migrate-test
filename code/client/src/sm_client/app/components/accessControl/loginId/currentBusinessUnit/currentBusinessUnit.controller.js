@@ -1,4 +1,4 @@
-// LINT_TAG F8C3CCE75925D4D716B36EF1BCCF30A4F01E6781076AFE6BFE60AE1C1C54D03F
+// LINT_TAG F675008CEF57A49A9BE3A4A24A9E4D0B05811B10664D960D510E5FDB9251867A
 'use strict';
 import $log from 'hlog';
 import LoginIdController from '../loginId.controller';
@@ -11,7 +11,6 @@ class CurrentBusinessUnitController extends LoginIdController {
         this.scope = $scope;
         this.location =  $location;
         this.fromState = $stateParams.fromState;
-        this.domain.clear();
         this.currentBusinessUnitService = currentBusinessUnitService;
         this.parentScope = $scope.$parent.$parent.vm;
 

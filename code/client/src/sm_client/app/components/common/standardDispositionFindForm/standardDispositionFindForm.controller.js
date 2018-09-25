@@ -1,8 +1,8 @@
-// LINT_TAG C33B725831AF80B59718ED5BB9810BFCA32964F9ED2F07FE9DB6705F5D33316
+// LINT_TAG 3C3632621D7E1E8248B6B11715BE476BFE79BC7C4D5DA95024970B29356267FE
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
-import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '../../grid/grid.controller';
+import { gridGetSelectedRowKeys, getGridInstance, gridGetSelectedRowsDataAll } from '../../grid/grid.controller';
 var parentScope = {};
 var multiSelect = false;
 //TODO Not used as of 4/6/2018, remove this all if still not used in a year.
@@ -36,12 +36,12 @@ class StandardDispositionFindFormController {
     /**
      * This method is used to configure and setup attachment bars
      */
-    setupAttachBars ( settings ) {
+    setupAttachBars(settings) {
         let userData = this.userData;
-        settings.canInsertAttachment = ( userData.businessUnitObj.attachmentInsert == "T" );
+        settings.canInsertAttachment = (userData.businessUnitObj.attachmentInsert == "T");
         settings.maxAttachmentSize = userData.setupObj.maxAttachmentSize;
-        settings.allowProprietary = ( userData.consolidatedSecurityGroup.allowProprietaryAttachments == "T" );
-        settings.canShowProprietary = ( userData.businessUnitObj.proprietaryAttachments == "T" );
+        settings.allowProprietary = (userData.consolidatedSecurityGroup.allowProprietaryAttachments == "T");
+        settings.canShowProprietary = (userData.businessUnitObj.proprietaryAttachments == "T");
         settings.businessUnit = userData.businessUnit;
     }
 
@@ -63,7 +63,7 @@ class StandardDispositionFindFormController {
         angular.element('#fndDispositionResult').trigger('click');
         this.dispositionDataListGridData = [];
         let params = {
-			shortDesc: this.domain.queryData.shortDesc,
+            shortDesc: this.findForm.shortDesc ? this.findForm.shortDesc : "",
             rStatus: "A",
             businessUnit: this.userData.businessUnit
         }
@@ -78,6 +78,28 @@ class StandardDispositionFindFormController {
                 this.isOKDisabled = (!this.dispositionDataListGridData || (this.dispositionDataListGridData.length == 0));
             }
         });
+    }
+
+    updateMemoText(rowData) {
+        let commentTextReqDto = {
+            moduleType: "NC",
+            rStatus: "A",
+            mtsn: rowData.standDispMtsn,
+            businessUnit: rowData.businessUnit
+        };
+        if (commentTextReqDto.mtsn != null && commentTextReqDto.mtsn != 0) {
+            this.dataService.getMemo(commentTextReqDto).then(result => result.data)
+                .then(result => {
+                    this.dispositionDataNotes = result.text;
+                });
+        } else {
+            this.dispositionDataNotes = '';
+        }
+    }
+
+    getSelectedRow() {
+        let rows = gridGetSelectedRowsDataAll(this.dispositionDataListGridContainer);
+        return rows[0];
     }
 
     getDispositionDataListGridConfig() {
@@ -102,12 +124,13 @@ class StandardDispositionFindFormController {
             var keys = dataGrid.getSelectedRowKeys();
             if (keys.length == 0) {
                 e.component.selectRowsByIndexes(0);
+                this.getDispositionDataNotesData();
                 this.dispositionDataRowData = e.component.getSelectedRowsData(0)[0];
             }
         }
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
-            this.getDispositionDataNotesData(e.data);
+            this.getDispositionDataNotesData();
             this.dispositionDataRowData = e.data;
         }
         return gridConfig;
@@ -115,22 +138,22 @@ class StandardDispositionFindFormController {
 
     getDispositionDataListGridColumns(lang) {
         let columns = [
-			{            
+            {
                 alignment: 'center',
                 dataField: 'shortDesc',
                 caption: lang.DESCRIPTION
             },
-            {            
+            {
                 alignment: 'center',
                 dataField: 'loginid',
                 caption: lang.REVISED_BY
             },
-            {            
+            {
                 alignment: 'center',
                 dataField: 'ndate',
                 caption: lang.DATE_REVISED
             },
-            {            
+            {
                 alignment: 'center',
                 dataField: 'businessUnit',
                 caption: lang.BUSINESS_UNIT
@@ -142,30 +165,22 @@ class StandardDispositionFindFormController {
     clickStandardDispositionOkFunction() {
         let dataGrid = getGridInstance(this.dispositionDataListGridContainer);
         let selectedRows = dataGrid.getSelectedRowsData();
+        selectedRows.memoText = this.dispositionDataNotes;
         parentScope.standardDispositionFindFormGridClickOK(selectedRows)
 
     }
 
-    getDispositionDataNotesData(data) {
-        this.dispositionDataAttachSettings.attachmentGrp = data.attachmentGrp;
-        this.dispositionDataNotes = data.memoHtml;
+    getDispositionDataNotesData() {
+        let row = this.getSelectedRow();
+        if (row) {
+            this.updateMemoText(row);
+            this.dispositionDataAttachSettings.attachmentGrp = row.attachmentGrp;
+        }
     }
 
-    updateText() {
-        if (this.dispositionDataEdited == false) {
-            this.selectedDispositionDataCopy = angular.copy(this.selectedDispositionData);
-        }
-        this.selectedDispositionData.memoText = this.dispositionDataNotes;
-        this.selectedDispositionData.textEdited = true;
-        this.dispositionDataEdited = true;
-    }
 
     saveAttachments(grp) {
-        if (this.dispositionDataEdited == false) {
-            this.selectedDispositionDataCopy = angular.copy(this.selectedDispositionData);
-        }
         this.selectedDispositionData.attachmentGrp = grp;
-        this.dispositionDataEdited = true;
     }
 
     dispositionDataGridClickCancel() {
@@ -180,10 +195,8 @@ class StandardDispositionFindFormController {
 }
 
 export function openStandardDispositionFindForm(pageScope, selectionModeMultiple) {
-    angular.element('#dispositionDataQuery').trigger('click');
-    
+    angular.element('#dispositionDataQuery').modal('show');
     parentScope = pageScope;
-
     if (selectionModeMultiple) {
         if (selectionModeMultiple == true) {
             multiSelect = true;
@@ -194,7 +207,7 @@ export function openStandardDispositionFindForm(pageScope, selectionModeMultiple
         multiSelect = false;
     }
 
-    angular.element('#findDispositionDataQuery').trigger('click');
+    angular.element('#fndDispositionDataQuery').trigger('click');
 }
 
 export default StandardDispositionFindFormController;

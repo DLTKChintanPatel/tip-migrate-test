@@ -1,4 +1,4 @@
-// LINT_TAG E937B306EE5407CFDCEA38602C322356F1A523E073765D53AA48F6E6C1EE0360
+// LINT_TAG FC5ED707419E3E9D4C7D043365A39ACB42B09988E7569B8343D14FCE3D9B681E
 'use strict';
 import $log from 'hlog';
 import factoryToDispositionRelationController from '../factoryToDispositionRelation.controller';
@@ -289,7 +289,7 @@ class factoryToDispositionRelationResultController extends factoryToDispositionR
                             container.append(`${""} `);
                         }
                         if (options.data.businessUnit == self.userData.businessUnit) {
-                            container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right" ng-click="vm.openGridOperationFindForm(${options.rowIndex})"></i>`)(self.scope));
+                            container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right" ng-click="vm.openGridStandardDispositionFindForm(${options.rowIndex})"></i>`)(self.scope));
                         }
                     };
                     col.validationRules = [
@@ -319,7 +319,7 @@ class factoryToDispositionRelationResultController extends factoryToDispositionR
     }
 
     //Find Form Start
-    openGridOperationFindForm(index) {
+    openGridStandardDispositionFindForm(index) {
 
         let datagrid = getGridInstance(this.gridListContainer);
         this.OperationGridkey = datagrid.getKeyByRowIndex(index);
