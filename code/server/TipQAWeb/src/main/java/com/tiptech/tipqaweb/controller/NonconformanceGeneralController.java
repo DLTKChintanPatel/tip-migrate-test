@@ -1,8 +1,9 @@
-// LINT_TAG 9AD1D7194E88674D02E70079C08CFDDD9A2AFE0259E0929516DD867C8E484207
+// LINT_TAG AA12CE3132CD5DF32B76DDCCF9F789DD7143E210D3A9F6A1A3072C8F8DF3EE15
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.ContractProgramRelDeleteRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ContractProgramRelSaveRequestDTO;
+import com.tiptech.tipqadatamodel.dto.DayOfWeekRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DefectListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DefectListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FactoryListRequestDTO;
@@ -22,6 +23,7 @@ import com.tiptech.tipqaservices.dto.ContractLocationDataResponseDTO;
 import com.tiptech.tipqaservices.dto.ContractLocationRelDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.ContractLocationRelSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.ContractProgramDataResponseDTO;
+import com.tiptech.tipqaservices.dto.DayOfWeekDataResponseDTO;
 import com.tiptech.tipqaservices.dto.DefectFactoryDataResponseDTO;
 import com.tiptech.tipqaservices.dto.DefectFactoryRelDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.DefectFactoryRelSaveRequestDTO;
@@ -30,6 +32,7 @@ import com.tiptech.tipqaservices.dto.DefectLocationDefectRelDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.DefectLocationDefectRelSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.DefectLocationListRequestDTO;
 import com.tiptech.tipqaservices.dto.DefectLocationListResponseDTO;
+import com.tiptech.tipqaservices.dto.DeleteDayOfWeekRequestDTO;
 import com.tiptech.tipqaservices.dto.FactoryDefectDataResponseDTO;
 import com.tiptech.tipqaservices.dto.FactoryDispCommentlRelDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.FactoryDispositionCommentDataResponseDTO;
@@ -57,6 +60,7 @@ import com.tiptech.tipqaservices.dto.ProjectNcrApprovalRelSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.ProjectProgramDataResponseDTO;
 import com.tiptech.tipqaservices.dto.ProjectProgramRelDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.ProjectProgramRelSaveRequestDTO;
+import com.tiptech.tipqaservices.dto.SaveDayOfWeekRequestDTO;
 import com.tiptech.tipqaservices.dto.TemplateNameListRequestDTO;
 import com.tiptech.tipqaservices.service.NonconformanceGeneralService;
 import org.apache.logging.log4j.LogManager;
@@ -875,6 +879,54 @@ public class NonconformanceGeneralController {
         }
         return response;
     }
-
+        
+    @RequestMapping(value = "/getDayOfWeekData", method = RequestMethod.PUT)
+    public @ResponseBody
+    DayOfWeekDataResponseDTO getDayOfWeekData(@RequestBody DayOfWeekRequestDTO req) {
+        DayOfWeekDataResponseDTO response = null;
+        try {
+            if (req.getBusinessUnit() != null) {
+                response = nonconformanceGeneralService.getDayOfWeekData(req);
+            }
+        } catch (Exception e) {
+            response = new DayOfWeekDataResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/deleteDayData", method = RequestMethod.PUT)
+    public @ResponseBody
+    DayOfWeekDataResponseDTO deleteDayData(@RequestBody DeleteDayOfWeekRequestDTO req) {
+        DayOfWeekDataResponseDTO response = null;
+        try {
+            response = nonconformanceGeneralService.deleteDayData(req);
+        } catch (Exception e) {
+            response = new DayOfWeekDataResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/saveDayData", method = RequestMethod.PUT)
+    public @ResponseBody
+    DayOfWeekDataResponseDTO saveGAgeHoursData(@RequestBody SaveDayOfWeekRequestDTO req) {
+        DayOfWeekDataResponseDTO response = null;
+        try {
+            if (req.getgAgeHours() != null) {
+                response = nonconformanceGeneralService.saveGAgeHoursData(req);
+            }
+        } catch (Exception e) {
+            response = new DayOfWeekDataResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
 
 }

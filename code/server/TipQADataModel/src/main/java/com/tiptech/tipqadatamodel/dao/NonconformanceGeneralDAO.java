@@ -1,6 +1,7 @@
-// LINT_TAG E6E9FD0903AC125BC6B78DCBFE0292A9ABD8E253E54EEDB6FA7E72088C2C6F2B
+// LINT_TAG 8EA3BB173324E3C27026CDF97759FEF7731544B0006B1E3B4CF3366FD9F3483B
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.GAgeHours;
 import com.tiptech.tipqadatamodel.domain.GContract;
 import com.tiptech.tipqadatamodel.domain.GContractLocationRel;
 import com.tiptech.tipqadatamodel.domain.GContractProgramRel;
@@ -997,6 +998,51 @@ public class NonconformanceGeneralDAO extends BaseDAO{
                 gStandardDisp.setStandDispMtsn(gStandardDispNext.getNextId());
             }
             session.saveOrUpdate(gStandardDisp);
+            tx.commit();
+            session.close();
+
+        } catch (Exception e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            session.close();
+            throw e;
+        }
+
+    }
+    
+    public List<GAgeHours> getDayOfWeekData(String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GAgeHours.class);
+        cr.add(Restrictions.in("businessUnit", businessUnit));
+        List<GAgeHours> gAgeHours =  cr.list();
+        return gAgeHours;
+    }
+    
+    public Boolean deleteDayData(Long dow, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+
+        StringBuilder sb = new StringBuilder(2000);
+        sb.append("DELETE FROM G_AGE_HOURS \n"
+                + "WHERE DOW = :DOW \n");
+        sb.append(" AND (BUSINESS_UNIT IN :BUSINESS_UNIT)");
+        
+        SQLQuery query = session.createSQLQuery(sb.toString());
+        query.setParameter("DOW", dow);
+        query.setParameter("BUSINESS_UNIT", businessUnit);
+        query.executeUpdate();
+        return true;
+    }
+    
+    public void saveGAgeHoursData(GAgeHours gAgeHours) {
+
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+
+            session.saveOrUpdate(gAgeHours);
             tx.commit();
             session.close();
 

@@ -356,5 +356,6 @@
     <mapping resource="com/tiptech/tipqadatamodel/domain/NcProcessReport.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/NcTypeRptTypeRel.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/NcStdDspToFct.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/GAgeHours.hbm.xml"/>
   </session-factory>
 </hibernate-configuration>
