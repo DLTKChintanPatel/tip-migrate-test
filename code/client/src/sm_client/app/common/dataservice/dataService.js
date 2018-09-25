@@ -1,4 +1,4 @@
-// LINT_TAG E7D8A3AFC647EE65D272A596A05C4B3EB0EAD5DE9E82E845E783334BC0E073A8
+// LINT_TAG CE18CDB3E3CD0AF50B117F2FF75563D62CB0D971E0AB9E2C212F031E8B75C5FA
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -3678,6 +3678,10 @@ class DataService {
 	
     getAuditTrailDataForSecurityGroup(params) {
         return this.doPut('getLoginIdSecurityGroupListAuditTrailData',params);
+    }
+
+    getSecurityGroupListDataForLoginId(params) {
+        return this.doPut('getLoginIdSecurityGroupListData', params);
     }
 	
     getFactoryOperationData ( params ) {
