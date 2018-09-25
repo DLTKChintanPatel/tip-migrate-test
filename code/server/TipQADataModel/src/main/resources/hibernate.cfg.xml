@@ -25,6 +25,7 @@
     <mapping resource="com/tiptech/tipqadatamodel/domain/AcIdSecgrpRel.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/AcSecurityGroup.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/AcIdSupplierRel.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/AcIdSupplierRelAudit.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/SnUpperLevel.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/SnLowerLevel.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/SnSetup.hbm.xml"/>

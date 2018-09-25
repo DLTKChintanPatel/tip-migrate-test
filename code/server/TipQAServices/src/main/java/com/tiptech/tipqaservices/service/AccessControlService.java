@@ -1,17 +1,26 @@
-// LINT_TAG 431AD486E7E6B09D9D462D8C81402E77A300F88FD6F2880E717CFC73D9FD1243
+// LINT_TAG 35B6BA66035C269133C751A0C581FD9DF00F90C700AFC8B5A5B2EF17B9CA77C1
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
+
+import java.util.List;
+
 import com.tiptech.tipqadatamodel.dto.LoginIdDTO;
 import com.tiptech.tipqadatamodel.dto.LoginIdQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.LoginIdQueryResponseDTO;
-import java.util.List;
-
+import com.tiptech.tipqadatamodel.dto.LoginIdSupplierAccessBusinessUnitDTO;
 import com.tiptech.tipqadatamodel.dto.LoginIdSupplierAccessDTO;
+import com.tiptech.tipqadatamodel.dto.LoginIdSupplierAccessHistoryDTO;
+import com.tiptech.tipqaservices.dto.DeleteLoginIdSupplierAccessRequestDTO;
+import com.tiptech.tipqaservices.dto.LoginIdSupplierAccessAllBusinessUnitsRequestDTO;
+import com.tiptech.tipqaservices.dto.LoginIdSupplierAccessAllBusinessUnitsResponseDTO;
+import com.tiptech.tipqaservices.dto.LoginIdSupplierAccessHistoryRequestDTO;
+import com.tiptech.tipqaservices.dto.LoginIdSupplierAccessHistoryResponseDTO;
 import com.tiptech.tipqaservices.dto.LoginIdSupplierAccessRequestDTO;
 import com.tiptech.tipqaservices.dto.LoginIdSupplierAccessResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveOrUpdateLoginIdSupplierAccessRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveOrUpdateLoginIdSupplierAccessResponseDTO;
+import com.tiptech.tipqaservices.dto.SetDefaultLoginIdSupplierAccessRequestDTO;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.stereotype.Service;
@@ -24,9 +33,15 @@ import org.springframework.beans.factory.annotation.Autowired;
 public class AccessControlService {
 
     final static Logger logger = LogManager.getLogger(AccessControlService.class);
+
+    @Autowired
+    BusinessUnitService businessUnitService;
     
     @Autowired
     AccessControlDAO accessControlDAO;
+
+    @Autowired
+    UserInfo userInfo;
 
     public LoginIdQueryResponseDTO getLoginIdQueryResult(LoginIdQueryRequestDTO request) {
         LoginIdQueryResponseDTO response = new LoginIdQueryResponseDTO();
@@ -36,33 +51,76 @@ public class AccessControlService {
     }
 
     public LoginIdSupplierAccessResponseDTO getLoginIdSupplierAccess(LoginIdSupplierAccessRequestDTO request) {
+        String loginId = request.getLoginId();
+        String businessUnit = request.getBusinessUnit();
+
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(businessUnit);
+
         LoginIdSupplierAccessResponseDTO response = new LoginIdSupplierAccessResponseDTO();
         List<LoginIdSupplierAccessDTO> loginIdSupplierAccessDTOs= accessControlDAO
-                .getLoginIdSupplierAccess(request.getLoginId(), request.getBusinessUnit());
+                .getLoginIdSupplierAccess(loginId, businessUnit, businessUnitList);
+
         response.setLoginIdSupplierAccessList(loginIdSupplierAccessDTOs);
+
         return response;
     }
 
     public SaveOrUpdateLoginIdSupplierAccessResponseDTO saveOrUpdateLoginIdSupplierAccess
-            (SaveOrUpdateLoginIdSupplierAccessRequestDTO request) {
+            (SaveOrUpdateLoginIdSupplierAccessRequestDTO request) throws Exception {
         SaveOrUpdateLoginIdSupplierAccessResponseDTO response = new SaveOrUpdateLoginIdSupplierAccessResponseDTO();
-        LoginIdSupplierAccessDTO loginIdSupplierAccessDTO = null;
 
-        String acIdSupplierRelPk = request.getAcIdSupplierRelPk();
         String loginid = request.getLoginId();
+        String whoModified = userInfo.getLoginId();
         String supplier = request.getSupplier();
-        String supplierName = request.getSupplierName();
+        String businessUnit = request.getBusinessUnit();
         String isDefault = request.getIsDefault();
 
-        if (request.getAcIdSupplierRelPk() == null) {
-            loginIdSupplierAccessDTO = accessControlDAO
-                    .saveLoginIdSupplierAccess(loginid, supplier, supplierName, isDefault);
-        } else {
-            loginIdSupplierAccessDTO = accessControlDAO
-                    .updateLoginIdSupplierAccess(acIdSupplierRelPk, loginid, supplier, supplierName, isDefault);
-        }
+        LoginIdSupplierAccessDTO loginIdSupplierAccessDTO = accessControlDAO
+                .saveLoginIdSupplierAccess(loginid, businessUnit, supplier, whoModified, isDefault);
 
         response.setLoginIdSupplierAccess(loginIdSupplierAccessDTO);
+
         return response;
+    }
+
+    public void deleteLoginIdSupplierAccess(DeleteLoginIdSupplierAccessRequestDTO request) throws Exception {
+        Long acIdSupplierRelPk = request.getAcIdSupplierRelPk();
+        String whoModified = userInfo.getLoginId();
+
+        accessControlDAO.deleteLoginIdSupplierAccess(acIdSupplierRelPk, whoModified);
+    }
+
+    public LoginIdSupplierAccessHistoryResponseDTO getLoginIdSupplierAccessHistory
+            (LoginIdSupplierAccessHistoryRequestDTO request) {
+        String loginId = request.getLoginId();
+        String businessUnit = request.getBusinessUnit();
+
+        LoginIdSupplierAccessHistoryResponseDTO response = new LoginIdSupplierAccessHistoryResponseDTO();
+        List<LoginIdSupplierAccessHistoryDTO> loginIdSupplierAccessHistoryDTOS = accessControlDAO
+                .getLoginIdSupplierAccessHistory(loginId, businessUnit);
+
+        response.setLoginIdSupplierAccessHistoryList(loginIdSupplierAccessHistoryDTOS);
+
+        return response;
+    }
+
+    public LoginIdSupplierAccessAllBusinessUnitsResponseDTO getLoginIdSupplierAccessAllBusinessUnits
+            (LoginIdSupplierAccessAllBusinessUnitsRequestDTO request) {
+        String loginId = request.getLoginId();
+
+        LoginIdSupplierAccessAllBusinessUnitsResponseDTO response = new LoginIdSupplierAccessAllBusinessUnitsResponseDTO();
+        List<LoginIdSupplierAccessBusinessUnitDTO> loginIdSupplierAccessBusinessUnitDTOList = accessControlDAO
+                .getLoginIdSupplierAccessAllBusinessUnits(loginId);
+        response.setLoginIdSupplierAccessBusinessUnitList(loginIdSupplierAccessBusinessUnitDTOList);
+
+        return response;
+    }
+
+    public void setDefaultLoginIdSupplierAccess(SetDefaultLoginIdSupplierAccessRequestDTO request) throws Exception {
+        String acIdSupplierRelPk = request.getAcIdSupplierRelPk();
+        String loginId = request.getLoginId();
+        String businessUnit = request.getBusinessUnit();
+
+        accessControlDAO.setDefaultLoginIdSupplierAccess(loginId, businessUnit, acIdSupplierRelPk);
     }
 }

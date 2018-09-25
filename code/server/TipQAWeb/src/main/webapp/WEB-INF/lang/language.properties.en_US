@@ -4879,3 +4879,6 @@ FACTORY_CODE_REL = Factory Code Relation
 DEFECT_TO_FACTORY_REL = Defect To Factory Relation
 ENTER_VALID_FACTORY_CODE = Please enter a valid Factory Code
 DUPLICATE_DEFECT_TO_FACTORY_REL_EXIST =  A duplicate Defect to Factory Code Relation exist. Please re-enter.
+SUPPLIER_ACCESS = Supplier Access
+ALL_BUSINESS_UNITS = All Business Units
+ALLOW_ACCESS = Allow Access
