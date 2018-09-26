@@ -1,4 +1,4 @@
-// LINT_TAG 188E0625F74D038854DA6554948833661DA328304F66FD6F0D26DAB2492E2AB8
+// LINT_TAG 8862AB6BF9D763556113A39FAE574334B0FC393699C3428D7BEE519C4232E4F8
 'use strict';
 import $log from 'hlog';
 import LoginIdController from '../loginId.controller';
@@ -13,7 +13,12 @@ class CurrentBusinessUnitController extends LoginIdController {
         this.fromState = $stateParams.fromState;
         this.currentBusinessUnitService = currentBusinessUnitService;
         this.parentScope = $scope.$parent.$parent.vm;
+        $scope.$on('CANCEL_EDIT_MODE', function(event,arg){
 
+        });
+        if(!this.domain.currentSelectedLoginIdDetail.loginid) {
+            this.loadLoginIdDetails();
+        }
         var self = this;
 
         $scope.$on( 'tip:logout', () => {
@@ -42,6 +47,11 @@ class CurrentBusinessUnitController extends LoginIdController {
 
     changeWorkShift() {
         
+    }
+
+    currentBusinessUnitDataChanged() {
+        this.domain.currentBusinessUnitDataModified = true;
+        this.dataModified();
     }
   
 }

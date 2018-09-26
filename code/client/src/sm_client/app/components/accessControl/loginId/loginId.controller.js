@@ -1,4 +1,4 @@
-// LINT_TAG 2BD6213B7D2777519256AF5743239B0636E7EA37D16479E5399E36CA69740091
+// LINT_TAG B3DD14CFEAFB2B7C1B900A39E0ECF034FC69B19C22E69EF6197E14A431EFF9BF
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../components.controller';
@@ -32,6 +32,38 @@ class LoginIdController extends ComponentController {
             }
         });
 
+        if(!this.$state.previousState.name.includes("app.accesscontrol.loginid")){
+            this.domain.clear();
+        }
+
+    }
+
+    loadLoginIdDetails() {
+        if(this.domain.isCreatingNew == false && this.domain.currentSelectedLoginIdRecord && this.domain.currentSelectedLoginIdRecord.loginid) {
+            this.domain.addedCountryCodeList = [];
+            this.domain.deletedCountryCodeList = [];
+            let params = {
+                loginid: this.domain.currentSelectedLoginIdRecord.loginid
+            }
+    
+            let self = this;
+            this.loginIdService.getLoginIdData(params).then(data => {
+                if(data.message) {
+    
+                } else {
+                    self.domain.currentSelectedLoginIdDetail = data.acIds;
+                    self.convertLoginIdDetailsData(self);
+                    self.domain.preserveCurrentSelectedLoginIdDetail = angular.copy(self.domain.currentSelectedLoginIdDetail);
+                    self.domain.loginIdCountryCodeGridData = data.countryCodeList;
+                    self.domain.preserveLoginIdCountryCodeGridData = angular.copy(self.domain.loginIdCountryCodeGridData);
+                    self.domain.currentBusinessUnitDetail = data.currentBusinessUnit;
+                    self.convertCurrentBusinessUnitDetailData(self);
+                    self.domain.preserveCurrentBusinessUnitDetail = angular.copy(self.domain.currentBusinessUnitDetail);
+                    self.loadLoginIdCommentText(self);
+                    self.currentBusinessUnitCommentText(self);
+                }
+            });
+        }
     }
 
     firstRecord() {
@@ -65,6 +97,7 @@ class LoginIdController extends ComponentController {
             receiveGtEmailValue: false,
             rStatus: "A"
         }
+        this.domain.loginIdCountryCodeGridData = [];
         this.domain.isCreatingNew = true;
         this.$state.go("app.accesscontrol.loginid.loginiddetails");
     }
@@ -166,7 +199,7 @@ class LoginIdController extends ComponentController {
                 "moduleType":   "SN",
                 "rStatus":      "A",
                 "mtsn":         self.domain.currentSelectedLoginIdDetail.commentsMtsn,
-                "businessUnit": self.domain.currentSelectedLoginIdDetail.dfltBusinessUnit
+                "businessUnit": self.userData.businessUnit
             };
 
             self.loginIdService.getMemoText( loginIdCommentTextParams )
@@ -178,9 +211,33 @@ class LoginIdController extends ComponentController {
         }
     }
 
+    currentBusinessUnitCommentText(self) {
+        if(self.domain.currentBusinessUnitDetail && self.domain.currentBusinessUnitDetail.commentsMtsn != null && self.domain.currentBusinessUnitDetail.commentsMtsn != 0) {
+            let currentBusinessUnitCommentTextParams = {
+                "moduleType":   "SN",
+                "rStatus":      "A",
+                "mtsn":         self.domain.currentBusinessUnitDetail.commentsMtsn,
+                "businessUnit": self.userData.businessUnit
+            };
+
+            self.loginIdService.getMemoText(currentBusinessUnitCommentTextParams)
+                .then( data => {
+                    self.domain.currentBusinessUnitDetail.currentBusinessUnitCommentTextUpdated = false;
+                    self.domain.currentBusinessUnitDetail.currentBusinessUnitCommentText = data.text;
+                    self.domain.preserveCurrentBusinessUnitDetail.currentBusinessUnitCommentText = data.text;
+                } );
+        }
+    }
+
     cancelData() {
         this.domain.isEditMode = false;
         this.domain.isCreatingNew = false;
+        this.currentBusinessUnitDataModified = false;
+        this.loginIdDataModified = false;
+        this.countryCodeDataModified = false;
+        this.domain.currentSelectedLoginIdDetail = angular.copy( this.domain.preserveCurrentSelectedLoginIdDetail );
+        this.domain.loginIdCountryCodeGridData = angular.copy( this.domain.preserveLoginIdCountryCodeGridData );
+        this.domain.currentBusinessUnitDetail = angular.copy(this.domain.preserveCurrentBusinessUnitDetail);
         this.Scope.$broadcast('CANCEL_EDIT_MODE');
     }
 
@@ -236,6 +293,32 @@ class LoginIdController extends ComponentController {
         self.domain.currentSelectedLoginIdDetail.receiveSprEmailValue = self.domain.currentSelectedLoginIdDetail.receiveSprEmail == 'T' ? true : false;
         self.domain.currentSelectedLoginIdDetail.receiveTmEmailValue = self.domain.currentSelectedLoginIdDetail.receiveTmEmail == 'T' ? true : false;
         self.domain.currentSelectedLoginIdDetail.receiveGtEmailValue = self.domain.currentSelectedLoginIdDetail.receiveGtEmail == 'T' ? true : false;
+    }
+
+    convertCurrentBusinessUnitDetailData(self) {
+        if(self.domain.currentBusinessUnitDetail) {
+            self.domain.currentBusinessUnitDetail.dateRevisedText = self.domain.currentBusinessUnitDetail.dateRevised ? self.dateToFrmtDateDetailed(self.domain.currentBusinessUnitDetail.dateRevised) : null;
+            self.domain.currentBusinessUnitDetail.amTraceValue = self.domain.currentBusinessUnitDetail.amTrace == 'T' ? true : false;
+            self.domain.currentBusinessUnitDetail.caTraceValue = self.domain.currentBusinessUnitDetail.caTrace == 'T' ? true : false;
+            self.domain.currentBusinessUnitDetail.ipTraceValue = self.domain.currentBusinessUnitDetail.ipTrace == 'T' ? true : false;
+            self.domain.currentBusinessUnitDetail.gtTraceValue = self.domain.currentBusinessUnitDetail.gtTrace == 'T' ? true : false;
+            self.domain.currentBusinessUnitDetail.ncTraceValue = self.domain.currentBusinessUnitDetail.ncTrace == 'T' ? true : false;
+            self.domain.currentBusinessUnitDetail.riTraceValue = self.domain.currentBusinessUnitDetail.riTrace == 'T' ? true : false;
+            self.domain.currentBusinessUnitDetail.snTraceValue = self.domain.currentBusinessUnitDetail.snTrace == 'T' ? true : false;
+            self.domain.currentBusinessUnitDetail.spcTraceValue = self.domain.currentBusinessUnitDetail.spcTrace == 'T' ? true : false;
+            self.domain.currentBusinessUnitDetail.srTraceValue = self.domain.currentBusinessUnitDetail.srTrace == 'T' ? true : false;
+            self.domain.currentBusinessUnitDetail.chTraceValue = self.domain.currentBusinessUnitDetail.chTrace == 'T' ? true : false;
+            self.domain.currentBusinessUnitDetail.tmTraceValue = self.domain.currentBusinessUnitDetail.tmTrace == 'T' ? true : false;
+            self.domain.currentBusinessUnitDetail.acTraceValue = self.domain.currentBusinessUnitDetail.acTrace == 'T' ? true : false;
+            self.domain.currentBusinessUnitDetail.dmTraceValue = self.domain.currentBusinessUnitDetail.dmTrace == 'T' ? true : false;
+            self.domain.currentBusinessUnitDetail.psTraceValue = self.domain.currentBusinessUnitDetail.psTrace == 'T' ? true : false;
+            self.domain.currentBusinessUnitDetail.sprTraceValue = self.domain.currentBusinessUnitDetail.sprTrace == 'T' ? true : false;
+            self.domain.currentBusinessUnitDetail.sfeTraceValue = self.domain.currentBusinessUnitDetail.sfeTrace == 'T' ? true : false;
+            self.domain.currentBusinessUnitDetail.showPartCostValue = self.domain.currentBusinessUnitDetail.showPartCost == 'T' ? true : false;
+            self.domain.currentBusinessUnitDetail.printPartCostValue = self.domain.currentBusinessUnitDetail.printPartCost == 'T' ? true : false;
+            self.domain.currentBusinessUnitDetail.allowBuAccessValue = self.domain.currentBusinessUnitDetail.allowBuAccess == 'T' ? true : false;
+            self.domain.currentBusinessUnitDetail.webAdministratorValue = self.domain.currentBusinessUnitDetail.webAdministrator == 'T' ? true : false;
+        }
     }
 }
 

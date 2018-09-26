@@ -1,4 +1,4 @@
-// LINT_TAG 8FE83D2F607EDC7AC94EB7E9D1A807554585ED352629E9144B565CC3E081ABC2
+// LINT_TAG 6428EE677E3F2011B8DBBD8390641C66440B94E57AE5D84972CC53DB178A5951
 'use strict';
 
 class currentBusinessUnitService {
@@ -6,10 +6,16 @@ class currentBusinessUnitService {
         this.dataService = dataService;
     }
 
-    
+    getLoginIdData(params) {
+        return this.dataService.getLoginIdData(params).then(result => result.data);
+    }
 
-    static factory ( dataService ) {
-        return new currentBusinessUnitService( dataService );
+    getMemoText (request) {
+        return this.dataService.getMemo( request ).then(result => result.data);
+    }
+
+    static factory (dataService) {
+        return new currentBusinessUnitService(dataService);
     }
 }
 

@@ -1,4 +1,4 @@
-// LINT_TAG 53AF7982C4121AAB3DE02A96B8EFC0A8306CA711C3D16C5DF5E920D28A9B6BAF
+// LINT_TAG AE3256F32DA6E89E8E6F4BBEA9E2821CF7186308318EC76268BF5B5BC542FFAE
 'use strict';
 import $log from 'hlog';
 import LoginIdController from '../loginId.controller';
@@ -47,7 +47,6 @@ class loginIdListController extends LoginIdController {
         $scope.$on('LOGIN_ID_RECORD_CHANGED', function(event,arg){
             self.changeSelectedRow();
          });
-
     }
 
     loadData() {
@@ -133,6 +132,8 @@ class loginIdListController extends LoginIdController {
             $log.info('onRowClick', e);
             this.domain.currentSelectedLoginIdRecord = e.data
             this.domain.currentRecordIndex = this.domain.currentLoginIdGridResults.indexOf(e.data);
+            this.domain.currentSelectedLoginIdDetail = {};
+            this.domain.loginIdCountryCodeGridData = [];
             this.$state.go("app.accesscontrol.loginid.loginiddetails");
         }
 
