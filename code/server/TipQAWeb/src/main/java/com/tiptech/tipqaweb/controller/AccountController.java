@@ -1,4 +1,4 @@
-// LINT_TAG 629EF018F4DB2D397DE30A6AA639C653FAB05D441FFA6EC6464345A8152E1E2B
+// LINT_TAG A28E21007F1A1CC443DCEB41B86D7535FCBEAEF4B79E2660BFF54F48FCBEC860
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -230,7 +230,7 @@ public class AccountController {
         return response;
     }
 
-@RequestMapping(value = "/getloginiddata", method = RequestMethod.PUT)
+    @RequestMapping(value = "/getloginiddata", method = RequestMethod.PUT)
     LoginIdResponseDTO getLoginIdData(@RequestBody LoginIdRequestDTO request) {
         LoginIdResponseDTO response = null;
         try {

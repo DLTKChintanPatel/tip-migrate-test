@@ -1,4 +1,4 @@
-// LINT_TAG CEA3E0FB9F2D3864E54779D6A8D86D7B654E958E1486879BD1D4EC45B9A69327
+// LINT_TAG 6FE2D271A6D96F58612831C05B86FCBC64A8471CA628F963CE97238C86F3908
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcIdSupplierRel;
@@ -9,7 +9,10 @@ import com.tiptech.tipqadatamodel.domain.AcIds;
 import com.tiptech.tipqadatamodel.domain.AcIdsAudit;
 import com.tiptech.tipqadatamodel.domain.AcIdsBum;
 import com.tiptech.tipqadatamodel.domain.AcIdsBumAudit;
+import com.tiptech.tipqadatamodel.domain.AcPersonnelTitle;
 import com.tiptech.tipqadatamodel.domain.GCountryCode;
+import com.tiptech.tipqadatamodel.domain.GDepartments;
+import com.tiptech.tipqadatamodel.domain.TmWorkShift;
 import com.tiptech.tipqadatamodel.dto.AcIdCountryCodeRelAuditDTO;
 import com.tiptech.tipqadatamodel.dto.AcIdsDTO;
 import com.tiptech.tipqadatamodel.domain.AcIdSecgrpRel;
@@ -659,10 +662,10 @@ public class AccessControlDAO extends BaseDAO {
 
     }
 
-public AcIds getLoginId(String loginid) {
+    public AcIds getLoginId(String loginid) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(AcIds.class);
-        cr.add(Restrictions.in("loginid", loginid));
+        cr.add(Restrictions.eq("loginid", loginid));
         AcIds acIds = (AcIds) cr.uniqueResult();
         return acIds;
     }
@@ -687,6 +690,15 @@ public AcIds getLoginId(String loginid) {
         }
         
         return response;
+    }
+    
+    public AcIdsBum getAcIdsBumByLoginIdAndBusinessUnit(String loginid, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(AcIdsBum.class);
+        cr.add(Restrictions.in("loginid", loginid));
+        cr.add(Restrictions.in("businessUnit", businessUnit));
+        AcIdsBum acIdsBum = (AcIdsBum) cr.uniqueResult();
+        return acIdsBum;
     }
     
     public boolean saveOrUpdateLoginId(AcIds acIds, boolean isNew) {
@@ -794,8 +806,8 @@ public AcIds getLoginId(String loginid) {
     public AcIdCountryCodeRel getAcIdCountryCodeRelByLoginIdAndCountryCode(String loginid, String countryCode) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(AcIdCountryCodeRel.class);
-        cr.add(Restrictions.in("loginid", loginid));
-        cr.add(Restrictions.in("countryCode", countryCode));
+        cr.add(Restrictions.eq("loginid", loginid));
+        cr.add(Restrictions.eq("countryCode", countryCode));
         AcIdCountryCodeRel acIdCountryCode = (AcIdCountryCodeRel) cr.uniqueResult();
         return acIdCountryCode;
     }
@@ -823,7 +835,7 @@ public AcIds getLoginId(String loginid) {
     public List<AcIdsDTO> getLoginIdAuditByLoginId(String loginid) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(AcIdsAudit.class);
-        cr.add(Restrictions.in("loginid", loginid));
+        cr.add(Restrictions.eq("loginid", loginid));
         cr.addOrder(Order.desc("revision"));
         List<AcIdsAudit> acIdsAuditList = cr.list();
         List<AcIdsDTO> response = new ArrayList();
@@ -833,5 +845,32 @@ public AcIds getLoginId(String loginid) {
             response.add(acIdsDTO);
         }
         return response;
+    }
+    
+    public AcPersonnelTitle getPersonnelTitle(String personnelTitle, List<String> businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(AcPersonnelTitle.class);
+        cr.add(Restrictions.eq("personnelTitle", personnelTitle));
+        cr.add(Restrictions.in("businessUnit", businessUnit));
+        AcPersonnelTitle acPersonnelTitle = (AcPersonnelTitle) cr.uniqueResult();
+        return acPersonnelTitle;
+    }
+    
+    public GDepartments getDepartmentByDepartmentNumber(String deptNumber,  List<String> businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GDepartments.class);
+        cr.add(Restrictions.eq("deptNumber", deptNumber));
+        cr.add(Restrictions.in("businessUnit", businessUnit));
+        GDepartments gDepartments = (GDepartments) cr.uniqueResult();
+        return gDepartments;
+    }
+    
+    public TmWorkShift getTmWorkShift(String workShift, List<String> businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(TmWorkShift.class);
+        cr.add(Restrictions.eq("workShift", workShift));
+        cr.add(Restrictions.in("businessUnit", businessUnit));
+        TmWorkShift tmWorkShift = (TmWorkShift) cr.uniqueResult();
+        return tmWorkShift;
     }
 }

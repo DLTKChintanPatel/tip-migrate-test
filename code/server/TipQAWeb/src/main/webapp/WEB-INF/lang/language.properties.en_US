@@ -5219,3 +5219,4 @@ THUSDAY = Thusday
 FRIDAY = Friday
 SATURDAY = Saturday
 DUPLICATE_SECURITY_GROUP_EXISTS = A duplicate Security Group already exists in the database. Please re-enter.
+DESCRIPTION = Description
