@@ -1,4 +1,4 @@
-// LINT_TAG 82CADC7D52CB6F0CB573073A9CC6881CE08EA587FCCBD83949382FB550AE10EC
+// LINT_TAG B4800DC61882029DB3B39B468689734E75855345B2427DECA640C6F3B0EC9FB6
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -51,15 +51,6 @@ public class AcIds  implements java.io.Serializable {
      private Clob commentsText;
      private String receiveGtEmail;
      private String passwordSalt;
-//     private String dmLimitedUser;
-
-//    public void setDmLimitedUser(String dmLimitedUser) {
-//        this.dmLimitedUser = dmLimitedUser;
-//    }
-//
-//    public String getDmLimitedUser() {
-//        return dmLimitedUser;
-//    }
 
     public AcIds() {
         super();
