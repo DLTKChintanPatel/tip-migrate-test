@@ -1,4 +1,4 @@
-// LINT_TAG E80F6DC7D309E45227FD4F12E08EB0501D74188F6FEBC90032F0B7FDEF796141
+// LINT_TAG A722DDE0EEB92966F75025F96B971C0C6FD9BFB2032FF130EBC7F82F0CED4D22
 'use strict';
 import $log from 'hlog';
 import LoginIdController from '../loginId.controller';
@@ -140,34 +140,10 @@ class securityGroupListController extends LoginIdController {
             } else {
                 this.domain.isEditMode = false;
                 this.deletedSecurityGroups = [];
-                this.loadData();
                 
-                // let clonedSecGroupList = lodash.cloneDeep(this.securityGroupGridData);
-                // let insertedSecurityGroupMapBySGandBU = {};
-                // for (let group of data.insertedSecurityGroups) {
-                //     insertedSecurityGroupMapBySGandBU[group.securityGroup] = {};
-                //     insertedSecurityGroupMapBySGandBU[group.securityGroup][group.businessUnit] = group;
-                // }
-
-                // let updatedSecGroupResponseById = {};
-                // for(let group of data.updatedSecurityGroups){
-                //     updatedSecGroupResponseById[group.acIdSecgrpRelPk] = group;
-                // }
-
-                // for(let group of clonedSecGroupList){
-                //     if(!group.acIdSecgrpRelPk){
-                //         let newGroup = insertedSecurityGroupMapBySGandBU[group.securityGroup][group.businessUnit];
-                //         group.acIdSecgrpRelPk = newGroup.acIdSecgrpRelPk;
-                //         group.dateModified = newGroup.dateModified;
-                //         group.whoModified = newGroup.whoModified;
-                //     } else if (!updatedSecGroupResponseById[group.acIdSecgrpRelPk]) {
-                //         let newGroup = updatedSecGroupResponseById[group.acIdSecgrpRelPk];
-                //         group.dateModified = newGroup.dateModified;
-                //         group.whoModified = newGroup.whoModified;
-                //     }
-                // }
-                // this.securityGroupGridData = clonedSecGroupList;
-                // this.unChangedSecurityGroupList = lodash.cloneDeep(this.securityGroupGridData);
+                // Since security group find form does not exist yet, 
+                //we load the grid to obtain the security group description for the inserted security group relation
+                this.loadData();
             }
         });
     }
