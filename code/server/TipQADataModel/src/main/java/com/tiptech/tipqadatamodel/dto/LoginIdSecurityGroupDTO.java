@@ -1,43 +1,84 @@
-// LINT_TAG E58E7CCF92A4F3F28CCFF5AC182DABB637851D11546C9EADAAFAD1CEEA9B5725
+// LINT_TAG 19F094D7841B16122FAD2B49475275F64484BCFB10B563DEFD83B29241656796
 package com.tiptech.tipqadatamodel.dto;
 
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import java.math.BigDecimal;
 import java.util.Date;
 
 public class LoginIdSecurityGroupDTO {
-    private String revisedBy;
-    private Date dateRevised;
+    private String whoModified;
+    private Date dateModified;
     private String securityGroup;
     private String securityDesc;
-    private String managePublicGridSettings;
+    private String allowMaintainPublicGrids;
+    private long acIdSecgrpRelPk;
+    private String businessUnit;
+    private String loginid;
+
+    public long getAcIdSecgrpRelPk() {
+        return acIdSecgrpRelPk;
+    }
+
+    public void setAcIdSecgrpRelPk(long acIdSecgrpRelPk) {
+        this.acIdSecgrpRelPk = acIdSecgrpRelPk;
+    }
+
+    public String getBusinessUnit() {
+        return businessUnit;
+    }
+
+    public void setBusinessUnit(String businessUnit) {
+        this.businessUnit = businessUnit;
+    }
+
+    public String getLoginid() {
+        return loginid;
+    }
+
+    public void setLoginid(String loginid) {
+        this.loginid = loginid;
+    }
+    
+    public String getWhoModified() {
+        return whoModified;
+    }
+
+    public void setWhoModified(String whoModified) {
+        this.whoModified = whoModified;
+    }
+
+    public Date getDateModified() {
+        return dateModified;
+    }
+
+    public void setDateModified(Date dateModified) {
+        this.dateModified = dateModified;
+    }
+
+    public String getAllowMaintainPublicGrids() {
+        return allowMaintainPublicGrids;
+    }
+
+    public void setAllowMaintainPublicGrids(String allowMaintainPublicGrids) {
+        this.allowMaintainPublicGrids = allowMaintainPublicGrids;
+    }
 
     public LoginIdSecurityGroupDTO() {
     }
     
     public LoginIdSecurityGroupDTO(Object[] element) {
-        this.revisedBy = (String) element[0];
-        this.dateRevised = (Date) element[1];
+        this.whoModified = (String) element[0];
+        this.dateModified = (Date) element[1];
         this.securityGroup = (String) element[2];
         this.securityDesc = (StringHelper.removeSymbolsAndReplaceSpaceWithUnderScore((String)element[3]));
-        this.managePublicGridSettings = (String) element[4];
+        this.allowMaintainPublicGrids = (String) element[4];
+        BigDecimal bd = ((BigDecimal) element[5]);
+        this.acIdSecgrpRelPk = bd.longValue();
+        this.businessUnit= (String) element[6];
+        this.loginid= (String) element[7];
     }
 
-    public String getRevisedBy() {
-        return revisedBy;
-    }
-
-    public void setRevisedBy(String revisedBy) {
-        this.revisedBy = revisedBy;
-    }
-
-    public Date getDateRevised() {
-        return dateRevised;
-    }
-
-    public void setDateRevised(Date dateRevised) {
-        this.dateRevised = dateRevised;
-    }
-
+    
     public String getSecurityGroup() {
         return securityGroup;
     }
@@ -52,14 +93,6 @@ public class LoginIdSecurityGroupDTO {
 
     public void setSecurityDesc(String securityDesc) {
         this.securityDesc = securityDesc;
-    }
-
-    public String getManagePublicGridSettings() {
-        return managePublicGridSettings;
-    }
-
-    public void setManagePublicGridSettings(String managePublicGridSettings) {
-        this.managePublicGridSettings = managePublicGridSettings;
     }
     
 }

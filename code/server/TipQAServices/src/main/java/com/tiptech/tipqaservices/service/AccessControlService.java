@@ -1,9 +1,10 @@
-// LINT_TAG CB314C39A85E44BF0B3DC446BCA138A24D60662DC85B23AA26D6504F7166FBC9
+// LINT_TAG 2F6C7B18FB264AD6A603C21EEE5295DA28F785EA1F84FB3334074F48093E5BB7
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
 import java.util.List;
 import com.tiptech.tipqadatamodel.domain.AcIdCountryCodeRel;
+import com.tiptech.tipqadatamodel.domain.AcIdSecgrpRel;
 import com.tiptech.tipqadatamodel.domain.AcIds;
 import com.tiptech.tipqadatamodel.domain.AcIdsBum;
 import com.tiptech.tipqadatamodel.domain.GCountryCode;
@@ -20,6 +21,8 @@ import com.tiptech.tipqaservices.dto.SaveLoginIdRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveLoginIdResponseDTO;
 import static java.util.Objects.isNull;
 import com.tiptech.tipqadatamodel.dto.LoginIdSupplierAccessDTO;
+import com.tiptech.tipqadatamodel.dto.SaveLoginIdSecurityGroupListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.SaveLoginIdSecurityGroupRequest;
 import com.tiptech.tipqaservices.dto.LoginIdSecurityGroupListResponseDTO;
 import com.tiptech.tipqaservices.dto.BaseLoginIdRequestDTO;
 import com.tiptech.tipqaservices.dto.LoginIdExportLicenseResponseDTO;
@@ -166,6 +169,31 @@ public class AccessControlService {
     public LoginIdSecurityGroupListResponseDTO getLoginIdSecurityGroupListData(LoginIdSecurityGroupListRequestDTO request) {
         LoginIdSecurityGroupListResponseDTO response = new LoginIdSecurityGroupListResponseDTO();
         response.setSecurityGroupList(accessControlDAO.getLoginIdSecurityGroupListData(request.getLoginId(), request.getBusinessUnit()));
+        return response;
+    }
+    
+    public SaveLoginIdSecurityGroupListResponseDTO saveLoginIdSecurityGroupListData(SaveLoginIdSecurityGroupRequest request) throws SQLException {
+        SaveLoginIdSecurityGroupListResponseDTO response = new SaveLoginIdSecurityGroupListResponseDTO();
+        
+        List<AcIdSecgrpRel> deletedSecurityGroups = request.getDeletedSecurityGroups();
+        for (AcIdSecgrpRel group : deletedSecurityGroups) {
+            group.setDateModified(dateUtils.getCurrentDBDate());
+            group.setWhoModified(userInfo.getLoginId());
+        }
+        
+        List<AcIdSecgrpRel> insertedSecurityGroups = request.getInsertedSecurityGroups();
+        for (AcIdSecgrpRel group : insertedSecurityGroups) {
+            group.setDateModified(dateUtils.getCurrentDBDate());
+            group.setWhoModified(userInfo.getLoginId());
+        }
+        
+        List<AcIdSecgrpRel> updatedSecurityGroups = request.getUpdatedSecurityGroups();
+        for (AcIdSecgrpRel group : updatedSecurityGroups) {
+            group.setDateModified(dateUtils.getCurrentDBDate());
+            group.setWhoModified(userInfo.getLoginId());
+        }
+            
+        response = accessControlDAO.saveLoginIdSecurityGroupListData(request);
         return response;
     }
 
