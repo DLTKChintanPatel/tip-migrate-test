@@ -1,4 +1,4 @@
-// LINT_TAG E70BE54E0E03E70D09ADDAA40969CC0139FD93B8604A5B0702FDFECFC0FF59F2
+// LINT_TAG AB99CEAB521AFA718F235F8FF818C7524223966C5EC0B1DC91100E2165C0695E
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BaseDAO;
@@ -492,7 +492,7 @@ public class NonconformanceGeneralService extends BaseDAO {
             DefectFactoryRelDTO obj = new DefectFactoryRelDTO();
             GDefectCodes defectCodeData = nonconformanceGeneralDAO.getDefectData(factoryDefectData.get(i).getDefectCode(), factoryDefectData.get(i).getBusinessUnit());
             PropertyHelper.copyProperties(factoryDefectData.get(i), obj);
-            obj.setDefLongDesc(defectCodeData.getDefLongDesc());
+            obj.setDefLongDesc((defectCodeData != null)  ? defectCodeData.getDefLongDesc() : "");
             res.add(obj);
         }
         response.setFactoryDefectData(res);

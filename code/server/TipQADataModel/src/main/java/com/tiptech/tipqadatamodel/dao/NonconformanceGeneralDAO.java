@@ -1,4 +1,4 @@
-// LINT_TAG 39FE43FF6D261848441AD2721CEAC5B58E10C6F6AAFFA2FAB08AD338490E1BD5
+// LINT_TAG 3BAFD2756F438B530F2C66ADB225EA4482820972C77AD2C671785328E8E0735A
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAgeHours;
@@ -490,7 +490,7 @@ public class NonconformanceGeneralDAO extends BaseDAO{
         if (!StringHelper.isNullorEmpty(factoryDesc)) {
             sql.append(" WHERE FACTORY_DESC = :factoryDesc \n");
         }
-        sql.append(" AND (BUSINESS_UNIT IN :businessUnit) \n");
+        sql.append(" AND (BUSINESS_UNIT IN (:businessUnit)) \n");
         sql.append(" AND (R_STATUS = 'A') \n");
         sql.append(" ORDER BY FACTORY_CODE \n");
 
