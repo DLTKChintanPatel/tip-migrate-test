@@ -1,4 +1,4 @@
-// LINT_TAG 71BD5E7E0C1915DCB78D37E747429EFA464946CB3A88D386DB7A1447A5FBD4CC
+// LINT_TAG 2BD6213B7D2777519256AF5743239B0636E7EA37D16479E5399E36CA69740091
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../components.controller';
@@ -107,6 +107,7 @@ class LoginIdController extends ComponentController {
             this.warningMessage = "Please Enter Login Id and Default Business Unit";
             angular.element( "#loginIdModal" ).modal( "show" );
         }
+        this.Scope.$broadcast('LOGIN_ID_SAVE_CHANGES');
         this.handleSupplierAccess();
     }
 
@@ -207,7 +208,7 @@ class LoginIdController extends ComponentController {
         return Promise
             .all(supplierAccessPromises)
             .then(() => {
-                const needUpdateDefault = this.domain.defaultSupplier.original &&
+                const needUpdateDefault = this.domain.defaultSupplier && this.domain.defaultSupplier.original &&
                     this.domain.defaultSupplier.current &&
                     this.domain.defaultSupplier.original.acIdSupplierRelPk !== this.domain.defaultSupplier.current.acIdSupplierRelPk &&
                     !this.domain.defaultSupplier.current.new;
