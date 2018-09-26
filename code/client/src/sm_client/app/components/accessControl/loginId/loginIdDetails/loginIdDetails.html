@@ -7,13 +7,13 @@
                         <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].LOGIN_ID}}">{{vm.vari[0].LOGIN_ID}}</label>    
                     </div>
                     <div class="col-sm-2 col-md-2" style="padding-left: 0;">
-                        <input type="text" class="form-control" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedLoginIdDetail.loginid" ng-disabled="!vm.domain.isCreatingNew">
+                        <input type="text" class="form-control" ng-change="vm.loginIdDataChenged()" ng-model="vm.domain.currentSelectedLoginIdDetail.loginid" ng-disabled="!vm.domain.isCreatingNew">
                     </div>
                     <div class="col-sm-2 col-md-2 text-right">
                         <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].LOGIN_ALIAS}}">{{vm.vari[0].LOGIN_ALIAS}}</label>
                     </div>
                     <div class="col-sm-5 col-md-5" style="padding-left: 0;">
-                        <input type="text" class="form-control"  ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedLoginIdDetail.loginidAlias">
+                        <input type="text" class="form-control"  ng-change="vm.loginIdDataChenged()" ng-model="vm.domain.currentSelectedLoginIdDetail.loginidAlias">
                     </div>
                 </div>
                 <div class="row equal-margin">
@@ -21,13 +21,13 @@
                         <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].FIRST_NAME}}">{{vm.vari[0].FIRST_NAME}}</label>
                     </div>
                     <div class="col-sm-5 col-md-5" style="padding-left: 0;">
-                        <input type="text" class="form-control" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedLoginIdDetail.firstname">             
+                        <input type="text" class="form-control" ng-change="vm.loginIdDataChenged()" ng-model="vm.domain.currentSelectedLoginIdDetail.firstname">             
                     </div>
                     <div class="col-sm-3 col-md-3 text-right">
                         <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].MIDDLE_INITIAL}}">{{vm.vari[0].MIDDLE_INITIAL}}</label>
                     </div>
                     <div class="col-sm-1 col-md-1" style="padding-left: 0;">
-                        <input type="text" class="form-control" maxlength="1" style="text-transform:uppercase" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedLoginIdDetail.firstInitial">                       
+                        <input type="text" class="form-control" maxlength="1" style="text-transform:uppercase" ng-change="vm.loginIdDataChenged()" ng-model="vm.domain.currentSelectedLoginIdDetail.firstInitial">                       
                     </div>
                 </div>
                 <div class="row equal-margin">
@@ -35,7 +35,7 @@
                         <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].LAST_NAME}}">{{vm.vari[0].LAST_NAME}}</label>
                     </div>
                     <div class="col-sm-9 col-md-9" style="padding-left: 0;">
-                        <input type="text" class="form-control" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedLoginIdDetail.lastname">
+                        <input type="text" class="form-control" ng-change="vm.loginIdDataChenged()" ng-model="vm.domain.currentSelectedLoginIdDetail.lastname">
                     </div>
                 </div>
                 <div class="row equal-margin">
@@ -43,13 +43,13 @@
                         <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].PHONE_NUMBER}}">{{vm.vari[0].PHONE_NUMBER}}</label>
                     </div>
                     <div class="col-sm-4 col-md-4" style="padding-left: 0;">
-                        <input type="text" class="form-control" maxlength="26" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedLoginIdDetail.phone">
+                        <input type="text" class="form-control" maxlength="26" ng-change="vm.loginIdDataChenged()" ng-model="vm.domain.currentSelectedLoginIdDetail.phone">
                     </div>
                     <div class="col-sm-3 col-md-3 text-right">
                         <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].PHONE_EXTENSION}}">{{vm.vari[0].PHONE_EXTENSION}}</label>
                     </div>
                     <div class="col-sm-2 col-md-2" style="padding-left: 0;">
-                        <input type="text" class="form-control" maxlength="11" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedLoginIdDetail.phoneExtension">
+                        <input type="text" class="form-control" maxlength="11" ng-change="vm.loginIdDataChenged()" ng-model="vm.domain.currentSelectedLoginIdDetail.phoneExtension">
                     </div>
                 </div>
                 <div class="row equal-margin">
@@ -57,7 +57,7 @@
                         <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].INSPECTION_STAMP}}">{{vm.vari[0].INSPECTION_STAMP}}</label>
                     </div>
                     <div class="col-sm-4 col-md-4" style="padding-left: 0;">
-                        <input type="text" class="form-control" maxlength="21" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedLoginIdDetail.inspStampId">
+                        <input type="text" class="form-control" maxlength="21" ng-change="vm.loginIdDataChenged()" ng-model="vm.domain.currentSelectedLoginIdDetail.inspStampId">
                     </div>
                 </div>
                 <div class="row equal-margin">
@@ -65,7 +65,7 @@
                         <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].EMAIL}}">{{vm.vari[0].EMAIL}}</label>
                     </div>
                     <div class="col-sm-9 col-md-9" style="padding-left: 0;">
-                        <input type="text" class="form-control" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedLoginIdDetail.email">
+                        <input type="text" class="form-control" ng-change="vm.loginIdDataChenged()" ng-model="vm.domain.currentSelectedLoginIdDetail.email">
                     </div>
                 </div>
                 <div class="row equal-margin">
@@ -92,7 +92,7 @@
                         <div class="pull-right">
                             <button class="btn" ng-attr-title="{{vm.vari[0].AUDIT_TRAIL}}" ng-click="vm.countryCodeAuditTrail()">{{vm.vari[0].AUDIT_TRAIL}}</button>
                             <button class="btn" title="New" ng-click="vm.createNewCountryCode()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-                            <button class="btn" title="Delete" ng-click="vm.deleteCountryCode()" ng-disabled="vm.loginIdCountryCodeGridData.length < 1"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                            <button class="btn" title="Delete" ng-click="vm.deleteCountryCode()" ng-disabled="vm.domain.loginIdCountryCodeGridData.length < 1"><i class="glyphicon glyphicon-minus noMargin"></i></button>
                         </div>
                     </div>
                 </div>
@@ -102,7 +102,7 @@
                             <tipgrid 
                                 gridcontainer="vm.loginIdCountryCodeListGridContainer" 
                                 gridconfig="vm.loginIdCountryCodeGridConfig" 
-                                results="vm.loginIdCountryCodeGridData"
+                                results="vm.domain.loginIdCountryCodeGridData"
                                 gridcanedit="vm.loginIdCountryCodeGridCanEdit"
                                 stategenericname="vm.loginIdCountryCodeListGenericName"
                                 selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.loginIdCountryCodeListGridContainer]"
@@ -127,7 +127,7 @@
                         <label>{{vm.vari[0].BUYER}}</label>
                     </div>    
                     <div class="col-sm-5 col-md-5" style="padding-left: 0;">
-                        <input type="text" class="form-control" maxlength="13" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedLoginIdDetail.partBuyer">
+                        <input type="text" class="form-control" maxlength="13" ng-change="vm.loginIdDataChenged()" ng-model="vm.domain.currentSelectedLoginIdDetail.partBuyer">
                     </div>
                 </div>
                 <div class="row equal-margin">
@@ -135,7 +135,7 @@
                         <label>{{vm.vari[0].PLANNER}}</label>
                     </div>    
                     <div class="col-sm-5 col-md-5" style="padding-left: 0;">
-                        <input type="text" class="form-control" maxlength="13" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedLoginIdDetail.partPlanner">
+                        <input type="text" class="form-control" maxlength="13" ng-change="vm.loginIdDataChenged()" ng-model="vm.domain.currentSelectedLoginIdDetail.partPlanner">
                     </div>
                 </div>
             </div>
@@ -167,43 +167,43 @@
                 <label class="wrap-lablel equal-margin" ng-attr-title="{{vm.vari[0].RECEIVE_DOCUMENT_ASSIGNMENT_EMAILS_FROM_MODULE}}">{{vm.vari[0].RECEIVE_DOCUMENT_ASSIGNMENT_EMAILS_FROM_MODULE}}</label>
                 <div class="row equal-margin">
                     <div class="col-sm-3">
-                        <div dx-check-box="{value: false}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedLoginIdDetail.receiveAmEmailValue"></div>
+                        <div dx-check-box="{value: false}" ng-change="vm.loginIdDataChenged()" ng-model="vm.domain.currentSelectedLoginIdDetail.receiveAmEmailValue"></div>
                         <label>AM</label>
                     </div>
                     <div class="col-sm-3">
-                        <div dx-check-box="{value: false}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedLoginIdDetail.receiveCaEmailValue"></div>
+                        <div dx-check-box="{value: false}" ng-change="vm.loginIdDataChenged()" ng-model="vm.domain.currentSelectedLoginIdDetail.receiveCaEmailValue"></div>
                         <label>CA</label>
                     </div>
                     <div class="col-sm-3">
-                        <div dx-check-box="{value: false}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedLoginIdDetail.receiveChEmailValue"></div>
+                        <div dx-check-box="{value: false}" ng-change="vm.loginIdDataChenged()" ng-model="vm.domain.currentSelectedLoginIdDetail.receiveChEmailValue"></div>
                         <label>CH</label>
                     </div>
                     <div class="col-sm-3">
-                        <div dx-check-box="{value: false}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedLoginIdDetail.receiveDmEmailValue"></div>
+                        <div dx-check-box="{value: false}" ng-change="vm.loginIdDataChenged()" ng-model="vm.domain.currentSelectedLoginIdDetail.receiveDmEmailValue"></div>
                         <label>DM</label>
                     </div>
                 </div>
                 <div class="row equal-margin">
                     <div class="col-sm-3">
-                        <div dx-check-box="{value: false}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedLoginIdDetail.receiveNcEmailValue"></div>
+                        <div dx-check-box="{value: false}" ng-change="vm.loginIdDataChenged()" ng-model="vm.domain.currentSelectedLoginIdDetail.receiveNcEmailValue"></div>
                         <label>NC</label>
                     </div>
                     <div class="col-sm-3">
-                        <div dx-check-box="{value: false}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedLoginIdDetail.receiveRiEmailValue"></div>
+                        <div dx-check-box="{value: false}" ng-change="vm.loginIdDataChenged()" ng-model="vm.domain.currentSelectedLoginIdDetail.receiveRiEmailValue"></div>
                         <label>RI</label>
                     </div>
                     <div class="col-sm-3">
-                        <div dx-check-box="{value: false}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedLoginIdDetail.receiveSprEmailValue"></div>
+                        <div dx-check-box="{value: false}" ng-change="vm.loginIdDataChenged()" ng-model="vm.domain.currentSelectedLoginIdDetail.receiveSprEmailValue"></div>
                         <label>SPR</label>
                     </div>
                     <div class="col-sm-3">
-                        <div dx-check-box="{value: false}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedLoginIdDetail.receiveTmEmailValue"></div>
+                        <div dx-check-box="{value: false}" ng-change="vm.loginIdDataChenged()" ng-model="vm.domain.currentSelectedLoginIdDetail.receiveTmEmailValue"></div>
                         <label>TM</label>
                     </div>
                 </div>
                 <div class="row equal-margin">
                     <div class="col-sm-3 col-md-3">
-                        <div dx-check-box="{value: false}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedLoginIdDetail.receiveGtEmailValue"></div>
+                        <div dx-check-box="{value: false}" ng-change="vm.loginIdDataChenged()" ng-model="vm.domain.currentSelectedLoginIdDetail.receiveGtEmailValue"></div>
                         <label>GT</label>
                     </div>
                 </div>
@@ -225,7 +225,7 @@
                 </div>
                 <div class="row equal-margin">
                     <div class="col-sm-7 col-md-7">
-                        <div dx-check-box="{value: false}" ng-model="vm.domain.currentSelectedLoginIdDetail.chgPwNextLoginValue" ng-change="vm.dataModified()"></div>
+                        <div dx-check-box="{value: false}" ng-model="vm.domain.currentSelectedLoginIdDetail.chgPwNextLoginValue" ng-change="vm.loginIdDataChenged()"></div>
                         <label class="wrap-lablel equal-margin" ng-attr-title="{{vm.vari[0].FORCE_CHANGE_NEXT_LOGIN}}">{{vm.vari[0].FORCE_CHANGE_NEXT_LOGIN}}</label>
                     </div>
                     <div class="col-sm-4 col-md-4">
