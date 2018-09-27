@@ -192,7 +192,7 @@
     </property>
     <property name="partEngineer" type="string">
       <column length="12" name="PART_ENGINEER">
-        <comment>Part Engineer. Added and removed per Badri as part of Blue Origin discussion</comment>
+        <comment>Part Engineer.</comment>
       </column>
     </property>
   </class>
