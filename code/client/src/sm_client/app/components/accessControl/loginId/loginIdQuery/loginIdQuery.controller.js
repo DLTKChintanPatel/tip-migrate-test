@@ -1,4 +1,4 @@
-// LINT_TAG AD528B77CF36D9098D4112AB0BD399F4B2CAFC2055BD663EA89E092BB7B3DF9C
+// LINT_TAG 84CED8168EADC3195215AFC6FFB361F033A5E823FF12D2428B6107DA61C78B51
 'use strict';
 import $log from 'hlog';
 import LoginIdController from '../loginId.controller';
@@ -29,6 +29,13 @@ class LoginIdQueryController extends LoginIdController {
                 self.springlogout();
             }
         });
+
+        angular.element("#login-id-query-last-logged-in").daterangepicker({
+            opens: 'left'
+        }, (start, end, label) => {
+            this.domain.loginIdQuery.lastLoggedInDateFrom = start.toDate();
+            this.domain.loginIdQuery.lastLoggedInDateTo = end.toDate();
+        });
     }
 
     initializeVariables() {
@@ -51,7 +58,8 @@ class LoginIdQueryController extends LoginIdController {
             inspStampId: this.domain.loginIdQuery.inspStampId,
             email: this.domain.loginIdQuery.email,
             dfltBusinessUnit: this.domain.loginIdQuery.dfltBusinessUnit,
-            lastLoggedInDate: this.domain.loginIdQuery.lastLoggedInDate,
+            lastLoggedInDateFrom: this.domain.loginIdQuery.lastLoggedInDateFrom,
+            lastLoggedInDate: this.domain.loginIdQuery.lastLoggedInDateTo,
             failedLogins: this.domain.loginIdQuery.failedLogins,
             departmentNumber: this.domain.loginIdQuery.departmentNumber,
             supervisorId: this.domain.loginIdQuery.supervisorId,

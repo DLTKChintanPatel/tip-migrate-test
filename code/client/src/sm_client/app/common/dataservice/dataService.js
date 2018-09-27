@@ -1,4 +1,4 @@
-// LINT_TAG 9DCEF0EFCECB0801A528B49ED339CE62B6B8ABA4DB8C27C1CE7FFB78FA2820EE
+// LINT_TAG EDF455A42FBF497F6D0B1CBAB85FB52D3DB7F1E5A2DCC62FC7BAF65F0F98927A
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2868,7 +2868,7 @@ class DataService {
         return this.doPut( '/getItemMasterOnHold', params );
     }
 
-    //Item master 
+    //Item master
     getItemMasterList(params){
         return this.doPut( 'itemMaster/getItemMasterList', params );
     }
@@ -3137,6 +3137,31 @@ class DataService {
 
     deleteLoginIdSupplierAccess ( params ) {
         return this.doPut( 'deleteLoginIdSupplierAccess', params );
+    }
+
+    // Project Access
+    getLoginIdProjectAccess ( params ) {
+        return this.doPut( 'getLoginIdProjectAccess', params );
+    }
+
+    getLoginIdProjectAccessAuditTrail ( params ) {
+        return this.doPut( 'getLoginIdProjectAccessAuditTrail', params );
+    }
+
+    getLoginIdProjectAccessAllBusinessUnits ( params ) {
+        return this.doPut( 'getLoginIdProjectAccessAllBusinessUnits', params );
+    }
+
+    addLoginIdProjectAccess ( params ) {
+        return this.doPut( 'saveOrUpdateLoginIdProjectAccess', params );
+    }
+
+    deleteLoginIdProjectAccess ( params ) {
+        return this.doPut( 'deleteLoginIdProjectAccess', params );
+    }
+
+    allowOrDenyProjects ( params ) {
+        return this.doPut( 'allowOrDenyProjects', params );
     }
 
 
@@ -3698,7 +3723,7 @@ class DataService {
     saveUpdateWorkCenter( params ){
         return this.doPut( 'cm/updateSaveWorkCenter', params );
     }
-    
+
     getModuleSetupData(params) {
         return this.doPut('getmodulesetupdata', params);
     }
@@ -3737,11 +3762,11 @@ class DataService {
     getProgramCodeList( params ){
         return this.doPut( 'cm/getProgramCodeList', params );
     }
-	
+
     getAllBusinessUnitsDataForSecurityGroup(params){
         return this.doPut('getLoginIdSecurityGroupListAllBusinessUnitsData',params);
     }
-	
+
     getAuditTrailDataForSecurityGroup(params) {
         return this.doPut('getLoginIdSecurityGroupListAuditTrailData',params);
     }

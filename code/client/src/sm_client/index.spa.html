@@ -11,22 +11,25 @@
         <link rel="stylesheet" href="./styles/bootstrap.css">
         <link rel="stylesheet" href="./styles/dx.common.css">
         <link rel="stylesheet" href="./styles/devExTheme.css">
+        <link rel="stylesheet" href="./styles/daterangepicker.css">
     </head>
     <body class="page-header-fixed page-sidebar-closed-hide-logo page-content-white page-sidebar-fixed" style="overflow-y:hidden">
         <div id="app-container">
             <app></app>
         </div>
-            
+
         <!-- build:js -->
         <link rel="stylesheet" href="./assets/global/css/jquery.orgchart.min.css">
         <script src="./scripts/jszip.min.js"></script>
         <script src="jspm_packages/system.js"></script>
-        <script src="config.js"></script>       
+        <script src="config.js"></script>
         <script>
             System.import('./bootstrap').catch(console.error.bind(console));
         </script>
         <script>
             System.import('./scripts/jquery.orgchart.min.js').catch(console.error.bind(console));
+            System.import('./scripts/moment.min.js').catch(console.error.bind(console));
+            System.import('./scripts/daterangepicker.min.js').catch(console.error.bind(console));
         </script>
         <!-- endbuild -->
 
