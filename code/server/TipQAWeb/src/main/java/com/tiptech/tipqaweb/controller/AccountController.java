@@ -1,7 +1,8 @@
-// LINT_TAG A28E21007F1A1CC443DCEB41B86D7535FCBEAEF4B79E2660BFF54F48FCBEC860
+// LINT_TAG 6A39BFE9F34118851CF951A69A33F1733E6DCB1810815C87A582BEEA0BCAB902
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.LoginIdMassUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.LoginIdQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.LoginIdQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.LoginIdRequestDTO;
@@ -146,6 +147,21 @@ public class AccountController {
         BaseDTO response = null;
         try {
             accessControlService.setDefaultLoginIdSupplierAccess(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new BaseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+
+        return response;
+    }
+            
+    @RequestMapping(value = "/massUpdateAcIdBum", method = RequestMethod.PUT)
+    BaseDTO massUpdateAcIdsBum(@RequestBody LoginIdMassUpdateRequestDTO request) {
+        BaseDTO response = null;
+        try {
+            accessControlService.massUpdateAcIdsBum(request);
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new BaseDTO();

@@ -1,4 +1,4 @@
-// LINT_TAG 7ED8D40B3FD0E24823172DE6ACE7E18E30A350DB5F63762FDF397A237A54CB26
+// LINT_TAG 18A483AEFA2CDA7E1D26CE93C379A628CF54CA6FEF9CD70B79FE59492C00F5A7
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -17,6 +17,7 @@ import com.tiptech.tipqadatamodel.dto.AcIdsDTO;
 import com.tiptech.tipqadatamodel.dto.CurrentBusinessUnitDTO;
 import com.tiptech.tipqadatamodel.dto.LoginIdDTO;
 import com.tiptech.tipqadatamodel.dto.LoginIdExportLicenseDTO;
+import com.tiptech.tipqadatamodel.dto.LoginIdMassUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.LoginIdQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.LoginIdQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.LoginIdSupplierAccessBusinessUnitDTO;
@@ -173,13 +174,13 @@ public class AccessControlService {
 
     public SecurityGroupAuditTrailResponseDTO getLoginIdSecurityGroupListAuditTrailData(LoginIdSecurityGroupListRequestDTO request) {
         SecurityGroupAuditTrailResponseDTO response = new SecurityGroupAuditTrailResponseDTO();
-        response.setAuditTrail(accessControlDAO.getLoginIdSecurityGroupListAuditTrailData(request.getLoginId(), request.getBusinessUnit()));
+        response.setAuditTrail(accessControlDAO.getLoginIdSecurityGroupListAuditTrailData(request.getLoginId(), userInfo.getBusinessUnit()));
         return response;
     }
 
     public LoginIdSecurityGroupListResponseDTO getLoginIdSecurityGroupListData(LoginIdSecurityGroupListRequestDTO request) {
         LoginIdSecurityGroupListResponseDTO response = new LoginIdSecurityGroupListResponseDTO();
-        response.setSecurityGroupList(accessControlDAO.getLoginIdSecurityGroupListData(request.getLoginId(), request.getBusinessUnit()));
+        response.setSecurityGroupList(accessControlDAO.getLoginIdSecurityGroupListData(request.getLoginId(), userInfo.getBusinessUnit()));
         return response;
     }
     
@@ -391,6 +392,10 @@ public class AccessControlService {
         }
         
         return response;
+    }
+    
+    public void massUpdateAcIdsBum(LoginIdMassUpdateRequestDTO request) throws Exception {
+        accessControlDAO.massUpdateAcIdsBum(request, userInfo.getLoginId());
     }
     
     public SuccessDTO clearFailedLoginCount(LoginIdRequestDTO request) {

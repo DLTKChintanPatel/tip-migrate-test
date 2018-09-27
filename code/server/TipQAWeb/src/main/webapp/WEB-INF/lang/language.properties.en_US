@@ -5229,3 +5229,4 @@ NC_STATUS_WD = WD - Waiting Disposition
 NC_STATUS_WA = WA - Waiting Approval
 NC_STATUS_WCL = WCL - Waiting Close
 SELECT_AT_LEAST_ONE_STATUS = Please select at least one Status before continuing
+MASS_UPDATE_SCREEN = Mass Update Screen
