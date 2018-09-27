@@ -1,4 +1,4 @@
-// LINT_TAG BF649F1BE702B28FFA83B1E2F78EB6BE53062DB88BB70A399DEFF10E53124DF9
+// LINT_TAG 9DCEF0EFCECB0801A528B49ED339CE62B6B8ABA4DB8C27C1CE7FFB78FA2820EE
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -3108,6 +3108,10 @@ class DataService {
 
     massUpdateAcIdBum(params) {
         return this.doPut("massUpdateAcIdBum", params);
+    }
+
+    getCurrentBusinessUnitAuditTrail(params) {
+        return this.doPut("getcurrentbusinessunitaudittrail", params);
     }
 
     // Supplier Access

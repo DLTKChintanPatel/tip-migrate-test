@@ -1,4 +1,4 @@
-// LINT_TAG C802B721A2CB06D1D9F0046784DF2C702C58F892C5BF3670BC09AC06B43746F6
+// LINT_TAG 3A20DD3BEDEF0733306C290FE1D6F63D300FB6223DF49F00D33E9C582FCBC584
 'use strict';
 import $log from 'hlog';
 import LoginIdController from '../loginId.controller';
@@ -26,7 +26,7 @@ class LoginIdDetailsController extends LoginIdController {
         $scope.$on('CANCEL_EDIT_MODE', function(event,arg){
 
         });
-        $scope.$on('LOAD_DATA_AGAIN', function(event,arg){
+        $scope.$on('LOGIN_ID_RECORD_CHANGED', function(event,arg){
             self.loadLoginIdDetails();
         });
 
@@ -47,12 +47,12 @@ class LoginIdDetailsController extends LoginIdController {
     }
 
     loginIdDataChenged() {
-        this.loginIdDataModified = true;
+        this.domain.loginIdDataModified = true;
         this.dataModified();
     }
 
     countryCodeDataChanged() {
-        this.countryCodeDataModified = true;
+        this.domain.countryCodeDataModified = true;
         this.dataModified();
     }
 

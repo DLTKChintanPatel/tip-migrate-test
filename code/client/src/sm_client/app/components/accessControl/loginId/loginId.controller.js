@@ -1,4 +1,4 @@
-// LINT_TAG 5874816B8FAEA99432646DEFCD58BDCEC46F2D2FA4B811BF2F50BB3D56E8F080
+// LINT_TAG B8C925462C71770D1ADDF148DAEC6528C7DD417D436C5DAF03DBB3FB304BA3F5
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../components.controller';
@@ -60,7 +60,7 @@ class LoginIdController extends ComponentController {
                     self.convertCurrentBusinessUnitDetailData(self);
                     self.domain.preserveCurrentBusinessUnitDetail = angular.copy(self.domain.currentBusinessUnitDetail);
                     self.loadLoginIdCommentText(self);
-                    self.currentBusinessUnitCommentText(self);
+                    self.loadCurrentBusinessUnitCommentText(self);
                 }
             });
         }
@@ -109,28 +109,107 @@ class LoginIdController extends ComponentController {
             receiveGtEmailValue: false,
             rStatus: "A"
         }
+
+        this.domain.currentBusinessUnitDetail = this.createNewBusinessUnit();
+        this.domain.currentBusinessUnitDataModified = true;
+        this.addedCountryCodeList = [];
+        this.deletedCountryCodeList = [];
         this.domain.loginIdCountryCodeGridData = [];
         this.domain.isCreatingNew = true;
         this.$state.go("app.accesscontrol.loginid.loginiddetails");
     }
 
+    createNewBusinessUnit() {
+        return {
+            businessUnit: this.userData.businessUnit,
+            amTraceValue : false,
+            caTraceValue : false,
+            ipTraceValue : false,
+            gtTraceValue : false,
+            ncTraceValue : false,
+            riTraceValue : false,
+            snTraceValue : false,
+            spcTraceValue : false,
+            srTraceValue : false,
+            chTraceValue : false,
+            tmTraceValue : false,
+            acTraceValue : false,
+            dmTraceValue : false,
+            psTraceValue : false,
+            sprTraceValue : false,
+            sfeTraceValue : false,
+            showPartCostValue : false,
+            printPartCostValue : false,
+            allowBuAccessValue : true,
+            webAdministratorValue : false,
+            mdAccess: false
+        }
+    }
+
     saveData() {
-        this.domain.currentSelectedLoginIdDetail.chgPwNextLogin = this.domain.currentSelectedLoginIdDetail.chgPwNextLoginValue == true ? 'T' : 'F'
-        this.domain.currentSelectedLoginIdDetail.receiveAmEmail = this.domain.currentSelectedLoginIdDetail.receiveAmEmailValue == true ? 'T' : 'F'
-        this.domain.currentSelectedLoginIdDetail.receiveCaEmail = this.domain.currentSelectedLoginIdDetail.receiveCaEmailValue == true ? 'T' : 'F'
-        this.domain.currentSelectedLoginIdDetail.receiveChEmail = this.domain.currentSelectedLoginIdDetail.receiveChEmailValue == true ? 'T' : 'F'
-        this.domain.currentSelectedLoginIdDetail.receiveDmEmail = this.domain.currentSelectedLoginIdDetail.receiveDmEmailValue == true ? 'T' : 'F'
-        this.domain.currentSelectedLoginIdDetail.receiveNcEmail = this.domain.currentSelectedLoginIdDetail.receiveNcEmailValue == true ? 'T' : 'F'
-        this.domain.currentSelectedLoginIdDetail.receiveRiEmail = this.domain.currentSelectedLoginIdDetail.receiveRiEmailValue == true ? 'T' : 'F'
-        this.domain.currentSelectedLoginIdDetail.receiveSprEmail = this.domain.currentSelectedLoginIdDetail.receiveSprEmailValue == true ? 'T' : 'F'
-        this.domain.currentSelectedLoginIdDetail.receiveTmEmail = this.domain.currentSelectedLoginIdDetail.receiveTmEmailValue == true ? 'T' : 'F'
-        this.domain.currentSelectedLoginIdDetail.receiveGtEmail = this.domain.currentSelectedLoginIdDetail.receiveGtEmailValue == true ? 'T' : 'F'
+        this.saveLoginIdData();
+        this.Scope.$broadcast('LOGIN_ID_SAVE_CHANGES');
+        this.handleSupplierAccess();
+    }
+
+    saveLoginIdData() {
+        let acIdsToSave = null;
+        let countryCodeToAdd = null;
+        let countryCodeToDelete = null;
+        let currentBusinessUnitToSave = null;
+        if(this.domain.loginIdDataModified) {
+            this.domain.currentSelectedLoginIdDetail.chgPwNextLogin = this.domain.currentSelectedLoginIdDetail.chgPwNextLoginValue == true ? 'T' : 'F'
+            this.domain.currentSelectedLoginIdDetail.receiveAmEmail = this.domain.currentSelectedLoginIdDetail.receiveAmEmailValue == true ? 'T' : 'F'
+            this.domain.currentSelectedLoginIdDetail.receiveCaEmail = this.domain.currentSelectedLoginIdDetail.receiveCaEmailValue == true ? 'T' : 'F'
+            this.domain.currentSelectedLoginIdDetail.receiveChEmail = this.domain.currentSelectedLoginIdDetail.receiveChEmailValue == true ? 'T' : 'F'
+            this.domain.currentSelectedLoginIdDetail.receiveDmEmail = this.domain.currentSelectedLoginIdDetail.receiveDmEmailValue == true ? 'T' : 'F'
+            this.domain.currentSelectedLoginIdDetail.receiveNcEmail = this.domain.currentSelectedLoginIdDetail.receiveNcEmailValue == true ? 'T' : 'F'
+            this.domain.currentSelectedLoginIdDetail.receiveRiEmail = this.domain.currentSelectedLoginIdDetail.receiveRiEmailValue == true ? 'T' : 'F'
+            this.domain.currentSelectedLoginIdDetail.receiveSprEmail = this.domain.currentSelectedLoginIdDetail.receiveSprEmailValue == true ? 'T' : 'F'
+            this.domain.currentSelectedLoginIdDetail.receiveTmEmail = this.domain.currentSelectedLoginIdDetail.receiveTmEmailValue == true ? 'T' : 'F'
+            this.domain.currentSelectedLoginIdDetail.receiveGtEmail = this.domain.currentSelectedLoginIdDetail.receiveGtEmailValue == true ? 'T' : 'F'
+            acIdsToSave = this.domain.currentSelectedLoginIdDetail;
+        }
+
+        if(this.domain.countryCodeDataModified && this.domain.addedCountryCodeList.length > 0) {
+            countryCodeToAdd = this.domain.addedCountryCodeList;
+        }
+
+        if(this.domain.countryCodeDataModified && this.domain.deletedCountryCodeList.length > 0) {
+            countryCodeToDelete = this.domain.deletedCountryCodeList;
+        }
+
+        if(this.domain.currentBusinessUnitDataModified) {
+            this.domain.currentBusinessUnitDetail.amTrace = this.domain.currentBusinessUnitDetail.amTraceValue == true ? 'T' : 'F';
+            this.domain.currentBusinessUnitDetail.caTrace = this.domain.currentBusinessUnitDetail.caTraceValue == true ? 'T' : 'F';
+            this.domain.currentBusinessUnitDetail.ipTrace = this.domain.currentBusinessUnitDetail.ipTraceValue == true ? 'T' : 'F';
+            this.domain.currentBusinessUnitDetail.gtTrace = this.domain.currentBusinessUnitDetail.gtTraceValue == true ? 'T' : 'F';
+            this.domain.currentBusinessUnitDetail.ncTrace = this.domain.currentBusinessUnitDetail.ncTraceValue == true ? 'T' : 'F';
+            this.domain.currentBusinessUnitDetail.riTrace = this.domain.currentBusinessUnitDetail.riTraceValue == true ? 'T' : 'F';
+            this.domain.currentBusinessUnitDetail.snTrace = this.domain.currentBusinessUnitDetail.snTraceValue == true ? 'T' : 'F';
+            this.domain.currentBusinessUnitDetail.spcTrace = this.domain.currentBusinessUnitDetail.spcTraceValue == true ? 'T' : 'F';
+            this.domain.currentBusinessUnitDetail.srTrace = this.domain.currentBusinessUnitDetail.srTraceValue == true ? 'T' : 'F';
+            this.domain.currentBusinessUnitDetail.chTrace = this.domain.currentBusinessUnitDetail.chTraceValue == true ? 'T' : 'F';
+            this.domain.currentBusinessUnitDetail.tmTrace = this.domain.currentBusinessUnitDetail.tmTraceValue == true ? 'T' : 'F';
+            this.domain.currentBusinessUnitDetail.acTrace = this.domain.currentBusinessUnitDetail.acTraceValue == true ? 'T' : 'F';
+            this.domain.currentBusinessUnitDetail.dmTrace = this.domain.currentBusinessUnitDetail.dmTraceValue == true ? 'T' : 'F';
+            this.domain.currentBusinessUnitDetail.psTrace = this.domain.currentBusinessUnitDetail.psTraceValue == true ? 'T' : 'F';
+            this.domain.currentBusinessUnitDetail.sprTrace = this.domain.currentBusinessUnitDetail.sprTraceValue == true ? 'T' : 'F';
+            this.domain.currentBusinessUnitDetail.sfeTrace = this.domain.currentBusinessUnitDetail.sfeTraceValue == true ? 'T' : 'F';
+            this.domain.currentBusinessUnitDetail.showPartCost = this.domain.currentBusinessUnitDetail.showPartCostValue == true ? 'T' : 'F';
+            this.domain.currentBusinessUnitDetail.printPartCost = this.domain.currentBusinessUnitDetail.printPartCostValue == true ? 'T' : 'F';
+            this.domain.currentBusinessUnitDetail.allowBuAccess = this.domain.currentBusinessUnitDetail.allowBuAccessValue == true ? 'T' : 'F';
+            this.domain.currentBusinessUnitDetail.webAdministrator = this.domain.currentBusinessUnitDetail.webAdministratorValue == true ? 'T' : 'F';
+            this.domain.currentBusinessUnitDetail.mdAccess = this.domain.currentBusinessUnitDetail.mdAccessValue == true ? 'T' : 'F';
+            currentBusinessUnitToSave = this.domain.currentBusinessUnitDetail;
+        }
 
         let param = {
             loginid: this.domain.currentSelectedLoginIdDetail.loginid,
-            acIds: this.domain.currentSelectedLoginIdDetail,
-            addedCountryCodeList: this.domain.addedCountryCodeList.length > 0 ? this.domain.addedCountryCodeList : null,
-            deletedCountryCodeList: this.domain.deletedCountryCodeList.length > 0 ? this.domain.deletedCountryCodeList : null
+            acIds: acIdsToSave,
+            addedCountryCodeList:  countryCodeToAdd,
+            deletedCountryCodeList: countryCodeToDelete,
+            currentBusinessUnit: currentBusinessUnitToSave
         }
 
         if(this.domain.currentSelectedLoginIdDetail.loginid && this.domain.currentSelectedLoginIdDetail.dfltBusinessUnit) {
@@ -140,10 +219,20 @@ class LoginIdController extends ComponentController {
                     self.warningMessage = data.message;
                     angular.element("#loginIdModal").modal("show");
                 } else {
-                    self.domain.currentSelectedLoginIdDetail = data.acIds;
-                    self.convertLoginIdDetailsData(self);
-                    self.domain.preserveCurrentSelectedLoginIdDetail = angular.copy( self.domain.currentSelectedLoginIdDetail );
-                    self.loadLoginIdCommentText(self);
+                    if(data.acIds) {
+                        self.domain.currentSelectedLoginIdDetail = data.acIds;
+                        self.convertLoginIdDetailsData(self);
+                        self.domain.preserveCurrentSelectedLoginIdDetail = angular.copy( self.domain.currentSelectedLoginIdDetail );
+                        self.loadLoginIdCommentText(self);
+                    }
+                    if(data.currentBusinessUnit) {
+                        self.domain.currentBusinessUnitDetail = data.currentBusinessUnit;
+                        self.convertCurrentBusinessUnitDetailData(self);
+                        self.domain.preserveCurrentBusinessUnitDetail = angular.copy(self.domain.currentBusinessUnitDetail);
+                        self.loadCurrentBusinessUnitCommentText(self);
+                    }
+                    self.domain.addedCountryCodeList = [];
+                    self.domain.deletedCountryCodeList = [];
                     self.domain.isEditMode = false;
                     this.domain.isCreatingNew = false;
                 }
@@ -152,8 +241,6 @@ class LoginIdController extends ComponentController {
             this.warningMessage = "Please Enter Login Id and Default Business Unit";
             angular.element( "#loginIdModal" ).modal( "show" );
         }
-        this.Scope.$broadcast('LOGIN_ID_SAVE_CHANGES');
-        this.handleSupplierAccess();
     }
 
     deleteLoginId() {
@@ -171,7 +258,7 @@ class LoginIdController extends ComponentController {
                 } else {
                     self.domain.currentSelectedLoginIdDetail = data.acIds;
                     self.updateloginIdGridData()
-                    self.Scope.$broadcast('LOAD_DATA_AGAIN');
+                    self.Scope.$broadcast('LOGIN_ID_RECORD_CHANGED');
                     self.warningMessage = "Successfuly Done";
                     angular.element("#loginIdModal").modal("show");
                 }
@@ -223,7 +310,7 @@ class LoginIdController extends ComponentController {
         }
     }
 
-    currentBusinessUnitCommentText(self) {
+    loadCurrentBusinessUnitCommentText(self) {
         if(self.domain.currentBusinessUnitDetail && self.domain.currentBusinessUnitDetail.commentsMtsn != null && self.domain.currentBusinessUnitDetail.commentsMtsn != 0) {
             let currentBusinessUnitCommentTextParams = {
                 "moduleType":   "SN",
@@ -234,9 +321,9 @@ class LoginIdController extends ComponentController {
 
             self.loginIdService.getMemoText(currentBusinessUnitCommentTextParams)
                 .then( data => {
-                    self.domain.currentBusinessUnitDetail.currentBusinessUnitCommentTextUpdated = false;
-                    self.domain.currentBusinessUnitDetail.currentBusinessUnitCommentText = data.text;
-                    self.domain.preserveCurrentBusinessUnitDetail.currentBusinessUnitCommentText = data.text;
+                    self.domain.currentBusinessUnitDetail.commentTextUpdated = false;
+                    self.domain.currentBusinessUnitDetail.commentText = data.text;
+                    self.domain.preserveCurrentBusinessUnitDetail.commentText = data.text;
                 } );
         }
     }
@@ -244,9 +331,9 @@ class LoginIdController extends ComponentController {
     cancelData() {
         this.domain.isEditMode = false;
         this.domain.isCreatingNew = false;
-        this.currentBusinessUnitDataModified = false;
-        this.loginIdDataModified = false;
-        this.countryCodeDataModified = false;
+        this.domain.currentBusinessUnitDataModified = false;
+        this.domain.loginIdDataModified = false;
+        this.domain.countryCodeDataModified = false;
         this.domain.currentSelectedLoginIdDetail = angular.copy( this.domain.preserveCurrentSelectedLoginIdDetail );
         this.domain.loginIdCountryCodeGridData = angular.copy( this.domain.preserveLoginIdCountryCodeGridData );
         this.domain.currentBusinessUnitDetail = angular.copy(this.domain.preserveCurrentBusinessUnitDetail);
@@ -330,6 +417,7 @@ class LoginIdController extends ComponentController {
             self.domain.currentBusinessUnitDetail.printPartCostValue = self.domain.currentBusinessUnitDetail.printPartCost == 'T' ? true : false;
             self.domain.currentBusinessUnitDetail.allowBuAccessValue = self.domain.currentBusinessUnitDetail.allowBuAccess == 'T' ? true : false;
             self.domain.currentBusinessUnitDetail.webAdministratorValue = self.domain.currentBusinessUnitDetail.webAdministrator == 'T' ? true : false;
+            self.domain.currentBusinessUnitDetail.mdAccessValue = self.domain.currentBusinessUnitDetail.mdAccess == 'T' ? true : false;
         }
     }
 }
