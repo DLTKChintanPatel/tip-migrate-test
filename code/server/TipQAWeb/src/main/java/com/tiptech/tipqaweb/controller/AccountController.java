@@ -1,4 +1,4 @@
-// LINT_TAG 919F4749DC4133B16D7D90ABE2886CC802473F85EDC67C5EB503419710A99D73
+// LINT_TAG A28E21007F1A1CC443DCEB41B86D7535FCBEAEF4B79E2660BFF54F48FCBEC860
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -6,6 +6,8 @@ import com.tiptech.tipqadatamodel.dto.LoginIdQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.LoginIdQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.LoginIdRequestDTO;
 import com.tiptech.tipqadatamodel.dto.LoginIdResponseDTO;
+import com.tiptech.tipqadatamodel.dto.SaveLoginIdSecurityGroupListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.SaveLoginIdSecurityGroupRequest;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.DeleteLoginIdSupplierAccessRequestDTO;
 import com.tiptech.tipqaservices.dto.DeleteLoginIdSupplierAccessResponseDTO;
@@ -198,7 +200,22 @@ public class AccountController {
 
         return response;
     }
-            
+
+    @RequestMapping(value = "/saveLoginIdSecurityGroupListData", method = RequestMethod.PUT)
+    SaveLoginIdSecurityGroupListResponseDTO saveLoginIdSecurityGroupListData(@RequestBody SaveLoginIdSecurityGroupRequest request) {
+        SaveLoginIdSecurityGroupListResponseDTO response = null;
+        try {
+            response = accessControlService.saveLoginIdSecurityGroupListData(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new SaveLoginIdSecurityGroupListResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+
+        return response;
+    }
+
     @RequestMapping(value = "getLoginIdExportLicenseList", method = RequestMethod.PUT)
     LoginIdExportLicenseResponseDTO getLoginIdExportLicenseList(@RequestBody BaseLoginIdRequestDTO request) {
         LoginIdExportLicenseResponseDTO response = null;
@@ -213,7 +230,7 @@ public class AccountController {
         return response;
     }
 
-@RequestMapping(value = "/getloginiddata", method = RequestMethod.PUT)
+    @RequestMapping(value = "/getloginiddata", method = RequestMethod.PUT)
     LoginIdResponseDTO getLoginIdData(@RequestBody LoginIdRequestDTO request) {
         LoginIdResponseDTO response = null;
         try {

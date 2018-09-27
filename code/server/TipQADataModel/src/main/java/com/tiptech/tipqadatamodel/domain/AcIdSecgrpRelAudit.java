@@ -1,3 +1,4 @@
+// LINT_TAG ED208748F5EEFBBFB505AB0B99B78C89DFE329B8578BF310ED15797914925C3F
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -17,6 +18,15 @@ public class AcIdSecgrpRelAudit  implements java.io.Serializable {
      private Date dateModified;
      private String whoModified;
      private String recordStatus;
+     private String allowMaintainPublicGrids;
+
+    public String getAllowMaintainPublicGrids() {
+        return allowMaintainPublicGrids;
+    }
+
+    public void setAllowMaintainPublicGrids(String allowMaintainPublicGrids) {
+        this.allowMaintainPublicGrids = allowMaintainPublicGrids;
+    }
 
     public AcIdSecgrpRelAudit() {
     }

@@ -1,4 +1,4 @@
-// LINT_TAG A83F9F3ABF954F01F2728CA5673F6927C8772E001FE78AD0E1DE755C215DDC8
+// LINT_TAG 6FE2D271A6D96F58612831C05B86FCBC64A8471CA628F963CE97238C86F3908
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcIdSupplierRel;
@@ -9,9 +9,14 @@ import com.tiptech.tipqadatamodel.domain.AcIds;
 import com.tiptech.tipqadatamodel.domain.AcIdsAudit;
 import com.tiptech.tipqadatamodel.domain.AcIdsBum;
 import com.tiptech.tipqadatamodel.domain.AcIdsBumAudit;
+import com.tiptech.tipqadatamodel.domain.AcPersonnelTitle;
 import com.tiptech.tipqadatamodel.domain.GCountryCode;
+import com.tiptech.tipqadatamodel.domain.GDepartments;
+import com.tiptech.tipqadatamodel.domain.TmWorkShift;
 import com.tiptech.tipqadatamodel.dto.AcIdCountryCodeRelAuditDTO;
 import com.tiptech.tipqadatamodel.dto.AcIdsDTO;
+import com.tiptech.tipqadatamodel.domain.AcIdSecgrpRel;
+import com.tiptech.tipqadatamodel.domain.AcIdSecgrpRelAudit;
 import com.tiptech.tipqadatamodel.dto.LoginIdDTO;
 import com.tiptech.tipqadatamodel.dto.LoginIdExportLicenseDTO;
 import com.tiptech.tipqadatamodel.dto.LoginIdQueryRequestDTO;
@@ -19,6 +24,9 @@ import com.tiptech.tipqadatamodel.dto.LoginIdSecurityGroupDTO;
 import com.tiptech.tipqadatamodel.dto.LoginIdSupplierAccessBusinessUnitDTO;
 import com.tiptech.tipqadatamodel.dto.LoginIdSupplierAccessDTO;
 import com.tiptech.tipqadatamodel.dto.LoginIdSupplierAccessHistoryDTO;
+import com.tiptech.tipqadatamodel.dto.SaveLoginIdSecurityGroupDTO;
+import com.tiptech.tipqadatamodel.dto.SaveLoginIdSecurityGroupListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.SaveLoginIdSecurityGroupRequest;
 import com.tiptech.tipqadatamodel.dto.SecurityGroupAllBusinessUnitsDTO;
 import com.tiptech.tipqadatamodel.dto.SecurityGroupAuditTrailDTO;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
@@ -525,7 +533,7 @@ public class AccessControlDAO extends BaseDAO {
     public List<LoginIdSecurityGroupDTO> getLoginIdSecurityGroupListData(String loginid, String businessUnit){
         StringBuilder sql = new StringBuilder();
 
-        sql.append(" SELECT a.WHO_MODIFIED, a.DATE_MODIFIED, a.SECURITY_GROUP, s.SECURITY_DESC, a.ALLOW_MAINTAIN_PUBLIC_GRIDS ");
+        sql.append(" SELECT a.WHO_MODIFIED, a.DATE_MODIFIED, a.SECURITY_GROUP, s.SECURITY_DESC, a.ALLOW_MAINTAIN_PUBLIC_GRIDS, a.AC_ID_SECGRP_REL_PK, a.BUSINESS_UNIT, a.LOGINID ");
         sql.append(" FROM AC_ID_SECGRP_REL a, AC_SECURITY_GROUP s ");
         sql.append(" WHERE a.SECURITY_GROUP = s.SECURITY_GROUP ");
         sql.append(" AND a.BUSINESS_UNIT = s.BUSINESS_UNIT ");
@@ -547,6 +555,75 @@ public class AccessControlDAO extends BaseDAO {
             securityGroupList.add(record);
         }
         return securityGroupList;
+    }
+    
+    public SaveLoginIdSecurityGroupListResponseDTO saveLoginIdSecurityGroupListData(SaveLoginIdSecurityGroupRequest request) {
+        Transaction transaction = null;
+        Session session = sessionFactory.openSession();
+        SaveLoginIdSecurityGroupListResponseDTO response = new SaveLoginIdSecurityGroupListResponseDTO();
+        try {
+            transaction = session.beginTransaction();
+            transaction.setTimeout(1000);
+            
+            List<SaveLoginIdSecurityGroupDTO> responseInsertedSecurityGroups = new ArrayList<SaveLoginIdSecurityGroupDTO>();
+            List<SaveLoginIdSecurityGroupDTO> responseUpdatedSecurityGroups = new ArrayList<SaveLoginIdSecurityGroupDTO>();
+            
+            List<AcIdSecgrpRel> deletedSecurityGroups = request.getDeletedSecurityGroups();
+            for(AcIdSecgrpRel group : deletedSecurityGroups){
+                AcIdSecgrpRelAudit audit = new AcIdSecgrpRelAudit();
+                PropertyHelper.copyProperties(group, audit, PropertyHelper.getNullPropertyNames(group));
+                audit.setAcIdSecgrpRelAuditPk(0);
+                audit.setRecordStatus("REMOVED");
+                session.delete(group);
+                session.save(audit);
+            }
+            
+            List<AcIdSecgrpRel> insertedSecurityGroups = request.getInsertedSecurityGroups();
+            for(AcIdSecgrpRel group : insertedSecurityGroups){
+                AcIdSecgrpRelAudit audit = new AcIdSecgrpRelAudit();
+                SaveLoginIdSecurityGroupDTO responseGroup = new SaveLoginIdSecurityGroupDTO();
+                PropertyHelper.copyProperties(group, audit, PropertyHelper.getNullPropertyNames(group));
+                group.setAcIdSecgrpRelPk(0);
+                audit.setAcIdSecgrpRelAuditPk(0);
+                audit.setRecordStatus("ADDED");
+                group.setRecordStatus("ADDED");
+                session.save(group);
+                session.save(audit);
+                responseGroup.setAcIdSecgrpRelPk(group.getAcIdSecgrpRelPk() + 1);
+                responseGroup.setDateModified(group.getDateModified());
+                responseGroup.setWhoModified(group.getWhoModified());
+                responseInsertedSecurityGroups.add(responseGroup);
+            }
+            
+            List<AcIdSecgrpRel> updatedSecurityGroups = request.getUpdatedSecurityGroups();
+            for(AcIdSecgrpRel group : updatedSecurityGroups){
+                AcIdSecgrpRelAudit audit = new AcIdSecgrpRelAudit();
+                SaveLoginIdSecurityGroupDTO responseGroup = new SaveLoginIdSecurityGroupDTO();
+                PropertyHelper.copyProperties(group, audit, PropertyHelper.getNullPropertyNames(group));
+                audit.setAcIdSecgrpRelAuditPk(0);
+                audit.setRecordStatus("MODIFIED");
+                group.setRecordStatus("MODIFIED");
+                session.update(group);
+                session.save(audit);
+                responseGroup.setAcIdSecgrpRelPk(group.getAcIdSecgrpRelPk());
+                responseGroup.setDateModified(group.getDateModified());
+                responseGroup.setWhoModified(group.getWhoModified());
+                responseUpdatedSecurityGroups.add(responseGroup);
+            }
+            
+            transaction.commit();
+            session.close();
+            response.setInsertedSecurityGroups(responseInsertedSecurityGroups);
+            response.setUpdatedSecurityGroups(responseUpdatedSecurityGroups);
+        } catch (Exception e) {
+            if (transaction != null) {
+                transaction.rollback();
+            }
+
+            session.close();
+            throw e;
+        }
+        return response;
     }
 
     public List<LoginIdExportLicenseDTO> getLoginIdExportLicenseList(String loginid, String businessUnit, String masterBusinessUnit) {
@@ -585,10 +662,10 @@ public class AccessControlDAO extends BaseDAO {
 
     }
 
-public AcIds getLoginId(String loginid) {
+    public AcIds getLoginId(String loginid) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(AcIds.class);
-        cr.add(Restrictions.in("loginid", loginid));
+        cr.add(Restrictions.eq("loginid", loginid));
         AcIds acIds = (AcIds) cr.uniqueResult();
         return acIds;
     }
@@ -613,6 +690,15 @@ public AcIds getLoginId(String loginid) {
         }
         
         return response;
+    }
+    
+    public AcIdsBum getAcIdsBumByLoginIdAndBusinessUnit(String loginid, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(AcIdsBum.class);
+        cr.add(Restrictions.in("loginid", loginid));
+        cr.add(Restrictions.in("businessUnit", businessUnit));
+        AcIdsBum acIdsBum = (AcIdsBum) cr.uniqueResult();
+        return acIdsBum;
     }
     
     public boolean saveOrUpdateLoginId(AcIds acIds, boolean isNew) {
@@ -720,8 +806,8 @@ public AcIds getLoginId(String loginid) {
     public AcIdCountryCodeRel getAcIdCountryCodeRelByLoginIdAndCountryCode(String loginid, String countryCode) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(AcIdCountryCodeRel.class);
-        cr.add(Restrictions.in("loginid", loginid));
-        cr.add(Restrictions.in("countryCode", countryCode));
+        cr.add(Restrictions.eq("loginid", loginid));
+        cr.add(Restrictions.eq("countryCode", countryCode));
         AcIdCountryCodeRel acIdCountryCode = (AcIdCountryCodeRel) cr.uniqueResult();
         return acIdCountryCode;
     }
@@ -749,7 +835,7 @@ public AcIds getLoginId(String loginid) {
     public List<AcIdsDTO> getLoginIdAuditByLoginId(String loginid) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(AcIdsAudit.class);
-        cr.add(Restrictions.in("loginid", loginid));
+        cr.add(Restrictions.eq("loginid", loginid));
         cr.addOrder(Order.desc("revision"));
         List<AcIdsAudit> acIdsAuditList = cr.list();
         List<AcIdsDTO> response = new ArrayList();
@@ -759,5 +845,32 @@ public AcIds getLoginId(String loginid) {
             response.add(acIdsDTO);
         }
         return response;
+    }
+    
+    public AcPersonnelTitle getPersonnelTitle(String personnelTitle, List<String> businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(AcPersonnelTitle.class);
+        cr.add(Restrictions.eq("personnelTitle", personnelTitle));
+        cr.add(Restrictions.in("businessUnit", businessUnit));
+        AcPersonnelTitle acPersonnelTitle = (AcPersonnelTitle) cr.uniqueResult();
+        return acPersonnelTitle;
+    }
+    
+    public GDepartments getDepartmentByDepartmentNumber(String deptNumber,  List<String> businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GDepartments.class);
+        cr.add(Restrictions.eq("deptNumber", deptNumber));
+        cr.add(Restrictions.in("businessUnit", businessUnit));
+        GDepartments gDepartments = (GDepartments) cr.uniqueResult();
+        return gDepartments;
+    }
+    
+    public TmWorkShift getTmWorkShift(String workShift, List<String> businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(TmWorkShift.class);
+        cr.add(Restrictions.eq("workShift", workShift));
+        cr.add(Restrictions.in("businessUnit", businessUnit));
+        TmWorkShift tmWorkShift = (TmWorkShift) cr.uniqueResult();
+        return tmWorkShift;
     }
 }
