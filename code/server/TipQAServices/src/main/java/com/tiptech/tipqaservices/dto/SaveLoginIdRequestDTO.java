@@ -1,8 +1,9 @@
-// LINT_TAG 3C95FC8682FBE20CB670EDFB84E582D40F689BC565CA28594D26EEAF2C8E55A2
+// LINT_TAG 896D3069D6725FF6AB5D5B2F5018FF27B03CD77746CD2538731F91DDB21BC5D
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.domain.GCountryCode;
 import com.tiptech.tipqadatamodel.dto.AcIdsDTO;
+import com.tiptech.tipqadatamodel.dto.CurrentBusinessUnitDTO;
 import java.util.List;
 
 
@@ -11,6 +12,7 @@ public class SaveLoginIdRequestDTO {
     private AcIdsDTO acIds;
     private List<GCountryCode> addedCountryCodeList;
     private List<GCountryCode> deletedCountryCodeList;
+    private CurrentBusinessUnitDTO currentBusinessUnit;
 
     public void setLoginid(String loginid) {
         this.loginid = loginid;
@@ -28,6 +30,10 @@ public class SaveLoginIdRequestDTO {
         this.deletedCountryCodeList = deletedCountryCodeList;
     }
 
+    public void setCurrentBusinessUnit(CurrentBusinessUnitDTO currentBusinessUnit) {
+        this.currentBusinessUnit = currentBusinessUnit;
+    }
+
     public String getLoginid() {
         return loginid;
     }
@@ -42,5 +48,9 @@ public class SaveLoginIdRequestDTO {
 
     public List<GCountryCode> getDeletedCountryCodeList() {
         return deletedCountryCodeList;
+    }
+
+    public CurrentBusinessUnitDTO getCurrentBusinessUnit() {
+        return currentBusinessUnit;
     }
 }

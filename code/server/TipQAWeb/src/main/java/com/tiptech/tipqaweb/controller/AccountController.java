@@ -1,7 +1,8 @@
-// LINT_TAG A28E21007F1A1CC443DCEB41B86D7535FCBEAEF4B79E2660BFF54F48FCBEC860
+// LINT_TAG 7180AB72E1FAFA64F392C4B9658CDDB043E3EB09063645801D596DB5389AA8F8
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.LoginIdMassUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.LoginIdQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.LoginIdQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.LoginIdRequestDTO;
@@ -21,6 +22,7 @@ import com.tiptech.tipqaservices.dto.LoginIdExportLicenseResponseDTO;
 import com.tiptech.tipqaservices.dto.LoginIdSecurityGroupListRequestDTO;
 import com.tiptech.tipqaservices.dto.AcIdCountryCodeRelAuditResponseDTO;
 import com.tiptech.tipqaservices.dto.AcIdsAuditResponseDTO;
+import com.tiptech.tipqaservices.dto.AcIdsBumAuditResponseDTO;
 import com.tiptech.tipqaservices.dto.DeleteLoginIdRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveLoginIdRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveLoginIdResponseDTO;
@@ -146,6 +148,21 @@ public class AccountController {
         BaseDTO response = null;
         try {
             accessControlService.setDefaultLoginIdSupplierAccess(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new BaseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+
+        return response;
+    }
+            
+    @RequestMapping(value = "/massUpdateAcIdBum", method = RequestMethod.PUT)
+    BaseDTO massUpdateAcIdsBum(@RequestBody LoginIdMassUpdateRequestDTO request) {
+        BaseDTO response = null;
+        try {
+            accessControlService.massUpdateAcIdsBum(request);
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new BaseDTO();
@@ -314,5 +331,18 @@ public class AccountController {
         }
         return response;
     }
-
+    
+    @RequestMapping(value = "/getcurrentbusinessunitaudittrail", method = RequestMethod.PUT)
+    AcIdsBumAuditResponseDTO getCurrentBusinessUnitAuditTrail(@RequestBody LoginIdRequestDTO request) {
+        AcIdsBumAuditResponseDTO response = null;
+        try {
+            response = accessControlService.getCurrentBusinessUnitAuditTrail(request);
+        } catch(Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new AcIdsBumAuditResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
 }

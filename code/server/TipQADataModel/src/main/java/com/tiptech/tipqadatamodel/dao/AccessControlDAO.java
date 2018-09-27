@@ -1,4 +1,4 @@
-// LINT_TAG 6FE2D271A6D96F58612831C05B86FCBC64A8471CA628F963CE97238C86F3908
+// LINT_TAG 8B5931658E8F4DD0DD7AE6FE71C88B3E91BAE16BCF76623B6353EA09CD57A122
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcIdSupplierRel;
@@ -19,6 +19,7 @@ import com.tiptech.tipqadatamodel.domain.AcIdSecgrpRel;
 import com.tiptech.tipqadatamodel.domain.AcIdSecgrpRelAudit;
 import com.tiptech.tipqadatamodel.dto.LoginIdDTO;
 import com.tiptech.tipqadatamodel.dto.LoginIdExportLicenseDTO;
+import com.tiptech.tipqadatamodel.dto.LoginIdMassUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.LoginIdQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.LoginIdSecurityGroupDTO;
 import com.tiptech.tipqadatamodel.dto.LoginIdSupplierAccessBusinessUnitDTO;
@@ -769,6 +770,51 @@ public class AccessControlDAO extends BaseDAO {
         return isSuccess;
     }
     
+    public boolean massUpdateAcIdsBum(LoginIdMassUpdateRequestDTO request, String revisedBy) throws Exception {
+        boolean isSuccess = false;
+        Session session = sessionFactory.openSession();
+        Transaction transaction = null;
+        try {
+            transaction = session.beginTransaction();
+            List<AcIdsBum> selectedLogins = request.getSelectedLoginids();
+            for (AcIdsBum login : selectedLogins) {
+
+                Criteria cr = session.createCriteria(AcIdsBum.class);
+                cr.add(Restrictions.eq("loginid", login.getLoginid()));
+                cr.add(Restrictions.eq("businessUnit", login.getBusinessUnit()));
+                AcIdsBum acIdsBum = (AcIdsBum) cr.uniqueResult();
+
+                acIdsBum.setDeptNum(request.getDepartmentNumber());
+                acIdsBum.setSupervisor(request.getSupervisor());
+                acIdsBum.setShowPartCost(request.getWhenViewingScreen());
+                acIdsBum.setPrintPartCost(request.getWhenPrintingReport());
+
+                acIdsBum.setDateRevised(dateUtils.getCurrentDBDate());
+                acIdsBum.setRevisedBy(revisedBy);
+                acIdsBum.setRevision(acIdsBum.getRevision() + 1);
+                AcIdsBumAudit acIdsBumAudit = new AcIdsBumAudit();
+                PropertyHelper.copyProperties(acIdsBum, acIdsBumAudit, PropertyHelper.getNullPropertyNames(acIdsBum));
+                acIdsBumAudit.setAcIdsBumAuditPk(0);
+                
+                session.update(acIdsBum);
+                session.save(acIdsBumAudit);
+            }
+
+            transaction.commit();
+            session.close();
+            isSuccess = true;
+        } catch (Exception e) {
+            if (transaction != null) {
+                transaction.rollback();
+            }
+            session.close();
+            isSuccess = false;
+            throw e;
+        }
+
+        return isSuccess;
+    }
+    
     public boolean addOrDeleteAcIdCountryCode(AcIdCountryCodeRel countryCode, boolean added) {
         Transaction transaction = null;
         Session session = sessionFactory.openSession();
@@ -872,5 +918,15 @@ public class AccessControlDAO extends BaseDAO {
         cr.add(Restrictions.in("businessUnit", businessUnit));
         TmWorkShift tmWorkShift = (TmWorkShift) cr.uniqueResult();
         return tmWorkShift;
+    }
+    
+    public List<AcIdsBumAudit> getCurrentBusinessUnitAuditTrail(String loginid, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(AcIdsBumAudit.class);
+        cr.add(Restrictions.eq("loginid", loginid));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.addOrder(Order.desc("revision"));
+        List<AcIdsBumAudit> response = cr.list();
+        return response;
     }
 }
