@@ -1,4 +1,4 @@
-// LINT_TAG 47DD524FF5596013CA44649DB13AC603E17894A852468E28C603DF69B698E848
+// LINT_TAG 5155C0EE9C8CC4B7D4F7B91CD6DD7B7339B3C9FD9569012BC2EB09F00D8F035D
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../components.controller';
@@ -59,7 +59,7 @@ class LoginIdController extends ComponentController {
     }
 
     saveData() {
-        return this.handleSupplierAccess();
+        this.Scope.$broadcast('LOGIN_ID_SAVE_CHANGES');
     }
 
     cancelData() {
@@ -69,36 +69,6 @@ class LoginIdController extends ComponentController {
     setRecord(record){
         this.domain.currentSelectedLoginIdRecord = record;
         this.Scope.$broadcast('LOGIN_ID_RECORD_CHANGED');
-    }
-
-    handleSupplierAccess() {
-        const supplierAccessPromises = [];
-
-        if (this.domain.newSupplierAccessList && this.domain.newSupplierAccessList.length) {
-            const supplierAccessSavePromise = this.loginIdService.addSupplierAccess(this.domain.newSupplierAccessList);
-            supplierAccessPromises.push(supplierAccessSavePromise);
-        }
-
-        if (this.domain.deletedSupplierAccessList && this.domain.deletedSupplierAccessList.length) {
-            const supplierAccessDeletePromise = this.loginIdService.deleteSupplierAccess(this.domain.deletedSupplierAccessList);
-            supplierAccessPromises.push(supplierAccessDeletePromise);
-        }
-
-        this.domain.newSupplierAccessList = [];
-        this.domain.deletedSupplierAccessList = [];
-
-        return Promise
-            .all(supplierAccessPromises)
-            .then(() => {
-                const needUpdateDefault = this.domain.defaultSupplier.original &&
-                    this.domain.defaultSupplier.current &&
-                    this.domain.defaultSupplier.original.acIdSupplierRelPk !== this.domain.defaultSupplier.current.acIdSupplierRelPk &&
-                    !this.domain.defaultSupplier.current.new;
-
-                if (needUpdateDefault) {
-                    this.loginIdService.setDefaultLoginIdSupplierAccess(this.domain.defaultSupplier.requestData);
-                }
-            })
     }
 }
 

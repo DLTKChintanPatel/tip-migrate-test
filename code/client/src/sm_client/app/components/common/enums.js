@@ -1,4 +1,4 @@
-// LINT_TAG E9145375DC91601A8DA438C763DAD3A984A793E2A33402BEADBBA06AB0834013
+// LINT_TAG BC1976820928EA8100FAFA7CA0163E2EB583544B762D9A4FBFDB3FD3655EF40E
 'use strict';
 
 class Enums {
@@ -276,6 +276,14 @@ class Enums {
         this.LOGIN_ID_SUPPLIER_HISTORY_GENERIC_NAME = "loginIdSupplierHistoryGenericName";
         this.LOGIN_ID_ALL_BUSINESS_UNITS_GRID_CONTAINER = "loginIdSupplierAllBusinessUnitsGridContainer";
         this.LOGIN_ID_ALL_BUSINESS_UNITS_GENERIC_NAME = "loginIdSupplierAllBusinessUnitsGenericName";
+
+        //projectAccess
+        this.LOGIN_ID_PROJECT_ACCESS_GRID_CONTAINER = "loginIdProjectAccessGridContainer";
+        this.LOGIN_ID_PROJECT_ACCESS_GENERIC_NAME = "loginIdProjectAccessGenericName";
+        this.LOGIN_ID_PROJECT_HISTORY_GRID_CONTAINER = "loginIdProjectHistoryGridContainer";
+        this.LOGIN_ID_PROJECT_HISTORY_GENERIC_NAME = "loginIdProjectHistoryGenericName";
+        this.LOGIN_ID_PROJECT_ALL_BUSINESS_UNITS_GRID_CONTAINER = "loginIdProjectAllBusinessUnitsGridContainer";
+        this.LOGIN_ID_PROJECT_ALL_BUSINESS_UNITS_GENERIC_NAME = "loginIdProjectAllBusinessUnitsGenericName";
 
         //Security Group List
         this.SECURITY_GROUP_LIST_GRID_CONTAINER = "securityGroupListGridContainer";

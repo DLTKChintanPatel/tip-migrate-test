@@ -1,4 +1,4 @@
-// LINT_TAG EDF455A42FBF497F6D0B1CBAB85FB52D3DB7F1E5A2DCC62FC7BAF65F0F98927A
+// LINT_TAG A6BD7EDA5DCA6B726995856DE433283A6820626EE4E81D5F798E579EA1559973
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2864,7 +2864,7 @@ class DataService {
         return this.doPut( '/getItemMasterOnHold', params );
     }
 
-    //Item master 
+    //Item master
     getItemMasterList(params){
         return this.doPut( 'itemMaster/getItemMasterList', params );
     }
@@ -3077,6 +3077,7 @@ class DataService {
     getLoginIdQueryResult ( params ) {
         return this.doPut( 'getloginidqueryresult', params );
     }
+
     // Supplier Access
     getLoginIdSupplierAccess ( params ) {
         return this.doPut( 'getLoginIdSupplierAccess', params );
@@ -3100,6 +3101,31 @@ class DataService {
 
     deleteLoginIdSupplierAccess ( params ) {
         return this.doPut( 'deleteLoginIdSupplierAccess', params );
+    }
+
+    // Project Access
+    getLoginIdProjectAccess ( params ) {
+        return this.doPut( 'getLoginIdProjectAccess', params );
+    }
+
+    getLoginIdProjectAccessAuditTrail ( params ) {
+        return this.doPut( 'getLoginIdProjectAccessAuditTrail', params );
+    }
+
+    getLoginIdProjectAccessAllBusinessUnits ( params ) {
+        return this.doPut( 'getLoginIdProjectAccessAllBusinessUnits', params );
+    }
+
+    addLoginIdProjectAccess ( params ) {
+        return this.doPut( 'saveOrUpdateLoginIdProjectAccess', params );
+    }
+
+    deleteLoginIdProjectAccess ( params ) {
+        return this.doPut( 'deleteLoginIdProjectAccess', params );
+    }
+
+    allowOrDenyProjects ( params ) {
+        return this.doPut( 'allowOrDenyProjects', params );
     }
 
 
@@ -3661,7 +3687,7 @@ class DataService {
     saveUpdateWorkCenter( params ){
         return this.doPut( 'cm/updateSaveWorkCenter', params );
     }
-    
+
     getModuleSetupData(params) {
         return this.doPut('getmodulesetupdata', params);
     }
@@ -3700,11 +3726,11 @@ class DataService {
     getProgramCodeList( params ){
         return this.doPut( 'cm/getProgramCodeList', params );
     }
-    
+
     getAllBusinessUnitsDataForSecurityGroup(params){
         return this.doPut('getLoginIdSecurityGroupListAllBusinessUnitsData',params);
     }
-	
+
     getAuditTrailDataForSecurityGroup(params) {
         return this.doPut('getLoginIdSecurityGroupListAuditTrailData',params);
     }
@@ -3712,7 +3738,7 @@ class DataService {
     getSecurityGroupListDataForLoginId(params) {
         return this.doPut('getLoginIdSecurityGroupListData', params);
     }
-	
+
     getFactoryOperationData ( params ) {
         return this.doPut( 'ncGeneral/getFactoryOperationData', params );
     }

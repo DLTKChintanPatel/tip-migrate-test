@@ -1,36 +1,9 @@
-// LINT_TAG FC04229C228D75997FEF631EC3F12A48D4529F3CEFA3DFAA7C7124104D8055BD
+// LINT_TAG 4AF491130B6BA10272C449EF90A640F632D218A4752336DD76618BBDA062AFF1
 'use strict';
 
 class LoginIdService {
     constructor ( dataService ) {
         this.dataService = dataService;
-    }
-
-    addSupplierAccess(newSupplierAccessList) {
-        const promises = newSupplierAccessList.map(supplierAccess => {
-            return this.dataService.addLoginIdSupplierAccess({
-                loginId: supplierAccess.loginId,
-                businessUnit: supplierAccess.businessUnit,
-                supplier: supplierAccess.supplier,
-                isDefault: supplierAccess.isDefault
-            });
-        });
-
-        return Promise.all(promises);
-    }
-
-    deleteSupplierAccess(deletedSupplierAccessList) {
-        const promises = deletedSupplierAccessList.map(supplierAccess => {
-            return this.dataService.deleteLoginIdSupplierAccess({
-                acIdSupplierRelPk: supplierAccess.acIdSupplierRelPk
-            });
-        });
-
-        return Promise.all(promises);
-    }
-
-    setDefaultLoginIdSupplierAccess(currentDefaultSupplierData) {
-        return this.dataService.setDefaultLoginIdSupplierAccess(currentDefaultSupplierData);
     }
 
     static factory ( dataService ) {
