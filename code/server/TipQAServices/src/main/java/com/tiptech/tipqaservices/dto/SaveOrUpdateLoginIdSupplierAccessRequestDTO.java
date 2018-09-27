@@ -1,9 +1,8 @@
-// LINT_TAG 869533174422E777435768C37E80099EC631D66D27766CFBD8A39EE242752D40
+// LINT_TAG AE6697923CEB5E910D1E609E3CC09AF313F0059E8F5CB2D4CD6A1FD1CD61CC30
 package com.tiptech.tipqaservices.dto;
 
 public class SaveOrUpdateLoginIdSupplierAccessRequestDTO {
     private String loginId;
-    private String businessUnit;
     private String supplier;
     private String isDefault;
 
@@ -21,14 +20,6 @@ public class SaveOrUpdateLoginIdSupplierAccessRequestDTO {
 
     public void setSupplier(String supplier) {
         this.supplier = supplier;
-    }
-
-    public String getBusinessUnit() {
-        return businessUnit;
-    }
-
-    public void setBusinessUnit(String businessUnit) {
-        this.businessUnit = businessUnit;
     }
 
     public String getIsDefault() {

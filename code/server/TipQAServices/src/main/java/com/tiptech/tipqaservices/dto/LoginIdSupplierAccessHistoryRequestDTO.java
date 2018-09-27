@@ -1,9 +1,8 @@
-// LINT_TAG 2FAC1DBCB9D434D842D6A74D042CC96D63631544303233E98C13BE9F7EF3F10B
+// LINT_TAG C1713FB7067253208096C8E2AEB4CCD7B45C3611F3A26B316FAA6BC20DB27E7
 package com.tiptech.tipqaservices.dto;
 
 public class LoginIdSupplierAccessHistoryRequestDTO {
     private String loginId;
-    private String businessUnit;
 
     public String getLoginId() {
         return loginId;
@@ -11,13 +10,5 @@ public class LoginIdSupplierAccessHistoryRequestDTO {
 
     public void setLoginId(String loginId) {
         this.loginId = loginId;
-    }
-
-    public String getBusinessUnit() {
-        return businessUnit;
-    }
-
-    public void setBusinessUnit(String businessUnit) {
-        this.businessUnit = businessUnit;
     }
 }

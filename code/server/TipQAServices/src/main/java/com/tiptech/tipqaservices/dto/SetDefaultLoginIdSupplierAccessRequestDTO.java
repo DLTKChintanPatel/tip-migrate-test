@@ -1,16 +1,15 @@
-// LINT_TAG AAAF83AACD041CFDB3CECF320986237AE658CCC50D8AD31DD2D4483347AD9C6D
+// LINT_TAG E09F2665098E35DC3C2557906B1663FBB4800A6C29EAF90AD7E5F5E0924F2063
 package com.tiptech.tipqaservices.dto;
 
 public class SetDefaultLoginIdSupplierAccessRequestDTO {
     private String loginId;
-    private String businessUnit;
-    private String acIdSupplierRelPk;
+    private long acIdSupplierRelPk;
 
-    public String getAcIdSupplierRelPk() {
+    public long getAcIdSupplierRelPk() {
         return acIdSupplierRelPk;
     }
 
-    public void setAcIdSupplierRelPk(String acIdSupplierRelPk) {
+    public void setAcIdSupplierRelPk(long acIdSupplierRelPk) {
         this.acIdSupplierRelPk = acIdSupplierRelPk;
     }
 
@@ -20,13 +19,5 @@ public class SetDefaultLoginIdSupplierAccessRequestDTO {
 
     public void setLoginId(String loginId) {
         this.loginId = loginId;
-    }
-
-    public String getBusinessUnit() {
-        return businessUnit;
-    }
-
-    public void setBusinessUnit(String businessUnit) {
-        this.businessUnit = businessUnit;
     }
 }
