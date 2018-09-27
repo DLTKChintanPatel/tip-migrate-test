@@ -15,6 +15,7 @@ class ncDiscrepancyController extends NonconformanceController {
         this.stateName = $state.current.name;
         this.$stateParams = $stateParams;
         this.domain = nonconformancedomain;
+        this.ncScope = $scope;
         this.ncDiscrepancyService = ncDiscrepancyService;
         if ( this.domain.getSiStateData() ) {
             this.siState = this.domain.getSiStateData();
@@ -1437,13 +1438,17 @@ class ncDiscrepancyController extends NonconformanceController {
         };
         this.ncDiscrepancyService.processToNextNcStatus( params )
             .then( data =>{
-                if ( data.message ) {
+                if ( data.message && data.message != "IP_MOD_LINK_CAN_NOT_BE_COMPLETED") {
                     self.warningMessage = self.vari[0][data.message];
                     if ( !self.warningMessage ) {
                         self.warningMessage = self.vari[0].COULD_NOT_MOVE_TO_NEXT_NC_STATUS;
                     }
                     angular.element( '#warningMessNcDiscrep' ).modal( 'show' );
                 } else {
+                    if(data.message == "IP_MOD_LINK_CAN_NOT_BE_COMPLETED"){
+                        this.ncScope.$emit("SET_WARNING_MESS",this.vari[0].IP_MOD_LINK_CAN_NOT_BE_COMPLETED);
+                        angular.element('#warningMess').modal('show'); 
+                    }
                     if ( data.isCreateApprovalGroup ) {
                         self.isCreateApprovalGroup = data.isCreateApprovalGroup;
                         openPersonApprovalGroupModal( self, "NC_APPROVALS" );

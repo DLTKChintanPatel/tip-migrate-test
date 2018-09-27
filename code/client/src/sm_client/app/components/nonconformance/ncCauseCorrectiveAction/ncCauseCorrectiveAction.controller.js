@@ -12,6 +12,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
     constructor ( ncCauseCorrectiveActionService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $compile, $location, $timeout, nctypesetupdomain ) {
         super( 'ncCauseCorrectiveAction', dataService, nonconformancedomain, ncCauseCorrectiveActionService, $state, $stateParams, $q, $scope, $compile, $timeout, $location );
         this.stateName = $state.current.name;
+        this.ncScope = $scope;
         this.siState = this.domain.getSiStateData();
         this.processClick = false;
         this.ncCaCoService = ncCauseCorrectiveActionService;
@@ -766,10 +767,14 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
         };
         this.ncCaCoService.processToNextNcStatus( params )
             .then( data => {
-                if ( data.message ) {
+                if ( data.message && data.message != "IP_MOD_LINK_CAN_NOT_BE_COMPLETED") {
                     self.warningMessage = self.vari[0].COULD_NOT_MOVE_TO_NEXT_NC_STATUS;
                     angular.element( '#warningMessNcCause' ).modal( 'show' );
                 } else {
+                    if(data.message == "IP_MOD_LINK_CAN_NOT_BE_COMPLETED"){
+                        this.ncScope.$emit("SET_WARNING_MESS",this.vari[0].IP_MOD_LINK_CAN_NOT_BE_COMPLETED);
+                        angular.element('#warningMess').modal('show'); 
+                    }
                     if ( data.isCreateApprovalGroup ) {
                         self.isCreateApprovalGroup = data.isCreateApprovalGroup;
                         openPersonApprovalGroupModal( this, "NC_APPROVALS" );

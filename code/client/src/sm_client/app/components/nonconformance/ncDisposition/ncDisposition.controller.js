@@ -17,7 +17,7 @@ class ncDispositionController extends NonconformanceController {
         this.processClick = false;
         this.ncDispositionService = ncDispositionService;
         this.lookUp = {};
-
+        this.ncScope = $scope;
         this.standardDispoGridContainer = 'standardDispoGridContainer';
         this.serialAssignGridContainer = 'serialAssignGridContainer';
         this.traceGridContainer = 'traceGridContainer';
@@ -1015,13 +1015,17 @@ class ncDispositionController extends NonconformanceController {
         };
         this.ncDispositionService.processToNextNcStatus( params )
             .then( data => {
-                if ( data.message ) {
+                if ( data.message && data.message != "IP_MOD_LINK_CAN_NOT_BE_COMPLETED") {
                     self.warningMessage = self.vari[0][data.message];
                     if ( !self.warningMessage ) {
                         self.warningMessage = self.vari[0].COULD_NOT_MOVE_TO_NEXT_NC_STATUS;
                     }
                     angular.element( '#warningMessNcDisp' ).modal( 'show' );
                 } else {
+                    if(data.message == "IP_MOD_LINK_CAN_NOT_BE_COMPLETED"){
+                        this.ncScope.$emit("SET_WARNING_MESS",this.vari[0].IP_MOD_LINK_CAN_NOT_BE_COMPLETED);
+                        angular.element('#warningMess').modal('show'); 
+                    }
                     if ( data.isCreateApprovalGroup ) {
                         self.isCreateApprovalGroup = data.isCreateApprovalGroup;
                         openPersonApprovalGroupModal( this, "NC_APPROVALS" );

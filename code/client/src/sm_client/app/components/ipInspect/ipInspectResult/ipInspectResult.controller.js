@@ -1831,6 +1831,11 @@ class IpInspectResultController extends IpInspectController {
     }
 
     generateNC () {
+
+        if ( this.ncTypeListGridData.length > 1 ) {
+            let ncTypes = gridGetSelectedRowKeys( this.ncTypeListGridContainer );
+            this.selectedNcType = ncTypes[0];
+        }
         $log.info( 'Selected Criteria: ', this.selectedCriteria );
         //Get each criteria as a NC Defect letter. Serialized may have multiple rows per criteria/defect
         let prevCrit = {};
