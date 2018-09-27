@@ -20,12 +20,15 @@
     <mapping resource="com/tiptech/tipqadatamodel/domain/AcIdsBum.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/AcIdsBumAudit.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/AcIds.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/AcPersonnelTitle.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/TmWorkShift.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/AcIdCountryCodeRel.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/AcIdCountryCodeRelAudit.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/AcPwadmin.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/AcIdsAudit.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/GBusinessUnit.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/AcIdSecgrpRel.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/AcIdSecgrpRelAudit.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/AcSecurityGroup.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/AcIdSupplierRel.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/AcIdSupplierRelAudit.hbm.xml"/>
@@ -318,6 +321,7 @@
     <mapping resource="com/tiptech/tipqadatamodel/domain/DmDocumentHist.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/GSecToDmType.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/GProjectIdRel.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/GProjectIdRelAudit.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/GDmItemMasterRel.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/DmChildDocs.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/DmChildDocsHist.hbm.xml"/>
@@ -347,7 +351,7 @@
     <mapping resource="com/tiptech/tipqadatamodel/domain/GPnToOperation.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/GStandardDisp.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/GCountryCode.hbm.xml"/>
-     <mapping resource="com/tiptech/tipqadatamodel/domain/GItemMasterHoldAudit.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/GItemMasterHoldAudit.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/GComplaintCode.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/ConditionalFormat.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/ConditionalField.hbm.xml"/>

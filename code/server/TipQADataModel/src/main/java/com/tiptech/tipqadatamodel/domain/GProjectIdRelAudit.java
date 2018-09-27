@@ -1,3 +1,4 @@
+// LINT_TAG 28695A8F3A4E2AC77B2397D9D0C0D89074B5058892D8AF6A399E5057AD72E8E6
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -35,7 +36,16 @@ public class GProjectIdRelAudit  implements java.io.Serializable {
        this.whoModified = whoModified;
        this.recordStatus = recordStatus;
     }
-   
+
+    public GProjectIdRelAudit(GProjectIdRel gProjectIdRel) {
+        this.loginid = gProjectIdRel.getLoginid();
+        this.businessUnit = gProjectIdRel.getBusinessUnit();
+        this.project = gProjectIdRel.getProject();
+        this.dateModified = gProjectIdRel.getDateModified();
+        this.whoModified = gProjectIdRel.getWhoModified();
+        this.recordStatus = gProjectIdRel.getRecordStatus();
+    }
+
     public long getGProjectIdRelAuditPk() {
         return this.GProjectIdRelAuditPk;
     }

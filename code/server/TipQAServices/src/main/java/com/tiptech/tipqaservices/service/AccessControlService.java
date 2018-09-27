@@ -1,15 +1,25 @@
-// LINT_TAG CB314C39A85E44BF0B3DC446BCA138A24D60662DC85B23AA26D6504F7166FBC9
+// LINT_TAG E27568977C5C4DEB93188B57DD6B3CFA67B1A0362033627E233849FB325BBB23
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
+import com.tiptech.tipqadatamodel.dao.CustomerDAO;
 import java.util.List;
 import com.tiptech.tipqadatamodel.domain.AcIdCountryCodeRel;
+import com.tiptech.tipqadatamodel.domain.AcIdSecgrpRel;
 import com.tiptech.tipqadatamodel.domain.AcIds;
 import com.tiptech.tipqadatamodel.domain.AcIdsBum;
+import com.tiptech.tipqadatamodel.domain.AcPersonnelTitle;
 import com.tiptech.tipqadatamodel.domain.GCountryCode;
+import com.tiptech.tipqadatamodel.domain.GCustomer;
+import com.tiptech.tipqadatamodel.domain.GDepartments;
+import com.tiptech.tipqadatamodel.domain.TmWorkShift;
 import com.tiptech.tipqadatamodel.dto.AcIdsDTO;
+import com.tiptech.tipqadatamodel.dto.CurrentBusinessUnitDTO;
+
+import com.tiptech.tipqadatamodel.domain.GProjectIdRelAudit;
 import com.tiptech.tipqadatamodel.dto.LoginIdDTO;
 import com.tiptech.tipqadatamodel.dto.LoginIdExportLicenseDTO;
+import com.tiptech.tipqadatamodel.dto.LoginIdMassUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.LoginIdQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.LoginIdQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.LoginIdSupplierAccessBusinessUnitDTO;
@@ -20,19 +30,31 @@ import com.tiptech.tipqaservices.dto.SaveLoginIdRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveLoginIdResponseDTO;
 import static java.util.Objects.isNull;
 import com.tiptech.tipqadatamodel.dto.LoginIdSupplierAccessDTO;
+import com.tiptech.tipqadatamodel.dto.SaveLoginIdSecurityGroupListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.SaveLoginIdSecurityGroupRequest;
 import com.tiptech.tipqaservices.dto.LoginIdSecurityGroupListResponseDTO;
-import com.tiptech.tipqaservices.dto.BaseLoginIdRequestDTO;
-import com.tiptech.tipqaservices.dto.LoginIdExportLicenseResponseDTO;
-import com.tiptech.tipqaservices.dto.LoginIdSecurityGroupListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.LoginIdSupplierAccessHistoryDTO;
-import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqadatamodel.dto.ProjectAccessBusinessUnitDTO;
+import com.tiptech.tipqadatamodel.dto.ProjectAccessLoginIdDTO;
+import com.tiptech.tipqaservices.dto.BaseLoginIdRequestDTO;
+import com.tiptech.tipqaservices.dto.DeleteLoginIdProjectAccessRequestDTO;
 import com.tiptech.tipqaservices.dto.DeleteLoginIdSupplierAccessRequestDTO;
+import com.tiptech.tipqaservices.dto.LoginIdExportLicenseResponseDTO;
+import com.tiptech.tipqaservices.dto.LoginIdProjectAccessAllBusinessUnitsResponseDTO;
+import com.tiptech.tipqaservices.dto.LoginIdProjectAccessHistoryResponseDTO;
+import com.tiptech.tipqaservices.dto.LoginIdProjectAccessResponseDTO;
+import com.tiptech.tipqaservices.dto.LoginIdProjectAccessSaveRequestDTO;
+import com.tiptech.tipqaservices.dto.LoginIdProjectAllowOrDenyRequestDTO;
+import com.tiptech.tipqaservices.dto.LoginIdSecurityGroupListRequestDTO;
+import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.LoginIdSupplierAccessAllBusinessUnitsRequestDTO;
 import com.tiptech.tipqaservices.dto.LoginIdSupplierAccessAllBusinessUnitsResponseDTO;
 import com.tiptech.tipqaservices.dto.LoginIdSupplierAccessHistoryRequestDTO;
 import com.tiptech.tipqaservices.dto.LoginIdSupplierAccessHistoryResponseDTO;
 import com.tiptech.tipqaservices.dto.AcIdCountryCodeRelAuditResponseDTO;
 import com.tiptech.tipqaservices.dto.AcIdsAuditResponseDTO;
+import com.tiptech.tipqaservices.dto.AcIdsBumAuditResponseDTO;
 import com.tiptech.tipqaservices.dto.DeleteLoginIdRequestDTO;
 import com.tiptech.tipqaservices.dto.LoginIdSupplierAccessResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveOrUpdateLoginIdSupplierAccessRequestDTO;
@@ -43,10 +65,13 @@ import com.tiptech.tipqaservices.dto.SecurityGroupAllBusinessUnitsRequestDTO;
 import com.tiptech.tipqaservices.dto.SecurityGroupAuditTrailResponseDTO;
 import com.tiptech.tipqaservices.dto.SuccessDTO;
 import java.sql.SQLException;
+import java.util.ArrayList;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.stereotype.Service;
+
 import javax.inject.Singleton;
+
 import org.springframework.beans.factory.annotation.Autowired;
 
 @Service(value = "AccessControlService")
@@ -57,7 +82,7 @@ public class AccessControlService {
 
     @Autowired
     BusinessUnitService businessUnitService;
-    
+
     @Autowired
     AccessControlDAO accessControlDAO;
     
@@ -69,6 +94,9 @@ public class AccessControlService {
     
     @Autowired
     private UserInfo userInfo;
+    
+    @Autowired
+    private CustomerDAO customerDAO;
 
     public LoginIdQueryResponseDTO getLoginIdQueryResult(LoginIdQueryRequestDTO request) {
         LoginIdQueryResponseDTO response = new LoginIdQueryResponseDTO();
@@ -79,12 +107,12 @@ public class AccessControlService {
 
     public LoginIdSupplierAccessResponseDTO getLoginIdSupplierAccess(BaseLoginIdRequestDTO request) {
         String loginId = request.getLoginId();
-        String businessUnit = request.getBusinessUnit();
+        String businessUnit = userInfo.getBusinessUnit();
 
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(businessUnit);
 
         LoginIdSupplierAccessResponseDTO response = new LoginIdSupplierAccessResponseDTO();
-        List<LoginIdSupplierAccessDTO> loginIdSupplierAccessDTOs= accessControlDAO
+        List<LoginIdSupplierAccessDTO> loginIdSupplierAccessDTOs = accessControlDAO
                 .getLoginIdSupplierAccess(loginId, businessUnit, businessUnitList);
 
         response.setLoginIdSupplierAccessList(loginIdSupplierAccessDTOs);
@@ -99,7 +127,7 @@ public class AccessControlService {
         String loginid = request.getLoginId();
         String whoModified = userInfo.getLoginId();
         String supplier = request.getSupplier();
-        String businessUnit = request.getBusinessUnit();
+        String businessUnit = userInfo.getBusinessUnit();
         String isDefault = request.getIsDefault();
 
         LoginIdSupplierAccessDTO loginIdSupplierAccessDTO = accessControlDAO
@@ -120,7 +148,7 @@ public class AccessControlService {
     public LoginIdSupplierAccessHistoryResponseDTO getLoginIdSupplierAccessHistory
             (LoginIdSupplierAccessHistoryRequestDTO request) {
         String loginId = request.getLoginId();
-        String businessUnit = request.getBusinessUnit();
+        String businessUnit = userInfo.getBusinessUnit();
 
         LoginIdSupplierAccessHistoryResponseDTO response = new LoginIdSupplierAccessHistoryResponseDTO();
         List<LoginIdSupplierAccessHistoryDTO> loginIdSupplierAccessHistoryDTOS = accessControlDAO
@@ -132,7 +160,7 @@ public class AccessControlService {
     }
 
     public LoginIdSupplierAccessAllBusinessUnitsResponseDTO getLoginIdSupplierAccessAllBusinessUnits
-            (LoginIdSupplierAccessAllBusinessUnitsRequestDTO request) {
+            (LoginIdSupplierAccessAllBusinessUnitsRequestDTO request) throws Exception {
         String loginId = request.getLoginId();
 
         LoginIdSupplierAccessAllBusinessUnitsResponseDTO response = new LoginIdSupplierAccessAllBusinessUnitsResponseDTO();
@@ -144,11 +172,12 @@ public class AccessControlService {
     }
 
     public void setDefaultLoginIdSupplierAccess(SetDefaultLoginIdSupplierAccessRequestDTO request) throws Exception {
-        String acIdSupplierRelPk = request.getAcIdSupplierRelPk();
+        long acIdSupplierRelPk = request.getAcIdSupplierRelPk();
         String loginId = request.getLoginId();
-        String businessUnit = request.getBusinessUnit();
+        String businessUnit = userInfo.getBusinessUnit();
+        String whoModified = userInfo.getLoginId();
 
-        accessControlDAO.setDefaultLoginIdSupplierAccess(loginId, businessUnit, acIdSupplierRelPk);
+        accessControlDAO.setDefaultLoginIdSupplierAccess(loginId, businessUnit, acIdSupplierRelPk, whoModified);
     }
 
     public SecurityGroupAllBusinessUnitResponseDTO getLoginIdSecurityGroupListAllBusinessUnitsData(SecurityGroupAllBusinessUnitsRequestDTO request) {
@@ -159,13 +188,38 @@ public class AccessControlService {
 
     public SecurityGroupAuditTrailResponseDTO getLoginIdSecurityGroupListAuditTrailData(LoginIdSecurityGroupListRequestDTO request) {
         SecurityGroupAuditTrailResponseDTO response = new SecurityGroupAuditTrailResponseDTO();
-        response.setAuditTrail(accessControlDAO.getLoginIdSecurityGroupListAuditTrailData(request.getLoginId(), request.getBusinessUnit()));
+        response.setAuditTrail(accessControlDAO.getLoginIdSecurityGroupListAuditTrailData(request.getLoginId(), userInfo.getBusinessUnit()));
         return response;
     }
 
     public LoginIdSecurityGroupListResponseDTO getLoginIdSecurityGroupListData(LoginIdSecurityGroupListRequestDTO request) {
         LoginIdSecurityGroupListResponseDTO response = new LoginIdSecurityGroupListResponseDTO();
-        response.setSecurityGroupList(accessControlDAO.getLoginIdSecurityGroupListData(request.getLoginId(), request.getBusinessUnit()));
+        response.setSecurityGroupList(accessControlDAO.getLoginIdSecurityGroupListData(request.getLoginId(), userInfo.getBusinessUnit()));
+        return response;
+    }
+    
+    public SaveLoginIdSecurityGroupListResponseDTO saveLoginIdSecurityGroupListData(SaveLoginIdSecurityGroupRequest request) throws SQLException {
+        SaveLoginIdSecurityGroupListResponseDTO response = new SaveLoginIdSecurityGroupListResponseDTO();
+        
+        List<AcIdSecgrpRel> deletedSecurityGroups = request.getDeletedSecurityGroups();
+        for (AcIdSecgrpRel group : deletedSecurityGroups) {
+            group.setDateModified(dateUtils.getCurrentDBDate());
+            group.setWhoModified(userInfo.getLoginId());
+        }
+        
+        List<AcIdSecgrpRel> insertedSecurityGroups = request.getInsertedSecurityGroups();
+        for (AcIdSecgrpRel group : insertedSecurityGroups) {
+            group.setDateModified(dateUtils.getCurrentDBDate());
+            group.setWhoModified(userInfo.getLoginId());
+        }
+        
+        List<AcIdSecgrpRel> updatedSecurityGroups = request.getUpdatedSecurityGroups();
+        for (AcIdSecgrpRel group : updatedSecurityGroups) {
+            group.setDateModified(dateUtils.getCurrentDBDate());
+            group.setWhoModified(userInfo.getLoginId());
+        }
+            
+        response = accessControlDAO.saveLoginIdSecurityGroupListData(request);
         return response;
     }
 
@@ -183,8 +237,52 @@ public class AccessControlService {
             AcIdsDTO acIdsDTO = new AcIdsDTO();
             PropertyHelper.copyProperties(acIds, acIdsDTO, PropertyHelper.getNullPropertyNames(acIds));
             response.setAcIds(acIdsDTO);
+            AcIdsBum acIdsBum = accessControlDAO.getAcIdsBumByLoginIdAndBusinessUnit(request.getLoginid(), userInfo.getBusinessUnit());
+            if(acIdsBum != null) {
+                CurrentBusinessUnitDTO currentBusinessUnitDTO = new CurrentBusinessUnitDTO();
+                PropertyHelper.copyProperties(acIdsBum, currentBusinessUnitDTO, PropertyHelper.getNullPropertyNames(acIdsBum));
+                List<String> businessUnits = new ArrayList<>();
+                businessUnits.add(currentBusinessUnitDTO.getBusinessUnit());
+                
+                if(!StringHelper.isNullorEmpty(currentBusinessUnitDTO.getPersonnelTitle())) {
+                    AcPersonnelTitle acPersonelTitle = accessControlDAO.getPersonnelTitle(currentBusinessUnitDTO.getPersonnelTitle(), businessUnits);
+                    if(acPersonelTitle != null) {
+                        currentBusinessUnitDTO.setPersonnelTitleDescription(acPersonelTitle.getPersonnelTitleDesc());
+                    }
+                }
+                
+                if(!StringHelper.isNullorEmpty(currentBusinessUnitDTO.getSupervisor())) {
+                    AcIds supervisor = accessControlDAO.getLoginId(currentBusinessUnitDTO.getSupervisor());
+                    if(supervisor != null) {
+                        currentBusinessUnitDTO.setSupervisorFirstName(supervisor.getFirstname());
+                        currentBusinessUnitDTO.setSupervisroLastName(supervisor.getLastname());
+                    }
+                }
+                
+                if(!StringHelper.isNullorEmpty(currentBusinessUnitDTO.getDeptNum())) {
+                    GDepartments gDepartment = accessControlDAO.getDepartmentByDepartmentNumber(currentBusinessUnitDTO.getDeptNum(), businessUnits);
+                    if(gDepartment != null) {
+                        currentBusinessUnitDTO.setDeptNumDescription(gDepartment.getDeptName());
+                    }
+                }
+                
+                if(!StringHelper.isNullorEmpty(currentBusinessUnitDTO.getWorkShift())) {
+                    TmWorkShift tmWorkShift = accessControlDAO.getTmWorkShift(currentBusinessUnitDTO.getWorkShift(), businessUnits);
+                    if(tmWorkShift != null) {
+                        currentBusinessUnitDTO.setWorkShiftDescription(tmWorkShift.getWorkShiftDesc());
+                    }
+                }
+                
+                if(!StringHelper.isNullorEmpty(currentBusinessUnitDTO.getRestrictCustomer())) {
+                    GCustomer gCustomer = customerDAO.getCustomerRecord(currentBusinessUnitDTO.getRestrictCustomer(), businessUnits);
+                    if(gCustomer != null) {
+                        currentBusinessUnitDTO.setRestrictCustomerName(gCustomer.getCustomerName());
+                    }
+                }
+                response.setCurrentBusinessUnit(currentBusinessUnitDTO);
+            }
+            response.setCountryCodeList(accessControlDAO.getCountryCodeByLoginId(request.getLoginid()));
         }
-        response.setCountryCodeList(accessControlDAO.getCountryCodeByLoginId(request.getLoginid()));
         return response;
     }
     
@@ -216,7 +314,7 @@ public class AccessControlService {
                 }
 
                 if(acIdsDTO.isAcIdsCommentTextUpdated()) {
-                    acIdsToSave.setCommentsMtsn(memoService.saveMemo("SN", acIdsToSave.getDfltBusinessUnit(), acIdsDTO.getAcIdsCommentText(), acIdsToSave.getCommentsMtsn()));
+                    acIdsToSave.setCommentsMtsn(memoService.saveMemo("SN", userInfo.getBusinessUnit(), acIdsDTO.getAcIdsCommentText(), acIdsToSave.getCommentsMtsn()));
                 }
 
                 acIdsToSave.setDateModified(dateUtils.getCurrentDBDate());
@@ -251,37 +349,24 @@ public class AccessControlService {
             }
 
             //Save AcIdsBUM
-            if(createNew) {
+            if(request.getCurrentBusinessUnit() != null) {
                 AcIdsBum acIdsBum = new AcIdsBum();
-                acIdsBum.setLoginid(acIdsToSave.getLoginid());
-                acIdsBum.setBusinessUnit(acIdsToSave.getDfltBusinessUnit());
-                acIdsBum.setAmTrace("F");
-                acIdsBum.setCaTrace("F");
-                acIdsBum.setIpTrace("F");
-                acIdsBum.setGtTrace("F");
-                acIdsBum.setNcTrace("F");
-                acIdsBum.setRiTrace("F");
-                acIdsBum.setSnTrace("F");
-                acIdsBum.setSpcTrace("F");
-                acIdsBum.setSrTrace("F");
-                acIdsBum.setShowPartCost("F");
-                acIdsBum.setProjectAccess("D");
-                acIdsBum.setAllowBuAccess("T");
-                acIdsBum.setPwRevalidTime(0);
-                acIdsBum.setPrintPartCost("F");
-                acIdsBum.setChTrace("F");
-                acIdsBum.setTmTrace("F");
-                acIdsBum.setRevision(1);
-                acIdsBum.setAcTrace("F");
-                acIdsBum.setDmTrace("F");
-                acIdsBum.setPsTrace("F");
-                acIdsBum.setSprTrace("F");
-                acIdsBum.setSfeTrace("F");
-                acIdsBum.setWebAdministrator("F");
+                CurrentBusinessUnitDTO currentBusinessUnitDTO = request.getCurrentBusinessUnit();
+                if(currentBusinessUnitDTO.isCommentTextUpdated()) {
+                    currentBusinessUnitDTO.setCommentsMtsn(memoService.saveMemo("SN", userInfo.getBusinessUnit(), currentBusinessUnitDTO.getCommentText(), currentBusinessUnitDTO.getCommentsMtsn()));
+                }
+                PropertyHelper.copyProperties(currentBusinessUnitDTO, acIdsBum, PropertyHelper.getNullPropertyNames(currentBusinessUnitDTO));
+                createNew = currentBusinessUnitDTO.getAcIdsBumPk() == 0;
+                if(createNew) {
+                    acIdsBum.setLoginid(request.getLoginid());
+                    acIdsBum.setProjectAccess("D");
+                }
+                acIdsBum.setRevision(acIdsBum.getRevision() + 1);
                 acIdsBum.setDateRevised(dateUtils.getCurrentDBDate());
                 acIdsBum.setRevisedBy(userInfo.getLoginId());
-
-                accessControlDAO.saveOrUpdateAcIdsBum(acIdsBum, true);
+                accessControlDAO.saveOrUpdateAcIdsBum(acIdsBum, createNew);
+                PropertyHelper.copyProperties(acIdsBum, currentBusinessUnitDTO, PropertyHelper.getNullPropertyNames(acIdsBum));
+                response.setCurrentBusinessUnit(currentBusinessUnitDTO);
             }
         }
         
@@ -310,6 +395,10 @@ public class AccessControlService {
         return response;
     }
     
+    public void massUpdateAcIdsBum(LoginIdMassUpdateRequestDTO request) throws Exception {
+        accessControlDAO.massUpdateAcIdsBum(request, userInfo.getLoginId());
+    }
+    
     public SuccessDTO clearFailedLoginCount(LoginIdRequestDTO request) {
         SuccessDTO response = new SuccessDTO();
         AcIds acIds = accessControlDAO.getLoginId(request.getLoginid());
@@ -329,5 +418,70 @@ public class AccessControlService {
         AcIdsAuditResponseDTO response = new AcIdsAuditResponseDTO();
         response.setAcIdsAuditList(accessControlDAO.getLoginIdAuditByLoginId(request.getLoginid()));
         return response;
+    }
+    
+    public AcIdsBumAuditResponseDTO getCurrentBusinessUnitAuditTrail(LoginIdRequestDTO request) {
+        AcIdsBumAuditResponseDTO response = new AcIdsBumAuditResponseDTO();
+        response.setAcIdsBumAuditList(accessControlDAO.getCurrentBusinessUnitAuditTrail(request.getLoginid(), userInfo.getBusinessUnit()));
+        return response;
+    }
+
+    public LoginIdProjectAccessResponseDTO getLoginIdProjectAccess(BaseLoginIdRequestDTO request) {
+        String loginId = request.getLoginId();
+        String businessUnit = userInfo.getBusinessUnit();
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(businessUnit);
+
+        LoginIdProjectAccessResponseDTO response = new LoginIdProjectAccessResponseDTO();
+        List<ProjectAccessLoginIdDTO> projectAccessLoginIdDTOList = accessControlDAO
+                .getLoginIdProjectAccess(loginId, businessUnit, businessUnitList);
+
+        response.setProjectAccessLoginIdList(projectAccessLoginIdDTOList);
+        return response;
+    }
+
+    public LoginIdProjectAccessHistoryResponseDTO getLoginIdProjectAccessHistory(BaseLoginIdRequestDTO request) {
+        String loginId = request.getLoginId();
+
+        LoginIdProjectAccessHistoryResponseDTO response = new LoginIdProjectAccessHistoryResponseDTO();
+        List<GProjectIdRelAudit> loginIdSupplierAccessHistoryDTOS = accessControlDAO
+                .getLoginIdProjectAccessHistory(loginId);
+
+        response.setgProjectIdRelAuditList(loginIdSupplierAccessHistoryDTOS);
+
+        return response;
+    }
+
+    public LoginIdProjectAccessAllBusinessUnitsResponseDTO getLoginIdProjectAccessAllBusinessUnits(BaseLoginIdRequestDTO request) {
+        String loginId = request.getLoginId();
+
+        LoginIdProjectAccessAllBusinessUnitsResponseDTO response = new LoginIdProjectAccessAllBusinessUnitsResponseDTO();
+        List<ProjectAccessBusinessUnitDTO> projectAccessBusinessUnitDTOList = accessControlDAO
+                .getLoginIdProjectAccessAllBusinessUnits(loginId);
+
+        response.setProjectAccessBusinessUnitList(projectAccessBusinessUnitDTOList);
+        return response;
+    }
+
+    public void deleteLoginIdProjectAccess(DeleteLoginIdProjectAccessRequestDTO request) throws Exception {
+        Long gProjectIdRelPk = request.getgProjectIdRelPk();
+        String whoModified = userInfo.getLoginId();
+
+        accessControlDAO.deleteLoginIdProjectAccess(gProjectIdRelPk, whoModified);
+    }
+
+    public void saveLoginIdProjectAccess(LoginIdProjectAccessSaveRequestDTO request) throws Exception {
+        String loginId = request.getLoginId();
+        String businessUnit = userInfo.getBusinessUnit();
+        String project = request.getProject();
+        String whoModified = userInfo.getLoginId();
+
+        accessControlDAO.saveLoginIdProjectAccess(loginId, businessUnit, project, whoModified);
+    }
+
+    public void allowOrDenyProjects(LoginIdProjectAllowOrDenyRequestDTO request) throws Exception {
+        List<String> projects = request.getProjects();
+        String allowOrDeny = request.getAllowOrDeny();
+
+        accessControlDAO.allowOrDenyProjects(projects, allowOrDeny);
     }
 }

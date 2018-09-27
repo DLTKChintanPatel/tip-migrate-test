@@ -1,4 +1,4 @@
-// LINT_TAG 400456CB514D020236C3A6B09E82CC697C2EB319A707E9F34764AA741C6C0EE7
+// LINT_TAG C5486AC82C699043E78ADD5FA50893D51F15F604DEDAC68A96E20598F79720F3
 package com.tiptech.tipqadatamodel.dto;
 
 import java.util.Date;
@@ -13,7 +13,8 @@ public class LoginIdQueryRequestDTO {
     private String inspStampId;
     private String email;
     private String dfltBusinessUnit;
-    private Date lastLoggedInDate;
+    private Date lastLoggedInDateFrom;
+    private Date lastLoggedInDateTo;
     private Long failedLogins;
     private Long departmentNumber;
     private String supervisorId;
@@ -64,10 +65,6 @@ public class LoginIdQueryRequestDTO {
 
     public void setDfltBusinessUnit(String dfltBusinessUnit) {
         this.dfltBusinessUnit = dfltBusinessUnit;
-    }
-
-    public void setLastLoggedInDate(Date lastLoggedInDate) {
-        this.lastLoggedInDate = lastLoggedInDate;
     }
 
     public void setFailedLogins(Long failedLogins) {
@@ -142,10 +139,6 @@ public class LoginIdQueryRequestDTO {
         return dfltBusinessUnit;
     }
 
-    public Date getLastLoggedInDate() {
-        return lastLoggedInDate;
-    }
-
     public Long getFailedLogins() {
         return failedLogins;
     }
@@ -184,5 +177,21 @@ public class LoginIdQueryRequestDTO {
 
     public String getProject() {
         return project;
+    }
+
+    public Date getLastLoggedInDateFrom() {
+        return lastLoggedInDateFrom;
+    }
+
+    public void setLastLoggedInDateFrom(Date lastLoggedInDateFrom) {
+        this.lastLoggedInDateFrom = lastLoggedInDateFrom;
+    }
+
+    public Date getLastLoggedInDateTo() {
+        return lastLoggedInDateTo;
+    }
+
+    public void setLastLoggedInDateTo(Date lastLoggedInDateTo) {
+        this.lastLoggedInDateTo = lastLoggedInDateTo;
     }
 }

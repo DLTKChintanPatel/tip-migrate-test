@@ -1,4 +1,4 @@
-// LINT_TAG 179819E1F507FD932956215D30462417CB48F932D262B990B772CFE6B7B86EB6
+// LINT_TAG 102FF775F00426A30D41E935F8E15E73F60F69CD4961B4E8B66613AEAF73B035
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.ContractProgramRelDeleteRequestDTO;
@@ -9,6 +9,7 @@ import com.tiptech.tipqadatamodel.dto.DefectListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FactoryListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FactoryListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FactoryOperationDataResponseDTO;
+import com.tiptech.tipqadatamodel.dto.NcListEscalationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcTaskPlanTaskCodeTemplateSaveRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcTaskPlanTaskCodeTemplatelDeleteRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcTaskPlanTemplateNameDeleteRequestDTO;
@@ -39,6 +40,7 @@ import com.tiptech.tipqaservices.dto.FactoryDispositionCommentDataResponseDTO;
 import com.tiptech.tipqaservices.dto.FactoryDispositionCommentRelSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.FactoryOperationRelDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.FactoryOperationRelSaveRequestDTO;
+import com.tiptech.tipqaservices.dto.NonconformListResponseDTO;
 import com.tiptech.tipqaservices.dto.ProcessDefectDataResponseDTO;
 import com.tiptech.tipqaservices.dto.ProcessDefectRelDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.ProcessDefectRelSaveRequestDTO;
@@ -61,8 +63,10 @@ import com.tiptech.tipqaservices.dto.ProjectProgramDataResponseDTO;
 import com.tiptech.tipqaservices.dto.ProjectProgramRelDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.ProjectProgramRelSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveDayOfWeekRequestDTO;
+import com.tiptech.tipqaservices.dto.SaveEscalationDataRequestDTO;
 import com.tiptech.tipqaservices.dto.TemplateNameListRequestDTO;
 import com.tiptech.tipqaservices.service.NonconformanceGeneralService;
+import static java.util.Objects.isNull;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -928,5 +932,40 @@ public class NonconformanceGeneralController {
         }
         return response;
     }
+    
+    @RequestMapping(value = "/ncGeneral/getNcListForEsca", method = RequestMethod.PUT)
+    public @ResponseBody
+    NonconformListResponseDTO getNcListForEsca(@RequestBody NcListEscalationRequestDTO req) {
+        NonconformListResponseDTO response = null;
+        try {
+            if (req.getBusinessUnit() != null) {
+                response = nonconformanceGeneralService.getNcListForEsca(req);
+            }
+        } catch (Exception e) {
+            response = new NonconformListResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/ncGeneral/saveEscalationData", method = RequestMethod.PUT)
+    public @ResponseBody
+    NonconformListResponseDTO saveEscalationData(@RequestBody SaveEscalationDataRequestDTO req) {
+        NonconformListResponseDTO response = null;
+        try {
+            if (!isNull(req.getNonconform())) {
+                response = nonconformanceGeneralService.saveEscalationData(req);
+            }
+        } catch (Exception e) {
+            response = new NonconformListResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
 
 }

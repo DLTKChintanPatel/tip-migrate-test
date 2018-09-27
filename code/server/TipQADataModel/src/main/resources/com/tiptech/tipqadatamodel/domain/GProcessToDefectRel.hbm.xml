@@ -21,6 +21,16 @@
         <comment>Defect Code: An alpha numeric user-defined code used throughout the system to denote the problem being documented.</comment>
       </column>
     </property>
+    <property name="dateModified" type="timestamp">
+      <column length="7" name="DATE_MODIFIED">
+        <comment>Date Revised: The date the revision was posted to the system.</comment>
+      </column>
+    </property>
+    <property name="whoModified" type="string">
+      <column length="8" name="WHO_MODIFIED">
+        <comment>Revised By: The Login ID of the person who made the revision.</comment>
+      </column>
+    </property>
     <property name="businessUnit" type="string">
       <column length="3" name="BUSINESS_UNIT" not-null="true">
         <comment>An alpha numeric user-defined code for the Business Unit utilized by the site. The Business Units defined will be marked to all transactions within the

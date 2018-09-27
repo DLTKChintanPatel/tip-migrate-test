@@ -1,4 +1,4 @@
-// LINT_TAG 39FE43FF6D261848441AD2721CEAC5B58E10C6F6AAFFA2FAB08AD338490E1BD5
+// LINT_TAG 3BAFD2756F438B530F2C66ADB225EA4482820972C77AD2C671785328E8E0735A
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAgeHours;
@@ -23,6 +23,7 @@ import com.tiptech.tipqadatamodel.domain.NcStdDspToFct;
 import com.tiptech.tipqadatamodel.domain.NcTaskCode;
 import com.tiptech.tipqadatamodel.domain.NcTaskPlanTemplateLower;
 import com.tiptech.tipqadatamodel.domain.NcTaskPlanTemplateUpper;
+import com.tiptech.tipqadatamodel.domain.Nonconform;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.NcGeneralContractDataDTO;
 import com.tiptech.tipqadatamodel.dto.NcGeneralDefectDataDTO;
@@ -31,9 +32,11 @@ import com.tiptech.tipqadatamodel.dto.NcGeneralFactoryDataDTO;
 import com.tiptech.tipqadatamodel.dto.NcGeneralProcessDataDTO;
 import com.tiptech.tipqadatamodel.dto.NcGeneralProgramDataDTO;
 import com.tiptech.tipqadatamodel.dto.NcGeneralProjectDataDTO;
+import com.tiptech.tipqadatamodel.dto.NcListEscalationRequestDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.util.ArrayList;
 import java.util.List;
+import static java.util.Objects.isNull;
 import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
@@ -490,7 +493,7 @@ public class NonconformanceGeneralDAO extends BaseDAO{
         if (!StringHelper.isNullorEmpty(factoryDesc)) {
             sql.append(" WHERE FACTORY_DESC = :factoryDesc \n");
         }
-        sql.append(" AND (BUSINESS_UNIT IN :businessUnit) \n");
+        sql.append(" AND (BUSINESS_UNIT IN (:businessUnit)) \n");
         sql.append(" AND (R_STATUS = 'A') \n");
         sql.append(" ORDER BY FACTORY_CODE \n");
 
@@ -1043,6 +1046,50 @@ public class NonconformanceGeneralDAO extends BaseDAO{
             tx.setTimeout(1000);
 
             session.saveOrUpdate(gAgeHours);
+            tx.commit();
+            session.close();
+
+        } catch (Exception e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            session.close();
+            throw e;
+        }
+
+    }
+    
+    public List<Nonconform> getNonconformanceList(NcListEscalationRequestDTO request, List<String> ncTypeList) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(Nonconform.class);
+        if (!StringHelper.isNullorEmpty(request.getNcType())) {
+            cr.add(Restrictions.eq("ncType", request.getNcType()));
+        }else{
+            cr.add(Restrictions.in("ncType", ncTypeList));
+        }
+        if (!StringHelper.isNullorEmpty(request.getNcnumber())) {
+            cr.add(Restrictions.eq("ncnumber", request.getNcnumber()));
+        }
+        if (request.getSelectedNcStatus().size() > 0) {
+            cr.add(Restrictions.in("ncStatus", request.getSelectedNcStatus()));
+        }
+        if (!isNull(request.getNextEscDate())) {
+            cr.add(Restrictions.eq("nextEscDate", request.getNextEscDate()));
+        }
+        cr.add(Restrictions.eq("businessUnit", request.getBusinessUnit()));
+        List<Nonconform> ncRecord = cr.list();
+        return ncRecord;
+    }
+    
+    public void saveEscalationData(Nonconform nonconform) {
+
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+
+            session.saveOrUpdate(nonconform);
             tx.commit();
             session.close();
 
