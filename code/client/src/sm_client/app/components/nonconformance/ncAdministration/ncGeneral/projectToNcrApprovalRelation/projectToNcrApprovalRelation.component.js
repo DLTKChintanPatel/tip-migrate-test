@@ -1,4 +1,4 @@
-// LINT_TAG 9E58A81EE0FB2129A79125BFCDFA242006C5054AA55B47D7E814623A1E830F2B
+// LINT_TAG F6A20DC5C74917D5B95ABF665D69D9F5E80847DE7E808EB285F15194ED4EE2DF
 'use strict';
 import template from './projectToNcrApprovalRelation.html!text';
 import controller from './projectToNcrApprovalRelationState.controller';

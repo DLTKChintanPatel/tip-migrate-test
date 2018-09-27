@@ -1,4 +1,4 @@
-// LINT_TAG E4CF40EDFA98BD05FBE1A877062D5E16D4792A67DAD967BBE8575EF21D7DE571
+// LINT_TAG 8CA1F240B3CD3EE3DE4F8037D2DC2D34BBC3938CE6C8ACDA150355553BC84FF7
 'use strict';
 import template from './processToDefectRelation.html!text';
 import controller from './processToDefectRelationState.controller';

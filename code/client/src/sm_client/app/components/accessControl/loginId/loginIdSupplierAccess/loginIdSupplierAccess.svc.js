@@ -1,4 +1,4 @@
-// LINT_TAG F86E0F950E69E0C8C503B43BE76A9885DF872E7CD6B85B5B2E88636F374CBDDF
+// LINT_TAG EC8CA2CD6D044024DEEF1CB1759D5B2595F191608CC5D9AB04B62BFF7408B77B
 'use strict';
 
 class loginIdSupplierAccessService {
@@ -150,6 +150,33 @@ class loginIdSupplierAccessService {
         return this.dataService
             .getLoginIdSupplierAccessAllBusinessUnits(params)
             .then(result => result.data);
+    }
+
+    addSupplierAccess(newSupplierAccessList) {
+        const promises = newSupplierAccessList.map(supplierAccess => {
+            return this.dataService.addLoginIdSupplierAccess({
+                loginId: supplierAccess.loginId,
+                businessUnit: supplierAccess.businessUnit,
+                supplier: supplierAccess.supplier,
+                isDefault: supplierAccess.isDefault
+            });
+        });
+
+        return Promise.all(promises);
+    }
+
+    deleteSupplierAccess(deletedSupplierAccessList) {
+        const promises = deletedSupplierAccessList.map(supplierAccess => {
+            return this.dataService.deleteLoginIdSupplierAccess({
+                acIdSupplierRelPk: supplierAccess.acIdSupplierRelPk
+            });
+        });
+
+        return Promise.all(promises);
+    }
+
+    setDefaultLoginIdSupplierAccess(currentDefaultSupplierData) {
+        return this.dataService.setDefaultLoginIdSupplierAccess(currentDefaultSupplierData);
     }
 
 

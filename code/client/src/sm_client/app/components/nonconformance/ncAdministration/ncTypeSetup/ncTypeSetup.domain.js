@@ -1,4 +1,4 @@
-// LINT_TAG 8FB8825883A2894067DD5E8E8CB8E3C68BEEF6A187C3242417B3A9D726853DF7
+// LINT_TAG FC1D1DD17129D9019EF7E69ECEB9E56D13304801E5BA0559DC2D65AEBF2F729A
 'use strict';
 import $log from 'hlog';
 import Enums from '../../../common/enums';
@@ -184,7 +184,7 @@ class ncTypeSetupDomain{
             "srCauseCodeUsedFromTab": "D",
             "customerNumberValidate": "O",
             "lockCustomerNumber": "F",
-            "resetEscIfReassign": "T",
+            "resetEscIfReassign": "F",
             "appliesToMultipleNc": "F",
             "useContractToLocation": "F",
             "useContractToProgram": "F",
@@ -360,7 +360,7 @@ class ncTypeSetupDomain{
             "mustEnterInvestigation": "N",
             "editInvestOnCreateTab": "F",
             "editInvestOnDispTab": "F",
-            "editLocationCodeWoReverse": "T",
+            "editLocationCodeWoReverse": "F",
             "enableApprovalRelation": "F",
             "enableNcHold": "F",
             "activateOutboundWorkflow": "F",

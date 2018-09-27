@@ -1,4 +1,4 @@
-// LINT_TAG F796596DE827EFDE2A650E98AF2DB698062564C89BB10CCEB12BCC97B2EF3C50
+// LINT_TAG 6FFE7D1F10D7049FA665DCBA898FB329443C55D5BEB863FE538B9AA5313448E6
 'use strict';
 import $log from 'hlog';
 import MenuItemAccessController from '../menuItemAccess.controller';
@@ -164,7 +164,8 @@ class MenuItemAccessDetailsController extends MenuItemAccessController {
         };
         this.menuItemAccessDetailsService.saveMenuItemAccessList(params).then(data => {
             if (data.message) {
-                this.warningMessage = data.message;
+                this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                angular.element('#warningModal').modal('show');
             } else {
                 if (data.moduleAccessChanges) {
                     this.updateModuleAccessKey(data.moduleAccessChanges);
@@ -188,7 +189,8 @@ class MenuItemAccessDetailsController extends MenuItemAccessController {
         };
         this.menuItemAccessDetailsService.getMenuItemAccessList(params).then(data => {
             if (data.message) {
-                this.warningMessage = data.message;
+                this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                angular.element('#warningModal').modal('show');
             } else {
                 if (data.menuItemAccessList) {
                     this.menuItemAccessGridData = this.buildHierarchyList(data.menuItemAccessList);

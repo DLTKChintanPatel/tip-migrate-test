@@ -1,4 +1,4 @@
-// LINT_TAG FC5ED707419E3E9D4C7D043365A39ACB42B09988E7569B8343D14FCE3D9B681E
+// LINT_TAG A28D1F2432B8D45C6A1B59209BFD4187BEE5E07F3D37AA64ADD46999879AF903
 'use strict';
 import $log from 'hlog';
 import factoryToDispositionRelationController from '../factoryToDispositionRelation.controller';
@@ -213,8 +213,9 @@ class factoryToDispositionRelationResultController extends factoryToDispositionR
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
             "mode": 'cell',
-            "allowUpdating": true,
+            "allowUpdating": 'vm.gridcanedit',
         };
+        
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady', e);
             var keys = e.component.getSelectedRowKeys();
@@ -247,7 +248,7 @@ class factoryToDispositionRelationResultController extends factoryToDispositionR
         };
 
         gridConfig.onCellClick = (e) => {
-            if (e.data && e.data.businessUnit != self.userData.businessUnit) {
+            if ((self.domain.screenIsViewOnly) || (e.data && e.data.businessUnit != self.userData.businessUnit)) {
                 self.disableDeleteButton = true;
                 e.component.columnOption("shortDesc", "allowEditing", false);
             } else {
@@ -288,7 +289,7 @@ class factoryToDispositionRelationResultController extends factoryToDispositionR
                         } else {
                             container.append(`${""} `);
                         }
-                        if (options.data.businessUnit == self.userData.businessUnit) {
+                        if (options.data.businessUnit == self.userData.businessUnit && !self.domain.screenIsViewOnly) {
                             container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right" ng-click="vm.openGridStandardDispositionFindForm(${options.rowIndex})"></i>`)(self.scope));
                         }
                     };
@@ -436,8 +437,13 @@ class factoryToDispositionRelationResultController extends factoryToDispositionR
     }
 
     getDispNotesData(data) {
-        this.dispCommentAttachSettings.attachmentGrp = data.attachmentGrp;
-        this.dispCommentNotes = data.memoText;
+        if (data) {
+            this.dispCommentAttachSettings.attachmentGrp = data.attachmentGrp;
+            this.dispCommentNotes = data.memoText;
+        } else {
+            this.dispCommentAttachSettings.attachmentGrp = 0;
+            this.dispCommentNotes = '';
+        }
     }
 
     updateText() {
