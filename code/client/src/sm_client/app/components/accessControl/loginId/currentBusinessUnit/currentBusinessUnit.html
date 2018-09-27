@@ -7,7 +7,7 @@
                         <input type="text" class="form-control" ng-model="vm.domain.currentBusinessUnitDetail.businessUnit" readonly>
                     </div>
                     <div class="col-sm-9 col-md-9">
-                        <div dx-check-box="{value: false}" ng-change="vm.countryCodeDataChanged()" ng-model="vm.domain.currentBusinessUnitDetail.allowBuAccessValue"></div>
+                        <div dx-check-box="{value: false}" ng-change="vm.currentBusinessUnitDataChanged()" ng-model="vm.domain.currentBusinessUnitDetail.allowBuAccessValue"></div>
                         <label class="wrap-lablel equal-margin" ng-attr-title="{{vm.vari[0].ALLOW_ACCESS_TO_CURRENT_BUSINESS_UNIT}}">{{vm.vari[0].ALLOW_ACCESS_TO_CURRENT_BUSINESS_UNIT}}</label>
                     </div>
                 </div>
@@ -39,68 +39,72 @@
                     <label class="wrap-lablel equal-margin">Allow user to Maintain Security Access to the following modules as checked: </label>
                     <div class="row">
                         <div class="col-sm-2 col-md-2">
-                            <div dx-check-box="{value: false}" ng-change="vm.countryCodeDataChanged()" ng-model="vm.domain.currentBusinessUnitDetail.acTraceValue"></div>
+                            <div dx-check-box="{value: false}" ng-change="vm.currentBusinessUnitDataChanged()" ng-model="vm.domain.currentBusinessUnitDetail.acTraceValue"></div>
                             <label>AC</label>
                         </div>
                         <div class="col-sm-2 col-md-2">
-                            <div dx-check-box="{value: false}" ng-change="vm.countryCodeDataChanged()" ng-model="vm.domain.currentBusinessUnitDetail.caTraceValue"></div>
+                            <div dx-check-box="{value: false}" ng-change="vm.currentBusinessUnitDataChanged()" ng-model="vm.domain.currentBusinessUnitDetail.caTraceValue"></div>
                             <label>CA</label>
                         </div>
                         <div class="col-sm-2 col-md-2">
-                            <div dx-check-box="{value: false}" ng-change="vm.countryCodeDataChanged()" ng-model="vm.domain.currentBusinessUnitDetail.gtTraceValue"></div>
+                            <div dx-check-box="{value: false}" ng-change="vm.currentBusinessUnitDataChanged()" ng-model="vm.domain.currentBusinessUnitDetail.gtTraceValue"></div>
                             <label>GT</label>
                         </div>
                         <div class="col-sm-2 col-md-2">
-                            <div dx-check-box="{value: false}" ng-change="vm.countryCodeDataChanged()" ng-model="vm.domain.currentBusinessUnitDetail.ncTraceValue"></div>
+                            <div dx-check-box="{value: false}" ng-change="vm.currentBusinessUnitDataChanged()" ng-model="vm.domain.currentBusinessUnitDetail.ncTraceValue"></div>
                             <label>NC</label>
                         </div>
                         <div class="col-sm-2 col-md-2">
-                            <div dx-check-box="{value: false}" ng-change="vm.countryCodeDataChanged()" ng-model="vm.domain.currentBusinessUnitDetail.snTraceValue"></div>
+                            <div dx-check-box="{value: false}" ng-change="vm.currentBusinessUnitDataChanged()" ng-model="vm.domain.currentBusinessUnitDetail.snTraceValue"></div>
                             <label>SN</label>
+                        </div>
+                        <div class="col-sm-2 col-md-2">
+                            <div dx-check-box="{value: false}" ng-change="vm.currentBusinessUnitDataChanged()" ng-model="vm.domain.currentBusinessUnitDetail.srTraceValue"></div>
+                            <label>SR</label>
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-sm-2 col-md-2">
-                            <div dx-check-box="{value: false}" ng-change="vm.countryCodeDataChanged()" ng-model="vm.domain.currentBusinessUnitDetail.srTraceValue"></div>
-                            <label>SR</label>
-                        </div>
-                        <div class="col-sm-2 col-md-2">
-                            <div dx-check-box="{value: false}" ng-change="vm.countryCodeDataChanged()" ng-model="vm.domain.currentBusinessUnitDetail.amTraceValue"></div>
+                            <div dx-check-box="{value: false}" ng-change="vm.currentBusinessUnitDataChanged()" ng-model="vm.domain.currentBusinessUnitDetail.amTraceValue"></div>
                             <label>AM</label>
                         </div>
                         <div class="col-sm-2 col-md-2">
-                            <div dx-check-box="{value: false}" ng-change="vm.countryCodeDataChanged()" ng-model="vm.domain.currentBusinessUnitDetail.chTraceValue"></div>
+                            <div dx-check-box="{value: false}" ng-change="vm.currentBusinessUnitDataChanged()" ng-model="vm.domain.currentBusinessUnitDetail.chTraceValue"></div>
                             <label>CH</label>
                         </div>
                         <div class="col-sm-2 col-md-2">
-                            <div dx-check-box="{value: false}" ng-change="vm.countryCodeDataChanged()" ng-model="vm.domain.currentBusinessUnitDetail.ipTraceValue"></div>
+                            <div dx-check-box="{value: false}" ng-change="vm.currentBusinessUnitDataChanged()" ng-model="vm.domain.currentBusinessUnitDetail.ipTraceValue"></div>
                             <label>IP</label>
                         </div>
                         <div class="col-sm-2 col-md-2">
-                            <div dx-check-box="{value: false}" ng-change="vm.countryCodeDataChanged()" ng-model="vm.domain.currentBusinessUnitDetail.riTraceValue"></div>
+                            <div dx-check-box="{value: false}" ng-change="vm.currentBusinessUnitDataChanged()" ng-model="vm.domain.currentBusinessUnitDetail.riTraceValue"></div>
                             <label>RI</label>
+                        </div>
+                        <div class="col-sm-2 col-md-2">
+                            <div dx-check-box="{value: false}" ng-change="vm.currentBusinessUnitDataChanged()" ng-model="vm.domain.currentBusinessUnitDetail.dmTraceValue"></div>
+                            <label>DM</label>
+                        </div>
+                        <div class="col-sm-2 col-md-2">
+                            <div dx-check-box="{value: false}" ng-change="vm.currentBusinessUnitDataChanged()" ng-model="vm.domain.currentBusinessUnitDetail.psTraceValue"></div>
+                            <label>PS</label>
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-sm-2 col-md-2">
-                            <div dx-check-box="{value: false}" ng-change="vm.countryCodeDataChanged()" ng-model="vm.domain.currentBusinessUnitDetail.spcTraceValue"></div>
-                            <label>SPC</label>
-                        </div>
-                        <div class="col-sm-2 col-md-2">
-                            <div dx-check-box="{value: false}" ng-change="vm.countryCodeDataChanged()" ng-model="vm.domain.currentBusinessUnitDetail.tmTraceValue"></div>
-                            <label>TM</label>
-                        </div>
-                        <div class="col-sm-2 col-md-2">
-                            <div dx-check-box="{value: false}" ng-change="vm.countryCodeDataChanged()" ng-model="vm.domain.currentBusinessUnitDetail.dmTraceValue"></div>
+                            <div dx-check-box="{value: false}" ng-change="vm.currentBusinessUnitDataChanged()" ng-model="vm.domain.currentBusinessUnitDetail.dmTraceValue"></div>
                             <label>DM</label>
                         </div>
                         <div class="col-sm-2 col-md-2">
-                            <div dx-check-box="{value: false}" ng-change="vm.countryCodeDataChanged()" ng-model="vm.domain.currentBusinessUnitDetail.psTraceValue"></div>
-                            <label>SQM</label>
+                            <div dx-check-box="{value: false}" ng-change="vm.currentBusinessUnitDataChanged()" ng-model="vm.domain.currentBusinessUnitDetail.psTraceValue"></div>
+                            <label>PS</label>
                         </div>
                         <div class="col-sm-2 col-md-2">
-                            <div dx-check-box="{value: false}" ng-change="vm.countryCodeDataChanged()" ng-model="vm.domain.currentBusinessUnitDetail.sfeTraceValue"></div>
+                            <div dx-check-box="{value: false}" ng-change="vm.currentBusinessUnitDataChanged()" ng-model="vm.domain.currentBusinessUnitDetail.sfeTraceValue"></div>
                             <label>SFE</label>
+                        </div>
+                        <div class="col-sm-2 col-md-2">
+                            <div dx-check-box="{value: false}" ng-change="vm.currentBusinessUnitDataChanged()" ng-model="vm.domain.currentBusinessUnitDetail.mdAccessValue"></div>
+                            <label>MD</label>
                         </div>
                     </div>
                 </div>
@@ -110,11 +114,11 @@
                     <label class="wrap-lablel equal-margin" ng-attr-title="{{vm.vari[0].PART}}">{{vm.vari[0].PART}}</label>
                     <div class="row">
                         <div class="col-sm-8 col-md-8 text-right">
-                            <div dx-check-box="{value: false}" ng-change="vm.countryCodeDataChanged()" ng-model="vm.domain.currentBusinessUnitDetail.showPartCostValue"></div>
+                            <div dx-check-box="{value: false}" ng-change="vm.currentBusinessUnitDataChanged()" ng-model="vm.domain.currentBusinessUnitDetail.showPartCostValue"></div>
                             <label>{{vm.vari[0].WHEN_VIEWING_A_SCREEN}}</label>
                         </div>
                         <div class="col-sm-8 col-md-8 text-right">
-                            <div dx-check-box="{value: false}" ng-change="vm.countryCodeDataChanged()" ng-model="vm.domain.currentBusinessUnitDetail.printPartCostValue"></div>
+                            <div dx-check-box="{value: false}" ng-change="vm.currentBusinessUnitDataChanged()" ng-model="vm.domain.currentBusinessUnitDetail.printPartCostValue"></div>
                             <label>{{vm.vari[0].WHEN_PRINTING_A_REPORT}}</label>
                         </div>
                     </div>
@@ -129,41 +133,41 @@
                             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].TITLE_OCCUPATION}}">{{vm.vari[0].TITLE_OCCUPATION}}</label>
                         </div>
                         <div class="col-sm-9 col-md-9" style="padding-left: 0;">
-                            <input type="text" class="form-control" ng-model="vm.domain.currentBusinessUnitDetail.personnelTitle">
+                            <input type="text" maxlength="40" class="form-control" ng-change="vm.currentBusinessUnitDataChanged()" ng-model="vm.domain.currentBusinessUnitDetail.personnelTitle">
                         </div>
                     </div>
                     <div class="row equal-margin">
                         <div class="col-sm-3 col-md-3 text-right">
                             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].SUPERVISOR_LOGIN_ID}}">{{vm.vari[0].SUPERVISOR_LOGIN_ID}}</label>
                         </div>
-                        <div class="col-sm-2 col-md-2" style="padding-left: 0;">
-                            <input type="text" class="form-control" ng-model="vm.domain.currentBusinessUnitDetail.supervisor">
+                        <div class="col-sm-2 col-md-2 has-feedback" style="padding-left: 0;">
+                            <input type="text" class="form-control" maxlength="8" ng-model="vm.domain.currentBusinessUnitDetail.supervisor"><span ng-click="vm.openLoginIdForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                         </div>
                         <div class="col-sm-1 col-md-1 text-right">
                             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].FIRST_NAME}}">{{vm.vari[0].FIRST_NAME}}</label>
                         </div>
                         <div class="col-sm-2 col-md-2" style="padding-left: 0;">
-                            <input type="text" class="form-control" ng-model="vm.domain.currentBusinessUnitDetail.supervisorFirstName">             
+                            <input type="text" class="form-control" ng-model="vm.domain.currentBusinessUnitDetail.supervisorFirstName" readonly>             
                         </div>
                         <div class="col-sm-1 col-md-1 text-right">
                             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].LAST_NAME}}">{{vm.vari[0].LAST_NAME}}</label>
                         </div>
                         <div class="col-sm-2 col-md-2" style="padding-left: 0;">
-                            <input type="text" class="form-control" ng-model="vm.domain.currentBusinessUnitDetail.supervisroLastName">
+                            <input type="text" class="form-control" ng-model="vm.domain.currentBusinessUnitDetail.supervisroLastName" readonly>
                         </div>
                     </div>
                     <div class="row equal-margin">
                         <div class="col-sm-3 col-md-3 text-right">
                             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DEPARTMENT_NUMBER}}">{{vm.vari[0].DEPARTMENT_NUMBER}}</label>
                         </div>
-                        <div class="col-sm-3 col-md-3" style="padding-left: 0;">
-                            <input type="text" class="form-control" ng-model="vm.domain.currentBusinessUnitDetail.deptNum">
+                        <div class="col-sm-3 col-md-3 has-feedback" style="padding-left: 0;">
+                            <input type="text" class="form-control" maxlength="20" ng-change="vm.currentBusinessUnitDataChanged()" ng-model="vm.domain.currentBusinessUnitDetail.deptNum"><span ng-click="vm.openDepartmentFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                         </div>
                         <div class="col-sm-1 col-md-1">
                             <label class="wrap-lablel" style="width:170px;">{{vm.vari[0].DESCRIPTION}}</label>
                         </div>
                         <div class="col-sm-5 col-md-5" style="padding-left: 0;">
-                            <input type="text" class="form-control" ng-model="vm.domain.currentBusinessUnitDetail.deptNumDescription">
+                            <input type="text" class="form-control" ng-model="vm.domain.currentBusinessUnitDetail.deptNumDescription" readonly>
                         </div>
                     </div>
                     <div class="row equal-margin">
@@ -177,7 +181,7 @@
                             <label class="wrap-lablel" style="width:170px;">{{vm.vari[0].DESCRIPTION}}</label>
                         </div>
                         <div class="col-sm-5 col-md-5" style="padding-left: 0;">
-                            <input type="text" class="form-control" ng-model="vm.domain.currentBusinessUnitDetail.workShiftDescription">
+                            <input type="text" class="form-control" ng-model="vm.domain.currentBusinessUnitDetail.workShiftDescription" readonly>
                         </div>
                     </div>
                     <div class="row equal-margin">
@@ -185,13 +189,13 @@
                             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].RESTRICT_ACCESS_TO_CUSTOMER}}">{{vm.vari[0].RESTRICT_ACCESS_TO_CUSTOMER}}</label>
                         </div>
                         <div class="col-sm-3 col-md-3" style="padding-left: 0;">
-                            <input type="text" class="form-control" ng-model="vm.domain.currentBusinessUnitDetail.restrictCustomer">
+                            <input type="text" class="form-control" maxlength="30" ng-model="vm.domain.currentBusinessUnitDetail.restrictCustomer">
                         </div>
                         <div class="col-sm-1 col-md-1">
                             <label class="wrap-lablel" style="width:170px;">{{vm.vari[0].NAME}}</label>
                         </div>
                         <div class="col-sm-5 col-md-5" style="padding-left: 0;">
-                            <input type="text" class="form-control" ng-model="vm.domain.currentBusinessUnitDetail.restrictCustomerName">
+                            <input type="text" class="form-control" ng-model="vm.domain.currentBusinessUnitDetail.restrictCustomerName" readonly>
                         </div>
                     </div>
                     <div class="row equal-margin">
@@ -199,13 +203,13 @@
                             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].PASSWORD_REVALIDATION_TIME}}">{{vm.vari[0].PASSWORD_REVALIDATION_TIME}}</label>
                         </div>
                         <div class="col-sm-1 col-md-1" style="padding-left: 0;">
-                            <input type="text" class="form-control" ng-model="vm.domain.currentBusinessUnitDetail.pwRevalidTime">
+                            <input type="text" class="form-control" ng-model="vm.domain.currentBusinessUnitDetail.pwRevalidTime" readonly>
                         </div>
                         <div class="col-sm-2 col-md-2 text-right">
                             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].UI_ADMINISTRATOR}}">{{vm.vari[0].UI_ADMINISTRATOR}}</label>
                         </div>
                         <div class="col-sm-1 col-md-1" style="padding-left: 0;">
-                            <div dx-check-box='{value: false}' ng-model="vm.domain.currentBusinessUnitDetail.webAdministratorValue"></div>
+                            <div dx-check-box='{value: false}' ng-change="vm.currentBusinessUnitDataChanged()" ng-model="vm.domain.currentBusinessUnitDetail.webAdministratorValue"></div>
                         </div>
                     </div>
                 </div>
@@ -216,8 +220,145 @@
         <div class="col-sm-12 col-md-12">
             <div style="border: 1px solid #e2e0e1; padding: 10px;">
                 <label class="wrap-lablel equal-margin" ng-attr-title="{{vm.vari[0].BUSINESS_UNIT_COMMENTS}}">{{vm.vari[0].BUSINESS_UNIT_COMMENTS}}</label>
-                <textarea id="" class="form-control" rows="15" ng-model="vm.domain.currentBusinessUnitDetail.currentBusinessUnitCommentText"></textarea>
+                <textarea id="" class="form-control" rows="15" ng-change="vm.commentTextUpdated()" ng-model="vm.domain.currentBusinessUnitDetail.commentText"></textarea>
             </div>
         </div>
     </div>
 </div>
+
+<!-- Warning Modal -->
+<div class="modal fade" id="currentBusinessUnitWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body" >
+                {{vm.domain.warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div></button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Current Business Unit Audit Trail Modal -->
+<div class="modal fade" id="currentBusinessUnitAuditTrailModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog modal-lg" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-center">{{vm.vari[0].ACCESS_CONTROL_BUSINESS_UNIT_HISTORY}}</h5>
+            </div>
+            <div class="modal-body" >
+                <div class="row" style="padding-bottom: 10px;">
+                    <div class="col-sm-2 text-right">
+                        <label class="wrap-lablel">{{vm.vari[0].LOGIN_ID}}</label>    
+                    </div>
+                    <div class="col-sm-2">
+                        <input type="text" ng-attr-title="{{vm.vari[0].LOGIN_ID}}" ng-model="vm.domain.currentSelectedLoginIdDetail.loginid" readonly>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-lg-12 col-sm-12">
+                        <tipgrid 
+                            gridcontainer="vm.currentBusinessUnitAuditTrailListGridContainer" 
+                            gridconfig="vm.currentBusinessUnitAuditTrailListGridConfig" 
+                            results="vm.currentBusinessUnitAuditTrailGridData" 
+                            gridcanedit="vm.currentBusinessUnitAuditTrailGridCanEdit"
+                            stategenericname="vm.currentBusinessUnitAuditTrailListGenericName"
+                            selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.currentBusinessUnitAuditTrailListGridContainer]"
+                            lang="vm.vari[0]"
+                            securitygroups= "vm.securityGroups"
+                            savestate="vm.saveGridConfigOkClick"
+                            deletestate="vm.onGridConfigDeleteClick"
+                            pagescope="vm">
+                        </tipgrid> 
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div></button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!--Change BU Modal-->
+<div class="modal fade" id="currentBusinessUnitSelectBU" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog modal-lg" role="document" style="margin-top: 165px;">
+        <div class="modal-content" style="height:475px">
+            <div class="modal-header text-center">
+                <h5 class="modal-title " ng-attr-title="{{vm.vari[0].SELECT_DATA_TO_CHANGE_THE_BUSINESS_UNIT}}">
+                    <div class="fixed-length" style="width: 270px;">{{vm.vari[0].SELECT_DATA_TO_CHANGE_THE_BUSINESS_UNIT}}</div>
+                </h5>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <!--Injecting Grid Directive-->
+                                <div style="text-align:left;display:inline-block;margin-left:2%">
+                                    <button id="currentBusinessUnitDefaultBUBtn" class="btn btn-md btn-default" type="button" disabled ng-click="vm.setDefaultBU()" ng-attr-title="{{vm.vari[0].SET_DEFAULT}}">
+                                        <div class="fixed-length" style="width: 80px;">{{vm.vari[0].SET_DEFAULT}}</div>
+                                    </button>
+                                </div>
+                                <div style="display:inline-block;margin-left:65%;">
+                                    <button class="btn btn-md btn-default" type="button" data-dismiss="modal" ng-click="vm.cancelBUModal()" ng-attr-title="{{vm.vari[0].CANCEL}}">
+                                        <div class="fixed-length" style="width: 55px;">{{vm.vari[0].CANCEL}}</div>
+                                    </button>
+                                    <button id="currentBusinessUnitSubmitBU" class="btn btn-md btn-default" type="button" disabled ng-click="vm.newBUSubmit()" ng-attr-title="{{vm.vari[0].SUBMIT}}">
+                                        <div class="fixed-length" style="width: 50px;">{{vm.vari[0].SUBMIT}}</div>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-inline" id="currentBusinessUnitStaticDataHeader">
+                    <div class="row" style="margin: 20px auto 10px;">
+                        <div class='col-sm-12'>
+                            <div id="currentBusinessUnitGridContainerBU" style="height:220px">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- New default BU Success Modal  -->
+<div class="modal fade" id="currentBusinessUnitSuccessDefaultBU" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" style="margin-top: 165px;" role="document">
+        <div class="modal-content">
+            <div class="modal-body" style="font-size:16px;">
+                {{vm.vari[0].DEFAULT_BU_CHANGED}} {{ vm.dataService.getUser().getUserData().defaultBU }}
+                <br/>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}">
+                    <div class="fixed-length" style="width:30px;">{{vm.vari[0].OK}}</div>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!--BU change failed modal -->
+<div class="modal" id="currentBusinessUnitBuChangeFailed" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.vari[0].CHANGING_BU_FAILED}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}">
+                    <div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK }}</div>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<tipdepartmentfindform lang="vm.vari[0]" pagescope="vm"></tipdepartmentfindform>
+<tiploginidfindform lang="vm.vari[0]" pagescope="vm"></tiploginidfindform>

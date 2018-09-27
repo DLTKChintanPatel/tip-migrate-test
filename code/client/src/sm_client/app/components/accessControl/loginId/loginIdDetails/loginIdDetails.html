@@ -7,13 +7,13 @@
                         <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].LOGIN_ID}}">{{vm.vari[0].LOGIN_ID}}</label>    
                     </div>
                     <div class="col-sm-2 col-md-2" style="padding-left: 0;">
-                        <input type="text" class="form-control" ng-change="vm.loginIdDataChenged()" ng-model="vm.domain.currentSelectedLoginIdDetail.loginid" ng-disabled="!vm.domain.isCreatingNew">
+                        <input type="text" class="form-control" maxlength="8" ng-change="vm.loginIdDataChenged()" ng-model="vm.domain.currentSelectedLoginIdDetail.loginid" ng-disabled="!vm.domain.isCreatingNew">
                     </div>
                     <div class="col-sm-2 col-md-2 text-right">
                         <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].LOGIN_ALIAS}}">{{vm.vari[0].LOGIN_ALIAS}}</label>
                     </div>
                     <div class="col-sm-5 col-md-5" style="padding-left: 0;">
-                        <input type="text" class="form-control"  ng-change="vm.loginIdDataChenged()" ng-model="vm.domain.currentSelectedLoginIdDetail.loginidAlias">
+                        <input type="text" class="form-control" maxlength="50" ng-change="vm.loginIdDataChenged()" ng-model="vm.domain.currentSelectedLoginIdDetail.loginidAlias">
                     </div>
                 </div>
                 <div class="row equal-margin">
@@ -21,7 +21,7 @@
                         <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].FIRST_NAME}}">{{vm.vari[0].FIRST_NAME}}</label>
                     </div>
                     <div class="col-sm-5 col-md-5" style="padding-left: 0;">
-                        <input type="text" class="form-control" ng-change="vm.loginIdDataChenged()" ng-model="vm.domain.currentSelectedLoginIdDetail.firstname">             
+                        <input type="text" class="form-control" maxlength="80" ng-change="vm.loginIdDataChenged()" ng-model="vm.domain.currentSelectedLoginIdDetail.firstname">             
                     </div>
                     <div class="col-sm-3 col-md-3 text-right">
                         <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].MIDDLE_INITIAL}}">{{vm.vari[0].MIDDLE_INITIAL}}</label>
@@ -35,7 +35,7 @@
                         <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].LAST_NAME}}">{{vm.vari[0].LAST_NAME}}</label>
                     </div>
                     <div class="col-sm-9 col-md-9" style="padding-left: 0;">
-                        <input type="text" class="form-control" ng-change="vm.loginIdDataChenged()" ng-model="vm.domain.currentSelectedLoginIdDetail.lastname">
+                        <input type="text" class="form-control" maxlength="80" ng-change="vm.loginIdDataChenged()" ng-model="vm.domain.currentSelectedLoginIdDetail.lastname">
                     </div>
                 </div>
                 <div class="row equal-margin">
@@ -43,13 +43,13 @@
                         <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].PHONE_NUMBER}}">{{vm.vari[0].PHONE_NUMBER}}</label>
                     </div>
                     <div class="col-sm-4 col-md-4" style="padding-left: 0;">
-                        <input type="text" class="form-control" maxlength="26" ng-change="vm.loginIdDataChenged()" ng-model="vm.domain.currentSelectedLoginIdDetail.phone">
+                        <input type="text" class="form-control" maxlength="25" ng-change="vm.loginIdDataChenged()" ng-model="vm.domain.currentSelectedLoginIdDetail.phone">
                     </div>
                     <div class="col-sm-3 col-md-3 text-right">
                         <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].PHONE_EXTENSION}}">{{vm.vari[0].PHONE_EXTENSION}}</label>
                     </div>
                     <div class="col-sm-2 col-md-2" style="padding-left: 0;">
-                        <input type="text" class="form-control" maxlength="11" ng-change="vm.loginIdDataChenged()" ng-model="vm.domain.currentSelectedLoginIdDetail.phoneExtension">
+                        <input type="text" class="form-control" maxlength="10" ng-change="vm.loginIdDataChenged()" ng-model="vm.domain.currentSelectedLoginIdDetail.phoneExtension">
                     </div>
                 </div>
                 <div class="row equal-margin">
@@ -57,7 +57,7 @@
                         <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].INSPECTION_STAMP}}">{{vm.vari[0].INSPECTION_STAMP}}</label>
                     </div>
                     <div class="col-sm-4 col-md-4" style="padding-left: 0;">
-                        <input type="text" class="form-control" maxlength="21" ng-change="vm.loginIdDataChenged()" ng-model="vm.domain.currentSelectedLoginIdDetail.inspStampId">
+                        <input type="text" class="form-control" maxlength="20" ng-change="vm.loginIdDataChenged()" ng-model="vm.domain.currentSelectedLoginIdDetail.inspStampId">
                     </div>
                 </div>
                 <div class="row equal-margin">
@@ -127,7 +127,7 @@
                         <label>{{vm.vari[0].BUYER}}</label>
                     </div>    
                     <div class="col-sm-5 col-md-5" style="padding-left: 0;">
-                        <input type="text" class="form-control" maxlength="13" ng-change="vm.loginIdDataChenged()" ng-model="vm.domain.currentSelectedLoginIdDetail.partBuyer">
+                        <input type="text" class="form-control" maxlength="12" ng-change="vm.loginIdDataChenged()" ng-model="vm.domain.currentSelectedLoginIdDetail.partBuyer">
                     </div>
                 </div>
                 <div class="row equal-margin">
@@ -135,7 +135,15 @@
                         <label>{{vm.vari[0].PLANNER}}</label>
                     </div>    
                     <div class="col-sm-5 col-md-5" style="padding-left: 0;">
-                        <input type="text" class="form-control" maxlength="13" ng-change="vm.loginIdDataChenged()" ng-model="vm.domain.currentSelectedLoginIdDetail.partPlanner">
+                        <input type="text" class="form-control" maxlength="12" ng-change="vm.loginIdDataChenged()" ng-model="vm.domain.currentSelectedLoginIdDetail.partPlanner">
+                    </div>
+                </div>
+                <div class="row equal-margin">
+                    <div class="col-sm-6 col-md-6 text-right">
+                        <label>{{vm.vari[0].ENGINEER}}</label>
+                    </div>    
+                    <div class="col-sm-5 col-md-5" style="padding-left: 0;">
+                        <input type="text" class="form-control" maxlength="12" ng-change="vm.loginIdDataChenged()" ng-model="vm.domain.currentSelectedLoginIdDetail.partEngineer">
                     </div>
                 </div>
             </div>

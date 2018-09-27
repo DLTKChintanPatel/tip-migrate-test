@@ -1,4 +1,4 @@
-// LINT_TAG B5AC2AFBB6C30E9536AFBC200E3E8BFC735CDE18C0CA1CEFB7669714C3576929
+// LINT_TAG 6393A4CAF092948C4AA8C0DBB36C509781079D9BD555E497934E9F505E7B72A3
 'use strict';
 import $log from 'hlog';
 import MenuItemAccessController from '../menuItemAccess.controller';
@@ -43,10 +43,14 @@ class SecurityGroupListController extends MenuItemAccessController {
         };
         this.securityGroupListService.getSecurityGroupList(params).then(data => {
             if (data.message) {
-                this.warningMessage = data.message;
+                this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                angular.element('#warningModal').modal('show');
             } else {
                 if (data.securityGroupList) {
-                    this.domain.securityGroupGridData = data.securityGroupList;
+                    this.domain.securityGroupGridData = data.securityGroupList.map(row => {
+                        row.securityDesc = this.vari[0][row.securityDesc];
+                        return row;
+                    });
                     this.securityGroupGridData = this.domain.securityGroupGridData;
                     this.mapSource = new DevExpress.data.DataSource({
                         store: this.domain.securityGroupGridData.slice(),

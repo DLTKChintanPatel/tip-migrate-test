@@ -1,4 +1,4 @@
-// LINT_TAG FF36CFEE5DFDC6F645A53AA442D134CFBD1F733CF15BA1F91FB6F7CA4CA49BCA
+// LINT_TAG 20A74B17B51AC3FF7C72E92A32B199992F4EE348982F4179E65302EA7F99F685
 'use strict';
 import $log from 'hlog';
 
@@ -19,6 +19,7 @@ class LoginIdDomain {
         this.currentSelectedLoginIdDetail = {};
         this.preserveCurrentSelectedLoginIdDetail = {};
         this.preserveLoginIdCountryCodeGridData = {};
+        this.currentBusinessUnitDetail = {};
         this.preserveCurrentBusinessUnitDetail = {};
         this.addedCountryCodeList = [];
         this.deletedCountryCodeList = [];

@@ -1,4 +1,4 @@
-// LINT_TAG AE3256F32DA6E89E8E6F4BBEA9E2821CF7186308318EC76268BF5B5BC542FFAE
+// LINT_TAG D0441DD481227A97B4590483AF20132D379FC9C1CC47EDA702FBC489D4B9AFC5
 'use strict';
 import $log from 'hlog';
 import LoginIdController from '../loginId.controller';
@@ -10,8 +10,20 @@ import {
     getQueryConfig,
     getToolBarConfig,
     initGridStateStoring
-} from '../../../grid/grid.controller';
-
+}
+from '../../../grid/grid.controller';
+import {
+    openDepartmentFindForm
+} from "../../../common/departmentFindForm/departmentFindForm.controller";
+import {
+    openLocationFindForm
+} from "../../../common/locationFindForm/locationFindForm.controller";
+import {
+    openLoginIdFindForm
+} from "../../../common/loginIdFindForm/loginIdFindForm.controller";
+import {
+    openWorkCenterFindForm
+} from "../../../common/workCenterFindForm/workCenterFindForm.controller";
 class loginIdListController extends LoginIdController {
     constructor(loginIdListService, dataService, $state, loginIdDomain, $stateParams, $q, $scope, $location, $timeout) {
         super('loginidlist', dataService, loginIdDomain, loginIdListService, $state, $stateParams, $q, $scope, $timeout, $location);
@@ -20,8 +32,8 @@ class loginIdListController extends LoginIdController {
         this.fromState = $stateParams.fromState;
         this.loginIdListService = loginIdListService;
         this.parentScope = $scope.$parent.$parent;
-        this.loginIdListGridContainer = this.enums.LOGIN_ID_LIST_GRID_CONTAINER;
-        this.loginIdListGenericName = this.enums.LOGIN_ID_LIST_GENERIC_NAME;
+        this.loginIdListGridContainer = this.enums.ACCESS_CONTROL_LOGIN_ID_LIST_GRID_CONTAINER;
+        this.loginIdListGenericName = this.enums.ACCESS_CONTROL_LOGIN_ID_LIST_GENERIC_NAME;
         let self = this;
         this.loadData();
 
@@ -124,8 +136,7 @@ class loginIdListController extends LoginIdController {
         }
 
         gridConfig.onSelectionChanged = (e) => {
-            $log.info('onSelectionChanged', e);
-
+            this.selectedLoginids = e.selectedRowsData;
         }
 
         gridConfig.onRowClick = (e) => {
@@ -145,9 +156,119 @@ class loginIdListController extends LoginIdController {
         return gridConfig;
     }
 
-    changeSelectedRow(){
+    changeSelectedRow() {
         let dataGrid = getGridInstance(this.loginIdListGridContainer);
         dataGrid.selectRows(this.domain.currentSelectedLoginIdRecord, false);
+    }
+
+    openMassUpdateModal(){
+        if (this.selectedLoginids && this.selectedLoginids.length) {
+            angular.element("#loginIdMassUpdateModal").modal('show');
+        }
+    }
+
+    openDepartmentFindFormModal() {
+        angular.element("#departmentQuery").modal('show');
+        openDepartmentFindForm(this);
+    }
+
+    openLocationFindFormModal() {
+        angular.element("#locationQuery").modal('show');
+        openLocationFindForm(this);
+    }
+
+    openLoginIdFindFormModal() {
+        angular.element("#loginIdQuery").modal('show');
+        openLoginIdFindForm(this);
+    }
+
+    openWorkCenterFindFormModal() {
+        angular.element("#workCenterQuery").modal('show');
+        openWorkCenterFindForm(this);
+    }
+
+    departmentFindFormGridClickOK(departments) {
+        angular.element("#departmentQuery").modal('hide');
+        let department = departments[0];
+        if (department) {
+            this.massUpdateDepartmentNumber = department.deptNumber;
+        }
+    }
+
+    locationFindFormGridClickOK(locations) {
+        angular.element("#locationQuery").modal('hide');
+        let location = locations[0];
+        if(location) {
+            this.massUpdateLocationCode = location.locateCode;
+        }
+    }
+
+    loginIdFindFormGridClickOK(logins) {
+        angular.element("#loginIdQuery").modal('hide');
+        let login = logins[0];
+        if(login){
+            this.massUpdateSupervisor = login.loginId;
+        }
+    }
+
+    workCenterFindFormGridClickOK(workCenters) {
+        angular.element("#workCenterQuery").modal('hide');
+        let workCenter = workCenters[0];
+        if(workCenter){
+            this.massUpdateWorkCenter = workCenter.workCenter;
+        }
+    }
+
+    clearMassUpdate(){
+        this.massUpdateJobCode = null;
+        this.massUpdateWorkCenter = null;
+        this.massUpdateSupervisor = null;
+        this.massUpdateLocationCode = null;
+        this.massUpdateDepartmentNumber = null;
+        this.massUpdateWhenViewingScreen = null;
+        this.massUpdateWhenPrintingReport = null;
+    }
+
+    massUpdateClickOk() {
+        let params = {
+            selectedLoginids: this.selectedLoginids ? this.selectedLoginids.map(logins => {
+                return {
+                    loginid: logins.loginid,
+                    businessUnit: logins.businessUnit
+                }
+            }) : [],
+            jobCode: this.massUpdateJobCode,
+            workCenter: this.massUpdateWorkCenter,
+            supervisor: this.massUpdateSupervisor,
+            locationCode: this.massUpdateLocationCode,
+            departmentNumber: this.massUpdateDepartmentNumber,
+            whenViewingScreen: this.massUpdateWhenViewingScreen ? 'T' : 'F',
+            whenPrintingReport: this.massUpdateWhenPrintingReport ? 'T' : 'F'
+        };
+
+        this.loginIdListService.massUpdateAcIdBum(params).then(data => {
+            let message = data.message;
+            if (message) {
+                this.warningMessage = message;
+                angular.element('#warningModal').modal('show');
+            } else {
+                let mapByLoginBU = {};
+                for (let login of this.loginIdGridData) {
+                    mapByLoginBU[login.loginid] = {};
+                    mapByLoginBU[login.loginid][login.businessUnit] = login;
+                }
+                for (let login of this.selectedLoginids) {
+                    if (mapByLoginBU[login.loginid] && mapByLoginBU[login.loginid][login.businessUnit]) {
+                        let updatedLogin = mapByLoginBU[login.loginid][login.businessUnit];
+                        updatedLogin.supervisor = this.massUpdateSupervisor;
+                        updatedLogin.departmentNum = this.massUpdateDepartmentNumber;
+                    }
+                }
+                this.clearMassUpdate();
+            }
+        }).catch(err => {
+            this.clearMassUpdate();
+        })
     }
 
 }

@@ -1,4 +1,4 @@
-// LINT_TAG A722DDE0EEB92966F75025F96B971C0C6FD9BFB2032FF130EBC7F82F0CED4D22
+// LINT_TAG 17FE69CCA65C647EAEB309F7360580EED5D13EC675A96DE220EBC4B068A111ED
 'use strict';
 import $log from 'hlog';
 import LoginIdController from '../loginId.controller';
@@ -62,8 +62,7 @@ class securityGroupListController extends LoginIdController {
 
     loadData() {
         let params = {
-            loginId: this.domain.currentSelectedLoginIdRecord.loginid,
-            businessUnit: this.domain.currentSelectedLoginIdRecord.businessUnit
+            loginId: this.domain.currentSelectedLoginIdRecord.loginid
         };
         this.securityGroupListService.getSecurityGroupListData(params).then(data => {
             if (data.securityGroupList) {
@@ -246,7 +245,7 @@ class securityGroupListController extends LoginIdController {
             let securityGroup = {};
             securityGroup.securityGroup = securityGroupName;
             securityGroup.allowMaintainPublicGrids = false;
-            securityGroup.businessUnit = this.domain.currentSelectedLoginIdRecord.businessUnit; // TODO: Change it to current selected business unit
+            securityGroup.businessUnit = this.userData.businessUnit;
             this.securityGroupGridData.push(securityGroup);
             this.domain.isEditMode = true;
         }
@@ -306,8 +305,7 @@ class securityGroupListController extends LoginIdController {
     openAuditTrails() {
         this.auditTrailGridConfig = this.getGridConfigForAuditTrail();
         let params = {
-            loginId: this.domain.currentSelectedLoginIdRecord.loginid,
-            businessUnit: this.domain.currentSelectedLoginIdRecord.businessUnit
+            loginId: this.domain.currentSelectedLoginIdRecord.loginid
         };
         this.auditTrailData = [];
         this.securityGroupListService.getAuditTrailData(params).then(data => {

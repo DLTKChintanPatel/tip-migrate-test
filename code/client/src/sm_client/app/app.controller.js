@@ -1,4 +1,4 @@
-// LINT_TAG D173EEF7DD07BDA2F5EBF216BAF3A9E1F3FB1B026C4428C9659F600FCCA3665
+// LINT_TAG B4039F3785B12D66BA81A7F266FE5B219EC64B84D0DE5B62E83995EA9F57F973
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -202,6 +202,10 @@ class AppController extends ComponentController {
             }
         };
         this.waitForUserData();
+        
+        $scope.$on('BUSINESS_UNIT_CHANGED', function(event,arg){
+            self.userData = self.dataService.getUser().getUserData();
+        });
         // TODO - Enable this code
         // this.fetchAllDashboardQueries();
 
