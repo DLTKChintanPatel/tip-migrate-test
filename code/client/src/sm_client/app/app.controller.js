@@ -1,4 +1,4 @@
-// LINT_TAG 825010EF4DF47B181C5777F9933EC370CBE1E8865C5121C101BE019B114218BD
+// LINT_TAG 87E108E5415837ACED2347A587B0A2A36A7DEFCA622E63D4CA8B1BBCAACDAB6D
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2558,6 +2558,11 @@ class AppController extends ComponentController {
                                         "isVisible": this.userCanViewPage('NCfrmNcProLog199'),
                                         "name": lang.PROJECT_TO_NCR_APPROVAL_RELATION,
                                         "url": "app.projecttoncrapprovalrelation.projecttoncrapprovalrelationquery"
+                                    },
+                                    {
+                                        "isVisible": this.userCanViewPage('NCfrmNcEscalation199'),
+                                        "name": lang.ESCALATION,
+                                        "url": "app.ncescalation.ncescalationquery"
                                     },
                                 ]
                             }

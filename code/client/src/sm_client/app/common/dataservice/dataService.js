@@ -1,4 +1,4 @@
-// LINT_TAG DCD42EF134360BF947374C36CC3594A303DEBA655EED86ED911366CABBC7E429
+// LINT_TAG E4E82B5405B5E104BA018C83A96BBAE30A9613586A02E8EA3585FCEC24E7674B
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -3860,6 +3860,14 @@ class DataService {
     
     saveDayData( params ){
         return this.doPut( 'saveDayData', params );
+    }
+
+    getNcListForEsca( params ){
+        return this.doPut( 'ncGeneral/getNcListForEsca', params );
+    }
+    
+    saveEscalationData( params ){
+        return this.doPut( 'ncGeneral/saveEscalationData', params );
     }
     static factory ( $q, $http, restService ) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
