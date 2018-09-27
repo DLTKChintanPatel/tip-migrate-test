@@ -2553,6 +2553,11 @@ class AppController extends ComponentController {
                                         "name": lang.PROJECT_TO_NCR_APPROVAL_RELATION,
                                         "url": "app.projecttoncrapprovalrelation.projecttoncrapprovalrelationquery"
                                     },
+                                    {
+                                        "isVisible": this.userCanViewPage('NCfrmNcEscalation199'),
+                                        "name": lang.ESCALATION,
+                                        "url": "app.ncescalation.ncescalationquery"
+                                    },
                                 ]
                             }
                         ]

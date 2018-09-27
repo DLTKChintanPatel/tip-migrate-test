@@ -3865,6 +3865,14 @@ class DataService {
     saveDayData( params ){
         return this.doPut( 'saveDayData', params );
     }
+
+    getNcListForEsca( params ){
+        return this.doPut( 'ncGeneral/getNcListForEsca', params );
+    }
+    
+    saveEscalationData( params ){
+        return this.doPut( 'ncGeneral/saveEscalationData', params );
+    }
     static factory ( $q, $http, restService ) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService( $q, $http, restService );
