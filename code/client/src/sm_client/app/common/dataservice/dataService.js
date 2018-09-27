@@ -1,4 +1,4 @@
-// LINT_TAG 7168165BBED5CF742E10EA24B8BF33E79FE13DB2C29BF5FF54171AFD0F032CB3
+// LINT_TAG 9DCEF0EFCECB0801A528B49ED339CE62B6B8ABA4DB8C27C1CE7FFB78FA2820EE
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -3111,6 +3111,14 @@ class DataService {
         return this.doPut("getloginidaudittrail", params);
     }
 
+    massUpdateAcIdBum(params) {
+        return this.doPut("massUpdateAcIdBum", params);
+    }
+
+    getCurrentBusinessUnitAuditTrail(params) {
+        return this.doPut("getcurrentbusinessunitaudittrail", params);
+    }
+
     // Supplier Access
     getLoginIdSupplierAccess ( params ) {
         return this.doPut( 'getLoginIdSupplierAccess', params );
@@ -3734,7 +3742,7 @@ class DataService {
     getProgramCodeList( params ){
         return this.doPut( 'cm/getProgramCodeList', params );
     }
-    
+	
     getAllBusinessUnitsDataForSecurityGroup(params){
         return this.doPut('getLoginIdSecurityGroupListAllBusinessUnitsData',params);
     }
@@ -3745,6 +3753,10 @@ class DataService {
 
     getSecurityGroupListDataForLoginId(params) {
         return this.doPut('getLoginIdSecurityGroupListData', params);
+    }
+
+    saveLoginIdSecurityGroupListData(params) {
+        return this.doPut('saveLoginIdSecurityGroupListData', params);
     }
 	
     getFactoryOperationData ( params ) {
@@ -3855,6 +3867,25 @@ class DataService {
         return this.doPut( 'getLoginIdExportLicenseList', params );
     }
 
+    getDayOfWeekData ( params ) {
+        return this.doPut( 'getDayOfWeekData', params );
+    }
+
+    deleteDayData ( params ) {
+        return this.doPut( 'deleteDayData', params );
+    }
+    
+    saveDayData( params ){
+        return this.doPut( 'saveDayData', params );
+    }
+
+    getNcListForEsca( params ){
+        return this.doPut( 'ncGeneral/getNcListForEsca', params );
+    }
+    
+    saveEscalationData( params ){
+        return this.doPut( 'ncGeneral/saveEscalationData', params );
+    }
     static factory ( $q, $http, restService ) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService( $q, $http, restService );

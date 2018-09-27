@@ -1,4 +1,4 @@
-// LINT_TAG BDBD2248BCD3D6ABAF828AE560A0712BA18ABC8096FBC371512B7200F87171FC
+// LINT_TAG A76A06FCF4D322703B1EEBF3D1ECF1E61AEB8160408C3273C2A126D238E8CBF4
 'use strict';
 import $log from 'hlog';
 import factoryToDefectRelationController from '../factoryToDefectRelation.controller';
@@ -44,7 +44,7 @@ class factoryToDefectRelationQueryController extends factoryToDefectRelationCont
                     angular.element('#generalFactoryWarningModal').modal('show');
                 }
                 else {
-                    this.domain.factoryCodeList = data.data.factoryCodeList;
+                    this.domain.factoryCodeList = data.data.factoryList;
                     this.navigateToListTab();
                 }
             });

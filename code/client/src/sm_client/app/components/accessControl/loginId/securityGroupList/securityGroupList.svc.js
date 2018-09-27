@@ -1,4 +1,4 @@
-// LINT_TAG 62F544B1800459CD0C8CD95AECB4256A90D64465B4F208C462422E54550B8FE1
+// LINT_TAG 9D1207630D3345D6DBF9DF05F6AB6A74CBED5164CE24912454C7E3078682D2B
 'use strict';
 
 class securityGroupListService {
@@ -19,16 +19,16 @@ class securityGroupListService {
             },
             {
                 alignment: 'center',
-                dataField: 'managePublicGridSettings',
+                dataField: 'allowMaintainPublicGrids',
                 caption: lang.MANAGE_PUBLIC_GRID_SETTINGS
             }, {
                 alignment: 'center',
-                dataField: 'revisedBy',
+                dataField: 'whoModified',
                 caption: lang.REVISED_BY
             },
             {
                 alignment: 'center',
-                dataField: 'dateRevised',
+                dataField: 'dateModified',
                 caption: lang.DATE_REVISED
             },
         ];
@@ -105,6 +105,10 @@ class securityGroupListService {
 
     getAuditTrailData(params) {
         return this.dataService.getAuditTrailDataForSecurityGroup(params).then(result => result.data);
+    }
+
+    saveLoginIdSecurityGroupList(params) {
+        return this.dataService.saveLoginIdSecurityGroupListData(params).then(result => result.data);
     }
 
     static factory(dataService) {
