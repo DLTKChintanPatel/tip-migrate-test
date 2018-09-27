@@ -1,3 +1,4 @@
+// LINT_TAG 832A35511E21A5AAAA837ADC58246B77511976D16D0F71F4A20D4C54A502992F
 package com.tiptech.tipqaservices.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -41,6 +42,24 @@ public class SaveInspectionRowRequestDTO extends UserLoginResponseDTO {
     private boolean remarksUpdated;
     private Long inspectorAttachment;
 
+    public SaveInspectionRowRequestDTO(long ipsn, boolean isCompleting, String inspStatus, BigDecimal qtyAccepted, BigDecimal qtyRejected, BigDecimal qtyMrb, String hostOrderNumber, List<SerialNumberSaveDTO> serialNumbers, String inspBy, boolean remarksUpdated, Long inspectorAttachment) {
+        this.ipsn = ipsn;
+        this.isCompleting = isCompleting;
+        this.inspStatus = inspStatus;
+        this.qtyAccepted = qtyAccepted;
+        this.qtyRejected = qtyRejected;
+        this.qtyMrb = qtyMrb;
+        this.hostOrderNumber = hostOrderNumber;
+        this.serialNumbers = serialNumbers;
+        this.inspBy = inspBy;
+        this.remarksUpdated = remarksUpdated;
+        this.inspectorAttachment = inspectorAttachment;
+    }
+
+    public SaveInspectionRowRequestDTO() {
+    }
+    
+  
     public boolean isRemarksUpdated() {
         return remarksUpdated;
     }

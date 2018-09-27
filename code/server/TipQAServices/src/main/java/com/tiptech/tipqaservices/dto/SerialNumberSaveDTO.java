@@ -6,6 +6,15 @@ public class SerialNumberSaveDTO {
     private String mrpStatus;
     private long ipTransactSn;
 
+    public SerialNumberSaveDTO(String serialNum, String mrpStatus, long ipTransactSn) {
+        this.serialNum = serialNum;
+        this.mrpStatus = mrpStatus;
+        this.ipTransactSn = ipTransactSn;
+    }
+
+    public SerialNumberSaveDTO() {
+    }
+    
     public String getSerialNum() {
         return serialNum;
     }
