@@ -1,4 +1,4 @@
-// LINT_TAG B3DD14CFEAFB2B7C1B900A39E0ECF034FC69B19C22E69EF6197E14A431EFF9BF
+// LINT_TAG 5874816B8FAEA99432646DEFCD58BDCEC46F2D2FA4B811BF2F50BB3D56E8F080
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../components.controller';
@@ -67,19 +67,31 @@ class LoginIdController extends ComponentController {
     }
 
     firstRecord() {
-
+        if (this.domain.currentLoginIdGridResults && this.domain.currentLoginIdGridResults.length > 1) {
+            this.domain.currentRecordIndex = 0;
+            this.setRecord(this.domain.currentLoginIdGridResults[this.domain.currentRecordIndex]);
+        }
     }
 
     prevRecord() {
-
+        if (this.domain.currentLoginIdGridResults && this.domain.currentLoginIdGridResults.length > 1 && this.domain.currentRecordIndex > 0) {
+            this.domain.currentRecordIndex--;
+            this.setRecord(this.domain.currentLoginIdGridResults[this.domain.currentRecordIndex]);
+        }
     }
 
     nextRecord() {
-
+        if (this.domain.currentLoginIdGridResults && this.domain.currentLoginIdGridResults.length > 1 && this.domain.currentRecordIndex < this.domain.currentLoginIdGridResults.length - 1) {
+            this.domain.currentRecordIndex++;
+            this.setRecord(this.domain.currentLoginIdGridResults[this.domain.currentRecordIndex]);
+        }
     }
 
     lastRecord() {
-
+        if (this.domain.currentLoginIdGridResults && this.domain.currentLoginIdGridResults.length > 1) {
+            this.domain.currentRecordIndex = this.domain.currentLoginIdGridResults.length - 1;
+            this.setRecord(this.domain.currentLoginIdGridResults[this.domain.currentRecordIndex]);
+        }
     }
 
     createNewLoginId() {
