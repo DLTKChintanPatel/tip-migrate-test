@@ -296,8 +296,10 @@ class Enums {
         this.IP_COMMON_CRITERIA_HISTORY_LIST_GENERIC_NAME = "ipCommonCriteriaHistoryList";
 
         //NC Type
-        this.NC_TYPE_LIST_GRID_CONTAINER = "ncTypeListGridContainer"
+        this.NC_TYPE_LIST_GRID_CONTAINER = "ncTypeListGridContainer";
         this.NC_TYPE_LIST_GRID_GENERIC_NAME = "ncTypeList";
+        this.NC_TYPE_HISTORY_LIST_GRID_CONTAINER = "ncTypeHistoryListGridContainer";
+        this.NC_TYPE_HISTORY_LIST_GRID_GENERIC_NAME = "ncTypeHistoryListGeneraicName";
 
         //Item Master
         this.ITEM_MASTER_LIST_GRID_CONTAINER = "itemMasterListGridContainer";

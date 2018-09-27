@@ -12,7 +12,81 @@ class ncTypeSetupCommentsController extends ncTypeSetupController {
         this.ncTypeSetupCommentsService = ncTypeSetupCommentsService;
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
+
+        this.initAttachmentBars();
+        this.loadCommentData(this.domain.ncType)
+        let self = this;
+
+        $scope.$on( 'RECORD_CHANGED', function ( event, arg ) {
+            self.commentAttachmentSetting.attachmentGrp = 0;
+            self.domain.ncType.isAttachmentModified = "F";
+            self.loadCommentData(self.domain.ncType);
+        } );
+
+        $scope.$on( 'CANCEL_DATA', function ( event, arg ) {
+            self.commentAttachmentSetting.attachmentGrp = 0;
+            self.domain.ncType.isAttachmentModified = "F";
+            self.loadCommentData(self.domain.ncType);
+        } );
+
+        $scope.$on( 'SAVE_DATA', function ( event, arg ) {
+            self.commentAttachmentSetting.attachmentGrp = 0;
+            self.domain.ncType.isAttachmentModified = "F";
+            self.loadCommentData(self.domain.ncType);
+        } );
     }
+
+    initAttachmentBars () {
+        this.commentAttachmentSetting ={
+            "isViewOnly":          false,
+            "moduleType":          "NC",
+            "canInsertAttachment": false,
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        "",
+            "attachmentGrp":       0,
+            "viewingDoc":          false,
+        }
+
+        this.setupAttachBars( this.commentAttachmentSetting );
+    }
+
+    loadCommentData (ncType) {
+        $('#commentsText').attr('contenteditable',!this.isScreenReadOnly);
+        this.commentAttachmentSetting.attachmentGrp = ncType.attachmentGrp;
+        if(ncType && ncType.commentsMtsn > 0){
+            let memoRequestDto = {
+                "moduleType":   "NC",
+                "rStatus":      "A",
+                "mtsn":         ncType.commentsMtsn,
+                "businessUnit": ncType.businessUnit
+            };
+            if ( memoRequestDto.mtsn != null && memoRequestDto.mtsn != 0 ) {
+                this.dataService.getMemo( memoRequestDto )
+                    .then( data => {
+                        $("#commentsText").html(data.data.memoHtml);
+                    } );
+            } else {
+                $("#commentsText").html("");
+            }
+        }
+        else{
+            $("#commentsText").html("");
+        }
+    }
+
+    commentAttachmentSaveEvent(attachmentGrp){
+        this.domain.ncType.attachmentGrp = attachmentGrp;
+        this.domain.ncType.isAttachmentModified = "F";
+        this.dataModified();
+    }
+
+    commentChanged(){
+        this.domain.ncType.commentText = this.commentsForType;
+        this.dataModified()
+    }
+
 }
 
 export default ncTypeSetupCommentsController;

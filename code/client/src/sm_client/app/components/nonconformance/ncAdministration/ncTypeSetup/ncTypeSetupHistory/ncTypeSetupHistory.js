@@ -15,7 +15,6 @@ let nctypesetuphistory = angular.module( 'nctypesetuphistory', [
 
         $stateProvider
             .state( 'app.nctypesetup.nctypesetuphistory', {
-                //"abstract": true,
                 "url":      '/history',
                 "template": '<nctypesetuphistory></nctypesetuphistory>'
             } );

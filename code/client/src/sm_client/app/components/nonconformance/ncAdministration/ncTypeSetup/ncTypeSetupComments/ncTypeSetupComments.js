@@ -15,7 +15,6 @@ let nctypesetupcomments = angular.module( 'nctypesetupcomments', [
 
         $stateProvider
             .state( 'app.nctypesetup.nctypesetupcomments', {
-                //"abstract": true,
                 "url":      '/comments',
                 "template": '<nctypesetupcomments></nctypesetupcomments>'
             } );
