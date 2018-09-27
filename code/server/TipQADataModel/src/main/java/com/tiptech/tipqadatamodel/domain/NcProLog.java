@@ -1,6 +1,8 @@
+// LINT_TAG 89AD9E2B2A2354E1749D2188C8C1256031E1DC88044C5A91BAD2EEC77FF4FF34
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
+import java.util.Date;
 
 
 /**
@@ -12,16 +14,20 @@ public class NcProLog  implements java.io.Serializable {
      private long ncProLogPk;
      private String ncProject;
      private String loginid;
+     private Date dateModified;
+     private String whoModified;
      private String businessUnit;
      private String origBusinessUnit;
 
     public NcProLog() {
     }
 
-    public NcProLog(long ncProLogPk, String ncProject, String loginid, String businessUnit, String origBusinessUnit) {
+    public NcProLog(long ncProLogPk, String ncProject, String loginid, Date dateModified, String whoModified, String businessUnit, String origBusinessUnit) {
        this.ncProLogPk = ncProLogPk;
        this.ncProject = ncProject;
        this.loginid = loginid;
+       this.dateModified = dateModified;
+       this.whoModified = whoModified;
        this.businessUnit = businessUnit;
        this.origBusinessUnit = origBusinessUnit;
     }
@@ -47,6 +53,23 @@ public class NcProLog  implements java.io.Serializable {
     public void setLoginid(String loginid) {
         this.loginid = loginid;
     }
+
+    public Date getDateModified() {
+        return dateModified;
+    }
+
+    public void setDateModified(Date dateModified) {
+        this.dateModified = dateModified;
+    }
+
+    public String getWhoModified() {
+        return whoModified;
+    }
+
+    public void setWhoModified(String whoModified) {
+        this.whoModified = whoModified;
+    }
+    
     public String getBusinessUnit() {
         return this.businessUnit;
     }

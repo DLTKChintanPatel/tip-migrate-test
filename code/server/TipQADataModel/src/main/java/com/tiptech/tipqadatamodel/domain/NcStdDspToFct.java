@@ -1,6 +1,8 @@
+// LINT_TAG 31474E0C03E0201D1E36B5E90EE4D2C145A135FD0DCF96879FFBF6F9325CD9A4
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
+import java.util.Date;
 
 
 /**
@@ -12,16 +14,20 @@ public class NcStdDspToFct  implements java.io.Serializable {
      private long ncStdDspToFctPk;
      private long uniquesn;
      private String factoryCode;
+     private Date dateModified;
+     private String whoModified;
      private String businessUnit;
      private String origBusinessUnit;
 
     public NcStdDspToFct() {
     }
 
-    public NcStdDspToFct(long ncStdDspToFctPk, long uniquesn, String factoryCode, String businessUnit, String origBusinessUnit) {
+    public NcStdDspToFct(long ncStdDspToFctPk, long uniquesn, String factoryCode, Date dateModified, String whoModified, String businessUnit, String origBusinessUnit) {
        this.ncStdDspToFctPk = ncStdDspToFctPk;
        this.uniquesn = uniquesn;
        this.factoryCode = factoryCode;
+       this.dateModified = dateModified;
+       this.whoModified = whoModified;
        this.businessUnit = businessUnit;
        this.origBusinessUnit = origBusinessUnit;
     }
@@ -47,6 +53,23 @@ public class NcStdDspToFct  implements java.io.Serializable {
     public void setFactoryCode(String factoryCode) {
         this.factoryCode = factoryCode;
     }
+
+    public Date getDateModified() {
+        return dateModified;
+    }
+
+    public void setDateModified(Date dateModified) {
+        this.dateModified = dateModified;
+    }
+
+    public String getWhoModified() {
+        return whoModified;
+    }
+
+    public void setWhoModified(String whoModified) {
+        this.whoModified = whoModified;
+    }
+    
     public String getBusinessUnit() {
         return this.businessUnit;
     }
