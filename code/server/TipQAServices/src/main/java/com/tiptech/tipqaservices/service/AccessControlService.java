@@ -1,4 +1,4 @@
-// LINT_TAG 18A483AEFA2CDA7E1D26CE93C379A628CF54CA6FEF9CD70B79FE59492C00F5A7
+// LINT_TAG D9FD0955E0B7AC5AF982F3D0C37192FCB35FEA640693570E989ECA26FED34874
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -44,6 +44,7 @@ import com.tiptech.tipqaservices.dto.LoginIdSupplierAccessHistoryRequestDTO;
 import com.tiptech.tipqaservices.dto.LoginIdSupplierAccessHistoryResponseDTO;
 import com.tiptech.tipqaservices.dto.AcIdCountryCodeRelAuditResponseDTO;
 import com.tiptech.tipqaservices.dto.AcIdsAuditResponseDTO;
+import com.tiptech.tipqaservices.dto.AcIdsBumAuditResponseDTO;
 import com.tiptech.tipqaservices.dto.DeleteLoginIdRequestDTO;
 import com.tiptech.tipqaservices.dto.LoginIdSupplierAccessResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveOrUpdateLoginIdSupplierAccessRequestDTO;
@@ -335,37 +336,24 @@ public class AccessControlService {
             }
 
             //Save AcIdsBUM
-            if(createNew) {
+            if(request.getCurrentBusinessUnit() != null) {
                 AcIdsBum acIdsBum = new AcIdsBum();
-                acIdsBum.setLoginid(acIdsToSave.getLoginid());
-                acIdsBum.setBusinessUnit(acIdsToSave.getDfltBusinessUnit());
-                acIdsBum.setAmTrace("F");
-                acIdsBum.setCaTrace("F");
-                acIdsBum.setIpTrace("F");
-                acIdsBum.setGtTrace("F");
-                acIdsBum.setNcTrace("F");
-                acIdsBum.setRiTrace("F");
-                acIdsBum.setSnTrace("F");
-                acIdsBum.setSpcTrace("F");
-                acIdsBum.setSrTrace("F");
-                acIdsBum.setShowPartCost("F");
-                acIdsBum.setProjectAccess("D");
-                acIdsBum.setAllowBuAccess("T");
-                acIdsBum.setPwRevalidTime(0);
-                acIdsBum.setPrintPartCost("F");
-                acIdsBum.setChTrace("F");
-                acIdsBum.setTmTrace("F");
-                acIdsBum.setRevision(1);
-                acIdsBum.setAcTrace("F");
-                acIdsBum.setDmTrace("F");
-                acIdsBum.setPsTrace("F");
-                acIdsBum.setSprTrace("F");
-                acIdsBum.setSfeTrace("F");
-                acIdsBum.setWebAdministrator("F");
+                CurrentBusinessUnitDTO currentBusinessUnitDTO = request.getCurrentBusinessUnit();
+                if(currentBusinessUnitDTO.isCommentTextUpdated()) {
+                    currentBusinessUnitDTO.setCommentsMtsn(memoService.saveMemo("SN", userInfo.getBusinessUnit(), currentBusinessUnitDTO.getCommentText(), currentBusinessUnitDTO.getCommentsMtsn()));
+                }
+                PropertyHelper.copyProperties(currentBusinessUnitDTO, acIdsBum, PropertyHelper.getNullPropertyNames(currentBusinessUnitDTO));
+                createNew = currentBusinessUnitDTO.getAcIdsBumPk() == 0;
+                if(createNew) {
+                    acIdsBum.setLoginid(request.getLoginid());
+                    acIdsBum.setProjectAccess("D");
+                }
+                acIdsBum.setRevision(acIdsBum.getRevision() + 1);
                 acIdsBum.setDateRevised(dateUtils.getCurrentDBDate());
                 acIdsBum.setRevisedBy(userInfo.getLoginId());
-
-                accessControlDAO.saveOrUpdateAcIdsBum(acIdsBum, true);
+                accessControlDAO.saveOrUpdateAcIdsBum(acIdsBum, createNew);
+                PropertyHelper.copyProperties(acIdsBum, currentBusinessUnitDTO, PropertyHelper.getNullPropertyNames(acIdsBum));
+                response.setCurrentBusinessUnit(currentBusinessUnitDTO);
             }
         }
         
@@ -416,6 +404,12 @@ public class AccessControlService {
     public AcIdsAuditResponseDTO getLoginIdAuditTrail(LoginIdRequestDTO request) {
         AcIdsAuditResponseDTO response = new AcIdsAuditResponseDTO();
         response.setAcIdsAuditList(accessControlDAO.getLoginIdAuditByLoginId(request.getLoginid()));
+        return response;
+    }
+    
+    public AcIdsBumAuditResponseDTO getCurrentBusinessUnitAuditTrail(LoginIdRequestDTO request) {
+        AcIdsBumAuditResponseDTO response = new AcIdsBumAuditResponseDTO();
+        response.setAcIdsBumAuditList(accessControlDAO.getCurrentBusinessUnitAuditTrail(request.getLoginid(), userInfo.getBusinessUnit()));
         return response;
     }
 }

@@ -1,4 +1,4 @@
-// LINT_TAG 6A39BFE9F34118851CF951A69A33F1733E6DCB1810815C87A582BEEA0BCAB902
+// LINT_TAG 7180AB72E1FAFA64F392C4B9658CDDB043E3EB09063645801D596DB5389AA8F8
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -22,6 +22,7 @@ import com.tiptech.tipqaservices.dto.LoginIdExportLicenseResponseDTO;
 import com.tiptech.tipqaservices.dto.LoginIdSecurityGroupListRequestDTO;
 import com.tiptech.tipqaservices.dto.AcIdCountryCodeRelAuditResponseDTO;
 import com.tiptech.tipqaservices.dto.AcIdsAuditResponseDTO;
+import com.tiptech.tipqaservices.dto.AcIdsBumAuditResponseDTO;
 import com.tiptech.tipqaservices.dto.DeleteLoginIdRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveLoginIdRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveLoginIdResponseDTO;
@@ -330,5 +331,18 @@ public class AccountController {
         }
         return response;
     }
-
+    
+    @RequestMapping(value = "/getcurrentbusinessunitaudittrail", method = RequestMethod.PUT)
+    AcIdsBumAuditResponseDTO getCurrentBusinessUnitAuditTrail(@RequestBody LoginIdRequestDTO request) {
+        AcIdsBumAuditResponseDTO response = null;
+        try {
+            response = accessControlService.getCurrentBusinessUnitAuditTrail(request);
+        } catch(Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new AcIdsBumAuditResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
 }

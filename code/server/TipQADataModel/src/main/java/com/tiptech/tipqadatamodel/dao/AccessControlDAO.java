@@ -1,4 +1,4 @@
-// LINT_TAG 34E7C3B3779D0B35AF015AB8ADF89F376254EB648C6762739627516238CF1CBB
+// LINT_TAG 8B5931658E8F4DD0DD7AE6FE71C88B3E91BAE16BCF76623B6353EA09CD57A122
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcIdSupplierRel;
@@ -918,5 +918,15 @@ public class AccessControlDAO extends BaseDAO {
         cr.add(Restrictions.in("businessUnit", businessUnit));
         TmWorkShift tmWorkShift = (TmWorkShift) cr.uniqueResult();
         return tmWorkShift;
+    }
+    
+    public List<AcIdsBumAudit> getCurrentBusinessUnitAuditTrail(String loginid, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(AcIdsBumAudit.class);
+        cr.add(Restrictions.eq("loginid", loginid));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.addOrder(Order.desc("revision"));
+        List<AcIdsBumAudit> response = cr.list();
+        return response;
     }
 }
