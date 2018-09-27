@@ -1,6 +1,7 @@
-// LINT_TAG 39FE43FF6D261848441AD2721CEAC5B58E10C6F6AAFFA2FAB08AD338490E1BD5
+// LINT_TAG 3BAFD2756F438B530F2C66ADB225EA4482820972C77AD2C671785328E8E0735A
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.GAgeHours;
 import com.tiptech.tipqadatamodel.domain.GContract;
 import com.tiptech.tipqadatamodel.domain.GContractLocationRel;
 import com.tiptech.tipqadatamodel.domain.GContractProgramRel;
@@ -22,6 +23,7 @@ import com.tiptech.tipqadatamodel.domain.NcStdDspToFct;
 import com.tiptech.tipqadatamodel.domain.NcTaskCode;
 import com.tiptech.tipqadatamodel.domain.NcTaskPlanTemplateLower;
 import com.tiptech.tipqadatamodel.domain.NcTaskPlanTemplateUpper;
+import com.tiptech.tipqadatamodel.domain.Nonconform;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.NcGeneralContractDataDTO;
 import com.tiptech.tipqadatamodel.dto.NcGeneralDefectDataDTO;
@@ -30,9 +32,11 @@ import com.tiptech.tipqadatamodel.dto.NcGeneralFactoryDataDTO;
 import com.tiptech.tipqadatamodel.dto.NcGeneralProcessDataDTO;
 import com.tiptech.tipqadatamodel.dto.NcGeneralProgramDataDTO;
 import com.tiptech.tipqadatamodel.dto.NcGeneralProjectDataDTO;
+import com.tiptech.tipqadatamodel.dto.NcListEscalationRequestDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.util.ArrayList;
 import java.util.List;
+import static java.util.Objects.isNull;
 import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
@@ -489,7 +493,7 @@ public class NonconformanceGeneralDAO extends BaseDAO{
         if (!StringHelper.isNullorEmpty(factoryDesc)) {
             sql.append(" WHERE FACTORY_DESC = :factoryDesc \n");
         }
-        sql.append(" AND (BUSINESS_UNIT IN :businessUnit) \n");
+        sql.append(" AND (BUSINESS_UNIT IN (:businessUnit)) \n");
         sql.append(" AND (R_STATUS = 'A') \n");
         sql.append(" ORDER BY FACTORY_CODE \n");
 
@@ -997,6 +1001,95 @@ public class NonconformanceGeneralDAO extends BaseDAO{
                 gStandardDisp.setStandDispMtsn(gStandardDispNext.getNextId());
             }
             session.saveOrUpdate(gStandardDisp);
+            tx.commit();
+            session.close();
+
+        } catch (Exception e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            session.close();
+            throw e;
+        }
+
+    }
+    
+    public List<GAgeHours> getDayOfWeekData(String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GAgeHours.class);
+        cr.add(Restrictions.in("businessUnit", businessUnit));
+        List<GAgeHours> gAgeHours =  cr.list();
+        return gAgeHours;
+    }
+    
+    public Boolean deleteDayData(Long dow, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+
+        StringBuilder sb = new StringBuilder(2000);
+        sb.append("DELETE FROM G_AGE_HOURS \n"
+                + "WHERE DOW = :DOW \n");
+        sb.append(" AND (BUSINESS_UNIT IN :BUSINESS_UNIT)");
+        
+        SQLQuery query = session.createSQLQuery(sb.toString());
+        query.setParameter("DOW", dow);
+        query.setParameter("BUSINESS_UNIT", businessUnit);
+        query.executeUpdate();
+        return true;
+    }
+    
+    public void saveGAgeHoursData(GAgeHours gAgeHours) {
+
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+
+            session.saveOrUpdate(gAgeHours);
+            tx.commit();
+            session.close();
+
+        } catch (Exception e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            session.close();
+            throw e;
+        }
+
+    }
+    
+    public List<Nonconform> getNonconformanceList(NcListEscalationRequestDTO request, List<String> ncTypeList) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(Nonconform.class);
+        if (!StringHelper.isNullorEmpty(request.getNcType())) {
+            cr.add(Restrictions.eq("ncType", request.getNcType()));
+        }else{
+            cr.add(Restrictions.in("ncType", ncTypeList));
+        }
+        if (!StringHelper.isNullorEmpty(request.getNcnumber())) {
+            cr.add(Restrictions.eq("ncnumber", request.getNcnumber()));
+        }
+        if (request.getSelectedNcStatus().size() > 0) {
+            cr.add(Restrictions.in("ncStatus", request.getSelectedNcStatus()));
+        }
+        if (!isNull(request.getNextEscDate())) {
+            cr.add(Restrictions.eq("nextEscDate", request.getNextEscDate()));
+        }
+        cr.add(Restrictions.eq("businessUnit", request.getBusinessUnit()));
+        List<Nonconform> ncRecord = cr.list();
+        return ncRecord;
+    }
+    
+    public void saveEscalationData(Nonconform nonconform) {
+
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+
+            session.saveOrUpdate(nonconform);
             tx.commit();
             session.close();
 

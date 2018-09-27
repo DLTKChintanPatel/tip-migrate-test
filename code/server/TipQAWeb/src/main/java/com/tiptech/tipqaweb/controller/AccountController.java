@@ -1,11 +1,14 @@
-// LINT_TAG 919F4749DC4133B16D7D90ABE2886CC802473F85EDC67C5EB503419710A99D73
+// LINT_TAG 7180AB72E1FAFA64F392C4B9658CDDB043E3EB09063645801D596DB5389AA8F8
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.LoginIdMassUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.LoginIdQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.LoginIdQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.LoginIdRequestDTO;
 import com.tiptech.tipqadatamodel.dto.LoginIdResponseDTO;
+import com.tiptech.tipqadatamodel.dto.SaveLoginIdSecurityGroupListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.SaveLoginIdSecurityGroupRequest;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.DeleteLoginIdSupplierAccessRequestDTO;
 import com.tiptech.tipqaservices.dto.DeleteLoginIdSupplierAccessResponseDTO;
@@ -19,6 +22,7 @@ import com.tiptech.tipqaservices.dto.LoginIdExportLicenseResponseDTO;
 import com.tiptech.tipqaservices.dto.LoginIdSecurityGroupListRequestDTO;
 import com.tiptech.tipqaservices.dto.AcIdCountryCodeRelAuditResponseDTO;
 import com.tiptech.tipqaservices.dto.AcIdsAuditResponseDTO;
+import com.tiptech.tipqaservices.dto.AcIdsBumAuditResponseDTO;
 import com.tiptech.tipqaservices.dto.DeleteLoginIdRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveLoginIdRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveLoginIdResponseDTO;
@@ -153,6 +157,21 @@ public class AccountController {
 
         return response;
     }
+            
+    @RequestMapping(value = "/massUpdateAcIdBum", method = RequestMethod.PUT)
+    BaseDTO massUpdateAcIdsBum(@RequestBody LoginIdMassUpdateRequestDTO request) {
+        BaseDTO response = null;
+        try {
+            accessControlService.massUpdateAcIdsBum(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new BaseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+
+        return response;
+    }
 
     @RequestMapping(value = "/getLoginIdSecurityGroupListAllBusinessUnitsData", method = RequestMethod.PUT)
     SecurityGroupAllBusinessUnitResponseDTO getLoginIdSecurityGroupListAllBusinessUnitsData(@RequestBody SecurityGroupAllBusinessUnitsRequestDTO request) {
@@ -198,7 +217,22 @@ public class AccountController {
 
         return response;
     }
-            
+
+    @RequestMapping(value = "/saveLoginIdSecurityGroupListData", method = RequestMethod.PUT)
+    SaveLoginIdSecurityGroupListResponseDTO saveLoginIdSecurityGroupListData(@RequestBody SaveLoginIdSecurityGroupRequest request) {
+        SaveLoginIdSecurityGroupListResponseDTO response = null;
+        try {
+            response = accessControlService.saveLoginIdSecurityGroupListData(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new SaveLoginIdSecurityGroupListResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+
+        return response;
+    }
+
     @RequestMapping(value = "getLoginIdExportLicenseList", method = RequestMethod.PUT)
     LoginIdExportLicenseResponseDTO getLoginIdExportLicenseList(@RequestBody BaseLoginIdRequestDTO request) {
         LoginIdExportLicenseResponseDTO response = null;
@@ -213,7 +247,7 @@ public class AccountController {
         return response;
     }
 
-@RequestMapping(value = "/getloginiddata", method = RequestMethod.PUT)
+    @RequestMapping(value = "/getloginiddata", method = RequestMethod.PUT)
     LoginIdResponseDTO getLoginIdData(@RequestBody LoginIdRequestDTO request) {
         LoginIdResponseDTO response = null;
         try {
@@ -297,5 +331,18 @@ public class AccountController {
         }
         return response;
     }
-
+    
+    @RequestMapping(value = "/getcurrentbusinessunitaudittrail", method = RequestMethod.PUT)
+    AcIdsBumAuditResponseDTO getCurrentBusinessUnitAuditTrail(@RequestBody LoginIdRequestDTO request) {
+        AcIdsBumAuditResponseDTO response = null;
+        try {
+            response = accessControlService.getCurrentBusinessUnitAuditTrail(request);
+        } catch(Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new AcIdsBumAuditResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
 }
