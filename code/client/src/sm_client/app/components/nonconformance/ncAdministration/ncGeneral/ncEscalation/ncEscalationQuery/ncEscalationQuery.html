@@ -16,11 +16,12 @@
                 </div>
             </div>
             <div class="row">
-                <div class="col-xs-12 col-sm-12 col-lg-6 col-md-6 has-feedback">
+                <div class="col-xs-12 col-sm-12 col-lg-6 col-md-6">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].NCNUMBER}}">{{vm.vari[0].NCNUMBER}}</label>
-                    <input type="text" class="form-control" ng-model="vm.queryData.ncnumber" ng-disabled="vm.domain.screenIsViewOnly"><span
-                        ng-click="" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
-                        class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    <input type="text" class="form-control  has-feedback" ng-model="vm.queryData.ncnumber" ng-disabled="vm.domain.screenIsViewOnly"><span ng-click="vm.openNcNumber()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); margin-top: 20px"
+                        class="form-control-feedback">
+                        <i class="fa fa-ellipsis-v"></i>
+                    </span>
                 </div>
             </div>
             <div class="row">
@@ -32,7 +33,8 @@
             <div class="row">
                 <div class="col-xs-9 col-sm-9 col-lg-5 col-md-5">
                     <label for="multipleSelect"> Status Selection </label><br>
-                    <select name="multipleSelect" id="multipleSelect" ng-model="vm.queryData.selectedStatus" ng-disabled="vm.domain.screenIsViewOnly" multiple>
+                    <select name="multipleSelect" id="multipleSelect" ng-model="vm.queryData.selectedStatus" ng-disabled="vm.domain.screenIsViewOnly"
+                        multiple>
                         <option value="NEW">{{vm.vari[0].NC_STATUS_NEW}}</option>
                         <option value="SPR">{{vm.vari[0].NC_STATUS_SPR}}</option>
                         <option value="WCA">{{vm.vari[0].NC_STATUS_WCA}}</option>
@@ -68,3 +70,5 @@
         </div>
     </div>
 </div>
+
+<tipnonconformancefindform lang="vm.vari[0]" pagescope="vm"></tipnonconformancefindform>

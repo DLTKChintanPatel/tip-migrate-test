@@ -1,4 +1,4 @@
-// LINT_TAG 357FEEC5AD7FB1B5EB79BB8FCCD772FBA089D224E2D353DA013C7BA1A268445C
+// LINT_TAG 1D668526422112CCFBF376FA6E7B6B6F14770FA0D0C1DE345600FFA27FA411F4
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -6,6 +6,7 @@ import 'angular-ui-router';
 import 'angular-sanitize';
 import ncEscalationQueryComponent from './ncEscalationQuery.component';
 import ncEscalationQueryService from './ncEscalationQuery.svc';
+import  openNcNumberFindForm  from '../../../../../common/nonconformanceFindForm/nonconformanceFindForm';
 
 let ncescalationquery = angular.module( 'ncescalationquery', [
     'ui.router',

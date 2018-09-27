@@ -1,8 +1,8 @@
-// LINT_TAG 5D005E2CB92B9BD207AA31FE4677797C75B345BD5EBB96EFDE08041D645435FD
+// LINT_TAG C8841FCF8C09ED949736F4024B29DC6DACFC2111467CBB25F3959937700F6BB2
 'use strict';
 import $log from 'hlog';
 import ncEscalationController from '../ncEscalation.controller';
-import { openContractFindForm } from '../../../../../common/contractFindForm/contractFindForm.controller';
+import { openNonconformanceFindForm } from '../../../../../common/nonconformanceFindForm/nonconformanceFindForm.controller';
 
 class ncEscalationQueryController extends ncEscalationController {
     constructor(ncEscalationQueryService, dataService, $state, ncescalationdomain, $stateParams, $q, $scope, $timeout) {
@@ -93,7 +93,15 @@ class ncEscalationQueryController extends ncEscalationController {
     }
 
     //Find Form Start
+    openNcNumber() {
+        angular.element('#nonconformanceQuery').modal('show');
+        openNonconformanceFindForm(this);
+    }
 
+    nonconformanceFindFormGridClickOK(rowData){
+        angular.element('#nonconformanceQuery').modal('hide');
+        this.queryData.ncnumber = rowData.ncnumber;
+    }
 
 
     //Find Form End
