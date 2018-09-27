@@ -1,4 +1,4 @@
-// LINT_TAG 74A480AE1058359B35A4ECDBD026AB17DC2DE0714D7131D61C9C48D6619E3EAC
+// LINT_TAG 3F054A06FDC7C0E0D311CC5CBA008B2D19E51432C1AF262371E52A2DFC3EAD3F
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2068,10 +2068,15 @@ class DataService {
         return this.doPut( 'nc/getTotalNcQtyForLinkedNC', params );
     }
 
+    ncTypeHistoryList( params ){
+        return this.doPut( 'nc/getNcTypeHistList', params );
+    }
+
     // DEMO FOR CREE
     createNcFromCreateNcForm ( params ) {
         return this.doPut( 'nc/createNcForViaCreateForm', params );
     }
+    
 
     //Source Inspection
 

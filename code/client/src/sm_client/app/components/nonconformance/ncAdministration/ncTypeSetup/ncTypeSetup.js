@@ -1,4 +1,4 @@
-// LINT_TAG 1B4F4F94B491A64B42A6CC5B1BAE79CCF7219FC8332558CD3553FF748567F054
+// LINT_TAG 2C284EF218DDC257D86FDD21BB2DB0A24F8490A91057AEC3D404741ECCACB6DB
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -21,9 +21,9 @@ import ncTypeSetupVoidRevReassign from './ncTypeSetupVoidRevReassign/ncTypeSetup
 // import ncTypeSetupTaskPlanTemplate from './ncTypeSetupTaskPlanTemplate/ncTypeSetupTaskPlanTemplate';
 // import ncTypeSetupCATypeRelation from './ncTypeSetupCATypeRelation/ncTypeSetupCATypeRelation';
 // import ncTypeSetupProcessReportTypeRelation from './ncTypeSetupProcessReportTypeRelation/ncTypeSetupProcessReportTypeRelation';
-// import ncTypeSetupComments from './ncTypeSetupComments/ncTypeSetupComments';
+import ncTypeSetupComments from './ncTypeSetupComments/ncTypeSetupComments';
 import ncTypeSetupEscalation from './ncTypeSetupEscalation/ncTypeSetupEscalation';
-// import ncTypeSetupHistory from './ncTypeSetupHistory/ncTypeSetupHistory';
+import ncTypeSetupHistory from './ncTypeSetupHistory/ncTypeSetupHistory';
 
 let nctypesetup = angular.module( 'app.nctypesetup', [
     'ui.router',
@@ -40,9 +40,9 @@ let nctypesetup = angular.module( 'app.nctypesetup', [
     // ncTypeSetupTaskPlanTemplate.name,
     // ncTypeSetupCATypeRelation.name,
     // ncTypeSetupProcessReportTypeRelation.name,
-    // ncTypeSetupComments.name,
+    ncTypeSetupComments.name,
     ncTypeSetupEscalation.name,
-    // ncTypeSetupHistory.name
+    ncTypeSetupHistory.name
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
         $urlRouterProvider.otherwise( '/' );
