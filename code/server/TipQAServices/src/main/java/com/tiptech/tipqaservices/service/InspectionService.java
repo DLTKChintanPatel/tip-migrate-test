@@ -1,4 +1,4 @@
-// LINT_TAG 17B04A54123897B592F3B727EC6D41E8862207CAC528DA8E045173AE2DCDB759
+// LINT_TAG 109F34BF54C00E0917DCA139AFA38FB595516D7A5A42461B70B654B3846F65B8
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -284,6 +284,11 @@ public class InspectionService {
         IPInspectionResponseDTO response = new IPInspectionResponseDTO();
         
         List<String> businessUnits = businessUnitService.getBusinessUnitList( userInfo.getBusinessUnit() );
+        
+        if(req.getIpRecordPk() == null || req.getIpRecordPk() == 0){
+            IpRecord rec = inspectionDAO.getIpRecord( req.getBusinessunit(), req.getIpsn() );
+            req.setIpRecordPk(rec.getIpRecordPk());
+        }
         
         IpPwadmin ipPwadmin = securityDAO.getIpPwadmin( userInfo.getSecurityGroups(), userInfo.getBusinessUnit() );
         if ( ipPwadmin == null ) {

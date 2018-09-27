@@ -1,3 +1,4 @@
+// LINT_TAG FB6DE79C728BBE38871B30B0108B2DC0BFD2462D0678EE180FAD91E919398143
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -46,6 +47,15 @@ public class AcIdsBum  implements java.io.Serializable {
      private String workShift;
      private String sfeTrace;
      private String webAdministrator;
+     private String mdAccess;
+
+    public void setMdAccess(String mdAccess) {
+        this.mdAccess = mdAccess;
+    }
+
+    public String getMdAccess() {
+        return mdAccess;
+    }
 
     public AcIdsBum() {
     }

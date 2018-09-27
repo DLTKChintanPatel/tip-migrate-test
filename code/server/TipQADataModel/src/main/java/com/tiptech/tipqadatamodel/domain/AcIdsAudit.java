@@ -1,4 +1,4 @@
-// LINT_TAG 5EE21FC778656C69F90B56685533A3DB802623D56B929F4D928BF97EB5A94D28
+// LINT_TAG 83B825FEBEEFAD84598099A2AD8CE6A0D3CFF5C3C7CD49EE1D364FB2CF03A82F
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -52,15 +52,7 @@ public class AcIdsAudit  implements java.io.Serializable {
      private String receiveGtEmail;
      private Long acIdsPk;
      private String passwordSalt;
-     private String dmLimitedUser;
-
-    public void setDmLimitedUser(String dmLimitedUser) {
-        this.dmLimitedUser = dmLimitedUser;
-    }
-
-    public String getDmLimitedUser() {
-        return dmLimitedUser;
-    }
+     private String partEngineer;
 
     public AcIdsAudit() {
         super();
@@ -346,6 +338,14 @@ public class AcIdsAudit  implements java.io.Serializable {
 
     public void setPasswordSalt(String passwordSalt) {
         this.passwordSalt = passwordSalt;
+    }
+
+    public void setPartEngineer(String partEngineer) {
+        this.partEngineer = partEngineer;
+    }
+
+    public String getPartEngineer() {
+        return partEngineer;
     }
 }
 

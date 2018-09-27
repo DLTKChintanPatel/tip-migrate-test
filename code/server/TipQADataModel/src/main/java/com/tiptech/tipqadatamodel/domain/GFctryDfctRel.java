@@ -1,6 +1,8 @@
+// LINT_TAG 78277087D9B8D293639DF38D982E61C91A5EC25E15698425F3F89830D79960B4
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
+import java.util.Date;
 
 
 /**
@@ -12,16 +14,20 @@ public class GFctryDfctRel  implements java.io.Serializable {
      private long GFctryDfctRelPk;
      private String factoryCode;
      private String defectCode;
+     private Date dateModified;
+     private String whoModified;
      private String businessUnit;
      private String origBusinessUnit;
 
     public GFctryDfctRel() {
     }
 
-    public GFctryDfctRel(long GFctryDfctRelPk, String factoryCode, String defectCode, String businessUnit, String origBusinessUnit) {
+    public GFctryDfctRel(long GFctryDfctRelPk, String factoryCode, String defectCode, Date dateModified, String whoModified, String businessUnit, String origBusinessUnit) {
        this.GFctryDfctRelPk = GFctryDfctRelPk;
        this.factoryCode = factoryCode;
        this.defectCode = defectCode;
+       this.dateModified = dateModified;
+       this.whoModified = whoModified;
        this.businessUnit = businessUnit;
        this.origBusinessUnit = origBusinessUnit;
     }
@@ -47,6 +53,23 @@ public class GFctryDfctRel  implements java.io.Serializable {
     public void setDefectCode(String defectCode) {
         this.defectCode = defectCode;
     }
+
+    public Date getDateModified() {
+        return dateModified;
+    }
+
+    public void setDateModified(Date dateModified) {
+        this.dateModified = dateModified;
+    }
+
+    public String getWhoModified() {
+        return whoModified;
+    }
+
+    public void setWhoModified(String whoModified) {
+        this.whoModified = whoModified;
+    }
+    
     public String getBusinessUnit() {
         return this.businessUnit;
     }

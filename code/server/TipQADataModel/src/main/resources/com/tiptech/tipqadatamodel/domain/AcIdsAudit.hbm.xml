@@ -193,10 +193,10 @@
             <comment>Password Salt</comment>
         </column>
     </property>
-    <property name="dmLimitedUser" type="string">
-        <column length="1" name="DM_LIMITED_USER">
-            <comment>Dm Limited User</comment>
-        </column>
+    <property name="partEngineer" type="string">
+      <column length="12" name="PART_ENGINEER">
+        <comment>Part Engineer</comment>
+      </column>
     </property>
   </class>
 </hibernate-mapping>

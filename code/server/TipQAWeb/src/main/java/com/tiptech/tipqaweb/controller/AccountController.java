@@ -1,24 +1,34 @@
-// LINT_TAG 919F4749DC4133B16D7D90ABE2886CC802473F85EDC67C5EB503419710A99D73
+// LINT_TAG B27832FF2486F12C07EA4C01451C119EF2BEC8435CFC5571F54D28371604FCD
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.LoginIdMassUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.LoginIdQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.LoginIdQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.LoginIdRequestDTO;
 import com.tiptech.tipqadatamodel.dto.LoginIdResponseDTO;
+import com.tiptech.tipqadatamodel.dto.SaveLoginIdSecurityGroupListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.SaveLoginIdSecurityGroupRequest;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqaservices.dto.BaseLoginIdRequestDTO;
+import com.tiptech.tipqaservices.dto.DeleteLoginIdProjectAccessRequestDTO;
 import com.tiptech.tipqaservices.dto.DeleteLoginIdSupplierAccessRequestDTO;
 import com.tiptech.tipqaservices.dto.DeleteLoginIdSupplierAccessResponseDTO;
+import com.tiptech.tipqaservices.dto.LoginIdExportLicenseResponseDTO;
+import com.tiptech.tipqaservices.dto.LoginIdProjectAccessAllBusinessUnitsResponseDTO;
+import com.tiptech.tipqaservices.dto.LoginIdProjectAccessHistoryResponseDTO;
+import com.tiptech.tipqaservices.dto.LoginIdProjectAccessResponseDTO;
+import com.tiptech.tipqaservices.dto.LoginIdProjectAccessSaveRequestDTO;
+import com.tiptech.tipqaservices.dto.LoginIdProjectAllowOrDenyRequestDTO;
+import com.tiptech.tipqaservices.dto.LoginIdSecurityGroupListRequestDTO;
+import com.tiptech.tipqaservices.dto.LoginIdSecurityGroupListResponseDTO;
 import com.tiptech.tipqaservices.dto.LoginIdSupplierAccessAllBusinessUnitsRequestDTO;
 import com.tiptech.tipqaservices.dto.LoginIdSupplierAccessAllBusinessUnitsResponseDTO;
 import com.tiptech.tipqaservices.dto.LoginIdSupplierAccessHistoryRequestDTO;
 import com.tiptech.tipqaservices.dto.LoginIdSupplierAccessHistoryResponseDTO;
-import com.tiptech.tipqaservices.dto.BaseLoginIdRequestDTO;
-import com.tiptech.tipqaservices.dto.LoginIdSecurityGroupListResponseDTO;
-import com.tiptech.tipqaservices.dto.LoginIdExportLicenseResponseDTO;
-import com.tiptech.tipqaservices.dto.LoginIdSecurityGroupListRequestDTO;
 import com.tiptech.tipqaservices.dto.AcIdCountryCodeRelAuditResponseDTO;
 import com.tiptech.tipqaservices.dto.AcIdsAuditResponseDTO;
+import com.tiptech.tipqaservices.dto.AcIdsBumAuditResponseDTO;
 import com.tiptech.tipqaservices.dto.DeleteLoginIdRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveLoginIdRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveLoginIdResponseDTO;
@@ -153,6 +163,21 @@ public class AccountController {
 
         return response;
     }
+            
+    @RequestMapping(value = "/massUpdateAcIdBum", method = RequestMethod.PUT)
+    BaseDTO massUpdateAcIdsBum(@RequestBody LoginIdMassUpdateRequestDTO request) {
+        BaseDTO response = null;
+        try {
+            accessControlService.massUpdateAcIdsBum(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new BaseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+
+        return response;
+    }
 
     @RequestMapping(value = "/getLoginIdSecurityGroupListAllBusinessUnitsData", method = RequestMethod.PUT)
     SecurityGroupAllBusinessUnitResponseDTO getLoginIdSecurityGroupListAllBusinessUnitsData(@RequestBody SecurityGroupAllBusinessUnitsRequestDTO request) {
@@ -198,7 +223,22 @@ public class AccountController {
 
         return response;
     }
-            
+
+    @RequestMapping(value = "/saveLoginIdSecurityGroupListData", method = RequestMethod.PUT)
+    SaveLoginIdSecurityGroupListResponseDTO saveLoginIdSecurityGroupListData(@RequestBody SaveLoginIdSecurityGroupRequest request) {
+        SaveLoginIdSecurityGroupListResponseDTO response = null;
+        try {
+            response = accessControlService.saveLoginIdSecurityGroupListData(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new SaveLoginIdSecurityGroupListResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+
+        return response;
+    }
+
     @RequestMapping(value = "getLoginIdExportLicenseList", method = RequestMethod.PUT)
     LoginIdExportLicenseResponseDTO getLoginIdExportLicenseList(@RequestBody BaseLoginIdRequestDTO request) {
         LoginIdExportLicenseResponseDTO response = null;
@@ -213,7 +253,7 @@ public class AccountController {
         return response;
     }
 
-@RequestMapping(value = "/getloginiddata", method = RequestMethod.PUT)
+    @RequestMapping(value = "/getloginiddata", method = RequestMethod.PUT)
     LoginIdResponseDTO getLoginIdData(@RequestBody LoginIdRequestDTO request) {
         LoginIdResponseDTO response = null;
         try {
@@ -297,5 +337,110 @@ public class AccountController {
         }
         return response;
     }
+    
+    @RequestMapping(value = "/getcurrentbusinessunitaudittrail", method = RequestMethod.PUT)
+    AcIdsBumAuditResponseDTO getCurrentBusinessUnitAuditTrail(@RequestBody LoginIdRequestDTO request) {
+        AcIdsBumAuditResponseDTO response = null;
+        try {
+            response = accessControlService.getCurrentBusinessUnitAuditTrail(request);
+        } catch(Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new AcIdsBumAuditResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
 
+    @RequestMapping(value = "/getLoginIdProjectAccess", method = RequestMethod.PUT)
+    LoginIdProjectAccessResponseDTO getLoginIdProjectAccess(@RequestBody BaseLoginIdRequestDTO request) {
+        LoginIdProjectAccessResponseDTO response = null;
+        try {
+            response = accessControlService.getLoginIdProjectAccess(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new LoginIdProjectAccessResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+
+        return response;
+    }
+
+    @RequestMapping(value = "/getLoginIdProjectAccessAuditTrail", method = RequestMethod.PUT)
+    LoginIdProjectAccessHistoryResponseDTO getLoginIdProjectAccessAuditTrail
+            (@RequestBody BaseLoginIdRequestDTO request) {
+        LoginIdProjectAccessHistoryResponseDTO response = null;
+        try {
+            response = accessControlService.getLoginIdProjectAccessHistory(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new LoginIdProjectAccessHistoryResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+
+        return response;
+    }
+
+    @RequestMapping(value = "/getLoginIdProjectAccessAllBusinessUnits", method = RequestMethod.PUT)
+    LoginIdProjectAccessAllBusinessUnitsResponseDTO getLoginIdProjectAccessAllBusinessUnits
+            (@RequestBody BaseLoginIdRequestDTO request) {
+        LoginIdProjectAccessAllBusinessUnitsResponseDTO response = null;
+        try {
+            response = accessControlService.getLoginIdProjectAccessAllBusinessUnits(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new LoginIdProjectAccessAllBusinessUnitsResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+
+        return response;
+    }
+
+    @RequestMapping(value = "/deleteLoginIdProjectAccess", method = RequestMethod.PUT)
+    BaseDTO deleteLoginIdProjectAccess
+            (@RequestBody DeleteLoginIdProjectAccessRequestDTO request) {
+        DeleteLoginIdSupplierAccessResponseDTO response = null;
+        try {
+            accessControlService.deleteLoginIdProjectAccess(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new DeleteLoginIdSupplierAccessResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/saveOrUpdateLoginIdProjectAccess", method = RequestMethod.PUT)
+    BaseDTO saveOrUpdateLoginIdProjectAccess(@RequestBody LoginIdProjectAccessSaveRequestDTO request) {
+        SaveOrUpdateLoginIdSupplierAccessResponseDTO response = null;
+        try {
+            accessControlService.saveLoginIdProjectAccess(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new SaveOrUpdateLoginIdSupplierAccessResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+
+        return response;
+    }
+
+    @RequestMapping(value = "/allowOrDenyProjects", method = RequestMethod.PUT)
+    BaseDTO allowOrDenyProjects(@RequestBody LoginIdProjectAllowOrDenyRequestDTO request) {
+        SaveOrUpdateLoginIdSupplierAccessResponseDTO response = null;
+        try {
+            accessControlService.allowOrDenyProjects(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new SaveOrUpdateLoginIdSupplierAccessResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+
+        return response;
+    }
 }

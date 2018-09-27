@@ -1,6 +1,8 @@
+// LINT_TAG DF3CA76198839A8A7E16E171BE547B0DFAF9480544FA757EA6472FFA3FA523F9
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
+import java.util.Date;
 
 
 /**
@@ -12,16 +14,20 @@ public class GProgramProjectRel  implements java.io.Serializable {
      private long GProgramProjectRelPk;
      private String programCode;
      private String project;
+     private Date dateModified;
+     private String whoModified;
      private String businessUnit;
      private String origBusinessUnit;
 
     public GProgramProjectRel() {
     }
 
-    public GProgramProjectRel(long GProgramProjectRelPk, String programCode, String project, String businessUnit, String origBusinessUnit) {
+    public GProgramProjectRel(long GProgramProjectRelPk, String programCode, String project, Date dateModified, String whoModified, String businessUnit, String origBusinessUnit) {
        this.GProgramProjectRelPk = GProgramProjectRelPk;
        this.programCode = programCode;
        this.project = project;
+       this.dateModified = dateModified;
+       this.whoModified = whoModified;
        this.businessUnit = businessUnit;
        this.origBusinessUnit = origBusinessUnit;
     }
@@ -47,6 +53,23 @@ public class GProgramProjectRel  implements java.io.Serializable {
     public void setProject(String project) {
         this.project = project;
     }
+
+    public Date getDateModified() {
+        return dateModified;
+    }
+
+    public void setDateModified(Date dateModified) {
+        this.dateModified = dateModified;
+    }
+
+    public String getWhoModified() {
+        return whoModified;
+    }
+
+    public void setWhoModified(String whoModified) {
+        this.whoModified = whoModified;
+    }
+    
     public String getBusinessUnit() {
         return this.businessUnit;
     }

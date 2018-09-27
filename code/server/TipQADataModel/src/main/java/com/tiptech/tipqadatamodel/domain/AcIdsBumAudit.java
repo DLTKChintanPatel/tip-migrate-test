@@ -1,3 +1,4 @@
+// LINT_TAG B2FA9CADC33AA753CB8168CEBA2757422B6B8E03C35E9107FDD6F38DC1C44D74
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -46,6 +47,24 @@ public class AcIdsBumAudit  implements java.io.Serializable {
      private String workShift;
      private String sfeTrace;
      private Long acIdsBumPk;
+     private String webAdministrator;
+     private String mdAccess;
+
+    public void setMdAccess(String mdAccess) {
+        this.mdAccess = mdAccess;
+    }
+
+    public String getMdAccess() {
+        return mdAccess;
+    }
+
+    public void setWebAdministrator(String webAdministrator) {
+        this.webAdministrator = webAdministrator;
+    }
+
+    public String getWebAdministrator() {
+        return webAdministrator;
+    }
 
     public AcIdsBumAudit() {
     }
