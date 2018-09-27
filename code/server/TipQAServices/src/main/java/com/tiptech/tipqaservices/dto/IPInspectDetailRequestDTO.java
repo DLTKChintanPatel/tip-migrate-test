@@ -1,3 +1,4 @@
+// LINT_TAG 62A34DF13403A05FDFD18CDFCF400634504EFE0F745DF8A96F504AE40221ADFC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -13,8 +14,33 @@ public class IPInspectDetailRequestDTO {
 
     private Long ipRecordPk;
     private Boolean lockRecord;
+    private String businessunit;
+    private Long ipsn;
+
+    public IPInspectDetailRequestDTO(Boolean lockRecord, String businessunit, Long ipsn) {
+        this.lockRecord = lockRecord;
+        this.businessunit = businessunit;
+        this.ipsn = ipsn;
+    }
+    
 
     public IPInspectDetailRequestDTO () {
+    }
+
+    public String getBusinessunit() {
+        return businessunit;
+    }
+
+    public void setBusinessunit(String businessunit) {
+        this.businessunit = businessunit;
+    }
+
+    public Long getIpsn() {
+        return ipsn;
+    }
+
+    public void setIpsn(Long ipsn) {
+        this.ipsn = ipsn;
     }
 
     public Long getIpRecordPk () {
