@@ -1,4 +1,4 @@
-// LINT_TAG 68CC21C85A2DED10CA2E7DDD4D44FE126C2C545AE0F84487BFD9F637EDA999D3
+// LINT_TAG BF649F1BE702B28FFA83B1E2F78EB6BE53062DB88BB70A399DEFF10E53124DF9
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -3104,6 +3104,10 @@ class DataService {
 
     getLoginIdAuditTrail(params) {
         return this.doPut("getloginidaudittrail", params);
+    }
+
+    massUpdateAcIdBum(params) {
+        return this.doPut("massUpdateAcIdBum", params);
     }
 
     // Supplier Access
