@@ -1,3 +1,4 @@
+// LINT_TAG 76789F863CCC1323963BD40DA31E9C252FC19DCD756B608A85CBD30A01504933
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -15,7 +16,6 @@ let nctypesetupcomments = angular.module( 'nctypesetupcomments', [
 
         $stateProvider
             .state( 'app.nctypesetup.nctypesetupcomments', {
-                //"abstract": true,
                 "url":      '/comments',
                 "template": '<nctypesetupcomments></nctypesetupcomments>'
             } );

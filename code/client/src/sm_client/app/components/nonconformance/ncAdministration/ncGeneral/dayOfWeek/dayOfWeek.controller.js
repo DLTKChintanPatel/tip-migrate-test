@@ -1,15 +1,11 @@
-// LINT_TAG FF66A8EA2AA4291809010CADADB5E959DB05A5CB8CCEC8AAEE9280B1DC9A554E
+// LINT_TAG 6078B06FD5F144BB049912BDBFB7CA09F927A2101B32B3DB1B7F3C54B86C0B58
 'use strict';
 import $log from 'hlog';
-import lodash from 'lodash';
 import ComponentController from '../../../../components.controller';
-import GridController from '../../../../grid/grid.controller';
 
 class DayOfWeekController extends ComponentController {
-    //constructor (dataService, TransferService, $state, $stateParams, $q,$scope, $localStorage, domain, $sessionStorage,$timeout,$element){
-    constructor(dataService, dayofweekservice, $state, $stateParams, $q, $scope, dayofweekdomain, $timeout) {
+    constructor(dataService, dayofweekservice, $state, $stateParams, $q, $scope, dayofweekdomain) {
         super('dayofweek', dataService, $state, $q, $scope);
-        //super(name, dataService, $state, $q, $scope);
         this.dayofweekservice = dayofweekservice;
         this.domain = dayofweekdomain;
         this.dataService = dataService;
@@ -23,7 +19,7 @@ class DayOfWeekController extends ComponentController {
             this.screenIsViewOnly = true;
         }
 
-        $scope.$on('$stateChangeStart', function (event, toState, toParams, fromState, fromParams) {
+        $scope.$on('$stateChangeStart', function (event, toState, toParams, fromState) {
             if (self.disabledNavigationBar || self.dayDataEdited) {
                 event.preventDefault();
                 self.warningMessage = self.vari[0].SAVE_DATA_WARNING;
@@ -94,9 +90,9 @@ class DayOfWeekController extends ComponentController {
                 this.listOfDays.push(day);
             }
         }else{
-            for(var j=0; j < this.tempDayArray.length; j++ ){
+            for(var k=0; k < this.tempDayArray.length; k++ ){
                 let day;
-                day = this.getWeekDay(this.tempDayArray[j]);
+                day = this.getWeekDay(this.tempDayArray[k]);
                 this.listOfDays.push(day);
             }
         }  
@@ -174,8 +170,8 @@ class DayOfWeekController extends ComponentController {
     }
          
     dayChanged(data){
-        let obj;
-        obj = this.dayOfWeekListData.find((b) => { return b.day == data.day;});
+        let obj = {};
+        obj = this.dayOfWeekListData.find((e) => { return e.day == data.day;});
         if(obj){
             this.objectData.currentSelectedData = obj;
         }else{

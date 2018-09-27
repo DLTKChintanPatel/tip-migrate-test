@@ -1,4 +1,4 @@
-// LINT_TAG 4944D243E7BE71F1801C5A7113F0856D209B9F96C7A7FAE110D37278E78CEB9E
+// LINT_TAG 85D1B2D8293486C1A07B5E8230AC63F7CDD041E096B8D903716103993A66F336
 /**
  * Base controller class
  */
@@ -14,9 +14,9 @@ import { showInfoDrilldown } from './common/infoDrilldownForm/infoDrilldownForm.
 const USER = new WeakMap();
 const MYSCOPE = new WeakMap();
 class ComponentController {
-    constructor ( name, dataService, $state, $q, $scope ) {
-        USER.set( this, dataService.getUser() );
-        MYSCOPE.set( this, $scope );
+    constructor(name, dataService, $state, $q, $scope) {
+        USER.set(this, dataService.getUser());
+        MYSCOPE.set(this, $scope);
         this.result = {};
         this.$q = $q;
         this.name = name;
@@ -26,8 +26,8 @@ class ComponentController {
         this.initialize();
         this.leavingState;
         this.goingToState;
-        this.stateTransitionList = [ "app.ipinspection.ipinspectiondetail", "app.nonconformance.nccreate", "app.nonconformance.ncclosure", "app.nonconformance.ncdispositionmanager", "app.nonconformance.nctaskplan", "app.traceableconfiguration.tcdetail" ];
-        this.stateToList = [ "app.transfer", "app.dashboard", "app.auditscheduling", "app.auditprocessing", "app.correctiveaction", "app.nonconformance.nclist", "app.auditprocess.auditlist", "app.ipinspection.ipinspectionlist", "app.wostatus", "app.processmonthlyresults", "app.suppliermaster.supplierquery" ];
+        this.stateTransitionList = ["app.ipinspection.ipinspectiondetail", "app.nonconformance.nccreate", "app.nonconformance.ncclosure", "app.nonconformance.ncdispositionmanager", "app.nonconformance.nctaskplan", "app.traceableconfiguration.tcdetail"];
+        this.stateToList = ["app.transfer", "app.dashboard", "app.auditscheduling", "app.auditprocessing", "app.correctiveaction", "app.nonconformance.nclist", "app.auditprocess.auditlist", "app.ipinspection.ipinspectionlist", "app.wostatus", "app.processmonthlyresults", "app.suppliermaster.supplierquery"];
         this.selectBoxInstance = {}; //dropdown menu of config list
         this.selectedGridLayoutConfig = {};
         this.gridConfigList = {};
@@ -37,19 +37,19 @@ class ComponentController {
         this.auditTrailModule = "";
 
         var self = this;
-        $scope.$on( '$stateChangeStart', ( event, toState, toParams, fromState, fromParams ) => {
-            console.log( "STATECHANGE", fromState.name, toState.name );
-            $log.info( "CAPTURED StateChange." );
+        $scope.$on('$stateChangeStart', (event, toState, toParams, fromState, fromParams) => {
+            console.log("STATECHANGE", fromState.name, toState.name);
+            $log.info("CAPTURED StateChange.");
             self.leavingState = fromState.name;
             self.goingToState = toState.name;
-            this.removeOrAddListeners( false );
-            this.cleanup( "stateChange", event );
-        } );
+            this.removeOrAddListeners(false);
+            this.cleanup("stateChange", event);
+        });
 
         //sets warning message
-        $scope.$on( 'SET_WARNING_MESS', function ( event, data ) {
+        $scope.$on('SET_WARNING_MESS', function (event, data) {
             self.warningMessage = data;
-        } );
+        });
 
         /**
          * Following function handles the DX-Check-Box events
@@ -57,146 +57,146 @@ class ComponentController {
          *
          * @param {*} e - value changed event
          */
-        $scope.checkBoxToggled = function ( e ) {
-            $log.info( e );
-            if ( e.value == undefined ) {
+        $scope.checkBoxToggled = function (e) {
+            $log.info(e);
+            if (e.value == undefined) {
                 /**
                  * Return - in this case, else we get into a loop
                  *  and go out of stack.
                  */
                 return;
             }
-            if ( e.previousValue ) {
+            if (e.previousValue) {
                 /** Handles the case when the previous value is true */
-                $( "#" + e.element.context.id ).dxCheckBox( {
+                $("#" + e.element.context.id).dxCheckBox({
                     "value": false
-                } );
+                });
             } else {
-                if ( e.previousValue === false ) {
+                if (e.previousValue === false) {
                     /** Handles the case when the previous value is defined and is false */
-                    $( "#" + e.element.context.id ).dxCheckBox( {
+                    $("#" + e.element.context.id).dxCheckBox({
                         "value": undefined
-                    } );
+                    });
                 } else {
                     /** Handles the case when the previous value is undefined */
-                    $( "#" + e.element.context.id ).dxCheckBox( {
+                    $("#" + e.element.context.id).dxCheckBox({
                         "value": true
-                    } );
+                    });
                 }
             }
         };
 
-        $scope.queryCheckBoxToggled = function ( e ) {
-            $log.info( e );
-            if ( e.value == undefined ) {
+        $scope.queryCheckBoxToggled = function (e) {
+            $log.info(e);
+            if (e.value == undefined) {
                 /**
                  * Return - in this case, else we get into a loop
                  *  and go out of stack.
                  */
                 return;
             }
-            if ( e.previousValue ) {
+            if (e.previousValue) {
                 /** Handles the case when the previous value is true */
-                $( "#" + e.element.context.id ).dxCheckBox( {
+                $("#" + e.element.context.id).dxCheckBox({
                     "value": 'F'
-                } );
+                });
             } else {
-                if ( e.previousValue === 'F' ) {
+                if (e.previousValue === 'F') {
                     /** Handles the case when the previous value is defined and is false */
-                    $( "#" + e.element.context.id ).dxCheckBox( {
+                    $("#" + e.element.context.id).dxCheckBox({
                         "value": undefined
-                    } );
+                    });
                 } else {
                     /** Handles the case when the previous value is undefined */
-                    $( "#" + e.element.context.id ).dxCheckBox( {
+                    $("#" + e.element.context.id).dxCheckBox({
                         "value": 'T'
-                    } );
+                    });
                 }
             }
         };
 
         //Grids doesn't show up properly in audit trail modal. To display it properly, we need to refresh the grid on panel collapse
-        $( '#auditTrailGrid' ).on( 'shown.bs.collapse', '.panel', function ( e ) {
+        $('#auditTrailGrid').on('shown.bs.collapse', '.panel', function (e) {
             self.refreshGrids();
-        } );
+        });
 
-        this.messageHandler = ( event ) => {
-            if ( event.data === 'iframe_close' ) {
-                $log.info( "CAPTURED iframe_close." );
-                if ( this.cleanup( "unloadHandler" ) ) {
-                    this.logout( true );
+        this.messageHandler = (event) => {
+            if (event.data === 'iframe_close') {
+                $log.info("CAPTURED iframe_close.");
+                if (this.cleanup("unloadHandler")) {
+                    this.logout(true);
                 } else {
-                    this.logout( false );
+                    this.logout(false);
                 }
             }
         };
 
         //JPC 8/11/16 ID#33210 We need to listen to beforeunload and unload events for Proficy.
         this.unloadHandler = () => {
-            $log.info( "CAPTURED unload via unload event." );
-            if ( this.cleanup( "unloadHandler" ) ) { //JPC 5/27/16 ID#32765 Don't logout in some cases of this event. Let decendent decide.
-                this.logout( true ); //Force the call to be a synchronous call to server to workaround the page closing.  Used on onbeforeUnload event.
+            $log.info("CAPTURED unload via unload event.");
+            if (this.cleanup("unloadHandler")) { //JPC 5/27/16 ID#32765 Don't logout in some cases of this event. Let decendent decide.
+                this.logout(true); //Force the call to be a synchronous call to server to workaround the page closing.  Used on onbeforeUnload event.
             }
         };
 
         this.beforeunloadHandler = () => {
-            $log.info( "CAPTURED beforeUnload event." );
-            this.cleanup( "tip:download" );
+            $log.info("CAPTURED beforeUnload event.");
+            this.cleanup("tip:download");
             // if (this.cleanup("unloadHandler")) {  //JPC 5/27/16 ID#32765 Don't logout in some cases of this event. Let decendent decide.
             //     this.logout(true);    //Force the call to be a synchronous call to server to workaround the page closing.  Used on onbeforeUnload event.
             // }
         };
     }
 
-    initLanguage ( $timeout ) {
-        $log.info( "$timeout component", $timeout );
-        if ( !this.dataService.returnLanguage() ) {
+    initLanguage($timeout) {
+        $log.info("$timeout component", $timeout);
+        if (!this.dataService.returnLanguage()) {
             let hasLangObj = this.dataService.getUser().getUserData().hasLangObj;
-            if ( !hasLangObj ) {
+            if (!hasLangObj) {
                 let loginIdObj = { "loginId": this.dataService.getUser().getUserData().loginId };
-                this.dataService.getLanguagePreferanceFromDB( loginIdObj ).then( result => {
+                this.dataService.getLanguagePreferanceFromDB(loginIdObj).then(result => {
                     let tempLData = null;
                     let availablelanguages = result.data.langList;
                     let selectedLanguage = null;
-                    for ( var i = 0;i < result.data.langList.length;i++ ) {
-                        if ( result.data.langList[i].isEnabled == true ) {
+                    for (var i = 0; i < result.data.langList.length; i++) {
+                        if (result.data.langList[i].isEnabled == true) {
                             selectedLanguage = result.data.langList[i].langLocale;
                         }
                     }
-                    if ( !selectedLanguage ) {
+                    if (!selectedLanguage) {
                         selectedLanguage = 'en_US';
                     }
                     let langObj = {
                         "language": selectedLanguage
                     };
                     tempLData = { "workorder": [], "language": selectedLanguage };
-                    this.dataService.getLanguage( langObj ).then( resultLang => {
+                    this.dataService.getLanguage(langObj).then(resultLang => {
                         this.language = resultLang.data;
-                        this.dataService.setLanguage( this.language ); //alert("usersvc",this.language);
+                        this.dataService.setLanguage(this.language); //alert("usersvc",this.language);
                         this.dataService.getUser().getUserData().hasLangObj = true;
                         this.setLanguage();
-                    } );
+                    });
                     //this.dataService.setMRUToDataService(tempLData);
-                } );
+                });
             } else {
                 this.setLanguage();
             }
-            this.waitForLanguage( $timeout, 1 );
+            this.waitForLanguage($timeout, 1);
         }
     }
 
-    waitForLanguage ( $timeout, loop ) {
-        $log.info( "waitForLanguage", loop );
-        if ( !this.dataService.returnLanguage() && loop < 20 ) {
-            $timeout( () => {
-                this.waitForLanguage( $timeout, ++loop );
-            }, 100 );
+    waitForLanguage($timeout, loop) {
+        $log.info("waitForLanguage", loop);
+        if (!this.dataService.returnLanguage() && loop < 20) {
+            $timeout(() => {
+                this.waitForLanguage($timeout, ++loop);
+            }, 100);
         } else {
             this.languageReady();
         }
     }
 
-    setLanguage () {
+    setLanguage() {
         this.vari = this.dataService.returnLanguage();
         this.wostatus = [
             { "status": "", "code": "", "index": "0" },
@@ -207,13 +207,13 @@ class ComponentController {
         ];
     }
 
-    changes ( data ) {
-        console.log( "CHANGES" );
+    changes(data) {
+        console.log("CHANGES");
         this.result = data;
-        MYSCOPE.get( this ).$broadcast( 'CHANGE', this.result );
+        MYSCOPE.get(this).$broadcast('CHANGE', this.result);
     }
 
-    updateUserData ( BU ) {
+    updateUserData(BU) {
 
         // let userDatas = this.dataService.getUser().getUserData();
         // userDatas.businessUnit = BU;
@@ -225,17 +225,17 @@ class ComponentController {
         // MYSCOPE.get(this).$broadcast('CLEANGRID');
     }
 
-    updateLang () {
-        MYSCOPE.get( this ).$broadcast( 'UPDATE_LANG' );
+    updateLang() {
+        MYSCOPE.get(this).$broadcast('UPDATE_LANG');
     }
-    languageReady () {
-        MYSCOPE.get( this ).$broadcast( 'LANGUAGE_READY' );
+    languageReady() {
+        MYSCOPE.get(this).$broadcast('LANGUAGE_READY');
     }
 
     /**
      * Perform initialization actions in this method
      */
-    initialize () {
+    initialize() {
         // summary
         // http://js.devexpress.com/Documentation/Guide/UI_Widgets/Data_Grid/Summaries/?version=15_1#Custom_Aggregate_Functions
 
@@ -244,48 +244,48 @@ class ComponentController {
         this.config = {
             "columns": {
                 "alignment": {
-                    "right":     "right",
-                    "left":      "left",
-                    "center":    "center",
+                    "right": "right",
+                    "left": "left",
+                    "center": "center",
                     "undefined": undefined
                 },
                 "dataType": {
-                    "string":  "string",
-                    "number":  "number",
-                    "date":    "date",
+                    "string": "string",
+                    "number": "number",
+                    "date": "date",
                     "boolean": "boolean"
                 },
                 "format": {
-                    "currency":       "currency",
-                    "fixedPoint":     "fixedPoint",
-                    "percent":        "percent",
-                    "decimal":        "decimal",
-                    "exponential":    "exponential",
-                    "largeNumber":    "largeNumber",
-                    "thousands":      "thousands",
-                    "millions":       "millions",
-                    "billions":       "billions",
-                    "trillions":      "trillions",
-                    "longDate":       "longDate",
-                    "longTime":       "longTime",
-                    "monthAndDay":    "monthAndDay",
-                    "monthAndYear":   "monthAndYear",
+                    "currency": "currency",
+                    "fixedPoint": "fixedPoint",
+                    "percent": "percent",
+                    "decimal": "decimal",
+                    "exponential": "exponential",
+                    "largeNumber": "largeNumber",
+                    "thousands": "thousands",
+                    "millions": "millions",
+                    "billions": "billions",
+                    "trillions": "trillions",
+                    "longDate": "longDate",
+                    "longTime": "longTime",
+                    "monthAndDay": "monthAndDay",
+                    "monthAndYear": "monthAndYear",
                     "quarterAndYear": "quarterAndYear",
-                    "shortDate":      "shortDate",
-                    "shortTime":      "shortTime",
-                    "millisecond":    "millisecond",
-                    "day":            "day",
-                    "month":          "month",
-                    "quarter":        "quarter",
-                    "year":           "year"
+                    "shortDate": "shortDate",
+                    "shortTime": "shortTime",
+                    "millisecond": "millisecond",
+                    "day": "day",
+                    "month": "month",
+                    "quarter": "quarter",
+                    "year": "year"
                 }
             },
             "summaryType": {
-                "sum":    "sum",
-                "min":    "min",
-                "max":    "max",
-                "avg":    "avg",
-                "count":  "count",
+                "sum": "sum",
+                "min": "min",
+                "max": "max",
+                "avg": "avg",
+                "count": "count",
                 "custom": "custom"
             }
         };
@@ -295,154 +295,154 @@ class ComponentController {
      * This is the function that validates the grid information returns from the server and
      * returns true if there are more than 1 row returned and false otherwise
      */
-    hasMoreThanOneRow ( data ) {
+    hasMoreThanOneRow(data) {
         let result = false;
-        $log.info( 'ComponentController::hasMoreThanOneRow() ', data );
+        $log.info('ComponentController::hasMoreThanOneRow() ', data);
 
         //angular.isArray(value)
 
-        if ( angular.isObject( data ) ) {
+        if (angular.isObject(data)) {
             //$log.info("isObject(true)!");
-            if ( angular.isUndefined( data.message ) || data.message == null || !~data.message.indexOf( 'error' ) ) {
-                $log.info( 'data.message is not defined or it does not contain the word error' );
-                if ( data.length > 1 ) {
-                    $log.info( 'data.length > 1!!' );
+            if (angular.isUndefined(data.message) || data.message == null || !~data.message.indexOf('error')) {
+                $log.info('data.message is not defined or it does not contain the word error');
+                if (data.length > 1) {
+                    $log.info('data.length > 1!!');
                     result = true;
                 } else {
-                    $log.info( 'data.length is <= 1!!' );
+                    $log.info('data.length is <= 1!!');
                 }
             } else {
-                $log.info( 'data.message isDefined or message has the word error in it' );
-                $log.info( 'MESSAGE> ', data.message );
+                $log.info('data.message isDefined or message has the word error in it');
+                $log.info('MESSAGE> ', data.message);
             }
         }
 
-        return ( result );
+        return (result);
     }
 
     //JPC 5/3/16 ID#32401 Disable the Up/Down Keys in text edit cells like IP Variable Criteria (measurement) entry.
     // https://www.devexpress.com/Support/Center/Question/Details/T275412
-    disableUpDownKeysInGrid ( e ) {
-        if ( e.parentType !== 'dataRow' ) {
+    disableUpDownKeysInGrid(e) {
+        if (e.parentType !== 'dataRow') {
             return;
         }
 
-        e.editorElement[e.editorName]( 'instance' ).on( 'keyDown', function ( arg ) {
+        e.editorElement[e.editorName]('instance').on('keyDown', function (arg) {
             var gridComponent = e.component;
             var event = arg.jQueryEvent;
-            if ( event.keyCode === 38 ) {
-                if ( e.editorName == "dxNumberBox" ) {
+            if (event.keyCode === 38) {
+                if (e.editorName == "dxNumberBox") {
                     event.stopPropagation();
                     event.preventDefault();
                 }
-            } else if ( event.keyCode === 40 ) {
-                if ( e.editorName == "dxNumberBox" ) {
+            } else if (event.keyCode === 40) {
+                if (e.editorName == "dxNumberBox") {
                     event.stopPropagation();
                     event.preventDefault();
                 }
             }
-        } );
+        });
     }
 
     /**
      * This method is used to configure and setup attachment bars
      */
-    setupAttachBars ( settings ) {
+    setupAttachBars(settings) {
         let user = this.getUser();
         let userData = user.getUserData();
-        settings.canInsertAttachment = ( userData.businessUnitObj.attachmentInsert == "T" );
+        settings.canInsertAttachment = (userData.businessUnitObj.attachmentInsert == "T");
         settings.maxAttachmentSize = userData.setupObj.maxAttachmentSize;
-        settings.allowProprietary = ( userData.consolidatedSecurityGroup.allowProprietaryAttachments == "T" );
-        settings.canShowProprietary = ( userData.businessUnitObj.proprietaryAttachments == "T" );
+        settings.allowProprietary = (userData.consolidatedSecurityGroup.allowProprietaryAttachments == "T");
+        settings.canShowProprietary = (userData.businessUnitObj.proprietaryAttachments == "T");
         settings.businessUnit = userData.businessUnit;
     }
     /**
      * Simple getter method for the USER instance
      */
-    getUser () {
-        return USER.get( this );
+    getUser() {
+        return USER.get(this);
     }
 
-    removeOrAddListeners ( add ) {
-        if ( window.addEventListener ) {
-            $log.info( "removeOrAddListeners remove: " + "window" );
-            window.removeEventListener( "message", this.messageHandler, false );
-            window.removeEventListener( "beforeunload", this.beforeunloadHandler, false );
-            window.removeEventListener( "unload", this.unloadHandler, false );
+    removeOrAddListeners(add) {
+        if (window.addEventListener) {
+            $log.info("removeOrAddListeners remove: " + "window");
+            window.removeEventListener("message", this.messageHandler, false);
+            window.removeEventListener("beforeunload", this.beforeunloadHandler, false);
+            window.removeEventListener("unload", this.unloadHandler, false);
         } else {
-            $log.info( "removeOrAddListeners remove: " + "no window" );
-            detachEvent( "onmessage", this.messageHandler );
-            detachEvent( "onunload", this.unloadHandler );
-            detachEvent( "onbeforeunload", this.beforeunloadHandler );
+            $log.info("removeOrAddListeners remove: " + "no window");
+            detachEvent("onmessage", this.messageHandler);
+            detachEvent("onunload", this.unloadHandler);
+            detachEvent("onbeforeunload", this.beforeunloadHandler);
         }
 
-        if ( add ) {
-            if ( window.addEventListener ) {
-                $log.info( "removeOrAddListeners add: " + "window" );
-                window.addEventListener( "message", this.messageHandler, false );
-                window.addEventListener( "beforeunload", this.beforeunloadHandler, false );
-                window.addEventListener( "unload", this.unloadHandler, false ); //JPC 8/11/16 ID#33210 We need to listen to beforeunload and unload events for Proficy.
+        if (add) {
+            if (window.addEventListener) {
+                $log.info("removeOrAddListeners add: " + "window");
+                window.addEventListener("message", this.messageHandler, false);
+                window.addEventListener("beforeunload", this.beforeunloadHandler, false);
+                window.addEventListener("unload", this.unloadHandler, false); //JPC 8/11/16 ID#33210 We need to listen to beforeunload and unload events for Proficy.
             } else {
-                $log.info( "removeOrAddListeners add: " + "no window" );
-                attachEvent( "onmessage", this.messageHandler );
-                attachEvent( "onunload", this.unloadHandler );
-                attachEvent( "onbeforeunload", this.beforeunloadHandler );
+                $log.info("removeOrAddListeners add: " + "no window");
+                attachEvent("onmessage", this.messageHandler);
+                attachEvent("onunload", this.unloadHandler);
+                attachEvent("onbeforeunload", this.beforeunloadHandler);
             }
         }
     }
-    getGoingToState () {
+    getGoingToState() {
         return this.goingToState;
     }
-    checkStates () {
-        if ( this.stateTransitionList.includes( this.leavingState ) && this.stateToList.includes( this.goingToState ) ) {
-            console.log( "CONTAINS TRUE" );
+    checkStates() {
+        if (this.stateTransitionList.includes(this.leavingState) && this.stateToList.includes(this.goingToState)) {
+            console.log("CONTAINS TRUE");
             return true;
         }
         return false;
     }
 
-    springlogout () {
-        this.dataService.springLogout().then( result2 => {
-            if ( this.userData.moduleId == this.enums.MODULE_NAME.SFE ) {
-                window.location.replace( "./../sfe/login.html" );
+    springlogout() {
+        this.dataService.springLogout().then(result2 => {
+            if (this.userData.moduleId == this.enums.MODULE_NAME.SFE) {
+                window.location.replace("./../sfe/login.html");
             } else {
-                window.location.replace( "login.html" );
+                window.location.replace("login.html");
             }
-        } );
+        });
     }
 
-    logout ( dologout ) {
-        $log.info( "Component Logout" );
+    logout(dologout) {
+        $log.info("Component Logout");
         let user = this.getUser();
-        if ( dologout ) {
-            this.dataService.logout( user.getLoginId(), user.getBusinessUnit(), user.getLoginSessionID(), true );
+        if (dologout) {
+            this.dataService.logout(user.getLoginId(), user.getBusinessUnit(), user.getLoginSessionID(), true);
         }
         this.springlogout();
     }
 
-    cleanup ( eventType ) {
-        $log.info( "Component CleanUp" );
-        switch ( eventType ) {
+    cleanup(eventType) {
+        $log.info("Component CleanUp");
+        switch (eventType) {
             case "tip:download":
                 break;
             default:
-                this.removeOrAddListeners( false );
+                this.removeOrAddListeners(false);
                 break;
         }
         return true;
     }
 
-    activate () {
-        this.removeOrAddListeners( true );
+    activate() {
+        this.removeOrAddListeners(true);
     }
 
     /** Set the screen in view only mode */
-    setScreenViewOnly ( allSections ) {
+    setScreenViewOnly(allSections) {
         let tempLayoutArray = allSections;
-        for ( let j = 0; j < tempLayoutArray.length; j++ ) {
-            if ( tempLayoutArray[j] ) {
-                for ( let i = 0, temp = tempLayoutArray[j], len = temp.length; i < len; i++ ) {
-                    if ( temp[i] ) {
+        for (let j = 0; j < tempLayoutArray.length; j++) {
+            if (tempLayoutArray[j]) {
+                for (let i = 0, temp = tempLayoutArray[j], len = temp.length; i < len; i++) {
+                    if (temp[i]) {
                         temp[i].isReadOnly = true;
                     }
                 }
@@ -451,12 +451,12 @@ class ComponentController {
     }
 
     /** Set the typeCodeSetup to true*/
-    activateTypeCodeSetup ( allSections ) {
+    activateTypeCodeSetup(allSections) {
         let tempLayoutArray = allSections;
-        for ( let j = 0; j < tempLayoutArray.length; j++ ) {
-            if ( tempLayoutArray[j] ) {
-                for ( let i = 0, temp = tempLayoutArray[j], len = temp.length; i < len; i++ ) {
-                    if ( temp[i] ) {
+        for (let j = 0; j < tempLayoutArray.length; j++) {
+            if (tempLayoutArray[j]) {
+                for (let i = 0, temp = tempLayoutArray[j], len = temp.length; i < len; i++) {
+                    if (temp[i]) {
                         temp[i].typeCodeSetup = true;
                     }
                 }
@@ -465,14 +465,14 @@ class ComponentController {
     }
 
     /** Set the typeCodeChage event*/
-    assignTypeCodeChangeEvent ( combinedArrayOfAllSection, typeCodeValueChangeEvent ) {
+    assignTypeCodeChangeEvent(combinedArrayOfAllSection, typeCodeValueChangeEvent) {
         let tempLayoutArray = combinedArrayOfAllSection;
-        for ( let j = 0; j < tempLayoutArray.length; j++ ) {
-            if ( tempLayoutArray[j] ) {
-                for ( let i = 0, temp = tempLayoutArray[j], len = temp.length; i < len; i++ ) {
-                    if ( temp[i] ) {
-                        temp[i].typeCodeChangeEvent = ( ) => {
-                            typeCodeValueChangeEvent( this );
+        for (let j = 0; j < tempLayoutArray.length; j++) {
+            if (tempLayoutArray[j]) {
+                for (let i = 0, temp = tempLayoutArray[j], len = temp.length; i < len; i++) {
+                    if (temp[i]) {
+                        temp[i].typeCodeChangeEvent = () => {
+                            typeCodeValueChangeEvent(this);
                         };
                     }
                 }
@@ -481,14 +481,14 @@ class ComponentController {
     }
 
     /** Set the screen in view only mode */
-    createAndLoadLookUpMap ( allSections ) {
+    createAndLoadLookUpMap(allSections) {
         this.lookUpMap = {};
         this.tempLayoutArray = allSections;
-        for ( let j = 0; j < this.tempLayoutArray.length; j++ ) {
-            if ( this.tempLayoutArray[j] ) {
-                for ( let i = 0, temp = this.tempLayoutArray[j], len = temp.length; i < len; i++ ) {
-                    if ( temp[i] ) {
-                        this.lookUpMap[ temp[i].id ] = temp[i];
+        for (let j = 0; j < this.tempLayoutArray.length; j++) {
+            if (this.tempLayoutArray[j]) {
+                for (let i = 0, temp = this.tempLayoutArray[j], len = temp.length; i < len; i++) {
+                    if (temp[i]) {
+                        this.lookUpMap[temp[i].id] = temp[i];
                     }
                 }
             }
@@ -497,10 +497,10 @@ class ComponentController {
     }
 
     /** Create ui layout string to store into database */
-    generateUiLayoutString ( allSections ) {
+    generateUiLayoutString(allSections) {
         let uiLayout = {};
-        for ( let j = 0; j < allSections.length; j++ ) {
-            uiLayout[allSections[j]] = this.getViewWithoutDataSources( allSections[j] );
+        for (let j = 0; j < allSections.length; j++) {
+            uiLayout[allSections[j]] = this.getViewWithoutDataSources(allSections[j]);
         }
         // let criticalView = this.getViewWithoutDataSources(this.criticalView);
         // let quantityView = this.getViewWithoutDataSources(this.quantityView);
@@ -508,7 +508,7 @@ class ComponentController {
         // let adminDrawerView = this.getViewWithoutDataSources(this.adminDrawerView);
 
         // let uiLayout = {criticalView: criticalView, quantityView: quantityView, standardView: standardView, adminDrawerView: adminDrawerView};
-        let uiLayoutString = angular.toJson( uiLayout ); //Angular toJson strips out any $$ properties.
+        let uiLayoutString = angular.toJson(uiLayout); //Angular toJson strips out any $$ properties.
         return uiLayoutString;
     }
     /*
@@ -516,157 +516,157 @@ class ComponentController {
     * If these two methods get more complex than a few lines, please refactor into their own service.
     */
     /** getViewElementWithoutDataSources removes object references from the view array so these object instances are not stored on the server. */
-    getViewWithoutDataSources ( view ) {
+    getViewWithoutDataSources(view) {
         let viewWithoutDataSources = [];
-        if ( view && angular.isArray( view ) ) {
-            for ( let i = 0; i < view.length; i++ ) { //must maintain order
-                if ( view[i] ) {
-                    viewWithoutDataSources.push( this.getViewElementWithoutDataSources( view[i] ) );
+        if (view && angular.isArray(view)) {
+            for (let i = 0; i < view.length; i++) { //must maintain order
+                if (view[i]) {
+                    viewWithoutDataSources.push(this.getViewElementWithoutDataSources(view[i]));
                 }
             }
         }
         return viewWithoutDataSources;
     }
     /** getViewElementWithoutDataSources removes object references from a view array element. */
-    getViewElementWithoutDataSources ( element ) {
+    getViewElementWithoutDataSources(element) {
         //Linter may say dataSource & attachmentSettings & the rest are unused variables.  That is ok here as we are deleting the keys in a way.
         //rjw 5/25/2018 : need to disable lint, it gives error  Parsing error: Unexpected token on "...elementWithoutDataSources but this is necessary
-        /* eslint-disable */ 
-        const { dataSource, attachmentSettings, attachmentSaveEvent, ngChangeEvent, ngBlurEvent, ngClickEvent, startStampClickEvent, stopStampClickEvent, startStampClickEventName, stopStampClickEventName, zoomMemoEvent, drilldownClickEvent, searchClickEvent, ngEnterEvent, elementType, displayLabelID, isVisible, isImportant, isReadOnly, isRequired, drawRedBorder, width, maxlength, dataSourceName, bindValue, ngBlurEventName, ngChangeEventName, zoomMemoEventName, ngClickEventName, dropdownselection,attachmentSettingsName, attachmentSaveEventName,displayButtonID, guiCustomRecordsFk, guiElementsPk, elementId, deleteClickEvent, mruCapable, moduleName, moduleFk, moduleRev, loginId, label, canDelete, numMaxValue, numMinValue, defaultSelectedOption, radioGroupOptions, attributes, groupName, message, messageType, revision, whoModified, dateModified, businessUnit, $$hashKey, duration, ...elementWithoutDataSources } = element;
+        /* eslint-disable */
+        const { dataSource, attachmentSettings, attachmentSaveEvent, ngChangeEvent, ngBlurEvent, ngClickEvent, startStampClickEvent, stopStampClickEvent, startStampClickEventName, stopStampClickEventName, zoomMemoEvent, drilldownClickEvent, searchClickEvent, ngEnterEvent, elementType, displayLabelID, isVisible, isImportant, isReadOnly, isRequired, drawRedBorder, width, maxlength, dataSourceName, bindValue, ngBlurEventName, ngChangeEventName, zoomMemoEventName, ngClickEventName, dropdownselection, attachmentSettingsName, attachmentSaveEventName, displayButtonID, guiCustomRecordsFk, guiElementsPk, elementId, deleteClickEvent, mruCapable, moduleName, moduleFk, moduleRev, loginId, label, canDelete, numMaxValue, numMinValue, defaultSelectedOption, radioGroupOptions, attributes, groupName, message, messageType, revision, whoModified, dateModified, businessUnit, $$hashKey, duration, ...elementWithoutDataSources } = element;
         /* eslint-enable */
         return elementWithoutDataSources;
     }
 
-    loadUILayout ( params ) {
-        return this.dataService.loadUILayout( params ).then( result => result.data );
+    loadUILayout(params) {
+        return this.dataService.loadUILayout(params).then(result => result.data);
     }
 
-    saveUILayout ( params ) {
-        return this.dataService.saveUILayout( params ).then( result => result.data );
+    saveUILayout(params) {
+        return this.dataService.saveUILayout(params).then(result => result.data);
     }
 
     /** assignUILayoutDataSources takes the ui layout data stored from the server and re-attaches data source objects
      * by using the name properties.
      */
-    assignUILayoutDataSources ( view ) {
-        if ( view && angular.isArray( view ) ) {
-            view.forEach( element => {
-                if ( element.dataSourceName ) {
-                    this.assignUILayoutDataBindSource( element );
+    assignUILayoutDataSources(view) {
+        if (view && angular.isArray(view)) {
+            view.forEach(element => {
+                if (element.dataSourceName) {
+                    this.assignUILayoutDataBindSource(element);
                 }
-                if ( element.attachmentSettingsName ) {
-                    this.assignUILayoutAttachmentBarSettings( element );
+                if (element.attachmentSettingsName) {
+                    this.assignUILayoutAttachmentBarSettings(element);
                 }
-                if ( element.attachmentSaveEventName ) {
-                    element.attachmentSaveEvent = ( attachmentGrp ) => {
-                        this[element.attachmentSaveEventName]( attachmentGrp );
+                if (element.attachmentSaveEventName) {
+                    element.attachmentSaveEvent = (attachmentGrp) => {
+                        this[element.attachmentSaveEventName](attachmentGrp);
                     };
                 }
-                if ( element.ngChangeEventName ) {
-                    element.ngChangeEvent = ( bindValue, id ) => {
-                        this[element.ngChangeEventName]( bindValue, id );
+                if (element.ngChangeEventName) {
+                    element.ngChangeEvent = (bindValue, id) => {
+                        this[element.ngChangeEventName](bindValue, id);
                     };
                 }
-                if ( element.ngBlurEventName ) {
+                if (element.ngBlurEventName) {
                     element.ngBlurEvent = () => {
                         this[element.ngBlurEventName]();
                     };
                 }
-                if ( element.ngClickEventName ) {
-                    element.ngClickEvent = ( id ) => {
-                        this[element.ngClickEventName]( id );
+                if (element.ngClickEventName) {
+                    element.ngClickEvent = (id) => {
+                        this[element.ngClickEventName](id);
                     };
                 }
-                if ( element.ngClickEvent2Name ) {
-                    element.ngClickEvent2 = ( id ) => {
-                        this[element.ngClickEvent2Name]( id );
+                if (element.ngClickEvent2Name) {
+                    element.ngClickEvent2 = (id) => {
+                        this[element.ngClickEvent2Name](id);
                     };
                 }
-                if ( element.startStampClickEventName ) {
-                    element.startStampClickEvent = ( id ) => {
-                        this[element.startStampClickEventName]( id );
+                if (element.startStampClickEventName) {
+                    element.startStampClickEvent = (id) => {
+                        this[element.startStampClickEventName](id);
                     };
                 }
-                if ( element.stopStampClickEventName ) {
-                    element.stopStampClickEvent = ( id ) => {
-                        this[element.stopStampClickEventName]( id );
+                if (element.stopStampClickEventName) {
+                    element.stopStampClickEvent = (id) => {
+                        this[element.stopStampClickEventName](id);
                     };
                 }
-                if ( element.zoomMemoEventName ) {
-                    element.zoomMemoEvent = ( id ) => {
-                        this[element.zoomMemoEventName]( id );
+                if (element.zoomMemoEventName) {
+                    element.zoomMemoEvent = (id) => {
+                        this[element.zoomMemoEventName](id);
                     };
                 }
-                if ( element.drilldownClickEventName ) {
-                    element.drilldownClickEvent = ( id ) => {
-                        this[element.drilldownClickEventName]( id );
+                if (element.drilldownClickEventName) {
+                    element.drilldownClickEvent = (id) => {
+                        this[element.drilldownClickEventName](id);
                     };
                 }
-                if ( element.searchClickEventName ) {
-                    element.searchClickEvent = ( id ) => {
-                        this[element.searchClickEventName]( id );
+                if (element.searchClickEventName) {
+                    element.searchClickEvent = (id) => {
+                        this[element.searchClickEventName](id);
                     };
                 }
-                if ( element.ngEnterEventName ) {
-                    element.ngEnterEvent = ( id ) => {
-                        this[element.ngEnterEventName]( id );
+                if (element.ngEnterEventName) {
+                    element.ngEnterEvent = (id) => {
+                        this[element.ngEnterEventName](id);
                     };
                 }
-                if ( element.removeEventName ) {
-                    element.removeEvent = ( id ) => {
-                        this[element.removeEventName]( id );
+                if (element.removeEventName) {
+                    element.removeEvent = (id) => {
+                        this[element.removeEventName](id);
                     };
                 }
-            } );
+            });
         }
     }
     /** assignUILayoutDataBindSource connects the object reference in this from dataSourceName to be used by the bindValue.
      * This allows the "data" of the field to be seen and edited (bound).
      */
-    assignUILayoutDataBindSource ( element ) {
-        let dataSource = this.getMultiPartObjectFromThis( element.dataSourceName );
-        if ( dataSource ) {
+    assignUILayoutDataBindSource(element) {
+        let dataSource = this.getMultiPartObjectFromThis(element.dataSourceName);
+        if (dataSource) {
             element.dataSource = dataSource;
-            if ( element.defaultValue ) {
+            if (element.defaultValue) {
                 element.dataSource[element.bindValue] = element.defaultValue;
             }
-        } else if ( element.elementType === 'QBinput' ) {
-            if ( element.defaultValue ) {
-                if ( !element.dataSource ) {
+        } else if (element.elementType === 'QBinput') {
+            if (element.defaultValue) {
+                if (!element.dataSource) {
                     element.dataSource = {};
                 }
-                if ( !element.dataSource[element.bindValue] ) {
+                if (!element.dataSource[element.bindValue]) {
                     element.dataSource[element.bindValue] = element.defaultValue;
                 }
             }
         } else {
-            $log.info( 'assignUILayoutDataBindSource has missing dataSource. ', element );
+            $log.info('assignUILayoutDataBindSource has missing dataSource. ', element);
         }
     }
-    assignUILayoutAttachmentBarSettings ( element ) {
-        let attachmentSettings = this.getMultiPartObjectFromThis( element.attachmentSettingsName );
-        if ( attachmentSettings ) {
+    assignUILayoutAttachmentBarSettings(element) {
+        let attachmentSettings = this.getMultiPartObjectFromThis(element.attachmentSettingsName);
+        if (attachmentSettings) {
             element.attachmentSettings = attachmentSettings;
         } else {
-            $log.info( 'assignUILayoutAttachmentBarSettings has missing attachmentSettings. ', element );
+            $log.info('assignUILayoutAttachmentBarSettings has missing attachmentSettings. ', element);
         }
     }
     /** getMultiPartObjectFromThis dynamically references an object with multiple levels. ex.  this['auditIdentification']['amRecord'] */
-    getMultiPartObjectFromThis ( referenceString ) {
+    getMultiPartObjectFromThis(referenceString) {
         let obj = this;
-        if ( referenceString ) {
-            let names = referenceString.split( "." );
-            names.forEach( name => {
+        if (referenceString) {
+            let names = referenceString.split(".");
+            names.forEach(name => {
                 obj = obj[name];
-            } );
+            });
         } else {
-            $log.warn( 'getMultiPartObjectFromThis: referenceString is not valid. value is "' + referenceString + '"' );
+            $log.warn('getMultiPartObjectFromThis: referenceString is not valid. value is "' + referenceString + '"');
         }
         return obj;
     }
 
     /**Merge default and saved layout into one. In saved layout we only care about order of element so we need need only id.**/
-    mergeUiLayout ( savedLayout, defaultLayout, allSavedElements, allDefaultElements ) {
+    mergeUiLayout(savedLayout, defaultLayout, allSavedElements, allDefaultElements) {
         /**Need to handle following cases:
         1) User should be able to see newly added element in default layout which is not present in saved layout
         2) If we remove element from default layout, we don't need to display it in screen even though saved layout has that element
@@ -674,48 +674,48 @@ class ComponentController {
         4) Element is moved to other section in saved layout.
         **/
 
-        let mergedLayout = angular.copy( defaultLayout );
+        let mergedLayout = angular.copy(defaultLayout);
 
         //Case 1
-        let savedLayoutIds = savedLayout.map( element => element.id );
-        let defaultLayoutTemp = defaultLayout.map( element => element.id );
+        let savedLayoutIds = savedLayout.map(element => element.id);
+        let defaultLayoutTemp = defaultLayout.map(element => element.id);
         let missingElementInSavedLayout = new Array();
-        for ( let i = 0; i < defaultLayoutTemp.length; i++ ) {
+        for (let i = 0; i < defaultLayoutTemp.length; i++) {
             //Before adding into missing array, need to check if element is present in other sections
-            if ( savedLayoutIds.indexOf( defaultLayoutTemp[i] ) == -1 && !allSavedElements[defaultLayoutTemp[i]] ) {
+            if (savedLayoutIds.indexOf(defaultLayoutTemp[i]) == -1 && !allSavedElements[defaultLayoutTemp[i]]) {
                 //It means element is newly added in current section which is not available in saved layout
-                missingElementInSavedLayout.push( defaultLayoutTemp[i] );
+                missingElementInSavedLayout.push(defaultLayoutTemp[i]);
             }
         }
         //Case 2 - This case is handled automaticaly
         //Case 3
-        for ( let i = 0; i < savedLayoutIds.length; i++ ) {
-            if ( defaultLayoutTemp.indexOf( savedLayoutIds[i] ) == -1 && allSavedElements[savedLayoutIds[i]] && allDefaultElements[savedLayoutIds[i]] ) {
+        for (let i = 0; i < savedLayoutIds.length; i++) {
+            if (defaultLayoutTemp.indexOf(savedLayoutIds[i]) == -1 && allSavedElements[savedLayoutIds[i]] && allDefaultElements[savedLayoutIds[i]]) {
                 //It means element is moved from other section to current section
-                mergedLayout.push( angular.copy( allDefaultElements[savedLayoutIds[i]] ) );
+                mergedLayout.push(angular.copy(allDefaultElements[savedLayoutIds[i]]));
             }
         }
         //Case 4
-        for ( let i = 0; i < defaultLayoutTemp.length; i++ ) {
-            if ( savedLayoutIds.indexOf( defaultLayoutTemp[i] ) == -1 && allSavedElements[defaultLayoutTemp[i]] ) {
+        for (let i = 0; i < defaultLayoutTemp.length; i++) {
+            if (savedLayoutIds.indexOf(defaultLayoutTemp[i]) == -1 && allSavedElements[defaultLayoutTemp[i]]) {
                 //It means element is moved to other section
-                for ( let j = 0; j < mergedLayout.length; j++ ) {
-                    if ( defaultLayoutTemp[i] == mergedLayout[j].id ) {
-                        mergedLayout.splice( j, 1 );
+                for (let j = 0; j < mergedLayout.length; j++) {
+                    if (defaultLayoutTemp[i] == mergedLayout[j].id) {
+                        mergedLayout.splice(j, 1);
                         break;
                     }
                 }
             }
         }
         //Add newly added missing elements found in case 1
-        savedLayoutIds = savedLayoutIds.concat( missingElementInSavedLayout );
+        savedLayoutIds = savedLayoutIds.concat(missingElementInSavedLayout);
 
         //Sort the final layout using the order of saved layout "savedLayoutIds"
-        mergedLayout.sort( function ( x, y ) {
-            var xkey = savedLayoutIds.indexOf( x.id );
-            var ykey = savedLayoutIds.indexOf( y.id );
+        mergedLayout.sort(function (x, y) {
+            var xkey = savedLayoutIds.indexOf(x.id);
+            var ykey = savedLayoutIds.indexOf(y.id);
             return xkey - ykey;
-        } );
+        });
         return mergedLayout;
     }
 
@@ -726,72 +726,72 @@ class ComponentController {
     // }
 
     //Grid stuff
-    onGridConfigDeleteClick ( gridContainer, confirm, pageScope ) {
-        angular.element( '#' + gridContainer + 'DeletePrompt' ).modal( 'hide' );
-        if ( !confirm ) {
+    onGridConfigDeleteClick(gridContainer, confirm, pageScope) {
+        angular.element('#' + gridContainer + 'DeletePrompt').modal('hide');
+        if (!confirm) {
             this.warningMessage = this.vari[0].DELETE_CONFIG_WARN;
-            angular.element( '#' + gridContainer + 'DeletePrompt' ).modal( 'show' );
+            angular.element('#' + gridContainer + 'DeletePrompt').modal('show');
             return;
         }
         let self = pageScope;
-        if ( !self.selectedGridLayoutConfig[gridContainer].canEdit ) {
-            $log.warn( 'You can not delete this public config.' );
+        if (!self.selectedGridLayoutConfig[gridContainer].canEdit) {
+            $log.warn('You can not delete this public config.');
             this.warningMessage = this.lang.CAN_NOT_DELETE_WARN;
-            angular.element( '#' + gridContainer + 'Warn' ).modal( 'show' );
+            angular.element('#' + gridContainer + 'Warn').modal('show');
             return;
         }
-        if ( self.selectedGridLayoutConfig[gridContainer].configPk ) {
-            self.dataService.deleteGridLayoutCofig( self.selectedGridLayoutConfig[gridContainer].configPk ).then( result => {
-                if ( !result.data.message ) {
-                    self.gridConfigList[gridContainer] = self.gridConfigList[gridContainer].filter( function ( el ) {
+        if (self.selectedGridLayoutConfig[gridContainer].configPk) {
+            self.dataService.deleteGridLayoutCofig(self.selectedGridLayoutConfig[gridContainer].configPk).then(result => {
+                if (!result.data.message) {
+                    self.gridConfigList[gridContainer] = self.gridConfigList[gridContainer].filter(function (el) {
                         return el.value !== self.selectedGridLayoutConfig[gridContainer].configPk;
-                    } );
-                    self.selectBoxInstance[gridContainer].option( "items", self.gridConfigList[gridContainer] );
+                    });
+                    self.selectBoxInstance[gridContainer].option("items", self.gridConfigList[gridContainer]);
                 }
-            } );
+            });
         }
     }
 
-    onInitializedGridConfigList ( gridContainer, genericConfigName, configList, instance ) {
+    onInitializedGridConfigList(gridContainer, genericConfigName, configList, instance) {
         this.gridConfigList[gridContainer] = configList;
         this.configListMap[gridContainer] = {};
-        this.dataService.getGridLayoutConfigList( this.getUser(), genericConfigName ).then( data => {
-            if ( data ) {
+        this.dataService.getGridLayoutConfigList(this.getUser(), genericConfigName).then(data => {
+            if (data) {
                 this.userData = this.dataService.getUser().getUserData();
                 //Create a configuration list to display in dropdown list
-                for ( var i = 0; i < data.length; i++ ) {
-                    this.gridConfigList[gridContainer].push( { "value": data[i].gUserSettingsPk, "text": data[i].configName } );
+                for (var i = 0; i < data.length; i++) {
+                    this.gridConfigList[gridContainer].push({ "value": data[i].gUserSettingsPk, "text": data[i].configName });
                 }
                 //Create map of grid config list where id is primary key of gUserSettings and value is grid config object
                 this.tempLayoutArray = data;
-                for ( let j = 0; j < this.tempLayoutArray.length; j++ ) {
-                    this.tempLayoutArray[j].ldata = JSON.parse( this.tempLayoutArray[j].ldata );
+                for (let j = 0; j < this.tempLayoutArray.length; j++) {
+                    this.tempLayoutArray[j].ldata = JSON.parse(this.tempLayoutArray[j].ldata);
                     let canEdit = true;
                     let secGroupCount = 0;
-                    for ( var securityGroup in this.tempLayoutArray[j].securityGroups ) {
-                        for ( let k = 0; k < this.userData.secGrpToGridConfig.length; k++ ) {
-                            if ( this.tempLayoutArray[j].securityGroups[securityGroup] === this.userData.secGrpToGridConfig[k].securityGroup && this.userData.secGrpToGridConfig[k].alllowMaintainPublicGrid ) {
+                    for (var securityGroup in this.tempLayoutArray[j].securityGroups) {
+                        for (let k = 0; k < this.userData.secGrpToGridConfig.length; k++) {
+                            if (this.tempLayoutArray[j].securityGroups[securityGroup] === this.userData.secGrpToGridConfig[k].securityGroup && this.userData.secGrpToGridConfig[k].alllowMaintainPublicGrid) {
                                 secGroupCount++;
                             }
                         }
                     }
-                    if ( this.tempLayoutArray[j].securityGroups && secGroupCount !== this.tempLayoutArray[j].securityGroups.length ) {
+                    if (this.tempLayoutArray[j].securityGroups && secGroupCount !== this.tempLayoutArray[j].securityGroups.length) {
                         canEdit = false;
                     }
                     this.tempLayoutArray[j].canEdit = canEdit;
                     this.configListMap[gridContainer][this.tempLayoutArray[j].gUserSettingsPk] = this.tempLayoutArray[j];
                 }
             }
-        } );
+        });
 
         this.selectBoxInstance[gridContainer] = instance;
         //Create a map of security group associated to login id and mark value to true if grid config applies to that securtiy group
         this.securityGroups[gridContainer] = {};
         this.selectedGridLayoutConfig[gridContainer] = {};
-        for ( let i = 0; i < this.userData.secGrpToGridConfig.length; i++ ) {
-            if ( this.userData.secGrpToGridConfig[i].alllowMaintainPublicGrid ) {
-                let index = this.selectedGridLayoutConfig[gridContainer].securityGroups ? this.selectedGridLayoutConfig[gridContainer].securityGroups.indexOf( this.userData.secGrpToGridConfig[i].securityGroup ) : -1;
-                let isEnabled = ( index < 0 ) ? false : true;
+        for (let i = 0; i < this.userData.secGrpToGridConfig.length; i++) {
+            if (this.userData.secGrpToGridConfig[i].alllowMaintainPublicGrid) {
+                let index = this.selectedGridLayoutConfig[gridContainer].securityGroups ? this.selectedGridLayoutConfig[gridContainer].securityGroups.indexOf(this.userData.secGrpToGridConfig[i].securityGroup) : -1;
+                let isEnabled = (index < 0) ? false : true;
                 let securityGroup = this.userData.secGrpToGridConfig[i].securityGroup;
                 this.securityGroups[gridContainer][securityGroup] = isEnabled;
 
@@ -799,10 +799,10 @@ class ComponentController {
                 this.selectedGridLayoutConfig[gridContainer].canEdit = true;
             }
         }
-        this.selectedGridLayoutConfig[gridContainer].hasSecGroups = !angular.equals( this.securityGroups[gridContainer], {} );
+        this.selectedGridLayoutConfig[gridContainer].hasSecGroups = !angular.equals(this.securityGroups[gridContainer], {});
     }
 
-    onValueChangedGridConfig ( gridContainer, gridInstance, selectedValue ) {
+    onValueChangedGridConfig(gridContainer, gridInstance, selectedValue) {
         this.selectedGridLayoutConfig[gridContainer].configPk = this.configListMap[gridContainer][selectedValue].gUserSettingsPk;
         this.selectedGridLayoutConfig[gridContainer].configName = this.configListMap[gridContainer][selectedValue].configName;
         this.selectedGridLayoutConfig[gridContainer].isPublic = this.configListMap[gridContainer][selectedValue].isPublic;
@@ -810,76 +810,76 @@ class ComponentController {
         this.selectedGridLayoutConfig[gridContainer].canEdit = this.configListMap[gridContainer][selectedValue].canEdit;
         //Create a map of security group associated to login id and mark value to true if grid config applies to that securtiy group
         this.securityGroups[gridContainer] = {};
-        for ( var i = 0; i < this.userData.securityGroups.length; i++ ) {
-            if ( this.userData.secGrpToGridConfig[i].alllowMaintainPublicGrid ) {
-                let index = this.selectedGridLayoutConfig[gridContainer].securityGroups ? this.selectedGridLayoutConfig[gridContainer].securityGroups.indexOf( this.userData.secGrpToGridConfig[i].securityGroup ) : -1;
-                let isEnabled = ( index < 0 ) ? false : true;
+        for (var i = 0; i < this.userData.securityGroups.length; i++) {
+            if (this.userData.secGrpToGridConfig[i].alllowMaintainPublicGrid) {
+                let index = this.selectedGridLayoutConfig[gridContainer].securityGroups ? this.selectedGridLayoutConfig[gridContainer].securityGroups.indexOf(this.userData.secGrpToGridConfig[i].securityGroup) : -1;
+                let isEnabled = (index < 0) ? false : true;
                 let securityGroup = this.userData.secGrpToGridConfig[i].securityGroup;
                 this.securityGroups[gridContainer][securityGroup] = isEnabled;
             }
         }
-        this.selectedGridLayoutConfig[gridContainer].hasSecGroups = !angular.equals( this.securityGroups[gridContainer], {} );
+        this.selectedGridLayoutConfig[gridContainer].hasSecGroups = !angular.equals(this.securityGroups[gridContainer], {});
         //Get the grid config from map
-        gridInstance.state( this.configListMap[gridContainer][selectedValue].ldata );
+        gridInstance.state(this.configListMap[gridContainer][selectedValue].ldata);
     }
 
-    removeDuplicates ( supp ) {
+    removeDuplicates(supp) {
         var x,
             out = [],
             obj = {};
 
-        for ( x = 0; x < supp.length; x++ ) {
+        for (x = 0; x < supp.length; x++) {
             obj[supp[x]] = 0;
         }
-        for ( x in obj ) {
-            out.push( x );
+        for (x in obj) {
+            out.push(x);
         }
         return out;
     }
 
-    saveGridConfigOkClick ( confirm, gridContainer, genericConfigName, pageScope ) {
-        angular.element( '#' + gridContainer + 'Config' ).modal( 'hide' );
-        angular.element( '#' + gridContainer + 'SavePrompt' ).modal( 'hide' );
+    saveGridConfigOkClick(confirm, gridContainer, genericConfigName, pageScope) {
+        angular.element('#' + gridContainer + 'Config').modal('hide');
+        angular.element('#' + gridContainer + 'SavePrompt').modal('hide');
         let self = pageScope;
-        for ( let config in self.configListMap[gridContainer] ) {
-            if ( self.configListMap[gridContainer][config].configName === self.selectedGridLayoutConfig[gridContainer].configName ) {
-                if ( !confirm ) {
+        for (let config in self.configListMap[gridContainer]) {
+            if (self.configListMap[gridContainer][config].configName === self.selectedGridLayoutConfig[gridContainer].configName) {
+                if (!confirm) {
                     this.warningMessage = this.lang.CONFIG_OVERRIDE_WARN;
-                    angular.element( '#' + gridContainer + 'SavePrompt' ).modal( 'show' );
+                    angular.element('#' + gridContainer + 'SavePrompt').modal('show');
                     return;
                 } else {
-                    if ( !self.configListMap[gridContainer][config].canEdit ) {
+                    if (!self.configListMap[gridContainer][config].canEdit) {
                         this.warningMessage = this.lang.CAN_NOT_CHANGE_WARN;
-                        angular.element( '#' + gridContainer + 'Warn' ).modal( 'show' );
+                        angular.element('#' + gridContainer + 'Warn').modal('show');
                         return;
                     }
                 }
             }
         }
 
-        let gridSetting = getGridInstance( gridContainer ).state();
+        let gridSetting = getGridInstance(gridContainer).state();
         //Create list of security group in which grid config is set as public
         let securityGroups = [];
-        for ( var element in self.securityGroups[gridContainer] ) {
-            if ( self.securityGroups[gridContainer][element] ) {
-                securityGroups.push( element );
+        for (var element in self.securityGroups[gridContainer]) {
+            if (self.securityGroups[gridContainer][element]) {
+                securityGroups.push(element);
             }
         }
-        if ( self.selectedGridLayoutConfig[gridContainer].isPublic && securityGroups.length == 0 ) {
+        if (self.selectedGridLayoutConfig[gridContainer].isPublic && securityGroups.length == 0) {
             this.warningMessage = this.lang.SELECT_SECURITY_GROUP;
-            angular.element( '#' + gridContainer + 'Warn' ).modal( 'show' );
+            angular.element('#' + gridContainer + 'Warn').modal('show');
             return;
         }
         //Save the settings in database
-        self.dataService.updateGridLayoutCofig( self.getUser(), genericConfigName, self.selectedGridLayoutConfig[gridContainer].configPk, self.selectedGridLayoutConfig[gridContainer].configName, gridSetting, self.selectedGridLayoutConfig[gridContainer].isPublic, securityGroups ).then( result => {
-            if ( !result.data.message && result.data.success ) {
+        self.dataService.updateGridLayoutCofig(self.getUser(), genericConfigName, self.selectedGridLayoutConfig[gridContainer].configPk, self.selectedGridLayoutConfig[gridContainer].configName, gridSetting, self.selectedGridLayoutConfig[gridContainer].isPublic, securityGroups).then(result => {
+            if (!result.data.message && result.data.success) {
                 let newConfig = {
-                    "configName":      self.selectedGridLayoutConfig[gridContainer].configName,
+                    "configName": self.selectedGridLayoutConfig[gridContainer].configName,
                     "gUserSettingsPk": result.data.gUserSettingsPk,
-                    "isPublic":        self.selectedGridLayoutConfig[gridContainer].isPublic,
-                    "ldata":           gridSetting,
-                    "canEdit":         self.selectedGridLayoutConfig[gridContainer].canEdit,
-                    "securityGroups":  securityGroups
+                    "isPublic": self.selectedGridLayoutConfig[gridContainer].isPublic,
+                    "ldata": gridSetting,
+                    "canEdit": self.selectedGridLayoutConfig[gridContainer].canEdit,
+                    "securityGroups": securityGroups
                 };
                 //Update the map with changed configuration
                 delete self.configListMap[gridContainer][result.data.gUserSettingsPk];
@@ -888,47 +888,51 @@ class ComponentController {
 
                 //If created config is new then add it in dropdown selection list
                 let found = false;
-                for ( var elem in self.gridConfigList[gridContainer] ) {
-                    if ( self.gridConfigList[gridContainer][elem].value === self.selectedGridLayoutConfig[gridContainer].configPk ) {
+                for (var elem in self.gridConfigList[gridContainer]) {
+                    if (self.gridConfigList[gridContainer][elem].value === self.selectedGridLayoutConfig[gridContainer].configPk) {
                         found = true;
                     }
                 }
-                if ( !found ) {
-                    self.gridConfigList[gridContainer].push( {
+                if (!found) {
+                    self.gridConfigList[gridContainer].push({
                         "value": self.selectedGridLayoutConfig[gridContainer].configPk,
-                        "text":  self.selectedGridLayoutConfig[gridContainer].configName
-                    } );
+                        "text": self.selectedGridLayoutConfig[gridContainer].configName
+                    });
                     //Update the selectbox datasource
-                    self.selectBoxInstance[gridContainer].option( "items", self.gridConfigList[gridContainer] );
+                    self.selectBoxInstance[gridContainer].option("items", self.gridConfigList[gridContainer]);
                     //Set current config as active in select box
-                    self.selectBoxInstance[gridContainer].option( "value", self.selectedGridLayoutConfig[gridContainer].configPk );
+                    self.selectBoxInstance[gridContainer].option("value", self.selectedGridLayoutConfig[gridContainer].configPk);
                 }
             }
-        } );
+        });
     }
 
     /** Convert string date into javascript object */
-    frmtDateToDate ( strDate , ignoreSeconds) {
-        let date = new Date( strDate );
-        if(ignoreSeconds) {
-            date.setSeconds(0);
+    frmtDateToDate(strDate, ignoreSeconds) {
+        if (strDate) {
+            let date = new Date(strDate);
+            if (ignoreSeconds) {
+                date.setSeconds(0);
+            }
+            return date;
+        } else {
+            return null;
         }
-        return date;
     }
 
     /** Convert date object into mm/dd/yyyy format */
-    dateToFrmtDate ( dateObj ) {
-        if ( dateObj ) {
-            let date = new Date( dateObj );
-            let str = "" + ( date.getMonth() + 1 );
+    dateToFrmtDate(dateObj) {
+        if (dateObj) {
+            let date = new Date(dateObj);
+            let str = "" + (date.getMonth() + 1);
             let pad = "00";
-            let month = pad.substring( 0, pad.length - str.length ) + str;
+            let month = pad.substring(0, pad.length - str.length) + str;
             str = "" + date.getDate();
-            let day = pad.substring( 0, pad.length - str.length ) + str;
+            let day = pad.substring(0, pad.length - str.length) + str;
             pad = "0000";
             str = "" + date.getFullYear();
-            let year = pad.substring( 0, pad.length - str.length ) + str;
-            let frmtDate = ( month + '/' + day + '/' + year );
+            let year = pad.substring(0, pad.length - str.length) + str;
+            let frmtDate = (month + '/' + day + '/' + year);
             return frmtDate;
         } else {
             return null;
@@ -936,56 +940,56 @@ class ComponentController {
     }
 
     //Convert date object into detailed date string (mm/dd/yyy hh:mm:ss)
-    dateToFrmtDateDetailed ( dateObj ) {
-        if ( dateObj ) {
-            let date = new Date( dateObj );
-            let str = "" + ( date.getMonth() + 1 );
+    dateToFrmtDateDetailed(dateObj) {
+        if (dateObj) {
+            let date = new Date(dateObj);
+            let str = "" + (date.getMonth() + 1);
             let pad = "00";
-            let month = pad.substring( 0, pad.length - str.length ) + str;
+            let month = pad.substring(0, pad.length - str.length) + str;
             str = "" + date.getDate();
-            let day = pad.substring( 0, pad.length - str.length ) + str;
+            let day = pad.substring(0, pad.length - str.length) + str;
             pad = "0000";
             str = "" + date.getFullYear();
-            let year = pad.substring( 0, pad.length - str.length ) + str;
+            let year = pad.substring(0, pad.length - str.length) + str;
             pad = "00";
             str = "" + date.getHours();
-            let hours = pad.substring( 0, pad.length - str.length ) + str;
+            let hours = pad.substring(0, pad.length - str.length) + str;
             str = "" + date.getMinutes();
-            let minutes = pad.substring( 0, pad.length - str.length ) + str;
+            let minutes = pad.substring(0, pad.length - str.length) + str;
             str = "" + date.getSeconds();
-            let seconds = pad.substring( 0, pad.length - str.length ) + str;
+            let seconds = pad.substring(0, pad.length - str.length) + str;
             let amOrPm = hours >= 12 ? ' pm' : ' am';
 
-            let frmtDate = ( month + '/' + day + '/' + year + " " + hours + ":" + minutes + ":" + seconds + amOrPm);
+            let frmtDate = (month + '/' + day + '/' + year + " " + hours + ":" + minutes + ":" + seconds + amOrPm);
             return frmtDate;
         } else {
             return null;
         }
     }
     //Convert date object/string into detailedDate string for DB saving (MM/dd/yyyy HH:mm:ss.SSS)
-    frmtDateDetailedToDate ( dateObj, ignoreMilliSeconds ) {
-        if ( dateObj ) {
-            let date = new Date( dateObj );
-            let str = "" + ( date.getMonth() + 1 );
+    frmtDateDetailedToDate(dateObj, ignoreMilliSeconds) {
+        if (dateObj) {
+            let date = new Date(dateObj);
+            let str = "" + (date.getMonth() + 1);
             let pad = "00";
-            let month = pad.substring( 0, pad.length - str.length ) + str;
+            let month = pad.substring(0, pad.length - str.length) + str;
             str = "" + date.getDate();
-            let day = pad.substring( 0, pad.length - str.length ) + str;
+            let day = pad.substring(0, pad.length - str.length) + str;
             pad = "0000";
             str = "" + date.getFullYear();
-            let year = pad.substring( 0, pad.length - str.length ) + str;
+            let year = pad.substring(0, pad.length - str.length) + str;
             pad = "00";
             str = "" + date.getHours();
-            let hours = pad.substring( 0, pad.length - str.length ) + str;
+            let hours = pad.substring(0, pad.length - str.length) + str;
             str = "" + date.getMinutes();
-            let minutes = pad.substring( 0, pad.length - str.length ) + str;
+            let minutes = pad.substring(0, pad.length - str.length) + str;
             str = "" + date.getSeconds();
-            let seconds = pad.substring( 0, pad.length - str.length ) + str;
+            let seconds = pad.substring(0, pad.length - str.length) + str;
             str = "" + date.getMilliseconds();
             pad = "000";
-            let milliseconds = pad.substring( 0, pad.length - str.length ) + str;
-            let frmtDate = ( month + '/' + day + '/' + year + " " + hours + ":" + minutes + ":" + seconds );
-            if ( !ignoreMilliSeconds ) {
+            let milliseconds = pad.substring(0, pad.length - str.length) + str;
+            let frmtDate = (month + '/' + day + '/' + year + " " + hours + ":" + minutes + ":" + seconds);
+            if (!ignoreMilliSeconds) {
                 frmtDate = frmtDate.concat("." + milliseconds);
             }
             return frmtDate;
@@ -994,71 +998,71 @@ class ComponentController {
         }
     }
 
-    isNullOrEmpty ( field ) {
-        return ( field == null || field == '' || field == 0 );
+    isNullOrEmpty(field) {
+        return (field == null || field == '' || field == 0);
     }
 
-    objectIsEmpty ( obj ) {
-        return ( !obj || Object.keys( obj ).length <= 0 );
+    objectIsEmpty(obj) {
+        return (!obj || Object.keys(obj).length <= 0);
     }
 
     /** Return true when current loginId matches with assignedTo loginId or valid member of assigned to approval group*/
-    isSameLoginIdOrValidApprGrpMember ( loginId, approvalGrpOrLoginId, moduleName ) {
+    isSameLoginIdOrValidApprGrpMember(loginId, approvalGrpOrLoginId, moduleName) {
         //See if current loginId is same as approvalGrpLoginId
-        if ( loginId == approvalGrpOrLoginId ) {
+        if (loginId == approvalGrpOrLoginId) {
             return true;
         } else {
-            let isValid = this.userData.approvalGroups[moduleName].includes( approvalGrpOrLoginId );
+            let isValid = this.userData.approvalGroups[moduleName].includes(approvalGrpOrLoginId);
             return isValid;
         }
     }
 
-    addToArray ( arr, val, limit ) {
-        let idx = lodash.indexOf( arr, val );
-        if ( idx >= 0 ) {
-            arr.splice( idx, 1 );
+    addToArray(arr, val, limit) {
+        let idx = lodash.indexOf(arr, val);
+        if (idx >= 0) {
+            arr.splice(idx, 1);
         }
-        arr.unshift( val );
-        if ( limit && limit > 0 ) {
-            while ( arr.length > limit ) {
+        arr.unshift(val);
+        if (limit && limit > 0) {
+            while (arr.length > limit) {
                 arr.pop();
             }
         }
     }
 
-    showAuditTrail ( moduleName, moduleSn, businessUnit ) {
-        $log.info( 'showAuditTrail clicked' );
-        if ( !moduleName || !moduleSn ) {
-            $log.error( 'Select record to view audit trail.' );
+    showAuditTrail(moduleName, moduleSn, businessUnit) {
+        $log.info('showAuditTrail clicked');
+        if (!moduleName || !moduleSn) {
+            $log.error('Select record to view audit trail.');
             return;
         }
 
         this.allAuditTrails = [];
-        this.getAllAuditTrails( moduleName, moduleSn, businessUnit ).then( data => {
+        this.getAllAuditTrails(moduleName, moduleSn, businessUnit).then(data => {
             this.auditTrailModule = moduleName;
             this.initAuditTrailGridHeader();
             this.initAuditTrailGridContainers();
             this.initAuditTrailGridConfigs();
             this.initAuditTrailGridData();
             this.initAuditTrailMemoAttach();
-        } );
+        });
     }
 
-    getAllAuditTrails ( moduleName, moduleSn, businessUnit ) {
-        if ( !businessUnit ) {
+    getAllAuditTrails(moduleName, moduleSn, businessUnit) {
+        if (!businessUnit) {
             businessUnit = this.userData.businessUnit;
         }
         let params = {
             "businessUnit": businessUnit,
-            "moduleName":   moduleName,
-            "moduleSn":     moduleSn
+            "moduleName": moduleName,
+            "moduleSn": moduleSn
         };
-        return this.dataService.getAuditTrail( params ).then( data => {
-            $log.info( "showAllAuditTrails data: ", data );
+        return this.dataService.getAuditTrail(params).then(data => {
+            $log.info("showAllAuditTrails data: ", data);
             let response = data.data;
             let message = response.message;
-            if ( message ) {
-                if ( this.vari[0][message] ) {
+            if (message) {
+                if (this.vari[0][message]) {
                     this.auditTrailWarningMessage = this.vari[0][message];
                 } else {
                     this.auditTrailWarningMessage = message;
@@ -1066,157 +1070,157 @@ class ComponentController {
             } else {
                 this.auditTrailWarningMessage = "";
             }
-            angular.element( '#auditTrailGrid' ).modal( 'show' );
+            angular.element('#auditTrailGrid').modal('show');
             this.allAuditTrails = response.auditTrailRecords;
-        } );
+        });
     }
 
-    initAuditTrailGridHeader () {
+    initAuditTrailGridHeader() {
         this.auditTrailGridHeaders = {};
-        for ( let i = 0; i < this.allAuditTrails.length; i++ ) {
+        for (let i = 0; i < this.allAuditTrails.length; i++) {
             this.auditTrailGridHeaders[i] = this.allAuditTrails[i].tableName;
         }
     }
 
-    initAuditTrailGridContainers () {
+    initAuditTrailGridContainers() {
         this.auditTrailGridContainers = {};
-        for ( let i = 0; i < this.allAuditTrails.length; i++ ) {
+        for (let i = 0; i < this.allAuditTrails.length; i++) {
             this.auditTrailGridContainers[i] = 'auditContainer' + this.allAuditTrails[i].tableName; // rjw : need tablename for loaAuditGridMemos'auditTrailContainer'+ i;
         }
     }
 
-    initAuditTrailGridConfigs () {
+    initAuditTrailGridConfigs() {
         this.auditTrailGridConfigs = [];
-        for ( let i = 0; i < this.allAuditTrails.length; i++ ) {
-            this.auditTrailGridConfigs[i] = this.getAuditTrailGridConfig( i );
+        for (let i = 0; i < this.allAuditTrails.length; i++) {
+            this.auditTrailGridConfigs[i] = this.getAuditTrailGridConfig(i);
         }
     }
 
-    initAuditTrailGridData () {
+    initAuditTrailGridData() {
         this.auditTrailGridData = [];
-        for ( let i = 0; i < this.allAuditTrails.length; i++ ) {
-            this.auditTrailGridData[i] = this.getAuditTrailGridData( i );
+        for (let i = 0; i < this.allAuditTrails.length; i++) {
+            this.auditTrailGridData[i] = this.getAuditTrailGridData(i);
         }
     }
 
-    initAuditTrailMemoAttach () {
+    initAuditTrailMemoAttach() {
         let self = this;
         self.auditTrailMemoAttach = [];
 
-        for ( let i = 0; i < self.allAuditTrails.length; i++ ) {
+        for (let i = 0; i < self.allAuditTrails.length; i++) {
             self.auditTrailMemoAttach[i] = self.allAuditTrails[i].memoAttachments;
-            for ( let x = 0; x < self.auditTrailMemoAttach[i].length; x++ ) {
+            for (let x = 0; x < self.auditTrailMemoAttach[i].length; x++) {
                 self.auditTrailMemoAttach[i][x].memoText = "";
                 self.auditTrailMemoAttach[i][x].attachmentSettings = {
-                    "isViewOnly":          true,
-                    "moduleType":          self.auditTrailModule,
+                    "isViewOnly": true,
+                    "moduleType": self.auditTrailModule,
                     "canInsertAttachment": false,
-                    "maxAttachmentSize":   0,
-                    "allowProprietary":    false,
-                    "canShowProprietary":  false,
-                    "businessUnit":        "",
-                    "attachmentGrp":       0,
-                    "viewingDoc":          false
+                    "maxAttachmentSize": 0,
+                    "allowProprietary": false,
+                    "canShowProprietary": false,
+                    "businessUnit": "",
+                    "attachmentGrp": 0,
+                    "viewingDoc": false
                 };
             }
         }
     }
 
-    refreshGrids () {
+    refreshGrids() {
         let self = this;
-        if ( self.allAuditTrails ) {
-            for ( let i = 0; i < self.allAuditTrails.length; i++ ) {
+        if (self.allAuditTrails) {
+            for (let i = 0; i < self.allAuditTrails.length; i++) {
                 self.auditTrailGridContainers[i] = 'auditContainer' + this.allAuditTrails[i].tableName;
-                let gridInstance = getGridInstance( self.auditTrailGridContainers[i] );
+                let gridInstance = getGridInstance(self.auditTrailGridContainers[i]);
                 gridInstance.refresh();
             }
         }
     }
 
-    getAuditTrailGridConfig ( index ) {
+    getAuditTrailGridConfig(index) {
         let gridConfig = new GridController().getGridDefaultConfig();
-        gridConfig.columns = this.getAuditTrailGridColumns( index );
+        gridConfig.columns = this.getAuditTrailGridColumns(index);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
-        gridConfig.onSelectionChanged = ( e ) => {
-            $log.info( 'onSelectionChanged', e );
-            this.loadAuditGridMemoAttach( e );
+        gridConfig.onSelectionChanged = (e) => {
+            $log.info('onSelectionChanged', e);
+            this.loadAuditGridMemoAttach(e);
         };
 
         return gridConfig;
     }
 
-    loadAuditGridMemoAttach ( e ) {
-        $log.info( 'loadAuditGridMemoAttach ', e );
+    loadAuditGridMemoAttach(e) {
+        $log.info('loadAuditGridMemoAttach ', e);
         let self = this;
-        let table = e.model.vm.gridcontainer.slice( 14 );
+        let table = e.model.vm.gridcontainer.slice(14);
         let user = this.getUser();
         let data = e.selectedRowsData[0];
 
-        for ( let i = 0; i < self.allAuditTrails.length; i++ ) {
-            if ( self.allAuditTrails[i].tableName == table ) {
-                for ( let x = 0; x < self.auditTrailMemoAttach[i].length; x++ ) {
-                    self.loadMemoText( data, self.auditTrailMemoAttach[i][x], user.getBusinessUnit() );
-                    self.setupAttachment( data, self.auditTrailMemoAttach[i][x], user.getBusinessUnit() );
+        for (let i = 0; i < self.allAuditTrails.length; i++) {
+            if (self.allAuditTrails[i].tableName == table) {
+                for (let x = 0; x < self.auditTrailMemoAttach[i].length; x++) {
+                    self.loadMemoText(data, self.auditTrailMemoAttach[i][x], user.getBusinessUnit());
+                    self.setupAttachment(data, self.auditTrailMemoAttach[i][x], user.getBusinessUnit());
                 }
             }
         }
     }
 
-    setupAttachment ( data, attachment, businessUnit ) {
-        let value = ( data.hasOwnProperty( attachment.attachmentGrp ) ) ? data[attachment.attachmentGrp] : 0;
+    setupAttachment(data, attachment, businessUnit) {
+        let value = (data.hasOwnProperty(attachment.attachmentGrp)) ? data[attachment.attachmentGrp] : 0;
         attachment.attachmentSettings.attachmentGrp = value;
         attachment.attachmentSettings.businessUnit = businessUnit;
     }
 
-    loadMemoText ( data, attachment, businessUnit ) {
-        let value = ( data.hasOwnProperty( attachment.memoMtsn ) ) ? data[attachment.memoMtsn] : 0;
-        if ( value == 0 ) {
+    loadMemoText(data, attachment, businessUnit) {
+        let value = (data.hasOwnProperty(attachment.memoMtsn)) ? data[attachment.memoMtsn] : 0;
+        if (value == 0) {
             attachment.memoText = "";
         } else {
             let params = {
                 "businessUnit": businessUnit,
-                "moduleType":   this.auditTrailModule,
-                "rStatus":      'A',
-                "mtsn":         value
+                "moduleType": this.auditTrailModule,
+                "rStatus": 'A',
+                "mtsn": value
             };
-            this.dataService.getMemoText( params ).then( res => {
-                if ( res.data.message ) {
+            this.dataService.getMemoText(params).then(res => {
+                if (res.data.message) {
                     // this.warningMessage = data.data.message; //may need to change later
                     // angular.element( '#warningMessNcIdent' ).modal( 'show' );
                 } else {
-                    if ( res.data ) {
+                    if (res.data) {
                         attachment.memoText = res.data.text;
                     }
                 }
-            } );
+            });
         }
     }
 
-    getAuditTrailGridColumns ( index ) {
+    getAuditTrailGridColumns(index) {
         let dataFromDb = this.allAuditTrails[index];
         return dataFromDb.columnNames;
     }
 
-    getAuditTrailGridData ( index ) {
+    getAuditTrailGridData(index) {
         let dataFromDb = this.allAuditTrails[index];
         return dataFromDb.rowData;
     }
 
-    viewInfoDrilldown ( value, caption, type ) {
+    viewInfoDrilldown(value, caption, type) {
         //caption is the title for said drilldown
-        if ( !this.isNullOrEmpty( value ) && type != null ) {
+        if (!this.isNullOrEmpty(value) && type != null) {
             let userData = this.dataService.getUser().getUserData();
             let params = {
                 "drilldownValue": value,
-                "businessUnit":   userData.businessUnit,
-                "drilldownType":  type
+                "businessUnit": userData.businessUnit,
+                "drilldownType": type
             };
-            showInfoDrilldown( this, caption, params );
+            showInfoDrilldown(this, caption, params);
         }
     }
 
-    createGUserSettingsDTO( settingType, genericName, specificName ) {
+    createGUserSettingsDTO(settingType, genericName, specificName) {
         let dto = {
             "loginId": this.userData.loginId,
             "settingType": settingType,
@@ -1225,26 +1229,26 @@ class ComponentController {
         };
         return dto;
     }
-    handleBarcode ( barcode, partNumberFunc, serialNumberFunc ) {
-        let matches = barcode.match( /^(.*)\|(.*)$/ );
-        if ( matches.length === 3 ) {
-            if ( partNumberFunc ) {
-                partNumberFunc( matches[1] );
+    handleBarcode(barcode, partNumberFunc, serialNumberFunc) {
+        let matches = barcode.match(/^(.*)\|(.*)$/);
+        if (matches.length === 3) {
+            if (partNumberFunc) {
+                partNumberFunc(matches[1]);
             }
-            if ( serialNumberFunc ) {
-                serialNumberFunc( matches[2] );
+            if (serialNumberFunc) {
+                serialNumberFunc(matches[2]);
             }
         }
     }
 
-    regexFromCommaList ( str ) {
-        let reg = new RegExp( str.replace( /,/g, '|' ) );
+    regexFromCommaList(str) {
+        let reg = new RegExp(str.replace(/,/g, '|'));
         return reg;
     }
 
-    getVariMessage ( message ) {
+    getVariMessage(message) {
         let warning;
-        if ( this.vari[0][message] ) {
+        if (this.vari[0][message]) {
             warning = this.vari[0][message];
         } else {
             warning = message;
@@ -1258,15 +1262,15 @@ class ComponentController {
     }
 
     // Change size based on Admin UI Pan open/close
-    handleAdminUIPaneOpenClose(parentId, panShowHide){
-        $("#openCloseAdminPaneAnchor").click(function(){
-            if(panShowHide){
+    handleAdminUIPaneOpenClose(parentId, panShowHide) {
+        $("#openCloseAdminPaneAnchor").click(function () {
+            if (panShowHide) {
                 panShowHide = false
-                $("#"+parentId).css("width","100%");
+                $("#" + parentId).css("width", "100%");
             }
             else {
                 panShowHide = true
-                $("#"+parentId).css("width","100%").css("width","-=240px");
+                $("#" + parentId).css("width", "100%").css("width", "-=240px");
             }
         })
     }

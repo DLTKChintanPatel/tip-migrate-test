@@ -1,4 +1,4 @@
-// LINT_TAG DCD42EF134360BF947374C36CC3594A303DEBA655EED86ED911366CABBC7E429
+// LINT_TAG 3F054A06FDC7C0E0D311CC5CBA008B2D19E51432C1AF262371E52A2DFC3EAD3F
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2068,10 +2068,15 @@ class DataService {
         return this.doPut( 'nc/getTotalNcQtyForLinkedNC', params );
     }
 
+    ncTypeHistoryList( params ){
+        return this.doPut( 'nc/getNcTypeHistList', params );
+    }
+
     // DEMO FOR CREE
     createNcFromCreateNcForm ( params ) {
         return this.doPut( 'nc/createNcForViaCreateForm', params );
     }
+    
 
     //Source Inspection
 
@@ -2868,7 +2873,7 @@ class DataService {
         return this.doPut( '/getItemMasterOnHold', params );
     }
 
-    //Item master 
+    //Item master
     getItemMasterList(params){
         return this.doPut( 'itemMaster/getItemMasterList', params );
     }
@@ -3106,6 +3111,14 @@ class DataService {
         return this.doPut("getloginidaudittrail", params);
     }
 
+    massUpdateAcIdBum(params) {
+        return this.doPut("massUpdateAcIdBum", params);
+    }
+
+    getCurrentBusinessUnitAuditTrail(params) {
+        return this.doPut("getcurrentbusinessunitaudittrail", params);
+    }
+
     // Supplier Access
     getLoginIdSupplierAccess ( params ) {
         return this.doPut( 'getLoginIdSupplierAccess', params );
@@ -3129,6 +3142,31 @@ class DataService {
 
     deleteLoginIdSupplierAccess ( params ) {
         return this.doPut( 'deleteLoginIdSupplierAccess', params );
+    }
+
+    // Project Access
+    getLoginIdProjectAccess ( params ) {
+        return this.doPut( 'getLoginIdProjectAccess', params );
+    }
+
+    getLoginIdProjectAccessAuditTrail ( params ) {
+        return this.doPut( 'getLoginIdProjectAccessAuditTrail', params );
+    }
+
+    getLoginIdProjectAccessAllBusinessUnits ( params ) {
+        return this.doPut( 'getLoginIdProjectAccessAllBusinessUnits', params );
+    }
+
+    addLoginIdProjectAccess ( params ) {
+        return this.doPut( 'saveOrUpdateLoginIdProjectAccess', params );
+    }
+
+    deleteLoginIdProjectAccess ( params ) {
+        return this.doPut( 'deleteLoginIdProjectAccess', params );
+    }
+
+    allowOrDenyProjects ( params ) {
+        return this.doPut( 'allowOrDenyProjects', params );
     }
 
 
@@ -3690,7 +3728,7 @@ class DataService {
     saveUpdateWorkCenter( params ){
         return this.doPut( 'cm/updateSaveWorkCenter', params );
     }
-    
+
     getModuleSetupData(params) {
         return this.doPut('getmodulesetupdata', params);
     }
@@ -3729,17 +3767,21 @@ class DataService {
     getProgramCodeList( params ){
         return this.doPut( 'cm/getProgramCodeList', params );
     }
-	
+
     getAllBusinessUnitsDataForSecurityGroup(params){
         return this.doPut('getLoginIdSecurityGroupListAllBusinessUnitsData',params);
     }
-	
+
     getAuditTrailDataForSecurityGroup(params) {
         return this.doPut('getLoginIdSecurityGroupListAuditTrailData',params);
     }
 
     getSecurityGroupListDataForLoginId(params) {
         return this.doPut('getLoginIdSecurityGroupListData', params);
+    }
+
+    saveLoginIdSecurityGroupListData(params) {
+        return this.doPut('saveLoginIdSecurityGroupListData', params);
     }
 	
     getFactoryOperationData ( params ) {
@@ -3860,6 +3902,14 @@ class DataService {
     
     saveDayData( params ){
         return this.doPut( 'saveDayData', params );
+    }
+
+    getNcListForEsca( params ){
+        return this.doPut( 'ncGeneral/getNcListForEsca', params );
+    }
+    
+    saveEscalationData( params ){
+        return this.doPut( 'ncGeneral/saveEscalationData', params );
     }
     static factory ( $q, $http, restService ) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/

@@ -1,4 +1,4 @@
-// LINT_TAG E265FFEB20766E4A0B13C874FCEEA4EE223A04AB78EA8D8C6F4E30B70E073806
+// LINT_TAG 95380E6D60E66CC3D2024B43A87D03F4E5551830860EF6D9C2C5A82C8620AB33
 'use strict';
 import $log from 'hlog';
 import LoginIdController from '../loginId.controller';
@@ -49,6 +49,8 @@ class loginIdSupplierAccessController extends LoginIdController {
                 self.springlogout();
             }
         });
+
+        $scope.$on('LOGIN_ID_SAVE_CHANGES', this.handleChanges.bind(this));
 
         this.mapSource = new DevExpress.data.DataSource({
             store: this.loginIdSupplierAccessGridData.slice(),
@@ -341,6 +343,38 @@ class loginIdSupplierAccessController extends LoginIdController {
             }
         } );
         angular.element("#supplierAccessAllBusinessUnits").modal('show');
+    }
+
+    handleChanges() {
+        const supplierAccessPromises = [];
+
+        if (this.domain.newSupplierAccessList && this.domain.newSupplierAccessList.length) {
+            const supplierAccessSavePromise = this.loginIdSupplierAccessService.addSupplierAccess(this.domain.newSupplierAccessList);
+            supplierAccessPromises.push(supplierAccessSavePromise);
+        }
+
+        if (this.domain.deletedSupplierAccessList && this.domain.deletedSupplierAccessList.length) {
+            const supplierAccessDeletePromise = this.loginIdSupplierAccessService.deleteSupplierAccess(this.domain.deletedSupplierAccessList);
+            supplierAccessPromises.push(supplierAccessDeletePromise);
+        }
+
+        this.domain.newSupplierAccessList = [];
+        this.domain.deletedSupplierAccessList = [];
+
+        return Promise
+            .all(supplierAccessPromises)
+            .then(() => {
+                const needUpdateDefault = this.domain.defaultSupplier.original &&
+                    this.domain.defaultSupplier.current &&
+                    this.domain.defaultSupplier.original.acIdSupplierRelPk !== this.domain.defaultSupplier.current.acIdSupplierRelPk &&
+                    !this.domain.defaultSupplier.current.new;
+
+                if (needUpdateDefault) {
+                    this.loginIdSupplierAccessService.setDefaultLoginIdSupplierAccess(this.domain.defaultSupplier.requestData);
+                }
+            })
+            .then(this.loadLoginIdSupplierAccess.bind(this));
+
     }
 
 }
