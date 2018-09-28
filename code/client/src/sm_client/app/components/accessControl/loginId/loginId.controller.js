@@ -1,4 +1,4 @@
-// LINT_TAG 7976DF2AAD89AE55F478E043D472CC852EB2F0A78ED82055E1C477330FD41A72
+// LINT_TAG E5F09C84D65E91C24CCE86194C9AA6B34A7513F67CBC60FA386C7227D719140B
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../components.controller';
@@ -13,6 +13,10 @@ class LoginIdController extends ComponentController {
         this.userData = this.dataService.getUser().getUserData();
         this.loginIdService = loginIdService;
         this.vari = this.dataService.returnLanguage();
+        this.domain.isScreenReadOnly = false;
+        if(this.userData.menuAccessMap.ACfrmLoginIdSetup318.accessType == "V"){
+            this.domain.isScreenReadOnly = true;
+        }
 
         if ( !this.vari ) {
             this.initLanguage( $timeout );
@@ -35,7 +39,7 @@ class LoginIdController extends ComponentController {
         if(!this.$state.previousState.name.includes("app.accesscontrol.loginid")){
             this.domain.clear();
         }
-
+        this.activate();
     }
 
     loadLoginIdDetails() {

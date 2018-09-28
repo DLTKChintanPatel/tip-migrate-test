@@ -1,4 +1,4 @@
-// LINT_TAG 3235E3E7EF8AD5B2AF192BAC4DAAED9FC19E92069E3B966608FFAB742826E1F2
+// LINT_TAG B83236E3BA4CA4037FD0321AB12BE22CB3EE37D22738CAC58535164B4EFF0738
 'use strict';
 import $log from 'hlog';
 import LoginIdController from '../loginId.controller';
@@ -34,7 +34,7 @@ class loginIdSupplierAccessController extends LoginIdController {
         this.globalConfigList = {};
         this.loadData();
         var self = this;
-
+        this.loginIdSupplierAccessGridCanEdit = !(self.domain.isScreenReadOnly);
         self.result = {};
         $scope.$on('tip:logout', () => {
             $log.info("loginIdSupplierAccess tip:logout");
@@ -80,6 +80,7 @@ class loginIdSupplierAccessController extends LoginIdController {
         gridConfig.height = 500
         gridConfig.bindingOptions = {
             dataSource: 'vm.results',
+            "editing.allowUpdating": 'vm.gridcanedit'
         }
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
