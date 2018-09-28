@@ -74,7 +74,7 @@ public class NonconformanceGeneralDAO extends BaseDAO{
             sql.append(" WHERE CONTRACT IS NOT NULL  \n");
         }
         sql.append(" AND (BUSINESS_UNIT IN :businessUnit) \n");
-        sql.append(" AND (R_STATUS = :'A') \n");
+        sql.append(" AND (R_STATUS = 'A') \n");
         sql.append(" ORDER BY contract \n");
 
         Session session = sessionFactory.getCurrentSession();
@@ -214,7 +214,7 @@ public class NonconformanceGeneralDAO extends BaseDAO{
             sql.append(" WHERE DEFECT_LOCATION IS NOT NULL  \n");
         }
         sql.append(" AND (BUSINESS_UNIT IN :businessUnit) \n");
-        sql.append(" AND (R_STATUS = :'A') \n");
+        sql.append(" AND (R_STATUS = 'A') \n");
         sql.append(" ORDER BY DEFECT_LOCATION \n");
 
         Session session = sessionFactory.getCurrentSession();
@@ -622,7 +622,7 @@ public class NonconformanceGeneralDAO extends BaseDAO{
             sql.append(" WHERE PROCESS_CODE IS NOT NULL  \n");
         }
         sql.append(" AND (BUSINESS_UNIT IN :businessUnit) \n");
-        sql.append(" AND (R_STATUS = :'A') \n");
+        sql.append(" AND (R_STATUS = 'A') \n");
         sql.append(" ORDER BY PROCESS_CODE \n");
 
         Session session = sessionFactory.getCurrentSession();
@@ -714,7 +714,7 @@ public class NonconformanceGeneralDAO extends BaseDAO{
              }
         }
         sql.append(" AND (BUSINESS_UNIT IN :businessUnit) \n");
-        sql.append(" AND (R_STATUS = :'A') \n");
+        sql.append(" AND (R_STATUS = 'A') \n");
         sql.append(" ORDER BY PROGRAM_CODE \n");
 
         Session session = sessionFactory.getCurrentSession();
@@ -822,7 +822,7 @@ public class NonconformanceGeneralDAO extends BaseDAO{
             }
         }
         sql.append(" AND (BUSINESS_UNIT IN :businessUnit) \n");
-        sql.append(" AND (R_STATUS = :'A') \n");
+        sql.append(" AND (R_STATUS = 'A') \n");
         sql.append(" ORDER BY PROJECT \n");
 
         Session session = sessionFactory.getCurrentSession();
