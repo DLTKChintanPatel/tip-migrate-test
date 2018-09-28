@@ -1,4 +1,4 @@
-// LINT_TAG 8139C3F6FA989C175DDCF97D552A95090E57CFAD1061ECAAD52DEA4970A2C9C5
+// LINT_TAG 1DAB9965CB00256ABBCE7E12D45B62E56FEA008988C214E6D3723158B01C0F50
 'use strict';
 import $log from 'hlog';
 import DispositionCodeController from '../dispositionCode.controller'
@@ -36,12 +36,12 @@ class DispositionCodeQueryController extends DispositionCodeController {
             rStatus: this.domain.active == true ? "A" : "I",
             businessUnit: this.userData.businessUnit,
             mrpDisCode: this.domain.queryData.mrpDisCode,
-            forceFailChain: this.domain.queryData.forceFailChain ? this.domain.queryData.forceFailChain == true ? "T" : "F" : null,
-            forcePopupComplete: this.domain.queryData.forcePopupComplete ? this.domain.queryData.forcePopupComplete == true ? "T" : "F" : null,
-            promptForConfigUpdate: this.domain.queryData.promptForConfigUpdate ? this.domain.queryData.promptForConfigUpdate == true ? "T" : "F" : null,
-            deviceHistoryCheck: this.domain.queryData.deviceHistoryCheck ? this.domain.queryData.deviceHistoryCheck == true ? "T" : "F" : null,
-            useForRework: this.domain.queryData.useForRework ? this.domain.queryData.useForRework == true ? "T" : "F" : null,
-            markNoNaAppr: this.domain.queryData.markNoNaAppr ? this.domain.queryData.markNoNaAppr == true ? "T" : "F" : null,
+            forceFailChain: this.domain.queryData.forceFailChain == true ? "T" : this.domain.queryData.forceFailChain == false ? "F" : null,
+            forcePopupComplete: this.domain.queryData.forcePopupComplete == true ? "T" : this.domain.queryData.forcePopupComplete == false ? "F" : null,
+            promptForConfigUpdate: this.domain.queryData.promptForConfigUpdate == true ? "T" : this.domain.queryData.promptForConfigUpdate == false ? "F" : null,
+            deviceHistoryCheck: this.domain.queryData.deviceHistoryCheck == true ? "T" : this.domain.queryData.deviceHistoryCheck == false ? "F" : null,
+            useForRework: this.domain.queryData.useForRework == true ? "T" : this.domain.queryData.useForRework == false ? "F" : null,
+            markNoNaAppr: this.domain.queryData.markNoNaAppr == true ? "T" : this.domain.queryData.markNoNaAppr == false ? "F" : null,
         };
         this.dataService.findDispositionCodeList( params )
             .then( data => {
