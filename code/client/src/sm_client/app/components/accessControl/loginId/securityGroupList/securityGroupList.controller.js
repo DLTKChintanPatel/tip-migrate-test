@@ -1,4 +1,4 @@
-// LINT_TAG 55D36694CC5485FF4C41409FA2D2D8031DA8692D5802CB89D89F5522124D18BA
+// LINT_TAG 30C6D6A958B87686433C61E63D663AF657E8C294739F76A79F549DB616BBAA29
 'use strict';
 import $log from 'hlog';
 import LoginIdController from '../loginId.controller';
@@ -26,6 +26,7 @@ class securityGroupListController extends LoginIdController {
         this.unChangedSecurityGroupList = [];
         this.deletedSecurityGroups = [];
         let self = this;
+        self.securityGroupListGridCanEdit = !(self.domain.isScreenReadOnly);
         this.loadData();
 
         $scope.$on('tip:logout', () => {
@@ -160,11 +161,11 @@ class securityGroupListController extends LoginIdController {
         };
         gridConfig.editing = {
             "mode": 'cell',
-            allowUpdating: true,
         };
         gridConfig.height = 500
         gridConfig.bindingOptions = {
             dataSource: 'vm.results',
+            "editing.allowUpdating": 'vm.gridcanedit'
         }
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {

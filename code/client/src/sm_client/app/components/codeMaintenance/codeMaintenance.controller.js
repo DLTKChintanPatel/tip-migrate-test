@@ -1,3 +1,4 @@
+// LINT_TAG D209DE2D477943A2DEBE9758269FF37920DD05CAE153FB2AC05C7D952854FE1A
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -30,6 +31,35 @@ class CodeMaintenanceController extends ComponentController {
                 this.springlogout();
             }
         });
+
+        $scope.checkBoxToggled = function (e) {
+            $log.info(e);
+            if (e.value == undefined) {
+                /**
+                 * Return - in this case, else we get into a loop
+                 *  and go out of stack.
+                 */
+                return;
+            }
+            if (e.previousValue) {
+                /** Handles the case when the previous value is true */
+                $("#" + e.element.context.id).dxCheckBox({
+                    "value": false
+                });
+            } else {
+                if (e.previousValue === false) {
+                    /** Handles the case when the previous value is defined and is false */
+                    $("#" + e.element.context.id).dxCheckBox({
+                        "value": undefined
+                    });
+                } else {
+                    /** Handles the case when the previous value is undefined */
+                    $("#" + e.element.context.id).dxCheckBox({
+                        "value": true
+                    });
+                }
+            }
+        };
     }
 }
 
