@@ -145,7 +145,7 @@ public class ItemMasterCodeMaintController {
         return response;
     }
     
-        @RequestMapping(value = "itemMaster/deleteOpportunityCount", method = RequestMethod.PUT)
+    @RequestMapping(value = "itemMaster/deleteOpportunityCount", method = RequestMethod.PUT)
     public BaseDTO deleteOpportunityCountForItemMaster(@RequestBody CreateOrUpdateOpportunityCountRequestDTO request){
         BaseDTO response = null;
         try {

@@ -52,7 +52,7 @@ public class AcIdsAudit  implements java.io.Serializable {
      private String receiveGtEmail;
      private Long acIdsPk;
      private String passwordSalt;
-     private String partEngineer;
+//     private String partEngineer;
 
     public AcIdsAudit() {
         super();
@@ -340,13 +340,13 @@ public class AcIdsAudit  implements java.io.Serializable {
         this.passwordSalt = passwordSalt;
     }
 
-    public void setPartEngineer(String partEngineer) {
-        this.partEngineer = partEngineer;
-    }
-
-    public String getPartEngineer() {
-        return partEngineer;
-    }
+//    public void setPartEngineer(String partEngineer) {
+//        this.partEngineer = partEngineer;
+//    }
+//
+//    public String getPartEngineer() {
+//        return partEngineer;
+//    }
 }
 
 
