@@ -2072,6 +2072,18 @@ class DataService {
         return this.doPut( 'nc/getNcTypeHistList', params );
     }
 
+    ncApprovalGroupByNcTypeList( params ){
+        return this.doPut( 'nc/getApprovalGroupByNcType', params );
+    }
+
+    createUpdateDeleteNcApproval( params ){
+        return this.doPut( 'nc/createUpdateDeleteNcApproval', params );
+    }
+
+    getDispositionCodeListForNcType( params ){
+        return this.doPut( 'nc/getDispositionCodeListForNcType', params );
+    }
+
     // DEMO FOR CREE
     createNcFromCreateNcForm ( params ) {
         return this.doPut( 'nc/createNcForViaCreateForm', params );

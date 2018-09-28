@@ -12,6 +12,7 @@ class ncTypeSetupDomain{
         this.ncTypeNameList = [];
         this.edited = false;
         this.saveDataDisable = true;
+        this.dispositionCodeList = [];
     }
 
     /**Call on new NC Type creation */
