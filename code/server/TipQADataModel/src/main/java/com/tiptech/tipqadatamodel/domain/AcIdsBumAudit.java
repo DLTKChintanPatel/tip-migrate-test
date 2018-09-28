@@ -48,15 +48,15 @@ public class AcIdsBumAudit  implements java.io.Serializable {
      private String sfeTrace;
      private Long acIdsBumPk;
      private String webAdministrator;
-     private String mdAccess;
-
-    public void setMdAccess(String mdAccess) {
-        this.mdAccess = mdAccess;
-    }
-
-    public String getMdAccess() {
-        return mdAccess;
-    }
+//     private String mdAccess;
+//
+//    public void setMdAccess(String mdAccess) {
+//        this.mdAccess = mdAccess;
+//    }
+//
+//    public String getMdAccess() {
+//        return mdAccess;
+//    }
 
     public void setWebAdministrator(String webAdministrator) {
         this.webAdministrator = webAdministrator;

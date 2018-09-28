@@ -47,15 +47,15 @@ public class AcIdsBum  implements java.io.Serializable {
      private String workShift;
      private String sfeTrace;
      private String webAdministrator;
-     private String mdAccess;
-
-    public void setMdAccess(String mdAccess) {
-        this.mdAccess = mdAccess;
-    }
-
-    public String getMdAccess() {
-        return mdAccess;
-    }
+//     private String mdAccess;
+//
+//    public void setMdAccess(String mdAccess) {
+//        this.mdAccess = mdAccess;
+//    }
+//
+//    public String getMdAccess() {
+//        return mdAccess;
+//    }
 
     public AcIdsBum() {
     }

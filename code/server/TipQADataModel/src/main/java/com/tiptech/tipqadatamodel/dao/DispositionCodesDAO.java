@@ -88,6 +88,15 @@ public class DispositionCodesDAO {
         List<GDispCodes> gDispositionCodes = cr.list();
         return gDispositionCodes;
     }
+    
+    public List<NcTypDisCdRel> getNcTypeToDispCodeDataByNcType(List<String> businessUnits, String ncType) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(NcTypDisCdRel.class);
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+        cr.add(Restrictions.eq("ncType", ncType));
+        List<NcTypDisCdRel> gDispositionCodes = cr.list();
+        return gDispositionCodes;
+    }
 
     public List<GDispCodes> getAllDispositionCodesForNc(List<String> businessUnits, String ncType, String useNcToDisRel, List<String> securityGroups) {
         Session session = sessionFactory.getCurrentSession();
@@ -143,7 +152,7 @@ public class DispositionCodesDAO {
     public GDispCodes getDisposition(String disCode, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GDispCodes.class);
-        cr.add(Restrictions.in("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
         cr.add(Restrictions.in("disCode", disCode));
         cr.add(Restrictions.eq("RStatus", "A"));
         GDispCodes gDispositionCode = (GDispCodes) cr.uniqueResult();

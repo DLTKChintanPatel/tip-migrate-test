@@ -51,7 +51,7 @@ public class AcIds  implements java.io.Serializable {
      private Clob commentsText;
      private String receiveGtEmail;
      private String passwordSalt;
-     private String partEngineer;
+//     private String partEngineer;
 
     public AcIds() {
         super();
@@ -340,13 +340,13 @@ public class AcIds  implements java.io.Serializable {
         this.passwordSalt = passwordSalt;
     }
 
-    public void setPartEngineer(String partEngineer) {
-        this.partEngineer = partEngineer;
-    }
-
-    public String getPartEngineer() {
-        return partEngineer;
-    }
+//    public void setPartEngineer(String partEngineer) {
+//        this.partEngineer = partEngineer;
+//    }
+//
+//    public String getPartEngineer() {
+//        return partEngineer;
+//    }
 }
 
 

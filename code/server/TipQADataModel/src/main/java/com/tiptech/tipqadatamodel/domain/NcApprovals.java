@@ -21,6 +21,10 @@ public class NcApprovals  implements java.io.Serializable {
      private String locateCode;
      private Date dateModified;
      private String whoModified;
+     //Non Db fields
+     private String isEdited;
+     private String isNew;
+     private String isDelete;
 
     public NcApprovals() {
     }
@@ -48,7 +52,33 @@ public class NcApprovals  implements java.io.Serializable {
        this.dateModified = dateModified;
        this.whoModified = whoModified;
     }
-   
+
+    public NcApprovals(long ncApprovalsPk, String ncType, String approvalGroup, String disposition, Long asmntOrder, String applyToWa, String applyToPopup, String businessUnit, String locateCode, Date dateModified, String whoModified, String isEdited, String isNew, String isDelete) {
+        this.ncApprovalsPk = ncApprovalsPk;
+        this.ncType = ncType;
+        this.approvalGroup = approvalGroup;
+        this.disposition = disposition;
+        this.asmntOrder = asmntOrder;
+        this.applyToWa = applyToWa;
+        this.applyToPopup = applyToPopup;
+        this.businessUnit = businessUnit;
+        this.locateCode = locateCode;
+        this.dateModified = dateModified;
+        this.whoModified = whoModified;
+        this.isEdited = isEdited;
+        this.isNew = isNew;
+        this.isDelete = isDelete;
+    }
+    
+
+    public String getIsDelete() {
+        return isDelete;
+    }
+
+    public void setIsDelete(String isDelete) {
+        this.isDelete = isDelete;
+    }
+
     public long getNcApprovalsPk() {
         return this.ncApprovalsPk;
     }
@@ -119,17 +149,31 @@ public class NcApprovals  implements java.io.Serializable {
     public void setDateModified(Date dateModified) {
         this.dateModified = dateModified;
     }
+
     public String getWhoModified() {
-        return this.whoModified;
+        return whoModified;
     }
-    
+
     public void setWhoModified(String whoModified) {
         this.whoModified = whoModified;
     }
 
+    public String getIsEdited() {
+        return isEdited;
+    }
 
+    public void setIsEdited(String isEdited) {
+        this.isEdited = isEdited;
+    }
 
+    public String getIsNew() {
+        return isNew;
+    }
 
+    public void setIsNew(String isNew) {
+        this.isNew = isNew;
+    }
+    
 }
 
 
