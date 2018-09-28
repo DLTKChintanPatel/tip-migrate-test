@@ -1,4 +1,4 @@
-// LINT_TAG A2DD536440AB65805225B638C3BD0FB530AEC1EC8081884CC3D75B47E6269E7E
+// LINT_TAG F1760DC3C2C4AAD3E38EFC94354B622B4652BDBB6D7081EDCB7EDC9A4BC06A5A
 'use strict';
 import template from './exportLicenseList.html!text';
 import controller from './exportLicenseList.controller';

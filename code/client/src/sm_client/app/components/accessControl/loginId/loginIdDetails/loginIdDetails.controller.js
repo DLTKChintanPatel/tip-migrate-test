@@ -1,4 +1,4 @@
-// LINT_TAG 3A20DD3BEDEF0733306C290FE1D6F63D300FB6223DF49F00D33E9C582FCBC584
+// LINT_TAG 762D28CB65C99A4A3BC199D6B664D7D433287D0DAB81D9F22008FB35259F2CE6
 'use strict';
 import $log from 'hlog';
 import LoginIdController from '../loginId.controller';
@@ -16,13 +16,13 @@ class LoginIdDetailsController extends LoginIdController {
         this.parentScope = $scope.$parent.$parent.vm;
         this.loginIdCountryCodeListGridContainer = this.enums.LOGIN_ID_COUNTRY_CODE_LIST_GRID_CONTAINER;
         this.loginIdCountryCodeListGenericName = this.enums.LOGIN_ID_COUNTRY_CODE_LIST_GENERIC_NAME;
-        this.loginIdCountryCodeGridCanEdit = true;
         if(!this.domain.currentSelectedLoginIdDetail.loginid) {
             this.loadLoginIdDetails();
         }
         this.refreshData()
         var self = this;
-
+        this.loginIdCountryCodeGridCanEdit = !(self.domain.isScreenReadOnly);
+        
         $scope.$on('CANCEL_EDIT_MODE', function(event,arg){
 
         });
@@ -75,6 +75,7 @@ class LoginIdDetailsController extends LoginIdController {
         gridConfig.height = 245
         gridConfig.bindingOptions = {
             dataSource: 'vm.results',
+            "editing.allowUpdating": 'vm.gridcanedit'
         }
 
         let superOnContentReady = gridConfig.onContentReady;

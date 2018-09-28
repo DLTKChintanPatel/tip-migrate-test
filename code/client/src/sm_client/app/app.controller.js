@@ -1,4 +1,4 @@
-// LINT_TAG B4039F3785B12D66BA81A7F266FE5B219EC64B84D0DE5B62E83995EA9F57F973
+// LINT_TAG 373095AF63204E5BA2A552FDB6166E5693C0B35864B632DE03255FD1B20227CB
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2678,9 +2678,10 @@ class AppController extends ComponentController {
                             {
                                 "li": [
                                     {
-                                        "isVisible": true,
+                                        "isVisible": this.userCanViewPage('ACfrmLoginIdSetup318'),
                                         "name": "Login Id",
-                                        "url": "app.accesscontrol.loginid.loginidquery"
+                                        "url": "app.accesscontrol.loginid.loginidquery",
+                                        "accessType": this.userData.menuAccessMap["ACfrmLoginIdSetup318"] ? this.userData.menuAccessMap["ACfrmLoginIdSetup318"].accessType : "N"
                                     },
                                     {
                                         "isVisible": true,

@@ -117,7 +117,7 @@
             <div class="row">
                 <div class="col-md-12">
                     <div class="tipitem margin-betn-divs">
-                        <p>{{vm.vari[0].APPLIES_TO_MODULE_OR_SCREEN}}</p>
+                        <p>{{vm.vari[0].SAMPLING_AND_SKIP_LOT}}</p>
                         <div class="row">
                             <div class="col-md-12">
                                 <div class="pull-right">
@@ -165,11 +165,11 @@
                                 <div class="row">
                                     <div class="col-md-12">
                                         <label>{{vm.vari[0].CREDIT_DUE}}</label>
-                                        <div dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.costpointDisposition"></div> 
+                                        <div dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-change="vm.costpointChange('C')" ng-model="vm.domain.queryData.costpointDispositionC"></div> 
                                         <label>{{vm.vari[0].PAY_ANYWAY}}</label>
-                                        <div dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.costpointDisposition"></div> 
+                                        <div dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-change="vm.costpointChange('P')" ng-model="vm.domain.queryData.costpointDispositionP"></div> 
                                         <label>{{vm.vari[0].REPAIR_REPLACE}}</label>
-                                        <div dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.costpointDisposition"></div> 
+                                        <div dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-change="vm.costpointChange('R')" ng-model="vm.domain.queryData.costpointDispositionR"></div> 
                                     </div>
                                 </div>
                             </div>

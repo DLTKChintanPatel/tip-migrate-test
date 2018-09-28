@@ -1,4 +1,4 @@
-// LINT_TAG 76F8F0E21484E12C687C1A3D6309DCA16E9A393287D479F9145E26B4E148A40
+// LINT_TAG 247B3C353ABF264BDE726D90502703E7B086C6A3CBE80A9852F14887E259A829
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -1831,6 +1831,11 @@ class IpInspectResultController extends IpInspectController {
     }
 
     generateNC () {
+
+        if ( this.ncTypeListGridData.length > 1 ) {
+            let ncTypes = gridGetSelectedRowKeys( this.ncTypeListGridContainer );
+            this.selectedNcType = ncTypes[0];
+        }
         $log.info( 'Selected Criteria: ', this.selectedCriteria );
         //Get each criteria as a NC Defect letter. Serialized may have multiple rows per criteria/defect
         let prevCrit = {};

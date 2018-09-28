@@ -1,3 +1,4 @@
+// LINT_TAG 7EB085626A721154727BDB0349D0691CA9F97BB9811A12A4CF44E05D3AB85469
 'use strict';
 import $log from 'hlog';
 import ncTypeSetupController from '../ncTypeSetup.controller';

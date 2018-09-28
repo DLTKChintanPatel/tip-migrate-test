@@ -1,4 +1,4 @@
-// LINT_TAG D0441DD481227A97B4590483AF20132D379FC9C1CC47EDA702FBC489D4B9AFC5
+// LINT_TAG 2EFF93CD31DA473FC6E1C2BDC414F52569A2E14B34CDA4508F48AC5BFD286E8D
 'use strict';
 import $log from 'hlog';
 import LoginIdController from '../loginId.controller';
@@ -35,6 +35,7 @@ class loginIdListController extends LoginIdController {
         this.loginIdListGridContainer = this.enums.ACCESS_CONTROL_LOGIN_ID_LIST_GRID_CONTAINER;
         this.loginIdListGenericName = this.enums.ACCESS_CONTROL_LOGIN_ID_LIST_GENERIC_NAME;
         let self = this;
+        this.loginIdListGridCanEdit = !(self.domain.isScreenReadOnly);
         this.loadData();
 
         $scope.$on( 'tip:logout', () => {
@@ -85,6 +86,7 @@ class loginIdListController extends LoginIdController {
         gridConfig.height = 500
         gridConfig.bindingOptions = {
             dataSource: 'vm.results',
+            "editing.allowUpdating": 'vm.gridcanedit'
         }
         gridConfig.selection = {
             mode: 'multiple'
