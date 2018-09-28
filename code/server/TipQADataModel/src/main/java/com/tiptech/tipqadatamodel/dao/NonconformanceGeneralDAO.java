@@ -58,18 +58,23 @@ public class NonconformanceGeneralDAO extends BaseDAO{
 
     @Autowired
     private SessionFactory sessionFactory;
-
+    
     public List<NcGeneralContractDataDTO> getContractList(String contract, List<String> businessUnits) {
         List<NcGeneralContractDataDTO> response = new ArrayList<>();
         StringBuilder sql = new StringBuilder(512);
         sql.append(" SELECT DISTINCT CONTRACT, BUSINESS_UNIT \n");
         sql.append(" FROM G_CONTRACT \n");
         if (!StringHelper.isNullorEmpty(contract)) {
-            sql.append(" WHERE CONTRACT = :contract \n");
+            if(contract.contains("%") || contract.contains(" ")){
+                sql.append(" WHERE CONTRACT LIKE :contract \n");
+            }else{
+                sql.append(" WHERE CONTRACT = :contract \n");
+            }     
         } else {
             sql.append(" WHERE CONTRACT IS NOT NULL  \n");
         }
         sql.append(" AND (BUSINESS_UNIT IN :businessUnit) \n");
+        sql.append(" AND (R_STATUS = :'A') \n");
         sql.append(" ORDER BY contract \n");
 
         Session session = sessionFactory.getCurrentSession();
@@ -193,18 +198,23 @@ public class NonconformanceGeneralDAO extends BaseDAO{
         }
 
     }
-
+   
     public List<NcGeneralDefectLocationDataDTO> getDefectLocationList(String defectLocation, List<String> businessUnits) {
         List<NcGeneralDefectLocationDataDTO> response = new ArrayList<>();
         StringBuilder sql = new StringBuilder(512);
         sql.append(" SELECT DISTINCT DEFECT_LOCATION, BUSINESS_UNIT \n");
         sql.append(" FROM G_DEFECT_LOCATION \n");
         if (!StringHelper.isNullorEmpty(defectLocation)) {
-            sql.append(" WHERE DEFECT_LOCATION = :defectLocation \n");
+            if(defectLocation.contains("%") || defectLocation.contains(" ")){
+                sql.append(" WHERE DEFECT_LOCATION LIKE :defectLocation \n");
+            }else{
+                sql.append(" WHERE DEFECT_LOCATION = :defectLocation \n");
+            }
         } else {
             sql.append(" WHERE DEFECT_LOCATION IS NOT NULL  \n");
         }
         sql.append(" AND (BUSINESS_UNIT IN :businessUnit) \n");
+        sql.append(" AND (R_STATUS = :'A') \n");
         sql.append(" ORDER BY DEFECT_LOCATION \n");
 
         Session session = sessionFactory.getCurrentSession();
@@ -396,14 +406,18 @@ public class NonconformanceGeneralDAO extends BaseDAO{
         query.executeUpdate();
         return true;
     }
-    
+   
     public List<NcGeneralDefectDataDTO> getDefectList(String defectCode, List<String> businessUnits) {
         List<NcGeneralDefectDataDTO> response = new ArrayList<>();
         StringBuilder sql = new StringBuilder(512);
         sql.append(" SELECT DISTINCT DEFECT_CODE, BUSINESS_UNIT \n");
         sql.append(" FROM G_DEFECT_CODES \n");
         if (!StringHelper.isNullorEmpty(defectCode)) {
-            sql.append(" WHERE DEFECT_CODE = :defectCode \n");
+            if(defectCode.contains("%") || defectCode.contains(" ")){
+                sql.append(" WHERE DEFECT_CODE LIKE :defectCode \n");
+            }else{
+                sql.append(" WHERE DEFECT_CODE = :defectCode \n");
+            }
         } else {
             sql.append(" WHERE DEFECT_CODE IS NOT NULL  \n");
         }
@@ -479,14 +493,18 @@ public class NonconformanceGeneralDAO extends BaseDAO{
         }
 
     }
-    
+     
     public List<NcGeneralFactoryDataDTO> getFactoryList(String factoryCode,String factoryDesc, List<String> businessUnits) {
         List<NcGeneralFactoryDataDTO> response = new ArrayList<>();
         StringBuilder sql = new StringBuilder(512);
         sql.append(" SELECT DISTINCT FACTORY_CODE, FACTORY_DESC, BUSINESS_UNIT \n");
         sql.append(" FROM G_FACTORY_CODE \n");
         if (!StringHelper.isNullorEmpty(factoryCode)) {
-            sql.append(" WHERE FACTORY_CODE = :factoryCode \n");
+            if(factoryCode.contains("%") || factoryCode.contains(" ")){
+                sql.append(" WHERE FACTORY_CODE LIKE :factoryCode \n");
+            }else{
+                sql.append(" WHERE FACTORY_CODE = :factoryCode \n");
+            }
         } else {
             sql.append(" WHERE FACTORY_CODE IS NOT NULL  \n");
         }
@@ -595,11 +613,16 @@ public class NonconformanceGeneralDAO extends BaseDAO{
         sql.append(" SELECT DISTINCT PROCESS_CODE, BUSINESS_UNIT \n");
         sql.append(" FROM G_PROCESS_CODES \n");
         if (!StringHelper.isNullorEmpty(processCode)) {
-            sql.append(" WHERE PROCESS_CODE = :processCode \n");
+            if(processCode.contains("%") || processCode.contains(" ")){
+                sql.append(" WHERE PROCESS_CODE LIKE :processCode \n");
+            }else{
+                sql.append(" WHERE PROCESS_CODE = :processCode \n");
+            }
         } else {
             sql.append(" WHERE PROCESS_CODE IS NOT NULL  \n");
         }
         sql.append(" AND (BUSINESS_UNIT IN :businessUnit) \n");
+        sql.append(" AND (R_STATUS = :'A') \n");
         sql.append(" ORDER BY PROCESS_CODE \n");
 
         Session session = sessionFactory.getCurrentSession();
@@ -668,17 +691,30 @@ public class NonconformanceGeneralDAO extends BaseDAO{
         sql.append(" SELECT DISTINCT PROGRAM_CODE, BUSINESS_UNIT, USE_PROGRAM_MRB_APPR\n");
         sql.append(" FROM G_PROGRAM_CODE \n");
         if (!StringHelper.isNullorEmpty(programCode)) {
-            sql.append(" WHERE PROGRAM_CODE = :programCode \n");
+            if(programCode.contains("%") || programCode.contains(" ")){
+                sql.append(" WHERE PROGRAM_CODE LIKE :programCode \n");
+            }else{
+                sql.append(" WHERE PROGRAM_CODE = :programCode \n");
+            }
         } else {
             sql.append(" WHERE PROGRAM_CODE IS NOT NULL  \n");
         }
         if (!StringHelper.isNullorEmpty(ProgramDesc)) {
-            sql.append(" WHERE PROGRAM_DESC = :ProgramDesc \n");
+            if(ProgramDesc.contains("%") || ProgramDesc.contains(" ")){
+                sql.append(" WHERE PROGRAM_DESC LIKE :ProgramDesc \n");
+            }else{
+                sql.append(" WHERE PROGRAM_DESC = :ProgramDesc \n");
+            }
         }
         if (!StringHelper.isNullorEmpty(useProgramMrbAppr)) {
-            sql.append(" WHERE USE_PROGRAM_MRB_APPR = :useProgramMrbAppr \n");
+             if(useProgramMrbAppr.contains("%") || useProgramMrbAppr.contains(" ")){
+                sql.append(" WHERE USE_PROGRAM_MRB_APPR LIKE :useProgramMrbAppr \n");
+             }else{
+                sql.append(" WHERE USE_PROGRAM_MRB_APPR = :useProgramMrbAppr \n");
+             }
         }
         sql.append(" AND (BUSINESS_UNIT IN :businessUnit) \n");
+        sql.append(" AND (R_STATUS = :'A') \n");
         sql.append(" ORDER BY PROGRAM_CODE \n");
 
         Session session = sessionFactory.getCurrentSession();
@@ -763,17 +799,30 @@ public class NonconformanceGeneralDAO extends BaseDAO{
         sql.append(" SELECT DISTINCT PROJECT, CONTRACT, PRIORITY_RATING,  BUSINESS_UNIT \n");
         sql.append(" FROM G_CONTRACT \n");
         if (!StringHelper.isNullorEmpty(project)) {
-            sql.append(" WHERE PROJECT = :project \n");
+            if(project.contains("%") || project.contains(" ")){
+                sql.append(" WHERE PROJECT LIKE :project \n");
+            }else{
+                sql.append(" WHERE PROJECT = :project \n");
+            }
         } else {
             sql.append(" WHERE PROJECT IS NOT NULL  \n");
         }
         if (!StringHelper.isNullorEmpty(contract)) {
-            sql.append(" WHERE CONTRACT = :contract \n");
+            if(contract.contains("%") || contract.contains(" ")){
+                sql.append(" WHERE CONTRACT LIKE :contract \n");
+            }else{
+                sql.append(" WHERE CONTRACT = :contract \n");
+            }
         }
         if (!StringHelper.isNullorEmpty(priorityRating)) {
-            sql.append(" WHERE PRIORITY_RATING = :priorityRating \n");
+            if(priorityRating.contains("%") || priorityRating.contains(" ")){
+                sql.append(" WHERE PRIORITY_RATING LIKE :priorityRating \n");
+            }else{
+                sql.append(" WHERE PRIORITY_RATING = :priorityRating \n");
+            }
         }
         sql.append(" AND (BUSINESS_UNIT IN :businessUnit) \n");
+        sql.append(" AND (R_STATUS = :'A') \n");
         sql.append(" ORDER BY PROJECT \n");
 
         Session session = sessionFactory.getCurrentSession();
