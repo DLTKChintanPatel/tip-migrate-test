@@ -1,4 +1,4 @@
-// LINT_TAG 233E103FF3002CCDB42CD5A4389D9595C2B939FD98AEF9EE73D8A022F843C7B0
+// LINT_TAG 70D93166EAFB0FBF9C0E861FF1D2D5C80D9A9C6BE9E4AAF7D88A776898246D06
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -2098,7 +2098,7 @@ class ncDispositionController extends NonconformanceController {
             if (this.currentRowIsReadOnly) {
                 e.cancel = true;
             } else {
-                if (this.ncStatus === 'WD' && this.domain.userHasEditAccess) {
+                if (this.ncRecord.ncStatus === 'WD' && this.domain.userHasEditAccess) {
                     if (e.column.dataField === 'inspectionCompleteBool' /* && e.data.inspectionCompleteIsEditable */) {
                         e.cancel = false;
                     }
@@ -2149,14 +2149,16 @@ class ncDispositionController extends NonconformanceController {
                 return;
             }
 
-            if ((dataField == 'actionCompleteBool' /* && !data.actionCompleteIsEditable */) || !this.domain.userHasEditAccess || this.currentRowIsReadOnly) {
+            //if ((dataField == 'actionCompleteBool' /* && !data.actionCompleteIsEditable */) || !this.domain.userHasEditAccess || this.currentRowIsReadOnly) {
+            if (dataField === 'actionCompleteBool' && (!this.domain.userHasEditAccess || this.currentRowIsReadOnly)) {
                 $log.info('action complete checkbox is NOT editable');
                 return;
             } else {
                 $log.info('action complete checkbox is are editable');
             }
 
-            if ((dataField == 'inspectionCompleteBool' /* && !data.inspectionCompleteIsEditable */) || !this.domain.userHasEditAccess || this.currentRowIsReadOnly) {
+            //if ((dataField == 'inspectionCompleteBool' /* && !data.inspectionCompleteIsEditable */) || !this.domain.userHasEditAccess || this.currentRowIsReadOnly) {
+            if (dataField === 'inspectionCompleteBool' && (!this.domain.userHasEditAccess || this.currentRowIsReadOnly)) {
                 $log.info('inspection complete checkbox is NOT editable');
                 return;
             } else {
@@ -2164,7 +2166,7 @@ class ncDispositionController extends NonconformanceController {
             }
 
             if (angular.equals(dataField, 'inspectionCompleteBool')) {
-                if (true /*data.inspectionCompleteIsEditable*/) {
+                if (data.inspectionCompleteIsEditable) {
                     if (clickedCell.data.inspectionCompleteBool) {
                         clickedCell.data.inspectionComplete = 'T';
                         if (clickedCell.data.inspectionComplete !== clickedCell.data.inspectionCompleteOriginal) {
@@ -2184,7 +2186,7 @@ class ncDispositionController extends NonconformanceController {
                     this.setProcessButton();
                 }
             } else if (angular.equals(dataField, 'actionCompleteBool')) {
-                if (true /*data.actionCompleteIsEditable*/) {
+                if (data.actionCompleteIsEditable) {
                     if (clickedCell.data.actionCompleteBool) {
                         clickedCell.data.actionComplete = 'T';
                         if (clickedCell.data.actionComplete !== clickedCell.data.actionCompleteOriginal) {
