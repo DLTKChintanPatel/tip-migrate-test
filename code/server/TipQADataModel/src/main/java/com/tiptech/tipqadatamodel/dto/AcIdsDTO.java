@@ -1,4 +1,4 @@
-// LINT_TAG 49155BE5778A859C4A670198485D51A49387A3502D8085556AA7E1C3199A6A78
+// LINT_TAG 6BFDF21B7AB8A2F38FCDCE54346C894EA274599FC7720ED5569EEC59B4031C52
 package com.tiptech.tipqadatamodel.dto;
 
 import java.sql.Clob;
@@ -40,7 +40,6 @@ public class AcIdsDTO {
     private String receiveRiEmail;
     private Clob commentsText;
     private String receiveGtEmail;
-    private String dmLimitedUser;
     private String partEngineer;
     
     //Properties not in AcIds domain
@@ -186,10 +185,6 @@ public class AcIdsDTO {
 
     public void setReceiveGtEmail(String receiveGtEmail) {
         this.receiveGtEmail = receiveGtEmail;
-    }
-
-    public void setDmLimitedUser(String dmLimitedUser) {
-        this.dmLimitedUser = dmLimitedUser;
     }
 
     public void setPartEngineer(String partEngineer) {
@@ -342,10 +337,6 @@ public class AcIdsDTO {
 
     public String getReceiveGtEmail() {
         return receiveGtEmail;
-    }
-
-    public String getDmLimitedUser() {
-        return dmLimitedUser;
     }
 
     public String getPartEngineer() {
