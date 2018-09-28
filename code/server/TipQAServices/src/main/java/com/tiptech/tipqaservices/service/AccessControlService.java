@@ -1,4 +1,4 @@
-// LINT_TAG E27568977C5C4DEB93188B57DD6B3CFA67B1A0362033627E233849FB325BBB23
+// LINT_TAG AC9C0C1048B2B6B2146DC97ED8A340CBABF8521BEE6A68C8F5255809EF5DC203
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -286,7 +286,7 @@ public class AccessControlService {
         return response;
     }
     
-    public SaveLoginIdResponseDTO saveOrUpdateLoginId(SaveLoginIdRequestDTO request) throws SQLException {
+    public SaveLoginIdResponseDTO saveOrUpdateLoginId(SaveLoginIdRequestDTO request) throws Exception {
         SaveLoginIdResponseDTO response = new SaveLoginIdResponseDTO();
         AcIdsDTO acIdsDTO = request.getAcIds();
         boolean createNew = false;

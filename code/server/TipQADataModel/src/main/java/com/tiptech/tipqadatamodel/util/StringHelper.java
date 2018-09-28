@@ -1,4 +1,4 @@
-// LINT_TAG 8B2A65ADBA591E8BAB92BF9F3588BD576652200740A9FB4F2F35AC2306C72EBA
+// LINT_TAG 40E847011B4352C9ED8907F5BD0CB9F498046190AF80DCBC349328A8638F592C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -142,7 +142,9 @@ public final class StringHelper {
     
     // make property key for menu item
     public static String removeSymbolsAndReplaceSpaceWithUnderScore(String str) {
-
+        if (str == null) {
+            throw new IllegalStateException("The Input Parameter cannot be NULL");
+        }
         String newString = str.trim();
         List<Character> list = new ArrayList<Character>();
 

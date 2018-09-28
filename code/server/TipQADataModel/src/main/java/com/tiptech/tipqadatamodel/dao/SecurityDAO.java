@@ -1,4 +1,4 @@
-// LINT_TAG A57BCE5A63E9E078DE8AD24C6CCCFC4DFB81C687F612A4C0F118DAB6F98DF837
+// LINT_TAG 82E4C6B104181C7755BC74CAC6713F70FC5D26CB15DE5A0AF42860F813829543
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcIdSupplierRel;
@@ -113,8 +113,12 @@ public class SecurityDAO extends BaseDAO {
         query.addEntity(AcSecurityGroup.class);
         query.setParameter("BUSINESS_UNIT", businessUnit);
         List<AcSecurityGroup> securityGroups = (List<AcSecurityGroup>) query.list();
+        String secGroupDesc = null;
         for(AcSecurityGroup securityGroup: securityGroups){
-            securityGroup.setSecurityDesc(StringHelper.removeSymbolsAndReplaceSpaceWithUnderScore(securityGroup.getSecurityDesc()));
+            secGroupDesc = securityGroup.getSecurityDesc();
+            if(secGroupDesc != null) {
+                securityGroup.setSecurityDesc(StringHelper.removeSymbolsAndReplaceSpaceWithUnderScore(secGroupDesc));
+            }
         }
         return securityGroups;
     }

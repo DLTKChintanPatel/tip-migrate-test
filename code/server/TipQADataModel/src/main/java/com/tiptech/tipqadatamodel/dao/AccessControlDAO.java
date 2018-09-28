@@ -1,4 +1,4 @@
-// LINT_TAG 2084C7475F57BDBF7A8C5FEBB6F01D8E064AAB240B7221B100CFF3643E3CB153
+// LINT_TAG 42D8C777F1FFB9FA588591A9A7F700D2F60B804F66C4D2D5E4D669A74D8861BE
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcIdSupplierRel;
@@ -17,6 +17,8 @@ import com.tiptech.tipqadatamodel.dto.AcIdCountryCodeRelAuditDTO;
 import com.tiptech.tipqadatamodel.dto.AcIdsDTO;
 import com.tiptech.tipqadatamodel.domain.AcIdSecgrpRel;
 import com.tiptech.tipqadatamodel.domain.AcIdSecgrpRelAudit;
+import com.tiptech.tipqadatamodel.domain.AcIdsBumAuditExt;
+import com.tiptech.tipqadatamodel.domain.AcIdsBumExt;
 import com.tiptech.tipqadatamodel.domain.GContract;
 import com.tiptech.tipqadatamodel.domain.GProjectIdRel;
 import com.tiptech.tipqadatamodel.domain.GProjectIdRelAudit;
@@ -736,6 +738,15 @@ public class AccessControlDAO extends BaseDAO {
         cr.add(Restrictions.in("loginid", loginid));
         cr.add(Restrictions.in("businessUnit", businessUnit));
         AcIdsBum acIdsBum = (AcIdsBum) cr.uniqueResult();
+        
+        cr = session.createCriteria(AcIdsBumExt.class);
+        cr.add(Restrictions.in("loginid", loginid));
+        cr.add(Restrictions.in("businessUnit", businessUnit));
+        AcIdsBumExt acIdsBumExt = (AcIdsBumExt)cr.uniqueResult();
+        if (acIdsBumExt!= null) {
+            acIdsBum.setMdAccess(acIdsBumExt.getMdAccess());
+        }
+        
         return acIdsBum;
     }
     
@@ -773,38 +784,67 @@ public class AccessControlDAO extends BaseDAO {
         return isSuccess;
     }
     
-    public boolean saveOrUpdateAcIdsBum(AcIdsBum acIdsBum, boolean isNew) {
+    public boolean saveOrUpdateAcIdsBum(AcIdsBum acIdsBum, boolean isNew) throws Exception {
         Transaction transaction = null;
         Session session = sessionFactory.openSession();
         boolean isSuccess = false;
         try {
             transaction = session.beginTransaction();
-            transaction.setTimeout( 1000 );
-            if ( isNew ) {
-                session.save( acIdsBum );
+            transaction.setTimeout(1000);
+            if (isNew) {
+                session.save(acIdsBum);
             } else {
-                session.update( acIdsBum );
+                session.update(acIdsBum);
             }
+            saveOrUpdateAcIdsBumExtTable(session, acIdsBum);
             
             AcIdsBumAudit acIdsBumAudit = new AcIdsBumAudit();
             PropertyHelper.copyProperties(acIdsBum, acIdsBumAudit, PropertyHelper.getNullPropertyNames(acIdsBum));
             acIdsBumAudit.setAcIdsBumAuditPk(0);
             session.save(acIdsBumAudit);
-
+            saveAcIdsBumAuditExtTable(session, acIdsBumAudit);
             transaction.commit();
             session.close();
             isSuccess = true;
-        } catch ( Exception e ) {
-            if ( transaction != null ) {
+        } catch (Exception e) {
+            if (transaction != null) {
                 transaction.rollback();
             }
-
+            
             session.close();
             isSuccess = false;
             throw e;
         }
-
+        
         return isSuccess;
+    }
+    
+    private void saveOrUpdateAcIdsBumExtTable(Session session, AcIdsBum login) throws Exception {
+        
+        Criteria cr = session.createCriteria(AcIdsBumExt.class);
+        cr.add(Restrictions.eq("loginid", login.getLoginid()));
+        cr.add(Restrictions.eq("businessUnit", login.getBusinessUnit()));
+        AcIdsBumExt acIdsBumExt = (AcIdsBumExt) cr.uniqueResult();
+        if (acIdsBumExt != null) {
+            acIdsBumExt.setMdAccess(login.getMdAccess());
+            session.update(acIdsBumExt);
+        } else {
+            acIdsBumExt = new AcIdsBumExt();
+            acIdsBumExt.setLoginid(login.getLoginid());
+            acIdsBumExt.setBusinessUnit(login.getBusinessUnit());
+            acIdsBumExt.setMdAccess(login.getMdAccess());
+            session.save(acIdsBumExt);
+        }
+        
+    }
+
+    private void saveAcIdsBumAuditExtTable(Session session, AcIdsBumAudit acIdsBumAudit) throws Exception {
+        AcIdsBumAuditExt bumAuditExt = (AcIdsBumAuditExt) acIdsBumAudit;
+        bumAuditExt.setLoginid(acIdsBumAudit.getLoginid());
+        bumAuditExt.setBusinessUnit(acIdsBumAudit.getBusinessUnit());
+        bumAuditExt.setMdAccess(acIdsBumAudit.getMdAccess());
+        bumAuditExt.setRevision(acIdsBumAudit.getRevision());
+        session.save(bumAuditExt);
     }
     
     public boolean massUpdateAcIdsBum(LoginIdMassUpdateRequestDTO request, String revisedBy) throws Exception {
@@ -835,6 +875,8 @@ public class AccessControlDAO extends BaseDAO {
                 
                 session.update(acIdsBum);
                 session.save(acIdsBumAudit);
+                saveOrUpdateAcIdsBumExtTable(session, login);
+                saveAcIdsBumAuditExtTable(session, acIdsBumAudit);
             }
 
             transaction.commit();

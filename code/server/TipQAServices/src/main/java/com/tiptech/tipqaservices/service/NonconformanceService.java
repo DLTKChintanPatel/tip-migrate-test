@@ -1,4 +1,4 @@
-// LINT_TAG E0EFDD2441608B77736540F9774F288175E970582BD861915C784D475BEDADA1
+// LINT_TAG 6083EAE835D4E0A993EF861FF754FDD5E12B11726EEF5DB9417FF15015FD17BB
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -2497,6 +2497,20 @@ public class NonconformanceService {
 //        ncResponse.setSerialMaster(traceableElements);
 //        ncResponse.setSerialCreate(serialCreates);
 
+        // BEGIN COPIED
+
+        List<NcLineDTO> nclineDTOs = getNclineDTOs(ncResponse.getNcsn(), ncResponse.getBusinessUnit());
+        List<TraceableElementDTO> traceableElements = getTraceableElements(ncResponse.getNcsn(), ncResponse.getBusinessUnit());
+        List<NcSerialCreateDTO> serialCreates = getSerialCreates(ncResponse.getNcsn(), ncResponse.getBusinessUnit());
+
+        syncSerials(nclineDTOs, traceableElements, serialCreates);
+
+        ncResponse.setNcline(nclineDTOs);
+        ncResponse.setSerialMaster(traceableElements);
+        ncResponse.setSerialCreate(serialCreates);
+
+        // END COPIED
+
         ncResponse.setLoginId(aRequest.getLoginId());
         ncResponse.setSeralized(("T").equals(nonconformance.getNcSerials()));
         ncResponse.setLotControlled(("T").equals(nonconformance.getNcLotControlled()));
@@ -3192,12 +3206,27 @@ public class NonconformanceService {
     private Nonconform processNcToWD(Nonconform aNonconformance, AcIdsBum acIdsBumObj, NcProcessToNextStatusResponseDTO response, NcTypeHist ncTypeHistObj) throws Exception {
         if(isNull(acIdsBumObj)) {}
         if(hastaskPlan(aNonconformance, ncTypeHistObj)){
-            if("F".equals(ncTypeHistObj.getMoveCcaToCls())){
             List<NclineC> nclineCList = nonconformanceDAO.getNclinesCaCo(aNonconformance.getNcsn(), aNonconformance.getBusinessUnit());
-            if(nclineCList == null || nclineCList.isEmpty()){
+            if ("F".equals(ncTypeHistObj.getMoveCcaToCls()) && (nclineCList == null || nclineCList.isEmpty())) {
                 List<Ncline> nclineList = nonconformanceDAO.getNclines(aNonconformance.getNcsn(), aNonconformance.getBusinessUnit());
                 insertIntoNclineCFromNcline(nclineList);
+                nclineCList = nonconformanceDAO.getNclinesCaCo(aNonconformance.getNcsn(), aNonconformance.getBusinessUnit());
             }
+            
+            if ("T".equals(ncTypeHistObj.getActivateDispositionManager())) {
+                for (NclineC nclineC : nclineCList) {
+                    Long ncsn = aNonconformance.getNcsn();
+                    String ncLetter = nclineC.getNcLetter();
+                    String ncLine = nclineC.getNcLetter();
+                    String businessUnit = aNonconformance.getBusinessUnit();
+                    String actionComplete = "F";
+                    String inspectionComplete = "F";
+                    Long revision = 0L;
+                    Long attachmentGrpActionNeeded = 0L;
+                    Long attachmentGrpActionTaken = 0L;
+                    String whoModified = aNonconformance.getWhoModified();
+                    nonconformanceDispositionManagerDAO.insertDispositionManager(ncsn, ncLetter, ncLine, businessUnit, actionComplete, inspectionComplete, revision, attachmentGrpActionNeeded, attachmentGrpActionTaken, whoModified, null, null, null);
+                }
             }
 
             aNonconformance.setNcStatus("WD");

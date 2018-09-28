@@ -1,3 +1,4 @@
+// LINT_TAG 6019C787E01A38434348B8F825E8B6C1546F793E46A55BBC1409E280454AA44
 package com.tiptech.tipqaservices.dto;
 
 public class SerialNumberSaveDTO {
