@@ -1,3 +1,4 @@
+// LINT_TAG AC67AF5CE7DE7A2D6771074A6FBD558951DAC2F7E74645DD6C0E1FB757301768
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -11,7 +12,6 @@ import com.tiptech.tipqaservices.dto.CreateOrUpdateNcApprovalGroupRequestDTO;
 import com.tiptech.tipqaservices.dto.GetApprovalGroupByNcTypeListRequestDTO;
 import com.tiptech.tipqaservices.dto.GetDispositionCodeListResponseDTO;
 import com.tiptech.tipqaservices.dto.NcTypeHistoryListResponseDTO;
-import com.tiptech.tipqaservices.dto.NcTypeListResponseDTO;
 import com.tiptech.tipqaservices.dto.NcTypeRequestDTO;
 import com.tiptech.tipqaservices.service.NcTypeService;
 import org.apache.logging.log4j.LogManager;

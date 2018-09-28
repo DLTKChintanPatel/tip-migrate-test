@@ -1,10 +1,10 @@
-// LINT_TAG 8C40D2D95C96AA2E026764A223AF5BAA0C865BA15C9B3072FE56193145AB3448
+// LINT_TAG 8932F094CFAE4E81A5107C59E8ABE1312DB15A7F6FB816EEC5A343DD25B9D366
 package com.tiptech.tipqadatamodel.dto;
 
 import com.tiptech.tipqadatamodel.domain.AcIdsBum;
 
 
-public class CurrentBusinessUnitDTO extends AcIdsBum{
+public class CurrentBusinessUnitDTO extends AcIdsBum {
     private String supervisorFirstName;
     private String supervisroLastName;
     private String personnelTitleDescription;

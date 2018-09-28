@@ -1,4 +1,4 @@
-// LINT_TAG ED4E29A13EFB25AD77041A7664550C445B59D81E592E3BDE5F075F3A6FF32AED
+// LINT_TAG 249ABA4912C61F0B8D223400F2BA9183028A1B5AEB8A7E168139588B351988C7
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -441,6 +441,8 @@ public class UserService {
         Map menuAccessMap = getConsolidatedBestMenuItemAccessMap(menuData);
         userLoginResponseDTO.setMenuAccessMap(menuAccessMap);
 
+        /**
+         * The block below is only for DEBUGGING PURPOSES.
         Iterator menuAccessEntrySetIter = menuAccessMap.entrySet().iterator();
         while(menuAccessEntrySetIter.hasNext()) {
             Map.Entry<String, MenuItemDTO> menuAccessEntry =  (Map.Entry<String, MenuItemDTO>) menuAccessEntrySetIter.next();
@@ -448,11 +450,12 @@ public class UserService {
             if(menuItem.getAccessType().equals("N") || menuItem.getAccessType().equals("V")) {
                 System.out.println("GOT ACCESS TYPE - " + menuAccessEntry.getKey() + " : " + menuItem.getAccessType());
             }
-            //if(menuAccessEntry.getKey().startsWith("IP")) {
-            //   System.out.println(menuAccessEntry.getKey() + "\n\t" +menuAccessEntry.getValue());
-            //}
-            //System.out.println("MENU ACCESS KEY: " + menuAccessEntry.getKey() + "\n\t");
+            if(menuAccessEntry.getKey().startsWith("IP")) {
+               System.out.println(menuAccessEntry.getKey() + "\n\t" +menuAccessEntry.getValue());
+            }
+            System.out.println("MENU ACCESS KEY: " + menuAccessEntry.getKey() + "\n\t");
         }
+        */
         // ---------------------------------------
         // Adding Available Document Type Map
         Map<String, List<String>> allowDenyMap = getAllowDenyMap(gBusinessUnit.getBusinessUnit(), businessUnitList, securityGroupList);
