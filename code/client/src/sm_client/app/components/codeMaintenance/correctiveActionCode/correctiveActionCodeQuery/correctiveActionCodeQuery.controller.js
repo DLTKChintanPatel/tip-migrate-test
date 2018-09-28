@@ -1,4 +1,4 @@
-// LINT_TAG 390C45C08374913DC2B21E88AC0B334FB30E7E31A1C1261C8D2200E02279E639
+// LINT_TAG 24964CC9683BE970EA247863042D81FCCA328D9F8010BABFCAC6349DC55AB3E1
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionCodeController from '../correctiveActionCode.controller'
@@ -33,11 +33,11 @@ class CorrectiveActionCodeQueryController extends CorrectiveActionCodeController
         let params = {
             correctCode: this.domain.queryData.correctCode,
             correctLongDesc: this.domain.queryData.correctLongDesc,
-            ncTrace: this.domain.queryData.ncTrace,
-            caTrace: this.domain.queryData.caTrace,
-            chTrace: this.domain.queryData.chTrace,
-            appliesToFracas: this.domain.queryData.appliesToFracas,
-            appliesToSpr: this.domain.queryData.appliesToSpr,
+            ncTrace: this.domain.queryData.ncTrace == true ? "T" : this.domain.queryData.ncTrace == false ? "F" : null,
+            caTrace: this.domain.queryData.caTrace == true ? "T" : this.domain.queryData.caTrace == false ? "F" : null,
+            chTrace: this.domain.queryData.chTrace == true ? "T" : this.domain.queryData.chTrace == false ? "F" : null,
+            appliesToFracas: this.domain.queryData.appliesToFracas == true ? "T" : this.domain.queryData.appliesToFracas == false ? "F" : null,
+            appliesToSpr: this.domain.queryData.appliesToSpr == true ? "T" : this.domain.queryData.appliesToSpr == false ? "F" : null,
             rStatus: this.domain.active == true ? "A" : "I",
             businessUnit: this.userData.businessUnit
         };

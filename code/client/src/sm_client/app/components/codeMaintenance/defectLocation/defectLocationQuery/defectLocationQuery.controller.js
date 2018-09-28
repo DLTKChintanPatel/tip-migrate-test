@@ -1,4 +1,4 @@
-// LINT_TAG EE5B70E49C4BBE99C1331FDD9D3B39162D30312BA9FFD2D0618775596F1DBC9E
+// LINT_TAG CA9FBD9DA884B7AA601D798E93E4FCB2D68AFC751BE0775D392A148B85A16316
 'use strict';
 import $log from 'hlog';
 import DefectLocationController from '../defectLocation.controller'
@@ -34,11 +34,11 @@ class DefectLocationQueryController extends DefectLocationController {
             rStatus: this.domain.active == true ? "A" : "I",
             businessUnit: this.userData.businessUnit,
             defectLocation: {
-                appliesToCa: this.domain.queryData.appliesToCa ? this.domain.queryData.appliesToCa == true ? "T" : "F" : null,
-                appliesToIp: this.domain.queryData.appliesToIp ? this.domain.queryData.appliesToIp == true ? "T" : "F" : null,
-                appliesToNc: this.domain.queryData.appliesToNc ? this.domain.queryData.appliesToNc == true ? "T" : "F" : null,
-                appliesToRi: this.domain.queryData.appliesToRi ? this.domain.queryData.appliesToRi == true ? "T" : "F" : null,
-                appliesToSfe: this.domain.queryData.appliesToSfe ? this.domain.queryData.appliesToSfe == true ? "T" : "F" : null,
+                appliesToCa: this.domain.queryData.appliesToCa == true ? "T" : this.domain.queryData.appliesToCa == false ? "F" : null,
+                appliesToIp: this.domain.queryData.appliesToIp == true ? "T" : this.domain.queryData.appliesToIp == false ? "F" : null,
+                appliesToNc: this.domain.queryData.appliesToNc == true ? "T" : this.domain.queryData.appliesToNc == false ? "F" : null,
+                appliesToRi: this.domain.queryData.appliesToRi == true ? "T" : this.domain.queryData.appliesToRi == false ? "F" : null,
+                appliesToSfe: this.domain.queryData.appliesToSfe == true ? "T" : this.domain.queryData.appliesToSfe == false ? "F" : null,
                 defectLocation: this.domain.queryData.defectLocation,
                 defectLocDesc: this.domain.queryData.defectLocDesc,
             }
