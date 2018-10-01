@@ -1,4 +1,4 @@
-// LINT_TAG 210E3AAE2C70F39B46A53B80EB530A311C1407E5783801D9C0E065D82904BE7E
+// LINT_TAG 63126F86BDDE31A7E130AB1A25EB507F166028B85092C374B1FE380A2D30582A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,6 +9,7 @@ package com.tiptech.tipqaweb.controller;
 import com.tiptech.tipqadatamodel.domain.NcType;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CreateMultiNcDTO;
 import com.tiptech.tipqadatamodel.dto.GetNcMultipleReceiverResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GetReceiverTracebilityRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcProcessReportTypeListResponseDTO;
@@ -159,8 +160,7 @@ public class NonconformanceController {
     }
 
     @RequestMapping(value = "/Nonconformances/Create", method = RequestMethod.PUT)
-    public @ResponseBody
-    NonconformanceDTO createNonconformance(@RequestBody NonconformanceDTO aRequest) {
+    public @ResponseBody NonconformanceDTO createNonconformance(@RequestBody NonconformanceDTO aRequest) {
         NonconformanceDTO response = null;
         try {
             if (aRequest != null && aRequest.validate()) {
@@ -169,6 +169,22 @@ public class NonconformanceController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new NonconformanceDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "nc/multicreate", method = RequestMethod.PUT)
+    public @ResponseBody CreateMultiNcDTO createMultiNonconform(@RequestBody CreateMultiNcDTO aRequest) {
+        CreateMultiNcDTO response = null;
+        try {
+            if (aRequest != null) {
+                response = nonconformanceService.createMultiNonconform(aRequest);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new CreateMultiNcDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
@@ -297,7 +313,7 @@ public class NonconformanceController {
         }
         return response;
     }
-
+    
     @RequestMapping(value = "/Nonconformances/Get", method = RequestMethod.PUT)
     public @ResponseBody
     NonconformanceDTO getNonconformance(@RequestBody NonconformanceGetRequestDTO aRequest) {
@@ -759,6 +775,22 @@ public class NonconformanceController {
         return response;
     }
     
+    @RequestMapping(value = "/nc/getDefectCodes", method = RequestMethod.PUT)
+    public @ResponseBody
+    GDefectCodesListDTO getDefectCodesNc(@RequestBody SimpleCodeRequestDTO req) {
+        GDefectCodesListDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = nonconformanceService.getDefectCodesNc(req);
+            }
+        } catch (Exception e) {
+            response = new GDefectCodesListDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
     @RequestMapping(value = "/nc/getDefectCodesFromProcessCode", method = RequestMethod.PUT)
     public @ResponseBody
     GDefectCodesListDTO getDefectCodesFromProcessCode(@RequestBody GDefectCodeFromProcessCodeAndDefLocRequestDTO req) {
@@ -766,6 +798,22 @@ public class NonconformanceController {
         try {
             if (req != null && req.validate()) {
                 response = nonconformanceService.getDefectCodesBasedOnProcCodeForNc(req);
+            }
+        } catch (Exception e) {
+            response = new GDefectCodesListDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/nc/getDefectCodeBasedOnFactoryForNc", method = RequestMethod.PUT)
+    public @ResponseBody
+    GDefectCodesListDTO getDefectCodeBasedOnFactoryForNc(@RequestBody GDefectCodeFromProcessCodeAndDefLocRequestDTO req) {
+        GDefectCodesListDTO response = null;
+        try {
+            if(req != null && req.validate()) {
+                response = nonconformanceService.getDefectCodeBasedOnFactoryForNc(req);
             }
         } catch (Exception e) {
             response = new GDefectCodesListDTO();

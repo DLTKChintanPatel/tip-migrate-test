@@ -1,3 +1,4 @@
+// LINT_TAG 66141808BF13B5A388B94A06BAC58AD19735804F48F3463D742521D88F726E9B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -13,6 +14,7 @@ public class GDefectCodeFromProcessCodeAndDefLocRequestDTO {
 
     private String processCode;
     private String defectLocation;
+    private String factoryCode;
     private String businessUnit;
 
     public String getProcessCode() {
@@ -29,6 +31,14 @@ public class GDefectCodeFromProcessCodeAndDefLocRequestDTO {
 
     public void setDefectLocation(String defectLocation) {
         this.defectLocation = defectLocation;
+    }
+
+    public String getFactoryCode() {
+        return factoryCode;
+    }
+
+    public void setFactoryCode(String factoryCode) {
+        this.factoryCode = factoryCode;
     }
 
     public String getBusinessUnit() {

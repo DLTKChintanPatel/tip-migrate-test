@@ -1,4 +1,4 @@
-// LINT_TAG 8ECD3A7D8980FF0A00335B056F6ECF1148A804C926F91B3DAEC75D6EE80307C3
+// LINT_TAG 516E0CBBCDC6B3EBA548A7538F429FBB20782A6729D521231B33437EDB4E4E0D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,6 +7,7 @@
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
+import com.tiptech.tipqadatamodel.dao.BinLocationDAO;
 import com.tiptech.tipqadatamodel.dao.ContractDAO;
 import com.tiptech.tipqadatamodel.dao.CorrectiveActionDAO;
 import com.tiptech.tipqadatamodel.dao.CountryCodeDAO;
@@ -69,6 +70,7 @@ import com.tiptech.tipqadatamodel.domain.Nonconform;
 import com.tiptech.tipqadatamodel.domain.RiRecord;
 import com.tiptech.tipqadatamodel.domain.RiSerial;
 import com.tiptech.tipqadatamodel.domain.RiTransact;
+import com.tiptech.tipqadatamodel.dto.BinLocationDTO;
 import com.tiptech.tipqadatamodel.dto.DMTemplateDTO;
 import com.tiptech.tipqadatamodel.dto.DefectCodeFindFormRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DefectCodeListResponseDTO;
@@ -130,6 +132,7 @@ import com.tiptech.tipqaservices.dto.AssigneeRecordDataDTO;
 import com.tiptech.tipqaservices.dto.FindAssigneeResponseDTO;
 import com.tiptech.tipqaservices.dto.FindFormInspectionSkillLevelRequestDTO;
 import com.tiptech.tipqaservices.dto.FindFormAltItemResponseDTO;
+import com.tiptech.tipqaservices.dto.FindFormBinLocationResponseDTO;
 import com.tiptech.tipqaservices.dto.FindFormCauseCodeResponseDTO;
 import com.tiptech.tipqaservices.dto.FindFormCountryCodeListRequestDTO;
 import com.tiptech.tipqaservices.dto.FindFormCountryCodeListResponseDTO;
@@ -177,6 +180,9 @@ import org.springframework.stereotype.Service;
 @Scope("singleton")
 public class LookupService {
 
+    @Autowired
+    private BinLocationDAO binLocationDAO;
+    
     @Autowired
     ItemDAO itemDao;
 
@@ -293,6 +299,24 @@ public class LookupService {
     private MemoService memoService;
 
     final static Logger logger = LogManager.getLogger(LookupService.class);
+    
+    public FindFormBinLocationResponseDTO getBinLocationList(BinLocationDTO req) throws Exception {
+        FindFormBinLocationResponseDTO response = new FindFormBinLocationResponseDTO();
+        
+        String binLocCode = "";
+        String binLocDesc = "";
+        if ( req != null ) {
+            binLocCode = req.getBinLocationCode();
+            binLocDesc = req.getBinLocationCodeDesc();
+        }
+        
+        String businessUnit = userInfo.getBusinessUnit();
+        List<String> buList = businessUnitService.getBusinessUnitList(businessUnit);
+        List<BinLocationDTO> temp = binLocationDAO.getBinLocations(binLocCode, binLocDesc, buList);
+        response.setList(temp);
+        
+        return response;
+    }
 
     public FindPartNumberResponseDTO findPartNumberList(FindPartNumberRequestDTO request) {
         FindPartNumberResponseDTO response = new FindPartNumberResponseDTO();

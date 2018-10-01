@@ -1,4 +1,4 @@
-// LINT_TAG DCB592D7D00DA7724233A4C5A88519C6A92B28ECD5EA646D9EC5A469B24F3B19
+// LINT_TAG BE574CBB2900929709D844473B79AB72B2A7A7D2737AF5383A2DBF369E274FD0
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcIdSupplierRel;
@@ -744,7 +744,7 @@ public class AccessControlDAO extends BaseDAO {
         cr.add(Restrictions.in("businessUnit", businessUnit));
         AcIdsBumExt acIdsBumExt = (AcIdsBumExt)cr.uniqueResult();
         if (acIdsBumExt!= null) {
-            acIdsBum.setMdAccess(acIdsBumExt.getMdAccess());
+//            acIdsBum.setMdAccess(acIdsBumExt.getMdAccess());
         }
         
         return acIdsBum;
@@ -826,23 +826,24 @@ public class AccessControlDAO extends BaseDAO {
         cr.add(Restrictions.eq("businessUnit", login.getBusinessUnit()));
         AcIdsBumExt acIdsBumExt = (AcIdsBumExt) cr.uniqueResult();
         if (acIdsBumExt != null) {
-            acIdsBumExt.setMdAccess(login.getMdAccess());
+//            acIdsBumExt.setMdAccess(login.getMdAccess());
             session.update(acIdsBumExt);
         } else {
             acIdsBumExt = new AcIdsBumExt();
             acIdsBumExt.setLoginid(login.getLoginid());
             acIdsBumExt.setBusinessUnit(login.getBusinessUnit());
-            acIdsBumExt.setMdAccess(login.getMdAccess());
+//            acIdsBumExt.setMdAccess(login.getMdAccess());
             session.save(acIdsBumExt);
         }
         
     }
 
     private void saveAcIdsBumAuditExtTable(Session session, AcIdsBumAudit acIdsBumAudit) throws Exception {
-        AcIdsBumAuditExt bumAuditExt = (AcIdsBumAuditExt) acIdsBumAudit;
+//        AcIdsBumAuditExt bumAuditExt = (AcIdsBumAuditExt) acIdsBumAudit;
+        AcIdsBumAuditExt bumAuditExt = new AcIdsBumAuditExt();
         bumAuditExt.setLoginid(acIdsBumAudit.getLoginid());
         bumAuditExt.setBusinessUnit(acIdsBumAudit.getBusinessUnit());
-        bumAuditExt.setMdAccess(acIdsBumAudit.getMdAccess());
+//        bumAuditExt.setMdAccess(acIdsBumAudit.getMdAccess());
         bumAuditExt.setRevision(acIdsBumAudit.getRevision());
         session.save(bumAuditExt);
     }
