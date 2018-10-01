@@ -53,13 +53,6 @@ public class NcTypeController {
         return response;
     }
     
-    @RequestMapping(value = "nc/getNcTypeCaRelation", method = RequestMethod.PUT)
-    public @ResponseBody NcTypeCaRelationResponseDTO getNcTypeCaRelation(@RequestBody NcTypeCaRelationRequestDTO aRequest) {
-        NcTypeCaRelationResponseDTO response = null;
-        try {
-            if (aRequest != null && aRequest.validate()) {
-                response = ncTypeService.getNcTypeCaRelation(aRequest);
-    
     @RequestMapping(value = "nc/getApprovalGroupByNcType", method = RequestMethod.PUT)
     public @ResponseBody GetApprovalGroupByNcTypeListRequestDTO getApprovalGroupByNcType(@RequestBody NcTypeRequestDTO aRequest) {
         GetApprovalGroupByNcTypeListRequestDTO response = null;
