@@ -1,4 +1,4 @@
-// LINT_TAG 30C6D6A958B87686433C61E63D663AF657E8C294739F76A79F549DB616BBAA29
+// LINT_TAG 35E2F810A4F6DFF7B2AC1EE6C759F907F8D2B983A2E1AA7C9AFBB71064F6EF93
 'use strict';
 import $log from 'hlog';
 import LoginIdController from '../loginId.controller';
@@ -9,6 +9,7 @@ import {
     initGridStateStoring
 } from '../../../grid/grid.controller';
 import lodash from 'lodash';
+import { openSecurityGroupFindForm } from './../../../common/securityGroupFindForm/securityGroupFindForm.controller'
 
 class securityGroupListController extends LoginIdController {
     constructor(loginIdSecurityGroupListService, dataService, $state, loginIdDomain, $stateParams, $q, $scope, $location, $timeout) {
@@ -241,15 +242,21 @@ class securityGroupListController extends LoginIdController {
     }
 
     createNewSecurityGroup() {
-        const securityGroupName = prompt("Please enter the security group");
-        if (securityGroupName) {
+        angular.element('#securityGroupQuery').modal('show');
+        openSecurityGroupFindForm(this);
+    }
+
+    securityGroupFindFormGridClickOK(selectedRows) {
+        if(selectedRows != null && selectedRows[0] != null) {
             let securityGroup = {};
-            securityGroup.securityGroup = securityGroupName;
+            securityGroup.securityGroup = selectedRows[0].securityGroup;
             securityGroup.allowMaintainPublicGrids = false;
-            securityGroup.businessUnit = this.userData.businessUnit;
+            securityGroup.businessUnit = selectedRows[0].businessUnit;
+            securityGroup.securityDesc = this.vari[0][selectedRows[0].securityDesc] ? this.vari[0][selectedRows[0].securityDesc] : selectedRows[0].securityDesc;
             this.securityGroupGridData.push(securityGroup);
             this.domain.isEditMode = true;
         }
+        angular.element('#securityGroupQuery').modal('hide');
     }
 
     deleteSecurityGroup() {
