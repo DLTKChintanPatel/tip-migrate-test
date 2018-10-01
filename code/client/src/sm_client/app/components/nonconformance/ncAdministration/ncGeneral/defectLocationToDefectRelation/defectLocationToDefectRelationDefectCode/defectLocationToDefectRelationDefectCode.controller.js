@@ -1,4 +1,4 @@
-// LINT_TAG 89BF2D0D1C4A66DD9CB9727804EC1355E500E309B3644F749C5D5DD722F2A587
+// LINT_TAG 4E9F2173BAF6DF2BA29D3921B9A0DA56AE3471008889D9B732F53A146A0440CB
 'use strict';
 import $log from 'hlog';
 import defectLocationToDefectRelationController from '../defectLocationToDefectRelation.controller';
@@ -25,7 +25,7 @@ class defectLocationToDefectRelationDefectCodeController extends defectLocationT
 
         if (this.domain.defectLocationDefectData.length > 0) {
             this.defectLocationToDefectRelationGridData = this.domain.defectLocationDefectData;
-        }else{
+        } else {
             this.loadDefectLocationToDefectData();
         }
 
@@ -89,9 +89,9 @@ class defectLocationToDefectRelationDefectCodeController extends defectLocationT
                     angular.element('#defectLocationToDefectRelWarningModal').modal('show');
                 }
                 else {
-                    if(data.data.defectLocationDefectData){
+                    if (data.data.defectLocationDefectData) {
                         this.domain.defectLocationDefectData = data.data.defectLocationDefectData;
-                    }else{
+                    } else {
                         this.domain.defectLocationDefectData = [];
                     }
                     this.defectLocationToDefectRelationGridData = this.domain.defectLocationDefectData;
@@ -262,9 +262,9 @@ class defectLocationToDefectRelationDefectCodeController extends defectLocationT
         let superCustomizeColumns = gridConfig.customizeColumns;
         gridConfig.customizeColumns = (columns, refreshColumnOnly) => {
             superCustomizeColumns(columns);
-            if(refreshColumnOnly){
+            if (refreshColumnOnly) {
                 return;
-            } 
+            }
             $.each(columns, function (index, col) {
                 if (col.dataField === 'defectCode') {
                     col.cellTemplate = (container, options) => {
@@ -397,7 +397,9 @@ class defectLocationToDefectRelationDefectCodeController extends defectLocationT
                     if (data_.data.message == "ENTER_VALID_DEFECT_CODE") {
                         this.warningMessage = this.vari[0].ENTER_VALID_DEFECT_CODE;
                         angular.element('#defectLocationToDefectRelWarningModal').modal('show');
-                        this.loadDefectLocationToDefectData();
+                        if (this.oldRecord.gdefectLocRelPk != 0) {
+                            this.loadDefectLocationToDefectData();
+                        }
                     } else {
                         this.warningMessage = data_.data.message;
                         angular.element('#defectLocationToDefectRelWarningModal').modal('show');
