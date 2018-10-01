@@ -1,4 +1,4 @@
-// LINT_TAG C4296FB44402EEE9D424685A2396E0D53AD68F290134C61460C33053C0DC06D7
+// LINT_TAG 7C02D9CB9227C8BC13EC476D2CB994460E9EFDD184A1175FC19FDF8B60B295D8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,6 +7,7 @@
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
+import com.tiptech.tipqadatamodel.dto.BinLocationDTO;
 import com.tiptech.tipqadatamodel.dto.DefectCodeFindFormRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DefectCodeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FindAssigneeRequestDTO;
@@ -61,6 +62,7 @@ import com.tiptech.tipqaservices.dto.FactoryCodeListResponseDTO;
 import com.tiptech.tipqaservices.dto.FindAssigneeResponseDTO;
 import com.tiptech.tipqaservices.dto.FindFormInspectionSkillLevelRequestDTO;
 import com.tiptech.tipqaservices.dto.FindFormAltItemResponseDTO;
+import com.tiptech.tipqaservices.dto.FindFormBinLocationResponseDTO;
 import com.tiptech.tipqaservices.dto.FindFormCauseCodeResponseDTO;
 import com.tiptech.tipqaservices.dto.FindFormCountryCodeListRequestDTO;
 import com.tiptech.tipqaservices.dto.FindFormCountryCodeListResponseDTO;
@@ -91,6 +93,8 @@ import com.tiptech.tipqaservices.dto.GetProcessCodesResponseDTO;
 import com.tiptech.tipqaservices.dto.InspectionSkillLevelResponseDTO;
 import com.tiptech.tipqaservices.dto.LocationCodeRequestDTO;
 import com.tiptech.tipqaservices.dto.LocationCodeResponseListDTO;
+import com.tiptech.tipqaservices.dto.SecurityGroupFindFormRequestDTO;
+import com.tiptech.tipqaservices.dto.SecurityGroupFindFormResponseDTO;
 import com.tiptech.tipqaservices.service.FactoryService;
 import com.tiptech.tipqaservices.service.FracasIdentifierService;
 import com.tiptech.tipqaservices.service.LocationService;
@@ -125,6 +129,20 @@ public class LookupController {
     
     @Autowired
     private FracasIdentifierService fracasIdentifierService;
+    
+    @RequestMapping(value = "find/binLocationList", method = RequestMethod.PUT)
+    public @ResponseBody FindFormBinLocationResponseDTO findBinLocations(@RequestBody BinLocationDTO req) {
+        FindFormBinLocationResponseDTO response = null;
+        try {
+            response = lookupService.getBinLocationList(req);
+        } catch (Throwable e) {
+            System.out.println(req.toString());
+            logger.error(e.getMessage(), e);
+            response = new FindFormBinLocationResponseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
     
     @RequestMapping(value = "/find/correctiveAction", method = RequestMethod.PUT)
     public @ResponseBody FindFormCorrectiveActionListResponseDTO findCorrectiveActions(@RequestBody FindFormCorrectiveActionRequestDTO req) throws Exception{
@@ -837,4 +855,16 @@ public class LookupController {
         return response;
     }
     
+    @RequestMapping(value = "/find/securityGroup", method = RequestMethod.PUT)
+    public SecurityGroupFindFormResponseDTO fineSecurityGropus(@RequestBody SecurityGroupFindFormRequestDTO request) {
+        SecurityGroupFindFormResponseDTO response = null;
+        try {
+            response = lookupService.getSecurityGroups(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new SecurityGroupFindFormResponseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
 }

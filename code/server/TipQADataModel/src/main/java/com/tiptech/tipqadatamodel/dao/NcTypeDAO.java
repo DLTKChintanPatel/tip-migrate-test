@@ -6,6 +6,7 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.NcApprovals;
 import com.tiptech.tipqadatamodel.domain.NcType;
 import com.tiptech.tipqadatamodel.domain.NcTypeCaTypeRel;
 import com.tiptech.tipqadatamodel.domain.NcTypeHist;
@@ -118,6 +119,73 @@ public class NcTypeDAO extends BaseDAO {
         List<NcTypeHist> ncTypeHistList = cr.list(); 
         
         return ncTypeHistList;
+    }
+    
+    public List<NcApprovals> getNcApprovalsByType(String typeCode, String businessUnit){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(NcApprovals.class);
+        
+        cr.add(Restrictions.eq("ncType", typeCode));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        List<NcApprovals> ncApprovalsList = cr.list(); 
+        
+        return ncApprovalsList;
+    }
+    
+    public void updateSaveNcApproval(NcApprovals ncApproval, Boolean isNewRecord) throws Exception{
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+
+            if(isNewRecord){
+                session.save(ncApproval);
+            }
+            else{
+                session.update(ncApproval);
+            }
+
+            tx.commit();
+            session.close();
+        } catch (Exception e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            session.close();
+            throw e;
+        }
+    }
+    
+    public void deleteNcApproval(NcApprovals ncApproval) throws Exception{
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+            session.delete(ncApproval);
+            tx.commit();
+            session.close();
+        } catch (Exception e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            session.close();
+            throw e;
+        }
+    }
+    
+    public NcApprovals getNcApprovalsByTypeDispositionAndApprovalGrp(String typeCode, String businessUnit, String disposition, String approvalGroup){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(NcApprovals.class);
+        
+        cr.add(Restrictions.eq("ncType", typeCode));
+        cr.add(Restrictions.eq("disposition", disposition));
+        cr.add(Restrictions.eq("approvalGroup", approvalGroup));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        NcApprovals ncApprovals= (NcApprovals) cr.uniqueResult(); 
+        
+        return ncApprovals;
     }
         
     public List<NcType> getAvailableNcTypes(String businessUnit, Long ncQty, List<String> allowedTypes) throws Exception{

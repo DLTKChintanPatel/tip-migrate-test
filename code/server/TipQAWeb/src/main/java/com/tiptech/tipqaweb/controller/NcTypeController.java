@@ -6,9 +6,13 @@
  */
 package com.tiptech.tipqaweb.controller;
 
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.NcTypeCaRelationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcTypeCaRelationResponseDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqaservices.dto.CreateOrUpdateNcApprovalGroupRequestDTO;
+import com.tiptech.tipqaservices.dto.GetApprovalGroupByNcTypeListRequestDTO;
+import com.tiptech.tipqaservices.dto.GetDispositionCodeListResponseDTO;
 import com.tiptech.tipqaservices.dto.NcTypeHistoryListResponseDTO;
 import com.tiptech.tipqaservices.dto.NcTypeRequestDTO;
 import com.tiptech.tipqaservices.service.NcTypeService;
@@ -55,7 +59,60 @@ public class NcTypeController {
         try {
             if (aRequest != null && aRequest.validate()) {
                 response = ncTypeService.getNcTypeCaRelation(aRequest);
+    
+    @RequestMapping(value = "nc/getApprovalGroupByNcType", method = RequestMethod.PUT)
+    public @ResponseBody GetApprovalGroupByNcTypeListRequestDTO getApprovalGroupByNcType(@RequestBody NcTypeRequestDTO aRequest) {
+        GetApprovalGroupByNcTypeListRequestDTO response = null;
+        try {
+            if (aRequest != null && aRequest.validate()) {
+                response = ncTypeService.getApprovalGroupByNcType(aRequest);
             }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new GetApprovalGroupByNcTypeListRequestDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "nc/createUpdateDeleteNcApproval", method = RequestMethod.PUT)
+    public @ResponseBody BaseDTO createOrUpdateNcApproval(@RequestBody CreateOrUpdateNcApprovalGroupRequestDTO aRequest) {
+        BaseDTO response = null;
+        try {
+            response = ncTypeService.createOrUpdateNcApprovalGroup(aRequest);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new BaseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "nc/getDispositionCodeListForNcType", method = RequestMethod.PUT)
+    public @ResponseBody GetDispositionCodeListResponseDTO getDispositionCodeListForNcType(@RequestBody NcTypeRequestDTO aRequest) {
+        GetDispositionCodeListResponseDTO response = null;
+        try {
+            response = ncTypeService.getDispositionCodeListForNcType(aRequest);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new GetDispositionCodeListResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "nc/getNcTypeCaRelation", method = RequestMethod.PUT)
+    public @ResponseBody NcTypeCaRelationResponseDTO getNcTypeCaRelation(@RequestBody NcTypeCaRelationRequestDTO aRequest) {
+        NcTypeCaRelationResponseDTO response = null;
+        try {
+            if (aRequest != null && aRequest.validate()) {
+                response = ncTypeService.getNcTypeCaRelation(aRequest);
+            }
+
+
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new NcTypeCaRelationResponseDTO();

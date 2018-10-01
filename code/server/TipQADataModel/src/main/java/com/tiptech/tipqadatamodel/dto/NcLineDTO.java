@@ -1,3 +1,4 @@
+// LINT_TAG 8816A949BC89C2B50668CC9F661BD0DA401A265F18C09CEC90E1427A64B8AF41
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,6 +7,7 @@
 package com.tiptech.tipqadatamodel.dto;
 
 import java.math.BigDecimal;
+import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -32,6 +34,10 @@ public class NcLineDTO {
     private String modLinkFrom;
     private long modLinkSn;
     private List<String> serials;
+    
+    public NcLineDTO() {
+        this.serials = new ArrayList<>();
+    }
 
     public long getNcsn() {
         return ncsn;

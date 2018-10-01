@@ -1,4 +1,4 @@
-// LINT_TAG 8674965FF80581DB1F809D56195B839923486F6F8EF9BB41B43B52777DD4F5A5
+// LINT_TAG CE5A9187E6514D3BF4711098CC9E4B58BC69EC5F22718932E9351C108008DD60
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,6 +8,7 @@ package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GDefectCodes;
 import com.tiptech.tipqadatamodel.domain.GDefectLocRel;
+import com.tiptech.tipqadatamodel.domain.GFctryDfctRel;
 import com.tiptech.tipqadatamodel.domain.GProcessToDefectRel;
 import com.tiptech.tipqadatamodel.domain.NcTypDefCdRel;
 import com.tiptech.tipqadatamodel.domain.SnSetup;
@@ -115,6 +116,21 @@ public class DefectCodesDAO {
         cr.add(Restrictions.eq("RStatus", "A"));
         List<GDefectCodes> defectCodeForNcBasedonDefLoc = cr.list();   
         return defectCodeForNcBasedonDefLoc;
+    }
+    
+    public List<GDefectCodes> getDefectCodesBasedOnFactoryForNc(List<String> buList, String factoryCode){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GDefectCodes.class);
+        DetachedCriteria detachedCr = DetachedCriteria.forClass(GFctryDfctRel.class);
+        detachedCr.add(Restrictions.in("businessUnit", buList));
+        detachedCr.add(Restrictions.eq("factoryCode", factoryCode));
+        detachedCr.setProjection(Projections.projectionList().add(Projections.groupProperty("defectCode")));
+        cr.add(Subqueries.propertyIn("defectCode", detachedCr));
+        cr.add(Restrictions.eq("appliesToNc","T"));
+        cr.add(Restrictions.in("businessUnit", buList));
+        cr.add(Restrictions.eq("RStatus", "A"));
+        List<GDefectCodes> defectCodes = cr.list();   
+        return defectCodes;
     }
     
     public List<GDefectCodes> getDefectCodesSN(SnSetup snSetup, String operationCode, String masterBusinessUnit){
