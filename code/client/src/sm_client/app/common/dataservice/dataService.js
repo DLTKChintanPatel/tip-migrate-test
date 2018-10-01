@@ -1,4 +1,4 @@
-// LINT_TAG 53565DD71F4ACB4874BAA7C0F98CE96FFA877DEA5DDACC93133AECE8A41C9B7E
+// LINT_TAG B8F541E35A9372EC98385CF7BDB9AE6E510E48BAEB3B470BE6E24F8BA6D02ACD
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2112,7 +2112,7 @@ class DataService {
     createNcFromCreateNcForm ( params ) {
         return this.doPut( 'nc/createNcForViaCreateForm', params );
     }
-    
+
 
     //Source Inspection
 
@@ -2913,7 +2913,7 @@ class DataService {
         return this.doPut( '/getItemMasterOnHold', params );
     }
 
-    //Item master
+    //Item master 
     getItemMasterList(params){
         return this.doPut( 'itemMaster/getItemMasterList', params );
     }
@@ -3311,12 +3311,20 @@ class DataService {
     //     return this.doPut( 'dataCapture/activate', params );
     // }
 
-    getCustomElementsSavedData ( params ) {
-        return this.doPut( 'dataCapture/getSavedData', params );
+    getSavedCustomElementDataForSn ( params ) {
+        return this.doPut( 'sn/dataCapture/getSavedData', params );
     }
 
-    saveCustomElemenetsData ( params ) {
-        return this.doPut( 'dataCapture/saveData', params );
+    saveCustomElementDataForSn ( params ) {
+        return this.doPut( 'sn/dataCapture/saveData', params );
+    }
+
+    getSavedCustomElementDataForNc ( params ) {
+        return this.doPut( 'nc/dataCapture/getSavedData', params );
+    }
+
+    saveCustomElementDataForNc ( params ) {
+        return this.doPut( 'nc/dataCapture/saveData', params );
     }
 
     //Data segments
@@ -3768,7 +3776,7 @@ class DataService {
     saveUpdateWorkCenter( params ){
         return this.doPut( 'cm/updateSaveWorkCenter', params );
     }
-
+    
     getModuleSetupData(params) {
         return this.doPut('getmodulesetupdata', params);
     }
@@ -3807,11 +3815,11 @@ class DataService {
     getProgramCodeList( params ){
         return this.doPut( 'cm/getProgramCodeList', params );
     }
-
+    
     getAllBusinessUnitsDataForSecurityGroup(params){
         return this.doPut('getLoginIdSecurityGroupListAllBusinessUnitsData',params);
     }
-
+	
     getAuditTrailDataForSecurityGroup(params) {
         return this.doPut('getLoginIdSecurityGroupListAuditTrailData',params);
     }
@@ -3819,7 +3827,7 @@ class DataService {
     getSecurityGroupListDataForLoginId(params) {
         return this.doPut('getLoginIdSecurityGroupListData', params);
     }
-
+	
     saveLoginIdSecurityGroupListData(params) {
         return this.doPut('saveLoginIdSecurityGroupListData', params);
     }

@@ -1,4 +1,4 @@
-// LINT_TAG 79937F81F455EB21F060EEF095D9A20DED7D13628018FACFE3F9472C0275E562
+// LINT_TAG 68F1FC2F8200BBF8E04CCE2CC6295FC00C30CB27B2E0662AF05D3A33DEC3F9F1
 'use strict';
 import template from './ncProcessReportType.html!text';
 import controller from './ncProcessReportTypeState.controller';

@@ -1,4 +1,4 @@
-// LINT_TAG 26CE88C9EAD3A78A68D1D8EDE69DD6347A101A623EBC1DA06F9C4FF280BF7177
+// LINT_TAG F4DB1A7F38366886949DFCE0AB0BFDC13519EC846DAB4D067527E318E9950680
 'use strict';
 import $log from 'hlog';
 import ncEscalationController from '../ncEscalation.controller';
@@ -78,6 +78,7 @@ class ncEscalationQueryController extends ncEscalationController {
                     }
                     else {
                         this.domain.EscalationList = data.data.ncList;
+                        this.domain.selectedEscalation = null;
                         this.navigateToListTab();
                     }
                 });

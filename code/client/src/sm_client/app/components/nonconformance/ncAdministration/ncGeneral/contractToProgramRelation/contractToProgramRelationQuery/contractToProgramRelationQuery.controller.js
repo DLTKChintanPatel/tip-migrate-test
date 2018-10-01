@@ -1,4 +1,4 @@
-// LINT_TAG 53658B14808C408AE38AA2044A45E44B66331A4843CD9FCDA68F3C8C6EBD1544
+// LINT_TAG A87EEB195828A2583AC860BA7D2051035D94259167D0E17ED7CC7A9182620949
 'use strict';
 import $log from 'hlog';
 import contractToProgramRelationController from '../contractToProgramRelation.controller';
@@ -45,6 +45,7 @@ class contractToProgramRelationQueryController extends contractToProgramRelation
                 }
                 else {
                     this.domain.contractList = data.data.contractList;
+                    this.domain.selectedContract = null;
                     this.navigateToListTab();
                 }
             });

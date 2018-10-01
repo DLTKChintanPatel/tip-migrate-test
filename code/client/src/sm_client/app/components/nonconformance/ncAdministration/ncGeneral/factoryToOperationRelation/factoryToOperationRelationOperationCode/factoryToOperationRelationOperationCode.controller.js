@@ -1,4 +1,4 @@
-// LINT_TAG 4265BD04814FEE1B2188947AA4F3C24B1D2E0725CDD36335D6BA635645AA1AB7
+// LINT_TAG D1E8F1E5E99973FFEE3F0E27976EA1923224636170C0013F811A13F786C79CC0
 'use strict';
 import $log from 'hlog';
 import factoryToOperationRelationController from '../factoryToOperationRelation.controller';
@@ -25,7 +25,7 @@ class factoryToOperationRelationOperationCodeController extends factoryToOperati
 
         if (this.domain.factoryOperationData) {
             this.factoryToOperationRelationGridData = this.domain.factoryOperationData;
-        }else{
+        } else {
             this.loadFactoryToOperationData();
         }
 
@@ -89,9 +89,9 @@ class factoryToOperationRelationOperationCodeController extends factoryToOperati
                     angular.element('#factoryToOperationRelWarningModal').modal('show');
                 }
                 else {
-                    if(data.data.factoryOperationData.length > 0){
+                    if (data.data.factoryOperationData.length > 0) {
                         this.domain.factoryOperationData = data.data.factoryOperationData;
-                    }else{
+                    } else {
                         this.domain.factoryOperationData = [];
                     }
                     this.factoryToOperationRelationGridData = this.domain.factoryOperationData;
@@ -261,9 +261,9 @@ class factoryToOperationRelationOperationCodeController extends factoryToOperati
         let superCustomizeColumns = gridConfig.customizeColumns;
         gridConfig.customizeColumns = (columns, refreshColumnOnly) => {
             superCustomizeColumns(columns);
-            if(refreshColumnOnly){
+            if (refreshColumnOnly) {
                 return;
-            } 
+            }
             $.each(columns, function (index, col) {
                 if (col.dataField === 'operationCode') {
                     col.cellTemplate = (container, options) => {
@@ -312,7 +312,7 @@ class factoryToOperationRelationOperationCodeController extends factoryToOperati
 
         let findFormParams = {};
         findFormParams.appliesTo = [];
-        findFormParams.appliesTo.push( "APPLIES_TO_NC" );
+        findFormParams.appliesTo.push("APPLIES_TO_NC");
 
         this.multiSelectOperationFindForm = false;
         angular.element('#OperationFind').modal('show');
@@ -323,7 +323,7 @@ class factoryToOperationRelationOperationCodeController extends factoryToOperati
         angular.element('#OperationFind').modal('show');
         let findFormParams = {};
         findFormParams.appliesTo = [];
-        findFormParams.appliesTo.push( "APPLIES_TO_NC" );
+        findFormParams.appliesTo.push("APPLIES_TO_NC");
 
         this.multiSelectOperationFindForm = true;
         openOperationFindForm(this, findFormParams, true);
@@ -401,12 +401,13 @@ class factoryToOperationRelationOperationCodeController extends factoryToOperati
                     if (result.data.message == "ENTER_VALID_OPERATION_CODE") {
                         this.warningMessage = this.vari[0].ENTER_VALID_OPERATION_CODE;
                         angular.element('#factoryToOperationRelWarningModal').modal('show');
-                        this.loadFactoryToOperationData();
+                        if (this.oldRecord.gfactoryOperationRelPk != 0) {
+                            this.loadFactoryToOperationData();
+                        }
                     } else {
                         this.warningMessage = result.data.message;
                         angular.element('#factoryToOperationRelWarningModal').modal('show');
                     }
-
                 } else {
                     if (this.multiSelectOperationFindForm) {
                         this.relationDataEdited = false;

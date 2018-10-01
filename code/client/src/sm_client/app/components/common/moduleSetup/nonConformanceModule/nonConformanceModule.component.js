@@ -1,4 +1,4 @@
-// LINT_TAG 27CE6D8715EC85B6208B56AA6E83D230D10B7025C7F4D167DC584A1D70C1FD21
+// LINT_TAG A479FD8E6936DFBAFA53EE7CE6BDA626810840FF5A3CE55D64C3105FD9F75354
 'use strict';
 import template from './nonConformanceModule.html!text';
 import controller from './nonConformanceModule.controller';

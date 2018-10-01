@@ -1,4 +1,4 @@
-// LINT_TAG 3922BCA57297CBDB5F4E411216F0D06C02A98C907F87EA84D9AB410421BF1A57
+// LINT_TAG D0674FD1C602EF33F140527BD0912C39B80812C59D5268CF68D52CE407C305AC
 'use strict';
 import $log from 'hlog';
 import ncTaskPlanTemplateController from '../ncTaskPlanTemplate.controller';
@@ -26,7 +26,7 @@ class ncTaskPlanTemplateResultController extends ncTaskPlanTemplateController {
         }
         if (this.domain.taskPlanTemplateNameData.length > 0) {
             this.templateTaskCodeGridData = this.domain.taskPlanTemplateNameData;
-        }else{
+        } else {
             this.loadTaskCodeTemplateData();
         }
         this.gridListContainer = 'gridListContainer';
@@ -243,9 +243,9 @@ class ncTaskPlanTemplateResultController extends ncTaskPlanTemplateController {
     }
 
     modelClickYes() {
-        if(this.DeleteTaskCodeUpperData){
+        if (this.DeleteTaskCodeUpperData) {
             this.deleteTaskPlanUpperData();
-        }else{
+        } else {
             this.deleteTaskCode();
         }
     }
@@ -394,9 +394,9 @@ class ncTaskPlanTemplateResultController extends ncTaskPlanTemplateController {
         let superCustomizeColumns = gridConfig.customizeColumns;
         gridConfig.customizeColumns = (columns, refreshColumnOnly) => {
             superCustomizeColumns(columns);
-            if(refreshColumnOnly){
+            if (refreshColumnOnly) {
                 return;
-            } 
+            }
             $.each(columns, function (index, col) {
                 if (col.dataField === 'taskCode') {
                     col.cellTemplate = (container, options) => {
@@ -539,7 +539,9 @@ class ncTaskPlanTemplateResultController extends ncTaskPlanTemplateController {
                 if (result.data.message == "ENTER_VALID_TASK_CODE") {
                     this.warningMessage = this.vari[0].ENTER_VALID_TASK_CODE;
                     angular.element('#taskCodeDataWarningModal').modal('show');
-                    this.loadTaskCodeTemplateData();
+                    if (this.oldRecord.ncTaskPlanTemplateLowPk != 0) {
+                        this.loadTaskCodeTemplateData();
+                    }
                 } else {
                     this.warningMessage = result.data.message;
                     angular.element('#taskCodeDataWarningModal').modal('show');

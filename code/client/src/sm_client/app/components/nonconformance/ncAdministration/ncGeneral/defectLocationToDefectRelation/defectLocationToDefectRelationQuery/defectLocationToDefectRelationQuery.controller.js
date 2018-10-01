@@ -1,4 +1,4 @@
-// LINT_TAG 443F21F0CDD72103B42197D1FC0A2BC3F6CCEAB21BD86CE4AC9EF9995417AFF1
+// LINT_TAG D30F04F29310BD034993DD61DDA262B147A46072747DA9EC794C505E7F7CE4E6
 'use strict';
 import $log from 'hlog';
 import defectLocationToDefectRelationController from '../defectLocationToDefectRelation.controller';
@@ -45,6 +45,7 @@ class defectLocationToDefectRelationQueryController extends defectLocationToDefe
                 }
                 else {
                     this.domain.defectLocationList = data.data.defectLocationList;
+                    this.domain.selectedDefectLocation = null;
                     this.navigateToListTab();
                 }
             });

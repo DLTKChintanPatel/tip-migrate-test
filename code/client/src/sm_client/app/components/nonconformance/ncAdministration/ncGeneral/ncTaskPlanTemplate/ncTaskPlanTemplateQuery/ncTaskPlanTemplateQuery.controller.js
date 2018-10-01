@@ -1,3 +1,4 @@
+// LINT_TAG 20A7498F37337EF4C1C80F5225B73FE8043DECBA29BEF549124BC7FBA780C161
 'use strict';
 import $log from 'hlog';
 import ncTaskPlanTemplateController from '../ncTaskPlanTemplate.controller';
@@ -46,6 +47,7 @@ class ncTaskPlanTemplateQueryController extends ncTaskPlanTemplateController {
                 }
                 else {
                     this.domain.templateNameList = data.data.templateNameList;
+                    this.domain.selectedTemplateName = null;
                     this.navigateToListTab();
                 }
             });
