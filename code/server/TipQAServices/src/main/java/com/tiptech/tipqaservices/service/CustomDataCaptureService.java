@@ -1,4 +1,4 @@
-// LINT_TAG D6ECB536643232308BA72F7786B870C15207303C1A8D2C8135670402CE52AC4E
+// LINT_TAG 122D10600EDB4D763DB8AB6418E5A867C277445CA9D7D68E5777E31AEFAD0A71
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -371,7 +371,7 @@ public class CustomDataCaptureService {
         boolean success = true;
         if(req.getCustomElementsData() != null && !req.getCustomElementsData().isEmpty()) {
             List<CustomElementDataDTO> customElementData = req.getCustomElementsData();
-            success = this.saveCustomElementData(customElementData, req.getLoginId(), req.getModuleSn(), req.getWorkOrder(), req.getWorkCenter(), req.getOperationCode(), req.getStepOrder(), req.getOperationStatus(), req.getPartNumber(), req.getModuleType(), req.getBusinessUnit());
+            success = this.saveCustomElementData(customElementData, req.getLoginId(), req.getModuleSn(), req.getWorkOrder(), req.getWorkCenter(), req.getOperationCode(), req.getStepOrder(), req.getOperationStatus(), req.getPartNumber(), req.getModuleType(), req.getBusinessUnit(), req.getModuleFk(), req.getModuleRev());
         }
         response.setSuccess(success);
         return response;
@@ -596,9 +596,29 @@ public class CustomDataCaptureService {
         
     }
     
-    public boolean saveCustomElementData(List<CustomElementDataDTO> elementDataList, String whoModified, long moduleSn, String workOrder, String workCenter, String operationCode, long stepOrder, String operationStatus, String partNumber, String moduleType, String businessUnit) throws Exception {
+    public boolean saveCustomElementData(List<CustomElementDataDTO> elementDataList, String whoModified, long moduleSn, String workOrder, String workCenter, String operationCode, long stepOrder, String operationStatus, String partNumber, String moduleType, String businessUnit, long operationPk, long operationRev) throws Exception {
         boolean success = true;
         
+        //Check for locked revisions of element
+        List<GUiElementsRevisions> elementsSavedRevisionList = new ArrayList();
+        if(moduleSn != 0 && !StringHelper.isNullorEmpty(businessUnit)) {
+            elementsSavedRevisionList = customElementDao.getAllElementsPkByModuleSn(moduleSn, businessUnit);
+        }
+        if(elementsSavedRevisionList.isEmpty()) {
+            //Lock custom element revisions if not done already
+            CustomElementGetRequestDTO customElementRequest = new CustomElementGetRequestDTO();
+            customElementRequest.setModuleFk(operationPk);
+            customElementRequest.setModuleRev(operationRev);
+            customElementRequest.setModuleName("SN");
+            CustomElementGetResponseDTO customElements = this.getElementsByCustomRecord(customElementRequest); 
+            if(!customElements.getElements().isEmpty()) {
+                for(int i=0; i<customElements.getElements().size(); i++){
+                    GUiElementsRevisions elementRev = new GUiElementsRevisions("SN", moduleSn, customElements.getElements().get(i).getElementId(), customElements.getElements().get(i).getGUiElementsPk(), customElements.getElements().get(i).getRevision(), businessUnit);
+                    customElementDao.saveOrUpdateElementRevision(elementRev);
+                }
+            }
+        }
+                
         moduleType = (StringUtils.isEmpty(moduleType) ? "SN" : moduleType);
         List<ConditionalFormat> formatConditions = conditionalFormatDAO.getEnabledList(whoModified, moduleType);
         Iterator iter = formatConditions.iterator();

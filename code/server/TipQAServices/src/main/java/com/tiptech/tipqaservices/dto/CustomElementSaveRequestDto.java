@@ -1,4 +1,4 @@
-// LINT_TAG 70BCB2DF2D03A19E63C94EB182C2B3EFE28CE1D1A3EF1BDF4F33266AC7189F4F
+// LINT_TAG EDD0DAAA33EC56213581ADB421A1E34EF4DB93DAE924F5AA5DA8D035EE579BCE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -25,6 +25,8 @@ public class CustomElementSaveRequestDto extends BaseDTO {
     private String partNumber;
     private String moduleType;
     private String businessUnit;
+    private long moduleFk;
+    private long moduleRev;
 
     public List<CustomElementDataDTO> getCustomElementsData() {
         return customElementsData;
@@ -112,6 +114,22 @@ public class CustomElementSaveRequestDto extends BaseDTO {
 
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
+    }
+
+    public long getModuleFk() {
+        return moduleFk;
+    }
+
+    public void setModuleFk(long moduleFk) {
+        this.moduleFk = moduleFk;
+    }
+
+    public long getModuleRev() {
+        return moduleRev;
+    }
+
+    public void setModuleRev(long moduleRev) {
+        this.moduleRev = moduleRev;
     }
     
     public boolean validate() throws Exception {
