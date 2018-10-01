@@ -1,4 +1,4 @@
-// LINT_TAG 4F1D9CCCE75E438190CA372E47BF4D271D4BD42199A1E6C7ACA9D1166A48A4E
+// LINT_TAG 1105B2FDA0281302E91595D763128A7022593A597E958E0A195ADEF8E7868D06
 'use strict';
 import $log from 'hlog';
 import projectToNcrApprovalRelationController from '../projectToNcrApprovalRelation.controller';
@@ -396,7 +396,9 @@ class projectToNcrApprovalRelationResultController extends projectToNcrApprovalR
                     if (result.data.message == "ENTER_VALID_LOGIN_ID") {
                         this.warningMessage = this.vari[0].ENTER_VALID_LOGIN_ID;
                         angular.element('#projectToNcrApprovalRelWarningModal').modal('show');
-                        this.loadProjectToNcrApprovalData();
+                        if(this.oldRecord.ncProLogPk != 0){
+                            this.loadProjectToNcrApprovalData();
+                        }    
                     } else {
                         this.warningMessage = result.data.message;
                         angular.element('#projectToNcrApprovalRelWarningModal').modal('show');

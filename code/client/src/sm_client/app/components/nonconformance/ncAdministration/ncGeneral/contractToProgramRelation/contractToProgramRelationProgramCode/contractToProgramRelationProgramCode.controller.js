@@ -1,4 +1,4 @@
-// LINT_TAG 84BE386FAEB13C7671818D02838A3D5827CE4D74ACB9D78E22F54FF93CBD5229
+// LINT_TAG 486BF8FF8CB628712EF0D192C78116D90C3A25BC9101EDF0CD8DA34452CCCE51
 'use strict';
 import $log from 'hlog';
 import contractToProgramRelationController from '../contractToProgramRelation.controller';
@@ -9,7 +9,7 @@ import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, getQueryConfi
 class contractToProgramRelationProgramCodeController extends contractToProgramRelationController {
     constructor(contractToProgramRelationProgramCodeService, dataService, $state, contracttoprogramrelationdomain, $stateParams, $q, $scope, $compile, $timeout) {
         super('contractToProgramRelationProgramCode', dataService, contracttoprogramrelationdomain, contractToProgramRelationProgramCodeService, $state, $stateParams, $q, $scope, $timeout);
-        
+
         this.dataService = dataService;
         this.scope = $scope;
         this.$compile = $compile;
@@ -25,7 +25,7 @@ class contractToProgramRelationProgramCodeController extends contractToProgramRe
 
         if (this.domain.contractProgramData.length > 0) {
             this.contractToProgramRelationGridData = this.domain.contractProgramData;
-        }else{
+        } else {
             this.loadContractToProgramData();
         }
 
@@ -89,9 +89,9 @@ class contractToProgramRelationProgramCodeController extends contractToProgramRe
                     angular.element('#contractToProgramRelWarningModal').modal('show');
                 }
                 else {
-                    if(data.data.contractProgramData){
+                    if (data.data.contractProgramData) {
                         this.domain.contractProgramData = data.data.contractProgramData;
-                    }else{
+                    } else {
                         this.domain.contractProgramData = [];
                     }
                     this.contractToProgramRelationGridData = this.domain.contractProgramData;
@@ -262,9 +262,9 @@ class contractToProgramRelationProgramCodeController extends contractToProgramRe
         let superCustomizeColumns = gridConfig.customizeColumns;
         gridConfig.customizeColumns = (columns, refreshColumnOnly) => {
             superCustomizeColumns(columns);
-            if(refreshColumnOnly){
+            if (refreshColumnOnly) {
                 return;
-            } 
+            }
             $.each(columns, function (index, col) {
                 if (col.dataField === 'programCode') {
                     col.cellTemplate = (container, options) => {
@@ -364,7 +364,7 @@ class contractToProgramRelationProgramCodeController extends contractToProgramRe
                     exists = true;
                     break;
                 }
-                
+
             }
             if (!exists) {
                 var ContractProgramRel = {
@@ -399,7 +399,9 @@ class contractToProgramRelationProgramCodeController extends contractToProgramRe
                     if (result.data.message == "ENTER_VALID_PROGRAM_CODE") {
                         this.warningMessage = this.vari[0].ENTER_VALID_PROGRAM_CODE;
                         angular.element('#contractToProgramRelWarningModal').modal('show');
-                        this.loadContractToProgramData();
+                        if (this.oldRecord.gcontractProgramRelPk != 0) {
+                            this.loadContractToProgramData();
+                        }
                     } else {
                         this.warningMessage = result.data.message;
                         angular.element('#contractToProgramRelWarningModal').modal('show');

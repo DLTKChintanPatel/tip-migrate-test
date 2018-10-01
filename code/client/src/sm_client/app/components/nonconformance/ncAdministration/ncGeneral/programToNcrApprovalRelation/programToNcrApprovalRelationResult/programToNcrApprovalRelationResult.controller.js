@@ -1,4 +1,4 @@
-// LINT_TAG 9F79C4B2E8972CB24D5CC48FF8B3B0590549DA87375C4F4757DCC8B59BB7C5B3
+// LINT_TAG C4376159D717089752EF78F5EEBCD19C41E90C9B74B69522115DC753DEF4EC55
 'use strict';
 import $log from 'hlog';
 import programToNcrApprovalRelationController from '../programToNcrApprovalRelation.controller';
@@ -25,7 +25,7 @@ class programToNcrApprovalRelationResultController extends programToNcrApprovalR
 
         if (this.domain.programCodeNcrApprovalData.length > 0) {
             this.programToNcrApprovalRelationGridData = this.domain.programCodeNcrApprovalData;
-        }else{
+        } else {
             this.loadProgramToNcrApprovalData();
         }
 
@@ -89,11 +89,11 @@ class programToNcrApprovalRelationResultController extends programToNcrApprovalR
                     angular.element('#programToNcrApprovalRelWarningModal').modal('show');
                 }
                 else {
-                    if(data.data.programNcrApprovalData){
+                    if (data.data.programNcrApprovalData) {
                         this.domain.programCodeNcrApprovalData = data.data.programNcrApprovalData;
-                    }else{
+                    } else {
                         this.domain.programCodeNcrApprovalData = [];
-                    }  
+                    }
                     this.programToNcrApprovalRelationGridData = this.domain.programCodeNcrApprovalData;
                     getGridInstance(this.gridListContainer).refresh();
                 }
@@ -261,9 +261,9 @@ class programToNcrApprovalRelationResultController extends programToNcrApprovalR
         let superCustomizeColumns = gridConfig.customizeColumns;
         gridConfig.customizeColumns = (columns, refreshColumnOnly) => {
             superCustomizeColumns(columns);
-            if(refreshColumnOnly){
+            if (refreshColumnOnly) {
                 return;
-            } 
+            }
             $.each(columns, function (index, col) {
                 if (col.dataField === 'loginid') {
                     col.cellTemplate = (container, options) => {
@@ -396,7 +396,9 @@ class programToNcrApprovalRelationResultController extends programToNcrApprovalR
                     if (result.data.message == "ENTER_VALID_LOGIN_ID") {
                         this.warningMessage = this.vari[0].ENTER_VALID_LOGIN_ID;
                         angular.element('#programToNcrApprovalRelWarningModal').modal('show');
-                        this.loadProgramToNcrApprovalData();
+                        if (this.oldRecord.ncProgramToLoginPk != 0) {
+                            this.loadProgramToNcrApprovalData();
+                        }
                     } else {
                         this.warningMessage = result.data.message;
                         angular.element('#programToNcrApprovalRelWarningModal').modal('show');

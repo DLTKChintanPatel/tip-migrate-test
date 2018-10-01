@@ -1,4 +1,4 @@
-// LINT_TAG C1C2C8D6F13445C8C5E5C6EF7F8B73256FC6E4FC0BD9934A06C9726542182A4E
+// LINT_TAG 2E0B84F9975ADABEF65DB23E3380DE6432EB8F223AA14AA9043758089BC6262A
 'use strict';
 import $log from 'hlog';
 import factoryToDefectRelationController from '../factoryToDefectRelation.controller';
@@ -25,7 +25,7 @@ class factoryToDefectRelationDefectCodeController extends factoryToDefectRelatio
 
         if (this.domain.factoryCodeDefectData.length > 0) {
             this.factoryToDefectRelationGridData = this.domain.factoryCodeDefectData;
-        }else{
+        } else {
             this.loadFactoryToDefectData();
         }
 
@@ -89,9 +89,9 @@ class factoryToDefectRelationDefectCodeController extends factoryToDefectRelatio
                     angular.element('#factoryCodeToDefectRelWarningModal').modal('show');
                 }
                 else {
-                    if(data.data.factoryCodeDefectData){
+                    if (data.data.factoryCodeDefectData) {
                         this.domain.factoryCodeDefectData = data.data.factoryCodeDefectData;
-                    }else{
+                    } else {
                         this.domain.factoryCodeDefectData = [];
                     }
                     this.factoryToDefectRelationGridData = this.domain.factoryCodeDefectData;
@@ -261,9 +261,9 @@ class factoryToDefectRelationDefectCodeController extends factoryToDefectRelatio
         let superCustomizeColumns = gridConfig.customizeColumns;
         gridConfig.customizeColumns = (columns, refreshColumnOnly) => {
             superCustomizeColumns(columns);
-            if(refreshColumnOnly){
+            if (refreshColumnOnly) {
                 return;
-            } 
+            }
             $.each(columns, function (index, col) {
                 if (col.dataField === 'defectCode') {
                     col.cellTemplate = (container, options) => {
@@ -399,7 +399,9 @@ class factoryToDefectRelationDefectCodeController extends factoryToDefectRelatio
                     if (result.data.message == "ENTER_VALID_DEFECT_CODE") {
                         this.warningMessage = this.vari[0].ENTER_VALID_DEFECT_CODE;
                         angular.element('#factoryCodeToDefectRelWarningModal').modal('show');
-                        this.loadFactoryToDefectData();
+                        if (this.oldRecord.gFctryDfctRelPk != 0) {
+                            this.loadFactoryToDefectData();
+                        }
                     } else {
                         this.warningMessage = result.data.message;
                         angular.element('#factoryCodeToDefectRelWarningModal').modal('show');
