@@ -2,6 +2,7 @@
     <div id="ncListNav" class="white-bk">
         <div class="row margin-btn-rows" style="margin-left: 0px;margin-right: 0px">
             <div class="pull-right">
+                <button class="btn btn-sm btn-primary" type="button" name="button" ng-if="vm.createNcRecCopyAllowed()" ng-click="vm.createNcRecCopy()" >{{vm.vari[0].COPY_NC}}</button>
                 <button class="btn btn-sm btn-primary" type="button" name="button" ng-disabled="vm.checkOutDisabled()" ng-click="vm.checkOutSelected()" >{{vm.vari[0].CHECK_OUT}}</button>
                 <button class="btn btn-sm btn-primary" type="button" name="button" ng-disabled="vm.checkInDisabled()" ng-click="vm.checkInSelected()">{{vm.vari[0].CHECK_IN}}</button>
                 <button class="btn btn-sm btn-primary" type="button" name="button" ng-disabled="vm.checkInDisabled()" ng-click="vm.releaseSelected()">{{vm.vari[0].RELEASE}}</button>
@@ -82,3 +83,5 @@
 </tippivotgrid>
 
 <tipinfodrilldownform lang='vm.vari[0]' pagescope='vm'></tipinfodrilldownform>
+
+<tipcopymultincform lang='vm.vari[0]' pagescope='vm'></tipcopymultincform>

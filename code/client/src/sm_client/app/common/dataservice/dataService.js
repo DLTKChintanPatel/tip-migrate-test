@@ -1,4 +1,4 @@
-// LINT_TAG 4C1D403AB206E4A26CF0D97B500AC059795756356C718AA8277EE9A95ACA7BD0
+// LINT_TAG 7201EA85C8BF152ED006FC44BF047AD17D2039A7012CC6F00A1AFB081B4467E4
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -713,6 +713,10 @@ class DataService {
         return this.doPut( 'Nonconformances/Create', request );
     }
 
+    ncMultiCreate(request) {
+        return this.doPut('nc/multicreate', request);
+    }
+
     //@RequestMapping(value = "/Nonconformances/Update", method = RequestMethod.PUT)
     //public @ResponseBody NonconformanceDTO updateNonconformance(@RequestBody NonconformanceDTO aRequest) {
     nonconformanceUpdate ( request, cleanup ) {
@@ -725,7 +729,7 @@ class DataService {
 
     //@RequestMapping(value = "/Nonconformances/Get", method = RequestMethod.PUT)
     //public @ResponseBody NonconformanceDTO getNonconformance(@RequestBody NonconformanceGetRequestDTO aRequest) {
-    getNonConformances ( request ) {
+    getNonConformance ( request ) {
         return this.doPut( 'Nonconformances/Get', request );
     }
 
@@ -1941,6 +1945,14 @@ class DataService {
 
     getDefectCodeBasedOnDefLocationForNc ( params ) {
         return this.doPut( 'nc/getDefectCodeBasedOnDefLocationForNc', params );
+    }
+
+    getDefectCodeBasedOnFactoryForNc(params) {
+        return this.doPut('nc/getDefectCodeBasedOnFactoryForNc', params);
+    }
+
+    getDefectCodeBasedOnType(params) {
+        return this.doPut('nc/getDefectCodes', params);
     }
 
     validateSerialAllotment ( params ) {
@@ -3923,6 +3935,10 @@ class DataService {
     saveEscalationData( params ){
         return this.doPut( 'ncGeneral/saveEscalationData', params );
     }
+    findBinLocList(params) {
+        return this.doPut('find/binLocationList', params);
+    }
+
     static factory ( $q, $http, restService ) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService( $q, $http, restService );
