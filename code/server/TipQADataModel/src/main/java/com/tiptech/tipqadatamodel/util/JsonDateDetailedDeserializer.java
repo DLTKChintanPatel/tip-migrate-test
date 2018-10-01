@@ -1,3 +1,4 @@
+// LINT_TAG 3C6C16B264F5D59D385BB32C2EC1E5E5BCD8F588973D27597EF80098E01B742F
 package com.tiptech.tipqadatamodel.util;
 
 import java.io.IOException;
@@ -10,8 +11,6 @@ import com.fasterxml.jackson.core.JsonParser;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.DeserializationContext;
 import com.fasterxml.jackson.databind.JsonDeserializer;
-import java.time.LocalDate;
-import java.time.format.DateTimeFormatter;
 import org.springframework.stereotype.Component;
 
 /**
@@ -21,7 +20,7 @@ import org.springframework.stereotype.Component;
 
 @Component(value = "JsonDateDetailedDeserializer")
 public class JsonDateDetailedDeserializer extends JsonDeserializer<Date>{
-    private static final DateFormat dateFormat = new SimpleDateFormat("MM/dd/yyyy HH:mm:ss.SSS");
+    private static final DateFormat dateFormat = new SimpleDateFormat("MM/dd/yyyy HH:mm:ss");
     @Override
     public Date deserialize(JsonParser jsonParser, DeserializationContext deserializationContext) throws IOException, JsonProcessingException {
         try {

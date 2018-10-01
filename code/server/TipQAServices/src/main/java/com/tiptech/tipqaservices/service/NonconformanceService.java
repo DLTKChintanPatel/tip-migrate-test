@@ -1,10 +1,11 @@
-// LINT_TAG AF5909E16C946A4F2E171A97DD7FADF1E229E51C1791AA3BE874945CB70EB087
+// LINT_TAG 856055DB19EAB22C8179F3D3F6756C3A5EE5F7C8A261336DBC922ACA9475DC55
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.ContractDAO;
 import com.tiptech.tipqadatamodel.dao.CorrectiveActionDAO;
+import com.tiptech.tipqadatamodel.dao.CustomElementDAO;
 import com.tiptech.tipqadatamodel.dao.DefectCodesDAO;
 import com.tiptech.tipqadatamodel.dao.DispositionCodesDAO;
 import com.tiptech.tipqadatamodel.dao.DefectLocationDAO;
@@ -46,6 +47,7 @@ import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GPartCriticality;
 import com.tiptech.tipqadatamodel.domain.GProcessCodes;
 import com.tiptech.tipqadatamodel.domain.GProgramProjectRel;
+import com.tiptech.tipqadatamodel.domain.GUiElementsRevisions;
 import com.tiptech.tipqadatamodel.domain.GVendor;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
@@ -117,6 +119,8 @@ import com.tiptech.tipqaservices.dto.ApprovalGroupResponseDTO;
 import com.tiptech.tipqaservices.dto.BaseNonconformanceDTO;
 import com.tiptech.tipqaservices.dto.CauseCodeListResponseDTO;
 import com.tiptech.tipqaservices.dto.CheckModifyDTO;
+import com.tiptech.tipqaservices.dto.CustomElementGetRequestDTO;
+import com.tiptech.tipqaservices.dto.CustomElementGetResponseDTO;
 import com.tiptech.tipqaservices.dto.DefectCodeResponseDTO;
 import com.tiptech.tipqaservices.dto.DefectLocationResponseDTO;
 import com.tiptech.tipqaservices.dto.DispositionCodeResponseDTO;
@@ -315,7 +319,13 @@ public class NonconformanceService {
 
     @Autowired
     private RiTransactDAO riTransactDAO;
+    
+    @Autowired
+    private CustomDataCaptureService customDataCaptureService;
 
+    @Autowired
+    private CustomElementDAO customElementDao;
+    
     @Autowired
     InspectionUtilService inspectionUtilService;
     
@@ -2221,6 +2231,22 @@ public class NonconformanceService {
                 }
 
                 req.setNonconformance(ncRecord);
+                
+                if(req.isIsNcCreating()) {
+                    //Lock custom element revisions
+                    CustomElementGetRequestDTO customElementRequest = new CustomElementGetRequestDTO();
+                    customElementRequest.setModuleFk(ncType.getNcTypePk());
+                    customElementRequest.setModuleRev(ncType.getTypeRev());
+                    customElementRequest.setModuleName("NC");
+                    //Get all elements regardless of screen name
+                    CustomElementGetResponseDTO customElementsForForOtherScreen = customDataCaptureService.getElementsByCustomRecord(customElementRequest); 
+                    if(!customElementsForForOtherScreen.getElements().isEmpty()) {
+                        for(int i=0; i<customElementsForForOtherScreen.getElements().size(); i++){
+                            GUiElementsRevisions elementRev = new GUiElementsRevisions("NC", ncRecord.getNcsn(), customElementsForForOtherScreen.getElements().get(i).getElementId(), customElementsForForOtherScreen.getElements().get(i).getGUiElementsPk(), customElementsForForOtherScreen.getElements().get(i).getRevision(), ncRecord.getBusinessUnit());
+                            customElementDao.saveOrUpdateElementRevision(elementRev);
+                        }
+                    }
+                }
             }
         }else{
             req.setMessage(PropertyUtil.getString("CATYPE_CAREVESION_CASUPPLIER_NOT_BE_BLANK"));

@@ -1,4 +1,4 @@
-// LINT_TAG 7CD4721E4EBE5C77A98B93C769A961C825A29CB9B3A040ED70B0933829398F8C
+// LINT_TAG C4CDE56D00390AFE4E13A994BBD35456F6B658D5EC1E7979FDACC8E1F554C783
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -26,6 +26,9 @@ import com.tiptech.tipqaservices.dto.DataSegmentAuditTrailDTO;
 import com.tiptech.tipqaservices.dto.EnableCustomDataCaptureRequestDTO;
 import com.tiptech.tipqaservices.dto.FindCustomElementsRequestDTO;
 import com.tiptech.tipqaservices.dto.FindCustomElementsResponseDTO;
+import com.tiptech.tipqaservices.dto.NcCustomDataGetRequestDTO;
+import com.tiptech.tipqaservices.dto.NcCustomDataGetResponseDTO;
+import com.tiptech.tipqaservices.dto.NcCustomDataSaveRequestDTO;
 import com.tiptech.tipqaservices.service.CustomDataCaptureService;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -89,12 +92,12 @@ public class CustomDataCaptureController {
         return response;
     }
     
-    @RequestMapping(value = "/dataCapture/getSavedData", method = RequestMethod.PUT)
-    public @ResponseBody CustomElementGetSaveDataResponseDTO getSavedData(@RequestBody CustomElementGetSaveDataRequestDTO request) {
+    @RequestMapping(value = "sn/dataCapture/getSavedData", method = RequestMethod.PUT)
+    public @ResponseBody CustomElementGetSaveDataResponseDTO getSavedCustomElementDataForSn(@RequestBody CustomElementGetSaveDataRequestDTO request) {
         CustomElementGetSaveDataResponseDTO response = null;
         try {
             if(request != null && request.validate()){
-                response = customDataCaptureService.getSavedData(request);
+                response = customDataCaptureService.getSnCustomElementsData(request);
             }
         } catch (Exception e) {
             response = new CustomElementGetSaveDataResponseDTO();
@@ -103,13 +106,43 @@ public class CustomDataCaptureController {
         }
         return response;
     }
-    
-    @RequestMapping(value = "/dataCapture/saveData", method = RequestMethod.PUT)
-    public @ResponseBody CustomElementSaveResponseDTO saveElementData(@RequestBody CustomElementSaveRequestDto request) {
+
+    @RequestMapping(value = "sn/dataCapture/saveData", method = RequestMethod.PUT)
+    public @ResponseBody CustomElementSaveResponseDTO saveCustomElementDataForSn(@RequestBody CustomElementSaveRequestDto request) {
         CustomElementSaveResponseDTO response = null;
         try {
             if(request != null && request.validate()){
-                response = customDataCaptureService.saveElementData(request);
+                response = customDataCaptureService.saveSnCustomData(request);
+            }
+        } catch (Throwable e) {
+            response = new CustomElementSaveResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "nc/dataCapture/getSavedData", method = RequestMethod.PUT)
+    public @ResponseBody NcCustomDataGetResponseDTO getSavedCustomElementDataForNc(@RequestBody NcCustomDataGetRequestDTO request) {
+        NcCustomDataGetResponseDTO response = null;
+        try {
+            if(request != null && request.validate()){
+                response = customDataCaptureService.getNcCustomElementsData(request);
+            }
+        } catch (Exception e) {
+            response = new NcCustomDataGetResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "nc/dataCapture/saveData", method = RequestMethod.PUT)
+    public @ResponseBody CustomElementSaveResponseDTO saveCustomElementDataForNc(@RequestBody NcCustomDataSaveRequestDTO request) {
+        CustomElementSaveResponseDTO response = null;
+        try {
+            if(request != null && request.validate()){
+                response = customDataCaptureService.saveNcCustomData(request);
             }
         } catch (Throwable e) {
             response = new CustomElementSaveResponseDTO();
