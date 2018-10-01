@@ -69,6 +69,22 @@ public class LocationDAO extends BaseDAO{
         return locationCodes;     
     }
     
+    public GLocationCodes getLocationCodeByModule(List<String> businessUnits, String module, String locateCode) {
+        Session session = sessionFactory.getCurrentSession();
+
+        Criteria cr = session.createCriteria(GLocationCodes.class);
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+        cr.add(Restrictions.eq("RStatus", "A"));
+        cr.add(Restrictions.eq("locateCode", locateCode));
+        
+        if(!StringHelper.isNullorEmpty(module)){
+            cr.add(Restrictions.eq(StringHelper.formatAppliesTo(module), "T"));
+        }
+        
+        GLocationCodes locationCodes = (GLocationCodes) cr.uniqueResult();
+        return locationCodes;     
+    }
+    
      public List<GLocationCodes> getLocationCodesBasedOnModule(List<String> businessUnits, String module) {
         Session session = sessionFactory.getCurrentSession();
 

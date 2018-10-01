@@ -1,3 +1,4 @@
+// LINT_TAG 6A5A060A39660E742599D9D13F8B62B21106CA833EDA527483483C9F4C7403FD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -55,7 +56,7 @@ public class GCauseCodesDAO {
      public List<GCauseCodes> getCauseCodesForNc(List<String> businessUnitList, String ncType, String useNcToCc){
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GCauseCodes.class);
-        if(useNcToCc.equalsIgnoreCase("T")){
+        if ("T".equalsIgnoreCase(useNcToCc)){
             DetachedCriteria detachedCr = DetachedCriteria.forClass(NcTypeCcCdRel.class);
             detachedCr.add(Restrictions.in("businessUnit", businessUnitList));
             detachedCr.add(Restrictions.eq("ncType", ncType));

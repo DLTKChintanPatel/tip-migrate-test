@@ -1,4 +1,4 @@
-// LINT_TAG 89F7D4ADC0A6E92F68F664D4DDB3E7D720C5AC38ECF1CA3DF9953EAA30E861D9
+// LINT_TAG 6B05C85FCFCCC7EB7B1C479847052323FBD3C66E0CA42276D3F01192DBCBC41A
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcIdSupplierRel;
@@ -112,7 +112,14 @@ public class SecurityDAO extends BaseDAO {
         SQLQuery query = session.createSQLQuery(sb.toString());
         query.addEntity(AcSecurityGroup.class);
         query.setParameter("BUSINESS_UNIT", businessUnit);
-        List securityGroups = query.list();
+        List<AcSecurityGroup> securityGroups = (List<AcSecurityGroup>) query.list();
+        String secGroupDesc = null;
+        for(AcSecurityGroup securityGroup: securityGroups){
+            secGroupDesc = securityGroup.getSecurityDesc();
+            if(secGroupDesc != null) {
+                securityGroup.setSecurityDesc(StringHelper.removeSymbolsAndReplaceSpaceWithUnderScore(secGroupDesc));
+            }
+        }
         return securityGroups;
     }
     
@@ -147,7 +154,7 @@ public class SecurityDAO extends BaseDAO {
         sb.append("AND MNU.MENU_TYPE in ('T','F') ");
         sb.append("AND (MA.ACCESS_TYPE in ('E','V')) ");
         //Add new modules as we go long in WEB
-        sb.append("AND (MA.MODULE_TYPE in ('SR', 'PS', 'AM', 'IP', 'CA', 'NC', 'RI','SFE', 'SN', 'MD')) ");
+        sb.append("AND (MA.MODULE_TYPE in ('GT', 'CH', 'DM', 'SR', 'PS', 'AM', 'IP', 'CA', 'NC', 'RI','SFE', 'SN', 'MD', 'AC')) ");
         sb.append("AND (MNU.MENU_ITEM IS NOT NULL) ");
         sb.append("ORDER BY MNU.MODULE_TYPE, MNU.MENU_ITEM ");
         
@@ -564,5 +571,26 @@ public class SecurityDAO extends BaseDAO {
         }
         return response;
     }
-  
+    
+    public List<AcSecurityGroup> getSecurityGroups(List<String> businessUnitList, String securityGroup, String securityDesc) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(AcSecurityGroup.class);
+        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        if(!StringHelper.isNullorEmpty(securityGroup)) {
+            if(securityGroup.contains("%") || securityGroup.contains("_")){
+                cr.add(Restrictions.like("securityGroup", securityGroup));  
+            }else{
+                cr.add(Restrictions.eq("securityGroup", securityGroup));  
+            }
+        }
+        if(!StringHelper.isNullorEmpty(securityDesc)) {
+            if(securityDesc.contains("%") || securityDesc.contains("_")){
+                cr.add(Restrictions.like("securityDesc", securityDesc));
+            }else{
+                cr.add(Restrictions.eq("securityDesc", securityDesc));
+            }
+        }
+        List<AcSecurityGroup>  acSecurityGroups =  cr.list();
+        return acSecurityGroups;
+    }
 }

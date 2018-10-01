@@ -1,6 +1,8 @@
+// LINT_TAG 816DFCCB4F72692A386A36914FD9FD48A360EB39C72A0C58C9C17E4A591E592
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
+import java.util.Date;
 
 
 /**
@@ -12,16 +14,20 @@ public class GFactoryOperationRel  implements java.io.Serializable {
      private long GFactoryOperationRelPk;
      private String factoryCode;
      private String operationCode;
+     private Date dateModified;
+     private String whoModified;
      private String businessUnit;
      private String origBusinessUnit;
 
     public GFactoryOperationRel() {
     }
 
-    public GFactoryOperationRel(long GFactoryOperationRelPk, String factoryCode, String operationCode, String businessUnit, String origBusinessUnit) {
+    public GFactoryOperationRel(long GFactoryOperationRelPk, String factoryCode, String operationCode, Date dateModified, String whoModified, String businessUnit, String origBusinessUnit) {
        this.GFactoryOperationRelPk = GFactoryOperationRelPk;
        this.factoryCode = factoryCode;
        this.operationCode = operationCode;
+       this.dateModified = dateModified;
+       this.whoModified = whoModified;
        this.businessUnit = businessUnit;
        this.origBusinessUnit = origBusinessUnit;
     }
@@ -47,6 +53,23 @@ public class GFactoryOperationRel  implements java.io.Serializable {
     public void setOperationCode(String operationCode) {
         this.operationCode = operationCode;
     }
+
+    public Date getDateModified() {
+        return dateModified;
+    }
+
+    public void setDateModified(Date dateModified) {
+        this.dateModified = dateModified;
+    }
+
+    public String getWhoModified() {
+        return whoModified;
+    }
+
+    public void setWhoModified(String whoModified) {
+        this.whoModified = whoModified;
+    }
+    
     public String getBusinessUnit() {
         return this.businessUnit;
     }

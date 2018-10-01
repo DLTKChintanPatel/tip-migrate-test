@@ -1,0 +1,108 @@
+// LINT_TAG B22C3D277BCDC9B8690BEDC5C771B0352F4D37CB05B3B9D43732B15055A48D71
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package com.tiptech.tipqadatamodel.domain;
+
+import java.util.Objects;
+
+
+public class AcIdsBumAuditExt implements java.io.Serializable {
+    
+//    private long acIdsBumAuditExtPk;
+    private String loginid;
+    private String businessUnit;
+    private long revision;
+    private String mdAccess;
+
+    public AcIdsBumAuditExt() {
+        super();
+        this.mdAccess = "F";
+    }
+
+//    public long getAcIdsBumAuditExtPk() {
+//        return acIdsBumAuditExtPk;
+//    }
+//
+//    public void setAcIdsBumAuditExtPk(long acIdsBumAuditExtPk) {
+//        this.acIdsBumAuditExtPk = acIdsBumAuditExtPk;
+//    }
+
+    public String getLoginid() {
+        return loginid;
+    }
+
+    public void setLoginid(String loginid) {
+        this.loginid = loginid;
+    }
+
+    public String getBusinessUnit() {
+        return businessUnit;
+    }
+
+    public void setBusinessUnit(String businessUnit) {
+        this.businessUnit = businessUnit;
+    }
+
+    public long getRevision() {
+        return revision;
+    }
+
+    public void setRevision(long revision) {
+        this.revision = revision;
+    }
+
+    public void setMdAccess(String mdAccess) {
+        this.mdAccess = mdAccess;
+    }
+
+    public String getMdAccess() {
+        return mdAccess;
+    }
+
+    @Override
+    public String toString() {
+        return "AcIdsBumAuditExt{" + /*"acIdsBumAuditExtPk=" + acIdsBumAuditExtPk +*/ ", loginid=" + loginid + ", businessUnit=" + businessUnit + ", revision=" + revision + ", mdAccess=" + mdAccess + '}';
+    }
+
+    @Override
+    public int hashCode() {
+        int hash = 7;
+        hash = 53 * hash + Objects.hashCode(this.loginid);
+        hash = 53 * hash + Objects.hashCode(this.businessUnit);
+        hash = 53 * hash + (int) (this.revision ^ (this.revision >>> 32));
+        hash = 53 * hash + Objects.hashCode(this.mdAccess);
+        return hash;
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null) {
+            return false;
+        }
+        if (getClass() != obj.getClass()) {
+            return false;
+        }
+        final AcIdsBumAuditExt other = (AcIdsBumAuditExt) obj;
+        if (this.revision != other.revision) {
+            return false;
+        }
+        if (!Objects.equals(this.loginid, other.loginid)) {
+            return false;
+        }
+        if (!Objects.equals(this.businessUnit, other.businessUnit)) {
+            return false;
+        }
+        if (!Objects.equals(this.mdAccess, other.mdAccess)) {
+            return false;
+        }
+        return true;
+    }
+
+
+}

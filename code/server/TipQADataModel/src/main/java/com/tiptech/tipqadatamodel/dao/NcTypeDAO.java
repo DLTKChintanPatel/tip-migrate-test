@@ -1,4 +1,4 @@
-// LINT_TAG 2B46D34ADC30307E0F4DBFB16E2028A16EFB2F84DEAA23699DD32EB3D43B0126
+// LINT_TAG ACEAB95204DBFF2DA62D17139475BB7E7097914E62DF86BB83718DB8CFC251D2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,10 +6,14 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.NcApprovals;
 import com.tiptech.tipqadatamodel.domain.NcType;
+import com.tiptech.tipqadatamodel.domain.NcTypeCaTypeRel;
 import com.tiptech.tipqadatamodel.domain.NcTypeHist;
+import com.tiptech.tipqadatamodel.dto.caRelationDTO;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import java.util.ArrayList;
 import java.util.List;
 import org.apache.logging.log4j.Level;
 import org.apache.logging.log4j.LogManager;
@@ -104,6 +108,84 @@ public class NcTypeDAO extends BaseDAO {
         NcTypeHist ncTypeHist = (NcTypeHist) cr.uniqueResult(); 
         
         return ncTypeHist;
+    }
+    
+    public List<NcTypeHist> getNcTypeHistoryList(String typeCode, List<String> businessUnitList){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(NcTypeHist.class);
+        
+        cr.add(Restrictions.eq("typeCode", typeCode));
+        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        List<NcTypeHist> ncTypeHistList = cr.list(); 
+        
+        return ncTypeHistList;
+    }
+    
+    public List<NcApprovals> getNcApprovalsByType(String typeCode, String businessUnit){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(NcApprovals.class);
+        
+        cr.add(Restrictions.eq("ncType", typeCode));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        List<NcApprovals> ncApprovalsList = cr.list(); 
+        
+        return ncApprovalsList;
+    }
+    
+    public void updateSaveNcApproval(NcApprovals ncApproval, Boolean isNewRecord) throws Exception{
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+
+            if(isNewRecord){
+                session.save(ncApproval);
+            }
+            else{
+                session.update(ncApproval);
+            }
+
+            tx.commit();
+            session.close();
+        } catch (Exception e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            session.close();
+            throw e;
+        }
+    }
+    
+    public void deleteNcApproval(NcApprovals ncApproval) throws Exception{
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+            session.delete(ncApproval);
+            tx.commit();
+            session.close();
+        } catch (Exception e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            session.close();
+            throw e;
+        }
+    }
+    
+    public NcApprovals getNcApprovalsByTypeDispositionAndApprovalGrp(String typeCode, String businessUnit, String disposition, String approvalGroup){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(NcApprovals.class);
+        
+        cr.add(Restrictions.eq("ncType", typeCode));
+        cr.add(Restrictions.eq("disposition", disposition));
+        cr.add(Restrictions.eq("approvalGroup", approvalGroup));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        NcApprovals ncApprovals= (NcApprovals) cr.uniqueResult(); 
+        
+        return ncApprovals;
     }
         
     public List<NcType> getAvailableNcTypes(String businessUnit, Long ncQty, List<String> allowedTypes) throws Exception{
@@ -595,5 +677,33 @@ public class NcTypeDAO extends BaseDAO {
         ncType.setValidateOnSubassyAppliesTo("B");
         ncType.setDispSnValidate("T");
         return ncType;
+    }
+    
+    public List<caRelationDTO> getNcTypeCaRelation(List<String> businessUnitList, String ncType) throws Exception{
+        List<caRelationDTO> response = new ArrayList<>();
+        StringBuilder sb = new StringBuilder(2048);
+        sb.append(  " SELECT ca.TYPE, ca.TYPE_DESC  \n" +
+                    " FROM  CA_TYPE_HIST ca \n" +
+                    " INNER JOIN  \n" +
+                    "     (SELECT TYPE, MAX(TYPE_REV) as max_rev \n" +
+                    "     FROM CA_TYPE_HIST \n" +
+                    "     GROUP BY TYPE ) cc \n" +
+                    " ON ca.TYPE = cc.TYPE \n" +
+                    " AND ca.TYPE_REV = cc.max_rev \n" +
+                    " WHERE ca.BUSINESS_UNIT in :businessUnitList \n" +
+                    " AND ca.TYPE IN ( SELECT CA_TYPE FROM NC_TYPE_CA_TYPE_REL WHERE NC_TYPE = :ncType ); \n" );
+        
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sb.toString());
+        query.setParameter("ncType", ncType);
+        query.setParameterList("businessUnitList", businessUnitList);
+        List<Object[]> queryResponse = query.list();
+        for (Object item[] : queryResponse) {
+            caRelationDTO temp = new caRelationDTO();
+            temp.setType((String) item[0]);
+            temp.setTypeDesc((String) item[1]);
+            response.add(temp);
+        }
+        return response;
     }
 }
