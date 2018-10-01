@@ -6,6 +6,14 @@ class ncTypeSetupProcessReportTypeRelationService {
         this.dataService = dataService;
     }
 
+    getNcTypeToNcProcessReportType(request){
+        return this.dataService.getNcTypeToNcProcessReportType( request ).then( result => result.data );
+    }
+
+    createUpdateDeleteNcTypeToNcProcReportType(request){
+        return this.dataService.createUpdateDeleteNcTypeToNcProcReportType( request ).then( result => result.data );
+    }
+
     static factory (dataService) {
         return new ncTypeSetupProcessReportTypeRelationService(dataService);
     }

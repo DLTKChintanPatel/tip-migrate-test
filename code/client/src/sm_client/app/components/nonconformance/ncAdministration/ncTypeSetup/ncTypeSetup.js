@@ -20,7 +20,7 @@ import ncTypeSetupVoidRevReassign from './ncTypeSetupVoidRevReassign/ncTypeSetup
 import ncTypeSetupApprovalGroup from './ncTypeSetupApprovalGroup/ncTypeSetupApprovalGroup';
 // import ncTypeSetupTaskPlanTemplate from './ncTypeSetupTaskPlanTemplate/ncTypeSetupTaskPlanTemplate';
 import ncTypeSetupCATypeRelation from './ncTypeSetupCATypeRelation/ncTypeSetupCATypeRelation';
-// import ncTypeSetupProcessReportTypeRelation from './ncTypeSetupProcessReportTypeRelation/ncTypeSetupProcessReportTypeRelation';
+import ncTypeSetupProcessReportTypeRelation from './ncTypeSetupProcessReportTypeRelation/ncTypeSetupProcessReportTypeRelation';
 import ncTypeSetupComments from './ncTypeSetupComments/ncTypeSetupComments';
 import ncTypeSetupEscalation from './ncTypeSetupEscalation/ncTypeSetupEscalation';
 import ncTypeSetupHistory from './ncTypeSetupHistory/ncTypeSetupHistory';
@@ -39,7 +39,7 @@ let nctypesetup = angular.module( 'app.nctypesetup', [
     ncTypeSetupApprovalGroup.name,
     // ncTypeSetupTaskPlanTemplate.name,
     ncTypeSetupCATypeRelation.name,
-    // ncTypeSetupProcessReportTypeRelation.name,
+    ncTypeSetupProcessReportTypeRelation.name,
     ncTypeSetupComments.name,
     ncTypeSetupEscalation.name,
     ncTypeSetupHistory.name

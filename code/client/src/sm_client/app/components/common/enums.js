@@ -312,6 +312,8 @@ class Enums {
         this.NC_TYPE_HISTORY_LIST_GRID_GENERIC_NAME = "ncTypeHistoryListGeneraicName";
         this.APPROVAL_GROUP_NC_TYPE_LIST_GRID_CONTAINER = "approvalGroupNcTypeListGridContainer";
         this.APPROVAL_GROUP_NC_TYPE_LIST_GRID_GENERIC_NAME = "approvalGroupNcTypeListGeneraicName";
+        this.PROCESS_REPORT_NC_TYPE_LIST_GRID_CONTAINER = "processReportNcTypeListGridContainer";
+        this.PROCESS_REPORT_NC_TYPE_LIST_GRID_GENERIC_NAME = "processReportNcTypeListGeneraicName";
 
         //Item Master
         this.ITEM_MASTER_LIST_GRID_CONTAINER = "itemMasterListGridContainer";

@@ -48,6 +48,8 @@ class NcTypeSetupController extends ComponentController {
         // $scope.$on( 'DELETE_SEGMENT', function ( event, arg ) {
         //     self.deleteCustomElement();
         // } );
+
+        this.getNcProcessReportTypeList();
     }
 
     // save data
@@ -113,6 +115,23 @@ class NcTypeSetupController extends ComponentController {
 
     dataModified() {
         this.domain.saveDataDisable = false;
+    }
+
+    getNcProcessReportTypeList(){
+        if(this.domain.ncType && this.domain.ncType.typeCode){
+            let params = {
+                businessUnit: this.domain.ncType.businessUnit
+            }
+            this.dataService.getNcProcessReportTypeRecordsList(params).then(data =>{
+                if(data.data.message){
+                    this.warningMessage = data.data.message;
+                    angular.element( "#warningMess" ).modal( "show" );
+                }
+                else{
+                    this.domain.processReportList = data.data.processReportList ? data.data.processReportList :  [];
+                }
+            });
+        }
     }
 }
 

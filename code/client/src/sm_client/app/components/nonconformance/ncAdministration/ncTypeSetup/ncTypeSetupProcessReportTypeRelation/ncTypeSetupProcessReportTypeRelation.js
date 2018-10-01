@@ -15,7 +15,6 @@ let nctypesetupprocessreporttyperelation = angular.module( 'nctypesetupprocessre
 
         $stateProvider
             .state( 'app.nctypesetup.nctypesetupprocessreporttyperelation', {
-                //"abstract": true,
                 "url":      '/processreporttyperelation',
                 "template": '<nctypesetupprocessreporttyperelation></nctypesetupprocessreporttyperelation>'
             } );

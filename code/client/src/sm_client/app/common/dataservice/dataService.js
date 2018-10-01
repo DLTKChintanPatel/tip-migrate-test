@@ -2096,6 +2096,18 @@ class DataService {
         return this.doPut( 'nc/getDispositionCodeListForNcType', params );
     }
 
+    getNcProcessReportTypeRecordsList( params ){
+        return this.doPut( 'nc/getNcProcessReportTypeRecordsList', params );
+    }
+
+    getNcTypeToNcProcessReportType( params ){
+        return this.doPut( 'nc/getNcTypeToNcProcessReportType', params );
+    }
+
+    createUpdateDeleteNcTypeToNcProcReportType( params ){
+        return this.doPut('nc/createUpdateDeleteNcTypeToNcProcReportType', params);
+    }
+
     // DEMO FOR CREE
     createNcFromCreateNcForm ( params ) {
         return this.doPut( 'nc/createNcForViaCreateForm', params );
