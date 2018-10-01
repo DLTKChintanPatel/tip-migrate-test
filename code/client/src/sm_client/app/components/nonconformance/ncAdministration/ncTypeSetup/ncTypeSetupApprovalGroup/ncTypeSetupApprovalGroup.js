@@ -5,17 +5,19 @@ import 'angular-ui-router';
 import 'angular-sanitize';
 import ncTypeSetupApprovalGroupComponent from './ncTypeSetupApprovalGroup.component';
 import ncTypeSetupApprovalGroupService from './ncTypeSetupApprovalGroup.svc';
+import dispositionCodeFindForm from '../../../../common/dispositionCodeFindForm/dispositionCodeFindForm';
+// import locationFindForm from '../../../../common/locationFindForm/locationFindForm';
 
 let nctypesetupapprovalgroup = angular.module( 'nctypesetupapprovalgroup', [
     'ui.router',
-    'ui.bootstrap'
+    'ui.bootstrap', 'dispositioncodefindform',
+    // 'locationfindform'
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
         $urlRouterProvider.otherwise( '/' );
 
         $stateProvider
             .state( 'app.nctypesetup.nctypesetupapprovalgroup', {
-                //"abstract": true,
                 "url":      '/approvalgroup',
                 "template": '<nctypesetupapprovalgroup></nctypesetupapprovalgroup>'
             } );

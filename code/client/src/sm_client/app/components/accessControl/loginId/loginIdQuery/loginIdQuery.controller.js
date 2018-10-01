@@ -1,7 +1,8 @@
-// LINT_TAG 5C736D0154483D8C8747B332BBD39B1C1B2814F10EE031D46E33D7542669C0CD
+// LINT_TAG 80FD092E4BEE3FE4C37F67BA35A8B71831AC1BFD1DBB1F664E39D6B76BEBD1CA
 'use strict';
 import $log from 'hlog';
 import LoginIdController from '../loginId.controller';
+import { openSecurityGroupFindForm } from './../../../common/securityGroupFindForm/securityGroupFindForm.controller'
 
 class LoginIdQueryController extends LoginIdController {
     constructor(loginIdQueryService, dataService, $state, loginIdDomain, $stateParams, $q, $scope, $location, $timeout) {
@@ -90,6 +91,17 @@ class LoginIdQueryController extends LoginIdController {
         })
     }
 
+    openSecurityGroupFindForm() {
+        angular.element('#securityGroupQuery').modal('show');
+        openSecurityGroupFindForm(this);
+    }
+
+    securityGroupFindFormGridClickOK(selectedRows) {
+        if(selectedRows != null && selectedRows[0] != null) {
+            this.domain.loginIdQuery.securityGroupId = selectedRows[0].securityGroup;
+        }
+        angular.element('#securityGroupQuery').modal('hide');
+    }
 }
 
 export default LoginIdQueryController;

@@ -1,4 +1,4 @@
-// LINT_TAG 70D93166EAFB0FBF9C0E861FF1D2D5C80D9A9C6BE9E4AAF7D88A776898246D06
+// LINT_TAG 64770F3CCA38D651A9DC28D6492AA6B9A1CE194034F658E6E6E13B30D660E3D0
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -56,6 +56,12 @@ class ncDispositionController extends NonconformanceController {
 
         // BEGIN FROM DISPOSITION MANAGER
         this.domain.isNcUpdating = false;
+
+        this.fromIP = $stateParams.linkFromIP;
+        this.fromWOStatus = $stateParams.linkFromWO;
+        this.fromNCList = $stateParams.linkFromNCList;
+        this.ipStateData = $stateParams.ipStateData;
+
         this.dispositionManagerIsIncomplete = true;
         this.ncDescriptionMemoIsReadOnly = true;
         this.actionNeededMemoIsReadOnly = true;
@@ -109,7 +115,7 @@ class ncDispositionController extends NonconformanceController {
                     }, () => {
                     });
             } else {
-                this.saveDataForDispositonManager();
+                this.saveDataForDispositionManager();
             }
         });
 //        $scope.$on( 'NC_RECORD_REVERSE', ( event, args ) => {
@@ -139,7 +145,7 @@ class ncDispositionController extends NonconformanceController {
         }
 
         if (this.ncRecord) {
-            this.useDispositionManager = this.ncType.activateDispositionManager && (this.ncRecord.ncSerials != 'F' || this.ncRecord.ncLotControlled != 'F') && this.ncRecord.ncQtyNc === 1;
+            this.useDispositionManager = this.ncType.activateDispositionManager === 'T' && (this.ncRecord.ncSerials !== 'F' || this.ncRecord.ncLotControlled !== 'F') && this.ncRecord.ncQtyNc === 1;
 
             // BEGIN FROM DISPOSITION MANAGER
             if (this.useDispositionManager) {
@@ -806,12 +812,12 @@ class ncDispositionController extends NonconformanceController {
     openTaskPlanning () {
         $log.info( 'openTaskPlanning' );
         let self = this;
-        this.saveData().then( function () {
+        this.saveData().then( () => {
             let params = {
-                "currentLetter":    self.ncLineItem.ncLetter,
-                "fromState":        self.$state.current.name,
-                "recordIsViewOnly": self.isStatusViewOnly,
-                "lineNumber":       self.ncLineItem.lineNumber
+                "currentLetter":    this.ncLineItem.ncLetter,
+                "fromState":        this.$state.current.name,
+                "recordIsViewOnly": !this.domain.userHasEditAccess,
+                "lineNumber":       this.ncLineItem.lineNumber
             };
             // this.$state.go('app.nonconformance.nctaskplan', params);
             super.navigateToPage( 'nctaskplan', params );
@@ -1091,16 +1097,19 @@ class ncDispositionController extends NonconformanceController {
             || (this.originalActionNeededMemo !== this.actionNeededMemo)
             || (this.originalActionTakenMemo !== this.actionTakenMemo)
             || (this.originalncDescriptionMemo !== this.ncDescription)) {
-            if (getGridInstance(this.dispositionManagerGridContainer).getSelectedRowsData()[0].ncLine.length == 1) {
-                this.saveNcLine(getGridInstance(this.dispositionManagerGridContainer).getSelectedRowsData()[0]).then(data => {
-                    super.unlockNc(this.ncRecord.ncsn);
-                    this.navBack();
-                });
-            } else {
-                this.saveDispositionManager(getGridInstance(this.dispositionManagerGridContainer).getSelectedRowsData()[0]).then(data => {
-                    super.unlockNc(this.ncRecord.ncsn);
-                    this.navBack();
-                });
+            let rows = getGridInstance(this.dispositionManagerGridContainer).getSelectedRowsData();
+            if (rows.length > 0 && rows[0]) {
+                if (rows[0].ncLine.length == 1) {
+                    this.saveNcLine(getGridInstance(this.dispositionManagerGridContainer).getSelectedRowsData()[0]).then(data => {
+                        super.unlockNc(this.ncRecord.ncsn);
+                        this.navBack();
+                    });
+                } else {
+                    this.saveDispositionManager(getGridInstance(this.dispositionManagerGridContainer).getSelectedRowsData()[0]).then(data => {
+                        super.unlockNc(this.ncRecord.ncsn);
+                        this.navBack();
+                    });
+                }
             }
         } else {
             super.unlockNc(this.ncRecord.ncsn);
@@ -2098,11 +2107,11 @@ class ncDispositionController extends NonconformanceController {
             if (this.currentRowIsReadOnly) {
                 e.cancel = true;
             } else {
-                if (this.ncStatus === 'WD' && this.domain.userHasEditAccess) {
-                    if (e.column.dataField === 'inspectionCompleteBool' && e.data.inspectionCompleteIsEditable) {
+                if (this.ncRecord.ncStatus === 'WD' && this.domain.userHasEditAccess) {
+                    if (e.column.dataField === 'inspectionCompleteBool' && (e.data.taskCode === 'B' || e.data.taskCode === 'I')) {
                         e.cancel = false;
                     }
-                    if (e.column.dataField === 'actionCompleteBool' && e.data.actionCompleteIsEditable) {
+                    if (e.column.dataField === 'actionCompleteBool' && (e.data.taskCode === 'B' || e.data.taskCode === 'A')) {
                         e.cancel = false;
                     }
                 }
@@ -2111,14 +2120,14 @@ class ncDispositionController extends NonconformanceController {
         gridConfig.onCellPrepared = (e) => {
             if (e.rowType == "data") {
                 if (e.column.dataField === 'inspectionCompleteBool') {
-                    if (e.data.inspectionCompleteIsEditable) {
+                    if (e.data.taskCode === 'B' || e.data.taskCode === 'I') {
                         e.cellElement.addClass('ge-blue-background');
                     } else {
                         e.cellElement.empty();
                     }
                 }
                 if (e.column.dataField === 'actionCompleteBool') {
-                    if (e.data.actionCompleteIsEditable) {
+                    if (e.data.taskCode === 'B' || e.data.taskCode === 'A') {
                         e.cellElement.addClass('ge-blue-background');
                     } else {
                         e.cellElement.empty();
@@ -2149,14 +2158,16 @@ class ncDispositionController extends NonconformanceController {
                 return;
             }
 
-            if ((dataField == 'actionCompleteBool' && !data.actionCompleteIsEditable) || this.vm.recordIsViewOnly || this.vm.currentRowIsReadOnly) {
+            //if ((dataField == 'actionCompleteBool' /* && !data.actionCompleteIsEditable */) || !this.domain.userHasEditAccess || this.currentRowIsReadOnly) {
+            if (dataField === 'actionCompleteBool' && (!this.domain.userHasEditAccess || this.currentRowIsReadOnly)) {
                 $log.info('action complete checkbox is NOT editable');
                 return;
             } else {
                 $log.info('action complete checkbox is are editable');
             }
 
-            if ((dataField == 'inspectionCompleteBool' && !data.inspectionCompleteIsEditable) || this.vm.recordIsViewOnly || this.vm.currentRowIsReadOnly) {
+            //if ((dataField == 'inspectionCompleteBool' /* && !data.inspectionCompleteIsEditable */) || !this.domain.userHasEditAccess || this.currentRowIsReadOnly) {
+            if (dataField === 'inspectionCompleteBool' && (!this.domain.userHasEditAccess || this.currentRowIsReadOnly)) {
                 $log.info('inspection complete checkbox is NOT editable');
                 return;
             } else {
@@ -2164,11 +2175,11 @@ class ncDispositionController extends NonconformanceController {
             }
 
             if (angular.equals(dataField, 'inspectionCompleteBool')) {
-                if (data.inspectionCompleteIsEditable) {
+                if (data.taskCode === 'B' || data.taskCode ==='I') {
                     if (clickedCell.data.inspectionCompleteBool) {
                         clickedCell.data.inspectionComplete = 'T';
                         if (clickedCell.data.inspectionComplete !== clickedCell.data.inspectionCompleteOriginal) {
-                            clickedCell.data.inspectedBy = this.vm.$state.$current.locals.globals.userService.userData.loginId;
+                            clickedCell.data.inspectedBy = this.$state.$current.locals.globals.userService.userData.loginId;
                             clickedCell.data.updateDateInspected = true;
                         } else {
                             clickedCell.data.updateDateInspected = false;
@@ -2184,11 +2195,11 @@ class ncDispositionController extends NonconformanceController {
                     this.setProcessButton();
                 }
             } else if (angular.equals(dataField, 'actionCompleteBool')) {
-                if (data.actionCompleteIsEditable) {
+                if (data.taskCode === 'B' || data.taskCode ==='A') {
                     if (clickedCell.data.actionCompleteBool) {
                         clickedCell.data.actionComplete = 'T';
                         if (clickedCell.data.actionComplete !== clickedCell.data.actionCompleteOriginal) {
-                            clickedCell.data.actionCompletedBy = this.vm.$state.$current.locals.globals.userService.userData.loginId;
+                            clickedCell.data.actionCompletedBy = this.$state.$current.locals.globals.userService.userData.loginId;
                             clickedCell.data.updateDateActionCompleted = true;
                         } else {
                             clickedCell.data.updateDateActionCompleted = false;
@@ -2251,18 +2262,18 @@ class ncDispositionController extends NonconformanceController {
         gridConfig.onCellPrepared = (e) => {
             if (e.rowType == "data") {
                 if (e.column.dataField === 'inspectionCompleteBool') {
-                    if (e.data.inspectionCompleteIsEditable) {
+                    //if (e.data.inspectionCompleteIsEditable) {
                         e.cellElement.addClass('ge-blue-background');
-                    } else {
-                        e.cellElement.empty();
-                    }
+                    //} else {
+                    //    e.cellElement.empty();
+                    //}
                 }
                 if (e.column.dataField === 'actionCompleteBool') {
-                    if (e.data.actionCompleteIsEditable) {
+                    //if (e.data.actionCompleteIsEditable) {
                         e.cellElement.addClass('ge-blue-background');
-                    } else {
-                        e.cellElement.empty();
-                    }
+                    //} else {
+                    //    e.cellElement.empty();
+                    //}
                 }
             }
         };
@@ -2338,8 +2349,6 @@ class ncDispositionController extends NonconformanceController {
                 this.userMessage = response.message;
                 angular.element('#userMessage').modal('show');
             }
-
-            console.log(`GOT DISPOSITION MANAGER DATA: ${JSON.stringify(response)}`);
 
             this.ncDispositionManagerData = response;
             this.setProcessButton();
@@ -3027,6 +3036,18 @@ class ncDispositionController extends NonconformanceController {
     setData ( data ) {
         if ( data ) {
             this.assignToTemp = data.loginid;
+        }
+    }
+
+    navBack() {
+        if(this.fromWOStatus && this.$state.current.name.indexOf('app.nonconformance') == -1) {
+            this.$state.go('app.shopfloorexecution.sfeorderstatus', {});
+        } else {
+//            if(this.fromIP){
+//                this.navigateBackToIP(this.ipStateData);
+//            } else {
+                this.navigateToPage( 'nclist' );        
+//            }                             
         }
     }
 

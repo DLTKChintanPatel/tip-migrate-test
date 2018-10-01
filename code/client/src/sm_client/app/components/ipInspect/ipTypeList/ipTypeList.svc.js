@@ -1,3 +1,4 @@
+// LINT_TAG 7478DA1055007024F9EC7C4AFB004B888D8A209C2D27E4E001C22F12EEB60DDC
 'use strict';
 import $log from 'hlog';
 
@@ -25,7 +26,7 @@ class IpTypeListService {
            {
                alignment: 'center',
                dataField: 'typeRev',
-               caption: lang.TYPE_REV
+               caption: lang.TYPE_REVISION
            }
        ];
        return columns;

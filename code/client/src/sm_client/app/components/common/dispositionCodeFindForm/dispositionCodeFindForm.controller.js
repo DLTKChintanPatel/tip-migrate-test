@@ -92,7 +92,7 @@ class DispositionCodeFindFormController{
         this.dataService.findDispositionCodeList(params).then(data =>{
             if(data.data.message){
                 this.warningMessage = data.data.message;
-                angular.element('#warningMess').modal('show');
+                angular.element('#warningMessForDispositionCode').modal('show');
             }
             else{
                 this.dispositionCodeListGridData = data.data.dispositionCodeList;

@@ -1,4 +1,4 @@
-// LINT_TAG CB93343ADC052CF408ED3287A617E1D225E5001E25C52CCFD67E8AD7293E3322
+// LINT_TAG 29AE37F326D49542989C8E8C839A0A8C1EE35B25DCFD772E3A1C0BE63DB0BC06
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -8,9 +8,11 @@ import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress';
 import securityGroupListComponent from './securityGroupList.component';
 import securityGroupListService from './securityGroupList.svc';
+import securityGroupFindForm from './../../../common/securityGroupFindForm/securityGroupFindForm'
 
 let loginIdSecurityGroupList = angular.module('loginIdSecurityGroupList', [
-	'ui.router','dx','ngSanitize'
+    'ui.router','dx','ngSanitize',
+    securityGroupFindForm.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

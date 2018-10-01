@@ -1,4 +1,4 @@
-// LINT_TAG 7976DF2AAD89AE55F478E043D472CC852EB2F0A78ED82055E1C477330FD41A72
+// LINT_TAG AD305B9B8998B9170C6212A969370AF42CE1981C66257E026478070FC42045DA
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../components.controller';
@@ -13,6 +13,10 @@ class LoginIdController extends ComponentController {
         this.userData = this.dataService.getUser().getUserData();
         this.loginIdService = loginIdService;
         this.vari = this.dataService.returnLanguage();
+        this.domain.isScreenReadOnly = false;
+        if(this.userData.menuAccessMap.ACfrmLoginIdSetup318.accessType == "V"){
+            this.domain.isScreenReadOnly = true;
+        }
 
         if ( !this.vari ) {
             this.initLanguage( $timeout );
@@ -35,7 +39,7 @@ class LoginIdController extends ComponentController {
         if(!this.$state.previousState.name.includes("app.accesscontrol.loginid")){
             this.domain.clear();
         }
-
+        this.activate();
     }
 
     loadLoginIdDetails() {
@@ -147,7 +151,9 @@ class LoginIdController extends ComponentController {
     }
 
     saveData() {
-        this.saveLoginIdData();
+        if(this.domain.loginIdDataModified || this.domain.currentBusinessUnitDataModified) {
+            this.saveLoginIdData();
+        }
         this.Scope.$broadcast('LOGIN_ID_SAVE_CHANGES');
     }
 
@@ -388,6 +394,42 @@ class LoginIdController extends ComponentController {
             self.domain.currentBusinessUnitDetail.webAdministratorValue = self.domain.currentBusinessUnitDetail.webAdministrator == 'T' ? true : false;
             self.domain.currentBusinessUnitDetail.mdAccessValue = self.domain.currentBusinessUnitDetail.mdAccess == 'T' ? true : false;
         }
+    }
+
+    checkGoingToStateToSaveModifiedData () {
+        let goingToState = super.getGoingToState();
+        let leavingState = this.leavingState;
+        if (( leavingState == "app.accesscontrol.loginid.currentbusinessunit" && goingToState == "app.accesscontrol.loginid.loginiddetails" ) || ( leavingState == "app.accesscontrol.loginid.loginiddetails" && goingToState == "app.accesscontrol.loginid.currentbusinessunit")) {
+            return false;
+        }
+        return true;
+    }
+
+    cleanup ( eventType, event ) {
+        $log.info( "cleanup eventType =" + eventType );
+        var doLogout = true;
+        switch ( eventType ) {
+            case "stateChange":
+                super.cleanup();
+                $log.info( "goingtostate=", super.getGoingToState() );
+                 if ( this.checkGoingToStateToSaveModifiedData() && this.domain.isEditMode ) {
+                    event.preventDefault();
+                    this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    angular.element( '#loginIdModal' ).modal( 'show' );
+                }
+                doLogout = false;
+
+                break;
+            case "tip:download":
+                doLogout = false;
+                break;
+            case "unloadHandler":
+            case "tip:logout":
+                $log.info( "unloadHandler" );
+                doLogout = false;
+                break;
+        }
+        return doLogout;
     }
 }
 

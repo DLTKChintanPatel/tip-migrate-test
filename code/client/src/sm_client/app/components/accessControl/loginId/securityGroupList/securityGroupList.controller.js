@@ -1,4 +1,4 @@
-// LINT_TAG 55D36694CC5485FF4C41409FA2D2D8031DA8692D5802CB89D89F5522124D18BA
+// LINT_TAG 35E2F810A4F6DFF7B2AC1EE6C759F907F8D2B983A2E1AA7C9AFBB71064F6EF93
 'use strict';
 import $log from 'hlog';
 import LoginIdController from '../loginId.controller';
@@ -9,6 +9,7 @@ import {
     initGridStateStoring
 } from '../../../grid/grid.controller';
 import lodash from 'lodash';
+import { openSecurityGroupFindForm } from './../../../common/securityGroupFindForm/securityGroupFindForm.controller'
 
 class securityGroupListController extends LoginIdController {
     constructor(loginIdSecurityGroupListService, dataService, $state, loginIdDomain, $stateParams, $q, $scope, $location, $timeout) {
@@ -26,6 +27,7 @@ class securityGroupListController extends LoginIdController {
         this.unChangedSecurityGroupList = [];
         this.deletedSecurityGroups = [];
         let self = this;
+        self.securityGroupListGridCanEdit = !(self.domain.isScreenReadOnly);
         this.loadData();
 
         $scope.$on('tip:logout', () => {
@@ -160,11 +162,11 @@ class securityGroupListController extends LoginIdController {
         };
         gridConfig.editing = {
             "mode": 'cell',
-            allowUpdating: true,
         };
         gridConfig.height = 500
         gridConfig.bindingOptions = {
             dataSource: 'vm.results',
+            "editing.allowUpdating": 'vm.gridcanedit'
         }
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
@@ -240,15 +242,21 @@ class securityGroupListController extends LoginIdController {
     }
 
     createNewSecurityGroup() {
-        const securityGroupName = prompt("Please enter the security group");
-        if (securityGroupName) {
+        angular.element('#securityGroupQuery').modal('show');
+        openSecurityGroupFindForm(this);
+    }
+
+    securityGroupFindFormGridClickOK(selectedRows) {
+        if(selectedRows != null && selectedRows[0] != null) {
             let securityGroup = {};
-            securityGroup.securityGroup = securityGroupName;
+            securityGroup.securityGroup = selectedRows[0].securityGroup;
             securityGroup.allowMaintainPublicGrids = false;
-            securityGroup.businessUnit = this.userData.businessUnit;
+            securityGroup.businessUnit = selectedRows[0].businessUnit;
+            securityGroup.securityDesc = this.vari[0][selectedRows[0].securityDesc] ? this.vari[0][selectedRows[0].securityDesc] : selectedRows[0].securityDesc;
             this.securityGroupGridData.push(securityGroup);
             this.domain.isEditMode = true;
         }
+        angular.element('#securityGroupQuery').modal('hide');
     }
 
     deleteSecurityGroup() {

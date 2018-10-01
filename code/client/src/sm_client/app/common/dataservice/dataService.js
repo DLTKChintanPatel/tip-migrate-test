@@ -1,4 +1,4 @@
-// LINT_TAG 4C1D403AB206E4A26CF0D97B500AC059795756356C718AA8277EE9A95ACA7BD0
+// LINT_TAG 53565DD71F4ACB4874BAA7C0F98CE96FFA877DEA5DDACC93133AECE8A41C9B7E
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -713,6 +713,10 @@ class DataService {
         return this.doPut( 'Nonconformances/Create', request );
     }
 
+    ncMultiCreate(request) {
+        return this.doPut('nc/multicreate', request);
+    }
+
     //@RequestMapping(value = "/Nonconformances/Update", method = RequestMethod.PUT)
     //public @ResponseBody NonconformanceDTO updateNonconformance(@RequestBody NonconformanceDTO aRequest) {
     nonconformanceUpdate ( request, cleanup ) {
@@ -725,7 +729,7 @@ class DataService {
 
     //@RequestMapping(value = "/Nonconformances/Get", method = RequestMethod.PUT)
     //public @ResponseBody NonconformanceDTO getNonconformance(@RequestBody NonconformanceGetRequestDTO aRequest) {
-    getNonConformances ( request ) {
+    getNonConformance ( request ) {
         return this.doPut( 'Nonconformances/Get', request );
     }
 
@@ -1943,6 +1947,14 @@ class DataService {
         return this.doPut( 'nc/getDefectCodeBasedOnDefLocationForNc', params );
     }
 
+    getDefectCodeBasedOnFactoryForNc(params) {
+        return this.doPut('nc/getDefectCodeBasedOnFactoryForNc', params);
+    }
+
+    getDefectCodeBasedOnType(params) {
+        return this.doPut('nc/getDefectCodes', params);
+    }
+
     validateSerialAllotment ( params ) {
         return this.doPut( 'nc/validateSerialAllotment', params );
     }
@@ -2070,6 +2082,18 @@ class DataService {
 
     ncTypeHistoryList( params ){
         return this.doPut( 'nc/getNcTypeHistList', params );
+    }
+
+    ncApprovalGroupByNcTypeList( params ){
+        return this.doPut( 'nc/getApprovalGroupByNcType', params );
+    }
+
+    createUpdateDeleteNcApproval( params ){
+        return this.doPut( 'nc/createUpdateDeleteNcApproval', params );
+    }
+
+    getDispositionCodeListForNcType( params ){
+        return this.doPut( 'nc/getDispositionCodeListForNcType', params );
     }
 
     // DEMO FOR CREE
@@ -2706,6 +2730,10 @@ class DataService {
 
     findCountryCodeList ( params ) {
         return this.doPut( 'find/countryCode', params );
+    }
+
+    findSecurityGroupList ( params ) {
+        return this.doPut( 'find/securityGroup', params );
     }
 
     //PwAdmins
@@ -3914,6 +3942,10 @@ class DataService {
 
     getNcTypeCaRelation( params ){
         return this.doPut( 'nc/getNcTypeCaRelation', params );
+    }
+
+    findBinLocList(params) {
+        return this.doPut('find/binLocationList', params);
     }
 
     static factory ( $q, $http, restService ) {

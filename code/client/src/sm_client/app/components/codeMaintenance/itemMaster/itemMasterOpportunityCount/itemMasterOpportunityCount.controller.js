@@ -303,8 +303,13 @@ class ItemMasterOpportunityCount extends ItemMasterController {
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
             if (self.isDataModified == false) {
-                self.selectedRelationIndex = self.opportunityCountList.indexOf(e.selectedRowsData[0]);
-                // self.selectedRelation = self.opportunityCountList[self.selectedRelationIndex];
+                let data =  e.selectedRowsData.length > 0? e.selectedRowsData[0] : null;
+                if(data){
+                    self.selectedRelationIndex = self.approvalGroupNcTypeList.indexOf(data);
+                }
+                else{
+                    self.selectedRelationIndex = self.approvalGroupNcTypeList.length-1;
+                }
             } else {
                 e.component.selectRowsByIndexes(self.selectedRelationIndex);
             }
@@ -588,56 +593,6 @@ class ItemMasterOpportunityCount extends ItemMasterController {
         }
     }
 
-    // insertRow ( row, defer, e ) {
-    //     if ( row && row.operationCode ) {
-    //         let params = {
-    //             "GPnToOperationPk":     row.GPnToOperationPk ? row.GPnToOperationPk : 0,
-    //             "processCode":          row.processCode,
-    //             "operationCode":        row.operationCode,
-    //             "partNumber":           this.itemMasterRecord.partNumber,
-    //             "opportunityCount":     row.opportunityCount,
-    //             "businessUnit":         row.businessUnit,
-    //             "loginid":              this.userData.loginId,
-    //             "groupSize":            row.groupSize,
-    //             "emailTo":              row.emailTo,
-    //             "cpv":                  row.cpv,
-    //             "calcFrequency":        row.calcFrequency,
-    //             "processDefault":       row.processDefault,
-    //             "applyToDpm":           row.applyToDpm,
-    //             "isNew":                true
-    //         };
-            
-    //         this.itemMasterOpportunityCountService.saveOrUpdateOpportunityCount( params ).then( data =>{
-    //             $log.info( 'inserting row: ', data );
-    //             if ( data.message ) {
-    //                 if ( data.message == "RELATION_EXIST" ) {
-    //                     this.warningMessage = this.vari[0].DUPLICATE_RECORD_EXIST;
-    //                     row.critCode =""
-    //                 } else if ( data.message == "INVALID_PROCESS_CODE" ) {
-    //                     this.warningMessage = this.vari[0].PLEASE_ENTER_VALID_PROCESS_CODE;
-    //                     row.critCode =""
-    //                 } else if ( data.message == "INVALID_OPERATION" ) {
-    //                     this.warningMessage = this.vari[0].PLEASE_ENTER_VALID_OPERATION;
-    //                     row.operationCode =""
-    //                 }
-    //                 else{
-    //                     this.warningMessage = data.message;
-    //                 }
-    //                 defer.reject( this.warningMessage );
-    //                 angular.element( "#warningMess" ).modal( "show" );
-    //             } else {
-    //                 defer.resolve();
-    //                 this.loadIpCommodityCommonCriteriaList();
-    //                 getGridInstance( this.ipCommodityToCommonCriteriaGridContainer ).refresh();
-    //             }
-    //         } );
-    //     } else {
-    //         this.warningMessage = this.vari[0].PLEASE_ENTER_VALID_OPERATION;
-    //         angular.element( "#warningMess" ).modal( "show" );
-    //         defer.reject( this.warningMessage );
-    //     }
-    // }
-
     deleteRow ( row, defer, e) {
         if ( row ) {
             let params = {
@@ -654,6 +609,7 @@ class ItemMasterOpportunityCount extends ItemMasterController {
                     e.cancel();
                 } else {
                     defer.resolve();
+                    this.orignalGridData.splice( gridGetRowIndexByKey( this.opportunityCountListGridContainer, row), 1 );
                 }
             } );
         } else {

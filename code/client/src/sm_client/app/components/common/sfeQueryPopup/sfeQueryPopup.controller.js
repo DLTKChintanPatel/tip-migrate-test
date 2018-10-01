@@ -1,8 +1,9 @@
-// LINT_TAG C5E7BF7781371809AB8746F9A91A2E5AED1F45718174C7591F5494ED0C0B51E5
+// LINT_TAG 3E510C3E05599E38688E4D61205A5E84E09F44381C4F7E8E7CE7245DE644911
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '../../grid/grid.controller';
+
 import ComponentController from '../../components.controller';
 
 var parentScope = {};

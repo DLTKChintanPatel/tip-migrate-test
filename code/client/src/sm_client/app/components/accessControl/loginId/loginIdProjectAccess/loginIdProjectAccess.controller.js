@@ -1,4 +1,4 @@
-// LINT_TAG 2DE57AE96489ACD1F3EC64DED4214E2900859090B9A5F2D54DDFE87FC84677F7
+// LINT_TAG 1420807DC658194AB7EC1E98AB71E44CD16CE586CD9F24B27FD3929B1D35EB6
 'use strict';
 import $log from 'hlog';
 import LoginIdController from '../loginId.controller';
@@ -34,7 +34,7 @@ class loginIdProjectAccessController extends LoginIdController {
         this.globalConfigList = {};
         this.loadData();
         var self = this;
-
+        this.loginIdProjectAccessGridCanEdit = !(self.domain.isScreenReadOnly);
         self.result = {};
         $scope.$on('tip:logout', () => {
             $log.info("loginIdProjectAccess tip:logout");
@@ -80,6 +80,7 @@ class loginIdProjectAccessController extends LoginIdController {
         gridConfig.height = 500
         gridConfig.bindingOptions = {
             dataSource: 'vm.results',
+            "editing.allowUpdating": 'vm.gridcanedit'
         }
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
@@ -206,6 +207,8 @@ class loginIdProjectAccessController extends LoginIdController {
             this.domain.currentSelectedProjectAccessRecord = this.loginIdProjectAccessGridData[0];
             this.changeSelectedRow();
         }
+
+        this.dataModified();
     }
 
     projectFindFormGridClickOK([data]) {
@@ -228,6 +231,7 @@ class loginIdProjectAccessController extends LoginIdController {
 
         this.loginIdProjectAccessGridData.push(newProjectAccess);
         angular.element('#projectQuery').modal('hide');
+        this.dataModified();
     }
 
     getAuditTrailGridConfig() {
