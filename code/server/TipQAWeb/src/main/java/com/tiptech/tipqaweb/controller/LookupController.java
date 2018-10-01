@@ -1,4 +1,4 @@
-// LINT_TAG B17D75A3F7A698BD8E62CFE8F7F465271D29E5C10FE442D69ABC795CB8AD9F0D
+// LINT_TAG 7C02D9CB9227C8BC13EC476D2CB994460E9EFDD184A1175FC19FDF8B60B295D8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -93,6 +93,8 @@ import com.tiptech.tipqaservices.dto.GetProcessCodesResponseDTO;
 import com.tiptech.tipqaservices.dto.InspectionSkillLevelResponseDTO;
 import com.tiptech.tipqaservices.dto.LocationCodeRequestDTO;
 import com.tiptech.tipqaservices.dto.LocationCodeResponseListDTO;
+import com.tiptech.tipqaservices.dto.SecurityGroupFindFormRequestDTO;
+import com.tiptech.tipqaservices.dto.SecurityGroupFindFormResponseDTO;
 import com.tiptech.tipqaservices.service.FactoryService;
 import com.tiptech.tipqaservices.service.FracasIdentifierService;
 import com.tiptech.tipqaservices.service.LocationService;
@@ -853,4 +855,16 @@ public class LookupController {
         return response;
     }
     
+    @RequestMapping(value = "/find/securityGroup", method = RequestMethod.PUT)
+    public SecurityGroupFindFormResponseDTO fineSecurityGropus(@RequestBody SecurityGroupFindFormRequestDTO request) {
+        SecurityGroupFindFormResponseDTO response = null;
+        try {
+            response = lookupService.getSecurityGroups(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new SecurityGroupFindFormResponseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
 }

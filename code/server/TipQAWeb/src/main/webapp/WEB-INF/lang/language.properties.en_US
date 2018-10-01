@@ -5312,3 +5312,4 @@ LKUP_SUPPLIER = Lookup Supplier
 LKUP_PROG_CODE = Lookup Program Code
 LKUP_PROC_CODE = Lookup Process Code
 PRINT_CREATED_NC = Do you wish to print a list of the Nonconformances created during this session?
+FIND_SECURITY_GROUP = Find Security Group

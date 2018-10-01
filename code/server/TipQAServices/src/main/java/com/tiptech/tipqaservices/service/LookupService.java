@@ -1,4 +1,4 @@
-// LINT_TAG 516E0CBBCDC6B3EBA548A7538F429FBB20782A6729D521231B33437EDB4E4E0D
+// LINT_TAG B9958D6559CB27AC62DEE0F683344FDC566D8EC6A9957008D709A6CCFFBBECD8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -37,6 +37,7 @@ import com.tiptech.tipqadatamodel.dao.ProgramDAO;
 import com.tiptech.tipqadatamodel.dao.RiRecordDAO;
 import com.tiptech.tipqadatamodel.dao.RiSerialsDAO;
 import com.tiptech.tipqadatamodel.dao.RiTransactDAO;
+import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.dao.StandardRemarkDAO;
 import com.tiptech.tipqadatamodel.dao.UserDAO;
 import com.tiptech.tipqadatamodel.dao.WarehouseDAO;
@@ -164,6 +165,8 @@ import com.tiptech.tipqaservices.dto.FindOperationResponseDTO;
 import com.tiptech.tipqaservices.dto.FindStandardTextResponseDTO;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.MemoResponseDTO;
+import com.tiptech.tipqaservices.dto.SecurityGroupFindFormRequestDTO;
+import com.tiptech.tipqaservices.dto.SecurityGroupFindFormResponseDTO;
 import java.util.ArrayList;
 import java.util.List;
 import org.apache.logging.log4j.LogManager;
@@ -294,6 +297,9 @@ public class LookupService {
 
     @Autowired
     private CountryCodeDAO countryCodeDAO;
+    
+    @Autowired
+    private SecurityDAO securityDAO;
         
     @Autowired
     private MemoService memoService;
@@ -892,5 +898,11 @@ public class LookupService {
         }
         response.setTaskCodeList(res);
         return response;
+    }
+    
+    public SecurityGroupFindFormResponseDTO getSecurityGroups(SecurityGroupFindFormRequestDTO request) {
+        SecurityGroupFindFormResponseDTO securityGroupFindFormResponseDTO = new SecurityGroupFindFormResponseDTO();
+        securityGroupFindFormResponseDTO.setSecurityGroupList(securityDAO.getSecurityGroups(request.getBusinessUnit(), request.getSecurityGroup(), request.getSecurityDesc()));
+        return securityGroupFindFormResponseDTO;
     }
 }
