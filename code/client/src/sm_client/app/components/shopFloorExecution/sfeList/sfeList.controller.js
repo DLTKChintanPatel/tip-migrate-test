@@ -1,4 +1,4 @@
-// LINT_TAG 83F0809ECE292CE8163A4CD33A27DFE000DD1986AEB8E066A36DA2B8B5299ED6
+// LINT_TAG B42FFC8EBCB416AEC438FB82E3D5D6974523269B13D47D41DAA8C97E964123D1
 'use strict';
 import $log from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -857,7 +857,9 @@ class SfeListController extends ShopFloorExecutionController {
             "operationStatus": row.operationStatus,
             "partNumber": row.partNumber,
             "moduleType": "SN",
-            "businessUnit": row.businessUnit
+            "businessUnit": row.businessUnit,
+            "moduleFk": row.goperationPk,
+            "moduleRev": row.opcodeRevision
         };
         return this.sfeListService.saveCustomElementDataForSn(params).then(resp => {
             let message = resp.message;

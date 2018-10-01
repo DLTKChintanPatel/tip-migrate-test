@@ -1,4 +1,4 @@
-// LINT_TAG 3BCF7F4F13EAD702C5453D0E1A88A2F6825011595B3B22A93605BC205976DBC7
+// LINT_TAG 60684A8476DE7C256BC6857560E665CD497EB938A21A9B5BAC67CC4FF913FDA5
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -3049,7 +3049,9 @@ class ShopFloorExecutionController extends ComponentController {
                     "workOrder": this.domain.selectedWorkOrderData.workOrder,
                     "operationCode": this.domain.currentOperationInfo.woOperationStepRecord.operationCode,
                     "stepOrder":     this.domain.currentOperationInfo.woOperationStepRecord.stepOrder,
-                    "businessUnit": this.userData.businessUnit
+                    "businessUnit": this.userData.businessUnit,
+                    "moduleFk":  this.domain.currentOperationInfo.operation.goperationPk,
+                    "moduleRev": this.domain.currentOperationInfo.woOperationStepRecord.opcodeRevision
                 };
                 this.shopFloorExecutionService.saveCustomElementDataForSn( params ).then( data => {
                     let message = data.message;
