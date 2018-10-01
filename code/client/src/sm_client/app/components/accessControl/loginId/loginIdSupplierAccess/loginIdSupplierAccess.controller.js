@@ -1,4 +1,4 @@
-// LINT_TAG B83236E3BA4CA4037FD0321AB12BE22CB3EE37D22738CAC58535164B4EFF0738
+// LINT_TAG A341FFBC18F7F1F6E2CEA0D036F6B3151270CE7068733306DBB92C92591ECEAA
 'use strict';
 import $log from 'hlog';
 import LoginIdController from '../loginId.controller';
@@ -234,6 +234,8 @@ class loginIdSupplierAccessController extends LoginIdController {
             this.domain.currentSelectedSupplierAccessRecord = this.loginIdSupplierAccessGridData[0];
             this.changeSelectedRow();
         }
+        
+        this.dataModified();
     }
 
     supplierFindFormGridClickOK(data) {
@@ -256,6 +258,8 @@ class loginIdSupplierAccessController extends LoginIdController {
         }
 
         this.loginIdSupplierAccessGridData.push(newSupplierAccess);
+
+        this.dataModified();
     }
 
     validateSupplierAndGetSiteCodes() {

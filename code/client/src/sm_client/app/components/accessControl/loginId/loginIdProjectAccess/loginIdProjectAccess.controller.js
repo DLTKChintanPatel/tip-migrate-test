@@ -1,4 +1,4 @@
-// LINT_TAG 8A479EA4DB1C2552159585ABA39B7CDF04BD7F0FBB841531E6838FE7A922B0B4
+// LINT_TAG 1420807DC658194AB7EC1E98AB71E44CD16CE586CD9F24B27FD3929B1D35EB6
 'use strict';
 import $log from 'hlog';
 import LoginIdController from '../loginId.controller';
@@ -207,6 +207,8 @@ class loginIdProjectAccessController extends LoginIdController {
             this.domain.currentSelectedProjectAccessRecord = this.loginIdProjectAccessGridData[0];
             this.changeSelectedRow();
         }
+
+        this.dataModified();
     }
 
     projectFindFormGridClickOK([data]) {
@@ -229,6 +231,7 @@ class loginIdProjectAccessController extends LoginIdController {
 
         this.loginIdProjectAccessGridData.push(newProjectAccess);
         angular.element('#projectQuery').modal('hide');
+        this.dataModified();
     }
 
     getAuditTrailGridConfig() {

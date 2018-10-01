@@ -1,4 +1,4 @@
-// LINT_TAG E5F09C84D65E91C24CCE86194C9AA6B34A7513F67CBC60FA386C7227D719140B
+// LINT_TAG AD305B9B8998B9170C6212A969370AF42CE1981C66257E026478070FC42045DA
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../components.controller';
@@ -151,7 +151,9 @@ class LoginIdController extends ComponentController {
     }
 
     saveData() {
-        this.saveLoginIdData();
+        if(this.domain.loginIdDataModified || this.domain.currentBusinessUnitDataModified) {
+            this.saveLoginIdData();
+        }
         this.Scope.$broadcast('LOGIN_ID_SAVE_CHANGES');
     }
 
@@ -392,6 +394,42 @@ class LoginIdController extends ComponentController {
             self.domain.currentBusinessUnitDetail.webAdministratorValue = self.domain.currentBusinessUnitDetail.webAdministrator == 'T' ? true : false;
             self.domain.currentBusinessUnitDetail.mdAccessValue = self.domain.currentBusinessUnitDetail.mdAccess == 'T' ? true : false;
         }
+    }
+
+    checkGoingToStateToSaveModifiedData () {
+        let goingToState = super.getGoingToState();
+        let leavingState = this.leavingState;
+        if (( leavingState == "app.accesscontrol.loginid.currentbusinessunit" && goingToState == "app.accesscontrol.loginid.loginiddetails" ) || ( leavingState == "app.accesscontrol.loginid.loginiddetails" && goingToState == "app.accesscontrol.loginid.currentbusinessunit")) {
+            return false;
+        }
+        return true;
+    }
+
+    cleanup ( eventType, event ) {
+        $log.info( "cleanup eventType =" + eventType );
+        var doLogout = true;
+        switch ( eventType ) {
+            case "stateChange":
+                super.cleanup();
+                $log.info( "goingtostate=", super.getGoingToState() );
+                 if ( this.checkGoingToStateToSaveModifiedData() && this.domain.isEditMode ) {
+                    event.preventDefault();
+                    this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    angular.element( '#loginIdModal' ).modal( 'show' );
+                }
+                doLogout = false;
+
+                break;
+            case "tip:download":
+                doLogout = false;
+                break;
+            case "unloadHandler":
+            case "tip:logout":
+                $log.info( "unloadHandler" );
+                doLogout = false;
+                break;
+        }
+        return doLogout;
     }
 }
 
