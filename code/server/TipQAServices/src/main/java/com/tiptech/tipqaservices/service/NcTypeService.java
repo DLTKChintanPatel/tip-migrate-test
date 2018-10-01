@@ -16,6 +16,8 @@ import com.tiptech.tipqadatamodel.domain.GLocationCodes;
 import com.tiptech.tipqadatamodel.domain.NcApprovals;
 import com.tiptech.tipqadatamodel.domain.NcTypDisCdRel;
 import com.tiptech.tipqadatamodel.domain.NcTypeHist;
+import com.tiptech.tipqadatamodel.dto.NcTypeCaRelationRequestDTO;
+import com.tiptech.tipqadatamodel.dto.NcTypeCaRelationResponseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
@@ -64,6 +66,7 @@ public class NcTypeService {
     @Autowired
     private LocationDAO locationDAO;
     
+    
     public NcTypeHistoryListResponseDTO getNcTypeHistList(NcTypeRequestDTO request){
         NcTypeHistoryListResponseDTO response = new NcTypeHistoryListResponseDTO();
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
@@ -72,6 +75,13 @@ public class NcTypeService {
         return response;
     }
     
+    public NcTypeCaRelationResponseDTO getNcTypeCaRelation(NcTypeCaRelationRequestDTO request) throws Exception{
+        NcTypeCaRelationResponseDTO response = new NcTypeCaRelationResponseDTO();
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        response.setCaRelation(ncTypeDAO.getNcTypeCaRelation(businessUnitList, request.getNcType()));
+        return response;
+    }
+  
     public GetApprovalGroupByNcTypeListRequestDTO getApprovalGroupByNcType(NcTypeRequestDTO aRequest){
         GetApprovalGroupByNcTypeListRequestDTO response = new GetApprovalGroupByNcTypeListRequestDTO();
         List<NcApprovals> ncApprovalsList =  ncTypeDAO.getNcApprovalsByType(aRequest.getTypeCode(), aRequest.getBusinessUnit());

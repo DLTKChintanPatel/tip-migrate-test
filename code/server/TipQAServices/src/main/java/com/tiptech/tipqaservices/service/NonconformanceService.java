@@ -1,4 +1,4 @@
-// LINT_TAG D134A25D21F8DB1C9683E4724894E6A4F5F931EC1B2B84F142D348CA66F22D27
+// LINT_TAG DB14B2C4B4FFFDEBC1DBE0D3F7FF80045C67EF747E7960A4A8DE547222A03DCF
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -17,6 +17,7 @@ import com.tiptech.tipqadatamodel.dao.GProcessCodesDAO;
 import com.tiptech.tipqadatamodel.dao.GVendorDAO;
 import com.tiptech.tipqadatamodel.dao.InspectionDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
+import com.tiptech.tipqadatamodel.dao.MemosDAO;
 import com.tiptech.tipqadatamodel.dao.NcTypeDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceDispositionManagerDAO;
@@ -222,6 +223,9 @@ public class NonconformanceService {
 
     @Autowired
     private GApprovalGroupsDAO gApprovalGroupsDAO;
+    
+    @Autowired
+    private MemosDAO memosDAO;
 
     @Autowired
     private NcTypeDAO ncTypeDAO;
@@ -1773,6 +1777,10 @@ public class NonconformanceService {
             if (!canSave) {
                 continue;
             }
+            
+            long curMtsn = ncline.getNclineMtsn();
+            long newMtsn = memosDAO.updateMemo("NC", dto.getDescription(), dto.getBusinessUnit(), curMtsn);
+            ncline.setNclineMtsn(newMtsn);
 
             ncline.setNdate(dateUtils.getCurrentDBDate());
 
