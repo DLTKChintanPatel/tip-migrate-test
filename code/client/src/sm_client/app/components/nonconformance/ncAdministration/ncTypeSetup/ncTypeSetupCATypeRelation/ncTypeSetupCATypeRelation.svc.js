@@ -16,12 +16,14 @@ class ncTypeSetupCATypeRelationService {
             {
                 "alignment": 'center',
                 "dataField": 'type',
-                "caption":   lang.CA_TYPE
+                "caption":   lang.CA_TYPE,
+                "allowEditing": true,
             },
             {
                 "alignment": 'center',
                 "dataField": 'typeDesc',
-                "caption":   lang.DESCRIPTION
+                "caption":   lang.DESCRIPTION,
+                "allowEditing": false,
             },
         ];
         return columns;
