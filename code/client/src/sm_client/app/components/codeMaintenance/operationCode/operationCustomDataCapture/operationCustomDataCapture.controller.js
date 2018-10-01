@@ -1,4 +1,4 @@
-// LINT_TAG E69E3E52CA5991A11F23BBACB88E3F9547C85FEC4B30008B1ED21781DFBFCD98
+// LINT_TAG 9F9E3081B053C817B3C3E25CA46E2FA4429157CC92AC85F306859DE0E826FF79
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -48,9 +48,9 @@ class OperationCustomDataCaptureController extends OperationCodeController {
     }
 
     updateRecordsToElementsRelation () {
-        let uiElementsPks = {};
+        let elementIds = {};
         for ( let i =0; i< this.customDataCaptureView.length; i++ ) {
-            uiElementsPks[this.customDataCaptureView[i].guiElementsPk] = this.customDataCaptureView[i].isRequired ? "T" : "F";
+            elementIds[this.customDataCaptureView[i].elementId] = this.customDataCaptureView[i].isRequired ? "T" : "F";
         }
         if ( this.isDataModified ) {
             let params = {
@@ -59,7 +59,7 @@ class OperationCustomDataCaptureController extends OperationCodeController {
                 "moduleRev":         this.operationRecord.revision,
                 "moduleName":        "SN",
                 "loginId":           this.userData.loginId,
-                "uiElementsPks":     uiElementsPks,
+                "elementIds":        elementIds,
                 "screenName":        "shopData",
                 "businessUnit":      this.userData.businessUnit
             };
@@ -138,7 +138,7 @@ class OperationCustomDataCaptureController extends OperationCodeController {
         elementToView.mruCapable = elementToView.mruCapable === "T" ? true : false;
         elementToView.isReadOnly = false;
         elementToView.isVisible = true;
-        elementToView.canDelete = true;
+        elementToView.canDelete = false;
         if (elementToView.elementType === 'timeControlled') {
             elementToView.width = "col-xs-12 col-sm-8 col-md-8"; //default is 'col-xs-12 col-sm-6 col-md-4'
         }

@@ -318,7 +318,7 @@
 			</div>
 			<div class="row">
 				<div class="form-group col-xs-12 col-sm-6 col-md-4" ng-repeat="option in vm.element.radioGroupOptions">
-					<input type="radio" ng-click="vm.element.ngClickEvent(vm.element)" ng-model="vm.element.dataSource[vm.element.bindValue]" ng-value="option" ng-disabled="vm.element.isReadOnly"/>{{option}}
+					<input type="radio" ng-click="vm.element.ngClickEvent(vm.element)" ng-model="vm.element.dataSource[vm.element.bindValue]" ng-change="vm.element.ngChangeEvent()" ng-value="option" ng-disabled="vm.element.isReadOnly"/>{{option}}
 				</div>
 			</div>
 		</div>

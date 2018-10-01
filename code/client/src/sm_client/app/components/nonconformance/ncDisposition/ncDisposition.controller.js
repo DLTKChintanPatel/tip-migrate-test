@@ -1,4 +1,4 @@
-// LINT_TAG 515149CD9DCA6060272AA5E5A34F1291CC4C72FABEFC3CE740417FD7C8ECCB8D
+// LINT_TAG A0053467356AA9495545A3A531E04513BE9B31BC66BE1F2AA006C84A4909FF8D
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -72,6 +72,7 @@ class ncDispositionController extends NonconformanceController {
             // this.activate();
         } );
         $scope.$on( 'NC_RECORD_SAVE', () => {
+            this.saveCustomElementsData(this.ncLineItem.ncLetter, this.ncLineItem.lineNumber);
             this.validateNclinesData().then(() => {
                 this.saveData();
             }, () => {
@@ -81,6 +82,7 @@ class ncDispositionController extends NonconformanceController {
 //            self.reverseRecord( args.newNcStatus );
 //        } );
         $scope.$on( 'NC_RECORD_PROCESS', () => {
+            this.saveCustomElementsData(this.ncLineItem.ncLetter, this.ncLineItem.lineNumber);
             this.process();
         } );
 
@@ -1214,12 +1216,14 @@ class ncDispositionController extends NonconformanceController {
             // No need to hit the server if we can't edit the data
             if ( this.isStatusViewOnly ) {
                 this.ncLineItem = this.getNCLine( index );
+                this.loadCustomElementsData(this.ncLineItem.ncLetter, this.ncLineItem.lineNumber);
                 this.checkModifyNclineD();
                 this.getAllocatedBasedOnLetter();
                 // this.updateViews();
             } else {
                 this.saveData().then( () => {
                     this.ncLineItem = this.getNCLine( index );
+                    this.loadCustomElementsData(this.ncLineItem.ncLetter, this.ncLineItem.lineNumber);
                     this.checkModifyNclineD();
                     this.getAllocatedBasedOnLetter();
                     // this.updateViews();
@@ -1315,6 +1319,7 @@ class ncDispositionController extends NonconformanceController {
         this.getAllocatedBasedOnLetter();
         this.ncData.nclinesD.splice(this.getInsertIndex(), 0, this.ncLineItem);
         this.sortLines();
+        this.customElementData = {};
         // this.ncData.nclinesD.push(this.ncLineItem);
         // this.scope.letterHighest = this.ncLineItem.ncLetter;
         this.scope.highestLine = this.getHighestLine();
@@ -1340,6 +1345,7 @@ class ncDispositionController extends NonconformanceController {
             index = index - 1;
             this.scope.highestLine = this.getHighestLine();
             this.ncLineItem = this.getNCLine( index );
+            this.loadCustomElementsData(this.ncLineItem.ncLetter, this.ncLineItem.lineNumber);
             this.checkModifyNclineD();
             this.getAllocatedBasedOnLetter();
             this.updateViews();
@@ -1351,6 +1357,7 @@ class ncDispositionController extends NonconformanceController {
     clickCancel () {
         $log.info( 'clickCancel' );
         this.ncLineItem = this.ncData.nclinesD[this.scope.currentNumber] = jQuery.extend( true, {}, this.ncLineItemOrig );
+        this.loadCustomElementsData(this.ncLineItem.ncLetter, this.ncLineItem.lineNumber);
         this.checkModifyNclineD();
         this.updateViews();
     }
@@ -1661,6 +1668,7 @@ class ncDispositionController extends NonconformanceController {
                 if( this.isFromNcUIConfig ) {
                     this.uiConfigSetup(); //Only for NcType maintenance
                 }
+                this.loadCustomElementsData(this.ncLineItem.ncLetter, this.ncLineItem.lineNumber);
             } );
         });
     }
@@ -1690,7 +1698,7 @@ class ncDispositionController extends NonconformanceController {
                     }
                 }
             }
-            if (!userCanEdit || (this.userData.restrictSupplier && !this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, this.ncRecord.ncWhoResp, this.enums.MODULE_NAME.NC))) {
+            if (!userCanEdit || !this.canEditThisStatus || (this.userData.restrictSupplier && !this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, this.ncRecord.ncWhoResp, this.enums.MODULE_NAME.NC))) {
                 this.setScreenViewOnly();
             } else {
                 this.setIsStatusViewOnly(false);

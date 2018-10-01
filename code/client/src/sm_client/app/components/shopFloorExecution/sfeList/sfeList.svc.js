@@ -1,4 +1,4 @@
-// LINT_TAG 41568F532A2E88642EFAF58A6C7CE951C8277C2C0A93304330D34BB8F9C9A998
+// LINT_TAG 49C71B62D37C63865889F1FCEA594FBAE87A709E1B5644C4B11FBEDD06DFD4E2
 'use strict';
 import $log from 'hlog';
 
@@ -605,8 +605,8 @@ class sfeListService {
         return columns;
     }
 
-    saveCustomElemenetsData ( request ) {
-        return this.dataService.saveCustomElemenetsData( request ).then( result => result.data );
+    saveCustomElementDataForSn ( request ) {
+        return this.dataService.saveCustomElementDataForSn( request ).then( result => result.data );
     }
 
     startWorkOrderOperation ( request ) {

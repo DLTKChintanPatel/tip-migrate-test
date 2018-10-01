@@ -1,4 +1,4 @@
-// LINT_TAG AC2202832BF8C9C95B69350681396230F58AFE4CF397D8A9094FDA4A6B9D55D7
+// LINT_TAG 960C73D2A7174FC6299B02D2F2F6F8427C0F338876B64F70908C29D32A367C12
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -95,6 +95,7 @@ class ncDiscrepancyController extends NonconformanceController {
         } );
 
         $scope.$on( 'NC_RECORD_SAVE', () => {
+            this.saveCustomElementsData(this.ncLineItem.ncLetter);
             this.validateNclinesData().then( () => {
                 this.saveData();
             }, () => {
@@ -963,6 +964,7 @@ class ncDiscrepancyController extends NonconformanceController {
 
     process () {
         this.processClick = true;
+        this.saveCustomElementsData(this.ncLineItem.ncLetter);
         this.validateNclinesData().then( result => {
             this.saveData().then( () => {
                 this.validateQty().then( () => {
@@ -1228,8 +1230,12 @@ class ncDiscrepancyController extends NonconformanceController {
                 this.validateNclinesRequired( index + 1, deferred );
             }
         } else {
+            // let previousLetter = angular.copy(this.ncLineItem.ncLetter);
             this.scope.currentNumber = this.origIdx;
             this.ncLineItem = this.getNCLine( this.scope.currentNumber );
+            // if( previousLetter != this.ncLineItem.ncLetter ) {
+                this.loadCustomElementsData(this.ncLineItem.ncLetter);
+            // }
             this.checkModifyNcline();
             this.updateViews();
             deferred.resolve( [] );
@@ -1511,6 +1517,7 @@ class ncDiscrepancyController extends NonconformanceController {
         // No need to hit the server if we can't edit the data
         if ( this.isStatusViewOnly ) {
             this.ncLineItem = this.getNCLine( index );
+            this.loadCustomElementsData(this.ncLineItem.ncLetter);
             this.checkModifyNcline();
             this.getAllocatedBasedOnLetter();
         } else {
@@ -1518,6 +1525,7 @@ class ncDiscrepancyController extends NonconformanceController {
             this.validateNclinesData( () => {
                 this.saveData().then( () => {
                     this.ncLineItem = this.getNCLine( index );
+                    this.loadCustomElementsData(this.ncLineItem.ncLetter);
                     this.checkModifyNcline();
                     this.getAllocatedBasedOnLetter();
                 } );
@@ -1644,6 +1652,8 @@ class ncDiscrepancyController extends NonconformanceController {
         }
         this.ncData.nclines.push( this.ncLineItem );
         this.scope.letterHighest = this.ncLineItem.ncLetter;
+        this.customElementData = {};
+        this.loadCustomElementsData(this.ncLineItem.ncLetter);
         this.checkModifyNcline();
         this.getAllocatedBasedOnLetter();
         this.updateViews();
@@ -1670,6 +1680,7 @@ class ncDiscrepancyController extends NonconformanceController {
                 this.scope.currentNumber--;
             }
             this.ncLineItem = this.getNCLine( this.scope.currentNumber );
+            this.loadCustomElementsData(this.ncLineItem.ncLetter);
             this.scope.letterHighest = this.getHighestNCLine().ncLetter ? this.getHighestNCLine().ncLetter : '';
             this.checkModifyNcline();
             this.updateViews();
@@ -1682,6 +1693,7 @@ class ncDiscrepancyController extends NonconformanceController {
     clickCancel () {
         $log.info( 'clickCancel' );
         this.ncLineItem = this.ncData.nclines[this.scope.currentNumber] = jQuery.extend( true, {}, this.ncLineItemOrig );
+        this.loadCustomElementsData(this.ncLineItem.ncLetter);
         this.checkModifyNcline();
         this.updateViews();
     }
@@ -2001,13 +2013,15 @@ class ncDiscrepancyController extends NonconformanceController {
                             }
                         }
                     }
-                    if ( !userCanEdit || ( this.userData.restrictSupplier && !this.isSameLoginIdOrValidApprGrpMember( this.userData.loginId, this.ncRecord.ncWhoResp, this.enums.MODULE_NAME.NC ) ) ) {
+                    if ( !userCanEdit || !this.canEditThisStatus || ( this.userData.restrictSupplier && !this.isSameLoginIdOrValidApprGrpMember( this.userData.loginId, this.ncRecord.ncWhoResp, this.enums.MODULE_NAME.NC ) ) ) {
                         this.setScreenViewOnly();
                     }
                 }
                 this.enableDisableFields();
                 if( this.isFromNcUIConfig ) {
                     this.uiConfigSetup(); //Only for NcType maintenance
+                } else {
+                    this.loadCustomElementsData(this.ncLineItem.ncLetter);
                 }
             } );
         });

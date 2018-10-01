@@ -1,4 +1,4 @@
-// LINT_TAG 5C2E35AA7B4068E668793D998AC0E4B4504A82F9B07CEC83664066A71B4DF487
+// LINT_TAG 2EA2E9238C8009F459F6D4AF0ADB84605BB23B04718DEC515BF61BEC7CED616C
 'use strict';
 import $log from 'hlog';
 
@@ -73,6 +73,14 @@ class ncCauseCorrectiveActionService {
 
         ];
         return columns;
+    }
+
+    getSavedCustomElementDataForNc ( request ) {
+        return this.dataService.getSavedCustomElementDataForNc( request ).then( result => result.data );
+    }
+
+    saveCustomElementDataForNc ( request ) {
+        return this.dataService.saveCustomElementDataForNc( request ).then( result => result.data );
     }
 
     getAllCustomElements ( params ) {

@@ -1,4 +1,4 @@
-// LINT_TAG E36ACF82890D3952007E55968FBFE8B59801524C0C2ABEB2903352F2CB47471B
+// LINT_TAG DF772EA6A9F942E1A86D455D5C3E343DEB371CE6EA336093A9C938B248CB0343
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -55,12 +55,14 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
             // self.activate();
         } );
         $scope.$on( 'NC_RECORD_SAVE', function () {
+            self.saveCustomElementsData( self.ncLineItem.ncLetter );
             self.saveData();
         } );
 //        $scope.$on( 'NC_RECORD_REVERSE', ( event, args ) => {
 //            self.reverseRecord( args.newNcStatus );
 //        } );
         $scope.$on( 'NC_RECORD_PROCESS', function () {
+            self.saveCustomElementsData( self.ncLineItem.ncLetter );
             self.process();
         } );
 
@@ -422,6 +424,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
     setActiveRecord ( index ) {
         this.scope.currentNumber = index;
         this.ncLineItem = this.getNCLine( this.ncDomainData.nclinesCaCo, this.getLetterFromNumber( this.scope.currentNumber ) );
+        this.loadCustomElementsData( this.ncLineItem.ncLetter );
         // No need to hit the server if we can't edit the data
         if ( this.isStatusViewOnly ) {
             this.checkModifyNclineC();
@@ -469,6 +472,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
     clickCancel () {
         $log.info( 'clickCancel' );
         this.ncLineItem = this.ncDomainData.nclinesCaCo[this.scope.currentNumber] = jQuery.extend( true, {}, this.ncLineItemOrig );
+        this.loadCustomElementsData( this.ncLineItem.ncLetter );
         this.checkModifyNclineC();
         this.updateViews();
     }
@@ -877,7 +881,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
                             }
                         }
                     }
-                    if ( !userCanEdit || ( this.userData.restrictSupplier && !this.isSameLoginIdOrValidApprGrpMember( this.userData.loginId, this.ncRecord.ncWhoResp, this.enums.MODULE_NAME.NC ) ) ) {
+                    if ( !userCanEdit || !this.canEditThisStatus || ( this.userData.restrictSupplier && !this.isSameLoginIdOrValidApprGrpMember( this.userData.loginId, this.ncRecord.ncWhoResp, this.enums.MODULE_NAME.NC ) ) ) {
                         this.setScreenViewOnly();
                     }
                 }
@@ -885,6 +889,8 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
                 this.enableDisableFields();
                 if( this.isFromNcUIConfig ) {
                     this.uiConfigSetup(); //Only for NcType maintenance
+                } else {
+                    this.loadCustomElementsData( this.ncLineItem.ncLetter );
                 }
                 // this.updateViews();
             } );

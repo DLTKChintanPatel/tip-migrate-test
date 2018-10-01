@@ -1,4 +1,4 @@
-// LINT_TAG 7168165BBED5CF742E10EA24B8BF33E79FE13DB2C29BF5FF54171AFD0F032CB3
+// LINT_TAG BAC1B29BEBBD0060FF12B811C6FD790149B499C94DDE18C4B5EFBDCA8DCC94F
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -3233,12 +3233,20 @@ class DataService {
     //     return this.doPut( 'dataCapture/activate', params );
     // }
 
-    getCustomElementsSavedData ( params ) {
-        return this.doPut( 'dataCapture/getSavedData', params );
+    getSavedCustomElementDataForSn ( params ) {
+        return this.doPut( 'sn/dataCapture/getSavedData', params );
     }
 
-    saveCustomElemenetsData ( params ) {
-        return this.doPut( 'dataCapture/saveData', params );
+    saveCustomElementDataForSn ( params ) {
+        return this.doPut( 'sn/dataCapture/saveData', params );
+    }
+
+    getSavedCustomElementDataForNc ( params ) {
+        return this.doPut( 'nc/dataCapture/getSavedData', params );
+    }
+
+    saveCustomElementDataForNc ( params ) {
+        return this.doPut( 'nc/dataCapture/saveData', params );
     }
 
     //Data segments

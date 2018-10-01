@@ -1,4 +1,4 @@
-// LINT_TAG D4FCAD6B0266EBCB83F69A6FB79E4690DF032D322A2D64183557077B732AC9A2
+// LINT_TAG 3BCF7F4F13EAD702C5453D0E1A88A2F6825011595B3B22A93605BC205976DBC7
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -2866,6 +2866,9 @@ class ShopFloorExecutionController extends ComponentController {
                                 this.customDataCaptureView[i].minLimitTc = this.customDataCaptureView[i].minLimitTc ? this.customDataCaptureView[i].minLimitTc : 0;
                                 //this.customElementData[this.customDataCaptureView[i].bindValue4] = this.customDataCaptureView[i].maxLimitTc;
                             }
+                            if (this.customDataCaptureView[i].elementType === 'attachmentbarWithTextarea') {
+                                this.customDataCaptureView[i].attachmentSettings = this.getAttachmentSettings();
+                            }
                         }
                         // this.getSavedElementsData();
                         // this.loadUILayout();
@@ -2873,6 +2876,22 @@ class ShopFloorExecutionController extends ComponentController {
                 }
             } );
         }
+    }
+
+    getAttachmentSettings() {
+        let attachmentSetting = {
+            "isViewOnly":          false,
+            "moduleType":          "SN",
+            "canInsertAttachment": true,
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        "",
+            "attachmentGrp":       0,
+            "viewingDoc":          false
+        };
+        this.setupAttachBars(attachmentSetting);
+        return attachmentSetting
     }
 
     getSavedElementsData () {
@@ -2908,7 +2927,7 @@ class ShopFloorExecutionController extends ComponentController {
                 "elementId": elementIdList,
                 "moduleSn":  minStepSn
             };
-            return this.shopFloorExecutionService.getCustomElementsSavedData( params ).then( data => {
+            return this.shopFloorExecutionService.getSavedCustomElementDataForSn( params ).then( data => {
                 let message = data.message;
                 if ( message ) {
                     this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
@@ -2927,35 +2946,61 @@ class ShopFloorExecutionController extends ComponentController {
             for ( let i = 0; i < dataFromDb.length; i++ ) {
                 for ( let j = 0; j < this.customDataCaptureView.length; j++ ) {
                     if ( dataFromDb[i].elementId == this.customDataCaptureView[j].elementId ) {
-                        //For elementValue
-                        if ( this.customDataCaptureView[j].elementType === 'number' ) {
-                            this.customElementData[ dataFromDb[i].elementId ] = Number( dataFromDb[i].elementValue );
-                        } else if ( this.customDataCaptureView[j].elementType === 'date' || this.customDataCaptureView[j].elementType === 'datetime' ) {
-                            this.customElementData[ dataFromDb[i].elementId ] = this.frmtDateToDate( dataFromDb[i].elementValue );
-                        } else {
-                            this.customElementData[ dataFromDb[i].elementId ] = dataFromDb[i].elementValue;
-                        }
-                        //For elementValue2
-                        if( dataFromDb[i].elementValue2 ) {
-                            //Eventually we will have more data type, not just date
-                            if ( this.customDataCaptureView[j].elementType === 'timeControlled' ) {
-                                this.customElementData[ dataFromDb[i].elementId + 'ev2'] = this.frmtDateToDate( dataFromDb[i].elementValue2, true );
-                            } else {
-                                this.customElementData[ dataFromDb[i].elementId + 'ev2'] = dataFromDb[i].elementValue2;
-                            }
-                        }
-                        //For elementValue3
-                        if ( dataFromDb[i].elementValue3 ) {
-                            if ( this.customDataCaptureView[j].elementType === 'timeControlled' ) {
-                                this.customElementData[ dataFromDb[i].elementId + 'ev3'] = this.frmtDateToDate( dataFromDb[i].elementValue3, true );
-                            } else {
-                                this.customElementData[ dataFromDb[i].elementId + 'ev3'] = dataFromDb[i].elementValue3;
-                            }
+                        switch( this.customDataCaptureView[j].elementType ) {
+                            case 'input':
+                            case 'checkbox':
+                            case 'dropdown':
+                            case 'radiogroup':
+                                this.customElementData[ dataFromDb[i].elementId ] = dataFromDb[i].textValue;
+                                break;
+                            case 'textarea':
+                            case 'attachmentbarWithTextarea':
+                                if( dataFromDb[i].textMtsn ) {
+                                    this.getMemoTextByMtsn( dataFromDb[i].textMtsn ).then( data => {
+                                        this.customElementData[ dataFromDb[i].elementId ] = data.text;
+                                        this.customDataCaptureView[j].memoTextOriginal = angular.copy(this.customElementData[ dataFromDb[i].elementId ]);
+                                    });
+                                } else {
+                                    this.customElementData[ dataFromDb[i].elementId ] = "";
+                                }
+                                if( dataFromDb[i].attachmentGrp ) {
+                                    this.customDataCaptureView[j].attachmentSettings.attachmentGrp = dataFromDb[i].attachmentGrp;
+                                }
+                                break;
+                            case 'number':
+                                this.customElementData[ dataFromDb[i].elementId ] = dataFromDb[i].numberValue;
+                                break;
+                            case 'date':
+                            case 'datetime':
+                                this.customElementData[ dataFromDb[i].elementId ] = this.frmtDateToDate( dataFromDb[i].dateValue );
+                                break;
+                            case 'timeControlled':
+                                this.customElementData[ dataFromDb[i].elementId] = dataFromDb[i].elapsedTime;
+                                this.customElementData[ dataFromDb[i].elementId + 'ev2'] = this.frmtDateToDate( dataFromDb[i].startTime, true );
+                                this.customElementData[ dataFromDb[i].elementId + 'ev3'] = this.frmtDateToDate( dataFromDb[i].endTime, true );
+                                break;
+                            default:
+                                break;
                         }
                     }
                 }
             }
         }
+    }
+
+    /**Return memotext for mtsn*/
+    getMemoTextByMtsn( mtsn ) {
+        let params = {
+            "businessUnit": this.userData.businessUnit,
+            "moduleType":   'SN',
+            "rStatus":      'A',
+            "mtsn":         mtsn
+        };
+        return this.dataService.getMemoText( params ).then( data => {
+            if ( data.data ) {
+                return data.data;
+            }
+        } );
     }
 
     validateCustomElementData () {
@@ -3003,9 +3048,10 @@ class ShopFloorExecutionController extends ComponentController {
                     "loginId":            this.userData.loginId,
                     "workOrder": this.domain.selectedWorkOrderData.workOrder,
                     "operationCode": this.domain.currentOperationInfo.woOperationStepRecord.operationCode,
-                    "stepOrder":     this.domain.currentOperationInfo.woOperationStepRecord.stepOrder
+                    "stepOrder":     this.domain.currentOperationInfo.woOperationStepRecord.stepOrder,
+                    "businessUnit": this.userData.businessUnit
                 };
-                this.shopFloorExecutionService.saveCustomElemenetsData( params ).then( data => {
+                this.shopFloorExecutionService.saveCustomElementDataForSn( params ).then( data => {
                     let message = data.message;
                     if ( message ) {
                         this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
@@ -3035,19 +3081,39 @@ class ShopFloorExecutionController extends ComponentController {
                 if(!key.includes('ev2') && !key.includes('ev3')) {
                     let data = {};
                     data.elementId = key;
-                    if ( typeof this.customElementData[key] == 'undefined' ) {
-                        data.elementValue = "";
-                    } else if ( this.customElementData[key] instanceof Date ) {
-                        data.elementValue = this.customElementData[key]? this.frmtDateDetailedToDate( this.customElementData[key], true ) : null;
-                    }
-                    else {
-                        data.elementValue = this.customElementData[key].toString();
-                    }
-                    if (this.customElementData[key + 'ev2'] instanceof Date) {
-                        data.elementValue2 = this.customElementData[key + 'ev2']? this.frmtDateDetailedToDate( this.customElementData[key + 'ev2'], true ) : null;
-                    }
-                    if (this.customElementData[key + 'ev3'] instanceof Date) {
-                        data.elementValue3 = this.customElementData[key + 'ev3']? this.frmtDateDetailedToDate( this.customElementData[key + 'ev3'], true ) : null;
+                    let element = this.customDataCaptureView.find(o => o.elementId == key);
+                    data.guiElementsFk = element.guiElementsPk;
+                    switch( element.elementType ) {
+                        case 'input':
+                        case 'checkbox':
+                        case 'dropdown':
+                        case 'radiogroup':
+                            data.textValue = this.customElementData[key];
+                            break;
+                        case 'textarea':
+                        case 'attachmentbarWithTextarea':
+                            data.memoText = this.customElementData[key];
+                            if(data.memoText != element.memoTextOriginal){
+                                data.isMemoTextChanged = true;
+                            }
+                            if( element.attachmentSettings && element.attachmentSettings.attachmentGrp ){
+                                data.attachmentGrp = element.attachmentSettings.attachmentGrp
+                            }
+                            break;
+                        case 'number':
+                            data.numberValue = Number( this.customElementData[key] );
+                            break;
+                        case 'date':
+                        case 'datetime':
+                            data.dateValue = this.customElementData[key]? this.frmtDateDetailedToDate( this.customElementData[key], true ) : null;
+                            break;
+                        case 'timeControlled'://TODO
+                            data.startTime = this.customElementData[key + 'ev2']? this.frmtDateDetailedToDate( this.customElementData[key + 'ev2'], true ) : null;
+                            data.endTime = this.customElementData[key + 'ev3']? this.frmtDateDetailedToDate( this.customElementData[key + 'ev3'], true ) : null;
+                            data.elapsedTime = this.customElementData[key];
+                            break;
+                        default:
+                            break;
                     }
                     customElementDataDTO.push( data );
                 }
