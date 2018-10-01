@@ -1,4 +1,4 @@
-// LINT_TAG 6779C0C21E7F541D645B07CD5AFDE7FE73E91C408D320E311B0C8217750E4CE4
+// LINT_TAG E2FA149EAACD1BF05231E458A8A5545EA56EB174D83BB630E59697BCD4D13E00
 'use strict';
 import $log from 'hlog';
 
@@ -16,12 +16,14 @@ class ncTypeSetupCATypeRelationService {
             {
                 "alignment": 'center',
                 "dataField": 'type',
-                "caption":   lang.CA_TYPE
+                "caption":   lang.CA_TYPE,
+                "allowEditing": true,
             },
             {
                 "alignment": 'center',
                 "dataField": 'typeDesc',
-                "caption":   lang.DESCRIPTION
+                "caption":   lang.DESCRIPTION,
+                "allowEditing": false,
             },
         ];
         return columns;

@@ -1,4 +1,4 @@
-// LINT_TAG E86C80204E99818A577AE72E16A73CF1C6DEE85AB8A59718061F9B30417C97FF
+// LINT_TAG 372E911F42ED104C8C1B0D1012EDA6E1D81CE5D7DDF5E9A35B207C5AF204F2B9
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -814,7 +814,7 @@ class ncDispositionController extends NonconformanceController {
     openTaskPlanning () {
         $log.info( 'openTaskPlanning' );
         let self = this;
-        this.saveData().then( () => {
+        this.saveDataForDispositionManager().then( () => {
             let params = {
                 "currentLetter":    this.ncLineItem.ncLetter,
                 "fromState":        this.$state.current.name,
@@ -838,7 +838,7 @@ class ncDispositionController extends NonconformanceController {
         });
         } else {
             if (this.domain.isNcUpdating || this.originalActionNeededMemo !== this.actionNeededMemo || this.originalActionTakenMemo !== this.actionTakenMemo) {
-                this.saveDispositionManager(angular.element('#gridContainer').dxDataGrid('instance').getSelectedRowsData()[0]).then(data => {
+                this.saveDispositionManager(getGridContainer(this.dispositionManagerGridContainer).getSelectedRowsData()[0]).then(data => {
                     this.processToNextNcStatus();
                 });
             } else {
@@ -2688,6 +2688,7 @@ class ncDispositionController extends NonconformanceController {
     }
     
     saveDispositionManager(data, cleanup) {
+        this.saveNcLine(data, cleanup);
         const dispositionSaveRequest = new NcDispositionManagerSaveRequestDto();
         dispositionSaveRequest.loginId = this.userData.loginId;
         dispositionSaveRequest.ncsn = data.ncsn;

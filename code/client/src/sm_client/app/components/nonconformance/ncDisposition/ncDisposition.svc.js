@@ -1,4 +1,4 @@
-// LINT_TAG A7A0A2460010FEA7DDA4E63BE36078404CBD0F6C7F569E1AFFC643C99EBC4C7B
+// LINT_TAG E342EA8759550C4DED62B0849B07B1A42F4B1BD182806799F48A55E4F7769070
 'use strict';
 import $log from 'hlog';
 
@@ -482,12 +482,6 @@ class ncDispositionService {
         });
     }
     
-    process(data) {
-        return this.dataService.nonconformanceProcessToNextStatus(data).then(result => result.data);
-        // const url = REST.get(this).getUrl() + '/Nonconformances/ProcessToNextStatus';
-        // return HTTP.get(this).put(url, data).then(result => result.data);
-    }
-
     getNcDispositionManagerColumns (lang) {
         return [
             {
