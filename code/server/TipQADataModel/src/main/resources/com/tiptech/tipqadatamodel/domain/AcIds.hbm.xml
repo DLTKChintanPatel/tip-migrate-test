@@ -190,10 +190,10 @@
             <comment>Password Salt</comment>
         </column>
     </property>
-<!--    <property name="partEngineer" type="string">
+    <property name="partEngineer" type="string">
       <column length="12" name="PART_ENGINEER">
-        <comment>Part Engineer.</comment>
+        <comment>This Field will hold the information related to the part engineer group.</comment>
       </column>
-    </property>-->
+    </property>
   </class>
 </hibernate-mapping>

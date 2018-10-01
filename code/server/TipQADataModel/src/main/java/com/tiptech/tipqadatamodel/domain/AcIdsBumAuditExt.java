@@ -1,4 +1,4 @@
-// LINT_TAG D6B2A1239039E148C3BFE436BF99EA7F17E3EEC7188B1C012F21A04B39D4D24C
+// LINT_TAG 6F78D7346A2E9FC2F1EC14C1270296139496CD897D8CA8783CE0DCED5EA7F3FE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -17,7 +17,7 @@ public class AcIdsBumAuditExt implements java.io.Serializable {
 
     public AcIdsBumAuditExt() {
         super();
-        setMdAccess("F");
+        this.mdAccess = "F";
     }
 
     public long getAcIdsBumAuditExtPk() {
