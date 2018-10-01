@@ -19,7 +19,7 @@ import ncTypeSetupValidation from './ncTypeSetupValidation/ncTypeSetupValidation
 import ncTypeSetupVoidRevReassign from './ncTypeSetupVoidRevReassign/ncTypeSetupVoidRevReassign';
 // import ncTypeSetupApprovalGroup from './ncTypeSetupApprovalGroup/ncTypeSetupApprovalGroup';
 // import ncTypeSetupTaskPlanTemplate from './ncTypeSetupTaskPlanTemplate/ncTypeSetupTaskPlanTemplate';
-// import ncTypeSetupCATypeRelation from './ncTypeSetupCATypeRelation/ncTypeSetupCATypeRelation';
+import ncTypeSetupCATypeRelation from './ncTypeSetupCATypeRelation/ncTypeSetupCATypeRelation';
 // import ncTypeSetupProcessReportTypeRelation from './ncTypeSetupProcessReportTypeRelation/ncTypeSetupProcessReportTypeRelation';
 import ncTypeSetupComments from './ncTypeSetupComments/ncTypeSetupComments';
 import ncTypeSetupEscalation from './ncTypeSetupEscalation/ncTypeSetupEscalation';
@@ -38,7 +38,7 @@ let nctypesetup = angular.module( 'app.nctypesetup', [
     ncTypeSetupVoidRevReassign.name,
     // ncTypeSetupApprovalGroup.name,
     // ncTypeSetupTaskPlanTemplate.name,
-    // ncTypeSetupCATypeRelation.name,
+    ncTypeSetupCATypeRelation.name,
     // ncTypeSetupProcessReportTypeRelation.name,
     ncTypeSetupComments.name,
     ncTypeSetupEscalation.name,

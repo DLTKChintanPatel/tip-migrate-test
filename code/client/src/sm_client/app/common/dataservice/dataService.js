@@ -3911,6 +3911,11 @@ class DataService {
     saveEscalationData( params ){
         return this.doPut( 'ncGeneral/saveEscalationData', params );
     }
+
+    getNcTypeCaRelation( params ){
+        return this.doPut( 'nc/getNcTypeCaRelation', params );
+    }
+
     static factory ( $q, $http, restService ) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService( $q, $http, restService );
