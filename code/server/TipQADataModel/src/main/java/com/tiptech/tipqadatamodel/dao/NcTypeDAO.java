@@ -7,9 +7,12 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.NcType;
+import com.tiptech.tipqadatamodel.domain.NcTypeCaTypeRel;
 import com.tiptech.tipqadatamodel.domain.NcTypeHist;
+import com.tiptech.tipqadatamodel.dto.caRelationDTO;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import java.util.ArrayList;
 import java.util.List;
 import org.apache.logging.log4j.Level;
 import org.apache.logging.log4j.LogManager;
@@ -606,5 +609,33 @@ public class NcTypeDAO extends BaseDAO {
         ncType.setValidateOnSubassyAppliesTo("B");
         ncType.setDispSnValidate("T");
         return ncType;
+    }
+    
+    public List<caRelationDTO> getNcTypeCaRelation(List<String> businessUnitList, String ncType) throws Exception{
+        List<caRelationDTO> response = new ArrayList<>();
+        StringBuilder sb = new StringBuilder(2048);
+        sb.append(  " SELECT ca.TYPE, ca.TYPE_DESC  \n" +
+                    " FROM  CA_TYPE_HIST ca \n" +
+                    " INNER JOIN  \n" +
+                    "     (SELECT TYPE, MAX(TYPE_REV) as max_rev \n" +
+                    "     FROM CA_TYPE_HIST \n" +
+                    "     GROUP BY TYPE ) cc \n" +
+                    " ON ca.TYPE = cc.TYPE \n" +
+                    " AND ca.TYPE_REV = cc.max_rev \n" +
+                    " WHERE ca.BUSINESS_UNIT in :businessUnitList \n" +
+                    " AND ca.TYPE IN ( SELECT CA_TYPE FROM NC_TYPE_CA_TYPE_REL WHERE NC_TYPE = :ncType ); \n" );
+        
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sb.toString());
+        query.setParameter("ncType", ncType);
+        query.setParameterList("businessUnitList", businessUnitList);
+        List<Object[]> queryResponse = query.list();
+        for (Object item[] : queryResponse) {
+            caRelationDTO temp = new caRelationDTO();
+            temp.setType((String) item[0]);
+            temp.setTypeDesc((String) item[1]);
+            response.add(temp);
+        }
+        return response;
     }
 }

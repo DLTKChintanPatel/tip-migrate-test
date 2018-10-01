@@ -5280,3 +5280,5 @@ ENGINEER = Engineer
 SATURDAY = Saturday
 IP_MOD_LINK_CAN_NOT_BE_COMPLETED = The Mod Linked Inspection cannot be completed from this Nonconformance. Please complete the Inspection using the IP In Process Inspection Process
 ENTER_MRP_DISPOSITION_CODE = Please select a MRP Disposition Code
+EDITS_DO_NOT_IMPACT_HISTORY = Note: Edits to This Screen Do Not Impact History Tab
+CA_TYPES_ACT_AS_NC_FILTER = CA Types added below will function as a filter, and only those types added will be available to be created from an NC document of this type.

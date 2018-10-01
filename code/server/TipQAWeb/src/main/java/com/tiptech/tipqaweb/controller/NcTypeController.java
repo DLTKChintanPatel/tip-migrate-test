@@ -6,6 +6,8 @@
  */
 package com.tiptech.tipqaweb.controller;
 
+import com.tiptech.tipqadatamodel.dto.NcTypeCaRelationRequestDTO;
+import com.tiptech.tipqadatamodel.dto.NcTypeCaRelationResponseDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.NcTypeHistoryListResponseDTO;
 import com.tiptech.tipqaservices.dto.NcTypeRequestDTO;
@@ -41,6 +43,22 @@ public class NcTypeController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new NcTypeHistoryListResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "nc/getNcTypeCaRelation", method = RequestMethod.PUT)
+    public @ResponseBody NcTypeCaRelationResponseDTO getNcTypeCaRelation(@RequestBody NcTypeCaRelationRequestDTO aRequest) {
+        NcTypeCaRelationResponseDTO response = null;
+        try {
+            if (aRequest != null && aRequest.validate()) {
+                response = ncTypeService.getNcTypeCaRelation(aRequest);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new NcTypeCaRelationResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
