@@ -1,4 +1,4 @@
-// LINT_TAG BE574CBB2900929709D844473B79AB72B2A7A7D2737AF5383A2DBF369E274FD0
+// LINT_TAG 72E13C2A627AFDA87E15EE8B8D53C1591E3974B1C734A797289F22B898687709
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcIdSupplierRel;
@@ -744,7 +744,7 @@ public class AccessControlDAO extends BaseDAO {
         cr.add(Restrictions.in("businessUnit", businessUnit));
         AcIdsBumExt acIdsBumExt = (AcIdsBumExt)cr.uniqueResult();
         if (acIdsBumExt!= null) {
-//            acIdsBum.setMdAccess(acIdsBumExt.getMdAccess());
+            acIdsBum.setMdAccess(acIdsBumExt.getMdAccess());
         }
         
         return acIdsBum;
