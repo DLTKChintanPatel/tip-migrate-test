@@ -1,4 +1,4 @@
-// LINT_TAG E1E0FBAF4D3F509341A3FDF1B88E6EA534F96A3E6773F84D1FBEBB4AF4EE00AB
+// LINT_TAG 3645251C226411166BA4413F95C42A9B676778FC7614A349734C22A07331E88B
 'use strict';
 import $log from 'hlog';
 import projectToNcrApprovalRelationController from '../projectToNcrApprovalRelation.controller';
@@ -47,6 +47,7 @@ class projectToNcrApprovalRelationQueryController extends projectToNcrApprovalRe
                 }
                 else {
                     this.domain.projectList = data.data.projectList;
+                    this.domain.selectedProject = null;
                     this.navigateToListTab();
                 }
             });

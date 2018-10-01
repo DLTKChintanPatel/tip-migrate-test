@@ -1,4 +1,4 @@
-// LINT_TAG B4CB3E18BE791AEC086C950E0750318E59224A8543746EF7F6032FE5B54EBE82
+// LINT_TAG CCDCB533005ABE5DFBB4C07DE5CC431C61240139120E2B55BD10CA625FD94C87
 'use strict';
 import $log from 'hlog';
 import processToDefectRelationController from '../processToDefectRelation.controller';
@@ -45,6 +45,7 @@ class processToDefectRelationQueryController extends processToDefectRelationCont
                 }
                 else {
                     this.domain.processList = data.data.processList;
+                    this.domain.selectedProcess = null;
                     this.navigateToListTab();
                 }
             });
