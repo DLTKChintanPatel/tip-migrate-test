@@ -1,4 +1,4 @@
-// LINT_TAG A28D1F2432B8D45C6A1B59209BFD4187BEE5E07F3D37AA64ADD46999879AF903
+// LINT_TAG 432DFB8F6A09E1D6666C8FA7FD8E3782E2F855FED60E9E837D5D2416946581E4
 'use strict';
 import $log from 'hlog';
 import factoryToDispositionRelationController from '../factoryToDispositionRelation.controller';
@@ -25,7 +25,7 @@ class factoryToDispositionRelationResultController extends factoryToDispositionR
 
         if (this.domain.factoryDispositionData) {
             this.factoryToDispositionRelationGridData = this.domain.factoryDispositionData;
-        }else{
+        } else {
             this.loadFactoryToDispositionData();
         }
 
@@ -105,9 +105,9 @@ class factoryToDispositionRelationResultController extends factoryToDispositionR
                     angular.element('#factoryToDispCommentRelWarningModal').modal('show');
                 }
                 else {
-                    if(data.data.factoryDispositionData.length > 0){
+                    if (data.data.factoryDispositionData.length > 0) {
                         this.domain.factoryDispositionData = data.data.factoryDispositionData;
-                    }else{
+                    } else {
                         this.domain.factoryDispositionData = [];
                     }
                     this.factoryToDispositionRelationGridData = this.domain.factoryDispositionData;
@@ -215,7 +215,7 @@ class factoryToDispositionRelationResultController extends factoryToDispositionR
             "mode": 'cell',
             "allowUpdating": 'vm.gridcanedit',
         };
-        
+
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady', e);
             var keys = e.component.getSelectedRowKeys();
@@ -278,9 +278,9 @@ class factoryToDispositionRelationResultController extends factoryToDispositionR
         let superCustomizeColumns = gridConfig.customizeColumns;
         gridConfig.customizeColumns = (columns, refreshColumnOnly) => {
             superCustomizeColumns(columns);
-            if(refreshColumnOnly){
+            if (refreshColumnOnly) {
                 return;
-            } 
+            }
             $.each(columns, function (index, col) {
                 if (col.dataField === 'shortDesc') {
                     col.cellTemplate = (container, options) => {
@@ -412,7 +412,9 @@ class factoryToDispositionRelationResultController extends factoryToDispositionR
                     if (result.data.message == "ENTER_VALID_DISP_COMMENT") {
                         this.warningMessage = this.vari[0].ENTER_VALID_DISP_COMMENT;
                         angular.element('#factoryToDispCommentRelWarningModal').modal('show');
-                        this.loadFactoryToDispositionData();
+                        if (this.oldRecord.ncStdDspToFctPk != 0) {
+                            this.loadFactoryToDispositionData();
+                        }
                     } else {
                         this.warningMessage = result.data.message;
                         angular.element('#factoryToDispCommentRelWarningModal').modal('show');

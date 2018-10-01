@@ -1,3 +1,4 @@
+// LINT_TAG 726A1A1FCFC9AF066350FD5731880FF5BF95FB22C99BC7D44C0AE58121DBE349
 'use strict';
 import $log from 'hlog';
 import defectToFactoryRelationController from '../defectToFactoryRelation.controller';
@@ -44,6 +45,7 @@ class defectToFactoryRelationQueryController extends defectToFactoryRelationCont
                 }
                 else {
                     this.domain.defectList = data.data.defectList;
+                    this.domain.selectedDefect = null;
                     this.navigateToListTab();
                 }
             });

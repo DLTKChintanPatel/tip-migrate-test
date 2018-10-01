@@ -1,1 +1,49 @@
-<div>CA TYPE RELATION WORKS</div>
+<div role="tabpanel" class="tab-pane active">
+    <div id="" class="white-bk">
+        <div class="row">
+            <div class="col-md-12">
+                {{vm.vari[0].EDITS_DO_NOT_IMPACT_HISTORY}}
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-9">
+                {{vm.vari[0].CA_TYPES_ACT_AS_NC_FILTER}}
+            </div>
+            <div class="col-md-3">
+                <div class="pull-right">
+                    <button class="btn" ng-attr-title="{{vm.vari[0].NEW}}" ng-disabled=""
+                        ng-click="vm.newRelation()">
+                        <i class="glyphicon glyphicon-plus noMargin"></i>
+                    </button>
+                    <button class="btn" ng-attr-title="{{vm.vari[0].DELETE}}" ng-disabled=""
+                        ng-click="vm.deleteRelation()">
+                        <i class="glyphicon glyphicon-minus noMargin"></i>
+                    </button>
+                    <button class="btn" ng-attr-title="{{vm.vari[0].SAVE}}" ng-disabled=""
+                        ng-click="vm.saveRelation()">
+                        <i class="glyphicon glyphicon-ok noMargin"></i>
+                    </button>
+                    <button class="btn" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-disabled=""
+                        ng-click="vm.cancelRelation()">
+                        <i class="glyphicon glyphicon-remove noMargin"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-12">
+                <tipgrid 
+                gridcontainer="vm.ncTypeSetupCaTypeRelationGridContainer" 
+                gridconfig="vm.ncTypeSetupCaTypeRelationGridConfig" 
+                results="vm.ncTypeSetupCaTypeRelationGridData"
+                stategenericname="vm.ncTypeSetupCaTypeRelationGenericName"
+                selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.ncTypeSetupCaTypeRelationGridContainer]"
+                lang="vm.vari[0]"
+                savestate="vm.saveGridConfigOkClick"
+                deletestate="vm.onGridConfigDeleteClick"
+                pagescope="vm">
+                </tipgrid> 
+            </div>
+        </div>
+    </div>
+</div>

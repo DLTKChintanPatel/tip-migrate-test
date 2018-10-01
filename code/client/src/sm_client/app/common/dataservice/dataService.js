@@ -3939,6 +3939,11 @@ class DataService {
     saveEscalationData( params ){
         return this.doPut( 'ncGeneral/saveEscalationData', params );
     }
+
+    getNcTypeCaRelation( params ){
+        return this.doPut( 'nc/getNcTypeCaRelation', params );
+    }
+
     findBinLocList(params) {
         return this.doPut('find/binLocationList', params);
     }
