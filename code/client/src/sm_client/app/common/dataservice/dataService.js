@@ -1,4 +1,4 @@
-// LINT_TAG 7201EA85C8BF152ED006FC44BF047AD17D2039A7012CC6F00A1AFB081B4467E4
+// LINT_TAG 53565DD71F4ACB4874BAA7C0F98CE96FFA877DEA5DDACC93133AECE8A41C9B7E
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2730,6 +2730,10 @@ class DataService {
 
     findCountryCodeList ( params ) {
         return this.doPut( 'find/countryCode', params );
+    }
+
+    findSecurityGroupList ( params ) {
+        return this.doPut( 'find/securityGroup', params );
     }
 
     //PwAdmins
