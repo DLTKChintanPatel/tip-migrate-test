@@ -24,7 +24,7 @@
                         </a>
                     </li>
                     <li id="copyListTab" role="presentation" class="tablinks" onclick="openTab(event, 'copyListDisplay')">
-                        <a id="copy_List" ng-attr-title="{{vm.vari[0].LIST}}" class="inner_tab wrap-lablel " aria-controls="">
+                        <a id="copy_List" ng-attr-title="{{vm.vari[0].LIST}}" ng-click="vm.refreshCmnfGrid()" class="inner_tab wrap-lablel " aria-controls="">
                             {{vm.vari[0].LIST}}
                         </a>
                     </li>
@@ -41,7 +41,7 @@
                         </div>
                         <div class="col-md-1 col-sm-3">
                             <label >{{vm.vari[0].NC_TYPE}}</label><span class="required">*</span>
-                            <select id="ncType" class="form-control" ng-disable="vm.newNc.isCopy" ng-model="vm.typeCode" ng-options="option.typeCode for option in vm.typeCodeList" ng-change="vm.ncTypeChanged()" />
+                            <select id="ncType" class="form-control" ng-readonly="vm.newNc.isCopy" ng-model="vm.typeCode" ng-options="option.typeCode for option in vm.typeCodeList" ng-change="vm.ncTypeChanged()" />
                         </div>
                         <div class="col-md-1 col-sm-3">
                             <label >{{vm.vari[0].TYPE_REV}}</label>
@@ -386,13 +386,13 @@
                     <div class="row">
                         <div class="col-md-12 col-sm-12" >
                             <label >{{vm.vari[0].NONCONFORMANCE_DESCRIPTION}}</label>
-                            <textarea id="description" class="form-control textarea" rows="3" ng-model="vm.vm.newNcLines[0].description" ng-class="[{'required-field': vm.redBorder['description']}]" ng-change="vm.setChanged()"/>
+                            <textarea id="description" class="form-control textarea" rows="3" ng-model="vm.newNcLines[0].description" ng-class="[{'required-field': vm.redBorder['description']}]" ng-change="vm.setChanged()"/>
                         </div>
                     </div>
                 </div>
                 <div id="copyListDisplay" class="tabcontent white-bk">
                     <div class="row margin-btn-rows">
-                        <div class="col-sm-12" style="height: 60%;">
+                        <div class="col-sm-12">
                             <tipgrid 
                                 gridcontainer="vm.copyMultiNcListGridContainer" 
                                 gridconfig="vm.copyMultiNcListGridConfig" 
@@ -414,8 +414,8 @@
             <div class="modal-footer">
                 <div class="row">
                     <div class="center">
-                        <button type="button" class="btn btn-default" ng-attr-title="{{vm.vari[0].OK_END}}" ng-click="vm.endSession()" >{{vm.vari[0].OK_END }}</button>
-                        <button type="button" class="btn btn-default" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-click="vm.cancelSession()">{{vm.vari[0].CANCEL }}</button>
+                        <button type="button" class="btn btn-default" ng-attr-title="{{vm.vari[0].OK_END}}" ng-click="vm.endSession()" ng-disabled="vm.newNcList.length == 0 || vm.changed">{{vm.vari[0].OK_END }}</button>
+                        <button type="button" class="btn btn-default" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-click="vm.cancelSessionWarn()">{{vm.vari[0].CANCEL }}</button>
                     </div>
                 </div>
             </div>
