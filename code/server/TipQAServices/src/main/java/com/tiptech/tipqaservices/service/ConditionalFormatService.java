@@ -1,4 +1,4 @@
-// LINT_TAG 306C9DADA7C2CA4FA69DC2A907E39D0F549E8E5F655FCEA015657486DF167282
+// LINT_TAG 9CC28DCD661C748DB1254DBCE7A7EE54684D3EEAADFC08F17D498D45CE79895A
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.ConditionalFormatDAO;
@@ -126,7 +126,7 @@ public class ConditionalFormatService {
             format.setRecipients(userId);
         }
         format.setConditions(request.getConditions());
-        
+        conditionalFormatDAO.save(request.getIsNew(), format);
         List<ConditionalFormat> result = conditionalFormatDAO.getList(userId, request.getModuleType());
         response.setList(result);
         return response;
