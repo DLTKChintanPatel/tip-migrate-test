@@ -1,7 +1,8 @@
-// LINT_TAG AD528B77CF36D9098D4112AB0BD399F4B2CAFC2055BD663EA89E092BB7B3DF9C
+// LINT_TAG 26DB6A63DD4C4B6CDA6E28288B149C338921CC32BC18E01E05D9BA0D1790ECC
 'use strict';
 import $log from 'hlog';
 import LoginIdController from '../loginId.controller';
+import { openSecurityGroupFindForm } from './../../../common/securityGroupFindForm/securityGroupFindForm.controller'
 
 class LoginIdQueryController extends LoginIdController {
     constructor(loginIdQueryService, dataService, $state, loginIdDomain, $stateParams, $q, $scope, $location, $timeout) {
@@ -29,6 +30,13 @@ class LoginIdQueryController extends LoginIdController {
                 self.springlogout();
             }
         });
+
+        angular.element("#login-id-query-last-logged-in").daterangepicker({
+            opens: 'left'
+        }, (start, end, label) => {
+            this.domain.loginIdQuery.lastLoggedInDateFrom = start.toDate();
+            this.domain.loginIdQuery.lastLoggedInDateTo = end.toDate();
+        });
     }
 
     initializeVariables() {
@@ -51,7 +59,8 @@ class LoginIdQueryController extends LoginIdController {
             inspStampId: this.domain.loginIdQuery.inspStampId,
             email: this.domain.loginIdQuery.email,
             dfltBusinessUnit: this.domain.loginIdQuery.dfltBusinessUnit,
-            lastLoggedInDate: this.domain.loginIdQuery.lastLoggedInDate,
+            lastLoggedInDateFrom: this.domain.loginIdQuery.lastLoggedInDateFrom,
+            lastLoggedInDate: this.domain.loginIdQuery.lastLoggedInDateTo,
             failedLogins: this.domain.loginIdQuery.failedLogins,
             departmentNumber: this.domain.loginIdQuery.departmentNumber,
             supervisorId: this.domain.loginIdQuery.supervisorId,
@@ -82,6 +91,17 @@ class LoginIdQueryController extends LoginIdController {
         })
     }
 
+    openSecurityGroupFindForm() {
+        angular.element('#securityGroupQuery').modal('show');
+        openSecurityGroupFindForm(this);
+    }
+
+    securityGroupFindFormGridClickOK(selectedRows) {
+        if(selectedRows != null && selectedRows[0] != null) {
+            this.domain.loginIdQuery.securityGroupId = selectedRows[0].securityGroup;
+        }
+        angular.element('#securityGroupQuery').modal('hide');
+    }
 }
 
 export default LoginIdQueryController;

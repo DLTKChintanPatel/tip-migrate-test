@@ -1,4 +1,4 @@
-// LINT_TAG 9B82B7FF3C59727FD2CD827F0CD83AC83772A69C1B87839661E739C4CA7A9DF3
+// LINT_TAG E43CCF5DC343D7ECBC21FE38AD3FC595FA91C72434B26EB39724C76982F5319A
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -15,6 +15,21 @@ class MenuItemAccessController extends ComponentController {
         if (!this.vari) {
             this.initLanguage($timeout);
         }
+        let self = this;
+        $scope.$on('tip:logout', () => {
+            $log.info("MenuItemAccessController tip:logout");
+            self.removeOrAddListeners(false);
+            var doLogout = self.cleanup("tip:logout");
+            if (angular.isUndefined(doLogout)) {
+                doLogout = true;
+            }
+            if (doLogout) {
+                self.logout(true);
+            } else {
+                self.springlogout();
+            }
+        });
+        this.activate();
     }
 
     switchTabs(tab) {

@@ -1,4 +1,4 @@
-// LINT_TAG FC5ED707419E3E9D4C7D043365A39ACB42B09988E7569B8343D14FCE3D9B681E
+// LINT_TAG CE232702FBC3D6077117D4548A90CB9C356787A540DEAD9CB6577CA3492ACACE
 'use strict';
 import $log from 'hlog';
 import factoryToDispositionRelationController from '../factoryToDispositionRelation.controller';
@@ -25,7 +25,7 @@ class factoryToDispositionRelationResultController extends factoryToDispositionR
 
         if (this.domain.factoryDispositionData) {
             this.factoryToDispositionRelationGridData = this.domain.factoryDispositionData;
-        }else{
+        } else {
             this.loadFactoryToDispositionData();
         }
 
@@ -105,9 +105,9 @@ class factoryToDispositionRelationResultController extends factoryToDispositionR
                     angular.element('#factoryToDispCommentRelWarningModal').modal('show');
                 }
                 else {
-                    if(data.data.factoryDispositionData.length > 0){
+                    if (data.data.factoryDispositionData.length > 0) {
                         this.domain.factoryDispositionData = data.data.factoryDispositionData;
-                    }else{
+                    } else {
                         this.domain.factoryDispositionData = [];
                     }
                     this.factoryToDispositionRelationGridData = this.domain.factoryDispositionData;
@@ -213,8 +213,9 @@ class factoryToDispositionRelationResultController extends factoryToDispositionR
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
             "mode": 'cell',
-            "allowUpdating": true,
+            "allowUpdating": 'vm.gridcanedit',
         };
+
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady', e);
             var keys = e.component.getSelectedRowKeys();
@@ -247,7 +248,7 @@ class factoryToDispositionRelationResultController extends factoryToDispositionR
         };
 
         gridConfig.onCellClick = (e) => {
-            if (e.data && e.data.businessUnit != self.userData.businessUnit) {
+            if ((self.domain.screenIsViewOnly) || (e.data && e.data.businessUnit != self.userData.businessUnit)) {
                 self.disableDeleteButton = true;
                 e.component.columnOption("shortDesc", "allowEditing", false);
             } else {
@@ -277,9 +278,9 @@ class factoryToDispositionRelationResultController extends factoryToDispositionR
         let superCustomizeColumns = gridConfig.customizeColumns;
         gridConfig.customizeColumns = (columns, refreshColumnOnly) => {
             superCustomizeColumns(columns);
-            if(refreshColumnOnly){
+            if (refreshColumnOnly) {
                 return;
-            } 
+            }
             $.each(columns, function (index, col) {
                 if (col.dataField === 'shortDesc') {
                     col.cellTemplate = (container, options) => {
@@ -288,7 +289,7 @@ class factoryToDispositionRelationResultController extends factoryToDispositionR
                         } else {
                             container.append(`${""} `);
                         }
-                        if (options.data.businessUnit == self.userData.businessUnit) {
+                        if (options.data.businessUnit == self.userData.businessUnit && !self.domain.screenIsViewOnly) {
                             container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right" ng-click="vm.openGridStandardDispositionFindForm(${options.rowIndex})"></i>`)(self.scope));
                         }
                     };
@@ -411,7 +412,9 @@ class factoryToDispositionRelationResultController extends factoryToDispositionR
                     if (result.data.message == "ENTER_VALID_DISP_COMMENT") {
                         this.warningMessage = this.vari[0].ENTER_VALID_DISP_COMMENT;
                         angular.element('#factoryToDispCommentRelWarningModal').modal('show');
-                        this.loadFactoryToDispositionData();
+                        if (this.oldRecord.ncStdDspToFctPk != 0) {
+                            this.loadFactoryToDispositionData();
+                        }
                     } else {
                         this.warningMessage = result.data.message;
                         angular.element('#factoryToDispCommentRelWarningModal').modal('show');
@@ -436,8 +439,13 @@ class factoryToDispositionRelationResultController extends factoryToDispositionR
     }
 
     getDispNotesData(data) {
-        this.dispCommentAttachSettings.attachmentGrp = data.attachmentGrp;
-        this.dispCommentNotes = data.memoText;
+        if (data) {
+            this.dispCommentAttachSettings.attachmentGrp = data.attachmentGrp;
+            this.dispCommentNotes = data.memoText;
+        } else {
+            this.dispCommentAttachSettings.attachmentGrp = 0;
+            this.dispCommentNotes = '';
+        }
     }
 
     updateText() {

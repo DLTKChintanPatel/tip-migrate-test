@@ -1,4 +1,4 @@
-// LINT_TAG 393E9019FDB4D0D8482A65B0636C6156B6E0E30F3AF1179157DD7A64B18C000B
+// LINT_TAG 7F3D375DC7FE62F62A9AD62CF0BC0F49D83804ABAECA788533BB3BD5F8E89C5
 'use strict';
 import $log from 'hlog';
 import LoginIdController from '../loginId.controller';
@@ -14,19 +14,19 @@ class LoginIdDetailsController extends LoginIdController {
         this.fromState = $stateParams.fromState;
         this.loginIdDetailsService = loginIdDetailsService;
         this.parentScope = $scope.$parent.$parent.vm;
-
         this.loginIdCountryCodeListGridContainer = this.enums.LOGIN_ID_COUNTRY_CODE_LIST_GRID_CONTAINER;
         this.loginIdCountryCodeListGenericName = this.enums.LOGIN_ID_COUNTRY_CODE_LIST_GENERIC_NAME;
-        this.loginIdCountryCodeGridCanEdit = true;
-        this.domain.currentSelectedLoginIdDetail = {};
-        this.loginIdCountryCodeGridData = [];
-        this.loadLoginIdDetails();
+        if(!this.domain.currentSelectedLoginIdDetail.loginid) {
+            this.loadLoginIdDetails();
+        }
+        this.refreshData()
         var self = this;
-
+        this.loginIdCountryCodeGridCanEdit = !(self.domain.isScreenReadOnly);
+        
         $scope.$on('CANCEL_EDIT_MODE', function(event,arg){
-            self.domain.currentSelectedLoginIdDetail = angular.copy( self.domain.preserveCurrentSelectedLoginIdDetail );
+
         });
-        $scope.$on('LOAD_DATA_AGAIN', function(event,arg){
+        $scope.$on('LOGIN_ID_RECORD_CHANGED', function(event,arg){
             self.loadLoginIdDetails();
         });
 
@@ -46,28 +46,18 @@ class LoginIdDetailsController extends LoginIdController {
 
     }
 
-    loadLoginIdDetails() {
-        if(this.domain.isCreatingNew == false && this.domain.currentSelectedLoginIdRecord && this.domain.currentSelectedLoginIdRecord.loginid) {
-            this.domain.addedCountryCodeList = [];
-            this.domain.deletedCountryCodeList = [];
-            let params = {
-                loginid: this.domain.currentSelectedLoginIdRecord.loginid
-            }
-    
-            let self = this;
-            this.loginIdDetailsService.getLoginIdData(params).then(data => {
-                if(data.message) {
-    
-                } else {
-                    self.domain.currentSelectedLoginIdDetail = data.acIds;
-                    self.convertLoginIdDetailsData(self);
-                    self.domain.preserveCurrentSelectedLoginIdDetail = angular.copy(self.domain.currentSelectedLoginIdDetail);
-                    self.loadLoginIdCommentText(self);
-                    self.loginIdCountryCodeGridData = data.countryCodeList;
-                    self.loginIdCountryCodeGridConfig = self.getCountryCodeGridConfig(self);
-                }
-            });
-        }
+    loginIdDataChenged() {
+        this.domain.loginIdDataModified = true;
+        this.dataModified();
+    }
+
+    countryCodeDataChanged() {
+        this.domain.countryCodeDataModified = true;
+        this.dataModified();
+    }
+
+    refreshData() {
+        this.loginIdCountryCodeGridConfig = this.getCountryCodeGridConfig(this);
     }
 
     getCountryCodeGridConfig(self) {
@@ -85,13 +75,14 @@ class LoginIdDetailsController extends LoginIdController {
         gridConfig.height = 245
         gridConfig.bindingOptions = {
             dataSource: 'vm.results',
+            "editing.allowUpdating": 'vm.gridcanedit'
         }
 
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady' );
             superOnContentReady( e );
-            if ( self.loginIdCountryCodeGridData.length > 0 ) {
+            if ( self.domain.loginIdCountryCodeGridData.length > 0 ) {
                 e.component.selectRowsByIndexes( 0 );
             }
         };
@@ -202,7 +193,7 @@ class LoginIdDetailsController extends LoginIdController {
         angular.element( '#countryCodeQuery' ).modal( 'hide' );
         if(selectedRow && selectedRow[0].countryCode){
             let countryCodeItem = selectedRow[0];
-            if(this.loginIdCountryCodeGridData.filter(data => data.countryCode === countryCodeItem.countryCode).length > 0) {
+            if(this.domain.loginIdCountryCodeGridData.filter(data => data.countryCode === countryCodeItem.countryCode).length > 0) {
                 this.warningMessage = this.vari[0].DUPLICATE_COUNTRY_CODE_EXISTS;
                 angular.element("#loginIdDetailsWarningModal").modal("show");
             } else {
@@ -212,8 +203,8 @@ class LoginIdDetailsController extends LoginIdController {
                 } else {
                     this.domain.addedCountryCodeList.push(countryCodeItem);
                 }
-                this.loginIdCountryCodeGridData.push(countryCodeItem);
-                this.dataModified();
+                this.domain.loginIdCountryCodeGridData.push(countryCodeItem);
+                this.countryCodeDataChanged();
             }
         }
     }
@@ -227,9 +218,9 @@ class LoginIdDetailsController extends LoginIdController {
         } else {
             this.domain.deletedCountryCodeList.push(selectedRows[0]);
         }
-        index = this.loginIdCountryCodeGridData.findIndex(item => item.countryCode === selectedRows[0].countryCode);
-        this.loginIdCountryCodeGridData.splice(index, 1);
-        this.dataModified();
+        index = this.domain.loginIdCountryCodeGridData.findIndex(item => item.countryCode === selectedRows[0].countryCode);
+        this.domain.loginIdCountryCodeGridData.splice(index, 1);
+        this.countryCodeDataChanged();
     }
 
     saveCountryCodeData() {
@@ -242,7 +233,7 @@ class LoginIdDetailsController extends LoginIdController {
 
     commentTextUpdated() {
         this.domain.currentSelectedLoginIdDetail.acIdsCommentTextUpdated = true;
-        this.dataModified();
+        this.loginIdDataChenged();
     }
 
     showClearFailedLoginConfirmation() {

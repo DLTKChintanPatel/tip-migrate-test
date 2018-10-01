@@ -1,4 +1,4 @@
-// LINT_TAG 225A3BC23F8327C62A268E436CC5A14957D38A32479CE46A2C4CF782020946D1
+// LINT_TAG 3FC97210764230D8F5D7D4F13E8B513B6748A9B8A0B6C77A332E90B51416DE04
 'use strict';
 import $log from 'hlog';
 import programToNcrApprovalRelationController from '../programToNcrApprovalRelation.controller';
@@ -47,6 +47,7 @@ class programToNcrApprovalRelationQueryController extends programToNcrApprovalRe
                 }
                 else {
                     this.domain.programCodeList = data.data.programList;
+                    this.domain.selectedProgram = null;
                     this.navigateToListTab();
                 }
             });

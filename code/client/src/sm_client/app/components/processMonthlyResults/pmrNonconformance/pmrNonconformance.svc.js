@@ -1,3 +1,4 @@
+// LINT_TAG EE389BAC20E2A09397D26EB5F9F6F06826FB1B035113907DCCA1171C472C5D10
 'use strict';
 import $log from 'hlog';
 
@@ -119,7 +120,7 @@ class PmrNonconformanceService {
                 cssClass: 'readonly',
                 alignment: 'center',
                 dataField: 'ncTypeRev',
-                caption: lang.TYPE_REV
+                caption: lang.TYPE_REVISION
             }, {
                 allowEditing: false,
                 cssClass: 'readonly',

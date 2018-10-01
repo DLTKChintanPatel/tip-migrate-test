@@ -1,3 +1,4 @@
+// LINT_TAG 55E238B36A50DA2C6F4BAC8C9E6A354365A09748341FAB0B1F8AA0687CEDB7F1
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -92,7 +93,7 @@ class DispositionCodeFindFormController{
         this.dataService.findDispositionCodeList(params).then(data =>{
             if(data.data.message){
                 this.warningMessage = data.data.message;
-                angular.element('#warningMess').modal('show');
+                angular.element('#warningMessForDispositionCode').modal('show');
             }
             else{
                 this.dispositionCodeListGridData = data.data.dispositionCodeList;
@@ -181,7 +182,7 @@ class DispositionCodeFindFormController{
     }
 
     dispositionCodeGridClickOK(){
-        parentScope.dispositionCodeFindFormGridClickOK(this.dispositionCodeRowData);;
+        parentScope.dispositionCodeFindFormGridClickOK(this.dispositionCodeRowData);
     }
 
     dispositionCodeGridClickCancel(){

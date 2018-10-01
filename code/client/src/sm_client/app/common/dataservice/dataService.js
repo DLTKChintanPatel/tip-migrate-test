@@ -1,4 +1,4 @@
-// LINT_TAG BAC1B29BEBBD0060FF12B811C6FD790149B499C94DDE18C4B5EFBDCA8DCC94F
+// LINT_TAG B8F541E35A9372EC98385CF7BDB9AE6E510E48BAEB3B470BE6E24F8BA6D02ACD
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -713,6 +713,10 @@ class DataService {
         return this.doPut( 'Nonconformances/Create', request );
     }
 
+    ncMultiCreate(request) {
+        return this.doPut('nc/multicreate', request);
+    }
+
     //@RequestMapping(value = "/Nonconformances/Update", method = RequestMethod.PUT)
     //public @ResponseBody NonconformanceDTO updateNonconformance(@RequestBody NonconformanceDTO aRequest) {
     nonconformanceUpdate ( request, cleanup ) {
@@ -725,7 +729,7 @@ class DataService {
 
     //@RequestMapping(value = "/Nonconformances/Get", method = RequestMethod.PUT)
     //public @ResponseBody NonconformanceDTO getNonconformance(@RequestBody NonconformanceGetRequestDTO aRequest) {
-    getNonConformances ( request ) {
+    getNonConformance ( request ) {
         return this.doPut( 'Nonconformances/Get', request );
     }
 
@@ -1943,6 +1947,14 @@ class DataService {
         return this.doPut( 'nc/getDefectCodeBasedOnDefLocationForNc', params );
     }
 
+    getDefectCodeBasedOnFactoryForNc(params) {
+        return this.doPut('nc/getDefectCodeBasedOnFactoryForNc', params);
+    }
+
+    getDefectCodeBasedOnType(params) {
+        return this.doPut('nc/getDefectCodes', params);
+    }
+
     validateSerialAllotment ( params ) {
         return this.doPut( 'nc/validateSerialAllotment', params );
     }
@@ -2068,10 +2080,27 @@ class DataService {
         return this.doPut( 'nc/getTotalNcQtyForLinkedNC', params );
     }
 
+    ncTypeHistoryList( params ){
+        return this.doPut( 'nc/getNcTypeHistList', params );
+    }
+
+    ncApprovalGroupByNcTypeList( params ){
+        return this.doPut( 'nc/getApprovalGroupByNcType', params );
+    }
+
+    createUpdateDeleteNcApproval( params ){
+        return this.doPut( 'nc/createUpdateDeleteNcApproval', params );
+    }
+
+    getDispositionCodeListForNcType( params ){
+        return this.doPut( 'nc/getDispositionCodeListForNcType', params );
+    }
+
     // DEMO FOR CREE
     createNcFromCreateNcForm ( params ) {
         return this.doPut( 'nc/createNcForViaCreateForm', params );
     }
+
 
     //Source Inspection
 
@@ -2703,6 +2732,10 @@ class DataService {
         return this.doPut( 'find/countryCode', params );
     }
 
+    findSecurityGroupList ( params ) {
+        return this.doPut( 'find/securityGroup', params );
+    }
+
     //PwAdmins
     getIPPwAdmin () {
         return this.doPut( 'ip/pwAdmin' );
@@ -3106,6 +3139,14 @@ class DataService {
         return this.doPut("getloginidaudittrail", params);
     }
 
+    massUpdateAcIdBum(params) {
+        return this.doPut("massUpdateAcIdBum", params);
+    }
+
+    getCurrentBusinessUnitAuditTrail(params) {
+        return this.doPut("getcurrentbusinessunitaudittrail", params);
+    }
+
     // Supplier Access
     getLoginIdSupplierAccess ( params ) {
         return this.doPut( 'getLoginIdSupplierAccess', params );
@@ -3129,6 +3170,31 @@ class DataService {
 
     deleteLoginIdSupplierAccess ( params ) {
         return this.doPut( 'deleteLoginIdSupplierAccess', params );
+    }
+
+    // Project Access
+    getLoginIdProjectAccess ( params ) {
+        return this.doPut( 'getLoginIdProjectAccess', params );
+    }
+
+    getLoginIdProjectAccessAuditTrail ( params ) {
+        return this.doPut( 'getLoginIdProjectAccessAuditTrail', params );
+    }
+
+    getLoginIdProjectAccessAllBusinessUnits ( params ) {
+        return this.doPut( 'getLoginIdProjectAccessAllBusinessUnits', params );
+    }
+
+    addLoginIdProjectAccess ( params ) {
+        return this.doPut( 'saveOrUpdateLoginIdProjectAccess', params );
+    }
+
+    deleteLoginIdProjectAccess ( params ) {
+        return this.doPut( 'deleteLoginIdProjectAccess', params );
+    }
+
+    allowOrDenyProjects ( params ) {
+        return this.doPut( 'allowOrDenyProjects', params );
     }
 
 
@@ -3750,6 +3816,10 @@ class DataService {
         return this.doPut('getLoginIdSecurityGroupListData', params);
     }
 	
+    saveLoginIdSecurityGroupListData(params) {
+        return this.doPut('saveLoginIdSecurityGroupListData', params);
+    }
+	
     getFactoryOperationData ( params ) {
         return this.doPut( 'ncGeneral/getFactoryOperationData', params );
     }
@@ -3856,6 +3926,34 @@ class DataService {
 
     getLoginIdExportLicenseList ( params ) {
         return this.doPut( 'getLoginIdExportLicenseList', params );
+    }
+
+    getDayOfWeekData ( params ) {
+        return this.doPut( 'getDayOfWeekData', params );
+    }
+
+    deleteDayData ( params ) {
+        return this.doPut( 'deleteDayData', params );
+    }
+    
+    saveDayData( params ){
+        return this.doPut( 'saveDayData', params );
+    }
+
+    getNcListForEsca( params ){
+        return this.doPut( 'ncGeneral/getNcListForEsca', params );
+    }
+    
+    saveEscalationData( params ){
+        return this.doPut( 'ncGeneral/saveEscalationData', params );
+    }
+
+    getNcTypeCaRelation( params ){
+        return this.doPut( 'nc/getNcTypeCaRelation', params );
+    }
+
+    findBinLocList(params) {
+        return this.doPut('find/binLocationList', params);
     }
 
     static factory ( $q, $http, restService ) {

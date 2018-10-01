@@ -1,4 +1,4 @@
-// LINT_TAG 7A989BDE39BC19504C21C1174004AF0FACE92C754BD3E169B5FD1BCC185E2B18
+// LINT_TAG 6ECE0F72C8C73C7215AF1A3A98D816A4D96D065CE67DF940ADC3089FFD3B60B2
 'use strict';
 import $log from 'hlog';
 import projectToProgramRelationController from '../projectToProgramRelation.controller';
@@ -45,6 +45,7 @@ class projectToProgramRelationQueryController extends projectToProgramRelationCo
                 }
                 else {
                     this.domain.projectList = data.data.projectList;
+                    this.domain.selectedProject = null;
                     this.navigateToListTab();
                 }
             });

@@ -1,3 +1,4 @@
+// LINT_TAG C81C178D04252BC696F849430CDB95AB51330C2491B4A9C2F95A8D0A261189E1
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -15,7 +16,6 @@ let nctypesetuphistory = angular.module( 'nctypesetuphistory', [
 
         $stateProvider
             .state( 'app.nctypesetup.nctypesetuphistory', {
-                //"abstract": true,
                 "url":      '/history',
                 "template": '<nctypesetuphistory></nctypesetuphistory>'
             } );

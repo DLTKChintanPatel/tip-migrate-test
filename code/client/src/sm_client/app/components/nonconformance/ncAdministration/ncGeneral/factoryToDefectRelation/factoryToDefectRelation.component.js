@@ -1,4 +1,4 @@
-// LINT_TAG B0EF698196907926FEF699BC20BD6262D00B1E61BA14B9EB5B855D9B2E31955F
+// LINT_TAG 8C4051B14284DB82C497EB3F9D1453B62D0B4F635CCF539316D66C2B49F22576
 'use strict';
 import template from './factoryToDefectRelation.html!text';
 import controller from './factoryToDefectRelationState.controller';

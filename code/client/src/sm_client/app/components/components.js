@@ -1,4 +1,4 @@
-// LINT_TAG 1E7AC9481659022DD639E660901249B656F3CA6084E6683CC1EA6F02808D960B
+// LINT_TAG E8D708800F81E4D079514D99E03CE9599F556BFB545BA32FADD6EB7BA5DF2388
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 import './nonconformance/nonconformance';
@@ -15,8 +15,11 @@ import './nonconformance/ncadministration/ncGeneral/projectToProgramRelation/pro
 import './nonconformance/ncadministration/ncGeneral/programToNcrApprovalRelation/programToNcrApprovalRelation';
 import './nonconformance/ncadministration/ncGeneral/projectToNcrApprovalRelation/projectToNcrApprovalRelation';
 import './nonconformance/ncadministration/ncGeneral/factoryToDispositionRelation/factoryToDispositionRelation';
+import './nonconformance/ncadministration/ncGeneral/dayOfWeek/dayOfWeek';
+import './nonconformance/ncadministration/ncGeneral/ncEscalation/ncEscalation';
 import './nonconformance/ncadministration/ncTypeSetup/ncTypeSetup';
 import './nonconformance/ncadministration/ncProcessReportType/ncProcessReportType';
+import './nonconformance/ncadministration/ncReports/ncReports';
 import './transfer/transfer';
 import './dashboard/dashboard';
 import './auditprocess/auditprocess';
@@ -73,6 +76,8 @@ export default angular.module( 'app.components', [
     'app.programtoncrapprovalrelation',
     'app.projecttoncrapprovalrelation',
     'app.factorytodispositionrelation',
+    'dayofweek',
+    'app.ncescalation',
     'app.auditprocess',
     'app.auditscheduling',
     'app.operationcode',
@@ -108,6 +113,7 @@ export default angular.module( 'app.components', [
     'app.workinstruction',
     'app.itemmaster',
     'app.ncprocessreporttype',
+    'app.ncreports',
     error.name,
     'angularjs-dropdown-multiselect',
     'app.accessControl'

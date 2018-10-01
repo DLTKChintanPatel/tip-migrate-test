@@ -1,4 +1,4 @@
-// LINT_TAG F6E1F9C0412E7BA5F507BB73041AAC5EF156D87357C2EB4D68EFD00383DE716E
+// LINT_TAG B3D80A05BCD56BF140C6AA065915AC0929B71B998DE60ADF83BBBC87B0276AF5
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -29,7 +29,7 @@ class AppController extends ComponentController {
         this.recursiveSelectionEnabled = false;
         this.treeViewListGridContainer = 'treeViewListGridContainer';
 
-        this.module = ["AC", "AM", "CA", "CH", "DM", "GT", "IP", "NC", "SN", "SPC", "SPR", "SM", "TM"];
+        this.module = ["AC", "AM", "CA", "CH", "DM", "GT", "IP", "NC", "SN", "SPC", "SM", "TM"];
         this.selectedModule = this.module[0];
 
         this.getFavoriteTreeView = function (selectedModule) {
@@ -69,12 +69,6 @@ class AppController extends ComponentController {
                 case 'SPC': {
                     self.dmTreeGridList = self.favorite.spcMenu;
                     break;
-                }
-                case 'SPR': {
-                    //TODO: need to update
-                    //SPR – Software Problem Reporting
-                    //self.dmTreeGridList = self.favorite.sprMenu;
-                    // break;
                 }
                 case 'SM': {
                     self.dmTreeGridList = self.favorite.smMenu;
@@ -208,6 +202,10 @@ class AppController extends ComponentController {
             }
         };
         this.waitForUserData();
+        
+        $scope.$on('BUSINESS_UNIT_CHANGED', function(event,arg){
+            self.userData = self.dataService.getUser().getUserData();
+        });
         // TODO - Enable this code
         // this.fetchAllDashboardQueries();
 
@@ -2484,7 +2482,19 @@ class AppController extends ComponentController {
                         ]
                     },
                     {
-                        "menuName": "Reports"//TODO: need to cahange as lang.Server_Menu_Key_Name
+                        "menuName": "Reports",//TODO: need to cahange as lang.Server_Menu_Key_Name
+                        "ul": [
+                            {
+                                "li": [
+                                    {
+                                        "isVisible": this.userCanViewPage('NCfrmNcParetoRpt119'),
+                                        "name": "NC Pareto",
+                                        "url": "app.ncreports.ncreportspareto",
+                                        "accessType": this.userData.menuAccessMap["NCfrmNcParetoRpt119"] ? this.userData.menuAccessMap["NCfrmNcParetoRpt119"].accessType : "N"
+                                    }
+                                ]
+                            }
+                        ]
                     },
                     {
                         "menuName": lang.ADMINISTRATION,
@@ -2546,6 +2556,11 @@ class AppController extends ComponentController {
                                         "isVisible": this.userCanViewPage('NCfrmNcProLog199'),
                                         "name": lang.PROJECT_TO_NCR_APPROVAL_RELATION,
                                         "url": "app.projecttoncrapprovalrelation.projecttoncrapprovalrelationquery"
+                                    },
+                                    {
+                                        "isVisible": this.userCanViewPage('NCfrmNcEscalation199'),
+                                        "name": lang.ESCALATION,
+                                        "url": "app.ncescalation.ncescalationquery"
                                     },
                                 ]
                             }
@@ -2663,9 +2678,10 @@ class AppController extends ComponentController {
                             {
                                 "li": [
                                     {
-                                        "isVisible": true,
+                                        "isVisible": this.userCanViewPage('ACfrmLoginIdSetup318'),
                                         "name": "Login Id",
-                                        "url": "app.accesscontrol.loginid.loginidquery"
+                                        "url": "app.accesscontrol.loginid.loginidquery",
+                                        "accessType": this.userData.menuAccessMap["ACfrmLoginIdSetup318"] ? this.userData.menuAccessMap["ACfrmLoginIdSetup318"].accessType : "N"
                                     },
                                     {
                                         "isVisible": true,
@@ -2800,9 +2816,10 @@ class AppController extends ComponentController {
                                         "accessType": this.userData.menuAccessMap["NCfrmGCaCode188"] ? this.userData.menuAccessMap["NCfrmGCaCode188"].accessType : "N"
                                     },
                                     {
-                                        "isVisible": this.userData.isWebAdmin,
-                                        "name": lang.DATA_SEGMENT,
-                                        "url": "app.datasegment.datasegmentquery"
+                                        "isVisible": this.userCanViewPage('MDfrmDataSegment953'),
+                                        "name": lang.DATA_SEGMENTS,
+                                        "url": "app.datasegment.datasegmentquery",
+                                        "accessType": this.userData.menuAccessMap["MDfrmDataSegment953"] ? this.userData.menuAccessMap["MDfrmDataSegment953"].accessType : "N"
                                     },
                                     {
                                         "isVisible": this.userCanViewPage('NCfrmGDefectCodes188'),
@@ -2857,47 +2874,62 @@ class AppController extends ComponentController {
                                     {
                                         "isVisible": this.userCanViewPage('NCfrmContractToLocation199'),
                                         "name": lang.CONTRACT_TO_LOCATION_REL,
-                                        "url": "app.contracttolocationrelation.contracttolocationrelationquery"
+                                        "url": "app.contracttolocationrelation.contracttolocationrelationquery",
+                                        "accessType": this.userData.menuAccessMap["NCfrmContractToLocation199"] ? this.userData.menuAccessMap["NCfrmContractToLocation199"].accessType : "N"
                                     },
                                     {
                                         "isVisible": this.userCanViewPage('NCfrmContractToProgram199'),
                                         "name": lang.CONTRACT_TO_PROGRAM_REL,
-                                        "url": "app.contracttoprogramrelation.contracttoprogramrelationquery"
+                                        "url": "app.contracttoprogramrelation.contracttoprogramrelationquery",
+                                        "accessType": this.userData.menuAccessMap["NCfrmContractToProgram199"] ? this.userData.menuAccessMap["NCfrmContractToProgram199"].accessType : "N"
                                     },
                                     {
                                         "isVisible": this.userCanViewPage('NCfrmGDefectLocToDefect199'),
                                         "name": lang.DEFECT_LOCATION_TO_DEFECT_REL,
-                                        "url": "app.defectlocationtodefectrelation.defectlocationtodefectrelationquery"
+                                        "url": "app.defectlocationtodefectrelation.defectlocationtodefectrelationquery",
+                                        "accessType": this.userData.menuAccessMap["NCfrmGDefectLocToDefect199"] ? this.userData.menuAccessMap["NCfrmGDefectLocToDefect199"].accessType : "N"
                                     },
                                     {
                                         "isVisible": this.userCanViewPage('NCfrmDefectToFactory199'),
                                         "name": lang.DEFECT_TO_FACTORY_REL,
-                                        "url": "app.defecttofactoryrelation.defecttofactoryrelationquery"
+                                        "url": "app.defecttofactoryrelation.defecttofactoryrelationquery",
+                                        "accessType": this.userData.menuAccessMap["NCfrmDefectToFactory199"] ? this.userData.menuAccessMap["NCfrmDefectToFactory199"].accessType : "N"
                                     },
                                     {
                                         "isVisible": this.userCanViewPage('NCfrmFactoryToDefect199'),
                                         "name": lang.FACTORY_TO_DEFECT_RELATION,
-                                        "url": "app.factorytodefectrelation.factorytodefectrelationquery"
+                                        "url": "app.factorytodefectrelation.factorytodefectrelationquery",
+                                        "accessType": this.userData.menuAccessMap["NCfrmFactoryToDefect199"] ? this.userData.menuAccessMap["NCfrmFactoryToDefect199"].accessType : "N"
                                     },
                                     {
                                         "isVisible": this.userCanViewPage('NCfrmGFactoryToOperation199'),
                                         "name": lang.FACTORY_TO_OPERATION_RELATION,
-                                        "url": "app.factorytooperationrelation.factorytooperationrelationquery"
+                                        "url": "app.factorytooperationrelation.factorytooperationrelationquery",
+                                        "accessType": this.userData.menuAccessMap["NCfrmGFactoryToOperation199"] ? this.userData.menuAccessMap["NCfrmGFactoryToOperation199"].accessType : "N"
                                     },
                                     {
                                         "isVisible": this.userCanViewPage('NCfrmNcProcessToDefect199'),
                                         "name": lang.PROCESS_TO_DEFECT_RELATION,
-                                        "url": "app.processtodefectrelation.processtodefectrelationquery"
+                                        "url": "app.processtodefectrelation.processtodefectrelationquery",
+                                        "accessType": this.userData.menuAccessMap["NCfrmNcProcessToDefect199"] ? this.userData.menuAccessMap["NCfrmNcProcessToDefect199"].accessType : "N"
                                     },
                                     {
                                         "isVisible": this.userCanViewPage('NCfrmProgramToProject199'),
                                         "name": lang.PROGRAM_TO_PROJECT_RELATION,
-                                        "url": "app.programtoprojectrelation.programtoprojectrelationquery"
+                                        "url": "app.programtoprojectrelation.programtoprojectrelationquery",
+                                        "accessType": this.userData.menuAccessMap["NCfrmProgramToProject199"] ? this.userData.menuAccessMap["NCfrmProgramToProject199"].accessType : "N"
                                     },
                                     {
                                         "isVisible": this.userCanViewPage('NCfrmProjectToProgram199'),
                                         "name": lang.PROJECT_TO_PROGRAM_RELATION,
-                                        "url": "app.projecttoprogramrelation.projecttoprogramrelationquery"
+                                        "url": "app.projecttoprogramrelation.projecttoprogramrelationquery",
+                                        "accessType": this.userData.menuAccessMap["NCfrmProjectToProgram199"] ? this.userData.menuAccessMap["NCfrmProjectToProgram199"].accessType : "N"
+                                    },
+                                    {
+                                        "isVisible": this.userCanViewPage('NCfrmGAgeHours199'),
+                                        "name": lang.DAY_OF_WEEK,
+                                        "url": "app.dayofweek",
+                                        "accessType": this.userData.menuAccessMap["NCfrmGAgeHours199"] ? this.userData.menuAccessMap["NCfrmGAgeHours199"].accessType : "N"
                                     }
                                 ]
                             }

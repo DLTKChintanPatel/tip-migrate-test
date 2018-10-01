@@ -1,4 +1,4 @@
-// LINT_TAG CB6C0C5A3918FDE38EA5AC34E9F0D9B0526F0BE53ECAF9B1236C4077FDA72E62
+// LINT_TAG 24A3281F00062DA0D510013A7522204727A815C4D8A09B684FADA8692DC953FA
 'use strict';
 import $log from 'hlog';
 import contractToLocationRelationController from '../contractToLocationRelation.controller';
@@ -25,7 +25,7 @@ class contractToLocationRelationLocationCodeController extends contractToLocatio
 
         if (this.domain.contractLocationData.length > 0) {
             this.contractToLocationRelationGridData = this.domain.contractLocationData;
-        }else{
+        } else {
             this.loadContractToLocationData();
         }
 
@@ -89,11 +89,11 @@ class contractToLocationRelationLocationCodeController extends contractToLocatio
                     angular.element('#contractToLocationRelWarningModal').modal('show');
                 }
                 else {
-                    if(data.data.contractLocationData){
+                    if (data.data.contractLocationData) {
                         this.domain.contractLocationData = data.data.contractLocationData;
-                    }else{
+                    } else {
                         this.domain.contractLocationData = [];
-                    }  
+                    }
                     this.contractToLocationRelationGridData = this.domain.contractLocationData;
                     getGridInstance(this.gridListContainer).refresh();
                 }
@@ -261,9 +261,9 @@ class contractToLocationRelationLocationCodeController extends contractToLocatio
         let superCustomizeColumns = gridConfig.customizeColumns;
         gridConfig.customizeColumns = (columns, refreshColumnOnly) => {
             superCustomizeColumns(columns);
-            if(refreshColumnOnly){
+            if (refreshColumnOnly) {
                 return;
-            } 
+            }
             $.each(columns, function (index, col) {
                 if (col.dataField === 'locateCode') {
                     col.cellTemplate = (container, options) => {
@@ -399,7 +399,9 @@ class contractToLocationRelationLocationCodeController extends contractToLocatio
                     if (result.data.message == "ENTER_VALID_LOCATION_CODE") {
                         this.warningMessage = this.vari[0].ENTER_VALID_LOCATION_CODE;
                         angular.element('#contractToLocationRelWarningModal').modal('show');
-                        this.loadContractToLocationData();
+                        if (this.oldRecord.gcontractLocationRelPk != 0) {
+                            this.loadContractToLocationData();
+                        }
                     } else {
                         this.warningMessage = result.data.message;
                         angular.element('#contractToLocationRelWarningModal').modal('show');

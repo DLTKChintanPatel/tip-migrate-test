@@ -1,3 +1,4 @@
+// LINT_TAG 8C18455D3DF655689C6CF7C0E94207486C65FAB2EE938D724B2484A991040542
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -15,7 +16,6 @@ let nctypesetupescalation = angular.module( 'nctypesetupescalation', [
 
         $stateProvider
             .state( 'app.nctypesetup.nctypesetupescalation', {
-                //"abstract": true,
                 "url":      '/escalation',
                 "template": '<nctypesetupescalation></nctypesetupescalation>'
             } );

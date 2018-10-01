@@ -1,4 +1,4 @@
-// LINT_TAG 9BA3218A0D7ED69BD4A8FFD18ED945A5DA9949454BE5F56C9E8C5E100F054C05
+// LINT_TAG E14692D3D3843D0629AE9696A46C0F7D1B1A2E9D07750CE4EE650CA5F10CB5E6
 'use strict';
 import $log from 'hlog';
 import programToProjectRelationController from '../programToProjectRelation.controller';
@@ -25,7 +25,7 @@ class programToProjectRelationProjectCodeController extends programToProjectRela
 
         if (this.domain.programProjectData.length > 0) {
             this.programToProjectRelationGridData = this.domain.programProjectData;
-        }else{
+        } else {
             this.loadProgramToProjectData();
         }
 
@@ -89,9 +89,9 @@ class programToProjectRelationProjectCodeController extends programToProjectRela
                     angular.element('#programToProjectRelWarningModal').modal('show');
                 }
                 else {
-                    if(data.data.programProjectData){
+                    if (data.data.programProjectData) {
                         this.domain.programProjectData = data.data.programProjectData;
-                    }else{
+                    } else {
                         this.domain.programProjectData = [];
                     }
                     this.programToProjectRelationGridData = this.domain.programProjectData;
@@ -261,9 +261,9 @@ class programToProjectRelationProjectCodeController extends programToProjectRela
         let superCustomizeColumns = gridConfig.customizeColumns;
         gridConfig.customizeColumns = (columns, refreshColumnOnly) => {
             superCustomizeColumns(columns);
-            if(refreshColumnOnly){
+            if (refreshColumnOnly) {
                 return;
-            } 
+            }
             $.each(columns, function (index, col) {
                 if (col.dataField === 'project') {
                     col.cellTemplate = (container, options) => {
@@ -397,7 +397,9 @@ class programToProjectRelationProjectCodeController extends programToProjectRela
                     if (result.data.message == "ENTER_VALID_PROJECT_CODE") {
                         this.warningMessage = this.vari[0].ENTER_VALID_PROJECT_CODE;
                         angular.element('#programToProjectRelWarningModal').modal('show');
-                        this.loadProgramToProjectData();
+                        if (this.oldRecord.gprogramProjectRelPk != 0) {
+                            this.loadProgramToProjectData();
+                        }
                     } else {
                         this.warningMessage = result.data.message;
                         angular.element('#programToProjectRelWarningModal').modal('show');

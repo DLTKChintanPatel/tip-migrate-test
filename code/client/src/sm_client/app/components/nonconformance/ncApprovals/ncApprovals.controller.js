@@ -1,4 +1,4 @@
-// LINT_TAG F8D67BB800D3F852B9000B18D4A83AD995966A1A53288462AB09FBF7FC969CFA
+// LINT_TAG 1A347A4D2A4429D57FFADFAFACAD748D1C736A473CA14183163130CAC122411B
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -12,6 +12,7 @@ class NcApprovalsController extends NonconformanceController {
         super( 'ncApprovals', dataService, nonconformancedomain, ncApprovalsService, $state, $stateParams, $q, $scope, $compile, $timeout, $location );
         this.stateName = $state.current.name;
         this.location = $location;
+        this.ncScope = $scope;
         this.fromState = $stateParams.fromState;
         this.ncApprovalsService = ncApprovalsService;
         this.siState = this.domain.getSiStateData();
@@ -376,10 +377,14 @@ class NcApprovalsController extends NonconformanceController {
         };
         this.ncApprovalsService.processToNextNcStatus( params )
             .then( data =>{
-                if ( data.message ) {
+                if ( data.message && data.message != "IP_MOD_LINK_CAN_NOT_BE_COMPLETED") {
                     this.warningMessage = this.vari[0].COULD_NOT_MOVE_TO_NEXT_NC_STATUS;
                     angular.element( '#warningMessNcAppr' ).modal( 'show' );
                 } else {
+                    if(data.message == "IP_MOD_LINK_CAN_NOT_BE_COMPLETED"){
+                        this.ncScope.$emit("SET_WARNING_MESS",this.vari[0].IP_MOD_LINK_CAN_NOT_BE_COMPLETED);
+                        angular.element('#warningMess').modal('show'); 
+                    }
                     let reqParams = {
                         "ncnumber":       data.ncRecord.ncnumber,
                         "loginId":        this.userData.loginId,

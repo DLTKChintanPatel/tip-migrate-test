@@ -1,4 +1,4 @@
-// LINT_TAG 49B6B492B8096268C68BD591D0A6DCA1F4B08058E7C6869956F61C652DC70FE5
+// LINT_TAG C7DF6B8FE9FCCAF4D6A9E6EB64D311819F833CB3F50B628568DE3202D1AD244A
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -10,7 +10,7 @@ import loginIdListComponent from './loginIdList.component';
 import loginIdListService from './loginIdList.svc';
 
 let loginIdList = angular.module('loginIdList', [
-	'ui.router','dx','ngSanitize'
+	'ui.router', 'dx', 'ngSanitize', 'app.common',
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

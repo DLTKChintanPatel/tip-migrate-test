@@ -1,4 +1,4 @@
-// LINT_TAG 1C2AAB4823FEE03E45435C2C0E6D199424B3B85C28114F534075128823E0CAD3
+// LINT_TAG 5939414392CCFE6E4CD8E978979E280E8056628C4FF0C32F2642CAC27A6FD2B5
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -33,8 +33,8 @@ class FactoryToDefectRelationController extends ComponentController {
                     angular.element('#generalFactoryDefectWarningModal').modal('show');
                 }
                 else {
-                    if(data.data.factoryCodeDefectData){
-                        this.domain.factoryCodeDefectData = data.data.factoryCodeDefectData;
+                    if(data.data.factoryDefectData){
+                        this.domain.factoryCodeDefectData = data.data.factoryDefectData;
                     }else{
                         this.domain.factoryCodeDefectData = [];
                     }

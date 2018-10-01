@@ -1,4 +1,4 @@
-// LINT_TAG CC43E8C42E13B30354AA75A55EE12A8BAA681B68B9391468281AE552FB29C434
+// LINT_TAG D91F26B979F6E3040C685B94644A4C1F9853FE3C67A9AAA5C436ED544CDF179A
 'use strict';
 import $log from 'hlog';
 import ncTypeSetupController from '../ncTypeSetup.controller';
@@ -80,6 +80,7 @@ class ncTypeSetupNcTypeListController extends ncTypeSetupController {
                     if(rowData){
                         this.domain.currentRecordIndex = 0;
                         this.domain.setNcType(rowData);
+                        this.getDispositionCodes();
                     }
                 } else if ( lastSelectedRow ) {
                     this.changeSelectedRow();
@@ -112,6 +113,7 @@ class ncTypeSetupNcTypeListController extends ncTypeSetupController {
             $log.info('onRowClick', e);
             this.domain.setNcType( e.data );
             this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
+            this.getDispositionCodes();
             // this.$state.go("app.nctypesetup.nctypesetupactivation.general");
         }
         gridConfig.stateStoring = initGridStateStoring(self, self.ncTypeListGridContainer, self.ncTypeListGenericName);
@@ -137,6 +139,25 @@ class ncTypeSetupNcTypeListController extends ncTypeSetupController {
     changeSelectedRow() {
         let dataGrid = getGridInstance(this.ncTypeListGridContainer);
         dataGrid.selectRows(this.domain.ncType, false);
+        this.getDispositionCodes();
+    }
+
+    getDispositionCodes(){
+        if(this.domain.ncType && this.domain.ncType.typeCode){
+            let params = {
+                ncType: this.domain.ncType.typeCode,
+                businessUnit: this.domain.ncType.businessUnit
+            }
+            this.dataService.getDispositionCodeListForNcType(params).then(data =>{
+                if(data.data.message){
+                    this.warningMessage = data.data.message;
+                    angular.element( "#warningMess" ).modal( "show" );
+                }
+                else{
+                    this.domain.dispositionCodeList = data.data.gNcTypeToDispCodeList ? data.data.gNcTypeToDispCodeList : (data.data.gDispCodes ? data.data.gDispCodes : []);
+                }
+            });
+        }
     }
 
 }

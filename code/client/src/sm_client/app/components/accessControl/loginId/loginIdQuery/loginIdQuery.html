@@ -1,5 +1,5 @@
 <div id="reporting" class="white-bk">
-    <div class="row">   
+    <div class="row">
         <div class="col-md-4 col-sm-4">
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].LOGIN_ID}}">{{vm.vari[0].LOGIN_ID}}</label>
@@ -33,9 +33,9 @@
                 <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].INSPECTION_STAMP}}">{{vm.vari[0].INSPECTION_STAMP}}</label>
                 <input type="text" class="form-control" ng-model="vm.domain.loginIdQuery.inspStampId">
             </div>
-            <div class="equal-margin">
+            <div class="equal-margin has-feedback">
                 <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].SECURITY_GROUP}}">{{vm.vari[0].SECURITY_GROUP}}</label>
-                <input type="text" class="form-control" ng-model="vm.domain.loginIdQuery.securityGroupId">
+                <input type="text" class="form-control" ng-model="vm.domain.loginIdQuery.securityGroupId"><span ng-click="vm.openSecurityGroupFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
             </div>
             <div class="equal-margin">
                 <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].COUNTRY_CODE}}">{{vm.vari[0].COUNTRY_CODE}}</label>
@@ -57,7 +57,7 @@
             </div>
             <div class="equal-margin">
                 <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DATE_LAST_LOGGED_IN}}">{{vm.vari[0].DATE_LAST_LOGGED_IN}}</label>
-                <input type="text" class="form-control" ng-model="vm.domain.loginIdQuery.lastLoggedInDate">
+                <input id="login-id-query-last-logged-in" type="text" class="form-control" ng-model="vm.domain.loginIdQuery.lastLoggedInDate">
             </div>
             <div class="equal-margin">
                 <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].FAILED_LOGIN_COUNT}}">{{vm.vari[0].FAILED_LOGIN_COUNT}}</label>
@@ -106,3 +106,6 @@
         </div>
     </div>
 </div>
+
+
+<tipsecuritygroupfindform lang="vm.vari[0]" pagescope="vm"></tipsecuritygroupfindform>

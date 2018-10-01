@@ -1,4 +1,4 @@
-// LINT_TAG 8FB8825883A2894067DD5E8E8CB8E3C68BEEF6A187C3242417B3A9D726853DF7
+// LINT_TAG 91DC521602A2D9D6CE393C6682E0D24915B61D7E9196D1AAB3E038298D49C39F
 'use strict';
 import $log from 'hlog';
 import Enums from '../../../common/enums';
@@ -12,6 +12,7 @@ class ncTypeSetupDomain{
         this.ncTypeNameList = [];
         this.edited = false;
         this.saveDataDisable = true;
+        this.dispositionCodeList = [];
     }
 
     /**Call on new NC Type creation */
@@ -184,7 +185,7 @@ class ncTypeSetupDomain{
             "srCauseCodeUsedFromTab": "D",
             "customerNumberValidate": "O",
             "lockCustomerNumber": "F",
-            "resetEscIfReassign": "T",
+            "resetEscIfReassign": "F",
             "appliesToMultipleNc": "F",
             "useContractToLocation": "F",
             "useContractToProgram": "F",
@@ -360,7 +361,7 @@ class ncTypeSetupDomain{
             "mustEnterInvestigation": "N",
             "editInvestOnCreateTab": "F",
             "editInvestOnDispTab": "F",
-            "editLocationCodeWoReverse": "T",
+            "editLocationCodeWoReverse": "F",
             "enableApprovalRelation": "F",
             "enableNcHold": "F",
             "activateOutboundWorkflow": "F",

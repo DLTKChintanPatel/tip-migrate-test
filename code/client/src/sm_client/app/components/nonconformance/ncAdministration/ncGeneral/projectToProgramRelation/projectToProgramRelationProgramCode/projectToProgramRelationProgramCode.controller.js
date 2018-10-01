@@ -1,4 +1,4 @@
-// LINT_TAG 686F4BD24EB63C1ADFA4C1CCD8D580D607C37CD95EDDFA5B3B2196FCE7F522FE
+// LINT_TAG 8C70FF6A12A924C1B690845454504690337CACD00ABD1D8CCBFF882F4EDCB039
 'use strict';
 import $log from 'hlog';
 import projectToProgramRelationController from '../projectToProgramRelation.controller';
@@ -25,7 +25,7 @@ class projectToProgramRelationProgramCodeController extends projectToProgramRela
 
         if (this.domain.projectProgramData.length > 0) {
             this.projectToProgramRelationGridData = this.domain.projectProgramData;
-        }else{
+        } else {
             this.loadProjectToProgramData();
         }
 
@@ -89,11 +89,11 @@ class projectToProgramRelationProgramCodeController extends projectToProgramRela
                     angular.element('#projectToProgramRelWarningModal').modal('show');
                 }
                 else {
-                    if(data.data.projectProgramData){
+                    if (data.data.projectProgramData) {
                         this.domain.projectProgramData = data.data.projectProgramData;
-                    }else{
+                    } else {
                         this.domain.projectProgramData = [];
-                    }  
+                    }
                     this.projectToProgramRelationGridData = this.domain.projectProgramData;
                     getGridInstance(this.gridListContainer).refresh();
                 }
@@ -261,9 +261,9 @@ class projectToProgramRelationProgramCodeController extends projectToProgramRela
         let superCustomizeColumns = gridConfig.customizeColumns;
         gridConfig.customizeColumns = (columns, refreshColumnOnly) => {
             superCustomizeColumns(columns);
-            if(refreshColumnOnly){
+            if (refreshColumnOnly) {
                 return;
-            } 
+            }
             $.each(columns, function (index, col) {
                 if (col.dataField === 'programCode') {
                     col.cellTemplate = (container, options) => {
@@ -397,7 +397,9 @@ class projectToProgramRelationProgramCodeController extends projectToProgramRela
                     if (result.data.message == "ENTER_VALID_PROGRAM_CODE") {
                         this.warningMessage = this.vari[0].ENTER_VALID_PROGRAM_CODE;
                         angular.element('#projectToProgramRelWarningModal').modal('show');
-                        this.loadProjectToProgramData();
+                        if (this.oldRecord.gprojectProgramRelPk != 0) {
+                            this.loadProjectToProgramData();
+                        } 
                     } else {
                         this.warningMessage = result.data.message;
                         angular.element('#projectToProgramRelWarningModal').modal('show');

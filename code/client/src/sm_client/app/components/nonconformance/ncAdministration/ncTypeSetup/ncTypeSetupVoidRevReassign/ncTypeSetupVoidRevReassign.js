@@ -1,3 +1,4 @@
+// LINT_TAG FA876EC739658EC5045E00F5A3E2A74304A4C2130AD49561FA2FFED01756F266
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -15,7 +16,6 @@ let nctypesetupvoidrevreassign = angular.module( 'nctypesetupvoidrevreassign', [
 
         $stateProvider
             .state( 'app.nctypesetup.nctypesetupvoidrevreassign', {
-                //"abstract": true,
                 "url":      '/voidrevreassign',
                 "template": '<nctypesetupvoidrevreassign></nctypesetupvoidrevreassign>'
             } );

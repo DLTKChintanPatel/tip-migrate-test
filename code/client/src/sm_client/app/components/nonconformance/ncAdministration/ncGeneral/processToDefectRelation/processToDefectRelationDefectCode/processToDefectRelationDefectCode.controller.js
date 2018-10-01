@@ -1,4 +1,4 @@
-// LINT_TAG 42B5281D21F98FB59A48ED35C77F455F682AB0E59C058A67C7B179AE2B774AD
+// LINT_TAG 2286299E44A9D7E0BE7C58E53132E000CC8871FCFA6D59DEFEA0F4387FD53EC6
 'use strict';
 import $log from 'hlog';
 import processToDefectRelationController from '../processToDefectRelation.controller';
@@ -400,7 +400,9 @@ class processToDefectRelationDefectCodeController extends processToDefectRelatio
                     if (result.data.message == "ENTER_VALID_DEFECT_CODE") {
                         this.warningMessage = this.vari[0].ENTER_VALID_DEFECT_CODE;
                         angular.element('#processToDefectRelWarningModal').modal('show');
-                        this.loadProcessToDefectData();
+                        if(this.oldRecord.gprocessToDefectRelPk != 0){
+                            this.loadProcessToDefectData();
+                        } 
                     } else {
                         this.warningMessage = result.data.message;
                         angular.element('#processToDefectRelWarningModal').modal('show');

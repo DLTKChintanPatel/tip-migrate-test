@@ -1,3 +1,4 @@
+// LINT_TAG D2E520F302A452556B1DA72EAC6142813B424E1909475E6ACBDE0A5D6E1D7F57
 'use strict';
 import $log from 'hlog';
 import contractToLocationRelationController from '../contractToLocationRelation.controller';
@@ -44,6 +45,7 @@ class contractToLocationRelationQueryController extends contractToLocationRelati
                 }
                 else {
                     this.domain.contractList = data.data.contractList;
+                    this.domain.selectedContract =  null;
                     this.navigateToListTab();
                 }
             });

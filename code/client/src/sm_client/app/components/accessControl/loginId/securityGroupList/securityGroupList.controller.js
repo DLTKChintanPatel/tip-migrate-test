@@ -1,4 +1,4 @@
-// LINT_TAG 7DBCDF5C36B3E78BD27128F9B745A0570EE406177DDD34D458D17D6E616F5009
+// LINT_TAG 44271E2901F842C56FA578265660C5705CED8F6FD3C49D3C7235E3ACC2203E16
 'use strict';
 import $log from 'hlog';
 import LoginIdController from '../loginId.controller';
@@ -9,6 +9,7 @@ import {
     initGridStateStoring
 } from '../../../grid/grid.controller';
 import lodash from 'lodash';
+import { openSecurityGroupFindForm } from './../../../common/securityGroupFindForm/securityGroupFindForm.controller'
 
 class securityGroupListController extends LoginIdController {
     constructor(loginIdSecurityGroupListService, dataService, $state, loginIdDomain, $stateParams, $q, $scope, $location, $timeout) {
@@ -24,7 +25,9 @@ class securityGroupListController extends LoginIdController {
         this.auditTrailGenericName = this.enums.SECURITY_GROUP_AUDIT_TRAIL_GENERIC_NAME;
         this.securityGroupListGridCanEdit = true;
         this.unChangedSecurityGroupList = [];
+        this.deletedSecurityGroups = [];
         let self = this;
+        self.securityGroupListGridCanEdit = !(self.domain.isScreenReadOnly);
         this.loadData();
 
         $scope.$on('tip:logout', () => {
@@ -44,25 +47,32 @@ class securityGroupListController extends LoginIdController {
         $scope.$on('LOGIN_ID_RECORD_CHANGED', function () {
             self.loadData();
         });
+
+        $scope.$on('LOGIN_ID_SAVE_CHANGES', function () {
+            self.saveSecurityGroupList();
+        });
+
+        $scope.$on('CANCEL_EDIT_MODE', function () {
+            self.cancelChanges();
+        });
     }
 
     cancelChanges() {
-        this.domain.editMode = false;
+        this.deletedSecurityGroups = [];
         this.securityGroupGridData = lodash.cloneDeep(this.unChangedSecurityGroupList);
     }
 
     loadData() {
         let params = {
-            loginId: this.domain.currentSelectedLoginIdRecord.loginid,
-            businessUnit: this.domain.currentSelectedLoginIdRecord.businessUnit
+            loginId: this.domain.currentSelectedLoginIdRecord.loginid
         };
         this.securityGroupListService.getSecurityGroupListData(params).then(data => {
             if (data.securityGroupList) {
                 data.securityGroupList = data.securityGroupList.map(row => {
                     row.securityDesc = this.vari[0][row.securityDesc];
-                    row.managePublicGridSettings = (row.managePublicGridSettings == 'T') ? true : false;
-                    if (row.dateRevised) {
-                        row.dateRevised = this.dateToFrmtDateDetailed(row.dateRevised);
+                    row.allowMaintainPublicGrids = (row.allowMaintainPublicGrids == 'T') ? true : false;
+                    if (row.dateModified) {
+                        row.dateModified = this.dateToFrmtDateDetailed(row.dateModified);
                     }
                     return row;
                 });
@@ -80,6 +90,65 @@ class securityGroupListController extends LoginIdController {
         this.securityGroupListGridConfig = this.listGetGridConfig(this);
     }
 
+    validateSaveRequest() {
+        let mapSecBU = {};
+        for (let group of this.securityGroupGridData) {
+            if (mapSecBU[group.securityGroup] && mapSecBU[group.securityGroup][group.businessUnit]) {
+                return false;
+            }
+            mapSecBU[group.securityGroup] = {};
+            mapSecBU[group.securityGroup][group.businessUnit] = true;
+        }
+        return true;
+    }
+
+    saveSecurityGroupList(){
+        if (!this.validateSaveRequest()){
+            let message = 'DUPLICATE_SECURITY_GROUP_EXISTS';
+            this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+            angular.element('#warningModal').modal('show');
+            return;
+        }
+        let params ={
+            deletedSecurityGroups: this.deletedSecurityGroups,
+            insertedSecurityGroups: [],
+            updatedSecurityGroups: []
+        };
+        let processedSecurityGroups = lodash.cloneDeep(this.securityGroupGridData);
+        let unchangedSecGroupById = {};
+
+        for(let group of this.unChangedSecurityGroupList){
+            unchangedSecGroupById[group.acIdSecgrpRelPk] = lodash.cloneDeep(group);
+        }
+
+        for(let group of processedSecurityGroups){
+            if (group.acIdSecgrpRelPk && (group.allowMaintainPublicGrids != unchangedSecGroupById[group.acIdSecgrpRelPk].allowMaintainPublicGrids)) {
+                group.allowMaintainPublicGrids = group.allowMaintainPublicGrids ? 'T' : 'F';
+                group.dateModified = new Date(group.dateModified);
+                params.updatedSecurityGroups.push(group);
+            } else if (!group.acIdSecgrpRelPk) {
+                group.loginid = this.domain.currentSelectedLoginIdRecord.loginid;
+                group.allowMaintainPublicGrids = group.allowMaintainPublicGrids ? 'T' : 'F';
+                params.insertedSecurityGroups.push(group);
+            }
+        }
+
+        this.securityGroupListService.saveLoginIdSecurityGroupList(params).then(data=>{
+            let message = data.message;
+            if (message) {
+                this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                angular.element('#warningModal').modal('show');
+            } else {
+                this.domain.isEditMode = false;
+                this.deletedSecurityGroups = [];
+                
+                // Since security group find form does not exist yet, 
+                //we load the grid to obtain the security group description for the inserted security group relation
+                this.loadData();
+            }
+        });
+    }
+
     listGetGridConfig(self) {
         let gridConfig = new GridController().getGridDefaultConfig();
         gridConfig.columns = self.securityGroupListService.getListGridColumns(this.vari[0]);
@@ -93,11 +162,11 @@ class securityGroupListController extends LoginIdController {
         };
         gridConfig.editing = {
             "mode": 'cell',
-            allowUpdating: true,
         };
         gridConfig.height = 500
         gridConfig.bindingOptions = {
             dataSource: 'vm.results',
+            "editing.allowUpdating": 'vm.gridcanedit'
         }
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
@@ -152,7 +221,7 @@ class securityGroupListController extends LoginIdController {
             superCustomizeColumns(columns);
             columns.forEach(function (column) {
                 column.allowEditing = false;
-                if (column.dataField === 'managePublicGridSettings') {
+                if (column.dataField === 'allowMaintainPublicGrids') {
                     column.allowEditing = true;
                 }
             })
@@ -166,22 +235,43 @@ class securityGroupListController extends LoginIdController {
         gridConfig.onEditingStart = (row) => {};
 
         gridConfig.onRowUpdated = (row) => {
-            // this.domain.accessTypeChanged = true;
+            this.domain.isEditMode = true;
         };
 
         return gridConfig;
     }
 
     createNewSecurityGroup() {
+        angular.element('#securityGroupQuery').modal('show');
+        openSecurityGroupFindForm(this);
+    }
 
+    securityGroupFindFormGridClickOK(selectedRows) {
+        if(selectedRows != null && selectedRows[0] != null) {
+            let securityGroup = {};
+            securityGroup.securityGroup = selectedRows[0].securityGroup;
+            securityGroup.allowMaintainPublicGrids = false;
+            securityGroup.businessUnit = selectedRows[0].businessUnit;
+            securityGroup.securityDesc = this.vari[0][selectedRows[0].securityDesc] ? this.vari[0][selectedRows[0].securityDesc] : selectedRows[0].securityDesc;
+            this.securityGroupGridData.push(securityGroup);
+            this.domain.isEditMode = true;
+        }
+        angular.element('#securityGroupQuery').modal('hide');
     }
 
     deleteSecurityGroup() {
         if (this.securityGroupGridData.length == 0 || (!this.securityGroupGridData[this.currentRecordIndex])) {
             return;
         }
-        this.securityGroupGridData.splice(this.currentRecordIndex);
+        const deletedSecGroup = this.securityGroupGridData.splice(this.currentRecordIndex,1);
+        const group = deletedSecGroup.pop();
+        if (group.acIdSecgrpRelPk){
+            group.dateModified = new Date(group.dateModified);
+            group.allowMaintainPublicGrids = group.allowMaintainPublicGrids ? 'T' : 'F';
+            this.deletedSecurityGroups.push(group);
+        }
         this.currentRecordIndex = 0;
+        this.domain.isEditMode = true;
     }
 
     openAllBusinessUnits() {
@@ -223,8 +313,7 @@ class securityGroupListController extends LoginIdController {
     openAuditTrails() {
         this.auditTrailGridConfig = this.getGridConfigForAuditTrail();
         let params = {
-            loginId: this.domain.currentSelectedLoginIdRecord.loginid,
-            businessUnit: this.domain.currentSelectedLoginIdRecord.businessUnit
+            loginId: this.domain.currentSelectedLoginIdRecord.loginid
         };
         this.auditTrailData = [];
         this.securityGroupListService.getAuditTrailData(params).then(data => {

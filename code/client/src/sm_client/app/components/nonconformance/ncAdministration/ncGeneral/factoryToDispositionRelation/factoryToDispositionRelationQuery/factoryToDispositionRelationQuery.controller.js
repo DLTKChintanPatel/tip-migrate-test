@@ -1,4 +1,4 @@
-// LINT_TAG 462DCA2248AE8897C41ED4053FFA1F2C12A0429AC8834C53446AAE90989CBA2D
+// LINT_TAG C889F2F7D9012D097C37CC268A2C621C915784B06D771FE117A5A9C877A52A91
 'use strict';
 import $log from 'hlog';
 import factoryToDispositionRelationController from '../factoryToDispositionRelation.controller';
@@ -46,6 +46,7 @@ class factoryToDispositionRelationQueryController extends factoryToDispositionRe
                 }
                 else {
                     this.domain.factoryList = data.data.factoryList;
+                    this.domain.selectedFactory = null;
                     this.navigateToListTab();
                 }
             });

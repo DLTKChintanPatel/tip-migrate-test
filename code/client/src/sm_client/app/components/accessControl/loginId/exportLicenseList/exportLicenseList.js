@@ -1,4 +1,4 @@
-// LINT_TAG 9910875F769C47D7652AB95715ABE58296A6C57488FA2B6862995E12EF2FF33
+// LINT_TAG BC5A5498238D8F2ED9E3E8E9A49E120FCD23A2AAD988CACDEE818F6F44135791
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -26,7 +26,7 @@ let exportLicenseList = angular.module('exportLicenseList', [
                 template: '<exportlicenselist></exportlicenselist>'
             });
     })
-.directive('exportLicenseList', exportLicenseListComponent)
+.directive('exportlicenselist', exportLicenseListComponent)
 .factory('exportLicenseListService', exportLicenseListService.factory);
 
 export default exportLicenseList;

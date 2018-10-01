@@ -1,4 +1,4 @@
-// LINT_TAG C68AE6AC980A724610F8AABEC73A1EE3CD656C138A8FA2C3D54E27D5E48947C8
+// LINT_TAG FFD933C858AE41BDE50AD9D826C1EB67BBA02AD0EF88A8598292BB062FC355DE
 'use strict';
 import $log from 'hlog';
 import factoryToOperationRelationController from '../factoryToOperationRelation.controller';
@@ -45,6 +45,7 @@ class factoryToOperationRelationQueryController extends factoryToOperationRelati
                 }
                 else {
                     this.domain.factoryList = data.data.factoryList;
+                    this.domain.selectedFactory = null;
                     this.navigateToListTab();
                 }
             });

@@ -1,3 +1,4 @@
+// LINT_TAG 3B4217B9892712940DFA49E707F0941D914BAEFBF7E0852F4755AB2BC72C5184
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -9,9 +10,10 @@ import Grid from '../../grid/grid';
 import ncListService from './ncList.svc';
 import ncListComponent from './ncList.component';
 import infoDrilldownForm from '../../common/infoDrilldownForm/infoDrilldownForm';
+import copyMultiNcForm from '../../common/copyMultiNcForm/copyMultiNcForm';
 
 let ncList = angular.module('ncList', [
-	'ui.router','dx','ngSanitize','app.common', 'grid', 'infodrilldownform'
+	'ui.router','dx','ngSanitize','app.common', 'grid', 'infodrilldownform', 'copymultincform'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

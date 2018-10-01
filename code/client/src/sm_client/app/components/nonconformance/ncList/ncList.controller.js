@@ -1,12 +1,13 @@
-// LINT_TAG 4D8B19308CFBE8C9CDC22C7784DD92607F36F8BC189468CD55EB006B074E1E25
+// LINT_TAG 252F619A9369986472C682BADA6DA284026BF3680207FE16F5757F50A43D3D8D
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
 import GridController from '../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig, gridGetSelectedRowsDataAll } from '../../grid/grid.controller';
+import { openCopyMultiNcForm } from '../../common/copyMultiNcForm/copyMultiNcForm.controller';
 
 class NcListController extends NonconformanceController {
-    constructor ( ncListService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $compile, $location, $timeout, shopfloorexecutiondomain ) {
+    constructor ( ncListService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $compile, $location, $timeout, shopfloorexecutiondomain, $window ) {
         super( 'ncList', dataService, nonconformancedomain, ncListService, $state, $stateParams, $q, $scope, $compile, $timeout, $location );
 
         this.location = $location;
@@ -25,6 +26,7 @@ class NcListController extends NonconformanceController {
         this.lastRowCLickedId = null;
         this.$scope = $scope;
         this.$compile = $compile;
+        this.win = $window;
 
         // Need to handle loading of grid differently when we're in sfeNonconformance vs nonconformance.
         //   In sfeNonconformance we want to load all NC's with the WO # on the current SFE WorkOrder.
@@ -494,6 +496,17 @@ class NcListController extends NonconformanceController {
                 this.selectedCheckedStatus = "";
             }
         } );
+    }
+
+    createNcRecCopy() {
+        openCopyMultiNcForm(this);
+    }
+
+    createNcRecCopyAllowed() {
+        if ( this.domain.pwAdmin.allowMultipleNc == 'T' || this.domain.pwAdmin.allowCopyNc == 'T') {
+            return true;
+        }
+        return false;
     }
 
     checkOutDisabled () {

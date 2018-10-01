@@ -1,4 +1,4 @@
-// LINT_TAG 8B56C706E7DD3AE01E6ABCF51FCE30427617F491845928B85A41F0FF62E600FD
+// LINT_TAG A7A0A2460010FEA7DDA4E63BE36078404CBD0F6C7F569E1AFFC643C99EBC4C7B
 'use strict';
 import $log from 'hlog';
 
@@ -330,6 +330,275 @@ class ncDispositionService {
     updateRecordsToElementsRelation ( params ) {
         return this.dataService.updateRecordsToElementsRelation( params ).then( result => result.data );
     }
+
+    // BEGIN FROM DISPOSITION MANAGER
+    getDefectCodes(data) {     
+        return this.dataService.nonconformanceDefectCodes(data).then(result => result.data);
+        // const url = REST.get(this).getUrl() + '/Nonconformances/DefectCodes';
+        // return HTTP.get(this).put(url, data).then(result => result.data);
+    }
+
+    getDispositionCodes(data) {     
+        return this.dataService.nonconformanceDispositionCodes(data).then(result => result.data);
+        // const url = REST.get(this).getUrl() + '/Nonconformances/DispositionCodes';
+        // return HTTP.get(this).put(url, data).then(result => result.data);
+    }
+
+    getDispositionManagerData(data) {
+        return this.dataService.getDispositionManagerData(data).then(result => {
+            for (let i = 0; i < result.data.length; i++) {
+                const dispositionManager = result.data[i];
+                dispositionManager.actionCompleteBool = (dispositionManager.actionComplete === 'T' ? true : false);
+                dispositionManager.actionCompleteIsEditable = this.isActionCompleteEditable(dispositionManager.taskCode);
+                dispositionManager.actionCompleteOriginal = dispositionManager.actionComplete;
+                dispositionManager.updateDateActionCompleted = false;
+                dispositionManager.inspectionCompleteBool = (dispositionManager.inspectionComplete === 'T' ? true : false);
+                dispositionManager.inspectionCompleteIsEditable = this.isInspectionCompleteEditable(dispositionManager.taskCode);
+                dispositionManager.inspectionCompleteOriginal = dispositionManager.inspectionComplete;
+                dispositionManager.updateDateInspected = false;
+            }
+            return result.data
+        });        
+    }
+
+    getDispositionManagerAuditData(data) {
+        return this.dataService.getDispositionManagerAuditData(data).then(result => {
+            for (let i = 0; i < result.data.length; i++) {
+                const dispositionManager = result.data[i];
+                dispositionManager.actionCompleteBool = (dispositionManager.actionComplete === 'T' ? true : false);
+                dispositionManager.actionCompleteIsEditable = this.isActionCompleteEditable(dispositionManager.taskCode);
+                dispositionManager.inspectionCompleteBool = (dispositionManager.inspectionComplete === 'T' ? true : false);
+                dispositionManager.inspectionCompleteIsEditable = this.isInspectionCompleteEditable(dispositionManager.taskCode);
+            }
+            return result.data
+        });
+    }
+    
+    isActionCompleteEditable(taskCode) {
+        if (taskCode != null) {
+            switch (taskCode.toLowerCase()) {
+            case 'a':
+                return true;
+            case 'i':
+                return false;
+            case 'b':
+                return true;
+            default:
+                $log.error('isActionCompleteEditable - invalid case: ', taskCode);
+                return false;
+            }
+        } else {
+            return false;
+        } 
+    }
+    isInspectionCompleteEditable(taskCode) {
+        if (taskCode != null) {
+            switch (taskCode.toLowerCase()) {
+            case 'a':
+                return false;
+            case 'i':
+                return true;
+            case 'b':
+                return true;
+            default:
+                $log.error('isInspectionCompleteEditable - invalid case: ', taskCode);
+                 return false;
+            }
+        } else {
+            return false;
+        }
+    }
+    
+    insertDispositionManagerData(data) {
+        $log.info('insertDispositionManagerData: data', data);
+        return this.dataService.insertDispositionManagerData(data)
+          .then(result => {
+                for (let i = 0; i < result.data.length; i++) {
+                    const dispositionManager = result.data[i];
+                    dispositionManager.actionCompleteBool = (dispositionManager.actionComplete === 'T' ? true : false);
+                    dispositionManager.actionCompleteIsEditable = this.isActionCompleteEditable(dispositionManager.taskCode);
+                    dispositionManager.actionCompleteOriginal = dispositionManager.actionComplete;
+                    dispositionManager.updateDateActionCompleted = false;
+                    dispositionManager.inspectionCompleteBool = (dispositionManager.inspectionComplete === 'T' ? true : false);
+                    dispositionManager.inspectionCompleteIsEditable = this.isInspectionCompleteEditable(dispositionManager.taskCode);
+                    dispositionManager.inspectionCompleteOriginal = dispositionManager.inspectionComplete;
+                    dispositionManager.updateDateInspected = false;
+                }
+                return result.data});     
+    }
+    
+    saveDispositionManager(data, cleanup) {
+        $log.info('saveDispositionManagerData: data', data);
+        if (cleanup) {
+            return this.dataService.saveDispositionManagerData(data, cleanup);
+        } else {
+            return this.dataService.saveDispositionManagerData(data).then(result => {
+                for (let i = 0; i < result.data.length; i++) {
+                    const dispositionManager = result.data[i];
+                    dispositionManager.actionCompleteBool = (dispositionManager.actionComplete === 'T' ? true : false);
+                    dispositionManager.actionCompleteIsEditable = this.isActionCompleteEditable(dispositionManager.taskCode);
+                    dispositionManager.actionCompleteOriginal = dispositionManager.actionComplete;
+                    dispositionManager.updateDateActionCompleted = false;
+                    dispositionManager.inspectionCompleteBool = (dispositionManager.inspectionComplete === 'T' ? true : false);
+                    dispositionManager.inspectionCompleteIsEditable = this.isInspectionCompleteEditable(dispositionManager.taskCode);
+                    dispositionManager.inspectionCompleteOriginal = dispositionManager.inspectionComplete;
+                    dispositionManager.updateDateInspected = false;
+                }
+                return result.data
+            });
+        }    
+    }
+    
+    saveExistingNonConformance(data, cleanup) {
+        if ( cleanup ) {
+            return this.dataService.nonconformanceUpdate(data, cleanup);
+        } else {
+            return this.dataService.nonconformanceUpdate(data, cleanup).then(result => result.data);
+        // const url = REST.get(this).getUrl() + '/Nonconformances/Update';
+        // return HTTP.get(this).put(url, data).then(result => result.data);
+        }
+    }
+    
+    insertDisposition(data) {
+        $log.info('insertDisposition: data', data);
+        return this.dataService.insertDisposition(data).then(result => result.data);
+    }
+    
+    updateDispositionLine(data) {
+        $log.info('updateDispositionLine: data', data);
+        return this.dataService.updateDispositionLine(data).then(result => {
+            for (let i = 0; i < result.data.length; i++) {
+                const dispositionManager = result.data[i];
+                dispositionManager.actionCompleteBool = (dispositionManager.actionComplete === 'T' ? true : false);
+                dispositionManager.actionCompleteIsEditable = this.isActionCompleteEditable(dispositionManager.taskCode);
+                dispositionManager.actionCompleteOriginal = dispositionManager.actionComplete;
+                dispositionManager.updateDateActionCompleted = false;
+                dispositionManager.inspectionCompleteBool = (dispositionManager.inspectionComplete === 'T' ? true : false);
+                dispositionManager.inspectionCompleteIsEditable = this.isInspectionCompleteEditable(dispositionManager.taskCode);
+                dispositionManager.inspectionCompleteOriginal = dispositionManager.inspectionComplete;
+                dispositionManager.updateDateInspected = false;
+            }
+            return result.data
+        });
+    }
+    
+    process(data) {
+        return this.dataService.nonconformanceProcessToNextStatus(data).then(result => result.data);
+        // const url = REST.get(this).getUrl() + '/Nonconformances/ProcessToNextStatus';
+        // return HTTP.get(this).put(url, data).then(result => result.data);
+    }
+
+    getNcDispositionManagerColumns (lang) {
+        return [
+            {
+                alignment: "center",
+                allowEditing: false,
+                caption: lang.LETTER_LINE,
+                dataField: 'ncLine'
+            }, {
+                alignment: 'center',
+                dataField: 'actionCompleteBool',
+                caption: lang.ACTION_COMPLETE,
+                allowEditing: true,
+                width: 65,           
+                dataType: 'boolean'
+            }, {
+                alignment: 'center',
+                dataField: 'inspectionCompleteBool',
+                caption: lang.INSPECTION_COMPLETE,
+                allowEditing: true,
+                width: 65,           
+                dataType: 'boolean'
+            }, {
+                alignment: "center",
+                allowEditing: false,
+                caption: lang.COMPLETED_BY,
+                dataField: 'actionCompletedBy'
+            }, {
+                alignment: "center",
+                allowEditing: false,
+                caption: lang.DATE_COMPLETED,
+                dataField: 'dateActionCompleted'
+            }, {
+                alignment: "center",
+                allowEditing: false,
+                caption: lang.INSPECTED_BY,
+                dataField: 'inspectedBy'
+            }, {
+                alignment: "center",
+                allowEditing: false,
+                caption: lang.DATE_INSPECTED,
+                dataField: 'dateInspected'
+            }            
+        ];
+    }
+    
+    getNcDispositionManagerAuditColumns (lang) {
+        return [
+            {
+                alignment: "center",
+                allowEditing: false,
+                caption: lang.REVISION,
+                dataField: 'revision'
+            }, {
+                alignment: "center",
+                allowEditing: false,
+                caption: lang.DISPOSITION_CODE,
+                dataField: 'disposition'
+            }, {
+                alignment: "center",
+                allowEditing: false,
+                caption: lang.LETTER_LINE,
+                dataField: 'ncLine'
+            }, {
+                alignment: 'center',
+                dataField: 'actionCompleteBool',
+                caption: lang.ACTION_COMPLETE,
+                allowEditing: false,
+                width: 65,           
+                dataType: 'boolean'
+            }, {
+                alignment: 'center',
+                dataField: 'inspectionCompleteBool',
+                caption: lang.INSPECTION_COMPLETE,
+                allowEditing: false,
+                width: 65,           
+                dataType: 'boolean'
+            }, {
+                alignment: "center",
+                allowEditing: false,
+                caption: lang.COMPLETED_BY,
+                dataField: 'actionCompletedBy'
+            }, {
+                alignment: "center",
+                allowEditing: false,
+                caption: lang.DATE_COMPLETED,
+                dataField: 'dateActionCompleted'
+            }, {
+                alignment: "center",
+                allowEditing: false,
+                caption: lang.INSPECTED_BY,
+                dataField: 'inspectedBy'
+            }, {
+                alignment: "center",
+                allowEditing: false,
+                caption: lang.DATE_INSPECTED,
+                dataField: 'dateInspected'
+            } , {
+                alignment: "center",
+                allowEditing: false,
+                caption: lang.WHO_MODIFIED,
+                dataField: 'whoModified'
+            } , {
+                alignment: "center",
+                allowEditing: false,
+                caption: lang.DATE_MODIFIED,
+                dataField: 'dateModified'
+            }               
+        ];
+    }
+
+    // END FROM DISPOSITION MANAGER
 
     static factory(dataService) {
         return new ncDispositionService(dataService);

@@ -1,4 +1,4 @@
-// LINT_TAG F923A25C2B7B8E72457ABF1B61263199212819F1570599B39E3509425ABC4A52
+// LINT_TAG 6A512EE8D950A7C05E43A4A8A8C07BCAA3D0DE55FA89027E41A7B22A5D8DB313
 'use strict';
 
 class loginIdListService {
@@ -128,7 +128,9 @@ class loginIdListService {
         }
     }
 
-
+    massUpdateAcIdBum(params) {
+        return this.dataService.massUpdateAcIdBum(params).then(result => result.data);
+    }
 
     static factory ( dataService ) {
         return new loginIdListService( dataService );

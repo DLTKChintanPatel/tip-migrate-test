@@ -1,3 +1,4 @@
+// LINT_TAG 517FEE9A94486828FA589BAE54B23FE4CF6E599FC092C8D238DF5CA9ECB51AEC
 'use strict';
 
 class caListService {
@@ -217,7 +218,7 @@ class caListService {
             {
                 "alignment": 'center',
                 "dataField": 'typeRev',
-                "caption":   lang.TYPE_REV
+                "caption":   lang.TYPE_REVISION
             },
             {
                 "alignment": 'center',

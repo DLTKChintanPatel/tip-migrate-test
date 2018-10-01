@@ -1,4 +1,4 @@
-// LINT_TAG 8F7BC8ED6C1AD314F8AD67344679DD8A38DA51DFDD332F63E8199EABE387A933
+// LINT_TAG 19127885FFD595EB14F00403906B6650BDEB4D0620C6611135968C80F3EFE0BF
 'use strict';
 import $log from 'hlog';
 
@@ -14,13 +14,21 @@ class LoginIdDomain {
         AP.set( this, {} );
         this.loginIdGridData = [];
         this.currentLoginIdGridResults = [];
+        this.loginIdCountryCodeGridData = [];
         this.currentSelectedLoginIdRecord = {};
         this.currentSelectedLoginIdDetail = {};
+        this.preserveCurrentSelectedLoginIdDetail = {};
+        this.preserveLoginIdCountryCodeGridData = {};
+        this.currentBusinessUnitDetail = {};
+        this.preserveCurrentBusinessUnitDetail = {};
         this.addedCountryCodeList = [];
         this.deletedCountryCodeList = [];
         //TODO: Need to move this in current business unit tab controller when we will start working on current business unit tab data load
         this.workShifts = [{'id': 1, 'name': 'Day'}];
         this.isEditMode = false;
+        this.currentBusinessUnitDataModified = false;
+        this.loginIdDataModified = false;
+        this.countryCodeDataModified = false;
         this.isCreatingNew = false;
         this.loginIdQuery = {
             activeRecords: true
