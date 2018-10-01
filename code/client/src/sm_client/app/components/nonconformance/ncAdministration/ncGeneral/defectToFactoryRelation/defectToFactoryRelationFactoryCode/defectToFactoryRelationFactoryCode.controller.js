@@ -1,4 +1,4 @@
-// LINT_TAG 190F80B1542C2BC914DA9B33A114FD2C45392D2ECF156F5D7954FEC5A9AA40C4
+// LINT_TAG E4C61FC9046688F47E3D209E422E7F0ABC383162DA5BA0AEE2213717D276484F
 'use strict';
 import $log from 'hlog';
 import defectToFactoryRelationController from '../defectToFactoryRelation.controller';
@@ -19,13 +19,13 @@ class defectToFactoryRelationFactoryCodeController extends defectToFactoryRelati
 
         this.defectToFactoryRelationGridData = [];
         this.gridDataCopyBeforeInserting = [];
-		this.oldRecord = {};
+        this.oldRecord = {};
         this.gridListContainer = 'gridListContainer';
         this.gridListConfig = this.getListGridConfigs();
 
         if (this.domain.defectFactoryData.length > 0) {
             this.defectToFactoryRelationGridData = this.domain.defectFactoryData;
-        }else{
+        } else {
             this.loadDefectToFactoryData();
         }
 
@@ -89,9 +89,9 @@ class defectToFactoryRelationFactoryCodeController extends defectToFactoryRelati
                     angular.element('#defectToFactoryRelWarningModal').modal('show');
                 }
                 else {
-                    if(data.data.defectFactoryData){
+                    if (data.data.defectFactoryData) {
                         this.domain.defectFactoryData = data.data.defectFactoryData;
-                    }else{
+                    } else {
                         this.domain.defectFactoryData = [];
                     }
                     this.defectToFactoryRelationGridData = this.domain.defectFactoryData;
@@ -261,9 +261,9 @@ class defectToFactoryRelationFactoryCodeController extends defectToFactoryRelati
         let superCustomizeColumns = gridConfig.customizeColumns;
         gridConfig.customizeColumns = (columns, refreshColumnOnly) => {
             superCustomizeColumns(columns);
-            if(refreshColumnOnly){
+            if (refreshColumnOnly) {
                 return;
-            } 
+            }
             $.each(columns, function (index, col) {
                 if (col.dataField === 'factoryCode') {
                     col.cellTemplate = (container, options) => {
@@ -399,7 +399,9 @@ class defectToFactoryRelationFactoryCodeController extends defectToFactoryRelati
                     if (result.data.message == "ENTER_VALID_FACTORY_CODE") {
                         this.warningMessage = this.vari[0].ENTER_VALID_FACTORY_CODE;
                         angular.element('#defectToFactoryRelWarningModal').modal('show');
-                        this.loadDefectToFactoryData();
+                        if (this.oldRecord.gfctryDfctRelPk != 0) {
+                            this.loadDefectToFactoryData();
+                        }
                     } else {
                         this.warningMessage = result.data.message;
                         angular.element('#defectToFactoryRelWarningModal').modal('show');
