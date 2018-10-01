@@ -5325,4 +5325,4 @@ APPLY_TO_WCA = ALLOW RPT WCA
 ALLOW_TO_WD = ALLOW RPT WD
 ALLOW_TO_WA = ALLOW RPT WA
 ALLOW_TO_WCL = ALLOW RPT WCL
-ALLOW_TO_CLS = ALLOW RPT CLS
+ALLOW_TO_CLS = ALLOW RPT CLSCA_TYPES_ACT_AS_NC_FILTER = CA Types added below will function as a filter, and only those types added will be available to be created from an NC document of this type.CANCEL_CHANGES = Are you sure you want to cancel your changes?
