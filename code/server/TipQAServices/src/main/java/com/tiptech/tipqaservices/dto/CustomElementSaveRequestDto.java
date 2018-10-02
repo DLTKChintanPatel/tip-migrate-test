@@ -1,4 +1,4 @@
-// LINT_TAG 4DDE0025E45BCAF9D943C99B79793743B0A5FD69D49566E309853288D193983A
+// LINT_TAG AF599711458C0C9C8182BE3F726EC735B27F5356DA062F67723461FAE161F772
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,6 +8,7 @@
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.util.List;
 
 
@@ -23,6 +24,9 @@ public class CustomElementSaveRequestDto extends BaseDTO {
     private String operationStatus;
     private String partNumber;
     private String moduleType;
+    private String businessUnit;
+    private long moduleFk;
+    private long moduleRev;
 
     public List<CustomElementDataDTO> getCustomElementsData() {
         return customElementsData;
@@ -103,14 +107,39 @@ public class CustomElementSaveRequestDto extends BaseDTO {
     public void setModuleType(String moduleType) {
         this.moduleType = moduleType;
     }
+
+    public String getBusinessUnit() {
+        return businessUnit;
+    }
+
+    public void setBusinessUnit(String businessUnit) {
+        this.businessUnit = businessUnit;
+    }
+
+    public long getModuleFk() {
+        return moduleFk;
+    }
+
+    public void setModuleFk(long moduleFk) {
+        this.moduleFk = moduleFk;
+    }
+
+    public long getModuleRev() {
+        return moduleRev;
+    }
+
+    public void setModuleRev(long moduleRev) {
+        this.moduleRev = moduleRev;
+    }
     
     public boolean validate() throws Exception {
         boolean result;
-        if (this.getModuleSn()== 0) {
+        if (this.getModuleSn()== 0 && StringHelper.isNullorEmpty(this.getBusinessUnit())) {
             String message = "Custom Element save data request expects a value for the following : \nReceived the values :"
-                    +"\nmoduleSn : " + this.getModuleSn();
+                    +"\nmoduleSn : " + this.getModuleSn()
+                    +"\nbusinessUnit : " + this.getBusinessUnit();
             throw new IllegalArgumentException(message);
-        } 
+        }
         result = true;
         return result;
     }

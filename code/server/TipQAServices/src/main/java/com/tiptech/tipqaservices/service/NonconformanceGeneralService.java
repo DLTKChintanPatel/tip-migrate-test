@@ -1,4 +1,4 @@
-// LINT_TAG 34C65987260C18CD8225AFBB0D6FEFB0B26A2776B01E32EB53525FABB6953BA
+// LINT_TAG 2EC8253DEE703BF3A8A8A4052479725D831957AF1C32AB6D638C12F5654D7EB3
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BaseDAO;
@@ -150,7 +150,7 @@ public class NonconformanceGeneralService extends BaseDAO {
 
     @Autowired
     private NcTypeDAO ncTypeDAO;
-    
+
     @Autowired
     private BusinessUnitDAO businessUnitDAO;
 
@@ -191,10 +191,10 @@ public class NonconformanceGeneralService extends BaseDAO {
 
         for (int i = 0; i < request.getgContractLocationRel().size(); i++) {
             GLocationCodes locationCodeData = nonconformanceGeneralDAO.getLocationCodeData(request.getgContractLocationRel().get(i).getLocateCode(), request.getgContractLocationRel().get(i).getBusinessUnit());
-            if (request.getOldRecordKey() != 0) {
-                nonconformanceGeneralDAO.deleteContractLocationData(request.getOldRecordKey());
-            }
             if (!isNull(locationCodeData)) {
+                if (request.getOldRecordKey() != 0) {
+                    nonconformanceGeneralDAO.deleteContractLocationData(request.getOldRecordKey());
+                }
                 nonconformanceGeneralDAO.saveUpdateContractLocationData(request.getgContractLocationRel().get(i));
                 ContractListRequestDTO contractListRequestDTO = new ContractListRequestDTO();
                 contractListRequestDTO.setContract(request.getContract());
@@ -241,10 +241,11 @@ public class NonconformanceGeneralService extends BaseDAO {
 
         for (int i = 0; i < request.getgContractProgramRel().size(); i++) {
             GProgramCode programCodeData = nonconformanceGeneralDAO.getProgramCodeData(request.getgContractProgramRel().get(i).getProgramCode(), request.getgContractProgramRel().get(i).getBusinessUnit());
-            if (request.getOldRecordKey() != 0) {
-                nonconformanceGeneralDAO.deleteContractToProgramCode(request.getOldRecordKey());
-            }
+
             if (!isNull(programCodeData)) {
+                if (request.getOldRecordKey() != 0) {
+                    nonconformanceGeneralDAO.deleteContractToProgramCode(request.getOldRecordKey());
+                }
                 nonconformanceGeneralDAO.saveUpdateContractProgramData(request.getgContractProgramRel().get(i));
                 ContractListRequestDTO contractListRequestDTO = new ContractListRequestDTO();
                 contractListRequestDTO.setContract(request.getContract());
@@ -271,7 +272,7 @@ public class NonconformanceGeneralService extends BaseDAO {
         DefectLocationListResponseDTO response = new DefectLocationListResponseDTO();
 
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
-        List<NcGeneralDefectLocationDataDTO> defectLocationList = nonconformanceGeneralDAO.getDefectLocationList(request.getDefectLocation(), businessUnits);
+        List<NcGeneralDefectLocationDataDTO> defectLocationList = nonconformanceGeneralDAO.getDefectLocationList(request.getDefectLocation(),request.getDefectLocDesc(), businessUnits);
         response.setDefectLocationList(defectLocationList);
 
         return response;
@@ -298,12 +299,12 @@ public class NonconformanceGeneralService extends BaseDAO {
 
     public DefectLocationDefectDataResponseDTO saveUpdateDefectLocationDefectData(DefectLocationDefectRelSaveRequestDTO request) {
         DefectLocationDefectDataResponseDTO response = new DefectLocationDefectDataResponseDTO();
-        if (request.getOldRecordKey() != 0) {
-            nonconformanceGeneralDAO.deleteDefectLocationDefectData(request.getOldRecordKey());
-        }
         for (int i = 0; i < request.getgDefectLocationDefectRel().size(); i++) {
             GDefectCodes defectCodeData = nonconformanceGeneralDAO.getDefectCodeData(request.getgDefectLocationDefectRel().get(i).getDefectCode(), request.getgDefectLocationDefectRel().get(i).getBusinessUnit());
             if (!isNull(defectCodeData)) {
+                if (request.getOldRecordKey() != 0) {
+                    nonconformanceGeneralDAO.deleteDefectLocationDefectData(request.getOldRecordKey());
+                }
                 nonconformanceGeneralDAO.saveUpdateDefectLocationDefectData(request.getgDefectLocationDefectRel().get(i));
                 DefectLocationListRequestDTO defectLocationListRequestDTO = new DefectLocationListRequestDTO();
                 defectLocationListRequestDTO.setDefectLocation(request.getDefectLocation());
@@ -365,12 +366,13 @@ public class NonconformanceGeneralService extends BaseDAO {
 
     public NcTaskPlanTemplateNameResponseDTO saveNcTaskPlanTaskCodeTemplate(NcTaskPlanTaskCodeTemplateSaveRequestDTO request) {
         NcTaskPlanTemplateNameResponseDTO response = new NcTaskPlanTemplateNameResponseDTO();
-        if (request.getOldRecordKey() != 0) {
-            nonconformanceGeneralDAO.deleteTaskCodeTemplateData(request.getOldRecordKey());
-        }
+
         for (int i = 0; i < request.getTaskPlanTemplateLowerData().size(); i++) {
             NcTaskCode ncTaskCodeData = nonconformanceGeneralDAO.getNcTaskCodeData(request.getTaskPlanTemplateLowerData().get(i).getTaskCode(), request.getTaskPlanTemplateLowerData().get(i).getBusinessUnit());
             if (!isNull(ncTaskCodeData)) {
+                if (request.getOldRecordKey() != 0) {
+                    nonconformanceGeneralDAO.deleteTaskCodeTemplateData(request.getOldRecordKey());
+                }
                 NcTaskPlanTemplateLower ncTaskPlanTemplateLower = new NcTaskPlanTemplateLower();
                 PropertyHelper.copyProperties(request.getTaskPlanTemplateLowerData().get(i), ncTaskPlanTemplateLower);
 //                if(memo Text update){
@@ -428,7 +430,7 @@ public class NonconformanceGeneralService extends BaseDAO {
         DefectListResponseDTO response = new DefectListResponseDTO();
 
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
-        List<NcGeneralDefectDataDTO> defectList = nonconformanceGeneralDAO.getDefectList(request.getDefectCode(), businessUnits);
+        List<NcGeneralDefectDataDTO> defectList = nonconformanceGeneralDAO.getDefectList(request.getDefectCode(), request.getDefLongDesc(), businessUnits);
         response.setDefectList(defectList);
 
         return response;
@@ -458,10 +460,10 @@ public class NonconformanceGeneralService extends BaseDAO {
 
         for (int i = 0; i < request.getgFctryDfctRel().size(); i++) {
             GFactoryCode factoryCodeData = nonconformanceGeneralDAO.getFactoryCodeData(request.getgFctryDfctRel().get(i).getFactoryCode(), request.getgFctryDfctRel().get(i).getBusinessUnit());
-            if (request.getOldRecordKey() != 0) {
-                nonconformanceGeneralDAO.deleteContractLocationData(request.getOldRecordKey());
-            }
             if (!isNull(factoryCodeData)) {
+                if (request.getOldRecordKey() != 0) {
+                    nonconformanceGeneralDAO.deleteContractLocationData(request.getOldRecordKey());
+                }
                 nonconformanceGeneralDAO.saveUpdateDefectFactoryData(request.getgFctryDfctRel().get(i));
                 DefectListRequestDTO defectListRequestDTO = new DefectListRequestDTO();
                 defectListRequestDTO.setDefectCode(request.getDefectCode());
@@ -505,7 +507,7 @@ public class NonconformanceGeneralService extends BaseDAO {
             DefectFactoryRelDTO obj = new DefectFactoryRelDTO();
             GDefectCodes defectCodeData = nonconformanceGeneralDAO.getDefectData(factoryDefectData.get(i).getDefectCode(), factoryDefectData.get(i).getBusinessUnit());
             PropertyHelper.copyProperties(factoryDefectData.get(i), obj);
-            obj.setDefLongDesc((defectCodeData != null)  ? defectCodeData.getDefLongDesc() : "");
+            obj.setDefLongDesc((defectCodeData != null) ? defectCodeData.getDefLongDesc() : "");
             res.add(obj);
         }
         response.setFactoryDefectData(res);
@@ -518,10 +520,10 @@ public class NonconformanceGeneralService extends BaseDAO {
 
         for (int i = 0; i < request.getgFctryDfctRel().size(); i++) {
             GDefectCodes defectCodeData = nonconformanceGeneralDAO.getDefectData(request.getgFctryDfctRel().get(i).getDefectCode(), request.getgFctryDfctRel().get(i).getBusinessUnit());
-            if (request.getOldRecordKey() != 0) {
-                nonconformanceGeneralDAO.deleteContractLocationData(request.getOldRecordKey());
-            }
             if (!isNull(defectCodeData)) {
+                if (request.getOldRecordKey() != 0) {
+                    nonconformanceGeneralDAO.deleteContractLocationData(request.getOldRecordKey());
+                }
                 nonconformanceGeneralDAO.saveUpdateDefectFactoryData(request.getgFctryDfctRel().get(i));
                 FactoryListRequestDTO factoryListRequestDTO = new FactoryListRequestDTO();
                 factoryListRequestDTO.setFactoryCode(request.getFactoryCode());
@@ -568,10 +570,10 @@ public class NonconformanceGeneralService extends BaseDAO {
 
         for (int i = 0; i < request.getgFactoryOperationRel().size(); i++) {
             GOperation operationCodeData = nonconformanceGeneralDAO.getOperationCodeData(request.getgFactoryOperationRel().get(i).getOperationCode(), request.getgFactoryOperationRel().get(i).getBusinessUnit());
-            if (request.getOldRecordKey() != 0) {
-                nonconformanceGeneralDAO.deleteContractLocationData(request.getOldRecordKey());
-            }
             if (!isNull(operationCodeData)) {
+                if (request.getOldRecordKey() != 0) {
+                    nonconformanceGeneralDAO.deleteContractLocationData(request.getOldRecordKey());
+                }
                 nonconformanceGeneralDAO.saveUpdateFactoryToOperation(request.getgFactoryOperationRel().get(i));
                 FactoryListRequestDTO factoryListRequestDTO = new FactoryListRequestDTO();
                 factoryListRequestDTO.setFactoryCode(request.getFactoryCode());
@@ -628,10 +630,10 @@ public class NonconformanceGeneralService extends BaseDAO {
 
         for (int i = 0; i < request.getgProcessToDefectRel().size(); i++) {
             GDefectCodes defectCodeData = nonconformanceGeneralDAO.getDefectCodeData(request.getgProcessToDefectRel().get(i).getDefectCode(), request.getgProcessToDefectRel().get(i).getBusinessUnit());
-            if (request.getOldRecordKey() != 0) {
-                nonconformanceGeneralDAO.deleteProcessDefectData(request.getOldRecordKey());
-            }
             if (!isNull(defectCodeData)) {
+                if (request.getOldRecordKey() != 0) {
+                    nonconformanceGeneralDAO.deleteProcessDefectData(request.getOldRecordKey());
+                }
                 nonconformanceGeneralDAO.saveUpdateProcessDefectData(request.getgProcessToDefectRel().get(i));
                 ProcessListRequestDTO processListRequestDTO = new ProcessListRequestDTO();
                 processListRequestDTO.setProcessCode(request.getProcessCode());
@@ -688,10 +690,10 @@ public class NonconformanceGeneralService extends BaseDAO {
 
         for (int i = 0; i < request.getgProgramProjectRel().size(); i++) {
             GContract projectCodeData = nonconformanceGeneralDAO.getProjectCodeData(request.getgProgramProjectRel().get(i).getProject(), request.getgProgramProjectRel().get(i).getBusinessUnit());
-            if (request.getOldRecordKey() != 0) {
-                nonconformanceGeneralDAO.deleteProgramToProjectCode(request.getOldRecordKey());
-            }
             if (!isNull(projectCodeData)) {
+                if (request.getOldRecordKey() != 0) {
+                    nonconformanceGeneralDAO.deleteProgramToProjectCode(request.getOldRecordKey());
+                }
                 nonconformanceGeneralDAO.saveUpdateProgramToProjectData(request.getgProgramProjectRel().get(i));
                 ProgramListRequestDTO programListRequestDTO = new ProgramListRequestDTO();
                 programListRequestDTO.setProgramCode(request.getProgramCode());
@@ -747,10 +749,10 @@ public class NonconformanceGeneralService extends BaseDAO {
 
         for (int i = 0; i < request.getgProjectProgramRel().size(); i++) {
             GProgramCode programCodeData = nonconformanceGeneralDAO.getProgramCodeData(request.getgProjectProgramRel().get(i).getProgramCode(), request.getgProjectProgramRel().get(i).getBusinessUnit());
-            if (request.getOldRecordKey() != 0) {
-                nonconformanceGeneralDAO.deleteContractLocationData(request.getOldRecordKey());
-            }
             if (!isNull(programCodeData)) {
+                if (request.getOldRecordKey() != 0) {
+                    nonconformanceGeneralDAO.deleteContractLocationData(request.getOldRecordKey());
+                }
                 nonconformanceGeneralDAO.saveUpdateProjectToProgramData(request.getgProjectProgramRel().get(i));
                 ProjectListRequestDTO projectListRequestDTO = new ProjectListRequestDTO();
                 projectListRequestDTO.setProject(request.getProject());
@@ -798,10 +800,10 @@ public class NonconformanceGeneralService extends BaseDAO {
 
         for (int i = 0; i < request.getNcProgramToLoginRel().size(); i++) {
             AcIds loginIdData = userDAO.getAcIds(request.getNcProgramToLoginRel().get(i).getLoginid());
-            if (request.getOldRecordKey() != 0) {
-                nonconformanceGeneralDAO.deleteContractLocationData(request.getOldRecordKey());
-            }
             if (!isNull(loginIdData)) {
+                if (request.getOldRecordKey() != 0) {
+                    nonconformanceGeneralDAO.deleteContractLocationData(request.getOldRecordKey());
+                }
                 nonconformanceGeneralDAO.saveUpdateProgramNcrApprovalCodeData(request.getNcProgramToLoginRel().get(i));
                 ProgramListRequestDTO programListRequestDTO = new ProgramListRequestDTO();
                 programListRequestDTO.setProgramCode(request.getProgramCode());
@@ -849,10 +851,10 @@ public class NonconformanceGeneralService extends BaseDAO {
 
         for (int i = 0; i < request.getNcProjectToLoginRel().size(); i++) {
             AcIds loginIdData = userDAO.getAcIds(request.getNcProjectToLoginRel().get(i).getLoginid());
-            if (request.getOldRecordKey() != 0) {
-                nonconformanceGeneralDAO.deleteContractLocationData(request.getOldRecordKey());
-            }
             if (!isNull(loginIdData)) {
+                if (request.getOldRecordKey() != 0) {
+                    nonconformanceGeneralDAO.deleteContractLocationData(request.getOldRecordKey());
+                }
                 nonconformanceGeneralDAO.saveUpdateProjectToNcrApprovalCode(request.getNcProjectToLoginRel().get(i));
                 ProjectListRequestDTO projectListRequestDTO = new ProjectListRequestDTO();
                 projectListRequestDTO.setProject(request.getNcProject());
@@ -867,7 +869,7 @@ public class NonconformanceGeneralService extends BaseDAO {
     public ProjectNcrApprovalDataResponseDTO deleteProjectToNcrApprovalCode(ProjectNcrApprovalRelDeleteRequestDTO request) {
         ProjectNcrApprovalDataResponseDTO response = new ProjectNcrApprovalDataResponseDTO();
 
-        nonconformanceGeneralDAO.deleteProgramToNcrApprovalCode(request.getNcProLogPk());
+        nonconformanceGeneralDAO.deleteProjectToNcrApprovalCode(request.getNcProLogPk());
         ProjectListRequestDTO projectListRequestDTO = new ProjectListRequestDTO();
         projectListRequestDTO.setProject(request.getNcProject());
         response = getProjectNcrApprovalData(projectListRequestDTO);
@@ -910,17 +912,17 @@ public class NonconformanceGeneralService extends BaseDAO {
         FactoryDispositionCommentDataResponseDTO response = new FactoryDispositionCommentDataResponseDTO();
 
         for (int i = 0; i < request.getgFactoryDispositionRel().size(); i++) {
-            GStandardDisp dispCommentData = nonconformanceGeneralDAO.getDispCommentData(request.getgFactoryDispositionRel().get(i).getUniquesn(), request.getgFactoryDispositionRel().get(i).getBusinessUnit());
-            if (request.getOldRecordKey() != 0) {
-                nonconformanceGeneralDAO.deleteContractLocationData(request.getOldRecordKey());
-            }
+            GStandardDisp dispCommentData = nonconformanceGeneralDAO.getDispCommentDataByShortDesc(request.getgFactoryDispositionRel().get(i).getShortDesc(), request.getgFactoryDispositionRel().get(i).getBusinessUnit());
             if (!isNull(dispCommentData)) {
+                if (request.getOldRecordKey() != 0) {
+                    nonconformanceGeneralDAO.deleteContractLocationData(request.getOldRecordKey());
+                }
                 NcStdDspToFct ncStdDspToFct = new NcStdDspToFct();
                 PropertyHelper.copyProperties(request.getgFactoryDispositionRel().get(i), ncStdDspToFct);
-//                if(memo Text update){
-                dispCommentData.setStandDispMtsn(memoService.saveMemo("NC", request.getgFactoryDispositionRel().get(i).getBusinessUnit(), request.getgFactoryDispositionRel().get(i).getMemoText(), request.getgFactoryDispositionRel().get(i).getStandDispMtsn()));
-//                }
-
+                if(request.getgFactoryDispositionRel().get(i).isTextEdited()){
+                    dispCommentData.setStandDispMtsn(memoService.saveMemo("NC", request.getgFactoryDispositionRel().get(i).getBusinessUnit(), request.getgFactoryDispositionRel().get(i).getMemoText(), request.getgFactoryDispositionRel().get(i).getStandDispMtsn()));
+                }
+                ncStdDspToFct.setUniquesn(dispCommentData.getUniquesn());
                 nonconformanceGeneralDAO.saveUpdateFactoryToDispComment(ncStdDspToFct);
                 nonconformanceGeneralDAO.saveUpdateStandardDispComment(dispCommentData);
                 FactoryListRequestDTO factoryListRequestDTO = new FactoryListRequestDTO();
@@ -1075,7 +1077,7 @@ public class NonconformanceGeneralService extends BaseDAO {
         if (!isValidLogin) {
             response.setMessage("INVALID_LOGINID");
             return response;
-        }else{
+        } else {
             nonconformanceGeneralDAO.saveEscalationData(request.getNonconform());
             PropertyHelper.copyProperties(request, req);
             response = getNcListForEsca(req);

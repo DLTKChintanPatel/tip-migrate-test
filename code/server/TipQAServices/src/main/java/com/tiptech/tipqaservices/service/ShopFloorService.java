@@ -1,4 +1,4 @@
-// LINT_TAG 882A7141F4B0A7FDE0F84B6ECBCC801F2F49DCF8EA9CA31E47216FE8BDC8134
+// LINT_TAG 770E952F84A9436C2F97F18DD301F120220032ABF4EF09AACDC6BC58A24EDA3B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -39,7 +39,6 @@ import com.tiptech.tipqadatamodel.domain.GRouteCode;
 import com.tiptech.tipqadatamodel.domain.GRouteOperationSteps;
 import com.tiptech.tipqadatamodel.domain.GSerialAssign;
 import com.tiptech.tipqadatamodel.domain.GSetup;
-import com.tiptech.tipqadatamodel.domain.GUiElementsData;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderType;
@@ -47,6 +46,7 @@ import com.tiptech.tipqadatamodel.domain.GtMasterUsage;
 import com.tiptech.tipqadatamodel.dto.AssignedSerialNumberForWorkOrderResponseDTO;
 import com.tiptech.tipqadatamodel.domain.SfeClock;
 import com.tiptech.tipqadatamodel.domain.SfeWitnessTrans;
+import com.tiptech.tipqadatamodel.domain.SnCustomData;
 import com.tiptech.tipqadatamodel.domain.SnSetup;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
@@ -325,7 +325,13 @@ public class ShopFloorService {
         Date currentTime = dateUtils.getCurrentDBDate();
         //Get custom elements
         for(SFEWorkOrderDTO row : newResponse) {
-            CustomElementGetRequestDTO elementsRequest = new CustomElementGetRequestDTO(row.getGOperationPk(), row.getOpcodeRevision(), "SN", "");
+            //If WO routing is at revision 1 then stepSn will be minimum
+            long minStepSn = row.getRouteRev() == 1 ? row.getStepSn() : shopFloorDAO.getMinStepSn(row.getWorkOrder(), row.getOperationCode(), row.getStepOrder(), row.getStepOrderSub(), row.getBusinessUnit());                        
+            //To get data for custom datasegment, need stepSn of lowest revision of routing
+            //minStepSn will be used when we use start/stop button on sfeList grid
+            row.setMinStepSn(minStepSn);
+            
+            CustomElementGetRequestDTO elementsRequest = new CustomElementGetRequestDTO(row.getGOperationPk(), row.getOpcodeRevision(), "SN", "", row.getStepSn(), row.getBusinessUnit());
             CustomElementGetResponseDTO customElementResponse = customDataCaptureService.getElementsByCustomRecord(elementsRequest);
             //Contains elements other than time controlled
             Map<String, OperationCustomElement> customDataSegments = new HashMap<>();
@@ -376,29 +382,46 @@ public class ShopFloorService {
             List<Long> allElementsByWo = new ArrayList<>();
             allElementsByWo.addAll(customDataSegments.keySet().stream().map(Long::valueOf).collect(Collectors.toList()));
             customDataSegmentsResponse = new HashMap<>(customDataSegments);
-            //If WO routing is at revision 1 then stepSn will be minimum
-            long minStepSn = row.getRouteRev() == 1 ? row.getStepSn() : shopFloorDAO.getMinStepSn(row.getWorkOrder(), row.getOperationCode(), row.getStepOrder(), row.getStepOrderSub(), row.getBusinessUnit());                        
-            //To get data for custom datasegment, need stepSn of lowest revision of routing
-            //minStepSn will be used when we use start/stop button on sfeList grid
-            row.setMinStepSn(minStepSn);
             if(minStepSn != 0 && !allElementsByWo.isEmpty()) {
-                List<GUiElementsData> savedData = customElementDao.getSavedDataBySn(minStepSn, allElementsByWo);
-                Map<String, GUiElementsData> savedDataMap = new HashMap<>();
-                for (GUiElementsData dataByElement : savedData) {
+                List<SnCustomData> savedData = customElementDao.getSnCustomElementsData(minStepSn, allElementsByWo, row.getBusinessUnit());
+                Map<String, SnCustomData> savedDataMap = new HashMap<>();
+                for (SnCustomData dataByElement : savedData) {
                     savedDataMap.put(String.valueOf(dataByElement.getElementId()), dataByElement);
                 }
                 for(CustomElementDTO elementDto : customElementResponse.getElements()){ 
                     if(!timeControlledElements.contains(elementDto.getElementId())) {
                         //Fill data for the elements other than time duration
                         if(savedDataMap.get(String.valueOf(elementDto.getElementId())) != null) {
-                            customDataSegmentsResponse.get(String.valueOf(elementDto.getElementId())).setElementValue(savedDataMap.get(String.valueOf(elementDto.getElementId())).getElementValue());
+                            switch(elementDto.getElementType()) {
+                                case "input":
+                                    customDataSegmentsResponse.get(String.valueOf(elementDto.getElementId())).setElementValue(savedDataMap.get(String.valueOf(elementDto.getElementId())).getTextValue());
+                                    break;
+                                case "checkbox":
+                                case "dropdown":
+                                case "radiogroup":
+                                    customDataSegmentsResponse.get(String.valueOf(elementDto.getElementId())).setElementValue(savedDataMap.get(String.valueOf(elementDto.getElementId())).getTextValue());
+                                    break;
+                                case "textarea":
+                                case "attachmentbarWithTextarea":
+                                    customDataSegmentsResponse.get(String.valueOf(elementDto.getElementId())).setElementValue(String.valueOf(savedDataMap.get(String.valueOf(elementDto.getElementId())).getTextMtsn()));
+                                    break;  
+                                case "number":
+                                    customDataSegmentsResponse.get(String.valueOf(elementDto.getElementId())).setElementValue(String.valueOf(savedDataMap.get(String.valueOf(elementDto.getElementId())).getNumberValue()));
+                                    break;
+                                case "date":
+                                case "datetime":
+                                    customDataSegmentsResponse.get(String.valueOf(elementDto.getElementId())).setElementValue(savedDataMap.get(String.valueOf(elementDto.getElementId())).getDateValue().toString());
+                                    break;
+                                default:
+                                    break;
+                            }
                         }
                     } else {
                         //Fill data for Time Duration Fields
                         if(savedDataMap.get(String.valueOf(elementDto.getElementId())) != null) {
                             this.fillTimeDurationElementData(elementDto.getElementId(), customElementsMap, customDataSegmentsResponse, savedDataMap.get(String.valueOf(elementDto.getElementId())), currentTime);
                         } else {
-                            this.fillTimeDurationElementData(elementDto.getElementId(), customElementsMap, customDataSegmentsResponse, new GUiElementsData(), currentTime);
+                            this.fillTimeDurationElementData(elementDto.getElementId(), customElementsMap, customDataSegmentsResponse, new SnCustomData(), currentTime);
                         }
                     } 
                 }
@@ -419,7 +442,9 @@ public class ShopFloorService {
         response.setList( newResponse );
     }
     
-    private void fillTimeDurationElementData(long elementId, Map<Long, CustomElementDTO> customElementsMap,  Map<String, OperationCustomElement> customDataSegmentsResponse, GUiElementsData dataByElement, Date currentTime) throws IOException, ParseException, ParseException {
+    private void fillTimeDurationElementData(long elementId, Map<Long, CustomElementDTO> customElementsMap,  Map<String, OperationCustomElement> customDataSegmentsResponse, SnCustomData dataByElement, Date currentTime) throws IOException, ParseException, ParseException {
+        SimpleDateFormat sdf = new SimpleDateFormat("MM/dd/yyyy HH:mm:ss");
+
         //Time Duration
         OperationCustomElement operationCustomElement = new OperationCustomElement();
         operationCustomElement.setElementId("timeDuration");
@@ -450,7 +475,9 @@ public class ShopFloorService {
         //start time
         OperationCustomElement operationCustomElement3 = new OperationCustomElement();
         operationCustomElement3.setElementId("startTime");
-        operationCustomElement3.setElementValue(dataByElement.getElementValue2());
+        Date startTime = dataByElement.getStartTime();
+        String strStartTime = (startTime!= null) ? sdf.format(startTime) : "";
+        operationCustomElement3.setElementValue(strStartTime);
         operationCustomElement3.setTimeControlElementId(elementId);
         operationCustomElement3.setElementType(customElementsMap.get(elementId).getElementType());
         operationCustomElement3.setDisplayName(customElementsMap.get(elementId).getLabel());
@@ -459,7 +486,9 @@ public class ShopFloorService {
         //end time
         OperationCustomElement operationCustomElement4 = new OperationCustomElement();
         operationCustomElement4.setElementId("endTime");
-        operationCustomElement4.setElementValue(dataByElement.getElementValue3());
+        Date endTime = dataByElement.getEndTime();
+        String strEndTime = (endTime!= null) ? sdf.format(endTime) : "";
+        operationCustomElement4.setElementValue(strEndTime);
         operationCustomElement4.setTimeControlElementId(elementId);
         operationCustomElement4.setElementType(customElementsMap.get(elementId).getElementType());
         operationCustomElement4.setDisplayName(customElementsMap.get(elementId).getLabel());
@@ -471,16 +500,15 @@ public class ShopFloorService {
         operationCustomElement5.setTimeControlElementId(elementId);
         operationCustomElement5.setElementType(customElementsMap.get(elementId).getElementType());
         operationCustomElement5.setDisplayName(customElementsMap.get(elementId).getLabel());
-        if(!StringHelper.isNullorEmpty(dataByElement.getElementValue())) {
+        if(dataByElement.getElapsedTime() != null) {
             //when start time and end time is not null
-            operationCustomElement5.setElementValue(dataByElement.getElementValue());
+            operationCustomElement5.setElementValue(String.valueOf(dataByElement.getElapsedTime()));
         } else {
             //when start time is not null and end time is null
             //calculate elapsed time
-            if(dataByElement.getElementValue2() != null && dataByElement.getElementValue3() == null) {
-                SimpleDateFormat sdf = new SimpleDateFormat("MM/dd/yyyy HH:mm:ss");
-                Date startTime = sdf.parse(dataByElement.getElementValue2());
-                long diff  = currentTime.getTime() - startTime.getTime();
+            if(dataByElement.getStartTime()!= null && dataByElement.getEndTime() == null) {
+                Date dtStartTime = dataByElement.getStartTime();
+                long diff  = currentTime.getTime() - dtStartTime.getTime();
                 long diffInMinutes = TimeUnit.MILLISECONDS.toMinutes(diff);
                 operationCustomElement5.setElementValue(String.valueOf(diffInMinutes));
             }  

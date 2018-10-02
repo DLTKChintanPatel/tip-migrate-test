@@ -1,3 +1,4 @@
+// LINT_TAG 867E3A90EC159C4831F6F1E48F179F9D84841A64498B7B73E020845215A493DA
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -13,6 +14,9 @@ public class NcTypeRptTypeRel  implements java.io.Serializable {
      private String ncType;
      private String ncRptType;
      private String businessUnit;
+     private String isNew;
+     private String isDelete;
+     private String isEdited;
 
     public NcTypeRptTypeRel() {
     }
@@ -23,6 +27,46 @@ public class NcTypeRptTypeRel  implements java.io.Serializable {
        this.ncRptType = ncRptType;
        this.businessUnit = businessUnit;
     }
+
+    public NcTypeRptTypeRel(long ncTypeRptTypeRelPk, String ncType, String ncRptType, String businessUnit, String isNew, String isDelete, String isEdited) {
+        this.ncTypeRptTypeRelPk = ncTypeRptTypeRelPk;
+        this.ncType = ncType;
+        this.ncRptType = ncRptType;
+        this.businessUnit = businessUnit;
+        this.isNew = isNew;
+        this.isDelete = isDelete;
+        this.isEdited = isEdited;
+    }
+    
+    
+
+    public String getIsDelete() {
+        return isDelete;
+    }
+
+    public void setIsDelete(String isDelete) {
+        this.isDelete = isDelete;
+    }
+
+    public String getIsEdited() {
+        return isEdited;
+    }
+
+    public void setIsEdited(String isEdited) {
+        this.isEdited = isEdited;
+    }
+    
+    
+
+    public String getIsNew() {
+        return isNew;
+    }
+
+    public void setIsNew(String isNew) {
+        this.isNew = isNew;
+    }
+    
+    
    
     public long getNcTypeRptTypeRelPk() {
         return this.ncTypeRptTypeRelPk;

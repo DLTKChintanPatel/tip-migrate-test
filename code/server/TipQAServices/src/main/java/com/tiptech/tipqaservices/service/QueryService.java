@@ -1,4 +1,4 @@
-// LINT_TAG 3E9BF80C608EFA3DC1DC624374AA635145BDED556BF91A926E9AB954D226B547
+// LINT_TAG D16EFF5CD9E699CB0D34C3089270C86C9604C52E8F4E0514A27060C348EBD5B5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -94,13 +94,13 @@ public class QueryService {
         for(QFieldDTO qf : temp) {
             opNeeded.add(qf.getqOpGroupName());
         }
-        
+
         List<QFieldDTO> t2 = queryDAO.getQuickFields(qType);
         response.setQuickFields(t2);
         for(QFieldDTO qf : t2) {
             opNeeded.add(qf.getqOpGroupName());
         }
-        
+
         List<String> buList = new ArrayList<>();
         buList.add(userInfo.getBusinessUnit());
         if(userInfo.getMasterBusinessUnit() != null) {
@@ -219,12 +219,12 @@ public class QueryService {
                 String relate = (String)pair.getValue();
                 String rType = "AND".equals(relate) ? "INNER " : "LEFT ";
                 QJoin qj = (QJoin)pair.getKey();
-                if (raw.contains(qj.getJoinText())) {
+                if(raw.contains(qj.getJoinText())) {
                     int i = -1;
-                    for ( String temp : result ) {
+                    for(String temp : result) {
                         i++;
-                        if ( temp.contains(qj.getJoinText())) {
-                            if (!temp.startsWith(rType) && "AND".equals(relate)) {
+                        if(temp.contains(qj.getJoinText())) {
+                            if(!temp.startsWith(rType) && "AND".equals(relate)) {
                                 String jrep = rType + qj.getJoinText();
                                 result.set(i, jrep);
                             }
@@ -240,8 +240,8 @@ public class QueryService {
             return result;
         }
     }
-    
-    public List<String> processDate(Map<String, Date> dates, QOperation op, List value, Date today, String keyBase, int varCnt ) throws Throwable  {
+
+    public List<String> processDate(Map<String, Date> dates, QOperation op, List value, Date today, String keyBase, int varCnt) throws Throwable {
         DateFormat df = new SimpleDateFormat("MM/dd/yyyy");
         String temp = "";
         String temp2 = "";
@@ -419,10 +419,10 @@ public class QueryService {
                 temp = ":" + key;
                 break;
         } // end of opgroup = date
-        if ( StringUtils.isNotEmpty(temp) ) {
+        if(StringUtils.isNotEmpty(temp)) {
             result.add(temp);
         }
-        if ( StringUtils.isNotEmpty(temp2) ) {
+        if(StringUtils.isNotEmpty(temp2)) {
             result.add(temp2);
         }
         return result;
@@ -432,8 +432,6 @@ public class QueryService {
             Date today, String relation, boolean isFirst) throws Throwable {
         logger.debug("process.columnValue: " + crit.getColumnValue());
 
-        DateFormat df = new SimpleDateFormat("MM/dd/yyyy");
-
         List<String> criteria = dto.getCriteria();
         Map<String, List> variables = dto.getLists();
         Map<String, Date> dates = dto.getDates();
@@ -442,20 +440,20 @@ public class QueryService {
 
         Long fieldId = new Long(crit.getColumnValue());
         QField field = queryDAO.getFieldById(fieldId);
+        SelectDTO newSelect = null;
         if(fieldId >= 100000) {
-            SelectDTO newSelect = new SelectDTO();
-            newSelect.setDbField(field.getDbField());
+            newSelect = new SelectDTO();
             newSelect.setDisplayKey(field.getDisplayKey());
             selects.add(newSelect);
         }
-        
+
         String colName = field.getDbField();
         QOperation op = queryDAO.getOpById(crit.getOperationValue());
         String template = op.getTemplate();
         String opGroup = op.getqOpGroupName();
         List value = crit.getCriteriaValue();
-        
-        if ( colName.startsWith("SHAND_") ) {
+
+        if(colName.startsWith("SHAND_")) {
             QuerySpecificDTO querySpec = new QuerySpecificDTO();
             querySpec.setName(colName);
             querySpec.setOp(op);
@@ -466,24 +464,39 @@ public class QueryService {
             criteria.add(colName);
             return varCnt;
         }
-        
+
         // add join(s) if needed
         String[] parts = colName.split("[.]");
         List<QJoin> jlist = queryDAO.getJoin(queryType, parts[0]);
         if(!jlist.isEmpty()) {
-            for ( QJoin join : jlist ) {
+            if(fieldId >= 100000) {
+                QJoin join = jlist.get(0);
+                String jtext = join.getJoinText();
+                varCnt++;
+                String tName = "CTAB" + Integer.toString(varCnt);
+                jtext = jtext.replace("%1%", tName);
+                jtext = jtext.replace("%2%", parts[2]);
+                jtext = jtext.replace("%3%", parts[3]);
+                join.setJoinText(jtext);
                 joins.addJoin(join);
+                newSelect.setDbField(tName + "." + parts[1]);
+                newSelect.setSelectAs(tName + "_" + parts[1]);
+            } else {
+                for(QJoin join : jlist) {
+                    joins.addJoin(join);
+                }
             }
         }
 
         // add variables
         String key = null;
-        if ("T".equals(op.getValueAllowed()) && "listtext".equals(op.getValueType())
+        if("T".equals(op.getValueAllowed()) && "listtext".equals(op.getValueType())
                 || "choicemulti".equals(op.getValueType())) {
             varCnt++;
             key = "QB" + Integer.toString(varCnt);
-            if (variables == null) {
+            if(variables == null) {
                 variables = new HashMap<>();
+                dto.setLists(variables);
             }
             variables.put(key, value);
         }
@@ -491,7 +504,11 @@ public class QueryService {
         // build criteria string
         StringBuilder newCrit = new StringBuilder(200);
         newCrit.append(" ").append(isFirst ? "" : relation).append(" ");
-        template = template.replace("col", colName);
+        if ( newSelect == null ) {
+            template = template.replace("col", colName);
+        } else {
+            template = template.replace("col", newSelect.getDbField());
+        }
         String temp = "";
         String temp2 = "";
 
@@ -512,10 +529,11 @@ public class QueryService {
                     case "date":
                         if(dates == null) {
                             dates = new HashMap<>();
+                            dto.setDates(dates);
                         }
-                        List<String> dateres = processDate(dates, op, value, today, "QB", varCnt );
+                        List<String> dateres = processDate(dates, op, value, today, "QB", varCnt);
                         varCnt = varCnt + dateres.size();
-                        switch ( dateres.size() ) {
+                        switch(dateres.size()) {
                             case 2:
                                 temp2 = dateres.get(1);
                             case 1:
@@ -523,7 +541,7 @@ public class QueryService {
                             default:
                                 break;
                         }
-                        
+
                         break;
                     default:
                         temp = ((String)value.get(0)).replace("'", "''");
@@ -541,11 +559,11 @@ public class QueryService {
 
     private int processQueryGroup(QueryOptionsDTO dto, JsonNode node, ObjectMapper mapper, JoinManager joins, int varCnt, String queryType, List<String> buList, Date today, String lastRelation) throws Throwable {
         List<String> criteria = dto.getCriteria();
-        
+
         JsonNode conditionNode = node.get("conditions");
-        
-        if ( conditionNode != null && conditionNode.isArray() && conditionNode.size() > 0 ) {
-        
+
+        if(conditionNode != null && conditionNode.isArray() && conditionNode.size() > 0) {
+
             criteria.add(lastRelation + " ( ");
 
             JsonNode newRelationNode = node.get("relation");
@@ -570,7 +588,7 @@ public class QueryService {
                     isFirst = false;
                 }
             }
-            
+
             criteria.add(") ");
             joins.popRelation();
         }
@@ -588,7 +606,7 @@ public class QueryService {
             buList.add(userInfo.getMasterBusinessUnit());
         }
         int varCnt = 0;
-        
+
         Date today = DateUtils.truncate(new Date(), java.util.Calendar.DAY_OF_MONTH);
 
         ObjectMapper objectMapper = new ObjectMapper();
@@ -1018,19 +1036,19 @@ public class QueryService {
         BaseDTO response = new BaseDTO();
 
         List<QJoin> jlist = queryDAO.getJoin(qType, tableName);
-        if ( !jlist.isEmpty() ) {
-            for ( QJoin join : jlist ) {
-                if ( joinText.equals(join.getJoinText()) ) {
+        if(!jlist.isEmpty()) {
+            for(QJoin join : jlist) {
+                if(joinText.equals(join.getJoinText())) {
                     response.setMessage("QJOIN_EXISTS");
                     return response;
                 }
             }
         }
-        
-        if ( joinLevel == null ) {
+
+        if(joinLevel == null) {
             joinLevel = Short.valueOf((short)1);
         }
-        
+
         QJoin join = new QJoin();
         join.setqType(qType);
         join.setJoinTable(tableName);
@@ -1046,11 +1064,11 @@ public class QueryService {
         BaseDTO response = new BaseDTO();
 
         List<QJoin> jlist = queryDAO.getJoin(qType, tableName);
-        if( jlist.isEmpty() ) {
+        if(jlist.isEmpty()) {
             response.setMessage("QJOIN_NOT_FOUND");
             return response;
         } else {
-            for ( QJoin join : jlist ) {
+            for(QJoin join : jlist) {
                 queryDAO.deleteJoin(join);
             }
         }
@@ -1062,91 +1080,90 @@ public class QueryService {
         BaseDTO response = new BaseDTO();
 
         QField qField = queryDAO.getCustomField(dbField);
-        if (qField == null) {
+        if(qField == null) {
             response.setMessage("QFIELD_NOT_FOUND");
             return response;
         }
-        
+
         QOpGroup opGroup = queryDAO.getOpGroup(qOpGroupName);
         if(opGroup == null) {
             response.setMessage("QOPGROUP_NOT_FOUND");
             return response;
         }
-        
+
         QTypeFields typeField = queryDAO.getTypeField(qType, qField.getId());
-        if ( typeField != null ) {
+        if(typeField != null) {
             response.setMessage("QTYPEFIELD_EXISTS");
             return response;
         }
-        
+
         typeField = new QTypeFields();
         typeField.setqType(qType);
         typeField.setqFieldId(qField.getId());
         typeField.setGroupingKey(groupingKey);
         typeField.setqOpGroupName(qOpGroupName);
         typeField.setMruName(mruName);
-        if ( qOrder == null ) {
+        if(qOrder == null) {
             qOrder = Integer.valueOf(0);
         }
         typeField.setqOrder(qOrder);
-        
+
         queryDAO.saveTypeField(typeField, true);
-        
+
         return response;
     }
-    
+
     public BaseDTO updateTypeField(String dbField, String qType, String groupingKey, String qOpGroupName, Integer qOrder, String mruName) throws Throwable {
         BaseDTO response = new BaseDTO();
 
         QField qField = queryDAO.getCustomField(dbField);
-        if (qField == null) {
+        if(qField == null) {
             response.setMessage("QFIELD_NOT_FOUND");
             return response;
         }
-        
+
         QOpGroup opGroup = queryDAO.getOpGroup(qOpGroupName);
         if(opGroup == null) {
             response.setMessage("QOPGROUP_NOT_FOUND");
             return response;
         }
-        
+
         QTypeFields typeField = queryDAO.getTypeField(qType, qField.getId());
-        if ( typeField == null ) {
+        if(typeField == null) {
             response.setMessage("QTYPEFIELD_NOT_FOUND");
             return response;
         }
-        
+
         typeField.setGroupingKey(groupingKey);
         typeField.setqOpGroupName(qOpGroupName);
-        if ( qOrder == null ) {
+        if(qOrder == null) {
             qOrder = Integer.valueOf(0);
         }
         typeField.setqOrder(qOrder);
         typeField.setMruName(mruName);
-        
+
         queryDAO.saveTypeField(typeField, false);
-        
+
         return response;
     }
-    
+
     public BaseDTO deleteTypeField(String dbField, String qType) throws Throwable {
         BaseDTO response = new BaseDTO();
 
         QField qField = queryDAO.getCustomField(dbField);
-        if (qField == null) {
+        if(qField == null) {
             response.setMessage("QFIELD_NOT_FOUND");
             return response;
         }
-        
+
         QTypeFields typeField = queryDAO.getTypeField(qType, qField.getId());
-        if ( typeField == null ) {
+        if(typeField == null) {
             response.setMessage("QTYPEFIELD_NOT_FOUND");
             return response;
         }
-        
-        
+
         queryDAO.deleteTypeField(typeField);
-        
+
         return response;
     }
 }

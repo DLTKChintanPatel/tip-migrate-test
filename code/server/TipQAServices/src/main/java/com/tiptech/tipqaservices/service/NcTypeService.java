@@ -1,4 +1,4 @@
-// LINT_TAG 53D3373F94925219672A1560ABE94870A68F330D071626F0D127938D5D025332
+// LINT_TAG B8CB0180C3E6BFD705E9B3B449861C2962445E9857B6F7CCFC809BCA1B435507
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,37 +6,54 @@
  */
 package com.tiptech.tipqaservices.service;
 
+import com.tiptech.tipqadatamodel.dao.CaTypeDAO;
 import com.tiptech.tipqadatamodel.dao.DispositionCodesDAO;
 import com.tiptech.tipqadatamodel.dao.GApprovalGroupsDAO;
 import com.tiptech.tipqadatamodel.dao.LocationDAO;
+import com.tiptech.tipqadatamodel.dao.NcProcessReportDAO;
 import com.tiptech.tipqadatamodel.dao.NcTypeDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceGeneralDAO;
+import com.tiptech.tipqadatamodel.dao.NcTypeRptTypeRelDAO;
+import com.tiptech.tipqadatamodel.domain.CaType;
 import com.tiptech.tipqadatamodel.domain.GApprGroups;
 import com.tiptech.tipqadatamodel.domain.GDispCodes;
 import com.tiptech.tipqadatamodel.domain.GLocationCodes;
 import com.tiptech.tipqadatamodel.domain.NcApprovals;
 import com.tiptech.tipqadatamodel.domain.NcTaskPlanTemplateUpper;
+import com.tiptech.tipqadatamodel.domain.NcTypeTaskPlanTemplate;
+import com.tiptech.tipqadatamodel.dto.TaskPlanTemplateForNcTypeDTO;
+import com.tiptech.tipqadatamodel.domain.NcProcessReport;
 import com.tiptech.tipqadatamodel.domain.NcTypDisCdRel;
 import com.tiptech.tipqadatamodel.domain.NcTypeHist;
-import com.tiptech.tipqadatamodel.domain.NcTypeTaskPlanTemplate;
+import com.tiptech.tipqadatamodel.domain.NcTypeRptTypeRel;
 import com.tiptech.tipqadatamodel.dto.NcTypeCaRelationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcTypeCaRelationResponseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
-import com.tiptech.tipqadatamodel.dto.TaskPlanTemplateForNcTypeDTO;
+import com.tiptech.tipqadatamodel.dto.GetNcTypeToNcProcessReportTypeResponseDTO;
+import com.tiptech.tipqadatamodel.dto.updateNcTypeCaRelationRequestDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import com.tiptech.tipqaservices.dto.CreateOrUpdateNcApprovalGroupRequestDTO;
+import com.tiptech.tipqaservices.dto.CreateOrUpdateNcProcReportTypeRequestDTO;
 import com.tiptech.tipqaservices.dto.GetApprovalGroupByNcTypeListRequestDTO;
 import com.tiptech.tipqaservices.dto.GetDispositionCodeListResponseDTO;
 import com.tiptech.tipqaservices.dto.GetTaskPlanTemplateListForNcTypeRequestDTO;
 import com.tiptech.tipqaservices.dto.GetTaskPlanTemplateListForNcTypeResponseDTO;
+import com.tiptech.tipqaservices.dto.UpdateTaskPlanTemplateListForNcTypeRequestDTO;
+import com.tiptech.tipqaservices.dto.GetNcProcessReportListResponseDTO;
+import com.tiptech.tipqaservices.dto.NcBaseDTO;
 import com.tiptech.tipqaservices.dto.NcTypeHistoryListResponseDTO;
 import com.tiptech.tipqaservices.dto.NcTypeRequestDTO;
-import com.tiptech.tipqaservices.dto.UpdateTaskPlanTemplateListForNcTypeRequestDTO;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
 import static java.util.Objects.isNull;
+import java.util.Set;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import org.hibernate.Session;
+import org.hibernate.SessionFactory;
+import org.hibernate.Transaction;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
@@ -54,6 +71,9 @@ public class NcTypeService {
     
     @Autowired
     private NcTypeDAO ncTypeDAO;
+    
+    @Autowired
+    private SessionFactory sessionFactory;
     
     @Autowired
     private BusinessUnitService businessUnitService;
@@ -76,6 +96,15 @@ public class NcTypeService {
     @Autowired
     private LocationDAO locationDAO;
     
+    @Autowired
+    private NcProcessReportDAO ncProcessReportDAO;
+    
+    @Autowired
+    private NcTypeRptTypeRelDAO ncTypeRptTypeRelDAO;
+    
+    @Autowired
+    private  CaTypeDAO  caTypeDAO;
+    
     
     public NcTypeHistoryListResponseDTO getNcTypeHistList(NcTypeRequestDTO request){
         NcTypeHistoryListResponseDTO response = new NcTypeHistoryListResponseDTO();
@@ -89,6 +118,10 @@ public class NcTypeService {
         NcTypeCaRelationResponseDTO response = new NcTypeCaRelationResponseDTO();
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         response.setCaRelation(ncTypeDAO.getNcTypeCaRelation(businessUnitList, request.getNcType()));
+        Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
+        List<String> caTypesToCreate = allowDenyMap.get("CATypesCreate");
+        List<CaType> caTypes = caTypeDAO.getCaTypesToCreate(caTypesToCreate, businessUnitList, "");
+        response.setCaTypeList(caTypes);
         return response;
     }
   
@@ -288,5 +321,108 @@ public class NcTypeService {
         return response;
     }
 
+    public GetNcProcessReportListResponseDTO getNcProcessReportTypeRecordsList(NcBaseDTO request){
+        GetNcProcessReportListResponseDTO response = new GetNcProcessReportListResponseDTO();
+        List<NcProcessReport> ncProcessReportList = ncProcessReportDAO.getNcProcessReportTypeRecordsList(request.getBusinessUnit());
+        response.setProcessReportList(ncProcessReportList);
+        return response;
+    }
     
+    public GetNcTypeToNcProcessReportTypeResponseDTO getNcTypeToNcProcessReportList(NcTypeRequestDTO request){
+        GetNcTypeToNcProcessReportTypeResponseDTO response = null;
+        response = ncTypeRptTypeRelDAO.getNcTypeToNcProcessReportList(request.getBusinessUnit(), request.getTypeCode());
+        return response;
+    }
+    
+    public BaseDTO createUpdateDeleteNcTypeToNcProcReportTypeRecord(CreateOrUpdateNcProcReportTypeRequestDTO request)throws Exception{
+        BaseDTO response = new BaseDTO();
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        List<NcTypeRptTypeRel> ncTypeToNcProcessTypeRequestList =  request.getNcTypeToNcProcessTypeList();
+        for(NcTypeRptTypeRel element: ncTypeToNcProcessTypeRequestList){
+            if(!element.getIsDelete().equals("T") && ( element.getIsNew().equals("T") || element.getIsEdited().equals("T"))){
+                if(!isNullorEmpty(element.getNcRptType())){
+                    if(element.getNcRptType().contains("%") || element.getNcRptType().contains("_")){
+                        response.setMessage("INVALID_PROCESS_REPORT_TYPE");
+                        return response;
+                    }
+                    NcProcessReport ncProcessReportRecord = ncProcessReportDAO.getNcProcessReportRecordData(element.getNcRptType(), element.getBusinessUnit());
+                    boolean recordExist = !isNull(ncProcessReportRecord);
+                    if(!recordExist){
+                        response.setMessage("INVALID_PROCESS_REPORT_TYPE");
+                        return response;
+                    }
+                }
+
+                boolean realtionExist = isNcTypeRptTypeRelExist(element, response, businessUnitList);
+                if(realtionExist){
+                    return response;
+                }
+
+            }
+        }
+        
+        for(NcTypeRptTypeRel element: ncTypeToNcProcessTypeRequestList){
+            if(!isNullorEmpty(element.getIsDelete()) && element.getIsDelete().equals("T")){
+                ncTypeRptTypeRelDAO.deleteNcTypeRptTypeRel(element);
+            }
+            else if(!isNullorEmpty(element.getIsNew()) && element.getIsNew().equals("T")){
+//                element.setDateModified(dateUtils.getCurrentDBDate());
+//                element.setWhoModified(userInfo.getLoginId());
+                ncTypeRptTypeRelDAO.saveOrUpdateNcTypeRptTypeRel(element, true);
+            }
+            else{
+                if(!isNullorEmpty(element.getIsEdited()) && element.getIsEdited().equals("T")){
+//                    element.setDateModified(dateUtils.getCurrentDBDate());
+//                    element.setWhoModified(userInfo.getLoginId());
+                    ncTypeRptTypeRelDAO.saveOrUpdateNcTypeRptTypeRel(element, false);
+                }
+            }
+        }
+        
+        return response;
+    }
+    
+    private boolean isNcTypeRptTypeRelExist(NcTypeRptTypeRel element, BaseDTO response, List<String> businessUnitList){
+        boolean isRelationExist = false;
+        NcTypeRptTypeRel result = ncTypeRptTypeRelDAO.getNcTypeToNcProcessReportRecord(element.getNcRptType(), businessUnitList, element.getNcType());
+        if(result != null){
+            isRelationExist = true;
+            response.setMessage("RELATION_EXIST");
+        }
+        return isRelationExist;
+    }
+    
+    public NcTypeCaRelationResponseDTO updateNcTypeCaRelation(updateNcTypeCaRelationRequestDTO req) throws Exception{
+        NcTypeCaRelationResponseDTO response = new NcTypeCaRelationResponseDTO();
+        //List<String> caTypes = new ArrayList<>();
+        Set<String> caTypes = new HashSet(); 
+        for(CaType rel : req.getCaTypeRelation()){
+            if(!caTypes.add(rel.getType())){
+                response.setMessage("DUPLICATE_NC_RELATION_EXISTS");
+                return response;
+            }
+        }
+        
+        Session session = sessionFactory.openSession();
+        Transaction tx = session.beginTransaction();
+        tx.setTimeout(10000);
+        
+        try {
+            ncTypeDAO.deleteNcTypeCaRelation(req.getNcType(), req.getBusinessUnit(), session);
+            for(String temp : caTypes){
+                ncTypeDAO.insertNcTypeCaRelation(req.getNcType(), temp, req.getBusinessUnit(), session);
+            }
+            tx.commit();
+            session.close();
+        } catch (Exception e) {
+            tx.rollback();
+            session.close();
+            throw e;
+        }
+        
+        NcTypeCaRelationRequestDTO responseRequest = new NcTypeCaRelationRequestDTO(req.getNcType());
+        responseRequest.setBusinessUnit(req.getBusinessUnit());
+        response = getNcTypeCaRelation(responseRequest);
+        return response;
+    }
 }

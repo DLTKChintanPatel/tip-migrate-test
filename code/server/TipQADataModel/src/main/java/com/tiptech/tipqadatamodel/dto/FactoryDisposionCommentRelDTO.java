@@ -1,4 +1,4 @@
-// LINT_TAG A6684382FE6EE844E16FE176D5283AC4E8446C37C977F9F9D5185EFD53953C63
+// LINT_TAG 1A1C96B130F153C1A9DA37E51155F5FBB4964D0C16E591C7BD8B872F34006AA8
 
 package com.tiptech.tipqadatamodel.dto;
 
@@ -26,6 +26,8 @@ public class FactoryDisposionCommentRelDTO {
     private Long standDispMtsn;
     private long attachmentGrp;
     private String memoText;
+    private boolean textEdited;
+            
 
     public long getNcStdDspToFctPk() {
         return ncStdDspToFctPk;
@@ -114,6 +116,13 @@ public class FactoryDisposionCommentRelDTO {
     public void setMemoText(String memoText) {
         this.memoText = memoText;
     }
-    
+
+    public boolean isTextEdited() {
+        return textEdited;
+    }
+
+    public void setTextEdited(boolean textEdited) {
+        this.textEdited = textEdited;
+    }
     
 }

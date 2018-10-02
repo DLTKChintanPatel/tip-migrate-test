@@ -1,4 +1,4 @@
-// LINT_TAG F203FC0F70B25B3B36EE16B8DCE8242BC42130B771CCFAEE221B18318BC1029C
+// LINT_TAG 5A4ACA07EBDFA64A91AB0E7CFF02C470B853676BE0913ED1C8D8FFA7BDC9AE4B
 
 package com.tiptech.tipqadatamodel.dto;
 
@@ -8,6 +8,7 @@ package com.tiptech.tipqadatamodel.dto;
  */
 public class NcGeneralDefectLocationDataDTO {
     private String defectLocation;
+    private String defectLocDesc;
     private String businessUnit;
 
     public String getDefectLocation() {
@@ -18,6 +19,14 @@ public class NcGeneralDefectLocationDataDTO {
         this.defectLocation = defectLocation;
     }
 
+    public String getDefectLocDesc() {
+        return defectLocDesc;
+    }
+
+    public void setDefectLocDesc(String defectLocDesc) {
+        this.defectLocDesc = defectLocDesc;
+    }
+    
     public String getBusinessUnit() {
         return businessUnit;
     }

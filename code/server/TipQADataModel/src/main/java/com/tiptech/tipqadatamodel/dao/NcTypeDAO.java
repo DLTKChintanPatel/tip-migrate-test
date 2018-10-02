@@ -1,4 +1,4 @@
-// LINT_TAG 87D450FCE6726617C1A6CB9613FAF569BC4E6EC5E8394D1C8854F2336D0AE646
+// LINT_TAG 422F6B27E004E5BEC78F768F0C984BE618893982CBD12060C1AAF4C41E06366F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -794,7 +794,7 @@ public class NcTypeDAO extends BaseDAO {
                     " ON ca.TYPE = cc.TYPE \n" +
                     " AND ca.TYPE_REV = cc.max_rev \n" +
                     " WHERE ca.BUSINESS_UNIT in :businessUnitList \n" +
-                    " AND ca.TYPE IN ( SELECT CA_TYPE FROM NC_TYPE_CA_TYPE_REL WHERE NC_TYPE = :ncType ); \n" );
+                    " AND ca.TYPE IN ( SELECT CA_TYPE FROM NC_TYPE_CA_TYPE_REL WHERE NC_TYPE = :ncType ) \n" );
         
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sb.toString());
@@ -808,5 +808,27 @@ public class NcTypeDAO extends BaseDAO {
             response.add(temp);
         }
         return response;
+    }
+    
+    public void deleteNcTypeCaRelation(String ncType, String businessUnit,Session session){  
+        StringBuilder sb = new StringBuilder(2048);
+        sb.append(  " DELETE NC_TYPE_CA_TYPE_REL  \n" +
+                    " WHERE NC_TYPE = :ncType \n" +
+                    " AND BUSINESS_UNIT = :businessUnit \n" );
+        NativeQuery query = session.createNativeQuery(sb.toString());
+        query.setParameter("ncType", ncType);
+        query.setParameter("businessUnit", businessUnit);
+        query.executeUpdate();
+    }
+    
+    public void insertNcTypeCaRelation(String ncType, String caType, String businessUnit,Session session){  
+        StringBuilder sb = new StringBuilder(2048);
+        sb.append(  " INSERT INTO NC_TYPE_CA_TYPE_REL (NC_TYPE, CA_TYPE, BUSINESS_UNIT)  \n" +
+                    " VALUES ( :ncType , :caType , :businessUnit) \n");
+        NativeQuery query = session.createNativeQuery(sb.toString());
+        query.setParameter("ncType", ncType);
+        query.setParameter("caType", caType);
+        query.setParameter("businessUnit", businessUnit);
+        query.executeUpdate();
     }
 }
