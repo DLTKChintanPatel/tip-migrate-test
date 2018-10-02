@@ -1,4 +1,4 @@
-// LINT_TAG 5BFDBA90C3A2B112473C96667DD820F5439A05E869307B109A0838FE493BFE44
+// LINT_TAG E5687EADBDC15FFB22FA1B7A7974BC209FDD1986DFA722C016195F0530D0CC13
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -45,6 +45,7 @@ public class NcCustomData implements java.io.Serializable {
     private String screenName;
     private long GUiElementsFk;
     private long elementId;
+    private String businessUnit;
 
     public long getNcCustomDataPk() {
         return NcCustomDataPk;
@@ -188,6 +189,14 @@ public class NcCustomData implements java.io.Serializable {
 
     public void setScreenName(String screenName) {
         this.screenName = screenName;
+    }
+
+    public String getBusinessUnit() {
+        return businessUnit;
+    }
+
+    public void setBusinessUnit(String businessUnit) {
+        this.businessUnit = businessUnit;
     }
 
 }

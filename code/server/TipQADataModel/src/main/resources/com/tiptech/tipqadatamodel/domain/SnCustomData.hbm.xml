@@ -52,5 +52,8 @@
         <property name="elementId" type="long">
             <column name="ELEMENT_ID" precision="10" scale="0" not-null="true" />
         </property>
+        <property name="businessUnit" type="string">
+            <column length="3" name="BUSINESS_UNIT" not-null="true"/>
+        </property>
     </class>
 </hibernate-mapping>
