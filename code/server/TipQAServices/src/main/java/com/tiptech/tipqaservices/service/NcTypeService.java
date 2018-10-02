@@ -9,27 +9,36 @@ package com.tiptech.tipqaservices.service;
 import com.tiptech.tipqadatamodel.dao.DispositionCodesDAO;
 import com.tiptech.tipqadatamodel.dao.GApprovalGroupsDAO;
 import com.tiptech.tipqadatamodel.dao.LocationDAO;
+import com.tiptech.tipqadatamodel.dao.NcProcessReportDAO;
 import com.tiptech.tipqadatamodel.dao.NcTypeDAO;
+import com.tiptech.tipqadatamodel.dao.NcTypeRptTypeRelDAO;
 import com.tiptech.tipqadatamodel.domain.GApprGroups;
 import com.tiptech.tipqadatamodel.domain.GDispCodes;
 import com.tiptech.tipqadatamodel.domain.GLocationCodes;
 import com.tiptech.tipqadatamodel.domain.NcApprovals;
+import com.tiptech.tipqadatamodel.domain.NcProcessReport;
 import com.tiptech.tipqadatamodel.domain.NcTypDisCdRel;
 import com.tiptech.tipqadatamodel.domain.NcTypeHist;
+import com.tiptech.tipqadatamodel.domain.NcTypeRptTypeRel;
 import com.tiptech.tipqadatamodel.dto.NcTypeCaRelationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcTypeCaRelationResponseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.GetNcTypeToNcProcessReportTypeResponseDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import com.tiptech.tipqaservices.dto.CreateOrUpdateNcApprovalGroupRequestDTO;
+import com.tiptech.tipqaservices.dto.CreateOrUpdateNcProcReportTypeRequestDTO;
 import com.tiptech.tipqaservices.dto.GetApprovalGroupByNcTypeListRequestDTO;
 import com.tiptech.tipqaservices.dto.GetDispositionCodeListResponseDTO;
+import com.tiptech.tipqaservices.dto.GetNcProcessReportListResponseDTO;
+import com.tiptech.tipqaservices.dto.NcBaseDTO;
 import com.tiptech.tipqaservices.dto.NcTypeHistoryListResponseDTO;
 import com.tiptech.tipqaservices.dto.NcTypeRequestDTO;
 import java.util.List;
 import static java.util.Objects.isNull;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import static org.exolab.castor.xml.DescriptorType.element;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
@@ -65,6 +74,12 @@ public class NcTypeService {
     
     @Autowired
     private LocationDAO locationDAO;
+    
+    @Autowired
+    private NcProcessReportDAO ncProcessReportDAO;
+    
+    @Autowired
+    private NcTypeRptTypeRelDAO ncTypeRptTypeRelDAO;
     
     
     public NcTypeHistoryListResponseDTO getNcTypeHistList(NcTypeRequestDTO request){
@@ -196,5 +211,74 @@ public class NcTypeService {
         return response;
     }
 
+    public GetNcProcessReportListResponseDTO getNcProcessReportTypeRecordsList(NcBaseDTO request){
+        GetNcProcessReportListResponseDTO response = new GetNcProcessReportListResponseDTO();
+        List<NcProcessReport> ncProcessReportList = ncProcessReportDAO.getNcProcessReportTypeRecordsList(request.getBusinessUnit());
+        response.setProcessReportList(ncProcessReportList);
+        return response;
+    }
     
+    public GetNcTypeToNcProcessReportTypeResponseDTO getNcTypeToNcProcessReportList(NcTypeRequestDTO request){
+        GetNcTypeToNcProcessReportTypeResponseDTO response = null;
+        response = ncTypeRptTypeRelDAO.getNcTypeToNcProcessReportList(request.getBusinessUnit(), request.getTypeCode());
+        return response;
+    }
+    
+    public BaseDTO createUpdateDeleteNcTypeToNcProcReportTypeRecord(CreateOrUpdateNcProcReportTypeRequestDTO request)throws Exception{
+        BaseDTO response = new BaseDTO();
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        List<NcTypeRptTypeRel> ncTypeToNcProcessTypeRequestList =  request.getNcTypeToNcProcessTypeList();
+        for(NcTypeRptTypeRel element: ncTypeToNcProcessTypeRequestList){
+            if(!element.getIsDelete().equals("T") && ( element.getIsNew().equals("T") || element.getIsEdited().equals("T"))){
+                if(!isNullorEmpty(element.getNcRptType())){
+                    if(element.getNcRptType().contains("%") || element.getNcRptType().contains("_")){
+                        response.setMessage("INVALID_PROCESS_REPORT_TYPE");
+                        return response;
+                    }
+                    NcProcessReport ncProcessReportRecord = ncProcessReportDAO.getNcProcessReportRecordData(element.getNcRptType(), element.getBusinessUnit());
+                    boolean recordExist = !isNull(ncProcessReportRecord);
+                    if(!recordExist){
+                        response.setMessage("INVALID_PROCESS_REPORT_TYPE");
+                        return response;
+                    }
+                }
+
+                boolean realtionExist = isNcTypeRptTypeRelExist(element, response, businessUnitList);
+                if(realtionExist){
+                    return response;
+                }
+
+            }
+        }
+        
+        for(NcTypeRptTypeRel element: ncTypeToNcProcessTypeRequestList){
+            if(!isNullorEmpty(element.getIsDelete()) && element.getIsDelete().equals("T")){
+                ncTypeRptTypeRelDAO.deleteNcTypeRptTypeRel(element);
+            }
+            else if(!isNullorEmpty(element.getIsNew()) && element.getIsNew().equals("T")){
+//                element.setDateModified(dateUtils.getCurrentDBDate());
+//                element.setWhoModified(userInfo.getLoginId());
+                ncTypeRptTypeRelDAO.saveOrUpdateNcTypeRptTypeRel(element, true);
+            }
+            else{
+                if(!isNullorEmpty(element.getIsEdited()) && element.getIsEdited().equals("T")){
+//                    element.setDateModified(dateUtils.getCurrentDBDate());
+//                    element.setWhoModified(userInfo.getLoginId());
+                    ncTypeRptTypeRelDAO.saveOrUpdateNcTypeRptTypeRel(element, false);
+                }
+            }
+        }
+        
+        return response;
+    }
+    
+    private boolean isNcTypeRptTypeRelExist(NcTypeRptTypeRel element, BaseDTO response, List<String> businessUnitList){
+        boolean isRelationExist = false;
+        NcTypeRptTypeRel result = ncTypeRptTypeRelDAO.getNcTypeToNcProcessReportRecord(element.getNcRptType(), businessUnitList, element.getNcType());
+        if(result != null){
+            isRelationExist = true;
+            response.setMessage("RELATION_EXIST");
+        }
+        return isRelationExist;
+    }
 }

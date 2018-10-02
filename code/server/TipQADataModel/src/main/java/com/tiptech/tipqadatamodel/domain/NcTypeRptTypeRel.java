@@ -13,6 +13,9 @@ public class NcTypeRptTypeRel  implements java.io.Serializable {
      private String ncType;
      private String ncRptType;
      private String businessUnit;
+     private String isNew;
+     private String isDelete;
+     private String isEdited;
 
     public NcTypeRptTypeRel() {
     }
@@ -23,6 +26,46 @@ public class NcTypeRptTypeRel  implements java.io.Serializable {
        this.ncRptType = ncRptType;
        this.businessUnit = businessUnit;
     }
+
+    public NcTypeRptTypeRel(long ncTypeRptTypeRelPk, String ncType, String ncRptType, String businessUnit, String isNew, String isDelete, String isEdited) {
+        this.ncTypeRptTypeRelPk = ncTypeRptTypeRelPk;
+        this.ncType = ncType;
+        this.ncRptType = ncRptType;
+        this.businessUnit = businessUnit;
+        this.isNew = isNew;
+        this.isDelete = isDelete;
+        this.isEdited = isEdited;
+    }
+    
+    
+
+    public String getIsDelete() {
+        return isDelete;
+    }
+
+    public void setIsDelete(String isDelete) {
+        this.isDelete = isDelete;
+    }
+
+    public String getIsEdited() {
+        return isEdited;
+    }
+
+    public void setIsEdited(String isEdited) {
+        this.isEdited = isEdited;
+    }
+    
+    
+
+    public String getIsNew() {
+        return isNew;
+    }
+
+    public void setIsNew(String isNew) {
+        this.isNew = isNew;
+    }
+    
+    
    
     public long getNcTypeRptTypeRelPk() {
         return this.ncTypeRptTypeRelPk;

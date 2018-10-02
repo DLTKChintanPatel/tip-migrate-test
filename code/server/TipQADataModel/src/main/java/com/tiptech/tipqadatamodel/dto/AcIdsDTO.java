@@ -1,7 +1,6 @@
-// LINT_TAG 6BFDF21B7AB8A2F38FCDCE54346C894EA274599FC7720ED5569EEC59B4031C52
+// LINT_TAG 60457A423F6CE601CB2EAE7B93440E5A93892151E52D2D52E9EE38C96968F92D
 package com.tiptech.tipqadatamodel.dto;
 
-import java.sql.Clob;
 import java.util.Date;
 
 public class AcIdsDTO {
@@ -38,7 +37,6 @@ public class AcIdsDTO {
     private String receiveDmEmail;
     private String receiveSprEmail;
     private String receiveRiEmail;
-    private Clob commentsText;
     private String receiveGtEmail;
     private String partEngineer;
     
@@ -177,10 +175,6 @@ public class AcIdsDTO {
 
     public void setReceiveRiEmail(String receiveRiEmail) {
         this.receiveRiEmail = receiveRiEmail;
-    }
-
-    public void setCommentsText(Clob commentsText) {
-        this.commentsText = commentsText;
     }
 
     public void setReceiveGtEmail(String receiveGtEmail) {
@@ -329,10 +323,6 @@ public class AcIdsDTO {
 
     public String getReceiveRiEmail() {
         return receiveRiEmail;
-    }
-
-    public Clob getCommentsText() {
-        return commentsText;
     }
 
     public String getReceiveGtEmail() {

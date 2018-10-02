@@ -691,7 +691,7 @@ public class NcTypeDAO extends BaseDAO {
                     " ON ca.TYPE = cc.TYPE \n" +
                     " AND ca.TYPE_REV = cc.max_rev \n" +
                     " WHERE ca.BUSINESS_UNIT in :businessUnitList \n" +
-                    " AND ca.TYPE IN ( SELECT CA_TYPE FROM NC_TYPE_CA_TYPE_REL WHERE NC_TYPE = :ncType ); \n" );
+                    " AND ca.TYPE IN ( SELECT CA_TYPE FROM NC_TYPE_CA_TYPE_REL WHERE NC_TYPE = :ncType ) \n" );
         
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sb.toString());
