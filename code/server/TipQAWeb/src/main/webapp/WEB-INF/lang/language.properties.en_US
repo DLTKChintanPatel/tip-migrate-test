@@ -5335,3 +5335,6 @@ INVALID_PROCESS_REPORT_TYPE = Please enter valid Process Report Type before cont
 DUPLICATE_NC_TYPE_TO_PROCESS_TYPE_EXIST =  A Duplicate NC Type to NC Process Report Type exist in the database.
 PLEASE_ENTER_REPORT_SETUP_TYPE = Please Enter Report Setup Type before continuing.
 DUPLICATE_NC_RELATION_EXISTS = A duplicate NC Relation already exists in the database.
+DUPLICATE_NC_TYPE_TO_CAUSE_CODE_EXIST = A duplicate NC Type to Cause Code relation already exists in the database.
+INVALID_CAUSE_CODE = Please enter valid Cause Code before continuing.
+PLEASE_ENTER_CAUSE_CODE = Please Enter Cause Code.
