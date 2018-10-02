@@ -7,12 +7,16 @@
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.GetNcTypeToNcProcessReportTypeResponseDTO;
 import com.tiptech.tipqadatamodel.dto.NcTypeCaRelationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcTypeCaRelationResponseDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.CreateOrUpdateNcApprovalGroupRequestDTO;
+import com.tiptech.tipqaservices.dto.CreateOrUpdateNcProcReportTypeRequestDTO;
 import com.tiptech.tipqaservices.dto.GetApprovalGroupByNcTypeListRequestDTO;
 import com.tiptech.tipqaservices.dto.GetDispositionCodeListResponseDTO;
+import com.tiptech.tipqaservices.dto.GetNcProcessReportListResponseDTO;
+import com.tiptech.tipqaservices.dto.NcBaseDTO;
 import com.tiptech.tipqaservices.dto.NcTypeHistoryListResponseDTO;
 import com.tiptech.tipqaservices.dto.NcTypeRequestDTO;
 import com.tiptech.tipqaservices.service.NcTypeService;
@@ -114,4 +118,52 @@ public class NcTypeController {
         }
         return response;
     }
+    
+    @RequestMapping(value = "nc/getNcProcessReportTypeRecordsList", method = RequestMethod.PUT)
+    public GetNcProcessReportListResponseDTO getNcProcessReportTypeRecordsList(@RequestBody NcBaseDTO request){
+        GetNcProcessReportListResponseDTO response = null;
+        try {
+            response = ncTypeService.getNcProcessReportTypeRecordsList(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new GetNcProcessReportListResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        
+        return response;
+    }
+    
+    @RequestMapping(value = "nc/getNcTypeToNcProcessReportTypeList", method = RequestMethod.PUT)
+    public GetNcTypeToNcProcessReportTypeResponseDTO getNcTypeToNcProcessReportTypeList(@RequestBody NcTypeRequestDTO request){
+        GetNcTypeToNcProcessReportTypeResponseDTO response = null;
+        try {
+            response = ncTypeService.getNcTypeToNcProcessReportList(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new GetNcTypeToNcProcessReportTypeResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        
+        return response;
+    }
+    
+    @RequestMapping(value = "nc/createUpdateDeleteNcTypeToNcProcReportType", method = RequestMethod.PUT)
+    public BaseDTO createUpdateDeleteNcTypeToNcProcReportType(@RequestBody CreateOrUpdateNcProcReportTypeRequestDTO request){
+        BaseDTO response = null;
+        try {
+            response = ncTypeService.createUpdateDeleteNcTypeToNcProcReportTypeRecord(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new BaseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        
+        return response;
+    }
+    
+    
+    
 }

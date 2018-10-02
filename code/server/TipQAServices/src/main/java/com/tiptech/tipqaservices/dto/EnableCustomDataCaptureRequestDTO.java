@@ -1,4 +1,4 @@
-// LINT_TAG 35F7BB2B35D4A0E8AFF6102AEC4DD317D11F973497773C7057369467DEB54232
+// LINT_TAG D92A446AE65A4E8848900E2FCB786CF42B10031E0BEF7348485209CB326C634E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -19,7 +19,7 @@ public class EnableCustomDataCaptureRequestDTO {
     private String screenName;
     private boolean enableDataCapture;
     private String loginId;
-    private Map<Long, String> uiElementsPks;
+    private Map<Long, String> elementIds;
     private String businessUnit;
 
     public long getModuleFk() {
@@ -62,12 +62,12 @@ public class EnableCustomDataCaptureRequestDTO {
         this.moduleName = moduleName;
     }
 
-    public Map<Long, String> getUiElementsPks() {
-        return uiElementsPks;
+    public Map<Long, String> getElementIds() {
+        return elementIds;
     }
 
-    public void setUiElementsPks(Map<Long, String> uiElementsPks) {
-        this.uiElementsPks = uiElementsPks;
+    public void setElementIds(Map<Long, String> elementIds) {
+        this.elementIds = elementIds;
     }
 
     public String getBusinessUnit() {
