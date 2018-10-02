@@ -706,4 +706,26 @@ public class NcTypeDAO extends BaseDAO {
         }
         return response;
     }
+    
+    public void deleteNcTypeCaRelation(String ncType, String businessUnit,Session session){  
+        StringBuilder sb = new StringBuilder(2048);
+        sb.append(  " DELETE NC_TYPE_CA_TYPE_REL  \n" +
+                    " WHERE NC_TYPE = :ncType \n" +
+                    " AND BUSINESS_UNIT = :businessUnit \n" );
+        NativeQuery query = session.createNativeQuery(sb.toString());
+        query.setParameter("ncType", ncType);
+        query.setParameter("businessUnit", businessUnit);
+        query.executeUpdate();
+    }
+    
+    public void insertNcTypeCaRelation(String ncType, String caType, String businessUnit,Session session){  
+        StringBuilder sb = new StringBuilder(2048);
+        sb.append(  " INSERT INTO NC_TYPE_CA_TYPE_REL (NC_TYPE, CA_TYPE, BUSINESS_UNIT)  \n" +
+                    " VALUES ( :ncType , :caType , :businessUnit) \n");
+        NativeQuery query = session.createNativeQuery(sb.toString());
+        query.setParameter("ncType", ncType);
+        query.setParameter("caType", caType);
+        query.setParameter("businessUnit", businessUnit);
+        query.executeUpdate();
+    }
 }

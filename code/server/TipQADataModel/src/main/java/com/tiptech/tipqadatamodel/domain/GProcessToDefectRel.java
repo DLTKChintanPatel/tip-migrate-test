@@ -1,7 +1,11 @@
-// LINT_TAG F99D6B937320400B013B54DC39D150694188D0245401BB9A530F53C6A1F64EFD
+// LINT_TAG C90976445B606226E7D0D1F5CF521396BCC0FD3941EF9AE9C5DB1E9B4A9E3CC3
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.util.Date;
 
 /**
@@ -13,6 +17,8 @@ public class GProcessToDefectRel  implements java.io.Serializable {
      private long GProcessToDefectRelPk;
      private String processCode;
      private String defectCode;
+     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date dateModified;
      private String whoModified;
      private String businessUnit;

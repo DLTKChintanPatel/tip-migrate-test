@@ -10,6 +10,7 @@ import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.GetNcTypeToNcProcessReportTypeResponseDTO;
 import com.tiptech.tipqadatamodel.dto.NcTypeCaRelationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcTypeCaRelationResponseDTO;
+import com.tiptech.tipqadatamodel.dto.updateNcTypeCaRelationRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.CreateOrUpdateNcApprovalGroupRequestDTO;
 import com.tiptech.tipqaservices.dto.CreateOrUpdateNcProcReportTypeRequestDTO;
@@ -164,6 +165,19 @@ public class NcTypeController {
         return response;
     }
     
-    
+    @RequestMapping(value = "nc/updateNcTypeCaRelation", method = RequestMethod.PUT)
+    public @ResponseBody NcTypeCaRelationResponseDTO updateNcTypeCaRelation(@RequestBody updateNcTypeCaRelationRequestDTO request){
+        NcTypeCaRelationResponseDTO response = null;
+        try {
+            response = ncTypeService.updateNcTypeCaRelation(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new NcTypeCaRelationResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        
+        return response;
+    }
     
 }
