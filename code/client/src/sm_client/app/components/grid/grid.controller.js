@@ -12,7 +12,7 @@ function getColumnIndex ( columns, dataIndex ) {
 }
 
 export function getGridInstance ( containerName ) {
-    $log.info( 'getGridInstance: ' + containerName );
+    //$log.info( 'getGridInstance: ' + containerName );
     return $( '#' + containerName ).dxDataGrid( 'instance' );
 }
 

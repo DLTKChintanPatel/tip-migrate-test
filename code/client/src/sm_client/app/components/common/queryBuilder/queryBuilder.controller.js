@@ -290,7 +290,7 @@ class QueryBuilderController extends ComponentController {
                         this.supplierField = item.id;
                     }
                     let newc = { "id": item.id,
-                             "name": this.lang[item.displayKey],
+                             "name": this.getVariMessage(item.displayKey),
                              "group": this.lang[item.groupingKey],
                              "opGroup": item.qOpGroupName
                             };
