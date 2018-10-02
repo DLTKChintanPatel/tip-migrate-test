@@ -1,4 +1,4 @@
-// LINT_TAG 7C02D9CB9227C8BC13EC476D2CB994460E9EFDD184A1175FC19FDF8B60B295D8
+// LINT_TAG 1BF7665C5353DBF29771D63BE7DF8C4AB31AF7EBEFBD77DA7490EF252E9C6435
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -93,6 +93,8 @@ import com.tiptech.tipqaservices.dto.GetProcessCodesResponseDTO;
 import com.tiptech.tipqaservices.dto.InspectionSkillLevelResponseDTO;
 import com.tiptech.tipqaservices.dto.LocationCodeRequestDTO;
 import com.tiptech.tipqaservices.dto.LocationCodeResponseListDTO;
+import com.tiptech.tipqaservices.dto.PersonnelTitleFindFormRequestDTO;
+import com.tiptech.tipqaservices.dto.PersonnelTitleFindFormResponseDTO;
 import com.tiptech.tipqaservices.dto.SecurityGroupFindFormRequestDTO;
 import com.tiptech.tipqaservices.dto.SecurityGroupFindFormResponseDTO;
 import com.tiptech.tipqaservices.service.FactoryService;
@@ -863,6 +865,19 @@ public class LookupController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new SecurityGroupFindFormResponseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/find/personnelTitle", method = RequestMethod.PUT)
+    public PersonnelTitleFindFormResponseDTO findPersonnelTitles(@RequestBody PersonnelTitleFindFormRequestDTO request) {
+        PersonnelTitleFindFormResponseDTO response = null;
+        try{
+            response = lookupService.getPersonnelTitles(request);
+        } catch(Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new PersonnelTitleFindFormResponseDTO();
             response.setMessage(e.getMessage());
         }
         return response;
