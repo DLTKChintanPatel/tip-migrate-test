@@ -1,3 +1,4 @@
+// LINT_TAG 2B664A1132C3D8F1DFE7D5A9737BF805A236CBFD2EC8B8A65409A97FA5FCE9FA
 'use strict';
 import $log from 'hlog';
 import ncTypeSetupController from '../ncTypeSetup.controller';
@@ -401,7 +402,6 @@ class ncTypeSetupProcessReportTypeRelationController extends ncTypeSetupControll
             "allowReportWd":            "F",
             "allowReportWpd":           "F",
             "allowReportWa":            "F",
-            "allowReportWd":            "T",
             "allowReportCls":           "F",
             "allowReportVd":            "F",
             "isNew":                    "T",

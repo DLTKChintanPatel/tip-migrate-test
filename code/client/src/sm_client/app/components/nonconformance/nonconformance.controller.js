@@ -1,4 +1,4 @@
-// LINT_TAG 6EA016BD57C8446E7DD678CF8F0CE71D94712FC71CE0BE2DEA097F3796B2A541
+// LINT_TAG C57471E6388836BAEA66E35262ED7FEC74542B113D82DC232E58FA2B69C78C55
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1777,7 +1777,8 @@ class NonconformanceController extends ComponentController {
                 "ncsn":  this.ncRecord.ncsn,
                 "screenName": this.name,
                 "ncLetter": ncLetter,
-                "ncLine": ncLine
+                "ncLine": ncLine,
+                "businessUnit": this.ncRecord.businessUnit
             };
             return this.nonconformanceservice.getSavedCustomElementDataForNc( params ).then( data => {
                 let message = data.message;

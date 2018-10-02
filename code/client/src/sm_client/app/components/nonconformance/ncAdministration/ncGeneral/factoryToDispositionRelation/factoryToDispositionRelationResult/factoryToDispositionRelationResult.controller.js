@@ -1,4 +1,4 @@
-// LINT_TAG CE232702FBC3D6077117D4548A90CB9C356787A540DEAD9CB6577CA3492ACACE
+// LINT_TAG 8B1DDB02D68751B461B95C8B7AA48854C658FB0CA918112A1EDF8DA0DD5A94D6
 'use strict';
 import $log from 'hlog';
 import factoryToDispositionRelationController from '../factoryToDispositionRelation.controller';
@@ -173,7 +173,8 @@ class factoryToDispositionRelationResultController extends factoryToDispositionR
         let data = [];
         let param = {
             "ncStdDspToFctPk": 0,
-            "uniquesn": this.selectedRelation.uniquesn ? this.selectedRelation.uniquesn : null,
+            "uniquesn": this.selectedRelation.uniquesn ? this.selectedRelation.uniquesn : 0,
+            "shortDesc": this.selectedRelation.shortDesc,
             "businessUnit": this.userData.businessUnit
         };
         data.push(param);
@@ -309,7 +310,7 @@ class factoryToDispositionRelationResultController extends factoryToDispositionR
             if (e.dataField == "shortDesc") {
                 e.editorOptions.onValueChanged = function (args) {
                     $log.info('onValueChanged', args);
-                    e.row.data.operationCode = args.value;
+                    e.row.data.shortDesc = args.value;
                     self.relationDataEdited = true;
                 };
             }
@@ -382,12 +383,14 @@ class factoryToDispositionRelationResultController extends factoryToDispositionR
                     "ncStdDspToFctPk": 0,
                     "factoryCode": this.domain.selectedFactory.factoryCode,
                     "uniquesn": data[i].uniquesn,
+                    "shortDesc": data[i].shortDesc,
                     "whoModified": this.userData.loginId,
                     "dateModified": this.getCurrentDate(),
                     "businessUnit": data[i].businessUnit,
                     "origBusinessUnit": data[i].businessUnit,
                     "attachmentGrp": this.selectedRelation.attachmentGrp,
-                    "memoText": this.dispCommentNotes
+                    "memoText": this.dispCommentNotes,
+                    "textEdited": this.selectedRelation.textEdited
                 };
                 params.gFactoryDispositionRel.push(FactoryDispRel);
                 params.oldRecordKey = this.oldRecord.ncStdDspToFctPk ? this.oldRecord.ncStdDspToFctPk : 0;
@@ -426,6 +429,7 @@ class factoryToDispositionRelationResultController extends factoryToDispositionR
                         this.relationNewRecord = false;
                         this.multiSelectDispCommentFindForm = false;
                     }
+                    this.selectedRelation.textEdited = false;
                     this.factoryToDispositionRelationGridData = result.data.factoryDispositionData;
                     getGridInstance(this.gridListContainer).refresh();
                 }

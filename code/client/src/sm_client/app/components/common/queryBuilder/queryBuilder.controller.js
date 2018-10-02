@@ -1,4 +1,4 @@
-// LINT_TAG 568D226ECD860105DFB10728B85F33AC9BF93ABBA454A93BE594E19F3C3EAD5E
+// LINT_TAG C48355712EB7D3EE8054387A88440071BBB223AB6C8F46CBBE0A8DD4B92ED357
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -290,7 +290,7 @@ class QueryBuilderController extends ComponentController {
                         this.supplierField = item.id;
                     }
                     let newc = { "id": item.id,
-                             "name": this.lang[item.displayKey],
+                             "name": this.getVariMessage(item.displayKey),
                              "group": this.lang[item.groupingKey],
                              "opGroup": item.qOpGroupName
                             };

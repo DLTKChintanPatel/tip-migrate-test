@@ -32,7 +32,7 @@
                     <div class="col-md-12"> 
                         <div class="pull-right">
                             <label>{{vm.vari[0].APPLIES_TO_SPR}}</label>
-                            <div dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.appliesToSpr"></div> 
+                            <div id="appliesToSprChkBox" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.appliesToSpr"></div> 
                         </div>
                     </div>
                 </div>
@@ -40,7 +40,7 @@
                     <div class="col-md-12"> 
                         <div class="pull-right">
                             <label>{{vm.vari[0].APPLIES_TO_IP}}</label>
-                            <div dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.appliesToIp"></div> 
+                            <div id="appliesToIpChkBox" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.appliesToIp"></div> 
                         </div>
                     </div>
                 </div>
@@ -48,7 +48,7 @@
                     <div class="col-md-12"> 
                         <div class="pull-right">
                             <label>{{vm.vari[0].APPLIES_TO_CH}}</label>
-                            <div dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.appliesToCh"></div>
+                            <div id="appliesToChChkBox" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.appliesToCh"></div>
                         </div>
                     </div>
                 </div>
@@ -61,7 +61,7 @@
                     <div class="col-md-12"> 
                         <div class="pull-right">
                             <label>{{vm.vari[0].APPLIES_TO_NC}}</label>
-                            <div dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.appliesToNc"></div>
+                            <div id="appliesToNcChkBox" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.appliesToNc"></div>
                         </div>
                     </div>
                 </div>
@@ -69,7 +69,7 @@
                     <div class="col-md-12"> 
                         <div class="pull-right">
                             <label>{{vm.vari[0].APPLIES_TO_FRACAS}}</label>
-                            <div dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.appliesToFracas"></div>
+                            <div id="appliesToFracasChkBox" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.appliesToFracas"></div>
                         </div>
                     </div>
                 </div>
@@ -77,7 +77,7 @@
                     <div class="col-md-12"> 
                         <div class="pull-right">
                             <label>{{vm.vari[0].EXCLUDE_THIS_DEFECT_FROM_CALCULATIONS}}</label>
-                            <div dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.excludeFromDpm"></div>
+                            <div id="excludeFromDpmChkBox" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.excludeFromDpm"></div>
                         </div>
                     </div>
                 </div>
@@ -94,7 +94,7 @@
                             <div class="col-md-12"> 
                                 <div class="pull-right">
                                     <label>{{vm.vari[0].APPLIES_TO_SN}}</label>
-                                    <div dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.appliesToSn"></div>
+                                    <div id="appliesToSnChkBox" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.appliesToSn"></div>
                                 </div>
                             </div>
                         </div>
@@ -102,7 +102,7 @@
                             <div class="col-md-12"> 
                                 <div class="pull-right">
                                     <label>{{vm.vari[0].FORCE_CREATION_OF_FAILURE_CHAIN_TRANSACTION}}</label>
-                                    <div dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.forceFailChain"></div>
+                                    <div id="forceFailChainChkBox" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.forceFailChain"></div>
                                 </div>
                             </div>
                         </div>
@@ -110,7 +110,7 @@
                             <div class="col-md-12"> 
                                 <div class="pull-right">
                                     <label>{{vm.vari[0].FORCE_NC_CREATION}}</label>
-                                    <div dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.forceNcCreation"></div>
+                                    <div id="forceNcCreationChkBox" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.forceNcCreation"></div>
                                 </div>
                             </div>
                         </div>
@@ -118,7 +118,7 @@
                             <div class="col-md-12"> 
                                 <div class="pull-right">
                                     <label>{{vm.vari[0].DEFECT_TOWARDS_EXCESSIVE_REWORK}}</label>
-                                    <div dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' style="float:right" ng-model="vm.domain.queryData.useForExcessiveRework"></div>
+                                    <div id="useForExcessiveReworkChkBox" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' style="float:right" ng-model="vm.domain.queryData.useForExcessiveRework"></div>
                                 </div>
                             </div>
                         </div>
@@ -126,7 +126,7 @@
                             <div class="col-md-12"> 
                                 <div class="pull-right">
                                     <label>{{vm.vari[0].DEFECT_TOWARDS_EXCESSIVE_DELIDDING}}</label>
-                                    <div dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' style="float:right" ng-model="vm.domain.queryData.useForExcessiveDelidding"></div>
+                                    <div id="useForExcessiveDeliddingChkBox" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' style="float:right" ng-model="vm.domain.queryData.useForExcessiveDelidding"></div>
                                 </div>
                             </div>
                         </div>
@@ -134,7 +134,7 @@
                             <div class="col-md-12"> 
                                 <div class="pull-right">
                                     <label>{{vm.vari[0].FORCE_ENTRY_OF_COMPONENT_PARTS_FOR_DEFECTS}}</label>
-                                    <div dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' style="float:right" ng-model="vm.domain.queryData.forceCompDetails"></div>
+                                    <div id="forceCompDetailsChkBox" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' style="float:right" ng-model="vm.domain.queryData.forceCompDetails"></div>
                                 </div>
                             </div>
                         </div>
@@ -148,7 +148,7 @@
                                 <div class="col-md-12"> 
                                     <div class="pull-right">
                                         <label>{{vm.vari[0].COMPONENT}}</label>
-                                        <div dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.componentDefect"></div>
+                                        <div id="componentDefectChkBox" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.componentDefect"></div>
                                     </div>
                                 </div>
                             </div>
@@ -156,7 +156,7 @@
                                 <div class="col-md-12"> 
                                     <div class="pull-right">
                                         <label>{{vm.vari[0].ASSEMBLY}}</label>
-                                        <div dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.assembly"></div>
+                                        <div id="assemblyChkBox" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.assembly"></div>
                                     </div>
                                 </div>
                             </div>
@@ -164,7 +164,7 @@
                                 <div class="col-md-12"> 
                                     <div class="pull-right">
                                         <label>{{vm.vari[0].OPERATOR}}</label>
-                                        <div dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.operErrorDefect"></div>
+                                        <div id="operErrorDefectChkBox" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.operErrorDefect"></div>
                                     </div>
                                 </div>
                             </div>

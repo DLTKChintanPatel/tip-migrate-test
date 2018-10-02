@@ -1,4 +1,4 @@
-// LINT_TAG D30F04F29310BD034993DD61DDA262B147A46072747DA9EC794C505E7F7CE4E6
+// LINT_TAG 1FB0F0113ED6165C0483C36864BE75F50751307E3AB766AE5F0555B9194D69D9
 'use strict';
 import $log from 'hlog';
 import defectLocationToDefectRelationController from '../defectLocationToDefectRelation.controller';
@@ -34,7 +34,8 @@ class defectLocationToDefectRelationQueryController extends defectLocationToDefe
     queryDefectLocation() {
         let params = {
             businessUnit: this.userData.businessUnit,
-            defectLocation: this.queryData.defectLocation ? this.queryData.defectLocation.toUpperCase() : ""
+            defectLocation: this.queryData.defectLocation ? this.queryData.defectLocation.toUpperCase() : "",
+            defectLocDesc: this.queryData.defectLocDesc ? this.queryData.defectLocDesc : ""
         }
         this.dataService.getNcdefectLocationList(params)
             .then(data => {
@@ -66,6 +67,7 @@ class defectLocationToDefectRelationQueryController extends defectLocationToDefe
     defectLocationFindFormGridClickOK ( selectedRow ) {
         angular.element( '#defectLocationQuery' ).modal( 'hide' );
         this.queryData.defectLocation = selectedRow.defectLocation;
+        this.queryData.defectLocDesc = selectedRow.defectLocDesc;
     }
 
     //Find Form End

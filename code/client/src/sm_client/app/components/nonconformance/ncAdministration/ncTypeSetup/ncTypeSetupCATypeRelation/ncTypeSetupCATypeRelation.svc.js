@@ -1,6 +1,5 @@
-// LINT_TAG E2FA149EAACD1BF05231E458A8A5545EA56EB174D83BB630E59697BCD4D13E00
+// LINT_TAG ACCB4EDAC3C37BAAB85EF7AD6430435FCA48E2D552FAD0090DA21014D3AD4826
 'use strict';
-import $log from 'hlog';
 
 class ncTypeSetupCATypeRelationService {
     constructor (dataService) {
@@ -9,6 +8,10 @@ class ncTypeSetupCATypeRelationService {
 
     getNcTypeCaRelation (params) {
         return this.dataService.getNcTypeCaRelation( params ).then( result => result.data );
+    }
+
+    updateNcTypeCaRelation (params) {
+        return this.dataService.updateNcTypeCaRelation( params ).then( result => result.data );
     }
 
     getNcTypeSetupCaTypeRelationGridColumns ( lang ) {

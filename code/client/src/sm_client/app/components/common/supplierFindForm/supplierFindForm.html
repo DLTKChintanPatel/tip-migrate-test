@@ -126,7 +126,7 @@
                             <label for="routeCode">{{vm.vari[0].CERTIFIED}}</label>
                         </div>
                         <div class="col-sm-9">
-                            <div dx-check-box='{value: undefined}' ng-model="vm.findForm.certified"></div>
+                            <div id="certified" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.findForm.certified"></div>
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
@@ -142,7 +142,7 @@
                             <label for="routeCode">{{vm.vari[0].SUPPLIER_LIMITED_TO_TOOL_MANUFACTURING_ONLY }}</label>
                         </div>
                         <div class="col-sm-9">
-                            <div dx-check-box='{value: undefined}' ng-model="vm.findForm.mfgOnly"></div>
+                            <div id="mfgOnly" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.findForm.mfgOnly"></div>
                         </div>
                     </div>
                     <div class="row margin-btn-rows">

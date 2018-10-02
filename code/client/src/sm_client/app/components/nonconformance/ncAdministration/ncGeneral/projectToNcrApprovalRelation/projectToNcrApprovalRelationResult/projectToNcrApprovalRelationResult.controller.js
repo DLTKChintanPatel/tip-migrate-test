@@ -1,4 +1,4 @@
-// LINT_TAG 79443B3CA036A2816BA92074959BF0F8C31F44A1583D032F16888E4D0B16C37C
+// LINT_TAG AAAAEE8BFE447A44F1668A05177911923EC8960F4C0F47B9045120770B90B55B
 'use strict';
 import $log from 'hlog';
 import projectToNcrApprovalRelationController from '../projectToNcrApprovalRelation.controller';
@@ -158,7 +158,7 @@ class projectToNcrApprovalRelationResultController extends projectToNcrApprovalR
         let data = [];
         let param = {
             "ncProLogPk": 0,
-            "loginid": this.selectedRelation.loginid ? this.selectedRelation.loginid.toUpperCase() : null,
+            "loginid": this.selectedRelation.loginid ? this.selectedRelation.loginid: null,
             "businessUnit": this.userData.businessUnit
         };
         data.push(param);

@@ -1,4 +1,4 @@
-// LINT_TAG 60684A8476DE7C256BC6857560E665CD497EB938A21A9B5BAC67CC4FF913FDA5
+// LINT_TAG A146066B58D4E1CDBDCF42CA6F37941C6934DACB99700D6A9E3C8C46E05CA3F5
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -2925,7 +2925,8 @@ class ShopFloorExecutionController extends ComponentController {
         if ( minStepSn ) {
             let params = {
                 "elementId": elementIdList,
-                "moduleSn":  minStepSn
+                "moduleSn":  minStepSn,
+                "businessUnit" : this.userData.businessUnit
             };
             return this.shopFloorExecutionService.getSavedCustomElementDataForSn( params ).then( data => {
                 let message = data.message;

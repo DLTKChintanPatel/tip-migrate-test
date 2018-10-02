@@ -1,4 +1,4 @@
-// LINT_TAG B8F541E35A9372EC98385CF7BDB9AE6E510E48BAEB3B470BE6E24F8BA6D02ACD
+// LINT_TAG 87DAEF50EB0A627EE2555C596739490C6240564FE1848E8341903E67718D61B0
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -3974,6 +3974,10 @@ class DataService {
 
     findBinLocList(params) {
         return this.doPut('find/binLocationList', params);
+    }
+
+    updateNcTypeCaRelation(params) {
+        return this.doPut( 'nc/updateNcTypeCaRelation', params );
     }
 
     static factory ( $q, $http, restService ) {
