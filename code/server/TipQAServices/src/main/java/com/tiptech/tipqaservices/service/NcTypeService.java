@@ -1,4 +1,4 @@
-// LINT_TAG 9DC3F2491030A1999B102F5896C4739C1F027C18BFF268AAE557B299C9C48C85
+// LINT_TAG EF3927E84BB33126A8B7E8C6A546D22D3A6D501472F59DC076E08977073E7371
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -49,6 +49,7 @@ import com.tiptech.tipqaservices.dto.GetNcTypeToCauseCodeListRequestDTO;
 import com.tiptech.tipqaservices.dto.NcBaseDTO;
 import com.tiptech.tipqaservices.dto.NcTypeHistoryListResponseDTO;
 import com.tiptech.tipqaservices.dto.NcTypeRequestDTO;
+import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
