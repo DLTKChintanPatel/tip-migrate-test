@@ -1,4 +1,4 @@
-// LINT_TAG EF3DB54CB93DE083410F7F6285BBC58A18848BE7E46AF852D4DC8B7B1D0A01EA
+// LINT_TAG 3A76B03C99EE3D4345980D6B6066FFD7B6F39F519A299975F09B73AA6F6EB0D8
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -20,7 +20,7 @@ import ncTypeSetupVoidRevReassign from './ncTypeSetupVoidRevReassign/ncTypeSetup
 import ncTypeSetupApprovalGroup from './ncTypeSetupApprovalGroup/ncTypeSetupApprovalGroup';
 // import ncTypeSetupTaskPlanTemplate from './ncTypeSetupTaskPlanTemplate/ncTypeSetupTaskPlanTemplate';
 import ncTypeSetupCATypeRelation from './ncTypeSetupCATypeRelation/ncTypeSetupCATypeRelation';
-// import ncTypeSetupProcessReportTypeRelation from './ncTypeSetupProcessReportTypeRelation/ncTypeSetupProcessReportTypeRelation';
+import ncTypeSetupProcessReportTypeRelation from './ncTypeSetupProcessReportTypeRelation/ncTypeSetupProcessReportTypeRelation';
 import ncTypeSetupComments from './ncTypeSetupComments/ncTypeSetupComments';
 import ncTypeSetupEscalation from './ncTypeSetupEscalation/ncTypeSetupEscalation';
 import ncTypeSetupHistory from './ncTypeSetupHistory/ncTypeSetupHistory';
@@ -39,7 +39,7 @@ let nctypesetup = angular.module( 'app.nctypesetup', [
     ncTypeSetupApprovalGroup.name,
     // ncTypeSetupTaskPlanTemplate.name,
     ncTypeSetupCATypeRelation.name,
-    // ncTypeSetupProcessReportTypeRelation.name,
+    ncTypeSetupProcessReportTypeRelation.name,
     ncTypeSetupComments.name,
     ncTypeSetupEscalation.name,
     ncTypeSetupHistory.name

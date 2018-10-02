@@ -1,4 +1,4 @@
-// LINT_TAG 470BF8EE9B3D53542A5E56C772C550D6256C7DC9396C826931FAC88285292304
+// LINT_TAG F4773F589308037AABFDD0A312F9FD7359D3DED551591039398D4FFA699736C0
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -48,6 +48,8 @@ class NcTypeSetupController extends ComponentController {
         // $scope.$on( 'DELETE_SEGMENT', function ( event, arg ) {
         //     self.deleteCustomElement();
         // } );
+
+        this.getNcProcessReportTypeList();
     }
 
     // save data
@@ -113,6 +115,23 @@ class NcTypeSetupController extends ComponentController {
 
     dataModified() {
         this.domain.saveDataDisable = false;
+    }
+
+    getNcProcessReportTypeList(){
+        if(this.domain.ncType && this.domain.ncType.typeCode){
+            let params = {
+                businessUnit: this.domain.ncType.businessUnit
+            }
+            this.dataService.getNcProcessReportTypeRecordsList(params).then(data =>{
+                if(data.data.message){
+                    this.warningMessage = data.data.message;
+                    angular.element( "#warningMess" ).modal( "show" );
+                }
+                else{
+                    this.domain.processReportList = data.data.processReportList ? data.data.processReportList :  [];
+                }
+            });
+        }
     }
 }
 

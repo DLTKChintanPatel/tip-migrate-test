@@ -1,4 +1,4 @@
-// LINT_TAG 4238148168E2CC3EBED696F1C340FBC6EBCE9C329336A00BEE28A3F7A75F5A47
+// LINT_TAG 2AFD0AB65F79C50E6EB11E69FEF5257DAB4F41992C724DF71B10C45C7BAB126B
 'use strict';
 import template from './securityGroupList.html!text';
 import controller from './securityGroupList.controller';

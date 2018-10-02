@@ -1,4 +1,4 @@
-// LINT_TAG FC94240886E5C5080AFF51D7A08D4053BF3DB2914E9DDAA728D452AA6D8ACBB3
+// LINT_TAG FF3D6567E7EE169534220B3D1604933F8D098643E9CFA0964BC8FF82F75BD72F
 'use strict';
 import $log from 'hlog';
 
@@ -315,6 +315,14 @@ class ncDispositionService {
     //     return columns;
     // }
 
+    getSavedCustomElementDataForNc ( request ) {
+        return this.dataService.getSavedCustomElementDataForNc( request ).then( result => result.data );
+    }
+
+    saveCustomElementDataForNc ( request ) {
+        return this.dataService.saveCustomElementDataForNc( request ).then( result => result.data );
+    }
+
     getAllCustomElements ( params ) {
         return this.dataService.getAllCustomElements( params ).then( result => result.data );
     }
@@ -473,7 +481,7 @@ class ncDispositionService {
             return result.data
         });
     }
-
+    
     getNcDispositionManagerColumns (lang) {
         return [
             {

@@ -1,4 +1,4 @@
-// LINT_TAG 79FFFACF3B09497DC8CD8D9830F60D4CCDFB9D8BD48950B9800F07636ABD3D6B
+// LINT_TAG 3E4E66BE771E293FEC4CBF53F1C08958A44D50CD44EE06B227838DE2399F5263
 'use strict';
 import template from './accessControlModule.html!text';
 import controller from './accessControlModule.controller';

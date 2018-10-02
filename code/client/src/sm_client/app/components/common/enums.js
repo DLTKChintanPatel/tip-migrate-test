@@ -1,4 +1,4 @@
-// LINT_TAG 2AE288BBC9B63C9888F91267435EA8D069E55EDE6A5E3BEC4D58352D0B034C56
+// LINT_TAG 368905D1FB46BFB189C1F09914A55B7FBE7584CCC9C2136AE30B47E0FAFE25A6
 'use strict';
 
 class Enums {
@@ -312,6 +312,8 @@ class Enums {
         this.NC_TYPE_HISTORY_LIST_GRID_GENERIC_NAME = "ncTypeHistoryListGeneraicName";
         this.APPROVAL_GROUP_NC_TYPE_LIST_GRID_CONTAINER = "approvalGroupNcTypeListGridContainer";
         this.APPROVAL_GROUP_NC_TYPE_LIST_GRID_GENERIC_NAME = "approvalGroupNcTypeListGeneraicName";
+        this.PROCESS_REPORT_NC_TYPE_LIST_GRID_CONTAINER = "processReportNcTypeListGridContainer";
+        this.PROCESS_REPORT_NC_TYPE_LIST_GRID_GENERIC_NAME = "processReportNcTypeListGeneraicName";
 
         //Item Master
         this.ITEM_MASTER_LIST_GRID_CONTAINER = "itemMasterListGridContainer";

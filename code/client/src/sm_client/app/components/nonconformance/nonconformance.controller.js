@@ -1,4 +1,4 @@
-// LINT_TAG 8ED105547376A4B70A6AEC6A58681F569FF014DE46756D9CF1787E9DF04AD7A3
+// LINT_TAG DD5BED9144745D29AE62D54DA2DD0F8DF2EE4AFFDB2600BA5F6F6741AF77C741
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1691,6 +1691,40 @@ class NonconformanceController extends ComponentController {
                 elementToView[key] = lData[key];
             }
         }
+        elementToView.dataSourceName = 'customElementData';
+        elementToView.ngChangeEventName = "dataModified";
+        elementToView.bindValue = elementToView.elementId;
+        elementToView.bindValue2 = elementToView.elementId + 'ev2';
+        elementToView.bindValue3 = elementToView.elementId + 'ev3';
+        if ( elementToView.defaultSelectedOption ) {
+            this.customElementData[elementToView.bindValue] = elementToView.defaultSelectedOption;
+        }
+        if ( elementToView.maxLimitTc ) {
+            elementToView.minLimitTc = elementToView.minLimitTc ? elementToView.minLimitTc : 0;
+            //this.customElementData[elementToView.bindValue4] = elementToView.maxLimitTc;
+        }
+        if (elementToView.elementType === 'attachmentbarWithTextarea') {
+            elementToView.attachmentSettings = this.getAttachmentSettings();
+            elementToView.attachmentSaveEvent = ( ) => {
+                this[elementToView.ngChangeEventName]( );
+            };
+        }
+    }
+
+    getAttachmentSettings() {
+        let attachmentSetting = {
+            "isViewOnly":          false,
+            "moduleType":          "NC",
+            "canInsertAttachment": true,
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        "",
+            "attachmentGrp":       0,
+            "viewingDoc":          false
+        };
+        this.setupAttachBars(attachmentSetting);
+        return attachmentSetting
     }
 
     /**Load custom element in screen */
@@ -1698,10 +1732,13 @@ class NonconformanceController extends ComponentController {
         let params = {
             "moduleFk":  this.ncType.ncTypePk,
             "moduleRev": this.ncType.typeRev,
+            "moduleSn": this.ncRecord.ncsn,
+            "businessUnit": this.ncRecord.businessUnit,
             "moduleName": "NC",
             "screenName": this.name
         };
         // this.customDataCaptureView = [];
+        this.customElementData = {};
         if (params.moduleFk && params.moduleFk != 0 && params.moduleRev && params.moduleRev != 0) {
             return this.nonconformanceservice.getAllCustomElements(params).then(data => {
                 let message = data.message;
@@ -1723,12 +1760,191 @@ class NonconformanceController extends ComponentController {
         }
     }
 
+    /**Get custom element data from DB */
+    loadCustomElementsData ( ncLetter, ncLine ) {
+        let elementIdList = [];
+        if ( this.lookUpUIElementById ) {
+            for ( var key in this.lookUpUIElementById ) {
+                if ( this.lookUpUIElementById[key] && this.lookUpUIElementById[key].isCustomElement ) {
+                    elementIdList.push( this.lookUpUIElementById[key].elementId );
+                }
+            }
+        }
+
+        if ( this.ncRecord.ncsn ) {
+            let params = {
+                "elementId": elementIdList,
+                "ncsn":  this.ncRecord.ncsn,
+                "screenName": this.name,
+                "ncLetter": ncLetter,
+                "ncLine": ncLine
+            };
+            return this.nonconformanceservice.getSavedCustomElementDataForNc( params ).then( data => {
+                let message = data.message;
+                if ( message ) {
+                    this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                    this.displayErrorMessage( this.warningMessage );
+                } else {
+                    if ( data.customElementsData ) {
+                        this.assignCustomDataToElement( data.customElementsData );
+                    }
+                }
+            } );
+        }
+    }
+
+    /**Assign database data to element to display on screen */
+    assignCustomDataToElement ( dataFromDb ) {
+        if ( dataFromDb && dataFromDb.length > 0 ) {
+            for ( let i = 0; i < dataFromDb.length; i++ ) {
+                for ( let key in this.lookUpUIElementById ) {
+                    if ( dataFromDb[i].elementId == this.lookUpUIElementById[key].elementId ) {
+                        switch( this.lookUpUIElementById[key].elementType ) {
+                            case 'input':
+                            case 'checkbox':
+                            case 'dropdown':
+                            case 'radiogroup':
+                                this.customElementData[ dataFromDb[i].elementId ] = dataFromDb[i].textValue;
+                                break;
+                            case 'textarea':
+                            case 'attachmentbarWithTextarea':
+                                if( dataFromDb[i].textMtsn ) {
+                                    this.getMemoTextByMtsn( dataFromDb[i].textMtsn ).then( data => {
+                                        this.customElementData[ dataFromDb[i].elementId ] = data.text;
+                                        this.lookUpUIElementById[key].memoTextOriginal = angular.copy(this.customElementData[ dataFromDb[i].elementId ]);
+                                    });
+                                } else {
+                                    this.customElementData[ dataFromDb[i].elementId ] = "";
+                                }
+                                if( dataFromDb[i].attachmentGrp ) {
+                                    this.lookUpUIElementById[key].attachmentSettings.attachmentGrp = dataFromDb[i].attachmentGrp;
+                                }
+                                break;
+                            case 'number':
+                                this.customElementData[ dataFromDb[i].elementId ] = dataFromDb[i].numberValue;
+                                break;
+                            case 'date':
+                            case 'datetime':
+                                this.customElementData[ dataFromDb[i].elementId ] = this.frmtDateToDate( dataFromDb[i].dateValue );
+                                break;
+                            case 'timeControlled':
+                                this.customElementData[ dataFromDb[i].elementId] = dataFromDb[i].elapsedTime;
+                                this.customElementData[ dataFromDb[i].elementId + 'ev2'] = this.frmtDateToDate( dataFromDb[i].startTime, true );
+                                this.customElementData[ dataFromDb[i].elementId + 'ev3'] = this.frmtDateToDate( dataFromDb[i].endTime, true );
+                                break;
+                            default:
+                                break;
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    /**Return memotext for mtsn*/
+    getMemoTextByMtsn( mtsn ) {
+        let ncParams = {
+            "businessUnit": this.userData.businessUnit,
+            "moduleType":   'NC',
+            "rStatus":      'A',
+            "mtsn":         mtsn
+        };
+        return this.dataService.getMemoText( ncParams ).then( data => {
+            if ( data.data ) {
+                return data.data;
+            }
+        } );
+    }
+    
+    /**Save custom element data in DB*/
+    saveCustomElementsData ( ncLetter, ncLine ) {
+        let dataToSave = this.createCustomElemenetDataDto();
+        if(this.ncRecord.ncsn) {
+            let params = {
+                "customElementsData": dataToSave,
+                "loginId":            this.userData.loginId,
+                "businessUnit":       this.userData.businessUnit,
+                "ncsn":               this.ncRecord.ncsn,
+                "screenName":         this.name,
+                "ncLetter": ncLetter,
+                "ncLine": ncLine
+            };
+            this.nonconformanceservice.saveCustomElementDataForNc( params ).then( data => {
+                let message = data.message;
+                if ( message ) {
+                    this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                    this.displayErrorMessage(this.warningMessage);
+                }
+            } );
+        }
+    }
+
+    /**Creat custom element data dto for save request*/
+    createCustomElemenetDataDto () {
+        let customElementDataDTO = [];
+        if ( this.customElementData ) {
+            //TODO: Time duration element for NC
+            for ( var key in this.customElementData ) {
+                if( key.includes('ev2') && !this.customElementData[key.replace('ev2','')]) {
+                    let newKey = key.replace('ev2','');
+                    this.customElementData[newKey] = "";
+                }
+                if( key.includes('ev3') && !this.customElementData[key.replace('ev3','')]) {
+                    let newKey = key.replace('ev3','');
+                    this.customElementData[newKey] = "";
+                }
+            }
+            for ( var key in this.customElementData ) {
+                if(!key.includes('ev2') && !key.includes('ev3')) {
+                    let data = {};
+                    data.elementId = key;
+                    data.guiElementsFk = this.lookUpUIElementById[key].guiElementsPk;
+                    switch( this.lookUpUIElementById[key].elementType ) {
+                        case 'input':
+                        case 'checkbox':
+                        case 'dropdown':
+                        case 'radiogroup':
+                            data.textValue = this.customElementData[key];
+                            break;
+                        case 'textarea':
+                        case 'attachmentbarWithTextarea':
+                            data.memoText = this.customElementData[key];
+                            if(data.memoText != this.lookUpUIElementById[key].memoTextOriginal){
+                                data.isMemoTextChanged = true;
+                            }
+                            if( this.lookUpUIElementById[key].attachmentSettings && this.lookUpUIElementById[key].attachmentSettings.attachmentGrp ){
+                                data.attachmentGrp = this.lookUpUIElementById[key].attachmentSettings.attachmentGrp
+                            }
+                            break;
+                        case 'number':
+                            data.numberValue = Number( this.customElementData[key] );
+                            break;
+                        case 'date':
+                        case 'datetime':
+                            data.dateValue = this.customElementData[key]? this.frmtDateDetailedToDate( this.customElementData[key], true ) : null;
+                            break;
+                        case 'timeControlled'://TODO
+                            // data.startTime = this.customElementData[key + 'ev2']? this.frmtDateDetailedToDate( this.customElementData[key + 'ev2'], true ) : null;
+                            // data.endTime = this.customElementData[key + 'ev3']? this.frmtDateDetailedToDate( this.customElementData[key + 'ev3'], true ) : null;
+                            // data.elapsedTime = this.customElementData[key]? this.frmtDateDetailedToDate( this.customElementData[key], true ) : null;
+                            break;
+                        default:
+                            break;
+                    }
+                    customElementDataDTO.push( data );
+                }
+            }
+        }
+        return customElementDataDTO;
+    }
+
+
     /**Save screen to custom elements relation in database */
     updateRecordsToElementsRelation ( ) {
-        let uiElementsPks = {};
+        let elementIds = {};
         for ( let element in this.lookUpUIElementById) {
             if( this.lookUpUIElementById[element].isCustomElement ) {
-                uiElementsPks[this.lookUpUIElementById[element].guiElementsPk] = this.lookUpUIElementById[element].isRequired ? "T" : "F";
+                elementIds[this.lookUpUIElementById[element].elementId] = this.lookUpUIElementById[element].isRequired ? "T" : "F";
             }
         }
         if ( this.hasCustomElement && this.isCustomElementUpdated ) {
@@ -1738,7 +1954,7 @@ class NonconformanceController extends ComponentController {
                 "moduleRev":         this.ncType.typeRev,
                 "moduleName":        "NC",
                 "loginId":           this.userData.loginId,
-                "uiElementsPks":     uiElementsPks,
+                "elementIds":        elementIds,
                 "screenName":        this.name,
                 "businessUnit":      this.userData.businessUnit
             };

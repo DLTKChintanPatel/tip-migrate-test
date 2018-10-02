@@ -1,6 +1,9 @@
+// LINT_TAG 2B664A1132C3D8F1DFE7D5A9737BF805A236CBFD2EC8B8A65409A97FA5FCE9FA
 'use strict';
 import $log from 'hlog';
 import ncTypeSetupController from '../ncTypeSetup.controller';
+import GridController from '../../../../grid/grid.controller';
+import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, gridGetRowIndexByKey, gridDeleteRow } from '../../../../grid/grid.controller';
 
 class ncTypeSetupProcessReportTypeRelationController extends ncTypeSetupController {
     constructor(ncTypeSetupProcessReportTypeRelationService, dataService, $state, nctypesetupdomain, $stateParams, $q, $scope, $timeout){
@@ -12,7 +15,448 @@ class ncTypeSetupProcessReportTypeRelationController extends ncTypeSetupControll
         this.ncTypeSetupProcessReportTypeRelationService = ncTypeSetupProcessReportTypeRelationService;
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
+
+        this.processReportNcTypeListGridContainer = this.enums.APPROVAL_GROUP_NC_TYPE_LIST_GRID_CONTAINER;
+        this.processReportNcTypeListGenericName = this.enums.APPROVAL_GROUP_NC_TYPE_LIST_GRID_GENERIC_NAME;
+        this.processReportNcTypeList = [];
+        this.processReportNcTypeListGridConfig = null;
+        this.selectedRelationIndex = 0;
+        this.newRecIndex = 0;
+        this.isGridDataModified = false;
+
+        let self = this;
+
+        $scope.$on( 'LANGUAGE_READY', function () {
+            self.vari = self.dataService.returnLanguage();
+            self.processReportNcTypeListGridConfig = self.approvalGetGridConfig( self );
+        } );
+
+        $scope.$on( 'RECORD_CHANGED', function ( event, arg ) {
+            self.selectedRelationIndex = 0;
+            self.newRecIndex = 0;
+            self.isGridDataModified = false;
+            self.loadGridData(self.domain.ncType);
+        } );
+
+        $scope.$on( 'CANCEL_DATA', function ( event, arg ) {
+            self.selectedRelationIndex = 0;
+            self.newRecIndex = 0;
+            self.isGridDataModified = false;
+            self.loadGridData(self.domain.ncType);
+        } );
+
+        $scope.$on( 'SAVE_DATA', function ( event, arg ) {
+            self.selectedRelationIndex = 0;
+            self.newRecIndex = 0;
+            self.isGridDataModified = false;
+            self.loadGridData(self.domain.ncType);
+        } );
+        
+
+        this.loadGridData();
     }
+
+    loadGridData(){
+        let self = this;
+        this.dataLoading = true;
+        this.manageScreenAccess();
+        this.getProcReportTypeListData();
+        setTimeout( function () {
+            self.dataLoading = false;
+        }, 300 );
+        if ( this.vari ) {
+            this.processReportNcTypeListGridConfig = this.procReportGetGridConfig( this );
+        } 
+    }
+
+    manageScreenAccess(){
+        this.isScreenReadOnlyGrid = false;
+        this.gridCanEdit = !this.isScreenReadOnlyGrid;
+        if(this.userData.businessUnit != this.domain.ncType.businessUnit){
+            this.isScreenReadOnlyGrid = true;
+            this.gridCanEdit = !this.isScreenReadOnlyGrid
+        }
+    }
+
+    getProcReportTypeListData(){
+        if(this.domain.ncType && this.domain.ncType.typeCode){
+            let params ={
+                typeCode:       this.domain.ncType.typeCode,
+                businessUnit:   this.domain.ncType.businessUnit
+            }
+            this.ncTypeSetupProcessReportTypeRelationService.getNcTypeToNcProcessReportType(params).then(data =>{
+                if(data.message){
+                    this.warningMessage = data.message
+                    angular.element("#warningMess").modal("show");
+                }
+                else{
+                    this.ncTypeToNcProcessReportList = data.ncTypeToNcProcessReportList ? data.ncTypeToNcProcessReportList : [];
+                    this.orignalGridData = angular.copy(this.ncTypeToNcProcessReportList);
+                }
+            })
+        }
+    }
+
+    procReportGetGridConfig(self){
+        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
+        gridConfig.columns = this.getNcTypeToProcReportListColumn( this.vari[0]);
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+        gridConfig.export = {
+            "enabled": true
+        };
+        gridConfig.paging = {
+            "enabled": false
+        };
+        gridConfig.scrolling = {
+            "mode": "virtual"
+        };
+        gridConfig.height = 500;
+        gridConfig.pageSize = 10;
+        gridConfig.bindingOptions = {
+            "dataSource": 'vm.results',
+        };
+        gridConfig.editing = {
+            "mode": 'cell',
+            "allowUpdating": this.gridCanEdit,
+            // "allowDeleting": this.gridCanEdit,
+            // "allowAdding":   this.gridCanEdit,
+        };
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = ( e ) => {
+            $log.info( 'onContentReady', e );
+            superOnContentReady(e); 
+            var dataGrid = getGridInstance( self.processReportNcTypeListGridContainer );
+            var keys = dataGrid.getSelectedRowKeys();
+            if ( keys.length == 0 && !this.newRecIndex) {
+                self.selectedRelationIndex = 0;
+                e.component.selectRowsByIndexes( 0 );
+            } else {
+                e.component.selectRowsByIndexes(this.newRecIndex);
+            }
+        };
+        let superCustomizeColumns = gridConfig.customizeColumns;
+        gridConfig.customizeColumns = ( columns, refreshColumnOnly ) => {
+            superCustomizeColumns( columns );
+            if ( refreshColumnOnly ) {
+                return;
+            }
+            $.each( columns, function ( index, col ) {
+                if(col.dataField === 'ncRptType'){
+                    col.lookup = {
+                        "dataSource": self.domain.processReportList,
+                        "valueExpr": 'ncRptType',
+                        "displayExpr": 'ncRptType'
+                    };
+                }
+            } );
+        };
+        gridConfig.onEditorPreparing = ( e ) => {
+            $log.info( 'onEditorPreparing', e );
+            // if ( e.parentType == 'dataRow' ) {
+                if ( e.dataField == 'ncRptType' ) {
+                    e.editorElement.addClass( "uppercase" );
+                    e.editorOptions.maxLength = 20;
+                    self.columnValueChanged(e, "ncRptType");
+                }
+            // }
+        };
+        gridConfig.onEditingStart = (e) => {
+            $log.info('onEditingStart', e);
+            let index = self.ncTypeToNcProcessReportList.indexOf(e.data);
+            if (index != self.selectedRelationIndex || this.domain.ncType.businessUnit != this.userData.businessUnit) {
+                e.cancel = true;
+            }
+        };
+        gridConfig.onCellClick = (e) => {
+            $log.info('onCellClick', e);
+            if (e.data && (e.data.businessUnit != self.userData.businessUnit ) ) {
+                self.disableDeleteButton = true;
+                e.component.columnOption("ncRptType", "allowEditing", false);
+            } else {
+                self.disableDeleteButton = false;
+                e.component.columnOption("ncRptType", "allowEditing", true);
+            }
+            // if ( self.isGridDataModified == false) {
+            //     self.newRecIndex = self.ncTypeToNcProcessReportList.indexOf(e.data);
+            //     e.component.selectRowsByIndexes(self.newRecIndex);
+            // } else {
+            //     e.cancel = true;
+            // }
+            // self.selectedRelationCopy = angular.copy(self.selectedRelation);
+
+        }
+        gridConfig.onSelectionChanged = ( e ) => {
+            $log.info( 'onSelectionChanged', e );
+            if (self.isGridDataModified == false) {
+                let data =  e.selectedRowsData.length > 0? e.selectedRowsData[0] : null;
+                if(data){
+                    self.selectedRelationIndex = self.ncTypeToNcProcessReportList.indexOf(data);
+                }
+                else{
+                    self.selectedRelationIndex = self.ncTypeToNcProcessReportList.length-1;
+                }
+            } else {
+                e.component.selectRowsByIndexes(self.selectedRelationIndex);
+            }
+        };
+        gridConfig.onRowUpdating = ( e ) => {
+            if ( e.newData.ncRptType ) {
+                e.newData.ncRptType = e.newData.ncRptType ? e.newData.ncRptType.toUpperCase() : null;
+            }
+        };
+        gridConfig.onRowRemoving = ( e ) => {
+            $log.info( 'onRowRemoving', e );
+            // if ( this.itemMasterRecord.businessUnit != this.userData.businessUnit ) {
+            //     e.cancel = true;
+            // } else {
+                let defer = $.Deferred();
+                this.deleteRow( e.data, defer, e);
+                e.cancel = defer.promise();
+            // }
+        };
+        gridConfig.stateStoring = initGridStateStoring( self, self.processReportNcTypeListGridContainer, self.processReportNcTypeListGenericName );
+        gridConfig.onToolbarPreparing = ( e ) => {
+            getToolBarConfig( e, self, self.processReportNcTypeListGridContainer, self.processReportNcTypeListGenericName, self.gridConfigList, self.vari[0], self.qyeryButton );
+            //Add pivot grid button
+            activatePivotGrid( e, self.vari[0], self.pivotGridConfig, self.processReportNcTypeList );
+        };
+        return gridConfig;
+    }
+
+    getNcTypeToProcReportListColumn(lang){
+        let columns = [
+            {
+                alignment: 'center',
+                dataField: 'ncRptType',
+                "allowEditing": true,
+                caption: lang.REPORT_SETUP_TYPE,
+            },
+            {
+                alignment: 'center',
+                dataField: 'ncRptIntExt',
+                "allowEditing": false,
+                caption: lang.NC_RPT_INT_EXT,
+                cssClass: 'readonly'
+            },
+            {
+                alignment: 'center',
+                dataField: 'allowReportNew',
+                "allowEditing": false,
+                caption: lang.APPLY_TO_NEW,
+                cssClass: 'readonly'
+            },
+            {
+                alignment: 'center',
+                dataField: 'allowReportSpr',
+                caption: lang.APPLY_TO_SPR,
+                "allowEditing": false,
+                cssClass: 'readonly'
+            },
+            {
+                alignment: 'center',
+                dataField: 'ncRptIntWpd',
+                caption: lang.APPLY_TO_WPD,
+                "allowEditing": false,
+                cssClass: 'readonly'
+            },
+            {
+                alignment: 'center',
+                dataField: 'ncRptIntWca',
+                caption: lang.APPLY_TO_WCA,
+                "allowEditing": false,
+                cssClass: 'readonly'
+            },
+            {
+                alignment: 'center',
+                dataField: 'ncRptIntWd',
+                caption: lang.APPLY_TO_WD,
+                "allowEditing": false,
+                cssClass: 'readonly'
+            },
+            {
+                alignment: 'center',
+                dataField: 'ncRptIntWa',
+                caption: lang.APPLY_TO_WA,
+                "allowEditing": false,
+                cssClass: 'readonly'
+            },
+            {
+                alignment: 'center',
+                dataField: 'ncRptIntWcl',
+                caption: lang.APPLY_TO_WCL,
+                "allowEditing": false,
+                cssClass: 'readonly'
+            },
+            {
+                alignment: 'center',
+                dataField: 'ncRptIntCls',
+                caption: lang.APPLY_TO_CLS,
+                "allowEditing": false,
+                cssClass: 'readonly'
+            },
+            {
+                alignment: 'center',
+                dataField: 'ncRptIntVd',
+                caption: lang.APPLY_TO_VD,
+                "allowEditing": false,
+                cssClass: 'readonly'
+            },
+            {
+                alignment: 'center',
+                dataField: 'dateModified',
+                "allowEditing": false,
+                caption: lang.DATE_MODIFIED,
+                dataType: "date",
+                cssClass: 'readonly'
+            },
+            {
+                alignment: 'center',
+                dataField: 'whoModified',
+                "allowEditing": false,
+                caption: lang.WHO_MODIFIED,
+                cssClass: 'readonly'
+            },
+        ];
+        return columns;
+    }
+
+    columnValueChanged(e, fieldName){
+        let self = this;
+        e.editorOptions.onValueChanged = function (args) {
+            $log.info('onValueChanged', args);
+            e.row.data[fieldName] = args.value;
+            e.row.data.isEdited = "T";
+            self.dataChangedInGrid();
+        };
+    }
+
+    dataChangedInGrid () {
+        if ( !this.dataLoading && !this.isScreenReadOnlyGrid ) {
+            this.isGridDataModified = true;
+        }
+    }
+
+    cancelChange(){
+        this.ncTypeToNcProcessReportList = angular.copy(this.orignalGridData);
+        getGridInstance(this.processReportNcTypeListGridContainer).refresh();
+        this.isGridDataModified = false;
+    }
+
+    addRow(){
+        let row ={            
+            "ncTypeRptTypeRelPk":        0,
+            "ncType":                   this.domain.ncType.typeCode,
+            "ncRptType":                "",
+            "businessUnit":             this.domain.ncType.businessUnit,
+            "allowReportNew":           "F",
+            "allowReportSpr":           "F",
+            "allowReportWca":           "F",
+            "allowReportWcl":           "F",
+            "allowReportWd":            "F",
+            "allowReportWpd":           "F",
+            "allowReportWa":            "F",
+            "allowReportCls":           "F",
+            "allowReportVd":            "F"
+        }
+        this.ncTypeToNcProcessReportList.push(row);
+        this.selectedRelationIndex = this.ncTypeToNcProcessReportList.length - 1;
+        this.newRecIndex = this.selectedRelationIndex;
+        let dataGrid = getGridInstance(this.processReportNcTypeListGridContainer);
+        dataGrid.selectRowsByIndexes(this.selectedRelationIndex);
+        this.dataChangedInGrid();
+
+    }
+
+    saveData () {
+        let error = false;
+        for(let i = 0;i<this.ncTypeToNcProcessReportList.length;i++){
+            if(!this.ncTypeToNcProcessReportList[i].ncRptType){
+                this.warningMessage = this.vari[0].PLEASE_ENTER_REPORT_SETUP_TYPE
+                angular.element( "#warningMess" ).modal( "show" );
+                error = true;
+                break;
+            }
+        }
+        if(!error){
+            for(let i = 0;i<this.ncTypeToNcProcessReportList.length && !error;i++){
+                for(let j =0;j<this.orignalGridData.length && this.ncTypeToNcProcessReportList[i].isEdited == "T" && !error;j++){
+                    if( this.orignalGridData[j].ncRptType == this.ncTypeToNcProcessReportList[i].ncRptType){
+                        this.warningMessage = this.vari[0].DUPLICATE_NC_TYPE_TO_PROCESS_TYPE_EXIST;
+                        angular.element( "#warningMess" ).modal( "show" );
+                        error = true;
+                        break;
+                    }
+                }
+            }
+        }
+        if(!error){
+            let params = {
+                ncTypeToNcProcessTypeList: this.ncTypeToNcProcessReportList,
+                businessUnit: this.domain.ncType.businessUnit,
+                typeCode: this.domain.ncType.typeCode
+            };
+            this.ncTypeSetupProcessReportTypeRelationService.createOrUpdateNcProcReportType( params ).then( data =>{
+                $log.info( 'Received: ', data );
+                if ( data.message ) {
+                    if ( data.message == "RELATION_EXIST" ) {
+                        this.warningMessage = this.vari[0].DUPLICATE_NC_TYPE_TO_PROCESS_TYPE_EXIST;
+                    }
+                    else{
+                        this.warningMessage = data.message;
+                    }
+                    angular.element( "#warningMess" ).modal( "show" );
+                } else {
+                    this.getProcReportTypeListData();
+                    getGridInstance( this.processReportNcTypeListGridContainer ).refresh();
+                    this.isGridDataModified = false;
+                }
+            } );
+        }
+    }
+
+    deleteData () {
+        let dataGrid = getGridInstance( this.processReportNcTypeListGridContainer );
+        let selectedRows = dataGrid.getSelectedRowsData();
+        if ( selectedRows ) {
+            let rowKeys = dataGrid.getSelectedRowKeys();
+            let self = this;
+            angular.forEach( rowKeys, ( row ) => {
+                $log.info( 'clickDelete row', row );
+                let rIndex = gridGetRowIndexByKey( self.processReportNcTypeListGridContainer, row );
+                gridDeleteRow( self.processReportNcTypeListGridContainer, rIndex );
+            } );
+        }
+    }
+
+    deleteRow ( row, defer, e) {
+        if ( row ) {
+            let provReportTypeArray = [];
+            row.isDelete = "T";
+            provReportTypeArray.push(row);
+            let params = {
+                ncTypeToNcProcessTypeList: provReportTypeArray,
+                businessUnit: this.domain.ncType.businessUnit,
+                typeCode: this.domain.ncType.typeCode
+            };
+            this.ncTypeSetupProcessReportTypeRelationService.createOrUpdateNcProcReportType( params ).then( data =>{
+                if ( data.message ) {
+                    this.warningMessage = data.message;
+                    angular.element( "#warningMess" ).modal( "show" );
+                    defer.reject( this.warningMessage );
+                    e.cancel();
+                } else {
+                    defer.resolve();
+                    this.orignalGridData.splice( gridGetRowIndexByKey( this.processReportNcTypeListGridContainer, row), 1 );
+                }
+            } );
+        } else {
+            defer.reject();
+            e.cancel();
+        }
+    }
+
+
 }
 
 export default ncTypeSetupProcessReportTypeRelationController;

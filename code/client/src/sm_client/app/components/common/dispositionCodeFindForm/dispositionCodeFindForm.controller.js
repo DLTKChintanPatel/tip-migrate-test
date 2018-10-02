@@ -1,3 +1,4 @@
+// LINT_TAG D70844C47A0ACED2502FFD09ADD5B0A28D323BACC075D72D3076D7FC6F84994E
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -181,7 +182,7 @@ class DispositionCodeFindFormController{
     }
 
     dispositionCodeGridClickOK(){
-        parentScope.dispositionCodeFindFormGridClickOK(this.dispositionCodeRowData);;
+        parentScope.dispositionCodeFindFormGridClickOK(this.dispositionCodeRowData);
     }
 
     dispositionCodeGridClickCancel(){

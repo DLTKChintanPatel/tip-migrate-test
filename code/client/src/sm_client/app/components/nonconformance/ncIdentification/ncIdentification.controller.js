@@ -1,4 +1,4 @@
-// LINT_TAG 416F9CB2590EBF887EAEE1F6D16B4AA3A683DF7CC3AE9A69C64DF4E00E3C80DF
+// LINT_TAG 4E0E4B8BC18AFF2D5F8B6220A7B0EC0C98ED183B1763AD66A524B2FB1200690C
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -526,7 +526,10 @@ class NcIdentificationController extends NonconformanceController {
                         if ( message ) {
                             this.handleValidationErrors( message );
                         } else {
-                            this.getNcRecordInfo( data );
+                            this.getNcRecordInfo( data ).then(ncUpdate => {
+                                //Can not save cutom element data without NCSN
+                                this.saveCustomElementsData();
+                            });
                             super.ncDataWasSaved ();
                             if(this.domain.isShopFloorNc){
                                 this.$scope.$emit('UPDATE_STEP_NC_STATUS');
@@ -548,7 +551,7 @@ class NcIdentificationController extends NonconformanceController {
             "securityGroups": this.userData.securityGroups
         };
 
-        this.ncIdentificationService.getNcRecord( reqParams )
+        return this.ncIdentificationService.getNcRecord( reqParams )
             .then( ncData => {
                 if ( ncData.message ) {
                     this.warningMessage = ncData.message;
@@ -657,10 +660,10 @@ class NcIdentificationController extends NonconformanceController {
     isElementValid ( element ) {
         $log.info( "isElementValid" );
         if ( element.isRequired && 
-            ( 
-                (element.elementType !== 'number' && this.isNullOrEmpty( this.ncRecord[element.id] )) || 
+            ( (element.isCustomElement && this.isNullOrEmpty( this.customElementData[element.bindValue] )) ||
+                (!element.isCustomElement && element.elementType !== 'number' && this.isNullOrEmpty( this.ncRecord[element.id] )) || 
                 ( 
-                    element.elementType == 'number' && 
+                    !element.isCustomElement && element.elementType == 'number' && 
                     (
                         ((element.minimum == null || element.minimum == undefined) && this.ncRecord[element.bindValue] <= 0) || 
                         (typeof element.minimum === 'number' && this.ncRecord[element.bindValue] < element.minimum)
@@ -1031,7 +1034,7 @@ class NcIdentificationController extends NonconformanceController {
                             }
                         }
                     }
-                    if ( !userCanEdit || ( self.userData.restrictSupplier && !self.isSameLoginIdOrValidApprGrpMember( self.userData.loginId, self.ncRecord.ncWhoResp, self.enums.MODULE_NAME.NC ) ) ) {
+                    if ( !userCanEdit || !this.canEditThisStatus || ( self.userData.restrictSupplier && !self.isSameLoginIdOrValidApprGrpMember( self.userData.loginId, self.ncRecord.ncWhoResp, self.enums.MODULE_NAME.NC ) ) ) {
                         this.setScreenViewOnly();
                     }
                 }
@@ -1039,6 +1042,7 @@ class NcIdentificationController extends NonconformanceController {
                 if( this.isFromNcUIConfig ) {
                     this.uiConfigSetup(); //Only for NcType maintenance
                 }
+                this.loadCustomElementsData();
                 this.updateViews();
             } );
         });
