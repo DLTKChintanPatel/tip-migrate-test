@@ -1,4 +1,4 @@
-// LINT_TAG 7E6A6DE717146B93ED089EEE018F501E359B9AC1CC8EC4D9DB87F01E108276E0
+// LINT_TAG 33E894531A0FC1F513864B7F96B8CD613C6A1DC8C06CAA8B5B9ADC988B98870D
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAgeHours;
@@ -215,9 +215,9 @@ public class NonconformanceGeneralDAO extends BaseDAO{
         }
         if (!StringHelper.isNullorEmpty(defectLocDesc)) {
             if(defectLocDesc.contains("%") || defectLocDesc.contains(" ")){
-                sql.append(" WHERE DEFECT_LOC_DESC LIKE :defectLocDesc \n");
+                sql.append(" AND DEFECT_LOC_DESC LIKE :defectLocDesc \n");
             }else{
-                sql.append(" WHERE DEFECT_LOC_DESC = :defectLocDesc \n");
+                sql.append(" AND DEFECT_LOC_DESC = :defectLocDesc \n");
             }
         }
         sql.append(" AND (BUSINESS_UNIT IN :businessUnit) \n");
@@ -434,9 +434,9 @@ public class NonconformanceGeneralDAO extends BaseDAO{
         }
         if (!StringHelper.isNullorEmpty(defLongDesc)) {
             if(defLongDesc.contains("%") || defLongDesc.contains(" ")){
-                sql.append(" WHERE DEFECT_CODE LIKE :defLongDesc \n");
+                sql.append(" AND DEF_LONG_DESC LIKE :defLongDesc \n");
             }else{
-                sql.append(" WHERE DEFECT_CODE = :defLongDesc \n");
+                sql.append(" AND DEF_LONG_DESC = :defLongDesc \n");
             }
         }
         sql.append(" AND (BUSINESS_UNIT IN :businessUnit) \n");
