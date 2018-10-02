@@ -5315,3 +5315,6 @@ PRINT_CREATED_NC = Do you wish to print a list of the Nonconformances created du
 FIND_SECURITY_GROUP = Find Security Group
 EDITS_DO_NOT_IMPACT_HISTORY = Note: Edits to This Screen Do Not Impact History Tab
 CA_TYPES_ACT_AS_NC_FILTER = CA Types added below will function as a filter, and only those types added will be available to be created from an NC document of this type.
+INVALID_DISPOSITION = Please enter a valid Disposition Code before continuing
+INVALID_TASK_PLAN_TEMPLATE = Please enter a valid Task Plan Template
+DUPLICATE_RECORD = A duplicate record exists. Please re-enter.

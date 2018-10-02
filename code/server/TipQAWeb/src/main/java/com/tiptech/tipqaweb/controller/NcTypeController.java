@@ -1,4 +1,4 @@
-// LINT_TAG AC67AF5CE7DE7A2D6771074A6FBD558951DAC2F7E74645DD6C0E1FB757301768
+// LINT_TAG 4EDD5ADCEC27789D4B84232A5B5B2AB0D1C5C331D5BF11741CF3F81F839F9432
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -13,8 +13,11 @@ import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.CreateOrUpdateNcApprovalGroupRequestDTO;
 import com.tiptech.tipqaservices.dto.GetApprovalGroupByNcTypeListRequestDTO;
 import com.tiptech.tipqaservices.dto.GetDispositionCodeListResponseDTO;
+import com.tiptech.tipqaservices.dto.GetTaskPlanTemplateListForNcTypeRequestDTO;
+import com.tiptech.tipqaservices.dto.GetTaskPlanTemplateListForNcTypeResponseDTO;
 import com.tiptech.tipqaservices.dto.NcTypeHistoryListResponseDTO;
 import com.tiptech.tipqaservices.dto.NcTypeRequestDTO;
+import com.tiptech.tipqaservices.dto.UpdateTaskPlanTemplateListForNcTypeRequestDTO;
 import com.tiptech.tipqaservices.service.NcTypeService;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -96,7 +99,39 @@ public class NcTypeController {
         }
         return response;
     }
-
+    
+    @RequestMapping(value = "nc/getTaskPlanTemplateListForNcType", method = RequestMethod.PUT)
+    public @ResponseBody GetTaskPlanTemplateListForNcTypeResponseDTO getTaskPlanTemplateListForNcType(@RequestBody GetTaskPlanTemplateListForNcTypeRequestDTO aRequest) {
+        GetTaskPlanTemplateListForNcTypeResponseDTO response = null;
+        try {
+            if (aRequest != null && aRequest.validate()) {
+                response = ncTypeService.getTaskPlanTemplateListForNcType(aRequest);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new GetTaskPlanTemplateListForNcTypeResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "nc/updateTaskPlanTemplateListForNcType", method = RequestMethod.PUT)
+    public @ResponseBody BaseDTO updateTaskPlanTemplateListForNcType(@RequestBody UpdateTaskPlanTemplateListForNcTypeRequestDTO aRequest) {
+        BaseDTO response = null;
+        try {
+            if (aRequest != null && aRequest.validate()) {
+                response = ncTypeService.updateTaskPlanTemplateListForNcType(aRequest);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new BaseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
     @RequestMapping(value = "nc/getNcTypeCaRelation", method = RequestMethod.PUT)
     public @ResponseBody NcTypeCaRelationResponseDTO getNcTypeCaRelation(@RequestBody NcTypeCaRelationRequestDTO aRequest) {
         NcTypeCaRelationResponseDTO response = null;

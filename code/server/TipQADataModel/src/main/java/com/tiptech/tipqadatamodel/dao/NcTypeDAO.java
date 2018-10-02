@@ -1,4 +1,4 @@
-// LINT_TAG ACEAB95204DBFF2DA62D17139475BB7E7097914E62DF86BB83718DB8CFC251D2
+// LINT_TAG 87D450FCE6726617C1A6CB9613FAF569BC4E6EC5E8394D1C8854F2336D0AE646
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,8 +8,9 @@ package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.NcApprovals;
 import com.tiptech.tipqadatamodel.domain.NcType;
-import com.tiptech.tipqadatamodel.domain.NcTypeCaTypeRel;
 import com.tiptech.tipqadatamodel.domain.NcTypeHist;
+import com.tiptech.tipqadatamodel.domain.NcTypeTaskPlanTemplate;
+import com.tiptech.tipqadatamodel.dto.TaskPlanTemplateForNcTypeDTO;
 import com.tiptech.tipqadatamodel.dto.caRelationDTO;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
@@ -19,6 +20,7 @@ import org.apache.logging.log4j.Level;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
+import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
@@ -132,6 +134,35 @@ public class NcTypeDAO extends BaseDAO {
         return ncApprovalsList;
     }
     
+    public List<TaskPlanTemplateForNcTypeDTO> getTaskPlanTemplateListForNcType(String typeCode, List<String> businessUnits){
+        StringBuilder sql = new StringBuilder(2048);
+        
+        sql.append("SELECT TE.NC_TYPE_TASK_PLAN_TEMPLATE_PK, TE.NC_TYPE, TE.TEMPLATE_NAME, TE.DISPOSITION, TE.BUSINESS_UNIT, TU.WHO_MODIFIED, TU.DATE_MODIFIED");
+        sql.append(" FROM NC_TYPE_TASK_PLAN_TEMPLATE TE LEFT JOIN NC_TASK_PLAN_TEMPLATE_UPPER TU ON TE.TEMPLATE_NAME = TU.TEMPLATE_NAME");
+        sql.append(" WHERE TE.NC_TYPE = :ncType AND TE.BUSINESS_UNIT IN (:businessUnits)");
+        
+        Session session = sessionFactory.getCurrentSession();
+        List<TaskPlanTemplateForNcTypeDTO> response = new ArrayList<>();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameter("ncType", typeCode);
+        query.setParameterList("businessUnits", businessUnits);
+        
+        List<Object[]> relations = query.list();
+        for(Object[] relation : relations) {
+            TaskPlanTemplateForNcTypeDTO dto = new TaskPlanTemplateForNcTypeDTO();
+            dto.setNcTypeTaskPlanTemplatePk((Long)relation[0]);
+            dto.setNcType((String)relation[1]);
+            dto.setTemplateName((String)relation[2]);
+            dto.setDisposition((String)relation[3]);
+            dto.setBusinessUnit((String)relation[4]);
+            dto.setWhoModified((String)relation[5]);
+            dto.setDateModified((Date)relation[6]);
+            response.add(dto);
+        }
+        
+        return response;
+    }
+    
     public void updateSaveNcApproval(NcApprovals ncApproval, Boolean isNewRecord) throws Exception{
         Transaction tx = null;
         Session session = sessionFactory.openSession();
@@ -175,6 +206,65 @@ public class NcTypeDAO extends BaseDAO {
         }
     }
     
+    public void updateSaveTaskPlanTemplateRelation(TaskPlanTemplateForNcTypeDTO relation, Boolean isNewRecord) throws Exception{
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+
+            if(isNewRecord){
+                NcTypeTaskPlanTemplate actualRelation = new NcTypeTaskPlanTemplate();
+                actualRelation.setNcTypeTaskPlanTemplatePk(0);
+                actualRelation.setNcType(relation.getNcType());
+                actualRelation.setDisposition(relation.getDisposition());
+                actualRelation.setTemplateName(relation.getTemplateName());
+                actualRelation.setBusinessUnit(relation.getBusinessUnit());
+                session.save(actualRelation);
+            }
+            else{
+                Criteria cr = session.createCriteria(NcTypeTaskPlanTemplate.class);
+                cr.add(Restrictions.eq("ncTypeTaskPlanTemplatePk", relation.getNcTypeTaskPlanTemplatePk()));
+                NcTypeTaskPlanTemplate actualRelation = (NcTypeTaskPlanTemplate) cr.uniqueResult(); 
+                if(actualRelation != null) {
+                    actualRelation.setDisposition(relation.getDisposition());
+                    actualRelation.setTemplateName(relation.getTemplateName());
+                    session.update(actualRelation);
+                }
+            }
+
+            tx.commit();
+            session.close();
+        } catch (Exception e) {
+            if (tx != null) { 
+                tx.rollback();
+            }
+            session.close();
+            throw e;
+        }
+    }
+    
+    public void deleteTaskPlanTemplateRelation(TaskPlanTemplateForNcTypeDTO relation) throws Exception{
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+            Criteria cr = session.createCriteria(NcTypeTaskPlanTemplate.class);
+            cr.add(Restrictions.eq("ncTypeTaskPlanTemplatePk", relation.getNcTypeTaskPlanTemplatePk()));
+            NcTypeTaskPlanTemplate actualRelation = (NcTypeTaskPlanTemplate) cr.uniqueResult(); 
+            session.delete(actualRelation);
+            tx.commit();
+            session.close();
+        } catch (Exception e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            session.close();
+            throw e;
+        }
+    }
+    
     public NcApprovals getNcApprovalsByTypeDispositionAndApprovalGrp(String typeCode, String businessUnit, String disposition, String approvalGroup){
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(NcApprovals.class);
@@ -186,6 +276,19 @@ public class NcTypeDAO extends BaseDAO {
         NcApprovals ncApprovals= (NcApprovals) cr.uniqueResult(); 
         
         return ncApprovals;
+    }
+    
+    public NcTypeTaskPlanTemplate getTaskPlanTemplateRelationByNcTypeDispositionAndTemplateName(String typeCode, String businessUnit, String disposition, String templateName){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(NcTypeTaskPlanTemplate.class);
+        
+        cr.add(Restrictions.eq("ncType", typeCode));
+        cr.add(Restrictions.eq("disposition", disposition));
+        cr.add(Restrictions.eq("templateName", templateName));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        NcTypeTaskPlanTemplate taskPlanTemplate = (NcTypeTaskPlanTemplate) cr.uniqueResult(); 
+        
+        return taskPlanTemplate;
     }
         
     public List<NcType> getAvailableNcTypes(String businessUnit, Long ncQty, List<String> allowedTypes) throws Exception{
