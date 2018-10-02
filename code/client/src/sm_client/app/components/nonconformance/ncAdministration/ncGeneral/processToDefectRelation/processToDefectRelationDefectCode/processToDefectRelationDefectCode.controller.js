@@ -1,4 +1,4 @@
-// LINT_TAG 4A4DD547DF368662206DB2467353BC0151B08F28EAD8AA0E9195E76FF272D907
+// LINT_TAG 62B57C2CB3E0BA10786FB8AB4813F1400E9A8A768E738DE9D46ABD316E75A9B8
 'use strict';
 import $log from 'hlog';
 import processToDefectRelationController from '../processToDefectRelation.controller';
@@ -160,7 +160,7 @@ class processToDefectRelationDefectCodeController extends processToDefectRelatio
         let param = {
             "gprocessToDefectRelPk": 0,
             "defectCode": this.selectedRelation.defectCode ? this.selectedRelation.defectCode.toUpperCase() : null,
-            "businessUnit": this.userData.businessUnit
+            "businessUnit": this.selectedRelation.businessUnit
         };
         data.push(param);
         if (!this.multiSelectDefectFindForm) {
@@ -337,6 +337,8 @@ class processToDefectRelationDefectCodeController extends processToDefectRelatio
             this.LocationGridkey.defLongDesc = data[0].defLongDesc;
             this.LocationGridkey.whoModified = this.userData.loginId;
             this.LocationGridkey.dateModified = this.getCurrentDate();
+            this.LocationGridkey.businessUnit = data[0].businessUnit;
+            this.LocationGridkey.origBusinessUnit = data[0].businessUnit;
             this.relationDataEdited = true;
             this.relationNewRecord = true;
         }

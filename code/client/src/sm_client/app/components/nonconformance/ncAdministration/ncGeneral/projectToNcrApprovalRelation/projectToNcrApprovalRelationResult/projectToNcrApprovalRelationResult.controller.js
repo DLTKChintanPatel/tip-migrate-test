@@ -1,4 +1,4 @@
-// LINT_TAG AAAAEE8BFE447A44F1668A05177911923EC8960F4C0F47B9045120770B90B55B
+// LINT_TAG 86873403C68060A9CF637ACDDF905C712165F0E123F2C2F287B0EB236F52877E
 'use strict';
 import $log from 'hlog';
 import projectToNcrApprovalRelationController from '../projectToNcrApprovalRelation.controller';
@@ -159,7 +159,7 @@ class projectToNcrApprovalRelationResultController extends projectToNcrApprovalR
         let param = {
             "ncProLogPk": 0,
             "loginid": this.selectedRelation.loginid ? this.selectedRelation.loginid: null,
-            "businessUnit": this.userData.businessUnit
+            "businessUnit": this.selectedRelation.businessUnit
         };
         data.push(param);
         if (!this.multiSelectLoginIdFindForm) {
@@ -333,6 +333,8 @@ class projectToNcrApprovalRelationResultController extends projectToNcrApprovalR
             this.LocationGridkey.lastname = data[0].lastName;
             this.LocationGridkey.whoModified = this.userData.loginId;
             this.LocationGridkey.dateRevised = this.getCurrentDate();
+            this.LocationGridkey.businessUnit = data[0].businessUnit;
+            this.LocationGridkey.origBusinessUnit = data[0].businessUnit;
             this.relationDataEdited = true;
             this.relationNewRecord = true;
         }
