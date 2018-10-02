@@ -1,4 +1,4 @@
-// LINT_TAG 8B1DDB02D68751B461B95C8B7AA48854C658FB0CA918112A1EDF8DA0DD5A94D6
+// LINT_TAG 645A8C63BDA12A2AACCC1BDCAD7B654E7CC2FA3DA2C1E030232801B5589057C2
 'use strict';
 import $log from 'hlog';
 import factoryToDispositionRelationController from '../factoryToDispositionRelation.controller';
@@ -175,7 +175,7 @@ class factoryToDispositionRelationResultController extends factoryToDispositionR
             "ncStdDspToFctPk": 0,
             "uniquesn": this.selectedRelation.uniquesn ? this.selectedRelation.uniquesn : 0,
             "shortDesc": this.selectedRelation.shortDesc,
-            "businessUnit": this.userData.businessUnit
+            "businessUnit": this.selectedRelation.businessUnit
         };
         data.push(param);
         if (!this.multiSelectDispCommentFindForm) {
@@ -348,6 +348,8 @@ class factoryToDispositionRelationResultController extends factoryToDispositionR
             this.OperationGridkey.shortDesc = data[0].shortDesc;
             this.OperationGridkey.whoModified = this.userData.loginId;
             this.OperationGridkey.dateModified = this.getCurrentDate();
+            this.OperationGridkey.businessUnit = data[0].businessUnit;
+            this.OperationGridkey.origBusinessUnit = data[0].businessUnit;
             this.relationDataEdited = true;
             this.relationNewRecord = true;
         }

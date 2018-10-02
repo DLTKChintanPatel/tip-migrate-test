@@ -1,4 +1,4 @@
-// LINT_TAG 73D309E5EB832FBCC9C86F6B2EB60BEED94AA799935DCE0CD9A7444462514ABE
+// LINT_TAG E91578CBEC855CD066C3D5D6DD314CFD98E349EEAE1F64D223004A1016A9D1CB
 'use strict';
 import $log from 'hlog';
 import factoryToOperationRelationController from '../factoryToOperationRelation.controller';
@@ -159,7 +159,7 @@ class factoryToOperationRelationOperationCodeController extends factoryToOperati
         let param = {
             "gfactoryOperationRelPk": 0,
             "operationCode": this.selectedRelation.operationCode ? this.selectedRelation.operationCode.toUpperCase() : null,
-            "businessUnit": this.userData.businessUnit
+            "businessUnit": this.selectedRelation.businessUnit
         };
         data.push(param);
         if (!this.multiSelectOperationFindForm) {
@@ -338,6 +338,8 @@ class factoryToOperationRelationOperationCodeController extends factoryToOperati
             this.OperationGridkey.operationDesc = data[0].operationDesc;
             this.OperationGridkey.whoModified = this.userData.loginId;
             this.OperationGridkey.dateModified = this.getCurrentDate();
+            this.OperationGridkey.businessUnit = data[0].businessUnit;
+            this.OperationGridkey.origBusinessUnit = data[0].businessUnit;
             this.relationDataEdited = true;
             this.relationNewRecord = true;
         }
