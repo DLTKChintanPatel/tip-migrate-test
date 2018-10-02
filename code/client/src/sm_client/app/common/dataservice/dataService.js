@@ -2101,11 +2101,19 @@ class DataService {
     }
 
     getNcTypeToNcProcessReportType( params ){
-        return this.doPut( 'nc/getNcTypeToNcProcessReportType', params );
+        return this.doPut( 'nc/getNcTypeToNcProcessReportTypeList', params );
     }
 
     createUpdateDeleteNcTypeToNcProcReportType( params ){
         return this.doPut('nc/createUpdateDeleteNcTypeToNcProcReportType', params);
+    }
+
+    getNcTypeToCauseCodeList( params ){
+        return this.doPut( 'nc/getNcTypeToCauseCodeList', params );
+    }
+
+    createUpdateDeleteNcTypeToCauseCodeList( params ){
+        return this.doPut('nc/createUpdateDeleteNcTypeToCauseCodeList', params);
     }
 
     // DEMO FOR CREE

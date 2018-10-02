@@ -5,7 +5,7 @@ import ncTypeSetupController from '../ncTypeSetup.controller';
 import GridController from '../../../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, gridGetRowIndexByKey, gridDeleteRow } from '../../../../grid/grid.controller';
 import { openDispositionCodeFindForm } from '../../../../common/dispositionCodeFindForm/dispositionCodeFindForm.controller';
-// import { openDispositionCodeFindForm } from '../../../../common/dispositionCodeFindForm/dispositionCodeFindForm.controller';
+import { openLocationFindForm } from '../../../../common/locationFindForm/locationFindForm.controller';
 
 class ncTypeSetupApprovalGroupController extends ncTypeSetupController {
     constructor(ncTypeSetupApprovalGroupService, dataService, $state, nctypesetupdomain, $stateParams, $q, $scope, $timeout, $compile){
@@ -537,6 +537,24 @@ class ncTypeSetupApprovalGroupController extends ncTypeSetupController {
         }
     }
 
+    openLocationCodeFindForm(){
+        let datagrid = getGridInstance(this.approvalGroupNcTypeListGridContainer);
+        this.gridDataKey = datagrid.getKeyByRowIndex(index);
+        let params ={
+            moduleType: "NC"
+        }
+        angular.element("#locationQuery").modal("show");
+        openLocationFindForm(this, params, false);
+    }
+
+    locationFindFormGridClickOK(selectedRowData){
+        angular.element("#locationQuery").modal("hide");
+        if(selectedRowData && selectedRowData[0].locateCode){
+            this.gridDataKey.locateCode = selectedRowData[0].locateCode;
+            this.gridDataKey.isEdited = "T";
+            this.dataChangedInGrid()
+        }
+    }
     
 
 

@@ -7,12 +7,12 @@ import 'angular-sanitize';
 import ncTypeSetupApprovalGroupComponent from './ncTypeSetupApprovalGroup.component';
 import ncTypeSetupApprovalGroupService from './ncTypeSetupApprovalGroup.svc';
 import dispositionCodeFindForm from '../../../../common/dispositionCodeFindForm/dispositionCodeFindForm';
-// import locationFindForm from '../../../../common/locationFindForm/locationFindForm';
+import locationFindForm from '../../../../common/locationFindForm/locationFindForm';
 
 let nctypesetupapprovalgroup = angular.module( 'nctypesetupapprovalgroup', [
     'ui.router',
     'ui.bootstrap', 'dispositioncodefindform',
-    // 'locationfindform'
+    'locationfindform'
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
         $urlRouterProvider.otherwise( '/' );
