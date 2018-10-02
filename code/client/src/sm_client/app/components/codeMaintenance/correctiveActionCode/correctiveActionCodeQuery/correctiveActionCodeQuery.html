@@ -28,7 +28,7 @@
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].APPLIES_TO_FRACAS}}">{{vm.vari[0].APPLIES_TO_FRACAS}}</label>
-                <div dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.appliesToFracas"></div> 
+                <div id="appliesToFracasChkBox" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.appliesToFracas"></div> 
             </div>
         </div>
     </div>
@@ -40,7 +40,7 @@
                     <div class="col-md-12">
                         <div class="pull-right">
                             <label>{{vm.vari[0].CA}}</label>
-                            <div dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.caTrace"></div> 
+                            <div id="caTraceChkBox" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.caTrace"></div> 
                         </div>
                     </div>
                 </div>
@@ -48,7 +48,7 @@
                     <div class="col-md-12">
                         <div class="pull-right">
                             <label>{{vm.vari[0].CH}}</label>
-                            <div dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.chTrace"></div> 
+                            <div id="chTraceChkBox" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.chTrace"></div> 
                         </div>
                     </div>
                 </div>
@@ -56,7 +56,7 @@
                     <div class="col-md-12">
                         <div class="pull-right">
                             <label>{{vm.vari[0].NC}}</label>
-                            <div dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.ncTrace"></div> 
+                            <div id="ncTraceChkBox" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.ncTrace"></div> 
                         </div>
                     </div>
                 </div>
@@ -64,7 +64,7 @@
                     <div class="col-md-12">
                         <div class="pull-right">
                             <label>{{vm.vari[0].SPR}}</label>
-                            <div dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.appliesToSpr"></div> 
+                            <div id="appliesToSprChkBox" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.appliesToSpr"></div> 
                         </div>
                     </div>
                 </div>

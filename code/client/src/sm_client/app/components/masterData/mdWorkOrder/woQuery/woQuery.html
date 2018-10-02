@@ -169,7 +169,7 @@
                 <input class="form-control   input-sm" ng-model="vm.dataObject.mdSerialNumber" capitalize="true">
             </div>
             <div class="col-sm-12 col-md-4 col-lg-4">
-                <div dx-check-box="{value: undefined}" ng-model="vm.dataObject.mdCurrentSNAssignment"></div>
+                <div id="mdCurrentSNAssignment" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.dataObject.mdCurrentSNAssignment"></div>
                 <label style="margin-left:5px;">{{vm.vari[0].CURRENT_SN_ASSIG_ONLY}}</label>
             </div>
         </div>
@@ -220,11 +220,11 @@
 
             <div class="row">
                 <div class="col-sm-12 col-md-4 col-lg-4">
-                    <div dx-check-box="{value: undefined}" ng-model="vm.dataObject.routingReleased"></div>
+                    <div id="routingReleased" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.dataObject.routingReleased"></div>
                     <label style="margin-left:5px;">{{vm.vari[0].ROUTING_RELEASED}}</label>
                 </div>
                 <div class="col-sm-12 col-md-4 col-lg-4">
-                    <div dx-check-box="{value: undefined}" ng-model="vm.dataObject.fromHost"></div>
+                    <div id="fromHost" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.dataObject.fromHost"></div>
                     <label style="margin-left:5px;">{{vm.vari[0].FROM_HOST}}</label>
                 </div>
                 <div class="col-sm-12 col-md-4 col-lg-4">

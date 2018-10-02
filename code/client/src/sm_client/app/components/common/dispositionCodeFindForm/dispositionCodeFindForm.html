@@ -66,7 +66,7 @@
                             </div>
                         </div>
                         <div class="col-sm-1">
-                            <div dx-check-box='{value: undefined}' ng-model="vm.findForm.forceFailChain"></div>
+                            <div id="forceFailChain" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.findForm.forceFailChain"></div>
                         </div>
                     </div> 
                     <div class="row">
@@ -76,7 +76,7 @@
                             </div>
                         </div>
                         <div class="col-sm-1">
-                            <div dx-check-box='{value: undefined}' ng-model="vm.findForm.forcePopupComplete"></div>
+                            <div id="forcePopupComplete" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.findForm.forcePopupComplete"></div>
                         </div>
                     </div>  
                     <div class="row">
@@ -86,7 +86,7 @@
                             </div>
                         </div>
                         <div class="col-sm-1">
-                            <div dx-check-box='{value: undefined}' ng-model="vm.findForm.promptForConfigUpdate"></div>
+                            <div id="promptForConfigUpdate" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.findForm.promptForConfigUpdate"></div>
                         </div>
                     </div> 
                     <div class="row">
@@ -96,7 +96,7 @@
                             </div>
                         </div>
                         <div class="col-sm-1">
-                            <div dx-check-box='{value: undefined}' ng-model="vm.findForm.deviceHistoryCheck"></div>
+                            <div id="deviceHistoryCheck" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.findForm.deviceHistoryCheck"></div>
                         </div>
                     </div> 
                     <div class="row">
@@ -106,7 +106,7 @@
                             </div>
                         </div>
                         <div class="col-sm-1">
-                                <div dx-check-box='{value: undefined}' ng-model="vm.findForm.useForRework"></div>
+                                <div id="useForRework" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.findForm.useForRework"></div>
                         </div>
                     </div> 
                     <div class="row">
@@ -116,7 +116,7 @@
                             </div>
                         </div>
                         <div class="col-sm-1">
-                            <div dx-check-box='{value: undefined}' ng-model="vm.findForm.markNoNaAppr"></div>
+                            <div id="markNoNaAppr" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.findForm.markNoNaAppr"></div>
                         </div>
                     </div>           
                 </div>
