@@ -1,7 +1,11 @@
-// LINT_TAG 80608C3558965CB0C7DDA05FA7729C7632BCF84A94860CA243A001B68FCFE7F7
+// LINT_TAG E0900509C3CBFC757CBDA4B223F41C00E37E30BD6D34C37F5CCF4AC2A8B65DC7
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.util.Date;
 
 
@@ -14,6 +18,8 @@ public class GProjectProgramRel  implements java.io.Serializable {
      private long GProjectProgramRelPk;
      private String project;
      private String programCode;
+     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date dateModified;
      private String whoModified;
      private String businessUnit;

@@ -6,6 +6,7 @@
  */
 package com.tiptech.tipqaservices.service;
 
+import com.tiptech.tipqadatamodel.dao.CaTypeDAO;
 import com.tiptech.tipqadatamodel.dao.DispositionCodesDAO;
 import com.tiptech.tipqadatamodel.dao.GApprovalGroupsDAO;
 import com.tiptech.tipqadatamodel.dao.GCauseCodesDAO;
@@ -13,6 +14,7 @@ import com.tiptech.tipqadatamodel.dao.LocationDAO;
 import com.tiptech.tipqadatamodel.dao.NcProcessReportDAO;
 import com.tiptech.tipqadatamodel.dao.NcTypeDAO;
 import com.tiptech.tipqadatamodel.dao.NcTypeRptTypeRelDAO;
+import com.tiptech.tipqadatamodel.domain.CaType;
 import com.tiptech.tipqadatamodel.domain.GApprGroups;
 import com.tiptech.tipqadatamodel.domain.GCauseCodes;
 import com.tiptech.tipqadatamodel.domain.GDispCodes;
@@ -27,6 +29,7 @@ import com.tiptech.tipqadatamodel.dto.NcTypeCaRelationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcTypeCaRelationResponseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.GetNcTypeToNcProcessReportTypeResponseDTO;
+import com.tiptech.tipqadatamodel.dto.updateNcTypeCaRelationRequestDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import com.tiptech.tipqaservices.dto.CreateOrUpdateNcApprovalGroupRequestDTO;
@@ -40,11 +43,18 @@ import com.tiptech.tipqaservices.dto.NcBaseDTO;
 import com.tiptech.tipqaservices.dto.NcTypeHistoryListResponseDTO;
 import com.tiptech.tipqaservices.dto.NcTypeRequestDTO;
 import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
 import static java.util.Objects.isNull;
+import java.util.Set;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import static org.exolab.castor.xml.DescriptorType.element;
+import org.hibernate.Session;
+import org.hibernate.SessionFactory;
+import org.hibernate.Transaction;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
@@ -62,6 +72,9 @@ public class NcTypeService {
     
     @Autowired
     private NcTypeDAO ncTypeDAO;
+    
+    @Autowired
+    private SessionFactory sessionFactory;
     
     @Autowired
     private BusinessUnitService businessUnitService;
@@ -89,6 +102,8 @@ public class NcTypeService {
     
     @Autowired
     private GCauseCodesDAO gCauseCodesDAO;
+    @Autowired
+    private  CaTypeDAO  caTypeDAO;
     
     
     public NcTypeHistoryListResponseDTO getNcTypeHistList(NcTypeRequestDTO request){
@@ -103,6 +118,10 @@ public class NcTypeService {
         NcTypeCaRelationResponseDTO response = new NcTypeCaRelationResponseDTO();
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         response.setCaRelation(ncTypeDAO.getNcTypeCaRelation(businessUnitList, request.getNcType()));
+        Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
+        List<String> caTypesToCreate = allowDenyMap.get("CATypesCreate");
+        List<CaType> caTypes = caTypeDAO.getCaTypesToCreate(caTypesToCreate, businessUnitList, "");
+        response.setCaTypeList(caTypes);
         return response;
     }
   
@@ -289,6 +308,40 @@ public class NcTypeService {
             response.setMessage("RELATION_EXIST");
         }
         return isRelationExist;
+    }
+    
+    public NcTypeCaRelationResponseDTO updateNcTypeCaRelation(updateNcTypeCaRelationRequestDTO req) throws Exception{
+        NcTypeCaRelationResponseDTO response = new NcTypeCaRelationResponseDTO();
+        //List<String> caTypes = new ArrayList<>();
+        Set<String> caTypes = new HashSet(); 
+        for(CaType rel : req.getCaTypeRelation()){
+            if(!caTypes.add(rel.getType())){
+                response.setMessage("DUPLICATE_NC_RELATION_EXISTS");
+                return response;
+            }
+        }
+        
+        Session session = sessionFactory.openSession();
+        Transaction tx = session.beginTransaction();
+        tx.setTimeout(10000);
+        
+        try {
+            ncTypeDAO.deleteNcTypeCaRelation(req.getNcType(), req.getBusinessUnit(), session);
+            for(String temp : caTypes){
+                ncTypeDAO.insertNcTypeCaRelation(req.getNcType(), temp, req.getBusinessUnit(), session);
+            }
+            tx.commit();
+            session.close();
+        } catch (Exception e) {
+            tx.rollback();
+            session.close();
+            throw e;
+        }
+        
+        NcTypeCaRelationRequestDTO responseRequest = new NcTypeCaRelationRequestDTO(req.getNcType());
+        responseRequest.setBusinessUnit(req.getBusinessUnit());
+        response = getNcTypeCaRelation(responseRequest);
+        return response;
     }
     
     public GetNcTypeToCauseCodeListRequestDTO getNcTypeToCauseCodeList(NcTypeRequestDTO request){

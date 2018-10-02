@@ -19,4 +19,11 @@ public class NcTypeCaRelationRequestDTO extends BaseRequestDTO{
     public void setNcType(String ncType) {
         this.ncType = ncType;
     }
+
+    public NcTypeCaRelationRequestDTO() {
+    }
+
+    public NcTypeCaRelationRequestDTO(String ncType) {
+        this.ncType = ncType;
+    }
 }

@@ -1,4 +1,4 @@
-// LINT_TAG D7E419A13BE1232756A7E23C5A618955F1B608D4348988917796A89171BD685F
+// LINT_TAG 33E894531A0FC1F513864B7F96B8CD613C6A1DC8C06CAA8B5B9ADC988B98870D
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAgeHours;
@@ -199,10 +199,10 @@ public class NonconformanceGeneralDAO extends BaseDAO{
 
     }
    
-    public List<NcGeneralDefectLocationDataDTO> getDefectLocationList(String defectLocation, List<String> businessUnits) {
+    public List<NcGeneralDefectLocationDataDTO> getDefectLocationList(String defectLocation, String defectLocDesc,  List<String> businessUnits) {
         List<NcGeneralDefectLocationDataDTO> response = new ArrayList<>();
         StringBuilder sql = new StringBuilder(512);
-        sql.append(" SELECT DISTINCT DEFECT_LOCATION, BUSINESS_UNIT \n");
+        sql.append(" SELECT DISTINCT DEFECT_LOCATION, DEFECT_LOC_DESC, BUSINESS_UNIT \n");
         sql.append(" FROM G_DEFECT_LOCATION \n");
         if (!StringHelper.isNullorEmpty(defectLocation)) {
             if(defectLocation.contains("%") || defectLocation.contains(" ")){
@@ -212,6 +212,13 @@ public class NonconformanceGeneralDAO extends BaseDAO{
             }
         } else {
             sql.append(" WHERE DEFECT_LOCATION IS NOT NULL  \n");
+        }
+        if (!StringHelper.isNullorEmpty(defectLocDesc)) {
+            if(defectLocDesc.contains("%") || defectLocDesc.contains(" ")){
+                sql.append(" AND DEFECT_LOC_DESC LIKE :defectLocDesc \n");
+            }else{
+                sql.append(" AND DEFECT_LOC_DESC = :defectLocDesc \n");
+            }
         }
         sql.append(" AND (BUSINESS_UNIT IN :businessUnit) \n");
         sql.append(" AND (R_STATUS = 'A') \n");
@@ -223,11 +230,15 @@ public class NonconformanceGeneralDAO extends BaseDAO{
         if (!StringHelper.isNullorEmpty(defectLocation)) {
             query.setParameter("defectLocation", defectLocation);
         }
+        if (!StringHelper.isNullorEmpty(defectLocDesc)) {
+            query.setParameter("defectLocDesc", defectLocDesc);
+        }
         List<Object[]> qlist = query.list();
         for (Object item[] : qlist) {
             NcGeneralDefectLocationDataDTO temp = new NcGeneralDefectLocationDataDTO();
             temp.setDefectLocation((String) item[0]);
-            temp.setBusinessUnit((String) item[1]);
+            temp.setDefectLocDesc((String) item[1]);
+            temp.setBusinessUnit((String) item[2]);
             response.add(temp);
         }
         return response;
@@ -407,10 +418,10 @@ public class NonconformanceGeneralDAO extends BaseDAO{
         return true;
     }
    
-    public List<NcGeneralDefectDataDTO> getDefectList(String defectCode, List<String> businessUnits) {
+    public List<NcGeneralDefectDataDTO> getDefectList(String defectCode, String defLongDesc, List<String> businessUnits) {
         List<NcGeneralDefectDataDTO> response = new ArrayList<>();
         StringBuilder sql = new StringBuilder(512);
-        sql.append(" SELECT DISTINCT DEFECT_CODE, BUSINESS_UNIT \n");
+        sql.append(" SELECT DISTINCT DEFECT_CODE, DEF_LONG_DESC, BUSINESS_UNIT \n");
         sql.append(" FROM G_DEFECT_CODES \n");
         if (!StringHelper.isNullorEmpty(defectCode)) {
             if(defectCode.contains("%") || defectCode.contains(" ")){
@@ -420,6 +431,13 @@ public class NonconformanceGeneralDAO extends BaseDAO{
             }
         } else {
             sql.append(" WHERE DEFECT_CODE IS NOT NULL  \n");
+        }
+        if (!StringHelper.isNullorEmpty(defLongDesc)) {
+            if(defLongDesc.contains("%") || defLongDesc.contains(" ")){
+                sql.append(" AND DEF_LONG_DESC LIKE :defLongDesc \n");
+            }else{
+                sql.append(" AND DEF_LONG_DESC = :defLongDesc \n");
+            }
         }
         sql.append(" AND (BUSINESS_UNIT IN :businessUnit) \n");
         sql.append(" AND (R_STATUS = 'A') \n");
@@ -431,11 +449,15 @@ public class NonconformanceGeneralDAO extends BaseDAO{
         if (!StringHelper.isNullorEmpty(defectCode)) {
             query.setParameter("defectCode", defectCode);
         }
+        if (!StringHelper.isNullorEmpty(defLongDesc)) {
+            query.setParameter("defLongDesc", defLongDesc);
+        }
         List<Object[]> qlist = query.list();
         for (Object item[] : qlist) {
             NcGeneralDefectDataDTO temp = new NcGeneralDefectDataDTO();
             temp.setDefectCode((String) item[0]);
-            temp.setBusinessUnit((String) item[1]);
+            temp.setDefLongDesc((String) item[1]);
+            temp.setBusinessUnit((String) item[2]);
             response.add(temp);
         }
         return response;
@@ -990,6 +1012,15 @@ public class NonconformanceGeneralDAO extends BaseDAO{
         GStandardDisp dispCommentData = (GStandardDisp) cr.uniqueResult();
         return dispCommentData;
     }
+    
+    public GStandardDisp getDispCommentDataByShortDesc(String shortDesc, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GStandardDisp.class);
+        cr.add(Restrictions.eq("shortDesc", shortDesc));
+        cr.add(Restrictions.in("businessUnit", businessUnit));
+        GStandardDisp dispCommentData = (GStandardDisp) cr.uniqueResult();
+        return dispCommentData;
+    }
 
     
     public List<NcStdDspToFct> getFactoryDispCommentsData(String factoryCode, List<String> businessUnits) {
@@ -1046,7 +1077,7 @@ public class NonconformanceGeneralDAO extends BaseDAO{
             tx = session.beginTransaction();
             tx.setTimeout(1000);
             if (gStandardDisp.getStandDispMtsn() == 0) {
-                gStandardDispNext = getNext("NC_TASK_PLAN_TEMPLATE_LOWER", gStandardDisp.getBusinessUnit(), "STAND_DISP_MTSN");
+                gStandardDispNext = getNext("G_STANDARD_DISP", gStandardDisp.getBusinessUnit(), "STAND_DISP_MTSN");
                 gStandardDisp.setStandDispMtsn(gStandardDispNext.getNextId());
             }
             session.saveOrUpdate(gStandardDisp);
