@@ -1,4 +1,4 @@
-// LINT_TAG 726A1A1FCFC9AF066350FD5731880FF5BF95FB22C99BC7D44C0AE58121DBE349
+// LINT_TAG 8CF500BFEEFAAB75409DA63F6F257286B25B2FF2130F466BB2546C990643831E
 'use strict';
 import $log from 'hlog';
 import defectToFactoryRelationController from '../defectToFactoryRelation.controller';
@@ -35,6 +35,7 @@ class defectToFactoryRelationQueryController extends defectToFactoryRelationCont
         let params = {
             businessUnit: this.userData.businessUnit,
             defectCode: this.queryData.defectCode ? this.queryData.defectCode.toUpperCase() : "",
+            defLongDesc: this.queryData.defLongDesc ? this.queryData.defLongDesc : "",
         }
         this.dataService.getDefectList(params)
             .then(data => {
@@ -65,6 +66,7 @@ class defectToFactoryRelationQueryController extends defectToFactoryRelationCont
     defectCodeFindFormGridClickOK ( selectedRow ) {
         angular.element( '#defectCodeFindForm' ).modal( 'hide' );
         this.queryData.defectCode = selectedRow[0].defectCode;
+        this.queryData.defectCode = selectedRow[0].defLongDesc;
     }
 
     //Find Form End
