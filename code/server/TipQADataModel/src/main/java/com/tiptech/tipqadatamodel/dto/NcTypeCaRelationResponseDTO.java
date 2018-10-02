@@ -14,6 +14,15 @@ import java.util.List;
  */
 public class NcTypeCaRelationResponseDTO extends BaseDTO{
     private List<caRelationDTO> caRelation;
+    private List<CaType> caTypeList;
+
+    public List<CaType> getCaTypeList() {
+        return caTypeList;
+    }
+
+    public void setCaTypeList(List<CaType> caTypeList) {
+        this.caTypeList = caTypeList;
+    }
 
     public List<caRelationDTO> getCaRelation() {
         return caRelation;
