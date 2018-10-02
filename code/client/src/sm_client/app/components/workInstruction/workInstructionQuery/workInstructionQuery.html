@@ -30,7 +30,7 @@
                                 <input type="number" class="form-control" ng-model="vm.domain.queryData.routingNumber">
                             </div>
                             <div class="col-md-6" style="padding-top: 20px">
-                                <div dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.routingReleased" ></div><label> {{vm.vari[0].ROUTING_RELEASED}}</label>
+                                <div id="routingReleased" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.routingReleased" ></div><label> {{vm.vari[0].ROUTING_RELEASED}}</label>
                             </div>
                         </div>
                         <div class="row">
@@ -79,18 +79,18 @@
                         <label class="sr-cat-header-fontsize wrap-lablel" style="width:160px" ng-attr-title="{{vm.vari[0].ROUTING_TYPE}}">{{vm.vari[0].ROUTING_TYPE}}</label>
                         <div class="row">
                             <div class="col-md-6">
-                                <div dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-change="vm.queryRouteTypeChange('primary')" ng-model="vm.queryRouteType.primary" ></div><label> {{vm.vari[0].PRIMARY}}</label>
+                                <div id="primary" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-change="vm.queryRouteTypeChange('primary')" ng-model="vm.queryRouteType.primary" ></div><label> {{vm.vari[0].PRIMARY}}</label>
                             </div>
                             <div class="col-md-6">
-                                <div dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-change="vm.queryRouteTypeChange('standard')" ng-model="vm.queryRouteType.standard" ></div><label> {{vm.vari[0].STANDARD}}</label>
+                                <div id="standard" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-change="vm.queryRouteTypeChange('standard')" ng-model="vm.queryRouteType.standard" ></div><label> {{vm.vari[0].STANDARD}}</label>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-6">
-                                <div dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-change="vm.queryRouteTypeChange('rework')" ng-model="vm.queryRouteType.rework" ></div><label> {{vm.vari[0].REWORK}}</label>
+                                <div id="rework" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-change="vm.queryRouteTypeChange('rework')" ng-model="vm.queryRouteType.rework" ></div><label> {{vm.vari[0].REWORK}}</label>
                             </div>
                             <div class="col-md-6">
-                                <div dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-change="vm.queryRouteTypeChange('other')" ng-model="vm.queryRouteType.other" ></div><label> {{vm.vari[0].OTHER}}</label>
+                                <div id="other" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-change="vm.queryRouteTypeChange('other')" ng-model="vm.queryRouteType.other" ></div><label> {{vm.vari[0].OTHER}}</label>
                             </div>
                         </div>
                         <label class="sr-cat-header-fontsize wrap-lablel" style="width:160px" ng-attr-title="{{vm.vari[0].OPERATION_STEP_RELATION}}">{{vm.vari[0].OPERATION_STEP_RELATION}}</label>
@@ -317,7 +317,7 @@
                         <input class="form-control   input-sm" ng-model="vm.domain.dataObject.mdSerialNumber" capitalize="true">
                     </div>
                     <div class="col-sm-12 col-md-4 col-lg-4">
-                        <div dx-check-box="{value: undefined}" ng-model="vm.domain.dataObject.mdCurrentSNAssignment"></div>
+                        <div id="mdCurrentSNAssignment" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.dataObject.mdCurrentSNAssignment"></div>
                         <label style="margin-left:5px;">{{vm.vari[0].CURRENT_SN_ASSIG_ONLY}}</label>
                     </div>
                 </div>
@@ -368,11 +368,11 @@
         
                     <div class="row">
                         <div class="col-sm-12 col-md-4 col-lg-4">
-                            <div dx-check-box="{value: undefined}" ng-model="vm.domain.dataObject.routingReleased"></div>
+                            <div id="routingReleased" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.dataObject.routingReleased"></div>
                             <label style="margin-left:5px;">{{vm.vari[0].ROUTING_RELEASED}}</label>
                         </div>
                         <div class="col-sm-12 col-md-4 col-lg-4">
-                            <div dx-check-box="{value: undefined}" ng-model="vm.domain.dataObject.fromHost"></div>
+                            <div id="fromHost" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.dataObject.fromHost"></div>
                             <label style="margin-left:5px;">{{vm.vari[0].FROM_HOST}}</label>
                         </div>
                         <div class="col-sm-12 col-md-4 col-lg-4">

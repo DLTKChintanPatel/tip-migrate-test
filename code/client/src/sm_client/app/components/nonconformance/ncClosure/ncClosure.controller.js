@@ -1,4 +1,4 @@
-// LINT_TAG 5BD7638A2F71F0F22E53D95A083C4DCD64E6E241E00ED88C390BB360C8DC84F8
+// LINT_TAG 2886AB87D81D7F9C8FEFCB7E710C3965AE26476F26E0BAEE4FFDACAEEA0ADC55
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -441,7 +441,7 @@ class ncClosureController extends NonconformanceController {
                         this.ncData.nclinesCls = data.ncLineClsList;
                         super.ncDataWasSaved ();
                         self.dataLoading = true;
-
+                        this.saveCustomElementsData(this.ncLineItem.ncLetter, this.ncLineItem.lineNumber);
                         this.ncLineItem = this.getNCLine( this.scope.currentNumber );
                         this.ncLineItem.lineQty = this.getLineQtyFromNclineD( this.ncLineItem.letterAndLine );
                         this.domain.setNcData( this.ncData );
@@ -618,11 +618,13 @@ class ncClosureController extends NonconformanceController {
             // No need to hit the server if we can't edit the data
             if ( this.isStatusViewOnly ) {
                 this.ncLineItem = this.getNCLine( index );
+                this.loadCustomElementsData(this.ncLineItem.ncLetter, this.ncLineItem.lineNumber);
                 this.getAllocatedBasedOnLetter();
                 this.updateViews();
             } else {
                 this.saveData().then( function () {
                     self.ncLineItem = self.getNCLine( index );
+                    self.loadCustomElementsData(self.ncLineItem.ncLetter, self.ncLineItem.lineNumber);
                     self.getAllocatedBasedOnLetter();
                     self.updateViews();
                 } );
@@ -650,6 +652,7 @@ class ncClosureController extends NonconformanceController {
         $log.info( 'clickCancel' );
         // let currentIndex = this.getCurrentLineIndex(this.ncLineItem.letterAndLine);
         this.ncLineItem = this.ncData.nclinesCls[this.scope.currentNumber] = jQuery.extend( true, {}, this.ncLineItemOrig );
+        this.loadCustomElementsData(this.ncLineItem.ncLetter, this.ncLineItem.lineNumber);
         this.updateViews();
     }
 
@@ -816,6 +819,7 @@ class ncClosureController extends NonconformanceController {
                 }
                 if ( this.isFromNcUIConfig != true ) {
                     this.enableDisableFields();
+                    this.loadCustomElementsData(this.ncLineItem.ncLetter, this.ncLineItem.lineNumber);
                 }
     
                 // this.updateViews();

@@ -1,4 +1,4 @@
-// LINT_TAG BFFC83B2F9AF587C0BD3F3D031A77B61B121D72A14F4B2BFF74E3B7EFB2CD39
+// LINT_TAG C5101BA0861D03FD8392B0FBDFE3E7F195EDFE2554B79115F4BB0B8409868D34
 'use strict';
 import $log from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -474,15 +474,15 @@ class SfeListController extends ShopFloorExecutionController {
                     startTime = self.frmtDateToDate(result.data.currentDate, true);
                     let data = {};
                     data.elementId = selectedRow.customDataSegments.startTime.timeControlElementId;
-                    data.elementValue = ""
+                    data.elapsedTime = ""
                     if (startTime instanceof Date) {
-                        data.elementValue2 = self.frmtDateDetailedToDate(startTime, true);
+                        data.startTime = self.frmtDateDetailedToDate(startTime, true);
                     }
                     customElementDataDTO.push(data);
                     self.saveCustomElementData(customElementDataDTO, selectedRow).then(resp => {
                         if (resp.success) {
                             //Update the 'Start Time' in sfeList grid row
-                            selectedRow.customDataSegments.startTime.elementValue = data.elementValue2;
+                            selectedRow.customDataSegments.startTime.elementValue = data.startTime;
                             selectedRow.customDataSegments.elapsedTime.elementValue = 0;
                             //Start incrementing elapsed time every minute
                             selectedRow.customDataSegments.elapsedTime.timer = self.$interval(function () {
@@ -512,20 +512,20 @@ class SfeListController extends ShopFloorExecutionController {
                     endTime = this.frmtDateToDate(result.data.currentDate, true);
                     let data = {};
                     data.elementId = selectedRow.customDataSegments.endTime.timeControlElementId;
-                    data.elementValue2 = selectedRow.customDataSegments.startTime.elementValue;
+                    data.startTime = selectedRow.customDataSegments.startTime.elementValue;
                     if (endTime instanceof Date) {
-                        data.elementValue3 = this.frmtDateDetailedToDate(endTime, true);
+                        data.endTime = this.frmtDateDetailedToDate(endTime, true);
                     }
                     //calculate elapsed time
-                    let diff = Math.abs(this.frmtDateToDate(data.elementValue2, true) - this.frmtDateToDate(data.elementValue3, true));
-                    data.elementValue = Math.floor((diff / 1000) / 60); // In minutes
+                    let diff = Math.abs(this.frmtDateToDate(data.startTime, true) - this.frmtDateToDate(data.endTime, true));
+                    data.elapsedTime = Math.floor((diff / 1000) / 60); // In minutes
 
                     customElementDataDTO.push(data);
                     self.saveCustomElementData(customElementDataDTO, selectedRow).then(resp => {
                         //Update the 'Start Time' in sfeList grid row
                         if (resp.success) {
-                            selectedRow.customDataSegments.endTime.elementValue = data.elementValue3;
-                            selectedRow.customDataSegments.elapsedTime.elementValue = data.elementValue;
+                            selectedRow.customDataSegments.endTime.elementValue = data.endTime;
+                            selectedRow.customDataSegments.elapsedTime.elementValue = data.elapsedTime;
                             //Cancel the interval since we don't need it after clicking on 'Stop'
                             if (selectedRow.customDataSegments.elapsedTime.timer) {
                                 this.$interval.cancel(selectedRow.customDataSegments.elapsedTime.timer);
@@ -856,9 +856,12 @@ class SfeListController extends ShopFloorExecutionController {
             "stepOrder": row.stepOrder,
             "operationStatus": row.operationStatus,
             "partNumber": row.partNumber,
-            "moduleType": "SN"
+            "moduleType": "SN",
+            "businessUnit": row.businessUnit,
+            "moduleFk": row.goperationPk,
+            "moduleRev": row.opcodeRevision
         };
-        return this.sfeListService.saveCustomElemenetsData(params).then(resp => {
+        return this.sfeListService.saveCustomElementDataForSn(params).then(resp => {
             let message = resp.message;
             if (message) {
                 this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;

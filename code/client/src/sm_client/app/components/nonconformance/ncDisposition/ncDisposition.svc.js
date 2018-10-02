@@ -1,4 +1,4 @@
-// LINT_TAG 3B352C317EAE0A70CC63B0700AAFC41EAB6A585F47D4BD5840FFAC4D9A78015F
+// LINT_TAG FF3D6567E7EE169534220B3D1604933F8D098643E9CFA0964BC8FF82F75BD72F
 'use strict';
 import $log from 'hlog';
 
@@ -315,6 +315,14 @@ class ncDispositionService {
     //     return columns;
     // }
 
+    getSavedCustomElementDataForNc ( request ) {
+        return this.dataService.getSavedCustomElementDataForNc( request ).then( result => result.data );
+    }
+
+    saveCustomElementDataForNc ( request ) {
+        return this.dataService.saveCustomElementDataForNc( request ).then( result => result.data );
+    }
+
     getAllCustomElements ( params ) {
         return this.dataService.getAllCustomElements( params ).then( result => result.data );
     }
@@ -474,12 +482,6 @@ class ncDispositionService {
         });
     }
     
-    process(data) {
-        return this.dataService.nonconformanceProcessToNextStatus(data).then(result => result.data);
-        // const url = REST.get(this).getUrl() + '/Nonconformances/ProcessToNextStatus';
-        // return HTTP.get(this).put(url, data).then(result => result.data);
-    }
-
     getNcDispositionManagerColumns (lang) {
         return [
             {

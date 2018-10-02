@@ -1,7 +1,8 @@
+// LINT_TAG D72D98C334D6F4DB9903ABA4875837AF1273680B8F039FBBAB8A08FC3FC84412
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
-import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '../../grid/grid.controller';
+import { getGridInstance } from '../../grid/grid.controller';
 
 import { openLoginIdFindForm } from '../loginIdFindForm/loginIdFindForm.controller';
 import { openWorkOrderFindForm } from '../workOrderFindForm/workOrderFindForm.controller';
@@ -72,8 +73,8 @@ class CopyMultiNcFormController {
     }
 
 
-    initialize() {
-        $log.info("initialize");
+    cmnfInitialize() {
+        $log.info("cmnfInitialize");
         this.domain = parentScope.domain;
 
         this.typeCodeList = this.domain.typeCodeList;
@@ -325,6 +326,8 @@ class CopyMultiNcFormController {
         this.setDefaultNcData();
         this.typeCode = null;
         this.userAcceptedAllWarnings = false;
+        this.changed = false;
+        this.redBorder = {};
         angular.element('#copy_Entry').trigger('click');
     }
 
@@ -349,7 +352,6 @@ class CopyMultiNcFormController {
             this.redBorder = {};
 
             let errors = JSON.parse(message);
-            let str = "";
             let errorMsg = "";
 
             Object.keys(errors).forEach(key => {
@@ -436,7 +438,7 @@ class CopyMultiNcFormController {
     }
 
     cancelChangesWarn() {
-        this.warningMessage = this.vari[0].WARN_ON_NAVIGATION;
+        this.warningMessage = this.vari[0].CANCEL_CHANGES;
         this.yesnoChoice = 'cancel';
         angular.element('#copyMultiNcYesNoWarnMess').modal('show');
     }
@@ -448,11 +450,13 @@ class CopyMultiNcFormController {
             return e.ncsn == ncsn;
         });
         if (idx > -1) {
-            this.selectNcListGridRow(idx);
+            this.selectNewNcListGridRow(idx);
         } else {
             this.ncCounter = ncsn - 1;
             this.createNc();
         }
+        this.changed = false;
+        this.redBorder = {};
     }
 
     buildNonconformanceDTO(row, lineArr) {
@@ -549,26 +553,18 @@ class CopyMultiNcFormController {
             this.newNcListLines.set(ncsn, this.newNcLines);
             this.newNcLines = [];
             this.newLinesFromOld(ncsn);
+            this.cmnfListIdx = idx;
             this.selectNewNcListGridRow(idx);
         }
         this.changed = false;
         this.userAcceptedAllWarnings = false;
-
-        if (!this.cmnfMainGrid) {
-            this.cmnfMainGrid = getGridInstance(this.copyMultiNcListGridContainer);
-        }
-        this.cmnfMainGrid.repaint();
-        this.cmnfMainGrid.refresh();
-        if (!this.cmnfLineGrid) {
-            this.cmnfLineGrid = getGridInstance(this.copyMultiNcListLineGridContainer);
-        }
-        this.cmnfLineGrid.repaint();
-        this.cmnfLineGrid.refresh();
     }
 
     deleteWarning() {
         //
-        this.warningMessage = this.vari[0].WARN_ON_NAVIGATION;
+        let t = this.vari[0].NONCONFORMANCE;
+        let w = this.vari[0].YES_NO_VARIABLE_DELETE;
+        this.warningMessage = w.replace("%1%", t);
         this.yesnoChoice = 'delete';
         angular.element('#copyMultiNcYesNoWarnMess').modal('show');
     }
@@ -585,10 +581,11 @@ class CopyMultiNcFormController {
         }
         // navigate to first
         if (this.newNcList.length > 0) {
-            this.firstRecord();
+            this.cmnfFirstRecord();
         } else {
             this.ncCounter = 0;
             this.createNc();
+            angular.element('#copy_Entry').trigger('click');
         }
     }
 
@@ -608,8 +605,11 @@ class CopyMultiNcFormController {
                 this.showNextWarningMessage();
                 break;
             case 'endSession':
-                //TODO export report to PDF
+                //TODO export report to 
+                this.readyToExit = true;
                 this.cmnfMainGrid.exportToExcel(false);
+                break;
+            case 'cancelSession':
                 this.allDone();
                 break;
             default:
@@ -811,31 +811,19 @@ class CopyMultiNcFormController {
     }
 
     cmnfPrevRecord() {
-        this.navigateNewNcRecord(-1);
+        this.selectNewNcListGridRow(this.cmnfListIdx - 1);
     }
 
     cmnfNextRecord() {
-        this.navigateNewNcRecord(1);
+        this.selectNewNcListGridRow(this.cmnfListIdx + 1);
     }
 
     cmnfFirstRecord() {
-        this.navigateNewNcRecord(0);
+        this.selectNewNcListGridRow(0);
     }
 
     cmnfLastRecord() {
-        this.navigateNewNcRecord(this.newNcList.length);
-    }
-
-    navigateNewNcRecord(indexMove) {
-        if (this.newNcList) {
-            if (indexMove == 0) {
-                this.selectNewNcListGridRow(0);
-            } else if (indexMove >= this.newNcList.length - 1) {
-                this.selectNewNcListGridRow(this.newNcList.length - 1);
-            } else {
-                this.selectNewNcListGridRow(this.cmnfListIdx + indexMove);
-            }
-        }
+        this.selectNewNcListGridRow(this.newNcList.length - 1);
     }
 
     selectNewNcListGridRow(index) {
@@ -848,6 +836,8 @@ class CopyMultiNcFormController {
             this.newNc = angular.copy(this.cmnfSelectedRow);
             this.newNcLines = [];
             this.newLinesFromOld(this.newNc.ncsn);
+            this.redBorder = {};
+            this.changed = false;
         }
     }
 
@@ -899,6 +889,7 @@ class CopyMultiNcFormController {
         this.newNcList = [];
         this.newNcListLines = new Map();
         this.cmnfListIdx = -1;
+        this.typeCode = null;
         this.newNc = {};
         this.newNcLines = [];
         this.newNcLines[0] = {};
@@ -906,13 +897,15 @@ class CopyMultiNcFormController {
         this.newNc.isCopy = false;
         this.setDefaultNcData();
         this.cmnfSelectedRow = null;
+        this.cmnfCurrentLines = null;
         this.changed = false;
         this.userAcceptedAllWarnings = false;
+        this.readyToExit = false;
     }
 
     cancelSessionWarn() {
         if (this.newNcList.length > 0) {
-            this.warningMessage = this.vari[0].WARN_ON_NAVIGATION;
+            this.warningMessage = this.vari[0].CANCEL_SESSION_CHANGES;
             this.yesnoChoice = 'cancelSession';
             angular.element('#copyMultiNcYesNoWarnMess').modal('show');
         } else {
@@ -1174,24 +1167,28 @@ class CopyMultiNcFormController {
     // grid setup
 
     getCopyMultiNcGridConfig(self) {
+        let h = Math.round((this.wh - 180) * .75 * .5);
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
         gridConfig.columns = self.getCopyMultiNcListGridColumns(self.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
+        gridConfig.height = h;
         gridConfig.bindingOptions = {
             'dataSource': 'vm.results',
             'editing.allowUpdating': false,
             'editing.allowDeleting': false,
             'editing.allowAdding': false,
         };
-        let superOnContentReady = gridConfig['onContentReady'];
+        let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             superOnContentReady(e);
             let dataGrid = getGridInstance(self.copyMultiNcListGridContainer);
             let keys = dataGrid.getSelectedRowKeys();
             if (keys.length == 0 && self.newNcList.length > 0) {
-                self.cmnfListIdx = 0;
-                e.component.selectRowsByIndexes(cmnfListIdx);
+                if (self.cmnfListIdx < 0) {
+                    self.cmnfListIdx = 0;
+                }
+                e.component.selectRowsByIndexes(self.cmnfListIdx);
                 self.cmnfSelectedRow = e.component.getSelectedRowsData(0)[0];
             }
         };
@@ -1199,25 +1196,52 @@ class CopyMultiNcFormController {
             $log.info('onRowClick', e);
             self.cmnfSelectedRow = e.data;
             if (self.cmnfSelectedRow) {
+                let ncsn = self.cmnfSelectedRow.ncsn;
                 self.cmnfListIdx = self.newNcList.indexOf(e.data);
                 self.newNc = angular.copy(self.cmnfSelectedRow);
-                self.changed = false;
+                self.cmnfCurrentLines = self.newNcListLines.get(ncsn);
+                self.newNcLines = [];
+                self.newLinesFromOld(ncsn);
+                self.newNcLines =
+                    self.changed = false;
+                self.redBorder = {};
                 angular.element('#copy_Entry').trigger('click');
             }
         };
+        gridConfig.onExported = (e) => {
+            $log.info('exported', e);
+            if (self.readyToExit) {
+                self.allDone();
+            }
+        };
+        return gridConfig;
     }
 
     getCopyMultiNcLineGridConfig(self) {
+        let h = Math.round((this.wh - 180) * .75 * .25);
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
         gridConfig.columns = self.getCopyMultiNcLineGridColumns(self.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
+        gridConfig.height = h;
         gridConfig.bindingOptions = {
             'dataSource': 'vm.results',
             'editing.allowUpdating': false,
             'editing.allowDeleting': false,
             'editing.allowAdding': false,
         };
+        return gridConfig;
+    }
+
+    refreshCmnfGrid() {
+        if (!this.cmnfMainGrid) {
+            this.cmnfMainGrid = getGridInstance(this.copyMultiNcListGridContainer);
+        }
+        this.cmnfMainGrid.refresh();
+        if (!this.cmnfLineGrid) {
+            this.cmnfLineGrid = getGridInstance(this.copyMultiNcListLineGridContainer);
+        }
+        this.cmnfLineGrid.refresh();
     }
 
     getCopyMultiNcListGridColumns(lang) {
@@ -1436,7 +1460,7 @@ export function openCopyMultiNcForm(pageScope) {
     }
     cmnf.wh = (h ? h : 800);
     angular.element('#copyMultiNcModal').modal('show');
-    cmnf.initialize();
+    cmnf.cmnfInitialize();
     angular.element('#copy_Entry').trigger('click');
 }
 

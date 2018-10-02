@@ -1,4 +1,4 @@
-// LINT_TAG B9CAC4C1CA3EF90BB468E87C4E21EA386BCDB6BE100A7F46D1140CDE2DE4609
+// LINT_TAG ACA5BABF69893C6899E9AEA385598821BE868ECFDB50D8BF6FE76661F5BE5E28
 'use strict';
 import $log from 'hlog';
 
@@ -43,12 +43,12 @@ class ShopFloorExecutionService {
         return this.dataService.updateOperationNotes( request ).then( result => result.data );
     }
 
-    getCustomElementsSavedData ( request ) {
-        return this.dataService.getCustomElementsSavedData( request ).then( result => result.data );
+    getSavedCustomElementDataForSn ( request ) {
+        return this.dataService.getSavedCustomElementDataForSn( request ).then( result => result.data );
     }
 
-    saveCustomElemenetsData ( request ) {
-        return this.dataService.saveCustomElemenetsData( request ).then( result => result.data );
+    saveCustomElementDataForSn ( request ) {
+        return this.dataService.saveCustomElementDataForSn( request ).then( result => result.data );
     }
 
     getMinStepSn ( request ) {

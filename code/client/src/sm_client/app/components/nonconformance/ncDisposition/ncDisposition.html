@@ -77,8 +77,8 @@
                     ng-attr-title="{{vm.validations.dispositionCode.tooltip}}">
                     <option ng-repeat="option in vm.dispositionCodes" value="{{option.disCode}}">{{option.disCode}}</option>
                 </select>
-                <button class="btn btn-default btn-sm" type="submit" data-toggle="modal" data-target="#addLetter" ng-click="vm.addLetterButtonClick()">{{vm.vari[0].ADD_LETTER}}</button>
-                <button class="btn btn-default btn-sm" type="submit" data-toggle="modal" data-target="#addDisposition" ng-click="vm.addDispositionButtonClick()">{{vm.vari[0].ADD_DISPOSITION}}</button>
+                <button class="btn btn-default btn-sm" type="submit" data-toggle="modal" data-target="#addLetter" ng-click="vm.addLetterButtonClick()" ng-disabled="vm.ncRecord.ncStatus !== 'WD' || !vm.domain.userHasEditAccess">{{vm.vari[0].ADD_LETTER}}</button>
+                <button class="btn btn-default btn-sm" type="submit" data-toggle="modal" data-target="#addDisposition" ng-click="vm.addDispositionButtonClick()" ng-disabled="vm.ncRecord.ncStatus !== 'WD' || !vm.domain.userHasEditAccess">{{vm.vari[0].ADD_DISPOSITION}}</button>
             </div>
         </div>
         <br>
@@ -95,7 +95,7 @@
                 <div class="row">
                     <div class="col-sm-12">
                         <textarea id="ncDescriptionMemo" class="textarea-smaller form-control form-control-static" rows="3" ng-readonly="vm.ncDescriptionMemoIsReadOnly"
-                            ng-change="vm.isRowUpdated = true" ng-model="vm.ncDescription"></textarea>
+                            ng-change="vm.domain.isNcUpdating = true" ng-model="vm.ncDescription"></textarea>
                     </div>
                 </div>
                 <div class="row">
@@ -111,7 +111,7 @@
                 <div class="row">
                     <div class="col-sm-12">
                         <textarea id="actionNeededMemo" class="textarea-smaller form-control form-control-static" rows="3" ng-readonly="vm.actionNeededMemoIsReadOnly"
-                            ng-change="vm.isRowUpdated = true" ng-model="vm.actionNeededMemo"></textarea>
+                            ng-change="vm.domain.isNcUpdating = true" ng-model="vm.actionNeededMemo"></textarea>
                     </div>
                 </div>
                 <div class="row">
@@ -127,7 +127,7 @@
                 <div class="row">
                     <div class="col-sm-12">
                         <textarea id="actionTakenMemo" class="textarea-smaller form-control form-control-static" rows="3" ng-readonly="vm.actionTakenMemoIsReadOnly"
-                            ng-change="vm.isRowUpdated = true" ng-model="vm.actionTakenMemo"></textarea>
+                            ng-change="vm.domain.isNcUpdating = true" ng-model="vm.actionTakenMemo"></textarea>
                     </div>
                 </div>
                 <div class="row">

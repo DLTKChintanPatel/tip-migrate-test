@@ -1,4 +1,4 @@
-// LINT_TAG FC1D1DD17129D9019EF7E69ECEB9E56D13304801E5BA0559DC2D65AEBF2F729A
+// LINT_TAG C0BE42BE158A2F98F11BD1E2D5B18A3BA336ED076C2099274B8924789C83F82
 'use strict';
 import $log from 'hlog';
 import Enums from '../../../common/enums';
@@ -13,6 +13,7 @@ class ncTypeSetupDomain{
         this.edited = false;
         this.saveDataDisable = true;
         this.dispositionCodeList = [];
+        this.processReportList = [];
     }
 
     /**Call on new NC Type creation */
