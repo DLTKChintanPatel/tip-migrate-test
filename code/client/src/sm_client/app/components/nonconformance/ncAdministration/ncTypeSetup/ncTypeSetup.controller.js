@@ -49,7 +49,7 @@ class NcTypeSetupController extends ComponentController {
         //     self.deleteCustomElement();
         // } );
 
-        this.getNcProcessReportTypeList();
+        //this.getNcProcessReportTypeList();
     }
 
     // save data
@@ -102,6 +102,7 @@ class NcTypeSetupController extends ComponentController {
     setRecord(record) {
         this.domain.ncType = record;
         this.domain.ncTypeOriginal = angular.copy(this.domain.ncType);
+        this.domain.originalNcType = angular.copy(this.domain.ncType);
         this.ncscope.$broadcast('RECORD_CHANGED');
     }
 
