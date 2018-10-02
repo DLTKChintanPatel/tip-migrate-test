@@ -34,7 +34,7 @@
                             <div class="col-md-12">
                                 <div class="pull-right">
                                     <label>{{vm.vari[0].CHARGE_SUPPLIER_WITH_FAILURE}}</label>
-                                    <div dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.chargeV"></div> 
+                                    <div id="chargeVChkBox" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.chargeV"></div> 
                                 </div>
                             </div>
                         </div>
@@ -50,7 +50,7 @@
                             <div class="col-md-12">
                                 <div class="pull-right">
                                     <label>{{vm.vari[0].ALLOW_CA_NC_CH_RECORD_TO_BE_VIEWABLE_FROM_PORTAL}}</label>
-                                    <div dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.allowPortalView"></div> 
+                                    <div id="allowPortalViewChkBox" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.allowPortalView"></div> 
                                 </div>
                             </div>
                         </div>
@@ -65,7 +65,7 @@
                             <div class="col-md-12">
                                 <div class="pull-right">
                                     <label>{{vm.vari[0].NC_CREATE_PRE_AND_DISPOSITION}}</label>
-                                    <div dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.ncTrace"></div> 
+                                    <div id="ncTraceChkBox" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.ncTrace"></div> 
                                 </div>
                             </div>
                         </div>
@@ -73,7 +73,7 @@
                             <div class="col-md-12">
                                 <div class="pull-right">
                                     <label>{{vm.vari[0].NC_CAUSE_CORRECTIVE_ACTION}}</label>
-                                    <div dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.ncTraceCauseScr"></div> 
+                                    <div id="ncTraceCauseScrChkBox" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.ncTraceCauseScr"></div> 
                                 </div>
                             </div>
                         </div>
@@ -81,7 +81,7 @@
                             <div class="col-md-12">
                                 <div class="pull-right">
                                     <label>{{vm.vari[0].CA_CAUSE_CORRECTIVE_ACTION}}</label>
-                                    <div dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.caTrace"></div> 
+                                    <div id="caTraceChkBox" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.caTrace"></div> 
                                 </div>
                             </div>
                         </div>
@@ -89,7 +89,7 @@
                             <div class="col-md-12">
                                 <div class="pull-right">
                                     <label>{{vm.vari[0].CH_CAUSE_CORRECTIVE_ACTION}}</label>
-                                    <div dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.chTrace"></div> 
+                                    <div id="chTraceChkBox" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.chTrace"></div> 
                                 </div>
                             </div>
                         </div>
@@ -97,7 +97,7 @@
                             <div class="col-md-12">
                                 <div class="pull-right">
                                     <label>{{vm.vari[0].APPLIES_TO_FRACAS}}</label>
-                                    <div dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.appliesToFracas"></div> 
+                                    <div id="appliesToFracasChkBox" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.appliesToFracas"></div> 
                                 </div>
                             </div>
                         </div>
@@ -105,7 +105,7 @@
                             <div class="col-md-12">
                                 <div class="pull-right">
                                     <label>{{vm.vari[0].SPR_ANALYSIS_SCREEN}}</label>
-                                    <div dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.appliesToSpr"></div> 
+                                    <div id="appliesToSprChkBox" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.appliesToSpr"></div> 
                                 </div>
                             </div>
                         </div>
@@ -122,7 +122,7 @@
                             <div class="col-md-12">
                                 <div class="pull-right">
                                     <label>{{vm.vari[0].RESET_RI_SKIP_LOT_VALUES}}</label>
-                                    <div dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.resetSkipLot"></div> 
+                                    <div id="resetSkipLotChkBox" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.resetSkipLot"></div> 
                                 </div>
                             </div>
                         </div>
@@ -130,7 +130,7 @@
                             <div class="col-md-12">
                                 <div class="pull-right">
                                     <label>{{vm.vari[0].APPLIES_TO_AUTO_SAMPLING}}</label>
-                                    <div dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.appliesToSampling"></div> 
+                                    <div id="appliesToSamplingChkBox" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.appliesToSampling"></div> 
                                 </div>
                             </div>
                         </div>
@@ -142,11 +142,11 @@
                                         <div class="col-md-12">
                                             <div style="text-align:center">
                                                 <label>{{vm.vari[0].WCA_APP}}</label>
-                                                <div dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.updateSkipLotWca"></div> 
+                                                <div id="updateSkipLotWcaChkBox" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.updateSkipLotWca"></div> 
                                                 <label>{{vm.vari[0].WCL_APP}}</label>
-                                                <div dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.updateSkipLotWcl"></div> 
+                                                <div id="updateSkipLotWclChkBox" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.updateSkipLotWcl"></div> 
                                                 <label>{{vm.vari[0].CLS_APP}}</label>
-                                                <div dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.updateSkipLotCls"></div> 
+                                                <div id="updateSkipLotClsChkBox" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.updateSkipLotCls"></div> 
                                             </div>
                                         </div>
                                     </div>
@@ -165,11 +165,11 @@
                                 <div class="row">
                                     <div class="col-md-12">
                                         <label>{{vm.vari[0].CREDIT_DUE}}</label>
-                                        <div dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-change="vm.costpointChange('C')" ng-model="vm.domain.queryData.costpointDispositionC"></div> 
+                                        <div id="costpointDispositionCChkBox" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-change="vm.costpointChange('C')" ng-model="vm.domain.queryData.costpointDispositionC"></div> 
                                         <label>{{vm.vari[0].PAY_ANYWAY}}</label>
-                                        <div dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-change="vm.costpointChange('P')" ng-model="vm.domain.queryData.costpointDispositionP"></div> 
+                                        <div id="costpointDispositionPChkBox" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-change="vm.costpointChange('P')" ng-model="vm.domain.queryData.costpointDispositionP"></div> 
                                         <label>{{vm.vari[0].REPAIR_REPLACE}}</label>
-                                        <div dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-change="vm.costpointChange('R')" ng-model="vm.domain.queryData.costpointDispositionR"></div> 
+                                        <div id="costpointDispositionRChkBox" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-change="vm.costpointChange('R')" ng-model="vm.domain.queryData.costpointDispositionR"></div> 
                                     </div>
                                 </div>
                             </div>
