@@ -5326,3 +5326,6 @@ ALLOW_TO_WD = ALLOW RPT WD
 ALLOW_TO_WA = ALLOW RPT WA
 ALLOW_TO_WCL = ALLOW RPT WCL
 ALLOW_TO_CLS = ALLOW RPT CLSCA_TYPES_ACT_AS_NC_FILTER = CA Types added below will function as a filter, and only those types added will be available to be created from an NC document of this type.CANCEL_CHANGES = Are you sure you want to cancel your changes?
+INVALID_PROCESS_REPORT_TYPE = Please enter valid Process Report Type before continuing.
+DUPLICATE_NC_TYPE_TO_PROCESS_TYPE_EXIST =  A Duplicate NC Type to NC Process Report Type exist in the database.
+PLEASE_ENTER_REPORT_SETUP_TYPE = Please Enter Report Setup Type before continuing.

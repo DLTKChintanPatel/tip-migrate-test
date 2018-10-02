@@ -8,16 +8,19 @@ package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.DispositionCodesDAO;
 import com.tiptech.tipqadatamodel.dao.GApprovalGroupsDAO;
+import com.tiptech.tipqadatamodel.dao.GCauseCodesDAO;
 import com.tiptech.tipqadatamodel.dao.LocationDAO;
 import com.tiptech.tipqadatamodel.dao.NcProcessReportDAO;
 import com.tiptech.tipqadatamodel.dao.NcTypeDAO;
 import com.tiptech.tipqadatamodel.dao.NcTypeRptTypeRelDAO;
 import com.tiptech.tipqadatamodel.domain.GApprGroups;
+import com.tiptech.tipqadatamodel.domain.GCauseCodes;
 import com.tiptech.tipqadatamodel.domain.GDispCodes;
 import com.tiptech.tipqadatamodel.domain.GLocationCodes;
 import com.tiptech.tipqadatamodel.domain.NcApprovals;
 import com.tiptech.tipqadatamodel.domain.NcProcessReport;
 import com.tiptech.tipqadatamodel.domain.NcTypDisCdRel;
+import com.tiptech.tipqadatamodel.domain.NcTypeCcCdRel;
 import com.tiptech.tipqadatamodel.domain.NcTypeHist;
 import com.tiptech.tipqadatamodel.domain.NcTypeRptTypeRel;
 import com.tiptech.tipqadatamodel.dto.NcTypeCaRelationRequestDTO;
@@ -28,12 +31,15 @@ import com.tiptech.tipqadatamodel.util.DateUtils;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import com.tiptech.tipqaservices.dto.CreateOrUpdateNcApprovalGroupRequestDTO;
 import com.tiptech.tipqaservices.dto.CreateOrUpdateNcProcReportTypeRequestDTO;
+import com.tiptech.tipqaservices.dto.CreateUpdateDeleteNcTypeToCauseCodeRequestDTO;
 import com.tiptech.tipqaservices.dto.GetApprovalGroupByNcTypeListRequestDTO;
 import com.tiptech.tipqaservices.dto.GetDispositionCodeListResponseDTO;
 import com.tiptech.tipqaservices.dto.GetNcProcessReportListResponseDTO;
+import com.tiptech.tipqaservices.dto.GetNcTypeToCauseCodeListRequestDTO;
 import com.tiptech.tipqaservices.dto.NcBaseDTO;
 import com.tiptech.tipqaservices.dto.NcTypeHistoryListResponseDTO;
 import com.tiptech.tipqaservices.dto.NcTypeRequestDTO;
+import java.util.ArrayList;
 import java.util.List;
 import static java.util.Objects.isNull;
 import org.apache.logging.log4j.LogManager;
@@ -80,6 +86,9 @@ public class NcTypeService {
     
     @Autowired
     private NcTypeRptTypeRelDAO ncTypeRptTypeRelDAO;
+    
+    @Autowired
+    private GCauseCodesDAO gCauseCodesDAO;
     
     
     public NcTypeHistoryListResponseDTO getNcTypeHistList(NcTypeRequestDTO request){
@@ -256,14 +265,14 @@ public class NcTypeService {
                 ncTypeRptTypeRelDAO.deleteNcTypeRptTypeRel(element);
             }
             else if(!isNullorEmpty(element.getIsNew()) && element.getIsNew().equals("T")){
-//                element.setDateModified(dateUtils.getCurrentDBDate());
-//                element.setWhoModified(userInfo.getLoginId());
+                element.setDateModified(dateUtils.getCurrentDBDate());
+                element.setWhoModified(userInfo.getLoginId());
                 ncTypeRptTypeRelDAO.saveOrUpdateNcTypeRptTypeRel(element, true);
             }
             else{
                 if(!isNullorEmpty(element.getIsEdited()) && element.getIsEdited().equals("T")){
-//                    element.setDateModified(dateUtils.getCurrentDBDate());
-//                    element.setWhoModified(userInfo.getLoginId());
+                    element.setDateModified(dateUtils.getCurrentDBDate());
+                    element.setWhoModified(userInfo.getLoginId());
                     ncTypeRptTypeRelDAO.saveOrUpdateNcTypeRptTypeRel(element, false);
                 }
             }
@@ -275,6 +284,76 @@ public class NcTypeService {
     private boolean isNcTypeRptTypeRelExist(NcTypeRptTypeRel element, BaseDTO response, List<String> businessUnitList){
         boolean isRelationExist = false;
         NcTypeRptTypeRel result = ncTypeRptTypeRelDAO.getNcTypeToNcProcessReportRecord(element.getNcRptType(), businessUnitList, element.getNcType());
+        if(result != null){
+            isRelationExist = true;
+            response.setMessage("RELATION_EXIST");
+        }
+        return isRelationExist;
+    }
+    
+    public GetNcTypeToCauseCodeListRequestDTO getNcTypeToCauseCodeList(NcTypeRequestDTO request){
+        GetNcTypeToCauseCodeListRequestDTO response = new GetNcTypeToCauseCodeListRequestDTO();
+        List<NcTypeCcCdRel> ncTypeToCauseCodeList = new ArrayList<>();
+        List<Object[]> resultList = ncTypeDAO.getNcTypeToCauseCodeTab(request.getTypeCode(), request.getBusinessUnit());
+        for(Object[] element: resultList){
+            NcTypeCcCdRel record = new NcTypeCcCdRel(element);
+            ncTypeToCauseCodeList.add(record);
+        }
+        response.setNcTypeToCauseCodeList(ncTypeToCauseCodeList);
+        return response;
+    }
+    
+    public BaseDTO createUpdateDeleteNcTypeToNcProcReportTypeRecord(CreateUpdateDeleteNcTypeToCauseCodeRequestDTO request)throws Exception{
+        BaseDTO response = new BaseDTO();
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        List<NcTypeCcCdRel> ncTypeToCauseCodeRequestList =  request.getNcTypeToCauseCodeRelationList();
+        for(NcTypeCcCdRel element: ncTypeToCauseCodeRequestList){
+            if(!element.getIsDelete().equals("T") && ( element.getIsNew().equals("T") || element.getIsEdited().equals("T"))){
+                if(!isNullorEmpty(element.getCauseCode())){
+                    if(element.getCauseCode().contains("%") || element.getCauseCode().contains("_")){
+                        response.setMessage("INVALID_CAUSE_CODE");
+                        return response;
+                    }
+                    GCauseCodes causeCodeRecord = gCauseCodesDAO.getCauseCode(element.getCauseCode(), businessUnitList);
+                    boolean recordExist = !isNull(causeCodeRecord);
+                    if(!recordExist){
+                        response.setMessage("INVALID_CAUSE_CODE");
+                        return response;
+                    }
+                }
+
+                boolean realtionExist = isNcTypeCcCdRelExist(element, response);
+                if(realtionExist){
+                    return response;
+                }
+
+            }
+        }
+        
+        for(NcTypeCcCdRel element: ncTypeToCauseCodeRequestList){
+            if(!isNullorEmpty(element.getIsDelete()) && element.getIsDelete().equals("T")){
+                ncTypeDAO.deleteNcTypeToCauseCode(element);
+            }
+            else if(!isNullorEmpty(element.getIsNew()) && element.getIsNew().equals("T")){
+//                element.setDateModified(dateUtils.getCurrentDBDate());
+//                element.setWhoModified(userInfo.getLoginId());
+                ncTypeDAO.createUpdateNcTypeToCauseCode(element, true);
+            }
+            else{
+                if(!isNullorEmpty(element.getIsEdited()) && element.getIsEdited().equals("T")){
+//                    element.setDateModified(dateUtils.getCurrentDBDate());
+//                    element.setWhoModified(userInfo.getLoginId());
+                    ncTypeDAO.createUpdateNcTypeToCauseCode(element, false);
+                }
+            }
+        }
+        
+        return response;
+    }
+    
+    private boolean isNcTypeCcCdRelExist(NcTypeCcCdRel element, BaseDTO response){
+        boolean isRelationExist = false;
+        NcTypeCcCdRel result = ncTypeDAO.getNcTypeToCauseCodeRecord(element.getNcType(), element.getBusinessUnit(), element.getCauseCode());
         if(result != null){
             isRelationExist = true;
             response.setMessage("RELATION_EXIST");

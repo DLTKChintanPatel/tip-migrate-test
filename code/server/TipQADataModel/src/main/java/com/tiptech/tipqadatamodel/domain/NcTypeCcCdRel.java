@@ -14,8 +14,25 @@ public class NcTypeCcCdRel  implements java.io.Serializable {
      private String causeCode;
      private String businessUnit;
      private String origBusinessUnit;
+     // Non DB Fields
+     private String isNew;
+     private String isEdited;
+     private String isDelete;
+     private String description;
 
     public NcTypeCcCdRel() {
+    }
+    
+    public NcTypeCcCdRel(Object[] element) {
+        this.ncType = (String)element[0];
+        this.businessUnit = (String)element[1];
+        this.causeCode = (String)element[2];
+        this.ncTypeCcCdRelPk = (element[3] != null) ? ((Number)element[3]).longValue() : 0;;
+        this.origBusinessUnit = (String)element[4];
+        this.isNew = "F";
+        this.isEdited = "F";
+        this.isDelete = "F";
+        this.description = (String)element[5];
     }
 
     public NcTypeCcCdRel(long ncTypeCcCdRelPk, String ncType, String causeCode, String businessUnit, String origBusinessUnit) {
@@ -24,6 +41,28 @@ public class NcTypeCcCdRel  implements java.io.Serializable {
        this.causeCode = causeCode;
        this.businessUnit = businessUnit;
        this.origBusinessUnit = origBusinessUnit;
+    }
+
+    public NcTypeCcCdRel(long ncTypeCcCdRelPk, String ncType, String causeCode, String businessUnit, String origBusinessUnit, String isNew, String isEdited, String isDelete, String description) {
+        this.ncTypeCcCdRelPk = ncTypeCcCdRelPk;
+        this.ncType = ncType;
+        this.causeCode = causeCode;
+        this.businessUnit = businessUnit;
+        this.origBusinessUnit = origBusinessUnit;
+        this.isNew = isNew;
+        this.isEdited = isEdited;
+        this.isDelete = isDelete;
+        this.description = description;
+    }
+    
+    
+
+    public String getDescription() {
+        return description;
+    }
+
+    public void setDescription(String description) {
+        this.description = description;
     }
    
     public long getNcTypeCcCdRelPk() {
@@ -60,6 +99,30 @@ public class NcTypeCcCdRel  implements java.io.Serializable {
     
     public void setOrigBusinessUnit(String origBusinessUnit) {
         this.origBusinessUnit = origBusinessUnit;
+    }
+
+    public String getIsNew() {
+        return isNew;
+    }
+
+    public void setIsNew(String isNew) {
+        this.isNew = isNew;
+    }
+
+    public String getIsEdited() {
+        return isEdited;
+    }
+
+    public void setIsEdited(String isEdited) {
+        this.isEdited = isEdited;
+    }
+
+    public String getIsDelete() {
+        return isDelete;
+    }
+
+    public void setIsDelete(String isDelete) {
+        this.isDelete = isDelete;
     }
 
 
