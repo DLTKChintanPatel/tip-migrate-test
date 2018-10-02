@@ -1,4 +1,4 @@
-// LINT_TAG 11094A96AA2D3770D0C868F59593656B1FF67816FEA5816B062476BC64D0EBEA
+// LINT_TAG C549CB5D938BEE0CE842BF4101BA098B3F867FDC821DB7FADB32D6E9CD5ADE0A
 'use strict';
 import $log from 'hlog';
 import LoginIdController from '../loginId.controller';
@@ -6,6 +6,7 @@ import GridController from '../../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig } from '../../../grid/grid.controller';
 import { openDepartmentFindForm } from '../../../common/departmentFindForm/departmentFindForm.controller';
 import { openLoginIdFindForm } from '../../../common/loginIdFindForm/loginIdFindForm.controller';
+import { openPersonnelTitleFindForm } from '../../../common/personnelTitleFindForm/personnelTitleFindForm.controller';
 
 class CurrentBusinessUnitController extends LoginIdController {
     constructor(currentBusinessUnitService, dataService, $state, loginIdDomain, $stateParams, $q, $scope, $location, $timeout) {
@@ -337,6 +338,19 @@ class CurrentBusinessUnitController extends LoginIdController {
         if(selectedRoe && selectedRoe[0].loginId){
             this.domain.currentBusinessUnitDetail.supervisor = selectedRoe[0].loginId;
         }
+    }
+
+    openPersonnelTitleFindForm() {
+        angular.element('#personnelTitleQuery').modal('show');
+        openPersonnelTitleFindForm(this);
+    }
+
+    personnelTitleFindFormGridClickOK(selectedRows) {
+        if(selectedRows != null && selectedRows[0] != null) {
+            this.domain.currentBusinessUnitDetail.personnelTitle = selectedRows[0].personnelTitle;
+            this. currentBusinessUnitDataChanged();
+        }
+        angular.element('#personnelTitleQuery').modal('hide');
     }
   
 }

@@ -132,8 +132,8 @@
                         <div class="col-sm-3 col-md-3 text-right">
                             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].TITLE_OCCUPATION}}">{{vm.vari[0].TITLE_OCCUPATION}}</label>
                         </div>
-                        <div class="col-sm-9 col-md-9" style="padding-left: 0;">
-                            <input type="text" maxlength="40" class="form-control" ng-disabled="vm.domain.isScreenReadOnly" ng-change="vm.currentBusinessUnitDataChanged()" ng-model="vm.domain.currentBusinessUnitDetail.personnelTitle">
+                        <div class="col-sm-9 col-md-9 has-feedback" style="padding-left: 0;">
+                            <input type="text" maxlength="40" class="form-control" ng-disabled="vm.domain.isScreenReadOnly" ng-change="vm.currentBusinessUnitDataChanged()" ng-model="vm.domain.currentBusinessUnitDetail.personnelTitle"><span ng-click="vm.openPersonnelTitleFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                         </div>
                     </div>
                     <div class="row equal-margin">
@@ -362,3 +362,4 @@
 
 <tipdepartmentfindform lang="vm.vari[0]" pagescope="vm"></tipdepartmentfindform>
 <tiploginidfindform lang="vm.vari[0]" pagescope="vm"></tiploginidfindform>
+<tippersonneltitlefindform lang="vm.vari[0]" pagescope="vm"></tippersonneltitlefindform>
