@@ -1,4 +1,4 @@
-// LINT_TAG 699D8133CF6FFF7187C758564E2DA87815B1D32E00603AE1C1D809E8E273B5B5
+// LINT_TAG 2BB82651EA44B23DD50055054B776651223E4C0D9A92F1891136B6C9C79A517F
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -2097,7 +2097,9 @@ class ncDispositionController extends NonconformanceController {
                 this.disableDisposition = ((data.ncLine.length == 1) ||
                     (data.taskCode == "A" && data.actionCompleteBool) ||
                     (data.taskCode == "I" && data.inspectionCompleteBool) ||
-                    (data.taskCode == "B" && data.actionCompleteBool && data.inspectionCompleteBool));
+                    (data.taskCode == "B" && data.actionCompleteBool && data.inspectionCompleteBool) ||
+                    this.ncRecord.ncStatus !== 'WD' ||
+                    !this.domain.userHasEditAccess);
             }
 
             this.domain.isNcUpdating = false;
@@ -2236,7 +2238,7 @@ class ncDispositionController extends NonconformanceController {
     getDispositionManagerAuditGridConfig() {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
         gridConfig.bindingOptions = {
-            dataSource: 'vm.results1'
+            dataSource: 'vm.results'
         };
         gridConfig.columns = this.ncDispositionService.getNcDispositionManagerAuditColumns( this.vari[0] );
         gridConfig.editing = {
@@ -2423,7 +2425,7 @@ class ncDispositionController extends NonconformanceController {
             "modLinkSN": 0,
             "referenceDesignator": '',
             "serials": [],
-            "isTextRevised": 'F',
+            "isTextRevised": 'T',
             "lineQty": 1
         };
         this.ncLineItem.serials.push(this.serialNumber);
@@ -2458,33 +2460,37 @@ class ncDispositionController extends NonconformanceController {
 
     saveExistingNCData(data, cleanup) {
         $log.info('saveExistingNCData: beginning', data);
-        return this.ncDispositionService.saveExistingNonConformance(data, cleanup).then(data1 => {
-            $log.info('saveExistingNCData: end', data1);
-            let reqParams = {
-                ncnumber: this.ncRecord.ncnumber,
-                loginId: this.userData.loginId,
-                businessUnit: this.userData.businessUnit,
-                ncsn: this.ncRecord.ncsn,
-                siteCode: this.ncRecord.siteCode,
-                supplierNumber: this.ncRecord.ncSupplier,
-                securityGroups: this.userData.securityGroups
-            };
-            this.ncDispositionService.getNcRecord(reqParams)
-                .then(ncData => {
-                    if (ncData.message) {
+        if (!cleanup) {
+            return this.ncDispositionService.saveExistingNonConformance(data, cleanup).then(data1 => {
+                $log.info('saveExistingNCData: end', data1);
+                let reqParams = {
+                    ncnumber: this.ncRecord.ncnumber,
+                    loginId: this.userData.loginId,
+                    businessUnit: this.userData.businessUnit,
+                    ncsn: this.ncRecord.ncsn,
+                    siteCode: this.ncRecord.siteCode,
+                    supplierNumber: this.ncRecord.ncSupplier,
+                    securityGroups: this.userData.securityGroups
+                };
+                this.ncDispositionService.getNcRecord(reqParams)
+                    .then(ncData => {
+                        if (ncData.message) {
 
-                    } else {
-                        this.domain.setNcData(ncData);
-                        this.ncData = ncData;
-                        this.ncRecord = ncData.ncRecord;
-                        this.updateWithNcRecord(this.ncRecord);
-                        if (this.userData.restrictSupplier) {
-                            this.getDefaultContacts();
+                        } else {
+                            this.domain.setNcData(ncData);
+                            this.ncData = ncData;
+                            this.ncRecord = ncData.ncRecord;
+                            this.updateWithNcRecord(this.ncRecord);
+                            if (this.userData.restrictSupplier) {
+                                this.getDefaultContacts();
+                            }
                         }
-                    }
-                });
-            //this.ncData = data1;
-        });
+                    });
+                //this.ncData = data1;
+            });
+        } else {
+            return this.ncDispositionService.saveExistingNonConformance(data, cleanup);
+        }
     }
     
     addDispositionButtonClick() {
@@ -2630,7 +2636,7 @@ class ncDispositionController extends NonconformanceController {
 
         this.dataService.getMemo(ncDescriptionMemoRequest)
             .then(result => {
-                this.ncDescription = this.originalncDescriptionMemo = result.data.text;
+                this.ncDescription = this.originalNcDescriptionMemo = result.data.text;
                 $log.info('ncDescriptionMemo', [ncDescriptionMemoRequest, result]);
             });
         this.ncDescriptionAttachSettings.attachmentGrp = this.descriptionAttachGrp;         
@@ -2642,7 +2648,7 @@ class ncDispositionController extends NonconformanceController {
         if((this.domain.isNcUpdating)
             || (this.originalActionNeededMemo !== this.actionNeededMemo) 
             || (this.originalActionTakenMemo !== this.actionTakenMemo)
-            || (this.originalncDescriptionMemo !== this.ncDescription)) {
+            || (this.originalNcDescriptionMemo !== this.ncDescription)) {
                 if (getGridInstance(this.dispositionManagerGridContainer).getSelectedRowsData()[0].ncLine.length == 1) {
                     this.saveNcLine(getGridInstance(this.dispositionManagerGridContainer).getSelectedRowsData()[0], cleanup);
                 } else {
@@ -2665,7 +2671,7 @@ class ncDispositionController extends NonconformanceController {
         this.ncData.ncline.forEach(c =>{
             if (c.ncLetter === data.ncLetter){
                 c.description = this.ncDescription;
-                c.isTextRevised = "T";
+                c.isTextRevised = this.originalNcDescriptionMemo !== this.ncDescription ? 'T' : 'F';
                 c.attachmentGrp = this.ncDescriptionAttachSettings.attachmentGrp; 
             }
         }); 
@@ -2705,19 +2711,20 @@ class ncDispositionController extends NonconformanceController {
         dispositionSaveRequest.updateDateInspected = data.updateDateInspected;
         dispositionSaveRequest.dateActionCompleted = data.dateActionCompleted;
         dispositionSaveRequest.dateInspected = data.dateInspected;
+        console.log(`DISPOSITION SAVE REQUEST: ${JSON.stringify(dispositionSaveRequest)}`);
         return this.ncDispositionService.saveDispositionManager(dispositionSaveRequest, cleanup) ;   
     }
     
     saveNcDescriptionAttachments(attachmentGrp) {
-        this.saveNcLine(angular.element('#gridContainer').dxDataGrid('instance').getSelectedRowsData()[0]);    
+        this.saveNcLine(getGridContainer(this.dispositionManagerGridContainer).getSelectedRowsData()[0]);    
     }
     
     saveActionNeededAttachments(attachmentGrp) {
-        this.saveData(angular.element('#gridContainer').dxDataGrid('instance').getSelectedRowsData()[0]);
+        this.saveData(getGridContainer(this.dispositionManagerGridContainer).getSelectedRowsData()[0]);
     }
     
     saveActionTakenAttachments(attachmentGrp) {
-        this.saveData(angular.element('#gridContainer').dxDataGrid('instance').getSelectedRowsData()[0]);
+        this.saveData(getGridContainer(this.dispositionManagerGridContainer).getSelectedRowsData()[0]);
     }
     
     auditTrailButtonClick() {
@@ -2731,11 +2738,12 @@ class ncDispositionController extends NonconformanceController {
     
     getAuditTrailData(nonconformanceGetRequestDto) {
         this.ncDispositionService.getDispositionManagerAuditData(nonconformanceGetRequestDto).then(response => {
-            if (response.message) {
-                this.userMessage = response.message;
-                angular.element('#userMessage').modal('show');
-            }  
-            this.ncDispositionManagerAuditData = response;              
+            if (response[0].message) {
+                this.warningMessage = this.vari[0][response[0].message] ? this.vari[0][response[0].message] : response[0].message;
+                angular.element('#warningMessNcDisp').modal('show');
+            } else {
+                this.ncDispositionManagerAuditData = response;
+            }
         });
     }
     // END FROM DISPOSITION MANAGER
@@ -3060,11 +3068,15 @@ class ncDispositionController extends NonconformanceController {
                 case "stateChange":
                     super.cleanup();
                     $log.info( "goingtostate=", super.getGoingToState() );
-                    // this.saveData();
-                    if ( ( !super.getGoingToState().includes( "app.nonconformance" ) || super.getGoingToState().includes( "app.nonconformance.nclist" ) ) && this.ncRecord && this.ncRecord.ncsn ) {
-                        super.unlockNc( this.ncRecord.ncsn );
+                    if (this.useDispositionManager) {
+                        this.saveAndUnlock(false);
                     } else {
-                        // this.updateMemosTextForLetter();
+                        // this.saveData();
+                        if ( ( !super.getGoingToState().includes( "app.nonconformance" ) || super.getGoingToState().includes( "app.nonconformance.nclist" ) ) && this.ncRecord && this.ncRecord.ncsn ) {
+                            super.unlockNc( this.ncRecord.ncsn );
+                        } else {
+                            // this.updateMemosTextForLetter();
+                        }
                     }
                     doLogout = false;
                     break;
@@ -3078,9 +3090,13 @@ class ncDispositionController extends NonconformanceController {
                 case "unloadHandler":
                 case "tip:logout":
                     super.cleanup();
-                    if ( this.ncRecord && this.ncRecord.ncsn > 0 ) {
-                        this.saveData( true );
-                        super.unlockNc( this.ncRecord.ncsn );
+                    if (this.useDispositionManager) {
+                        this.saveAndUnlock(false);
+                    } else {
+                        if ( this.ncRecord && this.ncRecord.ncsn > 0 ) {
+                            this.saveData( true );
+                            super.unlockNc( this.ncRecord.ncsn );
+                        }
                     }
                     doLogout = false;
                     break;
