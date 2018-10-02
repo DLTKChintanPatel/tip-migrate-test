@@ -1,4 +1,4 @@
-// LINT_TAG 8CF500BFEEFAAB75409DA63F6F257286B25B2FF2130F466BB2546C990643831E
+// LINT_TAG 9F9206499D35BDDE0ED36C180217EA5E9A9403BADC2A3592F55A07E2888B1638
 'use strict';
 import $log from 'hlog';
 import defectToFactoryRelationController from '../defectToFactoryRelation.controller';
@@ -66,7 +66,7 @@ class defectToFactoryRelationQueryController extends defectToFactoryRelationCont
     defectCodeFindFormGridClickOK ( selectedRow ) {
         angular.element( '#defectCodeFindForm' ).modal( 'hide' );
         this.queryData.defectCode = selectedRow[0].defectCode;
-        this.queryData.defectCode = selectedRow[0].defLongDesc;
+        this.queryData.defLongDesc = selectedRow[0].defLongDesc;
     }
 
     //Find Form End
