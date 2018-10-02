@@ -1,3 +1,4 @@
+// LINT_TAG 4BC7676D20A8CDEC59B96D160A6BAFCFCBE30897F7B8D5930981DD05E2F01ACA
 package com.tiptech.tipqaservices.service;
 
 import com.habarisoft.scroogexhtml.ScroogeXHTML;
@@ -12,14 +13,8 @@ import com.tiptech.tipqaservices.util.HtmlToRtfConverter;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.StringWriter;
-import java.io.Writer;
 import java.security.InvalidParameterException;
-import java.sql.Clob;
-import java.sql.SQLException;
-import javax.swing.JEditorPane;
-import javax.swing.text.BadLocationException;
 import javax.swing.text.Document;
-import javax.swing.text.EditorKit;
 import static java.util.Objects.isNull;
 import javax.swing.text.rtf.RTFEditorKit;
 import org.apache.commons.beanutils.BeanUtils;
@@ -124,6 +119,29 @@ public class MemoService {
         return memoResponseDTO;
     }
     
+    /**
+     * TODO : Talk to Dhaivat and refactor the above method to use this simple one.
+     * Also, if agreed change the access modifier to private instead of public static
+     * @param rtfText
+     * @return 
+     */
+    public static String convertRTFToHTMLText(String rtfText) {
+        String htmlText = rtfText;
+        if (rtfText != null && rtfText.length() > 0) {
+            ScroogeXHTML scrooge = new ScroogeXHTML();
+            //configure conversion options
+            scrooge.setAddOuterHTML(true);
+            scrooge.setConvertTables(true);
+            scrooge.setDocumentType(DocumentType.HTML5);
+            try {
+                htmlText = scrooge.convert(rtfText);
+            } catch (IOException ex) {
+                logger.error("Problem converting the given RTFText : "+ rtfText, ex);
+            }
+        }
+        return htmlText;
+    }
+    
     public MemoResponseDTO getMemoTextAuditData(MemoRequestDTO req, String businessUnit) {
         if (isNull(req)){
             throw new IllegalArgumentException(DebugUtility.objToString(req, MemoRequestDTO.class));
@@ -170,38 +188,6 @@ public class MemoService {
             }
         }
         return memoResponseDTO;
-    }
-    
-    private static String rtfToHtml(Clob rtfText) {
-        String htmlString = null;
-        
-        InputStream in = null;
-        try {
-            JEditorPane p = new JEditorPane();
-            p.setContentType("text/rtf");
-            EditorKit kitRtf = p.getEditorKitForContentType("text/rtf");
-            in = rtfText.getAsciiStream();
-            kitRtf.read(in, p.getDocument(), 0);
-            kitRtf = null;
-            
-            EditorKit kitHtml = p.getEditorKitForContentType("text/html");
-            Writer writer = new StringWriter();
-            kitHtml.write(writer, p.getDocument(), 0, p.getDocument().getLength());
-            
-            htmlString = writer.toString();
-        } catch (SQLException | IOException | BadLocationException e) {
-            logger.error(e.getMessage(), e);
-        } finally {
-            if (in != null) {
-                try {
-                    in.close();
-                } catch (IOException ex) {
-                    logger.error(ex);
-                }
-            }
-        }
-        return htmlString;
-
     }
 
     public long saveMemo(String moduleType, String businessUnit, String text, Long mtsn) {

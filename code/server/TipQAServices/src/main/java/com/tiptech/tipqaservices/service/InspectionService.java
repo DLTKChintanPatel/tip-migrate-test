@@ -1,4 +1,4 @@
-// LINT_TAG 109F34BF54C00E0917DCA139AFA38FB595516D7A5A42461B70B654B3846F65B8
+// LINT_TAG BD49A929AF1FD33DA56D3BE5E6897BD5550D4B1B2C2C6D859BFC3260BCFBB9EA
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -1651,18 +1651,6 @@ public class InspectionService {
                     //Use sample size from ip_result, don't recalculate.
                     //BigDecimal sampleSize = CalculationHelper.calculateSamplingValues(ipCommCrit.getPlanCode(), ipCommCrit.getPercentQty(), new Long(lotQty.longValue()));
                     //inspectionCriteriaDTO.setSampleSize(sampleSize.longValue());
-                    // get Viewable Attachment
-                    
-                    AttachmentRequestDTO attachRequest = new AttachmentRequestDTO();
-                    attachRequest.setAtRev( 0 );
-                    attachRequest.setAtSn( 0 );
-                    attachRequest.setAttachmentGrp( inspectionCriteriaDTO.getAttachmentGrpViewable() );
-                    attachRequest.setModuleType( "IP" );
-                    attachRequest.setBusinessUnit( inspectionCriteriaDTO.getBusinessUnit() );
-                    attachRequest.setrStatus( "A" );
-                    AttachmentResponseDTO attachResponse = attachmentService.getAttachment( attachRequest );
-                    inspectionCriteriaDTO.setAttachment( attachResponse.getAttachment() );
-                    
                 }
             }
             
@@ -1670,8 +1658,21 @@ public class InspectionService {
                 MemoRequestDTO resultMemoReq = new MemoRequestDTO("IP","A",inspectionCriteriaDTO.getResultMtsn());
                 inspectionCriteriaDTO.setResult(memoService.getMemoText(resultMemoReq, inspectionCriteriaDTO.getBusinessUnit()).getText());
             }
-            
-            inspectionCriteriaDTOList.add( inspectionCriteriaDTO );
+            /**
+             * load viewable Attachment, if available
+             */
+            if (inspectionCriteriaDTO.getAttachmentGrpViewable() > 0) {
+                AttachmentRequestDTO attachRequest = new AttachmentRequestDTO();
+                attachRequest.setAtRev(0);
+                attachRequest.setAtSn(0);
+                attachRequest.setAttachmentGrp(inspectionCriteriaDTO.getAttachmentGrpViewable());
+                attachRequest.setModuleType("IP");
+                attachRequest.setBusinessUnit(inspectionCriteriaDTO.getBusinessUnit());
+                attachRequest.setrStatus("A");
+                AttachmentResponseDTO attachResponse = attachmentService.getAttachment(attachRequest);
+                inspectionCriteriaDTO.setAttachment(attachResponse.getAttachment());
+            }
+            inspectionCriteriaDTOList.add(inspectionCriteriaDTO);
         }
         // remove duplicate entries
         inspectionCriteriaDTOList = removeDuplicates( inspectionCriteriaDTOList );
