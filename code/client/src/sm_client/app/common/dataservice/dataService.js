@@ -1,4 +1,4 @@
-// LINT_TAG 87DAEF50EB0A627EE2555C596739490C6240564FE1848E8341903E67718D61B0
+// LINT_TAG 57EAF658AAB5E24C02C8EB058415E7B17EC5AFBDA04216D68564EEA08D8D0A9A
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2746,6 +2746,10 @@ class DataService {
 
     findSecurityGroupList ( params ) {
         return this.doPut( 'find/securityGroup', params );
+    }
+
+    findWorkShiftList ( params ) {
+        return this.doPut( 'find/workShift', params );
     }
 
     //PwAdmins
