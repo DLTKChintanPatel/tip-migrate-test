@@ -1,4 +1,4 @@
-// LINT_TAG A6A6147F2A6BB9FF495EA33668BFD216691585EA9B1D0B0FBBE758BB7368E353
+// LINT_TAG 7096799E9D6CF352D04B8CFA7A5FA0DE9C10B851460AC7B8B77754EC19F659A5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -34,6 +34,7 @@ import com.tiptech.tipqadatamodel.dao.PartCriticalityDAO;
 import com.tiptech.tipqadatamodel.dao.PoLineItemDAO;
 import com.tiptech.tipqadatamodel.dao.ProductGroupDAO;
 import com.tiptech.tipqadatamodel.dao.ProgramDAO;
+import com.tiptech.tipqadatamodel.dao.RecordLockingDAO;
 import com.tiptech.tipqadatamodel.dao.RiRecordDAO;
 import com.tiptech.tipqadatamodel.dao.RiSerialsDAO;
 import com.tiptech.tipqadatamodel.dao.RiTransactDAO;
@@ -165,6 +166,8 @@ import com.tiptech.tipqaservices.dto.FindOperationResponseDTO;
 import com.tiptech.tipqaservices.dto.FindStandardTextResponseDTO;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.MemoResponseDTO;
+import com.tiptech.tipqaservices.dto.RecordLockFindFormRequestDTO;
+import com.tiptech.tipqaservices.dto.RecordLockFindFormResponseDTO;
 import com.tiptech.tipqaservices.dto.SecurityGroupFindFormRequestDTO;
 import com.tiptech.tipqaservices.dto.SecurityGroupFindFormResponseDTO;
 import java.util.ArrayList;
@@ -300,6 +303,9 @@ public class LookupService {
     
     @Autowired
     private SecurityDAO securityDAO;
+    
+    @Autowired
+    private RecordLockingDAO recordLockingDAO;
         
     @Autowired
     private MemoService memoService;
@@ -905,5 +911,14 @@ public class LookupService {
         List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         securityGroupFindFormResponseDTO.setSecurityGroupList(securityDAO.getSecurityGroups(businessUnits, request.getSecurityGroup(), request.getSecurityDesc()));
         return securityGroupFindFormResponseDTO;
+    }
+    
+    public RecordLockFindFormResponseDTO getRecordLocks(RecordLockFindFormRequestDTO request) {
+        RecordLockFindFormResponseDTO recordLockFindFormResponseDTO = new RecordLockFindFormResponseDTO();
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        recordLockFindFormResponseDTO.setLockFileList(recordLockingDAO.getRecordLocks(request.getLockSn(),
+                request.getLockBy(), request.getLockDateFrom(), request.getLockDateTo(),
+                request.getModuleCode(), request.getRecordLocked(), request.getLockedForOffline(), businessUnits));
+        return recordLockFindFormResponseDTO;
     }
 }
