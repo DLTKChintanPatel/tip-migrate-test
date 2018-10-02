@@ -1,7 +1,11 @@
-// LINT_TAG 816DFCCB4F72692A386A36914FD9FD48A360EB39C72A0C58C9C17E4A591E592
+// LINT_TAG 47A5C53BA9FF8748B0369DA16C3689BB1EB7C0EA9315280027588307C6250869
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.util.Date;
 
 
@@ -14,6 +18,8 @@ public class GFactoryOperationRel  implements java.io.Serializable {
      private long GFactoryOperationRelPk;
      private String factoryCode;
      private String operationCode;
+     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date dateModified;
      private String whoModified;
      private String businessUnit;

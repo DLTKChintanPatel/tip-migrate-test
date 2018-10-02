@@ -1,4 +1,4 @@
-// LINT_TAG C62A37D3F85CF5E1265C373BF6A24FC2EA39B54ED4F8BAB87137662C8CE598FD
+// LINT_TAG 6F99B2CCCC059BDA43881B7F25A5C895F00EB93E20B5D3E9DCD51F2FA42E763
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -383,7 +383,7 @@ public class ShopFloorService {
             allElementsByWo.addAll(customDataSegments.keySet().stream().map(Long::valueOf).collect(Collectors.toList()));
             customDataSegmentsResponse = new HashMap<>(customDataSegments);
             if(minStepSn != 0 && !allElementsByWo.isEmpty()) {
-                List<SnCustomData> savedData = customElementDao.getSnCustomElementsData(minStepSn, allElementsByWo);
+                List<SnCustomData> savedData = customElementDao.getSnCustomElementsData(minStepSn, allElementsByWo, row.getBusinessUnit());
                 Map<String, SnCustomData> savedDataMap = new HashMap<>();
                 for (SnCustomData dataByElement : savedData) {
                     savedDataMap.put(String.valueOf(dataByElement.getElementId()), dataByElement);
