@@ -1,4 +1,4 @@
-// LINT_TAG A6A6147F2A6BB9FF495EA33668BFD216691585EA9B1D0B0FBBE758BB7368E353
+// LINT_TAG 618EB204F8BF26C43744FAACA3E2DC71F258A742CB870EA9112A1E9B8CD8C897
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,6 +6,7 @@
  */
 package com.tiptech.tipqaservices.service;
 
+import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
 import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
 import com.tiptech.tipqadatamodel.dao.BinLocationDAO;
 import com.tiptech.tipqadatamodel.dao.ContractDAO;
@@ -167,6 +168,8 @@ import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.MemoResponseDTO;
 import com.tiptech.tipqaservices.dto.SecurityGroupFindFormRequestDTO;
 import com.tiptech.tipqaservices.dto.SecurityGroupFindFormResponseDTO;
+import com.tiptech.tipqaservices.dto.WorkShiftFindFormRequestDTO;
+import com.tiptech.tipqaservices.dto.WorkShiftFindFormResponseDTO;
 import java.util.ArrayList;
 import java.util.List;
 import org.apache.logging.log4j.LogManager;
@@ -300,6 +303,9 @@ public class LookupService {
     
     @Autowired
     private SecurityDAO securityDAO;
+    
+    @Autowired
+    private AccessControlDAO accessControlDAO;
         
     @Autowired
     private MemoService memoService;
@@ -905,5 +911,12 @@ public class LookupService {
         List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         securityGroupFindFormResponseDTO.setSecurityGroupList(securityDAO.getSecurityGroups(businessUnits, request.getSecurityGroup(), request.getSecurityDesc()));
         return securityGroupFindFormResponseDTO;
+    }
+    
+    public WorkShiftFindFormResponseDTO getWorkShifts(WorkShiftFindFormRequestDTO request) {
+        WorkShiftFindFormResponseDTO response = new WorkShiftFindFormResponseDTO();
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        response.setWorkShiftList(accessControlDAO.getTmWorkShifts(request.getWorkShift(), request.getWorkShiftDesc(), businessUnits));
+        return response;
     }
 }

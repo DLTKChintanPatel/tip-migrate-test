@@ -1,4 +1,4 @@
-// LINT_TAG 72E13C2A627AFDA87E15EE8B8D53C1591E3974B1C734A797289F22B898687709
+// LINT_TAG 898876BA624C30F2E59E06ED0FCBC52FBAA14E1F528DE5EFFD4B6FB9B0255AF0
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcIdSupplierRel;
@@ -998,6 +998,32 @@ public class AccessControlDAO extends BaseDAO {
         cr.add(Restrictions.in("businessUnit", businessUnit));
         TmWorkShift tmWorkShift = (TmWorkShift) cr.uniqueResult();
         return tmWorkShift;
+    }
+    
+    public List<TmWorkShift> getTmWorkShifts(String workShift, String workShiftDesc, List<String> businessUnitList) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(TmWorkShift.class);
+        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        cr.add(Restrictions.eq("RStatus", "A"));
+        
+        if(!StringHelper.isNullorEmpty(workShift)) {
+            if(workShift.contains("%") || workShift.contains("_")) {
+                cr.add(Restrictions.like("workShift", workShift));
+            } else {
+                cr.add(Restrictions.eq("workShift", workShift));
+            }
+        }
+        
+        if(!StringHelper.isNullorEmpty(workShiftDesc)) {
+            if(workShiftDesc.contains("%") || workShiftDesc.contains("_")) {
+                cr.add(Restrictions.like("workShiftDesc", workShiftDesc));
+            } else {
+                cr.add(Restrictions.eq("workShiftDesc", workShiftDesc));
+            }
+        }
+        
+        List<TmWorkShift> tmWorkShifts = cr.list();
+        return tmWorkShifts;
     }
     
     public List<AcIdsBumAudit> getCurrentBusinessUnitAuditTrail(String loginid, String businessUnit) {

@@ -1,4 +1,4 @@
-// LINT_TAG 7C02D9CB9227C8BC13EC476D2CB994460E9EFDD184A1175FC19FDF8B60B295D8
+// LINT_TAG 4B97D28BC0EE6CF9F04CD37791CF57E7C17D2D0E026A0FDD7DEF13DC0218A2F7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -95,6 +95,8 @@ import com.tiptech.tipqaservices.dto.LocationCodeRequestDTO;
 import com.tiptech.tipqaservices.dto.LocationCodeResponseListDTO;
 import com.tiptech.tipqaservices.dto.SecurityGroupFindFormRequestDTO;
 import com.tiptech.tipqaservices.dto.SecurityGroupFindFormResponseDTO;
+import com.tiptech.tipqaservices.dto.WorkShiftFindFormRequestDTO;
+import com.tiptech.tipqaservices.dto.WorkShiftFindFormResponseDTO;
 import com.tiptech.tipqaservices.service.FactoryService;
 import com.tiptech.tipqaservices.service.FracasIdentifierService;
 import com.tiptech.tipqaservices.service.LocationService;
@@ -863,6 +865,19 @@ public class LookupController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new SecurityGroupFindFormResponseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/find/workShift", method = RequestMethod.PUT)
+    public WorkShiftFindFormResponseDTO fineSecurityGropus(@RequestBody WorkShiftFindFormRequestDTO request) {
+        WorkShiftFindFormResponseDTO response = null;
+        try {
+            response = lookupService.getWorkShifts(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new WorkShiftFindFormResponseDTO();
             response.setMessage(e.getMessage());
         }
         return response;
