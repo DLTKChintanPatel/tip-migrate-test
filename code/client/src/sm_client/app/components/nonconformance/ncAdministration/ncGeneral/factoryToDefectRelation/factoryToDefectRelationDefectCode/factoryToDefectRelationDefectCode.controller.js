@@ -1,4 +1,4 @@
-// LINT_TAG 53651160B1FF87FF65759F46EAC1DA5CF772CA7AF459E66E9D16C630377683B8
+// LINT_TAG C1E4DA8ECAA25741B20A371A607521D96CB9052CAC0FFF9580DACF4375B11E23
 'use strict';
 import $log from 'hlog';
 import factoryToDefectRelationController from '../factoryToDefectRelation.controller';
@@ -89,8 +89,8 @@ class factoryToDefectRelationDefectCodeController extends factoryToDefectRelatio
                     angular.element('#factoryCodeToDefectRelWarningModal').modal('show');
                 }
                 else {
-                    if (data.data.factoryCodeDefectData) {
-                        this.domain.factoryCodeDefectData = data.data.factoryCodeDefectData;
+                    if (data.data.factoryDefectData) {
+                        this.domain.factoryCodeDefectData = data.data.factoryDefectData;
                     } else {
                         this.domain.factoryCodeDefectData = [];
                     }
@@ -148,7 +148,7 @@ class factoryToDefectRelationDefectCodeController extends factoryToDefectRelatio
                     let dataGrid = getGridInstance(this.gridListContainer);
                     dataGrid.selectRows(this.selectedRelation, false);
                 }
-                this.factoryToDefectRelationGridData = data.data.factoryCodeDefectData;
+                this.factoryToDefectRelationGridData = data.data.factoryDefectData;
                 getGridInstance(this.gridListContainer).refresh();
             }
         });
@@ -413,7 +413,7 @@ class factoryToDefectRelationDefectCodeController extends factoryToDefectRelatio
                         this.relationNewRecord = false;
                         this.multiSelectDefectCodeFindForm = false;
                     }
-                    this.factoryToDefectRelationGridData = result.data.factoryCodeDefectData;
+                    this.factoryToDefectRelationGridData = result.data.factoryDefectData;
                     getGridInstance(this.gridListContainer).refresh();
                 }
             });
