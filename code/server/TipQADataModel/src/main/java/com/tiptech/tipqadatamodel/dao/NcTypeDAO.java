@@ -1,4 +1,4 @@
-// LINT_TAG 422F6B27E004E5BEC78F768F0C984BE618893982CBD12060C1AAF4C41E06366F
+// LINT_TAG 67F8418E2BA32A1E7CEA1D3B6B3646CBEC103D457A6DCADB074A34806A74B8EC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,6 +8,7 @@ package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.NcApprovals;
 import com.tiptech.tipqadatamodel.domain.NcType;
+import com.tiptech.tipqadatamodel.domain.NcTypeCcCdRel;
 import com.tiptech.tipqadatamodel.domain.NcTypeHist;
 import com.tiptech.tipqadatamodel.domain.NcTypeTaskPlanTemplate;
 import com.tiptech.tipqadatamodel.dto.TaskPlanTemplateForNcTypeDTO;
@@ -15,6 +16,7 @@ import com.tiptech.tipqadatamodel.dto.caRelationDTO;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
 import org.apache.logging.log4j.Level;
 import org.apache.logging.log4j.LogManager;
@@ -830,5 +832,85 @@ public class NcTypeDAO extends BaseDAO {
         query.setParameter("caType", caType);
         query.setParameter("businessUnit", businessUnit);
         query.executeUpdate();
+    }
+    
+    public List<Object[]> getNcTypeToCauseCodeTab(String ncType, String businessUnit){
+        StringBuilder sql = new StringBuilder(512);
+        sql.append("SELECT \n");
+        sql.append("NC_TYPE_CC_CD_REL.NC_TYPE, \n");
+        sql.append("NC_TYPE_CC_CD_REL.BUSINESS_UNIT, \n");
+        sql.append("NC_TYPE_CC_CD_REL.CAUSE_CODE, \n");
+//        sql.append("NC_TYPE_CC_CD_REL.WHO_MODIFIED, \n");
+//        sql.append("NC_TYPE_CC_CD_REL.DATE_MODIFIED, \n");
+        sql.append("NC_TYPE_CC_CD_REL.NC_TYPE_CC_CD_REL_PK, \n");
+        sql.append("NC_TYPE_CC_CD_REL.ORIG_BUSINESS_UNIT, \n");
+        sql.append("G_CAUSSE_CODES.CAUSE_LONG_DESC \n");
+        sql.append("FROM NC_TYPE_CC_CD_REL \n");
+        sql.append("LEFT JOIN G_CAUSSE_CODES ON NC_TYPE_CC_CD_REL.CAUSE_CODE = G_CAUSSE_CODES.CAUSE_CODE \n");
+        sql.append("      AND G_CAUSSE_CODES.BUSINESS_UNIT = NC_TYPE_CC_CD_REL.ORIG_BUSINESS_UNIT ");
+        sql.append("WHERE NC_TYPE_CC_CD_REL.NC_TYPE = :ncType \n");
+        sql.append("AND NC_TYPE_CC_CD_REL.BUSINESS_UNIT = :businessUnit \n");
+        
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("ncType", ncType);
+        query.setParameter("businessUnit", businessUnit);
+        List<Object[]> response = query.list();
+        return response;
+    }
+    
+    public NcTypeCcCdRel getNcTypeToCauseCodeRecord(String ncType, String businessUnit, String causeCode){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(NcTypeCcCdRel.class);
+        
+        cr.add(Restrictions.eq("ncType", ncType));
+        cr.add(Restrictions.eq("causeCode", causeCode));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        NcTypeCcCdRel record = (NcTypeCcCdRel) cr.uniqueResult(); 
+        
+        return record;
+    }
+    
+    public void createUpdateNcTypeToCauseCode(NcTypeCcCdRel ncTypeCcCdRel, Boolean isNewRecord) throws Exception{
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+
+            if(isNewRecord){
+                session.save(ncTypeCcCdRel);
+            }
+            else{
+                session.update(ncTypeCcCdRel);
+            }
+
+            tx.commit();
+            session.close();
+        } catch (Exception e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            session.close();
+            throw e;
+        }
+    }
+    
+    public void deleteNcTypeToCauseCode(NcTypeCcCdRel ncTypeCcCdRel) throws Exception{
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+            session.delete(ncTypeCcCdRel);
+            tx.commit();
+            session.close();
+        } catch (Exception e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            session.close();
+            throw e;
+        }
     }
 }
