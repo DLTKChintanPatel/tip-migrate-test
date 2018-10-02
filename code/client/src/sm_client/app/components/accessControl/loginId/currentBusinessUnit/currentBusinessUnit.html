@@ -174,8 +174,8 @@
                         <div class="col-sm-3 col-md-3 text-right">
                             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].WORK_SHIFT}}">{{vm.vari[0].WORK_SHIFT}}</label>
                         </div>
-                        <div class="col-sm-3 col-md-3" style="padding-left: 0;">
-                            <select ng-model="vm.domain.workShift" class="form-control" ng-disabled="vm.domain.isScreenReadOnly" ng-change="vm.changeWorkShift()" ng-options="temp.id as temp.name for temp in vm.domain.workShifts" style="margin:0 -10pm"></select>
+                        <div class="col-sm-3 col-md-3 has-feedback" style="padding-left: 0;">
+                            <input type="text" class="form-control" maxlength="20" ng-disabled="vm.domain.isScreenReadOnly" ng-change="vm.currentBusinessUnitDataChanged()" ng-model="vm.domain.currentBusinessUnitDetail.workShift"><span ng-click="vm.openWorkShiftForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                         </div>
                         <div class="col-sm-1 col-md-1">
                             <label class="wrap-lablel" style="width:170px;">{{vm.vari[0].DESCRIPTION}}</label>
@@ -362,3 +362,4 @@
 
 <tipdepartmentfindform lang="vm.vari[0]" pagescope="vm"></tipdepartmentfindform>
 <tiploginidfindform lang="vm.vari[0]" pagescope="vm"></tiploginidfindform>
+<tipworkshiftfindform lang="vm.vari[0]" pagescope="vm"></tipworkshiftfindform>

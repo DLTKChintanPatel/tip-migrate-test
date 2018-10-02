@@ -1,4 +1,4 @@
-// LINT_TAG 11094A96AA2D3770D0C868F59593656B1FF67816FEA5816B062476BC64D0EBEA
+// LINT_TAG 2DC31E355EC558583A36771AF6E0A5D8A688EA2D433AD8DAD05C8EA66777AB7B
 'use strict';
 import $log from 'hlog';
 import LoginIdController from '../loginId.controller';
@@ -6,6 +6,7 @@ import GridController from '../../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig } from '../../../grid/grid.controller';
 import { openDepartmentFindForm } from '../../../common/departmentFindForm/departmentFindForm.controller';
 import { openLoginIdFindForm } from '../../../common/loginIdFindForm/loginIdFindForm.controller';
+import { openWorkShiftFindForm } from '../../../common/workShiftFindForm/workShiftFindForm.controller';
 
 class CurrentBusinessUnitController extends LoginIdController {
     constructor(currentBusinessUnitService, dataService, $state, loginIdDomain, $stateParams, $q, $scope, $location, $timeout) {
@@ -336,6 +337,19 @@ class CurrentBusinessUnitController extends LoginIdController {
         angular.element('#loginIdQuery').modal('hide');
         if(selectedRoe && selectedRoe[0].loginId){
             this.domain.currentBusinessUnitDetail.supervisor = selectedRoe[0].loginId;
+        }
+    }
+
+    openWorkShiftForm(index){
+        angular.element("#workShiftFind").modal("show")
+        openWorkShiftFindForm(this);
+    }
+
+    workShiftFindFormGridClickOK(selectedRow){
+        angular.element('#workShiftFind').modal('hide');
+        if(selectedRow && selectedRow[0].workShift){
+            this.domain.currentBusinessUnitDetail.workShift = selectedRow[0].workShift;
+            this.currentBusinessUnitDataChanged();
         }
     }
   
