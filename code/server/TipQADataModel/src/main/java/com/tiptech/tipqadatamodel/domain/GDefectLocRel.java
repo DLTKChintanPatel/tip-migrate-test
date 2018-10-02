@@ -1,7 +1,11 @@
-// LINT_TAG D4FA272FC93D9FAF8575D9A0B41EE16A1134A78D3C3E060286F52F203B19BA14
+// LINT_TAG 5AACDBD397D8F8B9D90A77AEB4E6E8DABB2512D1473FADB70D6B8A321DA2B1F2
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.util.Date;
 
 /**
@@ -12,6 +16,8 @@ public class GDefectLocRel  implements java.io.Serializable {
 
      private long GDefectLocRelPk;
      private String defectLocation;
+     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date dateModified;
      private String whoModified;
      private String businessUnit;
