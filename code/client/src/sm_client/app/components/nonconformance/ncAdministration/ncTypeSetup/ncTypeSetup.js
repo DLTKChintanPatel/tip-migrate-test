@@ -1,4 +1,4 @@
-// LINT_TAG 3A76B03C99EE3D4345980D6B6066FFD7B6F39F519A299975F09B73AA6F6EB0D8
+// LINT_TAG BE9C127A86256F70132026761BABD37DEEC77ACAE684DDE2B58C6D18F69CB7B6
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -18,7 +18,7 @@ import ncTypeSetupPopup from './ncTypeSetupPopup/ncTypeSetupPopup';
 import ncTypeSetupValidation from './ncTypeSetupValidation/ncTypeSetupValidation';
 import ncTypeSetupVoidRevReassign from './ncTypeSetupVoidRevReassign/ncTypeSetupVoidRevReassign';
 import ncTypeSetupApprovalGroup from './ncTypeSetupApprovalGroup/ncTypeSetupApprovalGroup';
-// import ncTypeSetupTaskPlanTemplate from './ncTypeSetupTaskPlanTemplate/ncTypeSetupTaskPlanTemplate';
+import ncTypeSetupTaskPlanTemplate from './ncTypeSetupTaskPlanTemplate/ncTypeSetupTaskPlanTemplate';
 import ncTypeSetupCATypeRelation from './ncTypeSetupCATypeRelation/ncTypeSetupCATypeRelation';
 import ncTypeSetupProcessReportTypeRelation from './ncTypeSetupProcessReportTypeRelation/ncTypeSetupProcessReportTypeRelation';
 import ncTypeSetupComments from './ncTypeSetupComments/ncTypeSetupComments';
@@ -37,7 +37,7 @@ let nctypesetup = angular.module( 'app.nctypesetup', [
     ncTypeSetupValidation.name,
     ncTypeSetupVoidRevReassign.name,
     ncTypeSetupApprovalGroup.name,
-    // ncTypeSetupTaskPlanTemplate.name,
+    ncTypeSetupTaskPlanTemplate.name,
     ncTypeSetupCATypeRelation.name,
     ncTypeSetupProcessReportTypeRelation.name,
     ncTypeSetupComments.name,

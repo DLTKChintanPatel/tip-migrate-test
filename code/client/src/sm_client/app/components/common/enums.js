@@ -1,4 +1,4 @@
-// LINT_TAG 368905D1FB46BFB189C1F09914A55B7FBE7584CCC9C2136AE30B47E0FAFE25A6
+// LINT_TAG 2D43E1AC7CE41F54F235F75D04F1B5514A85DC35B3349F7ECB4E59A46A16B01D
 'use strict';
 
 class Enums {
@@ -245,10 +245,10 @@ class Enums {
         this.SPECIFIC_CRITERIA_HISTORY_LIST_GENERIC_NAME = "specificCriteriaHistoryList";
         this.SPEC_CRIT_WIZ_LIST_GRID_CONTAINER = "specCritWizListGridContainer" ;
         this.SPEC_CRIT_WIZ_LIST_GENERIC_NAME = "specCritWizListGenericName";
-        this.NEW_SPEC_CRIT_WIZ_LIST_GRID_CONTAINER  = "newSpecCritGridContainer"
-        this.NEW_SPEC_CRIT_WIZ_LIST_GENERIC_NAME  = "newSpecCritGenericName"
-        this.PREV_SPEC_CRIT_WIZ_LIST_GRID_CONTAINER  = "prevSpecCritGridContainer"
-        this.PREV_SPEC_CRIT_WIZ_LIST_GENERIC_NAME  = "prevSpecCritGenericName"
+        this.NEW_SPEC_CRIT_WIZ_LIST_GRID_CONTAINER = "newSpecCritGridContainer"
+        this.NEW_SPEC_CRIT_WIZ_LIST_GENERIC_NAME = "newSpecCritGenericName"
+        this.PREV_SPEC_CRIT_WIZ_LIST_GRID_CONTAINER = "prevSpecCritGridContainer"
+        this.PREV_SPEC_CRIT_WIZ_LIST_GENERIC_NAME = "prevSpecCritGenericName"
         this.SPECIFIC_CRITERIA_USAGE_LIST_GRID_CONTAINER = "specificCriteriaUsageListGridContainer";
         this.SPECIFIC_CRITERIA_USAGE_LIST_GENERIC_NAME = "specificCriteriaUsageList";
 
@@ -314,6 +314,8 @@ class Enums {
         this.APPROVAL_GROUP_NC_TYPE_LIST_GRID_GENERIC_NAME = "approvalGroupNcTypeListGeneraicName";
         this.PROCESS_REPORT_NC_TYPE_LIST_GRID_CONTAINER = "processReportNcTypeListGridContainer";
         this.PROCESS_REPORT_NC_TYPE_LIST_GRID_GENERIC_NAME = "processReportNcTypeListGeneraicName";
+        this.TASK_PLAN_TEMPLATE_NC_TYPE_LIST_GRID_CONTAINER = "taskPlanTemplateNcTypeListGridContainer";
+        this.TASK_PLAN_TEMPLATE_NC_TYPE_LIST_GRID_GENERIC_NAME = "taskPlanTemplateNcTypeListGridGenericName";
 
         //Item Master
         this.ITEM_MASTER_LIST_GRID_CONTAINER = "itemMasterListGridContainer";

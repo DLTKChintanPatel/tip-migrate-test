@@ -1,4 +1,4 @@
-// LINT_TAG 87DAEF50EB0A627EE2555C596739490C6240564FE1848E8341903E67718D61B0
+// LINT_TAG CAA773A7D821A8A126D23BCC2062969D5EDAC80A8C84F92CFD2692F6FB9D8662
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2094,6 +2094,14 @@ class DataService {
 
     getDispositionCodeListForNcType( params ){
         return this.doPut( 'nc/getDispositionCodeListForNcType', params );
+    }
+
+    getTaskPlanTemplateListForNcType( params ) {
+        return this.doPut( 'nc/getTaskPlanTemplateListForNcType', params );
+    }
+
+    updateTaskPlanTemplateListForNcType( params ) {
+        return this.doPut( 'nc/updateTaskPlanTemplateListForNcType', params );
     }
 
     getNcProcessReportTypeRecordsList( params ){
