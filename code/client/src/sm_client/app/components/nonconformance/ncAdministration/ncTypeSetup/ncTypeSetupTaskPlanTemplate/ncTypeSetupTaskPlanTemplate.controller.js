@@ -1,9 +1,9 @@
-// LINT_TAG D9F897261846A43EE52FB3550BAF45BD895D3EC3D08054B063050CE653E911E9
+// LINT_TAG 150B47BA23687EA23DCD43A3704C9D3289B89014C631409A7414D872B75B8009
 'use strict';
 import $log from 'hlog';
 import ncTypeSetupController from '../ncTypeSetup.controller';
 import GridController from '../../../../grid/grid.controller';
-import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, gridGetSelectedRowsDataAll } from '../../../../grid/grid.controller';
+import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, gridGetSelectedRowsDataAll, gridGetRowIndexByKey, gridDeleteRow } from '../../../../grid/grid.controller';
 
 class ncTypeSetupTaskPlanTemplateController extends ncTypeSetupController {
     constructor(ncTypeSetupTaskPlanTemplateService, dataService, $state, nctypesetupdomain, $stateParams, $q, $scope, $timeout, $compile){
@@ -97,10 +97,18 @@ class ncTypeSetupTaskPlanTemplateController extends ncTypeSetupController {
         }
     }
 
+    isRowSelected() {
+        if (getGridInstance(this.taskPlanTemplateNcTypeListGridContainer)) {
+            return getGridInstance(this.taskPlanTemplateNcTypeListGridContainer).getSelectedRowKeys().length > 0;
+        } else {
+            return false;
+        }
+    }
+
     getTaskPlanTemplateNcTypeListData(){
         if(this.domain.ncType && this.domain.ncType.typeCode){
             let params ={
-                typeCode:         this.domain.ncType.typeCode,
+                ncType:         this.domain.ncType.typeCode,
                 businessUnit:   this.domain.ncType.businessUnit
             }
             this.ncTypeSetupTaskPlanTemplateService.getTaskPlanTemplateListForNcType(params).then(data =>{
@@ -109,7 +117,7 @@ class ncTypeSetupTaskPlanTemplateController extends ncTypeSetupController {
                     angular.element("#warningMess").modal("show");
                 }
                 else{
-                    this.taskPlanTemplateNcTypeList = data.approvalGroupList ? data.approvalGroupList : [];
+                    this.taskPlanTemplateNcTypeList = data.taskPlanTemplateList ? data.taskPlanTemplateList : [];
                     this.orignalGridData = angular.copy(this.taskPlanTemplateNcTypeList);
                 }
             })
@@ -215,24 +223,20 @@ class ncTypeSetupTaskPlanTemplateController extends ncTypeSetupController {
         };
         gridConfig.onCellClick = (e) => {
             $log.info('onCellClick', e);
-            if (e.data && (e.data.businessUnit != self.userData.businessUnit ) ) {
-                self.disableDeleteButton = true;
+            if (e.data && (e.data.businessUnit != this.userData.businessUnit ) ) {
+                this.disableDeleteButton = true;
                 e.component.columnOption("disposition", "allowEditing", false);
                 e.component.columnOption("templateName", "allowEditing", false);
             } else {
-                self.disableDeleteButton = false;
+                this.disableDeleteButton = false;
                 e.component.columnOption("disposition", "allowEditing", true);
                 e.component.columnOption("templateName", "allowEditing", true);
             }
 
-            // if ( self.isGridDataModified == false) {
-            //     self.newRecIndex = self.taskPlanTemplateNcTypeList.indexOf(e.data);
-            //     e.component.selectRowsByIndexes(self.newRecIndex);
-            // } else {
-            //     e.cancel = true;
-            // }
-            // self.selectedRelationCopy = angular.copy(self.selectedRelation);
-
+            if (this.isGridDataModified == false) {
+                 this.newRecIndex = e.rowIndex;
+                 e.component.selectRowsByIndexes(this.newRecIndex);
+            }
         }
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
@@ -488,16 +492,16 @@ class ncTypeSetupTaskPlanTemplateController extends ncTypeSetupController {
 
     addRow(){
         let row ={            
-            "ncApprovalsPk":        0,
-            "ncType":               this.domain.ncType.typeCode,
-            "businessUnit":         this.domain.ncType.businessUnit,
-            "disposition":          "",
-            "templateName":         "",
-            "dateModified":         null,
-            "whoModified":          this.userData.loginId,
-            "isNew":                "T",
-            "isEdited":             "F",
-            "isDelete":             "F"
+            "ncTypeTaskPlanTemplatePk": 0,
+            "ncType":                   this.domain.ncType.typeCode,
+            "businessUnit":             this.domain.ncType.businessUnit,
+            "disposition":              "",
+            "templateName":             "",
+            "dateModified":             null,
+            "whoModified":              this.userData.loginId,
+            "isNew":                    "T",
+            "isEdited":                 "F",
+            "isDelete":                 "F"
         }
         this.taskPlanTemplateNcTypeList.push(row);
         this.selectedRelationIndex = this.taskPlanTemplateNcTypeList.length - 1;
@@ -571,13 +575,12 @@ class ncTypeSetupTaskPlanTemplateController extends ncTypeSetupController {
 
     deleteRow ( row, defer, e) {
         if ( row ) {
-            let apprGrpArray = [];
+            let taskPlanTemplateList = [];
             row.isDelete = "T";
-            apprGrpArray.push(row);
+            taskPlanTemplateList.push(row);
             let params = {
-                ncApprovalsList: apprGrpArray,
-                businessUnit: this.domain.ncType.businessUnit,
-                typeCode: this.domain.ncType.typeCode
+                taskPlanTemplateList: taskPlanTemplateList,
+                businessUnit: this.domain.ncType.businessUnit
             };
             this.ncTypeSetupTaskPlanTemplateService.updateTaskPlanTemplateListForNcType( params ).then( data =>{
                 if ( data.message ) {

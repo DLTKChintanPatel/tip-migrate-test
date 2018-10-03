@@ -1,12 +1,10 @@
+// LINT_TAG A329F3F6A53C47665EAF79864D1B36FB9862B647D12CABC239AED3F5CDEFD5D7
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
 import 'angular-ui-router';
 import standardDispositionComponent from './standardDisposition.component';
 import 'angular-sanitize';
-import * as jQuery from 'jquery';
-import * as Globalize from 'jquery/globalize';
-import * as dx from 'DevExpress';
 import standardDispositionService from './standardDisposition.svc';
 import standardDispositionQuery from './standardDispositionQuery/standardDispositionQuery';
 import standardDispositionList from './standardDispositionList/standardDispositionList';

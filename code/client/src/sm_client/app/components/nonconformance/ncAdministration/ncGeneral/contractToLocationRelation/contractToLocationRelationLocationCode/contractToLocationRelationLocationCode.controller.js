@@ -1,4 +1,4 @@
-// LINT_TAG B8D8D5A9D6806C229B2E663E8F439A20C6824F92CB8B8F77E94F788FA20B84AF
+// LINT_TAG E9A95E26025F3A81F01BC8495D149C76134DF97548DF676824B35C4230315FEC
 'use strict';
 import $log from 'hlog';
 import contractToLocationRelationController from '../contractToLocationRelation.controller';
@@ -355,45 +355,47 @@ class contractToLocationRelationLocationCodeController extends contractToLocatio
             "contract": null
         };
         for (var i = 0; i < data.length; i++) {
-            var exists = false;
-            for (var j = 0; j < this.contractToLocationRelationGridData.length; j++) {
-                exists = false;
-
-                if (!this.multiSelectLocationFindForm && this.gridDataCopyBeforeInserting[j].locateCode && (this.gridDataCopyBeforeInserting[j].locateCode == data[i].locateCode)) {
-                    exists = true;
-                    break;
-                } else if (this.multiSelectLocationFindForm && this.contractToLocationRelationGridData[j].locateCode == data[i].locateCode) {
-                    exists = true;
-                    break;
+            if(data[i].locateCode){
+                var exists = false;
+                for (var j = 0; j < this.contractToLocationRelationGridData.length; j++) {
+                    exists = false;
+    
+                    if (!this.multiSelectLocationFindForm && this.gridDataCopyBeforeInserting[j].locateCode && (this.gridDataCopyBeforeInserting[j].locateCode == data[i].locateCode)) {
+                        exists = true;
+                        break;
+                    } else if (this.multiSelectLocationFindForm && this.contractToLocationRelationGridData[j].locateCode == data[i].locateCode) {
+                        exists = true;
+                        break;
+                    }
+    
                 }
-
-            }
-            if (!exists) {
-                var ContractLocationRel = {
-                    "gcontractLocationRelPk": 0,
-                    "contract": this.domain.selectedContract.contract,
-                    "locateCode": data[i].locateCode,
-                    "whoModified": this.userData.loginId,
-                    "dateModified": this.getCurrentDate(),
-                    "businessUnit": data[i].businessUnit,
-                    "origBusinessUnit": data[i].businessUnit,
-                };
-                params.gContractLocationRel.push(ContractLocationRel);
-                params.oldRecordKey = this.oldRecord.gcontractLocationRelPk ? this.oldRecord.gcontractLocationRelPk : 0;
-            } else {
-                if (data[i].gcontractLocationRelPk == 0) {
-                    this.warningMessage = this.vari[0].ENTER_VALID_LOCATION_CODE;
-                    angular.element('#contractToLocationRelWarningModal').modal('show');
-                    this.relationDataEdited = true;
-                    this.relationNewRecord = true;
-
+                if (!exists) {
+                    var ContractLocationRel = {
+                        "gcontractLocationRelPk": 0,
+                        "contract": this.domain.selectedContract.contract,
+                        "locateCode": data[i].locateCode,
+                        "whoModified": this.userData.loginId,
+                        "dateModified": this.getCurrentDate(),
+                        "businessUnit": data[i].businessUnit,
+                        "origBusinessUnit": data[i].businessUnit,
+                    };
+                    params.gContractLocationRel.push(ContractLocationRel);
+                    params.oldRecordKey = this.oldRecord.gcontractLocationRelPk ? this.oldRecord.gcontractLocationRelPk : 0;
                 } else {
-                    this.warningMessage = this.vari[0].DUPLICATE_CONTRACT_TO_LOCATION_REL_EXIST
-                    angular.element('#contractToLocationRelWarningModal').modal('show');
+                    if (data[i].gcontractLocationRelPk == 0) {
+                        this.errorPopup();    
+                    } else {
+                        this.warningMessage = this.vari[0].DUPLICATE_CONTRACT_TO_LOCATION_REL_EXIST
+                        angular.element('#contractToLocationRelWarningModal').modal('show');
+                    }
+    
                 }
+                params.contract = this.domain.selectedContract.contract;
 
+            }else{
+                var exists = true;
+                this.errorPopup();
             }
-            params.contract = this.domain.selectedContract.contract;
         }
         if (!exists) {
             this.dataService.saveContractToLocationCode(params).then(result => {
@@ -421,6 +423,14 @@ class contractToLocationRelationLocationCodeController extends contractToLocatio
             });
         }
     }
+
+    errorPopup(){
+        this.warningMessage = this.vari[0].ENTER_VALID_LOCATION_CODE;
+        angular.element('#contractToLocationRelWarningModal').modal('show');
+        this.relationDataEdited = true;
+        this.relationNewRecord = true;
+    }
+
     getCurrentDate() {
         let currentDate = new Date();
         currentDate = this.dateToFrmtDate(currentDate);

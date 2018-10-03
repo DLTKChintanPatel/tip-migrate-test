@@ -1,9 +1,9 @@
-// LINT_TAG 5E4D3D078645C47AA13835F061BF59635736841B1CCB8E0D71EFD956AC19AC98
+// LINT_TAG C73A02FC314947265DC6BC67135A1473EA8124A22D48FF7670F678C07004C2A3
 'use strict';
 import $log from 'hlog';
 import ProgramCodeController from '../programCode.controller'
 import GridController from './../../../grid/grid.controller';
-import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig } from './../../../grid/grid.controller';
+import { getGridInstance } from './../../../grid/grid.controller';
 
 class ProgramCodeListController extends ProgramCodeController {
     constructor(programCodeListService, dataService, $state, programcodedomain, $stateParams, $q, $scope, $location, $timeout, programcodeservice) {
@@ -27,10 +27,10 @@ class ProgramCodeListController extends ProgramCodeController {
             this.routingListGridData = this.domain.originalGridData;
         }
 
-        $scope.$on( 'RECORD_CHANGED', function ( event, arg ) {
+        $scope.$on( 'RECORD_CHANGED', function ( ) {
             self.updateGridRow();
         } );
-        $scope.$on( 'DELETE_DATA', function ( event, arg ) {
+        $scope.$on( 'DELETE_DATA', function ( ) {
             self.updateGridRow();
         } );
 
@@ -53,7 +53,7 @@ class ProgramCodeListController extends ProgramCodeController {
             $log.info( 'onContentReady', e ); 
             var keys = e.component.getSelectedRowKeys();
             if(self.domain.originalGridData.length > 0){
-                if ( keys.length == 0 &&  self.domain.currentSelectedRecord == null) {
+                if ( keys.length == 0 && self.domain.currentSelectedRecord == null) {
                     e.component.selectRowsByIndexes( 0 );
                     self.domain.currentRecordIndex = 0;
                     self.domain.currentSelectedRecord = (self.domain.originalGridData && self.domain.originalGridData.length > 0) ? self.domain.originalGridData[0]: {};

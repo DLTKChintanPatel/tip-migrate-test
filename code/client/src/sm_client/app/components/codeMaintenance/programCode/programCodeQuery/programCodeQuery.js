@@ -1,12 +1,8 @@
-// LINT_TAG 8D6560F901DF5F262423A5766AE07253C5B02C793B6683E48B7D681F8022F46
+// LINT_TAG 76A36FFCA89C47D4FDF4BC633630F6271E897A059E2A65581D2E8874E2A87B33
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
 import 'angular-sanitize';
-import * as jQuery from 'jquery';
-import * as Globalize from 'jquery/globalize';
-import * as dx from 'DevExpress';
-import Grid from './../../../grid/grid';
 import programCodeQueryComponent from './programCodeQuery.component';
 import programCodeQueryService from './programCodeQuery.svc';
 

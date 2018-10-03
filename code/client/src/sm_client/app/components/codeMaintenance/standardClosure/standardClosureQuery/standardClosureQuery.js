@@ -1,12 +1,8 @@
-// LINT_TAG 1E95DADCC73CFB249D9BF620866105EABFF52B023945E49952BF13C8B042A4E2
+// LINT_TAG F41D6E320F5E016C3D46F14F3B9F77409692694980BED87B64F8D8F23CBCFEEE
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
 import 'angular-sanitize';
-import * as jQuery from 'jquery';
-import * as Globalize from 'jquery/globalize';
-import * as dx from 'DevExpress';
-import Grid from './../../../grid/grid';
 import standardClosureQueryComponent from './standardClosureQuery.component';
 import standardClosureQueryService from './standardClosureQuery.svc';
 

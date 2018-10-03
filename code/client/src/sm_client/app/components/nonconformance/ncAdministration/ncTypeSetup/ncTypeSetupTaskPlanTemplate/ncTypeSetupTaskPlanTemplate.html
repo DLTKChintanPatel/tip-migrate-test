@@ -2,13 +2,13 @@
     <div class="row margin-btn-rows">   
         <div class="col-md-12 col-sm-12 col-xs-12">
             <div class="row">
-                <div class="col-md-offset-4 col-md-4 col-sm-4">
+                <div class="col-md-12 col-sm-12 col-xs-12">
                     <div class="pull-right">
                         <button class="btn btn-default" ng-attr-title="{{vm.vari[0].NEW}}" ng-disabled="vm.isGridDataModified || vm.isScreenReadOnlyGrid || !vm.domain.ncType || !(vm.domain.ncType.ncTypePk > 0)"
                             ng-click="vm.addRow()">
                             <i class="glyphicon glyphicon-plus noMargin"></i>
                         </button>
-                        <button class="btn btn-default" ng-attr-title="{{vm.vari[0].DELETE}}" ng-disabled="vm.isGridDataModified  || vm.isScreenReadOnlyGrid || !vm.domain.ncType || !(vm.domain.ncType.ncTypePk > 0)"
+                        <button class="btn btn-default" ng-attr-title="{{vm.vari[0].DELETE}}" ng-disabled="vm.isGridDataModified  || vm.isScreenReadOnlyGrid || !vm.domain.ncType || !(vm.domain.ncType.ncTypePk > 0) || !vm.isRowSelected()"
                             ng-click="vm.deleteData()">
                             <i class="glyphicon glyphicon-minus noMargin"></i>
                         </button>

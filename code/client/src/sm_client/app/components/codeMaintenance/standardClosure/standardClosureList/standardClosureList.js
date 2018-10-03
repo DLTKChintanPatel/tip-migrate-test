@@ -1,12 +1,8 @@
-// LINT_TAG 2EDF4FE720592010222AE41C5E2AE1EC1232E153CCF3D0547C06DED68015BCAB
+// LINT_TAG D342F5385F315F65BAA358F23F645B6F786BEFCC5894A3C56A5C23F681654E61
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
 import 'angular-sanitize';
-import * as jQuery from 'jquery';
-import * as Globalize from 'jquery/globalize';
-import * as dx from 'DevExpress';
-import Grid from './../../../grid/grid';
 import standardClosureListComponent from './standardClosureList.component';
 import standardClosureListService from './standardClosureList.svc';
 

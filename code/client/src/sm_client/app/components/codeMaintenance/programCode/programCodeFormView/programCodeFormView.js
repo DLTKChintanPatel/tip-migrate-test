@@ -1,12 +1,8 @@
-// LINT_TAG F407CE4171727E475AC2FF5A549C1A0E4124282040017CB03F4D0875C3D7E8C5
+// LINT_TAG E66E52852AE89D76C72BEF2159A287EDAA90CE5C8D730504FE5EA1B1AA448CDA
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
 import 'angular-sanitize';
-import * as jQuery from 'jquery';
-import * as Globalize from 'jquery/globalize';
-import * as dx from 'DevExpress';
-import Grid from './../../../grid/grid';
 import programCodeFormViewComponent from './programCodeFormView.component';
 import programCodeFormViewService from './programCodeFormView.svc';
 

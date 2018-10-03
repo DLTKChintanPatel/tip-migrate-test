@@ -1,11 +1,8 @@
+// LINT_TAG D8FBAC3690C9D246891DE60987743111DE32F9D47640EA843AC174828246E796
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
 import 'angular-sanitize';
-import * as jQuery from 'jquery';
-import * as Globalize from 'jquery/globalize';
-import * as dx from 'DevExpress';
-import Grid from './../../../grid/grid';
 import standardDispositionListComponent from './standardDispositionList.component';
 import standardDispositionListService from './standardDispositionList.svc';
 

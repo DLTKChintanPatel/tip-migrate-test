@@ -1,4 +1,4 @@
-// LINT_TAG D40F520FBEBDF06323BAD931F06B1958F8E9E94C1414F7758AFD9AED0F62F313
+// LINT_TAG 4AE7FC6ACF77CE3B6F2FF8F4BC8C1412C0B532093C9732A4C9E5026DDABAB96D
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2509,16 +2509,16 @@ class AppController extends ComponentController {
                                         "accessType": this.userData.menuAccessMap["NCfrmGDispCodes188"] ? this.userData.menuAccessMap["NCfrmGDispCodes188"].accessType : "N"
                                     },
                                     {
-                                        "isVisible": this.userCanViewPage('NCtsClosure349'),
+                                        "isVisible": this.userCanViewPage('NCfrmNcCloseCmnts188'),
                                         "name": lang.STANDARD_CLOSURE,
                                         "url": "app.codemaintenance.standardclosure.standardclosurequery",
-                                        "accessType": this.userData.menuAccessMap["NCtsClosure349"] ? this.userData.menuAccessMap["NCtsClosure349"].accessType : "N"
+                                        "accessType": this.userData.menuAccessMap["NCfrmNcCloseCmnts188"] ? this.userData.menuAccessMap["NCfrmNcCloseCmnts188"].accessType : "N"
                                     },
                                     {
-                                        "isVisible": this.userCanViewPage('NCtsDisposition349'),
+                                        "isVisible": this.userCanViewPage('NCfrmNcDispCmnts188'),
                                         "name": lang.STANDARD_DISPOSITION,
                                         "url": "app.codemaintenance.standarddisposition.standarddispositionquery",
-                                        "accessType": this.userData.menuAccessMap["NCtsDisposition349"] ? this.userData.menuAccessMap["NCtsDisposition349"].accessType : "N"
+                                        "accessType": this.userData.menuAccessMap["NCfrmNcDispCmnts188"] ? this.userData.menuAccessMap["NCfrmNcDispCmnts188"].accessType : "N"
                                     },
                                     {
                                         "isVisible": this.userCanViewPage('NCfrmGItemMaster188'),

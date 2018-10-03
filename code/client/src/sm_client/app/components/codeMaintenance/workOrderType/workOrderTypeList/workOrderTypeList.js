@@ -1,12 +1,8 @@
-// LINT_TAG C1E45ECD31DB1D459D6FCA4C2F4FB449374382A7FE80740DD41AF6089F4396E
+// LINT_TAG 8C6B6212D15B258EFEAC238689A71D6EE719E7CF03B73CB267F5F8B012A5E478
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
 import 'angular-sanitize';
-import * as jQuery from 'jquery';
-import * as Globalize from 'jquery/globalize';
-import * as dx from 'DevExpress';
-import Grid from './../../../grid/grid';
 import workOrderTypeListComponent from './workOrderTypeList.component';
 import workOrderTypeListService from './workOrderTypeList.svc';
 

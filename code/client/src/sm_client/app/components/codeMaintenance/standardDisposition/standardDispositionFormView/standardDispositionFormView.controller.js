@@ -1,3 +1,4 @@
+// LINT_TAG 8DB406361B1D08A1F487BA62B17343EC4BB984D1317CB493FB47F4A716D2C8C1
 'use strict';
 import $log from 'hlog';
 import StandardDispositionController from '../standardDisposition.controller'
@@ -59,25 +60,26 @@ class StandardDispositionFormViewController extends StandardDispositionControlle
             this.memoTextEdited = false;
             this.memoText = "";
             $( "#standardDispositionMemo" ).prop('contenteditable', true );
+            this.resetAttach();
         }
 
         let self = this;
 
-        $scope.$on( 'RECORD_CHANGED', function ( event, arg ) {
+        $scope.$on( 'RECORD_CHANGED', function ( ) {
             self.recordChange();
         } );
-        $scope.$on( 'SAVE_DATA', function ( event, arg ) {
+        $scope.$on( 'SAVE_DATA', function ( ) {
             if(self.record.shortDesc && self.record.shortDesc != ""){
-               self.saveData(self.record, self.memoText, self.memoTextEdited);
+               self.saveData(self.record, $( "#standardDispositionMemo" ).html(), self.memoTextEdited);
             }else{
                 self.scope.$emit("SET_WARNING_MESS",self.vari[0].ENTER_STANDARD_DISPOSITION_DESCRIPTION);
                 angular.element('#warningMess').modal('show');
             }
         } );
-        $scope.$on( 'CANCEL_DATA', function ( event, arg ) {
+        $scope.$on( 'CANCEL_DATA', function ( ) {
             self.recordChange();
         } );
-        $scope.$on( 'CREATE_DATA', function ( event, arg ) {
+        $scope.$on( 'CREATE_DATA', function ( ) {
             self.record = [];
             self.record = {
                 businessUnit: self.userData.businessUnit,
@@ -88,12 +90,13 @@ class StandardDispositionFormViewController extends StandardDispositionControlle
             $( "#standardDispositionMemo" ).prop('contenteditable', true );
             self.memoTextEdited = false;
             self.memoText = "";
+            self.resetAttach();
         } );
-        $scope.$on( 'DELETE_DATA', function ( event, arg ) {
+        $scope.$on( 'DELETE_DATA', function ( ) {
             self.recordChange();
         } );
         
-        $scope.$on( '$stateChangeStart', function ( event, toState, toParams, fromState, fromParams ) {
+        $scope.$on( '$stateChangeStart', function ( event ) {
             if ( self.domain.recordEdited ) {
                 event.preventDefault();
                 self.scope.$emit("SET_WARNING_MESS",self.vari[0].SAVE_DATA_WARNING);
@@ -102,6 +105,36 @@ class StandardDispositionFormViewController extends StandardDispositionControlle
             // transitionTo() promise will be rejected with
             // a 'transition prevented' error
         } );
+    }
+
+    resetAttach(){
+        this.standardDispositionAttachSettings = {
+            "isViewOnly": false,
+            "moduleType": "NC",
+            "canInsertAttachment": true,
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": true,
+            "businessUnit": "",
+            "attachmentGrp": 0,
+            "viewingDoc": false
+        };
+
+        this.dispositionDmAttachSettings = {
+            "isViewOnly": false,
+            "moduleType": "NC",
+            "canInsertAttachment": true,
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": true,
+            "businessUnit": "",
+            "attachmentGrp": 0,
+            "viewingDoc": false,
+            "useDmTemplate": true
+        };
+
+        this.setupAttachBars(this.standardDispositionAttachSettings);
+        this.setupAttachBars(this.dispositionDmAttachSettings);
     }
 
     recordChange(){

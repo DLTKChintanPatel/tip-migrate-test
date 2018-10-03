@@ -1,4 +1,4 @@
-// LINT_TAG 37E37A166BCB0AFB7C55756BEE3091F269553475B3AD01267CDCCA2CE0CE5631
+// LINT_TAG 4B3AA6E82BA3DB94AE6F52BC042CA0FDCFFE2CDB1D730498035CE264DFE1F415
 'use strict';
 import $log from 'hlog';
 import contractToProgramRelationController from '../contractToProgramRelation.controller';
@@ -355,45 +355,47 @@ class contractToProgramRelationProgramCodeController extends contractToProgramRe
             "contract": null
         };
         for (var i = 0; i < data.length; i++) {
-            var exists = false;
-            for (var j = 0; j < this.contractToProgramRelationGridData.length; j++) {
-                exists = false;
-
-                if (!this.multiSelectProgramFindForm && this.gridDataCopyBeforeInserting[j].programCode && (this.gridDataCopyBeforeInserting[j].programCode == data[i].programCode)) {
-                    exists = true;
-                    break;
-                } else if (this.multiSelectProgramFindForm && this.contractToProgramRelationGridData[j].programCode == data[i].programCode) {
-                    exists = true;
-                    break;
+            if(data[i].programCode){
+                var exists = false;
+                for (var j = 0; j < this.contractToProgramRelationGridData.length; j++) {
+                    exists = false;
+    
+                    if (!this.multiSelectProgramFindForm && this.gridDataCopyBeforeInserting[j].programCode && (this.gridDataCopyBeforeInserting[j].programCode == data[i].programCode)) {
+                        exists = true;
+                        break;
+                    } else if (this.multiSelectProgramFindForm && this.contractToProgramRelationGridData[j].programCode == data[i].programCode) {
+                        exists = true;
+                        break;
+                    }
+    
                 }
-
-            }
-            if (!exists) {
-                var ContractProgramRel = {
-                    "gcontractProgramRelPk": 0,
-                    "contract": this.domain.selectedContract.contract,
-                    "programCode": data[i].programCode,
-                    "whoModified": this.userData.loginId,
-                    "dateModified": this.getCurrentDate(),
-                    "businessUnit": data[i].businessUnit,
-                    "origBusinessUnit": data[i].businessUnit,
-                };
-                params.gContractProgramRel.push(ContractProgramRel);
-                params.oldRecordKey = this.oldRecord.gcontractProgramRelPk ? this.oldRecord.gcontractProgramRelPk : 0;
-            } else {
-                if (data[i].gcontractProgramRelPk == 0) {
-                    this.warningMessage = this.vari[0].ENTER_VALID_PROGRAM_CODE;
-                    angular.element('#contractToProgramRelWarningModal').modal('show');
-                    this.relationDataEdited = true;
-                    this.relationNewRecord = true;
-
+                if (!exists) {
+                    var ContractProgramRel = {
+                        "gcontractProgramRelPk": 0,
+                        "contract": this.domain.selectedContract.contract,
+                        "programCode": data[i].programCode,
+                        "whoModified": this.userData.loginId,
+                        "dateModified": this.getCurrentDate(),
+                        "businessUnit": data[i].businessUnit,
+                        "origBusinessUnit": data[i].businessUnit,
+                    };
+                    params.gContractProgramRel.push(ContractProgramRel);
+                    params.oldRecordKey = this.oldRecord.gcontractProgramRelPk ? this.oldRecord.gcontractProgramRelPk : 0;
                 } else {
-                    this.warningMessage = this.vari[0].DUPLICATE_CONTRACT_TO_PROGRAM_REL_EXIST
-                    angular.element('#contractToProgramRelWarningModal').modal('show');
+                    if (data[i].gcontractProgramRelPk == 0) {
+                        this.errorPopup();
+    
+                    } else {
+                        this.warningMessage = this.vari[0].DUPLICATE_CONTRACT_TO_PROGRAM_REL_EXIST
+                        angular.element('#contractToProgramRelWarningModal').modal('show');
+                    }
+    
                 }
-
+                params.contract = this.domain.selectedContract.contract;
+            }else{
+                var exists = true;
+                this.errorPopup();
             }
-            params.contract = this.domain.selectedContract.contract;
         }
         if (!exists) {
             this.dataService.saveContractToProgramCode(params).then(result => {
@@ -420,6 +422,13 @@ class contractToProgramRelationProgramCodeController extends contractToProgramRe
                 }
             });
         }
+    }
+
+    errorPopup(){
+        this.warningMessage = this.vari[0].ENTER_VALID_PROGRAM_CODE;
+        angular.element('#contractToProgramRelWarningModal').modal('show');
+        this.relationDataEdited = true;
+        this.relationNewRecord = true;
     }
     getCurrentDate() {
         let currentDate = new Date();

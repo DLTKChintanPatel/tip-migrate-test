@@ -1,12 +1,8 @@
-// LINT_TAG 661A1F2A09C9FCA71AB5187992CB977E0DE3AEEA2719818D018F6CDA5A005876
+// LINT_TAG ABDE23E3199F76D50F5EF8CA21210CB23CEE5011C99CE4C21D902F86870E9C78
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
 import 'angular-sanitize';
-import * as jQuery from 'jquery';
-import * as Globalize from 'jquery/globalize';
-import * as dx from 'DevExpress';
-import Grid from './../../../grid/grid';
 import workOrderTypeFormViewComponent from './workOrderTypeFormView.component';
 import workOrderTypeFormViewService from './workOrderTypeFormView.svc';
 
