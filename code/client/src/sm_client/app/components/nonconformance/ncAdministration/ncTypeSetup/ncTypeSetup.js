@@ -1,4 +1,4 @@
-// LINT_TAG BE9C127A86256F70132026761BABD37DEEC77ACAE684DDE2B58C6D18F69CB7B6
+// LINT_TAG E1145414827C0B4E13D14402D7D985670F245F7A97FC3D5AC5394B71F255B3AC
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -21,6 +21,7 @@ import ncTypeSetupApprovalGroup from './ncTypeSetupApprovalGroup/ncTypeSetupAppr
 import ncTypeSetupTaskPlanTemplate from './ncTypeSetupTaskPlanTemplate/ncTypeSetupTaskPlanTemplate';
 import ncTypeSetupCATypeRelation from './ncTypeSetupCATypeRelation/ncTypeSetupCATypeRelation';
 import ncTypeSetupProcessReportTypeRelation from './ncTypeSetupProcessReportTypeRelation/ncTypeSetupProcessReportTypeRelation';
+import ncTypeSetupCauseCodeRelation from './ncTypeSetupCauseCodeRelation/ncTypeSetupCauseCodeRelation';
 import ncTypeSetupComments from './ncTypeSetupComments/ncTypeSetupComments';
 import ncTypeSetupEscalation from './ncTypeSetupEscalation/ncTypeSetupEscalation';
 import ncTypeSetupHistory from './ncTypeSetupHistory/ncTypeSetupHistory';
@@ -42,7 +43,8 @@ let nctypesetup = angular.module( 'app.nctypesetup', [
     ncTypeSetupProcessReportTypeRelation.name,
     ncTypeSetupComments.name,
     ncTypeSetupEscalation.name,
-    ncTypeSetupHistory.name
+    ncTypeSetupHistory.name,
+    ncTypeSetupCauseCodeRelation.name
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
         $urlRouterProvider.otherwise( '/' );

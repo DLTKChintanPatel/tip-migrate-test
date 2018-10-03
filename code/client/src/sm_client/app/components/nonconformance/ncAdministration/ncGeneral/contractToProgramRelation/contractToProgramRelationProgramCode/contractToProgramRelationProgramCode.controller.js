@@ -1,4 +1,4 @@
-// LINT_TAG 5621659929E674E48CFD86925A2283A78B23A6945296105EEAF46BB07040B719
+// LINT_TAG 37E37A166BCB0AFB7C55756BEE3091F269553475B3AD01267CDCCA2CE0CE5631
 'use strict';
 import $log from 'hlog';
 import contractToProgramRelationController from '../contractToProgramRelation.controller';
@@ -159,7 +159,7 @@ class contractToProgramRelationProgramCodeController extends contractToProgramRe
         let param = {
             "gcontractProgramRelPk": 0,
             "programCode": this.selectedRelation.programCode ? this.selectedRelation.programCode.toUpperCase() : null,
-            "businessUnit": this.userData.businessUnit
+            "businessUnit": this.selectedRelation.businessUnit
         };
         data.push(param);
         if (!this.multiSelectProgramFindForm) {
@@ -336,6 +336,8 @@ class contractToProgramRelationProgramCodeController extends contractToProgramRe
             this.LocationGridkey.programDesc = data[0].programDesc;
             this.LocationGridkey.whoModified = this.userData.loginId;
             this.LocationGridkey.dateModified = this.getCurrentDate();
+            this.LocationGridkey.businessUnit = data[0].businessUnit;
+            this.LocationGridkey.origBusinessUnit = data[0].businessUnit;
             this.relationDataEdited = true;
             this.relationNewRecord = true;
         }

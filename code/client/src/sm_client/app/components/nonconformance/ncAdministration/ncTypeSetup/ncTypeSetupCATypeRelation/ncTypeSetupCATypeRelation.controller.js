@@ -1,9 +1,9 @@
-// LINT_TAG 34CFAFDFEF18C9F85EAD4763289F48E37CF1C815F780A31A885D1BE3339EA8FB
+// LINT_TAG 4A076106137D1C005D42503926BC16927DFCFD125FB8AB0E817D9EDF395A77B6
 'use strict';
 import $log from 'hlog';
 import ncTypeSetupController from '../ncTypeSetup.controller';
 import GridController from '../../../../grid/grid.controller';
-import { getGridInstance, getToolBarConfig, initGridStateStoring } from '../../../../grid/grid.controller';
+//import { getGridInstance, getToolBarConfig, initGridStateStoring } from '../../../../grid/grid.controller';
 
 class ncTypeSetupCATypeRelationController extends ncTypeSetupController {
     constructor(ncTypeSetupCATypeRelationService, dataService, $state, nctypesetupdomain, $stateParams, $q, $scope, $timeout){
@@ -15,7 +15,7 @@ class ncTypeSetupCATypeRelationController extends ncTypeSetupController {
         this.ncTypeSetupCATypeRelationService = ncTypeSetupCATypeRelationService;
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
-
+        this.manageScreenAccess();
         this.ncTypeSetupCaTypeRelationGridContainer = 'ncTypeSetupCaTypeRelationGridContainer';
         this.ncTypeSetupCaTypeRelationGenericName = 'ncTypeSetupCaTypeRelationGenericName';
         this.ncTypeSetupCaTypeRelationGridConfig = this.getNcTypeSetupCaTypeRelationGridConfigs();
@@ -33,17 +33,22 @@ class ncTypeSetupCATypeRelationController extends ncTypeSetupController {
             
         } );
 
-        $scope.$on( 'RECORD_CHANGED', function ( event, arg ) {
-
+        $scope.$on( 'RECORD_CHANGED', function ( ) {
+            self.manageScreenAccess();
+            self.selectedRow = null;
+            self.selectedRowIndex = null;
+            self.isEdited = false;
+            self.ncTypeSetupCaTypeRelationGridData = [];
+            self.getRelationList();
         } );
 
-        $scope.$on( 'CANCEL_DATA', function ( event, arg ) {
-
-        } );
-
-        $scope.$on( 'SAVE_DATA', function ( event, arg ) {
-
-        } );
+        $scope.$on('$stateChangeStart', function (event) {
+            if (self.isEdited) {
+                event.preventDefault();
+                self.scope.$emit("SET_WARNING_MESS", self.vari[0].SAVE_DATA_WARNING);
+                angular.element('#warningMess').modal('show');
+            }
+        });
     }
 
     manageScreenAccess(){
@@ -65,23 +70,72 @@ class ncTypeSetupCATypeRelationController extends ncTypeSetupController {
             $log.info( 'onContentReady', e );
             if(self.ncTypeSetupCaTypeRelationGridData.length > 0){
                 var keys = e.component.getSelectedRowKeys();
-                if ( keys.length == 0 &&  self.selectedRow == null) {
+                if ( keys.length == 0 && self.selectedRow == null) {
                     e.component.selectRowsByIndexes( 0 );
                     self.selectedRowIndex = 0;
                     self.selectedRow = (self.ncTypeSetupCaTypeRelationGridData && self.ncTypeSetupCaTypeRelationGridData.length > 0) ? self.ncTypeSetupCaTypeRelationGridData[0]: {};
                 }else{
-                    e.component.selectRowsByIndexes(self.ncTypeSetupCaTypeRelationGridData.indexOf(self.selectedRow));
+                    e.component.selectRowsByIndexes(self.selectedRowIndex);
                 }
             }
         };
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
         };
+        gridConfig.onSelectionChanged = ( e ) => {
+            $log.info( 'onSelectionChanged', e );
+            if ( e.selectedRowsData.length > 0 ) {
+                self.selectedRowIndex = self.ncTypeSetupCaTypeRelationGridData.indexOf( e.selectedRowsData[0] );
+                self.selectedRow = self.ncTypeSetupCaTypeRelationGridData[self.selectedRowIndex];
+            }
+        };
+        gridConfig.onEditorPreparing = ( e ) => {
+            $log.info( 'onEditorPreparing', e );
+            self.selectedRowIndex = e.row.rowIndex;
+            self.selectedRow = self.ncTypeSetupCaTypeRelationGridData[self.selectedRowIndex];
+            e.component.selectRowsByIndexes( this.selectedRowIndex );
+
+            if ( e.dataField == "type" ) {
+                e.editorOptions.onValueChanged = function ( args ) {
+                    $log.info( 'onValueChanged', args );
+                    e.row.data.type = args.value;
+                    self.isEdited = true;
+                    self.updateDesc(e.row.data);
+                };
+            }
+        };
+
+        gridConfig.customizeColumns = ( columns, refreshColumnOnly ) => {
+            if ( refreshColumnOnly ) {
+                return;
+            }
+            $.each( columns, function ( index, col ) {
+                if(col.dataField === 'type'){
+                    col.lookup = {
+                        "dataSource": self.caTypeList,
+                        "valueExpr": 'type',
+                        "displayExpr": 'type'
+                    };
+                }
+
+            } );
+        };
 
         return gridConfig;
     }
+
+    updateDesc(row){
+        for(var i = 0; i < this.caTypeList.length ; i++){
+            if(row.type == this.caTypeList[i].type){
+                row.typeDesc = this.caTypeList[i].typeDesc;
+                break;
+            }else{
+                row.typeDesc = "";
+            }
+        }
+    }
     
-    getRelationList(){
+    getRelationList(){ 
         let params = {
             ncType: this.domain.originalNcType.typeCode,
             businessUnit: this.userData.businessUnit,
@@ -90,7 +144,8 @@ class ncTypeSetupCATypeRelationController extends ncTypeSetupController {
             .then( data => {
                 $log.info( 'Received: ', data );
                 if ( data.message ) {
-                    this.$state.go( 'error', { "data": data.message } );
+                    self.scope.$emit("SET_WARNING_MESS", data.message);
+                    angular.element('#warningMess').modal('show');
                 } else {
                     this.originalRelationData = data.caRelation;
                     this.ncTypeSetupCaTypeRelationGridData = angular.copy(this.originalRelationData);
@@ -98,11 +153,13 @@ class ncTypeSetupCATypeRelationController extends ncTypeSetupController {
                         this.selectedRow = data.caRelation[0];
                         this.selectedRowIndex = 0;
                     }
+                    this.caTypeList = data.caTypeList;
                 }
             } );
     }
 
     newRelation(){
+        this.isEdited = true;
         let row = {
             caType: "",
             caDesc: "",
@@ -127,10 +184,33 @@ class ncTypeSetupCATypeRelationController extends ncTypeSetupController {
             this.selectedRow = null;
             this.selectedRowIndex = null;
         }
+        this.isEdited = true;
     }
 
     saveRelation(){
-
+        let params = {
+            caTypeRelation: this.ncTypeSetupCaTypeRelationGridData,
+            ncType: this.domain.originalNcType.typeCode,
+            businessUnit: this.userData.businessUnit,
+        }
+        this.ncTypeSetupCATypeRelationService.updateNcTypeCaRelation(params)
+            .then( data => {
+                $log.info( 'Received: ', data );
+                if ( data.message ) {
+                    if(data.message = 'DUPLICATE_NC_RELATION_EXISTS'){
+                       this.scope.$emit("SET_WARNING_MESS", this.vari[0].DUPLICATE_NC_RELATION_EXISTS);
+                        angular.element('#warningMess').modal('show'); 
+                    }else{
+                        this.scope.$emit("SET_WARNING_MESS", data.message);
+                        angular.element('#warningMess').modal('show'); 
+                    }
+                    
+                } else {
+                    this.originalRelationData = data.caRelation;
+                    this.ncTypeSetupCaTypeRelationGridData = angular.copy(this.originalRelationData);
+                    this.isEdited = false;
+                }
+            } );
     }
 
     cancelRelation(){
@@ -140,6 +220,7 @@ class ncTypeSetupCATypeRelationController extends ncTypeSetupController {
             this.selectedRowIndex = 0;
             this.updateGridRow();
         }
+        this.isEdited = false;
     }
 
     updateGridRow(){

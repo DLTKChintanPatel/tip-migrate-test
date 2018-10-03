@@ -1,4 +1,4 @@
-// LINT_TAG CAA773A7D821A8A126D23BCC2062969D5EDAC80A8C84F92CFD2692F6FB9D8662
+// LINT_TAG 6FB33535C0E4FCA5566F767CFF29E89F56FDFD7DE743C8B001BB8E3DDF35D3D3
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2109,11 +2109,19 @@ class DataService {
     }
 
     getNcTypeToNcProcessReportType( params ){
-        return this.doPut( 'nc/getNcTypeToNcProcessReportType', params );
+        return this.doPut( 'nc/getNcTypeToNcProcessReportTypeList', params );
     }
 
     createUpdateDeleteNcTypeToNcProcReportType( params ){
         return this.doPut('nc/createUpdateDeleteNcTypeToNcProcReportType', params);
+    }
+
+    getNcTypeToCauseCodeList( params ){
+        return this.doPut( 'nc/getNcTypeToCauseCodeList', params );
+    }
+
+    createUpdateDeleteNcTypeToCauseCodeList( params ){
+        return this.doPut('nc/createUpdateDeleteNcTypeToCauseCodeList', params);
     }
 
     // DEMO FOR CREE
@@ -3974,6 +3982,10 @@ class DataService {
 
     findBinLocList(params) {
         return this.doPut('find/binLocationList', params);
+    }
+
+    updateNcTypeCaRelation(params) {
+        return this.doPut( 'nc/updateNcTypeCaRelation', params );
     }
 
     static factory ( $q, $http, restService ) {

@@ -1,4 +1,4 @@
-// LINT_TAG 3A2A195D769B2619AB4BCFD2D1813B84CE305457DEF157D2113708EA8B0E35F9
+// LINT_TAG 81C74AB7174A93B8B815D2E8D70EA0BE38BB99F8F27D42CA8670FEDAE6BAE048
 'use strict';
 import $log from 'hlog';
 import programToProjectRelationController from '../programToProjectRelation.controller';
@@ -159,7 +159,7 @@ class programToProjectRelationProjectCodeController extends programToProjectRela
         let param = {
             "gprogramProjectRelPk": 0,
             "project": this.selectedRelation.project ? this.selectedRelation.project.toUpperCase() : null,
-            "businessUnit": this.userData.businessUnit
+            "businessUnit": this.selectedRelation.businessUnit
         };
         data.push(param);
         if (!this.multiSelectLocationFindForm) {
@@ -334,6 +334,8 @@ class programToProjectRelationProjectCodeController extends programToProjectRela
             this.LocationGridkey.projectDesc = data[0].projectDesc;
             this.LocationGridkey.whoModified = this.userData.loginId;
             this.LocationGridkey.dateModified = this.getCurrentDate();
+            this.LocationGridkey.businessUnit = data[0].businessUnit;
+            this.LocationGridkey.origBusinessUnit = data[0].businessUnit;
             this.relationDataEdited = true;
             this.relationNewRecord = true;
         }

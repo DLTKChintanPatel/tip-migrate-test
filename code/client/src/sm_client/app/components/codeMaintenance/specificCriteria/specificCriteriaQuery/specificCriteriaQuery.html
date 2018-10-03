@@ -58,7 +58,7 @@
                 <input type="date" ng-model="vm.specificcriteriadomain.queryObject.dateRevised" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}"/>
             </div>
             <div>
-                <div dx-check-box='{value: undefined}' ng-model="vm.specificcriteriadomain.queryObject.revisionRequired" ></div><label> {{vm.vari[0].REVISION_REQUIRED}}</label>
+                <div id="revisionRequired" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.specificcriteriadomain.queryObject.revisionRequired" ></div><label> {{vm.vari[0].REVISION_REQUIRED}}</label>
             </div>
             <!-- <div class="equal-margin">
                 <label class="sr-cat-header-fontsize wrap-lablel" style="width:270px;" ng-attr-title="{{vm.vari[0].DATA_CAPTURE}}">{{vm.vari[0].DATA_CAPTURE}}</label>

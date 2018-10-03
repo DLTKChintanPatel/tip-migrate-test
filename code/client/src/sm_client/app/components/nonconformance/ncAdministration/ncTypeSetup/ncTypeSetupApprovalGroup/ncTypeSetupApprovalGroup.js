@@ -1,4 +1,4 @@
-// LINT_TAG 5D3DE4285186B641F82195C5709A5E6986DE9DE530765B8A97FA9D38C3D40D85
+// LINT_TAG 21C8B58FFA2284DDA0A2C4C09384CAE105125745B4198A7BDC18F49A7E8EC3F
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -7,12 +7,12 @@ import 'angular-sanitize';
 import ncTypeSetupApprovalGroupComponent from './ncTypeSetupApprovalGroup.component';
 import ncTypeSetupApprovalGroupService from './ncTypeSetupApprovalGroup.svc';
 import dispositionCodeFindForm from '../../../../common/dispositionCodeFindForm/dispositionCodeFindForm';
-// import locationFindForm from '../../../../common/locationFindForm/locationFindForm';
+import locationFindForm from '../../../../common/locationFindForm/locationFindForm';
 
 let nctypesetupapprovalgroup = angular.module( 'nctypesetupapprovalgroup', [
     'ui.router',
     'ui.bootstrap', 'dispositioncodefindform',
-    // 'locationfindform'
+    'locationfindform'
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
         $urlRouterProvider.otherwise( '/' );
