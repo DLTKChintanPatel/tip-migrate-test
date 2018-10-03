@@ -1,4 +1,4 @@
-// LINT_TAG 11E314A65CE90317D5C42781E4501C723DB6C5C235CED89ACE5BB85C037FBF79
+// LINT_TAG C7EC67DA534E4D59CB967A0A7E3C183FEEE12E258EC00BD5561F35EE49597C3B
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -51,63 +51,9 @@ public class GRouteOperationSteps  implements java.io.Serializable {
      private long opcodeRevision;
 
     public GRouteOperationSteps() {
+        super();
     }
 
-	
-    public GRouteOperationSteps(long GRouteOperationStepsPk, String routeCode, String operationCode, long stepOrder, long routeRev, String altOperation, String businessUnit, String launchExternalType, long hostItemid, long routeNumber, long stepOrderSub, String fromHost, String reworkStep, long routingSequenceId, String opControlInspection, String opControlManufacturing, String opControlOsp, long opcodeRevision) {
-        this.GRouteOperationStepsPk = GRouteOperationStepsPk;
-        this.routeCode = routeCode;
-        this.operationCode = operationCode;
-        this.stepOrder = stepOrder;
-        this.routeRev = routeRev;
-        this.altOperation = altOperation;
-        this.businessUnit = businessUnit;
-        this.launchExternalType = launchExternalType;
-        this.hostItemid = hostItemid;
-        this.routeNumber = routeNumber;
-        this.stepOrderSub = stepOrderSub;
-        this.fromHost = fromHost;
-        this.reworkStep = reworkStep;
-        this.routingSequenceId = routingSequenceId;
-        this.opControlInspection = opControlInspection;
-        this.opControlManufacturing = opControlManufacturing;
-        this.opControlOsp = opControlOsp;
-        this.opcodeRevision = opcodeRevision;
-    }
-    public GRouteOperationSteps(long GRouteOperationStepsPk, String routeCode, String operationCode, long stepOrder, long routeRev, String altOperation, BigDecimal operationHours, String businessUnit, String workCenter, String operationStatus, String deptCode, String reworkType, String processCode, String toolNum, String priorityOverrideType, String skillLevel, String launchExternalType, String stepOrderDesc, long hostItemid, String hostMrpType, String hostOrganization, Date hostLastImportDate, long routeNumber, long stepOrderSub, String fromHost, String reworkStep, long routingSequenceId, String opControlInspection, String opControlManufacturing, String opControlOsp, long opcodeRevision) {
-       this.GRouteOperationStepsPk = GRouteOperationStepsPk;
-       this.routeCode = routeCode;
-       this.operationCode = operationCode;
-       this.stepOrder = stepOrder;
-       this.routeRev = routeRev;
-       this.altOperation = altOperation;
-       this.operationHours = operationHours;
-       this.businessUnit = businessUnit;
-       this.workCenter = workCenter;
-       this.operationStatus = operationStatus;
-       this.deptCode = deptCode;
-       this.reworkType = reworkType;
-       this.processCode = processCode;
-       this.toolNum = toolNum;
-       this.priorityOverrideType = priorityOverrideType;
-       this.skillLevel = skillLevel;
-       this.launchExternalType = launchExternalType;
-       this.stepOrderDesc = stepOrderDesc;
-       this.hostItemid = hostItemid;
-       this.hostMrpType = hostMrpType;
-       this.hostOrganization = hostOrganization;
-       this.hostLastImportDate = hostLastImportDate;
-       this.routeNumber = routeNumber;
-       this.stepOrderSub = stepOrderSub;
-       this.fromHost = fromHost;
-       this.reworkStep = reworkStep;
-       this.routingSequenceId = routingSequenceId;
-       this.opControlInspection = opControlInspection;
-       this.opControlManufacturing = opControlManufacturing;
-       this.opControlOsp = opControlOsp;
-       this.opcodeRevision = opcodeRevision;
-    }
-   
     public long getGRouteOperationStepsPk() {
         return this.GRouteOperationStepsPk;
     }

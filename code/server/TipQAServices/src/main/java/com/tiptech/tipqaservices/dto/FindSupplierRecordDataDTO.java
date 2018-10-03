@@ -1,3 +1,4 @@
+// LINT_TAG BC7B36BECE7416BE8E08CBEECC21E0442F656DB20F959BC9AC787080409FF2B4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -22,7 +23,7 @@ public class FindSupplierRecordDataDTO {
     private String toolMfgOnly;
     private String subtierType;
     private String supplierStatus;
-    
+    private String siteCode;
 
     public String getSupplierNumber() {
         return supplierNumber;
@@ -118,6 +119,14 @@ public class FindSupplierRecordDataDTO {
 
     public void setSupplierStatus(String supplierStatus) {
         this.supplierStatus = supplierStatus;
+    }
+
+    public String getSiteCode() {
+        return siteCode;
+    }
+
+    public void setSiteCode(String siteCode) {
+        this.siteCode = siteCode;
     }
     
     

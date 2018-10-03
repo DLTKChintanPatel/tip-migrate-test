@@ -1,4 +1,4 @@
-// LINT_TAG EE877393FF713082BD8E4A17B0C8247332D5FF496FC29A3B57DD20E9E91B2582
+// LINT_TAG CF0720437836D7250CE53DC0C365655F743BE3A657977949D3B2F2F0711E9AE5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -15,6 +15,15 @@ public class WorkOrderTypeListRequestDTO extends BaseRequestDTO{
     private String workOrderTypeDesc;
     private String autoAssignSerialNumbers;
     private String suppressAutoCreateTc;
+    private String updateUidOnReassign;
+
+    public String getUpdateUidOnReassign() {
+        return updateUidOnReassign;
+    }
+
+    public void setUpdateUidOnReassign(String updateUidOnReassign) {
+        this.updateUidOnReassign = updateUidOnReassign;
+    }
 
     public String getWorkOrderType() {
         return workOrderType;
