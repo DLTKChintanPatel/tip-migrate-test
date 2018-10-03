@@ -1,4 +1,4 @@
-// LINT_TAG 50DC327D13B8F9C26BEA20256C7C9ED33CE869B9343A22CD9864A73B0DDA55BC
+// LINT_TAG BCC1152077FBFC16F0A6C1F0BF8B4412BA19C2FEE93C7FFE16C989272DEC69C5
 'use strict';
 import template from './workorderTypeList.html!text';
 import controller from './workorderTypeList.controller';

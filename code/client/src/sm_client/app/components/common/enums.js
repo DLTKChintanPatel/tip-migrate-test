@@ -1,4 +1,4 @@
-// LINT_TAG 71DDBAE0F68BFEBDDB4823D5417EB762AE427118925B78A389404D16529ECBBE
+// LINT_TAG D119E5B3D034826296BD4D1B3D1FC3A718A71AFB761ED4F8A7196DF7EEE7347
 'use strict';
 
 class Enums {
@@ -318,6 +318,8 @@ class Enums {
         this.TASK_PLAN_TEMPLATE_NC_TYPE_LIST_GRID_GENERIC_NAME = "taskPlanTemplateNcTypeListGridGenericName";
         this.CAUSE_CODE_NC_TYPE_LIST_GRID_CONTAINER = "ncTypeCauseCodeRelationListGridContainer";
         this.CAUSE_CODE_NC_TYPE_LIST_GRID_GENERIC_NAME = "ncTypeCauseCodeRelationListGeneraicName";
+        this.TASK_PLAN_TEMPLATE_UPPER_GRID_CONTAINER = "taskPlanTemplateUpperGridContainer";
+        this.TASK_PLAN_TEMPLATE_LOWER_GRID_CONTAINER = "taskPlanTemplateLowerGridContainer";
 
         //Item Master
         this.ITEM_MASTER_LIST_GRID_CONTAINER = "itemMasterListGridContainer";

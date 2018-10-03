@@ -1,4 +1,4 @@
-// LINT_TAG 9E5C2CD9ECB7D66154813F86083F999C8692563592FF9AFF5AA3645E7BEAF172
+// LINT_TAG C737B3B09ED4F241736580E6293CB253256EF70F6318AF7103E125E8D056F21
 'use strict';
 import $log from 'hlog';
 import defectLocationToDefectRelationController from '../defectLocationToDefectRelation.controller';
