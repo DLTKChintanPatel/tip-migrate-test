@@ -1,4 +1,4 @@
-// LINT_TAG C9E99BD97EEA73D881C16D2DDE7EE9BA6F54D768D233E2EBDFE6F1817091C52
+// LINT_TAG 44E5AE65A439D4B5F136CAABA6B40E30EDCA38E0B130C6196E5CD054BA45C30F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -923,7 +923,7 @@ public class LookupService {
     public SecurityGroupFindFormResponseDTO getSecurityGroups(SecurityGroupFindFormRequestDTO request) {
         SecurityGroupFindFormResponseDTO securityGroupFindFormResponseDTO = new SecurityGroupFindFormResponseDTO();
         List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
-        securityGroupFindFormResponseDTO.setSecurityGroupList(securityDAO.getSecurityGroups(businessUnits, request.getSecurityGroup(), request.getSecurityDesc()));
+        securityGroupFindFormResponseDTO.setSecurityGroupList(securityDAO.getSecurityGroups(businessUnits, request.getSecurityGroup(), request.getSecurityDesc(), "A"));
         return securityGroupFindFormResponseDTO;
     }
     
@@ -937,7 +937,7 @@ public class LookupService {
     public WorkShiftFindFormResponseDTO getWorkShifts(WorkShiftFindFormRequestDTO request) {
         WorkShiftFindFormResponseDTO response = new WorkShiftFindFormResponseDTO();
         List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
-        response.setWorkShiftList(accessControlDAO.getTmWorkShifts(request.getWorkShift(), request.getWorkShiftDesc(), businessUnits));
+        response.setWorkShiftList(accessControlDAO.getTmWorkShifts(request.getWorkShift(), request.getWorkShiftDesc(), "A", businessUnits));
         return response;
     }
 
