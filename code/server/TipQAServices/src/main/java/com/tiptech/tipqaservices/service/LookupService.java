@@ -1,4 +1,4 @@
-// LINT_TAG 479E4F3C9A5CC12675BDEBBF4AED6A2DA033F504E6EA31A93E4E203EF8D8FFB1
+// LINT_TAG C9E99BD97EEA73D881C16D2DDE7EE9BA6F54D768D233E2EBDFE6F1817091C52
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -41,6 +41,7 @@ import com.tiptech.tipqadatamodel.dao.RiSerialsDAO;
 import com.tiptech.tipqadatamodel.dao.RiTransactDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.dao.StandardRemarkDAO;
+import com.tiptech.tipqadatamodel.dao.SubscriptionDAO;
 import com.tiptech.tipqadatamodel.dao.UserDAO;
 import com.tiptech.tipqadatamodel.dao.WarehouseDAO;
 import com.tiptech.tipqadatamodel.dao.WorkCenterDAO;
@@ -173,6 +174,8 @@ import com.tiptech.tipqaservices.dto.RecordLockFindFormRequestDTO;
 import com.tiptech.tipqaservices.dto.RecordLockFindFormResponseDTO;
 import com.tiptech.tipqaservices.dto.SecurityGroupFindFormRequestDTO;
 import com.tiptech.tipqaservices.dto.SecurityGroupFindFormResponseDTO;
+import com.tiptech.tipqaservices.dto.SubscriptionIdentFindFormRequestDTO;
+import com.tiptech.tipqaservices.dto.SubscriptionIdentFindFormResponseDTO;
 import com.tiptech.tipqaservices.dto.WorkShiftFindFormRequestDTO;
 import com.tiptech.tipqaservices.dto.WorkShiftFindFormResponseDTO;
 import java.util.ArrayList;
@@ -314,6 +317,9 @@ public class LookupService {
     
     @Autowired
     private RecordLockingDAO recordLockingDAO;
+    
+    @Autowired
+    private SubscriptionDAO subscriptionDAO;
         
     @Autowired
     private MemoService memoService;
@@ -942,5 +948,12 @@ public class LookupService {
                 request.getLockBy(), request.getLockDateFrom(), request.getLockDateTo(),
                 request.getModuleCode(), request.getRecordLocked(), request.getLockedForOffline(), businessUnits));
         return recordLockFindFormResponseDTO;
+    }
+    
+    public SubscriptionIdentFindFormResponseDTO getSubscriptionIdents(SubscriptionIdentFindFormRequestDTO request) {
+        SubscriptionIdentFindFormResponseDTO subscriptionIdentFindFormResponseDTO = new SubscriptionIdentFindFormResponseDTO();
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        subscriptionIdentFindFormResponseDTO.setSubscriptionIdentList(subscriptionDAO.getSubscriptionIdents(request.getSubscriptionIdent(), request.getSubscriptionDesc(), "A", businessUnits));
+        return subscriptionIdentFindFormResponseDTO;
     }
 }

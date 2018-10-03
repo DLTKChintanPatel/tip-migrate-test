@@ -5346,3 +5346,5 @@ DATE_LOCKED = Date Locked
 LOCK_STATUS = Lock Status
 LOCKED_FOR_OFFLINE = Locked For Offline
 LOCK_VALUE = Lock Value
+FIND_SUBSCRIPTION_IDENTIFIER = Find Subscription Identifier
+TIP_DEFAULT = TIP Default
