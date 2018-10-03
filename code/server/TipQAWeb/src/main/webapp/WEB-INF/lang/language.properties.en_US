@@ -5338,3 +5338,5 @@ DUPLICATE_NC_RELATION_EXISTS = A duplicate NC Relation already exists in the dat
 DUPLICATE_NC_TYPE_TO_CAUSE_CODE_EXIST = A duplicate NC Type to Cause Code relation already exists in the database.
 INVALID_CAUSE_CODE = Please enter valid Cause Code before continuing.
 PLEASE_ENTER_CAUSE_CODE = Please Enter Cause Code.
+INCLUDE_CHILD_BU = Include Child BU
+ALLOW_DEPARTMENT_NUMBER_TO_BE_AVAILABLE_ON_THE_DM_VIEWER_QUERY_DROPDOWN_SELECTIONS_WHEN_THE_USER_IS_NOT_LOGGED_IN = Allow Department Number to be available on the DM Viewer Query dropdown selections when the user is not logged in
