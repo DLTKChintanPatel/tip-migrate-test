@@ -1,4 +1,4 @@
-// LINT_TAG CA69531066607E200B2BF5BD64D7DAF4DCAB4AB6EE67D122D8AD07050CDD5A45
+// LINT_TAG 31000407FC32D14FB4AEDE3F986FB00E20589C786ED5F0116EE961313D054636
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -19,6 +19,35 @@ class RecordLockFindFormController {
             this.findForm.lockDateFrom = start.toDate();
             this.findForm.lockDateTo = end.toDate();
         });
+        
+        $scope.checkBoxToggled = function (e) {
+            $log.info(e);
+            if (e.value == undefined) {
+                /**
+                 * Return - in this case, else we get into a loop
+                 *  and go out of stack.
+                 */
+                return;
+            }
+            if (e.previousValue) {
+                /** Handles the case when the previous value is true */
+                $("#" + e.element.context.id).dxCheckBox({
+                    "value": false
+                });
+            } else {
+                if (e.previousValue === false) {
+                    /** Handles the case when the previous value is defined and is false */
+                    $("#" + e.element.context.id).dxCheckBox({
+                        "value": undefined
+                    });
+                } else {
+                    /** Handles the case when the previous value is undefined */
+                    $("#" + e.element.context.id).dxCheckBox({
+                        "value": true
+                    });
+                }
+            }
+        };
     }
 
     initialize(){
