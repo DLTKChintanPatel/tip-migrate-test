@@ -1,4 +1,4 @@
-// LINT_TAG 7096799E9D6CF352D04B8CFA7A5FA0DE9C10B851460AC7B8B77754EC19F659A5
+// LINT_TAG 479E4F3C9A5CC12675BDEBBF4AED6A2DA033F504E6EA31A93E4E203EF8D8FFB1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,6 +6,7 @@
  */
 package com.tiptech.tipqaservices.service;
 
+import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
 import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
 import com.tiptech.tipqadatamodel.dao.BinLocationDAO;
 import com.tiptech.tipqadatamodel.dao.ContractDAO;
@@ -166,10 +167,14 @@ import com.tiptech.tipqaservices.dto.FindOperationResponseDTO;
 import com.tiptech.tipqaservices.dto.FindStandardTextResponseDTO;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.MemoResponseDTO;
+import com.tiptech.tipqaservices.dto.PersonnelTitleFindFormRequestDTO;
+import com.tiptech.tipqaservices.dto.PersonnelTitleFindFormResponseDTO;
 import com.tiptech.tipqaservices.dto.RecordLockFindFormRequestDTO;
 import com.tiptech.tipqaservices.dto.RecordLockFindFormResponseDTO;
 import com.tiptech.tipqaservices.dto.SecurityGroupFindFormRequestDTO;
 import com.tiptech.tipqaservices.dto.SecurityGroupFindFormResponseDTO;
+import com.tiptech.tipqaservices.dto.WorkShiftFindFormRequestDTO;
+import com.tiptech.tipqaservices.dto.WorkShiftFindFormResponseDTO;
 import java.util.ArrayList;
 import java.util.List;
 import org.apache.logging.log4j.LogManager;
@@ -303,6 +308,9 @@ public class LookupService {
     
     @Autowired
     private SecurityDAO securityDAO;
+    
+    @Autowired
+    private AccessControlDAO accessControlDAO;
     
     @Autowired
     private RecordLockingDAO recordLockingDAO;
@@ -913,6 +921,20 @@ public class LookupService {
         return securityGroupFindFormResponseDTO;
     }
     
+    public PersonnelTitleFindFormResponseDTO getPersonnelTitles(PersonnelTitleFindFormRequestDTO request) {
+        PersonnelTitleFindFormResponseDTO personnelTitleFindFormResponseDTO = new PersonnelTitleFindFormResponseDTO();
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        personnelTitleFindFormResponseDTO.setPersonnelTitleList(accessControlDAO.getPersonnelTitles(request.getPersonnelTitle(), request.getPersonnelTitleDesc(), businessUnits));
+        return personnelTitleFindFormResponseDTO;
+    }
+
+    public WorkShiftFindFormResponseDTO getWorkShifts(WorkShiftFindFormRequestDTO request) {
+        WorkShiftFindFormResponseDTO response = new WorkShiftFindFormResponseDTO();
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        response.setWorkShiftList(accessControlDAO.getTmWorkShifts(request.getWorkShift(), request.getWorkShiftDesc(), businessUnits));
+        return response;
+    }
+
     public RecordLockFindFormResponseDTO getRecordLocks(RecordLockFindFormRequestDTO request) {
         RecordLockFindFormResponseDTO recordLockFindFormResponseDTO = new RecordLockFindFormResponseDTO();
         List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());

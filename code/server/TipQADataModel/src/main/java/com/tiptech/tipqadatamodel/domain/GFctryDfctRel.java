@@ -1,7 +1,11 @@
-// LINT_TAG 78277087D9B8D293639DF38D982E61C91A5EC25E15698425F3F89830D79960B4
+// LINT_TAG 7B8D99FBBEC0BE9977CD7927335607BC1286A74D31A4E2CDB4A4F0BC4C74804
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.util.Date;
 
 
@@ -14,6 +18,8 @@ public class GFctryDfctRel  implements java.io.Serializable {
      private long GFctryDfctRelPk;
      private String factoryCode;
      private String defectCode;
+     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date dateModified;
      private String whoModified;
      private String businessUnit;

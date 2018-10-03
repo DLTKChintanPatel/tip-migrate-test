@@ -1,5 +1,13 @@
+// LINT_TAG 2573B6D81DD132030AB824A9DE78A9CA6C86A5E19866FF214F316F4DA262D13C
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
+
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import java.util.Date;
+
 
 
 
@@ -13,6 +21,10 @@ public class NcTypeRptTypeRel  implements java.io.Serializable {
      private String ncType;
      private String ncRptType;
      private String businessUnit;
+     private String whoModified;
+     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)
+     private Date dateModified;
      private String isNew;
      private String isDelete;
      private String isEdited;
@@ -27,18 +39,27 @@ public class NcTypeRptTypeRel  implements java.io.Serializable {
        this.businessUnit = businessUnit;
     }
 
-    public NcTypeRptTypeRel(long ncTypeRptTypeRelPk, String ncType, String ncRptType, String businessUnit, String isNew, String isDelete, String isEdited) {
+    public NcTypeRptTypeRel(long ncTypeRptTypeRelPk, String ncType, String ncRptType, String businessUnit, String whoModified, Date dateModified, String isNew, String isDelete, String isEdited) {
         this.ncTypeRptTypeRelPk = ncTypeRptTypeRelPk;
         this.ncType = ncType;
         this.ncRptType = ncRptType;
         this.businessUnit = businessUnit;
+        this.whoModified = whoModified;
+        this.dateModified = dateModified;
         this.isNew = isNew;
         this.isDelete = isDelete;
         this.isEdited = isEdited;
     }
     
     
+    public Date getDateModified() {
+        return dateModified;
+    }
 
+    public void setDateModified(Date dateModified) {
+        this.dateModified = dateModified;
+    }
+    
     public String getIsDelete() {
         return isDelete;
     }
@@ -94,6 +115,14 @@ public class NcTypeRptTypeRel  implements java.io.Serializable {
     
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
+    }
+
+    public String getWhoModified() {
+        return whoModified;
+    }
+
+    public void setWhoModified(String whoModified) {
+        this.whoModified = whoModified;
     }
 
 

@@ -1,4 +1,4 @@
-// LINT_TAG 2609722691A7D4C8480BF7C517B27DDE47A2ED9E5C346A063D1ECDE6C8F80BA2
+// LINT_TAG 1BF7665C5353DBF29771D63BE7DF8C4AB31AF7EBEFBD77DA7490EF252E9C6435
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -93,10 +93,14 @@ import com.tiptech.tipqaservices.dto.GetProcessCodesResponseDTO;
 import com.tiptech.tipqaservices.dto.InspectionSkillLevelResponseDTO;
 import com.tiptech.tipqaservices.dto.LocationCodeRequestDTO;
 import com.tiptech.tipqaservices.dto.LocationCodeResponseListDTO;
+import com.tiptech.tipqaservices.dto.PersonnelTitleFindFormRequestDTO;
+import com.tiptech.tipqaservices.dto.PersonnelTitleFindFormResponseDTO;
 import com.tiptech.tipqaservices.dto.RecordLockFindFormRequestDTO;
 import com.tiptech.tipqaservices.dto.RecordLockFindFormResponseDTO;
 import com.tiptech.tipqaservices.dto.SecurityGroupFindFormRequestDTO;
 import com.tiptech.tipqaservices.dto.SecurityGroupFindFormResponseDTO;
+import com.tiptech.tipqaservices.dto.WorkShiftFindFormRequestDTO;
+import com.tiptech.tipqaservices.dto.WorkShiftFindFormResponseDTO;
 import com.tiptech.tipqaservices.service.FactoryService;
 import com.tiptech.tipqaservices.service.FracasIdentifierService;
 import com.tiptech.tipqaservices.service.LocationService;
@@ -870,6 +874,32 @@ public class LookupController {
         return response;
     }
     
+    @RequestMapping(value = "/find/personnelTitle", method = RequestMethod.PUT)
+    public PersonnelTitleFindFormResponseDTO findPersonnelTitles(@RequestBody PersonnelTitleFindFormRequestDTO request) {
+        PersonnelTitleFindFormResponseDTO response = null;
+        try{
+            response = lookupService.getPersonnelTitles(request);
+        } catch(Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new PersonnelTitleFindFormResponseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/find/workShift", method = RequestMethod.PUT)
+    public WorkShiftFindFormResponseDTO fineSecurityGropus(@RequestBody WorkShiftFindFormRequestDTO request) {
+        WorkShiftFindFormResponseDTO response = null;
+        try {
+            response = lookupService.getWorkShifts(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new WorkShiftFindFormResponseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
     @RequestMapping(value = "/find/recordLock", method = RequestMethod.PUT)
     public RecordLockFindFormResponseDTO findRecordLocks(@RequestBody RecordLockFindFormRequestDTO request) {
         RecordLockFindFormResponseDTO response = null;

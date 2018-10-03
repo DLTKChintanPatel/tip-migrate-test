@@ -1,4 +1,4 @@
-// LINT_TAG 72E13C2A627AFDA87E15EE8B8D53C1591E3974B1C734A797289F22B898687709
+// LINT_TAG F4582D9544628E818221449493361C977DDAB96D6E36B042F98B616CDF9551C8
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcIdSupplierRel;
@@ -982,6 +982,30 @@ public class AccessControlDAO extends BaseDAO {
         return acPersonnelTitle;
     }
     
+    public List<AcPersonnelTitle> getPersonnelTitles(String personnelTitle, String personnelTitleDesc, List<String> businessUnitList) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(AcPersonnelTitle.class);
+        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        if(!StringHelper.isNullorEmpty(personnelTitle)) {
+            if(personnelTitle.contains("%") || personnelTitle.contains("_")) {
+                cr.add(Restrictions.like("personnelTitle", personnelTitle));
+            } else {
+                cr.add(Restrictions.eq("personnelTitle", personnelTitle));
+            }
+        }
+        
+        if(!StringHelper.isNullorEmpty(personnelTitleDesc)) {
+            if(personnelTitleDesc.contains("%") || personnelTitleDesc.contains("_")) {
+                cr.add(Restrictions.like("personnelTitleDesc", personnelTitleDesc));
+            } else {
+                cr.add(Restrictions.eq("personnelTitleDesc", personnelTitleDesc));
+            }
+        }
+        
+        List<AcPersonnelTitle> acPersonnelTitle = cr.list();
+        return acPersonnelTitle;
+    }
+    
     public GDepartments getDepartmentByDepartmentNumber(String deptNumber,  List<String> businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GDepartments.class);
@@ -998,6 +1022,32 @@ public class AccessControlDAO extends BaseDAO {
         cr.add(Restrictions.in("businessUnit", businessUnit));
         TmWorkShift tmWorkShift = (TmWorkShift) cr.uniqueResult();
         return tmWorkShift;
+    }
+    
+    public List<TmWorkShift> getTmWorkShifts(String workShift, String workShiftDesc, List<String> businessUnitList) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(TmWorkShift.class);
+        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        cr.add(Restrictions.eq("RStatus", "A"));
+        
+        if(!StringHelper.isNullorEmpty(workShift)) {
+            if(workShift.contains("%") || workShift.contains("_")) {
+                cr.add(Restrictions.like("workShift", workShift));
+            } else {
+                cr.add(Restrictions.eq("workShift", workShift));
+            }
+        }
+        
+        if(!StringHelper.isNullorEmpty(workShiftDesc)) {
+            if(workShiftDesc.contains("%") || workShiftDesc.contains("_")) {
+                cr.add(Restrictions.like("workShiftDesc", workShiftDesc));
+            } else {
+                cr.add(Restrictions.eq("workShiftDesc", workShiftDesc));
+            }
+        }
+        
+        List<TmWorkShift> tmWorkShifts = cr.list();
+        return tmWorkShifts;
     }
     
     public List<AcIdsBumAudit> getCurrentBusinessUnitAuditTrail(String loginid, String businessUnit) {

@@ -1,6 +1,11 @@
+// LINT_TAG A245385340A9D640B15292CAE45A363307B3DB5648F6E7E2AF5DB458069A70D3
 
 package com.tiptech.tipqadatamodel.dto;
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.util.Date;
 
 /**
@@ -15,6 +20,8 @@ public class SaveNcTaskPlanTemplateUpperDTO extends BaseRequestDTO{
     private String templateDesc;
     private String businessUnit;
     private String whoModified;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date dateModified;
     
     //Load updated data

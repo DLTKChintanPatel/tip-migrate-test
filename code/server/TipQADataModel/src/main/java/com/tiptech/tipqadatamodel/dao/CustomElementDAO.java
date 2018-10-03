@@ -1,4 +1,4 @@
-// LINT_TAG AE3B7C21BEBEB176866EF078DB6A7305713F5CF0F8634242D7AF0F7F4B268C51
+// LINT_TAG 9550946E0C5B70BF4A811DFE9254F44BD20A502823B47CC6C71FF22D0DD2F2C9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -51,7 +51,7 @@ public class CustomElementDAO extends BaseDAO {
         return result;
     }
     
-    public SnCustomData getAlreadySnSavedDataForElement(long elementId, long snsn) {
+    public SnCustomData getAlreadySnSavedDataForElement(long elementId, long snsn, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         DetachedCriteria maxRevisionQuery = DetachedCriteria.forClass(SnCustomData.class);
         Projection proj = Projections.max("revision");
@@ -61,12 +61,13 @@ public class CustomElementDAO extends BaseDAO {
         Criteria cr = session.createCriteria(SnCustomData.class);
         cr.add(Restrictions.eq("elementId", elementId));
         cr.add(Restrictions.eq("snsn", snsn));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
         cr.add(Subqueries.propertyEq("revision", maxRevisionQuery));
         SnCustomData result = (SnCustomData) cr.uniqueResult();
         return result;
     }
     
-    public NcCustomData getAlreadyNcSavedDataForElement(long elementId, long ncsn, String ncLetter, long ncLine, String screenName) {
+    public NcCustomData getAlreadyNcSavedDataForElement(long elementId, long ncsn, String ncLetter, long ncLine, String screenName, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         DetachedCriteria maxRevisionQuery = DetachedCriteria.forClass(NcCustomData.class);
         Projection proj = Projections.max("revision");
@@ -92,6 +93,7 @@ public class CustomElementDAO extends BaseDAO {
             cr.add(Restrictions.eq("ncLine", ncLine));
         }
         cr.add(Subqueries.propertyEq("revision", maxRevisionQuery));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
         NcCustomData result = (NcCustomData) cr.uniqueResult();
         return result;
     }
@@ -117,27 +119,30 @@ public class CustomElementDAO extends BaseDAO {
         return result;
     }
     
-     public List<SnCustomData> getSnCustomElementsData(long snsn, List<Long> elementIdList) {
+     public List<SnCustomData> getSnCustomElementsData(long snsn, List<Long> elementIdList, String businessUnit) {
         StringBuilder sql = new StringBuilder(2048);
         sql.append("SELECT A.*\n" +
                         "FROM SN_CUSTOM_DATA A\n" +
                         "LEFT JOIN SN_CUSTOM_DATA B\n" +
                         "ON A.ELEMENT_ID   = B.ELEMENT_ID\n" +
-                        "AND A.SNSN        = B.SNSN\n" );
+                        "AND A.BUSINESS_UNIT   = B.BUSINESS_UNIT\n" +
+                        "AND A.SNSN        = B.SNSN\n");
         sql.append("AND A.REVISION    < B.REVISION\n" +
                         "WHERE B.REVISION  IS NULL\n" +
                         "AND A.ELEMENT_ID IN (:elementIdList)\n" +
-                        "AND A.SNSN = :snsn \n");          
+                        "AND A.SNSN = :snsn \n" +
+                        "AND A.BUSINESS_UNIT = :businessUnit\n");          
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.addEntity(SnCustomData.class);
         query.setParameter("snsn", snsn);
+        query.setParameter("businessUnit", businessUnit);
         query.setParameterList("elementIdList", elementIdList);
         List<SnCustomData> result = query.list();
         return result;
     }
     
-    public List<NcCustomData> getNcCustomElementsData(long ncSn, String ncLetter, long ncLine, String screenName, List<Long> elementIdList) {
+    public List<NcCustomData> getNcCustomElementsData(long ncSn, String ncLetter, long ncLine, String screenName, List<Long> elementIdList, String businessUnit) {
         StringBuilder sql = new StringBuilder(2048);
         sql.append("SELECT A.*\n" +
                         "FROM NC_CUSTOM_DATA A\n" +
@@ -151,10 +156,12 @@ public class CustomElementDAO extends BaseDAO {
             sql.append("AND A.NC_LINE     = B.NC_LINE\n ");
         }
         sql.append("AND A.SCREEN_NAME = B.SCREEN_NAME\n" +
+                        "AND A.BUSINESS_UNIT = B.BUSINESS_UNIT\n" +
                         "AND A.REVISION    < B.REVISION\n" +
                         "WHERE B.REVISION  IS NULL\n" +
                         "AND A.ELEMENT_ID IN (:elementIdList)\n" +
                         "AND A.NCSN = :ncSn \n" +
+                        "AND A.BUSINESS_UNIT = :businessUnit \n" +
                         "AND A.SCREEN_NAME = :screenName \n");
         if(!StringHelper.isNullorEmpty(ncLetter)) {
             sql.append(" AND A.NC_LETTER = :ncLetter \n ");
@@ -168,6 +175,7 @@ public class CustomElementDAO extends BaseDAO {
         query.addEntity(NcCustomData.class);
         query.setParameter("ncSn", ncSn);
         query.setParameter("screenName", screenName);
+        query.setParameter("businessUnit", businessUnit);
         if(!StringHelper.isNullorEmpty(ncLetter)) {
             query.setParameter("ncLetter", ncLetter);
         }
