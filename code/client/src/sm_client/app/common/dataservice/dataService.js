@@ -1,4 +1,4 @@
-// LINT_TAG 939220F88C57782244D297E4004191197074492C72B476D03CB16F56EC9DC4A6
+// LINT_TAG 90C79C719B8C40A62D77F07E2EA595CDC39537DFC1622B9173453C98A3D83EF4
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2096,16 +2096,32 @@ class DataService {
         return this.doPut( 'nc/getDispositionCodeListForNcType', params );
     }
 
+    getTaskPlanTemplateListForNcType( params ) {
+        return this.doPut( 'nc/getTaskPlanTemplateListForNcType', params );
+    }
+
+    updateTaskPlanTemplateListForNcType( params ) {
+        return this.doPut( 'nc/updateTaskPlanTemplateListForNcType', params );
+    }
+
     getNcProcessReportTypeRecordsList( params ){
         return this.doPut( 'nc/getNcProcessReportTypeRecordsList', params );
     }
 
     getNcTypeToNcProcessReportType( params ){
-        return this.doPut( 'nc/getNcTypeToNcProcessReportType', params );
+        return this.doPut( 'nc/getNcTypeToNcProcessReportTypeList', params );
     }
 
     createUpdateDeleteNcTypeToNcProcReportType( params ){
         return this.doPut('nc/createUpdateDeleteNcTypeToNcProcReportType', params);
+    }
+
+    getNcTypeToCauseCodeList( params ){
+        return this.doPut( 'nc/getNcTypeToCauseCodeList', params );
+    }
+
+    createUpdateDeleteNcTypeToCauseCodeList( params ){
+        return this.doPut('nc/createUpdateDeleteNcTypeToCauseCodeList', params);
     }
 
     // DEMO FOR CREE
@@ -2746,6 +2762,14 @@ class DataService {
 
     findSecurityGroupList ( params ) {
         return this.doPut( 'find/securityGroup', params );
+    }
+
+    findPersonnelTitleList ( params ) {
+        return this.doPut( 'find/personnelTitle', params );
+    }
+
+    findWorkShiftList ( params ) {
+        return this.doPut( 'find/workShift', params );
     }
 
     findRecordLockList ( params ) {
@@ -3970,6 +3994,10 @@ class DataService {
 
     findBinLocList(params) {
         return this.doPut('find/binLocationList', params);
+    }
+
+    updateNcTypeCaRelation(params) {
+        return this.doPut( 'nc/updateNcTypeCaRelation', params );
     }
 
     static factory ( $q, $http, restService ) {

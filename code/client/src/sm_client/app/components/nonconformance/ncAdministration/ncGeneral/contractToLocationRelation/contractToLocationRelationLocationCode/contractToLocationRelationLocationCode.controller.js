@@ -1,4 +1,4 @@
-// LINT_TAG 5EB31425FE49D55A70616C006526939D8BBB44566CDF703919D291B30E77765B
+// LINT_TAG 3EC7B3892CABAF0F87ACA99790D2B4E5E398B4C7D64B7D1B74946AEC8B4E96F9
 'use strict';
 import $log from 'hlog';
 import contractToLocationRelationController from '../contractToLocationRelation.controller';
@@ -159,7 +159,7 @@ class contractToLocationRelationLocationCodeController extends contractToLocatio
         let param = {
             "gcontractLocationRelPk": 0,
             "locateCode": this.selectedRelation.locateCode ? this.selectedRelation.locateCode.toUpperCase() : null,
-            "businessUnit": this.userData.businessUnit
+            "businessUnit": this.selectedRelation.businessUnit
         };
         data.push(param);
         if (!this.multiSelectLocationFindForm) {
@@ -336,6 +336,8 @@ class contractToLocationRelationLocationCodeController extends contractToLocatio
             this.LocationGridkey.locateCodeDesc = data[0].locateCodeDesc;
             this.LocationGridkey.whoModified = this.userData.loginId;
             this.LocationGridkey.dateRevised = this.getCurrentDate();
+            this.LocationGridkey.businessUnit = data[0].businessUnit;
+            this.LocationGridkey.origBusinessUnit = data[0].businessUnit;
             this.relationDataEdited = true;
             this.relationNewRecord = true;
         }

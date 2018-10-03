@@ -1,4 +1,4 @@
-// LINT_TAG 3B24D5098632F20FC902F5BFDD2D065A411E8956A333CE5FE07FB6903FC7A143
+// LINT_TAG BDA35EA84FE73E2787899C7F53B5F42BF9C9A174CDBF08BABDFFF9922F9FA90E
 'use strict';
 import $log from 'hlog';
 import defectLocationToDefectRelationController from '../defectLocationToDefectRelation.controller';
@@ -96,6 +96,11 @@ class defectLocationToDefectRelationListController extends defectLocationToDefec
                 alignment: 'center',
                 dataField: 'defectLocation',
                 caption: lang.DEFECT_LOCATION
+            },
+            {
+                alignment: 'center',
+                dataField: 'defectLocDesc',
+                caption: lang.DESCRIPTION
             },
             {
                 alignment: 'center',

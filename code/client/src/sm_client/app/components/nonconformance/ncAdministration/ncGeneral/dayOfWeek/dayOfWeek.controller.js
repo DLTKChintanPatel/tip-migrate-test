@@ -1,4 +1,4 @@
-// LINT_TAG CC57E7B117720EDC823EAF7E33B36F1D3ED3FA6E238F86FA42B4B254F1E54305
+// LINT_TAG F1C7ED4959C3AA927FFF9045A02488F983CFBC8F55A4BE01F7F4980B2D5FA0F7
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../../components.controller';
@@ -18,7 +18,8 @@ class DayOfWeekController extends ComponentController {
         if (this.userData.menuAccessMap.NCfrmGAgeHours199.accessType == "V" || !this.userData.menuAccessMap.NCfrmGAgeHours199.accessType) {
             this.screenIsViewOnly = true;
         }
-
+        
+        var self = this;
         $scope.$on('$stateChangeStart', function (event, toState, toParams, fromState) {
             if (self.disabledNavigationBar || self.dayDataEdited) {
                 event.preventDefault();
@@ -26,7 +27,6 @@ class DayOfWeekController extends ComponentController {
                 angular.element('#dayOfWeekWarningModal').modal('show');
             }
         });
-
         $scope.$on('tip:logout', () => {
             $log.info("dayOfWeek tip:logout");
             self.removeOrAddListeners(false);

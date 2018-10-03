@@ -1,4 +1,4 @@
-// LINT_TAG 7F22C12D95912E127A13EDE7180D6BE5EC9F7A34B872F9B609DCD7ECD90D95CA
+// LINT_TAG 2E2BDF9EE4923EA3C1F01474A82C90147A5B69A1A95C5E9B69D66C4038071636
 'use strict';
 import ncProcessReportTypeController from '../ncProcessReportType.controller';
 
@@ -55,6 +55,20 @@ class ncProcessReportTypeGeneralController extends ncProcessReportTypeController
             // transitionTo() promise will be rejected with
             // a 'transition prevented' error
         } );
+
+        $scope.$on('tip:logout', () => {
+            $log.info("ncProcessReportTypeGeneral tip:logout");
+            self.removeOrAddListeners(false);
+            var doLogout = self.cleanup("tip:logout");
+            if (angular.isUndefined(doLogout)) {
+                doLogout = true;
+            }
+            if (doLogout) {
+                self.logout(true);
+            } else {
+                self.springlogout();
+            }
+        });
     }
 
     createRecord(){
