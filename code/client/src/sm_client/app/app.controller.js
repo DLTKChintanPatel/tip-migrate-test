@@ -1,4 +1,4 @@
-// LINT_TAG D40F520FBEBDF06323BAD931F06B1958F8E9E94C1414F7758AFD9AED0F62F313
+// LINT_TAG 23223461C758E0B81F38940FE660D555DF65F8806B101665EE9778C4274EFA89
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2488,9 +2488,15 @@ class AppController extends ComponentController {
                                 "li": [
                                     {
                                         "isVisible": this.userCanViewPage('NCfrmNcParetoRpt119'),
-                                        "name": "NC Pareto",
+                                        "name": lang.NC_PARETO,
                                         "url": "app.ncreports.ncreportspareto",
                                         "accessType": this.userData.menuAccessMap["NCfrmNcParetoRpt119"] ? this.userData.menuAccessMap["NCfrmNcParetoRpt119"].accessType : "N"
+                                    },
+                                    {
+                                        "isVisible": this.userCanViewPage('NCfrmNcDailyNcRpt119'),
+                                        "name": lang.NC_DAILY_ACTIVITY_LOG,
+                                        "url": "app.ncreports.ncdailyactivitylog",
+                                        "accessType": this.userData.menuAccessMap["NCfrmNcDailyNcRpt119"] ? this.userData.menuAccessMap["NCfrmNcDailyNcRpt119"].accessType : "N"
                                     }
                                 ]
                             }
