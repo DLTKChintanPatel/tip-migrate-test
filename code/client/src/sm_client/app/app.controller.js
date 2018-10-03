@@ -1,4 +1,4 @@
-// LINT_TAG D40F520FBEBDF06323BAD931F06B1958F8E9E94C1414F7758AFD9AED0F62F313
+// LINT_TAG C7D08F8A26D184EBEE8580ED964A3A51FE9C88C015F1ADC73C08466C410922EC
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2693,10 +2693,18 @@ class AppController extends ComponentController {
                         ]
                     },
                     {
-                        "menuName": "Reports"//TODO: need to cahange as lang.Server_Menu_Key_Name
+                        "menuName": "Reports" //TODO: need to cahange as lang.Server_Menu_Key_Name
                     },
                     {
-                        "menuName": lang.ADMINISTRATION
+                        "menuName": lang.ADMINISTRATION,
+                        "ul": [{
+                            "name": lang.CODE_MAINTENANCE,
+                            "li": [{
+                                "name": lang.DEPARTMENT,
+                                "url": "app.codemaintenance.department.departmentquery",
+                                "isVisible": true
+                            }]
+                        }]
                     },
                     {
                         "menuName": lang.SET_UP

@@ -1,4 +1,4 @@
-// LINT_TAG 6FB33535C0E4FCA5566F767CFF29E89F56FDFD7DE743C8B001BB8E3DDF35D3D3
+// LINT_TAG 6F2C938E81E77F4C27F4252B0349B956FBC4BE3022869DB198234AB24BADFA6A
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -3986,6 +3986,14 @@ class DataService {
 
     updateNcTypeCaRelation(params) {
         return this.doPut( 'nc/updateNcTypeCaRelation', params );
+    }
+
+    getDepartmentListForCodeMaintenance(params) {
+        return this.doPut('getDepartmentListForCodeMaintenance',params);
+    }
+
+    saveOrUpdateDepartmentListForCodeMaintenance(params) {
+        return this.doPut('saveOrUpdateDepartmentListForCodeMaintenance', params);
     }
 
     static factory ( $q, $http, restService ) {
