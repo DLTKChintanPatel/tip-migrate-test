@@ -1,4 +1,4 @@
-// LINT_TAG 3F92B8060978312F83BB30413991358577EE190BF67D9EDA42906D32A5693049
+// LINT_TAG 29EF5290AA21C1232FA7A592708AF7B12D78EFCA67ED05961A579C331DF828E8
 'use strict';
 import $log from 'hlog';
 import LoginIdController from '../loginId.controller';
@@ -118,7 +118,7 @@ class CurrentBusinessUnitController extends LoginIdController {
             let newCurrentBusinessUnit = this.createNewBusinessUnit();
             for(var property in this.domain.currentBusinessUnitDetail) {
                 if (this.domain.currentBusinessUnitDetail.hasOwnProperty(property)) {
-                    newCurrentBusinessUnit.property = this.domain.currentBusinessUnitDetail.property;
+                    newCurrentBusinessUnit[property] = this.domain.currentBusinessUnitDetail[property];
                 }
             }
             this.domain.currentBusinessUnitDetail = newCurrentBusinessUnit;

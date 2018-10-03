@@ -64,7 +64,7 @@
                             <label>{{ vm.vari[0].LOCK_STATUS }}</label>
                         </div>
                         <div class="col-sm-8">
-                            <div dx-check-box="{value: null}" ng-model="vm.findForm.recordLocked"></div>
+                            <div id="recordLockedCheckBox" dx-check-box="{value: null, onValueChanged: checkBoxToggled}" ng-model="vm.findForm.recordLocked"></div>
                         </div>
                     </div> 
                     <div class="row margin-btn-rows">
@@ -72,7 +72,7 @@
                             <label>{{ vm.vari[0].LOCKED_FOR_OFFLINE }}</label>
                         </div>
                         <div class="col-sm-8">
-                            <div dx-check-box="{value: null}" ng-model="vm.findForm.lockedForOffline"></div>
+                            <div id="lockedForOfflineCheckBox" dx-check-box="{value: null, onValueChanged: checkBoxToggled}" ng-model="vm.findForm.lockedForOffline"></div>
                         </div>
                     </div> 
                 </div>
