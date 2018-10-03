@@ -166,4 +166,20 @@ public final class StringHelper {
 
         return newString;
     }
+    
+    public static boolean stringListHasSubstring(List<String> list, String findStr) {
+        if(list == null || StringUtils.isEmpty(findStr)) {
+            return false;
+        }
+        for(String str : list) {
+            if(str == null) {
+                continue;
+            }
+            if(str.contains(findStr)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
 }
