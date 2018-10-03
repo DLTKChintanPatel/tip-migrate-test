@@ -1384,7 +1384,7 @@ public class WorkOrderDAO extends BaseDAO {
         }
     }
     
-    public List<GWorkOrderType> getWorkOrderTypeList(String workOrderType, String workOrderTypeDesc, String autoAssignSerialNumbers, String suppressAutoCreateTc, String rStatus, List<String> businessUnits){
+    public List<GWorkOrderType> getWorkOrderTypeList(String workOrderType, String workOrderTypeDesc, String autoAssignSerialNumbers, String suppressAutoCreateTc, String rStatus, String updateUidOnReassign, List<String> businessUnits){
         Session session = sessionFactory.getCurrentSession();
         
         Criteria cr = session.createCriteria(GWorkOrderType.class);
@@ -1413,6 +1413,9 @@ public class WorkOrderDAO extends BaseDAO {
         }
         if(!StringHelper.isNullorEmpty(suppressAutoCreateTc)){
             cr.add(Restrictions.eq("suppressAutoCreateTc", suppressAutoCreateTc));
+        }
+        if(!StringHelper.isNullorEmpty(updateUidOnReassign)){
+            cr.add(Restrictions.eq("updateUidOnReassign", updateUidOnReassign));
         }
         cr.add(Restrictions.in("businessUnit", businessUnits));
         List<GWorkOrderType> response = cr.list();

@@ -976,7 +976,8 @@ ENTER_CAUSE_CODE_WARN = Please enter a Cause Code in letter
 ENTER_CA_CODE_WARN = Please enter a Corrective Action Code in letter
 ENTER_COMMENTS = Enter Comments
 ENTER_COMM_CODE = Please enter Comm Code
-ENTER_COMPLAINT_CODE = Please enter a Complaint CodeRESTRICT_ACCESS_TO_SUPPLIER_AND_SITE = Restrict Access to Supplier and Site
+ENTER_COMPLAINT_CODE = Please enter a Complaint Code
+RESTRICT_ACCESS_TO_SUPPLIER_AND_SITE = Restrict Access to Supplier and Site
 ENTER_CORRECTIVE_CATION_CODE = Please Enter a Corrective Action Code
 ENTER_CRIT_CODE_BEFORE_CONTINUING = Please enter a Criteria Code before continuing
 ENTER_DEFECT_CODE = Please Enter A Defect Code
@@ -1011,7 +1012,8 @@ ENTER_VALID_PROGRAM_CODE = Please enter a Valid Program Code
 ENTER_VALID_QUANTITY = Please enter a %1% quantity before continuing
 ENTER_VALID_SERIAL_NUMBER = Please enter a valid Serial Number before continuing
 ENTER_VALID_SKILL_LEVEL = Please Enter a Valid Skill Level
-ENTER_VALID_SKILL_LEVEL = Please Enter a Valid Skill LevelPART_COST_EVALUATION = Part Cost Evaluation
+ENTER_VALID_SKILL_LEVEL = Please Enter a Valid Skill Level
+PART_COST_EVALUATION = Part Cost Evaluation
 ENTER_VALID_SUPER = Please enter a valid Work Supervisor before continuing.
 ENTER_VALID_SUPPLIER_SITECODE = Please enter a valid Supplier / Site Code Combination before continuing
 ENTER_VALID_TASK_CODE = Please enter a valid Task Code
@@ -5346,3 +5348,5 @@ DATE_LOCKED = Date Locked
 LOCK_STATUS = Lock Status
 LOCKED_FOR_OFFLINE = Locked For Offline
 LOCK_VALUE = Lock Value
+DISPOSITION_TASK_INSTRUCTIONS = Disposition Task Instructions
+UPDATE_UID_ON_REASSIGN = Update UID on Reassign

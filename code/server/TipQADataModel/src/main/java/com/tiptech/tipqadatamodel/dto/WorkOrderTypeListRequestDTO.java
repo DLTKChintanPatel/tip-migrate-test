@@ -15,6 +15,15 @@ public class WorkOrderTypeListRequestDTO extends BaseRequestDTO{
     private String workOrderTypeDesc;
     private String autoAssignSerialNumbers;
     private String suppressAutoCreateTc;
+    private String updateUidOnReassign;
+
+    public String getUpdateUidOnReassign() {
+        return updateUidOnReassign;
+    }
+
+    public void setUpdateUidOnReassign(String updateUidOnReassign) {
+        this.updateUidOnReassign = updateUidOnReassign;
+    }
 
     public String getWorkOrderType() {
         return workOrderType;
