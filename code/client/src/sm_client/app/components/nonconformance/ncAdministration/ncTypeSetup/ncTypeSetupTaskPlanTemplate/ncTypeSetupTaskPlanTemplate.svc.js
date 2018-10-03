@@ -1,4 +1,4 @@
-// LINT_TAG 92AA51132F9EA21FDE4BFF4F5ECB3A62E0929FD52B8C575FBA5D6ACFF6C4EBEB
+// LINT_TAG 2A69C8DEED84C2904189A3DEFC2E441370526787225FD777D53AFB2618797754
 'use strict';
 import $log from 'hlog';
 
@@ -17,6 +17,14 @@ class ncTypeSetupTaskPlanTemplateService {
 
     getDispositionCodeListForNcType(request){
         return this.dataService.getDispositionCodeListForNcType(request).then(result => result.data);
+    }
+
+    getTaskPlanTemplate(request) {
+        return this.dataService.getNcTaskPlanTemplate(request).then(result => result.data);
+    }
+
+    getMemoText(request) {
+        return this.dataService.getMemo(request).then(result => result.data);
     }
 
     static factory (dataService) {

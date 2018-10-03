@@ -1,16 +1,17 @@
-// LINT_TAG 4C72028B174699C73477E13EE88EB52245EE2C34F0A99A4837E6E466DC9437C8
+// LINT_TAG D9F897261846A43EE52FB3550BAF45BD895D3EC3D08054B063050CE653E911E9
 'use strict';
 import $log from 'hlog';
 import ncTypeSetupController from '../ncTypeSetup.controller';
 import GridController from '../../../../grid/grid.controller';
-import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid } from '../../../../grid/grid.controller';
+import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, gridGetSelectedRowsDataAll } from '../../../../grid/grid.controller';
 
 class ncTypeSetupTaskPlanTemplateController extends ncTypeSetupController {
-    constructor(ncTypeSetupTaskPlanTemplateService, dataService, $state, nctypesetupdomain, $stateParams, $q, $scope, $timeout){
-        super('ncTypeSetupTaskPlanTemplate', dataService, nctypesetupdomain, ncTypeSetupTaskPlanTemplateService, $state, $stateParams, $q, $scope, $timeout);
+    constructor(ncTypeSetupTaskPlanTemplateService, dataService, $state, nctypesetupdomain, $stateParams, $q, $scope, $timeout, $compile){
+        super('ncTypeSetupTaskPlanTemplate', dataService, nctypesetupdomain, ncTypeSetupTaskPlanTemplateService, $state, $stateParams, $q, $scope, $timeout, $compile);
         // super.activate();
         this.dataService = dataService;
         this.scope = $scope;
+        this.$compile = $compile;
         this.domain = nctypesetupdomain;
         this.ncTypeSetupTaskPlanTemplateService = ncTypeSetupTaskPlanTemplateService;
         this.userData = this.dataService.getUser().getUserData();
@@ -18,6 +19,8 @@ class ncTypeSetupTaskPlanTemplateController extends ncTypeSetupController {
         
         this.taskPlanTemplateNcTypeListGridContainer = this.enums.TASK_PLAN_TEMPLATE_NC_TYPE_LIST_GRID_CONTAINER;
         this.taskPlanTemplateNcTypeListGenericName = this.enums.TASK_PLAN_TEMPLATE_NC_TYPE_LIST_GRID_GENERIC_NAME;
+        this.taskPlanTemplateUpperGridContainer = this.enums.TASK_PLAN_TEMPLATE_UPPER_GRID_CONTAINER;
+        this.taskPlanTemplateLowerGridContainer = this.enums.TASK_PLAN_TEMPLATE_LOWER_GRID_CONTAINER;
         this.taskPlanTemplateNcTypeList = [];
         this.taskPlanTemplateNcTypeListGridConfig = null;
         this.selectedRelationIndex = 0;
@@ -54,6 +57,8 @@ class ncTypeSetupTaskPlanTemplateController extends ncTypeSetupController {
         
 
         this.loadGridData(this.domain.ncType);
+
+        this.initAttachmentBars();
     }
 
     loadGridData() {
@@ -66,6 +71,21 @@ class ncTypeSetupTaskPlanTemplateController extends ncTypeSetupController {
         if ( this.vari ) {
             this.taskPlanTemplateNcTypeListGridConfig = this.getTaskPlanTemplateNcTypeListGridConfig( this );
         } 
+    }
+
+    initAttachmentBars () {
+        this.ncTaskTemplateCodeAttachSettings = {
+            "isViewOnly":          true,
+            "moduleType":          "NC",
+            "canInsertAttachment": true,
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        "",
+            "attachmentGrp":       0,
+            "viewingDoc":          false
+        };
+        this.setupAttachBars( this.ncTaskTemplateCodeAttachSettings );
     }
 
     manageScreenAccess(){
@@ -138,7 +158,7 @@ class ncTypeSetupTaskPlanTemplateController extends ncTypeSetupController {
             if ( refreshColumnOnly ) {
                 return;
             }
-            $.each( columns, function ( index, col ) {
+            $.each( columns, ( index, col ) => {
                 if(col.dataField === 'disposition'){
                     // col.cellTemplate = (container, options) => {
                     //     if (options.data.disposition) {
@@ -150,13 +170,24 @@ class ncTypeSetupTaskPlanTemplateController extends ncTypeSetupController {
                     //     //     container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right" ng-disabled="vm.isScreenReadOnlyGrid" ng-click="vm.openGridDispositionCode(${options.rowIndex})"></i>`)(self.scope));
                     //     // }
                     // };
-                    if(self.domain.dispositionCodeList && self.domain.dispositionCodeList.length > 0) {
+                    if(this.domain.dispositionCodeList && this.domain.dispositionCodeList.length > 0) {
                         col.lookup = {
-                            "dataSource": self.domain.dispositionCodeList,
+                            "dataSource": this.domain.dispositionCodeList,
                             "valueExpr": 'disCode',
                             "displayExpr": 'disCode'
                         };
                     }
+                } else if (col.dataField === 'templateName') {
+                    col.cellTemplate = (container, options) => {
+                        if (options.data.templateName) {
+                            container.append(`${options.data.templateName} `);
+                        } else {
+                            container.append(` `);
+                        }
+                        if (this.domain.ncType.businessUnit === this.userData.businessUnit) {
+                            container.append(this.$compile(`<i class="fa fa-ellipsis-v pull-right" ng-disabled="vm.isScreenReadOnlyGrid" ng-click="vm.openTaskPlanTemplatesGrid(${options.rowIndex})"></i>`)(this.scope));
+                        }
+                    };
                 }
             } );
         };
@@ -244,24 +275,124 @@ class ncTypeSetupTaskPlanTemplateController extends ncTypeSetupController {
         return gridConfig;
     }
 
+    openTaskPlanTemplatesGrid (rowIndex) {
+        this.taskPlanTemplateLookupKey = getGridInstance(this.taskPlanTemplateNcTypeListGridContainer).getKeyByRowIndex(rowIndex);
+        this.taskPlanTemplates = [];
+        this.taskPlanTemplateLower = null;
+        this.taskPlanTemplateUpper = null;
+        this.taskPlanTemplateUpperGridConfig = this.getTaskPlanTemplateUpperGridConfig();
+        this.taskPlanTemplateLowerGridConfig = this.getTaskPlanTemplateLowerGridConfig();
+        let request = {
+            "ncType":       this.domain.ncType.typeCode,
+            "businessUnit": this.userData.businessUnit
+        };
+        this.taskPlanTemplates = this.ncTypeSetupTaskPlanTemplateService.getTaskPlanTemplate( request )
+            .then( data => {
+                $log.info( 'Received: taskPlanTemplates', data );
+                if ( data.message ) {
+                    this.$state.go( 'error', { "data": data.message } );
+                } else {
+                    this.taskPlanTemplates = data.taskPlanTemplates;
+                }
+            } );
+        angular.element( '#taskPlanTemplateSelect' ).modal( 'show' );
+    }
+
+    getTaskPlanTemplateUpperGridConfig () {
+        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
+        gridConfig.columns = this.getTaskPlanGridTemplateUpperColumns( this.vari[0] );
+        gridConfig.height = 250;
+        gridConfig.onRowClick = ( e ) => {
+            $log.info( 'onRowClick', e );
+            let rows = gridGetSelectedRowsDataAll( this.taskPlanTemplateUpperGridContainer );
+            this.taskPlanTemplateUpper = rows[0].ncTaskPlanTemplateUpper;
+            this.taskPlanTemplateLower = rows[0].ncTaskPlanTemplateLower;
+        };
+        return gridConfig;
+    }
+
+    getTaskPlanTemplateLowerGridConfig () {
+        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
+        gridConfig.columns = this.getTaskPlanGridTemplateLowerColumns( this.vari[0] );
+        gridConfig.height = 250;
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = ( e ) => {
+            $log.info( 'onContentReady', e );
+            superOnContentReady(e); 
+            let dataGrid = getGridInstance( this.taskPlanTemplateLowerGridContainer );
+            let keys = dataGrid.getSelectedRowKeys();
+            if ( keys.length == 0 ) {
+                e.component.selectRowsByIndexes( 0 );
+                let ncTaskCodeRowData = e.component.getSelectedRowsData( 0 )[0];
+                $log.info( 'onContentRead Template', ncTaskCodeRowData );
+                if ( ncTaskCodeRowData ) {
+                    this.ncTaskTemplateCodeAttachSettings.attachmentGrp = ncTaskCodeRowData.attachGrpTaskPlan;
+                }
+            }
+        };
+        gridConfig.onRowClick = ( e ) => {
+            $log.info( 'onRowClick', e );
+            let ncTaskCodeRowData = e.data;
+            this.ncTaskTemplateCodeAttachSettings.attachmentGrp = ncTaskCodeRowData.attachGrpTaskPlan;
+        };
+        gridConfig.onSelectionChanged = ( e ) => {
+            $log.info( 'onSelectionChanged Template', e );
+            this.loadNcTaskTemplateCodeMemoText( e );
+        };
+
+        return gridConfig;
+    }
+
+    loadNcTaskTemplateCodeMemoText ( e ) {
+        var self = this;
+        e.currentSelectedRowKeys.forEach( function ( rowData ) {
+            let ncTaskTemplateCodeTextReqDto = {
+                "moduleType":   "NC",
+                "rStatus":      "A",
+                "mtsn":         rowData.taskPlanMtsn,
+                "businessUnit": self.userData.businessUnit
+            };
+            if ( ncTaskTemplateCodeTextReqDto.mtsn != null && ncTaskTemplateCodeTextReqDto.mtsn != 0 ) {
+                self.ncTypeSetupTaskPlanTemplateService.getMemoText( ncTaskTemplateCodeTextReqDto )
+                    .then( data => {
+                        rowData.ncTaskCodeText = data.text;
+                        self.ncTaskTemplateCodeText = data.text;
+                    } );
+            } else {
+                self.ncTaskTemplateCodeText = '';
+                rowData.ncTaskCodeText = '';
+            }
+        } );
+    }
+
+    selectTaskPlanTemplate () {
+        $log.info( 'insertTask Template' );
+        angular.element( '#taskPlanTemplateSelect' ).modal( 'hide' );
+        if(this.taskPlanTemplateUpper) {
+            getGridInstance(this.taskPlanTemplateNcTypeListGridContainer).byKey(this.taskPlanTemplateLookupKey).then(data => {
+                data.templateName = this.taskPlanTemplateUpper.templateName;
+            });
+        }
+    }
+
     getTaskPlanTemplateNcTypeListColumn(lang){
         let columns = [
             {
                 alignment: 'center',
                 dataField: 'disposition',
-                "allowEditing": true,
+                allowEditing: true,
                 caption: lang.DISPOSITION_CODE
             },
             {
                 alignment: 'center',
                 dataField: 'templateName',
-                "allowEditing": true,
+                allowEditing: true,
                 caption: lang.TASK_PLAN_TEMPLATE_NAME
             },
             {
                 alignment: 'center',
                 dataField: 'dateModified',
-                "allowEditing": false,
+                allowEditing: false,
                 caption: lang.DATE_REVISED,
                 dataType: "date",
                 cssClass: 'readonly'
@@ -269,10 +400,67 @@ class ncTypeSetupTaskPlanTemplateController extends ncTypeSetupController {
             {
                 alignment: 'center',
                 dataField: 'whoModified',
-                "allowEditing": false,
+                allowEditing: false,
                 caption: lang.REVISED_BY,
                 cssClass: 'readonly'
             }
+        ];
+        return columns;
+    }
+
+    getTaskPlanGridTemplateUpperColumns(lang){
+        let columns = [
+            {            
+                alignment: 'center',
+                dataField: 'ncTaskPlanTemplateUpper.templateName',
+                caption: lang.TASK_PLAN_TEMPLATES_NAME
+            }, 
+            {
+                alignment: 'center',
+                dataField: 'ncTaskPlanTemplateUpper.templateDesc',
+                caption: lang.TASK_PLAN_DESCRIPTION
+            },
+            {
+                alignment: 'center',
+                dataField: 'ncTaskPlanTemplateUpper.businessUnit',
+                caption: lang.BUSINESS_UNIT
+            } 
+        ];
+        return columns;
+    }
+
+    getTaskPlanGridTemplateLowerColumns(lang){
+        let columns = [
+            {            
+                alignment: 'center',
+                dataField: 'taskCode',
+                caption: lang.CORRECTIVE_ACTION_CODE
+            }, 
+            {
+                alignment: 'center',
+                dataField: 'taskDesc',
+                caption: lang.CORRECTIVE_ACTION_CODE_DESC
+            },
+            {
+                alignment: 'center',
+                dataField: 'taskSequence',
+                caption: lang.TASK_SEQUENCE
+            },
+            {
+                alignment: 'center',
+                dataField: 'whoModified',
+                caption: lang.TASK_SEQUENCE
+            },
+            {
+                alignment: 'center',
+                dataField: 'skillLevel',
+                caption: lang.TASK_SEQUENCE
+            },
+            {
+                alignment: 'center',
+                dataField: 'businessUnit',
+                caption: lang.BUSINESS_UNIT
+            } 
         ];
         return columns;
     }
