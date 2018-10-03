@@ -1,7 +1,11 @@
-// LINT_TAG DDC7FB0EC91AA90B3400473AF1312D744F729AF161350D1CB34FB0DAFDCE3311
+// LINT_TAG 6E6ACC23210D67A505503E51A2B2FB637AF65C54A02F67AE3D87F79048F79AE1
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.util.Date;
 
 /**
@@ -13,6 +17,8 @@ public class NcProgramToLogin  implements java.io.Serializable {
      private long ncProgramToLoginPk;
      private String programCode;
      private String loginid;
+     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date dateModified;
      private String whoModified;
      private String businessUnit;

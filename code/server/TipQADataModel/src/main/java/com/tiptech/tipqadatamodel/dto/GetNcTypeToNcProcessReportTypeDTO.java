@@ -1,9 +1,16 @@
+// LINT_TAG 5CB3B0BCDA5036771A8C5BFFDA680F0276F198B6F388D30FF01D740B904E5716
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
  * and open the template in the editor.
  */
 package com.tiptech.tipqadatamodel.dto;
+
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import java.util.Date;
 
 /**
  *
@@ -14,15 +21,19 @@ public class GetNcTypeToNcProcessReportTypeDTO {
     private String businessUnit;
     private String ncRptType;
     private String ncRptIntExt;
+    private String whoModified;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
+    private Date dateModified;
     private String allowReportNew;
     private String allowReportSpr;
-    private String ncRptIntWpd;
-    private String ncRptIntWca;
-    private String ncRptIntWd;
-    private String ncRptIntWa;
-    private String ncRptIntWcl;
-    private String ncRptIntCls;
-    private String ncRptIntVd;
+    private String allowReportWpd;
+    private String allowReportWca;
+    private String allowReportWd;
+    private String allowReportWa;
+    private String allowReportWcl;
+    private String allowReportCls;
+    private String allowReportVd;
     private long ncTypeRptTypeRelPk;
     private String isNew;
     private String isEdited;
@@ -33,41 +44,46 @@ public class GetNcTypeToNcProcessReportTypeDTO {
         this.ncRptType = (String)element[1];
         this.businessUnit = (String)element[2];
         this.ncTypeRptTypeRelPk = (element[3] != null) ? ((Number)element[3]).longValue() : 0;
-        this.ncRptIntExt = (String)element[4];
-        this.allowReportNew = (String)element[5];
-        this.allowReportSpr = (String)element[6];
-        this.ncRptIntWpd = (String)element[7];
-        this.ncRptIntWca = (String)element[8];
-        this.ncRptIntWd = (String)element[9];
-        this.ncRptIntWa = (String)element[10];
-        this.ncRptIntWcl = (String)element[11];
-        this.ncRptIntCls = (String)element[12];
-        this.ncRptIntVd = (String)element[13];
+        this.whoModified = (String)element[4];
+        this.dateModified = (element[5] != null) ? (Date)element[5] : null;
+        this.ncRptIntExt = (String)element[6];
+        this.allowReportNew = (String)element[7];
+        this.allowReportSpr = (String)element[8];
+        this.allowReportWpd = (String)element[9];
+        this.allowReportWca = (String)element[10];
+        this.allowReportWd = (String)element[11];
+        this.allowReportWa = (String)element[12];
+        this.allowReportWcl = (String)element[13];
+        this.allowReportCls = (String)element[14];
+        this.allowReportVd = (String)element[15];
         this.isNew = "F";
         this.isEdited = "F";
         this.isDelete = "F";
 
     }
-    
-    public GetNcTypeToNcProcessReportTypeDTO(String ncType, String businessUnit, String ncRptType, String ncRptIntExt, String allowReportNew, String allowReportSpr, String ncRptIntWpd, String ncRptIntWca, String ncRptIntWd, String ncRptIntWa, String ncRptIntWcl, String ncRptIntCls, String ncRptIntVd, long ncTypeRptTypeRelPk) {
+
+    public GetNcTypeToNcProcessReportTypeDTO(String ncType, String businessUnit, String ncRptType, String ncRptIntExt, String whoModified, Date dateModified, String allowReportNew, String allowReportSpr, String allowReportWpd, String allowReportWca, String allowReportWd, String allowReportWa, String allowReportWcl, String allowReportCls, String allowReportVd, long ncTypeRptTypeRelPk, String isNew, String isEdited, String isDelete) {
         this.ncType = ncType;
         this.businessUnit = businessUnit;
         this.ncRptType = ncRptType;
         this.ncRptIntExt = ncRptIntExt;
+        this.whoModified = whoModified;
+        this.dateModified = dateModified;
         this.allowReportNew = allowReportNew;
         this.allowReportSpr = allowReportSpr;
-        this.ncRptIntWpd = ncRptIntWpd;
-        this.ncRptIntWca = ncRptIntWca;
-        this.ncRptIntWd = ncRptIntWd;
-        this.ncRptIntWa = ncRptIntWa;
-        this.ncRptIntWcl = ncRptIntWcl;
-        this.ncRptIntCls = ncRptIntCls;
-        this.ncRptIntVd = ncRptIntVd;
+        this.allowReportWpd = allowReportWpd;
+        this.allowReportWca = allowReportWca;
+        this.allowReportWd = allowReportWd;
+        this.allowReportWa = allowReportWa;
+        this.allowReportWcl = allowReportWcl;
+        this.allowReportCls = allowReportCls;
+        this.allowReportVd = allowReportVd;
         this.ncTypeRptTypeRelPk = ncTypeRptTypeRelPk;
-        this.isNew = "F";
-        this.isEdited = "F";
-        this.isDelete = "F";
+        this.isNew = isNew;
+        this.isEdited = isEdited;
+        this.isDelete = isDelete;
     }
+    
 
     public String getIsNew() {
         return isNew;
@@ -151,61 +167,79 @@ public class GetNcTypeToNcProcessReportTypeDTO {
         this.allowReportSpr = allowReportSpr;
     }
 
-    public String getNcRptIntWpd() {
-        return ncRptIntWpd;
+    public String getAllowReportWpd() {
+        return allowReportWpd;
     }
 
-    public void setNcRptIntWpd(String ncRptIntWpd) {
-        this.ncRptIntWpd = ncRptIntWpd;
+    public void setAllowReportWpd(String allowReportWpd) {
+        this.allowReportWpd = allowReportWpd;
     }
 
-    public String getNcRptIntWca() {
-        return ncRptIntWca;
+    public String getAllowReportWca() {
+        return allowReportWca;
     }
 
-    public void setNcRptIntWca(String ncRptIntWca) {
-        this.ncRptIntWca = ncRptIntWca;
+    public void setAllowReportWca(String allowReportWca) {
+        this.allowReportWca = allowReportWca;
     }
 
-    public String getNcRptIntWd() {
-        return ncRptIntWd;
+    public String getAllowReportWd() {
+        return allowReportWd;
     }
 
-    public void setNcRptIntWd(String ncRptIntWd) {
-        this.ncRptIntWd = ncRptIntWd;
+    public void setAllowReportWd(String allowReportWd) {
+        this.allowReportWd = allowReportWd;
     }
 
-    public String getNcRptIntWa() {
-        return ncRptIntWa;
+    public String getAllowReportWa() {
+        return allowReportWa;
     }
 
-    public void setNcRptIntWa(String ncRptIntWa) {
-        this.ncRptIntWa = ncRptIntWa;
+    public void setAllowReportWa(String allowReportWa) {
+        this.allowReportWa = allowReportWa;
     }
 
-    public String getNcRptIntWcl() {
-        return ncRptIntWcl;
+    public String getAllowReportWcl() {
+        return allowReportWcl;
     }
 
-    public void setNcRptIntWcl(String ncRptIntWcl) {
-        this.ncRptIntWcl = ncRptIntWcl;
+    public void setAllowReportWcl(String allowReportWcl) {
+        this.allowReportWcl = allowReportWcl;
     }
 
-    public String getNcRptIntCls() {
-        return ncRptIntCls;
+    public String getAllowReportCls() {
+        return allowReportCls;
     }
 
-    public void setNcRptIntCls(String ncRptIntCls) {
-        this.ncRptIntCls = ncRptIntCls;
+    public void setAllowReportCls(String allowReportCls) {
+        this.allowReportCls = allowReportCls;
     }
 
-    public String getNcRptIntVd() {
-        return ncRptIntVd;
+    public String getAllowReportVd() {
+        return allowReportVd;
     }
 
-    public void setNcRptIntVd(String ncRptIntVd) {
-        this.ncRptIntVd = ncRptIntVd;
+    public void setAllowReportVd(String allowReportVd) {
+        this.allowReportVd = allowReportVd;
     }
+
+    public String getWhoModified() {
+        return whoModified;
+    }
+
+    public void setWhoModified(String whoModified) {
+        this.whoModified = whoModified;
+    }
+
+    public Date getDateModified() {
+        return dateModified;
+    }
+
+    public void setDateModified(Date dateModified) {
+        this.dateModified = dateModified;
+    }
+
+
     
     
 }

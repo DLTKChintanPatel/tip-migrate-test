@@ -1,4 +1,4 @@
-// LINT_TAG 659386C140AA19F805FA0F3B787ED4DC7011A0AE983178F18D3D67A53C258A1B
+// LINT_TAG D518EB14F28380B44049E14351546F64700F51E661C006D7FC44BAE40327576
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -42,6 +42,7 @@ public class SnCustomData implements java.io.Serializable {
     private long snsn;
     private long GUiElementsFk;
     private long elementId;
+    private String businessUnit;
 
     public long getSnCustomDataPk() {
         return SnCustomDataPk;
@@ -161,6 +162,14 @@ public class SnCustomData implements java.io.Serializable {
 
     public void setElementId(long elementId) {
         this.elementId = elementId;
+    }
+
+    public String getBusinessUnit() {
+        return businessUnit;
+    }
+
+    public void setBusinessUnit(String businessUnit) {
+        this.businessUnit = businessUnit;
     }
 
 }

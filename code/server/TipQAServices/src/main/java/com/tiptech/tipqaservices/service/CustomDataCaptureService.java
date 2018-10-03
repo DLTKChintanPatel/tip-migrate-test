@@ -1,4 +1,4 @@
-// LINT_TAG 122D10600EDB4D763DB8AB6418E5A867C277445CA9D7D68E5777E31AEFAD0A71
+// LINT_TAG 8214CF6EABB9B58E0F33BDA2967AB3032052B937CAFF1810EB29B70282A886F8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -349,7 +349,7 @@ public class CustomDataCaptureService {
         CustomElementGetSaveDataResponseDTO response = new CustomElementGetSaveDataResponseDTO();
         if(request.getElementId()!= null && !request.getElementId().isEmpty()) {
             List<Long> elementIdList = request.getElementId();
-            List<SnCustomData> savedData = customElementDao.getSnCustomElementsData(request.getModuleSn(), elementIdList);
+            List<SnCustomData> savedData = customElementDao.getSnCustomElementsData(request.getModuleSn(), elementIdList, request.getBusinessUnit());
             response.setCustomElementsData(savedData);
         }
         return response;
@@ -360,7 +360,7 @@ public class CustomDataCaptureService {
         NcCustomDataGetResponseDTO response = new NcCustomDataGetResponseDTO();
         if(request.getElementId()!= null && !request.getElementId().isEmpty()) {
             List<Long> elementIdList = request.getElementId();
-            List<NcCustomData> savedData = customElementDao.getNcCustomElementsData(request.getNcsn(), request.getNcLetter(), request.getNcLine(), request.getScreenName(), elementIdList);
+            List<NcCustomData> savedData = customElementDao.getNcCustomElementsData(request.getNcsn(), request.getNcLetter(), request.getNcLine(), request.getScreenName(), elementIdList, request.getBusinessUnit());
             response.setCustomElementsData(savedData);
         }
         return response;
@@ -637,7 +637,7 @@ public class CustomDataCaptureService {
         String template = "The condition '$condDesc$' has been met for the following:\nWork Order: $workOrder$\nOperation Code: $operationCode$\nStep Order: $stepOrder$";
 
         for(CustomElementDataDTO elementData : elementDataList){
-            SnCustomData snCustomDataOld = customElementDao.getAlreadySnSavedDataForElement(elementData.getElementId(), moduleSn);
+            SnCustomData snCustomDataOld = customElementDao.getAlreadySnSavedDataForElement(elementData.getElementId(), moduleSn, businessUnit);
             SnCustomData snCustomData = new SnCustomData();
             if(snCustomDataOld != null) {
                 if((StringHelper.isNullorEmpty(snCustomDataOld.getTextValue())? StringHelper.isNullorEmpty(elementData.getTextValue()) : snCustomDataOld.getTextValue().equals(elementData.getTextValue()))
@@ -659,6 +659,7 @@ public class CustomDataCaptureService {
                 snCustomData.setRevision(1);     
                 snCustomData.setElementId(elementData.getElementId());
                 snCustomData.setSnsn(moduleSn);
+                snCustomData.setBusinessUnit(businessUnit);
                 snCustomData.setGUiElementsFk(elementData.getGUiElementsFk()); 
             }
             //Starts--------actual data attributes
@@ -800,7 +801,7 @@ public class CustomDataCaptureService {
     public boolean saveNcCustomElementData(List<NcCustomElementDataDTO> elementDataList, String whoModified, long ncSn, String ncLetter, long ncLine, String screenName, String businessUnit) throws Exception {
         boolean success = true;
         for(NcCustomElementDataDTO elementData : elementDataList){
-            NcCustomData ncCustomDataOld = customElementDao.getAlreadyNcSavedDataForElement(elementData.getElementId(), ncSn, ncLetter, ncLine, screenName);
+            NcCustomData ncCustomDataOld = customElementDao.getAlreadyNcSavedDataForElement(elementData.getElementId(), ncSn, ncLetter, ncLine, screenName, businessUnit);
             NcCustomData ncCustomData = new NcCustomData();
             if(ncCustomDataOld != null) {
                 if((StringHelper.isNullorEmpty(ncCustomDataOld.getTextValue())? StringHelper.isNullorEmpty(elementData.getTextValue()) : ncCustomDataOld.getTextValue().equals(elementData.getTextValue()))
@@ -823,6 +824,7 @@ public class CustomDataCaptureService {
                 ncCustomData.setElementId(elementData.getElementId());
                 ncCustomData.setGUiElementsFk(elementData.getGUiElementsFk());
                 ncCustomData.setScreenName(screenName);
+                ncCustomData.setBusinessUnit(businessUnit);
                 ncCustomData.setNcsn(ncSn);
                 ncCustomData.setNcLetter(ncLetter);
                 ncCustomData.setNcLine(ncLine);

@@ -1,4 +1,4 @@
-// LINT_TAG 440B024725341C698C2CE98A54A1194FF5D3E2DB1216C55EB9CCD57DE25A6B09
+// LINT_TAG 73F84CBCE509F86E78B7BD1FDE7CCE797E455D359AD7AFAA61E61C9F574FB6DD
 
 package com.tiptech.tipqadatamodel.dto;
 
@@ -8,6 +8,7 @@ package com.tiptech.tipqadatamodel.dto;
  */
 public class NcGeneralDefectDataDTO {
     private String defectCode;
+    private String defLongDesc;
     private String businessUnit;
 
     public String getDefectCode() {
@@ -16,6 +17,14 @@ public class NcGeneralDefectDataDTO {
 
     public void setDefectCode(String defectCode) {
         this.defectCode = defectCode;
+    }
+
+    public String getDefLongDesc() {
+        return defLongDesc;
+    }
+
+    public void setDefLongDesc(String defLongDesc) {
+        this.defLongDesc = defLongDesc;
     }
 
     public String getBusinessUnit() {
