@@ -5338,3 +5338,4 @@ DUPLICATE_NC_RELATION_EXISTS = A duplicate NC Relation already exists in the dat
 DUPLICATE_NC_TYPE_TO_CAUSE_CODE_EXIST = A duplicate NC Type to Cause Code relation already exists in the database.
 INVALID_CAUSE_CODE = Please enter valid Cause Code before continuing.
 PLEASE_ENTER_CAUSE_CODE = Please Enter Cause Code.
+PLEASE_SELECT_TASK_PLAN_TEMPLATE = Please select Task Plan Template
