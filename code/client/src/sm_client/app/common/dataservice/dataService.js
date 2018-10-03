@@ -1,4 +1,4 @@
-// LINT_TAG 57EAF658AAB5E24C02C8EB058415E7B17EC5AFBDA04216D68564EEA08D8D0A9A
+// LINT_TAG 7C262FB220F1A80CE627775D616C5FDCC8058CE67DEE3C0C3AB69CE061D37C77
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2096,16 +2096,32 @@ class DataService {
         return this.doPut( 'nc/getDispositionCodeListForNcType', params );
     }
 
+    getTaskPlanTemplateListForNcType( params ) {
+        return this.doPut( 'nc/getTaskPlanTemplateListForNcType', params );
+    }
+
+    updateTaskPlanTemplateListForNcType( params ) {
+        return this.doPut( 'nc/updateTaskPlanTemplateListForNcType', params );
+    }
+
     getNcProcessReportTypeRecordsList( params ){
         return this.doPut( 'nc/getNcProcessReportTypeRecordsList', params );
     }
 
     getNcTypeToNcProcessReportType( params ){
-        return this.doPut( 'nc/getNcTypeToNcProcessReportType', params );
+        return this.doPut( 'nc/getNcTypeToNcProcessReportTypeList', params );
     }
 
     createUpdateDeleteNcTypeToNcProcReportType( params ){
         return this.doPut('nc/createUpdateDeleteNcTypeToNcProcReportType', params);
+    }
+
+    getNcTypeToCauseCodeList( params ){
+        return this.doPut( 'nc/getNcTypeToCauseCodeList', params );
+    }
+
+    createUpdateDeleteNcTypeToCauseCodeList( params ){
+        return this.doPut('nc/createUpdateDeleteNcTypeToCauseCodeList', params);
     }
 
     // DEMO FOR CREE
@@ -2746,6 +2762,10 @@ class DataService {
 
     findSecurityGroupList ( params ) {
         return this.doPut( 'find/securityGroup', params );
+    }
+
+    findPersonnelTitleList ( params ) {
+        return this.doPut( 'find/personnelTitle', params );
     }
 
     findWorkShiftList ( params ) {
@@ -3970,6 +3990,10 @@ class DataService {
 
     findBinLocList(params) {
         return this.doPut('find/binLocationList', params);
+    }
+
+    updateNcTypeCaRelation(params) {
+        return this.doPut( 'nc/updateNcTypeCaRelation', params );
     }
 
     static factory ( $q, $http, restService ) {

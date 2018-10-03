@@ -85,7 +85,7 @@
                             </div>
                             <div class="col-sm-4">
                                 <label>{{vm.vari[0].ROUTE_RELEASED}}</label>
-                                <div dx-check-box='{value: undefined}' ng-model="vm.findForm.routeReleased"></div>
+                                <div id="routeReleased" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.findForm.routeReleased"></div>
                             </div>
                             <div class="col-sm-4">
                                 <label>{{vm.vari[0].WORK_ORDER_STATUS}}</label>

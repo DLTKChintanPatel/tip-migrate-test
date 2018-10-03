@@ -1,4 +1,4 @@
-// LINT_TAG 4BE73360CC877C2A431A876B10801F1C1AF8E2790BBF0D2EBB6891AFBB0D1346
+// LINT_TAG 42A3C3746E94F413900F60BFD78FA5E914FA6D5C4608027DF45E81135DA6F9B8
 'use strict';
 import $log from 'hlog';
 import PivotGridController from '../pivotGrid/pivotGrid.controller';
@@ -12,7 +12,7 @@ function getColumnIndex ( columns, dataIndex ) {
 }
 
 export function getGridInstance ( containerName ) {
-    $log.info( 'getGridInstance: ' + containerName );
+    //$log.info( 'getGridInstance: ' + containerName );
     return $( '#' + containerName ).dxDataGrid( 'instance' );
 }
 

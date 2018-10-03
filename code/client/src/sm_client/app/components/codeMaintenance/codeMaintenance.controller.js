@@ -1,11 +1,11 @@
-// LINT_TAG 2EEF2EC3E3742EE87515069A4A96DF034B6D52982E0BE681C92D35F459FEAC12
+// LINT_TAG 323DB8FE975A0F6EC5E2367AA66EF15C046782E0C8DB7929A78B6BDC07F02903
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
 
 class CodeMaintenanceController extends ComponentController {
-    constructor(name, dataService, codemaintenancedomain, $state, $stateParams, $q, $scope) {
-        super(name, dataService, $state, $q, $scope);
+    constructor(name, dataService, codemaintenancedomain, $state, $stateParams, $q, $scope, $timeout) {
+        super(name, dataService, $state, $q, $scope, $timeout);
 
         $log.info('Code maintenance Constructor for[', name, ']');
 
@@ -31,35 +31,6 @@ class CodeMaintenanceController extends ComponentController {
                 this.springlogout();
             }
         });
-
-        $scope.checkBoxToggled = function (e) {
-            $log.info(e);
-            if (e.value == undefined) {
-                /**
-                 * Return - in this case, else we get into a loop
-                 *  and go out of stack.
-                 */
-                return;
-            }
-            if (e.previousValue) {
-                /** Handles the case when the previous value is true */
-                $("#" + e.element.context.id).dxCheckBox({
-                    "value": false
-                });
-            } else {
-                if (e.previousValue === false) {
-                    /** Handles the case when the previous value is defined and is false */
-                    $("#" + e.element.context.id).dxCheckBox({
-                        "value": undefined
-                    });
-                } else {
-                    /** Handles the case when the previous value is undefined */
-                    $("#" + e.element.context.id).dxCheckBox({
-                        "value": true
-                    });
-                }
-            }
-        };
     }
 }
 

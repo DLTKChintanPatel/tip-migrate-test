@@ -1,4 +1,4 @@
-// LINT_TAG A2834DF8D3B048BBFFE7AFD078C2CC43AF31F70B31A15FCABABE4265DA45083C
+// LINT_TAG 295CE0AB99B62F6B36D6AFD8E9A28832C62E7C7D0E05A711AE26316B10175EF5
 /**
  * Base controller class
  */
@@ -81,35 +81,6 @@ class ComponentController {
                     /** Handles the case when the previous value is undefined */
                     $("#" + e.element.context.id).dxCheckBox({
                         "value": true
-                    });
-                }
-            }
-        };
-
-        $scope.queryCheckBoxToggled = function (e) {
-            $log.info(e);
-            if (e.value == undefined) {
-                /**
-                 * Return - in this case, else we get into a loop
-                 *  and go out of stack.
-                 */
-                return;
-            }
-            if (e.previousValue) {
-                /** Handles the case when the previous value is true */
-                $("#" + e.element.context.id).dxCheckBox({
-                    "value": 'F'
-                });
-            } else {
-                if (e.previousValue === 'F') {
-                    /** Handles the case when the previous value is defined and is false */
-                    $("#" + e.element.context.id).dxCheckBox({
-                        "value": undefined
-                    });
-                } else {
-                    /** Handles the case when the previous value is undefined */
-                    $("#" + e.element.context.id).dxCheckBox({
-                        "value": 'T'
                     });
                 }
             }
