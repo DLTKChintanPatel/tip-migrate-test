@@ -1,4 +1,4 @@
-// LINT_TAG C22AAE271770AD0F4096EB8BBF1FB6BD65431DDCB36F9CBEB6EE628B66F00627
+// LINT_TAG 67C0C60D17D95A60ED26088F0998005D2B444A4BB98FB8C2398F7770F3048477
 'use strict';
 import $log from 'hlog';
 import ncTaskPlanTemplateController from '../ncTaskPlanTemplate.controller';
@@ -283,7 +283,7 @@ class ncTaskPlanTemplateResultController extends ncTaskPlanTemplateController {
         let param = {
             "ncTaskPlanTemplateLowPk": 0,
             "taskCode": this.selectedTaskCode.taskCode ? this.selectedTaskCode.taskCode.toUpperCase() : null,
-            "businessUnit": this.userData.businessUnit,
+            "businessUnit": this.selectedTaskCode.businessUnit,
             "taskSequence": this.selectedTaskCode.taskSequence ? this.selectedTaskCode.taskSequence : null,
             "taskDesc": this.selectedTaskCode.taskDesc ? this.selectedTaskCode.taskDesc : null,
             "assignTo": this.selectedTaskCode.assignTo ? this.selectedTaskCode.assignTo : null

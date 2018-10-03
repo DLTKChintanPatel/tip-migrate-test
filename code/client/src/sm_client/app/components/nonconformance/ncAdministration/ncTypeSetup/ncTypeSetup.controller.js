@@ -1,4 +1,4 @@
-// LINT_TAG F4773F589308037AABFDD0A312F9FD7359D3DED551591039398D4FFA699736C0
+// LINT_TAG C05C8CCDB0037648DDD495A5BE055BE2A8B0500F91EC76B7513A20022F33F7C6
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -49,7 +49,7 @@ class NcTypeSetupController extends ComponentController {
         //     self.deleteCustomElement();
         // } );
 
-        this.getNcProcessReportTypeList();
+        //this.getNcProcessReportTypeList();
     }
 
     // save data
@@ -102,6 +102,7 @@ class NcTypeSetupController extends ComponentController {
     setRecord(record) {
         this.domain.ncType = record;
         this.domain.ncTypeOriginal = angular.copy(this.domain.ncType);
+        this.domain.originalNcType = angular.copy(this.domain.ncType);
         this.ncscope.$broadcast('RECORD_CHANGED');
     }
 

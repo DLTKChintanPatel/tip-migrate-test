@@ -1,11 +1,11 @@
-// LINT_TAG EFD5A002EA059686CD4E83B96E32CA9A8234A836F9F47F3CF87156CC13D0DB1B
+// LINT_TAG D7A44E9A2847D8608352C5C252030B1207E4CC60C0FBB91610275E1C29EBC6B2
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../components.controller';
 
 class LoginIdController extends ComponentController {
     constructor ( name, dataService, loginIdDomain, loginIdService, $state, $stateParams, $q, $scope, $timeout ) {
-        super( name, dataService, $state, $q, $scope );
+        super( name, dataService, $state, $q, $scope, $timeout );
         this.domain = loginIdDomain;
         this.Scope = $scope;
         this.$stateParams = $stateParams;
@@ -14,10 +14,7 @@ class LoginIdController extends ComponentController {
         this.loginIdService = loginIdService;
         this.vari = this.dataService.returnLanguage();
         this.domain.isScreenReadOnly = false;
-        if(this.userData.menuAccessMap.ACfrmLoginIdSetup318.accessType == "V"){
-            this.domain.isScreenReadOnly = true;
-        }
-
+        
         if ( !this.vari ) {
             this.initLanguage( $timeout );
         }
@@ -39,6 +36,10 @@ class LoginIdController extends ComponentController {
         if(!this.$state.previousState.name.includes("app.accesscontrol.loginid")){
             this.domain.clear();
         }
+        if ( this.userData.menuAccessMap.ACfrmLoginIdSetup318.accessType == "V" ){
+            this.domain.isScreenReadOnly = true;
+        }
+
         this.activate();
     }
 

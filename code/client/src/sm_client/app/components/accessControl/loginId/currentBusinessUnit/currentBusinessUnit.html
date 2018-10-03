@@ -7,7 +7,7 @@
                         <input type="text" class="form-control" ng-model="vm.domain.currentBusinessUnitDetail.businessUnit" readonly>
                     </div>
                     <div class="col-sm-9 col-md-9">
-                        <div dx-check-box="{value: false, readOnly:'vm.domain.isScreenReadOnly'}" ng-change="vm.currentBusinessUnitDataChanged()" ng-model="vm.domain.currentBusinessUnitDetail.allowBuAccessValue"></div>
+                        <div dx-check-box="{bindingOptions: {value: 'vm.domain.currentBusinessUnitDetail.allowBuAccessValue', disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.currentBusinessUnitDataChanged()" ng-model="vm.domain.currentBusinessUnitDetail.allowBuAccessValue"></div>
                         <label class="wrap-lablel equal-margin" ng-attr-title="{{vm.vari[0].ALLOW_ACCESS_TO_CURRENT_BUSINESS_UNIT}}">{{vm.vari[0].ALLOW_ACCESS_TO_CURRENT_BUSINESS_UNIT}}</label>
                     </div>
                 </div>
@@ -39,71 +39,67 @@
                     <label class="wrap-lablel equal-margin">Allow user to Maintain Security Access to the following modules as checked: </label>
                     <div class="row">
                         <div class="col-sm-2 col-md-2">
-                            <div dx-check-box="{value: false, readOnly:'vm.domain.isScreenReadOnly'}" ng-change="vm.currentBusinessUnitDataChanged()" ng-model="vm.domain.currentBusinessUnitDetail.acTraceValue"></div>
+                            <div dx-check-box="{bindingOptions: {value: 'vm.domain.currentBusinessUnitDetail.acTraceValue', disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.currentBusinessUnitDataChanged()" ng-model="vm.domain.currentBusinessUnitDetail.acTraceValue"></div>
                             <label>AC</label>
                         </div>
                         <div class="col-sm-2 col-md-2">
-                            <div dx-check-box="{value: false, readOnly:'vm.domain.isScreenReadOnly'}" ng-change="vm.currentBusinessUnitDataChanged()" ng-model="vm.domain.currentBusinessUnitDetail.caTraceValue"></div>
+                            <div dx-check-box="{bindingOptions: {value: 'vm.domain.currentBusinessUnitDetail.caTraceValue', disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.currentBusinessUnitDataChanged()" ng-model="vm.domain.currentBusinessUnitDetail.caTraceValue"></div>
                             <label>CA</label>
                         </div>
                         <div class="col-sm-2 col-md-2">
-                            <div dx-check-box="{value: false, readOnly:'vm.domain.isScreenReadOnly'}" ng-change="vm.currentBusinessUnitDataChanged()" ng-model="vm.domain.currentBusinessUnitDetail.gtTraceValue"></div>
+                            <div dx-check-box="{bindingOptions: {value: 'vm.domain.currentBusinessUnitDetail.gtTraceValue', disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.currentBusinessUnitDataChanged()" ng-model="vm.domain.currentBusinessUnitDetail.gtTraceValue"></div>
                             <label>GT</label>
                         </div>
                         <div class="col-sm-2 col-md-2">
-                            <div dx-check-box="{value: false, readOnly:'vm.domain.isScreenReadOnly'}" ng-change="vm.currentBusinessUnitDataChanged()" ng-model="vm.domain.currentBusinessUnitDetail.ncTraceValue"></div>
+                            <div dx-check-box="{bindingOptions: {value: 'vm.domain.currentBusinessUnitDetail.ncTraceValue', disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.currentBusinessUnitDataChanged()" ng-model="vm.domain.currentBusinessUnitDetail.ncTraceValue"></div>
                             <label>NC</label>
                         </div>
                         <div class="col-sm-2 col-md-2">
-                            <div dx-check-box="{value: false, readOnly:'vm.domain.isScreenReadOnly'}" ng-change="vm.currentBusinessUnitDataChanged()" ng-model="vm.domain.currentBusinessUnitDetail.snTraceValue"></div>
+                            <div dx-check-box="{bindingOptions: {value: 'vm.domain.currentBusinessUnitDetail.snTraceValue', disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.currentBusinessUnitDataChanged()" ng-model="vm.domain.currentBusinessUnitDetail.snTraceValue"></div>
                             <label>SN</label>
                         </div>
                         <div class="col-sm-2 col-md-2">
-                            <div dx-check-box="{value: false, readOnly:'vm.domain.isScreenReadOnly'}" ng-change="vm.currentBusinessUnitDataChanged()" ng-model="vm.domain.currentBusinessUnitDetail.srTraceValue"></div>
+                            <div dx-check-box="{bindingOptions: {value: 'vm.domain.currentBusinessUnitDetail.srTraceValue', disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.currentBusinessUnitDataChanged()" ng-model="vm.domain.currentBusinessUnitDetail.srTraceValue"></div>
                             <label>SR</label>
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-sm-2 col-md-2">
-                            <div dx-check-box="{value: false, readOnly:'vm.domain.isScreenReadOnly'}" ng-change="vm.currentBusinessUnitDataChanged()" ng-model="vm.domain.currentBusinessUnitDetail.amTraceValue"></div>
+                            <div dx-check-box="{bindingOptions: {value: 'vm.domain.currentBusinessUnitDetail.amTraceValue', disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.currentBusinessUnitDataChanged()" ng-model="vm.domain.currentBusinessUnitDetail.amTraceValue"></div>
                             <label>AM</label>
                         </div>
                         <div class="col-sm-2 col-md-2">
-                            <div dx-check-box="{value: false, readOnly:'vm.domain.isScreenReadOnly'}" ng-change="vm.currentBusinessUnitDataChanged()" ng-model="vm.domain.currentBusinessUnitDetail.chTraceValue"></div>
+                            <div dx-check-box="{bindingOptions: {value: 'vm.domain.currentBusinessUnitDetail.chTraceValue', disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.currentBusinessUnitDataChanged()" ng-model="vm.domain.currentBusinessUnitDetail.chTraceValue"></div>
                             <label>CH</label>
                         </div>
                         <div class="col-sm-2 col-md-2">
-                            <div dx-check-box="{value: false, readOnly:'vm.domain.isScreenReadOnly'}" ng-change="vm.currentBusinessUnitDataChanged()" ng-model="vm.domain.currentBusinessUnitDetail.ipTraceValue"></div>
+                            <div dx-check-box="{bindingOptions: {value: 'vm.domain.currentBusinessUnitDetail.ipTraceValue', disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.currentBusinessUnitDataChanged()" ng-model="vm.domain.currentBusinessUnitDetail.ipTraceValue"></div>
                             <label>IP</label>
                         </div>
                         <div class="col-sm-2 col-md-2">
-                            <div dx-check-box="{value: false, readOnly:'vm.domain.isScreenReadOnly'}" ng-change="vm.currentBusinessUnitDataChanged()" ng-model="vm.domain.currentBusinessUnitDetail.riTraceValue"></div>
+                            <div dx-check-box="{bindingOptions: {value: 'vm.domain.currentBusinessUnitDetail.riTraceValue', disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.currentBusinessUnitDataChanged()" ng-model="vm.domain.currentBusinessUnitDetail.riTraceValue"></div>
                             <label>RI</label>
                         </div>
                         <div class="col-sm-2 col-md-2">
-                            <div dx-check-box="{value: false, readOnly:'vm.domain.isScreenReadOnly'}" ng-change="vm.currentBusinessUnitDataChanged()" ng-model="vm.domain.currentBusinessUnitDetail.dmTraceValue"></div>
+                            <div dx-check-box="{bindingOptions: {value: 'vm.domain.currentBusinessUnitDetail.dmTraceValue', disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.currentBusinessUnitDataChanged()" ng-model="vm.domain.currentBusinessUnitDetail.dmTraceValue"></div>
                             <label>DM</label>
                         </div>
                         <div class="col-sm-2 col-md-2">
-                            <div dx-check-box="{value: false, readOnly:'vm.domain.isScreenReadOnly'}" ng-change="vm.currentBusinessUnitDataChanged()" ng-model="vm.domain.currentBusinessUnitDetail.psTraceValue"></div>
+                            <div dx-check-box="{bindingOptions: {value: 'vm.domain.currentBusinessUnitDetail.psTraceValue', disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.currentBusinessUnitDataChanged()" ng-model="vm.domain.currentBusinessUnitDetail.psTraceValue"></div>
                             <label>PS</label>
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-sm-2 col-md-2">
-                            <div dx-check-box="{value: false, readOnly:'vm.domain.isScreenReadOnly'}" ng-change="vm.currentBusinessUnitDataChanged()" ng-model="vm.domain.currentBusinessUnitDetail.dmTraceValue"></div>
-                            <label>DM</label>
-                        </div>
-                        <div class="col-sm-2 col-md-2">
-                            <div dx-check-box="{value: false, readOnly:'vm.domain.isScreenReadOnly'}" ng-change="vm.currentBusinessUnitDataChanged()" ng-model="vm.domain.currentBusinessUnitDetail.psTraceValue"></div>
+                            <div dx-check-box="{bindingOptions: {value: 'vm.domain.currentBusinessUnitDetail.psTraceValue', disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.currentBusinessUnitDataChanged()" ng-model="vm.domain.currentBusinessUnitDetail.psTraceValue"></div>
                             <label>PS</label>
                         </div>
                         <div class="col-sm-2 col-md-2">
-                            <div dx-check-box="{value: false, readOnly:'vm.domain.isScreenReadOnly'}" ng-change="vm.currentBusinessUnitDataChanged()" ng-model="vm.domain.currentBusinessUnitDetail.sfeTraceValue"></div>
+                            <div dx-check-box="{bindingOptions: {value: 'vm.domain.currentBusinessUnitDetail.sfeTraceValue', disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.currentBusinessUnitDataChanged()" ng-model="vm.domain.currentBusinessUnitDetail.sfeTraceValue"></div>
                             <label>SFE</label>
                         </div>
                         <div class="col-sm-2 col-md-2">
-                            <div dx-check-box="{value: false, readOnly:'vm.domain.isScreenReadOnly'}" ng-change="vm.currentBusinessUnitDataChanged()" ng-model="vm.domain.currentBusinessUnitDetail.mdAccessValue"></div>
+                            <div dx-check-box="{bindingOptions: {value: 'vm.domain.currentBusinessUnitDetail.mdAccessValue', disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.currentBusinessUnitDataChanged()" ng-model="vm.domain.currentBusinessUnitDetail.mdAccessValue"></div>
                             <label>MD</label>
                         </div>
                     </div>
@@ -114,11 +110,11 @@
                     <label class="wrap-lablel equal-margin" ng-attr-title="{{vm.vari[0].PART}}">{{vm.vari[0].PART}}</label>
                     <div class="row">
                         <div class="col-sm-8 col-md-8 text-right">
-                            <div dx-check-box="{value: false, readOnly:'vm.domain.isScreenReadOnly'}" ng-change="vm.currentBusinessUnitDataChanged()" ng-model="vm.domain.currentBusinessUnitDetail.showPartCostValue"></div>
+                            <div dx-check-box="{bindingOptions: {value: 'vm.domain.currentBusinessUnitDetail.showPartCostValue', disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.currentBusinessUnitDataChanged()" ng-model="vm.domain.currentBusinessUnitDetail.showPartCostValue"></div>
                             <label>{{vm.vari[0].WHEN_VIEWING_A_SCREEN}}</label>
                         </div>
                         <div class="col-sm-8 col-md-8 text-right">
-                            <div dx-check-box="{value: false, readOnly:'vm.domain.isScreenReadOnly'}" ng-change="vm.currentBusinessUnitDataChanged()" ng-model="vm.domain.currentBusinessUnitDetail.printPartCostValue"></div>
+                            <div dx-check-box="{bindingOptions: {value: 'vm.domain.currentBusinessUnitDetail.printPartCostValue', disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.currentBusinessUnitDataChanged()" ng-model="vm.domain.currentBusinessUnitDetail.printPartCostValue"></div>
                             <label>{{vm.vari[0].WHEN_PRINTING_A_REPORT}}</label>
                         </div>
                     </div>
@@ -209,7 +205,7 @@
                             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].UI_ADMINISTRATOR}}">{{vm.vari[0].UI_ADMINISTRATOR}}</label>
                         </div>
                         <div class="col-sm-1 col-md-1" style="padding-left: 0;">
-                            <div dx-check-box="{value: false, readOnly:'vm.domain.isScreenReadOnly'}" ng-change="vm.currentBusinessUnitDataChanged()" ng-model="vm.domain.currentBusinessUnitDetail.webAdministratorValue"></div>
+                            <div dx-check-box="{bindingOptions: {value: 'vm.domain.currentBusinessUnitDetail.webAdministratorValue', disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.currentBusinessUnitDataChanged()" ng-model="vm.domain.currentBusinessUnitDetail.webAdministratorValue"></div>
                         </div>
                     </div>
                 </div>

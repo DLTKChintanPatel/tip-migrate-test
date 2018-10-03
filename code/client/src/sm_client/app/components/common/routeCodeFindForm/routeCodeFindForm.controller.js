@@ -1,3 +1,4 @@
+// LINT_TAG 797BD6FD7DCA2D93533E5787C608E043FCFE1D9A2E953EBB7B7688A82A46A35
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -93,6 +94,11 @@ class RouteCodeFindFormController{
             },
             {
                 alignment: 'center',
+                dataField: 'routeRev',
+                caption: lang.ROUTE_REVISION,
+            },
+            {
+                alignment: 'center',
                 dataField: 'routeNumber',
                 caption: lang.ROUTING_NUMBER,
             },
@@ -143,7 +149,7 @@ class RouteCodeFindFormController{
     }
 
     routeCodeGridClickOK(){
-        parentScope.routeCodeFindFormGridClickOK(this.routeCodeRowData);;
+        parentScope.routeCodeFindFormGridClickOK(this.routeCodeRowData);
     }
 
     routeCodeGridClickCancel(){

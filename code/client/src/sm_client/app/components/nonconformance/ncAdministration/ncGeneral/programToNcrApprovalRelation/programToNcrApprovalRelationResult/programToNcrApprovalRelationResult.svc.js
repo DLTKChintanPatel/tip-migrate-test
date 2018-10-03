@@ -1,4 +1,4 @@
-// LINT_TAG B5F2FCCD4149D1ECCA19E47EAF72602540838643C0E21C53E9F44099DC7B8012
+// LINT_TAG 927A94E290ED41673F35CEA2D29E4E645CEAD85914775CB3DA71C8E71A02314C
 'use strict';
 import $log from 'hlog';
 
@@ -12,9 +12,7 @@ class programToNcrApprovalRelationResultService {
             {
                 "alignment":    'center',
                 "dataField":    'loginid',
-                "caption":      lang.LOGIN_ID,
-                //"validationRules": [{ type: "required" }],
-                "customizeText": (e) => e.value ? e.value.toUpperCase() : null,
+                "caption":      lang.LOGIN_ID
             },
             {
                 "alignment":    'center',

@@ -1,4 +1,4 @@
-// LINT_TAG FA05085E6342856F4D2E6397ECC019E7277EE460A9E41D19CF7B13F2ADA2C5D9
+// LINT_TAG 8EF0595E2243BF317B79FE78B89C20E2EC4C47F48553E2D7ED68A7FCA93A62AB
 'use strict';
 import $log from 'hlog';
 import projectToProgramRelationController from '../projectToProgramRelation.controller';
@@ -159,7 +159,7 @@ class projectToProgramRelationProgramCodeController extends projectToProgramRela
         let param = {
             "gprojectProgramRelPk": 0,
             "programCode": this.selectedRelation.programCode ? this.selectedRelation.programCode.toUpperCase() : null,
-            "businessUnit": this.userData.businessUnit
+            "businessUnit": this.selectedRelation.businessUnit
         };
         data.push(param);
         if (!this.multiSelectProgramFindForm) {
@@ -334,6 +334,8 @@ class projectToProgramRelationProgramCodeController extends projectToProgramRela
             this.ProgramGridkey.programDesc = data[0].programDesc;
             this.ProgramGridkey.whoModified = this.userData.loginId;
             this.ProgramGridkey.dateRevised = this.getCurrentDate();
+            this.ProgramGridkey.businessUnit = data[0].businessUnit;
+            this.ProgramGridkey.origBusinessUnit = data[0].businessUnit;
             this.relationDataEdited = true;
             this.relationNewRecord = true;
         }

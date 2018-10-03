@@ -1,4 +1,4 @@
-// LINT_TAG 3A76B03C99EE3D4345980D6B6066FFD7B6F39F519A299975F09B73AA6F6EB0D8
+// LINT_TAG D39EA649A04DD12ACC9C9839781B4DE3B37F5AF2C85FF9EC3B47797C7F496CB0
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -18,9 +18,10 @@ import ncTypeSetupPopup from './ncTypeSetupPopup/ncTypeSetupPopup';
 import ncTypeSetupValidation from './ncTypeSetupValidation/ncTypeSetupValidation';
 import ncTypeSetupVoidRevReassign from './ncTypeSetupVoidRevReassign/ncTypeSetupVoidRevReassign';
 import ncTypeSetupApprovalGroup from './ncTypeSetupApprovalGroup/ncTypeSetupApprovalGroup';
-// import ncTypeSetupTaskPlanTemplate from './ncTypeSetupTaskPlanTemplate/ncTypeSetupTaskPlanTemplate';
+import ncTypeSetupTaskPlanTemplate from './ncTypeSetupTaskPlanTemplate/ncTypeSetupTaskPlanTemplate';
 import ncTypeSetupCATypeRelation from './ncTypeSetupCATypeRelation/ncTypeSetupCATypeRelation';
 import ncTypeSetupProcessReportTypeRelation from './ncTypeSetupProcessReportTypeRelation/ncTypeSetupProcessReportTypeRelation';
+import ncTypeSetupCauseCodeRelation from './ncTypeSetupCauseCodeRelation/ncTypeSetupCauseCodeRelation';
 import ncTypeSetupComments from './ncTypeSetupComments/ncTypeSetupComments';
 import ncTypeSetupEscalation from './ncTypeSetupEscalation/ncTypeSetupEscalation';
 import ncTypeSetupHistory from './ncTypeSetupHistory/ncTypeSetupHistory';
@@ -37,12 +38,13 @@ let nctypesetup = angular.module( 'app.nctypesetup', [
     ncTypeSetupValidation.name,
     ncTypeSetupVoidRevReassign.name,
     ncTypeSetupApprovalGroup.name,
-    // ncTypeSetupTaskPlanTemplate.name,
+    ncTypeSetupTaskPlanTemplate.name,
     ncTypeSetupCATypeRelation.name,
     ncTypeSetupProcessReportTypeRelation.name,
     ncTypeSetupComments.name,
     ncTypeSetupEscalation.name,
-    ncTypeSetupHistory.name
+    ncTypeSetupHistory.name,
+    ncTypeSetupCauseCodeRelation.name
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
         $urlRouterProvider.otherwise( '/' );

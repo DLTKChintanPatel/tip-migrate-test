@@ -1,4 +1,4 @@
-// LINT_TAG 2892EDAE415C6DFEE10D0ECA23997356AF5451DF683F87DD7B893BAFCB627AED
+// LINT_TAG A396A5B1B016FF36525D548BCDE552C705A2E0146446DDDBE7B08ABABB785909
 'use strict';
 import $log from 'hlog';
 
@@ -23,8 +23,6 @@ class LoginIdDomain {
         this.preserveCurrentBusinessUnitDetail = {};
         this.addedCountryCodeList = [];
         this.deletedCountryCodeList = [];
-        //TODO: Need to move this in current business unit tab controller when we will start working on current business unit tab data load
-        this.workShifts = [{'id': 1, 'name': 'Day'}];
         this.isEditMode = false;
         this.currentBusinessUnitDataModified = false;
         this.loginIdDataModified = false;

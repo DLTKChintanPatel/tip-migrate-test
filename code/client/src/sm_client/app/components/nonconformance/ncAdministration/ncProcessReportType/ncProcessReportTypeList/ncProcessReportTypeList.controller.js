@@ -1,4 +1,4 @@
-// LINT_TAG 8C64DC76CF68D9C32FE3A9296CB01D28CEF620303DDEAA006C53B38906FF444F
+// LINT_TAG 230579B885BDD4170AFDBFD0B82350F247A88A06408ECEE12E5EFA2F0FB26758
 'use strict';
 import $log from 'hlog';
 import ncProcessReportTypeController from '../ncProcessReportType.controller';
@@ -27,6 +27,20 @@ class ncProcessReportTypeListController extends ncProcessReportTypeController {
         $scope.$on( 'RECORD_CHANGED', function ( ) {
             self.updateGridRow();
         } );
+
+        $scope.$on('tip:logout', () => {
+            $log.info("ncProcessReportTypeList tip:logout");
+            self.removeOrAddListeners(false);
+            var doLogout = self.cleanup("tip:logout");
+            if (angular.isUndefined(doLogout)) {
+                doLogout = true;
+            }
+            if (doLogout) {
+                self.logout(true);
+            } else {
+                self.springlogout();
+            }
+        });
     }
 
     updateGridRow(){

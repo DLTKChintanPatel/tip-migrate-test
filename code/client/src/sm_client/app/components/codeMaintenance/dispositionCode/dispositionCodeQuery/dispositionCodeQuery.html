@@ -35,7 +35,7 @@
         <div class="col-lg-6 col-md-10 col-sm-12">
             <div class="pull-right">
                 <label>{{vm.vari[0].FORCE_FAILURE_CHAIN_CREATION}}</label>
-                <div dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.forceFailChain"></div> 
+                <div id="forceFailChain" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.forceFailChain"></div> 
             </div>
         </div>
     </div>
@@ -43,7 +43,7 @@
         <div class="col-lg-6 col-md-10 col-sm-12">
             <div class="pull-right">
                 <label>{{vm.vari[0].FORCE_POPUP_COMPLETE_WITH_NC_LINE}}</label>
-                <div dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.forcePopupComplete"></div> 
+                <div id="forcePopupComplete" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.forcePopupComplete"></div> 
             </div>
         </div>
     </div>
@@ -51,7 +51,7 @@
         <div class="col-lg-6 col-md-10 col-sm-12">
             <div class="pull-right">
                 <label>{{vm.vari[0].PROMPT_USER_FOR_TRACEABLE_CONFIGURATION_UPDATE}}</label>
-                <div dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.promptForConfigUpdate"></div> 
+                <div id="promptForConfigUpdate" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.promptForConfigUpdate"></div> 
             </div>
         </div>
     </div>
@@ -59,7 +59,7 @@
         <div class="col-lg-6 col-md-10 col-sm-12">
             <div class="pull-right">
                 <label>{{vm.vari[0].ACCEPTABLE_FOR_DEVICE_HISTORY_EXCEPTION_CHECKING}}</label>
-                <div dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' style="float:right" ng-model="vm.domain.queryData.deviceHistoryCheck"></div> 
+                <div id="deviceHistoryCheck" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' style="float:right" ng-model="vm.domain.queryData.deviceHistoryCheck"></div> 
             </div>
         </div>
     </div>
@@ -67,7 +67,7 @@
         <div class="col-lg-6 col-md-10 col-sm-12">
             <div class="pull-right">
                 <label>{{vm.vari[0].USE_FOR_QUANTIFYING_EXCESSIVE_REWORK}}</label>
-                <div dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.useForRework"></div> 
+                <div id="useForRework" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.useForRework"></div> 
             </div>
         </div>
     </div>
@@ -75,7 +75,7 @@
         <div class="col-lg-6 col-md-10 col-sm-12">
             <div class="pull-right">
                 <label>{{vm.vari[0].DO_NOT_ALLOW_NC_APPROVAL_TO_BE_MARKED_NA}}</label>
-                <div dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.markNoNaAppr"></div> 
+                <div id="markNoNaAppr" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.markNoNaAppr"></div> 
             </div>
         </div>
     </div>
