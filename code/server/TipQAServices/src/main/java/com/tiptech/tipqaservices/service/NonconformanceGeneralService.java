@@ -1,4 +1,4 @@
-// LINT_TAG 673345A6A348AB9E316C6FDC79F70A970F99497AB9F9CD752C6EAE059B9E9ED
+// LINT_TAG 2EC8253DEE703BF3A8A8A4052479725D831957AF1C32AB6D638C12F5654D7EB3
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BaseDAO;
@@ -272,7 +272,7 @@ public class NonconformanceGeneralService extends BaseDAO {
         DefectLocationListResponseDTO response = new DefectLocationListResponseDTO();
 
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
-        List<NcGeneralDefectLocationDataDTO> defectLocationList = nonconformanceGeneralDAO.getDefectLocationList(request.getDefectLocation(), businessUnits);
+        List<NcGeneralDefectLocationDataDTO> defectLocationList = nonconformanceGeneralDAO.getDefectLocationList(request.getDefectLocation(),request.getDefectLocDesc(), businessUnits);
         response.setDefectLocationList(defectLocationList);
 
         return response;
@@ -430,7 +430,7 @@ public class NonconformanceGeneralService extends BaseDAO {
         DefectListResponseDTO response = new DefectListResponseDTO();
 
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
-        List<NcGeneralDefectDataDTO> defectList = nonconformanceGeneralDAO.getDefectList(request.getDefectCode(), businessUnits);
+        List<NcGeneralDefectDataDTO> defectList = nonconformanceGeneralDAO.getDefectList(request.getDefectCode(), request.getDefLongDesc(), businessUnits);
         response.setDefectList(defectList);
 
         return response;
@@ -869,7 +869,7 @@ public class NonconformanceGeneralService extends BaseDAO {
     public ProjectNcrApprovalDataResponseDTO deleteProjectToNcrApprovalCode(ProjectNcrApprovalRelDeleteRequestDTO request) {
         ProjectNcrApprovalDataResponseDTO response = new ProjectNcrApprovalDataResponseDTO();
 
-        nonconformanceGeneralDAO.deleteProgramToNcrApprovalCode(request.getNcProLogPk());
+        nonconformanceGeneralDAO.deleteProjectToNcrApprovalCode(request.getNcProLogPk());
         ProjectListRequestDTO projectListRequestDTO = new ProjectListRequestDTO();
         projectListRequestDTO.setProject(request.getNcProject());
         response = getProjectNcrApprovalData(projectListRequestDTO);
@@ -912,17 +912,17 @@ public class NonconformanceGeneralService extends BaseDAO {
         FactoryDispositionCommentDataResponseDTO response = new FactoryDispositionCommentDataResponseDTO();
 
         for (int i = 0; i < request.getgFactoryDispositionRel().size(); i++) {
-            GStandardDisp dispCommentData = nonconformanceGeneralDAO.getDispCommentData(request.getgFactoryDispositionRel().get(i).getUniquesn(), request.getgFactoryDispositionRel().get(i).getBusinessUnit());
+            GStandardDisp dispCommentData = nonconformanceGeneralDAO.getDispCommentDataByShortDesc(request.getgFactoryDispositionRel().get(i).getShortDesc(), request.getgFactoryDispositionRel().get(i).getBusinessUnit());
             if (!isNull(dispCommentData)) {
                 if (request.getOldRecordKey() != 0) {
                     nonconformanceGeneralDAO.deleteContractLocationData(request.getOldRecordKey());
                 }
                 NcStdDspToFct ncStdDspToFct = new NcStdDspToFct();
                 PropertyHelper.copyProperties(request.getgFactoryDispositionRel().get(i), ncStdDspToFct);
-//                if(memo Text update){
-                dispCommentData.setStandDispMtsn(memoService.saveMemo("NC", request.getgFactoryDispositionRel().get(i).getBusinessUnit(), request.getgFactoryDispositionRel().get(i).getMemoText(), request.getgFactoryDispositionRel().get(i).getStandDispMtsn()));
-//                }
-
+                if(request.getgFactoryDispositionRel().get(i).isTextEdited()){
+                    dispCommentData.setStandDispMtsn(memoService.saveMemo("NC", request.getgFactoryDispositionRel().get(i).getBusinessUnit(), request.getgFactoryDispositionRel().get(i).getMemoText(), request.getgFactoryDispositionRel().get(i).getStandDispMtsn()));
+                }
+                ncStdDspToFct.setUniquesn(dispCommentData.getUniquesn());
                 nonconformanceGeneralDAO.saveUpdateFactoryToDispComment(ncStdDspToFct);
                 nonconformanceGeneralDAO.saveUpdateStandardDispComment(dispCommentData);
                 FactoryListRequestDTO factoryListRequestDTO = new FactoryListRequestDTO();

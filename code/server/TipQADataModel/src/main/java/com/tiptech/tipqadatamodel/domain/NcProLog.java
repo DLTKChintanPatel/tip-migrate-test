@@ -1,7 +1,11 @@
-// LINT_TAG 965874CFB729C65EF558CC4F888C274017108897E2590F62A8BEC08AED27C374
+// LINT_TAG A8099B95191CC37452500C87D33DFBD9AFB6D3FEB393B6F47D71AC4EE8B5A75A
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.util.Date;
 
 
@@ -14,6 +18,8 @@ public class NcProLog  implements java.io.Serializable {
      private long ncProLogPk;
      private String ncProject;
      private String loginid;
+     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date dateModified;
      private String whoModified;
      private String businessUnit;

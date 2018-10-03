@@ -1,4 +1,4 @@
-// LINT_TAG 898876BA624C30F2E59E06ED0FCBC52FBAA14E1F528DE5EFFD4B6FB9B0255AF0
+// LINT_TAG F4582D9544628E818221449493361C977DDAB96D6E36B042F98B616CDF9551C8
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcIdSupplierRel;
@@ -979,6 +979,30 @@ public class AccessControlDAO extends BaseDAO {
         cr.add(Restrictions.eq("personnelTitle", personnelTitle));
         cr.add(Restrictions.in("businessUnit", businessUnit));
         AcPersonnelTitle acPersonnelTitle = (AcPersonnelTitle) cr.uniqueResult();
+        return acPersonnelTitle;
+    }
+    
+    public List<AcPersonnelTitle> getPersonnelTitles(String personnelTitle, String personnelTitleDesc, List<String> businessUnitList) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(AcPersonnelTitle.class);
+        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        if(!StringHelper.isNullorEmpty(personnelTitle)) {
+            if(personnelTitle.contains("%") || personnelTitle.contains("_")) {
+                cr.add(Restrictions.like("personnelTitle", personnelTitle));
+            } else {
+                cr.add(Restrictions.eq("personnelTitle", personnelTitle));
+            }
+        }
+        
+        if(!StringHelper.isNullorEmpty(personnelTitleDesc)) {
+            if(personnelTitleDesc.contains("%") || personnelTitleDesc.contains("_")) {
+                cr.add(Restrictions.like("personnelTitleDesc", personnelTitleDesc));
+            } else {
+                cr.add(Restrictions.eq("personnelTitleDesc", personnelTitleDesc));
+            }
+        }
+        
+        List<AcPersonnelTitle> acPersonnelTitle = cr.list();
         return acPersonnelTitle;
     }
     

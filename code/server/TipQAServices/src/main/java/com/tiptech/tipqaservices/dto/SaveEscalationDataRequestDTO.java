@@ -1,8 +1,12 @@
-// LINT_TAG 7AF34219875FBD57A80D6B74DA51D77E2E1D700D35CD9C767A8E26897AAA7E08
+// LINT_TAG 1DFB366869E6065ABE913C97EFCADA9454CAF28A5ABF462420B089C9C3734DFD
 
 package com.tiptech.tipqaservices.dto;
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.util.Date;
 import java.util.List;
 
@@ -14,6 +18,8 @@ public class SaveEscalationDataRequestDTO {
     private Nonconform nonconform;
     private String ncType;
     private String ncnumber;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date nextEscDate;
     private List<String> selectedNcStatus;
     private String businessUnit;

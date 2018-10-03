@@ -1,4 +1,4 @@
-// LINT_TAG AC67AF5CE7DE7A2D6771074A6FBD558951DAC2F7E74645DD6C0E1FB757301768
+// LINT_TAG 7207DD8A37B734EEF6F96DA078DEB2F44ED4B191A38C997EAB0CC9E07843691F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -10,15 +10,21 @@ import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.GetNcTypeToNcProcessReportTypeResponseDTO;
 import com.tiptech.tipqadatamodel.dto.NcTypeCaRelationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcTypeCaRelationResponseDTO;
+import com.tiptech.tipqadatamodel.dto.updateNcTypeCaRelationRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.CreateOrUpdateNcApprovalGroupRequestDTO;
 import com.tiptech.tipqaservices.dto.CreateOrUpdateNcProcReportTypeRequestDTO;
+import com.tiptech.tipqaservices.dto.CreateUpdateDeleteNcTypeToCauseCodeRequestDTO;
 import com.tiptech.tipqaservices.dto.GetApprovalGroupByNcTypeListRequestDTO;
 import com.tiptech.tipqaservices.dto.GetDispositionCodeListResponseDTO;
+import com.tiptech.tipqaservices.dto.GetTaskPlanTemplateListForNcTypeRequestDTO;
+import com.tiptech.tipqaservices.dto.GetTaskPlanTemplateListForNcTypeResponseDTO;
 import com.tiptech.tipqaservices.dto.GetNcProcessReportListResponseDTO;
+import com.tiptech.tipqaservices.dto.GetNcTypeToCauseCodeListRequestDTO;
 import com.tiptech.tipqaservices.dto.NcBaseDTO;
 import com.tiptech.tipqaservices.dto.NcTypeHistoryListResponseDTO;
 import com.tiptech.tipqaservices.dto.NcTypeRequestDTO;
+import com.tiptech.tipqaservices.dto.UpdateTaskPlanTemplateListForNcTypeRequestDTO;
 import com.tiptech.tipqaservices.service.NcTypeService;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -100,7 +106,39 @@ public class NcTypeController {
         }
         return response;
     }
-
+    
+    @RequestMapping(value = "nc/getTaskPlanTemplateListForNcType", method = RequestMethod.PUT)
+    public @ResponseBody GetTaskPlanTemplateListForNcTypeResponseDTO getTaskPlanTemplateListForNcType(@RequestBody GetTaskPlanTemplateListForNcTypeRequestDTO aRequest) {
+        GetTaskPlanTemplateListForNcTypeResponseDTO response = null;
+        try {
+            if (aRequest != null && aRequest.validate()) {
+                response = ncTypeService.getTaskPlanTemplateListForNcType(aRequest);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new GetTaskPlanTemplateListForNcTypeResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "nc/updateTaskPlanTemplateListForNcType", method = RequestMethod.PUT)
+    public @ResponseBody BaseDTO updateTaskPlanTemplateListForNcType(@RequestBody UpdateTaskPlanTemplateListForNcTypeRequestDTO aRequest) {
+        BaseDTO response = null;
+        try {
+            if (aRequest != null && aRequest.validate()) {
+                response = ncTypeService.updateTaskPlanTemplateListForNcType(aRequest);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new BaseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
     @RequestMapping(value = "nc/getNcTypeCaRelation", method = RequestMethod.PUT)
     public @ResponseBody NcTypeCaRelationResponseDTO getNcTypeCaRelation(@RequestBody NcTypeCaRelationRequestDTO aRequest) {
         NcTypeCaRelationResponseDTO response = null;
@@ -120,7 +158,7 @@ public class NcTypeController {
     }
     
     @RequestMapping(value = "nc/getNcProcessReportTypeRecordsList", method = RequestMethod.PUT)
-    public GetNcProcessReportListResponseDTO getNcProcessReportTypeRecordsList(@RequestBody NcBaseDTO request){
+    public @ResponseBody GetNcProcessReportListResponseDTO getNcProcessReportTypeRecordsList(@RequestBody NcBaseDTO request){
         GetNcProcessReportListResponseDTO response = null;
         try {
             response = ncTypeService.getNcProcessReportTypeRecordsList(request);
@@ -135,7 +173,7 @@ public class NcTypeController {
     }
     
     @RequestMapping(value = "nc/getNcTypeToNcProcessReportTypeList", method = RequestMethod.PUT)
-    public GetNcTypeToNcProcessReportTypeResponseDTO getNcTypeToNcProcessReportTypeList(@RequestBody NcTypeRequestDTO request){
+    public @ResponseBody GetNcTypeToNcProcessReportTypeResponseDTO getNcTypeToNcProcessReportTypeList(@RequestBody NcTypeRequestDTO request){
         GetNcTypeToNcProcessReportTypeResponseDTO response = null;
         try {
             response = ncTypeService.getNcTypeToNcProcessReportList(request);
@@ -150,7 +188,7 @@ public class NcTypeController {
     }
     
     @RequestMapping(value = "nc/createUpdateDeleteNcTypeToNcProcReportType", method = RequestMethod.PUT)
-    public BaseDTO createUpdateDeleteNcTypeToNcProcReportType(@RequestBody CreateOrUpdateNcProcReportTypeRequestDTO request){
+    public @ResponseBody BaseDTO createUpdateDeleteNcTypeToNcProcReportType(@RequestBody CreateOrUpdateNcProcReportTypeRequestDTO request){
         BaseDTO response = null;
         try {
             response = ncTypeService.createUpdateDeleteNcTypeToNcProcReportTypeRecord(request);
@@ -164,6 +202,51 @@ public class NcTypeController {
         return response;
     }
     
+    @RequestMapping(value = "nc/updateNcTypeCaRelation", method = RequestMethod.PUT)
+    public @ResponseBody NcTypeCaRelationResponseDTO updateNcTypeCaRelation(@RequestBody updateNcTypeCaRelationRequestDTO request){
+        NcTypeCaRelationResponseDTO response = null;
+        try {
+            response = ncTypeService.updateNcTypeCaRelation(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new NcTypeCaRelationResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        
+        return response;
+    }
     
+        
+    @RequestMapping(value = "nc/getNcTypeToCauseCodeList", method = RequestMethod.PUT)
+    public @ResponseBody GetNcTypeToCauseCodeListRequestDTO getNcTypeToCauseCodeList(@RequestBody NcTypeRequestDTO request){
+        GetNcTypeToCauseCodeListRequestDTO response = null;
+        try {
+            response = ncTypeService.getNcTypeToCauseCodeList(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new GetNcTypeToCauseCodeListRequestDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        
+        return response;
+    }
+    
+    
+    @RequestMapping(value = "nc/createUpdateDeleteNcTypeToCauseCodeList", method = RequestMethod.PUT)
+    public @ResponseBody BaseDTO createUpdateDeleteNcTypeToCauseCodeList(@RequestBody CreateUpdateDeleteNcTypeToCauseCodeRequestDTO request){
+        BaseDTO response = null;
+        try {
+            response = ncTypeService.createUpdateDeleteNcTypeToNcProcReportTypeRecord(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new BaseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        
+        return response;
+    }
     
 }

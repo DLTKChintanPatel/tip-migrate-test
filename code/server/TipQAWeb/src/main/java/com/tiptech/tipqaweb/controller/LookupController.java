@@ -1,4 +1,4 @@
-// LINT_TAG 4B97D28BC0EE6CF9F04CD37791CF57E7C17D2D0E026A0FDD7DEF13DC0218A2F7
+// LINT_TAG 1BF7665C5353DBF29771D63BE7DF8C4AB31AF7EBEFBD77DA7490EF252E9C6435
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -93,6 +93,8 @@ import com.tiptech.tipqaservices.dto.GetProcessCodesResponseDTO;
 import com.tiptech.tipqaservices.dto.InspectionSkillLevelResponseDTO;
 import com.tiptech.tipqaservices.dto.LocationCodeRequestDTO;
 import com.tiptech.tipqaservices.dto.LocationCodeResponseListDTO;
+import com.tiptech.tipqaservices.dto.PersonnelTitleFindFormRequestDTO;
+import com.tiptech.tipqaservices.dto.PersonnelTitleFindFormResponseDTO;
 import com.tiptech.tipqaservices.dto.SecurityGroupFindFormRequestDTO;
 import com.tiptech.tipqaservices.dto.SecurityGroupFindFormResponseDTO;
 import com.tiptech.tipqaservices.dto.WorkShiftFindFormRequestDTO;
@@ -870,6 +872,19 @@ public class LookupController {
         return response;
     }
     
+    @RequestMapping(value = "/find/personnelTitle", method = RequestMethod.PUT)
+    public PersonnelTitleFindFormResponseDTO findPersonnelTitles(@RequestBody PersonnelTitleFindFormRequestDTO request) {
+        PersonnelTitleFindFormResponseDTO response = null;
+        try{
+            response = lookupService.getPersonnelTitles(request);
+        } catch(Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new PersonnelTitleFindFormResponseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
     @RequestMapping(value = "/find/workShift", method = RequestMethod.PUT)
     public WorkShiftFindFormResponseDTO fineSecurityGropus(@RequestBody WorkShiftFindFormRequestDTO request) {
         WorkShiftFindFormResponseDTO response = null;

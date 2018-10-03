@@ -1,4 +1,4 @@
-// LINT_TAG D4DCF7F2184BA6052295CEDB8CB0E301E122204EA38A2ABA440EFB75C37D0D7
+// LINT_TAG 4AF39EDBBC5FD4E8E3AC13E2ECF8E13EC9148BFA5E750726C66A475F8E10AF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -18,6 +18,7 @@ public class NcCustomDataGetRequestDTO {
     private String ncLetter;
     private long ncLine;
     private String screenName;
+    private String businessUnit;
 
     public List<Long> getElementId() {
         return elementId;
@@ -58,12 +59,21 @@ public class NcCustomDataGetRequestDTO {
     public void setScreenName(String screenName) {
         this.screenName = screenName;
     }
+
+    public String getBusinessUnit() {
+        return businessUnit;
+    }
+
+    public void setBusinessUnit(String businessUnit) {
+        this.businessUnit = businessUnit;
+    }
     
     public boolean validate() throws Exception {
         boolean result;
-        if (this.getNcsn()== 0 && StringHelper.isNullorEmpty(this.getScreenName())) {
+        if (this.getNcsn()== 0 && StringHelper.isNullorEmpty(this.getScreenName()) && StringHelper.isNullorEmpty(this.getBusinessUnit())) {
             String message = "Nc custom element get saved data request expects a value for the following : \nReceived the values :"
                     +"\nNCSN : " + this.getNcsn()
+                    +"\nbusinessUnit : " + this.getBusinessUnit()
                     +"\nscreenName : " + this.getScreenName();
             throw new IllegalArgumentException(message);
         } 
