@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.4.3.final using JasperReports Library version 6.4.3  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="ncCreatePredispSubreport4" pageWidth="555" pageHeight="842" whenNoDataType="AllSectionsNoDetail" columnWidth="555" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="5" uuid="25e9e7a4-fea2-4296-9b0e-0452286e2858">
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
+	<queryString>
+		<![CDATA[]]>
+	</queryString>
+	<field name="headerValue1" class="java.lang.Long"/>
+	<field name="headerValue2" class="java.lang.String"/>
+	<field name="headerValue3" class="java.lang.String"/>
+	<field name="ncParetoList" class="java.util.ArrayList"/>
+	<group name="ReportContents"/>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<detail>
+		<band height="41" splitType="Immediate">
+			<textField>
+				<reportElement positionType="Float" mode="Opaque" x="0" y="0" width="150" height="15" isRemoveLineWhenBlank="true" backcolor="#CCCCCC" uuid="7066df54-7f62-46ef-b28a-eadcfe9337f4">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<textElement>
+					<font size="10" isBold="true" pdfFontName="Helvetica-Bold"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{headerValue1}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement positionType="Float" mode="Opaque" x="150" y="0" width="150" height="15" isRemoveLineWhenBlank="true" backcolor="#CCCCCC" uuid="95561d63-ccc9-435e-8863-d6bb17277909">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<textElement>
+					<font size="10" isBold="true" pdfFontName="Helvetica-Bold"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{headerValue2}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement positionType="Float" mode="Opaque" x="300" y="0" width="255" height="15" isRemoveLineWhenBlank="true" backcolor="#CCCCCC" uuid="b093b3ba-c0cd-4ca7-9029-27dbeb06d4bd">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<textElement>
+					<font size="10" isBold="true" pdfFontName="Helvetica-Bold"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{headerValue3}]]></textFieldExpression>
+			</textField>
+			<subreport>
+				<reportElement positionType="Float" x="0" y="15" width="555" height="25" uuid="278a4acf-bc02-418a-b757-b28b2aec6571"/>
+				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{ncParetoList})]]></dataSourceExpression>
+				<subreportExpression><![CDATA["ncParetoNcSubreport.jasper"]]></subreportExpression>
+			</subreport>
+		</band>
+	</detail>
+</jasperReport>

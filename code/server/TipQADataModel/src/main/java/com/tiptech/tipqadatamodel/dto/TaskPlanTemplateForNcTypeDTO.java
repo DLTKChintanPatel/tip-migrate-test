@@ -1,4 +1,4 @@
-// LINT_TAG F884EF0E43E1E3774896A4CAA0EE8C5CA1E05687C7779B25C53AA437F935B46E
+// LINT_TAG B10434BD52B5B9AEBB69B242A24EE7D473070EE6F40A5E06B13003A8A492E65D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -10,6 +10,7 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import java.math.BigDecimal;
 import java.util.Date;
 
 /**
@@ -25,7 +26,7 @@ public class TaskPlanTemplateForNcTypeDTO {
     private Date dateModified;
     private String whoModified;
     private String businessUnit;
-    private long ncTypeTaskPlanTemplatePk;
+    private BigDecimal ncTypeTaskPlanTemplatePk;
     private String isDelete;
     private String isNew;
     private String isEdited;
@@ -78,11 +79,11 @@ public class TaskPlanTemplateForNcTypeDTO {
         this.businessUnit = businessUnit;
     }
 
-    public long getNcTypeTaskPlanTemplatePk() {
+    public BigDecimal getNcTypeTaskPlanTemplatePk() {
         return ncTypeTaskPlanTemplatePk;
     }
 
-    public void setNcTypeTaskPlanTemplatePk(long ncTypeTaskPlanTemplatePk) {
+    public void setNcTypeTaskPlanTemplatePk(BigDecimal ncTypeTaskPlanTemplatePk) {
         this.ncTypeTaskPlanTemplatePk = ncTypeTaskPlanTemplatePk;
     }
 
