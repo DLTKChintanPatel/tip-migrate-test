@@ -1,3 +1,4 @@
+// LINT_TAG 5D63D9EB1987F8A046CE0E00A3379C0735B156C99B75DC767C608953936A9BD8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -19,7 +20,6 @@ import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
 import org.hibernate.criterion.Restrictions;
-import static org.hibernate.criterion.Restrictions.isNull;
 import org.hibernate.type.IntegerType;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
@@ -230,7 +230,8 @@ public class GVendorDAO {
                         " G_VENDOR.TOOL_MFG_ONLY, \n" +
                         " G_VENDOR.SUBTIER_TYPE, \n" +
                         " G_VENDOR.SUPPLIER_STATUS, \n" +
-                        " G_VENDOR.G_VENDOR_PK \n" +
+                        " G_VENDOR.G_VENDOR_PK, \n" +
+                        " G_VENDOR_SITES.SITE_CODE \n" +
                         " FROM G_VENDOR \n" +
                         "   LEFT JOIN G_VENDOR_SURVEY \n" +
                         "     ON (G_VENDOR.V_NUMBER = G_VENDOR_SURVEY.SUPPLIER) \n" +
@@ -368,8 +369,9 @@ public class GVendorDAO {
                             }
                         }
                         if(!StringHelper.isNullorEmpty(req.getSubtierType())){
-                            if(req.getSubtierType().equals("subtier"))
-                                query.append(" AND (G_VENDOR.SUBTIER_TYPE IN ('B','S') ) \n");  
+                            if(req.getSubtierType().equals("subtier")) {
+                                query.append(" AND (G_VENDOR.SUBTIER_TYPE IN ('B','S') ) \n");
+                            }
                         } else{
                            query.append(" AND G_VENDOR.SUBTIER_TYPE IN ('B', 'P') "); 
                         }

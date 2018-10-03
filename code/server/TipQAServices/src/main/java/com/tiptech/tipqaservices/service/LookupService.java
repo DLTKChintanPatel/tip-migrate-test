@@ -1,4 +1,4 @@
-// LINT_TAG 479E4F3C9A5CC12675BDEBBF4AED6A2DA033F504E6EA31A93E4E203EF8D8FFB1
+// LINT_TAG 1D3B7CB746F6E95DF825233EE41A7DB9800F54414C60D05C963EC5E2F8E558F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -380,6 +380,7 @@ public class LookupService {
             supplierRecordData.setToolMfgOnly((String) temp[9]);
             supplierRecordData.setSubtierType((String) temp[10]);
             supplierRecordData.setSupplierStatus((String) temp[11]);
+            supplierRecordData.setSiteCode((String) temp[13]);
             supplierList.add(supplierRecordData);
         }
         response.setgVendorDataList(supplierList);
@@ -916,8 +917,7 @@ public class LookupService {
     
     public SecurityGroupFindFormResponseDTO getSecurityGroups(SecurityGroupFindFormRequestDTO request) {
         SecurityGroupFindFormResponseDTO securityGroupFindFormResponseDTO = new SecurityGroupFindFormResponseDTO();
-        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
-        securityGroupFindFormResponseDTO.setSecurityGroupList(securityDAO.getSecurityGroups(businessUnits, request.getSecurityGroup(), request.getSecurityDesc()));
+        securityGroupFindFormResponseDTO.setSecurityGroupList(securityDAO.getSecurityGroups(request.getBusinessUnit(), request.getSecurityGroup(), request.getSecurityDesc()));
         return securityGroupFindFormResponseDTO;
     }
     
