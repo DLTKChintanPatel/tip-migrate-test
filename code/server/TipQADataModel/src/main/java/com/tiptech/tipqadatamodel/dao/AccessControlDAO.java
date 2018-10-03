@@ -1,4 +1,4 @@
-// LINT_TAG F4582D9544628E818221449493361C977DDAB96D6E36B042F98B616CDF9551C8
+// LINT_TAG 6C048CAAEE5D7A820FBFA1067BAA2846DAE1183BAE252AECD0F3176063987345
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcIdSupplierRel;
@@ -1024,7 +1024,7 @@ public class AccessControlDAO extends BaseDAO {
         return tmWorkShift;
     }
     
-    public List<TmWorkShift> getTmWorkShifts(String workShift, String workShiftDesc, List<String> businessUnitList) {
+    public List<TmWorkShift> getTmWorkShifts(String workShift, String workShiftDesc, String rStatus, List<String> businessUnitList) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(TmWorkShift.class);
         cr.add(Restrictions.in("businessUnit", businessUnitList));
@@ -1044,6 +1044,10 @@ public class AccessControlDAO extends BaseDAO {
             } else {
                 cr.add(Restrictions.eq("workShiftDesc", workShiftDesc));
             }
+        }
+        
+        if(!StringHelper.isNullorEmpty(rStatus)) {
+            cr.add(Restrictions.eq("RStatus", rStatus));
         }
         
         List<TmWorkShift> tmWorkShifts = cr.list();

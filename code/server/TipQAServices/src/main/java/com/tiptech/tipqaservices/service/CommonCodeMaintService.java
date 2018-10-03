@@ -1,4 +1,4 @@
-// LINT_TAG 3F697886286E51DA69E796AF2B7064B3E7DE1A285970ED39D74A4DA762015242
+// LINT_TAG BF1E955EE9425BE564073216AB9D0A9E7CCF5A125BE55CFD0ACA487F058C7CA7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -409,7 +409,7 @@ public class CommonCodeMaintService {
     public WorkOrderTypeListResponseDTO getWorkOrderTypeList(WorkOrderTypeListRequestDTO request){
         WorkOrderTypeListResponseDTO response = new WorkOrderTypeListResponseDTO();
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
-        response.setWorkRecordList(workOrderDAO.getWorkOrderTypeList(request.getWorkOrderType(), request.getWorkOrderTypeDesc(), request.getAutoAssignSerialNumbers(), request.getSuppressAutoCreateTc(), request.getrStatus(), businessUnits));
+        response.setWorkRecordList(workOrderDAO.getWorkOrderTypeList(request.getWorkOrderType(), request.getWorkOrderTypeDesc(), request.getAutoAssignSerialNumbers(), request.getSuppressAutoCreateTc(), request.getrStatus(), request.getUpdateUidOnReassign(), businessUnits));
         return response;
     }
     
