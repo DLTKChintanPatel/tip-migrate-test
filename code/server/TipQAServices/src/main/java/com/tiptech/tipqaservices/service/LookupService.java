@@ -1,4 +1,4 @@
-// LINT_TAG A6A6147F2A6BB9FF495EA33668BFD216691585EA9B1D0B0FBBE758BB7368E353
+// LINT_TAG D8F616412C3F7150CEB26A65BDD344C3C7667CB4063A6FA340D51E0771F5945E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,6 +6,7 @@
  */
 package com.tiptech.tipqaservices.service;
 
+import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
 import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
 import com.tiptech.tipqadatamodel.dao.BinLocationDAO;
 import com.tiptech.tipqadatamodel.dao.ContractDAO;
@@ -34,11 +35,13 @@ import com.tiptech.tipqadatamodel.dao.PartCriticalityDAO;
 import com.tiptech.tipqadatamodel.dao.PoLineItemDAO;
 import com.tiptech.tipqadatamodel.dao.ProductGroupDAO;
 import com.tiptech.tipqadatamodel.dao.ProgramDAO;
+import com.tiptech.tipqadatamodel.dao.RecordLockingDAO;
 import com.tiptech.tipqadatamodel.dao.RiRecordDAO;
 import com.tiptech.tipqadatamodel.dao.RiSerialsDAO;
 import com.tiptech.tipqadatamodel.dao.RiTransactDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.dao.StandardRemarkDAO;
+import com.tiptech.tipqadatamodel.dao.SubscriptionDAO;
 import com.tiptech.tipqadatamodel.dao.UserDAO;
 import com.tiptech.tipqadatamodel.dao.WarehouseDAO;
 import com.tiptech.tipqadatamodel.dao.WorkCenterDAO;
@@ -165,8 +168,16 @@ import com.tiptech.tipqaservices.dto.FindOperationResponseDTO;
 import com.tiptech.tipqaservices.dto.FindStandardTextResponseDTO;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.MemoResponseDTO;
+import com.tiptech.tipqaservices.dto.PersonnelTitleFindFormRequestDTO;
+import com.tiptech.tipqaservices.dto.PersonnelTitleFindFormResponseDTO;
+import com.tiptech.tipqaservices.dto.RecordLockFindFormRequestDTO;
+import com.tiptech.tipqaservices.dto.RecordLockFindFormResponseDTO;
 import com.tiptech.tipqaservices.dto.SecurityGroupFindFormRequestDTO;
 import com.tiptech.tipqaservices.dto.SecurityGroupFindFormResponseDTO;
+import com.tiptech.tipqaservices.dto.SubscriptionIdentFindFormRequestDTO;
+import com.tiptech.tipqaservices.dto.SubscriptionIdentFindFormResponseDTO;
+import com.tiptech.tipqaservices.dto.WorkShiftFindFormRequestDTO;
+import com.tiptech.tipqaservices.dto.WorkShiftFindFormResponseDTO;
 import java.util.ArrayList;
 import java.util.List;
 import org.apache.logging.log4j.LogManager;
@@ -300,6 +311,15 @@ public class LookupService {
     
     @Autowired
     private SecurityDAO securityDAO;
+    
+    @Autowired
+    private AccessControlDAO accessControlDAO;
+    
+    @Autowired
+    private RecordLockingDAO recordLockingDAO;
+    
+    @Autowired
+    private SubscriptionDAO subscriptionDAO;
         
     @Autowired
     private MemoService memoService;
@@ -903,7 +923,37 @@ public class LookupService {
     public SecurityGroupFindFormResponseDTO getSecurityGroups(SecurityGroupFindFormRequestDTO request) {
         SecurityGroupFindFormResponseDTO securityGroupFindFormResponseDTO = new SecurityGroupFindFormResponseDTO();
         List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
-        securityGroupFindFormResponseDTO.setSecurityGroupList(securityDAO.getSecurityGroups(businessUnits, request.getSecurityGroup(), request.getSecurityDesc()));
+        securityGroupFindFormResponseDTO.setSecurityGroupList(securityDAO.getSecurityGroups(businessUnits, request.getSecurityGroup(), request.getSecurityDesc(), "A"));
         return securityGroupFindFormResponseDTO;
+    }
+    
+    public PersonnelTitleFindFormResponseDTO getPersonnelTitles(PersonnelTitleFindFormRequestDTO request) {
+        PersonnelTitleFindFormResponseDTO personnelTitleFindFormResponseDTO = new PersonnelTitleFindFormResponseDTO();
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        personnelTitleFindFormResponseDTO.setPersonnelTitleList(accessControlDAO.getPersonnelTitles(request.getPersonnelTitle(), request.getPersonnelTitleDesc(), businessUnits));
+        return personnelTitleFindFormResponseDTO;
+    }
+
+    public WorkShiftFindFormResponseDTO getWorkShifts(WorkShiftFindFormRequestDTO request) {
+        WorkShiftFindFormResponseDTO response = new WorkShiftFindFormResponseDTO();
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        response.setWorkShiftList(accessControlDAO.getTmWorkShifts(request.getWorkShift(), request.getWorkShiftDesc(), "A", businessUnits));
+        return response;
+    }
+
+    public RecordLockFindFormResponseDTO getRecordLocks(RecordLockFindFormRequestDTO request) {
+        RecordLockFindFormResponseDTO recordLockFindFormResponseDTO = new RecordLockFindFormResponseDTO();
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        recordLockFindFormResponseDTO.setLockFileList(recordLockingDAO.getRecordLocks(request.getLockSn(),
+                request.getLockBy(), request.getLockDateFrom(), request.getLockDateTo(),
+                request.getModuleCode(), request.getRecordLocked(), request.getLockedForOffline(), businessUnits));
+        return recordLockFindFormResponseDTO;
+    }
+    
+    public SubscriptionIdentFindFormResponseDTO getSubscriptionIdents(SubscriptionIdentFindFormRequestDTO request) {
+        SubscriptionIdentFindFormResponseDTO subscriptionIdentFindFormResponseDTO = new SubscriptionIdentFindFormResponseDTO();
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        subscriptionIdentFindFormResponseDTO.setSubscriptionIdentList(subscriptionDAO.getSubscriptionIdents(request.getSubscriptionIdent(), request.getSubscriptionDesc(), "A", businessUnits));
+        return subscriptionIdentFindFormResponseDTO;
     }
 }

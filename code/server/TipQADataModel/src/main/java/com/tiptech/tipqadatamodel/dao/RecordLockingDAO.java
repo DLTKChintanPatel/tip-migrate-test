@@ -1,9 +1,16 @@
+// LINT_TAG A5761932DB1BB4689824E2E509FE0990E67491AF0848E6080C9FF4EFC2E5DBC1
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.GLockFile;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
+import com.tiptech.tipqadatamodel.util.StringHelper;
+import java.util.Date;
+import java.util.List;
+import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
+import org.hibernate.criterion.Restrictions;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -72,5 +79,50 @@ public class RecordLockingDAO extends BaseDAO{
         return true;  
         //if (updated == 1) return true;
         //else return false;
+    }
+    
+    public List<GLockFile> getRecordLocks(Long lockSn, String lockBy, Date lockDateFrom, Date lockDateTo, String moduleCode, String recordLocked, String lockedForOffline, List<String> businessUnitList) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GLockFile.class);
+        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        
+        if(lockSn != null) {
+            cr.add(Restrictions.eq("lockSn", lockSn));
+        }
+        
+        if(!StringHelper.isNullorEmpty(lockBy)) {
+            if(lockBy.contains("%") || lockBy.contains("_")) {
+                cr.add(Restrictions.like("lockBy", lockBy));
+            } else {
+                cr.add(Restrictions.eq("lockBy", lockBy));
+            }
+        }
+        
+        if(lockDateFrom != null) {
+            cr.add(Restrictions.ge("lockDate", lockDateFrom));
+        }
+        
+        if(lockDateTo != null) {
+            cr.add(Restrictions.le("lockDate", lockDateTo));
+        }
+        
+        if(!StringHelper.isNullorEmpty(moduleCode)) {
+            if(moduleCode.contains("%") || moduleCode.contains("_")) {
+                cr.add(Restrictions.like("moduleCode", moduleCode));
+            } else {
+                cr.add(Restrictions.eq("moduleCode", moduleCode));
+            }
+        }
+        
+        if(!StringHelper.isNullorEmpty(recordLocked)) {
+            cr.add(Restrictions.eq("recordLocked", recordLocked));
+        }
+        
+        if(!StringHelper.isNullorEmpty(lockedForOffline)) {
+            cr.add(Restrictions.eq("lockedForOffline", lockedForOffline));
+        }
+        
+        List<GLockFile> gLockFiles = cr.list();
+        return gLockFiles;
     }
 }

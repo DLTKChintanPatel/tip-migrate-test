@@ -1,4 +1,4 @@
-// LINT_TAG D56F60E305605288D075FA98F0815758DA46A2C740ABA795376C59B566508B63
+// LINT_TAG D9647DC28BCC5F28A404FB579C8F5FFF0F97BA95D489A14E30FD364E09E43E61
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
@@ -1384,7 +1384,7 @@ public class WorkOrderDAO extends BaseDAO {
         }
     }
     
-    public List<GWorkOrderType> getWorkOrderTypeList(String workOrderType, String workOrderTypeDesc, String autoAssignSerialNumbers, String suppressAutoCreateTc, String rStatus, List<String> businessUnits){
+    public List<GWorkOrderType> getWorkOrderTypeList(String workOrderType, String workOrderTypeDesc, String autoAssignSerialNumbers, String suppressAutoCreateTc, String rStatus, String updateUidOnReassign, List<String> businessUnits){
         Session session = sessionFactory.getCurrentSession();
         
         Criteria cr = session.createCriteria(GWorkOrderType.class);
@@ -1413,6 +1413,9 @@ public class WorkOrderDAO extends BaseDAO {
         }
         if(!StringHelper.isNullorEmpty(suppressAutoCreateTc)){
             cr.add(Restrictions.eq("suppressAutoCreateTc", suppressAutoCreateTc));
+        }
+        if(!StringHelper.isNullorEmpty(updateUidOnReassign)){
+            cr.add(Restrictions.eq("updateUidOnReassign", updateUidOnReassign));
         }
         cr.add(Restrictions.in("businessUnit", businessUnits));
         List<GWorkOrderType> response = cr.list();

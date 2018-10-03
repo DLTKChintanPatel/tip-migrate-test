@@ -1,4 +1,4 @@
-// LINT_TAG 6B05C85FCFCCC7EB7B1C479847052323FBD3C66E0CA42276D3F01192DBCBC41A
+// LINT_TAG 62AECB0C8901CD145DCC31466B9CA6669312E22AF66D12FAC08ACDD896A16A08
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcIdSupplierRel;
@@ -572,7 +572,7 @@ public class SecurityDAO extends BaseDAO {
         return response;
     }
     
-    public List<AcSecurityGroup> getSecurityGroups(List<String> businessUnitList, String securityGroup, String securityDesc) {
+    public List<AcSecurityGroup> getSecurityGroups(List<String> businessUnitList, String securityGroup, String securityDesc, String rStatus) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(AcSecurityGroup.class);
         cr.add(Restrictions.in("businessUnit", businessUnitList));
@@ -590,6 +590,11 @@ public class SecurityDAO extends BaseDAO {
                 cr.add(Restrictions.eq("securityDesc", securityDesc));
             }
         }
+        
+        if(!StringHelper.isNullorEmpty(rStatus)) {
+            cr.add(Restrictions.eq("RStatus", rStatus));
+        }
+        
         List<AcSecurityGroup>  acSecurityGroups =  cr.list();
         return acSecurityGroups;
     }
