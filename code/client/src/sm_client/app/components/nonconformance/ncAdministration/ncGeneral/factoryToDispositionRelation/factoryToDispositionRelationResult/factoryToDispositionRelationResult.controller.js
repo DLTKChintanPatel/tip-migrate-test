@@ -1,4 +1,4 @@
-// LINT_TAG C246DD0076E907E4C72CE2C7612F84F683752D98E9BDABB685FE41424821EEBB
+// LINT_TAG 16650976E20AF518048E74911EFC189863D74EE0C99CEB05F6301DC691860AD2
 'use strict';
 import $log from 'hlog';
 import factoryToDispositionRelationController from '../factoryToDispositionRelation.controller';
@@ -367,49 +367,50 @@ class factoryToDispositionRelationResultController extends factoryToDispositionR
             "factoryCode": null
         };
         for (var i = 0; i < data.length; i++) {
-            var exists = false;
-            for (var j = 0; j < this.factoryToDispositionRelationGridData.length; j++) {
-                exists = false;
-
-                if (!this.multiSelectDispCommentFindForm && this.gridDataCopyBeforeInserting[j].shortDesc && (this.gridDataCopyBeforeInserting[j].shortDesc == data[i].shortDesc)) {
-                    exists = true;
-                    break;
-                } else if (this.multiSelectDispCommentFindForm && this.factoryToDispositionRelationGridData[j].shortDesc == data[i].shortDesc) {
-                    exists = true;
-                    break;
+            if(data[i].shortDesc){
+                var exists = false;
+                for (var j = 0; j < this.factoryToDispositionRelationGridData.length; j++) {
+                    exists = false;
+    
+                    if (!this.multiSelectDispCommentFindForm && this.gridDataCopyBeforeInserting[j].shortDesc && (this.gridDataCopyBeforeInserting[j].shortDesc == data[i].shortDesc)) {
+                        exists = true;
+                        break;
+                    } else if (this.multiSelectDispCommentFindForm && this.factoryToDispositionRelationGridData[j].shortDesc == data[i].shortDesc) {
+                        exists = true;
+                        break;
+                    }
+    
                 }
-
-            }
-            if (!exists) {
-                var FactoryDispRel = {
-                    "ncStdDspToFctPk": 0,
-                    "factoryCode": this.domain.selectedFactory.factoryCode,
-                    "uniquesn": data[i].uniquesn,
-                    "shortDesc": data[i].shortDesc,
-                    "whoModified": this.userData.loginId,
-                    "dateModified": this.getCurrentDate(),
-                    "businessUnit": data[i].businessUnit,
-                    "origBusinessUnit": data[i].businessUnit,
-                    "attachmentGrp": this.selectedRelation.attachmentGrp,
-                    "memoText": this.dispCommentNotes,
-                    "textEdited": this.selectedRelation.textEdited
-                };
-                params.gFactoryDispositionRel.push(FactoryDispRel);
-                params.oldRecordKey = this.oldRecord.ncStdDspToFctPk ? this.oldRecord.ncStdDspToFctPk : 0;
-            } else {
-                if (data[i].ncStdDspToFctPk == 0) {
-                    this.warningMessage = this.vari[0].ENTER_VALID_DISP_COMMENT;
-                    angular.element('#factoryToDispCommentRelWarningModal').modal('show');
-                    this.relationDataEdited = true;
-                    this.relationNewRecord = true;
-
+                if (!exists) {
+                    var FactoryDispRel = {
+                        "ncStdDspToFctPk": 0,
+                        "factoryCode": this.domain.selectedFactory.factoryCode,
+                        "uniquesn": data[i].uniquesn,
+                        "shortDesc": data[i].shortDesc,
+                        "whoModified": this.userData.loginId,
+                        "dateModified": this.getCurrentDate(),
+                        "businessUnit": data[i].businessUnit,
+                        "origBusinessUnit": data[i].businessUnit,
+                        "attachmentGrp": this.selectedRelation.attachmentGrp,
+                        "memoText": this.dispCommentNotes,
+                        "textEdited": this.selectedRelation.textEdited
+                    };
+                    params.gFactoryDispositionRel.push(FactoryDispRel);
+                    params.oldRecordKey = this.oldRecord.ncStdDspToFctPk ? this.oldRecord.ncStdDspToFctPk : 0;
                 } else {
-                    this.warningMessage = this.vari[0].DUPLICATE_FACTORY_TO_DISP_COMMENT_REL_EXIST
-                    angular.element('#factoryToDispCommentRelWarningModal').modal('show');
+                    if (data[i].ncStdDspToFctPk == 0) {
+                        this.errorPopup();
+                    } else {
+                        this.warningMessage = this.vari[0].DUPLICATE_FACTORY_TO_DISP_COMMENT_REL_EXIST
+                        angular.element('#factoryToDispCommentRelWarningModal').modal('show');
+                    }
+    
                 }
-
+                params.factoryCode = this.domain.selectedFactory.factoryCode;
+            }else{
+                var exists = true;
+                this.errorPopup();
             }
-            params.factoryCode = this.domain.selectedFactory.factoryCode;
         }
         if (!exists) {
             this.dataService.saveFactoryToDispComment(params).then(result => {
@@ -437,6 +438,13 @@ class factoryToDispositionRelationResultController extends factoryToDispositionR
                 }
             });
         }
+    }
+
+    errorPopup(){
+        this.warningMessage = this.vari[0].ENTER_VALID_DISP_COMMENT;
+        angular.element('#factoryToDispCommentRelWarningModal').modal('show');
+        this.relationDataEdited = true;
+        this.relationNewRecord = true;
     }
     getCurrentDate() {
         let currentDate = new Date();

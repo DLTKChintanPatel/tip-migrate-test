@@ -1,4 +1,4 @@
-// LINT_TAG 289FD388373188A783162D6973623DDD3D48EF866FA3EE9941B22715D0B84351
+// LINT_TAG BE4366B1E34B1C16F7696F244DA14803618ACAA3640362CAF0FB4E0A70258C27
 'use strict';
 import $log from 'hlog';
 import programToNcrApprovalRelationController from '../programToNcrApprovalRelation.controller';
@@ -352,45 +352,46 @@ class programToNcrApprovalRelationResultController extends programToNcrApprovalR
             "programCode": null
         };
         for (var i = 0; i < data.length; i++) {
-            var exists = false;
-            for (var j = 0; j < this.programToNcrApprovalRelationGridData.length; j++) {
-                exists = false;
-
-                if (!this.multiSelectLoginIdFindForm && this.gridDataCopyBeforeInserting[j].loginid && (this.gridDataCopyBeforeInserting[j].loginid == data[i].loginid)) {
-                    exists = true;
-                    break;
-                } else if (this.multiSelectLoginIdFindForm && this.programToNcrApprovalRelationGridData[j].loginid == data[i].loginid) {
-                    exists = true;
-                    break;
+            if(data[i].loginid){
+                var exists = false;
+                for (var j = 0; j < this.programToNcrApprovalRelationGridData.length; j++) {
+                    exists = false;
+    
+                    if (!this.multiSelectLoginIdFindForm && this.gridDataCopyBeforeInserting[j].loginid && (this.gridDataCopyBeforeInserting[j].loginid == data[i].loginid)) {
+                        exists = true;
+                        break;
+                    } else if (this.multiSelectLoginIdFindForm && this.programToNcrApprovalRelationGridData[j].loginid == data[i].loginid) {
+                        exists = true;
+                        break;
+                    }
+    
                 }
-
-            }
-            if (!exists) {
-                var ProgramNcrApprovalRel = {
-                    "ncProgramToLoginPk": 0,
-                    "programCode": this.domain.selectedProgram.programCode,
-                    "loginid": data[i].loginId ? data[i].loginId : data[i].loginid,
-                    "whoModified": this.userData.loginId,
-                    "dateModified": this.getCurrentDate(),
-                    "businessUnit": this.userData.businessUnit,
-                    "origBusinessUnit": this.userData.businessUnit,
-                };
-                params.ncProgramToLoginRel.push(ProgramNcrApprovalRel);
-                params.oldRecordKey = this.oldRecord.ncProgramToLoginPk ? this.oldRecord.ncProgramToLoginPk : 0;
-            } else {
-                if (data[i].ncProgramToLoginPk == 0) {
-                    this.warningMessage = this.vari[0].ENTER_VALID_LOGIN_ID;
-                    angular.element('#programToNcrApprovalRelWarningModal').modal('show');
-                    this.relationDataEdited = true;
-                    this.relationNewRecord = true;
-
+                if (!exists) {
+                    var ProgramNcrApprovalRel = {
+                        "ncProgramToLoginPk": 0,
+                        "programCode": this.domain.selectedProgram.programCode,
+                        "loginid": data[i].loginId ? data[i].loginId : data[i].loginid,
+                        "whoModified": this.userData.loginId,
+                        "dateModified": this.getCurrentDate(),
+                        "businessUnit": this.userData.businessUnit,
+                        "origBusinessUnit": this.userData.businessUnit,
+                    };
+                    params.ncProgramToLoginRel.push(ProgramNcrApprovalRel);
+                    params.oldRecordKey = this.oldRecord.ncProgramToLoginPk ? this.oldRecord.ncProgramToLoginPk : 0;
                 } else {
-                    this.warningMessage = this.vari[0].DUPLICATE_PROGRAM_CODE_TO_LOGIN_ID_REL_EXIST
-                    angular.element('#programToNcrApprovalRelWarningModal').modal('show');
+                    if (data[i].ncProgramToLoginPk == 0) {
+                        this.errorPopup();
+                    } else {
+                        this.warningMessage = this.vari[0].DUPLICATE_PROGRAM_CODE_TO_LOGIN_ID_REL_EXIST
+                        angular.element('#programToNcrApprovalRelWarningModal').modal('show');
+                    }
+    
                 }
-
+                params.programCode = this.domain.selectedProgram.programCode;
+            }else{
+                var exists = true;
+                this.errorPopup();
             }
-            params.programCode = this.domain.selectedProgram.programCode;
         }
         if (!exists) {
             this.dataService.saveProgramToNcrApprovalCode(params).then(result => {
@@ -417,6 +418,14 @@ class programToNcrApprovalRelationResultController extends programToNcrApprovalR
                 }
             });
         }
+    }
+
+    errorPopup(){
+        this.warningMessage = this.vari[0].ENTER_VALID_LOGIN_ID;
+        angular.element('#programToNcrApprovalRelWarningModal').modal('show');
+        this.relationDataEdited = true;
+        this.relationNewRecord = true;
+
     }
     getCurrentDate() {
         let currentDate = new Date();
