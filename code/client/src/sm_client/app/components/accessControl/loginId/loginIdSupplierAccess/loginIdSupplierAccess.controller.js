@@ -1,4 +1,4 @@
-// LINT_TAG 601A46F26B4E9BD1520636C38F18F1E5C985CF92408D700B62CEB831F92D4AE4
+// LINT_TAG ADDF359EDCBC687992FE2F5C883CFF1FED985E9B303FA188A7F2C28925404A6B
 'use strict';
 import $log from 'hlog';
 import LoginIdController from '../loginId.controller';
@@ -50,7 +50,10 @@ class loginIdSupplierAccessController extends LoginIdController {
             }
         });
 
-        $scope.$on('LOGIN_ID_SAVE_CHANGES', this.handleChanges.bind(this));
+        $scope.$on('LOGIN_ID_SAVE_CHANGES', () => {
+            //TODO !!! WHere is the code to call /saveOrUpdateLoginIdSupplierAccess in the server side
+            this.handleChanges.bind(this);
+        });
 
         this.mapSource = new DevExpress.data.DataSource({
             store: this.loginIdSupplierAccessGridData.slice(),
@@ -239,27 +242,29 @@ class loginIdSupplierAccessController extends LoginIdController {
     }
 
     supplierFindFormGridClickOK(data) {
-        const newSupplierAccess = {
-            isDefault: (this.loginIdSupplierAccessGridData && this.loginIdSupplierAccessGridData.length) ? 'F' : 'T',
-            supplier: data.supplierNumber,
-            supplierName: data.vName,
-            whoModified: this.dataService.getUser().getUserData().loginId,
-            dateModified: new Date().valueOf(),
-            siteCode: data.siteCode,
-            new: true,
-            loginId: this.domain.currentSelectedLoginIdRecord.loginid,
-            businessUnit: this.domain.currentSelectedLoginIdRecord.businessUnit
-        };
+        if (data && data.vName) {
+            const newSupplierAccess = {
+                isDefault: (this.loginIdSupplierAccessGridData && this.loginIdSupplierAccessGridData.length) ? 'F' : 'T',
+                supplier: data.supplierNumber,
+                supplierName: data.vName,
+                whoModified: this.dataService.getUser().getUserData().loginId,
+                dateModified: new Date().valueOf(),
+                siteCode: data.siteCode,
+                new: true,
+                loginId: this.domain.currentSelectedLoginIdRecord.loginid,
+                businessUnit: this.domain.currentSelectedLoginIdRecord.businessUnit
+            };
 
-        if (Array.isArray(this.domain.newSupplierAccessList)) {
-            this.domain.newSupplierAccessList.push(newSupplierAccess);
-        } else {
-            this.domain.newSupplierAccessList = [newSupplierAccess];
+            if (Array.isArray(this.domain.newSupplierAccessList)) {
+                this.domain.newSupplierAccessList.push(newSupplierAccess);
+            } else {
+                this.domain.newSupplierAccessList = [newSupplierAccess];
+            }
+
+            this.loginIdSupplierAccessGridData.push(newSupplierAccess);
+
+            this.dataModified();
         }
-
-        this.loginIdSupplierAccessGridData.push(newSupplierAccess);
-
-        this.dataModified();
     }
 
     validateSupplierAndGetSiteCodes() {
