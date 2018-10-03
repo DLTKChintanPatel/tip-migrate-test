@@ -1,4 +1,4 @@
-// LINT_TAG 65794A0DA0C62CEB9D159F791594318E53C840582568335B7DF86CEE1F2BBD1A
+// LINT_TAG ED1D1D9C371B55B31FFBB9C0716AC7ACF13002DD9DD12DCF9BB1D39676F5062B
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -102,7 +102,9 @@ class DepartmentController extends ComponentController {
 
         this.departmentService.deleteOrReactivateDepartmentRecord(params).then(data => {
             if (data.message) {
-
+                let message = data.message;
+                this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                angular.element('#warningDepartment').modal('show');
             } else {
                 this.removeFromGrid();
             }
@@ -121,7 +123,9 @@ class DepartmentController extends ComponentController {
 
         this.departmentService.deleteOrReactivateDepartmentRecord(params).then(data => {
             if (data.message) {
-
+                let message = data.message;
+                this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                angular.element('#warningDepartment').modal('show');
             } else {
                 this.removeFromGrid();
             }

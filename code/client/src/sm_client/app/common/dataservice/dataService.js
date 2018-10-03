@@ -1,4 +1,4 @@
-// LINT_TAG 6F2C938E81E77F4C27F4252B0349B956FBC4BE3022869DB198234AB24BADFA6A
+// LINT_TAG 4140F4CE6921706E137DA4BCBD5055F572C45469A1DFAD8A59ECD28AE3C53823
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -3989,11 +3989,11 @@ class DataService {
     }
 
     getDepartmentListForCodeMaintenance(params) {
-        return this.doPut('getDepartmentListForCodeMaintenance',params);
+        return this.doPut('cm/getDepartmentListForCodeMaintenance',params);
     }
 
     saveOrUpdateDepartmentListForCodeMaintenance(params) {
-        return this.doPut('saveOrUpdateDepartmentListForCodeMaintenance', params);
+        return this.doPut('cm/saveOrUpdateDepartmentListForCodeMaintenance', params);
     }
 
     static factory ( $q, $http, restService ) {

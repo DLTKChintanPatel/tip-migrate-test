@@ -1,4 +1,4 @@
-// LINT_TAG CA753D9D0BB81E603DA6C91BD4C1FC0598B7CFC2663F3D9B1C68E9EF75173AFC
+// LINT_TAG 8AD089C7FC800E35C253E374AC3CC3F67DD0BC37AF97A4C9FA5E63690BEED2DC
 'use strict';
 import $log from 'hlog';
 import DepartmentController from '../department.controller'
@@ -26,7 +26,7 @@ class DepartmentFormViewController extends DepartmentController {
         } else {
             this.changeRecordTo(this.domain.currentSelectedRecord);
         }
-            let self = this;
+        let self = this;
 
         $scope.$on('DEPARTMENT_RECORD_CHANGED', function (event, arg) {
             self.changeRecordTo(self.domain.currentSelectedRecord);
@@ -37,10 +37,7 @@ class DepartmentFormViewController extends DepartmentController {
         });
 
         $scope.$on('CREATE_DEPARTMENT_RECORD', function (event, arg) {
-            self.changeRecordTo({
-                businessUnit: self.userData.businessUnit,
-                appliesToDmViewer: false,
-            });
+            self.changeRecordTo(newDepartmentRecord);
         } );
 
         $scope.$on('DELETE_DEPARTMENT_RECORD', function (event, arg) {
@@ -62,12 +59,15 @@ class DepartmentFormViewController extends DepartmentController {
         this.recordIsEdited();
     }
 
-    duplicationCheck(){
+    validationCheck(){
+        if((!this.record.deptNumber) || (!this.record.deptCode)){
+            return true;
+        }
         return false;
     }
 
     saveData(){
-        if(this.duplicationCheck()){
+        if(this.validationCheck()){
             return;
         }
         let params = {
@@ -90,7 +90,9 @@ class DepartmentFormViewController extends DepartmentController {
 
         this.departmentFormViewService.saveOrUpdateRecord(params).then(data => {
             if(data.message){
-
+                let message = data.message;
+                this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                angular.element('#warningDepartmentForm').modal('show');
             } else if (data.departmentRecord){
                 if(!params.isNew) {
                     let departmentRecord = angular.copy(data.departmentRecord);
