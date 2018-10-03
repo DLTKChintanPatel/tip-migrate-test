@@ -1,4 +1,4 @@
-// LINT_TAG C25FF62F726BE7CCA5F38C55B52474E74A68F7B2DBFC2C0B8FE8CF261CBCA7E9
+// LINT_TAG C95C961B6D5AC33795F59BF7D3D57BF81BD04993F8B3033847F125AFA14B7035
 'use strict';
 import $log from 'hlog';
 import ProgramCodeController from '../programCode.controller'
@@ -15,9 +15,7 @@ class ProgramCodeQueryController extends ProgramCodeController {
         this.programCodeService = programcodeservice;
         this.domain = programcodedomain;     
 
-        let self = this;
-
-        $scope.$on( 'RECORD_CHANGED', function ( event, arg ) {
+        $scope.$on( 'RECORD_CHANGED', function ( ) {
             $log.info( 'recordChanged' );
         } );
 
@@ -33,9 +31,9 @@ class ProgramCodeQueryController extends ProgramCodeController {
         let params = {
             programCode: this.domain.queryData.programCode,
             programDesc: this.domain.queryData.programDesc,
-            appliesToFracas: this.domain.queryData.appliesToFracas ? this.domain.queryData.appliesToFracas == true ? "T" : "F" : null,
-            useAutogenTraceInRi: this.domain.queryData.useAutogenTraceInRi ? this.domain.queryData.useAutogenTraceInRi == true ? "T" : "F" : null,
-            useProgramMrbAppr: this.domain.queryData.useProgramMrbAppr ? this.domain.queryData.useProgramMrbAppr == true ? "T" : "F" : null,
+            appliesToFracas: this.domain.queryData.appliesToFracas == true ? "T" : this.domain.queryData.appliesToFracas == false ? "F" : null,
+            useAutogenTraceInRi: this.domain.queryData.useAutogenTraceInRi == true ? "T" : this.domain.queryData.useAutogenTraceInRi == false ? "F" : null,
+            useProgramMrbAppr: this.domain.queryData.useProgramMrbAppr == true ? "T" : this.domain.queryData.useProgramMrbAppr == false ? "F" : null,
             rStatus: this.domain.active == true ? "A" : "I",
             businessUnit: this.userData.businessUnit
         };
