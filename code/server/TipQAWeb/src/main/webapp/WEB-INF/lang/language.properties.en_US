@@ -180,7 +180,6 @@ AUDIT_ADMINISTRATION =  Audit Administration
 AUDIT_APPROVED = Audit Approved
 AUDIT_HAS_BEEN_REASSIGNED_BACK_TO = Audit has been reassigned to
 AUDIT_IDENTIFICATION = Audit Identification
-AUDIT_INFO_GROUP = - Audit Information -
 AUDIT_MANAGEMENT = Audit Management
 AUDIT_PERFORMED_BY = Audit Performed By
 AUDIT_PERFORMED_BY_NAME = Audit Performed by Name
@@ -5350,5 +5349,8 @@ LOCK_STATUS = Lock Status
 LOCKED_FOR_OFFLINE = Locked For Offline
 LOCK_VALUE = Lock Value
 FIND_SUBSCRIPTION_IDENTIFIER = Find Subscription Identifier
-TIP_DEFAULT = TIP DefaultDISPOSITION_TASK_INSTRUCTIONS = Disposition Task Instructions
+TIP_DEFAULT = TIP Default
+DISPOSITION_TASK_INSTRUCTIONS = Disposition Task Instructions
 UPDATE_UID_ON_REASSIGN = Update UID on Reassign
+AUDIT_INFO_GROUP = - Audit Identification -
+AUDIT_CRIT_GROUP = - Audit Criteria -
