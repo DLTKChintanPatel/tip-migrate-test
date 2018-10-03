@@ -1,11 +1,8 @@
+// LINT_TAG 99E3E5FD316B94EFBD336E8D87B993A23107ED18DD3F5E1706D518FCC735DED3
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
 import 'angular-sanitize';
-import * as jQuery from 'jquery';
-import * as Globalize from 'jquery/globalize';
-import * as dx from 'DevExpress';
-import Grid from './../../../grid/grid';
 import taskCodeListComponent from './taskCodeList.component';
 import taskCodeListService from './taskCodeList.svc';
 

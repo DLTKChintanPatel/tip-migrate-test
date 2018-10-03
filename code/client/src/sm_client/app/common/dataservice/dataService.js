@@ -1,4 +1,4 @@
-// LINT_TAG 90C79C719B8C40A62D77F07E2EA595CDC39537DFC1622B9173453C98A3D83EF4
+// LINT_TAG 5795BEC8B053A03ECBE431B195581C303DA66DA3CFA1405718C0FD5B145E3C00
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2762,6 +2762,10 @@ class DataService {
 
     findSecurityGroupList ( params ) {
         return this.doPut( 'find/securityGroup', params );
+    }
+    
+    findSubscriptionIdentifierList ( params ) {
+        return this.doPut( 'find/subscriptionIdent', params );
     }
 
     findPersonnelTitleList ( params ) {
