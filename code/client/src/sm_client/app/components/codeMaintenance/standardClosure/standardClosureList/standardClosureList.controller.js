@@ -1,9 +1,9 @@
-// LINT_TAG 903A10E6D3025EBB8444811185DEAB9F789964E3BFAAC2208A9F9E21D43319D6
+// LINT_TAG FA0144807984FC7FD9BB700FD4B88D8E0F9E4D1A04F8FAE13AB3A2D17E35C3A2
 'use strict';
 import $log from 'hlog';
 import StandardClosureController from '../standardClosure.controller'
 import GridController from './../../../grid/grid.controller';
-import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig } from './../../../grid/grid.controller';
+import { getGridInstance } from './../../../grid/grid.controller';
 
 class StandardClosureListController extends StandardClosureController {
     constructor(standardClosureListService, dataService, $state, standardclosuredomain, $stateParams, $q, $scope, $location, $timeout, standardclosureservice) {
@@ -27,10 +27,10 @@ class StandardClosureListController extends StandardClosureController {
             this.routingListGridData = this.domain.originalGridData;
         }
 
-        $scope.$on( 'RECORD_CHANGED', function ( event, arg ) {
+        $scope.$on( 'RECORD_CHANGED', function ( ) {
             self.updateGridRow();
         } );
-        $scope.$on( 'DELETE_DATA', function ( event, arg ) {
+        $scope.$on( 'DELETE_DATA', function ( ) {
             self.updateGridRow();
         } );
 
@@ -53,7 +53,7 @@ class StandardClosureListController extends StandardClosureController {
             $log.info( 'onContentReady', e ); 
             var keys = e.component.getSelectedRowKeys();
             if(self.domain.originalGridData.length > 0){
-                if ( keys.length == 0 &&  self.domain.currentSelectedRecord == null) {
+                if ( keys.length == 0 && self.domain.currentSelectedRecord == null) {
                     e.component.selectRowsByIndexes( 0 );
                     self.domain.currentRecordIndex = 0;
                     self.domain.currentSelectedRecord = (self.domain.originalGridData && self.domain.originalGridData.length > 0) ? self.domain.originalGridData[0]: {};

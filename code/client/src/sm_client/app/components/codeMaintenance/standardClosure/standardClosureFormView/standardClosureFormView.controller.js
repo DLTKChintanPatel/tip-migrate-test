@@ -1,4 +1,4 @@
-// LINT_TAG 24638BD29392EBF39265BE7E83616AEF0227C7B29932440E15B5B2C12C3B27AA
+// LINT_TAG 6CCBAEC531264D212390B7169D0EB2803AF569AAF9C03987E00A0037F4AF81A0
 'use strict';
 import $log from 'hlog';
 import StandardClosureController from '../standardClosure.controller'
@@ -57,6 +57,7 @@ class StandardClosureFormViewController extends StandardClosureController {
                 attachmentGrp: 0,
                 attachmentGrpTemplate: 0,
             }
+            this.resetAttach();
             $( "#standardClosureMemo" ).prop('contenteditable', true );
             this.memoTextEdited = false;
             this.memoText = "";
@@ -64,21 +65,21 @@ class StandardClosureFormViewController extends StandardClosureController {
 
         let self = this;
 
-        $scope.$on( 'RECORD_CHANGED', function ( event, arg ) {
+        $scope.$on( 'RECORD_CHANGED', function ( ) {
             self.recordChange();
         } );
-        $scope.$on( 'SAVE_DATA', function ( event, arg ) {
+        $scope.$on( 'SAVE_DATA', function ( ) {
             if(self.record.shortDesc && self.record.shortDesc != ""){
-                self.saveData(self.record, self.memoText, self.memoTextEdited);
+                self.saveData(self.record, $( "#standardClosureMemo" ).html(), self.memoTextEdited);
             }else{
                 self.scope.$emit("SET_WARNING_MESS",self.vari[0].ENTER_STANDARD_CLOSURE_DESCRIPTION);
                 angular.element('#warningMess').modal('show');
             } 
         } );
-        $scope.$on( 'CANCEL_DATA', function ( event, arg ) {
+        $scope.$on( 'CANCEL_DATA', function ( ) {
             self.recordChange();
         } );
-        $scope.$on( 'CREATE_DATA', function ( event, arg ) {
+        $scope.$on( 'CREATE_DATA', function ( ) {
             self.record = [];
             self.record = {
                 businessUnit: self.userData.businessUnit,
@@ -89,12 +90,13 @@ class StandardClosureFormViewController extends StandardClosureController {
             self.memoText = "";
             $( "#standardClosureMemo" ).prop('contenteditable', true );
             self.memoTextEdited = false;
+            self.resetAttach();
         } );
-        $scope.$on( 'DELETE_DATA', function ( event, arg ) {
+        $scope.$on( 'DELETE_DATA', function ( ) {
             self.recordChange();
         } );
         
-        $scope.$on( '$stateChangeStart', function ( event, toState, toParams, fromState, fromParams ) {
+        $scope.$on( '$stateChangeStart', function ( event ) {
             if ( self.domain.recordEdited ) {
                 event.preventDefault();
                 self.scope.$emit("SET_WARNING_MESS",self.vari[0].SAVE_DATA_WARNING);
@@ -103,6 +105,35 @@ class StandardClosureFormViewController extends StandardClosureController {
             // transitionTo() promise will be rejected with
             // a 'transition prevented' error
         } );
+    }
+
+    resetAttach(){
+        this.standardClosureAttachSettings = {
+            "isViewOnly": false,
+            "moduleType": "NC",
+            "canInsertAttachment": true,
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": true,
+            "businessUnit": "",
+            "attachmentGrp": 0,
+            "viewingDoc": false
+        };
+
+        this.closureDmAttachSettings = {
+            "isViewOnly": false,
+            "moduleType": "NC",
+            "canInsertAttachment": true,
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": true,
+            "businessUnit": "",
+            "attachmentGrp": 0,
+            "viewingDoc": false,
+            "useDmTemplate": true
+        };
+        this.setupAttachBars(this.standardClosureAttachSettings);
+        this.setupAttachBars(this.closureDmAttachSettings);
     }
 
     recordChange(){

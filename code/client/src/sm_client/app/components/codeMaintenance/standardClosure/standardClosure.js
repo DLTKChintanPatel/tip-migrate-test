@@ -1,13 +1,10 @@
-// LINT_TAG 426716840595FDB0C7B33F47A8F26807A889C1BEAA7089B25D3488DBC5304FF2
+// LINT_TAG 7132571E02AFA675A87D5D09BA0EE2A1AA6A54718E39476E29F3E04B7BE54BE7
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
 import 'angular-ui-router';
 import standardClosureComponent from './standardClosure.component';
 import 'angular-sanitize';
-import * as jQuery from 'jquery';
-import * as Globalize from 'jquery/globalize';
-import * as dx from 'DevExpress';
 import standardClosureService from './standardClosure.svc';
 import standardClosureQuery from './standardClosureQuery/standardClosureQuery';
 import standardClosureList from './standardClosureList/standardClosureList';

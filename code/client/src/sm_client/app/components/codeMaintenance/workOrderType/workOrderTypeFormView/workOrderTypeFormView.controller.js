@@ -1,6 +1,5 @@
-// LINT_TAG 4038E724109347677FE39970B87959FF2907A45873A59E1D696A97AF7B1E7F36
+// LINT_TAG CD59C5222C54EA7BEA500DE41686D8A1F3F8C0AE5E3BF4D1E9B1A2909E76CD45
 'use strict';
-import $log from 'hlog';
 import WorkOrderTypeController from '../workOrderType.controller'
 
 class WorkOrderTypeFormViewController extends WorkOrderTypeController {
@@ -31,10 +30,10 @@ class WorkOrderTypeFormViewController extends WorkOrderTypeController {
 
         let self = this;
 
-        $scope.$on( 'RECORD_CHANGED', function ( event, arg ) {
+        $scope.$on( 'RECORD_CHANGED', function ( ) {
             self.record = angular.copy(self.domain.currentSelectedRecord);
         } );
-        $scope.$on( 'SAVE_DATA', function ( event, arg ) {
+        $scope.$on( 'SAVE_DATA', function ( ) {
             if(self.record.workOrderType && self.record.workOrderType != ""){
                 self.saveData(self.record);
             }else{
@@ -42,10 +41,10 @@ class WorkOrderTypeFormViewController extends WorkOrderTypeController {
                 angular.element('#warningMess').modal('show');
             }
         } );
-        $scope.$on( 'CANCEL_DATA', function ( event, arg ) {
+        $scope.$on( 'CANCEL_DATA', function ( ) {
             self.record = angular.copy(self.domain.currentSelectedRecord);
         } );
-        $scope.$on( 'CREATE_DATA', function ( event, arg ) {
+        $scope.$on( 'CREATE_DATA', function ( ) {
             self.record = [];
             self.record = {
                 businessUnit: self.userData.businessUnit,
@@ -54,11 +53,11 @@ class WorkOrderTypeFormViewController extends WorkOrderTypeController {
                 updateUidOnReassign: "F",
             }
         } );
-        $scope.$on( 'DELETE_DATA', function ( event, arg ) {
+        $scope.$on( 'DELETE_DATA', function ( ) {
             self.record = angular.copy(self.domain.currentSelectedRecord);
         } );
         
-        $scope.$on( '$stateChangeStart', function ( event, toState, toParams, fromState, fromParams ) {
+        $scope.$on( '$stateChangeStart', function ( event ) {
             if ( self.domain.recordEdited ) {
                 event.preventDefault();
                 self.scope.$emit("SET_WARNING_MESS",self.vari[0].SAVE_DATA_WARNING);

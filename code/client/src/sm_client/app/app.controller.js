@@ -2509,16 +2509,16 @@ class AppController extends ComponentController {
                                         "accessType": this.userData.menuAccessMap["NCfrmGDispCodes188"] ? this.userData.menuAccessMap["NCfrmGDispCodes188"].accessType : "N"
                                     },
                                     {
-                                        "isVisible": this.userCanViewPage('NCtsClosure349'),
+                                        "isVisible": this.userCanViewPage('NCfrmNcCloseCmnts188'),
                                         "name": lang.STANDARD_CLOSURE,
                                         "url": "app.codemaintenance.standardclosure.standardclosurequery",
-                                        "accessType": this.userData.menuAccessMap["NCtsClosure349"] ? this.userData.menuAccessMap["NCtsClosure349"].accessType : "N"
+                                        "accessType": this.userData.menuAccessMap["NCfrmNcCloseCmnts188"] ? this.userData.menuAccessMap["NCfrmNcCloseCmnts188"].accessType : "N"
                                     },
                                     {
-                                        "isVisible": this.userCanViewPage('NCtsDisposition349'),
+                                        "isVisible": this.userCanViewPage('NCfrmNcDispCmnts188'),
                                         "name": lang.STANDARD_DISPOSITION,
                                         "url": "app.codemaintenance.standarddisposition.standarddispositionquery",
-                                        "accessType": this.userData.menuAccessMap["NCtsDisposition349"] ? this.userData.menuAccessMap["NCtsDisposition349"].accessType : "N"
+                                        "accessType": this.userData.menuAccessMap["NCfrmNcDispCmnts188"] ? this.userData.menuAccessMap["NCfrmNcDispCmnts188"].accessType : "N"
                                     },
                                     {
                                         "isVisible": this.userCanViewPage('NCfrmGItemMaster188'),
