@@ -5348,5 +5348,6 @@ DATE_LOCKED = Date Locked
 LOCK_STATUS = Lock Status
 LOCKED_FOR_OFFLINE = Locked For Offline
 LOCK_VALUE = Lock Value
-DISPOSITION_TASK_INSTRUCTIONS = Disposition Task Instructions
+FIND_SUBSCRIPTION_IDENTIFIER = Find Subscription Identifier
+TIP_DEFAULT = TIP DefaultDISPOSITION_TASK_INSTRUCTIONS = Disposition Task Instructions
 UPDATE_UID_ON_REASSIGN = Update UID on Reassign

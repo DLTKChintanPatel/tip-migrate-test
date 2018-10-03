@@ -1,4 +1,4 @@
-// LINT_TAG 1BF7665C5353DBF29771D63BE7DF8C4AB31AF7EBEFBD77DA7490EF252E9C6435
+// LINT_TAG 7D75D731669BECB94D5FF664D1CFB162AAAE71524695F4EF062750B80FCCD57E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -99,6 +99,8 @@ import com.tiptech.tipqaservices.dto.RecordLockFindFormRequestDTO;
 import com.tiptech.tipqaservices.dto.RecordLockFindFormResponseDTO;
 import com.tiptech.tipqaservices.dto.SecurityGroupFindFormRequestDTO;
 import com.tiptech.tipqaservices.dto.SecurityGroupFindFormResponseDTO;
+import com.tiptech.tipqaservices.dto.SubscriptionIdentFindFormRequestDTO;
+import com.tiptech.tipqaservices.dto.SubscriptionIdentFindFormResponseDTO;
 import com.tiptech.tipqaservices.dto.WorkShiftFindFormRequestDTO;
 import com.tiptech.tipqaservices.dto.WorkShiftFindFormResponseDTO;
 import com.tiptech.tipqaservices.service.FactoryService;
@@ -908,6 +910,19 @@ public class LookupController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new RecordLockFindFormResponseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/find/subscriptionIdent", method = RequestMethod.PUT)
+    public SubscriptionIdentFindFormResponseDTO findSubscriptionIdents(@RequestBody SubscriptionIdentFindFormRequestDTO request) {
+        SubscriptionIdentFindFormResponseDTO response = null;
+        try {
+            response = lookupService.getSubscriptionIdents(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new SubscriptionIdentFindFormResponseDTO();
             response.setMessage(e.getMessage());
         }
         return response;
