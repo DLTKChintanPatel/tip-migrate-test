@@ -1,4 +1,4 @@
-// LINT_TAG 6F3BA919AB8FB4E963A157845BA16F1BFE53B32EB6C38D94E740541023F8C46E
+// LINT_TAG 27CB4D5053AF40CF3A11EBF530163C8086A5EA8D8C9F265CCC26C6303F1F692C
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -9,7 +9,6 @@ import com.tiptech.tipqadatamodel.domain.AcIdSecgrpRel;
 import com.tiptech.tipqadatamodel.domain.AcIds;
 import com.tiptech.tipqadatamodel.domain.AcIdsBum;
 import com.tiptech.tipqadatamodel.domain.AcPersonnelTitle;
-import com.tiptech.tipqadatamodel.domain.CodeMaintenanceDepartmentListResponseDTO;
 import com.tiptech.tipqadatamodel.domain.GCountryCode;
 import com.tiptech.tipqadatamodel.domain.GCustomer;
 import com.tiptech.tipqadatamodel.domain.GDepartments;
@@ -18,9 +17,6 @@ import com.tiptech.tipqadatamodel.dto.AcIdsDTO;
 import com.tiptech.tipqadatamodel.dto.CurrentBusinessUnitDTO;
 
 import com.tiptech.tipqadatamodel.domain.GProjectIdRelAudit;
-import com.tiptech.tipqadatamodel.domain.SaveCodeMaintenanceDepartmentListRequestDTO;
-import com.tiptech.tipqadatamodel.domain.SaveCodeMaintenanceDepartmentListResponseDTO;
-import com.tiptech.tipqadatamodel.dto.CodeMaintenanceDepartmentListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.LoginIdDTO;
 import com.tiptech.tipqadatamodel.dto.LoginIdExportLicenseDTO;
 import com.tiptech.tipqadatamodel.dto.LoginIdMassUpdateRequestDTO;
@@ -487,30 +483,5 @@ public class AccessControlService {
         String allowOrDeny = request.getAllowOrDeny();
 
         accessControlDAO.allowOrDenyProjects(projects, allowOrDeny);
-    }
-    
-    public CodeMaintenanceDepartmentListResponseDTO getDepartmentList(CodeMaintenanceDepartmentListRequestDTO request) {
-        CodeMaintenanceDepartmentListResponseDTO response = new CodeMaintenanceDepartmentListResponseDTO();
-        List<String> businessUnitList = null;
-        if(request.isIncludeChild()){
-            businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
-        } else {
-            businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
-        }
-        
-        List<GDepartments> departmentList = accessControlDAO.getDepartmentList(businessUnitList, request);
-        response.setDepartmentList(departmentList);
-        
-        return response;
-    }
-    
-    public SaveCodeMaintenanceDepartmentListResponseDTO saveOrUpdateDepartmentRecord(SaveCodeMaintenanceDepartmentListRequestDTO request) throws Exception {
-        SaveCodeMaintenanceDepartmentListResponseDTO response = new SaveCodeMaintenanceDepartmentListResponseDTO();
-        GDepartments departmentRecord = accessControlDAO.saveOrUpdateDepartmentRecord(request.getDepartmentRecord(), request.isIsNew());
-        if(request.isIsNew()){
-            departmentRecord.setGDepartmentsPk(departmentRecord.getGDepartmentsPk() + 1);
-        }
-        response.setDepartmentRecord(departmentRecord);
-        return response;
     }
 }

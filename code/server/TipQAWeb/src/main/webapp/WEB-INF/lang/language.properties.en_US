@@ -5340,3 +5340,4 @@ INVALID_CAUSE_CODE = Please enter valid Cause Code before continuing.
 PLEASE_ENTER_CAUSE_CODE = Please Enter Cause Code.
 INCLUDE_CHILD_BU = Include Child BU
 ALLOW_DEPARTMENT_NUMBER_TO_BE_AVAILABLE_ON_THE_DM_VIEWER_QUERY_DROPDOWN_SELECTIONS_WHEN_THE_USER_IS_NOT_LOGGED_IN = Allow Department Number to be available on the DM Viewer Query dropdown selections when the user is not logged in
+DUPLICATE_DEPARTMENT_NUMBER = A duplicate Active or Inactive Department Number record exists. Please re-enter.

@@ -1,4 +1,4 @@
-// LINT_TAG 9AB65C05651799DF10B2C055E2710168630BA8874E8D1CCFC27EAEC8CE334246
+// LINT_TAG 5B79D659553795445EA924741D6A4606060CB21948CB9761F4B0C4B93810CC07
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,7 +6,11 @@
  */
 package com.tiptech.tipqaweb.controller.codemaintenance;
 
+import com.tiptech.tipqadatamodel.domain.CodeMaintenanceDepartmentListResponseDTO;
+import com.tiptech.tipqadatamodel.domain.SaveCodeMaintenanceDepartmentListRequestDTO;
+import com.tiptech.tipqadatamodel.domain.SaveCodeMaintenanceDepartmentListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CauseCodeListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CodeMaintenanceDepartmentListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ComplaintCodeListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ComplaintCodeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ComplaintCodeUpdateRequestDTO;
@@ -42,6 +46,7 @@ import com.tiptech.tipqadatamodel.dto.WorkOrderTypeListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderTypeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderTypeUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderTypeUpdateResponseDTO;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.BinLocationListRequestDTO;
 import com.tiptech.tipqaservices.dto.BinLocationListResponseDTO;
 import com.tiptech.tipqaservices.dto.BinLocationUpdateRequestDTO;
@@ -474,6 +479,34 @@ public class CommonCodeMaintController {
             response = new ProgramCodeUpdateResponseDTO();
             response.setMessage(e.getMessage());
             return response;
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/cm/getDepartmentListForCodeMaintenance", method = RequestMethod.PUT)
+    public CodeMaintenanceDepartmentListResponseDTO getDepartmentListForCodeMaintenance(@RequestBody CodeMaintenanceDepartmentListRequestDTO request) {
+        CodeMaintenanceDepartmentListResponseDTO response = null;
+        try {
+            response = commonCodeMaintService.getDepartmentList(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new CodeMaintenanceDepartmentListResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/cm/saveOrUpdateDepartmentListForCodeMaintenance", method = RequestMethod.PUT)
+    public SaveCodeMaintenanceDepartmentListResponseDTO saveOrUpdateDepartmentListForCodeMaintenance(@RequestBody SaveCodeMaintenanceDepartmentListRequestDTO request) {
+        SaveCodeMaintenanceDepartmentListResponseDTO response = null;
+        try {
+            response = commonCodeMaintService.saveOrUpdateDepartmentRecord(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new SaveCodeMaintenanceDepartmentListResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;
     }

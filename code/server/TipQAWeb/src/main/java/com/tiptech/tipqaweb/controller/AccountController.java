@@ -1,11 +1,7 @@
-// LINT_TAG 7500ECE603D7CF075AC5679DADA103F8033BD7D2539826F491AE441D70BEB27F
+// LINT_TAG D1D85F8FD8C41C80BE9BF3603CDE83154B178089CADB9CDA269140CCE6126EDA
 package com.tiptech.tipqaweb.controller;
 
-import com.tiptech.tipqadatamodel.domain.CodeMaintenanceDepartmentListResponseDTO;
-import com.tiptech.tipqadatamodel.domain.SaveCodeMaintenanceDepartmentListRequestDTO;
-import com.tiptech.tipqadatamodel.domain.SaveCodeMaintenanceDepartmentListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
-import com.tiptech.tipqadatamodel.dto.CodeMaintenanceDepartmentListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.LoginIdMassUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.LoginIdQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.LoginIdQueryResponseDTO;
@@ -446,34 +442,6 @@ public class AccountController {
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
 
-        return response;
-    }
-    
-    @RequestMapping(value = "/getDepartmentListForCodeMaintenance", method = RequestMethod.PUT)
-    public CodeMaintenanceDepartmentListResponseDTO getDepartmentListForCodeMaintenance(@RequestBody CodeMaintenanceDepartmentListRequestDTO request) {
-        CodeMaintenanceDepartmentListResponseDTO response = null;
-        try {
-            response = accessControlService.getDepartmentList(request);
-        } catch (Exception e) {
-            logger.error(e.getMessage(), e);
-            response = new CodeMaintenanceDepartmentListResponseDTO();
-            response.setMessage(e.getMessage());
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-        }
-        return response;
-    }
-    
-    @RequestMapping(value = "/saveOrUpdateDepartmentListForCodeMaintenance", method = RequestMethod.PUT)
-    public SaveCodeMaintenanceDepartmentListResponseDTO saveOrUpdateDepartmentListForCodeMaintenance(@RequestBody SaveCodeMaintenanceDepartmentListRequestDTO request) {
-        SaveCodeMaintenanceDepartmentListResponseDTO response = null;
-        try {
-            response = accessControlService.saveOrUpdateDepartmentRecord(request);
-        } catch (Exception e) {
-            logger.error(e.getMessage(), e);
-            response = new SaveCodeMaintenanceDepartmentListResponseDTO();
-            response.setMessage(e.getMessage());
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-        }
         return response;
     }
 }

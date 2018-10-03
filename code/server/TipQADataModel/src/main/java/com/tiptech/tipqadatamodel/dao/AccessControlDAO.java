@@ -1,4 +1,4 @@
-// LINT_TAG C03388ADEEB8945B0114D0F83AAB630502FD9A32D84710F135A92FA9D077EAB5
+// LINT_TAG 80ED2466C0E32B5FB56F3CC2F21715C9C0C60B0DC472EA1588B9E038A061E9BF
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcIdSupplierRel;
@@ -22,7 +22,6 @@ import com.tiptech.tipqadatamodel.domain.AcIdsBumExt;
 import com.tiptech.tipqadatamodel.domain.GContract;
 import com.tiptech.tipqadatamodel.domain.GProjectIdRel;
 import com.tiptech.tipqadatamodel.domain.GProjectIdRelAudit;
-import com.tiptech.tipqadatamodel.dto.CodeMaintenanceDepartmentListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.LoginIdDTO;
 import com.tiptech.tipqadatamodel.dto.LoginIdExportLicenseDTO;
 import com.tiptech.tipqadatamodel.dto.LoginIdMassUpdateRequestDTO;
@@ -1190,63 +1189,4 @@ public class AccessControlDAO extends BaseDAO {
         }
     }
     
-    public List<GDepartments> getDepartmentList(List<String> businessUnitList, CodeMaintenanceDepartmentListRequestDTO req){
-        Session session = sessionFactory.getCurrentSession();
-        
-        Criteria cr = session.createCriteria(GDepartments.class);
-        
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
-        cr.add(Restrictions.eq("RStatus", req.getrStatus()));
-        
-        if(!StringHelper.isNullorEmpty(req.getDeptCode())){
-            if(req.getDeptCode().contains("%") || req.getDeptCode().contains("_")){
-                cr.add(Restrictions.like("deptCode", req.getDeptCode()));
-            } else {
-                cr.add(Restrictions.eq("deptCode", req.getDeptCode()));
-            }
-        }
-        if(!StringHelper.isNullorEmpty(req.getDeptName())){
-            if(req.getDeptName().contains("%") || req.getDeptName().contains("_")){
-                cr.add(Restrictions.like("deptName", req.getDeptName()));
-            }else{
-                cr.add(Restrictions.eq("deptName", req.getDeptName()));
-            }
-        }
-        
-        if(!StringHelper.isNullorEmpty(req.getDeptNumber())){
-            if(req.getDeptNumber().contains("%") || req.getDeptNumber().contains("_")){
-                cr.add(Restrictions.like("deptNumber", req.getDeptNumber()));
-            }else{
-                cr.add(Restrictions.eq("deptNumber", req.getDeptNumber()));
-            } 
-        }
-        
-        List<GDepartments> departmentList = cr.list();
-        
-        return departmentList;
-    }
-    
-    public GDepartments saveOrUpdateDepartmentRecord(GDepartments record, boolean isNew) throws Exception{
-        Transaction tx = null;
-        Session session = sessionFactory.openSession();
-        try {
-            tx = session.beginTransaction();
-            tx.setTimeout(1000);
-            if(isNew){
-                session.save(record);
-            } else {
-                session.update(record);
-            }
-            tx.commit();
-            session.close();
-        } catch (Exception e) {
-            if ( tx != null ) {
-                tx.rollback();
-            }
-            throw e;
-        } finally {
-            session.close();
-        }
-        return record;
-    }
 }
