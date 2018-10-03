@@ -1,4 +1,4 @@
-// LINT_TAG 87DAEF50EB0A627EE2555C596739490C6240564FE1848E8341903E67718D61B0
+// LINT_TAG 939220F88C57782244D297E4004191197074492C72B476D03CB16F56EC9DC4A6
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2746,6 +2746,10 @@ class DataService {
 
     findSecurityGroupList ( params ) {
         return this.doPut( 'find/securityGroup', params );
+    }
+
+    findRecordLockList ( params ) {
+        return this.doPut( 'find/recordLock', params );
     }
 
     //PwAdmins
