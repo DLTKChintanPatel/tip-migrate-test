@@ -1,4 +1,4 @@
-// LINT_TAG A39434CB2AF2F0899E95100A5E5EAC202DBE6444466EE5A8DFC4BDA3894D13C7
+// LINT_TAG CBBDE1CBEB30578AE0084B68DB83EBD95259648A087462B84D97C24C21C29850
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../components.controller';
@@ -14,7 +14,7 @@ class LoginIdController extends ComponentController {
         this.loginIdService = loginIdService;
         this.vari = this.dataService.returnLanguage();
         this.domain.isScreenReadOnly = false;
-        
+
         if ( !this.vari ) {
             this.initLanguage( $timeout );
         }
@@ -50,11 +50,11 @@ class LoginIdController extends ComponentController {
             let params = {
                 loginid: this.domain.currentSelectedLoginIdRecord.loginid
             }
-    
+
             let self = this;
             this.loginIdService.getLoginIdData(params).then(data => {
                 if(data.message) {
-    
+
                 } else {
                     self.domain.currentSelectedLoginIdDetail = data.acIds;
                     self.convertLoginIdDetailsData(self);
@@ -152,7 +152,8 @@ class LoginIdController extends ComponentController {
     }
 
     saveData() {
-        if(this.domain.loginIdDataModified || this.domain.currentBusinessUnitDataModified) {
+        const hasSecurityGroup = this.domain.securityGroupGridData && this.domain.securityGroupGridData.length;
+        if(hasSecurityGroup && (this.domain.loginIdDataModified || this.domain.currentBusinessUnitDataModified)) {
             this.saveLoginIdData();
         }
         this.Scope.$broadcast('LOGIN_ID_SAVE_CHANGES');
@@ -284,7 +285,7 @@ class LoginIdController extends ComponentController {
                         }
                         this.domain.currentSelectedLoginIdRecord = this.domain.loginIdGridData[rowIndex];
                     }
-                } 
+                }
             }
             if ( this.domain.currentLoginIdGridResults && this.domain.currentLoginIdGridResults.length > 0 ) {
                 let rowIndex = this.domain.currentLoginIdGridResults.indexOf( this.domain.currentSelectedLoginIdRecord );
@@ -292,8 +293,8 @@ class LoginIdController extends ComponentController {
                     if ( this.domain.currentSelectedLoginIdDetail.rstatus != this.domain.currentLoginIdRStatus ) {
                         this.domain.currentLoginIdGridResults.splice( rowIndex, 1 );
                     }
-                } 
-            } 
+                }
+            }
         }
     }
 
@@ -413,7 +414,9 @@ class LoginIdController extends ComponentController {
             case "stateChange":
                 super.cleanup();
                 $log.info( "goingtostate=", super.getGoingToState() );
-                 if ( this.checkGoingToStateToSaveModifiedData() && this.domain.isEditMode ) {
+                const shouldPreventStateChange =  (this.checkGoingToStateToSaveModifiedData() && this.domain.isEditMode) ||
+                    !(this.domain.isCreatingNew && goingToState === "app.accesscontrol.loginid.loginidsupplieraccess");
+                if ( shouldPreventStateChange ) {
                     event.preventDefault();
                     this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     angular.element( '#loginIdModal' ).modal( 'show' );

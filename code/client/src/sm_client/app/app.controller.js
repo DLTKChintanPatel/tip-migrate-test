@@ -1,4 +1,4 @@
-// LINT_TAG D8ACCC2CC19D0C59D442A0597D4A94D69ABDE7DE019C93828F537141F4B58D84
+// LINT_TAG 747B88DA2D9AA1BBE3765ED81FE3E0712A0E2CE5EFF8C99E4C39D7A05003F4EA
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -202,8 +202,8 @@ class AppController extends ComponentController {
             }
         };
         this.waitForUserData();
-        
-        $scope.$on('BUSINESS_UNIT_CHANGED', function(event,arg){
+
+        $scope.$on('BUSINESS_UNIT_CHANGED', function (event, arg) {
             self.userData = self.dataService.getUser().getUserData();
         });
         // TODO - Enable this code
@@ -1806,6 +1806,12 @@ class AppController extends ComponentController {
             "markedFavorite": false,
             "parentID": 0,
             "checkBoxVisible": false
+        }, {
+            "keyId": 5,
+            "menuHeading": lang.CODE_MAINTENANCE,
+            "markedFavorite": false,
+            "parentID": 3,
+            "checkBoxVisible": false
         }];
     }
 
@@ -2530,7 +2536,7 @@ class AppController extends ComponentController {
                                         "isVisible": this.userCanViewPage('NCfrmGItemMaster188'),
                                         "name": "Item Master",
                                         "url": "app.itemmaster.itemmasterquery",
-                                        "accessType":  this.userData.menuAccessMap["NCfrmGItemMaster188"]? this.userData.menuAccessMap["NCfrmGItemMaster188"].accessType : "N"
+                                        "accessType": this.userData.menuAccessMap["NCfrmGItemMaster188"] ? this.userData.menuAccessMap["NCfrmGItemMaster188"].accessType : "N"
                                     },
                                     {
                                         "isVisible": this.userCanViewPage('NCfrmNcTaskCode188'),
@@ -2699,10 +2705,34 @@ class AppController extends ComponentController {
                         ]
                     },
                     {
-                        "menuName": "Reports"//TODO: need to cahange as lang.Server_Menu_Key_Name
+                        "menuName": "Reports" //TODO: need to cahange as lang.Server_Menu_Key_Name
                     },
                     {
-                        "menuName": lang.ADMINISTRATION
+                        "menuName": lang.ADMINISTRATION,
+                        "ul": [{
+                            "name": lang.CODE_MAINTENANCE,
+                            "li": [{
+                                    "name": lang.DEPARTMENT,
+                                    "url": "app.codemaintenance.department.departmentquery",
+                                    "isVisible": this.userCanViewPage('ACfrmGDepartments330'),
+                                },
+                                {
+                                    "name": lang.SUBSCRIPTION_IDENTIFIER,
+                                    "url": "app.codemaintenance.subscriptionidentifier.subscriptionidentifierquery",
+                                    "isVisible": this.userCanViewPage('ACfrmGSubscriptionIdent330'),
+                                },
+                                {
+                                    "name": lang.WORK_SHIFT,
+                                    "url": "app.codemaintenance.workshift.workshiftquery",
+                                    "isVisible": this.userCanViewPage('ACfrmGWorkShift330'),
+                                },
+                                {
+                                    "name": lang.TITLE_OCCUPATION,
+                                    "url": "app.codemaintenance.titleoccupation.titleoccupationquery",
+                                    "isVisible": true
+                                }
+                            ]
+                        }]
                     },
                     {
                         "menuName": lang.SET_UP

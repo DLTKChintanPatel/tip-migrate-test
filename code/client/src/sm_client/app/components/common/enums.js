@@ -1,4 +1,4 @@
-// LINT_TAG ABBA6604609A36F596B114CCE8057D251663F7DEDD2761D8AB497195A623479F
+// LINT_TAG 7931D7E26204C9D6107F18BCB56A78E231241623F3186567D08C11F0CD3F9D8F
 'use strict';
 
 class Enums {
@@ -259,6 +259,12 @@ class Enums {
         this.SPECIFIC_INSTRUCTION_AUDIT_TRAIL_CONTAINER = "specificInstructionAuditTrailContainer";
         this.SPECIFIC_INSTRUCTION_AUDIT_TRAIL_GENERIC_NAME = "specificInstructionDetails";
 
+        //Title Occupation
+        this.TITLE_OCCUPATION_LIST_GRID_CONTAINER = "specificInstructionListGridContainer";
+        this.TITLE_OCCUPATION_LIST_GENERIC_NAME = "specificInstructionList";
+        this.TITLE_OCCUPATION_AUDIT_TRAIL_CONTAINER = "specificInstructionAuditTrailContainer";
+        this.TITLE_OCCUPATION_AUDIT_TRAIL_GENERIC_NAME = "specificInstructionDetails";
+
         //LoginId
         this.ACCESS_CONTROL_LOGIN_ID_LIST_GRID_CONTAINER = "accessControlLoginIdListGridContainer";
         this.ACCESS_CONTROL_LOGIN_ID_LIST_GENERIC_NAME = "accessControlLoginIdListGenericName";
@@ -335,6 +341,14 @@ class Enums {
         /** DM VIEWER GRID CONFIG */
         this.DV_LIST_GRID_CONTAINER = "dvListGridContainer";
         this.DV_LIST_GENERIC_NAME = "dvListGenericName";
+
+        // Code Maintenance
+        this.DEPARTMENT_LIST_GRID_CONTAINER = "CodeMaintenanceDepartmentListGridContainer";
+        this.DEPARTMENT_LIST_GENERIC_NAME = "CodeMaintenanceDepartmentList";
+        this.SUBSCRIPTION_IDENTIFIER_LIST_GRID_CONTAINER = "CodeMaintenanceSubscriptionIdentifierGridContainer";
+        this.SUBSCRIPTION_IDENTIFIER_LIST_GENERIC_NAME = "CodeMaintenanceSubscriptionIdentifier";
+        this.WORK_SHIFT_LIST_GRID_CONTAINER = "CodeMaintenanceWorkShiftGridContainer";
+        this.WORK_SHIFT_LIST_GENERIC_NAME = "CodeMaintenanceWorkShift";
     }
 }
 

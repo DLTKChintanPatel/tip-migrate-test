@@ -492,6 +492,10 @@ class QueryBuilderController extends ComponentController {
                             this.currentQueryId = newq.id;
                             this.isDefault = 'T';
                             this.selectQueryId = newq.id;
+                            //Execute default query
+                            if( !eid ) {
+                                this.onChangeOfSavedQueryDropdown();
+                            }
                         }
                     }
                 }
@@ -1090,6 +1094,13 @@ class QueryBuilderController extends ComponentController {
     }
 
     saveQuery() {
+
+        if ( !this.newQuery.name ) {
+            this.warningMessage = this.vari[0].QUERY_NAME_IS_BLANK;
+            angular.element('#warningMess').modal('show');
+            return;
+        }
+
         let equery = this.getSavedQueryByName(this.newQuery.name);
 
         if ( equery && this.newQuery.id != equery.id ) {
