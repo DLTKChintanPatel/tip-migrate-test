@@ -1,4 +1,4 @@
-// LINT_TAG 1845B368B1F2D126BE393AE4E612DF885250CB6B2E020514C41E22FCB206BEB5
+// LINT_TAG D2A5CB81E0DE4E34F771ADC25D95321E2CFE99EE606CA96229D07F82C17E48CA
 'use strict';
 import $log from 'hlog';
 import LoginIdController from '../loginId.controller';
@@ -50,10 +50,7 @@ class loginIdSupplierAccessController extends LoginIdController {
             }
         });
 
-        $scope.$on('LOGIN_ID_SAVE_CHANGES', () => {
-            //TODO !!! WHere is the code to call /saveOrUpdateLoginIdSupplierAccess in the server side
-            this.handleChanges.bind(this);
-        });
+        $scope.$on('LOGIN_ID_SAVE_CHANGES', this.handleChanges.bind(this));
 
         this.mapSource = new DevExpress.data.DataSource({
             store: this.loginIdSupplierAccessGridData.slice(),
