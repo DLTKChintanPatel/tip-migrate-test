@@ -1,4 +1,4 @@
-// LINT_TAG 546A3A03A1B8A28DE90A4A8FADCBA71799B2148D1A69F84D9BDABF25662A8979
+// LINT_TAG 7C0DA169A553488DC47427D872BED2AF79CDF6EE8BEA3B4586F607630E199CFA
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -964,14 +964,18 @@ class NonconformanceController extends ComponentController {
 
     getFilteredNcSubscriptionData () {
         let dataGrid = getGridInstance(this.ncSubscriptionGridContainer);
-        let filterExpr = dataGrid.getCombinedFilter();
-        let sortColumn = dataGrid.columnOption("sortIndex:0") || { dataField: "" };
-
-        let query = dx.data.query(this.ncSubscriptionGridData);
-        if(filterExpr) {
-            query = query.filter(filterExpr);
+        if( dataGrid ) {
+            let filterExpr = dataGrid.getCombinedFilter();
+            let sortColumn = dataGrid.columnOption("sortIndex:0") || { dataField: "" };
+    
+            let query = dx.data.query(this.ncSubscriptionGridData);
+            if(filterExpr) {
+                query = query.filter(filterExpr);
+            }
+            return query.sortBy(sortColumn.dataField, sortColumn.sortOrder == "desc").toArray();
+        } else {
+            return [];
         }
-        return query.sortBy(sortColumn.dataField, sortColumn.sortOrder == "desc").toArray();
     }
 
     getNcSubscriptionGridConfig () {
@@ -1130,16 +1134,20 @@ class NonconformanceController extends ComponentController {
         if (!this.ncSubscriptionModified && (this.domain.getPwadmin().allowSubscribeOwnLogin === 'T' ||
                                              this.domain.getPwadmin().allowSubscribeAllLogin === 'T')) {
             let dataGrid = getGridInstance(this.ncSubscriptionGridContainer);
-            let keys = dataGrid.getSelectedRowKeys();
-            if(keys.length > 0) {
-                if(this.domain.getPwadmin().allowSubscribeOwnLogin === 'T') {
-                    let index = dataGrid.getRowIndexByKey(keys[0]);
-                    let row = this.getFilteredNcSubscriptionData()[index];
-                    if (row) {
-                        return row.loginId === this.userData.loginId;
+            if( dataGrid ) {
+                let keys = dataGrid.getSelectedRowKeys();
+                if(keys.length > 0) {
+                    if(this.domain.getPwadmin().allowSubscribeOwnLogin === 'T') {
+                        let index = dataGrid.getRowIndexByKey(keys[0]);
+                        let row = this.getFilteredNcSubscriptionData()[index];
+                        if (row) {
+                            return row.loginId === this.userData.loginId;
+                        }
+                    } else {
+                        return this.domain.getPwadmin().allowSubscribeAllLogin === 'T';
                     }
                 } else {
-                    return this.domain.getPwadmin().allowSubscribeAllLogin === 'T';
+                    return false;
                 }
             } else {
                 return false;
@@ -1461,21 +1469,30 @@ class NonconformanceController extends ComponentController {
 
     allowKeyDataFirst () {
         let dataGrid = getGridInstance(this.keyDataGridContainer);
-        let keys = dataGrid.getSelectedRowKeys();
-        if(keys.length > 0) {
-            let index = dataGrid.getRowIndexByKey(keys[0]);
-            return index > 0;
+        if( dataGrid ) {
+            let keys = dataGrid.getSelectedRowKeys();
+            if(keys.length > 0) {
+                let index = dataGrid.getRowIndexByKey(keys[0]);
+                return index > 0;
+            } else {
+                return this.getFilteredKeyDataGridData().length > 0;
+            }
         } else {
-            return this.getFilteredKeyDataGridData().length > 0;
+            return false;
         }
+        
     }
 
     allowKeyDataPrev () {
         let dataGrid = getGridInstance(this.keyDataGridContainer);
-        let keys = dataGrid.getSelectedRowKeys();
-        if(keys.length > 0) {
-            let index = dataGrid.getRowIndexByKey(keys[0]);
-            return index > 0;
+        if( dataGrid ) {
+            let keys = dataGrid.getSelectedRowKeys();
+            if(keys.length > 0) {
+                let index = dataGrid.getRowIndexByKey(keys[0]);
+                return index > 0;
+            } else {
+                return false;
+            }
         } else {
             return false;
         }
@@ -1483,10 +1500,14 @@ class NonconformanceController extends ComponentController {
     
     allowKeyDataNext () {
         let dataGrid = getGridInstance(this.keyDataGridContainer);
-        let keys = dataGrid.getSelectedRowKeys();
-        if(keys.length > 0) {
-            let index = dataGrid.getRowIndexByKey(keys[0]);
-            return index < this.getFilteredKeyDataGridData().length - 1;
+        if( dataGrid ) {
+            let keys = dataGrid.getSelectedRowKeys();
+            if(keys.length > 0) {
+                let index = dataGrid.getRowIndexByKey(keys[0]);
+                return index < this.getFilteredKeyDataGridData().length - 1;
+            } else {
+                return false;
+            }
         } else {
             return false;
         }
@@ -1494,12 +1515,16 @@ class NonconformanceController extends ComponentController {
 
     allowKeyDataLast () {
         let dataGrid = getGridInstance(this.keyDataGridContainer);
-        let keys = dataGrid.getSelectedRowKeys();
-        if(keys.length > 0) {
-            let index = dataGrid.getRowIndexByKey(keys[0]);
-            return index < this.getFilteredKeyDataGridData().length - 1;
+        if( dataGrid ) {
+            let keys = dataGrid.getSelectedRowKeys();
+            if(keys.length > 0) {
+                let index = dataGrid.getRowIndexByKey(keys[0]);
+                return index < this.getFilteredKeyDataGridData().length - 1;
+            } else {
+                return this.getFilteredKeyDataGridData().length > 0;
+            }
         } else {
-            return this.getFilteredKeyDataGridData().length > 0;
+            return false;
         }
     }
 

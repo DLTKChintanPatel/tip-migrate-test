@@ -1,4 +1,4 @@
-// LINT_TAG DA467773F9A7371A900D340D846AA73F26F96E4DFDE2D60D24582C6539B74B72
+// LINT_TAG 5D007CCDA708E35A19E0DB15CA339F1B55F6554866384DAF4B7C817D54DD8144
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -492,6 +492,10 @@ class QueryBuilderController extends ComponentController {
                             this.currentQueryId = newq.id;
                             this.isDefault = 'T';
                             this.selectQueryId = newq.id;
+                            //Execute default query
+                            if( !eid ) {
+                                this.onChangeOfSavedQueryDropdown();
+                            }
                         }
                     }
                 }
@@ -1090,6 +1094,13 @@ class QueryBuilderController extends ComponentController {
     }
 
     saveQuery() {
+
+        if ( !this.newQuery.name ) {
+            this.warningMessage = this.vari[0].QUERY_NAME_IS_BLANK;
+            angular.element('#warningMess').modal('show');
+            return;
+        }
+
         let equery = this.getSavedQueryByName(this.newQuery.name);
 
         if ( equery && this.newQuery.id != equery.id ) {

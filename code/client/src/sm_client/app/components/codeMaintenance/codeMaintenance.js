@@ -1,4 +1,4 @@
-// LINT_TAG 160AA183258660C1FD99771FAC55F6869CF9B2CE67D2C02EE656137007F56B9
+// LINT_TAG C95E0C545E284DF7541B6BD893B67CC67316E98B1B8127E6D6F395D14AB41742
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -29,6 +29,9 @@ import complaintCode from './complaintCode/complaintCode';
 import workCenter from './workCenter/workCenter';
 import workOrderType from './workOrderType/workOrderType';
 import programCode from './programCode/programCode';
+import department from './department/department';
+import subscriptionIdentifier from './subscriptionIdentifier/subscriptionIdentifier';
+import workShift from './workShift/workShift';
 import 'angular-ui-sortable';
 
 let codemaintenance = angular.module('app.codemaintenance', [
@@ -54,6 +57,9 @@ let codemaintenance = angular.module('app.codemaintenance', [
         workCenter.name,
         workOrderType.name,
         programCode.name,
+        department.name,
+        subscriptionIdentifier.name,
+        workShift.name
 ])
     .config(($stateProvider, $urlRouterProvider) => {
         $urlRouterProvider.otherwise('/');

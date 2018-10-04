@@ -1,4 +1,4 @@
-// LINT_TAG D8ACCC2CC19D0C59D442A0597D4A94D69ABDE7DE019C93828F537141F4B58D84
+// LINT_TAG 7702531C5017B10F7D4E6EEAC14101A55AB91BC8047F0D5CCE538DBC49E7DD0D
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2699,10 +2699,29 @@ class AppController extends ComponentController {
                         ]
                     },
                     {
-                        "menuName": "Reports"//TODO: need to cahange as lang.Server_Menu_Key_Name
+                        "menuName": "Reports" //TODO: need to cahange as lang.Server_Menu_Key_Name
                     },
                     {
-                        "menuName": lang.ADMINISTRATION
+                        "menuName": lang.ADMINISTRATION,
+                        "ul": [{
+                            "name": lang.CODE_MAINTENANCE,
+                            "li": [{
+                                    "name": lang.DEPARTMENT,
+                                    "url": "app.codemaintenance.department.departmentquery",
+                                    "isVisible": this.userCanViewPage('ACfrmGDepartments330'),
+                                },
+                                {
+                                    "name": lang.SUBSCRIPTION_IDENTIFIER,
+                                    "url": "app.codemaintenance.subscriptionidentifier.subscriptionidentifierquery",
+                                    "isVisible": this.userCanViewPage('ACfrmGSubscriptionIdent330'),
+                                },
+                                {
+                                    "name": lang.WORK_SHIFT,
+                                    "url": "app.codemaintenance.workshift.workshiftquery",
+                                    "isVisible": this.userCanViewPage('ACfrmGWorkShift330'),
+                                }
+                            ]
+                        }]
                     },
                     {
                         "menuName": lang.SET_UP
