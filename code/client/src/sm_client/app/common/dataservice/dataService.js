@@ -1,4 +1,4 @@
-// LINT_TAG E785B869D04FAAF72094DF6C0791010EA0CCE92071A2E36BF6D9CEEA693A006
+// LINT_TAG 569F21C5FD7C92C2BB35865739D26840A73CE996C50A019A2C52245C9D6CFFD5
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4041,6 +4041,14 @@ class DataService {
 
     saveOrUpdateWorkShiftForCodeMaintenance(params) {
         return this.doPut('cm/saveOrUpdateWorkShiftForCodeMaintenance', params);
+    }
+
+    getCountryCodeQueryResult(params) {
+        return this.doPut("cm/getCountryCodeQueryResult", params);
+    }
+
+    saveOrUpdateCountryCode(params) {
+        return this.doPut("cm/saveOrUpdateCountryCode", params);
     }
 
     static factory ( $q, $http, restService ) {

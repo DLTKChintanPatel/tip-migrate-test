@@ -1,4 +1,4 @@
-// LINT_TAG 680CCDFF194EB2C62DD89029583ECA525ECE1EAA3570D3E5922FF250C4F43003
+// LINT_TAG 87278ED5D027FA250911E16706BD161F4DBAA3F668C9C310393FA890FE2C734B
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2718,7 +2718,15 @@ class AppController extends ComponentController {
                                 "isVisible": true
                             }]
                             },
+                            {
                             "name": lang.CODE_MAINTENANCE,
+                            "li": [
+                                {
+                                    "isVisible": this.userCanViewPage('ACfrmAcCountryCode330'),
+                                    "name": lang.COUNTRY_CODE,
+                                    "url": "app.codemaintenance.countrycode.countrycodequery",
+                                },
+                                {
                                     "name": lang.DEPARTMENT,
                                     "url": "app.codemaintenance.department.departmentquery",
                                     "isVisible": this.userCanViewPage('ACfrmGDepartments330'),
@@ -2736,7 +2744,7 @@ class AppController extends ComponentController {
                                 {
                                     "name": lang.TITLE_OCCUPATION,
                                     "url": "app.codemaintenance.titleoccupation.titleoccupationquery",
-                                    "isVisible": true
+                                    "isVisible": this.userCanViewPage('ACfrmAcPersonnelTitle330'),
                                 }
                             ]
                         }]
