@@ -1,4 +1,4 @@
-// LINT_TAG 9E0BE81025D05A882D371B3778ED9FF4994E6372C82A984CF7B8485136EC4D02
+// LINT_TAG 51B57ECF25B562B2AA6F10331550A314647930DC6EA2EC9845C0FD90D3ADC83D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1195,10 +1195,12 @@ public class AuditService {
                             int value3 = c1.getAmResult().getCritCode().compareTo(c2.getAmResult().getCritCode());
                             if (value3 == 0) {
                                 return (new Long(c1.getAmResult().getCritSn()).compareTo(new Long(c2.getAmResult().getCritSn())));
-                            } else
-                                return value3;                
-                        } else
+                            } else {
+                                return value3;
+                            }
+                        } else {
                             return value2;
+                        }
                     }
                     return value1;
                 }

@@ -1,4 +1,4 @@
-// LINT_TAG 6C048CAAEE5D7A820FBFA1067BAA2846DAE1183BAE252AECD0F3176063987345
+// LINT_TAG 23EA1C283B4379295BA30EF92D6F0FC7221BA6851A746137EDF89A1393EA9887
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcIdSupplierRel;
@@ -1028,7 +1028,6 @@ public class AccessControlDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(TmWorkShift.class);
         cr.add(Restrictions.in("businessUnit", businessUnitList));
-        cr.add(Restrictions.eq("RStatus", "A"));
         
         if(!StringHelper.isNullorEmpty(workShift)) {
             if(workShift.contains("%") || workShift.contains("_")) {
@@ -1242,4 +1241,29 @@ public class AccessControlDAO extends BaseDAO {
                 throw new IllegalArgumentException();
         }
     }
+    
+    public TmWorkShift saveOrUpdateWorkShiftRecord(TmWorkShift record, boolean isNew) throws Exception{
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+            if(isNew){
+                session.save(record);
+            } else {
+                session.update(record);
+            }
+            tx.commit();
+            session.close();
+        } catch (Exception e) {
+            if ( tx != null ) {
+                tx.rollback();
+            }
+            throw e;
+        } finally {
+            session.close();
+        }
+        return record;
+    }
+    
 }

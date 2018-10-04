@@ -1,3 +1,4 @@
+// LINT_TAG 2A9ABDA3D4B712262DDEC7A10D88C1634CE3F2428318F06E597B9BE5CB13C76D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -407,7 +408,6 @@ public class AuditDAO extends BaseDAO{
     }
     
     public List<AmAuditToCrit> getAmAuditToCritTab(String businessUnit, String auditTypeCode){
-        StringBuilder sql = new StringBuilder(512);
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(AmAuditToCrit.class);
         cr.add(Restrictions.eq("businessUnit", businessUnit));
@@ -839,7 +839,7 @@ public class AuditDAO extends BaseDAO{
         sql.append(" MAX_SCORE, \n");
         sql.append(" WEIGHT, \n");
         sql.append(" PASS_FAIL_REQUIRED \n");
-        if(!critType.equals("Specific")){ 
+        if(!"Specific".equals(critType)){ 
             sql.append("FROM AM_COMM_CRIT \n");
         }  
         else{ 

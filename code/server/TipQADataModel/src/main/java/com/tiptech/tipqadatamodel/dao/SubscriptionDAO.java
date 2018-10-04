@@ -1,4 +1,4 @@
-// LINT_TAG 19BF19D9DFD54FBA5C220653A8009DE1EFFBD55D3EB2A322B91C1114A1540548
+// LINT_TAG 86391F39A966232B04B47C9CEAE7C5CB5454D1C0248B710E3B077F90F7C77EA6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -220,6 +220,39 @@ public class SubscriptionDAO extends BaseDAO {
         
         List<GSubscriptionIdent> response = cr.list();
         return response;
+    }
+    
+    public GSubscriptionIdent getSubscriptionIdentifierBySubscriptionIdent( List<String> businessUnitList, String subscriptionIdent) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GSubscriptionIdent.class);
+        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        cr.add(Restrictions.eq("subscriptionIdent", subscriptionIdent));
+        GSubscriptionIdent response = (GSubscriptionIdent) cr.uniqueResult();
+        return response;
+    }
+    
+    public GSubscriptionIdent saveOrUpdateSubscriptionIdentRecord(GSubscriptionIdent record, boolean isNew) throws Exception{
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+            if(isNew){
+                session.save(record);
+            } else {
+                session.update(record);
+            }
+            tx.commit();
+            session.close();
+        } catch (Exception e) {
+            if ( tx != null ) {
+                tx.rollback();
+            }
+            throw e;
+        } finally {
+            session.close();
+        }
+        return record;
     }
 }
 
