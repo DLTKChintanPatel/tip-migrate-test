@@ -1,6 +1,10 @@
+// LINT_TAG 9B0EC133842201CDD87CD00F693035D4C2326CFF753128C87BA7604D644643E0
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaweb.controller;
 
+import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqaservices.dto.RecordLockQueryRequestDTO;
+import com.tiptech.tipqaservices.dto.RecordLockQueryResponseDTO;
 import com.tiptech.tipqaservices.dto.RecordLockingRequestDTO;
 import com.tiptech.tipqaservices.dto.RecordLockingResponseDTO;
 import com.tiptech.tipqaservices.service.RecordLockingService;
@@ -55,6 +59,20 @@ public class RecordLockingController {
             logger.error(e.getMessage(), e);
             response = new RecordLockingResponseDTO();
             response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/getRecordLockQueryResult", method = RequestMethod.PUT)
+    public RecordLockQueryResponseDTO getRecordLockQueryResult(@RequestBody RecordLockQueryRequestDTO request) {
+        RecordLockQueryResponseDTO response = null;
+        try {
+            response = recordLockingService.getRecordLockQueryResult(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new RecordLockQueryResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;
     }
