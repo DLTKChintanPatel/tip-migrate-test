@@ -1,4 +1,4 @@
-// LINT_TAG BDA57967B4CAEB6600C8411A177E0C1CA5ADDDC43F7517AB30BEB4D792CDD605
+// LINT_TAG 4282BB916C9BF113295C51300D12045214D13DEB626D0163BB1D1A3919E3C3C3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -624,7 +624,7 @@ public class QueryDAO {
         CriteriaQuery<QJoin> criteria = builder.createQuery(QJoin.class);
         Root<QJoin> root = criteria.from(QJoin.class);
         criteria.select(root).where(
-				builder.equal(root.get("qtype"), queryType),
+				builder.equal(root.get("qType"), queryType),
                 builder.equal(root.get("joinTable"), tableName));
         List<QJoin> joins = null;
         try {
