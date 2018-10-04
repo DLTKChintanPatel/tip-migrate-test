@@ -1,4 +1,4 @@
-// LINT_TAG 4F57853985159F893DF4A0857FFAC711DD28830B1CDD344DCC6FDD297C3FC9A7
+// LINT_TAG 9ACE709E63B25EADBEC3C666D7A08914415ED6BA747BC4F4450F4E5365CBFAC5
 'use strict';
 import $log from 'hlog';
 import ncTypeSetupController from '../ncTypeSetup.controller';
@@ -264,14 +264,6 @@ class ncTypeSetupTaskPlanTemplateController extends ncTypeSetupController {
             if ( e.newData.templateName ) {
                 e.newData.templateName = e.newData.templateName ? e.newData.templateName.toUpperCase() : null;
             }
-            //console.log(`XXX this.domain.dispositionCodeList: ${JSON.stringify(this.domain.dispositionCodeList)} e.newData.disposition: ${JSON.stringify(e.newData.disposition)} e.oldData.disposition.toUpperCase(): ${JSON.stringify(e.oldData.disposition.toUpperCase())}`);
-            //if (this.domain.dispositionCodeList && this.domain.dispositionCodeList.length > 0 && ((!e.oldData.disposition && e.newData.disposition) || e.newData.disposition !== e.oldData.disposition.toUpperCase())) {
-            //    console.log(`XXX inside`);
-            //    if(!this.domain.dispositionCodeList.includes(e.newData.disposition)) {
-            //        console.log(`XXX clearing e.newData.disposition`);
-            //        e.newData.disposition = null;
-            //    }
-            //}
         };
         gridConfig.onRowRemoving = ( e ) => {
             $log.info( 'onRowRemoving', e );
@@ -573,7 +565,7 @@ class ncTypeSetupTaskPlanTemplateController extends ncTypeSetupController {
         if(!error){
             for(let i = 0;i<this.taskPlanTemplateNcTypeList.length && !error;i++){
                 for(let j =0;j<this.orignalGridData.length && this.taskPlanTemplateNcTypeList[i].isEdited == "T" && !error;j++){
-                    if( this.orignalGridData[j].disposition == this.taskPlanTemplateNcTypeList[i].disposition && this.orignalGridData[j].approvalGroup == this.taskPlanTemplateNcTypeList[i].approvalGroup){
+                    if( this.orignalGridData[j].disposition == this.taskPlanTemplateNcTypeList[i].disposition && this.orignalGridData[j].templateName == this.taskPlanTemplateNcTypeList[i].templateName){
                         this.warningMessage = this.vari[0].DUPLICATE_RECORD;
                         this.setDelayEditCell(i, 'disposition');
                         angular.element( "#warningMess" ).modal( "show" );
