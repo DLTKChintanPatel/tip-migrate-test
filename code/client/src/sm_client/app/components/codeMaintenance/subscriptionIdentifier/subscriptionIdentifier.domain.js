@@ -1,0 +1,31 @@
+// LINT_TAG 889108D043AEFCEBD981A4C96C66ABFCDE228DB72C9662F297C7042004412061
+'use strict';
+import $log from 'hlog';
+
+const AP = new WeakMap();
+class SubscriptionIdentifierDomain {
+    constructor() {
+        this.clear();
+    }
+
+    clear() {
+        AP.set(this, {});
+        this.active = true;
+        this.includeChild = false;
+        this.queryData = {};
+        this.recordEdited = false;
+        this.newRecord = false;
+        this.saveDataDisable = true;
+        this.originalGridData = [];
+    }
+
+    dumpToLog() {
+        $log.info('subscriptionIdentifierDomain ', AP.get(this));
+    }
+
+    static factory() {
+        return new SubscriptionIdentifierDomain();
+    }
+}
+
+export default SubscriptionIdentifierDomain;

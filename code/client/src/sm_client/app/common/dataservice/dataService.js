@@ -1,4 +1,4 @@
-// LINT_TAG 4140F4CE6921706E137DA4BCBD5055F572C45469A1DFAD8A59ECD28AE3C53823
+// LINT_TAG 8CDE82D9DF8E501A7FE78C0B6D169ED0C2D21649B2FBBB678066EE6D6E1FBD15
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -3994,6 +3994,15 @@ class DataService {
 
     saveOrUpdateDepartmentListForCodeMaintenance(params) {
         return this.doPut('cm/saveOrUpdateDepartmentListForCodeMaintenance', params);
+    }
+
+    // Subscription Identifier Maintenance
+    getSubscriptionIdentsForCodeMaintenance(params) {
+        return this.doPut('cm/getSubscriptionIdentsForCodeMaintenance',params);
+    }
+
+    saveOrUpdateSubscriptionIdentForCodeMaintenance(params) {
+        return this.doPut('cm/saveOrUpdateSubscriptionIdentForCodeMaintenance', params);
     }
 
     static factory ( $q, $http, restService ) {

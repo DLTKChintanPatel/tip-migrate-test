@@ -1,0 +1,119 @@
+// LINT_TAG 558732367BCFF3E0CDBF53CF19668F00DBFEB498E72D029088B66CB676C09C56
+'use strict';
+import $log from 'hlog';
+import SubscriptionIdentifierController from '../subscriptionIdentifier.controller'
+
+class SubscriptionIdentifierFormViewController extends SubscriptionIdentifierController {
+    constructor(subscriptionIdentifierFormViewService, dataService, $state, subscriptionIdentifierDomain, $stateParams, $q, $scope, $location, $timeout, subscriptionIdentifierService) {
+        super("subscriptionidentifierformview", subscriptionIdentifierFormViewService, dataService, $state, subscriptionIdentifierDomain, $stateParams, $q, $scope)
+        this.scope = $scope;
+        this.location = $location;
+        this.$state = $state;
+        this.fromState = $stateParams.fromState;
+        this.subscriptionIdentifierFormViewService = subscriptionIdentifierFormViewService;
+        this.parentScope = $scope.$parent.$parent.vm;
+        this.subscriptionIdentifierService = subscriptionIdentifierService;
+        this.domain = subscriptionIdentifierDomain;
+        this.timeout = $timeout;
+
+        let newSubscriptionIdentifierRecord = {
+            businessUnit: this.userData.businessUnit,
+            tipDefault: false,
+        };
+
+        if (this.domain.newRecord) {
+            this.changeRecordTo(newSubscriptionIdentifierRecord)
+        } else {
+            this.changeRecordTo(this.domain.currentSelectedRecord);
+        }
+        let self = this;
+
+        $scope.$on('SUBSCRIPTION_IDENTIFIER_RECORD_CHANGED', function (event, arg) {
+            self.changeRecordTo(self.domain.currentSelectedRecord);
+        });
+
+        $scope.$on('CANCEL_SUBSCRIPTION_IDENTIFIER_CHANGES', function () {
+            self.changeRecordTo(self.domain.currentSelectedRecord);
+        });
+
+        $scope.$on('CREATE_SUBSCRIPTION_IDENTIFIER_RECORD', function (event, arg) {
+            self.changeRecordTo(newSubscriptionIdentifierRecord);
+        });
+
+        $scope.$on('DELETE_SUBSCRIPTION_IDENTIFIER_RECORD', function (event, arg) {
+            self.changeRecordTo(self.domain.currentSelectedRecord);
+        });
+
+        $scope.$on('SAVE_SUBSCRIPTION_IDENTIFIER_CHANGES', (event) => {
+            this.saveData();
+        });
+    }
+
+    changeRecordTo(record) {
+        this.timeout(() => {
+            this.record = angular.copy(record);
+        }, 0);
+    }
+
+    valueChanged() {
+        super.recordIsEdited();
+    }
+
+    validationCheck() {
+        if(!this.record.subscriptionIdent) return true;
+        return false;
+    }
+
+    saveData() {
+        if (this.validationCheck()) {
+            return;
+        }
+        let params = {
+            subscriptionIdentifierRecord: {
+                ...this.domain.currentSelectedRecord,
+                subscriptionDesc: this.record.subscriptionDesc,
+                tipDefault: this.record.tipDefault ? 'T' : 'F',
+                rstatus: this.domain.newRecord ? 'A' : this.record.rstatus
+            },
+            isNew: this.domain.newRecord
+        };
+
+        if (this.domain.newRecord) {
+            params.subscriptionIdentifierRecord = {
+                ...params.subscriptionIdentifierRecord,
+                subscriptionIdent: this.record.subscriptionIdent,
+            }
+        }
+
+        this.subscriptionIdentifierFormViewService.saveOrUpdateRecord(params).then(data => {
+            if (data.message) {
+                let message = data.message;
+                this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                angular.element('#warningSubscriptionIdentifierForm').modal('show');
+            } else if (data.subscriptionIdentifierRecord) {
+                if (!params.isNew) {
+                    let subscriptionIdentifierRecord = angular.copy(data.subscriptionIdentifierRecord);
+                    subscriptionIdentifierRecord.tipDefault = (subscriptionIdentifierRecord.tipDefault == 'T') ? true : false;
+                    let index = this.domain.originalGridData.findIndex(row => angular.equals(row, this.domain.currentSelectedRecord));
+                    if (index != -1) {
+                        this.domain.originalGridData[index] = subscriptionIdentifierRecord;
+                    }
+                    if (angular.equals(this.domain.currentSubscriptionIdentifierGridResults[this.domain.currentRecordIndex], this.domain.currentSelectedRecord)) {
+                        this.domain.currentSubscriptionIdentifierGridResults[this.domain.currentRecordIndex] = subscriptionIdentifierRecord;
+                    }
+                    this.domain.currentSelectedRecord = subscriptionIdentifierRecord;
+                    this.record = data.subscriptionIdentifierRecord;
+                } else {
+                    this.record = data.subscriptionIdentifierRecord;
+                    this.domain.currentSubscriptionIdentifierGridResults.push(angular.copy(this.record));
+                    this.domain.originalGridData.push(angular.copy(this.record));
+                    this.domain.currentSelectedRecord = angular.copy(this.record);
+                    this.domain.currentRecordIndex = this.domain.currentSubscriptionIdentifierGridResults.length - 1;
+                }
+                this.clearDomainFlags();
+            }
+        })
+    }
+}
+
+export default SubscriptionIdentifierFormViewController;

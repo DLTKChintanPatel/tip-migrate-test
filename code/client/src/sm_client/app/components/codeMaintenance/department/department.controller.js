@@ -1,4 +1,4 @@
-// LINT_TAG ED1D1D9C371B55B31FFBB9C0716AC7ACF13002DD9DD12DCF9BB1D39676F5062B
+// LINT_TAG 4E769F4B5E95036A386EE7FA4E6B935136E99329F3B7F280BF717F86768A64E1
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -86,7 +86,7 @@ class DepartmentController extends ComponentController {
     }
 
     openDeleteConfirmModal() {
-        this.warningMessage = 'Delete Record?';
+        this.warningMessage = this.vari[0].DELETE_REC_YES_NO;
         angular.element("#cmWarningDelete").modal('show');
     }
 
@@ -94,7 +94,7 @@ class DepartmentController extends ComponentController {
         let params = {
             departmentRecord: {
                 ...this.domain.currentSelectedRecord,
-                appliesToDmViewer: this.domain.currentSelectedRecord ? 'T' : 'F',
+                appliesToDmViewer: this.domain.currentSelectedRecord.appliesToDmViewer ? 'T' : 'F',
                 rstatus: 'A'
             },
             isNew: false
@@ -115,7 +115,7 @@ class DepartmentController extends ComponentController {
         let params = {
             departmentRecord: {
                 ...this.domain.currentSelectedRecord,
-                appliesToDmViewer: this.domain.currentSelectedRecord ? 'T' : 'F',
+                appliesToDmViewer: this.domain.currentSelectedRecord.appliesToDmViewer ? 'T' : 'F',
                 rstatus: 'I'
             },
             isNew: false

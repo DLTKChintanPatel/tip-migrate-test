@@ -1,4 +1,4 @@
-// LINT_TAG C7D08F8A26D184EBEE8580ED964A3A51FE9C88C015F1ADC73C08466C410922EC
+// LINT_TAG 3D4758C7C23905C4CAE3BF760110B1A2DE562DD568B0A03C5208660DDB6E3B5B
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2700,10 +2700,16 @@ class AppController extends ComponentController {
                         "ul": [{
                             "name": lang.CODE_MAINTENANCE,
                             "li": [{
-                                "name": lang.DEPARTMENT,
-                                "url": "app.codemaintenance.department.departmentquery",
-                                "isVisible": true
-                            }]
+                                    "name": lang.DEPARTMENT,
+                                    "url": "app.codemaintenance.department.departmentquery",
+                                    "isVisible": true
+                                },
+                                {
+                                    "name": lang.SUBSCRIPTION_IDENTIFIER,
+                                    "url": "app.codemaintenance.subscriptionidentifier.subscriptionidentifierquery",
+                                    "isVisible": true
+                                }
+                            ]
                         }]
                     },
                     {
