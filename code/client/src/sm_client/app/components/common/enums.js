@@ -1,4 +1,4 @@
-// LINT_TAG D119E5B3D034826296BD4D1B3D1FC3A718A71AFB761ED4F8A7196DF7EEE7347
+// LINT_TAG 366869C39FCBE3FCE9C9A70CA55F47FDA420C35D0C6443E138DA35855C23FA18
 'use strict';
 
 class Enums {
@@ -335,6 +335,14 @@ class Enums {
         /** DM VIEWER GRID CONFIG */
         this.DV_LIST_GRID_CONTAINER = "dvListGridContainer";
         this.DV_LIST_GENERIC_NAME = "dvListGenericName";
+
+        // Code Maintenance
+        this.DEPARTMENT_LIST_GRID_CONTAINER = "CodeMaintenanceDepartmentListGridContainer";
+        this.DEPARTMENT_LIST_GENERIC_NAME = "CodeMaintenanceDepartmentList";
+        this.SUBSCRIPTION_IDENTIFIER_LIST_GRID_CONTAINER = "CodeMaintenanceSubscriptionIdentifierGridContainer";
+        this.SUBSCRIPTION_IDENTIFIER_LIST_GENERIC_NAME = "CodeMaintenanceSubscriptionIdentifier";
+        this.WORK_SHIFT_LIST_GRID_CONTAINER = "CodeMaintenanceWorkShiftGridContainer";
+        this.WORK_SHIFT_LIST_GENERIC_NAME = "CodeMaintenanceWorkShift";
     }
 }
 

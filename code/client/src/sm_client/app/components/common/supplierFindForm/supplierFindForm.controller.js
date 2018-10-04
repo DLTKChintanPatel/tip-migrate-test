@@ -1,14 +1,15 @@
+// LINT_TAG A8C06EE863C2C77B0A88DF3E9DFDA659E0FA30EB0208BB5B0F71BFFE1920B622
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '../../grid/grid.controller';
 var parentScope = {};
 
-class SupplierFindFormController{
+class SupplierFindFormController {
 	constructor($stateParams, $state, $q, $scope, dataService){
         this.name = 'supplierFindForm';
-        this.dataService = dataService
-        this.supplierListGridContainer = 'supplierListGridContainer'
+        this.dataService = dataService;
+        this.supplierListGridContainer = 'supplierListGridContainer';
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
         this.initialize();
@@ -17,8 +18,7 @@ class SupplierFindFormController{
     initialize(){
         this.supplierListGridConfig = this.getSupplierListGridConfig();
         this.supplierListGridData = [];
-        this.findForm ={}
-
+        this.findForm ={};
     }
 
     isNullOrEmpty(field){
@@ -80,12 +80,24 @@ class SupplierFindFormController{
         gridConfig['bindingOptions'] =  {
             dataSource: 'vm.results'
         }
-        gridConfig['height'] = 320
+        gridConfig['height'] = 320;
         let superOnContentReady = gridConfig['onContentReady'];
         gridConfig['onContentReady'] = (e) => {   
             $log.info('onContentReady');
             superOnContentReady(e); 
             var dataGrid = getGridInstance(this.supplierListGridContainer);
+
+            if (this.userData.activateSupplierBySiteCode && !dataGrid.columnOption('siteCode')) {
+                dataGrid.addColumn(
+                    {
+                        alignment: 'center',
+                        dataField: 'siteCode',
+                        caption: this.vari[0].SITE_CODE,
+                        visibleIndex: 2
+                    }
+                );
+            }
+
             var keys = dataGrid.getSelectedRowKeys();
             if (keys.length == 0) {
                 e.component.selectRowsByIndexes(0);

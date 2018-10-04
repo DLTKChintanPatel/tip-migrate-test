@@ -1,4 +1,4 @@
-// LINT_TAG 5BD5851B2F27347B8F776E35CB9531EAC53BC831ACAFAFD8203A18255E33F6B1
+// LINT_TAG 22137A493DDF175C8243E74B1832049A6A8FF3C33610D4D08F4726CE5B65FDB3
 'use strict';
 import template from './standardDisposition.html!text';
 import controller from './standardDisposition.controller';

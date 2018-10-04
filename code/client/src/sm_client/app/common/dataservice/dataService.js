@@ -1,4 +1,4 @@
-// LINT_TAG C4237DBE23BEA76D43D4E34C99EB16C1C5D9519E9351A95759442FF7094D5967
+// LINT_TAG 7E9C8C18FB2FDA6F0FEDC60694A41277A58392DB6CA5872DE51E138136AB352D
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4002,6 +4002,32 @@ class DataService {
 
     updateNcTypeCaRelation(params) {
         return this.doPut( 'nc/updateNcTypeCaRelation', params );
+    }
+
+    getDepartmentListForCodeMaintenance(params) {
+        return this.doPut('cm/getDepartmentListForCodeMaintenance',params);
+    }
+
+    saveOrUpdateDepartmentListForCodeMaintenance(params) {
+        return this.doPut('cm/saveOrUpdateDepartmentListForCodeMaintenance', params);
+    }
+
+    // Subscription Identifier Maintenance
+    getSubscriptionIdentsForCodeMaintenance(params) {
+        return this.doPut('cm/getSubscriptionIdentsForCodeMaintenance',params);
+    }
+
+    saveOrUpdateSubscriptionIdentForCodeMaintenance(params) {
+        return this.doPut('cm/saveOrUpdateSubscriptionIdentForCodeMaintenance', params);
+    }
+
+    // Work Shift Maintenance
+    getWorkShiftsForCodeMaintenance(params) {
+        return this.doPut('cm/getWorkShiftsForCodeMaintenance',params);
+    }
+
+    saveOrUpdateWorkShiftForCodeMaintenance(params) {
+        return this.doPut('cm/saveOrUpdateWorkShiftForCodeMaintenance', params);
     }
 
     static factory ( $q, $http, restService ) {
