@@ -1,4 +1,4 @@
-// LINT_TAG 1E225B0D459A71455E2C271096059B5D9989B562675D55A0656B8B951B15398F
+// LINT_TAG AE0E32A6285EA7267130BCE9EA32933AAB7BEEE400AD2AECD59B88BA409342D1
 'use strict';
 import template from './standardClosureQuery.html!text';
 import controller from './standardClosureQuery.controller';

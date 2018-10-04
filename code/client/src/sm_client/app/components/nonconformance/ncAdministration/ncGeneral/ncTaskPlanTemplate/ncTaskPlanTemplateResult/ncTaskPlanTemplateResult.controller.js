@@ -1,4 +1,4 @@
-// LINT_TAG 9B3BC1DECD194B27FAFCBCA67C19803EDF57537F45AF21C595199F2CE980ACDC
+// LINT_TAG ECE8F60179E883E41B92A068CF6A39C6103B3CFEC487074BB71244CACD579A9B
 'use strict';
 import $log from 'hlog';
 import ncTaskPlanTemplateController from '../ncTaskPlanTemplate.controller';
@@ -24,7 +24,7 @@ class ncTaskPlanTemplateResultController extends ncTaskPlanTemplateController {
             this.dataObject = this.domain.selectedTemplateName;
             this.dataObject.dateModified = this.frmtDateToDate(this.dataObject.dateModified);
         }
-        if (this.domain.taskPlanTemplateNameData.length > 0) {
+        if (this.domain.taskPlanTemplateNameData && this.domain.taskPlanTemplateNameData.length > 0) {
             this.templateTaskCodeGridData = this.domain.taskPlanTemplateNameData;
         } else {
             this.loadTaskCodeTemplateData();
@@ -152,7 +152,7 @@ class ncTaskPlanTemplateResultController extends ncTaskPlanTemplateController {
             templateDesc: this.dataObject.templateDesc,
             businessUnit: this.userData.businessUnit,
             whoModified: this.userData.loginId,
-            dateModified: new Date(),
+            dateModified: this.getCurrentDate(),
             LastQueriedTemplateName: this.domain.lastQueried.templateName,
             LastQueriedTemplateDesc: this.domain.lastQueried.templateDesc
         }
