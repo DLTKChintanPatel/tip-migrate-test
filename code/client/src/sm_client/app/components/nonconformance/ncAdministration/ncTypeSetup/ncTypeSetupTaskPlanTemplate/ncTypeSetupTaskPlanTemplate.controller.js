@@ -1,9 +1,10 @@
-// LINT_TAG AD93D995D649B3EE4129FBE0EB29C61851C9FCD4E4D5618B744577ACB745BFF8
+// LINT_TAG 4F57853985159F893DF4A0857FFAC711DD28830B1CDD344DCC6FDD297C3FC9A7
 'use strict';
 import $log from 'hlog';
 import ncTypeSetupController from '../ncTypeSetup.controller';
 import GridController from '../../../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, gridGetSelectedRowsDataAll, gridGetRowIndexByKey, gridDeleteRow } from '../../../../grid/grid.controller';
+import * as dx from 'DevExpress';
 
 class ncTypeSetupTaskPlanTemplateController extends ncTypeSetupController {
     constructor(ncTypeSetupTaskPlanTemplateService, dataService, $state, nctypesetupdomain, $stateParams, $q, $scope, $timeout, $compile){
@@ -26,6 +27,7 @@ class ncTypeSetupTaskPlanTemplateController extends ncTypeSetupController {
         this.selectedRelationIndex = 0;
         this.newRecIndex = 0;
         this.isGridDataModified = false;
+        this.warningMessOkAction = () => {};
 
         let self = this;
 
@@ -124,6 +126,11 @@ class ncTypeSetupTaskPlanTemplateController extends ncTypeSetupController {
         }
     }
 
+    warningMessClickOk () {
+        let warningMessOkAction = this.warningMessOkAction;
+        this.warningMessOkAction = () => {};
+        warningMessOkAction();
+    }
     
     getTaskPlanTemplateNcTypeListGridConfig(self){
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
@@ -235,8 +242,8 @@ class ncTypeSetupTaskPlanTemplateController extends ncTypeSetupController {
 
             if (this.isGridDataModified == false) {
                  this.newRecIndex = e.rowIndex;
-                 e.component.selectRowsByIndexes(this.newRecIndex);
             }
+            e.component.selectRowsByIndexes(e.rowIndex);
         }
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
@@ -248,8 +255,6 @@ class ncTypeSetupTaskPlanTemplateController extends ncTypeSetupController {
                 else{
                     self.selectedRelationIndex = self.taskPlanTemplateNcTypeList.length-1;
                 }
-            } else {
-                e.component.selectRowsByIndexes(self.selectedRelationIndex);
             }
         };
         gridConfig.onRowUpdating = ( e ) => {
@@ -259,11 +264,14 @@ class ncTypeSetupTaskPlanTemplateController extends ncTypeSetupController {
             if ( e.newData.templateName ) {
                 e.newData.templateName = e.newData.templateName ? e.newData.templateName.toUpperCase() : null;
             }
-            if (this.domain.dispositionCodeList && this.domain.dispositionCodeList.length > 0 && e.newData.disposition !== e.oldData.disposition.toUpperCase()) {
-                if(!this.domain.dispositionCodeList.includes(e.newData.disposition)) {
-                    e.newData.disposition = null;
-                }
-            }
+            //console.log(`XXX this.domain.dispositionCodeList: ${JSON.stringify(this.domain.dispositionCodeList)} e.newData.disposition: ${JSON.stringify(e.newData.disposition)} e.oldData.disposition.toUpperCase(): ${JSON.stringify(e.oldData.disposition.toUpperCase())}`);
+            //if (this.domain.dispositionCodeList && this.domain.dispositionCodeList.length > 0 && ((!e.oldData.disposition && e.newData.disposition) || e.newData.disposition !== e.oldData.disposition.toUpperCase())) {
+            //    console.log(`XXX inside`);
+            //    if(!this.domain.dispositionCodeList.includes(e.newData.disposition)) {
+            //        console.log(`XXX clearing e.newData.disposition`);
+            //        e.newData.disposition = null;
+            //    }
+            //}
         };
         gridConfig.onRowRemoving = ( e ) => {
             $log.info( 'onRowRemoving', e );
@@ -514,7 +522,34 @@ class ncTypeSetupTaskPlanTemplateController extends ncTypeSetupController {
         let dataGrid = getGridInstance(this.taskPlanTemplateNcTypeListGridContainer);
         dataGrid.selectRowsByIndexes(this.selectedRelationIndex);
         this.dataChangedInGrid();
+    }
 
+    getFilteredTaskPlanTemplateNcTypeList () {
+        let dataGrid = getGridInstance(this.taskPlanTemplateNcTypeListGridContainer);
+        if( dataGrid ) {
+            let filterExpr = dataGrid.getCombinedFilter();
+            let sortColumn = dataGrid.columnOption("sortIndex:0") || { dataField: "" };
+    
+            let query = dx.data.query(this.taskPlanTemplateNcTypeList);
+            if(filterExpr) {
+                query = query.filter(filterExpr);
+            }
+            return query.sortBy(sortColumn.dataField, sortColumn.sortOrder == "desc").toArray();
+        } else {
+            return [];
+        }
+    }
+
+    setDelayEditCell(index, dataField) {
+        let ncTypeTaskPlanTemplatePk = this.taskPlanTemplateNcTypeList[index].ncTypeTaskPlanTemplatePk;
+        let rows = this.getFilteredTaskPlanTemplateNcTypeList();
+        for(let i = 0; i < rows.length; i++) {
+            if (rows[i].ncTypeTaskPlanTemplatePk === ncTypeTaskPlanTemplatePk) {
+                this.warningMessOkAction = () => {
+                    getGridInstance(this.taskPlanTemplateNcTypeListGridContainer).editCell(i, dataField);
+                }
+            }
+        }
     }
 
     saveData () {
@@ -522,12 +557,14 @@ class ncTypeSetupTaskPlanTemplateController extends ncTypeSetupController {
         for(let i = 0;i<this.taskPlanTemplateNcTypeList.length;i++){
             if(!this.taskPlanTemplateNcTypeList[i].disposition){
                 this.warningMessage = this.vari[0].INVALID_DISPOSITION;
+                this.setDelayEditCell(i, 'disposition');
                 angular.element( "#warningMess" ).modal( "show" );
                 error = true;
                 break;
             }
             else if(!this.taskPlanTemplateNcTypeList[i].templateName){
                 this.warningMessage = this.vari[0].INVALID_TASK_PLAN_TEMPLATE;
+                this.setDelayEditCell(i, 'templateName');
                 angular.element( "#warningMess" ).modal( "show" );
                 error = true;
                 break;
@@ -537,7 +574,8 @@ class ncTypeSetupTaskPlanTemplateController extends ncTypeSetupController {
             for(let i = 0;i<this.taskPlanTemplateNcTypeList.length && !error;i++){
                 for(let j =0;j<this.orignalGridData.length && this.taskPlanTemplateNcTypeList[i].isEdited == "T" && !error;j++){
                     if( this.orignalGridData[j].disposition == this.taskPlanTemplateNcTypeList[i].disposition && this.orignalGridData[j].approvalGroup == this.taskPlanTemplateNcTypeList[i].approvalGroup){
-                        this.warningMessage = this.vari[0].DUPLICATE_APPROVAL_RECORD_EXIST;
+                        this.warningMessage = this.vari[0].DUPLICATE_RECORD;
+                        this.setDelayEditCell(i, 'disposition');
                         angular.element( "#warningMess" ).modal( "show" );
                         error = true;
                         break;
@@ -554,6 +592,13 @@ class ncTypeSetupTaskPlanTemplateController extends ncTypeSetupController {
                 $log.info( 'Received: ', data );
                 if ( data.message ) {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    if (data.message === 'INVALID_DISPOSITION') {
+                        this.setDelayEditCell(data.errorIndex, 'disposition');
+                    } else if (data.message === 'INVALID_TASK_PLAN_TEMPLATE') {
+                        this.setDelayEditCell(data.errorIndex, 'templateName');
+                    } else if (data.message === 'DUPLICATE_RECORD') {
+                        this.setDelayEditCell(data.errorIndex, 'disposition');
+                    }
                     angular.element( "#warningMess" ).modal( "show" );
                 } else {
                     this.getTaskPlanTemplateNcTypeListData();
