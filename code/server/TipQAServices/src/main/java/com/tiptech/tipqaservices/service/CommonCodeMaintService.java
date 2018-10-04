@@ -1,4 +1,4 @@
-// LINT_TAG 915659F37D68E6075EE64F8CDB59ACEB740F7FD36ABE48BEDBDF9AECD22FC5E
+// LINT_TAG D001CAFA01F26F00302C87AC7CF076D04EEDACD8DE1812C39CD9EF7418E7F7C9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,6 +8,7 @@ package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
 import com.tiptech.tipqadatamodel.dao.CorrectiveActionDAO;
+import com.tiptech.tipqadatamodel.dao.CountryCodeDAO;
 import com.tiptech.tipqadatamodel.dao.DefectCodesDAO;
 import com.tiptech.tipqadatamodel.dao.DefectLocationDAO;
 import com.tiptech.tipqadatamodel.dao.DepartmentDAO;
@@ -29,10 +30,12 @@ import com.tiptech.tipqadatamodel.domain.CodeMaintenanceSubscriptionIdentifierRe
 import com.tiptech.tipqadatamodel.domain.CodeMaintenanceSubscriptionIdentifierResponseDTO;
 import com.tiptech.tipqadatamodel.domain.CodeMaintenanceWorkShiftRequestDTO;
 import com.tiptech.tipqadatamodel.domain.CodeMaintenanceWorkShiftResponseDTO;
+import com.tiptech.tipqadatamodel.domain.AcPersonnelTitle;
 import com.tiptech.tipqadatamodel.domain.GBinLocationCodes;
 import com.tiptech.tipqadatamodel.domain.GCaCode;
 import com.tiptech.tipqadatamodel.domain.GCauseCodes;
 import com.tiptech.tipqadatamodel.domain.GComplaintCode;
+import com.tiptech.tipqadatamodel.domain.GCountryCode;
 import com.tiptech.tipqadatamodel.domain.GDefectCodes;
 import com.tiptech.tipqadatamodel.domain.GDefectLocation;
 import com.tiptech.tipqadatamodel.domain.GDepartments;
@@ -102,11 +105,20 @@ import com.tiptech.tipqaservices.dto.CauseCodeUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.CorrectiveActionCodeListRequestDTO;
 import com.tiptech.tipqaservices.dto.CorrectiveActionCodeListResponseDTO;
 import com.tiptech.tipqaservices.dto.CorrectiveActionCodeUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.CountryCodeQueryRequestDTO;
+import com.tiptech.tipqaservices.dto.CountryCodeQueryResponseDTO;
 import com.tiptech.tipqaservices.dto.DefectCodeUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.DesignAuthorityListRequestDTO;
 import com.tiptech.tipqaservices.dto.DesignAuthorityListResponseDTO;
 import com.tiptech.tipqaservices.dto.DesignAuthorityUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.SaveCountryCodeRequestDTO;
+import com.tiptech.tipqaservices.dto.SaveCountryCodeResponseDTO;
+import java.sql.SQLException;
 import java.util.List;
+
+import com.tiptech.tipqaservices.dto.SaveOrUpdateTitleOccupationRequestDTO;
+import com.tiptech.tipqaservices.dto.TitleOccupationQueryRequestDTO;
+import com.tiptech.tipqaservices.dto.TitleOccupationQueryResponseDTO;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -183,6 +195,9 @@ public class CommonCodeMaintService {
     
     @Autowired
     private AccessControlDAO accessControlDAO;
+
+    @Autowired
+    private CountryCodeDAO countryCodeDAO;
     
     public BinLocationListResponseDTO getBinLocationList(BinLocationListRequestDTO request) throws Exception{
         BinLocationListResponseDTO response = new BinLocationListResponseDTO();
@@ -286,7 +301,7 @@ public class CommonCodeMaintService {
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         GDispCodes dispositionCode = dispositionCodesDAO.getDisposition(request.getDispositionRecord().getDisCode(), businessUnits);
          if(dispositionCode != null && request.isIsNew()== true){
-            response.setMessage("DUPLICATE_DEFECT_CODE");
+            response.setMessage("DUPLICATE_DISPOSITION_CODE");
         }else{
              dispositionCodesDAO.updateSaveDispositionCode(request.getDispositionRecord(),request.isIsNew());
              response.setDispositionRecord(dispositionCodesDAO.getDisposition(request.getDispositionRecord().getDisCode(), businessUnits));
@@ -480,7 +495,7 @@ public class CommonCodeMaintService {
             businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         } else {
             businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
-        }
+}
         
         List<GDepartments> departmentList = departmentDAO.getDepartmentList(businessUnitList, request);
         response.setDepartmentList(departmentList);
@@ -562,6 +577,56 @@ public class CommonCodeMaintService {
                 workShiftRecord.setTmWorkShiftPk(workShiftRecord.getTmWorkShiftPk() + 1);
             }
             response.setWorkShiftRecord(workShiftRecord);
+        }
+        return response;
+    }
+
+
+
+    public TitleOccupationQueryResponseDTO getTitleOccupationQueryResult(TitleOccupationQueryRequestDTO request) {
+        TitleOccupationQueryResponseDTO response = new TitleOccupationQueryResponseDTO();
+
+        String personnelTitle = request.getPersonnelTitle();
+        String personnelTitleDesc = request.getPersonnelTitleDesc();
+        String businessUnit = userInfo.getBusinessUnit();
+        List<String> businessUnitList = request.getIncludeChildBU()
+                ? businessUnitService.getChildrenOrParentBusinessUnits(businessUnit)
+                : businessUnitService.getBusinessUnitList(businessUnit);
+        String rStatus = request.getrStatus();
+
+        List<AcPersonnelTitle> personnelTitleList = accessControlDAO
+                .getPersonnelTitles(personnelTitle, personnelTitleDesc, rStatus, businessUnitList);
+
+        response.setPersonnelTitleList(personnelTitleList);
+
+        return response;
+    }
+
+    public void saveOrUpdateTitleOccupationData(SaveOrUpdateTitleOccupationRequestDTO request) throws Exception {
+        Long acPersonnelTitlePk = request.getAcPersonnelTitlePk();
+        String personnelTitle = request.getPersonnelTitle();
+        String personnelTitleDesc = request.getPersonnelTitleDesc();
+        String rStatus = request.getrStatus();
+        String businessUnit = userInfo.getBusinessUnit();
+
+        accessControlDAO.saveOrUpdateTitleOccupationData(
+                acPersonnelTitlePk, personnelTitle, personnelTitleDesc, rStatus, businessUnit);
+    }
+
+    public CountryCodeQueryResponseDTO getCountryCodeQueryResult(CountryCodeQueryRequestDTO request) {
+        CountryCodeQueryResponseDTO response = new CountryCodeQueryResponseDTO();
+        response.setCountryCodeList(countryCodeDAO.getCountryCodeList(request.getCountryCode(), request.getCountryName(), request.getRStatus()));
+        return response;
+    }
+    
+    public SaveCountryCodeResponseDTO saveOrUpdateCountryCode(SaveCountryCodeRequestDTO request) throws SQLException {
+        SaveCountryCodeResponseDTO response = new SaveCountryCodeResponseDTO();
+        GCountryCode gCountryCodeToSave = request.getgCountryCode();
+        if(gCountryCodeToSave != null) {
+            gCountryCodeToSave.setDateModified(dateUtils.getCurrentDBDate());
+            gCountryCodeToSave.setWhoModified(userInfo.getLoginId());
+            response.setSuccess(countryCodeDAO.saveOrUpdateCountryCode(gCountryCodeToSave, gCountryCodeToSave.getGCountryCodePk() == 0));
+            response.setgCountryCode(gCountryCodeToSave);
         }
         return response;
     }
