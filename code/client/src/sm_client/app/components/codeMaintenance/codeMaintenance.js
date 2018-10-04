@@ -1,4 +1,4 @@
-// LINT_TAG AEA99C5E286D2ACC584A2550B5056C12CACB9812B36670A8A9A4BF623D37EC22
+// LINT_TAG A0BF2BBEF46626BAB8F678C10B2B82A73CA347A31C11CA43321D4D37C19C427E
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -33,6 +33,7 @@ import department from './department/department';
 import subscriptionIdentifier from './subscriptionIdentifier/subscriptionIdentifier';
 import workShift from './workShift/workShift';
 import titleOccupation from './titleOccupation/titleOccupation';
+import recordLock from './recordLock/recordLock';
 import 'angular-ui-sortable';
 
 let codemaintenance = angular.module('app.codemaintenance', [
@@ -62,6 +63,7 @@ let codemaintenance = angular.module('app.codemaintenance', [
         department.name,
         subscriptionIdentifier.name,
         workShift.name,
+        recordLock.name
 ])
     .config(($stateProvider, $urlRouterProvider) => {
         $urlRouterProvider.otherwise('/');

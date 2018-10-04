@@ -1,4 +1,4 @@
-// LINT_TAG A2258373B4647AEA41FC6495FA1687DD2EFDBA97611D64DBB89CBF761B32EB88
+// LINT_TAG E785B869D04FAAF72094DF6C0791010EA0CCE92071A2E36BF6D9CEEA693A006
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4015,6 +4015,10 @@ class DataService {
 
     getDepartmentListForCodeMaintenance(params) {
         return this.doPut('cm/getDepartmentListForCodeMaintenance',params);
+    }
+
+    getRecordLockQueryResult(params) {
+        return this.doPut('getRecordLockQueryResult', params);
     }
 
     saveOrUpdateDepartmentListForCodeMaintenance(params) {

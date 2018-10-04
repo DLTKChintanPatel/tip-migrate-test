@@ -1,4 +1,4 @@
-// LINT_TAG 747B88DA2D9AA1BBE3765ED81FE3E0712A0E2CE5EFF8C99E4C39D7A05003F4EA
+// LINT_TAG 680CCDFF194EB2C62DD89029583ECA525ECE1EAA3570D3E5922FF250C4F43003
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2709,9 +2709,16 @@ class AppController extends ComponentController {
                     },
                     {
                         "menuName": lang.ADMINISTRATION,
-                        "ul": [{
-                            "name": lang.CODE_MAINTENANCE,
+                        "ul": [
+                            {
+                            "name": "General",
                             "li": [{
+                                "name": "Record Lock",
+                                "url": "app.codemaintenance.recordlock.recordlockquery",
+                                "isVisible": true
+                            }]
+                            },
+                            "name": lang.CODE_MAINTENANCE,
                                     "name": lang.DEPARTMENT,
                                     "url": "app.codemaintenance.department.departmentquery",
                                     "isVisible": this.userCanViewPage('ACfrmGDepartments330'),
