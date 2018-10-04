@@ -1,4 +1,4 @@
-// LINT_TAG 7C0DA169A553488DC47427D872BED2AF79CDF6EE8BEA3B4586F607630E199CFA
+// LINT_TAG 64E7266085A19684BC9505688C4C1CCDB0010373CA5DFCF15F827EC5002356F9
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -402,7 +402,7 @@ class NonconformanceController extends ComponentController {
     }
 
     allowModifyKeyData () {
-        return this.keyDataNcsn && this.domain.getPwadmin().allowEditKeyData === 'T';
+        return this.keyDataNcsn && this.domain.getPwadmin().allowEditKeyData === 'T' && (this.domain.ncData && this.domain.ncData.seralized);
     }
 
     checkCurrentPage ( pageName ) {
@@ -950,6 +950,7 @@ class NonconformanceController extends ComponentController {
                     this.ncSubscriptionGridData = data.subscriptions;
                     angular.element('#ncSubscriptionModal').modal('show');
                 }
+                getGridInstance(this.ncSubscriptionGridContainer).refresh();
             });
         }
     }
@@ -983,6 +984,7 @@ class NonconformanceController extends ComponentController {
         gridConfig.columns = this.nonconformanceservice.getNcSubscriptionGridColumns( this.vari[0] );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
+        gridConfig.height = '350';
         gridConfig.editing = {
             mode: 'cell',
             allowUpdating: this.domain.getPwadmin().allowSubscribeOwnLogin === 'T' ||
@@ -1659,6 +1661,7 @@ class NonconformanceController extends ComponentController {
     }
 
     loginIdFindFormGridClickOK (rows) {
+        angular.element('#loginIdQuery').modal('hide');
         if (rows.length > 0) {
             let dataGrid = getGridInstance(this.ncSubscriptionGridContainer);
             dataGrid.byKey(dataGrid.getKeyByRowIndex(this.loginIdRowIndex)).then(data => {
@@ -1758,8 +1761,8 @@ class NonconformanceController extends ComponentController {
         let params = {
             "moduleFk":  this.ncType.ncTypePk,
             "moduleRev": this.ncType.typeRev,
-            "moduleSn": this.ncRecord.ncsn,
-            "businessUnit": this.ncRecord.businessUnit,
+            "moduleSn": this.ncRecord? this.ncRecord.ncsn : "",
+            "businessUnit": this.ncRecord? this.ncRecord.businessUnit : "",
             "moduleName": "NC",
             "screenName": this.name
         };
