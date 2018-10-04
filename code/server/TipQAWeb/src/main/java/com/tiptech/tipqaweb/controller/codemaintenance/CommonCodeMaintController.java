@@ -1,4 +1,4 @@
-// LINT_TAG 5B79D659553795445EA924741D6A4606060CB21948CB9761F4B0C4B93810CC07
+// LINT_TAG 170E33B2E5483D8BCD0B88AC7CE5B35FC3DB952D1BCE81FA050A6449C4DCB470
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,8 +7,12 @@
 package com.tiptech.tipqaweb.controller.codemaintenance;
 
 import com.tiptech.tipqadatamodel.domain.CodeMaintenanceDepartmentListResponseDTO;
+import com.tiptech.tipqadatamodel.domain.CodeMaintenanceSubscriptionIdentifierRequestDTO;
+import com.tiptech.tipqadatamodel.domain.CodeMaintenanceSubscriptionIdentifierResponseDTO;
 import com.tiptech.tipqadatamodel.domain.SaveCodeMaintenanceDepartmentListRequestDTO;
 import com.tiptech.tipqadatamodel.domain.SaveCodeMaintenanceDepartmentListResponseDTO;
+import com.tiptech.tipqadatamodel.domain.SaveCodeMaintenanceSubscriptionIdentRequestDTO;
+import com.tiptech.tipqadatamodel.domain.SaveCodeMaintenanceSubscriptionIdentResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CauseCodeListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CodeMaintenanceDepartmentListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ComplaintCodeListRequestDTO;
@@ -505,6 +509,34 @@ public class CommonCodeMaintController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new SaveCodeMaintenanceDepartmentListResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/cm/getSubscriptionIdentsForCodeMaintenance", method = RequestMethod.PUT)
+    public CodeMaintenanceSubscriptionIdentifierResponseDTO getSubscriptionIdentsForCodeMaintenance(@RequestBody CodeMaintenanceSubscriptionIdentifierRequestDTO request) {
+        CodeMaintenanceSubscriptionIdentifierResponseDTO response = null;
+        try {
+            response = commonCodeMaintService.getSubscriptionIdents(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new CodeMaintenanceSubscriptionIdentifierResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/cm/saveOrUpdateSubscriptionIdentForCodeMaintenance", method = RequestMethod.PUT)
+    public SaveCodeMaintenanceSubscriptionIdentResponseDTO saveOrUpdateSubscriptionIdentForCodeMaintenance(@RequestBody SaveCodeMaintenanceSubscriptionIdentRequestDTO request) {
+        SaveCodeMaintenanceSubscriptionIdentResponseDTO response = null;
+        try {
+            response = commonCodeMaintService.saveOrUpdateSubscriptionIdentRecord(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new SaveCodeMaintenanceSubscriptionIdentResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
