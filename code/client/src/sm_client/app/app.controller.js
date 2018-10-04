@@ -1,4 +1,4 @@
-// LINT_TAG 7702531C5017B10F7D4E6EEAC14101A55AB91BC8047F0D5CCE538DBC49E7DD0D
+// LINT_TAG 747B88DA2D9AA1BBE3765ED81FE3E0712A0E2CE5EFF8C99E4C39D7A05003F4EA
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -202,8 +202,8 @@ class AppController extends ComponentController {
             }
         };
         this.waitForUserData();
-        
-        $scope.$on('BUSINESS_UNIT_CHANGED', function(event,arg){
+
+        $scope.$on('BUSINESS_UNIT_CHANGED', function (event, arg) {
             self.userData = self.dataService.getUser().getUserData();
         });
         // TODO - Enable this code
@@ -1806,6 +1806,12 @@ class AppController extends ComponentController {
             "markedFavorite": false,
             "parentID": 0,
             "checkBoxVisible": false
+        }, {
+            "keyId": 5,
+            "menuHeading": lang.CODE_MAINTENANCE,
+            "markedFavorite": false,
+            "parentID": 3,
+            "checkBoxVisible": false
         }];
     }
 
@@ -2530,7 +2536,7 @@ class AppController extends ComponentController {
                                         "isVisible": this.userCanViewPage('NCfrmGItemMaster188'),
                                         "name": "Item Master",
                                         "url": "app.itemmaster.itemmasterquery",
-                                        "accessType":  this.userData.menuAccessMap["NCfrmGItemMaster188"]? this.userData.menuAccessMap["NCfrmGItemMaster188"].accessType : "N"
+                                        "accessType": this.userData.menuAccessMap["NCfrmGItemMaster188"] ? this.userData.menuAccessMap["NCfrmGItemMaster188"].accessType : "N"
                                     },
                                     {
                                         "isVisible": this.userCanViewPage('NCfrmNcTaskCode188'),
@@ -2719,6 +2725,11 @@ class AppController extends ComponentController {
                                     "name": lang.WORK_SHIFT,
                                     "url": "app.codemaintenance.workshift.workshiftquery",
                                     "isVisible": this.userCanViewPage('ACfrmGWorkShift330'),
+                                },
+                                {
+                                    "name": lang.TITLE_OCCUPATION,
+                                    "url": "app.codemaintenance.titleoccupation.titleoccupationquery",
+                                    "isVisible": true
                                 }
                             ]
                         }]
