@@ -1,4 +1,4 @@
-// LINT_TAG 150B47BA23687EA23DCD43A3704C9D3289B89014C631409A7414D872B75B8009
+// LINT_TAG 393BA8AC6CECB5BFFCB9A3A3E64940B899F0C8FA0A0BF9396E2CD3003F4E3E80
 'use strict';
 import $log from 'hlog';
 import ncTypeSetupController from '../ncTypeSetup.controller';
@@ -258,6 +258,11 @@ class ncTypeSetupTaskPlanTemplateController extends ncTypeSetupController {
             }
             if ( e.newData.templateName ) {
                 e.newData.templateName = e.newData.templateName ? e.newData.templateName.toUpperCase() : null;
+            }
+            if (this.domain.dispositionCodeList && this.domain.dispositionCodeList.length > 0 && e.newData.disposition !== e.oldData.disposition.toUpperCase()) {
+                if(!this.domain.dispositionCodeList.includes(e.newData.disposition)) {
+                    e.newData.disposition = null;
+                }
             }
         };
         gridConfig.onRowRemoving = ( e ) => {
