@@ -1,4 +1,4 @@
-// LINT_TAG 7C02D9CB9227C8BC13EC476D2CB994460E9EFDD184A1175FC19FDF8B60B295D8
+// LINT_TAG 2C6E7D249F71A35A154D979F862C8EEEFCE62D7EE07F3CC0C9ACEECA947D30CF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -93,8 +93,16 @@ import com.tiptech.tipqaservices.dto.GetProcessCodesResponseDTO;
 import com.tiptech.tipqaservices.dto.InspectionSkillLevelResponseDTO;
 import com.tiptech.tipqaservices.dto.LocationCodeRequestDTO;
 import com.tiptech.tipqaservices.dto.LocationCodeResponseListDTO;
+import com.tiptech.tipqaservices.dto.PersonnelTitleFindFormRequestDTO;
+import com.tiptech.tipqaservices.dto.PersonnelTitleFindFormResponseDTO;
+import com.tiptech.tipqaservices.dto.RecordLockFindFormRequestDTO;
+import com.tiptech.tipqaservices.dto.RecordLockFindFormResponseDTO;
 import com.tiptech.tipqaservices.dto.SecurityGroupFindFormRequestDTO;
 import com.tiptech.tipqaservices.dto.SecurityGroupFindFormResponseDTO;
+import com.tiptech.tipqaservices.dto.SubscriptionIdentFindFormRequestDTO;
+import com.tiptech.tipqaservices.dto.SubscriptionIdentFindFormResponseDTO;
+import com.tiptech.tipqaservices.dto.WorkShiftFindFormRequestDTO;
+import com.tiptech.tipqaservices.dto.WorkShiftFindFormResponseDTO;
 import com.tiptech.tipqaservices.service.FactoryService;
 import com.tiptech.tipqaservices.service.FracasIdentifierService;
 import com.tiptech.tipqaservices.service.LocationService;
@@ -863,6 +871,58 @@ public class LookupController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new SecurityGroupFindFormResponseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/find/personnelTitle", method = RequestMethod.PUT)
+    public PersonnelTitleFindFormResponseDTO findPersonnelTitles(@RequestBody PersonnelTitleFindFormRequestDTO request) {
+        PersonnelTitleFindFormResponseDTO response = null;
+        try{
+            response = lookupService.getPersonnelTitles(request);
+        } catch(Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new PersonnelTitleFindFormResponseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/find/workShift", method = RequestMethod.PUT)
+    public WorkShiftFindFormResponseDTO fineSecurityGropus(@RequestBody WorkShiftFindFormRequestDTO request) {
+        WorkShiftFindFormResponseDTO response = null;
+        try {
+            response = lookupService.getWorkShifts(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new WorkShiftFindFormResponseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/find/recordLock", method = RequestMethod.PUT)
+    public RecordLockFindFormResponseDTO findRecordLocks(@RequestBody RecordLockFindFormRequestDTO request) {
+        RecordLockFindFormResponseDTO response = null;
+        try {
+            response = lookupService.getRecordLocks(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new RecordLockFindFormResponseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/find/subscriptionIdent", method = RequestMethod.PUT)
+    public SubscriptionIdentFindFormResponseDTO findSubscriptionIdents(@RequestBody SubscriptionIdentFindFormRequestDTO request) {
+        SubscriptionIdentFindFormResponseDTO response = null;
+        try {
+            response = lookupService.getSubscriptionIdents(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new SubscriptionIdentFindFormResponseDTO();
             response.setMessage(e.getMessage());
         }
         return response;

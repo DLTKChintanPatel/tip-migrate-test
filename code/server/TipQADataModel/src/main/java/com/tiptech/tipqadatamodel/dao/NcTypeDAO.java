@@ -1,4 +1,4 @@
-// LINT_TAG 67F8418E2BA32A1E7CEA1D3B6B3646CBEC103D457A6DCADB074A34806A74B8EC
+// LINT_TAG 25E3C41B141BF8299D527EABD47B05AD44186519821AD7E34E3C69632068DD0C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -15,6 +15,7 @@ import com.tiptech.tipqadatamodel.dto.TaskPlanTemplateForNcTypeDTO;
 import com.tiptech.tipqadatamodel.dto.caRelationDTO;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
@@ -152,7 +153,7 @@ public class NcTypeDAO extends BaseDAO {
         List<Object[]> relations = query.list();
         for(Object[] relation : relations) {
             TaskPlanTemplateForNcTypeDTO dto = new TaskPlanTemplateForNcTypeDTO();
-            dto.setNcTypeTaskPlanTemplatePk((Long)relation[0]);
+            dto.setNcTypeTaskPlanTemplatePk((BigDecimal)relation[0]);
             dto.setNcType((String)relation[1]);
             dto.setTemplateName((String)relation[2]);
             dto.setDisposition((String)relation[3]);
@@ -226,7 +227,7 @@ public class NcTypeDAO extends BaseDAO {
             }
             else{
                 Criteria cr = session.createCriteria(NcTypeTaskPlanTemplate.class);
-                cr.add(Restrictions.eq("ncTypeTaskPlanTemplatePk", relation.getNcTypeTaskPlanTemplatePk()));
+                cr.add(Restrictions.eq("ncTypeTaskPlanTemplatePk", relation.getNcTypeTaskPlanTemplatePk().longValue()));
                 NcTypeTaskPlanTemplate actualRelation = (NcTypeTaskPlanTemplate) cr.uniqueResult(); 
                 if(actualRelation != null) {
                     actualRelation.setDisposition(relation.getDisposition());
@@ -253,7 +254,7 @@ public class NcTypeDAO extends BaseDAO {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
             Criteria cr = session.createCriteria(NcTypeTaskPlanTemplate.class);
-            cr.add(Restrictions.eq("ncTypeTaskPlanTemplatePk", relation.getNcTypeTaskPlanTemplatePk()));
+            cr.add(Restrictions.eq("ncTypeTaskPlanTemplatePk", relation.getNcTypeTaskPlanTemplatePk().longValue()));
             NcTypeTaskPlanTemplate actualRelation = (NcTypeTaskPlanTemplate) cr.uniqueResult(); 
             session.delete(actualRelation);
             tx.commit();

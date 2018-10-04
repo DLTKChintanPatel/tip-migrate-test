@@ -1,4 +1,4 @@
-// LINT_TAG 1A00523BB6293F45157798594647B01C9B6DD0BDBDC5412A5005338ACCB23465
+// LINT_TAG 1CA31C5DBE1B23CF16E69DE0AB57A8512D71A129382EC491B130C36670677346
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAgeHours;
@@ -305,7 +305,7 @@ public class NonconformanceGeneralDAO extends BaseDAO{
         if(!StringHelper.isNullorEmpty(templateName)){
             cr.add(Restrictions.eq("templateName", templateName));
         }
-        if(!StringHelper.isNullorEmpty(templateName)){
+        if(!StringHelper.isNullorEmpty(templateDesc)){
             cr.add(Restrictions.eq("templateDesc", templateDesc));
         }
         cr.add(Restrictions.in("businessUnit", businessUnit));
