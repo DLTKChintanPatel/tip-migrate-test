@@ -1,4 +1,4 @@
-// LINT_TAG BF1E955EE9425BE564073216AB9D0A9E7CCF5A125BE55CFD0ACA487F058C7CA7
+// LINT_TAG 35362D8A746E57478B5352B4A55CAABE847B477A30ABC2360C407630DEB80AD0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -259,7 +259,7 @@ public class CommonCodeMaintService {
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         GDispCodes dispositionCode = dispositionCodesDAO.getDisposition(request.getDispositionRecord().getDisCode(), businessUnits);
          if(dispositionCode != null && request.isIsNew()== true){
-            response.setMessage("DUPLICATE_DEFECT_CODE");
+            response.setMessage("DUPLICATE_DISPOSITION_CODE");
         }else{
              dispositionCodesDAO.updateSaveDispositionCode(request.getDispositionRecord(),request.isIsNew());
              response.setDispositionRecord(dispositionCodesDAO.getDisposition(request.getDispositionRecord().getDisCode(), businessUnits));

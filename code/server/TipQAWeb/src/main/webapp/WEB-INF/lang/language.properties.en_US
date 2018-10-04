@@ -5314,6 +5314,7 @@ LKUP_MFG = Lookup Manufacturer
 LKUP_SUPPLIER = Lookup Supplier
 LKUP_PROG_CODE = Lookup Program Code
 LKUP_PROC_CODE = Lookup Process Code
+QUERY_NAME_IS_BLANK = Query name can not be left blank.
 PRINT_CREATED_NC = Do you wish to print a list of the Nonconformances created during this session?
 FIND_SECURITY_GROUP = Find Security Group
 EDITS_DO_NOT_IMPACT_HISTORY = Note: Edits to This Screen Do Not Impact History Tab
