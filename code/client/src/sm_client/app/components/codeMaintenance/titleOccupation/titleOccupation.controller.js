@@ -1,0 +1,143 @@
+// LINT_TAG 8DCBE1551D6978348B8C8D32500315E32C9A0850F41E84CC04ADF18B28814E18
+'use strict';
+import $log from 'hlog';
+import ComponentController from '../../components.controller';
+import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumberFindForm.controller'
+import { openOperationFindForm } from '../../common/operationFindForm/operationFindForm.controller';
+import { openWorkOrderFindForm } from '../../common/workOrderFindForm/workOrderFindForm.controller';
+
+class TitleOccupationController extends ComponentController{
+    constructor(name, dataService, titleOccupationDomain, titleOccupationService, $state, $stateParams, $q, $scope) {
+        super(name, dataService, $state, $q, $scope);
+        this.dataService = dataService;
+        this.titleOccupationScope = $scope;
+        this.domain = titleOccupationDomain;
+        this.titleOccupationService = titleOccupationService;
+        this.userData = this.dataService.getUser().getUserData();
+        this.vari = this.dataService.returnLanguage();
+        if(!this.userData.menuAccessMap.SNfrmSnSpecInstruct218){
+            this.warningMessage = this.vari[0].NOT_AUTHORIZED_TITLE_OCCUPATIONS;
+            this.$state.go('error', {data: this.warningMessage });
+        }
+    }
+
+    setRecord(record){
+        this.domain.currentSelectedTitleOccupationRecord = record;
+        this.titleOccupationScope.$broadcast('TITLE_OCCUPATION_RECORD_CHANGED');
+    }
+
+    auditTrail() {
+        this.titleOccupationScope.$broadcast('AUDIT_TRAIL');
+    }
+
+    // Navigation
+    prevRecord() {
+        if (this.domain.currentTitleOccupationGridResults && this.domain.currentTitleOccupationGridResults.length > 1 && this.domain.currentRecordIndex > 0) {
+            this.domain.currentRecordIndex--;
+            this.setRecord(this.domain.currentTitleOccupationGridResults[this.domain.currentRecordIndex], this.Scope);
+        }
+    }
+
+    nextRecord() {
+        if (this.domain.currentTitleOccupationGridResults && this.domain.currentTitleOccupationGridResults.length > 1 && this.domain.currentRecordIndex < this.domain.currentTitleOccupationGridResults.length - 1) {
+            this.domain.currentRecordIndex++;
+            this.setRecord(this.domain.currentTitleOccupationGridResults[this.domain.currentRecordIndex], this.Scope);
+        }
+
+    }
+
+    firstRecord() {
+        if (this.domain.currentTitleOccupationGridResults && this.domain.currentTitleOccupationGridResults.length > 1) {
+            this.domain.currentRecordIndex = 0;
+            this.setRecord(this.domain.currentTitleOccupationGridResults[this.domain.currentRecordIndex], this.Scope);
+        }
+
+    }
+
+    lastRecord() {
+        if (this.domain.currentTitleOccupationGridResults && this.domain.currentTitleOccupationGridResults.length > 1) {
+            this.domain.currentRecordIndex = this.domain.currentTitleOccupationGridResults.length - 1;
+            this.setRecord(this.domain.currentTitleOccupationGridResults[this.domain.currentRecordIndex], this.Scope);
+        }
+    }
+
+    createNewTitleOccupation() {
+        this.titleOccupationScope.$broadcast('CREATE_TITLE_OCCUPATION');
+    }
+
+    deleteTitleOccupation() {
+        this.titleOccupationScope.$broadcast('DELETE_TITLE_OCCUPATION');
+    }
+
+    saveData() {
+        this.titleOccupationScope.$broadcast('SAVE_DATA');
+    }
+
+    cancelData() {
+        this.titleOccupationScope.$broadcast('CANCEL_CHANGES');
+    }
+
+    reactivateTitleOccupation() {
+        this.titleOccupationScope.$broadcast('REACTIVATE_TITLE_OCCUPATION');
+    }
+
+    openPartNumber() {
+        angular.element("#partNumberQuery").modal("show");
+        openPartNumberFindForm(this);
+    }
+
+    partNumberFindFormGridClickOK(partNumberSelectedRows) {
+        angular.element("#partNumberQuery").modal("hide");
+        if(partNumberSelectedRows.length > 0) {
+            this.domain.currentSelectedTitleOccupationRecord.partNumber = partNumberSelectedRows[0].partNumber;
+        }
+    }
+
+    openOperationFindForm() {
+        let findFormParams = {};
+        findFormParams.appliesTo = [];
+        findFormParams.appliesTo.push( "APPLIES_TO_ROUTING" );
+        angular.element("#OperationFind").modal("show");
+        openOperationFindForm( this, findFormParams );
+    }
+
+    selectOperationFind(selectRow) {
+        angular.element("#OperationFind").modal("hide");
+        this.domain.currentSelectedTitleOccupationRecord.operationCode = selectRow[0].operationCode;
+    }
+
+    openWorkOrderFindForm () {
+        angular.element("#WorkOrderFind").modal("show");
+        openWorkOrderFindForm(this);
+    }
+
+    selectWorkOrderFind ( selectedRow ) {
+        angular.element("#WorkOrderFind").modal("hide");
+        this.domain.currentSelectedTitleOccupationRecord.workOrder = selectedRow.workOrder;
+    }
+
+    checkGoingToStateToSaveModifiedData () {
+        let goingToState = super.getGoingToState();
+        if ( goingToState == "app.codemaintenance.titleoccupation.titleoccupationdetails" ) {
+            return false;
+        }
+        return true;
+    }
+
+    dateToFrmtDate(dateObj) {
+        let date = new Date(dateObj);
+        var str = "" + (date.getMonth() + 1);
+        var pad = "00";
+        var month = pad.substring(0, pad.length - str.length) + str;
+        str = "" + date.getDate();
+        var day = pad.substring(0, pad.length - str.length) + str;
+        pad = "0000";
+        str = "" + date.getFullYear();
+        var year = pad.substring(0, pad.length - str.length) + str;
+        let frmtDate = (month + '/' + day + '/' + year);
+        return frmtDate;
+    }
+
+}
+
+export default TitleOccupationController;

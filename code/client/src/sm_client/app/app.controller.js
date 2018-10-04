@@ -1,4 +1,4 @@
-// LINT_TAG D40F520FBEBDF06323BAD931F06B1958F8E9E94C1414F7758AFD9AED0F62F313
+// LINT_TAG C1FB2D1E93576535A15C09AED13532700DD497AB4A0D3BDCDB4E19584057C86C
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -202,8 +202,8 @@ class AppController extends ComponentController {
             }
         };
         this.waitForUserData();
-        
-        $scope.$on('BUSINESS_UNIT_CHANGED', function(event,arg){
+
+        $scope.$on('BUSINESS_UNIT_CHANGED', function (event, arg) {
             self.userData = self.dataService.getUser().getUserData();
         });
         // TODO - Enable this code
@@ -1806,6 +1806,12 @@ class AppController extends ComponentController {
             "markedFavorite": false,
             "parentID": 0,
             "checkBoxVisible": false
+        }, {
+            "keyId": 5,
+            "menuHeading": lang.CODE_MAINTENANCE,
+            "markedFavorite": false,
+            "parentID": 3,
+            "checkBoxVisible": false
         }];
     }
 
@@ -2524,7 +2530,7 @@ class AppController extends ComponentController {
                                         "isVisible": this.userCanViewPage('NCfrmGItemMaster188'),
                                         "name": "Item Master",
                                         "url": "app.itemmaster.itemmasterquery",
-                                        "accessType":  this.userData.menuAccessMap["NCfrmGItemMaster188"]? this.userData.menuAccessMap["NCfrmGItemMaster188"].accessType : "N"
+                                        "accessType": this.userData.menuAccessMap["NCfrmGItemMaster188"] ? this.userData.menuAccessMap["NCfrmGItemMaster188"].accessType : "N"
                                     },
                                     {
                                         "isVisible": this.userCanViewPage('NCfrmNcTaskCode188'),
@@ -2696,7 +2702,24 @@ class AppController extends ComponentController {
                         "menuName": "Reports"//TODO: need to cahange as lang.Server_Menu_Key_Name
                     },
                     {
-                        "menuName": lang.ADMINISTRATION
+                        "menuName": lang.ADMINISTRATION,
+                        "ul": [
+                            {
+                                "name": lang.CODE_MAINTENANCE,
+                                "li": [
+                                    {
+                                        "name": lang.DEPARTMENT,
+                                        "url": "app.codemaintenance.department.departmentquery",
+                                        "isVisible": true
+                                    },
+                                    {
+                                        "name": lang.TITLE_OCCUPATION,
+                                        "url": "app.codemaintenance.titleoccupation.titleoccupationquery",
+                                        "isVisible": true
+                                    }
+                                ]
+                            }
+                        ]
                     },
                     {
                         "menuName": lang.SET_UP
