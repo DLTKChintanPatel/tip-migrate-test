@@ -1,4 +1,4 @@
-// LINT_TAG 2A9ABDA3D4B712262DDEC7A10D88C1634CE3F2428318F06E597B9BE5CB13C76D
+// LINT_TAG 9EF3AB91E3CED3CC5A80E04CC085A22869684D8C643CC333C7FCA5D0D2B7E91E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -26,6 +26,7 @@ import com.tiptech.tipqadatamodel.dto.AuditListResultDTO;
 import com.tiptech.tipqadatamodel.dto.AuditSchedulingQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CommonCriteriaQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CriteriaRowOrderResponseDTO;
+import com.tiptech.tipqadatamodel.dto.CustomDataDTO;
 import com.tiptech.tipqadatamodel.dto.PassFailCodesDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.SelectDTO;
@@ -648,6 +649,21 @@ public class AuditDAO extends BaseDAO{
             audit.setAuditperformedByName(StringHelper.getConcatenatedString((String)item[32], (String)item[33]));
             audit.setToBeAuditedName(StringHelper.getConcatenatedString((String)item[34], (String)item[35]));
             audit.setInspByName(StringHelper.getConcatenatedString((String)item[36], (String)item[37]));
+            
+            // additional fields?
+            List<CustomDataDTO> addFields = new ArrayList<>();
+            if ( selects.size() > 0 ) {
+                int i = 37;
+                for ( SelectDTO s : selects ) {
+                    i++;
+                    CustomDataDTO data = new CustomDataDTO();
+                    data.setName(s.getSelectAs());
+                    data.setDisplayName(s.getDisplayKey());
+                    data.setCustomValue(item[i]);
+                    addFields.add(data);
+                }
+            }
+            audit.setAdditionalFields(addFields);
             
             response.add(audit);
         }
