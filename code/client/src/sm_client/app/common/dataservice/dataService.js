@@ -1,4 +1,4 @@
-// LINT_TAG A2258373B4647AEA41FC6495FA1687DD2EFDBA97611D64DBB89CBF761B32EB88
+// LINT_TAG 569F21C5FD7C92C2BB35865739D26840A73CE996C50A019A2C52245C9D6CFFD5
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4017,6 +4017,10 @@ class DataService {
         return this.doPut('cm/getDepartmentListForCodeMaintenance',params);
     }
 
+    getRecordLockQueryResult(params) {
+        return this.doPut('getRecordLockQueryResult', params);
+    }
+
     saveOrUpdateDepartmentListForCodeMaintenance(params) {
         return this.doPut('cm/saveOrUpdateDepartmentListForCodeMaintenance', params);
     }
@@ -4037,6 +4041,14 @@ class DataService {
 
     saveOrUpdateWorkShiftForCodeMaintenance(params) {
         return this.doPut('cm/saveOrUpdateWorkShiftForCodeMaintenance', params);
+    }
+
+    getCountryCodeQueryResult(params) {
+        return this.doPut("cm/getCountryCodeQueryResult", params);
+    }
+
+    saveOrUpdateCountryCode(params) {
+        return this.doPut("cm/saveOrUpdateCountryCode", params);
     }
 
     static factory ( $q, $http, restService ) {

@@ -1,4 +1,4 @@
-// LINT_TAG 747B88DA2D9AA1BBE3765ED81FE3E0712A0E2CE5EFF8C99E4C39D7A05003F4EA
+// LINT_TAG 87278ED5D027FA250911E16706BD161F4DBAA3F668C9C310393FA890FE2C734B
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2709,9 +2709,24 @@ class AppController extends ComponentController {
                     },
                     {
                         "menuName": lang.ADMINISTRATION,
-                        "ul": [{
-                            "name": lang.CODE_MAINTENANCE,
+                        "ul": [
+                            {
+                            "name": "General",
                             "li": [{
+                                "name": "Record Lock",
+                                "url": "app.codemaintenance.recordlock.recordlockquery",
+                                "isVisible": true
+                            }]
+                            },
+                            {
+                            "name": lang.CODE_MAINTENANCE,
+                            "li": [
+                                {
+                                    "isVisible": this.userCanViewPage('ACfrmAcCountryCode330'),
+                                    "name": lang.COUNTRY_CODE,
+                                    "url": "app.codemaintenance.countrycode.countrycodequery",
+                                },
+                                {
                                     "name": lang.DEPARTMENT,
                                     "url": "app.codemaintenance.department.departmentquery",
                                     "isVisible": this.userCanViewPage('ACfrmGDepartments330'),
@@ -2729,7 +2744,7 @@ class AppController extends ComponentController {
                                 {
                                     "name": lang.TITLE_OCCUPATION,
                                     "url": "app.codemaintenance.titleoccupation.titleoccupationquery",
-                                    "isVisible": true
+                                    "isVisible": this.userCanViewPage('ACfrmAcPersonnelTitle330'),
                                 }
                             ]
                         }]
