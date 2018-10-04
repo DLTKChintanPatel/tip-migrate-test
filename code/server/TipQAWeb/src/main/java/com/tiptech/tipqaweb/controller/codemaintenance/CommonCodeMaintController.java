@@ -1,4 +1,4 @@
-// LINT_TAG 170E33B2E5483D8BCD0B88AC7CE5B35FC3DB952D1BCE81FA050A6449C4DCB470
+// LINT_TAG 1B7560122FFDABD4F91867A06EB4CCF93D5ABA493D5B2C9F7345920C7706441D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,10 +9,14 @@ package com.tiptech.tipqaweb.controller.codemaintenance;
 import com.tiptech.tipqadatamodel.domain.CodeMaintenanceDepartmentListResponseDTO;
 import com.tiptech.tipqadatamodel.domain.CodeMaintenanceSubscriptionIdentifierRequestDTO;
 import com.tiptech.tipqadatamodel.domain.CodeMaintenanceSubscriptionIdentifierResponseDTO;
+import com.tiptech.tipqadatamodel.domain.CodeMaintenanceWorkShiftRequestDTO;
+import com.tiptech.tipqadatamodel.domain.CodeMaintenanceWorkShiftResponseDTO;
 import com.tiptech.tipqadatamodel.domain.SaveCodeMaintenanceDepartmentListRequestDTO;
 import com.tiptech.tipqadatamodel.domain.SaveCodeMaintenanceDepartmentListResponseDTO;
 import com.tiptech.tipqadatamodel.domain.SaveCodeMaintenanceSubscriptionIdentRequestDTO;
 import com.tiptech.tipqadatamodel.domain.SaveCodeMaintenanceSubscriptionIdentResponseDTO;
+import com.tiptech.tipqadatamodel.domain.SaveCodeMaintenanceWorkShiftRequestDTO;
+import com.tiptech.tipqadatamodel.domain.SaveCodeMaintenanceWorkShiftResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CauseCodeListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CodeMaintenanceDepartmentListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ComplaintCodeListRequestDTO;
@@ -537,6 +541,34 @@ public class CommonCodeMaintController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new SaveCodeMaintenanceSubscriptionIdentResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/cm/getWorkShiftsForCodeMaintenance", method = RequestMethod.PUT)
+    public CodeMaintenanceWorkShiftResponseDTO getWorkShiftsForCodeMaintenance(@RequestBody CodeMaintenanceWorkShiftRequestDTO request) {
+        CodeMaintenanceWorkShiftResponseDTO response = null;
+        try {
+            response = commonCodeMaintService.getWorkShifts(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new CodeMaintenanceWorkShiftResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/cm/saveOrUpdateWorkShiftForCodeMaintenance", method = RequestMethod.PUT)
+    public SaveCodeMaintenanceWorkShiftResponseDTO saveOrUpdateWorkShiftForCodeMaintenance(@RequestBody SaveCodeMaintenanceWorkShiftRequestDTO request) {
+        SaveCodeMaintenanceWorkShiftResponseDTO response = null;
+        try {
+            response = commonCodeMaintService.saveOrUpdateWorkShiftRecord(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new SaveCodeMaintenanceWorkShiftResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
