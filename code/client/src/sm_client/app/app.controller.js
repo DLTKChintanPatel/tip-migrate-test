@@ -1,4 +1,4 @@
-// LINT_TAG 87278ED5D027FA250911E16706BD161F4DBAA3F668C9C310393FA890FE2C734B
+// LINT_TAG 3D6EE71C26B54BE18E46D0DC95F3B4D53E1AB6CAF9CFD642AD0FABB1D4F157D4
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2471,16 +2471,16 @@ class AppController extends ComponentController {
     getNonconformance(lang) {
         let megaMenu = {
             "megaMenu": {
-                "heading": "Nonconformance",//TODO: need to cahange as lang.Server_Menu_Key_Name
+                "heading": lang.NONCONFORMANCE,
                 "menuItem": [
                     {
-                        "menuName": "Process",//TODO: need to cahange as lang.Server_Menu_Key_Name
+                        "menuName": lang.PROCESS,
                         "ul": [
                             {
                                 "li": [
                                     {
                                         "isVisible": true,//TODO: need to update
-                                        "name": "Nonconformance",//TODO: need to cahange as lang.Server_Menu_Key_Name
+                                        "name": lang.NONCONFORMANCE,
                                         "url": "app.nonconformance.nclist"
                                     }
                                 ]
@@ -2488,7 +2488,7 @@ class AppController extends ComponentController {
                         ]
                     },
                     {
-                        "menuName": "Reports",//TODO: need to cahange as lang.Server_Menu_Key_Name
+                        "menuName": lang.REPORTS,
                         "ul": [
                             {
                                 "li": [
@@ -2531,12 +2531,6 @@ class AppController extends ComponentController {
                                         "name": lang.STANDARD_DISPOSITION,
                                         "url": "app.codemaintenance.standarddisposition.standarddispositionquery",
                                         "accessType": this.userData.menuAccessMap["NCfrmNcDispCmnts188"] ? this.userData.menuAccessMap["NCfrmNcDispCmnts188"].accessType : "N"
-                                    },
-                                    {
-                                        "isVisible": this.userCanViewPage('NCfrmGItemMaster188'),
-                                        "name": "Item Master",
-                                        "url": "app.itemmaster.itemmasterquery",
-                                        "accessType": this.userData.menuAccessMap["NCfrmGItemMaster188"] ? this.userData.menuAccessMap["NCfrmGItemMaster188"].accessType : "N"
                                     },
                                     {
                                         "isVisible": this.userCanViewPage('NCfrmNcTaskCode188'),
@@ -2993,14 +2987,19 @@ class AppController extends ComponentController {
                                 "li": [
                                     {
                                         "isVisible": this.userCanViewPage('SFEtsWORouting834'),//TODO: need to update
-                                        "name": "Routing",//TODO: need to cahange as lang.Server_Menu_Key_Name
+                                        "name": lang.ROUTING,
                                         "url": "app.masterdata.mdrouting.mdroutingquery"
                                     },
-
                                     {
                                         "isVisible": this.userCanViewPage('SFEtsWOPriority834'),//TODO: need to update
-                                        "name": "Work Order",//TODO: need to cahange as lang.Server_Menu_Key_Name
+                                        "name": lang.WORK_ORDER,
                                         "url": "app.masterdata.mdworkorder.woquery"
+                                    },
+                                    {
+                                        "isVisible": this.userCanViewPage('NCfrmGItemMaster188'),
+                                        "name": lang.ITEM_MASTER,
+                                        "url": "app.itemmaster.itemmasterquery",
+                                        "accessType": this.userData.menuAccessMap["NCfrmGItemMaster188"] ? this.userData.menuAccessMap["NCfrmGItemMaster188"].accessType : "N"
                                     }
                                 ]
                             }
