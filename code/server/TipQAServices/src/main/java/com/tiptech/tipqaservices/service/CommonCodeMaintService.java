@@ -1,4 +1,4 @@
-// LINT_TAG FF1A093FFFA8C16D0095143FF855B9CBD10FACE69BBEC5118D3AD96CF872DE62
+// LINT_TAG D001CAFA01F26F00302C87AC7CF076D04EEDACD8DE1812C39CD9EF7418E7F7C9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,6 +8,7 @@ package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
 import com.tiptech.tipqadatamodel.dao.CorrectiveActionDAO;
+import com.tiptech.tipqadatamodel.dao.CountryCodeDAO;
 import com.tiptech.tipqadatamodel.dao.DefectCodesDAO;
 import com.tiptech.tipqadatamodel.dao.DefectLocationDAO;
 import com.tiptech.tipqadatamodel.dao.DepartmentDAO;
@@ -34,6 +35,7 @@ import com.tiptech.tipqadatamodel.domain.GBinLocationCodes;
 import com.tiptech.tipqadatamodel.domain.GCaCode;
 import com.tiptech.tipqadatamodel.domain.GCauseCodes;
 import com.tiptech.tipqadatamodel.domain.GComplaintCode;
+import com.tiptech.tipqadatamodel.domain.GCountryCode;
 import com.tiptech.tipqadatamodel.domain.GDefectCodes;
 import com.tiptech.tipqadatamodel.domain.GDefectLocation;
 import com.tiptech.tipqadatamodel.domain.GDepartments;
@@ -103,10 +105,15 @@ import com.tiptech.tipqaservices.dto.CauseCodeUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.CorrectiveActionCodeListRequestDTO;
 import com.tiptech.tipqaservices.dto.CorrectiveActionCodeListResponseDTO;
 import com.tiptech.tipqaservices.dto.CorrectiveActionCodeUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.CountryCodeQueryRequestDTO;
+import com.tiptech.tipqaservices.dto.CountryCodeQueryResponseDTO;
 import com.tiptech.tipqaservices.dto.DefectCodeUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.DesignAuthorityListRequestDTO;
 import com.tiptech.tipqaservices.dto.DesignAuthorityListResponseDTO;
 import com.tiptech.tipqaservices.dto.DesignAuthorityUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.SaveCountryCodeRequestDTO;
+import com.tiptech.tipqaservices.dto.SaveCountryCodeResponseDTO;
+import java.sql.SQLException;
 import java.util.List;
 
 import com.tiptech.tipqaservices.dto.SaveOrUpdateTitleOccupationRequestDTO;
@@ -190,7 +197,7 @@ public class CommonCodeMaintService {
     private AccessControlDAO accessControlDAO;
 
     @Autowired
-    private AccessControlDAO accessControlDAO;
+    private CountryCodeDAO countryCodeDAO;
     
     public BinLocationListResponseDTO getBinLocationList(BinLocationListRequestDTO request) throws Exception{
         BinLocationListResponseDTO response = new BinLocationListResponseDTO();
@@ -604,6 +611,24 @@ public class CommonCodeMaintService {
 
         accessControlDAO.saveOrUpdateTitleOccupationData(
                 acPersonnelTitlePk, personnelTitle, personnelTitleDesc, rStatus, businessUnit);
+    }
+
+    public CountryCodeQueryResponseDTO getCountryCodeQueryResult(CountryCodeQueryRequestDTO request) {
+        CountryCodeQueryResponseDTO response = new CountryCodeQueryResponseDTO();
+        response.setCountryCodeList(countryCodeDAO.getCountryCodeList(request.getCountryCode(), request.getCountryName(), request.getRStatus()));
+        return response;
+    }
+    
+    public SaveCountryCodeResponseDTO saveOrUpdateCountryCode(SaveCountryCodeRequestDTO request) throws SQLException {
+        SaveCountryCodeResponseDTO response = new SaveCountryCodeResponseDTO();
+        GCountryCode gCountryCodeToSave = request.getgCountryCode();
+        if(gCountryCodeToSave != null) {
+            gCountryCodeToSave.setDateModified(dateUtils.getCurrentDBDate());
+            gCountryCodeToSave.setWhoModified(userInfo.getLoginId());
+            response.setSuccess(countryCodeDAO.saveOrUpdateCountryCode(gCountryCodeToSave, gCountryCodeToSave.getGCountryCodePk() == 0));
+            response.setgCountryCode(gCountryCodeToSave);
+        }
+        return response;
     }
     
 }

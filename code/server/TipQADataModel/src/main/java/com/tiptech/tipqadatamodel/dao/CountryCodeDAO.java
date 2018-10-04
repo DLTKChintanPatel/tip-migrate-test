@@ -1,4 +1,4 @@
-// LINT_TAG F4A00F0D57CD48A8A5D796629DC748A9B78814CACC0E8CCEB2393E25876FC2BD
+// LINT_TAG 3532B44CB7C98E3D2EA051EEAAD4F4D1B70CECBD6ED40ED28EA8FE3049EF58AF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -14,6 +14,7 @@ import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
+import org.hibernate.Transaction;
 import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
@@ -52,5 +53,61 @@ public class CountryCodeDAO {
         }
         List<GCountryCode> resultList = ca.list();
         return resultList;
+    }
+    
+    public List<GCountryCode> getCountryCodeList(String countryCode, String countryName, String rStatus) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria ca = session.createCriteria(GCountryCode.class);
+        if(!StringHelper.isNullorEmpty(countryCode)){
+            if(countryCode.contains("%") || countryCode.contains("_")){
+                ca.add(Restrictions.like("countryCode", countryCode));
+            }else{
+                ca.add(Restrictions.eq("countryCode", countryCode));
+            }
+        }
+        if(!StringHelper.isNullorEmpty(countryName)){
+            if(countryName.contains("%") || countryName.contains("_")){
+                ca.add(Restrictions.like("countryName", countryName));
+            }else{
+                ca.add(Restrictions.eq("countryName", countryName));
+            }
+        }
+        if(!StringHelper.isNullorEmpty(rStatus)) {
+            if(rStatus.contains("%") || rStatus.contains("_")) {
+                ca.add(Restrictions.like("RStatus", rStatus));
+            } else {
+                ca.add(Restrictions.eq("RStatus", rStatus));
+            }
+        }
+        List<GCountryCode> resultList = ca.list();
+        return resultList;
+    }
+    
+    public boolean saveOrUpdateCountryCode(GCountryCode gCountryCode, boolean isNew) {
+        Transaction transaction = null;
+        Session session = sessionFactory.openSession();
+        boolean isSuccess = false;
+        try{
+            transaction = session.beginTransaction();
+            transaction.setTimeout(1000);
+            if(isNew) {
+                session.save(gCountryCode);
+            } else {
+                session.update(gCountryCode);
+            }
+            
+            transaction.commit();
+            session.close();
+            isSuccess = true;
+        } catch(Exception e) {
+            if(transaction != null) {
+                transaction.rollback();
+            }
+            session.close();
+            isSuccess = false;
+            throw e;
+        }
+        
+        return isSuccess;
     }
 }

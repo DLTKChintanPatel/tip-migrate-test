@@ -1,4 +1,4 @@
-// LINT_TAG E07FEE3D78DF471F509409CF42D05E0BFDE612A089602E4402E785B44FD1540F
+// LINT_TAG 22CCDB92DECBE95D7CFA137FBFB1C721DBF6E442C1A90EA4A47A5CA6DC5C6601
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -66,6 +66,8 @@ import com.tiptech.tipqaservices.dto.CauseCodeUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.CorrectiveActionCodeListRequestDTO;
 import com.tiptech.tipqaservices.dto.CorrectiveActionCodeListResponseDTO;
 import com.tiptech.tipqaservices.dto.CorrectiveActionCodeUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.CountryCodeQueryRequestDTO;
+import com.tiptech.tipqaservices.dto.CountryCodeQueryResponseDTO;
 import com.tiptech.tipqaservices.dto.DefectCodeUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.DesignAuthorityListRequestDTO;
 import com.tiptech.tipqaservices.dto.DesignAuthorityListResponseDTO;
@@ -73,6 +75,8 @@ import com.tiptech.tipqaservices.dto.DesignAuthorityUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveOrUpdateTitleOccupationRequestDTO;
 import com.tiptech.tipqaservices.dto.TitleOccupationQueryRequestDTO;
 import com.tiptech.tipqaservices.dto.TitleOccupationQueryResponseDTO;
+import com.tiptech.tipqaservices.dto.SaveCountryCodeRequestDTO;
+import com.tiptech.tipqaservices.dto.SaveCountryCodeResponseDTO;
 import com.tiptech.tipqaservices.service.CommonCodeMaintService;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -601,6 +605,35 @@ public class CommonCodeMaintController {
             logger.error(e.getMessage(), e);
             response = new TitleOccupationQueryResponseDTO();
             response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/cm/getCountryCodeQueryResult", method = RequestMethod.PUT)
+    public CountryCodeQueryResponseDTO getCountryCodeQueryResult(@RequestBody CountryCodeQueryRequestDTO request) {
+        CountryCodeQueryResponseDTO response = null;
+        try {
+            response = commonCodeMaintService.getCountryCodeQueryResult(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new CountryCodeQueryResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/cm/saveOrUpdateCountryCode", method = RequestMethod.PUT)
+    public SaveCountryCodeResponseDTO saveOrUpdateCountryCode(@RequestBody SaveCountryCodeRequestDTO request) {
+        SaveCountryCodeResponseDTO response = null;
+        try {
+            response = commonCodeMaintService.saveOrUpdateCountryCode(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new SaveCountryCodeResponseDTO();
+            response.setSuccess(false);
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;
     }
