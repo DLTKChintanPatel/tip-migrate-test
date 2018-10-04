@@ -1,4 +1,4 @@
-// LINT_TAG C4237DBE23BEA76D43D4E34C99EB16C1C5D9519E9351A95759442FF7094D5967
+// LINT_TAG 201E8F5096577576139D0D76AA93C454880C3C36DBA0DE60AB9A331A89279011
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2945,7 +2945,7 @@ class DataService {
         return this.doPut( '/getItemMasterOnHold', params );
     }
 
-    //Item master 
+    //Item master
     getItemMasterList(params){
         return this.doPut( 'itemMaster/getItemMasterList', params );
     }
@@ -3152,6 +3152,15 @@ class DataService {
     // Specific Instruction
     getSpecificInstructionQueryResult ( params ) {
         return this.doPut( '/getspecificinstructionqueryresult', params );
+    }
+
+    // Title / Occupation
+    getTitleOccupationQueryResult ( params ) {
+        return this.doPut( 'getTitleOccupationQueryResult', params );
+    }
+
+    saveOrUpdateTitleOccupationData ( params ) {
+        return this.doPut( 'saveOrUpdateTitleOccupationData', params );
     }
 
     // LoginId
@@ -3808,7 +3817,7 @@ class DataService {
     saveUpdateWorkCenter( params ){
         return this.doPut( 'cm/updateSaveWorkCenter', params );
     }
-    
+
     getModuleSetupData(params) {
         return this.doPut('getmodulesetupdata', params);
     }
@@ -3847,11 +3856,11 @@ class DataService {
     getProgramCodeList( params ){
         return this.doPut( 'cm/getProgramCodeList', params );
     }
-    
+
     getAllBusinessUnitsDataForSecurityGroup(params){
         return this.doPut('getLoginIdSecurityGroupListAllBusinessUnitsData',params);
     }
-	
+
     getAuditTrailDataForSecurityGroup(params) {
         return this.doPut('getLoginIdSecurityGroupListAuditTrailData',params);
     }
@@ -3859,11 +3868,11 @@ class DataService {
     getSecurityGroupListDataForLoginId(params) {
         return this.doPut('getLoginIdSecurityGroupListData', params);
     }
-	
+
     saveLoginIdSecurityGroupListData(params) {
         return this.doPut('saveLoginIdSecurityGroupListData', params);
     }
-	
+
     getFactoryOperationData ( params ) {
         return this.doPut( 'ncGeneral/getFactoryOperationData', params );
     }
@@ -3979,7 +3988,7 @@ class DataService {
     deleteDayData ( params ) {
         return this.doPut( 'deleteDayData', params );
     }
-    
+
     saveDayData( params ){
         return this.doPut( 'saveDayData', params );
     }
@@ -3987,7 +3996,7 @@ class DataService {
     getNcListForEsca( params ){
         return this.doPut( 'ncGeneral/getNcListForEsca', params );
     }
-    
+
     saveEscalationData( params ){
         return this.doPut( 'ncGeneral/saveEscalationData', params );
     }
