@@ -1,4 +1,4 @@
-// LINT_TAG 5E5903A5C1962A3FDCF18ED0F185680E3A89CCEBC58A5F4F77479C7D6C101748
+// LINT_TAG 7E9C8C18FB2FDA6F0FEDC60694A41277A58392DB6CA5872DE51E138136AB352D
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2762,6 +2762,22 @@ class DataService {
 
     findSecurityGroupList ( params ) {
         return this.doPut( 'find/securityGroup', params );
+    }
+    
+    findSubscriptionIdentifierList ( params ) {
+        return this.doPut( 'find/subscriptionIdent', params );
+    }
+
+    findPersonnelTitleList ( params ) {
+        return this.doPut( 'find/personnelTitle', params );
+    }
+
+    findWorkShiftList ( params ) {
+        return this.doPut( 'find/workShift', params );
+    }
+
+    findRecordLockList ( params ) {
+        return this.doPut( 'find/recordLock', params );
     }
 
     //PwAdmins

@@ -1,4 +1,4 @@
-// LINT_TAG 374582D1F182E275A87BAA458E3D3E94046A67AF08B4E310F6E442EA17F1CFD7
+// LINT_TAG 8ECBB0E49C6941BBBE55CB3AE8357A64F0EC2A8589484441B068CC391BB3AE1F
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -21,6 +21,7 @@ class NonconformanceController extends ComponentController {
         this.ncscope = $scope;
         this.$compile = $compile;
         this.Scope = $scope.vm;
+        this.timeout = $timeout;
         this.name = name;
         this.vari = this.dataService.returnLanguage();
         this.userData = this.dataService.getUser().getUserData();
@@ -1629,7 +1630,7 @@ class NonconformanceController extends ComponentController {
         let findFormParams = {
             appliesTo: "NC"
         }
-        openDataSegmentFindForm(this, false, findFormParams);
+        openDataSegmentFindForm(this, false, findFormParams, this.$timeout);
     }
 
     loginIdFindFormGridClickOK (rows) {

@@ -1,13 +1,10 @@
-// LINT_TAG 1F4E98D3CCF72EF777E371D4306AC69E7233FE03ED5AD62F8E0CE3099926F233
+// LINT_TAG 6F17CD3C6260A61D96B7790872AD2BAF8223D7B857FE7C77B095D39CEC179BC6
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
 import 'angular-ui-router';
 import workOrderTypeComponent from './workOrderType.component';
 import 'angular-sanitize';
-import * as jQuery from 'jquery';
-import * as Globalize from 'jquery/globalize';
-import * as dx from 'DevExpress';
 import workOrderTypeService from './workOrderType.svc';
 import workOrderTypeQuery from './workOrderTypeQuery/workOrderTypeQuery';
 import workOrderTypeList from './workOrderTypeList/workOrderTypeList';

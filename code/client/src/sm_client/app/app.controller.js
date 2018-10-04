@@ -1,4 +1,4 @@
-// LINT_TAG 56D0E8281DA40B326ACB0BE7D272947853AD21A9F231BFD143A3C4F99AA9CC4A
+// LINT_TAG 2B8523C81837FE16C36F6FBB7D29A69A8700695BA024A2FC36BA9E7ECB8575E9
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2488,9 +2488,15 @@ class AppController extends ComponentController {
                                 "li": [
                                     {
                                         "isVisible": this.userCanViewPage('NCfrmNcParetoRpt119'),
-                                        "name": "NC Pareto",
+                                        "name": lang.NC_PARETO,
                                         "url": "app.ncreports.ncreportspareto",
                                         "accessType": this.userData.menuAccessMap["NCfrmNcParetoRpt119"] ? this.userData.menuAccessMap["NCfrmNcParetoRpt119"].accessType : "N"
+                                    },
+                                    {
+                                        "isVisible": this.userCanViewPage('NCfrmNcDailyNcRpt119'),
+                                        "name": lang.NC_DAILY_ACTIVITY_LOG,
+                                        "url": "app.ncreports.ncdailyactivitylog",
+                                        "accessType": this.userData.menuAccessMap["NCfrmNcDailyNcRpt119"] ? this.userData.menuAccessMap["NCfrmNcDailyNcRpt119"].accessType : "N"
                                     }
                                 ]
                             }
@@ -2509,16 +2515,16 @@ class AppController extends ComponentController {
                                         "accessType": this.userData.menuAccessMap["NCfrmGDispCodes188"] ? this.userData.menuAccessMap["NCfrmGDispCodes188"].accessType : "N"
                                     },
                                     {
-                                        "isVisible": this.userCanViewPage('NCtsClosure349'),
+                                        "isVisible": this.userCanViewPage('NCfrmNcCloseCmnts188'),
                                         "name": lang.STANDARD_CLOSURE,
                                         "url": "app.codemaintenance.standardclosure.standardclosurequery",
-                                        "accessType": this.userData.menuAccessMap["NCtsClosure349"] ? this.userData.menuAccessMap["NCtsClosure349"].accessType : "N"
+                                        "accessType": this.userData.menuAccessMap["NCfrmNcCloseCmnts188"] ? this.userData.menuAccessMap["NCfrmNcCloseCmnts188"].accessType : "N"
                                     },
                                     {
-                                        "isVisible": this.userCanViewPage('NCtsDisposition349'),
+                                        "isVisible": this.userCanViewPage('NCfrmNcDispCmnts188'),
                                         "name": lang.STANDARD_DISPOSITION,
                                         "url": "app.codemaintenance.standarddisposition.standarddispositionquery",
-                                        "accessType": this.userData.menuAccessMap["NCtsDisposition349"] ? this.userData.menuAccessMap["NCtsDisposition349"].accessType : "N"
+                                        "accessType": this.userData.menuAccessMap["NCfrmNcDispCmnts188"] ? this.userData.menuAccessMap["NCfrmNcDispCmnts188"].accessType : "N"
                                     },
                                     {
                                         "isVisible": this.userCanViewPage('NCfrmGItemMaster188'),

@@ -1,12 +1,8 @@
-// LINT_TAG A8C85EE2A76AA2CAECF3BE64071FF5998148443A4185F3AF5D42A53A52009E7C
+// LINT_TAG 87CA7D8C76A4307284D5147F6B228CDF0BE3EF4880A58DABEC991265F68346E6
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
 import 'angular-sanitize';
-import * as jQuery from 'jquery';
-import * as Globalize from 'jquery/globalize';
-import * as dx from 'DevExpress';
-import Grid from './../../../grid/grid';
 import standardClosureFormViewComponent from './standardClosureFormView.component';
 import standardClosureFormViewService from './standardClosureFormView.svc';
 

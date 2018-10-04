@@ -1,13 +1,10 @@
-// LINT_TAG 736EE69E514AE363D9B4F4F840B416260066BDD97120D24D4C9A629B6B63850E
+// LINT_TAG 1146BD78CD38121A2090F5EEBB4D9501D1A994C5614F9B0486FA26E8E6FE625C
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
 import 'angular-ui-router';
 import programCodeComponent from './programCode.component';
 import 'angular-sanitize';
-import * as jQuery from 'jquery';
-import * as Globalize from 'jquery/globalize';
-import * as dx from 'DevExpress';
 import programCodeService from './programCode.svc';
 import programCodeQuery from './programCodeQuery/programCodeQuery';
 import programCodeList from './programCodeList/programCodeList';

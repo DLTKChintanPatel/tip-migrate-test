@@ -1,3 +1,4 @@
+// LINT_TAG F3FB2E3CD2B02BA96A7FE47796C2829341A23896CDB0EC7C99B2A168FD81F568
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
@@ -471,6 +472,7 @@ class SmListController extends SupplierMasterController {
         } else {
             this.commentText = '';
         }
+        this.commentAttachSettings.isViewOnly = this.isSmPartCertiViewOnly; 
     }
 
     applyMenuItemAccess() {
@@ -514,9 +516,7 @@ class SmListController extends SupplierMasterController {
         }
         let request = {
             loginId: this.userData.loginId,
-            businessUnit: this.userData.businessUnit,
             supplierCategory: suppliermasterSelectedRow.srCategory,
-            loginId : this.userData.loginId,
             supplierNumber : suppliermasterSelectedRow.supplier,
             siteCode : this.userData.businessUnitObj.activateSupplierBySiteCode == 'T'? this.domain.getCurrentSiteCode() : this.userData.businessUnitObj.defaultSiteCode,
             businessUnit : this.userData.businessUnit,

@@ -1,8 +1,9 @@
+// LINT_TAG 1D87E3A38B9E99DED8AF30E4E102AC3B7CA0E5313756AF1300CF51DB7AF76CD1
 'use strict';
 import $log from 'hlog';
 import StandardDispositionController from '../standardDisposition.controller'
 import GridController from './../../../grid/grid.controller';
-import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig } from './../../../grid/grid.controller';
+import { getGridInstance } from './../../../grid/grid.controller';
 
 class StandardDispositionListController extends StandardDispositionController {
     constructor(standardDispositionListService, dataService, $state, standarddispositiondomain, $stateParams, $q, $scope, $location, $timeout, standarddispositionservice) {
@@ -26,10 +27,10 @@ class StandardDispositionListController extends StandardDispositionController {
             this.routingListGridData = this.domain.originalGridData;
         }
 
-        $scope.$on( 'RECORD_CHANGED', function ( event, arg ) {
+        $scope.$on( 'RECORD_CHANGED', function ( ) {
             self.updateGridRow();
         } );
-        $scope.$on( 'DELETE_DATA', function ( event, arg ) {
+        $scope.$on( 'DELETE_DATA', function ( ) {
             self.updateGridRow();
         } );
 
@@ -52,7 +53,7 @@ class StandardDispositionListController extends StandardDispositionController {
             $log.info( 'onContentReady', e ); 
             var keys = e.component.getSelectedRowKeys();
             if(self.domain.originalGridData.length > 0){
-                if ( keys.length == 0 &&  self.domain.currentSelectedRecord == null) {
+                if ( keys.length == 0 && self.domain.currentSelectedRecord == null) {
                     e.component.selectRowsByIndexes( 0 );
                     self.domain.currentRecordIndex = 0;
                     self.domain.currentSelectedRecord = (self.domain.originalGridData && self.domain.originalGridData.length > 0) ? self.domain.originalGridData[0]: {};

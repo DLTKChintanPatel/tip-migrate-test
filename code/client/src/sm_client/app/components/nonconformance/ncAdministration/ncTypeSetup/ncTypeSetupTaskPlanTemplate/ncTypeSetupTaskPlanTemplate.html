@@ -2,13 +2,13 @@
     <div class="row margin-btn-rows">   
         <div class="col-md-12 col-sm-12 col-xs-12">
             <div class="row">
-                <div class="col-md-offset-4 col-md-4 col-sm-4">
+                <div class="col-md-12 col-sm-12 col-xs-12">
                     <div class="pull-right">
                         <button class="btn btn-default" ng-attr-title="{{vm.vari[0].NEW}}" ng-disabled="vm.isGridDataModified || vm.isScreenReadOnlyGrid || !vm.domain.ncType || !(vm.domain.ncType.ncTypePk > 0)"
                             ng-click="vm.addRow()">
                             <i class="glyphicon glyphicon-plus noMargin"></i>
                         </button>
-                        <button class="btn btn-default" ng-attr-title="{{vm.vari[0].DELETE}}" ng-disabled="vm.isGridDataModified  || vm.isScreenReadOnlyGrid || !vm.domain.ncType || !(vm.domain.ncType.ncTypePk > 0)"
+                        <button class="btn btn-default" ng-attr-title="{{vm.vari[0].DELETE}}" ng-disabled="vm.isGridDataModified  || vm.isScreenReadOnlyGrid || !vm.domain.ncType || !(vm.domain.ncType.ncTypePk > 0) || !vm.isRowSelected()"
                             ng-click="vm.deleteData()">
                             <i class="glyphicon glyphicon-minus noMargin"></i>
                         </button>
@@ -25,7 +25,7 @@
             </div>
             <label>{{ vm.vari[0].EDIT_TO_THIS_TAB_DOES_NOT_IMPACT_HISTORY_TAB }}</label>
             <br>
-            <span>{{ vm.vari[0].WHEN_DISP_CODE_USED_IN_NC_MATCHING_APPROVAL_GROUP_INSERT }}</span>
+            <span>{{ vm.vari[0].WHEN_DISP_CODE_USED_IN_NC_MATCHING_TASK_PLAN_INSERT }}</span>
             <tipgrid 
                 gridcontainer= "vm.taskPlanTemplateNcTypeListGridContainer" 
                 gridconfig= "vm.taskPlanTemplateNcTypeListGridConfig" 
@@ -59,6 +59,39 @@
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div></button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Task plan templates model -->
+<div class="modal" id="taskPlanTemplateSelect" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-center">{{vm.vari[0].PLEASE_SELECT_TASK_PLAN_TEMPLATE}}</h5>
+                <div class="pull-right">
+                    <button type="button" class="btn-sm" data-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn-sm btn-primary" data-dismiss="modal" ng-click="vm.selectTaskPlanTemplate()">{{vm.vari[0].OK}}</button>
+                </div>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <tipgrid gridcontainer="vm.taskPlanTemplateUpperGridContainer" gridconfig="vm.taskPlanTemplateUpperGridConfig" results="vm.taskPlanTemplates"></tipgrid>
+                            </div>
+                            <div class="col-sm-12">
+                                <tipgrid gridcontainer="vm.taskPlanTemplateLowerGridContainer" gridconfig="vm.taskPlanTemplateLowerGridConfig" results="vm.taskPlanTemplateLower"></tipgrid>
+                            </div>
+                            <div class="col-sm-12">
+                                <textarea id="" class="form-control" rows="5" ng-model="vm.ncTaskTemplateCodeText" readonly ></textarea>
+                                <attachmentbar class="dropdown" settings="vm.ncTaskTemplateCodeAttachSettings"></attachmentbar>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
     </div>

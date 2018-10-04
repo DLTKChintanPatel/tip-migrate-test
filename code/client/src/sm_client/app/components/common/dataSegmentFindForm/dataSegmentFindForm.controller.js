@@ -1,4 +1,4 @@
-// LINT_TAG E4188433980FD620C47B7AA774D08DCD59E6868AAEB8980199518E5CC96F857B
+// LINT_TAG 601CCA0E9D69B3BFC6FB3B4DA7608CA3B651263A656A36A1E3363C5557F1AE15
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -8,8 +8,9 @@ var lookupParams = {};
 var singleSelect = false;
 
 class DataSegmentFindFormController{
-	constructor($stateParams, $state, $q, $scope, dataService, datasegmentservice){
+	constructor($stateParams, $state, $q, $scope, dataService, datasegmentservice, $timeout){
         this.name = 'dataSegmentFindForm';
+        this.$timeout = $timeout;
         this.dataService = dataService
         this.$state = $state;
         this.dataSegmentService = datasegmentservice;
@@ -34,6 +35,7 @@ class DataSegmentFindFormController{
 
     findDataSegment(){
         angular.element('#fdatasegmentResult').trigger('click');
+        
         this.dataSegmentListGridData = [];
         let params = {
             label: this.segmentName,
@@ -165,9 +167,11 @@ class DataSegmentFindFormController{
 
 }
 
-export function openDataSegmentFindForm( pageScope, selectionModeSingle, params ) {
+export function openDataSegmentFindForm( pageScope, selectionModeSingle, params, timedelay) {
     angular.element('#dataSegmentQuery').modal('show');
-    angular.element('#fdatasegmentQuery').trigger('click');
+    timedelay(function() {
+        angular.element('#queryButton').trigger('click');
+    });
     parentScope = pageScope;
     lookupParams = params;
     if ( selectionModeSingle ) {

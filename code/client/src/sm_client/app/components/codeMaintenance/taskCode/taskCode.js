@@ -1,12 +1,10 @@
+// LINT_TAG B9ECC4B263C54D5FD1FD92F2AE6A03395BFA26F378AF22B63C6628EC810551FC
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
 import 'angular-ui-router';
 import taskCodeComponent from './taskCode.component';
 import 'angular-sanitize';
-import * as jQuery from 'jquery';
-import * as Globalize from 'jquery/globalize';
-import * as dx from 'DevExpress';
 import taskCodeService from './taskCode.svc';
 import taskCodeQuery from './taskCodeQuery/taskCodeQuery';
 import taskCodeList from './taskCodeList/taskCodeList';

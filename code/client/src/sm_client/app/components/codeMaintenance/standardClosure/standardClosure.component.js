@@ -1,4 +1,4 @@
-// LINT_TAG 83B591E0F10F0025D570153D0DF88914BC2B37CB384C142418D3BBCEF9A5A63
+// LINT_TAG 8C397A6D8AFE14FD8C6B639C57C7BF8F4060DE90175DF1387613CBF9BEB7FAF6
 'use strict';
 import template from './standardClosure.html!text';
 import controller from './standardClosure.controller';

@@ -1,4 +1,4 @@
-// LINT_TAG 1F2526725972351A377236C1CA4FE152E35A9242A28C48CF663405F5251B05F6
+// LINT_TAG F98AD2D5D8B588FDEFF6DD93101F67D036482D6D17D6EA8B1B794B3EC28A2498
 'use strict';
 import $log from 'hlog';
 import StandardClosureController from '../standardClosure.controller'
@@ -15,9 +15,7 @@ class StandardClosureQueryController extends StandardClosureController {
         this.standardClosureService = standardclosureservice;
         this.domain = standardclosuredomain;     
 
-        let self = this;
-
-        $scope.$on( 'RECORD_CHANGED', function ( event, arg ) {
+        $scope.$on( 'RECORD_CHANGED', function ( ) {
             $log.info( 'recordChanged' );
         } );
 

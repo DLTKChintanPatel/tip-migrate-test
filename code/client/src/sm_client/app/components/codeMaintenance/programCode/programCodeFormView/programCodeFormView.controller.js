@@ -1,6 +1,5 @@
-// LINT_TAG 7E98D275CE2DC3E74D64110D1CB5BF31F2AAE78966AC7FC62174601FAE8D57CB
+// LINT_TAG 72CD9C136E273D767F1401CD6D2E125D5FB2E55EC45AF52DBC62365BB9167A86
 'use strict';
-import $log from 'hlog';
 import ProgramCodeController from '../programCode.controller'
 
 class ProgramCodeFormViewController extends ProgramCodeController {
@@ -31,10 +30,10 @@ class ProgramCodeFormViewController extends ProgramCodeController {
 
         let self = this;
 
-        $scope.$on( 'RECORD_CHANGED', function ( event, arg ) {
+        $scope.$on( 'RECORD_CHANGED', function ( ) {
             self.record = angular.copy(self.domain.currentSelectedRecord);
         } );
-        $scope.$on( 'SAVE_DATA', function ( event, arg ) {
+        $scope.$on( 'SAVE_DATA', function ( ) {
             if(self.record.programCode && self.record.programCode != ""){
                 self.saveData(self.record);
             }else{
@@ -42,10 +41,10 @@ class ProgramCodeFormViewController extends ProgramCodeController {
                 angular.element('#warningMess').modal('show');
             }
         } );
-        $scope.$on( 'CANCEL_DATA', function ( event, arg ) {
+        $scope.$on( 'CANCEL_DATA', function ( ) {
             self.record = angular.copy(self.domain.currentSelectedRecord);
         } );
-        $scope.$on( 'CREATE_DATA', function ( event, arg ) {
+        $scope.$on( 'CREATE_DATA', function ( ) {
             self.record = [];
             self.record = {
                 businessUnit: self.userData.businessUnit,
@@ -54,11 +53,11 @@ class ProgramCodeFormViewController extends ProgramCodeController {
                 useProgramMrbAppr: "F",
             }
         } );
-        $scope.$on( 'DELETE_DATA', function ( event, arg ) {
+        $scope.$on( 'DELETE_DATA', function ( ) {
             self.record = angular.copy(self.domain.currentSelectedRecord);
         } );
         
-        $scope.$on( '$stateChangeStart', function ( event, toState, toParams, fromState, fromParams ) {
+        $scope.$on( '$stateChangeStart', function ( event ) {
             if ( self.domain.recordEdited ) {
                 event.preventDefault();
                 self.scope.$emit("SET_WARNING_MESS",self.vari[0].SAVE_DATA_WARNING);

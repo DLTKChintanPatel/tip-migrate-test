@@ -1,11 +1,8 @@
+// LINT_TAG 39A7C29FED6A3CB31958657D63F852C72422244D3970951EF05F6E2CBE0F3321
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
 import 'angular-sanitize';
-import * as jQuery from 'jquery';
-import * as Globalize from 'jquery/globalize';
-import * as dx from 'DevExpress';
-import Grid from './../../../grid/grid';
 import standardDispositionQueryComponent from './standardDispositionQuery.component';
 import standardDispositionQueryService from './standardDispositionQuery.svc';
 
