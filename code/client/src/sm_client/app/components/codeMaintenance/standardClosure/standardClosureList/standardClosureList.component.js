@@ -1,4 +1,4 @@
-// LINT_TAG 7951D50C1C9466BE8EF8D83E37DC6CEEA7DB269A842A1CB7091B8164B6BB8B7B
+// LINT_TAG 55B2E195AED59A060CADFD1987135A13F624E60BD9E042B99B81951A064FECEA
 'use strict';
 import template from './standardClosureList.html!text';
 import controller from './standardClosureList.controller';

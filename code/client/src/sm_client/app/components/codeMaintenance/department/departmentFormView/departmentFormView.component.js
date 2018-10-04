@@ -1,4 +1,4 @@
-// LINT_TAG 146C07920A6BF9E748F40C4249CE71F12D78618C031E3533118E9FD23E8CC71B
+// LINT_TAG CF387277284900B523FE8943FA99ACFDDD9DF497D9AE9B57D2C2654BBD60C32F
 'use strict';
 import template from './departmentFormView.html!text';
 import controller from './departmentFormView.controller';

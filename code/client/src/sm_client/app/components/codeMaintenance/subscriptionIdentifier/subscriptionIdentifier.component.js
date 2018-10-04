@@ -1,4 +1,4 @@
-// LINT_TAG FC72943C8D13E1625A21BE2EFD5049C082590957E5168B27AB8DFB7B06F0D46E
+// LINT_TAG BE4CB7C789447B7139C156E09474AFF3CF827E8D039EA4C7DCC1BAC564E73392
 'use strict';
 import template from './subscriptionIdentifier.html!text';
 import controller from './subscriptionIdentifierState.controller';

@@ -1,4 +1,4 @@
-// LINT_TAG 366869C39FCBE3FCE9C9A70CA55F47FDA420C35D0C6443E138DA35855C23FA18
+// LINT_TAG C222EC9BCBFC77FD322DF44E04A5A064A4AA49E65EB2FCC953F57657BE0D5BCC
 'use strict';
 
 class Enums {
@@ -259,6 +259,12 @@ class Enums {
         this.SPECIFIC_INSTRUCTION_AUDIT_TRAIL_CONTAINER = "specificInstructionAuditTrailContainer";
         this.SPECIFIC_INSTRUCTION_AUDIT_TRAIL_GENERIC_NAME = "specificInstructionDetails";
 
+        //Title Occupation
+        this.TITLE_OCCUPATION_LIST_GRID_CONTAINER = "specificInstructionListGridContainer";
+        this.TITLE_OCCUPATION_LIST_GENERIC_NAME = "specificInstructionList";
+        this.TITLE_OCCUPATION_AUDIT_TRAIL_CONTAINER = "specificInstructionAuditTrailContainer";
+        this.TITLE_OCCUPATION_AUDIT_TRAIL_GENERIC_NAME = "specificInstructionDetails";
+
         //LoginId
         this.ACCESS_CONTROL_LOGIN_ID_LIST_GRID_CONTAINER = "accessControlLoginIdListGridContainer";
         this.ACCESS_CONTROL_LOGIN_ID_LIST_GENERIC_NAME = "accessControlLoginIdListGenericName";
@@ -343,6 +349,10 @@ class Enums {
         this.SUBSCRIPTION_IDENTIFIER_LIST_GENERIC_NAME = "CodeMaintenanceSubscriptionIdentifier";
         this.WORK_SHIFT_LIST_GRID_CONTAINER = "CodeMaintenanceWorkShiftGridContainer";
         this.WORK_SHIFT_LIST_GENERIC_NAME = "CodeMaintenanceWorkShift";
+        this.COUNTRY_CODE_GRID_CONTAINER = "countryCodeGridContainer";
+        this.COUNTRY_CODE_GRID_GENERIC_NAME = "countryCodeGridGenericName"
+        this.RECORD_LOCK_LIST_GRID_CONTAINER = "recordLockListGridData";
+        this.RECORD_LOCK_LIST_GRID_GENERIC_NAME = "recordLockListGridGenericName";
     }
 }
 

@@ -1,4 +1,4 @@
-// LINT_TAG 6E17B061EC8774EFFC8E4978F8D84222C97F67292CC3994D6EE10E716543E3AA
+// LINT_TAG 2657E5867EC6BD8F9A4E999420FD6A2BC8A5EF5F909F592EEB3989D3751243B3
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -1331,7 +1331,7 @@ class QueryBuilderController extends ComponentController {
             // this.assingViewDataSources(this.criticalView, this.quantityView, this.standardView, this.adminDrawerView);
             // let combinedArrayOfAllSection = [this.criticalView, this.quantityView, this.standardView, this.adminDrawerView];
             // this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
-            this.warningMessage = this.vari[0]['ENTER_REQUIRED_FIELDS']
+            this.warningMessage = this.vari[0].ENTER_REQUIRED_FIELDS;
             angular.element('#warningMess').modal('show');
         }
 

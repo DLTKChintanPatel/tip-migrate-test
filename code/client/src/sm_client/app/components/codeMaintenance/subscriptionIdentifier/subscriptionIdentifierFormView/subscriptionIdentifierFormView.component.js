@@ -1,4 +1,4 @@
-// LINT_TAG F21BF192AC3A12E0EF3DE2800C849849C91921F4B7334750FD3E4D4C9A16F200
+// LINT_TAG FE4A5B21172C2BC1DEA2872047240A4AA180D620807FF15F11910B243C94A334
 'use strict';
 import template from './subscriptionIdentifierFormView.html!text';
 import controller from './subscriptionIdentifierFormView.controller';

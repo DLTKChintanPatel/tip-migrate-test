@@ -1,4 +1,4 @@
-// LINT_TAG 6B6383AFF8D8FCCC6D55941C1949F9BFE2376028A728DE60930E6B2688DC2555
+// LINT_TAG 27668B4431ECE66AF35F596F0BA924A9434939BC7BD3A4CD33A033A05FD895F6
 'use strict';
 import template from './departmentQuery.html!text';
 import controller from './departmentQuery.controller';
