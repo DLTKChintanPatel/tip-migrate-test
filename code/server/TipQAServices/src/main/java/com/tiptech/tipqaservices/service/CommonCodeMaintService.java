@@ -1,4 +1,4 @@
-// LINT_TAG BF1E955EE9425BE564073216AB9D0A9E7CCF5A125BE55CFD0ACA487F058C7CA7
+// LINT_TAG FF1A093FFFA8C16D0095143FF855B9CBD10FACE69BBEC5118D3AD96CF872DE62
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,9 +6,11 @@
  */
 package com.tiptech.tipqaservices.service;
 
+import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
 import com.tiptech.tipqadatamodel.dao.CorrectiveActionDAO;
 import com.tiptech.tipqadatamodel.dao.DefectCodesDAO;
 import com.tiptech.tipqadatamodel.dao.DefectLocationDAO;
+import com.tiptech.tipqadatamodel.dao.DepartmentDAO;
 import com.tiptech.tipqadatamodel.dao.DesignAuthorityDAO;
 import com.tiptech.tipqadatamodel.dao.DispositionCodesDAO;
 import com.tiptech.tipqadatamodel.dao.GBinLocationCodesDAO;
@@ -19,24 +21,41 @@ import com.tiptech.tipqadatamodel.dao.NonconformanceTaskDAO;
 import com.tiptech.tipqadatamodel.dao.ProgramDAO;
 import com.tiptech.tipqadatamodel.dao.StandardClosureDAO;
 import com.tiptech.tipqadatamodel.dao.StandardDispDAO;
+import com.tiptech.tipqadatamodel.dao.SubscriptionDAO;
 import com.tiptech.tipqadatamodel.dao.WorkCenterDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
+import com.tiptech.tipqadatamodel.domain.CodeMaintenanceDepartmentListResponseDTO;
+import com.tiptech.tipqadatamodel.domain.CodeMaintenanceSubscriptionIdentifierRequestDTO;
+import com.tiptech.tipqadatamodel.domain.CodeMaintenanceSubscriptionIdentifierResponseDTO;
+import com.tiptech.tipqadatamodel.domain.CodeMaintenanceWorkShiftRequestDTO;
+import com.tiptech.tipqadatamodel.domain.CodeMaintenanceWorkShiftResponseDTO;
+import com.tiptech.tipqadatamodel.domain.AcPersonnelTitle;
 import com.tiptech.tipqadatamodel.domain.GBinLocationCodes;
 import com.tiptech.tipqadatamodel.domain.GCaCode;
 import com.tiptech.tipqadatamodel.domain.GCauseCodes;
 import com.tiptech.tipqadatamodel.domain.GComplaintCode;
 import com.tiptech.tipqadatamodel.domain.GDefectCodes;
 import com.tiptech.tipqadatamodel.domain.GDefectLocation;
+import com.tiptech.tipqadatamodel.domain.GDepartments;
 import com.tiptech.tipqadatamodel.domain.GDesignAuthority;
 import com.tiptech.tipqadatamodel.domain.GDispCodes;
 import com.tiptech.tipqadatamodel.domain.GInspSkillLevel;
 import com.tiptech.tipqadatamodel.domain.GProgramCode;
 import com.tiptech.tipqadatamodel.domain.GStandardClosure;
 import com.tiptech.tipqadatamodel.domain.GStandardDisp;
+import com.tiptech.tipqadatamodel.domain.GSubscriptionIdent;
 import com.tiptech.tipqadatamodel.domain.GWorkCenter;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderType;
 import com.tiptech.tipqadatamodel.domain.NcTaskCode;
+import com.tiptech.tipqadatamodel.domain.SaveCodeMaintenanceDepartmentListRequestDTO;
+import com.tiptech.tipqadatamodel.domain.SaveCodeMaintenanceDepartmentListResponseDTO;
+import com.tiptech.tipqadatamodel.domain.SaveCodeMaintenanceSubscriptionIdentRequestDTO;
+import com.tiptech.tipqadatamodel.domain.SaveCodeMaintenanceSubscriptionIdentResponseDTO;
+import com.tiptech.tipqadatamodel.domain.SaveCodeMaintenanceWorkShiftRequestDTO;
+import com.tiptech.tipqadatamodel.domain.SaveCodeMaintenanceWorkShiftResponseDTO;
+import com.tiptech.tipqadatamodel.domain.TmWorkShift;
 import com.tiptech.tipqadatamodel.dto.CauseCodeListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CodeMaintenanceDepartmentListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ComplaintCodeListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ComplaintCodeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ComplaintCodeUpdateRequestDTO;
@@ -89,6 +108,10 @@ import com.tiptech.tipqaservices.dto.DesignAuthorityListRequestDTO;
 import com.tiptech.tipqaservices.dto.DesignAuthorityListResponseDTO;
 import com.tiptech.tipqaservices.dto.DesignAuthorityUpdateResponseDTO;
 import java.util.List;
+
+import com.tiptech.tipqaservices.dto.SaveOrUpdateTitleOccupationRequestDTO;
+import com.tiptech.tipqaservices.dto.TitleOccupationQueryRequestDTO;
+import com.tiptech.tipqaservices.dto.TitleOccupationQueryResponseDTO;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -156,6 +179,18 @@ public class CommonCodeMaintService {
     
     @Autowired
     private ProgramDAO programDAO;
+    
+    @Autowired
+    private DepartmentDAO departmentDAO;
+    
+    @Autowired
+    private SubscriptionDAO subscriptionDAO;
+    
+    @Autowired
+    private AccessControlDAO accessControlDAO;
+
+    @Autowired
+    private AccessControlDAO accessControlDAO;
     
     public BinLocationListResponseDTO getBinLocationList(BinLocationListRequestDTO request) throws Exception{
         BinLocationListResponseDTO response = new BinLocationListResponseDTO();
@@ -259,7 +294,7 @@ public class CommonCodeMaintService {
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         GDispCodes dispositionCode = dispositionCodesDAO.getDisposition(request.getDispositionRecord().getDisCode(), businessUnits);
          if(dispositionCode != null && request.isIsNew()== true){
-            response.setMessage("DUPLICATE_DEFECT_CODE");
+            response.setMessage("DUPLICATE_DISPOSITION_CODE");
         }else{
              dispositionCodesDAO.updateSaveDispositionCode(request.getDispositionRecord(),request.isIsNew());
              response.setDispositionRecord(dispositionCodesDAO.getDisposition(request.getDispositionRecord().getDisCode(), businessUnits));
@@ -444,6 +479,131 @@ public class CommonCodeMaintService {
             response.setProgramRecord(programDAO.getProgram(request.getProgramRecord().getProgramCode(), businessUnits));
         }
         return response;
+    }
+    
+    public CodeMaintenanceDepartmentListResponseDTO getDepartmentList(CodeMaintenanceDepartmentListRequestDTO request) {
+        CodeMaintenanceDepartmentListResponseDTO response = new CodeMaintenanceDepartmentListResponseDTO();
+        List<String> businessUnitList = null;
+        if(request.isIncludeChild()){
+            businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        } else {
+            businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+}
+        
+        List<GDepartments> departmentList = departmentDAO.getDepartmentList(businessUnitList, request);
+        response.setDepartmentList(departmentList);
+        
+        return response;
+    }
+    
+    public SaveCodeMaintenanceDepartmentListResponseDTO saveOrUpdateDepartmentRecord(SaveCodeMaintenanceDepartmentListRequestDTO request) throws Exception {
+        SaveCodeMaintenanceDepartmentListResponseDTO response = new SaveCodeMaintenanceDepartmentListResponseDTO();
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getDepartmentRecord().getBusinessUnit());
+        GDepartments departmentForDeptCode = departmentDAO.getDepartmentByDeptNumber(businessUnits, request.getDepartmentRecord().getDeptNumber());
+        if(departmentForDeptCode != null && request.isIsNew() == true){
+            response.setMessage("DUPLICATE_RECORD");
+        } else {
+            GDepartments departmentRecord = departmentDAO.saveOrUpdateDepartmentRecord(request.getDepartmentRecord(), request.isIsNew());
+            if(request.isIsNew()){
+                departmentRecord.setGDepartmentsPk(departmentRecord.getGDepartmentsPk() + 1);
+            }
+            response.setDepartmentRecord(departmentRecord);
+        }
+        return response;
+    }
+    
+    public CodeMaintenanceSubscriptionIdentifierResponseDTO getSubscriptionIdents(CodeMaintenanceSubscriptionIdentifierRequestDTO request) {
+        CodeMaintenanceSubscriptionIdentifierResponseDTO response = new CodeMaintenanceSubscriptionIdentifierResponseDTO();
+        List<String> businessUnitList = null;
+        if(request.isIncludeChild()){
+            businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        } else {
+            businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        }
+        
+        List<GSubscriptionIdent> subscriptionIdentifierList = subscriptionDAO.getSubscriptionIdents(request.getSubscriptionIdent(),request.getSubscriptionDesc(),request.getrStatus(),businessUnitList);
+        response.setSubscriptionIdentifierList(subscriptionIdentifierList);
+        
+        return response;
+    }
+    
+    public SaveCodeMaintenanceSubscriptionIdentResponseDTO saveOrUpdateSubscriptionIdentRecord(SaveCodeMaintenanceSubscriptionIdentRequestDTO request) throws Exception {
+        SaveCodeMaintenanceSubscriptionIdentResponseDTO response = new SaveCodeMaintenanceSubscriptionIdentResponseDTO();
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getSubscriptionIdentifierRecord().getBusinessUnit());
+        GSubscriptionIdent subscriptionIdentForIdent = subscriptionDAO.getSubscriptionIdentifierBySubscriptionIdent(businessUnits, request.getSubscriptionIdentifierRecord().getSubscriptionIdent());
+        if(subscriptionIdentForIdent != null && request.isIsNew() == true){
+            response.setMessage("DUPLICATE_RECORD");
+        } else {
+            GSubscriptionIdent subscriptionIdentifierRecord = subscriptionDAO.saveOrUpdateSubscriptionIdentRecord(request.getSubscriptionIdentifierRecord(), request.isIsNew());
+            if(request.isIsNew()){
+                subscriptionIdentifierRecord.setGSubscriptionIdentPk(subscriptionIdentifierRecord.getGSubscriptionIdentPk()+ 1);
+            }
+            response.setSubscriptionIdentifierRecord(subscriptionIdentifierRecord);
+        }
+        return response;
+    }
+    
+    public CodeMaintenanceWorkShiftResponseDTO getWorkShifts(CodeMaintenanceWorkShiftRequestDTO request) {
+        CodeMaintenanceWorkShiftResponseDTO response = new CodeMaintenanceWorkShiftResponseDTO();
+        List<String> businessUnitList = null;
+        if(request.isIncludeChild()){
+            businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        } else {
+            businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        }
+        
+        List<TmWorkShift> workShiftList = accessControlDAO.getTmWorkShifts(request.getWorkShift(),request.getWorkShiftDesc(),request.getrStatus(),businessUnitList);
+        response.setWorkShiftList(workShiftList);
+        
+        return response;
+    }
+    
+    public SaveCodeMaintenanceWorkShiftResponseDTO saveOrUpdateWorkShiftRecord(SaveCodeMaintenanceWorkShiftRequestDTO request) throws Exception {
+        SaveCodeMaintenanceWorkShiftResponseDTO response = new SaveCodeMaintenanceWorkShiftResponseDTO();
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getWorkShiftRecord().getBusinessUnit());
+        TmWorkShift workShiftForWorkShiftCode = accessControlDAO.getTmWorkShift(request.getWorkShiftRecord().getWorkShift(), businessUnits);
+        if(workShiftForWorkShiftCode != null && request.isIsNew() == true){
+            response.setMessage("DUPLICATE_RECORD");
+        } else {
+            TmWorkShift workShiftRecord = accessControlDAO.saveOrUpdateWorkShiftRecord(request.getWorkShiftRecord(), request.isIsNew());
+            if(request.isIsNew()){
+                workShiftRecord.setTmWorkShiftPk(workShiftRecord.getTmWorkShiftPk() + 1);
+            }
+            response.setWorkShiftRecord(workShiftRecord);
+        }
+        return response;
+    }
+
+
+
+    public TitleOccupationQueryResponseDTO getTitleOccupationQueryResult(TitleOccupationQueryRequestDTO request) {
+        TitleOccupationQueryResponseDTO response = new TitleOccupationQueryResponseDTO();
+
+        String personnelTitle = request.getPersonnelTitle();
+        String personnelTitleDesc = request.getPersonnelTitleDesc();
+        String businessUnit = userInfo.getBusinessUnit();
+        List<String> businessUnitList = request.getIncludeChildBU()
+                ? businessUnitService.getChildrenOrParentBusinessUnits(businessUnit)
+                : businessUnitService.getBusinessUnitList(businessUnit);
+        String rStatus = request.getrStatus();
+
+        List<AcPersonnelTitle> personnelTitleList = accessControlDAO
+                .getPersonnelTitles(personnelTitle, personnelTitleDesc, rStatus, businessUnitList);
+
+        response.setPersonnelTitleList(personnelTitleList);
+
+        return response;
+    }
+
+    public void saveOrUpdateTitleOccupationData(SaveOrUpdateTitleOccupationRequestDTO request) throws Exception {
+        Long acPersonnelTitlePk = request.getAcPersonnelTitlePk();
+        String personnelTitle = request.getPersonnelTitle();
+        String personnelTitleDesc = request.getPersonnelTitleDesc();
+        String rStatus = request.getrStatus();
+        String businessUnit = userInfo.getBusinessUnit();
+
+        accessControlDAO.saveOrUpdateTitleOccupationData(
+                acPersonnelTitlePk, personnelTitle, personnelTitleDesc, rStatus, businessUnit);
     }
     
 }
