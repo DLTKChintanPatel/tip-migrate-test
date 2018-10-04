@@ -1,4 +1,4 @@
-// LINT_TAG 192F3935EB518EFBD6A3C7FD609449063539DA56CDECFD45F75691AC378E96DE
+// LINT_TAG 17D965AB0EBD41933CA6BB114D3ED36006D839E77EC03889C8CD0D9CCBB5F1B1
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -17,13 +17,6 @@ class DepartmentController extends ComponentController {
         if (!this.vari) {
             this.initLanguage($timeout);
         }
-
-        // if ($stateParams && $stateParams.accessType && $stateParams.accessType == "E") {
-        //     this.domain.viewOnly = false;
-        // } else {
-        //     this.domain.viewOnly = true;
-        // }
-
         let self = this;
         $scope.$on('UPDATE_LANG', function (event, arg) {
             self.vari = self.dataService.returnLanguage();
