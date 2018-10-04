@@ -1,4 +1,4 @@
-// LINT_TAG 73950F049B33F8656FC1C55976EF63F87B31A3E57BEAB0D005DDEB61EBB7EC9E
+// LINT_TAG C4BAE5EA3052C6691195DEFC71AA10CB21533A8C7B0A371FB11467135033B09D
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -762,7 +762,7 @@ class ncDispositionController extends NonconformanceController {
             validate = (this.ncType.activateDis == 'T' || this.ncType.activateDispositionManager == 'T') ? "O" : "D";
             this.setElementState("detailTaskPlanReq", (this.ncPwAdmin.allowEditTaskPlanReq == 'F') ? "T" : "F", validate, "F");
             if (validate == "O") {
-                this.lookUpUIElementById.detailTaskPlanReq.detailTaskPlanReq = this.ncType.activateTaskPlanningDis;
+                this.lookUpUIElementById.detailTaskPlanReq.dataSource.detailTaskPlanReq = this.ncType.activateTaskPlanningDis;
             }
 
             let readOnly = (this.ncPwAdmin.allowEditInvestigation == "1") ? "T" : "F";
@@ -814,7 +814,7 @@ class ncDispositionController extends NonconformanceController {
     openTaskPlanning () {
         $log.info( 'openTaskPlanning' );
         let self = this;
-        this.saveDataForDispositionManager().then( () => {
+        this.saveData().then( () => {
             let params = {
                 "currentLetter":    this.ncLineItem.ncLetter,
                 "fromState":        this.$state.current.name,

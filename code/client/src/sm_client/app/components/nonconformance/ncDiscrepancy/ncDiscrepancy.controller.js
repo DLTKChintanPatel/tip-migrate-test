@@ -1,4 +1,4 @@
-// LINT_TAG EBF2FD50F66455B235C8732D25591613D43DBBAB9D02C4FE417CF34088E4CCC6
+// LINT_TAG 1DC288C76A6242526A6958351C617ADA5C641054AD2D9AE6A401500C22506018
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -763,13 +763,13 @@ class ncDiscrepancyController extends NonconformanceController {
 
     enableDisableTaskPlanButton () {
         this.taskPlanEnable = true;
-        if ( this.ncType.activateDis == 'F' ) {
+        // if ( this.ncType.activateDis == 'F' ) {
             if ( ( this.ncLineItem && this.ncLineItem.detailTaskPlanReq == 'F' ) ) {
                 this.taskPlanEnable = false;
             } else if ( this.ncLineItem.detailTaskPlanReq == 'T' ) {
                 this.taskPlanEnable = true;
             }
-        }
+        // }
     }
 
     setElementState(element, readOnlyValue, validateValue, forceRequired, editWoRevValue) {
@@ -833,7 +833,7 @@ class ncDiscrepancyController extends NonconformanceController {
                 }
 
                 if (validate == "O") {
-                    this.lookUpUIElementById.detailTaskPlanReq.detailTaskPlanReq = this.ncType.activateTaskPlanningDis;
+                    this.lookUpUIElementById.detailTaskPlanReq.dataSource.detailTaskPlanReq = this.ncType.activateTaskPlanningDis;
                 }
         
                 let readOnly = (this.ncPwAdmin.allowEditInvestigation == "1") ? "T" : "F";

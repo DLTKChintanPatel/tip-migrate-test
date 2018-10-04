@@ -1,4 +1,4 @@
-// LINT_TAG 7970A4BCD18556D2E459C8760612CD2BA4449E571AAFC7292E19AD4AB5F2980A
+// LINT_TAG 6E17B061EC8774EFFC8E4978F8D84222C97F67292CC3994D6EE10E716543E3AA
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -492,10 +492,6 @@ class QueryBuilderController extends ComponentController {
                             this.currentQueryId = newq.id;
                             this.isDefault = 'T';
                             this.selectQueryId = newq.id;
-                            //Execute default query
-                            if( !eid ) {
-                                this.onChangeOfSavedQueryDropdown();
-                            }
                         }
                     }
                 }
