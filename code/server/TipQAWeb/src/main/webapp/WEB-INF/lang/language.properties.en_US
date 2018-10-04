@@ -4471,6 +4471,7 @@ STATUS_BY_PART_NUMBER = Status by Part Number
 OPERATION_CODE_STATUS = Operation Code Status
 DISPOSITION = Disposition
 NC_PROCESS_REPORT_TYPE = NC Process Report Type
+NC_PROCESS_REPORTING = NC Process Reporting
 REPAIR = Repair
 STOCK_ROOM = Stock Room
 OUT_TO_SUPPLIER = Out To Supplier
