@@ -1,4 +1,4 @@
-// LINT_TAG BFCDC6F76B1CC9FF7F13D0B74C38B56FBD1363CC61641B12DFCEE97F9E6A9E14
+// LINT_TAG 58BD355DF03C5F8290C20019EC50C636836B2F634EEAA624025D4CB93176F390
 'use strict';
 import $log from 'hlog';
 import ItemMasterController from '../itemMaster.controller';
@@ -24,6 +24,35 @@ class ItemMasterQueryController extends ItemMasterController {
         this.parentScope = $scope.$parent.$parent.vm;
         this.userData = this.dataService.getUser().getUserData();
         var self = this;
+
+        $scope.checkBoxToggled = function (e) {
+            $log.info(e);
+            if (e.value == undefined) {
+                /**
+                 * Return - in this case, else we get into a loop
+                 *  and go out of stack.
+                 */
+                return;
+            }
+            if (e.previousValue) {
+                /** Handles the case when the previous value is true */
+                $("#" + e.element.context.id).dxCheckBox({
+                    "value": false
+                });
+            } else {
+                if (e.previousValue === false) {
+                    /** Handles the case when the previous value is defined and is false */
+                    $("#" + e.element.context.id).dxCheckBox({
+                        "value": undefined
+                    });
+                } else {
+                    /** Handles the case when the previous value is undefined */
+                    $("#" + e.element.context.id).dxCheckBox({
+                        "value": true
+                    });
+                }
+            }
+        };
 
         $scope.$on( 'tip:logout', () => {
             $log.info("itemMasterQuery tip:logout");
@@ -168,6 +197,7 @@ class ItemMasterQueryController extends ItemMasterController {
     }
 
     convertCheckBoxToValues(queryParam){
+        queryParam.partIsOnHold = (this.itemmasterdomain.queryObj.partIsOnHold == true || this.itemmasterdomain.queryObj.partIsOnHold == false) ? ((this.itemmasterdomain.queryObj.partIsOnHold == true) ? "T" : "F") : undefined
         queryParam.allowSnSpecialChars = (this.itemmasterdomain.queryObj.allowSnSpecialChars == true || this.itemmasterdomain.queryObj.allowSnSpecialChars == false) ? ((this.itemmasterdomain.queryObj.allowSnSpecialChars == true) ? "T" : "F") : undefined
         queryParam.traceBySerialNumber = (this.itemmasterdomain.queryObj.traceBySerialNumber == true || this.itemmasterdomain.queryObj.traceBySerialNumber == false) ? ((this.itemmasterdomain.queryObj.traceBySerialNumber == true) ? "T" : "F") : undefined   
         queryParam.traceByLotCode = (this.itemmasterdomain.queryObj.traceByLotCode == true || this.itemmasterdomain.queryObj.traceByLotCode == false) ? ((this.itemmasterdomain.queryObj.traceByLotCode == true) ? "T" : "F") : undefined   
