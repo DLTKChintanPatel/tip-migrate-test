@@ -1,4 +1,4 @@
-// LINT_TAG F4582D9544628E818221449493361C977DDAB96D6E36B042F98B616CDF9551C8
+// LINT_TAG 7C46AF838B3078D41D6AD3A61E57D2A12AF5F5C1FAC26990BADE20D0B402C8DE
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcIdSupplierRel;
@@ -982,7 +982,7 @@ public class AccessControlDAO extends BaseDAO {
         return acPersonnelTitle;
     }
     
-    public List<AcPersonnelTitle> getPersonnelTitles(String personnelTitle, String personnelTitleDesc, List<String> businessUnitList) {
+    public List<AcPersonnelTitle> getPersonnelTitles(String personnelTitle, String personnelTitleDesc, String rStatus, List<String> businessUnitList) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(AcPersonnelTitle.class);
         cr.add(Restrictions.in("businessUnit", businessUnitList));
@@ -993,13 +993,17 @@ public class AccessControlDAO extends BaseDAO {
                 cr.add(Restrictions.eq("personnelTitle", personnelTitle));
             }
         }
-        
+
         if(!StringHelper.isNullorEmpty(personnelTitleDesc)) {
             if(personnelTitleDesc.contains("%") || personnelTitleDesc.contains("_")) {
                 cr.add(Restrictions.like("personnelTitleDesc", personnelTitleDesc));
             } else {
                 cr.add(Restrictions.eq("personnelTitleDesc", personnelTitleDesc));
             }
+        }
+
+        if(!StringHelper.isNullorEmpty(rStatus)) {
+            cr.add(Restrictions.eq("RStatus", rStatus));
         }
         
         List<AcPersonnelTitle> acPersonnelTitle = cr.list();
@@ -1211,5 +1215,40 @@ public class AccessControlDAO extends BaseDAO {
             default:
                 throw new IllegalArgumentException();
         }
+    }
+
+    public void saveOrUpdateTitleOccupationData(
+            Long acPersonnelTitlePk,
+            String personnelTitle,
+            String personnelTitleDesc,
+            String rStatus,
+            String businessUnit) throws Exception {
+        AcPersonnelTitle acPersonnelTitle = new AcPersonnelTitle();
+
+        if (acPersonnelTitlePk != null) {
+            acPersonnelTitle.setAcPersonnelTitlePk(acPersonnelTitlePk);
+        }
+        acPersonnelTitle.setPersonnelTitle(personnelTitle);
+        acPersonnelTitle.setPersonnelTitleDesc(personnelTitleDesc);
+        acPersonnelTitle.setRStatus(rStatus);
+        acPersonnelTitle.setBusinessUnit(businessUnit);
+
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+            session.saveOrUpdate(acPersonnelTitle);
+            tx.commit();
+            session.close();
+        } catch (IllegalArgumentException e) {
+            tx.rollback();
+            session.close();
+            Exception exception = new Exception(e);
+            throw exception;
+        } finally {
+            session.close();
+        }
+
     }
 }

@@ -1,4 +1,4 @@
-// LINT_TAG 9AB65C05651799DF10B2C055E2710168630BA8874E8D1CCFC27EAEC8CE334246
+// LINT_TAG 86CE38C71B4900EC72A48767B7B1289DE2D1A9EDFBA0A68200026AEECF5E09E6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,6 +6,7 @@
  */
 package com.tiptech.tipqaweb.controller.codemaintenance;
 
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.CauseCodeListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ComplaintCodeListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ComplaintCodeListResponseDTO;
@@ -56,6 +57,9 @@ import com.tiptech.tipqaservices.dto.DefectCodeUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.DesignAuthorityListRequestDTO;
 import com.tiptech.tipqaservices.dto.DesignAuthorityListResponseDTO;
 import com.tiptech.tipqaservices.dto.DesignAuthorityUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.SaveOrUpdateTitleOccupationRequestDTO;
+import com.tiptech.tipqaservices.dto.TitleOccupationQueryRequestDTO;
+import com.tiptech.tipqaservices.dto.TitleOccupationQueryResponseDTO;
 import com.tiptech.tipqaservices.service.CommonCodeMaintService;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -474,6 +478,32 @@ public class CommonCodeMaintController {
             response = new ProgramCodeUpdateResponseDTO();
             response.setMessage(e.getMessage());
             return response;
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/getTitleOccupationQueryResult", method = RequestMethod.PUT)
+    public TitleOccupationQueryResponseDTO getTitleOccupationQueryResult(@RequestBody TitleOccupationQueryRequestDTO request) {
+        TitleOccupationQueryResponseDTO response = null;
+        try{
+            response = commonCodeMaintService.getTitleOccupationQueryResult(request);
+        } catch(Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new TitleOccupationQueryResponseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/saveOrUpdateTitleOccupationData", method = RequestMethod.PUT)
+    public BaseDTO saveOrUpdateTitleOccupationData(@RequestBody SaveOrUpdateTitleOccupationRequestDTO request) {
+        TitleOccupationQueryResponseDTO response = null;
+        try{
+            commonCodeMaintService.saveOrUpdateTitleOccupationData(request);
+        } catch(Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new TitleOccupationQueryResponseDTO();
+            response.setMessage(e.getMessage());
         }
         return response;
     }

@@ -1,4 +1,4 @@
-// LINT_TAG 3F697886286E51DA69E796AF2B7064B3E7DE1A285970ED39D74A4DA762015242
+// LINT_TAG F3E384A90865D1BC522FB9A6E04E2C393DA3DAEC9650DC4BFA1736038E47D16C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,6 +6,7 @@
  */
 package com.tiptech.tipqaservices.service;
 
+import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
 import com.tiptech.tipqadatamodel.dao.CorrectiveActionDAO;
 import com.tiptech.tipqadatamodel.dao.DefectCodesDAO;
 import com.tiptech.tipqadatamodel.dao.DefectLocationDAO;
@@ -21,6 +22,7 @@ import com.tiptech.tipqadatamodel.dao.StandardClosureDAO;
 import com.tiptech.tipqadatamodel.dao.StandardDispDAO;
 import com.tiptech.tipqadatamodel.dao.WorkCenterDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
+import com.tiptech.tipqadatamodel.domain.AcPersonnelTitle;
 import com.tiptech.tipqadatamodel.domain.GBinLocationCodes;
 import com.tiptech.tipqadatamodel.domain.GCaCode;
 import com.tiptech.tipqadatamodel.domain.GCauseCodes;
@@ -89,6 +91,10 @@ import com.tiptech.tipqaservices.dto.DesignAuthorityListRequestDTO;
 import com.tiptech.tipqaservices.dto.DesignAuthorityListResponseDTO;
 import com.tiptech.tipqaservices.dto.DesignAuthorityUpdateResponseDTO;
 import java.util.List;
+
+import com.tiptech.tipqaservices.dto.SaveOrUpdateTitleOccupationRequestDTO;
+import com.tiptech.tipqaservices.dto.TitleOccupationQueryRequestDTO;
+import com.tiptech.tipqaservices.dto.TitleOccupationQueryResponseDTO;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -156,6 +162,9 @@ public class CommonCodeMaintService {
     
     @Autowired
     private ProgramDAO programDAO;
+
+    @Autowired
+    private AccessControlDAO accessControlDAO;
     
     public BinLocationListResponseDTO getBinLocationList(BinLocationListRequestDTO request) throws Exception{
         BinLocationListResponseDTO response = new BinLocationListResponseDTO();
@@ -445,5 +454,36 @@ public class CommonCodeMaintService {
         }
         return response;
     }
-    
+
+
+
+    public TitleOccupationQueryResponseDTO getTitleOccupationQueryResult(TitleOccupationQueryRequestDTO request) {
+        TitleOccupationQueryResponseDTO response = new TitleOccupationQueryResponseDTO();
+
+        String personnelTitle = request.getPersonnelTitle();
+        String personnelTitleDesc = request.getPersonnelTitleDesc();
+        String businessUnit = userInfo.getBusinessUnit();
+        List<String> businessUnitList = request.getIncludeChildBU()
+                ? businessUnitService.getChildrenOrParentBusinessUnits(businessUnit)
+                : businessUnitService.getBusinessUnitList(businessUnit);
+        String rStatus = request.getrStatus();
+
+        List<AcPersonnelTitle> personnelTitleList = accessControlDAO
+                .getPersonnelTitles(personnelTitle, personnelTitleDesc, rStatus, businessUnitList);
+
+        response.setPersonnelTitleList(personnelTitleList);
+
+        return response;
+    }
+
+    public void saveOrUpdateTitleOccupationData(SaveOrUpdateTitleOccupationRequestDTO request) throws Exception {
+        Long acPersonnelTitlePk = request.getAcPersonnelTitlePk();
+        String personnelTitle = request.getPersonnelTitle();
+        String personnelTitleDesc = request.getPersonnelTitleDesc();
+        String rStatus = request.getrStatus();
+        String businessUnit = userInfo.getBusinessUnit();
+
+        accessControlDAO.saveOrUpdateTitleOccupationData(
+                acPersonnelTitlePk, personnelTitle, personnelTitleDesc, rStatus, businessUnit);
+    }
 }
