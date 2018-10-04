@@ -1,4 +1,4 @@
-// LINT_TAG 4E769F4B5E95036A386EE7FA4E6B935136E99329F3B7F280BF717F86768A64E1
+// LINT_TAG 192F3935EB518EFBD6A3C7FD609449063539DA56CDECFD45F75691AC378E96DE
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -41,7 +41,12 @@ class DepartmentController extends ComponentController {
                 this.springlogout();
             }
         });
-
+        let accessType = this.userData.menuAccessMap.ACfrmGDepartments330.accessType;
+        if(accessType == 'E') {
+            this.readOnly = false;
+        } else {
+            this.readOnly = true;
+        }
     }
 
     prevRecord() {
@@ -148,9 +153,7 @@ class DepartmentController extends ComponentController {
     }
 
     createNewDepartment() {
-        this.domain.recordEdited = true;
         this.domain.newRecord = true;
-        this.domain.saveDataDisable = false;
         this.$state.go('app.codemaintenance.department.departmentformview');
         this.segmentScope.$broadcast('CREATE_DEPARTMENT_RECORD');
     }
@@ -176,7 +179,7 @@ class DepartmentController extends ComponentController {
     }
 
     checkNavigationValidity() {
-        if( this.domain.newRecord || this.domain.recordEdited ) {
+        if( this.domain.recordEdited ) {
             this.openSaveCancelWarningModal();
             return true;
         }
@@ -188,16 +191,31 @@ class DepartmentController extends ComponentController {
         angular.element('#warningDepartment').modal('show');
     }
 
-    tabNavigation(tab) {
-        if (this.checkNavigationValidity()) return;
-        
-        if(tab == 'query') {
-            this.$state.go('app.codemaintenance.department.departmentquery');
-        } else if(tab == 'list') {
-            this.$state.go('app.codemaintenance.department.departmentlist');
-        } else if(tab == 'form') {
-            this.$state.go('app.codemaintenance.department.departmentformview');
+    cleanup(eventType, event) {
+        $log.info("cleanup eventType =" + eventType);
+        var doLogout = true;
+        switch (eventType) {
+            case "stateChange":
+                super.cleanup();
+                $log.info("goingtostate=", super.getGoingToState());
+                if (this.checkNavigationValidity()) {
+                    event.preventDefault();
+                    this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    angular.element('#warningDepartment').modal('show');
+                }
+                doLogout = false;
+
+                break;
+            case "tip:download":
+                doLogout = false;
+                break;
+            case "unloadHandler":
+            case "tip:logout":
+                $log.info("unloadHandler");
+                doLogout = false;
+                break;
         }
+        return doLogout;
     }
 
 }

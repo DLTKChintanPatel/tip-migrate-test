@@ -1,4 +1,4 @@
-// LINT_TAG C0F0054C90AB96DF128BA69D2214B6525EF72D8EB01B2DEA2A8BA3DD06B97E30
+// LINT_TAG 46A9097CB71F3E1D43CF6E4DBAA137B2A95F74CB79B329701B978A15DE9516B4
 'use strict';
 
 class Enums {
@@ -339,6 +339,8 @@ class Enums {
         this.DEPARTMENT_LIST_GENERIC_NAME = "CodeMaintenanceDepartmentList";
         this.SUBSCRIPTION_IDENTIFIER_LIST_GRID_CONTAINER = "CodeMaintenanceSubscriptionIdentifierGridContainer";
         this.SUBSCRIPTION_IDENTIFIER_LIST_GENERIC_NAME = "CodeMaintenanceSubscriptionIdentifier";
+        this.WORK_SHIFT_LIST_GRID_CONTAINER = "CodeMaintenanceWorkShiftGridContainer";
+        this.WORK_SHIFT_LIST_GENERIC_NAME = "CodeMaintenanceWorkShift";
     }
 }
 

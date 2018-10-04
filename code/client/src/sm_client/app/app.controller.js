@@ -1,4 +1,4 @@
-// LINT_TAG 3D4758C7C23905C4CAE3BF760110B1A2DE562DD568B0A03C5208660DDB6E3B5B
+// LINT_TAG 56D0E8281DA40B326ACB0BE7D272947853AD21A9F231BFD143A3C4F99AA9CC4A
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2702,12 +2702,17 @@ class AppController extends ComponentController {
                             "li": [{
                                     "name": lang.DEPARTMENT,
                                     "url": "app.codemaintenance.department.departmentquery",
-                                    "isVisible": true
+                                    "isVisible": this.userCanViewPage('ACfrmGDepartments330'),
                                 },
                                 {
                                     "name": lang.SUBSCRIPTION_IDENTIFIER,
                                     "url": "app.codemaintenance.subscriptionidentifier.subscriptionidentifierquery",
-                                    "isVisible": true
+                                    "isVisible": this.userCanViewPage('ACfrmGSubscriptionIdent330'),
+                                },
+                                {
+                                    "name": lang.WORK_SHIFT,
+                                    "url": "app.codemaintenance.workshift.workshiftquery",
+                                    "isVisible": this.userCanViewPage('ACfrmGWorkShift330'),
                                 }
                             ]
                         }]

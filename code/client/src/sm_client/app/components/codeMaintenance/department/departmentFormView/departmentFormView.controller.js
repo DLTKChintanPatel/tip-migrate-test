@@ -1,4 +1,4 @@
-// LINT_TAG 8AD089C7FC800E35C253E374AC3CC3F67DD0BC37AF97A4C9FA5E63690BEED2DC
+// LINT_TAG BD08638630FE6EC1BF20167B89D57E39E0AE92985ABBC6D3C3A7304403217294
 'use strict';
 import $log from 'hlog';
 import DepartmentController from '../department.controller'
@@ -22,6 +22,8 @@ class DepartmentFormViewController extends DepartmentController {
         };
 
         if (this.domain.newRecord) {
+            this.domain.recordEdited = true;
+            this.domain.saveDataDisable = false;
             this.changeRecordTo(newDepartmentRecord)
         } else {
             this.changeRecordTo(this.domain.currentSelectedRecord);
@@ -37,6 +39,8 @@ class DepartmentFormViewController extends DepartmentController {
         });
 
         $scope.$on('CREATE_DEPARTMENT_RECORD', function (event, arg) {
+            self.domain.recordEdited = true;
+            self.domain.saveDataDisable = false;
             self.changeRecordTo(newDepartmentRecord);
         } );
 

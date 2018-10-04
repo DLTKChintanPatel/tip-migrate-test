@@ -1,4 +1,4 @@
-// LINT_TAG 558732367BCFF3E0CDBF53CF19668F00DBFEB498E72D029088B66CB676C09C56
+// LINT_TAG 100126F353F639374322340E4451267A309E24069F4547625E171390DBD87EDD
 'use strict';
 import $log from 'hlog';
 import SubscriptionIdentifierController from '../subscriptionIdentifier.controller'
@@ -22,6 +22,8 @@ class SubscriptionIdentifierFormViewController extends SubscriptionIdentifierCon
         };
 
         if (this.domain.newRecord) {
+            this.domain.recordEdited = true;
+            this.domain.saveDataDisable = false;
             this.changeRecordTo(newSubscriptionIdentifierRecord)
         } else {
             this.changeRecordTo(this.domain.currentSelectedRecord);
@@ -37,6 +39,8 @@ class SubscriptionIdentifierFormViewController extends SubscriptionIdentifierCon
         });
 
         $scope.$on('CREATE_SUBSCRIPTION_IDENTIFIER_RECORD', function (event, arg) {
+            self.domain.recordEdited = true;
+            self.domain.saveDataDisable = false;
             self.changeRecordTo(newSubscriptionIdentifierRecord);
         });
 
@@ -70,7 +74,7 @@ class SubscriptionIdentifierFormViewController extends SubscriptionIdentifierCon
         }
         let params = {
             subscriptionIdentifierRecord: {
-                ...this.domain.currentSelectedRecord,
+                ...this.record,
                 subscriptionDesc: this.record.subscriptionDesc,
                 tipDefault: this.record.tipDefault ? 'T' : 'F',
                 rstatus: this.domain.newRecord ? 'A' : this.record.rstatus

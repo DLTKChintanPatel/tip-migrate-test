@@ -3,7 +3,7 @@
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
                 <label>{{vm.vari[0].SUBSCRIPTION_IDENTIFIER}}</label>
-                <input type="text" class="form-control uppercase" ng-model="vm.record.subscriptionIdent" ng-disabled='!vm.domain.newRecord'
+                <input type="text" class="form-control uppercase" ng-model="vm.record.subscriptionIdent" ng-disabled='!vm.domain.newRecord  || vm.readOnly'
                     ng-change="vm.valueChanged()" maxlength='20' />
             </div>
         </div>
@@ -12,7 +12,7 @@
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
                 <label>{{vm.vari[0].DESCRIPTION}}</label>
-                <input type="text" class="form-control " ng-model="vm.record.subscriptionDesc" ng-disabled='false'
+                <input type="text" class="form-control " ng-model="vm.record.subscriptionDesc" ng-disabled='vm.readOnly'
                     ng-change="vm.valueChanged()" maxlength='40' />
             </div>
         </div>
@@ -20,7 +20,7 @@
     <div class="row">
         <div class="col-md-12">
             <div dx-check-box='{value: undefined, onValueChanged: vm.valueChanged, text: vm.vari[0].TIP_DEFAULT}'
-                ng-model="vm.record.tipDefault" class="dx-check-box-font-fix"></div>
+                ng-model="vm.record.tipDefault" class="dx-check-box-font-fix" ng-disabled="vm.readOnly"></div>
         </div>
     </div>
     <div class="row">

@@ -1,4 +1,4 @@
-// LINT_TAG 56D3B01EA6DBE5FC47C4A33E10590A5C10AB7E05785C036C5AB356C9F5B598FE
+// LINT_TAG 45213C107BA2851E1CDCF4A2DC557DAF66BE17011DDD69AAE3298DB6B9C9BCB4
 'use strict';
 import $log from 'hlog';
 import SubscriptionIdentifierController from '../subscriptionIdentifier.controller'
@@ -13,9 +13,6 @@ class SubscriptionIdentifierQueryController extends SubscriptionIdentifierContro
         this.subscriptionIdentifierQueryService = subscriptionIdentifierQueryService;
         this.parentScope = $scope.$parent.$parent.vm;
         this.subscriptionIdentifierService = subscriptionIdentifierService;
-        if (!this.$state.previousState.name.includes("app.codemaintenance.subscriptionidentifier")) {
-            this.domain.clear();
-        }
     }
 
     clearQuery() {

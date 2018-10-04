@@ -1,4 +1,4 @@
-// LINT_TAG 976CF97AC34CED556D4A813F64EA04A2AA8C2CA0115D8AA3CC7041BD2EFE35E3
+// LINT_TAG 73D30FF39428344F99037CBDB98EDF1C9F859BEC282D3FAAADBD28E8D6CF7CEF
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -35,6 +35,15 @@ class SubscriptionIdentifierController extends ComponentController {
                 this.springlogout();
             }
         });
+        if (!this.$state.previousState.name.includes("app.codemaintenance.subscriptionidentifier")) {
+            this.domain.clear();
+        }
+        let accessType = this.userData.menuAccessMap.ACfrmGSubscriptionIdent330.accessType;
+        if (accessType == 'E') {
+            this.readOnly = false;
+        } else {
+            this.readOnly = true;
+        }
 
     }
 
@@ -142,9 +151,7 @@ class SubscriptionIdentifierController extends ComponentController {
     }
 
     createNewSubscriptionIdentifier() {
-        this.domain.recordEdited = true;
         this.domain.newRecord = true;
-        this.domain.saveDataDisable = false;
         this.$state.go('app.codemaintenance.subscriptionidentifier.subscriptionidentifierformview');
         this.segmentScope.$broadcast('CREATE_SUBSCRIPTION_IDENTIFIER_RECORD');
     }
@@ -169,8 +176,7 @@ class SubscriptionIdentifierController extends ComponentController {
         this.domain.saveDataDisable = false;
     }
     checkNavigationValidity() {
-        if (this.domain.newRecord || this.domain.recordEdited) {
-            this.openSaveCancelWarningModal();
+        if (this.domain.recordEdited) {
             return true;
         }
         return false;
@@ -181,16 +187,31 @@ class SubscriptionIdentifierController extends ComponentController {
         angular.element('#warningSubscriptionIdentifier').modal('show');
     }
 
-    tabNavigation(tab) {
-        if (this.checkNavigationValidity()) return;
+    cleanup(eventType, event) {
+        $log.info("cleanup eventType =" + eventType);
+        var doLogout = true;
+        switch (eventType) {
+            case "stateChange":
+                super.cleanup();
+                $log.info("goingtostate=", super.getGoingToState());
+                if (this.checkNavigationValidity()) {
+                    event.preventDefault();
+                    this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    angular.element('#warningSubscriptionIdentifier').modal('show');
+                }
+                doLogout = false;
 
-        if (tab == 'query') {
-            this.$state.go('app.codemaintenance.subscriptionidentifier.subscriptionidentifierquery');
-        } else if (tab == 'list') {
-            this.$state.go('app.codemaintenance.subscriptionidentifier.subscriptionidentifierlist');
-        } else if (tab == 'form') {
-            this.$state.go('app.codemaintenance.subscriptionidentifier.subscriptionidentifierformview');
+                break;
+            case "tip:download":
+                doLogout = false;
+                break;
+            case "unloadHandler":
+            case "tip:logout":
+                $log.info("unloadHandler");
+                doLogout = false;
+                break;
         }
+        return doLogout;
     }
 
 }
