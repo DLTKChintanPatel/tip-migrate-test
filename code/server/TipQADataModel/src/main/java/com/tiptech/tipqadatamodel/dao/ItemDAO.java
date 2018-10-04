@@ -1,4 +1,4 @@
-// LINT_TAG 1071E1AAF384D1E182FED2229E0A013778618C3B08AECFE3BCCBB5E9C2DF6C7C
+// LINT_TAG 20F979FDE07E81A984D52E2772B75F17A61F8CD7480D893847F0B16F57AB985
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAltItem;
@@ -1328,14 +1328,15 @@ public class ItemDAO extends BaseDAO {
         StringBuilder sql = new StringBuilder(200);
         
         if ( ConnectionStats.USED_DATABASE.equals( ConnectionStats.SUPPORTED_DATABASES.MSSQL ) ) {
-            sql.append("SELECT TOP(1000) * \n"); 
-        }
-        else{
-            sql.append("SELECT * \n"); 
+            sql.append("SELECT TOP(1000) \n"); 
+            sql.append(" G_ITEM_MASTER.*, CAST ('xxx' AS NVARCHAR(9)) AS MODEL_LOGINID \n" +
+                                " FROM G_ITEM_MASTER WHERE \n");
+        } else {
+            sql.append(" SELECT * FROM (SELECT \n"); 
+            sql.append(" G_ITEM_MASTER.*, CAST ('xxx' AS VARCHAR2(9)) AS MODEL_LOGINID \n" +
+                                " FROM G_ITEM_MASTER WHERE \n");
         }
 
-        sql.append("  FROM (  SELECT G_ITEM_MASTER.*, CAST ('xxx' AS VARCHAR2 (9)) AS MODEL_LOGINID \n" +
-                                " FROM G_ITEM_MASTER WHERE \n");
         sql.append(" (BUSINESS_UNIT IN (:businessUnitList))");
         sql.append(" AND (R_STATUS = :RStatus) ");
         if(!isNullorEmpty(request.getPartNumber())){
@@ -1873,10 +1874,10 @@ public class ItemDAO extends BaseDAO {
                 sql.append(" ) ");
         }
         
-        sql.append(" ORDER BY PART_NUMBER)\n ");
+        sql.append(" ORDER BY PART_NUMBER \n ");
         
         if ( ConnectionStats.USED_DATABASE.equals( ConnectionStats.SUPPORTED_DATABASES.ORACLE ) ) {
-            sql.append( " WHERE ROWNUM <= 1000 ");
+            sql.append( " ) WHERE ROWNUM <= 1000 ");
         }
         
         
