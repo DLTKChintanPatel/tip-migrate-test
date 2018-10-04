@@ -2,3 +2,14 @@
 /TipQABase/TipQADataModel/target/
 /TipQABase/target/
 /TipQABase/TipQAServices/target/
+TipQABase/.idea/
+TipQABase/*/.settings/
+TipQABase/*/.project
+TipQABase/*/.factorypath
+TipQABase/*/.classpath
+TipQABase/.settings/
+TipQABase/TipQAServices/TipQAServices.iml
+TipQABase/TipQABase.iml
+TipQABase/TipQAWeb/TipQAWeb.iml
+TipQABase/TipQADataModel/TipQADataModel.iml
+TipQABase/.project

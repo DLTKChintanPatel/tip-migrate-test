@@ -1,4 +1,4 @@
-// LINT_TAG 36E3211699C24BE12982837FB04F7FE897A55FEFB726AA2316F98D2B2834620C
+// LINT_TAG FF1A093FFFA8C16D0095143FF855B9CBD10FACE69BBEC5118D3AD96CF872DE62
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -29,6 +29,7 @@ import com.tiptech.tipqadatamodel.domain.CodeMaintenanceSubscriptionIdentifierRe
 import com.tiptech.tipqadatamodel.domain.CodeMaintenanceSubscriptionIdentifierResponseDTO;
 import com.tiptech.tipqadatamodel.domain.CodeMaintenanceWorkShiftRequestDTO;
 import com.tiptech.tipqadatamodel.domain.CodeMaintenanceWorkShiftResponseDTO;
+import com.tiptech.tipqadatamodel.domain.AcPersonnelTitle;
 import com.tiptech.tipqadatamodel.domain.GBinLocationCodes;
 import com.tiptech.tipqadatamodel.domain.GCaCode;
 import com.tiptech.tipqadatamodel.domain.GCauseCodes;
@@ -107,6 +108,10 @@ import com.tiptech.tipqaservices.dto.DesignAuthorityListRequestDTO;
 import com.tiptech.tipqaservices.dto.DesignAuthorityListResponseDTO;
 import com.tiptech.tipqaservices.dto.DesignAuthorityUpdateResponseDTO;
 import java.util.List;
+
+import com.tiptech.tipqaservices.dto.SaveOrUpdateTitleOccupationRequestDTO;
+import com.tiptech.tipqaservices.dto.TitleOccupationQueryRequestDTO;
+import com.tiptech.tipqaservices.dto.TitleOccupationQueryResponseDTO;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -181,6 +186,9 @@ public class CommonCodeMaintService {
     @Autowired
     private SubscriptionDAO subscriptionDAO;
     
+    @Autowired
+    private AccessControlDAO accessControlDAO;
+
     @Autowired
     private AccessControlDAO accessControlDAO;
     
@@ -564,6 +572,38 @@ public class CommonCodeMaintService {
             response.setWorkShiftRecord(workShiftRecord);
         }
         return response;
+    }
+
+
+
+    public TitleOccupationQueryResponseDTO getTitleOccupationQueryResult(TitleOccupationQueryRequestDTO request) {
+        TitleOccupationQueryResponseDTO response = new TitleOccupationQueryResponseDTO();
+
+        String personnelTitle = request.getPersonnelTitle();
+        String personnelTitleDesc = request.getPersonnelTitleDesc();
+        String businessUnit = userInfo.getBusinessUnit();
+        List<String> businessUnitList = request.getIncludeChildBU()
+                ? businessUnitService.getChildrenOrParentBusinessUnits(businessUnit)
+                : businessUnitService.getBusinessUnitList(businessUnit);
+        String rStatus = request.getrStatus();
+
+        List<AcPersonnelTitle> personnelTitleList = accessControlDAO
+                .getPersonnelTitles(personnelTitle, personnelTitleDesc, rStatus, businessUnitList);
+
+        response.setPersonnelTitleList(personnelTitleList);
+
+        return response;
+    }
+
+    public void saveOrUpdateTitleOccupationData(SaveOrUpdateTitleOccupationRequestDTO request) throws Exception {
+        Long acPersonnelTitlePk = request.getAcPersonnelTitlePk();
+        String personnelTitle = request.getPersonnelTitle();
+        String personnelTitleDesc = request.getPersonnelTitleDesc();
+        String rStatus = request.getrStatus();
+        String businessUnit = userInfo.getBusinessUnit();
+
+        accessControlDAO.saveOrUpdateTitleOccupationData(
+                acPersonnelTitlePk, personnelTitle, personnelTitleDesc, rStatus, businessUnit);
     }
     
 }
