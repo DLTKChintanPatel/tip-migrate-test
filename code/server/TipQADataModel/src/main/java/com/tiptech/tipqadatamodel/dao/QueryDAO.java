@@ -1,4 +1,4 @@
-// LINT_TAG 86470ADA8CB0713A76DBD4B042529A00CD3521CD9339F2AA8872D08A58866C50
+// LINT_TAG BDA57967B4CAEB6600C8411A177E0C1CA5ADDDC43F7517AB30BEB4D792CDD605
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -67,31 +67,44 @@ public class QueryDAO {
         CriteriaBuilder builder = session.getCriteriaBuilder();
         CriteriaQuery<QField> criteria = builder.createQuery(QField.class);
         criteria.from(QField.class);
-        List<QField> items = session.createQuery(criteria).getResultList();
+        List<QField> items = null;
+        try {
+            items = session.createQuery(criteria).getResultList();
+        } catch (Exception ex) {
+            logger.error("Unable to load all fields from the database.", ex);
+        }
+        if ((items != null) && (items.size() > 0)) {
+            for (QField qf : items) {
+                if (!QueryDAO.allField.containsKey(qf.getId())) {
+                    QueryDAO.allField.put(qf.getId(), qf);
+                }
 
-        for ( QField qf : items ) {
-            if ( !QueryDAO.allField.containsKey( qf.getId() ) ) {
-                QueryDAO.allField.put( qf.getId(), qf );
-            }
-            
-            if ( !QueryDAO.fieldList.containsKey( qf.getDbField() ) ) {
-                QueryDAO.fieldList.put( qf.getDbField(), qf );
+                if (!QueryDAO.fieldList.containsKey(qf.getDbField())) {
+                    QueryDAO.fieldList.put(qf.getDbField(), qf);
+                }
             }
         }
-        
     }
     
     private void loadStaticOps () {
         Session session = sessionFactory.getCurrentSession();
         //Criteria cr = session.createCriteria( QOperation.class );
         //List<QOperation> items = (List<QOperation>) cr.list();
-		CriteriaBuilder builder = session.getCriteriaBuilder();
+	CriteriaBuilder builder = session.getCriteriaBuilder();
         CriteriaQuery<QOperation> criteria = builder.createQuery(QOperation.class);
         criteria.from(QOperation.class);
-        List<QOperation> items = session.createQuery(criteria).getResultList();
-        for ( QOperation qop : items ) {
-            if ( !QueryDAO.allOps.containsKey( qop.getId() ) ) {
-                QueryDAO.allOps.put( qop.getId(), qop );
+        List<QOperation> items = null;
+        try {
+            items = session.createQuery(criteria).getResultList();
+        } catch (Exception ex) {
+            logger.error("Unable to load static operations from the database.", ex);
+        }
+        
+        if (items != null && items.size() > 0) {
+            for (QOperation qop : items) {
+                if (!QueryDAO.allOps.containsKey(qop.getId())) {
+                    QueryDAO.allOps.put(qop.getId(), qop);
+                }
             }
         }
     }
@@ -184,17 +197,17 @@ public class QueryDAO {
         return response;
     }
     
-    public List<QOperation> getQueryOps ( Set<String> needed ) throws Exception {
+    public List<QOperation> getQueryOps(Set<String> needed) throws Exception {
         List<QOperation> response = new ArrayList<>();
-        
-        for ( String name : needed ) {
-            QOpGroup grp = getOpGroup( name );
-            if ( grp == null ) {
-                throw new NullPointerException( "Operation Group not found" );
+
+        for (String name : needed) {
+            QOpGroup grp = getOpGroup(name);
+            if (grp == null) {
+                throw new NullPointerException("Operation Group not found");
             }
-            List<QOperation> temp = QueryDAO.opMap.get( name );
+            List<QOperation> temp = QueryDAO.opMap.get(name);
             Session session = sessionFactory.getCurrentSession();
-            if ( temp == null ) {
+            if (temp == null) {
                 // get the op_group
                 //Criteria cr = session.createCriteria( QOperation.class );
                 //cr.add( Restrictions.eq( "qOpGroupName", name ) );
@@ -203,16 +216,22 @@ public class QueryDAO {
                 CriteriaQuery<QOperation> criteria = builder.createQuery(QOperation.class);
                 Root<QOperation> root = criteria.from(QOperation.class);
                 criteria.select(root).where(builder.equal(root.get("qOpGroupName"), name));
-                temp = session.createQuery(criteria).getResultList();
-                QueryDAO.opMap.put(name, temp);
+                try {
+                    temp = session.createQuery(criteria).getResultList();
+                    QueryDAO.opMap.put(name, temp);
+                    response.addAll(temp);
+
+                } catch (Exception ex) {
+                    logger.error("Unable to fetch query operations from the database.", ex);
+                    throw ex;
+                }
             }
-            response.addAll( temp );
         }
         return response;
     }
     
     public List<QOperation> getQueryOperations(String name) throws Throwable {
-        List<QOperation> response = QueryDAO.opMap.get( name );
+        List<QOperation> response = QueryDAO.opMap.get(name);
         Session session = sessionFactory.getCurrentSession();
         if (response == null) {
             // get the op_group
@@ -223,9 +242,13 @@ public class QueryDAO {
             CriteriaQuery<QOperation> criteria = builder.createQuery(QOperation.class);
             Root<QOperation> root = criteria.from(QOperation.class);
             criteria.select(root).where(builder.equal(root.get("qOpGroupName"), name));
-            response = session.createQuery(criteria).getResultList();
-
-            QueryDAO.opMap.put(name, response);
+            try {
+                response = session.createQuery(criteria).getResultList();
+                QueryDAO.opMap.put(name, response);
+            } catch (Exception ex) {
+                logger.error("Unable to fetch query operations from the database.", ex);
+                throw ex;
+            }
         }
         if (response == null) {
             response = new ArrayList<>();
@@ -236,12 +259,12 @@ public class QueryDAO {
     public List<QueryOperationDTO> getQueryOperations ( Set<String> needed, List<String> buList ) throws Exception {
         List<QueryOperationDTO> response = new ArrayList<>();
         // Iterate types needed
-        for ( String name : needed ) {
-            QOpGroup grp = getOpGroup( name );
-            if ( grp == null ) {
-                throw new NullPointerException( "Operation Group not found" );
+        for (String name : needed) {
+            QOpGroup grp = getOpGroup(name);
+            if (grp == null) {
+                throw new NullPointerException("Operation Group not found");
             }
-            List<QOperation> temp = QueryDAO.opMap.get( name );
+            List<QOperation> temp = QueryDAO.opMap.get(name);
             Session session = sessionFactory.getCurrentSession();
             if (temp == null) {
                 // get the op_group
@@ -252,8 +275,13 @@ public class QueryDAO {
                 CriteriaQuery<QOperation> criteria = builder.createQuery(QOperation.class);
                 Root<QOperation> root = criteria.from(QOperation.class);
                 criteria.select(root).where(builder.equal(root.get("qOpGroupName"), name));
-                temp = session.createQuery(criteria).getResultList();
-                QueryDAO.opMap.put(name, temp);
+                try {
+                    temp = session.createQuery(criteria).getResultList();
+                    QueryDAO.opMap.put(name, temp);
+                } catch (Exception ex) {
+                    logger.error("Unable to fetch query operations from the database.", ex);
+                    throw ex;
+                }
             }
             
             String sql = grp.getQuery();
@@ -278,28 +306,28 @@ public class QueryDAO {
             } else {
                 sql = "SELECT Q_VALUE, DISPLAY_KEY FROM Q_CHOICE WHERE OP_ID = :opid ORDER BY Q_ORDER";
             }
-
-            // process list for choice items and convert to DTO
-            for ( QOperation q : temp ) {
-                QueryOperationDTO qop = new QueryOperationDTO();
-                BeanUtils.copyProperties( q, qop );
-                if ( qop.getValueType() != null && qop.getValueType().contains( "choice" ) ) {
-                    if ( choices == null ) {
-                        NativeQuery query = session.createNativeQuery( sql );
-                        query.setParameter( "opid", qop.getId() );
-                        List<Object[]> queryResponse = query.list();
-                        choices = new ArrayList<>();
-                        for ( Object[] line : queryResponse ) {
-                            QueryChoiceDTO tmp = new QueryChoiceDTO();
-                            tmp.setId( (String) line[0] );
-                            tmp.setName( (String) line[1] );
-                            choices.add( tmp );
+            if (temp != null && temp.size() > 0) {
+                // process list for choice items and convert to DTO
+                for (QOperation q : temp) {
+                    QueryOperationDTO qop = new QueryOperationDTO();
+                    BeanUtils.copyProperties(q, qop);
+                    if (qop.getValueType() != null && qop.getValueType().contains("choice")) {
+                        if (choices == null) {
+                            NativeQuery query = session.createNativeQuery(sql);
+                            query.setParameter("opid", qop.getId());
+                            List<Object[]> queryResponse = query.list();
+                            choices = new ArrayList<>();
+                            for (Object[] line : queryResponse) {
+                                QueryChoiceDTO tmp = new QueryChoiceDTO();
+                                tmp.setId((String) line[0]);
+                                tmp.setName((String) line[1]);
+                                choices.add(tmp);
+                            }
                         }
-                        
+                        qop.setChoices(choices);
                     }
-                    qop.setChoices( choices );
+                    response.add(qop);
                 }
-                response.add( qop );
             }
         }
         return response;
@@ -316,9 +344,12 @@ public class QueryDAO {
             CriteriaQuery<QOpGroup> criteria = builder.createQuery(QOpGroup.class);
             Root<QOpGroup> root = criteria.from(QOpGroup.class);
             criteria.select(root).where(builder.equal(root.get("name"), name));
-            response = session.createQuery(criteria).getSingleResult();
-            
-            QueryDAO.groupMap.put( name, response );
+            try {
+                response = session.createQuery(criteria).getSingleResult();
+                QueryDAO.groupMap.put(name, response);
+            } catch (Exception ex) {
+                logger.error("Unable to fetch OP group record by name in the database. ", ex);
+            }
         }
         return response;
     }
@@ -326,7 +357,7 @@ public class QueryDAO {
     public List<QSavedQuery> getSavedQueries ( String login, String qType ) {
         logger.debug( "login: " + login );
         logger.debug( "qType: " + qType );
-        List<QSavedQuery> response;
+        List<QSavedQuery> response = new ArrayList<>();
         Session session = sessionFactory.getCurrentSession();
         //Criteria cr = session.createCriteria( QSavedQuery.class );
         //cr.add( Restrictions.eq( "ownerId", login ) );
@@ -338,8 +369,12 @@ public class QueryDAO {
         criteria.select(root).where(
                 builder.equal(root.get("ownerId"), login),
                 builder.equal(root.get("qType"), qType));
-        response = session.createQuery(criteria).getResultList();
-        logger.debug("getSavedQueries count = " + response.size());
+        try {
+            response = session.createQuery(criteria).getResultList();
+            logger.debug("getSavedQueries count = " + response.size());
+        } catch (Exception ex) {
+            logger.error("Unable to fetch saved query records by login and query type from the database. ", ex);
+        }
         return response;
     }
     
@@ -357,7 +392,12 @@ public class QueryDAO {
                 builder.equal(root.get("ownerId"), login),
                 builder.equal(root.get("qType"), qType),
                 builder.equal(root.get("qDefault"), "T"));
-        QSavedQuery response = session.createQuery(criteria).getSingleResult();
+        QSavedQuery response = null;
+        try {
+            response = session.createQuery(criteria).getSingleResult();
+        } catch (Exception ex) {
+            logger.error("No default query records in the database.", ex);
+        }
         return response;
     }
     
@@ -405,14 +445,20 @@ public class QueryDAO {
             CriteriaQuery<QSavedQuery> criteria = builder.createQuery(QSavedQuery.class);
             Root<QSavedQuery> root = criteria.from(QSavedQuery.class);
             criteria.select(root).where(
-					builder.equal(root.get("id"), id),
+                    builder.equal(root.get("id"), id),
                     builder.equal(root.get("ownerId"), login),
                     builder.equal(root.get("qType"), qType));
-            QSavedQuery myq = session.createQuery(criteria).getSingleResult();
-            myq.setConditions( conditions );
-            myq.setName( name );
-            myq.setqDefault( qDefault );
-            session.save( myq );
+
+            QSavedQuery myq = null;
+            try {
+                myq = session.createQuery(criteria).getSingleResult();
+                myq.setConditions(conditions);
+                myq.setName(name);
+                myq.setqDefault(qDefault);
+                session.save(myq);
+            } catch (Exception ex) {
+                logger.error("No saved query record in the database. Unable to save", ex);
+            }
             return myq;
         }
     }
@@ -426,7 +472,12 @@ public class QueryDAO {
         CriteriaQuery<QSavedQuery> criteria = builder.createQuery(QSavedQuery.class);
         Root<QSavedQuery> root = criteria.from(QSavedQuery.class);
         criteria.select(root).where(builder.equal(root.get("id"), id));
-        QSavedQuery userQuery = session.createQuery(criteria).getSingleResult();
+        QSavedQuery userQuery = null;
+        try {
+            userQuery = session.createQuery(criteria).getSingleResult();
+        } catch (Exception ex) {
+            logger.error("Unable to fetch query record by ID in the database. ", ex);
+        }
         return userQuery;
     }
     
@@ -482,7 +533,13 @@ public class QueryDAO {
         criteria.select(root).where(
                 builder.equal(root.get("dbField"), dbField),
                 builder.ge(root.get("id"), 100000));
-        QField qField = session.createQuery(criteria).getSingleResult();
+        QField qField = null;
+        try {
+            qField = session.createQuery(criteria).getSingleResult();
+        } catch (Exception ex) {
+            logger.error("Unable to fetch custom field record by DBField and id in the database. ", ex);
+            throw ex;
+        }
         return qField;
     }
     
@@ -498,7 +555,13 @@ public class QueryDAO {
         criteria.select(root).where(
                 builder.equal(root.get("qType"), qType),
                 builder.ge(root.get("qFieldId"), fieldId));
-        QTypeFields qTypeField = session.createQuery(criteria).getSingleResult();
+        QTypeFields qTypeField = null;
+        try {
+            qTypeField = session.createQuery(criteria).getSingleResult();
+        } catch (Exception ex) {
+            logger.error("Unable to fetch custom field record by DBField and id in the database. ", ex);
+            throw ex;
+        }
         return qTypeField;
     }
     
@@ -518,7 +581,12 @@ public class QueryDAO {
                 builder.asc(root.get("qOrder")),
                 builder.asc(root.get("qValue")));
         
-        List<QChoice> choices = session.createQuery(criteria).getResultList();
+        List<QChoice> choices = null;
+        try {
+            choices = session.createQuery(criteria).getResultList();
+        } catch (Exception ex) {
+            logger.error("Unable to fetch operation choices by op id from the database. ", ex);
+        }
         if ( choices == null ) {
             choices = new ArrayList<>();
         }
@@ -556,10 +624,15 @@ public class QueryDAO {
         CriteriaQuery<QJoin> criteria = builder.createQuery(QJoin.class);
         Root<QJoin> root = criteria.from(QJoin.class);
         criteria.select(root).where(
-				builder.equal(root.get("qType"), queryType),
+				builder.equal(root.get("qtype"), queryType),
                 builder.equal(root.get("joinTable"), tableName));
-        List<QJoin> joins = session.createQuery(criteria).getResultList();
-        
+        List<QJoin> joins = null;
+        try {
+            joins = session.createQuery(criteria).getResultList();
+        } catch (Exception ex) {
+            logger.error("Unable to fetch operation choices by op id from the database. ", ex);
+        }
+
         if ( joins == null ) {
             joins = new ArrayList<>();
         }
