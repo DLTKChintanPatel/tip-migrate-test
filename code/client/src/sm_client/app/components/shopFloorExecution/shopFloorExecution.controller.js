@@ -1,4 +1,4 @@
-// LINT_TAG B08FB6A857C5C0AEC2A7AD6356E85285A4FA3FB525BECC17609CF0536D010AA1
+// LINT_TAG F66463F7C34D18C823BFDC06944CD5D130234A87C0FB49B26149C2A352E0045F
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -2090,8 +2090,19 @@ class ShopFloorExecutionController extends ComponentController {
                 dataField: 'priorityOverrideType',
                 "visible":   false,
                 caption: lang.PRIORITY_OVERRIDE_TYPE
+            },
+            {            
+                alignment: 'center', 
+                dataField: 'preventIfPriorInComplete',
+                caption: lang.PREVENT_PROCESSING_IF_PRIOR_OPERATIONS_ARE_INCOMPLETE,
+                allowEditing: false,
+                dataType: 'boolean',
+                width: 190,
+                calculateCellValue: function (data) {
+                    let cellvalue = (data.preventIfPriorInComplete == 'T' || data.preventIfPriorInComplete == true) ? true : false;
+                    return cellvalue;
+                }
             }
-
         ];
         return columns;
     }
