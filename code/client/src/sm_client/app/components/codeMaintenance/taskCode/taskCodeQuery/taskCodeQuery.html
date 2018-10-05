@@ -9,27 +9,30 @@
         </div>
     </div>
     <div class="row">
-        <div class="col-md-2 col-sm-12">
-            <div class="equal-margin has-feedback">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TASK_CODE}}">{{vm.vari[0].TASK_CODE}}</label>
-                <input type="text" maxlength="10" class="form-control" ng-model="vm.domain.queryData.taskCode" capitalize="true">
-            </div>
+        <div class="col-sm-1">
+            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TASK_CODE}}">{{vm.vari[0].TASK_CODE}}</label>
+        </div>
+        <div class="col-sm-2 input-group add-on">
+            <input type="text" maxlength="10" class="form-control input-sm" ng-model="vm.domain.queryData.taskCode" capitalize="true">
         </div>
     </div>
     <div class="row">
-        <div class="col-md-6 col-sm-12">
-            <div class="equal-margin has-feedback">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
-                <input type="text" maxlength="50" class="form-control" ng-model="vm.domain.queryData.taskDesc">
-            </div>
+        <div class="col-sm-1">
+            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
+        </div>
+        <div class="col-sm-4 input-group add-on">
+            <input type="text" maxlength="50" class="form-control input-sm" ng-model="vm.domain.queryData.taskDesc">
         </div>
     </div>
     <div class="row">
-        <div class="col-md-2 col-sm-12">
-            <div class="equal-margin has-feedback">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SKILL_LEVEL}}">{{vm.vari[0].SKILL_LEVEL}}</label>
-                <input type="text" maxlength="10" class="form-control" capitalize="true" ng-model="vm.domain.queryData.skillLevel"><span style="pointer-events: auto;cursor:pointer;left: calc(100% - 76px)" class="form-control-feedback"></span><span ng-click="vm.findSkillLevel()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
-            </div>
+        <div class="col-sm-1">
+            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SKILL_LEVEL}}">{{vm.vari[0].SKILL_LEVEL}}</label>
+        </div>
+        <div class="col-sm-2 input-group add-on">
+            <input type="text" class="form-control input-sm" ng-model="vm.domain.queryData.skillLevel" capitalize="true" maxlength="10"/>
+            <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;" ng-click="vm.findSkillLevel()">
+                <i class="fa fa-ellipsis-v"></i>
+            </span>
         </div>
     </div>
 </div>
