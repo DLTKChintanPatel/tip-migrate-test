@@ -1,4 +1,4 @@
-// LINT_TAG EF8FD068E21B73F6696D14881C815D2B4638B0936DA18A8D8FBAF82F5A945ECB
+// LINT_TAG 239D5040BC669029F7A5BE56086B9A2D30CE9F9C330D73F650ABFA056836DC40
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -3193,7 +3193,7 @@ public class NonconformanceService {
             if (NonconformanceStatus.CLS.equals(finalStatus)) { // rjw 4/30/18: WR-II-35481-0169.16
                 doMrbUploadClose(nonconformRes);
                 //Close ip if ModLink is ip
-                if(nonconformRes.getModLinkFrom().equals("IP")){
+                if(("IP").equals(nonconformRes.getModLinkFrom())){
                     String canCompleteIP = doIpModLinkClose(nonconformRes);
                     response.setMessage(canCompleteIP);
             }
