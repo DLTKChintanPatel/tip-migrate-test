@@ -13,7 +13,7 @@ import java.util.List;
  *
  * @author Dhaivat
  */
-public class GetNcTypeToCauseCodeListRequestDTO extends BaseDTO{
+public class GetNcTypeToCauseCodeListResponseDTO extends BaseDTO{
     private List<NcTypeCcCdRel> ncTypeToCauseCodeList;
 
     public List<NcTypeCcCdRel> getNcTypeToCauseCodeList() {

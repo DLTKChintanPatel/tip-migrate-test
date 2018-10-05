@@ -15,10 +15,14 @@ import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.CreateOrUpdateNcApprovalGroupRequestDTO;
 import com.tiptech.tipqaservices.dto.CreateOrUpdateNcProcReportTypeRequestDTO;
 import com.tiptech.tipqaservices.dto.CreateUpdateDeleteNcTypeToCauseCodeRequestDTO;
+import com.tiptech.tipqaservices.dto.CreateUpdateDeleteNcTypeToDefectCodeRequestDTO;
+import com.tiptech.tipqaservices.dto.CreateUpdateDeleteNcTypeToDispCodeRequestDTO;
 import com.tiptech.tipqaservices.dto.GetApprovalGroupByNcTypeListRequestDTO;
 import com.tiptech.tipqaservices.dto.GetDispositionCodeListResponseDTO;
 import com.tiptech.tipqaservices.dto.GetNcProcessReportListResponseDTO;
-import com.tiptech.tipqaservices.dto.GetNcTypeToCauseCodeListRequestDTO;
+import com.tiptech.tipqaservices.dto.GetNcTypeToCauseCodeListResponseDTO;
+import com.tiptech.tipqaservices.dto.GetNcTypeToDefectCodeListResponseDTO;
+import com.tiptech.tipqaservices.dto.GetNcTypeToDispCodeListResponseDTO;
 import com.tiptech.tipqaservices.dto.NcBaseDTO;
 import com.tiptech.tipqaservices.dto.NcTypeHistoryListResponseDTO;
 import com.tiptech.tipqaservices.dto.NcTypeRequestDTO;
@@ -184,13 +188,13 @@ public class NcTypeController {
     
         
     @RequestMapping(value = "nc/getNcTypeToCauseCodeList", method = RequestMethod.PUT)
-    public @ResponseBody GetNcTypeToCauseCodeListRequestDTO getNcTypeToCauseCodeList(@RequestBody NcTypeRequestDTO request){
-        GetNcTypeToCauseCodeListRequestDTO response = null;
+    public @ResponseBody GetNcTypeToCauseCodeListResponseDTO getNcTypeToCauseCodeList(@RequestBody NcTypeRequestDTO request){
+        GetNcTypeToCauseCodeListResponseDTO response = null;
         try {
             response = ncTypeService.getNcTypeToCauseCodeList(request);
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
-            response = new GetNcTypeToCauseCodeListRequestDTO();
+            response = new GetNcTypeToCauseCodeListResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
@@ -203,7 +207,82 @@ public class NcTypeController {
     public @ResponseBody BaseDTO createUpdateDeleteNcTypeToCauseCodeList(@RequestBody CreateUpdateDeleteNcTypeToCauseCodeRequestDTO request){
         BaseDTO response = null;
         try {
-            response = ncTypeService.createUpdateDeleteNcTypeToNcProcReportTypeRecord(request);
+            response = ncTypeService.createUpdateDeleteNcTypeToCauseCodeRealtionList(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new BaseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        
+        return response;
+    }
+    
+    @RequestMapping(value = "nc/getNcTypeToDefectCodeList", method = RequestMethod.PUT)
+    public @ResponseBody GetNcTypeToDefectCodeListResponseDTO getNcTypeToDefectCodeList(@RequestBody NcTypeRequestDTO request){
+        GetNcTypeToDefectCodeListResponseDTO response = null;
+        try {
+            response = ncTypeService.getNcTypeToDefectCodeList(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new GetNcTypeToDefectCodeListResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        
+        return response;
+    }
+    
+    @RequestMapping(value = "nc/createUpdateDeleteNcTypeToDefectCodeList", method = RequestMethod.PUT)
+    public @ResponseBody BaseDTO createUpdateDeleteNcTypeToDefectCodeList(@RequestBody CreateUpdateDeleteNcTypeToDefectCodeRequestDTO request){
+        BaseDTO response = null;
+        try {
+            response = ncTypeService.createUpdateDeleteNcTypeToDefectCodeRealtionList(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new BaseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        
+        return response;
+    }
+    
+    @RequestMapping(value = "nc/getNcTypeToDispositionCodeList", method = RequestMethod.PUT)
+    public @ResponseBody GetNcTypeToDispCodeListResponseDTO getNcTypeToDispositionCodeList(@RequestBody NcTypeRequestDTO request){
+        GetNcTypeToDispCodeListResponseDTO response = null;
+        try {
+            response = ncTypeService.getNcTypeToDispCodeList(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new GetNcTypeToDispCodeListResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        
+        return response;
+    }
+    
+    @RequestMapping(value = "nc/createUpdateDeleteNcTypeToDispCodeList", method = RequestMethod.PUT)
+    public @ResponseBody BaseDTO createUpdateDeleteNcTypeToDispCodeList(@RequestBody CreateUpdateDeleteNcTypeToDispCodeRequestDTO request){
+        BaseDTO response = null;
+        try {
+            response = ncTypeService.createUpdateDeleteNcTypeToDispCodeRealtionList(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new BaseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        
+        return response;
+    }
+    
+    @RequestMapping(value = "nc/deleteNcTypeRecord", method = RequestMethod.PUT)
+    public @ResponseBody BaseDTO deleteNcTypeRecord(@RequestBody NcTypeRequestDTO request){
+        BaseDTO response = null;
+        try {
+            response = ncTypeService.deteNcTypeRecord(request);
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new BaseDTO();

@@ -1,6 +1,13 @@
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import java.util.Date;
+
+
 
 
 /**
@@ -14,8 +21,31 @@ public class NcTypDefCdRel  implements java.io.Serializable {
      private String defectCode;
      private String businessUnit;
      private String origBusinessUnit;
+     private String whoModified;
+     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)
+     private Date dateModified;
+     // Non DB Fields
+     private String isNew;
+     private String isEdited;
+     private String isDelete;
+     private String description;
 
     public NcTypDefCdRel() {
+    }
+    
+    public NcTypDefCdRel(Object[] element){
+        this.ncType = (String)element[0];
+        this.businessUnit = (String)element[1];
+        this.defectCode = (String)element[2];
+        this.ncTypDefCdRelPk = (element[3] != null) ? ((Number)element[3]).longValue() : 0;;
+        this.origBusinessUnit = (String)element[4];
+        this.whoModified = (String)element[6];
+        this.dateModified = (Date)element[7];
+        this.isNew = "F";
+        this.isEdited = "F";
+        this.isDelete = "F";
+        this.description = (String)element[5];
     }
 
     public NcTypDefCdRel(long ncTypDefCdRelPk, String ncType, String defectCode, String businessUnit, String origBusinessUnit) {
@@ -25,6 +55,22 @@ public class NcTypDefCdRel  implements java.io.Serializable {
        this.businessUnit = businessUnit;
        this.origBusinessUnit = origBusinessUnit;
     }
+
+    public NcTypDefCdRel(long ncTypDefCdRelPk, String ncType, String defectCode, String businessUnit, String origBusinessUnit, String whoModified, Date dateModified, String isNew, String isEdited, String isDelete, String description) {
+        this.ncTypDefCdRelPk = ncTypDefCdRelPk;
+        this.ncType = ncType;
+        this.defectCode = defectCode;
+        this.businessUnit = businessUnit;
+        this.origBusinessUnit = origBusinessUnit;
+        this.whoModified = whoModified;
+        this.dateModified = dateModified;
+        this.isNew = isNew;
+        this.isEdited = isEdited;
+        this.isDelete = isDelete;
+        this.description = description;
+    }
+    
+    
    
     public long getNcTypDefCdRelPk() {
         return this.ncTypDefCdRelPk;
@@ -60,6 +106,54 @@ public class NcTypDefCdRel  implements java.io.Serializable {
     
     public void setOrigBusinessUnit(String origBusinessUnit) {
         this.origBusinessUnit = origBusinessUnit;
+    }
+
+    public String getWhoModified() {
+        return whoModified;
+    }
+
+    public void setWhoModified(String whoModified) {
+        this.whoModified = whoModified;
+    }
+
+    public Date getDateModified() {
+        return dateModified;
+    }
+
+    public void setDateModified(Date dateModified) {
+        this.dateModified = dateModified;
+    }
+
+    public String getIsNew() {
+        return isNew;
+    }
+
+    public void setIsNew(String isNew) {
+        this.isNew = isNew;
+    }
+
+    public String getIsEdited() {
+        return isEdited;
+    }
+
+    public void setIsEdited(String isEdited) {
+        this.isEdited = isEdited;
+    }
+
+    public String getIsDelete() {
+        return isDelete;
+    }
+
+    public void setIsDelete(String isDelete) {
+        this.isDelete = isDelete;
+    }
+
+    public String getDescription() {
+        return description;
+    }
+
+    public void setDescription(String description) {
+        this.description = description;
     }
 
 
