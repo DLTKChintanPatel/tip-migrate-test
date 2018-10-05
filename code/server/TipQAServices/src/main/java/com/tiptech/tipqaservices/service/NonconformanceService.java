@@ -1,4 +1,4 @@
-// LINT_TAG 9CB6177BC5BAC197AB9001107F66E7C1F02D31DD3D3CDD7D6E60463CAE2D2DB0
+// LINT_TAG EF8FD068E21B73F6696D14881C815D2B4638B0936DA18A8D8FBAF82F5A945ECB
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -84,7 +84,7 @@ import com.tiptech.tipqadatamodel.domain.SnTransHist;
 import com.tiptech.tipqadatamodel.domain.SrSetup;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
-import com.tiptech.tipqadatamodel.dto.CreateMultiNcDTO;
+import com.tiptech.tipqaservices.dto.CreateMultiNcDTO;
 import com.tiptech.tipqadatamodel.dto.GetNcMultipleReceiverResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GetReceiverTracebilityRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetReceiverTracebilityResponseDTO;
