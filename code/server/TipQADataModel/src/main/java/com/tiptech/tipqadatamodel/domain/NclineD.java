@@ -114,6 +114,15 @@ public class NclineD  implements java.io.Serializable {
        this.dispDescription = dispDescription;
        this.ncInvestigation = ncInvestigation;
     }
+
+    public NclineD(String ncLetter, long lineNumber, String causeCode, String disposition, String loginid, BigDecimal lineQty) {
+        this.ncLetter = ncLetter;
+        this.lineNumber = lineNumber;
+        this.causeCode = causeCode;
+        this.disposition = disposition;
+        this.loginid = loginid;
+        this.lineQty = lineQty;
+    }
    
     public long getNclineDPk() {
         return this.nclineDPk;
