@@ -211,8 +211,7 @@ public class NcTypeDAO extends BaseDAO {
             throw e;
         }
     }
-    
-    public NcApprovals getNcApprovalsByTypeDispositionAndApprovalGrp(String typeCode, String businessUnit, String disposition, String approvalGroup, String locateCode){
+   
     public void updateSaveTaskPlanTemplateRelation(TaskPlanTemplateForNcTypeDTO relation, Boolean isNewRecord) throws Exception{
         Transaction tx = null;
         Session session = sessionFactory.openSession();
@@ -272,7 +271,7 @@ public class NcTypeDAO extends BaseDAO {
         }
     }
     
-    public NcApprovals getNcApprovalsByTypeDispositionAndApprovalGrp(String typeCode, String businessUnit, String disposition, String approvalGroup){
+    public NcApprovals getNcApprovalsByTypeDispositionAndApprovalGrp(String typeCode, String businessUnit, String disposition, String locateCode, String approvalGroup){
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(NcApprovals.class);
         
