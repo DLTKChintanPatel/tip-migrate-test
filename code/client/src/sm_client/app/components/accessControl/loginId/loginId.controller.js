@@ -1,4 +1,4 @@
-// LINT_TAG D92AF4E00210F0A356302670D567B61444D874FB93B0F008A38B086D0487FF6E
+// LINT_TAG 3B7F5819A735AF01D82733F513F53BDFC57246866EA10A6D7711E327ABF2FDD7
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../components.controller';
@@ -153,8 +153,9 @@ class LoginIdController extends ComponentController {
     }
 
     saveData() {
+        //TODO: we should check this
         const hasSecurityGroup = this.domain.securityGroupGridData && this.domain.securityGroupGridData.length;
-        if(hasSecurityGroup && (this.domain.loginIdDataModified || this.domain.currentBusinessUnitDataModified)) {
+        if((this.domain.loginIdDataModified || this.domain.currentBusinessUnitDataModified)) {
             this.saveLoginIdData();
         }
         this.Scope.$broadcast('LOGIN_ID_SAVE_CHANGES');
@@ -402,7 +403,9 @@ class LoginIdController extends ComponentController {
     checkGoingToStateToSaveModifiedData () {
         let goingToState = super.getGoingToState();
         let leavingState = this.leavingState;
-        if (( leavingState == "app.accesscontrol.loginid.currentbusinessunit" && goingToState == "app.accesscontrol.loginid.loginiddetails" ) || ( leavingState == "app.accesscontrol.loginid.loginiddetails" && goingToState == "app.accesscontrol.loginid.currentbusinessunit")) {
+        if (( leavingState == "app.accesscontrol.loginid.currentbusinessunit" && goingToState == "app.accesscontrol.loginid.loginiddetails" ) 
+        || ( leavingState == "app.accesscontrol.loginid.loginiddetails" && goingToState == "app.accesscontrol.loginid.currentbusinessunit")
+        || (this.domain.isCreatingNew && goingToState == "app.accesscontrol.loginid.loginiddetails")) {
             return false;
         }
         return true;
