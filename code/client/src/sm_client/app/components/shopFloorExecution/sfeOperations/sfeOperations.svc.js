@@ -1,3 +1,4 @@
+// LINT_TAG 5A5445F1F292F8F07DBA7911EB212960A3F24D95F1321854D78FAD2209FB5416
 'use strict';
 import $log from 'hlog';
 
@@ -92,6 +93,18 @@ class sfeOperationsService {
                 alignment: 'center',
                 dataField: 'workOrderQty',
                 caption: lang.TOTAL_QTY
+            },
+            {            
+                alignment: 'center', 
+                dataField: 'preventIfPriorInComplete',
+                caption: lang.PREVENT_PROCESSING_IF_PRIOR_OPERATIONS_ARE_INCOMPLETE,
+                allowEditing: false,
+                dataType: 'boolean',
+                width: 190,
+                calculateCellValue: function (data) {
+                    let cellvalue = (data.preventIfPriorInComplete == 'T' || data.preventIfPriorInComplete == true) ? true : false;
+                    return cellvalue;
+                }
             },
             {
                 alignment: 'center',
