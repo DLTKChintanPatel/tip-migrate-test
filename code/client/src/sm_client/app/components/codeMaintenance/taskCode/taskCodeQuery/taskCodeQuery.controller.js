@@ -1,3 +1,4 @@
+// LINT_TAG 2F2ABCE9649FFC4D06CC2CDDC269C7E9264F8D1503BE5BC01BC55D4C41469B58
 'use strict';
 import $log from 'hlog';
 import TaskCodeController from '../taskCode.controller'
@@ -15,9 +16,7 @@ class TaskCodeQueryController extends TaskCodeController {
         this.taskCodeService = taskcodeservice;
         this.domain = taskcodedomain;     
 
-        let self = this;
-
-        $scope.$on( 'RECORD_CHANGED', function ( event, arg ) {
+        $scope.$on( 'RECORD_CHANGED', function ( ) {
             $log.info( 'recordChanged' );
         } );
 

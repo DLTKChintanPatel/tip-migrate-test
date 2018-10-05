@@ -1,3 +1,4 @@
+// LINT_TAG 2D51BE1A33BF307A563B32AAC5F850EB24163C88469576E57F65F5FF367D9F39
 'use strict';
 import $log from 'hlog';
 import StandardDispositionController from '../standardDisposition.controller'
@@ -14,9 +15,7 @@ class StandardDispositionQueryController extends StandardDispositionController {
         this.standardDispositionService = standarddispositionservice;
         this.domain = standarddispositiondomain;     
 
-        let self = this;
-
-        $scope.$on( 'RECORD_CHANGED', function ( event, arg ) {
+        $scope.$on( 'RECORD_CHANGED', function ( ) {
             $log.info( 'recordChanged' );
         } );
 

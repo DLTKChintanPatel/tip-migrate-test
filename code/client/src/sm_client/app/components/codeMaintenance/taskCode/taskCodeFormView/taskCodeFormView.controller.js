@@ -1,3 +1,4 @@
+// LINT_TAG 7E9F7ABA904CE2C433348D4D974FEF62AF59BDA09D3169D26DBDC3B7626EC6A1
 'use strict';
 import $log from 'hlog';
 import TaskCodeController from '../taskCode.controller'
@@ -52,10 +53,10 @@ class TaskCodeFormViewController extends TaskCodeController {
 
         let self = this;
 
-        $scope.$on( 'RECORD_CHANGED', function ( event, arg ) {
+        $scope.$on( 'RECORD_CHANGED', function ( ) {
             self.recordChange();
         } );
-        $scope.$on( 'SAVE_DATA', function ( event, arg ) {
+        $scope.$on( 'SAVE_DATA', function ( ) {
             if(self.record.taskCode && self.record.taskCode != ""){
                self.saveData(self.record, self.memoText, self.memoTextEdited);
             }else{
@@ -63,10 +64,10 @@ class TaskCodeFormViewController extends TaskCodeController {
                 angular.element('#warningMess').modal('show');
             }
         } );
-        $scope.$on( 'CANCEL_DATA', function ( event, arg ) {
+        $scope.$on( 'CANCEL_DATA', function ( ) {
             self.recordChange();
         } );
-        $scope.$on( 'CREATE_DATA', function ( event, arg ) {
+        $scope.$on( 'CREATE_DATA', function ( ) {
             self.record = [];
             self.record = {
                 businessUnit: self.userData.businessUnit,
@@ -79,11 +80,11 @@ class TaskCodeFormViewController extends TaskCodeController {
             self.memoTextEdited = false;
             self.memoText = "";
         } );
-        $scope.$on( 'DELETE_DATA', function ( event, arg ) {
+        $scope.$on( 'DELETE_DATA', function ( ) {
             self.recordChange();
         } );
         
-        $scope.$on( '$stateChangeStart', function ( event, toState, toParams, fromState, fromParams ) {
+        $scope.$on( '$stateChangeStart', function ( event ) {
             if ( self.domain.recordEdited ) {
                 event.preventDefault();
                 self.scope.$emit("SET_WARNING_MESS",self.vari[0].SAVE_DATA_WARNING);
@@ -138,8 +139,13 @@ class TaskCodeFormViewController extends TaskCodeController {
     }
 
     findSkillLevel(){
-        openSkillLevelFindForm(this)
-        angular.element("#skillLevelQuery").modal("show");
+        if(this.domain.viewOnly || this.domain.currentSelectedRecord.RStatus == 'I' || this.record.businessUnit != this.userData.businessUnit){
+
+        }else{
+            openSkillLevelFindForm(this)
+            angular.element("#skillLevelQuery").modal("show"); 
+        }
+        
     }
 
     skillLevelFindFormGridClickOK(result){

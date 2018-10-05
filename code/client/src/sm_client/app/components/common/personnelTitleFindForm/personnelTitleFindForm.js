@@ -1,0 +1,17 @@
+// LINT_TAG 68565F2860257ECD0B352A4D7C6DD53A09EA084CCC43148AB30B6B29056E30F4
+'use strict';
+import angular from 'angular';
+import 'angular-ui-router';
+import 'angular-sanitize';
+import * as jQuery from 'jquery';
+import * as Globalize from 'jquery/globalize';
+import * as dx from 'DevExpress';
+import Grid from '../../grid/grid';
+import personnelTitleFindFormComponent from './personnelTitleFindForm.component';
+
+let personnelTitleFindFormModule = angular.module('personnelTitleFindForm', [
+    'ui.router', 'ui.bootstrap', 'app.common', 'ui.sortable'
+])
+.directive('tippersonneltitlefindform', personnelTitleFindFormComponent);
+
+export default personnelTitleFindFormModule;

@@ -1,4 +1,4 @@
-// LINT_TAG 9CD17963E7D7AC0012DC6DDC2392DDB6390092C621976E5A2EF41C1D5EE8C582
+// LINT_TAG 55B46598D990B8C80137B084D9E79707789CF5F2014F9C6D3AB9792C9541116D
 'use strict';
 import template from './standardClosureFormView.html!text';
 import controller from './standardClosureFormView.controller';

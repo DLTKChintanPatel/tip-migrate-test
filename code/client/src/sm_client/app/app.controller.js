@@ -1,4 +1,4 @@
-// LINT_TAG D40F520FBEBDF06323BAD931F06B1958F8E9E94C1414F7758AFD9AED0F62F313
+// LINT_TAG 555634AD7E017D840F1B41B6E19C2D87072B87E5D525CDCC58A5CB1C51905788
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -180,7 +180,7 @@ class AppController extends ComponentController {
                 this.buHomeScreenAttachSettings.allowProprietary = (this.userData.consolidatedSecurityGroup.allowProprietaryAttachments == "T");
                 this.buHomeScreenAttachSettings.canShowProprietary = (this.userData.businessUnitObj.proprietaryAttachments == "T");
                 this.buHomeScreenAttachSettings.businessUnit = this.userData.businessUnit;
-                let showSfe = (self.userData.moduleId == self.enums.MODULE_NAME.SFE);
+                let showSfe = (self.userData.moduleId == self.enums.MODULE_NAME.SFE) && (self.userData.licenseInfo.sfe);
                 // console.log("self.vari.length ==> " + self.vari.length);
                 // console.log("self.vari.toString ==> " + self.vari[0].toString());
                 //  console.log("self.vari[0].ENVIRONMENT ==> " + self.vari[0].ENVIRONMENT);
@@ -189,7 +189,7 @@ class AppController extends ComponentController {
                         $("#sfeMenu").remove();
                     }, 1000)
                 }
-                let hideNC = ((showSfe) || (!this.userData.menuAccessMap.PSfrmNcProcess65 && this.userData.restrictSupplier) || (!this.userData.menuAccessMap.NCfrmNcProcess65 && (this.userData.isWebAdmin || !this.userData.restrictSupplier)))
+                let hideNC = ((showSfe) || (!this.userData.menuAccessMap.PSfrmNcProcess65 && this.userData.restrictSupplier) || (!this.userData.menuAccessMap.NCfrmNcProcess65 && (this.userData.isWebAdmin || !this.userData.restrictSupplier)) || !this.userData.licenseInfo.nc)
                 if (hideNC) {
                     setTimeout(function () {
                         $("#ncMenu").remove();
@@ -202,8 +202,8 @@ class AppController extends ComponentController {
             }
         };
         this.waitForUserData();
-        
-        $scope.$on('BUSINESS_UNIT_CHANGED', function(event,arg){
+
+        $scope.$on('BUSINESS_UNIT_CHANGED', function (event, arg) {
             self.userData = self.dataService.getUser().getUserData();
         });
         // TODO - Enable this code
@@ -1806,6 +1806,12 @@ class AppController extends ComponentController {
             "markedFavorite": false,
             "parentID": 0,
             "checkBoxVisible": false
+        }, {
+            "keyId": 5,
+            "menuHeading": lang.CODE_MAINTENANCE,
+            "markedFavorite": false,
+            "parentID": 3,
+            "checkBoxVisible": false
         }];
     }
 
@@ -2465,16 +2471,16 @@ class AppController extends ComponentController {
     getNonconformance(lang) {
         let megaMenu = {
             "megaMenu": {
-                "heading": "Nonconformance",//TODO: need to cahange as lang.Server_Menu_Key_Name
+                "heading": lang.NONCONFORMANCE,
                 "menuItem": [
                     {
-                        "menuName": "Process",//TODO: need to cahange as lang.Server_Menu_Key_Name
+                        "menuName": lang.PROCESS,
                         "ul": [
                             {
                                 "li": [
                                     {
                                         "isVisible": true,//TODO: need to update
-                                        "name": "Nonconformance",//TODO: need to cahange as lang.Server_Menu_Key_Name
+                                        "name": lang.NONCONFORMANCE,
                                         "url": "app.nonconformance.nclist"
                                     }
                                 ]
@@ -2482,15 +2488,21 @@ class AppController extends ComponentController {
                         ]
                     },
                     {
-                        "menuName": "Reports",//TODO: need to cahange as lang.Server_Menu_Key_Name
+                        "menuName": lang.REPORTS,
                         "ul": [
                             {
                                 "li": [
                                     {
                                         "isVisible": this.userCanViewPage('NCfrmNcParetoRpt119'),
-                                        "name": "NC Pareto",
+                                        "name": lang.NC_PARETO,
                                         "url": "app.ncreports.ncreportspareto",
                                         "accessType": this.userData.menuAccessMap["NCfrmNcParetoRpt119"] ? this.userData.menuAccessMap["NCfrmNcParetoRpt119"].accessType : "N"
+                                    },
+                                    {
+                                        "isVisible": this.userCanViewPage('NCfrmNcDailyNcRpt119'),
+                                        "name": lang.NC_DAILY_ACTIVITY_LOG,
+                                        "url": "app.ncreports.ncdailyactivitylog",
+                                        "accessType": this.userData.menuAccessMap["NCfrmNcDailyNcRpt119"] ? this.userData.menuAccessMap["NCfrmNcDailyNcRpt119"].accessType : "N"
                                     }
                                 ]
                             }
@@ -2509,22 +2521,16 @@ class AppController extends ComponentController {
                                         "accessType": this.userData.menuAccessMap["NCfrmGDispCodes188"] ? this.userData.menuAccessMap["NCfrmGDispCodes188"].accessType : "N"
                                     },
                                     {
-                                        "isVisible": this.userCanViewPage('NCtsClosure349'),
+                                        "isVisible": this.userCanViewPage('NCfrmNcCloseCmnts188'),
                                         "name": lang.STANDARD_CLOSURE,
                                         "url": "app.codemaintenance.standardclosure.standardclosurequery",
-                                        "accessType": this.userData.menuAccessMap["NCtsClosure349"] ? this.userData.menuAccessMap["NCtsClosure349"].accessType : "N"
+                                        "accessType": this.userData.menuAccessMap["NCfrmNcCloseCmnts188"] ? this.userData.menuAccessMap["NCfrmNcCloseCmnts188"].accessType : "N"
                                     },
                                     {
-                                        "isVisible": this.userCanViewPage('NCtsDisposition349'),
+                                        "isVisible": this.userCanViewPage('NCfrmNcDispCmnts188'),
                                         "name": lang.STANDARD_DISPOSITION,
                                         "url": "app.codemaintenance.standarddisposition.standarddispositionquery",
-                                        "accessType": this.userData.menuAccessMap["NCtsDisposition349"] ? this.userData.menuAccessMap["NCtsDisposition349"].accessType : "N"
-                                    },
-                                    {
-                                        "isVisible": this.userCanViewPage('NCfrmGItemMaster188'),
-                                        "name": "Item Master",
-                                        "url": "app.itemmaster.itemmasterquery",
-                                        "accessType":  this.userData.menuAccessMap["NCfrmGItemMaster188"]? this.userData.menuAccessMap["NCfrmGItemMaster188"].accessType : "N"
+                                        "accessType": this.userData.menuAccessMap["NCfrmNcDispCmnts188"] ? this.userData.menuAccessMap["NCfrmNcDispCmnts188"].accessType : "N"
                                     },
                                     {
                                         "isVisible": this.userCanViewPage('NCfrmNcTaskCode188'),
@@ -2694,10 +2700,49 @@ class AppController extends ComponentController {
                         ]
                     },
                     {
-                        "menuName": "Reports"//TODO: need to cahange as lang.Server_Menu_Key_Name
+                        "menuName": "Reports" //TODO: need to cahange as lang.Server_Menu_Key_Name
                     },
                     {
-                        "menuName": lang.ADMINISTRATION
+                        "menuName": lang.ADMINISTRATION,
+                        "ul": [
+                            {
+                            "name": "General",
+                            "li": [{
+                                "name": "Record Lock",
+                                "url": "app.codemaintenance.recordlock.recordlockquery",
+                                "isVisible": true
+                            }]
+                            },
+                            {
+                            "name": lang.CODE_MAINTENANCE,
+                            "li": [
+                                {
+                                    "isVisible": this.userCanViewPage('ACfrmAcCountryCode330'),
+                                    "name": lang.COUNTRY_CODE,
+                                    "url": "app.codemaintenance.countrycode.countrycodequery",
+                                },
+                                {
+                                    "name": lang.DEPARTMENT,
+                                    "url": "app.codemaintenance.department.departmentquery",
+                                    "isVisible": this.userCanViewPage('ACfrmGDepartments330'),
+                                },
+                                {
+                                    "name": lang.SUBSCRIPTION_IDENTIFIER,
+                                    "url": "app.codemaintenance.subscriptionidentifier.subscriptionidentifierquery",
+                                    "isVisible": this.userCanViewPage('ACfrmGSubscriptionIdent330'),
+                                },
+                                {
+                                    "name": lang.WORK_SHIFT,
+                                    "url": "app.codemaintenance.workshift.workshiftquery",
+                                    "isVisible": this.userCanViewPage('ACfrmGWorkShift330'),
+                                },
+                                {
+                                    "name": lang.TITLE_OCCUPATION,
+                                    "url": "app.codemaintenance.titleoccupation.titleoccupationquery",
+                                    "isVisible": this.userCanViewPage('ACfrmAcPersonnelTitle330'),
+                                }
+                            ]
+                        }]
                     },
                     {
                         "menuName": lang.SET_UP
@@ -2943,14 +2988,19 @@ class AppController extends ComponentController {
                                 "li": [
                                     {
                                         "isVisible": this.userCanViewPage('SFEtsWORouting834'),//TODO: need to update
-                                        "name": "Routing",//TODO: need to cahange as lang.Server_Menu_Key_Name
+                                        "name": lang.ROUTING,
                                         "url": "app.masterdata.mdrouting.mdroutingquery"
                                     },
-
                                     {
                                         "isVisible": this.userCanViewPage('SFEtsWOPriority834'),//TODO: need to update
-                                        "name": "Work Order",//TODO: need to cahange as lang.Server_Menu_Key_Name
+                                        "name": lang.WORK_ORDER,
                                         "url": "app.masterdata.mdworkorder.woquery"
+                                    },
+                                    {
+                                        "isVisible": this.userCanViewPage('NCfrmGItemMaster188'),
+                                        "name": lang.ITEM_MASTER,
+                                        "url": "app.itemmaster.itemmasterquery",
+                                        "accessType": this.userData.menuAccessMap["NCfrmGItemMaster188"] ? this.userData.menuAccessMap["NCfrmGItemMaster188"].accessType : "N"
                                     }
                                 ]
                             }

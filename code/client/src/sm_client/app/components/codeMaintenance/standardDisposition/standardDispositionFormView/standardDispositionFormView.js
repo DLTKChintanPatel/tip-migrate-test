@@ -1,11 +1,8 @@
+// LINT_TAG 2941417827A5414B981EDF5F7E9E2C509C1F7342932A64C580230D2A10CB0340
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
 import 'angular-sanitize';
-import * as jQuery from 'jquery';
-import * as Globalize from 'jquery/globalize';
-import * as dx from 'DevExpress';
-import Grid from './../../../grid/grid';
 import standardDispositionFormViewComponent from './standardDispositionFormView.component';
 import standardDispositionFormViewService from './standardDispositionFormView.svc';
 

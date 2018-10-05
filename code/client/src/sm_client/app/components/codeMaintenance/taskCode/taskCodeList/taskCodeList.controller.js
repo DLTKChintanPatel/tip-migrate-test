@@ -1,8 +1,9 @@
+// LINT_TAG E3FEDF111D7D9A182DF4FD6F72FE0F387108F1BD193F8F64834AE2C6EE0389B4
 'use strict';
 import $log from 'hlog';
 import TaskCodeController from '../taskCode.controller'
 import GridController from './../../../grid/grid.controller';
-import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig } from './../../../grid/grid.controller';
+import { getGridInstance } from './../../../grid/grid.controller';
 
 class TaskCodeListController extends TaskCodeController {
     constructor(taskCodeListService, dataService, $state, taskcodedomain, $stateParams, $q, $scope, $location, $timeout, taskcodeservice) {
@@ -26,10 +27,10 @@ class TaskCodeListController extends TaskCodeController {
             this.routingListGridData = this.domain.originalGridData;
         }
 
-        $scope.$on( 'RECORD_CHANGED', function ( event, arg ) {
+        $scope.$on( 'RECORD_CHANGED', function ( ) {
             self.updateGridRow();
         } );
-        $scope.$on( 'DELETE_DATA', function ( event, arg ) {
+        $scope.$on( 'DELETE_DATA', function ( ) {
             self.updateGridRow();
         } );
 
@@ -52,7 +53,7 @@ class TaskCodeListController extends TaskCodeController {
             $log.info( 'onContentReady', e ); 
             var keys = e.component.getSelectedRowKeys();
             if(self.domain.originalGridData.length > 0){
-                if ( keys.length == 0 &&  self.domain.currentSelectedRecord == null) {
+                if ( keys.length == 0 && self.domain.currentSelectedRecord == null) {
                     e.component.selectRowsByIndexes( 0 );
                     self.domain.currentRecordIndex = 0;
                     self.domain.currentSelectedRecord = (self.domain.originalGridData && self.domain.originalGridData.length > 0) ? self.domain.originalGridData[0]: {};

@@ -1,4 +1,4 @@
-// LINT_TAG C48355712EB7D3EE8054387A88440071BBB223AB6C8F46CBBE0A8DD4B92ED357
+// LINT_TAG 2EA83D0D54FE6C00E4EC83C09D3C7107F988BA9F2C174811768974D43109ECDA
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -437,10 +437,10 @@ class QueryBuilderController extends ComponentController {
             ngEnterEvent: "quickFind"
         };
 
-        this.quickFindView.push(criteria)
-        this.quickFindView.push(operation);
         this.quickFindView.push(column);
-
+        this.quickFindView.push(operation);
+        this.quickFindView.push(criteria)
+        
         this.lookUpUIElementById = super.createAndLoadLookUpMap([this.queryView, this.quickFindView]);
 
         if (column.dataSource[column.bindValue]) {
@@ -1090,6 +1090,13 @@ class QueryBuilderController extends ComponentController {
     }
 
     saveQuery() {
+
+        if ( !this.newQuery.name ) {
+            this.warningMessage = this.vari[0].QUERY_NAME_IS_BLANK;
+            angular.element('#warningMess').modal('show');
+            return;
+        }
+
         let equery = this.getSavedQueryByName(this.newQuery.name);
 
         if ( equery && this.newQuery.id != equery.id ) {
@@ -1324,7 +1331,7 @@ class QueryBuilderController extends ComponentController {
             // this.assingViewDataSources(this.criticalView, this.quantityView, this.standardView, this.adminDrawerView);
             // let combinedArrayOfAllSection = [this.criticalView, this.quantityView, this.standardView, this.adminDrawerView];
             // this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
-            this.warningMessage = this.vari[0]['ENTER_REQUIRED_FIELDS']
+            this.warningMessage = this.vari[0].ENTER_REQUIRED_FIELDS;
             angular.element('#warningMess').modal('show');
         }
 

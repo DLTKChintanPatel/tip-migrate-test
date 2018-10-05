@@ -1,4 +1,4 @@
-// LINT_TAG 4BE73360CC877C2A431A876B10801F1C1AF8E2790BBF0D2EBB6891AFBB0D1346
+// LINT_TAG 4130001512193CBB9C7D40A65A59D97DC7FA7E34CF9B10F662095F55095E2578
 'use strict';
 import $log from 'hlog';
 import PivotGridController from '../pivotGrid/pivotGrid.controller';
@@ -296,7 +296,7 @@ class GridController {
             "columnChooser":         {
                 "visible":        true,
                 "enabled":        true,
-                "height":         180,
+                "height":         550,
                 "width":          400,
                 "mode":           'select',
                 "emptyPanelText": 'A place to hide the columns'

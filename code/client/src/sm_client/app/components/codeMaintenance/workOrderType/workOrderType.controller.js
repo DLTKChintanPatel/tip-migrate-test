@@ -1,4 +1,4 @@
-// LINT_TAG 7C10F88D44F510CA6B1A30654565EA4037668B27A24651253A2104C84643A4F1
+// LINT_TAG 73BA82A99E9E371AA6C6C4C024B78BD690E6A144F1EAD59E64FAABEFF91D9E8E
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -25,10 +25,10 @@ class WorkOrderTypeController extends CodeMaintenanceController {
         }
         
         let self = this;
-        $scope.$on('UPDATE_LANG', function (event, arg) {
+        $scope.$on('UPDATE_LANG', function ( ) {
             self.vari = self.dataService.returnLanguage();
         });
-        $scope.$on('tip:logout', (event) => {
+        $scope.$on('tip:logout', ( ) => {
             $log.info("OperationCodeController tip:logout");
             this.removeOrAddListeners(false);
             var doLogout = this.cleanup("tip:logout");

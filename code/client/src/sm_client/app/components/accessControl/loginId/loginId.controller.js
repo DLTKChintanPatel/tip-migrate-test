@@ -1,4 +1,4 @@
-// LINT_TAG 8A13BB8482E2BCE062805CBAED36A6D8367DC6EA0933E66D566CB74E3EFEA5E1
+// LINT_TAG 3B7F5819A735AF01D82733F513F53BDFC57246866EA10A6D7711E327ABF2FDD7
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../components.controller';
@@ -14,7 +14,7 @@ class LoginIdController extends ComponentController {
         this.loginIdService = loginIdService;
         this.vari = this.dataService.returnLanguage();
         this.domain.isScreenReadOnly = false;
-        
+
         if ( !this.vari ) {
             this.initLanguage( $timeout );
         }
@@ -50,11 +50,11 @@ class LoginIdController extends ComponentController {
             let params = {
                 loginid: this.domain.currentSelectedLoginIdRecord.loginid
             }
-    
+
             let self = this;
             this.loginIdService.getLoginIdData(params).then(data => {
                 if(data.message) {
-    
+
                 } else {
                     self.domain.currentSelectedLoginIdDetail = data.acIds;
                     self.convertLoginIdDetailsData(self);
@@ -121,6 +121,7 @@ class LoginIdController extends ComponentController {
         this.deletedCountryCodeList = [];
         this.domain.loginIdCountryCodeGridData = [];
         this.domain.isCreatingNew = true;
+        this.domain.isEditMode = true;
         this.$state.go("app.accesscontrol.loginid.loginiddetails");
     }
 
@@ -147,12 +148,14 @@ class LoginIdController extends ComponentController {
             printPartCostValue : false,
             allowBuAccessValue : true,
             webAdministratorValue : false,
-            mdAccess: false
+            mdAccessValue: false
         }
     }
 
     saveData() {
-        if(this.domain.loginIdDataModified || this.domain.currentBusinessUnitDataModified) {
+        //TODO: we should check this
+        const hasSecurityGroup = this.domain.securityGroupGridData && this.domain.securityGroupGridData.length;
+        if((this.domain.loginIdDataModified || this.domain.currentBusinessUnitDataModified)) {
             this.saveLoginIdData();
         }
         this.Scope.$broadcast('LOGIN_ID_SAVE_CHANGES');
@@ -284,7 +287,7 @@ class LoginIdController extends ComponentController {
                         }
                         this.domain.currentSelectedLoginIdRecord = this.domain.loginIdGridData[rowIndex];
                     }
-                } 
+                }
             }
             if ( this.domain.currentLoginIdGridResults && this.domain.currentLoginIdGridResults.length > 0 ) {
                 let rowIndex = this.domain.currentLoginIdGridResults.indexOf( this.domain.currentSelectedLoginIdRecord );
@@ -292,8 +295,8 @@ class LoginIdController extends ComponentController {
                     if ( this.domain.currentSelectedLoginIdDetail.rstatus != this.domain.currentLoginIdRStatus ) {
                         this.domain.currentLoginIdGridResults.splice( rowIndex, 1 );
                     }
-                } 
-            } 
+                }
+            }
         }
     }
 
@@ -400,7 +403,9 @@ class LoginIdController extends ComponentController {
     checkGoingToStateToSaveModifiedData () {
         let goingToState = super.getGoingToState();
         let leavingState = this.leavingState;
-        if (( leavingState == "app.accesscontrol.loginid.currentbusinessunit" && goingToState == "app.accesscontrol.loginid.loginiddetails" ) || ( leavingState == "app.accesscontrol.loginid.loginiddetails" && goingToState == "app.accesscontrol.loginid.currentbusinessunit")) {
+        if (( leavingState == "app.accesscontrol.loginid.currentbusinessunit" && goingToState == "app.accesscontrol.loginid.loginiddetails" ) 
+        || ( leavingState == "app.accesscontrol.loginid.loginiddetails" && goingToState == "app.accesscontrol.loginid.currentbusinessunit")
+        || (this.domain.isCreatingNew && goingToState == "app.accesscontrol.loginid.loginiddetails")) {
             return false;
         }
         return true;
@@ -413,7 +418,8 @@ class LoginIdController extends ComponentController {
             case "stateChange":
                 super.cleanup();
                 $log.info( "goingtostate=", super.getGoingToState() );
-                 if ( this.checkGoingToStateToSaveModifiedData() && this.domain.isEditMode ) {
+                const shouldPreventStateChange =  this.checkGoingToStateToSaveModifiedData() && this.domain.isEditMode;
+                if ( shouldPreventStateChange ) {
                     event.preventDefault();
                     this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     angular.element( '#loginIdModal' ).modal( 'show' );

@@ -1,11 +1,8 @@
+// LINT_TAG 56E37800793DE199EDF3F7FC64C0C783C42D534600602268266D199D8A8B2000
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
 import 'angular-sanitize';
-import * as jQuery from 'jquery';
-import * as Globalize from 'jquery/globalize';
-import * as dx from 'DevExpress';
-import Grid from './../../../grid/grid';
 import taskCodeQueryComponent from './taskCodeQuery.component';
 import taskCodeQueryService from './taskCodeQuery.svc';
 import skillLevelFindForm from '../../../common/skillLevelFindForm/skillLevelFindForm';

@@ -1,9 +1,9 @@
-// LINT_TAG FA60A382D2840B94226A5F9F7C47CBC71052810A3051C8387506A38F6A55B788
+// LINT_TAG EE7D62DA87FB10BAFDAFA4476585F913E6B117F7AAF8E3904D1D724B428A0F7C
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
 import GridController from '../../grid/grid.controller';
-import { getToolBarConfig, initGridStateStoring } from '../../grid/grid.controller';
+import { getToolBarConfig, initGridStateStoring, getGridInstance } from '../../grid/grid.controller';
 
 class NcActionHistoryController extends NonconformanceController {
     constructor ( ncActionHistoryService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $compile, $location, $timeout ) {

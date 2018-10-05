@@ -1,4 +1,4 @@
-// LINT_TAG BA20605C93FE8562E0B8EA776DFD45D35F5127616703C289B3372293D857EF57
+// LINT_TAG 4205EE1834E48EEFE6D93AFE16E55B243098B0F51FCC9C70A6C301A7A5728B48
 'use strict';
 import $log from 'hlog';
 import projectToProgramRelationController from '../projectToProgramRelation.controller';
@@ -353,45 +353,46 @@ class projectToProgramRelationProgramCodeController extends projectToProgramRela
             "project": null
         };
         for (var i = 0; i < data.length; i++) {
-            var exists = false;
-            for (var j = 0; j < this.projectToProgramRelationGridData.length; j++) {
-                exists = false;
-
-                if (!this.multiSelectProgramFindForm && this.gridDataCopyBeforeInserting[j].programCode && (this.gridDataCopyBeforeInserting[j].programCode == data[i].programCode)) {
-                    exists = true;
-                    break;
-                } else if (this.multiSelectProgramFindForm && this.projectToProgramRelationGridData[j].programCode == data[i].programCode) {
-                    exists = true;
-                    break;
+            if(data[i].programCode){
+                var exists = false;
+                for (var j = 0; j < this.projectToProgramRelationGridData.length; j++) {
+                    exists = false;
+    
+                    if (!this.multiSelectProgramFindForm && this.gridDataCopyBeforeInserting[j].programCode && (this.gridDataCopyBeforeInserting[j].programCode == data[i].programCode)) {
+                        exists = true;
+                        break;
+                    } else if (this.multiSelectProgramFindForm && this.projectToProgramRelationGridData[j].programCode == data[i].programCode) {
+                        exists = true;
+                        break;
+                    }
+    
                 }
-
-            }
-            if (!exists) {
-                var ProjectProgramRel = {
-                    "gprojectProgramRelPk": 0,
-                    "project": this.domain.selectedProject.project,
-                    "programCode": data[i].programCode,
-                    "whoModified": this.userData.loginId,
-                    "dateModified": this.getCurrentDate(),
-                    "businessUnit": data[i].businessUnit,
-                    "origBusinessUnit": data[i].businessUnit,
-                };
-                params.gProjectProgramRel.push(ProjectProgramRel);
-                params.oldRecordKey = this.oldRecord.gprojectProgramRelPk ? this.oldRecord.gprojectProgramRelPk : 0;
-            } else {
-                if (data[i].gprojectProgramRelPk == 0) {
-                    this.warningMessage = this.vari[0].ENTER_VALID_PROGRAM_CODE;
-                    angular.element('#projectToProgramRelWarningModal').modal('show');
-                    this.relationDataEdited = true;
-                    this.relationNewRecord = true;
-
+                if (!exists) {
+                    var ProjectProgramRel = {
+                        "gprojectProgramRelPk": 0,
+                        "project": this.domain.selectedProject.project,
+                        "programCode": data[i].programCode,
+                        "whoModified": this.userData.loginId,
+                        "dateModified": this.getCurrentDate(),
+                        "businessUnit": data[i].businessUnit,
+                        "origBusinessUnit": data[i].businessUnit,
+                    };
+                    params.gProjectProgramRel.push(ProjectProgramRel);
+                    params.oldRecordKey = this.oldRecord.gprojectProgramRelPk ? this.oldRecord.gprojectProgramRelPk : 0;
                 } else {
-                    this.warningMessage = this.vari[0].DUPLICATE_PROJECT_TO_PROGRAM_REL_EXIST
-                    angular.element('#projectToProgramRelWarningModal').modal('show');
+                    if (data[i].gprojectProgramRelPk == 0) {
+                        this.errorPopup();
+                    } else {
+                        this.warningMessage = this.vari[0].DUPLICATE_PROJECT_TO_PROGRAM_REL_EXIST
+                        angular.element('#projectToProgramRelWarningModal').modal('show');
+                    }
+    
                 }
-
+                params.project = this.domain.selectedProject.project;
+            }else{
+                var exists = true;
+                this.errorPopup();
             }
-            params.project = this.domain.selectedProject.project;
         }
         if (!exists) {
             this.dataService.saveProjectToProgramCode(params).then(result => {
@@ -418,6 +419,13 @@ class projectToProgramRelationProgramCodeController extends projectToProgramRela
                 }
             });
         }
+    }
+
+    errorPopup(){
+        this.warningMessage = this.vari[0].ENTER_VALID_PROGRAM_CODE;
+        angular.element('#projectToProgramRelWarningModal').modal('show');
+        this.relationDataEdited = true;
+        this.relationNewRecord = true;
     }
     getCurrentDate() {
         let currentDate = new Date();

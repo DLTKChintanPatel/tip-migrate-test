@@ -1,4 +1,4 @@
-// LINT_TAG 90D2C2E2F95C6AD922C58EB2C600A5A33BCE67E75B1DE0B0633F80860B244157
+// LINT_TAG 8904EB503224978B6C77604D5271C24417611256F898769E5210790A57DEA4
 'use strict';
 import $log from 'hlog';
 import factoryToDefectRelationController from '../factoryToDefectRelation.controller';
@@ -355,45 +355,46 @@ class factoryToDefectRelationDefectCodeController extends factoryToDefectRelatio
             "factoryCode": null
         };
         for (var i = 0; i < data.length; i++) {
-            var exists = false;
-            for (var j = 0; j < this.factoryToDefectRelationGridData.length; j++) {
-                exists = false;
-
-                if (!this.multiSelectDefectCodeFindForm && this.gridDataCopyBeforeInserting[j].defectCode && (this.gridDataCopyBeforeInserting[j].defectCode == data[i].defectCode)) {
-                    exists = true;
-                    break;
-                } else if (this.multiSelectDefectCodeFindForm && this.factoryToDefectRelationGridData[j].defectCode == data[i].defectCode) {
-                    exists = true;
-                    break;
+            if(data[i].defectCode){
+                var exists = false;
+                for (var j = 0; j < this.factoryToDefectRelationGridData.length; j++) {
+                    exists = false;
+    
+                    if (!this.multiSelectDefectCodeFindForm && this.gridDataCopyBeforeInserting[j].defectCode && (this.gridDataCopyBeforeInserting[j].defectCode == data[i].defectCode)) {
+                        exists = true;
+                        break;
+                    } else if (this.multiSelectDefectCodeFindForm && this.factoryToDefectRelationGridData[j].defectCode == data[i].defectCode) {
+                        exists = true;
+                        break;
+                    }
+    
                 }
-
-            }
-            if (!exists) {
-                var FactoryDefectRel = {
-                    "gFctryDfctRelPk": 0,
-                    "factoryCode": this.domain.selectedFactory.factoryCode,
-                    "defectCode": data[i].defectCode,
-                    "whoModified": this.userData.loginId,
-                    "dateModified": this.getCurrentDate(),
-                    "businessUnit": data[i].businessUnit,
-                    "origBusinessUnit": data[i].businessUnit,
-                };
-                params.gFctryDfctRel.push(FactoryDefectRel);
-                params.oldRecordKey = this.oldRecord.gFctryDfctRelPk ? this.oldRecord.gFctryDfctRelPk : 0;
-            } else {
-                if (data[i].gFctryDfctRelPk == 0) {
-                    this.warningMessage = this.vari[0].ENTER_VALID_DEFECT_CODE;
-                    angular.element('#factoryCodeToDefectRelWarningModal').modal('show');
-                    this.relationDataEdited = true;
-                    this.relationNewRecord = true;
-
+                if (!exists) {
+                    var FactoryDefectRel = {
+                        "gFctryDfctRelPk": 0,
+                        "factoryCode": this.domain.selectedFactory.factoryCode,
+                        "defectCode": data[i].defectCode,
+                        "whoModified": this.userData.loginId,
+                        "dateModified": this.getCurrentDate(),
+                        "businessUnit": data[i].businessUnit,
+                        "origBusinessUnit": data[i].businessUnit,
+                    };
+                    params.gFctryDfctRel.push(FactoryDefectRel);
+                    params.oldRecordKey = this.oldRecord.gFctryDfctRelPk ? this.oldRecord.gFctryDfctRelPk : 0;
                 } else {
-                    this.warningMessage = this.vari[0].DUPLICATE_FACTORY_TO_DEFECT_REL_EXIST
-                    angular.element('#factoryCodeToDefectRelWarningModal').modal('show');
+                    if (data[i].gFctryDfctRelPk == 0) {
+                        this.errorPopup();
+                    } else {
+                        this.warningMessage = this.vari[0].DUPLICATE_FACTORY_TO_DEFECT_REL_EXIST
+                        angular.element('#factoryCodeToDefectRelWarningModal').modal('show');
+                    }
+    
                 }
-
+                params.factoryCode = this.domain.selectedFactory.factoryCode;
+            }else{
+                var exists = true;
+                this.errorPopup();
             }
-            params.factoryCode = this.domain.selectedFactory.factoryCode;
         }
         if (!exists) {
             this.dataService.saveFactoryToDefectCode(params).then(result => {
@@ -421,6 +422,15 @@ class factoryToDefectRelationDefectCodeController extends factoryToDefectRelatio
             });
         }
     }
+
+    errorPopup(){
+        this.warningMessage = this.vari[0].ENTER_VALID_DEFECT_CODE;
+        angular.element('#factoryCodeToDefectRelWarningModal').modal('show');
+        this.relationDataEdited = true;
+        this.relationNewRecord = true;
+
+    }
+
     getCurrentDate() {
         let currentDate = new Date();
         currentDate = this.dateToFrmtDate(currentDate);

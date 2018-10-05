@@ -1,9 +1,9 @@
-// LINT_TAG 988D5DE0FB8056D20F36B1DE3192130981E49677F693965CB141F50475EE5737
+// LINT_TAG 218D515EC05CD61771B14D6113F45ACBBDD49BEA1AC8133ACA1B301153ABB9AD
 'use strict';
 import $log from 'hlog';
 import WorkOrderTypeController from '../workOrderType.controller'
 import GridController from './../../../grid/grid.controller';
-import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig } from './../../../grid/grid.controller';
+import { getGridInstance } from './../../../grid/grid.controller';
 
 class WorkOrderTypeListController extends WorkOrderTypeController {
     constructor(workOrderTypeListService, dataService, $state, workordertypedomain, $stateParams, $q, $scope, $location, $timeout, workordertypeservice) {
@@ -27,10 +27,10 @@ class WorkOrderTypeListController extends WorkOrderTypeController {
             this.routingListGridData = this.domain.originalGridData;
         }
 
-        $scope.$on( 'RECORD_CHANGED', function ( event, arg ) {
+        $scope.$on( 'RECORD_CHANGED', function ( ) {
             self.updateGridRow();
         } );
-        $scope.$on( 'DELETE_DATA', function ( event, arg ) {
+        $scope.$on( 'DELETE_DATA', function ( ) {
             self.updateGridRow();
         } );
 
@@ -53,7 +53,7 @@ class WorkOrderTypeListController extends WorkOrderTypeController {
             $log.info( 'onContentReady', e ); 
             var keys = e.component.getSelectedRowKeys();
             if(self.domain.originalGridData.length > 0){
-                if ( keys.length == 0 &&  self.domain.currentSelectedRecord == null) {
+                if ( keys.length == 0 && self.domain.currentSelectedRecord == null) {
                     e.component.selectRowsByIndexes( 0 );
                     self.domain.currentRecordIndex = 0;
                     self.domain.currentSelectedRecord = (self.domain.originalGridData && self.domain.originalGridData.length > 0) ? self.domain.originalGridData[0]: {};
@@ -103,6 +103,15 @@ class WorkOrderTypeListController extends WorkOrderTypeController {
                 caption: lang.SUPPRESS_AUTO_CREATION_OF_TRACEABLE_CONFIGURATIONS_FOR_THIS_WO_TYPE,
                 calculateCellValue: function (data) {
                     let cellvalue = (data.suppressAutoCreateTc == 'T' || data.suppressAutoCreateTc == true)? true: false;
+                    return cellvalue;
+                },
+            },
+            {            
+                alignment: 'center',
+                dataField: 'updateUidOnReassign',
+                caption: lang.UPDATE_UID_ON_REASSIGN,
+                calculateCellValue: function (data) {
+                    let cellvalue = (data.updateUidOnReassign == 'T' || data.updateUidOnReassign == true)? true: false;
                     return cellvalue;
                 },
             },

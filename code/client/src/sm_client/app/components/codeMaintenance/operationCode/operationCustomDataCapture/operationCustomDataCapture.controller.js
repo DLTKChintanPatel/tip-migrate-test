@@ -1,4 +1,4 @@
-// LINT_TAG 1F8719BD21EF2FAB0A937E194577BEB615FBC321B1D4173177358C34C94FF529
+// LINT_TAG B404D573F0519C602E28E078B157F460B7D135806E6C6C44484258ABBAC85EA6
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -11,6 +11,7 @@ class OperationCustomDataCaptureController extends OperationCodeController {
         super.activate();
         this.operationCustomDataCaptureService = operationCustomDataCaptureService;
         this.domain = operationcodedomain;
+        this.$timeout = $timeout;
         let self = this;
         this.enableCustomDataCapture = false;
         this.dateModified = "";
@@ -200,7 +201,7 @@ class OperationCustomDataCaptureController extends OperationCodeController {
         let findFormParams = {
             appliesTo: "OPERATION"
         }
-        openDataSegmentFindForm(this, false, findFormParams);
+        openDataSegmentFindForm(this, false, findFormParams, this.$timeout);
     }
 
     openCustomElementEditingModal ( element ) {

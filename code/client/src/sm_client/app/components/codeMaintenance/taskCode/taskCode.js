@@ -1,12 +1,10 @@
+// LINT_TAG C9060A106DAF18E909A20ADEB7146DA5036FE5C2E4BFF450A8A8BD554D9DB18F
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
 import 'angular-ui-router';
 import taskCodeComponent from './taskCode.component';
 import 'angular-sanitize';
-import * as jQuery from 'jquery';
-import * as Globalize from 'jquery/globalize';
-import * as dx from 'DevExpress';
 import taskCodeService from './taskCode.svc';
 import taskCodeQuery from './taskCodeQuery/taskCodeQuery';
 import taskCodeList from './taskCodeList/taskCodeList';

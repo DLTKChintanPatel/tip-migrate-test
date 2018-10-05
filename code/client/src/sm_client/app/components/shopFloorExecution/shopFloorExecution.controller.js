@@ -1,4 +1,4 @@
-// LINT_TAG A146066B58D4E1CDBDCF42CA6F37941C6934DACB99700D6A9E3C8C46E05CA3F5
+// LINT_TAG F66463F7C34D18C823BFDC06944CD5D130234A87C0FB49B26149C2A352E0045F
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -2090,8 +2090,19 @@ class ShopFloorExecutionController extends ComponentController {
                 dataField: 'priorityOverrideType',
                 "visible":   false,
                 caption: lang.PRIORITY_OVERRIDE_TYPE
+            },
+            {            
+                alignment: 'center', 
+                dataField: 'preventIfPriorInComplete',
+                caption: lang.PREVENT_PROCESSING_IF_PRIOR_OPERATIONS_ARE_INCOMPLETE,
+                allowEditing: false,
+                dataType: 'boolean',
+                width: 190,
+                calculateCellValue: function (data) {
+                    let cellvalue = (data.preventIfPriorInComplete == 'T' || data.preventIfPriorInComplete == true) ? true : false;
+                    return cellvalue;
+                }
             }
-
         ];
         return columns;
     }
@@ -2957,6 +2968,7 @@ class ShopFloorExecutionController extends ComponentController {
                             case 'textarea':
                             case 'attachmentbarWithTextarea':
                                 if( dataFromDb[i].textMtsn ) {
+                                    this.customElementData[ dataFromDb[i].elementId ] = dataFromDb[i].textMtsn;
                                     this.getMemoTextByMtsn( dataFromDb[i].textMtsn ).then( data => {
                                         this.customElementData[ dataFromDb[i].elementId ] = data.text;
                                         this.customDataCaptureView[j].memoTextOriginal = angular.copy(this.customElementData[ dataFromDb[i].elementId ]);

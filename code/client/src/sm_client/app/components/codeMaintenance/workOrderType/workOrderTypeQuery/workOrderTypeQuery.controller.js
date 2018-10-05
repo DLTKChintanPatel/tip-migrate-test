@@ -1,4 +1,4 @@
-// LINT_TAG 47C5D7F462E9305EB4EE2B17B6DA6DF85133DD8BCDAC120A8078EB0EE2D861F
+// LINT_TAG FF9FFB52AE88EB819A6C85B23ABB51F5EF1CC159A96A09821C471348E53B9937
 'use strict';
 import $log from 'hlog';
 import WorkOrderTypeController from '../workOrderType.controller'
@@ -15,9 +15,7 @@ class WorkOrderTypeQueryController extends WorkOrderTypeController {
         this.workOrderTypeService = workordertypeservice;
         this.domain = workordertypedomain;     
 
-        let self = this;
-
-        $scope.$on( 'RECORD_CHANGED', function ( event, arg ) {
+        $scope.$on( 'RECORD_CHANGED', function ( ) {
             $log.info( 'recordChanged' );
         } );
 
@@ -33,8 +31,9 @@ class WorkOrderTypeQueryController extends WorkOrderTypeController {
         let params = {
             workOrderType: this.domain.queryData.workOrderType,
             workOrderTypeDesc: this.domain.queryData.workOrderTypeDesc,
-            autoAssignSerialNumbers: this.domain.queryData.autoAssignSerialNumbers ? this.domain.queryData.autoAssignSerialNumbers == true ? "T" : "F" : null,
-            suppressAutoCreateTc: this.domain.queryData.suppressAutoCreateTc ? this.domain.queryData.suppressAutoCreateTc == true ? "T" : "F" : null,
+            autoAssignSerialNumbers: this.domain.queryData.autoAssignSerialNumbers == true ? "T" : this.domain.queryData.autoAssignSerialNumbers == false ? "F" : null,
+            suppressAutoCreateTc: this.domain.queryData.suppressAutoCreateTc == true ? "T" : this.domain.queryData.suppressAutoCreateTc == false ? "F" : null,
+            updateUidOnReassign: this.domain.queryData.updateUidOnReassign == true ? "T" : this.domain.queryData.updateUidOnReassign == false ? "F" : null,
             rStatus: this.domain.active == true ? "A" : "I",
             businessUnit: this.userData.businessUnit
         };
