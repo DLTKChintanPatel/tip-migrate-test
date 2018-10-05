@@ -1,4 +1,4 @@
-// LINT_TAG 3D6EE71C26B54BE18E46D0DC95F3B4D53E1AB6CAF9CFD642AD0FABB1D4F157D4
+// LINT_TAG 555634AD7E017D840F1B41B6E19C2D87072B87E5D525CDCC58A5CB1C51905788
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -180,7 +180,7 @@ class AppController extends ComponentController {
                 this.buHomeScreenAttachSettings.allowProprietary = (this.userData.consolidatedSecurityGroup.allowProprietaryAttachments == "T");
                 this.buHomeScreenAttachSettings.canShowProprietary = (this.userData.businessUnitObj.proprietaryAttachments == "T");
                 this.buHomeScreenAttachSettings.businessUnit = this.userData.businessUnit;
-                let showSfe = (self.userData.moduleId == self.enums.MODULE_NAME.SFE);
+                let showSfe = (self.userData.moduleId == self.enums.MODULE_NAME.SFE) && (self.userData.licenseInfo.sfe);
                 // console.log("self.vari.length ==> " + self.vari.length);
                 // console.log("self.vari.toString ==> " + self.vari[0].toString());
                 //  console.log("self.vari[0].ENVIRONMENT ==> " + self.vari[0].ENVIRONMENT);
@@ -189,7 +189,7 @@ class AppController extends ComponentController {
                         $("#sfeMenu").remove();
                     }, 1000)
                 }
-                let hideNC = ((showSfe) || (!this.userData.menuAccessMap.PSfrmNcProcess65 && this.userData.restrictSupplier) || (!this.userData.menuAccessMap.NCfrmNcProcess65 && (this.userData.isWebAdmin || !this.userData.restrictSupplier)))
+                let hideNC = ((showSfe) || (!this.userData.menuAccessMap.PSfrmNcProcess65 && this.userData.restrictSupplier) || (!this.userData.menuAccessMap.NCfrmNcProcess65 && (this.userData.isWebAdmin || !this.userData.restrictSupplier)) || !this.userData.licenseInfo.nc)
                 if (hideNC) {
                     setTimeout(function () {
                         $("#ncMenu").remove();
