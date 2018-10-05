@@ -1,4 +1,4 @@
-// LINT_TAG 7844749BA45AE91EC315DD07445D9897B329325D14C8761805EDCA37B35550A3
+// LINT_TAG C77A6C4C3A18FCFABFEEAB302E0AFD6911ACF07A8F9A6F70DE964375A3F5ED72
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -21,6 +21,7 @@ class NonconformanceController extends ComponentController {
         this.ncscope = $scope;
         this.$compile = $compile;
         this.Scope = $scope.vm;
+        this.timeout = $timeout;
         this.name = name;
         this.vari = this.dataService.returnLanguage();
         this.userData = this.dataService.getUser().getUserData();
@@ -360,9 +361,6 @@ class NonconformanceController extends ComponentController {
         if ( row.ncStatus === 'NEW' || row.ncStatus === 'VD' ) {
             return false;
         }
-        if ( this.checkCurrentPage('discrepancy') ) {
-            return false; // MISSED REQUIREMENT IN SCRUM V REQUIREMENTS!!!!!!
-        }
         if ( this.domain.getPwadmin().alwRvrsRvsCls !== 'T' && row.ncStatus === 'CLS' ) {
             return false;
         }
@@ -401,7 +399,7 @@ class NonconformanceController extends ComponentController {
     }
 
     allowModifyKeyData () {
-        return this.keyDataNcsn && this.domain.getPwadmin().allowEditKeyData === 'T';
+        return this.keyDataNcsn && this.domain.getPwadmin().allowEditKeyData === 'T' && (this.domain.ncData && this.domain.ncData.seralized);
     }
 
     checkCurrentPage ( pageName ) {
@@ -541,7 +539,7 @@ class NonconformanceController extends ComponentController {
         if ( this.checkCurrentPage('identification') ) {
             return 'NEW';
         } else if ( this.checkCurrentPage('discrepancy') ) {
-            return null; // MISSED REQUIREMENT OUT OF SCRUM V REQUIREMENTS!!!
+            return 'NEW';
         } else if ( this.checkCurrentPage('causecorrectiveaction') ) {
             return 'WCA';
         } else if ( this.checkCurrentPage('disposition') ) {
@@ -949,6 +947,7 @@ class NonconformanceController extends ComponentController {
                     this.ncSubscriptionGridData = data.subscriptions;
                     angular.element('#ncSubscriptionModal').modal('show');
                 }
+                getGridInstance(this.ncSubscriptionGridContainer).refresh();
             });
         }
     }
@@ -963,14 +962,18 @@ class NonconformanceController extends ComponentController {
 
     getFilteredNcSubscriptionData () {
         let dataGrid = getGridInstance(this.ncSubscriptionGridContainer);
-        let filterExpr = dataGrid.getCombinedFilter();
-        let sortColumn = dataGrid.columnOption("sortIndex:0") || { dataField: "" };
-
-        let query = dx.data.query(this.ncSubscriptionGridData);
-        if(filterExpr) {
-            query = query.filter(filterExpr);
+        if( dataGrid ) {
+            let filterExpr = dataGrid.getCombinedFilter();
+            let sortColumn = dataGrid.columnOption("sortIndex:0") || { dataField: "" };
+    
+            let query = dx.data.query(this.ncSubscriptionGridData);
+            if(filterExpr) {
+                query = query.filter(filterExpr);
+            }
+            return query.sortBy(sortColumn.dataField, sortColumn.sortOrder == "desc").toArray();
+        } else {
+            return [];
         }
-        return query.sortBy(sortColumn.dataField, sortColumn.sortOrder == "desc").toArray();
     }
 
     getNcSubscriptionGridConfig () {
@@ -978,6 +981,7 @@ class NonconformanceController extends ComponentController {
         gridConfig.columns = this.nonconformanceservice.getNcSubscriptionGridColumns( this.vari[0] );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
+        gridConfig.height = '350';
         gridConfig.editing = {
             mode: 'cell',
             allowUpdating: this.domain.getPwadmin().allowSubscribeOwnLogin === 'T' ||
@@ -1129,16 +1133,20 @@ class NonconformanceController extends ComponentController {
         if (!this.ncSubscriptionModified && (this.domain.getPwadmin().allowSubscribeOwnLogin === 'T' ||
                                              this.domain.getPwadmin().allowSubscribeAllLogin === 'T')) {
             let dataGrid = getGridInstance(this.ncSubscriptionGridContainer);
-            let keys = dataGrid.getSelectedRowKeys();
-            if(keys.length > 0) {
-                if(this.domain.getPwadmin().allowSubscribeOwnLogin === 'T') {
-                    let index = dataGrid.getRowIndexByKey(keys[0]);
-                    let row = this.getFilteredNcSubscriptionData()[index];
-                    if (row) {
-                        return row.loginId === this.userData.loginId;
+            if( dataGrid ) {
+                let keys = dataGrid.getSelectedRowKeys();
+                if(keys.length > 0) {
+                    if(this.domain.getPwadmin().allowSubscribeOwnLogin === 'T') {
+                        let index = dataGrid.getRowIndexByKey(keys[0]);
+                        let row = this.getFilteredNcSubscriptionData()[index];
+                        if (row) {
+                            return row.loginId === this.userData.loginId;
+                        }
+                    } else {
+                        return this.domain.getPwadmin().allowSubscribeAllLogin === 'T';
                     }
                 } else {
-                    return this.domain.getPwadmin().allowSubscribeAllLogin === 'T';
+                    return false;
                 }
             } else {
                 return false;
@@ -1407,14 +1415,18 @@ class NonconformanceController extends ComponentController {
 
     getFilteredKeyDataGridData () {
         let dataGrid = getGridInstance(this.keyDataGridContainer);
-        let filterExpr = dataGrid.getCombinedFilter();
-        let sortColumn = dataGrid.columnOption("sortIndex:0") || { dataField: "" };
+        if(dataGrid) {
+            let filterExpr = dataGrid.getCombinedFilter();
+            let sortColumn = dataGrid.columnOption("sortIndex:0") || { dataField: "" };
 
-        let query = dx.data.query(this.keyDataGridData);
-        if(filterExpr) {
-            query = query.filter(filterExpr);
+            let query = dx.data.query(this.keyDataGridData);
+            if(filterExpr) {
+                query = query.filter(filterExpr);
+            }
+            return query.sortBy(sortColumn.dataField, sortColumn.sortOrder == "desc").toArray();
+        } else {
+            return [];
         }
-        return query.sortBy(sortColumn.dataField, sortColumn.sortOrder == "desc").toArray();
     }
 
     getKeyDataGridConfig () {
@@ -1460,21 +1472,30 @@ class NonconformanceController extends ComponentController {
 
     allowKeyDataFirst () {
         let dataGrid = getGridInstance(this.keyDataGridContainer);
-        let keys = dataGrid.getSelectedRowKeys();
-        if(keys.length > 0) {
-            let index = dataGrid.getRowIndexByKey(keys[0]);
-            return index > 0;
+        if( dataGrid ) {
+            let keys = dataGrid.getSelectedRowKeys();
+            if(keys.length > 0) {
+                let index = dataGrid.getRowIndexByKey(keys[0]);
+                return index > 0;
+            } else {
+                return this.getFilteredKeyDataGridData().length > 0;
+            }
         } else {
-            return this.getFilteredKeyDataGridData().length > 0;
+            return false;
         }
+        
     }
 
     allowKeyDataPrev () {
         let dataGrid = getGridInstance(this.keyDataGridContainer);
-        let keys = dataGrid.getSelectedRowKeys();
-        if(keys.length > 0) {
-            let index = dataGrid.getRowIndexByKey(keys[0]);
-            return index > 0;
+        if( dataGrid ) {
+            let keys = dataGrid.getSelectedRowKeys();
+            if(keys.length > 0) {
+                let index = dataGrid.getRowIndexByKey(keys[0]);
+                return index > 0;
+            } else {
+                return false;
+            }
         } else {
             return false;
         }
@@ -1482,10 +1503,14 @@ class NonconformanceController extends ComponentController {
     
     allowKeyDataNext () {
         let dataGrid = getGridInstance(this.keyDataGridContainer);
-        let keys = dataGrid.getSelectedRowKeys();
-        if(keys.length > 0) {
-            let index = dataGrid.getRowIndexByKey(keys[0]);
-            return index < this.getFilteredKeyDataGridData().length - 1;
+        if( dataGrid ) {
+            let keys = dataGrid.getSelectedRowKeys();
+            if(keys.length > 0) {
+                let index = dataGrid.getRowIndexByKey(keys[0]);
+                return index < this.getFilteredKeyDataGridData().length - 1;
+            } else {
+                return false;
+            }
         } else {
             return false;
         }
@@ -1493,12 +1518,16 @@ class NonconformanceController extends ComponentController {
 
     allowKeyDataLast () {
         let dataGrid = getGridInstance(this.keyDataGridContainer);
-        let keys = dataGrid.getSelectedRowKeys();
-        if(keys.length > 0) {
-            let index = dataGrid.getRowIndexByKey(keys[0]);
-            return index < this.getFilteredKeyDataGridData().length - 1;
+        if( dataGrid ) {
+            let keys = dataGrid.getSelectedRowKeys();
+            if(keys.length > 0) {
+                let index = dataGrid.getRowIndexByKey(keys[0]);
+                return index < this.getFilteredKeyDataGridData().length - 1;
+            } else {
+                return this.getFilteredKeyDataGridData().length > 0;
+            }
         } else {
-            return this.getFilteredKeyDataGridData().length > 0;
+            return false;
         }
     }
 
@@ -1629,10 +1658,11 @@ class NonconformanceController extends ComponentController {
         let findFormParams = {
             appliesTo: "NC"
         }
-        openDataSegmentFindForm(this, false, findFormParams);
+        openDataSegmentFindForm(this, false, findFormParams, this.$timeout);
     }
 
     loginIdFindFormGridClickOK (rows) {
+        angular.element('#loginIdQuery').modal('hide');
         if (rows.length > 0) {
             let dataGrid = getGridInstance(this.ncSubscriptionGridContainer);
             dataGrid.byKey(dataGrid.getKeyByRowIndex(this.loginIdRowIndex)).then(data => {
@@ -1732,8 +1762,8 @@ class NonconformanceController extends ComponentController {
         let params = {
             "moduleFk":  this.ncType.ncTypePk,
             "moduleRev": this.ncType.typeRev,
-            "moduleSn": this.ncRecord.ncsn,
-            "businessUnit": this.ncRecord.businessUnit,
+            "moduleSn": this.ncRecord? this.ncRecord.ncsn : "",
+            "businessUnit": this.ncRecord? this.ncRecord.businessUnit : "",
             "moduleName": "NC",
             "screenName": this.name
         };

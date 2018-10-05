@@ -1,4 +1,4 @@
-// LINT_TAG 601A46F26B4E9BD1520636C38F18F1E5C985CF92408D700B62CEB831F92D4AE4
+// LINT_TAG 3FD4D3F45B81B0DA71FE11BFB2A2B4D02D78E5A1F016BF991C02B28DBE4705B2
 'use strict';
 import $log from 'hlog';
 import LoginIdController from '../loginId.controller';
@@ -227,39 +227,61 @@ class loginIdSupplierAccessController extends LoginIdController {
         const deletedRowIndex = this.loginIdSupplierAccessGridData.indexOf(deletedSupplierAccess);
         this.loginIdSupplierAccessGridData.splice(deletedRowIndex, 1);
 
-        const deletedNewSupplierIndex = this.domain.newSupplierAccessList.indexOf(deletedSupplierAccess);
-        this.domain.newSupplierAccessList.splice(deletedNewSupplierIndex, 1);
+        if (Array.isArray(this.domain.newSupplierAccessList)) {
+            const deletedNewSupplierIndex = this.domain.newSupplierAccessList.indexOf(deletedSupplierAccess);
+            if (deletedNewSupplierIndex !== -1) {
+                this.domain.newSupplierAccessList.splice(deletedNewSupplierIndex, 1);
+            }
+        }
 
         if (this.loginIdSupplierAccessGridData.length) {
             this.domain.currentSelectedSupplierAccessRecord = this.loginIdSupplierAccessGridData[0];
             this.changeSelectedRow();
         }
-        
+
         this.dataModified();
     }
 
     supplierFindFormGridClickOK(data) {
-        const newSupplierAccess = {
-            isDefault: (this.loginIdSupplierAccessGridData && this.loginIdSupplierAccessGridData.length) ? 'F' : 'T',
-            supplier: data.supplierNumber,
-            supplierName: data.vName,
-            whoModified: this.dataService.getUser().getUserData().loginId,
-            dateModified: new Date().valueOf(),
-            siteCode: data.siteCode,
-            new: true,
-            loginId: this.domain.currentSelectedLoginIdRecord.loginid,
-            businessUnit: this.domain.currentSelectedLoginIdRecord.businessUnit
-        };
+        this.dataService.getCurrentDBTime().then(result => {
+            const isDuplicate = this.loginIdSupplierAccessGridData &&
+                this.loginIdSupplierAccessGridData.some(row => row.supplier === data.supplierNumber);
+            const isFirst = this.loginIdSupplierAccessGridData && this.loginIdSupplierAccessGridData.length;
 
-        if (Array.isArray(this.domain.newSupplierAccessList)) {
-            this.domain.newSupplierAccessList.push(newSupplierAccess);
-        } else {
-            this.domain.newSupplierAccessList = [newSupplierAccess];
-        }
+            if (isDuplicate) {
+                this.warningMessage = this.vari[0].DUPLICATE_SUPPLIER_FOR_LOGIN;
+                angular.element('#loginIdSupplierAccessWarningModal').modal('show');
+            } else {
+                if (data && data.vName) {
+                    const newSupplierAccess = {
+                        isDefault: isFirst ? 'F' : 'T',
+                        supplier: data.supplierNumber,
+                        supplierName: data.vName,
+                        whoModified: this.dataService.getUser().getUserData().loginId,
+                        dateModified: result.data.currentDate,
+                        siteCode: data.siteCode,
+                        new: true,
+                        loginId: this.domain.currentSelectedLoginIdRecord.loginid,
+                        businessUnit: this.domain.currentSelectedLoginIdRecord.businessUnit
+                    };
 
-        this.loginIdSupplierAccessGridData.push(newSupplierAccess);
+                    if (Array.isArray(this.domain.newSupplierAccessList)) {
+                        this.domain.newSupplierAccessList.push(newSupplierAccess);
+                    } else {
+                        this.domain.newSupplierAccessList = [newSupplierAccess];
+                    }
 
-        this.dataModified();
+                    this.loginIdSupplierAccessGridData.push(newSupplierAccess);
+
+                    if (isFirst) {
+                        this.domain.currentSelectedSupplierAccessRecord = newSupplierAccess;
+                        this.changeSelectedRow();
+                    }
+
+                    this.dataModified();
+                }
+            }
+        })
     }
 
     validateSupplierAndGetSiteCodes() {
@@ -294,17 +316,17 @@ class loginIdSupplierAccessController extends LoginIdController {
             businessUnit: this.domain.currentSelectedLoginIdRecord.businessUnit
         };
         this.supplierHistoryData = [];
-        this.loginIdSupplierAccessService.getLoginIdSupplierAccessAuditTrail( params ).then( data => {
+        this.loginIdSupplierAccessService.getLoginIdSupplierAccessAuditTrail(params).then(data => {
             let message = data.message;
-            if ( message ) {
+            if (message) {
                 this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
-                angular.element( '#warningModal' ).modal( 'show' );
+                angular.element('#warningModal').modal('show');
             } else {
-                if ( data.loginIdSupplierAccessHistoryList ) {
+                if (data.loginIdSupplierAccessHistoryList) {
                     this.supplierHistoryData = data.loginIdSupplierAccessHistoryList;
                 }
             }
-        } );
+        });
         angular.element("#supplierAccessAuditTrail").modal('show');
     }
 
@@ -336,17 +358,17 @@ class loginIdSupplierAccessController extends LoginIdController {
             loginId: this.domain.currentSelectedLoginIdRecord.loginid
         };
         this.allBusinessUnitsData = [];
-        this.loginIdSupplierAccessService.getLoginIdSupplierAccessAllBusinessUnits( params ).then( data => {
+        this.loginIdSupplierAccessService.getLoginIdSupplierAccessAllBusinessUnits(params).then(data => {
             let message = data.message;
-            if ( message ) {
+            if (message) {
                 this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
-                angular.element( '#warningModal' ).modal( 'show' );
+                angular.element('#warningModal').modal('show');
             } else {
-                if ( data.loginIdSupplierAccessBusinessUnitList ) {
+                if (data.loginIdSupplierAccessBusinessUnitList) {
                     this.allBusinessUnitsData = data.loginIdSupplierAccessBusinessUnitList;
                 }
             }
-        } );
+        });
         angular.element("#supplierAccessAllBusinessUnits").modal('show');
     }
 
@@ -378,7 +400,10 @@ class loginIdSupplierAccessController extends LoginIdController {
                     this.loginIdSupplierAccessService.setDefaultLoginIdSupplierAccess(this.domain.defaultSupplier.requestData);
                 }
             })
-            .then(this.loadLoginIdSupplierAccess.bind(this));
+            .then(() => {
+                this.domain.isEditMode = false;
+                this.loadLoginIdSupplierAccess();
+            });
 
     }
 

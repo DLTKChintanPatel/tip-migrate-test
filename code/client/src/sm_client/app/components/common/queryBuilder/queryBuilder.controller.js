@@ -1,4 +1,4 @@
-// LINT_TAG 4A2F14ECFF8DA7A4A2B3721442FC490C301A8DFE709EA2A223997D4E71148644
+// LINT_TAG 2657E5867EC6BD8F9A4E999420FD6A2BC8A5EF5F909F592EEB3989D3751243B3
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -1090,6 +1090,13 @@ class QueryBuilderController extends ComponentController {
     }
 
     saveQuery() {
+
+        if ( !this.newQuery.name ) {
+            this.warningMessage = this.vari[0].QUERY_NAME_IS_BLANK;
+            angular.element('#warningMess').modal('show');
+            return;
+        }
+
         let equery = this.getSavedQueryByName(this.newQuery.name);
 
         if ( equery && this.newQuery.id != equery.id ) {
@@ -1324,7 +1331,7 @@ class QueryBuilderController extends ComponentController {
             // this.assingViewDataSources(this.criticalView, this.quantityView, this.standardView, this.adminDrawerView);
             // let combinedArrayOfAllSection = [this.criticalView, this.quantityView, this.standardView, this.adminDrawerView];
             // this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
-            this.warningMessage = this.vari[0]['ENTER_REQUIRED_FIELDS']
+            this.warningMessage = this.vari[0].ENTER_REQUIRED_FIELDS;
             angular.element('#warningMess').modal('show');
         }
 

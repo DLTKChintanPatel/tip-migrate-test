@@ -1,4 +1,4 @@
-// LINT_TAG 5795BEC8B053A03ECBE431B195581C303DA66DA3CFA1405718C0FD5B145E3C00
+// LINT_TAG 569F21C5FD7C92C2BB35865739D26840A73CE996C50A019A2C52245C9D6CFFD5
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2945,7 +2945,7 @@ class DataService {
         return this.doPut( '/getItemMasterOnHold', params );
     }
 
-    //Item master 
+    //Item master
     getItemMasterList(params){
         return this.doPut( 'itemMaster/getItemMasterList', params );
     }
@@ -3152,6 +3152,15 @@ class DataService {
     // Specific Instruction
     getSpecificInstructionQueryResult ( params ) {
         return this.doPut( '/getspecificinstructionqueryresult', params );
+    }
+
+    // Title / Occupation
+    getTitleOccupationQueryResult ( params ) {
+        return this.doPut( 'getTitleOccupationQueryResult', params );
+    }
+
+    saveOrUpdateTitleOccupationData ( params ) {
+        return this.doPut( 'saveOrUpdateTitleOccupationData', params );
     }
 
     // LoginId
@@ -3808,7 +3817,7 @@ class DataService {
     saveUpdateWorkCenter( params ){
         return this.doPut( 'cm/updateSaveWorkCenter', params );
     }
-    
+
     getModuleSetupData(params) {
         return this.doPut('getmodulesetupdata', params);
     }
@@ -3847,11 +3856,11 @@ class DataService {
     getProgramCodeList( params ){
         return this.doPut( 'cm/getProgramCodeList', params );
     }
-    
+
     getAllBusinessUnitsDataForSecurityGroup(params){
         return this.doPut('getLoginIdSecurityGroupListAllBusinessUnitsData',params);
     }
-	
+
     getAuditTrailDataForSecurityGroup(params) {
         return this.doPut('getLoginIdSecurityGroupListAuditTrailData',params);
     }
@@ -3859,11 +3868,11 @@ class DataService {
     getSecurityGroupListDataForLoginId(params) {
         return this.doPut('getLoginIdSecurityGroupListData', params);
     }
-	
+
     saveLoginIdSecurityGroupListData(params) {
         return this.doPut('saveLoginIdSecurityGroupListData', params);
     }
-	
+
     getFactoryOperationData ( params ) {
         return this.doPut( 'ncGeneral/getFactoryOperationData', params );
     }
@@ -3979,7 +3988,7 @@ class DataService {
     deleteDayData ( params ) {
         return this.doPut( 'deleteDayData', params );
     }
-    
+
     saveDayData( params ){
         return this.doPut( 'saveDayData', params );
     }
@@ -3987,7 +3996,7 @@ class DataService {
     getNcListForEsca( params ){
         return this.doPut( 'ncGeneral/getNcListForEsca', params );
     }
-    
+
     saveEscalationData( params ){
         return this.doPut( 'ncGeneral/saveEscalationData', params );
     }
@@ -4002,6 +4011,44 @@ class DataService {
 
     updateNcTypeCaRelation(params) {
         return this.doPut( 'nc/updateNcTypeCaRelation', params );
+    }
+
+    getDepartmentListForCodeMaintenance(params) {
+        return this.doPut('cm/getDepartmentListForCodeMaintenance',params);
+    }
+
+    getRecordLockQueryResult(params) {
+        return this.doPut('getRecordLockQueryResult', params);
+    }
+
+    saveOrUpdateDepartmentListForCodeMaintenance(params) {
+        return this.doPut('cm/saveOrUpdateDepartmentListForCodeMaintenance', params);
+    }
+
+    // Subscription Identifier Maintenance
+    getSubscriptionIdentsForCodeMaintenance(params) {
+        return this.doPut('cm/getSubscriptionIdentsForCodeMaintenance',params);
+    }
+
+    saveOrUpdateSubscriptionIdentForCodeMaintenance(params) {
+        return this.doPut('cm/saveOrUpdateSubscriptionIdentForCodeMaintenance', params);
+    }
+
+    // Work Shift Maintenance
+    getWorkShiftsForCodeMaintenance(params) {
+        return this.doPut('cm/getWorkShiftsForCodeMaintenance',params);
+    }
+
+    saveOrUpdateWorkShiftForCodeMaintenance(params) {
+        return this.doPut('cm/saveOrUpdateWorkShiftForCodeMaintenance', params);
+    }
+
+    getCountryCodeQueryResult(params) {
+        return this.doPut("cm/getCountryCodeQueryResult", params);
+    }
+
+    saveOrUpdateCountryCode(params) {
+        return this.doPut("cm/saveOrUpdateCountryCode", params);
     }
 
     static factory ( $q, $http, restService ) {
