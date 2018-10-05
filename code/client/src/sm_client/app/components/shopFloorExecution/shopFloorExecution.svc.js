@@ -1,4 +1,4 @@
-// LINT_TAG ACA5BABF69893C6899E9AEA385598821BE868ECFDB50D8BF6FE76661F5BE5E28
+// LINT_TAG 3BF174CC713E092B3B3D023C708B8081F75ECD41A373B5181675A1381FA9A5E7
 'use strict';
 import $log from 'hlog';
 
@@ -132,6 +132,18 @@ class ShopFloorExecutionService {
                 "dataField": 'workOrderQty',
                 "caption":   lang.TOTAL_QTY
             },
+            {            
+                alignment: 'center', 
+                dataField: 'preventIfPriorInComplete',
+                caption: lang.PREVENT_PROCESSING_IF_PRIOR_OPERATIONS_ARE_INCOMPLETE,
+                allowEditing: false,
+                dataType: 'boolean',
+                width: 190,
+                calculateCellValue: function (data) {
+                    let cellvalue = (data.preventIfPriorInComplete == 'T' || data.preventIfPriorInComplete == true) ? true : false;
+                    return cellvalue;
+                }
+            },
             {
                 "alignment":          'center',
                 "dataField":          'opControlInspection',
@@ -205,6 +217,7 @@ class ShopFloorExecutionService {
             {
                 "alignment": 'center',
                 "dataField": 'reqSfeWitness',
+                "width": 140,
                 "caption":   lang.SFE_OP_WITNESS_REQUIRED
             }
         ];

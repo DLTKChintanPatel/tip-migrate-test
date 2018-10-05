@@ -1,3 +1,4 @@
+// LINT_TAG 6DFB9A06249DFE825BF6D2E741738817640D2FF0DD4F502D385A7E2E67D7BB0D
 'use strict';
 
 class woOpStepRelService {
@@ -130,6 +131,19 @@ class woOpStepRelService {
                 alignment: 'center',  //can edit
                 dataField: 'priorityOverrideType',
                 caption: lang.PRIORITY_OVERRIDE_TYPE
+            },
+            {            
+                alignment: 'center', 
+                dataField: 'preventIfPriorInComplete',
+                caption: lang.PREVENT_PROCESSING_IF_PRIOR_OPERATIONS_ARE_INCOMPLETE,
+                allowEditing: false,
+                cssClass:  'readonly',
+                dataType: 'boolean',
+                width: 190,
+                calculateCellValue: function (data) {
+                    let cellvalue = (data.preventIfPriorInComplete == 'T' || data.preventIfPriorInComplete == true) ? true : false;
+                    return cellvalue;
+                }
             },
             {            
                 alignment: 'center',
