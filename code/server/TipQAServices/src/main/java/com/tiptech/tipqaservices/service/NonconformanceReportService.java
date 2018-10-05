@@ -21,6 +21,8 @@ import com.tiptech.tipqadatamodel.domain.NcTaskPlan;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
 import com.tiptech.tipqadatamodel.dto.LabelValuePairDTO;
 import com.tiptech.tipqadatamodel.dto.NcCreatePreDispReportDTO;
+import com.tiptech.tipqadatamodel.dto.NcParetoDTO;
+import com.tiptech.tipqadatamodel.dto.NcParetoListDTO;
 import com.tiptech.tipqadatamodel.dto.NcTaskPlanReportDTO;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
@@ -31,6 +33,7 @@ import java.io.ByteArrayInputStream;
 import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
+import java.math.BigDecimal;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Date;
@@ -367,5 +370,69 @@ public class NonconformanceReportService {
         ncActivityLogData.add(new NcActivityLog(new Long(1), new Date(), new Long(2), new Long(4), new Long(6), new Long(12), new Long(14), new Long(16), new Long(18), new Long(19), "PRD"));
         ncActivityLogData.add(new NcActivityLog(new Long(1), new Date(), new Long(2), new Long(4), new Long(6), new Long(12), new Long(14), new Long(16), new Long(18), new Long(19), "PRD"));
         ncActivityLogData.add(new NcActivityLog(new Long(1), new Date(), new Long(2), new Long(4), new Long(6), new Long(12), new Long(14), new Long(16), new Long(18), new Long(19), "PRD"));
+    }
+    
+    
+    public ReportResponseDTO generateParetoReport(NcBaseDTO request) throws JRException, IOException, Exception {
+        ReportResponseDTO response = new ReportResponseDTO();
+        String webAppContextPath = context.getRealPath("");
+        String compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"ncPareto" + File.separator + "ncPareto.jasper";
+        response = this.fillPareto(compiledReportFilePath, request);
+        return response;
+    }
+    
+    public ReportResponseDTO fillPareto(String compiledReportFilePath, NcBaseDTO request) throws IOException, JRException, IllegalArgumentException, IllegalAccessException, SQLException {        
+         
+        //NC Pareto Data      
+        List<NcParetoDTO> ncParetoData = new ArrayList<>();
+        fillNcPareto(ncParetoData);
+        JRBeanCollectionDataSource ncParetoGroupDataSource = new JRBeanCollectionDataSource(ncParetoData);
+         
+        Map parameters = new HashMap();
+        parameters.put("reportHeader", "NC Pareto");
+        parameters.put("dateRange", "4/7/2018 TO 10/4/2018");
+        parameters.put("groupByName", "Part Number");
+        parameters.put("columnHeader1", "Nonconformance Count");
+        parameters.put("columnHeader2", "Part Number");
+        parameters.put("columnHeader3", "Description");
+        parameters.put("ncParetoGroupDataSource", ncParetoGroupDataSource);
+               
+        long start = System.currentTimeMillis();
+        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, ncParetoGroupDataSource);
+        System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
+        ReportResponseDTO response = new ReportResponseDTO();
+        reportService.exportToPdf(jasperPrint, response, "NC Pareto.pdf");
+        
+        return response;
+    }
+    
+    private void fillNcPareto(List<NcParetoDTO> ncParetoGroupDataSource) {
+        NclineD line1 = new NclineD("A", new Long(1), "Cause", "Disposition", "rjs", new BigDecimal(3));
+        NclineD line2 = new NclineD("B", new Long(1), "Cause", "Disposition", "rjs", new BigDecimal(3));
+        List<NclineD> tempLine = new ArrayList<>();
+        tempLine.add(line1);
+        tempLine.add(line2);
+        
+        NcParetoListDTO pareto1 = new NcParetoListDTO(); 
+        pareto1.setNcnumber("NC001");
+        pareto1.setNcStatus("WCL");
+        pareto1.setNcSummary("summary first");
+        pareto1.setNcLine(tempLine);
+        
+        NcParetoListDTO pareto2 = new NcParetoListDTO(); 
+        pareto2.setNcnumber("NC001");
+        pareto2.setNcStatus("WCL");
+        pareto2.setNcSummary("summary Second");
+        pareto2.setNcLine(tempLine);
+        
+        List<NcParetoListDTO> finalTemp = new ArrayList<>();
+        finalTemp.add(pareto1);
+        finalTemp.add(pareto2);
+        
+        ncParetoGroupDataSource.add(new NcParetoDTO(new Long(1), "WCL", "This is the first summary", finalTemp));
+        ncParetoGroupDataSource.add(new NcParetoDTO(new Long(2), "WCL", "This is the second summary", finalTemp));
+        ncParetoGroupDataSource.add(new NcParetoDTO(new Long(3), "WCL", "This is the third summary", finalTemp));
+        ncParetoGroupDataSource.add(new NcParetoDTO(new Long(4), "WCL", "This is the fourth summary", finalTemp));
+        
     }
 }
