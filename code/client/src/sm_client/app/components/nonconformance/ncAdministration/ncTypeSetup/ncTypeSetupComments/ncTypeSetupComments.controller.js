@@ -13,10 +13,14 @@ class ncTypeSetupCommentsController extends ncTypeSetupController {
         this.ncTypeSetupCommentsService = ncTypeSetupCommentsService;
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
-
+        this.manageScreenAccess();
         this.initAttachmentBars();
         this.loadCommentData(this.domain.ncType)
         let self = this;
+                
+        $scope.$on( 'LANGUAGE_READY', function () {
+            self.vari = self.dataService.returnLanguage();
+        } );
 
         $scope.$on( 'RECORD_CHANGED', function ( event, arg ) {
             self.commentAttachmentSetting.attachmentGrp = 0;
@@ -37,9 +41,17 @@ class ncTypeSetupCommentsController extends ncTypeSetupController {
         } );
     }
 
+    
+    manageScreenAccess(){
+        this.screenIsViewOnly= false;
+        if(this.isNcTypeModuleViewOnly()){
+            this.screenIsViewOnly = true;
+        }
+    }
+
     initAttachmentBars () {
         this.commentAttachmentSetting ={
-            "isViewOnly":          false,
+            "isViewOnly":          this.screenIsViewOnly,
             "moduleType":          "NC",
             "canInsertAttachment": false,
             "maxAttachmentSize":   0,
@@ -54,7 +66,7 @@ class ncTypeSetupCommentsController extends ncTypeSetupController {
     }
 
     loadCommentData (ncType) {
-        $('#commentsText').attr('contenteditable',!this.isScreenReadOnly);
+        $('#commentsText').attr('contenteditable',!this.screenIsViewOnly);
         this.commentAttachmentSetting.attachmentGrp = ncType.attachmentGrp;
         if(ncType && ncType.commentsMtsn > 0){
             let memoRequestDto = {

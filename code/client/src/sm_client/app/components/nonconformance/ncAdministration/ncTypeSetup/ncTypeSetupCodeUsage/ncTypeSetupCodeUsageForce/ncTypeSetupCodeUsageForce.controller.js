@@ -19,7 +19,34 @@ class ncTypeSetupCodeUsageForceController extends ncTypeSetupController {
         this.loadCauseCodeByNcType("T");
         this.loadDispositionCodeByNcType("T");
         this.loadProcessCodeList("T");
+        this.manageScreenAccess();
+
+        let self = this;
+
+        $scope.$on( 'LANGUAGE_READY', function () {
+            self.vari = self.dataService.returnLanguage();
+        } );
+
+        $scope.$on( 'RECORD_CHANGED', function ( event, arg ) {
+            self.manageScreenAccess();
+        } );
+
+        $scope.$on( 'CANCEL_DATA', function ( event, arg ) {
+            self.manageScreenAccess();
+        } );
+
+        $scope.$on( 'SAVE_DATA', function ( event, arg ) {
+            self.manageScreenAccess();
+        } );
     }
+
+    manageScreenAccess(){
+        this.screenIsViewOnly= false;
+        if(this.isNcTypeModuleViewOnly()){
+            this.screenIsViewOnly = true;
+        }
+    }
+    
 
     loadCauseCodeByNcType( useRelation ) {
         if ( this.domain.ncType && this.domain.ncType.typeCode ) {

@@ -72,7 +72,7 @@ class ncTypeSetupProcessReportTypeRelationController extends ncTypeSetupControll
     manageScreenAccess(){
         this.isScreenReadOnlyGrid = false;
         this.gridCanEdit = !this.isScreenReadOnlyGrid;
-        if(this.userData.businessUnit != this.domain.ncType.businessUnit){
+        if(this.isNcTypeModuleViewOnly()){
             this.isScreenReadOnlyGrid = true;
             this.gridCanEdit = !this.isScreenReadOnlyGrid
         }
@@ -178,12 +178,12 @@ class ncTypeSetupProcessReportTypeRelationController extends ncTypeSetupControll
                 self.disableDeleteButton = false;
                 e.component.columnOption("ncRptType", "allowEditing", true);
             }
-            // if ( self.isGridDataModified == false) {
-            //     self.newRecIndex = self.processReportNcTypeList.indexOf(e.data);
-            //     e.component.selectRowsByIndexes(self.newRecIndex);
-            // } else {
-            //     e.cancel = true;
-            // }
+            if ( self.isGridDataModified == false) {
+                self.newRecIndex = self.processReportNcTypeList.indexOf(e.data);
+                e.component.selectRowsByIndexes(self.newRecIndex);
+            } else {
+                e.cancel = true;
+            }
             // self.selectedRelationCopy = angular.copy(self.selectedRelation);
 
         }
