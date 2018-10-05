@@ -1,3 +1,4 @@
+// LINT_TAG 9EF3AB91E3CED3CC5A80E04CC085A22869684D8C643CC333C7FCA5D0D2B7E91E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -25,8 +26,10 @@ import com.tiptech.tipqadatamodel.dto.AuditListResultDTO;
 import com.tiptech.tipqadatamodel.dto.AuditSchedulingQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CommonCriteriaQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CriteriaRowOrderResponseDTO;
+import com.tiptech.tipqadatamodel.dto.CustomDataDTO;
 import com.tiptech.tipqadatamodel.dto.PassFailCodesDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
+import com.tiptech.tipqadatamodel.dto.SelectDTO;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.math.BigDecimal;
@@ -406,7 +409,6 @@ public class AuditDAO extends BaseDAO{
     }
     
     public List<AmAuditToCrit> getAmAuditToCritTab(String businessUnit, String auditTypeCode){
-        StringBuilder sql = new StringBuilder(512);
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(AmAuditToCrit.class);
         cr.add(Restrictions.eq("businessUnit", businessUnit));
@@ -517,6 +519,7 @@ public class AuditDAO extends BaseDAO{
     public List<AuditListResultDTO> getAuditList(List<String> suppliers, List<String> businessUnitList, List<String> auditTypes, QueryOptionsDTO qOptions, String rStatus) {
         
         List<AuditListResultDTO> response = new ArrayList<>();
+        List<SelectDTO> selects = qOptions.getSelects();
         
         StringBuilder sql = new StringBuilder(2048);
         sql.append("SELECT AM_RECORD.AMSN, AM_RECORD.AUDIT_TYPE, AM_RECORD.SCHEDULED_DATE, \n");  // 0-2
@@ -536,6 +539,16 @@ public class AuditDAO extends BaseDAO{
         sql.append("    AC_IDS2.FIRSTNAME F2, AC_IDS2.LASTNAME L2, \n"); // 32, 33
         sql.append("    AC_IDS3.FIRSTNAME F3, AC_IDS3.LASTNAME L3, \n"); // 34, 35
         sql.append("    AC_IDS4.FIRSTNAME F4, AC_IDS4.LASTNAME L4 \n");  // 36, 37
+        
+        // handle selection additions here
+        for(SelectDTO s : selects) {
+            sql.append(", \n");
+            sql.append(s.getDbField());
+            sql.append(" AS ");
+            sql.append(s.getSelectAs());
+        }
+        sql.append(" \n");
+            
         sql.append("FROM AM_RECORD\n");
         sql.append("LEFT JOIN G_VENDOR ON (AM_RECORD.SUPPLIER = G_VENDOR.V_NUMBER)\n");
         sql.append("                AND (G_VENDOR.BUSINESS_UNIT IN (AM_RECORD.BUSINESS_UNIT, ''))\n");
@@ -569,6 +582,8 @@ public class AuditDAO extends BaseDAO{
             sql.append("\n");
         }
         sql.append("ORDER BY AM_RECORD.AUDIT_TYPE");
+        
+        logger.debug(sql.toString());
         
         Session session = sessionFactory.getCurrentSession();
         
@@ -634,6 +649,21 @@ public class AuditDAO extends BaseDAO{
             audit.setAuditperformedByName(StringHelper.getConcatenatedString((String)item[32], (String)item[33]));
             audit.setToBeAuditedName(StringHelper.getConcatenatedString((String)item[34], (String)item[35]));
             audit.setInspByName(StringHelper.getConcatenatedString((String)item[36], (String)item[37]));
+            
+            // additional fields?
+            List<CustomDataDTO> addFields = new ArrayList<>();
+            if ( selects.size() > 0 ) {
+                int i = 37;
+                for ( SelectDTO s : selects ) {
+                    i++;
+                    CustomDataDTO data = new CustomDataDTO();
+                    data.setName(s.getSelectAs());
+                    data.setDisplayName(s.getDisplayKey());
+                    data.setCustomValue(item[i]);
+                    addFields.add(data);
+                }
+            }
+            audit.setAdditionalFields(addFields);
             
             response.add(audit);
         }
@@ -825,7 +855,7 @@ public class AuditDAO extends BaseDAO{
         sql.append(" MAX_SCORE, \n");
         sql.append(" WEIGHT, \n");
         sql.append(" PASS_FAIL_REQUIRED \n");
-        if(!critType.equals("Specific")){ 
+        if(!"Specific".equals(critType)){ 
             sql.append("FROM AM_COMM_CRIT \n");
         }  
         else{ 

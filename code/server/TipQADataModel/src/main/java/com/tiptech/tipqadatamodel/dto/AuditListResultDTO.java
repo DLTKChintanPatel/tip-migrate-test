@@ -1,3 +1,4 @@
+// LINT_TAG 723A757C88C124EE0BA0C070E6A7E5403637F4E2FCC69323873657016BA9196A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -10,22 +11,24 @@ import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.util.Date;
+import java.util.List;
 
 /**
  *
  * @author Dhaivat
  */
 public class AuditListResultDTO {
+
     private long amsn;
     private String auditType;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonSerialize(using = JsonDateSerializer.class)
+    @JsonDeserialize(using = JsonDateDeserializer.class)
     private Date scheduledDate;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonSerialize(using = JsonDateSerializer.class)
+    @JsonDeserialize(using = JsonDateDeserializer.class)
     private Date dateStarted;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonSerialize(using = JsonDateSerializer.class)
+    @JsonDeserialize(using = JsonDateDeserializer.class)
     private Date dateCompleted;
     private String auditStatus;
     private String supplier;
@@ -53,12 +56,16 @@ public class AuditListResultDTO {
     private String scheduleComments;
     private String auditApproved;
     private String whoApproved;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonSerialize(using = JsonDateSerializer.class)
+    @JsonDeserialize(using = JsonDateDeserializer.class)
     private Date dateApproved;
     private String contract;
     private String priorityRating;
     private Boolean isAuditViewOnly;
+    private List<CustomDataDTO> additionalFields;
+
+    public AuditListResultDTO() {
+    }
 
     public long getAmsn() {
         return amsn;
@@ -67,7 +74,7 @@ public class AuditListResultDTO {
     public void setAmsn(long amsn) {
         this.amsn = amsn;
     }
-    
+
     public String getAuditType() {
         return auditType;
     }
@@ -314,7 +321,7 @@ public class AuditListResultDTO {
 
     public void setDateApproved(Date dateApproved) {
         this.dateApproved = dateApproved;
-    }  
+    }
 
     public String getContract() {
         return contract;
@@ -339,4 +346,13 @@ public class AuditListResultDTO {
     public void setIsAuditViewOnly(Boolean isAuditViewOnly) {
         this.isAuditViewOnly = isAuditViewOnly;
     }
+
+    public List<CustomDataDTO> getAdditionalFields() {
+        return additionalFields;
+    }
+
+    public void setAdditionalFields(List<CustomDataDTO> additionalFields) {
+        this.additionalFields = additionalFields;
+    }
+
 }
