@@ -1,4 +1,4 @@
-// LINT_TAG 398F69C4A57CBE57B6807B09F22620807ACA54AE0007F4F854FB5CE0B69AEA87
+// LINT_TAG 68D1E2FBC3494881B90B66D4A6B866EF63F2E9D08DCE92D35BA12BD064F02704
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,6 +7,7 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import static com.tiptech.tipqadatamodel.dao.NonconformanceListDAO.logger;
+import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GDispCodes;
 import com.tiptech.tipqadatamodel.domain.GSecToDisCdRel;
 import com.tiptech.tipqadatamodel.domain.NcTypDisCdRel;
@@ -39,6 +40,9 @@ import org.springframework.transaction.annotation.Transactional;
 public class DispositionCodesDAO {
     @Autowired
     private SessionFactory sessionFactory;
+    
+    @Autowired
+    private BusinessUnitDAO businessUnitDAO;
 
     public List<GDispCodes> getDispositionCodes(List<String> businessUnits, String useRelation, String aTypeCode) {
         StringBuilder sql = new StringBuilder(2048);
@@ -98,7 +102,8 @@ public class DispositionCodesDAO {
         return gDispositionCodes;
     }
 
-    public List<GDispCodes> getAllDispositionCodesForNc(List<String> businessUnits, String ncType, String useNcToDisRel, List<String> securityGroups) {
+    public List<GDispCodes> getAllDispositionCodesForNc(List<String> businessUnits, String businessUnit, String ncType, String useNcToDisRel, List<String> securityGroups) {
+        GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(businessUnit);
         Session session = sessionFactory.getCurrentSession();
         // A user can be part of multiple security's, each can have 0-N GSecToDisCdRel records
         //  If there are 0 in the Rel table, the user can see all of them, else see a distict set of the combined values
@@ -137,7 +142,7 @@ public class DispositionCodesDAO {
         cr.add(Restrictions.eq("RStatus", "A"));
         List<GDispCodes> defectCodeForNc = cr.list();
 
-        if (!dispCodesBasedOnSecurity.isEmpty()){
+        if (!dispCodesBasedOnSecurity.isEmpty() && "T".equals(gBusinessUnit.getForceDefectCodeBySecgroup())) {
             List<GDispCodes> defectCodeForNcFinal = new ArrayList<>();
             for(GDispCodes tempGDispCodes: defectCodeForNc){
                 if(dispCodesBasedOnSecurity.contains(tempGDispCodes.getDisCode())){
