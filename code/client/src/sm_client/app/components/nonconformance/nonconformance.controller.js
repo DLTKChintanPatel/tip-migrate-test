@@ -1,4 +1,4 @@
-// LINT_TAG 64E7266085A19684BC9505688C4C1CCDB0010373CA5DFCF15F827EC5002356F9
+// LINT_TAG C77A6C4C3A18FCFABFEEAB302E0AFD6911ACF07A8F9A6F70DE964375A3F5ED72
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -361,9 +361,6 @@ class NonconformanceController extends ComponentController {
         if ( row.ncStatus === 'NEW' || row.ncStatus === 'VD' ) {
             return false;
         }
-        if ( this.checkCurrentPage('discrepancy') ) {
-            return false; // MISSED REQUIREMENT IN SCRUM V REQUIREMENTS!!!!!!
-        }
         if ( this.domain.getPwadmin().alwRvrsRvsCls !== 'T' && row.ncStatus === 'CLS' ) {
             return false;
         }
@@ -542,7 +539,7 @@ class NonconformanceController extends ComponentController {
         if ( this.checkCurrentPage('identification') ) {
             return 'NEW';
         } else if ( this.checkCurrentPage('discrepancy') ) {
-            return null; // MISSED REQUIREMENT OUT OF SCRUM V REQUIREMENTS!!!
+            return 'NEW';
         } else if ( this.checkCurrentPage('causecorrectiveaction') ) {
             return 'WCA';
         } else if ( this.checkCurrentPage('disposition') ) {
@@ -1418,14 +1415,18 @@ class NonconformanceController extends ComponentController {
 
     getFilteredKeyDataGridData () {
         let dataGrid = getGridInstance(this.keyDataGridContainer);
-        let filterExpr = dataGrid.getCombinedFilter();
-        let sortColumn = dataGrid.columnOption("sortIndex:0") || { dataField: "" };
+        if(dataGrid) {
+            let filterExpr = dataGrid.getCombinedFilter();
+            let sortColumn = dataGrid.columnOption("sortIndex:0") || { dataField: "" };
 
-        let query = dx.data.query(this.keyDataGridData);
-        if(filterExpr) {
-            query = query.filter(filterExpr);
+            let query = dx.data.query(this.keyDataGridData);
+            if(filterExpr) {
+                query = query.filter(filterExpr);
+            }
+            return query.sortBy(sortColumn.dataField, sortColumn.sortOrder == "desc").toArray();
+        } else {
+            return [];
         }
-        return query.sortBy(sortColumn.dataField, sortColumn.sortOrder == "desc").toArray();
     }
 
     getKeyDataGridConfig () {
