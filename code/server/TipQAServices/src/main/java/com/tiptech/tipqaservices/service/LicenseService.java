@@ -1,3 +1,4 @@
+// LINT_TAG 194C10D39566E105B40ECEF456D3597CE8C31A84989BACE197354E3E489F06F6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -64,7 +65,10 @@ public class LicenseService {
         if (licenseRequestDTO.getIsSupplierRestricted()) {
             moduleId = EnumTypes.APPLICATION_ID.SQM_SUPPLIER.toString(); 
         }
-                
+        
+        //Don't copy all license detail, send only required info back to client
+        this.populateLicenseByModule( licenseResponseDTO, licenseInfo );
+        
         //0/2. Verify License Validity, check for matching Version, CompanyId, along w/ Overdue
         // expiration date (past 30 days). Also verify Modbit for pre-7.8 version since there is no encryption
         resp = licenseInfo.verifyLicenseValidity(qaVersion, true, isVersionAbove77);
@@ -343,17 +347,17 @@ public class LicenseService {
         }
         
         LicenseResponseDTO licenseResponseDTO = new LicenseResponseDTO();
-        String client = licenseRequestDTO.getClient();
-        String moduleId = licenseRequestDTO.getModuleId();
-        String loginId = licenseRequestDTO.getLoginId();
-        String businessUnit = licenseRequestDTO.getBusinessUnit();
-        String qaVersion = TARGET_TIPQA_VERSION;  //licenseRequestDTO.getQaVersion();
-        boolean isLogout = licenseRequestDTO.getIsLogout();
+//        String client = licenseRequestDTO.getClient();
+//        String moduleId = licenseRequestDTO.getModuleId();
+//        String loginId = licenseRequestDTO.getLoginId();
+//        String businessUnit = licenseRequestDTO.getBusinessUnit();
+//        String qaVersion = TARGET_TIPQA_VERSION;  //licenseRequestDTO.getQaVersion();
+//        boolean isLogout = licenseRequestDTO.getIsLogout();
 
-        TipQALicenseInfo licenseInfo = licenseDAO.getLicense(
-                businessUnit, qaVersion, this.isVersionAbove77(qaVersion), absoluteContextPath);
-
-        StringBuilder sb = new StringBuilder();
+//        TipQALicenseInfo licenseInfo = licenseDAO.getLicense(
+//                businessUnit, qaVersion, this.isVersionAbove77(qaVersion), absoluteContextPath);
+//
+//        StringBuilder sb = new StringBuilder();
         return licenseResponseDTO;
     }
 
@@ -371,5 +375,25 @@ public class LicenseService {
             }
         }
         return isVersionAbove77;
+    }
+
+    private void populateLicenseByModule(LicenseResponseDTO licenseResponseDTO, TipQALicenseInfo licenseInfo) {
+        licenseResponseDTO.setAc(licenseInfo.hasACLicense());
+        licenseResponseDTO.setAm(licenseInfo.hasAMLicense());
+        licenseResponseDTO.setCa(licenseInfo.hasCALicense());
+        licenseResponseDTO.setCh(licenseInfo.hasCHLicense());
+        licenseResponseDTO.setDm(licenseInfo.hasDMLicense());
+        licenseResponseDTO.setGt(licenseInfo.hasGTLicense());
+        licenseResponseDTO.setIp(licenseInfo.hasIPLicense());
+        licenseResponseDTO.setNc(licenseInfo.hasNCLicense());
+        licenseResponseDTO.setPs(licenseInfo.hasPSLicense());
+        licenseResponseDTO.setRi(licenseInfo.hasRILicense());
+        licenseResponseDTO.setSfe(licenseInfo.hasSFELicense());
+        licenseResponseDTO.setSn(licenseInfo.hasSNLicense());
+        licenseResponseDTO.setSpc(licenseInfo.hasSPCLicense());
+        licenseResponseDTO.setSpr(licenseInfo.hasSPRLicense());
+        licenseResponseDTO.setSr(licenseInfo.hasSRLicense());
+        licenseResponseDTO.setTi(licenseInfo.hasTILicense());
+        licenseResponseDTO.setTm(licenseInfo.hasTMLicense());
     }
 }

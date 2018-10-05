@@ -1,4 +1,4 @@
-// LINT_TAG 63126F86BDDE31A7E130AB1A25EB507F166028B85092C374B1FE380A2D30582A
+// LINT_TAG 7F5ADE1AFBC1541D39274374C9028041537B39BCE7CDB5D44EB9E4C31EBA6CB1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,7 +9,7 @@ package com.tiptech.tipqaweb.controller;
 import com.tiptech.tipqadatamodel.domain.NcType;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
-import com.tiptech.tipqadatamodel.dto.CreateMultiNcDTO;
+import com.tiptech.tipqaservices.dto.CreateMultiNcDTO;
 import com.tiptech.tipqadatamodel.dto.GetNcMultipleReceiverResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GetReceiverTracebilityRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcProcessReportTypeListResponseDTO;
@@ -1351,6 +1351,66 @@ public class NonconformanceController {
             if (req != null && req.validate()) {
 
                 ReportResponseDTO attachment = nonconformanceReportService.generateNcReport(req);
+
+                byte[] contents = attachment.getAttachment();
+
+                HttpHeaders headers = new HttpHeaders();
+                headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
+                String filename = attachment.getFilename();
+                headers.setContentDispositionFormData("attachment", filename);
+                headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
+                response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+            }
+
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            HttpHeaders headers = new HttpHeaders();
+            headers.setContentDispositionFormData("", "");
+            byte[] contents = new byte[0];
+            response = new ResponseEntity<>(contents, headers, HttpStatus.INTERNAL_SERVER_ERROR);
+            //response.setMessage("Service failed due to unexpected exception.");
+
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/nc/dailyActivityLog", consumes = MediaType.APPLICATION_FORM_URLENCODED_VALUE, method = RequestMethod.POST)
+    public ResponseEntity<byte[]> downloadDailyActivityReport(@ModelAttribute NcBaseDTO req) {
+        ResponseEntity<byte[]> response = null;
+        try {
+            if (req != null && req.validate()) {
+
+                ReportResponseDTO attachment = nonconformanceReportService.generateDailyActivityReport(req);
+
+                byte[] contents = attachment.getAttachment();
+
+                HttpHeaders headers = new HttpHeaders();
+                headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
+                String filename = attachment.getFilename();
+                headers.setContentDispositionFormData("attachment", filename);
+                headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
+                response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+            }
+
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            HttpHeaders headers = new HttpHeaders();
+            headers.setContentDispositionFormData("", "");
+            byte[] contents = new byte[0];
+            response = new ResponseEntity<>(contents, headers, HttpStatus.INTERNAL_SERVER_ERROR);
+            //response.setMessage("Service failed due to unexpected exception.");
+
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/nc/pareto", consumes = MediaType.APPLICATION_FORM_URLENCODED_VALUE, method = RequestMethod.POST)
+    public ResponseEntity<byte[]> downloadParetoReport(@ModelAttribute NcBaseDTO req) {
+        ResponseEntity<byte[]> response = null;
+        try {
+            if (req != null && req.validate()) {
+
+                ReportResponseDTO attachment = nonconformanceReportService.generateParetoReport(req);
 
                 byte[] contents = attachment.getAttachment();
 

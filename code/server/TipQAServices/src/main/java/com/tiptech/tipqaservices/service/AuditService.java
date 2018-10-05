@@ -1,4 +1,4 @@
-// LINT_TAG 9E0BE81025D05A882D371B3778ED9FF4994E6372C82A984CF7B8485136EC4D02
+// LINT_TAG 51B57ECF25B562B2AA6F10331550A314647930DC6EA2EC9845C0FD90D3ADC83D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -121,6 +121,8 @@ import com.tiptech.tipqaservices.dto.GetPartGroupResponseDTO;
 import com.tiptech.tipqaservices.dto.LocationCodeRequestDTO;
 import com.tiptech.tipqaservices.dto.LocationCodeResponseListDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
+import com.tiptech.tipqadatamodel.dto.QuerySpecificDTO;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.ReassignAuditRequestDTO;
 import com.tiptech.tipqaservices.dto.ReassignAuditResponseDTO;
 import com.tiptech.tipqaservices.dto.RecordLockingResponseDTO;
@@ -508,6 +510,86 @@ public class AuditService {
         return memoResponse;
     }
     
+    private void specialHandlingJoins(QueryOptionsDTO qOptions) {
+        List<String> joins = qOptions.getJoins();
+        List<QuerySpecificDTO> specs = qOptions.getSpecialRequests();
+
+        for(QuerySpecificDTO entry : specs) {
+
+            switch(entry.getName()) {
+                case "SHAND_COMMON_CRIT":
+                    if(!StringHelper.stringListHasSubstring(qOptions.getJoins(), "JOIN AM_RESULT ")) {
+                        String join = "LEFT JOIN AM_RESULT ON AM_RESULT.AMSN = AM_RECORD.AMSN AND AM_RESULT.BUSINESS_UNIT = AM_RECORD.BUSINESS_UNIT";
+                        joins.add(join);
+                    }
+                    break;
+                case "SHAND_SPECIFIC_CRIT":
+                    if(!StringHelper.stringListHasSubstring(qOptions.getJoins(), "JOIN AM_RESULT ")) {
+                        String join = "LEFT JOIN AM_RESULT ON AM_RESULT.AMSN = AM_RECORD.AMSN AND AM_RESULT.BUSINESS_UNIT = AM_RECORD.BUSINESS_UNIT";
+                        joins.add(join);
+                    }
+                    break;
+                default:
+                    break;
+            }
+        }
+    }
+    
+    private void specialHandling(QueryOptionsDTO qOptions) throws Throwable {
+        int critIdx = -1;
+        int specIdx = -1;
+        List<String> criteria = qOptions.getCriteria();
+        for(String crit : criteria) {
+            critIdx++;
+            if(!crit.contains("SHAND_")) {
+                continue;
+            }
+            specIdx++;
+            QuerySpecificDTO curr = qOptions.getSpecialRequests().get(specIdx);
+            StringBuilder sql = new StringBuilder(256);
+            if(!curr.isFirst()) {
+                sql.append(curr.getRelation());
+                sql.append(" ");
+            }
+            List<String> arrList = new ArrayList<>();
+            String key;
+            switch(crit) {
+                case "SHAND_COMMON_CRIT":
+                    arrList.add("Inserted");
+                    arrList.add("Process");
+                    arrList.add("Part Group");
+                    arrList.add("Commodity");
+                    arrList.add("Audit Type");
+                    key = "SPECLIST" + Integer.toString(specIdx);
+                    qOptions.getLists().put(key, arrList);
+                    sql.append( "(AM_RESULT.CRIT_TYPE IN ( :" + key + " ))");
+                    criteria.set(critIdx, sql.toString());
+                    break;
+                case "SHAND_SPECIFIC_CRIT":
+                    arrList.add("Specific");
+                    arrList.add("Additional");
+                    key = "SPECLIST" + Integer.toString(specIdx);
+                    qOptions.getLists().put(key, arrList);
+                    sql.append( "(AM_RESULT.CRIT_TYPE IN ( :" + key + " ))");
+                    criteria.set(critIdx, sql.toString());
+                    break;
+                default:
+                    logger.error("Unknown special handling request: " + crit);
+                    if ( "AND".equals(curr.getRelation()) ) {
+                        sql.append("(1 = 1)"); // don't cause AND to fail
+                    } else {
+                        sql.append("(1 <> 1)"); // don't cause OR to succeed
+                    }
+                    criteria.set(critIdx, sql.toString());
+                    break;
+            }
+        }
+        if(specIdx > -1) {
+            specialHandlingJoins(qOptions);
+        }
+
+    }
+    
     public AuditListResponseDTO queryAuditList(QueryRequestDTO req) throws Throwable {
         AuditListResponseDTO response = new AuditListResponseDTO();
         
@@ -521,6 +603,11 @@ public class AuditService {
         List<String> businessUnitList = businessUnitService.getAmListOfCBUAndMBU();
          
         QueryOptionsDTO qOptions = queryService.processQuery(req.getQueryType(), req.getConditions());
+        
+        
+        if(!qOptions.getSpecialRequests().isEmpty()) {
+            specialHandling(qOptions);
+        }
         
         List<AuditListResultDTO> tempList = auditDAO.getAuditList(userInfo.getSuppliers(), businessUnitList, auditTypesToView, qOptions, req.getrStatus());
         List<AuditListResultDTO> resultList = new ArrayList<>();
@@ -1108,10 +1195,12 @@ public class AuditService {
                             int value3 = c1.getAmResult().getCritCode().compareTo(c2.getAmResult().getCritCode());
                             if (value3 == 0) {
                                 return (new Long(c1.getAmResult().getCritSn()).compareTo(new Long(c2.getAmResult().getCritSn())));
-                            } else
-                                return value3;                
-                        } else
+                            } else {
+                                return value3;
+                            }
+                        } else {
                             return value2;
+                        }
                     }
                     return value1;
                 }

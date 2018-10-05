@@ -4,9 +4,9 @@
  * To change this template file, choose Tools | Templates
  * and open the template in the editor.
  */
-package com.tiptech.tipqadatamodel.dto;
+package com.tiptech.tipqaservices.dto;
 
-import com.tiptech.tipqaservices.dto.NonconformanceDTO;
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import java.util.List;
 
 /**

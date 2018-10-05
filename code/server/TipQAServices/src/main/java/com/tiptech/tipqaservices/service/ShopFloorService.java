@@ -1,4 +1,4 @@
-// LINT_TAG 6F99B2CCCC059BDA43881B7F25A5C895F00EB93E20B5D3E9DCD51F2FA42E763
+// LINT_TAG 5B53FD8A2E2F8D6EB93D2993A64E9842A20001853528810AF2E744B5A5C0702B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -88,6 +88,7 @@ import com.tiptech.tipqadatamodel.dto.RouteCodeTemplateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SFEClockOnValidationsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SFEInstructionConcatenatedDTO;
 import com.tiptech.tipqadatamodel.dto.SFEWitnessTransSaveRequestDTO;
+import com.tiptech.tipqaservices.dto.SfeClockOnOffResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SnTransactionsDTO;
 import com.tiptech.tipqadatamodel.dto.SnTransactionsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SpecificInstructionQueryResponseDTO;
@@ -757,8 +758,8 @@ public class ShopFloorService {
         return response;
     }
 
-    public BaseDTO saveDataWhenClockOnClockOffRecord ( SaveDataClockOnClockOffRequestDTO request ) throws Exception {
-        BaseDTO response = new BaseDTO();
+    public SfeClockOnOffResponseDTO saveDataWhenClockOnClockOffRecord ( SaveDataClockOnClockOffRequestDTO request ) throws Exception {
+        SfeClockOnOffResponseDTO response = new SfeClockOnOffResponseDTO();
         
         boolean isSuccessWoSteps = false;
         
@@ -789,19 +790,23 @@ public class ShopFloorService {
             }
             
             sfeClockDAO.saveSfeClockRecord(newClock);
-            
+            response.setSuccess(true);
             UpdateWorkOrderOperationStepsRequestDTO stepRec = request.getgWorkOrderStep();
             if(request.getSfeClock().getTransactType().equals("I") && stepRec != null && "W".equals(stepRec.getOperationStatus()) ){
                 stepRec.setOperationStatus("S");
                 isSuccessWoSteps = workOrderDAO.startOperationStep(stepRec, session);
                 if ( isSuccessWoSteps ) {
+                    response.setClockedOnOperationStatusChanged(isSuccessWoSteps);
+                    response.setClockedOnOperationStatus(stepRec.getOperationStatus());
+                    response.setClockedOnOperation(request.getSfeClock().getOperationCode());
                     GWorkOrders record = woStatusDAO.getWorkOrderStatusRecord(stepRec.getWorkOrder(), stepRec.getBusinessUnit());
                     if ( !isNull( record ) && record.getWorkOrderStatus().equals( "REL" ) ) {
                         record.setWorkOrderStatus( "WIP" );
                         session.update(record);
+                        response.setClockedOnOperationWorkOrder(record.getWorkOrder());
                     }
                 }
-                
+                tx.commit();
                 if ( !isSuccessWoSteps ) {
                     response.setMessage( PropertyUtil.getString("SAVE_FAILED"));
                 }

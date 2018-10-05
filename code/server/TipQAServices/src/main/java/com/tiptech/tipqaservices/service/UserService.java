@@ -1,4 +1,4 @@
-// LINT_TAG 249ABA4912C61F0B8D223400F2BA9183028A1B5AEB8A7E168139588B351988C7
+// LINT_TAG C37E254DD6E6D475E17F539671E4E9312F3B6541E3647776B06623AB441DF320
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -71,7 +71,6 @@ import java.util.Arrays;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.HashSet;
-import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 import static java.util.Objects.isNull;
@@ -360,7 +359,7 @@ public class UserService {
             logger.debug("License response message: " + resp);
 //            return userLoginResponseDTO;
         }
-
+        userLoginResponseDTO.setLicenseInfo(licenseResponseDTO);
         BusinessUnitDTO businessUnitDTO = new BusinessUnitDTO();
         if (isNull(gBusinessUnit)) {
             throw new IllegalArgumentException(DebugUtility.objToString(gBusinessUnit, GBusinessUnit.class));

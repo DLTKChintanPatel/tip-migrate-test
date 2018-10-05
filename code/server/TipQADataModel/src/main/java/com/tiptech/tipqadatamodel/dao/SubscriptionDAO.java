@@ -1,4 +1,4 @@
-// LINT_TAG DD8097431240A4E555A27C1A7434EC59668D13D10B4C5EFB3471EEA09B31A2D3
+// LINT_TAG 86391F39A966232B04B47C9CEAE7C5CB5454D1C0248B710E3B077F90F7C77EA6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,6 +6,7 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.GSubscriptionIdent;
 import com.tiptech.tipqadatamodel.domain.NcSubscriptionRelation;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.NcSubscriptionDeleteRequestDTO;
@@ -190,6 +191,68 @@ public class SubscriptionDAO extends BaseDAO {
             throw e;
         }
         return response;
+    }
+    
+    public List<GSubscriptionIdent> getSubscriptionIdents(String subscriptionIdent, String subscriptionDesc, String rStatus, List<String> businessUnitList) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GSubscriptionIdent.class);
+        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        
+        if(!StringHelper.isNullorEmpty(subscriptionIdent)) {
+            if(subscriptionIdent.contains("%") || subscriptionIdent.contains("_")) {
+                cr.add(Restrictions.like("subscriptionIdent", subscriptionIdent));
+            } else {
+                cr.add(Restrictions.eq("subscriptionIdent", subscriptionIdent));
+            }
+        }
+        
+        if(!StringHelper.isNullorEmpty(subscriptionDesc)) {
+            if(subscriptionDesc.contains("%") || subscriptionDesc.contains("_")) {
+                cr.add(Restrictions.like("subscriptionDesc", subscriptionDesc));
+            } else {
+                cr.add(Restrictions.eq("subscriptionDesc", subscriptionDesc));
+            }
+        }
+        
+        if(!StringHelper.isNullorEmpty(rStatus)) {
+            cr.add(Restrictions.eq("RStatus", rStatus));
+        }
+        
+        List<GSubscriptionIdent> response = cr.list();
+        return response;
+    }
+    
+    public GSubscriptionIdent getSubscriptionIdentifierBySubscriptionIdent( List<String> businessUnitList, String subscriptionIdent) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GSubscriptionIdent.class);
+        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        cr.add(Restrictions.eq("subscriptionIdent", subscriptionIdent));
+        GSubscriptionIdent response = (GSubscriptionIdent) cr.uniqueResult();
+        return response;
+    }
+    
+    public GSubscriptionIdent saveOrUpdateSubscriptionIdentRecord(GSubscriptionIdent record, boolean isNew) throws Exception{
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+            if(isNew){
+                session.save(record);
+            } else {
+                session.update(record);
+            }
+            tx.commit();
+            session.close();
+        } catch (Exception e) {
+            if ( tx != null ) {
+                tx.rollback();
+            }
+            throw e;
+        } finally {
+            session.close();
+        }
+        return record;
     }
 }
 

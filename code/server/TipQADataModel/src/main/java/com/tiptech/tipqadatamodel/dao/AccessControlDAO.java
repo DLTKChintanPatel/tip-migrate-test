@@ -1,4 +1,4 @@
-// LINT_TAG 72E13C2A627AFDA87E15EE8B8D53C1591E3974B1C734A797289F22B898687709
+// LINT_TAG A5F2668B37696C2CA7362880379D01B16A1DC2E3403CF131585EAD0A0BE361D9
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcIdSupplierRel;
@@ -982,6 +982,34 @@ public class AccessControlDAO extends BaseDAO {
         return acPersonnelTitle;
     }
     
+    public List<AcPersonnelTitle> getPersonnelTitles(String personnelTitle, String personnelTitleDesc, String rStatus, List<String> businessUnitList) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(AcPersonnelTitle.class);
+        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        if(!StringHelper.isNullorEmpty(personnelTitle)) {
+            if(personnelTitle.contains("%") || personnelTitle.contains("_")) {
+                cr.add(Restrictions.like("personnelTitle", personnelTitle));
+            } else {
+                cr.add(Restrictions.eq("personnelTitle", personnelTitle));
+            }
+        }
+
+        if(!StringHelper.isNullorEmpty(personnelTitleDesc)) {
+            if(personnelTitleDesc.contains("%") || personnelTitleDesc.contains("_")) {
+                cr.add(Restrictions.like("personnelTitleDesc", personnelTitleDesc));
+            } else {
+                cr.add(Restrictions.eq("personnelTitleDesc", personnelTitleDesc));
+            }
+        }
+
+        if(!StringHelper.isNullorEmpty(rStatus)) {
+            cr.add(Restrictions.eq("RStatus", rStatus));
+        }
+        
+        List<AcPersonnelTitle> acPersonnelTitle = cr.list();
+        return acPersonnelTitle;
+    }
+    
     public GDepartments getDepartmentByDepartmentNumber(String deptNumber,  List<String> businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GDepartments.class);
@@ -998,6 +1026,35 @@ public class AccessControlDAO extends BaseDAO {
         cr.add(Restrictions.in("businessUnit", businessUnit));
         TmWorkShift tmWorkShift = (TmWorkShift) cr.uniqueResult();
         return tmWorkShift;
+    }
+    
+    public List<TmWorkShift> getTmWorkShifts(String workShift, String workShiftDesc, String rStatus, List<String> businessUnitList) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(TmWorkShift.class);
+        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        
+        if(!StringHelper.isNullorEmpty(workShift)) {
+            if(workShift.contains("%") || workShift.contains("_")) {
+                cr.add(Restrictions.like("workShift", workShift));
+            } else {
+                cr.add(Restrictions.eq("workShift", workShift));
+            }
+        }
+        
+        if(!StringHelper.isNullorEmpty(workShiftDesc)) {
+            if(workShiftDesc.contains("%") || workShiftDesc.contains("_")) {
+                cr.add(Restrictions.like("workShiftDesc", workShiftDesc));
+            } else {
+                cr.add(Restrictions.eq("workShiftDesc", workShiftDesc));
+            }
+        }
+        
+        if(!StringHelper.isNullorEmpty(rStatus)) {
+            cr.add(Restrictions.eq("RStatus", rStatus));
+        }
+        
+        List<TmWorkShift> tmWorkShifts = cr.list();
+        return tmWorkShifts;
     }
     
     public List<AcIdsBumAudit> getCurrentBusinessUnitAuditTrail(String loginid, String businessUnit) {
@@ -1188,4 +1245,64 @@ public class AccessControlDAO extends BaseDAO {
                 throw new IllegalArgumentException();
         }
     }
+    
+    public TmWorkShift saveOrUpdateWorkShiftRecord(TmWorkShift record, boolean isNew) throws Exception{
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+            if(isNew){
+                session.save(record);
+            } else {
+                session.update(record);
+            }
+            tx.commit();
+            session.close();
+        } catch (Exception e) {
+            if ( tx != null ) {
+                tx.rollback();
+            }
+            throw e;
+        } finally {
+            session.close();
+        }
+        return record;
+    }
+
+    public void saveOrUpdateTitleOccupationData(
+            Long acPersonnelTitlePk,
+            String personnelTitle,
+            String personnelTitleDesc,
+            String rStatus,
+            String businessUnit) throws Exception {
+        AcPersonnelTitle acPersonnelTitle = new AcPersonnelTitle();
+
+        if (acPersonnelTitlePk != null) {
+            acPersonnelTitle.setAcPersonnelTitlePk(acPersonnelTitlePk);
+        }
+        acPersonnelTitle.setPersonnelTitle(personnelTitle);
+        acPersonnelTitle.setPersonnelTitleDesc(personnelTitleDesc);
+        acPersonnelTitle.setRStatus(rStatus);
+        acPersonnelTitle.setBusinessUnit(businessUnit);
+
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+            session.saveOrUpdate(acPersonnelTitle);
+            tx.commit();
+            session.close();
+        } catch (IllegalArgumentException e) {
+            tx.rollback();
+            session.close();
+            Exception exception = new Exception(e);
+            throw exception;
+        } finally {
+            session.close();
+        }
+
+    }
+    
 }

@@ -1,4 +1,4 @@
-// LINT_TAG C234D381E3D1A909D9131B813432768820CD61CF9F676396F2C108BAFEBB104C
+// LINT_TAG AA3B176AF89CEA30DE704B22082A65598B62730334E726221CE7728683A911D6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -14,6 +14,7 @@ import com.tiptech.tipqadatamodel.dao.GCauseCodesDAO;
 import com.tiptech.tipqadatamodel.dao.LocationDAO;
 import com.tiptech.tipqadatamodel.dao.NcProcessReportDAO;
 import com.tiptech.tipqadatamodel.dao.NcTypeDAO;
+import com.tiptech.tipqadatamodel.dao.NonconformanceGeneralDAO;
 import com.tiptech.tipqadatamodel.dao.NcTypeRptTypeRelDAO;
 import com.tiptech.tipqadatamodel.domain.CaType;
 import com.tiptech.tipqadatamodel.domain.GApprGroups;
@@ -22,6 +23,9 @@ import com.tiptech.tipqadatamodel.domain.GDefectCodes;
 import com.tiptech.tipqadatamodel.domain.GDispCodes;
 import com.tiptech.tipqadatamodel.domain.GLocationCodes;
 import com.tiptech.tipqadatamodel.domain.NcApprovals;
+import com.tiptech.tipqadatamodel.domain.NcTaskPlanTemplateUpper;
+import com.tiptech.tipqadatamodel.domain.NcTypeTaskPlanTemplate;
+import com.tiptech.tipqadatamodel.dto.TaskPlanTemplateForNcTypeDTO;
 import com.tiptech.tipqadatamodel.domain.NcProcessReport;
 import com.tiptech.tipqadatamodel.domain.NcTypDefCdRel;
 import com.tiptech.tipqadatamodel.domain.NcTypDisCdRel;
@@ -43,6 +47,9 @@ import com.tiptech.tipqaservices.dto.CreateUpdateDeleteNcTypeToDefectCodeRequest
 import com.tiptech.tipqaservices.dto.CreateUpdateDeleteNcTypeToDispCodeRequestDTO;
 import com.tiptech.tipqaservices.dto.GetApprovalGroupByNcTypeListRequestDTO;
 import com.tiptech.tipqaservices.dto.GetDispositionCodeListResponseDTO;
+import com.tiptech.tipqaservices.dto.GetTaskPlanTemplateListForNcTypeRequestDTO;
+import com.tiptech.tipqaservices.dto.GetTaskPlanTemplateListForNcTypeResponseDTO;
+import com.tiptech.tipqaservices.dto.UpdateTaskPlanTemplateListForNcTypeRequestDTO;
 import com.tiptech.tipqaservices.dto.GetNcProcessReportListResponseDTO;
 import com.tiptech.tipqaservices.dto.GetNcTypeToCauseCodeListResponseDTO;
 import com.tiptech.tipqaservices.dto.GetNcTypeToDefectCodeListResponseDTO;
@@ -50,8 +57,8 @@ import com.tiptech.tipqaservices.dto.GetNcTypeToDispCodeListResponseDTO;
 import com.tiptech.tipqaservices.dto.NcBaseDTO;
 import com.tiptech.tipqaservices.dto.NcTypeHistoryListResponseDTO;
 import com.tiptech.tipqaservices.dto.NcTypeRequestDTO;
+import com.tiptech.tipqaservices.dto.UpdateTaskPlanTemplateListForNcTypeResponseDTO;
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
@@ -59,7 +66,6 @@ import static java.util.Objects.isNull;
 import java.util.Set;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import static org.exolab.castor.xml.DescriptorType.element;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
@@ -92,6 +98,9 @@ public class NcTypeService {
     
     @Autowired
     private GApprovalGroupsDAO gApprovalGroupsDAO;
+    
+    @Autowired
+    private NonconformanceGeneralDAO nonconformanceGeneralDAO;
     
     @Autowired
     private DateUtils dateUtils;
@@ -237,6 +246,94 @@ public class NcTypeService {
         }
         return isRelationExist;
     }
+    
+    public GetTaskPlanTemplateListForNcTypeResponseDTO getTaskPlanTemplateListForNcType(GetTaskPlanTemplateListForNcTypeRequestDTO aRequest){
+        GetTaskPlanTemplateListForNcTypeResponseDTO response = new GetTaskPlanTemplateListForNcTypeResponseDTO();
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(aRequest.getBusinessUnit());
+        List<TaskPlanTemplateForNcTypeDTO> taskPlanTemplateList =
+                ncTypeDAO.getTaskPlanTemplateListForNcType(aRequest.getNcType(), businessUnitList);
+        for(TaskPlanTemplateForNcTypeDTO taskPlanTemplate : taskPlanTemplateList) {
+            taskPlanTemplate.setIsEdited("F");
+            taskPlanTemplate.setIsNew("F");
+            taskPlanTemplate.setIsDelete("F");
+        }
+        response.setTaskPlanTemplateList(taskPlanTemplateList);
+        return response;
+    }
+    
+    public UpdateTaskPlanTemplateListForNcTypeResponseDTO updateTaskPlanTemplateListForNcType(UpdateTaskPlanTemplateListForNcTypeRequestDTO request)throws Exception{
+        UpdateTaskPlanTemplateListForNcTypeResponseDTO response = new UpdateTaskPlanTemplateListForNcTypeResponseDTO();
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        List<TaskPlanTemplateForNcTypeDTO> taskPlanTemplateList =  request.getTaskPlanTemplateList();
+        for(int i = 0; i < taskPlanTemplateList.size(); i++) {
+            TaskPlanTemplateForNcTypeDTO element = taskPlanTemplateList.get(i);
+            if(!"T".equals(element.getIsDelete()) && ( "T".equals(element.getIsNew()) || "T".equals(element.getIsEdited()))){
+                if (isNullorEmpty(element.getDisposition()) || element.getDisposition().contains("%") || element.getDisposition().contains("_")) {
+                    response.setMessage("INVALID_DISPOSITION");
+                    response.setErrorIndex((long)i);
+                    return response;
+                }
+                GDispCodes gDispCodes = dispositionCodesDAO.getDisposition(element.getDisposition(), businessUnitList);
+                boolean dispCodeExist = !isNull(gDispCodes) && "A".equals(gDispCodes.getRStatus());
+                if (!dispCodeExist) {
+                    response.setMessage("INVALID_DISPOSITION");
+                    response.setErrorIndex((long)i);
+                    return response;
+                }
+                if (isNullorEmpty(element.getTemplateName()) || element.getTemplateName().contains("%") || element.getTemplateName().contains("_")) {
+                    response.setMessage("INVALID_TASK_PLAN_TEMPLATE");
+                    response.setErrorIndex((long)i);
+                    return response;
+                }
+                List<NcTaskPlanTemplateUpper> taskPlanTemplateRecord = nonconformanceGeneralDAO.getTemplateNameList(element.getTemplateName(), null, businessUnitList);
+                boolean apprExist = !taskPlanTemplateRecord.isEmpty();
+                if (!apprExist) {
+                    response.setMessage("INVALID_TASK_PLAN_TEMPLATE");
+                    response.setErrorIndex((long)i);
+                    return response;
+                }
+                
+                if("T".equals(element.getIsNew())) {
+                    boolean relationExist = isTaskPlanTemplateRelationExist(element.getNcType(),element.getBusinessUnit(), element.getDisposition(), element.getTemplateName(), response);
+                    if(relationExist){
+                        response.setErrorIndex((long)i);
+                        return response;
+                    }
+                }
+            }
+        }
+        
+        for(TaskPlanTemplateForNcTypeDTO element: taskPlanTemplateList){
+            if(!isNullorEmpty(element.getIsDelete()) && "T".equals(element.getIsDelete())){
+                ncTypeDAO.deleteTaskPlanTemplateRelation(element);
+            }
+            else if(!isNullorEmpty(element.getIsNew()) && "T".equals(element.getIsNew())){
+                element.setDateModified(dateUtils.getCurrentDBDate());
+                element.setWhoModified(userInfo.getLoginId());
+                ncTypeDAO.updateSaveTaskPlanTemplateRelation(element, true);
+            }
+            else{
+                if(!isNullorEmpty(element.getIsEdited()) && "T".equals(element.getIsEdited())){
+                    element.setDateModified(dateUtils.getCurrentDBDate());
+                    element.setWhoModified(userInfo.getLoginId());
+                    ncTypeDAO.updateSaveTaskPlanTemplateRelation(element, false);
+                }
+            }
+        }
+        
+        return response;
+    }
+    
+    private boolean isTaskPlanTemplateRelationExist(String ncType, String businessUnit, String disposition, String templateName, BaseDTO response){
+        boolean isRelationExist = false;
+        NcTypeTaskPlanTemplate result = ncTypeDAO.getTaskPlanTemplateRelationByNcTypeDispositionAndTemplateName(ncType, businessUnit,  disposition,  templateName);
+        if(result != null){
+            isRelationExist = true;
+            response.setMessage("DUPLICATE_RECORD");
+        }
+        return isRelationExist;
+    }
+    
     
     public GetDispositionCodeListResponseDTO getDispositionCodeListForNcType(NcTypeRequestDTO request){
         GetDispositionCodeListResponseDTO response = new GetDispositionCodeListResponseDTO();

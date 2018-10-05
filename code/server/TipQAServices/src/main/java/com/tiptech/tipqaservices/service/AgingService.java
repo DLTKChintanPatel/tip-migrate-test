@@ -1,3 +1,4 @@
+// LINT_TAG A1B71C1323D053C3924C84D2F17871A68279AE4ADE3A136A8A5F86679AF04100
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -10,7 +11,6 @@ import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.util.Date;
 import java.util.Objects;
-import static java.util.Objects.isNull;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
@@ -56,10 +56,10 @@ public class AgingService {
     }
     
     public long calcAgingDelay(Date aPrevActionDate, Date anActionDate, String businessUnit) {
-        if (isNull(aPrevActionDate) || isNull(anActionDate) || anActionDate.equals(aPrevActionDate)) {
+        if (Objects.isNull(aPrevActionDate) || Objects.isNull(anActionDate) || anActionDate.equals(aPrevActionDate)) {
             return 0;
         }
-
-        return agingDAO.getAgingDelayMinutes(anActionDate, aPrevActionDate, businessUnit);
+        int delayInMin = dateUtils.getWorkingTimeBetweenTheDates(aPrevActionDate, anActionDate, businessUnit);
+        return new Long(delayInMin);
     }
 }

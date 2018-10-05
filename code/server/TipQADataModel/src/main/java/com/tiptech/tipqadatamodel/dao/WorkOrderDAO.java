@@ -1,4 +1,4 @@
-// LINT_TAG D56F60E305605288D075FA98F0815758DA46A2C740ABA795376C59B566508B63
+// LINT_TAG 56BDCA4BC48D70716C930D978C3F480CD7A71E42A657D298DBC9553F8F5CD3AF
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
@@ -712,7 +712,8 @@ public class WorkOrderDAO extends BaseDAO {
         sb.append("          AND (NONCONFORM.NC_STATUS <> 'VD')\n");
         sb.append("          AND (NONCONFORM.MOD_LINK_FROM = 'NC')) AS OPEN_FAILCHAIN_NC_COUNT, \n");
         sb.append("          G_OPERATION_EXT.REQ_SFE_WITNESS, \n" );
-        sb.append("          G_OPERATION.G_OPERATION_PK \n" );
+        sb.append("          G_OPERATION.G_OPERATION_PK, \n" );
+        sb.append("          G_OPERATION_HIST.PREVENT_IF_PRIOR_INCOMPLETE \n" );
         sb.append("FROM G_WORK_ORDER_OPERATION_STEPS G_WORK_ORDER_OPERATION_STEPS \n");
         sb.append("LEFT JOIN G_OPERATION_HIST G_OPERATION_HIST ON (G_WORK_ORDER_OPERATION_STEPS.OPERATION_CODE = G_OPERATION_HIST.OPERATION_CODE)\n");
         sb.append("      AND (G_WORK_ORDER_OPERATION_STEPS.OPCODE_REVISION = G_OPERATION_HIST.REVISION)\n");
@@ -1293,7 +1294,7 @@ public class WorkOrderDAO extends BaseDAO {
 
         StringBuilder sb = new StringBuilder(2048);
       
-        sb.append(" SELECT G_WORK_ORDER_OPERATION_STEPS.*, G_OPERATION_HIST.OPERATION_DESC \n");
+        sb.append(" SELECT G_WORK_ORDER_OPERATION_STEPS.*, G_OPERATION_HIST.OPERATION_DESC, G_OPERATION_HIST.PREVENT_IF_PRIOR_INCOMPLETE \n");
         sb.append(" FROM G_WORK_ORDER_OPERATION_STEPS \n ");
         sb.append(" LEFT JOIN G_OPERATION_HIST \n ");
         sb.append(" ON     (G_WORK_ORDER_OPERATION_STEPS.OPERATION_CODE = \n ");
@@ -1384,7 +1385,7 @@ public class WorkOrderDAO extends BaseDAO {
         }
     }
     
-    public List<GWorkOrderType> getWorkOrderTypeList(String workOrderType, String workOrderTypeDesc, String autoAssignSerialNumbers, String suppressAutoCreateTc, String rStatus, List<String> businessUnits){
+    public List<GWorkOrderType> getWorkOrderTypeList(String workOrderType, String workOrderTypeDesc, String autoAssignSerialNumbers, String suppressAutoCreateTc, String rStatus, String updateUidOnReassign, List<String> businessUnits){
         Session session = sessionFactory.getCurrentSession();
         
         Criteria cr = session.createCriteria(GWorkOrderType.class);
@@ -1413,6 +1414,9 @@ public class WorkOrderDAO extends BaseDAO {
         }
         if(!StringHelper.isNullorEmpty(suppressAutoCreateTc)){
             cr.add(Restrictions.eq("suppressAutoCreateTc", suppressAutoCreateTc));
+        }
+        if(!StringHelper.isNullorEmpty(updateUidOnReassign)){
+            cr.add(Restrictions.eq("updateUidOnReassign", updateUidOnReassign));
         }
         cr.add(Restrictions.in("businessUnit", businessUnits));
         List<GWorkOrderType> response = cr.list();

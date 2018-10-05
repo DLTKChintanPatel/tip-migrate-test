@@ -1,4 +1,4 @@
-// LINT_TAG B27832FF2486F12C07EA4C01451C119EF2BEC8435CFC5571F54D28371604FCD
+// LINT_TAG D1D85F8FD8C41C80BE9BF3603CDE83154B178089CADB9CDA269140CCE6126EDA
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -41,6 +41,7 @@ import com.tiptech.tipqaservices.dto.SecurityGroupAllBusinessUnitsRequestDTO;
 import com.tiptech.tipqaservices.dto.SecurityGroupAuditTrailResponseDTO;
 import com.tiptech.tipqaservices.dto.SuccessDTO;
 import com.tiptech.tipqaservices.service.AccessControlService;
+import static com.tiptech.tipqaweb.controller.AccessController.logger;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;

@@ -1,3 +1,4 @@
+// LINT_TAG 8DF00A6A46C0885633EF427148438276EC0D8E7E0C79A2B16C95020F8862C618
 
 /*
  * To change this license header, choose License Headers in Project Properties.
@@ -6,10 +7,8 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
-import com.tiptech.tipqadatamodel.domain.Correct;
 import com.tiptech.tipqadatamodel.domain.GWorkDays;
 import com.tiptech.tipqadatamodel.util.DateUtils;
-import java.math.BigDecimal;
 import java.util.Date;
 import java.util.List;
 import org.hibernate.Criteria;
@@ -38,7 +37,7 @@ public class GWorkDaysDAO {
         char ch = 'T';
         String value = Character.toString(ch);
         Session session = sessionFactory.getCurrentSession();
-        Criteria dt = session.createCriteria(com.tiptech.tipqadatamodel.domain.GWorkDays.class);
+        Criteria dt = session.createCriteria(GWorkDays.class);
         dt.add(Restrictions.eq("businessUnit", businessUnit));
         dt.add(Restrictions.eq("workDay", value));
         if(escNotifyNew < 0){
@@ -55,9 +54,9 @@ public class GWorkDaysDAO {
      }
  
     public long getNoOfWorkDays(Date startDate, Date endDate, String businessUnit){
-       if (startDate == null || endDate == null)
+       if (startDate == null || endDate == null) {
             return 0L;
-
+       }
         Date sDate = DateUtils.truncate(startDate);
         Date eDate = DateUtils.truncate(endDate);
         StringBuilder sb = new StringBuilder(1024);
@@ -92,5 +91,90 @@ public class GWorkDaysDAO {
         }
         return count;
     }
- 
+    
+    /**
+     * This method returns the total number of work hours on a given date in a business unit.
+     * 
+     * @param dateWithoutTime
+     * @param dayOfWeek
+     * @param businessUnit
+     * @return total hours on a work day or 0 if the day is not a work day.
+     */
+    public int checkWorkDayAndGetGAgeHoursForDate(Date dateWithoutTime, int dayOfWeek, String businessUnit) {
+        StringBuilder sb = new StringBuilder(1024);
+        sb.append(" SELECT HRS ");
+        sb.append(" FROM G_AGE_HOURS GAH, G_WORK_DAYS GWD ");
+        sb.append(" WHERE ");
+        sb.append(" GWD.WORK_DAY = 'T' ");
+        sb.append(" AND GWD.CALENDAR_DATE = :DATEVALUE ");
+        sb.append(" AND GWD.BUSINESS_UNIT = :BUSINESS_UNIT ");
+        sb.append(" AND GWD.BUSINESS_UNIT = GAH.BUSINESS_UNIT ");
+        sb.append(" AND GAH.DOW = :DAYOFWEEK ");
+
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sb.toString());
+        query.setParameter("BUSINESS_UNIT", businessUnit);
+        query.setParameter("DATEVALUE", dateWithoutTime);
+        query.setParameter("DAYOFWEEK", dayOfWeek);
+
+        Object result = query.uniqueResult();
+        int totalWorkingHoursForTheDay = 0;
+        if (result != null) {
+            totalWorkingHoursForTheDay = Integer.parseInt(result.toString());
+        }
+        return totalWorkingHoursForTheDay;
+    }
+
+    /**
+     * This method determines the number of work hours within a given hour range
+     * on a given day.
+     * 
+     * @param dateWithoutTime
+     * @param dayOfWeek
+     * @param businessUnit
+     * @param workHoursToCheck
+     * @return total hours within the given array of hours or 0 if the day is not a work day
+     */
+    public int getNumberOfWorkHoursInAWorkDay(
+            Date dateWithoutTime,
+            int dayofWeek,
+            String businessUnit,
+            Object[] workHoursToCheck) {
+
+        int workingHours = 0;
+        if (workHoursToCheck != null && workHoursToCheck.length > 0) {
+            StringBuilder sb = new StringBuilder(1024);
+            sb.append(" SELECT ( \n");
+            for (int i = 0; i < workHoursToCheck.length; i++) {
+                if (i != 0) {
+                    sb.append(" + ");
+                }
+                sb.append(" (CASE WHEN ");
+                sb.append(workHoursToCheck[i]);
+                sb.append(" = 'T' THEN 1 ELSE 0 END)");
+            }
+
+            sb.append("\n ) AS SUM_OF_WORK_HOURS ");
+            sb.append(" FROM G_AGE_HOURS GAH, G_WORK_DAYS GWD ");
+            sb.append("\n WHERE ");
+            sb.append(" GWD.WORK_DAY = 'T' ");
+            sb.append(" AND GWD.CALENDAR_DATE = :DATEVALUE ");
+            sb.append(" AND GWD.BUSINESS_UNIT = :BUSINESS_UNIT ");
+            sb.append(" AND GWD.BUSINESS_UNIT = GAH.BUSINESS_UNIT ");
+            sb.append(" AND GAH.DOW = :DAYOFWEEK ");
+
+            Session session = sessionFactory.getCurrentSession();
+            SQLQuery query = session.createSQLQuery(sb.toString());
+            query.setParameter("BUSINESS_UNIT", businessUnit);
+            query.setParameter("DATEVALUE", dateWithoutTime);
+            query.setParameter("DAYOFWEEK", dayofWeek);
+
+            Object result = query.uniqueResult();
+            if (result != null) {
+                workingHours = Integer.parseInt(result.toString());
+            }
+        }
+
+        return workingHours;
+    }
 }

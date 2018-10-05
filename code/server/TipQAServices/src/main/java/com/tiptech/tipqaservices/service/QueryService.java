@@ -1,4 +1,4 @@
-// LINT_TAG 3E9BF80C608EFA3DC1DC624374AA635145BDED556BF91A926E9AB954D226B547
+// LINT_TAG D16EFF5CD9E699CB0D34C3089270C86C9604C52E8F4E0514A27060C348EBD5B5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -431,8 +431,6 @@ public class QueryService {
     private int processCriteria(QueryOptionsDTO dto, QueryCriteria crit, JoinManager joins, int varCnt, String queryType,
             Date today, String relation, boolean isFirst) throws Throwable {
         logger.debug("process.columnValue: " + crit.getColumnValue());
-
-        DateFormat df = new SimpleDateFormat("MM/dd/yyyy");
 
         List<String> criteria = dto.getCriteria();
         Map<String, List> variables = dto.getLists();

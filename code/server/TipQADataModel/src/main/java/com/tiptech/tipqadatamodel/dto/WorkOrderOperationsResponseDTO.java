@@ -1,4 +1,4 @@
-// LINT_TAG 55D76816F977F2DE42B1E87AFAA8E0F903238C17BAFAB4E8836678FEAE61C1DF
+// LINT_TAG 54FF75DD0A77A45F1D62FEB21DFD33F9DB9EE1B15C6362A502095CC4AFA553BA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -77,6 +77,7 @@ public class WorkOrderOperationsResponseDTO {
     private long GOperationPk;
     private Map<String, OperationCustomElement> customDataSegments;
     private long minStepSn;
+    private String preventIfPriorInComplete;
     
     public WorkOrderOperationsResponseDTO () {
 
@@ -132,6 +133,7 @@ public class WorkOrderOperationsResponseDTO {
         this.openFailchainNcCount = ( element[46] != null ) ? new BigDecimal( ( (Number) element[46] ).toString() ) : BigDecimal.ZERO;
         this.reqSfeWitness = ( element[47] == null ) ? "N" : (String) element[47];
         this.GOperationPk = ( element[48] != null ) ? ( (BigDecimal) element[48] ).longValue() : 0;
+        this.preventIfPriorInComplete = ((element[49] != null) ? ((String)element[49]) : "F");
     }
 
     public long getGWorkOrderOperStepsPk () {
@@ -556,6 +558,14 @@ public class WorkOrderOperationsResponseDTO {
 
     public void setMinStepSn(long minStepSn) {
         this.minStepSn = minStepSn;
+    }
+
+    public String getPreventIfPriorInComplete() {
+        return preventIfPriorInComplete;
+    }
+
+    public void setPreventIfPriorInComplete(String preventIfPriorInComplete) {
+        this.preventIfPriorInComplete = preventIfPriorInComplete;
     }
 
 }
