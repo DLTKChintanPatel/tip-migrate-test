@@ -1,4 +1,4 @@
-// LINT_TAG CBBDE1CBEB30578AE0084B68DB83EBD95259648A087462B84D97C24C21C29850
+// LINT_TAG D92AF4E00210F0A356302670D567B61444D874FB93B0F008A38B086D0487FF6E
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../components.controller';
@@ -121,6 +121,7 @@ class LoginIdController extends ComponentController {
         this.deletedCountryCodeList = [];
         this.domain.loginIdCountryCodeGridData = [];
         this.domain.isCreatingNew = true;
+        this.domain.isEditMode = true;
         this.$state.go("app.accesscontrol.loginid.loginiddetails");
     }
 
@@ -147,7 +148,7 @@ class LoginIdController extends ComponentController {
             printPartCostValue : false,
             allowBuAccessValue : true,
             webAdministratorValue : false,
-            mdAccess: false
+            mdAccessValue: false
         }
     }
 
@@ -414,8 +415,7 @@ class LoginIdController extends ComponentController {
             case "stateChange":
                 super.cleanup();
                 $log.info( "goingtostate=", super.getGoingToState() );
-                const shouldPreventStateChange =  (this.checkGoingToStateToSaveModifiedData() && this.domain.isEditMode) ||
-                    !(this.domain.isCreatingNew && goingToState === "app.accesscontrol.loginid.loginidsupplieraccess");
+                const shouldPreventStateChange =  this.checkGoingToStateToSaveModifiedData() && this.domain.isEditMode;
                 if ( shouldPreventStateChange ) {
                     event.preventDefault();
                     this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
