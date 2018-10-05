@@ -4,6 +4,7 @@ import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '../../grid/grid.controller';
 var parentScope = {};
+var multiSelect = false;
 
 class DispositionCodeFindFormController{
 	constructor($stateParams, $state, $q, $scope, dataService){
@@ -114,6 +115,11 @@ class DispositionCodeFindFormController{
         gridConfig['onContentReady'] = (e) => {   
             $log.info('onContentReady');
             superOnContentReady(e); 
+            if ( multiSelect ) {
+                getGridInstance( this.dispositionCodeListGridContainer ).option( 'selection.mode', 'multiple' );
+            } else {
+                getGridInstance( this.dispositionCodeListGridContainer ).option( 'selection.mode', 'single' );
+            }   
             var dataGrid = getGridInstance(this.dispositionCodeListGridContainer);
             var keys = dataGrid.getSelectedRowKeys();
             if (keys.length == 0) {
@@ -182,7 +188,14 @@ class DispositionCodeFindFormController{
     }
 
     dispositionCodeGridClickOK(){
-        parentScope.dispositionCodeFindFormGridClickOK(this.dispositionCodeRowData);
+        if(multiSelect){
+            let dataGrid = getGridInstance(this.dispositionCodeListGridContainer);
+            let selectedRows = dataGrid.getSelectedRowsData();
+            parentScope.dispositionCodeFindFormMultipleGridClickOK(selectedRows);
+        }
+        else{
+            parentScope.dispositionCodeFindFormGridClickOK(this.dispositionCodeRowData);
+        }
     }
 
     dispositionCodeGridClickCancel(){
@@ -196,9 +209,19 @@ class DispositionCodeFindFormController{
     }
 }
 
-export function openDispositionCodeFindForm(pageScope){
+export function openDispositionCodeFindForm(pageScope, selectionModeMultiple){
     angular.element('#dispositionCodeQueryTab').trigger('click');
     parentScope = pageScope;
+
+    if ( selectionModeMultiple ) {
+        if ( selectionModeMultiple == true ) {
+            multiSelect = true;
+        } else {
+            multiSelect = false;
+        }
+    } else {
+        multiSelect = false;
+    }
 }
 
 export default DispositionCodeFindFormController;

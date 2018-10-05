@@ -15,7 +15,34 @@ class ncTypeSetupIntegrationModuleController extends ncTypeSetupController {
         this.vari = this.dataService.returnLanguage();
         this.nmpOptions = ['N','M','P'];
         this.statusOptions = ['NEW','SPR','WCA','WPD','WD','WA','WCL'];
+        this.manageScreenAccess();
+
+        let self = this;
+        
+        $scope.$on( 'LANGUAGE_READY', function () {
+            self.vari = self.dataService.returnLanguage();
+        } );
+
+        $scope.$on( 'RECORD_CHANGED', function ( event, arg ) {
+            self.manageScreenAccess();
+        } );
+
+        $scope.$on( 'CANCEL_DATA', function ( event, arg ) {
+            self.manageScreenAccess();
+        } );
+
+        $scope.$on( 'SAVE_DATA', function ( event, arg ) {
+            self.manageScreenAccess();
+        } );
     }
+
+    manageScreenAccess(){
+        this.screenIsViewOnly= false;
+        if(this.isNcTypeModuleViewOnly()){
+            this.screenIsViewOnly = true;
+        }
+    }
+
     useSerialFromSnEdit(val){
         this.domain.setEditedNcType('useSerialFromSn', val);
         if(val == 'F'){

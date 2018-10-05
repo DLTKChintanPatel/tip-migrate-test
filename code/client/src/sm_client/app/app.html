@@ -200,7 +200,7 @@
                             <span class="title">{{vm.vari[0].MASTER_DATA}}</span>
                         </a>
                     </li>
-                    <li class="nav-item">
+                    <li class="nav-item" ng-if="vm.userData.licenseInfo.ac">
                         <a ng-click="vm.megaMenu('AC')">
                             <span class="left-menu-icon">
                                 <img src="images/icons/access_control.png" title="Access Control">
@@ -210,7 +210,7 @@
                     </li>
 
                     <li class="nav-item" ng-class="{'ng-hide': (!vm.userData.menuAccessMap.PSfrmAMAudit384 && vm.userData.restrictSupplier) || (!vm.userData.menuAccessMap.AMfrmAMAudit384 && (vm.userData.isWebAdmin ||  !vm.userData.restrictSupplier))}"
-                        ng-if="vm.userData.moduleId != vm.enums.MODULE_NAME.SFE">
+                        ng-if="vm.userData.moduleId != vm.enums.MODULE_NAME.SFE && vm.userData.licenseInfo.am">
                         <!-- TODO Change Back when mega menu has more then 1 Item -->
                         <a ng-click="vm.megaMenu('AM')">
                         <!-- <a ui-sref="app.auditprocess.auditlist"> -->
@@ -221,7 +221,7 @@
                         </a>
                     </li>
                     <li class="start nav-item" ng-class="{'ng-hide': (!vm.userData.menuAccessMap.PSfrmCaProcess1 && vm.userData.restrictSupplier) || (!vm.userData.menuAccessMap.CAfrmCaProcess1 && (vm.userData.isWebAdmin ||  !vm.userData.restrictSupplier))}"
-                        ng-if="vm.userData.moduleId != vm.enums.MODULE_NAME.SFE">
+                        ng-if="vm.userData.moduleId != vm.enums.MODULE_NAME.SFE && vm.userData.licenseInfo.ca">
                         <!-- TODO Change Back when mega menu has more then 1 Item -->
                         <a ng-click="vm.megaMenu('CA')">
                         <!-- <a ui-sref="app.correctiveaction.calist"> -->
@@ -231,7 +231,7 @@
                             <span class="title">{{vm.vari[0].CA}}</span>
                         </a>
                     </li>
-                    <li class="nav-item" ng-if="(vm.vari[0].ENVIRONMENT != 'PROD') && (vm.userData.moduleId != vm.enums.MODULE_NAME.SFE)">
+                    <li class="nav-item" ng-if="(vm.vari[0].ENVIRONMENT != 'PROD') && (vm.userData.moduleId != vm.enums.MODULE_NAME.SFE) && vm.userData.licenseInfo.ch">
                         <a ng-click="vm.megaMenu('CH')">
                             <span class="left-menu-icon">
                                 <img src="images/icons/complaint_handling.png" title="Complaint Handling">
@@ -239,7 +239,7 @@
                             <span class="title">{{vm.vari[0].COMPLAINT_HANDLING}}</span>
                         </a>
                     </li>
-                    <li class="nav-item" ng-if="vm.vari[0].ENVIRONMENT != 'PROD'">
+                    <li class="nav-item" ng-if="vm.vari[0].ENVIRONMENT != 'PROD' && vm.userData.licenseInfo.dm">
                         <a ng-click="vm.megaMenu('DM')">
                             <span class="left-menu-icon">
                                 <img src="images/icons/document_management.png" title="Document Management">
@@ -247,7 +247,7 @@
                             <span class="title">{{vm.vari[0].DOCUMENT_MANAGEMENT}}</span>
                         </a>
                     </li>
-                    <li class="nav-item" ng-if="vm.vari[0].ENVIRONMENT != 'PROD'">
+                    <li class="nav-item" ng-if="vm.vari[0].ENVIRONMENT != 'PROD' && vm.userData.licenseInfo.gt">
                         <a ng-click="vm.megaMenu('GT')">
                             <span class="left-menu-icon">
                                 <img src="images/icons/gage_tool.png" title="Gage Tool">
@@ -255,7 +255,7 @@
                             <span class="title">{{vm.vari[0].GAGE_AND_TOOL_MANAGEMENT}}</span>
                         </a>
                     </li>
-                    <li class="nav-item" ng-if="vm.vari[0].ENVIRONMENT != 'PROD'">
+                    <li class="nav-item" ng-if="vm.vari[0].ENVIRONMENT != 'PROD' && vm.userData.licenseInfo.ip">
                         <a ng-click="vm.megaMenu('IP')">
                             <span class="left-menu-icon">
                                 <img src="images/icons/ip_inspection.png" title="In-Process Inspection">
@@ -263,7 +263,7 @@
                             <span class="title">{{vm.vari[0].IN_PROCESS_INSPECTION}}</span>
                         </a>
                     </li>
-                    <li class="start nav-item" ng-if="!(!vm.userData.menuAccessMap.PSfrmNcProcess65 && vm.userData.restrictSupplier) ||  (!vm.userData.menuAccessMap.NCfrmNcProcess65 && (vm.userData.isWebAdmin || !vm.userData.restrictSupplier))" id="ncMenu">
+                    <li class="start nav-item" ng-if="(!(!vm.userData.menuAccessMap.PSfrmNcProcess65 && vm.userData.restrictSupplier) ||  (!vm.userData.menuAccessMap.NCfrmNcProcess65 && (vm.userData.isWebAdmin || !vm.userData.restrictSupplier))) && vm.userData.licenseInfo.nc" id="ncMenu">
                         <!-- TODO Change Back when mega menu has more then 1 Item -->
                         <a ng-click="vm.megaMenu('NC')">
                         <!-- <a ui-sref="app.nonconformance.nclist"> -->
@@ -273,7 +273,7 @@
                             <span class="title">{{vm.vari[0].NC}}</span>
                         </a>
                     </li>
-                    <li class="nav-item" ng-class="{'ng-hide': !vm.userData.menuAccessMap.PSfrmRIInspect2 && vm.userData.restrictSupplier}" ng-if="(vm.userData.moduleId != vm.enums.MODULE_NAME.SFE)">
+                    <li class="nav-item" ng-class="{'ng-hide': !vm.userData.menuAccessMap.PSfrmRIInspect2 && vm.userData.restrictSupplier}" ng-if="(vm.userData.moduleId != vm.enums.MODULE_NAME.SFE) && vm.userData.licenseInfo.si">
                         <!-- TODO Change Back when mega menu has more then 1 Item -->
                         <a ng-click="vm.megaMenu('RI')">
                         <!-- <a ui-sref="app.sourceinspection.sourcelist"> -->
@@ -283,7 +283,7 @@
                             <span class="title">{{vm.vari[0].SI}}</span>
                         </a>
                     </li>
-                    <li class="nav-item" ng-if="vm.vari[0].ENVIRONMENT != 'PROD'">
+                    <li class="nav-item" ng-if="vm.vari[0].ENVIRONMENT != 'PROD' && vm.userData.licenseInfo.ti">
                         <a ng-click="vm.megaMenu('SN')">
                             <span class="left-menu-icon">
                                 <img src="images/icons/serialized_inspection.png" title="Serialized Inspection">
@@ -291,7 +291,7 @@
                             <span class="title">{{vm.vari[0].SERIALIZED_TEST_AND_INSPECTION}}</span>
                         </a>
                     </li>
-                    <li class="nav-item" ng-if="vm.vari[0].ENVIRONMENT != 'PROD'">
+                    <li class="nav-item" ng-if="vm.vari[0].ENVIRONMENT != 'PROD' && vm.userData.licenseInfo.spr">
                         <a ng-click="vm.megaMenu('SPC')">
                             <span class="left-menu-icon">
                                 <img src="images/icons/statistical_process_control.png" title="Statistical Process Control">
@@ -300,7 +300,7 @@
                         </a>
                     </li>
 
-                    <li class="nav-item" ng-if="(vm.userData.moduleId != vm.enums.MODULE_NAME.SFE)">
+                    <li class="nav-item" ng-if="(vm.userData.moduleId != vm.enums.MODULE_NAME.SFE) && vm.userData.licenseInfo.si">
                         <a ng-click="vm.megaMenu('SM')">
                             <span class="left-menu-icon">
                                 <img src="images/icons/supplier_management.png" title="Supplier Management">
@@ -308,7 +308,7 @@
                             <span class="title">{{vm.vari[0].SUPPLIER_MANAGEMENT}}</span>
                         </a>
                     </li>
-                    <li class="nav-item" ng-if="vm.vari[0].ENVIRONMENT != 'PROD'">
+                    <li class="nav-item" ng-if="vm.vari[0].ENVIRONMENT != 'PROD' && vm.userData.licenseInfo.tm">
                         <a ng-click="vm.megaMenu('TM')">
                             <span class="left-menu-icon">
                                 <img src="images/icons/training_management.png" title="Training Management">

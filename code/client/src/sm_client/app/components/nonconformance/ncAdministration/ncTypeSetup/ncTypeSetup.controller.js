@@ -67,8 +67,39 @@ class NcTypeSetupController extends ComponentController {
         this.ncscope.$broadcast('CREATE_NC_TYPE');
     }
 
+    deleteRecord(){
+        this.warningYesNoMessage = this.vari[0].DELETE_RECORD
+        angular.element( "#warningMessYesNo" ).modal( "show" );
+        this.clickWarningYes = this.deleteNcType
+    }
+
     deleteNcType(){
-        this.ncscope.$broadcast('DELETE_NC_TYPE');
+        // this.ncscope.$broadcast('DELETE_NC_TYPE');
+        let params ={
+            businessUnit:   this.domain.ncType.businessUnit,
+            typeCode:       this.domain.ncType.typeCode,
+        }
+        this.dataService.deleteNcType(params).then(data =>{
+            if(data.data.message){
+                if(data.data.message == "NC_TYPE_NOT_FOUND"){
+                    this.warningMessage = this.vari[0][data.data.message]
+                }
+                else{
+                    this.warningMessage = data.data.message;
+                }
+                this.angular("#warningMess").modal("show");
+            }
+            else{
+                if ( this.domain.ncTypeListGridData && this.domain.ncTypeListGridData.length > 0 ) {
+                    let rowIndex = this.domain.ncTypeListGridData.indexOf( this.domain.ncType );
+                    if ( rowIndex > -1 ) {
+                        this.domain.ncTypeListGridData.splice( rowIndex, 1 );
+                    }
+                    this.domain.ncType = null;
+                    this.$state.go( 'app.nctypesetup.nctypesetupnctypelist', {}, { "reload": 'app.nctypesetup.nctypesetupnctypelist' });
+                }
+            }
+        })
     }
 
     prevRecord() {
@@ -132,6 +163,23 @@ class NcTypeSetupController extends ComponentController {
                     this.domain.processReportList = data.data.processReportList ? data.data.processReportList :  [];
                 }
             });
+        }
+    }
+
+    isNcTypeModuleViewOnly(){
+        if(this.domain.accessType != "E" || this.domain.ncType.businessUnit != this.userData.businessUnit){
+            this.domain.screenIsViewOnly = true;
+            this.domain.createNewDisable = true;
+            this.domain.deleteDisable = true;
+            this.domain.saveDataDisable = true;
+            return true;
+        }
+        else{
+            this.domain.createNewDisable = false;
+            this.domain.deleteDisable = false;
+            this.domain.saveDataDisable = true;
+            this.domain.screenIsViewOnly = false;
+            return false;
         }
     }
 }

@@ -75,7 +75,7 @@ class ncTypeSetupApprovalGroupController extends ncTypeSetupController {
     manageScreenAccess(){
         this.isScreenReadOnlyGrid = false;
         this.gridCanEdit = !this.isScreenReadOnlyGrid;
-        if(this.userData.businessUnit != this.domain.ncType.businessUnit){
+        if(this.isNcTypeModuleViewOnly()){
             this.isScreenReadOnlyGrid = true;
             this.gridCanEdit = !this.isScreenReadOnlyGrid
         }
@@ -135,6 +135,7 @@ class ncTypeSetupApprovalGroupController extends ncTypeSetupController {
             if ( keys.length == 0 && !this.newRecIndex) {
                 self.selectedRelationIndex = 0;
                 e.component.selectRowsByIndexes( 0 );
+                getGridInstance(this.approvalGroupNcTypeListGridContainer).columnOption( "locateCode", "visible",  this.domain.ncType.enableApprovalRelation =="T" );
             } else {
                 e.component.selectRowsByIndexes(this.newRecIndex);
             }
@@ -195,6 +196,18 @@ class ncTypeSetupApprovalGroupController extends ncTypeSetupController {
                         "displayExpr": 'value'
                     };
                 }
+                if(col.dataField === 'locateCode'){
+                    col.cellTemplate = (container, options) => {
+                        if (options.data.locateCode) {
+                            container.append(`${options.data.locateCode} `);
+                        } else {
+                            container.append(`${""} `);
+                        }
+                        if (self.domain.ncType.businessUnit == self.userData.businessUnit) {
+                            container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right" ng-disabled="vm.isScreenReadOnlyGrid" ng-click="vm.openLocationCodeFindForm(${options.rowIndex})"></i>`)(self.scope));
+                        }
+                    };
+                }
             } );
         };
         gridConfig.onEditorPreparing = ( e ) => {
@@ -250,12 +263,12 @@ class ncTypeSetupApprovalGroupController extends ncTypeSetupController {
                 e.component.columnOption("applyToPopup", "allowEditing", true);
                 e.component.columnOption("locateCode", "allowEditing", this.domain.ncType.enableApprovalRelation == "T");
             }
-            // if ( self.isGridDataModified == false) {
-            //     self.newRecIndex = self.approvalGroupNcTypeList.indexOf(e.data);
-            //     e.component.selectRowsByIndexes(self.newRecIndex);
-            // } else {
-            //     e.cancel = true;
-            // }
+            if ( self.isGridDataModified == false) {
+                self.newRecIndex = self.approvalGroupNcTypeList.indexOf(e.data);
+                e.component.selectRowsByIndexes(self.newRecIndex);
+            } else {
+                e.cancel = true;
+            }
             // self.selectedRelationCopy = angular.copy(self.selectedRelation);
 
         }
@@ -353,7 +366,6 @@ class ncTypeSetupApprovalGroupController extends ncTypeSetupController {
                 dataField: 'locateCode',
                 "allowEditing": isLocationVisible,
                 caption: lang.LOCATION_CODE,
-                cssClass: !isLocationVisible ? 'readonly' : ''
             }
         ];
         return columns;
@@ -438,11 +450,21 @@ class ncTypeSetupApprovalGroupController extends ncTypeSetupController {
         if(!error){
             for(let i = 0;i<this.approvalGroupNcTypeList.length && !error;i++){
                 for(let j =0;j<this.orignalGridData.length && this.approvalGroupNcTypeList[i].isEdited == "T" && !error;j++){
-                    if( this.orignalGridData[j].disposition == this.approvalGroupNcTypeList[i].disposition && this.orignalGridData[j].approvalGroup == this.approvalGroupNcTypeList[i].approvalGroup){
-                        this.warningMessage = this.vari[0].DUPLICATE_APPROVAL_RECORD_EXIST;
-                        angular.element( "#warningMess" ).modal( "show" );
-                        error = true;
-                        break;
+                    if(this.domain.ncType.enableApprovalRelation =="T"){
+                        if( this.orignalGridData[j].disposition == this.approvalGroupNcTypeList[i].disposition && this.orignalGridData[j].approvalGroup == this.approvalGroupNcTypeList[i].approvalGroup &&  this.orignalGridData[j].locateCode == this.approvalGroupNcTypeList[i].locateCode){
+                            this.warningMessage = this.vari[0].DUPLICATE_APPROVAL_RECORD_EXIST;
+                            angular.element( "#warningMess" ).modal( "show" );
+                            error = true;
+                            break;
+                        }
+                    }
+                    else{
+                        if( this.orignalGridData[j].disposition == this.approvalGroupNcTypeList[i].disposition && this.orignalGridData[j].approvalGroup == this.approvalGroupNcTypeList[i].approvalGroup){
+                            this.warningMessage = this.vari[0].DUPLICATE_APPROVAL_RECORD_EXIST;
+                            angular.element( "#warningMess" ).modal( "show" );
+                            error = true;
+                            break;
+                        }
                     }
                 }
             }
@@ -522,10 +544,12 @@ class ncTypeSetupApprovalGroupController extends ncTypeSetupController {
     }
 
     openGridDispositionCode(index){
-        let datagrid = getGridInstance(this.approvalGroupNcTypeListGridContainer);
-        this.gridDataKey = datagrid.getKeyByRowIndex(index);
-        angular.element("#dispositionCodeQuery").modal("show");
-        openDispositionCodeFindForm(this);
+        if(!this.isScreenReadOnlyGrid){
+            let datagrid = getGridInstance(this.approvalGroupNcTypeListGridContainer);
+            this.gridDataKey = datagrid.getKeyByRowIndex(index);
+            angular.element("#dispositionCodeQuery").modal("show");
+            openDispositionCodeFindForm(this);
+        }
     }
 
     dispositionCodeFindFormGridClickOK(selectedRowData){
@@ -537,14 +561,16 @@ class ncTypeSetupApprovalGroupController extends ncTypeSetupController {
         }
     }
 
-    openLocationCodeFindForm(){
-        let datagrid = getGridInstance(this.approvalGroupNcTypeListGridContainer);
-        this.gridDataKey = datagrid.getKeyByRowIndex(index);
-        let params ={
-            moduleType: "NC"
+    openLocationCodeFindForm(index){
+        if(this.domain.ncType.enableApprovalRelation =="T" && !this.isScreenReadOnlyGrid){
+            let datagrid = getGridInstance(this.approvalGroupNcTypeListGridContainer);
+            this.gridDataKey = datagrid.getKeyByRowIndex(index);
+            let params ={
+                moduleType: "NC"
+            }
+            angular.element("#locationQuery").modal("show");
+            openLocationFindForm(this, params, false);
         }
-        angular.element("#locationQuery").modal("show");
-        openLocationFindForm(this, params, false);
     }
 
     locationFindFormGridClickOK(selectedRowData){
@@ -556,7 +582,10 @@ class ncTypeSetupApprovalGroupController extends ncTypeSetupController {
         }
     }
     
-
+    locationChange(){
+        getGridInstance(this.approvalGroupNcTypeListGridContainer).columnOption( "locateCode", "visible",  this.domain.ncType.enableApprovalRelation =="T" );
+        getGridInstance(this.approvalGroupNcTypeListGridContainer).refresh()
+    }
 
 
 }

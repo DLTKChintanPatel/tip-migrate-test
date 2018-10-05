@@ -17,7 +17,10 @@ let nctypesetupnctypelist = angular.module( 'nctypesetupnctypelist', [
             .state( 'app.nctypesetup.nctypesetupnctypelist', {
                 //"abstract": true,
                 "url":      '/nctypelist',
-                "template": '<nctypesetupnctypelist></nctypesetupnctypelist>'
+                "template": '<nctypesetupnctypelist></nctypesetupnctypelist>',
+                "params": {
+                    accessType : null,  
+                },
             } );
     } )
     .directive( 'nctypesetupnctypelist', ncTypeSetupNcTypeListComponent )

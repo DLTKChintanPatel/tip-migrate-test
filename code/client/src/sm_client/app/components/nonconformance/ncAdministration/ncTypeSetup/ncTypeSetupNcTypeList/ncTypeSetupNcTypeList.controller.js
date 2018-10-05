@@ -16,13 +16,14 @@ class ncTypeSetupNcTypeListController extends ncTypeSetupController {
         this.ncTypeSetupNcTypeListService = ncTypeSetupNcTypeListService;
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
+        this.$state = $state;
 
+        if($stateParams && $stateParams.accessType){
+            this.domain.accessType = $stateParams.accessType;
+        }
         this.ncTypeListGridContainer = this.enums.NC_TYPE_LIST_GRID_CONTAINER;
         this.ncTypeListGenericName = this.enums.NC_TYPE_LIST_GRID_GENERIC_NAME;
         this.ncTypeListGridConfig = null;
-        this.domain.createNewDisable = false;
-        this.domain.deleteDisable = false;
-        this.domain.saveDataDisable = true;
         this.$state = $state;
         this.getNcTypeList();
 
@@ -39,23 +40,33 @@ class ncTypeSetupNcTypeListController extends ncTypeSetupController {
     getNcTypeList () {
         //Clear domain data
         this.ncTypeListGridConfig = this.getNcTypeListGridConfigs();
-        this.ncTypeSetupNcTypeListService.getNcTypeList()
-            .then( data => {
-                $log.info( 'Received: ', data );
-                if ( data.message ) {
-                    this.$state.go( 'error', { "data": data.message } );
-                } else {
-                    this.ncTypeListGridData = data.ncTypeList;
-                    this.domain.ncTypeListGridData = this.ncTypeListGridData;
-                    this.domain.ncTypeNameList = data.ncTypeList.map(x => x.typeCode);
-                    this.domain.firstLoad = true;
-                    this.domain.ncType = {};
-                    this.mapSource = new DevExpress.data.DataSource({
-                        store: this.domain.ncTypeListGridData,
-                        paginate: false
-                    });
-                }
-            } );
+        if(!this.domain.ncTypeListGridData || this.domain.ncTypeListGridData.length == 0 || !this.$state.previousState.name.includes("app.nctypesetup")){
+            this.ncTypeSetupNcTypeListService.getNcTypeList()
+                .then( data => {
+                    $log.info( 'Received: ', data );
+                    if ( data.message ) {
+                        this.$state.go( 'error', { "data": data.message } );
+                    } else {
+                        this.ncTypeListGridData = data.ncTypeList;
+                        this.domain.ncTypeListGridData = this.ncTypeListGridData;
+                        this.domain.ncTypeNameList = data.ncTypeList.map(x => x.typeCode);
+                        this.domain.firstLoad = true;
+                        this.domain.ncType = {};
+                        this.mapSource = new DevExpress.data.DataSource({
+                            store: this.domain.ncTypeListGridData,
+                            paginate: false
+                        });
+                    }
+                } );
+        }
+        else{
+            this.ncTypeListGridData = this.domain.ncTypeListGridData;
+            this.domain.firstLoad = true;
+            this.mapSource = new DevExpress.data.DataSource({
+                store: this.domain.ncTypeListGridData,
+                paginate: false
+            });
+        }
     }
 
     getNcTypeListGridConfigs () {
@@ -81,6 +92,7 @@ class ncTypeSetupNcTypeListController extends ncTypeSetupController {
                         this.domain.currentRecordIndex = 0;
                         this.domain.setNcType(rowData);
                         this.getDispositionCodes();
+                        this.isNcTypeModuleViewOnly();
                     }
                 } else if ( lastSelectedRow ) {
                     this.changeSelectedRow();
@@ -140,6 +152,7 @@ class ncTypeSetupNcTypeListController extends ncTypeSetupController {
         let dataGrid = getGridInstance(this.ncTypeListGridContainer);
         dataGrid.selectRows(this.domain.ncType, false);
         this.getDispositionCodes();
+        this.isNcTypeModuleViewOnly();
     }
 
     getDispositionCodes(){
