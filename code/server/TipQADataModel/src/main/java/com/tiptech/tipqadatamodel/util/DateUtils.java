@@ -1,5 +1,7 @@
+// LINT_TAG EC2CAE2FC2E537974D0C458D02275CD07DBD2EB0828DF622F0AFEB95FBDF7E36
 package com.tiptech.tipqadatamodel.util;
 
+import com.tiptech.tipqadatamodel.dao.GWorkDaysDAO;
 import com.tiptech.tipqadatamodel.dao.UtilDAO;
 import java.sql.SQLException;
 import java.text.DateFormat;
@@ -7,6 +9,7 @@ import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.util.Calendar;
 import java.util.Date;
+import java.util.EnumSet;
 import java.util.Objects;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
@@ -23,18 +26,144 @@ public class DateUtils {
     @Autowired
     UtilDAO utilDAO;
     
-    // rjw 12/4/15 : Create standard date routines to use. For now we're just
-    //  using the server date, but this should be changed to use the DB date.
-    //  lgh says there is a way to get an offset of db vs server, so we could
-    //  cache that and just apply that to the server date without needing to
-    //  hit the DB every time.
-    
-    // rjh 12/11/2015 : Added db date method getCurrentDBDate.
+    @Autowired
+    GWorkDaysDAO gWorkDaysDAO;
 
-    //mob 02/25/2016: Added method getDateHour which returns the Date upto the hour.
-    //mob 08/05/2017 SQM: Added methods getFirstDateOfMonth and getLastDateOfMonth.
+    
     public static final String oracleISOSql = "YYYY-MM-DD HH24:MI:SS";
-         
+    
+    private static enum GAgeHoursEnum {
+        H1(0), //12:00 AM
+        H2(1), //01:00 AM
+        H3(2), //02:00 AM
+        H4(3),
+        H5(4),
+        H6(5),
+        H7(6),
+        H8(7),
+        H9(8),
+        H10(9),
+        H11(10),
+        H12(11),
+        H13(12),
+        H14(13),
+        H15(14),
+        H16(15),
+        H17(16),
+        H18(17),
+        H19(18),
+        H20(19),
+        H21(20),
+        H22(21),
+        H23(22),
+        H24(23);
+        
+        private final int hourOfTheDayIndicator;
+        
+        private GAgeHoursEnum(int hourOfTheDayIndicator) {
+            this.hourOfTheDayIndicator = hourOfTheDayIndicator;
+        }
+
+        public int getHourOfTheDayIndicator() {
+            return hourOfTheDayIndicator;
+        }
+    }
+    
+    /**
+     * This method calculates the working time in minutes between the given date range.
+     * The values from G_AGE_HOURS and G_WORK_DAYS are used to determine the value.
+     * 
+     * @param startDate
+     * @param endDate
+     * @param businessUnit
+     * @return workingTimeInMinutes
+     */
+    public int getWorkingTimeBetweenTheDates(Date startDate, Date endDate, String businessUnit) {
+        
+        if(startDate == null || endDate == null || (endDate.compareTo(startDate) < 0)) {
+            throw new IllegalArgumentException("Date parameters are incorrect");
+        }
+        
+        Date startDateWithoutTime = truncate(startDate);
+        Date endDateWithoutTime = truncate(endDate);
+        int workingTimeInMins = 0;
+        
+        /**
+         * STEP 1: Determine the sum of working hours between the start and end dates [exclusive sum]
+         */
+        Calendar cal = Calendar.getInstance();
+        cal.setTime(startDateWithoutTime);
+        cal.add(Calendar.DATE, 1);
+        while((cal.getTime().compareTo(endDateWithoutTime)) < 0) {
+            workingTimeInMins += (
+                    gWorkDaysDAO.checkWorkDayAndGetGAgeHoursForDate(cal.getTime(), cal.get(Calendar.DAY_OF_WEEK), businessUnit) * 60);
+            cal.add(Calendar.DATE, 1);
+        }
+
+        /**
+         * STEP 2 : Determine the sum of working hours on the start date
+         */
+        cal.setTime(startDate);
+        int startedHr = cal.get(Calendar.HOUR_OF_DAY);
+        int startedMin = cal.get(Calendar.MINUTE);
+
+        /**
+         * If the start time minute value is > 0, increment the hour. We will
+         * account for the worked minutes in step : 3
+         */
+        if (startedMin > 0) {
+            startedHr++;
+        }
+
+        /**
+         * This can happen only if the start time is after 11 PM ie., the minute
+         * value is > 0. Hence discard the start day. If not calculate the work
+         * hours in the start day.
+         */
+        if (startedHr <= 23) {
+
+            GAgeHoursEnum startedHourValue = GAgeHoursEnum.values()[startedHr];
+            workingTimeInMins += (gWorkDaysDAO.getNumberOfWorkHoursInAWorkDay(
+                    truncate(cal.getTime()),
+                    cal.get(Calendar.DAY_OF_WEEK),
+                    businessUnit,
+                    EnumSet.range(startedHourValue, GAgeHoursEnum.H24).toArray()) * 60);
+        }
+        /**
+         * STEP3 : Account for the minute value in start time. This captures the
+         * minutes worked before the next hour
+         */
+        workingTimeInMins += (59 - startedMin);
+
+
+        /**
+         * STEP 4 : Determine the sum of working hours on the end date
+         */
+        cal.setTime(endDate);
+        int endedHr = cal.get(Calendar.HOUR_OF_DAY);
+        int endedMin = cal.get(Calendar.MINUTE);
+
+        /**
+         * IF END HOUR IS BY MIDNIGHT, IGNORE CALCULATING FOR THE DAY SINCE WE
+         * NEED TO ACCOUNT ONLY FOR THE MINUTES
+         */
+        GAgeHoursEnum endedHourValue = GAgeHoursEnum.values()[endedHr];
+        if (!GAgeHoursEnum.H1.equals(endedHourValue)) {
+            workingTimeInMins += (gWorkDaysDAO.getNumberOfWorkHoursInAWorkDay(
+                    truncate(cal.getTime()),
+                    cal.get(Calendar.DAY_OF_WEEK),
+                    businessUnit,
+                    EnumSet.range(GAgeHoursEnum.H1, endedHourValue).toArray()) * 60);
+        }
+        /**
+         * STEP5 : Account for the minute value in end time. This captures the
+         * minutes worked before the next hour
+         */
+        workingTimeInMins += endedMin;
+
+        return workingTimeInMins;
+    }
+
     public Date getDateTime() {
         Calendar cal = Calendar.getInstance();
         Date result = cal.getTime();
