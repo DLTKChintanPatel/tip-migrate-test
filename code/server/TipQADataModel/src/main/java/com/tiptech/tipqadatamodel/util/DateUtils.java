@@ -1,4 +1,4 @@
-// LINT_TAG EC2CAE2FC2E537974D0C458D02275CD07DBD2EB0828DF622F0AFEB95FBDF7E36
+// LINT_TAG 2ADED7E708E4B4C4536A8FB6652EE3C9C1D4D3C5681F512EE1658F59A93316EB
 package com.tiptech.tipqadatamodel.util;
 
 import com.tiptech.tipqadatamodel.dao.GWorkDaysDAO;
@@ -118,9 +118,9 @@ public class DateUtils {
         /**
          * This can happen only if the start time is after 11 PM ie., the minute
          * value is > 0. Hence discard the start day. If not calculate the work
-         * hours in the start day.
+         * hours in the start day. (Only if startDate is less than endDate)
          */
-        if (startedHr <= 23) {
+        if (startedHr <= 23 && startDateWithoutTime.compareTo(endDateWithoutTime) < 0) {
 
             GAgeHoursEnum startedHourValue = GAgeHoursEnum.values()[startedHr];
             workingTimeInMins += (gWorkDaysDAO.getNumberOfWorkHoursInAWorkDay(
@@ -131,10 +131,14 @@ public class DateUtils {
         }
         /**
          * STEP3 : Account for the minute value in start time. This captures the
-         * minutes worked before the next hour
+         * minutes worked before the next hour 
+         * ( Only if startDate is less than endDate 
+         *  or 
+         *  startDate is same as endDate and but action hours are not same)
          */
-        workingTimeInMins += (59 - startedMin);
-
+        if(startDateWithoutTime.compareTo(endDateWithoutTime) < 0 || (startDateWithoutTime.compareTo(endDateWithoutTime) == 0 && startDate.getHours() != endDate.getHours())) {
+            workingTimeInMins += (59 - startedMin);
+        }
 
         /**
          * STEP 4 : Determine the sum of working hours on the end date
@@ -143,17 +147,30 @@ public class DateUtils {
         int endedHr = cal.get(Calendar.HOUR_OF_DAY);
         int endedMin = cal.get(Calendar.MINUTE);
 
-        /**
-         * IF END HOUR IS BY MIDNIGHT, IGNORE CALCULATING FOR THE DAY SINCE WE
-         * NEED TO ACCOUNT ONLY FOR THE MINUTES
-         */
-        GAgeHoursEnum endedHourValue = GAgeHoursEnum.values()[endedHr];
-        if (!GAgeHoursEnum.H1.equals(endedHourValue)) {
-            workingTimeInMins += (gWorkDaysDAO.getNumberOfWorkHoursInAWorkDay(
+        if(startDateWithoutTime.compareTo(endDateWithoutTime) == 0 && (startedHr < endedHr)) {
+            /**
+            * IF START AND END IS ON SAME DAY BUT NO IN SAME HOURS
+            */
+            GAgeHoursEnum startedHourValue = GAgeHoursEnum.values()[startedHr];
+            GAgeHoursEnum endedHourValue = GAgeHoursEnum.values()[endedHr];
+                workingTimeInMins += (gWorkDaysDAO.getNumberOfWorkHoursInAWorkDay(
                     truncate(cal.getTime()),
                     cal.get(Calendar.DAY_OF_WEEK),
                     businessUnit,
-                    EnumSet.range(GAgeHoursEnum.H1, endedHourValue).toArray()) * 60);
+                    EnumSet.range(startedHourValue, endedHourValue).toArray()) * 60);
+        } else if( startDateWithoutTime.compareTo(endDateWithoutTime) < 0 ){
+            /**
+            * IF END HOUR IS BY MIDNIGHT, IGNORE CALCULATING FOR THE DAY SINCE WE
+            * NEED TO ACCOUNT ONLY FOR THE MINUTES
+            */
+           GAgeHoursEnum endedHourValue = GAgeHoursEnum.values()[endedHr];
+           if (!GAgeHoursEnum.H1.equals(endedHourValue)) {
+               workingTimeInMins += (gWorkDaysDAO.getNumberOfWorkHoursInAWorkDay(
+                       truncate(cal.getTime()),
+                       cal.get(Calendar.DAY_OF_WEEK),
+                       businessUnit,
+                       EnumSet.range(GAgeHoursEnum.H1, endedHourValue).toArray()) * 60);
+           }
         }
         /**
          * STEP5 : Account for the minute value in end time. This captures the
@@ -161,6 +178,12 @@ public class DateUtils {
          */
         workingTimeInMins += endedMin;
 
+        /**
+         * IF START AND END DATE IS SAME AS WELL AS HOURS ARE ALSO SAME THAN REMOVE MINUTE ON WHICH NOONE WORKED
+         */
+        if(startDateWithoutTime.compareTo(endDateWithoutTime) == 0 && startDate.getHours() == endDate.getHours()){
+            workingTimeInMins -= startedMin;
+        }
         return workingTimeInMins;
     }
 
