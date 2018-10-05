@@ -1,4 +1,4 @@
-// LINT_TAG 9D0CD4A3064A2BB906024CDBAB34974B7ABCDE77E824BA580D833CC7B36FBD20
+// LINT_TAG 8DF00A6A46C0885633EF427148438276EC0D8E7E0C79A2B16C95020F8862C618
 
 /*
  * To change this license header, choose License Headers in Project Properties.
@@ -106,10 +106,10 @@ public class GWorkDaysDAO {
         sb.append(" FROM G_AGE_HOURS GAH, G_WORK_DAYS GWD ");
         sb.append(" WHERE ");
         sb.append(" GWD.WORK_DAY = 'T' ");
-        sb.append(" GWD.CALENDAR_DATE = :DATEVALUE ");
+        sb.append(" AND GWD.CALENDAR_DATE = :DATEVALUE ");
         sb.append(" AND GWD.BUSINESS_UNIT = :BUSINESS_UNIT ");
         sb.append(" AND GWD.BUSINESS_UNIT = GAH.BUSINESS_UNIT ");
-        sb.append(" AND GWD.DOW = :DAYOFWEEK ");
+        sb.append(" AND GAH.DOW = :DAYOFWEEK ");
 
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sb.toString());
@@ -158,10 +158,10 @@ public class GWorkDaysDAO {
             sb.append(" FROM G_AGE_HOURS GAH, G_WORK_DAYS GWD ");
             sb.append("\n WHERE ");
             sb.append(" GWD.WORK_DAY = 'T' ");
-            sb.append(" GWD.CALENDAR_DATE = :DATEVALUE ");
+            sb.append(" AND GWD.CALENDAR_DATE = :DATEVALUE ");
             sb.append(" AND GWD.BUSINESS_UNIT = :BUSINESS_UNIT ");
             sb.append(" AND GWD.BUSINESS_UNIT = GAH.BUSINESS_UNIT ");
-            sb.append(" AND GWD.DOW = :DAYOFWEEK ");
+            sb.append(" AND GAH.DOW = :DAYOFWEEK ");
 
             Session session = sessionFactory.getCurrentSession();
             SQLQuery query = session.createSQLQuery(sb.toString());
