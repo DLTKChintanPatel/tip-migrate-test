@@ -1,4 +1,4 @@
-// LINT_TAG 4BCB3FA50FE805483282943DC6DF148EA5BB484A92CD8BE9E199A137E9BCC529
+// LINT_TAG 95FC8C2EE68DCEC95A17E5B3524653A64EF9EB1810018F6962FF98AFD4F6C046
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.domain.AcSecurityGroup;
@@ -52,6 +52,7 @@ public class UserLoginResponseDTO extends BaseDTO {
     private boolean showDashboard;
     private String moduleId;
     private List<String> empSkillLevel;
+    private LicenseResponseDTO licenseInfo;
     
     public UserLoginResponseDTO() {
         isAuthenticated = false;
@@ -358,7 +359,13 @@ public class UserLoginResponseDTO extends BaseDTO {
     public void setEmpSkillLevel(List<String> empSkillLevel) {
         this.empSkillLevel = empSkillLevel;
     }
-    
-    
+
+    public LicenseResponseDTO getLicenseInfo() {
+        return licenseInfo;
+    }
+
+    public void setLicenseInfo(LicenseResponseDTO licenseInfo) {
+        this.licenseInfo = licenseInfo;
+    }
     
 }
