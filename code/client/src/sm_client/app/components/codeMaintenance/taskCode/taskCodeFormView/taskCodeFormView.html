@@ -3,21 +3,26 @@
         <div class="col-lg-2 col-md-2 col-sm-6">
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TASK_CODE}}">{{vm.vari[0].TASK_CODE}}</label>
-                <input type="text" maxlength="10" ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.RStatus == 'I' || vm.domain.newRecord != true" class="form-control" ng-model="vm.record.taskCode" ng-change="vm.domain.recordIsEdited()" capitalize="true">
+                <input type="text" maxlength="10" ng-disabled="vm.domain.viewOnly || !this.domain.currentSelectedRecord || vm.domain.currentSelectedRecord.RStatus == 'I' || vm.domain.newRecord != true" class="form-control" ng-model="vm.record.taskCode" ng-change="vm.domain.recordIsEdited()" capitalize="true">
             </div>
         </div>
         <div class="col-lg-10 col-md-10 col-sm-12">
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
-                <input type="text" maxlength="50" ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.RStatus == 'I' || vm.record.businessUnit != vm.userData.businessUnit" class="form-control" ng-model="vm.record.taskDesc" ng-change="vm.domain.recordIsEdited()">
+                <input type="text" maxlength="50" ng-disabled="vm.domain.viewOnly || !this.domain.currentSelectedRecord || vm.domain.currentSelectedRecord.RStatus == 'I' || vm.record.businessUnit != vm.userData.businessUnit" class="form-control" ng-model="vm.record.taskDesc" ng-change="vm.domain.recordIsEdited()">
             </div>
         </div>
     </div>
     <div class="row">
-        <div class="col-lg-4 col-md-6 col-sm-12">
+        <div class="col-lg-2 col-md-2 col-sm-6">
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SKILL_LEVEL}}">{{vm.vari[0].SKILL_LEVEL}}</label>
-                <input type="text" maxlength="10" class="form-control" ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.RStatus == 'I' || vm.record.businessUnit != vm.userData.businessUnit" capitalize="true" ng-model="vm.record.skillLevel"/><span style="pointer-events: auto;cursor:pointer;left: calc(100% - 76px)" class="form-control-feedback"></span><span ng-click="vm.findSkillLevel()" ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.RStatus == 'I' || vm.record.businessUnit != vm.userData.businessUnit" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                <div class="col-sm-12 input-group add-on">
+                    <input type="text" class="form-control input-sm" ng-disabled="vm.domain.viewOnly || !this.domain.currentSelectedRecord || vm.domain.currentSelectedRecord.RStatus == 'I' || vm.record.businessUnit != vm.userData.businessUnit" ng-model="vm.record.skillLevel" capitalize="true" maxlength="10"/>
+                    <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;" ng-disabled="vm.domain.viewOnly || !this.domain.currentSelectedRecord || vm.domain.currentSelectedRecord.RStatus == 'I' || vm.record.businessUnit != vm.userData.businessUnit" ng-click="vm.findSkillLevel()">
+                        <i class="fa fa-ellipsis-v"></i>
+                    </span>
+                </div>
             </div>
         </div>
         <div class="col-lg-2 col-md-2 col-sm-6">
@@ -88,7 +93,7 @@
         </div>
         <div class="row">
             <div class="col-md-12">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DISPOSITION_TASK_INSTRUCTIONS = Disposition Task Instructions}}">{{vm.vari[0].DISPOSITION_TASK_INSTRUCTIONS = Disposition Task Instructions}}</label>
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DISPOSITION_TASK_INSTRUCTIONS}}">{{vm.vari[0].DISPOSITION_TASK_INSTRUCTIONS}}</label>
                 <div id="taskCodeMemo" ng-model="vm.memoText" ng-change="vm.memoEdit()" contenteditable="true" class="form-control input-md" style="overflow:auto;resize:both;height:300px"></div>
                 <attachmentbar class="dropup" settings="vm.taskCodeAttachSettings" save-parent="vm.saveTaskCodeAttachments(attachmentGrp)"></attachmentbar>
             </div>

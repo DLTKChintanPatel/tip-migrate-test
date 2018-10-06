@@ -1,4 +1,4 @@
-// LINT_TAG BBA2B826F0BF349E63A79C91A5169B27185FDEA0E0EFBC6673B8957611752718
+// LINT_TAG AB3F0394F9541EBB85E36BA646D6AFDCC1C2B1BE489544CF03857632BA61D97B
 'use strict';
 import $log from 'hlog';
 import programToNcrApprovalRelationController from '../programToNcrApprovalRelation.controller';
@@ -23,9 +23,9 @@ class programToNcrApprovalRelationResultController extends programToNcrApprovalR
         this.gridListContainer = 'gridListContainer';
         this.gridListConfig = this.getListGridConfigs();
 
-        if (this.domain.programCodeNcrApprovalData.length > 0) {
+        if (this.domain.programCodeNcrApprovalData && this.domain.programCodeNcrApprovalData.length > 0) {
             this.programToNcrApprovalRelationGridData = this.domain.programCodeNcrApprovalData;
-        } else {
+        } else if ( this.domain.selectedProgram ){
             this.loadProgramToNcrApprovalData();
         }
 

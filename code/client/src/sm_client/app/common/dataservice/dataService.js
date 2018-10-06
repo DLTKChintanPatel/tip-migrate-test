@@ -1,4 +1,4 @@
-// LINT_TAG FA7FE79AF788FFF61823B49ABAB3923EBFF8429231157F5CBF1633533990717A
+// LINT_TAG 569F21C5FD7C92C2BB35865739D26840A73CE996C50A019A2C52245C9D6CFFD5
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2124,6 +2124,26 @@ class DataService {
         return this.doPut('nc/createUpdateDeleteNcTypeToCauseCodeList', params);
     }
 
+    getNcTypeToDefectCodeList( params ){
+        return this.doPut( 'nc/getNcTypeToDefectCodeList', params );
+    }
+
+    createUpdateDeleteNcTypeToDefectCodeList( params ){
+        return this.doPut('nc/createUpdateDeleteNcTypeToDefectCodeList', params);
+    }
+
+    getNcTypeToDispositionCodeList( params ){
+        return this.doPut( 'nc/getNcTypeToDispositionCodeList', params );
+    }
+
+    createUpdateDeleteNcTypeToDispCodeList( params ){
+        return this.doPut('nc/createUpdateDeleteNcTypeToDispCodeList', params);
+    }
+
+    deleteNcType(params){
+        return this.doPut('nc/deleteNcTypeRecord', params);
+    }
+
     // DEMO FOR CREE
     createNcFromCreateNcForm ( params ) {
         return this.doPut( 'nc/createNcForViaCreateForm', params );
@@ -2945,7 +2965,7 @@ class DataService {
         return this.doPut( '/getItemMasterOnHold', params );
     }
 
-    //Item master 
+    //Item master
     getItemMasterList(params){
         return this.doPut( 'itemMaster/getItemMasterList', params );
     }
@@ -3152,6 +3172,15 @@ class DataService {
     // Specific Instruction
     getSpecificInstructionQueryResult ( params ) {
         return this.doPut( '/getspecificinstructionqueryresult', params );
+    }
+
+    // Title / Occupation
+    getTitleOccupationQueryResult ( params ) {
+        return this.doPut( 'getTitleOccupationQueryResult', params );
+    }
+
+    saveOrUpdateTitleOccupationData ( params ) {
+        return this.doPut( 'saveOrUpdateTitleOccupationData', params );
     }
 
     // LoginId
@@ -3808,7 +3837,7 @@ class DataService {
     saveUpdateWorkCenter( params ){
         return this.doPut( 'cm/updateSaveWorkCenter', params );
     }
-    
+
     getModuleSetupData(params) {
         return this.doPut('getmodulesetupdata', params);
     }
@@ -3847,11 +3876,11 @@ class DataService {
     getProgramCodeList( params ){
         return this.doPut( 'cm/getProgramCodeList', params );
     }
-    
+
     getAllBusinessUnitsDataForSecurityGroup(params){
         return this.doPut('getLoginIdSecurityGroupListAllBusinessUnitsData',params);
     }
-	
+
     getAuditTrailDataForSecurityGroup(params) {
         return this.doPut('getLoginIdSecurityGroupListAuditTrailData',params);
     }
@@ -3859,11 +3888,11 @@ class DataService {
     getSecurityGroupListDataForLoginId(params) {
         return this.doPut('getLoginIdSecurityGroupListData', params);
     }
-	
+
     saveLoginIdSecurityGroupListData(params) {
         return this.doPut('saveLoginIdSecurityGroupListData', params);
     }
-	
+
     getFactoryOperationData ( params ) {
         return this.doPut( 'ncGeneral/getFactoryOperationData', params );
     }
@@ -3979,7 +4008,7 @@ class DataService {
     deleteDayData ( params ) {
         return this.doPut( 'deleteDayData', params );
     }
-    
+
     saveDayData( params ){
         return this.doPut( 'saveDayData', params );
     }
@@ -3987,7 +4016,7 @@ class DataService {
     getNcListForEsca( params ){
         return this.doPut( 'ncGeneral/getNcListForEsca', params );
     }
-    
+
     saveEscalationData( params ){
         return this.doPut( 'ncGeneral/saveEscalationData', params );
     }
@@ -4006,6 +4035,10 @@ class DataService {
 
     getDepartmentListForCodeMaintenance(params) {
         return this.doPut('cm/getDepartmentListForCodeMaintenance',params);
+    }
+
+    getRecordLockQueryResult(params) {
+        return this.doPut('getRecordLockQueryResult', params);
     }
 
     saveOrUpdateDepartmentListForCodeMaintenance(params) {
@@ -4028,6 +4061,14 @@ class DataService {
 
     saveOrUpdateWorkShiftForCodeMaintenance(params) {
         return this.doPut('cm/saveOrUpdateWorkShiftForCodeMaintenance', params);
+    }
+
+    getCountryCodeQueryResult(params) {
+        return this.doPut("cm/getCountryCodeQueryResult", params);
+    }
+
+    saveOrUpdateCountryCode(params) {
+        return this.doPut("cm/saveOrUpdateCountryCode", params);
     }
 
     static factory ( $q, $http, restService ) {

@@ -1,4 +1,4 @@
-// LINT_TAG CBBDE1CBEB30578AE0084B68DB83EBD95259648A087462B84D97C24C21C29850
+// LINT_TAG 3B7F5819A735AF01D82733F513F53BDFC57246866EA10A6D7711E327ABF2FDD7
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../components.controller';
@@ -121,6 +121,7 @@ class LoginIdController extends ComponentController {
         this.deletedCountryCodeList = [];
         this.domain.loginIdCountryCodeGridData = [];
         this.domain.isCreatingNew = true;
+        this.domain.isEditMode = true;
         this.$state.go("app.accesscontrol.loginid.loginiddetails");
     }
 
@@ -147,13 +148,14 @@ class LoginIdController extends ComponentController {
             printPartCostValue : false,
             allowBuAccessValue : true,
             webAdministratorValue : false,
-            mdAccess: false
+            mdAccessValue: false
         }
     }
 
     saveData() {
+        //TODO: we should check this
         const hasSecurityGroup = this.domain.securityGroupGridData && this.domain.securityGroupGridData.length;
-        if(hasSecurityGroup && (this.domain.loginIdDataModified || this.domain.currentBusinessUnitDataModified)) {
+        if((this.domain.loginIdDataModified || this.domain.currentBusinessUnitDataModified)) {
             this.saveLoginIdData();
         }
         this.Scope.$broadcast('LOGIN_ID_SAVE_CHANGES');
@@ -401,7 +403,9 @@ class LoginIdController extends ComponentController {
     checkGoingToStateToSaveModifiedData () {
         let goingToState = super.getGoingToState();
         let leavingState = this.leavingState;
-        if (( leavingState == "app.accesscontrol.loginid.currentbusinessunit" && goingToState == "app.accesscontrol.loginid.loginiddetails" ) || ( leavingState == "app.accesscontrol.loginid.loginiddetails" && goingToState == "app.accesscontrol.loginid.currentbusinessunit")) {
+        if (( leavingState == "app.accesscontrol.loginid.currentbusinessunit" && goingToState == "app.accesscontrol.loginid.loginiddetails" ) 
+        || ( leavingState == "app.accesscontrol.loginid.loginiddetails" && goingToState == "app.accesscontrol.loginid.currentbusinessunit")
+        || (this.domain.isCreatingNew && goingToState == "app.accesscontrol.loginid.loginiddetails")) {
             return false;
         }
         return true;
@@ -414,8 +418,7 @@ class LoginIdController extends ComponentController {
             case "stateChange":
                 super.cleanup();
                 $log.info( "goingtostate=", super.getGoingToState() );
-                const shouldPreventStateChange =  (this.checkGoingToStateToSaveModifiedData() && this.domain.isEditMode) ||
-                    !(this.domain.isCreatingNew && goingToState === "app.accesscontrol.loginid.loginidsupplieraccess");
+                const shouldPreventStateChange =  this.checkGoingToStateToSaveModifiedData() && this.domain.isEditMode;
                 if ( shouldPreventStateChange ) {
                     event.preventDefault();
                     this.warningMessage = this.vari[0].SAVE_DATA_WARNING;

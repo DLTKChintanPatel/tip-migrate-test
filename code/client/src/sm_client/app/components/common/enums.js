@@ -1,4 +1,4 @@
-// LINT_TAG A6E2DCA5B28FE024263CA29EA0143875FE31457953671FB1D752513C818A3720
+// LINT_TAG E66EB2D9B50E801F98AC31D122EBB7DD70157466011C61D48963E6D1334A78AA
 'use strict';
 
 class Enums {
@@ -259,6 +259,12 @@ class Enums {
         this.SPECIFIC_INSTRUCTION_AUDIT_TRAIL_CONTAINER = "specificInstructionAuditTrailContainer";
         this.SPECIFIC_INSTRUCTION_AUDIT_TRAIL_GENERIC_NAME = "specificInstructionDetails";
 
+        //Title Occupation
+        this.TITLE_OCCUPATION_LIST_GRID_CONTAINER = "specificInstructionListGridContainer";
+        this.TITLE_OCCUPATION_LIST_GENERIC_NAME = "specificInstructionList";
+        this.TITLE_OCCUPATION_AUDIT_TRAIL_CONTAINER = "specificInstructionAuditTrailContainer";
+        this.TITLE_OCCUPATION_AUDIT_TRAIL_GENERIC_NAME = "specificInstructionDetails";
+
         //LoginId
         this.ACCESS_CONTROL_LOGIN_ID_LIST_GRID_CONTAINER = "accessControlLoginIdListGridContainer";
         this.ACCESS_CONTROL_LOGIN_ID_LIST_GENERIC_NAME = "accessControlLoginIdListGenericName";
@@ -318,6 +324,10 @@ class Enums {
         this.TASK_PLAN_TEMPLATE_NC_TYPE_LIST_GRID_GENERIC_NAME = "taskPlanTemplateNcTypeListGridGenericName";
         this.CAUSE_CODE_NC_TYPE_LIST_GRID_CONTAINER = "ncTypeCauseCodeRelationListGridContainer";
         this.CAUSE_CODE_NC_TYPE_LIST_GRID_GENERIC_NAME = "ncTypeCauseCodeRelationListGeneraicName";
+        this.DEFECT_CODE_NC_TYPE_LIST_GRID_CONTAINER = "ncTypeDefectCodeRelationListGridContainer";
+        this.DEFECT_CODE_NC_TYPE_LIST_GRID_GENERIC_NAME = "ncTypeDefectCodeRelationListGeneraicName";
+        this.DISP_CODE_NC_TYPE_LIST_GRID_CONTAINER = "ncTypeDispCodeRelationListGridContainer";
+        this.DISP_CODE_NC_TYPE_LIST_GRID_GENERIC_NAME = "ncTypeDispCodeRelationListGeneraicName";
         this.TASK_PLAN_TEMPLATE_UPPER_GRID_CONTAINER = "taskPlanTemplateUpperGridContainer";
         this.TASK_PLAN_TEMPLATE_LOWER_GRID_CONTAINER = "taskPlanTemplateLowerGridContainer";
 
@@ -343,6 +353,14 @@ class Enums {
         this.SUBSCRIPTION_IDENTIFIER_LIST_GENERIC_NAME = "CodeMaintenanceSubscriptionIdentifier";
         this.WORK_SHIFT_LIST_GRID_CONTAINER = "CodeMaintenanceWorkShiftGridContainer";
         this.WORK_SHIFT_LIST_GENERIC_NAME = "CodeMaintenanceWorkShift";
+        this.COUNTRY_CODE_GRID_CONTAINER = "countryCodeGridContainer";
+        this.COUNTRY_CODE_GRID_GENERIC_NAME = "countryCodeGridGenericName"
+        this.RECORD_LOCK_LIST_GRID_CONTAINER = "recordLockListGridData";
+        this.RECORD_LOCK_LIST_GRID_GENERIC_NAME = "recordLockListGridGenericName";
+
+        //Work Order Maintenance
+        this.WO_OPERATION_STEP_GRID_CONTAINER = "woOperationStepGridContainer";
+        this.WO_OPERATION_STEP_GRID_GENERIC_NAME = "woOperationStepList";
     }
 }
 

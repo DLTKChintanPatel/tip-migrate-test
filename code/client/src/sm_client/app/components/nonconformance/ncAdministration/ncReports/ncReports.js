@@ -14,7 +14,7 @@ import 'angular-ui-sortable';
 let ncReports = angular.module( 'app.ncreports', [
     'ui.router',
     'ui.bootstrap',  
-    ncReportsPareto.name,
+    ncReportsPareto.name,  
     ncDailyActivityLog.name  
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{

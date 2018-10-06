@@ -1,3 +1,4 @@
+// LINT_TAG C0D8521CA00637063052657748B291048C02B6319279618BC5637C260800B1F4
 'use strict';
 import $log from 'hlog';
 
@@ -27,7 +28,7 @@ class CapabilityCodeService
         return this.dataService.reactivateCapability(request).then(result => result.data);
     }
 
-    getCapabilityCodeGridColumns(lang, $scope, $compile) {
+    getCapabilityCodeGridColumns(lang, thisScope, thisCompile) {
         let columns = [
             {
                 allowEditing: false,
@@ -60,7 +61,7 @@ class CapabilityCodeService
                 cellTemplate: (container, options) => {
                     if(options.data.revisedBy) {
                         container.append(`${options.data.revisedBy} `);
-                        container.append($compile(`<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownRevisedBy(${options.rowIndex})"></i>`)($scope));
+                        container.append(thisCompile(`<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownRevisedBy(${options.rowIndex})"></i>`)(thisScope));
                     }
                 }
             },

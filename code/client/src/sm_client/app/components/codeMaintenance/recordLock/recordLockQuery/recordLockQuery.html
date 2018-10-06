@@ -1,0 +1,62 @@
+<div class=" white-bk" style="padding:20px">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="pull-right">
+                <label>
+                    <div dx-check-box='{value: true, text: vm.vari[0].INCLUDE_CHILD_BU}' class="dx-check-box-font-fix" ng-model="vm.domain.queryData.includeChild"></div>
+                </label>
+                <button class="btn btn-md btn-primary" ng-click="vm.clearQuery()">{{vm.vari[0].CLEAR}}</button>
+                <button class="btn btn-md btn-primary" ng-click="vm.queryData()">{{vm.vari[0].OK}}</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-6 col-sm-12">
+            <div class="equal-margin">
+                <label>{{vm.vari[0].SEQUENCE_NUMBER}}</label>
+                <input type="number" maxlength="10" class="form-control input-sm" ng-model="vm.domain.queryData.lockSn"/>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-6 col-sm-12">
+            <div class="equal-margin">
+                <label>{{vm.vari[0].LOCKED_BY}}</label>
+                <input type="text" maxlength="8" class="form-control input-sm" ng-model="vm.domain.queryData.lockBy" style="text-transform: lowercase;"/>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-6 col-sm-12">
+            <div class="equal-margin">
+                <label>{{vm.vari[0].DATE_LOCKED}}</label>
+                <input id="record-lock-date-locked" type="text" class="form-control input-sm" ng-model="vm.domain.queryData.lockDate"/>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-6 col-sm-12">
+            <div class="equal-margin">
+                <label>{{vm.vari[0].MODULE}}</label>
+                <input type="text" maxlength="3" class="form-control input-sm" ng-model="vm.domain.queryData.moduleCode" capitalize="true"/>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-6 col-sm-12">
+            <div class="equal-margin">
+                <label>{{vm.vari[0].LOCK_STATUS}}</label>
+                <div id="recordLockedCheckBox" dx-check-box="{value: true, onValueChanged: checkBoxToggled}" ng-model="vm.domain.queryData.recordLocked"></div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-6 col-sm-12">
+            <div class="equal-margin">
+                <label>{{vm.vari[0].LOCKED_FOR_OFFLINE}}</label>
+                <div id="lockedForOfflineCheckBox" dx-check-box="{value: null, onValueChanged: checkBoxToggled}" ng-model="vm.domain.queryData.lockedForOffline"></div>
+            </div>
+        </div>
+    </div>
+</div>

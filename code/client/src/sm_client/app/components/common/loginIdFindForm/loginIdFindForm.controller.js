@@ -1,4 +1,4 @@
-// LINT_TAG F696E58DFA52A791245E8B487AA91B8B260AA16B355A80287EDAD06425C5CA1B
+// LINT_TAG 99BA243E6E8EFA10C2E560AEEFB5767A4FE43A17B3D96AAFEEA768BF4AB5B4B2
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -8,8 +8,6 @@ import Enums from '../../common/enums';
 
 var parentScope = {};
 var multiSelect = false;
-
-//TODO Not used as of 4/6/2018, remove this all if still not used in a year.
 
 class LoginIdFindFormController{
 	constructor($stateParams, $state, $q, $scope, $compile, dataService){

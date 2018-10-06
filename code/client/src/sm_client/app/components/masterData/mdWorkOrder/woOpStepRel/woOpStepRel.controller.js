@@ -1,10 +1,10 @@
-// LINT_TAG 239B10DCD0D37479B802E4C67332F42F113AF9D5B5C02B84A6BDE3AE271696D7
+// LINT_TAG 655114ADA044789AFED61F795A274F485535BC612BE9C443186234E431C71B49
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
 import MasterDataController from '../../masterData.controller';
 import GridController from '../../../grid/grid.controller';
-import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig } from '../../../grid/grid.controller';
+import { getGridInstance, getToolBarConfig, initGridStateStoring } from '../../../grid/grid.controller';
 
 class WOOpStepRelController extends MasterDataController {
     constructor(woOpStepRelService, dataService, $state, mdworkorderdomain, $stateParams, $q, $scope, $location, $timeout) {
@@ -32,7 +32,7 @@ class WOOpStepRelController extends MasterDataController {
         //     if(self.opStepListGridData.length > 0){
         //         self.selectedStepIndex = 0;
         //         self.selectedStep = self.opStepListGridData[self.selectedStepIndex];
-        //         let dataGrid = getGridInstance( self.gridListContainer );
+        //         let dataGrid = getGridInstance( self.workOrderStepGridContainer );
         //         dataGrid.selectRows(self.selectedStep, false );
         //     }
         // });
@@ -91,7 +91,8 @@ class WOOpStepRelController extends MasterDataController {
         this.auditTrailRouteRev = this.domain.selectedListRow.routeRev;
         this.maxRouteRev = this.domain.selectedListRow.routeRev;
         this.woOpStepRelGridCanEdit = this.gridCanEdit;
-        this.gridListContainer = 'gridListContainer';
+        this.workOrderStepGridContainer = this.enums.WO_OPERATION_STEP_GRID_CONTAINER;
+        this.workOrderStepGridGenericName = this.enums.WO_OPERATION_STEP_GRID_GENERIC_NAME;
         this.operationCodes = [];
         this.getOperationCodes();
         if (this.userData.businessUnitObj.allowEditRouteFromHost == "F") {
@@ -115,7 +116,7 @@ class WOOpStepRelController extends MasterDataController {
         this.domain.recordEdited = true;
         this.opRecordedEdited = true;
         this.opNewRecord = true;
-        //gridAddRow(this.gridListContainer);
+        //gridAddRow(this.workOrderStepGridContainer);
         let params = {
             stepOrderSub: 1,
             //routeNumber: self.domain.routingData.routeCode.routeNumber,
@@ -143,7 +144,7 @@ class WOOpStepRelController extends MasterDataController {
         this.selectedStepIndex = this.opStepListGridData.length - 1;
         this.selectedStep = this.opStepListGridData[this.selectedStepIndex];
         this.newRec = this.selectedStepIndex;
-        let dataGrid = getGridInstance(this.gridListContainer);
+        let dataGrid = getGridInstance(this.workOrderStepGridContainer);
         dataGrid.selectRowsByIndexes(this.selectedStepIndex);
 
 
@@ -235,7 +236,7 @@ class WOOpStepRelController extends MasterDataController {
                     this.newRec = this.selectedStepIndex;
                     this.selectedStep = this.opStepListGridData[this.selectedStepIndex];
                 }
-                let dataGrid = getGridInstance(this.gridListContainer);
+                let dataGrid = getGridInstance(this.workOrderStepGridContainer);
                 dataGrid.selectRows(this.selectedStep, false);
             }
         } else {
@@ -262,7 +263,7 @@ class WOOpStepRelController extends MasterDataController {
                 this.newRec = this.selectedStepIndex;
                 this.selectedStep = this.opStepListGridData[this.selectedStepIndex];
             }
-            let dataGrid = getGridInstance(this.gridListContainer);
+            let dataGrid = getGridInstance(this.workOrderStepGridContainer);
             dataGrid.selectRows(this.selectedStep, false);
         }
     }
@@ -498,7 +499,7 @@ class WOOpStepRelController extends MasterDataController {
 
         };
 
-
+        
         return gridConfig;
     }
 

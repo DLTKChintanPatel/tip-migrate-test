@@ -1,3 +1,4 @@
+// LINT_TAG 3BCEECD5EB081088A6DBE32BCBC520459C77689E9437F02D6EF3CB1122534C7D
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -12,10 +13,9 @@ class CapabilityCodeController extends CodeMaintenanceController {
         this.capabilityCodeService = capabilityCodeService;
         this.userData = this.dataService.getUser().getUserData();
         this.gridInstance = null;
-        this.gridConfig = this.getGridConfig();
         this.$scope = $scope;
         this.$compile = $compile;
-
+        this.gridConfig = this.getGridConfig();
         this.insertRowData = null; //saves row data for reactivate.
 
         /*Based on menu item access set following flag*/
@@ -198,7 +198,7 @@ class CapabilityCodeController extends CodeMaintenanceController {
                 }else{
                     defer.resolve();
                 }
-        });;
+        });
     }
 
     insertRow(row, defer, e){

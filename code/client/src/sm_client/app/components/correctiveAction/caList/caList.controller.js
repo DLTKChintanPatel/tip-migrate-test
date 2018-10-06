@@ -1,4 +1,4 @@
-// LINT_TAG F545475FE53DE6DB9BFB72B92838C451C8160A108828A9D389DAA2C32E48C8B1
+// LINT_TAG E2C70ABD15BD41F84901A5D7BEC5669CB3729521C5244C68D4383E9CDA3BC680
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -108,6 +108,7 @@ class CaListController extends CorrectiveActionController {
         let self = this;
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
         gridConfig.columns = this.caListService.getListGridColumns( vari[0] );
+        this.baseColumnCount = gridConfig.columns.length;
         gridConfig.columnAutoWidth = true;
         gridConfig.editing = {
             "mode": 'row'
@@ -231,6 +232,7 @@ class CaListController extends CorrectiveActionController {
                 } else {
                     $log.info( "loadCAList.messageType: " + data.data.messageType );
                     this.caListGridData = data.data.caresponseDTO;
+                    this.buildAdditionalGridColumns(this);
                     this.pivotGridConfig = updatePivotGridConfig( this.caListGridData );
                     this.domain.setSelectedListRow( null );
                     this.domain.setCurrentGridResults( data.data.caresponseDTO );
@@ -243,6 +245,34 @@ class CaListController extends CorrectiveActionController {
                 }
             } );
     }
+
+    clearGridColumnsToBase(dataGrid) {
+        if ( this.caListGridConfig && this.caListGridConfig.columns ) {
+            for ( let i = (this.caListGridConfig.columns.length -1) ; i >= this.baseColumnCount ; i-- ) {
+                dataGrid.deleteColumn(i);
+            }
+        }
+    }
+    
+    buildAdditionalGridColumns(self) {
+        let dataGrid = getGridInstance( self.caListGridContainer );
+        self.clearGridColumnsToBase(dataGrid);
+    
+        let addon = [];
+        if ( self.caListGridData && self.caListGridData[0] && self.caListGridData[0].additionalFields ) {
+            addon = self.caListGridData[0].additionalFields;
+        }
+        for ( let i = 0; i < addon.length; i++ ) {
+            let field = "additionalFields[" + i + "].customValue";
+            let display = self.vari[0][addon[i].displayName];
+            dataGrid.addColumn({
+                "alignment": 'center',
+                "dataField": field,
+                "caption":   display
+            });
+        }
+    }
+
     refreshData () {
         var params;
         if ( this.domain.query ) {
