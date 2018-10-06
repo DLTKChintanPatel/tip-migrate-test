@@ -1,3 +1,4 @@
+// LINT_TAG 6962EADB13C0E99BAF1E20EBCBF9DD8235C8BE63FEC9C29FA70E9DBA88445070
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -198,7 +199,7 @@ class CapabilityCodeController extends CodeMaintenanceController {
                 }else{
                     defer.resolve();
                 }
-        });;
+        });
     }
 
     insertRow(row, defer, e){
