@@ -24,11 +24,22 @@ class ncTypeSetupHistoryController extends ncTypeSetupController {
         this.ncTypeHistoryListGridConfig = this.getHistoryGridConfig(self);
         this.initAttachmentBars();
         this.loadNcTypeHistory();
+        
+        $scope.$on( 'LANGUAGE_READY', function () {
+            self.vari = self.dataService.returnLanguage();
+            self.ncTypeHistoryListGridConfig = self.getHistoryGridConfig(self);
+        } );
+
+        $scope.$on( 'CANCEL_DATA', function ( event, arg ) {
+            self.loadNcTypeHistory();
+        } );
+
+        $scope.$on( 'SAVE_DATA', function ( event, arg ) {
+            self.loadNcTypeHistory();
+        } );
 
         $scope.$on( 'RECORD_CHANGED', function ( event, arg ) {
-            self.commentAttachmentSetting.attachmentGrp = 0;
-            self.domain.ncType.isAttachmentModified = "F";
-            self.loadCommentData(self.domain.ncType);
+            self.loadNcTypeHistory();
         } );
         
     }

@@ -2584,9 +2584,10 @@ class AppController extends ComponentController {
                                         "accessType": this.userData.menuAccessMap["NCfrmNcProcessRptSetup372"] ? this.userData.menuAccessMap["NCfrmNcProcessRptSetup372"].accessType : "N"
                                     },
                                     {
-                                        "isVisible": true,
+                                        "isVisible": this.userCanViewPage('NCfrmNcType372') && this.userData.businessUnitObj.buIsMasterBu == 'F',
                                         "name": lang.NC_TYPE_SETUP,
-                                        "url": "app.nctypesetup.nctypesetupnctypelist"
+                                        "url": "app.nctypesetup.nctypesetupnctypelist",
+                                        "accessType": this.userData.menuAccessMap["NCfrmNcType372"] ? this.userData.menuAccessMap["NCfrmNcType372"].accessType : "N"
                                     }
                                 ]
                             }

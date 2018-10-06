@@ -20,7 +20,7 @@
             <div>
                 <div class="equal-margin">
                     <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].NCTYPE_CHILD_DOC_TYPE}}">{{vm.vari[0].NCTYPE_CHILD_DOC_TYPE}}</label>
-                    <select class="form-control" ng-model="vm.domain.ncType.childDocType" style="max-width:70px" ng-options="x for x in vm.domain.ncTypeNameList"
+                    <select class="form-control" ng-model="vm.domain.ncType.childDocType" style="max-width:70px" ng-options="x for x in vm.domain.ncTypeNameList" ng-disabled="vm.screenIsViewOnly"
                     ng-change="vm.domain.setEditedNcType('childDocType', vm.domain.ncType.childDocType);" />
                 </div>
                 <!-- dropdropdown of all current ncTypes (names only) vm.domain.ncTypeNameList -->
@@ -150,7 +150,7 @@
                     </div>
                     <div>
                         <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].NCTYPE_INVOKE_TRACE_CONTROL}}">{{vm.vari[0].NCTYPE_INVOKE_TRACE_CONTROL}}</label>
-                        <select class="form-control" ng-model="vm.domain.ncType.invokeTraceControl" style="max-width:60px" ng-options="x for x in vm.nmpOptions"/>
+                        <select class="form-control" ng-model="vm.domain.ncType.invokeTraceControl" ng-disabled="vm.screenIsViewOnly" style="max-width:60px" ng-options="x for x in vm.nmpOptions"/>
                     </div>
                     <div>
                         <input type="checkbox" id="allowMultiIpPopulate" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"

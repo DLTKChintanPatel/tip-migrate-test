@@ -29,8 +29,25 @@ class ncTypeSetupCATypeRelationController extends ncTypeSetupController {
         var self = this;
 
         $scope.$on( 'LANGUAGE_READY', function () {
-            self.vari = self.dataService.returnLanguage();
-            
+            self.vari = self.dataService.returnLanguage();          
+        } );
+
+        $scope.$on( 'CANCEL_DATA', function ( event, arg ) {
+            self.manageScreenAccess();
+            self.selectedRow = null;
+            self.selectedRowIndex = null;
+            self.isEdited = false;
+            self.ncTypeSetupCaTypeRelationGridData = [];
+            self.getRelationList();
+        } );
+
+        $scope.$on( 'SAVE_DATA', function ( event, arg ) {
+            self.manageScreenAccess();
+            self.selectedRow = null;
+            self.selectedRowIndex = null;
+            self.isEdited = false;
+            self.ncTypeSetupCaTypeRelationGridData = [];
+            self.getRelationList();
         } );
 
         $scope.$on( 'RECORD_CHANGED', function ( ) {
@@ -53,7 +70,7 @@ class ncTypeSetupCATypeRelationController extends ncTypeSetupController {
 
     manageScreenAccess(){
         this.gridCanEdit = true;
-        if(this.userData.businessUnit != this.domain.ncType.businessUnit){
+        if( this.isNcTypeModuleViewOnly()){
             this.gridCanEdit = false;
         }
     }

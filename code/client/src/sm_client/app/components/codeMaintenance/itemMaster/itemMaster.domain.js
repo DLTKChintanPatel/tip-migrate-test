@@ -28,6 +28,7 @@ class ItemMasterDomain {
         // this.isFromSfeWorkIns = false
 
         this.queryObj = {}
+        this.accessType = ""
     }
 
     clear () {

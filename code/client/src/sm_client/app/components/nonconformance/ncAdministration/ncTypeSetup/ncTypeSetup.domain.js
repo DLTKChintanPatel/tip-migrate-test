@@ -5,6 +5,10 @@ import Enums from '../../../common/enums';
 
 class ncTypeSetupDomain{
     constructor(){
+        this.screenIsViewOnly = false;
+        this.createNewDisable = false;
+        this.deleteDisable = false;
+        this.saveDataDisable = true;
         this.ncType = {};
         this.originalNcType = {};
         this.editedNcType = {};
@@ -14,6 +18,11 @@ class ncTypeSetupDomain{
         this.saveDataDisable = true;
         this.dispositionCodeList = [];
         this.processReportList = [];
+        this.causeCodeList = [];
+        this.defectCodeList = [];
+        this.disCodeList = [];
+
+
     }
 
     /**Call on new NC Type creation */
