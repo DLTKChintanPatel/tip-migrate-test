@@ -1,4 +1,4 @@
-// LINT_TAG 6A103B3C63B8E951B1DD6BDBFA8D68CB920DCD5EEC7908E6B587925025329329
+// LINT_TAG 8DF57315584E5C567EB0A80C35B14ADEA1EA67978A01F0806B7CCB536DADD1EE
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -382,7 +382,9 @@ public class NonconformanceService {
             nonconformance = nonconformanceDAO.getNonconformance(aRequest.getncnumber(), aRequest.getBusinessUnit());
         }
         PropertyHelper.copyProperties(nonconformance, ncResponse, PropertyHelper.getNullPropertyNames(nonconformance));
-
+        
+        ncResponse.setNcRecord(nonconformance);
+        
         List<NcLineDTO> nclines = getNclineDTOs(ncResponse.getNcsn(), ncResponse.getBusinessUnit());
         List<TraceableElementDTO> traceableElements = getTraceableElements(ncResponse.getNcsn(), ncResponse.getBusinessUnit());
         List<NcSerialCreateDTO> serialCreates = getSerialCreates(ncResponse.getNcsn(), ncResponse.getBusinessUnit());
