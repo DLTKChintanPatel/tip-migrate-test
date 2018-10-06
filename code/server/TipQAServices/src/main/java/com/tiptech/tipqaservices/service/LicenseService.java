@@ -1,4 +1,4 @@
-// LINT_TAG 194C10D39566E105B40ECEF456D3597CE8C31A84989BACE197354E3E489F06F6
+// LINT_TAG DF58E61F9D70F2F60FBA8180BE31F41C524FA64F1A4B309675A645D8A699C5F5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -395,5 +395,6 @@ public class LicenseService {
         licenseResponseDTO.setSr(licenseInfo.hasSRLicense());
         licenseResponseDTO.setTi(licenseInfo.hasTILicense());
         licenseResponseDTO.setTm(licenseInfo.hasTMLicense());
+        licenseResponseDTO.setSqm(licenseInfo.hasSqmLicense());
     }
 }

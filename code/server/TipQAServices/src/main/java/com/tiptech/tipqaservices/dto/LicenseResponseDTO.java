@@ -1,3 +1,4 @@
+// LINT_TAG 38ED18D8EE97860C0EE1BFCEDA43C549EF98F0DFBA6590AED351FCA22917CD7C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -44,6 +45,7 @@ public class LicenseResponseDTO extends BaseDTO {
     private boolean sr;
     private boolean ti;
     private boolean tm;
+    public boolean sqm;
     private boolean iDeltek;
     private boolean iGeneric;
     private boolean iInfor;
@@ -356,6 +358,14 @@ public class LicenseResponseDTO extends BaseDTO {
 
     public void setOverageDelayInSeconds(int overageDelayInSeconds) {
         this.overageDelayInSeconds = overageDelayInSeconds;
+    }
+
+    public boolean isSqm() {
+        return sqm;
+    }
+
+    public void setSqm(boolean sqm) {
+        this.sqm = sqm;
     }
 
 }
