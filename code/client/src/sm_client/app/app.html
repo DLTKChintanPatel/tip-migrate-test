@@ -273,7 +273,7 @@
                             <span class="title">{{vm.vari[0].NC}}</span>
                         </a>
                     </li>
-                    <li class="nav-item" ng-class="{'ng-hide': !vm.userData.menuAccessMap.PSfrmRIInspect2 && vm.userData.restrictSupplier}" ng-if="(vm.userData.moduleId != vm.enums.MODULE_NAME.SFE) && vm.userData.licenseInfo.si">
+                    <li class="nav-item" ng-class="{'ng-hide': !vm.userData.menuAccessMap.PSfrmRIInspect2 && vm.userData.restrictSupplier}" ng-if="(vm.userData.moduleId != vm.enums.MODULE_NAME.SFE) && vm.userData.licenseInfo.ri">
                         <!-- TODO Change Back when mega menu has more then 1 Item -->
                         <a ng-click="vm.megaMenu('RI')">
                         <!-- <a ui-sref="app.sourceinspection.sourcelist"> -->
@@ -300,7 +300,7 @@
                         </a>
                     </li>
 
-                    <li class="nav-item" ng-if="(vm.userData.moduleId != vm.enums.MODULE_NAME.SFE) && vm.userData.licenseInfo.si">
+                    <li class="nav-item" ng-if="(vm.userData.moduleId != vm.enums.MODULE_NAME.SFE) && vm.userData.licenseInfo.sqm">
                         <a ng-click="vm.megaMenu('SM')">
                             <span class="left-menu-icon">
                                 <img src="images/icons/supplier_management.png" title="Supplier Management">
