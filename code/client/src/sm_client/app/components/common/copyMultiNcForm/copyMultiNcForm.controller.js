@@ -1,4 +1,4 @@
-// LINT_TAG D72D98C334D6F4DB9903ABA4875837AF1273680B8F039FBBAB8A08FC3FC84412
+// LINT_TAG FD37A007C0BF040A8A9351F36F91074A8A1A1433BCBA8D24FA72927B893D425D
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -55,6 +55,8 @@ class CopyMultiNcFormController {
             'height': '500px',
             'overflow': 'auto'
         };
+        this.ncDateCreat = null;
+        this.dueDate = null;
         $log.info("CopyMultiNcFormController mid constructor");
 
         cmnf = this;
@@ -72,6 +74,45 @@ class CopyMultiNcFormController {
         $log.info("pheight", this.pheight);
     }
 
+    /** Convert string date into javascript object */
+    frmtDateToDate(strDate, ignoreSeconds) {
+        if (strDate) {
+            let date = new Date(strDate);
+            if (ignoreSeconds) {
+                date.setSeconds(0);
+            }
+            return date;
+        } else {
+            return null;
+        }
+    }
+
+    dateToFrmtDate(dateObj) {
+        if ( dateObj ) {
+            let date = new Date( dateObj );
+            let str = "" + ( date.getMonth() + 1 );
+            let pad = "00";
+            let month = pad.substring( 0, pad.length - str.length ) + str;
+            str = "" + date.getDate();
+            let day = pad.substring( 0, pad.length - str.length ) + str;
+            pad = "0000";
+            str = "" + date.getFullYear();
+            let year = pad.substring( 0, pad.length - str.length ) + str;
+            pad = "00";
+            str = "" + date.getHours();
+            let hours = pad.substring( 0, pad.length - str.length ) + str;
+            str = "" + date.getMinutes();
+            let minutes = pad.substring( 0, pad.length - str.length ) + str;
+            str = "" + date.getSeconds();
+            let seconds = pad.substring( 0, pad.length - str.length ) + str;
+            let amOrPm = hours >= 12 ? ' pm' : ' am';
+
+            let frmtDate = ( month + '/' + day + '/' + year + " " + hours + ":" + minutes + ":" + seconds + amOrPm);
+            return frmtDate;
+        } else {
+            return null;
+        }
+    }
 
     cmnfInitialize() {
         $log.info("cmnfInitialize");
@@ -181,6 +222,8 @@ class CopyMultiNcFormController {
         this.newNc.ncsn = this.ncCounter;
         this.newNc.ncnumber = 'NEW';
         this.newNc.ncStatus = 'NEW';
+        this.ncDateCreat = null;
+        this.dueDate = null;
         if (!this.newNc.ncWhoResp) {
             this.newNc.ncWhoResp = this.userData.loginId;
         }
@@ -470,7 +513,7 @@ class CopyMultiNcFormController {
         params.ncStatus = row.ncStatus;
         params.ncWhoResp = row.ncWhoResp;
         params.ncInspector = row.ncInspector;
-        params.dueDate = row.dueDate;
+        params.dueDate = row.dueDate ? this.dateToFrmtDate(row.dueDate) : null;
         params.workOrder = row.workOrder;
         params.ncPn = row.ncPn;
         params.ncPnRev = row.ncPnRev;
@@ -639,7 +682,8 @@ class CopyMultiNcFormController {
         this.newNc.ncTypeRev = row.ncTypeRev;
         this.newNc.ncStatus = row.ncStatus;
         this.newNc.ncWhoResp = row.ncWhoResp;
-        this.newNc.dueDate = row.dueDate;
+        this.newNc.ncDateCreat = row.ncDateCreat ? this.frmtDateToDate(row.ncDateCreat) : null;
+        this.newNc.dueDate = row.dueDate ? this.frmtDateToDate(row.dueDate) : null;
         this.newNc.workOrder = row.workOrder;
         this.newNc.ncPn = row.ncPn;
         this.newNc.ncPnRev = row.ncPnRev;
@@ -692,7 +736,7 @@ class CopyMultiNcFormController {
                     let row = data.data;
                     this.newNcLines = row.ncline;
 
-                    this.loadNewNcFromDb(row);
+                    this.loadNewNcFromDb(row.ncRecord);
 
 
                     this.setDefaultNcData();
