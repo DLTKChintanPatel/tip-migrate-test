@@ -211,7 +211,7 @@ class NcTypeSetupController extends ComponentController {
     }
 
     isNcTypeModuleViewOnly(){
-        if(this.domain.ncType.ncTypePk != 0){
+        if(this.domain.ncType.ncTypePk != 0 && this.domain.saveDataDisable == true){
             if(this.domain.accessType != "E" || this.domain.ncType.businessUnit != this.userData.businessUnit){
                 this.domain.screenIsViewOnly = true;
                 this.domain.createNewDisable = true;
