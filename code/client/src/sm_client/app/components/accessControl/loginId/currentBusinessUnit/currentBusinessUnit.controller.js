@@ -1,4 +1,4 @@
-// LINT_TAG 5E77BBCD9EDAF838F1792DA3D99A61FF3B2C040D8B300E133BABD95658326ACC
+// LINT_TAG 19D27332D740782081CD25403BC7E445F9AE4C4371CF0598049B70A676B9319A
 'use strict';
 import $log from 'hlog';
 import LoginIdController from '../loginId.controller';
@@ -369,6 +369,7 @@ class CurrentBusinessUnitController extends LoginIdController {
         angular.element('#workShiftFind').modal('hide');
         if(selectedRow && selectedRow[0].workShift){
             this.domain.currentBusinessUnitDetail.workShift = selectedRow[0].workShift;
+            this.domain.currentBusinessUnitDetail.workShiftDescription = selectedRow[0].workShiftDesc;
             this.currentBusinessUnitDataChanged();
         }
     }
