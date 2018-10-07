@@ -1,4 +1,4 @@
-// LINT_TAG 80E7E30D3712C9EEFE7A6BB7FEEA0700EA26150C498FDE712AC970245F692EBF
+// LINT_TAG 31A47E8C6F0C26941DEDF5978C4C51A5C649DFCB666BCDD39ED7B80B38A7E75C
 'use strict';
 import $log from 'hlog';
 import programToNcrApprovalRelationController from '../programToNcrApprovalRelation.controller';
@@ -36,7 +36,7 @@ class programToNcrApprovalRelationQueryController extends programToNcrApprovalRe
             businessUnit: this.userData.businessUnit,
             programCode: this.queryData.programCode ? this.queryData.programCode.toUpperCase() : "",
             programDesc: this.queryData.programDesc ? this.queryData.programDesc : "",
-            useProgramMrbAppr: this.queryData.useProgramMrbAppr ? this.queryData.useProgramMrbAppr == true ? "T" : "F" : null,
+            useProgramMrbAppr: this.queryData.useProgramMrbAppr == true ? 'T' : (this.queryData.useProgramMrbAppr == false ? 'F' : this.queryData.useProgramMrbAppr),
         }
         this.dataService.getNCProgramList(params)
             .then(data => {

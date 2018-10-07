@@ -1,4 +1,4 @@
-// LINT_TAG 44655976EB489B697F0AE65410E57CA80362DD0683F0F9E7210168D80E6C7515
+// LINT_TAG 52744882D395FBF42B545CB76E6B90562AD8304A7064E291E8174CAE7D126C7F
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -22,6 +22,8 @@ import ncTypeSetupTaskPlanTemplate from './ncTypeSetupTaskPlanTemplate/ncTypeSet
 import ncTypeSetupCATypeRelation from './ncTypeSetupCATypeRelation/ncTypeSetupCATypeRelation';
 import ncTypeSetupProcessReportTypeRelation from './ncTypeSetupProcessReportTypeRelation/ncTypeSetupProcessReportTypeRelation';
 import ncTypeSetupCauseCodeRelation from './ncTypeSetupCauseCodeRelation/ncTypeSetupCauseCodeRelation';
+import ncTypeSetupDefectCodeRelation from './ncTypeSetupDefectCodeRelation/ncTypeSetupDefectCodeRelation';
+import ncTypeSetupDispCodeRelation from './ncTypeSetupDispCodeRelation/ncTypeSetupDispCodeRelation';
 import ncTypeSetupComments from './ncTypeSetupComments/ncTypeSetupComments';
 import ncTypeSetupEscalation from './ncTypeSetupEscalation/ncTypeSetupEscalation';
 import ncTypeSetupHistory from './ncTypeSetupHistory/ncTypeSetupHistory';
@@ -44,7 +46,9 @@ let nctypesetup = angular.module( 'app.nctypesetup', [
     ncTypeSetupComments.name,
     ncTypeSetupEscalation.name,
     ncTypeSetupHistory.name,
-    ncTypeSetupCauseCodeRelation.name
+    ncTypeSetupCauseCodeRelation.name,
+    ncTypeSetupDefectCodeRelation.name,
+    ncTypeSetupDispCodeRelation.name
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
         $urlRouterProvider.otherwise( '/' );

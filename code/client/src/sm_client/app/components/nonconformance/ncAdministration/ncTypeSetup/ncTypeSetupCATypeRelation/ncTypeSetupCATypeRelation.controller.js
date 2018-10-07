@@ -1,4 +1,4 @@
-// LINT_TAG 2343417D8E3AA7E8DAE7EEA26E75CADE60D42AA3980F7EBB1FBF200C8050D237
+// LINT_TAG 751D714ECE854E111B079499318FC5AC7560F133FFE7D80957D294AD53AA21AB
 'use strict';
 import $log from 'hlog';
 import ncTypeSetupController from '../ncTypeSetup.controller';
@@ -29,8 +29,25 @@ class ncTypeSetupCATypeRelationController extends ncTypeSetupController {
         var self = this;
 
         $scope.$on( 'LANGUAGE_READY', function () {
-            self.vari = self.dataService.returnLanguage();
-            
+            self.vari = self.dataService.returnLanguage();          
+        } );
+
+        $scope.$on( 'CANCEL_DATA', function ( event, arg ) {
+            self.manageScreenAccess();
+            self.selectedRow = null;
+            self.selectedRowIndex = null;
+            self.isEdited = false;
+            self.ncTypeSetupCaTypeRelationGridData = [];
+            self.getRelationList();
+        } );
+
+        $scope.$on( 'SAVE_DATA', function ( event, arg ) {
+            self.manageScreenAccess();
+            self.selectedRow = null;
+            self.selectedRowIndex = null;
+            self.isEdited = false;
+            self.ncTypeSetupCaTypeRelationGridData = [];
+            self.getRelationList();
         } );
 
         $scope.$on( 'RECORD_CHANGED', function ( ) {
@@ -53,7 +70,7 @@ class ncTypeSetupCATypeRelationController extends ncTypeSetupController {
 
     manageScreenAccess(){
         this.gridCanEdit = true;
-        if(this.userData.businessUnit != this.domain.ncType.businessUnit){
+        if( this.isNcTypeModuleViewOnly()){
             this.gridCanEdit = false;
         }
     }

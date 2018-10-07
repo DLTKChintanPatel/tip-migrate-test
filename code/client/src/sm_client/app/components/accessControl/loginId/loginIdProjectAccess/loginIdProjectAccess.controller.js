@@ -1,4 +1,4 @@
-// LINT_TAG ABE2AA90DCEC885D894A91695138DF128D8F6C68CDA7A330D83326840F895BCC
+// LINT_TAG EBEABF1462C62442F83C72B06D8B5049C232941483995ABA238958ED50611D09
 'use strict';
 import $log from 'hlog';
 import LoginIdController from '../loginId.controller';
@@ -200,8 +200,12 @@ class loginIdProjectAccessController extends LoginIdController {
         const deletedRowIndex = this.loginIdProjectAccessGridData.indexOf(deletedProjectAccess);
         this.loginIdProjectAccessGridData.splice(deletedRowIndex, 1);
 
-        const deletedNewProjectIndex = this.domain.newProjectAccessList.indexOf(deletedProjectAccess);
-        this.domain.newProjectAccessList.splice(deletedNewProjectIndex, 1);
+        if (Array.isArray(this.domain.newProjectAccessList)) {
+            const deletedNewProjectIndex = this.domain.newProjectAccessList.indexOf(deletedProjectAccess);
+            if (deletedNewProjectIndex !== -1) {
+                this.domain.newProjectAccessList.splice(deletedNewProjectIndex, 1);
+            }
+        }
 
         if (this.loginIdProjectAccessGridData.length) {
             this.domain.currentSelectedProjectAccessRecord = this.loginIdProjectAccessGridData[0];
@@ -212,26 +216,44 @@ class loginIdProjectAccessController extends LoginIdController {
     }
 
     projectFindFormGridClickOK([data]) {
-        const newProjectAccess = {
-            project: data.project,
-            contract: data.contract,
-            whoModified: this.dataService.getUser().getUserData().loginId,
-            dateModified: new Date().valueOf(),
-            priority: data.priorityRating,
-            new: true,
-            loginId: this.domain.currentSelectedLoginIdRecord.loginid,
-            businessUnit: this.domain.currentSelectedLoginIdRecord.businessUnit
-        };
 
-        if (Array.isArray(this.domain.newProjectAccessList)) {
-            this.domain.newProjectAccessList.push(newProjectAccess);
-        } else {
-            this.domain.newProjectAccessList = [newProjectAccess];
-        }
+        this.dataService.getCurrentDBTime().then(result => {
+            const isDuplicate = this.loginIdProjectAccessGridData &&
+                this.loginIdProjectAccessGridData.some(row => row.project === data.project);
+            const isFirst = this.loginIdProjectAccessGridData && this.loginIdProjectAccessGridData.length;
 
-        this.loginIdProjectAccessGridData.push(newProjectAccess);
-        angular.element('#projectQuery').modal('hide');
-        this.dataModified();
+            if (isDuplicate) {
+                angular.element('#projectQuery').modal('hide');
+                this.warningMessage = this.vari[0].DUPLICATE_PROJECT_FOR_LOGIN;
+                angular.element('#loginIdProjectAccessWarningModal').modal('show');
+            } else {
+                const newProjectAccess = {
+                    project: data.project,
+                    contract: data.contract,
+                    whoModified: this.dataService.getUser().getUserData().loginId,
+                    dateModified: result.data.currentDate,
+                    priority: data.priorityRating,
+                    new: true,
+                    loginId: this.domain.currentSelectedLoginIdRecord.loginid,
+                    businessUnit: this.domain.currentSelectedLoginIdRecord.businessUnit
+                };
+
+                if (Array.isArray(this.domain.newProjectAccessList)) {
+                    this.domain.newProjectAccessList.push(newProjectAccess);
+                } else {
+                    this.domain.newProjectAccessList = [newProjectAccess];
+                }
+
+                this.loginIdProjectAccessGridData.push(newProjectAccess);
+
+                if (isFirst) {
+                    this.changeSelectedRow(newProjectAccess);
+                }
+
+                angular.element('#projectQuery').modal('hide');
+                this.dataModified();
+            }
+        });
     }
 
     getAuditTrailGridConfig() {
@@ -262,17 +284,17 @@ class loginIdProjectAccessController extends LoginIdController {
             businessUnit: this.domain.currentSelectedLoginIdRecord.businessUnit
         };
         this.projectHistoryData = [];
-        this.loginIdProjectAccessService.getLoginIdProjectAccessAuditTrail( params ).then( data => {
+        this.loginIdProjectAccessService.getLoginIdProjectAccessAuditTrail(params).then(data => {
             let message = data.message;
-            if ( message ) {
+            if (message) {
                 this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
-                angular.element( '#warningModal' ).modal( 'show' );
+                angular.element('#warningModal').modal('show');
             } else {
-                if ( data.gProjectIdRelAuditList ) {
+                if (data.gProjectIdRelAuditList) {
                     this.projectHistoryData = data.gProjectIdRelAuditList;
                 }
             }
-        } );
+        });
         angular.element("#projectAccessAuditTrail").modal('show');
     }
 
@@ -304,17 +326,17 @@ class loginIdProjectAccessController extends LoginIdController {
             loginId: this.domain.currentSelectedLoginIdRecord.loginid
         };
         this.allBusinessUnitsData = [];
-        this.loginIdProjectAccessService.getLoginIdProjectAccessAllBusinessUnits( params ).then( data => {
+        this.loginIdProjectAccessService.getLoginIdProjectAccessAllBusinessUnits(params).then(data => {
             let message = data.message;
-            if ( message ) {
+            if (message) {
                 this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
-                angular.element( '#warningModal' ).modal( 'show' );
+                angular.element('#warningModal').modal('show');
             } else {
-                if ( data.projectAccessBusinessUnitList ) {
+                if (data.projectAccessBusinessUnitList) {
                     this.allBusinessUnitsData = data.projectAccessBusinessUnitList;
                 }
             }
-        } );
+        });
         angular.element("#projectAccessAllBusinessUnits").modal('show');
     }
 
@@ -331,7 +353,7 @@ class loginIdProjectAccessController extends LoginIdController {
             projectAccessPromises.push(projectAccessDeletePromise);
         }
 
-        if(this.allowOrDeny) {
+        if (this.allowOrDeny) {
             const allProjectsForUpdate = this.loginIdProjectAccessGridData
                 .filter(row => row.rStatus !== this.allowOrDeny)
                 .map(row => row.project);
@@ -349,7 +371,10 @@ class loginIdProjectAccessController extends LoginIdController {
 
         return Promise
             .all(projectAccessPromises)
-            .then(this.loadLoginIdProjectAccess.bind(this));
+            .then(() => {
+                this.domain.isEditMode = false;
+                this.loadLoginIdProjectAccess();
+            });
     }
 
 }

@@ -1,4 +1,4 @@
-// LINT_TAG 45744E83B75B572C5441C44830C5568FEAB567A5C3CD795D51A17241813AD51D
+// LINT_TAG 1BC6D9620D7A4C1C57E638785676F72E25DEBE51B1C24F0A5B11ADACCA2D09B9
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 import './nonconformance/nonconformance';
@@ -55,6 +55,7 @@ import './serialAssign/serialAssign';
 import './codeMaintenance/dataSegment/dataSegment';
 import './workInstruction/workInstruction';
 import './accessControl/accessControl';
+// import './codeMaintenance/department/department';
 import DataService from '../common/dataservice/dataService';
 import error from './error/error';
 import ComponentController from './components.controller';

@@ -1,4 +1,4 @@
-// LINT_TAG 15EAC1F377DDF38B44F591AFC233A7C098F426E2FEFBE72DBF77DD7D31E1955C
+// LINT_TAG 30DC1B2CB86B14F5BB724CADCA035DD2024ABCB2973EA8D09A7FDEDB326C0720
 'use strict';
 import template from './standardDispositionList.html!text';
 import controller from './standardDispositionList.controller';

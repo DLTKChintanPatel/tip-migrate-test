@@ -1,4 +1,4 @@
-// LINT_TAG DA5565CBC7847F62CE4DC0D99A7119F4AE40F0E7D4C7C814BEEDA79AD32557D8
+// LINT_TAG 3C303D7144D925DDB74E47F1B8302C1BFB907782A89CBEAA97052FD1323B2C90
 'use strict';
 import $log from 'hlog';
 import TaskCodeController from '../taskCode.controller'
@@ -139,7 +139,7 @@ class TaskCodeFormViewController extends TaskCodeController {
     }
 
     findSkillLevel(){
-        if(this.domain.viewOnly || this.domain.currentSelectedRecord.RStatus == 'I' || this.record.businessUnit != this.userData.businessUnit){
+        if(this.domain.viewOnly || !this.domain.currentSelectedRecord || this.domain.currentSelectedRecord.RStatus == 'I' || this.record.businessUnit != this.userData.businessUnit){
 
         }else{
             openSkillLevelFindForm(this)

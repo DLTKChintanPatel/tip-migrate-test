@@ -1,4 +1,4 @@
-// LINT_TAG 5497F5802EE9D3116A8DDF4D85DCABA840E4FA7109CE219C1B9B62DD32A14BED
+// LINT_TAG 67B0315D1D6D90984AF0E1333E4430C2244EE8021D122F60802397C07CD7E67C
 'use strict';
 import template from './workOrderTypeFormView.html!text';
 import controller from './workOrderTypeFormView.controller';

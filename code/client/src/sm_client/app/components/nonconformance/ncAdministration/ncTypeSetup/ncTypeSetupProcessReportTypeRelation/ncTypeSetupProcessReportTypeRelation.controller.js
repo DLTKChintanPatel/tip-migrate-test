@@ -1,4 +1,4 @@
-// LINT_TAG 465F7F9E590A75B3A15FCF59C8E60A59A5C20D89CEAB8EBF31B203A822E56C63
+// LINT_TAG 5897CB81084915A244478443EB50DB9334CF38457A2C43A16951D8E1F6FC7EDC
 'use strict';
 import $log from 'hlog';
 import ncTypeSetupController from '../ncTypeSetup.controller';
@@ -72,7 +72,7 @@ class ncTypeSetupProcessReportTypeRelationController extends ncTypeSetupControll
     manageScreenAccess(){
         this.isScreenReadOnlyGrid = false;
         this.gridCanEdit = !this.isScreenReadOnlyGrid;
-        if(this.userData.businessUnit != this.domain.ncType.businessUnit){
+        if(this.isNcTypeModuleViewOnly()){
             this.isScreenReadOnlyGrid = true;
             this.gridCanEdit = !this.isScreenReadOnlyGrid
         }
@@ -178,12 +178,12 @@ class ncTypeSetupProcessReportTypeRelationController extends ncTypeSetupControll
                 self.disableDeleteButton = false;
                 e.component.columnOption("ncRptType", "allowEditing", true);
             }
-            // if ( self.isGridDataModified == false) {
-            //     self.newRecIndex = self.processReportNcTypeList.indexOf(e.data);
-            //     e.component.selectRowsByIndexes(self.newRecIndex);
-            // } else {
-            //     e.cancel = true;
-            // }
+            if ( self.isGridDataModified == false) {
+                self.newRecIndex = self.processReportNcTypeList.indexOf(e.data);
+                e.component.selectRowsByIndexes(self.newRecIndex);
+            } else {
+                e.cancel = true;
+            }
             // self.selectedRelationCopy = angular.copy(self.selectedRelation);
 
         }

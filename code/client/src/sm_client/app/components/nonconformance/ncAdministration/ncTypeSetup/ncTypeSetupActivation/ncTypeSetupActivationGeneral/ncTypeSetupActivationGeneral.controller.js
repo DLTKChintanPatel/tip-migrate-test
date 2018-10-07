@@ -16,9 +16,42 @@ class ncTypeSetupActivationGeneralController extends ncTypeSetupController {
         this.prcOptions = ['P','R','C'];
         this.nmpOptions = ['N','M','P'];
         this.findFormField = "";
-        //this.setDefaults();
+        this.manageScreenAccess();
+
+        let self = this;
         
+        $scope.$on( 'LANGUAGE_READY', function () {
+            self.vari = self.dataService.returnLanguage();
+        } );
+
+        $scope.$on( 'RECORD_CHANGED', function ( event, arg ) {
+            self.manageScreenAccess();
+        } );
+
+        $scope.$on( 'CANCEL_DATA', function ( event, arg ) {
+            self.manageScreenAccess();
+        } );
+
+        $scope.$on( 'SAVE_DATA', function ( event, arg ) {
+            self.manageScreenAccess();
+        } );
+        //this.setDefaults();
+        this.loadData();
     }
+
+    loadData(){
+        if(this.domain.ncType){
+            this.revDate = this.dateToFrmtDate(this.domain.ncType.revDate);
+        }
+    }
+
+    manageScreenAccess(){
+        this.screenIsViewOnly= false;
+        if(this.isNcTypeModuleViewOnly()){
+            this.screenIsViewOnly = true;
+        }
+    }
+
     typeSrClassEdit(val){
         this.domain.setEditedNcType('typeSrClass', val);
         if(val != 'P'){

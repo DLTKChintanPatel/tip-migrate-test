@@ -1,4 +1,4 @@
-// LINT_TAG 895D825841D61882C639C150F356B1B10873198A27DCB82F4AA7471BF2DFD575
+// LINT_TAG E03064D2F2319089ADC10D5AEA87816435618366B71D8E7E9252F9B7D3844FA1
 'use strict';
 import $log from 'hlog';
 
@@ -6,7 +6,10 @@ class ncEscalationResultService {
     constructor (dataService) {
         this.dataService = dataService;
     }
-	
+    
+	validateAssignToDataForNc(request){
+        return this.dataService.validateAssignToData(request).then(result => result.data);
+    }
 
     static factory (dataService) {
         return new ncEscalationResultService(dataService);

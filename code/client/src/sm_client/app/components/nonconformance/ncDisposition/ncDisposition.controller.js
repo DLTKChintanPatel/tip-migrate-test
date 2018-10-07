@@ -1,4 +1,4 @@
-// LINT_TAG 73950F049B33F8656FC1C55976EF63F87B31A3E57BEAB0D005DDEB61EBB7EC9E
+// LINT_TAG D00F0CB8835C7155E7329B0D555B453FCF2EF710A275C282CFE77B70C9F20C3E
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -67,6 +67,7 @@ class ncDispositionController extends NonconformanceController {
         this.actionNeededMemoIsReadOnly = true;
         this.actionTakenMemoIsReadOnly = true;
         this.dispositionManagerIsIncomplete = true;
+        this.useDispositionManager = false;
 
         this.updateProcessEnabled();
         
@@ -762,7 +763,7 @@ class ncDispositionController extends NonconformanceController {
             validate = (this.ncType.activateDis == 'T' || this.ncType.activateDispositionManager == 'T') ? "O" : "D";
             this.setElementState("detailTaskPlanReq", (this.ncPwAdmin.allowEditTaskPlanReq == 'F') ? "T" : "F", validate, "F");
             if (validate == "O") {
-                this.lookUpUIElementById.detailTaskPlanReq.detailTaskPlanReq = this.ncType.activateTaskPlanningDis;
+                this.lookUpUIElementById.detailTaskPlanReq.dataSource.detailTaskPlanReq = this.ncType.activateTaskPlanningDis;
             }
 
             let readOnly = (this.ncPwAdmin.allowEditInvestigation == "1") ? "T" : "F";
@@ -814,7 +815,7 @@ class ncDispositionController extends NonconformanceController {
     openTaskPlanning () {
         $log.info( 'openTaskPlanning' );
         let self = this;
-        this.saveDataForDispositionManager().then( () => {
+        this.saveData().then( () => {
             let params = {
                 "currentLetter":    this.ncLineItem.ncLetter,
                 "fromState":        this.$state.current.name,
@@ -838,7 +839,7 @@ class ncDispositionController extends NonconformanceController {
         });
         } else {
             if (this.domain.isNcUpdating || this.originalActionNeededMemo !== this.actionNeededMemo || this.originalActionTakenMemo !== this.actionTakenMemo) {
-                this.saveDispositionManager(getGridContainer(this.dispositionManagerGridContainer).getSelectedRowsData()[0]).then(data => {
+                this.saveDispositionManager(getGridInstance(this.dispositionManagerGridContainer).getSelectedRowsData()[0]).then(data => {
                     this.processToNextNcStatus();
                 });
             } else {
@@ -1856,6 +1857,7 @@ class ncDispositionController extends NonconformanceController {
         this.defaultUiFields();
         let loadCustomElementPromise = this.loadCustomElements();
         Promise.all( [ loadCustomElementPromise ] ).then( () => {
+            console.log(`LOADED CUSTOM ELEMENTS`);
             let ncType = this.ncType.typeCode;
             let typeRev = this.ncType.typeRev;
             let self = this;
@@ -2724,15 +2726,15 @@ class ncDispositionController extends NonconformanceController {
     }
     
     saveNcDescriptionAttachments(attachmentGrp) {
-        this.saveNcLine(getGridContainer(this.dispositionManagerGridContainer).getSelectedRowsData()[0]);    
+        this.saveNcLine(getGridInstance(this.dispositionManagerGridContainer).getSelectedRowsData()[0]);    
     }
     
     saveActionNeededAttachments(attachmentGrp) {
-        this.saveData(getGridContainer(this.dispositionManagerGridContainer).getSelectedRowsData()[0]);
+        this.saveData(getGridInstance(this.dispositionManagerGridContainer).getSelectedRowsData()[0]);
     }
     
     saveActionTakenAttachments(attachmentGrp) {
-        this.saveData(getGridContainer(this.dispositionManagerGridContainer).getSelectedRowsData()[0]);
+        this.saveData(getGridInstance(this.dispositionManagerGridContainer).getSelectedRowsData()[0]);
     }
     
     auditTrailButtonClick() {

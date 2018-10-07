@@ -1,4 +1,4 @@
-// LINT_TAG 201E8F5096577576139D0D76AA93C454880C3C36DBA0DE60AB9A331A89279011
+// LINT_TAG 569F21C5FD7C92C2BB35865739D26840A73CE996C50A019A2C52245C9D6CFFD5
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2124,6 +2124,30 @@ class DataService {
         return this.doPut('nc/createUpdateDeleteNcTypeToCauseCodeList', params);
     }
 
+    getNcTypeToDefectCodeList( params ){
+        return this.doPut( 'nc/getNcTypeToDefectCodeList', params );
+    }
+
+    createUpdateDeleteNcTypeToDefectCodeList( params ){
+        return this.doPut('nc/createUpdateDeleteNcTypeToDefectCodeList', params);
+    }
+
+    getNcTypeToDispositionCodeList( params ){
+        return this.doPut( 'nc/getNcTypeToDispositionCodeList', params );
+    }
+
+    createUpdateDeleteNcTypeToDispCodeList( params ){
+        return this.doPut('nc/createUpdateDeleteNcTypeToDispCodeList', params);
+    }
+
+    deleteNcType(params){
+        return this.doPut('nc/deleteNcTypeRecord', params);
+    }
+
+    saveOrUpdateNcType(params){
+        return this.doPut('nc/saveOrUpdateNcType', params);
+    }
+
     // DEMO FOR CREE
     createNcFromCreateNcForm ( params ) {
         return this.doPut( 'nc/createNcForViaCreateForm', params );
@@ -4011,6 +4035,44 @@ class DataService {
 
     updateNcTypeCaRelation(params) {
         return this.doPut( 'nc/updateNcTypeCaRelation', params );
+    }
+
+    getDepartmentListForCodeMaintenance(params) {
+        return this.doPut('cm/getDepartmentListForCodeMaintenance',params);
+    }
+
+    getRecordLockQueryResult(params) {
+        return this.doPut('getRecordLockQueryResult', params);
+    }
+
+    saveOrUpdateDepartmentListForCodeMaintenance(params) {
+        return this.doPut('cm/saveOrUpdateDepartmentListForCodeMaintenance', params);
+    }
+
+    // Subscription Identifier Maintenance
+    getSubscriptionIdentsForCodeMaintenance(params) {
+        return this.doPut('cm/getSubscriptionIdentsForCodeMaintenance',params);
+    }
+
+    saveOrUpdateSubscriptionIdentForCodeMaintenance(params) {
+        return this.doPut('cm/saveOrUpdateSubscriptionIdentForCodeMaintenance', params);
+    }
+
+    // Work Shift Maintenance
+    getWorkShiftsForCodeMaintenance(params) {
+        return this.doPut('cm/getWorkShiftsForCodeMaintenance',params);
+    }
+
+    saveOrUpdateWorkShiftForCodeMaintenance(params) {
+        return this.doPut('cm/saveOrUpdateWorkShiftForCodeMaintenance', params);
+    }
+
+    getCountryCodeQueryResult(params) {
+        return this.doPut("cm/getCountryCodeQueryResult", params);
+    }
+
+    saveOrUpdateCountryCode(params) {
+        return this.doPut("cm/saveOrUpdateCountryCode", params);
     }
 
     static factory ( $q, $http, restService ) {

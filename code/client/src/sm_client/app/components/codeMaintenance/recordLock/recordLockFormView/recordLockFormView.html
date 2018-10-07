@@ -1,0 +1,66 @@
+<div class=" white-bk" style="padding:20px">
+        <div class="row">
+        <div class="col-md-6 col-sm-12">
+            <div class="equal-margin has-feedback">
+                <label>{{vm.vari[0].SEQUENCE_NUMBER}}</label>
+                <input type="text" class="form-control input-sm" ng-model="vm.currentSelectedRecord.lockSn" ng-disabled = 'false' ng-change="vm.valueChanged()" maxlength = ','/>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-6 col-sm-12">
+            <div class="equal-margin has-feedback">
+                <label>{{vm.vari[0].LOCK_VALUE}}</label>
+                <input type="text" class="form-control input-sm" ng-model="vm.currentSelectedRecord.lockValue" ng-disabled = 'false' ng-change="vm.valueChanged()" maxlength = ','/>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-6 col-sm-12">
+            <div class="equal-margin has-feedback">
+                <label>{{vm.vari[0].LOCKED_BY}}</label>
+                <input type="text" class="form-control input-sm" ng-model="vm.currentSelectedRecord.lockBy" ng-disabled = 'false' ng-change="vm.valueChanged()" maxlength = ','/>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-6 col-sm-12">
+            <div class="equal-margin has-feedback">
+                <label>{{vm.vari[0].DATE_LOCKED}}</label>
+                <input type="text" class="form-control input-sm" ng-model="vm.currentSelectedRecord.lockDate" ng-disabled = 'false' ng-change="vm.valueChanged()" maxlength = ','/>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-6 col-sm-12">
+            <div class="equal-margin has-feedback">
+                <label>{{vm.vari[0].MODULE}}</label>
+                <input type="text" class="form-control input-sm" ng-model="vm.currentSelectedRecord.moduleCode" ng-disabled = 'false' ng-change="vm.valueChanged()" maxlength = ','/>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-6 col-sm-12">
+            <div class="equal-margin has-feedback">
+                <label>{{vm.vari[0].LOCK_STATUS}}</label>
+                <input type="text" class="form-control input-sm" ng-model="vm.currentSelectedRecord.recordLocked" ng-disabled = 'false' ng-change="vm.valueChanged()" maxlength = ','/>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-6 col-sm-12">
+            <div class="equal-margin has-feedback">
+                <label>{{vm.vari[0].BUSINESS_UNIT}}</label>
+                <input type="text" class="form-control input-sm" ng-model="vm.currentSelectedRecord.businessUnit" ng-disabled = 'false' ng-change="vm.valueChanged()" maxlength = ','/>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-6 col-sm-12">
+            <div class="equal-margin has-feedback">
+                <label>{{vm.vari[0].LOCKED_FOR_OFFLINE}}</label>
+                <input type="text" class="form-control input-sm" ng-model="vm.currentSelectedRecord.lockedForOffline" ng-disabled = 'false' ng-change="vm.valueChanged()" maxlength = ','/>
+            </div>
+        </div>
+    </div>
+</div>

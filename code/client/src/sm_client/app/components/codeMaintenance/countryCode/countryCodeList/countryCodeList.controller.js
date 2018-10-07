@@ -1,0 +1,131 @@
+// LINT_TAG 515CFE09F1BB6135BAA616AA51C2EB68DE19106BC96BA4571242386FB6FD860D
+'use strict';
+import $log from 'hlog';
+import CountryCodeController from '../countryCode.controller'
+import GridController from './../../../grid/grid.controller';
+import {
+    getGridInstance,
+    getToolBarConfig,
+    initGridStateStoring,
+    activatePivotGrid,
+    updatePivotGridConfig
+} from './../../../grid/grid.controller';
+
+class CountryCodeListController extends CountryCodeController {
+    constructor(countryCodeListService, dataService, $state, countryCodeDomain, $stateParams, $q, $scope, $location, $timeout) {
+        super("countryCodeList",countryCodeListService, dataService, $state, countryCodeDomain, $stateParams, $q, $scope)
+        this.scope = $scope;
+        this.location = $location;
+        this.$state = $state;
+        this.countryCodeListService = countryCodeListService;
+        this.parentScope = $scope.$parent.$parent.vm;
+        this.countryCodeGridContainer = this.enums.COUNTRY_CODE_GRID_CONTAINER;
+        this.countryCodeGridGenericName = this.enums.COUNTRY_CODE_GRID_GENERIC_NAME;
+        let self = this;
+        this.countryCodeGridData = [];
+        $scope.$on('COUNTRY_CODE_RECORD_CHANGED', function (event, arg) {
+            self.loadData();
+            self.changeSelectedRow();
+        });
+        $scope.$on('DELETE_DATA', function (event, arg) {
+            self.changeSelectedRow();
+        });
+        this.mapSource = new DevExpress.data.DataSource({
+            store: this.domain.originalGridData.slice(),
+            paginate: false
+        });
+        this.loadData();
+    }
+
+    loadData() {
+        if (this.domain.originalGridData) {
+            this.countryCodeGridData = this.domain.originalGridData;
+        } else {
+            this.countryCodeGridData = [];
+        }
+        this.countryCodeGridConfig = this.getListGridConfig(this);
+    }
+
+    changeSelectedRow() {
+        let dataGrid = getGridInstance(this.countryCodeGridContainer);
+        dataGrid.selectRows(this.domain.currentSelectedRecord, false);
+    }
+
+    getListGridConfig(self) {
+        let gridConfig = new GridController().getGridDefaultConfig();
+        gridConfig.columns = self.countryCodeListService.getListGridColumns(this.vari[0]);
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+        gridConfig.export = {
+            enabled: true
+        };
+        gridConfig.scrolling = {
+            mode: 'infinite'
+        };
+        gridConfig.height = 500;
+        gridConfig.bindingOptions = {
+            dataSource: 'vm.results'
+        };
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = (e) => {
+            $log.info('onContentReady');
+            superOnContentReady(e);
+            let dataGrid = getGridInstance(self.countryCodeGridContainer);
+
+            if (this.domain.originalGridData.length > 0) {
+                let filter = dataGrid.getCombinedFilter();
+                $log.info('filter', filter);
+                let sortOptions = dataGrid.getDataSource().sort();
+
+                let lastSelectedRow = self.domain.currentSelectedRecord;
+                let keys = dataGrid.getSelectedRowKeys();
+                if (keys.length == 0 && (lastSelectedRow == null || angular.equals(lastSelectedRow, {}))) {
+                    e.component.selectRowsByIndexes(0);
+                    self.countryCodeRowData = e.component.getSelectedRowsData()[0];
+                    if (self.countryCodeRowData) {
+                        this.domain.currentSelectedRecord = self.countryCodeRowData
+                    }
+                } else if (lastSelectedRow) {
+                    this.changeSelectedRow();
+                }
+
+                self.mapSource.filter(filter ? filter : null);
+                self.mapSource.sort(sortOptions ? sortOptions : null);
+
+                self.domain.currentCountryCodeGridResults = self.mapSource.store()._array;
+
+                if (filter || sortOptions) {
+                    self.mapSource.load()
+                        .done(function (items) {
+                            $log.info('My filtered datasource', items);
+                            self.domain.currentCountryCodeGridResults = items;
+                            if (!self.domain.firstLoad) {
+                                self.domain.currentRecordIndex = 0;
+                                self.setRecord(self.domain.currentCountryCodeGridResults[self.domain.currentRecordIndex]);
+                                self.changeSelectedRow();
+                            } else {
+                                self.domain.firstLoad = false;
+                            }
+                        });
+                }
+            }
+        };
+
+        gridConfig.stateStoring = initGridStateStoring(self, self.countryCodeGridContainer, self.countryCodeGridGenericName);
+        gridConfig.onToolbarPreparing = (e) => {
+            getToolBarConfig(e, self, self.countryCodeGridContainer, self.countryCodeGridGenericName, self.gridConfigList, self.vari[0]);
+        };
+        
+        gridConfig.onRowClick = (e) => {
+            this.domain.currentSelectedRecord = e.data
+            this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
+            this.changeSelectedRow();
+            this.clearDomainFlags();
+            this.$state.go('app.codemaintenance.countrycode.countrycodeformview');
+        };
+
+        return gridConfig;
+    }
+}
+
+export default CountryCodeListController;

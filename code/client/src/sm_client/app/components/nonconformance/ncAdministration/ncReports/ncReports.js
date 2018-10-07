@@ -1,4 +1,4 @@
-// LINT_TAG 56F45D8F9479513B612265D2E6A7A63E621C291D6D44177FAF6C5F9DAE4EE40A
+// LINT_TAG B16E46C549B774779EE0E90C4610EA3ECFB6FE3F984051F33D4E809073600B19
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -14,7 +14,7 @@ import 'angular-ui-sortable';
 let ncReports = angular.module( 'app.ncreports', [
     'ui.router',
     'ui.bootstrap',  
-    ncReportsPareto.name,
+    ncReportsPareto.name,  
     ncDailyActivityLog.name  
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
