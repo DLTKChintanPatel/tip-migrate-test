@@ -1,4 +1,4 @@
-// LINT_TAG 158F24ABE0F1ACAAA946AACCA8918C2D69BD94A8C1DC3F9109EE9DCD3FC9BA33
+// LINT_TAG DBD12D818144CED65F02C0545712828D61F61AE0A862E9BFCD49D464EB3071FC
 'use strict';
 import $log from 'hlog';
 import LoginIdController from '../loginId.controller';
@@ -160,9 +160,11 @@ class securityGroupListController extends LoginIdController {
         gridConfig.scrolling = {
             mode: 'infinite'
         };
-        gridConfig.editing = {
-            "mode": 'cell',
-        };
+        if (this.securityGroupListGridCanEdit) {
+            gridConfig.editing = {
+                "mode": 'cell',
+            };
+        }
         gridConfig.height = 500
         gridConfig.bindingOptions = {
             dataSource: 'vm.results',
