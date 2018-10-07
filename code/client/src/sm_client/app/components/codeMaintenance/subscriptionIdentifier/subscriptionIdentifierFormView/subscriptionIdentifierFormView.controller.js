@@ -1,4 +1,4 @@
-// LINT_TAG 1DE77FD3AE2A5E7AA2686C34E66DB4C3B2F155FB06D95D72138FC44694E1CF59
+// LINT_TAG 287951F1A55E2F4675B5CA73DF8054A0F5C1FC855EBC3CAE53435ECB219F9A0D
 'use strict';
 import $log from 'hlog';
 import SubscriptionIdentifierController from '../subscriptionIdentifier.controller'
@@ -15,7 +15,7 @@ class SubscriptionIdentifierFormViewController extends SubscriptionIdentifierCon
         this.subscriptionIdentifierService = subscriptionIdentifierService;
         this.domain = subscriptionIdentifierDomain;
         this.timeout = $timeout;
-
+        this.record = {};
         let newSubscriptionIdentifierRecord = {
             businessUnit: this.userData.businessUnit,
             tipDefault: false,

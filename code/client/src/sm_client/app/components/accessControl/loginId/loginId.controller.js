@@ -1,4 +1,4 @@
-// LINT_TAG 3B7F5819A735AF01D82733F513F53BDFC57246866EA10A6D7711E327ABF2FDD7
+// LINT_TAG 40EE8639CA86C07B3C4BB7E8D1F58040DF42BDB99FB4DE0C2FBF32D6A9B21408
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../components.controller';
@@ -155,7 +155,7 @@ class LoginIdController extends ComponentController {
     saveData() {
         //TODO: we should check this
         const hasSecurityGroup = this.domain.securityGroupGridData && this.domain.securityGroupGridData.length;
-        if((this.domain.loginIdDataModified || this.domain.currentBusinessUnitDataModified)) {
+        if((this.domain.loginIdDataModified || this.domain.currentBusinessUnitDataModified || this.domain.countryCodeDataModified)) {
             this.saveLoginIdData();
         }
         this.Scope.$broadcast('LOGIN_ID_SAVE_CHANGES');
@@ -243,7 +243,10 @@ class LoginIdController extends ComponentController {
                     self.domain.addedCountryCodeList = [];
                     self.domain.deletedCountryCodeList = [];
                     self.domain.isEditMode = false;
-                    this.domain.isCreatingNew = false;
+                    self.domain.isCreatingNew = false;
+                    self.domain.loginIdDataModified = false;
+                    self.domain.currentBusinessUnitDataModified = false;
+                    self.domain.countryCodeDataModified = false;
                 }
             })
         } else {

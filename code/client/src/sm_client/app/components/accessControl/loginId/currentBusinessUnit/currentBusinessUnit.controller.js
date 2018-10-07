@@ -1,4 +1,4 @@
-// LINT_TAG E1017E8C21D2DDF0E2D8AE5925226A94310DFDDBF81ED4A2BFAAEBDCEE7EE96E
+// LINT_TAG 19D27332D740782081CD25403BC7E445F9AE4C4371CF0598049B70A676B9319A
 'use strict';
 import $log from 'hlog';
 import LoginIdController from '../loginId.controller';
@@ -283,8 +283,8 @@ class CurrentBusinessUnitController extends LoginIdController {
             } else {
                 self.dataService.getUser().setUserData(result.data);
                 console.log("NEW Dataservice user Data", self.dataService.getUser().getUserData());
-                setTimeout(self.scope.$emit('BUSINESS_UNIT_CHANGED'), 1000);
-                setTimeout(self.scope.$emit('LOGIN_ID_RECORD_CHANGED'), 500);
+                self.scope.$emit('BUSINESS_UNIT_CHANGED');
+                self.scope.$emit('LOGIN_ID_RECORD_CHANGED');
                 super.updateUserData(self.newBU);
                 angular.element("#currentBusinessUnitSelectBU").modal("hide");
                 document.getElementById("currentBusinessUnitDefaultBUBtn").disabled = true;
@@ -325,8 +325,11 @@ class CurrentBusinessUnitController extends LoginIdController {
 
     departmentFindFormGridClickOK ( selectedRow ) {
         angular.element( '#departmentQuery' ).modal( 'hide' );
-        if(selectedRow && selectedRow[0].deptNum)
-        this.domain.currentBusinessUnitDetail.deptNum = selectedRow[0].deptNum;
+        if(selectedRow && selectedRow[0].deptNumber) {
+            this.domain.currentBusinessUnitDetail.deptNum = selectedRow[0].deptNumber;
+            this.domain.currentBusinessUnitDetail.deptNumDescription = selectedRow[0].deptName;
+            this.currentBusinessUnitDataChanged();
+        }
     }
 
     openLoginIdForm(index){
@@ -338,6 +341,9 @@ class CurrentBusinessUnitController extends LoginIdController {
         angular.element('#loginIdQuery').modal('hide');
         if(selectedRoe && selectedRoe[0].loginId){
             this.domain.currentBusinessUnitDetail.supervisor = selectedRoe[0].loginId;
+            this.domain.currentBusinessUnitDetail.supervisorFirstName = selectedRoe[0].firstName;
+            this.domain.currentBusinessUnitDetail.supervisroLastName = selectedRoe[0].lastName;
+            this.currentBusinessUnitDataChanged();
         }
     }
 
@@ -363,6 +369,7 @@ class CurrentBusinessUnitController extends LoginIdController {
         angular.element('#workShiftFind').modal('hide');
         if(selectedRow && selectedRow[0].workShift){
             this.domain.currentBusinessUnitDetail.workShift = selectedRow[0].workShift;
+            this.domain.currentBusinessUnitDetail.workShiftDescription = selectedRow[0].workShiftDesc;
             this.currentBusinessUnitDataChanged();
         }
     }
