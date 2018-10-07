@@ -1,4 +1,4 @@
-// LINT_TAG 113D1490EB88677AC0DDA193CF104774DF625D4B85F4BFD9174398A2A96E33DC
+// LINT_TAG 5E77BBCD9EDAF838F1792DA3D99A61FF3B2C040D8B300E133BABD95658326ACC
 'use strict';
 import $log from 'hlog';
 import LoginIdController from '../loginId.controller';
@@ -341,6 +341,9 @@ class CurrentBusinessUnitController extends LoginIdController {
         angular.element('#loginIdQuery').modal('hide');
         if(selectedRoe && selectedRoe[0].loginId){
             this.domain.currentBusinessUnitDetail.supervisor = selectedRoe[0].loginId;
+            this.domain.currentBusinessUnitDetail.supervisorFirstName = selectedRoe[0].firstName;
+            this.domain.currentBusinessUnitDetail.supervisroLastName = selectedRoe[0].lastName;
+            this.currentBusinessUnitDataChanged();
         }
     }
 
