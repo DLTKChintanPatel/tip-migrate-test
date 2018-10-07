@@ -1,4 +1,4 @@
-// LINT_TAG E1017E8C21D2DDF0E2D8AE5925226A94310DFDDBF81ED4A2BFAAEBDCEE7EE96E
+// LINT_TAG 6D287FF191019DF5E1C4205CE76960822E5A94C573EBD7DD5F0F283DAF2977D
 'use strict';
 import $log from 'hlog';
 import LoginIdController from '../loginId.controller';
@@ -283,8 +283,8 @@ class CurrentBusinessUnitController extends LoginIdController {
             } else {
                 self.dataService.getUser().setUserData(result.data);
                 console.log("NEW Dataservice user Data", self.dataService.getUser().getUserData());
-                setTimeout(self.scope.$emit('BUSINESS_UNIT_CHANGED'), 1000);
-                setTimeout(self.scope.$emit('LOGIN_ID_RECORD_CHANGED'), 500);
+                self.scope.$emit('BUSINESS_UNIT_CHANGED');
+                self.scope.$emit('LOGIN_ID_RECORD_CHANGED');
                 super.updateUserData(self.newBU);
                 angular.element("#currentBusinessUnitSelectBU").modal("hide");
                 document.getElementById("currentBusinessUnitDefaultBUBtn").disabled = true;
