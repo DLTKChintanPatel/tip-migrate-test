@@ -1,4 +1,4 @@
-// LINT_TAG 7820CCBD183537851CB7FC016BBCB633CF68AD90038CA5B06659B53738E7A126
+// LINT_TAG 9F0FA3B7A50C99123B0687E55EAAE6235912C766E99D970E9607BB0C320021E6
 'use strict';
 import $log from 'hlog';
 
@@ -26,6 +26,10 @@ class TitleOccupationListService {
             },
         ];
         return columns;
+    }
+
+    saveOrUpdateTitleOccupationData(params) {
+        return this.dataService.saveOrUpdateTitleOccupationData(params).then(result => result.data);
     }
 
     static factory(dataService) {

@@ -1,4 +1,4 @@
-// LINT_TAG D9C87F850DAFA357B6DF45B60E98EB854887AD8AE1ED1C18943FEFE4684CE688
+// LINT_TAG 484C13C29A263420170C86F962BE9B53A69BE6583C6560F3ED44A1848BB500B9
 'use strict';
 import $log from 'hlog';
 import MenuItemAccessController from '../menuItemAccess.controller';
@@ -48,7 +48,7 @@ class SecurityGroupListController extends MenuItemAccessController {
             } else {
                 if (data.securityGroupList) {
                     this.domain.securityGroupGridData = data.securityGroupList.map(row => {
-                        row.securityDesc = this.vari[0][row.securityDesc];
+                        row.securityDesc = this.vari[0][row.securityDesc] ? this.vari[0][row.securityDesc] : row.securityDesc;
                         return row;
                     });
                     this.securityGroupGridData = this.domain.securityGroupGridData;

@@ -4,7 +4,7 @@
             <div class="pull-right">
                 <label>
                     <div dx-check-box='{value: true, text: vm.vari[0].INCLUDE_CHILD_BU}' class="dx-check-box-font-fix"
-                        ng-model="vm.domain.includeChild"></div>
+                        ng-show="vm.userData.consolidatedSecurityGroup.allowQueryLbuCodeMaint == 'T' " ng-model="vm.domain.includeChild"></div>
                 </label>
                 <label>
                     <div dx-check-box='{value: true, text: vm.vari[0].ACTIVE}' ng-model="vm.domain.active" class="dx-check-box-font-fix"></div>

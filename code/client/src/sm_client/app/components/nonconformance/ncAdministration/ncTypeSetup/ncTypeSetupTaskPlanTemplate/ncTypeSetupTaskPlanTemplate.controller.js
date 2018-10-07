@@ -32,29 +32,29 @@ class ncTypeSetupTaskPlanTemplateController extends ncTypeSetupController {
         let self = this;
 
         $scope.$on( 'LANGUAGE_READY', () => {
-            this.vari = self.dataService.returnLanguage();
-            this.taskPlanTemplateNcTypeListGridConfig = this.getTaskPlanTemplateNcTypeListGridConfig( this );
+            self.vari = self.dataService.returnLanguage();
+            self.taskPlanTemplateNcTypeListGridConfig = self.getTaskPlanTemplateNcTypeListGridConfig( self );
         } );
 
         $scope.$on( 'RECORD_CHANGED', ( event, arg ) => {
-            this.selectedRelationIndex = 0;
-            this.newRecIndex = 0;
-            this.isGridDataModified = false;
-            this.loadGridData(this.domain.ncType);
+            self.selectedRelationIndex = 0;
+            self.newRecIndex = 0;
+            self.isGridDataModified = false;
+            self.loadGridData(self.domain.ncType);
         } );
 
         $scope.$on( 'CANCEL_DATA', ( event, arg ) => {
-            this.selectedRelationIndex = 0;
-            this.newRecIndex = 0;
-            this.isGridDataModified = false;
-            this.loadGridData(this.domain.ncType);
+            self.selectedRelationIndex = 0;
+            self.newRecIndex = 0;
+            self.isGridDataModified = false;
+            self.loadGridData(self.domain.ncType);
         } );
 
         $scope.$on( 'SAVE_DATA', ( event, arg ) => {
-            this.selectedRelationIndex = 0;
-            this.newRecIndex = 0;
-            this.isGridDataModified = false;
-            this.loadGridData(sethislf.domain.ncType);
+            self.selectedRelationIndex = 0;
+            self.newRecIndex = 0;
+            self.isGridDataModified = false;
+            self.loadGridData(self.domain.ncType);
         } );
         
 

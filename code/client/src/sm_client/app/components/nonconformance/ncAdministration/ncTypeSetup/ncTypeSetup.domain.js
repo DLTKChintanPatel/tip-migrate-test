@@ -21,12 +21,13 @@ class ncTypeSetupDomain{
         this.causeCodeList = [];
         this.defectCodeList = [];
         this.disCodeList = [];
-
+        this.originalGridData = [];
+        this.ncTypeListGridData = [];
 
     }
 
     /**Call on new NC Type creation */
-    setDefaults(){
+    setDefaults(userData){
         this.ncType = {
             "ncTypePk": 0,
             "typeCode": "",
@@ -54,8 +55,8 @@ class ncTypeSetupDomain{
             "dfltApprGrpWcl": null,
             "typeSrRate": "F",
             "typeSpecTitle": null,
-            "revDate": "09/14/2018",
-            "whoModified": "admin",
+            "revDate": null,
+            "whoModified": userData.loginId,
             "pnValidate": "O",
             "contractValidate": "O",
             "projectValidate": "O",
@@ -179,7 +180,7 @@ class ncTypeSetupDomain{
             "useSerialFromSn": "T",
             "locationValidate": "O",
             "lockLocationFld": "F",
-            "businessUnit": "PRD",
+            "businessUnit": userData.businessUnit,
             "allowZeroSplit": "F",
             "useDefectLocRel": "F",
             "fillDefLocNew": "F",

@@ -3,7 +3,7 @@
         <div class="col-md-12">
             <div class="pull-right">
                 <label>
-                    <div dx-check-box='{value: true, text: vm.vari[0].INCLUDE_CHILD_BU}' class="dx-check-box-font-fix" ng-model="vm.domain.queryData.includeChild"></div>
+                    <div dx-check-box='{value: true, text: vm.vari[0].INCLUDE_CHILD_BU}' class="dx-check-box-font-fix" ng-show="vm.userData.consolidatedSecurityGroup.allowQueryLbuCodeMaint == 'T' " ng-model="vm.domain.queryData.includeChild"></div>
                 </label>
                 <button class="btn btn-md btn-primary" ng-click="vm.clearQuery()">{{vm.vari[0].CLEAR}}</button>
                 <button class="btn btn-md btn-primary" ng-click="vm.queryData()">{{vm.vari[0].OK}}</button>

@@ -12,7 +12,11 @@
         </div>
         <div class="col-md-4 col-sm-4">
             <div class="pull-right">
-                <div dx-check-box='{value: true}' ng-model="vm.titleOccupationQuery.includeChildBU" ></div><label>{{vm.vari[0].INCLUDE_CHILD_BU}}</label>
+                <div dx-check-box='{value: false}'
+                    ng-model="vm.titleOccupationQuery.includeChildBU"
+                    ng-show="vm.userData.consolidatedSecurityGroup.allowQueryLbuCodeMaint == 'T'" >
+                </div>
+                <label ng-show="vm.userData.consolidatedSecurityGroup.allowQueryLbuCodeMaint == 'T'">{{vm.vari[0].INCLUDE_CHILD_BU}}</label>
                 <div dx-check-box='{value: true}' ng-model="vm.titleOccupationQuery.activeRecords" ></div><label>{{vm.vari[0].ACTIVE}}</label>
                 <button class="btn btn-md  btn-primary" ng-click="vm.clear()">{{ vm.vari[0].CLEAR }}</button>
                 <button class="btn btn-md  btn-primary" ng-click="vm.performQuery()">{{ vm.vari[0].OK }}</button>

@@ -13,6 +13,7 @@ class NcTypeSetupController extends ComponentController {
         this.dataService = dataService;
         this.ncscope = $scope;
         this.Scope = $scope.vm;
+        this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
         
         if ( !this.vari ) {
@@ -54,7 +55,42 @@ class NcTypeSetupController extends ComponentController {
 
     // save data
     saveData(){
-        this.ncscope.$broadcast('SAVE_DATA');
+        let ncTypeReq = {}
+        ncTypeReq.ncTypePk = this.domain.ncType.ncTypePk? this.domain.ncType.ncTypePk : 0;
+        ncTypeReq.typeCode = this.domain.ncType.typeCode;
+        ncTypeReq.typeRev = this.domain.ncType.typeRev;
+        ncTypeReq.businessUnit = this.domain.ncType.businessUnit;
+        // this.ncscope.$broadcast('SAVE_DATA');
+        for(var prop in this.domain.ncType){
+            if(this.domain.ncType[prop] != this.domain.originalNcType[prop] ){
+                ncTypeReq[prop] = this.domain.ncType[prop];
+            }
+        }
+        let params = {
+            ncType : ncTypeReq,
+            newNcType: ncTypeReq.ncTypePk? false: true
+        }
+        this.dataService.saveOrUpdateNcType(params).then(data =>{
+            if(data.data.message){
+                this.warningMessage = data.data.message;
+                angular.element("#parentWarningMess").modal("show")
+            }
+            else{
+                if(data.data.ncType){
+                    this.domain.ncType = data.data.ncType;
+                    if ( !params.newNcType ) {
+                        this.domain.ncTypeListGridData[this.domain.currentRecordIndex] = data.data.ncType;
+                    } else {
+                        this.domain.ncTypeListGridData.push( data.data.ncType );
+                        this.domain.currentRecordIndex = this.domain.ncTypeListGridData.length - 1;
+                    }
+                    this.domain.createNewDisable = false;
+                    this.domain.deleteDisable = false;
+                    this.domain.saveDataDisable = true;
+                }
+            }
+        })
+
     }
 
     cancelData(){
@@ -63,14 +99,17 @@ class NcTypeSetupController extends ComponentController {
     }
 
     createNewNcType(){
-        this.domain.setDefaults();
-        this.ncscope.$broadcast('CREATE_NC_TYPE');
+        this.domain.setDefaults(this.userData);
+        this.dataModified();
+        this.$state.go( 'app.nctypesetup.nctypesetupactivation.general', {}, { "reload": 'app.nctypesetup.nctypesetupactivation.general' });
     }
 
     deleteRecord(){
-        this.warningYesNoMessage = this.vari[0].DELETE_RECORD
-        angular.element( "#warningMessYesNo" ).modal( "show" );
-        this.clickWarningYes = this.deleteNcType
+        if(this.domain.ncType && this.domain.ncType.ncTypePk > 0){
+            this.warningYesNoMessage = this.vari[0].DELETE_RECORD
+            angular.element( "#warningMessYesNo" ).modal( "show" );
+            this.clickWarningYes = this.deleteNcType
+        }
     }
 
     deleteNcType(){
@@ -84,10 +123,15 @@ class NcTypeSetupController extends ComponentController {
                 if(data.data.message == "NC_TYPE_NOT_FOUND"){
                     this.warningMessage = this.vari[0][data.data.message]
                 }
+                else if(data.data.message.includes("NC_TYPE:")){
+                    this.warningMessage = this.vari[0].NC_TYPE_IS_CHILD_DOC_TYPE
+                    this.warningMessage = this.warningMessage.replace( "%1%", data.data.message );
+                    this.warningMessage = this.warningMessage.replace( "NC_TYPE:", "" );
+                }
                 else{
                     this.warningMessage = data.data.message;
                 }
-                this.angular("#warningMess").modal("show");
+                angular.element("#parentWarningMess").modal("show");
             }
             else{
                 if ( this.domain.ncTypeListGridData && this.domain.ncTypeListGridData.length > 0 ) {
@@ -103,30 +147,30 @@ class NcTypeSetupController extends ComponentController {
     }
 
     prevRecord() {
-        if (this.domain.originalGridData && this.domain.originalGridData.length > 1 && this.domain.currentRecordIndex > 0) {
+        if (this.domain.ncTypeListGridData && this.domain.ncTypeListGridData.length > 1 && this.domain.currentRecordIndex > 0) {
             this.domain.currentRecordIndex--;
-            this.setRecord(this.domain.originalGridData[this.domain.currentRecordIndex]);
+            this.setRecord(this.domain.ncTypeListGridData[this.domain.currentRecordIndex]);
         }
     }
 
     nextRecord() {
-        if (this.domain.originalGridData && this.domain.originalGridData.length > 1 && this.domain.currentRecordIndex < this.domain.originalGridData.length - 1) {
+        if (this.domain.ncTypeListGridData && this.domain.ncTypeListGridData.length > 1 && this.domain.currentRecordIndex < this.domain.ncTypeListGridData.length - 1) {
             this.domain.currentRecordIndex++;
-            this.setRecord(this.domain.originalGridData[this.domain.currentRecordIndex]);
+            this.setRecord(this.domain.ncTypeListGridData[this.domain.currentRecordIndex]);
         }
     }
 
     firstRecord() {
-        if (this.domain.originalGridData && this.domain.originalGridData.length > 1) {
+        if (this.domain.ncTypeListGridData && this.domain.ncTypeListGridData.length > 1) {
             this.domain.currentRecordIndex = 0;
-            this.setRecord(this.domain.originalGridData[this.domain.currentRecordIndex]);
+            this.setRecord(this.domain.ncTypeListGridData[this.domain.currentRecordIndex]);
         }
     }
 
     lastRecord() {
-        if (this.domain.originalGridData && this.domain.originalGridData.length > 1) {
-            this.domain.currentRecordIndex = this.domain.originalGridData.length - 1;
-            this.setRecord(this.domain.originalGridData[this.domain.currentRecordIndex]);
+        if (this.domain.ncTypeListGridData && this.domain.ncTypeListGridData.length > 1) {
+            this.domain.currentRecordIndex = this.domain.ncTypeListGridData.length - 1;
+            this.setRecord(this.domain.ncTypeListGridData[this.domain.currentRecordIndex]);
         }
     }
 
@@ -138,11 +182,11 @@ class NcTypeSetupController extends ComponentController {
     }
 
     allowPrev () {
-        return ( this.domain.originalGridData && this.domain.saveDataDisable && this.domain.currentRecordIndex > 0 ) ? true : false;
+        return ( this.domain.ncTypeListGridData && this.domain.saveDataDisable && this.domain.currentRecordIndex > 0 ) ? true : false;
     }
 
     allowNext () {
-        return ( this.domain.originalGridData && this.domain.saveDataDisable && this.domain.currentRecordIndex < ( this.domain.originalGridData.length - 1 ) ) ? true : false;
+        return ( this.domain.ncTypeListGridData && this.domain.saveDataDisable && this.domain.currentRecordIndex < ( this.domain.ncTypeListGridData.length - 1 ) ) ? true : false;
     }
 
     dataModified() {
@@ -157,7 +201,7 @@ class NcTypeSetupController extends ComponentController {
             this.dataService.getNcProcessReportTypeRecordsList(params).then(data =>{
                 if(data.data.message){
                     this.warningMessage = data.data.message;
-                    angular.element( "#warningMess" ).modal( "show" );
+                    angular.element( "#parentWarningMess" ).modal( "show" );
                 }
                 else{
                     this.domain.processReportList = data.data.processReportList ? data.data.processReportList :  [];
@@ -167,17 +211,23 @@ class NcTypeSetupController extends ComponentController {
     }
 
     isNcTypeModuleViewOnly(){
-        if(this.domain.accessType != "E" || this.domain.ncType.businessUnit != this.userData.businessUnit){
-            this.domain.screenIsViewOnly = true;
-            this.domain.createNewDisable = true;
-            this.domain.deleteDisable = true;
-            this.domain.saveDataDisable = true;
-            return true;
+        if(this.domain.ncType.ncTypePk != 0 && this.domain.saveDataDisable == true){
+            if(this.domain.accessType != "E" || this.domain.ncType.businessUnit != this.userData.businessUnit){
+                this.domain.screenIsViewOnly = true;
+                this.domain.createNewDisable = true;
+                this.domain.deleteDisable = true;
+                this.domain.saveDataDisable = true;
+                return true;
+            }
+            else{
+                this.domain.createNewDisable = false;
+                this.domain.deleteDisable = false;
+                this.domain.saveDataDisable = true;
+                this.domain.screenIsViewOnly = false;
+                return false;
+            }
         }
         else{
-            this.domain.createNewDisable = false;
-            this.domain.deleteDisable = false;
-            this.domain.saveDataDisable = true;
             this.domain.screenIsViewOnly = false;
             return false;
         }

@@ -1,4 +1,4 @@
-// LINT_TAG 89215410CB539F23FAFC5B338117D2CD2FE246D1E93AB5E27E6B9B1C9939DE5F
+// LINT_TAG DBD12D818144CED65F02C0545712828D61F61AE0A862E9BFCD49D464EB3071FC
 'use strict';
 import $log from 'hlog';
 import LoginIdController from '../loginId.controller';
@@ -69,7 +69,7 @@ class securityGroupListController extends LoginIdController {
         this.securityGroupListService.getSecurityGroupListData(params).then(data => {
             if (data.securityGroupList) {
                 data.securityGroupList = data.securityGroupList.map(row => {
-                    row.securityDesc = this.vari[0][row.securityDesc];
+                    row.securityDesc = this.vari[0][row.securityDesc] ? this.vari[0][row.securityDesc] : row.securityDesc;
                     row.allowMaintainPublicGrids = (row.allowMaintainPublicGrids == 'T') ? true : false;
                     if (row.dateModified) {
                         row.dateModified = this.dateToFrmtDateDetailed(row.dateModified);
@@ -160,9 +160,11 @@ class securityGroupListController extends LoginIdController {
         gridConfig.scrolling = {
             mode: 'infinite'
         };
-        gridConfig.editing = {
-            "mode": 'cell',
-        };
+        if (this.securityGroupListGridCanEdit) {
+            gridConfig.editing = {
+                "mode": 'cell',
+            };
+        }
         gridConfig.height = 500
         gridConfig.bindingOptions = {
             dataSource: 'vm.results',
