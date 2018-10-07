@@ -1,4 +1,4 @@
-// LINT_TAG 89215410CB539F23FAFC5B338117D2CD2FE246D1E93AB5E27E6B9B1C9939DE5F
+// LINT_TAG 158F24ABE0F1ACAAA946AACCA8918C2D69BD94A8C1DC3F9109EE9DCD3FC9BA33
 'use strict';
 import $log from 'hlog';
 import LoginIdController from '../loginId.controller';
@@ -69,7 +69,7 @@ class securityGroupListController extends LoginIdController {
         this.securityGroupListService.getSecurityGroupListData(params).then(data => {
             if (data.securityGroupList) {
                 data.securityGroupList = data.securityGroupList.map(row => {
-                    row.securityDesc = this.vari[0][row.securityDesc];
+                    row.securityDesc = this.vari[0][row.securityDesc] ? this.vari[0][row.securityDesc] : row.securityDesc;
                     row.allowMaintainPublicGrids = (row.allowMaintainPublicGrids == 'T') ? true : false;
                     if (row.dateModified) {
                         row.dateModified = this.dateToFrmtDateDetailed(row.dateModified);
