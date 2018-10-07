@@ -2144,6 +2144,10 @@ class DataService {
         return this.doPut('nc/deleteNcTypeRecord', params);
     }
 
+    saveOrUpdateNcType(params){
+        return this.doPut('nc/saveOrUpdateNcType', params);
+    }
+
     // DEMO FOR CREE
     createNcFromCreateNcForm ( params ) {
         return this.doPut( 'nc/createNcForViaCreateForm', params );

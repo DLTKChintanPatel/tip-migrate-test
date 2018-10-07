@@ -36,7 +36,13 @@ class ncTypeSetupActivationGeneralController extends ncTypeSetupController {
             self.manageScreenAccess();
         } );
         //this.setDefaults();
-        
+        this.loadData();
+    }
+
+    loadData(){
+        if(this.domain.ncType){
+            this.revDate = this.dateToFrmtDate(this.domain.ncType.revDate);
+        }
     }
 
     manageScreenAccess(){

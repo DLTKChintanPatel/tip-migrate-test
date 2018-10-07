@@ -98,33 +98,33 @@ class ncTypeSetupNcTypeListController extends ncTypeSetupController {
                     this.changeSelectedRow();
                 }
 
-                self.mapSource.filter(filter ? filter: null);
-                self.mapSource.sort(sortOptions ? sortOptions:null);
+                // self.mapSource.filter(filter ? filter: null);
+                // self.mapSource.sort(sortOptions ? sortOptions:null);
 
-                self.domain.originalGridData = self.mapSource.store()._array;
+                // self.domain.originalGridData = self.mapSource.store()._array;
 
-                let self_ = this;
-                if (filter || sortOptions){
-                    self_.mapSource.load()
-                    .done(function (items) {
-                        $log.info('My filtered datasource', items);
-                        self_.domain.originalGridData = items;
-                        if(!self_.domain.firstLoad){
-                            self_.domain.currentRecordIndex = 0;
-                            self_.setRecord(( self.domain.originalGridData[self_.domain.currentRecordIndex]), self.parentScope);
-                            self_.changeSelectedRow();
-                        }
-                        else{
-                            self_.domain.firstLoad = false;
-                        }
-                    });
-                }
+                // let self_ = this;
+                // if (filter || sortOptions){
+                //     self_.mapSource.load()
+                //     .done(function (items) {
+                //         $log.info('My filtered datasource', items);
+                //         self_.domain.originalGridData = items;
+                //         if(!self_.domain.firstLoad){
+                //             self_.domain.currentRecordIndex = 0;
+                //             self_.setRecord(( self.domain.originalGridData[self_.domain.currentRecordIndex]), self.parentScope);
+                //             self_.changeSelectedRow();
+                //         }
+                //         else{
+                //             self_.domain.firstLoad = false;
+                //         }
+                //     });
+                // }
             }
         };
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
             this.domain.setNcType( e.data );
-            this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
+            this.domain.currentRecordIndex = this.domain.ncTypeListGridData.indexOf(e.data);
             this.getDispositionCodes();
             // this.$state.go("app.nctypesetup.nctypesetupactivation.general");
         }
