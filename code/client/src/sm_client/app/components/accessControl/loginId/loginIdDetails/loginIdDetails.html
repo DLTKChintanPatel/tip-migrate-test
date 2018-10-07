@@ -175,37 +175,37 @@
                 <label class="wrap-lablel equal-margin" ng-attr-title="{{vm.vari[0].RECEIVE_DOCUMENT_ASSIGNMENT_EMAILS_FROM_MODULE}}">{{vm.vari[0].RECEIVE_DOCUMENT_ASSIGNMENT_EMAILS_FROM_MODULE}}</label>
                 <div class="row equal-margin">
                     <div class="col-sm-3">
-                        <div dx-check-box="{bindingOptions: {value: 'vm.domain.currentSelectedLoginIdDetail.receiveAmEmailValue', disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.loginIdDataChenged()" ng-model="vm.domain.currentSelectedLoginIdDetail.receiveAmEmailValue"></div>
+                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.loginIdDataChenged()" ng-model="vm.domain.currentSelectedLoginIdDetail.receiveAmEmailValue"></div>
                         <label>AM</label>
                     </div>
                     <div class="col-sm-3">
-                        <div dx-check-box="{bindingOptions: {value: 'vm.domain.currentSelectedLoginIdDetail.receiveCaEmailValue', disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.loginIdDataChenged()" ng-model="vm.domain.currentSelectedLoginIdDetail.receiveCaEmailValue"></div>
+                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.loginIdDataChenged()" ng-model="vm.domain.currentSelectedLoginIdDetail.receiveCaEmailValue"></div>
                         <label>CA</label>
                     </div>
                     <div class="col-sm-3">
-                        <div dx-check-box="{bindingOptions: {value: 'vm.domain.currentSelectedLoginIdDetail.receiveChEmailValue', disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.loginIdDataChenged()" ng-model="vm.domain.currentSelectedLoginIdDetail.receiveChEmailValue"></div>
+                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.loginIdDataChenged()" ng-model="vm.domain.currentSelectedLoginIdDetail.receiveChEmailValue"></div>
                         <label>CH</label>
                     </div>
                     <div class="col-sm-3">
-                        <div dx-check-box="{bindingOptions: {value: 'vm.domain.currentSelectedLoginIdDetail.receiveDmEmailValue', disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.loginIdDataChenged()" ng-model="vm.domain.currentSelectedLoginIdDetail.receiveDmEmailValue"></div>
+                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.loginIdDataChenged()" ng-model="vm.domain.currentSelectedLoginIdDetail.receiveDmEmailValue"></div>
                         <label>DM</label>
                     </div>
                 </div>
                 <div class="row equal-margin">
                     <div class="col-sm-3">
-                        <div dx-check-box="{bindingOptions: {value: 'vm.domain.currentSelectedLoginIdDetail.receiveNcEmailValue', disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.loginIdDataChenged()" ng-model="vm.domain.currentSelectedLoginIdDetail.receiveNcEmailValue"></div>
+                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.loginIdDataChenged()" ng-model="vm.domain.currentSelectedLoginIdDetail.receiveNcEmailValue"></div>
                         <label>NC</label>
                     </div>
                     <div class="col-sm-3">
-                        <div dx-check-box="{bindingOptions: {value: 'vm.domain.currentSelectedLoginIdDetail.receiveRiEmailValue', disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.loginIdDataChenged()" ng-model="vm.domain.currentSelectedLoginIdDetail.receiveRiEmailValue"></div>
+                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.loginIdDataChenged()" ng-model="vm.domain.currentSelectedLoginIdDetail.receiveRiEmailValue"></div>
                         <label>RI</label>
                     </div>
                     <div class="col-sm-3">
-                        <div dx-check-box="{bindingOptions: {value: 'vm.domain.currentSelectedLoginIdDetail.receiveTmEmailValue', disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.loginIdDataChenged()" ng-model="vm.domain.currentSelectedLoginIdDetail.receiveTmEmailValue"></div>
+                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.loginIdDataChenged()" ng-model="vm.domain.currentSelectedLoginIdDetail.receiveTmEmailValue"></div>
                         <label>TM</label>
                     </div>
                     <div class="col-sm-3 col-md-3">
-                        <div dx-check-box="{bindingOptions: {value: 'vm.domain.currentSelectedLoginIdDetail.receiveGtEmailValue', disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.loginIdDataChenged()" ng-model="vm.domain.currentSelectedLoginIdDetail.receiveGtEmailValue"></div>
+                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.loginIdDataChenged()" ng-model="vm.domain.currentSelectedLoginIdDetail.receiveGtEmailValue"></div>
                         <label>GT</label>
                     </div>
                 </div>
@@ -227,7 +227,7 @@
                 </div>
                 <div class="row equal-margin">
                     <div class="col-sm-7 col-md-7">
-                        <div dx-check-box="{bindingOptions: {value: 'vm.domain.currentSelectedLoginIdDetail.chgPwNextLoginValue', disabled: 'vm.domain.isScreenReadOnly'}}" ng-model="vm.domain.currentSelectedLoginIdDetail.chgPwNextLoginValue" ng-change="vm.loginIdDataChenged()"></div>
+                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-model="vm.domain.currentSelectedLoginIdDetail.chgPwNextLoginValue" ng-change="vm.loginIdDataChenged()"></div>
                         <label class="wrap-lablel equal-margin" ng-attr-title="{{vm.vari[0].FORCE_CHANGE_NEXT_LOGIN}}">{{vm.vari[0].FORCE_CHANGE_NEXT_LOGIN}}</label>
                     </div>
                     <div class="col-sm-4 col-md-4">
@@ -351,7 +351,7 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body" >
-                {{vm.domain.warningMessage}}
+                {{vm.warningMessage}}
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div></button>
