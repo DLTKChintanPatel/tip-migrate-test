@@ -1,4 +1,4 @@
-// LINT_TAG 87140745C6E07CC465B6F9D77990C59881F8754DF46EF21622D1BD329FE088D4
+// LINT_TAG 63F9DE12B029089D806CA8ED028B9266FD7C6D60F680D88D8DFED228AEAB6BD6
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -18,6 +18,14 @@ class TitleOccupationController extends ComponentController{
         if(!this.userData.menuAccessMap.SNfrmSnSpecInstruct218){
             this.warningMessage = this.vari[0].NOT_AUTHORIZED_TITLE_OCCUPATIONS;
             this.$state.go('error', {data: this.warningMessage });
+        }
+
+
+        let accessType = this.userData.menuAccessMap.ACfrmAcPersonnelTitle330.accessType;
+        if (accessType == 'E') {
+            this.readOnly = false;
+        } else {
+            this.readOnly = true;
         }
     }
 

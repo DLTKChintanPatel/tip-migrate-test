@@ -1,4 +1,4 @@
-// LINT_TAG CB0D9934ED732128F4B39ADEAABAAE4DA7F255172010A29EFA001650846EE2C0
+// LINT_TAG FAB737E30DA14AF1A3856333BACEC3207D2A8A2A75C9B3A6B5F15A1BA6576F8C
 'use strict';
 import $log from 'hlog';
 import TitleOccupationController from '../titleOccupation.controller';
@@ -82,7 +82,7 @@ class TitleOccupationQueryController extends TitleOccupationController {
                     this.domain.titleOccupationGridData = [];
                 }
                 this.domain.firstLoad = true;
-                if(this.domain.titleOccupationGridData.length == 1) {
+                if(this.domain.titleOccupationGridData.length == 1 && !this.titleOccupationQuery.activeRecords) {
                     this.domain.currentSelectedTitleOccupationRecord = this.domain.titleOccupationGridData[0];
                     this.$state.go("app.codemaintenance.titleoccupation.titleoccupationdetails");
                 } else {
