@@ -1,4 +1,4 @@
-// LINT_TAG 834384A54A5869212B151B00415792383CDB9F51AB06B13D14C0F5FC7A7113F3
+// LINT_TAG BE941679CC3FFC38ABC5CA5EECDDC6E5ABB975BB27589B4CB8628A0EC8DCA141
 'use strict';
 import $log from 'hlog';
 import TitleOccupationController from '../titleOccupation.controller';
@@ -21,25 +21,33 @@ class TitleOccupationListController extends TitleOccupationController {
         this.titleOccupationListGenericName = this.enums.TITLE_OCCUPATION_LIST_GENERIC_NAME;
         this.loadData();
         this.domain.isCreatingNewTitleOccupation = false;
-        let self1 = this
+        let self = this
 
         $scope.$on( 'tip:logout', () => {
             $log.info( "titleOccupationList tip:logout" );
-            self1.removeOrAddListeners( false );
+            self.removeOrAddListeners( false );
             var doLogout = self.cleanup( "tip:logout" );
             if ( angular.isUndefined( doLogout ) ) {
                 doLogout = true;
             }
             if ( doLogout ) {
-                self1.logout( true );
+                self.logout( true );
             } else {
-                self1.springlogout();
+                self.springlogout();
             }
         } );
 
         $scope.$on('TITLE_OCCUPATION_RECORD_CHANGED', function(event,arg){
-            self1.changeSelectedRow();
-         });
+            self.changeSelectedRow();
+        });
+
+        $scope.$on('DELETE_TITLE_OCCUPATION', function (event, args) {
+            self.deleteTitleOccupation();
+        });
+
+        $scope.$on('REACTIVATE_TITLE_OCCUPATION', function (event, args) {
+            self.reactivateTitleOccupation();
+        });
 
         this.mapSource = new DevExpress.data.DataSource({
             store: this.domain.titleOccupationGridData.slice(),
@@ -48,8 +56,14 @@ class TitleOccupationListController extends TitleOccupationController {
     }
 
     loadData() {
-        if(this.domain.titleOccupationGridData) {
+        if(this.domain.titleOccupationGridData && this.domain.titleOccupationGridData.length) {
             this.titleOccupationGridData = this.domain.titleOccupationGridData;
+            if (this.titleOccupationGridData[0].rstatus === 'I') {
+                this.domain.saveDataDisable = true;
+                this.domain.createNewDisable = true;
+                this.domain.deleteDisable = true;
+                this.domain.reactivateDisable = false;
+            }
         } else {
             this.titleOccupationGridData = [];
         }
@@ -141,6 +155,41 @@ class TitleOccupationListController extends TitleOccupationController {
     changeSelectedRow(){
         let dataGrid = getGridInstance(this.titleOccupationListGridContainer);
         dataGrid.selectRows(this.domain.currentSelectedTitleOccupationRecord, false);
+    }
+
+    deleteTitleOccupation() {
+        this.changeRStatus('I');
+    }
+
+    reactivateTitleOccupation() {
+        this.changeRStatus('A');
+    }
+
+    changeRStatus(rStatus) {
+        let params = {
+            acPersonnelTitlePk: this.domain.currentSelectedTitleOccupationRecord.acPersonnelTitlePk,
+            personnelTitle: this.domain.currentSelectedTitleOccupationRecord.personnelTitle,
+            personnelTitleDesc: this.domain.currentSelectedTitleOccupationRecord.personnelTitleDesc,
+            rStatus: rStatus
+        };
+        this.titleOccupationListService.saveOrUpdateTitleOccupationData(params).then(data => {
+            if (data.message) {
+                this.warningMessage = data.message;
+                angular.element("#titleOccupationDetailsWarningModal").modal("show");
+            } else {
+                this.domain.isCreatingNewTitleOccupation = false;
+                this.domain.isDataModified = false;
+                this.domain.saveDataDisable = true;
+
+                const currentRecordIndex = this.titleOccupationGridData.indexOf(this.domain.currentSelectedTitleOccupationRecord);
+                this.titleOccupationGridData.splice(currentRecordIndex, 1);
+
+                if (this.titleOccupationGridData.length) {
+                    this.domain.currentSelectedTitleOccupationRecord = this.titleOccupationGridData[0];
+                    this.changeSelectedRow();
+                }
+            }
+        });
     }
 }
 

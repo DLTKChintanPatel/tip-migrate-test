@@ -1,4 +1,4 @@
-// LINT_TAG FF13650F62EC2071D13B930D2FA618DC78CCF3EAE470C959DAEEC4759F9022C0
+// LINT_TAG B178D8160FE918681D2A9C3A4C962EB1CC1C6A958913D024BDAED6C060529BEE
 'use strict';
 import $log from 'hlog';
 import TitleOccupationController from '../titleOccupation.controller';
@@ -30,6 +30,14 @@ class TitleOccupationDetailsController extends TitleOccupationController {
             }
         });
 
+
+        let accessType = this.userData.menuAccessMap.ACfrmAcPersonnelTitle330.accessType;
+        if (accessType == 'E') {
+            this.readOnly = false;
+        } else {
+            this.readOnly = true;
+        }
+
         $scope.$on('SAVE_DATA', function (event, arg) {
             self.saveData();
         });
@@ -52,7 +60,7 @@ class TitleOccupationDetailsController extends TitleOccupationController {
 
     reactivateTitleOccupation() {
         this.titleOccupationRecord = angular.copy(this.titleOccupationRecord);
-        this.titleOccupationRecord.rStatus = "A";
+        this.titleOccupationRecord.rstatus = "A";
         this.domain.isDataModified = true;
         this.saveData();
     }
@@ -64,7 +72,7 @@ class TitleOccupationDetailsController extends TitleOccupationController {
         this.titleOccupationRecord.snSpecInstructionsPk = 0;
         this.titleOccupationRecord.partNumber = "";
         this.titleOccupationRecord.operationCode = "";
-        this.titleOccupationRecord.rStatus = "A";
+        this.titleOccupationRecord.rstatus = "A";
         this.titleOccupationRecord.businessUnit = this.userData.businessUnit;
         this.titleOccupationRecord.routeCode = null;
         this.titleOccupationRecord.workOrder = "";
@@ -91,7 +99,7 @@ class TitleOccupationDetailsController extends TitleOccupationController {
 
     deleteTitleOccupation() {
         this.titleOccupationRecord = angular.copy(this.titleOccupationRecord);
-        this.titleOccupationRecord.rStatus = "I";
+        this.titleOccupationRecord.rstatus = "I";
         this.domain.isDataModified = true;
         this.saveData();
     }
@@ -106,7 +114,7 @@ class TitleOccupationDetailsController extends TitleOccupationController {
         this.titleOccupationRecord = this.domain.currentSelectedTitleOccupationRecord ? this.domain.currentSelectedTitleOccupationRecord : {};
         this.originalTitleOccupation = angular.copy(this.titleOccupationRecord);
         this.dateModified = this.titleOccupationRecord.dateModified ? this.dateToFrmtDate(this.titleOccupationRecord.dateModified) : null;
-        this.originalrStatus = this.domain.currentSelectedTitleOccupationRecord ? this.domain.currentSelectedTitleOccupationRecord.rStatus : 'A';
+        this.originalrStatus = this.domain.currentSelectedTitleOccupationRecord ? this.domain.currentSelectedTitleOccupationRecord.rstatus : 'A';
         this.checkForEditable();
         this.loadTitleOccupation();
     }
@@ -133,7 +141,7 @@ class TitleOccupationDetailsController extends TitleOccupationController {
                 acPersonnelTitlePk: this.titleOccupationRecord.acPersonnelTitlePk,
                 personnelTitle: this.titleOccupationRecord.personnelTitle,
                 personnelTitleDesc: this.titleOccupationRecord.personnelTitleDesc,
-                rStatus: this.titleOccupationRecord.rStatus
+                rStatus: this.titleOccupationRecord.rstatus
             };
             this.titleOccupationDetailsService.saveOrUpdateTitleOccupationData(params).then(data => {
                 if (data.message) {
@@ -159,21 +167,21 @@ class TitleOccupationDetailsController extends TitleOccupationController {
             if (this.domain.titleOccupationGridData && this.domain.titleOccupationGridData.length > 0) {
                 let rowIndex = this.domain.titleOccupationGridData.indexOf(this.domain.currentSelectedTitleOccupationRecord);
                 if (rowIndex > -1) {
-                    if (this.titleOccupationRecord.rStatus == this.originalrStatus) {
+                    if (this.titleOccupationRecord.rstatus == this.originalrStatus) {
                         this.domain.titleOccupationGridData[rowIndex] = this.titleOccupationRecord;
                     } else {
                         this.domain.titleOccupationGridData.splice(rowIndex, 1);
                     }
-                } else if (this.titleOccupationRecord.rStatus == this.originalrStatus) {
+                } else if (this.titleOccupationRecord.rstatus == this.originalrStatus) {
                     this.domain.titleOccupationGridData.push(this.titleOccupationRecord);
                 }
-            } else if (this.domain.titleOccupationGridData && this.titleOccupationRecord.rStatus == this.originalrStatus) {
+            } else if (this.domain.titleOccupationGridData && this.titleOccupationRecord.rstatus == this.originalrStatus) {
                 this.domain.titleOccupationGridData.push(this.titleOccupationRecord);
             }
             if (this.domain.currentTitleOccupationGridResults && this.domain.currentTitleOccupationGridResults.length > 0) {
                 let rowIndex = this.domain.currentTitleOccupationGridResults.indexOf(this.domain.currentSelectedTitleOccupationRecord);
                 if (rowIndex > -1) {
-                    if (this.titleOccupationRecord.rStatus == this.originalrStatus) {
+                    if (this.titleOccupationRecord.rstatus == this.originalrStatus) {
                         this.domain.currentTitleOccupationGridResults[rowIndex] = this.titleOccupationRecord;
                     } else {
                         this.domain.currentTitleOccupationGridResults.splice(rowIndex, 1);
@@ -181,7 +189,7 @@ class TitleOccupationDetailsController extends TitleOccupationController {
                 } else if (this.titleOccupationRecord.rStatus == this.originalrStatus) {
                     this.domain.currentTitleOccupationGridResults.push(this.titleOccupationRecord);
                 }
-            } else if (this.domain.currentTitleOccupationGridResults && this.titleOccupationRecord.rStatus == this.originalrStatus) {
+            } else if (this.domain.currentTitleOccupationGridResults && this.titleOccupationRecord.rstatus == this.originalrStatus) {
                 this.domain.currentTitleOccupationGridResults.push(this.titleOccupationRecord);
             }
 
@@ -196,6 +204,15 @@ class TitleOccupationDetailsController extends TitleOccupationController {
                 this.domain.currentTitleOccupationGridResults.push(this.titleOccupationRecord);
             }
         }
+    }
+
+    onRecordChange() {
+        this.domain.createNewDisable = true;
+        this.domain.deleteDisable = true;
+        this.domain.reactivateDisable = true;
+        this.domain.isDataModified = true;
+        this.domain.navigationDisabled = true;
+        this.domain.saveDataDisable = false;
     }
 }
 
