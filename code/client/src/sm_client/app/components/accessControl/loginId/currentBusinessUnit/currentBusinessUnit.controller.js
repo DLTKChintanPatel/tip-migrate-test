@@ -1,4 +1,4 @@
-// LINT_TAG 6D287FF191019DF5E1C4205CE76960822E5A94C573EBD7DD5F0F283DAF2977D
+// LINT_TAG 113D1490EB88677AC0DDA193CF104774DF625D4B85F4BFD9174398A2A96E33DC
 'use strict';
 import $log from 'hlog';
 import LoginIdController from '../loginId.controller';
@@ -325,8 +325,11 @@ class CurrentBusinessUnitController extends LoginIdController {
 
     departmentFindFormGridClickOK ( selectedRow ) {
         angular.element( '#departmentQuery' ).modal( 'hide' );
-        if(selectedRow && selectedRow[0].deptNum)
-        this.domain.currentBusinessUnitDetail.deptNum = selectedRow[0].deptNum;
+        if(selectedRow && selectedRow[0].deptNumber) {
+            this.domain.currentBusinessUnitDetail.deptNum = selectedRow[0].deptNumber;
+            this.domain.currentBusinessUnitDetail.deptNumDescription = selectedRow[0].deptName;
+            this.currentBusinessUnitDataChanged();
+        }
     }
 
     openLoginIdForm(index){
