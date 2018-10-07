@@ -1,4 +1,4 @@
-// LINT_TAG 1CA31C5DBE1B23CF16E69DE0AB57A8512D71A129382EC491B130C36670677346
+// LINT_TAG 7D2DC0BD8DACB891FEA62EEF907F0C73BBA00BF0C9DF9BC61477896FA51A32A5
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAgeHours;
@@ -710,29 +710,29 @@ public class NonconformanceGeneralDAO extends BaseDAO{
     public List<NcGeneralProgramDataDTO> getProgramList(String programCode, String ProgramDesc, String useProgramMrbAppr, List<String> businessUnits) {
         List<NcGeneralProgramDataDTO> response = new ArrayList<>();
         StringBuilder sql = new StringBuilder(512);
-        sql.append(" SELECT DISTINCT PROGRAM_CODE, BUSINESS_UNIT, USE_PROGRAM_MRB_APPR\n");
-        sql.append(" FROM G_PROGRAM_CODE \n");
+        sql.append(" SELECT DISTINCT PROGRAM_CODE, BUSINESS_UNIT, USE_PROGRAM_MRB_APPR, PROGRAM_DESC \n");
+        sql.append(" FROM G_PROGRAM_CODE WHERE 1=1 \n");
         if (!StringHelper.isNullorEmpty(programCode)) {
             if(programCode.contains("%") || programCode.contains(" ")){
-                sql.append(" WHERE PROGRAM_CODE LIKE :programCode \n");
+                sql.append(" AND PROGRAM_CODE LIKE :programCode \n");
             }else{
-                sql.append(" WHERE PROGRAM_CODE = :programCode \n");
+                sql.append(" AND PROGRAM_CODE = :programCode \n");
             }
         } else {
-            sql.append(" WHERE PROGRAM_CODE IS NOT NULL  \n");
+            sql.append(" AND PROGRAM_CODE IS NOT NULL  \n");
         }
         if (!StringHelper.isNullorEmpty(ProgramDesc)) {
             if(ProgramDesc.contains("%") || ProgramDesc.contains(" ")){
-                sql.append(" WHERE PROGRAM_DESC LIKE :ProgramDesc \n");
+                sql.append(" AND PROGRAM_DESC LIKE :ProgramDesc \n");
             }else{
-                sql.append(" WHERE PROGRAM_DESC = :ProgramDesc \n");
+                sql.append(" AND PROGRAM_DESC = :ProgramDesc \n");
             }
         }
         if (!StringHelper.isNullorEmpty(useProgramMrbAppr)) {
              if(useProgramMrbAppr.contains("%") || useProgramMrbAppr.contains(" ")){
-                sql.append(" WHERE USE_PROGRAM_MRB_APPR LIKE :useProgramMrbAppr \n");
+                sql.append(" AND USE_PROGRAM_MRB_APPR LIKE :useProgramMrbAppr \n");
              }else{
-                sql.append(" WHERE USE_PROGRAM_MRB_APPR = :useProgramMrbAppr \n");
+                sql.append(" AND USE_PROGRAM_MRB_APPR = :useProgramMrbAppr \n");
              }
         }
         sql.append(" AND (BUSINESS_UNIT IN :businessUnit) \n");
@@ -748,7 +748,7 @@ public class NonconformanceGeneralDAO extends BaseDAO{
         if (!StringHelper.isNullorEmpty(ProgramDesc)) {
             query.setParameter("ProgramDesc", ProgramDesc);
         }
-        if (!StringHelper.isNullorEmpty(programCode)) {
+        if (!StringHelper.isNullorEmpty(useProgramMrbAppr)) {
             query.setParameter("useProgramMrbAppr", useProgramMrbAppr);
         }
         List<Object[]> qlist = query.list();
@@ -757,6 +757,7 @@ public class NonconformanceGeneralDAO extends BaseDAO{
             temp.setProgramCode((String) item[0]);
             temp.setBusinessUnit((String) item[1]);
             temp.setUseProgramMrbAppr((String) item[2]);
+            temp.setProgramDesc((String) item[3]);
             response.add(temp);
         }
         return response;

@@ -1,8 +1,7 @@
-// LINT_TAG 2EC8253DEE703BF3A8A8A4052479725D831957AF1C32AB6D638C12F5654D7EB3
+// LINT_TAG E28E3770ECE2487092E95F9757007C08CA08F7099CA5FC34AC3192A34B6BB8C
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BaseDAO;
-import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.NcTypeDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceGeneralDAO;
 import com.tiptech.tipqadatamodel.dao.UserDAO;
@@ -150,9 +149,6 @@ public class NonconformanceGeneralService extends BaseDAO {
 
     @Autowired
     private NcTypeDAO ncTypeDAO;
-
-    @Autowired
-    private BusinessUnitDAO businessUnitDAO;
 
     @Autowired
     private NonconformanceGeneralDAO nonconformanceGeneralDAO;
@@ -1072,16 +1068,16 @@ public class NonconformanceGeneralService extends BaseDAO {
     public NonconformListResponseDTO saveEscalationData(SaveEscalationDataRequestDTO request) {
         NonconformListResponseDTO response = new NonconformListResponseDTO();
         NcListEscalationRequestDTO req = new NcListEscalationRequestDTO();
-        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
-        boolean isValidLogin = !isNull(businessUnitDAO.getAcIdsBum(request.getNonconform().getLastEscLoginid(), businessUnitList));
-        if (!isValidLogin) {
-            response.setMessage("INVALID_LOGINID");
-            return response;
-        } else {
+//        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+//        boolean isValidLogin = !isNull(businessUnitDAO.getAcIdsBum(request.getNonconform().getLastEscLoginid(), businessUnitList));
+//        if (!isValidLogin) {
+//            response.setMessage("INVALID_LOGINID");
+//            return response;
+//        } else {
             nonconformanceGeneralDAO.saveEscalationData(request.getNonconform());
             PropertyHelper.copyProperties(request, req);
             response = getNcListForEsca(req);
-        }
+//        }
         return response;
     }
 
