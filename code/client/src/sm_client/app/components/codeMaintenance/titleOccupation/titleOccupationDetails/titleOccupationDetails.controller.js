@@ -1,4 +1,4 @@
-// LINT_TAG B178D8160FE918681D2A9C3A4C962EB1CC1C6A958913D024BDAED6C060529BEE
+// LINT_TAG A231EEDF2EBA35C88651AF5BC9FC217812ED008BBC14405AAF25B3C416B5CFDF
 'use strict';
 import $log from 'hlog';
 import TitleOccupationController from '../titleOccupation.controller';
@@ -148,10 +148,13 @@ class TitleOccupationDetailsController extends TitleOccupationController {
                     this.warningMessage = data.message;
                     angular.element("#titleOccupationDetailsWarningModal").modal("show");
                 } else {
-                    this.domain.isCreatingNewTitleOccupation = false;
+                    this.domain.isCreatingNewTitleOccupation = true;
                     this.domain.isDataModified = false;
                     this.domain.saveDataDisable = true;
-                    this.titleOccupationRecord = data.snTitleOccupation;
+                    Object.assign(this.titleOccupationRecord, {
+                        personnelTitle: '',
+                        personnelTitleDesc: '',
+                    });
                     this.updateTitleOccupationGridData();
                     this.domain.currentSelectedTitleOccupationRecord = this.titleOccupationRecord;
                     this.originalTitleOccupation = angular.copy(this.titleOccupationRecord);

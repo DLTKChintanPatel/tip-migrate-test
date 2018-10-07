@@ -1,4 +1,4 @@
-// LINT_TAG BE941679CC3FFC38ABC5CA5EECDDC6E5ABB975BB27589B4CB8628A0EC8DCA141
+// LINT_TAG F7AB6F7A272712256ADBE2D10FD6AC7629DA282A5DE655B1A353E7204137C296
 'use strict';
 import $log from 'hlog';
 import TitleOccupationController from '../titleOccupation.controller';
@@ -37,6 +37,10 @@ class TitleOccupationListController extends TitleOccupationController {
             }
         } );
 
+        $scope.$on('SAVE_DATA', function (event, arg) {
+            self.saveData();
+        });
+
         $scope.$on('TITLE_OCCUPATION_RECORD_CHANGED', function(event,arg){
             self.changeSelectedRow();
         });
@@ -49,6 +53,14 @@ class TitleOccupationListController extends TitleOccupationController {
             self.reactivateTitleOccupation();
         });
 
+        $scope.$on('CANCEL_CHANGES', function (event, args) {
+            self.cancelChanges();
+        });
+
+        $scope.$on('CREATE_TITLE_OCCUPATION', function (event, args) {
+            self.createNewTitleOccupation();
+        });
+
         this.mapSource = new DevExpress.data.DataSource({
             store: this.domain.titleOccupationGridData.slice(),
             paginate: false
@@ -57,7 +69,7 @@ class TitleOccupationListController extends TitleOccupationController {
 
     loadData() {
         if(this.domain.titleOccupationGridData && this.domain.titleOccupationGridData.length) {
-            this.titleOccupationGridData = this.domain.titleOccupationGridData;
+            this.titleOccupationGridData = angular.copy(this.domain.titleOccupationGridData);
             if (this.titleOccupationGridData[0].rstatus === 'I') {
                 this.domain.saveDataDisable = true;
                 this.domain.createNewDisable = true;
@@ -157,19 +169,60 @@ class TitleOccupationListController extends TitleOccupationController {
         dataGrid.selectRows(this.domain.currentSelectedTitleOccupationRecord, false);
     }
 
+    createNewTitleOccupation() {
+        this.domain.isCreatingNewTitleOccupation = true;
+        this.domain.currentSelectedTitleOccupationRecord = Object.assign(angular.copy(this.domain.currentSelectedTitleOccupationRecord), {
+            personnelTitle: '',
+            personnelTitleDesc: '',
+            acPersonnelTitlePk: null
+        });
+        this.$state.go("app.codemaintenance.titleoccupation.titleoccupationdetails");
+    }
+
     deleteTitleOccupation() {
-        this.changeRStatus('I');
+        const currentRecord = this.domain.currentSelectedTitleOccupationRecord;
+        const currentRecordIndex = this.titleOccupationGridData.indexOf(currentRecord);
+
+        this.titleOccupationGridData.splice(currentRecordIndex, 1);
+
+        if (Array.isArray(this.deletedTitleOccupationList)) {
+            this.deletedTitleOccupationList.push(currentRecord);
+        } else {
+            this.deletedTitleOccupationList = [currentRecord];
+        }
+
+        if(this.titleOccupationGridData.length) {
+            this.domain.currentSelectedTitleOccupationRecord = this.titleOccupationGridData[0];
+            this.changeSelectedRow();
+        }
+
+        this.domain.isDataModified = true;
+        this.domain.saveDataDisable = false;
+    }
+
+    saveData() {
+        this.deletedTitleOccupationList.forEach(record => {
+            this.changeRStatus(record, 'I');
+        })
+    }
+
+    cancelChanges() {
+        if(this.domain.titleOccupationGridData) {
+            this.titleOccupationGridData = angular.copy(this.domain.titleOccupationGridData);
+        } else {
+            this.titleOccupationGridData = [];
+        }
     }
 
     reactivateTitleOccupation() {
         this.changeRStatus('A');
     }
 
-    changeRStatus(rStatus) {
+    changeRStatus(record, rStatus) {
         let params = {
-            acPersonnelTitlePk: this.domain.currentSelectedTitleOccupationRecord.acPersonnelTitlePk,
-            personnelTitle: this.domain.currentSelectedTitleOccupationRecord.personnelTitle,
-            personnelTitleDesc: this.domain.currentSelectedTitleOccupationRecord.personnelTitleDesc,
+            acPersonnelTitlePk: record.acPersonnelTitlePk,
+            personnelTitle: record.personnelTitle,
+            personnelTitleDesc: record.personnelTitleDesc,
             rStatus: rStatus
         };
         this.titleOccupationListService.saveOrUpdateTitleOccupationData(params).then(data => {
@@ -180,9 +233,6 @@ class TitleOccupationListController extends TitleOccupationController {
                 this.domain.isCreatingNewTitleOccupation = false;
                 this.domain.isDataModified = false;
                 this.domain.saveDataDisable = true;
-
-                const currentRecordIndex = this.titleOccupationGridData.indexOf(this.domain.currentSelectedTitleOccupationRecord);
-                this.titleOccupationGridData.splice(currentRecordIndex, 1);
 
                 if (this.titleOccupationGridData.length) {
                     this.domain.currentSelectedTitleOccupationRecord = this.titleOccupationGridData[0];
