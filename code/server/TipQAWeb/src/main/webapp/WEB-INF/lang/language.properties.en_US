@@ -5376,3 +5376,4 @@ TIP_DEFAULT = TIP Default
 PLEASE_ENTER_LOGIN_ID = Please enter a Login ID
 PLEASE_ENTER_SUBSCRIPTION_IDENTIFIER = Please enter a Subscription Identifier
 NC_TYPE_IS_CHILD_DOC_TYPE = Cannot delete this NC Type as it is being used as a child NC Type for NC Type(s) (%1%)
+ASSIGN_ORDER = Assign Order
