@@ -317,7 +317,7 @@ public class NcTypeController {
     public @ResponseBody BaseDTO deleteNcTypeRecord(@RequestBody NcTypeRequestDTO request){
         BaseDTO response = null;
         try {
-            response = ncTypeService.deteNcTypeRecord(request);
+            response = ncTypeService.deleteNcTypeRecord(request);
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new BaseDTO();

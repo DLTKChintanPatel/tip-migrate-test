@@ -674,15 +674,36 @@ public class NcTypeService {
         return isRelationExist;
     }
     
-    public BaseDTO deteNcTypeRecord(NcTypeRequestDTO request) throws Exception{
+    public BaseDTO deleteNcTypeRecord(NcTypeRequestDTO request) throws Exception{
         BaseDTO response = new BaseDTO();
-        NcType ncTypeRecord = ncTypeDAO.getNcType(request.getTypeCode(), 0, request.getBusinessUnit());
-        if(!isNull(ncTypeRecord)){
-            ncTypeDAO.deleteNcType(ncTypeRecord);
+        List<NcType> ncTypeList = ncTypeDAO.getNcTypeRecordsWithChildNcType(request.getTypeCode(), request.getBusinessUnit());
+        if(!isNull(ncTypeList) && !ncTypeList.isEmpty()){
+            String typeString = "NC_TYPE:";
+            if(ncTypeList.size() == 1){
+                typeString = typeString + ncTypeList.get(0).getTypeCode();
+            }else{
+                for(int i=0;i<ncTypeList.size();i++){
+                    if(i==0){
+                        typeString = typeString + ncTypeList.get(0).getTypeCode();
+                    }
+                    else{
+                        typeString = typeString + ", " + ncTypeList.get(i).getTypeCode();
+                    }
+                }
+            }
+            response.setMessage(typeString);
         }
         else{
-            response.setMessage("NC_TYPE_NOT_FOUND");
+            NcType ncTypeRecord = ncTypeDAO.getNcType(request.getTypeCode(), 0, request.getBusinessUnit());
+            if(!isNull(ncTypeRecord)){
+                ncTypeDAO.deleteNcType(ncTypeRecord);
+            }
+            else{
+                response.setMessage("NC_TYPE_NOT_FOUND");
+            }
         }
+
         return response;
     }
+    
 }

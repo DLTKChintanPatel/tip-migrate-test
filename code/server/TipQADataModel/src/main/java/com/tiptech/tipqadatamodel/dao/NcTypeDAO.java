@@ -409,7 +409,13 @@ public class NcTypeDAO extends BaseDAO {
             NcTypeHist ncTypeHist = new NcTypeHist();
             
             BeanUtils.copyProperties(saveNcType, ncTypeHist);
-            session.saveOrUpdate(saveNcType);
+            if(isNew){
+                session.save(saveNcType);
+            }
+            else{
+                session.update(saveNcType);
+            }
+            
             session.save(ncTypeHist);
             tx.commit();
         } catch ( Exception e ) {
@@ -1099,5 +1105,14 @@ public class NcTypeDAO extends BaseDAO {
         }
     }
     
-
+    public List<NcType> getNcTypeRecordsWithChildNcType(String typeCode,String businessUnit){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(NcType.class);
+        
+        cr.add(Restrictions.eq("childDocType", typeCode));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        List<NcType> ncTypeList = cr.list(); 
+        
+        return ncTypeList;
+    }
 }
