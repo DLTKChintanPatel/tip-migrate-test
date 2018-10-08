@@ -1,4 +1,4 @@
-// LINT_TAG 19D9F29112B6195C12F1441F6E6CA86ABF6CAF89A160C3C71243AB7A0B60AD5C
+// LINT_TAG A6AF230473914A5479C14B5076E4D5EF4AE35AC7C898427B3E8FB46F847E203C
 'use strict';
 
 class loginIdSupplierAccessService {
@@ -31,12 +31,6 @@ class loginIdSupplierAccessService {
             },
             {
                 alignment: 'center',
-                dataField: 'siteCode',
-                caption: lang.SITE_CODE,
-                allowEditing: false
-            },
-            {
-                alignment: 'center',
                 dataField: 'whoModified',
                 caption: lang.REVISED_BY,
                 allowEditing: false
@@ -50,9 +44,6 @@ class loginIdSupplierAccessService {
             }
         ];
 
-        if (!this.activateBySiteCode) {
-            columns.splice(3, 1);
-        }
         return columns;
     }
 
@@ -81,19 +72,10 @@ class loginIdSupplierAccessService {
             },
             {
                 alignment: 'center',
-                dataField: 'siteCode',
-                caption: lang.SITE_CODE
-            },
-            {
-                alignment: 'center',
                 dataField: 'recordStatus',
                 caption: lang.RECORD_STATUS
             }
         ];
-
-        if (!this.activateBySiteCode) {
-            columns.splice(4, 1);
-        }
 
         return columns;
     }
@@ -119,17 +101,8 @@ class loginIdSupplierAccessService {
                 alignment: 'center',
                 dataField: 'supplierName',
                 caption: lang.SUPPLIER_NAME
-            },
-            {
-                alignment: 'center',
-                dataField: 'siteCode',
-                caption: lang.SITE_CODE
             }
         ];
-
-        if (!this.activateBySiteCode) {
-            columns.splice(4, 1);
-        }
 
         return columns;
     }

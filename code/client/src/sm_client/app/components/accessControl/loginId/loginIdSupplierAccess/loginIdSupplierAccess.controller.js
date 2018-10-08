@@ -1,4 +1,4 @@
-// LINT_TAG 347F93C207BC1102D131E0D3EBFC8718209C3431B40B28A13D7162EAC2C95740
+// LINT_TAG C558ACB7FA1968C54757C61F49D5562766391EEAF7622DF2A3D47E7A418EACB5
 'use strict';
 import $log from 'hlog';
 import LoginIdController from '../loginId.controller';
@@ -89,6 +89,17 @@ class loginIdSupplierAccessController extends LoginIdController {
             $log.info('onContentReady');
             superOnContentReady(e);
             let dataGrid = getGridInstance(self.loginIdSupplierAccessGridContainer);
+
+            if (this.activateBySiteCode && !dataGrid.columnOption('siteCode')) {
+                dataGrid.addColumn(
+                    {
+                        alignment: 'center',
+                        dataField: 'siteCode',
+                        caption: this.vari[0].SITE_CODE,
+                        visibleIndex: 3
+                    }
+                );
+            }
 
             if (this.loginIdSupplierAccessGridData.length > 0) {
                 let filter = dataGrid.getCombinedFilter();
@@ -306,6 +317,24 @@ class loginIdSupplierAccessController extends LoginIdController {
                 self.vari[0]
             );
         }
+
+        gridConfig['onContentReady'] = (e) => {
+            $log.info('onContentReady');
+            superOnContentReady(e);
+            var dataGrid = getGridInstance(this.supplierHistoryGridContainer);
+
+            if (this.activateBySiteCode && !dataGrid.columnOption('siteCode')) {
+                dataGrid.addColumn(
+                    {
+                        alignment: 'center',
+                        dataField: 'siteCode',
+                        caption: this.vari[0].SITE_CODE,
+                        visibleIndex: 4
+                    }
+                );
+            }
+        }
+
         return gridConfig;
     }
 
@@ -351,6 +380,24 @@ class loginIdSupplierAccessController extends LoginIdController {
                 this.vari[0]
             );
         }
+
+        gridConfig['onContentReady'] = (e) => {
+            $log.info('onContentReady');
+            superOnContentReady(e);
+            var dataGrid = getGridInstance(this.supplierHistoryGridContainer);
+
+            if (this.activateBySiteCode && !dataGrid.columnOption('siteCode')) {
+                dataGrid.addColumn(
+                    {
+                        alignment: 'center',
+                        dataField: 'siteCode',
+                        caption: this.vari[0].SITE_CODE,
+                        visibleIndex: 4
+                    }
+                );
+            }
+        }
+
         return gridConfig;
     }
 
