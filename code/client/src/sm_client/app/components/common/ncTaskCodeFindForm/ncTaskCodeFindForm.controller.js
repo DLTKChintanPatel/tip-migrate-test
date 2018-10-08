@@ -1,4 +1,4 @@
-// LINT_TAG EF393D8307681BF66E808EABFA7D96CD30AE4D0956B477EF1843C443B6031209
+// LINT_TAG 876CBA3B8E43F808CC51D112BCF3B1A6081B2DE9403B644C4E0A2F5BAD15D9F5
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -119,22 +119,22 @@ class NcTaskCodeFindFormController {
             {
                 alignment: 'center',
                 dataField: 'taskCode',
-                caption: 'TASK_CODE'
+                caption: lang.TASK_CODE
             },
             {
                 alignment: 'center',
                 dataField: 'taskDesc',
-                caption: 'DESCRIPTION'
+                caption: lang.DESCRIPTION
             },
             {
                 alignment: 'center',
                 dataField: 'skillLevel',
-                caption: 'SKILL_LEVEL'
+                caption: lang.SKILL_LEVEL
             },
             {
                 alignment: 'center',
                 dataField: 'businessUnit',
-                caption: 'Business Unit'
+                caption: lang.BUSINESS_UNIT
             }
         ];
         return columns;
