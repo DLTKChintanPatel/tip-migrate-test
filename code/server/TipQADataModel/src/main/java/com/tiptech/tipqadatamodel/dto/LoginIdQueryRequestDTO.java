@@ -1,4 +1,4 @@
-// LINT_TAG E38A9EB34655C444A7A8A1C34BEFD61694FEC0FE22C294313BA1EADC4DEA3639
+// LINT_TAG D92B24EE7F8BC55369DE73742194895848017DBF5DBBF495060AC71645D6805A
 package com.tiptech.tipqadatamodel.dto;
 
 import java.util.Date;
@@ -16,7 +16,7 @@ public class LoginIdQueryRequestDTO {
     private Date lastLoggedInDateFrom;
     private Date lastLoggedInDateTo;
     private Long failedLogins;
-    private Long departmentNumber;
+    private String departmentNumber;
     private String supervisorId;
     private String securityGroupId;
     private String countryCodeId;
@@ -69,10 +69,6 @@ public class LoginIdQueryRequestDTO {
 
     public void setFailedLogins(Long failedLogins) {
         this.failedLogins = failedLogins;
-    }
-
-    public void setDepartmentNumber(Long departmentNumber) {
-        this.departmentNumber = departmentNumber;
     }
 
     public void setSupervisorId(String supervisorId) {
@@ -143,10 +139,6 @@ public class LoginIdQueryRequestDTO {
         return failedLogins;
     }
 
-    public Long getDepartmentNumber() {
-        return departmentNumber;
-    }
-
     public String getSupervisorId() {
         return supervisorId;
     }
@@ -193,5 +185,13 @@ public class LoginIdQueryRequestDTO {
 
     public void setLastLoggedInDateTo(Date lastLoggedInDateTo) {
         this.lastLoggedInDateTo = lastLoggedInDateTo;
+    }
+
+    public String getDepartmentNumber() {
+        return departmentNumber;
+    }
+
+    public void setDepartmentNumber(String departmentNumber) {
+        this.departmentNumber = departmentNumber;
     }
 }

@@ -1,4 +1,4 @@
-// LINT_TAG A5F2668B37696C2CA7362880379D01B16A1DC2E3403CF131585EAD0A0BE361D9
+// LINT_TAG 83FE78584616D338C6AF5527B4E1BE6339BA5B488B7DA3E7670774AC0F12013C
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcIdSupplierRel;
@@ -233,7 +233,7 @@ public class AccessControlDAO extends BaseDAO {
             query.setParameter("lastname", request.getLastname().toLowerCase());
         }
 
-        if (request.getDepartmentNumber() != null) {
+        if (!StringHelper.isNullorEmpty(request.getDepartmentNumber())) {
             query.setParameter("departmentNumber", request.getDepartmentNumber());
         }
 
