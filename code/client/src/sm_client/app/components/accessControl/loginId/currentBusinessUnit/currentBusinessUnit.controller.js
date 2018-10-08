@@ -1,4 +1,4 @@
-// LINT_TAG 4AC29F2F93186775DFE3E5B5CB11E01C6CB115EDB3DC2C3D91B7DF6590C00606
+// LINT_TAG 4A25616EEF8FC67B206AEE0EA42ADCBA106756B9DE5E487C74636EC2AD7892E7
 'use strict';
 import $log from 'hlog';
 import LoginIdController from '../loginId.controller';
@@ -356,6 +356,7 @@ class CurrentBusinessUnitController extends LoginIdController {
     personnelTitleFindFormGridClickOK(selectedRows) {
         if(selectedRows != null && selectedRows[0] != null) {
             this.domain.currentBusinessUnitDetail.personnelTitle = selectedRows[0].personnelTitle;
+            this.domain.currentBusinessUnitDetail.personnelTitleDescription = selectedRows[0].personnelTitleDesc;
             this. currentBusinessUnitDataChanged();
         }
         angular.element('#personnelTitleQuery').modal('hide');

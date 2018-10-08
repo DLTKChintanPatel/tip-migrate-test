@@ -1,4 +1,4 @@
-// LINT_TAG 40EE8639CA86C07B3C4BB7E8D1F58040DF42BDB99FB4DE0C2FBF32D6A9B21408
+// LINT_TAG 8A45B045943D8C12F181272F2A03B1EA8BA0C5B1692BAC91FD47F7F69B829D4F
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../components.controller';
@@ -225,7 +225,7 @@ class LoginIdController extends ComponentController {
             let self = this;
             this.loginIdService.saveOrUpdateLoginId(param).then(data => {
                 if(data.message) {
-                    self.warningMessage = data.message;
+                    self.warningMessage = self.vari[0][data.message] ? self.vari[0][data.message] : data.message;
                     angular.element("#loginIdModal").modal("show");
                 } else {
                     if(data.acIds) {
