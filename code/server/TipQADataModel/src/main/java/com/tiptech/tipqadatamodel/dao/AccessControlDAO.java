@@ -1,4 +1,4 @@
-// LINT_TAG A5F2668B37696C2CA7362880379D01B16A1DC2E3403CF131585EAD0A0BE361D9
+// LINT_TAG 5FEE6AE0B2D429FCA11A66176BF7D3721AC26901FDFC671634AA36E080A64842
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcIdSupplierRel;
@@ -1101,6 +1101,7 @@ public class AccessControlDAO extends BaseDAO {
     public List<GProjectIdRelAudit> getLoginIdProjectAccessHistory(String loginid) {
         Criteria criteria = sessionFactory.getCurrentSession().createCriteria(GProjectIdRelAudit.class);
         criteria.add(Restrictions.eq("loginid", loginid));
+        criteria.addOrder(Order.asc("dateModified"));
         List<GProjectIdRelAudit> gProjectIdRelAuditList = criteria.list();
 
         return gProjectIdRelAuditList;
