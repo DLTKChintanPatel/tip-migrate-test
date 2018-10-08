@@ -1,4 +1,4 @@
-// LINT_TAG 7F5ADE1AFBC1541D39274374C9028041537B39BCE7CDB5D44EB9E4C31EBA6CB1
+// LINT_TAG 5750EFDD3BF86E09E1E11094FF39C777ED503A29B953DDB410BB99524445C056
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -12,6 +12,7 @@ import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqaservices.dto.CreateMultiNcDTO;
 import com.tiptech.tipqadatamodel.dto.GetNcMultipleReceiverResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GetReceiverTracebilityRequestDTO;
+import com.tiptech.tipqadatamodel.dto.NCDailyActivityLogRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcProcessReportTypeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.NcProcessReportTypeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcProcessReportTypeResponseDTO;
@@ -1375,10 +1376,10 @@ public class NonconformanceController {
     }
     
     @RequestMapping(value = "/nc/dailyActivityLog", consumes = MediaType.APPLICATION_FORM_URLENCODED_VALUE, method = RequestMethod.POST)
-    public ResponseEntity<byte[]> downloadDailyActivityReport(@ModelAttribute NcBaseDTO req) {
+    public ResponseEntity<byte[]> downloadDailyActivityReport(@ModelAttribute NCDailyActivityLogRequestDTO req) {
         ResponseEntity<byte[]> response = null;
         try {
-            if (req != null && req.validate()) {
+            if (req.getDateFrom() != null && req.getDateTo() != null) {
 
                 ReportResponseDTO attachment = nonconformanceReportService.generateDailyActivityReport(req);
 
