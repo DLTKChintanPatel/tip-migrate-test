@@ -1,4 +1,4 @@
-// LINT_TAG D16EFF5CD9E699CB0D34C3089270C86C9604C52E8F4E0514A27060C348EBD5B5
+// LINT_TAG EE461B07D1A8399CA6734196F29DCA51CDC17702E45B283ACDF1FC1C3815ACC6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1165,5 +1165,25 @@ public class QueryService {
         queryDAO.deleteTypeField(typeField);
 
         return response;
+    }
+    
+    public void textSpecial(List<String> columns, StringBuilder sql, QuerySpecificDTO curr, Map<String, List> variables, String key) {
+        String template = curr.getOp().getTemplate();
+        List vals = curr.getValues();
+        String temp = vals.get(0).toString();
+        boolean isFirst = true;
+        if("listtext".equals(curr.getOp().getValueType())) {
+            temp = ":" + key;
+            variables.put(key, vals);
+        }
+        for(String col : columns) {
+            String crit = template.replace("col", col);
+            crit = crit.replace("snip", temp);
+            if(!isFirst) {
+                sql.append("\n OR ");
+            }
+            sql.append("(").append(crit).append(")");
+            isFirst = false;
+        }
     }
 }

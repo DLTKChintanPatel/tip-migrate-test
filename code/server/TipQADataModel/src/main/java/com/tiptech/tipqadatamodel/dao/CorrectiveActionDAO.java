@@ -1,4 +1,4 @@
-// LINT_TAG A2CE3F15314C2689D462D1F6DDA28BB04DCC78036C898FA3CA4F3C13715DEE0E
+// LINT_TAG C0CEBBB9F8305A26E1BF389B4DF8F2908A7B291EE974B13F1F3B4F50E60A937F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -24,10 +24,12 @@ import com.tiptech.tipqadatamodel.dto.CaLinkedDocumentInsertRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaLinkedDocumentInsertResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CorrectiveActionVerifyRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CorrectiveActionVerifyResponseDTO;
+import com.tiptech.tipqadatamodel.dto.CustomDataDTO;
 import com.tiptech.tipqadatamodel.dto.PortalRequestDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormCorrectiveActionRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormCorrectiveActionResponseDTO;
+import com.tiptech.tipqadatamodel.dto.SelectDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.math.BigDecimal;
 import java.util.ArrayList;
@@ -489,9 +491,10 @@ public class CorrectiveActionDAO extends BaseDAO {
 
     }
     
-    public List<CAListResultDTO> getCAList(List<String> suppliers,  String businessUnit, List<String> businessUnitList, List<String> caTypes, QueryOptionsDTO qOptions) {
+    public List<CAListResultDTO> getCAList(List<String> suppliers,  String businessUnit, List<String> buList, List<String> caTypes, QueryOptionsDTO qOptions) {
 
         List<CAListResultDTO> response = new ArrayList<CAListResultDTO>();
+        List<SelectDTO> selects = qOptions.getSelects();
       
         if (businessUnit != null) {
             StringBuilder sql = new StringBuilder(512);
@@ -536,7 +539,17 @@ public class CorrectiveActionDAO extends BaseDAO {
             sql.append("G_VENDOR.V_NAME, \n");
             sql.append("G_CUSTOMER.CUSTOMER_NAME, \n");
             sql.append( "G_ITEM_MASTER.PART_DESC, \n" );
-            sql.append( "G_ITEM_MASTER.PART_IS_ON_HOLD \n" );
+            sql.append( "G_ITEM_MASTER.PART_IS_ON_HOLD" );
+            
+            // handle selection additions here
+            for(SelectDTO s : selects) {
+                sql.append(", \n");
+                sql.append(s.getDbField());
+                sql.append(" AS ");
+                sql.append(s.getSelectAs());
+            }
+            sql.append(" \n");
+            
             sql.append(" FROM CORRECT \n");
             for ( String join : qOptions.getJoins() ) {
                 sql.append(join);
@@ -548,7 +561,7 @@ public class CorrectiveActionDAO extends BaseDAO {
             sql.append("        AND (G_VENDOR.BUSINESS_UNIT IN (CORRECT.BUSINESS_UNIT, '')) \n");
             sql.append("LEFT JOIN G_CUSTOMER ON (CORRECT.CUSTOMER_NUMBER = G_CUSTOMER.CUSTOMER_NUMBER) \n");
             sql.append("        AND (G_CUSTOMER.BUSINESS_UNIT IN (CORRECT.BUSINESS_UNIT, '')) \n");
-            sql.append("LEFT JOIN G_ITEM_MASTER ON G_ITEM_MASTER.PART_NUMBER = CORRECT.CA_PN AND G_ITEM_MASTER.BUSINESS_UNIT IN (:businessUnitList) \n" );
+            sql.append("LEFT JOIN G_ITEM_MASTER ON G_ITEM_MASTER.PART_NUMBER = CORRECT.CA_PN AND G_ITEM_MASTER.BUSINESS_UNIT IN ( :buList ) \n" );
             sql.append(" WHERE (CORRECT.CA_TYPE IN (:caTypes))\n");
             sql.append(" AND (CORRECT.CA_STATUS <> 'VD') \n");
             sql.append(" AND (CORRECT.BUSINESS_UNIT = :businessUnit) \n");
@@ -573,7 +586,7 @@ public class CorrectiveActionDAO extends BaseDAO {
             }
             query.setParameterList("caTypes", caTypes);
             query.setParameter("businessUnit", businessUnit);
-            query.setParameterList("businessUnitList", businessUnitList);
+            query.setParameterList("buList", buList);
             Map<String, List> vars = qOptions.getLists();
             for ( String key : vars.keySet() ) {
                 query.setParameterList(key, vars.get(key));
@@ -645,6 +658,22 @@ public class CorrectiveActionDAO extends BaseDAO {
                 ca.setCustomerName((String) item[55]);
                 ca.setPartDescription((String) item[56]);
                 ca.setPartOnHold((String) item[57]);
+                
+                // additional fields?
+                List<CustomDataDTO> addFields = new ArrayList<>();
+                if ( selects.size() > 0 ) {
+                    int i = 57;
+                    for ( SelectDTO s : selects ) {
+                        i++;
+                        CustomDataDTO data = new CustomDataDTO();
+                        data.setName(s.getSelectAs());
+                        data.setDisplayName(s.getDisplayKey());
+                        data.setCustomValue(item[i]);
+                        addFields.add(data);
+                    }
+                }
+                ca.setAdditionalFields(addFields);
+                
                 response.add(ca);
             }
         }

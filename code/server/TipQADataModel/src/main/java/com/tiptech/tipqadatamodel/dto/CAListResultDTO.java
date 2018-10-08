@@ -1,3 +1,4 @@
+// LINT_TAG 4428C6B957887200DFA5D83FD1B8E1E7C8898F33A2D938652EE5465B90F889AC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,6 +7,7 @@
 package com.tiptech.tipqadatamodel.dto;
 
 import com.tiptech.tipqadatamodel.domain.Correct;
+import java.util.List;
 
 /**
  *
@@ -19,6 +21,7 @@ public class CAListResultDTO extends Correct{
     private String supplierName;
     private String customerName;
     private String partOnHold;
+    private List<CustomDataDTO> additionalFields;
 
     public Boolean getIsCaViewOnly() {
         return isCaViewOnly;
@@ -67,5 +70,13 @@ public class CAListResultDTO extends Correct{
     public void setPartOnHold(String partOnHold) {
         this.partOnHold = partOnHold;
     }
-      
+
+    public List<CustomDataDTO> getAdditionalFields() {
+        return additionalFields;
+    }
+
+    public void setAdditionalFields(List<CustomDataDTO> additionalFields) {
+        this.additionalFields = additionalFields;
+    }
+     
 }

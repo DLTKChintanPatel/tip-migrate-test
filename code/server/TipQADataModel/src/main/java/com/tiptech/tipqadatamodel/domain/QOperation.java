@@ -1,3 +1,4 @@
+// LINT_TAG 5D5920BFB0906D4CC2A47B2ACE51D9618CC61B4816ECEFBBDD85B269800096FE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,11 +7,13 @@
 package com.tiptech.tipqadatamodel.domain;
 
 import java.io.Serializable;
+import javax.persistence.Entity;
 
 /**
  *
  * @author Paul
  */
+@Entity
 public class QOperation implements Serializable {
     private String id;
     private String displayKey;

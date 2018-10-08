@@ -1,4 +1,4 @@
-// LINT_TAG 9EF3AB91E3CED3CC5A80E04CC085A22869684D8C643CC333C7FCA5D0D2B7E91E
+// LINT_TAG 85BD465F6ED67EAFC30C64CC680F36F116D1F005444DD87295DFF18978B3E6C7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -565,7 +565,7 @@ public class AuditDAO extends BaseDAO{
             sql.append("\n");
         }
         sql.append("WHERE AM_RECORD.AUDIT_STATUS IN ( 'W', 'S', 'C')\n");
-        sql.append("AND AM_RECORD.BUSINESS_UNIT IN (:businessUnitList) \n");
+        sql.append("AND AM_RECORD.BUSINESS_UNIT IN ( :buList ) \n");
         if ((suppliers != null) && !suppliers.isEmpty()){
             sql.append("AND AM_RECORD.SUPPLIER IN (:supplier) \n");
         }
@@ -592,7 +592,7 @@ public class AuditDAO extends BaseDAO{
         if ((suppliers != null) && !suppliers.isEmpty()){
           query.setParameterList("supplier", suppliers);
         }
-        query.setParameter("businessUnitList", businessUnitList);
+        query.setParameter("buList", businessUnitList);
         if(auditTypes.isEmpty()){
             auditTypes.add("");
         }
