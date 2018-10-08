@@ -93,7 +93,7 @@
                         <div ng-attr-title="{{vm.vari[0].INSTRUCTIONS}}">
                             <span>
                             <label class="wrap-lablel" style="width:95px">{{vm.vari[0].INSTRUCTIONS}}</label>
-                            <label ng-click="vm.openZoomMemoForm(vm.instElement)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);line-height: 20px" class="form-control-feedback glyphicon glyphicon-fullscreen"></label>
+                            <label ng-click="vm.openZoomMemoForm(vm.instElement)" style="pointer-events: auto;cursor:pointer;line-height: 20px" class="form-control-feedback glyphicon glyphicon-fullscreen"></label>
                             </span>
                             <textarea id="instructionsMemo" ng-click="vm.getCursorPosition()" class="form-control textarea-smaller" rows="6"
                                 ng-class="{'required-field': vm.validations.resultRemarks.required}" ng-disabled="vm.recordIsViewOnly" ng-attr-title="{{vm.validations.resultRemarks.tooltip}}" readonly></textarea>
@@ -117,7 +117,7 @@
                                 <div ng-attr-title="{{vm.validations.resultRemarks.tooltip}}">
                                 <span>
                                 <label class="wrap-lablel" style="width:95px">{{vm.vari[0].RESULT_REMARKS}}</label>
-                                <label ng-click="vm.openZoomMemoForm(vm.remElement)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);line-height: 20px" class="form-control-feedback glyphicon glyphicon-fullscreen"></label>
+                                <label ng-click="vm.openZoomMemoForm(vm.remElement)" style="pointer-events: auto;cursor:pointer;line-height: 20px" class="form-control-feedback glyphicon glyphicon-fullscreen"></label>
                                 </span>
                                 <textarea id="resultsMemo" ng-click="vm.getCursorPosition()" class="form-control textarea-smaller" rows="3" ng-model="vm.resultRemarks"
                                     ng-class="{'required-field': vm.validations.resultRemarks.required}" ng-disabled="vm.recordIsViewOnly"
