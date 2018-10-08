@@ -1,4 +1,4 @@
-// LINT_TAG 689191334959308C13CDFAF4EC04906F8A346423084403674C1ED01CDDE87D73
+// LINT_TAG 670D5B9BE8F435F9DA8834827629668A5C32AEB58E87D79E816BFE4616C581DF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -133,6 +133,7 @@ import com.tiptech.tipqaservices.dto.ProcessCodeListDTO;
 import com.tiptech.tipqaservices.dto.SupplierProcessCapabilityListResponseDTO;
 import com.tiptech.tipqaservices.dto.BaseSupplierRequestDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
+import com.tiptech.tipqadatamodel.dto.QuerySpecificDTO;
 import com.tiptech.tipqadatamodel.dto.RiPoLineItemDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes.EMAIL_TYPE;
 import com.tiptech.tipqadatamodel.util.EnumTypes.MODULE_NAME;
@@ -155,6 +156,7 @@ import java.util.ArrayList;
 import java.util.Date;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 import java.util.stream.Collectors;
 import org.apache.logging.log4j.Level;
@@ -289,21 +291,102 @@ public class SupplierMasterService {
 
     @Autowired
     ZNextIdDAO zNextIdDAO;
+    
+    private void enterpriseId(StringBuilder sql, QuerySpecificDTO curr, Map<String, List> variables) {
+        List<String> columns = new ArrayList<>();
+        columns.add("G_VENDOR_SITES.ENTID_D_CAGE_CODE");
+        columns.add("G_VENDOR_SITES.ENTID_LB_ANSI_TI_220");
+        columns.add("G_VENDOR_SITES.ENTID_LD_DO_DAAC");
+        columns.add("G_VENDOR_SITES.ENTID_LH_EHIBCC");
+        columns.add("G_VENDOR_SITES.ENTID_UN_DUNS");
+        columns.add("G_VENDOR_SITES.ENTID_EAN_UCC_0");
+        columns.add("G_VENDOR_SITES.ENTID_EAN_UCC_1");
+        columns.add("G_VENDOR_SITES.ENTID_EAN_UCC_2");
+        columns.add("G_VENDOR_SITES.ENTID_EAN_UCC_3");
+        columns.add("G_VENDOR_SITES.ENTID_EAN_UCC_4");
+        columns.add("G_VENDOR_SITES.ENTID_EAN_UCC_5");
+        columns.add("G_VENDOR_SITES.ENTID_EAN_UCC_6");
+        columns.add("G_VENDOR_SITES.ENTID_EAN_UCC_7");
+        columns.add("G_VENDOR_SITES.ENTID_EAN_UCC_8");
+        columns.add("G_VENDOR_SITES.ENTID_EAN_UCC_9");
+        String key = "QBSMenterpriseId";
+        queryService.textSpecial(columns, sql, curr, variables, key);
+    }
+            
+    private void specialHandlingJoins(QueryOptionsDTO qOptions) {
+//        List<String> joins = qOptions.getJoins();
+        List<QuerySpecificDTO> specs = qOptions.getSpecialRequests();
+
+        for(QuerySpecificDTO entry : specs) {
+
+            switch(entry.getName()) {
+                default:
+                    break;
+            }
+        }
+    }
+
+    private void specialHandling(QueryOptionsDTO qOptions) throws Throwable {
+        int critIdx = -1;
+        int specIdx = -1;
+        List<String> criteria = qOptions.getCriteria();
+        for(String crit : criteria) {
+            critIdx++;
+            if(!crit.contains("SHAND_")) {
+                continue;
+            }
+            specIdx++;
+            QuerySpecificDTO curr = qOptions.getSpecialRequests().get(specIdx);
+            StringBuilder sql = new StringBuilder(256);
+            if(!curr.isFirst()) {
+                sql.append(curr.getRelation());
+                sql.append(" ");
+            }
+//            List<String> arrList = new ArrayList<>();
+//            String key;
+            switch(crit) {
+                case "SHAND_ENTERPRISE_ID":
+                    sql.append("(");
+                    enterpriseId(sql, curr, qOptions.getLists());
+                    sql.append(")");
+                    criteria.set(critIdx, sql.toString());
+                    break;
+                default:
+                    logger.error("Unknown special handling request: " + crit);
+                    if ( "AND".equals(curr.getRelation()) ) {
+                        sql.append("(1 = 1)"); // don't cause AND to fail
+                    } else {
+                        sql.append("(1 <> 1)"); // don't cause OR to succeed
+                    }
+                    criteria.set(critIdx, sql.toString());
+                    break;
+            }
+        }
+        if(specIdx > -1) {
+            specialHandlingJoins(qOptions);
+        }
+
+    }
 
     public SupplierListResponseDTO getSupplierList ( QueryRequestDTO req ) throws Throwable {
 
         SupplierBySiteCodeDTO buInfo = supplierMasterDAO.getSupplierBySiteCode( userInfo.getBusinessUnit() );
-        QueryOptionsDTO qop = queryService.processQuery( req.getQueryType(), req.getConditions() );
+        QueryOptionsDTO qOptions = queryService.processQuery( req.getQueryType(), req.getConditions() );
         if ( StringUtils.isNotEmpty( userInfo.getRestrictSupplier() ) ) {
             List supList = userInfo.getSuppliers();
             if ( supList == null ) {
                 throw new IllegalStateException( "ERROR: Supplier login setup is incorrect." );
             }
             String sql = "AND G_VENDOR.V_NUMBER IN (:SM1)";
-            qop.getCriteria().add( sql );
-            qop.getLists().put( "SM1", supList );
+            qOptions.getCriteria().add( sql );
+            qOptions.getLists().put( "SM1", supList );
         }
-        List<SupplierListResultDTO> temp = supplierMasterDAO.getSupplierList( userInfo.getBusinessUnit(), buInfo, qop, req );
+        
+        if(!qOptions.getSpecialRequests().isEmpty()) {
+            specialHandling(qOptions);
+        }
+        
+        List<SupplierListResultDTO> temp = supplierMasterDAO.getSupplierList(userInfo.getBusinessUnit(), buInfo, qOptions, req );
         List<SupplierListResultDTO> supList = new ArrayList<>();
 
         for ( SupplierListResultDTO result : temp ) {

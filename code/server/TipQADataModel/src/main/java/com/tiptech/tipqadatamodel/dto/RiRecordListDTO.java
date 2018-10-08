@@ -1,3 +1,4 @@
+// LINT_TAG 394F1ADF8C69E4FFD6005D7CF1C21D24EB0E5ACD25A9DA7E6B54D8A8F2FE4752
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,6 +8,7 @@
 package com.tiptech.tipqadatamodel.dto;
 
 import com.tiptech.tipqadatamodel.domain.RiRecord;
+import java.util.List;
 
 
 public class RiRecordListDTO extends RiRecord{
@@ -18,6 +20,7 @@ public class RiRecordListDTO extends RiRecord{
     private String supplierName;
     private String customerName;
     private String partOnHold;
+    private List<CustomDataDTO> additionalFields;
 
     public String getCustomerNcnumber() {
         return customerNcnumber;
@@ -74,6 +77,13 @@ public class RiRecordListDTO extends RiRecord{
     public void setPartOnHold(String partOnHold) {
         this.partOnHold = partOnHold;
     }
-    
-    
+
+    public List<CustomDataDTO> getAdditionalFields() {
+        return additionalFields;
+    }
+
+    public void setAdditionalFields(List<CustomDataDTO> additionalFields) {
+        this.additionalFields = additionalFields;
+    }
+
 }
