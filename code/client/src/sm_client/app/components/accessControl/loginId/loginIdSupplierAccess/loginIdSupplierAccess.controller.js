@@ -1,4 +1,4 @@
-// LINT_TAG F363B587A93B65F773D0B9CDFB0F0E54EC8FDD000DC244122DEF4E8ABBC5D9B9
+// LINT_TAG 347F93C207BC1102D131E0D3EBFC8718209C3431B40B28A13D7162EAC2C95740
 'use strict';
 import $log from 'hlog';
 import LoginIdController from '../loginId.controller';
@@ -32,6 +32,8 @@ class loginIdSupplierAccessController extends LoginIdController {
         this.allBusinessUnitsGenericName = this.enums.LOGIN_ID_ALL_BUSINESS_UNITS_GENERIC_NAME;
         this.allBusinessUnitsData = [];
         this.globalConfigList = {};
+        this.userData = this.dataService.getUser().getUserData();
+        this.activateBySiteCode = this.userData.businessUnitObj.activateSupplierBySiteCode == 'T';
         this.loadData();
         var self = this;
         this.loginIdSupplierAccessGridCanEdit = !(self.domain.isScreenReadOnly);
@@ -259,7 +261,7 @@ class loginIdSupplierAccessController extends LoginIdController {
                         supplierName: data.vName,
                         whoModified: this.dataService.getUser().getUserData().loginId,
                         dateModified: result.data.currentDate,
-                        siteCode: data.siteCode,
+                        siteCode: this.activateBySiteCode ? data.siteCode : null,
                         new: true,
                         loginId: this.domain.currentSelectedLoginIdRecord.loginid,
                         businessUnit: this.domain.currentSelectedLoginIdRecord.businessUnit

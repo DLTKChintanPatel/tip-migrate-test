@@ -1,9 +1,11 @@
-// LINT_TAG 1BF7103328A9B18E7FC0A126C12672028C742597F4CCCD89B3A7936901B05630
+// LINT_TAG 19D9F29112B6195C12F1441F6E6CA86ABF6CAF89A160C3C71243AB7A0B60AD5C
 'use strict';
 
 class loginIdSupplierAccessService {
     constructor ( dataService ) {
         this.dataService = dataService;
+        this.userData = this.dataService.getUser().getUserData();
+        this.activateBySiteCode = this.userData.businessUnitObj.activateSupplierBySiteCode == 'T';
     }
 
     getListGridColumns(lang){
@@ -47,6 +49,10 @@ class loginIdSupplierAccessService {
                 calculateCellValue: data => this.dateToFrmtDate(data.dateModified)
             }
         ];
+
+        if (!this.activateBySiteCode) {
+            columns.splice(3, 1);
+        }
         return columns;
     }
 
@@ -85,6 +91,10 @@ class loginIdSupplierAccessService {
             }
         ];
 
+        if (!this.activateBySiteCode) {
+            columns.splice(4, 1);
+        }
+
         return columns;
     }
 
@@ -116,6 +126,10 @@ class loginIdSupplierAccessService {
                 caption: lang.SITE_CODE
             }
         ];
+
+        if (!this.activateBySiteCode) {
+            columns.splice(4, 1);
+        }
 
         return columns;
     }
