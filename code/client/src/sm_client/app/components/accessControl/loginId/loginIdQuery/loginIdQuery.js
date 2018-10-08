@@ -1,4 +1,4 @@
-// LINT_TAG 3284ED72DA17F3D1EEC64A20550B31DAE77C3C42AF46ACAB6C5465B4B36EBA36
+// LINT_TAG 28BE01F5F975B13B12F7DFEBEF60D0A9AB3407164957F0867A28982DA823F750
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -8,11 +8,21 @@ import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress';
 import loginIdQueryComponent from './loginIdQuery.component';
 import loginIdQueryService from './loginIdQuery.svc';
-import securityGroupFindForm from './../../../common/securityGroupFindForm/securityGroupFindForm'
+import securityGroupFindForm from './../../../common/securityGroupFindForm/securityGroupFindForm';
+import departmentFindForm from './../../../common/departmentFindForm/departmentFindForm';
+import countryCodeFindForm from './../../../common/countryCodeFindForm/countryCodeFindForm';
+import supplierFindForm from './../../../common/supplierFindForm/supplierFindForm';
+import projectFindForm from './../../../common/projectFindForm/projectFindForm';
+import customerFindForm from './../../../common/customerFindForm/customerFindForm';
 
 let loginIdQuery = angular.module('loginIdQuery', [
 	'ui.router','dx','ngSanitize',
-    securityGroupFindForm.name
+    securityGroupFindForm.name,
+    departmentFindForm.name,
+    countryCodeFindForm.name,
+    supplierFindForm.name,
+    projectFindForm.name,
+    customerFindForm.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
