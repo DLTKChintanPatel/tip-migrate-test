@@ -1,4 +1,4 @@
-// LINT_TAG FEB2E7F6EA9485B68337DF045901DEBBA795B2C4EDC8C384DAA063932886514F
+// LINT_TAG 1109C9D6DFC378BFA9CCD6AC1CDF400D3B8C39C7BBBBF29B98A35E9087C1537E
 package com.tiptech.tipqadatamodel.dto;
 
 import java.util.Date;
@@ -39,6 +39,7 @@ public class AcIdsDTO {
     private String receiveRiEmail;
     private String receiveGtEmail;
     private String partEngineer;
+    private String mobilePhone;
     
     //Properties not in AcIds domain
     private String acIdsCommentText;
@@ -183,6 +184,10 @@ public class AcIdsDTO {
 
     public void setPartEngineer(String partEngineer) {
         this.partEngineer = partEngineer;
+    }
+
+    public void setMobilePhone(String mobilePhone) {
+        this.mobilePhone = mobilePhone;
     }
 
     public void setAcIdsCommentText(String acIdsCommentText) {
@@ -331,6 +336,10 @@ public class AcIdsDTO {
 
     public String getPartEngineer() {
         return partEngineer;
+    }
+
+    public String getMobilePhone() {
+        return mobilePhone;
     }
 
     public String getAcIdsCommentText() {

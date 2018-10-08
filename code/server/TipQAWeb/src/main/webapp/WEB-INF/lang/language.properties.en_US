@@ -5418,3 +5418,6 @@ SI_DATE_GROUP = - Source Inspection Data Fields -
 SI_TRACE_GROUP = - Source Inspection Traceability -
 INSPECT_NUMBER = Inspection Number
 PERSONNEL_ID = Personnel Id
+OFFICE_PHONE_NUMBER = Office Phone Number
+OFFICE_PHONE_EXTENSION = Office Phone Extension
+MOBILE_PHONE_NUMBER = Mobile Phone Number
