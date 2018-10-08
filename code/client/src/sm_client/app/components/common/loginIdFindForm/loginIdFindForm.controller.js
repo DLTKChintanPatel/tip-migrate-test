@@ -1,4 +1,4 @@
-// LINT_TAG 99BA243E6E8EFA10C2E560AEEFB5767A4FE43A17B3D96AAFEEA768BF4AB5B4B2
+// LINT_TAG 45D6FAA34D8AC37704C0765DB2D480BBA2120F457148DE4E7161B2C0068457DE
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -190,7 +190,7 @@ class LoginIdFindFormController{
     }
 
     drilldownLoginId(index) {
-        let datagrid = getGridInstance(this.gridContainer);
+        let datagrid = getGridInstance(this.loginIdListGridContainer);
         let key = datagrid.getKeyByRowIndex(index);
         if (key) {
             datagrid.byKey(key).then(data => {
@@ -200,7 +200,7 @@ class LoginIdFindFormController{
     }
 
     drilldownBuyer(index) {
-        let datagrid = getGridInstance(this.gridContainer);
+        let datagrid = getGridInstance(this.loginIdListGridContainer);
         let key = datagrid.getKeyByRowIndex(index);
         if (key) {
             datagrid.byKey(key).then(data => {
@@ -210,7 +210,7 @@ class LoginIdFindFormController{
     }
     
     drilldownPlanner(index) {
-        let datagrid = getGridInstance(this.gridContainer);
+        let datagrid = getGridInstance(this.loginIdListGridContainer);
         let key = datagrid.getKeyByRowIndex(index);
         if (key) {
             datagrid.byKey(key).then(data => {
