@@ -1,4 +1,4 @@
-// LINT_TAG 627423565BC7AF100773165FA55404754FFF7EFAEE78B7C1C7CC3AA84BACE56D
+// LINT_TAG AB76EDC540BFA4619C579AF3CE06B57B8D8D05C34E63F5F8B046DAD02620C5B9
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -306,6 +306,7 @@ public class AccessControlService {
                 if(!isNull(existingAcIds)) {
                     isValid = false;
                     errorMessage = "ENTER_VALID_LOGIN_ID";
+                    errorMessage += ":loginiddetails";
                 }
             }
             
@@ -352,6 +353,10 @@ public class AccessControlService {
                         isValid = false;
                         errorMessage = "PLEASE_ENTER_A_VALID_CUSTOMER_BEFORE_CONTINUING";
                     }
+                }
+                
+                if(!isValid) {
+                    errorMessage += ":currentbusinessunit";
                 }
             }
             
