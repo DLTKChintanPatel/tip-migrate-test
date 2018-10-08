@@ -1942,8 +1942,20 @@ public class NonconformanceService {
     }
     public NcTypeObjectResponseDTO saveOrUpdateNcType(NcTypeSaveRequestDTO request)throws Exception{
         NcTypeObjectResponseDTO response = new NcTypeObjectResponseDTO();
-        NcType savedNcType = ncTypeDAO.saveOrUpdateNcType(request.getNcType(), request.isNewNcType());
-        response.setNcType(savedNcType);
+        if(request.isNewNcType()){
+            NcType dbNcType = ncTypeDAO.getNcType(request.getNcType().getTypeCode(), 0, request.getNcType().getBusinessUnit());
+            if(!isNull(dbNcType)){
+                response.setMessage("NC_TYPE_EXIST");
+            }
+//            NcTypeHist ncTypehist = ncTypeDAO.getLatestNcTypeHistForBu(request.getNcType().getTypeCode(), request.getNcType().getBusinessUnit());
+        }
+        if(isNullorEmpty(response.getMessage())){
+            if(request.getNcType().getIsCommentRevised().equals("T")){
+                request.getNcType().setCommentsMtsn(memoService.saveMemoHtml("NC", request.getNcType().getBusinessUnit(), request.getNcType().getCommentText(), request.getNcType().getCommentsMtsn()));
+            }
+            NcType savedNcType = ncTypeDAO.saveOrUpdateNcType(request.getNcType(), request.isNewNcType());
+            response.setNcType(savedNcType);
+        }
         return response;        
     }
     

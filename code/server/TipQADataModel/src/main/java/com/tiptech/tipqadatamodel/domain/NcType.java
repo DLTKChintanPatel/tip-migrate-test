@@ -377,6 +377,10 @@ public class NcType  implements java.io.Serializable {
      private String binLocationValidate;
      private String suppressMrpDispUpdates;//360
      private String validateOnSubassyAppliesTo;
+     //Non DB Field
+     private String isCommentRevised;
+     private String isAttachmentModified;
+     private String commentText;
      
     public NcType() {
     }
@@ -3297,4 +3301,32 @@ public class NcType  implements java.io.Serializable {
     public void setValidateOnSubassyAppliesTo(String validateOnSubassyAppliesTo) {
         this.validateOnSubassyAppliesTo = validateOnSubassyAppliesTo;
     }    
+
+    public String getIsCommentRevised() {
+        return isCommentRevised;
+    }
+
+    public void setIsCommentRevised(String isCommentRevised) {
+        this.isCommentRevised = isCommentRevised;
+    }
+
+    public String getIsAttachmentModified() {
+        return isAttachmentModified;
+    }
+
+    public void setIsAttachmentModified(String isAttachmentModified) {
+        this.isAttachmentModified = isAttachmentModified;
+    }
+
+    public String getCommentText() {
+        return commentText;
+    }
+
+    public void setCommentText(String commentText) {
+        this.commentText = commentText;
+    }
+    
+    
+    
+    
 }

@@ -22,6 +22,7 @@ import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
+import static java.util.Objects.isNull;
 import org.apache.logging.log4j.Level;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -74,6 +75,13 @@ public class NcTypeDAO extends BaseDAO {
         Criteria cr = session.createCriteria(NcType.class);
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         List<NcType> ncTypeList = cr.list();
+        if(!isNull(ncTypeList)){
+            for(NcType record: ncTypeList){
+                record.setIsCommentRevised("F");
+                record.setIsAttachmentModified("F");
+                record.setCommentText("");
+            }
+        }
         return ncTypeList;
     }
 
@@ -736,7 +744,7 @@ public class NcTypeDAO extends BaseDAO {
         ncType.setAllowMultipleWorkOrders("F");
         ncType.setAllowMultipleReceivers("F");
         ncType.setUseProgramToProject("F");
-        ncType.setAssignAuthorAfterTaskplan("F");
+        ncType.setAssignAuthorAfterTaskplan("T");
         ncType.setMslLevelValidate("O");
         ncType.setUnitOfMeasureValidate("O");
         ncType.setSalesOrdNumValidate("O");
