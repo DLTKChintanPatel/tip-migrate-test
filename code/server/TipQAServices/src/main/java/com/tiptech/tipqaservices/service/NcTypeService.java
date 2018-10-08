@@ -126,6 +126,9 @@ public class NcTypeService {
     @Autowired
     private  DefectCodesDAO  defectCodesDAO;
     
+    @Autowired
+    private MemoService memoService;
+    
     
     public NcTypeHistoryListResponseDTO getNcTypeHistList(NcTypeRequestDTO request){
         NcTypeHistoryListResponseDTO response = new NcTypeHistoryListResponseDTO();
