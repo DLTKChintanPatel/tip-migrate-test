@@ -50,7 +50,7 @@ class NcTypeSetupController extends ComponentController {
         //     self.deleteCustomElement();
         // } );
 
-        //this.getNcProcessReportTypeList();
+        this.getNcProcessReportTypeList();
     }
 
     // save data

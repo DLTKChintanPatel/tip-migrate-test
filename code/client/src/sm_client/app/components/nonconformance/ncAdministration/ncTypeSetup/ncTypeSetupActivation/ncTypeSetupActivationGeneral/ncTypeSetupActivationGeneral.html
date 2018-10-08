@@ -19,7 +19,7 @@
             </div>
             <div class="equal-margin">
                 <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DISPLAY_ORDER}}">{{vm.vari[0].DISPLAY_ORDER}}</label>
-                <input type="number" step="1" class="form-control" ng-model="vm.domain.ncType.typeOrder" ng-disabled="vm.screenIsViewOnly"
+                <input type="number" step="1" class="form-control" ng-model="vm.domain.ncType.typeOrder" min="1" onkeypress="return (event.charCode == 8 || event.charCode == 0 || event.charCode == 13) ? null : event.charCode > 48 && event.charCode <= 57" ng-disabled="vm.screenIsViewOnly"
                 ng-change="vm.domain.setEditedNcType('typeOrder', vm.domain.ncType.typeOrder);" >
             </div>
             <div class="equal-margin">
