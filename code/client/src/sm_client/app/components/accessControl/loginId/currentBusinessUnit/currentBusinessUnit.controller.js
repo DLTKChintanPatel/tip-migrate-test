@@ -1,4 +1,4 @@
-// LINT_TAG 19D27332D740782081CD25403BC7E445F9AE4C4371CF0598049B70A676B9319A
+// LINT_TAG 4AC29F2F93186775DFE3E5B5CB11E01C6CB115EDB3DC2C3D91B7DF6590C00606
 'use strict';
 import $log from 'hlog';
 import LoginIdController from '../loginId.controller';
@@ -8,6 +8,7 @@ import { openDepartmentFindForm } from '../../../common/departmentFindForm/depar
 import { openLoginIdFindForm } from '../../../common/loginIdFindForm/loginIdFindForm.controller';
 import { openWorkShiftFindForm } from '../../../common/workShiftFindForm/workShiftFindForm.controller';
 import { openPersonnelTitleFindForm } from '../../../common/personnelTitleFindForm/personnelTitleFindForm.controller';
+import { openCustomerFindForm } from '../../../common/customerFindForm/customerFindForm.controller';
 
 class CurrentBusinessUnitController extends LoginIdController {
     constructor(currentBusinessUnitService, dataService, $state, loginIdDomain, $stateParams, $q, $scope, $location, $timeout) {
@@ -332,7 +333,7 @@ class CurrentBusinessUnitController extends LoginIdController {
         }
     }
 
-    openLoginIdForm(index){
+    openLoginIdForm(){
         angular.element("#loginIdQuery").modal("show")
         openLoginIdFindForm(this);
     }
@@ -360,8 +361,8 @@ class CurrentBusinessUnitController extends LoginIdController {
         angular.element('#personnelTitleQuery').modal('hide');
     }
 
-    openWorkShiftForm(index){
-        angular.element("#workShiftFind").modal("show")
+    openWorkShiftForm(){
+        angular.element("#workShiftFind").modal("show");
         openWorkShiftFindForm(this);
     }
 
@@ -373,7 +374,20 @@ class CurrentBusinessUnitController extends LoginIdController {
             this.currentBusinessUnitDataChanged();
         }
     }
-  
+
+    openCustomerFindForm() {
+        angular.element("#customerQuery").modal("show")
+        openCustomerFindForm(this);
+    }
+
+    customerFindFormGridClickOK(selectedRow) {
+        angular.element("#customerQuery").modal("hide");
+        if(selectedRow && selectedRow[0].customer) {
+            this.domain.currentBusinessUnitDetail.restrictCustomer = selectedRow[0].customer;
+            this.domain.currentBusinessUnitDetail.restrictCustomerName = selectedRow[0].customerName;
+            this.currentBusinessUnitDataChanged();
+        }
+    }
 }
 
 export default CurrentBusinessUnitController;
