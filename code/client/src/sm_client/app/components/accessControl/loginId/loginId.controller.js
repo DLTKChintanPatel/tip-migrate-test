@@ -1,4 +1,4 @@
-// LINT_TAG 8A45B045943D8C12F181272F2A03B1EA8BA0C5B1692BAC91FD47F7F69B829D4F
+// LINT_TAG 83909C7455336AEC9664F5CC662C17AAD9E171C5132759375055FEA2C0D1A3BB
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../components.controller';
@@ -225,8 +225,13 @@ class LoginIdController extends ComponentController {
             let self = this;
             this.loginIdService.saveOrUpdateLoginId(param).then(data => {
                 if(data.message) {
-                    self.warningMessage = self.vari[0][data.message] ? self.vari[0][data.message] : data.message;
+                    let message = data.message.split(":")[0];
+                    let erroneousTab = data.message.split(":").length > 1 ? data.message.split(":")[1] : null;
+                    self.warningMessage = self.vari[0][message] ? self.vari[0][message] : message;
                     angular.element("#loginIdModal").modal("show");
+                    if(erroneousTab) {
+                        self.$state.go("app.accesscontrol.loginid." + erroneousTab);
+                    }
                 } else {
                     if(data.acIds) {
                         self.domain.currentSelectedLoginIdDetail = data.acIds;
