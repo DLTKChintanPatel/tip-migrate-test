@@ -1,4 +1,4 @@
-// LINT_TAG 9F726EB1780EB8B8B35E87CAFBF033C6229C6351B84E2D19F9BE0515F7C1AB7B
+// LINT_TAG 22F28E820089F192B304806553A483DDDEC174623F6E0F3B323B4103931A487A
 
 'use strict';
 import $log from 'hlog';
@@ -220,7 +220,7 @@ class ItemMasterController extends ComponentController {
     validatePnScreenFields(record){
         let error = false;
         let showError = false;
-        if(!record.partNumber){
+        if(!record || !record.partNumber){
             this.warningMessage = this.vari[0].PART_NUMBER_CANNOT_BE_EMPTY
             error = true
             showError = true
