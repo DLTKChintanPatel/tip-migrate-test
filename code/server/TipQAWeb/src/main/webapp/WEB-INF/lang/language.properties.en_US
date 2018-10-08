@@ -5426,3 +5426,4 @@ PLEASE_ENTER_A_VALID_SUPERVISOR_LOGIN_ID_BEFORE_CONTINUING = Please enter a vali
 PLEASE_ENTER_A_VALID_DEPARTMENT_BEFORE_CONTINUING = Please enter a valid Department before continuing.
 PLEASE_ENTER_A_VALID_WORK_SHIFT_BEFORE_CONTINUING = Please enter a valid Work Shift before continuing.
 PLEASE_ENTER_A_VALID_CUSTOMER_BEFORE_CONTINUING = Please enter a valid Customer before continuing.
+PLEASE_ENTER_NC_TYPE = Please select NC Type.

@@ -206,6 +206,7 @@ import java.util.HashSet;
 import java.util.Set;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import org.apache.maven.shared.utils.StringUtils;
 
 @Service(value = "NonconformanceService")
 @Scope("singleton")
@@ -774,18 +775,18 @@ public class NonconformanceService {
         }
         
         if(isNew) {
-        nonconformanceDAO.saveNonconformance(nonconformance);
+            nonconformanceDAO.saveNonconformance(nonconformance);
             // update  with ncsn
             long ncsn = nonconformance.getNcsn();
             aRequest.setNcsn(ncsn);
             aRequest.setNcnumber(nonconformance.getNcnumber());
-            List<NcLineDTO> lines = aRequest.getNcline();
-            if(lines != null) {
-                for(int i = 0; i < lines.size(); i++) {
-                    NcLineDTO line = lines.get(i);
-                    line.setNcsn(ncsn);
-                }
-            }
+//            List<NcLineDTO> lines = aRequest.getNcline();
+//            if(lines != null) {
+//                for(int i = 0; i < lines.size(); i++) {
+//                    NcLineDTO line = lines.get(i);
+//                    line.setNcsn(ncsn);
+//                }
+//            }
         } else {
             nonconformanceDAO.updateNonconformance(nonconformance);
         }
@@ -832,10 +833,12 @@ public class NonconformanceService {
 
         doMrbUploadCreate(nonconformance);
 
-        RecordLockingResponseDTO lockResponse = recordLockingService.lockRecord(aRequest.getNcsn(), "NC", aRequest.getLoginId(), aRequest.getBusinessUnit());
-        if (!lockResponse.isSuccess()) {
-            aRequest.setMessage(lockResponse.getMessage());
-            aRequest.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+        if (!aRequest.isDoNotLockRecord()) {
+            RecordLockingResponseDTO lockResponse = recordLockingService.lockRecord(aRequest.getNcsn(), "NC", aRequest.getLoginId(), aRequest.getBusinessUnit());
+            if (!lockResponse.isSuccess()) {
+                aRequest.setMessage(lockResponse.getMessage());
+                aRequest.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+            }
         }
 
         return aRequest;
@@ -850,6 +853,7 @@ public class NonconformanceService {
         if ( ncList != null ) {
             for ( NonconformanceDTO dto : ncList ) {
                 try {
+                    dto.setDoNotLockRecord(true);
                     NonconformanceDTO res = createNonconformance(dto); 
                     good.add(res);
                 } catch (Throwable e) {
@@ -1986,6 +1990,9 @@ public class NonconformanceService {
        for (GDispCodes dispositionCode: dispositionCodes) {
            DispositionCodeResponseDTO dto = new DispositionCodeResponseDTO();
            BeanUtils.copyProperties(dispositionCode, dto, PropertyHelper.getNullPropertyNames(dispositionCode));
+           if (StringUtils.isEmpty(dto.getDisLongDesc())) {
+               dto.setDisLongDesc(dto.getDisCode());
+           }
            response.add(dto);
        }
 

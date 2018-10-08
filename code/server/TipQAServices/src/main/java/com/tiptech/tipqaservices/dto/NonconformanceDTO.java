@@ -57,6 +57,10 @@ public class NonconformanceDTO extends BaseNonconformanceDTO {
     private List<GPartCriticality> gPartCriticalityList;    
     private boolean validateOnly;
     private boolean userAcceptedAllWarnings;
+    private boolean doNotLockRecord;
+    
+    public NonconformanceDTO() {
+    }
 
     public List<TraceableElementDTO> getSerialMaster() {
         return serialMaster;
@@ -248,6 +252,14 @@ public class NonconformanceDTO extends BaseNonconformanceDTO {
 
     public void setUserAcceptedAllWarnings(boolean userAcceptedAllWarnings) {
         this.userAcceptedAllWarnings = userAcceptedAllWarnings;
+    }
+
+    public boolean isDoNotLockRecord() {
+        return doNotLockRecord;
+    }
+
+    public void setDoNotLockRecord(boolean doNotLockRecord) {
+        this.doNotLockRecord = doNotLockRecord;
     }
     
     @Override
