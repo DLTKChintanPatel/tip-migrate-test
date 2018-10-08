@@ -390,7 +390,10 @@ class ncTypeSetupDomain{
             "binLocationValidate": "O",
             "suppressMrpDispUpdates": "F",
             "validateOnSubassyAppliesTo": "B",
-            "rnmbrValidate": "D"
+            "rnmbrValidate": "D",
+            "isCommentRevised": "F",
+            "isAttachmentModified":"F",
+            "commentText":""
         }
     }
 
