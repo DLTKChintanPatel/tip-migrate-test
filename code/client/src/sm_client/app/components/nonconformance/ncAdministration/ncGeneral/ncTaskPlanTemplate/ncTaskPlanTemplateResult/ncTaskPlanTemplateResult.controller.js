@@ -1,4 +1,4 @@
-// LINT_TAG 174F72B9660D13CDBA83010BEF30C452EC6E60817315D1C82D1C909E0E6529D0
+// LINT_TAG 97024B1341889EA257D76294C3A88D2E1C8AC7334F17AEAA96A64386989F7FAB
 'use strict';
 import $log from 'hlog';
 import ncTaskPlanTemplateController from '../ncTaskPlanTemplate.controller';
@@ -26,7 +26,7 @@ class ncTaskPlanTemplateResultController extends ncTaskPlanTemplateController {
         }
         if (this.domain.taskPlanTemplateNameData && this.domain.taskPlanTemplateNameData.length > 0) {
             this.templateTaskCodeGridData = this.domain.taskPlanTemplateNameData;
-        } else {
+        } else if(this.domain.selectedTemplateName) {
             this.loadTaskCodeTemplateData();
         }
         this.gridListContainer = 'gridListContainer';

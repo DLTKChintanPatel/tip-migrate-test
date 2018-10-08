@@ -1,4 +1,4 @@
-// LINT_TAG 625B58EF90D25948CE4B3567D3B271E80CEB01E933F307315D72D5B417DE8943
+// LINT_TAG C13EF09975AC410B3F1CA2431D53AC8D2DDA573042F8E0572245D57C9D04FA44
 'use strict';
 import $log from 'hlog';
 import defectLocationToDefectRelationController from '../defectLocationToDefectRelation.controller';
@@ -23,9 +23,9 @@ class defectLocationToDefectRelationDefectCodeController extends defectLocationT
         this.gridListContainer = 'gridListContainer';
         this.gridListConfig = this.getListGridConfigs();
 
-        if (this.domain.defectLocationDefectData.length > 0) {
+        if (this.domain.defectLocationDefectData && this.domain.defectLocationDefectData.length > 0) {
             this.defectLocationToDefectRelationGridData = this.domain.defectLocationDefectData;
-        } else {
+        } else if (this.domain.selectedDefectLocation) {
             this.loadDefectLocationToDefectData();
         }
 

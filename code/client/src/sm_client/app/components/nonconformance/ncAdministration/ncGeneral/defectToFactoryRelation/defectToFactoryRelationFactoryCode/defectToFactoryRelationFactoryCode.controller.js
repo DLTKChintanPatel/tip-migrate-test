@@ -1,4 +1,4 @@
-// LINT_TAG CFA11D557D8FBE464E4F19498C9B745DF96B0DF6B05A1B5FE172F88EE91DA6C5
+// LINT_TAG 6D4B22FD52CC002FD4E9A5714167A61E83C0F9CE5C0D1385494BF3A399749CB2
 'use strict';
 import $log from 'hlog';
 import defectToFactoryRelationController from '../defectToFactoryRelation.controller';
@@ -23,9 +23,9 @@ class defectToFactoryRelationFactoryCodeController extends defectToFactoryRelati
         this.gridListContainer = 'gridListContainer';
         this.gridListConfig = this.getListGridConfigs();
 
-        if (this.domain.defectFactoryData.length > 0) {
+        if (this.domain.defectFactoryData && this.domain.defectFactoryData.length > 0) {
             this.defectToFactoryRelationGridData = this.domain.defectFactoryData;
-        } else {
+        } else if (this.domain.selectedDefect){
             this.loadDefectToFactoryData();
         }
 

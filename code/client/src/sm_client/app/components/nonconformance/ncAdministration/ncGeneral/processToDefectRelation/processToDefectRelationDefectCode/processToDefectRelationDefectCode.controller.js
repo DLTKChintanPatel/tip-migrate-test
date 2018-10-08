@@ -1,4 +1,4 @@
-// LINT_TAG 2408C0176771DEB0C0A7D4C9C108401D165AEE9F88222A4B2D31226E9BC19942
+// LINT_TAG 4126DE9C7D9C52A9A7D44785EBCC410ED2E66B406619135EC26B0934E22E3C80
 'use strict';
 import $log from 'hlog';
 import processToDefectRelationController from '../processToDefectRelation.controller';
@@ -23,9 +23,9 @@ class processToDefectRelationDefectCodeController extends processToDefectRelatio
         this.gridListContainer = 'gridListContainer';
         this.gridListConfig = this.getListGridConfigs();
 
-        if (this.domain.processDefectData.length > 0) {
+        if (this.domain.processDefectData && this.domain.processDefectData.length > 0) {
             this.processToDefectRelationGridData = this.domain.processDefectData;
-        }else{
+        }else if (this.domain.selectedProcess) {
             this.loadProcessToDefectData()
         }
 

@@ -1,4 +1,4 @@
-// LINT_TAG 6C553758351CE52626BA4DECA7202658074ADB3FC4389E1580BC8D1A0E0ECC11
+// LINT_TAG 1050749EDA2FCEC3A960D2E3240F62CD545CB8D79A857EB8D96CF60F667FABAD
 'use strict';
 import $log from 'hlog';
 import factoryToDispositionRelationController from '../factoryToDispositionRelation.controller';
@@ -25,7 +25,7 @@ class factoryToDispositionRelationResultController extends factoryToDispositionR
 
         if (this.domain.factoryDispositionData) {
             this.factoryToDispositionRelationGridData = this.domain.factoryDispositionData;
-        } else {
+        } else if(this.domain.selectedFactory) {
             this.loadFactoryToDispositionData();
         }
 
@@ -105,7 +105,7 @@ class factoryToDispositionRelationResultController extends factoryToDispositionR
                     angular.element('#factoryToDispCommentRelWarningModal').modal('show');
                 }
                 else {
-                    if (data.data.factoryDispositionData.length > 0) {
+                    if (data.data.factoryDispositionData && data.data.factoryDispositionData.length > 0) {
                         this.domain.factoryDispositionData = data.data.factoryDispositionData;
                     } else {
                         this.domain.factoryDispositionData = [];

@@ -1,4 +1,4 @@
-// LINT_TAG BD93022CFC25D83F32D55740C4786F8EB7B416D4A91F3B6C545AD0B4AB8ABDFF
+// LINT_TAG 5496A83A9F032CC619895F641BB1E063F63B12FB7011B0EAE6EFF4F1E189E45
 'use strict';
 import $log from 'hlog';
 import programToProjectRelationController from '../programToProjectRelation.controller';
@@ -23,9 +23,9 @@ class programToProjectRelationProjectCodeController extends programToProjectRela
         this.gridListContainer = 'gridListContainer';
         this.gridListConfig = this.getListGridConfigs();
 
-        if (this.domain.programProjectData.length > 0) {
+        if (this.domain.programProjectData && this.domain.programProjectData.length > 0) {
             this.programToProjectRelationGridData = this.domain.programProjectData;
-        } else {
+        } else if (this.domain.selectedProgram) {
             this.loadProgramToProjectData();
         }
 

@@ -1,4 +1,4 @@
-// LINT_TAG 8BEFC8BB138ABA12F00C31957FB656D58666B211E5190CF953CAE92F97D9A8FF
+// LINT_TAG 59E8F46360D022306080761B023CA8086ABCC337CF4C3B524647AF9D4034B3C8
 'use strict';
 import $log from 'hlog';
 import contractToLocationRelationController from '../contractToLocationRelation.controller';
@@ -23,9 +23,9 @@ class contractToLocationRelationLocationCodeController extends contractToLocatio
         this.gridListContainer = 'gridListContainer';
         this.gridListConfig = this.getListGridConfigs();
 
-        if (this.domain.contractLocationData.length > 0) {
+        if (this.domain.contractLocationData && this.domain.contractLocationData.length > 0) {
             this.contractToLocationRelationGridData = this.domain.contractLocationData;
-        } else {
+        } else if (this.domain.selectedContract) {
             this.loadContractToLocationData();
         }
 
