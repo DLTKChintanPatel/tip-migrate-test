@@ -1,4 +1,4 @@
-// LINT_TAG D9CC76272C11CB947DBD7AD1528DEA52207067C831682A724E25A11B1A458349
+// LINT_TAG F589EDD2E22B1B8FA07EAC1C8833D01C43D4F662399AD533DB5A4FB7CC6A15F9
 'use strict';
 
 class LoginIdDetailsService {
@@ -201,7 +201,7 @@ class LoginIdDetailsService {
             {            
                 alignment: 'center',
                 dataField: 'personnelId',
-                caption: lang.PERSONEL_ID
+                caption: lang.PERSONNEL_ID
             },
             {            
                 alignment: 'center',

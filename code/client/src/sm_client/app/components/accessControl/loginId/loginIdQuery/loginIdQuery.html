@@ -6,8 +6,8 @@
                 <input type="text" class="form-control"  ng-model="vm.domain.loginIdQuery.loginid">
             </div>
             <div class="equal-margin">
-                <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].PERSONEL_ID}}">{{vm.vari[0].PERSONEL_ID}}</label>
-                <input type="text" class="form-control" ng-model="vm.domain.loginIdQuery.personnelId">
+                <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].PERSONNEL_ID}}">{{vm.vari[0].PERSONNEL_ID}}</label>
+                <input type="text" class="form-control uppercase" ng-model="vm.domain.loginIdQuery.personnelId">
             </div>
             <div class="equal-margin">
                 <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].LOGIN_ALIAS}}">{{vm.vari[0].LOGIN_ALIAS}}</label>
@@ -21,9 +21,9 @@
                 <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].LAST_NAME}}">{{vm.vari[0].LAST_NAME}}</label>
                 <input type="text" class="form-control" ng-model="vm.domain.loginIdQuery.lastname">
             </div>
-            <div class="equal-margin">
+            <div class="equal-margin has-feedback">
                 <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DEPARTMENT_NUMBER}}">{{vm.vari[0].DEPARTMENT_NUMBER}}</label>
-                <input type="number" class="form-control" ng-model="vm.domain.loginIdQuery.departmentNumber">
+                <input type="text" class="form-control" ng-model="vm.domain.loginIdQuery.departmentNumber" maxlength="20"><span ng-click="vm.openDepartmentFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
             </div>
             <div class="equal-margin">
                 <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].SUPERVISOR_LOGIN_ID}}">{{vm.vari[0].SUPERVISOR_LOGIN_ID}}</label>
@@ -37,9 +37,9 @@
                 <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].SECURITY_GROUP}}">{{vm.vari[0].SECURITY_GROUP}}</label>
                 <input type="text" class="form-control" ng-model="vm.domain.loginIdQuery.securityGroupId"><span ng-click="vm.openSecurityGroupFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
             </div>
-            <div class="equal-margin">
+            <div class="equal-margin has-feedback">
                 <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].COUNTRY_CODE}}">{{vm.vari[0].COUNTRY_CODE}}</label>
-                <input type="text" class="form-control" ng-model="vm.domain.loginIdQuery.countryCodeId">
+                <input type="text" class="form-control uppercase" ng-model="vm.domain.loginIdQuery.countryCodeId" maxlength="3"><span ng-click="vm.openCountryCodeFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
             </div>
         </div>
         <div class="col-md-4 col-sm-4">
@@ -48,16 +48,16 @@
                 <input type="text" class="form-control" ng-model="vm.domain.loginIdQuery.email">
             </div>
             <div class="equal-margin">
-                <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].ACCESS_TO_BUSINESS_UNIT}}">{{vm.vari[0].ACCESS_TO_BUSINESS_UNIT}}</label>
-                <input type="text" class="form-control" ng-model="vm.domain.loginIdQuery.accesToBusinessUnit">
+                <label class="wrap-lablel uppercase" style="width:170px;" ng-attr-title="{{vm.vari[0].ACCESS_TO_BUSINESS_UNIT}}">{{vm.vari[0].ACCESS_TO_BUSINESS_UNIT}}</label>
+                <input type="text" class="form-control uppercase" ng-model="vm.domain.loginIdQuery.accesToBusinessUnit" maxlength="3">
             </div>
             <div class="equal-margin">
                 <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DEFAULT_BUSINESS_UNIT}}">{{vm.vari[0].DEFAULT_BUSINESS_UNIT}}</label>
-                <input type="text" class="form-control" ng-model="vm.domain.loginIdQuery.dfltBusinessUnit">
+                <input type="text" class="form-control uppercase" ng-model="vm.domain.loginIdQuery.dfltBusinessUnit" maxlength="3">
             </div>
             <div class="equal-margin">
                 <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DATE_LAST_LOGGED_IN}}">{{vm.vari[0].DATE_LAST_LOGGED_IN}}</label>
-                <input id="login-id-query-last-logged-in" type="text" class="form-control" ng-model="vm.domain.loginIdQuery.lastLoggedInDate">
+                <input id="login-id-query-last-logged-in" type="text" class="form-control">
             </div>
             <div class="equal-margin">
                 <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].FAILED_LOGIN_COUNT}}">{{vm.vari[0].FAILED_LOGIN_COUNT}}</label>
@@ -65,22 +65,22 @@
             </div>
             <div style="border: 1px solid #e2e0e1; padding: 10px;">
                 <label class="wrap-lablel equal-margin" ng-attr-title="{{vm.vari[0].RESTRICT_ACCESS_TO_SUPPLIER_AND_SITE}}">{{vm.vari[0].RESTRICT_ACCESS_TO_SUPPLIER_AND_SITE}}</label>
-                <div class="equal-margin">
+                <div class="equal-margin has-feedback">
                     <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].SUPPLIER}}">{{vm.vari[0].SUPPLIER}}</label>
-                    <input type="text" class="form-control" ng-model="vm.domain.loginIdQuery.supplier">
+                    <input type="text" class="form-control" ng-model="vm.domain.loginIdQuery.supplier"><span ng-click="vm.openSupplierFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
                 <div class="equal-margin">
                     <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].SITE}}">{{vm.vari[0].SITE}}</label>
                     <input type="text" class="form-control" ng-model="vm.domain.loginIdQuery.site">
                 </div>
             </div>
-            <div class="equal-margin">
+            <div class="equal-margin has-feedback">
                 <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].RESTRICT_ACCESS_TO_CUSTOMER}}">{{vm.vari[0].RESTRICT_ACCESS_TO_CUSTOMER}}</label>
-                <input type="text" class="form-control" ng-model="vm.domain.loginIdQuery.restrictAccessToCustomer">
+                <input type="text" class="form-control" ng-model="vm.domain.loginIdQuery.restrictAccessToCustomer"><span ng-click="vm.openCustomerFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
             </div>
-            <div class="equal-margin">
+            <div class="equal-margin has-feedback">
                 <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].PROJECT}}">{{vm.vari[0].PROJECT}}</label>
-                <input type="text" class="form-control" ng-model="vm.domain.loginIdQuery.project">
+                <input type="text" class="form-control" ng-model="vm.domain.loginIdQuery.project"><span ng-click="vm.openProjectFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
             </div>
         </div>
         <div class="col-md-4 col-sm-4">
@@ -109,3 +109,13 @@
 
 
 <tipsecuritygroupfindform lang="vm.vari[0]" pagescope="vm"></tipsecuritygroupfindform>
+
+<tipdepartmentfindform lang="vm.vari[0]" pagescope="vm"></tipdepartmentfindform>
+
+<tipcountrycodefindform lang="vm.vari[0]" pagescope="vm"></tipcountrycodefindform>
+
+<tipprojectfindform lang="vm.vari[0]" pagescope="vm"></tipprojectfindform>
+
+<tipsupplierfindform lang="vm.vari[0]" pagescope="vm"></tipsupplierfindform>
+
+<tipcustomerfindform lang="vm.vari[0]" pagescope="vm"></tipcustomerfindform>

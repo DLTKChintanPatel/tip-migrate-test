@@ -1,8 +1,13 @@
-// LINT_TAG 556FE9B306E5EF04CE3D57A19C00DDC3073B1AB8706AA878AFA02773A26FB5D5
+// LINT_TAG 1BA18E953672B4289E06F87E969E14D4DFB735A64227D65D737B11FC5293C12E
 'use strict';
 import $log from 'hlog';
 import LoginIdController from '../loginId.controller';
-import { openSecurityGroupFindForm } from './../../../common/securityGroupFindForm/securityGroupFindForm.controller'
+import { openSecurityGroupFindForm } from './../../../common/securityGroupFindForm/securityGroupFindForm.controller';
+import { openDepartmentFindForm } from './../../../common/departmentFindForm/departmentFindForm.controller';
+import {openCountryCodeFindForm} from './../../../common/countryCodeFindForm/countryCodeFindForm.controller';
+import {openSupplierFindForm} from './../../../common/supplierFindForm/supplierFindForm.controller';
+import {openProjectFindForm} from './../../../common/projectFindForm/projectFindForm.controller';
+import {openCustomerFindForm} from './../../../common/customerFindForm/customerFindForm.controller';
 
 class LoginIdQueryController extends LoginIdController {
     constructor(loginIdQueryService, dataService, $state, loginIdDomain, $stateParams, $q, $scope, $location, $timeout) {
@@ -63,7 +68,7 @@ class LoginIdQueryController extends LoginIdController {
             email: this.domain.loginIdQuery.email,
             dfltBusinessUnit: this.domain.loginIdQuery.dfltBusinessUnit,
             lastLoggedInDateFrom: this.domain.loginIdQuery.lastLoggedInDateFrom,
-            lastLoggedInDate: this.domain.loginIdQuery.lastLoggedInDateTo,
+            lastLoggedInDateTo: this.domain.loginIdQuery.lastLoggedInDateTo,
             failedLogins: this.domain.loginIdQuery.failedLogins,
             departmentNumber: this.domain.loginIdQuery.departmentNumber,
             supervisorId: this.domain.loginIdQuery.supervisorId,
@@ -105,6 +110,71 @@ class LoginIdQueryController extends LoginIdController {
         }
         angular.element('#securityGroupQuery').modal('hide');
     }
+    
+    openDepartmentFindForm() {
+        angular.element('#departmentQuery').modal('show');
+        openDepartmentFindForm(this);
+    }
+
+    departmentFindFormGridClickOK(selectedRows) {
+        if (selectedRows != null && selectedRows[0] != null) {
+            this.domain.loginIdQuery.departmentNumber = selectedRows[0].deptNumber;
+        }
+        angular.element('#departmentQuery').modal('hide');
+    }
+
+    openCountryCodeFindForm() {
+        angular.element('#countryCodeQuery').modal('show');
+        openCountryCodeFindForm(this);
+    }
+
+    countryCodeFindFormGridClickOK(selectedRows) {
+        if (selectedRows != null && selectedRows[0] != null) {
+            this.domain.loginIdQuery.countryCodeId = selectedRows[0].countryCode;
+        }
+        angular.element('#countryCodeQuery').modal('hide');
+    }
+
+    openCustomerFindForm() {
+        angular.element('#customerQuery').modal('show');
+        openCustomerFindForm(this);
+    }
+
+    customerFindFormGridClickOK(selectedRows) {
+        if (selectedRows != null && selectedRows[0] != null) {
+            this.domain.loginIdQuery.restrictAccessToCustomer = selectedRows[0].customer;
+        }
+        angular.element('#customerQuery').modal('hide');
+    }
+
+    validateSupplierAndGetSiteCodes() {
+        // Do nothing for now
+    }
+
+    openSupplierFindForm() {
+        angular.element('#supplierQuery').modal('show');
+        openSupplierFindForm(this);
+    }
+
+    supplierFindFormGridClickOK(selectedRow) {
+        if (selectedRow != null) {
+            this.domain.loginIdQuery.supplier = selectedRow.supplierNumber;
+        }
+        angular.element('#supplierQuery').modal('hide');
+    }
+
+    openProjectFindForm() {
+        angular.element('#projectQuery').modal('show');
+        openProjectFindForm(this);
+    }
+
+    projectFindFormGridClickOK(selectedRows) {
+        if (selectedRows != null && selectedRows[0] != null) {
+            this.domain.loginIdQuery.project = selectedRows[0].project;
+        }
+        angular.element('#projectQuery').modal('hide');
+    }
+
 }
 
 export default LoginIdQueryController;

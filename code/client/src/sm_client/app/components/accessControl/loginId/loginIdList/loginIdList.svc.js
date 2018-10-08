@@ -1,4 +1,4 @@
-// LINT_TAG 2889189BC54782C91806B1A307C5532478046412D6866CCD0F09189B7223F54C
+// LINT_TAG 9B54E643EE153B91FBA5DB505F4BB496D209288F739F23FD1EB3A77DA8499868
 'use strict';
 
 class loginIdListService {
@@ -95,7 +95,7 @@ class loginIdListService {
             {
                 alignment: 'center',
                 dataField: 'personnelId',
-                caption: lang.PERSONEL_ID
+                caption: lang.PERSONNEL_ID
             }
         ];
         return columns;
