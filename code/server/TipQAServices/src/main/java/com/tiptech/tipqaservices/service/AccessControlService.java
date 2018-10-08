@@ -1,4 +1,4 @@
-// LINT_TAG 27CB4D5053AF40CF3A11EBF530163C8086A5EA8D8C9F265CCC26C6303F1F692C
+// LINT_TAG 627423565BC7AF100773165FA55404754FFF7EFAEE78B7C1C7CC3AA84BACE56D
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -241,44 +241,7 @@ public class AccessControlService {
             if(acIdsBum != null) {
                 CurrentBusinessUnitDTO currentBusinessUnitDTO = new CurrentBusinessUnitDTO();
                 PropertyHelper.copyProperties(acIdsBum, currentBusinessUnitDTO, PropertyHelper.getNullPropertyNames(acIdsBum));
-                List<String> businessUnits = new ArrayList<>();
-                businessUnits.add(currentBusinessUnitDTO.getBusinessUnit());
-                
-                if(!StringHelper.isNullorEmpty(currentBusinessUnitDTO.getPersonnelTitle())) {
-                    AcPersonnelTitle acPersonelTitle = accessControlDAO.getPersonnelTitle(currentBusinessUnitDTO.getPersonnelTitle(), businessUnits);
-                    if(acPersonelTitle != null) {
-                        currentBusinessUnitDTO.setPersonnelTitleDescription(acPersonelTitle.getPersonnelTitleDesc());
-                    }
-                }
-                
-                if(!StringHelper.isNullorEmpty(currentBusinessUnitDTO.getSupervisor())) {
-                    AcIds supervisor = accessControlDAO.getLoginId(currentBusinessUnitDTO.getSupervisor());
-                    if(supervisor != null) {
-                        currentBusinessUnitDTO.setSupervisorFirstName(supervisor.getFirstname());
-                        currentBusinessUnitDTO.setSupervisroLastName(supervisor.getLastname());
-                    }
-                }
-                
-                if(!StringHelper.isNullorEmpty(currentBusinessUnitDTO.getDeptNum())) {
-                    GDepartments gDepartment = accessControlDAO.getDepartmentByDepartmentNumber(currentBusinessUnitDTO.getDeptNum(), businessUnits);
-                    if(gDepartment != null) {
-                        currentBusinessUnitDTO.setDeptNumDescription(gDepartment.getDeptName());
-                    }
-                }
-                
-                if(!StringHelper.isNullorEmpty(currentBusinessUnitDTO.getWorkShift())) {
-                    TmWorkShift tmWorkShift = accessControlDAO.getTmWorkShift(currentBusinessUnitDTO.getWorkShift(), businessUnits);
-                    if(tmWorkShift != null) {
-                        currentBusinessUnitDTO.setWorkShiftDescription(tmWorkShift.getWorkShiftDesc());
-                    }
-                }
-                
-                if(!StringHelper.isNullorEmpty(currentBusinessUnitDTO.getRestrictCustomer())) {
-                    GCustomer gCustomer = customerDAO.getCustomerRecord(currentBusinessUnitDTO.getRestrictCustomer(), businessUnits);
-                    if(gCustomer != null) {
-                        currentBusinessUnitDTO.setRestrictCustomerName(gCustomer.getCustomerName());
-                    }
-                }
+                getCurrentBusinessUnitDetails(currentBusinessUnitDTO);
                 response.setCurrentBusinessUnit(currentBusinessUnitDTO);
             }
             response.setCountryCodeList(accessControlDAO.getCountryCodeByLoginId(request.getLoginid()));
@@ -286,14 +249,114 @@ public class AccessControlService {
         return response;
     }
     
+    private void getCurrentBusinessUnitDetails(CurrentBusinessUnitDTO currentBusinessUnitDTO) {
+        List<String> businessUnits = new ArrayList<>();
+        businessUnits.add(currentBusinessUnitDTO.getBusinessUnit());
+
+        if(!StringHelper.isNullorEmpty(currentBusinessUnitDTO.getPersonnelTitle())) {
+            AcPersonnelTitle acPersonelTitle = accessControlDAO.getPersonnelTitle(currentBusinessUnitDTO.getPersonnelTitle(), businessUnits);
+            if(acPersonelTitle != null) {
+                currentBusinessUnitDTO.setPersonnelTitleDescription(acPersonelTitle.getPersonnelTitleDesc());
+            }
+        }
+
+        if(!StringHelper.isNullorEmpty(currentBusinessUnitDTO.getSupervisor())) {
+            AcIds supervisor = accessControlDAO.getLoginId(currentBusinessUnitDTO.getSupervisor());
+            if(supervisor != null) {
+                currentBusinessUnitDTO.setSupervisorFirstName(supervisor.getFirstname());
+                currentBusinessUnitDTO.setSupervisroLastName(supervisor.getLastname());
+            }
+        }
+
+        if(!StringHelper.isNullorEmpty(currentBusinessUnitDTO.getDeptNum())) {
+            GDepartments gDepartment = accessControlDAO.getDepartmentByDepartmentNumber(currentBusinessUnitDTO.getDeptNum(), businessUnits);
+            if(gDepartment != null) {
+                currentBusinessUnitDTO.setDeptNumDescription(gDepartment.getDeptName());
+            }
+        }
+
+        if(!StringHelper.isNullorEmpty(currentBusinessUnitDTO.getWorkShift())) {
+            TmWorkShift tmWorkShift = accessControlDAO.getTmWorkShift(currentBusinessUnitDTO.getWorkShift(), businessUnits);
+            if(tmWorkShift != null) {
+                currentBusinessUnitDTO.setWorkShiftDescription(tmWorkShift.getWorkShiftDesc());
+            }
+        }
+
+        if(!StringHelper.isNullorEmpty(currentBusinessUnitDTO.getRestrictCustomer())) {
+            GCustomer gCustomer = customerDAO.getCustomerRecord(currentBusinessUnitDTO.getRestrictCustomer(), businessUnits);
+            if(gCustomer != null) {
+                currentBusinessUnitDTO.setRestrictCustomerName(gCustomer.getCustomerName());
+            }
+        }
+    }
+    
     public SaveLoginIdResponseDTO saveOrUpdateLoginId(SaveLoginIdRequestDTO request) throws Exception {
         SaveLoginIdResponseDTO response = new SaveLoginIdResponseDTO();
         AcIdsDTO acIdsDTO = request.getAcIds();
         boolean createNew = false;
+        boolean isValid = true;
+        String errorMessage = null;
         AcIds acIdsToSave = new AcIds();
         
         if(!isNull(request)) {
-            if(!isNull(acIdsDTO)) {
+            
+            //Validation
+            if(!isNull(acIdsDTO) && acIdsDTO.getAcIdsPk() == 0) {
+                AcIds existingAcIds = accessControlDAO.getLoginId(acIdsDTO.getLoginid());
+                if(!isNull(existingAcIds)) {
+                    isValid = false;
+                    errorMessage = "ENTER_VALID_LOGIN_ID";
+                }
+            }
+            
+            if(isValid && !isNull(request.getCurrentBusinessUnit())) {
+               CurrentBusinessUnitDTO currentBusinessUnitDTO = request.getCurrentBusinessUnit();
+               List<String> businessUnits = new ArrayList<>();
+               businessUnits.add(currentBusinessUnitDTO.getBusinessUnit());
+
+               if(!StringHelper.isNullorEmpty(currentBusinessUnitDTO.getPersonnelTitle())) {
+                    AcPersonnelTitle acPersonelTitle = accessControlDAO.getPersonnelTitle(currentBusinessUnitDTO.getPersonnelTitle(), businessUnits);
+                    if(isNull(acPersonelTitle)) {
+                        isValid = false;
+                        errorMessage = "PLEASE_ENTER_A_VALID_TITLE_OCCUPATION_BEFORE_CONTINUING";
+                    }
+                }
+                
+                if(isValid && !StringHelper.isNullorEmpty(currentBusinessUnitDTO.getSupervisor())) {
+                    AcIds supervisor = accessControlDAO.getLoginId(currentBusinessUnitDTO.getSupervisor());
+                    if(isNull(supervisor)) {
+                        isValid = false;
+                        errorMessage = "PLEASE_ENTER_A_VALID_SUPERVISOR_LOGIN_ID_BEFORE_CONTINUING";
+                    }
+                }
+                
+                if(isValid && !StringHelper.isNullorEmpty(currentBusinessUnitDTO.getDeptNum())) {
+                    GDepartments gDepartment = accessControlDAO.getDepartmentByDepartmentNumber(currentBusinessUnitDTO.getDeptNum(), businessUnits);
+                    if(isNull(gDepartment)) {
+                        isValid = false;
+                        errorMessage = "PLEASE_ENTER_A_VALID_DEPARTMENT_BEFORE_CONTINUING";
+                    }
+                }
+                
+                if(isValid && !StringHelper.isNullorEmpty(currentBusinessUnitDTO.getWorkShift())) {
+                    TmWorkShift tmWorkShift = accessControlDAO.getTmWorkShift(currentBusinessUnitDTO.getWorkShift(), businessUnits);
+                    if(isNull(tmWorkShift)) {
+                        isValid = false;
+                        errorMessage = "PLEASE_ENTER_A_VALID_WORK_SHIFT_BEFORE_CONTINUING";
+                    }
+                }
+                
+                if(isValid && !StringHelper.isNullorEmpty(currentBusinessUnitDTO.getRestrictCustomer())) {
+                    GCustomer gCustomer = customerDAO.getCustomerRecord(currentBusinessUnitDTO.getRestrictCustomer(), businessUnits);
+                    if(isNull(gCustomer)) {
+                        isValid = false;
+                        errorMessage = "PLEASE_ENTER_A_VALID_CUSTOMER_BEFORE_CONTINUING";
+                    }
+                }
+            }
+            
+            if(isValid) {
+                if(!isNull(acIdsDTO)) {
                 PropertyHelper.copyProperties(request.getAcIds(), acIdsToSave, PropertyHelper.getNullPropertyNames(acIdsDTO));
                 
                 if(acIdsToSave.getAcIdsPk() == 0) {
@@ -324,49 +387,54 @@ public class AccessControlService {
                 acIdsDTO = new AcIdsDTO();
                 PropertyHelper.copyProperties(acIdsToSave, acIdsDTO, PropertyHelper.getNullPropertyNames(acIdsToSave));
                 response.setAcIds(acIdsDTO);
-            }
-            
-            if(request.getAddedCountryCodeList() != null && request.getAddedCountryCodeList().size() > 0) {
-                for(GCountryCode countryCode: request.getAddedCountryCodeList()) {
-                    AcIdCountryCodeRel acIdCountryCodeRel = new AcIdCountryCodeRel();
-                    acIdCountryCodeRel.setCountryCode(countryCode.getCountryCode());
-                    acIdCountryCodeRel.setLoginid(request.getLoginid());
-                    acIdCountryCodeRel.setDateModified(dateUtils.getCurrentDBDate());
-                    acIdCountryCodeRel.setWhoModified(userInfo.getLoginId());
-                    acIdCountryCodeRel.setRecordStatus("ADDED");
-                    accessControlDAO.addOrDeleteAcIdCountryCode(acIdCountryCodeRel, true);
                 }
-            }
-            
-            if(request.getDeletedCountryCodeList() != null && request.getDeletedCountryCodeList().size() > 0) {
-                for(GCountryCode countryCode: request.getDeletedCountryCodeList()) {
-                    AcIdCountryCodeRel acIdCountryCodeRel = accessControlDAO.getAcIdCountryCodeRelByLoginIdAndCountryCode(request.getLoginid(), countryCode.getCountryCode());
-                    acIdCountryCodeRel.setDateModified(dateUtils.getCurrentDBDate());
-                    acIdCountryCodeRel.setWhoModified(userInfo.getLoginId());
-                    acIdCountryCodeRel.setRecordStatus("REMOVED");
-                    accessControlDAO.addOrDeleteAcIdCountryCode(acIdCountryCodeRel, false);
-                }
-            }
 
-            //Save AcIdsBUM
-            if(request.getCurrentBusinessUnit() != null) {
-                AcIdsBum acIdsBum = new AcIdsBum();
-                CurrentBusinessUnitDTO currentBusinessUnitDTO = request.getCurrentBusinessUnit();
-                if(currentBusinessUnitDTO.isCommentTextUpdated()) {
-                    currentBusinessUnitDTO.setCommentsMtsn(memoService.saveMemo("SN", userInfo.getBusinessUnit(), currentBusinessUnitDTO.getCommentText(), currentBusinessUnitDTO.getCommentsMtsn()));
+                if(request.getAddedCountryCodeList() != null && request.getAddedCountryCodeList().size() > 0) {
+                    for(GCountryCode countryCode: request.getAddedCountryCodeList()) {
+                        AcIdCountryCodeRel acIdCountryCodeRel = new AcIdCountryCodeRel();
+                        acIdCountryCodeRel.setCountryCode(countryCode.getCountryCode());
+                        acIdCountryCodeRel.setLoginid(request.getLoginid());
+                        acIdCountryCodeRel.setDateModified(dateUtils.getCurrentDBDate());
+                        acIdCountryCodeRel.setWhoModified(userInfo.getLoginId());
+                        acIdCountryCodeRel.setRecordStatus("ADDED");
+                        accessControlDAO.addOrDeleteAcIdCountryCode(acIdCountryCodeRel, true);
+                    }
                 }
-                PropertyHelper.copyProperties(currentBusinessUnitDTO, acIdsBum, PropertyHelper.getNullPropertyNames(currentBusinessUnitDTO));
-                createNew = currentBusinessUnitDTO.getAcIdsBumPk() == 0;
-                if(createNew) {
-                    acIdsBum.setLoginid(request.getLoginid());
-                    acIdsBum.setProjectAccess("D");
+
+                if(request.getDeletedCountryCodeList() != null && request.getDeletedCountryCodeList().size() > 0) {
+                    for(GCountryCode countryCode: request.getDeletedCountryCodeList()) {
+                        AcIdCountryCodeRel acIdCountryCodeRel = accessControlDAO.getAcIdCountryCodeRelByLoginIdAndCountryCode(request.getLoginid(), countryCode.getCountryCode());
+                        acIdCountryCodeRel.setDateModified(dateUtils.getCurrentDBDate());
+                        acIdCountryCodeRel.setWhoModified(userInfo.getLoginId());
+                        acIdCountryCodeRel.setRecordStatus("REMOVED");
+                        accessControlDAO.addOrDeleteAcIdCountryCode(acIdCountryCodeRel, false);
+                    }
                 }
-                acIdsBum.setRevision(acIdsBum.getRevision() + 1);
-                acIdsBum.setDateRevised(dateUtils.getCurrentDBDate());
-                acIdsBum.setRevisedBy(userInfo.getLoginId());
-                accessControlDAO.saveOrUpdateAcIdsBum(acIdsBum, createNew);
-                PropertyHelper.copyProperties(acIdsBum, currentBusinessUnitDTO, PropertyHelper.getNullPropertyNames(acIdsBum));
-                response.setCurrentBusinessUnit(currentBusinessUnitDTO);
+
+                //Save AcIdsBUM
+                if(request.getCurrentBusinessUnit() != null) {
+                    AcIdsBum acIdsBum = new AcIdsBum();
+                    CurrentBusinessUnitDTO currentBusinessUnitDTO = request.getCurrentBusinessUnit();
+                    if(currentBusinessUnitDTO.isCommentTextUpdated()) {
+                        currentBusinessUnitDTO.setCommentsMtsn(memoService.saveMemo("SN", userInfo.getBusinessUnit(), currentBusinessUnitDTO.getCommentText(), currentBusinessUnitDTO.getCommentsMtsn()));
+                    }
+                    PropertyHelper.copyProperties(currentBusinessUnitDTO, acIdsBum, PropertyHelper.getNullPropertyNames(currentBusinessUnitDTO));
+                    createNew = currentBusinessUnitDTO.getAcIdsBumPk() == 0;
+                    if(createNew) {
+                        acIdsBum.setLoginid(request.getLoginid());
+                        acIdsBum.setProjectAccess("D");
+                    }
+                    acIdsBum.setRevision(acIdsBum.getRevision() + 1);
+                    acIdsBum.setDateRevised(dateUtils.getCurrentDBDate());
+                    acIdsBum.setRevisedBy(userInfo.getLoginId());
+                    accessControlDAO.saveOrUpdateAcIdsBum(acIdsBum, createNew);
+                    currentBusinessUnitDTO = new CurrentBusinessUnitDTO();
+                    PropertyHelper.copyProperties(acIdsBum, currentBusinessUnitDTO, PropertyHelper.getNullPropertyNames(acIdsBum));
+                    getCurrentBusinessUnitDetails(currentBusinessUnitDTO);
+                    response.setCurrentBusinessUnit(currentBusinessUnitDTO);
+                }
+            } else {
+                response.setMessage(errorMessage);
             }
         }
         
