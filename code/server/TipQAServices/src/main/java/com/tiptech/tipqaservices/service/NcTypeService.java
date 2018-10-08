@@ -165,6 +165,7 @@ public class NcTypeService {
         for(NcApprovals element: ncApprovalsRequestList){
             if(!element.getIsDelete().equals("T") && ( element.getIsNew().equals("T") || element.getIsEdited().equals("T"))){
                 if(!isNullorEmpty(element.getDisposition())){
+                    element.setDisposition(element.getDisposition().toUpperCase());
                     if(element.getDisposition().contains("%") || element.getDisposition().contains("_")){
                         response.setMessage("INVALID_DISPOSITION");
                         return response;
@@ -177,6 +178,7 @@ public class NcTypeService {
                     }
                 }
                 if(!isNullorEmpty(element.getApprovalGroup())){
+                    element.setApprovalGroup(element.getApprovalGroup().toUpperCase());
                     if(element.getApprovalGroup().contains("%") || element.getApprovalGroup().contains("_")){
                         response.setMessage("INVALID_APPROVAL_GROUP");
                         return response;
@@ -190,6 +192,7 @@ public class NcTypeService {
                 }
                 
                 if(!isNullorEmpty(element.getLocateCode())){
+                    element.setLocateCode(element.getLocateCode().toUpperCase());
                     if(element.getLocateCode().contains("%") || element.getLocateCode().contains("_")){
                         response.setMessage("INVALID_LOCATION_CODE");
                         return response;
@@ -273,6 +276,7 @@ public class NcTypeService {
                     response.setErrorIndex((long)i);
                     return response;
                 }
+                element.setDisposition(element.getDisposition().toUpperCase());
                 GDispCodes gDispCodes = dispositionCodesDAO.getDisposition(element.getDisposition(), businessUnitList);
                 boolean dispCodeExist = !isNull(gDispCodes) && "A".equals(gDispCodes.getRStatus());
                 if (!dispCodeExist) {
@@ -370,6 +374,7 @@ public class NcTypeService {
         for(NcTypeRptTypeRel element: ncTypeToNcProcessTypeRequestList){
             if(!element.getIsDelete().equals("T") && ( element.getIsNew().equals("T") || element.getIsEdited().equals("T"))){
                 if(!isNullorEmpty(element.getNcRptType())){
+                    element.setNcRptType(element.getNcRptType().toUpperCase());
                     if(element.getNcRptType().contains("%") || element.getNcRptType().contains("_")){
                         response.setMessage("INVALID_PROCESS_REPORT_TYPE");
                         return response;
@@ -474,6 +479,7 @@ public class NcTypeService {
         for(NcTypeCcCdRel element: ncTypeToCauseCodeRequestList){
             if(!element.getIsDelete().equals("T") && ( element.getIsNew().equals("T") || element.getIsEdited().equals("T"))){
                 if(!isNullorEmpty(element.getCauseCode())){
+                    element.setCauseCode(element.getCauseCode().toUpperCase());
                     if(element.getCauseCode().contains("%") || element.getCauseCode().contains("_")){
                         response.setMessage("INVALID_CAUSE_CODE");
                         return response;
@@ -547,6 +553,7 @@ public class NcTypeService {
         for(NcTypDefCdRel element: ncTypeToDefectCodeRequestList){
             if(!element.getIsDelete().equals("T") && ( element.getIsNew().equals("T") || element.getIsEdited().equals("T"))){
                 if(!isNullorEmpty(element.getDefectCode())){
+                    element.setDefectCode(element.getDefectCode().toUpperCase());
                     if(element.getDefectCode().contains("%") || element.getDefectCode().contains("_")){
                         response.setMessage("INVALID_DEFECT_CODE");
                         return response;
@@ -620,6 +627,7 @@ public class NcTypeService {
         for(NcTypDisCdRel element: ncTypeToDispCodeRequestList){
             if(!element.getIsDelete().equals("T") && ( element.getIsNew().equals("T") || element.getIsEdited().equals("T"))){
                 if(!isNullorEmpty(element.getDisCode())){
+                    element.setDisCode(element.getDisCode().toUpperCase());
                     if(element.getDisCode().contains("%") || element.getDisCode().contains("_")){
                         response.setMessage("INVALID_DISP_CODE");
                         return response;
