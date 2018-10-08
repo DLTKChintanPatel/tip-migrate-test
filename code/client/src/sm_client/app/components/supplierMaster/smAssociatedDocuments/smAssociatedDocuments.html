@@ -62,7 +62,7 @@
                     <div class="col-sm-12 col-md-4 col-lg-4 has-feedback">
                         <label for="mdRoutingNum">{{vm.vari[0].RECEIVER_NUMBER}}</label>
                         <input class="form-control   input-sm" ng-model="vm.smDocumentsSubmittal.receiverNum" ng-disabled="vm.initViewOnlyDocSubmittal || vm.typeCodeNotR" capitalize="true">
-                        <span ng-click="vm.openReceiverFindForm()" ng-hide="!vm.enableReceiverNumFindForm" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback">
+                        <span ng-click="vm.openReceiverFindForm()" ng-hide="!vm.enableReceiverNumFindForm" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
                             <i class="fa fa-ellipsis-v"></i>
                         </span>
                     </div>
@@ -71,7 +71,7 @@
                     <div class="col-sm-12 col-md-4 col-lg-4 has-feedback">
                         <label for="mdRoutingNum">{{vm.vari[0].PO_NUMBER}}</label>
                         <input class="form-control   input-sm" ng-model="vm.smDocumentsSubmittal.poNumber" ng-disabled="vm.initViewOnlyDocSubmittal || vm.typeCodeNotP" capitalize="true">
-                        <span ng-click="vm.insertPoNumber()" ng-hide="!vm.enablePoNumberFindForm" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback">
+                        <span ng-click="vm.insertPoNumber()" ng-hide="!vm.enablePoNumberFindForm" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
                             <i class="fa fa-ellipsis-v"></i>
                         </span>
                     </div>
