@@ -1,3 +1,4 @@
+// LINT_TAG 3FC897A995B4DBF5DA330260E542E07EF502BE4A95DBDE12181CB37DFFC80667
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -607,7 +608,7 @@ class CaApprovalsController extends CorrectiveActionController {
     }
 
     drilldownApprovedBy(index) {
-        let datagrid = getGridInstance(this.gridContainer);
+        let datagrid = getGridInstance(this.caApprovalsGridContainer);
         let key = datagrid.getKeyByRowIndex(index);
         if (key) {
             datagrid.byKey(key).then(data => {
