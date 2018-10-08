@@ -1,4 +1,4 @@
-// LINT_TAG DDC846A8FC15CC21287F5D2D22CA476CD90159EB6C932FB7909D2A65772932AA
+// LINT_TAG 75CC7DC53E21E18ED683F04360ADE5EE35C89606AA855A75E878C000C3368B26
 'use strict';
 import $log from 'hlog';
 import LoginIdController from '../loginId.controller';
@@ -80,7 +80,7 @@ class loginIdProjectAccessController extends LoginIdController {
         gridConfig.height = 500
         gridConfig.bindingOptions = {
             dataSource: 'vm.results',
-            "editing.allowUpdating": 'vm.gridcanedit'
+            "editing.allowUpdating": 'vm.loginIdProjectAccessGridCanEdit'
         }
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
