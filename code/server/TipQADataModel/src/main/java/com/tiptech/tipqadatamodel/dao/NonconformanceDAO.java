@@ -1,4 +1,4 @@
-// LINT_TAG 532945D9900167902F8F752110B23D87175757FDE54A8AEE3C2F5F3923F8A2AA
+// LINT_TAG 17991879D6B30DE39A25BEB66FE279A16C2663ED0FAA36BF086E4EEE9C0BD925
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1108,7 +1108,9 @@ public class NonconformanceDAO extends BaseDAO {
         Session session = sessionFactory.openSession();
         Transaction tx = session.beginTransaction();
         tx.setTimeout(10000);
-
+        
+        System.out.println("GOT NCSN: " + traceableElement.getNcsn() + " LETTER: " + traceableElement.getNcLetter() + " LINE NUMBER: " + traceableElement.getLineNumber() + " BUSINESS UNIT: " + traceableElement.getBusinessUnit());
+        
         try {
             if(isNewRecord) {
                 session.save(traceableElement);
