@@ -1,4 +1,4 @@
-// LINT_TAG 97024B1341889EA257D76294C3A88D2E1C8AC7334F17AEAA96A64386989F7FAB
+// LINT_TAG AA8002B9252E6B896BFBCCBB2755D2073AB3C6A972380AF0491C8E3AAF3EBFB6
 'use strict';
 import $log from 'hlog';
 import ncTaskPlanTemplateController from '../ncTaskPlanTemplate.controller';
@@ -49,19 +49,8 @@ class ncTaskPlanTemplateResultController extends ncTaskPlanTemplateController {
             self.taskPlanTypeList = self.ncTaskPlanTemplateResultService.getTaskPlanTypeList(this.vari[0]);
         });
 
-        $scope.$on('ADD_NEW_TEMPLATE', function (event, arg) {
-            self.domain.templateNameDataEdited = true;
-            self.domain.disabledNavigationBar = true;
-            self.curruntGridDataCopy = angular.copy(self.templateTaskCodeGridData);
-            self.curruntDataObjectCopy = angular.copy(self.dataObject);
-            self.currunTaskCodeNotesCopy = angular.copy(self.taskCodeNotes);
-            self.templateTaskCodeGridData = [];
-            self.dataObject = {};
-            self.taskCodeNotes = "";
-            self.disabledLowerDataField = true;
-            self.disabledUpperDataField = false;
-            self.dataObject.whoModified = self.userData.loginId;
-            self.dataObject.dateModified = new Date();
+        $scope.$on('ADD_NEW_TEMPLATE', (event, arg) => {
+            this.addNewTemplate();
         });
 
         $scope.$on('SAVE_NEW_TEMPLATE', function (event, arg) {
@@ -135,6 +124,26 @@ class ncTaskPlanTemplateResultController extends ncTaskPlanTemplateController {
                 self.springlogout();
             }
         });
+
+        if(this.domain.addNewTemplate) {
+            this.domain.addNewTemplate = false;
+            this.addNewTemplate();
+        }
+    }
+
+    addNewTemplate() {
+        this.domain.templateNameDataEdited = true;
+        this.domain.disabledNavigationBar = true;
+        this.curruntGridDataCopy = angular.copy(this.templateTaskCodeGridData);
+        this.curruntDataObjectCopy = angular.copy(this.dataObject);
+        this.currunTaskCodeNotesCopy = angular.copy(this.taskCodeNotes);
+        this.templateTaskCodeGridData = [];
+        this.dataObject = {};
+        this.taskCodeNotes = "";
+        this.disabledLowerDataField = true;
+        this.disabledUpperDataField = false;
+        this.dataObject.whoModified = this.userData.loginId;
+        this.dataObject.dateModified = new Date();
     }
 
     updateTemplateDesc() {
@@ -166,6 +175,15 @@ class ncTaskPlanTemplateResultController extends ncTaskPlanTemplateController {
                 else {
                     this.domain.templateNameList = data.data.templateNameList;
                     this.domain.templateNameDataEdited = false;
+                    for(let i = 0; i < this.domain.templateNameList.length; i++) {
+                        let row = this.domain.templateNameList[i];
+                        if(row.templateName === this.dataObject.templateName && row.templateDesc === this.dataObject.templateDesc && row.businessUnit === this.userData.businessUnit) {
+                            this.domain.selectedTemplateName = row;
+                            this.dataObject = row;
+                            this.domain.selectedTemplateNameIndex = i;
+                            break;
+                        }
+                    }
                 }
             });
     }
@@ -200,23 +218,28 @@ class ncTaskPlanTemplateResultController extends ncTaskPlanTemplateController {
     }
 
     loadTaskCodeTemplateData() {
-        let params = {
-            businessUnit: this.userData.businessUnit,
-            templateUlsn: this.domain.selectedTemplateName.templateUlsn
+        if(this.domain.selectedTemplateName) {
+            let params = {
+                businessUnit: this.userData.businessUnit,
+                templateUlsn: this.domain.selectedTemplateName.templateUlsn
+            }
+            this.dataService.getNcTaskPlanTemplateNameData(params)
+                .then(data => {
+                    $log.info('getNcTaskPlanTemplateNameData: ', data);
+                    if (data.data.message) {
+                        this.warningMessage = data.data.message;
+                        angular.element('#taskCodeDataWarningModal').modal('show');
+                    }
+                    else {
+                        this.domain.taskPlanTemplateNameData = data.data.taskPlanTemplateNameData;
+                        this.templateTaskCodeGridData = data.data.taskPlanTemplateNameData;
+                        getGridInstance(this.gridListContainer).refresh();
+                    }
+                });
+        } else {
+            this.domain.taskPlanTemplateNameData = [];
+            this.templateTaskCodeGridData = [];
         }
-        this.dataService.getNcTaskPlanTemplateNameData(params)
-            .then(data => {
-                $log.info('getNcTaskPlanTemplateNameData: ', data);
-                if (data.data.message) {
-                    this.warningMessage = data.data.message;
-                    angular.element('#taskCodeDataWarningModal').modal('show');
-                }
-                else {
-                    this.domain.taskPlanTemplateNameData = data.data.taskPlanTemplateNameData;
-                    this.templateTaskCodeGridData = data.data.taskPlanTemplateNameData;
-                    getGridInstance(this.gridListContainer).refresh();
-                }
-            });
     }
 
     addTaskCodeData() {
@@ -419,13 +442,20 @@ class ncTaskPlanTemplateResultController extends ncTaskPlanTemplateController {
             });
         };
 
+        gridConfig.onRowUpdating = (e) => {
+            if(e.oldData.taskCode !== e.newData.taskCode) {
+                e.newData.taskCode = e.newData.taskCode.toUpperCase();
+            }
+        }
+
         gridConfig.onEditorPreparing = (e) => {
             $log.info('onEditorPreparing', e);
 
             if (e.dataField == "taskCode") {
+                e.editorElement.addClass( "uppercase" );
                 e.editorOptions.onValueChanged = function (args) {
                     $log.info('onValueChanged', args);
-                    e.row.data.taskCode = args.value;
+                    e.row.data.taskCode = args.value ? args.value.toUpperCase() : null;
                     self.taskCodeDataEdited = true;
                 };
             }
