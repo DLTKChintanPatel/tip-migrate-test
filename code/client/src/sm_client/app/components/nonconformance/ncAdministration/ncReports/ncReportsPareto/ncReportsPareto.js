@@ -6,10 +6,18 @@ import 'angular-ui-router';
 import 'angular-sanitize';
 import ncReportsParetoComponent from './ncReportsPareto.component';
 import ncReportsParetoService from './ncReportsPareto.svc';
+import LocationFindForm from '../../../../common/locationFindForm/locationFindForm';
+import partNumberFindForm from '../../../../common/partNumberFindForm/partNumberFindForm';
+import ProgramFindForm from '../../../../common/programFindForm/programFindForm';
+import FactoryFindForm from '../../../../common/factoryFindForm/factoryFindForm';
+import ProjectFindForm from '../../../../common/projectFindForm/projectFindForm';
+import ContractFindForm from '../../../../common/contractFindForm/contractFindForm';
 
 let ncreportspareto = angular.module( 'ncreportspareto', [
     'ui.router',
-    'ui.bootstrap'
+    'ui.bootstrap',
+    LocationFindForm.name, partNumberFindForm.name, ProgramFindForm.name,
+    FactoryFindForm.name, ProjectFindForm.name, ContractFindForm.name
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
         $urlRouterProvider.otherwise( '/' );
