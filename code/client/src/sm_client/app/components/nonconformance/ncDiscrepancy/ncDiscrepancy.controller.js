@@ -1,4 +1,4 @@
-// LINT_TAG 1DC288C76A6242526A6958351C617ADA5C641054AD2D9AE6A401500C22506018
+// LINT_TAG 8E2690F811C9038789AAD3B84207D1816FC78066A4E564FB2FC039D689B1822D
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -923,14 +923,13 @@ class ncDiscrepancyController extends NonconformanceController {
     }
 
     openTaskPlanning () {
-        this.validateNclinesData( () => {
+        this.validateNclinesData().then(() => {
             let savePromise = this.saveData();
-            let self = this;
-            savePromise.then( function () {
+            savePromise.then( () => {
                 let params = {
-                    "currentLetter":    self.ncLineItem.ncLetter,
-                    "fromState":        self.$state.current.name,
-                    "recordIsViewOnly": self.getIsStatusViewOnly(),
+                    "currentLetter":    this.ncLineItem.ncLetter,
+                    "fromState":        this.$state.current.name,
+                    "recordIsViewOnly": this.getIsStatusViewOnly(),
                     "lineNumber":       1
                 };
                 // this.$state.go('app.nonconformance.nctaskplan', params);

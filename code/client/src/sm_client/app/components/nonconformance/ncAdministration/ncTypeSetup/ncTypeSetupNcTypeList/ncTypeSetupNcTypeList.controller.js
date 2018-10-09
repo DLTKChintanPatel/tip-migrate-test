@@ -164,7 +164,7 @@ class ncTypeSetupNcTypeListController extends ncTypeSetupController {
             this.dataService.getDispositionCodeListForNcType(params).then(data =>{
                 if(data.data.message){
                     this.warningMessage = data.data.message;
-                    angular.element( "#warningMess" ).modal( "show" );
+                    angular.element( "#ncTypeListWarningMess" ).modal( "show" );
                 }
                 else{
                     this.domain.dispositionCodeList = data.data.gNcTypeToDispCodeList ? data.data.gNcTypeToDispCodeList : (data.data.gDispCodes ? data.data.gDispCodes : []);
