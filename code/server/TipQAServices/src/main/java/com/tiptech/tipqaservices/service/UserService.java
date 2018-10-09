@@ -1,4 +1,4 @@
-// LINT_TAG C37E254DD6E6D475E17F539671E4E9312F3B6541E3647776B06623AB441DF320
+// LINT_TAG EA5EDA9668B21AA2F0D5D3E084BE1BEBEEB15DFE049C58300B2122A370B141A5
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -342,7 +342,7 @@ public class UserService {
                 licenseRequestDTO.setModuleId(EnumTypes.APPLICATION_ID.SFE.toString());
                 break;
             default:
-                licenseRequestDTO.setModuleId(EnumTypes.APPLICATION_ID.SQM.toString());
+                licenseRequestDTO.setModuleId(EnumTypes.APPLICATION_ID.TIPQA.toString());
                 licenseRequestDTO.setIsSupplierRestricted(isSupplierRestricted);
                 break;
         }
