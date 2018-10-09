@@ -1,4 +1,4 @@
-// LINT_TAG 5CE007AD356146D1E3D7D904DC6B8B1400F74BBDB467C22F6704CCDD2734CAEA
+// LINT_TAG 25C22B08DD720D51974A92596C6F657C4F76E5B3B6B107BFFF6370BB517F3D0D
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -34,7 +34,7 @@ class NcTypeSetupController extends ComponentController {
                 this.springlogout();
             }
         } );
-
+        
         this.getNcProcessReportTypeList();
     }
 
@@ -120,9 +120,8 @@ class NcTypeSetupController extends ComponentController {
                 }
             }
         })
-
     }
-
+    
     cancelData(){
         this.domain.resetNcType();
         this.ncscope.$broadcast('CANCEL_DATA');
@@ -281,7 +280,7 @@ class NcTypeSetupController extends ComponentController {
             memoText = wrapped.html();
             $log.info( 'Modified text with Head and Body removed :' + memoText );
             return memoText;
-        }
+}
         else{
             return memoText;
         }

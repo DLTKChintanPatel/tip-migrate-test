@@ -1,4 +1,4 @@
-// LINT_TAG 16C7AA9A10F154FB79A4E2AD0CFC1FF64293AFD15AF94C9B8CFF92BD3EEDB544
+// LINT_TAG C1407534462F670626898B4285B4BC61979547358177844F75C4F0C5A248DA1
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -6,10 +6,18 @@ import 'angular-ui-router';
 import 'angular-sanitize';
 import ncReportsParetoComponent from './ncReportsPareto.component';
 import ncReportsParetoService from './ncReportsPareto.svc';
+import LocationFindForm from '../../../../common/locationFindForm/locationFindForm';
+import partNumberFindForm from '../../../../common/partNumberFindForm/partNumberFindForm';
+import ProgramFindForm from '../../../../common/programFindForm/programFindForm';
+import FactoryFindForm from '../../../../common/factoryFindForm/factoryFindForm';
+import ProjectFindForm from '../../../../common/projectFindForm/projectFindForm';
+import ContractFindForm from '../../../../common/contractFindForm/contractFindForm';
 
 let ncreportspareto = angular.module( 'ncreportspareto', [
     'ui.router',
-    'ui.bootstrap'
+    'ui.bootstrap',
+    LocationFindForm.name, partNumberFindForm.name, ProgramFindForm.name,
+    FactoryFindForm.name, ProjectFindForm.name, ContractFindForm.name
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
         $urlRouterProvider.otherwise( '/' );
