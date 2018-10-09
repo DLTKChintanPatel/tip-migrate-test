@@ -1,4 +1,4 @@
-// LINT_TAG ACE41D8F0FD70A6A6502CC95CCBDD71FD1924118D64729FAD4A4E75C3695B721
+// LINT_TAG E11927CF3CF2C0D6D4193370953D3ADD5FFACF699592954486FCA6632F5DEB45
 
 package com.tiptech.tipqaservices.dto;
 
@@ -10,6 +10,7 @@ import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
  */
 public class ProcessListRequestDTO extends BaseRequestDTO{
     private String processCode;
+    private String processDesc;
 
     public String getProcessCode() {
         return processCode;
@@ -18,5 +19,12 @@ public class ProcessListRequestDTO extends BaseRequestDTO{
     public void setProcessCode(String processCode) {
         this.processCode = processCode;
     }
-    
+
+    public String getProcessDesc() {
+        return processDesc;
+    }
+
+    public void setProcessDesc(String processDesc) {
+        this.processDesc = processDesc;
+    }
 }

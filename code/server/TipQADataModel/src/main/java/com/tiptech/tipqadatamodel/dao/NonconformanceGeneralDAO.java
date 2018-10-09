@@ -1,4 +1,4 @@
-// LINT_TAG E3C2182FDB11AF8AB99E66121E893A0FC903CE81BC7EDF8EC409C07EA5DEEE10
+// LINT_TAG 6A337CCE31A50A16A5EFEA38F2B0164D217F35CE7958299D28914B051D8FF691
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAgeHours;
@@ -530,7 +530,7 @@ public class NonconformanceGeneralDAO extends BaseDAO {
             sql.append(" AND FACTORY_CODE IS NOT NULL  \n");
         }
         if (!StringHelper.isNullorEmpty(factoryDesc)) {
-            if (factoryCode.contains("%") || factoryCode.contains(" ")) {
+            if (factoryDesc.contains("%") || factoryDesc.contains(" ")) {
                 sql.append(" AND FACTORY_DESC LIKE :factoryDesc \n");
             } else {
                 sql.append(" AND FACTORY_DESC = :factoryDesc \n");
@@ -632,10 +632,10 @@ public class NonconformanceGeneralDAO extends BaseDAO {
 
     }
 
-    public List<NcGeneralProcessDataDTO> getProcessList(String processCode, List<String> businessUnits) {
+    public List<NcGeneralProcessDataDTO> getProcessList(String processCode, String processDesc, List<String> businessUnits) {
         List<NcGeneralProcessDataDTO> response = new ArrayList<>();
         StringBuilder sql = new StringBuilder(512);
-        sql.append(" SELECT DISTINCT PROCESS_CODE, BUSINESS_UNIT \n");
+        sql.append(" SELECT DISTINCT PROCESS_CODE, BUSINESS_UNIT, PROCESS_DESC \n");
         sql.append(" FROM G_PROCESS_CODES \n");
         if (!StringHelper.isNullorEmpty(processCode)) {
             if (processCode.contains("%") || processCode.contains(" ")) {
@@ -645,6 +645,13 @@ public class NonconformanceGeneralDAO extends BaseDAO {
             }
         } else {
             sql.append(" WHERE PROCESS_CODE IS NOT NULL  \n");
+        }
+        if (!StringHelper.isNullorEmpty(processDesc)) {
+            if (processDesc.contains("%") || processDesc.contains(" ")) {
+                sql.append(" AND PROCESS_DESC LIKE :processDesc \n");
+            } else {
+                sql.append(" AND PROCESS_DESC = :processDesc \n");
+            }
         }
         sql.append(" AND (BUSINESS_UNIT IN :businessUnit) \n");
         sql.append(" AND (R_STATUS = 'A') \n");
@@ -656,11 +663,15 @@ public class NonconformanceGeneralDAO extends BaseDAO {
         if (!StringHelper.isNullorEmpty(processCode)) {
             query.setParameter("processCode", processCode);
         }
+        if (!StringHelper.isNullorEmpty(processDesc)) {
+            query.setParameter("processDesc", processDesc);
+        }
         List<Object[]> qlist = query.list();
         for (Object item[] : qlist) {
             NcGeneralProcessDataDTO temp = new NcGeneralProcessDataDTO();
             temp.setProcessCode((String) item[0]);
             temp.setBusinessUnit((String) item[1]);
+            temp.setProcessDesc((String) item[2]);
             response.add(temp);
         }
         return response;
