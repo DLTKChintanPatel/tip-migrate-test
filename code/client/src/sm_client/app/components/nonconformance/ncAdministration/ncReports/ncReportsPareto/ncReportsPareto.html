@@ -14,15 +14,15 @@
         <div class="col-md-10 col-lg-4">
             <div class="row">
                 <div class="col-md-12">
-                    <div class="tipitem margin-betn-divs">
-                        <p>{{vm.vari[0].DATE_CREATED}}</p>
+                    <fieldset class="scheduler-border">
+                        <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].DATE_CREATED}}">{{vm.vari[0].DATE_CREATED}}</legend>
                         <div class="row">
                             <div class="col-md-12">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE}}">{{vm.vari[0].DATE}}</label>
                                 <input id="date-created" type="text" class="form-control">
                             </div>
                         </div>
-                    </div>
+                    </fieldset>
                 </div>
             </div>
             <div class="row">
@@ -37,7 +37,7 @@
                         <div class="row">
                             <div class="col-md-12">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PART_NUMBER}}">{{vm.vari[0].PART_NUMBER}}</label>
-                                <input type="text" class="form-control" ng-model="vm.record.ncPn">
+                                <input type="text" class="form-control" ng-model="vm.record.ncPn"><span ng-click="vm.openPartFind()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
                         </div>
                         <div class="row">
@@ -49,7 +49,7 @@
                         <div class="row">
                             <div class="col-md-12">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].LOCATION_CODE}}">{{vm.vari[0].LOCATION_CODE}}</label>
-                                <input type="text" class="form-control" ng-model="vm.record.ncLocation">
+                                <input type="text" class="form-control" ng-model="vm.record.ncLocation"><span ng-click="vm.openLocationFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
                         </div>
                         <div class="row">
@@ -91,7 +91,7 @@
                         <div class="row">
                             <div class="col-md-12">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].FACTORY_CODE}}">{{vm.vari[0].FACTORY_CODE}}</label>
-                                <input type="text" class="form-control" ng-model="vm.record.ncFactoryCode">
+                                <input type="text" class="form-control" ng-model="vm.record.ncFactoryCode"><span ng-click="vm.openFactoryFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
                         </div>
                         <div class="row">
@@ -115,12 +115,35 @@
                     </div>
                 </div>
             </div>
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="tipitem margin-betn-divs">
+                        <div class="row">
+                            <div class="col-md-12">
+                                <select ng-model="vm.record.ncStatus" style="height:200px" multiple class="form-control" ng-options="obj.text for obj in [{'value': 'NEW', 'text':'{{vm.vari[0].NEW_MULTI_SELECT}}'},{'value': 'SPR', 'text':'{{vm.vari[0].SPR_MULTI_SELECT}}'},{'value': 'WCA', 'text':'{{vm.vari[0].WCA_MULTI_SELECT}}'},{'value': 'WPD', 'text':'{{vm.vari[0].WPD_MULTI_SELECT}}'},{'value': 'WD', 'text':'{{vm.vari[0].WD_MULTI_SELECT}}'},{'value': 'WA', 'text':'{{vm.vari[0].WA_MULTI_SELECT}}'},{'value': 'WCL', 'text':'{{vm.vari[0].WCL_MULTI_SELECT}}'},{'value': 'CLS', 'text':'{{vm.vari[0].CLS_MULTI_SELECT}}'},{'value': 'VD', 'text':'{{vm.vari[0].VD_MULTI_SELECT}}'}] track by obj.value"></select>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <input ng-disabled='true' type="checkbox" ng-model="vm.record.showBlank"/>
+                                <label>{{vm.vari[0].SHOW_BLANK_RECORDS_FOR_CAUSE_DISPOSITION_DEFECT}}</label>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <input type="checkbox" ng-model="vm.record.includeInactive"/>
+                                <label>{{vm.vari[0].INCLUDE_INACTIVE_TYPES}}</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
         <div class="col-md-12 col-lg-7">
             <div class="row">
                 <div class="col-md-4">
-                    <div class="tipitem margin-betn-divs">
-                        <p>{{vm.vari[0].REPORT_OPTION}}</p>
+                    <fieldset class="scheduler-border">
+                        <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].REPORT_OPTION}}">{{vm.vari[0].REPORT_OPTION}}</legend>
                         <div class="row">
                             <div class="col-md-12">
                                 <input type="radio" ng-model="vm.record.reportOption" value="S"/>
@@ -133,11 +156,11 @@
                                 <label>{{vm.vari[0].DETAIL}}</label>
                             </div>
                         </div>
-                    </div>
+                    </fieldset>
                 </div>
                 <div class="col-md-4">
-                    <div class="tipitem margin-betn-divs">
-                        <p>{{vm.vari[0].REPORT_STYLE}}</p>
+                    <fieldset class="scheduler-border">
+                        <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].REPORT_STYLE}}">{{vm.vari[0].REPORT_STYLE}}</legend>
                         <div class="row">
                             <div class="col-md-12">
                                 <input type="radio" ng-model="vm.record.reportStyle" ng-disabled='true' value="R"/>
@@ -150,11 +173,11 @@
                                 <label>{{vm.vari[0].VIEW_CHART}}</label>
                             </div>
                         </div>
-                    </div>
+                    </fieldset>
                 </div>
                 <div class="col-md-4">
-                    <div class="tipitem margin-betn-divs">
-                        <p>{{vm.vari[0].PARETO_OPTION}}</p>
+                    <fieldset class="scheduler-border">
+                        <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].PARETO_OPTION}}">{{vm.vari[0].PARETO_OPTION}}</legend>
                         <div class="row">
                             <div class="col-md-12">
                                 <input type="radio" ng-model="vm.record.paretoOption" value="N"/>
@@ -179,13 +202,13 @@
                                 <label>{{vm.vari[0].COST_OF_QUANTITY }}</label>
                             </div>
                         </div>
-                    </div>
+                    </fieldset>
                 </div>
             </div>
             <div class="row">
                 <div class="col-md-12">
-                    <div class="tipitem margin-betn-divs">
-                        <p>{{vm.vari[0].GROUP_BY}}</p>
+                    <fieldset class="scheduler-border">
+                        <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].GROUP_BY}}">{{vm.vari[0].GROUP_BY}}</legend>
                         <div class="row">
                             <div class="col-md-4">
                                 <div class="row">
@@ -272,7 +295,7 @@
                                 </div>
                             </div>
                         </div>
-                    </div>
+                    </fieldset>
                 </div>
             </div>
             <div class="row">
@@ -281,13 +304,13 @@
                         <div class="row">
                             <div class="col-md-12">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].LOCATION_CODE}}">{{vm.vari[0].CONTRACT}}</label>
-                                <input type="text" class="form-control" ng-model="vm.record.ncContract">
+                                <input type="text" class="form-control" ng-model="vm.record.ncContract"><span ng-click="vm.openContractFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-12">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PROJECT}}">{{vm.vari[0].PROJECT}}</label>
-                                <input type="text" class="form-control" ng-model="vm.record.ncProject">
+                                <input type="text" class="form-control" ng-model="vm.record.ncProject"><span ng-click="vm.openProjectFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
                         </div>
                         <div class="row">
@@ -299,7 +322,7 @@
                         <div class="row">
                             <div class="col-md-12">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PROGRAM_CODE}}">{{vm.vari[0].PROGRAM_CODE}}</label>
-                                <input type="text" class="form-control" ng-model="vm.record.ncProgramcode">
+                                <input type="text" class="form-control" ng-model="vm.record.ncProgramcode"><span ng-click="vm.openProgramFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
                         </div>
                         <div class="row">
@@ -323,77 +346,63 @@
                     </div>
                 </div>
             </div>
-        </div>
-    </div>
-    <div class="row">
-        <div class="col-md-12 col-lg-6">
-            <div class="tipitem margin-betn-divs">
-                <p>{{vm.vari[0].LINE_ITEM_FIELDS}}</p>
-                <div class="row">
-                    <div class="col-md-12">
-                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DEFECT_CODE}}">{{vm.vari[0].DEFECT_CODE}}</label>
-                        <input type="text" class="form-control" ng-model="vm.record.lineDefectCode">
-                    </div>
-                </div>
-                <div class="row">
-                    <div class="col-md-12">
-                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DEFECT_LOCATION}}">{{vm.vari[0].DEFECT_LOCATION}}</label>
-                        <input type="text" class="form-control" ng-model="vm.record.lineDefectLocation">
-                    </div>
-                </div>
-                <div class="row">
-                    <div class="col-md-12">
-                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DISPOSITION_CODE}}">{{vm.vari[0].DISPOSITION_CODE}}</label>
-                        <input type="text" class="form-control" ng-model="vm.record.lineDispositionCode">
-                    </div>
-                </div>
-                <div class="row">
-                    <div class="col-md-12">
-                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CAUSE_CODE}}">{{vm.vari[0].CAUSE_CODE}}</label>
-                        <input type="text" class="form-control" ng-model="vm.record.lineCauseCode">
-                    </div>
-                </div>
-                <div class="row">
-                    <div class="col-md-12">
-                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].COMPLAINT_CODE}}">{{vm.vari[0].COMPLAINT_CODE}}</label>
-                        <input type="text" class="form-control" ng-model="vm.record.lineComplaintCode">
-                    </div>
-                </div>
-                <div class="row">
-                    <div class="col-md-12">
-                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PROCESS_CODE}}">{{vm.vari[0].PROCESS_CODE}}</label>
-                        <input type="text" class="form-control" ng-model="vm.record.lineProcessCode">
-                    </div>
-                </div>
-                <div class="row">
-                    <div class="col-md-12">
-                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SUBASSY_COMPONENT_PART_NUMBER}}">{{vm.vari[0].SUBASSY_COMPONENT_PART_NUMBER}}</label>
-                        <input type="text" class="form-control" ng-model="vm.record.lineSubassy">
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="col-md-12 col-lg-6">
-            <div class="tipitem margin-betn-divs">
-                <div class="row">
-                    <div class="col-md-12">
-                        <select ng-model="vm.record.ncStatus" style="height:200px" multiple class="form-control" ng-options="obj.text for obj in [{'value': 'NEW', 'text':'{{vm.vari[0].NEW_MULTI_SELECT}}'},{'value': 'SPR', 'text':'{{vm.vari[0].SPR_MULTI_SELECT}}'},{'value': 'WCA', 'text':'{{vm.vari[0].WCA_MULTI_SELECT}}'},{'value': 'WPD', 'text':'{{vm.vari[0].WPD_MULTI_SELECT}}'},{'value': 'WD', 'text':'{{vm.vari[0].WD_MULTI_SELECT}}'},{'value': 'WA', 'text':'{{vm.vari[0].WA_MULTI_SELECT}}'},{'value': 'WCL', 'text':'{{vm.vari[0].WCL_MULTI_SELECT}}'},{'value': 'CLS', 'text':'{{vm.vari[0].CLS_MULTI_SELECT}}'},{'value': 'VD', 'text':'{{vm.vari[0].VD_MULTI_SELECT}}'}] track by obj.value"></select>
-                    </div>
-                </div>
-                <div class="row">
-                    <div class="col-md-12">
-                        <input ng-disabled='true' type="checkbox" ng-model="vm.record.showBlank"/>
-                        <label>{{vm.vari[0].SHOW_BLANK_RECORDS_FOR_CAUSE_DISPOSITION_DEFECT}}</label>
-                    </div>
-                </div>
-                <div class="row">
-                    <div class="col-md-12">
-                        <input type="checkbox" ng-model="vm.record.includeInactive"/>
-                        <label>{{vm.vari[0].INCLUDE_INACTIVE_TYPES}}</label>
-                    </div>
+            <div class="row">
+                <div class="col-md-12">
+                    <fieldset class="scheduler-border">
+                        <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].LINE_ITEM_FIELDS}}">{{vm.vari[0].LINE_ITEM_FIELDS}}</legend>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DEFECT_CODE}}">{{vm.vari[0].DEFECT_CODE}}</label>
+                                <input type="text" class="form-control" ng-model="vm.record.lineDefectCode">
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DEFECT_LOCATION}}">{{vm.vari[0].DEFECT_LOCATION}}</label>
+                                <input type="text" class="form-control" ng-model="vm.record.lineDefectLocation">
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DISPOSITION_CODE}}">{{vm.vari[0].DISPOSITION_CODE}}</label>
+                                <input type="text" class="form-control" ng-model="vm.record.lineDispositionCode">
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CAUSE_CODE}}">{{vm.vari[0].CAUSE_CODE}}</label>
+                                <input type="text" class="form-control" ng-model="vm.record.lineCauseCode">
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].COMPLAINT_CODE}}">{{vm.vari[0].COMPLAINT_CODE}}</label>
+                                <input type="text" class="form-control" ng-model="vm.record.lineComplaintCode">
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PROCESS_CODE}}">{{vm.vari[0].PROCESS_CODE}}</label>
+                                <input type="text" class="form-control" ng-model="vm.record.lineProcessCode">
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SUBASSY_COMPONENT_PART_NUMBER}}">{{vm.vari[0].SUBASSY_COMPONENT_PART_NUMBER}}</label>
+                                <input type="text" class="form-control" ng-model="vm.record.lineSubassy">
+                            </div>
+                        </div>
+                    </fieldset>
                 </div>
             </div>
         </div>
     </div>
 </div>
-    
+
+<!-- Find Form -->
+<tiplocationfindform lang="vm.vari[0]" pagescope="vm"></tiplocationfindform>
+<tippartnumberfindform lang="vm.vari[0]" pagescope="vm"></tippartnumberfindform>
+<tipprogramfindform lang="vm.vari[0]" pagescope="vm"></tipprogramfindform>
+<tipfactoryfindform lang="vm.vari[0]" pagescope="vm"></tipfactoryfindform>
+<tipprojectfindform lang="vm.vari[0]" pagescope="vm"></tipprojectfindform>
+<tipcontractfindform lang="vm.vari[0]" pagescope="vm"></tipcontractfindform>

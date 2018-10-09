@@ -1,4 +1,4 @@
-// LINT_TAG 8F363D407E7AFB80AD48C470961409ACE597A4F3A8E57C20B6077DD42C2CDC50
+// LINT_TAG 366229CFC08D60582050059B3B7021CBC4AAA9186419DCDE658BBD753517094
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -85,6 +85,14 @@ class ncClosureController extends NonconformanceController {
 
         var displayAdminPane = false;
         this.handleAdminUIPaneOpenClose("NCClosureId",displayAdminPane);
+
+        $scope.$on('LANGUAGE_READY', function ( event ) {
+            self.vari = self.dataService.returnLanguage();
+            self.serialAssignGridConfig = self.getSerialAssignGridConfig();
+        });
+        if( self.vari ) {
+            self.serialAssignGridConfig = self.getSerialAssignGridConfig();
+        }
     }
 
     loadData ( self ) {
@@ -145,10 +153,6 @@ class ncClosureController extends NonconformanceController {
                     return i.id;
                 } )
             }
-        };
-
-        this.sortableOptionsStandardView = {
-            "disabled": true
         };
 
         if ( this.userData.isWebAdmin == false ) {

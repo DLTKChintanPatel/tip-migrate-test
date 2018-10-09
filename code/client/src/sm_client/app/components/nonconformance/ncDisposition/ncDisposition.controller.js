@@ -1,4 +1,4 @@
-// LINT_TAG 589505C5689111A17F553EBD2B0B62E5B8005A6083A86FC8AF519948B34B5E10
+// LINT_TAG 2E59AB36D7E8FAF836EA359C4616C6E3CC7CAFDB1A5A85CB32D2CB766BF42028
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -131,6 +131,15 @@ class ncDispositionController extends NonconformanceController {
 
         var displayAdminPane = false;
         this.handleAdminUIPaneOpenClose("NCDispositionId",displayAdminPane);
+
+        let self = this;
+        $scope.$on('LANGUAGE_READY', function ( event ) {
+            self.vari = self.dataService.returnLanguage();
+            self.serialAssignGridConfig = self.getSerialAssignGridConfig();
+        });
+        if( self.vari ) {
+            self.serialAssignGridConfig = self.getSerialAssignGridConfig();
+        }
     }
 
     updateProcessEnabled () {
@@ -249,10 +258,6 @@ class ncDispositionController extends NonconformanceController {
                     return i.id;
                 } )
             }
-        };
-
-        this.sortableOptionsStandardView = {
-            "disabled": true
         };
 
         if ( this.userData.isWebAdmin == false ) {

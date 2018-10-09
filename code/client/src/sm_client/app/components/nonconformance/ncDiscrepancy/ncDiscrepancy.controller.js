@@ -1,4 +1,4 @@
-// LINT_TAG 3E7741B3339724F8F5FC83E79F869EF5FEF65135C1D1C0BA34744E080AB399FF
+// LINT_TAG E7E17089DFF53B5060B8ED1A363CD6CA74BC599B99C7860C95F18D82E9270726
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -117,6 +117,15 @@ class ncDiscrepancyController extends NonconformanceController {
 
         var displayAdminPane = false;
         this.handleAdminUIPaneOpenClose("NCDiscrepancyParentId",displayAdminPane);
+
+        let self = this;
+        $scope.$on('LANGUAGE_READY', function ( event ) {
+            self.vari = self.dataService.returnLanguage();
+            self.serialAssignGridConfig = self.getSerialAssignGridConfig();
+        });
+        if( self.vari ) {
+            self.serialAssignGridConfig = self.getSerialAssignGridConfig();
+        }
     }
 
     loadData ( self ) {
@@ -196,10 +205,6 @@ class ncDiscrepancyController extends NonconformanceController {
                     return i.id;
                 } )
             }
-        };
-
-        this.sortableOptionsStandardView = {
-            "disabled": true
         };
 
         if ( this.userData.isWebAdmin == false ) {
@@ -843,7 +848,7 @@ class ncDiscrepancyController extends NonconformanceController {
                 let readOnly = (this.ncPwAdmin.allowEditInvestigation == "1") ? "T" : "F";
                 validate = (this.ncPwAdmin.allowEditInvestigation == "1" || this.ncPwAdmin.allowEditInvestigation == "2") ? "O" : "D";
                 this.setElementState("ncInvestigation", readOnly, validate, (this.ncType.mustEnterInvestigation == "P") ? "T" : "F", this.ncType.editInvestOnCreateTab);
-        
+                this.investigationAttachSettings.isViewOnly = readOnly;
                 if ((this.ncRecord.ncStatus != 'WCL') && (this.ncRecord.ncStatus != 'CLS')) {
                     let allowCaNumberEdit = this.ncType.allowCaAssociation === 'T';
                     this.setElementState("canumber", allowCaNumberEdit ? 'F' : 'T', 'O', 'F');
