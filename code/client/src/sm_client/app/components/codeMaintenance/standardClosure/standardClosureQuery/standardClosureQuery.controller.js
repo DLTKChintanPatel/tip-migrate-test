@@ -19,6 +19,16 @@ class StandardClosureQueryController extends StandardClosureController {
             $log.info( 'recordChanged' );
         } );
 
+        if($stateParams && $stateParams.accessType){
+            this.domain.accessType = $stateParams.accessType
+        }
+
+        if(this.domain.accessType == "E"){
+            this.domain.viewOnly = false;
+        }else{
+            this.domain.viewOnly = true;
+        }
+
     } 
 
     clearQuery(){

@@ -27,9 +27,6 @@ let standardClosure = angular.module('standardclosure', [
             .state('app.codemaintenance.standardclosure', {
                 abstract: false,
                 url: '/standardclosure',
-                params: {
-                    accessType: null,
-                },
                 template: '<standardclosure></standardclosure>'
             });
     })

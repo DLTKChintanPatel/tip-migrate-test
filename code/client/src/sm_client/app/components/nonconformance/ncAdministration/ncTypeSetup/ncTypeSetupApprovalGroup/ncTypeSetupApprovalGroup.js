@@ -8,11 +8,14 @@ import ncTypeSetupApprovalGroupComponent from './ncTypeSetupApprovalGroup.compon
 import ncTypeSetupApprovalGroupService from './ncTypeSetupApprovalGroup.svc';
 import dispositionCodeFindForm from '../../../../common/dispositionCodeFindForm/dispositionCodeFindForm';
 import locationFindForm from '../../../../common/locationFindForm/locationFindForm';
+import reassigneeFIndForm from '../../../../common/reassigneeFindForm/reassigneeFindForm';
 
 let nctypesetupapprovalgroup = angular.module( 'nctypesetupapprovalgroup', [
     'ui.router',
-    'ui.bootstrap', 'dispositioncodefindform',
-    'locationfindform'
+    'ui.bootstrap', 
+    'dispositioncodefindform',
+    'locationfindform',
+    'reassigneefindform'
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
         $urlRouterProvider.otherwise( '/' );

@@ -27,9 +27,6 @@ let standardDisposition = angular.module('standarddisposition', [
             .state('app.codemaintenance.standarddisposition', {
                 abstract: false,
                 url: '/standarddisposition',
-                params: {
-                    accessType: null,
-                },
                 template: '<standarddisposition></standarddisposition>'
             });
     })

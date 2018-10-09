@@ -53,7 +53,7 @@ class StandardDispositionController extends CodeMaintenanceController {
         let params = {
             isNew: this.domain.newRecord,
             dispositionRecord: record,
-            memoText: memoText,
+            memoText: this.removeHeadAndBodyTagsFromHTML(memoText),
             textUpdated: textUpdated,
             businessUnit: this.userData.businessUnit
         }
@@ -232,6 +232,22 @@ class StandardDispositionController extends CodeMaintenanceController {
 
     navToFormViewTab(){
         this.$state.go('app.codemaintenance.standarddisposition.standarddispositionformview');
+    }
+
+    removeHeadAndBodyTagsFromHTML ( memoText ) {
+        if(memoText){
+            let htmlText = memoText;
+            $log.info( 'Original text :' + htmlText );
+            let wrapped = $( "<div>" + htmlText + "</div>" );
+            wrapped.find( "meta" ).remove();
+            wrapped.find( "title" ).remove();
+            memoText = wrapped.html();
+            $log.info( 'Modified text with Head and Body removed :' + memoText );
+            return memoText;
+        }
+        else{
+            return memoText;
+        }
     }
 
 

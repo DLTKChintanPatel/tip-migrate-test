@@ -88,9 +88,11 @@ class StandardDispositionFormViewController extends StandardDispositionControlle
                 attachmentGrpTemplate: 0,
             }
             $( "#standardDispositionMemo" ).prop('contenteditable', true );
+            self.standardDispositionAttachSettings.attachmentGrp = 0;
+            self.dispositionDmAttachSettings.attachmentGrp = 0;
             self.memoTextEdited = false;
             self.memoText = "";
-            self.resetAttach();
+            // self.resetAttach();
         } );
         $scope.$on( 'DELETE_DATA', function ( ) {
             self.recordChange();

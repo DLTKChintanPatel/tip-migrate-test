@@ -15,7 +15,10 @@ let standardClosureQuery = angular.module('standardClosureQuery', [
         $stateProvider
             .state('app.codemaintenance.standardclosure.standardclosurequery', {
                 url: '/standardclosurequery',
-                template: '<standardclosurequery></standardclosurequery>'
+                template: '<standardclosurequery></standardclosurequery>',
+                params: {
+                    accessType: null,
+                },
             });
     })
 .directive('standardclosurequery', standardClosureQueryComponent)

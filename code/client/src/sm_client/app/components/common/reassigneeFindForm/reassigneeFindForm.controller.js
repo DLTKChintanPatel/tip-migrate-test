@@ -348,7 +348,11 @@ class ReassigneeFindFormController{
                 else if(fromModuleScreen == "NC_APPROVALS"){
                     parentScope.createNCApprovalGroup(this.newWhoResp);
                 }
-            } else {
+            } else if(fromModuleScreen == "NC_TYPE_APPR") {
+                angular.element('#findAssigneeModel').modal('hide');
+                parentScope.approvalGroupClickOk(this.newWhoResp);
+            } 
+            else {
                 if(this.newWhoResp){
                     this.isNewAssigneeValid = true;
                     angular.element('#findAssigneeModel').modal('hide');

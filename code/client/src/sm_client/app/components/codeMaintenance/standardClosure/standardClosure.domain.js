@@ -13,6 +13,7 @@ class StandardClosureDomain {
         this.newRecord = false;
         this.saveDataDisable = true;
         this.originalGridData = [];
+        this.accessType = "";
     }
 
     createRecord(){

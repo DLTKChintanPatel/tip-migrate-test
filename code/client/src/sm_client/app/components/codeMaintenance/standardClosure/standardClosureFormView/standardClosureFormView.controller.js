@@ -90,7 +90,9 @@ class StandardClosureFormViewController extends StandardClosureController {
             self.memoText = "";
             $( "#standardClosureMemo" ).prop('contenteditable', true );
             self.memoTextEdited = false;
-            self.resetAttach();
+            self.standardClosureAttachSettings.attachmentGrp = 0;
+            self.closureDmAttachSettings.attachmentGrp = 0;
+            // self.resetAttach();
         } );
         $scope.$on( 'DELETE_DATA', function ( ) {
             self.recordChange();

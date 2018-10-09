@@ -18,11 +18,7 @@ class StandardClosureController extends CodeMaintenanceController {
             this.initLanguage( $timeout );
         }
 
-        if($stateParams && $stateParams.accessType && $stateParams.accessType == "E"){
-            this.domain.viewOnly = false;
-        }else{
-            this.domain.viewOnly = true;
-        }
+       
         
         let self = this;
         $scope.$on('UPDATE_LANG', function ( ) {
@@ -53,7 +49,7 @@ class StandardClosureController extends CodeMaintenanceController {
         let params = {
             isNew: this.domain.newRecord,
             closureRecord: record,
-            memoText: memoText,
+            memoText: this.removeHeadAndBodyTagsFromHTML(memoText),
             textUpdated: textUpdated,
             businessUnit: this.userData.businessUnit
         }
@@ -232,6 +228,22 @@ class StandardClosureController extends CodeMaintenanceController {
 
     navToFormViewTab(){
         this.$state.go('app.codemaintenance.standardclosure.standardclosureformview');
+    }
+
+    removeHeadAndBodyTagsFromHTML ( memoText ) {
+        if(memoText){
+            let htmlText = memoText;
+            $log.info( 'Original text :' + htmlText );
+            let wrapped = $( "<div>" + htmlText + "</div>" );
+            wrapped.find( "meta" ).remove();
+            wrapped.find( "title" ).remove();
+            memoText = wrapped.html();
+            $log.info( 'Modified text with Head and Body removed :' + memoText );
+            return memoText;
+        }
+        else{
+            return memoText;
+        }
     }
 
 

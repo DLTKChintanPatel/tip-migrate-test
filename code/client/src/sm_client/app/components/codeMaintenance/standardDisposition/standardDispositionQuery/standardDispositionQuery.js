@@ -15,7 +15,10 @@ let standardDispositionQuery = angular.module('standardDispositionQuery', [
         $stateProvider
             .state('app.codemaintenance.standarddisposition.standarddispositionquery', {
                 url: '/standarddispositionquery',
-                template: '<standarddispositionquery></standarddispositionquery>'
+                template: '<standarddispositionquery></standarddispositionquery>',
+                params: {
+                    accessType: null,
+                },
             });
     })
 .directive('standarddispositionquery', standardDispositionQueryComponent)
