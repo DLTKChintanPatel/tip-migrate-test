@@ -1,4 +1,4 @@
-// LINT_TAG 5689C906379CFFEB459BA700D11CEDB295BDC6B0E05B00D9029C26B6ABFE5577
+// LINT_TAG B9DB6B068223C333F3BDD765A417DBE31BDF53178351BFE98CB5CCD8D40D41AF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -399,7 +399,7 @@ public class NcTypeDAO extends BaseDAO {
             tx = session.beginTransaction();
             Long typeRev = (long)0;
             if(isNew){
-                saveNcType = defaultNcType();
+                BeanUtils.copyProperties(nctype, saveNcType);
                 //if the new NCType is in NC_TYPE_HIST, the save call should have the last current revision in the NC_TYPE_HIST table
                 //meaning getLatestNcTypeHistForBu was called previous.
                 if(nctype.getTypeRev() > 0){
@@ -408,9 +408,9 @@ public class NcTypeDAO extends BaseDAO {
             }else{
                 saveNcType = getNcType(nctype.getTypeCode(), 0, nctype.getBusinessUnit());
                 typeRev = saveNcType.getTypeRev();
+                BeanUtils.copyProperties(nctype, saveNcType,PropertyHelper.getNullPropertyNames(nctype));
             }
-            String[] check = PropertyHelper.getNullPropertyNames(nctype);
-            BeanUtils.copyProperties(nctype, saveNcType,PropertyHelper.getNullPropertyNames(nctype));
+
             saveNcType.setRevDate(dateUtils.getCurrentDBDate());
             saveNcType.setTypeRev(typeRev + 1);
             NcTypeHist ncTypeHist = new NcTypeHist();
@@ -436,7 +436,7 @@ public class NcTypeDAO extends BaseDAO {
         return saveNcType;
     }
     
-    private NcType defaultNcType(){
+    public NcType defaultNcType(){
         NcType ncType = new NcType();
         //ncType.setNcTypePk((long 0); database autopopulates
         ncType.setTypeCode(null);

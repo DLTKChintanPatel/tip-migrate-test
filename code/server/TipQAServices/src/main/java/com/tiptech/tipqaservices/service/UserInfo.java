@@ -1,3 +1,4 @@
+// LINT_TAG 8F2049C30D0434F24F915284348FE0A07F2AC79DC675D30057A01298151C6F06
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,7 +9,6 @@ package com.tiptech.tipqaservices.service;
 import com.tiptech.tipqadatamodel.util.EnumTypes.APPLICATION_ID;
 import com.tiptech.tipqadatamodel.domain.AcSecurityGroup;
 import java.io.Serializable;
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;

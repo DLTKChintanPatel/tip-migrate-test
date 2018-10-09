@@ -1,4 +1,4 @@
-// LINT_TAG 6EB94490B522D6C941B16C00337B72E265D0CFC84741DAA19F890512518F1C17
+// LINT_TAG 637FE464FA3ECDF323CF6887E8C02734089C15EEFF03A097897664E7E34F741D
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -1942,12 +1942,22 @@ public class NonconformanceService {
     }
     public NcTypeObjectResponseDTO saveOrUpdateNcType(NcTypeSaveRequestDTO request)throws Exception{
         NcTypeObjectResponseDTO response = new NcTypeObjectResponseDTO();
-        if(request.isNewNcType()){
+        if(request.isNewNcType() && !request.isHistoryRecord() && !request.isUseHistory()){
             NcType dbNcType = ncTypeDAO.getNcType(request.getNcType().getTypeCode(), 0, request.getNcType().getBusinessUnit());
             if(!isNull(dbNcType)){
                 response.setMessage("NC_TYPE_EXIST");
             }
-//            NcTypeHist ncTypehist = ncTypeDAO.getLatestNcTypeHistForBu(request.getNcType().getTypeCode(), request.getNcType().getBusinessUnit());
+            else{
+                NcTypeHist ncTypehist = ncTypeDAO.getLatestNcTypeHistForBu(request.getNcType().getTypeCode(), request.getNcType().getBusinessUnit());
+                if(!isNull(ncTypehist)){
+                    response.setMessage("NC_TYPE_HIST_EXIST");
+                    response.setNcTypeHist(ncTypehist);
+                }
+            }
+        }
+        else if(request.isUseHistory()){
+            NcTypeHist ncTypehist = ncTypeDAO.getLatestNcTypeHistForBu(request.getNcType().getTypeCode(), request.getNcType().getBusinessUnit());
+            BeanUtils.copyProperties(ncTypehist, request.getNcType(), PropertyHelper.getNullPropertyNames(ncTypehist));
         }
         if(isNullorEmpty(response.getMessage())){
             if(request.getNcType().getIsCommentRevised().equals("T")){
