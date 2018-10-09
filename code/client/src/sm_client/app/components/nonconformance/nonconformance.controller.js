@@ -1,4 +1,4 @@
-// LINT_TAG 9F30544623BC02050639B6D3329376AAB7E7C3EC2FA4B24849238AAB7012464C
+// LINT_TAG A346DA2AEF23FB38466772634E91A8CDEDA3B7D3C48D0C32BA4829BF1414D8D2
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1847,7 +1847,7 @@ class NonconformanceController extends ComponentController {
             }
         }
 
-        if ( this.ncRecord.ncsn ) {
+        if ( this.ncRecord && this.ncRecord.ncsn ) {
             let params = {
                 "elementId": elementIdList,
                 "ncsn":  this.ncRecord.ncsn,

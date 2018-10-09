@@ -1,4 +1,4 @@
-// LINT_TAG D9CC76272C11CB947DBD7AD1528DEA52207067C831682A724E25A11B1A458349
+// LINT_TAG 816036DD584C5FD7069E2CAD64508217AC88834D9458185B0B8B8ECEDF55C2ED
 'use strict';
 
 class LoginIdDetailsService {
@@ -113,12 +113,17 @@ class LoginIdDetailsService {
             {            
                 alignment: 'center',
                 dataField: 'phone',
-                caption: lang.PHONE_NUMBER
+                caption: lang.OFFICE_PHONE_NUMBER
             },
             {            
                 alignment: 'center',
                 dataField: 'phoneExtension',
-                caption: lang.PHONE_EXTENSION
+                caption: lang.OFFICE_PHONE_EXTENSION
+            },
+            {            
+                alignment: 'center',
+                dataField: 'mobilePhone',
+                caption: lang.MOBILE_PHONE_NUMBER
             },
             {            
                 alignment: 'center',
@@ -201,7 +206,7 @@ class LoginIdDetailsService {
             {            
                 alignment: 'center',
                 dataField: 'personnelId',
-                caption: lang.PERSONEL_ID
+                caption: lang.PERSONNEL_ID
             },
             {            
                 alignment: 'center',

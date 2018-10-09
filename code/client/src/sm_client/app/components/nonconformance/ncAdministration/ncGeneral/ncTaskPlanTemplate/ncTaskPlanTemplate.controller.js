@@ -1,4 +1,4 @@
-// LINT_TAG 1A8F3C53326D5FEC508EDC3A9892E0DF20DA84C6BBF6B26A7FD6DC1EB2D35127
+// LINT_TAG 3AF01964CD19680430487E471627C4ACCF0B56A89C8D3A1B7D40D6B5B465E539
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -128,6 +128,7 @@ class NcTaskPlanTemplateController extends ComponentController {
     addTemplateNameData(){
         this.Scope.$broadcast('ADD_NEW_TEMPLATE');
         this.domain.disabledNavigationBar = true;
+        this.domain.addNewTemplate = true;
         this.navigateToResultTab();
     }
 

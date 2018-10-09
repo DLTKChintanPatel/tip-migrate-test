@@ -4,7 +4,7 @@
             <div style="border: 1px solid #e2e0e1; padding: 10px;">
                 <div class="row equal-margin">
                     <div class="col-sm-3 col-md-3 text-right">
-                        <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].LOGIN_ID}}">{{vm.vari[0].LOGIN_ID}}</label>    
+                        <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].LOGIN_ID}}" ng-disabled="vm.domain.isScreenReadOnly || !vm.domain.isCreatingNew">{{vm.vari[0].LOGIN_ID}}</label>    
                     </div>
                     <div class="col-sm-2 col-md-2" style="padding-left: 0;">
                         <input type="text" class="form-control" maxlength="8" ng-change="vm.loginIdDataChenged()" ng-model="vm.domain.currentSelectedLoginIdDetail.loginid" ng-disabled="vm.domain.isScreenReadOnly || !vm.domain.isCreatingNew">
@@ -40,16 +40,24 @@
                 </div>
                 <div class="row equal-margin">
                     <div class="col-sm-3 col-md-3 text-right">
-                        <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].PHONE_NUMBER}}">{{vm.vari[0].PHONE_NUMBER}}</label>
+                        <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].OFFICE_PHONE_NUMBER}}">{{vm.vari[0].OFFICE_PHONE_NUMBER}}</label>
                     </div>
                     <div class="col-sm-4 col-md-4" style="padding-left: 0;">
                         <input type="text" class="form-control" maxlength="25" ng-disabled="vm.domain.isScreenReadOnly" ng-change="vm.loginIdDataChenged()" ng-model="vm.domain.currentSelectedLoginIdDetail.phone">
                     </div>
                     <div class="col-sm-3 col-md-3 text-right">
-                        <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].PHONE_EXTENSION}}">{{vm.vari[0].PHONE_EXTENSION}}</label>
+                        <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].OFFICE_PHONE_EXTENSION}}">{{vm.vari[0].OFFICE_PHONE_EXTENSION}}</label>
                     </div>
                     <div class="col-sm-2 col-md-2" style="padding-left: 0;">
                         <input type="text" class="form-control" maxlength="10" ng-disabled="vm.domain.isScreenReadOnly" ng-change="vm.loginIdDataChenged()" ng-model="vm.domain.currentSelectedLoginIdDetail.phoneExtension">
+                    </div>
+                </div>
+                <div class="row equal-margin">
+                    <div class="col-sm-3 col-md-3 text-right">
+                        <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].MOBILE_PHONE_NUMBER}}">{{vm.vari[0].MOBILE_PHONE_NUMBER}}</label>
+                    </div>
+                    <div class="col-sm-4 col-md-4" style="padding-left: 0;">
+                        <input type="text" class="form-control" maxlength="20" ng-disabled="vm.domain.isScreenReadOnly" ng-change="vm.loginIdDataChenged()" ng-model="vm.domain.currentSelectedLoginIdDetail.mobilePhone">
                     </div>
                 </div>
                 <div class="row equal-margin">
@@ -250,7 +258,7 @@
         <div class="col-sm-12 col-md-12">
             <div style="border: 1px solid #e2e0e1; padding: 10px;">
                 <label class="wrap-lablel equal-margin" ng-attr-title="{{vm.vari[0].LOGIN_ID_COMMENTS}}">{{vm.vari[0].LOGIN_ID_COMMENTS}}</label>
-                <textarea id="" class="form-control" ng-disabled="vm.domain.isScreenReadOnly" ng-change="vm.commentTextUpdated()" rows="15" ng-model="vm.domain.currentSelectedLoginIdDetail.acIdsCommentText"></textarea>
+                <textarea id="" class="form-control" ng-disabled="vm.domain.isScreenReadOnly || !vm.domain.isCreatingNew" ng-change="vm.commentTextUpdated()" rows="15" ng-model="vm.domain.currentSelectedLoginIdDetail.acIdsCommentText"></textarea>
             </div>
         </div>
     </div>

@@ -1,4 +1,4 @@
-// LINT_TAG 174F72B9660D13CDBA83010BEF30C452EC6E60817315D1C82D1C909E0E6529D0
+// LINT_TAG C54F415E9560FFFC876B019A3BDB72112A018B27C86ED0EEE3132C5000E7D652
 'use strict';
 import $log from 'hlog';
 import ncTaskPlanTemplateController from '../ncTaskPlanTemplate.controller';
@@ -24,9 +24,12 @@ class ncTaskPlanTemplateResultController extends ncTaskPlanTemplateController {
             this.dataObject = this.domain.selectedTemplateName;
             this.dataObject.dateModified = this.frmtDateToDate(this.dataObject.dateModified);
         }
+        if (!this.domain.templateNameList) {
+            this.domain.templateNameList = [];
+        }
         if (this.domain.taskPlanTemplateNameData && this.domain.taskPlanTemplateNameData.length > 0) {
             this.templateTaskCodeGridData = this.domain.taskPlanTemplateNameData;
-        } else {
+        } else if(this.domain.selectedTemplateName) {
             this.loadTaskCodeTemplateData();
         }
         this.gridListContainer = 'gridListContainer';
@@ -49,26 +52,12 @@ class ncTaskPlanTemplateResultController extends ncTaskPlanTemplateController {
             self.taskPlanTypeList = self.ncTaskPlanTemplateResultService.getTaskPlanTypeList(this.vari[0]);
         });
 
-        $scope.$on('ADD_NEW_TEMPLATE', function (event, arg) {
-            self.domain.templateNameDataEdited = true;
-            self.domain.disabledNavigationBar = true;
-            self.curruntGridDataCopy = angular.copy(self.templateTaskCodeGridData);
-            self.curruntDataObjectCopy = angular.copy(self.dataObject);
-            self.currunTaskCodeNotesCopy = angular.copy(self.taskCodeNotes);
-            self.templateTaskCodeGridData = [];
-            self.dataObject = {};
-            self.taskCodeNotes = "";
-            self.disabledLowerDataField = true;
-            self.disabledUpperDataField = false;
-            self.dataObject.whoModified = self.userData.loginId;
-            self.dataObject.dateModified = new Date();
+        $scope.$on('ADD_NEW_TEMPLATE', (event, arg) => {
+            this.addNewTemplate();
         });
 
         $scope.$on('SAVE_NEW_TEMPLATE', function (event, arg) {
             self.saveTaskPlanUpperData();
-            self.disabledLowerDataField = false;
-            self.disabledUpperDataField = true;
-            self.domain.disabledNavigationBar = false;
         });
 
         $scope.$on('CANCEL_NEW_TEMPLATE', function (event, arg) {
@@ -135,6 +124,27 @@ class ncTaskPlanTemplateResultController extends ncTaskPlanTemplateController {
                 self.springlogout();
             }
         });
+
+        if(this.domain.addNewTemplate) {
+            this.domain.addNewTemplate = false;
+            this.addNewTemplate();
+        }
+    }
+
+    addNewTemplate() {
+        this.domain.templateNameDataEdited = true;
+        this.domain.disabledNavigationBar = true;
+        this.curruntGridDataCopy = angular.copy(this.templateTaskCodeGridData);
+        this.curruntDataObjectCopy = angular.copy(this.dataObject);
+        this.currunTaskCodeNotesCopy = angular.copy(this.taskCodeNotes);
+        this.templateTaskCodeGridData = [];
+        this.dataObject = {};
+        this.taskCodeNotes = "";
+        this.disabledLowerDataField = true;
+        this.disabledUpperDataField = false;
+        this.dataObject.whoModified = this.userData.loginId;
+        this.dateModified = new Date();
+        this.dataObject.dateModified = this.dateToFrmtDate(this.dateModified);
     }
 
     updateTemplateDesc() {
@@ -160,12 +170,45 @@ class ncTaskPlanTemplateResultController extends ncTaskPlanTemplateController {
             .then(data => {
                 $log.info('saveTaskPlanUpperData: ', data);
                 if (data.data.message) {
-                    this.warningMessage = data.data.message;
+                    this.warningMessage = this.vari[0][data.data.message] ? this.vari[0][data.data.message] : data.data.message;
                     angular.element('#taskCodeDataWarningModal').modal('show');
-                }
-                else {
-                    this.domain.templateNameList = data.data.templateNameList;
+                } else if (data.data.templateNameList) {
+                    this.disabledLowerDataField = false;
+                    this.disabledUpperDataField = true;
+                    this.domain.disabledNavigationBar = false;
                     this.domain.templateNameDataEdited = false;
+                    let found = false;
+                    for(let i = 0; i < this.domain.templateNameList.length; i++) {
+                        let row = this.domain.templateNameList[i];
+                        if(row.templateName === this.dataObject.templateName && row.businessUnit === this.userData.businessUnit) {
+                            for(let j = 0; j < data.data.templateNameList.length; j++) {
+                                let savedRow = data.data.templateNameList[j];
+                                if(savedRow.templateName === this.dataObject.templateName && savedRow.businessUnit === this.userData.businessUnit) {
+                                    this.domain.templateNameList[i] = savedRow;
+                                    this.dataObject = savedRow;
+                                    this.domain.selectedTemplateName = savedRow;
+                                    this.dateModified = this.frmtDateToDate(this.dataObject.dateModified);
+                                    this.domain.selectedTemplateNameIndex = i;
+                                    found = true;
+                                    break;
+                                }
+                            }
+                            break;
+                        }
+                    }
+                    if(!found) {
+                        for (let j = 0; j < data.data.templateNameList.length; j++) {
+                            let savedRow = data.data.templateNameList[j];
+                            if (savedRow.templateName === this.dataObject.templateName && savedRow.businessUnit === this.userData.businessUnit) {
+                                this.domain.templateNameList.push(savedRow);
+                                this.dataObject = savedRow;
+                                this.domain.selectedTemplateName = savedRow;
+                                this.dateModified = this.frmtDateToDate(this.dataObject.dateModified);
+                                this.domain.selectedTemplateNameIndex = this.domain.templateNameList.length - 1;
+                                break;
+                            }
+                        }
+                    }
                 }
             });
     }
@@ -182,41 +225,57 @@ class ncTaskPlanTemplateResultController extends ncTaskPlanTemplateController {
             "templateUlsn": this.domain.selectedTemplateName.templateUlsn
         };
         this.dataService.deleteTaskPlanUpperData(params).then(data => {
-        });
-        this.templateTaskCodeGridData.splice(this.selectedTaskCodeIndex, 1);
-        if (this.templateTaskCodeGridData.length > 0) {
-            if (this.selectedTaskCodeIndex == 0) {
-                this.selectedTaskCode = this.templateTaskCodeGridData[this.selectedTaskCodeIndex];
-            } else {
-                this.selectedTaskCodeIndex--;
-                this.newRec = this.selectedTaskCodeIndex;
-                this.selectedTaskCode = this.templateTaskCodeGridData[this.selectedTaskCodeIndex];
+            for (let i = 0; i < this.domain.templateNameList.length; i++) {
+                if (this.dataObject.templateName === this.domain.templateNameList[i].templateName) {
+                    this.domain.templateNameList.splice(i, 1);
+                    if (i === 0) {
+                        this.domain.selectedTemplateNameIndex = 0;
+                    } else {
+                        this.domain.selectedTemplateNameIndex = i - 1;
+                    }
+                    if (this.domain.templateNameList.length > 0) {
+                        this.domain.selectedTemplateName = this.domain.templateNameList[this.domain.selectedTemplateNameIndex];
+                        this.dataObject = this.domain.selectedTemplateName;
+                        this.dateModified = this.frmtDateToDate(this.domain.selectedTemplateName.dateModified);
+                        this.loadTaskCodeTemplateData();
+                    } else {
+                        this.domain.selectedTemplateName = {};
+                        this.dataObject = this.domain.selectedTemplateName;
+                        this.dateModified = null;
+                        this.domain.taskPlanTemplateNameData = [];
+                        this.templateTaskCodeGridData = [];
+                    }
+                    this.domain.disabledNavigationBar = false;
+                    break;
+                }
             }
-            this.domain.selectedTemplateName.templateUlsn = this.selectedTaskCode.templateUlsn;
-            this.loadTaskCodeTemplateData();
-            this.domain.disabledNavigationBar = false;
-        }
+        });
         this.DeleteTaskCodeUpperData = false;
     }
 
     loadTaskCodeTemplateData() {
-        let params = {
-            businessUnit: this.userData.businessUnit,
-            templateUlsn: this.domain.selectedTemplateName.templateUlsn
+        if(this.domain.selectedTemplateName) {
+            let params = {
+                businessUnit: this.userData.businessUnit,
+                templateUlsn: this.domain.selectedTemplateName.templateUlsn
+            }
+            this.dataService.getNcTaskPlanTemplateNameData(params)
+                .then(data => {
+                    $log.info('getNcTaskPlanTemplateNameData: ', data);
+                    if (data.data.message) {
+                        this.warningMessage = data.data.message;
+                        angular.element('#taskCodeDataWarningModal').modal('show');
+                    }
+                    else {
+                        this.domain.taskPlanTemplateNameData = data.data.taskPlanTemplateNameData;
+                        this.templateTaskCodeGridData = data.data.taskPlanTemplateNameData;
+                        getGridInstance(this.gridListContainer).refresh();
+                    }
+                });
+        } else {
+            this.domain.taskPlanTemplateNameData = [];
+            this.templateTaskCodeGridData = [];
         }
-        this.dataService.getNcTaskPlanTemplateNameData(params)
-            .then(data => {
-                $log.info('getNcTaskPlanTemplateNameData: ', data);
-                if (data.data.message) {
-                    this.warningMessage = data.data.message;
-                    angular.element('#taskCodeDataWarningModal').modal('show');
-                }
-                else {
-                    this.domain.taskPlanTemplateNameData = data.data.taskPlanTemplateNameData;
-                    this.templateTaskCodeGridData = data.data.taskPlanTemplateNameData;
-                    getGridInstance(this.gridListContainer).refresh();
-                }
-            });
     }
 
     addTaskCodeData() {
@@ -419,13 +478,20 @@ class ncTaskPlanTemplateResultController extends ncTaskPlanTemplateController {
             });
         };
 
+        gridConfig.onRowUpdating = (e) => {
+            if(e.oldData.taskCode !== e.newData.taskCode) {
+                e.newData.taskCode = e.newData.taskCode.toUpperCase();
+            }
+        }
+
         gridConfig.onEditorPreparing = (e) => {
             $log.info('onEditorPreparing', e);
 
             if (e.dataField == "taskCode") {
+                e.editorElement.addClass( "uppercase" );
                 e.editorOptions.onValueChanged = function (args) {
                     $log.info('onValueChanged', args);
-                    e.row.data.taskCode = args.value;
+                    e.row.data.taskCode = args.value ? args.value.toUpperCase() : null;
                     self.taskCodeDataEdited = true;
                 };
             }

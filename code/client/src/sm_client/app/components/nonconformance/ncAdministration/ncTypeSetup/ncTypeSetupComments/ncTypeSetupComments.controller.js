@@ -25,18 +25,21 @@ class ncTypeSetupCommentsController extends ncTypeSetupController {
         $scope.$on( 'RECORD_CHANGED', function ( event, arg ) {
             self.commentAttachmentSetting.attachmentGrp = 0;
             self.domain.ncType.isAttachmentModified = "F";
+            self.domain.ncType.isCommentRevised = "F";
             self.loadCommentData(self.domain.ncType);
         } );
 
         $scope.$on( 'CANCEL_DATA', function ( event, arg ) {
             self.commentAttachmentSetting.attachmentGrp = 0;
             self.domain.ncType.isAttachmentModified = "F";
+            self.domain.ncType.isCommentRevised = "F";
             self.loadCommentData(self.domain.ncType);
         } );
 
         $scope.$on( 'SAVE_DATA', function ( event, arg ) {
             self.commentAttachmentSetting.attachmentGrp = 0;
             self.domain.ncType.isAttachmentModified = "F";
+            self.domain.ncType.isCommentRevised = "F";
             self.loadCommentData(self.domain.ncType);
         } );
     }
@@ -91,12 +94,13 @@ class ncTypeSetupCommentsController extends ncTypeSetupController {
 
     commentAttachmentSaveEvent(attachmentGrp){
         this.domain.ncType.attachmentGrp = attachmentGrp;
-        this.domain.ncType.isAttachmentModified = "F";
+        this.domain.ncType.isAttachmentModified = "T";
         this.dataModified();
     }
 
     commentChanged(){
         this.domain.ncType.commentText = this.commentsForType;
+        this.domain.ncType.isCommentRevised = "T"
         this.dataModified()
     }
 

@@ -1,9 +1,11 @@
-// LINT_TAG 1BF7103328A9B18E7FC0A126C12672028C742597F4CCCD89B3A7936901B05630
+// LINT_TAG A6AF230473914A5479C14B5076E4D5EF4AE35AC7C898427B3E8FB46F847E203C
 'use strict';
 
 class loginIdSupplierAccessService {
     constructor ( dataService ) {
         this.dataService = dataService;
+        this.userData = this.dataService.getUser().getUserData();
+        this.activateBySiteCode = this.userData.businessUnitObj.activateSupplierBySiteCode == 'T';
     }
 
     getListGridColumns(lang){
@@ -29,12 +31,6 @@ class loginIdSupplierAccessService {
             },
             {
                 alignment: 'center',
-                dataField: 'siteCode',
-                caption: lang.SITE_CODE,
-                allowEditing: false
-            },
-            {
-                alignment: 'center',
                 dataField: 'whoModified',
                 caption: lang.REVISED_BY,
                 allowEditing: false
@@ -47,6 +43,7 @@ class loginIdSupplierAccessService {
                 calculateCellValue: data => this.dateToFrmtDate(data.dateModified)
             }
         ];
+
         return columns;
     }
 
@@ -72,11 +69,6 @@ class loginIdSupplierAccessService {
                 alignment: 'center',
                 dataField: 'supplierName',
                 caption: lang.SUPPLIER_NAME
-            },
-            {
-                alignment: 'center',
-                dataField: 'siteCode',
-                caption: lang.SITE_CODE
             },
             {
                 alignment: 'center',
@@ -109,11 +101,6 @@ class loginIdSupplierAccessService {
                 alignment: 'center',
                 dataField: 'supplierName',
                 caption: lang.SUPPLIER_NAME
-            },
-            {
-                alignment: 'center',
-                dataField: 'siteCode',
-                caption: lang.SITE_CODE
             }
         ];
 

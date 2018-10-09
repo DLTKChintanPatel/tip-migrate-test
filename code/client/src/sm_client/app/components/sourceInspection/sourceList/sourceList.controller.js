@@ -1,3 +1,4 @@
+// LINT_TAG E71B34F7636D201B83879264BF94C1C5765650FF91483143E2DF607C65C600F1
 'use strict';
 import $log from 'hlog';
 import SourceInspectionController from '../sourceInspection.controller';
@@ -18,7 +19,7 @@ class SourceListController extends SourceInspectionController {
         this.currentPageNumber = 0;
         this.samePage = true;
         this.queryButton = false;
-        this.pivotGridConfig =  null;
+        this.pivotGridConfig = null;
         this.sourceListGenericName = this.enums.SOURCE_INSPECTION_LIST_GENERIC_NAME;
         this.parentScope = $scope.$parent.$parent.vm;
         this.mapSource = new DevExpress.data.DataSource({
@@ -75,27 +76,28 @@ class SourceListController extends SourceInspectionController {
 
     listGridConfig() {
         var self = this;
-        let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
-        gridConfig['columns'] = this.sourceListService.getListGridColumns(this.vari[0]);
-        gridConfig['editing'] = {
+        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
+        gridConfig.columns = this.sourceListService.getListGridColumns(this.vari[0]);
+        this.baseColumnCount = gridConfig.columns.length;
+        gridConfig.editing = {
             mode: 'row'
         }
-        gridConfig['paging'] = {
+        gridConfig.paging = {
             pageSize: 10,
             pageIndex: 0
         }
-        gridConfig['bindingOptions'] = {
+        gridConfig.bindingOptions = {
             dataSource: 'vm.results',
             'editing.allowUpdating': false,
             'editing.allowDeleting': 'vm.gridcanedit',
             'editing.allowAdding': 'vm.gridcanedit',
         }
-        gridConfig['columnAutoWidth'] = true;
-        gridConfig['wordWrapEnabled'] = true;
-        gridConfig['onSelectionChanged'] = (e) => {
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+        gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
         }
-        gridConfig['onRowClick'] = (e) => {
+        gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
 
             let defer = this.getSiIdentification(e.data, true);
@@ -113,14 +115,14 @@ class SourceListController extends SourceInspectionController {
                 }
             });
         }
-        gridConfig['onRowRemoving'] = (e) => {
+        gridConfig.onRowRemoving = (e) => {
             $log.info('onRowRemoving', e);
         }
-        gridConfig['onInitNewRow'] = (e) => {
+        gridConfig.onInitNewRow = (e) => {
             $log.info('onInitNewRow', e);
         }
-        let superOnContentReady = gridConfig['onContentReady'];
-        gridConfig['onContentReady'] = ( e ) => {
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
             superOnContentReady(e); 
             var dataGrid = getGridInstance(self.sourceListGridContainer);
@@ -173,8 +175,8 @@ class SourceListController extends SourceInspectionController {
             }
         }
 
-        gridConfig['stateStoring'] = initGridStateStoring(this, this.sourceListGridContainer, this.sourceListGenericName);
-        gridConfig['onToolbarPreparing'] = (e) => {
+        gridConfig.stateStoring = initGridStateStoring(this, this.sourceListGridContainer, this.sourceListGenericName);
+        gridConfig.onToolbarPreparing = (e) => {
             getToolBarConfig(e, this, this.sourceListGridContainer, this.sourceListGenericName, this.gridConfigList, this.vari[0], this.queryButton);
             let mr = {
                 location: "after",
@@ -182,7 +184,7 @@ class SourceListController extends SourceInspectionController {
                 options: {
                     hint: self.vari[0].REFRESH,
                     icon: "refresh",
-                    onClick: function (e) {
+                    onClick: function () {
                         self.refreshData();
                     }
                 }
@@ -197,6 +199,32 @@ class SourceListController extends SourceInspectionController {
         return gridConfig;
     }
 
+    clearGridColumnsToBase(dataGrid) {
+        if ( this.sourceListGridConfig && this.sourceListGridConfig.columns ) {
+            for ( let i = (this.sourceListGridConfig.columns.length -1) ; i >= this.baseColumnCount ; i-- ) {
+                dataGrid.deleteColumn(i);
+            }
+        }
+    }
+    
+    buildAdditionalGridColumns(self) {
+        let dataGrid = getGridInstance( self.sourceListGridContainer );
+        self.clearGridColumnsToBase(dataGrid);
+    
+        let addon = [];
+        if ( self.siListGridData && self.siListGridData[0] && self.siListGridData[0].additionalFields ) {
+            addon = self.siListGridData[0].additionalFields;
+        }
+        for ( let i = 0; i < addon.length; i++ ) {
+            let field = "additionalFields[" + i + "].customValue";
+            let display = self.vari[0][addon[i].displayName];
+            dataGrid.addColumn({
+                "alignment": 'center',
+                "dataField": field,
+                "caption":   display
+            });
+        }
+    }
 
     loadSIListGrid(params) {
         this.domain.currentSiRecordIndex = 0;
@@ -205,9 +233,12 @@ class SourceListController extends SourceInspectionController {
             .then(data => {
                 $log.info('Received: ', data);
                 if (data.data.message) {
-                    this.$state.go('error', { data: data.data.message });
+                    this.warningMessage = this.getVariMessage(data.data.message);
+                    angular.element("#warnMess").modal('show'); 
+                    //this.$state.go('error', { data: data.data.message });
                 }else{
                     this.siListGridData = data.data.siRecords;
+                    this.buildAdditionalGridColumns(this);
                     this.pivotGridConfig = updatePivotGridConfig(this.siListGridData);
                     this.riPwadmin = data.data.riPwadmin;
                     this.domain.setSIAuth(this.riPwadmin);

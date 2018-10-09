@@ -1,4 +1,4 @@
-// LINT_TAG 990D2686CE7B41531B66C417893A964455D7744E03657F92834E5EAAB4F5E6A
+// LINT_TAG BDC7D51AACCCFA609B80F8E25BAA7A8486840919ABCB8BAA895E08854ECD532D
 'use strict';
 import $log from 'hlog';
 import projectToNcrApprovalRelationController from '../projectToNcrApprovalRelation.controller';
@@ -23,9 +23,9 @@ class projectToNcrApprovalRelationResultController extends projectToNcrApprovalR
         this.gridListContainer = 'gridListContainer';
         this.gridListConfig = this.getListGridConfigs();
 
-        if (this.domain.projectNcrApprovalData.length > 0) {
+        if (this.domain.projectNcrApprovalData && this.domain.projectNcrApprovalData.length > 0) {
             this.projectToNcrApprovalRelationGridData = this.domain.projectNcrApprovalData;
-        }else{
+        } else if (this.domain.selectedProject) {
             this.loadProjectToNcrApprovalData();
         }
 

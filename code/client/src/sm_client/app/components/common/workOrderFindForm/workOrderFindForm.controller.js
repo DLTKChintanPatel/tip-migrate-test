@@ -1,4 +1,4 @@
-// LINT_TAG 8A3C06FFE658D2D713F7273025C5EEC52C485BC1C6E88242CFA1D982A8F46B31
+// LINT_TAG 9557952DF660014664974F0A8D82A5A98604E6B2D09AC4BC339C54936590EF32
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -308,7 +308,7 @@ class WorkOrderFindFormController extends ComponentController {
     }
 
     drilldownWorkSupervisor(index) {
-        let datagrid = getGridInstance(this.gridContainer);
+        let datagrid = getGridInstance(this.workOrderListGridContainer);
         let key = datagrid.getKeyByRowIndex(index);
         if (key) {
             datagrid.byKey(key).then(data => {
@@ -322,7 +322,7 @@ class WorkOrderFindFormController extends ComponentController {
     }
 
     drilldownPlanner(index) {
-        let datagrid = getGridInstance(this.gridContainer);
+        let datagrid = getGridInstance(this.workOrderListGridContainer);
         let key = datagrid.getKeyByRowIndex(index);
         if (key) {
             datagrid.byKey(key).then(data => {

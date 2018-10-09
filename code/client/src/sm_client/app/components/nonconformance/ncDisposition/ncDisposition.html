@@ -1,5 +1,5 @@
 <div role="tabpanel" class="tab-pane active" id="tab_identification" style="margin-bottom: 100px">
-    <div id="NCDispositionId" class="white-bk" ng-if="!vm.useDispositionManager">
+    <div id="NCDispositionId" class="white-bk" ng-show="!vm.useDispositionManager">
         <div class="row">
             <div class="col-sm-4">
                 <button class="btn btn-default" ng-click="vm.clickFirst()">
@@ -81,7 +81,7 @@
                 <button class="btn btn-default btn-sm" type="submit" data-toggle="modal" data-target="#addDisposition" ng-click="vm.addDispositionButtonClick()" ng-disabled="vm.ncRecord.ncStatus !== 'WD' || !vm.domain.userHasEditAccess">{{vm.vari[0].ADD_DISPOSITION}}</button>
             </div>
         </div>
-        <br>
+        <br/>
         <div class="row">
             <div class="col-sm-7">
                 <tipgrid gridcontainer="vm.dispositionManagerGridContainer" gridconfig="vm.dispositionManagerGridConfig" results="vm.ncDispositionManagerData"></tipgrid>
@@ -137,7 +137,6 @@
                 </div>
             </div>
         </div>
-    </div>
     </div>
 </div>
 

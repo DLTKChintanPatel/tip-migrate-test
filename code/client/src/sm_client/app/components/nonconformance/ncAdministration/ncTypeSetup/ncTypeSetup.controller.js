@@ -33,24 +33,8 @@ class NcTypeSetupController extends ComponentController {
                 this.springlogout();
             }
         } );
-        
-        // $scope.$on( 'RECORD_CHANGED', function ( event, arg ) {
-        //     self.loadData();
-        // } );
-        // $scope.$on( 'SAVE_DATA', function ( event, arg ) {
-        //     self.addCustomElement();
-        // } );
-        // $scope.$on( 'CANCEL_DATA', function ( event, arg ) {
-        //     self.cancelChanges();
-        // } );
-        // $scope.$on( 'CREATE_SEGMENT', function ( event, arg ) {
-        //     self.initNew();
-        // } );
-        // $scope.$on( 'DELETE_SEGMENT', function ( event, arg ) {
-        //     self.deleteCustomElement();
-        // } );
 
-        //this.getNcProcessReportTypeList();
+        this.getNcProcessReportTypeList();
     }
 
     // save data
@@ -60,6 +44,7 @@ class NcTypeSetupController extends ComponentController {
         ncTypeReq.typeCode = this.domain.ncType.typeCode;
         ncTypeReq.typeRev = this.domain.ncType.typeRev;
         ncTypeReq.businessUnit = this.domain.ncType.businessUnit;
+        this.setCommentTextInReqObj(ncTypeReq)
         // this.ncscope.$broadcast('SAVE_DATA');
         for(var prop in this.domain.ncType){
             if(this.domain.ncType[prop] != this.domain.originalNcType[prop] ){
@@ -71,13 +56,21 @@ class NcTypeSetupController extends ComponentController {
             newNcType: ncTypeReq.ncTypePk? false: true
         }
         this.dataService.saveOrUpdateNcType(params).then(data =>{
-            if(data.data.message){
+            if(data.data.message == "NC_TYPE_EXIST"){
+                this.warningMessage = this.vari[0][data.data.message];
+                angular.element("#parentWarningMess").modal("show")
+            }
+            else if(data.data.message){
                 this.warningMessage = data.data.message;
                 angular.element("#parentWarningMess").modal("show")
             }
             else{
                 if(data.data.ncType){
                     this.domain.ncType = data.data.ncType;
+                    this.domain.ncType.isCommentRevised = "F";
+                    this.domain.ncType.isAttachmentModified = "F";
+                    this.domain.ncType.commentText ="";
+                    this.domain.originalNcType = angular.copy(this.domain.ncType);
                     if ( !params.newNcType ) {
                         this.domain.ncTypeListGridData[this.domain.currentRecordIndex] = data.data.ncType;
                     } else {
@@ -230,6 +223,29 @@ class NcTypeSetupController extends ComponentController {
         else{
             this.domain.screenIsViewOnly = false;
             return false;
+        }
+    }
+
+    removeHeadAndBodyTagsFromHTML ( memoText ) {
+        if(memoText){
+            let htmlText = memoText;
+            $log.info( 'Original text :' + htmlText );
+            let wrapped = $( "<div>" + htmlText + "</div>" );
+            wrapped.find( "meta" ).remove();
+            wrapped.find( "title" ).remove();
+            memoText = wrapped.html();
+            $log.info( 'Modified text with Head and Body removed :' + memoText );
+            return memoText;
+        }
+        else{
+            return memoText;
+        }
+    }
+
+    setCommentTextInReqObj(ncTypeReq){
+        ncTypeReq.isCommentRevised = this.domain.ncType.isCommentRevised;
+        if(this.domain.ncType && this.domain.ncType.isCommentRevised == "T"){
+            ncTypeReq.commentText = this.removeHeadAndBodyTagsFromHTML(this.domain.ncType.commentText);
         }
     }
 }
