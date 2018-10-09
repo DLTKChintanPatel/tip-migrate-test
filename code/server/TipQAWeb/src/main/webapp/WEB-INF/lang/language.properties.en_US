@@ -5084,7 +5084,6 @@ DATA_EXISTS = Data Exists
 SELECT_MORE_THAN_ONE_RECORDS = You must select multiple records to do a Mass Update
 FIND_BIN_LOCATION = Find Bin Location Code
 ENTER_ROUTE_NUMBER = Enter Route Number
-
 FAVORITES = Favorites
 ACCESS_CONTROL = Access Control
 COMPLAINT_HANDLING = Complaint Handling
@@ -5432,3 +5431,5 @@ EMAIL_RECIPIENT = Email Recipient
 PRINT_PART_COST = Print Part Cost
 SHOW_ATTENTION_LINE = Show Attention Line
 SHOW_CLOSING = Show Closing
+APPLIES_TO_WA = Applies to WA
+APPLIES_TO_POPUP = Applies to Popup
