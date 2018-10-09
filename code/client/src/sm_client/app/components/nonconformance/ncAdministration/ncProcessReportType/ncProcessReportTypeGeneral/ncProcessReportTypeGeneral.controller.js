@@ -1,4 +1,4 @@
-// LINT_TAG 722CA7CD495F5117F22447CA83AD6277B456426F0E905B1931FF2188D538ACEE
+// LINT_TAG 802B402DD5FF87F64BE7903DFB8494BDC5F51E10D85D7E851587ECA05BA3A0C2
 'use strict';
 import ncProcessReportTypeController from '../ncProcessReportType.controller';
 
@@ -88,6 +88,7 @@ class ncProcessReportTypeGeneralController extends ncProcessReportTypeController
             defaultPopupCheckbox: "F",
             excludeProcessingDates: "F",
             groupReportBy: "S",
+            ncRptIntExt: "I",
             ncEnableSupEmailDest: "F",
             printTaskPlanEnd: "F",
             reportIdType: "F",
