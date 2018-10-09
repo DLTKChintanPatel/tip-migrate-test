@@ -1,4 +1,4 @@
-// LINT_TAG 555634AD7E017D840F1B41B6E19C2D87072B87E5D525CDCC58A5CB1C51905788
+// LINT_TAG 64C6EA69CE5E0841DA22758394F0E4EDDD547200B9E45761EEFF54D4CCA5B4FA
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -3005,9 +3005,6 @@ class AppController extends ComponentController {
                                 ]
                             }
                         ]
-                    },
-                    {
-                        "menuName": "TBD" //TODO: need to cahange as lang.Server_Menu_Key_Name
                     }
                 ]
             }
