@@ -6,6 +6,7 @@
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.domain.NcType;
+import com.tiptech.tipqadatamodel.domain.NcTypeHist;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 
 /**
@@ -14,6 +15,7 @@ import com.tiptech.tipqadatamodel.dto.BaseDTO;
  */
 public class NcTypeObjectResponseDTO extends BaseDTO{
     NcType ncType;
+    NcTypeHist ncTypeHist;
 
     public NcType getNcType() {
         return ncType;
@@ -22,5 +24,15 @@ public class NcTypeObjectResponseDTO extends BaseDTO{
     public void setNcType(NcType ncType) {
         this.ncType = ncType;
     }
+
+    public NcTypeHist getNcTypeHist() {
+        return ncTypeHist;
+    }
+
+    public void setNcTypeHist(NcTypeHist ncTypeHist) {
+        this.ncTypeHist = ncTypeHist;
+    }
+    
+    
     
 }

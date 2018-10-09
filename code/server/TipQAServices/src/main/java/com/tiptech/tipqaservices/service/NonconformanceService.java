@@ -1938,12 +1938,22 @@ public class NonconformanceService {
     }
     public NcTypeObjectResponseDTO saveOrUpdateNcType(NcTypeSaveRequestDTO request)throws Exception{
         NcTypeObjectResponseDTO response = new NcTypeObjectResponseDTO();
-        if(request.isNewNcType()){
+        if(request.isNewNcType() && !request.isHistoryRecord() && !request.isUseHistory()){
             NcType dbNcType = ncTypeDAO.getNcType(request.getNcType().getTypeCode(), 0, request.getNcType().getBusinessUnit());
             if(!isNull(dbNcType)){
                 response.setMessage("NC_TYPE_EXIST");
             }
-//            NcTypeHist ncTypehist = ncTypeDAO.getLatestNcTypeHistForBu(request.getNcType().getTypeCode(), request.getNcType().getBusinessUnit());
+            else{
+                NcTypeHist ncTypehist = ncTypeDAO.getLatestNcTypeHistForBu(request.getNcType().getTypeCode(), request.getNcType().getBusinessUnit());
+                if(!isNull(ncTypehist)){
+                    response.setMessage("NC_TYPE_HIST_EXIST");
+                    response.setNcTypeHist(ncTypehist);
+                }
+            }
+        }
+        else if(request.isUseHistory()){
+            NcTypeHist ncTypehist = ncTypeDAO.getLatestNcTypeHistForBu(request.getNcType().getTypeCode(), request.getNcType().getBusinessUnit());
+            BeanUtils.copyProperties(ncTypehist, request.getNcType(), PropertyHelper.getNullPropertyNames(ncTypehist));
         }
         if(isNullorEmpty(response.getMessage())){
             if(request.getNcType().getIsCommentRevised().equals("T")){

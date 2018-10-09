@@ -14,6 +14,8 @@ import com.tiptech.tipqadatamodel.dto.BaseDTO;
  */
 public class NcTypeSaveRequestDTO extends BaseDTO {
     boolean newNcType;
+    boolean historyRecord;
+    boolean useHistory;
     NcType ncType;
 
     public boolean isNewNcType() {
@@ -23,6 +25,24 @@ public class NcTypeSaveRequestDTO extends BaseDTO {
     public void setNewNcType(boolean newNcType) {
         this.newNcType = newNcType;
     }
+
+    public boolean isHistoryRecord() {
+        return historyRecord;
+    }
+
+    public void setHistoryRecord(boolean historyRecord) {
+        this.historyRecord = historyRecord;
+    }
+
+    public boolean isUseHistory() {
+        return useHistory;
+    }
+
+    public void setUseHistory(boolean useHistory) {
+        this.useHistory = useHistory;
+    }
+    
+    
 
     public NcType getNcType() {
         return ncType;
