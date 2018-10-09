@@ -1,4 +1,4 @@
-// LINT_TAG 26BE089C237B61BF3D63BA43F0CDCE0000153EAF08CA4877E00F4E208202A6AA
+// LINT_TAG 2AA1EDAA1B2D549F7DE1B683743222B7E286FE146DE861BDDFC61D23953995D4
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -42,7 +42,8 @@ class ncDispositionController extends NonconformanceController {
         if ( this.$state.current.name.includes('nctypesetupuiconfig') ) {
             this.isFromNcUIConfig = true;
             this.domain.clear();
-            this.domain.setNcType( nctypesetupdomain.ncType );
+            this.nctypesetupdomain = nctypesetupdomain;
+            this.domain.setNcType( this.nctypesetupdomain.ncType );
         }
         this.defaultContacts = [];
         this.traceGridData = [];
@@ -1946,31 +1947,35 @@ class ncDispositionController extends NonconformanceController {
 
     /** Save UI layout configuration into the database */
     saveConfiguration () {
-        this.updateRecordsToElementsRelation();
-        let ncType = this.ncType.typeCode;
-        let typeRev = this.ncType.typeRev;
-        let generalView = this.getViewWithoutDataSources( this.generalView );
-        let standardView = this.getViewWithoutDataSources( this.standardView );
-        let NCDrawerView = this.getViewWithoutDataSources( this.NCDrawerView );
+        this.saveNcType().then( success => {
+            if(success) {
+                this.updateRecordsToElementsRelation();
+                let ncType = this.ncType.typeCode;
+                let typeRev = this.ncType.typeRev;
+                let generalView = this.getViewWithoutDataSources( this.generalView );
+                let standardView = this.getViewWithoutDataSources( this.standardView );
+                let NCDrawerView = this.getViewWithoutDataSources( this.NCDrawerView );
 
-        let uiLayout = { "generalView": generalView, "standardView": standardView, "NCDrawerView": NCDrawerView };
-        let uiLayoutString = angular.toJson( uiLayout ); //Angular toJson strips out any $$ properties.
+                let uiLayout = { "generalView": generalView, "standardView": standardView, "NCDrawerView": NCDrawerView };
+                let uiLayoutString = angular.toJson( uiLayout ); //Angular toJson strips out any $$ properties.
 
-        let params = {
-            "loginId":      this.userData.loginId,
-            "screenName":   this.name,
-            "typeCode":     ncType,
-            "typeRev":      typeRev,
-            "businessUnit": this.userData.businessUnit,
-            "layoutObject": uiLayoutString
-        };
-        $log.info( "UI Layout save obj:", params );
-        super.saveUILayout( params ).then( result => {
-            if ( result.message ) {
-                this.warningMessage = this.vari[0].ERROR_SAVING_UI_LAYOUT + result.message;
-                angular.element( '#warningMessNcDisp' ).modal( 'show' );
+                let params = {
+                    "loginId":      this.userData.loginId,
+                    "screenName":   this.name,
+                    "typeCode":     ncType,
+                    "typeRev":      typeRev,
+                    "businessUnit": this.userData.businessUnit,
+                    "layoutObject": uiLayoutString
+                };
+                $log.info( "UI Layout save obj:", params );
+                super.saveUILayout( params ).then( result => {
+                    if ( result.message ) {
+                        this.warningMessage = this.vari[0].ERROR_SAVING_UI_LAYOUT + result.message;
+                        angular.element( '#warningMessNcDisp' ).modal( 'show' );
+                    }
+                } );
             }
-        } );
+        });
     }
 
     allocatedDeallocate () {

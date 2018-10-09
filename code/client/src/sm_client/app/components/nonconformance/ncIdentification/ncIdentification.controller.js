@@ -1,4 +1,4 @@
-// LINT_TAG 6FA8F0F4474F903864FD756E348819F2292A7B574F5425D2DC839FDA8E5EC3EC
+// LINT_TAG E608B4057A20D100C8672BB615059E0A3D59FADA59A50C97404D4C065967F981
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -66,8 +66,8 @@ class NcIdentificationController extends NonconformanceController {
         if ( this.$state.current.name.includes('nctypesetupuiconfig') ) {
             this.isFromNcUIConfig = true;
             this.domain.clear();
-            this.domain.setNcType( nctypesetupdomain.ncType );
             this.nctypesetupdomain = nctypesetupdomain;
+            this.domain.setNcType( this.nctypesetupdomain.ncType );
         }
         this.isTraceBySerialDisabled = false;
         this.isTraceByLotDateHeatDisabled = false;
@@ -2519,33 +2519,39 @@ class NcIdentificationController extends NonconformanceController {
 
     /** Save UI layout configuration into the database */
     saveConfiguration () {
-        this.updateRecordsToElementsRelation();
-        let ncType = this.ncType.typeCode;
-        let typeRev = this.ncType.typeRev;
-        let criticalView = this.getViewWithoutDataSources( this.criticalView );
-        let quantityView = this.getViewWithoutDataSources( this.quantityView );
-        let standardView = this.getViewWithoutDataSources( this.standardView );
-        let partView = this.getViewWithoutDataSources( this.partView );
-        let NCDrawerView = this.getViewWithoutDataSources( this.NCDrawerView );
-
-        let uiLayout = { "criticalView": criticalView, "quantityView": quantityView, "standardView": standardView, "partView": partView, "adminDrawerView": NCDrawerView };
-        let uiLayoutString = angular.toJson( uiLayout ); //Angular toJson strips out any $$ properties.
-
-        let params = {
-            "loginId":      this.userData.loginId,
-            "screenName":   this.name,
-            "typeCode":     ncType,
-            "typeRev":      typeRev,
-            "businessUnit": this.userData.businessUnit,
-            "layoutObject": uiLayoutString
-        };
-        $log.info( "UI Layout save obj:", params );
-        super.saveUILayout( params ).then( result => {
-            if ( result.message ) {
-                this.warningMessage = this.vari[0].ERROR_SAVING_UI_LAYOUT + result.message;
-                angular.element( '#warningMessNcIdent' ).modal( 'show' );
+        //First save NC Type then use new revision of NC type to go with UI layout
+        //TODO: Need to find a way to save UI layout for all the screen at once so it increment only revision by 1
+        this.saveNcType().then( success => {
+            if(success) {
+                this.updateRecordsToElementsRelation();
+                let ncType = this.ncType.typeCode;
+                let typeRev = this.ncType.typeRev;
+                let criticalView = this.getViewWithoutDataSources( this.criticalView );
+                let quantityView = this.getViewWithoutDataSources( this.quantityView );
+                let standardView = this.getViewWithoutDataSources( this.standardView );
+                let partView = this.getViewWithoutDataSources( this.partView );
+                let NCDrawerView = this.getViewWithoutDataSources( this.NCDrawerView );
+        
+                let uiLayout = { "criticalView": criticalView, "quantityView": quantityView, "standardView": standardView, "partView": partView, "adminDrawerView": NCDrawerView };
+                let uiLayoutString = angular.toJson( uiLayout ); //Angular toJson strips out any $$ properties.
+        
+                let params = {
+                    "loginId":      this.userData.loginId,
+                    "screenName":   this.name,
+                    "typeCode":     ncType,
+                    "typeRev":      typeRev,
+                    "businessUnit": this.userData.businessUnit,
+                    "layoutObject": uiLayoutString
+                };
+                $log.info( "UI Layout save obj:", params );
+                super.saveUILayout( params ).then( result => {
+                    if ( result.message ) {
+                        this.warningMessage = this.vari[0].ERROR_SAVING_UI_LAYOUT + result.message;
+                        angular.element( '#warningMessNcIdent' ).modal( 'show' );
+                    }
+                } );
             }
-        } );
+        });
     }
 
     loadTraceByLotGrid () {

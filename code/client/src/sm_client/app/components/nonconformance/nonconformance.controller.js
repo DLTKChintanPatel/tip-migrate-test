@@ -1,4 +1,4 @@
-// LINT_TAG A346DA2AEF23FB38466772634E91A8CDEDA3B7D3C48D0C32BA4829BF1414D8D2
+// LINT_TAG D208D208F33D70C10696A44D6267375045F34DF8E818B2F574FB49A738796937
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2046,6 +2046,24 @@ class NonconformanceController extends ComponentController {
                 }
             } );
         }
+    }
+
+    saveNcType(){
+        let params = this.nctypesetupdomain.getSaveNcTypeReqDto();
+        return this.dataService.saveOrUpdateNcType(params).then(data =>{
+            if(data.data.message){
+                this.displayErrorMessage( data.data.message );
+                return false
+            }
+            else{
+                if(data.data.ncType){
+                    this.nctypesetupdomain.saveNcTypeCallback( data.data.ncType, params.newNcType );
+                    this.domain.setNcType( data.data.ncType );
+                    this.ncType = this.ncData.ncTypeObject ? this.ncData.ncTypeObject : this.domain.getNcType();
+                }
+                return true;
+            }
+        })
     }
 
 }

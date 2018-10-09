@@ -1,4 +1,4 @@
-// LINT_TAG 5CE007AD356146D1E3D7D904DC6B8B1400F74BBDB467C22F6704CCDD2734CAEA
+// LINT_TAG 682DB92256F9BA7C9D6707D6D18ECF0967189896332359555030D767AD4108E
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -55,21 +55,7 @@ class NcTypeSetupController extends ComponentController {
 
     // save data
     saveData(){
-        let ncTypeReq = {}
-        ncTypeReq.ncTypePk = this.domain.ncType.ncTypePk? this.domain.ncType.ncTypePk : 0;
-        ncTypeReq.typeCode = this.domain.ncType.typeCode;
-        ncTypeReq.typeRev = this.domain.ncType.typeRev;
-        ncTypeReq.businessUnit = this.domain.ncType.businessUnit;
-        // this.ncscope.$broadcast('SAVE_DATA');
-        for(var prop in this.domain.ncType){
-            if(this.domain.ncType[prop] != this.domain.originalNcType[prop] ){
-                ncTypeReq[prop] = this.domain.ncType[prop];
-            }
-        }
-        let params = {
-            ncType : ncTypeReq,
-            newNcType: ncTypeReq.ncTypePk? false: true
-        }
+        let params = this.domain.getSaveNcTypeReqDto();
         this.dataService.saveOrUpdateNcType(params).then(data =>{
             if(data.data.message){
                 this.warningMessage = data.data.message;
@@ -77,20 +63,10 @@ class NcTypeSetupController extends ComponentController {
             }
             else{
                 if(data.data.ncType){
-                    this.domain.ncType = data.data.ncType;
-                    if ( !params.newNcType ) {
-                        this.domain.ncTypeListGridData[this.domain.currentRecordIndex] = data.data.ncType;
-                    } else {
-                        this.domain.ncTypeListGridData.push( data.data.ncType );
-                        this.domain.currentRecordIndex = this.domain.ncTypeListGridData.length - 1;
-                    }
-                    this.domain.createNewDisable = false;
-                    this.domain.deleteDisable = false;
-                    this.domain.saveDataDisable = true;
+                    this.domain.saveNcTypeCallback( data.data.ncType );
                 }
             }
         })
-
     }
 
     cancelData(){
