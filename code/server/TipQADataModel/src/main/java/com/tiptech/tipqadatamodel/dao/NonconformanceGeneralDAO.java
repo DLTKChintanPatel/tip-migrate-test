@@ -1,4 +1,4 @@
-// LINT_TAG A3C896567E3F7CA1B1DA3D77833EA85711EF2110C1196CED1C5D6F23259D64EC
+// LINT_TAG E3C2182FDB11AF8AB99E66121E893A0FC903CE81BC7EDF8EC409C07EA5DEEE10
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAgeHours;
@@ -54,22 +54,22 @@ import org.springframework.transaction.annotation.Transactional;
  */
 @Repository(value = "NonconformanceGeneralDAO")
 @Transactional
-public class NonconformanceGeneralDAO extends BaseDAO{
+public class NonconformanceGeneralDAO extends BaseDAO {
 
     @Autowired
     private SessionFactory sessionFactory;
-    
+
     public List<NcGeneralContractDataDTO> getContractList(String contract, List<String> businessUnits) {
         List<NcGeneralContractDataDTO> response = new ArrayList<>();
         StringBuilder sql = new StringBuilder(512);
         sql.append(" SELECT DISTINCT CONTRACT, BUSINESS_UNIT \n");
         sql.append(" FROM G_CONTRACT \n");
         if (!StringHelper.isNullorEmpty(contract)) {
-            if(contract.contains("%") || contract.contains(" ")){
+            if (contract.contains("%") || contract.contains(" ")) {
                 sql.append(" WHERE CONTRACT LIKE :contract \n");
-            }else{
+            } else {
                 sql.append(" WHERE CONTRACT = :contract \n");
-            }     
+            }
         } else {
             sql.append(" WHERE CONTRACT IS NOT NULL  \n");
         }
@@ -198,25 +198,25 @@ public class NonconformanceGeneralDAO extends BaseDAO{
         }
 
     }
-   
-    public List<NcGeneralDefectLocationDataDTO> getDefectLocationList(String defectLocation, String defectLocDesc,  List<String> businessUnits) {
+
+    public List<NcGeneralDefectLocationDataDTO> getDefectLocationList(String defectLocation, String defectLocDesc, List<String> businessUnits) {
         List<NcGeneralDefectLocationDataDTO> response = new ArrayList<>();
         StringBuilder sql = new StringBuilder(512);
         sql.append(" SELECT DISTINCT DEFECT_LOCATION, DEFECT_LOC_DESC, BUSINESS_UNIT \n");
         sql.append(" FROM G_DEFECT_LOCATION \n");
         if (!StringHelper.isNullorEmpty(defectLocation)) {
-            if(defectLocation.contains("%") || defectLocation.contains(" ")){
+            if (defectLocation.contains("%") || defectLocation.contains(" ")) {
                 sql.append(" WHERE DEFECT_LOCATION LIKE :defectLocation \n");
-            }else{
+            } else {
                 sql.append(" WHERE DEFECT_LOCATION = :defectLocation \n");
             }
         } else {
             sql.append(" WHERE DEFECT_LOCATION IS NOT NULL  \n");
         }
         if (!StringHelper.isNullorEmpty(defectLocDesc)) {
-            if(defectLocDesc.contains("%") || defectLocDesc.contains(" ")){
+            if (defectLocDesc.contains("%") || defectLocDesc.contains(" ")) {
                 sql.append(" AND DEFECT_LOC_DESC LIKE :defectLocDesc \n");
-            }else{
+            } else {
                 sql.append(" AND DEFECT_LOC_DESC = :defectLocDesc \n");
             }
         }
@@ -253,7 +253,7 @@ public class NonconformanceGeneralDAO extends BaseDAO{
         List<GDefectLocRel> defectLocationDefectData = cr.list();
         return defectLocationDefectData;
     }
-    
+
     public GDefectCodes getDefectCodeData(String defectCode, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GDefectCodes.class);
@@ -262,8 +262,7 @@ public class NonconformanceGeneralDAO extends BaseDAO{
         GDefectCodes gDefectCodes = (GDefectCodes) cr.uniqueResult();
         return gDefectCodes;
     }
-    
-    
+
     public Boolean deleteDefectLocationDefectData(Long gContractLocationRelPk) {
         Session session = sessionFactory.getCurrentSession();
 
@@ -275,7 +274,7 @@ public class NonconformanceGeneralDAO extends BaseDAO{
         query.executeUpdate();
         return true;
     }
-    
+
     public void saveUpdateDefectLocationDefectData(GDefectLocRel gDefectLocRel) {
 
         Transaction tx = null;
@@ -297,15 +296,15 @@ public class NonconformanceGeneralDAO extends BaseDAO{
         }
 
     }
-    
-    public List<NcTaskPlanTemplateUpper> getTemplateNameList(String templateName, String  templateDesc, List<String> businessUnit) {
-        
+
+    public List<NcTaskPlanTemplateUpper> getTemplateNameList(String templateName, String templateDesc, List<String> businessUnit) {
+
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(NcTaskPlanTemplateUpper.class);
-        if(!StringHelper.isNullorEmpty(templateName)){
+        if (!StringHelper.isNullorEmpty(templateName)) {
             cr.add(Restrictions.eq("templateName", templateName));
         }
-        if(!StringHelper.isNullorEmpty(templateDesc)){
+        if (!StringHelper.isNullorEmpty(templateDesc)) {
             cr.add(Restrictions.eq("templateDesc", templateDesc));
         }
         cr.add(Restrictions.in("businessUnit", businessUnit));
@@ -313,7 +312,7 @@ public class NonconformanceGeneralDAO extends BaseDAO{
         List<NcTaskPlanTemplateUpper> templateNameData = cr.list();
         return templateNameData;
     }
-    
+
     public NcTaskCode getNcTaskCodeData(String taskCode, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(NcTaskCode.class);
@@ -322,7 +321,7 @@ public class NonconformanceGeneralDAO extends BaseDAO{
         NcTaskCode ncTaskCode = (NcTaskCode) cr.uniqueResult();
         return ncTaskCode;
     }
-    
+
     public List<NcTaskPlanTemplateLower> getNcTaskPlanTemplateLowerData(long templateUlsn, List<String> businessUnits) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(NcTaskPlanTemplateLower.class);
@@ -333,7 +332,7 @@ public class NonconformanceGeneralDAO extends BaseDAO{
         List<NcTaskPlanTemplateLower> defectLocationDefectData = cr.list();
         return defectLocationDefectData;
     }
-    
+
     public void saveUpdateDefectLocationDefectData(NcTaskPlanTemplateLower ncTaskPlanTemplateLower) {
 
         Transaction tx = null;
@@ -359,7 +358,7 @@ public class NonconformanceGeneralDAO extends BaseDAO{
         }
 
     }
-    
+
     public Boolean deleteTaskCodeTemplateData(Long ncTaskPlanTemplateLowPk) {
         Session session = sessionFactory.getCurrentSession();
 
@@ -371,7 +370,7 @@ public class NonconformanceGeneralDAO extends BaseDAO{
         query.executeUpdate();
         return true;
     }
-    
+
     public void saveTaskPlanUpperData(NcTaskPlanTemplateUpper ncTaskPlanTemplateUpper) {
 
         Transaction tx = null;
@@ -379,7 +378,7 @@ public class NonconformanceGeneralDAO extends BaseDAO{
         try {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
-          
+
             session.saveOrUpdate(ncTaskPlanTemplateUpper);
             tx.commit();
             session.close();
@@ -393,7 +392,7 @@ public class NonconformanceGeneralDAO extends BaseDAO{
         }
 
     }
-    
+
     public Boolean deleteNcTaskPlanUpperData(Long ncTaskPlanTemplateUppPk) {
         Session session = sessionFactory.getCurrentSession();
 
@@ -405,7 +404,7 @@ public class NonconformanceGeneralDAO extends BaseDAO{
         query.executeUpdate();
         return true;
     }
-    
+
     public Boolean deleteAllNcTaskUpperDataFromLower(Long templateUlsn) {
         Session session = sessionFactory.getCurrentSession();
 
@@ -417,25 +416,25 @@ public class NonconformanceGeneralDAO extends BaseDAO{
         query.executeUpdate();
         return true;
     }
-   
+
     public List<NcGeneralDefectDataDTO> getDefectList(String defectCode, String defLongDesc, List<String> businessUnits) {
         List<NcGeneralDefectDataDTO> response = new ArrayList<>();
         StringBuilder sql = new StringBuilder(512);
         sql.append(" SELECT DISTINCT DEFECT_CODE, DEF_LONG_DESC, BUSINESS_UNIT \n");
         sql.append(" FROM G_DEFECT_CODES \n");
         if (!StringHelper.isNullorEmpty(defectCode)) {
-            if(defectCode.contains("%") || defectCode.contains(" ")){
+            if (defectCode.contains("%") || defectCode.contains(" ")) {
                 sql.append(" WHERE DEFECT_CODE LIKE :defectCode \n");
-            }else{
+            } else {
                 sql.append(" WHERE DEFECT_CODE = :defectCode \n");
             }
         } else {
             sql.append(" WHERE DEFECT_CODE IS NOT NULL  \n");
         }
         if (!StringHelper.isNullorEmpty(defLongDesc)) {
-            if(defLongDesc.contains("%") || defLongDesc.contains(" ")){
+            if (defLongDesc.contains("%") || defLongDesc.contains(" ")) {
                 sql.append(" AND DEF_LONG_DESC LIKE :defLongDesc \n");
-            }else{
+            } else {
                 sql.append(" AND DEF_LONG_DESC = :defLongDesc \n");
             }
         }
@@ -515,23 +514,27 @@ public class NonconformanceGeneralDAO extends BaseDAO{
         }
 
     }
-     
-    public List<NcGeneralFactoryDataDTO> getFactoryList(String factoryCode,String factoryDesc, List<String> businessUnits) {
+
+    public List<NcGeneralFactoryDataDTO> getFactoryList(String factoryCode, String factoryDesc, List<String> businessUnits) {
         List<NcGeneralFactoryDataDTO> response = new ArrayList<>();
         StringBuilder sql = new StringBuilder(512);
         sql.append(" SELECT DISTINCT FACTORY_CODE, FACTORY_DESC, BUSINESS_UNIT \n");
         sql.append(" FROM G_FACTORY_CODE WHERE 1=1 \n");
         if (!StringHelper.isNullorEmpty(factoryCode)) {
-            if(factoryCode.contains("%") || factoryCode.contains(" ")){
+            if (factoryCode.contains("%") || factoryCode.contains(" ")) {
                 sql.append(" AND FACTORY_CODE LIKE :factoryCode \n");
-            }else{
+            } else {
                 sql.append(" AND FACTORY_CODE = :factoryCode \n");
             }
         } else {
             sql.append(" AND FACTORY_CODE IS NOT NULL  \n");
         }
         if (!StringHelper.isNullorEmpty(factoryDesc)) {
-            sql.append(" AND FACTORY_DESC = :factoryDesc \n");
+            if (factoryCode.contains("%") || factoryCode.contains(" ")) {
+                sql.append(" AND FACTORY_DESC LIKE :factoryDesc \n");
+            } else {
+                sql.append(" AND FACTORY_DESC = :factoryDesc \n");
+            }
         }
         sql.append(" AND (BUSINESS_UNIT IN (:businessUnit)) \n");
         sql.append(" AND (R_STATUS = 'A') \n");
@@ -575,7 +578,7 @@ public class NonconformanceGeneralDAO extends BaseDAO{
         GDefectCodes factoryDefectData = (GDefectCodes) cr.uniqueResult();
         return factoryDefectData;
     }
-    
+
     public List<GFactoryOperationRel> getFactoryOperationData(String factoryCode, List<String> businessUnits) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GFactoryOperationRel.class);
@@ -585,7 +588,7 @@ public class NonconformanceGeneralDAO extends BaseDAO{
         List<GFactoryOperationRel> factoryOperationData = cr.list();
         return factoryOperationData;
     }
-    
+
     public GOperation getOperationCodeData(String operationCode, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GOperation.class);
@@ -628,16 +631,16 @@ public class NonconformanceGeneralDAO extends BaseDAO{
         }
 
     }
-    
-     public List<NcGeneralProcessDataDTO> getProcessList(String processCode, List<String> businessUnits) {
+
+    public List<NcGeneralProcessDataDTO> getProcessList(String processCode, List<String> businessUnits) {
         List<NcGeneralProcessDataDTO> response = new ArrayList<>();
         StringBuilder sql = new StringBuilder(512);
         sql.append(" SELECT DISTINCT PROCESS_CODE, BUSINESS_UNIT \n");
         sql.append(" FROM G_PROCESS_CODES \n");
         if (!StringHelper.isNullorEmpty(processCode)) {
-            if(processCode.contains("%") || processCode.contains(" ")){
+            if (processCode.contains("%") || processCode.contains(" ")) {
                 sql.append(" WHERE PROCESS_CODE LIKE :processCode \n");
-            }else{
+            } else {
                 sql.append(" WHERE PROCESS_CODE = :processCode \n");
             }
         } else {
@@ -706,34 +709,34 @@ public class NonconformanceGeneralDAO extends BaseDAO{
         }
 
     }
-    
+
     public List<NcGeneralProgramDataDTO> getProgramList(String programCode, String ProgramDesc, String useProgramMrbAppr, List<String> businessUnits) {
         List<NcGeneralProgramDataDTO> response = new ArrayList<>();
         StringBuilder sql = new StringBuilder(512);
         sql.append(" SELECT DISTINCT PROGRAM_CODE, BUSINESS_UNIT, USE_PROGRAM_MRB_APPR, PROGRAM_DESC \n");
         sql.append(" FROM G_PROGRAM_CODE WHERE 1=1 \n");
         if (!StringHelper.isNullorEmpty(programCode)) {
-            if(programCode.contains("%") || programCode.contains(" ")){
+            if (programCode.contains("%") || programCode.contains(" ")) {
                 sql.append(" AND PROGRAM_CODE LIKE :programCode \n");
-            }else{
+            } else {
                 sql.append(" AND PROGRAM_CODE = :programCode \n");
             }
         } else {
             sql.append(" AND PROGRAM_CODE IS NOT NULL  \n");
         }
         if (!StringHelper.isNullorEmpty(ProgramDesc)) {
-            if(ProgramDesc.contains("%") || ProgramDesc.contains(" ")){
+            if (ProgramDesc.contains("%") || ProgramDesc.contains(" ")) {
                 sql.append(" AND PROGRAM_DESC LIKE :ProgramDesc \n");
-            }else{
+            } else {
                 sql.append(" AND PROGRAM_DESC = :ProgramDesc \n");
             }
         }
         if (!StringHelper.isNullorEmpty(useProgramMrbAppr)) {
-             if(useProgramMrbAppr.contains("%") || useProgramMrbAppr.contains(" ")){
+            if (useProgramMrbAppr.contains("%") || useProgramMrbAppr.contains(" ")) {
                 sql.append(" AND USE_PROGRAM_MRB_APPR LIKE :useProgramMrbAppr \n");
-             }else{
+            } else {
                 sql.append(" AND USE_PROGRAM_MRB_APPR = :useProgramMrbAppr \n");
-             }
+            }
         }
         sql.append(" AND (BUSINESS_UNIT IN :businessUnit) \n");
         sql.append(" AND (R_STATUS = 'A') \n");
@@ -815,32 +818,32 @@ public class NonconformanceGeneralDAO extends BaseDAO{
         }
 
     }
-    
-    public List<NcGeneralProjectDataDTO> getProjectList(String project,String contract, String priorityRating,  List<String> businessUnits) {
+
+    public List<NcGeneralProjectDataDTO> getProjectList(String project, String contract, String priorityRating, List<String> businessUnits) {
         List<NcGeneralProjectDataDTO> response = new ArrayList<>();
         StringBuilder sql = new StringBuilder(512);
         sql.append(" SELECT DISTINCT PROJECT, CONTRACT, PRIORITY_RATING,  BUSINESS_UNIT \n");
         sql.append(" FROM G_CONTRACT WHERE 1=1 \n");
         if (!StringHelper.isNullorEmpty(project)) {
-            if(project.contains("%") || project.contains(" ")){
+            if (project.contains("%") || project.contains(" ")) {
                 sql.append(" AND PROJECT LIKE :project \n");
-            }else{
+            } else {
                 sql.append(" AND PROJECT = :project \n");
             }
         } else {
             sql.append(" AND PROJECT IS NOT NULL  \n");
         }
         if (!StringHelper.isNullorEmpty(contract)) {
-            if(contract.contains("%") || contract.contains(" ")){
+            if (contract.contains("%") || contract.contains(" ")) {
                 sql.append(" AND CONTRACT LIKE :contract \n");
-            }else{
+            } else {
                 sql.append(" AND CONTRACT = :contract \n");
             }
         }
         if (!StringHelper.isNullorEmpty(priorityRating)) {
-            if(priorityRating.contains("%") || priorityRating.contains(" ")){
+            if (priorityRating.contains("%") || priorityRating.contains(" ")) {
                 sql.append(" AND PRIORITY_RATING LIKE :priorityRating \n");
-            }else{
+            } else {
                 sql.append(" AND PRIORITY_RATING = :priorityRating \n");
             }
         }
@@ -881,7 +884,7 @@ public class NonconformanceGeneralDAO extends BaseDAO{
         List<GProjectProgramRel> projectProgram = cr.list();
         return projectProgram;
     }
-    
+
     public Boolean deleteProjectToProgramCode(Long gProjectProgramRelPk) {
         Session session = sessionFactory.getCurrentSession();
 
@@ -915,7 +918,7 @@ public class NonconformanceGeneralDAO extends BaseDAO{
         }
 
     }
-    
+
     public List<NcProgramToLogin> getProgramLoginIdData(String programCode, List<String> businessUnits) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(NcProgramToLogin.class);
@@ -959,8 +962,7 @@ public class NonconformanceGeneralDAO extends BaseDAO{
         }
 
     }
-    
-    
+
     public List<NcProLog> getProjectLoginIdData(String project, List<String> businessUnits) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(NcProLog.class);
@@ -970,7 +972,7 @@ public class NonconformanceGeneralDAO extends BaseDAO{
         List<NcProLog> projectLoginData = cr.list();
         return projectLoginData;
     }
-       
+
     public Boolean deleteProjectToNcrApprovalCode(Long ncProLogPk) {
         Session session = sessionFactory.getCurrentSession();
 
@@ -1004,7 +1006,7 @@ public class NonconformanceGeneralDAO extends BaseDAO{
         }
 
     }
-    
+
     public GStandardDisp getDispCommentData(long uniquesn, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GStandardDisp.class);
@@ -1013,7 +1015,7 @@ public class NonconformanceGeneralDAO extends BaseDAO{
         GStandardDisp dispCommentData = (GStandardDisp) cr.uniqueResult();
         return dispCommentData;
     }
-    
+
     public GStandardDisp getDispCommentDataByShortDesc(String shortDesc, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GStandardDisp.class);
@@ -1023,7 +1025,6 @@ public class NonconformanceGeneralDAO extends BaseDAO{
         return dispCommentData;
     }
 
-    
     public List<NcStdDspToFct> getFactoryDispCommentsData(String factoryCode, List<String> businessUnits) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(NcStdDspToFct.class);
@@ -1033,8 +1034,7 @@ public class NonconformanceGeneralDAO extends BaseDAO{
         List<NcStdDspToFct> factoryDispData = cr.list();
         return factoryDispData;
     }
-    
-    
+
     public Boolean deleteFactoryToDispositionComment(Long ncStdDspToFctPk) {
         Session session = sessionFactory.getCurrentSession();
 
@@ -1068,7 +1068,7 @@ public class NonconformanceGeneralDAO extends BaseDAO{
         }
 
     }
-    
+
     public void saveUpdateStandardDispComment(GStandardDisp gStandardDisp) {
 
         Transaction tx = null;
@@ -1094,15 +1094,15 @@ public class NonconformanceGeneralDAO extends BaseDAO{
         }
 
     }
-    
+
     public List<GAgeHours> getDayOfWeekData(String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GAgeHours.class);
         cr.add(Restrictions.in("businessUnit", businessUnit));
-        List<GAgeHours> gAgeHours =  cr.list();
+        List<GAgeHours> gAgeHours = cr.list();
         return gAgeHours;
     }
-    
+
     public Boolean deleteDayData(Long dow, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
 
@@ -1110,14 +1110,14 @@ public class NonconformanceGeneralDAO extends BaseDAO{
         sb.append("DELETE FROM G_AGE_HOURS \n"
                 + "WHERE DOW = :DOW \n");
         sb.append(" AND (BUSINESS_UNIT IN :BUSINESS_UNIT)");
-        
+
         SQLQuery query = session.createSQLQuery(sb.toString());
         query.setParameter("DOW", dow);
         query.setParameter("BUSINESS_UNIT", businessUnit);
         query.executeUpdate();
         return true;
     }
-    
+
     public void saveGAgeHoursData(GAgeHours gAgeHours) {
 
         Transaction tx = null;
@@ -1139,13 +1139,13 @@ public class NonconformanceGeneralDAO extends BaseDAO{
         }
 
     }
-    
+
     public List<Nonconform> getNonconformanceList(NcListEscalationRequestDTO request, List<String> ncTypeList) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(Nonconform.class);
         if (!StringHelper.isNullorEmpty(request.getNcType())) {
             cr.add(Restrictions.eq("ncType", request.getNcType()));
-        }else{
+        } else {
             cr.add(Restrictions.in("ncType", ncTypeList));
         }
         if (!StringHelper.isNullorEmpty(request.getNcnumber())) {
@@ -1161,7 +1161,7 @@ public class NonconformanceGeneralDAO extends BaseDAO{
         List<Nonconform> ncRecord = cr.list();
         return ncRecord;
     }
-    
+
     public void saveEscalationData(Nonconform nonconform) {
 
         Transaction tx = null;

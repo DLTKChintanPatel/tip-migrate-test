@@ -1,6 +1,6 @@
+// LINT_TAG 3CD9D3A1387810372046C09BDF0E16B231274710C92754DBF8D8434A77EAA971
 package com.tiptech.tipqadatamodel.dto;
 
-import java.sql.Clob;
 import java.util.Date;
 
 
@@ -24,7 +24,9 @@ public class LoginIdDTO {
     private String loginidAlias;
     private String personnelId;
     private String workShift;
-
+    private String showPartCost;
+    private String printPartCost;
+    
     public LoginIdDTO(Object[] element) {
         this.acIdsPk = ((Number)element[0]).longValue();
         this.loginid = (String)element[1];
@@ -39,12 +41,17 @@ public class LoginIdDTO {
         this.customerName = (String)element[10];
         this.lastLoggedInDate = (Date)element[11];
         this.failedLogins = ((Number)element[12]).longValue();
-        this.forceChangeNextLogin = true; // Need to add from SQL(String)element[13];
+        String strForceChangeNextLogin = (String)element[13];
+        if(strForceChangeNextLogin != null && "T".equals(strForceChangeNextLogin)) {
+            this.forceChangeNextLogin = true;
+        }
         this.partBuyer = (String)element[14];
         this.partPlanner = (String)element[15];
         this.loginidAlias = (String)element[16];
         this.personnelId = (String)element[17];
         this.workShift = (String)element[18];
+        this.showPartCost = (String)element[19];
+        this.printPartCost = (String)element[20];
     }
 
     public void setAcIdsPk(long acIdsPk) {
@@ -198,4 +205,21 @@ public class LoginIdDTO {
     public String getWorkShift() {
         return workShift;
     }
+    
+    public String getShowPartCost() {
+        return showPartCost;
+    }
+
+    public void setShowPartCost(String showPartCost) {
+        this.showPartCost = showPartCost;
+    }
+
+    public String getPrintPartCost() {
+        return printPartCost;
+    }
+
+    public void setPrintPartCost(String printPartCost) {
+        this.printPartCost = printPartCost;
+    }
+
 }
