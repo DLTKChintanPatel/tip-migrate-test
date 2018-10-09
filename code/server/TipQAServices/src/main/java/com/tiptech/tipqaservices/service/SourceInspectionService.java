@@ -1,4 +1,4 @@
-// LINT_TAG 14532AB697CB2EBB2A5441AE7A85ADF9F751D7DEE01E773F8D973CB59E5501C3
+// LINT_TAG 8E9A9C5E1062EB73A344CD8E270641B37B8006D37CAADB6605E41788AE525513
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1705,6 +1705,22 @@ public class SourceInspectionService {
             siRecord.setWhoModified(saveInspectionRowRequestDTO.getWhoModified());
             siRecord.setInspBy(saveInspectionRowRequestDTO.getInspBy());
             siRecord.setDateModified(currentDBDate);
+            siRecord.setIsAttachmentRevised(saveInspectionRowRequestDTO.getIsInspectorRemarksAttachmentRevised());
+            if ("T".equals(saveInspectionRowRequestDTO.getIsInspectorRemarksAttachmentRevised())) {
+                siRecord.setAttachmentGrp(saveInspectionRowRequestDTO.getInspectorRemarksAttachmentGrp());                
+            }
+            
+            if (siRecord.getAttachmentGrp() > 0L) {
+                siRecord.setHasInspectorAttach("T");
+            }
+            
+            siRecord.setIsTextRevised(saveInspectionRowRequestDTO.getIsInspectorRemarksRevised());
+            
+            if ("T".equals(saveInspectionRowRequestDTO.getIsInspectorRemarksRevised())) {
+                long inspRemarksMtsn = memoService.saveMemo("RI", saveInspectionRowRequestDTO.getBusinessUnit(), saveInspectionRowRequestDTO.getInspectorRemarks(), siRecord.getLotResultMtsn());
+                siRecord.setLotResultMtsn(inspRemarksMtsn);
+            }
+                       
             logger.log(Level.DEBUG, "saveInspectionRow setInspStatus IsCompleting=" + saveInspectionRowRequestDTO.isIsCompleting());
             if (saveInspectionRowRequestDTO.isIsCompleting()) {
                 siRecord.setDateCompleted(currentDBDate);

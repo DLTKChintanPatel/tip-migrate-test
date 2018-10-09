@@ -1,3 +1,4 @@
+// LINT_TAG EBBD5581479F9BBAEBA997D7125471DC82353FFFB8BB12858E66143475B60DE
 package com.tiptech.tipqaservices.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -32,6 +33,10 @@ public class SaveSourceInspectionRowRequestDTO extends UserLoginResponseDTO {
     private List<SiSerialNumberSaveDTO> serialNumbers;
     private String inspBy;
     private String supplier;
+    private String isInspectorRemarksRevised;
+    private String inspectorRemarks;
+    private String isInspectorRemarksAttachmentRevised;
+    private long inspectorRemarksAttachmentGrp;
 
     public String getSupplier() {
         return supplier;
@@ -153,6 +158,38 @@ public class SaveSourceInspectionRowRequestDTO extends UserLoginResponseDTO {
         this.inspBy = inspBy;
     }
 
+    public String getIsInspectorRemarksRevised() {
+        return isInspectorRemarksRevised;
+    }
+
+    public void setIsInspectorRemarksRevised(String isInspectorRemarksRevised) {
+        this.isInspectorRemarksRevised = isInspectorRemarksRevised;
+    }
+
+    public String getInspectorRemarks() {
+        return inspectorRemarks;
+    }
+
+    public void setInspectorRemarks(String inspectorRemarks) {
+        this.inspectorRemarks = inspectorRemarks;
+    }
+
+    public long getInspectorRemarksAttachmentGrp() {
+        return inspectorRemarksAttachmentGrp;
+    }
+
+    public void setInspectorRemarksAttachmentGrp(long inspectorRemarksAttachmentGrp) {
+        this.inspectorRemarksAttachmentGrp = inspectorRemarksAttachmentGrp;
+    }
+
+    public String getIsInspectorRemarksAttachmentRevised() {
+        return isInspectorRemarksAttachmentRevised;
+    }
+
+    public void setIsInspectorRemarksAttachmentRevised(String isInspectorRemarksAttachmentRevised) {
+        this.isInspectorRemarksAttachmentRevised = isInspectorRemarksAttachmentRevised;
+    }
+    
     @Override
     public String toString() {
         StringBuilder strBu = new StringBuilder(100)
