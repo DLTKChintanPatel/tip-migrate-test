@@ -5431,3 +5431,4 @@ NC_TYPE_HIST_EXIST = This NC Type already exists in the history record. Do you w
 PLEASE_ENTER_VALID_NC_TYPE = Please enter a two character NC Type
 PLEASE_ENTER_NC_TYPE = Please select NC Type.
 EMAIL_RECIPIENT = Email Recipient
+PRINT_PART_COST = Print Part Cost
