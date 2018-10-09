@@ -1,4 +1,4 @@
-// LINT_TAG 25E3C41B141BF8299D527EABD47B05AD44186519821AD7E34E3C69632068DD0C
+// LINT_TAG 7F7C3E0043108545BC20B43883B410E1335AD5C8CA8F09F68FBCFAC3D37D559F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -16,12 +16,12 @@ import com.tiptech.tipqadatamodel.domain.NcTypeTaskPlanTemplate;
 import com.tiptech.tipqadatamodel.dto.TaskPlanTemplateForNcTypeDTO;
 import com.tiptech.tipqadatamodel.dto.caRelationDTO;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
-import com.tiptech.tipqadatamodel.util.StringHelper;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
+import static java.util.Objects.isNull;
 import org.apache.logging.log4j.Level;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -74,6 +74,13 @@ public class NcTypeDAO extends BaseDAO {
         Criteria cr = session.createCriteria(NcType.class);
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         List<NcType> ncTypeList = cr.list();
+        if(!isNull(ncTypeList)){
+            for(NcType record: ncTypeList){
+                record.setIsCommentRevised("F");
+                record.setIsAttachmentModified("F");
+                record.setCommentText("");
+            }
+        }
         return ncTypeList;
     }
 
@@ -346,7 +353,7 @@ public class NcTypeDAO extends BaseDAO {
                     break;
             }
             
-            if (!StringHelper.isNullorEmpty(typeSrClass)) {
+            if (!isNullorEmpty(typeSrClass)) {
                 cr.add(Restrictions.eq("typeSrClass", typeSrClass));
             }
 
@@ -736,7 +743,7 @@ public class NcTypeDAO extends BaseDAO {
         ncType.setAllowMultipleWorkOrders("F");
         ncType.setAllowMultipleReceivers("F");
         ncType.setUseProgramToProject("F");
-        ncType.setAssignAuthorAfterTaskplan("F");
+        ncType.setAssignAuthorAfterTaskplan("T");
         ncType.setMslLevelValidate("O");
         ncType.setUnitOfMeasureValidate("O");
         ncType.setSalesOrdNumValidate("O");

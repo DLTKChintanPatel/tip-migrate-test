@@ -1,4 +1,4 @@
-// LINT_TAG 8DF57315584E5C567EB0A80C35B14ADEA1EA67978A01F0806B7CCB536DADD1EE
+// LINT_TAG 9EED2A1BCE69F1B748B0A85F4280E984E68BD77A7A217D2D8CAF573E448C5093
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -1938,8 +1938,20 @@ public class NonconformanceService {
     }
     public NcTypeObjectResponseDTO saveOrUpdateNcType(NcTypeSaveRequestDTO request)throws Exception{
         NcTypeObjectResponseDTO response = new NcTypeObjectResponseDTO();
-        NcType savedNcType = ncTypeDAO.saveOrUpdateNcType(request.getNcType(), request.isNewNcType());
-        response.setNcType(savedNcType);
+        if(request.isNewNcType()){
+            NcType dbNcType = ncTypeDAO.getNcType(request.getNcType().getTypeCode(), 0, request.getNcType().getBusinessUnit());
+            if(!isNull(dbNcType)){
+                response.setMessage("NC_TYPE_EXIST");
+            }
+//            NcTypeHist ncTypehist = ncTypeDAO.getLatestNcTypeHistForBu(request.getNcType().getTypeCode(), request.getNcType().getBusinessUnit());
+        }
+        if(isNullorEmpty(response.getMessage())){
+            if(request.getNcType().getIsCommentRevised().equals("T")){
+                request.getNcType().setCommentsMtsn(memoService.saveMemoHtml("NC", request.getNcType().getBusinessUnit(), request.getNcType().getCommentText(), request.getNcType().getCommentsMtsn()));
+            }
+            NcType savedNcType = ncTypeDAO.saveOrUpdateNcType(request.getNcType(), request.isNewNcType());
+            response.setNcType(savedNcType);
+        }
         return response;        
     }
     

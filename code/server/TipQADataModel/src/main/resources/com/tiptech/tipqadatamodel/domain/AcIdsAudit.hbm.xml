@@ -198,5 +198,10 @@
         <comment>Part Engineer</comment>
       </column>
     </property>-->
+    <property name="mobilePhone" type="string">
+      <column length="25" name="MOBILE_PHONE">
+        <comment>Vendor Site Mobile Phone Number.</comment>
+      </column>
+    </property>
   </class>
 </hibernate-mapping>
