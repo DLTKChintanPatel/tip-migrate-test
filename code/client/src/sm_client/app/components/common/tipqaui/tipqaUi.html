@@ -229,7 +229,7 @@
 		</div>
 	</div>
 </div>
-<div ng-if="vm.element.elementType == 'searchableinput'" ng-show="vm.element.isVisible && !vm.element.isReadOnly">
+<div ng-if="vm.element.elementType == 'searchableinput' && vm.element.isVisible && !vm.element.isReadOnly">
 	<div class="row">
 		<div class="col-sm-12 has-feedback">
 			<label>{{vm.lang[vm.element.displayLabelID] || vm.element.label}}</label><span ng-show="vm.element.isRequired" class="required">*</span>
@@ -238,7 +238,7 @@
 		</div>
 	</div>
 </div>
-<div ng-if="vm.element.elementType == 'searchableinput'" ng-show="vm.element.isVisible && vm.element.isReadOnly">
+<div ng-if="vm.element.elementType == 'searchableinput' && vm.element.isVisible && vm.element.isReadOnly">
 	<div class="row">
 		<div class="col-sm-12 has-feedback">
 			<label>{{vm.lang[vm.element.displayLabelID] || vm.element.label}}</label><span ng-show="vm.element.isRequired" class="required">*</span>
