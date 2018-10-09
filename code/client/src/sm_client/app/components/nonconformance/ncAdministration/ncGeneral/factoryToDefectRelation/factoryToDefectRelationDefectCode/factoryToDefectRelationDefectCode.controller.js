@@ -1,4 +1,4 @@
-// LINT_TAG 21AD3E1D0C88B438FA7C951CD2C2CA1A175E96142212FB9D2AB89E11BA41EE2C
+// LINT_TAG 2D56D0359A899047E4A2E4689D19E16C81394F8D299A1D70115F87EE0CE7BB5E
 'use strict';
 import $log from 'hlog';
 import factoryToDefectRelationController from '../factoryToDefectRelation.controller';
@@ -128,7 +128,7 @@ class factoryToDefectRelationDefectCodeController extends factoryToDefectRelatio
 
     deleteRelation() {
         let params = {
-            "gFctryDfctRelPk": this.selectedRelation.gFctryDfctRelPk,
+            "gfctryDfctRelPk": this.selectedRelation.gfctryDfctRelPk,
             "factoryCode": this.domain.selectedFactory.factoryCode
         };
         this.dataService.deleteFactoryToDefectCode(params).then(data => {
