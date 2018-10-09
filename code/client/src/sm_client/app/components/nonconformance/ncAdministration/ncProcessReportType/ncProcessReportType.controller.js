@@ -1,5 +1,6 @@
-// LINT_TAG F4B30DDBB126D8CE0C6F7EC6CB3F3A9CD16B9A15A9AB397132F09BC0C345A735
+// LINT_TAG 919F474314B691DC49927E295F14F7C553751A15A9477ADBF12172A58A9D08F9
 'use strict';
+import $log from 'hlog';
 import ComponentController from '../../../components.controller';
 
 class NcProcessReportTypeController extends ComponentController {
