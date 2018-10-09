@@ -1,4 +1,4 @@
-// LINT_TAG C1DE2B779082074B7594EC9398DEEF7D8A04BBFD1FC9AA367251A156DB97536
+// LINT_TAG 5048EEB1374F1344745619F23D50E99458DA4707AF398D7D6A7D1112F0CB6993
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
@@ -20,7 +20,7 @@ class SupplierQueryController extends SupplierMasterController {
         this.caTypeListGridContainer = 'caTypeListGridContainer';
         this.vnumbers = this.userData.suppliers;
         this.firstLoad = true;
-        this.pivotGridConfig =  null;
+        this.pivotGridConfig = null;
         this.domain.setSupplierSelected(false);
         $log.info("domain.supplierSelected: " + this.domain.supplierSelected);
         
@@ -45,7 +45,7 @@ class SupplierQueryController extends SupplierMasterController {
         this.domain = suppliermasterdomain;
         this.parent = SupplierMasterController;
         this.fromState = $stateParams.fromState;
-        this.location =  $location;
+        this.location = $location;
         
         this.smDataLabels = {};
         this.counter = 1;
@@ -87,25 +87,26 @@ class SupplierQueryController extends SupplierMasterController {
     }
 
     getListGridConfig(){
-        let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
-        gridConfig['columns'] = this.supplierQueryService.getSupplierQueryGridColumnsT(this.vari[0]);
-        gridConfig['editing'] =  {
+        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
+        gridConfig.columns = this.supplierQueryService.getSupplierQueryGridColumnsT(this.vari[0]);
+        this.baseColumnCount = gridConfig.columns.length;
+        gridConfig.editing = {
             mode: 'row'
         }
-        gridConfig['bindingOptions'] =  {
+        gridConfig.bindingOptions = {
             dataSource: 'vm.results',
             'editing.allowUpdating': false,  
             'editing.allowDeleting': false, 
             'editing.allowAdding': false, 
         }
         
-        gridConfig['columnAutoWidth'] = true;
-        gridConfig['wordWrapEnabled'] = true;
-        gridConfig['scrolling'] = true;
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+        gridConfig.scrolling = true;
         //gridConfig['selection'] = { mode: "multiple" };
         
-        let superOnContentReady = gridConfig['onContentReady'];
-        gridConfig['onContentReady'] = ( e ) => {
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
             superOnContentReady(e); 
             var dataGrid = getGridInstance(this.smListGridContainer);
@@ -140,10 +141,10 @@ class SupplierQueryController extends SupplierMasterController {
                 this.firstLoad = false;
             }
         }
-        gridConfig['onSelectionChanged'] = (e) => {    
+        gridConfig.onSelectionChanged = (e) => {    
             $log.info('onSelectionChanged', e);  
         }
-        gridConfig['onRowClick'] = (e) => {
+        gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
             this.smRowData = e.data;
             if(this.smRowData){
@@ -158,19 +159,46 @@ class SupplierQueryController extends SupplierMasterController {
                 this.navigateToGeneralTab(this.smRowData);
             }
         }
-        gridConfig['onRowRemoving'] = (e) => {
+        gridConfig.onRowRemoving = (e) => {
             $log.info('onRowRemoving', e);            
         }
-        gridConfig['onInitNewRow'] = (e) => {
+        gridConfig.onInitNewRow = (e) => {
             $log.info('onInitNewRow', e);            
         }
-        gridConfig['stateStoring'] = initGridStateStoring(this, this.smListGridContainer, this.smListGenericName);
-        gridConfig['onToolbarPreparing'] = (e) => {
+        gridConfig.stateStoring = initGridStateStoring(this, this.smListGridContainer, this.smListGenericName);
+        gridConfig.onToolbarPreparing = (e) => {
             getToolBarConfig(e, this, this.smListGridContainer, this.smListGenericName, this.gridConfigList, this.vari[0]);   
             //Add pivot grid button
             activatePivotGrid(e, this.vari[0], this.pivotGridConfig, this.smListGridData);
         }     
         return gridConfig;   
+    }
+
+    clearGridColumnsToBase(dataGrid) {
+        if ( this.smListGridConfig && this.smListGridConfig.columns ) {
+            for ( let i = (this.smListGridConfig.columns.length -1) ; i >= this.baseColumnCount ; i-- ) {
+                dataGrid.deleteColumn(i);
+            }
+        }
+    }
+    
+    buildAdditionalGridColumns(self) {
+        let dataGrid = getGridInstance( self.smListGridContainer );
+        self.clearGridColumnsToBase(dataGrid);
+    
+        let addon = [];
+        if ( self.smListGridData && self.smListGridData[0] && self.smListGridData[0].additionalFields ) {
+            addon = self.smListGridData[0].additionalFields;
+        }
+        for ( let i = 0; i < addon.length; i++ ) {
+            let field = "additionalFields[" + i + "].customValue";
+            let display = self.vari[0][addon[i].displayName];
+            dataGrid.addColumn({
+                "alignment": 'center',
+                "dataField": field,
+                "caption":   display
+            });
+        }
     }
 
     //**Get all the data to process CA and store into domain for use in another tabs*/
@@ -315,36 +343,41 @@ class SupplierQueryController extends SupplierMasterController {
         $log.info("loadSupplierList: " + query);
         if ( query ) {
             this.domain.setQuery(query);
+            var self = this;
             this.smListGridData = this.supplierQueryService.getSupplierListData(query)
                 .then(data => {
                     $log.info('Received: ', data);
                     if (data.message) {
-                        this.$state.go('error', { data: data.message });                    
-                    }
-                    this.smListGridData = data.supplierListResponseDTO;
-                    this.pivotGridConfig = updatePivotGridConfig(this.smListGridData);
-                    // this.domain.currentRecordIndex = 0;
-                    if(this.smListGridData){
-                        for(var i=0; i < this.smListGridData.length; i++){
-                            this.smListGridData[i].lastReceipt = this.dateToFrmtDate(this.smListGridData[i].lastReceipt);
-                            // this.smListGridData[i].appliesToFRACAS = (this.smListGridData[i].appliesToFRACAS == 'F'? true : false);
-                            // this.smListGridData[i].supplierLimitedToToolManufacturing = (this.smListGridData[i].supplierLimitedToToolManufacturing == 'F'? true : false);
-                            // this.smListGridData[i].srCategory = 'F';
-                            // this.smListGridData[i].supplierType = 'F';
+                        self.warningMessage = self.getVariMessage(data.message);
+                        angular.element( '#warningMess' ).modal( 'show' );
+                        //this.$state.go('error', { data: data.message });                    
+                    } else {
+                        self.smListGridData = data.supplierListResponseDTO;
+                        self.buildAdditionalGridColumns(self);
+                        self.pivotGridConfig = updatePivotGridConfig(self.smListGridData);
+                        // this.domain.currentRecordIndex = 0;
+                        if(self.smListGridData){
+                            for(var i=0; i < self.smListGridData.length; i++){
+                                self.smListGridData[i].lastReceipt = self.dateToFrmtDate(self.smListGridData[i].lastReceipt);
+                                // this.smListGridData[i].appliesToFRACAS = (this.smListGridData[i].appliesToFRACAS == 'F'? true : false);
+                                // this.smListGridData[i].supplierLimitedToToolManufacturing = (this.smListGridData[i].supplierLimitedToToolManufacturing == 'F'? true : false);
+                                // this.smListGridData[i].srCategory = 'F';
+                                // this.smListGridData[i].supplierType = 'F';
+                            }
+                            //this.loadUILayout();    
+                            self.domain.setSupplierList(self.smListGridData);
+                            if (self.smListGridData.length){
+                                self.domain.setCurrentSupplier(self.domain.supplierList[0]); 
+                                self.domain.setSupplierSelected(true);
+                            } else {
+                                self.domain.setCurrentSupplier('UNKNOWN'); 
+                                self.domain.setSupplierSelected(false);
+                            }
+                            self.domain.setDomainData(self.smListGridData); 
                         }
-                        //this.loadUILayout();    
-                        this.domain.setSupplierList(this.smListGridData);
-                        if (this.smListGridData.length){
-                            this.domain.setCurrentSupplier(this.domain.supplierList[0]); 
-                            this.domain.setSupplierSelected(true);
-                        } else {
-                            this.domain.setCurrentSupplier('UNKNOWN'); 
-                            this.domain.setSupplierSelected(false);
-                        }
-                        this.domain.setDomainData(this.smListGridData); 
+                        self.loadUILayout();
+                        $log.info('loadSupplierList RESULTS: ', self.smListGridData);
                     }
-                    this.loadUILayout();
-                    $log.info('loadSupplierList RESULTS: ', this.smListGridData);
                 });
             
             //this.loadUILayout();    

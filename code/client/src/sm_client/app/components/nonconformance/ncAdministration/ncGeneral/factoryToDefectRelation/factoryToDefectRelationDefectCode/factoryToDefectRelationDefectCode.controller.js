@@ -1,4 +1,4 @@
-// LINT_TAG 8904EB503224978B6C77604D5271C24417611256F898769E5210790A57DEA4
+// LINT_TAG FAB989D7EFCAE3A7CC382D5455A73C67CCB0AB764A95507EF774C675741C900A
 'use strict';
 import $log from 'hlog';
 import factoryToDefectRelationController from '../factoryToDefectRelation.controller';
@@ -23,9 +23,9 @@ class factoryToDefectRelationDefectCodeController extends factoryToDefectRelatio
         this.gridListContainer = 'gridListContainer';
         this.gridListConfig = this.getListGridConfigs();
 
-        if (this.domain.factoryCodeDefectData.length > 0) {
+        if (this.domain.factoryCodeDefectData && this.domain.factoryCodeDefectData.length > 0) {
             this.factoryToDefectRelationGridData = this.domain.factoryCodeDefectData;
-        } else {
+        } else if (this.domain.selectedFactory) {
             this.loadFactoryToDefectData();
         }
 
@@ -128,7 +128,7 @@ class factoryToDefectRelationDefectCodeController extends factoryToDefectRelatio
 
     deleteRelation() {
         let params = {
-            "gFctryDfctRelPk": this.selectedRelation.gFctryDfctRelPk,
+            "gfctryDfctRelPk": this.selectedRelation.gfctryDfctRelPk,
             "factoryCode": this.domain.selectedFactory.factoryCode
         };
         this.dataService.deleteFactoryToDefectCode(params).then(data => {

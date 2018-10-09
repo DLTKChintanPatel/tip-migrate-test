@@ -114,6 +114,7 @@
 <div ng-if="vm.element.elementType == 'QBinput'" ng-show="vm.element.isVisible">
 	<div class="row">
 		<div class="col-xs-12">
+			<label ng-if="vm.element.showLabel">{{vm.lang[vm.element.displayLabelID]}}</label>
 			<input type="text" ng-model="vm.element.dataSource[vm.element.bindValue]" maxlength="{{vm.element.maxlength}}" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}" ng-change="vm.element.ngChangeEvent()" ng-blur="vm.element.ngBlurEvent()" ng-readonly="vm.element.isReadOnly" ng-enter="vm.element.ngEnterEvent()"/>
 		</div>
 	</div>
@@ -121,6 +122,7 @@
 <div ng-if="vm.element.elementType == 'QBfindtext'" ng-show="vm.element.isVisible">
 	<div class="row">
 		<div class="col-xs-12">
+			<label ng-if="vm.element.showLabel">{{vm.lang[vm.element.displayLabelID]}}</label>
 			<input type="text" ng-model="vm.element.dataSource[vm.element.bindValue]" maxlength="{{vm.element.maxlength}}" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}" ng-change="vm.element.ngChangeEvent()" ng-blur="vm.element.ngBlurEvent()" ng-readonly="vm.element.isReadOnly" ng-enter="vm.element.ngEnterEvent()"/>
 			<span ng-click="!vm.element.isReadOnly && vm.element.ngClickEvent2(vm.element.id)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
 		</div>
@@ -130,6 +132,7 @@
 <div ng-if="vm.element.elementType == 'QBinputDate'" ng-show="vm.element.isVisible">
 	<div class="row">
 		<div class="col-xs-12">
+			<label ng-if="vm.element.showLabel">{{vm.lang[vm.element.displayLabelID]}}</label>
 			<input type="date" max="2999-12-31" ng-model="vm.element.dataSource[vm.element.bindValue]" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}" ng-readonly="vm.element.isReadOnly" ng-enter="vm.element.ngEnterEvent()"/>
 		</div>
 	</div>
@@ -145,6 +148,7 @@
 <div ng-if="vm.element.elementType == 'QBinputNumber'" ng-show="vm.element.isVisible">
 	<div class="row">
 		<div class="col-xs-12">
+			<label ng-if="vm.element.showLabel">{{vm.lang[vm.element.displayLabelID]}}</label>
 			<input type="number" ng-model="vm.element.dataSource[vm.element.bindValue]" onkeydown="javascript: return event.keyCode == 69 ? false : true" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}" ng-readonly="vm.element.isReadOnly" ng-enter="vm.element.ngEnterEvent()"/>
 		</div>
 	</div>
@@ -160,6 +164,7 @@
 <div ng-if="vm.element.elementType == 'QBchoice'" ng-show="vm.element.isVisible">
 	<div class="row">
 		<div class="col-xs-12">
+			<label ng-if="vm.element.showLabel">{{vm.lang[vm.element.displayLabelID]}}</label>
 			<select ng-model="vm.element.dataSource[vm.element.bindValue]" class="form-control" ng-change="vm.element.ngChangeEvent(vm.element.bindValue,vm.element.id)" ng-options="temp.id as temp.name group by temp.group for temp in vm.element.dataSource[vm.element.dropdownselection]" ng-disabled="vm.element.isReadOnly" ng-enter="vm.element.ngEnterEvent()"></select>
 		</div>
 	</div>
@@ -167,6 +172,7 @@
 <div ng-if="vm.element.elementType == 'QBchoicemulti'" ng-show="vm.element.isVisible">
 	<div class="row">
 		<div class="col-xs-12">
+			<label ng-if="vm.element.showLabel">{{vm.lang[vm.element.displayLabelID]}}</label>
 			<select ng-model="vm.element.dataSource[vm.element.bindValue]" multiple class="form-control" ng-change="vm.element.ngChangeEvent(vm.element.bindValue,vm.element.id)" ng-options="temp.id as temp.name group by temp.group for temp in vm.element.dataSource[vm.element.dropdownselection]" ng-disabled="vm.element.isReadOnly" ng-enter="vm.element.ngEnterEvent()"></select>
 		</div>
 	</div>
@@ -223,7 +229,7 @@
 		</div>
 	</div>
 </div>
-<div ng-if="vm.element.elementType == 'searchableinput'" ng-show="vm.element.isVisible && !vm.element.isReadOnly">
+<div ng-if="vm.element.elementType == 'searchableinput' && vm.element.isVisible && !vm.element.isReadOnly">
 	<div class="row">
 		<div class="col-sm-12 has-feedback">
 			<label>{{vm.lang[vm.element.displayLabelID] || vm.element.label}}</label><span ng-show="vm.element.isRequired" class="required">*</span>
@@ -232,7 +238,7 @@
 		</div>
 	</div>
 </div>
-<div ng-if="vm.element.elementType == 'searchableinput'" ng-show="vm.element.isVisible && vm.element.isReadOnly">
+<div ng-if="vm.element.elementType == 'searchableinput' && vm.element.isVisible && vm.element.isReadOnly">
 	<div class="row">
 		<div class="col-sm-12 has-feedback">
 			<label>{{vm.lang[vm.element.displayLabelID] || vm.element.label}}</label><span ng-show="vm.element.isRequired" class="required">*</span>

@@ -1,4 +1,4 @@
-// LINT_TAG C77A6C4C3A18FCFABFEEAB302E0AFD6911ACF07A8F9A6F70DE964375A3F5ED72
+// LINT_TAG D208D208F33D70C10696A44D6267375045F34DF8E818B2F574FB49A738796937
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -45,6 +45,7 @@ class NonconformanceController extends ComponentController {
         this.yesAction = () => { angular.element('#warnignMessYesNoNc').modal('hide'); };
         this.noAction = () => { angular.element('#warnignMessYesNoNc').modal('hide'); };
         this.okAction = () => { angular.element('#warningMessNc').modal('hide'); };
+        this.ncSubscriptionSaveSuccessAction = null;
         this.focusId = null;
         if ( !this.vari ) {
             this.initLanguage( $timeout );
@@ -953,7 +954,10 @@ class NonconformanceController extends ComponentController {
     }
 
     ncSubscriptionClickOk () {
-        angular.element('#ncSubscriptionModal').modal('hide');
+        this.ncSubscriptionSaveSuccessAction = () => {
+            angular.element('#ncSubscriptionModal').modal('hide');
+        };
+        this.saveNcSubscription();
     }
 
     ncSubscriptionClickCancel () {
@@ -1284,16 +1288,22 @@ class NonconformanceController extends ComponentController {
                         this.ncSubscriptionModified = false;
                         this.ncSubscriptionModifiedRow = null;
                         this.ncSubscriptionSavedRow = null;
-                        this.getNcSubscription(ncsn, loginId, businessUnit);
+                        if(this.ncSubscriptionSaveSuccessAction) {
+                            this.ncSubscriptionSaveSuccessAction();
+                            this.ncSubscriptionSaveSuccessAction = null;
+                        } else {
+                            this.getNcSubscription(ncsn, loginId, businessUnit);
+                        }
                     }
                 });
             } else {
                 let params = {
                     ncSubscriptionRelationPk: this.ncSubscriptionModifiedRow.ncSubscriptionRelationPk,
                     loginId: this.ncSubscriptionModifiedRow.loginId,
-                    subscriptionIdent: this.ncSubscriptionModifiedRow.subscriptionIdent
+                    subscriptionIdent: this.ncSubscriptionModifiedRow.subscriptionIdent,
+                    businessUnit: this.userData.businessUnit
                 };
-                this.nonconformanceservice.updateNcSubscriptionRelation(params).this(data => {
+                this.nonconformanceservice.updateNcSubscriptionRelation(params).then(data => {
                     if (data.message) {
                         this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                         angular.element('#warningMessNc').modal('show');
@@ -1304,9 +1314,45 @@ class NonconformanceController extends ComponentController {
                         this.ncSubscriptionModified = false;
                         this.ncSubscriptionModifiedRow = null;
                         this.ncSubscriptionSavedRow = null;
-                        this.getNcSubscription(ncsn, loginId, businessUnit);
+                        if(this.ncSubscriptionSaveSuccessAction) {
+                            this.ncSubscriptionSaveSuccessAction();
+                            this.ncSubscriptionSaveSuccessAction = null;
+                        } else {
+                            this.getNcSubscription(ncsn, loginId, businessUnit);
+                        }
                     }
                 })
+            }
+        } else if (this.ncSubscriptionModified && !this.ncSubscriptionModifiedRow.loginId) {
+            this.warningMessage = this.vari[0].PLEASE_ENTER_LOGIN_ID;
+            this.okAction = () => {
+                let rows = this.getFilteredNcSubscriptionData();
+                angular.element('#warningMessNc').modal('hide');
+                for(let i = 0; i < rows.length; i++) {
+                    if(rows[i].ncSubscriptionRelationPk === this.ncSubscriptionModifiedRow.ncSubscriptionRelationPk) {
+                        getGridInstance(this.ncSubscriptionGridContainer).editCell(i, 'loginId');
+                        break;
+                    }
+                }
+            };
+            angular.element('#warningMessNc').modal('show');
+        } else if (this.ncSubscriptionModified && !this.ncSubscriptionModifiedRow.subscriptionIdent) {
+            this.warningMessage = this.vari[0].PLEASE_ENTER_SUBSCRIPTION_IDENTIFIER;
+            this.okAction = () => {
+                let rows = this.getFilteredNcSubscriptionData();
+                angular.element('#warningMessNc').modal('hide');
+                for(let i = 0; i < rows.length; i++) {
+                    if(rows[i].ncSubscriptionRelationPk === this.ncSubscriptionModifiedRow.ncSubscriptionRelationPk) {
+                        getGridInstance(this.ncSubscriptionGridContainer).editCell(i, 'subscriptionIdent');
+                        break;
+                    }
+                }
+            };
+            angular.element('#warningMessNc').modal('show');
+        } else {
+            if (this.ncSubscriptionSaveSuccessAction) {
+                this.ncSubscriptionSaveSuccessAction();
+                this.ncSubscriptionSaveSuccessAction = null;
             }
         }
     }
@@ -1801,7 +1847,7 @@ class NonconformanceController extends ComponentController {
             }
         }
 
-        if ( this.ncRecord.ncsn ) {
+        if ( this.ncRecord && this.ncRecord.ncsn ) {
             let params = {
                 "elementId": elementIdList,
                 "ncsn":  this.ncRecord.ncsn,
@@ -2000,6 +2046,24 @@ class NonconformanceController extends ComponentController {
                 }
             } );
         }
+    }
+
+    saveNcType(){
+        let params = this.nctypesetupdomain.getSaveNcTypeReqDto();
+        return this.dataService.saveOrUpdateNcType(params).then(data =>{
+            if(data.data.message){
+                this.displayErrorMessage( data.data.message );
+                return false
+            }
+            else{
+                if(data.data.ncType){
+                    this.nctypesetupdomain.saveNcTypeCallback( data.data.ncType, params.newNcType );
+                    this.domain.setNcType( data.data.ncType );
+                    this.ncType = this.ncData.ncTypeObject ? this.ncData.ncTypeObject : this.domain.getNcType();
+                }
+                return true;
+            }
+        })
     }
 
 }

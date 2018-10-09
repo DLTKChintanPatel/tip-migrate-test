@@ -1,4 +1,4 @@
-// LINT_TAG 1E3DAA25D0470CD1196DD063E97D3C1F36FC8F348F6DB8E20DE1C37D1CD52252
+// LINT_TAG 5E33B1C63C0B9AA6962FD4017D94B3EC26FD878426C5260117CC7A42BE6E6249
 'use strict';
 import $log from 'hlog';
 import programToNcrApprovalRelationController from '../programToNcrApprovalRelation.controller';
@@ -105,8 +105,12 @@ class programToNcrApprovalRelationListController extends programToNcrApprovalRel
 			{
                 alignment: 'center',
 				dataType: "boolean",
-                dataField: 'useProgramMrbAppr' == "T" ? true : false,
-                caption: lang.NCR_REL_APPROVING_PROGRAM
+                dataField: 'useProgramMrbAppr',
+                caption: lang.NCR_REL_APPROVING_PROGRAM,
+                calculateCellValue: function (data) {
+                    let cellvalue = (data.useProgramMrbAppr == 'T' || data.useProgramMrbAppr == true)? true: false;
+                    return cellvalue;
+                },
             }, 
             {
                 alignment: 'center',

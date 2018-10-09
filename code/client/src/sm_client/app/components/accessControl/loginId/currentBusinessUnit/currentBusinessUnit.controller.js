@@ -1,4 +1,4 @@
-// LINT_TAG E1017E8C21D2DDF0E2D8AE5925226A94310DFDDBF81ED4A2BFAAEBDCEE7EE96E
+// LINT_TAG 4A25616EEF8FC67B206AEE0EA42ADCBA106756B9DE5E487C74636EC2AD7892E7
 'use strict';
 import $log from 'hlog';
 import LoginIdController from '../loginId.controller';
@@ -8,6 +8,7 @@ import { openDepartmentFindForm } from '../../../common/departmentFindForm/depar
 import { openLoginIdFindForm } from '../../../common/loginIdFindForm/loginIdFindForm.controller';
 import { openWorkShiftFindForm } from '../../../common/workShiftFindForm/workShiftFindForm.controller';
 import { openPersonnelTitleFindForm } from '../../../common/personnelTitleFindForm/personnelTitleFindForm.controller';
+import { openCustomerFindForm } from '../../../common/customerFindForm/customerFindForm.controller';
 
 class CurrentBusinessUnitController extends LoginIdController {
     constructor(currentBusinessUnitService, dataService, $state, loginIdDomain, $stateParams, $q, $scope, $location, $timeout) {
@@ -283,8 +284,8 @@ class CurrentBusinessUnitController extends LoginIdController {
             } else {
                 self.dataService.getUser().setUserData(result.data);
                 console.log("NEW Dataservice user Data", self.dataService.getUser().getUserData());
-                setTimeout(self.scope.$emit('BUSINESS_UNIT_CHANGED'), 1000);
-                setTimeout(self.scope.$emit('LOGIN_ID_RECORD_CHANGED'), 500);
+                self.scope.$emit('BUSINESS_UNIT_CHANGED');
+                self.scope.$emit('LOGIN_ID_RECORD_CHANGED');
                 super.updateUserData(self.newBU);
                 angular.element("#currentBusinessUnitSelectBU").modal("hide");
                 document.getElementById("currentBusinessUnitDefaultBUBtn").disabled = true;
@@ -325,11 +326,14 @@ class CurrentBusinessUnitController extends LoginIdController {
 
     departmentFindFormGridClickOK ( selectedRow ) {
         angular.element( '#departmentQuery' ).modal( 'hide' );
-        if(selectedRow && selectedRow[0].deptNum)
-        this.domain.currentBusinessUnitDetail.deptNum = selectedRow[0].deptNum;
+        if(selectedRow && selectedRow[0].deptNumber) {
+            this.domain.currentBusinessUnitDetail.deptNum = selectedRow[0].deptNumber;
+            this.domain.currentBusinessUnitDetail.deptNumDescription = selectedRow[0].deptName;
+            this.currentBusinessUnitDataChanged();
+        }
     }
 
-    openLoginIdForm(index){
+    openLoginIdForm(){
         angular.element("#loginIdQuery").modal("show")
         openLoginIdFindForm(this);
     }
@@ -338,6 +342,9 @@ class CurrentBusinessUnitController extends LoginIdController {
         angular.element('#loginIdQuery').modal('hide');
         if(selectedRoe && selectedRoe[0].loginId){
             this.domain.currentBusinessUnitDetail.supervisor = selectedRoe[0].loginId;
+            this.domain.currentBusinessUnitDetail.supervisorFirstName = selectedRoe[0].firstName;
+            this.domain.currentBusinessUnitDetail.supervisroLastName = selectedRoe[0].lastName;
+            this.currentBusinessUnitDataChanged();
         }
     }
 
@@ -349,13 +356,14 @@ class CurrentBusinessUnitController extends LoginIdController {
     personnelTitleFindFormGridClickOK(selectedRows) {
         if(selectedRows != null && selectedRows[0] != null) {
             this.domain.currentBusinessUnitDetail.personnelTitle = selectedRows[0].personnelTitle;
+            this.domain.currentBusinessUnitDetail.personnelTitleDescription = selectedRows[0].personnelTitleDesc;
             this. currentBusinessUnitDataChanged();
         }
         angular.element('#personnelTitleQuery').modal('hide');
     }
 
-    openWorkShiftForm(index){
-        angular.element("#workShiftFind").modal("show")
+    openWorkShiftForm(){
+        angular.element("#workShiftFind").modal("show");
         openWorkShiftFindForm(this);
     }
 
@@ -363,10 +371,24 @@ class CurrentBusinessUnitController extends LoginIdController {
         angular.element('#workShiftFind').modal('hide');
         if(selectedRow && selectedRow[0].workShift){
             this.domain.currentBusinessUnitDetail.workShift = selectedRow[0].workShift;
+            this.domain.currentBusinessUnitDetail.workShiftDescription = selectedRow[0].workShiftDesc;
             this.currentBusinessUnitDataChanged();
         }
     }
-  
+
+    openCustomerFindForm() {
+        angular.element("#customerQuery").modal("show")
+        openCustomerFindForm(this);
+    }
+
+    customerFindFormGridClickOK(selectedRow) {
+        angular.element("#customerQuery").modal("hide");
+        if(selectedRow && selectedRow[0].customer) {
+            this.domain.currentBusinessUnitDetail.restrictCustomer = selectedRow[0].customer;
+            this.domain.currentBusinessUnitDetail.restrictCustomerName = selectedRow[0].customerName;
+            this.currentBusinessUnitDataChanged();
+        }
+    }
 }
 
 export default CurrentBusinessUnitController;

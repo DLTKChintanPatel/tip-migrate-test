@@ -1,4 +1,4 @@
-// LINT_TAG 772E97AFEA2471F7DE605D3EEC927A31BB8BF8500033F1C5BA115B8466CC380E
+// LINT_TAG BBF5D36ED45A0D81CD592856ED2ECBB34E37241B3BBC358D22EBE5ED5D1E32F0
 'use strict';
 import $log from 'hlog';
 import ncTypeSetupController from '../../ncTypeSetup.controller';
@@ -19,7 +19,34 @@ class ncTypeSetupCodeUsageForceController extends ncTypeSetupController {
         this.loadCauseCodeByNcType("T");
         this.loadDispositionCodeByNcType("T");
         this.loadProcessCodeList("T");
+        this.manageScreenAccess();
+
+        let self = this;
+
+        $scope.$on( 'LANGUAGE_READY', function () {
+            self.vari = self.dataService.returnLanguage();
+        } );
+
+        $scope.$on( 'RECORD_CHANGED', function ( event, arg ) {
+            self.manageScreenAccess();
+        } );
+
+        $scope.$on( 'CANCEL_DATA', function ( event, arg ) {
+            self.manageScreenAccess();
+        } );
+
+        $scope.$on( 'SAVE_DATA', function ( event, arg ) {
+            self.manageScreenAccess();
+        } );
     }
+
+    manageScreenAccess(){
+        this.screenIsViewOnly= false;
+        if(this.isNcTypeModuleViewOnly()){
+            this.screenIsViewOnly = true;
+        }
+    }
+    
 
     loadCauseCodeByNcType( useRelation ) {
         if ( this.domain.ncType && this.domain.ncType.typeCode ) {
@@ -96,6 +123,34 @@ class ncTypeSetupCodeUsageForceController extends ncTypeSetupController {
                     }
                 } );
         }
+    }
+
+    
+    cleanup ( eventType, event ) {
+        $log.info( "cleanup eventType =" + eventType );
+        var doLogout = true;
+        switch ( eventType ) {
+            case "stateChange":
+                super.cleanup();
+                $log.info( "goingtostate=", super.getGoingToState() );
+                if ( this.domain.saveDataDisable == false && this.checkGoingIsTotallyNewState()) {
+                    event.preventDefault();
+                    this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    angular.element( '#forceUsageWarningMess' ).modal( 'show' );
+                }
+                doLogout = false;
+
+                break;
+            case "tip:download":
+                doLogout = false;
+                break;
+            case "unloadHandler":
+            case "tip:logout":
+                $log.info( "unloadHandler" );
+                doLogout = false;
+                break;
+        }
+        return doLogout;
     }
 }
 

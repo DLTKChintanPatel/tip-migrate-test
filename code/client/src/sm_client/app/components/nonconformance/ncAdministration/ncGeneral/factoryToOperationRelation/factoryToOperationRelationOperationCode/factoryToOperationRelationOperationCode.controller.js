@@ -1,4 +1,4 @@
-// LINT_TAG B0AE605CF2780D89592E7DA57BD6E8F6F3A22E7C4BF1712D3B3F5937A18A6045
+// LINT_TAG 3BDAC901424E58A51266D5F9A612E770AA9D9E37E6D10DAC3C33F7B7E2B9856B
 'use strict';
 import $log from 'hlog';
 import factoryToOperationRelationController from '../factoryToOperationRelation.controller';
@@ -25,7 +25,7 @@ class factoryToOperationRelationOperationCodeController extends factoryToOperati
 
         if (this.domain.factoryOperationData) {
             this.factoryToOperationRelationGridData = this.domain.factoryOperationData;
-        } else {
+        } else if (this.domain.selectedFactory) {
             this.loadFactoryToOperationData();
         }
 

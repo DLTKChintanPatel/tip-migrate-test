@@ -1,3 +1,4 @@
+// LINT_TAG DDCA747C2DFF5470C7E19CE3122486BE3E95FA5C50B636C5F9CADAC3D6C60576
 'use strict';
 import $log from 'hlog';
 import ncTypeSetupController from '../../ncTypeSetup.controller';
@@ -12,6 +13,59 @@ class ncTypeSetupIntegrationTypeController extends ncTypeSetupController {
         this.ncTypeSetupIntegrationTypeService = ncTypeSetupIntegrationTypeService;
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
+        this.manageScreenAccess();
+
+        let self = this;
+        
+        $scope.$on( 'LANGUAGE_READY', function () {
+            self.vari = self.dataService.returnLanguage();
+        } );
+
+        $scope.$on( 'RECORD_CHANGED', function ( event, arg ) {
+            self.manageScreenAccess();
+        } );
+
+        $scope.$on( 'CANCEL_DATA', function ( event, arg ) {
+            self.manageScreenAccess();
+        } );
+
+        $scope.$on( 'SAVE_DATA', function ( event, arg ) {
+            self.manageScreenAccess();
+        } );
+    }
+
+    manageScreenAccess(){
+        this.screenIsViewOnly= false;
+        if(this.isNcTypeModuleViewOnly()){
+            this.screenIsViewOnly = true;
+        }
+    }
+
+    cleanup ( eventType, event ) {
+        $log.info( "cleanup eventType =" + eventType );
+        var doLogout = true;
+        switch ( eventType ) {
+            case "stateChange":
+                super.cleanup();
+                $log.info( "goingtostate=", super.getGoingToState() );
+                if ( this.domain.saveDataDisable == false && this.checkGoingIsTotallyNewState()) {
+                    event.preventDefault();
+                    this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    angular.element( '#moduleIntegrationWarningMess' ).modal( 'show' );
+                }
+                doLogout = false;
+
+                break;
+            case "tip:download":
+                doLogout = false;
+                break;
+            case "unloadHandler":
+            case "tip:logout":
+                $log.info( "unloadHandler" );
+                doLogout = false;
+                break;
+        }
+        return doLogout;
     }
 }
 

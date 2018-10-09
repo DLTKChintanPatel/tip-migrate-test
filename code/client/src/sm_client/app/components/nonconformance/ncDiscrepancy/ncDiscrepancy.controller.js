@@ -1,4 +1,4 @@
-// LINT_TAG 1DC288C76A6242526A6958351C617ADA5C641054AD2D9AE6A401500C22506018
+// LINT_TAG F569B419016C281A17B900C4F903BA7A46961183EB98755EBFEF4DF2E23CE585
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -44,7 +44,8 @@ class ncDiscrepancyController extends NonconformanceController {
         if ( this.$state.current.name.includes('nctypesetupuiconfig') ) {
             this.isFromNcUIConfig = true;
             this.domain.clear();
-            this.domain.setNcType( nctypesetupdomain.ncType );
+            this.nctypesetupdomain = nctypesetupdomain;
+            this.domain.setNcType( this.nctypesetupdomain.ncType );
         }
         this.creatingNC = false;
         this.caChanged = new Set();
@@ -167,11 +168,13 @@ class ncDiscrepancyController extends NonconformanceController {
     initUISortingOptions () {
         this.sortableOptionsNCDrawer = {
             "connectWith": '#NCDiscrepancyParentId .tipitem',
-            'ui-floating': true
+            'ui-floating': true,
+            "helper": 'clone',
         };
         this.sortableOptionsGeneralView = {
             "connectWith": '#NCDiscrepancyParentId .tipitem',
             'ui-floating': true,
+            "helper": 'clone',
             "receive":        () => {
                 this.generalView.map( function ( i ) {
                     if( i.validationType == 'D' ) {
@@ -184,6 +187,7 @@ class ncDiscrepancyController extends NonconformanceController {
         this.sortableOptionsStandardView = {
             "connectWith": '#NCDiscrepancyParentId .tipitem',
             'ui-floating': true,
+            "helper": 'clone',
             "receive":        () => {
                 this.standardView.map( function ( i ) {
                     if( i.validationType == 'D' ) {
@@ -328,7 +332,7 @@ class ncDiscrepancyController extends NonconformanceController {
                 "isLockIconVisible":        false,
                 "isRequiredIconVisible":    true,
                 "isLookupIconVisible":      false,
-                "isNallIconVisible":        false,
+                "isNullIconVisible":        false,
                 "isValidationIconVisible":  false
             },
             {
@@ -358,7 +362,7 @@ class ncDiscrepancyController extends NonconformanceController {
                 "isLockIconVisible":        true,
                 "isRequiredIconVisible":    false,
                 "isLookupIconVisible":      true,
-                "isNallIconVisible":        true,
+                "isNullIconVisible":        true,
                 "isValidationIconVisible":  true
             },
             {
@@ -375,7 +379,7 @@ class ncDiscrepancyController extends NonconformanceController {
                 "isLockIconVisible":        true,
                 "isRequiredIconVisible":    false,
                 "isLookupIconVisible":      true,
-                "isNallIconVisible":        true,
+                "isNullIconVisible":        true,
                 "isValidationIconVisible":  true
             },
             {
@@ -923,14 +927,13 @@ class ncDiscrepancyController extends NonconformanceController {
     }
 
     openTaskPlanning () {
-        this.validateNclinesData( () => {
+        this.validateNclinesData().then(() => {
             let savePromise = this.saveData();
-            let self = this;
-            savePromise.then( function () {
+            savePromise.then( () => {
                 let params = {
-                    "currentLetter":    self.ncLineItem.ncLetter,
-                    "fromState":        self.$state.current.name,
-                    "recordIsViewOnly": self.getIsStatusViewOnly(),
+                    "currentLetter":    this.ncLineItem.ncLetter,
+                    "fromState":        this.$state.current.name,
+                    "recordIsViewOnly": this.getIsStatusViewOnly(),
                     "lineNumber":       1
                 };
                 // this.$state.go('app.nonconformance.nctaskplan', params);
@@ -2053,31 +2056,35 @@ class ncDiscrepancyController extends NonconformanceController {
 
     /** Save UI layout configuration into the database */
     saveConfiguration () {
-        this.updateRecordsToElementsRelation();
-        let ncType = this.ncType.typeCode;
-        let typeRev = this.ncType.typeRev;
-        let generalView = this.getViewWithoutDataSources( this.generalView );
-        let standardView = this.getViewWithoutDataSources( this.standardView );
-        let NCDrawerView = this.getViewWithoutDataSources( this.NCDrawerView );
-
-        let uiLayout = { "generalView": generalView, "standardView": standardView, "NCDrawerView": NCDrawerView };
-        let uiLayoutString = angular.toJson( uiLayout ); //Angular toJson strips out any $$ properties.
-
-        let params = {
-            "loginId":      this.userData.loginId,
-            "screenName":   this.name,
-            "typeCode":     ncType,
-            "typeRev":      typeRev,
-            "businessUnit": this.userData.businessUnit,
-            "layoutObject": uiLayoutString
-        };
-        $log.info( "UI Layout save obj:", params );
-        super.saveUILayout( params ).then( result =>{
-            if ( result.message ) {
-                this.warningMessage = this.vari[0].ERROR_SAVING_UI_LAYOUT + result.message;
-                angular.element( '#warningMessNcDiscrep' ).modal( 'show' );
+        this.saveNcType().then( success => {
+            if(success) {
+                this.updateRecordsToElementsRelation();
+                let ncType = this.ncType.typeCode;
+                let typeRev = this.ncType.typeRev;
+                let generalView = this.getViewWithoutDataSources( this.generalView );
+                let standardView = this.getViewWithoutDataSources( this.standardView );
+                let NCDrawerView = this.getViewWithoutDataSources( this.NCDrawerView );
+        
+                let uiLayout = { "generalView": generalView, "standardView": standardView, "NCDrawerView": NCDrawerView };
+                let uiLayoutString = angular.toJson( uiLayout ); //Angular toJson strips out any $$ properties.
+        
+                let params = {
+                    "loginId":      this.userData.loginId,
+                    "screenName":   this.name,
+                    "typeCode":     ncType,
+                    "typeRev":      typeRev,
+                    "businessUnit": this.userData.businessUnit,
+                    "layoutObject": uiLayoutString
+                };
+                $log.info( "UI Layout save obj:", params );
+                super.saveUILayout( params ).then( result =>{
+                    if ( result.message ) {
+                        this.warningMessage = this.vari[0].ERROR_SAVING_UI_LAYOUT + result.message;
+                        angular.element( '#warningMessNcDiscrep' ).modal( 'show' );
+                    }
+                } );
             }
-        } );
+        });
     }
 
     allocatedDeallocate () {

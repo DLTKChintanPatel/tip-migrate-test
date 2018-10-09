@@ -1,4 +1,4 @@
-// LINT_TAG 1D2FB640F787B94EB287E19AB1EDD7EF69BFA3D4909F985D03BACACFE02E254D
+// LINT_TAG 5F078797E2A73454AB2C42E39E3C68727E4BF1BAE15F90698681CF00784D35E7
 'use strict';
 import $log from 'hlog';
 import DepartmentController from '../department.controller'
@@ -15,6 +15,7 @@ class DepartmentFormViewController extends DepartmentController {
         this.departmentService = departmentService;
         this.domain = departmentDomain;
         this.timeout = $timeout;
+        this.record = {};
         
         let newDepartmentRecord = {
             businessUnit: this.userData.businessUnit,

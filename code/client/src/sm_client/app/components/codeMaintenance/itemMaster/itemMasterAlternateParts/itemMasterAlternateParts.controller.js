@@ -1,4 +1,4 @@
-// LINT_TAG ECD060F911CE87D0EBA50A10AF063D8B19ECAC160FF5BD755714DAB1B5FDFA3
+// LINT_TAG B6BDC47D9AAFBEF1A20734A1F754136C14F1B50C28E6DC550E33DFAC872BC8E2
 'use strict';
 import $log from 'hlog';
 import ItemMasterController from '../itemMaster.controller';
@@ -78,7 +78,9 @@ class ItemMasterAlternateParts extends ItemMasterController {
         let self = this;
         this.dataLoading = true;
         this.itemMasterRecord = this.itemmasterdomain.modifiedItemMasterRecord ? angular.copy( this.itemmasterdomain.modifiedItemMasterRecord ) : angular.copy( this.itemmasterdomain.selectedListRow );
-        this.loadAlternatePartsData();
+        if (this.itemMasterRecord) {
+            this.loadAlternatePartsData();
+        }
         this.manageScreenAccess();
         setTimeout( function () {
             self.dataLoading = false;
@@ -232,7 +234,7 @@ class ItemMasterAlternateParts extends ItemMasterController {
     manageScreenAccess () {
         this.isScreenReadOnly = false;
         this.itemmasterdomain.saveDataDisable = this.itemmasterdomain.modifiedItemMasterRecord ? false : true;
-        if ( this.itemmasterdomain.accessType != "E" || (this.itemMasterRecord.businessUnit != this.userData.businessUnit || this.itemMasterRecord.RStatus != "A") ) {
+        if ( this.itemmasterdomain.accessType != "E" || (this.itemMasterRecord && (this.itemMasterRecord.businessUnit != this.userData.businessUnit || this.itemMasterRecord.RStatus != "A"))) {
             this.isScreenReadOnly = true;
             this.itemmasterdomain.deleteDisable = true
             if(this.itemmasterdomain.accessType != "E"){

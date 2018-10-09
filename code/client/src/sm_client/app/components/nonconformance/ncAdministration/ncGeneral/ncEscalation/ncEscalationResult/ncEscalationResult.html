@@ -22,7 +22,12 @@
             <div class="row">
                 <div class="col-xs-6 col-sm-6 col-lg-3 col-md-3">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].LAST_ESC_ID}}">{{vm.vari[0].LAST_ESC_ID}}</label>
-                    <input type="text" class="form-control" ng-model="vm.lastEscLoginid" ng-change="vm.escalationUpdated()" ng-disabled="vm.domain.screenIsViewOnly">
+                    <div class="col-sm-12 input-group add-on">
+                        <input type="text" class="form-control" ng-model="vm.lastEscLoginid" maxlength="8" ng-change="vm.escalationUpdated()" ng-disabled="vm.domain.screenIsViewOnly">
+                        <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;" ng-click="vm.drilldownEscalationId()">
+                            <i class="glyphicon glyphicon-info-sign" />
+                        </span>
+                    </div>
                 </div>
             </div>
         </div>
@@ -58,3 +63,5 @@
         </div>
     </div>
 </div>
+
+<tipinfodrilldownform lang='vm.vari[0]' pagescope='vm'></tipinfodrilldownform>

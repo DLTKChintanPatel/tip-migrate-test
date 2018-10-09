@@ -1,4 +1,4 @@
-// LINT_TAG 2657E5867EC6BD8F9A4E999420FD6A2BC8A5EF5F909F592EEB3989D3751243B3
+// LINT_TAG 2EA83D0D54FE6C00E4EC83C09D3C7107F988BA9F2C174811768974D43109ECDA
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -437,10 +437,10 @@ class QueryBuilderController extends ComponentController {
             ngEnterEvent: "quickFind"
         };
 
-        this.quickFindView.push(criteria)
-        this.quickFindView.push(operation);
         this.quickFindView.push(column);
-
+        this.quickFindView.push(operation);
+        this.quickFindView.push(criteria)
+        
         this.lookUpUIElementById = super.createAndLoadLookUpMap([this.queryView, this.quickFindView]);
 
         if (column.dataSource[column.bindValue]) {

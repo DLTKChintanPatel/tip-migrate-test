@@ -1,4 +1,4 @@
-// LINT_TAG E5F21C9473F18AD342DB62135CBBD47B4F77E7FBF031FB9594FD224AF7738122
+// LINT_TAG 1AFBC832F3F4AF08FC36BCAFD7A4CB74E671625D2295D9978A487BB3ADD5D0B2
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -13,13 +13,15 @@ import departmentFindForm from '../../../common/departmentFindForm/departmentFin
 import loginIdFindForm from '../../../common/loginIdFindForm/loginIdFindForm';
 import personnelTitleFindFoem from '../../../common/personnelTitleFindForm/personnelTitleFindForm';
 import workShiftFindForm from '../../../common/workShiftFindForm/workShiftFindForm';
+import customerFindForm from '../../../common/customerFindForm/customerFindForm';
 
 let currentBusinessUnit = angular.module('currentBusinessUnit', [
     'ui.router','dx','ngSanitize','app.common', 'grid',
     departmentFindForm.name,
     loginIdFindForm.name,
     personnelTitleFindFoem.name,
-    workShiftFindForm.name
+    workShiftFindForm.name,
+    customerFindForm.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

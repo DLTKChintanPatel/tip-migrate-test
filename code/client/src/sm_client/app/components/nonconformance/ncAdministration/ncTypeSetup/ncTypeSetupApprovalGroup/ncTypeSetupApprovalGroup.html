@@ -2,14 +2,14 @@
     <div class="row margin-btn-rows">   
         <div class="col-md-12 col-sm-12 col-xs-12">
             <div class="row">
-                <div class="col-md-4 col-sm-5">
+                <div class="col-md-6 col-sm-6">
                     <fieldset class="scheduler-border">
                         <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].ENABLE_ADDITIONAL_NC_TYPE_TO_APPROVAL}}">{{vm.vari[0].ENABLE_ADDITIONAL_NC_TYPE_TO_APPROVAL}}</legend>
-                            <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.ncType.enableApprovalRelation" ng-change="vm.dataModified();"/>
+                            <input type="checkbox" ng-disabled="vm.isScreenReadOnlyGrid" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.locationChange()" ng-model="vm.domain.ncType.enableApprovalRelation" ng-change="vm.dataModified();"/>
                             <label>{{vm.vari[0].LOCATION_CODE}}</label>
                     </fieldset>
                 </div>
-                <div class="col-md-offset-4 col-md-4 col-sm-4">
+                <div class="col-md-offset-2 col-md-4 col-sm-4">
                     <div class="pull-right">
                         <button class="btn btn-default" ng-attr-title="{{vm.vari[0].NEW}}" ng-disabled="vm.isGridDataModified || vm.isScreenReadOnlyGrid || !vm.domain.ncType || !(vm.domain.ncType.ncTypePk > 0)"
                             ng-click="vm.addRow()">
@@ -58,7 +58,7 @@
 <!-- <tiploginidfindform lang="vm.vari[0]" pagescope="vm"  style="z-index: 1070;"></tiploginidfindform>  -->
     
 <!-- Warning Modal -->
-<div class="modal fade" id="warningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal fade" id="apprWarningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">

@@ -1,4 +1,4 @@
-// LINT_TAG EBEABF1462C62442F83C72B06D8B5049C232941483995ABA238958ED50611D09
+// LINT_TAG F0DAD5C6D3C3AA3637801356761386356B6FA1057471BDF13124A6DB17DAF969
 'use strict';
 import $log from 'hlog';
 import LoginIdController from '../loginId.controller';
@@ -179,7 +179,7 @@ class loginIdProjectAccessController extends LoginIdController {
     addProjectAccess() {
         // Show the project find form
         angular.element('#projectQuery').modal('show');
-        openProjectFindForm(this);
+        openProjectFindForm(this, null, false, true);
     }
 
     deleteProjectAccess() {

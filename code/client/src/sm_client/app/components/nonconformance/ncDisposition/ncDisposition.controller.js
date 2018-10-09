@@ -1,4 +1,4 @@
-// LINT_TAG C4BAE5EA3052C6691195DEFC71AA10CB21533A8C7B0A371FB11467135033B09D
+// LINT_TAG 2AA1EDAA1B2D549F7DE1B683743222B7E286FE146DE861BDDFC61D23953995D4
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -42,7 +42,8 @@ class ncDispositionController extends NonconformanceController {
         if ( this.$state.current.name.includes('nctypesetupuiconfig') ) {
             this.isFromNcUIConfig = true;
             this.domain.clear();
-            this.domain.setNcType( nctypesetupdomain.ncType );
+            this.nctypesetupdomain = nctypesetupdomain;
+            this.domain.setNcType( this.nctypesetupdomain.ncType );
         }
         this.defaultContacts = [];
         this.traceGridData = [];
@@ -67,6 +68,7 @@ class ncDispositionController extends NonconformanceController {
         this.actionNeededMemoIsReadOnly = true;
         this.actionTakenMemoIsReadOnly = true;
         this.dispositionManagerIsIncomplete = true;
+        this.useDispositionManager = false;
 
         this.updateProcessEnabled();
         
@@ -219,11 +221,13 @@ class ncDispositionController extends NonconformanceController {
     initUISortingOptions () {
         this.sortableOptionsNCDrawer = {
             "connectWith": '#NCDispositionId .tipitem',
-            'ui-floating': true
+            'ui-floating': true,
+            "helper": 'clone'
         };
         this.sortableOptionsGeneralView = {
             "connectWith": '#NCDispositionId .tipitem',
             'ui-floating': true,
+            "helper": 'clone',
             "receive":        () => {
                 this.generalView.map( function ( i ) {
                     if( i.validationType == 'D' ) {
@@ -236,6 +240,7 @@ class ncDispositionController extends NonconformanceController {
         this.sortableOptionsStandardView = {
             "connectWith": '#NCDispositionId .tipitem',
             'ui-floating': true,
+            "helper": 'clone',
             "receive":        () => {
                 this.standardView.map( function ( i ) {
                     if( i.validationType == 'D' ) {
@@ -501,7 +506,7 @@ class ncDispositionController extends NonconformanceController {
                 "isLockIconVisible":        false,
                 "isRequiredIconVisible":    true,
                 "isLookupIconVisible":      false,
-                "isNallIconVisible":        false,
+                "isNullIconVisible":        false,
                 "isValidationIconVisible":  false
             },
             {
@@ -518,7 +523,7 @@ class ncDispositionController extends NonconformanceController {
                 "isLockIconVisible":        false,
                 "isRequiredIconVisible":    false,
                 "isLookupIconVisible":      false,
-                "isNallIconVisible":        true,
+                "isNullIconVisible":        true,
                 "isValidationIconVisible":  false
             },
             {
@@ -573,7 +578,7 @@ class ncDispositionController extends NonconformanceController {
                 "isLockIconVisible":        true,
                 "isRequiredIconVisible":    false,
                 "isLookupIconVisible":      true,
-                "isNallIconVisible":        true,
+                "isNullIconVisible":        true,
                 "isValidationIconVisible":  true
             },
             {
@@ -759,9 +764,9 @@ class ncDispositionController extends NonconformanceController {
             }
             
             let validate = "O";
-            validate = (this.ncType.activateDis == 'T' || this.ncType.activateDispositionManager == 'T') ? "O" : "D";
+            validate = (this.ncType.activateDis == 'T' || this.ncType.activateDispositionManager == 'T') ? "O" : (this.isFromNcUIConfig? "O" : "D");
             this.setElementState("detailTaskPlanReq", (this.ncPwAdmin.allowEditTaskPlanReq == 'F') ? "T" : "F", validate, "F");
-            if (validate == "O") {
+            if ( validate == "O" && this.lookUpUIElementById.detailTaskPlanReq.dataSource ) {
                 this.lookUpUIElementById.detailTaskPlanReq.dataSource.detailTaskPlanReq = this.ncType.activateTaskPlanningDis;
             }
 
@@ -838,7 +843,7 @@ class ncDispositionController extends NonconformanceController {
         });
         } else {
             if (this.domain.isNcUpdating || this.originalActionNeededMemo !== this.actionNeededMemo || this.originalActionTakenMemo !== this.actionTakenMemo) {
-                this.saveDispositionManager(getGridContainer(this.dispositionManagerGridContainer).getSelectedRowsData()[0]).then(data => {
+                this.saveDispositionManager(getGridInstance(this.dispositionManagerGridContainer).getSelectedRowsData()[0]).then(data => {
                     this.processToNextNcStatus();
                 });
             } else {
@@ -1856,6 +1861,7 @@ class ncDispositionController extends NonconformanceController {
         this.defaultUiFields();
         let loadCustomElementPromise = this.loadCustomElements();
         Promise.all( [ loadCustomElementPromise ] ).then( () => {
+            console.log(`LOADED CUSTOM ELEMENTS`);
             let ncType = this.ncType.typeCode;
             let typeRev = this.ncType.typeRev;
             let self = this;
@@ -1941,31 +1947,35 @@ class ncDispositionController extends NonconformanceController {
 
     /** Save UI layout configuration into the database */
     saveConfiguration () {
-        this.updateRecordsToElementsRelation();
-        let ncType = this.ncType.typeCode;
-        let typeRev = this.ncType.typeRev;
-        let generalView = this.getViewWithoutDataSources( this.generalView );
-        let standardView = this.getViewWithoutDataSources( this.standardView );
-        let NCDrawerView = this.getViewWithoutDataSources( this.NCDrawerView );
+        this.saveNcType().then( success => {
+            if(success) {
+                this.updateRecordsToElementsRelation();
+                let ncType = this.ncType.typeCode;
+                let typeRev = this.ncType.typeRev;
+                let generalView = this.getViewWithoutDataSources( this.generalView );
+                let standardView = this.getViewWithoutDataSources( this.standardView );
+                let NCDrawerView = this.getViewWithoutDataSources( this.NCDrawerView );
 
-        let uiLayout = { "generalView": generalView, "standardView": standardView, "NCDrawerView": NCDrawerView };
-        let uiLayoutString = angular.toJson( uiLayout ); //Angular toJson strips out any $$ properties.
+                let uiLayout = { "generalView": generalView, "standardView": standardView, "NCDrawerView": NCDrawerView };
+                let uiLayoutString = angular.toJson( uiLayout ); //Angular toJson strips out any $$ properties.
 
-        let params = {
-            "loginId":      this.userData.loginId,
-            "screenName":   this.name,
-            "typeCode":     ncType,
-            "typeRev":      typeRev,
-            "businessUnit": this.userData.businessUnit,
-            "layoutObject": uiLayoutString
-        };
-        $log.info( "UI Layout save obj:", params );
-        super.saveUILayout( params ).then( result => {
-            if ( result.message ) {
-                this.warningMessage = this.vari[0].ERROR_SAVING_UI_LAYOUT + result.message;
-                angular.element( '#warningMessNcDisp' ).modal( 'show' );
+                let params = {
+                    "loginId":      this.userData.loginId,
+                    "screenName":   this.name,
+                    "typeCode":     ncType,
+                    "typeRev":      typeRev,
+                    "businessUnit": this.userData.businessUnit,
+                    "layoutObject": uiLayoutString
+                };
+                $log.info( "UI Layout save obj:", params );
+                super.saveUILayout( params ).then( result => {
+                    if ( result.message ) {
+                        this.warningMessage = this.vari[0].ERROR_SAVING_UI_LAYOUT + result.message;
+                        angular.element( '#warningMessNcDisp' ).modal( 'show' );
+                    }
+                } );
             }
-        } );
+        });
     }
 
     allocatedDeallocate () {
@@ -2724,15 +2734,15 @@ class ncDispositionController extends NonconformanceController {
     }
     
     saveNcDescriptionAttachments(attachmentGrp) {
-        this.saveNcLine(getGridContainer(this.dispositionManagerGridContainer).getSelectedRowsData()[0]);    
+        this.saveNcLine(getGridInstance(this.dispositionManagerGridContainer).getSelectedRowsData()[0]);    
     }
     
     saveActionNeededAttachments(attachmentGrp) {
-        this.saveData(getGridContainer(this.dispositionManagerGridContainer).getSelectedRowsData()[0]);
+        this.saveData(getGridInstance(this.dispositionManagerGridContainer).getSelectedRowsData()[0]);
     }
     
     saveActionTakenAttachments(attachmentGrp) {
-        this.saveData(getGridContainer(this.dispositionManagerGridContainer).getSelectedRowsData()[0]);
+        this.saveData(getGridInstance(this.dispositionManagerGridContainer).getSelectedRowsData()[0]);
     }
     
     auditTrailButtonClick() {

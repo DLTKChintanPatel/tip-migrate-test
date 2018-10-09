@@ -1,4 +1,4 @@
-// LINT_TAG 751D714ECE854E111B079499318FC5AC7560F133FFE7D80957D294AD53AA21AB
+// LINT_TAG 3C6E17E4F4DD7AADCC9A9746EFDAB7DB84A90CDC2522391052189269934E39A9
 'use strict';
 import $log from 'hlog';
 import ncTypeSetupController from '../ncTypeSetup.controller';
@@ -29,8 +29,25 @@ class ncTypeSetupCATypeRelationController extends ncTypeSetupController {
         var self = this;
 
         $scope.$on( 'LANGUAGE_READY', function () {
-            self.vari = self.dataService.returnLanguage();
-            
+            self.vari = self.dataService.returnLanguage();          
+        } );
+
+        $scope.$on( 'CANCEL_DATA', function ( event, arg ) {
+            self.manageScreenAccess();
+            self.selectedRow = null;
+            self.selectedRowIndex = null;
+            self.isEdited = false;
+            self.ncTypeSetupCaTypeRelationGridData = [];
+            self.getRelationList();
+        } );
+
+        $scope.$on( 'SAVE_DATA', function ( event, arg ) {
+            self.manageScreenAccess();
+            self.selectedRow = null;
+            self.selectedRowIndex = null;
+            self.isEdited = false;
+            self.ncTypeSetupCaTypeRelationGridData = [];
+            self.getRelationList();
         } );
 
         $scope.$on( 'RECORD_CHANGED', function ( ) {
@@ -46,14 +63,14 @@ class ncTypeSetupCATypeRelationController extends ncTypeSetupController {
             if (self.isEdited) {
                 event.preventDefault();
                 self.scope.$emit("SET_WARNING_MESS", self.vari[0].SAVE_DATA_WARNING);
-                angular.element('#warningMess').modal('show');
+                angular.element('#caTypeRelWarningMess').modal('show');
             }
         });
     }
 
     manageScreenAccess(){
         this.gridCanEdit = true;
-        if(this.userData.businessUnit != this.domain.ncType.businessUnit){
+        if( this.isNcTypeModuleViewOnly()){
             this.gridCanEdit = false;
         }
     }
@@ -145,7 +162,7 @@ class ncTypeSetupCATypeRelationController extends ncTypeSetupController {
                 $log.info( 'Received: ', data );
                 if ( data.message ) {
                     self.scope.$emit("SET_WARNING_MESS", data.message);
-                    angular.element('#warningMess').modal('show');
+                    angular.element('#caTypeRelWarningMess').modal('show');
                 } else {
                     this.originalRelationData = data.caRelation;
                     this.ncTypeSetupCaTypeRelationGridData = angular.copy(this.originalRelationData);
@@ -199,10 +216,10 @@ class ncTypeSetupCATypeRelationController extends ncTypeSetupController {
                 if ( data.message ) {
                     if(data.message = 'DUPLICATE_NC_RELATION_EXISTS'){
                        this.scope.$emit("SET_WARNING_MESS", this.vari[0].DUPLICATE_NC_RELATION_EXISTS);
-                        angular.element('#warningMess').modal('show'); 
+                        angular.element('#caTypeRelWarningMess').modal('show'); 
                     }else{
                         this.scope.$emit("SET_WARNING_MESS", data.message);
-                        angular.element('#warningMess').modal('show'); 
+                        angular.element('#caTypeRelWarningMess').modal('show'); 
                     }
                     
                 } else {
@@ -227,6 +244,33 @@ class ncTypeSetupCATypeRelationController extends ncTypeSetupController {
         //let dataGrid = getGridInstance( this.ncTypeSetupCaTypeRelationGridContainer );
         //dataGrid.selectRowsByIndexes( this.selectedRowIndex );
         this.ncTypeSetupCaTypeRelationGridConfig = this.getNcTypeSetupCaTypeRelationGridConfigs();
+    }
+
+    cleanup ( eventType, event ) {
+        $log.info( "cleanup eventType =" + eventType );
+        var doLogout = true;
+        switch ( eventType ) {
+            case "stateChange":
+                super.cleanup();
+                $log.info( "goingtostate=", super.getGoingToState() );
+                if ( this.isGridDataModified) {
+                    event.preventDefault();
+                    this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    angular.element( '#caTypeRelWarningMess' ).modal( 'show' );
+                }
+                doLogout = false;
+
+                break;
+            case "tip:download":
+                doLogout = false;
+                break;
+            case "unloadHandler":
+            case "tip:logout":
+                $log.info( "unloadHandler" );
+                doLogout = false;
+                break;
+        }
+        return doLogout;
     }
 }
 

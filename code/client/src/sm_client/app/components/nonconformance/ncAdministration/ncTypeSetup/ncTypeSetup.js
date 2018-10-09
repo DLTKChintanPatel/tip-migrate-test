@@ -22,6 +22,8 @@ import ncTypeSetupTaskPlanTemplate from './ncTypeSetupTaskPlanTemplate/ncTypeSet
 import ncTypeSetupCATypeRelation from './ncTypeSetupCATypeRelation/ncTypeSetupCATypeRelation';
 import ncTypeSetupProcessReportTypeRelation from './ncTypeSetupProcessReportTypeRelation/ncTypeSetupProcessReportTypeRelation';
 import ncTypeSetupCauseCodeRelation from './ncTypeSetupCauseCodeRelation/ncTypeSetupCauseCodeRelation';
+import ncTypeSetupDefectCodeRelation from './ncTypeSetupDefectCodeRelation/ncTypeSetupDefectCodeRelation';
+import ncTypeSetupDispCodeRelation from './ncTypeSetupDispCodeRelation/ncTypeSetupDispCodeRelation';
 import ncTypeSetupComments from './ncTypeSetupComments/ncTypeSetupComments';
 import ncTypeSetupEscalation from './ncTypeSetupEscalation/ncTypeSetupEscalation';
 import ncTypeSetupHistory from './ncTypeSetupHistory/ncTypeSetupHistory';
@@ -44,7 +46,9 @@ let nctypesetup = angular.module( 'app.nctypesetup', [
     ncTypeSetupComments.name,
     ncTypeSetupEscalation.name,
     ncTypeSetupHistory.name,
-    ncTypeSetupCauseCodeRelation.name
+    ncTypeSetupCauseCodeRelation.name,
+    ncTypeSetupDefectCodeRelation.name,
+    ncTypeSetupDispCodeRelation.name
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
         $urlRouterProvider.otherwise( '/' );

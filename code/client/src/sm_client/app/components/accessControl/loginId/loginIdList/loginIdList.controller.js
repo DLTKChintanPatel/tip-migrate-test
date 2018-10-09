@@ -1,4 +1,4 @@
-// LINT_TAG 3BE1BD48A34FC9F4E26E02D207F3E0C8FBF97FE5505C91F9CC9DF1A3CED72BCF
+// LINT_TAG 532A89180326D07162A1F91777EC9DE69ED9423B91C7A2EE27DC097ABCDE9E53
 'use strict';
 import $log from 'hlog';
 import LoginIdController from '../loginId.controller';
@@ -35,7 +35,7 @@ class loginIdListController extends LoginIdController {
         this.loginIdListGridContainer = this.enums.ACCESS_CONTROL_LOGIN_ID_LIST_GRID_CONTAINER;
         this.loginIdListGenericName = this.enums.ACCESS_CONTROL_LOGIN_ID_LIST_GENERIC_NAME;
         let self = this;
-        this.loginIdListGridCanEdit = !(self.domain.isScreenReadOnly);
+        this.loginIdListGridCanEdit = false; //This grid cannot be edited now since there is no save code.
         this.loadData();
 
         $scope.$on( 'tip:logout', () => {
@@ -174,21 +174,24 @@ class loginIdListController extends LoginIdController {
         openDepartmentFindForm(this);
     }
 
+    /*
     openLocationFindFormModal() {
         angular.element("#locationQuery").modal('show');
         openLocationFindForm(this);
     }
+    */
 
     openLoginIdFindFormModal() {
         angular.element("#loginIdQuery").modal('show');
         openLoginIdFindForm(this);
     }
 
+    /*
     openWorkCenterFindFormModal() {
         angular.element("#workCenterQuery").modal('show');
         openWorkCenterFindForm(this);
     }
-
+    */
     departmentFindFormGridClickOK(departments) {
         angular.element("#departmentQuery").modal('hide');
         let department = departments[0];
@@ -197,6 +200,7 @@ class loginIdListController extends LoginIdController {
         }
     }
 
+    /*
     locationFindFormGridClickOK(locations) {
         angular.element("#locationQuery").modal('hide');
         let location = locations[0];
@@ -204,6 +208,7 @@ class loginIdListController extends LoginIdController {
             this.massUpdateLocationCode = location.locateCode;
         }
     }
+    */
 
     loginIdFindFormGridClickOK(logins) {
         angular.element("#loginIdQuery").modal('hide');
@@ -213,6 +218,7 @@ class loginIdListController extends LoginIdController {
         }
     }
 
+    /*
     workCenterFindFormGridClickOK(workCenters) {
         angular.element("#workCenterQuery").modal('hide');
         let workCenter = workCenters[0];
@@ -220,12 +226,13 @@ class loginIdListController extends LoginIdController {
             this.massUpdateWorkCenter = workCenter.workCenter;
         }
     }
+    */
 
     clearMassUpdate(){
-        this.massUpdateJobCode = null;
-        this.massUpdateWorkCenter = null;
+        //this.massUpdateJobCode = null;
+        //this.massUpdateWorkCenter = null;
         this.massUpdateSupervisor = null;
-        this.massUpdateLocationCode = null;
+        //this.massUpdateLocationCode = null;
         this.massUpdateDepartmentNumber = null;
         this.massUpdateWhenViewingScreen = null;
         this.massUpdateWhenPrintingReport = null;
@@ -239,10 +246,10 @@ class loginIdListController extends LoginIdController {
                     businessUnit: logins.businessUnit
                 }
             }) : [],
-            jobCode: this.massUpdateJobCode,
-            workCenter: this.massUpdateWorkCenter,
+            //jobCode: this.massUpdateJobCode,
+            //workCenter: this.massUpdateWorkCenter,
             supervisor: this.massUpdateSupervisor,
-            locationCode: this.massUpdateLocationCode,
+            //locationCode: this.massUpdateLocationCode,
             departmentNumber: this.massUpdateDepartmentNumber,
             whenViewingScreen: this.massUpdateWhenViewingScreen ? 'T' : 'F',
             whenPrintingReport: this.massUpdateWhenPrintingReport ? 'T' : 'F'

@@ -1,4 +1,4 @@
-// LINT_TAG 76E2FF8CA94E100CE23072A746E5C1B006ECC8DA746AD3BF789D927848163ED2
+// LINT_TAG 2BA7F774A45D402CE799234D739CB4C17E4DF196C6485CA9F9BEF1B4B60F2A27
 'use strict';
 import $log from 'hlog';
 import ncTypeSetupController from '../../ncTypeSetup.controller';
@@ -15,6 +15,32 @@ class ncTypeSetupActivationAutoAssignController extends ncTypeSetupController {
         this.ncTypeSetupActivationAutoAssignService = ncTypeSetupActivationAutoAssignService;
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
+        this.manageScreenAccess();
+
+        let self = this;
+
+        $scope.$on( 'LANGUAGE_READY', function () {
+            self.vari = self.dataService.returnLanguage();
+        } );
+
+        $scope.$on( 'RECORD_CHANGED', function ( event, arg ) {
+            self.manageScreenAccess();
+        } );
+
+        $scope.$on( 'CANCEL_DATA', function ( event, arg ) {
+            self.manageScreenAccess();
+        } );
+
+        $scope.$on( 'SAVE_DATA', function ( event, arg ) {
+            self.manageScreenAccess();
+        } );
+    }
+
+    manageScreenAccess(){
+        this.screenIsViewOnly= false;
+        if(this.isNcTypeModuleViewOnly()){
+            this.screenIsViewOnly = true;
+        }
     }
 
     autoAssignAuthorSprEdit(val){
@@ -160,6 +186,33 @@ class ncTypeSetupActivationAutoAssignController extends ncTypeSetupController {
             this.domain.setNcTypeAndEditedType(this.findFormField, fieldValue);
         }
 
+    }
+
+    cleanup ( eventType, event ) {
+        $log.info( "cleanup eventType =" + eventType );
+        var doLogout = true;
+        switch ( eventType ) {
+            case "stateChange":
+                super.cleanup();
+                $log.info( "goingtostate=", super.getGoingToState() );
+                if ( this.domain.saveDataDisable == false && this.checkGoingIsTotallyNewState()) {
+                    event.preventDefault();
+                    this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    angular.element( '#generalAutoAssignWarningMess' ).modal( 'show' );
+                }
+                doLogout = false;
+
+                break;
+            case "tip:download":
+                doLogout = false;
+                break;
+            case "unloadHandler":
+            case "tip:logout":
+                $log.info( "unloadHandler" );
+                doLogout = false;
+                break;
+        }
+        return doLogout;
     }
 
 }

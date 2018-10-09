@@ -1,10 +1,14 @@
-// LINT_TAG C0BE42BE158A2F98F11BD1E2D5B18A3BA336ED076C2099274B8924789C83F82
+// LINT_TAG 705313F4872712A8FB0CCC154E95A1437F1120CA7C7BEC26E5DFA0F755141536
 'use strict';
 import $log from 'hlog';
 import Enums from '../../../common/enums';
 
 class ncTypeSetupDomain{
     constructor(){
+        this.screenIsViewOnly = false;
+        this.createNewDisable = false;
+        this.deleteDisable = false;
+        this.saveDataDisable = true;
         this.ncType = {};
         this.originalNcType = {};
         this.editedNcType = {};
@@ -14,14 +18,20 @@ class ncTypeSetupDomain{
         this.saveDataDisable = true;
         this.dispositionCodeList = [];
         this.processReportList = [];
+        this.causeCodeList = [];
+        this.defectCodeList = [];
+        this.disCodeList = [];
+        this.originalGridData = [];
+        this.ncTypeListGridData = [];
+
     }
 
     /**Call on new NC Type creation */
-    setDefaults(){
+    setDefaults(userData){
         this.ncType = {
             "ncTypePk": 0,
             "typeCode": "",
-            "typeRev": null,
+            "typeRev": 0,
             "typeDesc": "",
             "typeOrder": null,
             "typeAdmin": null,
@@ -45,8 +55,8 @@ class ncTypeSetupDomain{
             "dfltApprGrpWcl": null,
             "typeSrRate": "F",
             "typeSpecTitle": null,
-            "revDate": "09/14/2018",
-            "whoModified": "admin",
+            "revDate": null,
+            "whoModified": userData.loginId,
             "pnValidate": "O",
             "contractValidate": "O",
             "projectValidate": "O",
@@ -170,7 +180,7 @@ class ncTypeSetupDomain{
             "useSerialFromSn": "T",
             "locationValidate": "O",
             "lockLocationFld": "F",
-            "businessUnit": "PRD",
+            "businessUnit": userData.businessUnit,
             "allowZeroSplit": "F",
             "useDefectLocRel": "F",
             "fillDefLocNew": "F",
@@ -380,7 +390,10 @@ class ncTypeSetupDomain{
             "binLocationValidate": "O",
             "suppressMrpDispUpdates": "F",
             "validateOnSubassyAppliesTo": "B",
-            "rnmbrValidate": "D"
+            "rnmbrValidate": "D",
+            "isCommentRevised": "F",
+            "isAttachmentModified":"F",
+            "commentText":""
         }
     }
 
@@ -425,7 +438,37 @@ class ncTypeSetupDomain{
             this.setNcTypeAndEditedType('assignAuthorAfterTaskplan', 'F');
         }
     }
+
+    getSaveNcTypeReqDto() {
+        let ncTypeReq = {}
+        ncTypeReq.ncTypePk = this.ncType.ncTypePk? this.ncType.ncTypePk : 0;
+        ncTypeReq.typeCode = this.ncType.typeCode;
+        ncTypeReq.typeRev = this.ncType.typeRev;
+        ncTypeReq.businessUnit = this.ncType.businessUnit;
+        for(var prop in this.ncType){
+            if(this.ncType[prop] != this.originalNcType[prop] ){
+                ncTypeReq[prop] = this.ncType[prop];
+            }
+        }
+        let params = {
+            ncType : ncTypeReq,
+            newNcType: ncTypeReq.ncTypePk? false: true
+        }
+        return params;
+    }
     
+    saveNcTypeCallback( savedNcType, newNcType ) {
+        this.ncType = savedNcType;
+        if ( !newNcType ) {
+            this.ncTypeListGridData[this.currentRecordIndex] = savedNcType;
+        } else {
+            this.ncTypeListGridData.push( savedNcType );
+            this.currentRecordIndex = this.ncTypeListGridData.length - 1;
+        }
+        this.createNewDisable = false;
+        this.deleteDisable = false;
+        this.saveDataDisable = true;
+    }
 
     static factory() {
         return new ncTypeSetupDomain();

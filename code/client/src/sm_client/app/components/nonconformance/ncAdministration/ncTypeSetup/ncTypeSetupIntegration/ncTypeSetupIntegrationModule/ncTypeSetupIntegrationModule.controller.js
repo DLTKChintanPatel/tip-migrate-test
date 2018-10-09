@@ -1,4 +1,4 @@
-// LINT_TAG 5D70BD740FAF3BCE3957B1DDEA89C25FD1614B81E18A919931D03CB37288D26D
+// LINT_TAG A9765BC628BB6ED5052862DA072FE0506ABAF1AD1A0359F714987029B5121EFD
 'use strict';
 import $log from 'hlog';
 import ncTypeSetupController from '../../ncTypeSetup.controller';
@@ -15,7 +15,34 @@ class ncTypeSetupIntegrationModuleController extends ncTypeSetupController {
         this.vari = this.dataService.returnLanguage();
         this.nmpOptions = ['N','M','P'];
         this.statusOptions = ['NEW','SPR','WCA','WPD','WD','WA','WCL'];
+        this.manageScreenAccess();
+
+        let self = this;
+        
+        $scope.$on( 'LANGUAGE_READY', function () {
+            self.vari = self.dataService.returnLanguage();
+        } );
+
+        $scope.$on( 'RECORD_CHANGED', function ( event, arg ) {
+            self.manageScreenAccess();
+        } );
+
+        $scope.$on( 'CANCEL_DATA', function ( event, arg ) {
+            self.manageScreenAccess();
+        } );
+
+        $scope.$on( 'SAVE_DATA', function ( event, arg ) {
+            self.manageScreenAccess();
+        } );
     }
+
+    manageScreenAccess(){
+        this.screenIsViewOnly= false;
+        if(this.isNcTypeModuleViewOnly()){
+            this.screenIsViewOnly = true;
+        }
+    }
+
     useSerialFromSnEdit(val){
         this.domain.setEditedNcType('useSerialFromSn', val);
         if(val == 'F'){
@@ -52,6 +79,33 @@ class ncTypeSetupIntegrationModuleController extends ncTypeSetupController {
         this.domain.setNcTypeAndEditedType('useTypeToCaTypeRel', 'F');
         this.domain.setNcTypeAndEditedType('partCost', null);
         this.domain.setNcTypeAndEditedType('pieceCostUsed', 'TP');
+    }
+
+    cleanup ( eventType, event ) {
+        $log.info( "cleanup eventType =" + eventType );
+        var doLogout = true;
+        switch ( eventType ) {
+            case "stateChange":
+                super.cleanup();
+                $log.info( "goingtostate=", super.getGoingToState() );
+                if ( this.domain.saveDataDisable == false && this.checkGoingIsTotallyNewState()) {
+                    event.preventDefault();
+                    this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    angular.element( '#typeIntegrationWarningMess' ).modal( 'show' );
+                }
+                doLogout = false;
+
+                break;
+            case "tip:download":
+                doLogout = false;
+                break;
+            case "unloadHandler":
+            case "tip:logout":
+                $log.info( "unloadHandler" );
+                doLogout = false;
+                break;
+        }
+        return doLogout;
     }
 }
 

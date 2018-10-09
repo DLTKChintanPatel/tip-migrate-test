@@ -8,10 +8,10 @@
                     </div>
                     <div class="row no-gutters col-sm-6">
                         <div class="col-xs-3 col-sm-3 col-lg-3 col-md-3">
-                            <input type="text" class="form-control" ng-model="vm.domain.ncType.forceCcPre" ng-change="vm.dataModified()" />
+                            <input type="text" class="form-control" ng-disabled="vm.screenIsViewOnly" ng-model="vm.domain.ncType.forceCcPre" ng-change="vm.dataModified()" />
                         </div>
                         <div class="col-xs-7 col-sm-7 col-lg-7 col-md-7">
-                            <select class="form-control" ng-model="vm.domain.ncType.forceCcPre" ng-options="option.causeCode as option.causeLongDesc for option in vm.causeCodeList" ng-change="vm.dataModified()"/>
+                            <select class="form-control" ng-disabled="vm.screenIsViewOnly" ng-model="vm.domain.ncType.forceCcPre" ng-options="option.causeCode as option.causeLongDesc for option in vm.causeCodeList" ng-change="vm.dataModified()"/>
                         </div>
                     </div>
                 </div>
@@ -21,10 +21,10 @@
                     </div>
                     <div class="row no-gutters col-sm-6">
                         <div class="col-xs-3 col-sm-3 col-lg-3 col-md-3">
-                            <input type="text" class="form-control" ng-model="vm.domain.ncType.forceDisPre" ng-change="vm.dataModified()" />
+                            <input type="text" class="form-control" ng-disabled="vm.screenIsViewOnly" ng-model="vm.domain.ncType.forceDisPre" ng-change="vm.dataModified()" />
                         </div>
                         <div class="col-xs-7 col-sm-7 col-lg-7 col-md-7">
-                            <select class="form-control" ng-model="vm.domain.ncType.forceDisPre" ng-options="option.disCode as option.disLongDesc for option in vm.dispositionCodeList" ng-change="vm.dataModified()" />
+                            <select class="form-control" ng-disabled="vm.screenIsViewOnly" ng-model="vm.domain.ncType.forceDisPre" ng-options="option.disCode as option.disLongDesc for option in vm.dispositionCodeList" ng-change="vm.dataModified()" />
                         </div>
                     </div>
                 </div>
@@ -34,10 +34,10 @@
                     </div>
                     <div class="row no-gutters col-sm-6">
                         <div class="col-xs-3 col-sm-3 col-lg-3 col-md-3">
-                            <input type="text" class="form-control" ng-model="vm.domain.ncType.forceProcessPre" ng-change="vm.dataModified()" />
+                            <input type="text" class="form-control" ng-disabled="vm.screenIsViewOnly" ng-model="vm.domain.ncType.forceProcessPre" ng-change="vm.dataModified()" />
                         </div>
                         <div class="col-xs-7 col-sm-7 col-lg-7 col-md-7">
-                            <select class="form-control" ng-model="vm.domain.ncType.forceProcessPre" ng-options="option.processCode as option.processDesc for option in vm.processCodeList" ng-change="vm.dataModified()" />
+                            <select class="form-control" ng-disabled="vm.screenIsViewOnly" ng-model="vm.domain.ncType.forceProcessPre" ng-options="option.processCode as option.processDesc for option in vm.processCodeList" ng-change="vm.dataModified()" />
                         </div>
                     </div>
                 </div>
@@ -150,5 +150,18 @@
             </div>
         </div>
     </div>
-    
+</div>
+
+<!-- Warning Modal -->
+<div class="modal fade" id="forceUsageWarningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body" >
+                {{vm.warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}"  ng-click="vm.preventWarningMessageClickOk()"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div></button>
+            </div>
+        </div>
+    </div>
 </div>

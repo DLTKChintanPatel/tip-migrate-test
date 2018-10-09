@@ -1,4 +1,4 @@
-// LINT_TAG 9ACE709E63B25EADBEC3C666D7A08914415ED6BA747BC4F4450F4E5365CBFAC5
+// LINT_TAG A1587C78A113ACCFB068370BFEE5396771A34DABA99469E766066D3FA1AAAEA
 'use strict';
 import $log from 'hlog';
 import ncTypeSetupController from '../ncTypeSetup.controller';
@@ -32,29 +32,29 @@ class ncTypeSetupTaskPlanTemplateController extends ncTypeSetupController {
         let self = this;
 
         $scope.$on( 'LANGUAGE_READY', () => {
-            this.vari = self.dataService.returnLanguage();
-            this.taskPlanTemplateNcTypeListGridConfig = this.getTaskPlanTemplateNcTypeListGridConfig( this );
+            self.vari = self.dataService.returnLanguage();
+            self.taskPlanTemplateNcTypeListGridConfig = self.getTaskPlanTemplateNcTypeListGridConfig( self );
         } );
 
         $scope.$on( 'RECORD_CHANGED', ( event, arg ) => {
-            this.selectedRelationIndex = 0;
-            this.newRecIndex = 0;
-            this.isGridDataModified = false;
-            this.loadGridData(this.domain.ncType);
+            self.selectedRelationIndex = 0;
+            self.newRecIndex = 0;
+            self.isGridDataModified = false;
+            self.loadGridData(self.domain.ncType);
         } );
 
         $scope.$on( 'CANCEL_DATA', ( event, arg ) => {
-            this.selectedRelationIndex = 0;
-            this.newRecIndex = 0;
-            this.isGridDataModified = false;
-            this.loadGridData(this.domain.ncType);
+            self.selectedRelationIndex = 0;
+            self.newRecIndex = 0;
+            self.isGridDataModified = false;
+            self.loadGridData(self.domain.ncType);
         } );
 
         $scope.$on( 'SAVE_DATA', ( event, arg ) => {
-            this.selectedRelationIndex = 0;
-            this.newRecIndex = 0;
-            this.isGridDataModified = false;
-            this.loadGridData(sethislf.domain.ncType);
+            self.selectedRelationIndex = 0;
+            self.newRecIndex = 0;
+            self.isGridDataModified = false;
+            self.loadGridData(self.domain.ncType);
         } );
         
 
@@ -655,6 +655,33 @@ class ncTypeSetupTaskPlanTemplateController extends ncTypeSetupController {
             this.gridDataKey.isEdited = "T";
             this.dataChangedInGrid()
         }
+    }
+
+    cleanup ( eventType, event ) {
+        $log.info( "cleanup eventType =" + eventType );
+        var doLogout = true;
+        switch ( eventType ) {
+            case "stateChange":
+                super.cleanup();
+                $log.info( "goingtostate=", super.getGoingToState() );
+                if ( this.isGridDataModified) {
+                    event.preventDefault();
+                    this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    angular.element( '#warningMess' ).modal( 'show' );
+                }
+                doLogout = false;
+
+                break;
+            case "tip:download":
+                doLogout = false;
+                break;
+            case "unloadHandler":
+            case "tip:logout":
+                $log.info( "unloadHandler" );
+                doLogout = false;
+                break;
+        }
+        return doLogout;
     }
 }
 

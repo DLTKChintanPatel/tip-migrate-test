@@ -7,7 +7,7 @@
                     <label ng-attr-title="{{vm.vari[0].RECEIVER_NUMBER}}">{{vm.vari[0].RECEIVER_NUMBER}}</label>
                 </div>
                 <div class="col-xs-3">
-                    <select class="form-control pull-right" ng-model="vm.domain.ncType.rnmbrValidate" ng-change="vm.domain.setEditedNcType('rnmbrValidate', vm.domain.ncType.rnmbrValidate);" ng-disabled="true" style="min-width:53px; max-width:60px;" ng-options="x for x in vm.validationTypes"/>
+                    <select class="form-control pull-right" ng-model="vm.domain.ncType.rnmbrValidate" ng-change="vm.domain.setEditedNcType('rnmbrValidate', vm.domain.ncType.rnmbrValidate);" ng-disabled="vm.screenIsViewOnly" style="min-width:53px; max-width:60px;" ng-options="x for x in vm.validationTypes"/>
                 </div>
             </div>
             <div class="row equal-margin">
@@ -15,7 +15,7 @@
                     <label ng-attr-title="{{vm.vari[0].WORK_ORDER}}">{{vm.vari[0].WORK_ORDER}}</label>
                 </div>
                 <div class="col-xs-3">
-                    <select class="form-control pull-right" ng-model="vm.domain.ncType.woValidate" ng-change="vm.domain.setEditedNcType('woValidate', vm.domain.ncType.woValidate);" ng-disabled="true" style="min-width:53px; max-width:60px;" ng-options="x for x in vm.validationTypes"/>
+                    <select class="form-control pull-right" ng-model="vm.domain.ncType.woValidate" ng-change="vm.domain.setEditedNcType('woValidate', vm.domain.ncType.woValidate);" ng-disabled="vm.screenIsViewOnly" style="min-width:53px; max-width:60px;" ng-options="x for x in vm.validationTypes"/>
                 </div>
             </div>
             <div class="row equal-margin">
@@ -100,7 +100,7 @@
                     <label ng-attr-title="{{vm.vari[0].PART_NUMBER}}">{{vm.vari[0].PART_NUMBER}}</label>
                 </div>
                 <div class="col-xs-3">
-                    <select class="form-control pull-right" ng-model="vm.domain.ncType.dispPnValidate" ng-disabled="true" style="min-width:53px; max-width:60px;" ng-options="x for x in vm.validationTypes"/>
+                    <select class="form-control pull-right" ng-model="vm.domain.ncType.dispPnValidate" ng-disabled="vm.screenIsViewOnly" style="min-width:53px; max-width:60px;" ng-options="x for x in vm.validationTypes"/>
                 </div>
             </div>
             <div class="row equal-margin">
@@ -108,7 +108,7 @@
                     <label ng-attr-title="{{vm.vari[0].SERIAL_NUMBER}}">{{vm.vari[0].SERIAL_NUMBER}}</label>
                 </div>
                 <div class="col-xs-3">
-                    <select class="form-control pull-right" ng-model="vm.domain.ncType.dispSnValidate" ng-disabled="true" style="min-width:53px; max-width:60px;" ng-options="x for x in vm.validationTypes"/>
+                    <select class="form-control pull-right" ng-model="vm.domain.ncType.dispSnValidate" ng-disabled="vm.screenIsViewOnly" style="min-width:53px; max-width:60px;" ng-options="x for x in vm.validationTypes"/>
                 </div>
             </div>
             <div class="row equal-margin">
@@ -116,8 +116,22 @@
                     <label ng-attr-title="{{vm.vari[0].REFERENCE_DESIGNATOR}}">{{vm.vari[0].REFERENCE_DESIGNATOR}}</label>
                 </div>
                 <div class="col-xs-3">
-                    <select class="form-control pull-right" ng-model="vm.domain.ncType.dispRefDesigValidate" ng-disabled="true" style="min-width:53px; max-width:60px;" ng-options="x for x in vm.validationTypes"/>
+                    <select class="form-control pull-right" ng-model="vm.domain.ncType.dispRefDesigValidate" ng-disabled="vm.screenIsViewOnly" style="min-width:53px; max-width:60px;" ng-options="x for x in vm.validationTypes"/>
                 </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Warning Modal -->
+<div class="modal fade" id="validationWarningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body" >
+                {{vm.warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}"  ng-click="vm.preventWarningMessageClickOk()"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div></button>
             </div>
         </div>
     </div>

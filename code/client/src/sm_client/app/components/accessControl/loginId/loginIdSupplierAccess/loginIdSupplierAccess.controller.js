@@ -1,4 +1,4 @@
-// LINT_TAG 3FD4D3F45B81B0DA71FE11BFB2A2B4D02D78E5A1F016BF991C02B28DBE4705B2
+// LINT_TAG C558ACB7FA1968C54757C61F49D5562766391EEAF7622DF2A3D47E7A418EACB5
 'use strict';
 import $log from 'hlog';
 import LoginIdController from '../loginId.controller';
@@ -32,6 +32,8 @@ class loginIdSupplierAccessController extends LoginIdController {
         this.allBusinessUnitsGenericName = this.enums.LOGIN_ID_ALL_BUSINESS_UNITS_GENERIC_NAME;
         this.allBusinessUnitsData = [];
         this.globalConfigList = {};
+        this.userData = this.dataService.getUser().getUserData();
+        this.activateBySiteCode = this.userData.businessUnitObj.activateSupplierBySiteCode == 'T';
         this.loadData();
         var self = this;
         this.loginIdSupplierAccessGridCanEdit = !(self.domain.isScreenReadOnly);
@@ -87,6 +89,17 @@ class loginIdSupplierAccessController extends LoginIdController {
             $log.info('onContentReady');
             superOnContentReady(e);
             let dataGrid = getGridInstance(self.loginIdSupplierAccessGridContainer);
+
+            if (this.activateBySiteCode && !dataGrid.columnOption('siteCode')) {
+                dataGrid.addColumn(
+                    {
+                        alignment: 'center',
+                        dataField: 'siteCode',
+                        caption: this.vari[0].SITE_CODE,
+                        visibleIndex: 3
+                    }
+                );
+            }
 
             if (this.loginIdSupplierAccessGridData.length > 0) {
                 let filter = dataGrid.getCombinedFilter();
@@ -259,7 +272,7 @@ class loginIdSupplierAccessController extends LoginIdController {
                         supplierName: data.vName,
                         whoModified: this.dataService.getUser().getUserData().loginId,
                         dateModified: result.data.currentDate,
-                        siteCode: data.siteCode,
+                        siteCode: this.activateBySiteCode ? data.siteCode : null,
                         new: true,
                         loginId: this.domain.currentSelectedLoginIdRecord.loginid,
                         businessUnit: this.domain.currentSelectedLoginIdRecord.businessUnit
@@ -304,6 +317,24 @@ class loginIdSupplierAccessController extends LoginIdController {
                 self.vari[0]
             );
         }
+
+        gridConfig['onContentReady'] = (e) => {
+            $log.info('onContentReady');
+            superOnContentReady(e);
+            var dataGrid = getGridInstance(this.supplierHistoryGridContainer);
+
+            if (this.activateBySiteCode && !dataGrid.columnOption('siteCode')) {
+                dataGrid.addColumn(
+                    {
+                        alignment: 'center',
+                        dataField: 'siteCode',
+                        caption: this.vari[0].SITE_CODE,
+                        visibleIndex: 4
+                    }
+                );
+            }
+        }
+
         return gridConfig;
     }
 
@@ -349,6 +380,24 @@ class loginIdSupplierAccessController extends LoginIdController {
                 this.vari[0]
             );
         }
+
+        gridConfig['onContentReady'] = (e) => {
+            $log.info('onContentReady');
+            superOnContentReady(e);
+            var dataGrid = getGridInstance(this.supplierHistoryGridContainer);
+
+            if (this.activateBySiteCode && !dataGrid.columnOption('siteCode')) {
+                dataGrid.addColumn(
+                    {
+                        alignment: 'center',
+                        dataField: 'siteCode',
+                        caption: this.vari[0].SITE_CODE,
+                        visibleIndex: 4
+                    }
+                );
+            }
+        }
+
         return gridConfig;
     }
 

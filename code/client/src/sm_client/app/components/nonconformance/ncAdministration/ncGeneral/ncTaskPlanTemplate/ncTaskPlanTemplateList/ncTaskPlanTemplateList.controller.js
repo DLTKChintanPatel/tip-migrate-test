@@ -1,4 +1,4 @@
-// LINT_TAG 6545766749FE7CD27E95E5D1746B34DFB603DF31640EC5CFE98D9EF73AFFB911
+// LINT_TAG 59E2D06275C21344AC9396DD461D33AADA99721D50202D2E1F23FFE873B7B22
 'use strict';
 import $log from 'hlog';
 import ncTaskPlanTemplateController from '../ncTaskPlanTemplate.controller';
@@ -38,15 +38,58 @@ class ncTaskPlanTemplateListController extends ncTaskPlanTemplateController {
             }
         });
 
+        $scope.$on('DELETE_NEW_TEMPLATE', function (event, arg) {
+            self.deleteTaskPlanUpper();
+            self.DeleteTaskCodeUpperData = true;
+        });
+
         this.activate();
     }
 
 
-        activate() {
-           if (this.domain.templateNameList) {
-               this.templateNameListGridData = this.domain.templateNameList;
-           }
-       }
+    activate() {
+        if (this.domain.templateNameList) {
+            this.templateNameListGridData = this.domain.templateNameList;
+        }
+    }
+
+    modelClickYes() {
+        if (this.DeleteTaskCodeUpperData) {
+            this.deleteTaskPlanUpperData();
+        }
+    }
+
+    deleteTaskPlanUpper() {
+        this.warningMessage = this.vari[0].DELETE_REC_YES_NO;
+        angular.element('#yesNoTaskCodeWarningModal').modal('show');
+        this.DeleteTaskCodeUpperData = true;
+    }
+
+    deleteTaskPlanUpperData() {
+        let params = {
+            "ncTaskPlanTemplateUppPk": this.domain.selectedTemplateName.ncTaskPlanTemplateUppPk,
+            "templateUlsn": this.domain.selectedTemplateName.templateUlsn
+        };
+        this.dataService.deleteTaskPlanUpperData(params).then(data => {
+            for (let i = 0; i < this.domain.templateNameList.length; i++) {
+                if (this.domain.selectedTemplateName.templateName === this.domain.templateNameList[i].templateName) {
+                    this.domain.templateNameList.splice(i, 1);
+                    if (i === 0) {
+                        this.domain.selectedTemplateNameIndex = 0;
+                    } else {
+                        this.domain.selectedTemplateNameIndex = i - 1;
+                    }
+                    if (this.domain.templateNameList.length > 0) {
+                        this.domain.selectedTemplateName = this.domain.templateNameList[this.domain.selectedTemplateNameIndex];
+                    }
+                    this.domain.disabledNavigationBar = false;
+                    this.templateNameListGridData = this.domain.templateNameList;
+                    break;
+                }
+            }
+        });
+        this.DeleteTaskCodeUpperData = false;
+    }
 
     updateGridRow() {
         let dataGrid = getGridInstance(this.gridListContainer);

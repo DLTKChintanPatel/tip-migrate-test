@@ -1,4 +1,4 @@
-// LINT_TAG D1F78D2E66C98ED8AFABE92C40AB06451597D6C18F4AEF6A77B5E6E0D7401019
+// LINT_TAG 61805C4C5A38F409E505333FFBDECE5652DD410017D69B23814D76DCD11701EA
 'use strict';
 import $log from 'hlog';
 import moment from 'moment';
@@ -41,6 +41,20 @@ class SourceResultsController extends SourceInspectionController {
         this.resultRemarks = "";
         this.initialRemarks = "";
         this.resultAttachSettings = {
+            isViewOnly: false,
+            moduleType: "RI",
+            canInsertAttachment: false,
+            maxAttachmentSize: 0,
+            allowProprietary: false,
+            canShowProprietary: false,
+            businessUnit: "",
+            attachmentGrp: 0,
+            viewingDoc: false
+        };
+
+        this.inspectorRemarks = "";
+        this.initialInspectorRemarks = "";
+        this.inspectorRemarksAttachSettings = {
             isViewOnly: false,
             moduleType: "RI",
             canInsertAttachment: false,
@@ -169,7 +183,11 @@ class SourceResultsController extends SourceInspectionController {
             riCrit: [],
             serialNumbers: [],
             inspBy: "",
-            supplier: ""
+            supplier: "",
+            isInspectorRemarksRevised: "F",
+            inspectorRemarks: "",
+            isInspectorRemarksAttachmentRevised: "F",
+            inspectorRemarksAttachmentGrp: 0
         };
 
     //     this.insertCriteria = {
@@ -188,6 +206,11 @@ class SourceResultsController extends SourceInspectionController {
                 required: false,
                 invalid: false,
                 tooltip: ""
+            },
+            inspectorRemarks: {
+                required: false,
+                invalid: false,
+                tooltip: ""  
             }
         }
         this.MAX_MEASUREMENT = 9999999; //number(13,6)
@@ -216,6 +239,14 @@ class SourceResultsController extends SourceInspectionController {
             "isReadOnly": true,
             "dataSource": this,
             "bindValue": "instructions"
+        }
+
+        this.inspRemElement = {
+            "id": "tainspremark",
+            "isReadOnly": this.recordIsViewOnly,
+            "dataSource": this,
+            "bindValue": "inspectorRemarks",
+            "ngChangeEvent": "inspectorRemarksChanged"
         }
 
     }
@@ -301,6 +332,13 @@ class SourceResultsController extends SourceInspectionController {
         // }            
     }
 
+    saveInspectorRemarksAttachments(attachmentGrp) {
+        $log.info('saveInspectorRemarksAttachments');
+        this.saveInspectionRowRequestDTO.isInspectorRemarksAttachmentRevised = "T";
+        this.saveInspectionRowRequestDTO.inspectorRemarksAttachmentGrp = attachmentGrp;
+        this.saveInspection();        
+    }
+
     ncDiscrepancyAttachments(attachmentGrp) {
         $log.info('ncDiscrepancyAttachments');
 
@@ -335,11 +373,16 @@ class SourceResultsController extends SourceInspectionController {
             this.setupAttachBars(this.standardTextAttachSettings);
             this.setupAttachBars(this.ncAttachSettings);
             //this.setupAttachBars(this.standardRemarkAttachSettings);
+            this.setupAttachBars(this.inspectorRemarksAttachSettings);
 
             this.getGridAndData();
             this.applyMenuItemAccess();
             this.validateSetUp(); 
             this.lockInspection();
+
+            this.loadInspectorRemarksMemo();
+
+            
             //this.getStandardRemarkGridAndData();
             // this.getCommonCriteriaLookup();
             // this.getIPRecordToolsGridSettings();
@@ -387,6 +430,9 @@ class SourceResultsController extends SourceInspectionController {
             let currentRow = rows[0];
             this.processResultsRemarks(currentRow);
         }
+
+        this.processInspectorRemarks();
+        
         //Validations.
         // SI complete validations: 
         // -	check that all criteria have been given a attribute or measurement
@@ -556,6 +602,24 @@ class SourceResultsController extends SourceInspectionController {
             }
         }
 
+        if (this.data.riSetup.reqInspectorRemarks.toUpperCase() != "N" && this.inspectorRemarks.length == 0) {
+            this.validations.inspectorRemarks.invalid = true;
+            this.focusId = "inspectorRemarksMemo";
+            switch (this.data.riSetup.reqInspectorRemarks.toUpperCase()) {
+                case "P":
+                    validationMessage = validationMessage.concat("Inspector Remarks must be entered. \n");
+                    this.validations.inspectorRemarks.tooltip = "Inspector Remarks must be entered.";
+                    break;
+                case "M":
+                    validationMessage = validationMessage.concat("Warning: Inspector Remarks must be entered. \n");
+                    this.validations.inspectorRemarks.tooltip = "Warning: Inspector Remarks must be entered.";
+                    break;
+                default:
+                    $log.warn("Unknown riSetup.reqInspectorRemarks type.");    
+            }
+
+        }
+
         if (someCriteriaFailed || someCriteriaHasWarning) {
             $log.info("One or more criteria failed validation for one or more of the following reasons: ", validationMessage);
             this.warningMessage = "One or more criteria failed validation for one or more of the following reasons: \n".concat(validationMessage);
@@ -576,7 +640,19 @@ class SourceResultsController extends SourceInspectionController {
                 angular.element('#InspectionCompleteConfirm').modal('show');
             }
         } else {
-            this.doInspectionComplete();
+            if (this.validations.inspectorRemarks.invalid) {
+                $log.info("Inspector Remarks must be entered.");
+                this.warningMessage = validationMessage;
+                if (this.data.riSetup.reqInspectorRemarks.toUpperCase() == "P") {
+                this.warningMessage = this.warningMessage.concat("\nPlease review and correct before attempting a completion.");
+                    angular.element('#warningMess').modal('show');
+                } else {
+                    this.warningMessage = this.warningMessage.concat("\nSelecting OK will complete the inspection, while Cancel will allow correcting before attempting the completion");
+                    angular.element('#InspectionCompleteConfirm').modal('show');
+                }
+            } else {
+                this.doInspectionComplete();
+            }
         }
     }
 
@@ -920,11 +996,16 @@ class SourceResultsController extends SourceInspectionController {
         this.saveInspectionRowRequestDTO.qtyAccepted = this.data.qtyAccepted;
         this.saveInspectionRowRequestDTO.qtyMrb = this.data.qtyMrb;
 
+        this.processInspectorRemarks();
+
         this.saveInspectionRowRequestDTO.isSaving = true;
         const hideLoadPanel = false;
         $log.info('saveInspectionRowRequestDTO' + this.saveInspectionRowRequestDTO);
         return this.saveRow(row, hideLoadPanel, sync).then(result => {
             this.saveInspectionRowRequestDTO.isSaving = false;
+            this.saveInspectionRowRequestDTO.isInspectorRemarksRevised = "F";
+            this.initialInspectorRemarks = this.inspectorRemarks;
+            this.saveInspectionRowRequestDTO.isInspectorRemarksAttachmentRevised = "F";
             return result;
         });
     }
@@ -990,6 +1071,13 @@ class SourceResultsController extends SourceInspectionController {
             critList.forEach(e => {
                 e.result = this.resultRemarks;
             });
+        }
+    }
+
+    processInspectorRemarks() {
+        if (this.initialInspectorRemarks != this.inspectorRemarks) {
+            this.saveInspectionRowRequestDTO.isInspectorRemarksRevised = "T";
+            this.saveInspectionRowRequestDTO.inspectorRemarks = this.inspectorRemarks;
         }
     }
 
@@ -2249,6 +2337,8 @@ class SourceResultsController extends SourceInspectionController {
         if (this.data.riSetup) {
             let r = this.data.riSetup.reqResultText != "N";
             this.validations.resultRemarks.required = r && canEdit;
+            r = this.data.riSetup.reqInspectorRemarks != "N";
+            this.validations.inspectorRemarks.required = r && canEdit;
         }
     }
 
@@ -2532,6 +2622,29 @@ class SourceResultsController extends SourceInspectionController {
                 });
         }
 
+    }
+
+    loadInspectorRemarksMemo() {
+        let inspectorRemarksParams = {
+            "moduleType": "RI",
+            "rStatus": "A",
+            "mtsn": this.sourceinspectiondomain.siInitData.riRecord.lotResultMtsn,
+            "businessUnit": this.sourceinspectiondomain.siInitData.riRecord.businessUnit
+        }
+
+        if (inspectorRemarksParams.mtsn != null && inspectorRemarksParams.mtsn != 0) {
+            this.sourceResultsService.getMemoText(inspectorRemarksParams).then(data => {
+                this.inspectorRemarks = data.text;
+                this.initialInspectorRemarks = this.inspectorRemarks;
+            });
+        } else {
+            this.inspectorRemarks = '';
+            this.initialInspectorRemarks = this.inspectorRemarks;
+        }
+
+        this.inspectorRemarksAttachSettings.businessUnit = this.sourceinspectiondomain.siInitData.riRecord.businessUnit;
+        this.inspectorRemarksAttachSettings.attachmentGrp = this.sourceinspectiondomain.siInitData.riRecord.attachmentGrp;
+        this.inspectorRemarksAttachSettings.isViewOnly = this.recordIsViewOnly;
     }
 
     //**Get all the data to Initiate SI and store into domain for use in another tabs*/

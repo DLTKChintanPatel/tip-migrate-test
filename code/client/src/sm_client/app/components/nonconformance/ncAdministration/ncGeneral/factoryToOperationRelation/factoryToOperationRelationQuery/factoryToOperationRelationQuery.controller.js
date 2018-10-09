@@ -1,4 +1,4 @@
-// LINT_TAG 645B635846262C97D08909A57989EAE06788F50D13E45E0C88C04958EF347DA8
+// LINT_TAG B1293784A7B9358701649CFB05204F356E696037621CF28259A844862F38294E
 'use strict';
 import $log from 'hlog';
 import factoryToOperationRelationController from '../factoryToOperationRelation.controller';
@@ -35,6 +35,7 @@ class factoryToOperationRelationQueryController extends factoryToOperationRelati
         let params = {
             businessUnit: this.userData.businessUnit,
             factoryCode: this.queryData.factoryCode ? this.queryData.factoryCode.toUpperCase() : "",
+            factoryDesc: this.queryData.factoryDesc ? this.queryData.factoryDesc : "",
         }
         this.dataService.getNcFactoryList(params)
             .then(data => {

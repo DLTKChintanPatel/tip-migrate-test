@@ -1,15 +1,15 @@
 <div role="tabpanel" class="tab-pane active white-bk" id="tab_contractToProgram">
     <div class="row ">
         <div class="col-md-8 col-xs-12">
-            <button class="btn btn-md btn-sm btn-primary ng-binding" ng-disabled="vm.domain.screenIsViewOnly" ng-click="vm.openProgramFindForm()">{{vm.vari[0].INSERT_MULTIPLE}}</button>
+            <button class="btn btn-md btn-sm btn-primary ng-binding" ng-disabled="((!this.domain.selectedContract) || vm.domain.screenIsViewOnly)" ng-click="vm.openProgramFindForm()">{{vm.vari[0].INSERT_MULTIPLE}}</button>
         </div>
         <div class="col-md-4">
             <div class="pull-right">
-                <button class="btn" ng-attr-title="{{vm.vari[0].NEW}}" ng-disabled="vm.relationDataEdited == true || vm.domain.screenIsViewOnly"
+                <button class="btn" ng-attr-title="{{vm.vari[0].NEW}}" ng-disabled="((!this.domain.selectedContract) || vm.relationDataEdited == true || vm.domain.screenIsViewOnly)"
                     ng-click="vm.addProgramCodeRelation()">
                     <i class="glyphicon glyphicon-plus noMargin"></i>
                 </button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].DELETE}}" ng-disabled="vm.relationDataEdited == true  || vm.domain.screenIsViewOnly || vm.disableDeleteButton"
+                <button class="btn" ng-attr-title="{{vm.vari[0].DELETE}}" ng-disabled="((!this.domain.selectedContract) || vm.relationDataEdited == true  || vm.domain.screenIsViewOnly || vm.disableDeleteButton)"
                     ng-click="vm.deleteProgramCodeRelation()">
                     <i class="glyphicon glyphicon-minus noMargin"></i>
                 </button>

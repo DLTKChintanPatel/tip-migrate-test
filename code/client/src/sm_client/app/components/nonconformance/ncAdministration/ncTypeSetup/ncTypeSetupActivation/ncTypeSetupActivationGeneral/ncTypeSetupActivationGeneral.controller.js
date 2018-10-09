@@ -1,4 +1,4 @@
-// LINT_TAG D0721ED4C4D422F39B525B94B9DA6E18499C0F40766F00E93D457045DCED387A
+// LINT_TAG 2FE0B0479020CBFF4D88277EAE980F94593E5B969B6DBB8D573C091764CED8B4
 'use strict';
 import $log from 'hlog';
 import ncTypeSetupController from '../../ncTypeSetup.controller';
@@ -16,9 +16,42 @@ class ncTypeSetupActivationGeneralController extends ncTypeSetupController {
         this.prcOptions = ['P','R','C'];
         this.nmpOptions = ['N','M','P'];
         this.findFormField = "";
-        //this.setDefaults();
+        this.manageScreenAccess();
+
+        let self = this;
         
+        $scope.$on( 'LANGUAGE_READY', function () {
+            self.vari = self.dataService.returnLanguage();
+        } );
+
+        $scope.$on( 'RECORD_CHANGED', function ( event, arg ) {
+            self.manageScreenAccess();
+        } );
+
+        $scope.$on( 'CANCEL_DATA', function ( event, arg ) {
+            self.manageScreenAccess();
+        } );
+
+        $scope.$on( 'SAVE_DATA', function ( event, arg ) {
+            self.manageScreenAccess();
+        } );
+        //this.setDefaults();
+        this.loadData();
     }
+
+    loadData(){
+        if(this.domain.ncType){
+            this.revDate = this.dateToFrmtDate(this.domain.ncType.revDate);
+        }
+    }
+
+    manageScreenAccess(){
+        this.screenIsViewOnly= false;
+        if(this.isNcTypeModuleViewOnly()){
+            this.screenIsViewOnly = true;
+        }
+    }
+
     typeSrClassEdit(val){
         this.domain.setEditedNcType('typeSrClass', val);
         if(val != 'P'){
@@ -175,6 +208,32 @@ class ncTypeSetupActivationGeneralController extends ncTypeSetupController {
         }
     }
 
+    cleanup ( eventType, event ) {
+        $log.info( "cleanup eventType =" + eventType );
+        var doLogout = true;
+        switch ( eventType ) {
+            case "stateChange":
+                super.cleanup();
+                $log.info( "goingtostate=", super.getGoingToState() );
+                if ( this.domain.saveDataDisable == false && this.checkGoingIsTotallyNewState()) {
+                    event.preventDefault();
+                    this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    angular.element( '#generalActivationWarningMess' ).modal( 'show' );
+                }
+                doLogout = false;
+
+                break;
+            case "tip:download":
+                doLogout = false;
+                break;
+            case "unloadHandler":
+            case "tip:logout":
+                $log.info( "unloadHandler" );
+                doLogout = false;
+                break;
+        }
+        return doLogout;
+    }
     
 }
 

@@ -2124,6 +2124,30 @@ class DataService {
         return this.doPut('nc/createUpdateDeleteNcTypeToCauseCodeList', params);
     }
 
+    getNcTypeToDefectCodeList( params ){
+        return this.doPut( 'nc/getNcTypeToDefectCodeList', params );
+    }
+
+    createUpdateDeleteNcTypeToDefectCodeList( params ){
+        return this.doPut('nc/createUpdateDeleteNcTypeToDefectCodeList', params);
+    }
+
+    getNcTypeToDispositionCodeList( params ){
+        return this.doPut( 'nc/getNcTypeToDispositionCodeList', params );
+    }
+
+    createUpdateDeleteNcTypeToDispCodeList( params ){
+        return this.doPut('nc/createUpdateDeleteNcTypeToDispCodeList', params);
+    }
+
+    deleteNcType(params){
+        return this.doPut('nc/deleteNcTypeRecord', params);
+    }
+
+    saveOrUpdateNcType(params){
+        return this.doPut('nc/saveOrUpdateNcType', params);
+    }
+
     // DEMO FOR CREE
     createNcFromCreateNcForm ( params ) {
         return this.doPut( 'nc/createNcForViaCreateForm', params );

@@ -1,4 +1,4 @@
-// LINT_TAG ACDDAE813406E3ADB220B77025962D480D0F4FE90E784311593CDD02488397A5
+// LINT_TAG 1853D0D137F94217FF9CF3F4D452AE71B2349392FDD47B3A6DB5BAC72AB0BC0
 'use strict';
 import $log from 'hlog';
 import WorkShiftController from '../workShift.controller'
@@ -14,7 +14,7 @@ class WorkShiftFormViewController extends WorkShiftController {
         this.parentScope = $scope.$parent.$parent.vm;
         this.workShiftService = workShiftService;
         this.timeout = $timeout;
-
+        this.record ={};
         let newWorkShiftRecord = {
             businessUnit: this.userData.businessUnit,
         };

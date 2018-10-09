@@ -11,7 +11,7 @@
         </ul>
     </div>
 
-    <div class="row">
+    <div>
         <h4 class="header-contents" style="margin: 0px;">
             <div class="hidden-xs" style="display: inline-block;">
                 <span class="left-menu-icon">
@@ -281,8 +281,8 @@
                 <div class="row">{{vm.vari[0].DO_YOU_WANT_TO_REVERSE_THE_CURRENT.replace('%1%', vm.vari[0].NONCONFORMANCE).replace('%2%', vm.documentReversalNcStatus)}}</div>
                 <div class="row" ng-show="vm.documentReversalAskComments" style="margin-left: 15px; margin-right: 15px;">
                     <hr>
-                    <div class="row">{{vm.vari[0].COMMENTS_ON_WHY_THIS_DOCUMENT_IS_BEING_REVERSED}}<span class="red">*</span></div>
-                    <div class="row"><div id="documentReversalComments" contenteditable="true" class="form-control input-md" style="overflow:auto;resize:both;height:500px" ng-model="vm.documentReversalCommentModel"></div></div>
+                    <div class="row">{{vm.vari[0].COMMENTS_ON_WHY_THIS_DOCUMENT_IS_BEING_REVERSED}}<span class="red-color">*</span></div>
+                    <div class="row"><div id="documentReversalComments" contenteditable="true" class="form-control input-md" style="overflow:auto;resize:both;height:400px" ng-model="vm.documentReversalCommentModel"></div></div>
                 </div>
             </div>
             <div class="modal-footer">
