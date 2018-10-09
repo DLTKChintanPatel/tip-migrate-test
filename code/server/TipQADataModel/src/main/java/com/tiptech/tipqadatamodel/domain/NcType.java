@@ -1,3 +1,4 @@
+// LINT_TAG 40F11232CCE481910B70637D963BF102FC21D11B0CA05051852619A30B5424CF
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -377,6 +378,10 @@ public class NcType  implements java.io.Serializable {
      private String binLocationValidate;
      private String suppressMrpDispUpdates;//360
      private String validateOnSubassyAppliesTo;
+     //Non DB Field
+     private String isCommentRevised;
+     private String isAttachmentModified;
+     private String commentText;
      
     public NcType() {
     }
@@ -3297,4 +3302,32 @@ public class NcType  implements java.io.Serializable {
     public void setValidateOnSubassyAppliesTo(String validateOnSubassyAppliesTo) {
         this.validateOnSubassyAppliesTo = validateOnSubassyAppliesTo;
     }    
+
+    public String getIsCommentRevised() {
+        return isCommentRevised;
+    }
+
+    public void setIsCommentRevised(String isCommentRevised) {
+        this.isCommentRevised = isCommentRevised;
+    }
+
+    public String getIsAttachmentModified() {
+        return isAttachmentModified;
+    }
+
+    public void setIsAttachmentModified(String isAttachmentModified) {
+        this.isAttachmentModified = isAttachmentModified;
+    }
+
+    public String getCommentText() {
+        return commentText;
+    }
+
+    public void setCommentText(String commentText) {
+        this.commentText = commentText;
+    }
+    
+    
+    
+    
 }
