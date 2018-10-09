@@ -1,4 +1,4 @@
-// LINT_TAG 1DC288C76A6242526A6958351C617ADA5C641054AD2D9AE6A401500C22506018
+// LINT_TAG F663C951D5CEDBA1D0200ECCF0D91BDE3DB97D28AD692372D7A35ED10994F251
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -167,11 +167,13 @@ class ncDiscrepancyController extends NonconformanceController {
     initUISortingOptions () {
         this.sortableOptionsNCDrawer = {
             "connectWith": '#NCDiscrepancyParentId .tipitem',
-            'ui-floating': true
+            'ui-floating': true,
+            "helper": 'clone',
         };
         this.sortableOptionsGeneralView = {
             "connectWith": '#NCDiscrepancyParentId .tipitem',
             'ui-floating': true,
+            "helper": 'clone',
             "receive":        () => {
                 this.generalView.map( function ( i ) {
                     if( i.validationType == 'D' ) {
@@ -184,6 +186,7 @@ class ncDiscrepancyController extends NonconformanceController {
         this.sortableOptionsStandardView = {
             "connectWith": '#NCDiscrepancyParentId .tipitem',
             'ui-floating': true,
+            "helper": 'clone',
             "receive":        () => {
                 this.standardView.map( function ( i ) {
                     if( i.validationType == 'D' ) {
@@ -328,7 +331,7 @@ class ncDiscrepancyController extends NonconformanceController {
                 "isLockIconVisible":        false,
                 "isRequiredIconVisible":    true,
                 "isLookupIconVisible":      false,
-                "isNallIconVisible":        false,
+                "isNullIconVisible":        false,
                 "isValidationIconVisible":  false
             },
             {
@@ -358,7 +361,7 @@ class ncDiscrepancyController extends NonconformanceController {
                 "isLockIconVisible":        true,
                 "isRequiredIconVisible":    false,
                 "isLookupIconVisible":      true,
-                "isNallIconVisible":        true,
+                "isNullIconVisible":        true,
                 "isValidationIconVisible":  true
             },
             {
@@ -375,7 +378,7 @@ class ncDiscrepancyController extends NonconformanceController {
                 "isLockIconVisible":        true,
                 "isRequiredIconVisible":    false,
                 "isLookupIconVisible":      true,
-                "isNallIconVisible":        true,
+                "isNullIconVisible":        true,
                 "isValidationIconVisible":  true
             },
             {

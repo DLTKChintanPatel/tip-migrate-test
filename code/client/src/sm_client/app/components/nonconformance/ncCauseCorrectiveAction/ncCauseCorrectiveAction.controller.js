@@ -1,4 +1,4 @@
-// LINT_TAG A29031DEE267BEB5EC2A692C88BF8FF322FD575C2100E74F839B321A6F169B38
+// LINT_TAG 666C2810F5639220B24E148FBF8735927786A1F8A915104227729A9F04D02AA3
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -106,6 +106,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
         this.sortableOptionsAdminDrawerView = {
             "connectWith": '#NCCauseParentId .tipitem',
             'ui-floating': true,
+            "helper": 'clone',
             "stop":        () => {
                 this.NCDrawerView.map( function ( i ) {
                     return i.id;
@@ -115,6 +116,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
         this.sortableOptionsGeneralView = {
             "connectWith": '#NCCauseParentId .tipitem',
             'ui-floating': true,
+            "helper": 'clone',
             "stop":        () => {
                 this.generalView.map( function ( i ) {
                     return i.id;
@@ -262,7 +264,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
                 "isLockIconVisible":        false,
                 "isRequiredIconVisible":    false,
                 "isLookupIconVisible":      false,
-                "isNallIconVisible":        true,
+                "isNullIconVisible":        true,
                 "isValidationIconVisible":  false
             },
             {

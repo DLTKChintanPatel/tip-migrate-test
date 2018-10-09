@@ -1,4 +1,4 @@
-// LINT_TAG 2886AB87D81D7F9C8FEFCB7E710C3965AE26476F26E0BAEE4FFDACAEEA0ADC55
+// LINT_TAG E24663989DD00E67FF35519B6E332E18684F12F8F60BA7EB24B05B43A6120808
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -116,11 +116,13 @@ class ncClosureController extends NonconformanceController {
     initUISortingOptions () {
         this.sortableOptionsNCDrawer = {
             "connectWith": '#NCClosureId .tipitem',
-            'ui-floating': true
+            'ui-floating': true,
+            "helper": 'clone',
         };
         this.sortableOptionsGeneralView = {
             "connectWith": '#NCClosureId .tipitem',
             'ui-floating': true,
+            "helper": 'clone',
             "receive":        () => {
                 this.generalView.map( function ( i ) {
                     if( i.validationType == 'D' ) {
@@ -133,6 +135,7 @@ class ncClosureController extends NonconformanceController {
         this.sortableOptionsStandardView = {
             "connectWith": '#NCClosureId .tipitem',
             'ui-floating': true,
+            "helper": 'clone',
             "receive":        () => {
                 this.standardView.map( function ( i ) {
                     if( i.validationType == 'D' ) {

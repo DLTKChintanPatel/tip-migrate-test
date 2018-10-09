@@ -1,4 +1,4 @@
-// LINT_TAG D00F0CB8835C7155E7329B0D555B453FCF2EF710A275C282CFE77B70C9F20C3E
+// LINT_TAG 26BE089C237B61BF3D63BA43F0CDCE0000153EAF08CA4877E00F4E208202A6AA
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -220,11 +220,13 @@ class ncDispositionController extends NonconformanceController {
     initUISortingOptions () {
         this.sortableOptionsNCDrawer = {
             "connectWith": '#NCDispositionId .tipitem',
-            'ui-floating': true
+            'ui-floating': true,
+            "helper": 'clone'
         };
         this.sortableOptionsGeneralView = {
             "connectWith": '#NCDispositionId .tipitem',
             'ui-floating': true,
+            "helper": 'clone',
             "receive":        () => {
                 this.generalView.map( function ( i ) {
                     if( i.validationType == 'D' ) {
@@ -237,6 +239,7 @@ class ncDispositionController extends NonconformanceController {
         this.sortableOptionsStandardView = {
             "connectWith": '#NCDispositionId .tipitem',
             'ui-floating': true,
+            "helper": 'clone',
             "receive":        () => {
                 this.standardView.map( function ( i ) {
                     if( i.validationType == 'D' ) {
@@ -502,7 +505,7 @@ class ncDispositionController extends NonconformanceController {
                 "isLockIconVisible":        false,
                 "isRequiredIconVisible":    true,
                 "isLookupIconVisible":      false,
-                "isNallIconVisible":        false,
+                "isNullIconVisible":        false,
                 "isValidationIconVisible":  false
             },
             {
@@ -519,7 +522,7 @@ class ncDispositionController extends NonconformanceController {
                 "isLockIconVisible":        false,
                 "isRequiredIconVisible":    false,
                 "isLookupIconVisible":      false,
-                "isNallIconVisible":        true,
+                "isNullIconVisible":        true,
                 "isValidationIconVisible":  false
             },
             {
@@ -574,7 +577,7 @@ class ncDispositionController extends NonconformanceController {
                 "isLockIconVisible":        true,
                 "isRequiredIconVisible":    false,
                 "isLookupIconVisible":      true,
-                "isNallIconVisible":        true,
+                "isNullIconVisible":        true,
                 "isValidationIconVisible":  true
             },
             {
@@ -760,9 +763,9 @@ class ncDispositionController extends NonconformanceController {
             }
             
             let validate = "O";
-            validate = (this.ncType.activateDis == 'T' || this.ncType.activateDispositionManager == 'T') ? "O" : "D";
+            validate = (this.ncType.activateDis == 'T' || this.ncType.activateDispositionManager == 'T') ? "O" : (this.isFromNcUIConfig? "O" : "D");
             this.setElementState("detailTaskPlanReq", (this.ncPwAdmin.allowEditTaskPlanReq == 'F') ? "T" : "F", validate, "F");
-            if (validate == "O") {
+            if ( validate == "O" && this.lookUpUIElementById.detailTaskPlanReq.dataSource ) {
                 this.lookUpUIElementById.detailTaskPlanReq.dataSource.detailTaskPlanReq = this.ncType.activateTaskPlanningDis;
             }
 
