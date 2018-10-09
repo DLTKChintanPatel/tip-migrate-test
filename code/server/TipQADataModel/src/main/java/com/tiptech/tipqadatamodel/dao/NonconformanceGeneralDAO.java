@@ -1,4 +1,4 @@
-// LINT_TAG 7D2DC0BD8DACB891FEA62EEF907F0C73BBA00BF0C9DF9BC61477896FA51A32A5
+// LINT_TAG C0596317A2D0ADB2A12E6B83AA94F60062A7F1FB89947CF0F8E0A8857417259
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAgeHours;
@@ -520,18 +520,18 @@ public class NonconformanceGeneralDAO extends BaseDAO{
         List<NcGeneralFactoryDataDTO> response = new ArrayList<>();
         StringBuilder sql = new StringBuilder(512);
         sql.append(" SELECT DISTINCT FACTORY_CODE, FACTORY_DESC, BUSINESS_UNIT \n");
-        sql.append(" FROM G_FACTORY_CODE \n");
+        sql.append(" FROM G_FACTORY_CODE WHERE 1=1 \n");
         if (!StringHelper.isNullorEmpty(factoryCode)) {
             if(factoryCode.contains("%") || factoryCode.contains(" ")){
-                sql.append(" WHERE FACTORY_CODE LIKE :factoryCode \n");
+                sql.append(" AND FACTORY_CODE LIKE :factoryCode \n");
             }else{
-                sql.append(" WHERE FACTORY_CODE = :factoryCode \n");
+                sql.append(" AND FACTORY_CODE = :factoryCode \n");
             }
         } else {
-            sql.append(" WHERE FACTORY_CODE IS NOT NULL  \n");
+            sql.append(" AND FACTORY_CODE IS NOT NULL  \n");
         }
         if (!StringHelper.isNullorEmpty(factoryDesc)) {
-            sql.append(" WHERE FACTORY_DESC = :factoryDesc \n");
+            sql.append(" AND FACTORY_DESC = :factoryDesc \n");
         }
         sql.append(" AND (BUSINESS_UNIT IN (:businessUnit)) \n");
         sql.append(" AND (R_STATUS = 'A') \n");
@@ -820,28 +820,28 @@ public class NonconformanceGeneralDAO extends BaseDAO{
         List<NcGeneralProjectDataDTO> response = new ArrayList<>();
         StringBuilder sql = new StringBuilder(512);
         sql.append(" SELECT DISTINCT PROJECT, CONTRACT, PRIORITY_RATING,  BUSINESS_UNIT \n");
-        sql.append(" FROM G_CONTRACT \n");
+        sql.append(" FROM G_CONTRACT WHERE 1=1 \n");
         if (!StringHelper.isNullorEmpty(project)) {
             if(project.contains("%") || project.contains(" ")){
-                sql.append(" WHERE PROJECT LIKE :project \n");
+                sql.append(" AND PROJECT LIKE :project \n");
             }else{
-                sql.append(" WHERE PROJECT = :project \n");
+                sql.append(" AND PROJECT = :project \n");
             }
         } else {
-            sql.append(" WHERE PROJECT IS NOT NULL  \n");
+            sql.append(" AND PROJECT IS NOT NULL  \n");
         }
         if (!StringHelper.isNullorEmpty(contract)) {
             if(contract.contains("%") || contract.contains(" ")){
-                sql.append(" WHERE CONTRACT LIKE :contract \n");
+                sql.append(" AND CONTRACT LIKE :contract \n");
             }else{
-                sql.append(" WHERE CONTRACT = :contract \n");
+                sql.append(" AND CONTRACT = :contract \n");
             }
         }
         if (!StringHelper.isNullorEmpty(priorityRating)) {
             if(priorityRating.contains("%") || priorityRating.contains(" ")){
-                sql.append(" WHERE PRIORITY_RATING LIKE :priorityRating \n");
+                sql.append(" AND PRIORITY_RATING LIKE :priorityRating \n");
             }else{
-                sql.append(" WHERE PRIORITY_RATING = :priorityRating \n");
+                sql.append(" AND PRIORITY_RATING = :priorityRating \n");
             }
         }
         sql.append(" AND (BUSINESS_UNIT IN :businessUnit) \n");

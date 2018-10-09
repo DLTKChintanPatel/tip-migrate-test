@@ -1,4 +1,4 @@
-// LINT_TAG 9EED2A1BCE69F1B748B0A85F4280E984E68BD77A7A217D2D8CAF573E448C5093
+// LINT_TAG 637FE464FA3ECDF323CF6887E8C02734089C15EEFF03A097897664E7E34F741D
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -206,6 +206,7 @@ import java.util.HashSet;
 import java.util.Set;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import org.apache.maven.shared.utils.StringUtils;
 
 @Service(value = "NonconformanceService")
 @Scope("singleton")
@@ -774,18 +775,18 @@ public class NonconformanceService {
         }
         
         if(isNew) {
-        nonconformanceDAO.saveNonconformance(nonconformance);
+            nonconformanceDAO.saveNonconformance(nonconformance);
             // update  with ncsn
             long ncsn = nonconformance.getNcsn();
             aRequest.setNcsn(ncsn);
             aRequest.setNcnumber(nonconformance.getNcnumber());
-            List<NcLineDTO> lines = aRequest.getNcline();
-            if(lines != null) {
-                for(int i = 0; i < lines.size(); i++) {
-                    NcLineDTO line = lines.get(i);
-                    line.setNcsn(ncsn);
-                }
-            }
+//            List<NcLineDTO> lines = aRequest.getNcline();
+//            if(lines != null) {
+//                for(int i = 0; i < lines.size(); i++) {
+//                    NcLineDTO line = lines.get(i);
+//                    line.setNcsn(ncsn);
+//                }
+//            }
         } else {
             nonconformanceDAO.updateNonconformance(nonconformance);
         }
@@ -832,10 +833,12 @@ public class NonconformanceService {
 
         doMrbUploadCreate(nonconformance);
 
-        RecordLockingResponseDTO lockResponse = recordLockingService.lockRecord(aRequest.getNcsn(), "NC", aRequest.getLoginId(), aRequest.getBusinessUnit());
-        if (!lockResponse.isSuccess()) {
-            aRequest.setMessage(lockResponse.getMessage());
-            aRequest.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+        if (!aRequest.isDoNotLockRecord()) {
+            RecordLockingResponseDTO lockResponse = recordLockingService.lockRecord(aRequest.getNcsn(), "NC", aRequest.getLoginId(), aRequest.getBusinessUnit());
+            if (!lockResponse.isSuccess()) {
+                aRequest.setMessage(lockResponse.getMessage());
+                aRequest.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+            }
         }
 
         return aRequest;
@@ -850,6 +853,7 @@ public class NonconformanceService {
         if ( ncList != null ) {
             for ( NonconformanceDTO dto : ncList ) {
                 try {
+                    dto.setDoNotLockRecord(true);
                     NonconformanceDTO res = createNonconformance(dto); 
                     good.add(res);
                 } catch (Throwable e) {
@@ -1938,12 +1942,22 @@ public class NonconformanceService {
     }
     public NcTypeObjectResponseDTO saveOrUpdateNcType(NcTypeSaveRequestDTO request)throws Exception{
         NcTypeObjectResponseDTO response = new NcTypeObjectResponseDTO();
-        if(request.isNewNcType()){
+        if(request.isNewNcType() && !request.isHistoryRecord() && !request.isUseHistory()){
             NcType dbNcType = ncTypeDAO.getNcType(request.getNcType().getTypeCode(), 0, request.getNcType().getBusinessUnit());
             if(!isNull(dbNcType)){
                 response.setMessage("NC_TYPE_EXIST");
             }
-//            NcTypeHist ncTypehist = ncTypeDAO.getLatestNcTypeHistForBu(request.getNcType().getTypeCode(), request.getNcType().getBusinessUnit());
+            else{
+                NcTypeHist ncTypehist = ncTypeDAO.getLatestNcTypeHistForBu(request.getNcType().getTypeCode(), request.getNcType().getBusinessUnit());
+                if(!isNull(ncTypehist)){
+                    response.setMessage("NC_TYPE_HIST_EXIST");
+                    response.setNcTypeHist(ncTypehist);
+                }
+            }
+        }
+        else if(request.isUseHistory()){
+            NcTypeHist ncTypehist = ncTypeDAO.getLatestNcTypeHistForBu(request.getNcType().getTypeCode(), request.getNcType().getBusinessUnit());
+            BeanUtils.copyProperties(ncTypehist, request.getNcType(), PropertyHelper.getNullPropertyNames(ncTypehist));
         }
         if(isNullorEmpty(response.getMessage())){
             if(request.getNcType().getIsCommentRevised().equals("T")){
@@ -1998,6 +2012,9 @@ public class NonconformanceService {
        for (GDispCodes dispositionCode: dispositionCodes) {
            DispositionCodeResponseDTO dto = new DispositionCodeResponseDTO();
            BeanUtils.copyProperties(dispositionCode, dto, PropertyHelper.getNullPropertyNames(dispositionCode));
+           if (StringUtils.isEmpty(dto.getDisLongDesc())) {
+               dto.setDisLongDesc(dto.getDisCode());
+           }
            response.add(dto);
        }
 
