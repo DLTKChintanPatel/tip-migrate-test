@@ -1,4 +1,4 @@
-// LINT_TAG AB76EDC540BFA4619C579AF3CE06B57B8D8D05C34E63F5F8B046DAD02620C5B9
+// LINT_TAG B8E2E4C6F4A04FEDA4CD02CFA3940C00B917022D986650F289F64B7A89A0379
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -309,6 +309,11 @@ public class AccessControlService {
                     errorMessage += ":loginiddetails";
                 }
             }
+
+            if(isValid && request.getSecurityGroups().size() == 0) {
+                isValid = false;
+                errorMessage = "LOGINID_MUST_HAVE_AT_LEAST_ONE_SECURITY_GROUP";
+            }
             
             if(isValid && !isNull(request.getCurrentBusinessUnit())) {
                CurrentBusinessUnitDTO currentBusinessUnitDTO = request.getCurrentBusinessUnit();
@@ -362,14 +367,20 @@ public class AccessControlService {
             
             if(isValid) {
                 if(!isNull(acIdsDTO)) {
-                PropertyHelper.copyProperties(request.getAcIds(), acIdsToSave, PropertyHelper.getNullPropertyNames(acIdsDTO));
+                    PropertyHelper.copyProperties(request.getAcIds(), acIdsToSave, PropertyHelper.getNullPropertyNames(acIdsDTO));
                 
                 if(acIdsToSave.getAcIdsPk() == 0) {
-                acIdsToSave.setShowStatus("T");
-                acIdsToSave.setRStatus("A");
-//                acIdsToSave.setDmLimitedUser("F");
-                acIdsToSave.setRevision(1);
-                createNew = true;
+                    acIdsToSave.setShowStatus("T");
+                    acIdsToSave.setRStatus("A");
+                    // acIdsToSave.setDmLimitedUser("F");
+                    acIdsToSave.setRevision(1);
+                    createNew = true;
+
+                    for (AcIdSecgrpRel securityGroup: request.getSecurityGroups()) {
+                        securityGroup.setLoginid(request.getLoginid());
+                        securityGroup.setDateModified(dateUtils.getCurrentDBDate());
+                        securityGroup.setWhoModified(userInfo.getLoginId());
+                    }
                 } else {
                     AcIds existingAcIds = accessControlDAO.getLoginId(acIdsToSave.getLoginid());
                     acIdsToSave.setRevision(acIdsToSave.getRevision() + 1);
@@ -385,13 +396,13 @@ public class AccessControlService {
                     acIdsToSave.setCommentsMtsn(memoService.saveMemo("SN", userInfo.getBusinessUnit(), acIdsDTO.getAcIdsCommentText(), acIdsToSave.getCommentsMtsn()));
                 }
 
-                acIdsToSave.setDateModified(dateUtils.getCurrentDBDate());
-                acIdsToSave.setWhoModified(userInfo.getLoginId());
+                    acIdsToSave.setDateModified(dateUtils.getCurrentDBDate());
+                    acIdsToSave.setWhoModified(userInfo.getLoginId());
 
-                accessControlDAO.saveOrUpdateLoginId(acIdsToSave, createNew);
-                acIdsDTO = new AcIdsDTO();
-                PropertyHelper.copyProperties(acIdsToSave, acIdsDTO, PropertyHelper.getNullPropertyNames(acIdsToSave));
-                response.setAcIds(acIdsDTO);
+                    accessControlDAO.saveOrUpdateLoginId(acIdsToSave, createNew);
+                    acIdsDTO = new AcIdsDTO();
+                    PropertyHelper.copyProperties(acIdsToSave, acIdsDTO, PropertyHelper.getNullPropertyNames(acIdsToSave));
+                    response.setAcIds(acIdsDTO);
                 }
 
                 if(request.getAddedCountryCodeList() != null && request.getAddedCountryCodeList().size() > 0) {
@@ -432,7 +443,7 @@ public class AccessControlService {
                     acIdsBum.setRevision(acIdsBum.getRevision() + 1);
                     acIdsBum.setDateRevised(dateUtils.getCurrentDBDate());
                     acIdsBum.setRevisedBy(userInfo.getLoginId());
-                    accessControlDAO.saveOrUpdateAcIdsBum(acIdsBum, createNew);
+                    accessControlDAO.saveOrUpdateAcIdsBum(acIdsBum, createNew, request.getSecurityGroups());
                     currentBusinessUnitDTO = new CurrentBusinessUnitDTO();
                     PropertyHelper.copyProperties(acIdsBum, currentBusinessUnitDTO, PropertyHelper.getNullPropertyNames(acIdsBum));
                     getCurrentBusinessUnitDetails(currentBusinessUnitDTO);

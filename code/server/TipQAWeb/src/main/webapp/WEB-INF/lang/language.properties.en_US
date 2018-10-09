@@ -5431,3 +5431,4 @@ PLEASE_ENTER_A_VALID_CUSTOMER_BEFORE_CONTINUING = Please enter a valid Customer 
 NC_TYPE_HIST_EXIST = This NC Type already exists in the history record. Do you wish to use the history data?
 PLEASE_ENTER_VALID_NC_TYPE = Please enter a two character NC Type
 PLEASE_ENTER_NC_TYPE = Please select NC Type.
+LOGINID_MUST_HAVE_AT_LEAST_ONE_SECURITY_GROUP = Login ID Must have at least one security group.

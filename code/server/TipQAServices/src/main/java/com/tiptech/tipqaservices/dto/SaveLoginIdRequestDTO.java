@@ -1,6 +1,7 @@
-// LINT_TAG 96E6C3C1CB535EEF59A4320ECFBADAF9D1970A4CEE6CEBC736E071E29D6844BB
+// LINT_TAG 1010BF478E7B588709810781BD14E12D0659DF94F4D4E2AEA834D8D2EA42F7CA
 package com.tiptech.tipqaservices.dto;
 
+import com.tiptech.tipqadatamodel.domain.AcIdSecgrpRel;
 import com.tiptech.tipqadatamodel.domain.GCountryCode;
 import com.tiptech.tipqadatamodel.dto.AcIdsDTO;
 import com.tiptech.tipqadatamodel.dto.CurrentBusinessUnitDTO;
@@ -13,6 +14,7 @@ public class SaveLoginIdRequestDTO {
     private List<GCountryCode> addedCountryCodeList;
     private List<GCountryCode> deletedCountryCodeList;
     private CurrentBusinessUnitDTO currentBusinessUnit;
+    private List<AcIdSecgrpRel> securityGroups;
 
     public void setLoginid(String loginid) {
         this.loginid = loginid;
@@ -52,5 +54,13 @@ public class SaveLoginIdRequestDTO {
 
     public CurrentBusinessUnitDTO getCurrentBusinessUnit() {
         return currentBusinessUnit;
+    }
+
+    public List<AcIdSecgrpRel> getSecurityGroups() {
+        return securityGroups;
+    }
+
+    public void setSecurityGroups(List<AcIdSecgrpRel> securityGroups) {
+        this.securityGroups = securityGroups;
     }
 }
