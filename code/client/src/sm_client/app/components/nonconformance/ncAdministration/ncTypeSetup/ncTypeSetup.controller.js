@@ -15,6 +15,7 @@ class NcTypeSetupController extends ComponentController {
         this.Scope = $scope.vm;
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
+        this.useHistory = false;
         
         if ( !this.vari ) {
             this.initLanguage( $timeout );
@@ -40,25 +41,51 @@ class NcTypeSetupController extends ComponentController {
     // save data
     saveData(){
         let ncTypeReq = {}
-        ncTypeReq.ncTypePk = this.domain.ncType.ncTypePk? this.domain.ncType.ncTypePk : 0;
-        ncTypeReq.typeCode = this.domain.ncType.typeCode;
-        ncTypeReq.typeRev = this.domain.ncType.typeRev;
-        ncTypeReq.businessUnit = this.domain.ncType.businessUnit;
         this.setCommentTextInReqObj(ncTypeReq)
         // this.ncscope.$broadcast('SAVE_DATA');
-        for(var prop in this.domain.ncType){
-            if(this.domain.ncType[prop] != this.domain.originalNcType[prop] ){
-                ncTypeReq[prop] = this.domain.ncType[prop];
+        if( !this.domain.ncType.ncTypePk){
+            if(!this.domain.ncType.typeCode || this.domain.ncType.typeCode.length < 2){
+                this.warningMessage = this.vari[0].PLEASE_ENTER_NC_TYPE;
+                angular.element("#parentWarningMess").modal("show")
+                this.preventWarningMessageClickOk = function(){ 
+                    setTimeout( function () {
+                    $("#ncTypeFld").focus();
+                }, 300 );}
+                return;
+            }
+            ncTypeReq = this.domain.ncType
+            ncTypeReq.ncTypePk = this.domain.ncType.ncTypePk? this.domain.ncType.ncTypePk : 0;
+        }
+        else{
+            ncTypeReq.ncTypePk = this.domain.ncType.ncTypePk? this.domain.ncType.ncTypePk : 0;
+            ncTypeReq.typeCode = this.domain.ncType.typeCode;
+            ncTypeReq.typeRev = this.domain.ncType.typeRev;
+            ncTypeReq.businessUnit = this.domain.ncType.businessUnit;
+            for(var prop in this.domain.ncType){
+                if(this.domain.ncType[prop] != this.domain.originalNcType[prop] ){
+                    ncTypeReq[prop] = this.domain.ncType[prop];
+                }
             }
         }
+
         let params = {
-            ncType : ncTypeReq,
-            newNcType: ncTypeReq.ncTypePk? false: true
+            ncType :        ncTypeReq,
+            newNcType:      ncTypeReq.ncTypePk? false: true,
+            historyRecord:  (ncTypeReq.ncTypePk == 0 && ncTypeReq.typeRev > 0)? true:false,
+            useHistory:     this.useHistory
         }
         this.dataService.saveOrUpdateNcType(params).then(data =>{
             if(data.data.message == "NC_TYPE_EXIST"){
                 this.warningMessage = this.vari[0][data.data.message];
                 angular.element("#parentWarningMess").modal("show")
+            }
+            else if(data.data.message == "NC_TYPE_HIST_EXIST"){
+                this.warningMessage = this.vari[0][data.data.message];
+                angular.element("#warningMessYesNo").modal("show")
+                this.typeHist = data.data.ncTypeHist;
+                this.domain.ncType.typeRev = this.typeHist.typeRev;
+                this.clickWarningYes = this.setHistoryToData;
+                this.clickWarningNo = this.saveData;
             }
             else if(data.data.message){
                 this.warningMessage = data.data.message;
@@ -66,6 +93,7 @@ class NcTypeSetupController extends ComponentController {
             }
             else{
                 if(data.data.ncType){
+                    this.useHistory = false
                     this.domain.ncType = data.data.ncType;
                     this.domain.ncType.isCommentRevised = "F";
                     this.domain.ncType.isAttachmentModified = "F";
@@ -102,6 +130,7 @@ class NcTypeSetupController extends ComponentController {
             this.warningYesNoMessage = this.vari[0].DELETE_RECORD
             angular.element( "#warningMessYesNo" ).modal( "show" );
             this.clickWarningYes = this.deleteNcType
+            this.clickWarningNo = null
         }
     }
 
@@ -203,6 +232,11 @@ class NcTypeSetupController extends ComponentController {
         }
     }
 
+    setHistoryToData(){
+        this.useHistory = true;
+        this.saveData();
+    }
+
     isNcTypeModuleViewOnly(){
         if(this.domain.ncType.ncTypePk != 0 && this.domain.saveDataDisable == true){
             if(this.domain.accessType != "E" || this.domain.ncType.businessUnit != this.userData.businessUnit){
@@ -247,6 +281,14 @@ class NcTypeSetupController extends ComponentController {
         if(this.domain.ncType && this.domain.ncType.isCommentRevised == "T"){
             ncTypeReq.commentText = this.removeHeadAndBodyTagsFromHTML(this.domain.ncType.commentText);
         }
+    }
+
+       checkGoingIsTotallyNewState () {
+        let goingToState = super.getGoingToState();
+        if ( !goingToState.includes("app.nctypesetup")) {
+            return true;
+        }
+        return false;
     }
 }
 

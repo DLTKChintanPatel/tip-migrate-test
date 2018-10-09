@@ -43,6 +43,33 @@ class ncTypeSetupCodeUsageGeneralController extends ncTypeSetupController {
             this.screenIsViewOnly = true;
         }
     }
+
+    cleanup ( eventType, event ) {
+        $log.info( "cleanup eventType =" + eventType );
+        var doLogout = true;
+        switch ( eventType ) {
+            case "stateChange":
+                super.cleanup();
+                $log.info( "goingtostate=", super.getGoingToState() );
+                if ( this.domain.saveDataDisable == false && this.checkGoingIsTotallyNewState()) {
+                    event.preventDefault();
+                    this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    angular.element( '#codeUsageWarningMess' ).modal( 'show' );
+                }
+                doLogout = false;
+
+                break;
+            case "tip:download":
+                doLogout = false;
+                break;
+            case "unloadHandler":
+            case "tip:logout":
+                $log.info( "unloadHandler" );
+                doLogout = false;
+                break;
+        }
+        return doLogout;
+    }
 }
 
 export default ncTypeSetupCodeUsageGeneralController;

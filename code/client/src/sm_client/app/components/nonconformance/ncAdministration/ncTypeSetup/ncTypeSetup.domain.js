@@ -31,7 +31,7 @@ class ncTypeSetupDomain{
         this.ncType = {
             "ncTypePk": 0,
             "typeCode": "",
-            "typeRev": null,
+            "typeRev": 0,
             "typeDesc": "",
             "typeOrder": null,
             "typeAdmin": null,

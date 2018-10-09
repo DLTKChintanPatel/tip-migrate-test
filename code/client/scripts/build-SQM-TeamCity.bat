@@ -1,6 +1,6 @@
 REM build iframe app.js file and copy to source views folder for packaging in the WAR file.   
 echo on
-Echo "TeamCity SQM Build version 22-Feb-2018"
+Echo "TeamCity SQM Build version : " %DATE%
 cd iframe
 call npm install
 
@@ -48,7 +48,7 @@ type .\product\temp.js >> .\product\app.min.js
 del .\product\temp.js
 
 REM Copy artifacts to java project and build. 
-copy /Y product\app.min.js "..\server\TipQABase\TipQAWeb\src\main\webapp\sqm\"
-copy /Y product\styles\app.css "..\server\TipQABase\TipQAWeb\src\main\webapp\sqm\styles\"
-copy /Y product\login.html "..\server\TipQABase\TipQAWeb\src\main\webapp\sqm\"
-copy /Y product\home.html "..\server\TipQABase\TipQAWeb\src\main\webapp\sqm\"
+copy /Y product\app.min.js "..\server\TipQABase\TipQAWeb\src\main\webapp\views\"
+copy /Y product\styles\app.css "..\server\TipQABase\TipQAWeb\src\main\webapp\views\styles\"
+copy /Y product\login.html "..\server\TipQABase\TipQAWeb\src\main\webapp\views\"
+copy /Y product\home.html "..\server\TipQABase\TipQAWeb\src\main\webapp\views\"
