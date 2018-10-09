@@ -1,4 +1,4 @@
-// LINT_TAG 21B9C2555BF2CBA0EB198DBC929681FE7EC830DF8B7A336A31ACC43CE217331E
+// LINT_TAG B271735ACA78A19FC78B2C5F3362FD0C9D3B7B35BF11D5E3D07532E756F92747
 'use strict';
 import $log from 'hlog';
 import processToDefectRelationController from '../processToDefectRelation.controller';
@@ -35,6 +35,7 @@ class processToDefectRelationQueryController extends processToDefectRelationCont
         let params = {
             businessUnit: this.userData.businessUnit,
             processCode: this.queryData.processCode ? this.queryData.processCode.toUpperCase() : "",
+            processDesc: this.queryData.processDesc ? this.queryData.processDesc : ""
         }
         this.dataService.getProcessList(params)
             .then(data => {
