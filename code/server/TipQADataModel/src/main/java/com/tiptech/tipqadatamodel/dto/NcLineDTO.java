@@ -187,7 +187,7 @@ public class NcLineDTO {
     }
 
     public void setModLinkSn(Long modLinkSn) {
-        this.setModLinkSn(modLinkSn);
+        this.modLinkSn = modLinkSn;
     }
     
     public String getIsTextRevised() {
