@@ -1,4 +1,4 @@
-// LINT_TAG C4286F4479E56288A26B23D117A97339EB3CC88468ED1605EA17368478088649
+// LINT_TAG 9F5E8F29A256C9D1FA792B8AE22440FA66067C169819C4AC362C6E86D12F5A01
 'use strict';
 import ComponentController from '../../../components.controller';
 
@@ -11,11 +11,7 @@ class NcProcessReportTypeController extends ComponentController {
         this.userData = this.dataService.getUser().getUserData();
         this.segmentScope = $scope;
 
-        if ($stateParams && $stateParams.accessType && $stateParams.accessType == "E") {
-            this.domain.viewOnly = false;
-        } else {
-            this.domain.viewOnly = true;
-        }
+        this.domain.viewOnly = !this.userData.menuAccessMap["NCfrmNcProcessRptSetup372"] || this.userData.menuAccessMap["NCfrmNcProcessRptSetup372"].accessType !== 'E';
 
         this.vari = this.dataService.returnLanguage();
         this.timeout = $timeout;
@@ -109,12 +105,10 @@ class NcProcessReportTypeController extends ComponentController {
                 $log.info( 'saveUpdateNcProcessReportType: ', data );
                 if ( data.data.message ) {
                     if(data.data.message == "NC_REPORT_USED_IN_TYPE"){
-                        var message = this.vari[0].NC_REPORT_USED_IN_TYPE;
-                        message = message.replace("%1%", data.data.typeList);
-                        this.segmentScope.$emit("SET_WARNING_MESS",message);
+                        this.warningMessage = this.vari[0].NC_REPORT_USED_IN_TYPE.replace("%1%", data.data.typeList);
                         angular.element('#warningMess').modal('show');
                     }else{
-                        this.segmentScope.$emit("SET_WARNING_MESS",data.data.message);
+                        this.warningMessage = this.vari[0][data.data.message] ? this.vari[0][data.data.message] : data.data.message;
                         angular.element('#warningMess').modal('show');
                     }
                 } else {
