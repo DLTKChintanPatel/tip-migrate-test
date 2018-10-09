@@ -1,4 +1,4 @@
-// LINT_TAG 19C7A2D555EDF5DEDAAFC551472F95C6AB7B924B4B7E41462336D382FDADFE64
+// LINT_TAG 952181A6ADBFE3AD0FB96E99FD0E7614B5D84B16B33FF897A4151CA6492B2DCD
 'use strict';
 import $log from 'hlog';
 import ncTypeSetupController from '../ncTypeSetup.controller';
@@ -91,7 +91,7 @@ class ncTypeSetupDefectCodeRelationController extends ncTypeSetupController {
             this.ncTypeSetupDefectCodeRelationService.getNcTypeToDefectCodeList(params).then(data =>{
                 if(data.message){
                     this.warningMessage = data.message
-                    angular.element("#warningMess").modal("show");
+                    angular.element("#defectWarningMess").modal("show");
                 }
                 else{
                     this.ncTypeDefectCodeRelationList = data.ncTypeToDefectCodeList ? data.ncTypeToDefectCodeList : [];
@@ -320,7 +320,7 @@ class ncTypeSetupDefectCodeRelationController extends ncTypeSetupController {
         for(let i = 0;i<ncTypeDefectCodeRelationList.length;i++){
             if(!this.ncTypeDefectCodeRelationList[i].defectCode){
                 this.warningMessage = this.vari[0].PLEASE_ENTER_DEFECT_CODE
-                angular.element( "#warningMess" ).modal( "show" );
+                angular.element( "#defectWarningMess" ).modal( "show" );
                 error = true;
                 break;
             }
@@ -330,7 +330,7 @@ class ncTypeSetupDefectCodeRelationController extends ncTypeSetupController {
                 for(let j =0;j<this.orignalGridData.length && ncTypeDefectCodeRelationList[i].isEdited == "T" && !error;j++){
                     if( this.orignalGridData[j].defectCode == ncTypeDefectCodeRelationList[i].defectCode){
                         this.warningMessage = this.vari[0].DUPLICATE_NC_TYPE_TO_DEFECT_CODE_EXIST;
-                        angular.element( "#warningMess" ).modal( "show" );
+                        angular.element( "#defectWarningMess" ).modal( "show" );
                         error = true;
                         break;
                     }
@@ -353,7 +353,7 @@ class ncTypeSetupDefectCodeRelationController extends ncTypeSetupController {
                     else{
                         this.warningMessage = data.message;
                     }
-                    angular.element( "#warningMess" ).modal( "show" );
+                    angular.element( "#defectWarningMess" ).modal( "show" );
                 } else {
                     this.getNcTypeToDefectCodeTypeListData();
                     getGridInstance( this.ncTypeDefectCodeRelationListGridContainer ).refresh();
@@ -389,7 +389,7 @@ class ncTypeSetupDefectCodeRelationController extends ncTypeSetupController {
             this.ncTypeSetupDefectCodeRelationService.createUpdateDeleteNcTypeToDefectCodeList( params ).then( data =>{
                 if ( data.message ) {
                     this.warningMessage = data.message;
-                    angular.element( "#warningMess" ).modal( "show" );
+                    angular.element( "#defectWarningMess" ).modal( "show" );
                     defer.reject( this.warningMessage );
                     e.cancel();
                 } else {
@@ -443,7 +443,7 @@ class ncTypeSetupDefectCodeRelationController extends ncTypeSetupController {
             this.dataService.getDefectCodesList(params).then(data =>{
                 if(data.data.message){
                     this.warningMessage = data.data.message;
-                    angular.element('#warningMess').modal('show');
+                    angular.element('#defectWarningMess').modal('show');
                 }
                 else{
                     this.domain.defectCodeList = data.data.gDefectCodes ? data.data.gDefectCodes : [];
@@ -452,7 +452,32 @@ class ncTypeSetupDefectCodeRelationController extends ncTypeSetupController {
         }
     }
 
-    
+    cleanup ( eventType, event ) {
+        $log.info( "cleanup eventType =" + eventType );
+        var doLogout = true;
+        switch ( eventType ) {
+            case "stateChange":
+                super.cleanup();
+                $log.info( "goingtostate=", super.getGoingToState() );
+                if ( this.isGridDataModified) {
+                    event.preventDefault();
+                    this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    angular.element( '#defectWarningMess' ).modal( 'show' );
+                }
+                doLogout = false;
+
+                break;
+            case "tip:download":
+                doLogout = false;
+                break;
+            case "unloadHandler":
+            case "tip:logout":
+                $log.info( "unloadHandler" );
+                doLogout = false;
+                break;
+        }
+        return doLogout;
+    }
 
 }
 

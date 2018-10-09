@@ -1,4 +1,4 @@
-// LINT_TAG BD3FDA1330E1EEBF140656EECF618FBE0E042EC6DC3F202500AE72359EA1CFD0
+// LINT_TAG C4286F4479E56288A26B23D117A97339EB3CC88468ED1605EA17368478088649
 'use strict';
 import ComponentController from '../../../components.controller';
 
@@ -10,6 +10,12 @@ class NcProcessReportTypeController extends ComponentController {
         this.dataService = dataService;
         this.userData = this.dataService.getUser().getUserData();
         this.segmentScope = $scope;
+
+        if ($stateParams && $stateParams.accessType && $stateParams.accessType == "E") {
+            this.domain.viewOnly = false;
+        } else {
+            this.domain.viewOnly = true;
+        }
 
         this.vari = this.dataService.returnLanguage();
         this.timeout = $timeout;

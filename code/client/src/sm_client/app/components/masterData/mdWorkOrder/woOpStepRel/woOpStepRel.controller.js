@@ -1,4 +1,4 @@
-// LINT_TAG 655114ADA044789AFED61F795A274F485535BC612BE9C443186234E431C71B49
+// LINT_TAG FA5D81E67A52377553D06DEB40C3C5955815BE6E7EAF914DABB2D84FD69C6DED
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -88,8 +88,13 @@ class WOOpStepRelController extends MasterDataController {
     }
 
     activate() {
-        this.auditTrailRouteRev = this.domain.selectedListRow.routeRev;
-        this.maxRouteRev = this.domain.selectedListRow.routeRev;
+        if(this.domain.selectedListRow) {
+            this.auditTrailRouteRev = this.domain.selectedListRow.routeRev;
+            this.maxRouteRev = this.domain.selectedListRow.routeRev;
+        } else {
+            this.auditTrailRouteRev = '';
+            this.maxRouteRev = '';
+        }
         this.woOpStepRelGridCanEdit = this.gridCanEdit;
         this.workOrderStepGridContainer = this.enums.WO_OPERATION_STEP_GRID_CONTAINER;
         this.workOrderStepGridGenericName = this.enums.WO_OPERATION_STEP_GRID_GENERIC_NAME;

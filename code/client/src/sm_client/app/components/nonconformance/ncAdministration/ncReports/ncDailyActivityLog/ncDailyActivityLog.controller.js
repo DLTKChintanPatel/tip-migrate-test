@@ -1,4 +1,4 @@
-// LINT_TAG 2807BE3F503EAAE5C5601808D0184EF4188590C1A50912239D9EE9B2A3E04F22
+// LINT_TAG 1EA64466DA9AE888342574406D26A3AC6BC82DA7CEA8CBEB21AAB81F0F85DE24
 'use strict';
 import $log from 'hlog';
 import ncReportsController from '../ncReports.controller';
@@ -84,13 +84,13 @@ class ncDailyActivityLogController extends ncReportsController {
         params.selectedNcType = this.record.ncType;
         params.dateFrom = this.record.dateFrom ? this.dateToFrmtDate(this.record.dateFrom) : null;
         params.dateTo = this.record.dateTo ? this.dateToFrmtDate(this.record.dateTo) : null;
-        params.ncLocation = this.record.locationCode ? this.record.locationCode : null;
-        params.ncPn = this.record.partNumber ? this.record.partNumber : null;
-        params.ncProgramcode = this.record.programCode ? this.record.programCode : null;
-        params.ncFactoryCode = this.record.factoryCode ? this.record.factoryCode : null;
-        params.ncProject = this.record.project ? this.record.project : null;
-        params.ncContract = this.record.contract ? this.record.contract : null;
-        params.ncWhoResp = this.record.assignedTo ? this.record.assignedTo : null;
+        params.ncLocation = this.record.locationCode ? this.record.locationCode : "";
+        params.ncPn = this.record.partNumber ? this.record.partNumber : "";
+        params.ncProgramcode = this.record.programCode ? this.record.programCode : "";
+        params.ncFactoryCode = this.record.factoryCode ? this.record.factoryCode : "";
+        params.ncProject = this.record.project ? this.record.project : "";
+        params.ncContract = this.record.contract ? this.record.contract : "";
+        params.ncWhoResp = this.record.assignedTo ? this.record.assignedTo : "";
 
         return params;
     }

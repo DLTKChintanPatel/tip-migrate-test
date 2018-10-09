@@ -1,4 +1,4 @@
-// LINT_TAG 682DB92256F9BA7C9D6707D6D18ECF0967189896332359555030D767AD4108E
+// LINT_TAG 69869263A9ACC37F203CAD13945F9D9BCF941736DC285F2EF4BD398990812D8C
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -15,6 +15,7 @@ class NcTypeSetupController extends ComponentController {
         this.Scope = $scope.vm;
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
+        this.useHistory = false;
         
         if ( !this.vari ) {
             this.initLanguage( $timeout );
@@ -34,41 +35,93 @@ class NcTypeSetupController extends ComponentController {
             }
         } );
         
-        // $scope.$on( 'RECORD_CHANGED', function ( event, arg ) {
-        //     self.loadData();
-        // } );
-        // $scope.$on( 'SAVE_DATA', function ( event, arg ) {
-        //     self.addCustomElement();
-        // } );
-        // $scope.$on( 'CANCEL_DATA', function ( event, arg ) {
-        //     self.cancelChanges();
-        // } );
-        // $scope.$on( 'CREATE_SEGMENT', function ( event, arg ) {
-        //     self.initNew();
-        // } );
-        // $scope.$on( 'DELETE_SEGMENT', function ( event, arg ) {
-        //     self.deleteCustomElement();
-        // } );
-
         this.getNcProcessReportTypeList();
     }
 
     // save data
     saveData(){
-        let params = this.domain.getSaveNcTypeReqDto();
+        let ncTypeReq = {}
+        this.setCommentTextInReqObj(ncTypeReq)
+        // this.ncscope.$broadcast('SAVE_DATA');
+        
+        if( !this.domain.ncType.ncTypePk){
+            if(!this.domain.ncType.typeCode || this.domain.ncType.typeCode.length < 2){
+                this.warningMessage = this.vari[0].PLEASE_ENTER_VALID_NC_TYPE;
+                angular.element("#parentWarningMess").modal("show")
+                this.preventWarningMessageClickOk = function(){ 
+                    setTimeout( function () {
+                        $("#ncTypeFld").focus();
+                }, 300 );}
+                return;
+            }
+            else if(!this.validateDispositionForce()){
+                return;
+            }
+            ncTypeReq = this.domain.ncType
+            ncTypeReq.ncTypePk = this.domain.ncType.ncTypePk? this.domain.ncType.ncTypePk : 0;
+        }
+        else{
+            if(!this.validateDispositionForce()){
+                return;
+            }
+            ncTypeReq.ncTypePk = this.domain.ncType.ncTypePk? this.domain.ncType.ncTypePk : 0;
+            ncTypeReq.typeCode = this.domain.ncType.typeCode;
+            ncTypeReq.typeRev = this.domain.ncType.typeRev;
+            ncTypeReq.businessUnit = this.domain.ncType.businessUnit;
+            for(var prop in this.domain.ncType){
+                if(this.domain.ncType[prop] != this.domain.originalNcType[prop] ){
+                    ncTypeReq[prop] = this.domain.ncType[prop];
+                }
+            }
+        }
+
+        let params = {
+            ncType :        ncTypeReq,
+            newNcType:      ncTypeReq.ncTypePk? false: true,
+            historyRecord:  (ncTypeReq.ncTypePk == 0 && ncTypeReq.typeRev > 0)? true:false,
+            useHistory:     this.useHistory
+        }
         this.dataService.saveOrUpdateNcType(params).then(data =>{
-            if(data.data.message){
+            if(data.data.message == "NC_TYPE_EXIST"){
+                this.warningMessage = this.vari[0].NC_TYPE_EXIST;
+                angular.element("#parentWarningMess").modal("show")
+                this.preventWarningMessageClickOk = null
+            }
+            else if(data.data.message == "NC_TYPE_HIST_EXIST"){
+                this.warningYesNoMessage = this.vari[0].NC_TYPE_HIST_EXIST;
+                angular.element("#warningMessYesNo").modal("show")
+                this.typeHist = data.data.ncTypeHist;
+                this.domain.ncType.typeRev = this.typeHist.typeRev;
+                this.clickWarningYes = this.setHistoryToData;
+                this.clickWarningNo = this.saveData;
+            }
+            else if(data.data.message){
                 this.warningMessage = data.data.message;
                 angular.element("#parentWarningMess").modal("show")
+                this.preventWarningMessageClickOk = null
             }
             else{
                 if(data.data.ncType){
-                    this.domain.saveNcTypeCallback( data.data.ncType );
+                    this.useHistory = false
+                    this.domain.ncType = data.data.ncType;
+                    this.domain.ncType.isCommentRevised = "F";
+                    this.domain.ncType.isAttachmentModified = "F";
+                    this.domain.ncType.commentText ="";
+                    this.domain.originalNcType = angular.copy(this.domain.ncType);
+                    if ( !params.newNcType ) {
+                        this.domain.ncTypeListGridData[this.domain.currentRecordIndex] = data.data.ncType;
+                    } else {
+                        this.domain.ncTypeListGridData.push( data.data.ncType );
+                        this.domain.currentRecordIndex = this.domain.ncTypeListGridData.length - 1;
+                    }
+                    this.domain.createNewDisable = false;
+                    this.domain.deleteDisable = false;
+                    this.domain.saveDataDisable = true;
                 }
             }
         })
     }
-
+    
     cancelData(){
         this.domain.resetNcType();
         this.ncscope.$broadcast('CANCEL_DATA');
@@ -85,6 +138,7 @@ class NcTypeSetupController extends ComponentController {
             this.warningYesNoMessage = this.vari[0].DELETE_RECORD
             angular.element( "#warningMessYesNo" ).modal( "show" );
             this.clickWarningYes = this.deleteNcType
+            this.clickWarningNo = null
         }
     }
 
@@ -108,6 +162,7 @@ class NcTypeSetupController extends ComponentController {
                     this.warningMessage = data.data.message;
                 }
                 angular.element("#parentWarningMess").modal("show");
+                this.preventWarningMessageClickOk = null
             }
             else{
                 if ( this.domain.ncTypeListGridData && this.domain.ncTypeListGridData.length > 0 ) {
@@ -178,12 +233,18 @@ class NcTypeSetupController extends ComponentController {
                 if(data.data.message){
                     this.warningMessage = data.data.message;
                     angular.element( "#parentWarningMess" ).modal( "show" );
+                    this.preventWarningMessageClickOk = null
                 }
                 else{
                     this.domain.processReportList = data.data.processReportList ? data.data.processReportList :  [];
                 }
             });
         }
+    }
+
+    setHistoryToData(){
+        this.useHistory = true;
+        this.saveData();
     }
 
     isNcTypeModuleViewOnly(){
@@ -207,6 +268,50 @@ class NcTypeSetupController extends ComponentController {
             this.domain.screenIsViewOnly = false;
             return false;
         }
+    }
+
+    removeHeadAndBodyTagsFromHTML ( memoText ) {
+        if(memoText){
+            let htmlText = memoText;
+            $log.info( 'Original text :' + htmlText );
+            let wrapped = $( "<div>" + htmlText + "</div>" );
+            wrapped.find( "meta" ).remove();
+            wrapped.find( "title" ).remove();
+            memoText = wrapped.html();
+            $log.info( 'Modified text with Head and Body removed :' + memoText );
+            return memoText;
+}
+        else{
+            return memoText;
+        }
+    }
+
+    setCommentTextInReqObj(ncTypeReq){
+        ncTypeReq.isCommentRevised = this.domain.ncType.isCommentRevised;
+        if(this.domain.ncType && this.domain.ncType.isCommentRevised == "T"){
+            ncTypeReq.commentText = this.removeHeadAndBodyTagsFromHTML(this.domain.ncType.commentText);
+        }
+    }
+
+    checkGoingIsTotallyNewState () {
+        let goingToState = super.getGoingToState();
+        if ( !goingToState.includes("app.nctypesetup")) {
+            return true;
+        }
+        return false;
+    }
+
+    validateDispositionForce(){
+        if(this.domain.ncType.fillDisNew == "T" || this.domain.ncType.fillDisWpd == "T" || 
+            this.domain.ncType.fillDisSpr == "T" || this.domain.ncType.fillDisWd == "T"){
+                return true;
+        }
+        this.warningMessage = this.vari[0].DISPOSITION_CODE_REQUIRED;
+        angular.element("#parentWarningMess").modal("show")
+        this.preventWarningMessageClickOk = function(){ 
+            this.$state.go( 'app.nctypesetup.nctypesetupcodeusage.force');
+        }
+        return false
     }
 }
 

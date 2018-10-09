@@ -1,4 +1,4 @@
-// LINT_TAG 9ACE709E63B25EADBEC3C666D7A08914415ED6BA747BC4F4450F4E5365CBFAC5
+// LINT_TAG A1587C78A113ACCFB068370BFEE5396771A34DABA99469E766066D3FA1AAAEA
 'use strict';
 import $log from 'hlog';
 import ncTypeSetupController from '../ncTypeSetup.controller';
@@ -655,6 +655,33 @@ class ncTypeSetupTaskPlanTemplateController extends ncTypeSetupController {
             this.gridDataKey.isEdited = "T";
             this.dataChangedInGrid()
         }
+    }
+
+    cleanup ( eventType, event ) {
+        $log.info( "cleanup eventType =" + eventType );
+        var doLogout = true;
+        switch ( eventType ) {
+            case "stateChange":
+                super.cleanup();
+                $log.info( "goingtostate=", super.getGoingToState() );
+                if ( this.isGridDataModified) {
+                    event.preventDefault();
+                    this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    angular.element( '#warningMess' ).modal( 'show' );
+                }
+                doLogout = false;
+
+                break;
+            case "tip:download":
+                doLogout = false;
+                break;
+            case "unloadHandler":
+            case "tip:logout":
+                $log.info( "unloadHandler" );
+                doLogout = false;
+                break;
+        }
+        return doLogout;
     }
 }
 

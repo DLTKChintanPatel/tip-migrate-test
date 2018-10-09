@@ -24,7 +24,7 @@
         <div class="col-md-4 col-sm-4">
             <div class="equal-margin has-feedback">
                 <label>{{ vm.vari[0].OPERATION_CODE}}</label><span class="required" ng-show="vm.domain.isCreatingNewSpecificInstruction">*</span>
-                <input id="operationCodeField" type="text" ng-change="vm.domain.dataModified()" ng-model="vm.domain.currentSelectedSpecificInstructionRecord.operationCode" class="form-control" ng-readonly="!vm.domain.isCreatingNewSpecificInstruction"><span ng-click="vm.openOperationFindForm()" ng-hide="!vm.domain.isCreatingNewSpecificInstruction" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                <input id="operationCodeField" type="text" ng-change="vm.domain.dataModified()" ng-model="vm.domain.currentSelectedSpecificInstructionRecord.operationCode" class="form-control" ng-readonly="!vm.domain.isCreatingNewSpecificInstruction"><span ng-click="vm.openOperationFindForm()" ng-hide="!vm.domain.isCreatingNewSpecificInstruction" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
             </div>
         </div>
         <div class="col-md-4 col-sm-4">
@@ -40,7 +40,7 @@
         <div class="col-md-4 col-sm-4">
             <div class="equal-margin has-feedback" >
                 <label>{{ vm.vari[0].PART_NUMBER}}</label>
-                <input type="text" ng-change="vm.domain.dataModified()" ng-model="vm.domain.currentSelectedSpecificInstructionRecord.partNumber" class="form-control" ng-readonly="!vm.domain.isCreatingNewSpecificInstruction"><span ng-click="vm.openPartNumber()" ng-hide="!vm.domain.isCreatingNewSpecificInstruction" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                <input type="text" ng-change="vm.domain.dataModified()" ng-model="vm.domain.currentSelectedSpecificInstructionRecord.partNumber" class="form-control" ng-readonly="!vm.domain.isCreatingNewSpecificInstruction"><span ng-click="vm.openPartNumber()" ng-hide="!vm.domain.isCreatingNewSpecificInstruction" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
             </div>
         </div>
         <div class="col-md-4 col-sm-4">
@@ -50,7 +50,7 @@
         <div class="col-md-4 col-sm-4">
             <div class="equal-margin has-feedback">
                 <label>{{ vm.vari[0].WORK_ORDER}}</label>
-                <input type="text" ng-change="vm.domain.dataModified()" ng-model="vm.domain.currentSelectedSpecificInstructionRecord.workOrder" class="form-control" ng-readonly="!vm.domain.isCreatingNewSpecificInstruction"><span ng-click="vm.openWorkOrderFindForm()" ng-hide="!vm.domain.isCreatingNewSpecificInstruction" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                <input type="text" ng-change="vm.domain.dataModified()" ng-model="vm.domain.currentSelectedSpecificInstructionRecord.workOrder" class="form-control" ng-readonly="!vm.domain.isCreatingNewSpecificInstruction"><span ng-click="vm.openWorkOrderFindForm()" ng-hide="!vm.domain.isCreatingNewSpecificInstruction" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
             </div>
         </div>
     </div>

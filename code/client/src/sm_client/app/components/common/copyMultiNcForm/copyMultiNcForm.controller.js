@@ -1,4 +1,4 @@
-// LINT_TAG FD37A007C0BF040A8A9351F36F91074A8A1A1433BCBA8D24FA72927B893D425D
+// LINT_TAG BB0EFDB160F864E9E740AB6FDCCAAADDDA6BFDD44B2A8D467FC650AA9DFD9320
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -976,6 +976,7 @@ class CopyMultiNcFormController {
             this.newNc.ncWhoResp = rows[0].loginId;
             this.setChanged();
         }
+        angular.element('#copy_Entry').trigger('click');
     }
 
     lookupWorkOrder() {
@@ -989,6 +990,7 @@ class CopyMultiNcFormController {
             this.newNc.workOrder = row.workOrder;
             this.setChanged();
         }
+        angular.element('#copy_Entry').trigger('click');
     }
 
     lookupPartNumber() {
@@ -1003,6 +1005,7 @@ class CopyMultiNcFormController {
             this.newNc.ncPnRev = rows[0].partRevision;
             this.setChanged();
         }
+        angular.element('#copy_Entry').trigger('click');
     }
 
     lookupContract() {
@@ -1016,10 +1019,15 @@ class CopyMultiNcFormController {
             this.newNc.ncContract = rows[0].contract;
             this.setChanged();
         }
+        angular.element('#copy_Entry').trigger('click');
     }
 
     lookupProject() {
         $log.info("lookupProject");
+        if (!this.typeCode) {
+            this.warningMessage = this.vari[0].PLEASE_ENTER_NC_TYPE;
+            angular.element('#copyMultiNcWarningMess').modal('show');
+        }
         let params = {
             "useProgramToProject": this.typeCode.useProgramToProject,
             "programCode": this.newNc.ncProgramcode
@@ -1033,6 +1041,7 @@ class CopyMultiNcFormController {
             this.newNc.ncProject = rows[0].project;
             this.setChanged();
         }
+        angular.element('#copy_Entry').trigger('click');
     }
 
     lookupCustomer() {
@@ -1047,6 +1056,7 @@ class CopyMultiNcFormController {
             this.newNc.customerNumber = rows[0].customer;
             this.setChanged();
         }
+        angular.element('#copy_Entry').trigger('click');
     }
 
     lookupReceiver() {
@@ -1060,6 +1070,7 @@ class CopyMultiNcFormController {
             this.newNc.ncRecNum = row.receiverNum;
             this.setChanged();
         }
+        angular.element('#copy_Entry').trigger('click');
     }
 
     lookupPO() {
@@ -1074,10 +1085,15 @@ class CopyMultiNcFormController {
             this.newNc.ncLn = rows[0].poLine;
             this.setChanged();
         }
+        angular.element('#copy_Entry').trigger('click');
     }
 
     lookupLocation() {
         $log.info("lookupLocation");
+        if (!this.typeCode) {
+            this.warningMessage = this.vari[0].PLEASE_ENTER_NC_TYPE;
+            angular.element('#copyMultiNcWarningMess').modal('show');
+        }
         let params = {
             "useContractToLocation": this.typeCode.useContractToLocation,
             "contract": this.newNc.ncContract
@@ -1091,6 +1107,7 @@ class CopyMultiNcFormController {
             this.newNc.ncLocation = rows[0].locateCode;
             this.setChanged();
         }
+        angular.element('#copy_Entry').trigger('click');
     }
 
     lookupBinLocation() {
@@ -1105,6 +1122,7 @@ class CopyMultiNcFormController {
             this.newNc.binLocationCode = rows[0].binLocationCode;
             this.setChanged();
         }
+        angular.element('#copy_Entry').trigger('click');
     }
 
     lookupWorkCenter() {
@@ -1118,6 +1136,7 @@ class CopyMultiNcFormController {
             this.newNc.workCenter = row.workCenter;
             this.setChanged();
         }
+        angular.element('#copy_Entry').trigger('click');
     }
 
     lookupFactory() {
@@ -1131,10 +1150,15 @@ class CopyMultiNcFormController {
             this.newNc.ncFactoryCode = rows[0].factoryCode;
             this.setChanged();
         }
+        angular.element('#copy_Entry').trigger('click');
     }
 
     lookupOperation() {
         $log.info("lookupOperation");
+        if (!this.typeCode) {
+            this.warningMessage = this.vari[0].PLEASE_ENTER_NC_TYPE;
+            angular.element('#copyMultiNcWarningMess').modal('show');
+        }
         let params = {
             "useFactoryToOperation": this.typeCode.useFactoryToOperation,
             "factory": this.newNc.ncFactoryCode
@@ -1148,6 +1172,7 @@ class CopyMultiNcFormController {
             this.newNc.operationCode = rows[0].operationCode;
             this.setChanged();
         }
+        angular.element('#copy_Entry').trigger('click');
     }
 
     lookupManufacturer() {
@@ -1161,6 +1186,7 @@ class CopyMultiNcFormController {
             this.newNc.manufacturer = rows[0].manufacturer;
             this.setChanged();
         }
+        angular.element('#copy_Entry').trigger('click');
     }
 
     lookupSupplier() {
@@ -1174,10 +1200,15 @@ class CopyMultiNcFormController {
             this.newNc.ncSupplier = row.supplierNumber;
             this.setChanged();
         }
+        angular.element('#copy_Entry').trigger('click');
     }
 
     lookupProgramCode() {
         $log.info("lookupProgramCode");
+        if (!this.typeCode) {
+            this.warningMessage = this.vari[0].PLEASE_ENTER_NC_TYPE;
+            angular.element('#copyMultiNcWarningMess').modal('show');
+        }
         let params = {
             "useContractToProgram": this.typeCode.useContractToProgram,
             "contract": this.newNc.ncContract,
@@ -1193,6 +1224,7 @@ class CopyMultiNcFormController {
             this.newNc.ncProgramcode = rows[0].programCode;
             this.setChanged();
         }
+        angular.element('#copy_Entry').trigger('click');
     }
 
     lookupProcessCode() {
@@ -1206,6 +1238,7 @@ class CopyMultiNcFormController {
             this.newNc.processCode = rows[0].processCode;
             this.setChanged();
         }
+        angular.element('#copy_Entry').trigger('click');
     }
 
     // grid setup
@@ -1309,7 +1342,7 @@ class CopyMultiNcFormController {
             },
             {
                 "alignment": 'center',
-                "dataField": 'typeRev',
+                "dataField": 'ncTypeRev',
                 "caption": lang.TYPE_REV,
                 "allowExporting": false
             },
@@ -1496,6 +1529,7 @@ class CopyMultiNcFormController {
 }
 
 export function openCopyMultiNcForm(pageScope) {
+    angular.element('#copyMultiNcModal').modal('show');
     parentScope = pageScope;
     let h;
     if (pageScope.win) {
@@ -1503,7 +1537,6 @@ export function openCopyMultiNcForm(pageScope) {
         $log.info("h:", h);
     }
     cmnf.wh = (h ? h : 800);
-    angular.element('#copyMultiNcModal').modal('show');
     cmnf.cmnfInitialize();
     angular.element('#copy_Entry').trigger('click');
 }

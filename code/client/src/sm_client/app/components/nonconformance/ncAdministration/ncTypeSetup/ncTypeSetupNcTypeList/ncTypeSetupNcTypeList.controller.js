@@ -1,4 +1,4 @@
-// LINT_TAG CA9BD9018C559028C891423925AEB38F80AAA650E14F0113D9E0476D85E3AEF6
+// LINT_TAG AD8BF25995E16690A3CADBD0B469E91226815C3C597E231DBA7C3670CA2B7D
 'use strict';
 import $log from 'hlog';
 import ncTypeSetupController from '../ncTypeSetup.controller';
@@ -164,7 +164,7 @@ class ncTypeSetupNcTypeListController extends ncTypeSetupController {
             this.dataService.getDispositionCodeListForNcType(params).then(data =>{
                 if(data.data.message){
                     this.warningMessage = data.data.message;
-                    angular.element( "#warningMess" ).modal( "show" );
+                    angular.element( "#ncTypeListWarningMess" ).modal( "show" );
                 }
                 else{
                     this.domain.dispositionCodeList = data.data.gNcTypeToDispCodeList ? data.data.gNcTypeToDispCodeList : (data.data.gDispCodes ? data.data.gDispCodes : []);

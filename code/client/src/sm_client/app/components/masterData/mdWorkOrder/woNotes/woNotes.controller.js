@@ -1,4 +1,4 @@
-// LINT_TAG 4EF05CF59A62507EB7B4E08368029A1DFFC9DF0AD99564F2174F8CCDF41BCCC8
+// LINT_TAG 221160FBCA1EA1A7DFC9C43E230A531B1FE0408293D089B32D0C7B517DEA0590
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -51,7 +51,7 @@ class WONotesController extends MasterDataController {
         });
 
         $scope.$on('$stateChangeStart', function(event, toState, toParams, fromState, fromParams){ 
-            if(self.domain.recordEdited){
+            if(self.domain && self.domain.recordEdited){
                 event.preventDefault();
                 self.warningMessage = self.vari[0].SAVE_DATA_WARNING;
                 angular.element('#warningMessWorkOrder').modal('show');   

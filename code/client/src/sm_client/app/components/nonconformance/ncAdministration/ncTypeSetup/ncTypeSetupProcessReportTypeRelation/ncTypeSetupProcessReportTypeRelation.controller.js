@@ -1,4 +1,4 @@
-// LINT_TAG 5897CB81084915A244478443EB50DB9334CF38457A2C43A16951D8E1F6FC7EDC
+// LINT_TAG 507E5FFF3185307A10DA1E4137AC6A389FAE554DA74BF3F87F4714705CBD0CC8
 'use strict';
 import $log from 'hlog';
 import ncTypeSetupController from '../ncTypeSetup.controller';
@@ -87,7 +87,7 @@ class ncTypeSetupProcessReportTypeRelationController extends ncTypeSetupControll
             this.ncTypeSetupProcessReportTypeRelationService.getNcTypeToNcProcessReportType(params).then(data =>{
                 if(data.message){
                     this.warningMessage = data.message
-                    angular.element("#warningMess").modal("show");
+                    angular.element("#processReportWarningMess").modal("show");
                 }
                 else{
                     this.processReportNcTypeList = data.ncTypeToNcProcessReportList ? data.ncTypeToNcProcessReportList : [];
@@ -422,7 +422,7 @@ class ncTypeSetupProcessReportTypeRelationController extends ncTypeSetupControll
         for(let i = 0;i<this.processReportNcTypeList.length;i++){
             if(!this.processReportNcTypeList[i].ncRptType){
                 this.warningMessage = this.vari[0].PLEASE_ENTER_REPORT_SETUP_TYPE
-                angular.element( "#warningMess" ).modal( "show" );
+                angular.element( "#processReportWarningMess" ).modal( "show" );
                 error = true;
                 break;
             }
@@ -432,7 +432,7 @@ class ncTypeSetupProcessReportTypeRelationController extends ncTypeSetupControll
                 for(let j =0;j<this.orignalGridData.length && this.processReportNcTypeList[i].isEdited == "T" && !error;j++){
                     if( this.orignalGridData[j].ncRptType == this.processReportNcTypeList[i].ncRptType){
                         this.warningMessage = this.vari[0].DUPLICATE_NC_TYPE_TO_PROCESS_TYPE_EXIST;
-                        angular.element( "#warningMess" ).modal( "show" );
+                        angular.element( "#processReportWarningMess" ).modal( "show" );
                         error = true;
                         break;
                     }
@@ -456,7 +456,7 @@ class ncTypeSetupProcessReportTypeRelationController extends ncTypeSetupControll
                     else{
                         this.warningMessage = data.message;
                     }
-                    angular.element( "#warningMess" ).modal( "show" );
+                    angular.element( "#processReportWarningMess" ).modal( "show" );
                 } else {
                     this.getProcReportTypeListData();
                     getGridInstance( this.processReportNcTypeListGridContainer ).refresh();
@@ -493,7 +493,7 @@ class ncTypeSetupProcessReportTypeRelationController extends ncTypeSetupControll
             this.ncTypeSetupProcessReportTypeRelationService.createUpdateDeleteNcTypeToNcProcReportType( params ).then( data =>{
                 if ( data.message ) {
                     this.warningMessage = data.message;
-                    angular.element( "#warningMess" ).modal( "show" );
+                    angular.element( "#processReportWarningMess" ).modal( "show" );
                     defer.reject( this.warningMessage );
                     e.cancel();
                 } else {
@@ -507,6 +507,32 @@ class ncTypeSetupProcessReportTypeRelationController extends ncTypeSetupControll
         }
     }
 
+    cleanup ( eventType, event ) {
+        $log.info( "cleanup eventType =" + eventType );
+        var doLogout = true;
+        switch ( eventType ) {
+            case "stateChange":
+                super.cleanup();
+                $log.info( "goingtostate=", super.getGoingToState() );
+                if ( this.isGridDataModified) {
+                    event.preventDefault();
+                    this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    angular.element( '#processReportWarningMess' ).modal( 'show' );
+                }
+                doLogout = false;
+
+                break;
+            case "tip:download":
+                doLogout = false;
+                break;
+            case "unloadHandler":
+            case "tip:logout":
+                $log.info( "unloadHandler" );
+                doLogout = false;
+                break;
+        }
+        return doLogout;
+    }
 
 }
 

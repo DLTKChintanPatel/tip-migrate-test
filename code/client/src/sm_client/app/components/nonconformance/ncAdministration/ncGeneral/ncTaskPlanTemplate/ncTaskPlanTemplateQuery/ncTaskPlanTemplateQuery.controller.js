@@ -1,4 +1,4 @@
-// LINT_TAG E9E40225920B39F2302AD7FF83FBC049953B1321188501EE4852BF0CF67D5ED6
+// LINT_TAG 412451FE7F041D96C1EBA1246736798F5DDFA749919A11BF421C30001EE071A6
 'use strict';
 import $log from 'hlog';
 import ncTaskPlanTemplateController from '../ncTaskPlanTemplate.controller';
@@ -27,6 +27,11 @@ class ncTaskPlanTemplateQueryController extends ncTaskPlanTemplateController {
             } else {
                 self.springlogout();
             }
+        });
+
+        $scope.$on('DELETE_NEW_TEMPLATE', function (event, arg) {
+            self.deleteTaskPlanUpper();
+            self.DeleteTaskCodeUpperData = true;
         });
     }
 
@@ -61,6 +66,42 @@ class ncTaskPlanTemplateQueryController extends ncTaskPlanTemplateController {
         this.queryData = [];
     }
 
+    modelClickYes() {
+        if (this.DeleteTaskCodeUpperData) {
+            this.deleteTaskPlanUpperData();
+        }
+    }
+
+    deleteTaskPlanUpper() {
+        this.warningMessage = this.vari[0].DELETE_REC_YES_NO;
+        angular.element('#yesNoTaskCodeWarningModal').modal('show');
+        this.DeleteTaskCodeUpperData = true;
+    }
+
+    deleteTaskPlanUpperData() {
+        let params = {
+            "ncTaskPlanTemplateUppPk": this.domain.selectedTemplateName.ncTaskPlanTemplateUppPk,
+            "templateUlsn": this.domain.selectedTemplateName.templateUlsn
+        };
+        this.dataService.deleteTaskPlanUpperData(params).then(data => {
+            for (let i = 0; i < this.domain.templateNameList.length; i++) {
+                if (this.selectedTemplateName.templateName === this.domain.templateNameList[i].templateName) {
+                    this.domain.templateNameList.splice(i, 1);
+                    if (i === 0) {
+                        this.domain.selectedTemplateNameIndex = 0;
+                    } else {
+                        this.domain.selectedTemplateNameIndex = i - 1;
+                    }
+                    if (this.domain.templateNameList.length > 0) {
+                        this.domain.selectedTemplateName = this.domain.templateNameList[this.domain.selectedTemplateNameIndex];
+                    }
+                    this.domain.disabledNavigationBar = false;
+                    break;
+                }
+            }
+        });
+        this.DeleteTaskCodeUpperData = false;
+    }
 }
 
 export default ncTaskPlanTemplateQueryController;

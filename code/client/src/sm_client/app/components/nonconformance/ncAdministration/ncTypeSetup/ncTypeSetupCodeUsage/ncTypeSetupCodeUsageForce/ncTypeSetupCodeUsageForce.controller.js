@@ -1,4 +1,4 @@
-// LINT_TAG 772E97AFEA2471F7DE605D3EEC927A31BB8BF8500033F1C5BA115B8466CC380E
+// LINT_TAG BBF5D36ED45A0D81CD592856ED2ECBB34E37241B3BBC358D22EBE5ED5D1E32F0
 'use strict';
 import $log from 'hlog';
 import ncTypeSetupController from '../../ncTypeSetup.controller';
@@ -123,6 +123,34 @@ class ncTypeSetupCodeUsageForceController extends ncTypeSetupController {
                     }
                 } );
         }
+    }
+
+    
+    cleanup ( eventType, event ) {
+        $log.info( "cleanup eventType =" + eventType );
+        var doLogout = true;
+        switch ( eventType ) {
+            case "stateChange":
+                super.cleanup();
+                $log.info( "goingtostate=", super.getGoingToState() );
+                if ( this.domain.saveDataDisable == false && this.checkGoingIsTotallyNewState()) {
+                    event.preventDefault();
+                    this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    angular.element( '#forceUsageWarningMess' ).modal( 'show' );
+                }
+                doLogout = false;
+
+                break;
+            case "tip:download":
+                doLogout = false;
+                break;
+            case "unloadHandler":
+            case "tip:logout":
+                $log.info( "unloadHandler" );
+                doLogout = false;
+                break;
+        }
+        return doLogout;
     }
 }
 

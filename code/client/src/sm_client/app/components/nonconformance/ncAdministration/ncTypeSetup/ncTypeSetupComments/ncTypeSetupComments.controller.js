@@ -1,4 +1,4 @@
-// LINT_TAG 1A85D96EB92610DEA7E9981B803F2601B8FFA196EF0CE70D75A1572D625DF16B
+// LINT_TAG D556C31D696EFAC1C74D811929A4FB8A39C181E44CC64C2785CA62C6E740D988
 'use strict';
 import $log from 'hlog';
 import ncTypeSetupController from '../ncTypeSetup.controller';
@@ -25,18 +25,21 @@ class ncTypeSetupCommentsController extends ncTypeSetupController {
         $scope.$on( 'RECORD_CHANGED', function ( event, arg ) {
             self.commentAttachmentSetting.attachmentGrp = 0;
             self.domain.ncType.isAttachmentModified = "F";
+            self.domain.ncType.isCommentRevised = "F";
             self.loadCommentData(self.domain.ncType);
         } );
 
         $scope.$on( 'CANCEL_DATA', function ( event, arg ) {
             self.commentAttachmentSetting.attachmentGrp = 0;
             self.domain.ncType.isAttachmentModified = "F";
+            self.domain.ncType.isCommentRevised = "F";
             self.loadCommentData(self.domain.ncType);
         } );
 
         $scope.$on( 'SAVE_DATA', function ( event, arg ) {
             self.commentAttachmentSetting.attachmentGrp = 0;
             self.domain.ncType.isAttachmentModified = "F";
+            self.domain.ncType.isCommentRevised = "F";
             self.loadCommentData(self.domain.ncType);
         } );
     }
@@ -91,13 +94,41 @@ class ncTypeSetupCommentsController extends ncTypeSetupController {
 
     commentAttachmentSaveEvent(attachmentGrp){
         this.domain.ncType.attachmentGrp = attachmentGrp;
-        this.domain.ncType.isAttachmentModified = "F";
+        this.domain.ncType.isAttachmentModified = "T";
         this.dataModified();
     }
 
     commentChanged(){
         this.domain.ncType.commentText = this.commentsForType;
+        this.domain.ncType.isCommentRevised = "T"
         this.dataModified()
+    }
+
+    cleanup ( eventType, event ) {
+        $log.info( "cleanup eventType =" + eventType );
+        var doLogout = true;
+        switch ( eventType ) {
+            case "stateChange":
+                super.cleanup();
+                $log.info( "goingtostate=", super.getGoingToState() );
+                if ( this.domain.saveDataDisable == false && this.checkGoingIsTotallyNewState()) {
+                    event.preventDefault();
+                    this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    angular.element( '#commentWarningMess' ).modal( 'show' );
+                }
+                doLogout = false;
+
+                break;
+            case "tip:download":
+                doLogout = false;
+                break;
+            case "unloadHandler":
+            case "tip:logout":
+                $log.info( "unloadHandler" );
+                doLogout = false;
+                break;
+        }
+        return doLogout;
     }
 
 }
