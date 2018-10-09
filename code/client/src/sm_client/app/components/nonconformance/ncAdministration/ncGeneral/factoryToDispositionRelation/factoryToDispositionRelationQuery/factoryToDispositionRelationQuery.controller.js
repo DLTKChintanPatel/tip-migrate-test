@@ -1,4 +1,4 @@
-// LINT_TAG 91731AF07D6A05ADD36BF6064ED16849DA76101A91F97C2B3263BF79CBAAE48C
+// LINT_TAG DB1C033E24BB5B86355CDEF8E018B787B9208A27E7D87D11362921AD0AAC09D5
 'use strict';
 import $log from 'hlog';
 import factoryToDispositionRelationController from '../factoryToDispositionRelation.controller';
@@ -35,7 +35,7 @@ class factoryToDispositionRelationQueryController extends factoryToDispositionRe
         let params = {
             businessUnit: this.userData.businessUnit,
             factoryCode: this.queryData.factoryCode ? this.queryData.factoryCode.toUpperCase() : "",
-			factoryDesc: this.queryData.factoryDesc ? this.queryData.factoryDesc : "",
+			factoryDesc: this.queryData.factoryDesc ? this.queryData.factoryDesc : ""
         }
         this.dataService.getNcFactoryList(params)
             .then(data => {
