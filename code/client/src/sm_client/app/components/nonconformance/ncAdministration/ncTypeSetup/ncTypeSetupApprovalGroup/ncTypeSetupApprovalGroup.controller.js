@@ -91,7 +91,7 @@ class ncTypeSetupApprovalGroupController extends ncTypeSetupController {
             this.ncTypeSetupApprovalGroupService.ncApprovalGroupByNcTypeList(params).then(data =>{
                 if(data.message){
                     this.warningMessage = data.message
-                    angular.element("#warningMess").modal("show");
+                    angular.element("#apprWarningMess").modal("show");
                 }
                 else{
                     this.approvalGroupNcTypeList = data.approvalGroupList ? data.approvalGroupList : [];
@@ -424,25 +424,25 @@ class ncTypeSetupApprovalGroupController extends ncTypeSetupController {
         for(let i = 0;i<this.approvalGroupNcTypeList.length;i++){
             if(!this.approvalGroupNcTypeList[i].disposition){
                 this.warningMessage = this.vari[0].PLEASE_ENTER_VALID_DISPOSITION
-                angular.element( "#warningMess" ).modal( "show" );
+                angular.element( "#apprWarningMess" ).modal( "show" );
                 error = true;
                 break;
             }
             else if(!this.approvalGroupNcTypeList[i].approvalGroup){
                 this.warningMessage = this.vari[0].PLEASE_ENTER_VALID_APPROVAL_GROUP
-                angular.element( "#warningMess" ).modal( "show" );
+                angular.element( "#apprWarningMess" ).modal( "show" );
                 error = true;
                 break;
             }
             else if(this.approvalGroupNcTypeList[i].applyToWa != "T" && this.approvalGroupNcTypeList[i].applyToWa != "F"){
                 this.warningMessage = this.vari[0].PLEASE_ENTER_VALID_APPLY_TO_WA
-                angular.element( "#warningMess" ).modal( "show" );
+                angular.element( "#apprWarningMess" ).modal( "show" );
                 error = true;
                 break;
             }
             else if(this.approvalGroupNcTypeList[i].asmtOrder == 0 || this.approvalGroupNcTypeList[i].asmtOrder <0 ){
                 this.warningMessage = this.vari[0].PLEASE_ENTER_POSITIVE_ASMNT_ORDER
-                angular.element( "#warningMess" ).modal( "show" );
+                angular.element( "#apprWarningMess" ).modal( "show" );
                 error = true;
                 break;
             }
@@ -453,7 +453,7 @@ class ncTypeSetupApprovalGroupController extends ncTypeSetupController {
                     if(this.domain.ncType.enableApprovalRelation =="T"){
                         if( this.orignalGridData[j].disposition == this.approvalGroupNcTypeList[i].disposition && this.orignalGridData[j].approvalGroup == this.approvalGroupNcTypeList[i].approvalGroup &&  this.orignalGridData[j].locateCode == this.approvalGroupNcTypeList[i].locateCode){
                             this.warningMessage = this.vari[0].DUPLICATE_APPROVAL_RECORD_EXIST;
-                            angular.element( "#warningMess" ).modal( "show" );
+                            angular.element( "#apprWarningMess" ).modal( "show" );
                             error = true;
                             break;
                         }
@@ -461,7 +461,7 @@ class ncTypeSetupApprovalGroupController extends ncTypeSetupController {
                     else{
                         if( this.orignalGridData[j].disposition == this.approvalGroupNcTypeList[i].disposition && this.orignalGridData[j].approvalGroup == this.approvalGroupNcTypeList[i].approvalGroup){
                             this.warningMessage = this.vari[0].DUPLICATE_APPROVAL_RECORD_EXIST;
-                            angular.element( "#warningMess" ).modal( "show" );
+                            angular.element( "#apprWarningMess" ).modal( "show" );
                             error = true;
                             break;
                         }
@@ -492,7 +492,7 @@ class ncTypeSetupApprovalGroupController extends ncTypeSetupController {
                     else{
                         this.warningMessage = data.message;
                     }
-                    angular.element( "#warningMess" ).modal( "show" );
+                    angular.element( "#apprWarningMess" ).modal( "show" );
                 } else {
                     this.getApprovalListData();
                     getGridInstance( this.approvalGroupNcTypeListGridContainer ).refresh();
@@ -529,7 +529,7 @@ class ncTypeSetupApprovalGroupController extends ncTypeSetupController {
             this.ncTypeSetupApprovalGroupService.createUpdateDeleteNcApproval( params ).then( data =>{
                 if ( data.message ) {
                     this.warningMessage = data.message;
-                    angular.element( "#warningMess" ).modal( "show" );
+                    angular.element( "#apprWarningMess" ).modal( "show" );
                     defer.reject( this.warningMessage );
                     e.cancel();
                 } else {
@@ -585,6 +585,33 @@ class ncTypeSetupApprovalGroupController extends ncTypeSetupController {
     locationChange(){
         getGridInstance(this.approvalGroupNcTypeListGridContainer).columnOption( "locateCode", "visible",  this.domain.ncType.enableApprovalRelation =="T" );
         getGridInstance(this.approvalGroupNcTypeListGridContainer).refresh()
+    }
+
+    cleanup ( eventType, event ) {
+        $log.info( "cleanup eventType =" + eventType );
+        var doLogout = true;
+        switch ( eventType ) {
+            case "stateChange":
+                super.cleanup();
+                $log.info( "goingtostate=", super.getGoingToState() );
+                if ( this.isGridDataModified) {
+                    event.preventDefault();
+                    this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    angular.element( '#apprWarningMess' ).modal( 'show' );
+                }
+                doLogout = false;
+
+                break;
+            case "tip:download":
+                doLogout = false;
+                break;
+            case "unloadHandler":
+            case "tip:logout":
+                $log.info( "unloadHandler" );
+                doLogout = false;
+                break;
+        }
+        return doLogout;
     }
 
 

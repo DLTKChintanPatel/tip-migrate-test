@@ -91,7 +91,7 @@ class ncTypeSetupDispCodeRelationController extends ncTypeSetupController {
             this.ncTypeSetupDispCodeRelationService.getNcTypeToDispositionCodeList(params).then(data =>{
                 if(data.message){
                     this.warningMessage = data.message
-                    angular.element("#warningMess").modal("show");
+                    angular.element("#dispCodeWarningMess").modal("show");
                 }
                 else{
                     this.ncTypeDispCodeRelationList = data.ncTypeToDispCodeList ? data.ncTypeToDispCodeList : [];
@@ -320,7 +320,7 @@ class ncTypeSetupDispCodeRelationController extends ncTypeSetupController {
         for(let i = 0;i<ncTypeDispCodeRelationList.length;i++){
             if(!this.ncTypeDispCodeRelationList[i].disCode){
                 this.warningMessage = this.vari[0].PLEASE_ENTER_DEFECT_CODE
-                angular.element( "#warningMess" ).modal( "show" );
+                angular.element( "#dispCodeWarningMess" ).modal( "show" );
                 error = true;
                 break;
             }
@@ -330,7 +330,7 @@ class ncTypeSetupDispCodeRelationController extends ncTypeSetupController {
                 for(let j =0;j<this.orignalGridData.length && ncTypeDispCodeRelationList[i].isEdited == "T" && !error;j++){
                     if( this.orignalGridData[j].disCode == ncTypeDispCodeRelationList[i].disCode){
                         this.warningMessage = this.vari[0].DUPLICATE_NC_TYPE_TO_DEFECT_CODE_EXIST;
-                        angular.element( "#warningMess" ).modal( "show" );
+                        angular.element( "#dispCodeWarningMess" ).modal( "show" );
                         error = true;
                         break;
                     }
@@ -353,7 +353,7 @@ class ncTypeSetupDispCodeRelationController extends ncTypeSetupController {
                     else{
                         this.warningMessage = data.message;
                     }
-                    angular.element( "#warningMess" ).modal( "show" );
+                    angular.element( "#dispCodeWarningMess" ).modal( "show" );
                 } else {
                     this.getNcTypeToDispCodeTypeListData();
                     getGridInstance( this.ncTypeDispCodeRelationListGridContainer ).refresh();
@@ -389,7 +389,7 @@ class ncTypeSetupDispCodeRelationController extends ncTypeSetupController {
             this.ncTypeSetupDispCodeRelationService.createUpdateDeleteNcTypeToDispCodeList( params ).then( data =>{
                 if ( data.message ) {
                     this.warningMessage = data.message;
-                    angular.element( "#warningMess" ).modal( "show" );
+                    angular.element( "#dispCodeWarningMess" ).modal( "show" );
                     defer.reject( this.warningMessage );
                     e.cancel();
                 } else {
@@ -442,7 +442,7 @@ class ncTypeSetupDispCodeRelationController extends ncTypeSetupController {
             this.dataService.findDispositionCodeList(params).then(data =>{
                 if(data.data.message){
                     this.warningMessage = data.data.message;
-                    angular.element('#warningMess').modal('show');
+                    angular.element('#dispCodeWarningMess').modal('show');
                 }
                 else{
                     this.domain.disCodeList = data.data.dispositionCodeList;
@@ -451,7 +451,32 @@ class ncTypeSetupDispCodeRelationController extends ncTypeSetupController {
         }
     }
 
-    
+    cleanup ( eventType, event ) {
+        $log.info( "cleanup eventType =" + eventType );
+        var doLogout = true;
+        switch ( eventType ) {
+            case "stateChange":
+                super.cleanup();
+                $log.info( "goingtostate=", super.getGoingToState() );
+                if ( this.isGridDataModified) {
+                    event.preventDefault();
+                    this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    angular.element( '#dispCodeWarningMess' ).modal( 'show' );
+                }
+                doLogout = false;
+
+                break;
+            case "tip:download":
+                doLogout = false;
+                break;
+            case "unloadHandler":
+            case "tip:logout":
+                $log.info( "unloadHandler" );
+                doLogout = false;
+                break;
+        }
+        return doLogout;
+    }
 
 }
 
