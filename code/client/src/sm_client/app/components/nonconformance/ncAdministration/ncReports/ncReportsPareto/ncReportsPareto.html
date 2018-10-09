@@ -17,13 +17,9 @@
                     <div class="tipitem margin-betn-divs">
                         <p>{{vm.vari[0].DATE_CREATED}}</p>
                         <div class="row">
-                            <div class="col-md-6">
-                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].FROM}}">{{vm.vari[0].FROM}}</label>
-                                <input type="date" class="form-control" ng-model="vm.record.dateCreatedFrom">
-                            </div>
-                            <div class="col-md-6">
-                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TO}}">{{vm.vari[0].TO}}</label>
-                                <input type="date" class="form-control" ng-model="vm.record.dateCreatedTo">
+                            <div class="col-md-12">
+                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE}}">{{vm.vari[0].DATE}}</label>
+                                <input id="date-created" type="text" class="form-control">
                             </div>
                         </div>
                     </div>
@@ -32,11 +28,10 @@
             <div class="row">
                 <div class="col-md-12">
                     <div class="tipitem margin-betn-divs">
-                        <p>{{vm.vari[0].GROUP_BY}}</p>
                         <div class="row">
                             <div class="col-md-12">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].NC_NUMBER}}">{{vm.vari[0].NC_NUMBER}}</label>
-                                <input type="text" class="form-control" ng-model="vm.record.ncsn">
+                                <input type="text" class="form-control" ng-model="vm.record.ncNumber">
                             </div>
                         </div>
                         <div class="row">
@@ -84,7 +79,7 @@
                         <div class="row">
                             <div class="col-md-12">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PO_LINE_NUMBER}}">{{vm.vari[0].PO_LINE_NUMBER}}</label>
-                                <input type="text" class="form-control" ng-model="vm.record.ncLn">
+                                <input type="number" min="0" class="form-control" ng-model="vm.record.ncLn">
                             </div>
                         </div>
                         <div class="row">
@@ -114,7 +109,7 @@
                         <div class="row">
                             <div class="col-md-12">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].MINIMUM_PARETO_QUANTITY_TO_PRINT}}">{{vm.vari[0].MINIMUM_PARETO_QUANTITY_TO_PRINT}}</label>
-                                <input type="number" class="form-control" ng-model="vm.record.minPareto">
+                                <input type="number" class="form-control"  min="0" ng-change='vm.minQuantity()' ng-model="vm.record.minPareto">
                             </div>
                         </div>
                     </div>
@@ -207,13 +202,13 @@
                                 </div>
                                 <div class="row">
                                     <div class="col-md-12">
-                                        <input type="radio" ng-model="vm.record.groupBy" value="causeCode"/>
+                                        <input ng-disabled='true' type="radio" ng-model="vm.record.groupBy" value="causeCode"/>
                                         <label>{{vm.vari[0].CAUSE_CODE }}</label>
                                     </div>
                                 </div>
                                 <div class="row">
                                     <div class="col-md-12">
-                                        <input type="radio" ng-model="vm.record.groupBy" value="dispositionCode"/>
+                                        <input ng-disabled='true' type="radio" ng-model="vm.record.groupBy" value="dispositionCode"/>
                                         <label>{{vm.vari[0].DISPOSITION_CODE }}</label>
                                     </div>
                                 </div>
@@ -233,7 +228,7 @@
                                 </div>
                                 <div class="row">
                                     <div class="col-md-12">
-                                        <input type="radio" ng-model="vm.record.groupBy" value="defectCode"/>
+                                        <input ng-disabled='true' type="radio" ng-model="vm.record.groupBy" value="defectCode"/>
                                         <label>{{vm.vari[0].DEFECT_CODE }}</label>
                                     </div>
                                 </div>
@@ -265,7 +260,7 @@
                                 </div>
                                 <div class="row">
                                     <div class="col-md-12">
-                                        <input type="radio" ng-model="vm.record.groupBy" value="defectLocation"/>
+                                        <input ng-disabled='true' type="radio" ng-model="vm.record.groupBy" value="defectLocation"/>
                                         <label>{{vm.vari[0].DEFECT_LOCATION }}</label>
                                     </div>
                                 </div>
@@ -283,7 +278,6 @@
             <div class="row">
                 <div class="col-md-12">
                     <div class="tipitem margin-betn-divs">
-                        <p>{{vm.vari[0].GROUP_BY}}</p>
                         <div class="row">
                             <div class="col-md-12">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].LOCATION_CODE}}">{{vm.vari[0].CONTRACT}}</label>
@@ -338,43 +332,43 @@
                 <div class="row">
                     <div class="col-md-12">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DEFECT_CODE}}">{{vm.vari[0].DEFECT_CODE}}</label>
-                        <input type="text" class="form-control" ng-model="vm.record.defectCode">
+                        <input type="text" class="form-control" ng-model="vm.record.lineDefectCode">
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-md-12">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DEFECT_LOCATION}}">{{vm.vari[0].DEFECT_LOCATION}}</label>
-                        <input type="text" class="form-control" ng-model="vm.record.defectLocation">
+                        <input type="text" class="form-control" ng-model="vm.record.lineDefectLocation">
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-md-12">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DISPOSITION_CODE}}">{{vm.vari[0].DISPOSITION_CODE}}</label>
-                        <input type="text" class="form-control" ng-model="vm.record.dispositionCode">
+                        <input type="text" class="form-control" ng-model="vm.record.lineDispositionCode">
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-md-12">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CAUSE_CODE}}">{{vm.vari[0].CAUSE_CODE}}</label>
-                        <input type="text" class="form-control" ng-model="vm.record.causeCode">
+                        <input type="text" class="form-control" ng-model="vm.record.lineCauseCode">
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-md-12">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].COMPLAINT_CODE}}">{{vm.vari[0].COMPLAINT_CODE}}</label>
-                        <input type="text" class="form-control" ng-model="vm.record.complaintCode">
+                        <input type="text" class="form-control" ng-model="vm.record.lineComplaintCode">
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-md-12">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PROCESS_CODE}}">{{vm.vari[0].PROCESS_CODE}}</label>
-                        <input type="text" class="form-control" ng-model="vm.record.processCode">
+                        <input type="text" class="form-control" ng-model="vm.record.lineProcessCode">
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-md-12">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SUBASSY_COMPONENT_PART_NUMBER}}">{{vm.vari[0].SUBASSY_COMPONENT_PART_NUMBER}}</label>
-                        <input type="text" class="form-control" ng-model="vm.record.subassy">
+                        <input type="text" class="form-control" ng-model="vm.record.lineSubassy">
                     </div>
                 </div>
             </div>
@@ -388,7 +382,7 @@
                 </div>
                 <div class="row">
                     <div class="col-md-12">
-                        <input type="checkbox" ng-model="vm.record.showBlank"/>
+                        <input ng-disabled='true' type="checkbox" ng-model="vm.record.showBlank"/>
                         <label>{{vm.vari[0].SHOW_BLANK_RECORDS_FOR_CAUSE_DISPOSITION_DEFECT}}</label>
                     </div>
                 </div>
@@ -396,12 +390,6 @@
                     <div class="col-md-12">
                         <input type="checkbox" ng-model="vm.record.includeInactive"/>
                         <label>{{vm.vari[0].INCLUDE_INACTIVE_TYPES}}</label>
-                    </div>
-                </div>
-                <div class="row">
-                    <div class="col-md-12">
-                        <input type="checkbox" ng-model="vm.record.showSql"/>
-                        <label>{{vm.vari[0].SHOW_SQL_QUERY_REPORT}}</label>
                     </div>
                 </div>
             </div>
