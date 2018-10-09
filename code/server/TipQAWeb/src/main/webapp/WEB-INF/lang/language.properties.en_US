@@ -5431,3 +5431,4 @@ PLEASE_ENTER_A_VALID_CUSTOMER_BEFORE_CONTINUING = Please enter a valid Customer 
 NC_TYPE_HIST_EXIST = This NC Type already exists in the history record. Do you wish to use the history data?
 PLEASE_ENTER_VALID_NC_TYPE = Please enter a two character NC Type
 PLEASE_ENTER_NC_TYPE = Please select NC Type.
+DISPOSITION_CODE_REQUIRED = A disposition code is required to be filled in on at least one active status
