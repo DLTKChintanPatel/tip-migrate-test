@@ -1,4 +1,4 @@
-// LINT_TAG DC28252C882CB128F58C33705C9575F2E16CD60A63E8E9252B938127464E28A0
+// LINT_TAG C004A5D7CCD17ECE2042B1B9F098B0A246FCDF89B5FA8A8C9A3EF016C5E2AAF
 'use strict';
 import $log from 'hlog';
 import ncTypeSetupController from '../ncTypeSetup.controller';
@@ -338,12 +338,12 @@ class ncTypeSetupApprovalGroupController extends ncTypeSetupController {
                 alignment: 'center',
                 dataField: 'applyToWa',
                 "allowEditing": true,
-                caption: lang.APPLY_TO_WA,
+                caption: lang.APPLIES_TO_WA,
             },
             {
                 alignment: 'center',
                 dataField: 'applyToPopup',
-                caption: lang.APPLY_TO_POP_UP,
+                caption: lang.APPLIES_TO_POPUP,
                 "allowEditing": true,
             },
             {
