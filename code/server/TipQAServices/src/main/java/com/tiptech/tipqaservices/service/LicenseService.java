@@ -1,4 +1,4 @@
-// LINT_TAG DF58E61F9D70F2F60FBA8180BE31F41C524FA64F1A4B309675A645D8A699C5F5
+// LINT_TAG 686FDD5E021EF52D147B6A39D6D437ACD55EE9D627CB55CC4FD5C8E14E15BBB6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -162,7 +162,7 @@ public class LicenseService {
 
         // SQM_SUPPLIERS are licensed differently, so need to be stored in G_AUDIT 
         // uniquely so they don't get counted as active users.
-        if (moduleId == EnumTypes.APPLICATION_ID.SQM.toString() && licenseRequestDTO.getIsSupplierRestricted()) {
+        if (moduleId == EnumTypes.APPLICATION_ID.TIPQA.toString() && licenseRequestDTO.getIsSupplierRestricted()) {
             moduleId = EnumTypes.APPLICATION_ID.SQM_SUPPLIER.toString(); 
         }
         
@@ -260,7 +260,7 @@ public class LicenseService {
                     break;
                 case "SPR" :
                     if(licenseInfo.hasSPRLicense()){
-                        isAccessAllowed = true;
+                        isAccessAllowed = false;
                     }
                     break;
                 case "SR" :
@@ -268,6 +268,28 @@ public class LicenseService {
                         isAccessAllowed = true;
                     }
                     break;
+                case "SQM" :
+                    if(licenseInfo.hasSqmLicense()){
+                        isAccessAllowed = true;
+                    }
+                    break;
+                case "TIPQA":
+                if (licenseInfo.hasACLicense()
+                        && 
+                        (licenseInfo.hasAMLicense()
+                        || licenseInfo.hasCALicense()
+                        || licenseInfo.hasCHLicense()
+                        || licenseInfo.hasDMLicense()
+                        || licenseInfo.hasGTLicense()
+                        || licenseInfo.hasIPLicense()
+                        || licenseInfo.hasNCLicense()
+                        || licenseInfo.hasRILicense()
+                        || licenseInfo.hasSNLicense()
+                        || licenseInfo.hasSPCLicense()
+                        || licenseInfo.hasTMLicense())) {
+                    isAccessAllowed = true;
+                }
+                break;
                 case "TI" :
                     if(licenseInfo.hasTILicense()){
                         isAccessAllowed = true;
@@ -323,17 +345,14 @@ public class LicenseService {
                         isAccessAllowed = true;
                     }
                     break;
-                case "SQM" :
-                    if(licenseInfo.hasSqmLicense()){
-                        isAccessAllowed = true;
-                    }
-                    break;
                 case "SQMSeats" :
                     if(licenseInfo.hasSQMSeatsLicense()){
                         isAccessAllowed = true;
                     }
                     break;
                 default :
+                    isAccessAllowed = false;
+                    break;
             }
         
         return isAccessAllowed;

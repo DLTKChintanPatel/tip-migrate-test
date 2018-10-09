@@ -1,4 +1,4 @@
-// LINT_TAG D43665879F2D5C4C673867E7C9B40F778B9A4DF0DA1AEDD2058B1E2FD938D020
+// LINT_TAG 79C7E227C538CED3078058D3B4E1522A60411D7923A33441FD1C595A5603176C
 package com.tiptech.tipqadatamodel.util;
 
 public final class EnumTypes {
@@ -33,7 +33,8 @@ public final class EnumTypes {
         SQM_AUTHENTICATED,
         SQM_SUPPLIER,
         SFE,
-        SFE_AUTHENTICATED
+        SFE_AUTHENTICATED,
+        TIPQA
     };
     
     public static enum HANDHELD_ASSET_TRANSACTION_TYPE {

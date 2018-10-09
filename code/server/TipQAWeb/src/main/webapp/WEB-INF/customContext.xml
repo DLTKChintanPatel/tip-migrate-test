@@ -62,7 +62,7 @@
     <!-- Handler deciding where to redirect user after successful login -->
     <bean id="successRedirectHandler"
           class="org.springframework.security.web.authentication.SavedRequestAwareAuthenticationSuccessHandler">
-        <property name="defaultTargetUrl" value="/sqm/index.spa.html#!/app/transfer"/>
+        <property name="defaultTargetUrl" value="/views/index.spa.html#!/app/transfer"/>
     </bean>
 
     <!-- Handler deciding where to redirect user after failed login -->
@@ -311,23 +311,23 @@
     <!-- Rest authentication entry point configuration -->
     <security:http use-expressions="true" entry-point-ref="restServicesEntryPoint" authentication-manager-ref="authenticationManagerForRest">
         <security:csrf disabled="true"/>
-        <security:intercept-url pattern="/sqm/home.html" access="permitAll"/>
-        <security:intercept-url pattern="/sqm/login.html" access="permitAll"/>
+        <security:intercept-url pattern="/views/home.html" access="permitAll"/>
+        <security:intercept-url pattern="/views/login.html" access="permitAll"/>
         <security:intercept-url pattern="/sfe/home.html" access="permitAll"/>
         <security:intercept-url pattern="/sfe/login.html" access="permitAll"/>
-        <security:intercept-url pattern="/sqm/login1.html" access="permitAll"/>
+        <security:intercept-url pattern="/views/login1.html" access="permitAll"/>
         <security:intercept-url pattern="/countdowntimer/getCountdownInfo" access="permitAll"/>
-        <security:intercept-url pattern="/sqm/clock_assets/**" access="permitAll"/>
-        <security:intercept-url pattern="/sqm/scripts/**" access="permitAll"/>
-        <security:intercept-url pattern="/sqm/images/**" access="permitAll"/>
-        <security:intercept-url pattern="/sqm/styles/**" access="permitAll"/>
-        <security:intercept-url pattern="/sqm/fonts/**" access="permitAll"/>
-        <security:intercept-url pattern="/sqm/assets/**" access="permitAll"/>
+        <security:intercept-url pattern="/views/clock_assets/**" access="permitAll"/>
+        <security:intercept-url pattern="/views/scripts/**" access="permitAll"/>
+        <security:intercept-url pattern="/views/images/**" access="permitAll"/>
+        <security:intercept-url pattern="/views/styles/**" access="permitAll"/>
+        <security:intercept-url pattern="/views/fonts/**" access="permitAll"/>
+        <security:intercept-url pattern="/views/assets/**" access="permitAll"/>
         <security:intercept-url pattern="/authorize" access="permitAll"/>
         <security:intercept-url pattern="/sm/login" access="permitAll"/>
         <security:intercept-url pattern="/sfs/login" access="permitAll"/>
         <security:intercept-url pattern="/sfs/callback" access="permitAll"/>
-        <security:intercept-url pattern="/sqm/callback" access="permitAll"/>
+        <security:intercept-url pattern="/views/callback" access="permitAll"/>
         <security:intercept-url pattern="/handheldasset/**" access="permitAll"/>
         <security:intercept-url pattern="/HandHeldAssetManagement/**" access="permitAll"/>
         <security:intercept-url pattern="/AssetManagement/**" access="permitAll"/>
