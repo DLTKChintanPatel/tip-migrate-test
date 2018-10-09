@@ -1,4 +1,4 @@
-// LINT_TAG C198CFCA5B0F68CDD22EB75069E0F1375A3521FD651081338BE2315799AB3890
+// LINT_TAG A3592C3190067514AA97A56F472676D7B1F122174CECB9FC1FCB432855F54FDA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -13,6 +13,7 @@ import java.io.Serializable;
  * @author Paul
  */
 public class QJoin implements Serializable, Comparable<QJoin> {
+    
     private String joinTable;
     private String qType;
     private String joinText;
@@ -119,5 +120,16 @@ public class QJoin implements Serializable, Comparable<QJoin> {
         result = this.joinText.compareTo(q2.joinText);
         
         return result;
+    }
+    
+    @Override
+    public int hashCode() {
+        return (
+            (joinTable==null?0:joinTable.hashCode())
+                ^
+            (qType==null?0:qType.hashCode())
+                ^
+            (joinText==null?0:joinText.hashCode())
+                );
     }
 }

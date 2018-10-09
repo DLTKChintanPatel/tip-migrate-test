@@ -1,4 +1,4 @@
-// LINT_TAG C85614A225B0FEADF826D56D584268A742B075BBC2E94E05A499ECD399B06F94
+// LINT_TAG 3E2F0C426DD122E9EC4FA95C82B100DB6421513B60A18B920B77D753B701CD99
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -96,6 +96,7 @@ import com.tiptech.tipqaservices.dto.AttachmentCopyRequestDTO;
 import com.tiptech.tipqaservices.dto.DefectCodeDTO;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
+import com.tiptech.tipqadatamodel.dto.QuerySpecificDTO;
 import com.tiptech.tipqadatamodel.dto.RiRecordListDTO;
 import com.tiptech.tipqaservices.dto.ReassignSiRequestDTO;
 import com.tiptech.tipqaservices.dto.ReassignSiResponseDTO;
@@ -229,10 +230,68 @@ public class SourceInspectionService {
     @Autowired
     private SupplierStatusCodesDAO supplierStatusCodesDao;
     
+    private void specialHandlingJoins(QueryOptionsDTO qOptions) {
+//        List<String> joins = qOptions.getJoins();
+        List<QuerySpecificDTO> specs = qOptions.getSpecialRequests();
+
+        for(QuerySpecificDTO entry : specs) {
+
+            switch(entry.getName()) {
+//                case "SHAND_SPECIFIC_CRIT":
+//                    if(!StringHelper.stringListHasSubstring(qOptions.getJoins(), "JOIN AM_RESULT ")) {
+//                        String join = "LEFT JOIN AM_RESULT ON AM_RESULT.AMSN = AM_RECORD.AMSN AND AM_RESULT.BUSINESS_UNIT = AM_RECORD.BUSINESS_UNIT";
+//                        joins.add(join);
+//                    }
+//                    break;
+                default:
+                    break;
+            }
+        }
+    }
+    
+    private void specialHandling(QueryOptionsDTO qOptions) throws Throwable {
+        int critIdx = -1;
+        int specIdx = -1;
+        List<String> criteria = qOptions.getCriteria();
+        for(String crit : criteria) {
+            critIdx++;
+            if(!crit.contains("SHAND_")) {
+                continue;
+            }
+            specIdx++;
+            QuerySpecificDTO curr = qOptions.getSpecialRequests().get(specIdx);
+            StringBuilder sql = new StringBuilder(256);
+            if(!curr.isFirst()) {
+                sql.append(curr.getRelation());
+                sql.append(" ");
+            }
+//            List<String> arrList = new ArrayList<>();
+//            String key;
+            switch(crit) {
+                default:
+                    logger.error("Unknown special handling request: " + crit);
+                    if ( "AND".equals(curr.getRelation()) ) {
+                        sql.append("(1 = 1)"); // don't cause AND to fail
+                    } else {
+                        sql.append("(1 <> 1)"); // don't cause OR to succeed
+                    }
+                    criteria.set(critIdx, sql.toString());
+                    break;
+            }
+        }
+        if(specIdx > -1) {
+            specialHandlingJoins(qOptions);
+        }
+    }
     
     public SiListResponseDTO querySiList(QueryRequestDTO request) throws Throwable {
         SiListResponseDTO response = new SiListResponseDTO();
-        QueryOptionsDTO qOptions = queryService.processQuery(request.getQueryType(), request.getConditions());      
+        QueryOptionsDTO qOptions = queryService.processQuery(request.getQueryType(), request.getConditions()); 
+        
+        if(!qOptions.getSpecialRequests().isEmpty()) {
+            specialHandling(qOptions);
+        }
+        
         List<RiRecordListDTO> tempSiResults = riRecordDAO.querySiRecords(userInfo.getSuppliers(), userInfo.getBusinessUnit(), userInfo.getMasterBusinessUnit(), qOptions);
         List<RiRecordListDTO> siResults = new ArrayList<>();
                         
@@ -1646,6 +1705,22 @@ public class SourceInspectionService {
             siRecord.setWhoModified(saveInspectionRowRequestDTO.getWhoModified());
             siRecord.setInspBy(saveInspectionRowRequestDTO.getInspBy());
             siRecord.setDateModified(currentDBDate);
+            siRecord.setIsAttachmentRevised(saveInspectionRowRequestDTO.getIsInspectorRemarksAttachmentRevised());
+            if ("T".equals(saveInspectionRowRequestDTO.getIsInspectorRemarksAttachmentRevised())) {
+                siRecord.setAttachmentGrp(saveInspectionRowRequestDTO.getInspectorRemarksAttachmentGrp());                
+            }
+            
+            if (siRecord.getAttachmentGrp() > 0L) {
+                siRecord.setHasInspectorAttach("T");
+            }
+            
+            siRecord.setIsTextRevised(saveInspectionRowRequestDTO.getIsInspectorRemarksRevised());
+            
+            if ("T".equals(saveInspectionRowRequestDTO.getIsInspectorRemarksRevised())) {
+                long inspRemarksMtsn = memoService.saveMemo("RI", saveInspectionRowRequestDTO.getBusinessUnit(), saveInspectionRowRequestDTO.getInspectorRemarks(), siRecord.getLotResultMtsn());
+                siRecord.setLotResultMtsn(inspRemarksMtsn);
+            }
+                       
             logger.log(Level.DEBUG, "saveInspectionRow setInspStatus IsCompleting=" + saveInspectionRowRequestDTO.isIsCompleting());
             if (saveInspectionRowRequestDTO.isIsCompleting()) {
                 siRecord.setDateCompleted(currentDBDate);

@@ -1,4 +1,4 @@
-// LINT_TAG A5F2668B37696C2CA7362880379D01B16A1DC2E3403CF131585EAD0A0BE361D9
+// LINT_TAG BEBBC4D52C52750D8361AC230C6D93AC71B741BCDFB27C6E11280D17335A35F3
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcIdSupplierRel;
@@ -76,9 +76,10 @@ public class AccessControlDAO extends BaseDAO {
 
     public List<LoginIdDTO> getLoginIdQueryResult(LoginIdQueryRequestDTO request) {
         StringBuilder sql = new StringBuilder(2048);
-        sql.append("SELECT AC_IDS.AC_IDS_PK, AC_IDS.LOGINID, AC_IDS_BUM.BUSINESS_UNIT, AC_IDS.FIRSTNAME, AC_IDS.LASTNAME, AC_IDS.DFLT_BUSINESS_UNIT, AC_IDS_BUM.DEPT_NUM,")
+        sql.append(" SELECT AC_IDS.AC_IDS_PK, AC_IDS.LOGINID, AC_IDS_BUM.BUSINESS_UNIT, AC_IDS.FIRSTNAME, AC_IDS.LASTNAME, AC_IDS.DFLT_BUSINESS_UNIT, AC_IDS_BUM.DEPT_NUM,")
                 .append(" AC_IDS_BUM.SUPERVISOR, AC_IDS.INSP_STAMP_ID, AC_IDS_BUM.RESTRICT_CUSTOMER, G_CUSTOMER.CUSTOMER_NAME, AC_IDS.LAST_LOGGED_IN_DATE, AC_IDS.FAILED_LOGINS,")
-                .append(" AC_IDS.CHG_PW_NEXT_LOGIN, AC_IDS.PART_BUYER, AC_IDS.PART_PLANNER, AC_IDS.LOGINID_ALIAS, AC_IDS.PERSONNEL_ID, AC_IDS_BUM.WORK_SHIFT")
+                .append(" AC_IDS.CHG_PW_NEXT_LOGIN, AC_IDS.PART_BUYER, AC_IDS.PART_PLANNER, AC_IDS.LOGINID_ALIAS, AC_IDS.PERSONNEL_ID, AC_IDS_BUM.WORK_SHIFT, ")
+                .append(" AC_IDS_BUM.SHOW_PART_COST, AC_IDS_BUM.PRINT_PART_COST ")
                 .append(" FROM AC_IDS ")
                 .append(" LEFT OUTER JOIN AC_IDS_BUM ON AC_IDS.LOGINID = AC_IDS_BUM.LOGINID ")
                 .append(" LEFT OUTER JOIN G_CUSTOMER ON AC_IDS_BUM.RESTRICT_CUSTOMER = G_CUSTOMER.CUSTOMER_NUMBER ")
@@ -233,7 +234,7 @@ public class AccessControlDAO extends BaseDAO {
             query.setParameter("lastname", request.getLastname().toLowerCase());
         }
 
-        if (request.getDepartmentNumber() != null) {
+        if (!StringHelper.isNullorEmpty(request.getDepartmentNumber())) {
             query.setParameter("departmentNumber", request.getDepartmentNumber());
         }
 
@@ -1101,6 +1102,7 @@ public class AccessControlDAO extends BaseDAO {
     public List<GProjectIdRelAudit> getLoginIdProjectAccessHistory(String loginid) {
         Criteria criteria = sessionFactory.getCurrentSession().createCriteria(GProjectIdRelAudit.class);
         criteria.add(Restrictions.eq("loginid", loginid));
+        criteria.addOrder(Order.asc("dateModified"));
         List<GProjectIdRelAudit> gProjectIdRelAuditList = criteria.list();
 
         return gProjectIdRelAuditList;

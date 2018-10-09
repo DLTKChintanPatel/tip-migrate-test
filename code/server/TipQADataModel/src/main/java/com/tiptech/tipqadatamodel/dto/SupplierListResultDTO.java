@@ -1,3 +1,4 @@
+// LINT_TAG EAEA314B657FC9BB78330B9A9188EF1C58C493F4D2BD892BF817ECB81E5E8B02
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -11,6 +12,7 @@ import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.math.BigDecimal;
 import java.util.Date;
+import java.util.List;
 
 /**
  *
@@ -82,6 +84,7 @@ public class SupplierListResultDTO {
     boolean isSupplierViewOnly;
     String siteCode;
     String rStatus;
+    private List<CustomDataDTO> additionalFields;
 
     public String getSupplier() {
         return supplier;
@@ -499,5 +502,20 @@ public class SupplierListResultDTO {
         this.rStatus = rStatus;
     }
 
-    
+    public List<CustomDataDTO> getAdditionalFields() {
+        return additionalFields;
+    }
+
+    public void setAdditionalFields(List<CustomDataDTO> additionalFields) {
+        this.additionalFields = additionalFields;
+    }
+
+    public String getrStatus() {
+        return rStatus;
+    }
+
+    public void setrStatus(String rStatus) {
+        this.rStatus = rStatus;
+    }
+
 }

@@ -1,3 +1,4 @@
+// LINT_TAG 4CAC20F1967D5257BADB25212ADE211033ED3315CCC33B0966266994EDB66EAF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,9 +9,11 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.RiRecord;
 import com.tiptech.tipqadatamodel.domain.RiRecordAudit;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
+import com.tiptech.tipqadatamodel.dto.CustomDataDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormReceiverRequestDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.RiRecordListDTO;
+import com.tiptech.tipqadatamodel.dto.SelectDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import java.math.BigDecimal;
@@ -22,11 +25,11 @@ import org.apache.commons.beanutils.BeanUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
-import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
 import org.hibernate.criterion.Restrictions;
+import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -46,6 +49,14 @@ public class RiRecordDAO extends BaseDAO{
     
     public  List<RiRecordListDTO> querySiRecords(List<String> suppliers, String businessUnit, String masterBusinessUnit, QueryOptionsDTO qOptions) {
         List<RiRecordListDTO> siRecords = new ArrayList<>();
+        
+        List<SelectDTO> selects = qOptions.getSelects();
+        
+        List<String> buList = new ArrayList<>();
+        buList.add(businessUnit);
+        if ( masterBusinessUnit != null ) {
+            buList.add(masterBusinessUnit);
+        }
         
         StringBuffer sb = new StringBuffer(8192);
         sb.append("SELECT DISTINCT RI_RECORD.SUPPLIER, \n");  //0
@@ -88,11 +99,21 @@ public class RiRecordDAO extends BaseDAO{
         sb.append("RI_RECORD.COUNTRY, \n");  //37
         sb.append("  AC_IDS1.FIRSTNAME AS ASSIGNED_TO_FIRSTNAME, AC_IDS1.LASTNAME AS ASSIGNED_TO_LASTNAME, \n");
         sb.append("  AC_IDS2.FIRSTNAME AS INSP_BY_FIRSTNAME, AC_IDS2.LASTNAME AS INSP_BY_LASTNAME, \n");
-        sb.append("  G_VENDOR.V_NAME, \n");
-        sb.append("  G_CUSTOMER.CUSTOMER_NAME, \n");
-        sb.append("  G_ITEM_MASTER.PART_DESC, \n" );
-        sb.append("  G_ITEM_MASTER.PART_IS_ON_HOLD, \n" );
-        sb.append(" RI_RECORD.BUSINESS_UNIT \n");  //37
+        sb.append("  G_VENDOR.V_NAME, \n");  //42
+        sb.append("  G_CUSTOMER.CUSTOMER_NAME, \n");  //43
+        sb.append("  G_ITEM_MASTER.PART_DESC, \n" );  //44
+        sb.append("  G_ITEM_MASTER.PART_IS_ON_HOLD, \n" ); //45
+        sb.append(" RI_RECORD.BUSINESS_UNIT");  //46
+        
+        // handle selection additions here
+        for(SelectDTO s : selects) {
+            sb.append(", \n");
+            sb.append(s.getDbField());
+            sb.append(" AS ");
+            sb.append(s.getSelectAs());
+        }
+        sb.append(" \n");
+        
         sb.append("FROM RI_RECORD \n");
         for ( String join : qOptions.getJoins() ) {
             sb.append(join);
@@ -101,11 +122,11 @@ public class RiRecordDAO extends BaseDAO{
         sb.append("LEFT JOIN AC_IDS AC_IDS1 ON (RI_RECORD.WHO_RESP = AC_IDS1.LOGINID) \n");
         sb.append("LEFT JOIN AC_IDS AC_IDS2 ON (RI_RECORD.INSP_BY = AC_IDS2.LOGINID) \n");
         sb.append("LEFT JOIN G_VENDOR ON (RI_RECORD.SUPPLIER = G_VENDOR.V_NUMBER) \n");
-        sb.append("        AND (G_VENDOR.BUSINESS_UNIT IN (RI_RECORD.BUSINESS_UNIT, '')) \n");
+        sb.append("        AND (G_VENDOR.BUSINESS_UNIT IN ( :buList )) \n");
         sb.append("LEFT JOIN G_CUSTOMER ON (RI_RECORD.CUSTOMER_NUMBER = G_CUSTOMER.CUSTOMER_NUMBER) \n");
-        sb.append("        AND (G_CUSTOMER.BUSINESS_UNIT IN (RI_RECORD.BUSINESS_UNIT, '')) \n");
-        sb.append("LEFT JOIN G_ITEM_MASTER ON G_ITEM_MASTER.PART_NUMBER = RI_RECORD.PART_NUMBER AND G_ITEM_MASTER.BUSINESS_UNIT IN (:busUnit , :masterBU) \n" );
-            
+        sb.append("        AND (G_CUSTOMER.BUSINESS_UNIT IN ( :buList )) \n");
+        sb.append("LEFT JOIN G_ITEM_MASTER ON G_ITEM_MASTER.PART_NUMBER = RI_RECORD.PART_NUMBER AND G_ITEM_MASTER.BUSINESS_UNIT IN ( :buList ) \n" );
+        
         sb.append("WHERE RI_RECORD.BUSINESS_UNIT = :busUnit \n");
         sb.append("AND RI_RECORD.INSP_ORIGIN = 'S' \n");
         sb.append("AND RI_RECORD.R_STATUS = 'A' \n");
@@ -121,12 +142,12 @@ public class RiRecordDAO extends BaseDAO{
         
         // set parameters
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sb.toString());
+        NativeQuery query = session.createNativeQuery(sb.toString());
         if ((suppliers != null) && !suppliers.isEmpty()){
           query.setParameterList("supplier", suppliers);
         }
         query.setParameter("busUnit", businessUnit);
-        query.setParameter("masterBU", masterBusinessUnit);
+        query.setParameterList("buList", buList);
         Map<String, List> vars = qOptions.getLists();
         for ( String key : vars.keySet() ) {
             query.setParameterList(key, vars.get(key));
@@ -186,6 +207,21 @@ public class RiRecordDAO extends BaseDAO{
                 siRecord.setPartDescription((String) item[44]);
                 siRecord.setPartOnHold((String) item[45]);
                 siRecord.setBusinessUnit((String) item[46]);
+                // additional fields?
+                List<CustomDataDTO> addFields = new ArrayList<>();
+                if ( selects.size() > 0 ) {
+                    int i = 46;
+                    for ( SelectDTO s : selects ) {
+                        i++;
+                        CustomDataDTO data = new CustomDataDTO();
+                        data.setName(s.getSelectAs());
+                        data.setDisplayName(s.getDisplayKey());
+                        data.setCustomValue(item[i]);
+                        addFields.add(data);
+                    }
+                }
+                siRecord.setAdditionalFields(addFields);
+                
                 siRecords.add(siRecord);
             }
         return siRecords; 
@@ -300,21 +336,21 @@ public class RiRecordDAO extends BaseDAO{
     public List<RiRecord> getReceiverList(FindFormReceiverRequestDTO req, List<String> businessUnits){
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(RiRecord.class);
-        if(!StringHelper.isNullorEmpty(req.getReceiverNumber())){
+        if(!isNullorEmpty(req.getReceiverNumber())){
             if(req.getReceiverNumber().contains("%") || req.getReceiverNumber().contains("_")){
                 cr.add(Restrictions.like("receiverNum", req.getReceiverNumber()));
             }else{
                 cr.add(Restrictions.eq("receiverNum", req.getReceiverNumber()));
             }
         }
-        if(!StringHelper.isNullorEmpty(req.getPartNumber())){
+        if(!isNullorEmpty(req.getPartNumber())){
             if(req.getPartNumber().contains("%") || req.getPartNumber().contains("_")){
                 cr.add(Restrictions.like("partNumber", req.getPartNumber()));
             }else{
                 cr.add(Restrictions.eq("partNumber", req.getPartNumber()));
             }
         }
-        if(!StringHelper.isNullorEmpty(req.getPoNumber())){
+        if(!isNullorEmpty(req.getPoNumber())){
             if(req.getPoNumber().contains("%") || req.getPoNumber().contains("_")){
                 cr.add(Restrictions.like("poNumber", req.getPoNumber()));
             }else{
@@ -324,28 +360,28 @@ public class RiRecordDAO extends BaseDAO{
         if(req.getPoLineNumber() != null){
             cr.add(Restrictions.eq("lineNumber", req.getPoLineNumber())); 
         }
-        if(!StringHelper.isNullorEmpty(req.getSupplier())){
+        if(!isNullorEmpty(req.getSupplier())){
             if(req.getSupplier().contains("%") || req.getSupplier().contains("_")){
                 cr.add(Restrictions.like("supplier", req.getSupplier()));
             }else{
                 cr.add(Restrictions.eq("supplier", req.getSupplier()));
             }
         }
-        if(!StringHelper.isNullorEmpty(req.getSiteCode())){
+        if(!isNullorEmpty(req.getSiteCode())){
             if(req.getSiteCode().contains("%") || req.getSiteCode().contains("_")){
                 cr.add(Restrictions.like("siteCode", req.getSiteCode()));
             }else{
                 cr.add(Restrictions.eq("siteCode", req.getSiteCode()));
             }
         }
-        if(!StringHelper.isNullorEmpty(req.getInspectedBy())){
+        if(!isNullorEmpty(req.getInspectedBy())){
             if(req.getInspectedBy().contains("%") || req.getInspectedBy().contains("_")){
                 cr.add(Restrictions.like("inspBy", req.getInspectedBy()));
             }else{
                 cr.add(Restrictions.eq("inspBy", req.getInspectedBy()));
             }
         }
-        if(!StringHelper.isNullorEmpty(req.getProject())){
+        if(!isNullorEmpty(req.getProject())){
             if(req.getProject().contains("%") || req.getProject().contains("_")){
                 cr.add(Restrictions.like("wdsProject", req.getProject()));
             }else{
@@ -361,35 +397,35 @@ public class RiRecordDAO extends BaseDAO{
         if(req.getDateModified()!= null){
             cr.add(Restrictions.eq("dateModified", req.getDateModified()));
         }
-        if(!StringHelper.isNullorEmpty(req.getPartGroup())){
+        if(!isNullorEmpty(req.getPartGroup())){
             if(req.getPartGroup().contains("%") || req.getPartGroup().contains("_")){
                 cr.add(Restrictions.like("partGroup", req.getPartGroup()));
             }else{
                 cr.add(Restrictions.eq("partGroup", req.getPartGroup()));
             }
         }
-        if(!StringHelper.isNullorEmpty(req.getCommodityCode())){
+        if(!isNullorEmpty(req.getCommodityCode())){
             if(req.getCommodityCode().contains("%") || req.getCommodityCode().contains("_")){
                 cr.add(Restrictions.like("commRefNum", req.getCommodityCode()));
             }else{
                 cr.add(Restrictions.eq("commRefNum", req.getCommodityCode()));
             }
         }
-        if(!StringHelper.isNullorEmpty(req.getProgramCode())){
+        if(!isNullorEmpty(req.getProgramCode())){
             if(req.getProgramCode().contains("%") || req.getProgramCode().contains("_")){
                 cr.add(Restrictions.like("programCode", req.getProgramCode()));
             }else{
                 cr.add(Restrictions.eq("programCode", req.getProgramCode()));
             }
         }
-        if(!StringHelper.isNullorEmpty(req.getPartCriticalityCode())){
+        if(!isNullorEmpty(req.getPartCriticalityCode())){
             if(req.getPartCriticalityCode().contains("%") || req.getPartCriticalityCode().contains("_")){
                 cr.add(Restrictions.like("partCriticalityCode", req.getPartCriticalityCode()));
             }else{
                 cr.add(Restrictions.eq("partCriticalityCode", req.getPartCriticalityCode()));
             }
         }
-        if(!StringHelper.isNullorEmpty(req.getCustomer())){
+        if(!isNullorEmpty(req.getCustomer())){
             if(req.getCustomer().contains("%") || req.getCustomer().contains("_")){
                 cr.add(Restrictions.like("customerNumber", req.getCustomer()));
             }else{

@@ -1,4 +1,4 @@
-// LINT_TAG 25E3C41B141BF8299D527EABD47B05AD44186519821AD7E34E3C69632068DD0C
+// LINT_TAG B9DB6B068223C333F3BDD765A417DBE31BDF53178351BFE98CB5CCD8D40D41AF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,6 +7,8 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.NcApprovals;
+import com.tiptech.tipqadatamodel.domain.NcTypDefCdRel;
+import com.tiptech.tipqadatamodel.domain.NcTypDisCdRel;
 import com.tiptech.tipqadatamodel.domain.NcType;
 import com.tiptech.tipqadatamodel.domain.NcTypeCcCdRel;
 import com.tiptech.tipqadatamodel.domain.NcTypeHist;
@@ -19,6 +21,7 @@ import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
+import static java.util.Objects.isNull;
 import org.apache.logging.log4j.Level;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -65,12 +68,19 @@ public class NcTypeDAO extends BaseDAO {
         }
         return ncType;
     }
-    
+      
     public List<NcType> getNcTypeListForBU(String businessUnit){
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(NcType.class);
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         List<NcType> ncTypeList = cr.list();
+        if(!isNull(ncTypeList)){
+            for(NcType record: ncTypeList){
+                record.setIsCommentRevised("F");
+                record.setIsAttachmentModified("F");
+                record.setCommentText("");
+            }
+        }
         return ncTypeList;
     }
 
@@ -208,7 +218,7 @@ public class NcTypeDAO extends BaseDAO {
             throw e;
         }
     }
-    
+   
     public void updateSaveTaskPlanTemplateRelation(TaskPlanTemplateForNcTypeDTO relation, Boolean isNewRecord) throws Exception{
         Transaction tx = null;
         Session session = sessionFactory.openSession();
@@ -268,13 +278,16 @@ public class NcTypeDAO extends BaseDAO {
         }
     }
     
-    public NcApprovals getNcApprovalsByTypeDispositionAndApprovalGrp(String typeCode, String businessUnit, String disposition, String approvalGroup){
+    public NcApprovals getNcApprovalsByTypeDispositionAndApprovalGrp(String typeCode, String businessUnit, String disposition, String locateCode, String approvalGroup){
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(NcApprovals.class);
         
         cr.add(Restrictions.eq("ncType", typeCode));
         cr.add(Restrictions.eq("disposition", disposition));
         cr.add(Restrictions.eq("approvalGroup", approvalGroup));
+        if(!StringHelper.isNullorEmpty(locateCode)){
+            cr.add(Restrictions.eq("locateCode", locateCode));
+        }
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         NcApprovals ncApprovals= (NcApprovals) cr.uniqueResult(); 
         
@@ -386,7 +399,7 @@ public class NcTypeDAO extends BaseDAO {
             tx = session.beginTransaction();
             Long typeRev = (long)0;
             if(isNew){
-                saveNcType = defaultNcType();
+                BeanUtils.copyProperties(nctype, saveNcType);
                 //if the new NCType is in NC_TYPE_HIST, the save call should have the last current revision in the NC_TYPE_HIST table
                 //meaning getLatestNcTypeHistForBu was called previous.
                 if(nctype.getTypeRev() > 0){
@@ -395,15 +408,21 @@ public class NcTypeDAO extends BaseDAO {
             }else{
                 saveNcType = getNcType(nctype.getTypeCode(), 0, nctype.getBusinessUnit());
                 typeRev = saveNcType.getTypeRev();
+                BeanUtils.copyProperties(nctype, saveNcType,PropertyHelper.getNullPropertyNames(nctype));
             }
-            String[] check = PropertyHelper.getNullPropertyNames(nctype);
-            BeanUtils.copyProperties(nctype, saveNcType,PropertyHelper.getNullPropertyNames(nctype));
+
             saveNcType.setRevDate(dateUtils.getCurrentDBDate());
             saveNcType.setTypeRev(typeRev + 1);
             NcTypeHist ncTypeHist = new NcTypeHist();
             
             BeanUtils.copyProperties(saveNcType, ncTypeHist);
-            session.saveOrUpdate(saveNcType);
+            if(isNew){
+                session.save(saveNcType);
+            }
+            else{
+                session.update(saveNcType);
+            }
+            
             session.save(ncTypeHist);
             tx.commit();
         } catch ( Exception e ) {
@@ -417,7 +436,7 @@ public class NcTypeDAO extends BaseDAO {
         return saveNcType;
     }
     
-    private NcType defaultNcType(){
+    public NcType defaultNcType(){
         NcType ncType = new NcType();
         //ncType.setNcTypePk((long 0); database autopopulates
         ncType.setTypeCode(null);
@@ -724,7 +743,7 @@ public class NcTypeDAO extends BaseDAO {
         ncType.setAllowMultipleWorkOrders("F");
         ncType.setAllowMultipleReceivers("F");
         ncType.setUseProgramToProject("F");
-        ncType.setAssignAuthorAfterTaskplan("F");
+        ncType.setAssignAuthorAfterTaskplan("T");
         ncType.setMslLevelValidate("O");
         ncType.setUnitOfMeasureValidate("O");
         ncType.setSalesOrdNumValidate("O");
@@ -841,14 +860,14 @@ public class NcTypeDAO extends BaseDAO {
         sql.append("NC_TYPE_CC_CD_REL.NC_TYPE, \n");
         sql.append("NC_TYPE_CC_CD_REL.BUSINESS_UNIT, \n");
         sql.append("NC_TYPE_CC_CD_REL.CAUSE_CODE, \n");
-//        sql.append("NC_TYPE_CC_CD_REL.WHO_MODIFIED, \n");
-//        sql.append("NC_TYPE_CC_CD_REL.DATE_MODIFIED, \n");
         sql.append("NC_TYPE_CC_CD_REL.NC_TYPE_CC_CD_REL_PK, \n");
         sql.append("NC_TYPE_CC_CD_REL.ORIG_BUSINESS_UNIT, \n");
-        sql.append("G_CAUSSE_CODES.CAUSE_LONG_DESC \n");
+        sql.append("G_CAUSE_CODES.CAUSE_LONG_DESC, \n");
+        sql.append("NC_TYPE_CC_CD_REL.WHO_MODIFIED, \n");
+        sql.append("NC_TYPE_CC_CD_REL.DATE_MODIFIED \n");
         sql.append("FROM NC_TYPE_CC_CD_REL \n");
-        sql.append("LEFT JOIN G_CAUSSE_CODES ON NC_TYPE_CC_CD_REL.CAUSE_CODE = G_CAUSSE_CODES.CAUSE_CODE \n");
-        sql.append("      AND G_CAUSSE_CODES.BUSINESS_UNIT = NC_TYPE_CC_CD_REL.ORIG_BUSINESS_UNIT ");
+        sql.append("LEFT JOIN G_CAUSE_CODES ON NC_TYPE_CC_CD_REL.CAUSE_CODE = G_CAUSE_CODES.CAUSE_CODE \n");
+        sql.append("      AND G_CAUSE_CODES.BUSINESS_UNIT = NC_TYPE_CC_CD_REL.ORIG_BUSINESS_UNIT ");
         sql.append("WHERE NC_TYPE_CC_CD_REL.NC_TYPE = :ncType \n");
         sql.append("AND NC_TYPE_CC_CD_REL.BUSINESS_UNIT = :businessUnit \n");
         
@@ -913,5 +932,194 @@ public class NcTypeDAO extends BaseDAO {
             session.close();
             throw e;
         }
+    }
+    
+    public NcTypDefCdRel getNcTypeToDefectCodeRecord(String ncType, String businessUnit, String defectCode){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(NcTypDefCdRel.class);
+        
+        cr.add(Restrictions.eq("ncType", ncType));
+        cr.add(Restrictions.eq("defectCode", defectCode));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        NcTypDefCdRel record = (NcTypDefCdRel) cr.uniqueResult(); 
+        
+        return record;
+    }
+    
+    public List<Object[]> getNcTypeToDefectCodeTab(String ncType, String businessUnit){
+        StringBuilder sql = new StringBuilder(512);
+        sql.append("SELECT \n");
+        sql.append("NC_TYP_DEF_CD_REL.NC_TYPE, \n");
+        sql.append("NC_TYP_DEF_CD_REL.BUSINESS_UNIT, \n");
+        sql.append("NC_TYP_DEF_CD_REL.DEFECT_CODE, \n");
+        sql.append("NC_TYP_DEF_CD_REL.NC_TYP_DEF_CD_REL_PK, \n");
+        sql.append("NC_TYP_DEF_CD_REL.ORIG_BUSINESS_UNIT, \n");
+        sql.append("G_DEFECT_CODES.DEF_LONG_DESC, \n");
+        sql.append("NC_TYP_DEF_CD_REL.WHO_MODIFIED, \n");
+        sql.append("NC_TYP_DEF_CD_REL.DATE_MODIFIED \n");
+        sql.append("FROM NC_TYP_DEF_CD_REL \n");
+        sql.append("LEFT JOIN G_DEFECT_CODES ON NC_TYP_DEF_CD_REL.DEFECT_CODE = G_DEFECT_CODES.DEFECT_CODE \n");
+        sql.append("      AND G_DEFECT_CODES.BUSINESS_UNIT = NC_TYP_DEF_CD_REL.ORIG_BUSINESS_UNIT ");
+        sql.append("WHERE NC_TYP_DEF_CD_REL.NC_TYPE = :ncType \n");
+        sql.append("AND NC_TYP_DEF_CD_REL.BUSINESS_UNIT = :businessUnit \n");
+        
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("ncType", ncType);
+        query.setParameter("businessUnit", businessUnit);
+        List<Object[]> response = query.list();
+        return response;
+    }
+    
+    public void createUpdateNcTypeToDefectCode(NcTypDefCdRel ncTypDefCdRel, Boolean isNewRecord) throws Exception{
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+
+            if(isNewRecord){
+                session.save(ncTypDefCdRel);
+            }
+            else{
+                session.update(ncTypDefCdRel);
+            }
+
+            tx.commit();
+            session.close();
+        } catch (Exception e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            session.close();
+            throw e;
+        }
+    }
+    
+    public void deleteNcTypeToDefectCode(NcTypDefCdRel ncTypDefCdRel) throws Exception{
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+            session.delete(ncTypDefCdRel);
+            tx.commit();
+            session.close();
+        } catch (Exception e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            session.close();
+            throw e;
+        }
+    }
+    
+    public NcTypDisCdRel getNcTypeToDispCodeRecord(String ncType, String businessUnit, String disCode){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(NcTypDisCdRel.class);
+        
+        cr.add(Restrictions.eq("ncType", ncType));
+        cr.add(Restrictions.eq("disCode", disCode));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        NcTypDisCdRel record = (NcTypDisCdRel) cr.uniqueResult(); 
+        
+        return record;
+    }
+    
+    public List<Object[]> getNcTypeToDispCodeTab(String ncType, String businessUnit){
+        StringBuilder sql = new StringBuilder(512);
+        sql.append("SELECT \n");
+        sql.append("NC_TYP_DIS_CD_REL.NC_TYPE, \n");
+        sql.append("NC_TYP_DIS_CD_REL.BUSINESS_UNIT, \n");
+        sql.append("NC_TYP_DIS_CD_REL.DIS_CODE, \n");
+        sql.append("NC_TYP_DIS_CD_REL.NC_TYP_DIS_CD_REL_PK, \n");
+        sql.append("NC_TYP_DIS_CD_REL.ORIG_BUSINESS_UNIT, \n");
+        sql.append("G_DISP_CODES.DIS_LONG_DESC, \n");
+        sql.append("NC_TYP_DIS_CD_REL.WHO_MODIFIED, \n");
+        sql.append("NC_TYP_DIS_CD_REL.DATE_MODIFIED \n");
+        sql.append("FROM NC_TYP_DIS_CD_REL \n");
+        sql.append("LEFT JOIN G_DISP_CODES ON NC_TYP_DIS_CD_REL.DIS_CODE = G_DISP_CODES.DIS_CODE \n");
+        sql.append("      AND G_DISP_CODES.BUSINESS_UNIT = NC_TYP_DIS_CD_REL.ORIG_BUSINESS_UNIT ");
+        sql.append("WHERE NC_TYP_DIS_CD_REL.NC_TYPE = :ncType \n");
+        sql.append("AND NC_TYP_DIS_CD_REL.BUSINESS_UNIT = :businessUnit \n");
+        
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("ncType", ncType);
+        query.setParameter("businessUnit", businessUnit);
+        List<Object[]> response = query.list();
+        return response;
+    }
+    
+    public void createUpdateNcTypeToDispCode(NcTypDisCdRel ncTypDisCdRel, Boolean isNewRecord) throws Exception{
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+
+            if(isNewRecord){
+                session.save(ncTypDisCdRel);
+            }
+            else{
+                session.update(ncTypDisCdRel);
+            }
+
+            tx.commit();
+            session.close();
+        } catch (Exception e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            session.close();
+            throw e;
+        }
+    }
+    
+    public void deleteNcTypeToDispCode(NcTypDisCdRel ncTypDisCdRel) throws Exception{
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+            session.delete(ncTypDisCdRel);
+            tx.commit();
+            session.close();
+        } catch (Exception e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            session.close();
+            throw e;
+        }
+    }
+    
+    public void deleteNcType(NcType ncType) throws Exception{
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+            session.delete(ncType);
+            tx.commit();
+            session.close();
+        } catch (Exception e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            session.close();
+            throw e;
+        }
+    }
+    
+    public List<NcType> getNcTypeRecordsWithChildNcType(String typeCode,String businessUnit){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(NcType.class);
+        
+        cr.add(Restrictions.eq("childDocType", typeCode));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        List<NcType> ncTypeList = cr.list(); 
+        
+        return ncTypeList;
     }
 }

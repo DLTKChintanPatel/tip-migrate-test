@@ -1,4 +1,4 @@
-// LINT_TAG 532945D9900167902F8F752110B23D87175757FDE54A8AEE3C2F5F3923F8A2AA
+// LINT_TAG C56F4A8DA6FD438CD83292A935D19B1636A666BAD417CA787DDAEE61A41DC06B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -46,6 +46,7 @@ import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormNCRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormTaskCodeListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.NCDailyActivityLogRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcApprovalResultDTO;
 import com.tiptech.tipqadatamodel.dto.NcApprovalResultListDTO;
 import com.tiptech.tipqadatamodel.dto.NcAssocWorkOrder;
@@ -1113,6 +1114,8 @@ public class NonconformanceDAO extends BaseDAO {
         Transaction tx = session.beginTransaction();
         tx.setTimeout(10000);
 
+        System.out.println("GOT NCSN: " + traceableElement.getNcsn() + " LETTER: " + traceableElement.getNcLetter() + " LINE NUMBER: " + traceableElement.getLineNumber() + " BUSINESS UNIT: " + traceableElement.getBusinessUnit());
+        
         try {
             if(isNewRecord) {
                 session.save(traceableElement);
@@ -2431,7 +2434,72 @@ public class NonconformanceDAO extends BaseDAO {
             throw e;
         }
     }
-    
+
+    public List<Nonconform> getOpenNcOverToDate(NCDailyActivityLogRequestDTO request, Date fromDate) {
+        Session session = sessionFactory.getCurrentSession();
+
+        Criteria cr = session.createCriteria(Nonconform.class);
+
+        cr.add(Restrictions.eq("businessUnit", request.getBusinessUnit()));
+        cr.add(Restrictions.ne("ncStatus", "VD"));
+        cr.add(Restrictions.lt("ncDateCreat", fromDate));
+        cr.add(Restrictions.in("ncType", request.getSelectedNcType()));
+
+        if (!StringHelper.isNullorEmpty(request.getNcLocation())) {
+            if (request.getNcLocation().contains("%") || request.getNcLocation().contains("_")) {
+                cr.add(Restrictions.like("ncLocation", request.getNcLocation()));
+            } else {
+                cr.add(Restrictions.eq("ncLocation", request.getNcLocation()));
+            }
+        }
+        if (!StringHelper.isNullorEmpty(request.getNcPn())) {
+            if (request.getNcPn().contains("%") || request.getNcPn().contains("_")) {
+                cr.add(Restrictions.like("ncPn", request.getNcPn()));
+            } else {
+                cr.add(Restrictions.eq("ncPn", request.getNcPn()));
+            }
+        }
+        if (!StringHelper.isNullorEmpty(request.getNcProgramcode())) {
+            if (request.getNcProgramcode().contains("%") || request.getNcProgramcode().contains("_")) {
+                cr.add(Restrictions.like("ncProgramcode", request.getNcProgramcode()));
+            } else {
+                cr.add(Restrictions.eq("ncProgramcode", request.getNcProgramcode()));
+            }
+        }
+        if (!StringHelper.isNullorEmpty(request.getNcFactoryCode())) {
+            if (request.getNcFactoryCode().contains("%") || request.getNcFactoryCode().contains("_")) {
+                cr.add(Restrictions.like("ncFactoryCode", request.getNcFactoryCode()));
+            } else {
+                cr.add(Restrictions.eq("ncFactoryCode", request.getNcFactoryCode()));
+            }
+        }
+        if (!StringHelper.isNullorEmpty(request.getNcProject())) {
+            if (request.getNcProject().contains("%") || request.getNcProject().contains("_")) {
+                cr.add(Restrictions.like("ncProject", request.getNcProject()));
+            } else {
+                cr.add(Restrictions.eq("ncProject", request.getNcProject()));
+            }
+        }
+        if (!StringHelper.isNullorEmpty(request.getNcContract())) {
+            if (request.getNcContract().contains("%") || request.getNcContract().contains("_")) {
+                cr.add(Restrictions.like("ncContract", request.getNcContract()));
+            } else {
+                cr.add(Restrictions.eq("ncContract", request.getNcContract()));
+            }
+        }
+        if (!StringHelper.isNullorEmpty(request.getNcWhoResp())) {
+            if (request.getNcWhoResp().contains("%") || request.getNcWhoResp().contains("_")) {
+                cr.add(Restrictions.like("ncWhoResp", request.getNcWhoResp()));
+            } else {
+                cr.add(Restrictions.eq("ncWhoResp", request.getNcWhoResp()));
+            }
+        }
+
+        List<Nonconform> nonconform = cr.list();
+
+        return nonconform;
+    }
+
     public List<NcParetoDTO> ncParetoGroupList(NcParetoRequestDTO req, String groupTable, String groupDesc, String joinNc, String joinGroup, List<String> businessUnitList){
         List<NcParetoDTO> response = new ArrayList<>();
         Session session = sessionFactory.getCurrentSession();
@@ -2733,4 +2801,5 @@ public class NonconformanceDAO extends BaseDAO {
         }
         return sb;
     }
+
 }

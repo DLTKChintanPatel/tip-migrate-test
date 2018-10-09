@@ -1,4 +1,4 @@
-// LINT_TAG FF114360B819BC33C06C93D6EEA5002E27E1E2A50C64655DA1E0EE20FEA82F58
+// LINT_TAG A911B88372A0C2F2FB5F64EAFB07EC023906F6C05EF71CB7D742B32FC232F37B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,9 +9,10 @@ package com.tiptech.tipqaweb.controller;
 import com.tiptech.tipqadatamodel.domain.NcType;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
-import com.tiptech.tipqadatamodel.dto.CreateMultiNcDTO;
+import com.tiptech.tipqaservices.dto.CreateMultiNcDTO;
 import com.tiptech.tipqadatamodel.dto.GetNcMultipleReceiverResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GetReceiverTracebilityRequestDTO;
+import com.tiptech.tipqadatamodel.dto.NCDailyActivityLogRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcParetoRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcProcessReportTypeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.NcProcessReportTypeRequestDTO;
@@ -106,18 +107,14 @@ import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
-import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.ResponseBody;
+import org.springframework.web.bind.annotation.RestController;
 
-/**
- *
- * @author lgh
- */
-@Controller(value = "NonconformanceController")
+@RestController(value = "NonconformanceController")
 public class NonconformanceController {
 
     final static Logger logger = LogManager.getLogger(NonconformanceController.class);
@@ -1376,10 +1373,10 @@ public class NonconformanceController {
     }
     
     @RequestMapping(value = "/nc/dailyActivityLog", consumes = MediaType.APPLICATION_FORM_URLENCODED_VALUE, method = RequestMethod.POST)
-    public ResponseEntity<byte[]> downloadDailyActivityReport(@ModelAttribute NcBaseDTO req) {
+    public ResponseEntity<byte[]> downloadDailyActivityReport(@ModelAttribute NCDailyActivityLogRequestDTO req) {
         ResponseEntity<byte[]> response = null;
         try {
-            if (req != null && req.validate()) {
+            if (req.getDateFrom() != null && req.getDateTo() != null) {
 
                 ReportResponseDTO attachment = nonconformanceReportService.generateDailyActivityReport(req);
 

@@ -1,4 +1,4 @@
-// LINT_TAG D211493CCD018CA55F9166AA5E9F41F45446ABA7AA71BBC5126D1C913CC53E10
+// LINT_TAG B309C596F1E889163E1169F2677AC55AE610FC9C18E323644CA9BDA7F7865E60
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -22,6 +22,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
+import javax.persistence.NoResultException;
+import javax.persistence.TypedQuery;
 import javax.persistence.criteria.CriteriaBuilder;
 import javax.persistence.criteria.CriteriaQuery;
 import javax.persistence.criteria.Root;
@@ -347,7 +349,10 @@ public class QueryDAO {
                 criteria.select(root).where(builder.equal(root.get("name"), name));
                 response = session.createQuery(criteria).getSingleResult();
                 QueryDAO.groupMap.put(name, response);
+            } catch (NoResultException e) {
+                return null;
             } catch (Exception ex) {
+                logger.error("unable to fetch opGroup: " + name);
                 logger.error("Unable to fetch OP group record by name in the database. ", ex);
             }
         }
@@ -396,6 +401,8 @@ public class QueryDAO {
                     builder.equal(root.get("qType"), qType),
                     builder.equal(root.get("qDefault"), "T"));
             response = session.createQuery(criteria).getSingleResult();
+        } catch (NoResultException e) {
+                return null;
         } catch (Exception ex) {
             logger.error("No default query records in the database.", ex);
         }
@@ -458,6 +465,8 @@ public class QueryDAO {
                 myq.setName(name);
                 myq.setqDefault(qDefault);
                 session.save(myq);
+            } catch (NoResultException e) {
+                return null;
             } catch (Exception ex) {
                 logger.error("No saved query record in the database. Unable to save", ex);
             }
@@ -477,6 +486,8 @@ public class QueryDAO {
             Root<QSavedQuery> root = criteria.from(QSavedQuery.class);
             criteria.select(root).where(builder.equal(root.get("id"), id));
             userQuery = session.createQuery(criteria).getSingleResult();
+        } catch (NoResultException e) {
+                return null;
         } catch (Exception ex) {
             logger.error("Unable to fetch query record by ID in the database. ", ex);
         }
@@ -538,6 +549,8 @@ public class QueryDAO {
                     builder.equal(root.get("dbField"), dbField),
                     builder.ge(root.get("id"), 100000));
             qField = session.createQuery(criteria).getSingleResult();
+        } catch (NoResultException e) {
+                return null;
         } catch (Exception ex) {
             logger.error("Unable to fetch custom field record by DBField and id in the database. ", ex);
             throw ex;
@@ -560,6 +573,8 @@ public class QueryDAO {
                     builder.equal(root.get("qType"), qType),
                     builder.ge(root.get("qFieldId"), fieldId));
             qTypeField = session.createQuery(criteria).getSingleResult();
+        } catch (NoResultException e) {
+                return null;
         } catch (Exception ex) {
             logger.error("Unable to fetch custom field record by DBField and id in the database. ", ex);
             throw ex;
@@ -623,19 +638,24 @@ public class QueryDAO {
         //cr.add( Restrictions.eq( "joinTable", tableName ) );
         //List<QJoin> joins = (List<QJoin>) cr.list();
         
-        List<QJoin> joins = null;
-        try {
-            CriteriaBuilder builder = session.getCriteriaBuilder();
-            CriteriaQuery<QJoin> criteria = builder.createQuery(QJoin.class);
-            Root<QJoin> root = criteria.from(QJoin.class);
-            criteria.select(root).where(
-                    builder.equal(root.get("qType"), queryType),
-                    builder.equal(root.get("joinTable"), tableName));
-            joins = session.createQuery(criteria).getResultList();
-        } catch (Exception ex) {
-            logger.error("Unable to fetch operation choices by op id from the database. ", ex);
-        }
-
+        String sql = "SELECT * FROM Q_JOIN WHERE Q_TYPE = :qType AND JOIN_TABLE = :tableName";
+        TypedQuery query = session.createNativeQuery(sql, QJoin.class);
+        query.setParameter("qType", queryType);
+        query.setParameter("tableName", tableName);
+        
+        List<QJoin> joins = query.getResultList();
+//        try {
+//            CriteriaBuilder builder = session.getCriteriaBuilder();
+//            CriteriaQuery<QJoin> criteria = builder.createQuery(QJoin.class);
+//            Root<QJoin> root = criteria.from(QJoin.class);
+//            criteria.select(root).where(
+//                    builder.equal(root.get("qType"), queryType),
+//                    builder.equal(root.get("joinTable"), tableName));
+//            joins = session.createQuery(criteria).getResultList();
+//        } catch (Exception ex) {
+//            logger.error("Unable to fetch operation choices by op id from the database. ", ex);
+//        }
+        
         if ( joins == null ) {
             joins = new ArrayList<>();
         }

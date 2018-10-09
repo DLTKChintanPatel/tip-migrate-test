@@ -1,4 +1,4 @@
-// LINT_TAG 249ABA4912C61F0B8D223400F2BA9183028A1B5AEB8A7E168139588B351988C7
+// LINT_TAG EA5EDA9668B21AA2F0D5D3E084BE1BEBEEB15DFE049C58300B2122A370B141A5
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -71,7 +71,6 @@ import java.util.Arrays;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.HashSet;
-import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 import static java.util.Objects.isNull;
@@ -343,7 +342,7 @@ public class UserService {
                 licenseRequestDTO.setModuleId(EnumTypes.APPLICATION_ID.SFE.toString());
                 break;
             default:
-                licenseRequestDTO.setModuleId(EnumTypes.APPLICATION_ID.SQM.toString());
+                licenseRequestDTO.setModuleId(EnumTypes.APPLICATION_ID.TIPQA.toString());
                 licenseRequestDTO.setIsSupplierRestricted(isSupplierRestricted);
                 break;
         }
@@ -360,7 +359,7 @@ public class UserService {
             logger.debug("License response message: " + resp);
 //            return userLoginResponseDTO;
         }
-
+        userLoginResponseDTO.setLicenseInfo(licenseResponseDTO);
         BusinessUnitDTO businessUnitDTO = new BusinessUnitDTO();
         if (isNull(gBusinessUnit)) {
             throw new IllegalArgumentException(DebugUtility.objToString(gBusinessUnit, GBusinessUnit.class));

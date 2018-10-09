@@ -1,4 +1,4 @@
-// LINT_TAG 83B825FEBEEFAD84598099A2AD8CE6A0D3CFF5C3C7CD49EE1D364FB2CF03A82F
+// LINT_TAG 2169601233EB2E246EAC5BE8AFDCF93CF2062E5836100CF04ED1B89959B2E8B3
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -53,6 +53,7 @@ public class AcIdsAudit  implements java.io.Serializable {
      private Long acIdsPk;
      private String passwordSalt;
 //     private String partEngineer;
+     private String mobilePhone;
 
     public AcIdsAudit() {
         super();
@@ -347,6 +348,13 @@ public class AcIdsAudit  implements java.io.Serializable {
 //    public String getPartEngineer() {
 //        return partEngineer;
 //    }
-}
 
+    public void setMobilePhone(String mobilePhone) {
+        this.mobilePhone = mobilePhone;
+    }
+
+    public String getMobilePhone() {
+        return mobilePhone;
+    }
+}
 

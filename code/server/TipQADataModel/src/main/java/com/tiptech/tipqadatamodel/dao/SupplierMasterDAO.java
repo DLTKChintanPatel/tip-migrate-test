@@ -1,3 +1,4 @@
+// LINT_TAG 2C98DAE2ADD1A6938FEF8579FF9615DB4351D23C10C622BAB5BE506327E307D8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,11 +8,13 @@ package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GUserSettings;
+import com.tiptech.tipqadatamodel.dto.CustomDataDTO;
 import com.tiptech.tipqadatamodel.dto.EffectiveDateFlagsResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GBusinessUnitResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PartStatusResponseDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SelectDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierBySiteCodeDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierListResultDTO;
 import com.tiptech.tipqadatamodel.dto.SiteDetailsResultDTO;
@@ -27,7 +30,6 @@ import java.util.Map;
 import org.apache.logging.log4j.Level;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import org.apache.maven.shared.utils.StringUtils;
 import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
@@ -113,8 +115,14 @@ public class SupplierMasterDAO {
         
     }
     
-    public List<SupplierListResultDTO> getSupplierList(String businessUnit, SupplierBySiteCodeDTO buInfo, QueryOptionsDTO opt, QueryRequestDTO req){
+    public List<SupplierListResultDTO> getSupplierList(String businessUnit, SupplierBySiteCodeDTO buInfo, QueryOptionsDTO qOptions, QueryRequestDTO req){
         
+        List<SelectDTO> selects = qOptions.getSelects();
+        List<String> buList = new ArrayList<>();
+        buList.add(businessUnit);
+        if ( buInfo.getParentBU() != null ) {
+            buList.add(buInfo.getParentBU());
+        }
         StringBuilder sql = new StringBuilder(8192);
         sql.append("SELECT DISTINCT G_VENDOR.V_NUMBER, \n");     //  0              
         sql.append("G_VENDOR.V_NAME, \n");              //  1
@@ -193,28 +201,34 @@ public class SupplierMasterDAO {
         sql.append("G_VENDOR_SITES.CONTACT1, \n");      // 50
         sql.append("G_VENDOR_SITES.CONTACT1_PHONE, \n");// 51
         sql.append("G_VENDOR_SITES.CONTACT1_EMAIL, \n");// 52
-        sql.append("G_VENDOR_SITES.SITE_CODE \n");      // 53
+        sql.append("G_VENDOR_SITES.SITE_CODE");      // 53
+        
+        // handle selection additions here
+        for(SelectDTO s : selects) {
+            sql.append(", \n");
+            sql.append(s.getDbField());
+            sql.append(" AS ");
+            sql.append(s.getSelectAs());
+        }
+        sql.append(" \n");
+
         sql.append("FROM G_VENDOR \n");
         sql.append("Left JOIN G_VENDOR_SITES ON (G_VENDOR_SITES.V_NUMBER = G_VENDOR.V_NUMBER) \n");
         sql.append("    AND (G_VENDOR_SITES.BUSINESS_UNIT = G_VENDOR.BUSINESS_UNIT) \n");
         sql.append("    AND (G_VENDOR_SITES.R_STATUS = 'A') \n");
         
-        if (opt.getJoins() != null) {
-            for (String join : opt.getJoins()) {
+        if (qOptions.getJoins() != null) {
+            for (String join : qOptions.getJoins()) {
                 sql.append(join);
                 sql.append("\n");
             }
         }
 
         sql.append("WHERE G_VENDOR.R_STATUS = :rStatus \n");
-        if ( StringUtils.isEmpty(buInfo.getParentBU()) ) {
-            sql.append("AND G_VENDOR.BUSINESS_UNIT = :businessUnit \n");
-        } else {
-            sql.append("AND (G_VENDOR.BUSINESS_UNIT = :businessUnit OR G_VENDOR.BUSINESS_UNIT = :parentBU) \n");
-        }
+        sql.append("AND G_VENDOR.BUSINESS_UNIT IN ( :buList ) \n");
         
-        if (opt.getCriteria() != null) {
-        for ( String crit : opt.getCriteria() ) {
+        if (qOptions.getCriteria() != null) {
+        for ( String crit : qOptions.getCriteria() ) {
             sql.append(crit);
             sql.append("\n");
         }
@@ -226,24 +240,22 @@ public class SupplierMasterDAO {
         
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
-        query.setParameter("businessUnit", businessUnit);
         if(isNullorEmpty(req.getrStatus())){
              query.setParameter("rStatus", 'A');
         }else{
             query.setParameter("rStatus", req.getrStatus());
         }
        
-        if ( !StringUtils.isEmpty(buInfo.getParentBU()) ) {
-            query.setParameter("parentBU", buInfo.getParentBU());
-        }
-        if(opt.getLists() != null && !opt.getLists().isEmpty()) {
-        Map<String, List> vars = opt.getLists();
+        query.setParameterList("buList", buList);
+        
+        if(qOptions.getLists() != null && !qOptions.getLists().isEmpty()) {
+        Map<String, List> vars = qOptions.getLists();
         for ( String key : vars.keySet() ) {
             query.setParameterList(key, vars.get(key));
         }
         }
-        if(opt.getDates() != null && !opt.getDates().isEmpty()) {
-        Map<String, Date> dates = opt.getDates();
+        if(qOptions.getDates() != null && !qOptions.getDates().isEmpty()) {
+        Map<String, Date> dates = qOptions.getDates();
         for ( String key : dates.keySet() ) {
             query.setParameter(key, dates.get(key));
         }
@@ -301,6 +313,21 @@ public class SupplierMasterDAO {
             supplier.setSiteCode((String)item[53]);
             
             getRatingInfo(supplier, buInfo);
+            
+            // additional fields?
+            List<CustomDataDTO> addFields = new ArrayList<>();
+            if ( selects.size() > 0 ) {
+                int i = 53;
+                for ( SelectDTO s : selects ) {
+                    i++;
+                    CustomDataDTO data = new CustomDataDTO();
+                    data.setName(s.getSelectAs());
+                    data.setDisplayName(s.getDisplayKey());
+                    data.setCustomValue(item[i]);
+                    addFields.add(data);
+                }
+            }
+            supplier.setAdditionalFields(addFields);
             
            response.add(supplier);
         }
@@ -566,7 +593,6 @@ public class SupplierMasterDAO {
             cr.add(Restrictions.eq("genericName", GENERIC_NAME));
             List l = cr.list();
             if (l.size() > 0) {
-                List<GUserSettings> gUserSettings = (List<GUserSettings>)l;
                 
                 StringBuilder sql = new StringBuilder(2048);
                 sql.append(" UPDATE G_USER_SETTINGS ");

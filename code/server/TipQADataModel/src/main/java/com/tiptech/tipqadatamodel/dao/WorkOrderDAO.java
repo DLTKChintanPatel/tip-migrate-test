@@ -1,4 +1,4 @@
-// LINT_TAG E8CE2E5B41B2F8B091E8D6F276265F27A352EE06A2C3FAFC5F547729CE41776A
+// LINT_TAG 56BDCA4BC48D70716C930D978C3F480CD7A71E42A657D298DBC9553F8F5CD3AF
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
@@ -712,7 +712,8 @@ public class WorkOrderDAO extends BaseDAO {
         sb.append("          AND (NONCONFORM.NC_STATUS <> 'VD')\n");
         sb.append("          AND (NONCONFORM.MOD_LINK_FROM = 'NC')) AS OPEN_FAILCHAIN_NC_COUNT, \n");
         sb.append("          G_OPERATION_EXT.REQ_SFE_WITNESS, \n" );
-        sb.append("          G_OPERATION.G_OPERATION_PK \n" );
+        sb.append("          G_OPERATION.G_OPERATION_PK, \n" );
+        sb.append("          G_OPERATION_HIST.PREVENT_IF_PRIOR_INCOMPLETE \n" );
         sb.append("FROM G_WORK_ORDER_OPERATION_STEPS G_WORK_ORDER_OPERATION_STEPS \n");
         sb.append("LEFT JOIN G_OPERATION_HIST G_OPERATION_HIST ON (G_WORK_ORDER_OPERATION_STEPS.OPERATION_CODE = G_OPERATION_HIST.OPERATION_CODE)\n");
         sb.append("      AND (G_WORK_ORDER_OPERATION_STEPS.OPCODE_REVISION = G_OPERATION_HIST.REVISION)\n");

@@ -1,3 +1,4 @@
+// LINT_TAG 686FDD5E021EF52D147B6A39D6D437ACD55EE9D627CB55CC4FD5C8E14E15BBB6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -64,7 +65,10 @@ public class LicenseService {
         if (licenseRequestDTO.getIsSupplierRestricted()) {
             moduleId = EnumTypes.APPLICATION_ID.SQM_SUPPLIER.toString(); 
         }
-                
+        
+        //Don't copy all license detail, send only required info back to client
+        this.populateLicenseByModule( licenseResponseDTO, licenseInfo );
+        
         //0/2. Verify License Validity, check for matching Version, CompanyId, along w/ Overdue
         // expiration date (past 30 days). Also verify Modbit for pre-7.8 version since there is no encryption
         resp = licenseInfo.verifyLicenseValidity(qaVersion, true, isVersionAbove77);
@@ -158,7 +162,7 @@ public class LicenseService {
 
         // SQM_SUPPLIERS are licensed differently, so need to be stored in G_AUDIT 
         // uniquely so they don't get counted as active users.
-        if (moduleId == EnumTypes.APPLICATION_ID.SQM.toString() && licenseRequestDTO.getIsSupplierRestricted()) {
+        if (moduleId == EnumTypes.APPLICATION_ID.TIPQA.toString() && licenseRequestDTO.getIsSupplierRestricted()) {
             moduleId = EnumTypes.APPLICATION_ID.SQM_SUPPLIER.toString(); 
         }
         
@@ -256,7 +260,7 @@ public class LicenseService {
                     break;
                 case "SPR" :
                     if(licenseInfo.hasSPRLicense()){
-                        isAccessAllowed = true;
+                        isAccessAllowed = false;
                     }
                     break;
                 case "SR" :
@@ -264,6 +268,28 @@ public class LicenseService {
                         isAccessAllowed = true;
                     }
                     break;
+                case "SQM" :
+                    if(licenseInfo.hasSqmLicense()){
+                        isAccessAllowed = true;
+                    }
+                    break;
+                case "TIPQA":
+                if (licenseInfo.hasACLicense()
+                        && 
+                        (licenseInfo.hasAMLicense()
+                        || licenseInfo.hasCALicense()
+                        || licenseInfo.hasCHLicense()
+                        || licenseInfo.hasDMLicense()
+                        || licenseInfo.hasGTLicense()
+                        || licenseInfo.hasIPLicense()
+                        || licenseInfo.hasNCLicense()
+                        || licenseInfo.hasRILicense()
+                        || licenseInfo.hasSNLicense()
+                        || licenseInfo.hasSPCLicense()
+                        || licenseInfo.hasTMLicense())) {
+                    isAccessAllowed = true;
+                }
+                break;
                 case "TI" :
                     if(licenseInfo.hasTILicense()){
                         isAccessAllowed = true;
@@ -319,17 +345,14 @@ public class LicenseService {
                         isAccessAllowed = true;
                     }
                     break;
-                case "SQM" :
-                    if(licenseInfo.hasSqmLicense()){
-                        isAccessAllowed = true;
-                    }
-                    break;
                 case "SQMSeats" :
                     if(licenseInfo.hasSQMSeatsLicense()){
                         isAccessAllowed = true;
                     }
                     break;
                 default :
+                    isAccessAllowed = false;
+                    break;
             }
         
         return isAccessAllowed;
@@ -343,17 +366,17 @@ public class LicenseService {
         }
         
         LicenseResponseDTO licenseResponseDTO = new LicenseResponseDTO();
-        String client = licenseRequestDTO.getClient();
-        String moduleId = licenseRequestDTO.getModuleId();
-        String loginId = licenseRequestDTO.getLoginId();
-        String businessUnit = licenseRequestDTO.getBusinessUnit();
-        String qaVersion = TARGET_TIPQA_VERSION;  //licenseRequestDTO.getQaVersion();
-        boolean isLogout = licenseRequestDTO.getIsLogout();
+//        String client = licenseRequestDTO.getClient();
+//        String moduleId = licenseRequestDTO.getModuleId();
+//        String loginId = licenseRequestDTO.getLoginId();
+//        String businessUnit = licenseRequestDTO.getBusinessUnit();
+//        String qaVersion = TARGET_TIPQA_VERSION;  //licenseRequestDTO.getQaVersion();
+//        boolean isLogout = licenseRequestDTO.getIsLogout();
 
-        TipQALicenseInfo licenseInfo = licenseDAO.getLicense(
-                businessUnit, qaVersion, this.isVersionAbove77(qaVersion), absoluteContextPath);
-
-        StringBuilder sb = new StringBuilder();
+//        TipQALicenseInfo licenseInfo = licenseDAO.getLicense(
+//                businessUnit, qaVersion, this.isVersionAbove77(qaVersion), absoluteContextPath);
+//
+//        StringBuilder sb = new StringBuilder();
         return licenseResponseDTO;
     }
 
@@ -371,5 +394,26 @@ public class LicenseService {
             }
         }
         return isVersionAbove77;
+    }
+
+    private void populateLicenseByModule(LicenseResponseDTO licenseResponseDTO, TipQALicenseInfo licenseInfo) {
+        licenseResponseDTO.setAc(licenseInfo.hasACLicense());
+        licenseResponseDTO.setAm(licenseInfo.hasAMLicense());
+        licenseResponseDTO.setCa(licenseInfo.hasCALicense());
+        licenseResponseDTO.setCh(licenseInfo.hasCHLicense());
+        licenseResponseDTO.setDm(licenseInfo.hasDMLicense());
+        licenseResponseDTO.setGt(licenseInfo.hasGTLicense());
+        licenseResponseDTO.setIp(licenseInfo.hasIPLicense());
+        licenseResponseDTO.setNc(licenseInfo.hasNCLicense());
+        licenseResponseDTO.setPs(licenseInfo.hasPSLicense());
+        licenseResponseDTO.setRi(licenseInfo.hasRILicense());
+        licenseResponseDTO.setSfe(licenseInfo.hasSFELicense());
+        licenseResponseDTO.setSn(licenseInfo.hasSNLicense());
+        licenseResponseDTO.setSpc(licenseInfo.hasSPCLicense());
+        licenseResponseDTO.setSpr(licenseInfo.hasSPRLicense());
+        licenseResponseDTO.setSr(licenseInfo.hasSRLicense());
+        licenseResponseDTO.setTi(licenseInfo.hasTILicense());
+        licenseResponseDTO.setTm(licenseInfo.hasTMLicense());
+        licenseResponseDTO.setSqm(licenseInfo.hasSqmLicense());
     }
 }

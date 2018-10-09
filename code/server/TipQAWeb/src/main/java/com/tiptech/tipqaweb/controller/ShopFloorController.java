@@ -1,4 +1,4 @@
-// LINT_TAG 4045476C02615E07480A5978CC925776C81A565C7F54905AB3A906969125C31F
+// LINT_TAG 2B740C1FF99A80E385458EA2AFD6DF318067E892973DD19958199752EF915BF5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -30,6 +30,7 @@ import com.tiptech.tipqadatamodel.dto.RouteCodeTemplateListUpdateDTO;
 import com.tiptech.tipqaservices.dto.RouteCodeTemplateAndOpenWOWaitingOperationRoutingRecordListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SFEClockOnValidationsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SFEWitnessTransSaveRequestDTO;
+import com.tiptech.tipqaservices.dto.SfeClockOnOffResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SnTransactionsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.UpdateWorkOrderOperationStepsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.WorkInstructionListRequestDTO;
@@ -243,14 +244,14 @@ public class ShopFloorController {
     }
 
     @RequestMapping(value = "sf/saveClockOnClockOffRecord", method = RequestMethod.PUT)
-    public BaseDTO saveClockOnClockOffRecord(@RequestBody SaveDataClockOnClockOffRequestDTO req){
-        BaseDTO response = null;
+    public SfeClockOnOffResponseDTO saveClockOnClockOffRecord(@RequestBody SaveDataClockOnClockOffRequestDTO req){
+        SfeClockOnOffResponseDTO response = null;
         try {
             if ( req.validate() ) {
                 response = shopFloorService.saveDataWhenClockOnClockOffRecord(req);
             }
         } catch (Exception e) {
-            response = new BaseDTO();
+            response = new SfeClockOnOffResponseDTO();
             logger.error(e.getMessage(), e);
             response.setMessage( "Unexpected exception: " + e.getMessage() );
         }
