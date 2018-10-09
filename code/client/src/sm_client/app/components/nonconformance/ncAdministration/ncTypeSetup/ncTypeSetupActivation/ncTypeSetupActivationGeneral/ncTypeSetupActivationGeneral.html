@@ -3,8 +3,8 @@
         <div class="container-fluid tipitem margin-betn-divs">
             <label class="section-font-size-header ng-binding">{{vm.vari[0].GENERAL}}</label>
             <div class="equal-margin">
-                <label class="wrap-lablel" id="ncTypeFld" style="width:170px;" ng-attr-title="{{vm.vari[0].NC_TYPE}}">{{vm.vari[0].NC_TYPE}}</label>
-                <input type="text" class="form-control" maxlength="2" ng-disabled="vm.screenIsViewOnly || vm.domain.ncType.ncTypePk > 0" ng-model="vm.domain.ncType.typeCode" uppercase="true"
+                <label class="wrap-lablel"  style="width:170px;" ng-attr-title="{{vm.vari[0].NC_TYPE}}">{{vm.vari[0].NC_TYPE}}</label>
+                <input type="text" id="ncTypeFld" class="form-control" maxlength="2" ng-disabled="vm.screenIsViewOnly || vm.domain.ncType.ncTypePk > 0" ng-model="vm.domain.ncType.typeCode" capitalize="true"
                 ng-change="vm.domain.setEditedNcType('typeCode', vm.domain.ncType.typeCode);" >
             </div>
             <div class="equal-margin">

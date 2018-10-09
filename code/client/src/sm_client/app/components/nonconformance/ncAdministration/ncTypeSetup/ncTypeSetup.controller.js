@@ -43,20 +43,27 @@ class NcTypeSetupController extends ComponentController {
         let ncTypeReq = {}
         this.setCommentTextInReqObj(ncTypeReq)
         // this.ncscope.$broadcast('SAVE_DATA');
+        
         if( !this.domain.ncType.ncTypePk){
             if(!this.domain.ncType.typeCode || this.domain.ncType.typeCode.length < 2){
-                this.warningMessage = this.vari[0].PLEASE_ENTER_NC_TYPE;
+                this.warningMessage = this.vari[0].PLEASE_ENTER_VALID_NC_TYPE;
                 angular.element("#parentWarningMess").modal("show")
                 this.preventWarningMessageClickOk = function(){ 
                     setTimeout( function () {
-                    $("#ncTypeFld").focus();
+                        $("#ncTypeFld").focus();
                 }, 300 );}
+                return;
+            }
+            else if(!this.validateDispositionForce()){
                 return;
             }
             ncTypeReq = this.domain.ncType
             ncTypeReq.ncTypePk = this.domain.ncType.ncTypePk? this.domain.ncType.ncTypePk : 0;
         }
         else{
+            if(!this.validateDispositionForce()){
+                return;
+            }
             ncTypeReq.ncTypePk = this.domain.ncType.ncTypePk? this.domain.ncType.ncTypePk : 0;
             ncTypeReq.typeCode = this.domain.ncType.typeCode;
             ncTypeReq.typeRev = this.domain.ncType.typeRev;
@@ -76,11 +83,12 @@ class NcTypeSetupController extends ComponentController {
         }
         this.dataService.saveOrUpdateNcType(params).then(data =>{
             if(data.data.message == "NC_TYPE_EXIST"){
-                this.warningMessage = this.vari[0][data.data.message];
+                this.warningMessage = this.vari[0].NC_TYPE_EXIST;
                 angular.element("#parentWarningMess").modal("show")
+                this.preventWarningMessageClickOk = null
             }
             else if(data.data.message == "NC_TYPE_HIST_EXIST"){
-                this.warningMessage = this.vari[0][data.data.message];
+                this.warningYesNoMessage = this.vari[0].NC_TYPE_HIST_EXIST;
                 angular.element("#warningMessYesNo").modal("show")
                 this.typeHist = data.data.ncTypeHist;
                 this.domain.ncType.typeRev = this.typeHist.typeRev;
@@ -90,6 +98,7 @@ class NcTypeSetupController extends ComponentController {
             else if(data.data.message){
                 this.warningMessage = data.data.message;
                 angular.element("#parentWarningMess").modal("show")
+                this.preventWarningMessageClickOk = null
             }
             else{
                 if(data.data.ncType){
@@ -154,6 +163,7 @@ class NcTypeSetupController extends ComponentController {
                     this.warningMessage = data.data.message;
                 }
                 angular.element("#parentWarningMess").modal("show");
+                this.preventWarningMessageClickOk = null
             }
             else{
                 if ( this.domain.ncTypeListGridData && this.domain.ncTypeListGridData.length > 0 ) {
@@ -224,6 +234,7 @@ class NcTypeSetupController extends ComponentController {
                 if(data.data.message){
                     this.warningMessage = data.data.message;
                     angular.element( "#parentWarningMess" ).modal( "show" );
+                    this.preventWarningMessageClickOk = null
                 }
                 else{
                     this.domain.processReportList = data.data.processReportList ? data.data.processReportList :  [];
@@ -283,12 +294,25 @@ class NcTypeSetupController extends ComponentController {
         }
     }
 
-       checkGoingIsTotallyNewState () {
+    checkGoingIsTotallyNewState () {
         let goingToState = super.getGoingToState();
         if ( !goingToState.includes("app.nctypesetup")) {
             return true;
         }
         return false;
+    }
+
+    validateDispositionForce(){
+        if(this.domain.ncType.fillDisNew == "T" || this.domain.ncType.fillDisWpd == "T" || 
+            this.domain.ncType.fillDisSpr == "T" || this.domain.ncType.fillDisWd == "T"){
+                return true;
+        }
+        this.warningMessage = this.vari[0].DISPOSITION_CODE_REQUIRED;
+        angular.element("#parentWarningMess").modal("show")
+        this.preventWarningMessageClickOk = function(){ 
+            this.$state.go( 'app.nctypesetup.nctypesetupcodeusage.force');
+        }
+        return false
     }
 }
 
