@@ -1,4 +1,4 @@
-// LINT_TAG 9381768E6E346675DF4AFB6305D9C3A9DC80DF0D4805AAE9760B58703BD9AD48
+// LINT_TAG AE47E7E12F7FC05E7019271188C43A5B8E3D07686DF2DE1BB400958F2750AD88
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -393,7 +393,10 @@ public class NonconformanceReportService {
 
         for (Date selctedDate : dateRange) {
 
-            Date baseDate = removeTimeFromDate(selctedDate);
+            Date onlyDate = removeTimeFromDate(selctedDate);
+            
+            //Add one day to get data till 11:59pm.
+            Date baseDate = dateUtils.addDay(onlyDate, 1);
             NcActivityLog ncActivityLogObj = new NcActivityLog();
             int qtyCreated = 0;
             int qtyClosed = 0;
