@@ -1,4 +1,4 @@
-// LINT_TAG E28E3770ECE2487092E95F9757007C08CA08F7099CA5FC34AC3192A34B6BB8C
+// LINT_TAG FA9B8B40C63794CC3F1CF4646F6CBC6623F4536F30AF1F28D91E0DEFDEA9C7AA
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BaseDAO;
@@ -65,6 +65,7 @@ import com.tiptech.tipqadatamodel.dto.ProjectProgramRelDTO;
 import com.tiptech.tipqadatamodel.dto.SaveNcTaskPlanTemplateUpperDTO;
 import com.tiptech.tipqadatamodel.dto.TaskPlanTemplateLowerDTO;
 import com.tiptech.tipqadatamodel.dto.TemplateNameListResponseDTO;
+import com.tiptech.tipqadatamodel.util.EnumTypes.MESSAGE_TYPE;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqaservices.dto.ContractListRequestDTO;
 import com.tiptech.tipqaservices.dto.ContractListResponseDTO;
@@ -401,7 +402,16 @@ public class NonconformanceGeneralService extends BaseDAO {
         TemplateNameListResponseDTO response = new TemplateNameListResponseDTO();
         ZNextId ncTaskPlanTemplateUpperNext = null;
         NcTaskPlanTemplateUpper obj = new NcTaskPlanTemplateUpper();
-
+        List<String> businessUnits = new ArrayList<>();
+        businessUnits.add(request.getBusinessUnit());
+        
+        List<NcTaskPlanTemplateUpper> entries = nonconformanceGeneralDAO.getTemplateNameList(request.getTemplateName(), null, businessUnits);
+        if(!entries.isEmpty()) {
+            response.setMessage("DUPLICATE_RECORD");
+            response.setMessageType(MESSAGE_TYPE.ERROR);
+            return response;
+        }
+        
         PropertyHelper.copyProperties(request, obj);
         if (obj.getTemplateUlsn() == 0) {
             ncTaskPlanTemplateUpperNext = getNext("NC_TASK_PLAN_TEMPLATE_UPPER", obj.getBusinessUnit(), "TEMPLATE_ULSN");

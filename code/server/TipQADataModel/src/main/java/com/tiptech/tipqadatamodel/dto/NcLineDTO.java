@@ -1,4 +1,4 @@
-// LINT_TAG 8816A949BC89C2B50668CC9F661BD0DA401A265F18C09CEC90E1427A64B8AF41
+// LINT_TAG F4E15D34B632D926BC6AECB2D9C0A711928BABACBAE4745E17421B392FED0100
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -32,7 +32,14 @@ public class NcLineDTO {
     private String referenceDesignator; 
     private String defectLocation;
     private String modLinkFrom;
-    private long modLinkSn;
+    private Long modLinkSn;
+    private String processCode;
+    private String disposition;
+    private String canumber;
+    private String causeCode;
+    private String complaintCode;
+    private String ncDesc;
+    private String ncInvestigation;
     private List<String> serials;
     
     public NcLineDTO() {
@@ -175,12 +182,12 @@ public class NcLineDTO {
         this.modLinkFrom = modLinkFrom;
     }
 
-    public long getModLinkSn() {
+    public Long getModLinkSn() {
         return modLinkSn;
     }
 
-    public void setModLinkSn(long modLinkSn) {
-        this.modLinkSn = modLinkSn;
+    public void setModLinkSn(Long modLinkSn) {
+        this.setModLinkSn(modLinkSn);
     }
     
     public String getIsTextRevised() {
@@ -189,5 +196,61 @@ public class NcLineDTO {
 
     public void setIsTextRevised(String isTextRevised) {
         this.isTextRevised = isTextRevised;
+    }
+
+    public String getProcessCode() {
+        return processCode;
+    }
+
+    public void setProcessCode(String processCode) {
+        this.processCode = processCode;
+    }
+
+    public String getDisposition() {
+        return disposition;
+    }
+
+    public void setDisposition(String disposition) {
+        this.disposition = disposition;
+    }
+
+    public String getCanumber() {
+        return canumber;
+    }
+
+    public void setCanumber(String canumber) {
+        this.canumber = canumber;
+    }
+
+    public String getCauseCode() {
+        return causeCode;
+    }
+
+    public void setCauseCode(String causeCode) {
+        this.causeCode = causeCode;
+    }
+
+    public String getComplaintCode() {
+        return complaintCode;
+    }
+
+    public void setComplaintCode(String complaintCode) {
+        this.complaintCode = complaintCode;
+    }
+
+    public String getNcDesc() {
+        return ncDesc;
+    }
+
+    public void setNcDesc(String ncDesc) {
+        this.ncDesc = ncDesc;
+    }
+
+    public String getNcInvestigation() {
+        return ncInvestigation;
+    }
+
+    public void setNcInvestigation(String ncInvestigation) {
+        this.ncInvestigation = ncInvestigation;
     }
 }

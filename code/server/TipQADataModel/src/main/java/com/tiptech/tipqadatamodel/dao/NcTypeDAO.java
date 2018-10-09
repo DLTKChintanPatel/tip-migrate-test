@@ -1,4 +1,4 @@
-// LINT_TAG 25E3C41B141BF8299D527EABD47B05AD44186519821AD7E34E3C69632068DD0C
+// LINT_TAG 5689C906379CFFEB459BA700D11CEDB295BDC6B0E05B00D9029C26B6ABFE5577
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -17,7 +17,6 @@ import com.tiptech.tipqadatamodel.dto.TaskPlanTemplateForNcTypeDTO;
 import com.tiptech.tipqadatamodel.dto.caRelationDTO;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Date;
@@ -286,7 +285,7 @@ public class NcTypeDAO extends BaseDAO {
         cr.add(Restrictions.eq("ncType", typeCode));
         cr.add(Restrictions.eq("disposition", disposition));
         cr.add(Restrictions.eq("approvalGroup", approvalGroup));
-        if(!isNullorEmpty(locateCode)){
+        if(!StringHelper.isNullorEmpty(locateCode)){
             cr.add(Restrictions.eq("locateCode", locateCode));
         }
         cr.add(Restrictions.eq("businessUnit", businessUnit));

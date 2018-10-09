@@ -1,4 +1,4 @@
-// LINT_TAG 371FE2C39AA3266F541D011A273639A4B26D1E76A567098665D72716EFDCBE9A
+// LINT_TAG D98FE8F37BB3C2D6DDC3AB21FB687B24325CB0066F7807E861120F69A1F5E2D4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -57,6 +57,10 @@ public class NonconformanceDTO extends BaseNonconformanceDTO {
     private List<GPartCriticality> gPartCriticalityList;    
     private boolean validateOnly;
     private boolean userAcceptedAllWarnings;
+    private boolean doNotLockRecord;
+    
+    public NonconformanceDTO() {
+    }
 
     public List<TraceableElementDTO> getSerialMaster() {
         return serialMaster;
@@ -248,6 +252,14 @@ public class NonconformanceDTO extends BaseNonconformanceDTO {
 
     public void setUserAcceptedAllWarnings(boolean userAcceptedAllWarnings) {
         this.userAcceptedAllWarnings = userAcceptedAllWarnings;
+    }
+
+    public boolean isDoNotLockRecord() {
+        return doNotLockRecord;
+    }
+
+    public void setDoNotLockRecord(boolean doNotLockRecord) {
+        this.doNotLockRecord = doNotLockRecord;
     }
     
     @Override
