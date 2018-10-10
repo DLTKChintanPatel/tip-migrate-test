@@ -1,4 +1,4 @@
-// LINT_TAG 2680AC83932303D937602F42DBAC7C7C78D2B4D67F38AD330A2EBBFF3276DCD2
+// LINT_TAG A14461C9619B2D59A03F0F00183BD6F33F6B7C04B27613090EAD52B0FB956415
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -12,12 +12,30 @@ import ProgramFindForm from '../../../../common/programFindForm/programFindForm'
 import FactoryFindForm from '../../../../common/factoryFindForm/factoryFindForm';
 import ProjectFindForm from '../../../../common/projectFindForm/projectFindForm';
 import ContractFindForm from '../../../../common/contractFindForm/contractFindForm';
+import CommodityFindForm from '../../../../common/commodityFindForm/commodityFindForm';
+import ReceiverFindForm from '../../../../common/receiverFindForm/receiverFindForm';
+import DepartmentFindForm from '../../../../common/departmentFindForm/departmentFindForm';
+import poNumberFindForm from '../../../../common/poNumberFindForm/poNumberFindForm';
+import SupplierFindForm from '../../../../common/supplierFindForm/supplierFindForm';
+import CustomerFindForm from '../../../../common/customerFindForm/customerFindForm';
+import OperationFindForm from '../../../../common/operationFindForm/operationFindForm';
+import WorkOrderFindForm from '../../../../common/workOrderFindForm/workOrderFindForm';
+import WorkCenterFindForm from '../../../../common/workCenterFindForm/workCenterFindForm';
+import ProcessCodeFindForm from '../../../../common/processCodeFindForm/processCodeFindForm';
+import DefectCodeFindForm from '../../../../common/defectCodeFindForm/defectCodeFindForm';
+import DefectLocationFindForm from '../../../../common/defectLocationFindForm/defectLocationFindForm';
+import DispositionCodeFindForm from '../../../../common/dispositionCodeFindForm/dispositionCodeFindForm';
+import CauseCodeFindForm from '../../../../common/causeCodeFindForm/causeCodeFindForm';
 
 let ncreportspareto = angular.module( 'ncreportspareto', [
     'ui.router',
     'ui.bootstrap',
     LocationFindForm.name, partNumberFindForm.name, ProgramFindForm.name,
-    FactoryFindForm.name, ProjectFindForm.name, ContractFindForm.name
+    FactoryFindForm.name, ProjectFindForm.name, ContractFindForm.name,
+    CommodityFindForm.name, DepartmentFindForm.name, SupplierFindForm.name,
+    CustomerFindForm.name, OperationFindForm.name, WorkOrderFindForm.name,
+    WorkCenterFindForm.name, ProcessCodeFindForm.name, DefectCodeFindForm.name,
+    DefectLocationFindForm.name, DispositionCodeFindForm.name, CauseCodeFindForm.name,
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
         $urlRouterProvider.otherwise( '/' );
