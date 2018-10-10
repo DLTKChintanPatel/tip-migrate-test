@@ -43,38 +43,38 @@
                     {{vm.vari[0].LIST}}
                 </a>
             </li>
-		    <li id="details" role="presentation" ui-sref-active="active" style="max-width:7em" ng-show="vm.userData.menuAccessMap.ACtsFormView319.accessType != 'N' ">
+		    <li id="details" role="presentation" ui-sref-active="active" style="max-width:7em" ng-show="vm.userCanViewPage('ACtsFormView319')">
                 <a id="tab_7" ng-attr-title="{{vm.vari[0].LOGINS}}" class="inner_tab wrap-lablel" ui-sref="app.accesscontrol.loginid.loginiddetails" aria-controls="tab_disposition"
                     role="tab">
                     {{vm.vari[0].LOGINS}}
                 </a>
             </li>
-		    <li id="details" role="presentation" ui-sref-active="active" style="max-width:14em" ng-show="vm.userData.menuAccessMap.ACtsAccessControlPrivileges319.accessType != 'N' ">
+		    <li id="details" role="presentation" ui-sref-active="active" style="max-width:14em" ng-show="vm.userCanViewPage('ACtsAccessControlPrivileges319')">
                 <a id="tab_7" ng-attr-title="{{vm.vari[0].CURRENT_BUSINESS_UNIT}}" class="inner_tab wrap-lablel" ui-sref="app.accesscontrol.loginid.currentbusinessunit" aria-controls="tab_disposition"
                     role="tab">
                     {{vm.vari[0].CURRENT_BUSINESS_UNIT}}
                 </a>
             </li>
-            <li id="supplier-access" role="presentation" ui-sref-active="active" style="max-width:12em" ng-show="vm.userData.menuAccessMap.ACtsSupplierAccess319.accessType != 'N' ">
+            <li id="supplier-access" role="presentation" ui-sref-active="active" style="max-width:12em" ng-show="vm.userCanViewPage('ACtsSupplierAccess319')">
                 <a id="tab_7" ng-attr-title="{{vm.vari[0].SUPPLIER_ACCESS}}" class="inner_tab wrap-lablel" ui-sref="app.accesscontrol.loginid.loginidsupplieraccess" aria-controls="tab_disposition"
                     role="tab">
                     {{vm.vari[0].SUPPLIER_ACCESS}}
                 </a>
             </li>
-            <li id="project-access" role="presentation" ui-sref-active="active" style="max-width:12em" ng-show="vm.userData.menuAccessMap.ACtsProjAccess319.accessType != 'N' ">
+            <li id="project-access" role="presentation" ui-sref-active="active" style="max-width:12em" ng-show="vm.userCanViewPage('ACtsProjAccess319')">
                 <a id="tab_7" ng-attr-title="{{vm.vari[0].PROJECT_ACCESS}}" class="inner_tab wrap-lablel" ui-sref="app.accesscontrol.loginid.loginidprojectaccess" aria-controls="tab_disposition"
                     role="tab">
                     {{vm.vari[0].PROJECT_ACCESS}}
                 </a>
             </li>
             <li id="security-group-list" role="presentation" ui-sref-active="active" 
-            ng-show="vm.userData.menuAccessMap.ACtsSecurityGroups319.accessType != 'N' ">
+            ng-show="vm.userCanViewPage('ACtsSecurityGroups319')">
                 <a id="tab_7" ng-attr-title="{{vm.vari[0].SECURITY_GROUP_LIST}}" class="inner_tab wrap-lablel" ui-sref="app.accesscontrol.loginid.loginidsecuritygrouplist" aria-controls="tab_disposition"
                     role="tab">
                     {{vm.vari[0].SECURITY_GROUP_LIST}}
                 </a>
             </li>
-            <li id="export_license_list" role="presentation" ui-sref-active="active" style="max-width:12em" ng-show="vm.userData.menuAccessMap.ACtsExportLicense319.accessType != 'N' ">
+            <li id="export_license_list" role="presentation" ui-sref-active="active" style="max-width:12em" ng-show="vm.userCanViewPage('ACtsExportLicense319')">
                 <a id="tab_6" ng-attr-title="{{vm.vari[0].EXPORT_LICENSE_LIST}}" class="inner_tab wrap-lablel" ui-sref="app.accesscontrol.loginid.exportlicenselist" aria-controls="tab_disposition"
                     role="tab">
                     {{vm.vari[0].EXPORT_LICENSE_LIST}}

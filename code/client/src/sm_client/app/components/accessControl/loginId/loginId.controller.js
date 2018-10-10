@@ -1,4 +1,4 @@
-// LINT_TAG 83909C7455336AEC9664F5CC662C17AAD9E171C5132759375055FEA2C0D1A3BB
+// LINT_TAG 1FBE0F858B434AEB4D7486F4278C6D5AED9FB20A4979B13AD9FEC768C6190ABC
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../components.controller';
@@ -69,6 +69,10 @@ class LoginIdController extends ComponentController {
                 }
             });
         }
+    }
+
+    userCanViewPage(menuItem) {
+        return (!this.objectIsEmpty(this.userData.menuAccessMap[menuItem]) && this.userData.menuAccessMap[menuItem].menuItem != 'N');
     }
 
     firstRecord() {
