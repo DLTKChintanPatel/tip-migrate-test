@@ -1,4 +1,4 @@
-// LINT_TAG DDC846A8FC15CC21287F5D2D22CA476CD90159EB6C932FB7909D2A65772932AA
+// LINT_TAG B64E70F343FCAF33B2DD0B2AED8674B2EF6B49A61F57444B30C05453E37CA2D2
 'use strict';
 import $log from 'hlog';
 import LoginIdController from '../loginId.controller';
@@ -51,6 +51,8 @@ class loginIdProjectAccessController extends LoginIdController {
         });
 
         $scope.$on('LOGIN_ID_SAVE_CHANGES', this.handleChanges.bind(this));
+
+        $scope.$on('CANCEL_EDIT_MODE', this.cancelEditMode.bind(this));
 
         this.mapSource = new DevExpress.data.DataSource({
             store: this.loginIdProjectAccessGridData.slice(),
@@ -368,6 +370,7 @@ class loginIdProjectAccessController extends LoginIdController {
 
         this.domain.newProjectAccessList = [];
         this.domain.deletedProjectAccessList = [];
+        this.allowOrDeny = undefined;
 
         return Promise
             .all(projectAccessPromises)
@@ -375,6 +378,15 @@ class loginIdProjectAccessController extends LoginIdController {
                 this.domain.isEditMode = false;
                 this.loadLoginIdProjectAccess();
             });
+    }
+
+    cancelEditMode() {
+        this.domain.newProjectAccessList = [];
+        this.domain.deletedProjectAccessList = [];
+        this.allowOrDeny = undefined;
+        this.domain.isEditMode = false;
+
+        this.loadLoginIdProjectAccess();
     }
 
 }
