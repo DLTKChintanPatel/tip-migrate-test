@@ -1,4 +1,4 @@
-// LINT_TAG 2AFDC3E2CA8E74A539BF719272065BA2EA6A5F027844532709448F08AA14F64
+// LINT_TAG 190D80ACA71497502A55F3E695F015B951E215C8B5A96F4FA7AA07A8E587E539
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -27,6 +27,7 @@ class NcListController extends NonconformanceController {
         this.$scope = $scope;
         this.$compile = $compile;
         this.win = $window;
+        this.additionalColumns = [];
 
         // Need to handle loading of grid differently when we're in sfeNonconformance vs nonconformance.
         //   In sfeNonconformance we want to load all NC's with the WO # on the current SFE WorkOrder.
@@ -225,18 +226,22 @@ class NcListController extends NonconformanceController {
         self.clearGridColumnsToBase(dataGrid);
 
         let addon = [];
+        self.additionalColumns = [];
         if ( self.ncListGridData && self.ncListGridData[0] && self.ncListGridData[0].additionalFields ) {
             addon = self.ncListGridData[0].additionalFields;
         }
         for ( let i = 0; i < addon.length; i++ ) {
             let field = "additionalFields[" + i + "].customValue";
             let display = self.vari[0][addon[i].displayName];
-            dataGrid.addColumn({
+            let column = {
                 "alignment": 'center',
                 "dataField": field,
                 "caption":   display
-            });
+            };
+            dataGrid.addColumn(column);
+            self.additionalColumns.push(column);
         }
+        console.log(`COLUMNS: ${JSON.stringify(self.ncListGridConfig.columns)}`);
     }
 
     listGetGridConfig ( self ) {
@@ -366,7 +371,7 @@ class NcListController extends NonconformanceController {
         gridConfig.onInitNewRow = ( e ) => {
             $log.info( 'onInitNewRow', e );
         };
-        gridConfig.stateStoring = initGridStateStoring( self, self.ncListGridContainer, self.ncListGenericName );
+        gridConfig.stateStoring = self.ourInitGridStateStoring( self.ncListGridContainer, self.ncListGenericName );
         gridConfig.onToolbarPreparing = ( e ) => {
             getToolBarConfig( e, self, self.ncListGridContainer, self.ncListGenericName, self.gridConfigList, self.vari[0], self.qyeryButton );
             let mr = {
@@ -385,6 +390,28 @@ class NcListController extends NonconformanceController {
             activatePivotGrid( e, self.vari[0], self.pivotGridConfig, self.ncListGridData );
         };
         return gridConfig;
+    }
+
+    ourInitGridStateStoring ( gridContainer, genericConfigName ) {
+        let config = {
+            "enabled": true,
+            "savingTimeout": 5000,
+            "type": 'custom',
+            "customLoad": () => {
+                return this.dataService.getGridLayout(this.getUser(), genericConfigName, null);
+            },
+            "customSave": (e) => {
+                for(let additionalColumn of this.additionalColumns) {
+                    for(let i = e.columns.length - 1; i >= 0; i--) {
+                        if(additionalColumn.dataField === e.columns[i].dataField) {
+                            e.columns.splice(i, 1);
+                        }
+                    }
+                }
+                return this.dataService.setGridLayout(this.getUser(), genericConfigName, null, e);
+            }
+        };
+        return config;
     }
 
     loadNcListGrid ( params ) {
