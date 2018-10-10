@@ -1,4 +1,4 @@
-// LINT_TAG F0DAD5C6D3C3AA3637801356761386356B6FA1057471BDF13124A6DB17DAF969
+// LINT_TAG B05228F37B6BD5483DBC28AB065B4C86245C6C42B8A18BD859B540CCC48B1EAC
 'use strict';
 import $log from 'hlog';
 import LoginIdController from '../loginId.controller';
@@ -51,6 +51,8 @@ class loginIdProjectAccessController extends LoginIdController {
         });
 
         $scope.$on('LOGIN_ID_SAVE_CHANGES', this.handleChanges.bind(this));
+
+        $scope.$on('CANCEL_EDIT_MODE', this.cancelEditMode.bind(this));
 
         this.mapSource = new DevExpress.data.DataSource({
             store: this.loginIdProjectAccessGridData.slice(),
@@ -159,10 +161,15 @@ class loginIdProjectAccessController extends LoginIdController {
                         self.warningMessage = data.message;
                         angular.element("#loginIdProjectAccessWarningModal").modal("show");
                     } else {
-                        if (data.projectAccessLoginIdList) {
+                        if (data.projectAccessLoginIdList && data.projectAccessLoginIdList.length) {
                             this.loginIdProjectAccessGridData = data.projectAccessLoginIdList;
+                            const uniqueRStatusList = Array.from(new Set(data.projectAccessLoginIdList.map(item => item.rStatus)));
+                            this.allowOrDeny = uniqueRStatusList.length === 1
+                                ? uniqueRStatusList[0]
+                                : undefined;
                         } else {
                             this.loginIdProjectAccessGridData = [];
+                            this.allowOrDeny = 'I';
                         }
                     }
                 });
@@ -232,8 +239,9 @@ class loginIdProjectAccessController extends LoginIdController {
                     contract: data.contract,
                     whoModified: this.dataService.getUser().getUserData().loginId,
                     dateModified: result.data.currentDate,
-                    priority: data.priorityRating,
+                    priorityRating: data.priorityRating,
                     new: true,
+                    rStatus: this.allowOrDeny,
                     loginId: this.domain.currentSelectedLoginIdRecord.loginid,
                     businessUnit: this.domain.currentSelectedLoginIdRecord.businessUnit
                 };
@@ -242,6 +250,12 @@ class loginIdProjectAccessController extends LoginIdController {
                     this.domain.newProjectAccessList.push(newProjectAccess);
                 } else {
                     this.domain.newProjectAccessList = [newProjectAccess];
+                }
+
+                if (!this.loginIdProjectAccessGridData.length) {
+                    this.allowOrDeny = newProjectAccess.rStatus;
+                } else if (this.allowOrDeny !== newProjectAccess.rStatus) {
+                    this.allowOrDeny = undefined;
                 }
 
                 this.loginIdProjectAccessGridData.push(newProjectAccess);
@@ -368,6 +382,7 @@ class loginIdProjectAccessController extends LoginIdController {
 
         this.domain.newProjectAccessList = [];
         this.domain.deletedProjectAccessList = [];
+        this.allowOrDeny = undefined;
 
         return Promise
             .all(projectAccessPromises)
@@ -375,6 +390,15 @@ class loginIdProjectAccessController extends LoginIdController {
                 this.domain.isEditMode = false;
                 this.loadLoginIdProjectAccess();
             });
+    }
+
+    cancelEditMode() {
+        this.domain.newProjectAccessList = [];
+        this.domain.deletedProjectAccessList = [];
+        this.allowOrDeny = undefined;
+        this.domain.isEditMode = false;
+
+        this.loadLoginIdProjectAccess();
     }
 
 }

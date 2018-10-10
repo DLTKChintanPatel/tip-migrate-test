@@ -1,4 +1,4 @@
-// LINT_TAG C3ABB9534536E8BAF1F5B023A2D095494996674555F204D535240F9192B4B7B0
+// LINT_TAG E9506C10C26102C0E6172348E7D09D7E7C4D19D22975F6D687ED8790522BD9B8
 'use strict';
 import $log from 'hlog';
 import ncReportsController from '../ncReports.controller';
@@ -8,6 +8,20 @@ import { openProgramFindForm } from '../../../../common/programFindForm/programF
 import { openFactoryFindForm } from '../../../../common/factoryFindForm/factoryFindForm.controller';
 import { openProjectFindForm } from '../../../../common/projectFindForm/projectFindForm.controller';
 import { openContractFindForm } from '../../../../common/contractFindForm/contractFindForm.controller';
+import { openCommodityFindForm } from '../../../../common/commodityFindForm/commodityFindForm.controller';
+import { openReceiverFindForm } from '../../../../common/receiverFindForm/receiverFindForm.controller';
+import { openDepartmentFindForm } from '../../../../common/departmentFindForm/departmentFindForm.controller';
+import { openPoNumberFindForm } from '../../../../common/poNumberFindForm/poNumberFindForm.controller';
+import { openSupplierFindForm } from '../../../../common/supplierFindForm/supplierFindForm.controller';
+import { openCustomerFindForm } from '../../../../common/customerFindForm/customerFindForm.controller';
+import { openOperationFindForm } from '../../../../common/operationFindForm/operationFindForm.controller';
+import { openWorkOrderFindForm } from '../../../../common/workOrderFindForm/workOrderFindForm.controller';
+import { openWorkCenterFindForm } from '../../../../common/workCenterFindForm/workCenterFindForm.controller';
+import { openProcessCodeFindForm } from '../../../../common/processCodeFindForm/processCodeFindForm.controller';
+import { openDefectCodeFindForm } from '../../../../common/defectCodeFindForm/defectCodeFindForm.controller';
+import { openDefectLocationFindForm } from '../../../../common/defectLocationFindForm/defectLocationFindForm.controller';
+import { openDispositionCodeFindForm } from '../../../../common/dispositionCodeFindForm/dispositionCodeFindForm.controller';
+import { openCauseCodeFindForm } from '../../../../common/causeCodeFindForm/causeCodeFindForm.controller';
 
 class ncReportsParetoController extends ncReportsController {
     constructor(ncReportsParetoService, dataService, $state, ncprocessreporttypedomain, $stateParams, $q, $scope, $timeout) {
@@ -233,7 +247,149 @@ class ncReportsParetoController extends ncReportsController {
         angular.element( '#contractQuery' ).modal( 'hide' );
         this.record.ncContract = selectedRow[0].contract;
     }
+
+    openCommodityFindForm () {
+        angular.element( '#commodityQuery' ).modal( 'show' );
+        openCommodityFindForm( this );
+    }
+
+    commodityFindFormGridClickOK ( selectedRow ) {
+        angular.element( '#commodityQuery' ).modal( 'hide' );
+        this.record.ncCommodity = selectedRow[0].commRefNum;
+    }
     
+    openReceiverFindForm () {
+        angular.element( '#receiverQuery' ).modal( 'show' );
+        openReceiverFindForm( this );
+    }
+
+    receiverFindFormGridClickOK ( selectedRow ) {
+        angular.element( '#receiverQuery' ).modal( 'hide' );
+        this.record.ncRecNum = selectedRow[0].receiverNum;
+    }
+
+    openDepartmentFindForm () {
+        angular.element( '#departmentQuery' ).modal( 'show' );
+        openDepartmentFindForm( this );
+    }
+
+    departmentFindFormGridClickOK ( selectedRow ) {
+        angular.element( '#departmentQuery' ).modal( 'hide' );
+        this.record.ncDeptResp = selectedRow[0].deptNumber;
+    }
+
+    openPoNumberFindForm () {
+        angular.element( '#poNumberQuery' ).modal( 'show' );
+        openPoNumberFindForm( this );
+    }
+
+    poNumberFindFormGridClickOK ( selectedRow ) {
+        angular.element( '#poNumberQuery' ).modal( 'hide' );
+        this.record.ncPo = selectedRow[0].poNumber;
+    }
+
+    openSupplierFindForm () {
+        angular.element( '#supplierQuery' ).modal( 'show' );
+        openSupplierFindForm( this );
+    }
+
+    supplierFindFormGridClickOK ( selectedRow ) {
+        angular.element( '#supplierQuery' ).modal( 'hide' );
+        this.record.ncSupplier = selectedRow.supplierNumber;
+    }
+
+    openCustomerFindForm () {
+        angular.element( '#customerQuery' ).modal( 'show' );
+        openCustomerFindForm( this );
+    }
+
+    customerFindFormGridClickOK ( selectedRow ) {
+        angular.element( '#customerQuery' ).modal( 'hide' );
+        this.record.customerNumber = selectedRow[0].customer;
+    }
+
+    openOperationFindForm () {
+        angular.element( '#operationQuery' ).modal( 'show' );
+        let params = {
+            appliesTo: "NC"
+        }
+        openOperationFindForm( this, params );
+    }
+
+    operationFindFormGridClickOK ( selectedRow ) {
+        angular.element( '#operationQuery' ).modal( 'hide' );
+        this.record.operationCode = selectedRow[0].operationCode;
+    }
+
+    openWorkOrderFindForm () {
+        angular.element( '#WorkOrderFind' ).modal( 'show' );
+        openWorkOrderFindForm( this );
+    }
+
+    selectWorkOrderFind ( selectedRow ) {
+        angular.element( '#WorkOrderFind' ).modal( 'hide' );
+        this.record.workOrder = selectedRow.workOrder;
+    }
+
+    openWorkCenterFindForm () {
+        angular.element( '#workCenterQuery' ).modal( 'show' );
+        openWorkCenterFindForm( this );
+    }
+
+    workCenterFindFormGridClickOK ( selectedRow ) {
+        angular.element( '#workCenterQuery' ).modal( 'hide' );
+        this.record.workCenter = selectedRow.workCenter;
+    }
+
+    openProcessCodeFindForm () {
+        angular.element( '#processCodeQuery' ).modal( 'show' );
+        openProcessCodeFindForm( this );
+    }
+
+    processCodeFindFormGridClickOK ( selectedRow ) {
+        angular.element( '#processCodeQuery' ).modal( 'hide' );
+        this.record.processCode = selectedRow[0].processCode;
+    }
+
+    openDefectCodeFindForm () {
+        angular.element( '#defectCodeQuery' ).modal( 'show' );
+        openDefectCodeFindForm( this );
+    }
+
+    defectCodeFindFormGridClickOK ( selectedRow ) {
+        angular.element( '#defectCodeQuery' ).modal( 'hide' );
+        this.record.lineDefectCode = selectedRow[0].defectCode;
+    }
+
+    openDefectLocationFindForm () {
+        angular.element( '#defectLocationQuery' ).modal( 'show' );
+        openDefectLocationFindForm( this );
+    }
+
+    defectLocationFindFormGridClickOK ( selectedRow ) {
+        angular.element( '#defectLocationQuery' ).modal( 'hide' );
+        this.record.lineDefectLocation = selectedRow.defectLocation;
+    }
+
+    openDispositionCodeFindForm () {
+        angular.element( '#dispositionCodeQuery' ).modal( 'show' );
+        openDispositionCodeFindForm( this );
+    }
+
+    dispositionCodeFindFormGridClickOK ( selectedRow ) {
+        angular.element( '#dispositionCodeQuery' ).modal( 'hide' );
+        this.record.lineDispositionCode = selectedRow.disCode;
+    }
+
+    openCauseCodeFindForm () {
+        angular.element( '#causeCodeQuery' ).modal( 'show' );
+        openCauseCodeFindForm( this );
+    }
+
+    causeCodeFindFormGridClickOK ( selectedRow ) {
+        angular.element( '#causeCodeQuery' ).modal( 'hide' );
+        this.record.lineCauseCode = selectedRow.causeCode;
+    }
 }
 
 export default ncReportsParetoController;

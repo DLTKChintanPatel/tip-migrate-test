@@ -1,4 +1,4 @@
-// LINT_TAG 5C3E563121E608950ADC7F91B603202B3A6F42B5B0D2BD94BDC96C8852F44391
+// LINT_TAG E5AE84F2CA25B6E9FCF59E827CAE8ED6ADDD2AF636AD943505E0054EEFBE0CA1
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -18,11 +18,7 @@ class StandardClosureController extends CodeMaintenanceController {
             this.initLanguage( $timeout );
         }
 
-        if($stateParams && $stateParams.accessType && $stateParams.accessType == "E"){
-            this.domain.viewOnly = false;
-        }else{
-            this.domain.viewOnly = true;
-        }
+       
         
         let self = this;
         $scope.$on('UPDATE_LANG', function ( ) {
@@ -53,7 +49,7 @@ class StandardClosureController extends CodeMaintenanceController {
         let params = {
             isNew: this.domain.newRecord,
             closureRecord: record,
-            memoText: memoText,
+            memoText: this.removeHeadAndBodyTagsFromHTML(memoText),
             textUpdated: textUpdated,
             businessUnit: this.userData.businessUnit
         }
@@ -232,6 +228,22 @@ class StandardClosureController extends CodeMaintenanceController {
 
     navToFormViewTab(){
         this.$state.go('app.codemaintenance.standardclosure.standardclosureformview');
+    }
+
+    removeHeadAndBodyTagsFromHTML ( memoText ) {
+        if(memoText){
+            let htmlText = memoText;
+            $log.info( 'Original text :' + htmlText );
+            let wrapped = $( "<div>" + htmlText + "</div>" );
+            wrapped.find( "meta" ).remove();
+            wrapped.find( "title" ).remove();
+            memoText = wrapped.html();
+            $log.info( 'Modified text with Head and Body removed :' + memoText );
+            return memoText;
+        }
+        else{
+            return memoText;
+        }
     }
 
 

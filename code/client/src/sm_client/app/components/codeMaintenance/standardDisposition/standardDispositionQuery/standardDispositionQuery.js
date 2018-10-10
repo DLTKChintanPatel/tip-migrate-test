@@ -1,4 +1,4 @@
-// LINT_TAG FA23AF01657F7035CBCAAC90B000D397B56AAA0ACAA210CB89204A623E282FC6
+// LINT_TAG 1B2C01B147818EC1B0DCF2DF92B458B654E03D45EE2F1822D79E3E76BCAAF782
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -15,7 +15,10 @@ let standardDispositionQuery = angular.module('standardDispositionQuery', [
         $stateProvider
             .state('app.codemaintenance.standarddisposition.standarddispositionquery', {
                 url: '/standarddispositionquery',
-                template: '<standarddispositionquery></standarddispositionquery>'
+                template: '<standarddispositionquery></standarddispositionquery>',
+                params: {
+                    accessType: null,
+                },
             });
     })
 .directive('standarddispositionquery', standardDispositionQueryComponent)

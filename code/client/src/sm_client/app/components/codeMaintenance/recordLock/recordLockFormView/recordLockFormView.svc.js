@@ -1,9 +1,13 @@
-// LINT_TAG C86C62DF9D7FCA1BABCCEC5686EC3A83347F7FB3F4161BB1DA5541A44A4AE431
+// LINT_TAG 320120E0537524A2D8FEF14785D8535E4372958C050A12CA8B59AE20EFCFE534
 'use strict';
 
 class RecordLockFormViewService {
     constructor ( dataService ) {
         this.dataService = dataService;
+    }
+
+    saveOrUpdateRecordLock(params) {
+        return this.dataService.saveOrUpdateRecordLock(params).then(result => result.data);
     }
 
     static factory ( dataService ) {

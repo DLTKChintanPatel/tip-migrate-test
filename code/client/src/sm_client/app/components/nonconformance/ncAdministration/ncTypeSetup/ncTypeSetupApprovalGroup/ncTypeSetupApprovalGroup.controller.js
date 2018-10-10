@@ -1,4 +1,4 @@
-// LINT_TAG C004A5D7CCD17ECE2042B1B9F098B0A246FCDF89B5FA8A8C9A3EF016C5E2AAF
+// LINT_TAG 485404B22F77692D5D6B6DF7CA97EE861E91947702F11349CA2324FB4C1F7898
 'use strict';
 import $log from 'hlog';
 import ncTypeSetupController from '../ncTypeSetup.controller';
@@ -6,6 +6,7 @@ import GridController from '../../../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, gridGetRowIndexByKey, gridDeleteRow } from '../../../../grid/grid.controller';
 import { openDispositionCodeFindForm } from '../../../../common/dispositionCodeFindForm/dispositionCodeFindForm.controller';
 import { openLocationFindForm } from '../../../../common/locationFindForm/locationFindForm.controller';
+import { openPersonApprovalGroupModal } from '../../../../common/reassigneeFindForm/reassigneeFindForm.controller';
 
 class ncTypeSetupApprovalGroupController extends ncTypeSetupController {
     constructor(ncTypeSetupApprovalGroupService, dataService, $state, nctypesetupdomain, $stateParams, $q, $scope, $timeout, $compile){
@@ -171,9 +172,9 @@ class ncTypeSetupApprovalGroupController extends ncTypeSetupController {
                         } else {
                             container.append(`${""} `);
                         }
-                        // if (self.domain.ncType.businessUnit == self.userData.businessUnit) {
-                        //     container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right" ng-disabled="vm.isScreenReadOnlyGrid" ng-click="vm.openGridOperationCodeFindForm(${options.rowIndex})"></i>`)(self.scope));
-                        // }
+                        if (self.domain.ncType.businessUnit == self.userData.businessUnit) {
+                            container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right" ng-disabled="vm.isScreenReadOnlyGrid" ng-click="vm.openGridPersonApprovalGroupModal(${options.rowIndex})"></i>`)(self.scope));
+                        }
                     };
                 }
                 if ( col.dataField === 'applyToWa' ) {
@@ -577,6 +578,22 @@ class ncTypeSetupApprovalGroupController extends ncTypeSetupController {
         angular.element("#locationQuery").modal("hide");
         if(selectedRowData && selectedRowData[0].locateCode){
             this.gridDataKey.locateCode = selectedRowData[0].locateCode;
+            this.gridDataKey.isEdited = "T";
+            this.dataChangedInGrid()
+        }
+    }
+
+    openGridPersonApprovalGroupModal(index){
+        if(!this.isScreenReadOnlyGrid){
+            let datagrid = getGridInstance(this.approvalGroupNcTypeListGridContainer);
+            this.gridDataKey = datagrid.getKeyByRowIndex(index);
+            openPersonApprovalGroupModal(this, "NC_TYPE_APPR");
+        }
+    }
+
+    approvalGroupClickOk(apprGroup){
+        if(apprGroup){
+            this.gridDataKey.approvalGroup = apprGroup;
             this.gridDataKey.isEdited = "T";
             this.dataChangedInGrid()
         }

@@ -1,4 +1,4 @@
-// LINT_TAG 6BC26C325DA6821B4966B09B12526CB581FCB71D7077B14E62540C335A95FE1D
+// LINT_TAG DA579ABF0B025B9AA0639F838FB55FA442892961C79EE62E1C58F5C4199CA4DF
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -27,9 +27,6 @@ let standardDisposition = angular.module('standarddisposition', [
             .state('app.codemaintenance.standarddisposition', {
                 abstract: false,
                 url: '/standarddisposition',
-                params: {
-                    accessType: null,
-                },
                 template: '<standarddisposition></standarddisposition>'
             });
     })

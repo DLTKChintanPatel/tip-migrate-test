@@ -1,4 +1,4 @@
-// LINT_TAG BD7227AAE57CDBFC7D09A62FE2AEEB35B1DB3C017B900BEA38331FC270C7B19F
+// LINT_TAG A2111216C71C22A5D749EB514BFB625AC85223B568F956E2E4BC957E391313B4
 'use strict';
 import $log from 'hlog';
 
@@ -13,6 +13,7 @@ class StandardClosureDomain {
         this.newRecord = false;
         this.saveDataDisable = true;
         this.originalGridData = [];
+        this.accessType = "";
     }
 
     createRecord(){

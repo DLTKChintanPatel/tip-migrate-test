@@ -43,7 +43,7 @@
                         <div class="row">
                             <div class="col-md-12">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].COMMODITY_CODE}}">{{vm.vari[0].COMMODITY_CODE}}</label>
-                                <input type="text" class="form-control" ng-model="vm.record.ncCommodity">
+                                <input type="text" class="form-control" ng-model="vm.record.ncCommodity"><span ng-click="vm.openCommodityFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
                         </div>
                         <div class="row">
@@ -61,19 +61,19 @@
                         <div class="row">
                             <div class="col-md-12">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ASSIGNEE_DEPARTMENT_NUMBER}}">{{vm.vari[0].ASSIGNEE_DEPARTMENT_NUMBER}}</label>
-                                <input type="text" class="form-control" ng-model="vm.record.ncDeptResp">
+                                <input type="text" class="form-control" ng-model="vm.record.ncDeptResp"><span ng-click="vm.openDepartmentFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-12">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].RECEIVER_NUMBER}}">{{vm.vari[0].RECEIVER_NUMBER}}</label>
-                                <input type="text" class="form-control" ng-model="vm.record.ncRecNum">
+                                <input type="text" class="form-control" ng-model="vm.record.ncRecNum"><span ng-click="vm.openReceiverFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-12">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PO_NUMBER}}">{{vm.vari[0].PO_NUMBER}}</label>
-                                <input type="text" class="form-control" ng-model="vm.record.ncPo">
+                                <input type="text" class="form-control" ng-model="vm.record.ncPo"><span ng-click="vm.openPoNumberFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
                         </div>
                         <div class="row">
@@ -85,7 +85,7 @@
                         <div class="row">
                             <div class="col-md-12">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SUPPLIER}}">{{vm.vari[0].SUPPLIER}}</label>
-                                <input type="text" class="form-control" ng-model="vm.record.ncSupplier">
+                                <input type="text" class="form-control" ng-model="vm.record.ncSupplier"><span ng-click="vm.openSupplierFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
                         </div>
                         <div class="row">
@@ -97,13 +97,13 @@
                         <div class="row">
                             <div class="col-md-12">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CUSTOMER}}">{{vm.vari[0].CUSTOMER}}</label>
-                                <input type="text" class="form-control" ng-model="vm.record.customerNumber">
+                                <input type="text" class="form-control" ng-model="vm.record.customerNumber"><span ng-click="vm.openCustomerFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-12">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].OPERATION}}">{{vm.vari[0].OPERATION}}</label>
-                                <input type="text" class="form-control" ng-model="vm.record.operationCode">
+                                <input type="text" class="form-control" ng-model="vm.record.operationCode"><span ng-click="vm.openOperationFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
                         </div>
                         <div class="row">
@@ -328,19 +328,19 @@
                         <div class="row">
                             <div class="col-md-12">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].WORK_ORDER}}">{{vm.vari[0].WORK_ORDER}}</label>
-                                <input type="text" class="form-control" ng-model="vm.record.workOrder">
+                                <input type="text" class="form-control" ng-model="vm.record.workOrder"><span ng-click="vm.openWorkOrderFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-12">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].WORK_CENTER}}">{{vm.vari[0].WORK_CENTER}}</label>
-                                <input type="text" class="form-control" ng-model="vm.record.workCenter">
+                                <input type="text" class="form-control" ng-model="vm.record.workCenter"><span ng-click="vm.openWorkCenterFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-12">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PROCESS_CODE}}">{{vm.vari[0].PROCESS_CODE}}</label>
-                                <input type="text" class="form-control" ng-model="vm.record.processCode">
+                                <input type="text" class="form-control" ng-model="vm.record.processCode"><span ng-click="vm.openProcessCodeFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
                         </div>
                     </div>
@@ -353,25 +353,25 @@
                         <div class="row">
                             <div class="col-md-12">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DEFECT_CODE}}">{{vm.vari[0].DEFECT_CODE}}</label>
-                                <input type="text" class="form-control" ng-model="vm.record.lineDefectCode">
+                                <input type="text" class="form-control" ng-model="vm.record.lineDefectCode"><span ng-click="vm.openDefectCodeFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-12">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DEFECT_LOCATION}}">{{vm.vari[0].DEFECT_LOCATION}}</label>
-                                <input type="text" class="form-control" ng-model="vm.record.lineDefectLocation">
+                                <input type="text" class="form-control" ng-model="vm.record.lineDefectLocation"><span ng-click="vm.openDefectLocationFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-12">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DISPOSITION_CODE}}">{{vm.vari[0].DISPOSITION_CODE}}</label>
-                                <input type="text" class="form-control" ng-model="vm.record.lineDispositionCode">
+                                <input type="text" class="form-control" ng-model="vm.record.lineDispositionCode"><span ng-click="vm.openDispositionCodeFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-12">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CAUSE_CODE}}">{{vm.vari[0].CAUSE_CODE}}</label>
-                                <input type="text" class="form-control" ng-model="vm.record.lineCauseCode">
+                                <input type="text" class="form-control" ng-model="vm.record.lineCauseCode"><span ng-click="vm.openCauseCodeFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
                         </div>
                         <div class="row">
@@ -406,3 +406,17 @@
 <tipfactoryfindform lang="vm.vari[0]" pagescope="vm"></tipfactoryfindform>
 <tipprojectfindform lang="vm.vari[0]" pagescope="vm"></tipprojectfindform>
 <tipcontractfindform lang="vm.vari[0]" pagescope="vm"></tipcontractfindform>
+<tipcommodityfindform lang="vm.vari[0]" pagescope="vm"></tipcommodityfindform>
+<tipreceiverfindform lang="vm.vari[0]" pagescope="vm"></tipreceiverfindform>
+<tipdepartmentfindform lang="vm.vari[0]" pagescope="vm"></tipdepartmentfindform>
+<tipponumberfindform lang="vm.vari[0]" pagescope="vm"></tipponumberfindform>
+<tipsupplierfindform lang="vm.vari[0]" pagescope="vm"></tipsupplierfindform>
+<tipcustomerfindform lang="vm.vari[0]" pagescope="vm"></tipcustomerfindform>
+<tipoperationfindform lang="vm.vari[0]" pagescope="vm"></tipoperationfindform>
+<tipworkorderfindform lang="vm.vari[0]" pagescope="vm"></tipworkorderfindform>
+<tipworkcenterfindform lang="vm.vari[0]" pagescope="vm"></tipworkcenterfindform>
+<tipprocesscodefindform lang="vm.vari[0]" pagescope="vm"></tipprocesscodefindform>
+<tipdefectcodefindform lang="vm.vari[0]" pagescope="vm"></tipdefectcodefindform>
+<tipdefectlocationfindform lang="vm.vari[0]" pagescope="vm"></tipdefectlocationfindform>
+<tipdispositioncodefindform lang="vm.vari[0]" pagescope="vm"></tipdispositioncodefindform>
+<tipcausecodefindform lang="vm.vari[0]" pagescope="vm"></tipcausecodefindform>

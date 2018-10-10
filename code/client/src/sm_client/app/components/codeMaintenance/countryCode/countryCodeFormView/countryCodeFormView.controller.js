@@ -1,4 +1,4 @@
-// LINT_TAG A218D2509E07ECE739F811621581ED4134726B1307B0C4FD59702A03020306D7
+// LINT_TAG 79F4537C6AB746CCE632F9CF3ABE3357953870D245D6B81A72F7D429E9216D9D
 'use strict';
 import $log from 'hlog';
 import CountryCodeController from '../countryCode.controller'
@@ -55,12 +55,17 @@ class CountryCodeFormViewController extends CountryCodeController {
         this.recordIsEdited();
     }
 
-    duplicationCheck(){
+    validationCheck(){
+        if( !this.record.countryCode ) {
+            this.warningMessage = this.vari[0].ENTER_COUNTRY_CODE;
+            angular.element('#countryCodeForm').modal('show');
+            return true
+        }
         return false;
     }
 
     saveData(){
-        if (this.duplicationCheck()) {
+        if ( this.validationCheck() ) {
             return;
         }
         let params = {
@@ -73,28 +78,29 @@ class CountryCodeFormViewController extends CountryCodeController {
         this.countryCodeFormViewService.saveOrUpdateCountryCode(params).then(data => {
             let self = this;
             if(data.message){
-                this.scope.$emit("SET_WARNING_MESS", data.message);
-                angular.element('#warningMess').modal('show');
+                let message = data.message;
+                this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                angular.element('#countryCodeForm').modal('show');
             } else if (data.gCountryCode){
-                    let countryCodeRecord = data.gCountryCode;
-                    countryCodeRecord.dateModifiedValue = self.dateToFrmtDateDetailed(countryCodeRecord.dateModified);
-                    let index = self.domain.originalGridData.findIndex(item => item.countryCode == countryCodeRecord.countryCode);
-                    if (index != -1) {
-                        self.domain.originalGridData[index] = countryCodeRecord;
-                    } else {
-                        self.domain.originalGridData.push(countryCodeRecord);
-                    }
-
-                    index = self.domain.currentCountryCodeGridResults.findIndex(item => item.countryCode == countryCodeRecord.countryCode);
-                    if (index != -1) {
-                        self.domain.currentCountryCodeGridResults[index] = countryCodeRecord;
-                    } else {
-                        self.domain.currentCountryCodeGridResults.push(countryCodeRecord);
-                    }
-                    self.domain.currentSelectedRecord = countryCodeRecord;
-                    self.changeRecordTo(countryCodeRecord);
-                    this.clearDomainFlags();
+                let countryCodeRecord = data.gCountryCode;
+                countryCodeRecord.dateModifiedValue = self.dateToFrmtDateDetailed(countryCodeRecord.dateModified);
+                let index = self.domain.originalGridData.findIndex(item => item.countryCode == countryCodeRecord.countryCode);
+                if (index != -1) {
+                    self.domain.originalGridData[index] = countryCodeRecord;
+                } else {
+                    self.domain.originalGridData.push(countryCodeRecord);
                 }
+
+                index = self.domain.currentCountryCodeGridResults.findIndex(item => item.countryCode == countryCodeRecord.countryCode);
+                if (index != -1) {
+                    self.domain.currentCountryCodeGridResults[index] = countryCodeRecord;
+                } else {
+                    self.domain.currentCountryCodeGridResults.push(countryCodeRecord);
+                }
+                self.domain.currentSelectedRecord = countryCodeRecord;
+                self.changeRecordTo(countryCodeRecord);
+                this.clearDomainFlags();
+            }
         });
     }
 }

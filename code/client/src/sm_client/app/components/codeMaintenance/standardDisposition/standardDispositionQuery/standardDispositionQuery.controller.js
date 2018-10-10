@@ -1,4 +1,4 @@
-// LINT_TAG 2D51BE1A33BF307A563B32AAC5F850EB24163C88469576E57F65F5FF367D9F39
+// LINT_TAG 52E5F38D5B5CCA224AAF8C58897FAAAD1C417DF1097432B0F6059BEED29643FA
 'use strict';
 import $log from 'hlog';
 import StandardDispositionController from '../standardDisposition.controller'
@@ -18,6 +18,16 @@ class StandardDispositionQueryController extends StandardDispositionController {
         $scope.$on( 'RECORD_CHANGED', function ( ) {
             $log.info( 'recordChanged' );
         } );
+
+        if($stateParams && $stateParams.accessType){
+            this.domain.accessType = $stateParams.accessType
+        }
+
+        if(this.domain.accessType == "E"){
+            this.domain.viewOnly = false;
+        }else{
+            this.domain.viewOnly = true;
+        }
 
     } 
 
