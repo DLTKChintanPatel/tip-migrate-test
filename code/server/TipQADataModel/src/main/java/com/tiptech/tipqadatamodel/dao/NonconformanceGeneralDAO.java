@@ -1,4 +1,4 @@
-// LINT_TAG 6A337CCE31A50A16A5EFEA38F2B0164D217F35CE7958299D28914B051D8FF691
+// LINT_TAG 14272D9CE817D556D4AA08CFF57391BA7CDDD4574A58A698105FC70F1806EFC4
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAgeHours;
@@ -830,10 +830,10 @@ public class NonconformanceGeneralDAO extends BaseDAO {
 
     }
 
-    public List<NcGeneralProjectDataDTO> getProjectList(String project, String contract, String priorityRating, List<String> businessUnits) {
+    public List<NcGeneralProjectDataDTO> getProjectList(String project, String contract, String priorityRating, String projectDesc, List<String> businessUnits) {
         List<NcGeneralProjectDataDTO> response = new ArrayList<>();
         StringBuilder sql = new StringBuilder(512);
-        sql.append(" SELECT DISTINCT PROJECT, CONTRACT, PRIORITY_RATING,  BUSINESS_UNIT \n");
+        sql.append(" SELECT DISTINCT PROJECT, CONTRACT, PRIORITY_RATING, PROJECT_DESC,  BUSINESS_UNIT \n");
         sql.append(" FROM G_CONTRACT WHERE 1=1 \n");
         if (!StringHelper.isNullorEmpty(project)) {
             if (project.contains("%") || project.contains(" ")) {
@@ -858,6 +858,13 @@ public class NonconformanceGeneralDAO extends BaseDAO {
                 sql.append(" AND PRIORITY_RATING = :priorityRating \n");
             }
         }
+        if (!StringHelper.isNullorEmpty(projectDesc)) {
+            if (projectDesc.contains("%") || projectDesc.contains(" ")) {
+                sql.append(" AND PROJECT_DESC LIKE :projectDesc \n");
+            } else {
+                sql.append(" AND PROJECT_DESC = :projectDesc \n");
+            }
+        }
         sql.append(" AND (BUSINESS_UNIT IN :businessUnit) \n");
         sql.append(" AND (R_STATUS = 'A') \n");
         sql.append(" ORDER BY PROJECT \n");
@@ -880,7 +887,8 @@ public class NonconformanceGeneralDAO extends BaseDAO {
             temp.setProject((String) item[0]);
             temp.setContract((String) item[1]);
             temp.setPriorityRating((String) item[2]);
-            temp.setBusinessUnit((String) item[3]);
+            temp.setProjectDesc((String) item[3]);
+            temp.setBusinessUnit((String) item[4]);
             response.add(temp);
         }
         return response;
