@@ -1,4 +1,4 @@
-// LINT_TAG F539DC2BB8E5D4AC35C96D9F4BF87EADCC10C4249E3DFA7A7374E0CB190CFC58
+// LINT_TAG B3485238C4688C9EB0F4E45C021E5A84BDB66146C2AA33B169B418DBE9DFC1D0
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -149,9 +149,9 @@ class NonconformanceController extends ComponentController {
         }
     }
 
-    navigateToIdentification ( params ) {
+    navigateToIdentification ( params, reload ) {
         // this.$state.go('app.nonconformance.ncidentification', params);
-        this.navigateToPage( 'ncidentification', params );
+        this.navigateToPage( 'ncidentification', params, reload );
     }
 
     objectIsEmpty ( obj ) {
@@ -784,7 +784,7 @@ class NonconformanceController extends ComponentController {
             }
             if ( pass ) {
                 this.domain.setNcType( ncType );
-                this.navigateToIdentification();
+                this.navigateToIdentification( null, true);
             }
         }
     }
