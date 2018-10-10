@@ -1,4 +1,4 @@
-// LINT_TAG 5880F94F59BDD0A290D72CDCE805D5DCD45BF51F5692358A3DC3B9AC628D9CA8
+// LINT_TAG 296F7B89A3F7239981F42D71722AA28EAAB7383ADFB6FB40BFD689861BE8C87
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -467,27 +467,29 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $scope, $http, $
     };
 
     this.getFiles = function ( settings ) {
-        var request = {};
+        if( settings ) {
+            var request = {};
 
-        request.moduleType = settings.moduleType;
-        request.businessUnit = settings.businessUnit;
-        request.attachmentGrp = settings.attachmentGrp;
-        request.rStatus = "A";
-        request.atSn = 0;
-        request.atRev = 0;
-        //rjs: attachmentGrpList for concatenated views is view only
-        if(settings.attachmentGrpList){
-            request.attachmentGrpList = settings.attachmentGrpList;
+            request.moduleType = settings.moduleType;
+            request.businessUnit = settings.businessUnit;
+            request.attachmentGrp = settings.attachmentGrp;
+            request.rStatus = "A";
+            request.atSn = 0;
+            request.atRev = 0;
+            //rjs: attachmentGrpList for concatenated views is view only
+            if(settings.attachmentGrpList){
+                request.attachmentGrpList = settings.attachmentGrpList;
+            }
+            var jsonData = JSON.stringify( request );
+            var url = API_BASE_URL + "getAttachmentList";
+    
+            $http.put( url, jsonData )
+                .then( function ( response ) {
+                    thisScope.attachments = response.data;
+                    enableDisableInsertTab();
+                    // $scope.response = response.data;
+                }, function ( response ) { } );
         }
-        var jsonData = JSON.stringify( request );
-        var url = API_BASE_URL + "getAttachmentList";
-
-        $http.put( url, jsonData )
-            .then( function ( response ) {
-                thisScope.attachments = response.data;
-				enableDisableInsertTab();
-                // $scope.response = response.data;
-            }, function ( response ) { } );
     };
 
     thisScope.selectDmTemplateFind = function ( row ) {

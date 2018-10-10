@@ -1,4 +1,4 @@
-// LINT_TAG C5D4CEE280E1D36A1FA1256DF2AE4D4480C739A1C4B6BE8261E6972ED44F8C1D
+// LINT_TAG 9971FAB04AEE2E107DDB1B253EE314C804A85E99E4254F2E74AC892D7CA7647E
 'use strict';
 import $log from 'hlog';
 import StandardClosureController from '../standardClosure.controller'
@@ -18,6 +18,16 @@ class StandardClosureQueryController extends StandardClosureController {
         $scope.$on( 'RECORD_CHANGED', function ( ) {
             $log.info( 'recordChanged' );
         } );
+
+        if($stateParams && $stateParams.accessType){
+            this.domain.accessType = $stateParams.accessType
+        }
+
+        if(this.domain.accessType == "E"){
+            this.domain.viewOnly = false;
+        }else{
+            this.domain.viewOnly = true;
+        }
 
     } 
 

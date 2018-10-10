@@ -1,4 +1,4 @@
-// LINT_TAG FB3E24392B790B0B6FE15081060EA8C07642360A13E1F54DDD3CB7054BC085A2
+// LINT_TAG FE9E481C19EC12654287A8E1F43F3CFF446C5B06B0B8CCC2241562134A238122
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -15,7 +15,10 @@ let standardClosureQuery = angular.module('standardClosureQuery', [
         $stateProvider
             .state('app.codemaintenance.standardclosure.standardclosurequery', {
                 url: '/standardclosurequery',
-                template: '<standardclosurequery></standardclosurequery>'
+                template: '<standardclosurequery></standardclosurequery>',
+                params: {
+                    accessType: null,
+                },
             });
     })
 .directive('standardclosurequery', standardClosureQueryComponent)

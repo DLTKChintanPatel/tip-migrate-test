@@ -1,4 +1,4 @@
-// LINT_TAG 9431EE6DD87C9B960F85F17281CD483D6E25AACAF1D06D7D4100705995C7CD07
+// LINT_TAG 8FE9A5AFBE7168C890145E23CB113BC738532ED9A3B487C6ABC5323FD2B181BD
 'use strict';
 
 class RecordLockListService {
@@ -26,11 +26,8 @@ class RecordLockListService {
             },
             {
                 alignment: 'center',
-                dataField: 'lockDate',
-                caption: lang.DATE_LOCKED,
-                calculateCellValue: function (data) {
-                    return self.dateToFrmtDate(data.lockDate);
-                }
+                dataField: 'lockDateValue',
+                caption: lang.DATE_LOCKED
             },
             {
                 alignment: 'center',
@@ -57,31 +54,8 @@ class RecordLockListService {
         return columns;
     }
 
-    dateToFrmtDate(dateObj) {
-        if ( dateObj ) {
-            let date = new Date( dateObj );
-            let str = "" + ( date.getMonth() + 1 );
-            let pad = "00";
-            let month = pad.substring( 0, pad.length - str.length ) + str;
-            str = "" + date.getDate();
-            let day = pad.substring( 0, pad.length - str.length ) + str;
-            pad = "0000";
-            str = "" + date.getFullYear();
-            let year = pad.substring( 0, pad.length - str.length ) + str;
-            pad = "00";
-            str = "" + date.getHours();
-            let hours = pad.substring( 0, pad.length - str.length ) + str;
-            str = "" + date.getMinutes();
-            let minutes = pad.substring( 0, pad.length - str.length ) + str;
-            str = "" + date.getSeconds();
-            let seconds = pad.substring( 0, pad.length - str.length ) + str;
-            let amOrPm = hours >= 12 ? ' pm' : ' am';
-
-            let frmtDate = ( month + '/' + day + '/' + year + " " + hours + ":" + minutes + ":" + seconds + amOrPm);
-            return frmtDate;
-        } else {
-            return null;
-        }
+    unlockRecordLocks(params) {
+        return this.dataService.unlockRecordLocks(params).then(result => result.data);
     }
 
     static factory(dataService) {

@@ -7,67 +7,78 @@
                     <div class="row">
                         <div class="col-sm-8 col-md-8 col-lg-8"> 
                             <div class="tipitem margin-betn-divs">
-                                <p>{{vm.vari[0].DATA_EXISTS}}</p>
                                 <div class="row">
-                                    <div class="col-sm-6 col-md-6">
+                                    <div class="col-sm-5 col-md-5">
+                                    </div>
+                                    <div class="col-sm-3 col-md-3">
+                                        <label>{{vm.vari[0].IF_DATA_EXISTS}}</label>
+                                    </div>
+                                    <div class="col-sm-4 col-md-4">
+                                        <label>{{vm.vari[0].IF_NO_DATA_EXISTS}}</label>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-sm-5 col-md-5">
                                         <label>{{vm.vari[0].SHOW_CREATE_PRE}}</label>
                                     </div>
-                                    <div class="col-sm-6 col-md-6">
+                                    <div class="col-sm-3 col-md-3">
                                         <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()" ng-model="vm.record.showCreatePre"/>
-                                        <label>{{vm.vari[0].YES}}</label>
+                                    </div>
+                                    <div class="col-sm-4 col-md-4">
                                     </div>
                                 </div>
                                 <div class="row">
-                                    <div class="col-sm-6 col-md-6">
+                                    <div class="col-sm-5 col-md-5">
                                         <label>{{vm.vari[0].SHOW_CAUSE}}</label>
                                     </div>
-                                    <div class="col-sm-6 col-md-6">
+                                    <div class="col-sm-3 col-md-3">
                                         <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.changeShowCa()" ng-model="vm.record.showCauseCa"/>
-                                        <label>{{vm.vari[0].YES}}</label>
+                                    </div>
+                                    <div class="col-sm-4 col-md-4">
                                         <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.record.showCauseCa == 'T'" ng-change="vm.domain.recordIsEdited()" ng-model="vm.record.showBlankWca"/>
-                                        <label>{{vm.vari[0].NO}}</label>
                                     </div>
                                 </div>
                                 <div class="row">
-                                    <div class="col-sm-6 col-md-6">
+                                    <div class="col-sm-5 col-md-5">
                                         <label>{{vm.vari[0].SHOW_DISPOSITION}}</label>
                                     </div>
-                                    <div class="col-sm-6 col-md-6">
+                                    <div class="col-sm-3 col-md-3">
                                         <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.showDisp()" ng-model="vm.record.showDisposition"/>
-                                        <label>{{vm.vari[0].YES}}</label>
+                                    </div>
+                                    <div class="col-sm-4 col-md-4">
                                         <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.record.showDisposition == 'T'" ng-change="vm.domain.recordIsEdited()" ng-model="vm.record.showBlankWd"/>
-                                        <label>{{vm.vari[0].NO}}</label>
                                     </div>
                                 </div>
                                 <div class="row">
-                                    <div class="col-sm-6 col-md-6">
+                                    <div class="col-sm-5 col-md-5">
                                         <label>{{vm.vari[0].SHOW_APPROVALS}}</label>
                                     </div>
-                                    <div class="col-sm-6 col-md-6">
+                                    <div class="col-sm-3 col-md-3">
                                         <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.showApp()" ng-model="vm.record.showApprovals"/>
-                                        <label>{{vm.vari[0].YES}}</label>
+                                    </div>
+                                    <div class="col-sm-4 col-md-4">
                                         <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.record.showApprovals == 'T'" ng-change="vm.domain.recordIsEdited()" ng-model="vm.record.showBlankWa"/>
-                                        <label>{{vm.vari[0].NO}}</label>
                                     </div>
                                 </div>
                                 <div class="row">
-                                    <div class="col-sm-6 col-md-6">
+                                    <div class="col-sm-5 col-md-5">
                                         <label>{{vm.vari[0].SHOW_CLOSURE}}</label>
                                     </div>
-                                    <div class="col-sm-6 col-md-6">
+                                    <div class="col-sm-3 col-md-3">
                                         <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.showClose()" ng-model="vm.record.showClosure"/>
-                                        <label>{{vm.vari[0].YES}}</label>
+                                    </div>
+                                    <div class="col-sm-4 col-md-4">
                                         <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.record.showClosure == 'T'" ng-change="vm.domain.recordIsEdited()" ng-model="vm.record.showBlankWcl"/>
-                                        <label>{{vm.vari[0].NO}}</label>
                                     </div>
                                 </div>
                                 <div class="row">
-                                    <div class="col-sm-6 col-md-6">
+                                    <div class="col-sm-5 col-md-5">
                                         <label>{{vm.vari[0].SHOW_ACTION_HISTORY}}</label>
                                     </div>
-                                    <div class="col-sm-6 col-md-6">
+                                    <div class="col-sm-3 col-md-3">
                                         <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()" ng-model="vm.record.showActionHist"/>
-                                        <label>{{vm.vari[0].YES}}</label>
+                                    </div>
+                                    <div class="col-sm-4 col-md-4">
                                     </div>
                                 </div>
                             </div>
@@ -204,7 +215,7 @@
                         </div>
                         <div class="col-md-10">
                             <label>{{vm.vari[0].AUTHOR}}</label>
-                            <input type="text" maxlength="255" class="form-control uppercase" ng-model="vm.record.author" ng-change="vm.domain.recordIsEdited()">
+                            <input type="text" maxlength="255" class="form-control" ng-model="vm.record.author" ng-change="vm.domain.recordIsEdited()">
                         </div>
                     </div>
                     <div class="row">
@@ -214,7 +225,7 @@
                         </div>
                         <div class="col-md-10">
                             <label>{{vm.vari[0].SHOW_AUTHORS_TITLE}}</label>
-                            <input type="text" maxlength="255" class="form-control uppercase" ng-model="vm.record.authTitle" ng-change="vm.domain.recordIsEdited()">
+                            <input type="text" maxlength="255" class="form-control" ng-model="vm.record.authTitle" ng-change="vm.domain.recordIsEdited()">
                         </div>
                     </div>
                 </div>

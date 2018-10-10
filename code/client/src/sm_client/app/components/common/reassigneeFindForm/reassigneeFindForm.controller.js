@@ -1,4 +1,4 @@
-// LINT_TAG A5F3526D05998B0D4B09BC72783B38293FD0F73B7F954BEB2E3C3F6A39180FA4
+// LINT_TAG C556A0A577A35FD3F467183985DD09CD853C4FD3F3BF21372E5261FC4ECFB0AD
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -348,7 +348,11 @@ class ReassigneeFindFormController{
                 else if(fromModuleScreen == "NC_APPROVALS"){
                     parentScope.createNCApprovalGroup(this.newWhoResp);
                 }
-            } else {
+            } else if(fromModuleScreen == "NC_TYPE_APPR") {
+                angular.element('#findAssigneeModel').modal('hide');
+                parentScope.approvalGroupClickOk(this.newWhoResp);
+            } 
+            else {
                 if(this.newWhoResp){
                     this.isNewAssigneeValid = true;
                     angular.element('#findAssigneeModel').modal('hide');

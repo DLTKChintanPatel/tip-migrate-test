@@ -1,4 +1,4 @@
-// LINT_TAG A29031DEE267BEB5EC2A692C88BF8FF322FD575C2100E74F839B321A6F169B38
+// LINT_TAG FFDF7BCD210536F32A057DC8887F33574F864703CF55256E5F8039CE5815284A
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -28,7 +28,8 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
         if ( this.$state.current.name.includes('nctypesetupuiconfig') ) {
             this.isFromNcUIConfig = true;
             this.domain.clear();
-            this.domain.setNcType( nctypesetupdomain.ncType );
+            this.nctypesetupdomain = nctypesetupdomain;
+            this.domain.setNcType( this.nctypesetupdomain.ncType );
         }
         this.defaultContacts = [];
         this.hasDependency = true;
@@ -106,6 +107,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
         this.sortableOptionsAdminDrawerView = {
             "connectWith": '#NCCauseParentId .tipitem',
             'ui-floating': true,
+            "helper": 'clone',
             "stop":        () => {
                 this.NCDrawerView.map( function ( i ) {
                     return i.id;
@@ -115,6 +117,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
         this.sortableOptionsGeneralView = {
             "connectWith": '#NCCauseParentId .tipitem',
             'ui-floating': true,
+            "helper": 'clone',
             "stop":        () => {
                 this.generalView.map( function ( i ) {
                     return i.id;
@@ -262,7 +265,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
                 "isLockIconVisible":        false,
                 "isRequiredIconVisible":    false,
                 "isLookupIconVisible":      false,
-                "isNallIconVisible":        true,
+                "isNullIconVisible":        true,
                 "isValidationIconVisible":  false
             },
             {
@@ -953,28 +956,34 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
 
     /** Save UI layout configuration into the database */
     saveConfiguration () {
-        this.updateRecordsToElementsRelation();
-        let NCDrawerView = this.getViewWithoutDataSources( this.NCDrawerView );
-        let generalView = this.getViewWithoutDataSources( this.generalView );
+        //First save NC Type then use new revision of NC type to go with UI layout
+        //TODO: Need to find a way to save UI layout for all the screen at once so it increment only revision by 1
+        this.saveNcType().then( success => {
+            if(success) {
+                this.updateRecordsToElementsRelation();
+                let NCDrawerView = this.getViewWithoutDataSources( this.NCDrawerView );
+                let generalView = this.getViewWithoutDataSources( this.generalView );
 
-        let uiLayout = { "adminDrawerView": NCDrawerView, "generalView": generalView };
-        let uiLayoutString = angular.toJson( uiLayout ); //Angular toJson strips out any $$ properties.
+                let uiLayout = { "adminDrawerView": NCDrawerView, "generalView": generalView };
+                let uiLayoutString = angular.toJson( uiLayout ); //Angular toJson strips out any $$ properties.
 
-        let params = {
-            "loginId":      this.userData.loginId,
-            "screenName":   this.name,
-            "typeCode":     this.ncType.typeCode,
-            "typeRev":      this.ncType.typeRev,
-            "businessUnit": this.userData.businessUnit,
-            "layoutObject": uiLayoutString
-        };
-        $log.info( "UI Layout save obj:", params );
-        super.saveUILayout( params ).then( result => {
-            if ( result.message ) {
-                this.warningMessage = this.warningMessage = this.vari[0].ERROR_SAVING_UI_LAYOUT + result.message;
-                angular.element( '#warningMessNcCause' ).modal( 'show' );
+                let params = {
+                    "loginId":      this.userData.loginId,
+                    "screenName":   this.name,
+                    "typeCode":     this.ncType.typeCode,
+                    "typeRev":      this.ncType.typeRev,
+                    "businessUnit": this.userData.businessUnit,
+                    "layoutObject": uiLayoutString
+                };
+                $log.info( "UI Layout save obj:", params );
+                super.saveUILayout( params ).then( result => {
+                    if ( result.message ) {
+                        this.warningMessage = this.warningMessage = this.vari[0].ERROR_SAVING_UI_LAYOUT + result.message;
+                        angular.element( '#warningMessNcCause' ).modal( 'show' );
+                    }
+                } );
             }
-        } );
+        });
     }
 
     openTaskPlanning () {

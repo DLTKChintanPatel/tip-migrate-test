@@ -1,4 +1,4 @@
-// LINT_TAG 4FF4625F96065B8DE60079633599954010B4603339C24D5EAFA262FDA091E760
+// LINT_TAG EEDCCED6FA8BFFEB64B43F4086588295DE0EC43FA694D7AF6B90DB5278C7E41D
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -27,9 +27,6 @@ let standardClosure = angular.module('standardclosure', [
             .state('app.codemaintenance.standardclosure', {
                 abstract: false,
                 url: '/standardclosure',
-                params: {
-                    accessType: null,
-                },
                 template: '<standardclosure></standardclosure>'
             });
     })

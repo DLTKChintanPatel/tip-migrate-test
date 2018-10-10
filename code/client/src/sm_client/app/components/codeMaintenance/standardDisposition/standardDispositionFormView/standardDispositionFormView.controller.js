@@ -1,4 +1,4 @@
-// LINT_TAG 42B7B306733FC9CE8216C149A536AAB9E4723A411ADB2B2D6EA01DD3BEC4D2F1
+// LINT_TAG 77FC570AD23DC228EF7BB530D054DC55A0941AC082D71D37E5BB8E0F6105EDEE
 'use strict';
 import $log from 'hlog';
 import StandardDispositionController from '../standardDisposition.controller'
@@ -88,9 +88,11 @@ class StandardDispositionFormViewController extends StandardDispositionControlle
                 attachmentGrpTemplate: 0,
             }
             $( "#standardDispositionMemo" ).prop('contenteditable', true );
+            self.standardDispositionAttachSettings.attachmentGrp = 0;
+            self.dispositionDmAttachSettings.attachmentGrp = 0;
             self.memoTextEdited = false;
             self.memoText = "";
-            self.resetAttach();
+            // self.resetAttach();
         } );
         $scope.$on( 'DELETE_DATA', function ( ) {
             self.recordChange();
