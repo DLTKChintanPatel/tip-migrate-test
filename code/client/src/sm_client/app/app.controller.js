@@ -1,4 +1,4 @@
-// LINT_TAG 555634AD7E017D840F1B41B6E19C2D87072B87E5D525CDCC58A5CB1C51905788
+// LINT_TAG 9AD9E04A91EB0F52A80420888C69E4547B250965D89388D350A5B9ABD407F764
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2710,7 +2710,7 @@ class AppController extends ComponentController {
                             "li": [{
                                 "name": "Record Lock",
                                 "url": "app.codemaintenance.recordlock.recordlockquery",
-                                "isVisible": true
+                                "isVisible": this.userCanViewPage('ACfrmGLockFile326')
                             }]
                             },
                             {

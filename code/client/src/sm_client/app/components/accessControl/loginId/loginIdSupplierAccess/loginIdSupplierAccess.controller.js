@@ -1,4 +1,4 @@
-// LINT_TAG C558ACB7FA1968C54757C61F49D5562766391EEAF7622DF2A3D47E7A418EACB5
+// LINT_TAG 486EABB0AEA160EE5BD7BC34E21738A6CEFE7257FE794EC4E13FD1E53C5ED747
 'use strict';
 import $log from 'hlog';
 import LoginIdController from '../loginId.controller';
@@ -53,6 +53,8 @@ class loginIdSupplierAccessController extends LoginIdController {
         });
 
         $scope.$on('LOGIN_ID_SAVE_CHANGES', this.handleChanges.bind(this));
+
+        $scope.$on('CANCEL_EDIT_MODE', this.cancelEditMode.bind(this));
 
         this.mapSource = new DevExpress.data.DataSource({
             store: this.loginIdSupplierAccessGridData.slice(),
@@ -425,7 +427,32 @@ class loginIdSupplierAccessController extends LoginIdController {
         const supplierAccessPromises = [];
 
         if (this.domain.newSupplierAccessList && this.domain.newSupplierAccessList.length) {
-            const supplierAccessSavePromise = this.loginIdSupplierAccessService.addSupplierAccess(this.domain.newSupplierAccessList);
+            const {areAllNewItems, defaultItem} = this.loginIdSupplierAccessGridData.reduce((result, item) => {
+                result.areAllNewItems = result.areAllNewItems && item.new;
+                if (item.isDefault === 'T') {
+                    result.defaultItem = item;
+                }
+                return result;
+            }, {areAllNewItems: true});
+
+            let supplierAccessSavePromise;
+
+            if (this.domain.newSupplierAccessList.length && areAllNewItems) {
+                supplierAccessSavePromise = this.loginIdSupplierAccessService
+                    .addSupplierAccess([defaultItem])
+                    .then(() => this.loginIdSupplierAccessService
+                        .addSupplierAccess(this.domain.newSupplierAccessList.filter(item => {
+                            return item.isDefault !== 'T'
+                        }))
+                    )
+                    .catch(error => {
+                        $log(error);
+                        return Promise.reject(error);
+                    })
+
+            } else {
+                supplierAccessSavePromise = this.loginIdSupplierAccessService.addSupplierAccess(this.domain.newSupplierAccessList);
+            }
             supplierAccessPromises.push(supplierAccessSavePromise);
         }
 
@@ -433,9 +460,6 @@ class loginIdSupplierAccessController extends LoginIdController {
             const supplierAccessDeletePromise = this.loginIdSupplierAccessService.deleteSupplierAccess(this.domain.deletedSupplierAccessList);
             supplierAccessPromises.push(supplierAccessDeletePromise);
         }
-
-        this.domain.newSupplierAccessList = [];
-        this.domain.deletedSupplierAccessList = [];
 
         return Promise
             .all(supplierAccessPromises)
@@ -451,9 +475,19 @@ class loginIdSupplierAccessController extends LoginIdController {
             })
             .then(() => {
                 this.domain.isEditMode = false;
+                this.domain.newSupplierAccessList = [];
+                this.domain.deletedSupplierAccessList = [];
                 this.loadLoginIdSupplierAccess();
             });
 
+    }
+
+    cancelEditMode() {
+        this.domain.newSupplierAccessList = [];
+        this.domain.deletedSupplierAccessList = [];
+        this.domain.isEditMode = false;
+
+        this.loadLoginIdSupplierAccess();
     }
 
 }

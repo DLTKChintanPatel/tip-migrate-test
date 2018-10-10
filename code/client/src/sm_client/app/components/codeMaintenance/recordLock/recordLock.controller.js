@@ -1,4 +1,4 @@
-// LINT_TAG 41C68EBE7EAE0F0FDB3E328C9836DFD8943B63FDAFF43B8D355DF369FCDF9BCC
+// LINT_TAG 61EF588C1DC75C008F8592AFA121939254956474B15C057325356874BE167731
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -12,6 +12,7 @@ class RecordLockController extends ComponentController {
         this.userData = this.dataService.getUser().getUserData();
         this.recordLockService = recordLockService;
         this.vari = this.dataService.returnLanguage();
+        this.readOnly = this.userData.menuAccessMap.ACfrmGLockFile326.accessType == 'E' ? false : true;
         console.log("RecordLock:", this);
         if (!this.vari) {
             this.initLanguage($timeout);
@@ -41,8 +42,6 @@ class RecordLockController extends ComponentController {
     }
 
     prevRecord() {
-        if (this.checkNavigationValidity()) return;
-        
         if (this.domain.currentRecordLockGridResults && this.domain.currentRecordLockGridResults.length > 1 && this.domain.currentRecordIndex > 0) {
             this.domain.currentRecordIndex--;
             this.setRecord(this.domain.currentRecordLockGridResults[this.domain.currentRecordIndex]);
@@ -50,8 +49,6 @@ class RecordLockController extends ComponentController {
     }
 
     nextRecord() {
-        if (this.checkNavigationValidity()) return;
-        
         if (this.domain.currentRecordLockGridResults && this.domain.currentRecordLockGridResults.length > 1 && this.domain.currentRecordIndex < this.domain.currentRecordLockGridResults.length - 1) {
             this.domain.currentRecordIndex++;
             this.setRecord(this.domain.currentRecordLockGridResults[this.domain.currentRecordIndex]);
@@ -59,8 +56,6 @@ class RecordLockController extends ComponentController {
     }
 
     firstRecord() {
-        if (this.checkNavigationValidity()) return;
-        
         if (this.domain.currentRecordLockGridResults && this.domain.currentRecordLockGridResults.length > 1) {
             this.domain.currentRecordIndex = 0;
             this.setRecord(this.domain.currentRecordLockGridResults[this.domain.currentRecordIndex]);
@@ -68,8 +63,6 @@ class RecordLockController extends ComponentController {
     }
 
     lastRecord() {
-        if (this.checkNavigationValidity()) return;
-        
         if (this.domain.currentRecordLockGridResults && this.domain.currentRecordLockGridResults.length > 1) {
             this.domain.currentRecordIndex = this.domain.currentRecordLockGridResults.length - 1;
             this.setRecord(this.domain.currentRecordLockGridResults[this.domain.currentRecordIndex]);
@@ -82,116 +75,95 @@ class RecordLockController extends ComponentController {
     }
 
     openDeleteConfirmModal() {
-        // this.warningMessage = 'Delete Record?';
-        // angular.element("#recordLockWarningDeleteModal").modal('show');
-    }
-
-    reactivateSelectedRecord() {
-        // let params = {
-        //     recordLockRecord: {
-        //         ...this.domain.currentSelectedRecord,
-        //         appliesToDmViewer: this.domain.currentSelectedRecord ? 'T' : 'F',
-        //         rstatus: 'A'
-        //     },
-        //     isNew: false
-        // };
-
-        // this.recordLockService.deleteOrReactivateRecordLockRecord(params).then(data => {
-        //     if (data.message) {
-
-        //     } else {
-        //         this.removeFromGrid();
-        //     }
-        // });
+        this.warningMessage = this.vari[0]['DELETE_RECORD'];
+        angular.element("#recordLockWarningDeleteModal").modal('show');
     }
 
     deleteSelectedRecord() {
-        // let params = {
-        //     recordLockRecord: {
-        //         ...this.domain.currentSelectedRecord,
-        //         appliesToDmViewer: this.domain.currentSelectedRecord ? 'T' : 'F',
-        //         rstatus: 'A'
-        //     },
-        //     isNew: false
-        // };
+        let params = {
+            recordLock: {
+                ...this.domain.currentSelectedRecord
+            }
+        };
 
-        // this.recordLockService.deleteOrReactivateRecordLockRecord(params).then(data => {
-        //     if (data.message) {
-
-        //     } else {
-        //         this.removeFromGrid();
-        //     }
-        // });
+        this.recordLockService.deleteRecordLock(params).then(data => {
+            if (data.message) {
+                this.warningMessage = data.message;
+                angular.element("#recordLockWarningModal").modal('show');
+            } else {
+                this.removeFromGrid();
+                this.Scope.$broadcast('DELETE_DATA');
+            }
+        });
     }
 
     removeFromGrid() {
-        // this.domain.currentRecordLockGridResults.splice(this.domain.currentRecordIndex, 1);
-        // this.domain.originalGridData = this.domain.originalGridData.filter(departmentRecord => !angular.equals(departmentRecord,this.domain.currentSelectedRecord));
-        // if (this.domain.currentRecordLockGridResults.length == 0) {
-        //     this.domain.currentRecordIndex = 0;
-        //     this.domain.currentSelectedRecord = null;
-        // } else if (this.domain.currentRecordIndex == this.domain.currentRecordLockGridResults.length) {
-        //     this.domain.currentRecordIndex--;
-        //     this.setRecord(this.domain.currentRecordLockGridResults[this.domain.currentRecordIndex]);
-        // } else {
-        //     this.setRecord(this.domain.currentRecordLockGridResults[this.domain.currentRecordIndex]);
-        // }
-        // this.Scope.$broadcast('DELETE_RECORD_LOCK_RECORD');
-    }
-
-    createNewRecordLock() {
-        // this.domain.recordEdited = true;
-        // this.domain.newRecord = true;
-        // this.domain.saveDataDisable = false;
-        // this.$state.go('app.codemaintenance.department.departmentformview');
-        // this.Scope.$broadcast('CREATE_RECORD_LOCK_RECORD');
+        this.domain.currentRecordLockGridResults.splice(this.domain.currentRecordIndex, 1);
+        this.domain.originalGridData = this.domain.originalGridData.filter(record => !angular.equals(record, this.domain.currentSelectedRecord));
+        if (this.domain.currentRecordLockGridResults.length == 0) {
+            this.domain.currentRecordIndex = 0;
+            this.domain.currentSelectedRecord = null;
+        } else if (this.domain.currentRecordIndex == this.domain.currentRecordLockGridResults.length) {
+            this.domain.currentRecordIndex--;
+            this.setRecord(this.domain.currentRecordLockGridResults[this.domain.currentRecordIndex]);
+        } else {
+            this.setRecord(this.domain.currentRecordLockGridResults[this.domain.currentRecordIndex]);
+        }
     }
 
     cancelChanges() {
-        // this.clearDomainFlags();
-        // this.Scope.$broadcast('CANCEL_RECORD_LOCK_CHANGES');
+        this.clearDomainFlags();
+        this.Scope.$broadcast('CANCEL_RECORD_LOCK_CHANGES');
     }
 
     clearDomainFlags() {
         this.domain.recordEdited = false;
-        this.domain.newRecord = false;
         this.domain.saveDataDisable = true;
     }
 
     saveChanges() {
-        // this.Scope.$broadcast('SAVE_RECORD_LOCK_CHANGES');
+        this.Scope.$broadcast('SAVE_RECORD_LOCK_CHANGES');
     }
 
     recordIsEdited() {
-        // this.domain.recordEdited = true;
-        // this.domain.saveDataDisable = false;
-    }
-    
-    checkNavigationValidity() {
-        // if (this.domain.newRecord || this.domain.recordEdited) {
-        //     this.openSaveCancelWarningModal();
-        //     return true;
-        // }
-        return false;
+        this.domain.recordEdited = true;
+        this.domain.saveDataDisable = false;
     }
 
-    openSaveCancelWarningModal() {
-        // this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
-        // angular.element('#warningDepartment').modal('show');
-    }
-
-    tabNavigation(tab) {
-        if (this.checkNavigationValidity()) return;
-
-        if (tab == 'query') {
-            this.$state.go('app.codemaintenance.recordlock.recordlockquery');
-        } else if (tab == 'list') {
-            this.$state.go('app.codemaintenance.recordlock.recordlocklist');
-        } else if (tab == 'form') {
-            this.$state.go('app.codemaintenance.recordlock.recordlockformview');
+    checkGoingToStateToSaveModifiedData () {
+        let goingToState = super.getGoingToState();
+        if (goingToState == "app.codemaintenance.recordlock.recordlockformview") {
+            return false;
         }
+        return true;
     }
 
+    cleanup ( eventType, event ) {
+        $log.info( "cleanup eventType =" + eventType );
+        var doLogout = true;
+        switch ( eventType ) {
+            case "stateChange":
+                super.cleanup();
+                $log.info( "goingtostate=", super.getGoingToState() );
+                 if (this.domain.recordEdited && this.checkGoingToStateToSaveModifiedData()) {
+                    event.preventDefault();
+                    this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    angular.element('#recordLockWarningModal').modal( 'show' );
+                }
+                doLogout = false;
+
+                break;
+            case "tip:download":
+                doLogout = false;
+                break;
+            case "unloadHandler":
+            case "tip:logout":
+                $log.info( "unloadHandler" );
+                doLogout = false;
+                break;
+        }
+        return doLogout;
+    }
 }
 
 export default RecordLockController;

@@ -1,4 +1,9 @@
-<div class=" white-bk" style="padding:20px">
+<div id="reporting" class=" white-bk" style="padding:20px">
+    <div class="row">
+        <div class="col-sm-12 equal-margin text-center">
+            <button class="btn" title="Cancel" ng-disabled="!vm.domain.saveDataDisable || vm.readOnly || vm.recordLockGridData.length < 1" ng-click="vm.openUnlockAllWarningModal()">Unlock All</button>     
+        </div>
+    </div>
     <div class="row">
         <div class='col-xs-12'>
             <tipgrid 
@@ -13,6 +18,35 @@
                 deletestate="vm.onGridConfigDeleteClick"
                 pagescope="vm">
             </tipgrid>
+        </div>
+    </div>
+</div>
+
+<!-- Unlock All Warning -->
+<div class="modal" id="unlockAllRecordLockWarningModal" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-body">
+                {{vm.warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-sm btn-primary" data-dismiss="modal" ng-click="vm.unlockAll()">{{vm.vari[0].YES}}</button>
+                <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].NO}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Warning Modal -->
+<div class="modal" id="recordLockListWarningModal" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-body">
+                {{vm.warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].OK}}</button>
+            </div>
         </div>
     </div>
 </div>
