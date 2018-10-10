@@ -1,4 +1,4 @@
-// LINT_TAG 1BB40CC5693782D8AB376B1837A59C83AE7F3D285ADEFE1BE7BC5E0A3B6E0DB
+// LINT_TAG ACAB622D8B791CF5B43C9C3D4A2E6B2528F8515CA17E4FA549F8793FB69B7E0A
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../components.controller';
@@ -14,6 +14,7 @@ class LoginIdController extends ComponentController {
         this.loginIdService = loginIdService;
         this.vari = this.dataService.returnLanguage();
         this.domain.isScreenReadOnly = false;
+        this.domain.cantAddNewLoginId = !(this.userCanEditPage('ACfrmLoginIdSetup318') && this.userCanEditPage('ACtsFormView319') && this.userCanEditPage('ACtsAccessControlPrivileges319') && this.userCanEditPage('ACtsSecurityGroups319'));
 
         if ( !this.vari ) {
             this.initLanguage( $timeout );
@@ -72,7 +73,11 @@ class LoginIdController extends ComponentController {
     }
 
     userCanViewPage(menuItem) {
-        return (!this.objectIsEmpty(this.userData.menuAccessMap[menuItem]) && this.userData.menuAccessMap[menuItem].menuItem != 'N');
+        return (!this.objectIsEmpty(this.userData.menuAccessMap[menuItem]) && this.userData.menuAccessMap[menuItem].accessType != 'N');
+    }
+
+    userCanEditPage(menuItem) {
+        return (!this.objectIsEmpty(this.userData.menuAccessMap[menuItem]) && this.userData.menuAccessMap[menuItem].accessType == 'E');
     }
 
     firstRecord() {

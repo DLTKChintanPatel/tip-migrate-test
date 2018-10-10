@@ -1,4 +1,4 @@
-// LINT_TAG EA62F8FA8E36339E5B9B5A28CAF7EB97B683583CBA7A55275600CEC2B2201175
+// LINT_TAG DC0F7A39370D142A57AAA761151E2133C9FF1D1ECF886930970F7E6FE4D1D67D
 'use strict';
 import $log from 'hlog';
 import LoginIdController from '../loginId.controller';
@@ -147,7 +147,9 @@ class loginIdListController extends LoginIdController {
             this.domain.currentRecordIndex = this.domain.currentLoginIdGridResults.indexOf(e.data);
             this.domain.currentSelectedLoginIdDetail = {};
             this.domain.loginIdCountryCodeGridData = [];
-            this.$state.go("app.accesscontrol.loginid.loginiddetails");
+            if (this.userCanViewPage('ACtsFormView319')) {
+                this.$state.go("app.accesscontrol.loginid.loginiddetails");
+            }
         }
 
         gridConfig.stateStoring = initGridStateStoring(self, self.loginIdListGridContainer, self.loginIdListGenericName);
