@@ -2,12 +2,12 @@
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.util.EnumTypes;
-import com.tiptech.tipqaservices.dto.NcSQMListRequestDTO;
 import com.tiptech.tipqaservices.dto.NcSQMListResponseDTO;
 import com.tiptech.tipqaservices.dto.NonconformanceListRequestDTO;
 import com.tiptech.tipqaservices.dto.NonconformanceListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqaservices.service.NonconformanceListService;
+import java.util.Date;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -58,6 +58,7 @@ public class NonconformanceListController {
     
     @RequestMapping(value = "/nc/queryNCList", method = RequestMethod.PUT)
     public NcSQMListResponseDTO queryListNc(@RequestBody QueryRequestDTO request) {
+        logger.debug("queryListNc start: " + Long.toString(System.currentTimeMillis()));
         NcSQMListResponseDTO response = null;
         try {
             if (request != null && request.validate()) {
@@ -69,6 +70,8 @@ public class NonconformanceListController {
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
+        logger.debug("queryListNc end: " + Long.toString(System.currentTimeMillis()));
+        
         return response;
     }
     

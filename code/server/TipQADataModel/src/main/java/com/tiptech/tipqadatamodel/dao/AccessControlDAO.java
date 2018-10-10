@@ -1,4 +1,4 @@
-// LINT_TAG BEBBC4D52C52750D8361AC230C6D93AC71B741BCDFB27C6E11280D17335A35F3
+// LINT_TAG 47D1302FCC9C685A6E1FBD56C59D1A9CD3C0E85E397D9E35A60CFB97E7BECF61
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcIdSupplierRel;
@@ -711,6 +711,17 @@ public class AccessControlDAO extends BaseDAO {
         return acIds;
     }
     
+    public AcIds getLoginId(String loginid, String loginidAlias) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(AcIds.class);
+        cr.add(Restrictions.or(
+                Restrictions.eq("loginid", loginid),
+                Restrictions.eq("loginidAlias", loginidAlias))
+               );
+        AcIds acIds = (AcIds) cr.uniqueResult();
+        return acIds;
+    }
+    
     public List<GCountryCode> getCountryCodeByLoginId(String loginid) {
         StringBuilder sql = new StringBuilder(2048);
         sql.append("SELECT GCC.* FROM  G_COUNTRY_CODE GCC, AC_ID_COUNTRY_CODE_REL REL")
@@ -785,7 +796,7 @@ public class AccessControlDAO extends BaseDAO {
         return isSuccess;
     }
     
-    public boolean saveOrUpdateAcIdsBum(AcIdsBum acIdsBum, boolean isNew) throws Exception {
+    public boolean saveOrUpdateAcIdsBum(AcIdsBum acIdsBum, boolean isNew, List<AcIdSecgrpRel> securityGroups) throws Exception {
         Transaction transaction = null;
         Session session = sessionFactory.openSession();
         boolean isSuccess = false;
@@ -794,6 +805,17 @@ public class AccessControlDAO extends BaseDAO {
             transaction.setTimeout(1000);
             if (isNew) {
                 session.save(acIdsBum);
+
+                for(AcIdSecgrpRel group : securityGroups){
+                    AcIdSecgrpRelAudit audit = new AcIdSecgrpRelAudit();
+                    PropertyHelper.copyProperties(group, audit, PropertyHelper.getNullPropertyNames(group));
+                    group.setAcIdSecgrpRelPk(0);
+                    audit.setAcIdSecgrpRelAuditPk(0);
+                    audit.setRecordStatus("ADDED");
+                    group.setRecordStatus("ADDED");
+                    session.save(group);
+                    session.save(audit);
+                }
             } else {
                 session.update(acIdsBum);
             }
@@ -1212,7 +1234,7 @@ public class AccessControlDAO extends BaseDAO {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
             for (GContract gContract: gContractList) {
-                gContract.setRStatus(getRStatusValue(allowOrDeny));
+                gContract.setRStatus(allowOrDeny);
                 session.saveOrUpdate(gContract);
             }
             tx.commit();
@@ -1232,20 +1254,9 @@ public class AccessControlDAO extends BaseDAO {
         Criteria criteria = sessionFactory.getCurrentSession().createCriteria(GContract.class);
         criteria
                 .add(Restrictions.in("project", projects))
-                .add(Restrictions.ne("RStatus", getRStatusValue(allowOrDeny)));
+                .add(Restrictions.ne("RStatus", allowOrDeny));
 
         return criteria.list();
-    }
-
-    private String getRStatusValue(String allowOrDeny) throws Exception {
-        switch (allowOrDeny) {
-            case "A":
-                return "A";
-            case "D":
-                return "I";
-            default:
-                throw new IllegalArgumentException();
-        }
     }
     
     public TmWorkShift saveOrUpdateWorkShiftRecord(TmWorkShift record, boolean isNew) throws Exception{

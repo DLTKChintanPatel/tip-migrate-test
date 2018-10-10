@@ -1,4 +1,4 @@
-// LINT_TAG D001CAFA01F26F00302C87AC7CF076D04EEDACD8DE1812C39CD9EF7418E7F7C9
+// LINT_TAG 8303BAF17CA87C65FFEDE357E54A7556FED0B6B7CBE7DB659B5816E87BAE8F58
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -508,7 +508,11 @@ public class CommonCodeMaintService {
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getDepartmentRecord().getBusinessUnit());
         GDepartments departmentForDeptCode = departmentDAO.getDepartmentByDeptNumber(businessUnits, request.getDepartmentRecord().getDeptNumber());
         if(departmentForDeptCode != null && request.isIsNew() == true){
-            response.setMessage("DUPLICATE_RECORD");
+            if(departmentForDeptCode.getRStatus().equals("I")) {
+                response.setMessage("DUPLICATE_INACTIVE_RECORD_EXIST");
+            } else {
+                response.setMessage("DUPLICATE_RECORD");
+            }
         } else {
             GDepartments departmentRecord = departmentDAO.saveOrUpdateDepartmentRecord(request.getDepartmentRecord(), request.isIsNew());
             if(request.isIsNew()){
@@ -539,7 +543,11 @@ public class CommonCodeMaintService {
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getSubscriptionIdentifierRecord().getBusinessUnit());
         GSubscriptionIdent subscriptionIdentForIdent = subscriptionDAO.getSubscriptionIdentifierBySubscriptionIdent(businessUnits, request.getSubscriptionIdentifierRecord().getSubscriptionIdent());
         if(subscriptionIdentForIdent != null && request.isIsNew() == true){
-            response.setMessage("DUPLICATE_RECORD");
+            if(subscriptionIdentForIdent.getRStatus().equals("I")) {
+                response.setMessage("DUPLICATE_INACTIVE_RECORD_EXIST");
+            } else {
+                response.setMessage("DUPLICATE_RECORD");
+            }
         } else {
             GSubscriptionIdent subscriptionIdentifierRecord = subscriptionDAO.saveOrUpdateSubscriptionIdentRecord(request.getSubscriptionIdentifierRecord(), request.isIsNew());
             if(request.isIsNew()){
@@ -570,7 +578,11 @@ public class CommonCodeMaintService {
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getWorkShiftRecord().getBusinessUnit());
         TmWorkShift workShiftForWorkShiftCode = accessControlDAO.getTmWorkShift(request.getWorkShiftRecord().getWorkShift(), businessUnits);
         if(workShiftForWorkShiftCode != null && request.isIsNew() == true){
-            response.setMessage("DUPLICATE_RECORD");
+            if(workShiftForWorkShiftCode.getRStatus().equals("I")) {
+                response.setMessage("DUPLICATE_INACTIVE_RECORD_EXIST");
+            } else {
+                response.setMessage("DUPLICATE_RECORD");
+            }
         } else {
             TmWorkShift workShiftRecord = accessControlDAO.saveOrUpdateWorkShiftRecord(request.getWorkShiftRecord(), request.isIsNew());
             if(request.isIsNew()){
@@ -621,12 +633,21 @@ public class CommonCodeMaintService {
     
     public SaveCountryCodeResponseDTO saveOrUpdateCountryCode(SaveCountryCodeRequestDTO request) throws SQLException {
         SaveCountryCodeResponseDTO response = new SaveCountryCodeResponseDTO();
-        GCountryCode gCountryCodeToSave = request.getgCountryCode();
-        if(gCountryCodeToSave != null) {
-            gCountryCodeToSave.setDateModified(dateUtils.getCurrentDBDate());
-            gCountryCodeToSave.setWhoModified(userInfo.getLoginId());
-            response.setSuccess(countryCodeDAO.saveOrUpdateCountryCode(gCountryCodeToSave, gCountryCodeToSave.getGCountryCodePk() == 0));
-            response.setgCountryCode(gCountryCodeToSave);
+        GCountryCode countryCode = countryCodeDAO.getCountryCode(request.getgCountryCode().getCountryCode());
+        if(countryCode != null && request.getgCountryCode().getGCountryCodePk() == 0){
+            if(countryCode.getRStatus().equals("I")) {
+                response.setMessage("DUPLICATE_INACTIVE_RECORD_EXIST");
+            } else {
+                response.setMessage("DUPLICATE_RECORD");
+            }
+        } else {
+            GCountryCode gCountryCodeToSave = request.getgCountryCode();
+            if(gCountryCodeToSave != null) {
+                gCountryCodeToSave.setDateModified(dateUtils.getCurrentDBDate());
+                gCountryCodeToSave.setWhoModified(userInfo.getLoginId());
+                response.setSuccess(countryCodeDAO.saveOrUpdateCountryCode(gCountryCodeToSave, gCountryCodeToSave.getGCountryCodePk() == 0));
+                response.setgCountryCode(gCountryCodeToSave);
+            }
         }
         return response;
     }
