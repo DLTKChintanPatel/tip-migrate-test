@@ -5437,3 +5437,4 @@ IF_DATA_EXISTS = If Data Exists
 IF_NO_DATA_EXISTS = If No Data Exists
 UNLOCK_ALL_RECORD_LOCK_WARNING = All records in the list will be unlocked. Do you wish to continue?
 LOGINID_MUST_HAVE_AT_LEAST_ONE_SECURITY_GROUP = Login ID Must have at least one security group.
+DUPLICATE_LOGIN_ID_OR_LOGIN_ALIAS = A duplicate Active Login ID or Login Alias already exists in the database. Please re-enter.

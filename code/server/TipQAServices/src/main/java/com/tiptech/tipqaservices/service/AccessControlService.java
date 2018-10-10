@@ -1,4 +1,4 @@
-// LINT_TAG BD7DE214E97BC2773056D543F6C71BA3EBA800293156DF93001901918215A044
+// LINT_TAG D3205FDA1DF4A6A41C253401732D5B7784631169EF4C2519E96F41C7B2305B6C
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -302,10 +302,10 @@ public class AccessControlService {
             
             //Validation
             if(!isNull(acIdsDTO) && acIdsDTO.getAcIdsPk() == 0) {
-                AcIds existingAcIds = accessControlDAO.getLoginId(acIdsDTO.getLoginid());
+                AcIds existingAcIds = accessControlDAO.getLoginId(acIdsDTO.getLoginid(),acIdsDTO.getLoginidAlias());
                 if(!isNull(existingAcIds)) {
                     isValid = false;
-                    errorMessage = "ENTER_VALID_LOGIN_ID";
+                    errorMessage = "DUPLICATE_LOGIN_ID_OR_LOGIN_ALIAS";
                     errorMessage += ":loginiddetails";
                 }
             }
