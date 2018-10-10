@@ -1,4 +1,4 @@
-// LINT_TAG 242A9DA840133ABF63C58D0FDB21AD352B1506A10FED151263852D092A2EEC36
+// LINT_TAG 2C7470895657ACD8230DBEFA8E33F710F0A790CE98EBD4608FD8784C5B124951
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BaseDAO;
@@ -606,7 +606,7 @@ public class NonconformanceGeneralService extends BaseDAO {
         ProcessListResponseDTO response = new ProcessListResponseDTO();
 
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
-        List<NcGeneralProcessDataDTO> processList = nonconformanceGeneralDAO.getProcessList(request.getProcessCode(), businessUnits);
+        List<NcGeneralProcessDataDTO> processList = nonconformanceGeneralDAO.getProcessList(request.getProcessCode(),request.getProcessDesc(), businessUnits);
         response.setProcessList(processList);
 
         return response;

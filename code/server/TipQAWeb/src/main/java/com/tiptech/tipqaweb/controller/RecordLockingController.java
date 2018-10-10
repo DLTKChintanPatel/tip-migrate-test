@@ -1,4 +1,4 @@
-// LINT_TAG 9B0EC133842201CDD87CD00F693035D4C2326CFF753128C87BA7604D644643E0
+// LINT_TAG 814791C6C0D2BEE022A54A150185C15CA173D2EF9026BABBA3D9D51FC18A8E92
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaweb.controller;
 
@@ -7,6 +7,10 @@ import com.tiptech.tipqaservices.dto.RecordLockQueryRequestDTO;
 import com.tiptech.tipqaservices.dto.RecordLockQueryResponseDTO;
 import com.tiptech.tipqaservices.dto.RecordLockingRequestDTO;
 import com.tiptech.tipqaservices.dto.RecordLockingResponseDTO;
+import com.tiptech.tipqaservices.dto.SaveRecordLockRequestDTO;
+import com.tiptech.tipqaservices.dto.SaveRecordLockResponseDTO;
+import com.tiptech.tipqaservices.dto.SuccessDTO;
+import com.tiptech.tipqaservices.dto.UnlockRecordLockRequestDTO;
 import com.tiptech.tipqaservices.service.RecordLockingService;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -71,6 +75,51 @@ public class RecordLockingController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new RecordLockQueryResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/saveOrUpdateRecordLock", method = RequestMethod.PUT)
+    public SaveRecordLockResponseDTO saveOrUpdateRecordLock(@RequestBody SaveRecordLockRequestDTO request) {
+        SaveRecordLockResponseDTO response = null;
+        try {
+            response = recordLockingService.saveOrUpdateRecordLock(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new SaveRecordLockResponseDTO();
+            response.setSuccess(false);
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/deleteRecordLock", method = RequestMethod.PUT)
+    public SaveRecordLockResponseDTO deleteRecordLock(@RequestBody SaveRecordLockRequestDTO request) {
+        SaveRecordLockResponseDTO response = null;
+        try {
+            response = recordLockingService.deleteRecordLock(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new SaveRecordLockResponseDTO();
+            response.setSuccess(false);
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/unlockRecordLocks", method = RequestMethod.PUT)
+    public SuccessDTO unlockRecordLocks(@RequestBody UnlockRecordLockRequestDTO request) {
+        SuccessDTO response = null;
+        try {
+            response = recordLockingService.unlockRecordLocks(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new SuccessDTO();
+            response.setSuccess(false);
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }

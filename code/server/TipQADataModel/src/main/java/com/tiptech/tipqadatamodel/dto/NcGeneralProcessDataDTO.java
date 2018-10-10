@@ -1,4 +1,4 @@
-// LINT_TAG 3169FA407F9C620CF83DBD995C7747DF0BAE35F08D3E16705E82299D082FFFF0
+// LINT_TAG 3D6955BD4F3A5E51178FD33DE59C889F78E48EDBB157123BEEB58D901D8A1C4B
 
 package com.tiptech.tipqadatamodel.dto;
 
@@ -8,6 +8,7 @@ package com.tiptech.tipqadatamodel.dto;
  */
 public class NcGeneralProcessDataDTO {
     private String processCode;
+    private String processDesc;
     private String businessUnit;
 
     public String getProcessCode() {
@@ -18,6 +19,14 @@ public class NcGeneralProcessDataDTO {
         this.processCode = processCode;
     }
 
+    public String getProcessDesc() {
+        return processDesc;
+    }
+
+    public void setProcessDesc(String processDesc) {
+        this.processDesc = processDesc;
+    }
+    
     public String getBusinessUnit() {
         return businessUnit;
     }

@@ -1,4 +1,4 @@
-// LINT_TAG 3532B44CB7C98E3D2EA051EEAAD4F4D1B70CECBD6ED40ED28EA8FE3049EF58AF
+// LINT_TAG 60B77A2C313F37628E8E12B60BA1C7FBA952EC2F135C33A19D807FAAC47DD5F5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -44,8 +44,8 @@ public class CountryCodeDAO {
                 ca.add(Restrictions.eq("countryCode", countryCode));
             }
         }
-        if(!StringHelper.isNullorEmpty(countryCode)){
-            if(countryCode.contains("%") || countryCode.contains("_")){
+        if(!StringHelper.isNullorEmpty(countryName)){
+            if(countryName.contains("%") || countryName.contains("_")){
                 ca.add(Restrictions.like("countryName", countryName));
             }else{
                 ca.add(Restrictions.eq("countryName", countryName));
