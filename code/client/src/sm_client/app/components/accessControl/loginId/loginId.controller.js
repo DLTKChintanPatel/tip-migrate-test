@@ -1,4 +1,4 @@
-// LINT_TAG C2F5403F99313A06FB7A186EBE6A969EEB32658FE0B2469F556D02F3CC23B2F8
+// LINT_TAG A6EED7521D27A15DC2D911BF7EF45C758E84663069E815CA020EED63AC4958A5
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../components.controller';
@@ -14,6 +14,7 @@ class LoginIdController extends ComponentController {
         this.loginIdService = loginIdService;
         this.vari = this.dataService.returnLanguage();
         this.domain.isScreenReadOnly = false;
+        let self = this;
 
         if ( !this.vari ) {
             this.initLanguage( $timeout );
@@ -39,6 +40,10 @@ class LoginIdController extends ComponentController {
         if ( this.userData.menuAccessMap.ACfrmLoginIdSetup318.accessType == "V" ){
             this.domain.isScreenReadOnly = true;
         }
+
+        $scope.$on('BUSINESS_UNIT_CHANGED', function(event,arg){
+            self.userData = self.dataService.getUser().getUserData();
+        });
 
         this.activate();
     }
