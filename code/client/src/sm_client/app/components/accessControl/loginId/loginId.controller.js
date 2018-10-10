@@ -1,4 +1,4 @@
-// LINT_TAG A6EED7521D27A15DC2D911BF7EF45C758E84663069E815CA020EED63AC4958A5
+// LINT_TAG 8F46EFC98E8D36FEF67B93F303B1457E1454EB9BB9E55C79CCC38AFF32AB319A
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../components.controller';
@@ -14,6 +14,7 @@ class LoginIdController extends ComponentController {
         this.loginIdService = loginIdService;
         this.vari = this.dataService.returnLanguage();
         this.domain.isScreenReadOnly = false;
+        this.domain.cantAddNewLoginId = !(this.userCanEditPage('ACfrmLoginIdSetup318') && this.userCanEditPage('ACtsFormView319') && this.userCanEditPage('ACtsAccessControlPrivileges319') && this.userCanEditPage('ACtsSecurityGroups319'));
         let self = this;
 
         if ( !this.vari ) {
@@ -74,6 +75,14 @@ class LoginIdController extends ComponentController {
                 }
             });
         }
+    }
+
+    userCanViewPage(menuItem) {
+        return (!this.objectIsEmpty(this.userData.menuAccessMap[menuItem]) && this.userData.menuAccessMap[menuItem].accessType != 'N');
+    }
+
+    userCanEditPage(menuItem) {
+        return (!this.objectIsEmpty(this.userData.menuAccessMap[menuItem]) && this.userData.menuAccessMap[menuItem].accessType == 'E');
     }
 
     firstRecord() {
