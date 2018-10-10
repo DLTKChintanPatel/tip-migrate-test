@@ -1,4 +1,4 @@
-// LINT_TAG D4CD2BCE67AE9C057C36FCA575E378642CC7BF2E3EE873BB984C6B03AEB2CA3D
+// LINT_TAG F85AB729FF64372EA05C0A6D5C5511B2FB60BB033DFF4272845333676590413B
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -111,6 +111,11 @@ class NcIdentificationController extends NonconformanceController {
         $scope.$on( 'NC_RECORD_CHANGED', function () {
             self.$state.go( self.stateName, {}, { "reload": self.stateName } );
             // self.activate();
+        } );
+
+        $scope.$on( 'RECORD_CHANGED', function () {
+            //Called from UI config tab of NC Type Setup
+            self.$state.go( self.stateName, {}, { "reload": self.stateName } );
         } );
 
         $scope.$on( 'NC_RECORD_SAVE', function () {
@@ -269,6 +274,7 @@ class NcIdentificationController extends NonconformanceController {
 
     /* initUISortingOptions sets the bootstrap ui-sortable options. these allow ui fields to be dragged and dropped. */
     initUISortingOptions () {
+        let self = this;
         this.sortableOptionsNCDrawer = {
             "connectWith": '#NCIdentificationParentId .tipitem',
             'ui-floating': true,
@@ -279,12 +285,19 @@ class NcIdentificationController extends NonconformanceController {
             'ui-floating': true,
             "helper": 'clone',
             "receive":        () => {
-                this.criticalView.map( function ( i ) {
-                    if( i.validationType == 'D' ) {
-                        i.validationType = 'O';
-                    }
-                    return i.id;
-                } )
+                this.receiving = true;
+            },
+            "update": () => {
+                if( this.receiving ) {
+                    this.criticalView.map( function ( i ) {
+                        if( i.validationType == 'D' ) {
+                            i.validationType = 'O';
+                            self.updateNcType( self );
+                        }
+                        return i.id;
+                    } )
+                    this.receiving = false;
+                }
             }
         };
         this.sortableOptionsQuantityView = {
@@ -292,12 +305,19 @@ class NcIdentificationController extends NonconformanceController {
             'ui-floating': true,
             "helper": 'clone',
             "receive":        () => {
-                this.quantityView.map( function ( i ) {
-                    if( i.validationType == 'D' ) {
-                        i.validationType = 'O';
-                    }
-                    return i.id;
-                } )
+                this.receiving = true;
+            },
+            "update": () => {
+                if( this.receiving ) {
+                    this.quantityView.map( function ( i ) {
+                        if( i.validationType == 'D' ) {
+                            i.validationType = 'O';
+                            self.updateNcType( self );
+                        }
+                        return i.id;
+                    } )
+                    this.receiving = false;
+                }
             }
         };
         this.sortableOptionsStandardView = {
@@ -305,12 +325,19 @@ class NcIdentificationController extends NonconformanceController {
             'ui-floating': true,
             "helper": 'clone',
             "receive":        () => {
-                this.standardView.map( function ( i ) {
-                    if( i.validationType == 'D' ) {
-                        i.validationType = 'O';
-                    }
-                    return i.id;
-                } )
+                this.receiving = true;
+            },
+            "update": () => {
+                if( this.receiving ) {
+                    this.standardView.map( function ( i ) {
+                        if( i.validationType == 'D' ) {
+                            i.validationType = 'O';
+                            self.updateNcType( self );
+                        }
+                        return i.id;
+                    } )
+                    this.receiving = false;
+                }
             }
         };
         this.sortableOptionsPartView = {
@@ -318,12 +345,19 @@ class NcIdentificationController extends NonconformanceController {
             'ui-floating': true,
             "helper": 'clone',
             "receive":        () => {
-                this.partView.map( function ( i ) {
-                    if( i.validationType == 'D' ) {
-                        i.validationType = 'O';
-                    }
-                    return i.id;
-                } )
+                this.receiving = true;
+            },
+            "update": () => {
+                if( this.receiving ) {
+                    this.partView.map( function ( i ) {
+                        if( i.validationType == 'D' ) {
+                            i.validationType = 'O';
+                            self.updateNcType( self );
+                        }
+                        return i.id;
+                    } )
+                    this.receiving = false;
+                }
             }
         };
 
@@ -1083,6 +1117,10 @@ class NcIdentificationController extends NonconformanceController {
                 let elmentToMove = angular.copy(this.lookUpUIElementById[element]);
                 delete this.lookUpUIElementById[element];
                 elmentToMove.isVisible = true;
+                this.criticalView = this.criticalView.filter(function(el) { return el.id != element; });
+                this.quantityView = this.quantityView.filter(function(el) { return el.id != element; });
+                this.standardView = this.standardView.filter(function(el) { return el.id != element; });
+                this.partView = this.partView.filter(function(el) { return el.id != element; });
                 this.NCDrawerView.push(elmentToMove);
                 this.lookUpUIElementById[elmentToMove.id] = elmentToMove;
             }
