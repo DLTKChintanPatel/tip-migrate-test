@@ -1,15 +1,21 @@
-// LINT_TAG D3665A68F65263C899F4446FDCBF30120F443014181CF8963643ED96114FC6C6
+// LINT_TAG 6408DFBC1CCA4F958412EC54439294DD263144E3909039CDE02DFF7538991806
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GLockFile;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaUpdate;
+import javax.persistence.criteria.Predicate;
+import javax.persistence.criteria.Root;
 import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
+import org.hibernate.Transaction;
 import org.hibernate.criterion.Restrictions;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -124,5 +130,78 @@ public class RecordLockingDAO extends BaseDAO{
         
         List<GLockFile> gLockFiles = cr.list();
         return gLockFiles;
+    }
+    
+    public boolean saveOrUpdateRecordLock(GLockFile gLockFile, boolean isNew) {
+        Transaction transaction = null;
+        Session session = sessionFactory.openSession();
+        boolean isSuccess = false;
+        try{
+            transaction = session.beginTransaction();
+            transaction.setTimeout(1000);
+            if(isNew) {
+                session.save(gLockFile);
+            } else {
+                session.update(gLockFile);
+            }
+            
+            transaction.commit();
+            session.close();
+            isSuccess = true;
+        } catch(Exception e) {
+            if(transaction != null) {
+                transaction.rollback();
+            }
+            session.close();
+            isSuccess = false;
+            throw e;
+        }
+        
+        return isSuccess;
+    }
+    
+    public boolean deleteRecordLock(GLockFile gLockFile) {
+        Transaction transaction = null;
+        Session session = sessionFactory.openSession();
+        boolean isSuccess = false;
+        try{
+            transaction = session.beginTransaction();
+            transaction.setTimeout(1000);
+            session.delete(gLockFile);
+            transaction.commit();
+            session.close();
+            isSuccess = true;
+        } catch(Exception e) {
+            if(transaction != null) {
+                transaction.rollback();
+            }
+            session.close();
+            isSuccess = false;
+            throw e;
+        }
+        
+        return isSuccess;
+    }
+    
+    public boolean unlockRecordLocks(List<Long> gLockFilePks) {
+        Session session = sessionFactory.getCurrentSession();
+        boolean isSuccess = false;
+        try{
+            CriteriaBuilder builder = session.getCriteriaBuilder();
+            CriteriaUpdate<GLockFile> criteria = builder.createCriteriaUpdate(GLockFile.class);
+            Root<GLockFile> root = criteria.from(GLockFile.class);
+            List<Predicate> predicates = new ArrayList<Predicate>();
+            predicates.add(root.get("GLockFilePk").in(gLockFilePks));
+            criteria.set("recordLocked", "F");
+            criteria.set("lockedForOffline", "F");
+            criteria.where(predicates.toArray(new Predicate[]{}));
+            session.createQuery(criteria).executeUpdate();
+            isSuccess = true;
+        } catch(Exception e) {
+            isSuccess = false;
+            throw e;
+        }
+        
+        return isSuccess;
     }
 }
