@@ -1,4 +1,4 @@
-// LINT_TAG 1853D0D137F94217FF9CF3F4D452AE71B2349392FDD47B3A6DB5BAC72AB0BC0
+// LINT_TAG 641C09ABF5F1BFD4FCC4651710D38D42DBE6B709955E252CBBE1FEC833D02DB6
 'use strict';
 import $log from 'hlog';
 import WorkShiftController from '../workShift.controller'
@@ -62,8 +62,10 @@ class WorkShiftFormViewController extends WorkShiftController {
     }
 
     validationCheck() {
-        if (!this.record.workShift) {
-            return true;
+        if( !this.record.workShift ) {
+            this.warningMessage = this.vari[0].ENTER_WORK_SHIFT;
+            angular.element('#warningWorkShiftForm').modal('show');
+            return true
         }
         return false;
     }
