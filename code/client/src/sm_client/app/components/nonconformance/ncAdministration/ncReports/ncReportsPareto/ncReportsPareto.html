@@ -125,13 +125,13 @@
                         </div>
                         <div class="row">
                             <div class="col-md-12">
-                                <input ng-disabled='true' type="checkbox" ng-model="vm.record.showBlank"/>
-                                <label>{{vm.vari[0].SHOW_BLANK_RECORDS_FOR_CAUSE_DISPOSITION_DEFECT}}</label>
+                                <input type="checkbox" ng-model="vm.record.showBlank"/>
+                                <label>{{vm.vari[0].SHOW_BLANK_RECORDS}}</label>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-12">
-                                <input type="checkbox" ng-model="vm.record.includeInactive"/>
+                                <input ng-disabled='true' type="checkbox" ng-model="vm.record.includeInactive"/>
                                 <label>{{vm.vari[0].INCLUDE_INACTIVE_TYPES}}</label>
                             </div>
                         </div>
@@ -225,13 +225,13 @@
                                 </div>
                                 <div class="row">
                                     <div class="col-md-12">
-                                        <input ng-disabled='true' type="radio" ng-model="vm.record.groupBy" value="causeCode"/>
+                                        <input type="radio" ng-model="vm.record.groupBy" value="causeCode"/>
                                         <label>{{vm.vari[0].CAUSE_CODE }}</label>
                                     </div>
                                 </div>
                                 <div class="row">
                                     <div class="col-md-12">
-                                        <input ng-disabled='true' type="radio" ng-model="vm.record.groupBy" value="dispositionCode"/>
+                                        <input type="radio" ng-model="vm.record.groupBy" value="dispositionCode"/>
                                         <label>{{vm.vari[0].DISPOSITION_CODE }}</label>
                                     </div>
                                 </div>
@@ -251,7 +251,7 @@
                                 </div>
                                 <div class="row">
                                     <div class="col-md-12">
-                                        <input ng-disabled='true' type="radio" ng-model="vm.record.groupBy" value="defectCode"/>
+                                        <input type="radio" ng-model="vm.record.groupBy" value="defectCode"/>
                                         <label>{{vm.vari[0].DEFECT_CODE }}</label>
                                     </div>
                                 </div>
@@ -283,13 +283,13 @@
                                 </div>
                                 <div class="row">
                                     <div class="col-md-12">
-                                        <input ng-disabled='true' type="radio" ng-model="vm.record.groupBy" value="defectLocation"/>
+                                        <input type="radio" ng-model="vm.record.groupBy" value="defectLocation"/>
                                         <label>{{vm.vari[0].DEFECT_LOCATION }}</label>
                                     </div>
                                 </div>
                                 <div class="row">
                                     <div class="col-md-12">
-                                        <input type="radio" ng-model="vm.record.groupBy" value="locationCode"/>
+                                        <input type="radio" rad ng-model="vm.record.groupBy" value="locationCode"/>
                                         <label>{{vm.vari[0].LOCATION_CODE }}</label>
                                     </div>
                                 </div>
