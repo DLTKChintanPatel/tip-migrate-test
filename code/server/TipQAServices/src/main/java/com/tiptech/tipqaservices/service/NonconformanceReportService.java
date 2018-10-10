@@ -589,7 +589,7 @@ public class NonconformanceReportService {
         HashMap<String,String> map = new HashMap<>();
         switch(groupBy){
             case "partNumber":
-                map.put("joinNc", "NC_PN");//nc column that is being used for join
+                map.put("joinNc", "nc.NC_PN");//nc column that is being used for join
                 map.put("groupTable", "G_ITEM_MASTER");//Table that is being joined to
                 map.put("joinGroup", "PART_NUMBER");//column used to join to nc table
                 map.put("groupDesc", "PART_DESC");//description from the joined group
@@ -597,31 +597,31 @@ public class NonconformanceReportService {
                 map.put("columnHeader3", "Description");
                 break;
             case "supplier":
-                map.put("joinNc", "NC_SUPPLIER");
+                map.put("joinNc", "nc.NC_SUPPLIER");
                 map.put("groupTable", "G_VENDOR");
                 map.put("joinGroup", "V_NUMBER");
                 map.put("groupDesc", "V_NAME");
                 map.put("columnHeader2", "Supplier");
                 map.put("columnHeader3", "Description");
                 break;
-            case "causeCode": //TODO
-                map.put("joinNc", "");
-                map.put("groupTable", "");
-                map.put("joinGroup", "");
-                map.put("groupDesc", "");
-                map.put("columnHeader2", "");
+            case "causeCode":
+                map.put("joinNc", "lnd.CAUSE_CODE");
+                map.put("groupTable", "G_CAUSE_CODES");
+                map.put("joinGroup", "CAUSE_CODE");
+                map.put("groupDesc", "CAUSE_LONG_DESC");
+                map.put("columnHeader2", "Cause Code");
                 map.put("columnHeader3", "Description");
                 break;
-            case "dispositionCode": //TODO
-                map.put("joinNc", "");
-                map.put("groupTable", "");
-                map.put("joinGroup", "");
-                map.put("groupDesc", "");
-                map.put("columnHeader2", "");
+            case "dispositionCode": 
+                map.put("joinNc", "lnd.DISPOSITION");
+                map.put("groupTable", "G_DISP_CODES");
+                map.put("joinGroup", "DIS_CODE");
+                map.put("groupDesc", "DIS_LONG_DESC");
+                map.put("columnHeader2", "Disposition Code");
                 map.put("columnHeader3", "Description");
                 break;
             case "ncType":
-                map.put("joinNc", "NC_TYPE");
+                map.put("joinNc", "nc.NC_TYPE");
                 map.put("groupTable", "NC_TYPE");
                 map.put("joinGroup", "TYPE_CODE");
                 map.put("groupDesc", "TYPE_DESC");
@@ -629,23 +629,23 @@ public class NonconformanceReportService {
                 map.put("columnHeader3", "Description");
                 break;
             case "factoryCode":
-                map.put("joinNc", "NC_FACTORY_CODE");
+                map.put("joinNc", "nc.NC_FACTORY_CODE");
                 map.put("groupTable", "G_FACTORY_CODE");
                 map.put("joinGroup", "FACTORY_CODE");
                 map.put("groupDesc", "FACTORY_DESC");
                 map.put("columnHeader2", "Factory Code");
                 map.put("columnHeader3", "Description");
                 break;
-            case "defectCode": // TODO
-                map.put("joinNc", "");
-                map.put("groupTable", "");
-                map.put("joinGroup", "");
-                map.put("groupDesc", "");
+            case "defectCode": 
+                map.put("joinNc", "ln.DEFECT_CODE");
+                map.put("groupTable", "G_DEFECT_CODES");
+                map.put("joinGroup", "DEFECT_CODE");
+                map.put("groupDesc", "DEF_LONG_DESC");
                 map.put("columnHeader2", "Defect Code");
                 map.put("columnHeader3", "Description");
                 break;
             case "project":
-                map.put("joinNc", "NC_PROJECT");
+                map.put("joinNc", "nc.NC_PROJECT");
                 map.put("groupTable", "G_CONTRACT");
                 map.put("joinGroup", "PROJECT");
                 map.put("groupDesc", "PROJECT_DESC");
@@ -653,7 +653,7 @@ public class NonconformanceReportService {
                 map.put("columnHeader3", null);
                 break;
             case "contract":
-                map.put("joinNc", "NC_CONTRACT");
+                map.put("joinNc", "nc.NC_CONTRACT");
                 map.put("groupTable", "G_CONTRACT");
                 map.put("joinGroup", "CONTRACT");
                 map.put("groupDesc", "PROJECT_DESC");
@@ -661,7 +661,7 @@ public class NonconformanceReportService {
                 map.put("columnHeader3", null);
                 break;
             case "workCenter":
-                map.put("joinNc", "WORK_CENTER");
+                map.put("joinNc", "nc.WORK_CENTER");
                 map.put("groupTable", "G_WORK_CENTER");
                 map.put("joinGroup", "WORK_CENTER");
                 map.put("groupDesc", "WC_DESC");
@@ -669,23 +669,23 @@ public class NonconformanceReportService {
                 map.put("columnHeader3", "Description");
                 break;
             case "processCode":
-                map.put("joinNc", "PROCESS_CODE");
+                map.put("joinNc", "nc.PROCESS_CODE");
                 map.put("groupTable", "G_PROCESS_CODE");
                 map.put("joinGroup", "PROCESS_CODE");
                 map.put("groupDesc", "PROCESS_DESC");
                 map.put("columnHeader2", "Process Code");
                 map.put("columnHeader3", "Description");
                 break;
-            case "defectLocation": //todo
-                map.put("joinNc", "");
-                map.put("groupTable", "");
-                map.put("joinGroup", "");
-                map.put("groupDesc", "");
-                map.put("columnHeader2", "");
+            case "defectLocation": 
+                map.put("joinNc", "ln.DEFECT_LOCATION");
+                map.put("groupTable", "G_DEFECT_LOCATION");
+                map.put("joinGroup", "DEFECT_LOCATION");
+                map.put("groupDesc", "DEFECT_LOC_DESC");
+                map.put("columnHeader2", "Defect Location");
                 map.put("columnHeader3", "Description");
                 break;
             case "locationCode":
-                map.put("joinNc", "NC_LOCATION");
+                map.put("joinNc", "nc.NC_LOCATION");
                 map.put("groupTable", "G_LOCATION_CODES");
                 map.put("joinGroup", "LOCATE_CODE");
                 map.put("groupDesc", "LOCATE_CODE_DESC");

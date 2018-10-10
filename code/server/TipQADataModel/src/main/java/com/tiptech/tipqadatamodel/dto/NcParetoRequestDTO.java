@@ -7,13 +7,10 @@ package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.domain.NcType;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.util.Date;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 
 /**
  *
@@ -70,9 +67,8 @@ public class NcParetoRequestDTO extends BaseRequestDTO{
     private String paretoOption;
     private String groupBy;
     
-    private String showBlank;
+    private boolean showBlank;
     private String includeInactive;
-    private String showSql;
     private String dateTo;
     private String dateFrom;
 
@@ -380,13 +376,14 @@ public class NcParetoRequestDTO extends BaseRequestDTO{
         this.groupBy = groupBy;
     }
 
-    public String getShowBlank() {
+    public boolean isShowBlank() {
         return showBlank;
     }
 
-    public void setShowBlank(String showBlank) {
+    public void setShowBlank(boolean showBlank) {
         this.showBlank = showBlank;
     }
+
 
     public String getIncludeInactive() {
         return includeInactive;
@@ -394,14 +391,6 @@ public class NcParetoRequestDTO extends BaseRequestDTO{
 
     public void setIncludeInactive(String includeInactive) {
         this.includeInactive = includeInactive;
-    }
-
-    public String getShowSql() {
-        return showSql;
-    }
-
-    public void setShowSql(String showSql) {
-        this.showSql = showSql;
     }
        
 }

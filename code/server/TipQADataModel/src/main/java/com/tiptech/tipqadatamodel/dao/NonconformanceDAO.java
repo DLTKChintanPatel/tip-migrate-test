@@ -2505,27 +2505,34 @@ public class NonconformanceDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sb = new StringBuilder( 2048 );
         
-        sb.append(" SELECT DISTINCT nc." + joinNc + " as groupRow, COUNT( * ) as groupCount, de." + groupDesc + " as description \n"
+        sb.append(" SELECT DISTINCT " + joinNc + " as groupRow, COUNT( DISTINCT nc.NCSN ) as groupCount, de." + groupDesc + " as description \n"
                 + " FROM NONCONFORM as nc \n"
-                + " LEFT JOIN " + groupTable + " as de ON nc.BUSINESS_UNIT = de.BUSINESS_UNIT and nc." + joinNc + " = de." + joinGroup + " \n" 
                 + " LEFT JOIN NCLINE_D as lnd ON nc.BUSINESS_UNIT = lnd.BUSINESS_UNIT and nc.NCSN = lnd.NCSN \n" 
                 + " LEFT JOIN NCLINE as ln ON nc.BUSINESS_UNIT = ln.BUSINESS_UNIT and nc.NCSN = ln.NCSN \n" 
+                + " LEFT JOIN " + groupTable + " as de ON nc.BUSINESS_UNIT = de.BUSINESS_UNIT and " + joinNc + " = de." + joinGroup + " \n" 
                 + " WHERE nc.BUSINESS_UNIT in :businessUnitList \n" 
+                + " and nc.NC_TYPE in :ncType \n"
                 + " and nc.NC_STATUS in :ncStatus \n");
-      
+        
+        //allow blank groups 
+        if(req.isShowBlank()== false){
+            sb.append("and " + joinNc + " IS NOT NULL \n");
+        }
+ 
         //add in query fields for nonconform table
         sb.append(ncParetoNonconformSelectSql(req));
         
         //add in query fields for line items  
         sb.append(ncParetoNclineSelectSql(req));
         
-        sb.append(" GROUP BY nc." + joinNc + ", de." + groupDesc + " \n" 
+        sb.append(" GROUP BY " + joinNc + ", de." + groupDesc + " \n" 
                 + " HAVING COUNT( * ) > :minPareto \n" 
                 + " ORDER BY groupCount DESC \n" );
 
         NativeQuery query = session.createNativeQuery( sb.toString() );
         query.setParameterList("businessUnitList", businessUnitList);
         query.setParameterList("ncStatus", req.getNcStatus());
+        query.setParameterList("ncType", req.getNcType());
         query.setParameter("minPareto", req.getMinPareto());
         List<Object[]> qlist = query.list();
         
@@ -2545,17 +2552,18 @@ public class NonconformanceDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sb = new StringBuilder( 2048 );
 
-        sb.append(" SELECT nc.NCNUMBER, nc.NC_STATUS, nc.NC_DATE_CREAT, nc.NC_SUMMARY, nc.NCSN \n"
+        sb.append(" SELECT DISTINCT nc.NCNUMBER, nc.NC_STATUS, nc.NC_DATE_CREAT, nc.NC_SUMMARY, nc.NCSN \n"
                 + " FROM NONCONFORM as nc \n"
-                + " LEFT JOIN " + groupTable + " as de ON nc.BUSINESS_UNIT = de.BUSINESS_UNIT and nc." + joinNc + " = de." + joinGroup + " \n"
                 + " LEFT JOIN NCLINE_D as lnd ON nc.BUSINESS_UNIT = lnd.BUSINESS_UNIT and nc.NCSN = lnd.NCSN \n" 
                 + " LEFT JOIN NCLINE as ln ON nc.BUSINESS_UNIT = ln.BUSINESS_UNIT and nc.NCSN = ln.NCSN \n" 
+                + " LEFT JOIN " + groupTable + " as de ON nc.BUSINESS_UNIT = de.BUSINESS_UNIT and " + joinNc + " = de." + joinGroup + " \n"
                 + " WHERE nc.BUSINESS_UNIT in :businessUnitList \n" 
+                + " and nc.NC_TYPE in :ncType \n"
                 + " and nc.NC_STATUS in :ncStatus \n");
         if(group != null){
-           sb.append(" and nc." + joinNc + " = :group \n" );
+           sb.append(" and " + joinNc + " = :group \n" );
         } else {
-            sb.append(" and nc." + joinNc + " IS NULL \n" );
+            sb.append(" and " + joinNc + " IS NULL \n" );
         }
                 
         
@@ -2569,6 +2577,7 @@ public class NonconformanceDAO extends BaseDAO {
         NativeQuery query = session.createNativeQuery( sb.toString() );
         query.setParameterList("businessUnitList", businessUnitList);
         query.setParameterList("ncStatus", req.getNcStatus());
+        query.setParameterList("ncType", req.getNcType());
         if(group != null){
             query.setParameter("group", group);
         }
