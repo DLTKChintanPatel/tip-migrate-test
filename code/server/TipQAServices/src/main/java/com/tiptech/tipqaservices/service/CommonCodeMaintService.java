@@ -1,4 +1,4 @@
-// LINT_TAG D001CAFA01F26F00302C87AC7CF076D04EEDACD8DE1812C39CD9EF7418E7F7C9
+// LINT_TAG 61D2282C28170AE36979E99CA2BEE64045B9A2AF772F5EB6EC2DE560358EB1D4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -23,6 +23,7 @@ import com.tiptech.tipqadatamodel.dao.ProgramDAO;
 import com.tiptech.tipqadatamodel.dao.StandardClosureDAO;
 import com.tiptech.tipqadatamodel.dao.StandardDispDAO;
 import com.tiptech.tipqadatamodel.dao.SubscriptionDAO;
+import com.tiptech.tipqadatamodel.dao.WarehouseDAO;
 import com.tiptech.tipqadatamodel.dao.WorkCenterDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
 import com.tiptech.tipqadatamodel.domain.CodeMaintenanceDepartmentListResponseDTO;
@@ -46,6 +47,7 @@ import com.tiptech.tipqadatamodel.domain.GProgramCode;
 import com.tiptech.tipqadatamodel.domain.GStandardClosure;
 import com.tiptech.tipqadatamodel.domain.GStandardDisp;
 import com.tiptech.tipqadatamodel.domain.GSubscriptionIdent;
+import com.tiptech.tipqadatamodel.domain.GWarehouse;
 import com.tiptech.tipqadatamodel.domain.GWorkCenter;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderType;
 import com.tiptech.tipqadatamodel.domain.NcTaskCode;
@@ -71,10 +73,14 @@ import com.tiptech.tipqadatamodel.dto.DefectLocationUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DesignAuthorityUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DispositionCodeUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DispositionCodeUpdateResponseDTO;
+import com.tiptech.tipqadatamodel.dto.GetWarehouseListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GetWarehouseListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ProgramCodeListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ProgramCodeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ProgramCodeUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ProgramCodeUpdateResponseDTO;
+import com.tiptech.tipqadatamodel.dto.SaveWarehouseRecordRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SaveWarehouseRecordResponseDTO;
 import com.tiptech.tipqadatamodel.dto.StandardClosureListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.StandardClosureListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.StandardClosureUpdateRequestDTO;
@@ -198,6 +204,9 @@ public class CommonCodeMaintService {
 
     @Autowired
     private CountryCodeDAO countryCodeDAO;
+    
+    @Autowired
+    private WarehouseDAO warehouseDAO;
     
     public BinLocationListResponseDTO getBinLocationList(BinLocationListRequestDTO request) throws Exception{
         BinLocationListResponseDTO response = new BinLocationListResponseDTO();
@@ -627,6 +636,37 @@ public class CommonCodeMaintService {
             gCountryCodeToSave.setWhoModified(userInfo.getLoginId());
             response.setSuccess(countryCodeDAO.saveOrUpdateCountryCode(gCountryCodeToSave, gCountryCodeToSave.getGCountryCodePk() == 0));
             response.setgCountryCode(gCountryCodeToSave);
+        }
+        return response;
+    }
+
+    public GetWarehouseListResponseDTO getWarehouseQueryResult(GetWarehouseListRequestDTO request) {
+        GetWarehouseListResponseDTO response = new GetWarehouseListResponseDTO();
+        List<String> businessUnitList = null;
+        if (request.isIncludeChild()) {
+            businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        } else {
+            businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        }
+
+        List<GWarehouse> warehouseList = warehouseDAO.getWarehouseList(businessUnitList, request.getWarehouse(), request.getLocation(), request.getCountry(), request.getReqBaanAutomation(), request.getAutoCompleteReceiver(), request.getrStatus());
+        response.setWarehouseList(warehouseList);
+
+        return response;
+    }
+
+    public SaveWarehouseRecordResponseDTO saveOrUpdateWarehouse(SaveWarehouseRecordRequestDTO request) throws Exception {
+        SaveWarehouseRecordResponseDTO response = new SaveWarehouseRecordResponseDTO();
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getWarehouseRecord().getBusinessUnit());
+        GWarehouse warehouesForWarehouse = warehouseDAO.getWarehouse(request.getWarehouseRecord().getWarehouse(), businessUnits);
+        if (warehouesForWarehouse != null && request.isIsNew() == true) {
+            response.setMessage("DUPLICATE_RECORD");
+        } else {
+            GWarehouse warehouseRecord = warehouseDAO.saveOrUpdateWarehouseRecord(request.getWarehouseRecord(), request.isIsNew());
+            if (request.isIsNew()) {
+                warehouseRecord.setGWarehousePk(warehouseRecord.getGWarehousePk() + 1);
+            }
+            response.setWarehouseRecord(warehouseRecord);
         }
         return response;
     }

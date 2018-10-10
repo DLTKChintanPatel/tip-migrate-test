@@ -1,4 +1,4 @@
-// LINT_TAG 22CCDB92DECBE95D7CFA137FBFB1C721DBF6E442C1A90EA4A47A5CA6DC5C6601
+// LINT_TAG 17FDCB02BEF38BDD77B5955933752D17324F2472A0B56E553EF0DE6153FACC5B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -33,10 +33,14 @@ import com.tiptech.tipqadatamodel.dto.DefectLocationUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DesignAuthorityUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DispositionCodeUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DispositionCodeUpdateResponseDTO;
+import com.tiptech.tipqadatamodel.dto.GetWarehouseListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GetWarehouseListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ProgramCodeListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ProgramCodeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ProgramCodeUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ProgramCodeUpdateResponseDTO;
+import com.tiptech.tipqadatamodel.dto.SaveWarehouseRecordRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SaveWarehouseRecordResponseDTO;
 import com.tiptech.tipqadatamodel.dto.StandardClosureListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.StandardClosureListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.StandardClosureUpdateRequestDTO;
@@ -632,6 +636,34 @@ public class CommonCodeMaintController {
             logger.error(e.getMessage(), e);
             response = new SaveCountryCodeResponseDTO();
             response.setSuccess(false);
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/cm/getWarehouseQueryResult", method = RequestMethod.PUT)
+    public GetWarehouseListResponseDTO getWarehouseQueryResult(@RequestBody GetWarehouseListRequestDTO request) {
+        GetWarehouseListResponseDTO response = null;
+        try {
+            response = commonCodeMaintService.getWarehouseQueryResult(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new GetWarehouseListResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/cm/saveOrUpdateWarehouse", method = RequestMethod.PUT)
+    public SaveWarehouseRecordResponseDTO saveOrUpdateWarehouse(@RequestBody SaveWarehouseRecordRequestDTO request) {
+        SaveWarehouseRecordResponseDTO response = null;
+        try {
+            response = commonCodeMaintService.saveOrUpdateWarehouse(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new SaveWarehouseRecordResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
