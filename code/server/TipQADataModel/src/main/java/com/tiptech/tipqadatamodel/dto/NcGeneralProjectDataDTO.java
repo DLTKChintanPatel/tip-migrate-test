@@ -1,4 +1,4 @@
-// LINT_TAG AEA6B230CE478E52EC135945A2882FFD53FBEAAF4591FC0EAA27759B42DC1A6E
+// LINT_TAG 8757D8719EDCD1FBF2BC81751A8A7E12C9B40138736B207316A787F339F4ADA6
 
 package com.tiptech.tipqadatamodel.dto;
 
@@ -10,6 +10,7 @@ public class NcGeneralProjectDataDTO {
     private String project;
     private String contract;
     private String priorityRating;
+    private String projectDesc;
     private String businessUnit;
 
     public String getProject() {
@@ -43,5 +44,12 @@ public class NcGeneralProjectDataDTO {
     public void setPriorityRating(String priorityRating) {
         this.priorityRating = priorityRating;
     }
-    
+
+    public String getProjectDesc() {
+        return projectDesc;
+    }
+
+    public void setProjectDesc(String projectDesc) {
+        this.projectDesc = projectDesc;
+    }
 }
