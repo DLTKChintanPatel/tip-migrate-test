@@ -1,4 +1,4 @@
-// LINT_TAG 1A98271BCE808156ED98F4D8E7C5227B10CE7520992CB9698B0633EA4C171C
+// LINT_TAG D4CD2BCE67AE9C057C36FCA575E378642CC7BF2E3EE873BB984C6B03AEB2CA3D
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -663,14 +663,15 @@ class NcIdentificationController extends NonconformanceController {
     }
 
     isElementValid ( element ) {
-        $log.info( "isElementValid" );
+        $log.info( "isElementValid --> " +element);
+
         if ( element.isRequired && 
             ( (element.isCustomElement && this.isNullOrEmpty( this.customElementData[element.bindValue] )) ||
                 (!element.isCustomElement && element.elementType !== 'number' && this.isNullOrEmpty( this.ncRecord[element.id] )) || 
                 ( 
                     !element.isCustomElement && element.elementType == 'number' && 
                     (
-                        ((element.minimum == null || element.minimum == undefined) && this.ncRecord[element.bindValue] <= 0) || 
+                        ((element.minimum == null || element.minimum == undefined) && (this.ncRecord[element.bindValue] == undefined || this.ncRecord[element.bindValue] <= 0)) || 
                         (typeof element.minimum === 'number' && this.ncRecord[element.bindValue] < element.minimum)
                     )))) {
 
@@ -2800,8 +2801,8 @@ class NcIdentificationController extends NonconformanceController {
         gridConfig.bindingOptions = {
             "dataSource":            'vm.results',
             'editing.allowUpdating': 'vm.gridcanedit',
-            'editing.allowDeleting': 'vm.gridcanedit',
-            'editing.allowAdding':   'vm.gridcanedit',
+            //'editing.allowDeleting': 'vm.gridcanedit',
+            //'editing.allowAdding':   'vm.gridcanedit',
         };
         gridConfig.onEditingStart = ( e ) => {
             $log.info( 'onEditingStart', e );
