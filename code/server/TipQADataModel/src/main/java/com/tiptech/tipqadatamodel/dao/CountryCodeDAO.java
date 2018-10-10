@@ -1,4 +1,4 @@
-// LINT_TAG 60B77A2C313F37628E8E12B60BA1C7FBA952EC2F135C33A19D807FAAC47DD5F5
+// LINT_TAG E3B5FAC0D83C9E13F415EC04C01BE8BD34882F9151C9F66B6F9DFD1D7D3490D9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -53,6 +53,14 @@ public class CountryCodeDAO {
         }
         List<GCountryCode> resultList = ca.list();
         return resultList;
+    }
+    
+    public GCountryCode getCountryCode(String countryCodeName) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GCountryCode.class);
+        cr.add(Restrictions.eq("countryCode", countryCodeName));
+        GCountryCode countryCode = (GCountryCode) cr.uniqueResult();
+        return countryCode;
     }
     
     public List<GCountryCode> getCountryCodeList(String countryCode, String countryName, String rStatus) {
