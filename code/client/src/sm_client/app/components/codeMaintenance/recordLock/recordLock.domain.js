@@ -1,4 +1,4 @@
-// LINT_TAG A8695815A2EE48FA98E4FFC8B23509513E7E2D1FCAA9A95D8B138E879C5A65A8
+// LINT_TAG 5AD0CE617E22050088349319E1D968FF6063407DE694976C1FF267B60B45EEC7
 'use strict';
 import $log from 'hlog';
 
@@ -15,9 +15,9 @@ class RecordLockDomain {
             includeChild: false
         };
         this.recordEdited = false;
-        this.newRecord = false;
         this.saveDataDisable = true;
         this.originalGridData = [];
+        this.currentRecordLockGridResults = [];
     }
 
     dumpToLog () {

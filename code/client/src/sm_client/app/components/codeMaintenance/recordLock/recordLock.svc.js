@@ -1,4 +1,4 @@
-// LINT_TAG 9CA78CE5F4E1917A7B286A22165FC90174FB5A1095C5584661D8A30FE3CCB717
+// LINT_TAG 6D28EA60894F2C5EC335822A46BD0E2906A8347AC6695107F896B6073A03FB00
 'use strict';
 
 class RecordLockService {
@@ -6,8 +6,8 @@ class RecordLockService {
         this.dataService = dataService;
     }
 
-    deleteOrReactivateRecordLockRecord(params) {
-        // return this.dataService.saveOrUpdateRecordLock(params).then(result => result.data);
+    deleteRecordLock(params) {
+        return this.dataService.deleteRecordLock(params).then(result => result.data);
     }
     
     static factory ( dataService ) {

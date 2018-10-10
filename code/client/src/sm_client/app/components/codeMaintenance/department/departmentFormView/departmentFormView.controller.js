@@ -1,4 +1,4 @@
-// LINT_TAG 5F078797E2A73454AB2C42E39E3C68727E4BF1BAE15F90698681CF00784D35E7
+// LINT_TAG ECD60FBC438F97D544ED704DCF1A560A30A4ACBD2AC012920EF1BD3B13A21E8D
 'use strict';
 import $log from 'hlog';
 import DepartmentController from '../department.controller'
@@ -65,14 +65,20 @@ class DepartmentFormViewController extends DepartmentController {
     }
 
     validationCheck(){
-        if((!this.record.deptNumber) || (!this.record.deptCode)){
-            return true;
+        if( !this.record.deptNumber ) {
+            this.warningMessage = this.vari[0].ENTER_DEPARTMENT_NUMBER;
+            angular.element('#warningDepartmentForm').modal('show');
+            return true
+        } else if( !this.record.deptCode ) {
+            this.warningMessage = this.vari[0].ENTER_DEPARTMENT_CODE;
+            angular.element('#warningDepartmentForm').modal('show');
+            return true
         }
         return false;
     }
 
     saveData(){
-        if(this.validationCheck()){
+        if( this.validationCheck() ){
             return;
         }
         let params = {

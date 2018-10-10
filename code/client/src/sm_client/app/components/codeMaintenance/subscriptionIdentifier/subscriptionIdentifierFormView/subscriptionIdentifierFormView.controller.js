@@ -1,4 +1,4 @@
-// LINT_TAG 287951F1A55E2F4675B5CA73DF8054A0F5C1FC855EBC3CAE53435ECB219F9A0D
+// LINT_TAG D309081AE2DFF056BCA9DC68B74619E6F6794C1F982E0185A95CEF7FB6910E68
 'use strict';
 import $log from 'hlog';
 import SubscriptionIdentifierController from '../subscriptionIdentifier.controller'
@@ -64,12 +64,16 @@ class SubscriptionIdentifierFormViewController extends SubscriptionIdentifierCon
     }
 
     validationCheck() {
-        if(!this.record.subscriptionIdent) return true;
+        if( !this.record.subscriptionIdent ) {
+            this.warningMessage = this.vari[0].ENTER_SUBSCRIPTION_IDENTIFIER;
+            angular.element('#warningSubscriptionIdentifierForm').modal('show');
+            return true
+        }
         return false;
     }
 
     saveData() {
-        if (this.validationCheck()) {
+        if ( this.validationCheck() ) {
             return;
         }
         let params = {

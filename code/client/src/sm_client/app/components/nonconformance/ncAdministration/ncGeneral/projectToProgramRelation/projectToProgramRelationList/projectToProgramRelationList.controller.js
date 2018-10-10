@@ -1,4 +1,4 @@
-// LINT_TAG 34741E43E1EDE707EDA546C0F819DCBCCC8873A0F96D56DFA5B96AAFB69FA732
+// LINT_TAG 1F10068ADBE04CB7B84C4813F6CAE61185E39F2D60C2C1B4CB0F940A53DC6C66
 'use strict';
 import $log from 'hlog';
 import projectToProgramRelationController from '../projectToProgramRelation.controller';
@@ -97,6 +97,11 @@ class projectToProgramRelationListController extends projectToProgramRelationCon
                 dataField: 'project',
                 caption: lang.PROJECT
             },
+            {
+                alignment: 'center',
+                dataField: 'projectDesc',
+                caption: lang.DESCRIPTION
+            }, 
             {
                 alignment: 'center',
                 dataField: 'businessUnit',
