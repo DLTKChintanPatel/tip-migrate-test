@@ -1,4 +1,4 @@
-// LINT_TAG 3E66C1706DC64EC3FDE9437730219BD073B1B7EC1B4EBD72C9849E77C2DEBE10
+// LINT_TAG B1B80BC3DED1B0BB664FCDC19E6C0124B1A2B2D7A67E7713C49F1D603F239CE
 'use strict';
 import $log from 'hlog';
 import projectToProgramRelationController from '../projectToProgramRelation.controller';
@@ -35,6 +35,7 @@ class projectToProgramRelationQueryController extends projectToProgramRelationCo
         let params = {
             businessUnit: this.userData.businessUnit,
             project: this.queryData.project ? this.queryData.project.toUpperCase() : "",
+            projectDesc: this.queryData.projectDesc ? this.queryData.projectDesc : "",
         }
         this.dataService.getNCProjectList(params)
             .then(data => {
