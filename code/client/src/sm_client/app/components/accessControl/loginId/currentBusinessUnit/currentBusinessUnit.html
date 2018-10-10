@@ -85,8 +85,8 @@
                             <label>DM</label>
                         </div>
                         <div class="col-sm-2 col-md-2">
-                            <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.currentBusinessUnitDataChanged()" ng-model="vm.domain.currentBusinessUnitDetail.psTraceValue"></div>
-                            <label>PS</label>
+                            <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.currentBusinessUnitDataChanged()" ng-model="vm.domain.currentBusinessUnitDetail.spcTraceValue"></div>
+                            <label>SPC</label>
                         </div>
                     </div>
                     <div class="row">
@@ -128,7 +128,7 @@
                         <div class="col-sm-3 col-md-3 text-right">
                             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].TITLE_OCCUPATION}}">{{vm.vari[0].TITLE_OCCUPATION}}</label>
                         </div>
-                        <div class="col-sm-9 col-md-9 has-feedback" style="padding-left: 0;">
+                        <div class="col-sm-3 col-md-3 has-feedback" style="padding-left: 0;">
                             <input type="text" maxlength="40" class="form-control" ng-disabled="vm.domain.isScreenReadOnly" ng-change="vm.currentBusinessUnitDataChanged()" ng-model="vm.domain.currentBusinessUnitDetail.personnelTitle"><span ng-click="vm.openPersonnelTitleFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" ng-hide="vm.domain.isScreenReadOnly" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                         </div>
                         <div class="col-sm-1 col-md-1">
@@ -142,14 +142,14 @@
                         <div class="col-sm-3 col-md-3 text-right">
                             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].SUPERVISOR_LOGIN_ID}}">{{vm.vari[0].SUPERVISOR_LOGIN_ID}}</label>
                         </div>
-                        <div class="col-sm-2 col-md-2 has-feedback" style="padding-left: 0;">
+                        <div class="col-sm-3 col-md-3 has-feedback" style="padding-left: 0;">
                             <input type="text" class="form-control" maxlength="8" ng-disabled="vm.domain.isScreenReadOnly" ng-model="vm.domain.currentBusinessUnitDetail.supervisor"><span ng-click="vm.openLoginIdForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" ng-hide="vm.domain.isScreenReadOnly" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                         </div>
                         <div class="col-sm-1 col-md-1 text-right">
                             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].FIRST_NAME}}">{{vm.vari[0].FIRST_NAME}}</label>
                         </div>
                         <div class="col-sm-2 col-md-2" style="padding-left: 0;">
-                            <input type="text" class="form-control" ng-disabled="vm.domain.isScreenReadOnly" ng-model="vm.domain.currentBusinessUnitDetail.supervisorFirstName" readonly>             
+                            <input type="text" class="form-control" ng-disabled="vm.domain.isScreenReadOnly" ng-model="vm.domain.currentBusinessUnitDetail.supervisorFirstName" readonly>
                         </div>
                         <div class="col-sm-1 col-md-1 text-right">
                             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].LAST_NAME}}">{{vm.vari[0].LAST_NAME}}</label>
@@ -252,7 +252,7 @@
             <div class="modal-body" >
                 <div class="row" style="padding-bottom: 10px;">
                     <div class="col-sm-2 text-right">
-                        <label class="wrap-lablel">{{vm.vari[0].LOGIN_ID}}</label>    
+                        <label class="wrap-lablel">{{vm.vari[0].LOGIN_ID}}</label>
                     </div>
                     <div class="col-sm-2">
                         <input type="text" ng-attr-title="{{vm.vari[0].LOGIN_ID}}" ng-model="vm.domain.currentSelectedLoginIdDetail.loginid" readonly>
@@ -260,10 +260,10 @@
                 </div>
                 <div class="row">
                     <div class="col-lg-12 col-sm-12">
-                        <tipgrid 
-                            gridcontainer="vm.currentBusinessUnitAuditTrailListGridContainer" 
-                            gridconfig="vm.currentBusinessUnitAuditTrailListGridConfig" 
-                            results="vm.currentBusinessUnitAuditTrailGridData" 
+                        <tipgrid
+                            gridcontainer="vm.currentBusinessUnitAuditTrailListGridContainer"
+                            gridconfig="vm.currentBusinessUnitAuditTrailListGridConfig"
+                            results="vm.currentBusinessUnitAuditTrailGridData"
                             gridcanedit="vm.currentBusinessUnitAuditTrailGridCanEdit"
                             stategenericname="vm.currentBusinessUnitAuditTrailListGenericName"
                             selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.currentBusinessUnitAuditTrailListGridContainer]"
@@ -272,7 +272,7 @@
                             savestate="vm.saveGridConfigOkClick"
                             deletestate="vm.onGridConfigDeleteClick"
                             pagescope="vm">
-                        </tipgrid> 
+                        </tipgrid>
                     </div>
                 </div>
             </div>

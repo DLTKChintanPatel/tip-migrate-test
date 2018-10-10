@@ -1,4 +1,4 @@
-// LINT_TAG E6D6D7097A1493F2A886C6289942FB3DA89391771B3BD75AED71FA7E8DF5A67B
+// LINT_TAG DB2C63C03A077199E911BC4A4D79040CE7699447C4567567325319DD6EAE38DC
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -53,7 +53,7 @@ class StandardDispositionController extends CodeMaintenanceController {
         let params = {
             isNew: this.domain.newRecord,
             dispositionRecord: record,
-            memoText: memoText,
+            memoText: this.removeHeadAndBodyTagsFromHTML(memoText),
             textUpdated: textUpdated,
             businessUnit: this.userData.businessUnit
         }
@@ -232,6 +232,22 @@ class StandardDispositionController extends CodeMaintenanceController {
 
     navToFormViewTab(){
         this.$state.go('app.codemaintenance.standarddisposition.standarddispositionformview');
+    }
+
+    removeHeadAndBodyTagsFromHTML ( memoText ) {
+        if(memoText){
+            let htmlText = memoText;
+            $log.info( 'Original text :' + htmlText );
+            let wrapped = $( "<div>" + htmlText + "</div>" );
+            wrapped.find( "meta" ).remove();
+            wrapped.find( "title" ).remove();
+            memoText = wrapped.html();
+            $log.info( 'Modified text with Head and Body removed :' + memoText );
+            return memoText;
+        }
+        else{
+            return memoText;
+        }
     }
 
 

@@ -1,4 +1,4 @@
-// LINT_TAG 83909C7455336AEC9664F5CC662C17AAD9E171C5132759375055FEA2C0D1A3BB
+// LINT_TAG A6EED7521D27A15DC2D911BF7EF45C758E84663069E815CA020EED63AC4958A5
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../components.controller';
@@ -14,6 +14,7 @@ class LoginIdController extends ComponentController {
         this.loginIdService = loginIdService;
         this.vari = this.dataService.returnLanguage();
         this.domain.isScreenReadOnly = false;
+        let self = this;
 
         if ( !this.vari ) {
             this.initLanguage( $timeout );
@@ -39,6 +40,10 @@ class LoginIdController extends ComponentController {
         if ( this.userData.menuAccessMap.ACfrmLoginIdSetup318.accessType == "V" ){
             this.domain.isScreenReadOnly = true;
         }
+
+        $scope.$on('BUSINESS_UNIT_CHANGED', function(event,arg){
+            self.userData = self.dataService.getUser().getUserData();
+        });
 
         this.activate();
     }
@@ -119,6 +124,7 @@ class LoginIdController extends ComponentController {
         this.domain.currentBusinessUnitDataModified = true;
         this.addedCountryCodeList = [];
         this.deletedCountryCodeList = [];
+        this.domain.securityGroupGridData = [];
         this.domain.loginIdCountryCodeGridData = [];
         this.domain.isCreatingNew = true;
         this.domain.isEditMode = true;
@@ -158,7 +164,9 @@ class LoginIdController extends ComponentController {
         if((this.domain.loginIdDataModified || this.domain.currentBusinessUnitDataModified || this.domain.countryCodeDataModified)) {
             this.saveLoginIdData();
         }
-        this.Scope.$broadcast('LOGIN_ID_SAVE_CHANGES');
+        if (!this.domain.isCreatingNew) {
+            this.Scope.$broadcast('LOGIN_ID_SAVE_CHANGES');
+        }
     }
 
     saveLoginIdData() {
@@ -219,6 +227,12 @@ class LoginIdController extends ComponentController {
             addedCountryCodeList:  countryCodeToAdd,
             deletedCountryCodeList: countryCodeToDelete,
             currentBusinessUnit: currentBusinessUnitToSave
+        }
+
+        if(this.domain.isCreatingNew) {
+            param.securityGroups = this.domain.securityGroupGridData.map(item => Object.assign({}, item, {
+                allowMaintainPublicGrids: item.allowMaintainPublicGrids ? 'T' : 'F'
+            }));
         }
 
         if(this.domain.currentSelectedLoginIdDetail.loginid && this.domain.currentSelectedLoginIdDetail.dfltBusinessUnit) {
@@ -346,6 +360,9 @@ class LoginIdController extends ComponentController {
     }
 
     cancelData() {
+        if (this.domain.isCreatingNew) {
+            this.domain.securityGroupGridData = [];
+        }
         this.domain.isEditMode = false;
         this.domain.isCreatingNew = false;
         this.domain.currentBusinessUnitDataModified = false;
@@ -411,9 +428,13 @@ class LoginIdController extends ComponentController {
     checkGoingToStateToSaveModifiedData () {
         let goingToState = super.getGoingToState();
         let leavingState = this.leavingState;
-        if (( leavingState == "app.accesscontrol.loginid.currentbusinessunit" && goingToState == "app.accesscontrol.loginid.loginiddetails" ) 
-        || ( leavingState == "app.accesscontrol.loginid.loginiddetails" && goingToState == "app.accesscontrol.loginid.currentbusinessunit")
-        || (this.domain.isCreatingNew && goingToState == "app.accesscontrol.loginid.loginiddetails")) {
+        const freeSwitchableStates = ["app.accesscontrol.loginid.currentbusinessunit", "app.accesscontrol.loginid.loginiddetails"];
+        const isAllowedForNew = this.domain.isCreatingNew &&
+            (goingToState == "app.accesscontrol.loginid.loginiddetails" ||
+                goingToState == "app.accesscontrol.loginid.loginidsecuritygrouplist" ||
+                (leavingState == "app.accesscontrol.loginid.loginidsecuritygrouplist" && freeSwitchableStates.includes(goingToState))
+            )
+        if ((freeSwitchableStates.includes(leavingState) && freeSwitchableStates.includes(goingToState)) || isAllowedForNew) {
             return false;
         }
         return true;

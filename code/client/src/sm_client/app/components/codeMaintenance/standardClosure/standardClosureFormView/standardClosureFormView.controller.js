@@ -1,4 +1,4 @@
-// LINT_TAG B385A82EE8A4AE032D6795902A7032B98C45B9D16FA5AF8CFF4051543A3435B5
+// LINT_TAG CB8AD4A1FE0A51A50532B852BAB77FDB53F36E21609BF76D29DE63A858005ED7
 'use strict';
 import $log from 'hlog';
 import StandardClosureController from '../standardClosure.controller'
@@ -90,7 +90,9 @@ class StandardClosureFormViewController extends StandardClosureController {
             self.memoText = "";
             $( "#standardClosureMemo" ).prop('contenteditable', true );
             self.memoTextEdited = false;
-            self.resetAttach();
+            self.standardClosureAttachSettings.attachmentGrp = 0;
+            self.closureDmAttachSettings.attachmentGrp = 0;
+            // self.resetAttach();
         } );
         $scope.$on( 'DELETE_DATA', function ( ) {
             self.recordChange();

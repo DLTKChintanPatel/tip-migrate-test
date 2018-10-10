@@ -1,4 +1,4 @@
-// LINT_TAG 555634AD7E017D840F1B41B6E19C2D87072B87E5D525CDCC58A5CB1C51905788
+// LINT_TAG 5DC2F55A9BDCD516D72D0DF45AE48BF89281BB74FC012F3020EB6B845FB66FBA
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2710,7 +2710,7 @@ class AppController extends ComponentController {
                             "li": [{
                                 "name": "Record Lock",
                                 "url": "app.codemaintenance.recordlock.recordlockquery",
-                                "isVisible": true
+                                "isVisible": this.userCanViewPage('ACfrmGLockFile326')
                             }]
                             },
                             {
@@ -3005,9 +3005,6 @@ class AppController extends ComponentController {
                                 ]
                             }
                         ]
-                    },
-                    {
-                        "menuName": "TBD" //TODO: need to cahange as lang.Server_Menu_Key_Name
                     }
                 ]
             }

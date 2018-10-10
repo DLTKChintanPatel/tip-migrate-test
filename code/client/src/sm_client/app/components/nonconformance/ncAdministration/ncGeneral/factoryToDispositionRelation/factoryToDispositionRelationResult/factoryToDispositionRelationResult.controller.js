@@ -1,4 +1,4 @@
-// LINT_TAG E2C6AB70C43DBA8C0FE6E890B16B8955B56B1DD5A9F7296AA363824433C30B4F
+// LINT_TAG 37459A5F2C38A634C92FA6128922AE67B48785D5B9D6B921C4255DF099344639
 'use strict';
 import $log from 'hlog';
 import factoryToDispositionRelationController from '../factoryToDispositionRelation.controller';
@@ -62,9 +62,9 @@ class factoryToDispositionRelationResultController extends factoryToDispositionR
             }
         });
 
-        let isAttachmentViewOnly = this.domain.screenIsViewOnly || this.disableDeleteButton;
+        //let isAttachmentViewOnly = this.domain.screenIsViewOnly || this.disableDeleteButton;
         this.dispCommentAttachSettings = {
-            "isViewOnly": isAttachmentViewOnly,
+            "isViewOnly": true,
             "moduleType": "G",
             "canInsertAttachment": true,
             "maxAttachmentSize": 0,
@@ -462,22 +462,27 @@ class factoryToDispositionRelationResultController extends factoryToDispositionR
         }
     }
 
-    updateText() {
-        if (this.relationDataEdited == false) {
-            this.selectedRelationCopy = angular.copy(this.selectedTaskCode);
-        }
-        this.selectedRelation.memoText = this.dispCommentNotes;
-        this.selectedRelation.textEdited = true;
-        this.relationDataEdited = true;
-    }
+    
+    /*Since it is read only
 
-    saveAttachments(grp) {
-        if (this.relationDataEdited == false) {
-            this.selectedRelationCopy = angular.copy(this.selectedTaskCode);
-        }
-        this.selectedRelation.attachmentGrp = grp;
-        this.relationDataEdited = true;
-    }
+    // updateText() {
+    //     if (this.relationDataEdited == false) {
+    //         this.selectedRelationCopy = angular.copy(this.selectedTaskCode);
+    //     }
+    //     this.selectedRelation.memoText = this.dispCommentNotes;
+    //     this.selectedRelation.textEdited = true;
+    //     this.relationDataEdited = true;
+    // }
+
+    // saveAttachments(grp) {
+    //     if (this.relationDataEdited == false) {
+    //         this.selectedRelationCopy = angular.copy(this.selectedTaskCode);
+    //     }
+    //     this.selectedRelation.attachmentGrp = grp;
+    //     this.relationDataEdited = true;
+    // }
+    
+    */
 
 }
 
