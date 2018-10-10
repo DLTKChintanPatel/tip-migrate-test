@@ -1,4 +1,4 @@
-// LINT_TAG ACAB622D8B791CF5B43C9C3D4A2E6B2528F8515CA17E4FA549F8793FB69B7E0A
+// LINT_TAG 8F46EFC98E8D36FEF67B93F303B1457E1454EB9BB9E55C79CCC38AFF32AB319A
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../components.controller';
@@ -15,6 +15,7 @@ class LoginIdController extends ComponentController {
         this.vari = this.dataService.returnLanguage();
         this.domain.isScreenReadOnly = false;
         this.domain.cantAddNewLoginId = !(this.userCanEditPage('ACfrmLoginIdSetup318') && this.userCanEditPage('ACtsFormView319') && this.userCanEditPage('ACtsAccessControlPrivileges319') && this.userCanEditPage('ACtsSecurityGroups319'));
+        let self = this;
 
         if ( !this.vari ) {
             this.initLanguage( $timeout );
@@ -40,6 +41,10 @@ class LoginIdController extends ComponentController {
         if ( this.userData.menuAccessMap.ACfrmLoginIdSetup318.accessType == "V" ){
             this.domain.isScreenReadOnly = true;
         }
+
+        $scope.$on('BUSINESS_UNIT_CHANGED', function(event,arg){
+            self.userData = self.dataService.getUser().getUserData();
+        });
 
         this.activate();
     }
