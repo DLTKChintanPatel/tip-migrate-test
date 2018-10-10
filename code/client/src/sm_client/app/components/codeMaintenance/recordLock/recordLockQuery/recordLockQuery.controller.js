@@ -1,4 +1,4 @@
-// LINT_TAG 4ECAA1CAF65A39A4FB1CEFC790DC3C4C01E23C40916B472F626C97834C3FD8BD
+// LINT_TAG 86C4A5E8EB0AEA9AE8A894FE72798E78E2D5146E07E4113CF6F8FD020F82CC5C
 'use strict';
 import $log from 'hlog';
 import RecordLockController from '../recordLock.controller'
@@ -49,6 +49,9 @@ class RecordLockQueryController extends RecordLockController {
                     angular.element('#warningMess').modal('show');
                 } else {
                     let modifiedData = data.recordLockList.map(row => {
+                        row.lockDateValue = this.dateToFrmtDateDetailed(row.lockDate);
+                        row.recordLockedValue = row.recordLocked == 'T' ? true : false;
+                        row.lockedForOfflineValue = row.lockedForOffline == 'T' ? true : false;
                         return row;
                     });
                     this.domain.originalGridData = modifiedData;

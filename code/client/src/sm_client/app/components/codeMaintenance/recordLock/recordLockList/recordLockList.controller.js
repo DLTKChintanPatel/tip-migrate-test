@@ -1,4 +1,4 @@
-// LINT_TAG 5696830C99850B78B16BA4941F2128528A1A2BCEA9D902E7EBF40DD9BEAE9325
+// LINT_TAG D25C8CBBC72496E794904C8C32C96F7F0A6BC3ADA5C536EB3EA0D74EAD417080
 'use strict';
 import $log from 'hlog';
 import RecordLockController from '../recordLock.controller'
@@ -29,6 +29,7 @@ class RecordLockListController extends RecordLockController {
             self.changeSelectedRow();
         });
         $scope.$on('DELETE_DATA', function (event, arg) {
+            self.loadData();
             self.changeSelectedRow();
         });
         this.mapSource = new DevExpress.data.DataSource({
@@ -125,6 +126,54 @@ class RecordLockListController extends RecordLockController {
         };
 
         return gridConfig;
+    }
+
+    openUnlockAllWarningModal() {
+        this.warningMessage = this.vari[0]['UNLOCK_ALL_RECORD_LOCK_WARNING'];
+        angular.element("#unlockAllRecordLockWarningModal").modal('show');
+    }
+
+    unlockAll() {
+        let gLockFilePkList = this.domain.originalGridData.filter(item => item.businessUnit == this.userData.businessUnit).map(item => item.glockFilePk);
+        let params = {
+            gLockFilePkList : gLockFilePkList
+        }
+
+        this.recordLockListService.unlockRecordLocks(params).then(data => {
+            if(data.success) {
+                let currentDateTime = null;
+                this.dataService.getCurrentDBTime().then(result =>{
+                    if(!result.data.message) {
+                        currentDateTime = this.dateToFrmtDateDetailed(result.data.currentDate);
+                    }
+                    this.domain.originalGridData = this.domain.originalGridData.filter(item => item.businessUnit == this.userData.businessUnit).map(item => {
+                        item.recordLocked = 'F';
+                        item.lockedForOffline = 'F';
+                        item.recordLockedValue = false;
+                        item.lockedForOfflineValue = false;
+                        item.lockBy = this.userData.loginId;
+                        if(currentDateTime) {
+                            item.lockDateValue = currentDateTime;
+                        }
+                        return item;
+                    });
+                    this.domain.currentRecordLockGridResults = this.domain.currentRecordLockGridResults.filter(item => item.businessUnit == this.userData.businessUnit).map(item => {
+                        item.recordLocked = 'F';
+                        item.lockedForOffline = 'F';
+                        item.recordLockedValue = false;
+                        item.lockedForOfflineValue = false;
+                        item.lockBy = this.userData.loginId;
+                        if(currentDateTime) {
+                            item.lockDateValue = currentDateTime;
+                        }
+                        return item;
+                    });
+                });
+            } else {
+                this.warningMessage = data.message;
+                angular.element("#recordLockListWarningModal").modal('show');
+            }
+        })
     }
 }
 

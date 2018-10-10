@@ -1,4 +1,4 @@
-// LINT_TAG 569F21C5FD7C92C2BB35865739D26840A73CE996C50A019A2C52245C9D6CFFD5
+// LINT_TAG 54F370F9589DCCCC6B12CD0787B6E2A2CCACE621810C33F68BFDF32BB8B01182
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4073,6 +4073,19 @@ class DataService {
 
     saveOrUpdateCountryCode(params) {
         return this.doPut("cm/saveOrUpdateCountryCode", params);
+    }
+
+    //Record Lock
+    saveOrUpdateRecordLock(params) {
+        return this.doPut("saveOrUpdateRecordLock", params);
+    }
+
+    unlockRecordLocks(params) {
+        return this.doPut("unlockRecordLocks", params);
+    }
+
+    deleteRecordLock(params) {
+        return this.doPut("deleteRecordLock", params);
     }
 
     static factory ( $q, $http, restService ) {

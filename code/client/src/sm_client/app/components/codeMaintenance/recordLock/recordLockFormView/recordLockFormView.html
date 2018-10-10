@@ -1,65 +1,79 @@
 <div class=" white-bk" style="padding:20px">
         <div class="row">
         <div class="col-md-6 col-sm-12">
-            <div class="equal-margin has-feedback">
+            <div class="equal-margin">
                 <label>{{vm.vari[0].SEQUENCE_NUMBER}}</label>
-                <input type="text" class="form-control input-sm" ng-model="vm.currentSelectedRecord.lockSn" ng-disabled = 'false' ng-change="vm.valueChanged()" maxlength = ','/>
+                <input type="text" class="form-control input-sm" ng-model="vm.record.lockSn" readonly/>
             </div>
         </div>
     </div>
     <div class="row">
         <div class="col-md-6 col-sm-12">
-            <div class="equal-margin has-feedback">
+            <div class="equal-margin">
                 <label>{{vm.vari[0].LOCK_VALUE}}</label>
-                <input type="text" class="form-control input-sm" ng-model="vm.currentSelectedRecord.lockValue" ng-disabled = 'false' ng-change="vm.valueChanged()" maxlength = ','/>
+                <input type="text" class="form-control input-sm" ng-model="vm.record.lockValue" readonly>
             </div>
         </div>
     </div>
     <div class="row">
         <div class="col-md-6 col-sm-12">
-            <div class="equal-margin has-feedback">
+            <div class="equal-margin">
                 <label>{{vm.vari[0].LOCKED_BY}}</label>
-                <input type="text" class="form-control input-sm" ng-model="vm.currentSelectedRecord.lockBy" ng-disabled = 'false' ng-change="vm.valueChanged()" maxlength = ','/>
+                <input type="text" class="form-control input-sm" ng-model="vm.record.lockBy" readonly/>
             </div>
         </div>
     </div>
     <div class="row">
         <div class="col-md-6 col-sm-12">
-            <div class="equal-margin has-feedback">
+            <div class="equal-margin">
                 <label>{{vm.vari[0].DATE_LOCKED}}</label>
-                <input type="text" class="form-control input-sm" ng-model="vm.currentSelectedRecord.lockDate" ng-disabled = 'false' ng-change="vm.valueChanged()" maxlength = ','/>
+                <input type="text" class="form-control input-sm" ng-model="vm.record.lockDateValue" readonly/>
             </div>
         </div>
     </div>
     <div class="row">
         <div class="col-md-6 col-sm-12">
-            <div class="equal-margin has-feedback">
+            <div class="equal-margin">
                 <label>{{vm.vari[0].MODULE}}</label>
-                <input type="text" class="form-control input-sm" ng-model="vm.currentSelectedRecord.moduleCode" ng-disabled = 'false' ng-change="vm.valueChanged()" maxlength = ','/>
+                <input type="text" class="form-control input-sm" ng-model="vm.record.moduleCode" readonly/>
             </div>
         </div>
     </div>
     <div class="row">
         <div class="col-md-6 col-sm-12">
-            <div class="equal-margin has-feedback">
+            <div class="equal-margin">
                 <label>{{vm.vari[0].LOCK_STATUS}}</label>
-                <input type="text" class="form-control input-sm" ng-model="vm.currentSelectedRecord.recordLocked" ng-disabled = 'false' ng-change="vm.valueChanged()" maxlength = ','/>
+                <div id="recordLockedCheckBox" dx-check-box="{value: null, bindingOptions: {disabled: 'vm.record.businessUnit != vm.userData.businessUnit || vm.readOnly'}}" ng-model="vm.record.recordLockedValue" ng-change="vm.valueChanged()"></div>
             </div>
         </div>
     </div>
     <div class="row">
         <div class="col-md-6 col-sm-12">
-            <div class="equal-margin has-feedback">
+            <div class="equal-margin">
                 <label>{{vm.vari[0].BUSINESS_UNIT}}</label>
-                <input type="text" class="form-control input-sm" ng-model="vm.currentSelectedRecord.businessUnit" ng-disabled = 'false' ng-change="vm.valueChanged()" maxlength = ','/>
+                <input type="text" class="form-control input-sm" ng-model="vm.record.businessUnit" readonly/>
             </div>
         </div>
     </div>
     <div class="row">
         <div class="col-md-6 col-sm-12">
-            <div class="equal-margin has-feedback">
+            <div class="equal-margin">
                 <label>{{vm.vari[0].LOCKED_FOR_OFFLINE}}</label>
-                <input type="text" class="form-control input-sm" ng-model="vm.currentSelectedRecord.lockedForOffline" ng-disabled = 'false' ng-change="vm.valueChanged()" maxlength = ','/>
+                <div id="lockedForOfflineCheckBox" dx-check-box="{value: null, bindingOptions: {disabled: 'vm.record.businessUnit != vm.userData.businessUnit || vm.readOnly'}}" ng-model="vm.record.lockedForOfflineValue" ng-change="vm.valueChanged()"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Warning -->
+<div class="modal" id="recordLockFormViewWarningModal" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-body">
+                {{vm.warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].OK}}</button>
             </div>
         </div>
     </div>

@@ -1,4 +1,4 @@
-// LINT_TAG 2F8E98B50C49D4F01FD2EBE17E22BF44D5D3DC34E761AF9688E2884D55BA0E53
+// LINT_TAG C228B0726B294BCD583E4AAFFB56703E79195A18EAB0B5C2D4539C1590062AEF
 'use strict';
 import $log from 'hlog';
 import RecordLockController from '../recordLock.controller'
@@ -12,18 +12,8 @@ class RecordLockFormViewController extends RecordLockController {
         this.recordLockFormViewService = recordLockFormViewService;
         this.parentScope = $scope.$parent.$parent.vm;
         this.timeout = $timeout;
-        
-        let newDepartmentRecord = {
-            businessUnit: this.userData.businessUnit,
-            appliesToDmViewer: false,
-        };
-
-        if (this.domain.newRecord) {
-            this.changeRecordTo(newDepartmentRecord)
-        } else {
-            this.changeRecordTo(this.domain.currentSelectedRecord);
-        }
         let self = this;
+        this.changeRecordTo(this.domain.currentSelectedRecord);
 
         $scope.$on('RECORD_LOCK_RECORD_CHANGED', function (event, arg) {
             self.changeRecordTo(self.domain.currentSelectedRecord);
@@ -33,10 +23,6 @@ class RecordLockFormViewController extends RecordLockController {
             self.changeRecordTo(self.domain.currentSelectedRecord);
         });
 
-        $scope.$on('CREATE_RECORD_LOCK_RECORD', function (event, arg) {
-            self.changeRecordTo(newRecordLockRecord);
-        } );
-
         $scope.$on('DELETE_RECORD_LOCK_RECORD', function (event, arg) {
             self.changeRecordTo(self.domain.currentSelectedRecord);
         } );
@@ -44,12 +30,6 @@ class RecordLockFormViewController extends RecordLockController {
         $scope.$on('SAVE_RECORD_LOCK_CHANGES', (event) => {
             this.saveData();
         });
-
-        this.refactorRecordLockData();
-    }
-
-    refactorRecordLockData() {
-        
     }
 
     changeRecordTo(record) {
@@ -62,61 +42,37 @@ class RecordLockFormViewController extends RecordLockController {
         this.recordIsEdited();
     }
 
-    duplicationCheck(){
-        return false;
-    }
-
     saveData(){
-        if (this.duplicationCheck()) {
-            return;
-        }
         let params = {
-            recordLockRecord: {
-                ...this.domain.currentSelectedRecord,
-                lockSn: this.record.lockSn,
-                lockValue: this.record.lockValue,
-                lockBy: this.record.lockBy,
-                lockDate: this.record.lockDate,
-                moduleCode: this.record.moduleCode,
-                recordLocked: this.record.recordLocked,
-                businessUnit: this.record.businessUnit,
-                lockedForOffline: this.record.lockedForOffline,
-
-               rstatus: this.domain.newRecord ? 'A' : this.record.rstatus
-            },
-            isNew: this.domain.newRecord
+            recordLock: {
+                ...this.record,
+                recordLocked: this.record.recordLockedValue == true ? 'T' : 'F',
+                lockedForOffline: this.record.lockedForOfflineValue == true ? 'T' : 'F',
+            }
         };
 
-        if (this.domain.newRecord) {
-            params.recordLockRecord = {
-                ...params.recordLockRecord,
-                deptNumber: this.record.deptNumber
-            }
-        }
-
-        this.recordLockFormViewService.saveOrUpdateRecord(params).then(data => {
+        this.recordLockFormViewService.saveOrUpdateRecordLock(params).then(data => {
             if(data.message){
+                this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                angular.element("#recordLockFormViewWarningModal").modal("show");
+            } else if (data.recordLock){
+                let recordLock = data.recordLock;
+                recordLock.lockDateValue = this.dateToFrmtDateDetailed(recordLock.lockDate);
+                recordLock.recordLockedValue = recordLock.recordLocked == 'T' ? true : false;
+                recordLock.lockedForOfflineValue = recordLock.lockedForOffline == 'T' ? true : false;
 
-            } else if (data.recordLockRecord){
-                if (!params.isNew) {
-                    let recordLockRecord = angular.copy(data.recordLockRecord);
-                    recordLockRecord.appliesToDmViewer = (recordLockRecord.appliesToDmViewer == 'T') ? true : false;
-                    let index = this.domain.originalGridData.findIndex(row => angular.equals(row, this.domain.currentSelectedRecord));
-                    if (index != -1) {
-                        this.domain.originalGridData[index] = recordLockRecord;
-                    }
-                    if (angular.equals(this.domain.currentrecordLockGridResults[this.domain.currentRecordIndex], this.domain.currentSelectedRecord)) {
-                        this.domain.currentrecordLockGridResults[this.domain.currentRecordIndex] = recordLockRecord;
-                    }
-                    this.domain.currentSelectedRecord = recordLockRecord;
-                    this.record = data.recordLockRecord;
-                } else {
-                    this.record = data.recordLockRecord;
-                    this.domain.currentrecordLockGridResults.push(angular.copy(this.record));
-                    this.domain.originalGridData.push(angular.copy(this.record));
-                    this.domain.currentSelectedRecord = angular.copy(this.record);
-                    this.domain.currentRecordIndex = this.domain.currentrecordLockGridResults.length - 1;
+                let index = this.domain.originalGridData.findIndex(row => row.GLockFilePk == recordLock.GLockFilePk);
+                if(index != -1) {
+                    this.domain.originalGridData[index] = recordLock;
                 }
+
+                index = this.domain.currentRecordLockGridResults.findIndex(row => row.GLockFilePk == recordLock.GLockFilePk);
+                if(index != -1) {
+                    this.domain.currentRecordLockGridResults[index] = recordLock;
+                }
+
+                this.domain.currentSelectedRecord = recordLock;
+                this.changeRecordTo(this.domain.currentSelectedRecord);
                 this.clearDomainFlags();
             }
         })
