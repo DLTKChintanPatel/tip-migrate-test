@@ -1,4 +1,4 @@
-// LINT_TAG B64E70F343FCAF33B2DD0B2AED8674B2EF6B49A61F57444B30C05453E37CA2D2
+// LINT_TAG B05228F37B6BD5483DBC28AB065B4C86245C6C42B8A18BD859B540CCC48B1EAC
 'use strict';
 import $log from 'hlog';
 import LoginIdController from '../loginId.controller';
@@ -161,10 +161,15 @@ class loginIdProjectAccessController extends LoginIdController {
                         self.warningMessage = data.message;
                         angular.element("#loginIdProjectAccessWarningModal").modal("show");
                     } else {
-                        if (data.projectAccessLoginIdList) {
+                        if (data.projectAccessLoginIdList && data.projectAccessLoginIdList.length) {
                             this.loginIdProjectAccessGridData = data.projectAccessLoginIdList;
+                            const uniqueRStatusList = Array.from(new Set(data.projectAccessLoginIdList.map(item => item.rStatus)));
+                            this.allowOrDeny = uniqueRStatusList.length === 1
+                                ? uniqueRStatusList[0]
+                                : undefined;
                         } else {
                             this.loginIdProjectAccessGridData = [];
+                            this.allowOrDeny = 'I';
                         }
                     }
                 });
@@ -234,8 +239,9 @@ class loginIdProjectAccessController extends LoginIdController {
                     contract: data.contract,
                     whoModified: this.dataService.getUser().getUserData().loginId,
                     dateModified: result.data.currentDate,
-                    priority: data.priorityRating,
+                    priorityRating: data.priorityRating,
                     new: true,
+                    rStatus: this.allowOrDeny,
                     loginId: this.domain.currentSelectedLoginIdRecord.loginid,
                     businessUnit: this.domain.currentSelectedLoginIdRecord.businessUnit
                 };
@@ -244,6 +250,12 @@ class loginIdProjectAccessController extends LoginIdController {
                     this.domain.newProjectAccessList.push(newProjectAccess);
                 } else {
                     this.domain.newProjectAccessList = [newProjectAccess];
+                }
+
+                if (!this.loginIdProjectAccessGridData.length) {
+                    this.allowOrDeny = newProjectAccess.rStatus;
+                } else if (this.allowOrDeny !== newProjectAccess.rStatus) {
+                    this.allowOrDeny = undefined;
                 }
 
                 this.loginIdProjectAccessGridData.push(newProjectAccess);

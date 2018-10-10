@@ -1,9 +1,12 @@
 <div id="reporting" class=" white-bk" style="padding:20px">
     <div class="row equal-margin">
         <div class="row col-md-4">
-            <select class="form-control col-md-2" id="allow-deny" ng-disabled="vm.domain.isScreenReadOnly" ng-change="vm.dataModified()" ng-model="vm.allowOrDeny">
+            <select class="form-control col-md-2" id="allow-deny"
+                ng-disabled="vm.domain.isScreenReadOnly || !vm.loginIdProjectAccessGridData.length"
+                ng-change="vm.dataModified()"
+                ng-model="vm.allowOrDeny">
                 <option value = "A">A</option>
-                <option value = "D">D</option>
+                <option value = "I">D</option>
             </select>
             <label class="col-md-10" for="allow-deny">
                 <p>
