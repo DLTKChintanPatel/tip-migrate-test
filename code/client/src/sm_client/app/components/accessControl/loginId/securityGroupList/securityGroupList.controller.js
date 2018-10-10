@@ -1,4 +1,4 @@
-// LINT_TAG EC3E4705AED4DDC4EA49B6543DE1F23CD0D9AF51C4B7DF5604AB8C3449585CB3
+// LINT_TAG 339FDE59E280049BB7048DF1AC45EB5503D1765A86B010CD3D411631D8BB6F52
 'use strict';
 import $log from 'hlog';
 import LoginIdController from '../loginId.controller';
@@ -67,7 +67,7 @@ class securityGroupListController extends LoginIdController {
             loginId: this.domain.currentSelectedLoginIdRecord.loginid
         };
         if (this.domain.isCreatingNew) {
-            this.domain.securityGroupGridData = [];
+            this.domain.securityGroupGridData = this.domain.securityGroupGridData || [];
         } else {
             this.securityGroupListService.getSecurityGroupListData(params).then(data => {
                 if (data.securityGroupList) {
@@ -94,25 +94,7 @@ class securityGroupListController extends LoginIdController {
         this.securityGroupListGridConfig = this.listGetGridConfig(this);
     }
 
-    validateSaveRequest() {
-        let mapSecBU = {};
-        for (let group of this.domain.securityGroupGridData) {
-            if (mapSecBU[group.securityGroup] && mapSecBU[group.securityGroup][group.businessUnit]) {
-                return false;
-            }
-            mapSecBU[group.securityGroup] = {};
-            mapSecBU[group.securityGroup][group.businessUnit] = true;
-        }
-        return true;
-    }
-
     saveSecurityGroupList(){
-        if (!this.validateSaveRequest()){
-            let message = 'DUPLICATE_SECURITY_GROUP_EXISTS';
-            this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
-            angular.element('#warningModal').modal('show');
-            return;
-        }
         let params ={
             deletedSecurityGroups: this.deletedSecurityGroups,
             insertedSecurityGroups: [],

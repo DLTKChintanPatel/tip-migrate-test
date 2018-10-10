@@ -1,4 +1,4 @@
-// LINT_TAG D723E6E78F4FF8B3CDC7BCDDA1FD07BE5D66A6C7634C7B0E400DC2DE8BA4B41D
+// LINT_TAG 8F739E36DBF766046A18EA17485E08DC5E73BBBA27B2915D80B8E2C09E42ECC8
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../components.controller';
@@ -423,11 +423,13 @@ class LoginIdController extends ComponentController {
     checkGoingToStateToSaveModifiedData () {
         let goingToState = super.getGoingToState();
         let leavingState = this.leavingState;
-        if (( leavingState == "app.accesscontrol.loginid.currentbusinessunit" && goingToState == "app.accesscontrol.loginid.loginiddetails" )
-            || ( leavingState == "app.accesscontrol.loginid.loginiddetails" && goingToState == "app.accesscontrol.loginid.currentbusinessunit")
-            || (this.domain.isCreatingNew && goingToState == "app.accesscontrol.loginid.loginiddetails")
-            || (this.domain.isCreatingNew && goingToState == "app.accesscontrol.loginid.loginidsecuritygrouplist")
-        ) {
+        const freeSwitchableStates = ["app.accesscontrol.loginid.currentbusinessunit", "app.accesscontrol.loginid.loginiddetails"];
+        const isAllowedForNew = this.domain.isCreatingNew &&
+            (goingToState == "app.accesscontrol.loginid.loginiddetails" ||
+                goingToState == "app.accesscontrol.loginid.loginidsecuritygrouplist" ||
+                (leavingState == "app.accesscontrol.loginid.loginidsecuritygrouplist" && freeSwitchableStates.includes(goingToState))
+            )
+        if ((freeSwitchableStates.includes(leavingState) && freeSwitchableStates.includes(goingToState)) || isAllowedForNew) {
             return false;
         }
         return true;
