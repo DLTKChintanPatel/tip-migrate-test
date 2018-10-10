@@ -1,4 +1,4 @@
-// LINT_TAG C2F5403F99313A06FB7A186EBE6A969EEB32658FE0B2469F556D02F3CC23B2F8
+// LINT_TAG 8F46EFC98E8D36FEF67B93F303B1457E1454EB9BB9E55C79CCC38AFF32AB319A
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../components.controller';
@@ -14,6 +14,8 @@ class LoginIdController extends ComponentController {
         this.loginIdService = loginIdService;
         this.vari = this.dataService.returnLanguage();
         this.domain.isScreenReadOnly = false;
+        this.domain.cantAddNewLoginId = !(this.userCanEditPage('ACfrmLoginIdSetup318') && this.userCanEditPage('ACtsFormView319') && this.userCanEditPage('ACtsAccessControlPrivileges319') && this.userCanEditPage('ACtsSecurityGroups319'));
+        let self = this;
 
         if ( !this.vari ) {
             this.initLanguage( $timeout );
@@ -39,6 +41,10 @@ class LoginIdController extends ComponentController {
         if ( this.userData.menuAccessMap.ACfrmLoginIdSetup318.accessType == "V" ){
             this.domain.isScreenReadOnly = true;
         }
+
+        $scope.$on('BUSINESS_UNIT_CHANGED', function(event,arg){
+            self.userData = self.dataService.getUser().getUserData();
+        });
 
         this.activate();
     }
@@ -69,6 +75,14 @@ class LoginIdController extends ComponentController {
                 }
             });
         }
+    }
+
+    userCanViewPage(menuItem) {
+        return (!this.objectIsEmpty(this.userData.menuAccessMap[menuItem]) && this.userData.menuAccessMap[menuItem].accessType != 'N');
+    }
+
+    userCanEditPage(menuItem) {
+        return (!this.objectIsEmpty(this.userData.menuAccessMap[menuItem]) && this.userData.menuAccessMap[menuItem].accessType == 'E');
     }
 
     firstRecord() {
