@@ -1,4 +1,4 @@
-// LINT_TAG 132577DF3AA9C84BBBCD8526AE4221E545B28E8050A7C443A0F425C42F83E297
+// LINT_TAG ABF47AD9C16F88CC4D956118E494D232789113CDB935B11A4CB386AC938DEADF
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -66,6 +66,12 @@ class ncClosureController extends NonconformanceController {
             self.$state.go( self.stateName, {}, { "reload": self.stateName } );
             // self.activate();
         } );
+
+        $scope.$on( 'RECORD_CHANGED', function () {
+            //Called from UI config tab of NC Type Setup
+            self.$state.go( self.stateName, {}, { "reload": self.stateName } );
+        } );
+        
         $scope.$on( 'NC_RECORD_SAVE', function () {
             self.saveData();
         } );

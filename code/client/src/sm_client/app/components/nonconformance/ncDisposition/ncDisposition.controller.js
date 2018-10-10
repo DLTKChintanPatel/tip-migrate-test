@@ -1,4 +1,4 @@
-// LINT_TAG 3BB8D05EF6D75A25D097C9D3E58573CC61EE55FA47F67983AAA9E1303BB4F4CE
+// LINT_TAG E786F2E61A2BB630980D61A54E836206005B80881796BA8ED5B617821A1D815C
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -105,11 +105,18 @@ class ncDispositionController extends NonconformanceController {
             }
         } );
 
+        let self = this;
         $scope.$on( 'NC_RECORD_CHANGED', () => {
-            this.$state.go( this.stateName, {}, { "reload": this.stateName } );
+            self.$state.go( self.stateName, {}, { "reload": self.stateName } );
             // Activate not needed, state.go reloads the page & data already
             // this.activate();
         } );
+
+        $scope.$on( 'RECORD_CHANGED', function () {
+            //Called from UI config tab of NC Type Setup
+            self.$state.go( self.stateName, {}, { "reload": self.stateName } );
+        } );
+
         $scope.$on( 'NC_RECORD_SAVE', () => {
             this.saveCustomElementsData(this.ncLineItem.ncLetter, this.ncLineItem.lineNumber);
             if(!this.useDispositionManager) {
@@ -132,7 +139,6 @@ class ncDispositionController extends NonconformanceController {
         var displayAdminPane = false;
         this.handleAdminUIPaneOpenClose("NCDispositionId",displayAdminPane);
 
-        let self = this;
         $scope.$on('LANGUAGE_READY', function ( event ) {
             self.vari = self.dataService.returnLanguage();
             self.serialAssignGridConfig = self.getSerialAssignGridConfig();

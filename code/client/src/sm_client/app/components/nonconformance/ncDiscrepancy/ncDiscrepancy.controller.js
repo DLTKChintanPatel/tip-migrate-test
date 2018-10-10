@@ -1,4 +1,4 @@
-// LINT_TAG 2EF0FBD595ABC2971E5EA57AFA44DDCCCE7ACE3AD7B92943A68F73B91A075D7F
+// LINT_TAG 63B2C57605E46D8332DF806E3646DBD6F44662E299A80710D8F76A9CA9F4BA99
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -89,11 +89,16 @@ class ncDiscrepancyController extends NonconformanceController {
                 this.springlogout();
             }
         } );
-
+        let self = this;
         $scope.$on( 'NC_RECORD_CHANGED', () => {
-            this.$state.go( this.stateName, {}, { "reload": this.stateName } );
+            self.$state.go( self.stateName, {}, { "reload": self.stateName } );
             // Activate not needed, state.go reloads the page & data already
             // this.activate();
+        } );
+
+        $scope.$on( 'RECORD_CHANGED', function () {
+            //Called from UI config tab of NC Type Setup
+            self.$state.go( self.stateName, {}, { "reload": self.stateName } );
         } );
 
         $scope.$on( 'NC_RECORD_SAVE', () => {
@@ -118,7 +123,6 @@ class ncDiscrepancyController extends NonconformanceController {
         var displayAdminPane = false;
         this.handleAdminUIPaneOpenClose("NCDiscrepancyParentId",displayAdminPane);
 
-        let self = this;
         $scope.$on('LANGUAGE_READY', function ( event ) {
             self.vari = self.dataService.returnLanguage();
             self.serialAssignGridConfig = self.getSerialAssignGridConfig();
