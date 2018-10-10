@@ -1,4 +1,4 @@
-// LINT_TAG 637FE464FA3ECDF323CF6887E8C02734089C15EEFF03A097897664E7E34F741D
+// LINT_TAG 4AAFC727DE7589E3DEE1AA5590490E260DF761A8D16396CB14ED80FDDD9B3DA9
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -1960,7 +1960,7 @@ public class NonconformanceService {
             BeanUtils.copyProperties(ncTypehist, request.getNcType(), PropertyHelper.getNullPropertyNames(ncTypehist));
         }
         if(isNullorEmpty(response.getMessage())){
-            if(request.getNcType().getIsCommentRevised().equals("T")){
+            if("T".equals(request.getNcType().getIsCommentRevised())){
                 request.getNcType().setCommentsMtsn(memoService.saveMemoHtml("NC", request.getNcType().getBusinessUnit(), request.getNcType().getCommentText(), request.getNcType().getCommentsMtsn()));
             }
             NcType savedNcType = ncTypeDAO.saveOrUpdateNcType(request.getNcType(), request.isNewNcType());

@@ -1,4 +1,4 @@
-// LINT_TAG BEBBC4D52C52750D8361AC230C6D93AC71B741BCDFB27C6E11280D17335A35F3
+// LINT_TAG E634063B6F06FD4157E754E2D5558720498871A2FA45457E2692265763ED4498
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcIdSupplierRel;
@@ -785,7 +785,7 @@ public class AccessControlDAO extends BaseDAO {
         return isSuccess;
     }
     
-    public boolean saveOrUpdateAcIdsBum(AcIdsBum acIdsBum, boolean isNew) throws Exception {
+    public boolean saveOrUpdateAcIdsBum(AcIdsBum acIdsBum, boolean isNew, List<AcIdSecgrpRel> securityGroups) throws Exception {
         Transaction transaction = null;
         Session session = sessionFactory.openSession();
         boolean isSuccess = false;
@@ -794,6 +794,17 @@ public class AccessControlDAO extends BaseDAO {
             transaction.setTimeout(1000);
             if (isNew) {
                 session.save(acIdsBum);
+
+                for(AcIdSecgrpRel group : securityGroups){
+                    AcIdSecgrpRelAudit audit = new AcIdSecgrpRelAudit();
+                    PropertyHelper.copyProperties(group, audit, PropertyHelper.getNullPropertyNames(group));
+                    group.setAcIdSecgrpRelPk(0);
+                    audit.setAcIdSecgrpRelAuditPk(0);
+                    audit.setRecordStatus("ADDED");
+                    group.setRecordStatus("ADDED");
+                    session.save(group);
+                    session.save(audit);
+                }
             } else {
                 session.update(acIdsBum);
             }
