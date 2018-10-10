@@ -1,4 +1,4 @@
-// LINT_TAG EB8A5E4C5B42929A8A3FB296310E2EE9118C105CD159C6E18FF59C29B7648BC7
+// LINT_TAG 2EF0FBD595ABC2971E5EA57AFA44DDCCCE7ACE3AD7B92943A68F73B91A075D7F
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -175,6 +175,7 @@ class ncDiscrepancyController extends NonconformanceController {
 
     /** initUISortingOptions sets the bootstrap ui-sortable options. these allow ui fields to be dragged and dropped. */
     initUISortingOptions () {
+        let self = this;
         this.sortableOptionsNCDrawer = {
             "connectWith": '#NCDiscrepancyParentId .tipitem',
             'ui-floating': true,
@@ -185,12 +186,19 @@ class ncDiscrepancyController extends NonconformanceController {
             'ui-floating': true,
             "helper": 'clone',
             "receive":        () => {
-                this.generalView.map( function ( i ) {
-                    if( i.validationType == 'D' ) {
-                        i.validationType = 'O';
-                    }
-                    return i.id;
-                } )
+                this.receiving = true;
+            },
+            "update": () => {
+                if( this.receiving ) {
+                    this.generalView.map( function ( i ) {
+                        if( i.validationType == 'D' ) {
+                            i.validationType = 'O';
+                            self.updateNcType( self );
+                        }
+                        return i.id;
+                    } )
+                    this.receiving = false;
+                }
             }
         };
         this.sortableOptionsStandardView = {
@@ -198,12 +206,19 @@ class ncDiscrepancyController extends NonconformanceController {
             'ui-floating': true,
             "helper": 'clone',
             "receive":        () => {
-                this.standardView.map( function ( i ) {
-                    if( i.validationType == 'D' ) {
-                        i.validationType = 'O';
-                    }
-                    return i.id;
-                } )
+                this.receiving = true;
+            },
+            "update": () => {
+                if( this.receiving ) {
+                    this.standardView.map( function ( i ) {
+                        if( i.validationType == 'D' ) {
+                            i.validationType = 'O';
+                            self.updateNcType( self );
+                        }
+                        return i.id;
+                    } )
+                    this.receiving = false;
+                }
             }
         };
 
@@ -809,6 +824,8 @@ class ncDiscrepancyController extends NonconformanceController {
                 let elmentToMove = angular.copy(this.lookUpUIElementById[element]);
                 delete this.lookUpUIElementById[element];
                 elmentToMove.isVisible = true;
+                this.generalView = this.generalView.filter(function(el) { return el.id != element; });
+                this.standardView = this.standardView.filter(function(el) { return el.id != element; });
                 this.NCDrawerView.push(elmentToMove);
                 this.lookUpUIElementById[elmentToMove.id] = elmentToMove;
             }

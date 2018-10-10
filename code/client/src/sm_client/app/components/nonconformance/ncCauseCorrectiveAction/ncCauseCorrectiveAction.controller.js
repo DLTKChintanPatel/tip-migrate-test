@@ -1,4 +1,4 @@
-// LINT_TAG 888F426CA777EA538D1B2CDB92793786E5B50BE3D77594B99EFC0830701AFB0C
+// LINT_TAG 30569A85B2FA082865D56CADD7E80781839292E3807B41C61C723F1330358D68
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -107,22 +107,12 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
         this.sortableOptionsAdminDrawerView = {
             "connectWith": '#NCCauseParentId .tipitem',
             'ui-floating': true,
-            "helper": 'clone',
-            "stop":        () => {
-                this.NCDrawerView.map( function ( i ) {
-                    return i.id;
-                } ).join( ', ' );
-            }
+            "helper": 'clone'
         };
         this.sortableOptionsGeneralView = {
             "connectWith": '#NCCauseParentId .tipitem',
             'ui-floating': true,
-            "helper": 'clone',
-            "stop":        () => {
-                this.generalView.map( function ( i ) {
-                    return i.id;
-                } ).join( ', ' );
-            }
+            "helper": 'clone'
         };
 
         if ( this.userData.isWebAdmin == false ) {
