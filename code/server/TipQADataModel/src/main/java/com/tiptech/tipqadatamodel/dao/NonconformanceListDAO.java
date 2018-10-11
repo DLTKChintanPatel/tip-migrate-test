@@ -1,4 +1,4 @@
-// LINT_TAG D4AA91842DECF861993786BB362FFDDFDE0FFCBD8BDCF7E31FB6033ACFE3EC3E
+// LINT_TAG ECC6CFA3FD4DABC4DDF820BA652B55CBF79F5C029191A00F84EF12DB0FDDC0BA
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
@@ -679,7 +679,13 @@ public class NonconformanceListDAO extends BaseDAO {
                 String physAcct = ((String) item[57]);
                 ncRecord.setPhysicalAccountability("T".equals(physAcct)? Boolean.TRUE: Boolean.FALSE);
                 ncRecord.setDelayMin((item[58] != null ? ((Number)item[58]).longValue() : 0));
-                ncRecord.setHasCause((String) item[59]);
+                if (item[59] != null) {
+                    if (item[59] instanceof String) {
+                        ncRecord.setHasCause((String) item[59]);
+                    } else if (item[59] instanceof Character) {
+                        ncRecord.setHasCause(String.valueOf((Character) item[59]));
+                    }
+                }
                 ncRecord.setAllowPortalViewWoCause((String) item[60]);
                 // additional fields?
                 List<CustomDataDTO> addFields = new ArrayList<>();

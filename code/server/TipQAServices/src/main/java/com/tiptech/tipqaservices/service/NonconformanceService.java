@@ -1,4 +1,4 @@
-// LINT_TAG 4AAFC727DE7589E3DEE1AA5590490E260DF761A8D16396CB14ED80FDDD9B3DA9
+// LINT_TAG B2AA7DAE1CB2D5EF286E697E3B6615D80C96F3922FA34CFF849875DDC45214EB
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -341,7 +341,7 @@ public class NonconformanceService {
     InspectionUtilService inspectionUtilService;
     
     @Autowired
-    SnProcDAO snProcDAO;
+    private SnProcDAO snProcDAO;
 
     @Autowired
     private InspectionService inspectionService;
@@ -2754,9 +2754,12 @@ public class NonconformanceService {
     public NcTypeListResponseDTO getNcTypesToCreate(NcTypeRequestDTO request)throws Exception {
         NcTypeListResponseDTO response = new NcTypeListResponseDTO();
         try {
-            Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
-            List<String> ncTypesToCreate = allowDenyMap.get("NCTypesCreate");
             List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+            //Update the allow deny map in userInfo
+            Map<String, List<String>> allowDenyMap = userService.getAllowDenyMap(request.getBusinessUnit(), businessUnitList, userInfo.getSecurityGroups());
+            userInfo.setAllowDenyMap(allowDenyMap);
+
+            List<String> ncTypesToCreate = allowDenyMap.get("NCTypesCreate");
             String modLinkFrom = request.getModLinkFrom();
             if (userInfo.isSupplierLogin()) {
                 modLinkFrom = "PS";
