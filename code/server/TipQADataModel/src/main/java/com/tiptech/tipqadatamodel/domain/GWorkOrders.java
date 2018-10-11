@@ -1,7 +1,12 @@
+// LINT_TAG D18FC8CE000CED5FA1A1D8B83D5CAE2EC94458806A723651DB8E31EFEE6A2560
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.math.BigDecimal;
 import java.util.Date;
 
@@ -11,57 +16,69 @@ import java.util.Date;
 public class GWorkOrders  implements java.io.Serializable {
 
 
-     private long GWorkOrdersPk;
-     private String workOrder;
-     private String partNumber;
-     private String subjobNum;
-     private Date adddate;
-     private Date jobdate;
-     private String project;
-     private BigDecimal orderQty;
-     private String partRevision;
-     private String planner;
-     private String RStatus;
-     private Date schCompleteDate;
-     private String templateRouteCodeUsed;
-     private Long templateRouteRevUsed;
-     private String customerId;
-     private Long woPriority;
-     private BigDecimal woOffset;
-     private String snPattern;
-     private String businessUnit;
-     private BigDecimal partStdCost;
-     private String workOrderType;
-     private Date configEffDate;
-     private String bomConfigId;
-     private String productGroup;
-     private String productSubgroup;
-     private String fracasIdentifier;
-     private BigDecimal actualCost;
-     private String workSupervisor;
-     private String mrpRouteRev;
-     private String woRoutingTemplate;
-     private Long woRoutingTemplateRev;
-     private String whoModifiedRouting;
-     private Date dateModifiedRouting;
-     private Long routeRev;
-     private String routingFromHost;
-     private String acctClassCode;
-     private BigDecimal totalIncurredCost;
-     private String repairNumber;
-     private String hostMrpType;
-     private String hostOrganization;
-     private Date hostLastImportDate;
-     private long workOrderNoteMtsn;
-     private long attachmentGrp;
-     private String workOrderStatus;
-     private String routeType;
-     private String routeReleased;
-     private long templateRouteNumberUsed;
-     private String contract;
-     private String factoryCode;
-     private Long templateRoutingSeqIdUsed;
-     private String warehouse;
+    private long GWorkOrdersPk;
+    private String workOrder;
+    private String partNumber;
+    private String subjobNum;
+    @JsonSerialize(using = JsonDateSerializer.class)
+    @JsonDeserialize(using = JsonDateDeserializer.class)
+    private Date adddate;
+    @JsonSerialize(using = JsonDateSerializer.class)
+    @JsonDeserialize(using = JsonDateDeserializer.class)
+    private Date jobdate;
+    private String project;
+    private BigDecimal orderQty;
+    private String partRevision;
+    private String planner;
+    private String RStatus;
+    @JsonSerialize(using = JsonDateSerializer.class)
+    @JsonDeserialize(using = JsonDateDeserializer.class)
+    private Date schCompleteDate;
+    private String templateRouteCodeUsed;
+    private Long templateRouteRevUsed;
+    private String customerId;
+    private Long woPriority;
+    private BigDecimal woOffset;
+    private String snPattern;
+    private String businessUnit;
+    private BigDecimal partStdCost;
+    private String workOrderType;
+    @JsonSerialize(using = JsonDateSerializer.class)
+    @JsonDeserialize(using = JsonDateDeserializer.class)
+    private Date configEffDate;
+    private String bomConfigId;
+    private String productGroup;
+    private String productSubgroup;
+    private String fracasIdentifier;
+    private BigDecimal actualCost;
+    private String workSupervisor;
+    private String mrpRouteRev;
+    private String woRoutingTemplate;
+    private Long woRoutingTemplateRev;
+    private String whoModifiedRouting;
+    @JsonSerialize(using = JsonDateSerializer.class)
+    @JsonDeserialize(using = JsonDateDeserializer.class)
+    private Date dateModifiedRouting;
+    private Long routeRev;
+    private String routingFromHost;
+    private String acctClassCode;
+    private BigDecimal totalIncurredCost;
+    private String repairNumber;
+    private String hostMrpType;
+    private String hostOrganization;
+    @JsonSerialize(using = JsonDateSerializer.class)
+    @JsonDeserialize(using = JsonDateDeserializer.class)
+    private Date hostLastImportDate;
+    private long workOrderNoteMtsn;
+    private long attachmentGrp;
+    private String workOrderStatus;
+    private String routeType;
+    private String routeReleased;
+    private long templateRouteNumberUsed;
+    private String contract;
+    private String factoryCode;
+    private Long templateRoutingSeqIdUsed;
+    private String warehouse;
 
     public GWorkOrders() {
         super();
