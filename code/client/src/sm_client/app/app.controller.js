@@ -1,4 +1,4 @@
-// LINT_TAG 24CC14FCF0EECB901DB72335A78D1EAE32F9618E8F00AF5525CEE0321A78325E
+// LINT_TAG 5B0D733D99B1164784E8FABE7C5C5147592649070040E5E4407125447AF493FC
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2910,12 +2910,13 @@ class AppController extends ComponentController {
                                         "url": "app.codemaintenance.workordertype.workordertypequery",
                                         "accessType": this.userData.menuAccessMap["NCfrmNcTaskCode188"] ? this.userData.menuAccessMap["NCfrmNcTaskCode188"].accessType : "N"
                                     },
-                                    {
-                                        "isVisible": this.userCanViewPage('NCfrmGCustomer188'),
-                                        "name": lang.CUSTOMER_MASTER,
-                                        "url": "app.codemaintenance.customermaster.customermasterquery",
-                                        "accessType": this.userData.menuAccessMap["NCfrmGCustomer188"] ? this.userData.menuAccessMap["NCfrmGCustomer188"].accessType : "N"
-                                    },
+                                    // Put on Hold 10/11/2018
+                                    // {
+                                    //     "isVisible": this.userCanViewPage('NCfrmGCustomer188'),
+                                    //     "name": lang.CUSTOMER_MASTER,
+                                    //     "url": "app.codemaintenance.customermaster.customermasterquery",
+                                    //     "accessType": this.userData.menuAccessMap["NCfrmGCustomer188"] ? this.userData.menuAccessMap["NCfrmGCustomer188"].accessType : "N"
+                                    // },
                                 ]
                             }
                         ]
