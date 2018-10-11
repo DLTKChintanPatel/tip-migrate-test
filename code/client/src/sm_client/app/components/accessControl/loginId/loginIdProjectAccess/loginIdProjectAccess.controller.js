@@ -1,4 +1,4 @@
-// LINT_TAG 84231B868DD25ED6F1C3793C281EAB8218A30C2F8D01F26DF0E596C21A32B7CE
+// LINT_TAG 556EDD541200A3EF372C6A9A3AE8C86894173E55043BEF1EFEAA9869FE39AFA6
 'use strict';
 import $log from 'hlog';
 import LoginIdController from '../loginId.controller';
@@ -112,13 +112,13 @@ class loginIdProjectAccessController extends LoginIdController {
                 self.mapSource.filter(filter ? filter : null);
                 self.mapSource.sort(sortOptions ? sortOptions : null);
 
-                self.domain.currentLoginIdGridResults = self.mapSource.store()._array;
+                self.domain.loginIdSupplierAccessGridData = self.mapSource.store()._array;
 
                 if (filter || sortOptions) {
                     self.mapSource.load()
                         .done(function (items) {
                             $log.info('My filtered datasource', items);
-                            self.domain.currentLoginIdGridResults = items;
+                            self.domain.loginIdSupplierAccessGridData = items;
                             if (!self.domain.firstLoad) {
                                 this.currentSelectedProjectAccessRecord = this.loginIdProjectAccessGridData[0];
                                 self.changeSelectedRow();
