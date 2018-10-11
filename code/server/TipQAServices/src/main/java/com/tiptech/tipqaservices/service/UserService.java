@@ -1,4 +1,4 @@
-// LINT_TAG EA5EDA9668B21AA2F0D5D3E084BE1BEBEEB15DFE049C58300B2122A370B141A5
+// LINT_TAG E2EAED4F6BFA7BA70999BD0812850371F1787677AC023D632223AC72DD33FF30
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -790,7 +790,7 @@ public class UserService {
         return hashedPassword;
     }
     
-    private Map<String, List<String>> getAllowDenyMap(String businessUnit, List<String> businessUnitList, List<String> securityGroupList){
+    public Map<String, List<String>> getAllowDenyMap(String businessUnit, List<String> businessUnitList, List<String> securityGroupList){
         List userNCTypesView = securityDAO.getUserNCTypesView(businessUnit, businessUnitList, securityGroupList);
         List userNCTypesCreate = securityDAO.getUserNCTypesCreate(businessUnit, businessUnitList, securityGroupList);
         List userNCTypesEdit = securityDAO.getUserNCTypesEdit(businessUnit, businessUnitList, securityGroupList);

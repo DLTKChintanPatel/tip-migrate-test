@@ -1,4 +1,4 @@
-// LINT_TAG A911B88372A0C2F2FB5F64EAFB07EC023906F6C05EF71CB7D742B32FC232F37B
+// LINT_TAG 92B36922814D13CADAE5398B058FC542D74CF35D08112ACF93C4F7D81E8180BD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -13,6 +13,7 @@ import com.tiptech.tipqaservices.dto.CreateMultiNcDTO;
 import com.tiptech.tipqadatamodel.dto.GetNcMultipleReceiverResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GetReceiverTracebilityRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NCDailyActivityLogRequestDTO;
+import com.tiptech.tipqadatamodel.dto.NcParetoRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcProcessReportTypeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.NcProcessReportTypeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcProcessReportTypeResponseDTO;
@@ -1402,7 +1403,7 @@ public class NonconformanceController {
     }
     
     @RequestMapping(value = "/nc/pareto", consumes = MediaType.APPLICATION_FORM_URLENCODED_VALUE, method = RequestMethod.POST)
-    public ResponseEntity<byte[]> downloadParetoReport(@ModelAttribute NcBaseDTO req) {
+    public ResponseEntity<byte[]> downloadParetoReport(@ModelAttribute NcParetoRequestDTO req) {
         ResponseEntity<byte[]> response = null;
         try {
             if (req != null && req.validate()) {

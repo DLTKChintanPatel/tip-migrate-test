@@ -118,6 +118,7 @@ import com.tiptech.tipqaservices.dto.DefectCodeUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.DesignAuthorityListRequestDTO;
 import com.tiptech.tipqaservices.dto.DesignAuthorityListResponseDTO;
 import com.tiptech.tipqaservices.dto.DesignAuthorityUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.GetPersonnelTitleDTO;
 import com.tiptech.tipqaservices.dto.SaveCountryCodeRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveCountryCodeResponseDTO;
 import java.sql.SQLException;
@@ -125,6 +126,7 @@ import java.util.List;
 import com.tiptech.tipqaservices.dto.SaveOrUpdateTitleOccupationRequestDTO;
 import com.tiptech.tipqaservices.dto.TitleOccupationQueryRequestDTO;
 import com.tiptech.tipqaservices.dto.TitleOccupationQueryResponseDTO;
+import static java.util.Objects.isNull;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -623,15 +625,30 @@ public class CommonCodeMaintService {
         return response;
     }
 
-    public void saveOrUpdateTitleOccupationData(SaveOrUpdateTitleOccupationRequestDTO request) throws Exception {
+    public GetPersonnelTitleDTO saveOrUpdateTitleOccupationData(SaveOrUpdateTitleOccupationRequestDTO request) throws Exception {
+        GetPersonnelTitleDTO response = new GetPersonnelTitleDTO();
         Long acPersonnelTitlePk = request.getAcPersonnelTitlePk();
         String personnelTitle = request.getPersonnelTitle();
         String personnelTitleDesc = request.getPersonnelTitleDesc();
         String rStatus = request.getrStatus();
         String businessUnit = userInfo.getBusinessUnit();
-
-        accessControlDAO.saveOrUpdateTitleOccupationData(
+        if(!rStatus.equals("I") && !request.getReactivate() && acPersonnelTitlePk == 0){
+            AcPersonnelTitle personalTitleRecordFromDb = accessControlDAO.getPersonnelTitleRecord(businessUnit, personnelTitle);
+            if(!isNull(personalTitleRecordFromDb)){
+                if(personalTitleRecordFromDb.getRStatus().equals("A")){
+                    response.setMessage("ACTIVE_RECORD_EXIST");
+                }
+                else if(personalTitleRecordFromDb.getRStatus().equals("I")){
+                    response.setMessage("INACTIVE_RECORD_EXIST");
+                }
+                return response;
+            }
+        }
+        
+        AcPersonnelTitle personalTitleRecord = accessControlDAO.saveOrUpdateTitleOccupationData(
                 acPersonnelTitlePk, personnelTitle, personnelTitleDesc, rStatus, businessUnit);
+        response.setAcPersonnelTitle(personalTitleRecord);
+        return response;
     }
 
     public CountryCodeQueryResponseDTO getCountryCodeQueryResult(CountryCodeQueryRequestDTO request) {

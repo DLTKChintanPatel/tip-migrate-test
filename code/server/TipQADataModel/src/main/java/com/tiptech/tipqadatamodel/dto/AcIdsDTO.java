@@ -1,4 +1,4 @@
-// LINT_TAG 9B1C92980B7CC1F9FB2DD112707C0880295F70C6FDA8B47C0C2A5F25417D4A91
+// LINT_TAG D16DFCF7A28DEA9E72062DD6E39E362AABC04034849DC1B09EDFBD49DF19A80
 package com.tiptech.tipqadatamodel.dto;
 
 import java.util.Date;
@@ -40,6 +40,7 @@ public class AcIdsDTO {
     private String receiveGtEmail;
     private String partEngineer;
     private String mobilePhone;
+    private long attachmentGrpSignature;
     
     //Properties not in AcIds domain
     private String acIdsCommentText;
@@ -188,6 +189,10 @@ public class AcIdsDTO {
 
     public void setMobilePhone(String mobilePhone) {
         this.mobilePhone = mobilePhone;
+    }
+
+    public void setAttachmentGrpSignature(long attachmentGrpSignature) {
+        this.attachmentGrpSignature = attachmentGrpSignature;
     }
 
     public void setAcIdsCommentText(String acIdsCommentText) {
@@ -340,6 +345,10 @@ public class AcIdsDTO {
 
     public String getMobilePhone() {
         return mobilePhone;
+    }
+
+    public long getAttachmentGrpSignature() {
+        return attachmentGrpSignature;
     }
 
     public String getAcIdsCommentText() {
