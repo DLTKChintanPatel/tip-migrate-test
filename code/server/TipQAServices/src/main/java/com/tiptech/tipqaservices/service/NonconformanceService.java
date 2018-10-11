@@ -1,4 +1,4 @@
-// LINT_TAG 47C64DDC1999606E714B6065641F879880E2B4A3F80B1A33309A60A20C0E3295
+// LINT_TAG 40874A28AE4E0F00F6C90C9D1B92D84E99DBAAB7B765AA5822889A3A910E383E
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -3566,14 +3566,23 @@ public class NonconformanceService {
         if(ncTypeHistObj.getAutoAllocateSnAtWcl().equals("T")){
             List<NcSerialDisp> ncSerialDispList = nonconformanceDAO.getNcSerialDispList(aNonconformance.getNcsn(), aNonconformance.getBusinessUnit());
             for(NcSerialDisp ncSerialDisp: ncSerialDispList){
-                NcSerialCls record = new NcSerialCls();
+                boolean update = true;
+                NcSerialCls record = nonconformanceDAO.getNcSerialCls(ncSerialDisp.getNcsn(), ncSerialDisp.getNcLetter(), ncSerialDisp.getNcTransactSn(), ncSerialDisp.getBusinessUnit(), ncSerialDisp.getLineNumber());
+                if(record == null) {
+                    update = false;
+                    record = new NcSerialCls();
+                }
                 record.setBusinessUnit(ncSerialDisp.getBusinessUnit());
                 record.setLineNumber(ncSerialDisp.getLineNumber());
                 record.setNcLetter(ncSerialDisp.getNcLetter());
                 record.setNcTransactSn(ncSerialDisp.getNcTransactSn());
                 record.setNcsn(ncSerialDisp.getNcsn());
                 record.setQuantity(ncSerialDisp.getQuantity());
-                nonconformanceDAO.saveNcSerialCls(record);
+                if(update) {
+                    nonconformanceDAO.updateNcSerialCls(record);
+                } else {
+                    nonconformanceDAO.saveNcSerialCls(record);
+                }
             }
         }
         aNonconformance.setNcStatus("WCL");

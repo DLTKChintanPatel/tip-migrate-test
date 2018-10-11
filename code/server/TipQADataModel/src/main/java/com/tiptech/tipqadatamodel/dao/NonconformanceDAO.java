@@ -1,4 +1,4 @@
-// LINT_TAG 6EDE4360BE73D37CB212C19EBC7D6FE4381A76307EBFE7B328E538FBFEC93716
+// LINT_TAG 44F12D1B1AA78278D6FF66507F24EBF680452947581AF9FAD87C5966B433BF21
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -956,6 +956,18 @@ public class NonconformanceDAO extends BaseDAO {
         Criteria cr = session.createCriteria(NcSerialCls.class);
         cr.add(Restrictions.eq("ncsn", ncsn));
         cr.add(Restrictions.eq("ncLetter", aLetter));
+        cr.add(Restrictions.eq("ncTransactSn", anNcTransactSn));
+        cr.add(Restrictions.eq("businessUnit", aBusinessUnit));
+        NcSerialCls record = (NcSerialCls)cr.uniqueResult();
+        return record;
+    }
+    
+    public NcSerialCls getNcSerialCls(long ncsn, String aLetter, long anNcTransactSn, String aBusinessUnit, long lineNumber) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(NcSerialCls.class);
+        cr.add(Restrictions.eq("ncsn", ncsn));
+        cr.add(Restrictions.eq("ncLetter", aLetter));
+        cr.add(Restrictions.eq("lineNumber", lineNumber));
         cr.add(Restrictions.eq("ncTransactSn", anNcTransactSn));
         cr.add(Restrictions.eq("businessUnit", aBusinessUnit));
         NcSerialCls record = (NcSerialCls)cr.uniqueResult();
