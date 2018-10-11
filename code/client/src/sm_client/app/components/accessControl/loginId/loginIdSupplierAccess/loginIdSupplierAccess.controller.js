@@ -1,4 +1,4 @@
-// LINT_TAG 42ECF7246C6EE919E00979E2CA29BA44D031FA273AE2F08FCC18005E65B02711
+// LINT_TAG 614EAA301486BB7048816079E23F293FAE48D2D11C47947E8C5E8DF18C3A6899
 'use strict';
 import $log from 'hlog';
 import LoginIdController from '../loginId.controller';
@@ -51,6 +51,8 @@ class loginIdSupplierAccessController extends LoginIdController {
                 self.springlogout();
             }
         });
+
+        $scope.$on('LOGIN_ID_RECORD_CHANGED', this.loadData.bind(this));
 
         $scope.$on('LOGIN_ID_SAVE_CHANGES', this.handleChanges.bind(this));
 
