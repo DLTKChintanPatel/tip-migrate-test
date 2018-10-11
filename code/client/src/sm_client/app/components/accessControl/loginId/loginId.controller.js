@@ -1,4 +1,4 @@
-// LINT_TAG B250575660C1EE85FFF580FF0B70F4C14021CAA33F7F869D3B541F6F70BB2572
+// LINT_TAG C3EBC571F953D5471D92C4DD4D327BA40D2F5DAB0CBE98BFF8D0D27A0BF8143A
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../components.controller';
@@ -63,6 +63,10 @@ class LoginIdController extends ComponentController {
 
                 } else {
                     self.domain.currentSelectedLoginIdDetail = data.acIds;
+                    //As we are saving digital signature attachment grp id in AC_IDS table so we need to
+                    //use default business unit to upload and fetch image
+                    self.domain.digitalSignatureAttachmentSettings.businessUnit = self.domain.currentSelectedLoginIdDetail.dfltBusinessUnit;
+                    self.domain.digitalSignatureAttachmentSettings.attachmentGrp = self.domain.currentSelectedLoginIdDetail.attachmentGrpSignature;
                     self.convertLoginIdDetailsData(self);
                     self.domain.preserveCurrentSelectedLoginIdDetail = angular.copy(self.domain.currentSelectedLoginIdDetail);
                     self.domain.loginIdCountryCodeGridData = data.countryCodeList;
@@ -72,8 +76,34 @@ class LoginIdController extends ComponentController {
                     self.domain.preserveCurrentBusinessUnitDetail = angular.copy(self.domain.currentBusinessUnitDetail);
                     self.loadLoginIdCommentText(self);
                     self.loadCurrentBusinessUnitCommentText(self);
+                    self.getDigitalSignatureImage(self);
                 }
             });
+        }
+    }
+
+    getDigitalSignatureImage(self) {
+        if(self.domain.currentSelectedLoginIdDetail.attachmentGrpSignature) {
+            let params = {
+                moduleType: 'AC',
+                rStatus: 'A',
+                //As we are saving digital signature attachment grp id in AC_IDS 
+                //table so we need to use default business unit to fetch image
+                businessUnit: self.domain.currentSelectedLoginIdDetail.dfltBusinessUnit,
+                atSn: 0,
+                atRev: 0,
+                attachmentGrp: self.domain.currentSelectedLoginIdDetail.attachmentGrpSignature
+            }
+    
+            self.dataService.getAdhocAttachment(params).then(result => {
+                if(result.data.attachment) {
+                    self.domain.digitalSignatureImageSrc = result.data.attachment;
+                } else {
+                    self.domain.digitalSignatureImageSrc = "R0lGODlhAQABAPAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==";
+                }
+            })
+        } else {
+            self.domain.digitalSignatureImageSrc = "R0lGODlhAQABAPAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==";
         }
     }
 
@@ -135,7 +165,9 @@ class LoginIdController extends ComponentController {
         this.deletedCountryCodeList = [];
         this.domain.securityGroupGridData = [];
         this.domain.loginIdCountryCodeGridData = [];
-
+        this.domain.digitalSignatureAttachmentSettings.businessUnit = this.domain.currentSelectedLoginIdDetail.dfltBusinessUnit;
+        this.domain.digitalSignatureAttachmentSettings.attachmentGrp = 0;
+        this.getDigitalSignatureImage(this);
         this.$state.go("app.accesscontrol.loginid.loginiddetails");
         this.domain.isCreatingNew = true;
         this.domain.isEditMode = true;

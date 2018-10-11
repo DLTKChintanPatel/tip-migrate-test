@@ -11,6 +11,11 @@ class CountryCodeQueryController extends CountryCodeController {
         this.$state = $state;
         this.countryCodeQueryService = countryCodeQueryService;
         this.parentScope = $scope.$parent.$parent.vm;
+        let self = this;
+
+        $scope.$on( 'LANGUAGE_READY', function () {
+            self.vari = self.dataService.returnLanguage();
+        } );
     } 
 
     clearQuery(){

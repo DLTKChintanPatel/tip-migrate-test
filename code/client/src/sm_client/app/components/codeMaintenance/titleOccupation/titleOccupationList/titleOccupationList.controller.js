@@ -37,6 +37,11 @@ class TitleOccupationListController extends TitleOccupationController {
             }
         } );
 
+        $scope.$on( 'LANGUAGE_READY', function () {
+            self.vari = self.dataService.returnLanguage();
+            self.specificInstrucionListGridConfig = self.listGetGridConfig(self);
+        } );
+
         $scope.$on('SAVE_DATA', function (event, arg) {
             self.saveData();
         });
@@ -47,10 +52,6 @@ class TitleOccupationListController extends TitleOccupationController {
 
         $scope.$on('DELETE_TITLE_OCCUPATION', function (event, args) {
             self.deleteTitleOccupation();
-        });
-
-        $scope.$on('REACTIVATE_TITLE_OCCUPATION', function (event, args) {
-            self.reactivateTitleOccupation();
         });
 
         $scope.$on('CANCEL_CHANGES', function (event, args) {
@@ -121,26 +122,26 @@ class TitleOccupationListController extends TitleOccupationController {
                     this.changeSelectedRow();
                 }
 
-                self.mapSource.filter(filter ? filter: null);
-                self.mapSource.sort(sortOptions ? sortOptions:null);
+                // self.mapSource.filter(filter ? filter: null);
+                // self.mapSource.sort(sortOptions ? sortOptions:null);
 
-                self.domain.currentTitleOccupationGridResults = self.mapSource.store()._array;
+                // self.domain.currentTitleOccupationGridResults = self.mapSource.store()._array;
 
-                if (filter || sortOptions){
-                    self.mapSource.load()
-                    .done(function (items) {
-                        $log.info('My filtered datasource', items);
-                        self.domain.currentTitleOccupationGridResults = items;
-                        if(!self.domain.firstLoad){
-                            self.domain.currentRecordIndex = 0;
-                            self.setRecord(( self.domain.currentTitleOccupationGridResults[self.domain.currentRecordIndex]));
-                            self.changeSelectedRow();
-                        }
-                        else{
-                            self.domain.firstLoad = false;
-                        }
-                    });
-                }
+                // if (filter || sortOptions){
+                //     self.mapSource.load()
+                //     .done(function (items) {
+                //         $log.info('My filtered datasource', items);
+                //         self.domain.currentTitleOccupationGridResults = items;
+                //         if(!self.domain.firstLoad){
+                //             self.domain.currentRecordIndex = 0;
+                //             self.setRecord(( self.domain.currentTitleOccupationGridResults[self.domain.currentRecordIndex]));
+                //             self.changeSelectedRow();
+                //         }
+                //         else{
+                //             self.domain.firstLoad = false;
+                //         }
+                //     });
+                // }
             }
         }
 
@@ -152,7 +153,7 @@ class TitleOccupationListController extends TitleOccupationController {
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
             this.domain.currentSelectedTitleOccupationRecord = e.data
-            this.domain.currentRecordIndex = this.domain.currentTitleOccupationGridResults.indexOf(e.data);
+            this.domain.currentRecordIndex = this.titleOccupationGridData.indexOf(e.data);
             this.$state.go("app.codemaintenance.titleoccupation.titleoccupationdetails");
         }
 
@@ -171,10 +172,17 @@ class TitleOccupationListController extends TitleOccupationController {
 
     createNewTitleOccupation() {
         this.domain.isCreatingNewTitleOccupation = true;
+        this.domain.isDataModified = true;
+        this.domain.saveDataDisable = false;
+        this.domain.deleteDisable = true;
+        this.domain.createNewDisable = true;
+        this.domain.navigationDisabled = true;
         this.domain.currentSelectedTitleOccupationRecord = Object.assign(angular.copy(this.domain.currentSelectedTitleOccupationRecord), {
             personnelTitle: '',
             personnelTitleDesc: '',
-            acPersonnelTitlePk: null
+            acPersonnelTitlePk: 0,
+            businessUnit: this.userData.businessUnit,
+            rstatus: 'A'
         });
         this.$state.go("app.codemaintenance.titleoccupation.titleoccupationdetails");
     }
@@ -185,26 +193,42 @@ class TitleOccupationListController extends TitleOccupationController {
 
         this.titleOccupationGridData.splice(currentRecordIndex, 1);
 
-        if (Array.isArray(this.deletedTitleOccupationList)) {
-            this.deletedTitleOccupationList.push(currentRecord);
-        } else {
-            this.deletedTitleOccupationList = [currentRecord];
-        }
-
         if(this.titleOccupationGridData.length) {
             this.domain.currentSelectedTitleOccupationRecord = this.titleOccupationGridData[0];
             this.changeSelectedRow();
         }
 
-        this.domain.isDataModified = true;
-        this.domain.saveDataDisable = false;
+        // this.domain.isDataModified = true;
+        // this.domain.saveDataDisable = false;
+        this.saveData(currentRecord, "I");
     }
 
-    saveData() {
-        this.deletedTitleOccupationList.forEach(record => {
-            this.changeRStatus(record, 'I');
-        })
+    saveData(record, rStatus) {
+        let params = {
+            acPersonnelTitlePk: record.acPersonnelTitlePk,
+            personnelTitle: record.personnelTitle,
+            personnelTitleDesc: record.personnelTitleDesc,
+            rStatus: rStatus,
+            reactivate: rStatus == "A"
+        };
+        this.dataService.saveOrUpdateTitleOccupationData(params).then(data => {
+            if (data.data.message) {
+                this.warningMessage = data.data.message;
+                angular.element("#titleOccupationDetailsWarningModal").modal("show");
+            } else {
+                this.domain.isDataModified = false;
+                this.domain.saveDataDisable = true;
+
+                if (this.domain.titleOccupationGridData.length) {
+                    this.domain.currentSelectedTitleOccupationRecord = {};
+                    this.domain.titleOccupationGridData.splice(this.domain.currentRecordIndex, 1);
+                    this.$state.go('app.codemaintenance.titleoccupation.titleoccupationlist', {}, { "reload": 'app.codemaintenance.titleoccupation.titleoccupationlist' });
+                }
+            }
+        });
     }
+
+    
 
     cancelChanges() {
         if(this.domain.titleOccupationGridData) {
@@ -212,35 +236,15 @@ class TitleOccupationListController extends TitleOccupationController {
         } else {
             this.titleOccupationGridData = [];
         }
+        this.domain.isCreatingNewTitleOccupation = false;
+        this.domain.isDataModified = false;
+        this.domain.saveDataDisable = true;
+        this.domain.deleteDisable = false;
+        this.domain.createNewDisable = false;
+        this.domain.navigationDisabled = false;
+
     }
 
-    reactivateTitleOccupation() {
-        this.changeRStatus('A');
-    }
-
-    changeRStatus(record, rStatus) {
-        let params = {
-            acPersonnelTitlePk: record.acPersonnelTitlePk,
-            personnelTitle: record.personnelTitle,
-            personnelTitleDesc: record.personnelTitleDesc,
-            rStatus: rStatus
-        };
-        this.titleOccupationListService.saveOrUpdateTitleOccupationData(params).then(data => {
-            if (data.message) {
-                this.warningMessage = data.message;
-                angular.element("#titleOccupationDetailsWarningModal").modal("show");
-            } else {
-                this.domain.isCreatingNewTitleOccupation = false;
-                this.domain.isDataModified = false;
-                this.domain.saveDataDisable = true;
-
-                if (this.titleOccupationGridData.length) {
-                    this.domain.currentSelectedTitleOccupationRecord = this.titleOccupationGridData[0];
-                    this.changeSelectedRow();
-                }
-            }
-        });
-    }
 }
 
 export default TitleOccupationListController;

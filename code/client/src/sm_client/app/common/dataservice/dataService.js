@@ -1,4 +1,4 @@
-// LINT_TAG E6B70A97A337F31660E3EDBFE4F3E974F872F114E67D4A8795C3166539EC9734
+// LINT_TAG 41C537AA9C150A0845B7B2BF295BA8B24BF5C61E93246A731508A0AEF5277BC5
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4090,6 +4090,14 @@ class DataService {
 
     deleteRecordLock(params) {
         return this.doPut("deleteRecordLock", params);
+    }
+
+    getCustomerMasterQueryResult(params) {
+        return this.doPut("cm/getCustomerMasterQueryResult", params);
+    }
+
+    getCustomerSites(params) {
+        return this.doPut("cm/getCustomerSites", params);
     }
 
     static factory ( $q, $http, restService ) {
