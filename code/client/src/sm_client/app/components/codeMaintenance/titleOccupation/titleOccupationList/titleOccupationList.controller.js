@@ -37,6 +37,11 @@ class TitleOccupationListController extends TitleOccupationController {
             }
         } );
 
+        $scope.$on( 'LANGUAGE_READY', function () {
+            self.vari = self.dataService.returnLanguage();
+            self.specificInstrucionListGridConfig = self.listGetGridConfig(self);
+        } );
+
         $scope.$on('SAVE_DATA', function (event, arg) {
             self.saveData();
         });
@@ -171,6 +176,7 @@ class TitleOccupationListController extends TitleOccupationController {
         this.domain.saveDataDisable = false;
         this.domain.deleteDisable = true;
         this.domain.createNewDisable = true;
+        this.domain.navigationDisabled = true;
         this.domain.currentSelectedTitleOccupationRecord = Object.assign(angular.copy(this.domain.currentSelectedTitleOccupationRecord), {
             personnelTitle: '',
             personnelTitleDesc: '',
@@ -187,26 +193,42 @@ class TitleOccupationListController extends TitleOccupationController {
 
         this.titleOccupationGridData.splice(currentRecordIndex, 1);
 
-        if (Array.isArray(this.deletedTitleOccupationList)) {
-            this.deletedTitleOccupationList.push(currentRecord);
-        } else {
-            this.deletedTitleOccupationList = [currentRecord];
-        }
-
         if(this.titleOccupationGridData.length) {
             this.domain.currentSelectedTitleOccupationRecord = this.titleOccupationGridData[0];
             this.changeSelectedRow();
         }
 
-        this.domain.isDataModified = true;
-        this.domain.saveDataDisable = false;
+        // this.domain.isDataModified = true;
+        // this.domain.saveDataDisable = false;
+        this.saveData(currentRecord, "I");
     }
 
-    saveData() {
-        this.deletedTitleOccupationList.forEach(record => {
-            this.changeRStatus(record, 'I');
-        })
+    saveData(record, rStatus) {
+        let params = {
+            acPersonnelTitlePk: record.acPersonnelTitlePk,
+            personnelTitle: record.personnelTitle,
+            personnelTitleDesc: record.personnelTitleDesc,
+            rStatus: rStatus,
+            reactivate: rStatus == "A"
+        };
+        this.dataService.saveOrUpdateTitleOccupationData(params).then(data => {
+            if (data.data.message) {
+                this.warningMessage = data.data.message;
+                angular.element("#titleOccupationDetailsWarningModal").modal("show");
+            } else {
+                this.domain.isDataModified = false;
+                this.domain.saveDataDisable = true;
+
+                if (this.domain.titleOccupationGridData.length) {
+                    this.domain.currentSelectedTitleOccupationRecord = {};
+                    this.domain.titleOccupationGridData.splice(this.domain.currentRecordIndex, 1);
+                    this.$state.go('app.codemaintenance.titleoccupation.titleoccupationlist', {}, { "reload": 'app.codemaintenance.titleoccupation.titleoccupationlist' });
+                }
+            }
+        });
     }
+
+    
 
     cancelChanges() {
         if(this.domain.titleOccupationGridData) {
@@ -214,6 +236,13 @@ class TitleOccupationListController extends TitleOccupationController {
         } else {
             this.titleOccupationGridData = [];
         }
+        this.domain.isCreatingNewTitleOccupation = false;
+        this.domain.isDataModified = false;
+        this.domain.saveDataDisable = true;
+        this.domain.deleteDisable = false;
+        this.domain.createNewDisable = false;
+        this.domain.navigationDisabled = false;
+
     }
 
 }

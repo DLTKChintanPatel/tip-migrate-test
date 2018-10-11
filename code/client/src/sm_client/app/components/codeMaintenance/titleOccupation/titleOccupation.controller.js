@@ -68,7 +68,13 @@ class TitleOccupationController extends ComponentController{
         this.titleOccupationScope.$broadcast('CREATE_TITLE_OCCUPATION');
     }
 
-    deleteTitleOccupation() {
+    deleteData() {
+        this.warningYesNoMessage = this.vari[0].DELETE_RECORD_QUESTION;
+        angular.element("#titleOccupationYesNoWarningModal").modal("show");
+        this.softWarningMessageClickYes = this.deleteRecord;
+    }
+
+    deleteRecord(){
         this.titleOccupationScope.$broadcast('DELETE_TITLE_OCCUPATION');
     }
 
@@ -148,7 +154,7 @@ class TitleOccupationController extends ComponentController{
             personnelTitle: record.personnelTitle,
             personnelTitleDesc: record.personnelTitleDesc,
             rStatus: rStatus,
-            reactivate: true
+            reactivate: rStatus == "A"
         };
         this.dataService.saveOrUpdateTitleOccupationData(params).then(data => {
             if (data.message) {

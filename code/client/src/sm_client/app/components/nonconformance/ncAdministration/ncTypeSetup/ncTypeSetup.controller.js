@@ -1,4 +1,4 @@
-// LINT_TAG E1C3FE999F52DF990D80331045F65347BA16297511B72A51F260D38804EA85A2
+// LINT_TAG D07A9E31AE15545868FB2BD24D257AB4F795F36C15795D7D7D192633F7E211FA
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -178,30 +178,30 @@ class NcTypeSetupController extends ComponentController {
     }
 
     prevRecord() {
-        if (this.domain.ncTypeListGridData && this.domain.ncTypeListGridData.length > 1 && this.domain.currentRecordIndex > 0) {
+        if (this.domain.originalGridData && this.domain.originalGridData.length > 1 && this.domain.currentRecordIndex > 0) {
             this.domain.currentRecordIndex--;
-            this.setRecord(this.domain.ncTypeListGridData[this.domain.currentRecordIndex]);
+            this.setRecord(this.domain.originalGridData[this.domain.currentRecordIndex]);
         }
     }
 
     nextRecord() {
-        if (this.domain.ncTypeListGridData && this.domain.ncTypeListGridData.length > 1 && this.domain.currentRecordIndex < this.domain.ncTypeListGridData.length - 1) {
+        if (this.domain.originalGridData && this.domain.originalGridData.length > 1 && this.domain.currentRecordIndex < this.domain.originalGridData.length - 1) {
             this.domain.currentRecordIndex++;
-            this.setRecord(this.domain.ncTypeListGridData[this.domain.currentRecordIndex]);
+            this.setRecord(this.domain.originalGridData[this.domain.currentRecordIndex]);
         }
     }
 
     firstRecord() {
-        if (this.domain.ncTypeListGridData && this.domain.ncTypeListGridData.length > 1) {
+        if (this.domain.originalGridData && this.domain.originalGridData.length > 1) {
             this.domain.currentRecordIndex = 0;
-            this.setRecord(this.domain.ncTypeListGridData[this.domain.currentRecordIndex]);
+            this.setRecord(this.domain.originalGridData[this.domain.currentRecordIndex]);
         }
     }
 
     lastRecord() {
-        if (this.domain.ncTypeListGridData && this.domain.ncTypeListGridData.length > 1) {
-            this.domain.currentRecordIndex = this.domain.ncTypeListGridData.length - 1;
-            this.setRecord(this.domain.ncTypeListGridData[this.domain.currentRecordIndex]);
+        if (this.domain.originalGridData && this.domain.originalGridData.length > 1) {
+            this.domain.currentRecordIndex = this.domain.originalGridData.length - 1;
+            this.setRecord(this.domain.originalGridData[this.domain.currentRecordIndex]);
         }
     }
 
@@ -213,11 +213,11 @@ class NcTypeSetupController extends ComponentController {
     }
 
     allowPrev () {
-        return ( this.domain.ncTypeListGridData && this.domain.saveDataDisable && this.domain.currentRecordIndex > 0 ) ? true : false;
+        return ( this.domain.originalGridData && this.domain.saveDataDisable && this.domain.currentRecordIndex > 0 ) ? true : false;
     }
 
     allowNext () {
-        return ( this.domain.ncTypeListGridData && this.domain.saveDataDisable && this.domain.currentRecordIndex < ( this.domain.ncTypeListGridData.length - 1 ) ) ? true : false;
+        return ( this.domain.originalGridData && this.domain.saveDataDisable && this.domain.currentRecordIndex < ( this.domain.originalGridData.length - 1 ) ) ? true : false;
     }
 
     dataModified() {
