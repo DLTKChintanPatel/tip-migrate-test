@@ -1,4 +1,4 @@
-// LINT_TAG E9506C10C26102C0E6172348E7D09D7E7C4D19D22975F6D687ED8790522BD9B8
+// LINT_TAG FA4BAB40504AF6405C41A21E118F5988457F143C21A73211F9E478D462CFD3CF
 'use strict';
 import $log from 'hlog';
 import ncReportsController from '../ncReports.controller';
@@ -113,7 +113,7 @@ class ncReportsParetoController extends ncReportsController {
 
         let type = [];
         for(var i = 0; i < this.record.ncType.length; i++){
-            type.push(this.record.ncType[i].value);
+            type.push(this.record.ncType[i].typeCode);
         }
 
         let params = {
@@ -153,6 +153,7 @@ class ncReportsParetoController extends ncReportsController {
             reportStyle: this.record.reportStyle,
             paretoOption: this.record.paretoOption,
             groupBy: this.record.groupBy,
+            showBlank: this.record.showBlank,
             businessUnit: this.userData.businessUnit,
         };
 
@@ -164,7 +165,8 @@ class ncReportsParetoController extends ncReportsController {
         this.record.paretoOption = "N";
         this.record.groupBy = "partNumber";
         this.record.minPareto = 0;
-        this.record.reportOption = "D"
+        this.record.reportOption = "D";
+        this.record.showBlank = true;
         this.record.ncStatus = [
                 {value: 'NEW', text:'{{vm.vari[0].NEW_MULTI_SELECT}}'},
                 {value: 'SPR', text:'{{vm.vari[0].SPR_MULTI_SELECT}}'},

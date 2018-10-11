@@ -1,4 +1,4 @@
-// LINT_TAG EB8A5E4C5B42929A8A3FB296310E2EE9118C105CD159C6E18FF59C29B7648BC7
+// LINT_TAG 63B2C57605E46D8332DF806E3646DBD6F44662E299A80710D8F76A9CA9F4BA99
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -89,11 +89,16 @@ class ncDiscrepancyController extends NonconformanceController {
                 this.springlogout();
             }
         } );
-
+        let self = this;
         $scope.$on( 'NC_RECORD_CHANGED', () => {
-            this.$state.go( this.stateName, {}, { "reload": this.stateName } );
+            self.$state.go( self.stateName, {}, { "reload": self.stateName } );
             // Activate not needed, state.go reloads the page & data already
             // this.activate();
+        } );
+
+        $scope.$on( 'RECORD_CHANGED', function () {
+            //Called from UI config tab of NC Type Setup
+            self.$state.go( self.stateName, {}, { "reload": self.stateName } );
         } );
 
         $scope.$on( 'NC_RECORD_SAVE', () => {
@@ -118,7 +123,6 @@ class ncDiscrepancyController extends NonconformanceController {
         var displayAdminPane = false;
         this.handleAdminUIPaneOpenClose("NCDiscrepancyParentId",displayAdminPane);
 
-        let self = this;
         $scope.$on('LANGUAGE_READY', function ( event ) {
             self.vari = self.dataService.returnLanguage();
             self.serialAssignGridConfig = self.getSerialAssignGridConfig();
@@ -175,6 +179,7 @@ class ncDiscrepancyController extends NonconformanceController {
 
     /** initUISortingOptions sets the bootstrap ui-sortable options. these allow ui fields to be dragged and dropped. */
     initUISortingOptions () {
+        let self = this;
         this.sortableOptionsNCDrawer = {
             "connectWith": '#NCDiscrepancyParentId .tipitem',
             'ui-floating': true,
@@ -185,12 +190,19 @@ class ncDiscrepancyController extends NonconformanceController {
             'ui-floating': true,
             "helper": 'clone',
             "receive":        () => {
-                this.generalView.map( function ( i ) {
-                    if( i.validationType == 'D' ) {
-                        i.validationType = 'O';
-                    }
-                    return i.id;
-                } )
+                this.receiving = true;
+            },
+            "update": () => {
+                if( this.receiving ) {
+                    this.generalView.map( function ( i ) {
+                        if( i.validationType == 'D' ) {
+                            i.validationType = 'O';
+                            self.updateNcType( self );
+                        }
+                        return i.id;
+                    } )
+                    this.receiving = false;
+                }
             }
         };
         this.sortableOptionsStandardView = {
@@ -198,12 +210,19 @@ class ncDiscrepancyController extends NonconformanceController {
             'ui-floating': true,
             "helper": 'clone',
             "receive":        () => {
-                this.standardView.map( function ( i ) {
-                    if( i.validationType == 'D' ) {
-                        i.validationType = 'O';
-                    }
-                    return i.id;
-                } )
+                this.receiving = true;
+            },
+            "update": () => {
+                if( this.receiving ) {
+                    this.standardView.map( function ( i ) {
+                        if( i.validationType == 'D' ) {
+                            i.validationType = 'O';
+                            self.updateNcType( self );
+                        }
+                        return i.id;
+                    } )
+                    this.receiving = false;
+                }
             }
         };
 
@@ -809,6 +828,8 @@ class ncDiscrepancyController extends NonconformanceController {
                 let elmentToMove = angular.copy(this.lookUpUIElementById[element]);
                 delete this.lookUpUIElementById[element];
                 elmentToMove.isVisible = true;
+                this.generalView = this.generalView.filter(function(el) { return el.id != element; });
+                this.standardView = this.standardView.filter(function(el) { return el.id != element; });
                 this.NCDrawerView.push(elmentToMove);
                 this.lookUpUIElementById[elmentToMove.id] = elmentToMove;
             }

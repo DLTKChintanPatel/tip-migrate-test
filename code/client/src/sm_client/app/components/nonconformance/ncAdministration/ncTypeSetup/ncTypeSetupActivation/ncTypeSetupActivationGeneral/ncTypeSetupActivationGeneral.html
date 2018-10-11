@@ -10,7 +10,7 @@
             <div class="equal-margin">
                 <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].NCTYPE_TYPE_SR_CLASS}}">{{vm.vari[0].NCTYPE_TYPE_SR_CLASS}}</label>
                 <select class="form-control" ng-model="vm.domain.ncType.typeSrClass" ng-disabled="vm.screenIsViewOnly" style="max-width:60px" ng-options="x for x in vm.prcOptions"
-                ng-change="vm.typeSrClassEdit(vm.domain.ncType.typeSrClass);" >
+                ng-change="vm.typeSrClassEdit(vm.domain.ncType.typeSrClass);" ></select>
             </div>
             <div class="equal-margin">
                 <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
@@ -208,6 +208,11 @@
                         ng-model="vm.domain.ncType.autoAllocateWoSn" ng-change="vm.domain.setEditedNcType('autoAllocateWoSn', vm.domain.ncType.autoAllocateWoSn);"/>
                         <label>{{vm.vari[0].NCTYPE_AUTO_ALLOCATE_WO_SN}}</label>
                     </div>
+                    <div>
+                        <input type="checkbox" id="activateMultiWoSnInt" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly || vm.domain.ncType.allowMultipleWorkOrders == 'F'" ng-true-value="'T'" ng-false-value="'F'"
+                        ng-model="vm.domain.ncType.activateMultiWoSnInt" ng-change="vm.domain.setEditedNcType('activateMultiWoSnInt', vm.domain.ncType.activateMultiWoSnInt);"/>
+                        <label>{{vm.vari[0].NCTYPE_ACTIVATE_MULTI_WO_SN_INT}}</label>
+                    </div>
                 </div>
                     <!--2nd half-->
                 <div class="col-md-6 col-xs-12">
@@ -225,6 +230,11 @@
                         <input type="checkbox" id="autoAllocateRiSnTrace" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly || vm.domain.ncType.allowMultipleReceivers == 'F'" ng-true-value="'T'" ng-false-value="'F'"
                         ng-model="vm.domain.ncType.autoAllocateRiSnTrace" ng-change="vm.domain.setEditedNcType('autoAllocateRiSnTrace', vm.domain.ncType.autoAllocateRiSnTrace);"/>
                         <label>{{vm.vari[0].NCTYPE_AUTO_ALLOCATE_RI_SN_TRACE}}</label>
+                    </div>
+                    <div>
+                        <input type="checkbox" id="activateMultiRecTraceInt" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly || vm.domain.ncType.allowMultipleReceivers == 'F'" ng-true-value="'T'" ng-false-value="'F'"
+                        ng-model="vm.domain.ncType.activateMultiRecTraceInt" ng-change="vm.domain.setEditedNcType('activateMultiRecTraceInt', vm.domain.ncType.activateMultiRecTraceInt);"/>
+                        <label>{{vm.vari[0].NCTYPE_ACTIVATE_MULTI_REC_TRACE_INT}}</label>
                     </div>
                 </div>
             </div>

@@ -1,4 +1,4 @@
-// LINT_TAG 902FC626E689F0A7EC3C9D6F939512A67B15DBCE5F7FF2E7B79C6C8B657FCE86
+// LINT_TAG A8680939A0823F59BAA0FFAD21FEE76AAAEB545F657E9FE83A16E0236B54D0BB
 'use strict';
 import $log from 'hlog';
 import ncTypeSetupController from '../ncTypeSetup.controller';
@@ -37,10 +37,10 @@ class ncTypeSetupNcTypeListController extends ncTypeSetupController {
         });
     }
 
-    getNcTypeList () {
+    getNcTypeList ( refresh ) {
         //Clear domain data
         this.ncTypeListGridConfig = this.getNcTypeListGridConfigs();
-        if(!this.domain.ncTypeListGridData || this.domain.ncTypeListGridData.length == 0 || !this.$state.previousState.name.includes("app.nctypesetup")){
+        if(!this.domain.ncTypeListGridData || this.domain.ncTypeListGridData.length == 0 || !this.$state.previousState.name.includes("app.nctypesetup") || refresh){
             this.ncTypeSetupNcTypeListService.getNcTypeList()
                 .then( data => {
                     $log.info( 'Received: ', data );
@@ -139,7 +139,7 @@ class ncTypeSetupNcTypeListController extends ncTypeSetupController {
                     "hint":    self.vari[0].REFRESH,
                     "icon":    "refresh",
                     "onClick": () => {
-                        self.getNcTypeList();
+                        self.getNcTypeList(true);
                     }
                 }
             };
