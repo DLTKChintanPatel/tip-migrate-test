@@ -1,4 +1,4 @@
-// LINT_TAG A80B790F2C4B573EFAE7CA3BFC130717C79FD1722D5F037F9B2A6C9B9C39315F
+// LINT_TAG E263C0D17AC4152BA1152A5797431E41AF7FA1553069F6B02F3994BAF5145A23
 'use strict';
 import $log from 'hlog';
 import Enums from '../../../common/enums';
@@ -390,7 +390,7 @@ class ncTypeSetupDomain{
             "binLocationValidate": "O",
             "suppressMrpDispUpdates": "F",
             "validateOnSubassyAppliesTo": "B",
-            "rnmbrValidate": "D",
+            "rnmbrValidate": "O",
             "isCommentRevised": "F",
             "isAttachmentModified":"F",
             "commentText":""

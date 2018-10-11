@@ -1,4 +1,4 @@
-// LINT_TAG FD4E3DDA6E00B2E7B37E0D6CAFC44563C964FA560A63BDCB008667C988F909BA
+// LINT_TAG 5B15FF935848CC6B21E4FC8BF23E88D14132C5C54E3ED66C66486DFE9A0F1A08
 'use strict';
 import $log from 'hlog';
 import ncTypeSetupController from '../ncTypeSetup.controller';
@@ -91,7 +91,7 @@ class ncTypeSetupTaskPlanTemplateController extends ncTypeSetupController {
     }
 
     manageScreenAccess(){
-        this.isScreenReadOnlyGrid = false;
+        this.isScreenReadOnlyGrid = this.domain.screenIsViewOnly;
         this.gridCanEdit = !this.isScreenReadOnlyGrid;
         if(this.userData.businessUnit != this.domain.ncType.businessUnit){
             this.isScreenReadOnlyGrid = true;
@@ -285,6 +285,9 @@ class ncTypeSetupTaskPlanTemplateController extends ncTypeSetupController {
     }
 
     openTaskPlanTemplatesGrid (rowIndex) {
+        if(this.isScreenReadOnlyGrid) {
+            return;
+        }
         this.taskPlanTemplateLookupKey = getGridInstance(this.taskPlanTemplateNcTypeListGridContainer).getKeyByRowIndex(rowIndex);
         this.taskPlanTemplates = [];
         this.taskPlanTemplateLower = null;

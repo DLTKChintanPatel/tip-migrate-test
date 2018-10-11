@@ -1,4 +1,4 @@
-// LINT_TAG 5A0D61A865592DD5A3B353B83B39BDAE8556662A73D1824317223F958D09461A
+// LINT_TAG ABF47AD9C16F88CC4D956118E494D232789113CDB935B11A4CB386AC938DEADF
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -66,6 +66,12 @@ class ncClosureController extends NonconformanceController {
             self.$state.go( self.stateName, {}, { "reload": self.stateName } );
             // self.activate();
         } );
+
+        $scope.$on( 'RECORD_CHANGED', function () {
+            //Called from UI config tab of NC Type Setup
+            self.$state.go( self.stateName, {}, { "reload": self.stateName } );
+        } );
+        
         $scope.$on( 'NC_RECORD_SAVE', function () {
             self.saveData();
         } );
@@ -131,28 +137,12 @@ class ncClosureController extends NonconformanceController {
         this.sortableOptionsGeneralView = {
             "connectWith": '#NCClosureId .tipitem',
             'ui-floating': true,
-            "helper": 'clone',
-            "receive":        () => {
-                this.generalView.map( function ( i ) {
-                    if( i.validationType == 'D' ) {
-                        i.validationType = 'O';
-                    }
-                    return i.id;
-                } )
-            }
+            "helper": 'clone'
         };
         this.sortableOptionsStandardView = {
             "connectWith": '#NCClosureId .tipitem',
             'ui-floating': true,
-            "helper": 'clone',
-            "receive":        () => {
-                this.standardView.map( function ( i ) {
-                    if( i.validationType == 'D' ) {
-                        i.validationType = 'O';
-                    }
-                    return i.id;
-                } )
-            }
+            "helper": 'clone'
         };
 
         if ( this.userData.isWebAdmin == false ) {

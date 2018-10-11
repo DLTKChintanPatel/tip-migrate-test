@@ -57,10 +57,6 @@ class TitleOccupationQueryController extends TitleOccupationController {
         this.initializeVariables();
     }
 
-    operationCodeSet() {
-
-    }
-
     performQuery() {
         let params = {
             personnelTitle: this.titleOccupationQuery.personnelTitle,

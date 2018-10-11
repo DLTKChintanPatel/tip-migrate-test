@@ -1,10 +1,10 @@
-// LINT_TAG F539DC2BB8E5D4AC35C96D9F4BF87EADCC10C4249E3DFA7A7374E0CB190CFC58
+// LINT_TAG DD42B2A7AB6CF120AF10E43CE181FFFD950845EB5ED002106975075D474B559B
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
 import ComponentController from '../components.controller';
 import GridController from '../grid/grid.controller';
-import { getGridInstance, gridDoubleClick } from '../grid/grid.controller';
+import { getGridInstance, gridDoubleClick, initGridStateStoring  } from '../grid/grid.controller';
 import { openReassignModal } from '../common/reassigneeFindForm/reassigneeFindForm.controller';
 import { openLoginIdFindForm } from '../common/loginIdFindForm/loginIdFindForm.controller';
 import { runClockOn } from '../common/sfeClock/sfeClock.controller';
@@ -26,7 +26,8 @@ class NonconformanceController extends ComponentController {
         this.vari = this.dataService.returnLanguage();
         this.userData = this.dataService.getUser().getUserData();
         this.getPwadmin();
-        this.ncTypeListGridContainer = 'ncTypeListGridContainer';
+        this.ncTypeListGridContainer = this.enums.NC_TYPE_LIST_GRID_CONTAINER;
+        this.ncTypeListGenericName = this.enums.NC_TYPE_LIST_GRID_GENERIC_NAME;
         this.ncTypeListGridData = [];
         this.ncSubscriptionGridContainer = 'ncSubscriptionGridContainer';
         this.ncSubscriptionGridData = [];
@@ -149,9 +150,9 @@ class NonconformanceController extends ComponentController {
         }
     }
 
-    navigateToIdentification ( params ) {
+    navigateToIdentification ( params, reload ) {
         // this.$state.go('app.nonconformance.ncidentification', params);
-        this.navigateToPage( 'ncidentification', params );
+        this.navigateToPage( 'ncidentification', params, reload );
     }
 
     objectIsEmpty ( obj ) {
@@ -710,6 +711,7 @@ class NonconformanceController extends ComponentController {
     }
 
     getNcTypeListGridConfigs () {
+        let self = this;
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
         gridConfig.columns = this.nonconformanceservice.getNcTypeListGridColumns( this.vari[0] );
         gridConfig.columnAutoWidth = true;
@@ -721,7 +723,7 @@ class NonconformanceController extends ComponentController {
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
             superOnContentReady( e );
-            var dataGrid = getGridInstance( this.ncTypeListGridContainer );
+            var dataGrid = getGridInstance( self.ncTypeListGridContainer );
             var keys = dataGrid.getSelectedRowKeys();
             if ( keys.length == 0 ) {
                 e.component.selectRowsByIndexes( 0 );
@@ -736,7 +738,7 @@ class NonconformanceController extends ComponentController {
         };
         gridConfig.onRowClick = ( e ) => {
             if ( gridDoubleClick( e ) ) {
-                this.ncTypeSelectOkClick();
+                self.ncTypeSelectOkClick();
             }
         };
         gridConfig.onKeyDown = ( e ) => {
@@ -744,7 +746,7 @@ class NonconformanceController extends ComponentController {
             switch ( e.jQueryEvent.key ) {
                 case "Enter":
                     e.handled = true;
-                    this.ncTypeSelectOkClick();
+                    self.ncTypeSelectOkClick();
                     break;
                 case "Escape":
                     e.handled = true;
@@ -752,6 +754,7 @@ class NonconformanceController extends ComponentController {
                     break;
             }
         };
+        gridConfig.stateStoring = initGridStateStoring(self, self.ncTypeListGridContainer, self.ncTypeListGenericName);
         return gridConfig;
     }
 
@@ -784,7 +787,7 @@ class NonconformanceController extends ComponentController {
             }
             if ( pass ) {
                 this.domain.setNcType( ncType );
-                this.navigateToIdentification();
+                this.navigateToIdentification( null, true);
             }
         }
     }
