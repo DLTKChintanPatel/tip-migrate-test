@@ -1,4 +1,4 @@
-// LINT_TAG DD42B2A7AB6CF120AF10E43CE181FFFD950845EB5ED002106975075D474B559B
+// LINT_TAG CEAEE5A8250A198A02C7B4E4344F6228825D1ADCB42C902788896C9DC2CBA73
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1707,7 +1707,7 @@ class NonconformanceController extends ComponentController {
         let findFormParams = {
             appliesTo: "NC"
         }
-        openDataSegmentFindForm(this, false, findFormParams, this.$timeout);
+        openDataSegmentFindForm(this, false, findFormParams, this.timeout);
     }
 
     loginIdFindFormGridClickOK (rows) {
