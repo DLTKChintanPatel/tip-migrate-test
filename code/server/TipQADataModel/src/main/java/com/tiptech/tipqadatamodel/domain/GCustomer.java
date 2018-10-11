@@ -1,7 +1,9 @@
+// LINT_TAG C83DFBA0C0C3531E1A47D0224E1AA3CCD687CC4ABD56568AD5EF92D6A4C5DF70
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import java.util.Date;
 
 /**
@@ -15,6 +17,7 @@ public class GCustomer  implements java.io.Serializable {
      private String customerNumber;
      private String customerName;
      private String hostCustomerId;
+     @JsonProperty("RStatus")
      private String RStatus;
      private String appliesToFracas;
      private Date dateLastLogin;
