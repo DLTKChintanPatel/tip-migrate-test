@@ -5,6 +5,7 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
 import com.tiptech.tipqadatamodel.dto.CustomDataDTO;
 import com.tiptech.tipqadatamodel.dto.NcSQMListDTO;
+import com.tiptech.tipqadatamodel.dto.NcVoidDTO;
 import com.tiptech.tipqadatamodel.dto.NonconformanceListDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.SelectDTO;
@@ -708,5 +709,125 @@ public class NonconformanceListDAO extends BaseDAO {
 
         return response;
 
+    }
+    
+    public List<NcVoidDTO> getNcVoidData(List<String> buList, QueryOptionsDTO qOptions) {
+        List<NcVoidDTO> result = new ArrayList<>();
+        List<SelectDTO> selects = qOptions.getSelects();
+        
+        StringBuffer sql = new StringBuffer(2048);
+        
+        sql.append("SELECT NCSN, \n");
+        sql.append("NCNUMBER,  \n");
+        sql.append("NC_REV,  \n");
+        sql.append("BUSINESS_UNIT, \n");
+        sql.append("NC_STATUS,  \n");
+        sql.append("NC_QTY_NC,  \n");
+        sql.append("WORK_ORDER,  \n");
+        sql.append("NC_REC_NUM,  \n");
+        sql.append("NC_PO,  \n");
+        sql.append("NC_LN,  \n");
+        sql.append("NC_SUPPLIER,  \n");
+        sql.append("NC_SUP_PN,  \n");
+        sql.append("NC_INSPECTOR,  \n");
+        sql.append("NC_DATE_CREAT,  \n");
+        sql.append("NC_LOCATION,  \n");
+        sql.append("NC_FAIL_CHAIN,  \n");
+        sql.append("NC_REFERENCE_DOC,  \n");
+        sql.append("(SELECT COUNT(1) FROM NCLINE WHERE NCSN = NONCONFORM.NCSN AND BUSINESS_UNIT = NONCONFORM.BUSINESS_UNIT) AS CNT_LINE,  \n");
+        sql.append("(SELECT COUNT(1) FROM NCLINE_C WHERE NCSN = NONCONFORM.NCSN AND BUSINESS_UNIT = NONCONFORM.BUSINESS_UNIT) AS CNT_CAUSE,  \n");
+        sql.append("(SELECT COUNT(1) FROM NCLINE_D WHERE NCSN = NONCONFORM.NCSN AND BUSINESS_UNIT = NONCONFORM.BUSINESS_UNIT) AS CNT_DISP,  \n");
+        sql.append("(SELECT COUNT(1) FROM NC_APPR WHERE NCSN = NONCONFORM.NCSN AND BUSINESS_UNIT = NONCONFORM.BUSINESS_UNIT) AS CNT_APPR,  \n");
+        sql.append("(SELECT COUNT(1) FROM NCLINE_CLS WHERE NCSN = NONCONFORM.NCSN AND BUSINESS_UNIT = NONCONFORM.BUSINESS_UNIT) AS CNT_CLOSE \n");
+        // handle selection additions here
+        for ( SelectDTO s : selects ) {
+            sql.append(", \n");
+            sql.append(s.getDbField());
+            sql.append(" AS ");
+            sql.append(s.getSelectAs());
+        }
+        sql.append(" \n");
+        
+        sql.append("FROM NONCONFORM \n");
+        for (String join : qOptions.getJoins()) {
+            sql.append(join);
+            sql.append("\n");
+        }
+        
+        sql.append("WHERE BUSINESS_UNIT = :busUnit \n");
+        for (String crit : qOptions.getCriteria()) {
+            sql.append(crit);
+            sql.append("\n");
+        }
+        sql.append("ORDER BY NONCONFORM.NCSN");
+        
+        
+        logger.debug( "getListNc: " + sql.toString() );
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        
+        query.setParameter("busUnit", buList.get(0));
+        if ( sql.indexOf("buList") > -1 ) {
+            query.setParameterList("buList", buList);
+        }
+        Map<String, List> vars = qOptions.getLists();
+        for (String key : vars.keySet()) {
+            query.setParameterList(key, vars.get(key));
+        }
+        Map<String, Date> dates = qOptions.getDates();
+        for (String key : dates.keySet()) {
+            query.setParameter(key, dates.get(key));
+        }
+        
+        List<Object[]> queryResponse = query.list();
+            
+        for (Object item[] : queryResponse) {
+            NcVoidDTO dto = new NcVoidDTO();
+            
+            dto.setNcsn( ((BigDecimal)item[0]).longValue());
+            dto.setNcnumber((String)item[1]);
+            dto.setNcRev((String)item[2]);
+            dto.setBusinessUnit((String)item[3]);
+            dto.setNcStatus((String)item[4]);
+            if ( item[5] != null) {
+                dto.setNcQtyNc((BigDecimal)item[5]);
+            }
+            dto.setWorkOrder((String)item[6]);
+            dto.setNcRecNum((String)item[7]);
+            dto.setNcPo((String)item[8]);
+            dto.setNcLn((String)item[9]);
+            dto.setNcSupplier((String)item[10]);
+            dto.setNcSupPn((String)item[11]);
+            dto.setNcInspector((String)item[12]);
+            if ( item[13] != null) {
+                dto.setNcDateCreat((Date)item[13]);
+            }
+            dto.setNcLocation((String)item[14]);
+            dto.setNcFailChain((String)item[15]);
+            dto.setNcReferenceDoc((String)item[16]);
+            dto.setCntLine(((BigDecimal)item[17]).longValue());
+            dto.setCntCause(((BigDecimal)item[18]).longValue());
+            dto.setCntDisp(((BigDecimal)item[19]).longValue());
+            dto.setCntAppr(((BigDecimal)item[20]).longValue());
+            dto.setCntClose(((BigDecimal)item[21]).longValue());
+            
+            List<CustomDataDTO> addFields = new ArrayList<>();
+            if ( selects.size() > 0 ) {
+                int i = 21;
+                for ( SelectDTO s : selects ) {
+                    i++;
+                    CustomDataDTO data = new CustomDataDTO();
+                    data.setName(s.getSelectAs());
+                    data.setDisplayName(s.getDisplayKey());
+                    data.setCustomValue(item[i]);
+                    addFields.add(data);
+                }
+            }
+            dto.setAdditionalFields(addFields);
+            result.add(dto);
+        }
+        
+        return result;
     }
 }

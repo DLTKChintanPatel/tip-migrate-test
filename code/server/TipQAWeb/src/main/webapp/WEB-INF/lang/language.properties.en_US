@@ -5480,4 +5480,12 @@ SLD_WCA_SUBSUPPLIER = WCA - Sub-tier Supplier
 SLD_WCA_CAUSEDESC = WCA - Cause Description
 SLD_WCL_NC_LETTER = WCL - NC Letter
 SLD_WCL_LINENUM = WCL - Line Number
-SLD_WCL_PHYS_QTY = WCL - Physical QuantitySHOW_BLANK_RECORDS = Show Blank Records 
+SLD_WCL_PHYS_QTY = WCL - Physical QuantitySHOW_BLANK_RECORDS = Show Blank Records
+CONFIRM_VOID_NC = Once you void a Nonconformance, you CANNOT undo the void. Are you sure you want to void this record?
+NUMBER_LINE_ITEMS = Number of Line Items
+NUMBER_CAUSE = Number of Cause/CA
+NUMBER_DISPOSITION = Number of Disposition
+NUMBER_APPROVAL = Number of Approvals
+NUMBER_CLOSURE = Number of Closures
+
+

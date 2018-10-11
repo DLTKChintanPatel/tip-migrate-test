@@ -6,8 +6,9 @@ import com.tiptech.tipqaservices.dto.NcSQMListResponseDTO;
 import com.tiptech.tipqaservices.dto.NonconformanceListRequestDTO;
 import com.tiptech.tipqaservices.dto.NonconformanceListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
+import com.tiptech.tipqaservices.dto.NcVoidDataRequestDTO;
+import com.tiptech.tipqaservices.dto.NcVoidDataResponseDTO;
 import com.tiptech.tipqaservices.service.NonconformanceListService;
-import java.util.Date;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -72,6 +73,22 @@ public class NonconformanceListController {
         }
         logger.debug("queryListNc end: " + Long.toString(System.currentTimeMillis()));
         
+        return response;
+    }
+    
+    @RequestMapping(value = "/nc/getNcVoidData", method = RequestMethod.PUT)
+    public NcVoidDataResponseDTO getNcVoidData(@RequestBody NcVoidDataRequestDTO req) {
+        NcVoidDataResponseDTO response = null;
+        try {
+            if (req != null) {
+                response = nonconformanceListService.getNcVoidData(req);
+            }
+        } catch (Throwable e) {
+            logger.error(e.getMessage(), e);
+            response = new NcVoidDataResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
         return response;
     }
     
