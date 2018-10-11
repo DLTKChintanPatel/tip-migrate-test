@@ -1,4 +1,4 @@
-// LINT_TAG 61E41CAAA49AE25E59E4D7BE153F5BF61C91FF0F4999AEC77EE3497CBD04D0DF
+// LINT_TAG 4EE5EB690D6813DFA31F256A02049415BB9D93748077514E4D78AAF0ADF691B6
 'use strict';
 import $log from 'hlog';
 
@@ -28,6 +28,7 @@ class LoginIdDomain {
         this.loginIdDataModified = false;
         this.countryCodeDataModified = false;
         this.isCreatingNew = false;
+        this.currentRecordIndex = 0;
         this.loginIdQuery = {
             activeRecords: true
         };
