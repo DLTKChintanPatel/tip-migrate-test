@@ -1,4 +1,4 @@
-// LINT_TAG D3205FDA1DF4A6A41C253401732D5B7784631169EF4C2519E96F41C7B2305B6C
+// LINT_TAG 45A09C4BD4269705FC177C56C9FFB02668502F9FF3D1396BA54B66D669F6D77E
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -310,7 +310,7 @@ public class AccessControlService {
                 }
             }
 
-            if(isValid && request.getSecurityGroups().size() == 0) {
+            if(isValid && acIdsDTO.getAcIdsPk() == 0 && (request.getSecurityGroups() == null || request.getSecurityGroups().size() == 0)) {
                 isValid = false;
                 errorMessage = "LOGINID_MUST_HAVE_AT_LEAST_ONE_SECURITY_GROUP";
             }

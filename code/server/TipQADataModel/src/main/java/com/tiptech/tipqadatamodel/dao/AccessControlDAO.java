@@ -1,4 +1,4 @@
-// LINT_TAG 47D1302FCC9C685A6E1FBD56C59D1A9CD3C0E85E397D9E35A60CFB97E7BECF61
+// LINT_TAG B08555E1A4569F9EECCF18EAC7C1DEBF9D3326AE6EB1B4549F21DE23FF8E9CA9
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcIdSupplierRel;
@@ -1283,7 +1283,7 @@ public class AccessControlDAO extends BaseDAO {
         return record;
     }
 
-    public void saveOrUpdateTitleOccupationData(
+    public AcPersonnelTitle saveOrUpdateTitleOccupationData(
             Long acPersonnelTitlePk,
             String personnelTitle,
             String personnelTitleDesc,
@@ -1291,7 +1291,7 @@ public class AccessControlDAO extends BaseDAO {
             String businessUnit) throws Exception {
         AcPersonnelTitle acPersonnelTitle = new AcPersonnelTitle();
 
-        if (acPersonnelTitlePk != null) {
+        if (acPersonnelTitlePk != null && acPersonnelTitlePk > 0) {
             acPersonnelTitle.setAcPersonnelTitlePk(acPersonnelTitlePk);
         }
         acPersonnelTitle.setPersonnelTitle(personnelTitle);
@@ -1304,7 +1304,12 @@ public class AccessControlDAO extends BaseDAO {
         try {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
-            session.saveOrUpdate(acPersonnelTitle);
+            if(acPersonnelTitlePk == 0 || acPersonnelTitlePk == null){
+                session.save(acPersonnelTitle);
+            }
+            else{
+                session.update(acPersonnelTitle);
+            }
             tx.commit();
             session.close();
         } catch (IllegalArgumentException e) {
@@ -1315,7 +1320,16 @@ public class AccessControlDAO extends BaseDAO {
         } finally {
             session.close();
         }
-
+        
+        return acPersonnelTitle;
+    }
+    
+    public AcPersonnelTitle getPersonnelTitleRecord(String businessUnit, String personnelTitle) {
+        Criteria criteria = sessionFactory.getCurrentSession().createCriteria(AcPersonnelTitle.class);
+        criteria.add(Restrictions.eq("businessUnit", businessUnit));
+        criteria.add(Restrictions.eq("personnelTitle", personnelTitle));
+        AcPersonnelTitle acPersonnelTitle = (AcPersonnelTitle) criteria.uniqueResult();
+        return acPersonnelTitle;
     }
     
 }

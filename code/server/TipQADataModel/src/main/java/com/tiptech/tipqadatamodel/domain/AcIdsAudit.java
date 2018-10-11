@@ -1,4 +1,4 @@
-// LINT_TAG 2169601233EB2E246EAC5BE8AFDCF93CF2062E5836100CF04ED1B89959B2E8B3
+// LINT_TAG CE6082A71EEB06862E9F2CF15BD67BBCFCE81D30CD1D4F9C76136DE27C0CCEF3
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -54,6 +54,7 @@ public class AcIdsAudit  implements java.io.Serializable {
      private String passwordSalt;
 //     private String partEngineer;
      private String mobilePhone;
+     private long attachmentGrpSignature;
 
     public AcIdsAudit() {
         super();
@@ -356,5 +357,12 @@ public class AcIdsAudit  implements java.io.Serializable {
     public String getMobilePhone() {
         return mobilePhone;
     }
-}
 
+    public void setAttachmentGrpSignature(long attachmentGrpSignature) {
+        this.attachmentGrpSignature = attachmentGrpSignature;
+    }
+
+    public long getAttachmentGrpSignature() {
+        return attachmentGrpSignature;
+    }
+}
