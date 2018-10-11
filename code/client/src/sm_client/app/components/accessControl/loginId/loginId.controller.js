@@ -1,4 +1,4 @@
-// LINT_TAG 8D888FF162A1268DF33E0BC4A238240863D23F30228FA69AC1B619F72DD01847
+// LINT_TAG 7018B594F6697B66CD9256584635FCC88E4B2FC644C7FA3475794010905EC4D5
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../components.controller';
@@ -135,9 +135,10 @@ class LoginIdController extends ComponentController {
         this.deletedCountryCodeList = [];
         this.domain.securityGroupGridData = [];
         this.domain.loginIdCountryCodeGridData = [];
+
+        this.$state.go("app.accesscontrol.loginid.loginiddetails");
         this.domain.isCreatingNew = true;
         this.domain.isEditMode = true;
-        this.$state.go("app.accesscontrol.loginid.loginiddetails");
     }
 
     createNewBusinessUnit() {
@@ -434,19 +435,16 @@ class LoginIdController extends ComponentController {
         }
     }
 
-    checkGoingToStateToSaveModifiedData () {
+    checkShouldPreventStateChange () {
         let goingToState = super.getGoingToState();
         let leavingState = this.leavingState;
         const freeSwitchableStates = ["app.accesscontrol.loginid.currentbusinessunit", "app.accesscontrol.loginid.loginiddetails"];
-        const isAllowedForNew = this.domain.isCreatingNew &&
-            (goingToState == "app.accesscontrol.loginid.loginiddetails" ||
-                goingToState == "app.accesscontrol.loginid.loginidsecuritygrouplist" ||
-                (leavingState == "app.accesscontrol.loginid.loginidsecuritygrouplist" && freeSwitchableStates.includes(goingToState))
-            )
-        if ((freeSwitchableStates.includes(leavingState) && freeSwitchableStates.includes(goingToState)) || isAllowedForNew) {
-            return false;
+
+        if(this.domain.isCreatingNew) {
+            freeSwitchableStates.push("app.accesscontrol.loginid.loginidsecuritygrouplist");
         }
-        return true;
+
+        return !(freeSwitchableStates.includes(leavingState) && freeSwitchableStates.includes(goingToState));
     }
 
     cleanup ( eventType, event ) {
@@ -456,7 +454,7 @@ class LoginIdController extends ComponentController {
             case "stateChange":
                 super.cleanup();
                 $log.info( "goingtostate=", super.getGoingToState() );
-                const shouldPreventStateChange =  this.checkGoingToStateToSaveModifiedData() && this.domain.isEditMode;
+                const shouldPreventStateChange =  this.domain.isEditMode && this.checkShouldPreventStateChange();
                 if ( shouldPreventStateChange ) {
                     event.preventDefault();
                     this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
