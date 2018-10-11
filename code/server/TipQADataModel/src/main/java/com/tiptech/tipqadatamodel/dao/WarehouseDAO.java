@@ -1,4 +1,4 @@
-// LINT_TAG B525572EA1D6D59984386BF3C9C89F33E0DC007CFFF8ECB19FFDC1EFC71AE300
+// LINT_TAG 2FC3C25FD06A75FBA59DEFF1C349B9F26C6A8ADC4A869FDEC152A0A270323B11
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,14 +7,17 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GWarehouse;
+import com.tiptech.tipqadatamodel.dto.WarehouseItemRelationDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Collectors;
 import javax.persistence.criteria.CriteriaBuilder;
 import javax.persistence.criteria.CriteriaQuery;
 import javax.persistence.criteria.Predicate;
 import javax.persistence.criteria.Root;
 import org.hibernate.Criteria;
+import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
@@ -117,7 +120,7 @@ public class WarehouseDAO {
         return warehouseList;
     }
 
-    public GWarehouse getWarehouse(String warehouse, List<String> businessUnits) {
+    public List<GWarehouse> getWarehouse(String warehouse, List<String> businessUnits) {
         Session session = sessionFactory.getCurrentSession();
 
         CriteriaBuilder builder = session.getCriteriaBuilder();
@@ -134,7 +137,7 @@ public class WarehouseDAO {
             }
         }
         criteria.select(root).where(predicates.toArray(new Predicate[]{}));
-        return session.createQuery(criteria).getSingleResult();
+        return session.createQuery(criteria).getResultList();
     }
 
     public GWarehouse saveOrUpdateWarehouseRecord(GWarehouse record, boolean isNew) throws Exception {
@@ -159,4 +162,87 @@ public class WarehouseDAO {
         }
         return record;
     }
+    
+    public List<WarehouseItemRelationDTO> getWarehouseItemRelationDTOs(String warehouse, String businessUnit) {
+        StringBuilder sql = new StringBuilder();
+
+        sql.append("  SELECT IR.PART_NUMBER, PART_DESC, IR.TRACE_BY_SERIAL_NUMBER, IR.TRACE_BY_LOT_CODE, IR.TRACE_BY_SHELF_LIFE, IR.SHELF_LIFE, IR.TRACE_BY_HEAT_CODE, IR.TRACE_BY_TRACE_CODE, IR.TRACE_BY_DATE_CODE, IR.ITEM_TYPE, IR.WHO_MODIFIED, IR.DATE_MODIFIED, IR.R_STATUS, IR.BUSINESS_UNIT, IR.WAREHOUSE ");
+        sql.append("  FROM G_WAREHOUSE_TO_ITEM_REL IR ");
+        sql.append("  JOIN G_ITEM_MASTER IM ");
+        sql.append("  ON IM.PART_NUMBER = IR.PART_NUMBER ");
+        sql.append("  AND IM.BUSINESS_UNIT = IR.BUSINESS_UNIT ");
+        sql.append("  WHERE IR.BUSINESS_UNIT = :businessUnit AND IR.WAREHOUSE = :warehouse ");
+
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("warehouse", warehouse);
+
+        List<Object[]> resultList = query.list();
+
+        List<WarehouseItemRelationDTO> result = resultList
+                .stream()
+                .map(warehouseItemRelSingleResult -> new WarehouseItemRelationDTO(warehouseItemRelSingleResult))
+                .collect(Collectors.toList());
+
+        return result;
+
+    }
+    
+    
+    // This function is not tested or invoked yet.
+    public boolean updateWarehouseItemRelationDTO(WarehouseItemRelationDTO warehouseItemRelation, Session session) {
+        StringBuilder sql = new StringBuilder();
+        
+        sql.append(" UPDATE G_WAREHOUSE_TO_ITEM_REL ");
+        sql.append(" SET ITEM_TYPE= :itemType, TRACE_BY_DATE_CODE= :dateCode, TRACE_BY_TRACE_CODE= :traceCode, TRACE_BY_HEAT_CODE= :heatCode, WHO_MODIFIED= :whoModified, DATE_MODIFIED= :dateModified ");
+        sql.append(" WHERE BUSINESS_UNIT= :businessUnit AND WAREHOUSE= :warehouse AND PART_NUMBER= :partNumber ");
+
+        SQLQuery query = session.createSQLQuery(sql.toString());
+
+        query.setParameter("businessUnit", warehouseItemRelation.getBusinessUnit());
+        query.setParameter("warehouse", warehouseItemRelation.getWarehouse());
+        query.setParameter("partNumber", warehouseItemRelation.getPartNumber());
+        query.setParameter("itemType", warehouseItemRelation.getItemType());
+        query.setParameter("traceCode", warehouseItemRelation.getTraceByTraceCode());
+        query.setParameter("dateCode", warehouseItemRelation.getTraceByDateCode());
+        query.setParameter("heatCode", warehouseItemRelation.getTraceByHeatCode());
+        boolean isSuccess ;
+        try {
+            query.executeUpdate();
+            isSuccess = true;
+        } catch(Exception e) {
+            isSuccess = false;
+            throw e;
+        }
+        
+        return isSuccess;
+    }
+    
+    // This function is not tested or invoked yet.
+    public boolean updateWarehouseItemRelationDTOs(List<WarehouseItemRelationDTO> warehouseItemRelations) {
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        boolean isSuccess =true;
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(3000);
+            for(WarehouseItemRelationDTO relation: warehouseItemRelations) {
+                updateWarehouseItemRelationDTO(relation, session);
+            }
+            tx.commit();
+            isSuccess =true;
+        } catch (Exception e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            isSuccess =false;
+            throw e;
+        } finally {
+            session.close();
+        }
+        return isSuccess;
+    }
+    
 }

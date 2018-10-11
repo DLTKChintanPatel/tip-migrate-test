@@ -1,4 +1,4 @@
-// LINT_TAG 17FDCB02BEF38BDD77B5955933752D17324F2472A0B56E553EF0DE6153FACC5B
+// LINT_TAG 13B72CB7D50192363E34FD03A79A1E237943E4637BA2EB3D86F0E787984A54A0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -33,6 +33,8 @@ import com.tiptech.tipqadatamodel.dto.DefectLocationUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DesignAuthorityUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DispositionCodeUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DispositionCodeUpdateResponseDTO;
+import com.tiptech.tipqadatamodel.dto.GetWarehouseItemRelationListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GetWarehouseItemRelationListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GetWarehouseListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetWarehouseListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ProgramCodeListRequestDTO;
@@ -664,6 +666,20 @@ public class CommonCodeMaintController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new SaveWarehouseRecordResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/cm/getWarehouseItemRelationList", method = RequestMethod.PUT)
+    public GetWarehouseItemRelationListResponseDTO getWarehouseItemRelationList(@RequestBody GetWarehouseItemRelationListRequestDTO request) {
+        GetWarehouseItemRelationListResponseDTO response = null;
+        try {
+            response = commonCodeMaintService.getWarehouseItemRelationDTOs(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new GetWarehouseItemRelationListResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
