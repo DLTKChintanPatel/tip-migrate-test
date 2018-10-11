@@ -7,11 +7,8 @@ import com.tiptech.tipqadatamodel.dao.NonconformanceDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceListDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.domain.NcPwadmin;
-import com.tiptech.tipqadatamodel.domain.NcTypeHist;
-import com.tiptech.tipqadatamodel.domain.Ncline;
-import com.tiptech.tipqadatamodel.domain.NclineC;
-import com.tiptech.tipqadatamodel.domain.NclineD;
 import com.tiptech.tipqadatamodel.dto.NcSQMListDTO;
+import com.tiptech.tipqadatamodel.dto.NcVoidDTO;
 import com.tiptech.tipqadatamodel.dto.NonconformanceListDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
@@ -21,6 +18,8 @@ import com.tiptech.tipqaservices.dto.NonconformanceListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.QuerySpecificDTO;
 import com.tiptech.tipqadatamodel.dto.SelectDTO;
+import com.tiptech.tipqaservices.dto.NcVoidDataRequestDTO;
+import com.tiptech.tipqaservices.dto.NcVoidDataResponseDTO;
 import static com.tiptech.tipqaservices.util.DebugUtility.objToString;
 import java.util.ArrayList;
 import java.util.Date;
@@ -28,6 +27,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import static java.util.Objects.isNull;
+import org.apache.commons.lang.StringUtils;
 import org.apache.commons.lang3.time.DateUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -970,6 +970,94 @@ public class NonconformanceListService {
         return queryList(qOptions, request.getIgnoreSupplierRestriction(), request.getShowLine(), request.getShowTrace());
     }
     
+    private String getStringQuery(String name, String val) {
+        StringBuffer sb = new StringBuffer(256);
+        String temp = val.replace("'", "''");
+        sb.append("AND ").append(name).append(" ");
+        if (temp.contains("%") || temp.contains("_")) {
+            sb.append("LIKE");
+        } else {
+            sb.append("=");
+        }
+        sb.append(" '").append(temp).append("'");
+        return sb.toString();
+    }
+    
+    private void buildQuery(NcVoidDataRequestDTO req, QueryOptionsDTO qOptions) {
+        List<String> crit = qOptions.getCriteria();
+        Map<String,List> lists = qOptions.getLists();
+        StringBuffer sb;
+        String temp = req.getNcnumber();
+        if ( StringUtils.isNotEmpty(temp)) {
+            crit.add(getStringQuery("NCNUMBER", temp));
+        }
+        temp = req.getNcPn();
+        if ( StringUtils.isNotEmpty(temp)) {
+            crit.add(getStringQuery("NC_PN", temp));
+        }
+        temp = req.getNcCommodity();
+        if ( StringUtils.isNotEmpty(temp)) {
+            crit.add(getStringQuery("NC_COMMODITY", temp));
+        }
+        temp = req.getNcWhoResp();
+        if ( StringUtils.isNotEmpty(temp)) {
+            crit.add(getStringQuery("NC_WHO_RESP", temp));
+        }
+        temp = req.getNcRecNum();
+        if ( StringUtils.isNotEmpty(temp)) {
+            crit.add(getStringQuery("NC_REC_NUM", temp));
+        }
+        temp = req.getNcPo();
+        if ( StringUtils.isNotEmpty(temp)) {
+            crit.add(getStringQuery("NC_PO", temp));
+        }
+        temp = req.getNcLn();
+        if ( StringUtils.isNotEmpty(temp)) {
+            crit.add(getStringQuery("NC_LN", temp));
+        }
+        temp = req.getNcSupplier();
+        if ( StringUtils.isNotEmpty(temp)) {
+            crit.add(getStringQuery("NC_SUPPLIER", temp));
+        }
+        temp = req.getNcSupPn();
+        if ( StringUtils.isNotEmpty(temp)) {
+            crit.add(getStringQuery("NC_SUP_PN", temp));
+        }
+        temp = req.getNcFailChain();
+        if ( StringUtils.isNotEmpty(temp)) {
+            crit.add(getStringQuery("NC_FAIL_CHAIN", temp));
+        }
+        temp = req.getNcReferenceDoc();
+        if ( StringUtils.isNotEmpty(temp)) {
+            crit.add(getStringQuery("NC_REFERENCE_DOC", temp));
+        }
+        temp = req.getWorkOrder();
+        if ( StringUtils.isNotEmpty(temp)) {
+            crit.add(getStringQuery("WORK_ORDER", temp));
+        }
+        List<String> ncs = req.getNcStatus();
+        if ( ncs != null && !ncs.isEmpty()) {
+            crit.add("AND NC_STATUS IN ( :ncStat )");
+            lists.put("ncStat", ncs);
+        }
+    }
+    
+    public NcVoidDataResponseDTO getNcVoidData(NcVoidDataRequestDTO req) {
+        NcVoidDataResponseDTO response = new NcVoidDataResponseDTO();
+
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
+
+        QueryOptionsDTO qOptions = new QueryOptionsDTO();
+        buildQuery(req, qOptions);
+
+        List<NcVoidDTO> list = nonconformanceListDAO.getNcVoidData(businessUnitList, qOptions);
+
+        response.setList(list);
+
+        return response;
+
+    }
+
     // TODO Remove
     public NcSQMListResponseDTO getListNc() throws Throwable {
         QueryOptionsDTO qOptions = new QueryOptionsDTO();
