@@ -1,4 +1,4 @@
-// LINT_TAG 4A6238F335CB4C7E7DA99AED2700B00E2210F63E8ECE489B5C6F5649F181413C
+// LINT_TAG 51861D17D7FB66B5CFF90D48E4E4911034E57A37A86F7C9C1F54C733C34046AD
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2862,10 +2862,10 @@ class AppController extends ComponentController {
                                         "accessType": this.userData.menuAccessMap["NCfrmGCaCode188"] ? this.userData.menuAccessMap["NCfrmGCaCode188"].accessType : "N"
                                     },
                                     {
-                                        "isVisible": this.userCanViewPage('MDfrmDataSegment953'),
+                                        "isVisible": this.userCanViewPage('MDfrmDataSegments953'),
                                         "name": lang.DATA_SEGMENTS,
                                         "url": "app.datasegment.datasegmentquery",
-                                        "accessType": this.userData.menuAccessMap["MDfrmDataSegment953"] ? this.userData.menuAccessMap["MDfrmDataSegment953"].accessType : "N"
+                                        "accessType": this.userData.menuAccessMap["MDfrmDataSegments953"] ? this.userData.menuAccessMap["MDfrmDataSegments953"].accessType : "N"
                                     },
                                     {
                                         "isVisible": this.userCanViewPage('NCfrmGDefectCodes188'),
