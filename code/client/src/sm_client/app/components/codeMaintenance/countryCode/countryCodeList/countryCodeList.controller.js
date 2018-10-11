@@ -30,6 +30,11 @@ class CountryCodeListController extends CountryCodeController {
         $scope.$on('DELETE_DATA', function (event, arg) {
             self.changeSelectedRow();
         });
+
+        $scope.$on( 'LANGUAGE_READY', function () {
+            self.vari = self.dataService.returnLanguage();
+        } );
+        
         this.mapSource = new DevExpress.data.DataSource({
             store: this.domain.originalGridData.slice(),
             paginate: false

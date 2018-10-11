@@ -15,6 +15,7 @@ class TitleOccupationDetailsController extends TitleOccupationController {
         this.domain.reactivateDisable = false;
         this.initializeVariables();
         this.vari = this.dataService.returnLanguage();
+        this.userData = this.dataService.getUser().getUserData();
 
         let self = this;
 
@@ -39,6 +40,10 @@ class TitleOccupationDetailsController extends TitleOccupationController {
         } else {
             this.readOnly = true;
         }
+
+        $scope.$on( 'LANGUAGE_READY', function () {
+            self.vari = self.dataService.returnLanguage();
+        } );
 
         $scope.$on('SAVE_DATA', function (event, arg) {
             self.saveData();
@@ -68,7 +73,6 @@ class TitleOccupationDetailsController extends TitleOccupationController {
     }
 
     createNewTitleOccupation() {
-        this.originalTitleOccupation = this.domain.currentSelectedTitleOccupationRecord;
         this.domain.currentSelectedTitleOccupationRecord = {};
         this.titleOccupationRecord = this.domain.currentSelectedTitleOccupationRecord;
         this.titleOccupationRecord.rstatus = "A";
@@ -81,15 +85,16 @@ class TitleOccupationDetailsController extends TitleOccupationController {
         this.domain.saveDataDisable = false;
         this.domain.deleteDisable = true;
         this.domain.createNewDisable = true;
+        this.domain.navigationDisabled = true;
         this.domain.isCreatingNewTitleOccupation = true;
         this.screenIsViewOnly = false;
     }
 
     cancelChanges() {
         this.domain.currentSelectedTitleOccupationRecord = angular.copy(this.originalTitleOccupation);
-        this.initializeVariables();
-        this.domain.isDataModified = false;
         this.domain.isCreatingNewTitleOccupation = false;
+        this.domain.isDataModified = false;
+        this.initializeVariables();
     }
 
     deleteTitleOccupation() {
@@ -106,6 +111,7 @@ class TitleOccupationDetailsController extends TitleOccupationController {
             this.domain.deleteDisable = false;
             this.domain.reactivateDisable = false;
             this.domain.auditTrailDisable = true;
+            this.domain.navigationDisabled = false;
             this.domain.isCreatingNewTitleOccupation = false;
         }
 
@@ -152,12 +158,15 @@ class TitleOccupationDetailsController extends TitleOccupationController {
                     this.domain.isCreatingNewTitleOccupation = false;
                     this.domain.isDataModified = false;
                     this.domain.saveDataDisable = true;
+                    this.domain.createNewDisable = false;
+                    this.domain.deleteDisable = false;
+                    this.domain.reactivateDisable = false;
+                    this.domain.navigationDisabled = false;
                     this.titleOccupationRecord = data.acPersonnelTitle
                     this.domain.currentSelectedTitleOccupationRecord = this.titleOccupationRecord;
                     this.originalTitleOccupation = angular.copy(this.titleOccupationRecord);
                     this.updateTitleOccupationGridData();
                     this.checkForEditable();
-                    this.enableOnSave();
                 }
             });
         }
@@ -230,14 +239,14 @@ class TitleOccupationDetailsController extends TitleOccupationController {
         this.domain.saveDataDisable = false;
     }
 
-    enableOnSave() {
-        this.domain.createNewDisable = false;
-        this.domain.deleteDisable = false;
-        this.domain.reactivateDisable = false;
-        this.domain.isDataModified = false;
-        this.domain.navigationDisabled = false;
-        this.domain.saveDataDisable = true;
-    }
+    // enableOnSave() {
+    //     this.domain.createNewDisable = false;
+    //     this.domain.deleteDisable = false;
+    //     this.domain.reactivateDisable = false;
+    //     this.domain.isDataModified = false;
+    //     this.domain.navigationDisabled = false;
+    //     this.domain.saveDataDisable = true;
+    // }
 }
 
 export default TitleOccupationDetailsController;
