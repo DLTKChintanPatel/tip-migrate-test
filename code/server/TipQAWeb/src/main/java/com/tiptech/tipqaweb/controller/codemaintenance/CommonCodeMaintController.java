@@ -72,6 +72,7 @@ import com.tiptech.tipqaservices.dto.DefectCodeUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.DesignAuthorityListRequestDTO;
 import com.tiptech.tipqaservices.dto.DesignAuthorityListResponseDTO;
 import com.tiptech.tipqaservices.dto.DesignAuthorityUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.GetPersonnelTitleDTO;
 import com.tiptech.tipqaservices.dto.SaveOrUpdateTitleOccupationRequestDTO;
 import com.tiptech.tipqaservices.dto.TitleOccupationQueryRequestDTO;
 import com.tiptech.tipqaservices.dto.TitleOccupationQueryResponseDTO;
@@ -597,13 +598,13 @@ public class CommonCodeMaintController {
     }
 
     @RequestMapping(value = "/saveOrUpdateTitleOccupationData", method = RequestMethod.PUT)
-    public BaseDTO saveOrUpdateTitleOccupationData(@RequestBody SaveOrUpdateTitleOccupationRequestDTO request) {
-        TitleOccupationQueryResponseDTO response = null;
+    public GetPersonnelTitleDTO saveOrUpdateTitleOccupationData(@RequestBody SaveOrUpdateTitleOccupationRequestDTO request) {
+        GetPersonnelTitleDTO response = null;
         try{
-            commonCodeMaintService.saveOrUpdateTitleOccupationData(request);
+            response = commonCodeMaintService.saveOrUpdateTitleOccupationData(request);
         } catch(Exception e) {
             logger.error(e.getMessage(), e);
-            response = new TitleOccupationQueryResponseDTO();
+            response = new GetPersonnelTitleDTO();
             response.setMessage(e.getMessage());
         }
         return response;

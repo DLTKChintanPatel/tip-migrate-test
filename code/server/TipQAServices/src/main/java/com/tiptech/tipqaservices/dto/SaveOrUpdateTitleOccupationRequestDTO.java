@@ -6,6 +6,7 @@ public class SaveOrUpdateTitleOccupationRequestDTO {
     private String personnelTitle;
     private String personnelTitleDesc;
     private String rStatus;
+    private Boolean reactivate;
 
     public Long getAcPersonnelTitlePk() {
         return acPersonnelTitlePk;
@@ -38,4 +39,13 @@ public class SaveOrUpdateTitleOccupationRequestDTO {
     public void setrStatus(String rStatus) {
         this.rStatus = rStatus;
     }
+
+    public Boolean getReactivate() {
+        return reactivate;
+    }
+
+    public void setReactivate(Boolean reactivate) {
+        this.reactivate = reactivate;
+    }
+    
 }

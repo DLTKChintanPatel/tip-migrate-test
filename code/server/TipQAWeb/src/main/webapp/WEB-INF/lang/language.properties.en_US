@@ -5482,3 +5482,6 @@ SLD_WCA_CAUSEDESC = WCA - Cause Description
 SLD_WCL_NC_LETTER = WCL - NC Letter
 SLD_WCL_LINENUM = WCL - Line Number
 SLD_WCL_PHYS_QTY = WCL - Physical Quantity
+ENTER_PERSONNEL_TITLE = Please Enter Personnel Title
+ACTIVE_TITLE_RECORD_EXIST = A duplicate active Personnel Title exist. Please re-enter.
+INACTIVE_TITLE_RECORD_EXIST = A duplicate Inactive Personnel Title exist. Please re-enter.
