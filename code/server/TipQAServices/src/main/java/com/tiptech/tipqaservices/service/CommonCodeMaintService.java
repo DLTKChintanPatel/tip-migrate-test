@@ -1,4 +1,4 @@
-// LINT_TAG 7B307DBFFE295845BDF9103BADBD91CD9E49DBB4F01288A7B7A8E02DE638A9BE
+// LINT_TAG 4BDAB752663E4B8E07DE9021FEA210007288F9FEF94929D7186C9DF30AFFC18E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -632,7 +632,7 @@ public class CommonCodeMaintService {
         String personnelTitleDesc = request.getPersonnelTitleDesc();
         String rStatus = request.getrStatus();
         String businessUnit = userInfo.getBusinessUnit();
-        if(!rStatus.equals("I") && !request.getReactivate() && acPersonnelTitlePk == 0){
+        if((!("I").equals(rStatus)) && !request.getReactivate() && acPersonnelTitlePk == 0) {
             AcPersonnelTitle personalTitleRecordFromDb = accessControlDAO.getPersonnelTitleRecord(businessUnit, personnelTitle);
             if(!isNull(personalTitleRecordFromDb)){
                 if(personalTitleRecordFromDb.getRStatus().equals("A")){

@@ -1,4 +1,4 @@
-// LINT_TAG C1141CAFD4C67363E3DD266EAA7FBA0ADDE4B61F77E5D0FDEC6B22CEF7E9DC0B
+// LINT_TAG 6EDE4360BE73D37CB212C19EBC7D6FE4381A76307EBFE7B328E538FBFEC93716
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2153,7 +2153,7 @@ public class NonconformanceDAO extends BaseDAO {
             List<NcSerialMaster> ncSerialMasters = (List<NcSerialMaster>)cr.list();
             for(NcSerialMaster ncSerialMaster : ncSerialMasters) {
                 boolean isFromHost = false;
-                boolean found = false;
+//                boolean found = false;
                 if("IP".equals(ncSerialMaster.getModLinkFrom())) {
                     cr = session.createCriteria(IpTransact.class);
                     cr.add(Restrictions.eq("serialNum", ncSerialMaster.getSn()));
@@ -2168,7 +2168,7 @@ public class NonconformanceDAO extends BaseDAO {
                         if(ipRecord != null) {
                             isFromHost = "T".equals(ipRecord.getSerializedFrmHst());
                         }
-                        found = true;
+//                        found = true;
                     }
                 } else if("RI".equals(ncSerialMaster.getModLinkFrom())) {
                     cr = session.createCriteria(RiTransact.class);
@@ -2184,28 +2184,26 @@ public class NonconformanceDAO extends BaseDAO {
                         if(riRecord != null) {
                             isFromHost = isFromHost || "T".equals(riRecord.getFromHost());
                         }
-                        found = true;
+//                        found = true;
                     }
                 }
-                cr = session.createCriteria(SnTransHist.class);
-                cr.add(Restrictions.eq("serialnum", ncSerialMaster.getSn()));
-                cr.add(Restrictions.eq("ncsn", ncsn));
-                cr.add(Restrictions.in("businessUnit", businessUnitList));
-                SnTransHist snTransHist = (SnTransHist)cr.uniqueResult();
-                if(snTransHist != null) {
-                    found = true;
-                }
-                if(found) {
-                    NcKeyDataDTO keyData = new NcKeyDataDTO();
-                    keyData.setFromHost(isFromHost);
-                    keyData.setNcsn(ncsn);
-                    keyData.setSerialNum(ncSerialMaster.getSn());
-                    keyData.setDateCode(ncSerialMaster.getDateCode());
-                    keyData.setHeatCode(ncSerialMaster.getHeatCode());
-                    keyData.setLotCode(ncSerialMaster.getLotCode());
-                    keyData.setTraceCode(ncSerialMaster.getTraceCode());
-                    response.add(keyData);
-                }
+//                cr = session.createCriteria(SnTransHist.class);
+//                cr.add(Restrictions.eq("serialnum", ncSerialMaster.getSn()));
+//                cr.add(Restrictions.eq("ncsn", ncsn));
+//                cr.add(Restrictions.in("businessUnit", businessUnitList));
+//                SnTransHist snTransHist = (SnTransHist)cr.uniqueResult();
+//                if(snTransHist != null) {
+//                    found = true;
+//                }
+                NcKeyDataDTO keyData = new NcKeyDataDTO();
+                keyData.setFromHost(isFromHost);
+                keyData.setNcsn(ncsn);
+                keyData.setSerialNum(ncSerialMaster.getSn());
+                keyData.setDateCode(ncSerialMaster.getDateCode());
+                keyData.setHeatCode(ncSerialMaster.getHeatCode());
+                keyData.setLotCode(ncSerialMaster.getLotCode());
+                keyData.setTraceCode(ncSerialMaster.getTraceCode());
+                response.add(keyData);
             }
             tx.commit();
             session.close();

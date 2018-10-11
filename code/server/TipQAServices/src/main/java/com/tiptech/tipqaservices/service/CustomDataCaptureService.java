@@ -1,4 +1,4 @@
-// LINT_TAG 8214CF6EABB9B58E0F33BDA2967AB3032052B937CAFF1810EB29B70282A886F8
+// LINT_TAG ACADE8A0516D3990654D41BD3A98BBA4E26A82E91EBA2561A93212193142DFE8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -182,6 +182,8 @@ public class CustomDataCaptureService {
             customRecord = new GUiCustomRecords();
             this.initNewCustomRecord(customRecord, request.getModuleName(), request.getModuleFk(), request.getModuleRev());
             if(lastMaxVersioned != null){
+                canHaveElementInOtherScreen = true;
+                BeanUtils.copyProperties(lastMaxVersioned, originalCustomRecord);
                 customRecord.setRevision(lastMaxVersioned.getRevision() + 1);
             }
         }else{
@@ -228,7 +230,7 @@ public class CustomDataCaptureService {
             }
             //Copy the elements of other screen in relation table with updated GUiRecordsToElements revision
             for(CustomElementDTO element: elementInOtherScreen) {
-                operationToCustomRecordRelation = new GUiRecordsToElements(customRecordToSave.getGUiCustomRecordsPk(), element.getGUiElementsPk(), element.getIsRequired(), element.getScreenName());
+                operationToCustomRecordRelation = new GUiRecordsToElements(customRecordToSave.getGUiCustomRecordsPk(), element.getElementId(), element.getIsRequired(), element.getScreenName());
                 customElementDao.updateRecordsToElementsRelation(operationToCustomRecordRelation);
             }
             

@@ -1,4 +1,4 @@
-// LINT_TAG 5C868A7FBAFBB7CDE920E94A901A25FDEF3564825A25DCF7D4D8DBCF54CF015D
+// LINT_TAG FB348ECEB4581260FEF9FE4FCCC8DCBD26DC087B970C83F33A26B76A4E8B1F1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,7 +6,6 @@
  */
 package com.tiptech.tipqaweb.controller.codemaintenance;
 
-import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.domain.CodeMaintenanceDepartmentListResponseDTO;
 import com.tiptech.tipqadatamodel.domain.CodeMaintenanceSubscriptionIdentifierRequestDTO;
 import com.tiptech.tipqadatamodel.domain.CodeMaintenanceSubscriptionIdentifierResponseDTO;
