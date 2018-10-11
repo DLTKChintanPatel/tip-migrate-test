@@ -6,7 +6,8 @@
                 <input type="text" class="form-control"
                     ng-model="vm.titleOccupationRecord.personnelTitle"
                     ng-change="vm.onRecordChange()"
-                    ng-disabled="vm.readOnly"
+                    ng-disabled="vm.readOnly || !vm.domain.isCreatingNewTitleOccupation"
+                    capitalize="true"
                 >
             </div>
         </div>
@@ -16,7 +17,7 @@
                 <input type="text" class="form-control"
                     ng-model="vm.titleOccupationRecord.personnelTitleDesc"
                     ng-change="vm.onRecordChange()"
-                    ng-disabled="vm.readOnly"
+                    ng-disabled="vm.readOnly || vm.titleOccupationRecord.rstatus == 'I'"
                 >
             </div>
         </div>

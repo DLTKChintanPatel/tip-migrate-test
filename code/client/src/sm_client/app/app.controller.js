@@ -2740,6 +2740,8 @@ class AppController extends ComponentController {
                                     "name": lang.TITLE_OCCUPATION,
                                     "url": "app.codemaintenance.titleoccupation.titleoccupationquery",
                                     "isVisible": this.userCanViewPage('ACfrmAcPersonnelTitle330'),
+                                    "accessType": this.userData.menuAccessMap["ACfrmAcPersonnelTitle330"] ? this.userData.menuAccessMap["ACfrmAcPersonnelTitle330"].accessType : "N"
+
                                 }
                             ]
                         }]
