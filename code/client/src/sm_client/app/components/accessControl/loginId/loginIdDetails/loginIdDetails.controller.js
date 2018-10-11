@@ -1,4 +1,4 @@
-// LINT_TAG 32466DEED427ED4B3CF25516408B7D50A0C703D0AF8DB6541C9E9776EEA123BE
+// LINT_TAG F72FBC0A1CA21911F134B1401506E66FD009E1CD11858EF41459D18832D48F95
 'use strict';
 import $log from 'hlog';
 import LoginIdController from '../loginId.controller';
@@ -10,31 +10,33 @@ class LoginIdDetailsController extends LoginIdController {
     constructor(loginIdDetailsService, dataService, $state, loginIdDomain, $stateParams, $q, $scope, $location, $timeout) {
         super('loginIdDetails', dataService, loginIdDomain, loginIdDetailsService, $state, $stateParams, $q, $scope, $timeout, $location);
         this.scope = $scope;
-        this.location =  $location;
+        this.location = $location;
         this.fromState = $stateParams.fromState;
         this.loginIdDetailsService = loginIdDetailsService;
         this.parentScope = $scope.$parent.$parent.vm;
         this.loginIdCountryCodeListGridContainer = this.enums.LOGIN_ID_COUNTRY_CODE_LIST_GRID_CONTAINER;
         this.loginIdCountryCodeListGenericName = this.enums.LOGIN_ID_COUNTRY_CODE_LIST_GENERIC_NAME;
-        if(!this.domain.currentSelectedLoginIdDetail.loginid) {
+        this.initAttachmentBars();
+
+        if (!this.domain.currentSelectedLoginIdDetail.loginid) {
             this.loadLoginIdDetails();
         }
         this.refreshData()
         var self = this;
         this.loginIdCountryCodeGridCanEdit = !(self.domain.isScreenReadOnly);
-        
-        $scope.$on('CANCEL_EDIT_MODE', function(event,arg){
 
+        $scope.$on('CANCEL_EDIT_MODE', function (event, arg) {
+            self.refreshDigitalSignature(self);
         });
-        $scope.$on('LOGIN_ID_RECORD_CHANGED', function(event,arg){
+        $scope.$on('LOGIN_ID_RECORD_CHANGED', function (event, arg) {
             self.loadLoginIdDetails();
         });
 
-        $scope.$on( 'tip:logout', () => {
+        $scope.$on('tip:logout', () => {
             $log.info("loginIdDetails tip:logout");
             self.removeOrAddListeners(false);
             var doLogout = self.cleanup("tip:logout");
-            if ( angular.isUndefined(doLogout) ) {
+            if (angular.isUndefined(doLogout)) {
                 doLogout = true;
             }
             if (doLogout) {
@@ -44,6 +46,41 @@ class LoginIdDetailsController extends LoginIdController {
             }
         });
 
+    }
+
+    refreshDigitalSignature(self) {
+        self.domain.digitalSignatureAttachmentSettings.attachmentGrp = self.domain.currentSelectedLoginIdDetail.attachmentGrpSignature;
+        self.getDigitalSignatureImage(self);
+    }
+
+    initAttachmentBars() {
+        this.domain.digitalSignatureAttachmentSettings = {
+            "isViewOnly": false,
+            "moduleType": "AC",
+            "canInsertAttachment": true,
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": 0,
+            "viewingDoc": true,
+            "maxNumberOfAttachments": 1,
+            "allowedFileTypes": ["png", "gif", "jpg", "jpeg", "wmf", "tiff", "PNG"]
+        };
+
+        this.setupAttachBars(this.domain.digitalSignatureAttachmentSettings);
+        if(this.domain.currentSelectedLoginIdDetail.loginid != null && this.domain.currentSelectedLoginIdDetail.attachmentGrpSignature) {
+            //As we are saving digital signature attachment grp id in AC_IDS table so we need to
+            //use default business unit to upload and fetch image
+            this.domain.digitalSignatureAttachmentSettings.businessUnit = this.domain.currentSelectedLoginIdDetail.dfltBusinessUnit;
+            this.domain.digitalSignatureAttachmentSettings.attachmentGrp = this.domain.currentSelectedLoginIdDetail.attachmentGrpSignature;
+        }
+    }
+
+    saveDigitalSignatureAttachment(attachmentGrp) {
+        this.loginIdDataChenged();
+        this.domain.currentSelectedLoginIdDetail.attachmentGrpSignature = attachmentGrp;
+        this.getDigitalSignatureImage(this);
     }
 
     loginIdDataChenged() {
@@ -58,6 +95,7 @@ class LoginIdDetailsController extends LoginIdController {
 
     refreshData() {
         this.loginIdCountryCodeGridConfig = this.getCountryCodeGridConfig(this);
+
     }
 
     getCountryCodeGridConfig(self) {
@@ -79,11 +117,11 @@ class LoginIdDetailsController extends LoginIdController {
         }
 
         let superOnContentReady = gridConfig.onContentReady;
-        gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady' );
-            superOnContentReady( e );
-            if ( self.domain.loginIdCountryCodeGridData.length > 0 ) {
-                e.component.selectRowsByIndexes( 0 );
+        gridConfig.onContentReady = (e) => {
+            $log.info('onContentReady');
+            superOnContentReady(e);
+            if (self.domain.loginIdCountryCodeGridData.length > 0) {
+                e.component.selectRowsByIndexes(0);
             }
         };
 
@@ -127,7 +165,7 @@ class LoginIdDetailsController extends LoginIdController {
     }
 
     countryCodeAuditTrail() {
-        if(this.domain.currentSelectedLoginIdDetail.loginid) {
+        if (this.domain.currentSelectedLoginIdDetail.loginid) {
             let self = this;
             this.loginIdCountryCodeAuditTrailListGridContainer = this.enums.LOGIN_ID_COUNTRY_CODE_AUDIT_TRAIL_LIST_GRID_CONTAINER;
             this.loginIdCountryCodeAuditTrailListGenericName = this.enums.LOGIN_ID_COUNTRY_CODE_AUDIT_TRAIL_LIST_GENERIC_NAME;
@@ -139,13 +177,13 @@ class LoginIdDetailsController extends LoginIdController {
             }
             angular.element("#loginIdCountryCodeAuditTrailModal").modal("show");
             this.loginIdDetailsService.getLoginIdCountryCodeAuditTrail(params).then(data => {
-                if(data.message) {
+                if (data.message) {
                     self.warningMessage = data.message;
                     angular.element("#loginIdCountryCodeAuditTrailModal").modal("hide");
                     angular.element("#loginIdDetailsWarningModal").modal("show");
                 } else {
                     self.loginIdCountryCodeAuditTrailListGridConfig = self.getCountryCodeAuditTrailGridConfig(self);
-                    if(data.acIdCountryCodeRelAuditList) {
+                    if (data.acIdCountryCodeRelAuditList) {
                         self.loginIdCountryCodeAuditTrailGridData = data.acIdCountryCodeRelAuditList;
                     } else {
                         self.loginIdCountryCodeAuditTrailGridData = [];
@@ -156,7 +194,7 @@ class LoginIdDetailsController extends LoginIdController {
     }
 
     loginIdAuditTrail() {
-        if(this.domain.currentSelectedLoginIdDetail.loginid) {
+        if (this.domain.currentSelectedLoginIdDetail.loginid) {
             let self = this;
             this.loginIdAuditTrailListGridContainer = this.enums.LOGIN_ID_AUDIT_TRAIL_LIST_GRID_CONTAINER;
             this.loginIdAuditTrailListGenericName = this.enums.LOGIN_ID_AUDIT_TRAIL_LIST_GENERIC_NAME;
@@ -168,13 +206,13 @@ class LoginIdDetailsController extends LoginIdController {
             }
             angular.element("#loginIdAuditTrailModal").modal("show");
             this.loginIdDetailsService.getLoginIdAuditTrail(params).then(data => {
-                if(data.message) {
+                if (data.message) {
                     self.warningMessage = data.message;
                     angular.element("#loginIdAuditTrailModal").modal("hide");
                     angular.element("#loginIdDetailsWarningModal").modal("show");
                 } else {
                     self.loginIdAuditTrailListGridConfig = self.getLoginIdAuditTrailGridConfig(self);
-                    if(data.acIdsAuditList) {
+                    if (data.acIdsAuditList) {
                         self.loginIdAuditTrailGridData = data.acIdsAuditList;
                     } else {
                         self.loginIdAuditTrailGridData = [];
@@ -190,15 +228,15 @@ class LoginIdDetailsController extends LoginIdController {
     }
 
     countryCodeFindFormGridClickOK(selectedRow) {
-        angular.element( '#countryCodeQuery' ).modal( 'hide' );
-        if(selectedRow && selectedRow[0].countryCode){
+        angular.element('#countryCodeQuery').modal('hide');
+        if (selectedRow && selectedRow[0].countryCode) {
             let countryCodeItem = selectedRow[0];
-            if(this.domain.loginIdCountryCodeGridData.filter(data => data.countryCode === countryCodeItem.countryCode).length > 0) {
+            if (this.domain.loginIdCountryCodeGridData.filter(data => data.countryCode === countryCodeItem.countryCode).length > 0) {
                 this.warningMessage = this.vari[0].DUPLICATE_COUNTRY_CODE_EXISTS;
                 angular.element("#loginIdDetailsWarningModal").modal("show");
             } else {
                 let index = this.domain.deletedCountryCodeList.findIndex(item => item.countryCode === countryCodeItem.countryCode);
-                if(index > -1) {
+                if (index > -1) {
                     this.domain.deletedCountryCodeList.splice(index, 1);
                 } else {
                     this.domain.addedCountryCodeList.push(countryCodeItem);
@@ -213,7 +251,7 @@ class LoginIdDetailsController extends LoginIdController {
         let dataGrid = getGridInstance(this.loginIdCountryCodeListGridContainer);
         let selectedRows = dataGrid.getSelectedRowsData();
         let index = this.domain.addedCountryCodeList.findIndex(item => item.countryCode === selectedRows[0].countryCode);
-        if(index > -1)  {
+        if (index > -1) {
             this.domain.addedCountryCodeList.splice(index, 1);
         } else {
             this.domain.deletedCountryCodeList.push(selectedRows[0]);
@@ -246,7 +284,7 @@ class LoginIdDetailsController extends LoginIdController {
         }
         let self = this;
         this.loginIdDetailsService.clearFailedLoginCount(params).then(data => {
-            if(data.success) {
+            if (data.success) {
                 self.domain.currentSelectedLoginIdDetail.failedLogins = 0;
             } else {
                 self.warningMessage = data.message;
@@ -255,9 +293,9 @@ class LoginIdDetailsController extends LoginIdController {
         })
     }
 
-    getCountryCodeAuditTrailGridConfig ( self ) {
+    getCountryCodeAuditTrailGridConfig(self) {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = self.loginIdDetailsService.getCountryCodeAuditTrailGridColumns( self.vari[0] );
+        gridConfig.columns = self.loginIdDetailsService.getCountryCodeAuditTrailGridColumns(self.vari[0]);
         gridConfig.bindingOptions = {
             "dataSource": 'vm.results',
         };
@@ -270,26 +308,26 @@ class LoginIdDetailsController extends LoginIdController {
             "mode": 'virtual'
         };
         gridConfig.height = 300;
-        gridConfig.stateStoring = initGridStateStoring( self, self.loginIdCountryCodeAuditTrailListGridContainer, self.loginIdCountryCodeAuditTrailListGenericName );
-        gridConfig.onToolbarPreparing = ( e ) => {
-            getToolBarConfig( e, self, self.loginIdCountryCodeAuditTrailListGridContainer, self.loginIdCountryCodeAuditTrailListGenericName, self.loginIdCountryCodeAuditTrailListGridConfig, self.vari[0], self.qyeryButton );
+        gridConfig.stateStoring = initGridStateStoring(self, self.loginIdCountryCodeAuditTrailListGridContainer, self.loginIdCountryCodeAuditTrailListGenericName);
+        gridConfig.onToolbarPreparing = (e) => {
+            getToolBarConfig(e, self, self.loginIdCountryCodeAuditTrailListGridContainer, self.loginIdCountryCodeAuditTrailListGenericName, self.loginIdCountryCodeAuditTrailListGridConfig, self.vari[0], self.qyeryButton);
         };
 
         let superOnContentReady = gridConfig.onContentReady;
-        gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady' );
-            superOnContentReady( e );
-            if ( self.loginIdCountryCodeAuditTrailGridData.length > 0 ) {
-                e.component.selectRowsByIndexes( 0 );
+        gridConfig.onContentReady = (e) => {
+            $log.info('onContentReady');
+            superOnContentReady(e);
+            if (self.loginIdCountryCodeAuditTrailGridData.length > 0) {
+                e.component.selectRowsByIndexes(0);
             }
         };
 
         return gridConfig;
     }
 
-    getLoginIdAuditTrailGridConfig ( self ) {
+    getLoginIdAuditTrailGridConfig(self) {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = self.loginIdDetailsService.getLoginIdAuditTrailGridColumns( self.vari[0] );
+        gridConfig.columns = self.loginIdDetailsService.getLoginIdAuditTrailGridColumns(self.vari[0]);
         gridConfig.bindingOptions = {
             "dataSource": 'vm.results',
         };
@@ -302,17 +340,17 @@ class LoginIdDetailsController extends LoginIdController {
             "mode": 'virtual'
         };
         gridConfig.height = 300;
-        gridConfig.stateStoring = initGridStateStoring( self, self.loginIdAuditTrailListGridContainer, self.loginIdAuditTrailListGenericName );
-        gridConfig.onToolbarPreparing = ( e ) => {
-            getToolBarConfig( e, self, self.loginIdAuditTrailListGridContainer, self.loginIdAuditTrailListGenericName, self.loginIdAuditTrailListGridConfig, self.vari[0], self.qyeryButton );
+        gridConfig.stateStoring = initGridStateStoring(self, self.loginIdAuditTrailListGridContainer, self.loginIdAuditTrailListGenericName);
+        gridConfig.onToolbarPreparing = (e) => {
+            getToolBarConfig(e, self, self.loginIdAuditTrailListGridContainer, self.loginIdAuditTrailListGenericName, self.loginIdAuditTrailListGridConfig, self.vari[0], self.qyeryButton);
         };
 
         let superOnContentReady = gridConfig.onContentReady;
-        gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady' );
-            superOnContentReady( e );
-            if ( self.loginIdAuditTrailGridData.length > 0 ) {
-                e.component.selectRowsByIndexes( 0 );
+        gridConfig.onContentReady = (e) => {
+            $log.info('onContentReady');
+            superOnContentReady(e);
+            if (self.loginIdAuditTrailGridData.length > 0) {
+                e.component.selectRowsByIndexes(0);
             }
         };
 
