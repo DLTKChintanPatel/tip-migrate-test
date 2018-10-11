@@ -1,4 +1,4 @@
-// LINT_TAG 7018B594F6697B66CD9256584635FCC88E4B2FC644C7FA3475794010905EC4D5
+// LINT_TAG B250575660C1EE85FFF580FF0B70F4C14021CAA33F7F869D3B541F6F70BB2572
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../components.controller';
@@ -38,7 +38,7 @@ class LoginIdController extends ComponentController {
         if(!this.$state.previousState.name.includes("app.accesscontrol.loginid")){
             this.domain.clear();
         }
-        if ((!this.userData.menuAccessMap.ACfrmLoginIdSetup318) || this.userData.menuAccessMap.ACfrmLoginIdSetup318.accessType == "N" || this.userData.menuAccessMap.ACfrmLoginIdSetup318.accessType == "V") {
+        if (this.userData.menuAccessMap.ACfrmLoginIdSetup318.accessType == "V") {
             this.domain.isScreenReadOnly = true;
         }
 
