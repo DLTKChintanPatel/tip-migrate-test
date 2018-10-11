@@ -1,4 +1,4 @@
-// LINT_TAG 4A6238F335CB4C7E7DA99AED2700B00E2210F63E8ECE489B5C6F5649F181413C
+// LINT_TAG 3D8AD3C1CBD68577C65F1392A29F4B625BC38C1FC26AC806429B1D013FE668FB
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2908,6 +2908,11 @@ class AppController extends ComponentController {
                                         "url": "app.codemaintenance.workordertype.workordertypequery",
                                         "accessType": this.userData.menuAccessMap["NCfrmNcTaskCode188"] ? this.userData.menuAccessMap["NCfrmNcTaskCode188"].accessType : "N"
                                     },
+                                    {
+                                        "name": lang.WAREHOUSE,
+                                        "url": "app.codemaintenance.warehouse.warehousequery",
+                                        "isVisible": this.userCanViewPage('RIfrmGWarehouse92'),
+                                    }
                                 ]
                             }
                         ]

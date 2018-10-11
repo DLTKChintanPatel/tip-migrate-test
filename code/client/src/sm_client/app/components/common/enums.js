@@ -1,4 +1,4 @@
-// LINT_TAG E66EB2D9B50E801F98AC31D122EBB7DD70157466011C61D48963E6D1334A78AA
+// LINT_TAG D09D0154F19D963A2EDE4A5C191EDCACC354D2EA2AFC9847B09BC652D6A2D8EC
 'use strict';
 
 class Enums {
@@ -357,7 +357,10 @@ class Enums {
         this.COUNTRY_CODE_GRID_GENERIC_NAME = "countryCodeGridGenericName"
         this.RECORD_LOCK_LIST_GRID_CONTAINER = "recordLockListGridData";
         this.RECORD_LOCK_LIST_GRID_GENERIC_NAME = "recordLockListGridGenericName";
-
+        this.WAREHOUSE_LIST_GRID_CONTAINER = "masterDataWarehouseListGridData";
+        this.WAREHOUSE_LIST_GENERIC_NAME = "masterDataWarehouseListGenericName";
+        this.WAREHOUSE_PART_NUMBER_LIST_GRID_CONTAINER = "wareHousePartNumberRelationGridContainer";
+        this.WAREHOUSE_PART_NUMBER_LIST_GENERIC_NAME = "wareHousePartNumberRelationGenericName";
         //Work Order Maintenance
         this.WO_OPERATION_STEP_GRID_CONTAINER = "woOperationStepGridContainer";
         this.WO_OPERATION_STEP_GRID_GENERIC_NAME = "woOperationStepList";

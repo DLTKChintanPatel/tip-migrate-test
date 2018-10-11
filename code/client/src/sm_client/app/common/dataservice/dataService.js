@@ -1,4 +1,4 @@
-// LINT_TAG E6B70A97A337F31660E3EDBFE4F3E974F872F114E67D4A8795C3166539EC9734
+// LINT_TAG 9AD2D694B1A996833F1A567875154719BD63033B3978B5C05651E87D0A39CFCF
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4086,6 +4086,19 @@ class DataService {
 
     deleteRecordLock(params) {
         return this.doPut("deleteRecordLock", params);
+    }
+
+    // Warehouse
+    getWarehouseQueryResult(params) {
+        return this.doPut("cm/getWarehouseQueryResult", params);
+    }
+
+    saveOrUpdateWarehouse(params) {
+        return this.doPut("cm/saveOrUpdateWarehouse", params);
+    }
+
+    getWarehouseItemRelationList(params) {
+        return this.doPut("cm/getWarehouseItemRelationList", params);
     }
 
     static factory ( $q, $http, restService ) {

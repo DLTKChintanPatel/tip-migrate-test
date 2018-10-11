@@ -1,0 +1,220 @@
+// LINT_TAG CFF43533F0756D7FCF3CA742E1D2DA44D41C49F56B2A10A42C5329454A876A10
+'use strict';
+import $log from 'hlog';
+import WarehouseController from '../warehouse.controller'
+import GridController from './../../../grid/grid.controller';
+import {
+    getGridInstance,
+    getToolBarConfig,
+    initGridStateStoring,
+    activatePivotGrid,
+    updatePivotGridConfig
+} from './../../../grid/grid.controller';
+
+class WarehousePartNumberController extends WarehouseController {
+    constructor(warehousePartNumberService, dataService, $state, warehouseDomain, $stateParams, $q, $scope, $location, $timeout, warehouseService) {
+        super("warehousePartNumber", warehousePartNumberService, dataService, $state, warehouseDomain, $stateParams, $q, $scope, $timeout)
+        this.scope = $scope;
+        this.location = $location;
+        this.$state = $state;
+        this.fromState = $stateParams.fromState;
+        this.warehousePartNumberService = warehousePartNumberService;
+        this.parentScope = $scope.$parent.$parent.vm;
+        this.warehouseService = warehouseService;
+
+        this.warehouseGridContainer = this.enums.WAREHOUSE_PART_NUMBER_LIST_GRID_CONTAINER;
+        this.warehouseGenericName = this.enums.WAREHOUSE_PART_NUMBER_LIST_GENERIC_NAME;
+
+        let self = this;
+
+        this.domain.warehousePartNumberData = [];
+
+        $scope.$on('WAREHOUSE_RECORD_CHANGED', function (event, arg) {
+            self.loadData();
+        });
+        $scope.$on('DELETE_WAREHOUSE_RECORD', function (event, arg) {
+            self.loadData();
+        });
+        this.selectedPartNumberRelations = [];
+        this.loadData();
+    }
+
+    loadData() {
+        if (!this.domain.currentSelectedRecord) return;
+        let params = {
+            warehouse: this.domain.currentSelectedRecord.warehouse,
+            businessUnit: this.userData.businessUnit
+        };
+        this.warehousePartNumberService.getWareHousePartNumberRelation(params).then(data => {
+            if (data.message) {
+                this.warningMessage = data.message;
+                //TODO: show modal
+            } else {
+                if (data.warehouseItemRelationList) {
+                    let modifiedData = data.warehouseItemRelationList.map(row => {
+                        return row;
+                    });
+                    this.domain.warehousePartNumberData = modifiedData;
+                    this.domain.unchangedWarehouseData = angular.copy(modifiedData);
+                } else {
+                    this.domain.warehousePartNumberData = [];
+                    this.domain.unchangedWarehouseData = [];
+                }
+                this.mapSource = new DevExpress.data.DataSource({
+                    store: this.domain.warehousePartNumberData.slice(),
+                    paginate: false
+                });
+                this.warehouseGridConfig = this.getListGridConfig(this);
+            }
+        });
+    }
+
+    changePartSelectedRow() {
+        let dataGrid = getGridInstance(this.warehouseGridContainer);
+        dataGrid.selectRows(this.domain.currentSelectedPartRelation, false);
+    }
+
+    getListGridConfig(self) {
+        let gridConfig = new GridController().getGridDefaultConfig();
+        gridConfig.columns = self.warehousePartNumberService.getListGridColumns(this.vari[0]);
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+        gridConfig.export = {
+            enabled: true
+        };
+        gridConfig.scrolling = {
+            mode: 'infinite'
+        };
+        gridConfig.height = 500;
+        gridConfig.bindingOptions = {
+            dataSource: 'vm.results'
+        };
+        gridConfig.selection = {
+            mode: 'multiple'
+        };
+        gridConfig.editing = {
+            "mode": 'cell',
+            allowUpdating: true,
+        };
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = (e) => {
+            $log.info('onContentReady');
+            superOnContentReady(e);
+            let dataGrid = getGridInstance(self.warehouseGridContainer);
+
+            if (this.domain.warehousePartNumberData.length > 0) {
+                let filter = dataGrid.getCombinedFilter();
+                $log.info('filter', filter);
+                let sortOptions = dataGrid.getDataSource().sort();
+
+                let lastSelectedRow = self.currentSelectedRecord;
+                let keys = dataGrid.getSelectedRowKeys();
+                if (keys.length == 0 && (lastSelectedRow == null || angular.equals(lastSelectedRow, {}))) {
+                    e.component.selectRowsByIndexes(0);
+                    self.warehouseRowData = e.component.getSelectedRowsData(0)[0];
+                    if (self.warehouseRowData) {
+                        this.domain.currentSelectedPartRelation = self.warehouseRowData
+                    }
+                } else if (lastSelectedRow) {
+                    this.changePartSelectedRow();
+                }
+
+                self.mapSource.filter(filter ? filter : null);
+                self.mapSource.sort(sortOptions ? sortOptions : null);
+
+                self.domain.currentWarehouseRelationGridResults = self.mapSource.store()._array;
+
+                if (filter || sortOptions) {
+                    self.mapSource.load()
+                        .done(function (items) {
+                            $log.info('My filtered datasource', items);
+                            self.domain.currentWarehouseRelationGridResults = items;
+                            if (!self.firstLoad) {
+                                self.domain.currentPartRelationRecordIndex = 0;
+                                self.setRelationRecord(self.domain.currentWarehouseRelationGridResults[self.domain.currentPartRelationRecordIndex]);
+                                // selectedPartNumberRelations.push(self.domain.currentWarehouseRelationGridResults[self.domain.currentPartRelationRecordIndex]);
+                                self.changePartSelectedRow();
+                            } else {
+                                self.firstLoad = false;
+                            }
+                        });
+                }
+            }
+        };
+        gridConfig.stateStoring = initGridStateStoring(self, self.warehouseGridContainer, self.warehouseGenericName);
+        gridConfig.onToolbarPreparing = (e) => {
+            getToolBarConfig(e, self, self.warehouseGridContainer, self.warehouseGenericName, self.gridConfigList, self.vari[0]);
+        };
+        gridConfig.onSelectionChanged = (e) => {
+            this.selectedPartNumberRelations = e.selectedRowsData;
+        };
+
+        let editEnabledColumns = ["itemType", "traceByDateCode", "traceByTraceCode", "traceByHeatCode"];
+        let superCustomizeColumns = gridConfig.customizeColumns;
+        gridConfig.customizeColumns = (columns) => {
+            superCustomizeColumns(columns);
+            columns.forEach(function (column) {
+                column.allowEditing = false;
+                if (editEnabledColumns.includes(column.dataField)) {
+                    column.allowEditing = true;
+                }
+            });
+        };
+
+        gridConfig.onEditingStart = (row) => {
+            this.domain.currentSelectedPartRelation = row.data;
+            this.domain.currentPartRelationRecordIndex = this.domain.warehousePartNumberData.indexOf(row.data);
+            this.changePartSelectedRow();
+        }
+
+        gridConfig.onRowUpdated = (row) => {
+            this.domain.partNumberChanged = true;
+        }
+
+        return gridConfig;
+    }
+
+    setRelationRecord(record) {
+        this.domain.currentSelectedPartRelation = record;
+    }
+
+    onFilterChange(){
+        this.cancelPartChanges();
+    }
+
+    savePartChanges() {
+
+    }
+
+    cancelPartChanges(){
+        this.domain.partNumberChanged = false;
+        this.domain.warehousePartNumberData = this.getFilteredData();
+    }
+
+    getFilteredData() {
+        let clonedData = angular.copy(this.domain.unchangedWarehouseData);
+        return clonedData.filter(row => {
+            return (row.partNumber.indexOf(this.domain.partNumberFilter) > -1) && (!this.domain.defaultItemType || row.itemType == this.domain.defaultItemType);
+        });
+    }
+
+    initializeMassUpdateData(){
+        this.massUpdate = {
+            itemType: 'E',
+            traceByDateCode: false,
+            traceByTraceCode: false,
+            traceByHeatCode: false,
+        };
+    }
+
+    openMassUpdateModal(){
+        this.initializeMassUpdateData();
+        angular.element('#partNumberRelationMassUpdateModal').modal('show');
+    }
+
+    massUpdateClickOk(){
+        // TODO: mass update service
+    }
+}
+
+export default WarehousePartNumberController;
