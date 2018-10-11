@@ -1,4 +1,4 @@
-// LINT_TAG 47D1302FCC9C685A6E1FBD56C59D1A9CD3C0E85E397D9E35A60CFB97E7BECF61
+// LINT_TAG B08555E1A4569F9EECCF18EAC7C1DEBF9D3326AE6EB1B4549F21DE23FF8E9CA9
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcIdSupplierRel;
@@ -1291,7 +1291,7 @@ public class AccessControlDAO extends BaseDAO {
             String businessUnit) throws Exception {
         AcPersonnelTitle acPersonnelTitle = new AcPersonnelTitle();
 
-        if (acPersonnelTitlePk != null || acPersonnelTitlePk > 0) {
+        if (acPersonnelTitlePk != null && acPersonnelTitlePk > 0) {
             acPersonnelTitle.setAcPersonnelTitlePk(acPersonnelTitlePk);
         }
         acPersonnelTitle.setPersonnelTitle(personnelTitle);

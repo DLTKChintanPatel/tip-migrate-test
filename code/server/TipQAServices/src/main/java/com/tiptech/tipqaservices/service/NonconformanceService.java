@@ -1,4 +1,4 @@
-// LINT_TAG B2AA7DAE1CB2D5EF286E697E3B6615D80C96F3922FA34CFF849875DDC45214EB
+// LINT_TAG 47C64DDC1999606E714B6065641F879880E2B4A3F80B1A33309A60A20C0E3295
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -521,23 +521,33 @@ public class NonconformanceService {
     }
 
     private void syncSerials(List<NcLineDTO> lines, List<TraceableElementDTO> traceableElements, List<NcSerialCreateDTO> serialCreates) {
+        
         Map<Long, String> transactToSerial = new HashMap();
+        
         Map<String, NcLineDTO> letterToLine = new HashMap();
 
-        traceableElements.forEach((element) -> {
-            transactToSerial.put(element.getTransactSn(), element.getSerialNumber());
-        });
+        if (traceableElements != null && traceableElements.size() > 0) {
+            traceableElements.forEach((element) -> {
+                transactToSerial.put(element.getTransactSn(), element.getSerialNumber());
+            });
+        }
 
-        lines.forEach((line) -> {
-            line.setSerials(new ArrayList());
-            letterToLine.put(line.getNcLetter(), line);
-        });
+        if (lines != null && lines.size() > 0) {
+            lines.forEach((line) -> {
+                line.setSerials(new ArrayList());
+                letterToLine.put(line.getNcLetter(), line);
+            });
+        }
 
-        serialCreates.forEach((record) -> {
-            record.setSerialNumber(transactToSerial.get(record.getNcTransactSn()));
-            NcLineDTO line = letterToLine.get(record.getNcLetter());
-            line.getSerials().add(record.getSerialNumber());
-        });
+        if (serialCreates != null && serialCreates.size() > 0) {
+            serialCreates.forEach((record) -> {
+                record.setSerialNumber(transactToSerial.get(record.getNcTransactSn()));
+                NcLineDTO line = letterToLine.get(record.getNcLetter());
+                if (line != null && line.getSerials() != null) {
+                    line.getSerials().add(record.getSerialNumber());
+                }
+            });
+        }
     }
 
     public NonconformanceDTO createNcFromOtherModule(NonconformanceLinkedCreateRequestDTO aRequest) throws Exception {

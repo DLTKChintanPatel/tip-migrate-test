@@ -351,7 +351,7 @@
     <mapping resource="com/tiptech/tipqadatamodel/domain/GPnToOperation.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/GStandardDisp.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/GCountryCode.hbm.xml"/>
-     <mapping resource="com/tiptech/tipqadatamodel/domain/GItemMasterHoldAudit.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/GItemMasterHoldAudit.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/GComplaintCode.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/ConditionalFormat.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/ConditionalField.hbm.xml"/>
@@ -365,7 +365,7 @@
     <mapping resource="com/tiptech/tipqadatamodel/domain/NcTypeRptTypeRel.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/NcStdDspToFct.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/NcCustomData.hbm.xml"/>
-	<mapping resource="com/tiptech/tipqadatamodel/domain/SnCustomData.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/SnCustomData.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/GUiElementsRevisions.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/GAgeHours.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/AcIdsBumAuditExt.hbm.xml"/>
@@ -373,5 +373,6 @@
     <mapping resource="com/tiptech/tipqadatamodel/domain/NcTypeCaTypeRel.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/GLockFile.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/GSubscriptionIdent.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/GCustomerSites.hbm.xml"/>
   </session-factory>
 </hibernate-configuration>
