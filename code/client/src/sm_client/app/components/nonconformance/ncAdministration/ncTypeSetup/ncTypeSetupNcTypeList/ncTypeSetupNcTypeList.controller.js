@@ -1,4 +1,4 @@
-// LINT_TAG A8680939A0823F59BAA0FFAD21FEE76AAAEB545F657E9FE83A16E0236B54D0BB
+// LINT_TAG 9412A2DFEC93AB5B6BCA04CDDCB1918E471AA32A9275ACF57000BFA7F21608B5
 'use strict';
 import $log from 'hlog';
 import ncTypeSetupController from '../ncTypeSetup.controller';
@@ -98,27 +98,27 @@ class ncTypeSetupNcTypeListController extends ncTypeSetupController {
                     this.changeSelectedRow();
                 }
 
-                // self.mapSource.filter(filter ? filter: null);
-                // self.mapSource.sort(sortOptions ? sortOptions:null);
+                self.mapSource.filter(filter ? filter: null);
+                self.mapSource.sort(sortOptions ? sortOptions:null);
 
-                // self.domain.originalGridData = self.mapSource.store()._array;
+                self.domain.originalGridData = self.mapSource.store()._array;
 
-                // let self_ = this;
-                // if (filter || sortOptions){
-                //     self_.mapSource.load()
-                //     .done(function (items) {
-                //         $log.info('My filtered datasource', items);
-                //         self_.domain.originalGridData = items;
-                //         if(!self_.domain.firstLoad){
-                //             self_.domain.currentRecordIndex = 0;
-                //             self_.setRecord(( self.domain.originalGridData[self_.domain.currentRecordIndex]), self.parentScope);
-                //             self_.changeSelectedRow();
-                //         }
-                //         else{
-                //             self_.domain.firstLoad = false;
-                //         }
-                //     });
-                // }
+                let self_ = this;
+                if (filter || sortOptions){
+                    self_.mapSource.load()
+                    .done(function (items) {
+                        $log.info('My filtered datasource', items);
+                        self_.domain.originalGridData = items;
+                        if(!self_.domain.firstLoad){
+                            self_.domain.currentRecordIndex = 0;
+                            self_.setRecord(( self.domain.originalGridData[self_.domain.currentRecordIndex]), self.parentScope);
+                            self_.changeSelectedRow();
+                        }
+                        else{
+                            self_.domain.firstLoad = false;
+                        }
+                    });
+                }
             }
         };
         gridConfig.onRowClick = (e) => {
