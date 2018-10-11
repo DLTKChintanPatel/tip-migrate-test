@@ -1,4 +1,4 @@
-// LINT_TAG B08555E1A4569F9EECCF18EAC7C1DEBF9D3326AE6EB1B4549F21DE23FF8E9CA9
+// LINT_TAG EAE6B0DBE419C082585BCF4E4021E757A1013C2B96CE9A3B8CAF2F81DA9C267E
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcIdSupplierRel;
@@ -672,10 +672,9 @@ public class AccessControlDAO extends BaseDAO {
 
         sql.append(" SELECT EXPORT_LICENSE, EXPORT_LICENSE_DESC, BUSINESS_UNIT ");
         sql.append(" FROM AC_EXPORT_LICENSE ");
-        sql.append(" WHERE LOGINID = :loginid ");
-        sql.append(" AND BUSINESS_UNIT IN (:businessUnit, :masterBusinessUnit) ");
+        sql.append(" WHERE BUSINESS_UNIT IN (:businessUnit, :masterBusinessUnit) ");
         sql.append(" AND R_STATUS = :rstatus ");
-        sql.append(" (EXPORT_DATE_VALID IS NULL OR EXPORT_DATE_VALID >= :datevalid) ");
+        sql.append(" AND (EXPORT_DATE_VALID IS NULL OR EXPORT_DATE_VALID >= :datevalid) ");
         sql.append(" AND (ELSN IN (SELECT ELSN FROM AC_EXPORT_LICENSE_DETAIL " );
         sql.append(" WHERE ((LOGINID = :loginid) OR (COUNTRY_CODE IN (SELECT " );
         sql.append(" COUNTRY_CODE FROM AC_ID_COUNTRY_CODE_REL WHERE LOGINID = :loginid))) ");
@@ -686,7 +685,7 @@ public class AccessControlDAO extends BaseDAO {
 
         query.setParameter("loginid", loginid);
         query.setParameter("businessUnit", businessUnit);
-        query.setParameter("masterbusinessUnit", masterBusinessUnit);        
+        query.setParameter("masterBusinessUnit", masterBusinessUnit);        
         query.setParameter("rstatus", "A");
         
         Calendar calendar = Calendar.getInstance(); // this would default to now
