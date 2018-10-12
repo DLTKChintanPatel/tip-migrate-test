@@ -22,6 +22,7 @@ import com.tiptech.tipqadatamodel.domain.Nonconform;
 import com.tiptech.tipqadatamodel.dto.LabelValuePairDTO;
 import com.tiptech.tipqadatamodel.dto.NCDailyActivityLogRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcCreatePreDispReportDTO;
+import com.tiptech.tipqadatamodel.dto.NcParetoCountDTO;
 import com.tiptech.tipqadatamodel.dto.NcParetoDTO;
 import com.tiptech.tipqadatamodel.dto.NcParetoListDTO;
 import com.tiptech.tipqadatamodel.dto.NcParetoRequestDTO;
@@ -515,11 +516,59 @@ public class NonconformanceReportService {
     public ReportResponseDTO generateParetoReport(NcParetoRequestDTO request) throws JRException, IOException, Exception {
         ReportResponseDTO response = new ReportResponseDTO();
         String webAppContextPath = context.getRealPath("");
-        String compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"ncPareto" + File.separator + "ncPareto.jasper";
         if(request.getParetoOption().equals("N")){
+           String compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"ncPareto" + File.separator + "ncPareto.jasper";
            response = this.fillParetoNcCount(compiledReportFilePath, request); 
+        } else {
+            String compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"ncPareto" + File.separator + "ncParetoCount.jasper";
+            response = this.fillParetoCount(compiledReportFilePath, request);
         }
         
+        return response;
+    }
+    
+    public ReportResponseDTO fillParetoCount(String compiledReportFilePath, NcParetoRequestDTO request) throws IOException, JRException, IllegalArgumentException, IllegalAccessException, SQLException {
+        //get map of joins and column headers
+        HashMap<String,String> groupMap = setNcParetoGroupBy(request.getGroupBy());
+        //set date
+        DateFormat df = new SimpleDateFormat("MM/dd/yyyy");
+        String dateTo = df.format(request.getDateCreatedTo());
+        String dateFrom = df.format(request.getDateCreatedFrom());
+        String dateRange = dateFrom + " TO " + dateTo;
+        request.setDateFrom(dateFrom);
+        request.setDateTo(dateTo);
+        
+        //get count list
+        List<NcParetoCountDTO> ncParetoData = new ArrayList<>();
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+                                                         
+        ncParetoData = nonconformanceDAO.ncParetoCountList(request, groupMap.get("groupTable"), groupMap.get("groupDesc"), groupMap.get("joinNc") , groupMap.get("joinGroup"), businessUnits);
+        
+        JRBeanCollectionDataSource ncParetoGroupDataSource = new JRBeanCollectionDataSource(ncParetoData);
+        Map parameters = new HashMap();
+        parameters.put("reportHeader", "NC Pareto");
+        parameters.put("dateRange", dateRange);
+        parameters.put("groupByName", groupMap.get("columnHeader2"));
+        
+        //setheader names depending on quantity type
+        if(request.getParetoOption().equals("Q")){
+            parameters.put("columnHeader1", "Quantity Nonconforming");
+        }
+        if(request.getParetoOption().equals("D")){
+            parameters.put("columnHeader1", "Defect Quantity");
+        }
+        if(request.getParetoOption().equals("C")){
+            parameters.put("columnHeader1", "Cost of Quantity");
+        }
+        parameters.put("columnHeader2", groupMap.get("columnHeader2"));
+        parameters.put("columnHeader3", groupMap.get("columnHeader3"));
+        
+        long start = System.currentTimeMillis();
+        
+        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, ncParetoGroupDataSource);
+        System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
+        ReportResponseDTO response = new ReportResponseDTO();
+        reportService.exportToPdf(jasperPrint, response, "NC Pareto.pdf");
         return response;
     }
     
@@ -625,7 +674,7 @@ public class NonconformanceReportService {
                 map.put("groupTable", "NC_TYPE");
                 map.put("joinGroup", "TYPE_CODE");
                 map.put("groupDesc", "TYPE_DESC");
-                map.put("columnHeader2", "NC_TYPE");
+                map.put("columnHeader2", "NC Type");
                 map.put("columnHeader3", "Description");
                 break;
             case "factoryCode":

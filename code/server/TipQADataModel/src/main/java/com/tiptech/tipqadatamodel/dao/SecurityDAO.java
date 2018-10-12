@@ -1,10 +1,12 @@
-// LINT_TAG EE322CD873D1752C31B869F2E92C21AC9F2F8F1173F9303BB227345A061C93B6
+// LINT_TAG BE896BE27E5FDC6835D95D97C34C92AE91CC68EA9F9D621F38A3172AC196001E
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.AcGtAccess;
 import com.tiptech.tipqadatamodel.domain.AcIdSupplierRel;
 import com.tiptech.tipqadatamodel.domain.AcPwadmin;
 import com.tiptech.tipqadatamodel.domain.AcModuleAccess;
 import com.tiptech.tipqadatamodel.domain.AcSecurityGroup;
+import com.tiptech.tipqadatamodel.domain.GSecToApprGrp;
 import com.tiptech.tipqadatamodel.domain.IpPwadmin;
 import com.tiptech.tipqadatamodel.domain.NcPwadmin;
 import com.tiptech.tipqadatamodel.domain.SnPwadmin;
@@ -13,6 +15,7 @@ import com.tiptech.tipqadatamodel.dto.GridConfigAccessDTO;
 import com.tiptech.tipqadatamodel.dto.MenuAccessDataDTO;
 import com.tiptech.tipqadatamodel.dto.MenuItemAccessSaveDTO;
 import com.tiptech.tipqadatamodel.dto.MenuItemDTO;
+import com.tiptech.tipqadatamodel.dto.SecurityGroupFindFormRequestDTO;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.math.BigDecimal;
@@ -22,7 +25,10 @@ import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
+import org.hibernate.criterion.DetachedCriteria;
+import org.hibernate.criterion.Projections;
 import org.hibernate.criterion.Restrictions;
+import org.hibernate.criterion.Subqueries;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -572,30 +578,135 @@ public class SecurityDAO extends BaseDAO {
         return response;
     }
     
-    public List<AcSecurityGroup> getSecurityGroups(String businessUnit, String securityGroup, String securityDesc, String rStatus) {
+    public boolean saveOrUpdateObjectInDb(Object object) throws Exception {
+        Transaction tx = null;
+        boolean success = true;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+            session.saveOrUpdate(object);
+            tx.commit();
+            session.close();
+        } catch (IllegalArgumentException e) {
+            tx.rollback();
+            session.close();
+            Exception exception = new Exception(e);
+            throw exception;
+        } finally {
+            session.close();
+        }
+        return success;
+    }
+    
+    public AcSecurityGroup getSecurityGroup(String securityGroup, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(AcSecurityGroup.class);
         cr.add(Restrictions.eq("businessUnit", businessUnit));
-        if(!StringHelper.isNullorEmpty(securityGroup)) {
-            if(securityGroup.contains("%") || securityGroup.contains("_")){
-                cr.add(Restrictions.like("securityGroup", securityGroup));  
+        cr.add(Restrictions.eq("securityGroup", securityGroup));
+        AcSecurityGroup  acSecurityGroup =  (AcSecurityGroup)cr.uniqueResult();
+        return acSecurityGroup;
+    }
+    
+    public List<AcSecurityGroup> getSecurityGroups(SecurityGroupFindFormRequestDTO request) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(AcSecurityGroup.class);
+        cr.add(Restrictions.eq("businessUnit", request.getBusinessUnit()));
+        if(!StringHelper.isNullorEmpty(request.getSecurityGroup())) {
+            if(request.getSecurityGroup().contains("%") || request.getSecurityGroup().contains("_")){
+                cr.add(Restrictions.like("securityGroup", request.getSecurityGroup()));  
             }else{
-                cr.add(Restrictions.eq("securityGroup", securityGroup));  
+                cr.add(Restrictions.eq("securityGroup", request.getSecurityGroup()));  
             }
         }
-        if(!StringHelper.isNullorEmpty(securityDesc)) {
-            if(securityDesc.contains("%") || securityDesc.contains("_")){
-                cr.add(Restrictions.like("securityDesc", securityDesc));
+        if(!StringHelper.isNullorEmpty(request.getSecurityDesc())) {
+            if(request.getSecurityDesc().contains("%") || request.getSecurityDesc().contains("_")){
+                cr.add(Restrictions.like("securityDesc", request.getSecurityDesc()));
             }else{
-                cr.add(Restrictions.eq("securityDesc", securityDesc));
+                cr.add(Restrictions.eq("securityDesc", request.getSecurityDesc()));
             }
+        }
+        if(!StringHelper.isNullorEmpty(request.getAllowCombAccessToTooltypes())){
+            cr.add(Restrictions.eq("allowCombAccessToTooltypes", request.getAllowCombAccessToTooltypes()));
+        }
+        if(!StringHelper.isNullorEmpty(request.getItarAllowFindPartForm())){
+            cr.add(Restrictions.eq("itarAllowFindPartForm", request.getItarAllowFindPartForm()));
+        }
+        if(!StringHelper.isNullorEmpty(request.getItarAllowFindProcessForm())){
+            cr.add(Restrictions.eq("itarAllowFindProcessForm", request.getItarAllowFindProcessForm()));
+        }
+        if(!StringHelper.isNullorEmpty(request.getAllowDashboardConfig())){
+            cr.add(Restrictions.eq("allowDashboardConfig", request.getAllowDashboardConfig()));
+        }
+        if(!StringHelper.isNullorEmpty(request.getAllowProprietaryAttachments())){
+            cr.add(Restrictions.eq("allowProprietaryAttachments", request.getAllowProprietaryAttachments()));
+        }
+        if(!StringHelper.isNullorEmpty(request.getAllowEnterpriseIdChange())){
+            cr.add(Restrictions.eq("allowEnterpriseIdChange", request.getAllowEnterpriseIdChange()));
+        }
+        if(!StringHelper.isNullorEmpty(request.getAllowToReprintSerialnum())){
+            cr.add(Restrictions.eq("allowToReprintSerialnum", request.getAllowToReprintSerialnum()));
+        }
+        if(!StringHelper.isNullorEmpty(request.getAllowViewArchive())){
+            cr.add(Restrictions.eq("allowViewArchive", request.getAllowViewArchive()));
+        }
+        if(!StringHelper.isNullorEmpty(request.getAllowQueryLbuCodeMaint())){
+            cr.add(Restrictions.eq("allowQueryLbuCodeMaint", request.getAllowQueryLbuCodeMaint()));
+        }
+        if(!StringHelper.isNullorEmpty(request.getEnablePartControl())){
+            cr.add(Restrictions.eq("enablePartControl", request.getEnablePartControl()));
+        }
+        if(!StringHelper.isNullorEmpty(request.getAllowPartHoldRelease())){
+            cr.add(Restrictions.eq("allowPartHoldRelease", request.getAllowPartHoldRelease()));
+        }
+        if(!StringHelper.isNullorEmpty(request.getAllowWoCloseVerification())){
+            cr.add(Restrictions.eq("allowWoCloseVerification", request.getAllowWoCloseVerification()));
+        }
+        if(!StringHelper.isNullorEmpty(request.getLimitUserToCurrOp())){
+            cr.add(Restrictions.eq("limitUserToCurrOp", request.getLimitUserToCurrOp()));
+        }
+        if(!StringHelper.isNullorEmpty(request.getAllowAmUseCriteriaStatus())){
+            cr.add(Restrictions.eq("allowAmUseCriteriaStatus", request.getAllowAmUseCriteriaStatus()));
+        }
+        if(!StringHelper.isNullorEmpty(request.getAllowGtUseCriteriaStatus())){
+            cr.add(Restrictions.eq("allowGtUseCriteriaStatus", request.getAllowGtUseCriteriaStatus()));
+        }
+        if(!StringHelper.isNullorEmpty(request.getAllowIpUseCriteriaStatus())){
+            cr.add(Restrictions.eq("allowIpUseCriteriaStatus", request.getAllowIpUseCriteriaStatus()));
+        }
+        if(!StringHelper.isNullorEmpty(request.getAllowRiUseCriteriaStatus())){
+            cr.add(Restrictions.eq("allowRiUseCriteriaStatus", request.getAllowRiUseCriteriaStatus()));
+        }
+        if(!StringHelper.isNullorEmpty(request.getAllowModifyAltOperation())){
+            cr.add(Restrictions.eq("allowModifyAltOperation", request.getAllowModifyAltOperation()));
+        }
+        if(!StringHelper.isNullorEmpty(request.getRStatus())) {
+            cr.add(Restrictions.eq("RStatus", request.getRStatus()));
+        }
+        if(!StringHelper.isNullorEmpty(request.getApprovalGroup())) {
+            DetachedCriteria detachedCr = DetachedCriteria.forClass(GSecToApprGrp.class);
+            detachedCr.add(Restrictions.eq("businessUnit", request.getBusinessUnit()));
+            detachedCr.add(Restrictions.eq("approvalGroup", request.getApprovalGroup()));
+            detachedCr.setProjection(Projections.projectionList().add(Projections.groupProperty("securityGroup")));
+            cr.add(Subqueries.propertyIn("securityGroup", detachedCr));
         }
         
-        if(!StringHelper.isNullorEmpty(rStatus)) {
-            cr.add(Restrictions.eq("RStatus", rStatus));
+        if(!StringHelper.isNullorEmpty(request.getToolType()) || !StringHelper.isNullorEmpty(request.getStockRoom())) {
+            DetachedCriteria detachedCr = DetachedCriteria.forClass(AcGtAccess.class);
+            detachedCr.add(Restrictions.eq("businessUnit", request.getBusinessUnit()));
+            if(!StringHelper.isNullorEmpty(request.getToolType())) {
+                detachedCr.add(Restrictions.eq("gtype", request.getToolType()));
+            }
+            if(!StringHelper.isNullorEmpty(request.getStockRoom())) {
+                detachedCr.add(Restrictions.eq("stockRoom", request.getStockRoom()));
+            }
+            detachedCr.setProjection(Projections.projectionList().add(Projections.groupProperty("securityGroup")));
+            cr.add(Subqueries.propertyIn("securityGroup", detachedCr));
         }
         
         List<AcSecurityGroup>  acSecurityGroups =  cr.list();
         return acSecurityGroups;
     }
+    
+    
 }
