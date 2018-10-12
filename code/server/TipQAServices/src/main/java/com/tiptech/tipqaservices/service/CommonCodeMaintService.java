@@ -1,4 +1,4 @@
-// LINT_TAG 8303BAF17CA87C65FFEDE357E54A7556FED0B6B7CBE7DB659B5816E87BAE8F58
+// LINT_TAG 4BDAB752663E4B8E07DE9021FEA210007288F9FEF94929D7186C9DF30AFFC18E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,6 +9,7 @@ package com.tiptech.tipqaservices.service;
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
 import com.tiptech.tipqadatamodel.dao.CorrectiveActionDAO;
 import com.tiptech.tipqadatamodel.dao.CountryCodeDAO;
+import com.tiptech.tipqadatamodel.dao.CustomerDAO;
 import com.tiptech.tipqadatamodel.dao.DefectCodesDAO;
 import com.tiptech.tipqadatamodel.dao.DefectLocationDAO;
 import com.tiptech.tipqadatamodel.dao.DepartmentDAO;
@@ -36,6 +37,8 @@ import com.tiptech.tipqadatamodel.domain.GCaCode;
 import com.tiptech.tipqadatamodel.domain.GCauseCodes;
 import com.tiptech.tipqadatamodel.domain.GComplaintCode;
 import com.tiptech.tipqadatamodel.domain.GCountryCode;
+import com.tiptech.tipqadatamodel.domain.GCustomer;
+import com.tiptech.tipqadatamodel.domain.GCustomerSites;
 import com.tiptech.tipqadatamodel.domain.GDefectCodes;
 import com.tiptech.tipqadatamodel.domain.GDefectLocation;
 import com.tiptech.tipqadatamodel.domain.GDepartments;
@@ -63,6 +66,10 @@ import com.tiptech.tipqadatamodel.dto.ComplaintCodeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ComplaintCodeUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ComplaintCodeUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CorrectiveActionCodeUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CustomerMasterQueryRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CustomerMasterQueryResponseDTO;
+import com.tiptech.tipqadatamodel.dto.CustomerSitesRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CustomerSitesResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DefectCodeUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DefectLocationListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DefectLocationListResponseDTO;
@@ -111,14 +118,15 @@ import com.tiptech.tipqaservices.dto.DefectCodeUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.DesignAuthorityListRequestDTO;
 import com.tiptech.tipqaservices.dto.DesignAuthorityListResponseDTO;
 import com.tiptech.tipqaservices.dto.DesignAuthorityUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.GetPersonnelTitleDTO;
 import com.tiptech.tipqaservices.dto.SaveCountryCodeRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveCountryCodeResponseDTO;
 import java.sql.SQLException;
 import java.util.List;
-
 import com.tiptech.tipqaservices.dto.SaveOrUpdateTitleOccupationRequestDTO;
 import com.tiptech.tipqaservices.dto.TitleOccupationQueryRequestDTO;
 import com.tiptech.tipqaservices.dto.TitleOccupationQueryResponseDTO;
+import static java.util.Objects.isNull;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -198,6 +206,9 @@ public class CommonCodeMaintService {
 
     @Autowired
     private CountryCodeDAO countryCodeDAO;
+    
+    @Autowired
+    private CustomerDAO customerDAO;
     
     public BinLocationListResponseDTO getBinLocationList(BinLocationListRequestDTO request) throws Exception{
         BinLocationListResponseDTO response = new BinLocationListResponseDTO();
@@ -614,15 +625,30 @@ public class CommonCodeMaintService {
         return response;
     }
 
-    public void saveOrUpdateTitleOccupationData(SaveOrUpdateTitleOccupationRequestDTO request) throws Exception {
+    public GetPersonnelTitleDTO saveOrUpdateTitleOccupationData(SaveOrUpdateTitleOccupationRequestDTO request) throws Exception {
+        GetPersonnelTitleDTO response = new GetPersonnelTitleDTO();
         Long acPersonnelTitlePk = request.getAcPersonnelTitlePk();
         String personnelTitle = request.getPersonnelTitle();
         String personnelTitleDesc = request.getPersonnelTitleDesc();
         String rStatus = request.getrStatus();
         String businessUnit = userInfo.getBusinessUnit();
-
-        accessControlDAO.saveOrUpdateTitleOccupationData(
+        if((!("I").equals(rStatus)) && !request.getReactivate() && acPersonnelTitlePk == 0) {
+            AcPersonnelTitle personalTitleRecordFromDb = accessControlDAO.getPersonnelTitleRecord(businessUnit, personnelTitle);
+            if(!isNull(personalTitleRecordFromDb)){
+                if(personalTitleRecordFromDb.getRStatus().equals("A")){
+                    response.setMessage("ACTIVE_RECORD_EXIST");
+                }
+                else if(personalTitleRecordFromDb.getRStatus().equals("I")){
+                    response.setMessage("INACTIVE_RECORD_EXIST");
+                }
+                return response;
+            }
+        }
+        
+        AcPersonnelTitle personalTitleRecord = accessControlDAO.saveOrUpdateTitleOccupationData(
                 acPersonnelTitlePk, personnelTitle, personnelTitleDesc, rStatus, businessUnit);
+        response.setAcPersonnelTitle(personalTitleRecord);
+        return response;
     }
 
     public CountryCodeQueryResponseDTO getCountryCodeQueryResult(CountryCodeQueryRequestDTO request) {
@@ -652,4 +678,24 @@ public class CommonCodeMaintService {
         return response;
     }
     
+    public CustomerMasterQueryResponseDTO getCustomerMasterQueryResult(CustomerMasterQueryRequestDTO request) {
+        CustomerMasterQueryResponseDTO response = new CustomerMasterQueryResponseDTO();
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        
+        List<GCustomer> customerList = customerDAO.getCustomerNumber(request, businessUnitList);
+        response.setCustomerMasterQueryList(customerList);
+        
+        return response;
+    }
+    
+    public CustomerSitesResponseDTO getCustomerSites(CustomerSitesRequestDTO request) {
+        CustomerSitesResponseDTO response = new CustomerSitesResponseDTO();
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        
+        GCustomerSites customerSitesList = customerDAO.getCustomerSites(request, businessUnitList);
+        response.setCustomerSitesData(customerSitesList);
+        
+        return response;
+    }
+   
 }

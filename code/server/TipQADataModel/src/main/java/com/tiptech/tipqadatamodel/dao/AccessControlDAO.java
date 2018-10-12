@@ -1,4 +1,4 @@
-// LINT_TAG 47D1302FCC9C685A6E1FBD56C59D1A9CD3C0E85E397D9E35A60CFB97E7BECF61
+// LINT_TAG EAE6B0DBE419C082585BCF4E4021E757A1013C2B96CE9A3B8CAF2F81DA9C267E
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcIdSupplierRel;
@@ -672,10 +672,9 @@ public class AccessControlDAO extends BaseDAO {
 
         sql.append(" SELECT EXPORT_LICENSE, EXPORT_LICENSE_DESC, BUSINESS_UNIT ");
         sql.append(" FROM AC_EXPORT_LICENSE ");
-        sql.append(" WHERE LOGINID = :loginid ");
-        sql.append(" AND BUSINESS_UNIT IN (:businessUnit, :masterBusinessUnit) ");
+        sql.append(" WHERE BUSINESS_UNIT IN (:businessUnit, :masterBusinessUnit) ");
         sql.append(" AND R_STATUS = :rstatus ");
-        sql.append(" (EXPORT_DATE_VALID IS NULL OR EXPORT_DATE_VALID >= :datevalid) ");
+        sql.append(" AND (EXPORT_DATE_VALID IS NULL OR EXPORT_DATE_VALID >= :datevalid) ");
         sql.append(" AND (ELSN IN (SELECT ELSN FROM AC_EXPORT_LICENSE_DETAIL " );
         sql.append(" WHERE ((LOGINID = :loginid) OR (COUNTRY_CODE IN (SELECT " );
         sql.append(" COUNTRY_CODE FROM AC_ID_COUNTRY_CODE_REL WHERE LOGINID = :loginid))) ");
@@ -686,7 +685,7 @@ public class AccessControlDAO extends BaseDAO {
 
         query.setParameter("loginid", loginid);
         query.setParameter("businessUnit", businessUnit);
-        query.setParameter("masterbusinessUnit", masterBusinessUnit);        
+        query.setParameter("masterBusinessUnit", masterBusinessUnit);        
         query.setParameter("rstatus", "A");
         
         Calendar calendar = Calendar.getInstance(); // this would default to now
@@ -1283,7 +1282,7 @@ public class AccessControlDAO extends BaseDAO {
         return record;
     }
 
-    public void saveOrUpdateTitleOccupationData(
+    public AcPersonnelTitle saveOrUpdateTitleOccupationData(
             Long acPersonnelTitlePk,
             String personnelTitle,
             String personnelTitleDesc,
@@ -1291,7 +1290,7 @@ public class AccessControlDAO extends BaseDAO {
             String businessUnit) throws Exception {
         AcPersonnelTitle acPersonnelTitle = new AcPersonnelTitle();
 
-        if (acPersonnelTitlePk != null) {
+        if (acPersonnelTitlePk != null && acPersonnelTitlePk > 0) {
             acPersonnelTitle.setAcPersonnelTitlePk(acPersonnelTitlePk);
         }
         acPersonnelTitle.setPersonnelTitle(personnelTitle);
@@ -1304,7 +1303,12 @@ public class AccessControlDAO extends BaseDAO {
         try {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
-            session.saveOrUpdate(acPersonnelTitle);
+            if(acPersonnelTitlePk == 0 || acPersonnelTitlePk == null){
+                session.save(acPersonnelTitle);
+            }
+            else{
+                session.update(acPersonnelTitle);
+            }
             tx.commit();
             session.close();
         } catch (IllegalArgumentException e) {
@@ -1315,7 +1319,16 @@ public class AccessControlDAO extends BaseDAO {
         } finally {
             session.close();
         }
-
+        
+        return acPersonnelTitle;
+    }
+    
+    public AcPersonnelTitle getPersonnelTitleRecord(String businessUnit, String personnelTitle) {
+        Criteria criteria = sessionFactory.getCurrentSession().createCriteria(AcPersonnelTitle.class);
+        criteria.add(Restrictions.eq("businessUnit", businessUnit));
+        criteria.add(Restrictions.eq("personnelTitle", personnelTitle));
+        AcPersonnelTitle acPersonnelTitle = (AcPersonnelTitle) criteria.uniqueResult();
+        return acPersonnelTitle;
     }
     
 }
