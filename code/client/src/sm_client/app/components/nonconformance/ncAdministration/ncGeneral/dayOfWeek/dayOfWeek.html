@@ -42,13 +42,13 @@
             <label>{{vm.vari[0].DAY_OF_WEEK }}</label>
         </div>
         <div class="col-md-5 col-md-3 col-lg-3">
-            <select class="form-control" ng-model="vm.objectData.currentSelectedDay" ng-change="vm.dayChanged('{{vm.objectData.currentSelectedDay}}')"
+            <select class="form-control" ng-model="vm.objectData.currentSelectedDay" ng-change="vm.updateDay()"
                 ng-options="item.day for item in vm.listOfDays"></select>
         </div>
     </div>
     <br/>
     <div class="row">
-        <div class="col-sm-12 col-md-3 col-lg-3">
+        <div class="col-sm-12 col-md-4 col-lg-4">
             <div class="row">
                 <div class="col-sm-3 col-md-3 col-lg-3">
                     <label>am 12:00</label>
@@ -159,7 +159,7 @@
             </div>
         </div>
         <div class="col-md-1 col-lg-1"></div>
-        <div class="col-sm-12 col-md-3 col-lg-3">
+        <div class="col-sm-12 col-md-4 col-lg-4">
             <div class="row">
                 <div class="col-sm-3 col-md-3 col-lg-3">
                     <label>pm 12:00</label>
