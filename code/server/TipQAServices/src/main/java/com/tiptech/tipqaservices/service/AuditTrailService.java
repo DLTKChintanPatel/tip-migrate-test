@@ -1,4 +1,4 @@
-// LINT_TAG 6CFE7113AE8DA8CA2AD4C724A25C4E23745D9C3991819968AD9C45A1E6458136
+// LINT_TAG ADFBE699E4CA857E2367DA2D48E975C2C0B780A67698CFF67E26AAF528BE8003
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AuditTrailDAO;
@@ -56,8 +56,9 @@ public class AuditTrailService {
         ArrayList tempList;
         if (auditTrailMemoAttachByTable.containsKey(tableName)) {
             tempList = auditTrailMemoAttachByTable.get(tableName);
-            if(tempList == null)
+            if(tempList == null) {
                tempList = new ArrayList();
+            }
             tempList.add(am);  
         } else {
             tempList = new ArrayList();
@@ -151,10 +152,14 @@ public class AuditTrailService {
             //3
             List<Field> allFields = getAllFields(new ArrayList(), classType);
             List<AuditTrailColumnDTO> columnNames = new ArrayList<>();
-            for (Field field : allFields){
-                AuditTrailColumnDTO dataField = new AuditTrailColumnDTO();
-                dataField.setDataField(field.getName());
-                columnNames.add(dataField);
+            String fieldName = null;
+            for (Field field : allFields) {
+                fieldName = field.getName();
+                if (fieldName != null && !fieldName.endsWith("_PK")) {
+                    AuditTrailColumnDTO dataField = new AuditTrailColumnDTO();
+                    dataField.setDataField(field.getName());
+                    columnNames.add(dataField);
+                }
             }
             auditTrailRecord.setColumnNames(columnNames);
             //4
