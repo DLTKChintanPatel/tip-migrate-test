@@ -95,10 +95,7 @@ class NcListController extends NonconformanceController {
             "addCol":       this.addCol
         };
 
-        if ( this.internalUserOrAdmin && this.userData.suppliers.length == 0 ) {
-            this.queryArg.autoLoad = false;
-            this.ncListGridData = [];
-        }
+        this.ncListGridData = [];
 
         if ( this.domain.getNcList().length > 0 ) {
             this.ncListGridData = this.domain.getNcList();

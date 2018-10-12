@@ -2148,6 +2148,10 @@ class DataService {
         return this.doPut('nc/saveOrUpdateNcType', params);
     }
 
+    getNcVoidList(params) {
+        return this.doPut('nc/getNcVoidData', params);
+    }
+
     // DEMO FOR CREE
     createNcFromCreateNcForm ( params ) {
         return this.doPut( 'nc/createNcForViaCreateForm', params );
