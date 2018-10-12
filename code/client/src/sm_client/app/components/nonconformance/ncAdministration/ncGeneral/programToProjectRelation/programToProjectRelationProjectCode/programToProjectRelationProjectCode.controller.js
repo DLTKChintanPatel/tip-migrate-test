@@ -1,4 +1,4 @@
-// LINT_TAG 2A07CC3450107C9C68CEDAEE52343E586BC2E93C3F4E55689379C4FE8141ECAF
+// LINT_TAG 79996C6C2F78D7A39DF24EE7D8B206C78D416C098478393113071C877BA0C5DD
 'use strict';
 import $log from 'hlog';
 import programToProjectRelationController from '../programToProjectRelation.controller';
@@ -380,18 +380,21 @@ class programToProjectRelationProjectCodeController extends programToProjectRela
                     params.gProgramProjectRel.push(ContractLocationRel);
                     params.oldRecordKey = this.oldRecord.gprogramProjectRelPk ? this.oldRecord.gprogramProjectRelPk : 0;
                 } else {
+                    this.warningMessage = this.vari[0].DUPLICATE_PROGRAM_TO_PROJECT_REL_EXIST
+                    angular.element('#programToProjectRelWarningModal').modal('show');
                     if (data[i].gprogramProjectRelPk == 0) {
-                        this.errorPopup();
+                        this.setParamOnError();
                     } else {
-                        this.warningMessage = this.vari[0].DUPLICATE_PROGRAM_TO_PROJECT_REL_EXIST
-                        angular.element('#programToProjectRelWarningModal').modal('show');
+                        this.multiSelectLocationFindForm = false;
                     }
     
                 }
                 params.programCode = this.domain.selectedProgram.programCode;
             }else{
                 var exists = true;
-                this.errorPopup();
+                this.warningMessage = this.vari[0].ENTER_VALID_PROJECT_CODE;
+                angular.element('#programToProjectRelWarningModal').modal('show');
+                this.setParamOnError();
             }
         }
         if (!exists) {
@@ -421,9 +424,7 @@ class programToProjectRelationProjectCodeController extends programToProjectRela
         }
     }
 
-    errorPopup(){
-        this.warningMessage = this.vari[0].ENTER_VALID_PROJECT_CODE;
-        angular.element('#programToProjectRelWarningModal').modal('show');
+    setParamOnError(){
         this.relationDataEdited = true;
         this.relationNewRecord = true;
     }

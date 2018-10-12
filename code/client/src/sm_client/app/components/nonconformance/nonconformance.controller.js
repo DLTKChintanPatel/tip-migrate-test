@@ -1,4 +1,4 @@
-// LINT_TAG DD42B2A7AB6CF120AF10E43CE181FFFD950845EB5ED002106975075D474B559B
+// LINT_TAG 6A648FC9AF57A68C139F86F0B2276C719CA4A4708EA7242C0DE393899BC1DF00
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -390,7 +390,7 @@ class NonconformanceController extends ComponentController {
         }
         if ( this.domain.getPwadmin().alwRvrsRvsCls === 'T' && row.ncStatus === 'CLS' &&
              !(this.checkCurrentPage('list') || this.checkCurrentPage('actionhistory')) &&
-             this.domain.getNcType() && this.domain.getNcType().alwRvrsFromCls === 'T' ) {
+             this.domain.getNcData() && this.domain.getNcData().ncTypeObject && this.domain.getNcData().ncTypeObject.alwRvrsFromCls === 'T' ) {
             return true;
         }
         return false;
@@ -1707,7 +1707,7 @@ class NonconformanceController extends ComponentController {
         let findFormParams = {
             appliesTo: "NC"
         }
-        openDataSegmentFindForm(this, false, findFormParams, this.$timeout);
+        openDataSegmentFindForm(this, false, findFormParams, this.timeout);
     }
 
     loginIdFindFormGridClickOK (rows) {

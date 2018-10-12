@@ -1,4 +1,4 @@
-// LINT_TAG 23CDC02476E39264C6D0A7CE300FBC9D7440662A1351BD56A92D694BDF861FB
+// LINT_TAG C57C41829C590D6BEC3C43DFAE4D6B1032B7757C6C4A95117F541E0149D07FEC
 'use strict';
 import $log from 'hlog';
 import defectToFactoryRelationController from '../defectToFactoryRelation.controller';
@@ -382,11 +382,12 @@ class defectToFactoryRelationFactoryCodeController extends defectToFactoryRelati
                     params.gFctryDfctRel.push(DefectFactoryRel);
                     params.oldRecordKey = this.oldRecord.gfctryDfctRelPk ? this.oldRecord.gfctryDfctRelPk : 0;
                 } else {
+                    this.warningMessage = this.vari[0].DUPLICATE_DEFECT_TO_FACTORY_REL_EXIST
+                    angular.element('#defectToFactoryRelWarningModal').modal('show');
                     if (data[i].gfctryDfctRelPk == 0) {
-                        this.errorPopup();
+                        this.setParamOnError();
                     } else {
-                        this.warningMessage = this.vari[0].DUPLICATE_DEFECT_TO_FACTORY_REL_EXIST
-                        angular.element('#defectToFactoryRelWarningModal').modal('show');
+                        this.multiSelectFactoryFindForm = false;
                     }
     
                 }
@@ -394,7 +395,9 @@ class defectToFactoryRelationFactoryCodeController extends defectToFactoryRelati
 
             }else{
                 var exists = true;
-                this.errorPopup();
+                this.warningMessage = this.vari[0].ENTER_VALID_FACTORY_CODE;
+                angular.element('#defectToFactoryRelWarningModal').modal('show');
+                this.setParamOnError();
             }
         }
         if (!exists) {
@@ -424,9 +427,7 @@ class defectToFactoryRelationFactoryCodeController extends defectToFactoryRelati
         }
     }
 
-    errorPopup(){
-        this.warningMessage = this.vari[0].ENTER_VALID_FACTORY_CODE;
-        angular.element('#defectToFactoryRelWarningModal').modal('show');
+    setParamOnError(){
         this.relationDataEdited = true;
         this.relationNewRecord = true;
     }

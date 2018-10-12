@@ -24,6 +24,10 @@ class CountryCodeFormViewController extends CountryCodeController {
             this.changeRecordTo(this.domain.currentSelectedRecord);
         }
 
+        $scope.$on( 'LANGUAGE_READY', function () {
+            self.vari = self.dataService.returnLanguage();
+        } );
+
         $scope.$on('COUNTRY_CODE_RECORD_CHANGED', function (event, arg) {
             self.changeRecordTo(self.domain.currentSelectedRecord);
         });

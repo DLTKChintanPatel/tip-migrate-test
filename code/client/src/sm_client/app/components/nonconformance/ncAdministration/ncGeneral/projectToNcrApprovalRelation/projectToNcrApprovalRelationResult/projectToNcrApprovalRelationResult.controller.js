@@ -1,4 +1,4 @@
-// LINT_TAG BDC7D51AACCCFA609B80F8E25BAA7A8486840919ABCB8BAA895E08854ECD532D
+// LINT_TAG F92D3C909A68FCEC54AA3D3651EEB0A5EC0F3B6196CFEBB248A63C65F0DC23C9
 'use strict';
 import $log from 'hlog';
 import projectToNcrApprovalRelationController from '../projectToNcrApprovalRelation.controller';
@@ -379,18 +379,21 @@ class projectToNcrApprovalRelationResultController extends projectToNcrApprovalR
                     params.ncProjectToLoginRel.push(ProjectNcrApprovalRel);
                     params.oldRecordKey = this.oldRecord.ncProLogPk ? this.oldRecord.ncProLogPk : 0;
                 } else {
+                    this.warningMessage = this.vari[0].DUPLICATE_PROJECT_TO_LOGIN_ID_REL_EXIST
+                    angular.element('#projectToNcrApprovalRelWarningModal').modal('show');
                     if (data[i].ncProLogPk == 0) {
-                        this.errorPopup();
+                        this.setParamOnError();
                     } else {
-                        this.warningMessage = this.vari[0].DUPLICATE_PROJECT_TO_LOGIN_ID_REL_EXIST
-                        angular.element('#projectToNcrApprovalRelWarningModal').modal('show');
+                        this.multiSelectLoginIdFindForm = false;
                     }
     
                 }
                 params.ncProject = this.domain.selectedProject.project;
             }else{
                 var exists = true;
-                this.errorPopup();
+                this.warningMessage = this.vari[0].ENTER_VALID_LOGIN_ID;
+                angular.element('#projectToNcrApprovalRelWarningModal').modal('show');
+                this.setParamOnError();
             }
 
         }
@@ -421,9 +424,7 @@ class projectToNcrApprovalRelationResultController extends projectToNcrApprovalR
         }
     }
 
-    errorPopup(){
-        this.warningMessage = this.vari[0].ENTER_VALID_LOGIN_ID;
-        angular.element('#projectToNcrApprovalRelWarningModal').modal('show');
+    setParamOnError(){
         this.relationDataEdited = true;
         this.relationNewRecord = true;
 
