@@ -361,6 +361,10 @@ class Enums {
         //Work Order Maintenance
         this.WO_OPERATION_STEP_GRID_CONTAINER = "woOperationStepGridContainer";
         this.WO_OPERATION_STEP_GRID_GENERIC_NAME = "woOperationStepList";
+
+        // AC Business Unit Setup
+        this.BUSINESS_UNIT_LIST_GRID_CONTAINER = "businessUnitSetupListGridContainer";
+        this.BUSINESS_UNIT_LIST_GENERIC_NAME = "businessUnitSetupGenericName";
     }
 }
 

@@ -4096,6 +4096,11 @@ class DataService {
         return this.doPut("cm/getCustomerSites", params);
     }
 
+    //AC Business Unit Setup
+    getAllBusinessUnitList(){
+        return this.doPut("/getAllBusinessUnitObjList");
+    }
+
     static factory ( $q, $http, restService ) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService( $q, $http, restService );

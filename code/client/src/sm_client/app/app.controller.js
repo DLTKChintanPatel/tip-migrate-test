@@ -2747,7 +2747,16 @@ class AppController extends ComponentController {
                         }]
                     },
                     {
-                        "menuName": lang.SET_UP
+                        "menuName": lang.SET_UP,
+                        "ul": [
+                            {
+                            "li": [{
+                                "name": lang.BUSINESS_UNIT,
+                                "url": "app.accesscontrol.businessunitsetup.businessunitlist",
+                                "isVisible": this.userCanViewPage('ACfrmAcBum332'),
+                                "accessType": this.userData.menuAccessMap["ACfrmAcBum332"] ? this.userData.menuAccessMap["ACfrmAcBum332"].accessType : "N"
+                            }]
+                        }]
                     }
                 ]
             }
