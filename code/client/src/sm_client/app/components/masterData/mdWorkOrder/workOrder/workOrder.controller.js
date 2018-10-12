@@ -1,4 +1,4 @@
-// LINT_TAG 5F2052DC9F1A5F889F443C8F98FCEFED321C36AD31E4BD32006E1F584E418747
+// LINT_TAG 7495F2334B5A1BE2E7C555D7FD2B3B99A16639D7002F4E6028EBA6056876FA2C
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -181,7 +181,7 @@ class WorkOrderController extends MasterDataController {
                 isNew: this.domain.newRecord,
                 specificRoutingInit : this.specificRoutingInit,
                 skipSpecificRouting: this.skipSpecificRouting,
-                workOrderRecord: this.workOrderData,
+                workOrderRecord: this.convertDatesForServer(this.workOrderData),
                 woOperationStepsList : this.opStepListGridDataS
             }
             var self = this;
@@ -507,6 +507,29 @@ class WorkOrderController extends MasterDataController {
         if ( elem.hostLastImportDate ) {
             elem.hostLastImportDate = new Date(elem.hostLastImportDate);
         }
+    }
+
+    convertDatesForServer( elem ) {
+        let newElem = angular.copy(elem);
+        if ( newElem.adddate ) {
+            newElem.adddate = this.dateToFrmtDate(newElem.adddate);
+        }
+        if ( newElem.jobdate ) {
+            newElem.jobdate = this.dateToFrmtDate(newElem.jobdate);
+        }
+        if ( newElem.schCompleteDate ) {
+            newElem.schCompleteDate = this.dateToFrmtDate(newElem.schCompleteDate);
+        }
+        if ( newElem.configEffDate ) {
+            newElem.configEffDate = this.dateToFrmtDate(newElem.configEffDate);
+        }
+        if ( newElem.dateModifiedRouting ) {
+            newElem.dateModifiedRouting = this.dateToFrmtDate(newElem.dateModifiedRouting);
+        }
+        if ( newElem.hostLastImportDate ) {
+            newElem.hostLastImportDate = this.dateToFrmtDate(newElem.hostLastImportDate);
+        }
+        return newElem;
     }
 
     convertDate(){
