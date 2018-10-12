@@ -1,4 +1,4 @@
-// LINT_TAG DB116F79C9986722336062B973E4A56D3F33C6ABE32CD06EAF2FF9B95C3BB933
+// LINT_TAG B47B58D227D0BF8800237028E2AB2B6F0ED94405D2B981D899D9E6E23FAA4287
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -71,65 +71,66 @@ public class NcPwadmin  implements java.io.Serializable {
     public NcPwadmin() {
     }
 
-    public NcPwadmin(long ncPwadminPk, String securityGroup, String apprOverride, String alwReassign, String alwEditWoRev, String sprvsrApprReq, String modSpecificMotd, String alwApprGroupAdd, String alwRvrsRvsOther, String alwRvrsRvsCls, String businessUnit, String allowProcPre, String allowProcWca, String allowProcDis, String allowProcWcl, String alwClearIfRvrs, String allowMultipleNc, String allowMassProcess, String allowMassReverse, String allowMassComments, String allowMassEmail, String allowSubscribeOwnLogin, String allowSubscribeAllLogin, String allowDocumentCreation, String allowReassignEmailCc, String allowFracasReporting, String allowMaintainPriority, String useTemplates, String allowEditKeyData, String allowConfigUpdate, String alwProcessRptPrint, String alwProcessGridExport, String allowEditTaskPlanReq, String allowRemoveTaskComplete, String allowMarkTaskComplete, String allowMarkInspectComplete, String allowCopyNc, String allowEarlyEditWclComments, String allowTaskPlanSequence, String allowTaskPlanWoSkill, String allowTaskEditOutOfSeq, String allowViewWdPriorToWcl, String allowEditInvestigation, String allowEditDescTaskPlan, String allowEditDescTaskPlanTemp, String allowEarlyEditWcaComments, String allowCompleteBesidesAssign, String allowEditAssignedTo, String allowEditKeyTaskData, String allowSplitNcFromCreate, String allowSplitNcFromDisp, String allowPhysicalAccountProcess, String allowLinkIpToNc, String alwEditWoRevCls, String allowMarkDispActionComp, String allowMarkDispInspectComp) {
-       this.ncPwadminPk = ncPwadminPk;
-       this.securityGroup = securityGroup;
-       this.apprOverride = apprOverride;
-       this.alwReassign = alwReassign;
-       this.alwEditWoRev = alwEditWoRev;
-       this.sprvsrApprReq = sprvsrApprReq;
-       this.modSpecificMotd = modSpecificMotd;
-       this.alwApprGroupAdd = alwApprGroupAdd;
-       this.alwRvrsRvsOther = alwRvrsRvsOther;
-       this.alwRvrsRvsCls = alwRvrsRvsCls;
-       this.businessUnit = businessUnit;
-       this.allowProcPre = allowProcPre;
-       this.allowProcWca = allowProcWca;
-       this.allowProcDis = allowProcDis;
-       this.allowProcWcl = allowProcWcl;
-       this.alwClearIfRvrs = alwClearIfRvrs;
-       this.allowMultipleNc = allowMultipleNc;
-       this.allowMassProcess = allowMassProcess;
-       this.allowMassReverse = allowMassReverse;
-       this.allowMassComments = allowMassComments;
-       this.allowMassEmail = allowMassEmail;
-       this.allowSubscribeOwnLogin = allowSubscribeOwnLogin;
-       this.allowSubscribeAllLogin = allowSubscribeAllLogin;
-       this.allowDocumentCreation = allowDocumentCreation;
-       this.allowReassignEmailCc = allowReassignEmailCc;
-       this.allowFracasReporting = allowFracasReporting;
-       this.allowMaintainPriority = allowMaintainPriority;
-       this.useTemplates = useTemplates;
-       this.allowEditKeyData = allowEditKeyData;
-       this.allowConfigUpdate = allowConfigUpdate;
-       this.alwProcessRptPrint = alwProcessRptPrint;
-       this.alwProcessGridExport = alwProcessGridExport;
-       this.allowEditTaskPlanReq = allowEditTaskPlanReq;
-       this.allowRemoveTaskComplete = allowRemoveTaskComplete;
-       this.allowMarkTaskComplete = allowMarkTaskComplete;
-       this.allowMarkInspectComplete = allowMarkInspectComplete;
-       this.allowCopyNc = allowCopyNc;
-       this.allowEarlyEditWclComments = allowEarlyEditWclComments;
-       this.allowTaskPlanSequence = allowTaskPlanSequence;
-       this.allowTaskPlanWoSkill = allowTaskPlanWoSkill;
-       this.allowTaskEditOutOfSeq = allowTaskEditOutOfSeq;
-       this.allowViewWdPriorToWcl = allowViewWdPriorToWcl;
-       this.allowEditInvestigation = allowEditInvestigation;
-       this.allowEditDescTaskPlan = allowEditDescTaskPlan;
-       this.allowEditDescTaskPlanTemp = allowEditDescTaskPlanTemp;
-       this.allowEarlyEditWcaComments = allowEarlyEditWcaComments;
-       this.allowCompleteBesidesAssign = allowCompleteBesidesAssign;
-       this.allowEditAssignedTo = allowEditAssignedTo;
-       this.allowEditKeyTaskData = allowEditKeyTaskData;
-       this.allowSplitNcFromCreate = allowSplitNcFromCreate;
-       this.allowSplitNcFromDisp = allowSplitNcFromDisp;
-       this.allowPhysicalAccountProcess = allowPhysicalAccountProcess;
-       this.allowLinkIpToNc = allowLinkIpToNc;
-       this.alwEditWoRevCls = alwEditWoRevCls;
-       this.allowMarkDispActionComp = allowMarkDispActionComp;
-       this.allowMarkDispInspectComp = allowMarkDispInspectComp;
+    public NcPwadmin(long ncPwadminPk, String securityGroup, String apprOverride, String alwReassign, String alwEditWoRev, String sprvsrApprReq, String modSpecificMotd, String alwApprGroupAdd, String alwRvrsRvsOther, String alwRvrsRvsCls, String businessUnit, String allowProcPre, String allowProcWca, String allowProcDis, String allowProcWcl, String alwClearIfRvrs, String allowMultipleNc, String allowMassProcess, String allowMassReverse, String allowMassComments, String allowMassEmail, String allowSubscribeOwnLogin, String allowSubscribeAllLogin, String allowDocumentCreation, String allowReassignEmailCc, String allowFracasReporting, String allowMaintainPriority, String useTemplates, String allowEditKeyData, String allowConfigUpdate, String alwProcessRptPrint, String alwProcessGridExport, String allowEditTaskPlanReq, String allowRemoveTaskComplete, String allowMarkTaskComplete, String allowMarkInspectComplete, String allowCopyNc, String allowEarlyEditWclComments, String allowTaskPlanSequence, String allowTaskPlanWoSkill, String allowTaskEditOutOfSeq, String allowViewWdPriorToWcl, String allowEditInvestigation, String allowEditDescTaskPlan, String allowEditDescTaskPlanTemp, String allowEarlyEditWcaComments, String allowCompleteBesidesAssign, String allowEditAssignedTo, String allowEditKeyTaskData, String allowSplitNcFromCreate, String allowSplitNcFromDisp, String allowPhysicalAccountProcess, String allowLinkIpToNc, String alwEditWoRevCls, String allowMarkDispActionComp, String allowMarkDispInspectComp, String allowViewPurchDetailsBtn) {
+        this.ncPwadminPk = ncPwadminPk;
+        this.securityGroup = securityGroup;
+        this.apprOverride = apprOverride;
+        this.alwReassign = alwReassign;
+        this.alwEditWoRev = alwEditWoRev;
+        this.sprvsrApprReq = sprvsrApprReq;
+        this.modSpecificMotd = modSpecificMotd;
+        this.alwApprGroupAdd = alwApprGroupAdd;
+        this.alwRvrsRvsOther = alwRvrsRvsOther;
+        this.alwRvrsRvsCls = alwRvrsRvsCls;
+        this.businessUnit = businessUnit;
+        this.allowProcPre = allowProcPre;
+        this.allowProcWca = allowProcWca;
+        this.allowProcDis = allowProcDis;
+        this.allowProcWcl = allowProcWcl;
+        this.alwClearIfRvrs = alwClearIfRvrs;
+        this.allowMultipleNc = allowMultipleNc;
+        this.allowMassProcess = allowMassProcess;
+        this.allowMassReverse = allowMassReverse;
+        this.allowMassComments = allowMassComments;
+        this.allowMassEmail = allowMassEmail;
+        this.allowSubscribeOwnLogin = allowSubscribeOwnLogin;
+        this.allowSubscribeAllLogin = allowSubscribeAllLogin;
+        this.allowDocumentCreation = allowDocumentCreation;
+        this.allowReassignEmailCc = allowReassignEmailCc;
+        this.allowFracasReporting = allowFracasReporting;
+        this.allowMaintainPriority = allowMaintainPriority;
+        this.useTemplates = useTemplates;
+        this.allowEditKeyData = allowEditKeyData;
+        this.allowConfigUpdate = allowConfigUpdate;
+        this.alwProcessRptPrint = alwProcessRptPrint;
+        this.alwProcessGridExport = alwProcessGridExport;
+        this.allowEditTaskPlanReq = allowEditTaskPlanReq;
+        this.allowRemoveTaskComplete = allowRemoveTaskComplete;
+        this.allowMarkTaskComplete = allowMarkTaskComplete;
+        this.allowMarkInspectComplete = allowMarkInspectComplete;
+        this.allowCopyNc = allowCopyNc;
+        this.allowEarlyEditWclComments = allowEarlyEditWclComments;
+        this.allowTaskPlanSequence = allowTaskPlanSequence;
+        this.allowTaskPlanWoSkill = allowTaskPlanWoSkill;
+        this.allowTaskEditOutOfSeq = allowTaskEditOutOfSeq;
+        this.allowViewWdPriorToWcl = allowViewWdPriorToWcl;
+        this.allowEditInvestigation = allowEditInvestigation;
+        this.allowEditDescTaskPlan = allowEditDescTaskPlan;
+        this.allowEditDescTaskPlanTemp = allowEditDescTaskPlanTemp;
+        this.allowEarlyEditWcaComments = allowEarlyEditWcaComments;
+        this.allowCompleteBesidesAssign = allowCompleteBesidesAssign;
+        this.allowEditAssignedTo = allowEditAssignedTo;
+        this.allowEditKeyTaskData = allowEditKeyTaskData;
+        this.allowSplitNcFromCreate = allowSplitNcFromCreate;
+        this.allowSplitNcFromDisp = allowSplitNcFromDisp;
+        this.allowPhysicalAccountProcess = allowPhysicalAccountProcess;
+        this.allowLinkIpToNc = allowLinkIpToNc;
+        this.alwEditWoRevCls = alwEditWoRevCls;
+        this.allowMarkDispActionComp = allowMarkDispActionComp;
+        this.allowMarkDispInspectComp = allowMarkDispInspectComp;
+        this.allowViewPurchDetailsBtn = allowViewPurchDetailsBtn;
     }
-   
+
     public long getNcPwadminPk() {
         return this.ncPwadminPk;
     }
