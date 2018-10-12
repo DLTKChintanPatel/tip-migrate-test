@@ -5480,4 +5480,5 @@ SLD_WCA_SUBSUPPLIER = WCA - Sub-tier Supplier
 SLD_WCA_CAUSEDESC = WCA - Cause Description
 SLD_WCL_NC_LETTER = WCL - NC Letter
 SLD_WCL_LINENUM = WCL - Line Number
-SLD_WCL_PHYS_QTY = WCL - Physical QuantitySHOW_BLANK_RECORDS = Show Blank Records 
+SLD_WCL_PHYS_QTY = WCL - Physical Quantity
+SHOW_BLANK_RECORDS = Show Blank Records 
