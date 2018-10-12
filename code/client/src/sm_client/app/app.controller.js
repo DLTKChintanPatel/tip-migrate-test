@@ -2568,6 +2568,11 @@ class AppController extends ComponentController {
                                         "name": lang.ESCALATION,
                                         "url": "app.ncescalation.ncescalationquery"
                                     },
+                                    {
+                                        "isVisible": this.userCanViewPage('NCfrmNcVoid199'),
+                                        "name": lang.VOID_NONCONFORMANCE,
+                                        "url": "app.ncvoid.ncvoidquery"
+                                    }
                                 ]
                             }
                         ]
@@ -2711,7 +2716,12 @@ class AppController extends ComponentController {
                                 "name": "Record Lock",
                                 "url": "app.codemaintenance.recordlock.recordlockquery",
                                 "isVisible": this.userCanViewPage('ACfrmGLockFile326')
-                            }]
+                            },{
+                                "name": "Security Group",
+                                "url": "app.accesscontrol.acsecuritygroup.acsecuritygroupquery",
+                                "isVisible": true
+                            },
+                            ]
                             },
                             {
                             "name": lang.CODE_MAINTENANCE,

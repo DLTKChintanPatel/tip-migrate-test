@@ -1,8 +1,9 @@
-// LINT_TAG F00B61EF8A95E1B58E2FE3168452E4F85B45E6358AA591E5665B46E1888CF3C0
+// LINT_TAG FC79600E7C54B17F48F59A2FD76465EF4CDF5BE6B3FAF04AE076C08816F2E6C5
 'use strict';
 import $log from 'hlog';
 import ncEscalationController from '../ncEscalation.controller';
 import GridController from '../../../../../grid/grid.controller';
+import { openLoginIdFindForm } from '../../../../../common/loginIdFindForm/loginIdFindForm.controller';
 import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, getQueryConfig, getToolBarConfig, initGridStateStoring } from '../../../../../grid/grid.controller';
 
 class ncEscalationResultController extends ncEscalationController {
@@ -113,12 +114,26 @@ class ncEscalationResultController extends ncEscalationController {
         })
     }
 
+    
+    //Find Form Start
+    openLoginIdFindForm() {
+
+        angular.element('#loginIdQuery').modal('show');
+        openLoginIdFindForm(this, false);
+    }
+
+    loginIdFindFormGridClickOK(data) {
+        angular.element('#loginIdQuery').modal('hide');
+            this.lastEscLoginid = data[0].loginId;
+    }
+    //Find Form End
+
     validateEscalationId(deffered) {
-        if(this.domain.escalationDataEdited) {
+        if(this.domain.escalationDataEdited && this.lastEscLoginid) {
             let params = {
                 "loginId":      this.lastEscLoginid,
                 "businessUnit": this.userData.businessUnit
-            };
+            }
             this.ncEscalationResultService.validateAssignToDataForNc( params ).then( data =>{
                 if ( data.message ) {
                     if ( data.message.includes( "INVALID" ) ) {

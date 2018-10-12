@@ -1,4 +1,4 @@
-// LINT_TAG 190D80ACA71497502A55F3E695F015B951E215C8B5A96F4FA7AA07A8E587E539
+// LINT_TAG 72A609313E8B319A6F3004BFD3A0667254EC46FAA464EEC40E68664AF8462AF7
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -95,10 +95,7 @@ class NcListController extends NonconformanceController {
             "addCol":       this.addCol
         };
 
-        if ( this.internalUserOrAdmin && this.userData.suppliers.length == 0 ) {
-            this.queryArg.autoLoad = false;
-            this.ncListGridData = [];
-        }
+        this.ncListGridData = [];
 
         if ( this.domain.getNcList().length > 0 ) {
             this.ncListGridData = this.domain.getNcList();
@@ -241,7 +238,6 @@ class NcListController extends NonconformanceController {
             dataGrid.addColumn(column);
             self.additionalColumns.push(column);
         }
-        console.log(`COLUMNS: ${JSON.stringify(self.ncListGridConfig.columns)}`);
     }
 
     listGetGridConfig ( self ) {

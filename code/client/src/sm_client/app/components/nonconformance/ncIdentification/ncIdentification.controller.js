@@ -1,4 +1,4 @@
-// LINT_TAG F85AB729FF64372EA05C0A6D5C5511B2FB60BB033DFF4272845333676590413B
+// LINT_TAG 1D894B6FF4FA153C800555E97C1151EEEC308AC9BCB4136F73FFAC9C0F21EFD
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -1327,6 +1327,60 @@ class NcIdentificationController extends NonconformanceController {
         }
     }
 
+    workOrderModified () {
+        if ( !this.dataLoading ) {
+            this.dataModified();
+            if ( this.ncRecord.workOrder && this.ncRecord.workOrder.indexOf('%') === -1 && this.ncRecord.workOrder.indexOf('_') === -1) {
+                let params = {
+                    workOrder: this.ncRecord.workOrder,
+                    businessUnit: this.userData.businessUnit
+                }
+                this.ncIdentificationService.getWorkOrder(params).then(data => {
+                    if (data.message) {
+                        this.warningMessage = this.vari[0][data.data.message] ? this.vari[0][data.data.message] : data.data.message;
+                        angular.element('#warningMessNcIdent').modal('show');
+                    } else {
+                        let workOrder = data.workOrder;
+                        this.dataLoading = true;
+                        this.ncRecord.ncPn = workOrder.partNumber;
+                        setTimeout(() => { this.dataLoading = false; }, 600);
+                        let params1 = {
+                            partNumber: workOrder.partNumber,
+                            businessUnit: this.userData.businessUnit,
+                            RStatus: 'A'
+                        };
+                        this.ncIdentificationService.getItemMasterList(params1).then(data1 => {
+                            if (data1.message) {
+                                this.warningMessage = this.vari[0][data1.data.message] ? this.vari[0][data1.data.message] : data1.data.message;
+                                angular.element('#warningMessNcIdent').modal('show');
+                            } else {
+                                if(data1.itemMasterList.length > 0) {
+                                    let itemMaster = data1.itemMasterList[0];
+                                    this.ncRecord.ncPnDesc = itemMaster.partDesc;
+                                    this.ncRecord.ncPnRev = itemMaster.partRevision;
+                                    this.ncRecord.ncCommodity = itemMaster.commRefNum;
+                                    this.ncRecord.ncModelNumber = itemMaster.modelNumber;
+                                    this.ncRecord.ncPartCriticality = itemMaster.partCriticalityCode;
+                                    this.ncRecord.partFamily = itemMaster.partFamily;
+                                    this.ncRecord.mslLevel = itemMaster.mslLevel;
+                                    this.ncRecord.unitOfMeasure = itemMaster.unitOfMeasure;
+                                    this.ncRecord.productGroup = itemMaster.prodGroup;
+                                    this.ncRecord.productSubgroup = itemMaster.productSubgroup;
+                                    this.ncRecord.ncEndItemSn = itemMaster.endingSerialNumber;
+                                    // this.ncRecord.ncBuyer = itemMaster.partBuyer;
+                                    // this.ncRecord.planner = itemMaster.partPlanner;
+                                    // this.ncRecord.ncDrawNum = itemMaster.drawingNumber;
+                                    // this.ncRecord.ncLocation = itemMaster.primaryLocation;
+                                    // this.ncRecord.ncFactoryCode = itemMaster.factoryCode;
+                                }
+                            }
+                        });
+                    }
+                });
+            }
+        }
+    }
+
     poModified () {
         if ( this.ncRecord.ncPo == "" ) {
             this.ncRecord.ncPn = "";
@@ -1382,7 +1436,7 @@ class NcIdentificationController extends NonconformanceController {
             "isReadOnly":        false,
             "dataSourceName":    "ncRecord",
             "bindValue":         "workOrder",
-            "ngChangeEventName": "dataModified",
+            "ngChangeEventName": "workOrderModified",
             "ngClickEventName":  "openWorkOrderFindForm",
             "ngClickEvent2Name": "openAssociatedWorkOrdersForm",
             "isAddButtonEnable": false,
@@ -3214,7 +3268,7 @@ class NcIdentificationController extends NonconformanceController {
             this.addNewAssociatedWO( selectedRow );
         } else {
             this.ncRecord.workOrder = selectedRow.workOrder;
-            this.dataModified();
+            this.workOrderModified();
         }
     }
 
@@ -4061,7 +4115,7 @@ class NcIdentificationController extends NonconformanceController {
 
         this.dataService.findSerialAssignList( params ).then( data => {
             if ( data.data.message ) {
-                this.warningMessage = data.data.message;
+                this.warningMessage = this.vari[0][data.data.message] ? this.vari[0][data.data.message] : data.data.message;
                 angular.element( '#warningMessNcIdent' ).modal( 'show' );
             } else {
                 this.traceGridConfig = this.getTraceableGridConfig( this.tracebilityMode );

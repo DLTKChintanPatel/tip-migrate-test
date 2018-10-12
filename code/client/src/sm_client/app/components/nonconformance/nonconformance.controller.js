@@ -1,4 +1,4 @@
-// LINT_TAG CEAEE5A8250A198A02C7B4E4344F6228825D1ADCB42C902788896C9DC2CBA73
+// LINT_TAG 6A648FC9AF57A68C139F86F0B2276C719CA4A4708EA7242C0DE393899BC1DF00
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -390,7 +390,7 @@ class NonconformanceController extends ComponentController {
         }
         if ( this.domain.getPwadmin().alwRvrsRvsCls === 'T' && row.ncStatus === 'CLS' &&
              !(this.checkCurrentPage('list') || this.checkCurrentPage('actionhistory')) &&
-             this.domain.getNcType() && this.domain.getNcType().alwRvrsFromCls === 'T' ) {
+             this.domain.getNcData() && this.domain.getNcData().ncTypeObject && this.domain.getNcData().ncTypeObject.alwRvrsFromCls === 'T' ) {
             return true;
         }
         return false;
