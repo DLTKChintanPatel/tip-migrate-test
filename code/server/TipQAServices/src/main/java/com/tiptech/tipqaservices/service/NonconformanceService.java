@@ -1,4 +1,4 @@
-// LINT_TAG 40874A28AE4E0F00F6C90C9D1B92D84E99DBAAB7B765AA5822889A3A910E383E
+// LINT_TAG 47E7534B4A71306E46937C2A1227E33C4444182122CA4F3290C51B2C3FEB6766
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -3749,11 +3749,11 @@ public class NonconformanceService {
                 req.setNcsn(ncline.getNcsn());
                 req.setBusinessUnit(ncline.getBusinessUnit());
                 req.setNcLetter(ncline.getNcLetter());
-                if (checkModifyNcline(req).isModifiable()) {
+                if (checkModifyNclineC(req).isModifiable()) {
                     NclineD nclineD = new NclineD();
                     insertIntoNclineDFromNcline(nclineD, ncline);
                     NclineC nclineC = nonconformanceDAO.getNclineCaCo(ncline.getNcsn(), ncline.getBusinessUnit(), ncline.getNcLetter());
-                    if (!isNullorEmpty(nclineC.getCaCode())) {
+                    if (nclineC != null && !isNullorEmpty(nclineC.getCaCode())) {
                         nclineD.setCauseCode(nclineC.getCaCode());
                     }
                     nonconformanceDAO.saveNcLineD(nclineD);
