@@ -1,4 +1,4 @@
-// LINT_TAG 6C755EC62CC0D36B885EE0AC4F605ABD03134BAA909DE5955AEAA95272CB3BF9
+// LINT_TAG 5F6E39D28C6946C1B31F93B773BD1E932E917C9FCD66D9A5889D6D501DCF76C1
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -382,16 +382,14 @@ class NcApprovalsController extends NonconformanceController {
                     angular.element( '#warningMessNcAppr' ).modal( 'show' );
                 } else {
                     if(data.message == "IP_MOD_LINK_CAN_NOT_BE_COMPLETED"){
-                        this.ncScope.$emit("SET_WARNING_MESS",this.vari[0].IP_MOD_LINK_CAN_NOT_BE_COMPLETED);
-                        angular.element('#warningMess').modal('show'); 
+                        this.warningMessage = this.vari[0].IP_MOD_LINK_CAN_NOT_BE_COMPLETED;
+                        angular.element('#warningMessNcAppr').modal('show'); 
                     }
                     let reqParams = {
-                        "ncnumber":       data.ncRecord.ncnumber,
-                        "loginId":        this.userData.loginId,
-                        "businessUnit":   this.userData.businessUnit,
-                        "ncsn":           data.ncRecord.ncsn,
-                        "siteCode":       data.ncRecord.siteCode,
-                        "supplierNumber": data.ncRecord.ncSupplier,
+                        "ncnumber": this.ncRecord.ncnumber,
+                        "loginId": this.userData.loginId,
+                        "businessUnit": this.userData.businessUnit,
+                        "ncsn": this.ncRecord.ncsn,
                         "securityGroups": this.userData.securityGroups
                     };
                     this.ncApprovalsService.getNcRecord( reqParams )
