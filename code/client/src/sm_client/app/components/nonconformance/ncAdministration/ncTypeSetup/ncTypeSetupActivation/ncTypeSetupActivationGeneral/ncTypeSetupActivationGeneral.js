@@ -1,3 +1,4 @@
+// LINT_TAG D501B3715281BDE774ABF204DB09B4BC260DEE7C6D49A6BA434B854594B43B99
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -17,7 +18,10 @@ let nctypesetupactivationgeneral = angular.module( 'nctypesetupactivationgeneral
             .state( 'app.nctypesetup.nctypesetupactivation.general', {
                 //"abstract": true,
                 "url":      '/general',
-                "template": '<nctypesetupactivationgeneral></nctypesetupactivationgeneral>'
+                "template": '<nctypesetupactivationgeneral></nctypesetupactivationgeneral>',
+                "params": {
+                    "focus": null
+                }
             } );
     } )
     .directive( 'nctypesetupactivationgeneral', ncTypeSetupActivationGeneralComponent )
