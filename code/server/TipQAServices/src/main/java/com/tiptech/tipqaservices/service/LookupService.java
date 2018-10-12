@@ -1,4 +1,4 @@
-// LINT_TAG 74878098EE79FBD7FD9159E072BE2D3BCF627B61BC3EAD43CF52640284E6D460
+// LINT_TAG 89BB2D1BE1D7700DC265F7FE6AF325415C77C5A32FD0758DE9C276090373F81B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -172,7 +172,7 @@ import com.tiptech.tipqaservices.dto.PersonnelTitleFindFormRequestDTO;
 import com.tiptech.tipqaservices.dto.PersonnelTitleFindFormResponseDTO;
 import com.tiptech.tipqaservices.dto.RecordLockFindFormRequestDTO;
 import com.tiptech.tipqaservices.dto.RecordLockFindFormResponseDTO;
-import com.tiptech.tipqaservices.dto.SecurityGroupFindFormRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SecurityGroupFindFormRequestDTO;
 import com.tiptech.tipqaservices.dto.SecurityGroupFindFormResponseDTO;
 import com.tiptech.tipqaservices.dto.SubscriptionIdentFindFormRequestDTO;
 import com.tiptech.tipqaservices.dto.SubscriptionIdentFindFormResponseDTO;
@@ -923,7 +923,7 @@ public class LookupService {
     
     public SecurityGroupFindFormResponseDTO getSecurityGroups(SecurityGroupFindFormRequestDTO request) {
         SecurityGroupFindFormResponseDTO securityGroupFindFormResponseDTO = new SecurityGroupFindFormResponseDTO();
-        securityGroupFindFormResponseDTO.setSecurityGroupList(securityDAO.getSecurityGroups(request.getBusinessUnit(), request.getSecurityGroup(), request.getSecurityDesc(), "A"));
+        securityGroupFindFormResponseDTO.setSecurityGroupList(securityDAO.getSecurityGroups(request));
         return securityGroupFindFormResponseDTO;
     }
     
