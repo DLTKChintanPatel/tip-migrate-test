@@ -3,6 +3,7 @@ package com.tiptech.tipqadatamodel.domain;
 
 
 import java.sql.Blob;
+import java.sql.SQLException;
 import java.util.Date;
 
 /**
@@ -1483,5 +1484,5 @@ public class GBusinessUnit  implements java.io.Serializable {
     public void setAllowMassUpdateItemMaster(String allowMassUpdateItemMaster) {
         this.allowMassUpdateItemMaster = allowMassUpdateItemMaster;
     }
-
+    
 }

@@ -8,10 +8,15 @@
 package com.tiptech.tipqaservices.service;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
+import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
+import com.tiptech.tipqaservices.dto.BusinessUnitDTO;
+import com.tiptech.tipqaservices.dto.BusinessUnitListResponseDTO;
+import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
+import static java.util.Objects.isNull;
 import java.util.Set;
 import org.apache.maven.shared.utils.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -140,6 +145,33 @@ public class BusinessUnitService {
     public List<String> getChildBusinessUnits(String businessUnit){
         List<String> childBuList = businessUnitDao.getChildBusinessUnits(businessUnit);
         return childBuList;
+    }
+    
+    public BusinessUnitListResponseDTO getAllBusinessUnitList() throws SQLException{
+        BusinessUnitListResponseDTO response = new BusinessUnitListResponseDTO();
+        List<GBusinessUnit> buObjList = businessUnitDao.getAllBusinessUnitList();
+        List<BusinessUnitDTO> buList = this.convertBusinessUnitListToTreeList(buObjList);
+        response.setBusinessUnitList(buList);
+        return response;
+    }
+    
+    private List<BusinessUnitDTO> convertBusinessUnitListToTreeList(List<GBusinessUnit> buObjList) throws SQLException{
+        List<BusinessUnitDTO> response = new ArrayList<>();
+        if(!isNull(buObjList) && !buObjList.isEmpty() ){
+            for(GBusinessUnit buObj: buObjList){
+                BusinessUnitDTO buDTO = new BusinessUnitDTO();
+                PropertyHelper.copyProperties(buObj, buDTO);
+                buDTO.setReportHeaderImageFromBlob(buObj.getReportHeaderImage());    
+                if(buDTO.getBuIsMasterBu().equals("T") || isNullorEmpty(buDTO.getParentBu()) || buDTO.getParentBu().equals(buDTO.getBusinessUnit())){
+                    buDTO.setParentId(String.valueOf(0));
+                }
+                else{
+                    buDTO.setParentId(buDTO.getParentBu());
+                }
+                response.add(buDTO);
+            }
+        }
+        return response;
     }
 
 }

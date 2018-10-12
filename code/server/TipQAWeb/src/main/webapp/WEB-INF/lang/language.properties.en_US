@@ -5486,3 +5486,16 @@ ENTER_PERSONNEL_TITLE = Please Enter Personnel Title
 ACTIVE_TITLE_RECORD_EXIST = A duplicate active Personnel Title exist. Please re-enter.
 INACTIVE_TITLE_RECORD_EXIST = A duplicate Inactive Personnel Title exist. Please re-enter.SLD_WCL_PHYS_QTY = WCL - Physical Quantity
 SHOW_BLANK_RECORDS = Show Blank Records 
+DELETE_RECORD_QUESTION = Do you want to Delete the Record?
+BUSINESS_UNIT_LIST = Business Unit List
+BU_ACTIVATION = Activation
+SET_THIS_BU_AS_MBU = Set this Business Unit as the Master Business Unit
+BU_SETUP = Business Setup
+BUSINESS_NAME = Business Name
+ADDRESS_LINE_1 = Address Line 1
+ADDRESS_LINE_2 = Address Line 2
+ADDRESS_LINE_3 = Address Line 3
+INCLUDE_IMAGE_ON_REPORTS = Include Image on Reports that have graphic capability
+INCLUDE_IMAGE_ON_HOME_SCREEN = Include Image on Home Screen
+IMAGE_FILE_NAME = Image File Name
+GRAPHIC_IMAGE = Graphic Image

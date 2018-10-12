@@ -167,6 +167,8 @@ public class BusinessUnitDTO{
      private String ipCreateOutboundOnUpdate;  //34241/34161     
      private String usePickListCreateConfig;
      private String allowMassUpdateItemMaster;
+     // Non db field for tree list AC
+     private String parentId;
 
     public long getGBusinessUnitPk() {
         return GBusinessUnitPk;
@@ -1346,6 +1348,14 @@ public class BusinessUnitDTO{
 
     public void setAllowMassUpdateItemMaster(String allowMassUpdateItemMaster) {
         this.allowMassUpdateItemMaster = allowMassUpdateItemMaster;
+    }
+
+    public String getParentId() {
+        return parentId;
+    }
+
+    public void setParentId(String parentId) {
+        this.parentId = parentId;
     }
     
     

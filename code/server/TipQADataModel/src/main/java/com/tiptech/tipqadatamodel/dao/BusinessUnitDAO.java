@@ -260,5 +260,22 @@ public class BusinessUnitDAO extends BaseDAO {
         return response;
     }
     
+    public List<GBusinessUnit> getAllBusinessUnitList() {
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append("SELECT *\n" +
+                    "  FROM G_BUSINESS_UNIT BU\n" +
+                    " WHERE     (BUSINESS_UNIT_REV =\n" +
+                    "                (SELECT MAX (BUSINESS_UNIT_REV)\n" +
+                    "                   FROM G_BUSINESS_UNIT\n" +
+                    "                  WHERE     BUSINESS_UNIT = BU.BUSINESS_UNIT\n" +
+                    "                        AND (R_STATUS = BU.R_STATUS)))\n" +
+                    "       AND (R_STATUS = 'A')");          
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.addEntity(GBusinessUnit.class);
+        List<GBusinessUnit> result = query.list();
+        return result;
+    }
+    
 }
 
