@@ -2716,7 +2716,12 @@ class AppController extends ComponentController {
                                 "name": "Record Lock",
                                 "url": "app.codemaintenance.recordlock.recordlockquery",
                                 "isVisible": this.userCanViewPage('ACfrmGLockFile326')
-                            }]
+                            },{
+                                "name": "Security Group",
+                                "url": "app.accesscontrol.acsecuritygroup.acsecuritygroupquery",
+                                "isVisible": true
+                            },
+                            ]
                             },
                             {
                             "name": lang.CODE_MAINTENANCE,
