@@ -175,6 +175,7 @@ class ncReportsParetoController extends ncReportsController {
                 {value: 'WD', text:'{{vm.vari[0].WD_MULTI_SELECT}}'},
                 {value: 'WA', text:'{{vm.vari[0].WA_MULTI_SELECT}}'},
                 {value: 'WCL', text:'{{vm.vari[0].WCL_MULTI_SELECT}}'},
+        ]
     }
 
     minQuantity(){
