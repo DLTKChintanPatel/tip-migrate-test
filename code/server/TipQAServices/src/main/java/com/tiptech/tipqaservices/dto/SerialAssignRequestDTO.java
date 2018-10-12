@@ -1,6 +1,7 @@
 // LINT_TAG 7A9DF207F396D7B5CF1A5C39BA36FDD31BB1E1EF55D22EB4FDF57DE76D3208EB
 package com.tiptech.tipqaservices.dto;
 
+import com.tiptech.tipqadatamodel.dto.RequestDTO;
 import com.tiptech.tipqadatamodel.dto.GSerialAssignDTO;
 import java.util.List;
 

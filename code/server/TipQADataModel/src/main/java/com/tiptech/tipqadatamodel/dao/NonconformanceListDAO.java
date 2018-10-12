@@ -734,6 +734,7 @@ public class NonconformanceListDAO extends BaseDAO {
         sql.append("NC_LOCATION,  \n");
         sql.append("NC_FAIL_CHAIN,  \n");
         sql.append("NC_REFERENCE_DOC,  \n");
+        sql.append("NC_PN, \n");
         sql.append("(SELECT COUNT(1) FROM NCLINE WHERE NCSN = NONCONFORM.NCSN AND BUSINESS_UNIT = NONCONFORM.BUSINESS_UNIT) AS CNT_LINE,  \n");
         sql.append("(SELECT COUNT(1) FROM NCLINE_C WHERE NCSN = NONCONFORM.NCSN AND BUSINESS_UNIT = NONCONFORM.BUSINESS_UNIT) AS CNT_CAUSE,  \n");
         sql.append("(SELECT COUNT(1) FROM NCLINE_D WHERE NCSN = NONCONFORM.NCSN AND BUSINESS_UNIT = NONCONFORM.BUSINESS_UNIT) AS CNT_DISP,  \n");
@@ -806,15 +807,16 @@ public class NonconformanceListDAO extends BaseDAO {
             dto.setNcLocation((String)item[14]);
             dto.setNcFailChain((String)item[15]);
             dto.setNcReferenceDoc((String)item[16]);
-            dto.setCntLine(((BigDecimal)item[17]).longValue());
-            dto.setCntCause(((BigDecimal)item[18]).longValue());
-            dto.setCntDisp(((BigDecimal)item[19]).longValue());
-            dto.setCntAppr(((BigDecimal)item[20]).longValue());
-            dto.setCntClose(((BigDecimal)item[21]).longValue());
+            dto.setNcPn((String)item[17]);
+            dto.setCntLine(((BigDecimal)item[18]).longValue());
+            dto.setCntCause(((BigDecimal)item[19]).longValue());
+            dto.setCntDisp(((BigDecimal)item[20]).longValue());
+            dto.setCntAppr(((BigDecimal)item[21]).longValue());
+            dto.setCntClose(((BigDecimal)item[22]).longValue());
             
             List<CustomDataDTO> addFields = new ArrayList<>();
             if ( selects.size() > 0 ) {
-                int i = 21;
+                int i = 22;
                 for ( SelectDTO s : selects ) {
                     i++;
                     CustomDataDTO data = new CustomDataDTO();

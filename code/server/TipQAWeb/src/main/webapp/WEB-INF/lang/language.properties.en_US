@@ -5491,7 +5491,7 @@ SHOW_BLANK_RECORDS = Show Blank Records
 HOST_CUSTOMER_ID = Host Customer ID
 LAST_CUSTOMER_LOGIN_DATE = Date Customer Last LoggedIn
 STATUS_SELECTED = Status Selection
-ALL_OPEN = All Open 
+ALL_OPEN = All Open
 SLD_WCL_PHYS_QTY = WCL - Physical QuantitySHOW_BLANK_RECORDS = Show Blank Records
 CONFIRM_VOID_NC = Once you void a Nonconformance, you CANNOT undo the void. Are you sure you want to void this record?
 NUMBER_LINE_ITEMS = Number of Line Items
@@ -5499,5 +5499,5 @@ NUMBER_CAUSE = Number of Cause/CA
 NUMBER_DISPOSITION = Number of Disposition
 NUMBER_APPROVAL = Number of Approvals
 NUMBER_CLOSURE = Number of Closures
-
+MUST_SELECT_STATUS = You must select Record Status before continuing
 

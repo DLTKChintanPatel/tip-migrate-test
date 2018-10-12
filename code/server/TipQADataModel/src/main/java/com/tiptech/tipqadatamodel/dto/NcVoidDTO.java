@@ -12,12 +12,13 @@ import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
 import java.math.BigDecimal;
 import java.util.Date;
 import java.util.List;
+import org.apache.commons.lang3.StringUtils;
 
 /**
  *
  * @author Paul
  */
-public class NcVoidDTO {
+public class NcVoidDTO extends RequestDTO {
 
     private Long ncsn;
     private String businessUnit;
@@ -32,6 +33,7 @@ public class NcVoidDTO {
     private String ncLn;
     private String ncSupplier;
     private String ncSupPn;
+    private String ncPn;
     private String ncInspector;
     @JsonSerialize(using = JsonDateDetailedSerializer.class)
     @JsonDeserialize(using = JsonDateDetailedDeserializer.class)
@@ -44,6 +46,7 @@ public class NcVoidDTO {
     private Long cntDisp;
     private Long cntAppr;
     private Long cntClose;
+    private String voidComment;
     private List<CustomDataDTO> additionalFields;
 
     public NcVoidDTO() {
@@ -153,6 +156,14 @@ public class NcVoidDTO {
         this.ncSupPn = ncSupPn;
     }
 
+    public String getNcPn() {
+        return ncPn;
+    }
+
+    public void setNcPn(String ncPn) {
+        this.ncPn = ncPn;
+    }
+
     public String getNcInspector() {
         return ncInspector;
     }
@@ -233,6 +244,14 @@ public class NcVoidDTO {
         this.cntClose = cntClose;
     }
 
+    public String getVoidComment() {
+        return voidComment;
+    }
+
+    public void setVoidComment(String voidComment) {
+        this.voidComment = voidComment;
+    }
+
     public List<CustomDataDTO> getAdditionalFields() {
         return additionalFields;
     }
@@ -241,4 +260,17 @@ public class NcVoidDTO {
         this.additionalFields = additionalFields;
     }
 
+    @Override
+    protected StringBuffer validateMsg() {
+        StringBuffer message = null;
+        if(ncsn == null || ncsn == 0) {
+            message = addMessage(message, "\nNCSN : ");
+            message.append(ncsn);
+        }
+        if(StringUtils.isEmpty(businessUnit)) {
+            message = addMessage(message, "\nBusiness Unit : ");
+            message.append(businessUnit);
+        }
+        return message;
+    }
 }

@@ -1,5 +1,6 @@
 package com.tiptech.tipqaservices.dto;
 
+import com.tiptech.tipqadatamodel.dto.RequestDTO;
 import org.apache.commons.lang3.StringUtils;
 
 /**

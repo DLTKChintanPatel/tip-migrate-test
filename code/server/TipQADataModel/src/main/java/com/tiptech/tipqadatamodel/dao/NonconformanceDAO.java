@@ -272,6 +272,10 @@ public class NonconformanceDAO extends BaseDAO {
     public void updateNonconformance(Nonconform aNonconformance) throws IllegalAccessException, InvocationTargetException {
         writeNonconformance(aNonconformance, false);
     }
+    
+    public void updateNonconformance(Nonconform aNonconformance, Session session) throws IllegalAccessException, InvocationTargetException {
+        writeNonconformance(aNonconformance, false, session);
+    }
 
     private void writeNonconformance(Nonconform aNonconformance, boolean isNewRecord) throws IllegalAccessException, InvocationTargetException {
         ZNextId zNextIdNonconform = null;
@@ -291,14 +295,7 @@ public class NonconformanceDAO extends BaseDAO {
         tx.setTimeout(10000);
 
         try {
-            if(isNewRecord) {
-                session.save(aNonconformance);
-            } else {
-                session.update(aNonconformance);
-            }
-
-            BeanUtils.copyProperties(aNonconformance, ncHist); //lgh: copying after main table save
-            session.save(ncHist);
+            writeNonconformance(aNonconformance, isNewRecord, session);
 
             tx.commit();
             session.close();
@@ -307,6 +304,29 @@ public class NonconformanceDAO extends BaseDAO {
             session.close();
             throw e;
         }
+    }
+
+    private void writeNonconformance(Nonconform aNonconformance, boolean isNewRecord, Session session) throws IllegalAccessException, InvocationTargetException {
+        ZNextId zNextIdNonconform = null;
+
+        if(isNewRecord) {
+            zNextIdNonconform = getNext("NONCONFORM", aNonconformance.getBusinessUnit(), "NCSN");
+            aNonconformance.setNcsn(zNextIdNonconform.getNextId());
+
+            String ncNumber = aNonconformance.getNcType() + getPaddedNcsn(aNonconformance.getNcsn());
+            aNonconformance.setNcnumber(ncNumber);
+        }
+
+        NonconformHist ncHist = new NonconformHist();
+
+        if(isNewRecord) {
+            session.save(aNonconformance);
+        } else {
+            session.update(aNonconformance);
+        }
+
+        BeanUtils.copyProperties(aNonconformance, ncHist); //lgh: copying after main table save
+        session.save(ncHist);
     }
 
     public List<Ncline> getNclines(long ncsn, String businessUnit) {

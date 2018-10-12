@@ -2,6 +2,7 @@
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.tiptech.tipqadatamodel.dao.AgingDAO;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.ContractDAO;
 import com.tiptech.tipqadatamodel.dao.CorrectiveActionDAO;
@@ -96,6 +97,7 @@ import com.tiptech.tipqadatamodel.dto.NcProcessReportTypeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.NcProcessReportTypeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcProcessReportTypeResponseDTO;
 import com.tiptech.tipqadatamodel.dto.NcSerialCreateDTO;
+import com.tiptech.tipqadatamodel.dto.NcVoidDTO;
 import com.tiptech.tipqadatamodel.dto.NonconformListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.PortalNonconformanceResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PortalRequestDTO;
@@ -172,6 +174,7 @@ import com.tiptech.tipqaservices.dto.NonconformanceGetRequestDTO;
 import com.tiptech.tipqaservices.dto.ReassignNcRequestDTO;
 import com.tiptech.tipqaservices.dto.ReassignNcResponseDTO;
 import com.tiptech.tipqaservices.dto.RecordLockingResponseDTO;
+import com.tiptech.tipqaservices.dto.ResultDTO;
 import com.tiptech.tipqaservices.dto.SaveInspectionRowRequestDTO;
 import com.tiptech.tipqaservices.dto.SerialDTO;
 import com.tiptech.tipqaservices.dto.SerialNumberSaveDTO;
@@ -207,6 +210,9 @@ import java.util.Set;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.apache.maven.shared.utils.StringUtils;
+import org.hibernate.Session;
+import org.hibernate.SessionFactory;
+import org.hibernate.Transaction;
 
 @Service(value = "NonconformanceService")
 @Scope("singleton")
@@ -214,6 +220,9 @@ public class NonconformanceService {
 
     final static Logger logger = LogManager.getLogger(NonconformanceService.class);
 
+    @Autowired 
+    private AgingDAO agingDAO;
+    
     @Autowired
     private NonconformanceDAO nonconformanceDAO;
 
@@ -300,6 +309,9 @@ public class NonconformanceService {
 
     @Autowired
     private ReceivingDAO receivingDAO;
+    
+    @Autowired
+    private SessionFactory sessionFactory;
 
     @Autowired
     private SrSetupDAO srSetupDAO;
@@ -5162,6 +5174,62 @@ public class NonconformanceService {
         SaveInspectionRowRequestDTO inspectionResponse = inspectionService.saveInspectionRow(inspectionRequest);
         if(!isNullorEmpty(inspectionResponse.getMessage())){
             response = "IP_MOD_LINK_CAN_NOT_BE_COMPLETED";
+        }
+        return response;
+    }
+    
+    public ResultDTO voidNonconformance(NcVoidDTO req) throws Exception {
+        ResultDTO response = new ResultDTO();
+
+        RecordLockingResponseDTO lock = recordLockingService.lockRecord(req.getNcsn(), "NC", userInfo.getLoginId(), req.getBusinessUnit());
+        if(!lock.isSuccess()) {
+            response.setSuccess(false);
+            response.setMessage(lock.getMessage());
+            return response;
+        }
+
+        List<NcAging> actionList = nonconformanceDAO.getNcActionHistory(req.getNcsn(), req.getBusinessUnit());
+
+        Date now = dateUtils.getCurrentDBDate();
+        NcAging last = actionList.get(0);
+        long delay = agingService.calcAgingDelay(last.getActionDate(), now, req.getBusinessUnit());
+
+        Transaction tx = null;
+        try(Session session = sessionFactory.openSession()) {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+
+            //TODO Update nonconform
+            Nonconform nc = nonconformanceDAO.getNonconformance(req.getNcsn(), req.getBusinessUnit());
+            nc.setNcStatus("VD");
+            nc.setWhoModified(userInfo.getLoginId());
+            nc.setDateModified(now);
+            if(nc.getModLinkSn() != null) {
+                nc.setModLinkSn(0L);
+                nc.setModLinkFrom(null);
+            }
+            nonconformanceDAO.updateNonconformance(nc, session);
+
+            // save memo text if present
+            long mtsn = memosDAO.updateMemo("NC", req.getVoidComment(), req.getBusinessUnit(), 0L);
+
+            // create new aging record.
+            agingDAO.saveAgingInfo("NC", req.getNcsn(), last.getBeforeStat(), "VD", last.getAfterResp(),
+                    last.getAfterDept(), last.getRevision(), userInfo.getLoginId(), req.getBusinessUnit(),
+                    now, last.getActionDate(), mtsn, delay, session);
+
+            tx.commit();
+            response.setSuccess(true);
+        } catch (Throwable e) {
+            if(tx != null) {
+                tx.rollback();
+            }
+            logger.error(e.getMessage());
+            throw (e);
+        } finally {
+            if(lock.isSuccess()) {
+                recordLockingService.unLockRecord(req.getNcsn(), "NC", userInfo.getLoginId(), req.getBusinessUnit());
+            }
         }
         return response;
     }
