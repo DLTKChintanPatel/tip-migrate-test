@@ -1,4 +1,4 @@
-// LINT_TAG D07A9E31AE15545868FB2BD24D257AB4F795F36C15795D7D7D192633F7E211FA
+// LINT_TAG 9205993A1779523AFF2F070D381F864BBCA19448CAFCAFE28AE73CDC440A32EA
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -130,7 +130,7 @@ class NcTypeSetupController extends ComponentController {
     createNewNcType(){
         this.domain.setDefaults(this.userData);
         this.dataModified();
-        this.$state.go( 'app.nctypesetup.nctypesetupactivation.general', {}, { "reload": 'app.nctypesetup.nctypesetupactivation.general' });
+        this.$state.go( 'app.nctypesetup.nctypesetupactivation.general', { "focus": "ncTypeFld" }, { "reload": 'app.nctypesetup.nctypesetupactivation.general' });
     }
 
     deleteRecord(){

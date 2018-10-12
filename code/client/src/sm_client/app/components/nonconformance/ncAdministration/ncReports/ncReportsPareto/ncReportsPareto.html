@@ -125,16 +125,16 @@
                         </div>
                         <div class="row">
                             <div class="col-md-12">
-                                <input type="checkbox" ng-model="vm.record.showBlank"/>
+                                <input ng-disabled="vm.record.paretoOption != 'N'" type="checkbox" ng-model="vm.record.showBlank"/>
                                 <label>{{vm.vari[0].SHOW_BLANK_RECORDS}}</label>
                             </div>
                         </div>
-                        <div class="row">
+                        <!-- <div class="row">
                             <div class="col-md-12">
                                 <input ng-disabled='true' type="checkbox" ng-model="vm.record.includeInactive"/>
                                 <label>{{vm.vari[0].INCLUDE_INACTIVE_TYPES}}</label>
                             </div>
-                        </div>
+                        </div> -->
                     </div>
                 </div>
             </div>
@@ -146,13 +146,13 @@
                         <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].REPORT_OPTION}}">{{vm.vari[0].REPORT_OPTION}}</legend>
                         <div class="row">
                             <div class="col-md-12">
-                                <input type="radio" ng-model="vm.record.reportOption" value="S"/>
+                                <input type="radio" ng-disabled="vm.record.paretoOption != 'N'" ng-model="vm.record.reportOption" value="S"/>
                                 <label>{{vm.vari[0].SUMMARY}}</label>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-12">
-                                <input type="radio" ng-model="vm.record.reportOption" value="D"/>
+                                <input type="radio" ng-disabled="vm.record.paretoOption != 'N'" ng-model="vm.record.reportOption" value="D"/>
                                 <label>{{vm.vari[0].DETAIL}}</label>
                             </div>
                         </div>

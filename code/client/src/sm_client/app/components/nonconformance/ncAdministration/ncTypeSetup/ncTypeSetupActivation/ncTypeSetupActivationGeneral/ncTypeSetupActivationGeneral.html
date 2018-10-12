@@ -1,21 +1,27 @@
 <div class="container-fluid white-bk">
-    <div class="col-md-7">
+    <div class="col-md-5">
         <div class="container-fluid tipitem margin-betn-divs">
             <label class="section-font-size-header ng-binding">{{vm.vari[0].GENERAL}}</label>
-            <div class="equal-margin">
-                <label class="wrap-lablel"  style="width:170px;" ng-attr-title="{{vm.vari[0].NC_TYPE}}">{{vm.vari[0].NC_TYPE}}</label>
-                <input type="text" id="ncTypeFld" class="form-control" maxlength="2" ng-disabled="vm.screenIsViewOnly || vm.domain.ncType.ncTypePk > 0" ng-model="vm.domain.ncType.typeCode" capitalize="true"
-                ng-change="vm.domain.setEditedNcType('typeCode', vm.domain.ncType.typeCode);" >
+            <div class="row">
+                <div class="col-md-2">
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].NC_TYPE}}">{{vm.vari[0].NC_TYPE}}</label>
+                </div>
+                <div class="col-md-2">
+                    <input type="text" id="ncTypeFld" class="form-control" maxlength="2" ng-disabled="vm.screenIsViewOnly || vm.domain.ncType.ncTypePk > 0" ng-model="vm.domain.ncType.typeCode" capitalize="true"
+                    ng-change="vm.domain.setEditedNcType('typeCode', vm.domain.ncType.typeCode);" >
+                </div>
+                <div class="col-md-2">
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
+                </div>
+                <div class="col-md-6">
+                    <input type="text" class="form-control" ng-model="vm.domain.ncType.typeDesc" ng-disabled="vm.screenIsViewOnly" 
+                ng-change="vm.domain.setEditedNcType('typeDesc', vm.domain.ncType.typeDesc);" >
+                </div>
             </div>
             <div class="equal-margin">
                 <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].NCTYPE_TYPE_SR_CLASS}}">{{vm.vari[0].NCTYPE_TYPE_SR_CLASS}}</label>
                 <select class="form-control" ng-model="vm.domain.ncType.typeSrClass" ng-disabled="vm.screenIsViewOnly" style="max-width:60px" ng-options="x for x in vm.prcOptions"
                 ng-change="vm.typeSrClassEdit(vm.domain.ncType.typeSrClass);" ></select>
-            </div>
-            <div class="equal-margin">
-                <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
-                <input type="text" class="form-control" ng-model="vm.domain.ncType.typeDesc" ng-disabled="vm.screenIsViewOnly" 
-                ng-change="vm.domain.setEditedNcType('typeDesc', vm.domain.ncType.typeDesc);" >
             </div>
             <div class="equal-margin">
                 <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DISPLAY_ORDER}}">{{vm.vari[0].DISPLAY_ORDER}}</label>
@@ -89,7 +95,7 @@
             </div>
         </div>
     </div>
-    <div class="col-lg-7 col-xs-12">
+    <div class="col-md-5 col-xs-12">
         <div class="tipitem margin-betn-divs">
             <div>
                 <input type="checkbox" id="moveCcaToCls" class="ng-pristine ng-untouched ng-valid ng-empty" ng-true-value="'T'" ng-false-value="'F'"
@@ -164,7 +170,7 @@
             </div>
             <div class="equal-margin">
                 <label ng-attr-title="{{vm.vari[0].NCTYPE_PREV_CLOSE_NOT_CHECKED_IN}}">{{vm.vari[0].NCTYPE_PREV_CLOSE_NOT_CHECKED_IN}}</label>
-                <select class="form-control" ng-model="vm.domain.ncType.prevCloseNotCheckedIn" ng-disabled="vm.screenIsViewOnly" ng-change="vm.domain.setEditedNcType('prevCloseNotCheckedIn', vm.domain.ncType.prevCloseNotCheckedIn)" style="max-width:60px" ng-options="x for x in vm.nmpOptions"/>
+                <select class="form-control" ng-model="vm.domain.ncType.prevCloseNotCheckedIn" ng-disabled="vm.screenIsViewOnly" ng-change="vm.domain.setEditedNcType('prevCloseNotCheckedIn', vm.domain.ncType.prevCloseNotCheckedIn)" style="max-width:80px" ng-options="x for x in vm.nmpOptions"/>
             </div>
         </div>
         <div class="tipitem margin-betn-divs">

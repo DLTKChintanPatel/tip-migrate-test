@@ -1,4 +1,4 @@
-// LINT_TAG 90D982CE4550946B392D23C8744C73EB36AE9E423B3A6D849EAC94FD1FEDED2F
+// LINT_TAG 419B2D025BFFAFD8A02C80495F511050AAAF79CEA9D33CE0B94DAD9B6BEAC6B9
 'use strict';
 import $log from 'hlog';
 import ncTypeSetupController from '../../ncTypeSetup.controller';
@@ -17,6 +17,7 @@ class ncTypeSetupActivationGeneralController extends ncTypeSetupController {
         this.nmpOptions = ['N','M','P'];
         this.findFormField = "";
         this.manageScreenAccess();
+        this.$stateParams = $stateParams;
 
         let self = this;
         
@@ -37,6 +38,9 @@ class ncTypeSetupActivationGeneralController extends ncTypeSetupController {
         } );
         //this.setDefaults();
         this.loadData();
+        if(this.$stateParams.focus) {
+            $('#' + this.$stateParams.focus).focus();
+        }
     }
 
     loadData(){
