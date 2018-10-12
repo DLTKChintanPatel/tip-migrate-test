@@ -287,11 +287,60 @@ class NcVoidFormController extends NcVoidController {
 
     clickWarningYes() {
         angular.element('#warningVoidYesNo').modal('hide');
-        //TODO
+        //TODO 
+        angular.element('#voidCommentModal').modal('show');
     }
 
     clickWarningNo() {
         angular.element('#warningVoidYesNo').modal('hide');
+    }
+
+    voidCommentCancel() {
+        angular.element('#voidCommentModal').modal('hide');
+        this.domain.currentVoidRecord.voidComment = "";
+        this.doVoid();
+    }
+
+    voidCommentOK() {
+        angular.element('#voidCommentModal').modal('hide');
+        this.doVoid()
+    }
+
+    removeCurrentRecord() {
+        this.domain.voidGridData.splice(this.comain.currentVoidIndex, 1);
+        if ( this.domain.voidGridData.length > 0 ) {
+            this.domain.currentVoidIndex = 0;
+            this.domain.currentVoidRecord = this.domain.voidGridData[this.domain.currentVoidIndex];
+        } else {
+            this.domain.currentVoidIndex = -1;
+            this.domain.currentVoidRecord = {};
+        }
+    }
+
+    doVoid() {
+        $log.info("doVoid", this.domain.currentVoidRecord.voidComment);
+        
+        var self = this;
+        this.domain.voidNonconform(this.domain.currentVoidRecord).then( data=>{
+            $log.info("doVoid", data);
+            if ( data.message ) {
+                self.warningMessage = self.getVariMessage(data.message);
+                angular.element('#warningMessNcVoidForm').modal('show');
+            } else {
+                if ( data.success ) {
+                    self.removeCurrectRecord();
+                    if (self.domain.currentVoidIndex > -1) {
+                        this.navigateToPage("ncvoidlist", null, true);
+                    } else {
+                        this.navigateToPage("ncvoidquery", null, true);
+                    }
+                }
+            }
+        });
+    }
+
+    warningClickOk() {
+        angular.element('#warningMessNcVoidForm').modal('hide');
     }
 
 }

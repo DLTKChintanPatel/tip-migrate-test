@@ -1,23 +1,15 @@
 'use strict';
 import $log from 'hlog';
-import lodash from 'lodash';
 import ComponentController from '../components.controller';
-import GridController from '../grid/grid.controller';
-import { getGridInstance, gridDoubleClick } from '../grid/grid.controller';
-import { openReassignModal } from '../common/reassigneeFindForm/reassigneeFindForm.controller';
-import { openLoginIdFindForm } from '../common/loginIdFindForm/loginIdFindForm.controller';
-import { runClockOn } from '../common/sfeClock/sfeClock.controller';
-import { hideFirstPane, showFirstPane } from '../splitter/splitter'
-import { openDataSegmentFindForm } from './../common/dataSegmentFindForm/dataSegmentFindForm.controller';
-import * as dx from 'DevExpress';
 
 class NcVoidController extends ComponentController {
     constructor(name, dataService, ncvoiddomain, ncvoidservice, $state, $stateParams, $q, $scope, $compile, $timeout) {
         super(name, dataService, $state, $q, $scope);
-
+        $log.info("NcVoidController");
         this.domain = ncvoiddomain;
         this.dataService = dataService;
         this.vari = this.dataService.returnLanguage();
+
         this.userData = this.dataService.getUser().getUserData();
         if (this.userData && this.userData.menuAccessMap && this.userData.menuAccessMap.NCfrmNcVoid199) {
             let access = this.userData.menuAccessMap.NCfrmNcVoid199.accessType;
@@ -37,6 +29,20 @@ class NcVoidController extends ComponentController {
             this.warningMessage = "You are not authorized to access NC Void";
             this.$state.go('error', { data: this.warningMessage });
         }
+
+        $scope.$on('tip:logout', (event) => {
+            $log.info("NcVoidControllerr tip:logout", event);
+            this.removeOrAddListeners(false);
+            var doLogout = this.cleanup("tip:logout");
+            if ( angular.isUndefined(doLogout) ) {
+                doLogout = true;
+            }
+            if (doLogout) {
+                this.logout(true);
+            } else {
+                this.springlogout();
+            }
+        });
     }
 
     navigateToPage(pageName, params, reloadPage) {

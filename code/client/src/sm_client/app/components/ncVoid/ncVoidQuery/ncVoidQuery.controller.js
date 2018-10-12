@@ -11,7 +11,7 @@ import { openCommodityFindForm } from '../../common/commodityFindForm/commodityF
 class NcVoidQueryController extends NcVoidController {
     constructor(ncVoidQueryService, dataService, $state, ncvoiddomain, $stateParams, $q, $scope, $compile, $timeout) {
         super('ncVoidQuery', dataService, ncvoiddomain, ncVoidListService, $state, $stateParams, $q, $scope, $compile, $timeout);
-
+        $log.info("NcVoidQueryController");
         this.ncVoidQueryService = ncVoidQueryService;
 
         this.query = this.newQuery();
@@ -35,15 +35,16 @@ class NcVoidQueryController extends NcVoidController {
 
     buildStatusList() {
         let list = [
-            { "id": "NEW", "name": this.vari[0].NEW },
-            { "id": "SPR", "name": this.vari[0].SPR },
-            { "id": "WCA", "name": this.vari[0].WCA },
-            { "id": "WPD", "name": this.vari[0].WPD },
-            { "id": "WD", "name": this.vari[0].WD },
-            { "id": "WA", "name": this.vari[0].WA },
-            { "id": "WCL", "name": this.vari[0].WCL },
-            { "id": "CLS", "name": this.vari[0].CLS }
-        ]
+            { "id": "NEW", "name": this.getVariMessage('NEW') },
+            { "id": "SPR", "name": this.getVariMessage('SPR') },
+            { "id": "WCA", "name": this.getVariMessage('WCA') },
+            { "id": "WPD", "name": this.getVariMessage('WPD') },
+            { "id": "WD", "name": this.getVariMessage('WD') },
+            { "id": "WA", "name": this.getVariMessage('WA') },
+            { "id": "WCL", "name": this.getVariMessage('WCL') },
+            { "id": "CLS", "name": this.getVariMessage('CLS') }
+        ];
+        return list;
     }
 
     defaultUiFields() {
@@ -227,6 +228,10 @@ class NcVoidQueryController extends NcVoidController {
             } else {
                 params.ncStatus = [this.query.ncStatus];
             }
+        } else {
+            this.warningMessage = this.vari[0].MUST_SELECT_STATUS;
+            angular.element('#warningMessNcVoidQuery').modal('show');
+            return;
         }
             
         var self = this;
