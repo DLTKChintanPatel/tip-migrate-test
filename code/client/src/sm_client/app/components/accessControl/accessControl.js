@@ -20,7 +20,7 @@ let accessControl = angular.module('app.accessControl', [
         'ui.bootstrap',
         loginId.name,
         menuItemAccess.name,
-        businessUnitSetup.name
+        businessUnitSetup.name,
         acSecurityGroup.name,
 ])
     .config(($stateProvider, $urlRouterProvider) => {

@@ -8,6 +8,8 @@ import businessUnitSetupDomain from './businessUnitSetup.domain';
 import businessUnitSetupService from './businessUnitSetup.svc';
 import businessUnitList from './businessUnitList/businessUnitList';
 import businessUnitSetupDetails from './businessUnitSetupDetails/businessUnitSetupDetails';
+import businessUnitIntegration from './businessUnitIntegration/businessUnitIntegration';
+
 import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
@@ -19,7 +21,8 @@ let businessUnitSetup = angular.module('app.accesscontrol.businessunitsetup', [
         'ui.router',
         'ui.bootstrap',
         businessUnitList.name,
-        businessUnitSetupDetails.name
+        businessUnitSetupDetails.name,
+        businessUnitIntegration.name
     ])
     .config(($stateProvider, $urlRouterProvider) => {
         $urlRouterProvider.otherwise('/');
