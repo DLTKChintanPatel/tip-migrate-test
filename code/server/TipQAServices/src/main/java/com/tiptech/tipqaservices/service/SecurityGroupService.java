@@ -1,4 +1,4 @@
-// LINT_TAG 6387A936F09AF25C2A5B627D390FC5A0DA16C5A2B28F35C7368FD4A7E2BA16D8
+// LINT_TAG 8635980E734A5FE920B844C366A19031F2454922EA3F4026A6AE536690CECA6E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,7 +8,20 @@
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
+import com.tiptech.tipqadatamodel.domain.AcPwadmin;
 import com.tiptech.tipqadatamodel.domain.AcSecurityGroup;
+import com.tiptech.tipqadatamodel.domain.AmPwadmin;
+import com.tiptech.tipqadatamodel.domain.CaPwadmin;
+import com.tiptech.tipqadatamodel.domain.ChPwadmin;
+import com.tiptech.tipqadatamodel.domain.DmPwadmin;
+import com.tiptech.tipqadatamodel.domain.IpPwadmin;
+import com.tiptech.tipqadatamodel.domain.NcPwadmin;
+import com.tiptech.tipqadatamodel.domain.RiPwadmin;
+import com.tiptech.tipqadatamodel.domain.SfePwadmin;
+import com.tiptech.tipqadatamodel.domain.SnPwadmin;
+import com.tiptech.tipqadatamodel.domain.SpcPwadmin;
+import com.tiptech.tipqadatamodel.domain.SrPwadmin;
+import com.tiptech.tipqadatamodel.domain.TmPwadmin;
 import com.tiptech.tipqadatamodel.dto.SecurityGroupFindFormRequestDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.SecurityGroupQueryResponseDTO;
@@ -61,16 +74,39 @@ public class SecurityGroupService {
                 success = securityDao.saveOrUpdateObjectInDb(securityGroup);
             }
             if( success && request.isIsNewSecurityGroup()) {
-                this.createPwadminRecords();
+                this.createPwadminRecords(request.getSecurityGroup().getSecurityGroup(), request.getSecurityGroup().getBusinessUnit());
             }
         }
         return response;
     }
     
-    private void createPwadminRecords() {
-        
-//        CaPwadmin caPwadmin = new CaPwadmin(0, securityGroup, securityGroup, businessUnit, securityGroup, securityGroup, securityGroup, businessUnit, businessUnit, businessUnit, securityGroup, businessUnit, businessUnit, businessUnit, businessUnit, businessUnit, businessUnit, businessUnit, businessUnit, businessUnit, securityGroup, businessUnit, businessUnit, businessUnit, businessUnit, businessUnit, businessUnit, securityGroup, businessUnit, businessUnit, businessUnit, businessUnit, businessUnit, securityGroup, businessUnit);
-        
+    private void createPwadminRecords(String securityGroup, String businessUnit) throws Exception {
+        CaPwadmin caPwadmin = new CaPwadmin(0, securityGroup, "T", "T", "T", "T", "T", "T", "T", businessUnit, "T", "F", "T", "T", "F", "F", "T", "F", "T", "T", "F", "F", "T", "T", "T", "T", "F", "F", "F", "T", "F", "F", "F", "T", "F", "T", "T", "T");
+        AcPwadmin acPwadmin = new AcPwadmin(0, securityGroup, businessUnit, 1, "F");
+        ChPwadmin chPwadmin = new ChPwadmin(0, securityGroup, businessUnit, "T", "T", "T", "T", "F", "F", "F", "F", "F", "F", "F", "F", "F", "T", "F", "F", "F", "F");
+        IpPwadmin ipPwadmin = new IpPwadmin(0, securityGroup, "F", "T", "T", "T", "T", businessUnit, "F", "F", "F", "F", "F", "F", "T", "F", "T", "F", "F", "T", "F", "F");
+        NcPwadmin ncPwadmin = new NcPwadmin(0, securityGroup, "T", "T", "T", "T", "T", "T", "T", "T", businessUnit, "T", "T", "T", "T", "T", "F", "F", "F", "F", "F", "F", "F", "T", "F", "F", "F", "F", "F", "F", "T", "T", "F", "F", "F", "F", "T", "F", "F", "2", "T", "T", "0", "F", "F", "F", "T", "F", "F", "F", "F", "T", "F", "T", "F", "F", "F");
+        RiPwadmin riPwadmin = new RiPwadmin(0, securityGroup, "F", "T", "T", "T", "T", "T", businessUnit, "F", "T", "T", "F", "F", "F", "F", "T", "F", "T", "F", "F", "T", "F", "F", "F");
+        SnPwadmin snPwadmin = new SnPwadmin(0, securityGroup, "F", "T", businessUnit, "F", "F", "F", "F", "F", "F", "F", "F", "F", "T", "T", "T", "T", "T", "T", "T", "T", "F", "F", "T", "F", "T", "T", "T", "F");
+        SpcPwadmin spcPwadmin = new SpcPwadmin(0, securityGroup, "F", "T", businessUnit, "F");
+        SfePwadmin sfePwadmin = new SfePwadmin(0, securityGroup, "F", "T", businessUnit, "T", "T", "F","F", "F", "F", "F", "F");
+        SrPwadmin srPwadmin = new SrPwadmin(0, securityGroup, "F", "T", businessUnit);
+        TmPwadmin tmPwadmin = new TmPwadmin(0, securityGroup, "F", "T", businessUnit, 2, "F", "F", "F", "F", "F");
+        AmPwadmin amPwadmin = new AmPwadmin(0, securityGroup, "F", "T", businessUnit, "F", "F", "F", "F", "F", "T", "F", "F", "T", "T", "F", "F", "F", "F");
+        DmPwadmin dmPwadmin = new DmPwadmin(0, securityGroup, "T", businessUnit, "T", "T", "T", "T", "T", "T", "T", "T", "T", "F", "F", "F", "F", "F", "T", "T", "T");
+        securityDao.saveOrUpdateObjectInDb(caPwadmin);
+        securityDao.saveOrUpdateObjectInDb(acPwadmin);
+        securityDao.saveOrUpdateObjectInDb(chPwadmin);
+        securityDao.saveOrUpdateObjectInDb(ipPwadmin);
+        securityDao.saveOrUpdateObjectInDb(ncPwadmin);
+        securityDao.saveOrUpdateObjectInDb(riPwadmin);
+        securityDao.saveOrUpdateObjectInDb(snPwadmin);
+        securityDao.saveOrUpdateObjectInDb(spcPwadmin);
+        securityDao.saveOrUpdateObjectInDb(sfePwadmin);
+        securityDao.saveOrUpdateObjectInDb(srPwadmin);
+        securityDao.saveOrUpdateObjectInDb(tmPwadmin);
+        securityDao.saveOrUpdateObjectInDb(amPwadmin);
+        securityDao.saveOrUpdateObjectInDb(dmPwadmin);
     }
 
 }

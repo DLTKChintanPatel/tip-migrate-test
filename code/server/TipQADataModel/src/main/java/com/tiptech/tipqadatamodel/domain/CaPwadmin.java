@@ -1,3 +1,4 @@
+// LINT_TAG 1EE0022E4071D75C7B59DD4D7A89D4BF234C6E25BCFB88EEF3F89C9438F0F12
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -44,11 +45,14 @@ public class CaPwadmin  implements java.io.Serializable {
      private String allowEditRiskAssessment;
      private String alwEditWoRevCls;
      private String allowTaskPlanWca;
-
+     private String allowDateResponseEdit;
+     private String allowDateExtendedEdit;
+     private String allowDateActionEdit;
+             
     public CaPwadmin() {
     }
 
-    public CaPwadmin(long caPwadminPk, String securityGroup, String apprOverride, String alwReassign, String alwEditWoRev, String modSpecificMotd, String alwApprGroupAdd, String alwRvrsRvsOther, String alwRvrsRvsCls, String businessUnit, String alwClearIfRvrs, String alwEditTaskPlanFlw, String allowProcWfl, String allowProcWcl, String allowSubscribeOwnLogin, String allowSubscribeAllLogin, String allowDocumentCreation, String allowReassignEmailCc, String allowProcNew, String allowProcWca, String allowFracasReporting, String allowMassEmail, String alwProcessRptPrint, String alwProcessGridExport, String allowFullAccessDiscrep, String allowDateContainEdit, String allowEditTaskPlanReq, String allowEarlyEditWclComments, String allowFirstPassYield, String allowEditCaAssocDocs, String allowMassComments, String allowTaskPlanSequence, String allowEditRiskAssessment, String alwEditWoRevCls, String allowTaskPlanWca) {
+    public CaPwadmin(long caPwadminPk, String securityGroup, String apprOverride, String alwReassign, String alwEditWoRev, String modSpecificMotd, String alwApprGroupAdd, String alwRvrsRvsOther, String alwRvrsRvsCls, String businessUnit, String alwClearIfRvrs, String alwEditTaskPlanFlw, String allowProcWfl, String allowProcWcl, String allowSubscribeOwnLogin, String allowSubscribeAllLogin, String allowDocumentCreation, String allowReassignEmailCc, String allowProcNew, String allowProcWca, String allowFracasReporting, String allowMassEmail, String alwProcessRptPrint, String alwProcessGridExport, String allowFullAccessDiscrep, String allowDateContainEdit, String allowEditTaskPlanReq, String allowEarlyEditWclComments, String allowFirstPassYield, String allowEditCaAssocDocs, String allowMassComments, String allowTaskPlanSequence, String allowEditRiskAssessment, String alwEditWoRevCls, String allowTaskPlanWca, String allowDateResponseEdit, String allowDateExtendedEdit, String allowDateActionEdit) {
        this.caPwadminPk = caPwadminPk;
        this.securityGroup = securityGroup;
        this.apprOverride = apprOverride;
@@ -84,6 +88,9 @@ public class CaPwadmin  implements java.io.Serializable {
        this.allowEditRiskAssessment = allowEditRiskAssessment;
        this.alwEditWoRevCls = alwEditWoRevCls;
        this.allowTaskPlanWca = allowTaskPlanWca;
+       this.allowDateResponseEdit = allowDateResponseEdit;
+       this.allowDateExtendedEdit = allowDateExtendedEdit;
+       this.allowDateActionEdit = allowDateActionEdit;
     }
    
     public long getCaPwadminPk() {
@@ -332,8 +339,29 @@ public class CaPwadmin  implements java.io.Serializable {
         this.allowTaskPlanWca = allowTaskPlanWca;
     }
 
+    public String getAllowDateResponseEdit() {
+        return allowDateResponseEdit;
+    }
 
+    public void setAllowDateResponseEdit(String allowDateResponseEdit) {
+        this.allowDateResponseEdit = allowDateResponseEdit;
+    }
 
+    public String getAllowDateExtendedEdit() {
+        return allowDateExtendedEdit;
+    }
+
+    public void setAllowDateExtendedEdit(String allowDateExtendedEdit) {
+        this.allowDateExtendedEdit = allowDateExtendedEdit;
+    }
+
+    public String getAllowDateActionEdit() {
+        return allowDateActionEdit;
+    }
+
+    public void setAllowDateActionEdit(String allowDateActionEdit) {
+        this.allowDateActionEdit = allowDateActionEdit;
+    }
 
 }
 

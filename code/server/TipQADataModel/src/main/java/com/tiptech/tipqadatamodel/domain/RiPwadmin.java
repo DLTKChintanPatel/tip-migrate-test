@@ -1,3 +1,4 @@
+// LINT_TAG 7A51D5FA42151BDDFC3332737F6CCFF70172663DF4908C0D17431520F5D2E1D0
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -39,33 +40,33 @@ public class RiPwadmin  implements java.io.Serializable {
     }
 
     public RiPwadmin(long riPwadminPk, String securityGroup, String modSpecificHlp, String modSpecificMotd, String editClosedInsp, String recordSourceInsp, String editClosedQty, String editClosedSerial, String businessUnit, String alwInspReverse, String allowRtv, String allowScrap, String editQtysOnMaint, String allowEditKeyData, String insertCriteria, String allowMassUpdateMaster, String allowAddRemoveClause, String useTemplates, String allowDestroy, String allowReprocessAutomation, String allowNcr, String allowViewEditInspections, String allowConfigUpdate, String allowCheckFaiRecComplete, String allowConfigCreate) {
-       this.riPwadminPk = riPwadminPk;
-       this.securityGroup = securityGroup;
-       this.modSpecificHlp = modSpecificHlp;
-       this.modSpecificMotd = modSpecificMotd;
-       this.editClosedInsp = editClosedInsp;
-       this.recordSourceInsp = recordSourceInsp;
-       this.editClosedQty = editClosedQty;
-       this.editClosedSerial = editClosedSerial;
-       this.businessUnit = businessUnit;
-       this.alwInspReverse = alwInspReverse;
-       this.allowRtv = allowRtv;
-       this.allowScrap = allowScrap;
-       this.editQtysOnMaint = editQtysOnMaint;
-       this.allowEditKeyData = allowEditKeyData;
-       this.insertCriteria = insertCriteria;
-       this.allowMassUpdateMaster = allowMassUpdateMaster;
-       this.allowAddRemoveClause = allowAddRemoveClause;
-       this.useTemplates = useTemplates;
-       this.allowDestroy = allowDestroy;
-       this.allowReprocessAutomation = allowReprocessAutomation;
-       this.allowNcr = allowNcr;
-       this.allowViewEditInspections = allowViewEditInspections;
-       this.allowConfigUpdate = allowConfigUpdate;
-       this.allowCheckFaiRecComplete = allowCheckFaiRecComplete;
-       this.allowConfigCreate = allowConfigCreate;
+        this.riPwadminPk = riPwadminPk;
+        this.securityGroup = securityGroup;
+        this.modSpecificHlp = modSpecificHlp;
+        this.modSpecificMotd = modSpecificMotd;
+        this.editClosedInsp = editClosedInsp;
+        this.recordSourceInsp = recordSourceInsp;
+        this.editClosedQty = editClosedQty;
+        this.editClosedSerial = editClosedSerial;
+        this.businessUnit = businessUnit;
+        this.alwInspReverse = alwInspReverse;
+        this.allowRtv = allowRtv;
+        this.allowScrap = allowScrap;
+        this.editQtysOnMaint = editQtysOnMaint;
+        this.allowEditKeyData = allowEditKeyData;
+        this.insertCriteria = insertCriteria;
+        this.allowMassUpdateMaster = allowMassUpdateMaster;
+        this.allowAddRemoveClause = allowAddRemoveClause;
+        this.useTemplates = useTemplates;
+        this.allowDestroy = allowDestroy;
+        this.allowReprocessAutomation = allowReprocessAutomation;
+        this.allowNcr = allowNcr;
+        this.allowViewEditInspections = allowViewEditInspections;
+        this.allowConfigUpdate = allowConfigUpdate;
+        this.allowCheckFaiRecComplete = allowCheckFaiRecComplete;
+        this.allowConfigCreate = allowConfigCreate;
     }
-   
+
     public long getRiPwadminPk() {
         return this.riPwadminPk;
     }

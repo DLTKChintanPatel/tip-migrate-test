@@ -1,4 +1,4 @@
-// LINT_TAG 4FF37EBB549BB2A12DB1972AF602E393EC029372CCF8F7A4395DD228EA872C6F
+// LINT_TAG C96A3EBBF79576792B9A96D32C79FA9C6174D8724C4839AABB9882FFD42F6264
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BaseDAO;
@@ -975,81 +975,128 @@ public class NonconformanceGeneralService extends BaseDAO {
     public DayOfWeekDataResponseDTO saveGAgeHoursData(SaveDayOfWeekRequestDTO request) {
         DayOfWeekDataResponseDTO response = new DayOfWeekDataResponseDTO();
         GAgeHours obj = new GAgeHours();
-
-        PropertyHelper.copyProperties(request.getgAgeHours(), obj);
         int x = 0;
         if ("T".equals(request.getgAgeHours().getH1())) {
             x++;
+        }else{
+            request.getgAgeHours().setH1("F");
         }
         if ("T".equals(request.getgAgeHours().getH2())) {
             x++;
+        }else{
+            request.getgAgeHours().setH2("F");
         }
         if ("T".equals(request.getgAgeHours().getH3())) {
             x++;
+        }else{
+            request.getgAgeHours().setH3("F");
         }
         if ("T".equals(request.getgAgeHours().getH4())) {
             x++;
+        }else{
+            request.getgAgeHours().setH4("F");
         }
         if ("T".equals(request.getgAgeHours().getH5())) {
             x++;
+        }else{
+            request.getgAgeHours().setH5("F");
         }
         if ("T".equals(request.getgAgeHours().getH6())) {
             x++;
+        }else{
+            request.getgAgeHours().setH6("F");
         }
         if ("T".equals(request.getgAgeHours().getH7())) {
             x++;
+        }else{
+            request.getgAgeHours().setH7("F");
         }
         if ("T".equals(request.getgAgeHours().getH8())) {
             x++;
+        }else{
+            request.getgAgeHours().setH8("F");
         }
         if ("T".equals(request.getgAgeHours().getH9())) {
             x++;
+        }else{
+            request.getgAgeHours().setH9("F");
         }
         if ("T".equals(request.getgAgeHours().getH10())) {
             x++;
+        }else{
+            request.getgAgeHours().setH10("F");
         }
         if ("T".equals(request.getgAgeHours().getH11())) {
             x++;
+        }else{
+            request.getgAgeHours().setH11("F");
         }
         if ("T".equals(request.getgAgeHours().getH12())) {
             x++;
+        }else{
+            request.getgAgeHours().setH12("F");
         }
         if ("T".equals(request.getgAgeHours().getH13())) {
             x++;
+        }else{
+            request.getgAgeHours().setH13("F");
         }
         if ("T".equals(request.getgAgeHours().getH14())) {
             x++;
+        }else{
+            request.getgAgeHours().setH14("F");
         }
         if ("T".equals(request.getgAgeHours().getH15())) {
             x++;
+        }else{
+            request.getgAgeHours().setH15("F");
         }
         if ("T".equals(request.getgAgeHours().getH16())) {
             x++;
+        }else{
+            request.getgAgeHours().setH16("F");
         }
         if ("T".equals(request.getgAgeHours().getH17())) {
             x++;
+        }else{
+            request.getgAgeHours().setH17("F");
         }
         if ("T".equals(request.getgAgeHours().getH18())) {
             x++;
+        }else{
+            request.getgAgeHours().setH18("F");
         }
         if ("T".equals(request.getgAgeHours().getH19())) {
             x++;
+        }else{
+            request.getgAgeHours().setH19("F");
         }
         if ("T".equals(request.getgAgeHours().getH20())) {
             x++;
+        }else{
+            request.getgAgeHours().setH20("F");
         }
         if ("T".equals(request.getgAgeHours().getH21())) {
             x++;
+        }else{
+            request.getgAgeHours().setH21("F");
         }
         if ("T".equals(request.getgAgeHours().getH22())) {
             x++;
+        }else{
+            request.getgAgeHours().setH22("F");
         }
         if ("T".equals(request.getgAgeHours().getH23())) {
             x++;
+        }else{
+            request.getgAgeHours().setH23("F");
         }
         if ("T".equals(request.getgAgeHours().getH24())) {
             x++;
+        }else{
+            request.getgAgeHours().setH24("F");
         }
+        PropertyHelper.copyProperties(request.getgAgeHours(), obj);
         obj.setHrs(new Long(x));
         nonconformanceGeneralDAO.saveGAgeHoursData(obj);
         List<GAgeHours> gAgeHours = nonconformanceGeneralDAO.getDayOfWeekData(request.getBusinessUnit());
