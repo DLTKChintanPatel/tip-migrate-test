@@ -1,3 +1,4 @@
+// LINT_TAG E06CA2D38C681AB36DD7A3771E9A2EFF5643AFB6EF5DD10D6EF5583FED06D7CD
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -1483,5 +1484,5 @@ public class GBusinessUnit  implements java.io.Serializable {
     public void setAllowMassUpdateItemMaster(String allowMassUpdateItemMaster) {
         this.allowMassUpdateItemMaster = allowMassUpdateItemMaster;
     }
-
+    
 }
