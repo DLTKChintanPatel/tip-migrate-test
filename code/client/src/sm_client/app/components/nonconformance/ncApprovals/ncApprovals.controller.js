@@ -1,4 +1,4 @@
-// LINT_TAG 5F6E39D28C6946C1B31F93B773BD1E932E917C9FCD66D9A5889D6D501DCF76C1
+// LINT_TAG E70593D888F333256DDC0119F1F5277C7B595DF2A01721283FC47DE928AD1C66
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -386,10 +386,12 @@ class NcApprovalsController extends NonconformanceController {
                         angular.element('#warningMessNcAppr').modal('show'); 
                     }
                     let reqParams = {
-                        "ncnumber": this.ncRecord.ncnumber,
-                        "loginId": this.userData.loginId,
-                        "businessUnit": this.userData.businessUnit,
-                        "ncsn": this.ncRecord.ncsn,
+                        "ncnumber":       this.ncRecord.ncnumber,
+                        "loginId":        this.userData.loginId,
+                        "businessUnit":   this.userData.businessUnit,
+                        "ncsn":           this.ncRecord.ncsn,
+                        "siteCode":       this.ncRecord.siteCode,
+                        "supplierNumber": this.ncRecord.ncSupplier,
                         "securityGroups": this.userData.securityGroups
                     };
                     this.ncApprovalsService.getNcRecord( reqParams )

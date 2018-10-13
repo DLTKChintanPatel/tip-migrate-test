@@ -2716,7 +2716,12 @@ class AppController extends ComponentController {
                                 "name": "Record Lock",
                                 "url": "app.codemaintenance.recordlock.recordlockquery",
                                 "isVisible": this.userCanViewPage('ACfrmGLockFile326')
-                            }]
+                            },{
+                                "name": "Security Group",
+                                "url": "app.accesscontrol.acsecuritygroup.acsecuritygroupquery",
+                                "isVisible": true
+                            },
+                            ]
                             },
                             {
                             "name": lang.CODE_MAINTENANCE,
@@ -2752,7 +2757,16 @@ class AppController extends ComponentController {
                         }]
                     },
                     {
-                        "menuName": lang.SET_UP
+                        "menuName": lang.SET_UP,
+                        "ul": [
+                            {
+                            "li": [{
+                                "name": lang.BUSINESS_UNIT,
+                                "url": "app.accesscontrol.businessunitsetup.businessunitlist",
+                                "isVisible": this.userCanViewPage('ACfrmAcBum332'),
+                                "accessType": this.userData.menuAccessMap["ACfrmAcBum332"] ? this.userData.menuAccessMap["ACfrmAcBum332"].accessType : "N"
+                            }]
+                        }]
                     }
                 ]
             }

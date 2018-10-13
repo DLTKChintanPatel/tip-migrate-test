@@ -1,4 +1,4 @@
-// LINT_TAG 90D982CE4550946B392D23C8744C73EB36AE9E423B3A6D849EAC94FD1FEDED2F
+// LINT_TAG 7012A297E8BF7E7CB4D3C8C79DF11C37D33D5B4902EBE75FE91856F9104CE196
 'use strict';
 import $log from 'hlog';
 import ncTypeSetupController from '../../ncTypeSetup.controller';
@@ -17,6 +17,8 @@ class ncTypeSetupActivationGeneralController extends ncTypeSetupController {
         this.nmpOptions = ['N','M','P'];
         this.findFormField = "";
         this.manageScreenAccess();
+        this.$stateParams = $stateParams;
+        this.warningOkAction = () => { angular.element('#generalActivationWarningMess').modal('hide'); };
 
         let self = this;
         
@@ -37,6 +39,9 @@ class ncTypeSetupActivationGeneralController extends ncTypeSetupController {
         } );
         //this.setDefaults();
         this.loadData();
+        if(this.$stateParams.focus) {
+            $('#' + this.$stateParams.focus).focus();
+        }
     }
 
     loadData(){
@@ -206,6 +211,25 @@ class ncTypeSetupActivationGeneralController extends ncTypeSetupController {
         if(val == 'T'){
             this.domain.setNcTypeAndEditedType('applyTaskPlanToEntireNc', 'F');
         }
+    }
+
+    ncTypeBlur () {
+        for(let row of this.domain.ncTypeListGridData) {
+            if(row.typeCode === this.domain.ncType.typeCode) {
+                this.warningMessage = this.vari[0].NC_TYPE_EXIST;
+                this.warningOkAction = () => {
+                    angular.element('#generalActivationWarningMess').modal('hide');
+                    setTimeout(() => { $('#ncTypeFld').focus(); }, 500);
+                };
+                angular.element('#generalActivationWarningMess').modal('show');
+            }
+        }
+    }
+
+    preventWarningMessageClickOk () {
+        let action = this.warningOkAction;
+        this.warningOkAction = () => { angular.element('#generalActivationWarningMess').modal('hide'); };
+        action();
     }
 
     cleanup ( eventType, event ) {

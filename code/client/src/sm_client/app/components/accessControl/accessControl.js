@@ -11,13 +11,17 @@ import accessControlComponent from './accessControl.component';
 import accessControlDomain from './accessControl.domain';
 import loginId from './loginId/loginId';
 import menuItemAccess from './menuItemAccess/menuItemAccess';
+import businessUnitSetup from './businessUnitSetup/businessUnitSetup';
+import acSecurityGroup from './acAdministration/acGeneral/acSecurityGroup/acSecurityGroup'
 import 'angular-ui-sortable';
 
 let accessControl = angular.module('app.accessControl', [
         'ui.router',
         'ui.bootstrap',
         loginId.name,
-        menuItemAccess.name
+        menuItemAccess.name,
+        businessUnitSetup.name
+        acSecurityGroup.name,
 ])
     .config(($stateProvider, $urlRouterProvider) => {
         $urlRouterProvider.otherwise('/');

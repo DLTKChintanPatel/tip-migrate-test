@@ -1,4 +1,4 @@
-// LINT_TAG 5F2052DC9F1A5F889F443C8F98FCEFED321C36AD31E4BD32006E1F584E418747
+// LINT_TAG D8CE482E70346F4F5A9FBDAF08E810574CCCC9E1AA099540998A99EEA012A4B7
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -181,7 +181,7 @@ class WorkOrderController extends MasterDataController {
                 isNew: this.domain.newRecord,
                 specificRoutingInit : this.specificRoutingInit,
                 skipSpecificRouting: this.skipSpecificRouting,
-                workOrderRecord: this.workOrderData,
+                workOrderRecord: this.convertDatesForServer(this.workOrderData),
                 woOperationStepsList : this.opStepListGridDataS
             }
             var self = this;
@@ -204,23 +204,34 @@ class WorkOrderController extends MasterDataController {
                         angular.element('#warningMessWorkOrder').modal('show');
                     }
                 } else {
-                    this.isDataLoading = true;
-                    if (self.domain.newRecord == true) {
-                        self.domain.currentGridResults.push(data.data.workOrder);
-                        self.domain.currentWoRecordIndex = (self.domain.currentGridResults.length - 1);
-                        self.domain.selectedListRow = data.data.workOrder;
-                    } else {
-                        self.domain.currentGridResults[self.domain.currentWoRecordIndex] = data.data.workOrder;
-                        self.domain.selectedListRow = data.data.workOrder;
-                    }
-                    this.workOrderData = angular.copy(this.domain.selectedListRow);
-                    this.convertDates(this.workOrderData);
-                    this.opStepListGridData = data.data.woOperationStepsList
-                    self.domain.newRecord = false;
-                    self.domain.recordEdited = false;
-                    self.skipSpecificRouting = true;
-                    self.specificRoutingInit = false;
-                    setTimeout(() => { this.isDataLoading = false; }, 600);
+                    let params1 = {
+                        businessUnit: this.userData.businessUnit,
+                        workOrder: this.workOrderData.workOrder
+                    };
+                    this.workOrderService.getWorkOrder(params1).then(data1 => {
+                        if(data1.message) {
+                            this.warningMessage = this.vari[0][data1.message] ? this.vari[0][data1.message] : data1.message;
+                            angular.element('#warningMessWorkOrder').modal('show');
+                        } else {
+                            this.isDataLoading = true;
+                            if (self.domain.newRecord == true) {
+                                self.domain.currentGridResults.push(data1.workOrder);
+                                self.domain.currentWoRecordIndex = (self.domain.currentGridResults.length - 1);
+                                self.domain.selectedListRow = data1.workOrder;
+                            } else {
+                                self.domain.currentGridResults[self.domain.currentWoRecordIndex] = data1.workOrder;
+                                self.domain.selectedListRow = data1.workOrder;
+                            }
+                            this.workOrderData = angular.copy(this.domain.selectedListRow);
+                            this.convertDates(this.workOrderData);
+                            this.opStepListGridData = data.data.woOperationStepsList
+                            self.domain.newRecord = false;
+                            self.domain.recordEdited = false;
+                            self.skipSpecificRouting = true;
+                            self.specificRoutingInit = false;
+                            setTimeout(() => { this.isDataLoading = false; }, 600);
+                        }
+                    });
                 }
             });
         }
@@ -507,6 +518,29 @@ class WorkOrderController extends MasterDataController {
         if ( elem.hostLastImportDate ) {
             elem.hostLastImportDate = new Date(elem.hostLastImportDate);
         }
+    }
+
+    convertDatesForServer( elem ) {
+        let newElem = angular.copy(elem);
+        if ( newElem.adddate ) {
+            newElem.adddate = this.dateToFrmtDate(newElem.adddate);
+        }
+        if ( newElem.jobdate ) {
+            newElem.jobdate = this.dateToFrmtDate(newElem.jobdate);
+        }
+        if ( newElem.schCompleteDate ) {
+            newElem.schCompleteDate = this.dateToFrmtDate(newElem.schCompleteDate);
+        }
+        if ( newElem.configEffDate ) {
+            newElem.configEffDate = this.dateToFrmtDate(newElem.configEffDate);
+        }
+        if ( newElem.dateModifiedRouting ) {
+            newElem.dateModifiedRouting = this.dateToFrmtDate(newElem.dateModifiedRouting);
+        }
+        if ( newElem.hostLastImportDate ) {
+            newElem.hostLastImportDate = this.dateToFrmtDate(newElem.hostLastImportDate);
+        }
+        return newElem;
     }
 
     convertDate(){

@@ -1,4 +1,4 @@
-// LINT_TAG F92D3C909A68FCEC54AA3D3651EEB0A5EC0F3B6196CFEBB248A63C65F0DC23C9
+// LINT_TAG 5EFB50F811BB86CB492566B304A0C751440345AD4446DA6D32D31C92585FAB04
 'use strict';
 import $log from 'hlog';
 import projectToNcrApprovalRelationController from '../projectToNcrApprovalRelation.controller';
@@ -352,15 +352,16 @@ class projectToNcrApprovalRelationResultController extends projectToNcrApprovalR
             "ncProject": null
         };
         for (var i = 0; i < data.length; i++) {
-            if(data[i].loginid){
+            if(data[i].loginId ? data[i].loginId : data[i].loginid){
                 var exists = false;
+                let loginId = data[i].loginId ? data[i].loginId : data[i].loginid
                 for (var j = 0; j < this.projectToNcrApprovalRelationGridData.length; j++) {
                     exists = false;
     
-                    if (!this.multiSelectLoginIdFindForm && this.gridDataCopyBeforeInserting[j].loginid && (this.gridDataCopyBeforeInserting[j].loginid == data[i].loginid)) {
+                    if (!this.multiSelectLoginIdFindForm && this.gridDataCopyBeforeInserting[j].loginid && (this.gridDataCopyBeforeInserting[j].loginid == loginId)) {
                         exists = true;
                         break;
-                    } else if (this.multiSelectLoginIdFindForm && this.projectToNcrApprovalRelationGridData[j].loginid == data[i].loginid) {
+                    } else if (this.multiSelectLoginIdFindForm && this.projectToNcrApprovalRelationGridData[j].loginid == loginId) {
                         exists = true;
                         break;
                     }
@@ -370,7 +371,7 @@ class projectToNcrApprovalRelationResultController extends projectToNcrApprovalR
                     var ProjectNcrApprovalRel = {
                         "ncProLogPk": 0,
                         "ncProject": this.domain.selectedProject.project,
-                        "loginid": data[i].loginId ? data[i].loginId : data[i].loginid,
+                        "loginid": loginId,
                         "whoModified": this.userData.loginId,
                         "dateModified": this.getCurrentDate(),
                         "businessUnit": this.userData.businessUnit,
