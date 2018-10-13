@@ -1,4 +1,4 @@
-// LINT_TAG 419B2D025BFFAFD8A02C80495F511050AAAF79CEA9D33CE0B94DAD9B6BEAC6B9
+// LINT_TAG 7012A297E8BF7E7CB4D3C8C79DF11C37D33D5B4902EBE75FE91856F9104CE196
 'use strict';
 import $log from 'hlog';
 import ncTypeSetupController from '../../ncTypeSetup.controller';
@@ -18,6 +18,7 @@ class ncTypeSetupActivationGeneralController extends ncTypeSetupController {
         this.findFormField = "";
         this.manageScreenAccess();
         this.$stateParams = $stateParams;
+        this.warningOkAction = () => { angular.element('#generalActivationWarningMess').modal('hide'); };
 
         let self = this;
         
@@ -210,6 +211,25 @@ class ncTypeSetupActivationGeneralController extends ncTypeSetupController {
         if(val == 'T'){
             this.domain.setNcTypeAndEditedType('applyTaskPlanToEntireNc', 'F');
         }
+    }
+
+    ncTypeBlur () {
+        for(let row of this.domain.ncTypeListGridData) {
+            if(row.typeCode === this.domain.ncType.typeCode) {
+                this.warningMessage = this.vari[0].NC_TYPE_EXIST;
+                this.warningOkAction = () => {
+                    angular.element('#generalActivationWarningMess').modal('hide');
+                    setTimeout(() => { $('#ncTypeFld').focus(); }, 500);
+                };
+                angular.element('#generalActivationWarningMess').modal('show');
+            }
+        }
+    }
+
+    preventWarningMessageClickOk () {
+        let action = this.warningOkAction;
+        this.warningOkAction = () => { angular.element('#generalActivationWarningMess').modal('hide'); };
+        action();
     }
 
     cleanup ( eventType, event ) {
