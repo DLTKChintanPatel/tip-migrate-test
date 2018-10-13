@@ -1,4 +1,4 @@
-// LINT_TAG 75C00AFC6830EC32DC20D855DE47D789A5D41DA2D7F527CC84C461E88093F07D
+// LINT_TAG D6D1F8E77A915F26194E323CDE76DCB5D882CA4957F3F4741A9ACFA9A8DAAA1F
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -8,6 +8,7 @@ import businessUnitSetupDomain from './businessUnitSetup.domain';
 import businessUnitSetupService from './businessUnitSetup.svc';
 import businessUnitList from './businessUnitList/businessUnitList';
 import businessUnitSetupDetails from './businessUnitSetupDetails/businessUnitSetupDetails';
+import businessUnitActivation from './businessUnitActivation/businessUnitActivation';
 import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
@@ -19,7 +20,8 @@ let businessUnitSetup = angular.module('app.accesscontrol.businessunitsetup', [
         'ui.router',
         'ui.bootstrap',
         businessUnitList.name,
-        businessUnitSetupDetails.name
+        businessUnitSetupDetails.name,
+        businessUnitActivation.name
     ])
     .config(($stateProvider, $urlRouterProvider) => {
         $urlRouterProvider.otherwise('/');
