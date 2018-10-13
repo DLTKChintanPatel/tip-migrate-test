@@ -2152,6 +2152,10 @@ class DataService {
         return this.doPut('nc/getNcVoidData', params);
     }
 
+    voidNonconformance(params) {
+        return this.doPut('nc/voidNonconformance', params);
+    }
+
     // DEMO FOR CREE
     createNcFromCreateNcForm ( params ) {
         return this.doPut( 'nc/createNcForViaCreateForm', params );

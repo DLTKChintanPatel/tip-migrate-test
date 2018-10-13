@@ -4,8 +4,8 @@ import 'angular-ui-router';
 import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
-import * as dx from 'DevExpress';
-import Grid from '../../grid/grid';
+// import * as dx from 'DevExpress';
+// import Grid from '../../grid/grid';
 import ncVoidFormComponent from './ncVoidForm.component';
 import ncVoidFormService from './ncVoidForm.svc';
 

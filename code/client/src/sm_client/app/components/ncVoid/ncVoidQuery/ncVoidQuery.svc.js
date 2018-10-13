@@ -6,7 +6,7 @@ class NcVoidQueryService {
     }
 
     runQuery(params) {
-        return this.dataService.getNcVoidList(request).then(result => result.data);
+        return this.dataService.getNcVoidList(params).then(result => result.data);
     }
 
     static factory ( dataService ) {

@@ -4,19 +4,18 @@ import 'angular-ui';
 import 'angular-ui-router';
 import ncVoidComponent from './ncVoid.component';
 import ncVoidService from './ncVoid.svc';
+import ncVoidDomain from './ncVoid.domain';
 import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
-import * as dx from 'DevExpress';
+// import * as dx from 'DevExpress';
 import ncVoidQuery from './ncVoidQuery/ncVoidQuery';
 import ncVoidList from './ncVoidList/ncVoidList';
 import ncVoidForm from './ncVoidForm/ncVoidForm';
-import ncVoidDomain from './ncVoid.domain';
 import 'angular-ui-sortable';
 
 let ncVoid = angular.module('app.ncvoid', [
-    'ui.router',
-    'ui.bootstrap',
+    'ui.router', 'ngSanitize', 'ui.bootstrap', 'app.common',
     ncVoidQuery.name,
     ncVoidList.name,
     ncVoidForm.name

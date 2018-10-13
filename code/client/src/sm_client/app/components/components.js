@@ -20,6 +20,7 @@ import './nonconformance/ncadministration/ncGeneral/ncEscalation/ncEscalation';
 import './nonconformance/ncadministration/ncTypeSetup/ncTypeSetup';
 import './nonconformance/ncadministration/ncProcessReportType/ncProcessReportType';
 import './nonconformance/ncadministration/ncReports/ncReports';
+import './ncvoid/ncvoid';
 import './transfer/transfer';
 import './dashboard/dashboard';
 import './auditprocess/auditprocess';
@@ -63,6 +64,7 @@ import 'angularjs-dropdown-multiselect';
 
 export default angular.module( 'app.components', [
     'app.nonconformance',
+    'app.ncvoid',
     'app.nctypesetup',
     'app.contracttolocationrelation',
     'app.contracttoprogramrelation',

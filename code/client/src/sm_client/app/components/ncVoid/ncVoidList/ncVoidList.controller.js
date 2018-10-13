@@ -88,7 +88,7 @@ class NcVoidListController extends NcVoidController {
         angular.element('#warningMessNcVoidList').modal('hide');
     }
 
-    navToFormViewTab(e) {
+    navToFormViewTab() {
         this.navigateToPage("ncvoidform", null, false);
     }
 }

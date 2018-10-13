@@ -6,6 +6,10 @@ class NcVoidDomain {
     constructor () {
         NCV.set( this, {} );
         $log.info("NcVoidDomain");
+
+        this.voidGridData = [];
+        this.currentVoidRecord = {};
+        this.currentVoidIndex = -1;
         
     }
 
