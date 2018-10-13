@@ -3187,7 +3187,7 @@ WARN_RISK_ASSESSMENT_LEVEL_REQUIRED = Risk Assessment Level required and found e
 WAS_ASSIGNED_STATUS = Was Assigned Status
 WCA = Waiting Corrective Action
 WCA_APP = WCA
-WCL = Waiting Close
+WCL = Waiting Closure
 WCL_APP = WCL
 WD = Waiting Disposition
 WEIGHT = Weight
@@ -4177,7 +4177,7 @@ SELECT_ONLY_ONE = Select Only One
 NCTYPE_SPLIT_NC_WITH_TASK_PLAN = When splitting an NC with a Task Plan
 NCTYPE_SPLIT_NC_WITH_TASK_PLAN_K = Keep the original NC open with no warning about Task Plan integration
 NCTYPE_SPLIT_NC_WITH_TASK_PLAN_P = Prompt the user with an option to migrate the Task Plan to Split NCs
-NCTYPE_SPLIT_NC_WITH_TASK_PLAN_A = Auto copy the Task Plan to each new Split NC record to give message
+NCTYPE_SPLIT_NC_WITH_TASK_PLAN_A = Auto copy the Task Plan to each new Split NC record and give message
 NCTYPE_ENABLE_APPROVAL_RELATION = Activate Additional NC Type to Approval Relation by Location Code
 APPLIES_TO_DM = Applies to DM
 APPLIES_TO_GT = Applies to GT
@@ -5501,5 +5501,6 @@ NUMBER_CAUSE = Number of Cause/CA
 NUMBER_DISPOSITION = Number of Disposition
 NUMBER_APPROVAL = Number of Approvals
 NUMBER_CLOSURE = Number of Closures
+ASSIGNEE = Assignee
 
 
