@@ -5214,7 +5214,7 @@ public class NonconformanceService {
             long mtsn = memosDAO.updateMemo("NC", req.getVoidComment(), req.getBusinessUnit(), 0L);
 
             // create new aging record.
-            agingDAO.saveAgingInfo("NC", req.getNcsn(), last.getBeforeStat(), "VD", last.getAfterResp(),
+            agingDAO.saveAgingInfo("NC", req.getNcsn(), last.getAfterStat(), "VD", last.getAfterResp(),
                     last.getAfterDept(), last.getRevision(), userInfo.getLoginId(), req.getBusinessUnit(),
                     now, last.getActionDate(), mtsn, delay, session);
 

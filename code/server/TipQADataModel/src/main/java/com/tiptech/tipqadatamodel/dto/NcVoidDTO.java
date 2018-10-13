@@ -30,7 +30,7 @@ public class NcVoidDTO extends RequestDTO {
     private String workOrder;
     private String ncRecNum;
     private String ncPo;
-    private String ncLn;
+    private Long ncLn;
     private String ncSupplier;
     private String ncSupPn;
     private String ncPn;
@@ -132,11 +132,11 @@ public class NcVoidDTO extends RequestDTO {
         this.ncPo = ncPo;
     }
 
-    public String getNcLn() {
+    public Long getNcLn() {
         return ncLn;
     }
 
-    public void setNcLn(String ncLn) {
+    public void setNcLn(Long ncLn) {
         this.ncLn = ncLn;
     }
 
