@@ -1,16 +1,21 @@
+// LINT_TAG B86215F51D368F72F3814C23C44F2A882C22282F060E93142813D014B0174B0F
 'use strict';
 import $log from 'hlog';
+import lodash from 'lodash';
 import ComponentController from '../components.controller';
+import GridController from '../grid/grid.controller';
 
 class NcVoidController extends ComponentController {
-    constructor(name, dataService, ncvoiddomain, ncvoidservice, $state, $stateParams, $q, $scope, $compile, $timeout) {
+    constructor(name, dataService, ncvoiddomain, ncvoidservice, $state, $stateParams, $q, $scope, $timeout) {
         super(name, dataService, $state, $q, $scope);
-        $log.info("NcVoidController");
         this.domain = ncvoiddomain;
+        this.$state = $state;
+        this.ncvoidservice = ncvoidservice;
         this.dataService = dataService;
+        this.userData = this.dataService.getUser().getUserData();
+        this.Scope = $scope;
         this.vari = this.dataService.returnLanguage();
 
-        this.userData = this.dataService.getUser().getUserData();
         if (this.userData && this.userData.menuAccessMap && this.userData.menuAccessMap.NCfrmNcVoid199) {
             let access = this.userData.menuAccessMap.NCfrmNcVoid199.accessType;
             if (access == 'E') {
@@ -31,7 +36,7 @@ class NcVoidController extends ComponentController {
         }
 
         $scope.$on('tip:logout', (event) => {
-            $log.info("NcVoidControllerr tip:logout", event);
+            $log.info("NcVoidController tip:logout", event);
             this.removeOrAddListeners(false);
             var doLogout = this.cleanup("tip:logout");
             if ( angular.isUndefined(doLogout) ) {
@@ -46,8 +51,7 @@ class NcVoidController extends ComponentController {
     }
 
     navigateToPage(pageName, params, reloadPage) {
-        let pagePath = this.$state.current.name;
-        pagePath = 'app.ncvoid.' + pageName;
+        let pagePath = 'app.ncvoid.' + pageName;
         if (reloadPage) {
             this.$state.go(pagePath, params, { "reload": true });
         } else {
@@ -86,8 +90,5 @@ class NcVoidController extends ComponentController {
         this.domain.currentVoidRecord = this.domain.voidGridData[this.domain.currentVoidIndex];
         this.scope.$broadcast('NC_VOID_CHANGED');
     }
-
-
 }
-
 export default NcVoidController;
