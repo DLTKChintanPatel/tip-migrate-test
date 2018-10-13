@@ -2,13 +2,13 @@
 <div class="white-bk">
     <div class="row margin-btn-rows">
         <div class="col-md-1 col-sm-2">
-            <label >{{vm.vari[0].BUSINESS_UNIT}}</label>
+            <label style="float:right">{{vm.vari[0].BUSINESS_UNIT}}</label>
         </div>
         <div class="col-md-1 col-sm-3">
             <input type="text" ng-model="vm.domain.currentBuRecord.businessUnit" class="form-control" readonly>
         </div>
         <div class="col-md-1 col-sm-2">
-            <label >{{vm.vari[0].REVISION}}</label>
+            <label style="float:right">{{vm.vari[0].REVISION}}</label>
         </div>
         <div class="col-md-1 col-sm-2">
             <input type="text" ng-model="vm.domain.currentBuRecord.businessUnitRev" class="form-control" readonly>
@@ -32,8 +32,13 @@
                     {{vm.vari[0].BU_ACTIVATION}}
                 </a>
         </li>
+        <li id="buIntegration" role="presentation" ui-sref-active="active">
+            <a id="tab_2" ng-attr-title="{{vm.vari[0].INTEGRATION}}" class="inner_tab wrap-lablel" style="width:160px;height:40px;" ui-sref="app.accesscontrol.businessunitsetup.businessunitintegration">
+                    {{vm.vari[0].INTEGRATION}}
+                </a>
+        </li>
         <li id="buSetup" role="presentation" ui-sref-active="active">
-            <a id="tab_1" ng-attr-title="{{vm.vari[0].BU_SETUP}}" class="inner_tab wrap-lablel" style="width:180px;height:40px;" ui-sref="app.accesscontrol.businessunitsetup.businessunitsetupdetails">
+            <a id="tab_3" ng-attr-title="{{vm.vari[0].BU_SETUP}}" class="inner_tab wrap-lablel" style="width:180px;height:40px;" ui-sref="app.accesscontrol.businessunitsetup.businessunitsetupdetails">
                     {{vm.vari[0].BU_SETUP}}
                 </a>
         </li>

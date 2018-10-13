@@ -1,4 +1,4 @@
-// LINT_TAG 2E8FE4BA7151F8D75A0F0CCE255799A92142DAEEF82B941802D644741E6CC96E
+// LINT_TAG 656BAFBDB839BB2603C8673818A16E9B7A4A9AA15ED033A0B3268B4F77EB4610
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -21,7 +21,7 @@ let accessControl = angular.module('app.accessControl', [
         loginId.name,
         menuItemAccess.name,
         businessUnitSetup.name,
-        acSecurityGroup.name
+        acSecurityGroup.name,
 ])
     .config(($stateProvider, $urlRouterProvider) => {
         $urlRouterProvider.otherwise('/');
