@@ -67,6 +67,74 @@
             </fieldset>
         </div>
     </div>
+    <div class="row margin-btn-rows">
+        <div class="col-md-8 col-sm-12">
+            <fieldset class="scheduler-border">
+                <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].HOME_SCREEN_COMMENTS}}">{{vm.vari[0].HOME_SCREEN_COMMENTS}}</legend>
+                <div id="homeScreenComments" ng-model="vm.commentsText" contenteditable="true" class="form-control input-md" style="overflow:auto;resize:both;height:200px"></div>
+                <attachmentbar class="dropdown" settings="vm.homeScreenCommentsAttachSettings" ></attachmentbar>
+            </fieldset>
+        </div>
+    </div>
+    <div class="row margin-btn-rows">
+        <div class="col-md-6 col-sm-12">
+            <fieldset class="scheduler-border">
+                <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].REGISTRATION}}">{{vm.vari[0].REGISTRATION}}</legend>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-4 col-sm-3 col-xs-6">
+                        <label style="float:right">{{vm.vari[0].LICENSE_REGISTRATION}}</label>
+                    </div>
+                    <div class="col-md-8 col-sm-7 col-xs-6">
+                        <input type="input" class="form-control" ng-disabled="true"/>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-4 col-sm-3 col-xs-6">
+                        <label style="float:right">{{vm.vari[0].NUMBER_OF_USERS}}</label>
+                    </div>
+                    <div class="col-md-2 col-sm-2 col-xs-6">
+                        <input type="input" class="form-control" ng-disabled="true"  />
+                    </div>
+                    <div class="col-md-4 col-sm-3  col-xs-6">
+                        <label style="float:right">{{vm.vari[0].PORTAL_LICENSE}}</label>
+                    </div>
+                    <div class="col-md-2 col-sm-2  col-xs-6">
+                        <input type="input" class="form-control" ng-disabled="true"  />
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-4 col-sm-3 col-xs-6">
+                        <label style="float:right">{{vm.vari[0].LICENSE_EXPIRATION_DATE}}</label>
+                    </div>
+                    <div class="col-md-2 col-sm-2 col-xs-6">
+                        <input type="input" class="form-control" ng-disabled="true"  />
+                    </div>
+                    <div class="col-md-4 col-sm-3  col-xs-6">
+                        <label style="float:right">{{vm.vari[0].SHOP_FLOOR_LICESNCE}}</label>
+                    </div>
+                    <div class="col-md-2 col-sm-2  col-xs-6">
+                        <input type="input" class="form-control" ng-disabled="true"  />
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-offset-4 col-md-6 col-sm-6 col-xs-6">
+                        <label style="float:right">{{vm.vari[0].SHOP_FLOOR_TBALET}}</label>
+                    </div>
+                    <div class="col-md-2 col-sm-6 col-xs-6">
+                        <input type="input" class="form-control" ng-disabled="true" />
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-offset-4 col-md-6 col-sm-6 col-xs-6">
+                        <label style="float:right">{{vm.vari[0].SQM_LICENSED_SUPPLIERS}}</label>
+                    </div>
+                    <div class="col-md-2 col-sm-6 col-xs-6">
+                        <input type="input" class="form-control" ng-disabled="true" />
+                    </div>
+                </div>
+            </fieldset>
+        </div>
+    </div>
 </div>
 
 <!-- Warning Modal -->
