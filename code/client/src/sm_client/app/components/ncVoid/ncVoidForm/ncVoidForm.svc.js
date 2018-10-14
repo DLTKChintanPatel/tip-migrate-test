@@ -1,7 +1,8 @@
 'use strict';
+import $log from 'hlog';
 
-class NcVoidFormService {
-    constructor ( dataService ) {
+class ncVoidFormService {
+    constructor (dataService) {
         this.dataService = dataService;
     }
 
@@ -9,11 +10,10 @@ class NcVoidFormService {
         return this.dataService.voidNonconformance(params).then(result => result.data);
     }
 
-    static factory ( dataService ) {
-        // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
-        return new NcVoidFormService( dataService );
+    static factory (dataService) {
+        return new ncVoidFormService(dataService);
     }
 }
 
-NcVoidFormService.factory.$inject = [ 'dataService' ];
-export default NcVoidFormService;
+ncVoidFormService.factory.$inject = ['dataService'];
+export default ncVoidFormService;
