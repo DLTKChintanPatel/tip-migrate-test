@@ -1,4 +1,4 @@
-// LINT_TAG E786F2E61A2BB630980D61A54E836206005B80881796BA8ED5B617821A1D815C
+// LINT_TAG 80F3C972E6E2B8D6E6B2EE1BC22E33BE749F372025C8AC1037D3545BB31745D3
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -1351,7 +1351,7 @@ class ncDispositionController extends NonconformanceController {
             }
         }
         let lineQty = nclineQty - lineQtyTemp;
-        return lineQty;
+        return ((lineQty >= 0) ? lineQty : 0);
     }
 
     getNcLineForInsertingLine ( letter ) {
