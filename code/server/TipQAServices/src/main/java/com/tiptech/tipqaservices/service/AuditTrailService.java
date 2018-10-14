@@ -1,4 +1,4 @@
-// LINT_TAG ADFBE699E4CA857E2367DA2D48E975C2C0B780A67698CFF67E26AAF528BE8003
+// LINT_TAG 7F781A0CCDC0FF67CA0DC0945E54FD096C4A5F5E8AE8783B71196256E670376E
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AuditTrailDAO;
@@ -155,7 +155,7 @@ public class AuditTrailService {
             String fieldName = null;
             for (Field field : allFields) {
                 fieldName = field.getName();
-                if (fieldName != null && !fieldName.endsWith("_PK")) {
+                if (fieldName != null && !fieldName.toUpperCase().endsWith("PK")) {
                     AuditTrailColumnDTO dataField = new AuditTrailColumnDTO();
                     dataField.setDataField(field.getName());
                     columnNames.add(dataField);

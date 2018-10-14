@@ -1,3 +1,4 @@
+// LINT_TAG 706323CD7433270FF6BB96A6E345E85E0D09CCFF4C200E37B88789CFE5B56760
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -30,7 +31,7 @@ public class NcVoidDTO extends RequestDTO {
     private String workOrder;
     private String ncRecNum;
     private String ncPo;
-    private String ncLn;
+    private Long ncLn;
     private String ncSupplier;
     private String ncSupPn;
     private String ncPn;
@@ -132,11 +133,11 @@ public class NcVoidDTO extends RequestDTO {
         this.ncPo = ncPo;
     }
 
-    public String getNcLn() {
+    public Long getNcLn() {
         return ncLn;
     }
 
-    public void setNcLn(String ncLn) {
+    public void setNcLn(Long ncLn) {
         this.ncLn = ncLn;
     }
 

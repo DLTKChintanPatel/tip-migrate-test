@@ -1,4 +1,4 @@
-// LINT_TAG 47E7534B4A71306E46937C2A1227E33C4444182122CA4F3290C51B2C3FEB6766
+// LINT_TAG ED373A14B2C60D683CC660340808AB93AB48FF61531B8BAE1DE775A340115D2B
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -5214,7 +5214,7 @@ public class NonconformanceService {
             long mtsn = memosDAO.updateMemo("NC", req.getVoidComment(), req.getBusinessUnit(), 0L);
 
             // create new aging record.
-            agingDAO.saveAgingInfo("NC", req.getNcsn(), last.getBeforeStat(), "VD", last.getAfterResp(),
+            agingDAO.saveAgingInfo("NC", req.getNcsn(), last.getAfterStat(), "VD", last.getAfterResp(),
                     last.getAfterDept(), last.getRevision(), userInfo.getLoginId(), req.getBusinessUnit(),
                     now, last.getActionDate(), mtsn, delay, session);
 

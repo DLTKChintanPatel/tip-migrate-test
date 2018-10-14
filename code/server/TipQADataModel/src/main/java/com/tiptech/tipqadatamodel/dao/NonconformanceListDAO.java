@@ -1,4 +1,4 @@
-// LINT_TAG ECC6CFA3FD4DABC4DDF820BA652B55CBF79F5C029191A00F84EF12DB0FDDC0BA
+// LINT_TAG 54116662DD9A0EA37797F8F376638B063ED2AD3E5C48EC4FC221741F8F954198
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
@@ -797,7 +797,9 @@ public class NonconformanceListDAO extends BaseDAO {
             dto.setWorkOrder((String)item[6]);
             dto.setNcRecNum((String)item[7]);
             dto.setNcPo((String)item[8]);
-            dto.setNcLn((String)item[9]);
+            if (item[9] != null ) {
+                dto.setNcLn(((BigDecimal)item[9]).longValue());
+            }
             dto.setNcSupplier((String)item[10]);
             dto.setNcSupPn((String)item[11]);
             dto.setNcInspector((String)item[12]);
@@ -808,11 +810,11 @@ public class NonconformanceListDAO extends BaseDAO {
             dto.setNcFailChain((String)item[15]);
             dto.setNcReferenceDoc((String)item[16]);
             dto.setNcPn((String)item[17]);
-            dto.setCntLine(((BigDecimal)item[18]).longValue());
-            dto.setCntCause(((BigDecimal)item[19]).longValue());
-            dto.setCntDisp(((BigDecimal)item[20]).longValue());
-            dto.setCntAppr(((BigDecimal)item[21]).longValue());
-            dto.setCntClose(((BigDecimal)item[22]).longValue());
+            dto.setCntLine(((Number)item[18]).longValue());
+            dto.setCntCause(((Number)item[19]).longValue());
+            dto.setCntDisp(((Number)item[20]).longValue());
+            dto.setCntAppr(((Number)item[21]).longValue());
+            dto.setCntClose(((Number)item[22]).longValue());
             
             List<CustomDataDTO> addFields = new ArrayList<>();
             if ( selects.size() > 0 ) {

@@ -1,4 +1,4 @@
-// LINT_TAG CE0A4CF8A64D9CE9B609ED496E9ED032080A10CBEE20742240996AC63FBFDA26
+// LINT_TAG F0760262B7FE0A8ADB7A9782E23E554EFADE558BD8B3CF6544734198D884B9D8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,6 +8,9 @@
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.SecurityGroupFindFormRequestDTO;
+import com.tiptech.tipqaservices.dto.SecGrpToApprRelListRequestDTO;
+import com.tiptech.tipqaservices.dto.SecGrpToApprRelListResponseDTO;
+import com.tiptech.tipqaservices.dto.SecGrpToApprRelSaveReqestDTO;
 import com.tiptech.tipqaservices.dto.SecurityGroupQueryResponseDTO;
 import com.tiptech.tipqaservices.dto.SecurityGroupSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.SecurityGroupSaveResponseDTO;
@@ -54,6 +57,36 @@ public class SecurityGroupController {
         } catch ( Exception e ) {
             logger.error( e.getMessage(), e );
             response = new SecurityGroupSaveResponseDTO();
+            response.setMessage( "Service failed due to unexpected exception." + e.getMessage() );
+        }
+        return response;
+    }
+    
+    @RequestMapping( value = "securityGroup/apprGrpRel/list", method = RequestMethod.PUT )
+    public @ResponseBody SecGrpToApprRelListResponseDTO getSecGrpToApprRelList(@RequestBody SecGrpToApprRelListRequestDTO req){
+        SecGrpToApprRelListResponseDTO response = new SecGrpToApprRelListResponseDTO();
+        try {
+            if (req != null && req.validate()) {
+                response = securityGroupService.getSecToApprRelList( req );
+            }
+        } catch ( Exception e ) {
+            logger.error( e.getMessage(), e );
+            response = new SecGrpToApprRelListResponseDTO();
+            response.setMessage( "Service failed due to unexpected exception." + e.getMessage() );
+        }
+        return response;
+    }
+    
+    @RequestMapping( value = "securityGroup/apprGrpRel/update", method = RequestMethod.PUT )
+    public @ResponseBody SecGrpToApprRelListResponseDTO getSecGrpToApprRelUpdate(@RequestBody SecGrpToApprRelSaveReqestDTO req){
+        SecGrpToApprRelListResponseDTO response = new SecGrpToApprRelListResponseDTO();
+        try {
+            if (req != null && req.validate()) {
+                response = securityGroupService.saveUpdateSecToApprRel( req );
+            }
+        } catch ( Exception e ) {
+            logger.error( e.getMessage(), e );
+            response = new SecGrpToApprRelListResponseDTO();
             response.setMessage( "Service failed due to unexpected exception." + e.getMessage() );
         }
         return response;
