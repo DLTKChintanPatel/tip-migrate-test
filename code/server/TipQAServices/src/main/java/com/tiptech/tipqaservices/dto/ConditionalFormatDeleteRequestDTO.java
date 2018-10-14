@@ -1,5 +1,7 @@
+// LINT_TAG B50CF8DD53699FB51EE51DD8BAD97C5E56E64A9D54B7F5E45BDE8D9926F1238E
 package com.tiptech.tipqaservices.dto;
 
+import com.tiptech.tipqadatamodel.dto.RequestDTO;
 import org.apache.commons.lang3.StringUtils;
 /**
  *

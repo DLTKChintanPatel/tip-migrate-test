@@ -1,4 +1,4 @@
-// LINT_TAG 9ABA2EC33014DD66A1B4CBC9F4888DAA7A0BC5A91AF1FEF22EC6B02D4D270BF8
+// LINT_TAG 7A251E026464CA6DDD8AFDF8DBF9ADA0A1E582822C29E18C0436596A036386B1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -167,6 +167,8 @@ public class BusinessUnitDTO{
      private String ipCreateOutboundOnUpdate;  //34241/34161     
      private String usePickListCreateConfig;
      private String allowMassUpdateItemMaster;
+     // Non db field for tree list AC
+     private String parentId;
 
     public long getGBusinessUnitPk() {
         return GBusinessUnitPk;
@@ -1346,6 +1348,14 @@ public class BusinessUnitDTO{
 
     public void setAllowMassUpdateItemMaster(String allowMassUpdateItemMaster) {
         this.allowMassUpdateItemMaster = allowMassUpdateItemMaster;
+    }
+
+    public String getParentId() {
+        return parentId;
+    }
+
+    public void setParentId(String parentId) {
+        this.parentId = parentId;
     }
     
     

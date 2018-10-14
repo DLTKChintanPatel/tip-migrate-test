@@ -1,5 +1,7 @@
+// LINT_TAG F12FAC64B88EAE1B4DE7317E7AB4F12AED7B3CDC6B3A37B3D4CA7626AEAF51F9
 package com.tiptech.tipqaservices.dto;
 
+import com.tiptech.tipqadatamodel.dto.RequestDTO;
 import org.apache.commons.lang3.StringUtils;
 
 /**
