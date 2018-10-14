@@ -5555,3 +5555,7 @@ STARTING_UPDATE_TAG = Starting Update Tag
 ENDING_UPDATE_TAG = Ending Update Tag
 ALLOW_COMMENT_SEARCH = Allow Comment Search
 ACTION_TIME_CHARGING_DATA_COLLECTION = Active Time (Labor) Charging Data Collection
+SECURITY_VIEW = Security View
+ALLOW_SECURITY_GROUP_TO_USE_THE_FIND_PART_NUMBER_FUNCTION = Allow Security Group to Use the Part Number Function
+ALLOW_SECURITY_GROUP_TO_USE_THE_FIND_PROCESS_CODE_FUNCTION = Allow Security Group to Use the Process Code Function
+APPROVAL_GROUP_RELATION = Approval Group Relation
