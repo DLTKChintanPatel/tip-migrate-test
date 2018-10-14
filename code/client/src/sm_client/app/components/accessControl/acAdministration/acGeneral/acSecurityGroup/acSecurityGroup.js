@@ -1,4 +1,4 @@
-// LINT_TAG 38034E9D4B64C3D60C66F2BAD75F023CE9B49438A95C82A44BE23F10188C0EA2
+// LINT_TAG DED182FCA447F3CEEF7AF437160330D6D3413E4B0FF187CA3DF829E12229B9FA
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -10,11 +10,14 @@ import acSecurityGroupService from './acSecurityGroup.svc';
 import 'angular-ui-sortable';
 
 import acSecurityGroupQuery from './acSecurityGroupQuery/acSecurityGroupQuery';
+import acSecurityGroupSecurityView from './acSecurityGroupSecurityView/acSecurityGroupSecurityView';
+import acSecurityGroupList from './acSecurityGroupList/acSecurityGroupList';
+import acSecurityGroupApprovalRel from './acSecurityGroupApprovalRel/acSecurityGroupApprovalRel';
 
 let acSecurityGroup = angular.module( 'app.acsecuritygroup', [
     'ui.router',
     'ui.bootstrap',  
-    acSecurityGroupQuery.name  
+    acSecurityGroupQuery.name , acSecurityGroupSecurityView.name, acSecurityGroupList.name, acSecurityGroupApprovalRel.name,
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
         $urlRouterProvider.otherwise( '/' );
