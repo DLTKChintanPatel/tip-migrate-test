@@ -5493,6 +5493,9 @@ SHOW_BLANK_RECORDS = Show Blank Records
 HOST_CUSTOMER_ID = Host Customer ID
 LAST_CUSTOMER_LOGIN_DATE = Date Customer Last LoggedIn
 STATUS_SELECTED = Status Selection
+INACTIVE_SECURITY_GROUP_EXIST = Inactive security group already exist.
+ACTIVE_SECURITY_GROUP_EXIST = Active security group already exist.
+SECURITY_GROUP_NOT_FOUND = Security group not found.
 ALL_OPEN = All Open 
 SLD_WCL_PHYS_QTY = WCL - Physical QuantitySHOW_BLANK_RECORDS = Show Blank Records
 CONFIRM_VOID_NC = Once you void a Nonconformance, you CANNOT undo the void. Are you sure you want to void this record?

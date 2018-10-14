@@ -1,4 +1,4 @@
-// LINT_TAG BE896BE27E5FDC6835D95D97C34C92AE91CC68EA9F9D621F38A3172AC196001E
+// LINT_TAG 414768A2EE42C16E808DAA828B055CB479DB0691F32147760C5A272940D4AA9A
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcGtAccess;
@@ -599,6 +599,27 @@ public class SecurityDAO extends BaseDAO {
         return success;
     }
     
+    public boolean deleteObjectInDb(Object object) throws Exception {
+        Transaction tx = null;
+        boolean success = true;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+            session.delete(object);
+            tx.commit();
+            session.close();
+        } catch (IllegalArgumentException e) {
+            tx.rollback();
+            session.close();
+            Exception exception = new Exception(e);
+            throw exception;
+        } finally {
+            session.close();
+        }
+        return success;
+    }
+    
     public AcSecurityGroup getSecurityGroup(String securityGroup, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(AcSecurityGroup.class);
@@ -708,5 +729,24 @@ public class SecurityDAO extends BaseDAO {
         return acSecurityGroups;
     }
     
+    
+    public GSecToApprGrp getSecGrpToApprRel(String securityGroup, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GSecToApprGrp.class);
+        cr.add(Restrictions.eq("securityGroup", securityGroup));
+        cr.add(Restrictions.in("businessUnit", businessUnit));
+        GSecToApprGrp secGrpToApp = (GSecToApprGrp) cr.uniqueResult();
+        return secGrpToApp;
+    }
+
+   public List<GSecToApprGrp> getSecGrpToApprRelList(String securityGroup, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GSecToApprGrp.class);
+        cr.add(Restrictions.eq("securityGroup", securityGroup));
+        cr.add(Restrictions.in("businessUnit", businessUnit));
+        List<GSecToApprGrp> secGrpToApp = cr.list();
+        return secGrpToApp;
+    }
+
     
 }
