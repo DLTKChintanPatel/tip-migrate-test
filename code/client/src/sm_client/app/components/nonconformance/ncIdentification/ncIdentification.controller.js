@@ -1,20 +1,18 @@
-// LINT_TAG 1D894B6FF4FA153C800555E97C1151EEEC308AC9BCB4136F73FFAC9C0F21EFD
+// LINT_TAG 3DDE4DA08763BE6D886D5D37F41ABF3F80F8EE11649B58199B76F4FCB27905AD
 'use strict';
 import $log from 'hlog';
-import NonconformanceController from '../nonconformance.controller';
-import GridController from '../../grid/grid.controller';
-import { getGridInstance, gridGetRowIndexByKey, gridSelectRows, gridSaveEditData, gridDeleteRow, gridSelectRowsByIndexes, gridGetSelectedRowsData } from '../../grid/grid.controller';
 import { openAlternatePartFindForm } from '../../common/alternatePartFindForm/alternatePartFindForm.controller';
 import { openContractFindForm } from '../../common/contractFindForm/contractFindForm.controller';
 import { openCustomerFindForm } from '../../common/customerFindForm/customerFindForm.controller';
 import { openFactoryFindForm } from '../../common/factoryFindForm/factoryFindForm.controller';
 import { openLocationFindForm } from '../../common/locationFindForm/locationFindForm.controller';
+import { openManufacturerFindForm } from '../../common/manufacturerFindForm/manufacturerFindForm.controller';
 import { openOperationFindForm } from '../../common/operationFindForm/operationFindForm.controller';
 import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumberFindForm.controller';
 import { openPoNumberFindForm } from '../../common/poNumberFindForm/poNumberFindForm.controller';
+import { openProcessCodeFindForm } from '../../common/processCodeFindForm/processCodeFindForm.controller';
 import { openProductGroupFindForm } from '../../common/productGroupFindForm/productGroupFindForm.controller';
 import { openProductSubGroupFindForm } from '../../common/productSubGroupFindForm/productSubGroupFindForm.controller';
-import { openProcessCodeFindForm } from '../../common/processCodeFindForm/processCodeFindForm.controller';
 import { openProgramFindForm } from '../../common/programFindForm/programFindForm.controller';
 import { openProjectFindForm } from '../../common/projectFindForm/projectFindForm.controller';
 import { openReceiverFindForm } from '../../common/receiverFindForm/receiverFindForm.controller';
@@ -22,7 +20,8 @@ import { openSupplierFindForm } from '../../common/supplierFindForm/supplierFind
 import { openWorkCenterFindForm } from '../../common/workCenterFindForm/workCenterFindForm.controller';
 import { openWorkOrderFindForm } from '../../common/workOrderFindForm/workOrderFindForm.controller';
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
-import { openManufacturerFindForm } from '../../common/manufacturerFindForm/manufacturerFindForm.controller';
+import GridController, { getGridInstance, gridDeleteRow, gridGetRowIndexByKey, gridGetSelectedRowsData, gridSaveEditData, gridSelectRows, gridSelectRowsByIndexes } from '../../grid/grid.controller';
+import NonconformanceController from '../nonconformance.controller';
 
 class NcIdentificationController extends NonconformanceController {
     constructor ( ncIdentificationService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $compile, $location, $timeout, nctypesetupdomain ) {
@@ -3268,6 +3267,37 @@ class NcIdentificationController extends NonconformanceController {
             this.addNewAssociatedWO( selectedRow );
         } else {
             this.ncRecord.workOrder = selectedRow.workOrder;
+            this.ncRecord.ncPn = selectedRow.partNumber;
+            this.ncRecord.ncProject = selectedRow.project;
+            this.ncRecord.ncPnRev = selectedRow.partRevision;
+            this.ncRecord.planner = selectedRow.planner;
+            this.ncRecord.ncPnDesc = selectedRow.partDesc;
+            this.ncRecord.ncPartCriticality = selectedRow.partCriticalityCode;
+            this.ncRecord.mslLevel = selectedRow.moistureSensitivityLevel;
+            this.ncRecord.unitOfMeasure = selectedRow.unitOfMeasure;
+            this.ncRecord.productGroup = selectedRow.productGroup;
+            this.ncRecord.productSubgroup = selectedRow.productSubgroup;
+            this.ncRecord.fracasIdentifier = selectedRow.fracasIdentifier;
+            this.ncRecord.warehouse = selectedRow.warehouse;
+            this.ncRecord.ncFactoryCode = selectedRow.factoryCode;
+            this.ncRecord.ncModelNumber = selectedRow.modelNumber;
+            this.ncRecord.ncCommodity = selectedRow.commodityCode;
+            this.ncRecord.ncBuyer = selectedRow.partBuyer;
+            this.ncRecord.partFamily = selectedRow.partFamily;
+            this.ncRecord.ncPriority = selectedRow.priorityRating;
+            this.ncRecord.ncContract = selectedRow.contract;
+            this.ncRecord.ncDrawNum = selectedRow.drawingNumber;
+
+            /**
+             * TODO - Discuss with Niraj why these values are not showing up on the screen
+             * even though the bindValue matches and dataModified is triggered.
+            this.ncRecord.ncModelNumber = "MODEL NUM";
+            this.ncRecord.ncPartCriticality = 'PART CRIT'; //drop down
+            this.ncRecord.partFamily = "partFamily";
+            this.ncRecord.productGroup = "PRD GRP";
+            this.ncRecord.productSubgroup = "PRD SUB GRP";
+            this.ncRecord.fracasIdentifier = "FRACAS"; //DROPDOWN
+             */
             this.workOrderModified();
         }
     }
