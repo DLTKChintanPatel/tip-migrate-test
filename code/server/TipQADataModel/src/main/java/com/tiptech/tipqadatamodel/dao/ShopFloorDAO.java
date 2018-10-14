@@ -1,4 +1,4 @@
-// LINT_TAG CEE73610B299EEFF3EE945D3C49B2F5EA3B0352739EC1F6F5A034E781B3A8035
+// LINT_TAG 7B0D379A2127A78F8F8705D59A408CCBDE3D8D8B299E0725FBB62F16FC163C72
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -771,12 +771,38 @@ public class ShopFloorDAO extends BaseDAO {
         sb.append( "G_WORK_ORDERS.ROUTE_TYPE, \n" );
         sb.append( "G_WORK_ORDERS.ROUTE_RELEASED, \n" );
         sb.append( "G_WORK_ORDERS.ACCT_CLASS_CODE, \n" );
-        sb.append( "G_WORK_ORDERS.TEMPLATE_ROUTING_SEQ_ID_USED \n" );
+        sb.append( "G_WORK_ORDERS.TEMPLATE_ROUTING_SEQ_ID_USED, \n" );
+        
+        sb.append( "G_WORK_ORDERS.CONTRACT, \n" );
+        sb.append( "G_WORK_ORDERS.PRODUCT_GROUP, \n" );
+        sb.append( "G_WORK_ORDERS.PRODUCT_SUBGROUP, \n" );
+        sb.append( "G_WORK_ORDERS.FRACAS_IDENTIFIER, \n" );
+        sb.append( "G_WORK_ORDERS.WAREHOUSE, \n" );
+        sb.append( "G_WORK_ORDERS.FACTORY_CODE, \n" );
+        sb.append( "G_ITEM_MASTER.PART_DESC,  \n" );
+        sb.append( "G_ITEM_MASTER.DRAWING_NUMBER,  \n" );
+        sb.append( "G_ITEM_MASTER.UNIT_OF_MEASURE,  \n" );
+        sb.append( "G_ITEM_MASTER.PART_CRITICALITY_CODE,  \n" );
+        sb.append( "G_ITEM_MASTER.MSL_LEVEL,  \n" );
+        sb.append( "G_ITEM_MASTER.MODEL_NUMBER,  \n" );
+        sb.append( "G_ITEM_MASTER.COMM_REF_NUM,  \n" );
+        sb.append( "G_ITEM_MASTER.PART_BUYER,  \n" );
+        sb.append( "G_ITEM_MASTER.PART_FAMILY,  \n" );
+        sb.append( "G_CONTRACT.PRIORITY_RATING \n" ); 
         sb.append( "FROM G_WORK_ORDERS \n" );
         for ( String join : joins ) {
             sb.append( join );
             sb.append( " \n" );
         }
+        //Left Join with Contract table
+        sb.append(" LEFT JOIN G_CONTRACT \n");
+        sb.append(" ON G_WORK_ORDERS.PROJECT IS NOT NULL AND G_CONTRACT.R_STATUS = 'A' \n");
+        sb.append(" AND G_WORK_ORDERS.PROJECT =  G_CONTRACT.PROJECT AND G_WORK_ORDERS.BUSINESS_UNIT  = G_CONTRACT.BUSINESS_UNIT \n");
+        //Left Join with Item Master table
+        sb.append(" LEFT JOIN G_ITEM_MASTER \n");
+        sb.append(" ON G_WORK_ORDERS.PART_NUMBER IS NOT NULL AND G_ITEM_MASTER.R_STATUS = 'A' \n");
+        sb.append(" AND G_WORK_ORDERS.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER AND G_WORK_ORDERS.BUSINESS_UNIT = G_ITEM_MASTER.BUSINESS_UNIT \n");
+        
         sb.append( "WHERE G_WORK_ORDERS.R_STATUS = 'A' \n" );
         sb.append( "AND G_WORK_ORDERS.BUSINESS_UNIT = :businessUnit \n" );
         if ( StringUtils.isNotEmpty( customer ) ) {
@@ -789,7 +815,7 @@ public class ShopFloorDAO extends BaseDAO {
         }
         sb.append( "ORDER BY G_WORK_ORDERS.WORK_ORDER \n" );
 
-        logger.debug( sb.toString() );
+        //logger.debug( sb.toString() );
 
         Session session = sessionFactory.getCurrentSession();
 
@@ -835,6 +861,22 @@ public class ShopFloorDAO extends BaseDAO {
             if ( item[21] != null ) {
                 dto.setTemplateRoutingSeqIdUsed( ( (BigDecimal) item[21] ).longValue() );
             }
+            dto.setContract( (String) item[22] );
+            dto.setProductGroup( (String) item[23] );
+            dto.setProductSubgroup( (String) item[24] );
+            dto.setFracasIdentifier( (String) item[25] );
+            dto.setWarehouse( (String) item[26] );
+            dto.setFactoryCode( (String) item[27] );
+            dto.setPartDesc( (String) item[28] );
+            dto.setDrawingNumber( (String) item[29] );
+            dto.setUnitOfMeasure( (String) item[30] );
+            dto.setPartCriticalityCode( (String) item[31] );
+            dto.setMoistureSensitivityLevel( (String) item[32] );
+            dto.setModelNumber( (String) item[33] );
+            dto.setCommodityCode( (String) item[34] );
+            dto.setPartBuyer( (String) item[35] );
+            dto.setPartFamily( (String) item[36] );
+            dto.setPriorityRating( (String) item[37] );
 
             response.add( dto );
         }

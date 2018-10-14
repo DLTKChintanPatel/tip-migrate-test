@@ -1,4 +1,4 @@
-// LINT_TAG 79A9F05B100BF3FFD62E6F64D89D56A672D5049A89E82B1CEC25AD53390A7EB8
+// LINT_TAG FC71C7B3A57411983FCE3794764194C577B3AB58D9F69715061FBC13F60FCF3C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -81,8 +81,18 @@ public class SFEWorkOrderDTO extends WorkOrderOperationsResponseDTO{
     private Long woSerialCount;
     private String warehouse;
     private String factoryCode;
+    private String drawingNumber;
+    private String unitOfMeasure;
+    private String partCriticalityCode;
+    private String moistureSensitivityLevel;
+    private String modelNumber;
+    private String commodityCode;
+    private String partBuyer;
+    private String partFamily;
+    private String priorityRating;
 
     public SFEWorkOrderDTO () {
+        super();
     }
 
     public String getWorkOrder () {
@@ -501,4 +511,83 @@ public class SFEWorkOrderDTO extends WorkOrderOperationsResponseDTO{
         this.factoryCode = factoryCode;
     }
 
+    public String getrStatus() {
+        return rStatus;
+    }
+
+    public void setrStatus(String rStatus) {
+        this.rStatus = rStatus;
+    }
+
+    public String getDrawingNumber() {
+        return drawingNumber;
+    }
+
+    public void setDrawingNumber(String drawingNumber) {
+        this.drawingNumber = drawingNumber;
+    }
+
+    public String getUnitOfMeasure() {
+        return unitOfMeasure;
+    }
+
+    public void setUnitOfMeasure(String unitOfMeasure) {
+        this.unitOfMeasure = unitOfMeasure;
+    }
+
+    public String getPartCriticalityCode() {
+        return partCriticalityCode;
+    }
+
+    public void setPartCriticalityCode(String partCriticalityCode) {
+        this.partCriticalityCode = partCriticalityCode;
+    }
+
+    public String getMoistureSensitivityLevel() {
+        return moistureSensitivityLevel;
+    }
+
+    public void setMoistureSensitivityLevel(String moistureSensitivityLevel) {
+        this.moistureSensitivityLevel = moistureSensitivityLevel;
+    }
+
+    public String getModelNumber() {
+        return modelNumber;
+    }
+
+    public void setModelNumber(String modelNumber) {
+        this.modelNumber = modelNumber;
+    }
+
+    public String getCommodityCode() {
+        return commodityCode;
+    }
+
+    public void setCommodityCode(String commodityCode) {
+        this.commodityCode = commodityCode;
+    }
+
+    public String getPartBuyer() {
+        return partBuyer;
+    }
+
+    public void setPartBuyer(String partBuyer) {
+        this.partBuyer = partBuyer;
+    }
+
+    public String getPartFamily() {
+        return partFamily;
+    }
+
+    public void setPartFamily(String partFamily) {
+        this.partFamily = partFamily;
+    }
+
+    public String getPriorityRating() {
+        return priorityRating;
+    }
+
+    public void setPriorityRating(String priorityRating) {
+        this.priorityRating = priorityRating;
+    }
 }
