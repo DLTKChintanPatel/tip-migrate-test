@@ -1,4 +1,4 @@
-// LINT_TAG 1CADFCD51BDE2E8561F940246F8E277EF74FE9DFA8C9C292A4CDADA0B1227947
+// LINT_TAG 10ADA74A87E7FD44F0925515688810197C3B4DB1EB995147EEE5C369B6424DCF
 'use strict';
 import $log from 'hlog';
 
@@ -11,18 +11,23 @@ class acSecurityGroupListService {
         let columns = [
             {
                 alignment: 'center',
-                dataField: '',
+                dataField: 'securityGroup',
                 caption: lang.SECURITY_GROUP
             },
             {
                 alignment: 'center',
-                dataField: '',
+                dataField: 'securityDesc',
                 caption: lang.DESCRIPTION
             },
             {
                 alignment: 'center',
-                dataField: '',
+                dataField: 'itarAllowFindPartForm',
                 caption: lang.ALLOW_SECURITY_GROUP_TO_USE_THE_FIND_PART_NUMBER_FUNCTION
+            },
+                        {
+                alignment: 'center',
+                dataField: '',
+                caption: lang.ALLOW_SECURITY_GROUP_TO_USE_THE_FIND_PROCESS_CODE_FUNCTION
             },
             {
                 alignment: 'center',

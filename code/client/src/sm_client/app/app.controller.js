@@ -2698,7 +2698,7 @@ class AppController extends ComponentController {
                                     {
                                         "isVisible": true,
                                         "name": "Menu Access Control",
-                                        "url": "app.accesscontrol.menuitemaccess.securitygrouplist"
+                                        "url": "app.accesscontrol.menuitemaccess.securitygrouplist",
                                     }
                                 ]
                             }
@@ -2717,9 +2717,10 @@ class AppController extends ComponentController {
                                 "url": "app.codemaintenance.recordlock.recordlockquery",
                                 "isVisible": this.userCanViewPage('ACfrmGLockFile326')
                             },{
-                                "name": "Security Group",
+                                "name": lang.SECURITY_GROUP,
                                 "url": "app.accesscontrol.acsecuritygroup.acsecuritygroupquery",
-                                "isVisible": true
+                                "isVisible": this.userCanViewPage('ACfrmSecGroupMaint326'),
+                                "accessType": this.userData.menuAccessMap["ACfrmSecGroupMaint326"] ? this.userData.menuAccessMap["ACfrmSecGroupMaint326"].accessType : "N"
                             },
                             ]
                             },
