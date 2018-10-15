@@ -163,6 +163,7 @@ public class GBusinessUnit  implements java.io.Serializable {
      private String workOrderAsLotCode;
      private String useCauseCodePaymentDisp;
      private String allowMassUpdateItemMaster;
+     private String enableWarehouseItemRel;
 
     public GBusinessUnit() {
     }
@@ -1484,5 +1485,15 @@ public class GBusinessUnit  implements java.io.Serializable {
     public void setAllowMassUpdateItemMaster(String allowMassUpdateItemMaster) {
         this.allowMassUpdateItemMaster = allowMassUpdateItemMaster;
     }
+
+    public String getEnableWarehouseItemRel() {
+        return enableWarehouseItemRel;
+    }
+
+    public void setEnableWarehouseItemRel(String enableWarehouseItemRel) {
+        this.enableWarehouseItemRel = enableWarehouseItemRel;
+    }
+    
+    
     
 }
