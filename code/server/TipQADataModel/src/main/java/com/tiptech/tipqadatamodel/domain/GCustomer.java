@@ -1,9 +1,13 @@
-// LINT_TAG BE2BD184705C2046C1A9FFD7E400AD43FD8F9A9B6CD13B84BAE2605C313D3463
+// LINT_TAG 56D6B0F39B2EEB3A9A834916877AF4A5C063D4BF316886E78E14BFF75374FCAB
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 
 import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.util.Date;
 
 /**
@@ -20,11 +24,15 @@ public class GCustomer  implements java.io.Serializable {
      @JsonProperty("RStatus")
      private String RStatus;
      private String appliesToFracas;
+     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date dateLastLogin;
      private String issuingAgencyCode;
      private String enterpriseIdentifier;
      private String hostMrpType;
      private String hostOrganization;
+     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date hostLastImportDate;
 
     public GCustomer() {

@@ -5655,3 +5655,5 @@ ITAR_RESTRICTIONS = ITAR Restrictions
 GT_ = GT
 RI_ = RI
 IP_ = IP
+DATA_CUSTOMER_LAST_LOGGED_IN = Data Customer last logged in
+PLEASE_ENTER_CUSTOMER_NAME_BEFORE_CONTINUING = Please enter Customer Name before continuing.
