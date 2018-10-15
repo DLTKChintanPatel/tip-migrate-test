@@ -1,4 +1,4 @@
-// LINT_TAG 16A38C18E7D6420D0FBDDF9A1B3E55CD44434E8D7F455218326928988A8A1E0F
+// LINT_TAG DB10C08323E349FE2F5C554AA2E03031C5191F0E990C1167BEC7EDA06ACD07C4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -666,8 +666,9 @@ public class CommonCodeMaintService {
             response.setMessage("DUPLICATE_RECORD");
         } else {
             GWarehouse warehouseRecord = warehouseDAO.saveOrUpdateWarehouseRecord(request.getWarehouseRecord(), request.isIsNew());
-            if (request.isIsNew()) {
-                warehouseRecord.setGWarehousePk(warehouseRecord.getGWarehousePk() + 1);
+            if(request.isIsNew()) {
+                // Retrieve the record again to get the correct primary key
+                warehouseRecord = warehouseDAO.getWarehouse(request.getWarehouseRecord().getWarehouse(), businessUnits).get(0);
             }
             response.setWarehouseRecord(warehouseRecord);
         }
