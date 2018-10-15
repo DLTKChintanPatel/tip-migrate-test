@@ -2261,8 +2261,13 @@ public class NonconformanceService {
             }else if(req.isIsNcCreating()){
                 ncRecord = new Nonconform();
             }
-            if(isNullorEmpty(req.getMessage()) && (ncRecord != null)){
-                NcType ncType = ncTypeDAO.getNcType(request.getNcType(), request.getNcTypeRev(), request.getBusinessUnit());
+            if(ncRecord != null){
+                NcType ncType;
+                if (req.isIsNcCreating()) {
+                    ncType = ncTypeDAO.getNcType(request.getNcType(), 0, request.getBusinessUnit());
+                } else {
+                    ncType = ncTypeDAO.getNcType(request.getNcType(), request.getNcTypeRev(), request.getBusinessUnit());
+                }
                 String resp = validateNonconformanceData(request, ncType, req.getUserAcceptedAllWarnings());
                 if (!("".equals(resp))) {
                     req.setMessage(resp);
