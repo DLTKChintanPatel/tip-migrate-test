@@ -1,4 +1,4 @@
-// LINT_TAG 5790B0D8930B8F7D0FD338A59E43A4E5146632B2A7691634D9EA7501E895B405
+// LINT_TAG D9F66C9E54A808A19C66D2BE3E6C8672788A09765CD6B737411735BBFAB5B5EB
 'use strict';
 import $log from 'hlog';
 import WarehouseController from '../warehouse.controller'
@@ -33,6 +33,11 @@ class WarehousePartNumberController extends WarehouseController {
         $scope.$on('DELETE_WAREHOUSE_RECORD', function (event, arg) {
             self.loadData();
         });
+        $scope.$on('SAVE_WAREHOUSE_CHANGES', this.savePartChanges.bind(this));
+        $scope.$on('CANCEL_WAREHOUSE_CHANGES', function (event, arg) {
+            self.onFilterChange();
+        });
+        
         this.selectedPartNumberRelations = [];
         this.loadData();
     }
@@ -170,7 +175,10 @@ class WarehousePartNumberController extends WarehouseController {
         }
 
         gridConfig.onRowUpdated = (row) => {
+            row.key.changed = true;
             this.domain.partNumberChanged = true;
+            this.domain.recordEdited = true;
+            this.domain.saveDataDisable = false;
         }
 
         return gridConfig;
@@ -186,7 +194,34 @@ class WarehousePartNumberController extends WarehouseController {
     }
 
     savePartChanges() {
+        const dataToSave = this.domain.warehousePartNumberData.filter(data => data.changed);
+        dataToSave.forEach(data => {
+            if(typeof(data.traceByHeatCode) === 'boolean') {
+                data.traceByHeatCode = data.traceByHeatCode ? 'T':'F';
+            }
 
+            if(typeof(data.traceByTraceCode) === 'boolean') {
+                data.traceByTraceCode = data.traceByTraceCode ? 'T':'F';
+            }
+
+            if(typeof(data.traceByDateCode) === 'boolean') {
+                data.traceByDateCode = data.traceByDateCode ? 'T':'F';
+            }
+            delete data.changed;
+        });
+        let params = {
+            warehouseItemRelationList: dataToSave
+        }
+
+        this.warehousePartNumberService.updateWarehouseItemRelations(params).then(data => {
+                if(data.success) {
+                    this.domain.partNumberChanged = false;
+                    this.clearDomainFlags();
+                } else {
+                    this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    angular.element('#warehousePartNumberWarningModal').modal('show');
+                }
+            })
     }
 
     getFilteredData() {
@@ -245,7 +280,7 @@ class WarehousePartNumberController extends WarehouseController {
                     return row;
                 });
             } else {
-                this.warningMessage = data.message;
+                this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                 angular.element('#warehousePartNumberWarningModal').modal('show');
             }
         });
