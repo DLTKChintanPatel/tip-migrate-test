@@ -1,6 +1,7 @@
 // LINT_TAG 1A76D4E2F926A78C69FC310B269AF4BFE744EA186502B1CE5C7EA5D772FF53A0
 package com.tiptech.tipqadatamodel.dto;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 
 
@@ -22,6 +23,7 @@ public class SecurityGroupFindFormRequestDTO {
     private String enablePartControl;
     private String allowPartHoldRelease;
     private String allowCombAccessToTooltypes;
+    @JsonProperty("RStatus")
     private String RStatus;
     private String allowWoCloseVerification;
     private String allowAmUseCriteriaStatus;
