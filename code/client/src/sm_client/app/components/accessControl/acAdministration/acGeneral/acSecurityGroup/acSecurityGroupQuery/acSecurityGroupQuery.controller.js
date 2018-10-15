@@ -52,7 +52,8 @@ class acSecurityGroupQueryController extends acSecurityGroupController {
                 store: this.domain.securityGroupList,
                 paginate: false
             });
-
+            this.domain.currentRecordIndex = null;
+            this.domain.currentSelectedRecord = null;
             this.$state.go("app.accesscontrol.acsecuritygroup.acsecuritygrouplist");
         });
     }

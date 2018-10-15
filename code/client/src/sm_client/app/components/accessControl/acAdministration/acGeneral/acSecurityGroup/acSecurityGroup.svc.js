@@ -5,6 +5,10 @@ class AcSecurityGroupService {
     constructor ( dataService ) {
         this.dataService = dataService;
     }
+
+    saveOrUpdateSecurityGroup(params){
+        return this.dataService.saveOrUpdateSecurityGroup(params).then(result => result.data.data);
+    }
 	
     static factory ( dataService ) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/

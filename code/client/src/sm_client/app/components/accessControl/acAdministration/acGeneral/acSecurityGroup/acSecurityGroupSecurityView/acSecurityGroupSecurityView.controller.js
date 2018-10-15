@@ -32,6 +32,15 @@ class acSecurityGroupSecurityViewController extends acSecurityGroupController {
             self.createRecord();
         });
 
+        $scope.$on( 'SAVE_DATA', function ( event, arg ) {
+            if(self.record.securityGroup && self.record.securityGroup != ""){
+                self.saveSecurityGroup(self.record);
+            }else{
+                self.scope.$emit("SET_WARNING_MESS",self.vari[0].ENTER_SECURITY_GROUP);
+                angular.element('#warningMess').modal('show');
+            }
+        } );
+
         $scope.$on( '$stateChangeStart', function ( event, toState, toParams, fromState, fromParams ) {
             if ( self.domain.recordEdited ) {
                 event.preventDefault();
@@ -65,6 +74,12 @@ class acSecurityGroupSecurityViewController extends acSecurityGroupController {
             allowQueryLbuCodeMaint: "F",
             allowModifyAltOperation: "F",
             limitUserToCurrOp: "F",
+            allowDenyCaType: "F",
+            allowDenyChType: "F",
+            allowDenyDmType: "F",
+            allowDenyNcType: "F",
+            allowDenyAmType: "F",
+            allowDenySprType: "F",
             RStatus: "A",
             businessUnit: this.userData.businessUnit
         }
