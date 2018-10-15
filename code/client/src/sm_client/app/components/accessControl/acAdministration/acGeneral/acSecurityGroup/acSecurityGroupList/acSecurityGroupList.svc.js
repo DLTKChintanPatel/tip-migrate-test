@@ -24,6 +24,11 @@ class acSecurityGroupListService {
                 dataField: '',
                 caption: lang.ALLOW_SECURITY_GROUP_TO_USE_THE_FIND_PART_NUMBER_FUNCTION
             },
+                        {
+                alignment: 'center',
+                dataField: '',
+                caption: lang.ALLOW_SECURITY_GROUP_TO_USE_THE_FIND_PROCESS_CODE_FUNCTION
+            },
             {
                 alignment: 'center',
                 dataField: 'businessUnit',
