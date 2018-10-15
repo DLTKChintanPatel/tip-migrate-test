@@ -1,4 +1,4 @@
-// LINT_TAG ED373A14B2C60D683CC660340808AB93AB48FF61531B8BAE1DE775A340115D2B
+// LINT_TAG B6B44E78B4AC0A9E9D7CED0FE85342A79FE5AD5842C7DAFCA0713990B8C8BA66
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -1418,7 +1418,7 @@ public class NonconformanceService {
             fails.put("workOrder", validation.getText());
         }
 
-        validation = ValidationType.fromString(aType.getRNmbrValidate());
+        validation = ValidationType.fromString(aType.getrNmbrValidate());
         resultPair = validationService.validateReceiver(aNonconformance.getNcRecNum(), businessUnit, validation);
         if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
             fails.put("ncRecNum", validation.getText());
@@ -1580,7 +1580,7 @@ public class NonconformanceService {
     private boolean isNcRcvrWoPnValid(Nonconform aNonconformance, NcType aType) throws Exception {
         boolean response = true;
 
-        if ("V".equals(aType.getRNmbrValidate()) && "V".equals(aType.getWoValidate())) {
+        if ("V".equals(aType.getrNmbrValidate()) && "V".equals(aType.getWoValidate())) {
             RiRecord receiver = receivingDAO.getRiRecord(aNonconformance.getBusinessUnit(), 0L, aNonconformance.getNcRecNum());
             GWorkOrders wo = workOrderDAO.getGWorkOrder(aNonconformance.getWorkOrder(), aNonconformance.getBusinessUnit());
             if (!isNull(receiver) && !isNull(wo) && !receiver.getPartNumber().equals(wo.getPartNumber())) {
