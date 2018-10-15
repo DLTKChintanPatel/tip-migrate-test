@@ -1,4 +1,4 @@
-// LINT_TAG 106E782669D36BA9E0266067C5BA16ED88807180B5CDD56A1D4B7DAEBB1AFDF2
+// LINT_TAG 7444E5FCF90E4C406180C3789DD485BB8C19EE7BCD57F912EF85B0527A226DDD
 'use strict';
 import $log from 'hlog';
 
@@ -26,6 +26,7 @@ class WarehouseDomain {
         this.currentWarehouseRelationGridResults = [];
         this.currentPartRelationRecordIndex = 0;
         this.firstLoad = false;
+        this.partNumberFilter = "";
     }
 
     dumpToLog () {
