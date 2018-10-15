@@ -1,4 +1,4 @@
-// LINT_TAG 72A609313E8B319A6F3004BFD3A0667254EC46FAA464EEC40E68664AF8462AF7
+// LINT_TAG 1BA73B3DD47759AC6CCF7ED24B8378162572A21C9ED27E494CA6B7960578FF6D
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -134,7 +134,9 @@ class NcListController extends NonconformanceController {
         $scope.$on( 'SFE_RECORD_CHANGED', function () {
             self.loadSfeQuery ( self.domain.externalDomain.selectedWorkOrderData );
             self.domain.setSelectedListRow( null );
-            self.loadNcListGrid( self.domain.query );
+            if (self.domain.query) {
+                self.loadNcListGrid( self.domain.query );
+            }
         } );
     }
 

@@ -1,4 +1,4 @@
-// LINT_TAG 3DDE4DA08763BE6D886D5D37F41ABF3F80F8EE11649B58199B76F4FCB27905AD
+// LINT_TAG 1D8239DDD7F8C8EE3A1C4A17E31FD8E1197499AADB93C743F23BADE406692849
 'use strict';
 import $log from 'hlog';
 import { openAlternatePartFindForm } from '../../common/alternatePartFindForm/alternatePartFindForm.controller';
@@ -1154,7 +1154,7 @@ class NcIdentificationController extends NonconformanceController {
         this.setElementState( "ncProject", this.ncType.lockProjectFld, this.ncType.projectValidate, "F" );
         this.setElementState( "ncQtyInsp", "F", "O", this.ncType.forceInspectQty );
         this.setElementState( "ncQtyNc", "F", "O", "T" );
-        this.setElementState( "ncRecNum", "F", this.ncType.rnmbrValidate, "F" );
+        this.setElementState( "ncRecNum", "F", this.ncType.rNmbrValidate, "F" );
         this.setElementState( "ncReferenceDoc", "F", this.ncType.refDocValidate, this.ncType.forceReferenceDoc );
         this.setElementState( "ncSummary", "F", "O", this.ncType.forceNcSummary );
         this.setElementState( "ncSupplier", this.ncType.lockSupplierFld, this.ncType.snValidate, "F", this.ncType.editSupplierWoReverse );
@@ -1259,7 +1259,7 @@ class NcIdentificationController extends NonconformanceController {
         self.ncType.projectValidate = self.lookUpUIElementById.ncProject.validationType;
         self.ncType.lockProjectFld = self.lookUpUIElementById.ncProject.isLocked? "T" : "F";
         self.ncType.forceInspectQty = self.lookUpUIElementById.ncQtyInsp.forceRequired? "T" : "F";
-        self.ncType.rnmbrValidate = self.lookUpUIElementById.ncRecNum.validationType;
+        self.ncType.rNmbrValidate = self.lookUpUIElementById.ncRecNum.validationType;
         self.ncType.refDocValidate = self.lookUpUIElementById.ncReferenceDoc.validationType;
         self.ncType.forceReferenceDoc = self.lookUpUIElementById.ncReferenceDoc.forceRequired? "T" : "F";
         self.ncType.forceNcSummary = self.lookUpUIElementById.ncSummary.forceRequired? "T" : "F";
