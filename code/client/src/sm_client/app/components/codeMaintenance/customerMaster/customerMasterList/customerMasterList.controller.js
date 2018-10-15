@@ -1,4 +1,4 @@
-// LINT_TAG 719C145D15269B9DF93C825436AE4E8BAE06E35082B2E856B5427B37E253E2CA
+// LINT_TAG 2ECBF24199CF016B36126B84D0097F62C82228BDEC7087BF79FBCFDAA82873EB
 'use strict';
 import $log from 'hlog';
 import CustomerMasterController from '../customerMaster.controller'
@@ -16,6 +16,8 @@ class CustomerMasterListController extends CustomerMasterController {
         this.parentScope = $scope.$parent.$parent.vm;
         this.customerMasterService = customermasterservice;
         this.domain = customermasterdomain;
+        this.userData = this.dataService.getUser().getUserData();
+        this.isRowClicked = false;
 
         this.gridListContainer = 'gridListContainer';
         this.gridListConfig = this.getListGridConfigs(this);
@@ -62,16 +64,22 @@ class CustomerMasterListController extends CustomerMasterController {
                     self.domain.currentRecordIndex = self.domain.customerListGridData.indexOf(self.domain.currentSelectedRecord);
                     self.domain.currentSelectedRecord = self.domain.customerListGridData[self.domain.customerListGridData.indexOf(self.domain.currentSelectedRecord)];
                 }
+                self.loadCustomerSiteData();
             }
         };
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );  
             self.domain.currentRecordIndex = self.domain.customerListGridData.indexOf(e.selectedRowsData[0]);
-            self.domain.currentSelectedRecord = self.domain.customerListGridData[self.domain.customerListGridData.indexOf(e.selectedRowsData[0])];           
+            self.domain.currentSelectedRecord = self.domain.customerListGridData[self.domain.customerListGridData.indexOf(e.selectedRowsData[0])];
+            self.loadCustomerSiteData();           
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            self.navToFormViewTab(); 
+            if(e.data){
+                self.domain.currentSelectedRecord = e.data;
+                self.isRowClicked = true;
+                self.loadCustomerSiteData();
+            }
         };
         return gridConfig;
     }
@@ -120,7 +128,30 @@ class CustomerMasterListController extends CustomerMasterController {
             }
         ]
         return columns;
-    } 
+    }
+    
+    loadCustomerSiteData(){
+        $log.info( 'loadCustomerSiteData' );
+        let params = {
+            customerNumber: this.domain.currentSelectedRecord.customerNumber,
+            RStatus: this.domain.currentSelectedRecord.RStatus,
+            businessUnit: this.userData.businessUnit
+        };
+        this.dataService.getCustomerSites( params )
+            .then( data => {
+                $log.info( 'getCustomerSites: ', data );
+                if ( data.data.message ) {
+                    this.scope.$emit("SET_WARNING_MESS",data.data.message);
+                    angular.element('#warningMess').modal('show');
+                } else {
+                    this.domain.SelectedCustomerSiteData = data.data.customerSitesData;
+                    if(this.isRowClicked){
+                        this.navToGeneralTab(); 
+                        this.isRowClicked = false;
+                    }  
+                }
+            } );
+    }
   
 }
 

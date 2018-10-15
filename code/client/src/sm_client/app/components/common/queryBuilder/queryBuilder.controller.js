@@ -1,4 +1,4 @@
-// LINT_TAG 6070576EA3DDE688167F2C81F15866544FEE24DA99D09699F37A2B5C75D73177
+// LINT_TAG 2E863350F87D3AD9EF83D1051AEA74632F4AD717A31659A0E0C1E6764691EAFD
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -1242,7 +1242,7 @@ class QueryBuilderController extends ComponentController {
                 if ( operation.valAllowed == "T" ) {
                     let criteriaValue = this.captureValue(this, row.elements[2], operation);
                     $log.info("criteriaValue: " + criteriaValue);
-                    isValid = validateCriteriaValueBasedOnValidationType( operation.valType, criteriaValue);
+                    isValid = this.validateCriteriaValueBasedOnValidationType( operation.valType, criteriaValue);
                     if(!isValid) {
                         break validate;
                     }               
