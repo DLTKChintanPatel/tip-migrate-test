@@ -1,4 +1,4 @@
-// LINT_TAG C4B6391974CFE1C3F69242F0E5AB46F56E1EA0DA81918B6AD6ACABF91D61DB84
+// LINT_TAG D562ECF0A84081D94E164A6685E0956CDF611828EF97903592027F660A193148
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -16,6 +16,22 @@ class AcSecurityGroupController extends ComponentController {
         this.vari = this.dataService.returnLanguage();
 
     }
+
+    cancelSecurityGroup(){}
+
+    saveSecurityGroup(){}
+
+    deleteSecurityGroup(){}
+
+    addSecurityGroup(){}
+
+    firstRecord(){}
+
+    prevRecord(){}
+
+    nextRecord(){}
+
+    lastRecord(){}
 
 }
 export default AcSecurityGroupController;

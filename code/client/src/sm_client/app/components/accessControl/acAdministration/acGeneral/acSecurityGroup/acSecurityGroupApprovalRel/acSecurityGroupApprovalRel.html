@@ -1,0 +1,23 @@
+<div class="white-bk">
+    <div class="row ">
+        <div class="col-md-12">
+            <div class="pull-right">
+                <button class="btn" ng-attr-title="{{vm.vari[0].NEW}}" ng-disabled="" ng-click="vm.addApprovalRel()"> <i class="glyphicon glyphicon-plus noMargin"></i></button>
+                <button class="btn" ng-attr-title="{{vm.vari[0].DELETE}}" ng-disabled="" ng-click="vm.deleteApprovalRel()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                <button class="btn" ng-attr-title="{{vm.vari[0].SAVE}}" ng-disabled="" ng-click="vm.saveApprovalRel()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                <button class="btn" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-disabled="" ng-click="vm.cancelApprovalRel()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-xs-12">
+            <tipgrid 
+                gridcontainer="vm.gridSecurityGroupApprovalRelContainer" 
+                gridconfig="vm.gridSecurityGroupApprovalRelConfig" 
+                results="vm.approvalGroupRel" 
+                lang="vm.vari[0]" 
+                pagescope="vm">
+            </tipgrid>
+        </div>
+    </div>
+</div>

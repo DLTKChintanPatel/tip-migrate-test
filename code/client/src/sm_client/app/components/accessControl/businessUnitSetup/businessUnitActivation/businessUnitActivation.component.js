@@ -1,4 +1,4 @@
-// LINT_TAG BD9A18ABB07263A8185C382921BA8D25610ACCB45AE1A30447DC839DC9C0EF47
+// LINT_TAG 2DF02971DDE52C530301A11E7A70A3B5BA38C1D2A0763C165B243D14C25C7E15
 'use strict';
 import template from './businessUnitActivation.html!text';
 import controller from './businessUnitActivation.controller';
