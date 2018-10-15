@@ -1,4 +1,4 @@
-// LINT_TAG C99E2BB3FEC834CF5F1FC53E05F6B619CD516F6FB17BAE4D574CCCB14A69A331
+// LINT_TAG 1DD83FE97CD31879C96F76D3B43C7DEF9171096C9613A478FEAFAE7DC9BE8867
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4096,7 +4096,7 @@ class DataService {
         return this.doPut("securityGroup/apprGrpRel/list", params);
     }
 
-    getSecGrpToApprRelUpdate( params ) {
+    updateSecGrpToApprRel( params ) {
         return this.doPut("securityGroup/apprGrpRel/update", params);
     }
 

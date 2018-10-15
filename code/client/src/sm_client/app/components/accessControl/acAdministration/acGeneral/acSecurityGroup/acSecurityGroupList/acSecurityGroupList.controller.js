@@ -1,4 +1,4 @@
-// LINT_TAG 17605F5C67116900B8E68D9981467CF216F3D85EFBCDCD3AEBAB329E65C8FD5E
+// LINT_TAG 2949A67E221A84BC001AEAA43CBD473E75566B74D2D3304C016783125ADEBE31
 'use strict';
 import $log from 'hlog';
 import acSecurityGroupController from '../acSecurityGroup.controller';
@@ -20,10 +20,10 @@ class acSecurityGroupListController extends acSecurityGroupController {
         this.gridSecurityGroupListConfig = this.getGridConfigs(this);
         this.securityGroupList = this.domain.securityGroupList;
         this.activate();
-        // this.mapSource = new DevExpress.data.DataSource({
-        //     store: this.domain.securityGroupList,
-        //     paginate: false
-        // });
+        this.mapSource = new DevExpress.data.DataSource({
+            store: this.domain.securityGroupList,
+            paginate: false
+        });
         $scope.$on('RECORD_CHANGED', function( event ){
             self.changeSelectedRow();
         });

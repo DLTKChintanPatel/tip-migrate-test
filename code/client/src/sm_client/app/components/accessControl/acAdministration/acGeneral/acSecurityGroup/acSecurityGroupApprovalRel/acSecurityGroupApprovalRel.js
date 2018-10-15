@@ -1,4 +1,4 @@
-// LINT_TAG C99BC09A4E3B80590BFB47B847BE69EEB9087ED186AA018F89D5A633B87CC740
+// LINT_TAG A8D5390070C61B40906B69625566D428653808DF8DB40B18DEA526B9A8E9F610
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -6,10 +6,12 @@ import 'angular-ui-router';
 import 'angular-sanitize';
 import acSecurityGroupApprovalRelComponent from './acSecurityGroupApprovalRel.component';
 import acSecurityGroupApprovalRelService from './acSecurityGroupApprovalRel.svc';
+import reassigneeFIndForm from '../../../../../common/reassigneeFindForm/reassigneeFindForm';
 
 let acSecurityGroupApprovalRel = angular.module( 'acsecuritygroupapprovalrel', [
     'ui.router',
     'ui.bootstrap',
+    'reassigneefindform'
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
         $urlRouterProvider.otherwise( '/' );
