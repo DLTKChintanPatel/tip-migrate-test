@@ -1,4 +1,4 @@
-// LINT_TAG DB10C08323E349FE2F5C554AA2E03031C5191F0E990C1167BEC7EDA06ACD07C4
+// LINT_TAG FDB3C10FA8C5CFA2D44A78744629BF7090B51BA62F3FF6A27CFC49D951A76EB0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -756,7 +756,7 @@ public class CommonCodeMaintService {
         if(request.getWarehouseItemRelationList() != null && request.getWarehouseItemRelationList().size() > 0) {
             response.setSuccess(warehouseDAO.updateWarehouseItemRelations(request.getWarehouseItemRelationList(), userInfo.getLoginId(), dateUtils.getCurrentDBDate()));
         } else {
-            response.setSuccess(true);
+            response.setSuccess(false);
         }
         return response;
     }

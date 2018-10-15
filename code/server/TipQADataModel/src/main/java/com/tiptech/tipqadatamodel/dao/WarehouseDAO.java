@@ -1,4 +1,4 @@
-// LINT_TAG 5FE340F14E5B1BD0AEBE1B62CAAB0F19711D8380EEDFA629268E5DB79DDF4F6E
+// LINT_TAG 37B8BD57468D39016BDC467151E3017849368745260C890E203671098D5FD860
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -247,43 +247,34 @@ public class WarehouseDAO {
     }
     
     public boolean updateWarehouseItemRelations(List<WarehouseItemRelationDTO> warehouseItemRelations, String whoModified, Date dateModified) {
-        boolean addOr = false;
         boolean isSuccess = false;
-        StringBuilder sql = new StringBuilder();
-        sql.append(" UPDATE G_WAREHOUSE_TO_ITEM_REL");
-        sql.append(" SET ITEM_TYPE= :itemType, TRACE_BY_DATE_CODE= :dateCode, TRACE_BY_TRACE_CODE= :traceCode, TRACE_BY_HEAT_CODE= :heatCode, WHO_MODIFIED= :whoModified, DATE_MODIFIED= :dateModified");
-        sql.append(" WHERE");
-        for(WarehouseItemRelationDTO warehouseItemRelation : warehouseItemRelations) {
-            if(addOr) {
-                sql.append(" OR");
-            } else {
-                addOr = true;
-            }
-            
-            sql.append(" (BUSINESS_UNIT= '");
-            sql.append(warehouseItemRelation.getBusinessUnit());
-            sql.append("' AND WAREHOUSE= '");
-            sql.append(warehouseItemRelation.getWarehouse());
-            sql.append("' AND PART_NUMBER= '");
-            sql.append(warehouseItemRelation.getPartNumber());
-            sql.append("')");
-        }
-
+        StringBuilder sql;
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
-        query.setParameter("whoModified", whoModified);
-        query.setParameter("dateModified", dateModified);
-        query.setParameter("itemType", warehouseItemRelations.get(0).getItemType());
-        query.setParameter("traceCode", warehouseItemRelations.get(0).getTraceByTraceCode());
-        query.setParameter("dateCode", warehouseItemRelations.get(0).getTraceByDateCode());
-        query.setParameter("heatCode", warehouseItemRelations.get(0).getTraceByHeatCode());
-
-        try {
-            query.executeUpdate();
-            isSuccess = true;
-        } catch(Exception e) {
-            isSuccess = false;
-            throw e;
+        
+        for(WarehouseItemRelationDTO warehouseItemRelation : warehouseItemRelations) {
+            sql = new StringBuilder();
+            sql.append(" UPDATE G_WAREHOUSE_TO_ITEM_REL");
+            sql.append(" SET ITEM_TYPE= :itemType, TRACE_BY_DATE_CODE= :dateCode, TRACE_BY_TRACE_CODE= :traceCode, TRACE_BY_HEAT_CODE= :heatCode, WHO_MODIFIED= :whoModified, DATE_MODIFIED= :dateModified");
+            sql.append(" WHERE BUSINESS_UNIT= :businessUnit AND WAREHOUSE= :warehouse AND PART_NUMBER= :partNumber");
+            SQLQuery query = session.createSQLQuery(sql.toString());
+            query.setParameter("whoModified", whoModified);
+            query.setParameter("dateModified", dateModified);
+            query.setParameter("itemType", warehouseItemRelation.getItemType());
+            query.setParameter("traceCode", warehouseItemRelation.getTraceByTraceCode());
+            query.setParameter("dateCode", warehouseItemRelation.getTraceByDateCode());
+            query.setParameter("heatCode", warehouseItemRelation.getTraceByHeatCode());
+            
+            query.setParameter("businessUnit", warehouseItemRelation.getBusinessUnit());
+            query.setParameter("warehouse", warehouseItemRelation.getWarehouse());
+            query.setParameter("partNumber", warehouseItemRelation.getPartNumber());
+            
+            try {
+                query.executeUpdate();
+                isSuccess = true;
+            } catch(Exception e) {
+                isSuccess = false;
+                throw e;
+            }
         }
         return isSuccess;
     }
