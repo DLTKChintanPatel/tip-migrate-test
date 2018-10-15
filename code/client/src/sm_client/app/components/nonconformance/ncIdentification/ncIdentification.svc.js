@@ -1,4 +1,4 @@
-// LINT_TAG 51663E672068BE4D9EA7CC6D62DBD7E7E0F87196CB8E88F494189507BCC2232A
+// LINT_TAG 14F2EA1F4A2A22F178A840E27E3B2D42688AEF4552E80EC9A57FC5A74B0CB22F
 'use strict';
 
 class ncIdentificationService {
@@ -32,6 +32,10 @@ class ncIdentificationService {
 
     getItemMasterList ( params ) {
         return this.dataService.getItemMasterList( params ).then( result => result.data );
+    }
+
+    getWoSerialNumbers ( params ) {
+        return this.dataService.getWoSerialNumbers( params ).then( result => result.data );
     }
 
     getAssociatedReceiversGridColumns ( lang, $scope, $compile ) {

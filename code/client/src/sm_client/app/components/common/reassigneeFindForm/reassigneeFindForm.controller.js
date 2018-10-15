@@ -1,4 +1,4 @@
-// LINT_TAG DFDB833501F980266D6BD58DA326FF810992E60DC0F24911DAAB879CB866705E
+// LINT_TAG CCE6CF5C46CDCD03B395A2DFD0D4B6C599335BF0871A92ED32CFAE5986462662
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -351,6 +351,10 @@ class ReassigneeFindFormController{
             } else if(fromModuleScreen == "NC_TYPE_APPR") {
                 angular.element('#findAssigneeModel').modal('hide');
                 parentScope.approvalGroupClickOk(this.newWhoResp);
+            } 
+            else if(fromModuleScreen == "APPROVAL_FIND_FORM") {
+                angular.element('#findAssigneeModel').modal('hide');
+                parentScope.approvalGroupClickOk(assigneeRowData);
             } 
             else {
                 if(this.newWhoResp){

@@ -1,4 +1,4 @@
-// LINT_TAG A2A80A994E994767345DAB81BC1BCA5507EA1AA33EDF654BB861867C083CB635
+// LINT_TAG F8B0463996504152185951F4B86F04D8E403051484C7608637CCC598F82905BE
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -18,6 +18,7 @@ class TaskCodeController extends CodeMaintenanceController {
             this.initLanguage( $timeout );
         }
 
+        $log.info("StateParams:", $stateParams);
         if($stateParams && $stateParams.accessType && $stateParams.accessType == "E"){
             this.domain.viewOnly = false;
         }else{
