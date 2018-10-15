@@ -5634,6 +5634,7 @@ PART_NUMBER_RELATION = Part Number Relation
 DEFAULT_ITEM_TYPE = Default Item Type
 WAREHOUSE_ITEM_RELATION_MASS_UPDATE = Warehouse Item Relation Mass Update
 TRACE_BY = Trace By
+DUPLICATE_APPROVAL_REL_EXIST = A duplicate Approval Group Relation already exists. Please re-enter.
 SELECT_AT_LEAST_ONE_ITEM_FORM_MASS_UPDATE = You must select at least one record to perform a Mass Update
 ALLOW_USER_TO_MAINTAIN_DASHBOARD_CONFIGURATION = Allow user to maintain Dashboard Configuration 
 ALLOW_SECURITY_GROUP_TO_VIEW_PRINT_ATTACHMENTS_MARKED_AS_PROPRIETARY = Allow security group to view / print attachments or Part Numbers marked as "Proprietary" or Export Restricted"
