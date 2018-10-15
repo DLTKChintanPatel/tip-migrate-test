@@ -18,6 +18,7 @@ class TaskCodeController extends CodeMaintenanceController {
             this.initLanguage( $timeout );
         }
 
+        $log.info("StateParams:", $stateParams);
         if($stateParams && $stateParams.accessType && $stateParams.accessType == "E"){
             this.domain.viewOnly = false;
         }else{
