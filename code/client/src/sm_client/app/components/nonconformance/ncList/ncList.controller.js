@@ -1,4 +1,4 @@
-// LINT_TAG 1BA73B3DD47759AC6CCF7ED24B8378162572A21C9ED27E494CA6B7960578FF6D
+// LINT_TAG E518003462E4BBB3F75EE753A0EA858DEA5FF9B131D7E67CF6F523DCD6CBE3A4
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -281,7 +281,7 @@ class NcListController extends NonconformanceController {
                 var dataGrid = getGridInstance( self.ncListGridContainer );
                 let filter = dataGrid.getCombinedFilter();
                 $log.info( 'filter', filter );
-                let sortOptions = dataGrid.getDataSource().sort();
+                let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
 
                 var lastSelectedRow = self.domain.getSelectedListRow();
                 var keys = dataGrid.getSelectedRowKeys();

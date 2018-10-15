@@ -1,4 +1,4 @@
-// LINT_TAG ADA3791F60F1C833F3E74000EE37EBB84B78B816C89AFFA330819E09542AB08E
+// LINT_TAG 5790B0D8930B8F7D0FD338A59E43A4E5146632B2A7691634D9EA7501E895B405
 'use strict';
 import $log from 'hlog';
 import WarehouseController from '../warehouse.controller'
@@ -107,7 +107,7 @@ class WarehousePartNumberController extends WarehouseController {
             if (this.domain.warehousePartNumberData.length > 0) {
                 let filter = dataGrid.getCombinedFilter();
                 $log.info('filter', filter);
-                let sortOptions = dataGrid.getDataSource().sort();
+                let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
 
                 let lastSelectedRow = self.currentSelectedRecord;
                 let keys = dataGrid.getSelectedRowKeys();

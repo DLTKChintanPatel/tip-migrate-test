@@ -1,4 +1,4 @@
-// LINT_TAG 337DDF54A40BC940FE3F2A59CF125D9DF36DAFDB78314E94D5B98A21BF46CAE1
+// LINT_TAG EF2B04041E21E495018E5FAE4AC56F089FD961AEDEFF7C0E8C6E58608B5A4601
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -83,7 +83,7 @@ class SpecificInstructionListController extends SpecificInstructionController {
             if(this.domain.specificInstructionGridData.length > 0){
                 let filter = dataGrid.getCombinedFilter();
                 $log.info('filter', filter);
-                let sortOptions = dataGrid.getDataSource().sort();
+                let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
 
                 let lastSelectedRow = self.domain.currentSelectedSpecificInstructionRecord;
                 let keys = dataGrid.getSelectedRowKeys();

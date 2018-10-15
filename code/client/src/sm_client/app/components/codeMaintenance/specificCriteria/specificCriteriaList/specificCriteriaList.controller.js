@@ -1,4 +1,4 @@
-// LINT_TAG E85626EE1404D7B5BFC215BBD64F8A0F50D5F0A78364151D9C7D1A01433E8042
+// LINT_TAG 67D6A9E5CC83406C6F4760AB783EBD9BC596C2A63D0FAE7759B21AFF60231357
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../specificCriteria.controller';
@@ -147,7 +147,7 @@ class SpecificCriteriaListController extends SpecificCriteriaController {
                 var dataGrid = getGridInstance( self.specificCriteriaListGridContainer );
                 let filter = dataGrid.getCombinedFilter();
                 $log.info( 'filter', filter );
-                let sortOptions = dataGrid.getDataSource().sort();
+                let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
 
                 var lastSelectedRow = self.specificcriteriadomain.getSelectedListRow();
                 var keys = dataGrid.getSelectedRowKeys();
