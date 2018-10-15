@@ -1,4 +1,4 @@
-// LINT_TAG B9DB6B068223C333F3BDD765A417DBE31BDF53178351BFE98CB5CCD8D40D41AF
+// LINT_TAG E90A9226834F2B09511A04198433B5A6C3770DAB3EAD3DA61069C8978B398BBC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -467,7 +467,7 @@ public class NcTypeDAO extends BaseDAO {
         ncType.setRevDate(null); //set using utils.getCurrentDBDate
         ncType.setWhoModified(null); //set on client side passing in.
         ncType.setPnValidate("O");
-        ncType.setRNmbrValidate("O");
+        ncType.setrNmbrValidate("O");
         ncType.setContractValidate("O");
         ncType.setProjectValidate("O");
         ncType.setPriorityValidate("O");

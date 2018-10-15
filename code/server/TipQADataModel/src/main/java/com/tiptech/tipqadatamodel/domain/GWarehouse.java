@@ -1,3 +1,4 @@
+// LINT_TAG 212CE82D78A3C628106029190EA0188CB1515550074927B7ED5E9EFB8607938
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -27,6 +28,11 @@ public class GWarehouse  implements java.io.Serializable {
      private String RStatus;
      private String locationScrap;
      private String locationDit;
+     private String locationAcceptBin;
+     private String locationRejectBin;
+     private String locationMrbBin;
+     private String locationScrapBin;
+     private String locationDitBin;
 
     public GWarehouse() {
     }
@@ -187,6 +193,46 @@ public class GWarehouse  implements java.io.Serializable {
     
     public void setLocationDit(String locationDit) {
         this.locationDit = locationDit;
+    }
+
+    public String getLocationAcceptBin() {
+        return locationAcceptBin;
+    }
+
+    public void setLocationAcceptBin(String locationAcceptBin) {
+        this.locationAcceptBin = locationAcceptBin;
+    }
+
+    public String getLocationRejectBin() {
+        return locationRejectBin;
+    }
+
+    public void setLocationRejectBin(String locationRejectBin) {
+        this.locationRejectBin = locationRejectBin;
+    }
+
+    public String getLocationMrbBin() {
+        return locationMrbBin;
+    }
+
+    public void setLocationMrbBin(String locationMrbBin) {
+        this.locationMrbBin = locationMrbBin;
+    }
+
+    public String getLocationScrapBin() {
+        return locationScrapBin;
+    }
+
+    public void setLocationScrapBin(String locationScrapBin) {
+        this.locationScrapBin = locationScrapBin;
+    }
+
+    public String getLocationDitBin() {
+        return locationDitBin;
+    }
+
+    public void setLocationDitBin(String locationDitBin) {
+        this.locationDitBin = locationDitBin;
     }
 
 }

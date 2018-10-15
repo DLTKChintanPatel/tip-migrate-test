@@ -1,4 +1,4 @@
-// LINT_TAG 904DDA59AC45AD4FA3743BCD4B59B8FDCDC7EBDE8DFF0F40ACCB5BA1B1D227F
+// LINT_TAG 8DEF41AFC977AF0696DDFB23D403BCD25228F4654DAC8C80B1812A9A50836A60
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -19,6 +19,7 @@ import com.tiptech.tipqadatamodel.dto.NcProcessReportTypeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcProcessReportTypeResponseDTO;
 import com.tiptech.tipqaservices.dto.NcAssocWorkOrdersListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.NcSerialCreateDTO;
+import com.tiptech.tipqadatamodel.dto.NcVoidDTO;
 import com.tiptech.tipqadatamodel.dto.NonconformListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.PortalNonconformanceResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PortalRequestDTO;
@@ -81,6 +82,7 @@ import com.tiptech.tipqaservices.dto.ReassignNcRequestDTO;
 import com.tiptech.tipqaservices.dto.ReassignNcResponseDTO;
 import com.tiptech.tipqaservices.dto.RecordLockingResponseDTO;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
+import com.tiptech.tipqaservices.dto.ResultDTO;
 import com.tiptech.tipqaservices.dto.SimpleCodeRequestDTO;
 import com.tiptech.tipqaservices.dto.StandardClosureRequestDTO;
 import com.tiptech.tipqaservices.dto.StandardClosureResponseDTO;
@@ -1646,6 +1648,27 @@ public class NonconformanceController {
             }
         } catch (Exception e) {
             response = new NcProcessReportTypeResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response.setMessage(e.getMessage());
+        }
+        return response;        
+    }
+    
+    @RequestMapping(value = "nc/voidNonconformance", method = RequestMethod.PUT)
+    public @ResponseBody ResultDTO voidNonconformance(@RequestBody NcVoidDTO req) {
+        ResultDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = nonconformanceService.voidNonconformance(req);
+            } else {
+                response = new ResultDTO();
+                response.setSuccess(false);
+                response.setMessage("REQUEST_PARAMS_INVALID");
+            }
+        } catch (Exception e) {
+            response = new ResultDTO();
+            response.setSuccess(false);
             logger.error(e.getMessage(), e);
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
             response.setMessage(e.getMessage());
