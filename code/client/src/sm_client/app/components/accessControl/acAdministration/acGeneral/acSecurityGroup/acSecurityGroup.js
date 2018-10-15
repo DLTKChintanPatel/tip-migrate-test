@@ -1,4 +1,4 @@
-// LINT_TAG 89052C7F83C27ACBF406098CE6EE80F7438D53F0E151D2B8EF2048A736425244
+// LINT_TAG 513406C50F9CF206460BF3C4300D93944AB7AE233B4AA17E46ABE53C6C362992
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -26,6 +26,9 @@ let acSecurityGroup = angular.module( 'app.acsecuritygroup', [
             .state( 'app.accesscontrol.acsecuritygroup', {
                 "abstract": true,
                 "url":      '/acsecuritygroup',
+                params: {
+                    accessType: null,
+                },
                 "template": '<acsecuritygroup></acsecuritygroup>'
             } );
     } )
