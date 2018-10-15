@@ -1,4 +1,4 @@
-// LINT_TAG A1E0DC6AC7293EE6A94404BEC64A2B928C97045C8988737FE44A2310A09E1FC5
+// LINT_TAG 2F8969D743EF0524930C4A68709096EEDD47C8337A7AB17DB5CDC7100D735D84
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -163,6 +163,7 @@ public class GBusinessUnit  implements java.io.Serializable {
      private String workOrderAsLotCode;
      private String useCauseCodePaymentDisp;
      private String allowMassUpdateItemMaster;
+     private String enableWarehouseItemRel;
 
     public GBusinessUnit() {
     }
@@ -1484,5 +1485,15 @@ public class GBusinessUnit  implements java.io.Serializable {
     public void setAllowMassUpdateItemMaster(String allowMassUpdateItemMaster) {
         this.allowMassUpdateItemMaster = allowMassUpdateItemMaster;
     }
+
+    public String getEnableWarehouseItemRel() {
+        return enableWarehouseItemRel;
+    }
+
+    public void setEnableWarehouseItemRel(String enableWarehouseItemRel) {
+        this.enableWarehouseItemRel = enableWarehouseItemRel;
+    }
+    
+    
     
 }

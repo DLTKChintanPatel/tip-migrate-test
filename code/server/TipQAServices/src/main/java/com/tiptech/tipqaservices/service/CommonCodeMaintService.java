@@ -1,4 +1,4 @@
-// LINT_TAG 322CA387D165809953526BF751B0C9A9F181105F40C531D01FED4E28CD4D3854
+// LINT_TAG 471837D31CC65D673BC54F92DEE17E86A80F35B46D793541B693F7AFE83BD1EF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -737,8 +737,9 @@ public class CommonCodeMaintService {
             response.setMessage("DUPLICATE_RECORD");
         } else {
             GWarehouse warehouseRecord = warehouseDAO.saveOrUpdateWarehouseRecord(request.getWarehouseRecord(), request.isIsNew());
-            if (request.isIsNew()) {
-                warehouseRecord.setGWarehousePk(warehouseRecord.getGWarehousePk() + 1);
+            if(request.isIsNew()) {
+                // Retrieve the record again to get the correct primary key
+                warehouseRecord = warehouseDAO.getWarehouse(request.getWarehouseRecord().getWarehouse(), businessUnits).get(0);
             }
             response.setWarehouseRecord(warehouseRecord);
         }
@@ -757,7 +758,7 @@ public class CommonCodeMaintService {
         if(request.getWarehouseItemRelationList() != null && request.getWarehouseItemRelationList().size() > 0) {
             response.setSuccess(warehouseDAO.updateWarehouseItemRelations(request.getWarehouseItemRelationList(), userInfo.getLoginId(), dateUtils.getCurrentDBDate()));
         } else {
-            response.setSuccess(true);
+            response.setSuccess(false);
         }
         return response;
     }

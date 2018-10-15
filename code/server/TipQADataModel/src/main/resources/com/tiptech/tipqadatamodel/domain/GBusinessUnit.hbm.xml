@@ -623,5 +623,8 @@
         <property name="allowMassUpdateItemMaster" type="string">
             <column length="1" name="ALLOW_MASS_UPDATE_ITEM_MASTER" not-null="true"/>
         </property>
+        <property name="enableWarehouseItemRel" type="string">
+            <column length="1" name="ENABLE_WAREHOUSE_ITEM_REL" not-null="true"/>
+        </property>
     </class>
 </hibernate-mapping>
