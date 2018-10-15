@@ -1,7 +1,8 @@
-// LINT_TAG BAA2A3C77F5BAB894602FAD4C15596E7B1ABB73EB142DD5D0D78D6097B8F2959
+// LINT_TAG 804EC190FCC69185DBF9858C6EE57FE3586C2D988E43D38E38F356317EBF5468
 'use strict';
 import $log from 'hlog';
 import CustomerMasterController from '../customerMaster.controller'
+import {openCustomerFindForm} from '../../../common/customerFindForm/customerFindForm.controller';
 
 class CustomerMasterFormViewController extends CustomerMasterController {
     constructor(customerMasterGeneralService, dataService, $state, customermasterdomain, $stateParams, $q, $scope, $location, $timeout, customermasterservice) {
@@ -14,41 +15,48 @@ class CustomerMasterFormViewController extends CustomerMasterController {
         this.parentScope = $scope.$parent.$parent.vm;
         this.customerMasterService = customermasterservice;
         this.domain = customermasterdomain;
-
-        this.record = {};
-       /*  if(this.domain.currentSelectedRecord && this.domain.recordEdited == false){
-            this.record = angular.copy(this.domain.currentSelectedRecord);
-        }
-
-        if(this.domain.recordEdited){
-            this.record.businessUnit = this.userData.businessUnit;
-        }
+        this.userData = this.dataService.getUser().getUserData();
 
         let self = this;
+        self.copyGeneralData = {};
+        if(self.domain.currentSelectedRecord){
+            self.gerenarlDataObj = self.domain.currentSelectedRecord;
+            self.copyGeneralData = angular.copy(self.domain.currentSelectedRecord);
+        }else{
+            self.gerenarlDataObj = {};
+        }
 
-        $scope.$on( 'RECORD_CHANGED', function ( event, arg ) {
-            self.record = angular.copy(self.domain.currentSelectedRecord);
-        } );
+    //    if(this.domain.currentSelectedRecord && this.domain.recordEdited == false){
+    //         this.record = angular.copy(this.domain.currentSelectedRecord);
+    //     }
+
+    //     if(this.domain.recordEdited){
+    //         this.record.businessUnit = this.userData.businessUnit;
+    //     }
+
         $scope.$on( 'SAVE_DATA', function ( event, arg ) {
-            if(self.record.customerMaster && self.record.customerMaster != ""){
-                self.saveData(self.record);
+            if(self.gerenarlDataObj.customerNumber && self.gerenarlDataObj.customerName != ""){
+                self.saveData(self.gerenarlDataObj);
             }else{
-                self.scope.$emit("SET_WARNING_MESS",self.vari[0].ENTER_COMPLAINT_CODE);
+                self.scope.$emit("SET_WARNING_MESS",self.vari[0].PLEASE_ENTER_CUSTOMER_NAME_BEFORE_CONTINUING);
                 angular.element('#warningMess').modal('show');
             }
         } );
+
         $scope.$on( 'CANCEL_DATA', function ( event, arg ) {
-            self.record = angular.copy(self.domain.currentSelectedRecord);
+            self.gerenarlDataObj = angular.copy(self.copyGeneralData);
         } );
+
         $scope.$on( 'CREATE_DATA', function ( event, arg ) {
-            self.record = [];
-            self.record = {
+            self.copyGeneralData  = angular.copy(self.gerenarlDataObj);
+            self.gerenarlDataObj = {};
+            self.gerenarlDataObj = {
                 businessUnit: self.userData.businessUnit,
             }
         } );
-        $scope.$on( 'DELETE_DATA', function ( event, arg ) {
-            self.record = angular.copy(self.domain.currentSelectedRecord);
-        } ); */
+    //     $scope.$on( 'DELETE_DATA', function ( event, arg ) {
+    //         self.record = angular.copy(self.domain.currentSelectedRecord);
+    //     } );
         
         $scope.$on( '$stateChangeStart', function ( event, toState, toParams, fromState, fromParams ) {
             if ( self.domain.recordEdited ) {
@@ -56,29 +64,66 @@ class CustomerMasterFormViewController extends CustomerMasterController {
                 self.scope.$emit("SET_WARNING_MESS",self.vari[0].SAVE_DATA_WARNING);
                 angular.element('#warningMess').modal('show');
             }
-            // transitionTo() promise will be rejected with
-            // a 'transition prevented' error
         } );
     }
+
+    dataModified(){
+        this.copyGeneralData = angular.copy(this.domain.currentSelectedRecord);
+        this.domain.recordEdited = true;
+        this.domain.saveDataDisable = false;
+    }
+
     
-    loadCustomerGeneralData(){
-        $log.info( 'loadCustomerGeneralData' );
+    saveData(record){
+        if(!record.GCustomerPk){
+            record.GCustomerPk = 0;
+            record.RStatus = "A";
+        }
         let params = {
-            customerNumber: this.domain.currentSelectedRecord.customerNumber,
-            RStatus: this.domain.currentSelectedRecord.RStatus,
-            businessUnit: this.userData.businessUnit
-        };
-        this.dataService.getCustomerSites( params )
+            gCustomer: record,
+        }
+
+        this.dataService.saveUpdateGeneralCustomerData( params )
             .then( data => {
-                $log.info( 'getCustomerSites: ', data );
+                $log.info( 'saveUpdateCustomerMaster: ', data );
                 if ( data.data.message ) {
-                    this.scope.$emit("SET_WARNING_MESS",data.data.message);
-                    angular.element('#warningMess').modal('show');
+                    // if ( data.data.message == "DUPLICATE_COMPLAINT_CODE" ) {
+                    //     this.customerScope.$emit("SET_WARNING_MESS",this.vari[0].DUPLICATE_COMPLAINT_CODE);
+                    //     angular.element('#warningMess').modal('show');
+                    // }else{
+                        this.customerScope.$emit("SET_WARNING_MESS",data.data.message);
+                        angular.element('#warningMess').modal('show');
+                    // }
                 } else {
-                    this.domain.customerSitesData = data.data.customerSitesData;
+                    this.domain.currentSelectedRecord = data.data.gCustomer;
+                    if ( this.domain.newRecord == true ) {
+                        this.domain.customerListGridData.push( data.data.gCustomer );
+                        this.domain.currentRecordIndex = ( this.domain.customerListGridData.length - 1 );
+                    } else {
+                        this.domain.customerListGridData[this.domain.currentRecordIndex] = data.data.gCustomer;
+                    }
+                    this.domain.saveCancel();
+                    this.gerenarlDataObj = this.domain.currentSelectedRecord;
                 }
             } );
+        
     }
+
+    //Find Form Start
+    openCustomerFindForm() {
+        angular.element('#customerQuery').modal('show');
+        openCustomerFindForm(this);
+    }
+
+    customerFindFormGridClickOK(selectedRows) {
+        if (selectedRows != null && selectedRows[0] != null) {
+            this.gerenarlDataObj.customerNumber = selectedRows[0].customer;
+        }
+        angular.element('#customerQuery').modal('hide');
+    }
+
+    //Find Form End
+    
 }
 
 export default CustomerMasterFormViewController;

@@ -1,4 +1,4 @@
-// LINT_TAG C285DACAEB3BF04EAA9C864B982F55786C49D06C864F0D8457773B06504F851D
+// LINT_TAG 5F9025F9472B66CE1CE5CE0A1F43BD42A4FF5FEEC241FFAEC2C19D03082B0A8D
 'use strict';
 import $log from 'hlog';
 import CustomerMasterController from '../customerMaster.controller'
@@ -14,6 +14,7 @@ class CustomerMasterQueryController extends CustomerMasterController {
         this.parentScope = $scope.$parent.$parent.vm;
         this.customerMasterService = customermasterservice;
         this.domain = customermasterdomain;
+        this.userData = this.dataService.getUser().getUserData();
         this.loadInit();     
 
         let self = this;
