@@ -1,4 +1,4 @@
-// LINT_TAG 1FD468AD7AFA0780C0AF0D924C7A42A4AB32B9B0B6D7292BCC016459A3719BFA
+// LINT_TAG BB4D8A2FCA65745B0A13AB171A38CD42DEDEF488F152B010B1CB1C9DF01186BC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -26,6 +26,8 @@ import com.tiptech.tipqadatamodel.dto.ComplaintCodeUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CorrectiveActionCodeUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CustomerMasterQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CustomerMasterQueryResponseDTO;
+import com.tiptech.tipqadatamodel.dto.CustomerMasterSaveGeneralRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CustomerMasterSaveGeneralResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CustomerSitesRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CustomerSitesResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DefectCodeUpdateRequestDTO;
@@ -728,6 +730,20 @@ public class CommonCodeMaintController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new SuccessDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/cm/saveUpdateGeneralCustomerData", method = RequestMethod.PUT)
+    public CustomerMasterSaveGeneralResponseDTO saveGeneralCustomerData(@RequestBody CustomerMasterSaveGeneralRequestDTO request) {
+        CustomerMasterSaveGeneralResponseDTO response = null;
+        try {
+            response = commonCodeMaintService.saveGeneralCustomerData(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new CustomerMasterSaveGeneralResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }

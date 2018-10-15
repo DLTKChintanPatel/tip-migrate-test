@@ -1,4 +1,4 @@
-// LINT_TAG 524F79B6691E26EBF6EC1300E713143237F5A0B2BD3F48E29FA7DD84E3295E97
+// LINT_TAG FC635E18D1A39B0CD50AE1D083E9D7EB189717EBAB0CDDED8D536CCFB2D1DD6F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -19,6 +19,7 @@ import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
+import org.hibernate.Transaction;
 import org.hibernate.criterion.DetachedCriteria;
 import org.hibernate.criterion.Projections;
 import org.hibernate.criterion.Restrictions;
@@ -171,7 +172,7 @@ public class CustomerDAO {
         DetachedCriteria detachedCr = DetachedCriteria.forClass(GCustomerSites.class);
         cr.add(Restrictions.in("businessUnit", businessUnitList));
         detachedCr.add(Restrictions.in("businessUnit", businessUnitList));
-        cr.add(Restrictions.in("RStatus", req.getRStatus()));
+        cr.add(Restrictions.eq("RStatus", req.getRStatus()));
         
         if(!StringHelper.isNullorEmpty(req.getCustomerNumber())){
             if (req.getCustomerNumber().contains("%") || req.getCustomerNumber().contains(" ")) {
@@ -256,9 +257,41 @@ public class CustomerDAO {
         Session session = sessionFactory.getCurrentSession();
         Criteria ca = session.createCriteria(GCustomerSites.class);
         ca.add(Restrictions.in("businessUnit", buList));
-        ca.add(Restrictions.in("RStatus", req.getRStatus()));
+        ca.add(Restrictions.eq("RStatus", req.getRStatus()));
         ca.add(Restrictions.eq("customerNumber", req.getCustomerNumber()));
         GCustomerSites customerRecord = (GCustomerSites)ca.uniqueResult();
+        return customerRecord;
+    }
+    
+    public void saveGeneralCustomerData(GCustomer gCustomer) {
+
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+
+            session.saveOrUpdate(gCustomer);
+            tx.commit();
+            session.close();
+
+        } catch (Exception e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            session.close();
+            throw e;
+        }
+
+    }
+    
+    public GCustomer getGeneralCustomerData(GCustomer req) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria ca = session.createCriteria(GCustomer.class);
+        ca.add(Restrictions.eq("businessUnit", req.getBusinessUnit()));
+        ca.add(Restrictions.eq("RStatus", req.getRStatus()));
+        ca.add(Restrictions.eq("customerNumber", req.getCustomerNumber()));
+        GCustomer customerRecord = (GCustomer)ca.uniqueResult();
         return customerRecord;
     }
     
