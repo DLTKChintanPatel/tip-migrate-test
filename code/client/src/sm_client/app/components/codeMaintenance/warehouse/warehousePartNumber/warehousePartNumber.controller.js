@@ -1,4 +1,4 @@
-// LINT_TAG A868BACFCB2FF17416ED4DA3685F625DC31C7902A40CAAD593736B1C0CD6E46D
+// LINT_TAG B4952C52BC8098EA3418F89AC8BFC8DB18BAC8ECE56B78C9270698394354C792
 'use strict';
 import $log from 'hlog';
 import WarehouseController from '../warehouse.controller'
@@ -92,10 +92,14 @@ class WarehousePartNumberController extends WarehouseController {
         gridConfig.selection = {
             mode: 'multiple'
         };
-        gridConfig.editing = {
-            "mode": 'cell',
-            allowUpdating: true,
-        };
+
+        if (!this.readOnly) {
+            gridConfig.editing = {
+                "mode": 'row',
+                allowUpdating: true,
+            };
+        }
+
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady');
