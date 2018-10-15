@@ -192,7 +192,7 @@
 
                     <!-- <li class="nav-item" ng-if="vm.userData.moduleId == vm.enums.MODULE_NAME.SFE"> -->
                     <!-- Master Data is Global -->
-                    <li class="nav-item">
+                    <li class="nav-item" ng-if="!vm.userData.restrictSupplier">
                         <a ng-click="vm.megaMenu('MASTER_DATA')">
                             <span class="left-menu-icon">
                                 <img src="images/icons/favorites.png" title="Master Data">
@@ -200,7 +200,7 @@
                             <span class="title">{{vm.vari[0].MASTER_DATA}}</span>
                         </a>
                     </li>
-                    <li class="nav-item" ng-if="vm.userData.licenseInfo.ac">
+                    <li class="nav-item" ng-if="(!vm.userData.restrictSupplier && vm.userData.licenseInfo.ac)">
                         <a ng-click="vm.megaMenu('AC')">
                             <span class="left-menu-icon">
                                 <img src="images/icons/access_control.png" title="Access Control">
