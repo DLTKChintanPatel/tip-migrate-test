@@ -1,4 +1,4 @@
-// LINT_TAG 65DC6890F5B760A9EBD535ABB437E268A6FC0AB819628B869DA2AA763B0F48B
+// LINT_TAG F79446899BD1B0588EF1061C4320949F9E6EC0E55D0B5BD7738D41CA72ACFA31
 'use strict';
 //import $log from 'hlog';
 import acSecurityGroupController from '../acSecurityGroup.controller';
@@ -11,6 +11,63 @@ class acSecurityGroupSecurityViewController extends acSecurityGroupController {
         this.domain = acsecuritygroupdomain;
         this.acSecurityGroupSecurityViewService = acSecurityGroupSecurityViewService;
         this.userData = this.dataService.getUser().getUserData();
+
+        if( this.domain.currentSelectedRecord ){
+            this.record = angular.copy(this.domain.currentSelectedRecord);
+        }else{
+           this.record = {}; 
+        }
+
+        if(this.domain.recordEdited){
+            this.createRecord();
+        }
+        
+        let self = this;
+        
+        $scope.$on('RECORD_CHANGED', function( event ){
+            self.record = angular.copy(self.domain.currentSelectedRecord);
+        });
+
+        $scope.$on( 'CREATE_DATA', function ( event, arg ) {
+            self.createRecord();
+        });
+
+        $scope.$on( '$stateChangeStart', function ( event, toState, toParams, fromState, fromParams ) {
+            if ( self.domain.recordEdited ) {
+                event.preventDefault();
+                self.scope.$emit("SET_WARNING_MESS",self.vari[0].SAVE_DATA_WARNING);
+                angular.element('#warningMess').modal('show');
+            }
+            // transitionTo() promise will be rejected with
+            // a 'transition prevented' error
+        } );
+    }
+
+    createRecord(){
+        this.record = {
+            securityGroup: "",
+            securityDesc: "",
+            itarAllowFindPartForm: "F",
+            itarAllowFindProcessForm: "F",
+            allowDashboardConfig: "F",
+            allowProprietaryAttachments: "F",
+            allowEnterpriseIdChange: "F",
+            allowToReprintSerialnum: "F",
+            enablePartControl: "F",
+            allowPartHoldRelease: "F",
+            allowCombAccessToTooltypes: "F",
+            allowWoCloseVerification: "F",
+            allowAmUseCriteriaStatus: "F",
+            allowGtUseCriteriaStatus: "F",
+            allowIpUseCriteriaStatus: "F",
+            allowRiUseCriteriaStatus: "F",
+            allowViewArchive: "F",
+            allowQueryLbuCodeMaint: "F",
+            allowModifyAltOperation: "F",
+            limitUserToCurrOp: "F",
+            RStatus: "A",
+            businessUnit: this.userData.businessUnit
+        }
     }
 }
 

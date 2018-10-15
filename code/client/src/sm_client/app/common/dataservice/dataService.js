@@ -1,4 +1,4 @@
-// LINT_TAG 1DD83FE97CD31879C96F76D3B43C7DEF9171096C9613A478FEAFAE7DC9BE8867
+// LINT_TAG 723235C64B1B09A48030E0E1714DFD89C881FA61A6698A594F09A0C0817FD086
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4083,7 +4083,7 @@ class DataService {
         return this.doPut("cm/saveOrUpdateCountryCode", params);
     }
 
-    //Security Group Maintenance
+    //Record Lock
     getSecurityGroupQueryResult( params ) {
         return this.doPut("securityGroup/query", params);
     }
@@ -4141,6 +4141,10 @@ class DataService {
 
     updateWarehouseItemRelations(params) {
         return this.doPut("cm/updateWarehouseItemRelations", params);
+    }
+
+    saveUpdateGeneralCustomerData(params) {
+        return this.doPut("cm/saveUpdateGeneralCustomerData", params);
     }
 
     static factory ( $q, $http, restService ) {

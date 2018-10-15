@@ -1,4 +1,4 @@
-// LINT_TAG 78A412D6B5B235C525744F1A94908C908D5257C17B47F3B1987FF6B0FFE42AEE
+// LINT_TAG 84A255164382560C119059802274400C9CC8DD124DBBF0561452CD0F4AAB3807
 'use strict';
 import mdRoutingController from '../mdRouting.controller';
 import GridController from '../../../grid/grid.controller';
@@ -205,12 +205,21 @@ class mdRoutingOpStepController extends mdRoutingController {
         angular.element('#yesRoutingOpWarningModal').modal('show');
     }
 
+    trueToT(obj) {
+        obj.opControlManufacturing = obj.opControlManufacturing === true || obj.opControlManufacturing == 'T' ? 'T' : 'F';
+        obj.opControlInspection = obj.opControlInspection === true || obj.opControlInspection == 'T' ? 'T' : 'F';
+        obj.opControlOsp = obj.opControlOsp === true || obj.opControlOsp == 'T' ? 'T' : 'F';
+        obj.reworkStep = obj.reworkStep === true || obj.reworkStep == 'T' ? 'T' : 'F';
+        obj.fromHost = obj.fromHost === true || obj.fromHost == 'T' ? 'T' : 'F';
+    }
+
     applyStepRelation(){
         var allowSave = true;
         for(var i=0; i<this.opStepListGridData.length;i++){
             if(this.RowValidation(this.opStepListGridData[i]) == false){
                 allowSave = false;
             }
+            this.trueToT(this.opStepListGridData[i]);
         }
 
         if(allowSave == true){
@@ -218,7 +227,7 @@ class mdRoutingOpStepController extends mdRoutingController {
                 businessUnit: this.userData.businessUnit,
                 isNew: false,
                 routeCode: this.domain.routingData.routeCode,
-                operationSteps: this.opStepListGridData,
+                operationSteps: this.opStepListGridData
             }
             this.dataService.saveUpdateRouting(params)
             .then(data => {

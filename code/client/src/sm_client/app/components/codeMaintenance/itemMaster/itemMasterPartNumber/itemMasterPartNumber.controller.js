@@ -1,4 +1,4 @@
-// LINT_TAG 1B69E9D8A717ABB91552F238551EF65E61053C436F616B59AD0A8A8DEB8E76F3
+// LINT_TAG E36879DCF1C639420153D50BF35B1873C048D17B6384D03869367F832AB33C59
 'use strict';
 import $log from 'hlog';
 import ItemMasterController from '../itemMaster.controller';
@@ -194,6 +194,7 @@ class ItemMasterPartNumber extends ItemMasterController {
         this.itemMasterRecord.traceByShelfLife = "F";
         this.itemMasterRecord.traceByHeatCode = "F";
         this.itemMasterRecord.traceByWorkOrder = "F";
+        this.itemMasterRecord.traceByTraceCode = "F";
         this.itemMasterRecord.traceByUid = "F";
         this.itemMasterRecord.shelfLife = 0;
         this.itemMasterRecord.itemType = "E";
