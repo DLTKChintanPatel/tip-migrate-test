@@ -1,4 +1,4 @@
-// LINT_TAG 1CADFCD51BDE2E8561F940246F8E277EF74FE9DFA8C9C292A4CDADA0B1227947
+// LINT_TAG E95C2DD4809CFA06CE7D6414219C705F6473B4A28A6BDA771BC1B9A9B58EF6F6
 'use strict';
 import $log from 'hlog';
 
@@ -7,21 +7,25 @@ class acSecurityGroupListService {
         this.dataService = dataService;
     }
 
+    getSecurityGroupQueryResult(params) {
+        return this.dataService.getSecurityGroupQueryResult(params).then(result => result.data);
+    }
+
     getSecurityGroupListGridColumns(lang) {
         let columns = [
             {
                 alignment: 'center',
-                dataField: '',
+                dataField: 'securityGroup',
                 caption: lang.SECURITY_GROUP
             },
             {
                 alignment: 'center',
-                dataField: '',
+                dataField: 'securityDesc',
                 caption: lang.DESCRIPTION
             },
             {
                 alignment: 'center',
-                dataField: '',
+                dataField: 'itarAllowFindPartForm',
                 caption: lang.ALLOW_SECURITY_GROUP_TO_USE_THE_FIND_PART_NUMBER_FUNCTION
             },
                         {
