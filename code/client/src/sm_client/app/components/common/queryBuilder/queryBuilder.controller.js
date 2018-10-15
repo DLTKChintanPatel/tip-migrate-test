@@ -1242,7 +1242,7 @@ class QueryBuilderController extends ComponentController {
                 if ( operation.valAllowed == "T" ) {
                     let criteriaValue = this.captureValue(this, row.elements[2], operation);
                     $log.info("criteriaValue: " + criteriaValue);
-                    isValid = validateCriteriaValueBasedOnValidationType( operation.valType, criteriaValue);
+                    isValid = this.validateCriteriaValueBasedOnValidationType( operation.valType, criteriaValue);
                     if(!isValid) {
                         break validate;
                     }               
