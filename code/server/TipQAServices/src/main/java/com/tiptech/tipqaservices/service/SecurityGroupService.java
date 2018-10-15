@@ -1,4 +1,4 @@
-// LINT_TAG 3A22C75F76C8AC50386EAF3F5C9F9C9090E1C05EF8BDFEEF224CE0B05340B33F
+// LINT_TAG 1D70DD2AEE0C4D3FB0199B122CA559024CCF4567A7DF4D4EDB6D9D1CAC7BD79A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -26,6 +26,7 @@ import com.tiptech.tipqadatamodel.domain.SpcPwadmin;
 import com.tiptech.tipqadatamodel.domain.SrPwadmin;
 import com.tiptech.tipqadatamodel.domain.TmPwadmin;
 import com.tiptech.tipqadatamodel.dto.SecurityGroupFindFormRequestDTO;
+import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.SecGrpToApprDTO;
 import com.tiptech.tipqaservices.dto.SecGrpToApprRelListRequestDTO;
@@ -58,6 +59,9 @@ public class SecurityGroupService {
     
     @Autowired
     private GApprovalGroupsDAO gApprovalGroupDao;
+    
+    @Autowired
+    private DateUtils dateUtils;
     
     public SecurityGroupQueryResponseDTO getSecurityGroupQueryResult(SecurityGroupFindFormRequestDTO request) {
         SecurityGroupQueryResponseDTO response = new SecurityGroupQueryResponseDTO();
@@ -126,13 +130,14 @@ public class SecurityGroupService {
     
     public SecGrpToApprRelListResponseDTO getSecToApprRelList(SecGrpToApprRelListRequestDTO request) {
         SecGrpToApprRelListResponseDTO response = new SecGrpToApprRelListResponseDTO();
-        List<GSecToApprGrp> res = new ArrayList();
+        List<SecGrpToApprDTO> res = new ArrayList();
 
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         List<GSecToApprGrp> secGrpToApprList = securityDao.getSecGrpToApprRelList(request.getSecurityGroup(), request.getBusinessUnit());
 
         for (int i = 0; i < secGrpToApprList.size(); i++) {
             SecGrpToApprDTO obj = new SecGrpToApprDTO();
+            BeanUtils.copyProperties(secGrpToApprList.get(i), obj);
             GApprGroups apprGroup = gApprovalGroupDao.getGApprovalGroups(businessUnits, secGrpToApprList.get(i).getApprovalGroup());
             obj.setApprovalGroupDesc(apprGroup.getGroupName());
             res.add(obj);
@@ -149,17 +154,20 @@ public class SecurityGroupService {
             if(!request.isIsDeleting()) {
                 GApprGroups apprGroup = gApprovalGroupDao.getGApprovalGroups(businessUnits, request.getSecGrpToApprRelList().get(i).getApprovalGroup());
                 if (!isNull(apprGroup)) {
+                    request.getSecGrpToApprRelList().get(i).setDateModified(dateUtils.getCurrentDBDate());
                     securityDao.saveOrUpdate(request.getSecGrpToApprRelList().get(i));
-                    SecGrpToApprRelListRequestDTO listRequest = new SecGrpToApprRelListRequestDTO();
-                    listRequest.setSecurityGroup(request.getSecurityGroup());
-                    listRequest.setBusinessUnit(request.getBusinessUnit());
-                    response = this.getSecToApprRelList(listRequest);
                 } else {
                     response.setMessage("PLEASE_ENTER_VALID_APPROVAL_GROUP");
                 }
             } else {
                 securityDao.deleteObjectInDb(request.getSecGrpToApprRelList().get(i));
             }  
+            if(StringHelper.isNullorEmpty(response.getMessage())) {
+                SecGrpToApprRelListRequestDTO listRequest = new SecGrpToApprRelListRequestDTO();
+                listRequest.setSecurityGroup(request.getSecurityGroup());
+                listRequest.setBusinessUnit(request.getBusinessUnit());
+                response = this.getSecToApprRelList(listRequest);
+            }
         }
         return response;
     }

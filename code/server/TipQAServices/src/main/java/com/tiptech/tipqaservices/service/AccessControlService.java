@@ -1,4 +1,4 @@
-// LINT_TAG 45A09C4BD4269705FC177C56C9FFB02668502F9FF3D1396BA54B66D669F6D77E
+// LINT_TAG 154BDA9AEA66AB1F03FC4B78A3E17FB148CB05798DBA36B1CD552EE1E2D49EF1
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -307,12 +307,11 @@ public class AccessControlService {
                     isValid = false;
                     errorMessage = "DUPLICATE_LOGIN_ID_OR_LOGIN_ALIAS";
                     errorMessage += ":loginiddetails";
+                } else if(request.getSecurityGroups() == null || request.getSecurityGroups().size() == 0) {
+                    isValid = false;
+                    errorMessage = "LOGINID_MUST_HAVE_AT_LEAST_ONE_SECURITY_GROUP";
+                    errorMessage += ":loginidsecuritygrouplist";
                 }
-            }
-
-            if(isValid && acIdsDTO.getAcIdsPk() == 0 && (request.getSecurityGroups() == null || request.getSecurityGroups().size() == 0)) {
-                isValid = false;
-                errorMessage = "LOGINID_MUST_HAVE_AT_LEAST_ONE_SECURITY_GROUP";
             }
             
             if(isValid && !isNull(request.getCurrentBusinessUnit())) {

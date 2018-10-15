@@ -1,4 +1,4 @@
-// LINT_TAG 884EC56F9CE689196EDEE464DA49DD55C5814E39E7AABF08B1627C9F529A1892
+// LINT_TAG 471837D31CC65D673BC54F92DEE17E86A80F35B46D793541B693F7AFE83BD1EF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -70,6 +70,8 @@ import com.tiptech.tipqadatamodel.dto.ComplaintCodeUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CorrectiveActionCodeUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CustomerMasterQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CustomerMasterQueryResponseDTO;
+import com.tiptech.tipqadatamodel.dto.CustomerMasterSaveGeneralRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CustomerMasterSaveGeneralResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CustomerSitesRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CustomerSitesResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DefectCodeUpdateRequestDTO;
@@ -735,8 +737,9 @@ public class CommonCodeMaintService {
             response.setMessage("DUPLICATE_RECORD");
         } else {
             GWarehouse warehouseRecord = warehouseDAO.saveOrUpdateWarehouseRecord(request.getWarehouseRecord(), request.isIsNew());
-            if (request.isIsNew()) {
-                warehouseRecord.setGWarehousePk(warehouseRecord.getGWarehousePk() + 1);
+            if(request.isIsNew()) {
+                // Retrieve the record again to get the correct primary key
+                warehouseRecord = warehouseDAO.getWarehouse(request.getWarehouseRecord().getWarehouse(), businessUnits).get(0);
             }
             response.setWarehouseRecord(warehouseRecord);
         }
@@ -755,8 +758,18 @@ public class CommonCodeMaintService {
         if(request.getWarehouseItemRelationList() != null && request.getWarehouseItemRelationList().size() > 0) {
             response.setSuccess(warehouseDAO.updateWarehouseItemRelations(request.getWarehouseItemRelationList(), userInfo.getLoginId(), dateUtils.getCurrentDBDate()));
         } else {
-            response.setSuccess(true);
+            response.setSuccess(false);
         }
+        return response;
+    }
+    
+    public CustomerMasterSaveGeneralResponseDTO saveGeneralCustomerData(CustomerMasterSaveGeneralRequestDTO request) {
+        CustomerMasterSaveGeneralResponseDTO response = new CustomerMasterSaveGeneralResponseDTO();
+        
+        customerDAO.saveGeneralCustomerData(request.getgCustomer());
+        GCustomer customerData = customerDAO.getGeneralCustomerData(request.getgCustomer());
+        response.setgCustomer(customerData);
+        
         return response;
     }
 }

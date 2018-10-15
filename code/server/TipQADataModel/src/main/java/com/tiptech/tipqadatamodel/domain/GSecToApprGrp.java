@@ -1,5 +1,13 @@
+// LINT_TAG D2934F1FC7140A103001E19320E502E60215E94EA8E5A520FF349C841554456A
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
+
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import java.util.Date;
+
 
 
 
@@ -13,15 +21,21 @@ public class GSecToApprGrp  implements java.io.Serializable {
     private String securityGroup;
     private String approvalGroup;
     private String businessUnit;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
+    private Date dateModified;
+    private String whoModified;
 
     public GSecToApprGrp() {
     }
 
-    public GSecToApprGrp(long GSecToApprGrpPk, String securityGroup, String approvalGroup, String businessUnit) {
+    public GSecToApprGrp(long GSecToApprGrpPk, String securityGroup, String approvalGroup, String businessUnit, Date dateModified, String whoModified) {
        this.GSecToApprGrpPk = GSecToApprGrpPk;
        this.securityGroup = securityGroup;
        this.approvalGroup = approvalGroup;
        this.businessUnit = businessUnit;
+       this.dateModified = dateModified;
+       this.whoModified = whoModified;
     }
    
     public long getGSecToApprGrpPk() {
@@ -53,9 +67,21 @@ public class GSecToApprGrp  implements java.io.Serializable {
         this.businessUnit = businessUnit;
     }
 
+    public Date getDateModified() {
+        return dateModified;
+    }
 
+    public void setDateModified(Date dateModified) {
+        this.dateModified = dateModified;
+    }
 
+    public String getWhoModified() {
+        return whoModified;
+    }
 
+    public void setWhoModified(String whoModified) {
+        this.whoModified = whoModified;
+    }
 }
 
 
