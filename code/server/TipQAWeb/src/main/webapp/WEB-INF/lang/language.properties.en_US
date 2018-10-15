@@ -5582,3 +5582,4 @@ PART_NUMBER_RELATION = Part Number Relation
 DEFAULT_ITEM_TYPE = Default Item Type
 WAREHOUSE_ITEM_RELATION_MASS_UPDATE = Warehouse Item Relation Mass Update
 TRACE_BY = Trace By
+SELECT_AT_LEAST_ONE_ITEM_FORM_MASS_UPDATE = You must select at least one record to perform a Mass Update

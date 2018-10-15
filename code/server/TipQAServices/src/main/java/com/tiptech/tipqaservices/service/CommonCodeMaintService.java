@@ -1,4 +1,4 @@
-// LINT_TAG CBAC6DC342E64E3414CD2FB07E4B1142A0354C1203430CA35485E24506AFAD11
+// LINT_TAG 884EC56F9CE689196EDEE464DA49DD55C5814E39E7AABF08B1627C9F529A1892
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -102,6 +102,7 @@ import com.tiptech.tipqadatamodel.dto.TaskCodeListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TaskCodeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.TaskCodeUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TaskCodeUpdateResponseDTO;
+import com.tiptech.tipqadatamodel.dto.UpdateWarehouseItemRelationListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.WarehouseItemRelationDTO;
 import com.tiptech.tipqadatamodel.dto.WorkCenterUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.WorkCenterUpdateResponseDTO;
@@ -133,6 +134,7 @@ import com.tiptech.tipqaservices.dto.SaveCountryCodeResponseDTO;
 import java.sql.SQLException;
 import java.util.List;
 import com.tiptech.tipqaservices.dto.SaveOrUpdateTitleOccupationRequestDTO;
+import com.tiptech.tipqaservices.dto.SuccessDTO;
 import com.tiptech.tipqaservices.dto.TitleOccupationQueryRequestDTO;
 import com.tiptech.tipqaservices.dto.TitleOccupationQueryResponseDTO;
 import static java.util.Objects.isNull;
@@ -747,5 +749,14 @@ public class CommonCodeMaintService {
         response.setWarehouseItemRelationList(warehouseItemRelationList);
         return response;
     }
-   
+    
+    public SuccessDTO updateWarehouseItemRelations(UpdateWarehouseItemRelationListRequestDTO request) throws SQLException {
+        SuccessDTO response = new SuccessDTO();
+        if(request.getWarehouseItemRelationList() != null && request.getWarehouseItemRelationList().size() > 0) {
+            response.setSuccess(warehouseDAO.updateWarehouseItemRelations(request.getWarehouseItemRelationList(), userInfo.getLoginId(), dateUtils.getCurrentDBDate()));
+        } else {
+            response.setSuccess(true);
+        }
+        return response;
+    }
 }

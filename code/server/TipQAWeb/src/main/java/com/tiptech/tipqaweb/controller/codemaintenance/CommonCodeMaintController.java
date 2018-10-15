@@ -1,4 +1,4 @@
-// LINT_TAG 20A25E23D5A574820543F77551F6FA5044C0422926AF9246D3FC85691CAD3866
+// LINT_TAG 1FD468AD7AFA0780C0AF0D924C7A42A4AB32B9B0B6D7292BCC016459A3719BFA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -58,6 +58,7 @@ import com.tiptech.tipqadatamodel.dto.TaskCodeListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TaskCodeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.TaskCodeUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TaskCodeUpdateResponseDTO;
+import com.tiptech.tipqadatamodel.dto.UpdateWarehouseItemRelationListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.WorkCenterUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.WorkCenterUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderTypeListRequestDTO;
@@ -87,6 +88,7 @@ import com.tiptech.tipqaservices.dto.TitleOccupationQueryRequestDTO;
 import com.tiptech.tipqaservices.dto.TitleOccupationQueryResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveCountryCodeRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveCountryCodeResponseDTO;
+import com.tiptech.tipqaservices.dto.SuccessDTO;
 import com.tiptech.tipqaservices.service.CommonCodeMaintService;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -712,6 +714,20 @@ public class CommonCodeMaintController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new GetWarehouseItemRelationListResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/cm/updateWarehouseItemRelations", method = RequestMethod.PUT)
+    public SuccessDTO updateWarehouseItemRelations(@RequestBody UpdateWarehouseItemRelationListRequestDTO request) {
+        SuccessDTO response = null;
+        try {
+            response = commonCodeMaintService.updateWarehouseItemRelations(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new SuccessDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
