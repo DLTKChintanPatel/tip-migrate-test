@@ -7,10 +7,6 @@ class acSecurityGroupListService {
         this.dataService = dataService;
     }
 
-    getSecurityGroupQueryResult(params) {
-        return this.dataService.getSecurityGroupQueryResult(params).then(result => result.data);
-    }
-
     getSecurityGroupListGridColumns(lang) {
         let columns = [
             {

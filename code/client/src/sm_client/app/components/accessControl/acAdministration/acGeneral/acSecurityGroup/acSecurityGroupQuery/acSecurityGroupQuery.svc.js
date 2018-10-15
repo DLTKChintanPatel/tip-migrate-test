@@ -7,6 +7,10 @@ class acSecurityGroupQueryService {
         this.dataService = dataService;
     }
 
+    getSecurityGroupQueryResult(params) {
+        return this.dataService.getSecurityGroupQueryResult(params).then(result => result.data);
+    }
+
     static factory (dataService) {
         return new acSecurityGroupQueryService(dataService);
     }

@@ -18,7 +18,7 @@ class acSecurityGroupListController extends acSecurityGroupController {
         this.gridSecurityGroupListContainer = this.enums.AC_SECURITY_GROUP_GRID_CONTAINER;
         this.gridSecurityGroupGenericName = this.enums.AC_SECURITY_GROUP_GRID_GENERIC_NAME;
         this.gridSecurityGroupListConfig = this.getGridConfigs(this);
-        this.loadData();
+        this.securityGroupList = this.domain.securityGroupList;
         this.activate();
         // this.mapSource = new DevExpress.data.DataSource({
         //     store: this.domain.securityGroupList,
@@ -94,25 +94,6 @@ class acSecurityGroupListController extends acSecurityGroupController {
             getToolBarConfig(e, self, self.gridSecurityGroupListContainer, self.gridSecurityGroupGenericName, self.gridConfigList, self.vari[0]);
         }
         return gridConfig;
-    }
-
-    loadData() {
-        let params = {
-            businessUnit: this.userData.businessUnit
-        };
-        this.acSecurityGroupListService.getSecurityGroupQueryResult(params).then(data => {
-            if (data.securityGroupList) {
-                this.domain.securityGroupList = data.securityGroupList;
-                this.securityGroupList = this.domain.securityGroupList;
-            } else {
-                this.domain.securityGroupList = [];
-                this.securityGroupList = [];
-            }
-            this.mapSource = new DevExpress.data.DataSource({
-                store: this.domain.securityGroupList,
-                paginate: false
-            });
-        });
     }
 
     changeSelectedRow() {
