@@ -1,3 +1,4 @@
+// LINT_TAG 893C9C76F45F2D990A50E19FCF7E2053572A678199BA89A63AFC2B1D1C0E7A52
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -102,7 +103,7 @@ class WOListController extends MasterDataController {
             if ( this.domain.getCurrentGridResults().length > 0 ) {
                 let filter = dataGrid.getCombinedFilter();
                 $log.info( 'filter', filter );
-                let sortOptions = dataGrid.getDataSource().sort();
+                let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
                 var lastSelectedRow = this.domain.getSelectedListRow();
                 var keys = dataGrid.getSelectedRowKeys();
                 if ( keys.length == 0 && lastSelectedRow == null ) {

@@ -1,3 +1,4 @@
+// LINT_TAG 9E0BF5A7127F51842B0A9B504258BF335072D19D64EF7AD60292A566620EDE92
 'use strict';
 import $log from 'hlog';
 import PartGroupToCommonRelationController from '../partGroupToCommonRelation.controller';
@@ -77,7 +78,7 @@ class PartGroupToCommonListController extends PartGroupToCommonRelationControlle
             if ( this.domain.partGroupToCommonGridData.length > 0 ) {
                 let filter = dataGrid.getCombinedFilter();
                 $log.info( 'filter', filter );
-                let sortOptions = dataGrid.getDataSource().sort();
+                let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
 
                 let lastSelectedRow = self.domain.currentSelectedPartGroupRecord;
                 let keys = dataGrid.getSelectedRowKeys();

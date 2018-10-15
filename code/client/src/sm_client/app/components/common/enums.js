@@ -1,4 +1,4 @@
-// LINT_TAG 3BB2B56CAB278515D969E07A24B3D667A28E86E65C33312391ECFB58525F68DB
+// LINT_TAG EB0B58EDF839FDD86CB818C0226C9FD302621C305249891221C5E9310E0F4C6F
 'use strict';
 
 class Enums {
@@ -345,6 +345,9 @@ class Enums {
         /** DM VIEWER GRID CONFIG */
         this.DV_LIST_GRID_CONTAINER = "dvListGridContainer";
         this.DV_LIST_GENERIC_NAME = "dvListGenericName";
+        //Security Group Maintenance
+        this.AC_SECURITY_GROUP_GRID_CONTAINER = "acSecurityGroupGridContainer"
+        this.AC_SECURITY_GROUP_GRID_GENERIC_NAME = "acSecurityGroupList"
 
         // Code Maintenance
         this.DEPARTMENT_LIST_GRID_CONTAINER = "CodeMaintenanceDepartmentListGridContainer";

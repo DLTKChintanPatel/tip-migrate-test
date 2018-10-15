@@ -1,4 +1,4 @@
-// LINT_TAG 378DD9BEE96168C9506287915B85335790A4C03DC8FD7EC1D1108E37540CD59F
+// LINT_TAG FA93C611F533410D5D291C6EE19E9BA8966E585D53AFEBD739D6312AB63916D4
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4081,6 +4081,23 @@ class DataService {
 
     saveOrUpdateCountryCode(params) {
         return this.doPut("cm/saveOrUpdateCountryCode", params);
+    }
+
+    //Record Lock
+    getSecurityGroupQueryResult( params ) {
+        return this.doPut("securityGroup/query", params);
+    }
+
+    saveOrUpdateSecurityGroup( params ) {
+        return this.doPut("securityGroup/saveOrUpdate", params);
+    }
+
+    getSecGrpToApprRelList( params ) {
+        return this.doPut("securityGroup/apprGrpRel/list", params);
+    }
+
+    getSecGrpToApprRelUpdate( params ) {
+        return this.doPut("securityGroup/apprGrpRel/update", params);
     }
 
     //Record Lock

@@ -1,4 +1,4 @@
-// LINT_TAG A649E793D6F3D9E058835E38929E4988F68B5B3ED86BEFA4C8D0C98327858138
+// LINT_TAG 7B8F51669187B6AA1E4E34515A1748D27DEC0DD3F5A55165FB9BC4AD76BBE6ED
 'use strict';
 import $log from 'hlog';
 import ViewMonthlyResultsController from '../viewMonthlyResults.controller';
@@ -62,7 +62,7 @@ class SupplierGridViewController extends ViewMonthlyResultsController{
             $log.info('onContentReady', e); 
             let dataGrid = getGridInstance(this.gridContainer);
             let filter =  dataGrid.getCombinedFilter();
-            let sortOptions = dataGrid.getDataSource().sort();
+            let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
             if(filter){
                 this.supplierGridViewService.supplierIndex = 0
                 e.component.selectRowsByIndexes(this.supplierGridViewService.supplierIndex);

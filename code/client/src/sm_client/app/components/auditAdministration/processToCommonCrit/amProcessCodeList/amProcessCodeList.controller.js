@@ -1,3 +1,4 @@
+// LINT_TAG 7AF2D05DAEA622BFFDA336661B00E8F3A78551709CB2BCA9363D922DB8F8F1B3
 'use strict';
 import $log from 'hlog';
 import AuditAdministrationController from '../../auditAdministration.controller';
@@ -52,7 +53,7 @@ class AmProcessCodeListController extends AuditAdministrationController {
             superOnContentReady(e); 
             let dataGrid = getGridInstance(this.amProcessCodeListGridContainer);
             let filter =  dataGrid.getCombinedFilter();
-            let sortOptions =  dataGrid.getDataSource().sort();
+            let sortOptions =  dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
             if(filter){
                 this.auditadministrationdomain.currentProcessCodeData = {}
             }
@@ -122,7 +123,7 @@ class AmProcessCodeListController extends AuditAdministrationController {
                 return false;
         }
         return true;
-    };
+    }
 
 }
 

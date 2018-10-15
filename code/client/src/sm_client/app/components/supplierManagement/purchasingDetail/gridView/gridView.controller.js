@@ -1,4 +1,4 @@
-// LINT_TAG FC3D590A46F02DD23E6435AC20A3705BFDECF7CC4FDAAD5A76AA3E3311119A1E
+// LINT_TAG 1F1E5E81894CEE0FD7C718A0191240AC5BE97C3F0D9743715944D4F8B8D8BAC1
 'use strict';
 import $log from 'hlog';
 import PurchasingDetailController from '../purchasingDetail.controller';
@@ -70,7 +70,7 @@ class GridViewController extends PurchasingDetailController{
             superOnContentReady(e);   
             var dataGrid = getGridInstance(this.gridContainer);
             let filter =  dataGrid.getCombinedFilter();
-            let sortOptions = dataGrid.getDataSource().sort();
+            let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
             this.mapSource.filter(filter ? filter: null);
             this.mapSource.sort(sortOptions ? sortOptions:null);
             this.gridViewService.sortedFilteredGpoLineList = this.mapSource.store()._array;
@@ -81,7 +81,7 @@ class GridViewController extends PurchasingDetailController{
                     paginate: false
                 });
                 filter =  dataGrid.getCombinedFilter();
-                sortOptions = dataGrid.getDataSource().sort();
+                sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
                 this.mapSource.filter(filter ? filter: null);
                 this.mapSource.sort(sortOptions ? sortOptions:null);
                 this.gridViewService.sortedFilteredGpoLineList = this.mapSource.store()._array;

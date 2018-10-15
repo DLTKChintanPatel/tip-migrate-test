@@ -1,4 +1,4 @@
-// LINT_TAG 681384F945B9B1EAF4F3F1469F7B052A4E2628C8D52661C34C0C06E13F30D38E
+// LINT_TAG 342C96BD1988C0E1E6D559C20BE019665F08946529737DE7CC389C4DF875B58E
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -211,7 +211,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
             if ( self.specificInstructionAuditTrailListGridData.length > 0 ) {
                 let filter = dataGrid.getCombinedFilter();
                 $log.info( 'filter', filter );
-                let sortOptions = dataGrid.getDataSource().sort();
+                let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
 
                 let lastSelectedRow = self.specificInstructionAuditTrailSelectedRecord;
                 let keys = dataGrid.getSelectedRowKeys();

@@ -1,4 +1,4 @@
-// LINT_TAG 2EA83D0D54FE6C00E4EC83C09D3C7107F988BA9F2C174811768974D43109ECDA
+// LINT_TAG 3184D0098A0786ECB65EF49F3E115D4F967417B91855518B9E7132F8BA41BE
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -124,13 +124,21 @@ class QueryBuilderController extends ComponentController {
         if ( op.valAllowed == "T" ) {
             element = this.lookUpUIElementById[-1];
             condition.criteriaValue = this.captureValue(this, element, op);
+            if (!this.validateCriteriaValueBasedOnValidationType(op.ValType, condition.criteriaValue)) {
+
+                this.warningMessage = this.vari[0].QUERY_CRIT_REQUIRED;
+                angular.element('#warningMess').modal('show');
+                return;
+            }
         }
         crit.conditions.push(condition);
         let query = {};
         query.id = 0;
         query.name = 'quickFind';
         query.details = crit;
+        
         this.runQuery(query);
+        
     }
 
     clearQuickFind() {
@@ -1204,8 +1212,6 @@ class QueryBuilderController extends ComponentController {
     validateQueryBuilderRequiredFields() {
         $log.info("validateQueryBuilderRequiredFields");
         let isValid = true;
-        let dateRegExp = new RegExp('^[01]\\d/[0123]\\d/\\d\\d\\d\\d$');
-        $log.info("validate dateRegExp: " + dateRegExp);
         let critCount = 0;
         try {   
             validate:
@@ -1233,87 +1239,13 @@ class QueryBuilderController extends ComponentController {
                     break;
                 }
                 let operation = this.getOpById(operationValue);
-                let criteriaValue = this.captureValue(this, row.elements[2], operation);
-                $log.info("criteriaValue: " + criteriaValue);
                 if ( operation.valAllowed == "T" ) {
-                    if ( !criteriaValue || criteriaValue.length == 0 ) {
-                        isValid = false;
-                        break;
-                    }
-                    switch ( operation.valType ) {
-                        case "doublenumber":
-                            if ( !criteriaValue[0] || !criteriaValue[1] ) {
-                                isValid = false;
-                                break validate;
-                            }
-                            if ( !(typeof criteriaValue[0] === 'number' && isFinite(criteriaValue[0])) ) {
-                                isValid = false;
-                                break validate;
-                            }
-                            if ( !(typeof criteriaValue[1] === 'number' && isFinite(criteriaValue[1])) ) {
-                                isValid = false;
-                                break validate;
-                            }
-                            break;
-                        case "doubledate":
-                            if ( !criteriaValue[0] || !criteriaValue[1] ) {
-                                isValid = false;
-                                break validate;
-                            }
-                            if ( (typeof criteriaValue[0] === 'string' || criteriaValue[0] instanceof String) &&
-                                    (typeof criteriaValue[1] === 'string' || criteriaValue[1] instanceof String) ) {
-                                if ( !dateRegExp.test(criteriaValue[0]) || !dateRegExp.test(criteriaValue[1]) ) {
-                                    isValid = false;
-                                    break validate;
-                                }
-                            } else {
-                                isValid = false;
-                                break validate;
-                            }
-                            break;
-                        case "number":
-                            if ( !criteriaValue[0] ) {
-                                isValid = false;
-                                break validate;
-                            }
-                            if ( !(typeof criteriaValue[0] === 'number' && isFinite(criteriaValue[0])) ) {
-                                isValid = false;
-                                break validate;
-                            }
-                            break;
-                        case "date":
-                            if ( !criteriaValue[0] ) {
-                                isValid = false;
-                                break validate;
-                            }
-                            if ( (typeof criteriaValue[0] === 'string' || criteriaValue[0] instanceof String) ) {
-                                if ( !dateRegExp.test(criteriaValue[0]) ) {
-                                    isValid = false;
-                                    break validate;
-                                }
-                            } else {
-                                isValid = false;
-                                break validate;
-                            }
-                            break;
-                        default:
-                            // covers "text", "listtext", "choice", and "choicemulti"
-                            if ( !criteriaValue[0] ) {
-                                isValid = false;
-                                break validate;
-                            }
-                            if ( criteriaValue[0] == null ) {
-                                isValid = false;
-                                break validate;
-                            }
-                            for ( let j = 0; j < criteriaValue.length; j++ ) {
-                                if ( !(typeof criteriaValue[j] === 'string' || criteriaValue[j] instanceof String) ) {
-                                    isValid = false;
-                                    break validate;
-                                }
-                            }
-                            break;
-                    }                    
+                    let criteriaValue = this.captureValue(this, row.elements[2], operation);
+                    $log.info("criteriaValue: " + criteriaValue);
+                    isValid = validateCriteriaValueBasedOnValidationType( operation.valType, criteriaValue);
+                    if(!isValid) {
+                        break validate;
+                    }               
                 }
             } //for each criteria row
 
@@ -1342,6 +1274,93 @@ class QueryBuilderController extends ComponentController {
         }
         
         return isValid;    
+    }
+
+    validateCriteriaValueBasedOnValidationType(valType, criteriaValue) {
+        let isValid = true;
+        let dateRegExp = new RegExp('^[01]\\d/[0123]\\d/\\d\\d\\d\\d$');
+        $log.info("validate dateRegExp: " + dateRegExp);
+        
+
+        if ( !criteriaValue || criteriaValue.length == 0 ) {
+            isValid = false;
+            //break;
+        }
+        switch ( valType ) {
+            case "doublenumber":
+                if ( !criteriaValue[0] || !criteriaValue[1] ) {
+                    isValid = false;
+                    //break validate;
+                }
+                if ( !(typeof criteriaValue[0] === 'number' && isFinite(criteriaValue[0])) ) {
+                    isValid = false;
+                    //break validate;
+                }
+                if ( !(typeof criteriaValue[1] === 'number' && isFinite(criteriaValue[1])) ) {
+                    isValid = false;
+                    //break validate;
+                }
+                break;
+            case "doubledate":
+                if ( !criteriaValue[0] || !criteriaValue[1] ) {
+                    isValid = false;
+                    //break validate;
+                }
+                if ( (typeof criteriaValue[0] === 'string' || criteriaValue[0] instanceof String) &&
+                        (typeof criteriaValue[1] === 'string' || criteriaValue[1] instanceof String) ) {
+                    if ( !dateRegExp.test(criteriaValue[0]) || !dateRegExp.test(criteriaValue[1]) ) {
+                        isValid = false;
+                        //break validate;
+                    }
+                } else {
+                    isValid = false;
+                    //break validate;
+                }
+                break;
+            case "number":
+                if ( !criteriaValue[0] ) {
+                    isValid = false;
+                    //break validate;
+                }
+                if ( !(typeof criteriaValue[0] === 'number' && isFinite(criteriaValue[0])) ) {
+                    isValid = false;
+                   // break validate;
+                }
+                break;
+            case "date":
+                if ( !criteriaValue[0] ) {
+                    isValid = false;
+                   // break validate;
+                }
+                if ( (typeof criteriaValue[0] === 'string' || criteriaValue[0] instanceof String) ) {
+                    if ( !dateRegExp.test(criteriaValue[0]) ) {
+                        isValid = false;
+                        //break validate;
+                    }
+                } else {
+                    isValid = false;
+                    //break validate;
+                }
+                break;
+            default:
+                // covers "text", "listtext", "choice", and "choicemulti"
+                if ( !criteriaValue[0] ) {
+                    isValid = false;
+                   // break validate;
+                }
+                if ( criteriaValue[0] == null ) {
+                    isValid = false;
+                    //break validate;
+                }
+                for ( let j = 0; j < criteriaValue.length; j++ ) {
+                    if ( !(typeof criteriaValue[j] === 'string' || criteriaValue[j] instanceof String) ) {
+                        isValid = false;
+                        //break validate;
+                    }
+                }
+                break;
+        }
+        return isValid;
     }
 
     dateToFrmtDate(dateObj) {

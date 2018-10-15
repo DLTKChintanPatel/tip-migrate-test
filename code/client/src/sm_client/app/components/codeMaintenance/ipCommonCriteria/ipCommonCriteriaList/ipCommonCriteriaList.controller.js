@@ -1,4 +1,4 @@
-// LINT_TAG 9C247C160A411DE4CFEF132DB3FB4C3A28E6892A7D6EAF5EB65C8F0AAA47E981
+// LINT_TAG B35BC2163E20DF975C312C81E26035E9E74FA0EA0F9DECAE96C6C306EAD43529
 'use strict';
 import $log from 'hlog';
 import IpCommonCriteriaController from '../ipCommonCriteria.controller';
@@ -117,7 +117,7 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
                 var dataGrid = getGridInstance( this.ipCommonCriteriaListGridContainer );
                 let filter = dataGrid.getCombinedFilter();
                 $log.info( 'filter', filter );
-                let sortOptions = dataGrid.getDataSource().sort();
+                let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
 
                 var lastSelectedRow = this.ipcommoncriteriadomain.getSelectedListRow();
                 var keys = dataGrid.getSelectedRowKeys();

@@ -1,4 +1,4 @@
-// LINT_TAG 3320763AF7C15BCAF0B0B21540A826EB239C2DCA9F2D380D663F979C4781619E
+// LINT_TAG CBB7C2E11875D7D9CF2684FADF0AB4207B491202CFD2CDB6485599D4D11945EE
 'use strict';
 import $log from 'hlog';
 import ProcessToCommonRelationController from '../processToCommonRelation.controller';
@@ -79,7 +79,7 @@ class ProcessToCommonListController extends ProcessToCommonRelationController {
             if ( this.domain.processToCommonGridData.length > 0 ) {
                 let filter = dataGrid.getCombinedFilter();
                 $log.info( 'filter', filter );
-                let sortOptions = dataGrid.getDataSource().sort();
+                let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
 
                 let lastSelectedRow = self.domain.currentSelectedProcessRecord;
                 let keys = dataGrid.getSelectedRowKeys();

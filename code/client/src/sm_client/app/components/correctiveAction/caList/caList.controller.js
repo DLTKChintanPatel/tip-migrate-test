@@ -1,4 +1,4 @@
-// LINT_TAG E2C70ABD15BD41F84901A5D7BEC5669CB3729521C5244C68D4383E9CDA3BC680
+// LINT_TAG 803714B75A99B696A8CBA888FD30C9F068DF461B7F2C7F9391A5E1A9887F57D3
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -129,7 +129,7 @@ class CaListController extends CorrectiveActionController {
             if ( this.domain.getCurrentGridResults().length > 0 ) {
                 let filter = dataGrid.getCombinedFilter();
                 $log.info( 'filter', filter );
-                let sortOptions = dataGrid.getDataSource().sort();
+                let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
 
                 var lastSelectedRow = this.domain.getSelectedListRow();
                 var keys = dataGrid.getSelectedRowKeys();

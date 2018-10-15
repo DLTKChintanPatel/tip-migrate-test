@@ -1,3 +1,4 @@
+// LINT_TAG A9DA8B3A22AE6537392BFB3250C4884D08FC247B3D56C1B48AF8F34052FBC565
 'use strict';
 import $log from 'hlog';
 import AuditAdministrationController from '../../auditAdministration.controller';
@@ -82,7 +83,7 @@ class AmAuditTypeListController extends AuditAdministrationController {
             superOnContentReady(e);
             let dataGrid = getGridInstance(this.amAuditTypeListGridContainer);
             let filter =  dataGrid.getCombinedFilter();
-            let sortOptions =  dataGrid.getDataSource().sort();
+            let sortOptions =  dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
             if(filter){
                 this.auditadministrationdomain.currentAuditTypeData = {}
             }

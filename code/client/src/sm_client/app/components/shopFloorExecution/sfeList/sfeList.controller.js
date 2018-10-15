@@ -1,4 +1,4 @@
-// LINT_TAG C5101BA0861D03FD8392B0FBDFE3E7F195EDFE2554B79115F4BB0B8409868D34
+// LINT_TAG 5D536392CD1C398C59C4CDF100D89EEE2910FEC9FED134A93F6C4D1BE2E9C97F
 'use strict';
 import $log from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -249,7 +249,7 @@ class SfeListController extends ShopFloorExecutionController {
 
                 let filter = dataGrid.getCombinedFilter();
                 $log.info('filter', filter);
-                let sortOptions = dataGrid.getDataSource().sort();
+                let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
 
                 var lastSelectedRow = self.domain.current.recordIndex;
                 var keys = dataGrid.getSelectedRowKeys();

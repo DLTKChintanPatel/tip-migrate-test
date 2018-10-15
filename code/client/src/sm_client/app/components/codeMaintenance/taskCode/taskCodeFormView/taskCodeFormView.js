@@ -1,4 +1,4 @@
-// LINT_TAG 681E93D1DBEA88102BDC86C1D1B1442C98F9F602CBE8BB95D9B9CB561DF3B630
+// LINT_TAG 13316875F457AAA27599D39F0369D49BBA4B08ACCFAA839C8A2537155461AECE
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -16,7 +16,10 @@ let taskCodeFormView = angular.module('taskcodeFormView', [
         $stateProvider
             .state('app.codemaintenance.taskcode.taskcodeformview', {
                 url: '/taskcodeformview',
-                template: '<taskcodeformview></taskcodeformview>'
+                template: '<taskcodeformview></taskcodeformview>',
+                params: {
+                    'createData': false
+                }
             });
     })
 .directive('taskcodeformview', taskCodeFormViewComponent)

@@ -1,4 +1,4 @@
-// LINT_TAG A20E128E58D68B8A9C78D4D921B2079A489B87C25325626B12B3F273480CF391
+// LINT_TAG F4E58A1A81544A7EDFCB4CC855845087CACCA56062C735023F4D468BCC6C2109
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -80,6 +80,7 @@ class WarehouseController extends ComponentController {
     setRecord(record) {
         this.domain.currentSelectedRecord = record;
         this.segmentScope.$broadcast('WAREHOUSE_RECORD_CHANGED');
+        this.domain.partNumberFilter = "";
     }
 
     openDeleteConfirmModal() {
@@ -139,13 +140,13 @@ class WarehouseController extends ComponentController {
         if (this.domain.currentWarehouseGridResults.length == 0) {
             this.domain.currentRecordIndex = 0;
             this.domain.currentSelectedRecord = null;
-            this.segmentScope.$broadcast('DELETE_WAREHOUSE_RECORD');
         } else if (this.domain.currentRecordIndex == this.domain.currentWarehouseGridResults.length) {
             this.domain.currentRecordIndex--;
             this.setRecord(this.domain.currentWarehouseGridResults[this.domain.currentRecordIndex]);
         } else {
             this.setRecord(this.domain.currentWarehouseGridResults[this.domain.currentRecordIndex]);
         }
+        this.segmentScope.$broadcast('DELETE_WAREHOUSE_RECORD');
     }
 
     createNewWarehouse() {

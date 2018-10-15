@@ -1,4 +1,4 @@
-// LINT_TAG 8B5F4C14B58C7A38E9CC66CF69848A78C42E3A1EF452C24E7DD9B67F6CF1B48A
+// LINT_TAG 5C0E9B59E57FEE5ED99570C28CAFF7E7F019C3151C138E9F7554DAFC3D1707A
 'use strict';
 import $log from 'hlog';
 import WorkShiftController from '../workShift.controller'
@@ -81,7 +81,7 @@ class WorkShiftListController extends WorkShiftController {
             if (this.domain.originalGridData.length > 0) {
                 let filter = dataGrid.getCombinedFilter();
                 $log.info('filter', filter);
-                let sortOptions = dataGrid.getDataSource().sort();
+                let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
 
                 let lastSelectedRow = self.domain.currentSelectedRecord;
                 let keys = dataGrid.getSelectedRowKeys();

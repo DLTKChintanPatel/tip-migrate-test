@@ -1,4 +1,4 @@
-// LINT_TAG D260189C60D40CCF5FB0DDFF9B5EFC19A61548BCBC699D42117B3A94E96118E9
+// LINT_TAG 56C36DE058E6C43B771E4BFBF91FA9925410FD0134785446CB4C9FB3BA6F6F21
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2698,7 +2698,7 @@ class AppController extends ComponentController {
                                     {
                                         "isVisible": true,
                                         "name": "Menu Access Control",
-                                        "url": "app.accesscontrol.menuitemaccess.securitygrouplist"
+                                        "url": "app.accesscontrol.menuitemaccess.securitygrouplist",
                                     }
                                 ]
                             }
@@ -2717,9 +2717,10 @@ class AppController extends ComponentController {
                                 "url": "app.codemaintenance.recordlock.recordlockquery",
                                 "isVisible": this.userCanViewPage('ACfrmGLockFile326')
                             },{
-                                "name": "Security Group",
+                                "name": lang.SECURITY_GROUP,
                                 "url": "app.accesscontrol.acsecuritygroup.acsecuritygroupquery",
-                                "isVisible": true
+                                "isVisible": this.userCanViewPage('ACfrmSecGroupMaint326'),
+                                "accessType": this.userData.menuAccessMap["ACfrmSecGroupMaint326"] ? this.userData.menuAccessMap["ACfrmSecGroupMaint326"].accessType : "N"
                             },
                             ]
                             },

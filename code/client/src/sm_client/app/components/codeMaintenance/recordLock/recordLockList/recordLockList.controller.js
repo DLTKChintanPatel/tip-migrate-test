@@ -1,4 +1,4 @@
-// LINT_TAG 5B4F8376A323D8F0205ACDFD3ABB2A5BE05B5036F56D565EFFA08F7A273068C6
+// LINT_TAG 649B59F8AF2B4BA359B06C766499731FF3F456A6DD2CF63436D051CE047FBCFE
 'use strict';
 import $log from 'hlog';
 import RecordLockController from '../recordLock.controller'
@@ -77,7 +77,7 @@ class RecordLockListController extends RecordLockController {
             if (this.domain.originalGridData.length > 0) {
                 let filter = dataGrid.getCombinedFilter();
                 $log.info('filter', filter);
-                let sortOptions = dataGrid.getDataSource().sort();
+                let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
 
                 let lastSelectedRow = self.domain.currentSelectedRecord;
                 let keys = dataGrid.getSelectedRowKeys();

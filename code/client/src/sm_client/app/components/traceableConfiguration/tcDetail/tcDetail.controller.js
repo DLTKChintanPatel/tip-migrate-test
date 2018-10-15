@@ -1,4 +1,4 @@
-// LINT_TAG 6C1D8C1D56AE0882967882F1809A345820A358EB45BF9D26E405D2BF86BE800F
+// LINT_TAG CAAFC24AF2913852E5975A6E44AC747D076D431D1C0D71D3CD2CB601832F13A9
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -694,7 +694,7 @@ class TcDetailController extends TraceableConfigurationController {
 
             if ( self.tcLowerLevelList.length > 0 && e.component._isReady ) {
                 let filter = dataGrid.getCombinedFilter();
-                let sortOptions = dataGrid.getDataSource().sort();
+                let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
 
                 let lastSelectedRow = self.currentLowerRecord;
                 let keys = dataGrid.getSelectedRowKeys();

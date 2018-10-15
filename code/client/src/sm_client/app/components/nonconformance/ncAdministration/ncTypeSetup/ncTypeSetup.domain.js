@@ -1,4 +1,4 @@
-// LINT_TAG 5BDD2115652116BE0D43B233734C3E4CA0903F4CBBE61245234464F4821837AB
+// LINT_TAG 34FBE2CC19E872ADD2E48A4C37D1B486DA4A0776CE1B0F46E1E76F33DB537832
 'use strict';
 import $log from 'hlog';
 import Enums from '../../../common/enums';
@@ -395,6 +395,7 @@ class ncTypeSetupDomain{
             "isAttachmentModified":"F",
             "commentText":""
         }
+        this.originalNcType = {};
     }
 
     setNcType( ncType ) {
