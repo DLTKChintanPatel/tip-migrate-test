@@ -1,4 +1,4 @@
-// LINT_TAG B9B6A1C73FDC02153927CF1C0DD97D32F16938AAF5741C1F2F4CD6A47EE9044E
+// LINT_TAG EE5AA1F3CCC130C721565DFFE5F274EBEB7E5E35CA75C586938DAB7734CFF78E
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -35,6 +35,9 @@ class WarehouseController extends ComponentController {
             }
         });
 
+        if(!this.$state.previousState.name.includes("app.codemaintenance.warehouse")){
+            this.domain.clear();
+        }
     }
 
     prevRecord() {

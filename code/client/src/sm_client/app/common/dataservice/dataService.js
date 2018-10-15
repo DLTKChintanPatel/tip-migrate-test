@@ -1,4 +1,4 @@
-// LINT_TAG 2AD310056B571A92A77D545E18EE5C62D2E79F5760BFEFE17907A1F86B07271
+// LINT_TAG C02BF7AA2CB0E19F92788D9CA5310BA58CD131C058F801AC30EE44247DC5E553
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2795,7 +2795,7 @@ class DataService {
     findSecurityGroupList ( params ) {
         return this.doPut( 'find/securityGroup', params );
     }
-    
+
     findSubscriptionIdentifierList ( params ) {
         return this.doPut( 'find/subscriptionIdent', params );
     }
@@ -4120,6 +4120,10 @@ class DataService {
 
     getWarehouseItemRelationList(params) {
         return this.doPut("cm/getWarehouseItemRelationList", params);
+    }
+
+    updateWarehouseItemRelations(params) {
+        return this.doPut("cm/updateWarehouseItemRelations", params);
     }
 
     static factory ( $q, $http, restService ) {

@@ -1,4 +1,4 @@
-// LINT_TAG CFF43533F0756D7FCF3CA742E1D2DA44D41C49F56B2A10A42C5329454A876A10
+// LINT_TAG A868BACFCB2FF17416ED4DA3685F625DC31C7902A40CAAD593736B1C0CD6E46D
 'use strict';
 import $log from 'hlog';
 import WarehouseController from '../warehouse.controller'
@@ -208,12 +208,49 @@ class WarehousePartNumberController extends WarehouseController {
     }
 
     openMassUpdateModal(){
-        this.initializeMassUpdateData();
-        angular.element('#partNumberRelationMassUpdateModal').modal('show');
+        let dataGrid = getGridInstance(this.warehouseGridContainer);
+        let selectedRowsData = dataGrid.getSelectedRowsData();
+        if(selectedRowsData != null && selectedRowsData.length > 0) {
+            this.initializeMassUpdateData();
+            angular.element('#partNumberRelationMassUpdateModal').modal('show');
+        } else {
+            this.warningMessage = this.vari[0]['SELECT_AT_LEAST_ONE_ITEM_FORM_MASS_UPDATE'];
+            angular.element('#warehousePartNumberWarningModal').modal('show');
+        }
     }
 
     massUpdateClickOk(){
-        // TODO: mass update service
+        let dataGrid = getGridInstance(this.warehouseGridContainer);
+        let selectedRowsData = dataGrid.getSelectedRowsData();
+        let traceByHeatCode = this.massUpdate.traceByHeatCode ? 'T' : 'F';
+        let traceByTraceCode = this.massUpdate.traceByTraceCode ? 'T' : 'F';
+        let traceByDateCode = this.massUpdate.traceByDateCode ? 'T' : 'F';
+        let itemType = this.massUpdate.itemType;
+        let modifiedData = angular.copy(selectedRowsData);
+        let params = {
+            warehouseItemRelationList: modifiedData.map(row => {
+                row.traceByHeatCode = traceByHeatCode;
+                row.traceByTraceCode = traceByTraceCode;
+                row.traceByDateCode = traceByDateCode;
+                row.itemType = itemType;
+                return row;
+            })
+        };
+
+        this.warehousePartNumberService.updateWarehouseItemRelations(params).then(data => {
+            if(data.success) {
+                selectedRowsData = selectedRowsData.map(row => {
+                    row.traceByHeatCode = traceByHeatCode;
+                    row.traceByTraceCode = traceByTraceCode;
+                    row.traceByDateCode = traceByDateCode;
+                    row.itemType = itemType;
+                    return row;
+                });
+            } else {
+                this.warningMessage = data.message;
+                angular.element('#warehousePartNumberWarningModal').modal('show');
+            }
+        });
     }
 }
 

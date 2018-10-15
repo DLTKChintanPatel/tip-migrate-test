@@ -93,7 +93,7 @@
                                 <label class="wrap-label equal-margin">{{
                                     vm.vari[0].TRACE_BY
                                     }}</label>
-                                <div class="row equal-margin">
+                                <div class="row equal-margin container">
                                     <div class="row">
                                         <div class="col-md-12">
                                             <div dx-check-box='{value: null, text: vm.vari[0].DATE_CODE}' ng-model="vm.massUpdate.traceByDateCode"></div>
@@ -124,6 +124,19 @@
                     ng-click="vm.massUpdateClickOk()">
                     <div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div>
                 </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal" id="warehousePartNumberWarningModal" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-body">
+                {{vm.warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].OK}}</button>
             </div>
         </div>
     </div>

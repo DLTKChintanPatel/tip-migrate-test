@@ -1,4 +1,4 @@
-// LINT_TAG 15C5B71F4741E7DB05CA3FC3656B86E830B7320DD75F6791D223F4CA2058B770
+// LINT_TAG 106E782669D36BA9E0266067C5BA16ED88807180B5CDD56A1D4B7DAEBB1AFDF2
 'use strict';
 import $log from 'hlog';
 
@@ -12,11 +12,20 @@ class WarehouseDomain {
         AP.set(this, {});
         this.active = true;
         this.includeChild = false;
-        this.queryData = [];
+        this.queryData = {};
         this.recordEdited = false;
         this.newRecord = false;
         this.saveDataDisable = true;
         this.originalGridData = [];
+        this.currentSelectedRecord = {};
+        this.currentWarehouseGridResults = [];
+        this.currentRecordIndex = 0;
+        this.warehousePartNumberData = [];
+        this.unchangedWarehouseData = [];
+        this.currentSelectedPartRelation = {};
+        this.currentWarehouseRelationGridResults = [];
+        this.currentPartRelationRecordIndex = 0;
+        this.firstLoad = false;
     }
 
     dumpToLog () {

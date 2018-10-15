@@ -1,4 +1,4 @@
-// LINT_TAG E7F2A1669DF7F56173A37969AD8D04F56605AF6B423F18C82CEE9AC4DE77821F
+// LINT_TAG 887BE84AEAE9EAE0DA50371281B39D051E53E2198BC8AA535E5A32DB3DB67AD
 'use strict';
 
 class WarehousePartNumberService {
@@ -79,7 +79,24 @@ class WarehousePartNumberService {
             {
                 alignment: 'center',
                 dataField: 'itemType',
-                caption: lang.ITEM_TYPE
+                caption: lang.ITEM_TYPE,
+                lookup: {
+                    dataSource: {
+                        store: {
+                            type: 'array',
+                            data: [
+                                { id: 'M', name: lang.MANUFACTURING },
+                                { id: 'E', name: lang.ENGINEERING },
+                                { id: 'R', name: lang.REPAIR },
+                            ],
+                            key: "id"
+                        },
+                        pageSize: 10,
+                        paginate: true
+                    },
+                    valueExpr: 'id',
+                    displayExpr: 'name'
+                }
             },
             {
                 alignment: 'center',
@@ -128,6 +145,10 @@ class WarehousePartNumberService {
 
     getWareHousePartNumberRelation(params) {
         return this.dataService.getWarehouseItemRelationList(params).then(result => result.data);
+    }
+
+    updateWarehouseItemRelations(params) {
+        return this.dataService.updateWarehouseItemRelations(params).then(result => result.data);
     }
 
     static factory(dataService) {
