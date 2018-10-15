@@ -101,7 +101,7 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="row">
+                        <div class="row" ng-hide="vm.shouldHideItem('locationCodeDIT')">
                             <div class="col-md-6 col-sm-12">
                                 <div class="equal-margin has-feedback">
                                     <label>{{vm.vari[0].DIT_LOCATION_CODE}}</label>
@@ -112,7 +112,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="col-md-6">
+                <div class="col-md-6" ng-hide="vm.shouldHideItem('binLocation')">
                     <div style="border: 1px solid #e2e0e1; padding: 10px;">
                         <label class="wrap-label equal-margin">{{
                             vm.vari[0].BIN_LOCATION
@@ -203,7 +203,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="col-md-6">
+                <div class="col-md-6" ng-hide="vm.shouldHideItem('costpointQCInspection')">
                     <div style="border: 1px solid #e2e0e1; padding: 10px;">
                         <label class="wrap-label equal-margin">{{
                             vm.vari[0].COSTPOINT_QC_INSPECTION
