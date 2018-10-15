@@ -4,6 +4,9 @@ const AP = new WeakMap();
 class acSecurityGroupDomain{
     constructor(){
         AP.set( this, {} );
+        this.active = true;
+        this.queryData = {};
+        this.securityGroupList = [];
     }
 
     clear () {
