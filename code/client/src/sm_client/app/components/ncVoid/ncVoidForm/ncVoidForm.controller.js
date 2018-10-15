@@ -1,18 +1,31 @@
+// LINT_TAG D0333A359FFB3CB85C04E94F9DCFC8B0E80EBBF83070A3A80F36934E6371C79E
 'use strict';
 import $log from 'hlog';
-import NcVoidController from '../ncVoid.controller';
+import ncVoidController from '../ncVoid.controller';
 
-class NcVoidFormController extends NcVoidController {
-    constructor(ncVoidFormService, dataService, $state, ncvoiddomain, $stateParams, $q, $scope, $compile, $timeout) {
-        super('ncVoidForm', dataService, ncvoiddomain, ncVoidListService, $state, $stateParams, $q, $scope, $compile, $timeout);
-
+class ncVoidFormController extends ncVoidController {
+    constructor(ncVoidFormService, dataService, $state, ncvoiddomain, $stateParams, $q, $scope, $timeout) {
+        super('ncVoidForm', dataService, ncvoiddomain, ncVoidFormService, $state, $stateParams, $q, $scope, $timeout);
+        
         this.ncVoidFormService = ncVoidFormService;
-        
+         
         this.initialize();
-        
+
+        var self = this;
+        $scope.$on( 'NC_VOID_CHANGED', function () {
+            self.changeSelectedRow();
+        } );
+
     }
 
     initialize() {
+        $log.info("initialize domain", this.domain);
+        if ( this.domain ) {
+            this.query = angular.copy(this.domain.currentVoidRecord);
+        } else {
+            this.query = {};
+        }
+       
         this.defaultUiFields();
         let combinedArrayOfAllSection = [this.criticalView, this.standardView];
         this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
@@ -31,7 +44,7 @@ class NcVoidFormController extends NcVoidController {
                 "isReadOnly":     true,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSourceName": "domain.currentVoidRecord",
+                "dataSourceName": "query",
                 "bindValue":      "ncnumber"
             },
             {
@@ -43,7 +56,7 @@ class NcVoidFormController extends NcVoidController {
                 "isReadOnly":     true,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSourceName": "domain.currentVoidRecord",
+                "dataSourceName": "query",
                 "bindValue":      "ncRev"
             },
             {
@@ -55,7 +68,7 @@ class NcVoidFormController extends NcVoidController {
                 "isReadOnly":     true,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSourceName": "domain.currentVoidRecord",
+                "dataSourceName": "query",
                 "bindValue":      "ncStatus"
             },
             {
@@ -67,7 +80,7 @@ class NcVoidFormController extends NcVoidController {
                 "isReadOnly":     true,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSourceName": "domain.currentVoidRecord",
+                "dataSourceName": "query",
                 "bindValue":      "ncQtyNc"
             },
             {
@@ -79,7 +92,7 @@ class NcVoidFormController extends NcVoidController {
                 "isReadOnly":     true,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSourceName": "domain.currentVoidRecord",
+                "dataSourceName": "query",
                 "bindValue":      "ncWhoResp"
             },
             {
@@ -91,7 +104,7 @@ class NcVoidFormController extends NcVoidController {
                 "isReadOnly":     true,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSourceName": "domain.currentVoidRecord",
+                "dataSourceName": "query",
                 "bindValue":      "workOrder"
             },
             {
@@ -103,7 +116,7 @@ class NcVoidFormController extends NcVoidController {
                 "isReadOnly":     true,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSourceName": "domain.currentVoidRecord",
+                "dataSourceName": "query",
                 "bindValue":      "ncRecNum"
             },
             {
@@ -115,7 +128,7 @@ class NcVoidFormController extends NcVoidController {
                 "isReadOnly":     true,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSourceName": "domain.currentVoidRecord",
+                "dataSourceName": "query",
                 "bindValue":      "ncPo"
             },
             {
@@ -127,7 +140,7 @@ class NcVoidFormController extends NcVoidController {
                 "isReadOnly":     true,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSourceName": "domain.currentVoidRecord",
+                "dataSourceName": "query",
                 "bindValue":      "ncLn"
             },
             {
@@ -139,7 +152,7 @@ class NcVoidFormController extends NcVoidController {
                 "isReadOnly":     true,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSourceName": "domain.currentVoidRecord",
+                "dataSourceName": "query",
                 "bindValue":      "ncSupplier"
             },
             {
@@ -151,7 +164,7 @@ class NcVoidFormController extends NcVoidController {
                 "isReadOnly":     true,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSourceName": "domain.currentVoidRecord",
+                "dataSourceName": "query",
                 "bindValue":      "ncSupPn"
             },
             {
@@ -163,19 +176,19 @@ class NcVoidFormController extends NcVoidController {
                 "isReadOnly":     true,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSourceName": "domain.currentVoidRecord",
+                "dataSourceName": "query",
                 "bindValue":      "ncInspector"
             },
             {
                 "id":             "ncDateCreat",
-                "elementType":    "date",
+                "elementType":    "input",
                 "displayLabelID": "DATE_CREATED",
                 "showLabel":      true,
                 "isVisible":      true,
                 "isReadOnly":     true,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSourceName": "domain.currentVoidRecord",
+                "dataSourceName": "query",
                 "bindValue":      "ncDateCreat"
             },
             {
@@ -187,7 +200,7 @@ class NcVoidFormController extends NcVoidController {
                 "isReadOnly":     true,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSourceName": "domain.currentVoidRecord",
+                "dataSourceName": "query",
                 "bindValue":      "ncLocation"
             },
             {
@@ -199,7 +212,7 @@ class NcVoidFormController extends NcVoidController {
                 "isReadOnly":     true,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSourceName": "domain.currentVoidRecord",
+                "dataSourceName": "query",
                 "bindValue":      "ncFailChain"
             },
             {
@@ -211,7 +224,7 @@ class NcVoidFormController extends NcVoidController {
                 "isReadOnly":     true,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSourceName": "domain.currentVoidRecord",
+                "dataSourceName": "query",
                 "bindValue":      "ncReferenceDoc"
             }
         ];
@@ -226,7 +239,7 @@ class NcVoidFormController extends NcVoidController {
                 "isReadOnly":     true,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSourceName": "domain.currentVoidRecord",
+                "dataSourceName": "query",
                 "bindValue":      "cntLine"
             },
             {
@@ -238,7 +251,7 @@ class NcVoidFormController extends NcVoidController {
                 "isReadOnly":     true,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSourceName": "domain.currentVoidRecord",
+                "dataSourceName": "query",
                 "bindValue":      "cntCause"
             },
             {
@@ -250,7 +263,7 @@ class NcVoidFormController extends NcVoidController {
                 "isReadOnly":     true,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSourceName": "domain.currentVoidRecord",
+                "dataSourceName": "query",
                 "bindValue":      "cntDisp"
             },
             {
@@ -262,7 +275,7 @@ class NcVoidFormController extends NcVoidController {
                 "isReadOnly":     true,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSourceName": "domain.currentVoidRecord",
+                "dataSourceName": "query",
                 "bindValue":      "cntAppr"
             },
             {
@@ -274,7 +287,7 @@ class NcVoidFormController extends NcVoidController {
                 "isReadOnly":     true,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSourceName": "domain.currentVoidRecord",
+                "dataSourceName": "query",
                 "bindValue":      "cntClose"
             }
         ];
@@ -287,13 +300,67 @@ class NcVoidFormController extends NcVoidController {
 
     clickWarningYes() {
         angular.element('#warningVoidYesNo').modal('hide');
-        //TODO
+        //TODO 
+        angular.element('#voidCommentModal').modal('show');
     }
 
     clickWarningNo() {
         angular.element('#warningVoidYesNo').modal('hide');
     }
 
+    voidCommentCancel() {
+        angular.element('#voidCommentModal').modal('hide');
+        this.query.voidComment = "";
+        this.doVoid();
+    }
+
+    voidCommentOK() {
+        angular.element('#voidCommentModal').modal('hide');
+        this.doVoid()
+    }
+
+    removeCurrentRecord() {
+        this.domain.voidGridData.splice(this.domain.currentVoidIndex, 1);
+        if ( this.domain.voidGridData.length > 0 ) {
+            this.domain.currentVoidIndex = 0;
+            this.domain.currentVoidRecord = this.domain.voidGridData[this.domain.currentVoidIndex];
+            this.query = angular.copy(this.domain.currentVoidRecord);
+        } else {
+            this.domain.currentVoidIndex = -1;
+            this.domain.currentVoidRecord = {};
+            this.query = {};
+        }
+    }
+
+    changeSelectedRow() {
+        this.initialize();
+    }
+
+    doVoid() {
+        $log.info("doVoid", this.query.voidComment);
+        
+        var self = this;
+        this.ncVoidFormService.voidNonconform(this.query).then( data=>{
+            $log.info("doVoid", data);
+            if ( data.message ) {
+                self.warningMessage = self.getVariMessage(data.message);
+                angular.element('#warningMessNcVoidForm').modal('show');
+            } else {
+                if ( data.success ) {
+                    self.removeCurrentRecord();
+                    if (self.domain.currentVoidIndex > -1) {
+                        this.navigateToPage("ncvoidlist", null, true);
+                    } else {
+                        this.navigateToPage("ncvoidquery", null, true);
+                    }
+                }
+            }
+        });
+    }
+
+    warningClickOk() {
+        angular.element('#warningMessNcVoidForm').modal('hide');
+    }
 }
 
-export default NcVoidFormController;
+export default ncVoidFormController;

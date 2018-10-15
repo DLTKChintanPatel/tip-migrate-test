@@ -1,4 +1,4 @@
-// LINT_TAG 41C537AA9C150A0845B7B2BF295BA8B24BF5C61E93246A731508A0AEF5277BC5
+// LINT_TAG C02BF7AA2CB0E19F92788D9CA5310BA58CD131C058F801AC30EE44247DC5E553
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2152,6 +2152,10 @@ class DataService {
         return this.doPut('nc/getNcVoidData', params);
     }
 
+    voidNonconformance(params) {
+        return this.doPut('nc/voidNonconformance', params);
+    }
+
     // DEMO FOR CREE
     createNcFromCreateNcForm ( params ) {
         return this.doPut( 'nc/createNcForViaCreateForm', params );
@@ -2791,7 +2795,7 @@ class DataService {
     findSecurityGroupList ( params ) {
         return this.doPut( 'find/securityGroup', params );
     }
-    
+
     findSubscriptionIdentifierList ( params ) {
         return this.doPut( 'find/subscriptionIdent', params );
     }
@@ -4098,6 +4102,28 @@ class DataService {
 
     getCustomerSites(params) {
         return this.doPut("cm/getCustomerSites", params);
+    }
+
+    //AC Business Unit Setup
+    getAllBusinessUnitList(){
+        return this.doPut("/getAllBusinessUnitObjList");
+    }
+
+    // Warehouse
+    getWarehouseQueryResult(params) {
+        return this.doPut("cm/getWarehouseQueryResult", params);
+    }
+
+    saveOrUpdateWarehouse(params) {
+        return this.doPut("cm/saveOrUpdateWarehouse", params);
+    }
+
+    getWarehouseItemRelationList(params) {
+        return this.doPut("cm/getWarehouseItemRelationList", params);
+    }
+
+    updateWarehouseItemRelations(params) {
+        return this.doPut("cm/updateWarehouseItemRelations", params);
     }
 
     static factory ( $q, $http, restService ) {

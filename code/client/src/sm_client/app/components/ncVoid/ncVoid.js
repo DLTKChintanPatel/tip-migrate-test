@@ -1,37 +1,35 @@
+// LINT_TAG 32FAD73331C3C34A42573181497ED66666081BF13CA8E0D5E0DDD526F67CBD4A
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
 import 'angular-ui-router';
-import ncVoidComponent from './ncVoid.component';
-import ncVoidService from './ncVoid.svc';
 import 'angular-sanitize';
-import * as jQuery from 'jquery';
-import * as Globalize from 'jquery/globalize';
-import * as dx from 'DevExpress';
+import NcVoidComponent from './ncVoid.component.js';
+import NcVoidDomain from './ncVoid.domain';
+import NcVoidService from './ncVoid.svc';
+import 'angular-ui-sortable';
 import ncVoidQuery from './ncVoidQuery/ncVoidQuery';
 import ncVoidList from './ncVoidList/ncVoidList';
 import ncVoidForm from './ncVoidForm/ncVoidForm';
-import ncVoidDomain from './ncVoid.domain';
-import 'angular-ui-sortable';
 
-let ncVoid = angular.module('app.ncvoid', [
+let ncVoid = angular.module( 'app.ncvoid', [
     'ui.router',
     'ui.bootstrap',
     ncVoidQuery.name,
     ncVoidList.name,
     ncVoidForm.name
-])
-    .config(($stateProvider, $urlRouterProvider)=>{
-        $urlRouterProvider.otherwise('/');
+] )
+    .config( ( $stateProvider, $urlRouterProvider )=>{
+        $urlRouterProvider.otherwise( '/' );
 
         $stateProvider
-            .state('app.ncvoid', {
-                abstract: true,
-                url: '/ncvoid',
-                template: '<ncvoid></ncvoid>'
-            });
-    })
-.directive('ncvoid', ncVoidComponent)
-.factory('ncvoiddomain', ncVoidDomain.factory)
-.factory('ncvoidservice', ncVoidService.factory);
+            .state( 'app.ncvoid', {
+                "abstract": true,
+                "url":      '/ncvoid',
+                "template": '<ncvoid></ncvoid>'
+            } );
+    } )
+    .directive( 'ncvoid', NcVoidComponent )
+    .factory( 'ncvoiddomain', NcVoidDomain.factory )
+    .factory( 'ncvoidservice', NcVoidService.factory );
 export default ncVoid;

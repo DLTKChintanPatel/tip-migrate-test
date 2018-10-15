@@ -1,3 +1,4 @@
+// LINT_TAG 94AF39C03A632BD85A997886D5F4C41B323A210B076D54AF4CA0CE43625275F8
 'use strict';
 import $log from 'hlog';
 import IpCommodityToCommonRelationController from '../ipCommodityToCommonRelation.controller';
@@ -84,7 +85,7 @@ class CommodityToCommonListController extends IpCommodityToCommonRelationControl
                 this.firstLoad = false;
                 let filter =  dataGrid.getCombinedFilter();
                 $log.info('filter', filter);
-                let sortOptions =  dataGrid.getDataSource().sort();
+                let sortOptions =  dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
 
                 let lastSelectedRow = self.domain.currentSelectedCommodityRecord;
                 let keys = dataGrid.getSelectedRowKeys();

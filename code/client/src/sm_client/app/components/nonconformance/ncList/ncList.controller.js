@@ -1,4 +1,4 @@
-// LINT_TAG 72A609313E8B319A6F3004BFD3A0667254EC46FAA464EEC40E68664AF8462AF7
+// LINT_TAG E518003462E4BBB3F75EE753A0EA858DEA5FF9B131D7E67CF6F523DCD6CBE3A4
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -134,7 +134,9 @@ class NcListController extends NonconformanceController {
         $scope.$on( 'SFE_RECORD_CHANGED', function () {
             self.loadSfeQuery ( self.domain.externalDomain.selectedWorkOrderData );
             self.domain.setSelectedListRow( null );
-            self.loadNcListGrid( self.domain.query );
+            if (self.domain.query) {
+                self.loadNcListGrid( self.domain.query );
+            }
         } );
     }
 
@@ -279,7 +281,7 @@ class NcListController extends NonconformanceController {
                 var dataGrid = getGridInstance( self.ncListGridContainer );
                 let filter = dataGrid.getCombinedFilter();
                 $log.info( 'filter', filter );
-                let sortOptions = dataGrid.getDataSource().sort();
+                let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
 
                 var lastSelectedRow = self.domain.getSelectedListRow();
                 var keys = dataGrid.getSelectedRowKeys();

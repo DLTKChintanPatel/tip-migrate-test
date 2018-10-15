@@ -1,4 +1,4 @@
-// LINT_TAG 1BC6D9620D7A4C1C57E638785676F72E25DEBE51B1C24F0A5B11ADACCA2D09B9
+// LINT_TAG F92BA8B7808680D077FE92A02232701F88F5376DA2E4058DABBFF7ED989929E0
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 import './nonconformance/nonconformance';
@@ -20,6 +20,7 @@ import './nonconformance/ncadministration/ncGeneral/ncEscalation/ncEscalation';
 import './nonconformance/ncadministration/ncTypeSetup/ncTypeSetup';
 import './nonconformance/ncadministration/ncProcessReportType/ncProcessReportType';
 import './nonconformance/ncadministration/ncReports/ncReports';
+import './ncvoid/ncvoid';
 import './transfer/transfer';
 import './dashboard/dashboard';
 import './auditprocess/auditprocess';
@@ -63,6 +64,7 @@ import 'angularjs-dropdown-multiselect';
 
 export default angular.module( 'app.components', [
     'app.nonconformance',
+    'app.ncvoid',
     'app.nctypesetup',
     'app.contracttolocationrelation',
     'app.contracttoprogramrelation',

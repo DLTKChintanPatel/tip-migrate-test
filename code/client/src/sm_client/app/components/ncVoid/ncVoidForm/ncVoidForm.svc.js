@@ -1,15 +1,20 @@
+// LINT_TAG 2038CBBE5EBA0C85AA63D32C33DA610CE970C3A1C0FFAADCE75E46002508417D
 'use strict';
+import $log from 'hlog';
 
-class NcVoidFormService {
-    constructor ( dataService ) {
+class ncVoidFormService {
+    constructor (dataService) {
         this.dataService = dataService;
     }
 
-    static factory ( dataService ) {
-        // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
-        return new NcVoidFormService( dataService );
+    voidNonconform(params) {
+        return this.dataService.voidNonconformance(params).then(result => result.data);
+    }
+
+    static factory (dataService) {
+        return new ncVoidFormService(dataService);
     }
 }
 
-NcVoidFormService.factory.$inject = [ 'dataService' ];
-export default NcVoidFormService;
+ncVoidFormService.factory.$inject = ['dataService'];
+export default ncVoidFormService;

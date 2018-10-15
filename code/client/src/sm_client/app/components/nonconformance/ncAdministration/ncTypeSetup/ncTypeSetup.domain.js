@@ -1,4 +1,4 @@
-// LINT_TAG E263C0D17AC4152BA1152A5797431E41AF7FA1553069F6B02F3994BAF5145A23
+// LINT_TAG B0AC3961B38E9E1E10E85EFCCA9381502134A7BD7A04F9E652F1BA8DA530FEAB
 'use strict';
 import $log from 'hlog';
 import Enums from '../../../common/enums';
@@ -333,7 +333,7 @@ class ncTypeSetupDomain{
             "allowMultipleWorkOrders": "F",
             "allowMultipleReceivers": "F",
             "useProgramToProject": "F",
-            "assignAuthorAfterTaskplan": "T",
+            "assignAuthorAfterTaskplan": "F",
             "mslLevelValidate": "O",
             "unitOfMeasureValidate": "O",
             "salesOrdNumValidate": "O",
@@ -386,15 +386,16 @@ class ncTypeSetupDomain{
             "requireStepOrder": "F",
             "requireStepOrderSub": "F",
             "filterOpcodeFindForm": "F",
-            "splitNcWithTaskPlan": "A",
+            "splitNcWithTaskPlan": "P",
             "binLocationValidate": "O",
             "suppressMrpDispUpdates": "F",
             "validateOnSubassyAppliesTo": "B",
-            "rnmbrValidate": "O",
+            "rNmbrValidate": "V",
             "isCommentRevised": "F",
             "isAttachmentModified":"F",
             "commentText":""
         }
+        this.originalNcType = {};
     }
 
     setNcType( ncType ) {

@@ -1,6 +1,8 @@
+// LINT_TAG 2383BE40C9E2E06052288B63C331490009D0CC9BA743E48FE898DD8EAAF06889
 'use strict';
 import $log from 'hlog';
 import NcVoidController from '../ncVoid.controller';
+
 import { openLoginIdFindForm } from '../../common/loginIdFindForm/loginIdFindForm.controller';
 import { openWorkOrderFindForm } from '../../common/workOrderFindForm/workOrderFindForm.controller';
 import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumberFindForm.controller';
@@ -9,15 +11,18 @@ import { openSupplierFindForm } from '../../common/supplierFindForm/supplierFind
 import { openCommodityFindForm } from '../../common/commodityFindForm/commodityFindForm.controller';
 
 class NcVoidQueryController extends NcVoidController {
-    constructor(ncVoidQueryService, dataService, $state, ncvoiddomain, $stateParams, $q, $scope, $compile, $timeout) {
-        super('ncVoidQuery', dataService, ncvoiddomain, ncVoidListService, $state, $stateParams, $q, $scope, $compile, $timeout);
-
+    constructor(ncVoidQueryService, dataService, $state, ncvoiddomain, $stateParams, $q, $scope, $timeout) {
+        super('ncVoidQuery', dataService, ncvoiddomain, ncVoidQueryService, $state, $stateParams, $q, $scope, $timeout);
+        // super.activate();
+        // this.dataService = dataService;
+        // this.scope = $scope;
+        // this.domain = ncvoiddomain;
         this.ncVoidQueryService = ncVoidQueryService;
 
         this.query = this.newQuery();
 
         this.initialize();
-
+        
     }
 
     initialize() {
@@ -35,22 +40,23 @@ class NcVoidQueryController extends NcVoidController {
 
     buildStatusList() {
         let list = [
-            { "id": "NEW", "name": this.vari[0].NEW },
-            { "id": "SPR", "name": this.vari[0].SPR },
-            { "id": "WCA", "name": this.vari[0].WCA },
-            { "id": "WPD", "name": this.vari[0].WPD },
-            { "id": "WD", "name": this.vari[0].WD },
-            { "id": "WA", "name": this.vari[0].WA },
-            { "id": "WCL", "name": this.vari[0].WCL },
-            { "id": "CLS", "name": this.vari[0].CLS }
-        ]
+            { "id": "NEW", "name": this.getVariMessage('NEW') },
+            { "id": "SPR", "name": this.getVariMessage('SPR') },
+            { "id": "WCA", "name": this.getVariMessage('WCA') },
+            { "id": "WPD", "name": this.getVariMessage('WPD') },
+            { "id": "WD", "name": this.getVariMessage('WD') },
+            { "id": "WA", "name": this.getVariMessage('WA') },
+            { "id": "WCL", "name": this.getVariMessage('WCL') },
+            { "id": "CLS", "name": this.getVariMessage('CLS') }
+        ];
+        return list;
     }
 
     defaultUiFields() {
         this.criticalView = [
             {
                 "id": "ncnumber",
-                "elementType": "QBinput",
+                "elementType": "input",
                 "displayLabelID": "NC_NUMBER",
                 "showLabel": true,
                 "isVisible": true,
@@ -62,7 +68,7 @@ class NcVoidQueryController extends NcVoidController {
             },
             {
                 "id": "ncStatus",
-                "elementType": "QBchoicemulti",
+                "elementType": "dropdownMulti",
                 "displayLabelID": "NC_STATUS",
                 "showLabel": true,
                 "isVisible": true,
@@ -71,12 +77,11 @@ class NcVoidQueryController extends NcVoidController {
                 "drawRedBorder": false,
                 "dataSourceName": "query",
                 "dropdownselection": "statusList",
-                "bindValue": "ncStatus",
-                "ngClickEvent2": "findPart"
+                "bindValue": "ncStatus"
             },
             {
                 "id": "ncPn",
-                "elementType": "QBfindtext",
+                "elementType": "searchableinput",
                 "displayLabelID": "PART_NUMBER",
                 "showLabel": true,
                 "isVisible": true,
@@ -85,11 +90,11 @@ class NcVoidQueryController extends NcVoidController {
                 "drawRedBorder": false,
                 "dataSourceName": "query",
                 "bindValue": "ncPn",
-                "ngClickEvent2": "findPart"
+                "ngClickEventName": "lookupPartNumber"
             },
             {
                 "id": "ncCommodity",
-                "elementType": "QBfindtext",
+                "elementType": "searchableinput",
                 "displayLabelID": "COMMODITY_CODE",
                 "showLabel": true,
                 "isVisible": true,
@@ -98,11 +103,11 @@ class NcVoidQueryController extends NcVoidController {
                 "drawRedBorder": false,
                 "dataSourceName": "query",
                 "bindValue": "ncCommodity",
-                "ngClickEvent2": "findCommodity"
+                "ngClickEventName": "lookupCommodity"
             },
             {
                 "id": "ncWhoResp",
-                "elementType": "QBfindtext",
+                "elementType": "searchableinput",
                 "displayLabelID": "ASSIGNED_TO",
                 "showLabel": true,
                 "isVisible": true,
@@ -111,11 +116,11 @@ class NcVoidQueryController extends NcVoidController {
                 "drawRedBorder": false,
                 "dataSourceName": "query",
                 "bindValue": "ncWhoResp",
-                "ngClickEvent2": "findLogin"
+                "ngClickEventName": "lookupAssignedTo"
             },
             {
                 "id": "ncRecNum",
-                "elementType": "QBfindtext",
+                "elementType": "searchableinput",
                 "displayLabelID": "RECEIVER_NUMBER",
                 "showLabel": true,
                 "isVisible": true,
@@ -124,11 +129,11 @@ class NcVoidQueryController extends NcVoidController {
                 "drawRedBorder": false,
                 "dataSourceName": "query",
                 "bindValue": "ncRecNum",
-                "ngClickEvent2": "findReceiver"
+                "ngClickEventName": "lookupReceiver"
             },
             {
                 "id": "ncPo",
-                "elementType": "QBinput",
+                "elementType": "input",
                 "displayLabelID": "PO_NUMBER",
                 "showLabel": true,
                 "isVisible": true,
@@ -140,7 +145,7 @@ class NcVoidQueryController extends NcVoidController {
             },
             {
                 "id": "ncLn",
-                "elementType": "QBinput",
+                "elementType": "number",
                 "displayLabelID": "PO_LINE_NUMBER",
                 "showLabel": true,
                 "isVisible": true,
@@ -152,7 +157,7 @@ class NcVoidQueryController extends NcVoidController {
             },
             {
                 "id": "ncSupplier",
-                "elementType": "QBfindtext",
+                "elementType": "searchableinput",
                 "displayLabelID": "SUPPLIER",
                 "showLabel": true,
                 "isVisible": true,
@@ -161,11 +166,11 @@ class NcVoidQueryController extends NcVoidController {
                 "drawRedBorder": false,
                 "dataSourceName": "query",
                 "bindValue": "ncSupplier",
-                "ngClickEvent2": "findSupplier"
+                "ngClickEventName": "lookupSupplier"
             },
             {
                 "id": "ncSupPn",
-                "elementType": "QBinput",
+                "elementType": "input",
                 "displayLabelID": "SUPPLIER_PART_NUMBER",
                 "showLabel": true,
                 "isVisible": true,
@@ -177,7 +182,7 @@ class NcVoidQueryController extends NcVoidController {
             },
             {
                 "id": "ncFailChain",
-                "elementType": "QBinput",
+                "elementType": "input",
                 "displayLabelID": "FAIL_CHAIN",
                 "showLabel": true,
                 "isVisible": true,
@@ -189,7 +194,7 @@ class NcVoidQueryController extends NcVoidController {
             },
             {
                 "id": "ncReferenceDoc",
-                "elementType": "QBinput",
+                "elementType": "input",
                 "displayLabelID": "REFERENCE_DOCUMENT",
                 "showLabel": true,
                 "isVisible": true,
@@ -201,7 +206,7 @@ class NcVoidQueryController extends NcVoidController {
             },
             {
                 "id": "workOrder",
-                "elementType": "QBfindtext",
+                "elementType": "searchableinput",
                 "displayLabelID": "WORK_ORDER",
                 "showLabel": true,
                 "isVisible": true,
@@ -210,7 +215,7 @@ class NcVoidQueryController extends NcVoidController {
                 "drawRedBorder": false,
                 "dataSourceName": "query",
                 "bindValue": "workOrder",
-                "ngClickEvent2": "findWorkOrder"
+                "ngClickEventName": "lookupWorkOrder"
             }
         ];
     }
@@ -227,6 +232,10 @@ class NcVoidQueryController extends NcVoidController {
             } else {
                 params.ncStatus = [this.query.ncStatus];
             }
+        } else {
+            this.warningMessage = this.vari[0].MUST_SELECT_STATUS;
+            angular.element('#warningMessNcVoidQuery').modal('show');
+            return;
         }
             
         var self = this;
@@ -237,6 +246,13 @@ class NcVoidQueryController extends NcVoidController {
                 angular.element('#warningMessNcVoidQuery').modal('show');
             } else {
                 self.domain.voidGridData = data.list;
+                if ( data.list.length > 0 ) {
+                    self.domain.currentVoidIndex = 0;
+                    self.domain.currentVoidRecord = self.domain.voidGridData[self.domain.currentVoidIndex];
+                } else {
+                    self.domain.currentVoidIndex = -1;
+                    self.domain.currentVoidRecord = null;
+                }
                 self.navigateToPage("ncvoidlist", null, false);
             }
         });

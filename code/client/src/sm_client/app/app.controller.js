@@ -1,4 +1,4 @@
-// LINT_TAG 4EA2396481FB00D45CB6CFD43A6D3BBC73F57A4A4AE173D40BBF47C6999BDD91
+// LINT_TAG 41784D97039B087509A7596D1F8C744D2B3C1338641B96A2065BEC5B97A91E3B
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2757,7 +2757,16 @@ class AppController extends ComponentController {
                         }]
                     },
                     {
-                        "menuName": lang.SET_UP
+                        "menuName": lang.SET_UP,
+                        "ul": [
+                            {
+                            "li": [{
+                                "name": lang.BUSINESS_UNIT,
+                                "url": "app.accesscontrol.businessunitsetup.businessunitlist",
+                                "isVisible": this.userCanViewPage('ACfrmAcBum332'),
+                                "accessType": this.userData.menuAccessMap["ACfrmAcBum332"] ? this.userData.menuAccessMap["ACfrmAcBum332"].accessType : "N"
+                            }]
+                        }]
                     }
                 ]
             }
@@ -2927,6 +2936,11 @@ class AppController extends ComponentController {
                                     //     "url": "app.codemaintenance.customermaster.customermasterquery",
                                     //     "accessType": this.userData.menuAccessMap["NCfrmGCustomer188"] ? this.userData.menuAccessMap["NCfrmGCustomer188"].accessType : "N"
                                     // },
+                                    {
+                                        "name": lang.WAREHOUSE,
+                                        "url": "app.codemaintenance.warehouse.warehousequery",
+                                        "isVisible": this.userCanViewPage('RIfrmGWarehouse92'),
+                                    }
                                 ]
                             }
                         ]

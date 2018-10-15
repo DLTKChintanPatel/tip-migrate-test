@@ -1,4 +1,4 @@
-// LINT_TAG EAF1AB7ADAB0050E1303A96D4172CB131A7EED6C30C20073FD00FA99C88F12B7
+// LINT_TAG 250E028E1D96026D6DE06B3F4194E8A45FB08184DCE473EE29455EBA162957D6
 'use strict';
 import $log from 'hlog';
 import SubscriptionIdentifierController from '../subscriptionIdentifier.controller'
@@ -81,7 +81,7 @@ class SubscriptionIdentifierListController extends SubscriptionIdentifierControl
             if (this.domain.originalGridData.length > 0) {
                 let filter = dataGrid.getCombinedFilter();
                 $log.info('filter', filter);
-                let sortOptions = dataGrid.getDataSource().sort();
+                let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
 
                 let lastSelectedRow = self.domain.currentSelectedRecord;
                 let keys = dataGrid.getSelectedRowKeys();
