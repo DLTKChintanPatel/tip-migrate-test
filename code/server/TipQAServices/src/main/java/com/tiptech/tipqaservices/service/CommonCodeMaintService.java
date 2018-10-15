@@ -1,4 +1,4 @@
-// LINT_TAG 884EC56F9CE689196EDEE464DA49DD55C5814E39E7AABF08B1627C9F529A1892
+// LINT_TAG 322CA387D165809953526BF751B0C9A9F181105F40C531D01FED4E28CD4D3854
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -70,6 +70,8 @@ import com.tiptech.tipqadatamodel.dto.ComplaintCodeUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CorrectiveActionCodeUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CustomerMasterQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CustomerMasterQueryResponseDTO;
+import com.tiptech.tipqadatamodel.dto.CustomerMasterSaveGeneralRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CustomerMasterSaveGeneralResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CustomerSitesRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CustomerSitesResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DefectCodeUpdateRequestDTO;
@@ -757,6 +759,16 @@ public class CommonCodeMaintService {
         } else {
             response.setSuccess(true);
         }
+        return response;
+    }
+    
+    public CustomerMasterSaveGeneralResponseDTO saveGeneralCustomerData(CustomerMasterSaveGeneralRequestDTO request) {
+        CustomerMasterSaveGeneralResponseDTO response = new CustomerMasterSaveGeneralResponseDTO();
+        
+        customerDAO.saveGeneralCustomerData(request.getgCustomer());
+        GCustomer customerData = customerDAO.getGeneralCustomerData(request.getgCustomer());
+        response.setgCustomer(customerData);
+        
         return response;
     }
 }
