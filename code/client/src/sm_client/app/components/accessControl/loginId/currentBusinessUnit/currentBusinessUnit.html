@@ -107,7 +107,7 @@
             </div>
             <div class="col-sm-4 col-md-4">
                 <div style="border: 1px solid #e2e0e1; padding: 10px;">
-                    <label class="wrap-lablel equal-margin" ng-attr-title="{{vm.vari[0].PART}}">{{vm.vari[0].PART}}</label>
+                    <label class="wrap-lablel equal-margin" ng-attr-title="{{vm.vari[0].SHOW_PART_COST}}">{{vm.vari[0].SHOW_PART_COST}}</label>
                     <div class="row">
                         <div class="col-sm-8 col-md-8 text-right">
                             <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.currentBusinessUnitDataChanged()" ng-model="vm.domain.currentBusinessUnitDetail.showPartCostValue"></div>
@@ -191,7 +191,7 @@
                             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].RESTRICT_ACCESS_TO_CUSTOMER}}">{{vm.vari[0].RESTRICT_ACCESS_TO_CUSTOMER}}</label>
                         </div>
                         <div class="col-sm-3 col-md-3" style="padding-left: 0;">
-                            <input type="text" class="form-control" maxlength="30" ng-disabled="vm.domain.isScreenReadOnly" ng-change="vm.currentBusinessUnitDataChanged()" ng-model="vm.domain.currentBusinessUnitDetail.restrictCustomer"><span ng-click="vm.openCustomerFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                            <input type="text" class="form-control" maxlength="30" ng-disabled="vm.domain.isScreenReadOnly" ng-change="vm.currentBusinessUnitDataChanged()" ng-model="vm.domain.currentBusinessUnitDetail.restrictCustomer"><span ng-click="vm.openCustomerFindForm()" ng-hide="vm.domain.isScreenReadOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                         </div>
                         <div class="col-sm-1 col-md-1">
                             <label class="wrap-lablel" style="width:170px;">{{vm.vari[0].NAME}}</label>
