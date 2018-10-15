@@ -1,4 +1,4 @@
-// LINT_TAG EE5AA1F3CCC130C721565DFFE5F274EBEB7E5E35CA75C586938DAB7734CFF78E
+// LINT_TAG A20E128E58D68B8A9C78D4D921B2079A489B87C25325626B12B3F273480CF391
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -34,10 +34,11 @@ class WarehouseController extends ComponentController {
                 this.springlogout();
             }
         });
-
         if(!this.$state.previousState.name.includes("app.codemaintenance.warehouse")){
             this.domain.clear();
         }
+
+        this.readOnly = this.userData.menuAccessMap.RIfrmGWarehouse92.accessType == 'E' ? false : true;
     }
 
     prevRecord() {
