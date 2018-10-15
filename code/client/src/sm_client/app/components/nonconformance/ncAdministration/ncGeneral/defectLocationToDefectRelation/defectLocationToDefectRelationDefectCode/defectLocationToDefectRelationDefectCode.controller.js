@@ -1,4 +1,4 @@
-// LINT_TAG F3747D75C65534A8C8E873D1B4C63F8A9261A3C12C4086335E26E9C4279DCF5F
+// LINT_TAG 90E2A0DD123D3281D8486A76EBB2DEF95032AE58C9992308F6F56872251810FE
 'use strict';
 import $log from 'hlog';
 import defectLocationToDefectRelationController from '../defectLocationToDefectRelation.controller';
@@ -380,19 +380,21 @@ class defectLocationToDefectRelationDefectCodeController extends defectLocationT
                     params.gDefectLocationDefectRel.push(defectLocationProgramRel);
                     params.oldRecordKey = this.oldRecord.gdefectLocRelPk ? this.oldRecord.gdefectLocRelPk : 0;
                 } else {
+                    this.warningMessage = this.vari[0].DUPLICATE_DEFECT_LOCATION_TO_PROGRAM_REL_EXIST
+                    angular.element('#defectLocationToDefectRelWarningModal').modal('show');
                     if (data[i].gdefectLocRelPk == 0) {
-                        this.errorPopup();
-    
+                        this.setParamOnError();
                     } else {
-                        this.warningMessage = this.vari[0].DUPLICATE_DEFECT_LOCATION_TO_PROGRAM_REL_EXIST
-                        angular.element('#defectLocationToDefectRelWarningModal').modal('show');
+                        this.multiSelectDefectCodeFindForm = false;
                     }
     
                 }
                 params.defectLocation = this.domain.selectedDefectLocation.defectLocation;
             }else{
                 var exists = true;
-                this.errorPopup();
+                this.warningMessage = this.vari[0].ENTER_VALID_DEFECT_CODE;
+                angular.element('#defectLocationToDefectRelWarningModal').modal('show');
+                this.setParamOnError();
             }
 
         }
@@ -423,9 +425,7 @@ class defectLocationToDefectRelationDefectCodeController extends defectLocationT
         }
     }
 
-    errorPopup(){
-        this.warningMessage = this.vari[0].ENTER_VALID_DEFECT_CODE;
-        angular.element('#defectLocationToDefectRelWarningModal').modal('show');
+    setParamOnError(){
         this.relationDataEdited = true;
         this.relationNewRecord = true;
     }

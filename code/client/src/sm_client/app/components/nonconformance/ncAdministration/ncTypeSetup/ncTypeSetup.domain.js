@@ -1,4 +1,4 @@
-// LINT_TAG E263C0D17AC4152BA1152A5797431E41AF7FA1553069F6B02F3994BAF5145A23
+// LINT_TAG AC8778457B67E1C510BB56EF83AE009B6502CED1A793CA3E9185D2717A9990BD
 'use strict';
 import $log from 'hlog';
 import Enums from '../../../common/enums';
@@ -333,7 +333,7 @@ class ncTypeSetupDomain{
             "allowMultipleWorkOrders": "F",
             "allowMultipleReceivers": "F",
             "useProgramToProject": "F",
-            "assignAuthorAfterTaskplan": "T",
+            "assignAuthorAfterTaskplan": "F",
             "mslLevelValidate": "O",
             "unitOfMeasureValidate": "O",
             "salesOrdNumValidate": "O",
@@ -386,7 +386,7 @@ class ncTypeSetupDomain{
             "requireStepOrder": "F",
             "requireStepOrderSub": "F",
             "filterOpcodeFindForm": "F",
-            "splitNcWithTaskPlan": "A",
+            "splitNcWithTaskPlan": "P",
             "binLocationValidate": "O",
             "suppressMrpDispUpdates": "F",
             "validateOnSubassyAppliesTo": "B",

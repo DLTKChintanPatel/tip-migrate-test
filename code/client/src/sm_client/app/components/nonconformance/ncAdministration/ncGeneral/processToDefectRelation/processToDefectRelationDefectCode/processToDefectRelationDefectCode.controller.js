@@ -1,4 +1,4 @@
-// LINT_TAG D0FFD1FCC9AA8AE301E628D0017B6B442CD3FF7D9DE692A6ABE62C5EB8A765B5
+// LINT_TAG 127E37F491BA5F02C416A8481D14246CEAE0F599F3B34941668791107CC2BDB3
 'use strict';
 import $log from 'hlog';
 import processToDefectRelationController from '../processToDefectRelation.controller';
@@ -383,18 +383,21 @@ class processToDefectRelationDefectCodeController extends processToDefectRelatio
                     params.gProcessToDefectRel.push(ContractLocationRel);
                     params.oldRecordKey = this.oldRecord.gprocessToDefectRelPk ? this.oldRecord.gprocessToDefectRelPk : 0;
                 } else {
+                    this.warningMessage = this.vari[0].DUPLICATE_PROCESS_TO_DEFECT_REL_EXIST
+                    angular.element('#processToDefectRelWarningModal').modal('show');
                     if (data[i].gprocessToDefectRelPk == 0) {
-                        this.errorPopup();
+                        this.setParamOnError();
                     } else {
-                        this.warningMessage = this.vari[0].DUPLICATE_PROCESS_TO_DEFECT_REL_EXIST
-                        angular.element('#processToDefectRelWarningModal').modal('show');
+                        this.multiSelectDefectFindForm = false;
                     }
     
                 }
                 params.processCode = this.domain.selectedProcess.processCode;
             }else{
                 var exists = true;
-                this.errorPopup();
+                this.warningMessage = this.vari[0].ENTER_VALID_DEFECT_CODE;
+                angular.element('#processToDefectRelWarningModal').modal('show');
+                this.setParamOnError();
             }
 
         }
@@ -425,9 +428,7 @@ class processToDefectRelationDefectCodeController extends processToDefectRelatio
         }
     }
 
-    errorPopup(){
-        this.warningMessage = this.vari[0].ENTER_VALID_DEFECT_CODE;
-        angular.element('#processToDefectRelWarningModal').modal('show');
+    setParamOnError(){
         this.relationDataEdited = true;
         this.relationNewRecord = true;
     }

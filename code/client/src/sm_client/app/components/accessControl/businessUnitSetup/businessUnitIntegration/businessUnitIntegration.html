@@ -1,0 +1,146 @@
+<div role="tabpanel" class="tab-pane active white-bk">
+    <div class="row margin-btn-rows">
+        <div class="col-md-9 col-sm-12">
+            <div class="row margin-btn-rows">
+                <div class="col-md-8 col-sm-8  col-xs-7">
+                    <fieldset class="scheduler-border">
+                        <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].PROJECT_CONTROL}}">{{vm.vari[0].PROJECT_CONTROL}}</legend>
+                        <div class="row margin-btn-rows">
+                            <div class="col-md-7 col-sm-7 col-xs-8">
+                                <label style="float:right">{{vm.vari[0].ACTIVATE_AC_BY_PROJECT_NUM}}</label>
+                            </div>
+                            <div class="col-md-1 col-sm-1 col-xs-2">
+                                <input type="checkbox" ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataModified()" ng-model="vm.domain.currentBuRecord.activateProjAccs" ng-true-value="'T'" ng-false-value="'F'" >                                
+                            </div>
+                        </div>
+                        <div class="row margin-btn-rows">
+                            <div class="col-md-7 col-sm-7 col-xs-8">
+                                <label style="float:right">{{vm.vari[0].LEFT_MOST_SIGNIFICANT_NUMBER}}</label>
+                            </div>
+                            <div class="col-md-2 col-sm-2 col-xs-2">
+                                <input type="number" class="form-control" ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataModified()" ng-model="vm.domain.currentBuRecord.sigNumOfPrjCh"  >                                
+                            </div>
+                        </div>
+                        <div class="row margin-btn-rows">
+                            <div class="col-md-7 col-sm-7 col-xs-8">
+                                <label style="float:right">{{vm.vari[0].ALLOW_LOGIN_ID_ACCESS_TO_NULL_PROJ}}</label>
+                            </div>
+                            <div class="col-md-1 col-sm-1 col-xs-2">
+                                <input type="checkbox" ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataModified()" ng-model="vm.domain.currentBuRecord.inclNullProjects" ng-true-value="'T'" ng-false-value="'F'" >                                
+                            </div>
+                        </div>
+                    </fieldset>
+                </div>
+                <div class="col-md-4 col-sm-4 col-xs-5" style="padding-top:8px">
+                    <fieldset class="scheduler-border">
+                        <div class="row margin-btn-rows">
+                            <div class="col-md-7 col-sm-7 col-xs-8">
+                                <label style="float:right">{{vm.vari[0].ACTIVATE_SKILL_LEVEL_REQ}}</label>
+                            </div>
+                            <div class="col-md-1 col-sm-1 col-xs-2">
+                                <input type="checkbox" ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataModified()" ng-model="vm.domain.currentBuRecord.useSkillLevelReq" ng-true-value="'T'" ng-false-value="'F'" >                                
+                            </div>
+                        </div>
+                        <div class="row margin-btn-rows">
+                            <div class="col-md-7 col-sm-7 col-xs-8">
+                                <label style="float:right">{{vm.vari[0].ALLOW_AD_HOC_CRITERIA_MEASUREMENT}}</label>
+                            </div>
+                            <div class="col-md-1 col-sm-1 col-xs-2">
+                                <input type="checkbox" cng-disabled="vm.isScreenReadOnly" ng-change="vm.dataModified()" ng-model="vm.domain.currentBuRecord.allowAdhocMeasurements" ng-true-value="'T'" ng-false-value="'F'" >                                
+                            </div>
+                        </div>
+                        <div class="row margin-btn-rows">
+                            <div class="col-md-7 col-sm-7 col-xs-8">
+                                <label style="float:right">{{vm.vari[0].SHOW_SHOP_FLOOR_EXCUTION_TIMERS}}</label>
+                            </div>
+                            <div class="col-md-1 col-sm-1 col-xs-2">
+                                <input type="checkbox" ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataModified()" ng-model="vm.domain.currentBuRecord.showSfeClocks" ng-true-value="'T'" ng-false-value="'F'" >                                
+                            </div>
+                        </div>
+                    </fieldset>   
+                </div>                 
+            </div>
+        </div>
+    </div>
+    <div class="row margin-btn-rows">
+        <div class="col-md-9 col-sm-12">
+            <fieldset class="scheduler-border">
+                <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].EMAIL_SETTINGS}}">{{vm.vari[0].EMAIL_SETTINGS}}</legend>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-4 col-sm-4 col-xs-12">
+                        <label> {{vm.vari[0].SEND_EMAIL_WITH_NC_REASSIGNMENT }} <span> <input type="checkbox" ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataModified()" ng-model="vm.domain.currentBuRecord.useEmailForNc" ng-true-value="'T'" ng-false-value="'F'" > </span></label>
+                    </div>
+                    <div class="col-md-4 col-sm-4 col-xs-12">
+                        <label> {{vm.vari[0].SEND_EMAIL_WITH_CH_REASSIGNMENT }} <span><input type="checkbox" ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataModified()" ng-model="vm.domain.currentBuRecord.useEmailForCh" ng-true-value="'T'" ng-false-value="'F'" ></span></label>
+                    </div>
+                    <div class="col-md-4 col-sm-4 col-xs-12">
+                        <label> {{vm.vari[0].SEND_EMAIL_WITH_SPR_REASSIGNMENT }} <span><input type="checkbox" ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataModified()" ng-model="vm.domain.currentBuRecord.useEmailForSpr" ng-true-value="'T'" ng-false-value="'F'" > </span></label>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-4 col-sm-4 col-xs-12">
+                        <label> {{vm.vari[0].SEND_EMAIL_WITH_CA_REASSIGNMENT }} <span><input type="checkbox" ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataModified()" ng-model="vm.domain.currentBuRecord.useEmailForCa" ng-true-value="'T'" ng-false-value="'F'" > </span></label>
+                    </div>
+                    <div class="col-md-4 col-sm-4 col-xs-12">
+                        <label> {{vm.vari[0].SEND_EMAIL_WITH_DM_REASSIGNMENT }} <span><input type="checkbox" ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataModified()" ng-model="vm.domain.currentBuRecord.useEmailForDm" ng-true-value="'T'" ng-false-value="'F'" > </span></label>
+                    </div>
+                    <div class="col-md-4 col-sm-4 col-xs-12">
+                        <label>{{vm.vari[0].USER_LOCKED_OUT_SEND_ADMIN_EMAIL_TO_LOGIN_ID }}  <span><input type="input" class="form-control" ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataModified()" ng-model="vm.domain.currentBuRecord.adminEmailLoginid"  > </span></label>
+                    </div>
+                </div>
+            </fieldset>  
+        </div>
+    </div>
+    <div class="row margin-btn-rows">
+        <div class="col-md-9 col-sm-12">
+            <fieldset class="scheduler-border">
+                <div class="row margin-btn-rows">
+                    <div class="col-md-2 col-sm-3 col-xs-6">
+                        <label style="float:right">{{vm.vari[0].WEB_HELP_ROOT_DIRECTORY}}</label>
+                    </div>
+                    <div class="col-md-5 col-sm-4 col-xs-6">
+                        <input type="input" class="form-control" ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataModified()" ng-model="vm.domain.currentBuRecord.webHelpRootDir" ></span>
+                    </div>
+                    <div class="col-md-5 col-sm-5 col-xs-6">
+                        <label> {{vm.vari[0].ALL_PRINT_OPERATIONS_WILL_GENERATE_CSV }} <span><input type="checkbox" ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataModified()" ng-model="vm.domain.currentBuRecord.printCsvLblFile" ng-true-value="'T'" ng-false-value="'F'" > </span></label>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-2 col-sm-3 col-xs-6">
+                        <label style="float:right">{{vm.vari[0].BUSINESS_SPECIFIC_HELP_FILE}}</label>
+                    </div>
+                    <div class="col-md-5 col-sm-4 col-xs-6">
+                        <input type="input" class="form-control" ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataModified()" ng-model="vm.domain.currentBuRecord.businessHelpFile" ></span>
+                    </div>
+                    <div class="col-md-5 col-sm-5 col-xs-6">
+                        <label> {{vm.vari[0].DEFAULT_TO_CODE_39_EXTENDED }} <span><input type="checkbox" ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataModified()" ng-model="vm.domain.currentBuRecord.useCode39Extended" ng-true-value="'T'" ng-false-value="'F'" > </span></label>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-2 col-sm-3 col-xs-6">
+                        <label style="float:right">{{vm.vari[0].PORTAL_SPECIFIC_HELP_FILE}}</label>
+                    </div>
+                    <div class="col-md-5 col-sm-4 col-xs-6">
+                        <input type="input" class="form-control" ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataModified()" ng-model="vm.domain.currentBuRecord.portalHelpFile" ></span>
+                    </div>
+                </div>
+            </fieldset>  
+        </div>
+    </div>
+</div>
+
+<!-- Warning Modal -->
+<div class="modal fade" id="businessIntegrationWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body">
+                {{vm.warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}">
+                    <div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>

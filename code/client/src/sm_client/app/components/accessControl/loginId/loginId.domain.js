@@ -1,4 +1,4 @@
-// LINT_TAG 61E41CAAA49AE25E59E4D7BE153F5BF61C91FF0F4999AEC77EE3497CBD04D0DF
+// LINT_TAG 46E60488CF4C3CFA3ECE3D8D26CDC5C9935750DEF38B8E5666325AE097D681D1
 'use strict';
 import $log from 'hlog';
 
@@ -23,11 +23,13 @@ class LoginIdDomain {
         this.preserveCurrentBusinessUnitDetail = {};
         this.addedCountryCodeList = [];
         this.deletedCountryCodeList = [];
+        this.digitalSignatureAttachmentSettings = {};
         this.isEditMode = false;
         this.currentBusinessUnitDataModified = false;
         this.loginIdDataModified = false;
         this.countryCodeDataModified = false;
         this.isCreatingNew = false;
+        this.currentRecordIndex = 0;
         this.loginIdQuery = {
             activeRecords: true
         };

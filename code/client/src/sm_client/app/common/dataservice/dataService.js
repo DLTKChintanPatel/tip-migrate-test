@@ -1,4 +1,4 @@
-// LINT_TAG 9AD2D694B1A996833F1A567875154719BD63033B3978B5C05651E87D0A39CFCF
+// LINT_TAG 2AD310056B571A92A77D545E18EE5C62D2E79F5760BFEFE17907A1F86B07271
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2148,6 +2148,14 @@ class DataService {
         return this.doPut('nc/saveOrUpdateNcType', params);
     }
 
+    getNcVoidList(params) {
+        return this.doPut('nc/getNcVoidData', params);
+    }
+
+    voidNonconformance(params) {
+        return this.doPut('nc/voidNonconformance', params);
+    }
+
     // DEMO FOR CREE
     createNcFromCreateNcForm ( params ) {
         return this.doPut( 'nc/createNcForViaCreateForm', params );
@@ -4086,6 +4094,19 @@ class DataService {
 
     deleteRecordLock(params) {
         return this.doPut("deleteRecordLock", params);
+    }
+
+    getCustomerMasterQueryResult(params) {
+        return this.doPut("cm/getCustomerMasterQueryResult", params);
+    }
+
+    getCustomerSites(params) {
+        return this.doPut("cm/getCustomerSites", params);
+    }
+
+    //AC Business Unit Setup
+    getAllBusinessUnitList(){
+        return this.doPut("/getAllBusinessUnitObjList");
     }
 
     // Warehouse

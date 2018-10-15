@@ -1,4 +1,4 @@
-// LINT_TAG D7BDA6BE25C4EBE0DBB0466447708D5893E473ECFD0445430408133BFBCB194F
+// LINT_TAG 9CA27BD38E289DB87B0EC38EE92DD49BD07D32361A9CE4063419B0FBC7BDDEDE
 'use strict';
 
 class exportLicenseListService {
@@ -6,8 +6,8 @@ class exportLicenseListService {
         this.dataService = dataService;
     }
 
-    getExportLicenseList(request){
-        return this.dataService.getExportLicenseList(request).then(result => result.data);
+    getLoginIdExportLicenseList(request){
+        return this.dataService.getLoginIdExportLicenseList(request).then(result => result.data);
     }
 
         

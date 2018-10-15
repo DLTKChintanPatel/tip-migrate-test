@@ -1,4 +1,4 @@
-// LINT_TAG 515CFE09F1BB6135BAA616AA51C2EB68DE19106BC96BA4571242386FB6FD860D
+// LINT_TAG 7B92CCB9B40D334A768EFED1C583E0CAA6463448A465D678D8FE929A7D1B3EAB
 'use strict';
 import $log from 'hlog';
 import CountryCodeController from '../countryCode.controller'
@@ -30,6 +30,11 @@ class CountryCodeListController extends CountryCodeController {
         $scope.$on('DELETE_DATA', function (event, arg) {
             self.changeSelectedRow();
         });
+
+        $scope.$on( 'LANGUAGE_READY', function () {
+            self.vari = self.dataService.returnLanguage();
+        } );
+        
         this.mapSource = new DevExpress.data.DataSource({
             store: this.domain.originalGridData.slice(),
             paginate: false

@@ -1,4 +1,4 @@
-// LINT_TAG 3D8AD3C1CBD68577C65F1392A29F4B625BC38C1FC26AC806429B1D013FE668FB
+// LINT_TAG 41784D97039B087509A7596D1F8C744D2B3C1338641B96A2065BEC5B97A91E3B
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2568,6 +2568,11 @@ class AppController extends ComponentController {
                                         "name": lang.ESCALATION,
                                         "url": "app.ncescalation.ncescalationquery"
                                     },
+                                    {
+                                        "isVisible": this.userCanViewPage('NCfrmNcVoid199'),
+                                        "name": lang.VOID_NONCONFORMANCE,
+                                        "url": "app.ncvoid.ncvoidquery"
+                                    }
                                 ]
                             }
                         ]
@@ -2711,7 +2716,12 @@ class AppController extends ComponentController {
                                 "name": "Record Lock",
                                 "url": "app.codemaintenance.recordlock.recordlockquery",
                                 "isVisible": this.userCanViewPage('ACfrmGLockFile326')
-                            }]
+                            },{
+                                "name": "Security Group",
+                                "url": "app.accesscontrol.acsecuritygroup.acsecuritygroupquery",
+                                "isVisible": true
+                            },
+                            ]
                             },
                             {
                             "name": lang.CODE_MAINTENANCE,
@@ -2740,12 +2750,23 @@ class AppController extends ComponentController {
                                     "name": lang.TITLE_OCCUPATION,
                                     "url": "app.codemaintenance.titleoccupation.titleoccupationquery",
                                     "isVisible": this.userCanViewPage('ACfrmAcPersonnelTitle330'),
+                                    "accessType": this.userData.menuAccessMap["ACfrmAcPersonnelTitle330"] ? this.userData.menuAccessMap["ACfrmAcPersonnelTitle330"].accessType : "N"
+
                                 }
                             ]
                         }]
                     },
                     {
-                        "menuName": lang.SET_UP
+                        "menuName": lang.SET_UP,
+                        "ul": [
+                            {
+                            "li": [{
+                                "name": lang.BUSINESS_UNIT,
+                                "url": "app.accesscontrol.businessunitsetup.businessunitlist",
+                                "isVisible": this.userCanViewPage('ACfrmAcBum332'),
+                                "accessType": this.userData.menuAccessMap["ACfrmAcBum332"] ? this.userData.menuAccessMap["ACfrmAcBum332"].accessType : "N"
+                            }]
+                        }]
                     }
                 ]
             }
@@ -2862,10 +2883,10 @@ class AppController extends ComponentController {
                                         "accessType": this.userData.menuAccessMap["NCfrmGCaCode188"] ? this.userData.menuAccessMap["NCfrmGCaCode188"].accessType : "N"
                                     },
                                     {
-                                        "isVisible": this.userCanViewPage('MDfrmDataSegment953'),
+                                        "isVisible": this.userCanViewPage('MDfrmDataSegments953'),
                                         "name": lang.DATA_SEGMENTS,
                                         "url": "app.datasegment.datasegmentquery",
-                                        "accessType": this.userData.menuAccessMap["MDfrmDataSegment953"] ? this.userData.menuAccessMap["MDfrmDataSegment953"].accessType : "N"
+                                        "accessType": this.userData.menuAccessMap["MDfrmDataSegments953"] ? this.userData.menuAccessMap["MDfrmDataSegments953"].accessType : "N"
                                     },
                                     {
                                         "isVisible": this.userCanViewPage('NCfrmGDefectCodes188'),
@@ -2908,6 +2929,13 @@ class AppController extends ComponentController {
                                         "url": "app.codemaintenance.workordertype.workordertypequery",
                                         "accessType": this.userData.menuAccessMap["NCfrmNcTaskCode188"] ? this.userData.menuAccessMap["NCfrmNcTaskCode188"].accessType : "N"
                                     },
+                                    // Put on Hold 10/11/2018
+                                    // {
+                                    //     "isVisible": this.userCanViewPage('NCfrmGCustomer188'),
+                                    //     "name": lang.CUSTOMER_MASTER,
+                                    //     "url": "app.codemaintenance.customermaster.customermasterquery",
+                                    //     "accessType": this.userData.menuAccessMap["NCfrmGCustomer188"] ? this.userData.menuAccessMap["NCfrmGCustomer188"].accessType : "N"
+                                    // },
                                     {
                                         "name": lang.WAREHOUSE,
                                         "url": "app.codemaintenance.warehouse.warehousequery",

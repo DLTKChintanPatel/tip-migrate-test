@@ -1,4 +1,4 @@
-// LINT_TAG F1CB9EC282BBBB982F75D3BBE08FBA531F08C3817FFB93A48534D4889A41F44C
+// LINT_TAG CBBB62DFB4A1D5E3E4B9685366C1193CA0D873EC9580A73AC8309074A0B338FC
 'use strict';
 import $log from 'hlog';
 import CountryCodeController from '../countryCode.controller'
@@ -11,6 +11,11 @@ class CountryCodeQueryController extends CountryCodeController {
         this.$state = $state;
         this.countryCodeQueryService = countryCodeQueryService;
         this.parentScope = $scope.$parent.$parent.vm;
+        let self = this;
+
+        $scope.$on( 'LANGUAGE_READY', function () {
+            self.vari = self.dataService.returnLanguage();
+        } );
     } 
 
     clearQuery(){

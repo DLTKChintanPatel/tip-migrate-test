@@ -1,4 +1,4 @@
-// LINT_TAG 8D888FF162A1268DF33E0BC4A238240863D23F30228FA69AC1B619F72DD01847
+// LINT_TAG F661A6E588236519C5D2222D68AE714563F452489EB47010E6DD7A5047D398FA
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../components.controller';
@@ -38,7 +38,7 @@ class LoginIdController extends ComponentController {
         if(!this.$state.previousState.name.includes("app.accesscontrol.loginid")){
             this.domain.clear();
         }
-        if ((!this.userData.menuAccessMap.ACfrmLoginIdSetup318) || this.userData.menuAccessMap.ACfrmLoginIdSetup318.accessType == "N" || this.userData.menuAccessMap.ACfrmLoginIdSetup318.accessType == "V") {
+        if (this.userData.menuAccessMap.ACfrmLoginIdSetup318.accessType == "V") {
             this.domain.isScreenReadOnly = true;
         }
 
@@ -63,6 +63,10 @@ class LoginIdController extends ComponentController {
 
                 } else {
                     self.domain.currentSelectedLoginIdDetail = data.acIds;
+                    //As we are saving digital signature attachment grp id in AC_IDS table so we need to
+                    //use default business unit to upload and fetch image
+                    self.domain.digitalSignatureAttachmentSettings.businessUnit = self.domain.currentSelectedLoginIdDetail.dfltBusinessUnit;
+                    self.domain.digitalSignatureAttachmentSettings.attachmentGrp = self.domain.currentSelectedLoginIdDetail.attachmentGrpSignature;
                     self.convertLoginIdDetailsData(self);
                     self.domain.preserveCurrentSelectedLoginIdDetail = angular.copy(self.domain.currentSelectedLoginIdDetail);
                     self.domain.loginIdCountryCodeGridData = data.countryCodeList;
@@ -72,8 +76,34 @@ class LoginIdController extends ComponentController {
                     self.domain.preserveCurrentBusinessUnitDetail = angular.copy(self.domain.currentBusinessUnitDetail);
                     self.loadLoginIdCommentText(self);
                     self.loadCurrentBusinessUnitCommentText(self);
+                    self.getDigitalSignatureImage(self);
                 }
             });
+        }
+    }
+
+    getDigitalSignatureImage(self) {
+        if(self.domain.currentSelectedLoginIdDetail.attachmentGrpSignature) {
+            let params = {
+                moduleType: 'AC',
+                rStatus: 'A',
+                //As we are saving digital signature attachment grp id in AC_IDS 
+                //table so we need to use default business unit to fetch image
+                businessUnit: self.domain.currentSelectedLoginIdDetail.dfltBusinessUnit,
+                atSn: 0,
+                atRev: 0,
+                attachmentGrp: self.domain.currentSelectedLoginIdDetail.attachmentGrpSignature
+            }
+    
+            self.dataService.getAdhocAttachment(params).then(result => {
+                if(result.data.attachment) {
+                    self.domain.digitalSignatureImageSrc = result.data.attachment;
+                } else {
+                    self.domain.digitalSignatureImageSrc = "R0lGODlhAQABAPAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==";
+                }
+            })
+        } else {
+            self.domain.digitalSignatureImageSrc = "R0lGODlhAQABAPAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==";
         }
     }
 
@@ -135,9 +165,12 @@ class LoginIdController extends ComponentController {
         this.deletedCountryCodeList = [];
         this.domain.securityGroupGridData = [];
         this.domain.loginIdCountryCodeGridData = [];
+        this.domain.digitalSignatureAttachmentSettings.businessUnit = this.domain.currentSelectedLoginIdDetail.dfltBusinessUnit;
+        this.domain.digitalSignatureAttachmentSettings.attachmentGrp = 0;
+        this.getDigitalSignatureImage(this);
+        this.$state.go("app.accesscontrol.loginid.loginiddetails");
         this.domain.isCreatingNew = true;
         this.domain.isEditMode = true;
-        this.$state.go("app.accesscontrol.loginid.loginiddetails");
     }
 
     createNewBusinessUnit() {
@@ -434,19 +467,16 @@ class LoginIdController extends ComponentController {
         }
     }
 
-    checkGoingToStateToSaveModifiedData () {
+    checkShouldPreventStateChange () {
         let goingToState = super.getGoingToState();
         let leavingState = this.leavingState;
         const freeSwitchableStates = ["app.accesscontrol.loginid.currentbusinessunit", "app.accesscontrol.loginid.loginiddetails"];
-        const isAllowedForNew = this.domain.isCreatingNew &&
-            (goingToState == "app.accesscontrol.loginid.loginiddetails" ||
-                goingToState == "app.accesscontrol.loginid.loginidsecuritygrouplist" ||
-                (leavingState == "app.accesscontrol.loginid.loginidsecuritygrouplist" && freeSwitchableStates.includes(goingToState))
-            )
-        if ((freeSwitchableStates.includes(leavingState) && freeSwitchableStates.includes(goingToState)) || isAllowedForNew) {
-            return false;
+
+        if(this.domain.isCreatingNew) {
+            freeSwitchableStates.push("app.accesscontrol.loginid.loginidsecuritygrouplist");
         }
-        return true;
+
+        return !(freeSwitchableStates.includes(leavingState) && freeSwitchableStates.includes(goingToState));
     }
 
     cleanup ( eventType, event ) {
@@ -456,7 +486,7 @@ class LoginIdController extends ComponentController {
             case "stateChange":
                 super.cleanup();
                 $log.info( "goingtostate=", super.getGoingToState() );
-                const shouldPreventStateChange =  this.checkGoingToStateToSaveModifiedData() && this.domain.isEditMode;
+                const shouldPreventStateChange =  this.domain.isEditMode && this.checkShouldPreventStateChange();
                 if ( shouldPreventStateChange ) {
                     event.preventDefault();
                     this.warningMessage = this.vari[0].SAVE_DATA_WARNING;

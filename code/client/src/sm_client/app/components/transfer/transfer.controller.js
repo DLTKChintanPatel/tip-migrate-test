@@ -1,4 +1,4 @@
-// LINT_TAG 733D52C59FA5CB18C91C1725080E92AA9D89FD83C1444ED8D576CDF3318183E1
+// LINT_TAG 4C1BF562BD821F79C8721C07DFD84CD4771E50F062220078D3E7B8289E29273D
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -115,47 +115,47 @@ class TransferController extends ComponentController {
             this.$state.go('app.dashboard');
             return;
         }
-        if ( this.userData.moduleId == this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.SFEfrmSfeProcess822 ) {
+        if ( this.userData.moduleId == this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.SFEfrmSfeProcess822 && this.userData.licenseInfo.sfe) {
             this.$state.go('app.shopfloorexecution.sfelist');
             return;
         }
-        if ( this.userData.moduleId != this.enums.MODULE_NAME.SFE && (this.userData.menuAccessMap.PSfrmAMAudit384 || !this.userData.restrictSupplier) && (this.userData.menuAccessMap.AMfrmAMAudit384 || (!this.userData.isWebAdmin && this.userData.restrictSupplier)) ) {
+        if ( this.userData.licenseInfo.am && this.userData.moduleId != this.enums.MODULE_NAME.SFE && (this.userData.menuAccessMap.PSfrmAMAudit384 || !this.userData.restrictSupplier) && (this.userData.menuAccessMap.AMfrmAMAudit384 || (!this.userData.isWebAdmin && this.userData.restrictSupplier)) ) {
             this.$state.go('app.auditprocess.auditlist');
             return;
         }
-        if ( this.userData.moduleId != this.enums.MODULE_NAME.SFE && (this.userData.menuAccessMap.PSfrmCaProcess1 || !this.userData.restrictSupplier) && (this.userData.menuAccessMap.CAfrmCaProcess1 || (!vm.userData.isWebAdmin && this.userData.restrictSupplier)) ) {
+        if ( this.userData.licenseInfo.ca && this.userData.moduleId != this.enums.MODULE_NAME.SFE && (this.userData.menuAccessMap.PSfrmCaProcess1 || !this.userData.restrictSupplier) && (this.userData.menuAccessMap.CAfrmCaProcess1 || (!vm.userData.isWebAdmin && this.userData.restrictSupplier)) ) {
             this.$state.go('app.correctiveaction.calist');
             return;
         }
-        if ( this.userData.moduleId != this.enums.MODULE_NAME.SFE && (this.userData.menuAccessMap.PSfrmNcProcess65 || !this.userData.restrictSupplier) && (this.userData.menuAccessMap.NCfrmNcProcess65 || (!this.userData.isWebAdmin && this.userData.restrictSupplier)) ) {
+        if ( this.userData.licenseInfo.nc && this.userData.moduleId != this.enums.MODULE_NAME.SFE && (this.userData.menuAccessMap.PSfrmNcProcess65 || !this.userData.restrictSupplier) && (this.userData.menuAccessMap.NCfrmNcProcess65 || (!this.userData.isWebAdmin && this.userData.restrictSupplier)) ) {
             this.$state.go('app.nonconformance.nclist');
             return;
         }
-        if ( this.userData.moduleId != this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.PSfrmRIInspect2 || !this.userData.restrictSupplier ) {
+        if ( this.userData.licenseInfo.ri && this.userData.moduleId != this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.PSfrmRIInspect2 || !this.userData.restrictSupplier ) {
             this.$state.go('app.sourceinspection.sourcelist');
             return;
         }
-        if ( this.userData.moduleId != this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.SRfrmSupplier3 ) {
+        if ( this.userData.licenseInfo.sqm && this.userData.moduleId != this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.SRfrmSupplier3 ) {
             this.$state.go('app.suppliermaster.supplierquery');
             return;
         }
-        if ( this.userData.moduleId != this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.SRfrmSRMonthlyLetter35 ) {
+        if ( this.userData.licenseInfo.sqm && this.userData.moduleId != this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.SRfrmSRMonthlyLetter35 ) {
             this.$state.go('app.suppliermanagement.letterdistribution');
             return;
         }
-        if ( this.userData.moduleId != this.enums.MODULE_NAME.SFE && (this.userData.menuAccessMap.PSfrmCalcRating3 || !this.userData.restrictSupplier) && (this.userData.menuAccessMap.SRfrmCalcRating3) ) {
+        if ( this.userData.licenseInfo.sqm && this.userData.moduleId != this.enums.MODULE_NAME.SFE && (this.userData.menuAccessMap.PSfrmCalcRating3 || !this.userData.restrictSupplier) && (this.userData.menuAccessMap.SRfrmCalcRating3) ) {
             this.$state.go('app.processmonthlyresults.receivingdelivery');
             return;
         }
-        if ( this.userData.moduleId != this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.SRfrmRiPoLineItem3 ) {
+        if ( this.userData.licenseInfo.sqm && this.userData.moduleId != this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.SRfrmRiPoLineItem3 ) {
             this.$state.go('app.suppliermanagement.purchasingdetail.gridview');
             return;
         }
-        if ( this.userData.moduleId != this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.SRfrmSrSupplierRecovery3 ) {
+        if ( this.userData.licenseInfo.sqm && this.userData.moduleId != this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.SRfrmSrSupplierRecovery3 ) {
             this.$state.go('app.suppliermanagement.supplierrecovery');
             return;
         }
-        if ( this.userData.moduleId != this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.SRfrmViewMonthly3 ) {
+        if ( this.userData.licenseInfo.sqm && this.userData.moduleId != this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.SRfrmViewMonthly3 ) {
             this.$state.go('app.suppliermanagement.viewmonthlyresults.suppliergridview');
             return;
         }

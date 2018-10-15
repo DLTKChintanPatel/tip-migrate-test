@@ -1,4 +1,4 @@
-// LINT_TAG B05228F37B6BD5483DBC28AB065B4C86245C6C42B8A18BD859B540CCC48B1EAC
+// LINT_TAG FF052D9636E1D67B4EDC8C5E3090569043B264753878751B0FA12E4FD7C1535C
 'use strict';
 import $log from 'hlog';
 import LoginIdController from '../loginId.controller';
@@ -49,6 +49,8 @@ class loginIdProjectAccessController extends LoginIdController {
                 self.springlogout();
             }
         });
+
+        $scope.$on('LOGIN_ID_RECORD_CHANGED', this.loadData.bind(this));
 
         $scope.$on('LOGIN_ID_SAVE_CHANGES', this.handleChanges.bind(this));
 
@@ -110,13 +112,13 @@ class loginIdProjectAccessController extends LoginIdController {
                 self.mapSource.filter(filter ? filter : null);
                 self.mapSource.sort(sortOptions ? sortOptions : null);
 
-                self.domain.currentLoginIdGridResults = self.mapSource.store()._array;
+                self.domain.loginIdSupplierAccessGridData = self.mapSource.store()._array;
 
                 if (filter || sortOptions) {
                     self.mapSource.load()
                         .done(function (items) {
                             $log.info('My filtered datasource', items);
-                            self.domain.currentLoginIdGridResults = items;
+                            self.domain.loginIdSupplierAccessGridData = items;
                             if (!self.domain.firstLoad) {
                                 this.currentSelectedProjectAccessRecord = this.loginIdProjectAccessGridData[0];
                                 self.changeSelectedRow();

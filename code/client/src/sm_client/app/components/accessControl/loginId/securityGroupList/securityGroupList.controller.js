@@ -1,4 +1,4 @@
-// LINT_TAG 473DF80479ED26F68EEC7789609E841FF7813E1677940CD27A518D0C3304C881
+// LINT_TAG 1B35E37DE9F54CB5D4D3ED51B953EEEFDF0B89B0A892515F623A4ABABB644898
 'use strict';
 import $log from 'hlog';
 import LoginIdController from '../loginId.controller';
@@ -26,6 +26,7 @@ class securityGroupListController extends LoginIdController {
         this.securityGroupListGridCanEdit = true;
         this.unChangedSecurityGroupList = [];
         this.deletedSecurityGroups = [];
+        this.securityGroupGridData = [];
         let self = this;
         self.securityGroupListGridCanEdit = !(self.domain.isScreenReadOnly);
         this.loadData();
@@ -55,6 +56,12 @@ class securityGroupListController extends LoginIdController {
         $scope.$on('CANCEL_EDIT_MODE', function () {
             self.cancelChanges();
         });
+
+
+        this.mapSource = new DevExpress.data.DataSource({
+            store: this.securityGroupGridData.slice(),
+            paginate: false
+        })
     }
 
     cancelChanges() {

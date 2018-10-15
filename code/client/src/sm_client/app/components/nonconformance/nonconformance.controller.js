@@ -1,10 +1,10 @@
-// LINT_TAG B3485238C4688C9EB0F4E45C021E5A84BDB66146C2AA33B169B418DBE9DFC1D0
+// LINT_TAG 8A97D58B2F244CF9E9ED04C400FF7A74198D03B1FF98F56038726672783C2BD8
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
 import ComponentController from '../components.controller';
 import GridController from '../grid/grid.controller';
-import { getGridInstance, gridDoubleClick } from '../grid/grid.controller';
+import { getGridInstance, gridDoubleClick, initGridStateStoring  } from '../grid/grid.controller';
 import { openReassignModal } from '../common/reassigneeFindForm/reassigneeFindForm.controller';
 import { openLoginIdFindForm } from '../common/loginIdFindForm/loginIdFindForm.controller';
 import { runClockOn } from '../common/sfeClock/sfeClock.controller';
@@ -26,7 +26,8 @@ class NonconformanceController extends ComponentController {
         this.vari = this.dataService.returnLanguage();
         this.userData = this.dataService.getUser().getUserData();
         this.getPwadmin();
-        this.ncTypeListGridContainer = 'ncTypeListGridContainer';
+        this.ncTypeListGridContainer = this.enums.NC_TYPE_LIST_GRID_CONTAINER;
+        this.ncTypeListGenericName = this.enums.NC_TYPE_LIST_GRID_GENERIC_NAME;
         this.ncTypeListGridData = [];
         this.ncSubscriptionGridContainer = 'ncSubscriptionGridContainer';
         this.ncSubscriptionGridData = [];
@@ -389,7 +390,7 @@ class NonconformanceController extends ComponentController {
         }
         if ( this.domain.getPwadmin().alwRvrsRvsCls === 'T' && row.ncStatus === 'CLS' &&
              !(this.checkCurrentPage('list') || this.checkCurrentPage('actionhistory')) &&
-             this.domain.getNcType() && this.domain.getNcType().alwRvrsFromCls === 'T' ) {
+             this.domain.getNcData() && this.domain.getNcData().ncTypeObject && this.domain.getNcData().ncTypeObject.alwRvrsFromCls === 'T' ) {
             return true;
         }
         return false;
@@ -710,6 +711,7 @@ class NonconformanceController extends ComponentController {
     }
 
     getNcTypeListGridConfigs () {
+        let self = this;
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
         gridConfig.columns = this.nonconformanceservice.getNcTypeListGridColumns( this.vari[0] );
         gridConfig.columnAutoWidth = true;
@@ -721,7 +723,7 @@ class NonconformanceController extends ComponentController {
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
             superOnContentReady( e );
-            var dataGrid = getGridInstance( this.ncTypeListGridContainer );
+            var dataGrid = getGridInstance( self.ncTypeListGridContainer );
             var keys = dataGrid.getSelectedRowKeys();
             if ( keys.length == 0 ) {
                 e.component.selectRowsByIndexes( 0 );
@@ -736,7 +738,7 @@ class NonconformanceController extends ComponentController {
         };
         gridConfig.onRowClick = ( e ) => {
             if ( gridDoubleClick( e ) ) {
-                this.ncTypeSelectOkClick();
+                self.ncTypeSelectOkClick();
             }
         };
         gridConfig.onKeyDown = ( e ) => {
@@ -744,7 +746,7 @@ class NonconformanceController extends ComponentController {
             switch ( e.jQueryEvent.key ) {
                 case "Enter":
                     e.handled = true;
-                    this.ncTypeSelectOkClick();
+                    self.ncTypeSelectOkClick();
                     break;
                 case "Escape":
                     e.handled = true;
@@ -752,6 +754,7 @@ class NonconformanceController extends ComponentController {
                     break;
             }
         };
+        gridConfig.stateStoring = initGridStateStoring(self, self.ncTypeListGridContainer, self.ncTypeListGenericName);
         return gridConfig;
     }
 
@@ -1704,7 +1707,7 @@ class NonconformanceController extends ComponentController {
         let findFormParams = {
             appliesTo: "NC"
         }
-        openDataSegmentFindForm(this, false, findFormParams, this.$timeout);
+        openDataSegmentFindForm(this, false, findFormParams, this.timeout);
     }
 
     loginIdFindFormGridClickOK (rows) {

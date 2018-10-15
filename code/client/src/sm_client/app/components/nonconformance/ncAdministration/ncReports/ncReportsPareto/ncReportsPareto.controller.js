@@ -1,4 +1,4 @@
-// LINT_TAG FA4BAB40504AF6405C41A21E118F5988457F143C21A73211F9E478D462CFD3CF
+// LINT_TAG A5A9E06AAD1AE3700814DC406A76EA5CA04925D464AA6F69A000C973ABE8EF51
 'use strict';
 import $log from 'hlog';
 import ncReportsController from '../ncReports.controller';
@@ -175,8 +175,7 @@ class ncReportsParetoController extends ncReportsController {
                 {value: 'WD', text:'{{vm.vari[0].WD_MULTI_SELECT}}'},
                 {value: 'WA', text:'{{vm.vari[0].WA_MULTI_SELECT}}'},
                 {value: 'WCL', text:'{{vm.vari[0].WCL_MULTI_SELECT}}'},
-                {value: 'CLS', text:'{{vm.vari[0].CLS_MULTI_SELECT}}'},
-                {value: 'VD', text:'{{vm.vari[0].VD_MULTI_SELECT}}'}];
+        ]
     }
 
     minQuantity(){

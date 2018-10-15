@@ -1,4 +1,4 @@
-// LINT_TAG C07DB2C87B549C906337B74A44F2DB05EBEDC3EBFBF0D8E158AF2298C814A2CB
+// LINT_TAG C899DFEE2967945A438BF3D819AEA96EE9C2A5A133CD7D5ECB7B2A651D9594A8
 'use strict';
 import $log from 'hlog';
 import factoryToDefectRelationController from '../factoryToDefectRelation.controller';
@@ -382,18 +382,21 @@ class factoryToDefectRelationDefectCodeController extends factoryToDefectRelatio
                     params.gFctryDfctRel.push(FactoryDefectRel);
                     params.oldRecordKey = this.oldRecord.gFctryDfctRelPk ? this.oldRecord.gFctryDfctRelPk : 0;
                 } else {
+                    this.warningMessage = this.vari[0].DUPLICATE_FACTORY_TO_DEFECT_REL_EXIST
+                    angular.element('#factoryCodeToDefectRelWarningModal').modal('show');
                     if (data[i].gFctryDfctRelPk == 0) {
-                        this.errorPopup();
+                        this.setParamOnError();
                     } else {
-                        this.warningMessage = this.vari[0].DUPLICATE_FACTORY_TO_DEFECT_REL_EXIST
-                        angular.element('#factoryCodeToDefectRelWarningModal').modal('show');
+                        this.multiSelectDefectCodeFindForm = false;
                     }
     
                 }
                 params.factoryCode = this.domain.selectedFactory.factoryCode;
             }else{
                 var exists = true;
-                this.errorPopup();
+                this.warningMessage = this.vari[0].ENTER_VALID_DEFECT_CODE;
+                angular.element('#factoryCodeToDefectRelWarningModal').modal('show');
+                this.setParamOnError();
             }
         }
         if (!exists) {
@@ -423,9 +426,7 @@ class factoryToDefectRelationDefectCodeController extends factoryToDefectRelatio
         }
     }
 
-    errorPopup(){
-        this.warningMessage = this.vari[0].ENTER_VALID_DEFECT_CODE;
-        angular.element('#factoryCodeToDefectRelWarningModal').modal('show');
+    setParamOnError(){
         this.relationDataEdited = true;
         this.relationNewRecord = true;
 

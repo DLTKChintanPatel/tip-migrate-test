@@ -1,12 +1,9 @@
-// LINT_TAG FAB737E30DA14AF1A3856333BACEC3207D2A8A2A75C9B3A6B5F15A1BA6576F8C
+// LINT_TAG 64719F568D981118F9B73847BF2C2972D4509416E2B9265BC8962EB4623C1519
 'use strict';
 import $log from 'hlog';
 import TitleOccupationController from '../titleOccupation.controller';
 import GridController from '../../../grid/grid.controller';
 import { gridGetSelectedRowKeys , getGridInstance } from '../../../grid/grid.controller';
-import { openPartNumberFindForm } from '../../../common/partNumberFindForm/partNumberFindForm.controller'
-import { openOperationFindForm } from '../../../common/operationFindForm/operationFindForm.controller';
-import { openWorkOrderFindForm } from '../../../common/workOrderFindForm/workOrderFindForm.controller';
 
 
 class TitleOccupationQueryController extends TitleOccupationController {
@@ -41,6 +38,10 @@ class TitleOccupationQueryController extends TitleOccupationController {
             }
         } );
 
+        $scope.$on( 'LANGUAGE_READY', function () {
+            self.vari = self.dataService.returnLanguage();
+        } );
+
         if(!this.$state.previousState.name.includes("app.codemaintenance.titleoccupation")){
             this.domain.clearDomain();
         }
@@ -55,10 +56,6 @@ class TitleOccupationQueryController extends TitleOccupationController {
 
     clear() {
         this.initializeVariables();
-    }
-
-    operationCodeSet() {
-
     }
 
     performQuery() {
@@ -93,40 +90,6 @@ class TitleOccupationQueryController extends TitleOccupationController {
         })
     }
 
-    openPartNumber() {
-        angular.element("#partNumberQuery").modal("show");
-        openPartNumberFindForm(this);
-    }
-
-    partNumberFindFormGridClickOK(partNumberSelectedRows) {
-        angular.element("#partNumberQuery").modal("hide");
-        if(partNumberSelectedRows.length > 0) {
-            this.titleOccupationQuery.partNumber = partNumberSelectedRows[0].partNumber;
-        }
-    }
-
-    openOperationFindForm() {
-        let findFormParams = {};
-        findFormParams.appliesTo = [];
-        findFormParams.appliesTo.push( "APPLIES_TO_ROUTING" );
-        angular.element("#OperationFind").modal("show");
-        openOperationFindForm( this, findFormParams );
-    }
-
-    selectOperationFind(selectRow) {
-        angular.element("#OperationFind").modal("hide");
-        this.titleOccupationQuery.operationCode = selectRow[0].operationCode;
-    }
-
-    openWorkOrderFindForm () {
-        angular.element("#WorkOrderFind").modal("show");
-        openWorkOrderFindForm(this);
-    }
-
-    selectWorkOrderFind ( selectedRow ) {
-        angular.element("#WorkOrderFind").modal("hide");
-        this.titleOccupationQuery.workOrder = selectedRow.workOrder;
-    }
 }
 
 export default TitleOccupationQueryController

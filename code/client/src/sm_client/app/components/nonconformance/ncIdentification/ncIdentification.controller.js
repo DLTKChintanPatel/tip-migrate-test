@@ -1,20 +1,18 @@
-// LINT_TAG F85AB729FF64372EA05C0A6D5C5511B2FB60BB033DFF4272845333676590413B
+// LINT_TAG CE1DAE555E497DE5502EB19B8BDF02065ED75032A776767945F4EEE783FFEF4E
 'use strict';
 import $log from 'hlog';
-import NonconformanceController from '../nonconformance.controller';
-import GridController from '../../grid/grid.controller';
-import { getGridInstance, gridGetRowIndexByKey, gridSelectRows, gridSaveEditData, gridDeleteRow, gridSelectRowsByIndexes, gridGetSelectedRowsData } from '../../grid/grid.controller';
 import { openAlternatePartFindForm } from '../../common/alternatePartFindForm/alternatePartFindForm.controller';
 import { openContractFindForm } from '../../common/contractFindForm/contractFindForm.controller';
 import { openCustomerFindForm } from '../../common/customerFindForm/customerFindForm.controller';
 import { openFactoryFindForm } from '../../common/factoryFindForm/factoryFindForm.controller';
 import { openLocationFindForm } from '../../common/locationFindForm/locationFindForm.controller';
+import { openManufacturerFindForm } from '../../common/manufacturerFindForm/manufacturerFindForm.controller';
 import { openOperationFindForm } from '../../common/operationFindForm/operationFindForm.controller';
 import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumberFindForm.controller';
 import { openPoNumberFindForm } from '../../common/poNumberFindForm/poNumberFindForm.controller';
+import { openProcessCodeFindForm } from '../../common/processCodeFindForm/processCodeFindForm.controller';
 import { openProductGroupFindForm } from '../../common/productGroupFindForm/productGroupFindForm.controller';
 import { openProductSubGroupFindForm } from '../../common/productSubGroupFindForm/productSubGroupFindForm.controller';
-import { openProcessCodeFindForm } from '../../common/processCodeFindForm/processCodeFindForm.controller';
 import { openProgramFindForm } from '../../common/programFindForm/programFindForm.controller';
 import { openProjectFindForm } from '../../common/projectFindForm/projectFindForm.controller';
 import { openReceiverFindForm } from '../../common/receiverFindForm/receiverFindForm.controller';
@@ -22,7 +20,8 @@ import { openSupplierFindForm } from '../../common/supplierFindForm/supplierFind
 import { openWorkCenterFindForm } from '../../common/workCenterFindForm/workCenterFindForm.controller';
 import { openWorkOrderFindForm } from '../../common/workOrderFindForm/workOrderFindForm.controller';
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
-import { openManufacturerFindForm } from '../../common/manufacturerFindForm/manufacturerFindForm.controller';
+import GridController, { getGridInstance, gridDeleteRow, gridGetRowIndexByKey, gridGetSelectedRowsData, gridSaveEditData, gridSelectRows, gridSelectRowsByIndexes } from '../../grid/grid.controller';
+import NonconformanceController from '../nonconformance.controller';
 
 class NcIdentificationController extends NonconformanceController {
     constructor ( ncIdentificationService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $compile, $location, $timeout, nctypesetupdomain ) {
@@ -1327,6 +1326,60 @@ class NcIdentificationController extends NonconformanceController {
         }
     }
 
+    workOrderModified () {
+        if ( !this.dataLoading ) {
+            this.dataModified();
+            if ( this.ncRecord.workOrder && this.ncRecord.workOrder.indexOf('%') === -1 && this.ncRecord.workOrder.indexOf('_') === -1) {
+                let params = {
+                    workOrder: this.ncRecord.workOrder,
+                    businessUnit: this.userData.businessUnit
+                }
+                this.ncIdentificationService.getWorkOrder(params).then(data => {
+                    if (data.message) {
+                        this.warningMessage = this.vari[0][data.data.message] ? this.vari[0][data.data.message] : data.data.message;
+                        angular.element('#warningMessNcIdent').modal('show');
+                    } else {
+                        let workOrder = data.workOrder;
+                        this.dataLoading = true;
+                        this.ncRecord.ncPn = workOrder.partNumber;
+                        setTimeout(() => { this.dataLoading = false; }, 600);
+                        let params1 = {
+                            partNumber: workOrder.partNumber,
+                            businessUnit: this.userData.businessUnit,
+                            RStatus: 'A'
+                        };
+                        this.ncIdentificationService.getItemMasterList(params1).then(data1 => {
+                            if (data1.message) {
+                                this.warningMessage = this.vari[0][data1.data.message] ? this.vari[0][data1.data.message] : data1.data.message;
+                                angular.element('#warningMessNcIdent').modal('show');
+                            } else {
+                                if(data1.itemMasterList.length > 0) {
+                                    let itemMaster = data1.itemMasterList[0];
+                                    this.ncRecord.ncPnDesc = itemMaster.partDesc;
+                                    this.ncRecord.ncPnRev = itemMaster.partRevision;
+                                    this.ncRecord.ncCommodity = itemMaster.commRefNum;
+                                    this.ncRecord.ncModelNumber = itemMaster.modelNumber;
+                                    this.ncRecord.ncPartCriticality = itemMaster.partCriticalityCode;
+                                    this.ncRecord.partFamily = itemMaster.partFamily;
+                                    this.ncRecord.mslLevel = itemMaster.mslLevel;
+                                    this.ncRecord.unitOfMeasure = itemMaster.unitOfMeasure;
+                                    this.ncRecord.productGroup = itemMaster.prodGroup;
+                                    this.ncRecord.productSubgroup = itemMaster.productSubgroup;
+                                    this.ncRecord.ncEndItemSn = itemMaster.endingSerialNumber;
+                                    // this.ncRecord.ncBuyer = itemMaster.partBuyer;
+                                    // this.ncRecord.planner = itemMaster.partPlanner;
+                                    // this.ncRecord.ncDrawNum = itemMaster.drawingNumber;
+                                    // this.ncRecord.ncLocation = itemMaster.primaryLocation;
+                                    // this.ncRecord.ncFactoryCode = itemMaster.factoryCode;
+                                }
+                            }
+                        });
+                    }
+                });
+            }
+        }
+    }
+
     poModified () {
         if ( this.ncRecord.ncPo == "" ) {
             this.ncRecord.ncPn = "";
@@ -1382,7 +1435,7 @@ class NcIdentificationController extends NonconformanceController {
             "isReadOnly":        false,
             "dataSourceName":    "ncRecord",
             "bindValue":         "workOrder",
-            "ngChangeEventName": "dataModified",
+            "ngChangeEventName": "workOrderModified",
             "ngClickEventName":  "openWorkOrderFindForm",
             "ngClickEvent2Name": "openAssociatedWorkOrdersForm",
             "isAddButtonEnable": false,
@@ -3214,7 +3267,38 @@ class NcIdentificationController extends NonconformanceController {
             this.addNewAssociatedWO( selectedRow );
         } else {
             this.ncRecord.workOrder = selectedRow.workOrder;
-            this.dataModified();
+            this.ncRecord.ncPn = selectedRow.partNumber;
+            this.ncRecord.ncProject = selectedRow.project;
+            this.ncRecord.ncPnRev = selectedRow.partRevision;
+            this.ncRecord.planner = selectedRow.planner;
+            this.ncRecord.ncPnDesc = selectedRow.partDesc;
+            this.ncRecord.ncPartCriticality = selectedRow.partCriticalityCode;
+            this.ncRecord.mslLevel = selectedRow.moistureSensitivityLevel;
+            this.ncRecord.unitOfMeasure = selectedRow.unitOfMeasure;
+            this.ncRecord.productGroup = selectedRow.productGroup;
+            this.ncRecord.productSubgroup = selectedRow.productSubgroup;
+            this.ncRecord.fracasIdentifier = selectedRow.fracasIdentifier;
+            this.ncRecord.warehouse = selectedRow.warehouse;
+            this.ncRecord.ncFactoryCode = selectedRow.factoryCode;
+            this.ncRecord.ncModelNumber = selectedRow.modelNumber;
+            this.ncRecord.ncCommodity = selectedRow.commodityCode;
+            this.ncRecord.ncBuyer = selectedRow.partBuyer;
+            this.ncRecord.partFamily = selectedRow.partFamily;
+            this.ncRecord.ncPriority = selectedRow.priorityRating;
+            this.ncRecord.ncContract = selectedRow.contract;
+            this.ncRecord.ncDrawNum = selectedRow.drawingNumber;
+
+            /**
+             * TODO - Discuss with Niraj why these values are not showing up on the screen
+             * even though the bindValue matches and dataModified is triggered.
+            this.ncRecord.ncModelNumber = "MODEL NUM";
+            this.ncRecord.ncPartCriticality = 'PART CRIT'; //drop down
+            this.ncRecord.partFamily = "partFamily";
+            this.ncRecord.productGroup = "PRD GRP";
+            this.ncRecord.productSubgroup = "PRD SUB GRP";
+            this.ncRecord.fracasIdentifier = "FRACAS"; //DROPDOWN
+             */
+            this.workOrderModified();
         }
     }
 
@@ -4061,7 +4145,7 @@ class NcIdentificationController extends NonconformanceController {
 
         this.dataService.findSerialAssignList( params ).then( data => {
             if ( data.data.message ) {
-                this.warningMessage = data.data.message;
+                this.warningMessage = this.vari[0][data.data.message] ? this.vari[0][data.data.message] : data.data.message;
                 angular.element( '#warningMessNcIdent' ).modal( 'show' );
             } else {
                 this.traceGridConfig = this.getTraceableGridConfig( this.tracebilityMode );

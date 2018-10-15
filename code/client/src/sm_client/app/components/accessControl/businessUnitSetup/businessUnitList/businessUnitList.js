@@ -1,0 +1,33 @@
+// LINT_TAG BBA519FA4EA3EAF31E1B6EA67050451CD6CBB38E4848A1A890F337D346771F47
+'use strict';
+import angular from 'angular';
+import 'angular-ui';
+import 'angular-ui-router';
+import businessUnitListComponent from './businessUnitList.component';
+import businessUnitListService from './businessUnitList.svc';
+import 'angular-sanitize';
+import * as jQuery from 'jquery';
+import * as Globalize from 'jquery/globalize';
+import * as dx from 'DevExpress';
+import 'angular-ui-sortable';
+import Grid from '../../../grid/grid';
+import TreeList from '../../../treeList/treeList';
+
+let businessUnitList = angular.module('businessUnitList', [
+        'ui.router',
+        'ui.bootstrap', 'dx', 'ngSanitize', 'ui.sortable','treeList'
+    ])
+    .config(($stateProvider, $urlRouterProvider) => {
+        $urlRouterProvider.otherwise('/');
+
+        $stateProvider
+            .state('app.accesscontrol.businessunitsetup.businessunitlist', {
+                url: '/businessunitlist',
+                abstract: false,
+                template: '<businessunitlist></businessunitlist>'
+            });
+    })
+    .directive('businessunitlist', businessUnitListComponent)
+    .factory('businessUnitListService', businessUnitListService.factory);
+
+export default businessUnitList;

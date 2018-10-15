@@ -1,4 +1,4 @@
-// LINT_TAG 63B2C57605E46D8332DF806E3646DBD6F44662E299A80710D8F76A9CA9F4BA99
+// LINT_TAG 127B8BA3D383A0F95492585ADEF8486B41EC23CC16515F9AE7420BC75D1D4015
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -1280,7 +1280,7 @@ class ncDiscrepancyController extends NonconformanceController {
             for ( let i = 0; i < this.ncData.nclines.length;i++ ) {
                 nclinesQtyTotal = nclinesQtyTotal + this.ncData.nclines[i].lineQty;
             }
-            if ( nclinesQtyTotal != this.ncRecord.ncQtyNc ) {
+            if ( nclinesQtyTotal < this.ncRecord.ncQtyNc ) {
                 this.warningMessage = this.vari[0].QTY_DO_NOT_MATCH;
                 angular.element( '#warningMessNcDiscrep' ).modal( 'show' );
                 deferred.reject( "qty not valid" );

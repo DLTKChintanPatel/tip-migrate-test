@@ -1,4 +1,4 @@
-// LINT_TAG 824A18454057B05859E5C8C1EEB397C014A6529BEA7251C17AD4061830F47082
+// LINT_TAG 9B450079610D68B0D2BF110F675760BC38806762AC12760662E919093CC0C68A
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -35,6 +35,7 @@ import workShift from './workShift/workShift';
 import titleOccupation from './titleOccupation/titleOccupation';
 import countryCode from './countryCode/countryCode';
 import recordLock from './recordLock/recordLock';
+import customerMaster from './customerMaster/customerMaster';
 import warehouse from './warehouse/warehouse';
 import 'angular-ui-sortable';
 
@@ -58,6 +59,7 @@ let codemaintenance = angular.module('app.codemaintenance', [
         standardDisposition.name,
         taskCode.name,
         complaintCode.name,
+        customerMaster.name,
         workCenter.name,
         workOrderType.name,
         programCode.name,

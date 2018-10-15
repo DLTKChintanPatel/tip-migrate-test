@@ -1,4 +1,4 @@
-// LINT_TAG 36C18BBB765F9AF2163E9D0B32710F1DE57572D91D9E102AA95ECFA8CD99DE9C
+// LINT_TAG CFBB86A1554431011F67E8C288DC591659EB9E82EB76B528471DEDFF69FADCF8
 'use strict';
 import $log from 'hlog';
 import factoryToDispositionRelationController from '../factoryToDispositionRelation.controller';
@@ -398,18 +398,21 @@ class factoryToDispositionRelationResultController extends factoryToDispositionR
                     params.gFactoryDispositionRel.push(FactoryDispRel);
                     params.oldRecordKey = this.oldRecord.ncStdDspToFctPk ? this.oldRecord.ncStdDspToFctPk : 0;
                 } else {
+                    this.warningMessage = this.vari[0].DUPLICATE_FACTORY_TO_DISP_COMMENT_REL_EXIST
+                    angular.element('#factoryToDispCommentRelWarningModal').modal('show');
                     if (data[i].ncStdDspToFctPk == 0) {
-                        this.errorPopup();
+                        this.setParamOnError();
                     } else {
-                        this.warningMessage = this.vari[0].DUPLICATE_FACTORY_TO_DISP_COMMENT_REL_EXIST
-                        angular.element('#factoryToDispCommentRelWarningModal').modal('show');
+                        this.multiSelectDispCommentFindForm = false;
                     }
     
                 }
                 params.factoryCode = this.domain.selectedFactory.factoryCode;
             }else{
                 var exists = true;
-                this.errorPopup();
+                this.warningMessage = this.vari[0].ENTER_VALID_DISP_COMMENT;
+                angular.element('#factoryToDispCommentRelWarningModal').modal('show');
+                this.setParamOnError();
             }
         }
         if (!exists) {
@@ -440,9 +443,7 @@ class factoryToDispositionRelationResultController extends factoryToDispositionR
         }
     }
 
-    errorPopup(){
-        this.warningMessage = this.vari[0].ENTER_VALID_DISP_COMMENT;
-        angular.element('#factoryToDispCommentRelWarningModal').modal('show');
+    setParamOnError(){
         this.relationDataEdited = true;
         this.relationNewRecord = true;
     }

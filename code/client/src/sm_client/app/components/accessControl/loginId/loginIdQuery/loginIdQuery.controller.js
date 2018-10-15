@@ -1,4 +1,4 @@
-// LINT_TAG 1BA18E953672B4289E06F87E969E14D4DFB735A64227D65D737B11FC5293C12E
+// LINT_TAG F0CCAE5C6B761583C8D3A89BB558ABF821D2466872DD8549A3ADFA6327898839
 'use strict';
 import $log from 'hlog';
 import LoginIdController from '../loginId.controller';
@@ -93,6 +93,8 @@ class LoginIdQueryController extends LoginIdController {
                 } else {
                     self.domain.loginIdGridData = [];
                 }
+                self.domain.currentSelectedLoginIdRecord = {};
+                self.domain.currentRecordIndex = 0;
                 self.$state.go("app.accesscontrol.loginid.loginidlist");
             }
 
@@ -110,7 +112,7 @@ class LoginIdQueryController extends LoginIdController {
         }
         angular.element('#securityGroupQuery').modal('hide');
     }
-    
+
     openDepartmentFindForm() {
         angular.element('#departmentQuery').modal('show');
         openDepartmentFindForm(this);

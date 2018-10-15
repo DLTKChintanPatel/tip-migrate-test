@@ -1,4 +1,4 @@
-// LINT_TAG CEDD786404EA888777A66A669E2B975C8A18E9693ACB05F2E1AF6346F90274F1
+// LINT_TAG F25DDA12A7F10D3E675BF3795F9E723BBF30B201B72902572432BC290A94C1E7
 'use strict';
 import $log from 'hlog';
 import projectToProgramRelationController from '../projectToProgramRelation.controller';
@@ -380,18 +380,21 @@ class projectToProgramRelationProgramCodeController extends projectToProgramRela
                     params.gProjectProgramRel.push(ProjectProgramRel);
                     params.oldRecordKey = this.oldRecord.gprojectProgramRelPk ? this.oldRecord.gprojectProgramRelPk : 0;
                 } else {
+                    this.warningMessage = this.vari[0].DUPLICATE_PROJECT_TO_PROGRAM_REL_EXIST
+                    angular.element('#projectToProgramRelWarningModal').modal('show');
                     if (data[i].gprojectProgramRelPk == 0) {
-                        this.errorPopup();
+                        this.setParamOnError();
                     } else {
-                        this.warningMessage = this.vari[0].DUPLICATE_PROJECT_TO_PROGRAM_REL_EXIST
-                        angular.element('#projectToProgramRelWarningModal').modal('show');
+                        this.multiSelectProgramFindForm = false;
                     }
     
                 }
                 params.project = this.domain.selectedProject.project;
             }else{
                 var exists = true;
-                this.errorPopup();
+                this.warningMessage = this.vari[0].ENTER_VALID_PROGRAM_CODE;
+                angular.element('#projectToProgramRelWarningModal').modal('show');
+                this.setParamOnError();
             }
         }
         if (!exists) {
@@ -421,9 +424,7 @@ class projectToProgramRelationProgramCodeController extends projectToProgramRela
         }
     }
 
-    errorPopup(){
-        this.warningMessage = this.vari[0].ENTER_VALID_PROGRAM_CODE;
-        angular.element('#projectToProgramRelWarningModal').modal('show');
+    setParamOnError(){
         this.relationDataEdited = true;
         this.relationNewRecord = true;
     }

@@ -1,4 +1,4 @@
-// LINT_TAG AB3F0394F9541EBB85E36BA646D6AFDCC1C2B1BE489544CF03857632BA61D97B
+// LINT_TAG 5531D8D94E444CFD1548624640F4A824AD7968946904A535EC043C594BEAA15F
 'use strict';
 import $log from 'hlog';
 import programToNcrApprovalRelationController from '../programToNcrApprovalRelation.controller';
@@ -352,15 +352,16 @@ class programToNcrApprovalRelationResultController extends programToNcrApprovalR
             "programCode": null
         };
         for (var i = 0; i < data.length; i++) {
-            if(data[i].loginid){
+            if(data[i].loginId ? data[i].loginId : data[i].loginid){
                 var exists = false;
+                let loginId = data[i].loginId ? data[i].loginId : data[i].loginid
                 for (var j = 0; j < this.programToNcrApprovalRelationGridData.length; j++) {
                     exists = false;
     
-                    if (!this.multiSelectLoginIdFindForm && this.gridDataCopyBeforeInserting[j].loginid && (this.gridDataCopyBeforeInserting[j].loginid == data[i].loginid)) {
+                    if (!this.multiSelectLoginIdFindForm && this.gridDataCopyBeforeInserting[j].loginid && (this.gridDataCopyBeforeInserting[j].loginid == loginId)) {
                         exists = true;
                         break;
-                    } else if (this.multiSelectLoginIdFindForm && this.programToNcrApprovalRelationGridData[j].loginid == data[i].loginid) {
+                    } else if (this.multiSelectLoginIdFindForm && this.programToNcrApprovalRelationGridData[j].loginid == loginId) {
                         exists = true;
                         break;
                     }
@@ -370,7 +371,7 @@ class programToNcrApprovalRelationResultController extends programToNcrApprovalR
                     var ProgramNcrApprovalRel = {
                         "ncProgramToLoginPk": 0,
                         "programCode": this.domain.selectedProgram.programCode,
-                        "loginid": data[i].loginId ? data[i].loginId : data[i].loginid,
+                        "loginid": loginId,
                         "whoModified": this.userData.loginId,
                         "dateModified": this.getCurrentDate(),
                         "businessUnit": this.userData.businessUnit,
@@ -379,18 +380,21 @@ class programToNcrApprovalRelationResultController extends programToNcrApprovalR
                     params.ncProgramToLoginRel.push(ProgramNcrApprovalRel);
                     params.oldRecordKey = this.oldRecord.ncProgramToLoginPk ? this.oldRecord.ncProgramToLoginPk : 0;
                 } else {
+                    this.warningMessage = this.vari[0].DUPLICATE_PROGRAM_CODE_TO_LOGIN_ID_REL_EXIST
+                    angular.element('#programToNcrApprovalRelWarningModal').modal('show'); 
                     if (data[i].ncProgramToLoginPk == 0) {
-                        this.errorPopup();
+                        this.setParamOnError();
                     } else {
-                        this.warningMessage = this.vari[0].DUPLICATE_PROGRAM_CODE_TO_LOGIN_ID_REL_EXIST
-                        angular.element('#programToNcrApprovalRelWarningModal').modal('show');
+                        this.multiSelectLoginIdFindForm = false;
                     }
     
                 }
                 params.programCode = this.domain.selectedProgram.programCode;
             }else{
                 var exists = true;
-                this.errorPopup();
+                this.warningMessage = this.vari[0].ENTER_VALID_LOGIN_ID;
+                angular.element('#programToNcrApprovalRelWarningModal').modal('show');
+                this.setParamOnError();
             }
         }
         if (!exists) {
@@ -420,12 +424,9 @@ class programToNcrApprovalRelationResultController extends programToNcrApprovalR
         }
     }
 
-    errorPopup(){
-        this.warningMessage = this.vari[0].ENTER_VALID_LOGIN_ID;
-        angular.element('#programToNcrApprovalRelWarningModal').modal('show');
+    setParamOnError(){
         this.relationDataEdited = true;
         this.relationNewRecord = true;
-
     }
     getCurrentDate() {
         let currentDate = new Date();

@@ -1,4 +1,4 @@
-// LINT_TAG D09D0154F19D963A2EDE4A5C191EDCACC354D2EA2AFC9847B09BC652D6A2D8EC
+// LINT_TAG 3BB2B56CAB278515D969E07A24B3D667A28E86E65C33312391ECFB58525F68DB
 'use strict';
 
 class Enums {
@@ -364,6 +364,10 @@ class Enums {
         //Work Order Maintenance
         this.WO_OPERATION_STEP_GRID_CONTAINER = "woOperationStepGridContainer";
         this.WO_OPERATION_STEP_GRID_GENERIC_NAME = "woOperationStepList";
+
+        // AC Business Unit Setup
+        this.BUSINESS_UNIT_LIST_GRID_CONTAINER = "businessUnitSetupListGridContainer";
+        this.BUSINESS_UNIT_LIST_GENERIC_NAME = "businessUnitSetupGenericName";
     }
 }
 

@@ -1,4 +1,4 @@
-// LINT_TAG FBE37E75755320E6892736C0EA4AAF6EA57AC7D354397A0D698CDD3A0289E602
+// LINT_TAG 6B92D4F2C323BA4524E2B09EDFF7B3BD8CBA48E88073AB572B2361B3BA75E3C
 'use strict';
 import $log from 'hlog';
 import LoginIdController from '../loginId.controller';
@@ -17,6 +17,8 @@ class ExportLicenseListController extends LoginIdController {
         this.parentScope = $scope.$parent.$parent.vm;
         this.exportLicenseListGridContainer = 'exportLicenseListGridContainer';
         this.exportLicenseListGridCanEdit = this.gridCanEdit;
+
+        this.getExportLicenseList();
         
         var self = this;
         if ( self.vari ) {
@@ -47,11 +49,6 @@ class ExportLicenseListController extends LoginIdController {
         });
 
         this.activate();
-    }
-
-    activate(){
-        super.activate();
-        this.getExportLicenseList();
     }
 
     listGetGridConfig ( self ) {
@@ -99,9 +96,9 @@ class ExportLicenseListController extends LoginIdController {
 
 
     getExportLicenseList(){
-        if(this.domain.selectedListRow) {
+        if(this.domain.currentSelectedLoginIdRecord) {
             let request = {
-                "loginId": this.domain.selectedListRow.loginId,
+                "loginId": this.domain.currentSelectedLoginIdRecord.loginid,
                 "businessUnit": this.userData.businessUnit, 
                 "masterBusinessUnit": this.userData.masterBusinessUnit
             }

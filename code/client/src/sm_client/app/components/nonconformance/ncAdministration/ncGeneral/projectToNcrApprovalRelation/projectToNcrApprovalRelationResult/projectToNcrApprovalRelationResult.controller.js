@@ -1,4 +1,4 @@
-// LINT_TAG BDC7D51AACCCFA609B80F8E25BAA7A8486840919ABCB8BAA895E08854ECD532D
+// LINT_TAG F6CA8F5A7859C13903E15A09DD61DB9D1CD06C71E0408455DE35D168DD8DCD76
 'use strict';
 import $log from 'hlog';
 import projectToNcrApprovalRelationController from '../projectToNcrApprovalRelation.controller';
@@ -352,15 +352,16 @@ class projectToNcrApprovalRelationResultController extends projectToNcrApprovalR
             "ncProject": null
         };
         for (var i = 0; i < data.length; i++) {
-            if(data[i].loginid){
+            if(data[i].loginId ? data[i].loginId : data[i].loginid){
                 var exists = false;
+                let loginId = data[i].loginId ? data[i].loginId : data[i].loginid
                 for (var j = 0; j < this.projectToNcrApprovalRelationGridData.length; j++) {
                     exists = false;
     
-                    if (!this.multiSelectLoginIdFindForm && this.gridDataCopyBeforeInserting[j].loginid && (this.gridDataCopyBeforeInserting[j].loginid == data[i].loginid)) {
+                    if (!this.multiSelectLoginIdFindForm && this.gridDataCopyBeforeInserting[j].loginid && (this.gridDataCopyBeforeInserting[j].loginid == loginId)) {
                         exists = true;
                         break;
-                    } else if (this.multiSelectLoginIdFindForm && this.projectToNcrApprovalRelationGridData[j].loginid == data[i].loginid) {
+                    } else if (this.multiSelectLoginIdFindForm && this.projectToNcrApprovalRelationGridData[j].loginid == loginId) {
                         exists = true;
                         break;
                     }
@@ -370,7 +371,7 @@ class projectToNcrApprovalRelationResultController extends projectToNcrApprovalR
                     var ProjectNcrApprovalRel = {
                         "ncProLogPk": 0,
                         "ncProject": this.domain.selectedProject.project,
-                        "loginid": data[i].loginId ? data[i].loginId : data[i].loginid,
+                        "loginid": loginId,
                         "whoModified": this.userData.loginId,
                         "dateModified": this.getCurrentDate(),
                         "businessUnit": this.userData.businessUnit,
@@ -379,18 +380,21 @@ class projectToNcrApprovalRelationResultController extends projectToNcrApprovalR
                     params.ncProjectToLoginRel.push(ProjectNcrApprovalRel);
                     params.oldRecordKey = this.oldRecord.ncProLogPk ? this.oldRecord.ncProLogPk : 0;
                 } else {
+                    this.warningMessage = this.vari[0].DUPLICATE_PROJECT_TO_LOGIN_ID_REL_EXIST
+                    angular.element('#projectToNcrApprovalRelWarningModal').modal('show');
                     if (data[i].ncProLogPk == 0) {
-                        this.errorPopup();
+                        this.setParamOnError();
                     } else {
-                        this.warningMessage = this.vari[0].DUPLICATE_PROJECT_TO_LOGIN_ID_REL_EXIST
-                        angular.element('#projectToNcrApprovalRelWarningModal').modal('show');
+                        this.multiSelectLoginIdFindForm = false;
                     }
     
                 }
                 params.ncProject = this.domain.selectedProject.project;
             }else{
                 var exists = true;
-                this.errorPopup();
+                this.warningMessage = this.vari[0].ENTER_VALID_LOGIN_ID;
+                angular.element('#projectToNcrApprovalRelWarningModal').modal('show');
+                this.setParamOnError();
             }
 
         }
@@ -421,9 +425,7 @@ class projectToNcrApprovalRelationResultController extends projectToNcrApprovalR
         }
     }
 
-    errorPopup(){
-        this.warningMessage = this.vari[0].ENTER_VALID_LOGIN_ID;
-        angular.element('#projectToNcrApprovalRelWarningModal').modal('show');
+    setParamOnError(){
         this.relationDataEdited = true;
         this.relationNewRecord = true;
 

@@ -1,4 +1,4 @@
-// LINT_TAG 3E17021CEC2518F3AABBD25D4876667375694D81D9D5D53B71BE382282C20C3C
+// LINT_TAG 35E55C75CCE7420D68EA88F7617C49ED328B1207BCEA1E3A2359BEC7094F2DB6
 'use strict';
 import $log from 'hlog';
 import ncEscalationController from '../ncEscalation.controller';
@@ -17,7 +17,9 @@ class ncEscalationQueryController extends ncEscalationController {
         this.domain.escalationDataEdited = false;
         this.domain.disabledNavigationBar = false;
         this.queryData = [];
-
+        this.queryData.selectedStatus = ["NEW","SPR","WCA","WPD","WD","WA","WCL"];
+        this.allOpenStatusSelected = true;
+        this.toggleBtn = this.vari[0].CLEAR;
         var self = this;
         $scope.$on('tip:logout', () => {
             $log.info("ncEscalationQuery tip:logout");
@@ -106,6 +108,19 @@ class ncEscalationQueryController extends ncEscalationController {
 
 
     //Find Form End
+
+    selectAllOpenStatus(){
+        if(!this.allOpenStatusSelected){
+            this.queryData.selectedStatus = ["NEW","SPR","WCA","WPD","WD","WA","WCL"];
+            this.allOpenStatusSelected = true;
+            this.toggleBtn = this.vari[0].CLEAR;
+        }else{
+            this.queryData.selectedStatus = "";
+            this.toggleBtn = this.vari[0].ALL_OPEN;
+            this.allOpenStatusSelected = false;
+        }
+
+    }
 
     clearQueryData() {
         this.queryData = [];
