@@ -1,4 +1,4 @@
-// LINT_TAG FE4DFB9FF7992F269FAE8D8DFEBD60D46A3B18748354F10F4A80259ABB6036E1
+// LINT_TAG 23160D22A484B6A0FB926CC1BE1491143B353BBE93AC87D356ECA296EA509509
 'use strict';
 import $log from 'hlog';
 import LoginIdController from '../loginId.controller';
@@ -171,7 +171,7 @@ class securityGroupListController extends LoginIdController {
             if (this.domain.securityGroupGridData.length > 0) {
                 let filter = dataGrid.getCombinedFilter();
                 $log.info('filter', filter);
-                let sortOptions = dataGrid.getDataSource().sort();
+                let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
 
                 let lastSelectedRow = self.currentSelectedSecurityGroupRecord;
                 let keys = dataGrid.getSelectedRowKeys();

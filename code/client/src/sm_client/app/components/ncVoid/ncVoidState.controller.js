@@ -1,17 +1,15 @@
+// LINT_TAG 757E29956D4A9B2AD19BF25AA090FC68203D02417D613A7A9CB00B53563C3575
 'use strict';
 import $log from 'hlog';
 import NcVoidController from './ncVoid.controller';
 
-//This controller is used by the auditProcess directive.  It just passes the name to AuditProcessController
-//Place any required functionality for AuditProcess state in AUditProcessController, not here. 
 class NcVoidStateController extends NcVoidController{
-      constructor(dataService, auditprocessdomain, auditprocessservice, $state, $stateParams, $q, $scope, $compiles, $timeout){
-        super('ncVoid', dataService, ncvoiddomain, ncvoidservice, $state, $stateParams, $q, $scope, $compile, $timeout);
-        $log.info("NcVoidStateController");
+      constructor(dataService, ncvoiddomain,ncvoidservice, $state, $stateParams, $q, $scope, $timeout){
+        super('ncVoid', dataService, ncvoiddomain,ncvoidservice, $state, $stateParams, $q, $scope, $timeout);
         this.scope = $scope;
         this.activate();
     }   
-    activate() {      
+    activate() {
         super.activate();        
     }    
 }

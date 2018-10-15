@@ -1,4 +1,4 @@
-// LINT_TAG 6EB67E217AD8327533BEE4B784DCF7CA29276DA20060BFFDA8ACFE29BF4CDA41
+// LINT_TAG CE7135F7A2F6D981C0121BD337C053F5DDD0FBDC4E2BFC34DCE8F3BAAC8574
 'use strict';
 import $log from 'hlog';
 import LoginIdController from '../loginId.controller';
@@ -108,7 +108,7 @@ class loginIdSupplierAccessController extends LoginIdController {
             if (this.loginIdSupplierAccessGridData.length > 0) {
                 let filter = dataGrid.getCombinedFilter();
                 $log.info('filter', filter);
-                let sortOptions = dataGrid.getDataSource().sort();
+                let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
 
                 let lastSelectedRow = self.domain.currentSelectedSupplierAccessRecord;
                 let keys = dataGrid.getSelectedRowKeys();

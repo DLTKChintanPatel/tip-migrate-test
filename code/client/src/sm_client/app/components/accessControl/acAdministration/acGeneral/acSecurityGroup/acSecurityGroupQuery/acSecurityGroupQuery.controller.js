@@ -1,4 +1,4 @@
-// LINT_TAG 99715CF00086C4760287D418D6708A13616C136CC606ABB6143FBA24C11A322B
+// LINT_TAG DF4EB9AECF648FFEF095679F7E5EB35D8FEEB5D33855BEF9F1BDA2B72678B17A
 'use strict';
 //import $log from 'hlog';
 import acSecurityGroupController from '../acSecurityGroup.controller';
@@ -11,6 +11,50 @@ class acSecurityGroupQueryController extends acSecurityGroupController {
         this.domain = acsecuritygroupdomain;
         this.acSecurityGroupQueryService = acSecurityGroupQueryService;
         this.userData = this.dataService.getUser().getUserData();
+    }
+
+    clearQuery(){
+        this.domain.queryData = {};
+    }
+
+    queryData() {
+        let params = {
+            securityGroup: this.domain.queryData.securityGroup,
+            securityDesc: this.domain.queryData.securityDesc,
+            itarAllowFindPartForm: this.domain.queryData.itarAllowFindPartForm == true ? "T" : this.domain.queryData.itarAllowFindPartForm == false ? "F" : null,
+            itarAllowFindProcessForm: this.domain.queryData.itarAllowFindProcessForm == true ? "T" : this.domain.queryData.itarAllowFindProcessForm == false ? "F" : null,
+            allowDashboardConfig: this.domain.queryData.allowDashboardConfig == true ? "T" : this.domain.queryData.allowDashboardConfig == false ? "F" : null,
+            allowProprietaryAttachments: this.domain.queryData.allowProprietaryAttachments == true ? "T" : this.domain.queryData.allowProprietaryAttachments == false ? "F" : null,
+            allowEnterpriseIdChange: this.domain.queryData.allowEnterpriseIdChange == true ? "T" : this.domain.queryData.allowEnterpriseIdChange == false ? "F" : null,
+            allowToReprintSerialnum: this.domain.queryData.allowToReprintSerialnum == true ? "T" : this.domain.queryData.allowToReprintSerialnum == false ? "F" : null,
+            enablePartControl: this.domain.queryData.enablePartControl == true ? "T" : this.domain.queryData.enablePartControl == false ? "F" : null,
+            allowPartHoldRelease: this.domain.queryData.allowPartHoldRelease == true ? "T" : this.domain.queryData.allowPartHoldRelease == false ? "F" : null,
+            allowCombAccessToTooltypes: this.domain.queryData.allowCombAccessToTooltypes == true ? "T" : this.domain.queryData.allowCombAccessToTooltypes == false ? "F" : null,
+            allowWoCloseVerification: this.domain.queryData.allowWoCloseVerification == true ? "T" : this.domain.queryData.allowWoCloseVerification == false ? "F" : null,
+            allowAmUseCriteriaStatus: this.domain.queryData.allowAmUseCriteriaStatus == true ? "T" : this.domain.queryData.allowAmUseCriteriaStatus == false ? "F" : null,
+            allowGtUseCriteriaStatus: this.domain.queryData.allowGtUseCriteriaStatus == true ? "T" : this.domain.queryData.allowGtUseCriteriaStatus == false ? "F" : null,
+            allowIpUseCriteriaStatus: this.domain.queryData.allowIpUseCriteriaStatus == true ? "T" : this.domain.queryData.allowIpUseCriteriaStatus == false ? "F" : null,
+            allowRiUseCriteriaStatus: this.domain.queryData.allowRiUseCriteriaStatus == true ? "T" : this.domain.queryData.allowRiUseCriteriaStatus == false ? "F" : null,
+            allowViewArchive: this.domain.queryData.allowViewArchive == true ? "T" : this.domain.queryData.allowViewArchive == false ? "F" : null,
+            allowQueryLbuCodeMaint: this.domain.queryData.allowQueryLbuCodeMaint == true ? "T" : this.domain.queryData.allowQueryLbuCodeMaint == false ? "F" : null,
+            allowModifyAltOperation: this.domain.queryData.allowModifyAltOperation == true ? "T" : this.domain.queryData.allowModifyAltOperation == false ? "F" : null,
+            limitUserToCurrOp: this.domain.queryData.limitUserToCurrOp == true ? "T" : this.domain.queryData.limitUserToCurrOp == false ? "F" : null,
+            RStatus: this.domain.active == true ? "A" : "I",
+            businessUnit: this.userData.businessUnit
+        };
+        this.acSecurityGroupQueryService.getSecurityGroupQueryResult(params).then(data => {
+            if (data.securityGroupList) {
+                this.domain.securityGroupList = data.securityGroupList;
+            } else {
+                this.domain.securityGroupList = [];
+            }
+            this.mapSource = new DevExpress.data.DataSource({
+                store: this.domain.securityGroupList,
+                paginate: false
+            });
+
+            this.$state.go("app.accesscontrol.acsecuritygroup.acsecuritygrouplist");
+        });
     }
 }
 

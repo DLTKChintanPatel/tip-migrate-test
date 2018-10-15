@@ -1,4 +1,4 @@
-// LINT_TAG FE7EE7179CDE1BA45D405C2CC9B478E536E8B87DE654236E89288B54FF68D678
+// LINT_TAG 132D95851BE8EC307389C8DCCACD3BD195026B83C09493661F3098D20DFD5CE9
 'use strict';
 import $log from 'hlog';
 import ncTypeSetupController from '../ncTypeSetup.controller';
@@ -81,7 +81,7 @@ class ncTypeSetupNcTypeListController extends ncTypeSetupController {
             if(this.domain.ncTypeListGridData.length > 0) {
                 let filter = dataGrid.getCombinedFilter();
                 $log.info('filter', filter);
-                let sortOptions = dataGrid.getDataSource().sort();
+                let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
 
                 let lastSelectedRow = self.domain.ncType;
                 let keys = dataGrid.getSelectedRowKeys();

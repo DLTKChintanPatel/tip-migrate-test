@@ -1,3 +1,4 @@
+// LINT_TAG 92119C4D6F4E8A5B01299EE9438D2AD9A1AE3387D228A0F1629954F0B0D8DA5C
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -441,7 +442,7 @@ class TcMassDataEntryController extends TraceableConfigurationController {
 
             if ( self.tcLowerLevelList.length > 0 ) {
                 let filter = dataGrid.getCombinedFilter();
-                let sortOptions = dataGrid.getDataSource().sort();
+                let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
 
                 let lastSelectedRow = self.currentLowerRecord;
                 let keys = dataGrid.getSelectedRowKeys();

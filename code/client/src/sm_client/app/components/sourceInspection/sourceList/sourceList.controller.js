@@ -1,4 +1,4 @@
-// LINT_TAG E71B34F7636D201B83879264BF94C1C5765650FF91483143E2DF607C65C600F1
+// LINT_TAG 63E0EA89173C17661C3E590A1B723A1C3728AB89E206B23248BD0701F6504051
 'use strict';
 import $log from 'hlog';
 import SourceInspectionController from '../sourceInspection.controller';
@@ -128,7 +128,7 @@ class SourceListController extends SourceInspectionController {
             var dataGrid = getGridInstance(self.sourceListGridContainer);
             let filter = dataGrid.getCombinedFilter();
             $log.info('filter', filter);
-            let sortOptions = dataGrid.getDataSource().sort();
+            let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
 
             var lastSelectedRow = self.domain.getSelectedListRow();
             var keys = dataGrid.getSelectedRowKeys();

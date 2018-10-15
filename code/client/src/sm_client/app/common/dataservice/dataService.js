@@ -1,4 +1,4 @@
-// LINT_TAG 41C537AA9C150A0845B7B2BF295BA8B24BF5C61E93246A731508A0AEF5277BC5
+// LINT_TAG C99E2BB3FEC834CF5F1FC53E05F6B619CD516F6FB17BAE4D574CCCB14A69A331
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2795,7 +2795,7 @@ class DataService {
     findSecurityGroupList ( params ) {
         return this.doPut( 'find/securityGroup', params );
     }
-    
+
     findSubscriptionIdentifierList ( params ) {
         return this.doPut( 'find/subscriptionIdent', params );
     }
@@ -4083,6 +4083,23 @@ class DataService {
         return this.doPut("cm/saveOrUpdateCountryCode", params);
     }
 
+    //Security Group Maintenance
+    getSecurityGroupQueryResult( params ) {
+        return this.doPut("securityGroup/query", params);
+    }
+
+    saveOrUpdateSecurityGroup( params ) {
+        return this.doPut("securityGroup/saveOrUpdate", params);
+    }
+
+    getSecGrpToApprRelList( params ) {
+        return this.doPut("securityGroup/apprGrpRel/list", params);
+    }
+
+    getSecGrpToApprRelUpdate( params ) {
+        return this.doPut("securityGroup/apprGrpRel/update", params);
+    }
+
     //Record Lock
     saveOrUpdateRecordLock(params) {
         return this.doPut("saveOrUpdateRecordLock", params);
@@ -4107,6 +4124,23 @@ class DataService {
     //AC Business Unit Setup
     getAllBusinessUnitList(){
         return this.doPut("/getAllBusinessUnitObjList");
+    }
+
+    // Warehouse
+    getWarehouseQueryResult(params) {
+        return this.doPut("cm/getWarehouseQueryResult", params);
+    }
+
+    saveOrUpdateWarehouse(params) {
+        return this.doPut("cm/saveOrUpdateWarehouse", params);
+    }
+
+    getWarehouseItemRelationList(params) {
+        return this.doPut("cm/getWarehouseItemRelationList", params);
+    }
+
+    updateWarehouseItemRelations(params) {
+        return this.doPut("cm/updateWarehouseItemRelations", params);
     }
 
     static factory ( $q, $http, restService ) {

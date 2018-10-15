@@ -1,4 +1,4 @@
-// LINT_TAG 515CFE09F1BB6135BAA616AA51C2EB68DE19106BC96BA4571242386FB6FD860D
+// LINT_TAG 311C5F45FCBE2AEF0310225139A76B383D22752CFD3182DA2A78D3252406F5EB
 'use strict';
 import $log from 'hlog';
 import CountryCodeController from '../countryCode.controller'
@@ -80,7 +80,7 @@ class CountryCodeListController extends CountryCodeController {
             if (this.domain.originalGridData.length > 0) {
                 let filter = dataGrid.getCombinedFilter();
                 $log.info('filter', filter);
-                let sortOptions = dataGrid.getDataSource().sort();
+                let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
 
                 let lastSelectedRow = self.domain.currentSelectedRecord;
                 let keys = dataGrid.getSelectedRowKeys();

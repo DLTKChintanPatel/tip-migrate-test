@@ -1,4 +1,4 @@
-// LINT_TAG E66EB2D9B50E801F98AC31D122EBB7DD70157466011C61D48963E6D1334A78AA
+// LINT_TAG 30E21F387B3D09545546FF04EB3182D0A7F7A8320288901349D08D3122FEE680
 'use strict';
 
 class Enums {
@@ -345,6 +345,9 @@ class Enums {
         /** DM VIEWER GRID CONFIG */
         this.DV_LIST_GRID_CONTAINER = "dvListGridContainer";
         this.DV_LIST_GENERIC_NAME = "dvListGenericName";
+        //Security Group Maintenance
+        this.AC_SECURITY_GROUP_GRID_CONTAINER = "acSecurityGroupGridContainer"
+        this.AC_SECURITY_GROUP_GRID_GENERIC_NAME = "acSecurityGroupList"
 
         // Code Maintenance
         this.DEPARTMENT_LIST_GRID_CONTAINER = "CodeMaintenanceDepartmentListGridContainer";
@@ -357,7 +360,10 @@ class Enums {
         this.COUNTRY_CODE_GRID_GENERIC_NAME = "countryCodeGridGenericName"
         this.RECORD_LOCK_LIST_GRID_CONTAINER = "recordLockListGridData";
         this.RECORD_LOCK_LIST_GRID_GENERIC_NAME = "recordLockListGridGenericName";
-
+        this.WAREHOUSE_LIST_GRID_CONTAINER = "masterDataWarehouseListGridData";
+        this.WAREHOUSE_LIST_GENERIC_NAME = "masterDataWarehouseListGenericName";
+        this.WAREHOUSE_PART_NUMBER_LIST_GRID_CONTAINER = "wareHousePartNumberRelationGridContainer";
+        this.WAREHOUSE_PART_NUMBER_LIST_GENERIC_NAME = "wareHousePartNumberRelationGenericName";
         //Work Order Maintenance
         this.WO_OPERATION_STEP_GRID_CONTAINER = "woOperationStepGridContainer";
         this.WO_OPERATION_STEP_GRID_GENERIC_NAME = "woOperationStepList";

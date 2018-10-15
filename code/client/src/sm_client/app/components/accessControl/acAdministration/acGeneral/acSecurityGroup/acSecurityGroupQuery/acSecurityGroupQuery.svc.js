@@ -1,10 +1,14 @@
-// LINT_TAG A76FED16E73D2ABA5E955559CEDA1C05118319B3CB1CCD66E0D133D864F9772E
+// LINT_TAG 2E460E50679A769735CA9F351437D530EFBF8D7C2DBA567DB8713A8FAABAAD35
 'use strict';
 import $log from 'hlog';
 
 class acSecurityGroupQueryService {
     constructor (dataService) {
         this.dataService = dataService;
+    }
+
+    getSecurityGroupQueryResult(params) {
+        return this.dataService.getSecurityGroupQueryResult(params).then(result => result.data);
     }
 
     static factory (dataService) {

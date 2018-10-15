@@ -1,4 +1,4 @@
-// LINT_TAG 75C00AFC6830EC32DC20D855DE47D789A5D41DA2D7F527CC84C461E88093F07D
+// LINT_TAG BD2F3FE3E84CDFAC80D61DC27426703CCB97736847518AC0F0BDFAFBB2616D32
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -9,8 +9,7 @@ import businessUnitSetupService from './businessUnitSetup.svc';
 import businessUnitList from './businessUnitList/businessUnitList';
 import businessUnitSetupDetails from './businessUnitSetupDetails/businessUnitSetupDetails';
 import businessUnitIntegration from './businessUnitIntegration/businessUnitIntegration';
-
-import 'angular-sanitize';
+import businessUnitActivation from './businessUnitActivation/businessUnitActivation';import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress';
@@ -22,6 +21,7 @@ let businessUnitSetup = angular.module('app.accesscontrol.businessunitsetup', [
         'ui.bootstrap',
         businessUnitList.name,
         businessUnitSetupDetails.name,
+		businessUnitActivation.name,
         businessUnitIntegration.name
     ])
     .config(($stateProvider, $urlRouterProvider) => {

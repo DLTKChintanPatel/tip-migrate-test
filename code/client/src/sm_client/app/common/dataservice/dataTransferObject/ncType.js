@@ -1,3 +1,4 @@
+// LINT_TAG 6265C4FC2D8063DD623FFF10051C60951B0BDA3C892D5FAC33152FA2B5D98169
 ﻿'use strict';
 
 class NcType extends BaseDto {
@@ -293,7 +294,7 @@ class NcType extends BaseDto {
         this.restrictCls = null;
         this.restrictTaskComplete = null;
         this.revDate = null;
-        this.RNmbrValidate= null;
+        this.rNmbrValidate= null;
         this.rvrsCmntPrmpt = null;
         this.salesOrdLineNumValidate= null;
         this.salesOrdNumValidate= null;

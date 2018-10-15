@@ -1,4 +1,4 @@
-// LINT_TAG 39399C73D4EA50F391859E3B356D77392A3BDB878ED8B90EAC6F3BDA9C075BE8
+// LINT_TAG 2E1FACE6BAEF8FAB36C567C7DC2D4EB62A17F51B729F6F24548D22C9DA274F12
 'use strict';
 import $log from 'hlog';
 import ItemMasterController from '../itemMaster.controller';
@@ -126,7 +126,7 @@ class ItemMasterListController extends ItemMasterController {
                 var dataGrid = getGridInstance( self.itemMasterListGridContainer );
                 // let filter = dataGrid.getCombinedFilter();
                 // $log.info( 'filter', filter );
-                // let sortOptions = dataGrid.getDataSource().sort();
+                // let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
 
                 var lastSelectedRow = self.itemmasterdomain.getSelectedListRow();
                 // self.mapSource.filter( filter ? filter : null );

@@ -1,4 +1,4 @@
-// LINT_TAG 3C303D7144D925DDB74E47F1B8302C1BFB907782A89CBEAA97052FD1323B2C90
+// LINT_TAG 6B26F8162725D4601474D8D1BA8DB22369E19629B32D0F9A3D8682E030AA1BC
 'use strict';
 import $log from 'hlog';
 import TaskCodeController from '../taskCode.controller'
@@ -67,19 +67,12 @@ class TaskCodeFormViewController extends TaskCodeController {
         $scope.$on( 'CANCEL_DATA', function ( ) {
             self.recordChange();
         } );
-        $scope.$on( 'CREATE_DATA', function ( ) {
-            self.record = [];
-            self.record = {
-                businessUnit: self.userData.businessUnit,
-                taskPlanMtsn: 0,
-                attachGrpTaskPlan: 0,
-                taskPlanType:  "B",
-                preventPriorTaskEditSeq: "N",
-            }
-            $( "#taskCodeMemo" ).prop('contenteditable', true );
-            self.memoTextEdited = false;
-            self.memoText = "";
+        $scope.$on( 'CREATE_DATA', () => {
+            this.createRecord();
         } );
+        if($stateParams.createData) {
+            this.createRecord();
+        }
         $scope.$on( 'DELETE_DATA', function ( ) {
             self.recordChange();
         } );
@@ -93,6 +86,21 @@ class TaskCodeFormViewController extends TaskCodeController {
             // transitionTo() promise will be rejected with
             // a 'transition prevented' error
         } );
+    }
+    
+    createRecord() {
+        this.record = [];
+        this.record = {
+            businessUnit: this.userData.businessUnit,
+            taskPlanMtsn: 0,
+            attachGrpTaskPlan: 0,
+            taskPlanType: "B",
+            preventPriorTaskEditSeq: "N",
+        }
+        $("#taskCodeMemo").prop('contenteditable', true);
+        this.memoTextEdited = false;
+        this.memoText = "";
+        this.domain.currentSelectedRecord = this.record;
     }
 
     recordChange(){

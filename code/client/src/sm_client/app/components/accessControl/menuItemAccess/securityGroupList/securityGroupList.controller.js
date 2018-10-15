@@ -1,4 +1,4 @@
-// LINT_TAG 484C13C29A263420170C86F962BE9B53A69BE6583C6560F3ED44A1848BB500B9
+// LINT_TAG 5A67934EE3C4F52674A17C662DD536C0EE3866FD2D6FAFC2042D6E5FDDFA6E51
 'use strict';
 import $log from 'hlog';
 import MenuItemAccessController from '../menuItemAccess.controller';
@@ -90,7 +90,7 @@ class SecurityGroupListController extends MenuItemAccessController {
             if (this.domain.securityGroupGridData.length > 0) {
                 let filter = dataGrid.getCombinedFilter();
                 $log.info('filter', filter);
-                let sortOptions = dataGrid.getDataSource().sort();
+                let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
 
                 let lastSelectedRow = self.domain.currentSelectedSecurityGroupRecord;
                 let keys = dataGrid.getSelectedRowKeys();
