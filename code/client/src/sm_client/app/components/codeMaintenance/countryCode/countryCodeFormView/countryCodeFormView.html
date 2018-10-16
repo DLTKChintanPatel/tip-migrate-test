@@ -3,7 +3,7 @@
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin">
                 <label>{{vm.vari[0].COUNTRY_CODE}}</label>
-                <input type="text" maxlength="3" ng-disabled="vm.readOnly || vm.record.rstatus == 'I' || !vm.record.gcountryCodePk" class="form-control input-sm" ng-model="vm.record.countryCode" ng-change="vm.valueChanged()" capitalize="true"/>
+                <input type="text" maxlength="3" ng-disabled="vm.readOnly || vm.record.rstatus == 'I' || vm.record.gcountryCodePk" class="form-control input-sm" ng-model="vm.record.countryCode" ng-change="vm.valueChanged()" capitalize="true"/>
             </div>
         </div>
     </div>

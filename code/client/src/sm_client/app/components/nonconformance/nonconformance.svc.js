@@ -1,4 +1,4 @@
-// LINT_TAG A89955032AFB82740367AD0655EA8126C6C3B8EB56C977619B7828AEA16C98EF
+// LINT_TAG 8B3B0AB1F67F3C049EA200FD5BDAF43FFE63807EC6CAFC1A6F7E25113EBD08C9
 'use strict';
 
 class NonconformanceService {
@@ -42,6 +42,10 @@ class NonconformanceService {
 
     updateNcKeyData ( params ) {
         return this.dataService.updateNcKeyData ( params ).then( result => result.data  );
+    }
+
+    getSubscriptionIdentifierList(params) {
+        return this.dataService.getSubscriptionIdentsForCodeMaintenance(params).then(result => result.data);
     }
 
     getNcTypeListGridColumns ( lang ) {

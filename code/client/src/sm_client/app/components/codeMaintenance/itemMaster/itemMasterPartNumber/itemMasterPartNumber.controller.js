@@ -1,4 +1,4 @@
-// LINT_TAG 1B69E9D8A717ABB91552F238551EF65E61053C436F616B59AD0A8A8DEB8E76F3
+// LINT_TAG DA948ABD1CD10DACC69DBAE960C52A537489FD9968AFE1D8FE2AFF2C9E64FB92
 'use strict';
 import $log from 'hlog';
 import ItemMasterController from '../itemMaster.controller';
@@ -194,6 +194,7 @@ class ItemMasterPartNumber extends ItemMasterController {
         this.itemMasterRecord.traceByShelfLife = "F";
         this.itemMasterRecord.traceByHeatCode = "F";
         this.itemMasterRecord.traceByWorkOrder = "F";
+        this.itemMasterRecord.traceByTraceCode = "F";
         this.itemMasterRecord.traceByUid = "F";
         this.itemMasterRecord.shelfLife = 0;
         this.itemMasterRecord.itemType = "E";
@@ -251,10 +252,10 @@ class ItemMasterPartNumber extends ItemMasterController {
     setSerialNumberUniquess() {
         if (this.itemmasterdomain.snSetupObj) {
             let snSetupObj = this.itemmasterdomain.snSetupObj;
-            if (snSetupObj.snSetupObj.snUniqueOrSnPn == "P") {
+            if (snSetupObj.snUniqueOrSnPn == "P") {
                 this.itemMasterRecord.serialNumberUniqueness = "P"
             }
-            else if (snSetupObj.snSetupObj.snUniqueOrSnPn == "S") {
+            else if (snSetupObj.snUniqueOrSnPn == "S") {
                 this.itemMasterRecord.serialNumberUniqueness = "S"
             }
         }

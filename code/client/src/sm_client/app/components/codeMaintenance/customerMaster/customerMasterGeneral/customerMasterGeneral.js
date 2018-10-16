@@ -1,4 +1,4 @@
-// LINT_TAG 7CB13D17029D617E57A9B8A3F9FBCDAB5DB5DD70C5D9117F9886DD2274BCF6B0
+// LINT_TAG 34D30E71A3C9C62EAF62CC5BE458BF87CDC74C3CDAD362D2DA250EC326B03E97
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -9,6 +9,7 @@ import * as dx from 'DevExpress';
 import Grid from './../../../grid/grid';
 import customerMasterGeneralComponent from './customerMasterGeneral.component';
 import customerMasterGeneralService from './customerMasterGeneral.svc';
+import customerFindForm from '../../../common/customerFindForm/customerFindForm';
 
 let customerMasterGeneral = angular.module('customerMasterGeneral', [
 	'ui.router','dx','ngSanitize','app.common', 'grid'

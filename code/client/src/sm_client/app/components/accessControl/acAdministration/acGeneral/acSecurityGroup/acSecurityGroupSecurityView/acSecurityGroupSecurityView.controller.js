@@ -1,4 +1,4 @@
-// LINT_TAG 78830542A42A4BB2C566A8E7DD417B703E8FE268E066CC7F9F10641E703A5702
+// LINT_TAG DCB53E55B08AC6B7D107E750D25445301AA10A4D37922C3C23E4FC4C4D831EF3
 'use strict';
 //import $log from 'hlog';
 import acSecurityGroupController from '../acSecurityGroup.controller';
@@ -31,6 +31,15 @@ class acSecurityGroupSecurityViewController extends acSecurityGroupController {
         $scope.$on( 'CREATE_DATA', function ( event, arg ) {
             self.createRecord();
         });
+
+        $scope.$on( 'SAVE_DATA', function ( event, arg ) {
+            if(self.record.securityGroup && self.record.securityGroup != ""){
+                self.saveSecurityGroup(self.record);
+            }else{
+                self.scope.$emit("SET_WARNING_MESS",self.vari[0].ENTER_SECURITY_GROUP);
+                angular.element('#warningMess').modal('show');
+            }
+        } );
 
         $scope.$on( '$stateChangeStart', function ( event, toState, toParams, fromState, fromParams ) {
             if ( self.domain.recordEdited ) {
@@ -65,6 +74,12 @@ class acSecurityGroupSecurityViewController extends acSecurityGroupController {
             allowQueryLbuCodeMaint: "F",
             allowModifyAltOperation: "F",
             limitUserToCurrOp: "F",
+            allowDenyCaType: "F",
+            allowDenyChType: "F",
+            allowDenyDmType: "F",
+            allowDenyNcType: "F",
+            allowDenyAmType: "F",
+            allowDenySprType: "F",
             RStatus: "A",
             businessUnit: this.userData.businessUnit
         }

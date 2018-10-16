@@ -1,4 +1,4 @@
-// LINT_TAG DF4EB9AECF648FFEF095679F7E5EB35D8FEEB5D33855BEF9F1BDA2B72678B17A
+// LINT_TAG A860C6072E5C80497AEB0735A63309919FAB2E2AF37587046D36E4B37ADC3101
 'use strict';
 //import $log from 'hlog';
 import acSecurityGroupController from '../acSecurityGroup.controller';
@@ -52,7 +52,8 @@ class acSecurityGroupQueryController extends acSecurityGroupController {
                 store: this.domain.securityGroupList,
                 paginate: false
             });
-
+            this.domain.currentRecordIndex = null;
+            this.domain.currentSelectedRecord = null;
             this.$state.go("app.accesscontrol.acsecuritygroup.acsecuritygrouplist");
         });
     }

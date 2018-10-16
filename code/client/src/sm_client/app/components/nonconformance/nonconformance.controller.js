@@ -1,4 +1,4 @@
-// LINT_TAG 8A97D58B2F244CF9E9ED04C400FF7A74198D03B1FF98F56038726672783C2BD8
+// LINT_TAG 73C928BF99CE80D6B4AE1D2374B187727B701111E79E859751FBE95E0B40CFBE
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -48,6 +48,7 @@ class NonconformanceController extends ComponentController {
         this.okAction = () => { angular.element('#warningMessNc').modal('hide'); };
         this.ncSubscriptionSaveSuccessAction = null;
         this.focusId = null;
+        this.subscriptionIdentifiers = [];
         if ( !this.vari ) {
             this.initLanguage( $timeout );
         }
@@ -984,6 +985,25 @@ class NonconformanceController extends ComponentController {
     }
 
     getNcSubscriptionGridConfig () {
+        this.subscriptionIdentifiers = [];
+        let params = {
+            subscriptionIdent: null,
+            subscriptionDesc: null,
+            rStatus: 'A',
+            businessUnit: this.userData.businessUnit,
+            includeChild: false
+        };
+        this.nonconformanceservice.getSubscriptionIdentifierList(params).then(data => {
+            if(data.message) {
+                this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                angular.element('#warningMessNc').modal('show');
+            } else {
+                this.subscriptionIdentifiers = [];
+                for(let subscriptionIdentifier of data.subscriptionIdentifierList) {
+                    this.subscriptionIdentifiers.push(subscriptionIdentifier);
+                }
+            }
+        });
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
         gridConfig.columns = this.nonconformanceservice.getNcSubscriptionGridColumns( this.vari[0] );
         gridConfig.columnAutoWidth = true;
@@ -1003,6 +1023,7 @@ class NonconformanceController extends ComponentController {
             if(!this.ncSubscriptionModified && !this.ncSubscriptionSavedRow) {
                 this.ncSubscriptionSavedRow = e.oldData;
             }
+            e.newData.subscriptionIdent = e.newData.subscriptionIdent ? e.newData.subscriptionIdent.toUpperCase() : null;
         };
         gridConfig.onRowUpdated = (e) => {
             e.component.byKey(e.key).then(data => {
@@ -1026,6 +1047,10 @@ class NonconformanceController extends ComponentController {
                     if (this.domain.getPwadmin().allowSubscribeOwnLogin !== 'T' &&
                         this.domain.getPwadmin().allowSubscribeAllLogin !== 'T') {
                         e.editorOptions.disabled = true;
+                    } else {
+                        e.editorElement.addClass('uppercase');
+                        e.editorOptions.maxLength = 30;
+                        this.columnValueChanged(e, 'subscriptionIdent');
                     }
                 } else {
                     e.editorOptions.disabled = false;
@@ -1048,6 +1073,12 @@ class NonconformanceController extends ComponentController {
                             container.append(this.$compile(`<i class="fa fa-ellipsis-v pull-right" ng-click="vm.openLoginIdFindForm(${options.rowIndex})"></i>`)(this.ncscope));
                         };
                     }
+                } else if (col.dataField === 'subscriptionIdent') {
+                    col.lookup = {
+                        dataSource: this.subscriptionIdentifiers,
+                        valueExpr: 'subscriptionIdent',
+                        displayExpr: 'subscriptionIdent'
+                    };
                 }
             });
         };
@@ -1055,6 +1086,13 @@ class NonconformanceController extends ComponentController {
             $log.info( 'onSelectionChanged', e );
         };
         return gridConfig;
+    }
+
+    columnValueChanged(e, fieldName){
+        e.editorOptions.onValueChanged = (args) => {
+            $log.info('onValueChanged', args);
+            e.row.data[fieldName] = args.value ? args.value.toUpperCase() : null;
+        };
     }
 
     allowNcSubscriptionFirst () {
@@ -1328,6 +1366,7 @@ class NonconformanceController extends ComponentController {
             }
         } else if (this.ncSubscriptionModified && !this.ncSubscriptionModifiedRow.loginId) {
             this.warningMessage = this.vari[0].PLEASE_ENTER_LOGIN_ID;
+            this.ncSubscriptionSaveSuccessAction = null;
             this.okAction = () => {
                 let rows = this.getFilteredNcSubscriptionData();
                 angular.element('#warningMessNc').modal('hide');
@@ -1341,6 +1380,7 @@ class NonconformanceController extends ComponentController {
             angular.element('#warningMessNc').modal('show');
         } else if (this.ncSubscriptionModified && !this.ncSubscriptionModifiedRow.subscriptionIdent) {
             this.warningMessage = this.vari[0].PLEASE_ENTER_SUBSCRIPTION_IDENTIFIER;
+            this.ncSubscriptionSaveSuccessAction = null;
             this.okAction = () => {
                 let rows = this.getFilteredNcSubscriptionData();
                 angular.element('#warningMessNc').modal('hide');

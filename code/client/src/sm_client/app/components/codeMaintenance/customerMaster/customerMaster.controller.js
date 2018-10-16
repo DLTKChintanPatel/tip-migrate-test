@@ -1,4 +1,4 @@
-// LINT_TAG D4A8B4694243DFB73C248153115EF0A9421912E411FB668A2A509B159B1207AC
+// LINT_TAG 95AE568A3B8DF0A077F70A722A9B7DF0B4981566B316A52BA6D7A751399AC20D
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -8,7 +8,7 @@ class CustomerMasterController extends CodeMaintenanceController {
         super('customerMaster', dataService, customermasterdomain, $state, $stateParams, $q, $scope);
         this.domain = customermasterdomain;
         this.Scope = $scope.vm;
-        this.segmentScope = $scope;
+        this.customerScope = $scope;
         this.dataService = dataService;
         this.userData = this.dataService.getUser().getUserData();
         this.customerMasterService = customermasterservice;
@@ -44,64 +44,30 @@ class CustomerMasterController extends CodeMaintenanceController {
 
     }
 
-/*     triggerSave(){
-        this.segmentScope.$broadcast('SAVE_DATA');
-    }
-
-    saveData(record){
-
-        let params = {
-            isNew: this.domain.newRecord,
-            complaintRecord: record,
-            businessUnit: this.userData.businessUnit
-        }
-
-        this.dataService.saveUpdateCustomerMaster( params )
-            .then( data => {
-                $log.info( 'saveUpdateCustomerMaster: ', data );
-                if ( data.data.message ) {
-                    if ( data.data.message == "DUPLICATE_COMPLAINT_CODE" ) {
-                        this.segmentScope.$emit("SET_WARNING_MESS",this.vari[0].DUPLICATE_COMPLAINT_CODE);
-                        angular.element('#warningMess').modal('show');
-                    }else{
-                        this.segmentScope.$emit("SET_WARNING_MESS",data.data.message);
-                        angular.element('#warningMess').modal('show');
-                    }
-                } else {
-                    this.domain.currentSelectedRecord = data.data.complaintRecord;
-                    if ( this.domain.newRecord == true ) {
-                        this.domain.customerListGridData.push( data.data.complaintRecord );
-                        this.domain.currentRecordIndex = ( this.domain.customerListGridData.length - 1 );
-                    } else {
-                        this.domain.customerListGridData[this.domain.currentRecordIndex] = data.data.complaintRecord;
-                    }
-                    this.domain.saveCancel();
-                    this.segmentScope.$broadcast('RECORD_CHANGED');
-                }
-            } );
-        
+    triggerSave(){
+        this.customerScope.$broadcast('SAVE_DATA');
     }
 
     cancelData(){
         if(this.domain.newRecord){
             if(this.domain.currentSelectedRecord){
                 this.domain.saveCancel();
-                this.segmentScope.$broadcast('CANCEL_DATA');
+                this.customerScope.$broadcast('CANCEL_DATA');
             }else{
                 this.domain.saveCancel();
                 this.navToQueryTab();
             }
         }else{
             this.domain.saveCancel();
-            this.segmentScope.$broadcast('CANCEL_DATA');
+            this.customerScope.$broadcast('CANCEL_DATA');
         }
         
     }
 
-    createNewSegment(){
+    createNewCustomer(){
         this.domain.createRecord();
-        this.navToFormViewTab();
-        this.segmentScope.$broadcast('CREATE_DATA');
+        this.navToGeneralTab();
+        this.customerScope.$broadcast('CREATE_DATA');
     }
 
     triggerDelete(){
@@ -109,72 +75,103 @@ class CustomerMasterController extends CodeMaintenanceController {
         angular.element('#cmWarningDelete').modal('show');
     }
 
-    deleteSegment(){
+    // deleteCustomerData(){
 
+    //     let params = {
+    //         complaintRecord: this.domain.currentSelectedRecord,
+    //         businessUnit: this.userData.businessUnit
+    //     }
+    //     params.complaintRecord.RStatus = "I";
+
+    //     this.dataService.saveUpdateCustomerMaster( params )
+    //         .then( data => {
+    //             $log.info( 'saveUpdateCustomerMaster: ', data );
+    //             if ( data.data.message ) {
+    //                 this.customerScope.$emit("SET_WARNING_MESS",data.data.message);
+    //                 angular.element('#warningMess').modal('show');
+    //             } else {
+    //                 this.domain.customerListGridData.splice(this.domain.currentRecordIndex,1);
+    //                 if(this.domain.customerListGridData.length > 0){
+    //                     if(this.domain.currentRecordIndex == 0){
+    //                         this.domain.currentSelectedRecord = this.domain.customerListGridData[this.domain.currentRecordIndex];
+    //                     }else{
+    //                         this.domain.currentRecordIndex--;
+    //                         this.domain.currentSelectedRecord = this.domain.customerListGridData[this.domain.currentRecordIndex];
+    //                     }
+    //                     this.domain.saveCancel();
+    //                     this.customerScope.$broadcast('DELETE_DATA');
+    //                 }else{
+    //                     this.domain.currentSelectedRecord = null;
+    //                     this.domain.saveCancel();
+    //                     this.navToQueryTab();
+    //                 }
+    //             }
+    //         } );
+    // }
+
+//     reactivateSegment(){
+
+//         let params = {
+//             isNew: false,
+//             complaintRecord: this.domain.currentSelectedRecord,
+//             businessUnit: this.userData.businessUnit
+//         }
+//         params.complaintRecord.RStatus = "A";
+
+//         this.dataService.saveUpdateCustomerMaster( params )
+//             .then( data => {
+//                 $log.info( 'saveUpdateCustomerMaster: ', data );
+//                 if ( data.data.message ) {
+//                     this.customerScope.$emit("SET_WARNING_MESS",data.data.message);
+//                     angular.element('#warningMess').modal('show');
+//                 } else {
+//                     this.domain.customerListGridData.splice(this.domain.currentRecordIndex,1);
+//                     if(this.domain.customerListGridData.length > 0){
+//                         if(this.domain.currentRecordIndex == 0){
+//                             this.domain.currentSelectedRecord = this.domain.customerListGridData[this.domain.currentRecordIndex];
+//                         }else{
+//                             this.domain.currentRecordIndex--;
+//                             this.domain.currentSelectedRecord = this.domain.customerListGridData[this.domain.currentRecordIndex];
+//                         }
+//                         this.domain.saveCancel();
+//                         this.customerScope.$broadcast('DELETE_DATA');
+//                     }else{
+//                         this.domain.currentSelectedRecord = null;
+//                         this.domain.saveCancel();
+//                         this.navToQueryTab();
+//                     }
+//                 }
+//             } );
+//     }
+
+
+    loadCustomerSiteData(onClick){
+        $log.info( 'loadCustomerSiteData' );
         let params = {
-            isNew: false,
-            complaintRecord: this.domain.currentSelectedRecord,
+            customerNumber: this.domain.currentSelectedRecord.customerNumber,
+            RStatus: this.domain.currentSelectedRecord.RStatus,
             businessUnit: this.userData.businessUnit
-        }
-        params.complaintRecord.RStatus = "I";
-
-        this.dataService.saveUpdateCustomerMaster( params )
+        };
+        this.dataService.getCustomerSites( params )
             .then( data => {
-                $log.info( 'saveUpdateCustomerMaster: ', data );
+                $log.info( 'getCustomerSites: ', data );
                 if ( data.data.message ) {
-                    this.segmentScope.$emit("SET_WARNING_MESS",data.data.message);
+                    this.customerScope.$emit("SET_WARNING_MESS",data.data.message);
                     angular.element('#warningMess').modal('show');
                 } else {
-                    this.domain.customerListGridData.splice(this.domain.currentRecordIndex,1);
-                    if(this.domain.customerListGridData.length > 0){
-                        if(this.domain.currentRecordIndex == 0){
-                            this.domain.currentSelectedRecord = this.domain.customerListGridData[this.domain.currentRecordIndex];
-                        }else{
-                            this.domain.currentRecordIndex--;
-                            this.domain.currentSelectedRecord = this.domain.customerListGridData[this.domain.currentRecordIndex];
-                        }
-                        this.domain.saveCancel();
-                        this.segmentScope.$broadcast('DELETE_DATA');
+                    this.domain.selectedCustomerSiteData = data.data.customerSitesData;
+                    this.copyAddressData = {};
+                    if(this.domain.selectedCustomerSiteData){
+                        this.addressDataObj = this.domain.selectedCustomerSiteData[0];
+                        this.copyAddressData = angular.copy(this.domain.selectedCustomerSiteData);
                     }else{
-                        this.domain.currentSelectedRecord = null;
-                        this.domain.saveCancel();
-                        this.navToQueryTab();
+                        this.addressDataObj = {};
                     }
-                }
-            } );
-    }
-
-    reactivateSegment(){
-
-        let params = {
-            isNew: false,
-            complaintRecord: this.domain.currentSelectedRecord,
-            businessUnit: this.userData.businessUnit
-        }
-        params.complaintRecord.RStatus = "A";
-
-        this.dataService.saveUpdateCustomerMaster( params )
-            .then( data => {
-                $log.info( 'saveUpdateCustomerMaster: ', data );
-                if ( data.data.message ) {
-                    this.segmentScope.$emit("SET_WARNING_MESS",data.data.message);
-                    angular.element('#warningMess').modal('show');
-                } else {
-                    this.domain.customerListGridData.splice(this.domain.currentRecordIndex,1);
-                    if(this.domain.customerListGridData.length > 0){
-                        if(this.domain.currentRecordIndex == 0){
-                            this.domain.currentSelectedRecord = this.domain.customerListGridData[this.domain.currentRecordIndex];
-                        }else{
-                            this.domain.currentRecordIndex--;
-                            this.domain.currentSelectedRecord = this.domain.customerListGridData[this.domain.currentRecordIndex];
-                        }
-                        this.domain.saveCancel();
-                        this.segmentScope.$broadcast('DELETE_DATA');
-                    }else{
-                        this.domain.currentSelectedRecord = null;
-                        this.domain.saveCancel();
-                        this.navToQueryTab();
-                    }
+                    if(onClick){
+                        this.navToGeneralTab();
+                    }else {
+                        this.customerScope.$broadcast('CUSTOMER_CHANGED');
+                    }  
                 }
             } );
     }
@@ -182,36 +179,35 @@ class CustomerMasterController extends CodeMaintenanceController {
     prevRecord() {
         if (this.domain.customerListGridData && this.domain.customerListGridData.length > 1 && this.domain.currentRecordIndex > 0) {
             this.domain.currentRecordIndex--;
-            this.setRecord(this.domain.customerListGridData[this.domain.currentRecordIndex]);
+            this.domain.currentSelectedRecord = this.domain.customerListGridData[this.domain.currentRecordIndex];
+            this.loadCustomerSiteData(false);
         }
     }
 
     nextRecord() {
         if (this.domain.customerListGridData && this.domain.customerListGridData.length > 1 && this.domain.currentRecordIndex < this.domain.customerListGridData.length - 1) {
             this.domain.currentRecordIndex++;
-            this.setRecord(this.domain.customerListGridData[this.domain.currentRecordIndex]);
+            this.domain.currentSelectedRecord = this.domain.customerListGridData[this.domain.currentRecordIndex];
+            this.loadCustomerSiteData(false);
         }
     }
 
     firstRecord() {
         if (this.domain.customerListGridData && this.domain.customerListGridData.length > 1) {
             this.domain.currentRecordIndex = 0;
-            this.setRecord(this.domain.customerListGridData[this.domain.currentRecordIndex]);
+            this.domain.currentSelectedRecord = this.domain.customerListGridData[this.domain.currentRecordIndex];
+            this.loadCustomerSiteData(false);
         }
     }
 
     lastRecord() {
         if (this.domain.customerListGridData && this.domain.customerListGridData.length > 1) {
             this.domain.currentRecordIndex = this.domain.customerListGridData.length - 1;
-            this.setRecord(this.domain.customerListGridData[this.domain.currentRecordIndex]);
+            this.domain.currentSelectedRecord = this.domain.customerListGridData[this.domain.currentRecordIndex];
+            this.loadCustomerSiteData(false);
         }
     }
-
-    setRecord(record) {
-        this.domain.currentSelectedRecord = record;
-        this.segmentScope.$broadcast('RECORD_CHANGED');
-    }
-
+    
     allowPrev () {
         return ( this.domain.customerListGridData && this.domain.saveDataDisable && this.domain.currentRecordIndex > 0 ) ? true : false;
     }
@@ -219,8 +215,6 @@ class CustomerMasterController extends CodeMaintenanceController {
     allowNext () {
         return ( this.domain.customerListGridData && this.domain.saveDataDisable && this.domain.currentRecordIndex < ( this.domain.customerListGridData.length - 1 ) ) ? true : false;
     }
-
-    */
 
     navToListTab(){
         this.$state.go('app.codemaintenance.customermaster.customermasterlist');
@@ -230,7 +224,7 @@ class CustomerMasterController extends CodeMaintenanceController {
         this.$state.go('app.codemaintenance.customermaster.customermasterquery');
     }
 
-    navToFormViewTab(){
+    navToGeneralTab(){
         this.$state.go('app.codemaintenance.customermaster.customermastergeneral');
     }
 

@@ -1,9 +1,9 @@
-// LINT_TAG 719C145D15269B9DF93C825436AE4E8BAE06E35082B2E856B5427B37E253E2CA
+// LINT_TAG 628E09F2BA150B4B291775F708263BEE9B652C0EA6C119547934FDBDE8D5896
 'use strict';
 import $log from 'hlog';
 import CustomerMasterController from '../customerMaster.controller'
 import GridController from './../../../grid/grid.controller';
-import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig } from './../../../grid/grid.controller';
+import { getGridInstance } from './../../../grid/grid.controller';
 
 class CustomerMasterListController extends CustomerMasterController {
     constructor(customerMasterListService, dataService, $state, customermasterdomain, $stateParams, $q, $scope, $location, $timeout, customermasterservice) {
@@ -16,6 +16,7 @@ class CustomerMasterListController extends CustomerMasterController {
         this.parentScope = $scope.$parent.$parent.vm;
         this.customerMasterService = customermasterservice;
         this.domain = customermasterdomain;
+        this.userData = this.dataService.getUser().getUserData();
 
         this.gridListContainer = 'gridListContainer';
         this.gridListConfig = this.getListGridConfigs(this);
@@ -26,6 +27,10 @@ class CustomerMasterListController extends CustomerMasterController {
         if(this.domain.customerListGridData){
             this.customerListGridData = this.domain.customerListGridData;
         }
+
+        $scope.$on('CUSTOMER_CHANGED', function (event, arg) {
+            self.updateGridRow();
+        });
 /*    
         $scope.$on( 'RECORD_CHANGED', function ( event, arg ) {
             self.updateGridRow();
@@ -36,10 +41,10 @@ class CustomerMasterListController extends CustomerMasterController {
 
     } 
 
-//    updateGridRow(){
-//         let dataGrid = getGridInstance( this.gridListContainer );
-//         dataGrid.selectRows(this.domain.currentSelectedRecord, false );
-//     }
+   updateGridRow(){
+        let dataGrid = getGridInstance( this.gridListContainer );
+        dataGrid.selectRows(this.domain.currentSelectedRecord, false );
+    }
 
     getListGridConfigs (self) {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
@@ -62,16 +67,21 @@ class CustomerMasterListController extends CustomerMasterController {
                     self.domain.currentRecordIndex = self.domain.customerListGridData.indexOf(self.domain.currentSelectedRecord);
                     self.domain.currentSelectedRecord = self.domain.customerListGridData[self.domain.customerListGridData.indexOf(self.domain.currentSelectedRecord)];
                 }
+                self.loadCustomerSiteData(false);
             }
         };
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );  
             self.domain.currentRecordIndex = self.domain.customerListGridData.indexOf(e.selectedRowsData[0]);
-            self.domain.currentSelectedRecord = self.domain.customerListGridData[self.domain.customerListGridData.indexOf(e.selectedRowsData[0])];           
+            self.domain.currentSelectedRecord = self.domain.customerListGridData[self.domain.customerListGridData.indexOf(e.selectedRowsData[0])];
+            self.loadCustomerSiteData(false);           
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            self.navToFormViewTab(); 
+            if(e.data){
+                self.domain.currentSelectedRecord = e.data;
+                self.loadCustomerSiteData(true);
+            }
         };
         return gridConfig;
     }
@@ -120,7 +130,7 @@ class CustomerMasterListController extends CustomerMasterController {
             }
         ]
         return columns;
-    } 
+    }
   
 }
 

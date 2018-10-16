@@ -1,4 +1,4 @@
-// LINT_TAG F661A6E588236519C5D2222D68AE714563F452489EB47010E6DD7A5047D398FA
+// LINT_TAG 6C752B9688063E2CF7E00E3BBC162D2BFC5685C5C2A95EBD07A73561EC8C362D
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../components.controller';
@@ -60,7 +60,8 @@ class LoginIdController extends ComponentController {
             let self = this;
             this.loginIdService.getLoginIdData(params).then(data => {
                 if(data.message) {
-
+                    self.warningMessage = self.vari[0][data.message] ? self.vari[0][data.message] : data.message;
+                    angular.element("#loginIdModal").modal("show");
                 } else {
                     self.domain.currentSelectedLoginIdDetail = data.acIds;
                     //As we are saving digital signature attachment grp id in AC_IDS table so we need to
@@ -201,8 +202,6 @@ class LoginIdController extends ComponentController {
     }
 
     saveData() {
-        //TODO: we should check this
-        const hasSecurityGroup = this.domain.securityGroupGridData && this.domain.securityGroupGridData.length;
         if((this.domain.loginIdDataModified || this.domain.currentBusinessUnitDataModified || this.domain.countryCodeDataModified)) {
             this.saveLoginIdData();
         }
@@ -277,7 +276,21 @@ class LoginIdController extends ComponentController {
             }));
         }
 
-        if(this.domain.currentSelectedLoginIdDetail.loginid && this.domain.currentSelectedLoginIdDetail.dfltBusinessUnit) {
+        let receiveEmailCheckboxes = ['receiveAmEmailValue', 'receiveCaEmailValue', 'receiveChEmailValue', 'receiveDmEmailValue', 'receiveNcEmailValue', 'receiveRiEmailValue', 'receiveTmEmailValue', 'receiveGtEmailValue'];
+        let emailAbsent = false;
+        if(!this.domain.currentSelectedLoginIdDetail.email) {
+            receiveEmailCheckboxes.forEach(item => {
+                emailAbsent = emailAbsent || this.domain.currentSelectedLoginIdDetail[item];
+            })
+        }
+
+        if(!this.domain.currentSelectedLoginIdDetail.loginid) {
+            this.warningMessage = this.vari[0].PLEASE_ENTER_A_LOGIN_ID_BEFORE_CONTINUING;
+            angular.element("#loginIdModal").modal("show");
+        } else if(emailAbsent) {
+            this.warningMessage = this.vari[0].EMAIL_ABSENT_FOR_RECEIVE_EMAIL_MESSAGE;
+            angular.element("#loginIdModal").modal("show");
+        } else {
             let self = this;
             this.loginIdService.saveOrUpdateLoginId(param).then(data => {
                 if(data.message) {
@@ -301,6 +314,9 @@ class LoginIdController extends ComponentController {
                         self.domain.preserveCurrentBusinessUnitDetail = angular.copy(self.domain.currentBusinessUnitDetail);
                         self.loadCurrentBusinessUnitCommentText(self);
                     }
+                    if(!self.domain.loginIdGridData.some(item => item.loginid === self.domain.currentSelectedLoginIdDetail.loginid)) {
+                        self.insertNewLoginIdIntoList(self);
+                    }
                     self.domain.addedCountryCodeList = [];
                     self.domain.deletedCountryCodeList = [];
                     self.domain.isEditMode = false;
@@ -310,10 +326,25 @@ class LoginIdController extends ComponentController {
                     self.domain.countryCodeDataModified = false;
                 }
             })
-        } else {
-            this.warningMessage = "Please Enter Login Id and Default Business Unit";
-            angular.element( "#loginIdModal" ).modal( "show" );
         }
+    }
+
+    insertNewLoginIdIntoList(self) {
+        let tempLoginIdRecord = {
+            ...self.domain.currentSelectedLoginIdDetail,
+            supervisor: self.domain.currentBusinessUnitDetail.supervisor,
+            businessUnit: self.domain.currentBusinessUnitDetail.businessUnit,
+            departmentNum: self.domain.currentBusinessUnitDetail.deptNum,
+            restrictAccessToCustomer: self.domain.currentBusinessUnitDetail.restrictCustomer,
+            customerName: self.domain.currentBusinessUnitDetail.restrictCustomerName,
+            workShift: self.domain.currentBusinessUnitDetail.workShift,
+            showPartCost: self.domain.currentBusinessUnitDetail.printPartCost,
+            printPartCost: self.domain.currentBusinessUnitDetail.showPartCost
+        }
+        self.domain.currentSelectedLoginIdRecord = tempLoginIdRecord;
+        self.domain.loginIdGridData.push(self.domain.currentSelectedLoginIdRecord);
+        self.domain.currentLoginIdGridResults.push(self.domain.currentSelectedLoginIdRecord);
+        self.domain.currentRecordIndex = self.domain.loginIdGridData.length - 1;
     }
 
     deleteLoginId() {

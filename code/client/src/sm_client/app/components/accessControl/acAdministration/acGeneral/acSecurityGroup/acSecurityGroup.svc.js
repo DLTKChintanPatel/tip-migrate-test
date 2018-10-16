@@ -1,9 +1,13 @@
-// LINT_TAG F254E6D05D60EEA73A862BD50540A6103F5FA564AF3771166ABEF12E47770126
+// LINT_TAG 60AD2F34BB83DD004E0CE74D894DA1BD0CDCF0DBAD2E954147905BDF998A80A8
 'use strict';
 
 class AcSecurityGroupService {
     constructor ( dataService ) {
         this.dataService = dataService;
+    }
+
+    saveOrUpdateSecurityGroup(params){
+        return this.dataService.saveOrUpdateSecurityGroup(params).then(result => result.data.data);
     }
 	
     static factory ( dataService ) {

@@ -267,7 +267,7 @@
         <div class="col-sm-12 col-md-12">
             <div style="border: 1px solid #e2e0e1; padding: 10px;">
                 <label class="wrap-lablel equal-margin" ng-attr-title="{{vm.vari[0].LOGIN_ID_COMMENTS}}">{{vm.vari[0].LOGIN_ID_COMMENTS}}</label>
-                <textarea id="" class="form-control" ng-disabled="vm.domain.isScreenReadOnly || !vm.domain.isCreatingNew" ng-change="vm.commentTextUpdated()" rows="15" ng-model="vm.domain.currentSelectedLoginIdDetail.acIdsCommentText"></textarea>
+                <textarea id="" class="form-control" ng-disabled="vm.domain.isScreenReadOnly" ng-change="vm.commentTextUpdated()" rows="15" ng-model="vm.domain.currentSelectedLoginIdDetail.acIdsCommentText"></textarea>
             </div>
         </div>
     </div>
