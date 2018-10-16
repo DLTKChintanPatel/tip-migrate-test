@@ -1,5 +1,5 @@
 
-// LINT_TAG 9AC1223CC606072339F7AB61D41BEB7869CB27D907B58E472A15E55575C9420A
+// LINT_TAG DC74B23B04DEA6479B6E36D25151751DEC1420E2B7F056FA5667498E1449D74A
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1051,6 +1051,7 @@ class NonconformanceController extends ComponentController {
                     } else {
                         e.editorElement.addClass('uppercase');
                         e.editorOptions.maxLength = 30;
+                        this.columnValueChanged(e, 'subscriptionIdent');
                     }
                 } else {
                     e.editorOptions.disabled = false;
@@ -1086,6 +1087,13 @@ class NonconformanceController extends ComponentController {
             $log.info( 'onSelectionChanged', e );
         };
         return gridConfig;
+    }
+
+    columnValueChanged(e, fieldName){
+        e.editorOptions.onValueChanged = (args) => {
+            $log.info('onValueChanged', args);
+            e.row.data[fieldName] = args.value ? args.value.toUpperCase() : null;
+        };
     }
 
     allowNcSubscriptionFirst () {
