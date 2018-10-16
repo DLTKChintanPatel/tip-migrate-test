@@ -1,4 +1,4 @@
-// LINT_TAG 9D2BD667BA2B2E7EA8D9ED17EE90827C09D49330F31798584255DBBA9830D9B5
+// LINT_TAG 448A571BC66629146480F2928206992D191731B9EEBFA0D57F0EDE700F0E1915
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -58,9 +58,121 @@ class AcSecurityGroupController extends ComponentController {
         
     }
 
-    saveSecurityGroup(){}
+    triggerSave(){
+        this.Scope.$broadcast('SAVE_DATA');
+    }
 
-    deleteSecurityGroup(){}
+    saveSecurityGroup(record){
+        let params = {
+            isNewSecurityGroup: this.domain.newRecord,
+            securityGroup: record,
+            businessUnit: this.userData.businessUnit
+        }
+
+        this.dataService.saveOrUpdateSecurityGroup( params )
+            .then( data => {
+                $log.info( 'saveOrUpdateSecurityGroup: ', data );
+                if ( data.message ) {
+                    if ( data.message == "INACTIVE_SECURITY_GROUP_EXIST" ) {
+                        this.Scope.$emit("SET_WARNING_MESS",this.vari[0].INACTIVE_SECURITY_GROUP_EXIST);
+                        angular.element('#warningMess').modal('show');
+                    } else if( data.message == "ACTIVE_SECURITY_GROUP_EXIST"){
+                        this.Scope.$emit("SET_WARNING_MESS",this.vari[0].ACTIVE_SECURITY_GROUP_EXIST);
+                        angular.element('#warningMess').modal('show');
+                    }else if( data.message == "SECURITY_GROUP_NOT_FOUND"){
+                        this.Scope.$emit("SET_WARNING_MESS",this.vari[0].SECURITY_GROUP_NOT_FOUND);
+                        angular.element('#warningMess').modal('show');
+                    }else{
+                        this.Scope.$emit("SET_WARNING_MESS",data.message);
+                        angular.element('#warningMess').modal('show');
+                    }
+                } else {
+                    this.domain.currentSelectedRecord = record;
+                    if ( this.domain.newRecord == true ) {
+                        this.domain.originalGridData.push( record );
+                        this.domain.currentRecordIndex = ( this.domain.originalGridData.length - 1 );
+                    } else {
+                        this.domain.originalGridData[this.domain.currentRecordIndex] = record;
+                    }
+                    this.domain.saveCancel();
+                    this.Scope.$broadcast('RECORD_CHANGED');
+                }
+            } );
+    }
+
+    triggerDelete(){
+        this.warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
+        angular.element('#acSecurityGroupWarningDelete').modal('show');
+    }
+
+    reactivateSegment(){
+        let params = {
+            isNewSecurityGroup: false,
+            securityGroup: this.domain.currentSelectedRecord,
+            businessUnit: this.userData.businessUnit
+        }
+        params.securityGroup.RStatus = "A";
+
+        this.dataService.saveOrUpdateSecurityGroup( params )
+            .then( data => {
+                $log.info( 'saveOrUpdateSecurityGroup: ', data );
+                if ( data.message ) {
+                    this.Scope.$emit("SET_WARNING_MESS",data.message);
+                    angular.element('#warningMess').modal('show');
+                } else {
+                    this.domain.originalGridData.splice(this.domain.currentRecordIndex,1);
+                    if(this.domain.originalGridData.length > 0){
+                        if(this.domain.currentRecordIndex == 0){
+                            this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
+                        }else{
+                            this.domain.currentRecordIndex--;
+                            this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
+                        }
+                        this.domain.saveCancel();
+                        this.setRecord(this.domain.originalGridData[this.domain.currentRecordIndex]);
+                    }else{
+                        this.domain.currentSelectedRecord = null;
+                        this.domain.saveCancel();
+                        this.navToQueryTab();
+                    }
+                }
+            } );
+    }
+
+    deleteSecurityGroup(){
+        
+        let params = {
+            isNewSecurityGroup: false,
+            securityGroup: this.domain.currentSelectedRecord,
+            businessUnit: this.userData.businessUnit
+        }
+        params.securityGroup.RStatus = "I";
+
+        this.dataService.saveOrUpdateSecurityGroup( params )
+            .then( data => {
+                $log.info( 'saveOrUpdateSecurityGroup: ', data );
+                if ( data.message ) {
+                    this.Scope.$emit("SET_WARNING_MESS",data.message);
+                    angular.element('#warningMess').modal('show');
+                } else {
+                    this.domain.originalGridData.splice(this.domain.currentRecordIndex,1);
+                    if(this.domain.originalGridData.length > 0){
+                        if(this.domain.currentRecordIndex == 0){
+                            this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
+                        }else{
+                            this.domain.currentRecordIndex--;
+                            this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
+                        }
+                        this.domain.saveCancel();
+                        this.setRecord(this.domain.originalGridData[this.domain.currentRecordIndex]);
+                    }else{
+                        this.domain.currentSelectedRecord = null;
+                        this.domain.saveCancel();
+                        this.navToQueryTab();
+                    }
+                }
+            } );
+    }
 
     addSecurityGroup(){
         this.domain.createRecord();

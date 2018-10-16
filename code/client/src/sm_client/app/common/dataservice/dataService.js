@@ -1,4 +1,4 @@
-// LINT_TAG B3D4A0ABFDFD5047D52B8CBF88255EBAD19E0A2B4F3765A5C87CE8108AB6EE0E
+// LINT_TAG 5D22A040FDD578A94AA7CA8E9CCEA4A444300B357267534B714AF32A1936CAD8
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4153,6 +4153,14 @@ class DataService {
 
     saveUpdateGeneralCustomerData(params) {
         return this.doPut("cm/saveUpdateGeneralCustomerData", params);
+    }
+
+    saveOrUpdateSecurityGroup(params) {
+        return this.doPut("securityGroup/saveOrUpdate", params);
+    }
+
+    getSecGrpToLoginIdList(params) {
+        return this.doPut("securityGroup/loginId/list", params);
     }
 
     static factory ( $q, $http, restService ) {

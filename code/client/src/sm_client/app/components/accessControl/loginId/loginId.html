@@ -8,7 +8,7 @@
                 </div>
                 <div class="col-md-5">
                     <input type="text" class="form-control" readonly
-                    ng-value="vm.domain.isCreatingNew ? '' : vm.domain.currentSelectedLoginIdRecord.loginid">
+                    ng-value="vm.domain.isCreatingNew ? vm.domain.currentSelectedLoginIdDetail.loginid : vm.domain.currentSelectedLoginIdRecord.loginid">
                 </div>
             </div>
         </div>

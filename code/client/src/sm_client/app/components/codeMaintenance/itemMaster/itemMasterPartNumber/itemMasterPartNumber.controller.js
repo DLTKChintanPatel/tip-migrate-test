@@ -1,4 +1,4 @@
-// LINT_TAG E36879DCF1C639420153D50BF35B1873C048D17B6384D03869367F832AB33C59
+// LINT_TAG 89DD8643F9D57EB3B983EE5837C5645A4048C9B9A88C9737935842C4D1BBDD
 'use strict';
 import $log from 'hlog';
 import ItemMasterController from '../itemMaster.controller';
@@ -252,10 +252,10 @@ class ItemMasterPartNumber extends ItemMasterController {
     setSerialNumberUniquess() {
         if (this.itemmasterdomain.snSetupObj) {
             let snSetupObj = this.itemmasterdomain.snSetupObj;
-            if (snSetupObj.snSetupObj.snUniqueOrSnPn == "P") {
+            if (snSetupObj.snUniqueOrSnPn == "P") {
                 this.itemMasterRecord.serialNumberUniqueness = "P"
             }
-            else if (snSetupObj.snSetupObj.snUniqueOrSnPn == "S") {
+            else if (snSetupObj.snUniqueOrSnPn == "S") {
                 this.itemMasterRecord.serialNumberUniqueness = "S"
             }
         }

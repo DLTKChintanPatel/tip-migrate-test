@@ -1,4 +1,4 @@
-// LINT_TAG 1761F8D6B1A933ED8D8CB12A11FDF108D4F9EAA5F2F4139E473965EF33C1107D
+// LINT_TAG D51C0791620C3C01A6D75D13930F10E5788BEBC1329C83D9EC6FABA4D9F9100C
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -13,12 +13,14 @@ import acSecurityGroupQuery from './acSecurityGroupQuery/acSecurityGroupQuery';
 import acSecurityGroupSecurityView from './acSecurityGroupSecurityView/acSecurityGroupSecurityView';
 import acSecurityGroupList from './acSecurityGroupList/acSecurityGroupList';
 import acSecurityGroupApprovalRel from './acSecurityGroupApprovalRel/acSecurityGroupApprovalRel';
+import acSecurityGroupLoginId from './acSecurityGroupLoginId/acSecurityGroupLoginId';
 import acSecurityGroupNcTypeRel from './acSecurityGroupNcTypeRel/acSecurityGroupNcTypeRel';
 
 let acSecurityGroup = angular.module( 'app.acsecuritygroup', [
     'ui.router',
     'ui.bootstrap',  
     acSecurityGroupQuery.name , acSecurityGroupSecurityView.name, acSecurityGroupList.name, acSecurityGroupApprovalRel.name, acSecurityGroupNcTypeRel.name,
+    acSecurityGroupLoginId.name, 
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
         $urlRouterProvider.otherwise( '/' );
