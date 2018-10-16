@@ -4126,6 +4126,10 @@ class DataService {
         return this.doPut("/getAllBusinessUnitObjList");
     }
 
+    saveOrUpdateBusinessUnit(params){
+        return this.doPut("/saveOrUpdateBusinessUnit", params);
+    }
+
     // Warehouse
     getWarehouseQueryResult(params) {
         return this.doPut("cm/getWarehouseQueryResult", params);

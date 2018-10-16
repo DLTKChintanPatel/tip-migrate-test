@@ -24,7 +24,10 @@ let businessUnitList = angular.module('businessUnitList', [
             .state('app.accesscontrol.businessunitsetup.businessunitlist', {
                 url: '/businessunitlist',
                 abstract: false,
-                template: '<businessunitlist></businessunitlist>'
+                template: '<businessunitlist></businessunitlist>',
+                "params": {
+                    accessType : null,  
+                },
             });
     })
     .directive('businessunitlist', businessUnitListComponent)

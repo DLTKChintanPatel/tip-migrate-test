@@ -23,6 +23,15 @@ class BusinessUnitActivationController extends BusinessUnitSetupController {
         this.domain = businessUnitSetupDomain;
         this.businessUnitActivationService = businessUnitActivationService;
         // this.loadData();
+        let self = this;
+        $scope.$on( 'RECORD_CHANGED', function ( event, arg ) {
+            self.loadInit();
+        } );
+
+        $scope.$on( 'CANCEL_DATA', function ( event, arg ) {
+            self.loadInit();
+        } );
+
         this.loadInit();
         
     }

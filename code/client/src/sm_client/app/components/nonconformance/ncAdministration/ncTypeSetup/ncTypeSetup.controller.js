@@ -280,7 +280,7 @@ class NcTypeSetupController extends ComponentController {
             memoText = wrapped.html();
             $log.info( 'Modified text with Head and Body removed :' + memoText );
             return memoText;
-}
+        }
         else{
             return memoText;
         }

@@ -14,7 +14,7 @@ class BusinessUnitListService {
             },
             {
                 alignment: 'center',
-                dataField: 'parentBU',
+                dataField: 'parentBu',
                 caption: lang.PARENT_BUSINESS_UNIT
             },
             {

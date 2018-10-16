@@ -10,18 +10,40 @@ class BusinessUnitSetupDomain {
     }
 
     initializeDomain() {
+        this.screenIsViewOnly = false;
+        this.createNewDisable = false;
+        this.deleteDisable = false;
+        this.saveDataDisable = true;
+        this.edited = false;
         this.businessUnitList = [];
         this.currentBuRecord = {};
         this.originalRecord = {};
+        this.editedBuObj = {};
+        this.accessType = "";
+        this.currentRecordIndex = 0;
     }
 
     setCurrentRecord(record){
         this.currentBuRecord = record;
         this.originalRecord = angular.copy(this.currentBuRecord);
+        this.editedBuObj = {};
+        this.edited = false;
+        this.saveDataDisable = true;
     }
 
     clearDomain() {
       this.initializeDomain();
+    }
+
+    resetBuObj(){
+        // if(this.originalNcType.typeCode != null){
+            this.currentBuRecord = angular.copy(this.originalRecord);
+        // }else{
+        //     this.setDefaults();
+        // }
+        this.editedBuObj= {};
+        this.edited = false;
+        this.saveDataDisable = true;
     }
 
     dumpToLog() {

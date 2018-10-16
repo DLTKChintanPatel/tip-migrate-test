@@ -14,6 +14,8 @@ import {
 
 import TreeListController from '../../../treeList/treeList.controller';
 
+const TRANSPARENT_IMAGE = "R0lGODlhAQABAPAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==";
+
 class BusinessUnitSetupDetailsController extends BusinessUnitSetupController {
     constructor(dataService, businessUnitSetupDomain, businessUnitSetupDetailsService, $state, $stateParams, $q, $scope, $timeout) {
         super('businessUnitSetupDetails', dataService, businessUnitSetupDomain, businessUnitSetupDetailsService, $state, $stateParams, $q, $scope, $timeout);
@@ -24,6 +26,23 @@ class BusinessUnitSetupDetailsController extends BusinessUnitSetupController {
         this.businessUnitSetupDetailsService = businessUnitSetupDetailsService;
         this.initAttachmentBars();
         this.loadData();
+
+        let self = this;
+        $scope.$on( 'RECORD_CHANGED', function ( event, arg ) {
+            self.initAttachmentBars();
+            self.domain.currentBuRecord.isCommentRevised = "F";
+            self.homeScreenCommentsAttachSettings.attachmentGrp = 0;
+            self.loadData();
+        } );
+
+        $scope.$on( 'CANCEL_DATA', function ( event, arg ) {
+            self.initAttachmentBars();
+            self.domain.currentBuRecord.isCommentRevised = "F";
+            self.homeScreenCommentsAttachSettings.attachmentGrp = 0;
+            self.loadData();
+        } );
+
+
         
     }
 
@@ -40,6 +59,20 @@ class BusinessUnitSetupDetailsController extends BusinessUnitSetupController {
             "viewingDoc":          false
         };
 
+        // this.visibleAttachmentSettings = {
+        //     "isViewOnly":             false,
+        //     "moduleType":             "AC",
+        //     "canInsertAttachment":    true,
+        //     "maxAttachmentSize":      0,
+        //     "allowProprietary":       false,
+        //     "canShowProprietary":     false,
+        //     "businessUnit":           "",
+        //     "attachmentGrp":          0,
+        //     "viewingDoc":             false,
+        //     "maxNumberOfAttachments": 1,
+        //     "allowedFileTypes":       [ "jpg" ]
+        // };
+
         this.setupAttachBars( this.homeScreenCommentsAttachSettings );
         this.homeScreenCommentsAttachSettings.businessUnit = this.domain.currentBuRecord.businessUnit;
         this.homeScreenCommentsAttachSettings.canInsertAttachment = this.domain.currentBuRecord.attachmentInsert == "T";
@@ -47,13 +80,30 @@ class BusinessUnitSetupDetailsController extends BusinessUnitSetupController {
     }
 
     loadData(){
+        this.screenIsViewOnly = false;
         if(this.domain.currentBuRecord){
             this.homeScreenCommentsAttachSettings.attachmentGrp = this.domain.currentBuRecord.attachGrpComments
             this.getCommentText();
+            this.setScreenAcess();
+        }
+        else{
+            this.screenIsViewOnly = true;
+        }
+        this.homeScreenCommentsAttachSettings.isViewOnly = this.screenIsViewOnly;
+        // this.visibleAttachmentSettings.isViewOnly = this.screenIsViewOnly;
+    }
+
+    setScreenAcess(){
+        if(this.domain.accessType != "E"){
+            this.screenIsViewOnly = true;
+        }
+        else{
+            this.screenIsViewOnly = false;
         }
     }
 
     getCommentText(){
+        $('#homeScreenComments').attr('contenteditable',!this.screenIsViewOnly);
         if(this.domain.currentBuRecord && this.domain.currentBuRecord){
             let memoRequestDto = {
                 "moduleType":   "AC",
@@ -74,6 +124,22 @@ class BusinessUnitSetupDetailsController extends BusinessUnitSetupController {
             $("#homeScreenComments").html("");
         }
     }
+
+    commentAttachmentSaveEvent(attachmentGrp){
+        this.domain.currentBuRecord.attachGrpComments = attachmentGrp;
+        this.dataModified()
+    }
+
+    commentChanged(){
+        this.domain.currentBuRecord.commentText = this.commentsText;
+        this.domain.currentBuRecord.isCommentRevised = "T";
+        this.dataModified()
+    }
+
+    // headerAttchmentSaveEvent(attachmentGrp){
+    //     this.dataModified()
+    // }
+
 
 }
 
