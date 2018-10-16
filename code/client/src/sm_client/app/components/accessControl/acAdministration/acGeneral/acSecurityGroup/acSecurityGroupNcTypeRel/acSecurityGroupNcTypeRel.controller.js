@@ -1,4 +1,4 @@
-// LINT_TAG 2A66ACF7F2E5D5F2967F0CB6F4CA492F9A5C0290EAF31805E23EB92D1C78327
+// LINT_TAG C7C9B272A8FF2003FDE9E32F9E88C24C4C003A66B818781187C48D60948E62C2
 'use strict';
 import $log from 'hlog';
 import acSecurityGroupController from '../acSecurityGroup.controller';
@@ -45,6 +45,15 @@ class acSecurityGroupNcTypeRelController extends acSecurityGroupController {
             }
             self.relationDataEdited = false;
         });
+        
+        $scope.$on( 'SAVE_DATA', function ( event, arg ) {
+            if(self.domain.currentSelectedRecord.securityGroup) {
+                self.saveSecurityGroup(domain.currentSelectedRecord);
+            } else {
+                self.scope.$emit("SET_WARNING_MESS",self.vari[0].ENTER_SECURITY_GROUP);
+                angular.element('#warningMess').modal('show');
+            }
+        } );
 
         $scope.$on('$stateChangeStart', function (event, toState, toParams, fromState, fromParams) {
             if (self.relationDataEdited) {
