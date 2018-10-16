@@ -1,4 +1,4 @@
-// LINT_TAG F78816CF98837398C05756FB518A4F59A90045D7504A719FE7EB1E90D68C22C0
+// LINT_TAG B3EDFCC28FBB136FFDF6A41DE29511780C0EC590422DF19BD5872FBB41D88024
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -13,11 +13,14 @@ import com.tiptech.tipqadatamodel.dto.SecGrpToCaTypeRelResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SecGrpToCaTypeRelSaveRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SecGrpToChTypeRelResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SecGrpToChTypeRelSaveRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SecGrpToDispCdRelResponseDTO;
+import com.tiptech.tipqadatamodel.dto.SecGrpToDispCdRelSaveRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SecGrpToDmTypeRelResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SecGrpToDmTypeRelSaveRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SecGrpToLoginIdListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SecGrpToLoginIdListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SecGrpToSprTypeRelResponseDTO;
+import com.tiptech.tipqadatamodel.dto.SecGrpToSprTypeRelSaveRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SecurityGroupFindFormRequestDTO;
 import com.tiptech.tipqaservices.dto.SecGrpRelListRequestDTO;
 import com.tiptech.tipqaservices.dto.SecGrpToApprRelListResponseDTO;
@@ -280,6 +283,51 @@ public class SecurityGroupController {
         } catch ( Exception e ) {
             logger.error( e.getMessage(), e );
             response = new SecGrpToSprTypeRelResponseDTO();
+            response.setMessage( "Service failed due to unexpected exception." + e.getMessage() );
+        }
+        return response;
+    }
+    
+    @RequestMapping( value = "securityGroup/sprTypeRel/update", method = RequestMethod.PUT )
+    public @ResponseBody SecGrpToSprTypeRelResponseDTO saveUpdateSecToSprTypeRel(@RequestBody SecGrpToSprTypeRelSaveRequestDTO req){
+        SecGrpToSprTypeRelResponseDTO response = new SecGrpToSprTypeRelResponseDTO();
+        try {
+            if (req != null && req.validate()) {
+                response = securityGroupService.saveUpdateSecToSprTypeRel( req );
+            }
+        } catch ( Exception e ) {
+            logger.error( e.getMessage(), e );
+            response = new SecGrpToSprTypeRelResponseDTO();
+            response.setMessage( "Service failed due to unexpected exception." + e.getMessage() );
+        }
+        return response;
+    }
+    
+    @RequestMapping( value = "securityGroup/dispCdRel/list", method = RequestMethod.PUT )
+    public @ResponseBody SecGrpToDispCdRelResponseDTO getSecToDispCdRelList(@RequestBody SecGrpRelListRequestDTO req){
+        SecGrpToDispCdRelResponseDTO response = new SecGrpToDispCdRelResponseDTO();
+        try {
+            if (req != null && req.validate()) {
+                response = securityGroupService.getSecToDispCdRelList( req );
+            }
+        } catch ( Exception e ) {
+            logger.error( e.getMessage(), e );
+            response = new SecGrpToDispCdRelResponseDTO();
+            response.setMessage( "Service failed due to unexpected exception." + e.getMessage() );
+        }
+        return response;
+    }
+    
+    @RequestMapping( value = "securityGroup/dispCdRel/update", method = RequestMethod.PUT )
+    public @ResponseBody SecGrpToDispCdRelResponseDTO saveUpdateSecToDispCdRel(@RequestBody SecGrpToDispCdRelSaveRequestDTO req){
+        SecGrpToDispCdRelResponseDTO response = new SecGrpToDispCdRelResponseDTO();
+        try {
+            if (req != null && req.validate()) {
+                response = securityGroupService.saveUpdateSecToDispCdRel( req );
+            }
+        } catch ( Exception e ) {
+            logger.error( e.getMessage(), e );
+            response = new SecGrpToDispCdRelResponseDTO();
             response.setMessage( "Service failed due to unexpected exception." + e.getMessage() );
         }
         return response;

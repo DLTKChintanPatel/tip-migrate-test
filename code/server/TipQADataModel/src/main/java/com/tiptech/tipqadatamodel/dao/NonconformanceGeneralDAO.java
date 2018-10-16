@@ -1,4 +1,4 @@
-// LINT_TAG 14272D9CE817D556D4AA08CFF57391BA7CDDD4574A58A698105FC70F1806EFC4
+// LINT_TAG E4A77718608D8B02055C18A6AE43F9FE47FF97EB1C768ACC97D2FAD39369578E
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAgeHours;
@@ -7,6 +7,7 @@ import com.tiptech.tipqadatamodel.domain.GContractLocationRel;
 import com.tiptech.tipqadatamodel.domain.GContractProgramRel;
 import com.tiptech.tipqadatamodel.domain.GDefectCodes;
 import com.tiptech.tipqadatamodel.domain.GDefectLocRel;
+import com.tiptech.tipqadatamodel.domain.GDispCodes;
 import com.tiptech.tipqadatamodel.domain.GFactoryCode;
 import com.tiptech.tipqadatamodel.domain.GFactoryOperationRel;
 import com.tiptech.tipqadatamodel.domain.GFctryDfctRel;
@@ -1201,6 +1202,15 @@ public class NonconformanceGeneralDAO extends BaseDAO {
             throw e;
         }
 
+    }
+    
+    public GDispCodes getDispCode(List<String> businessUnit, String type) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GDispCodes.class);
+        cr.add(Restrictions.in("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("disCode", type));
+        GDispCodes res = (GDispCodes) cr.uniqueResult();
+        return res;
     }
 
 }

@@ -1,4 +1,4 @@
-// LINT_TAG BAD385100DE290D9E7DA4D4B64EB0D49DC76174F51A8230FB7126548402C21B
+// LINT_TAG 6401D6827CB418855B38622D770A9E82A539CE52D0B775D0B899246EA20669B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -13,6 +13,7 @@ import com.tiptech.tipqadatamodel.dao.ChTypeDAO;
 import com.tiptech.tipqadatamodel.dao.DMTypeDAO;
 import com.tiptech.tipqadatamodel.dao.GApprovalGroupsDAO;
 import com.tiptech.tipqadatamodel.dao.NcTypeDAO;
+import com.tiptech.tipqadatamodel.dao.NonconformanceGeneralDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.dao.SprTypeDAO;
 import com.tiptech.tipqadatamodel.domain.AcPwadmin;
@@ -26,10 +27,12 @@ import com.tiptech.tipqadatamodel.domain.ChType;
 import com.tiptech.tipqadatamodel.domain.DmPwadmin;
 import com.tiptech.tipqadatamodel.domain.DmType;
 import com.tiptech.tipqadatamodel.domain.GApprGroups;
+import com.tiptech.tipqadatamodel.domain.GDispCodes;
 import com.tiptech.tipqadatamodel.domain.GSecToAmType;
 import com.tiptech.tipqadatamodel.domain.GSecToApprGrp;
 import com.tiptech.tipqadatamodel.domain.GSecToCaType;
 import com.tiptech.tipqadatamodel.domain.GSecToChType;
+import com.tiptech.tipqadatamodel.domain.GSecToDisCdRel;
 import com.tiptech.tipqadatamodel.domain.GSecToDmType;
 import com.tiptech.tipqadatamodel.domain.GSecToNcType;
 import com.tiptech.tipqadatamodel.domain.GSecToSprType;
@@ -52,6 +55,9 @@ import com.tiptech.tipqadatamodel.dto.SecGrpToCaTypeRelSaveRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SecGrpToChTypeRelDTO;
 import com.tiptech.tipqadatamodel.dto.SecGrpToChTypeRelResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SecGrpToChTypeRelSaveRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SecGrpToDispCdRelDTO;
+import com.tiptech.tipqadatamodel.dto.SecGrpToDispCdRelResponseDTO;
+import com.tiptech.tipqadatamodel.dto.SecGrpToDispCdRelSaveRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SecGrpToDmTypeRelDTO;
 import com.tiptech.tipqadatamodel.dto.SecGrpToDmTypeRelResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SecGrpToDmTypeRelSaveRequestDTO;
@@ -59,6 +65,7 @@ import com.tiptech.tipqadatamodel.dto.SecGrpToLoginIdListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SecGrpToLoginIdListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SecGrpToSprTypeRelDTO;
 import com.tiptech.tipqadatamodel.dto.SecGrpToSprTypeRelResponseDTO;
+import com.tiptech.tipqadatamodel.dto.SecGrpToSprTypeRelSaveRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SecurityGroupFindFormRequestDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.StringHelper;
@@ -117,6 +124,9 @@ public class SecurityGroupService {
     
     @Autowired
     private SprTypeDAO sprTypeDAO;
+    
+    @Autowired
+    private NonconformanceGeneralDAO nonconformanceGeneralDAO;
     
     public SecurityGroupQueryResponseDTO getSecurityGroupQueryResult(SecurityGroupFindFormRequestDTO request) {
         SecurityGroupQueryResponseDTO response = new SecurityGroupQueryResponseDTO();
@@ -459,6 +469,74 @@ public class SecurityGroupService {
         }
         response.setSecurityGrpToSprTypeRelList(res);
 
+        return response;
+    }
+    
+    public SecGrpToSprTypeRelResponseDTO saveUpdateSecToSprTypeRel(SecGrpToSprTypeRelSaveRequestDTO request) throws Exception {
+        SecGrpToSprTypeRelResponseDTO response = new SecGrpToSprTypeRelResponseDTO();
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        for (int i = 0; i < request.getSecGrpToSprTypeRelList().size(); i++) {
+            if(!request.isIsDeleting()) {
+                SprType SprType = sprTypeDAO.getSprType(request.getSecGrpToSprTypeRelList().get(i).getSprType(),businessUnits);
+                if (!isNull(SprType)) {
+                    request.getSecGrpToSprTypeRelList().get(i).setDateModified(dateUtils.getCurrentDBDate());
+                    securityDao.saveOrUpdate(request.getSecGrpToSprTypeRelList().get(i));
+                } else {
+                    response.setMessage("ENTER_VALID_SPR_TYPE");
+                }
+            } else {
+                securityDao.deleteObjectInDb(request.getSecGrpToSprTypeRelList().get(i));
+            }  
+            if(StringHelper.isNullorEmpty(response.getMessage())) {
+                SecGrpRelListRequestDTO listRequest = new SecGrpRelListRequestDTO();
+                listRequest.setSecurityGroup(request.getSecurityGroup());
+                listRequest.setBusinessUnit(request.getBusinessUnit());
+                response = this.getSecToSprTypeRelList(listRequest);
+            }
+        }
+        return response;
+    }
+    
+    public SecGrpToDispCdRelResponseDTO getSecToDispCdRelList(SecGrpRelListRequestDTO request) {
+        SecGrpToDispCdRelResponseDTO response = new SecGrpToDispCdRelResponseDTO();
+        List<SecGrpToDispCdRelDTO> res = new ArrayList();
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        List<GSecToDisCdRel> secGrpToDispCds = securityDao.getSecGrpRelList(request.getSecurityGroup(), request.getBusinessUnit(), GSecToDisCdRel.class);
+
+        for (int i = 0; i < secGrpToDispCds.size(); i++) {
+            SecGrpToDispCdRelDTO obj = new SecGrpToDispCdRelDTO();
+            BeanUtils.copyProperties(secGrpToDispCds.get(i), obj);
+            GDispCodes gDispCodes = nonconformanceGeneralDAO.getDispCode(businessUnits, secGrpToDispCds.get(i).getDisCode());
+            obj.setDispCdDesc(gDispCodes.getDisLongDesc());
+            res.add(obj);
+        }
+        response.setSecurityGrpToDispCdRelList(res);
+
+        return response;
+    }
+    
+    public SecGrpToDispCdRelResponseDTO saveUpdateSecToDispCdRel(SecGrpToDispCdRelSaveRequestDTO request) throws Exception {
+        SecGrpToDispCdRelResponseDTO response = new SecGrpToDispCdRelResponseDTO();
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        for (int i = 0; i < request.getSecGrpToDispCdRelList().size(); i++) {
+            if(!request.isIsDeleting()) {
+                GDispCodes gDispCodes = nonconformanceGeneralDAO.getDispCode(businessUnits, request.getSecGrpToDispCdRelList().get(i).getDisCode());
+                if (!isNull(gDispCodes)) {
+                    request.getSecGrpToDispCdRelList().get(i).setDateModified(dateUtils.getCurrentDBDate());
+                    securityDao.saveOrUpdate(request.getSecGrpToDispCdRelList().get(i));
+                } else {
+                    response.setMessage("ENTER_VALID_DISP_CD");
+                }
+            } else {
+                securityDao.deleteObjectInDb(request.getSecGrpToDispCdRelList().get(i));
+            }  
+            if(StringHelper.isNullorEmpty(response.getMessage())) {
+                SecGrpRelListRequestDTO listRequest = new SecGrpRelListRequestDTO();
+                listRequest.setSecurityGroup(request.getSecurityGroup());
+                listRequest.setBusinessUnit(request.getBusinessUnit());
+                response = this.getSecToDispCdRelList(listRequest);
+            }
+        }
         return response;
     }
 }
