@@ -1,4 +1,4 @@
-// LINT_TAG 6B64B86D2B0BD3F53B57248EE5EC2D59D70315648DC9CF1201D4FFDC3455D527
+// LINT_TAG E7D052E2CE5AAD96D28B5EAC5FD21343C9CA0864814A64E3E7F15FAE8BA67F3B
 'use strict';
 import $log from 'hlog';
 import CustomerMasterController from '../customerMaster.controller'
@@ -54,6 +54,11 @@ class CustomerMasterFormViewController extends CustomerMasterController {
                 businessUnit: self.userData.businessUnit,
             }
         } );
+
+        $scope.$on('CUSTOMER_CHANGED', function (event, arg) {
+            self.gerenarlDataObj = self.domain.currentSelectedRecord;
+            self.domain.recordEdited = false;
+        });
     //     $scope.$on( 'DELETE_DATA', function ( event, arg ) {
     //         self.record = angular.copy(self.domain.currentSelectedRecord);
     //     } );
@@ -77,6 +82,7 @@ class CustomerMasterFormViewController extends CustomerMasterController {
     saveData(record){
         if(!record.GCustomerPk){
             record.GCustomerPk = 0;
+            record.appliesToFracas = "F";
             record.RStatus = "A";
         }
         let params = {

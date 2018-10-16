@@ -1,4 +1,4 @@
-// LINT_TAG 53AA2CBBAAB2805E68D17FFFD0E065907803BEF1DA6194229E8CC2FAE0D95C00
+// LINT_TAG 9850B8772D1CAA527DE0CA9F6B686A0C7446D8469F2CDA25C33D2E87AE60DFAD
 'use strict';
 import $log from 'hlog';
 import { openAlternatePartFindForm } from '../../common/alternatePartFindForm/alternatePartFindForm.controller';
@@ -590,11 +590,11 @@ class NcIdentificationController extends NonconformanceController {
                             this.getNcRecordInfo( data ).then( () => {
                                 //Can not save cutom element data without NCSN
                                 this.saveCustomElementsData();
+                                super.ncDataWasSaved ();
+                                if(this.domain.isShopFloorNc){
+                                    this.$scope.$emit('UPDATE_STEP_NC_STATUS');
+                                }
                             });
-                            super.ncDataWasSaved ();
-                            if(this.domain.isShopFloorNc){
-                                this.$scope.$emit('UPDATE_STEP_NC_STATUS');
-                            }
                         }
                     } );
             }
@@ -614,6 +614,7 @@ class NcIdentificationController extends NonconformanceController {
 
         return this.ncIdentificationService.getNcRecord( reqParams )
             .then( ncData => {
+                $log.info("getNcRecord: ", ncData);
                 if ( ncData.message ) {
                     this.warningMessage = ncData.message;
                     angular.element( '#warningMessNcIdent' ).modal( 'show' );

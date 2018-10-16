@@ -1,4 +1,4 @@
-// LINT_TAG 5D22A040FDD578A94AA7CA8E9CCEA4A444300B357267534B714AF32A1936CAD8
+// LINT_TAG C7939E8760432A445ECD78F1AE3831BB63922AD783B100CC4861BC275231DECB
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4108,6 +4108,58 @@ class DataService {
         return this.doPut("securityGroup/ncTypeRel/update", params);
     }
 
+    getSecGrpToAmTypeRelList( params ) {
+        return this.doPut("securityGroup/amTypeRel/list", params);
+    }
+
+    updateSecGrpToAmTypeRel( params ) {
+        return this.doPut("securityGroup/amTypeRel/update", params);
+    }
+
+    getSecGrpToCaTypeRelList( params ) {
+        return this.doPut("securityGroup/caTypeRel/list", params);
+    }
+
+    updateSecGrpToCaTypeRel( params ) {
+        return this.doPut("securityGroup/caTypeRel/update", params);
+    }
+
+    getSecGrpToChTypeRelList( params ) {
+        return this.doPut("securityGroup/chTypeRel/list", params);
+    }
+
+    updateSecGrpToChTypeRel( params ) {
+        return this.doPut("securityGroup/chTypeRel/update", params);
+    }
+
+    getSecGrpToDmTypeRelList( params ) {
+        return this.doPut("securityGroup/dmTypeRel/list", params);
+    }
+
+    updateSecGrpToDmTypeRel( params ) {
+        return this.doPut("securityGroup/dmTypeRel/update", params);
+    }
+
+    getSecGrpToSprTypeRelList( params ) {
+        return this.doPut("securityGroup/sprTypeRel/list", params);
+    }
+
+    updateSecGrpToSprTypeRel( params ) {
+        return this.doPut("securityGroup/sprTypeRel/update", params);
+    }
+
+    getSecGrpToDispRelList( params ) {
+        return this.doPut("securityGroup/dispRel/list", params);
+    }
+
+    updateSecGrpToDispTypeRel( params ) {
+        return this.doPut("securityGroup/dispRel/update", params);
+    }
+
+    getActiveTypeList( params ) {
+        return this.doPut("securityGroup/getAllActiveType", params);
+    }
+
     //Record Lock
     saveOrUpdateRecordLock(params) {
         return this.doPut("saveOrUpdateRecordLock", params);
@@ -4155,6 +4207,9 @@ class DataService {
         return this.doPut("cm/saveUpdateGeneralCustomerData", params);
     }
 
+   saveUpdateCustomerAddress(params) {
+        return this.doPut("cm/saveUpdateCustomerAddress", params);
+    }
     saveOrUpdateSecurityGroup(params) {
         return this.doPut("securityGroup/saveOrUpdate", params);
     }

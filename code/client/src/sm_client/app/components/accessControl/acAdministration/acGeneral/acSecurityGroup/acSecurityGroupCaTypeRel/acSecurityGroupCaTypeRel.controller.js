@@ -1,0 +1,442 @@
+// LINT_TAG 5EDF217305B79D15A538828C14765997C675C50BE1080B9E740F51010AB6606
+'use strict';
+import $log from 'hlog';
+import acSecurityGroupController from '../acSecurityGroup.controller';
+import GridController from '../../../../../grid/grid.controller';
+import { getGridInstance } from '../../../../../grid/grid.controller';
+
+class acSecurityGroupCaTypeRelController extends acSecurityGroupController {
+    constructor(acSecurityGroupCaTypeRelService, dataService, $state, acsecuritygroupdomain, $stateParams, $q, $scope, $timeout, $compile) {
+        super('acSecurityGroupCaTypeRel', dataService, acsecuritygroupdomain, acSecurityGroupCaTypeRelService, $state, $stateParams, $q, $scope, $timeout);
+        this.dataService = dataService;
+        this.scope = $scope;
+        this.$compile = $compile;
+        this.domain = acsecuritygroupdomain;
+        this.acSecurityGroupCaTypeRelService = acSecurityGroupCaTypeRelService;
+        this.userData = this.dataService.getUser().getUserData();
+
+        this.secGrpToCaTypeRelationGridData = [];
+        this.gridDataCopyBeforeInserting = [];
+        this.oldRecord = {};
+        this.gridListContainer = 'gridListContainer';
+        this.gridListConfig = this.getListGridConfigs();
+
+        if (this.domain.currentSelectedRecord) {
+            this.loadSecGrpToCaTypeRelationGridData();
+        }
+        this.caTypeList = [];
+        this.getCaTypeList();
+        this.relationDataEdited = false;
+        this.relationNewRecord = false;
+        this.disableDeleteButton = false;
+        this.multiSelectFindForm = false;
+        this.newRec = 0;
+        this.continueModel = [];
+
+        if (!this.vari) {
+            this.initLanguage($timeout);
+        }
+
+
+        var self = this;
+        $scope.$on('RECORD_CHANGED', function (event, arg) {
+            if (self.domain.currentSelectedRecord) {
+                self.loadSecGrpToCaTypeRelationGridData();
+            }
+            self.relationDataEdited = false;
+        });
+        
+        $scope.$on( 'SAVE_DATA', function ( event, arg ) {
+            if(self.domain.currentSelectedRecord.securityGroup) {
+                self.saveSecurityGroup(self.domain.currentSelectedRecord);
+            } else {
+                self.scope.$emit("SET_WARNING_MESS",self.vari[0].ENTER_SECURITY_GROUP);
+                angular.element('#warningMess').modal('show');
+            }
+        } );
+
+        $scope.$on('$stateChangeStart', function (event, toState, toParams, fromState, fromParams) {
+            if (self.relationDataEdited) {
+                event.preventDefault();
+                self.warningMessage = self.vari[0].SAVE_DATA_WARNING;
+                angular.element('#secGrpToCaTypeRelWarningModal').modal('show');
+            }
+        });
+    }
+
+    loadSecGrpToCaTypeRelationGridData() {
+        let params = {
+            businessUnit: this.userData.businessUnit,
+            securityGroup: this.domain.currentSelectedRecord.securityGroup,
+        }
+        this.dataService.getSecGrpToCaTypeRelList(params)
+            .then(data => {
+                $log.info('secGrpToCaTypeRelationGridData: ', data);
+                if (data.data.message) {
+                    this.warningMessage = data.data.message;
+                    angular.element('#secGrpToCaTypeRelWarningModal').modal('show');
+                }
+                else {
+                    if (data.data.securityGrpToCaTypeRelList) {
+                        this.secGrpToCaTypeRelationGridData = data.data.securityGrpToCaTypeRelList;
+                    } else {
+                        this.secGrpToCaTypeRelationGridData = [];
+                    }
+                    this.gridDataCopyBeforeInserting = angular.copy(this.secGrpToCaTypeRelationGridData)
+                    getGridInstance(this.gridListContainer).refresh();
+                }
+            });
+    }
+
+    addSecurityGroupRelation() {
+        this.relationDataEdited = true;
+        this.relationNewRecord = true;
+        let params = {
+            securityGroup: this.domain.currentSelectedRecord.securityGroup,
+            businessUnit: this.userData.businessUnit,
+            denyCreate: "T",
+            denyViewEdit: "F",
+            allowCreate: "F",
+            allowEdit: "F",
+            allowView: "F",
+            allowClose: "F",
+            gsecToCaTypePk: 0
+        }
+        this.secGrpToCaTypeRelationGridData.push(params);
+        this.selectedRelationIndex = this.secGrpToCaTypeRelationGridData.length - 1;
+        this.selectedRelation = this.secGrpToCaTypeRelationGridData[this.selectedRelationIndex];
+        this.newRec = this.selectedRelationIndex;
+        let dataGrid = getGridInstance(this.gridListContainer);
+        dataGrid.selectRowsByIndexes(this.selectedRelationIndex);
+    }
+
+    deleteSecurityGroupRelation() {
+        this.warningMessage = this.vari[0].DELETE_REC_YES_NO;
+        angular.element('#yesNoSecurityGrpRelWarningModal').modal('show');
+    }
+
+    modelClickYes() {
+        this.deleteRelation();
+    }
+
+    deleteRelation() {
+        let params = {
+            "secGrpToCaTypeRelList": [],
+            "securityGroup": this.domain.currentSelectedRecord.securityGroup,
+            "businessUnit" : this.userData.businessUnit,
+            "isDeleting" : true
+        };
+        params.secGrpToCaTypeRelList.push(this.selectedRelation);
+        this.dataService.updateSecGrpToCaTypeRel(params).then(data => {
+            if (data.data.message) {
+                this.warningMessage = data.data.message;
+                angular.element('#secGrpToCaTypeRelWarningModal').modal('show');
+            } else {
+                this.secGrpToCaTypeRelationGridData.splice(this.selectedRelationIndex, 1);
+                if (this.secGrpToCaTypeRelationGridData.length > 0) {
+                    if (this.selectedRelationIndex == 0) {
+                        this.selectedRelation = this.secGrpToCaTypeRelationGridData[this.selectedRelationIndex];
+                    } else {
+                        this.selectedRelationIndex--;
+                        this.newRec = this.selectedRelationIndex;
+                        this.selectedRelation = this.secGrpToCaTypeRelationGridData[this.selectedRelationIndex];
+                    }
+                    let dataGrid = getGridInstance(this.gridListContainer);
+                    dataGrid.selectRows(this.selectedRelation, false);
+                }
+                this.secGrpToCaTypeRelationGridData = data.data.securityGrpToCaTypeRelList;
+                getGridInstance(this.gridListContainer).refresh();
+            }
+        });
+    }
+
+    saveSecurityGroupRelation() {
+        let data = [];
+        let param = angular.copy(this.selectedRelation);
+        data.push(param);
+        if (!this.multiSelectFindForm) {
+            this.saveSecGrpToCaTypeRel(data);
+        }
+    }
+
+    rowCancelChanges() {
+        if (this.selectedRelation.gsecToCaTypePk == 0) {
+            this.secGrpToCaTypeRelationGridData.splice(this.selectedRelationIndex, 1);
+            if (this.secGrpToCaTypeRelationGridData.length > 0) {
+                if (this.selectedRelationIndex == 0) {
+                    this.selectedRelation = this.secGrpToCaTypeRelationGridData[this.selectedRelationIndex];
+                } else {
+                    this.selectedRelationIndex--;
+                    this.newRec = this.selectedRelationIndex;
+                    this.selectedRelation = this.secGrpToCaTypeRelationGridData[this.selectedRelationIndex];
+                }
+                let dataGrid = getGridInstance(this.gridListContainer);
+                dataGrid.selectRows(this.selectedRelation, false);
+            }
+        } else {
+            this.selectedRelation = this.selectedRelationCopy;
+            this.secGrpToCaTypeRelationGridData[this.selectedRelationIndex] = this.selectedRelationCopy;
+        }
+
+        this.relationDataEdited = false;
+        this.relationNewRecord = false;
+    }
+
+    getListGridConfigs() {
+        var self = this;
+        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
+        gridConfig.columns = self.acSecurityGroupCaTypeRelService.getListGridColumns(this.vari[0], this.userData);
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+        gridConfig.editing = {
+            "mode": 'cell',
+            "allowUpdating": true,
+        };
+        gridConfig.onContentReady = (e) => {
+            $log.info('onContentReady', e);
+            var keys = e.component.getSelectedRowKeys();
+            if (keys.length == 0 && !self.newRec) {
+                e.component.selectRowsByIndexes(0);
+                self.selectedRelationIndex = 0;
+                self.selectedRelation = self.secGrpToCaTypeRelationGridData[self.selectedRelationIndex];
+            } else {
+                e.component.selectRowsByIndexes(self.newRec);
+            }
+        };
+        gridConfig.onSelectionChanged = (e) => {
+            $log.info('onSelectionChanged', e);
+            if (self.relationDataEdited == false) {
+                self.selectedRelationIndex = self.secGrpToCaTypeRelationGridData.indexOf(e.selectedRowsData[0]);
+                self.selectedRelation = self.secGrpToCaTypeRelationGridData[self.selectedRelationIndex];
+            } else {
+                e.component.selectRowsByIndexes(self.selectedRelationIndex);
+            }
+            if ((e.selectedRowsData.length > 0) && (e.selectedRowsData[0].businessUnit != self.userData.businessUnit)) {
+                self.disableDeleteButton = true;
+            } else {
+                self.disableDeleteButton = false;
+            }
+
+        };
+        gridConfig.onRowClick = (e) => {
+            $log.info('onRowClick', e);
+        };
+
+        gridConfig.onCellClick = (e) => {
+            if (e.data && e.data.businessUnit != self.userData.businessUnit) {
+                self.disableDeleteButton = true;
+                e.component.columnOption("caType", "allowEditing", false);
+            } else {
+                self.disableDeleteButton = false;
+                e.component.columnOption("caType", "allowEditing", true);
+            }
+            if (self.relationDataEdited == false) {
+                self.newRec = self.secGrpToCaTypeRelationGridData.indexOf(e.data);
+                e.component.selectRowsByIndexes(self.newRec);
+            } else {
+                e.cancel = true;
+            }
+            self.selectedRelationCopy = angular.copy(self.selectedRelation);
+
+        }
+
+        gridConfig.onEditingStart = (e) => {
+            $log.info('onEditingStart', e);
+            var index = self.secGrpToCaTypeRelationGridData.indexOf(e.data);
+            if (index != self.selectedRelationIndex) {
+                if(e.column.dataField == 'allowCreate' || e.column.dataField == 'allowEdit' || e.column.dataField == 'allowView' || e.column.dataField == 'allowClose'){
+                    e.cancel = true;
+                }
+                if(self.relationDataEdited == true) {
+                    e.cancel = true;
+                }
+            } else if(index == self.selectedRelationIndex){
+                self.oldRecord.gsecToCaTypePk = e.data.gsecToCaTypePk;
+            }
+            // self.gridDataCopyBeforeInserting = angular.copy(self.secGrpToCaTypeRelationGridData);
+        };
+
+        gridConfig.onEditorPreparing = ( e ) => {
+            $log.info( 'onEditorPreparing', e );
+            self.selectedRelationIndex = e.row.rowIndex;
+            self.selectedRow = self.secGrpToCaTypeRelationGridData[self.selectedRelationIndex];
+            // e.component.selectRowsByIndexes( this.selectedRelationIndex );
+
+            if ( e.dataField == "caType" ) {
+                e.editorOptions.onValueChanged = function ( args ) {
+                    $log.info( 'onValueChanged', args );
+                    e.row.data.caType = args.value;
+                    self.dataModified(true, true);
+                    self.updateDesc(e.row.data);
+                };
+            }
+            if ( e.dataField == "allowCreate" ) {
+                e.editorOptions.onValueChanged = function ( args ) {
+                    $log.info( 'onValueChanged', args );
+                    e.row.data.allowCreate = args.value == true ? 'T' : 'F';
+                    self.dataModified(true, false);
+                };
+            }
+            if ( e.dataField == "allowEdit" ) {
+                e.editorOptions.onValueChanged = function ( args ) {
+                    $log.info( 'onValueChanged', args );
+                    e.row.data.allowEdit = args.value == true ? 'T' : 'F';
+                    self.dataModified(true, false);
+                };
+            }
+            if ( e.dataField == "allowView" ) {
+                e.editorOptions.onValueChanged = function ( args ) {
+                    $log.info( 'onValueChanged', args );
+                    e.row.data.allowView = args.value == true ? 'T' : 'F';
+                    self.dataModified(true, false);
+                };
+            }
+            if ( e.dataField == "allowClose" ) {
+                e.editorOptions.onValueChanged = function ( args ) {
+                    $log.info( 'onValueChanged', args );
+                    e.row.data.allowClose = args.value == true ? 'T' : 'F';
+                    self.dataModified(true, false);
+                };
+            }
+        };
+
+        let superCustomizeColumns = gridConfig.customizeColumns;
+        gridConfig.customizeColumns = (columns, refreshColumnOnly) => {
+            superCustomizeColumns(columns);
+            if (refreshColumnOnly) {
+                return;
+            }
+            $.each( columns, function ( index, col ) {
+                if(col.dataField === 'caType'){
+                    col.lookup = {
+                        "dataSource": self.caTypeList,
+                        "valueExpr": 'type',
+                        "displayExpr": 'type'
+                    };
+                }
+            } );
+        };
+
+        return gridConfig;
+    }
+
+    dataModified(edited, newRecord) {
+        this.relationDataEdited = edited;
+        this.relationNewRecord = newRecord;
+    }
+
+    updateDesc(row){
+        for(var i = 0; i < this.caTypeList.length ; i++){
+            if(row.caType == this.caTypeList[i].type){
+                row.caTypeDesc = this.caTypeList[i].typeDesc;
+                break;
+            }else{
+                row.caTypeDesc = "";
+            }
+        }
+    }
+
+    saveSecGrpToCaTypeRel(data) {
+        this.newRec = this.selectedRelationIndex;
+
+        let params = {
+            "secGrpToCaTypeRelList": [],
+            "securityGroup": null,
+            "businessUnit": this.userData.businessUnit
+        };
+        for (var i = 0; i < data.length; i++) {
+            if(data[i].caType){
+                var exists = false;
+                for (var j = 0; j < this.gridDataCopyBeforeInserting.length; j++) {
+                    exists = false;
+    
+                    if (this.gridDataCopyBeforeInserting[j].caType && (this.gridDataCopyBeforeInserting[j].caType == data[i].caType) && this.relationNewRecord) {
+                        exists = true;
+                        break;
+                    }
+    
+                }
+                if (!exists) {
+                    let secGrpToCaTypeRel = angular.copy(data[i]);
+                    secGrpToCaTypeRel.gsecToCaTypePk = this.oldRecord.gsecToCaTypePk ? this.oldRecord.gsecToCaTypePk : 0;
+                    secGrpToCaTypeRel.whoModified = this.userData.loginId;
+                    secGrpToCaTypeRel.dateModified = this.getCurrentDate();
+                    params.secGrpToCaTypeRelList.push(secGrpToCaTypeRel);
+                    params.isDeleting = false;
+                } else {
+                    this.warningMessage = this.vari[0].DUPLICATE_CA_TYPE_REL_EXIST
+                    angular.element('#secGrpToCaTypeRelWarningModal').modal('show');
+                    if (data[i].gsecToCaTypePk == 0) {
+                        this.setParamOnError();    
+                    } else {
+                        this.multiSelectFindForm = false;
+                    }
+    
+                }
+                params.securityGroup = this.domain.currentSelectedRecord.securityGroup;
+
+            }else{
+                this.warningMessage = this.vari[0].ENTER_VALID_CA_TYPE;
+                angular.element('#secGrpToCaTypeRelWarningModal').modal('show');
+                exists = true;
+                this.setParamOnError();
+            }
+        }
+        if (!exists) {
+            this.dataService.updateSecGrpToCaTypeRel(params).then(result => {
+                if (result.data.message) {
+                    if (result.data.message == "ENTER_VALID_CA_TYPE") {
+                        this.warningMessage = this.vari[0].ENTER_VALID_CA_TYPE;
+                        angular.element('#secGrpToCaTypeRelWarningModal').modal('show');
+                        if (this.oldRecord.gsecToCaTypePk != 0) {
+                            this.loadSecGrpToCaTypeRelationGridData();
+                        }
+                    } else {
+                        this.warningMessage = result.data.message;
+                        angular.element('#secGrpToCaTypeRelWarningModal').modal('show');
+                    }
+
+                } else {
+                    if (this.multiSelectFindForm) {
+                        this.multiSelectFindForm = false;
+                    }
+                    this.relationDataEdited = false;
+                    this.relationNewRecord = false;
+                    this.secGrpToCaTypeRelationGridData = result.data.securityGrpToCaTypeRelList;
+                    this.gridDataCopyBeforeInserting = angular.copy(this.secGrpToCaTypeRelationGridData)
+                    getGridInstance(this.gridListContainer).refresh();
+                }
+            });
+        }
+    }
+
+    getCaTypeList(){ 
+        let params = {
+            typeIdentifier: "CaType",   //Must be same as class name in java domain
+            businessUnit: this.userData.businessUnit
+        }
+        this.dataService.getActiveTypeList(params)
+            .then( result => {
+                $log.info( 'Received: ', result );
+                if ( result.data.message ) {
+                    this.warningMessage = result.data.message;
+                    angular.element('#secGrpToCaTypeRelWarningModal').modal('show');
+                } else {
+                    this.caTypeList = result.data.objectList;
+                }
+            } );
+    }
+
+    setParamOnError(){
+        this.relationDataEdited = true;
+        this.relationNewRecord = true;
+    }
+
+    getCurrentDate() {
+        let currentDate = new Date();
+        currentDate = this.dateToFrmtDate(currentDate);
+        return currentDate;
+    }
+}
+
+export default acSecurityGroupCaTypeRelController;
