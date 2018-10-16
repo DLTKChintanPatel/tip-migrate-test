@@ -2338,7 +2338,6 @@ RECEIVER_NUMBER = Receiver Number
 RECEIVER_QTY_MUST_BE_GREATER_THAN_ZERO_AND_LESS_THAN_OR_EQUAL_TO_RECEIVER_LOT_QTY = Receiver Qty must be greater than Zero(0) and less than or equal to receiver Lot Qty.
 RECEIVER_QUANTITY_TO_NONCONFORMANCE = Receiver Quantity to Nonconformance
 RECEIVER_REQUIRED = Please enter a valid Receiver Number before continuing
-RECEIVER_REQUIRED = Please enter a valid Receiver Number before continuing
 RECEIVER_WO_COST = Receiver/Work Order Cost
 RECEIVE_DOCUMENT_ASSIGNMENT_EMAILS_FROM_MODULE = Receive Document Assignment Emails from Module
 RECEIVE_NUMBER = Receive Number
