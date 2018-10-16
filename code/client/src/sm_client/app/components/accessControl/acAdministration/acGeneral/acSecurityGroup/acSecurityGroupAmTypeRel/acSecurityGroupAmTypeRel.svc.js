@@ -1,4 +1,4 @@
-// LINT_TAG 7638765A25EFC1EC3A53125AE82B3A7B64BE033C3FB116D176058794BFB3D10D
+// LINT_TAG 4B8579C5776C1F1121A28F0FBA84FF2B2F1C8945461765748476B15AFB8840B8
 'use strict';
 import $log from 'hlog';
 
@@ -61,21 +61,6 @@ class acSecurityGroupAmTypeRelService {
                 "dataType": 'boolean',
                 calculateCellValue: function (data) {
                     let cellvalue = (data.allowView == 'T' || data.allowView == true) ? true : false;
-                    return cellvalue;
-                },
-                setCellValue: function (rowData, value) {
-                    var newValue = (value == true ? 'T' : 'F');
-                    this.defaultSetCellValue(rowData, newValue);
-                }
-            },
-            {
-                "alignment":    'center',
-                "dataField":    'allowClose',
-                "caption":      lang.ALLOW_ABILITY_TO_CLOSE,
-                "allowEditing": true,
-                "dataType": 'boolean',
-                calculateCellValue: function (data) {
-                    let cellvalue = (data.allowClose == 'T' || data.allowClose == true) ? true : false;
                     return cellvalue;
                 },
                 setCellValue: function (rowData, value) {
