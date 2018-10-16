@@ -1,4 +1,4 @@
-// LINT_TAG 4E0DFFE1AEC49307973D9037F959951EFA904109B5396F69C2EC16BC812EC4B2
+// LINT_TAG 3923C1E432CE91BE2EBAC3C67652A719ED829BF464D71B60BCFDB596B2450E67
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -2688,11 +2688,8 @@ public class NonconformanceService {
 
         List<GProcessCodes> ncProcessCodes = gProcessCodesDAO.getProcessCodesForNc(businessUnits);
         List<GCauseCodes> ncCauseCodes = gCauseCodesDAO.getCauseCodesForNc(businessUnits, ncResponse.getNcTypeObject().getTypeCode(), ncResponse.getNcTypeObject().getUseCcToTypeRel());
-        if(ncResponse.getNcTypeObject().getUseDefToTypRel().equals("T")){
-            ncDefectCodes = defectCodesDAO.getDefectCodesForNc(businessUnits, ncResponse.getNcTypeObject().getTypeCode(), ncResponse.getNcTypeObject().getUseDefToTypRel());
-        }
-        else if(!ncResponse.getNcTypeObject().getUseDefectLocRel().equals("T") && !ncResponse.getNcTypeObject().getUseProcessToDefect().equals("T")){
-             ncDefectCodes = defectCodesDAO.getDefectCodesForNc(businessUnits, ncResponse.getNcTypeObject().getTypeCode(), "F");
+        if(!ncResponse.getNcTypeObject().getUseDefectLocRel().equals("T") && !ncResponse.getNcTypeObject().getUseProcessToDefect().equals("T")){
+            ncDefectCodes = defectCodesDAO.getDefectCodesForNc(businessUnits, ncResponse.getNcTypeObject().getTypeCode(), "T");
         }
         List<GDefectLocation> ncDefectLocations =  defectLocationDAO.getDefectLocations("NC", businessUnits);
         List<NcTaskCode> ncTaskCodeList = nonconformanceTaskDAO.getNcTaskCodes(businessUnits);

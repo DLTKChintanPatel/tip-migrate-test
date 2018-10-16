@@ -1,4 +1,4 @@
-// LINT_TAG CE5A9187E6514D3BF4711098CC9E4B58BC69EC5F22718932E9351C108008DD60
+// LINT_TAG 397A358D7F583F2267DB6C0B27BFAA3C8F60F97E98E2EABB64719D0E7C77849F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -71,21 +71,32 @@ public class DefectCodesDAO {
         return (GDefectCodes) cr.uniqueResult();
     }
     
-    public List<GDefectCodes> getDefectCodesForNc(List<String> businessUnits, String ncType, String useNcToDef){
+    public List<GDefectCodes> getDefectCodesForNc(List<String> businessUnits, String ncType, String useRelation){
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GDefectCodes.class);
-        if(useNcToDef.equalsIgnoreCase("T")){
-            DetachedCriteria detachedCr = DetachedCriteria.forClass(NcTypDefCdRel.class);
-            detachedCr.add(Restrictions.in("businessUnit", businessUnits));
-            detachedCr.add(Restrictions.eq("ncType", ncType));
-            detachedCr.setProjection(Projections.projectionList().add(Projections.groupProperty("defectCode")));
-            cr.add(Subqueries.propertyIn("defectCode", detachedCr));
-        }
         cr.add(Restrictions.in("businessUnit", businessUnits));
         cr.add(Restrictions.eq("appliesToNc","T"));
         cr.add(Restrictions.eq("RStatus", "A"));
         List<GDefectCodes> defectCodeForNc = cr.list();   
-        return defectCodeForNc;
+        Criteria relationCr = session.createCriteria(NcTypDefCdRel.class);
+        relationCr.add(Restrictions.in("businessUnit", businessUnits));
+        relationCr.add(Restrictions.eq("ncType", ncType));
+        List<NcTypDefCdRel> defectCodesForRelation = relationCr.list();
+        if(defectCodesForRelation.isEmpty() || !("T".equals(useRelation))) {
+            return defectCodeForNc;
+        } else {
+            List<GDefectCodes> selectedDefectCodes = new ArrayList<>();
+            for (NcTypDefCdRel relationDefectCode : defectCodesForRelation) {
+                for (GDefectCodes defectCode : defectCodeForNc) {
+                    if (defectCode.getDefectCode() != null && relationDefectCode.getDefectCode() != null
+                            && defectCode.getDefectCode().equals(relationDefectCode.getDefectCode())) {
+                        selectedDefectCodes.add(defectCode);
+                        break;
+                    }
+                }
+            }
+            return selectedDefectCodes;
+        }
     }
     
     public List<GDefectCodes> getDefectCodesBasedOnProcCodeForNc(List<String> businessUnits, String processCode){
