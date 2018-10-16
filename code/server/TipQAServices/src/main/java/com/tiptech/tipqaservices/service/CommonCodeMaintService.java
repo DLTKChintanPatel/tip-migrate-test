@@ -1,4 +1,4 @@
-// LINT_TAG 471837D31CC65D673BC54F92DEE17E86A80F35B46D793541B693F7AFE83BD1EF
+// LINT_TAG 5B85DB74A129AC495BD2E400BC7E081C34566D1C7D5F33BF8DF7316707730D14
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -70,6 +70,8 @@ import com.tiptech.tipqadatamodel.dto.ComplaintCodeUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CorrectiveActionCodeUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CustomerMasterQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CustomerMasterQueryResponseDTO;
+import com.tiptech.tipqadatamodel.dto.CustomerMasterSaveAddressRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CustomerMasterSaveAddressResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CustomerMasterSaveGeneralRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CustomerMasterSaveGeneralResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CustomerSitesRequestDTO;
@@ -698,7 +700,7 @@ public class CommonCodeMaintService {
         CustomerMasterQueryResponseDTO response = new CustomerMasterQueryResponseDTO();
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         
-        List<GCustomer> customerList = customerDAO.getCustomerNumber(request, businessUnitList);
+        List<GCustomer> customerList = customerDAO.getCustomerInfo(request, businessUnitList);
         response.setCustomerMasterQueryList(customerList);
         
         return response;
@@ -708,7 +710,7 @@ public class CommonCodeMaintService {
         CustomerSitesResponseDTO response = new CustomerSitesResponseDTO();
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         
-        GCustomerSites customerSitesList = customerDAO.getCustomerSites(request, businessUnitList);
+        List<GCustomerSites> customerSitesList = customerDAO.getCustomerSites(request, businessUnitList);
         response.setCustomerSitesData(customerSitesList);
         
         return response;
@@ -769,6 +771,14 @@ public class CommonCodeMaintService {
         customerDAO.saveGeneralCustomerData(request.getgCustomer());
         GCustomer customerData = customerDAO.getGeneralCustomerData(request.getgCustomer());
         response.setgCustomer(customerData);
+        
+        return response;
+    }
+    
+    public CustomerMasterSaveAddressResponseDTO saveUpdateCustomerAddress(CustomerMasterSaveAddressRequestDTO request) {
+        CustomerMasterSaveAddressResponseDTO response = new CustomerMasterSaveAddressResponseDTO();
+        
+        customerDAO.saveAddressCustomerData(request.getgCustomerSites());
         
         return response;
     }
