@@ -1,4 +1,4 @@
-// LINT_TAG C4E87B1A29064491099840A5068B7616927B1E70BE5EAEE17057B7AA02BA9DDC
+// LINT_TAG 7A647D3108B42BCBA2656EB5C3A77DC9E16E1AC6865A1A13310E76ECF7AD43B3
 'use strict';
 import $log from 'hlog';
 import WarehouseController from '../warehouse.controller'
@@ -150,6 +150,10 @@ class WarehouseFormViewController extends WarehouseController {
             this.record[this.currentLocationCodeModel] = selectedRows[0].locateCode;
         }
         angular.element('#locationQuery').modal('hide');
+    }
+
+    isReadOnly() {
+        return this.readOnly || this.domain.currentSelectedRecord.rstatus == 'I';
     }
 }
 
