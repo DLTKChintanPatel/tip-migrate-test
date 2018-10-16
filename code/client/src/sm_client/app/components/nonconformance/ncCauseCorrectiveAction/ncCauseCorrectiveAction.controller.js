@@ -1,4 +1,4 @@
-// LINT_TAG C31AD98D97FC3E0BC0E98925CA09CA0915B93A76F7755D2CAF6DD055F267DDF9
+// LINT_TAG 5DDA50768A1EEB6DEB53313ECA9548AE80EE60849C17D7703EACBC00D8D3B86
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -299,7 +299,9 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
     loadNcDomainData () {
         this.bindDataToScreen();
         if ( this.ncRecord && this.ncRecord.ncsn > 0 ) {
-            super.lockNc( this.ncRecord.ncsn );
+            if(!this.getIsStatusViewOnly()) {
+                super.lockNc( this.ncRecord.ncsn );
+            }
         }
     }
 
@@ -613,6 +615,11 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
     setIsStatusViewOnly ( disabled ) {
         this.isStatusViewOnly = disabled;
         this.domain.setProcessEnabled( !disabled );
+        if(this.isStatusViewOnly) {
+            if(this.ncRecord && this.ncRecord.ncsn > 0) {
+                super.unlockNc(this.ncRecord.ncsn);
+            }
+        }
     }
 
     getIsStatusViewOnly () {

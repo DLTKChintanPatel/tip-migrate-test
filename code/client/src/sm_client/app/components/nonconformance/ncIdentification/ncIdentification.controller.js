@@ -1,4 +1,4 @@
-// LINT_TAG 9850B8772D1CAA527DE0CA9F6B686A0C7446D8469F2CDA25C33D2E87AE60DFAD
+// LINT_TAG 2D3322CA25ADC2506F3F04A1781A6F9F1576CF72FB79669D5837634942845BF
 'use strict';
 import $log from 'hlog';
 import { openAlternatePartFindForm } from '../../common/alternatePartFindForm/alternatePartFindForm.controller';
@@ -702,6 +702,11 @@ class NcIdentificationController extends NonconformanceController {
 
     setIsStatusViewOnly ( disabled ) {
         this.isStatusViewOnly = disabled;
+        if(this.isStatusViewOnly) {
+            if(this.ncRecord && this.ncRecord.ncsn > 0) {
+                super.unlockNc(this.ncRecord.ncsn);
+            }
+        }
     }
 
     getIsStatusViewOnly () {
@@ -2556,7 +2561,9 @@ class NcIdentificationController extends NonconformanceController {
     loadNcIdentificationData () {
         this.bindDataToScreen();
         if ( this.ncRecord && this.ncRecord.ncsn > 0 ) {
-            super.lockNc( this.ncRecord.ncsn );
+            if(!this.getIsStatusViewOnly()) {
+                super.lockNc( this.ncRecord.ncsn );
+            }
         }
     }
 
