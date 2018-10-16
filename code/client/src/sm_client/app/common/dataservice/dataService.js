@@ -1,4 +1,4 @@
-// LINT_TAG 723235C64B1B09A48030E0E1714DFD89C881FA61A6698A594F09A0C0817FD086
+// LINT_TAG B3D4A0ABFDFD5047D52B8CBF88255EBAD19E0A2B4F3765A5C87CE8108AB6EE0E
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4098,6 +4098,14 @@ class DataService {
 
     updateSecGrpToApprRel( params ) {
         return this.doPut("securityGroup/apprGrpRel/update", params);
+    }
+
+    getSecGrpToNcTypeRelList( params ) {
+        return this.doPut("securityGroup/ncTypeRel/list", params);
+    }
+
+    updateSecGrpToNcTypeRel( params ) {
+        return this.doPut("securityGroup/ncTypeRel/update", params);
     }
 
     //Record Lock
