@@ -239,6 +239,22 @@ class ncDiscrepancyController extends NonconformanceController {
         }
     }
 
+    limitByNCQty() {
+        let limit = this.ncRecord.ncQtyNc;
+        if ( this.ncLineItem.lineQty > limit) {
+            this.ncLineItem.lineQty = limit;
+        }
+        if ( isNaN(this.ncLineItem.lineQty) || this.ncLineItem.lineQty < 0 ) {
+            this.ncLineItem.lineQty = null;
+        }
+        if ( this.ncLineItem.defectQty > limit) {
+            this.ncLineItem.defectQty = limit;
+        }
+        if ( isNaN(this.ncLineItem.defectQty) || this.ncLineItem.defectQty < 0 ) {
+            this.ncLineItem.defectQty = null;
+        }
+    }
+
     initAttachmentBars () {
         this.discrepancyAttachSettings = {
             "isViewOnly":          false,
@@ -341,7 +357,9 @@ class ncDiscrepancyController extends NonconformanceController {
                 "isReadOnly":     true,
                 "dataSourceName": "ncLineItem",
                 "bindValue":      "lineQty",
-                "drawRedBorder":  false
+                "drawRedBorder":  false,
+                "numMinValue": 0,
+                "ngBlurEventName": "limitByNCQty",
             },
             {
                 "id":                "defectQty",
@@ -357,7 +375,9 @@ class ncDiscrepancyController extends NonconformanceController {
                 "isRequiredIconVisible":    true,
                 "isLookupIconVisible":      false,
                 "isNullIconVisible":        false,
-                "isValidationIconVisible":  false
+                "isValidationIconVisible":  false,
+                "numMinValue": 0,
+                "ngBlurEventName": "limitByNCQty"
             },
             {
                 "id":                "disposition",

@@ -1449,6 +1449,19 @@ class NcIdentificationController extends NonconformanceController {
         }
     }
 
+    nullIfNotPos(num) {
+        if (isNaN(num) || num < 0) {
+            return null;
+        }
+        return num;
+    }
+
+    positiveValue() {
+        this.ncRecord.ncLotQty = this.nullIfNotPos(this.ncRecord.ncLotQty);
+        this.ncRecord.ncQtyInsp = this.nullIfNotPos(this.ncRecord.ncQtyInsp);
+        this.ncRecord.ncQtyNc = this.nullIfNotPos(this.ncRecord.ncQtyNc);
+    }
+
     poModified () {
         if ( this.ncRecord.ncPo == "" ) {
             this.ncRecord.ncPn = "";
@@ -1819,7 +1832,9 @@ class NcIdentificationController extends NonconformanceController {
             "isRequiredIconVisible":    false,
             "isLookupIconVisible":      false,
             "isNullIconVisible":        false,
-            "isValidationIconVisible":  false
+            "isValidationIconVisible":  false,
+            "numMinValue": 0,
+            "ngBlurEventName": "positiveValue"
         },
         {
             "id":                "ncQtyInsp",
@@ -1835,7 +1850,9 @@ class NcIdentificationController extends NonconformanceController {
             "isRequiredIconVisible":    true,
             "isLookupIconVisible":      false,
             "isNullIconVisible":        false,
-            "isValidationIconVisible":  false
+            "isValidationIconVisible":  false,
+            "numMinValue": 0,
+            "ngBlurEventName": "positiveValue"
         },
         {
             "id":                "ncQtyNc",
@@ -1851,7 +1868,9 @@ class NcIdentificationController extends NonconformanceController {
             "isRequiredIconVisible":    false,
             "isLookupIconVisible":      false,
             "isNullIconVisible":        false,
-            "isValidationIconVisible":  false
+            "isValidationIconVisible":  false,
+            "numMinValue": 0,
+            "ngBlurEventName": "positiveValue"
         },
         {
             "id":                "ncPnCost",
