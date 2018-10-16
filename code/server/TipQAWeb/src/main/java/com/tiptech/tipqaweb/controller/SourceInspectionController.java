@@ -1,4 +1,4 @@
-// LINT_TAG 62AADC662CC2FFF1534D8C6A542E1E5135F8DBD66FF43D490A5AC2C9D5D54ECB
+// LINT_TAG A9B939A30E45B06F545D8C71BB33DFFFCD3079E07B86B3100E79636BE8AF14D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,6 +6,8 @@
  */
 package com.tiptech.tipqaweb.controller;
 
+import com.tiptech.tipqadatamodel.dto.PoClauseDetailRequestDTO;
+import com.tiptech.tipqadatamodel.dto.PoClauseDetailResponseDTO;
 import com.tiptech.tipqadatamodel.dto.pwAdminRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
@@ -40,6 +42,7 @@ import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.RestController;
 import com.tiptech.tipqaservices.dto.UserLoginRequestDTO;
+import com.tiptech.tipqaservices.service.ReceivingInspectionService;
 import com.tiptech.tipqaservices.service.RecordLockingService;
 import com.tiptech.tipqaservices.service.SourceInspectionReportService;
 import com.tiptech.tipqaservices.service.UserService;
@@ -72,6 +75,9 @@ public class SourceInspectionController {
 
     @Autowired
     private RecordLockingService recordLockingService;
+
+    @Autowired
+    private ReceivingInspectionService receivingInspectionService;
 
     final static Logger logger = LogManager.getLogger(SourceInspectionController.class);
 
@@ -344,6 +350,23 @@ public class SourceInspectionController {
             }
         } catch (Exception e) {
             response = new SiPwAdminResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    //Receiving Inspection
+
+    @RequestMapping(value = "/Si/getPoClauseDetailList", method = RequestMethod.PUT)
+    public @ResponseBody PoClauseDetailResponseDTO getPoClauseDetailList(@RequestBody PoClauseDetailRequestDTO req) {
+        PoClauseDetailResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = receivingInspectionService.getPoClauseDetailList(req);
+            }
+        } catch (Exception e) {
+            response = new PoClauseDetailResponseDTO();
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
         }

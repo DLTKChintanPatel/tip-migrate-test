@@ -1,3 +1,4 @@
+// LINT_TAG 7FBBD88CAEC18ECF858D991F0609C2A4EA9B2B38C7067FDF286C4DFF83E9B351
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,12 +7,16 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import static com.tiptech.tipqadatamodel.dao.InspectionDAO.logger;
+import com.tiptech.tipqadatamodel.domain.GClauseCode;
 import com.tiptech.tipqadatamodel.domain.RiNumResult;
+import com.tiptech.tipqadatamodel.domain.RiPoLineItem;
 import com.tiptech.tipqadatamodel.domain.RiRecord;
 import com.tiptech.tipqadatamodel.domain.RiRecordAudit;
 import com.tiptech.tipqadatamodel.domain.RiSrcResult;
 import com.tiptech.tipqadatamodel.domain.RiSrcResultAudit;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
+import com.tiptech.tipqadatamodel.dto.PoClauseDetailDTO;
+import com.tiptech.tipqadatamodel.dto.PoClauseDetailRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ReceiverQueryResponseDTO;
 import com.tiptech.tipqadatamodel.enums.RecordStatus;
 import java.math.BigDecimal;
@@ -21,6 +26,7 @@ import java.util.Collection;
 import java.util.Date;
 import java.util.List;
 import static java.util.Objects.isNull;
+import java.util.stream.Collectors;
 import org.apache.commons.beanutils.BeanUtils;
 import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
@@ -478,6 +484,62 @@ public class ReceivingDAO extends BaseDAO {
         cr.add(Restrictions.eq("revision", revision));
         RiRecordAudit riRecordAudit = (RiRecordAudit) cr.uniqueResult();
         return riRecordAudit;
+    }
+    
+    public List<PoClauseDetailDTO> getPoClauseDetailList(List<String> businessUnitList, PoClauseDetailRequestDTO req) {
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append("select C.BUSINESS_UNIT, R.CLAUSE_CODE, C.CLAUSE_DESC, ");
+        sql.append("R.CLAUSE_MTSN, R.ATTACHMENT_GRP, R.RISN ");
+        sql.append("from RI_RECEIVER_CLAUSE R, G_CLAUSE_CODE C ");
+        sql.append("where R.RISN = :risn and R.CLAUSE_CODE = C.CLAUSE_CODE  ");
+        sql.append("and R.BUSINESS_UNIT = :businessUnit and C.BUSINESS_UNIT in (:businessUnitList) ");
+
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameter("risn", req.getRisn());
+        query.setParameter("businessUnit", req.getBusinessUnit());
+        query.setParameter("businessUnitList", businessUnitList);
+
+        List<Object[]> qryResponse = query.list();
+
+        List<PoClauseDetailDTO> resultList = qryResponse
+                .stream()
+                .map(poClauseDetail -> new PoClauseDetailDTO(poClauseDetail))
+                .collect(Collectors.toList());
+
+        return resultList;
+    }
+    
+    public GClauseCode getClauseCode(List<String> businessUnitList, String clauseCode) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GClauseCode.class);
+        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        cr.add(Restrictions.eq("clauseCode", clauseCode));
+        GClauseCode resp = (GClauseCode) cr.uniqueResult();
+        return resp;
+        
+    }
+    
+    public RiPoLineItem getPoRecord(String businessUnit, String poNumber, Long releaseNum, Long poLine) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(RiPoLineItem.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("poNumber", poNumber));
+        cr.add(Restrictions.eq("releaseNum", releaseNum));
+        cr.add(Restrictions.eq("poLine", poLine));
+        RiPoLineItem poLineItem = (RiPoLineItem) cr.uniqueResult();
+        return poLineItem;
+    }
+    
+    public void updatePoDetailViewed(String businessUnit, Long risn) {
+        StringBuilder sb = new StringBuilder(200);
+        sb.append("update RI_RECORD SET PURCH_DETAIL_VIEWED = 'T' ");
+        sb.append("where (BUSINESS_UNIT = :BUSINESS_UNIT) and (RISN = :risn)");
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sb.toString());
+        query.setParameter("BUSINESS_UNIT", businessUnit);
+        query.setParameter("risn", risn);
+        query.executeUpdate();
     }
     
 }

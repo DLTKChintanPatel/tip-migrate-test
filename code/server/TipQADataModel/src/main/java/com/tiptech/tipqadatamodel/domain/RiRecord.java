@@ -1,3 +1,4 @@
+// LINT_TAG 2E4309D68182906A9FE9370BFBF284E39E0CA26266057A9412B6F5D0E8051484
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -46,8 +47,6 @@ public class RiRecord  implements java.io.Serializable {
      @JsonSerialize(using=JsonDateSerializer.class)
      @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date dueDate;
-     @JsonSerialize(using=JsonDateSerializer.class)
-     @JsonDeserialize(using=JsonDateDeserializer.class)
      private String drawingRev;
      private String lotNumber;
      private String country;

@@ -1,4 +1,4 @@
-// LINT_TAG 524F79B6691E26EBF6EC1300E713143237F5A0B2BD3F48E29FA7DD84E3295E97
+// LINT_TAG 9E3581E05EE72167329F5C4BA1E8D042A50414FD7A861FF1926A210A1CB79A14
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -19,6 +19,7 @@ import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
+import org.hibernate.Transaction;
 import org.hibernate.criterion.DetachedCriteria;
 import org.hibernate.criterion.Projections;
 import org.hibernate.criterion.Restrictions;
@@ -165,13 +166,13 @@ public class CustomerDAO {
         return customerRecord;
     }
     
-    public List<GCustomer> getCustomerNumber(CustomerMasterQueryRequestDTO req, List<String> businessUnitList){
+    public List<GCustomer> getCustomerInfo(CustomerMasterQueryRequestDTO req, List<String> businessUnitList){
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GCustomer.class);
         DetachedCriteria detachedCr = DetachedCriteria.forClass(GCustomerSites.class);
         cr.add(Restrictions.in("businessUnit", businessUnitList));
         detachedCr.add(Restrictions.in("businessUnit", businessUnitList));
-        cr.add(Restrictions.in("RStatus", req.getRStatus()));
+        cr.add(Restrictions.eq("RStatus", req.getRStatus()));
         
         if(!StringHelper.isNullorEmpty(req.getCustomerNumber())){
             if (req.getCustomerNumber().contains("%") || req.getCustomerNumber().contains(" ")) {
@@ -252,14 +253,69 @@ public class CustomerDAO {
         return customerData;
     }
     
-    public GCustomerSites getCustomerSites(CustomerSitesRequestDTO req, List<String> buList) {
+    public List<GCustomerSites> getCustomerSites(CustomerSitesRequestDTO req, List<String> buList) {
         Session session = sessionFactory.getCurrentSession();
         Criteria ca = session.createCriteria(GCustomerSites.class);
         ca.add(Restrictions.in("businessUnit", buList));
-        ca.add(Restrictions.in("RStatus", req.getRStatus()));
+        ca.add(Restrictions.eq("RStatus", req.getRStatus()));
         ca.add(Restrictions.eq("customerNumber", req.getCustomerNumber()));
-        GCustomerSites customerRecord = (GCustomerSites)ca.uniqueResult();
+        List<GCustomerSites> customerRecord = ca.list();
         return customerRecord;
     }
+    
+    public void saveGeneralCustomerData(GCustomer gCustomer) {
+
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+
+            session.saveOrUpdate(gCustomer);
+            tx.commit();
+            session.close();
+
+        } catch (Exception e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            session.close();
+            throw e;
+        }
+
+    }
+    
+    public GCustomer getGeneralCustomerData(GCustomer req) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria ca = session.createCriteria(GCustomer.class);
+        ca.add(Restrictions.eq("businessUnit", req.getBusinessUnit()));
+        ca.add(Restrictions.eq("RStatus", req.getRStatus()));
+        ca.add(Restrictions.eq("customerNumber", req.getCustomerNumber()));
+        GCustomer customerRecord = (GCustomer)ca.uniqueResult();
+        return customerRecord;
+    }
+    
+    public void saveAddressCustomerData(GCustomerSites gCustomerSites) {
+
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+
+            session.saveOrUpdate(gCustomerSites);
+            tx.commit();
+            session.close();
+
+        } catch (Exception e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            session.close();
+            throw e;
+        }
+
+    }
+    
     
 }

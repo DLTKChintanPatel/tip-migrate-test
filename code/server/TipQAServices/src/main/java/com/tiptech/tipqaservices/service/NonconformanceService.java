@@ -1,4 +1,4 @@
-// LINT_TAG B6B44E78B4AC0A9E9D7CED0FE85342A79FE5AD5842C7DAFCA0713990B8C8BA66
+// LINT_TAG 28BC3D62C1E9D7CAE0C114F2324EDB30AFDC14714B51DD682BB110503B129040
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -628,7 +628,7 @@ public class NonconformanceService {
             aRequest.setRevision(0);
 
             gWorkOrders = workOrderDAO.getGWorkOrder(aRequest.getWorkOrder(), aRequest.getBusinessUnit());
-            if (gWorkOrders == null) {
+            if ((("V").equals(ncType.getWoValidate())) &&  gWorkOrders == null) {
                 throw new Exception("Error: This Work Order is invalid: " + aRequest.getWorkOrder());
             }
 
@@ -2261,8 +2261,13 @@ public class NonconformanceService {
             }else if(req.isIsNcCreating()){
                 ncRecord = new Nonconform();
             }
-            if(isNullorEmpty(req.getMessage()) && (ncRecord != null)){
-                NcType ncType = ncTypeDAO.getNcType(request.getNcType(), request.getNcTypeRev(), request.getBusinessUnit());
+            if(ncRecord != null){
+                NcType ncType;
+                if (req.isIsNcCreating()) {
+                    ncType = ncTypeDAO.getNcType(request.getNcType(), 0, request.getBusinessUnit());
+                } else {
+                    ncType = ncTypeDAO.getNcType(request.getNcType(), request.getNcTypeRev(), request.getBusinessUnit());
+                }
                 String resp = validateNonconformanceData(request, ncType, req.getUserAcceptedAllWarnings());
                 if (!("".equals(resp))) {
                     req.setMessage(resp);
@@ -2562,6 +2567,17 @@ public class NonconformanceService {
                     }
                 }
             }
+        }
+        response.setModifiable(!found);
+        return response;
+    }
+    
+    public CheckModifyDTO checkModifyNclineOnlyC(NcLetterRequestDTO req) throws SQLException {
+        CheckModifyDTO response = new CheckModifyDTO();
+        boolean found = false;
+        NclineC nclineCaCo = nonconformanceDAO.getNclineCaCo(req.getNcsn(), req.getBusinessUnit(), req.getNcLetter());
+        if(nclineCaCo != null && (nclineCaCo.getIsLetterDeleted() == null || "F".equals(nclineCaCo.getIsLetterDeleted()))) {
+            found = true;
         }
         response.setModifiable(!found);
         return response;
@@ -3805,7 +3821,7 @@ public class NonconformanceService {
             req.setNcsn(ncline.getNcsn());
             req.setBusinessUnit(ncline.getBusinessUnit());
             req.setNcLetter(ncline.getNcLetter());
-            if(checkModifyNcline(req).isModifiable()) {
+            if(checkModifyNclineOnlyC(req).isModifiable()) {
                 NclineC nclineCTemp = new NclineC();
                 setFildsInNclineC(nclineCTemp, ncline);
                 nonconformanceDAO.saveNcLineCaCo(nclineCTemp);
