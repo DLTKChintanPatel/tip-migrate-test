@@ -1,4 +1,4 @@
-// LINT_TAG A38D3301A5E8B9C55968596BC18349BA351F5DDF65EF31B6B28004D540F989F9
+// LINT_TAG 4E0DFFE1AEC49307973D9037F959951EFA904109B5396F69C2EC16BC812EC4B2
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -2572,6 +2572,17 @@ public class NonconformanceService {
         return response;
     }
     
+    public CheckModifyDTO checkModifyNclineOnlyC(NcLetterRequestDTO req) throws SQLException {
+        CheckModifyDTO response = new CheckModifyDTO();
+        boolean found = false;
+        NclineC nclineCaCo = nonconformanceDAO.getNclineCaCo(req.getNcsn(), req.getBusinessUnit(), req.getNcLetter());
+        if(nclineCaCo != null && (nclineCaCo.getIsLetterDeleted() == null || "F".equals(nclineCaCo.getIsLetterDeleted()))) {
+            found = true;
+        }
+        response.setModifiable(!found);
+        return response;
+    }
+    
     public CheckModifyDTO checkModifyNclineC(NcLetterRequestDTO req) throws SQLException {
         CheckModifyDTO response = new CheckModifyDTO();
         boolean found = false;
@@ -3810,7 +3821,7 @@ public class NonconformanceService {
             req.setNcsn(ncline.getNcsn());
             req.setBusinessUnit(ncline.getBusinessUnit());
             req.setNcLetter(ncline.getNcLetter());
-            if(checkModifyNcline(req).isModifiable()) {
+            if(checkModifyNclineOnlyC(req).isModifiable()) {
                 NclineC nclineCTemp = new NclineC();
                 setFildsInNclineC(nclineCTemp, ncline);
                 nonconformanceDAO.saveNcLineCaCo(nclineCTemp);
