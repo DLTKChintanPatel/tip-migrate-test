@@ -1,4 +1,4 @@
-// LINT_TAG 5E7ABF51D27B224BB5F745EF3A038212AE44499DFBD72E771E035F707795D258
+// LINT_TAG 905C76914BAB10449CFF0C3A49A5B688A492645E1C48F3848A55236A56A68584
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4148,12 +4148,12 @@ class DataService {
         return this.doPut("securityGroup/sprTypeRel/update", params);
     }
 
-    getSecGrpToDispRelList( params ) {
-        return this.doPut("securityGroup/dispRel/list", params);
+    getSecGrpToDispCdRelList( params ) {
+        return this.doPut("securityGroup/dispCdRel/list", params);
     }
 
-    updateSecGrpToDispTypeRel( params ) {
-        return this.doPut("securityGroup/dispRel/update", params);
+    updateSecGrpToDispCdRel( params ) {
+        return this.doPut("securityGroup/dispCdRel/update", params);
     }
 
     getActiveTypeList( params ) {

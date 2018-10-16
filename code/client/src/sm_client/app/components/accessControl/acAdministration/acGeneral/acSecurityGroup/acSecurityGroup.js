@@ -1,4 +1,4 @@
-// LINT_TAG 8E9D2DEBFF5EE255CA403A2581B2B88BDCC6AA7B92C64FD258036E1C6C313753
+// LINT_TAG E108DEDD4921DD09D760D57B314B78112628F2F04F9D2514F54EDDFE7536D09D
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -19,7 +19,7 @@ import acSecurityGroupAmTypeRel from './acSecurityGroupAmTypeRel/acSecurityGroup
 import acSecurityGroupDmTypeRel from './acSecurityGroupDmTypeRel/acSecurityGroupDmTypeRel';
 import acSecurityGroupChTypeRel from './acSecurityGroupChTypeRel/acSecurityGroupChTypeRel';
 import acSecurityGroupSprTypeRel from './acSecurityGroupSprTypeRel/acSecurityGroupSprTypeRel';
-// import acSecurityGroupNcDispRel from './acSecurityGroupNcDispRel/acSecurityGroupNcDispRel';
+import acSecurityGroupDispCdRel from './acSecurityGroupDispCdRel/acSecurityGroupDispCdRel';
 import acSecurityGroupNcTypeRel from './acSecurityGroupNcTypeRel/acSecurityGroupNcTypeRel';
 
 let acSecurityGroup = angular.module( 'app.acsecuritygroup', [
@@ -36,7 +36,7 @@ let acSecurityGroup = angular.module( 'app.acsecuritygroup', [
     acSecurityGroupDmTypeRel.name,
     acSecurityGroupChTypeRel.name,
     acSecurityGroupSprTypeRel.name,
-    // acSecurityGroupNcDispRel.name
+    acSecurityGroupDispCdRel.name
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
         $urlRouterProvider.otherwise( '/' );
