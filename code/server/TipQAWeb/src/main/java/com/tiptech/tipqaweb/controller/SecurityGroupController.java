@@ -1,4 +1,4 @@
-// LINT_TAG F78816CF98837398C05756FB518A4F59A90045D7504A719FE7EB1E90D68C22C0
+// LINT_TAG D3FE662CADAF7CC6B99C05E70F49FB8664D7133F4CBCB5EF6B49FB32471CA4C6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -19,6 +19,8 @@ import com.tiptech.tipqadatamodel.dto.SecGrpToLoginIdListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SecGrpToLoginIdListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SecGrpToSprTypeRelResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SecurityGroupFindFormRequestDTO;
+import com.tiptech.tipqaservices.dto.GetActiveTypeListRequestDTO;
+import com.tiptech.tipqaservices.dto.ObjectListResponseDTO;
 import com.tiptech.tipqaservices.dto.SecGrpRelListRequestDTO;
 import com.tiptech.tipqaservices.dto.SecGrpToApprRelListResponseDTO;
 import com.tiptech.tipqaservices.dto.SecGrpToApprRelSaveRequestDTO;
@@ -70,6 +72,19 @@ public class SecurityGroupController {
         } catch ( Exception e ) {
             logger.error( e.getMessage(), e );
             response = new SecurityGroupSaveResponseDTO();
+            response.setMessage( "Service failed due to unexpected exception." + e.getMessage() );
+        }
+        return response;
+    }
+    
+    @RequestMapping( value = "securityGroup/getAllActiveType", method = RequestMethod.PUT )
+    public @ResponseBody ObjectListResponseDTO getAllActiveType(@RequestBody GetActiveTypeListRequestDTO req){
+        ObjectListResponseDTO response = new ObjectListResponseDTO();
+        try {
+            response = securityGroupService.getAllActiveTypeList( req );
+        } catch ( Exception e ) {
+            logger.error( e.getMessage(), e );
+            response = new ObjectListResponseDTO();
             response.setMessage( "Service failed due to unexpected exception." + e.getMessage() );
         }
         return response;

@@ -1,4 +1,4 @@
-// LINT_TAG BAD385100DE290D9E7DA4D4B64EB0D49DC76174F51A8230FB7126548402C21B
+// LINT_TAG 4D6E524DFE04096FD4ED7ACF1F533112F663025833C12CE07BB6D0D64F3890C7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -62,6 +62,8 @@ import com.tiptech.tipqadatamodel.dto.SecGrpToSprTypeRelResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SecurityGroupFindFormRequestDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqaservices.dto.GetActiveTypeListRequestDTO;
+import com.tiptech.tipqaservices.dto.ObjectListResponseDTO;
 import com.tiptech.tipqaservices.dto.SecGrpToApprDTO;
 import com.tiptech.tipqaservices.dto.SecGrpRelListRequestDTO;
 import com.tiptech.tipqaservices.dto.SecGrpToApprRelListResponseDTO;
@@ -183,6 +185,16 @@ public class SecurityGroupService {
         securityDao.saveOrUpdateObjectInDb(dmPwadmin);
     }
     
+    public ObjectListResponseDTO getAllActiveTypeList(GetActiveTypeListRequestDTO request) throws ClassNotFoundException {
+        ObjectListResponseDTO response = new ObjectListResponseDTO();
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        String classPrefix = "com.tiptech.tipqadatamodel.domain.";
+        Class className = Class.forName(classPrefix + request.getTypeIdentifier());
+        List<Object> objectList = securityDao.getActiveTypeList(businessUnits, className);
+        response.setObjectList(objectList);
+        return response;
+    }
+    
     public SecGrpToApprRelListResponseDTO getSecToApprRelList(SecGrpRelListRequestDTO request) {
         SecGrpToApprRelListResponseDTO response = new SecGrpToApprRelListResponseDTO();
         List<SecGrpToApprDTO> res = new ArrayList();
@@ -260,6 +272,7 @@ public class SecurityGroupService {
                 NcType ncType = ncTypeDao.getNcType( request.getSecGrpToNcTypeRelList().get(i).getNcType(), 0, request.getBusinessUnit());
                 if (!isNull(ncType)) {
                     request.getSecGrpToNcTypeRelList().get(i).setDateModified(dateUtils.getCurrentDBDate());
+                    securityDao.saveOrUpdate(request.getSecGrpToNcTypeRelList().get(i));
                 } else {
                     response.setMessage("ENTER_VALID_NC_TYPE");
                 }
@@ -302,6 +315,7 @@ public class SecurityGroupService {
                 AmType amType = auditDAO.getAmType(request.getSecGrpToAmTypeRelList().get(i).getAuditTypeCode(), 0, businessUnits);
                 if (!isNull(amType)) {
                     request.getSecGrpToAmTypeRelList().get(i).setDateModified(dateUtils.getCurrentDBDate());
+                    securityDao.saveOrUpdate(request.getSecGrpToAmTypeRelList().get(i));
                 } else {
                     response.setMessage("ENTER_VALID_AM_TYPE");
                 }
@@ -344,6 +358,7 @@ public class SecurityGroupService {
                 CaType caType = caTypeDAO.getCaType(businessUnits, request.getSecGrpToCaTypeRelList().get(i).getCaType());
                 if (!isNull(caType)) {
                     request.getSecGrpToCaTypeRelList().get(i).setDateModified(dateUtils.getCurrentDBDate());
+                    securityDao.saveOrUpdate(request.getSecGrpToCaTypeRelList().get(i));
                 } else {
                     response.setMessage("ENTER_VALID_CA_TYPE");
                 }
@@ -386,6 +401,7 @@ public class SecurityGroupService {
                 ChType chType = chTypeDAO.getCaType(request.getSecGrpToChTypeRelList().get(i).getChType(), 0, businessUnits);
                 if (!isNull(chType)) {
                     request.getSecGrpToChTypeRelList().get(i).setDateModified(dateUtils.getCurrentDBDate());
+                    securityDao.saveOrUpdate(request.getSecGrpToChTypeRelList().get(i));
                 } else {
                     response.setMessage("ENTER_VALID_CH_TYPE");
                 }
@@ -428,6 +444,7 @@ public class SecurityGroupService {
                 DmType dmType = dmTypeDAO.getDmType(businessUnits, request.getSecGrpToDmTypeRelList().get(i).getDmTypeCode());
                 if (!isNull(dmType)) {
                     request.getSecGrpToDmTypeRelList().get(i).setDateModified(dateUtils.getCurrentDBDate());
+                    securityDao.saveOrUpdate(request.getSecGrpToDmTypeRelList().get(i));
                 } else {
                     response.setMessage("ENTER_VALID_DM_TYPE");
                 }
