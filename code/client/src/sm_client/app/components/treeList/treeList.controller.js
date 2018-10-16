@@ -98,4 +98,9 @@ class TreeListController{
     }
 }
 
+// export function SelectRows ( element, keys, preserve ) {
+//     $log.info( 'gridSelectRows' );
+//     getGridInstance( containerName ).selectRows( keys, preserve );
+// }
+
 export default TreeListController;

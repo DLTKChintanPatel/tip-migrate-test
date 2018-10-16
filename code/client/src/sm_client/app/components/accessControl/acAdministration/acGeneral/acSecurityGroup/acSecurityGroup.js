@@ -1,4 +1,4 @@
-// LINT_TAG 57CDAED35E9BDD3C8E41CCECD96F299A948BEDB0504022BEAD6710318F0AA1AA
+// LINT_TAG E108DEDD4921DD09D760D57B314B78112628F2F04F9D2514F54EDDFE7536D09D
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -16,10 +16,10 @@ import acSecurityGroupApprovalRel from './acSecurityGroupApprovalRel/acSecurityG
 import acSecurityGroupLoginId from './acSecurityGroupLoginId/acSecurityGroupLoginId';
 import acSecurityGroupCaTypeRel from './acSecurityGroupCaTypeRel/acSecurityGroupCaTypeRel';
 import acSecurityGroupAmTypeRel from './acSecurityGroupAmTypeRel/acSecurityGroupAmTypeRel';
-// import acSecurityGroupDmTypeRel from './acSecurityGroupDmTypeRel/acSecurityGroupDmTypeRel';
-// import acSecurityGroupChTypeRel from './acSecurityGroupChTypeRel/acSecurityGroupChTypeRel';
-// import acSecurityGroupSprTypeRel from './acSecurityGroupSprTypeRel/acSecurityGroupSprTypeRel';
-// import acSecurityGroupNcDispRel from './acSecurityGroupNcDispRel/acSecurityGroupNcDispRel';
+import acSecurityGroupDmTypeRel from './acSecurityGroupDmTypeRel/acSecurityGroupDmTypeRel';
+import acSecurityGroupChTypeRel from './acSecurityGroupChTypeRel/acSecurityGroupChTypeRel';
+import acSecurityGroupSprTypeRel from './acSecurityGroupSprTypeRel/acSecurityGroupSprTypeRel';
+import acSecurityGroupDispCdRel from './acSecurityGroupDispCdRel/acSecurityGroupDispCdRel';
 import acSecurityGroupNcTypeRel from './acSecurityGroupNcTypeRel/acSecurityGroupNcTypeRel';
 
 let acSecurityGroup = angular.module( 'app.acsecuritygroup', [
@@ -33,10 +33,10 @@ let acSecurityGroup = angular.module( 'app.acsecuritygroup', [
     acSecurityGroupLoginId.name,  
     acSecurityGroupCaTypeRel.name,
     acSecurityGroupAmTypeRel.name,
-    // acSecurityGroupDmTypeRel.name,
-    // acSecurityGroupChTypeRel.name,
-    // acSecurityGroupSprTypeRel.name,
-    // acSecurityGroupNcDispRel.name
+    acSecurityGroupDmTypeRel.name,
+    acSecurityGroupChTypeRel.name,
+    acSecurityGroupSprTypeRel.name,
+    acSecurityGroupDispCdRel.name
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
         $urlRouterProvider.otherwise( '/' );

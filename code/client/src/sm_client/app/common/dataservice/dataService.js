@@ -1,4 +1,4 @@
-// LINT_TAG C7939E8760432A445ECD78F1AE3831BB63922AD783B100CC4861BC275231DECB
+// LINT_TAG DA28CC75784E7D5C99AF8313E373C3B91F951626534771E8FEB9C8E24ECFB38D
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4148,12 +4148,12 @@ class DataService {
         return this.doPut("securityGroup/sprTypeRel/update", params);
     }
 
-    getSecGrpToDispRelList( params ) {
-        return this.doPut("securityGroup/dispRel/list", params);
+    getSecGrpToDispCdRelList( params ) {
+        return this.doPut("securityGroup/dispCdRel/list", params);
     }
 
-    updateSecGrpToDispTypeRel( params ) {
-        return this.doPut("securityGroup/dispRel/update", params);
+    updateSecGrpToDispCdRel( params ) {
+        return this.doPut("securityGroup/dispCdRel/update", params);
     }
 
     getActiveTypeList( params ) {
@@ -4184,6 +4184,10 @@ class DataService {
     //AC Business Unit Setup
     getAllBusinessUnitList(){
         return this.doPut("/getAllBusinessUnitObjList");
+    }
+
+    saveOrUpdateBusinessUnit(params){
+        return this.doPut("/saveOrUpdateBusinessUnit", params);
     }
 
     // Warehouse

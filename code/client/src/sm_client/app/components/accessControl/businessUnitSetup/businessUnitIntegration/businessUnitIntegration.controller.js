@@ -13,6 +13,17 @@ class BusinessUnitIntegrationController extends BusinessUnitSetupController {
         this.businessUnitIntegrationService = businessUnitIntegrationService;
         this.initAttachmentBars();
         this.loadData();
+
+        let self = this;
+        $scope.$on( 'RECORD_CHANGED', function ( event, arg ) {
+            self.initAttachmentBars();
+            self.loadData();
+        } );
+
+        $scope.$on( 'CANCEL_DATA', function ( event, arg ) {
+            self.initAttachmentBars();
+            self.loadData();
+        } );
     }
 
     initAttachmentBars () {

@@ -19,18 +19,21 @@ class BusinessUnitListController extends BusinessUnitSetupController {
         super('businessUnitList', dataService, businessUnitSetupDomain, businessUnitListService, $state, $stateParams, $q, $scope, $timeout);
         super.activate();
         this.dataService = dataService;
+        this.$state = $state;
         this.businessUnitListScope = $scope;
         this.domain = businessUnitSetupDomain;
         this.businessUnitListService = businessUnitListService;
         this.buListTreeViewContainer = this.enums.BUSINESS_UNIT_LIST_GRID_CONTAINER;
-        // this.businessUnitListTreeView = this.enums.BUSINESS_UNIT_LIST_GENERIC_NAME;
+        if($stateParams && $stateParams.accessType){
+            this.domain.accessType = $stateParams.accessType;
+        }
         this.businessUnitListTreeView = [];
         this.loadData();
         
     }
 
     loadData(){
-        if(!this.domain.businessUnitList || this.domain.businessUnitList.length == 0 ){
+        if(!this.$state.previousState.name.includes("app.accesscontrol.businessunitsetup") || !this.domain.businessUnitList || this.domain.businessUnitList.length == 0 ){
             this.businessUnitListService.getAllBusinessUnitList().then(data => {
                 if (data.message) {
                     this.warningMessage = data.message;

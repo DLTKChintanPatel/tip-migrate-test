@@ -53,16 +53,19 @@
                         <label>{{vm.vari[0].IMAGE_FILE_NAME}}</label>
                         <div class="row">
                             <div class="col-md-7 col-sm-7 col-xs-7">
-                                <span> {{vm.vari[0].INCLUDE_IMAGE_ON_REPORTS }} <input type="checkbox" ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataModified()" ng-model="vm.domain.currentBuRecord.printReportImage" ng-true-value="'T'" ng-false-value="'F'" ></span>
+                                <span> {{vm.vari[0].INCLUDE_IMAGE_ON_REPORTS }} <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()" ng-model="vm.domain.currentBuRecord.printReportImage" ng-true-value="'T'" ng-false-value="'F'" ></span>
                             </div>
                             <div class="col-md-5 col-sm-5 col-xs-5">
-                                <span> {{vm.vari[0].INCLUDE_IMAGE_ON_HOME_SCREEN }} <input type="checkbox" ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataModified()" ng-model="vm.domain.currentBuRecord.includeHomeScreenImage" ng-true-value="'T'" ng-false-value="'F'" ></span>
+                                <span> {{vm.vari[0].INCLUDE_IMAGE_ON_HOME_SCREEN }} <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()" ng-model="vm.domain.currentBuRecord.includeHomeScreenImage" ng-true-value="'T'" ng-false-value="'F'" ></span>
                             </div>
                         </div>
                     </div>
                 </div>
-                <div class="margin-btn-rows" style="height:150px">
-                    
+                <div class="row">
+                    <div class="col-xs-12 col-sm-12 col-md-6">
+                            <!-- <attachmentbar class="dropdown" settings="vm.visibleAttachmentSettings" save-parent="vm.headerAttchmentSaveEvent(attachmentGrp)"></attachmentbar>
+                        <img class="img-responsive" ng-src="data:image/*;base64,{{vm.buHeaderImage}}" id="bu-header-image" style="height:350px;"/> -->
+                    </div>
                 </div>
             </fieldset>
         </div>
@@ -71,8 +74,8 @@
         <div class="col-md-8 col-sm-12">
             <fieldset class="scheduler-border">
                 <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].HOME_SCREEN_COMMENTS}}">{{vm.vari[0].HOME_SCREEN_COMMENTS}}</legend>
-                <div id="homeScreenComments" ng-model="vm.commentsText" contenteditable="true" class="form-control input-md" style="overflow:auto;resize:both;height:200px"></div>
-                <attachmentbar class="dropdown" settings="vm.homeScreenCommentsAttachSettings" ></attachmentbar>
+                <div id="homeScreenComments"  ng-model="vm.commentsText" ng-change="vm.commentChanged()" contenteditable="true" class="form-control input-md" style="overflow:auto;resize:both;height:200px"></div>
+                <attachmentbar class="dropdown" settings="vm.homeScreenCommentsAttachSettings" save-parent="vm.commentAttachmentSaveEvent(attachmentGrp)"></attachmentbar>
             </fieldset>
         </div>
     </div>
