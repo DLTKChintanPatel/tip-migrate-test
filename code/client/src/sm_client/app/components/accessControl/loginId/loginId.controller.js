@@ -1,4 +1,4 @@
-// LINT_TAG F661A6E588236519C5D2222D68AE714563F452489EB47010E6DD7A5047D398FA
+// LINT_TAG 92238E01AF20D425EC4070C92E145981C50C105D8CC6D3B678655FC1DC7470B2
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../components.controller';
@@ -60,7 +60,8 @@ class LoginIdController extends ComponentController {
             let self = this;
             this.loginIdService.getLoginIdData(params).then(data => {
                 if(data.message) {
-
+                    self.warningMessage = self.vari[0][data.message] ? self.vari[0][data.message] : data.message;
+                    angular.element("#loginIdModal").modal("show");
                 } else {
                     self.domain.currentSelectedLoginIdDetail = data.acIds;
                     //As we are saving digital signature attachment grp id in AC_IDS table so we need to
@@ -201,8 +202,6 @@ class LoginIdController extends ComponentController {
     }
 
     saveData() {
-        //TODO: we should check this
-        const hasSecurityGroup = this.domain.securityGroupGridData && this.domain.securityGroupGridData.length;
         if((this.domain.loginIdDataModified || this.domain.currentBusinessUnitDataModified || this.domain.countryCodeDataModified)) {
             this.saveLoginIdData();
         }
@@ -277,7 +276,21 @@ class LoginIdController extends ComponentController {
             }));
         }
 
-        if(this.domain.currentSelectedLoginIdDetail.loginid && this.domain.currentSelectedLoginIdDetail.dfltBusinessUnit) {
+        let receiveEmailCheckboxes = ['receiveAmEmailValue', 'receiveCaEmailValue', 'receiveChEmailValue', 'receiveDmEmailValue', 'receiveNcEmailValue', 'receiveRiEmailValue', 'receiveTmEmailValue', 'receiveGtEmailValue'];
+        let emailAbsent = false;
+        if(!this.domain.currentSelectedLoginIdDetail.email) {
+            receiveEmailCheckboxes.forEach(item => {
+                emailAbsent = emailAbsent || this.domain.currentSelectedLoginIdDetail[item];
+            })
+        }
+
+        if(!this.domain.currentSelectedLoginIdDetail.loginid) {
+            this.warningMessage = this.vari[0].PLEASE_ENTER_A_LOGIN_ID_BEFORE_CONTINUING;
+            angular.element("#loginIdModal").modal("show");
+        } else if(emailAbsent) {
+            this.warningMessage = this.vari[0].EMAIL_ABSENT_FOR_RECEIVE_EMAIL_MESSAGE;
+            angular.element("#loginIdModal").modal("show");
+        } else {
             let self = this;
             this.loginIdService.saveOrUpdateLoginId(param).then(data => {
                 if(data.message) {
@@ -310,9 +323,6 @@ class LoginIdController extends ComponentController {
                     self.domain.countryCodeDataModified = false;
                 }
             })
-        } else {
-            this.warningMessage = "Please Enter Login Id and Default Business Unit";
-            angular.element( "#loginIdModal" ).modal( "show" );
         }
     }
 
