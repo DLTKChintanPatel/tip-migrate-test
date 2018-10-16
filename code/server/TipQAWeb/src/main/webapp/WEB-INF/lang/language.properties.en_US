@@ -5659,3 +5659,4 @@ IP_ = IP
 DATA_CUSTOMER_LAST_LOGGED_IN = Data Customer last logged in
 PLEASE_ENTER_CUSTOMER_NAME_BEFORE_CONTINUING = Please enter Customer Name before continuing.IP_ = IP
 ENTER_SECURITY_GROUP = Please Enter Security Group
+LOGIN_ID_LIST = Login Id List

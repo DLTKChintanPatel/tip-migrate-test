@@ -25,6 +25,8 @@ import com.tiptech.tipqadatamodel.domain.SnPwadmin;
 import com.tiptech.tipqadatamodel.domain.SpcPwadmin;
 import com.tiptech.tipqadatamodel.domain.SrPwadmin;
 import com.tiptech.tipqadatamodel.domain.TmPwadmin;
+import com.tiptech.tipqadatamodel.dto.SecGrpToLoginIdListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SecGrpToLoginIdListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SecurityGroupFindFormRequestDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.StringHelper;
@@ -169,6 +171,12 @@ public class SecurityGroupService {
                 response = this.getSecToApprRelList(listRequest);
             }
         }
+        return response;
+    }
+    
+    public SecGrpToLoginIdListResponseDTO getSecGrpToLoginIdList(SecGrpToLoginIdListRequestDTO req){
+        SecGrpToLoginIdListResponseDTO response = new SecGrpToLoginIdListResponseDTO();
+        response.setLoginIdList(securityDao.getSecGrpToLoginIdList(req.getSecurityGroup(), req.getBusinessUnit()));
         return response;
     }
 
