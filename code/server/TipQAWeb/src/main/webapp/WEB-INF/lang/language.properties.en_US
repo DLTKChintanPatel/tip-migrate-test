@@ -5691,3 +5691,4 @@ ENTER_VALID_CA_TYPE = Please enter valid CA Type before continuing.
 ENTER_VALID_CH_TYPE = Please enter valid CH Type before continuing.
 ENTER_VALID_DM_TYPE = Please enter valid DM Type before continuing.
 ENTER_VALID_SPR_TYPE = Please enter valid SPR Type before continuing.
+ENTER_VALID_DISP_CD = Please enter valid Disposition Code before continuing.

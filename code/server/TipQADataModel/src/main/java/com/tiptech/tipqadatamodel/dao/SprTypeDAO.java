@@ -1,4 +1,4 @@
-// LINT_TAG 8864CF98B5DB84C4963E96254EAC9269B1A111A27ED05FA382E7889CE4E7406C
+// LINT_TAG F60BB74F998555CAFFF614D91F956AE241D77601AF477285A469897F474C0CC1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -21,7 +21,7 @@ import org.springframework.transaction.annotation.Transactional;
  * @author rs
  */
 
-@Repository(value = "ChTypeDAO")
+@Repository(value = "SprTypeDAO")
 @Transactional
 public class SprTypeDAO {
     
