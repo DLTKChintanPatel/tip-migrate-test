@@ -590,11 +590,11 @@ class NcIdentificationController extends NonconformanceController {
                             this.getNcRecordInfo( data ).then( () => {
                                 //Can not save cutom element data without NCSN
                                 this.saveCustomElementsData();
+                                super.ncDataWasSaved ();
+                                if(this.domain.isShopFloorNc){
+                                    this.$scope.$emit('UPDATE_STEP_NC_STATUS');
+                                }
                             });
-                            super.ncDataWasSaved ();
-                            if(this.domain.isShopFloorNc){
-                                this.$scope.$emit('UPDATE_STEP_NC_STATUS');
-                            }
                         }
                     } );
             }
@@ -614,6 +614,7 @@ class NcIdentificationController extends NonconformanceController {
 
         return this.ncIdentificationService.getNcRecord( reqParams )
             .then( ncData => {
+                $log.info("getNcRecord: ", ncData);
                 if ( ncData.message ) {
                     this.warningMessage = ncData.message;
                     angular.element( '#warningMessNcIdent' ).modal( 'show' );

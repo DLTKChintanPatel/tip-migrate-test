@@ -91,6 +91,8 @@ class ReceiverFindFormController {
                 angular.element( '#warningMess' ).modal( 'show' );
             } else {
                 this.receiverListGridData = data.data.receiverList;
+                let datagrid = getGridInstance( this.receiverListGridContainer );
+                datagrid.refresh();
             }
         } );
     }
