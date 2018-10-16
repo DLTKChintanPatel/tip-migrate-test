@@ -1,4 +1,4 @@
-// LINT_TAG 45069F64825DBB487918FC81DBB500DA3C17CE669F0F310B437A65467B3B0494
+// LINT_TAG D40CB091B33D88012FD1A015B7400E99B73EF39781B28364E6C1EA3E91E64BB3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -209,7 +209,7 @@ public class SecurityGroupService {
         SecGrpToApprRelListResponseDTO response = new SecGrpToApprRelListResponseDTO();
         List<SecGrpToApprDTO> res = new ArrayList();
 
-        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         List<GSecToApprGrp> secGrpToApprList = securityDao.getSecGrpRelList(request.getSecurityGroup(), request.getBusinessUnit(), GSecToApprGrp.class);
 
         for (int i = 0; i < secGrpToApprList.size(); i++) {
@@ -226,7 +226,7 @@ public class SecurityGroupService {
 
     public SecGrpToApprRelListResponseDTO saveUpdateSecToApprRel(SecGrpToApprRelSaveRequestDTO request) throws Exception {
         SecGrpToApprRelListResponseDTO response = new SecGrpToApprRelListResponseDTO();
-        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         for (int i = 0; i < request.getSecGrpToApprRelList().size(); i++) {
             if(!request.isIsDeleting()) {
                 GApprGroups apprGroup = gApprovalGroupDao.getGApprovalGroups(businessUnits, request.getSecGrpToApprRelList().get(i).getApprovalGroup());
@@ -276,7 +276,7 @@ public class SecurityGroupService {
         SecGrpToNcTypeRelResponseDTO response = new SecGrpToNcTypeRelResponseDTO();
         //There is no NC type in Master Business unit hence just use business unit
         //Need to use businessUnits in other ralations
-//        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+//        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         for (int i = 0; i < request.getSecGrpToNcTypeRelList().size(); i++) {
             if(!request.isIsDeleting()) {
                 NcType ncType = ncTypeDao.getNcType( request.getSecGrpToNcTypeRelList().get(i).getNcType(), 0, request.getBusinessUnit());
@@ -302,7 +302,7 @@ public class SecurityGroupService {
     public SecGrpToAmTypeRelResponseDTO getSecToAmTypeRelList(SecGrpRelListRequestDTO request) {
         SecGrpToAmTypeRelResponseDTO response = new SecGrpToAmTypeRelResponseDTO();
         List<SecGrpToAmTypeRelDTO> res = new ArrayList();
-        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         List<GSecToAmType> secGrpToAmTypes = securityDao.getSecGrpRelList(request.getSecurityGroup(), request.getBusinessUnit(), GSecToAmType.class);
 
         for (int i = 0; i < secGrpToAmTypes.size(); i++) {
@@ -319,7 +319,7 @@ public class SecurityGroupService {
     
     public SecGrpToAmTypeRelResponseDTO saveUpdateSecToAmTypeRel(SecGrpToAmTypeRelSaveRequestDTO request) throws Exception {
         SecGrpToAmTypeRelResponseDTO response = new SecGrpToAmTypeRelResponseDTO();
-        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         for (int i = 0; i < request.getSecGrpToAmTypeRelList().size(); i++) {
             if(!request.isIsDeleting()) {
                 AmType amType = auditDAO.getAmType(request.getSecGrpToAmTypeRelList().get(i).getAuditTypeCode(), 0, businessUnits);
@@ -345,7 +345,7 @@ public class SecurityGroupService {
     public SecGrpToCaTypeRelResponseDTO getSecToCaTypeRelList(SecGrpRelListRequestDTO request) {
         SecGrpToCaTypeRelResponseDTO response = new SecGrpToCaTypeRelResponseDTO();
         List<SecGrpToCaTypeRelDTO> res = new ArrayList();
-        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         List<GSecToCaType> secGrpToCaTypes = securityDao.getSecGrpRelList(request.getSecurityGroup(), request.getBusinessUnit(), GSecToCaType.class);
 
         for (int i = 0; i < secGrpToCaTypes.size(); i++) {
@@ -362,7 +362,7 @@ public class SecurityGroupService {
 
     public SecGrpToCaTypeRelResponseDTO saveUpdateSecToCaTypeRel(SecGrpToCaTypeRelSaveRequestDTO request) throws Exception {
         SecGrpToCaTypeRelResponseDTO response = new SecGrpToCaTypeRelResponseDTO();
-        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         for (int i = 0; i < request.getSecGrpToCaTypeRelList().size(); i++) {
             if(!request.isIsDeleting()) {
                 CaType caType = caTypeDAO.getCaType(businessUnits, request.getSecGrpToCaTypeRelList().get(i).getCaType());
@@ -388,7 +388,7 @@ public class SecurityGroupService {
     public SecGrpToChTypeRelResponseDTO getSecToChTypeRelList(SecGrpRelListRequestDTO request) {
         SecGrpToChTypeRelResponseDTO response = new SecGrpToChTypeRelResponseDTO();
         List<SecGrpToChTypeRelDTO> res = new ArrayList();
-        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         List<GSecToChType> secGrpToChTypes = securityDao.getSecGrpRelList(request.getSecurityGroup(), request.getBusinessUnit(), GSecToChType.class);
 
         for (int i = 0; i < secGrpToChTypes.size(); i++) {
@@ -405,7 +405,7 @@ public class SecurityGroupService {
     
     public SecGrpToChTypeRelResponseDTO saveUpdateSecToChTypeRel(SecGrpToChTypeRelSaveRequestDTO request) throws Exception {
         SecGrpToChTypeRelResponseDTO response = new SecGrpToChTypeRelResponseDTO();
-        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         for (int i = 0; i < request.getSecGrpToChTypeRelList().size(); i++) {
             if(!request.isIsDeleting()) {
                 ChType chType = chTypeDAO.getCaType(request.getSecGrpToChTypeRelList().get(i).getChType(), 0, businessUnits);
@@ -431,7 +431,7 @@ public class SecurityGroupService {
     public SecGrpToDmTypeRelResponseDTO getSecToDmTypeRelList(SecGrpRelListRequestDTO request) {
         SecGrpToDmTypeRelResponseDTO response = new SecGrpToDmTypeRelResponseDTO();
         List<SecGrpToDmTypeRelDTO> res = new ArrayList();
-        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         List<GSecToDmType> secGrpToDmTypes = securityDao.getSecGrpRelList(request.getSecurityGroup(), request.getBusinessUnit(), GSecToDmType.class);
 
         for (int i = 0; i < secGrpToDmTypes.size(); i++) {
@@ -448,7 +448,7 @@ public class SecurityGroupService {
     
     public SecGrpToDmTypeRelResponseDTO saveUpdateSecToDmTypeRel(SecGrpToDmTypeRelSaveRequestDTO request) throws Exception {
         SecGrpToDmTypeRelResponseDTO response = new SecGrpToDmTypeRelResponseDTO();
-        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         for (int i = 0; i < request.getSecGrpToDmTypeRelList().size(); i++) {
             if(!request.isIsDeleting()) {
                 DmType dmType = dmTypeDAO.getDmType(businessUnits, request.getSecGrpToDmTypeRelList().get(i).getDmTypeCode());
@@ -474,7 +474,7 @@ public class SecurityGroupService {
     public SecGrpToSprTypeRelResponseDTO getSecToSprTypeRelList(SecGrpRelListRequestDTO request) {
         SecGrpToSprTypeRelResponseDTO response = new SecGrpToSprTypeRelResponseDTO();
         List<SecGrpToSprTypeRelDTO> res = new ArrayList();
-        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         List<GSecToSprType> secGrpToSprTypes = securityDao.getSecGrpRelList(request.getSecurityGroup(), request.getBusinessUnit(), GSecToSprType.class);
 
         for (int i = 0; i < secGrpToSprTypes.size(); i++) {
@@ -491,7 +491,7 @@ public class SecurityGroupService {
     
     public SecGrpToSprTypeRelResponseDTO saveUpdateSecToSprTypeRel(SecGrpToSprTypeRelSaveRequestDTO request) throws Exception {
         SecGrpToSprTypeRelResponseDTO response = new SecGrpToSprTypeRelResponseDTO();
-        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         for (int i = 0; i < request.getSecGrpToSprTypeRelList().size(); i++) {
             if(!request.isIsDeleting()) {
                 SprType SprType = sprTypeDAO.getSprType(request.getSecGrpToSprTypeRelList().get(i).getSprType(),businessUnits);
@@ -517,7 +517,7 @@ public class SecurityGroupService {
     public SecGrpToDispCdRelResponseDTO getSecToDispCdRelList(SecGrpRelListRequestDTO request) {
         SecGrpToDispCdRelResponseDTO response = new SecGrpToDispCdRelResponseDTO();
         List<SecGrpToDispCdRelDTO> res = new ArrayList();
-        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         List<GSecToDisCdRel> secGrpToDispCds = securityDao.getSecGrpRelList(request.getSecurityGroup(), request.getBusinessUnit(), GSecToDisCdRel.class);
 
         for (int i = 0; i < secGrpToDispCds.size(); i++) {
@@ -534,7 +534,7 @@ public class SecurityGroupService {
     
     public SecGrpToDispCdRelResponseDTO saveUpdateSecToDispCdRel(SecGrpToDispCdRelSaveRequestDTO request) throws Exception {
         SecGrpToDispCdRelResponseDTO response = new SecGrpToDispCdRelResponseDTO();
-        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         for (int i = 0; i < request.getSecGrpToDispCdRelList().size(); i++) {
             if(!request.isIsDeleting()) {
                 GDispCodes gDispCodes = nonconformanceGeneralDAO.getDispCode(businessUnits, request.getSecGrpToDispCdRelList().get(i).getDisCode());
