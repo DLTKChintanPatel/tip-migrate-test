@@ -1,4 +1,4 @@
-// LINT_TAG 71C7D1F9F6136C9E8250A37850407DBC834FFBE898382AEAFC1CEB6E937F527C
+// LINT_TAG D65FB39B9FA98ED210513C06A290CCA8655EF05F14A86EB8FCD1C4662934564B
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -39,7 +39,7 @@ class WarehouseController extends ComponentController {
         }
 
         this.readOnly = this.userData.menuAccessMap.RIfrmGWarehouse92.accessType == 'E' ? false : true;
-        this.showPartNumberRelation = true;
+        this.showPartNumberRelation = (this.userData.businessUnitObj.enableWarehouseItemRel == 'T');
     }
 
     shouldHideItem(groupName) {
