@@ -12,7 +12,7 @@
                 </div>
             </div>
             <div class="col-md-2">
-                <button class="btn btn-primary" ng-click="vm.openMassUpdateModal()">
+                <button class="btn btn-primary" ng-click="vm.openMassUpdateModal()" ng-disabled="this.readOnly">
                     {{vm.vari[0].MASS_UPDATE}}
                 </button>
             </div>
@@ -23,25 +23,19 @@
                         }}</label>
                     <div class="row equal-margin">
                         <div class="col-sm-4">
-                            <label><input type="radio" ng-model="vm.domain.defaultItemType" value="E" ng-click="vm.onFilterChange()"/> {{
+                            <label><input type="radio" ng-model="vm.domain.defaultItemType" value="E" /> {{
                                 vm.vari[0].ENGINEERING }}</label>
                         </div>
                         <div class="col-sm-4">
-                            <label><input type="radio" ng-model="vm.domain.defaultItemType" value="M" ng-click="vm.onFilterChange()"/> {{
+                            <label><input type="radio" ng-model="vm.domain.defaultItemType" value="M" /> {{
                                 vm.vari[0].MANUFACTURING }}</label>
                         </div>
                         <div class="col-sm-4">
-                            <label><input type="radio" ng-model="vm.domain.defaultItemType" value="R" ng-click="vm.onFilterChange()"/> {{
+                            <label><input type="radio" ng-model="vm.domain.defaultItemType" value="R" /> {{
                                 vm.vari[0].REPAIR }}</label>
                         </div>
                     </div>
                 </div>
-            </div>
-            <div class="col-md-2">
-                <button class="btn" title="Save" ng-disabled="!vm.domain.partNumberChanged || vm.domain.screenReadOnly" 
-                    ng-click="vm.savePartChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                <button class="btn" title="Cancel" ng-disabled="!vm.domain.partNumberChanged || vm.domain.screenReadOnly" 
-                    ng-click="vm.cancelPartChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
             </div>
         </div>
     </div>

@@ -1,4 +1,4 @@
-// LINT_TAG F66463F7C34D18C823BFDC06944CD5D130234A87C0FB49B26149C2A352E0045F
+// LINT_TAG 9C400F8617C681CB61FB2133CD9320C38902AC44B48AE0869C6FA337EC1845F2
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -539,7 +539,7 @@ class ShopFloorExecutionController extends ComponentController {
             // if (self.domain.originalOperationGridData.length > 0) {
             //     let filter = dataGrid.getCombinedFilter();
             //     $log.info('filter', filter);
-            //     let sortOptions = dataGrid.getDataSource().sort();
+            //     let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
 
             //     self.domain.opMapSource.filter(filter ? filter : null);
             //     self.domain.opMapSource.sort(sortOptions ? sortOptions : null);

@@ -1,4 +1,4 @@
-// LINT_TAG F48D7C18412C776EC695A4990C351C9B8AEED8559F4B70C82355ED7D60B4BE28
+// LINT_TAG 2F00CEB0445CE5A472AAB1C1153FDE683ED9474FF7DB2326692F6D7B80944D8F
 'use strict';
 import $log from 'hlog';
 import TitleOccupationController from '../titleOccupation.controller';
@@ -108,7 +108,7 @@ class TitleOccupationListController extends TitleOccupationController {
             if(this.domain.titleOccupationGridData.length > 0){
                 let filter = dataGrid.getCombinedFilter();
                 $log.info('filter', filter);
-                let sortOptions = dataGrid.getDataSource().sort();
+                let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
 
                 let lastSelectedRow = self.domain.currentSelectedTitleOccupationRecord;
                 let keys = dataGrid.getSelectedRowKeys();

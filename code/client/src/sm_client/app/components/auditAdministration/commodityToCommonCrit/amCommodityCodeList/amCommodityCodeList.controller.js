@@ -1,3 +1,4 @@
+// LINT_TAG 128A74F06D1BF37D131EE6A82CF32A51B34B1615A66EB675D375506EFE28EC4C
 'use strict';
 import $log from 'hlog';
 import AuditAdministrationController from '../../auditAdministration.controller';
@@ -52,7 +53,7 @@ class AmCommodityCodeListController extends AuditAdministrationController {
             $log.info('onContentReady', e);
             let dataGrid = getGridInstance(this.amCommodityCodeListGridContainer);
             let filter =  dataGrid.getCombinedFilter();
-            let sortOptions =  dataGrid.getDataSource().sort();
+            let sortOptions =  dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
             if(filter){
                 this.auditadministrationdomain.currentCommodityCodeData = {}
             }

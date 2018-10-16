@@ -1,3 +1,4 @@
+// LINT_TAG 19174F45A2AF6CE6ED13DF9B95C3181970BEF0AA8DA49544B6237C66964D909D
 'use strict';
 import $log from 'hlog';
 import OperationToCommonRelationController from '../operationToCommonRelation.controller';
@@ -77,7 +78,7 @@ class OperationToCommonListController extends OperationToCommonRelationControlle
             if ( this.domain.operationToCommonGridData.length > 0 ) {
                 let filter = dataGrid.getCombinedFilter();
                 $log.info( 'filter', filter );
-                let sortOptions = dataGrid.getDataSource().sort();
+                let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
 
                 let lastSelectedRow = self.domain.currentSelectedOperationRecord;
                 let keys = dataGrid.getSelectedRowKeys();

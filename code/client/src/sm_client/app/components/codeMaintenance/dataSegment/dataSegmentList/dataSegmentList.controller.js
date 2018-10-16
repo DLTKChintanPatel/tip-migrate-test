@@ -1,4 +1,4 @@
-// LINT_TAG 5DA9371A0379C85E62C5B304D94B61F39095DB703B97C04083F425DC6F36A6C4
+// LINT_TAG 72F02E53AA65FBE6C84DB1FEF5E63ACD68C24A7451B8F83D9B8346C7288FC67B
 'use strict';
 import $log from 'hlog';
 import DataSegmentController from './../dataSegment.controller';
@@ -67,7 +67,7 @@ class DataSegmentListController extends DataSegmentController {
             if(this.domain.dataSegmentGridData.length > 0) {
                 let filter = dataGrid.getCombinedFilter();
                 $log.info('filter', filter);
-                let sortOptions = dataGrid.getDataSource().sort();
+                let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
 
                 let lastSelectedRow = self.domain.currentSelectedDataSegment;
                 let keys = dataGrid.getSelectedRowKeys();

@@ -1,4 +1,4 @@
-// LINT_TAG 3057CADCC8C25C3838C0D952B40538A578752025219775A6FC6D6D015B6E92F7
+// LINT_TAG F8B0463996504152185951F4B86F04D8E403051484C7608637CCC598F82905BE
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -18,6 +18,7 @@ class TaskCodeController extends CodeMaintenanceController {
             this.initLanguage( $timeout );
         }
 
+        $log.info("StateParams:", $stateParams);
         if($stateParams && $stateParams.accessType && $stateParams.accessType == "E"){
             this.domain.viewOnly = false;
         }else{
@@ -105,7 +106,7 @@ class TaskCodeController extends CodeMaintenanceController {
 
     createNewSegment(){
         this.domain.createRecord();
-        this.navToFormViewTab();
+        this.navToFormViewTab({'createData': true});
         this.segmentScope.$broadcast('CREATE_DATA');
     }
 
@@ -233,8 +234,8 @@ class TaskCodeController extends CodeMaintenanceController {
         this.$state.go('app.codemaintenance.taskcode.taskcodequery');
     }
 
-    navToFormViewTab(){
-        this.$state.go('app.codemaintenance.taskcode.taskcodeformview');
+    navToFormViewTab(params){
+        this.$state.go('app.codemaintenance.taskcode.taskcodeformview', params);
     }
 
 

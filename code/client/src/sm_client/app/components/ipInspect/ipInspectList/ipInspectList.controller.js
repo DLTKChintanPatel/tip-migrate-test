@@ -1,4 +1,4 @@
-// LINT_TAG 87A0D4928CDF55C35BA2AB195E450368FC26D9460F34C77CABB3C25A1020184B
+// LINT_TAG 394485D436C687F5F36957CF74BF37D653023533E71D53CB364D26467883A2DD
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -170,7 +170,7 @@ class IpInspectListController extends IpInspectController {
 
             let filter = dataGrid.getCombinedFilter();
             $log.info( 'filter', filter );
-            let sortOptions = dataGrid.getDataSource().sort();
+            let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
 
             var lastSelectedRow = this.domain.ipSelectRow;
             var keys = dataGrid.getSelectedRowKeys();

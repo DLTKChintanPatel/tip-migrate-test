@@ -1,4 +1,4 @@
-// LINT_TAG A868BACFCB2FF17416ED4DA3685F625DC31C7902A40CAAD593736B1C0CD6E46D
+// LINT_TAG B39317DB6782F2473A97F85D95F1F54DA609904387290AC6BB1FC7B14E050D46
 'use strict';
 import $log from 'hlog';
 import WarehouseController from '../warehouse.controller'
@@ -7,8 +7,6 @@ import {
     getGridInstance,
     getToolBarConfig,
     initGridStateStoring,
-    activatePivotGrid,
-    updatePivotGridConfig
 } from './../../../grid/grid.controller';
 
 class WarehousePartNumberController extends WarehouseController {
@@ -26,7 +24,7 @@ class WarehousePartNumberController extends WarehouseController {
         this.warehouseGenericName = this.enums.WAREHOUSE_PART_NUMBER_LIST_GENERIC_NAME;
 
         let self = this;
-
+        this.domain.defaultItemType = 'E';
         this.domain.warehousePartNumberData = [];
 
         $scope.$on('WAREHOUSE_RECORD_CHANGED', function (event, arg) {
@@ -35,6 +33,11 @@ class WarehousePartNumberController extends WarehouseController {
         $scope.$on('DELETE_WAREHOUSE_RECORD', function (event, arg) {
             self.loadData();
         });
+        $scope.$on('SAVE_WAREHOUSE_CHANGES', this.savePartChanges.bind(this));
+        $scope.$on('CANCEL_WAREHOUSE_CHANGES', function (event, arg) {
+            self.onFilterChange();
+        });
+        
         this.selectedPartNumberRelations = [];
         this.loadData();
     }
@@ -54,8 +57,8 @@ class WarehousePartNumberController extends WarehouseController {
                     let modifiedData = data.warehouseItemRelationList.map(row => {
                         return row;
                     });
-                    this.domain.warehousePartNumberData = modifiedData;
                     this.domain.unchangedWarehouseData = angular.copy(modifiedData);
+                    this.domain.warehousePartNumberData = this.getFilteredData();
                 } else {
                     this.domain.warehousePartNumberData = [];
                     this.domain.unchangedWarehouseData = [];
@@ -92,10 +95,14 @@ class WarehousePartNumberController extends WarehouseController {
         gridConfig.selection = {
             mode: 'multiple'
         };
-        gridConfig.editing = {
-            "mode": 'cell',
-            allowUpdating: true,
-        };
+
+        if (!this.readOnly) {
+            gridConfig.editing = {
+                "mode": 'row',
+                allowUpdating: true,
+            };
+        }
+
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady');
@@ -105,7 +112,7 @@ class WarehousePartNumberController extends WarehouseController {
             if (this.domain.warehousePartNumberData.length > 0) {
                 let filter = dataGrid.getCombinedFilter();
                 $log.info('filter', filter);
-                let sortOptions = dataGrid.getDataSource().sort();
+                let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
 
                 let lastSelectedRow = self.currentSelectedRecord;
                 let keys = dataGrid.getSelectedRowKeys();
@@ -168,7 +175,10 @@ class WarehousePartNumberController extends WarehouseController {
         }
 
         gridConfig.onRowUpdated = (row) => {
+            row.key.changed = true;
             this.domain.partNumberChanged = true;
+            this.domain.recordEdited = true;
+            this.domain.saveDataDisable = false;
         }
 
         return gridConfig;
@@ -179,22 +189,45 @@ class WarehousePartNumberController extends WarehouseController {
     }
 
     onFilterChange(){
-        this.cancelPartChanges();
+        this.domain.partNumberChanged = false;
+        this.domain.warehousePartNumberData = this.getFilteredData();
     }
 
     savePartChanges() {
+        const dataToSave = this.domain.warehousePartNumberData.filter(data => data.changed);
+        dataToSave.forEach(data => {
+            if(typeof(data.traceByHeatCode) === 'boolean') {
+                data.traceByHeatCode = data.traceByHeatCode ? 'T':'F';
+            }
 
-    }
+            if(typeof(data.traceByTraceCode) === 'boolean') {
+                data.traceByTraceCode = data.traceByTraceCode ? 'T':'F';
+            }
 
-    cancelPartChanges(){
-        this.domain.partNumberChanged = false;
-        this.domain.warehousePartNumberData = this.getFilteredData();
+            if(typeof(data.traceByDateCode) === 'boolean') {
+                data.traceByDateCode = data.traceByDateCode ? 'T':'F';
+            }
+            delete data.changed;
+        });
+        let params = {
+            warehouseItemRelationList: dataToSave
+        }
+
+        this.warehousePartNumberService.updateWarehouseItemRelations(params).then(data => {
+                if(data.success) {
+                    this.domain.partNumberChanged = false;
+                    this.clearDomainFlags();
+                } else {
+                    this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    angular.element('#warehousePartNumberWarningModal').modal('show');
+                }
+            })
     }
 
     getFilteredData() {
         let clonedData = angular.copy(this.domain.unchangedWarehouseData);
         return clonedData.filter(row => {
-            return (row.partNumber.indexOf(this.domain.partNumberFilter) > -1) && (!this.domain.defaultItemType || row.itemType == this.domain.defaultItemType);
+            return row.partNumber.toLowerCase().startsWith(this.domain.partNumberFilter.toLowerCase());
         });
     }
 
@@ -214,7 +247,7 @@ class WarehousePartNumberController extends WarehouseController {
             this.initializeMassUpdateData();
             angular.element('#partNumberRelationMassUpdateModal').modal('show');
         } else {
-            this.warningMessage = this.vari[0]['SELECT_AT_LEAST_ONE_ITEM_FORM_MASS_UPDATE'];
+            this.warningMessage = this.vari[0].SELECT_AT_LEAST_ONE_ITEM_FORM_MASS_UPDATE;
             angular.element('#warehousePartNumberWarningModal').modal('show');
         }
     }
@@ -247,7 +280,7 @@ class WarehousePartNumberController extends WarehouseController {
                     return row;
                 });
             } else {
-                this.warningMessage = data.message;
+                this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                 angular.element('#warehousePartNumberWarningModal').modal('show');
             }
         });

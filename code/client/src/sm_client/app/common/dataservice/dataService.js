@@ -1,4 +1,4 @@
-// LINT_TAG C02BF7AA2CB0E19F92788D9CA5310BA58CD131C058F801AC30EE44247DC5E553
+// LINT_TAG 723235C64B1B09A48030E0E1714DFD89C881FA61A6698A594F09A0C0817FD086
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4084,6 +4084,23 @@ class DataService {
     }
 
     //Record Lock
+    getSecurityGroupQueryResult( params ) {
+        return this.doPut("securityGroup/query", params);
+    }
+
+    saveOrUpdateSecurityGroup( params ) {
+        return this.doPut("securityGroup/saveOrUpdate", params);
+    }
+
+    getSecGrpToApprRelList( params ) {
+        return this.doPut("securityGroup/apprGrpRel/list", params);
+    }
+
+    updateSecGrpToApprRel( params ) {
+        return this.doPut("securityGroup/apprGrpRel/update", params);
+    }
+
+    //Record Lock
     saveOrUpdateRecordLock(params) {
         return this.doPut("saveOrUpdateRecordLock", params);
     }
@@ -4124,6 +4141,14 @@ class DataService {
 
     updateWarehouseItemRelations(params) {
         return this.doPut("cm/updateWarehouseItemRelations", params);
+    }
+
+    saveUpdateGeneralCustomerData(params) {
+        return this.doPut("cm/saveUpdateGeneralCustomerData", params);
+    }
+
+    saveOrUpdateSecurityGroup(params) {
+        return this.doPut("securityGroup/saveOrUpdate", params);
     }
 
     static factory ( $q, $http, restService ) {

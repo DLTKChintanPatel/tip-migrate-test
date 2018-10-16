@@ -1,4 +1,4 @@
-// LINT_TAG AC8778457B67E1C510BB56EF83AE009B6502CED1A793CA3E9185D2717A9990BD
+// LINT_TAG 7F0FF89352052EF0417893FBE4D118FA29DE1E06A66A6C6E4ACE79D22420568E
 'use strict';
 import $log from 'hlog';
 import Enums from '../../../common/enums';
@@ -390,11 +390,12 @@ class ncTypeSetupDomain{
             "binLocationValidate": "O",
             "suppressMrpDispUpdates": "F",
             "validateOnSubassyAppliesTo": "B",
-            "rnmbrValidate": "O",
+            "rNmbrValidate": "V",
             "isCommentRevised": "F",
             "isAttachmentModified":"F",
             "commentText":""
         }
+        this.originalNcType = {};
     }
 
     setNcType( ncType ) {

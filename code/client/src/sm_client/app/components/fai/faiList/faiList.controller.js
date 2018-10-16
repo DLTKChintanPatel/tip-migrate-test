@@ -1,3 +1,4 @@
+// LINT_TAG 9A313E44317870B928B942582B4A5DB0E2C97098CCFCF66CC6E355E669EBE295
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -75,7 +76,7 @@ class FaiListController extends FaiController {
 
             let filter = dataGrid.getCombinedFilter();
             $log.info( 'filter', filter );
-            let sortOptions = dataGrid.getDataSource().sort();
+            let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
             // if(filter){
             //     this.domain.setSelectedListRow(null);
             // }

@@ -1,7 +1,7 @@
 <div class="container-fluid white-bk">
     <div class="col-xs-12">
         <div class="row">
-            <div class="row equal-margin margin-betn-divs ">
+            <fieldset class="scheduler-border">
                 <div class="col-xs-12">
                     <div class="col-sm-6">
                         <label ng-attr-title="{{vm.vari[0].RECEIVER_NUMBER}}">{{vm.vari[0].FORCE_CAUSE_CODE_FIELD_ON_NC_DISCREPANCY}}</label>
@@ -41,114 +41,114 @@
                         </div>
                     </div>
                 </div>
-            </div>
+            </fieldset>
         </div>
     </div>
-    <div class="col-xs-12 equal-margin margin-betn-divs ">
-        <div class="col-xs-12">
-            <label class="section-font-size-header" ng-attr-title="{{vm.vari[0].REQUIRE_CODES_TO_BE_FILLED_IN_STATUS}}">{{vm.vari[0].REQUIRE_CODES_TO_BE_FILLED_IN_STATUS}}</label>
-        </div>
-        <div class="row container-fluid margin-betn-divs col-xs-12 col-sm-6 col-lg-2 col-md-2">
-            <div>
-                <label class="section-font-size-header">{{vm.vari[0].STATUS_NEW}}</label>
+    <div>
+        <fieldset class="scheduler-border">
+			<legend class="scheduler-border" ng-attr-title="{{vm.vari[0].REQUIRE_CODES_TO_BE_FILLED_IN_STATUS}}">{{vm.vari[0].REQUIRE_CODES_TO_BE_FILLED_IN_STATUS}}</legend>
+            <div class="row container-fluid col-xs-12 col-sm-6 col-lg-2 col-md-2">
+                <fieldset class="scheduler-border">
+			        <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].STATUS_NEW}}">{{vm.vari[0].STATUS_NEW}}</legend>
+                    <div>
+                        <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.ncType.fillDefNew" ng-change="vm.dataModified()"/>
+                        <label>{{vm.vari[0].DEFECT_CODE}}</label>
+                    </div>
+                    <div>
+                        <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.ncType.fillDefLocNew" ng-change="vm.dataModified()"/>
+                        <label>{{vm.vari[0].DEFECT_LOCATION}}</label>
+                    </div>
+                    <div>
+                        <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.ncType.fillDisNew" ng-change="vm.dataModified()"/>
+                        <label>{{vm.vari[0].PREDISPOSITION}}</label>
+                    </div>
+                    <div>
+                        <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.ncType.fillCcNew" ng-change="vm.dataModified()"/>
+                        <label>{{vm.vari[0].CAUSE_CODE}}</label>
+                    </div>
+                    <div>
+                        <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.ncType.fillPcNew" ng-change="vm.dataModified()"/>
+                        <label>{{vm.vari[0].PROCESS_CODE}}</label>
+                    </div>
+                </fieldset>
             </div>
-            <div>
-                <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.ncType.fillDefNew" ng-change="vm.dataModified()"/>
-                <label>{{vm.vari[0].DEFECT_CODE}}</label>
+            <div class="container-fluid col-xs-12 col-sm-6 col-lg-2 col-md-2">
+                <fieldset class="scheduler-border">
+                    <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].STATUS_WPD}}">{{vm.vari[0].STATUS_WPD}}</legend>
+                    <div>
+                        <input type="checkbox" ng-disabled="vm.screenIsViewOnly || vm.domain.ncType.activatePre != 'T'" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.ncType.fillDefWpd" ng-change="vm.dataModified()"/>
+                        <label>{{vm.vari[0].DEFECT_CODE}}</label>
+                    </div>
+                    <div>
+                        <input type="checkbox" ng-disabled="vm.screenIsViewOnly || vm.domain.ncType.activatePre != 'T'" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.ncType.fillDefLocWpd" ng-change="vm.dataModified()"/>
+                        <label>{{vm.vari[0].DEFECT_LOCATION}}</label>
+                    </div>
+                    <div>
+                        <input type="checkbox" ng-disabled="vm.screenIsViewOnly || vm.domain.ncType.activatePre != 'T'" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.ncType.fillDisWpd" ng-change="vm.dataModified()"/>
+                        <label>{{vm.vari[0].PREDISPOSITION}}</label>
+                    </div>
+                    <div>
+                        <input type="checkbox" ng-disabled="vm.screenIsViewOnly || vm.domain.ncType.activatePre != 'T'" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.ncType.fillCcWpd" ng-change="vm.dataModified()"/>
+                        <label>{{vm.vari[0].CAUSE_CODE}}</label>
+                    </div>
+                    <div>
+                        <input type="checkbox" ng-disabled="vm.screenIsViewOnly || vm.domain.ncType.activatePre != 'T'" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.ncType.fillPcWpd" ng-change="vm.dataModified()"/>
+                        <label>{{vm.vari[0].PROCESS_CODE}}</label>
+                    </div>
+                </fieldset>
             </div>
-            <div>
-                <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.ncType.fillDefLocNew" ng-change="vm.dataModified()"/>
-                <label>{{vm.vari[0].DEFECT_LOCATION}}</label>
+            <div class="container-fluid col-xs-12 col-sm-6 col-lg-2 col-md-2">
+                <fieldset class="scheduler-border">
+                    <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].STATUS_SPR}}">{{vm.vari[0].STATUS_SPR}}</legend>
+                    <div>
+                        <input type="checkbox" ng-disabled="vm.screenIsViewOnly || vm.domain.ncType.activateSpr != 'T'" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.ncType.fillDefSpr" ng-change="vm.dataModified()"/>
+                        <label>{{vm.vari[0].DEFECT_CODE}}</label>
+                    </div>
+                    <div>
+                        <input type="checkbox" ng-disabled="vm.screenIsViewOnly || vm.domain.ncType.activateSpr != 'T'" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.ncType.fillDefLocSpr" ng-change="vm.dataModified()"/>
+                        <label>{{vm.vari[0].DEFECT_LOCATION}}</label>
+                    </div>
+                    <div>
+                        <input type="checkbox" ng-disabled="vm.screenIsViewOnly || vm.domain.ncType.activateSpr != 'T'" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.ncType.fillDisSpr" ng-change="vm.dataModified()"/>
+                        <label>{{vm.vari[0].PREDISPOSITION}}</label>
+                    </div>
+                    <div>
+                        <input type="checkbox" ng-disabled="vm.screenIsViewOnly || vm.domain.ncType.activateSpr != 'T'" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.ncType.fillCcSpr" ng-change="vm.dataModified()"/>
+                        <label>{{vm.vari[0].CAUSE_CODE}}</label>
+                    </div>
+                    <div>
+                        <input type="checkbox" ng-disabled="vm.screenIsViewOnly || vm.domain.ncType.activateSpr != 'T'" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.ncType.fillPcSpr" ng-change="vm.dataModified()"/>
+                        <label>{{vm.vari[0].PROCESS_CODE}}</label>
+                    </div>
+                </fieldset>
             </div>
-            <div>
-                <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.ncType.fillDisNew" ng-change="vm.dataModified()"/>
-                <label>{{vm.vari[0].PREDISPOSITION}}</label>
+            <div class="container-fluid margin-betn-divs col-xs-12 col-sm-6 col-lg-2 col-md-2">
+                <fieldset class="scheduler-border">
+                    <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].STATUS_WCA}}">{{vm.vari[0].STATUS_WCA}}</legend>
+                    <div>
+                        <input type="checkbox" ng-disabled="vm.screenIsViewOnly || vm.domain.ncType.activateNca != 'T'" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.ncType.fillCcWca" ng-change="vm.dataModified()"/>
+                        <label>{{vm.vari[0].CAUSE_CODE}}</label>
+                    </div>
+                    <div>
+                        <input type="checkbox" ng-disabled="vm.screenIsViewOnly || vm.domain.ncType.activateNca != 'T'" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.ncType.fillCaWca" ng-change="vm.dataModified()"/>
+                        <label>{{vm.vari[0].CORRECTIVE_ACTION}}</label>
+                    </div>
+                </fieldset>
             </div>
-            <div>
-                <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.ncType.fillCcNew" ng-change="vm.dataModified()"/>
-                <label>{{vm.vari[0].CAUSE_CODE}}</label>
+            <div class="container-fluid margin-betn-divs col-xs-12 col-sm-6 col-lg-2 col-md-2">
+                <fieldset class="scheduler-border">
+                    <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].STATUS_WD}}">{{vm.vari[0].STATUS_WD}}</legend>
+                    <div>
+                        <input type="checkbox" ng-disabled="vm.screenIsViewOnly || vm.domain.ncType.activateDis != 'T'" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.ncType.fillCcWd" ng-change="vm.dataModified()"/>
+                        <label>{{vm.vari[0].CAUSE_CODE}}</label>
+                    </div>
+                    <div>
+                        <input type="checkbox" ng-disabled="vm.screenIsViewOnly || vm.domain.ncType.activateDis != 'T'" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.ncType.fillDisWd" ng-change="vm.dataModified()"/>
+                        <label>{{vm.vari[0].DISPOSITION_CODE}}</label>
+                    </div>
+                </fieldset>
             </div>
-            <div>
-                <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.ncType.fillPcNew" ng-change="vm.dataModified()"/>
-                <label>{{vm.vari[0].PROCESS_CODE}}</label>
-            </div>
-        </div>
-        <div class="container-fluid margin-betn-divs col-xs-12 col-sm-6 col-lg-2 col-md-2">
-            <div>
-                <label class="section-font-size-header">{{vm.vari[0].STATUS_WPD}}</label>
-            </div>
-            <div>
-                <input type="checkbox" ng-disabled="vm.screenIsViewOnly || vm.domain.ncType.activatePre != 'T'" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.ncType.fillDefWpd" ng-change="vm.dataModified()"/>
-                <label>{{vm.vari[0].DEFECT_CODE}}</label>
-            </div>
-            <div>
-                <input type="checkbox" ng-disabled="vm.screenIsViewOnly || vm.domain.ncType.activatePre != 'T'" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.ncType.fillDefLocWpd" ng-change="vm.dataModified()"/>
-                <label>{{vm.vari[0].DEFECT_LOCATION}}</label>
-            </div>
-            <div>
-                <input type="checkbox" ng-disabled="vm.screenIsViewOnly || vm.domain.ncType.activatePre != 'T'" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.ncType.fillDisWpd" ng-change="vm.dataModified()"/>
-                <label>{{vm.vari[0].PREDISPOSITION}}</label>
-            </div>
-            <div>
-                <input type="checkbox" ng-disabled="vm.screenIsViewOnly || vm.domain.ncType.activatePre != 'T'" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.ncType.fillCcWpd" ng-change="vm.dataModified()"/>
-                <label>{{vm.vari[0].CAUSE_CODE}}</label>
-            </div>
-            <div>
-                <input type="checkbox" ng-disabled="vm.screenIsViewOnly || vm.domain.ncType.activatePre != 'T'" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.ncType.fillPcWpd" ng-change="vm.dataModified()"/>
-                <label>{{vm.vari[0].PROCESS_CODE}}</label>
-            </div>
-        </div>
-        <div class="container-fluid margin-betn-divs col-xs-12 col-sm-6 col-lg-2 col-md-2">
-            <div>
-                <label class="section-font-size-header">{{vm.vari[0].STATUS_SPR}}</label>
-            </div>
-            <div>
-                <input type="checkbox" ng-disabled="vm.screenIsViewOnly || vm.domain.ncType.activateSpr != 'T'" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.ncType.fillDefSpr" ng-change="vm.dataModified()"/>
-                <label>{{vm.vari[0].DEFECT_CODE}}</label>
-            </div>
-            <div>
-                <input type="checkbox" ng-disabled="vm.screenIsViewOnly || vm.domain.ncType.activateSpr != 'T'" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.ncType.fillDefLocSpr" ng-change="vm.dataModified()"/>
-                <label>{{vm.vari[0].DEFECT_LOCATION}}</label>
-            </div>
-            <div>
-                <input type="checkbox" ng-disabled="vm.screenIsViewOnly || vm.domain.ncType.activateSpr != 'T'" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.ncType.fillDisSpr" ng-change="vm.dataModified()"/>
-                <label>{{vm.vari[0].PREDISPOSITION}}</label>
-            </div>
-            <div>
-                <input type="checkbox" ng-disabled="vm.screenIsViewOnly || vm.domain.ncType.activateSpr != 'T'" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.ncType.fillCcSpr" ng-change="vm.dataModified()"/>
-                <label>{{vm.vari[0].CAUSE_CODE}}</label>
-            </div>
-            <div>
-                <input type="checkbox" ng-disabled="vm.screenIsViewOnly || vm.domain.ncType.activateSpr != 'T'" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.ncType.fillPcSpr" ng-change="vm.dataModified()"/>
-                <label>{{vm.vari[0].PROCESS_CODE}}</label>
-            </div>
-        </div>
-        <div class="container-fluid margin-betn-divs col-xs-12 col-sm-6 col-lg-2 col-md-2">
-            <div>
-                <label class="section-font-size-header">{{vm.vari[0].STATUS_WCA}}</label>
-            </div>
-            <div>
-                <input type="checkbox" ng-disabled="vm.screenIsViewOnly || vm.domain.ncType.activateNca != 'T'" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.ncType.fillCcWca" ng-change="vm.dataModified()"/>
-                <label>{{vm.vari[0].CAUSE_CODE}}</label>
-            </div>
-            <div>
-                <input type="checkbox" ng-disabled="vm.screenIsViewOnly || vm.domain.ncType.activateNca != 'T'" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.ncType.fillCaWca" ng-change="vm.dataModified()"/>
-                <label>{{vm.vari[0].CORRECTIVE_ACTION}}</label>
-            </div>
-        </div>
-        <div class="container-fluid margin-betn-divs col-xs-12 col-sm-6 col-lg-2 col-md-2">
-            <div>
-                <label class="section-font-size-header">{{vm.vari[0].STATUS_WD}}</label>
-            </div>
-            <div>
-                <input type="checkbox" ng-disabled="vm.screenIsViewOnly || vm.domain.ncType.activateDis != 'T'" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.ncType.fillCcWd" ng-change="vm.dataModified()"/>
-                <label>{{vm.vari[0].CAUSE_CODE}}</label>
-            </div>
-            <div>
-                <input type="checkbox" ng-disabled="vm.screenIsViewOnly || vm.domain.ncType.activateDis != 'T'" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.ncType.fillDisWd" ng-change="vm.dataModified()"/>
-                <label>{{vm.vari[0].DISPOSITION_CODE}}</label>
-            </div>
-        </div>
+        </fieldset>
     </div>
 </div>
 

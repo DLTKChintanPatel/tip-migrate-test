@@ -1,3 +1,4 @@
+// LINT_TAG ED05210AD01D7A29EC41A4B4751CC1AA1E2A36DAA093B4A8ABBEBCC0B55140C3
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -69,7 +70,7 @@ class OperationCodeListController extends OperationCodeController {
             if(this.domain.operationCodeGridData.length > 0){
                 let filter =  dataGrid.getCombinedFilter();
                 $log.info('filter', filter);
-                let sortOptions =  dataGrid.getDataSource().sort();
+                let sortOptions =  dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
 
                 let lastSelectedRow = self.domain.currentSelectedOperationRecord;
                 let keys = dataGrid.getSelectedRowKeys();

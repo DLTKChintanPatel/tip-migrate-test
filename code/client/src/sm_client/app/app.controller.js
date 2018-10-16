@@ -1,4 +1,4 @@
-// LINT_TAG 41784D97039B087509A7596D1F8C744D2B3C1338641B96A2065BEC5B97A91E3B
+// LINT_TAG 71478868D3434B5545CDCBB6E607B995BCDECD20D3D9EF38E8CEB9D90BC18045
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2698,7 +2698,7 @@ class AppController extends ComponentController {
                                     {
                                         "isVisible": true,
                                         "name": "Menu Access Control",
-                                        "url": "app.accesscontrol.menuitemaccess.securitygrouplist"
+                                        "url": "app.accesscontrol.menuitemaccess.securitygrouplist",
                                     }
                                 ]
                             }
@@ -2717,9 +2717,10 @@ class AppController extends ComponentController {
                                 "url": "app.codemaintenance.recordlock.recordlockquery",
                                 "isVisible": this.userCanViewPage('ACfrmGLockFile326')
                             },{
-                                "name": "Security Group",
+                                "name": lang.SECURITY_GROUP,
                                 "url": "app.accesscontrol.acsecuritygroup.acsecuritygroupquery",
-                                "isVisible": true
+                                "isVisible": this.userCanViewPage('ACfrmSecGroupMaint326'),
+                                "accessType": this.userData.menuAccessMap["ACfrmSecGroupMaint326"] ? this.userData.menuAccessMap["ACfrmSecGroupMaint326"].accessType : "N"
                             },
                             ]
                             },
@@ -2929,13 +2930,12 @@ class AppController extends ComponentController {
                                         "url": "app.codemaintenance.workordertype.workordertypequery",
                                         "accessType": this.userData.menuAccessMap["NCfrmNcTaskCode188"] ? this.userData.menuAccessMap["NCfrmNcTaskCode188"].accessType : "N"
                                     },
-                                    // Put on Hold 10/11/2018
-                                    // {
-                                    //     "isVisible": this.userCanViewPage('NCfrmGCustomer188'),
-                                    //     "name": lang.CUSTOMER_MASTER,
-                                    //     "url": "app.codemaintenance.customermaster.customermasterquery",
-                                    //     "accessType": this.userData.menuAccessMap["NCfrmGCustomer188"] ? this.userData.menuAccessMap["NCfrmGCustomer188"].accessType : "N"
-                                    // },
+                                    {
+                                        "isVisible": this.userCanViewPage('NCfrmGCustomer188'),
+                                        "name": lang.CUSTOMER_MASTER,
+                                        "url": "app.codemaintenance.customermaster.customermasterquery",
+                                        "accessType": this.userData.menuAccessMap["NCfrmGCustomer188"] ? this.userData.menuAccessMap["NCfrmGCustomer188"].accessType : "N"
+                                    },
                                     {
                                         "name": lang.WAREHOUSE,
                                         "url": "app.codemaintenance.warehouse.warehousequery",

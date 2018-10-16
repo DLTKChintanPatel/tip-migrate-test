@@ -1,4 +1,4 @@
-// LINT_TAG E0E6071DDD3C3A6D5C3AAEF8C4F5107729D99B61B4713D39F6C24BC4470DA20
+// LINT_TAG 89BB1F31A24572EC98171E2163FE538299391D57338171A09445AD5F9FE81796
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -215,7 +215,7 @@ class AuditListController extends AuditProcessController {
 
             let filter = dataGrid.getCombinedFilter();
             $log.info('filter', filter);
-            let sortOptions = dataGrid.getDataSource().sort();
+            let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
             // if(filter){
             //     this.domain.setSelectedListRow(null);
             // }

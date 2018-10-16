@@ -1,4 +1,4 @@
-// LINT_TAG EC066C957CCFDBF5A05D6DD1692F0EB3279671C9AFDB68C0AD8E5FABEE69343A
+// LINT_TAG E41542A61B83B4F590534307FB95257D898F56F1820D3F08A9CD8DF51592FDBF
 'use strict';
 import $log from 'hlog';
 import ncVoidController from '../ncVoid.controller';
@@ -10,14 +10,14 @@ class ncVoidListController extends ncVoidController {
         super('ncVoidList', dataService, ncvoiddomain, ncVoidListService, $state, $stateParams, $q, $scope, $timeout);
         // super.activate();
         this.ncVoidListService = ncVoidListService;
-        
+
         this.ncVoidGridContainer = "ncVoidGridContainer";
         this.ncVoidGridConfig = this.getNcVoidGridConfig(this);
 
         var self = this;
-        $scope.$on( 'NC_VOID_CHANGED', function () {
+        $scope.$on('NC_VOID_CHANGED', function () {
             self.changeSelectedRow();
-        } );
+        });
     }
 
     getNcVoidGridConfig(self) {
@@ -52,45 +52,43 @@ class ncVoidListController extends ncVoidController {
             superOnContentReady(e);
             if (self.domain.voidGridData.length > 0) {
                 if (self.domain.currentVoidIndex < 0) {
-                    e.component.selectRowsByIndexes(0);
+                    e.component.selectRowsByIndexes([0]);
                     self.domain.currentVoidIndex = 0;
                     self.domain.currentVoidRecord = self.domain.voidGridData[0];
                 } else {
-                    $log.info("crrentVoidIndex:", self.domain.currentVoidIndex)
-                    e.component.selectRowsByIndexes(self.domain.currentVoidIndex);
+                    $log.info("currentVoidIndex:", self.domain.currentVoidIndex)
+                    this.scrollToListRow(e.component, this.domain.currentVoidIndex);
+                    e.component.selectRows([self.domain.currentVoidRecord]);
+                    //e.component.selectRowsByIndexes([self.domain.currentVoidIndex]);
                 }
             }
         };
-        gridConfig.onSelectionChanged = (e) => {
-            $log.info('onSelectionChanged', e, self.domain.currentVoidIndex);
-            self.domain.currentVoidIndex = self.domain.voidGridData.indexOf(e.selectedRowsData[0]);
-            $log.info("index: ", self.domain.currentVoidIndex);
-            self.domain.currentVoidRecord = self.domain.voidGridData[self.domain.currentVoidIndex];
-            $log.info("rec: ", self.domain.currentVoidRecord);
-        };
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
+            self.domain.currentVoidIndex = self.domain.voidGridData.indexOf(e.data);
+            self.domain.currentVoidRecord = self.domain.voidGridData[self.domain.currentVoidIndex];
             self.navToFormViewTab(e);
         };
         return gridConfig;
     }
 
-    changeSelectedRow () {
+    changeSelectedRow() {
         $log.info("changeSelectedRow: ", this.domain.currentVoidIndex);
-        let dataGrid = getGridInstance( this.ncVoidGridContainer );
-        this.scrollToListRow( dataGrid, this.domain.currentVoidIndex );
-        dataGrid.selectRowsByIndexes( this.domain.currentVoidIndex );
+        let dataGrid = getGridInstance(this.ncVoidGridContainer);
+        this.scrollToListRow(dataGrid, this.domain.currentVoidIndex);
+        dataGrid.selectRows([this.domain.currentVoidRecord]);
+        dataGrid.repaintRows([this.domain.currentVoidIndex]);
     }
 
-    scrollToListRow ( dataGrid, rowIndex ) {
+    scrollToListRow(dataGrid, rowIndex) {
         $log.info("pageIndex:", dataGrid.pageIndex());
-        if ( rowIndex >= 0 ) {
+        if (rowIndex >= 0) {
             let pgSize = dataGrid.pageSize();
             $log.info("pgSize: ", pgSize);
-            let pageIndex = Math.floor( rowIndex / pgSize );
+            let pageIndex = Math.floor(rowIndex / pgSize);
             $log.info("pageIndex:", pageIndex);
-            if ( pageIndex !== dataGrid.pageIndex() ) {
-                dataGrid.pageIndex( pageIndex );
+            if (pageIndex !== dataGrid.pageIndex()) {
+                dataGrid.pageIndex(pageIndex);
             }
         }
     }

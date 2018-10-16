@@ -1,4 +1,4 @@
-// LINT_TAG CE1DAE555E497DE5502EB19B8BDF02065ED75032A776767945F4EEE783FFEF4E
+// LINT_TAG 9FDC0ED524FCBC60613EC6241B749BB9A30CB7B771914C49A7249E7EFB8F7D6B
 'use strict';
 import $log from 'hlog';
 import { openAlternatePartFindForm } from '../../common/alternatePartFindForm/alternatePartFindForm.controller';
@@ -87,6 +87,8 @@ class NcIdentificationController extends NonconformanceController {
         this.canEditThisStatus = false;
         this.serialsAlreadyAssigned = false;
         this.hasDependency = true;
+        this.workOrder = null;
+        this.workOrderSerials = [];
         // if(this.$state.previousState == "app.ipinspect.ipinspectresult" && this.stateParams){
         //     this.domain.setNcType(this.stateParams.ncType);
         //     this.isFrom
@@ -224,6 +226,7 @@ class NcIdentificationController extends NonconformanceController {
                         this.updateWithNcRecord(self.ncRecord); // TESTING THIS
                         this.initUISortingOptions();
                         this.loadNcIdentificationData();
+                        this.getWorkOrder();
                     }
                 } );
         } else {
@@ -254,10 +257,30 @@ class NcIdentificationController extends NonconformanceController {
                 this.ncRecord.operationCode = this.domain.sfeOperation.woOperationStepRecord.operationCode;
                 this.ncRecord.stepOrder = this.domain.sfeOperation.woOperationStepRecord.stepOrder;
                 this.ncRecord.stepOrderSub = this.domain.sfeOperation.woOperationStepRecord.stepOrderSub;
+                this.getWorkOrder();
                 if ( this.isSfeLinkedSerializedNc() ) {
                     this.handleLinkedSerializedAssignment();
                 }
             }
+        }
+    }
+
+    getWorkOrder () {
+        if (this.ncRecord.workOrder) {
+            let params = {
+                workOrder: this.ncRecord.workOrder,
+                businessUnit: this.userData.businessUnit
+            }
+            this.ncIdentificationService.getWorkOrder(params).then(data => {
+                if (data.message) {
+                    this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    angular.element('#warningMessNcIdent').modal('show');
+                } else if (data.workOrder) {
+                    this.workOrder = data.workOrder;
+                } else {
+                    this.workOrder = null;
+                }
+            });
         }
     }
 
@@ -764,16 +787,61 @@ class NcIdentificationController extends NonconformanceController {
         return true;
     }
 
-    popUpTracebilityModal () {
-        this.isTraceBySerial = false;
-        this.isTraceByLotDateHeat = false;
-        if ( this.isTraceByLotDateHeatDisabled ) {
-            this.isTraceByLotDateHeat = true;
-            this.isTraceByNone = false;
-        }
-        if ( this.isTraceBySerialDisabled ) {
-            this.isTraceBySerial = true;
-            this.isTraceByNone = false;
+    popUpTracebilityModal() {
+        if (this.ncRecord.workOrder) {
+            let foundSerial = false;
+            let params = {
+                workOrder: this.ncRecord.workOrder,
+                businessUnit: this.userData.businessUnit
+            };
+            this.workOrderSerials = []
+            this.ncIdentificationService.getWoSerialNumbers(params).then(data => {
+                if (data.message) {
+                    this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    angular.element('#warningMessNcIdent').modal('show');
+                } else {
+                    for (let entry of data.snTransCurrList) {
+                        let serialNumObj = {
+                            "serialNumber": entry.serialnum
+                        };
+                        this.workOrderSerials.push(serialNumObj);
+                        foundSerial = true;
+                    }
+                    console.log(`SERIALS: ${JSON.stringify(this.workOrderSerials)}`);
+                    if (foundSerial) {
+                        this.isTraceBySerial = true;
+                        this.isTraceByLotDateHeat = false;
+                        this.isTraceByNone = false;
+                    } else {
+                        this.isTraceBySerial = false;
+                        this.isTraceByLotDateHeat = false;
+                        if (this.isTraceByLotDateHeatDisabled) {
+                            this.isTraceByLotDateHeat = true;
+                            this.isTraceByNone = false;
+                        }
+                        if (this.isTraceBySerialDisabled) {
+                            this.isTraceBySerial = true;
+                            this.isTraceByNone = false;
+                        }
+                    }
+                    if (this.ncType.promptForTraceability == 'T') {
+                        angular.element('#tracebility').modal('show');
+                    } else {
+                        this.clickOkOnTraceModal();
+                    }
+                }
+            });
+        } else {
+            this.isTraceBySerial = false;
+            this.isTraceByLotDateHeat = false;
+            if ( this.isTraceByLotDateHeatDisabled ) {
+                this.isTraceByLotDateHeat = true;
+                this.isTraceByNone = false;
+            }
+            if ( this.isTraceBySerialDisabled ) {
+                this.isTraceBySerial = true;
+                this.isTraceByNone = false;
+            }
         }
         if ( this.ncType.promptForTraceability == 'T' ) {
             angular.element( '#tracebility' ).modal( 'show' );
@@ -1154,7 +1222,7 @@ class NcIdentificationController extends NonconformanceController {
         this.setElementState( "ncProject", this.ncType.lockProjectFld, this.ncType.projectValidate, "F" );
         this.setElementState( "ncQtyInsp", "F", "O", this.ncType.forceInspectQty );
         this.setElementState( "ncQtyNc", "F", "O", "T" );
-        this.setElementState( "ncRecNum", "F", this.ncType.rnmbrValidate, "F" );
+        this.setElementState( "ncRecNum", "F", this.ncType.rNmbrValidate, "F" );
         this.setElementState( "ncReferenceDoc", "F", this.ncType.refDocValidate, this.ncType.forceReferenceDoc );
         this.setElementState( "ncSummary", "F", "O", this.ncType.forceNcSummary );
         this.setElementState( "ncSupplier", this.ncType.lockSupplierFld, this.ncType.snValidate, "F", this.ncType.editSupplierWoReverse );
@@ -1259,7 +1327,7 @@ class NcIdentificationController extends NonconformanceController {
         self.ncType.projectValidate = self.lookUpUIElementById.ncProject.validationType;
         self.ncType.lockProjectFld = self.lookUpUIElementById.ncProject.isLocked? "T" : "F";
         self.ncType.forceInspectQty = self.lookUpUIElementById.ncQtyInsp.forceRequired? "T" : "F";
-        self.ncType.rnmbrValidate = self.lookUpUIElementById.ncRecNum.validationType;
+        self.ncType.rNmbrValidate = self.lookUpUIElementById.ncRecNum.validationType;
         self.ncType.refDocValidate = self.lookUpUIElementById.ncReferenceDoc.validationType;
         self.ncType.forceReferenceDoc = self.lookUpUIElementById.ncReferenceDoc.forceRequired? "T" : "F";
         self.ncType.forceNcSummary = self.lookUpUIElementById.ncSummary.forceRequired? "T" : "F";
@@ -1329,7 +1397,7 @@ class NcIdentificationController extends NonconformanceController {
     workOrderModified () {
         if ( !this.dataLoading ) {
             this.dataModified();
-            if ( this.ncRecord.workOrder && this.ncRecord.workOrder.indexOf('%') === -1 && this.ncRecord.workOrder.indexOf('_') === -1) {
+            if ( this.ncRecord.workOrder ) {
                 let params = {
                     workOrder: this.ncRecord.workOrder,
                     businessUnit: this.userData.businessUnit
@@ -1338,8 +1406,9 @@ class NcIdentificationController extends NonconformanceController {
                     if (data.message) {
                         this.warningMessage = this.vari[0][data.data.message] ? this.vari[0][data.data.message] : data.data.message;
                         angular.element('#warningMessNcIdent').modal('show');
-                    } else {
+                    } else if (data.workOrder) {
                         let workOrder = data.workOrder;
+                        this.workOrder = workOrder;
                         this.dataLoading = true;
                         this.ncRecord.ncPn = workOrder.partNumber;
                         setTimeout(() => { this.dataLoading = false; }, 600);
@@ -2938,7 +3007,12 @@ class NcIdentificationController extends NonconformanceController {
 
     loadTraceBySerialGrid () {
         this.traceBySerialGridConfig = this.getTraceBySerialGridConfig();
-        this.traceBySerialGridData = [];
+        if (this.workOrder) {
+            this.traceBySerialGridData = this.workOrderSerials;
+            this.numberOfSn = this.traceBySerialGridData.length;
+        } else {
+            this.traceBySerialGridData = [];
+        }
     }
 
     getTraceBySerialGridConfig () {

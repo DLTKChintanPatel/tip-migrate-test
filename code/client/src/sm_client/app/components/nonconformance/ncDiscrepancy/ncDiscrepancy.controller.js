@@ -1,4 +1,4 @@
-// LINT_TAG 127B8BA3D383A0F95492585ADEF8486B41EC23CC16515F9AE7420BC75D1D4015
+// LINT_TAG 6753E577BDD78DBA2E3715B24A42CC8810AE868A0784EA4B417BF55524C32607
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -103,10 +103,10 @@ class ncDiscrepancyController extends NonconformanceController {
 
         $scope.$on( 'NC_RECORD_SAVE', () => {
             this.saveCustomElementsData(this.ncLineItem.ncLetter);
-            this.validateNclinesData().then( () => {
+            //this.validateNclinesData().then( () => {
                 this.saveData();
-            }, () => {
-            } );
+            //}, () => {
+            //} );
         } );
 
         $scope.$on( 'NC_RECORD_PROCESS', () => {
@@ -1556,15 +1556,15 @@ class ncDiscrepancyController extends NonconformanceController {
             this.getAllocatedBasedOnLetter();
         } else {
             // this.saveDataWhenNavigateLatters().then(data => {
-            this.validateNclinesData( () => {
+            //this.validateNclinesData( () => {
                 this.saveData().then( () => {
                     this.ncLineItem = this.getNCLine( index );
                     this.loadCustomElementsData(this.ncLineItem.ncLetter);
                     this.checkModifyNcline();
                     this.getAllocatedBasedOnLetter();
                 } );
-            }, () => {
-            } );
+            //}, () => {
+            //} );
         }
     }
 
@@ -1614,12 +1614,12 @@ class ncDiscrepancyController extends NonconformanceController {
             return;
         }
 
-        this.validateNclinesData().then( () => {
+        //this.validateNclinesData().then( () => {
             this.saveData().then( () => {
                 this.addLine();
             } );
-        }, () => {
-        } );
+        //}, () => {
+        //} );
     }
 
     canDeleteLetter () {
@@ -2120,10 +2120,10 @@ class ncDiscrepancyController extends NonconformanceController {
     }
 
     closeAllocateDeallocate () {
-        this.validateNclinesData( () => {
+        //this.validateNclinesData( () => {
             this.saveData();
-        }, () => {
-        } );
+        //}, () => {
+        //} );
     }
 
     getSerialAssignGridConfig () {
@@ -2371,7 +2371,7 @@ class ncDiscrepancyController extends NonconformanceController {
     }
 
     updateQuantityBasedOnGrid () {
-        if ( this.serialAssignGridData && this.ncData.seralized ) {
+        if ( this.serialAssignGridData && (this.ncRecord.ncSerials === 'T' || this.ncRecord.ncLotControlled === 'T') ) {
             let quantity = 0;
             for ( let i = 0; i < this.serialAssignGridData.length ; i++ ) {
                 quantity = quantity + this.serialAssignGridData[i].quantity;
@@ -2542,15 +2542,15 @@ class ncDiscrepancyController extends NonconformanceController {
                     break;
                 case "unloadHandler":
                 case "tip:logout":
-                    this.validateNclinesData( () => {
+                    //this.validateNclinesData( () => {
                         super.cleanup();
                         if ( this.ncRecord && this.ncRecord.ncsn > 0 ) {
                             this.saveData( true );
                             super.unlockNc( this.ncRecord.ncsn );
                         }
                         doLogout = false;
-                    }, () => {
-                    } );
+                    //}, () => {
+                    //} );
                     break;
             }
         }

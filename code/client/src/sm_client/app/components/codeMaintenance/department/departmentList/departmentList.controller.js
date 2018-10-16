@@ -1,4 +1,4 @@
-// LINT_TAG CA09978EA473C2FC79FF453B48E3EAE00E560543497BFC3D9233CDF62C2B7727
+// LINT_TAG 7365157DB952AF18DE5A28E3CA894B36D7D751770478C07220394D0537D4D779
 'use strict';
 import $log from 'hlog';
 import DepartmentController from '../department.controller'
@@ -81,7 +81,7 @@ class DepartmentListController extends DepartmentController {
             if (this.domain.originalGridData.length > 0) {
                 let filter = dataGrid.getCombinedFilter();
                 $log.info('filter', filter);
-                let sortOptions = dataGrid.getDataSource().sort();
+                let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
 
                 let lastSelectedRow = self.domain.currentSelectedRecord;
                 let keys = dataGrid.getSelectedRowKeys();

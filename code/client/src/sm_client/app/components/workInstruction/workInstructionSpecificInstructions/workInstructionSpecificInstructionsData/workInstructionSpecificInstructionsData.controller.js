@@ -1,4 +1,4 @@
-// LINT_TAG D0B367C7FF11F3DF8752B6DA9EFD6155C17456077EA2F408C57F806A33284D53
+// LINT_TAG 3699F906A8F3CF8DC959F813C70860E6B61CF1F0E023C65335BE3CD0AEEC0D58
 'use strict';
 import WorkInstructionSpecificInstructionsController from '../workInstructionSpecificInstructions.controller';
 import GridController from '../../../grid/grid.controller';
@@ -196,7 +196,7 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
             if(self.specificInstructionAuditTrailListGridData.length > 0){
                 let filter =  dataGrid.getCombinedFilter();
                 $log.info('filter', filter);
-                let sortOptions =  dataGrid.getDataSource().sort();
+                let sortOptions =  dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
 
                 let lastSelectedRow = self.specificInstructionAuditTrailSelectedRecord;
                 let keys = dataGrid.getSelectedRowKeys();
