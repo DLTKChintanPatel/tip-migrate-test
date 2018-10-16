@@ -1,4 +1,5 @@
-// LINT_TAG 8A97D58B2F244CF9E9ED04C400FF7A74198D03B1FF98F56038726672783C2BD8
+
+// LINT_TAG 50EE6A460730D4DFB215C9DA68E81FC5C12FA75AE067FFC5460CE37DA2457B1C
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -48,6 +49,7 @@ class NonconformanceController extends ComponentController {
         this.okAction = () => { angular.element('#warningMessNc').modal('hide'); };
         this.ncSubscriptionSaveSuccessAction = null;
         this.focusId = null;
+        this.subscriptionIdentifiers = [];
         if ( !this.vari ) {
             this.initLanguage( $timeout );
         }
@@ -984,6 +986,25 @@ class NonconformanceController extends ComponentController {
     }
 
     getNcSubscriptionGridConfig () {
+        this.subscriptionIdentifiers = [];
+        let params = {
+            subscriptionIdent: null,
+            subscriptionDesc: null,
+            rStatus: 'A',
+            businessUnit: this.userData.businessUnit,
+            includeChild: false
+        };
+        this.nonconformanceservice.getSubscriptionIdentifierList(params).then(data => {
+            if(data.message) {
+                this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                angular.element('#warningMessNc').modal('show');
+            } else {
+                this.subscriptionIdentifiers = [];
+                for(let subscriptionIdentifier of data.subscriptionIdentifierList) {
+                    this.subscriptionIdentifiers.push(subscriptionIdentifier);
+                }
+            }
+        });
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
         gridConfig.columns = this.nonconformanceservice.getNcSubscriptionGridColumns( this.vari[0] );
         gridConfig.columnAutoWidth = true;
@@ -1003,6 +1024,7 @@ class NonconformanceController extends ComponentController {
             if(!this.ncSubscriptionModified && !this.ncSubscriptionSavedRow) {
                 this.ncSubscriptionSavedRow = e.oldData;
             }
+            e.newData.subscriptionIdent = e.newData.subscriptionIdent ? e.newData.subscriptionIdent.toUpperCase() : null;
         };
         gridConfig.onRowUpdated = (e) => {
             e.component.byKey(e.key).then(data => {
@@ -1026,6 +1048,9 @@ class NonconformanceController extends ComponentController {
                     if (this.domain.getPwadmin().allowSubscribeOwnLogin !== 'T' &&
                         this.domain.getPwadmin().allowSubscribeAllLogin !== 'T') {
                         e.editorOptions.disabled = true;
+                    } else {
+                        e.editorElement.addClass('uppercase');
+                        e.editorOptions.maxLength = 30;
                     }
                 } else {
                     e.editorOptions.disabled = false;
@@ -1048,6 +1073,12 @@ class NonconformanceController extends ComponentController {
                             container.append(this.$compile(`<i class="fa fa-ellipsis-v pull-right" ng-click="vm.openLoginIdFindForm(${options.rowIndex})"></i>`)(this.ncscope));
                         };
                     }
+                } else if (col.dataField === 'subscriptionIdent') {
+                    col.lookup = {
+                        dataSource: this.subscriptionIdentifiers,
+                        valueExpr: 'subscriptionIdent',
+                        displayExpr: 'subscriptionIdent'
+                    };
                 }
             });
         };

@@ -1,4 +1,4 @@
-// LINT_TAG 75EE2AB7DE818A6092DD8733241F32AE22E67049088372A825AF4B5A6E81A9D
+// LINT_TAG 28045C99B72C9252028339ED33C6C4C65E0F02D414E3C25B7539B9CA4E29CB92
 'use strict';
 import $log from 'hlog';
 
@@ -7,17 +7,42 @@ class acSecurityGroupApprovalRelService {
         this.dataService = dataService;
     }
 
-    getSecurityGroupApprovalRelGridColumns(lang) {
+    getListGridColumns ( lang, userData) {
         let columns = [
             {
-                alignment: 'center',
-                dataField: '',
-                caption: lang.APPROVAL_GROUP
+                "alignment":    'center',
+                "dataField":    'approvalGroup',
+                "caption":      lang.APPROVAL_GROUP,
+                //"validationRules": [{ type: "required" }],
+                "customizeText": (e) => e.value ? e.value.toUpperCase() : null,
             },
             {
-                alignment: 'center',
-                dataField: '',
-                caption: lang.DESCRIPTION
+                "alignment":    'center',
+                "dataField":    'approvalGroupDesc' ? 'approvalGroupDesc' : null,
+                "caption":      lang.DESCRIPTION,
+                "allowEditing": false,
+                "cssClass":     'readonly'
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'whoModified' ? 'whoModified' : null,
+                "caption":      lang.REVISED_BY,
+                "allowEditing": false,
+                "cssClass":     'readonly'
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'dateModified' ? 'dateModified' : null,
+                "caption":      lang.DATE_REVISED,
+                "allowEditing": false,
+                "cssClass":     'readonly'
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'businessUnit',
+                "caption":      lang.BUSINESS_UNIT,
+                "allowEditing": false,
+                "cssClass":     'readonly'
             },
         ];
         return columns;

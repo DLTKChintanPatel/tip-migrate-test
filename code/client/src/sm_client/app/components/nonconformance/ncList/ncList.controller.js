@@ -1,4 +1,4 @@
-// LINT_TAG 39DC9989149698A0AFF47DBC537D8086B15F5512883303CF7F1227DBC3236049
+// LINT_TAG F7EAEF1B450D315E70B465D20E99E00693E5A57A23802AB68A0445B553895B9A
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -536,16 +536,21 @@ class NcListController extends NonconformanceController {
         return false;
     }
 
+    /**
+     * TODO the commented code in checkoutDisabled, CheckInDisabled and unReleaseDisabled can be removed
+     * once a security group setup is added for this purpose. 
+     * We do not want every user in the company to see these buttons.
+     */
     checkOutDisabled() {
-        return (this.selectedCheckedStatus != 'I' || this.ncPwAdmin.allowPhysicalAccountProcess != 'T');
+        return true; //(this.selectedCheckedStatus != 'I' || this.ncPwAdmin.allowPhysicalAccountProcess != 'T');
     }
 
     checkInDisabled() {
-        return (this.selectedCheckedStatus != 'O' || this.ncPwAdmin.allowPhysicalAccountProcess != 'T');
+        return true; //(this.selectedCheckedStatus != 'O' || this.ncPwAdmin.allowPhysicalAccountProcess != 'T');
     }
 
     unReleaseDisabled() {
-        return (this.selectedCheckedStatus != 'R' || this.ncPwAdmin.allowPhysicalAccountProcess != 'T');
+        return true; //(this.selectedCheckedStatus != 'R' || this.ncPwAdmin.allowPhysicalAccountProcess != 'T');
     }
 
     checkOutSelected() {

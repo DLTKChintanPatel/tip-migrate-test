@@ -5,7 +5,7 @@
             <div class="modal-header">
                 <h5 class="modal-title text-center">{{vm.vari[0].COPY_NC_LONG}}</h5>
                 <div class="pull-right">
-                    <button type="button" class="btn btn-default" ng-attr-title="{{vm.vari[0].COPY_NC}}" ng-disabled="!vm.canCopy()" ng-click="vm.copyNC()" >{{vm.vari[0].COPY_NC }}</button>
+                    <button class="btn btn-sm btn-primary" type="button" name="copyNCButton" ng-attr-title="{{vm.vari[0].COPY_NC}}" ng-disabled="!vm.canCopy()" ng-click="vm.copyNC()" >{{vm.vari[0].COPY_NC }}</button>
                     <button class="btn" title="Beginning" ng-disabled="!vm.cmnfAllowPrev()" ng-click="vm.cmnfFirstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
                     <button class="btn" title="Back" ng-disabled="!vm.cmnfAllowPrev()" ng-click="vm.cmnfPrevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
                     <button class="btn" title="Forward" ng-disabled="!vm.cmnfAllowNext()" ng-click="vm.cmnfNextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
@@ -414,8 +414,8 @@
             <div class="modal-footer">
                 <div>
                     <div class="center">
-                        <button type="button" class="btn btn-default" ng-attr-title="{{vm.vari[0].OK_END}}" ng-click="vm.endSession()" ng-disabled="vm.newNcList.length == 0 || vm.changed">{{vm.vari[0].OK_END }}</button>
-                        <button type="button" class="btn btn-default" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-click="vm.cancelSessionWarn()">{{vm.vari[0].CANCEL }}</button>
+                        <button class="btn btn-sm btn-primary" type="button" name="okEndSessionButton"  ng-attr-title="{{vm.vari[0].OK_END}}" ng-click="vm.endSession()" ng-disabled="vm.newNcList.length == 0 || vm.changed">{{vm.vari[0].OK_END }}</button>
+                        <button class="btn btn-sm btn-primary" type="button" name="cancelButton"  ng-attr-title="{{vm.vari[0].CANCEL}}" ng-click="vm.cancelSessionWarn()">{{vm.vari[0].CANCEL }}</button>
                     </div>
                 </div>
             </div>

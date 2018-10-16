@@ -1,4 +1,4 @@
-// LINT_TAG 1CFA8928550CC197A0CA36F0A563EB02C42843E1C6CBDD2E55F4C37E4636A05C
+// LINT_TAG F98138F5F815F533D16C54E2D6DA43DD5E451BDF7B110C69FEA625BFCD7B660B
 'use strict';
 import $log from 'hlog';
 import { openAlternatePartFindForm } from '../../common/alternatePartFindForm/alternatePartFindForm.controller';
@@ -203,21 +203,21 @@ class NcIdentificationController extends NonconformanceController {
                         this.ncType = this.ncData.ncTypeObject ? this.ncData.ncTypeObject : this.domain.getNcType();
                         this.ncRecord = this.ncData.ncRecord;
                         //super.setHeaderInfo( this.ncRecord, this.parentScope );
-                        let row = {
-                            "ncSupplier":    this.ncRecord.ncSupplier,
-                            "siteCode":      this.ncRecord.siteCode,
-                            "ncNumber":      this.ncRecord.ncnumber,
-                            "ncType":        this.ncRecord.ncType,
-                            "ncStatus":      this.ncRecord.ncStatus,
-                            "ncPartNumber":  this.ncRecord.ncPn,
-                            "ncDateCreated": this.ncRecord.ncDateCreat,
-                            "ncDateClosed":  this.ncRecord.ncDateCls,
-                            "ncSummary":     this.ncRecord.ncSummary,
-                            "ncPo":          this.ncRecord.ncPo,
-                            "ncLn":          this.ncRecord.ncLn,
-                            "releaseNum":    this.ncRecord.releaseNum,
-                            "isNcViewOnly":  true
-                        };
+                        // let row = {
+                        //     "ncSupplier":    this.ncRecord.ncSupplier,
+                        //     "siteCode":      this.ncRecord.siteCode,
+                        //     "ncNumber":      this.ncRecord.ncnumber,
+                        //     "ncType":        this.ncRecord.ncType,
+                        //     "ncStatus":      this.ncRecord.ncStatus,
+                        //     "ncPartNumber":  this.ncRecord.ncPn,
+                        //     "ncDateCreated": this.ncRecord.ncDateCreat,
+                        //     "ncDateClosed":  this.ncRecord.ncDateCls,
+                        //     "ncSummary":     this.ncRecord.ncSummary,
+                        //     "ncPo":          this.ncRecord.ncPo,
+                        //     "ncLn":          this.ncRecord.ncLn,
+                        //     "releaseNum":    this.ncRecord.releaseNum,
+                        //     "isNcViewOnly":  true
+                        // };
 
                         // this.domain.setNcList( [] );
                         // this.domain.currentGridResults = [];
@@ -587,7 +587,7 @@ class NcIdentificationController extends NonconformanceController {
                         if ( message ) {
                             this.handleValidationErrors( message );
                         } else {
-                            this.getNcRecordInfo( data ).then(ncUpdate => {
+                            this.getNcRecordInfo( data ).then( () => {
                                 //Can not save cutom element data without NCSN
                                 this.saveCustomElementsData();
                             });
@@ -1409,6 +1409,7 @@ class NcIdentificationController extends NonconformanceController {
                     } else if (data.workOrder) {
                         let workOrder = data.workOrder;
                         this.workOrder = workOrder;
+                        this.checkNcQuantity();
                         this.dataLoading = true;
                         this.ncRecord.ncPn = workOrder.partNumber;
                         setTimeout(() => { this.dataLoading = false; }, 600);
@@ -1447,6 +1448,39 @@ class NcIdentificationController extends NonconformanceController {
                 });
             }
         }
+    }
+
+    checkNcQuantity() {
+        if (this.workOrder && this.workOrder.orderQty > 0) {
+            if (!this.ncRecord.ncLotQty) {
+                // default to WO orderQty if not already filled
+                this.ncRecord.ncLotQty = this.workOrder.orderQty;
+            }
+            // keep from being bigger than WO OrderQty
+            if (this.ncRecord.ncLotQty && this.ncRecord.ncLotQty > this.workOrder.orderQty) {
+                this.ncRecord.ncLotQty = this.workOrder.orderQty;
+            }
+            if (this.ncRecord.ncQtyInsp && this.ncRecord.ncQtyInsp > this.workOrder.orderQty) {
+                this.ncRecord.ncQtyInsp = this.workOrder.orderQty;
+            }
+            if (this.ncRecord.ncQtyNc && this.ncRecord.ncQtyNc > this.workOrder.orderQty) {
+                this.ncRecord.ncQtyNc = this.workOrder.orderQty;
+            }
+        }
+    }
+
+    nullIfNotPos(num) {
+        if (isNaN(num) || num < 0) {
+            return null;
+        }
+        return num;
+    }
+
+    positiveValue() {
+        this.ncRecord.ncLotQty = this.nullIfNotPos(this.ncRecord.ncLotQty);
+        this.ncRecord.ncQtyInsp = this.nullIfNotPos(this.ncRecord.ncQtyInsp);
+        this.ncRecord.ncQtyNc = this.nullIfNotPos(this.ncRecord.ncQtyNc);
+        this.checkNcQuantity();
     }
 
     poModified () {
@@ -1819,7 +1853,9 @@ class NcIdentificationController extends NonconformanceController {
             "isRequiredIconVisible":    false,
             "isLookupIconVisible":      false,
             "isNullIconVisible":        false,
-            "isValidationIconVisible":  false
+            "isValidationIconVisible":  false,
+            "numMinValue": 0,
+            "ngBlurEventName": "positiveValue"
         },
         {
             "id":                "ncQtyInsp",
@@ -1835,7 +1871,9 @@ class NcIdentificationController extends NonconformanceController {
             "isRequiredIconVisible":    true,
             "isLookupIconVisible":      false,
             "isNullIconVisible":        false,
-            "isValidationIconVisible":  false
+            "isValidationIconVisible":  false,
+            "numMinValue": 0,
+            "ngBlurEventName": "positiveValue"
         },
         {
             "id":                "ncQtyNc",
@@ -1851,7 +1889,9 @@ class NcIdentificationController extends NonconformanceController {
             "isRequiredIconVisible":    false,
             "isLookupIconVisible":      false,
             "isNullIconVisible":        false,
-            "isValidationIconVisible":  false
+            "isValidationIconVisible":  false,
+            "numMinValue": 0,
+            "ngBlurEventName": "positiveValue"
         },
         {
             "id":                "ncPnCost",
@@ -3361,7 +3401,6 @@ class NcIdentificationController extends NonconformanceController {
             this.ncRecord.ncPriority = selectedRow.priorityRating;
             this.ncRecord.ncContract = selectedRow.contract;
             this.ncRecord.ncDrawNum = selectedRow.drawingNumber;
-
             /**
              * TODO - Discuss with Niraj why these values are not showing up on the screen
              * even though the bindValue matches and dataModified is triggered.
@@ -3810,7 +3849,7 @@ class NcIdentificationController extends NonconformanceController {
     }
 
     manageAssignedUnassignedSerials ( arrayFrom, arrayFromIndexMap, arrayTo, arrayToIndexMap, selectedOpts ) {
-        var x = "STAHP HERE";
+        //var x = "STAHP HERE";
         if ( selectedOpts ) {
             for ( let i = 0;i < selectedOpts.length;i++ ) {
                 let elementIndex = arrayFromIndexMap.indexOf( selectedOpts[i].value );
@@ -4370,7 +4409,7 @@ class NcIdentificationController extends NonconformanceController {
 
     disableNcQtyFldIfSerialized(){
         if(this.ncRecord && this.ncRecord.ncsn > 0 && this.ncRecord.ncSerials == "T"){
-            this.lookUpUIElementById["ncQtyNc"].isReadOnly =  true
+            this.lookUpUIElementById.ncQtyNc.isReadOnly = true;
         }
     }
 
