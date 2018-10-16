@@ -1,5 +1,9 @@
+// LINT_TAG E9F2D2D85500B61A90CD03445A7E804B3A710D878099C133FDC2D556636805CC
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
+
+import com.fasterxml.jackson.annotation.JsonProperty;
+
 
 
 
@@ -28,6 +32,7 @@ public class AcSecurityGroup  implements java.io.Serializable {
      private String enablePartControl;
      private String allowPartHoldRelease;
      private String allowCombAccessToTooltypes;
+     @JsonProperty("RStatus")
      private String RStatus;
      private String allowWoCloseVerification;
      private String allowAmUseCriteriaStatus;

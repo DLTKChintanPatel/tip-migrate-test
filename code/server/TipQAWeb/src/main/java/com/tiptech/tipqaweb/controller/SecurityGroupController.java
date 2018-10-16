@@ -1,4 +1,4 @@
-// LINT_TAG 94D7DD4D2743272842CE70FD45023C5794AB6F1E588C7D652C3DB0B7495676EE
+// LINT_TAG 323C7BFC8DED6CBC97C8E78D6D897F6E52009406559DC6E7FAA9568B5875851F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,6 +7,8 @@
 
 package com.tiptech.tipqaweb.controller;
 
+import com.tiptech.tipqadatamodel.dto.SecGrpToLoginIdListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SecGrpToLoginIdListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SecurityGroupFindFormRequestDTO;
 import com.tiptech.tipqaservices.dto.SecGrpRelListRequestDTO;
 import com.tiptech.tipqaservices.dto.SecGrpToApprRelListResponseDTO;
@@ -89,6 +91,21 @@ public class SecurityGroupController {
         } catch ( Exception e ) {
             logger.error( e.getMessage(), e );
             response = new SecGrpToApprRelListResponseDTO();
+            response.setMessage( "Service failed due to unexpected exception." + e.getMessage() );
+        }
+        return response;
+    }
+    
+    @RequestMapping( value = "securityGroup/loginId/list", method = RequestMethod.PUT )
+    public @ResponseBody SecGrpToLoginIdListResponseDTO getSecGrpToLoginIdList(@RequestBody SecGrpToLoginIdListRequestDTO req){
+        SecGrpToLoginIdListResponseDTO response = new SecGrpToLoginIdListResponseDTO();
+        try {
+            if (req != null && req.validate()) {
+                response = securityGroupService.getSecGrpToLoginIdList( req );
+            }
+        } catch ( Exception e ) {
+            logger.error( e.getMessage(), e );
+            response = new SecGrpToLoginIdListResponseDTO();
             response.setMessage( "Service failed due to unexpected exception." + e.getMessage() );
         }
         return response;

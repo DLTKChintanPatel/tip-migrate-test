@@ -1,0 +1,70 @@
+// LINT_TAG 6E07AD2FE8F9E9E37C01348B7AAFA284F7AE66DBC1819AF2C993AEF6119909DB
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package com.tiptech.tipqadatamodel.dto;
+
+/**
+ *
+ * @author rs
+ */
+public class SecGroupLoginRelDTO {
+    private String loginId;
+    private String departNum;
+    private String firstName;
+    private String lastName;
+    private String supervisor;
+    private String inspStampId;
+
+    public String getLoginId() {
+        return loginId;
+    }
+
+    public void setLoginId(String loginId) {
+        this.loginId = loginId;
+    }
+
+    public String getDepartNum() {
+        return departNum;
+    }
+
+    public void setDepartNum(String departNum) {
+        this.departNum = departNum;
+    }
+
+    public String getFirstName() {
+        return firstName;
+    }
+
+    public void setFirstName(String firstName) {
+        this.firstName = firstName;
+    }
+
+    public String getLastName() {
+        return lastName;
+    }
+
+    public void setLastName(String lastName) {
+        this.lastName = lastName;
+    }
+
+    public String getSupervisor() {
+        return supervisor;
+    }
+
+    public void setSupervisor(String supervisor) {
+        this.supervisor = supervisor;
+    }
+
+    public String getInspStampId() {
+        return inspStampId;
+    }
+
+    public void setInspStampId(String inspStampId) {
+        this.inspStampId = inspStampId;
+    }
+
+
+}

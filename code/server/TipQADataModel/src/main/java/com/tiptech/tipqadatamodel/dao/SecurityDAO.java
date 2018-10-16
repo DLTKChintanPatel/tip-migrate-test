@@ -1,4 +1,4 @@
-// LINT_TAG F4D40EEAF7F0C464BB8FB058E555FE12795A01A3358A10AB9E7028E40BE2052E
+// LINT_TAG 3C7C9345EC45E9E3D6915635D6D6D9389D822CF790553DC3B702516F8FB3F183
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcGtAccess;
@@ -15,6 +15,7 @@ import com.tiptech.tipqadatamodel.dto.GridConfigAccessDTO;
 import com.tiptech.tipqadatamodel.dto.MenuAccessDataDTO;
 import com.tiptech.tipqadatamodel.dto.MenuItemAccessSaveDTO;
 import com.tiptech.tipqadatamodel.dto.MenuItemDTO;
+import com.tiptech.tipqadatamodel.dto.SecGroupLoginRelDTO;
 import com.tiptech.tipqadatamodel.dto.SecurityGroupFindFormRequestDTO;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
@@ -29,6 +30,7 @@ import org.hibernate.criterion.DetachedCriteria;
 import org.hibernate.criterion.Projections;
 import org.hibernate.criterion.Restrictions;
 import org.hibernate.criterion.Subqueries;
+import org.hibernate.query.NativeQuery;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -756,5 +758,36 @@ public class SecurityDAO extends BaseDAO {
         List<T> securityGroupRelObjList = (List<T>) cr.list();
         return securityGroupRelObjList;
     }
+   
+   public List<SecGroupLoginRelDTO> getSecGrpToLoginIdList(String securityGroup, String businessUnit) {
+       List<SecGroupLoginRelDTO> response = new ArrayList<>();
+       StringBuilder sb = new StringBuilder(2000);
+        sb.append(" SELECT ID.LOGINID, AB.DEPT_NUM, ID.FIRSTNAME, ID.LASTNAME, AB.SUPERVISOR, ID.INSP_STAMP_ID \n"
+                + " FROM AC_ID_SECGRP_REL AC, AC_IDS ID, AC_IDS_BUM AB \n"
+                + " WHERE     (AC.LOGINID = ID.LOGINID) \n"
+                + " AND (ID.R_STATUS = 'A') \n"
+                + " AND (AC.LOGINID = AB.LOGINID) \n"
+                + " AND (AC.BUSINESS_UNIT = AB.BUSINESS_UNIT) \n"
+                + " AND (AC.SECURITY_GROUP = :securityGroup) \n"
+                + " AND (AC.BUSINESS_UNIT = :businessUnit) \n"  
+                + " ORDER BY ID.LOGINID ");
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery( sb.toString() );
+        query.setParameter("securityGroup", securityGroup);
+        query.setParameter("businessUnit", businessUnit);
+        List<Object[]> qlist = query.list();
+        for ( Object item[] : qlist ) {
+            SecGroupLoginRelDTO dto = new SecGroupLoginRelDTO();
+            dto.setLoginId((String) item[0] );
+            dto.setDepartNum((String) item[1] );
+            dto.setFirstName((String) item[2] );
+            dto.setLastName((String) item[3] );
+            dto.setSupervisor((String) item[4] );
+            dto.setInspStampId((String) item[5] );
+            response.add( dto );
+        }
+        return response;
+   } 
+
     
 }

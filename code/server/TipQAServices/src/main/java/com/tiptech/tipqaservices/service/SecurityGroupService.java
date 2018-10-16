@@ -1,4 +1,4 @@
-// LINT_TAG 287DD686684D2D8EF746D491F4FC376F143EBBC6165D248F507E4678CD6129A
+// LINT_TAG 397FEF9F9195ACBB757DB7F7F8713E7C364DB19C3CDA004522FB80651B70164C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -28,6 +28,8 @@ import com.tiptech.tipqadatamodel.domain.SnPwadmin;
 import com.tiptech.tipqadatamodel.domain.SpcPwadmin;
 import com.tiptech.tipqadatamodel.domain.SrPwadmin;
 import com.tiptech.tipqadatamodel.domain.TmPwadmin;
+import com.tiptech.tipqadatamodel.dto.SecGrpToLoginIdListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SecGrpToLoginIdListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SecurityGroupFindFormRequestDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.StringHelper;
@@ -181,6 +183,11 @@ public class SecurityGroupService {
         return response;
     }
     
+    public SecGrpToLoginIdListResponseDTO getSecGrpToLoginIdList(SecGrpToLoginIdListRequestDTO req){
+        SecGrpToLoginIdListResponseDTO response = new SecGrpToLoginIdListResponseDTO();
+        response.setLoginIdList(securityDao.getSecGrpToLoginIdList(req.getSecurityGroup(), req.getBusinessUnit()));
+        return response;
+    }
     public SecGrpToNcTypeRelResponseDTO getSecToNcTypeRelList(SecGrpRelListRequestDTO request) {
         SecGrpToNcTypeRelResponseDTO response = new SecGrpToNcTypeRelResponseDTO();
         List<SecGrpToNcTypeRelDTO> res = new ArrayList();

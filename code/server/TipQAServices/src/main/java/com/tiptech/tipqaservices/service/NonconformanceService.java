@@ -1,4 +1,4 @@
-// LINT_TAG B6B44E78B4AC0A9E9D7CED0FE85342A79FE5AD5842C7DAFCA0713990B8C8BA66
+// LINT_TAG 18715C47DB0C3F29C28600C59654A5AA69DA87A952DD0DDBB024887F0C8DB4AA
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -2261,8 +2261,13 @@ public class NonconformanceService {
             }else if(req.isIsNcCreating()){
                 ncRecord = new Nonconform();
             }
-            if(isNullorEmpty(req.getMessage()) && (ncRecord != null)){
-                NcType ncType = ncTypeDAO.getNcType(request.getNcType(), request.getNcTypeRev(), request.getBusinessUnit());
+            if(ncRecord != null){
+                NcType ncType;
+                if (req.isIsNcCreating()) {
+                    ncType = ncTypeDAO.getNcType(request.getNcType(), 0, request.getBusinessUnit());
+                } else {
+                    ncType = ncTypeDAO.getNcType(request.getNcType(), request.getNcTypeRev(), request.getBusinessUnit());
+                }
                 String resp = validateNonconformanceData(request, ncType, req.getUserAcceptedAllWarnings());
                 if (!("".equals(resp))) {
                     req.setMessage(resp);

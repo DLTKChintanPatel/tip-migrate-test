@@ -3822,7 +3822,6 @@ BLANK_OPERATION_CODE = The Operation Code cannot be blank
 DUPLICATE_ROUTING_STEP = A duplicate Routing Step already exists in the database. Please re-enter
 OPERATION_CODE_INSPECTION = An Operation Code with Operation Control set to "Inspection" must have an Operation Method set to I or S.
 OPERATION_CODE_NOT_INSPECTION An Operation Code with Operation Control not set to "Inspection" must have an Operation Method set to N.
-CANCEL_SESSION_CHANGES = Canceling will ignore all changes made during this session. Are you sure you want to cancel?
 APPLY_SESSION_CHANGES = You have made changes to this record which will be saved as a new revision. Do you wish to continue?
 ROUTING_HISTORY_EXISTS = This Routing already exists in the history record. Do you want to use the history data?
 MANAGE_BY_ROUTING = Manage By Routing
@@ -5331,7 +5330,9 @@ APPLY_TO_WCA = ALLOW RPT WCA
 ALLOW_TO_WD = ALLOW RPT WD
 ALLOW_TO_WA = ALLOW RPT WA
 ALLOW_TO_WCL = ALLOW RPT WCL
-ALLOW_TO_CLS = ALLOW RPT CLSCA_TYPES_ACT_AS_NC_FILTER = CA Types added below will function as a filter, and only those types added will be available to be created from an NC document of this type.CANCEL_CHANGES = Are you sure you want to cancel your changes?
+ALLOW_TO_CLS = ALLOW RPT CLS
+CA_TYPES_ACT_AS_NC_FILTER = CA Types added below will function as a filter, and only those types added will be available to be created from an NC document of this type.
+CANCEL_CHANGES = Are you sure you want to cancel your changes?
 DUPLICATE_NC_RELATION_EXISTS = A duplicate NC Relation already exists in the database.
 CUSTOM_GROUP = - Data Segments -
 INVALID_PROCESS_REPORT_TYPE = Please enter valid Process Report Type before continuing.
@@ -5663,4 +5664,8 @@ GT_ = GT
 RI_ = RI
 IP_ = IP
 DATA_CUSTOMER_LAST_LOGGED_IN = Data Customer last logged in
-PLEASE_ENTER_CUSTOMER_NAME_BEFORE_CONTINUING = Please enter Customer Name before continuing.
+PLEASE_ENTER_CUSTOMER_NAME_BEFORE_CONTINUING = Please enter Customer Name before continuing.IP_ = IP
+ENTER_SECURITY_GROUP = Please Enter Security Group
+PLEASE_ENTER_A_LOGIN_ID_BEFORE_CONTINUING = Please enter a Login Id before Continuing.
+EMAIL_ABSENT_FOR_RECEIVE_EMAIL_MESSAGE = If any "Receive Email Message" box is checked, you must enter an Email Address for this Login Id.ENTER_SECURITY_GROUP = Please Enter Security Group
+LOGIN_ID_LIST = Login Id List
