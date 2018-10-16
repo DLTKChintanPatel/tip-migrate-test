@@ -21,7 +21,7 @@ import org.springframework.transaction.annotation.Transactional;
  * @author rs
  */
 
-@Repository(value = "ChTypeDAO")
+@Repository(value = "SprTypeDAO")
 @Transactional
 public class SprTypeDAO {
     
