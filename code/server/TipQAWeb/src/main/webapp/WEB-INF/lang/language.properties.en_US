@@ -5656,3 +5656,6 @@ RI_ = RI
 IP_ = IP
 DATA_CUSTOMER_LAST_LOGGED_IN = Data Customer last logged in
 PLEASE_ENTER_CUSTOMER_NAME_BEFORE_CONTINUING = Please enter Customer Name before continuing.
+INSTUTION = Institution
+CUSTOMER_NAME_2 = customer Name2
+USE_FOR_COMPLAINT_REPORT = Use for Complaint Report

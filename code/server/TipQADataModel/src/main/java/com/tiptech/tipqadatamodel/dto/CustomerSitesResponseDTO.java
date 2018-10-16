@@ -1,22 +1,24 @@
-// LINT_TAG 7FCF1FB49F5D114C7BE2F2C9EBA7B235524A3FC8C0F4E8A33FD762B695FBFE26
+// LINT_TAG E4E02ACCC918257D359B4227FAFA66961AA6E26ABC33B0DC8A5A37392649C16F
 
 package com.tiptech.tipqadatamodel.dto;
 
 import com.tiptech.tipqadatamodel.domain.GCustomerSites;
+import java.util.List;
 
 /**
  *
  * @author Anand
  */
 public class CustomerSitesResponseDTO extends BaseDTO{
-    GCustomerSites customerSitesData;
+    List<GCustomerSites> customerSitesData;
 
-    public GCustomerSites getCustomerSitesData() {
+    public List<GCustomerSites> getCustomerSitesData() {
         return customerSitesData;
     }
 
-    public void setCustomerSitesData(GCustomerSites customerSitesData) {
+    public void setCustomerSitesData(List<GCustomerSites> customerSitesData) {
         this.customerSitesData = customerSitesData;
     }
+    
 
 }
