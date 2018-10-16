@@ -1,16 +1,16 @@
+// LINT_TAG B70A128E0B13534EC672294A1BA3E910A7954F9B44774EF257B2D4E070F33B6B
 package com.tiptech.tipqaservices.service;
 
-//import com.tiptech.tipqadatamodel.domain.AcIdSupplierRel;
-//import com.tiptech.tipqadatamodel.domain.AcIdsBum;
-//import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
-//import com.tiptech.tipqadatamodel.dto.ReceivingInspectionDTO;
-//import java.util.Map;
-import com.tiptech.tipqadatamodel.dao.InspectionDAO;
 import com.tiptech.tipqadatamodel.dao.ReceivingDAO;
+import com.tiptech.tipqadatamodel.domain.RiPoLineItem;
 import com.tiptech.tipqadatamodel.domain.RiRecord;
+import com.tiptech.tipqadatamodel.dto.PoClauseDetailDTO;
+import com.tiptech.tipqadatamodel.dto.PoClauseDetailRequestDTO;
+import com.tiptech.tipqadatamodel.dto.PoClauseDetailResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ReceivingInspectionDTO;
-import com.tiptech.tipqadatamodel.dto.PortalRequestDTO;
 import com.tiptech.tipqadatamodel.enums.RecordStatus;
+import com.tiptech.tipqaservices.dto.MemoRequestDTO;
+import com.tiptech.tipqaservices.dto.MemoResponseDTO;
 import com.tiptech.tipqaservices.dto.ReceivingInspectionRequestDTO;
 import static com.tiptech.tipqaservices.util.DebugUtility.objToString;
 import java.util.ArrayList;
@@ -27,23 +27,24 @@ import org.springframework.stereotype.Service;
 public class ReceivingInspectionService {
 
     @Autowired
-    private InspectionDAO inspectionDAO;
-
-    @Autowired
     private ReceivingDAO receivingDAO;
     
     @Autowired
     private ExportLicenseService exportLicenseSvc;
 
+    @Autowired
+    BusinessUnitService businessUnitService;
+
+    @Autowired
+    private MemoService memoService;
+
     public List<ReceivingInspectionDTO> getReceivingInspectionRecords(ReceivingInspectionRequestDTO dto) throws Exception {
         if(isNull(dto) || isNull(dto.getActivateSupplierBySiteCode())){
             throw new IllegalArgumentException(objToString(dto, ReceivingInspectionRequestDTO.class));
         }
-        String businessUnit = null, supplier = null, supplierSite = null;
-//       String custNum, caWhoResp = null, 
-//        RecordStatus recordStatus = null;
-//        custNum = dto.getRestrictCustomer();
-//        caWhoResp = dto.getLoginId();
+        String businessUnit = null;
+        String supplier = null;
+        String supplierSite = null;
         businessUnit = dto.getBusinessUnit();
         supplier = dto.getRestrictSupplier();
         supplierSite = dto.getRestrictSupplierSite();
@@ -67,4 +68,37 @@ public class ReceivingInspectionService {
         return receivingInspectionDTOList;
     }
 
+    private String getLocalMemoText(String businessUnit, Long notesMtsn) {
+        MemoRequestDTO memoReq = new MemoRequestDTO();
+        memoReq.setBusinessUnit(businessUnit);
+        memoReq.setModuleType("RI");
+        memoReq.setrStatus("A");
+        memoReq.setMtsn(notesMtsn);
+        MemoResponseDTO memoText = memoService.getMemoText(memoReq, businessUnit);
+        return memoText.getText();
+    }
+    
+    public PoClauseDetailResponseDTO getPoClauseDetailList(PoClauseDetailRequestDTO req) {
+        PoClauseDetailResponseDTO response = new PoClauseDetailResponseDTO();
+        RiPoLineItem poRecord = receivingDAO.getPoRecord(req.getBusinessUnit(), req.getPoNumber(), req.getReleaseNum(), req.getPoLine());
+
+        response.setPoLineMtsn(poRecord.getPurchNotesMtsn());
+        response.setPoLineMemoText(getLocalMemoText(req.getBusinessUnit(), poRecord.getPurchNotesMtsn()));
+        response.setPoLineAttachGrp(poRecord.getAttachmentGrp());
+        
+        response.setPoHeaderMtsn(poRecord.getPurchHeaderNotesMtsn());
+        response.setPoHeaderMemoText(getLocalMemoText(req.getBusinessUnit(), poRecord.getPurchHeaderNotesMtsn()));
+            
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<PoClauseDetailDTO> poClauseDetailList = receivingDAO.getPoClauseDetailList(businessUnits, req);
+        PoClauseDetailDTO poClauseDetail;
+        for (int i = 0; i < poClauseDetailList.size(); i++) {
+            poClauseDetail = poClauseDetailList.get(i);
+            poClauseDetail.setClauseMemoText(getLocalMemoText(poClauseDetail.getBusinessUnit(), poClauseDetail.getClauseMtsn()));
+        }
+        response.setPoClauseDetailList(poClauseDetailList);
+        receivingDAO.updatePoDetailViewed(req.getBusinessUnit(), req.getRisn());
+        return response;
+    }
+    
 }
