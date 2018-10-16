@@ -61,6 +61,12 @@
                     {{vm.vari[0].GENERAL}}
                 </a>
             </li>
+            <li role="presentation" ui-sref-active="active">
+                <a id="tab_2" ng-attr-title="{{vm.vari[0].ADDRESS}}" class="inner_tab wrap-lablel" ui-sref="app.codemaintenance.customermaster.customermasteraddress"
+                    aria-controls="tab_customerMaster" role="tab">
+                    {{vm.vari[0].ADDRESS}}
+                </a>
+            </li>
         </ul>
         <ui-view></ui-view>
     </div>

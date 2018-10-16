@@ -1,4 +1,4 @@
-// LINT_TAG FA93C611F533410D5D291C6EE19E9BA8966E585D53AFEBD739D6312AB63916D4
+// LINT_TAG 5B450949D79640B1BD69F0F626D2CCB7709B38D5715E96AFE75034D50E039A50
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4145,6 +4145,10 @@ class DataService {
 
     saveUpdateGeneralCustomerData(params) {
         return this.doPut("cm/saveUpdateGeneralCustomerData", params);
+    }
+
+    saveUpdateCustomerAddress(params) {
+        return this.doPut("cm/saveUpdateCustomerAddress", params);
     }
 
     static factory ( $q, $http, restService ) {
