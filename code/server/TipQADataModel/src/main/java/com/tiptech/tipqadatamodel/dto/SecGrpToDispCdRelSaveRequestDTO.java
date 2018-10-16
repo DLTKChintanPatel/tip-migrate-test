@@ -1,21 +1,24 @@
-// LINT_TAG 5A124D865FBBE0F24BB7748AC96BF97BCAA8567D215B06139C1EB258C20DB1E6
+// LINT_TAG 1DA212EF9DBE12185359BA5F70AD32EF6831F5D51574F7DF8BC8329D89C67319
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
  * and open the template in the editor.
  */
+package com.tiptech.tipqadatamodel.dto;
 
-package com.tiptech.tipqaservices.dto;
-
-import com.tiptech.tipqadatamodel.domain.GSecToApprGrp;
+import com.tiptech.tipqadatamodel.domain.GSecToDisCdRel;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.util.List;
 
-public class SecGrpToApprRelSaveReqestDTO {
+/**
+ *
+ * @author rs
+ */
+public class SecGrpToDispCdRelSaveRequestDTO {
     
     private String securityGroup;
     private String businessUnit;
-    private List<GSecToApprGrp> secGrpToApprRelList;
+    private List<GSecToDisCdRel> secGrpToDispCdRelList;
     private boolean isDeleting;
 
     public String getSecurityGroup() {
@@ -34,12 +37,12 @@ public class SecGrpToApprRelSaveReqestDTO {
         this.businessUnit = businessUnit;
     }
 
-    public List<GSecToApprGrp> getSecGrpToApprRelList() {
-        return secGrpToApprRelList;
+    public List<GSecToDisCdRel> getSecGrpToDispCdRelList() {
+        return secGrpToDispCdRelList;
     }
 
-    public void setSecGrpToApprRelList(List<GSecToApprGrp> secGrpToApprRelList) {
-        this.secGrpToApprRelList = secGrpToApprRelList;
+    public void setSecGrpToDispCdRelList(List<GSecToDisCdRel> secGrpToDispCdRelList) {
+        this.secGrpToDispCdRelList = secGrpToDispCdRelList;
     }
 
     public boolean isIsDeleting() {
@@ -53,7 +56,7 @@ public class SecGrpToApprRelSaveReqestDTO {
     public boolean validate() throws Exception {
         boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
         if (StringHelper.isNullorEmpty(businessUnit) && StringHelper.isNullorEmpty(getSecurityGroup())) {
-            String message = "Security Group to Approval Group relation save request expects a value for the following : \nReceived the values"
+            String message = "Security Group to NC Type relation save request expects a value for the following : \nReceived the values"
                     + ":\nsecurityGroup : " + getSecurityGroup()
                     + ":\nbusinessUnit : " + getBusinessUnit();
             throw new IllegalArgumentException(message);
@@ -62,5 +65,4 @@ public class SecGrpToApprRelSaveReqestDTO {
         
         return result;
     }
-
 }

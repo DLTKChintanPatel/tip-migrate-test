@@ -21,5 +21,15 @@
     <property name="origBusinessUnit" type="string">
       <column length="3" name="ORIG_BUSINESS_UNIT" not-null="true"/>
     </property>
+    <property name="dateModified" type="timestamp">
+      <column name="DATE_MODIFIED">
+        <comment>Date Revised: The date the revision was posted to the system.</comment>
+      </column>
+    </property>
+    <property name="whoModified" type="string">
+      <column length="8" name="WHO_MODIFIED">
+        <comment>Revised By: The Login ID of the person who made the revision.</comment>
+      </column>
+    </property>
   </class>
 </hibernate-mapping>
