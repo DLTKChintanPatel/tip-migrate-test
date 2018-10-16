@@ -1,4 +1,4 @@
-// LINT_TAG B6B44E78B4AC0A9E9D7CED0FE85342A79FE5AD5842C7DAFCA0713990B8C8BA66
+// LINT_TAG A38D3301A5E8B9C55968596BC18349BA351F5DDF65EF31B6B28004D540F989F9
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -628,7 +628,7 @@ public class NonconformanceService {
             aRequest.setRevision(0);
 
             gWorkOrders = workOrderDAO.getGWorkOrder(aRequest.getWorkOrder(), aRequest.getBusinessUnit());
-            if (gWorkOrders == null) {
+            if ((("V").equals(ncType.getWoValidate())) &&  gWorkOrders == null) {
                 throw new Exception("Error: This Work Order is invalid: " + aRequest.getWorkOrder());
             }
 
