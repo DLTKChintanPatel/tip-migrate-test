@@ -1,4 +1,4 @@
-// LINT_TAG C7C9B272A8FF2003FDE9E32F9E88C24C4C003A66B818781187C48D60948E62C2
+// LINT_TAG 4CCD3996A042EBBF10445E5491A136954949949AB9357B564150FEEF66D12199
 'use strict';
 import $log from 'hlog';
 import acSecurityGroupController from '../acSecurityGroup.controller';
@@ -48,7 +48,7 @@ class acSecurityGroupNcTypeRelController extends acSecurityGroupController {
         
         $scope.$on( 'SAVE_DATA', function ( event, arg ) {
             if(self.domain.currentSelectedRecord.securityGroup) {
-                self.saveSecurityGroup(domain.currentSelectedRecord);
+                self.saveSecurityGroup(self.domain.currentSelectedRecord);
             } else {
                 self.scope.$emit("SET_WARNING_MESS",self.vari[0].ENTER_SECURITY_GROUP);
                 angular.element('#warningMess').modal('show');
