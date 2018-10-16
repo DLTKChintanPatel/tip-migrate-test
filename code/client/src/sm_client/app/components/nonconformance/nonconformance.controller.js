@@ -1,5 +1,5 @@
 
-// LINT_TAG 1C1215378CB20D0919138BD2B0A17B97CC0D325F48E38F591650DDC430FB0FBE
+// LINT_TAG 9AC1223CC606072339F7AB61D41BEB7869CB27D907B58E472A15E55575C9420A
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1024,7 +1024,7 @@ class NonconformanceController extends ComponentController {
             if(!this.ncSubscriptionModified && !this.ncSubscriptionSavedRow) {
                 this.ncSubscriptionSavedRow = e.oldData;
             }
-            e.newData.subscriptionIdent = e.newData.subscriptionIdent.toUpperCase();
+            e.newData.subscriptionIdent = e.newData.subscriptionIdent ? e.newData.subscriptionIdent.toUpperCase() : null;
         };
         gridConfig.onRowUpdated = (e) => {
             e.component.byKey(e.key).then(data => {
