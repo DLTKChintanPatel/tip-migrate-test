@@ -1,4 +1,4 @@
-// LINT_TAG A2A40C26A9CED308482380D5250542E80D4C8E8396ED24C8B97CCFDB49B1F7A5
+// LINT_TAG BAD0656B1E848D7C6BE95E7930AD2E6800C2230B8066050D735BA17B917CD619
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -398,7 +398,12 @@ public class AccessControlService {
                     acIdsToSave.setDateModified(dateUtils.getCurrentDBDate());
                     acIdsToSave.setWhoModified(userInfo.getLoginId());
 
-                    accessControlDAO.saveOrUpdateLoginId(acIdsToSave, createNew);
+                    if(createNew) {
+                        accessControlDAO.saveLoginIdWithSecurityGroups(acIdsToSave, request.getSecurityGroups());
+                    } else {
+                        accessControlDAO.saveOrUpdateLoginId(acIdsToSave, createNew);
+                    }
+
                     acIdsDTO = new AcIdsDTO();
                     PropertyHelper.copyProperties(acIdsToSave, acIdsDTO, PropertyHelper.getNullPropertyNames(acIdsToSave));
                     response.setAcIds(acIdsDTO);
@@ -442,7 +447,7 @@ public class AccessControlService {
                     acIdsBum.setRevision(acIdsBum.getRevision() + 1);
                     acIdsBum.setDateRevised(dateUtils.getCurrentDBDate());
                     acIdsBum.setRevisedBy(userInfo.getLoginId());
-                    accessControlDAO.saveOrUpdateAcIdsBum(acIdsBum, createNew, request.getSecurityGroups());
+                    accessControlDAO.saveOrUpdateAcIdsBum(acIdsBum, createNew);
                     currentBusinessUnitDTO = new CurrentBusinessUnitDTO();
                     PropertyHelper.copyProperties(acIdsBum, currentBusinessUnitDTO, PropertyHelper.getNullPropertyNames(acIdsBum));
                     getCurrentBusinessUnitDetails(currentBusinessUnitDTO);
