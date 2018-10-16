@@ -1,4 +1,4 @@
-// LINT_TAG 5D22A040FDD578A94AA7CA8E9CCEA4A444300B357267534B714AF32A1936CAD8
+// LINT_TAG 5E7ABF51D27B224BB5F745EF3A038212AE44499DFBD72E771E035F707795D258
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4106,6 +4106,58 @@ class DataService {
 
     updateSecGrpToNcTypeRel( params ) {
         return this.doPut("securityGroup/ncTypeRel/update", params);
+    }
+
+    getSecGrpToAmTypeRelList( params ) {
+        return this.doPut("securityGroup/amTypeRel/list", params);
+    }
+
+    updateSecGrpToAmTypeRel( params ) {
+        return this.doPut("securityGroup/amTypeRel/update", params);
+    }
+
+    getSecGrpToCaTypeRelList( params ) {
+        return this.doPut("securityGroup/caTypeRel/list", params);
+    }
+
+    updateSecGrpToCaTypeRel( params ) {
+        return this.doPut("securityGroup/caTypeRel/update", params);
+    }
+
+    getSecGrpToChTypeRelList( params ) {
+        return this.doPut("securityGroup/chTypeRel/list", params);
+    }
+
+    updateSecGrpToChTypeRel( params ) {
+        return this.doPut("securityGroup/chTypeRel/update", params);
+    }
+
+    getSecGrpToDmTypeRelList( params ) {
+        return this.doPut("securityGroup/dmTypeRel/list", params);
+    }
+
+    updateSecGrpToDmTypeRel( params ) {
+        return this.doPut("securityGroup/dmTypeRel/update", params);
+    }
+
+    getSecGrpToSprTypeRelList( params ) {
+        return this.doPut("securityGroup/sprTypeRel/list", params);
+    }
+
+    updateSecGrpToSprTypeRel( params ) {
+        return this.doPut("securityGroup/sprTypeRel/update", params);
+    }
+
+    getSecGrpToDispRelList( params ) {
+        return this.doPut("securityGroup/dispRel/list", params);
+    }
+
+    updateSecGrpToDispTypeRel( params ) {
+        return this.doPut("securityGroup/dispRel/update", params);
+    }
+
+    getActiveTypeList( params ) {
+        return this.doPut("securityGroup/getAllActiveType", params);
     }
 
     //Record Lock
