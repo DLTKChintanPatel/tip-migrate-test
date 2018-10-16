@@ -1,4 +1,4 @@
-// LINT_TAG B550A23ADECB0B96FFAB1A4A15F5EBA7B47675D045562A1297D8283546C80A23
+// LINT_TAG A4B5EBA3C619C41DD704C6C061F45464AB9449FC41872A0628EA6F8ED2FEEA03
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -123,7 +123,7 @@ class ncDiscrepancyController extends NonconformanceController {
         var displayAdminPane = false;
         this.handleAdminUIPaneOpenClose("NCDiscrepancyParentId",displayAdminPane);
 
-        $scope.$on('LANGUAGE_READY', function ( event ) {
+        $scope.$on('LANGUAGE_READY', function () {
             self.vari = self.dataService.returnLanguage();
             self.serialAssignGridConfig = self.getSerialAssignGridConfig();
         });
@@ -1015,7 +1015,7 @@ class ncDiscrepancyController extends NonconformanceController {
     process () {
         this.processClick = true;
         this.saveCustomElementsData(this.ncLineItem.ncLetter);
-        this.validateNclinesData().then( result => {
+        this.validateNclinesData().then( () => {
             this.saveData().then( () => {
                 this.validateQty().then( () => {
                     this.processToNextNcStatus();
@@ -2309,7 +2309,7 @@ class ncDiscrepancyController extends NonconformanceController {
                                 this.moveData = self.ncSerialMasterListBasedOnLetterForTrace;
                                 this.moveData[0].ncLetter = "A";
                                 this.autoAssignSerial = true;
-                                this.insertNcSerialCreate (  this.moveData );
+                                this.insertNcSerialCreate ( this.moveData );
                                 self.ncSerialMasterListBasedOnLetterForAssign = self.ncSerialMasterListBasedOnLetterForTrace;
                                 self.ncSerialMasterListBasedOnLetterForTrace = [];
                             }
