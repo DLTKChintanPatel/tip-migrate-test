@@ -1,4 +1,4 @@
-// LINT_TAG 398D4EAB36965FB27319213FF3510BC4AFD31CC8060C5E4F29D822082E1BB6F0
+// LINT_TAG BC04FFE9AA0F53698BAFB90F55B09647B3342130990A773581EBB06D7DAAE49F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -38,7 +38,7 @@ public class ChTypeDAO {
         }else{
             ca.add(Restrictions.eq("RStatus", "A")); 
         }
-        ca.add(Restrictions.eq("type", type));
+        ca.add(Restrictions.eq("chType", type));
         ChType caTypes = (ChType) ca.uniqueResult();   
         return caTypes;
     }

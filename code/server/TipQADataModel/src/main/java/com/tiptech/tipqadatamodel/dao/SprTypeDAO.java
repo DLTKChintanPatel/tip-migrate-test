@@ -1,4 +1,4 @@
-// LINT_TAG F60BB74F998555CAFFF614D91F956AE241D77601AF477285A469897F474C0CC1
+// LINT_TAG 1B12462A53E57BF90A81B726F15AE41FC4B6625E73C76BB01DD041F4762C8095
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -32,7 +32,7 @@ public class SprTypeDAO {
         Session session = sessionFactory.getCurrentSession();
         Criteria ca = session.createCriteria(SprType.class);
         ca.add(Restrictions.in("businessUnit", businessUnitList));
-        ca.add(Restrictions.eq("type", type));
+        ca.add(Restrictions.eq("typeCode", type));
         SprType caTypes = (SprType) ca.uniqueResult();   
         return caTypes;
     }
