@@ -1,4 +1,4 @@
-// LINT_TAG 414768A2EE42C16E808DAA828B055CB479DB0691F32147760C5A272940D4AA9A
+// LINT_TAG F37FDBAE866E3B6D78E7A717465CD213C636ACF4C97192FCB90230602E967925
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcGtAccess;
@@ -15,6 +15,7 @@ import com.tiptech.tipqadatamodel.dto.GridConfigAccessDTO;
 import com.tiptech.tipqadatamodel.dto.MenuAccessDataDTO;
 import com.tiptech.tipqadatamodel.dto.MenuItemAccessSaveDTO;
 import com.tiptech.tipqadatamodel.dto.MenuItemDTO;
+import com.tiptech.tipqadatamodel.dto.SecGroupLoginRelDTO;
 import com.tiptech.tipqadatamodel.dto.SecurityGroupFindFormRequestDTO;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
@@ -29,6 +30,7 @@ import org.hibernate.criterion.DetachedCriteria;
 import org.hibernate.criterion.Projections;
 import org.hibernate.criterion.Restrictions;
 import org.hibernate.criterion.Subqueries;
+import org.hibernate.query.NativeQuery;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -739,14 +741,52 @@ public class SecurityDAO extends BaseDAO {
         return secGrpToApp;
     }
 
-   public List<GSecToApprGrp> getSecGrpToApprRelList(String securityGroup, String businessUnit) {
+    public <T> List<T> getActiveTypeList(List<String> businessUnitList, Class<T> classType) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GSecToApprGrp.class);
+        Criteria cr = session.createCriteria(classType);
+        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        List<T> objectList = (List<T>) cr.list();
+        return objectList;
+    }
+   
+    public <T> List<T> getSecGrpRelList(String securityGroup, String businessUnit, Class<T> classType) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(classType);
         cr.add(Restrictions.eq("securityGroup", securityGroup));
         cr.add(Restrictions.in("businessUnit", businessUnit));
-        List<GSecToApprGrp> secGrpToApp = cr.list();
-        return secGrpToApp;
+        List<T> securityGroupRelObjList = (List<T>) cr.list();
+        return securityGroupRelObjList;
     }
+   
+   public List<SecGroupLoginRelDTO> getSecGrpToLoginIdList(String securityGroup, String businessUnit) {
+       List<SecGroupLoginRelDTO> response = new ArrayList<>();
+       StringBuilder sb = new StringBuilder(2000);
+        sb.append(" SELECT ID.LOGINID, AB.DEPT_NUM, ID.FIRSTNAME, ID.LASTNAME, AB.SUPERVISOR, ID.INSP_STAMP_ID \n"
+                + " FROM AC_ID_SECGRP_REL AC, AC_IDS ID, AC_IDS_BUM AB \n"
+                + " WHERE     (AC.LOGINID = ID.LOGINID) \n"
+                + " AND (ID.R_STATUS = 'A') \n"
+                + " AND (AC.LOGINID = AB.LOGINID) \n"
+                + " AND (AC.BUSINESS_UNIT = AB.BUSINESS_UNIT) \n"
+                + " AND (AC.SECURITY_GROUP = :securityGroup) \n"
+                + " AND (AC.BUSINESS_UNIT = :businessUnit) \n"  
+                + " ORDER BY ID.LOGINID ");
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery( sb.toString() );
+        query.setParameter("securityGroup", securityGroup);
+        query.setParameter("businessUnit", businessUnit);
+        List<Object[]> qlist = query.list();
+        for ( Object item[] : qlist ) {
+            SecGroupLoginRelDTO dto = new SecGroupLoginRelDTO();
+            dto.setLoginId((String) item[0] );
+            dto.setDepartNum((String) item[1] );
+            dto.setFirstName((String) item[2] );
+            dto.setLastName((String) item[3] );
+            dto.setSupervisor((String) item[4] );
+            dto.setInspStampId((String) item[5] );
+            response.add( dto );
+        }
+        return response;
+   } 
 
     
 }

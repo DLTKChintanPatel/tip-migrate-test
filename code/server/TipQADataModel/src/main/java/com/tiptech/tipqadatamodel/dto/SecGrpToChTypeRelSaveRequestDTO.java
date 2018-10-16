@@ -1,19 +1,25 @@
-// LINT_TAG 740DA451CD83A4228FC790F9B5BE627155ECC826D56AD8BC2F3CE6BC95E89977
+// LINT_TAG 50B57C9A9D914FB73C9AE5BADEE7DBE4D7AB81E2BBFFF3D07E2D7CB62DE7C8B9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
  * and open the template in the editor.
  */
+package com.tiptech.tipqadatamodel.dto;
 
-package com.tiptech.tipqaservices.dto;
-
+import com.tiptech.tipqadatamodel.domain.GSecToChType;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import java.util.List;
 
-
-public class SecGrpToApprRelListRequestDTO {
+/**
+ *
+ * @author rs
+ */
+public class SecGrpToChTypeRelSaveRequestDTO {
     
     private String securityGroup;
     private String businessUnit;
+    private List<GSecToChType> secGrpToChTypeRelList;
+    private boolean isDeleting;
 
     public String getSecurityGroup() {
         return securityGroup;
@@ -30,11 +36,27 @@ public class SecGrpToApprRelListRequestDTO {
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
     }
+
+    public List<GSecToChType> getSecGrpToChTypeRelList() {
+        return secGrpToChTypeRelList;
+    }
+
+    public void setSecGrpToChTypeRelList(List<GSecToChType> secGrpToChTypeRelList) {
+        this.secGrpToChTypeRelList = secGrpToChTypeRelList;
+    }
+
+    public boolean isIsDeleting() {
+        return isDeleting;
+    }
+
+    public void setIsDeleting(boolean isDeleting) {
+        this.isDeleting = isDeleting;
+    }
     
     public boolean validate() throws Exception {
         boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
         if (StringHelper.isNullorEmpty(businessUnit) && StringHelper.isNullorEmpty(getSecurityGroup())) {
-            String message = "Security Group to Approval Relation list request expects a value for the following : \nReceived the values"
+            String message = "Security Group to NC Type relation save request expects a value for the following : \nReceived the values"
                     + ":\nsecurityGroup : " + getSecurityGroup()
                     + ":\nbusinessUnit : " + getBusinessUnit();
             throw new IllegalArgumentException(message);
@@ -43,5 +65,4 @@ public class SecGrpToApprRelListRequestDTO {
         
         return result;
     }
-
 }
