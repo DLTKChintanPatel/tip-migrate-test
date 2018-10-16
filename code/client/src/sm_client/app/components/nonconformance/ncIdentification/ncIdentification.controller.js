@@ -1,4 +1,4 @@
-// LINT_TAG 53AA2CBBAAB2805E68D17FFFD0E065907803BEF1DA6194229E8CC2FAE0D95C00
+// LINT_TAG 2D3322CA25ADC2506F3F04A1781A6F9F1576CF72FB79669D5837634942845BF
 'use strict';
 import $log from 'hlog';
 import { openAlternatePartFindForm } from '../../common/alternatePartFindForm/alternatePartFindForm.controller';
@@ -590,11 +590,11 @@ class NcIdentificationController extends NonconformanceController {
                             this.getNcRecordInfo( data ).then( () => {
                                 //Can not save cutom element data without NCSN
                                 this.saveCustomElementsData();
+                                super.ncDataWasSaved ();
+                                if(this.domain.isShopFloorNc){
+                                    this.$scope.$emit('UPDATE_STEP_NC_STATUS');
+                                }
                             });
-                            super.ncDataWasSaved ();
-                            if(this.domain.isShopFloorNc){
-                                this.$scope.$emit('UPDATE_STEP_NC_STATUS');
-                            }
                         }
                     } );
             }
@@ -614,6 +614,7 @@ class NcIdentificationController extends NonconformanceController {
 
         return this.ncIdentificationService.getNcRecord( reqParams )
             .then( ncData => {
+                $log.info("getNcRecord: ", ncData);
                 if ( ncData.message ) {
                     this.warningMessage = ncData.message;
                     angular.element( '#warningMessNcIdent' ).modal( 'show' );
@@ -701,6 +702,11 @@ class NcIdentificationController extends NonconformanceController {
 
     setIsStatusViewOnly ( disabled ) {
         this.isStatusViewOnly = disabled;
+        if(this.isStatusViewOnly) {
+            if(this.ncRecord && this.ncRecord.ncsn > 0) {
+                super.unlockNc(this.ncRecord.ncsn);
+            }
+        }
     }
 
     getIsStatusViewOnly () {
@@ -2555,7 +2561,9 @@ class NcIdentificationController extends NonconformanceController {
     loadNcIdentificationData () {
         this.bindDataToScreen();
         if ( this.ncRecord && this.ncRecord.ncsn > 0 ) {
-            super.lockNc( this.ncRecord.ncsn );
+            if(!this.getIsStatusViewOnly()) {
+                super.lockNc( this.ncRecord.ncsn );
+            }
         }
     }
 

@@ -1,4 +1,4 @@
-// LINT_TAG 905C76914BAB10449CFF0C3A49A5B688A492645E1C48F3848A55236A56A68584
+// LINT_TAG DA28CC75784E7D5C99AF8313E373C3B91F951626534771E8FEB9C8E24ECFB38D
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4207,6 +4207,9 @@ class DataService {
         return this.doPut("cm/saveUpdateGeneralCustomerData", params);
     }
 
+   saveUpdateCustomerAddress(params) {
+        return this.doPut("cm/saveUpdateCustomerAddress", params);
+    }
     saveOrUpdateSecurityGroup(params) {
         return this.doPut("securityGroup/saveOrUpdate", params);
     }

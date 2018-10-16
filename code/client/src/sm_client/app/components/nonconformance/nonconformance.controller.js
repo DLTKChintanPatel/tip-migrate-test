@@ -1,5 +1,4 @@
-
-// LINT_TAG 9AC1223CC606072339F7AB61D41BEB7869CB27D907B58E472A15E55575C9420A
+// LINT_TAG 73C928BF99CE80D6B4AE1D2374B187727B701111E79E859751FBE95E0B40CFBE
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1051,6 +1050,7 @@ class NonconformanceController extends ComponentController {
                     } else {
                         e.editorElement.addClass('uppercase');
                         e.editorOptions.maxLength = 30;
+                        this.columnValueChanged(e, 'subscriptionIdent');
                     }
                 } else {
                     e.editorOptions.disabled = false;
@@ -1086,6 +1086,13 @@ class NonconformanceController extends ComponentController {
             $log.info( 'onSelectionChanged', e );
         };
         return gridConfig;
+    }
+
+    columnValueChanged(e, fieldName){
+        e.editorOptions.onValueChanged = (args) => {
+            $log.info('onValueChanged', args);
+            e.row.data[fieldName] = args.value ? args.value.toUpperCase() : null;
+        };
     }
 
     allowNcSubscriptionFirst () {
@@ -1359,6 +1366,7 @@ class NonconformanceController extends ComponentController {
             }
         } else if (this.ncSubscriptionModified && !this.ncSubscriptionModifiedRow.loginId) {
             this.warningMessage = this.vari[0].PLEASE_ENTER_LOGIN_ID;
+            this.ncSubscriptionSaveSuccessAction = null;
             this.okAction = () => {
                 let rows = this.getFilteredNcSubscriptionData();
                 angular.element('#warningMessNc').modal('hide');
@@ -1372,6 +1380,7 @@ class NonconformanceController extends ComponentController {
             angular.element('#warningMessNc').modal('show');
         } else if (this.ncSubscriptionModified && !this.ncSubscriptionModifiedRow.subscriptionIdent) {
             this.warningMessage = this.vari[0].PLEASE_ENTER_SUBSCRIPTION_IDENTIFIER;
+            this.ncSubscriptionSaveSuccessAction = null;
             this.okAction = () => {
                 let rows = this.getFilteredNcSubscriptionData();
                 angular.element('#warningMessNc').modal('hide');

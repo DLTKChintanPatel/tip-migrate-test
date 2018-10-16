@@ -1,4 +1,4 @@
-// LINT_TAG 77ABE6D641A15F18A2EEE37A3AB53AE629ED92D9912D9331D20E37218D1CCFDD
+// LINT_TAG A51562C4891F0AC985400355A9487A773D101666A6632645566E0CC869A7D16C
 'use strict';
 import $log from 'hlog';
 import acSecurityGroupController from '../acSecurityGroup.controller';
@@ -290,7 +290,7 @@ class acSecurityGroupAmTypeRelController extends acSecurityGroupController {
                     self.dataModified(true, false);
                 };
             }
-        };
+                };
 
         let superCustomizeColumns = gridConfig.customizeColumns;
         gridConfig.customizeColumns = (columns, refreshColumnOnly) => {

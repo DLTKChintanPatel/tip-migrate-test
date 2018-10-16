@@ -1,4 +1,4 @@
-// LINT_TAG 46E906FE64416D3807CA5A04B5491F033EDB297D135B26C1D931174EBC68F630
+// LINT_TAG 95AE568A3B8DF0A077F70A722A9B7DF0B4981566B316A52BA6D7A751399AC20D
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -145,10 +145,42 @@ class CustomerMasterController extends CodeMaintenanceController {
 //     }
 
 
+    loadCustomerSiteData(onClick){
+        $log.info( 'loadCustomerSiteData' );
+        let params = {
+            customerNumber: this.domain.currentSelectedRecord.customerNumber,
+            RStatus: this.domain.currentSelectedRecord.RStatus,
+            businessUnit: this.userData.businessUnit
+        };
+        this.dataService.getCustomerSites( params )
+            .then( data => {
+                $log.info( 'getCustomerSites: ', data );
+                if ( data.data.message ) {
+                    this.customerScope.$emit("SET_WARNING_MESS",data.data.message);
+                    angular.element('#warningMess').modal('show');
+                } else {
+                    this.domain.selectedCustomerSiteData = data.data.customerSitesData;
+                    this.copyAddressData = {};
+                    if(this.domain.selectedCustomerSiteData){
+                        this.addressDataObj = this.domain.selectedCustomerSiteData[0];
+                        this.copyAddressData = angular.copy(this.domain.selectedCustomerSiteData);
+                    }else{
+                        this.addressDataObj = {};
+                    }
+                    if(onClick){
+                        this.navToGeneralTab();
+                    }else {
+                        this.customerScope.$broadcast('CUSTOMER_CHANGED');
+                    }  
+                }
+            } );
+    }
+
     prevRecord() {
         if (this.domain.customerListGridData && this.domain.customerListGridData.length > 1 && this.domain.currentRecordIndex > 0) {
             this.domain.currentRecordIndex--;
             this.domain.currentSelectedRecord = this.domain.customerListGridData[this.domain.currentRecordIndex];
+            this.loadCustomerSiteData(false);
         }
     }
 
@@ -156,6 +188,7 @@ class CustomerMasterController extends CodeMaintenanceController {
         if (this.domain.customerListGridData && this.domain.customerListGridData.length > 1 && this.domain.currentRecordIndex < this.domain.customerListGridData.length - 1) {
             this.domain.currentRecordIndex++;
             this.domain.currentSelectedRecord = this.domain.customerListGridData[this.domain.currentRecordIndex];
+            this.loadCustomerSiteData(false);
         }
     }
 
@@ -163,6 +196,7 @@ class CustomerMasterController extends CodeMaintenanceController {
         if (this.domain.customerListGridData && this.domain.customerListGridData.length > 1) {
             this.domain.currentRecordIndex = 0;
             this.domain.currentSelectedRecord = this.domain.customerListGridData[this.domain.currentRecordIndex];
+            this.loadCustomerSiteData(false);
         }
     }
 
@@ -170,6 +204,7 @@ class CustomerMasterController extends CodeMaintenanceController {
         if (this.domain.customerListGridData && this.domain.customerListGridData.length > 1) {
             this.domain.currentRecordIndex = this.domain.customerListGridData.length - 1;
             this.domain.currentSelectedRecord = this.domain.customerListGridData[this.domain.currentRecordIndex];
+            this.loadCustomerSiteData(false);
         }
     }
     
