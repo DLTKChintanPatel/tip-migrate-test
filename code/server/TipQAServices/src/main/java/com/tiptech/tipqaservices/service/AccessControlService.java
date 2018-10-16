@@ -1,4 +1,4 @@
-// LINT_TAG BAD0656B1E848D7C6BE95E7930AD2E6800C2230B8066050D735BA17B917CD619
+// LINT_TAG 449C0FC46BEE4E1E2EE549022996B8A00F1774A24A5CE88AE51960BB4D1E9A88
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -316,8 +316,7 @@ public class AccessControlService {
 
             if(isValid && !isNull(request.getCurrentBusinessUnit())) {
                CurrentBusinessUnitDTO currentBusinessUnitDTO = request.getCurrentBusinessUnit();
-               List<String> businessUnits = new ArrayList<>();
-               businessUnits.add(currentBusinessUnitDTO.getBusinessUnit());
+               List<String> businessUnits = businessUnitService.getBusinessUnitList(currentBusinessUnitDTO.getBusinessUnit());
 
                if(!StringHelper.isNullorEmpty(currentBusinessUnitDTO.getPersonnelTitle())) {
                     AcPersonnelTitle acPersonelTitle = accessControlDAO.getPersonnelTitle(currentBusinessUnitDTO.getPersonnelTitle(), businessUnits);
