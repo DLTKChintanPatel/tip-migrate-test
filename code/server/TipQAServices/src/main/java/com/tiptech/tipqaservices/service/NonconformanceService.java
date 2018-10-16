@@ -1,4 +1,4 @@
-// LINT_TAG 18715C47DB0C3F29C28600C59654A5AA69DA87A952DD0DDBB024887F0C8DB4AA
+// LINT_TAG 4E0DFFE1AEC49307973D9037F959951EFA904109B5396F69C2EC16BC812EC4B2
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -628,7 +628,7 @@ public class NonconformanceService {
             aRequest.setRevision(0);
 
             gWorkOrders = workOrderDAO.getGWorkOrder(aRequest.getWorkOrder(), aRequest.getBusinessUnit());
-            if (gWorkOrders == null) {
+            if ((("V").equals(ncType.getWoValidate())) &&  gWorkOrders == null) {
                 throw new Exception("Error: This Work Order is invalid: " + aRequest.getWorkOrder());
             }
 
@@ -2572,6 +2572,17 @@ public class NonconformanceService {
         return response;
     }
     
+    public CheckModifyDTO checkModifyNclineOnlyC(NcLetterRequestDTO req) throws SQLException {
+        CheckModifyDTO response = new CheckModifyDTO();
+        boolean found = false;
+        NclineC nclineCaCo = nonconformanceDAO.getNclineCaCo(req.getNcsn(), req.getBusinessUnit(), req.getNcLetter());
+        if(nclineCaCo != null && (nclineCaCo.getIsLetterDeleted() == null || "F".equals(nclineCaCo.getIsLetterDeleted()))) {
+            found = true;
+        }
+        response.setModifiable(!found);
+        return response;
+    }
+    
     public CheckModifyDTO checkModifyNclineC(NcLetterRequestDTO req) throws SQLException {
         CheckModifyDTO response = new CheckModifyDTO();
         boolean found = false;
@@ -3810,7 +3821,7 @@ public class NonconformanceService {
             req.setNcsn(ncline.getNcsn());
             req.setBusinessUnit(ncline.getBusinessUnit());
             req.setNcLetter(ncline.getNcLetter());
-            if(checkModifyNcline(req).isModifiable()) {
+            if(checkModifyNclineOnlyC(req).isModifiable()) {
                 NclineC nclineCTemp = new NclineC();
                 setFildsInNclineC(nclineCTemp, ncline);
                 nonconformanceDAO.saveNcLineCaCo(nclineCTemp);

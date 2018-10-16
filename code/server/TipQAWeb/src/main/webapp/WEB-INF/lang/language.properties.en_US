@@ -2338,7 +2338,6 @@ RECEIVER_NUMBER = Receiver Number
 RECEIVER_QTY_MUST_BE_GREATER_THAN_ZERO_AND_LESS_THAN_OR_EQUAL_TO_RECEIVER_LOT_QTY = Receiver Qty must be greater than Zero(0) and less than or equal to receiver Lot Qty.
 RECEIVER_QUANTITY_TO_NONCONFORMANCE = Receiver Quantity to Nonconformance
 RECEIVER_REQUIRED = Please enter a valid Receiver Number before continuing
-RECEIVER_REQUIRED = Please enter a valid Receiver Number before continuing
 RECEIVER_WO_COST = Receiver/Work Order Cost
 RECEIVE_DOCUMENT_ASSIGNMENT_EMAILS_FROM_MODULE = Receive Document Assignment Emails from Module
 RECEIVE_NUMBER = Receive Number
@@ -5279,6 +5278,9 @@ ALLOW_ABILITY_TO_CREATE = Allow Ability To Create
 ALLOW_ABILITY_TO_EDIT = Allow Ability To Edit
 ALLOW_ABILITY_TO_VIEW = Allow Ability To View
 ALLOW_ABILITY_TO_CLOSE = Allow Ability To Close
+TYPE_ACCESS = Type Access
+A_ACCESS_TYPE = Allow Access to Only These Document Types
+D_ACCESS_TYPE = Allow Access to Only These Document Types
 NC_TYPE_RELATION = NC Type Relation
 DUPLICATE_APPROVAL_RECORD_EXIST = A Duplicate Approval Group exist in the database.
 PLEASE_ENTER_VALID_APPLY_TO_WA = Please enter valid Apply to WA before continuing.
@@ -5667,7 +5669,8 @@ DATA_CUSTOMER_LAST_LOGGED_IN = Data Customer last logged in
 PLEASE_ENTER_CUSTOMER_NAME_BEFORE_CONTINUING = Please enter Customer Name before continuing.IP_ = IP
 ENTER_SECURITY_GROUP = Please Enter Security Group
 PLEASE_ENTER_A_LOGIN_ID_BEFORE_CONTINUING = Please enter a Login Id before Continuing.
-EMAIL_ABSENT_FOR_RECEIVE_EMAIL_MESSAGE = If any "Receive Email Message" box is checked, you must enter an Email Address for this Login Id.ENTER_SECURITY_GROUP = Please Enter Security Group
+EMAIL_ABSENT_FOR_RECEIVE_EMAIL_MESSAGE = If any "Receive Email Message" box is checked, you must enter an Email Address for this Login Id.
+ENTER_SECURITY_GROUP = Please Enter Security Group
 LOGIN_ID_LIST = Login Id List
 ENTER_VALID_AM_TYPE = Please enter valid AM Type before continuing.
 ENTER_VALID_CA_TYPE = Please enter valid CA Type before continuing.
