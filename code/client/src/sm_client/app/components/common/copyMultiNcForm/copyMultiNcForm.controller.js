@@ -1,4 +1,4 @@
-// LINT_TAG DFA939C64859DA27C2E130927344E5FC33750FB719C305E685F4F27895C3E38A
+// LINT_TAG 72838690C48B8EB2AFBBD2294ECE576093A0F22DAA1A51FA17BDEF7AE40D010D
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -214,12 +214,17 @@ class CopyMultiNcFormController {
         });
         if (tempType && tempType != this.typeCode) {
             this.typeCode = tempType;
+            $("#ncType").val(this.typeCode.typeCode);
+            $("#ncTypeRev").val(this.typeCode.typeRev);
+        
             this.ncTypeChanged();
         }
     }
 
     setDefaultNcData() {
-        this.newNc.ncsn = this.ncCounter;
+        this.newNc.ncsn = this.ncCounter + '-TBD';
+        $("#ncsn").val(this.newNc.ncsn);
+        
         this.newNc.ncnumber = 'NEW';
         this.newNc.ncStatus = 'NEW';
         this.ncDateCreat = null;
@@ -650,7 +655,9 @@ class CopyMultiNcFormController {
             case 'endSession':
                 //TODO export report to 
                 this.readyToExit = true;
-                this.cmnfMainGrid.exportToExcel(false);
+                if(this.cmnfMainGrid) {
+                    this.cmnfMainGrid.exportToExcel(false);
+                }
                 break;
             case 'cancelSession':
                 this.allDone();
@@ -721,29 +728,28 @@ class CopyMultiNcFormController {
             //get from main 
             this.newNc.isCopy = true;
             let mainrow = this.domain.getSelectedListRow();
-            let params = {
-                "ncsn": mainrow.ncsn,
-                "loginId": this.userData.loginId,
-                "businessUnit": this.userData.businessUnit,
-                "isNcViewOnly": true
-            };
-            this.dataService.getNonConformance(params).then(data => {
-                $log.info("getNonConformance", data);
-                if (data.data.message) {
-                    this.warningMessage = this.getVariMessage(data.data.message);
-                    angular.element('#copyMultiNcWarningMess').modal('show');
-                } else {
-                    let row = data.data;
-                    this.newNcLines = row.ncline;
-
-                    this.loadNewNcFromDb(row.ncRecord);
-
-
-                    this.setDefaultNcData();
-                    this.lookupTypeCode(this.newNc.ncType);
-                    this.ncTypeChanged();
-                }
-            });
+            if (mainrow && mainrow != null) {
+                let params = {
+                    "ncsn": mainrow.ncsn,
+                    "loginId": this.userData.loginId,
+                    "businessUnit": this.userData.businessUnit,
+                    "isNcViewOnly": true
+                };
+                this.dataService.getNonConformance(params).then(data => {
+                    $log.info("getNonConformance", data);
+                    if (data.data.message) {
+                        this.warningMessage = this.getVariMessage(data.data.message);
+                        angular.element('#copyMultiNcWarningMess').modal('show');
+                    } else {
+                        let row = data.data;
+                        this.newNcLines = row.ncline;
+                        this.loadNewNcFromDb(row.ncRecord);
+                        this.setDefaultNcData();
+                        this.lookupTypeCode(this.newNc.ncType);
+                        this.ncTypeChanged();
+                    }
+                });
+            }
         } else {
             $log.info("copyNC from new nc list");
             if (this.cmnfSelectedRow.ncsn == this.newNc.ncsn) {
@@ -778,7 +784,8 @@ class CopyMultiNcFormController {
         let t;
         let sub;
         let message = "";
-        if (!this.newNc.workOrder) {
+        
+        if (this.typeCode.woValidate === 'V' && !this.newNc.workOrder) {
             t = this.vari[0].WORK_ORDER;
             sub = base.replace("%1%", t);
             message = message + (message.length > 0 ? "\n" : "") + sub;
@@ -887,7 +894,6 @@ class CopyMultiNcFormController {
 
     endSession() {
         $log.info("endSession");
-
         this.userAcceptedAllWarnings = true;
         let createArr = [];
         // build list
@@ -911,6 +917,7 @@ class CopyMultiNcFormController {
                 let ncList = data.data.ncList;
                 this.newNcList = [];
                 this.newNcListLines = new Map();
+                //angular.element('#copy_List').trigger('click');
                 for (let i = 0; i < ncList.length; i++) {
                     this.newNc = {};
                     this.loadNewNcFromDb(ncList[i]);
@@ -984,12 +991,32 @@ class CopyMultiNcFormController {
         openWorkOrderFindForm(this, null, null);
         angular.element('#WorkOrderFind').modal('show');
     }
-    selectWorkOrderFind(row) {
+    selectWorkOrderFind(selectedRow) {
         angular.element('#WorkOrderFind').modal('hide');
-        if (this.newNc.workOrder != row.workOrder) {
-            this.newNc.workOrder = row.workOrder;
-            this.setChanged();
-        }
+        this.newNc.workOrder = selectedRow.workOrder;
+        this.newNc.ncPn = selectedRow.partNumber;
+        this.newNc.ncProject = selectedRow.project;
+        this.newNc.ncPnRev = selectedRow.partRevision;
+        this.newNc.planner = selectedRow.planner;
+        this.newNc.ncPnDesc = selectedRow.partDesc;
+        this.newNc.ncPartCriticality = selectedRow.partCriticalityCode;
+        this.newNc.mslLevel = selectedRow.moistureSensitivityLevel;
+        this.newNc.unitOfMeasure = selectedRow.unitOfMeasure;
+        this.newNc.productGroup = selectedRow.productGroup;
+        this.newNc.productSubgroup = selectedRow.productSubgroup;
+        this.newNc.fracasIdentifier = selectedRow.fracasIdentifier;
+        this.newNc.warehouse = selectedRow.warehouse;
+        this.newNc.ncFactoryCode = selectedRow.factoryCode;
+        this.newNc.ncModelNumber = selectedRow.modelNumber;
+        this.newNc.ncCommodity = selectedRow.commodityCode;
+        this.newNc.ncBuyer = selectedRow.partBuyer;
+        this.newNc.partFamily = selectedRow.partFamily;
+        this.newNc.ncPriority = selectedRow.priorityRating;
+        this.newNc.ncContract = selectedRow.contract;
+        this.newNc.ncDrawNum = selectedRow.drawingNumber;
+        
+        this.setChanged();
+        
         angular.element('#copy_Entry').trigger('click');
     }
 
