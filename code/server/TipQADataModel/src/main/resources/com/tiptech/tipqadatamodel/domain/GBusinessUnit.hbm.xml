@@ -626,5 +626,33 @@
         <property name="enableWarehouseItemRel" type="string">
             <column length="1" name="ENABLE_WAREHOUSE_ITEM_REL" not-null="true"/>
         </property>
+        <property name="approvalGroup" type="string">
+            <column length="8" name="APPROVAL_GROUP" />
+        </property>
+        <property name="costpointDitPaymentDisp" type="string">
+            <column length="1" name="COSTPOINT_DIT_PAYMENT_DISP" not-null="true"/>
+        </property>
+        <property name="activatePurgeData" type="string">
+            <column length="1" name="ACTIVATE_PURGE_DATA" not-null="true"/>
+        </property>
+        <property name="oraRiSerialTrans" type="string">
+            <column length="1" name="ORA_RI_SERIAL_TRANS" not-null="true"/>
+        </property>
+        <property name="sendOnlyCompletedReceiver" type="string">
+            <column length="1" name="SEND_ONLY_COMPLETED_RECEIVER" not-null="true"/>
+        </property>
+        
+        <property name="autoCreateLotConfiguration" type="string">
+            <column length="1" name="AUTO_CREATE_LOT_CONFIGURATION" not-null="true"/>
+        </property>
+        <property name="ipCreateOutboundOnComplete" type="string">
+            <column length="1" name="IP_CREATE_OUTBOUND_ON_COMPLETE" not-null="true"/>
+        </property>
+        <property name="ipCreateOutboundOnInsert" type="string">
+            <column length="1" name="IP_CREATE_OUTBOUND_ON_INSERT" not-null="true"/>
+        </property>
+        <property name="ipCreateOutboundOnUpdate" type="string">
+            <column length="1" name="IP_CREATE_OUTBOUND_ON_UPDATE" not-null="true"/>
+        </property>
     </class>
 </hibernate-mapping>

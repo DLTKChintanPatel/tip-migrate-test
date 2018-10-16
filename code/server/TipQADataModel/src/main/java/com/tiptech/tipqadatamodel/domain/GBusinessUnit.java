@@ -164,6 +164,15 @@ public class GBusinessUnit  implements java.io.Serializable {
      private String useCauseCodePaymentDisp;
      private String allowMassUpdateItemMaster;
      private String enableWarehouseItemRel;
+     private String approvalGroup;
+     private String costpointDitPaymentDisp;
+     private String activatePurgeData;
+     private String oraRiSerialTrans;
+     private String sendOnlyCompletedReceiver;
+     private String autoCreateLotConfiguration;
+     //Non DB
+     private String isCommentRevised;
+     private String commentText;
 
     public GBusinessUnit() {
     }
@@ -1492,6 +1501,70 @@ public class GBusinessUnit  implements java.io.Serializable {
 
     public void setEnableWarehouseItemRel(String enableWarehouseItemRel) {
         this.enableWarehouseItemRel = enableWarehouseItemRel;
+    }
+
+    public String getApprovalGroup() {
+        return approvalGroup;
+    }
+
+    public void setApprovalGroup(String approvalGroup) {
+        this.approvalGroup = approvalGroup;
+    }
+
+    public String getCostpointDitPaymentDisp() {
+        return costpointDitPaymentDisp;
+    }
+
+    public void setCostpointDitPaymentDisp(String costpointDitPaymentDisp) {
+        this.costpointDitPaymentDisp = costpointDitPaymentDisp;
+    }
+
+    public String getActivatePurgeData() {
+        return activatePurgeData;
+    }
+
+    public void setActivatePurgeData(String activatePurgeData) {
+        this.activatePurgeData = activatePurgeData;
+    }
+
+    public String getOraRiSerialTrans() {
+        return oraRiSerialTrans;
+    }
+
+    public void setOraRiSerialTrans(String oraRiSerialTrans) {
+        this.oraRiSerialTrans = oraRiSerialTrans;
+    }
+
+    public String getSendOnlyCompletedReceiver() {
+        return sendOnlyCompletedReceiver;
+    }
+
+    public void setSendOnlyCompletedReceiver(String sendOnlyCompletedReceiver) {
+        this.sendOnlyCompletedReceiver = sendOnlyCompletedReceiver;
+    }
+
+    public String getIsCommentRevised() {
+        return isCommentRevised;
+    }
+
+    public void setIsCommentRevised(String isCommentRevised) {
+        this.isCommentRevised = isCommentRevised;
+    }
+
+    public String getCommentText() {
+        return commentText;
+    }
+
+    public void setCommentText(String commentText) {
+        this.commentText = commentText;
+    }
+
+    public String getAutoCreateLotConfiguration() {
+        return autoCreateLotConfiguration;
+    }
+
+    public void setAutoCreateLotConfiguration(String autoCreateLotConfiguration) {
+        this.autoCreateLotConfiguration = autoCreateLotConfiguration;
     }
     
     

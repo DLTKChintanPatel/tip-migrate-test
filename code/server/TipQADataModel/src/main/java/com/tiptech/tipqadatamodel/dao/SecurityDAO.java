@@ -2,6 +2,7 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcGtAccess;
+import com.tiptech.tipqadatamodel.domain.AcIdSecgrpRel;
 import com.tiptech.tipqadatamodel.domain.AcIdSupplierRel;
 import com.tiptech.tipqadatamodel.domain.AcPwadmin;
 import com.tiptech.tipqadatamodel.domain.AcModuleAccess;
@@ -746,6 +747,16 @@ public class SecurityDAO extends BaseDAO {
         cr.add(Restrictions.in("businessUnit", businessUnit));
         List<GSecToApprGrp> secGrpToApp = cr.list();
         return secGrpToApp;
+    }
+   
+    public AcIdSecgrpRel getAcIdSecgrpRel(String businessUnit, String loginid) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(AcIdSecgrpRel.class);
+        cr.add(Restrictions.eq("securityGroup", "SUPERUSER"));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.in("loginid", loginid));
+        AcIdSecgrpRel acIdSecgrpRel = (AcIdSecgrpRel) cr.uniqueResult();
+        return acIdSecgrpRel;
     }
 
     

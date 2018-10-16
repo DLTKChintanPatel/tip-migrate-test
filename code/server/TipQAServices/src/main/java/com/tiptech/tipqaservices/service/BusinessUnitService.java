@@ -8,10 +8,12 @@
 package com.tiptech.tipqaservices.service;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
+import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import com.tiptech.tipqaservices.dto.BusinessUnitDTO;
 import com.tiptech.tipqaservices.dto.BusinessUnitListResponseDTO;
+import com.tiptech.tipqaservices.dto.SaveOrUpdateBusinessUnitRequestDTO;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -19,6 +21,7 @@ import java.util.List;
 import static java.util.Objects.isNull;
 import java.util.Set;
 import org.apache.maven.shared.utils.StringUtils;
+import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
@@ -29,6 +32,11 @@ public class BusinessUnitService {
     @Autowired
     private BusinessUnitDAO businessUnitDao;
     
+    @Autowired
+    private DateUtils dateUtils;
+    
+    @Autowired
+    private MemoService memoService;
     
     @Autowired
     private UserInfo userInfo;
@@ -172,6 +180,39 @@ public class BusinessUnitService {
             }
         }
         return response;
+    }
+    
+    public SaveOrUpdateBusinessUnitRequestDTO saveOrUpdateBusinessUnit(SaveOrUpdateBusinessUnitRequestDTO request)throws Exception{
+        SaveOrUpdateBusinessUnitRequestDTO response = new SaveOrUpdateBusinessUnitRequestDTO();
+        GBusinessUnit buFromDb = null;
+        if(request.isIsUpdating()){
+            buFromDb = businessUnitDao.getGBusinessUnit(request.getBusinessUnitObj().getBusinessUnit());
+            BeanUtils.copyProperties(request.getBusinessUnitObj(), buFromDb,PropertyHelper.getNullPropertyNames(request.getBusinessUnitObj()));
+            buFromDb.setBusinessUnitRev(buFromDb.getBusinessUnitRev() + 1);
+            buFromDb.setRevisedBy(userInfo.getLoginId());
+            buFromDb.setDateRevised(dateUtils.getCurrentDBDate());
+            if("T".equals(request.getBusinessUnitObj().getIsCommentRevised())){
+                request.getBusinessUnitObj().setHomescreenCommentsMtsn(memoService.saveMemoHtml("AC", request.getBusinessUnitObj().getBusinessUnit(), request.getBusinessUnitObj().getCommentText(), request.getBusinessUnitObj().getHomescreenCommentsMtsn()));
+            }
+            GBusinessUnit buFromDbOld = businessUnitDao.getGBusinessUnit(request.getBusinessUnitObj().getBusinessUnit());
+            buFromDbOld.setRStatus("I");
+            businessUnitDao.saveOrUpdateBusinessUnit(buFromDb, buFromDbOld, false);
+            
+        }
+        else if(request.isIsCreating()){
+            //TODO
+        }
+        if(isNullorEmpty(response.getMessage())){
+//            if("T".equals(request.getNcType().getIsCommentRevised())){
+//                request.getNcType().setCommentsMtsn(memoService.saveMemoHtml("NC", request.getNcType().getBusinessUnit(), request.getNcType().getCommentText(), request.getNcType().getCommentsMtsn()));
+//            }
+//            NcType savedNcType = ncTypeDAO.saveOrUpdateNcType(request.getNcType(), request.isNewNcType());
+            BusinessUnitDTO buDTO = new BusinessUnitDTO();
+            PropertyHelper.copyProperties(buFromDb, buDTO);
+            buDTO.setReportHeaderImageFromBlob(buFromDb.getReportHeaderImage());
+            response.setBusinessUnitResponseObj(buDTO);
+        }
+        return response;        
     }
 
 }

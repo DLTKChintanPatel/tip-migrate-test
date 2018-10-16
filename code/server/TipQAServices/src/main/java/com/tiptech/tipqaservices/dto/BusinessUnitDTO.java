@@ -168,6 +168,12 @@ public class BusinessUnitDTO{
      private String usePickListCreateConfig;
      private String allowMassUpdateItemMaster;
      private String enableWarehouseItemRel;
+     private String approvalGroup;
+     private String costpointDitPaymentDisp;
+     private String activatePurgeData;
+     private String oraRiSerialTrans;
+     private String sendOnlyCompletedReceiver;
+     private String autoCreateLotConfiguration;
      // Non db field for tree list AC
      private String parentId;
 
@@ -1359,6 +1365,54 @@ public class BusinessUnitDTO{
         this.enableWarehouseItemRel = enableWarehouseItemRel;
     }
 
+    public String getApprovalGroup() {
+        return approvalGroup;
+    }
+
+    public void setApprovalGroup(String approvalGroup) {
+        this.approvalGroup = approvalGroup;
+    }
+
+    public String getCostpointDitPaymentDisp() {
+        return costpointDitPaymentDisp;
+    }
+
+    public void setCostpointDitPaymentDisp(String costpointDitPaymentDisp) {
+        this.costpointDitPaymentDisp = costpointDitPaymentDisp;
+    }
+
+    public String getActivatePurgeData() {
+        return activatePurgeData;
+    }
+
+    public void setActivatePurgeData(String activatePurgeData) {
+        this.activatePurgeData = activatePurgeData;
+    }
+
+    public String getOraRiSerialTrans() {
+        return oraRiSerialTrans;
+    }
+
+    public void setOraRiSerialTrans(String oraRiSerialTrans) {
+        this.oraRiSerialTrans = oraRiSerialTrans;
+    }
+
+    public String getSendOnlyCompletedReceiver() {
+        return sendOnlyCompletedReceiver;
+    }
+
+    public void setSendOnlyCompletedReceiver(String sendOnlyCompletedReceiver) {
+        this.sendOnlyCompletedReceiver = sendOnlyCompletedReceiver;
+    }
+
+    public String getAutoCreateLotConfiguration() {
+        return autoCreateLotConfiguration;
+    }
+
+    public void setAutoCreateLotConfiguration(String autoCreateLotConfiguration) {
+        this.autoCreateLotConfiguration = autoCreateLotConfiguration;
+    }
+    
     public String getParentId() {
         return parentId;
     }

@@ -1,6 +1,7 @@
 // LINT_TAG 753483DB9EE16E5CF0DA2ED4CABB9668597A3F1E1C667172B0E4D8A53E2AEF4
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.AcIdSecgrpRel;
 import com.tiptech.tipqadatamodel.domain.AcIds;
 import com.tiptech.tipqadatamodel.domain.AcIdsBum;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
@@ -13,11 +14,13 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
+import static java.util.Objects.isNull;
 import java.util.Set;
 import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
+import org.hibernate.Transaction;
 import org.hibernate.criterion.Restrictions;
 import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -30,6 +33,9 @@ public class BusinessUnitDAO extends BaseDAO {
 
     @Autowired
     private SessionFactory sessionFactory;
+    
+    @Autowired
+    private SecurityDAO securityDAO;
 
     @Autowired
     DateUtils dateUtils;    
@@ -277,5 +283,100 @@ public class BusinessUnitDAO extends BaseDAO {
         return result;
     }
     
+    public boolean saveOrUpdateBusinessUnit(GBusinessUnit businessUnitObj, GBusinessUnit businessUnitObjOld, boolean isNew) throws Exception {
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        Boolean success = false;
+        try{
+           tx = session.beginTransaction();
+           tx.setTimeout(1000);
+
+           session.save(businessUnitObj);
+           if(!isNew){
+               session.update(businessUnitObjOld);
+           }
+           AcIdsBum acIdsBum = getAcIdsBumByBusinessUnitAndLoginId(businessUnitObj.getBusinessUnit(), businessUnitObj.getAdministrator(), businessUnitObj.getRevisedBy());
+           if(acIdsBum.getRevision() == 1){
+               session.save(acIdsBum);
+           }
+           else{
+               session.update(acIdsBum);
+           }
+           
+           AcIdSecgrpRel acIdSecgrpRel = securityDAO.getAcIdSecgrpRel(businessUnitObj.getBusinessUnit(), businessUnitObj.getAdministrator());
+           if(isNull(acIdSecgrpRel)){
+               acIdSecgrpRel = new AcIdSecgrpRel();
+               acIdSecgrpRel.setAcIdSecgrpRelPk(0);
+               acIdSecgrpRel.setLoginid(businessUnitObj.getAdministrator());
+               acIdSecgrpRel.setSecurityGroup("SUPERUSER");
+               acIdSecgrpRel.setBusinessUnit(businessUnitObj.getBusinessUnit());
+               acIdSecgrpRel.setAllowMaintainPublicGrids("F");
+               session.save(acIdSecgrpRel);
+           }
+           
+           tx.commit();
+           session.close();
+           success = true;
+        }catch(Exception e){
+            if(tx != null){
+                tx.rollback();
+            }
+            success = false;
+            throw e;
+        } finally {
+            session.close();
+        }
+        return success;
+    }
+    
+     public AcIdsBum getAcIdsBumByBusinessUnitAndLoginId(String businessUnit, String loginid, String modifiedBy) throws SQLException {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(AcIdsBum.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("loginid", loginid));
+        AcIdsBum acIdsBum = null;
+        acIdsBum = (AcIdsBum) cr.uniqueResult();
+        
+        if(isNull(acIdsBum)){
+            //Insert
+            acIdsBum = new AcIdsBum();
+            acIdsBum.setAcIdsBumPk(0);
+            acIdsBum.setRevision(1);
+            acIdsBum.setPwRevalidTime(0);
+        }
+        else{
+            acIdsBum.setRevision(acIdsBum.getRevision() + 1);
+        }
+        this.setDefaultAcIdBum(acIdsBum, loginid, businessUnit, modifiedBy);
+        
+        return acIdsBum;
+     }
+    
+     private void setDefaultAcIdBum(AcIdsBum acIdsBum, String loginid, String businessUnit, String modifiedBy) throws SQLException{
+        acIdsBum.setLoginid(loginid);
+        acIdsBum.setRevisedBy(modifiedBy);
+        acIdsBum.setDateRevised(dateUtils.getCurrentDBDate());
+        acIdsBum.setBusinessUnit(businessUnit);
+        acIdsBum.setAmTrace("T");
+        acIdsBum.setCaTrace("T");
+        acIdsBum.setIpTrace("T");
+        acIdsBum.setGtTrace("T");
+        acIdsBum.setNcTrace("T");
+        acIdsBum.setRiTrace("T");
+        acIdsBum.setSfeTrace("T");
+        acIdsBum.setSnTrace("T");
+        acIdsBum.setSpcTrace("T");
+        acIdsBum.setSprTrace("T");
+        acIdsBum.setSrTrace("T");
+        acIdsBum.setChTrace("T");
+        acIdsBum.setTmTrace("T");
+        acIdsBum.setAcTrace("T");
+        acIdsBum.setDmTrace("T");
+        acIdsBum.setPsTrace("T");
+        acIdsBum.setAllowBuAccess("T");
+        acIdsBum.setShowPartCost("F");
+        acIdsBum.setPrintPartCost("F");
+        acIdsBum.setProjectAccess("D");
+     }
 }
 
