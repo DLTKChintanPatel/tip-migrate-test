@@ -1,3 +1,4 @@
+// LINT_TAG 9E3581E05EE72167329F5C4BA1E8D042A50414FD7A861FF1926A210A1CB79A14
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,6 +7,9 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GCustomer;
+import com.tiptech.tipqadatamodel.domain.GCustomerSites;
+import com.tiptech.tipqadatamodel.dto.CustomerMasterQueryRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CustomerSitesRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormCustomerRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormCustomerResponseDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
@@ -15,7 +19,11 @@ import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
+import org.hibernate.Transaction;
+import org.hibernate.criterion.DetachedCriteria;
+import org.hibernate.criterion.Projections;
 import org.hibernate.criterion.Restrictions;
+import org.hibernate.criterion.Subqueries;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -156,6 +164,157 @@ public class CustomerDAO {
         ca.add(Restrictions.eq("customerNumber", customerNumber));
         GCustomer customerRecord = (GCustomer)ca.uniqueResult();
         return customerRecord;
+    }
+    
+    public List<GCustomer> getCustomerInfo(CustomerMasterQueryRequestDTO req, List<String> businessUnitList){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GCustomer.class);
+        DetachedCriteria detachedCr = DetachedCriteria.forClass(GCustomerSites.class);
+        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        detachedCr.add(Restrictions.in("businessUnit", businessUnitList));
+        cr.add(Restrictions.eq("RStatus", req.getRStatus()));
+        
+        if(!StringHelper.isNullorEmpty(req.getCustomerNumber())){
+            if (req.getCustomerNumber().contains("%") || req.getCustomerNumber().contains(" ")) {
+                detachedCr.add(Restrictions.like("customerNumber", req.getCustomerNumber()));
+            }else{
+                detachedCr.add(Restrictions.eq("customerNumber", req.getCustomerNumber()));
+            }  
+        }
+        
+        if(!StringHelper.isNullorEmpty(req.getCustomerName())){
+            if (req.getCustomerName().contains("%") || req.getCustomerName().contains(" ")) {
+                detachedCr.add(Restrictions.like("customerName", req.getCustomerName()));
+            }else{
+                detachedCr.add(Restrictions.eq("customerName", req.getCustomerName()));
+            }  
+        }
+        
+        if(!StringHelper.isNullorEmpty(req.getCity())){
+            if (req.getCity().contains("%") || req.getCity().contains(" ")) {
+                detachedCr.add(Restrictions.like("city", req.getCity()));
+            }else{
+                detachedCr.add(Restrictions.eq("city", req.getCity()));
+            }  
+        }
+        
+        if(!StringHelper.isNullorEmpty(req.getState())){
+            if (req.getState().contains("%") || req.getState().contains(" ")) {
+                detachedCr.add(Restrictions.like("state", req.getState()));
+            }else{
+                detachedCr.add(Restrictions.eq("state", req.getState()));
+            }  
+        }
+        
+        if(!StringHelper.isNullorEmpty(req.getCounty())){
+            if (req.getCounty().contains("%") || req.getCounty().contains(" ")) {
+                detachedCr.add(Restrictions.like("county", req.getCounty()));
+            }else{
+                detachedCr.add(Restrictions.eq("county", req.getCounty()));
+            }  
+        }
+        
+        if(!StringHelper.isNullorEmpty(req.getHostAddressId())){
+            if (req.getHostAddressId().contains("%") || req.getHostAddressId().contains(" ")) {
+                detachedCr.add(Restrictions.like("hostAddressId", req.getHostAddressId()));
+            }else{
+                detachedCr.add(Restrictions.eq("hostAddressId", req.getHostAddressId()));
+            }  
+        }
+        
+        if(!StringHelper.isNullorEmpty(req.getAppliesToFracas())){
+            if (req.getAppliesToFracas().contains("%") || req.getAppliesToFracas().contains(" ")) {
+                cr.add(Restrictions.like("appliesToFracas", req.getAppliesToFracas()));
+            }else{
+                cr.add(Restrictions.eq("appliesToFracas", req.getAppliesToFracas()));
+            }  
+        }
+        
+        if(!StringHelper.isNullorEmpty(req.getIssuingAgencyCode())){
+            if (req.getIssuingAgencyCode().contains("%") || req.getIssuingAgencyCode().contains(" ")) {
+                cr.add(Restrictions.like("issuingAgencyCode", req.getIssuingAgencyCode()));
+            }else{
+                cr.add(Restrictions.eq("issuingAgencyCode", req.getIssuingAgencyCode()));
+            }  
+        }
+        
+        if(!StringHelper.isNullorEmpty(req.getEnterpriseIdentifier())){
+            if (req.getEnterpriseIdentifier().contains("%") || req.getEnterpriseIdentifier().contains(" ")) {
+                cr.add(Restrictions.like("enterpriseIdentifier", req.getEnterpriseIdentifier()));
+            }else{
+                cr.add(Restrictions.eq("enterpriseIdentifier", req.getEnterpriseIdentifier()));
+            }  
+        }
+        
+        detachedCr.setProjection(Projections.projectionList().add(Projections.groupProperty("customerNumber")));
+        cr.add(Subqueries.propertyIn("customerNumber", detachedCr));
+        List<GCustomer> customerData = cr.list();
+        
+        return customerData;
+    }
+    
+    public List<GCustomerSites> getCustomerSites(CustomerSitesRequestDTO req, List<String> buList) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria ca = session.createCriteria(GCustomerSites.class);
+        ca.add(Restrictions.in("businessUnit", buList));
+        ca.add(Restrictions.eq("RStatus", req.getRStatus()));
+        ca.add(Restrictions.eq("customerNumber", req.getCustomerNumber()));
+        List<GCustomerSites> customerRecord = ca.list();
+        return customerRecord;
+    }
+    
+    public void saveGeneralCustomerData(GCustomer gCustomer) {
+
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+
+            session.saveOrUpdate(gCustomer);
+            tx.commit();
+            session.close();
+
+        } catch (Exception e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            session.close();
+            throw e;
+        }
+
+    }
+    
+    public GCustomer getGeneralCustomerData(GCustomer req) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria ca = session.createCriteria(GCustomer.class);
+        ca.add(Restrictions.eq("businessUnit", req.getBusinessUnit()));
+        ca.add(Restrictions.eq("RStatus", req.getRStatus()));
+        ca.add(Restrictions.eq("customerNumber", req.getCustomerNumber()));
+        GCustomer customerRecord = (GCustomer)ca.uniqueResult();
+        return customerRecord;
+    }
+    
+    public void saveAddressCustomerData(GCustomerSites gCustomerSites) {
+
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+
+            session.saveOrUpdate(gCustomerSites);
+            tx.commit();
+            session.close();
+
+        } catch (Exception e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            session.close();
+            throw e;
+        }
+
     }
     
     

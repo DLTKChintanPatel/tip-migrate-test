@@ -1,4 +1,4 @@
-// LINT_TAG 7F5ADE1AFBC1541D39274374C9028041537B39BCE7CDB5D44EB9E4C31EBA6CB1
+// LINT_TAG 8DEF41AFC977AF0696DDFB23D403BCD25228F4654DAC8C80B1812A9A50836A60
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -12,11 +12,14 @@ import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqaservices.dto.CreateMultiNcDTO;
 import com.tiptech.tipqadatamodel.dto.GetNcMultipleReceiverResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GetReceiverTracebilityRequestDTO;
+import com.tiptech.tipqadatamodel.dto.NCDailyActivityLogRequestDTO;
+import com.tiptech.tipqadatamodel.dto.NcParetoRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcProcessReportTypeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.NcProcessReportTypeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcProcessReportTypeResponseDTO;
 import com.tiptech.tipqaservices.dto.NcAssocWorkOrdersListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.NcSerialCreateDTO;
+import com.tiptech.tipqadatamodel.dto.NcVoidDTO;
 import com.tiptech.tipqadatamodel.dto.NonconformListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.PortalNonconformanceResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PortalRequestDTO;
@@ -79,6 +82,7 @@ import com.tiptech.tipqaservices.dto.ReassignNcRequestDTO;
 import com.tiptech.tipqaservices.dto.ReassignNcResponseDTO;
 import com.tiptech.tipqaservices.dto.RecordLockingResponseDTO;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
+import com.tiptech.tipqaservices.dto.ResultDTO;
 import com.tiptech.tipqaservices.dto.SimpleCodeRequestDTO;
 import com.tiptech.tipqaservices.dto.StandardClosureRequestDTO;
 import com.tiptech.tipqaservices.dto.StandardClosureResponseDTO;
@@ -105,18 +109,14 @@ import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
-import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.ResponseBody;
+import org.springframework.web.bind.annotation.RestController;
 
-/**
- *
- * @author lgh
- */
-@Controller(value = "NonconformanceController")
+@RestController(value = "NonconformanceController")
 public class NonconformanceController {
 
     final static Logger logger = LogManager.getLogger(NonconformanceController.class);
@@ -1375,10 +1375,10 @@ public class NonconformanceController {
     }
     
     @RequestMapping(value = "/nc/dailyActivityLog", consumes = MediaType.APPLICATION_FORM_URLENCODED_VALUE, method = RequestMethod.POST)
-    public ResponseEntity<byte[]> downloadDailyActivityReport(@ModelAttribute NcBaseDTO req) {
+    public ResponseEntity<byte[]> downloadDailyActivityReport(@ModelAttribute NCDailyActivityLogRequestDTO req) {
         ResponseEntity<byte[]> response = null;
         try {
-            if (req != null && req.validate()) {
+            if (req.getDateFrom() != null && req.getDateTo() != null) {
 
                 ReportResponseDTO attachment = nonconformanceReportService.generateDailyActivityReport(req);
 
@@ -1405,7 +1405,7 @@ public class NonconformanceController {
     }
     
     @RequestMapping(value = "/nc/pareto", consumes = MediaType.APPLICATION_FORM_URLENCODED_VALUE, method = RequestMethod.POST)
-    public ResponseEntity<byte[]> downloadParetoReport(@ModelAttribute NcBaseDTO req) {
+    public ResponseEntity<byte[]> downloadParetoReport(@ModelAttribute NcParetoRequestDTO req) {
         ResponseEntity<byte[]> response = null;
         try {
             if (req != null && req.validate()) {
@@ -1648,6 +1648,27 @@ public class NonconformanceController {
             }
         } catch (Exception e) {
             response = new NcProcessReportTypeResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response.setMessage(e.getMessage());
+        }
+        return response;        
+    }
+    
+    @RequestMapping(value = "nc/voidNonconformance", method = RequestMethod.PUT)
+    public @ResponseBody ResultDTO voidNonconformance(@RequestBody NcVoidDTO req) {
+        ResultDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = nonconformanceService.voidNonconformance(req);
+            } else {
+                response = new ResultDTO();
+                response.setSuccess(false);
+                response.setMessage("REQUEST_PARAMS_INVALID");
+            }
+        } catch (Exception e) {
+            response = new ResultDTO();
+            response.setSuccess(false);
             logger.error(e.getMessage(), e);
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
             response.setMessage(e.getMessage());

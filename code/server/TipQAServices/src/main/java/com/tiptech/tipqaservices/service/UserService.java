@@ -1,4 +1,4 @@
-// LINT_TAG C37E254DD6E6D475E17F539671E4E9312F3B6541E3647776B06623AB441DF320
+// LINT_TAG F28C9296E37E79A3F1178A916864593B9E9D0190675429D511BF7987A9D7A8E3
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -342,7 +342,7 @@ public class UserService {
                 licenseRequestDTO.setModuleId(EnumTypes.APPLICATION_ID.SFE.toString());
                 break;
             default:
-                licenseRequestDTO.setModuleId(EnumTypes.APPLICATION_ID.SQM.toString());
+                licenseRequestDTO.setModuleId(EnumTypes.APPLICATION_ID.TIPQA.toString());
                 licenseRequestDTO.setIsSupplierRestricted(isSupplierRestricted);
                 break;
         }
@@ -790,7 +790,7 @@ public class UserService {
         return hashedPassword;
     }
     
-    private Map<String, List<String>> getAllowDenyMap(String businessUnit, List<String> businessUnitList, List<String> securityGroupList){
+    public Map<String, List<String>> getAllowDenyMap(String businessUnit, List<String> businessUnitList, List<String> securityGroupList){
         List userNCTypesView = securityDAO.getUserNCTypesView(businessUnit, businessUnitList, securityGroupList);
         List userNCTypesCreate = securityDAO.getUserNCTypesCreate(businessUnit, businessUnitList, securityGroupList);
         List userNCTypesEdit = securityDAO.getUserNCTypesEdit(businessUnit, businessUnitList, securityGroupList);

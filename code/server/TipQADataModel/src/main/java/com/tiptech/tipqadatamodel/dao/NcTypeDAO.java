@@ -1,4 +1,4 @@
-// LINT_TAG 25E3C41B141BF8299D527EABD47B05AD44186519821AD7E34E3C69632068DD0C
+// LINT_TAG 2C186839C4E7779A92B9C70455333E4E9854C2E969FB3F3F61485252BE734494
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -17,11 +17,11 @@ import com.tiptech.tipqadatamodel.dto.TaskPlanTemplateForNcTypeDTO;
 import com.tiptech.tipqadatamodel.dto.caRelationDTO;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
+import static java.util.Objects.isNull;
 import org.apache.logging.log4j.Level;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -73,7 +73,16 @@ public class NcTypeDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(NcType.class);
         cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.addOrder(Order.asc("typeCode"));
+        cr.addOrder(Order.asc("typeOrder"));
         List<NcType> ncTypeList = cr.list();
+        if(!isNull(ncTypeList)){
+            for(NcType record: ncTypeList){
+                record.setIsCommentRevised("F");
+                record.setIsAttachmentModified("F");
+                record.setCommentText("");
+            }
+        }
         return ncTypeList;
     }
 
@@ -278,7 +287,7 @@ public class NcTypeDAO extends BaseDAO {
         cr.add(Restrictions.eq("ncType", typeCode));
         cr.add(Restrictions.eq("disposition", disposition));
         cr.add(Restrictions.eq("approvalGroup", approvalGroup));
-        if(!isNullorEmpty(locateCode)){
+        if(!StringHelper.isNullorEmpty(locateCode)){
             cr.add(Restrictions.eq("locateCode", locateCode));
         }
         cr.add(Restrictions.eq("businessUnit", businessUnit));
@@ -350,8 +359,8 @@ public class NcTypeDAO extends BaseDAO {
                 cr.add(Restrictions.eq("typeSrClass", typeSrClass));
             }
 
-            cr.addOrder(Order.asc("typeOrder"));
             cr.addOrder(Order.asc("typeCode"));
+            cr.addOrder(Order.asc("typeOrder"));
             NcTypesForNc = cr.list();
         } catch (Exception ex) {
             StringBuilder strBuild = new StringBuilder(150);
@@ -392,7 +401,7 @@ public class NcTypeDAO extends BaseDAO {
             tx = session.beginTransaction();
             Long typeRev = (long)0;
             if(isNew){
-                saveNcType = defaultNcType();
+                BeanUtils.copyProperties(nctype, saveNcType);
                 //if the new NCType is in NC_TYPE_HIST, the save call should have the last current revision in the NC_TYPE_HIST table
                 //meaning getLatestNcTypeHistForBu was called previous.
                 if(nctype.getTypeRev() > 0){
@@ -401,9 +410,9 @@ public class NcTypeDAO extends BaseDAO {
             }else{
                 saveNcType = getNcType(nctype.getTypeCode(), 0, nctype.getBusinessUnit());
                 typeRev = saveNcType.getTypeRev();
+                BeanUtils.copyProperties(nctype, saveNcType,PropertyHelper.getNullPropertyNames(nctype));
             }
-            String[] check = PropertyHelper.getNullPropertyNames(nctype);
-            BeanUtils.copyProperties(nctype, saveNcType,PropertyHelper.getNullPropertyNames(nctype));
+
             saveNcType.setRevDate(dateUtils.getCurrentDBDate());
             saveNcType.setTypeRev(typeRev + 1);
             NcTypeHist ncTypeHist = new NcTypeHist();
@@ -429,7 +438,7 @@ public class NcTypeDAO extends BaseDAO {
         return saveNcType;
     }
     
-    private NcType defaultNcType(){
+    public NcType defaultNcType(){
         NcType ncType = new NcType();
         //ncType.setNcTypePk((long 0); database autopopulates
         ncType.setTypeCode(null);
@@ -460,7 +469,7 @@ public class NcTypeDAO extends BaseDAO {
         ncType.setRevDate(null); //set using utils.getCurrentDBDate
         ncType.setWhoModified(null); //set on client side passing in.
         ncType.setPnValidate("O");
-        ncType.setRNmbrValidate("O");
+        ncType.setrNmbrValidate("O");
         ncType.setContractValidate("O");
         ncType.setProjectValidate("O");
         ncType.setPriorityValidate("O");
@@ -736,7 +745,7 @@ public class NcTypeDAO extends BaseDAO {
         ncType.setAllowMultipleWorkOrders("F");
         ncType.setAllowMultipleReceivers("F");
         ncType.setUseProgramToProject("F");
-        ncType.setAssignAuthorAfterTaskplan("F");
+        ncType.setAssignAuthorAfterTaskplan("T");
         ncType.setMslLevelValidate("O");
         ncType.setUnitOfMeasureValidate("O");
         ncType.setSalesOrdNumValidate("O");

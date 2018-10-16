@@ -7,11 +7,8 @@ import com.tiptech.tipqadatamodel.dao.NonconformanceDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceListDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.domain.NcPwadmin;
-import com.tiptech.tipqadatamodel.domain.NcTypeHist;
-import com.tiptech.tipqadatamodel.domain.Ncline;
-import com.tiptech.tipqadatamodel.domain.NclineC;
-import com.tiptech.tipqadatamodel.domain.NclineD;
 import com.tiptech.tipqadatamodel.dto.NcSQMListDTO;
+import com.tiptech.tipqadatamodel.dto.NcVoidDTO;
 import com.tiptech.tipqadatamodel.dto.NonconformanceListDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
@@ -21,6 +18,8 @@ import com.tiptech.tipqaservices.dto.NonconformanceListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.QuerySpecificDTO;
 import com.tiptech.tipqadatamodel.dto.SelectDTO;
+import com.tiptech.tipqaservices.dto.NcVoidDataRequestDTO;
+import com.tiptech.tipqaservices.dto.NcVoidDataResponseDTO;
 import static com.tiptech.tipqaservices.util.DebugUtility.objToString;
 import java.util.ArrayList;
 import java.util.Date;
@@ -28,6 +27,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import static java.util.Objects.isNull;
+import org.apache.commons.lang.StringUtils;
 import org.apache.commons.lang3.time.DateUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -205,7 +205,8 @@ public class NonconformanceListService {
 
         i++;
         dto = new SelectDTO();
-        dto.setDbField("(SELECT DISTINCT DEF_LONG_DESC FROM G_DEFECT_CODES WHERE NCLINE.DEFECT_CODE = G_DEFECT_CODES.DEFECT_CODE AND (G_DEFECT_CODES.R_STATUS = 'A') AND (G_DEFECT_CODES.BUSINESS_UNIT IN ( :buList )))");
+        dto.setDbField("G_DEFECT_CODES.DEF_LONG_DESC");
+        //dto.setDbField("(SELECT DISTINCT DEF_LONG_DESC FROM G_DEFECT_CODES WHERE NCLINE.DEFECT_CODE = G_DEFECT_CODES.DEFECT_CODE AND (G_DEFECT_CODES.R_STATUS = 'A') AND (G_DEFECT_CODES.BUSINESS_UNIT IN ( :buList )))");
         dto.setSelectAs("NEW_DEFECT_DESC");
         dto.setDisplayKey("SLD_NEW_DEFDESC");
         selects.add(i, dto);
@@ -219,7 +220,8 @@ public class NonconformanceListService {
 
         i++;
         dto = new SelectDTO();
-        dto.setDbField("(SELECT DISTINCT PROCESS_DESC FROM G_PROCESS_CODES WHERE NCLINE.PROCESS_CODE = G_PROCESS_CODES.PROCESS_CODE AND (G_PROCESS_CODES.R_STATUS = 'A') AND (G_PROCESS_CODES.BUSINESS_UNIT IN ( :buList )))");
+        dto.setDbField("G_PROCESS_CODES.PROCESS_DESC");
+        //dto.setDbField("(SELECT DISTINCT PROCESS_DESC FROM G_PROCESS_CODES WHERE NCLINE.PROCESS_CODE = G_PROCESS_CODES.PROCESS_CODE AND (G_PROCESS_CODES.R_STATUS = 'A') AND (G_PROCESS_CODES.BUSINESS_UNIT IN ( :buList )))");
         dto.setSelectAs("NEW_PROCESS_DESC");
         dto.setDisplayKey("SLD_NEW_PROCDESC");
         selects.add(i, dto);
@@ -304,7 +306,8 @@ public class NonconformanceListService {
 
         i++;
         dto = new SelectDTO();
-        dto.setDbField("(SELECT DISTINCT DIS_LONG_DESC FROM G_DISP_CODES WHERE NCLINE_D.DISPOSITION = G_DISP_CODES.DIS_CODE AND G_DISP_CODES.R_STATUS = 'A' AND G_DISP_CODES.BUSINESS_UNIT IN (:buList))");
+        dto.setDbField("G_DISP_CODES.DIS_LONG_DESC");
+        //dto.setDbField("(SELECT DISTINCT DIS_LONG_DESC FROM G_DISP_CODES WHERE NCLINE_D.DISPOSITION = G_DISP_CODES.DIS_CODE AND G_DISP_CODES.R_STATUS = 'A' AND G_DISP_CODES.BUSINESS_UNIT IN (:buList))");
         dto.setSelectAs("WD_DISP_DESC");
         dto.setDisplayKey("SLD_WD_DISPDESC");
         selects.add(i, dto);
@@ -375,7 +378,8 @@ public class NonconformanceListService {
 
         i++;
         dto = new SelectDTO();
-        dto.setDbField("(SELECT DISTINCT CORRECT_LONG_DESC FROM G_CA_CODE WHERE NCLINE_C.CORR_CODE = G_CA_CODE.CORRECT_CODE AND G_CA_CODE.R_STATUS = 'A' AND G_CA_CODE.BUSINESS_UNIT IN (:buList))");
+        dto.setDbField("G_CA_CODE.CORRECT_LONG_DESC");
+        //dto.setDbField("(SELECT DISTINCT CORRECT_LONG_DESC FROM G_CA_CODE WHERE NCLINE_C.CORR_CODE = G_CA_CODE.CORRECT_CODE AND G_CA_CODE.R_STATUS = 'A' AND G_CA_CODE.BUSINESS_UNIT IN (:buList))");
         dto.setSelectAs("WCA_CORRECT_DESC");
         dto.setDisplayKey("SLD_WCA_CADESC");
         selects.add(i, dto);
@@ -389,7 +393,8 @@ public class NonconformanceListService {
 
         i++;
         dto = new SelectDTO();
-        dto.setDbField("(SELECT DISTINCT CAUSE_LONG_DESC FROM G_CAUSE_CODES WHERE NCLINE_C.CA_CODE = G_CAUSE_CODES.CAUSE_CODE AND G_CAUSE_CODES.R_STATUS = 'A' AND G_CAUSE_CODES.BUSINESS_UNIT IN (:buList))");
+        dto.setDbField("G_CAUSE_CODES.CAUSE_LONG_DESC");
+        //dto.setDbField("(SELECT DISTINCT CAUSE_LONG_DESC FROM G_CAUSE_CODES WHERE NCLINE_C.CA_CODE = G_CAUSE_CODES.CAUSE_CODE AND G_CAUSE_CODES.R_STATUS = 'A' AND G_CAUSE_CODES.BUSINESS_UNIT IN (:buList))");
         dto.setSelectAs("WCA_CAUSE_DESC");
         dto.setDisplayKey("SLD_WCA_CAUSEDESC");
         selects.add(i, dto);
@@ -432,13 +437,28 @@ public class NonconformanceListService {
             joins.add("LEFT JOIN NCLINE ON NONCONFORM.NCSN = NCLINE.NCSN AND NONCONFORM.BUSINESS_UNIT = NCLINE.BUSINESS_UNIT");
         }
         if(!StringHelper.stringListHasSubstring(joins, "JOIN NCLINE_C ")) {
-            joins.add("LEFT JOIN NCLINE_C NCLINE_C ON NCLINE.NCSN = NCLINE_C.NCSN AND NCLINE.NC_LETTER = NCLINE_C.NC_LETTER AND NCLINE.BUSINESS_UNIT = NCLINE_C.BUSINESS_UNIT");
+            joins.add("LEFT JOIN NCLINE_C ON NCLINE.NCSN = NCLINE_C.NCSN AND NCLINE.NC_LETTER = NCLINE_C.NC_LETTER AND NCLINE.BUSINESS_UNIT = NCLINE_C.BUSINESS_UNIT");
         }
         if(!StringHelper.stringListHasSubstring(joins, "JOIN NCLINE_D ")) {
-            joins.add("LEFT JOIN NCLINE_D NCLINE_D ON NCLINE.NCSN = NCLINE_D.NCSN AND NCLINE.NC_LETTER = NCLINE_D.NC_LETTER AND NCLINE.BUSINESS_UNIT = NCLINE_D.BUSINESS_UNIT");
+            joins.add("LEFT JOIN NCLINE_D ON NCLINE.NCSN = NCLINE_D.NCSN AND NCLINE.NC_LETTER = NCLINE_D.NC_LETTER AND NCLINE.BUSINESS_UNIT = NCLINE_D.BUSINESS_UNIT");
         }
         if(!StringHelper.stringListHasSubstring(joins, "JOIN NCLINE_CLS ")) {
-            joins.add("LEFT JOIN NCLINE_CLS NCLINE_CLS ON NCLINE_D.NCSN = NCLINE_CLS.NCSN AND NCLINE_D.NC_LETTER = NCLINE_CLS.NC_LETTER AND NCLINE_D.LINE_NUMBER = NCLINE_CLS.LINE_NUMBER AND NCLINE_D.BUSINESS_UNIT = NCLINE_CLS.BUSINESS_UNIT");
+            joins.add("LEFT JOIN NCLINE_CLS ON NCLINE_D.NCSN = NCLINE_CLS.NCSN AND NCLINE_D.NC_LETTER = NCLINE_CLS.NC_LETTER AND NCLINE_D.LINE_NUMBER = NCLINE_CLS.LINE_NUMBER AND NCLINE_D.BUSINESS_UNIT = NCLINE_CLS.BUSINESS_UNIT");
+        }
+        if(!StringHelper.stringListHasSubstring(joins, "JOIN G_DEFECT_CODES ")) {
+            joins.add("LEFT JOIN G_DEFECT_CODES ON G_DEFECT_CODES.DEFECT_CODE = NCLINE.DEFECT_CODE  AND G_DEFECT_CODES.R_STATUS = 'A' AND G_DEFECT_CODES.BUSINESS_UNIT IN ( :buList )");
+        }
+        if(!StringHelper.stringListHasSubstring(joins, "JOIN G_PROCESS_CODES ")) {
+            joins.add("LEFT JOIN G_PROCESS_CODES ON G_PROCESS_CODES.PROCESS_CODE = NCLINE.PROCESS_CODE AND G_PROCESS_CODES.R_STATUS = 'A' AND G_PROCESS_CODES.BUSINESS_UNIT IN ( :buList )");
+        }
+        if(!StringHelper.stringListHasSubstring(joins, "JOIN G_DISP_CODES ")) {
+            joins.add("LEFT JOIN G_DISP_CODES ON NCLINE_D.DISPOSITION = G_DISP_CODES.DIS_CODE AND G_DISP_CODES.R_STATUS = 'A' AND G_DISP_CODES.BUSINESS_UNIT IN ( :buList )");
+        }
+        if(!StringHelper.stringListHasSubstring(joins, "JOIN G_CA_CODE ")) {
+            joins.add("LEFT JOIN G_CA_CODE ON NCLINE_C.CORR_CODE = G_CA_CODE.CORRECT_CODE AND G_CA_CODE.R_STATUS = 'A' AND G_CA_CODE.BUSINESS_UNIT IN (:buList)");
+        }
+        if(!StringHelper.stringListHasSubstring(joins, "JOIN G_CAUSE_CODES ")) {
+            joins.add("LEFT JOIN G_CAUSE_CODES ON NCLINE_C.CA_CODE = G_CAUSE_CODES.CAUSE_CODE AND G_CAUSE_CODES.R_STATUS = 'A' AND G_CAUSE_CODES.BUSINESS_UNIT IN (:buList)");
         }
     }
 
@@ -852,12 +872,16 @@ public class NonconformanceListService {
     }
 
     private NcSQMListResponseDTO queryList(QueryOptionsDTO qOptions, Boolean ignoreSupplierRestriction, Boolean showLine, Boolean showTrace) throws Throwable {
+        logger.debug("queryList start: " + Long.toString(System.currentTimeMillis()));
+        
         NcSQMListResponseDTO response = new NcSQMListResponseDTO();
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
         Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
         List<String> ncTypesToView = allowDenyMap.get("NCTypesView");
         List<String> ncTypesToEdit = allowDenyMap.get("NCTypesEdit");
 
+        logger.debug("queryList showLine: " + Long.toString(System.currentTimeMillis()));
+        
         // handle showLine
         if(showLine != null && showLine.booleanValue()) {
             addShowLineJoins(qOptions);
@@ -869,6 +893,8 @@ public class NonconformanceListService {
             addShowLine(qOptions);
         }
 
+        logger.debug("queryList special: " + Long.toString(System.currentTimeMillis()));
+        
         if(!qOptions.getSpecialRequests().isEmpty()) {
             specialHandling(qOptions);
         }
@@ -878,6 +904,7 @@ public class NonconformanceListService {
         List<NcSQMListDTO> ncRecords = new ArrayList<>();
 
         //Filtering with export license
+        logger.debug("queryList exportLicense: " + Long.toString(System.currentTimeMillis()));
         for(NcSQMListDTO ncRecord : tempNcRecords){
             if(!exportLicenseSvc.exportRestricted(ncRecord.getNcPartNumber(), "", Boolean.TRUE)){
                 ncRecordsWithCauseCode.add(ncRecord);
@@ -885,49 +912,27 @@ public class NonconformanceListService {
         }
        
         //Filter those which doesn't have cause code
+        logger.debug("queryList causeCode: " + Long.toString(System.currentTimeMillis()));
         if(ignoreSupplierRestriction != null && ignoreSupplierRestriction){
             ncRecords = ncRecordsWithCauseCode;
         }
         else{
             for(NcSQMListDTO ncRecord : ncRecordsWithCauseCode){
                 boolean hasSite = utilService.hasSupplierSiteCodeAccess(ncRecord.getNcSupplier(), ncRecord.getSiteCode());
-                NcTypeHist ncType = ncTypeDAO.getNcTypeHistRecord(ncRecord.getNcType(), ncRecord.getNcTypeRev(), businessUnitList);
-                if("T".equalsIgnoreCase(ncType.getAllowPortalViewWoCause()) || userInfo.getLoginId().equals(ncRecord.getNcWhoResp())){
-                    if ( hasSite ) {
-                        ncRecords.add(ncRecord);
-                    }
-                }else{
-                    boolean hasCauseCode = false; 
-                    List<NclineD> nclinesD =  nonconformanceDAO.getNclinesD(ncRecord.getNcsn(), userInfo.getBusinessUnit());
-                    if(!isNull(nclinesD)){        
-                        for(int i=0; i<nclinesD.size() && !hasCauseCode; i++){
-                            hasCauseCode = hasCauseCode? hasCauseCode : !StringHelper.isNullorEmpty(nclinesD.get(i).getCauseCode());
-                        }
-                    }
-                    if(!hasCauseCode){
-                        List<NclineC> nclinesC =  nonconformanceDAO.getNclinesCaCo(ncRecord.getNcsn(), userInfo.getBusinessUnit());
-                        if(!isNull(nclinesC)){        
-                            for(int i=0; i<nclinesC.size() && !hasCauseCode; i++){
-                                hasCauseCode = hasCauseCode? hasCauseCode : !StringHelper.isNullorEmpty(nclinesC.get(i).getCaCode());
-                            }
-                        }
-                    }
-                    if(!hasCauseCode){
-                        List<Ncline> nclines =  nonconformanceDAO.getNclines(ncRecord.getNcsn(), userInfo.getBusinessUnit());
-                        if(!isNull(nclines)){        
-                            for(int i=0; i<nclines.size() && !hasCauseCode; i++){
-                                hasCauseCode = hasCauseCode? hasCauseCode : !StringHelper.isNullorEmpty(nclines.get(i).getCauseCode());
-                            }
-                        }
-                    }
-                    if ( hasCauseCode && hasSite ) {
-                        ncRecords.add(ncRecord);
-                    }
+                if(!hasSite) {
+                    continue;
+                }
+                if( "T".equalsIgnoreCase(ncRecord.getAllowPortalViewWoCause()) || userInfo.getLoginId().equals(ncRecord.getNcWhoResp())) {
+                    ncRecords.add(ncRecord);
+                } else if("T".equals(ncRecord.getHasCause()) && hasSite) {
+                    ncRecords.add(ncRecord);
                 }
 
             }
         }
 
+        logger.debug("queryList viewOnly: " + Long.toString(System.currentTimeMillis()));
+        
         HashMap<String, String> ncTypesAvailableToViewOnly = new HashMap<>();
 
         //NcTypes which are available to view and/or edit
@@ -950,9 +955,13 @@ public class NonconformanceListService {
         }
        
         //Set Pwadmin object for CA in response
+        logger.debug("queryList pwAdmin: " + Long.toString(System.currentTimeMillis()));
+        
         NcPwadmin ncPwAdmin = securityDAO.getPwadmin(userInfo.getSecurityGroups(), userInfo.getBusinessUnit(), NcPwadmin.class);
         response.setNcPwadmin(ncPwAdmin);
         response.setNcList(ncRecords); 
+        logger.debug("queryList done: " + Long.toString(System.currentTimeMillis()));
+        
         return response;
     }
     
@@ -961,6 +970,94 @@ public class NonconformanceListService {
         return queryList(qOptions, request.getIgnoreSupplierRestriction(), request.getShowLine(), request.getShowTrace());
     }
     
+    private String getStringQuery(String name, String val) {
+        StringBuffer sb = new StringBuffer(256);
+        String temp = val.replace("'", "''");
+        sb.append("AND ").append(name).append(" ");
+        if (temp.contains("%") || temp.contains("_")) {
+            sb.append("LIKE");
+        } else {
+            sb.append("=");
+        }
+        sb.append(" '").append(temp).append("'");
+        return sb.toString();
+    }
+    
+    private void buildQuery(NcVoidDataRequestDTO req, QueryOptionsDTO qOptions) {
+        List<String> crit = qOptions.getCriteria();
+        Map<String,List> lists = qOptions.getLists();
+        StringBuffer sb;
+        String temp = req.getNcnumber();
+        if ( StringUtils.isNotEmpty(temp)) {
+            crit.add(getStringQuery("NCNUMBER", temp));
+        }
+        temp = req.getNcPn();
+        if ( StringUtils.isNotEmpty(temp)) {
+            crit.add(getStringQuery("NC_PN", temp));
+        }
+        temp = req.getNcCommodity();
+        if ( StringUtils.isNotEmpty(temp)) {
+            crit.add(getStringQuery("NC_COMMODITY", temp));
+        }
+        temp = req.getNcWhoResp();
+        if ( StringUtils.isNotEmpty(temp)) {
+            crit.add(getStringQuery("NC_WHO_RESP", temp));
+        }
+        temp = req.getNcRecNum();
+        if ( StringUtils.isNotEmpty(temp)) {
+            crit.add(getStringQuery("NC_REC_NUM", temp));
+        }
+        temp = req.getNcPo();
+        if ( StringUtils.isNotEmpty(temp)) {
+            crit.add(getStringQuery("NC_PO", temp));
+        }
+        temp = req.getNcLn();
+        if ( StringUtils.isNotEmpty(temp)) {
+            crit.add(getStringQuery("NC_LN", temp));
+        }
+        temp = req.getNcSupplier();
+        if ( StringUtils.isNotEmpty(temp)) {
+            crit.add(getStringQuery("NC_SUPPLIER", temp));
+        }
+        temp = req.getNcSupPn();
+        if ( StringUtils.isNotEmpty(temp)) {
+            crit.add(getStringQuery("NC_SUP_PN", temp));
+        }
+        temp = req.getNcFailChain();
+        if ( StringUtils.isNotEmpty(temp)) {
+            crit.add(getStringQuery("NC_FAIL_CHAIN", temp));
+        }
+        temp = req.getNcReferenceDoc();
+        if ( StringUtils.isNotEmpty(temp)) {
+            crit.add(getStringQuery("NC_REFERENCE_DOC", temp));
+        }
+        temp = req.getWorkOrder();
+        if ( StringUtils.isNotEmpty(temp)) {
+            crit.add(getStringQuery("WORK_ORDER", temp));
+        }
+        List<String> ncs = req.getNcStatus();
+        if ( ncs != null && !ncs.isEmpty()) {
+            crit.add("AND NC_STATUS IN ( :ncStat )");
+            lists.put("ncStat", ncs);
+        }
+    }
+    
+    public NcVoidDataResponseDTO getNcVoidData(NcVoidDataRequestDTO req) {
+        NcVoidDataResponseDTO response = new NcVoidDataResponseDTO();
+
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
+
+        QueryOptionsDTO qOptions = new QueryOptionsDTO();
+        buildQuery(req, qOptions);
+
+        List<NcVoidDTO> list = nonconformanceListDAO.getNcVoidData(businessUnitList, qOptions);
+
+        response.setList(list);
+
+        return response;
+
+    }
+
     // TODO Remove
     public NcSQMListResponseDTO getListNc() throws Throwable {
         QueryOptionsDTO qOptions = new QueryOptionsDTO();

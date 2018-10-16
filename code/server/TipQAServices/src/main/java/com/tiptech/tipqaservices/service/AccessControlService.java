@@ -1,4 +1,4 @@
-// LINT_TAG AB76EDC540BFA4619C579AF3CE06B57B8D8D05C34E63F5F8B046DAD02620C5B9
+// LINT_TAG B334CD94FBFF6395377337F789FBC792D0335992FAB5DC2E36913C2CDE20E8FA
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -85,16 +85,16 @@ public class AccessControlService {
 
     @Autowired
     AccessControlDAO accessControlDAO;
-    
+
     @Autowired
     private MemoService memoService;
-    
+
     @Autowired
     private DateUtils dateUtils;
-    
+
     @Autowired
     private UserInfo userInfo;
-    
+
     @Autowired
     private CustomerDAO customerDAO;
 
@@ -197,28 +197,28 @@ public class AccessControlService {
         response.setSecurityGroupList(accessControlDAO.getLoginIdSecurityGroupListData(request.getLoginId(), userInfo.getBusinessUnit()));
         return response;
     }
-    
+
     public SaveLoginIdSecurityGroupListResponseDTO saveLoginIdSecurityGroupListData(SaveLoginIdSecurityGroupRequest request) throws SQLException {
         SaveLoginIdSecurityGroupListResponseDTO response = new SaveLoginIdSecurityGroupListResponseDTO();
-        
+
         List<AcIdSecgrpRel> deletedSecurityGroups = request.getDeletedSecurityGroups();
         for (AcIdSecgrpRel group : deletedSecurityGroups) {
             group.setDateModified(dateUtils.getCurrentDBDate());
             group.setWhoModified(userInfo.getLoginId());
         }
-        
+
         List<AcIdSecgrpRel> insertedSecurityGroups = request.getInsertedSecurityGroups();
         for (AcIdSecgrpRel group : insertedSecurityGroups) {
             group.setDateModified(dateUtils.getCurrentDBDate());
             group.setWhoModified(userInfo.getLoginId());
         }
-        
+
         List<AcIdSecgrpRel> updatedSecurityGroups = request.getUpdatedSecurityGroups();
         for (AcIdSecgrpRel group : updatedSecurityGroups) {
             group.setDateModified(dateUtils.getCurrentDBDate());
             group.setWhoModified(userInfo.getLoginId());
         }
-            
+
         response = accessControlDAO.saveLoginIdSecurityGroupListData(request);
         return response;
     }
@@ -248,7 +248,7 @@ public class AccessControlService {
         }
         return response;
     }
-    
+
     private void getCurrentBusinessUnitDetails(CurrentBusinessUnitDTO currentBusinessUnitDTO) {
         List<String> businessUnits = new ArrayList<>();
         businessUnits.add(currentBusinessUnitDTO.getBusinessUnit());
@@ -289,7 +289,7 @@ public class AccessControlService {
             }
         }
     }
-    
+
     public SaveLoginIdResponseDTO saveOrUpdateLoginId(SaveLoginIdRequestDTO request) throws Exception {
         SaveLoginIdResponseDTO response = new SaveLoginIdResponseDTO();
         AcIdsDTO acIdsDTO = request.getAcIds();
@@ -297,23 +297,26 @@ public class AccessControlService {
         boolean isValid = true;
         String errorMessage = null;
         AcIds acIdsToSave = new AcIds();
-        
+
         if(!isNull(request)) {
-            
+
             //Validation
             if(!isNull(acIdsDTO) && acIdsDTO.getAcIdsPk() == 0) {
-                AcIds existingAcIds = accessControlDAO.getLoginId(acIdsDTO.getLoginid());
+                AcIds existingAcIds = accessControlDAO.getLoginId(acIdsDTO.getLoginid(),acIdsDTO.getLoginidAlias());
                 if(!isNull(existingAcIds)) {
                     isValid = false;
-                    errorMessage = "ENTER_VALID_LOGIN_ID";
+                    errorMessage = "DUPLICATE_LOGIN_ID_OR_LOGIN_ALIAS";
                     errorMessage += ":loginiddetails";
+                } else if(request.getSecurityGroups() == null || request.getSecurityGroups().size() == 0) {
+                    isValid = false;
+                    errorMessage = "LOGINID_MUST_HAVE_AT_LEAST_ONE_SECURITY_GROUP";
+                    errorMessage += ":loginidsecuritygrouplist";
                 }
             }
-            
+
             if(isValid && !isNull(request.getCurrentBusinessUnit())) {
                CurrentBusinessUnitDTO currentBusinessUnitDTO = request.getCurrentBusinessUnit();
-               List<String> businessUnits = new ArrayList<>();
-               businessUnits.add(currentBusinessUnitDTO.getBusinessUnit());
+               List<String> businessUnits = businessUnitService.getBusinessUnitList(currentBusinessUnitDTO.getBusinessUnit());
 
                if(!StringHelper.isNullorEmpty(currentBusinessUnitDTO.getPersonnelTitle())) {
                     AcPersonnelTitle acPersonelTitle = accessControlDAO.getPersonnelTitle(currentBusinessUnitDTO.getPersonnelTitle(), businessUnits);
@@ -322,7 +325,7 @@ public class AccessControlService {
                         errorMessage = "PLEASE_ENTER_A_VALID_TITLE_OCCUPATION_BEFORE_CONTINUING";
                     }
                 }
-                
+
                 if(isValid && !StringHelper.isNullorEmpty(currentBusinessUnitDTO.getSupervisor())) {
                     AcIds supervisor = accessControlDAO.getLoginId(currentBusinessUnitDTO.getSupervisor());
                     if(isNull(supervisor)) {
@@ -330,7 +333,7 @@ public class AccessControlService {
                         errorMessage = "PLEASE_ENTER_A_VALID_SUPERVISOR_LOGIN_ID_BEFORE_CONTINUING";
                     }
                 }
-                
+
                 if(isValid && !StringHelper.isNullorEmpty(currentBusinessUnitDTO.getDeptNum())) {
                     GDepartments gDepartment = accessControlDAO.getDepartmentByDepartmentNumber(currentBusinessUnitDTO.getDeptNum(), businessUnits);
                     if(isNull(gDepartment)) {
@@ -338,7 +341,7 @@ public class AccessControlService {
                         errorMessage = "PLEASE_ENTER_A_VALID_DEPARTMENT_BEFORE_CONTINUING";
                     }
                 }
-                
+
                 if(isValid && !StringHelper.isNullorEmpty(currentBusinessUnitDTO.getWorkShift())) {
                     TmWorkShift tmWorkShift = accessControlDAO.getTmWorkShift(currentBusinessUnitDTO.getWorkShift(), businessUnits);
                     if(isNull(tmWorkShift)) {
@@ -346,7 +349,7 @@ public class AccessControlService {
                         errorMessage = "PLEASE_ENTER_A_VALID_WORK_SHIFT_BEFORE_CONTINUING";
                     }
                 }
-                
+
                 if(isValid && !StringHelper.isNullorEmpty(currentBusinessUnitDTO.getRestrictCustomer())) {
                     GCustomer gCustomer = customerDAO.getCustomerRecord(currentBusinessUnitDTO.getRestrictCustomer(), businessUnits);
                     if(isNull(gCustomer)) {
@@ -354,22 +357,28 @@ public class AccessControlService {
                         errorMessage = "PLEASE_ENTER_A_VALID_CUSTOMER_BEFORE_CONTINUING";
                     }
                 }
-                
+
                 if(!isValid) {
                     errorMessage += ":currentbusinessunit";
                 }
             }
-            
+
             if(isValid) {
                 if(!isNull(acIdsDTO)) {
-                PropertyHelper.copyProperties(request.getAcIds(), acIdsToSave, PropertyHelper.getNullPropertyNames(acIdsDTO));
-                
+                    PropertyHelper.copyProperties(request.getAcIds(), acIdsToSave, PropertyHelper.getNullPropertyNames(acIdsDTO));
+
                 if(acIdsToSave.getAcIdsPk() == 0) {
-                acIdsToSave.setShowStatus("T");
-                acIdsToSave.setRStatus("A");
-//                acIdsToSave.setDmLimitedUser("F");
-                acIdsToSave.setRevision(1);
-                createNew = true;
+                    acIdsToSave.setShowStatus("T");
+                    acIdsToSave.setRStatus("A");
+                    // acIdsToSave.setDmLimitedUser("F");
+                    acIdsToSave.setRevision(1);
+                    createNew = true;
+
+                    for (AcIdSecgrpRel securityGroup: request.getSecurityGroups()) {
+                        securityGroup.setLoginid(request.getLoginid());
+                        securityGroup.setDateModified(dateUtils.getCurrentDBDate());
+                        securityGroup.setWhoModified(userInfo.getLoginId());
+                    }
                 } else {
                     AcIds existingAcIds = accessControlDAO.getLoginId(acIdsToSave.getLoginid());
                     acIdsToSave.setRevision(acIdsToSave.getRevision() + 1);
@@ -385,13 +394,18 @@ public class AccessControlService {
                     acIdsToSave.setCommentsMtsn(memoService.saveMemo("SN", userInfo.getBusinessUnit(), acIdsDTO.getAcIdsCommentText(), acIdsToSave.getCommentsMtsn()));
                 }
 
-                acIdsToSave.setDateModified(dateUtils.getCurrentDBDate());
-                acIdsToSave.setWhoModified(userInfo.getLoginId());
+                    acIdsToSave.setDateModified(dateUtils.getCurrentDBDate());
+                    acIdsToSave.setWhoModified(userInfo.getLoginId());
 
-                accessControlDAO.saveOrUpdateLoginId(acIdsToSave, createNew);
-                acIdsDTO = new AcIdsDTO();
-                PropertyHelper.copyProperties(acIdsToSave, acIdsDTO, PropertyHelper.getNullPropertyNames(acIdsToSave));
-                response.setAcIds(acIdsDTO);
+                    if(createNew) {
+                        accessControlDAO.saveLoginIdWithSecurityGroups(acIdsToSave, request.getSecurityGroups());
+                    } else {
+                        accessControlDAO.saveOrUpdateLoginId(acIdsToSave, createNew);
+                    }
+
+                    acIdsDTO = new AcIdsDTO();
+                    PropertyHelper.copyProperties(acIdsToSave, acIdsDTO, PropertyHelper.getNullPropertyNames(acIdsToSave));
+                    response.setAcIds(acIdsDTO);
                 }
 
                 if(request.getAddedCountryCodeList() != null && request.getAddedCountryCodeList().size() > 0) {
@@ -442,10 +456,10 @@ public class AccessControlService {
                 response.setMessage(errorMessage);
             }
         }
-        
+
         return response;
     }
-    
+
     public LoginIdResponseDTO deleteLoginId(DeleteLoginIdRequestDTO request) throws SQLException {
         LoginIdResponseDTO response = new LoginIdResponseDTO();
         AcIds acIdsToDelete = accessControlDAO.getLoginId(request.getLoginid());
@@ -455,7 +469,7 @@ public class AccessControlService {
             } else {
                 acIdsToDelete.setRStatus("A");
             }
-            
+
             acIdsToDelete.setRevision(acIdsToDelete.getRevision() + 1);
             acIdsToDelete.setWhoModified(userInfo.getLoginId());
             acIdsToDelete.setDateModified(dateUtils.getCurrentDBDate());
@@ -464,14 +478,14 @@ public class AccessControlService {
             PropertyHelper.copyProperties(acIdsToDelete, acIdsDTO, PropertyHelper.getNullPropertyNames(acIdsToDelete));
             response.setAcIds(acIdsDTO);
         }
-        
+
         return response;
     }
-    
+
     public void massUpdateAcIdsBum(LoginIdMassUpdateRequestDTO request) throws Exception {
         accessControlDAO.massUpdateAcIdsBum(request, userInfo.getLoginId());
     }
-    
+
     public SuccessDTO clearFailedLoginCount(LoginIdRequestDTO request) {
         SuccessDTO response = new SuccessDTO();
         AcIds acIds = accessControlDAO.getLoginId(request.getLoginid());
@@ -480,19 +494,19 @@ public class AccessControlService {
         response.setSuccess(accessControlDAO.saveOrUpdateLoginId(acIds, false));
         return response;
     }
-    
+
     public AcIdCountryCodeRelAuditResponseDTO getLoginIdCountryCodeAuditTrail(LoginIdRequestDTO request) {
         AcIdCountryCodeRelAuditResponseDTO response = new AcIdCountryCodeRelAuditResponseDTO();
         response.setAcIdCountryCodeRelAuditList(accessControlDAO.getAcIdCountryCodeRelAuditByLoginId(request.getLoginid()));
         return response;
     }
-    
+
     public AcIdsAuditResponseDTO getLoginIdAuditTrail(LoginIdRequestDTO request) {
         AcIdsAuditResponseDTO response = new AcIdsAuditResponseDTO();
         response.setAcIdsAuditList(accessControlDAO.getLoginIdAuditByLoginId(request.getLoginid()));
         return response;
     }
-    
+
     public AcIdsBumAuditResponseDTO getCurrentBusinessUnitAuditTrail(LoginIdRequestDTO request) {
         AcIdsBumAuditResponseDTO response = new AcIdsBumAuditResponseDTO();
         response.setAcIdsBumAuditList(accessControlDAO.getCurrentBusinessUnitAuditTrail(request.getLoginid(), userInfo.getBusinessUnit()));

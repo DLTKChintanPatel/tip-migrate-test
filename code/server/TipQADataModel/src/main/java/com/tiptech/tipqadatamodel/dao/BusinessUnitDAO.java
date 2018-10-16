@@ -1,4 +1,4 @@
-// LINT_TAG 9BD5412EFB460294ECE7B9C8303D4A5BA9B39B1DBD2D6D1D5C662394CA555D53
+// LINT_TAG 753483DB9EE16E5CF0DA2ED4CABB9668597A3F1E1C667172B0E4D8A53E2AEF4
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcIds;
@@ -258,6 +258,23 @@ public class BusinessUnitDAO extends BaseDAO {
         query.setParameter("businessUnit", businessUnit);
         List<String> response = query.list();
         return response;
+    }
+    
+    public List<GBusinessUnit> getAllBusinessUnitList() {
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append("SELECT *\n" +
+                    "  FROM G_BUSINESS_UNIT BU\n" +
+                    " WHERE     (BUSINESS_UNIT_REV =\n" +
+                    "                (SELECT MAX (BUSINESS_UNIT_REV)\n" +
+                    "                   FROM G_BUSINESS_UNIT\n" +
+                    "                  WHERE     BUSINESS_UNIT = BU.BUSINESS_UNIT\n" +
+                    "                        AND (R_STATUS = BU.R_STATUS)))\n" +
+                    "       AND (R_STATUS = 'A')");          
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.addEntity(GBusinessUnit.class);
+        List<GBusinessUnit> result = query.list();
+        return result;
     }
     
 }

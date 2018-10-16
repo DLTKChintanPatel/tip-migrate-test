@@ -1,3 +1,4 @@
+// LINT_TAG 32078CEC8E713F20D3667E1A92F8834459A33EBD831400FDC647C26ECDFF6BF3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -79,6 +80,7 @@ public class BaseNonconformanceDTO extends BaseDTO {
     
     private Boolean isFromSFE;
     private Boolean isIPReinspect;
+    private String ncRecNum;
 
     public long getNcsn() {
         return ncsn;
@@ -560,7 +562,12 @@ public class BaseNonconformanceDTO extends BaseDTO {
     public void setIsIPReinspect(Boolean isIPReinspect) {
         this.isIPReinspect = isIPReinspect;
     }
-    
-    
-    
+
+    public String getNcRecNum() {
+        return ncRecNum;
+    }
+
+    public void setNcRecNum(String ncRecNum) {
+        this.ncRecNum = ncRecNum;
+    }
 }

@@ -171,5 +171,14 @@
     <property name="allowTaskPlanWca" type="string">
       <column length="1" name="ALLOW_TASK_PLAN_WCA" not-null="true"/>
     </property>
+    <property name="allowDateResponseEdit" type="string">
+      <column length="1" name="ALLOW_DATE_RESPONSE_EDIT" not-null="true"/>
+    </property>
+    <property name="allowDateExtendedEdit" type="string">
+      <column length="1" name="ALLOW_DATE_EXTENDED_EDIT" not-null="true"/>
+    </property>
+    <property name="allowDateActionEdit" type="string">
+      <column length="1" name="ALLOW_DATE_ACTION_EDIT" not-null="true"/>
+    </property>
   </class>
 </hibernate-mapping>

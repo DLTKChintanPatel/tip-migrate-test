@@ -1,4 +1,4 @@
-// LINT_TAG D001CAFA01F26F00302C87AC7CF076D04EEDACD8DE1812C39CD9EF7418E7F7C9
+// LINT_TAG 5B85DB74A129AC495BD2E400BC7E081C34566D1C7D5F33BF8DF7316707730D14
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,6 +9,7 @@ package com.tiptech.tipqaservices.service;
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
 import com.tiptech.tipqadatamodel.dao.CorrectiveActionDAO;
 import com.tiptech.tipqadatamodel.dao.CountryCodeDAO;
+import com.tiptech.tipqadatamodel.dao.CustomerDAO;
 import com.tiptech.tipqadatamodel.dao.DefectCodesDAO;
 import com.tiptech.tipqadatamodel.dao.DefectLocationDAO;
 import com.tiptech.tipqadatamodel.dao.DepartmentDAO;
@@ -23,6 +24,7 @@ import com.tiptech.tipqadatamodel.dao.ProgramDAO;
 import com.tiptech.tipqadatamodel.dao.StandardClosureDAO;
 import com.tiptech.tipqadatamodel.dao.StandardDispDAO;
 import com.tiptech.tipqadatamodel.dao.SubscriptionDAO;
+import com.tiptech.tipqadatamodel.dao.WarehouseDAO;
 import com.tiptech.tipqadatamodel.dao.WorkCenterDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
 import com.tiptech.tipqadatamodel.domain.CodeMaintenanceDepartmentListResponseDTO;
@@ -36,6 +38,8 @@ import com.tiptech.tipqadatamodel.domain.GCaCode;
 import com.tiptech.tipqadatamodel.domain.GCauseCodes;
 import com.tiptech.tipqadatamodel.domain.GComplaintCode;
 import com.tiptech.tipqadatamodel.domain.GCountryCode;
+import com.tiptech.tipqadatamodel.domain.GCustomer;
+import com.tiptech.tipqadatamodel.domain.GCustomerSites;
 import com.tiptech.tipqadatamodel.domain.GDefectCodes;
 import com.tiptech.tipqadatamodel.domain.GDefectLocation;
 import com.tiptech.tipqadatamodel.domain.GDepartments;
@@ -46,6 +50,7 @@ import com.tiptech.tipqadatamodel.domain.GProgramCode;
 import com.tiptech.tipqadatamodel.domain.GStandardClosure;
 import com.tiptech.tipqadatamodel.domain.GStandardDisp;
 import com.tiptech.tipqadatamodel.domain.GSubscriptionIdent;
+import com.tiptech.tipqadatamodel.domain.GWarehouse;
 import com.tiptech.tipqadatamodel.domain.GWorkCenter;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderType;
 import com.tiptech.tipqadatamodel.domain.NcTaskCode;
@@ -63,6 +68,14 @@ import com.tiptech.tipqadatamodel.dto.ComplaintCodeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ComplaintCodeUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ComplaintCodeUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CorrectiveActionCodeUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CustomerMasterQueryRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CustomerMasterQueryResponseDTO;
+import com.tiptech.tipqadatamodel.dto.CustomerMasterSaveAddressRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CustomerMasterSaveAddressResponseDTO;
+import com.tiptech.tipqadatamodel.dto.CustomerMasterSaveGeneralRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CustomerMasterSaveGeneralResponseDTO;
+import com.tiptech.tipqadatamodel.dto.CustomerSitesRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CustomerSitesResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DefectCodeUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DefectLocationListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DefectLocationListResponseDTO;
@@ -71,10 +84,16 @@ import com.tiptech.tipqadatamodel.dto.DefectLocationUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DesignAuthorityUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DispositionCodeUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DispositionCodeUpdateResponseDTO;
+import com.tiptech.tipqadatamodel.dto.GetWarehouseItemRelationListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GetWarehouseItemRelationListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.GetWarehouseListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GetWarehouseListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ProgramCodeListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ProgramCodeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ProgramCodeUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ProgramCodeUpdateResponseDTO;
+import com.tiptech.tipqadatamodel.dto.SaveWarehouseRecordRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SaveWarehouseRecordResponseDTO;
 import com.tiptech.tipqadatamodel.dto.StandardClosureListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.StandardClosureListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.StandardClosureUpdateRequestDTO;
@@ -87,6 +106,8 @@ import com.tiptech.tipqadatamodel.dto.TaskCodeListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TaskCodeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.TaskCodeUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TaskCodeUpdateResponseDTO;
+import com.tiptech.tipqadatamodel.dto.UpdateWarehouseItemRelationListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.WarehouseItemRelationDTO;
 import com.tiptech.tipqadatamodel.dto.WorkCenterUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.WorkCenterUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderTypeListRequestDTO;
@@ -111,14 +132,16 @@ import com.tiptech.tipqaservices.dto.DefectCodeUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.DesignAuthorityListRequestDTO;
 import com.tiptech.tipqaservices.dto.DesignAuthorityListResponseDTO;
 import com.tiptech.tipqaservices.dto.DesignAuthorityUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.GetPersonnelTitleDTO;
 import com.tiptech.tipqaservices.dto.SaveCountryCodeRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveCountryCodeResponseDTO;
 import java.sql.SQLException;
 import java.util.List;
-
 import com.tiptech.tipqaservices.dto.SaveOrUpdateTitleOccupationRequestDTO;
+import com.tiptech.tipqaservices.dto.SuccessDTO;
 import com.tiptech.tipqaservices.dto.TitleOccupationQueryRequestDTO;
 import com.tiptech.tipqaservices.dto.TitleOccupationQueryResponseDTO;
+import static java.util.Objects.isNull;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -198,6 +221,12 @@ public class CommonCodeMaintService {
 
     @Autowired
     private CountryCodeDAO countryCodeDAO;
+    
+    @Autowired
+    private CustomerDAO customerDAO;
+    
+    @Autowired
+    private WarehouseDAO warehouseDAO;
     
     public BinLocationListResponseDTO getBinLocationList(BinLocationListRequestDTO request) throws Exception{
         BinLocationListResponseDTO response = new BinLocationListResponseDTO();
@@ -508,7 +537,11 @@ public class CommonCodeMaintService {
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getDepartmentRecord().getBusinessUnit());
         GDepartments departmentForDeptCode = departmentDAO.getDepartmentByDeptNumber(businessUnits, request.getDepartmentRecord().getDeptNumber());
         if(departmentForDeptCode != null && request.isIsNew() == true){
-            response.setMessage("DUPLICATE_RECORD");
+            if(departmentForDeptCode.getRStatus().equals("I")) {
+                response.setMessage("DUPLICATE_INACTIVE_RECORD_EXIST");
+            } else {
+                response.setMessage("DUPLICATE_RECORD");
+            }
         } else {
             GDepartments departmentRecord = departmentDAO.saveOrUpdateDepartmentRecord(request.getDepartmentRecord(), request.isIsNew());
             if(request.isIsNew()){
@@ -539,7 +572,11 @@ public class CommonCodeMaintService {
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getSubscriptionIdentifierRecord().getBusinessUnit());
         GSubscriptionIdent subscriptionIdentForIdent = subscriptionDAO.getSubscriptionIdentifierBySubscriptionIdent(businessUnits, request.getSubscriptionIdentifierRecord().getSubscriptionIdent());
         if(subscriptionIdentForIdent != null && request.isIsNew() == true){
-            response.setMessage("DUPLICATE_RECORD");
+            if(subscriptionIdentForIdent.getRStatus().equals("I")) {
+                response.setMessage("DUPLICATE_INACTIVE_RECORD_EXIST");
+            } else {
+                response.setMessage("DUPLICATE_RECORD");
+            }
         } else {
             GSubscriptionIdent subscriptionIdentifierRecord = subscriptionDAO.saveOrUpdateSubscriptionIdentRecord(request.getSubscriptionIdentifierRecord(), request.isIsNew());
             if(request.isIsNew()){
@@ -570,7 +607,11 @@ public class CommonCodeMaintService {
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getWorkShiftRecord().getBusinessUnit());
         TmWorkShift workShiftForWorkShiftCode = accessControlDAO.getTmWorkShift(request.getWorkShiftRecord().getWorkShift(), businessUnits);
         if(workShiftForWorkShiftCode != null && request.isIsNew() == true){
-            response.setMessage("DUPLICATE_RECORD");
+            if(workShiftForWorkShiftCode.getRStatus().equals("I")) {
+                response.setMessage("DUPLICATE_INACTIVE_RECORD_EXIST");
+            } else {
+                response.setMessage("DUPLICATE_RECORD");
+            }
         } else {
             TmWorkShift workShiftRecord = accessControlDAO.saveOrUpdateWorkShiftRecord(request.getWorkShiftRecord(), request.isIsNew());
             if(request.isIsNew()){
@@ -602,15 +643,30 @@ public class CommonCodeMaintService {
         return response;
     }
 
-    public void saveOrUpdateTitleOccupationData(SaveOrUpdateTitleOccupationRequestDTO request) throws Exception {
+    public GetPersonnelTitleDTO saveOrUpdateTitleOccupationData(SaveOrUpdateTitleOccupationRequestDTO request) throws Exception {
+        GetPersonnelTitleDTO response = new GetPersonnelTitleDTO();
         Long acPersonnelTitlePk = request.getAcPersonnelTitlePk();
         String personnelTitle = request.getPersonnelTitle();
         String personnelTitleDesc = request.getPersonnelTitleDesc();
         String rStatus = request.getrStatus();
         String businessUnit = userInfo.getBusinessUnit();
-
-        accessControlDAO.saveOrUpdateTitleOccupationData(
+        if((!("I").equals(rStatus)) && !request.getReactivate() && acPersonnelTitlePk == 0) {
+            AcPersonnelTitle personalTitleRecordFromDb = accessControlDAO.getPersonnelTitleRecord(businessUnit, personnelTitle);
+            if(!isNull(personalTitleRecordFromDb)){
+                if(personalTitleRecordFromDb.getRStatus().equals("A")){
+                    response.setMessage("ACTIVE_RECORD_EXIST");
+                }
+                else if(personalTitleRecordFromDb.getRStatus().equals("I")){
+                    response.setMessage("INACTIVE_RECORD_EXIST");
+                }
+                return response;
+            }
+        }
+        
+        AcPersonnelTitle personalTitleRecord = accessControlDAO.saveOrUpdateTitleOccupationData(
                 acPersonnelTitlePk, personnelTitle, personnelTitleDesc, rStatus, businessUnit);
+        response.setAcPersonnelTitle(personalTitleRecord);
+        return response;
     }
 
     public CountryCodeQueryResponseDTO getCountryCodeQueryResult(CountryCodeQueryRequestDTO request) {
@@ -621,14 +677,109 @@ public class CommonCodeMaintService {
     
     public SaveCountryCodeResponseDTO saveOrUpdateCountryCode(SaveCountryCodeRequestDTO request) throws SQLException {
         SaveCountryCodeResponseDTO response = new SaveCountryCodeResponseDTO();
-        GCountryCode gCountryCodeToSave = request.getgCountryCode();
-        if(gCountryCodeToSave != null) {
-            gCountryCodeToSave.setDateModified(dateUtils.getCurrentDBDate());
-            gCountryCodeToSave.setWhoModified(userInfo.getLoginId());
-            response.setSuccess(countryCodeDAO.saveOrUpdateCountryCode(gCountryCodeToSave, gCountryCodeToSave.getGCountryCodePk() == 0));
-            response.setgCountryCode(gCountryCodeToSave);
+        GCountryCode countryCode = countryCodeDAO.getCountryCode(request.getgCountryCode().getCountryCode());
+        if(countryCode != null && request.getgCountryCode().getGCountryCodePk() == 0){
+            if(countryCode.getRStatus().equals("I")) {
+                response.setMessage("DUPLICATE_INACTIVE_RECORD_EXIST");
+            } else {
+                response.setMessage("DUPLICATE_RECORD");
+            }
+        } else {
+            GCountryCode gCountryCodeToSave = request.getgCountryCode();
+            if(gCountryCodeToSave != null) {
+                gCountryCodeToSave.setDateModified(dateUtils.getCurrentDBDate());
+                gCountryCodeToSave.setWhoModified(userInfo.getLoginId());
+                response.setSuccess(countryCodeDAO.saveOrUpdateCountryCode(gCountryCodeToSave, gCountryCodeToSave.getGCountryCodePk() == 0));
+                response.setgCountryCode(gCountryCodeToSave);
+            }
         }
         return response;
     }
     
+    public CustomerMasterQueryResponseDTO getCustomerMasterQueryResult(CustomerMasterQueryRequestDTO request) {
+        CustomerMasterQueryResponseDTO response = new CustomerMasterQueryResponseDTO();
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        
+        List<GCustomer> customerList = customerDAO.getCustomerInfo(request, businessUnitList);
+        response.setCustomerMasterQueryList(customerList);
+        
+        return response;
+    }
+    
+    public CustomerSitesResponseDTO getCustomerSites(CustomerSitesRequestDTO request) {
+        CustomerSitesResponseDTO response = new CustomerSitesResponseDTO();
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        
+        List<GCustomerSites> customerSitesList = customerDAO.getCustomerSites(request, businessUnitList);
+        response.setCustomerSitesData(customerSitesList);
+        
+        return response;
+    }
+
+    public GetWarehouseListResponseDTO getWarehouseQueryResult(GetWarehouseListRequestDTO request) {
+        GetWarehouseListResponseDTO response = new GetWarehouseListResponseDTO();
+        List<String> businessUnitList = null;
+        if (request.isIncludeChild()) {
+            businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        } else {
+            businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        }
+
+        List<GWarehouse> warehouseList = warehouseDAO.getWarehouseList(businessUnitList, request.getWarehouse(), request.getLocation(), request.getCountry(), request.getReqBaanAutomation(), request.getAutoCompleteReceiver(), request.getrStatus());
+        response.setWarehouseList(warehouseList);
+
+        return response;
+    }
+
+    public SaveWarehouseRecordResponseDTO saveOrUpdateWarehouse(SaveWarehouseRecordRequestDTO request) throws Exception {
+        SaveWarehouseRecordResponseDTO response = new SaveWarehouseRecordResponseDTO();
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getWarehouseRecord().getBusinessUnit());
+        List<GWarehouse> warehouesForWarehouse = warehouseDAO.getWarehouse(request.getWarehouseRecord().getWarehouse(), businessUnits);
+        if (warehouesForWarehouse.size() != 0 && request.isIsNew() == true) {
+            response.setMessage("DUPLICATE_RECORD");
+        } else {
+            GWarehouse warehouseRecord = warehouseDAO.saveOrUpdateWarehouseRecord(request.getWarehouseRecord(), request.isIsNew());
+            if(request.isIsNew()) {
+                // Retrieve the record again to get the correct primary key
+                warehouseRecord = warehouseDAO.getWarehouse(request.getWarehouseRecord().getWarehouse(), businessUnits).get(0);
+            }
+            response.setWarehouseRecord(warehouseRecord);
+        }
+        return response;
+    }
+    
+    public GetWarehouseItemRelationListResponseDTO getWarehouseItemRelationDTOs(GetWarehouseItemRelationListRequestDTO request) {
+        GetWarehouseItemRelationListResponseDTO response = new GetWarehouseItemRelationListResponseDTO();
+        List<WarehouseItemRelationDTO> warehouseItemRelationList = warehouseDAO.getWarehouseItemRelationDTOs(request.getWarehouse(),request.getBusinessUnit());
+        response.setWarehouseItemRelationList(warehouseItemRelationList);
+        return response;
+    }
+    
+    public SuccessDTO updateWarehouseItemRelations(UpdateWarehouseItemRelationListRequestDTO request) throws SQLException {
+        SuccessDTO response = new SuccessDTO();
+        if(request.getWarehouseItemRelationList() != null && request.getWarehouseItemRelationList().size() > 0) {
+            response.setSuccess(warehouseDAO.updateWarehouseItemRelations(request.getWarehouseItemRelationList(), userInfo.getLoginId(), dateUtils.getCurrentDBDate()));
+        } else {
+            response.setSuccess(false);
+        }
+        return response;
+    }
+    
+    public CustomerMasterSaveGeneralResponseDTO saveGeneralCustomerData(CustomerMasterSaveGeneralRequestDTO request) {
+        CustomerMasterSaveGeneralResponseDTO response = new CustomerMasterSaveGeneralResponseDTO();
+        
+        customerDAO.saveGeneralCustomerData(request.getgCustomer());
+        GCustomer customerData = customerDAO.getGeneralCustomerData(request.getgCustomer());
+        response.setgCustomer(customerData);
+        
+        return response;
+    }
+    
+    public CustomerMasterSaveAddressResponseDTO saveUpdateCustomerAddress(CustomerMasterSaveAddressRequestDTO request) {
+        CustomerMasterSaveAddressResponseDTO response = new CustomerMasterSaveAddressResponseDTO();
+        
+        customerDAO.saveAddressCustomerData(request.getgCustomerSites());
+        
+        return response;
+    }
 }

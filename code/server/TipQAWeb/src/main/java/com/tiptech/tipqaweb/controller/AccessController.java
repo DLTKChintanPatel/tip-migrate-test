@@ -1,4 +1,4 @@
-// LINT_TAG CCC5A00DB04FA403184FA5BE495C6CBFA4FC3B96DDBD86AF285BBBF1C23A213
+// LINT_TAG E80400B07F8728E5B59311C4176B75465402BA55D0A0AF835991E7ECD806ED78
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.AcMenuItemListResponseDTO;
@@ -136,4 +136,5 @@ public class AccessController {
         }
         return response;
     }
+    
 }

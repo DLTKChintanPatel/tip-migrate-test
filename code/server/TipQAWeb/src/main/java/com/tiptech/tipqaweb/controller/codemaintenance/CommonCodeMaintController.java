@@ -1,4 +1,4 @@
-// LINT_TAG 22CCDB92DECBE95D7CFA137FBFB1C721DBF6E442C1A90EA4A47A5CA6DC5C6601
+// LINT_TAG 97583AB3B9DF2988038BDB0DF31C546A65E9144D9751F78829FC7A90CF9061F2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,7 +6,6 @@
  */
 package com.tiptech.tipqaweb.controller.codemaintenance;
 
-import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.domain.CodeMaintenanceDepartmentListResponseDTO;
 import com.tiptech.tipqadatamodel.domain.CodeMaintenanceSubscriptionIdentifierRequestDTO;
 import com.tiptech.tipqadatamodel.domain.CodeMaintenanceSubscriptionIdentifierResponseDTO;
@@ -25,6 +24,14 @@ import com.tiptech.tipqadatamodel.dto.ComplaintCodeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ComplaintCodeUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ComplaintCodeUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CorrectiveActionCodeUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CustomerMasterQueryRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CustomerMasterQueryResponseDTO;
+import com.tiptech.tipqadatamodel.dto.CustomerMasterSaveAddressRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CustomerMasterSaveAddressResponseDTO;
+import com.tiptech.tipqadatamodel.dto.CustomerMasterSaveGeneralRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CustomerMasterSaveGeneralResponseDTO;
+import com.tiptech.tipqadatamodel.dto.CustomerSitesRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CustomerSitesResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DefectCodeUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DefectLocationListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DefectLocationListResponseDTO;
@@ -33,10 +40,16 @@ import com.tiptech.tipqadatamodel.dto.DefectLocationUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DesignAuthorityUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DispositionCodeUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DispositionCodeUpdateResponseDTO;
+import com.tiptech.tipqadatamodel.dto.GetWarehouseItemRelationListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GetWarehouseItemRelationListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.GetWarehouseListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GetWarehouseListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ProgramCodeListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ProgramCodeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ProgramCodeUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ProgramCodeUpdateResponseDTO;
+import com.tiptech.tipqadatamodel.dto.SaveWarehouseRecordRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SaveWarehouseRecordResponseDTO;
 import com.tiptech.tipqadatamodel.dto.StandardClosureListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.StandardClosureListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.StandardClosureUpdateRequestDTO;
@@ -49,6 +62,7 @@ import com.tiptech.tipqadatamodel.dto.TaskCodeListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TaskCodeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.TaskCodeUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TaskCodeUpdateResponseDTO;
+import com.tiptech.tipqadatamodel.dto.UpdateWarehouseItemRelationListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.WorkCenterUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.WorkCenterUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderTypeListRequestDTO;
@@ -72,11 +86,13 @@ import com.tiptech.tipqaservices.dto.DefectCodeUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.DesignAuthorityListRequestDTO;
 import com.tiptech.tipqaservices.dto.DesignAuthorityListResponseDTO;
 import com.tiptech.tipqaservices.dto.DesignAuthorityUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.GetPersonnelTitleDTO;
 import com.tiptech.tipqaservices.dto.SaveOrUpdateTitleOccupationRequestDTO;
 import com.tiptech.tipqaservices.dto.TitleOccupationQueryRequestDTO;
 import com.tiptech.tipqaservices.dto.TitleOccupationQueryResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveCountryCodeRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveCountryCodeResponseDTO;
+import com.tiptech.tipqaservices.dto.SuccessDTO;
 import com.tiptech.tipqaservices.service.CommonCodeMaintService;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -597,13 +613,13 @@ public class CommonCodeMaintController {
     }
 
     @RequestMapping(value = "/saveOrUpdateTitleOccupationData", method = RequestMethod.PUT)
-    public BaseDTO saveOrUpdateTitleOccupationData(@RequestBody SaveOrUpdateTitleOccupationRequestDTO request) {
-        TitleOccupationQueryResponseDTO response = null;
+    public GetPersonnelTitleDTO saveOrUpdateTitleOccupationData(@RequestBody SaveOrUpdateTitleOccupationRequestDTO request) {
+        GetPersonnelTitleDTO response = null;
         try{
-            commonCodeMaintService.saveOrUpdateTitleOccupationData(request);
+            response = commonCodeMaintService.saveOrUpdateTitleOccupationData(request);
         } catch(Exception e) {
             logger.error(e.getMessage(), e);
-            response = new TitleOccupationQueryResponseDTO();
+            response = new GetPersonnelTitleDTO();
             response.setMessage(e.getMessage());
         }
         return response;
@@ -632,6 +648,118 @@ public class CommonCodeMaintController {
             logger.error(e.getMessage(), e);
             response = new SaveCountryCodeResponseDTO();
             response.setSuccess(false);
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/cm/getCustomerMasterQueryResult", method = RequestMethod.PUT)
+    public CustomerMasterQueryResponseDTO getCustomerMasterQueryResult(@RequestBody CustomerMasterQueryRequestDTO request) {
+        CustomerMasterQueryResponseDTO response = null;
+        try {
+            response = commonCodeMaintService.getCustomerMasterQueryResult(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new CustomerMasterQueryResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/cm/getCustomerSites", method = RequestMethod.PUT)
+    public CustomerSitesResponseDTO getCustomerSites(@RequestBody CustomerSitesRequestDTO request) {
+        CustomerSitesResponseDTO response = null;
+        try {
+            response = commonCodeMaintService.getCustomerSites(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new CustomerSitesResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/cm/getWarehouseQueryResult", method = RequestMethod.PUT)
+    public GetWarehouseListResponseDTO getWarehouseQueryResult(@RequestBody GetWarehouseListRequestDTO request) {
+        GetWarehouseListResponseDTO response = null;
+        try {
+            response = commonCodeMaintService.getWarehouseQueryResult(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new GetWarehouseListResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/cm/saveOrUpdateWarehouse", method = RequestMethod.PUT)
+    public SaveWarehouseRecordResponseDTO saveOrUpdateWarehouse(@RequestBody SaveWarehouseRecordRequestDTO request) {
+        SaveWarehouseRecordResponseDTO response = null;
+        try {
+            response = commonCodeMaintService.saveOrUpdateWarehouse(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new SaveWarehouseRecordResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/cm/getWarehouseItemRelationList", method = RequestMethod.PUT)
+    public GetWarehouseItemRelationListResponseDTO getWarehouseItemRelationList(@RequestBody GetWarehouseItemRelationListRequestDTO request) {
+        GetWarehouseItemRelationListResponseDTO response = null;
+        try {
+            response = commonCodeMaintService.getWarehouseItemRelationDTOs(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new GetWarehouseItemRelationListResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/cm/updateWarehouseItemRelations", method = RequestMethod.PUT)
+    public SuccessDTO updateWarehouseItemRelations(@RequestBody UpdateWarehouseItemRelationListRequestDTO request) {
+        SuccessDTO response = null;
+        try {
+            response = commonCodeMaintService.updateWarehouseItemRelations(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new SuccessDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/cm/saveUpdateGeneralCustomerData", method = RequestMethod.PUT)
+    public CustomerMasterSaveGeneralResponseDTO saveGeneralCustomerData(@RequestBody CustomerMasterSaveGeneralRequestDTO request) {
+        CustomerMasterSaveGeneralResponseDTO response = null;
+        try {
+            response = commonCodeMaintService.saveGeneralCustomerData(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new CustomerMasterSaveGeneralResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/cm/saveUpdateCustomerAddress", method = RequestMethod.PUT)
+    public CustomerMasterSaveAddressResponseDTO saveUpdateCustomerAddress(@RequestBody CustomerMasterSaveAddressRequestDTO request) {
+        CustomerMasterSaveAddressResponseDTO response = null;
+        try {
+            response = commonCodeMaintService.saveUpdateCustomerAddress(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new CustomerMasterSaveAddressResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }

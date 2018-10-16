@@ -102,6 +102,8 @@ public class NcSQMListDTO {
     private String checkedStatus;
     private Boolean physicalAccountability;
     private Long delayMin;
+    private String hasCause;
+    private String allowPortalViewWoCause;
     private List<CustomDataDTO> additionalFields;
 
     public String getNcSupplier() {
@@ -565,6 +567,22 @@ public class NcSQMListDTO {
 
     public void setDelayMin(Long delayMin) {
         this.delayMin = delayMin;
+    }
+
+    public String getHasCause() {
+        return hasCause;
+    }
+
+    public void setHasCause(String hasCause) {
+        this.hasCause = hasCause;
+    }
+
+    public String getAllowPortalViewWoCause() {
+        return allowPortalViewWoCause;
+    }
+
+    public void setAllowPortalViewWoCause(String allowPortalViewWoCause) {
+        this.allowPortalViewWoCause = allowPortalViewWoCause;
     }
 
     public List<CustomDataDTO> getAdditionalFields() {

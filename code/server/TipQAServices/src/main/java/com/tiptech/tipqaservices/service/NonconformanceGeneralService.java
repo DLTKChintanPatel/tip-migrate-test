@@ -1,4 +1,4 @@
-// LINT_TAG E28E3770ECE2487092E95F9757007C08CA08F7099CA5FC34AC3192A34B6BB8C
+// LINT_TAG B4AF4FE237E85EA2FAB877CC8CF968D4972768C065BED47FF809D7910D7C33E1
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BaseDAO;
@@ -65,6 +65,7 @@ import com.tiptech.tipqadatamodel.dto.ProjectProgramRelDTO;
 import com.tiptech.tipqadatamodel.dto.SaveNcTaskPlanTemplateUpperDTO;
 import com.tiptech.tipqadatamodel.dto.TaskPlanTemplateLowerDTO;
 import com.tiptech.tipqadatamodel.dto.TemplateNameListResponseDTO;
+import com.tiptech.tipqadatamodel.util.EnumTypes.MESSAGE_TYPE;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqaservices.dto.ContractListRequestDTO;
 import com.tiptech.tipqaservices.dto.ContractListResponseDTO;
@@ -401,7 +402,16 @@ public class NonconformanceGeneralService extends BaseDAO {
         TemplateNameListResponseDTO response = new TemplateNameListResponseDTO();
         ZNextId ncTaskPlanTemplateUpperNext = null;
         NcTaskPlanTemplateUpper obj = new NcTaskPlanTemplateUpper();
-
+        List<String> businessUnits = new ArrayList<>();
+        businessUnits.add(request.getBusinessUnit());
+        
+        List<NcTaskPlanTemplateUpper> entries = nonconformanceGeneralDAO.getTemplateNameList(request.getTemplateName(), null, businessUnits);
+        if(!entries.isEmpty()) {
+            response.setMessage("DUPLICATE_RECORD");
+            response.setMessageType(MESSAGE_TYPE.ERROR);
+            return response;
+        }
+        
         PropertyHelper.copyProperties(request, obj);
         if (obj.getTemplateUlsn() == 0) {
             ncTaskPlanTemplateUpperNext = getNext("NC_TASK_PLAN_TEMPLATE_UPPER", obj.getBusinessUnit(), "TEMPLATE_ULSN");
@@ -458,7 +468,7 @@ public class NonconformanceGeneralService extends BaseDAO {
             GFactoryCode factoryCodeData = nonconformanceGeneralDAO.getFactoryCodeData(request.getgFctryDfctRel().get(i).getFactoryCode(), request.getgFctryDfctRel().get(i).getBusinessUnit());
             if (!isNull(factoryCodeData)) {
                 if (request.getOldRecordKey() != 0) {
-                    nonconformanceGeneralDAO.deleteContractLocationData(request.getOldRecordKey());
+                    nonconformanceGeneralDAO.deleteDefectToFactoryCode(request.getOldRecordKey());
                 }
                 nonconformanceGeneralDAO.saveUpdateDefectFactoryData(request.getgFctryDfctRel().get(i));
                 DefectListRequestDTO defectListRequestDTO = new DefectListRequestDTO();
@@ -518,7 +528,7 @@ public class NonconformanceGeneralService extends BaseDAO {
             GDefectCodes defectCodeData = nonconformanceGeneralDAO.getDefectData(request.getgFctryDfctRel().get(i).getDefectCode(), request.getgFctryDfctRel().get(i).getBusinessUnit());
             if (!isNull(defectCodeData)) {
                 if (request.getOldRecordKey() != 0) {
-                    nonconformanceGeneralDAO.deleteContractLocationData(request.getOldRecordKey());
+                    nonconformanceGeneralDAO.deleteDefectToFactoryCode(request.getOldRecordKey());
                 }
                 nonconformanceGeneralDAO.saveUpdateDefectFactoryData(request.getgFctryDfctRel().get(i));
                 FactoryListRequestDTO factoryListRequestDTO = new FactoryListRequestDTO();
@@ -568,7 +578,7 @@ public class NonconformanceGeneralService extends BaseDAO {
             GOperation operationCodeData = nonconformanceGeneralDAO.getOperationCodeData(request.getgFactoryOperationRel().get(i).getOperationCode(), request.getgFactoryOperationRel().get(i).getBusinessUnit());
             if (!isNull(operationCodeData)) {
                 if (request.getOldRecordKey() != 0) {
-                    nonconformanceGeneralDAO.deleteContractLocationData(request.getOldRecordKey());
+                    nonconformanceGeneralDAO.deleteFactoryToOperationCode(request.getOldRecordKey());
                 }
                 nonconformanceGeneralDAO.saveUpdateFactoryToOperation(request.getgFactoryOperationRel().get(i));
                 FactoryListRequestDTO factoryListRequestDTO = new FactoryListRequestDTO();
@@ -596,7 +606,7 @@ public class NonconformanceGeneralService extends BaseDAO {
         ProcessListResponseDTO response = new ProcessListResponseDTO();
 
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
-        List<NcGeneralProcessDataDTO> processList = nonconformanceGeneralDAO.getProcessList(request.getProcessCode(), businessUnits);
+        List<NcGeneralProcessDataDTO> processList = nonconformanceGeneralDAO.getProcessList(request.getProcessCode(),request.getProcessDesc(), businessUnits);
         response.setProcessList(processList);
 
         return response;
@@ -716,7 +726,7 @@ public class NonconformanceGeneralService extends BaseDAO {
         ProjectListResponseDTO response = new ProjectListResponseDTO();
 
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
-        List<NcGeneralProjectDataDTO> projectList = nonconformanceGeneralDAO.getProjectList(request.getProject(), request.getContract(), request.getPriorityRating(), businessUnits);
+        List<NcGeneralProjectDataDTO> projectList = nonconformanceGeneralDAO.getProjectList(request.getProject(), request.getContract(), request.getPriorityRating(), request.getProjectDesc(), businessUnits);
         response.setProjectList(projectList);
 
         return response;
@@ -747,7 +757,7 @@ public class NonconformanceGeneralService extends BaseDAO {
             GProgramCode programCodeData = nonconformanceGeneralDAO.getProgramCodeData(request.getgProjectProgramRel().get(i).getProgramCode(), request.getgProjectProgramRel().get(i).getBusinessUnit());
             if (!isNull(programCodeData)) {
                 if (request.getOldRecordKey() != 0) {
-                    nonconformanceGeneralDAO.deleteContractLocationData(request.getOldRecordKey());
+                    nonconformanceGeneralDAO.deleteProjectToProgramCode(request.getOldRecordKey());
                 }
                 nonconformanceGeneralDAO.saveUpdateProjectToProgramData(request.getgProjectProgramRel().get(i));
                 ProjectListRequestDTO projectListRequestDTO = new ProjectListRequestDTO();
@@ -798,7 +808,7 @@ public class NonconformanceGeneralService extends BaseDAO {
             AcIds loginIdData = userDAO.getAcIds(request.getNcProgramToLoginRel().get(i).getLoginid());
             if (!isNull(loginIdData)) {
                 if (request.getOldRecordKey() != 0) {
-                    nonconformanceGeneralDAO.deleteContractLocationData(request.getOldRecordKey());
+                    nonconformanceGeneralDAO.deleteProgramToNcrApprovalCode(request.getOldRecordKey());
                 }
                 nonconformanceGeneralDAO.saveUpdateProgramNcrApprovalCodeData(request.getNcProgramToLoginRel().get(i));
                 ProgramListRequestDTO programListRequestDTO = new ProgramListRequestDTO();
@@ -849,7 +859,7 @@ public class NonconformanceGeneralService extends BaseDAO {
             AcIds loginIdData = userDAO.getAcIds(request.getNcProjectToLoginRel().get(i).getLoginid());
             if (!isNull(loginIdData)) {
                 if (request.getOldRecordKey() != 0) {
-                    nonconformanceGeneralDAO.deleteContractLocationData(request.getOldRecordKey());
+                    nonconformanceGeneralDAO.deleteProjectToNcrApprovalCode(request.getOldRecordKey());
                 }
                 nonconformanceGeneralDAO.saveUpdateProjectToNcrApprovalCode(request.getNcProjectToLoginRel().get(i));
                 ProjectListRequestDTO projectListRequestDTO = new ProjectListRequestDTO();
@@ -911,7 +921,7 @@ public class NonconformanceGeneralService extends BaseDAO {
             GStandardDisp dispCommentData = nonconformanceGeneralDAO.getDispCommentDataByShortDesc(request.getgFactoryDispositionRel().get(i).getShortDesc(), request.getgFactoryDispositionRel().get(i).getBusinessUnit());
             if (!isNull(dispCommentData)) {
                 if (request.getOldRecordKey() != 0) {
-                    nonconformanceGeneralDAO.deleteContractLocationData(request.getOldRecordKey());
+                    nonconformanceGeneralDAO.deleteFactoryToDispositionComment(request.getOldRecordKey());
                 }
                 NcStdDspToFct ncStdDspToFct = new NcStdDspToFct();
                 PropertyHelper.copyProperties(request.getgFactoryDispositionRel().get(i), ncStdDspToFct);
@@ -965,81 +975,128 @@ public class NonconformanceGeneralService extends BaseDAO {
     public DayOfWeekDataResponseDTO saveGAgeHoursData(SaveDayOfWeekRequestDTO request) {
         DayOfWeekDataResponseDTO response = new DayOfWeekDataResponseDTO();
         GAgeHours obj = new GAgeHours();
-
-        PropertyHelper.copyProperties(request.getgAgeHours(), obj);
         int x = 0;
         if ("T".equals(request.getgAgeHours().getH1())) {
             x++;
+        }else{
+            request.getgAgeHours().setH1("F");
         }
         if ("T".equals(request.getgAgeHours().getH2())) {
             x++;
+        }else{
+            request.getgAgeHours().setH2("F");
         }
         if ("T".equals(request.getgAgeHours().getH3())) {
             x++;
+        }else{
+            request.getgAgeHours().setH3("F");
         }
         if ("T".equals(request.getgAgeHours().getH4())) {
             x++;
+        }else{
+            request.getgAgeHours().setH4("F");
         }
         if ("T".equals(request.getgAgeHours().getH5())) {
             x++;
+        }else{
+            request.getgAgeHours().setH5("F");
         }
         if ("T".equals(request.getgAgeHours().getH6())) {
             x++;
+        }else{
+            request.getgAgeHours().setH6("F");
         }
         if ("T".equals(request.getgAgeHours().getH7())) {
             x++;
+        }else{
+            request.getgAgeHours().setH7("F");
         }
         if ("T".equals(request.getgAgeHours().getH8())) {
             x++;
+        }else{
+            request.getgAgeHours().setH8("F");
         }
         if ("T".equals(request.getgAgeHours().getH9())) {
             x++;
+        }else{
+            request.getgAgeHours().setH9("F");
         }
         if ("T".equals(request.getgAgeHours().getH10())) {
             x++;
+        }else{
+            request.getgAgeHours().setH10("F");
         }
         if ("T".equals(request.getgAgeHours().getH11())) {
             x++;
+        }else{
+            request.getgAgeHours().setH11("F");
         }
         if ("T".equals(request.getgAgeHours().getH12())) {
             x++;
+        }else{
+            request.getgAgeHours().setH12("F");
         }
         if ("T".equals(request.getgAgeHours().getH13())) {
             x++;
+        }else{
+            request.getgAgeHours().setH13("F");
         }
         if ("T".equals(request.getgAgeHours().getH14())) {
             x++;
+        }else{
+            request.getgAgeHours().setH14("F");
         }
         if ("T".equals(request.getgAgeHours().getH15())) {
             x++;
+        }else{
+            request.getgAgeHours().setH15("F");
         }
         if ("T".equals(request.getgAgeHours().getH16())) {
             x++;
+        }else{
+            request.getgAgeHours().setH16("F");
         }
         if ("T".equals(request.getgAgeHours().getH17())) {
             x++;
+        }else{
+            request.getgAgeHours().setH17("F");
         }
         if ("T".equals(request.getgAgeHours().getH18())) {
             x++;
+        }else{
+            request.getgAgeHours().setH18("F");
         }
         if ("T".equals(request.getgAgeHours().getH19())) {
             x++;
+        }else{
+            request.getgAgeHours().setH19("F");
         }
         if ("T".equals(request.getgAgeHours().getH20())) {
             x++;
+        }else{
+            request.getgAgeHours().setH20("F");
         }
         if ("T".equals(request.getgAgeHours().getH21())) {
             x++;
+        }else{
+            request.getgAgeHours().setH21("F");
         }
         if ("T".equals(request.getgAgeHours().getH22())) {
             x++;
+        }else{
+            request.getgAgeHours().setH22("F");
         }
         if ("T".equals(request.getgAgeHours().getH23())) {
             x++;
+        }else{
+            request.getgAgeHours().setH23("F");
         }
         if ("T".equals(request.getgAgeHours().getH24())) {
             x++;
+        }else{
+            request.getgAgeHours().setH24("F");
         }
+        PropertyHelper.copyProperties(request.getgAgeHours(), obj);
         obj.setHrs(new Long(x));
         nonconformanceGeneralDAO.saveGAgeHoursData(obj);
         List<GAgeHours> gAgeHours = nonconformanceGeneralDAO.getDayOfWeekData(request.getBusinessUnit());

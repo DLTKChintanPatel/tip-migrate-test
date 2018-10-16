@@ -1,4 +1,4 @@
-// LINT_TAG 532945D9900167902F8F752110B23D87175757FDE54A8AEE3C2F5F3923F8A2AA
+// LINT_TAG 44F12D1B1AA78278D6FF66507F24EBF680452947581AF9FAD87C5966B433BF21
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -46,12 +46,17 @@ import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormNCRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormTaskCodeListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.NCDailyActivityLogRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcApprovalResultDTO;
 import com.tiptech.tipqadatamodel.dto.NcApprovalResultListDTO;
 import com.tiptech.tipqadatamodel.dto.NcAssocWorkOrder;
 import com.tiptech.tipqadatamodel.dto.NcKeyDataDTO;
 import com.tiptech.tipqadatamodel.dto.NcKeyDataUpdateDTO;
 import com.tiptech.tipqadatamodel.dto.NcMutipleReceiversResponseDTO;
+import com.tiptech.tipqadatamodel.dto.NcParetoCountDTO;
+import com.tiptech.tipqadatamodel.dto.NcParetoDTO;
+import com.tiptech.tipqadatamodel.dto.NcParetoListDTO;
+import com.tiptech.tipqadatamodel.dto.NcParetoRequestDTO;
 import com.tiptech.tipqadatamodel.dto.PortalRequestDTO;
 import com.tiptech.tipqadatamodel.enums.RecordStatus;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
@@ -77,6 +82,7 @@ import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Projections;
 import org.hibernate.criterion.Restrictions;
 import org.hibernate.criterion.Subqueries;
+import org.hibernate.query.NativeQuery;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
@@ -267,6 +273,10 @@ public class NonconformanceDAO extends BaseDAO {
     public void updateNonconformance(Nonconform aNonconformance) throws IllegalAccessException, InvocationTargetException {
         writeNonconformance(aNonconformance, false);
     }
+    
+    public void updateNonconformance(Nonconform aNonconformance, Session session) throws IllegalAccessException, InvocationTargetException {
+        writeNonconformance(aNonconformance, false, session);
+    }
 
     private void writeNonconformance(Nonconform aNonconformance, boolean isNewRecord) throws IllegalAccessException, InvocationTargetException {
         ZNextId zNextIdNonconform = null;
@@ -286,14 +296,7 @@ public class NonconformanceDAO extends BaseDAO {
         tx.setTimeout(10000);
 
         try {
-            if(isNewRecord) {
-                session.save(aNonconformance);
-            } else {
-                session.update(aNonconformance);
-            }
-
-            BeanUtils.copyProperties(aNonconformance, ncHist); //lgh: copying after main table save
-            session.save(ncHist);
+            writeNonconformance(aNonconformance, isNewRecord, session);
 
             tx.commit();
             session.close();
@@ -302,6 +305,29 @@ public class NonconformanceDAO extends BaseDAO {
             session.close();
             throw e;
         }
+    }
+
+    private void writeNonconformance(Nonconform aNonconformance, boolean isNewRecord, Session session) throws IllegalAccessException, InvocationTargetException {
+        ZNextId zNextIdNonconform = null;
+
+        if(isNewRecord) {
+            zNextIdNonconform = getNext("NONCONFORM", aNonconformance.getBusinessUnit(), "NCSN");
+            aNonconformance.setNcsn(zNextIdNonconform.getNextId());
+
+            String ncNumber = aNonconformance.getNcType() + getPaddedNcsn(aNonconformance.getNcsn());
+            aNonconformance.setNcnumber(ncNumber);
+        }
+
+        NonconformHist ncHist = new NonconformHist();
+
+        if(isNewRecord) {
+            session.save(aNonconformance);
+        } else {
+            session.update(aNonconformance);
+        }
+
+        BeanUtils.copyProperties(aNonconformance, ncHist); //lgh: copying after main table save
+        session.save(ncHist);
     }
 
     public List<Ncline> getNclines(long ncsn, String businessUnit) {
@@ -956,6 +982,18 @@ public class NonconformanceDAO extends BaseDAO {
         NcSerialCls record = (NcSerialCls)cr.uniqueResult();
         return record;
     }
+    
+    public NcSerialCls getNcSerialCls(long ncsn, String aLetter, long anNcTransactSn, String aBusinessUnit, long lineNumber) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(NcSerialCls.class);
+        cr.add(Restrictions.eq("ncsn", ncsn));
+        cr.add(Restrictions.eq("ncLetter", aLetter));
+        cr.add(Restrictions.eq("lineNumber", lineNumber));
+        cr.add(Restrictions.eq("ncTransactSn", anNcTransactSn));
+        cr.add(Restrictions.eq("businessUnit", aBusinessUnit));
+        NcSerialCls record = (NcSerialCls)cr.uniqueResult();
+        return record;
+    }
 
     public List<NcSerialDisp> getNcSerialDispList(long ncsn, String aBusinessUnit) {
         Session session = sessionFactory.getCurrentSession();
@@ -1109,6 +1147,8 @@ public class NonconformanceDAO extends BaseDAO {
         Transaction tx = session.beginTransaction();
         tx.setTimeout(10000);
 
+        System.out.println("GOT NCSN: " + traceableElement.getNcsn() + " LETTER: " + traceableElement.getNcLetter() + " LINE NUMBER: " + traceableElement.getLineNumber() + " BUSINESS UNIT: " + traceableElement.getBusinessUnit());
+        
         try {
             if(isNewRecord) {
                 session.save(traceableElement);
@@ -2146,7 +2186,7 @@ public class NonconformanceDAO extends BaseDAO {
             List<NcSerialMaster> ncSerialMasters = (List<NcSerialMaster>)cr.list();
             for(NcSerialMaster ncSerialMaster : ncSerialMasters) {
                 boolean isFromHost = false;
-                boolean found = false;
+//                boolean found = false;
                 if("IP".equals(ncSerialMaster.getModLinkFrom())) {
                     cr = session.createCriteria(IpTransact.class);
                     cr.add(Restrictions.eq("serialNum", ncSerialMaster.getSn()));
@@ -2161,7 +2201,7 @@ public class NonconformanceDAO extends BaseDAO {
                         if(ipRecord != null) {
                             isFromHost = "T".equals(ipRecord.getSerializedFrmHst());
                         }
-                        found = true;
+//                        found = true;
                     }
                 } else if("RI".equals(ncSerialMaster.getModLinkFrom())) {
                     cr = session.createCriteria(RiTransact.class);
@@ -2177,28 +2217,26 @@ public class NonconformanceDAO extends BaseDAO {
                         if(riRecord != null) {
                             isFromHost = isFromHost || "T".equals(riRecord.getFromHost());
                         }
-                        found = true;
+//                        found = true;
                     }
                 }
-                cr = session.createCriteria(SnTransHist.class);
-                cr.add(Restrictions.eq("serialnum", ncSerialMaster.getSn()));
-                cr.add(Restrictions.eq("ncsn", ncsn));
-                cr.add(Restrictions.in("businessUnit", businessUnitList));
-                SnTransHist snTransHist = (SnTransHist)cr.uniqueResult();
-                if(snTransHist != null) {
-                    found = true;
-                }
-                if(found) {
-                    NcKeyDataDTO keyData = new NcKeyDataDTO();
-                    keyData.setFromHost(isFromHost);
-                    keyData.setNcsn(ncsn);
-                    keyData.setSerialNum(ncSerialMaster.getSn());
-                    keyData.setDateCode(ncSerialMaster.getDateCode());
-                    keyData.setHeatCode(ncSerialMaster.getHeatCode());
-                    keyData.setLotCode(ncSerialMaster.getLotCode());
-                    keyData.setTraceCode(ncSerialMaster.getTraceCode());
-                    response.add(keyData);
-                }
+//                cr = session.createCriteria(SnTransHist.class);
+//                cr.add(Restrictions.eq("serialnum", ncSerialMaster.getSn()));
+//                cr.add(Restrictions.eq("ncsn", ncsn));
+//                cr.add(Restrictions.in("businessUnit", businessUnitList));
+//                SnTransHist snTransHist = (SnTransHist)cr.uniqueResult();
+//                if(snTransHist != null) {
+//                    found = true;
+//                }
+                NcKeyDataDTO keyData = new NcKeyDataDTO();
+                keyData.setFromHost(isFromHost);
+                keyData.setNcsn(ncsn);
+                keyData.setSerialNum(ncSerialMaster.getSn());
+                keyData.setDateCode(ncSerialMaster.getDateCode());
+                keyData.setHeatCode(ncSerialMaster.getHeatCode());
+                keyData.setLotCode(ncSerialMaster.getLotCode());
+                keyData.setTraceCode(ncSerialMaster.getTraceCode());
+                response.add(keyData);
             }
             tx.commit();
             session.close();
@@ -2427,4 +2465,651 @@ public class NonconformanceDAO extends BaseDAO {
             throw e;
         }
     }
+
+    public List<Nonconform> getOpenNcOverToDate(NCDailyActivityLogRequestDTO request, Date fromDate) {
+        Session session = sessionFactory.getCurrentSession();
+
+        Criteria cr = session.createCriteria(Nonconform.class);
+
+        cr.add(Restrictions.eq("businessUnit", request.getBusinessUnit()));
+        cr.add(Restrictions.ne("ncStatus", "VD"));
+        cr.add(Restrictions.lt("ncDateCreat", fromDate));
+        cr.add(Restrictions.in("ncType", request.getSelectedNcType()));
+
+        if (!StringHelper.isNullorEmpty(request.getNcLocation())) {
+            if (request.getNcLocation().contains("%") || request.getNcLocation().contains("_")) {
+                cr.add(Restrictions.like("ncLocation", request.getNcLocation()));
+            } else {
+                cr.add(Restrictions.eq("ncLocation", request.getNcLocation()));
+            }
+        }
+        if (!StringHelper.isNullorEmpty(request.getNcPn())) {
+            if (request.getNcPn().contains("%") || request.getNcPn().contains("_")) {
+                cr.add(Restrictions.like("ncPn", request.getNcPn()));
+            } else {
+                cr.add(Restrictions.eq("ncPn", request.getNcPn()));
+            }
+        }
+        if (!StringHelper.isNullorEmpty(request.getNcProgramcode())) {
+            if (request.getNcProgramcode().contains("%") || request.getNcProgramcode().contains("_")) {
+                cr.add(Restrictions.like("ncProgramcode", request.getNcProgramcode()));
+            } else {
+                cr.add(Restrictions.eq("ncProgramcode", request.getNcProgramcode()));
+            }
+        }
+        if (!StringHelper.isNullorEmpty(request.getNcFactoryCode())) {
+            if (request.getNcFactoryCode().contains("%") || request.getNcFactoryCode().contains("_")) {
+                cr.add(Restrictions.like("ncFactoryCode", request.getNcFactoryCode()));
+            } else {
+                cr.add(Restrictions.eq("ncFactoryCode", request.getNcFactoryCode()));
+            }
+        }
+        if (!StringHelper.isNullorEmpty(request.getNcProject())) {
+            if (request.getNcProject().contains("%") || request.getNcProject().contains("_")) {
+                cr.add(Restrictions.like("ncProject", request.getNcProject()));
+            } else {
+                cr.add(Restrictions.eq("ncProject", request.getNcProject()));
+            }
+        }
+        if (!StringHelper.isNullorEmpty(request.getNcContract())) {
+            if (request.getNcContract().contains("%") || request.getNcContract().contains("_")) {
+                cr.add(Restrictions.like("ncContract", request.getNcContract()));
+            } else {
+                cr.add(Restrictions.eq("ncContract", request.getNcContract()));
+            }
+        }
+        if (!StringHelper.isNullorEmpty(request.getNcWhoResp())) {
+            if (request.getNcWhoResp().contains("%") || request.getNcWhoResp().contains("_")) {
+                cr.add(Restrictions.like("ncWhoResp", request.getNcWhoResp()));
+            } else {
+                cr.add(Restrictions.eq("ncWhoResp", request.getNcWhoResp()));
+            }
+        }
+
+        List<Nonconform> nonconform = cr.list();
+
+        return nonconform;
+    }
+
+    public List<NcParetoDTO> ncParetoGroupList(NcParetoRequestDTO req, String groupTable, String groupDesc, String joinNc, String joinGroup, List<String> businessUnitList){
+        List<NcParetoDTO> response = new ArrayList<>();
+        Session session = sessionFactory.getCurrentSession();
+        StringBuilder sb = new StringBuilder( 2048 );
+        
+        sb.append(" SELECT DISTINCT " + joinNc + " as groupRow, COUNT( DISTINCT nc.NCSN ) as groupCount, de." + groupDesc + " as description \n"
+                + " FROM NONCONFORM as nc \n"
+                + " LEFT JOIN NCLINE_D as lnd ON nc.BUSINESS_UNIT = lnd.BUSINESS_UNIT and nc.NCSN = lnd.NCSN \n" 
+                + " LEFT JOIN NCLINE as ln ON nc.BUSINESS_UNIT = ln.BUSINESS_UNIT and nc.NCSN = ln.NCSN \n" 
+                + " LEFT JOIN " + groupTable + " as de ON nc.BUSINESS_UNIT = de.BUSINESS_UNIT and " + joinNc + " = de." + joinGroup + " \n" 
+                + " WHERE nc.BUSINESS_UNIT in :businessUnitList \n" 
+                + " and nc.NC_TYPE in :ncType \n"
+                + " and nc.NC_STATUS in :ncStatus \n");
+        
+        //allow blank groups 
+        if(req.isShowBlank()== false){
+            sb.append("and " + joinNc + " IS NOT NULL \n");
+        }
+ 
+        //add in query fields for nonconform table
+        sb.append(ncParetoNonconformSelectSql(req));
+        
+        //add in query fields for line items  
+        sb.append(ncParetoNclineSelectSql(req));
+        
+        //add in query fields for lineD items
+        sb.append(ncParetoNclineDSelectSql(req));
+        
+        sb.append(" GROUP BY " + joinNc + ", de." + groupDesc + " \n" 
+                + " HAVING COUNT( * ) > :minPareto \n" 
+                + " ORDER BY groupCount DESC \n" );
+
+        NativeQuery query = session.createNativeQuery( sb.toString() );
+        query.setParameterList("businessUnitList", businessUnitList);
+        query.setParameterList("ncStatus", req.getNcStatus());
+        query.setParameterList("ncType", req.getNcType());
+        query.setParameter("minPareto", req.getMinPareto());
+        List<Object[]> qlist = query.list();
+        
+        for ( Object item[] : qlist ) {
+            NcParetoDTO dto = new NcParetoDTO();
+            dto.setHeaderValue2((String) item[0] );
+            dto.setHeaderValue1(((Number) item[1]).longValue());
+            dto.setHeaderValue3((String) item[2] );
+            response.add( dto );
+        }
+        
+        return response;
+    }
+    
+    public List<NcParetoListDTO> ncParetoNonconformList(NcParetoRequestDTO req, String group, String groupTable, String groupDesc, String joinNc, String joinGroup, List<String> businessUnitList){
+        List<NcParetoListDTO> response = new ArrayList<>();
+        Session session = sessionFactory.getCurrentSession();
+        StringBuilder sb = new StringBuilder( 2048 );
+
+        sb.append(" SELECT DISTINCT nc.NCNUMBER, nc.NC_STATUS, nc.NC_DATE_CREAT, nc.NC_SUMMARY, nc.NCSN \n"
+                + " FROM NONCONFORM as nc \n"
+                + " LEFT JOIN NCLINE_D as lnd ON nc.BUSINESS_UNIT = lnd.BUSINESS_UNIT and nc.NCSN = lnd.NCSN \n" 
+                + " LEFT JOIN NCLINE as ln ON nc.BUSINESS_UNIT = ln.BUSINESS_UNIT and nc.NCSN = ln.NCSN \n" 
+                + " LEFT JOIN " + groupTable + " as de ON nc.BUSINESS_UNIT = de.BUSINESS_UNIT and " + joinNc + " = de." + joinGroup + " \n"
+                + " WHERE nc.BUSINESS_UNIT in :businessUnitList \n" 
+                + " and nc.NC_TYPE in :ncType \n"
+                + " and nc.NC_STATUS in :ncStatus \n");
+        if(group != null){
+           sb.append(" and " + joinNc + " = :group \n" );
+        } else {
+            sb.append(" and " + joinNc + " IS NULL \n" );
+        }
+                
+        
+        //add in query fields for nonconform table
+        sb.append(ncParetoNonconformSelectSql(req));
+        
+        //add in query fields for line items  
+        sb.append(ncParetoNclineSelectSql(req));
+        
+        //add in query fields for lineD items
+        sb.append(ncParetoNclineDSelectSql(req));
+                
+
+        NativeQuery query = session.createNativeQuery( sb.toString() );
+        query.setParameterList("businessUnitList", businessUnitList);
+        query.setParameterList("ncStatus", req.getNcStatus());
+        query.setParameterList("ncType", req.getNcType());
+        if(group != null){
+            query.setParameter("group", group);
+        }
+        List<Object[]> qlist = query.list();
+        
+        for ( Object item[] : qlist ) {
+            NcParetoListDTO dto = new NcParetoListDTO();
+            dto.setNcnumber((String) item[0] );
+            dto.setNcStatus((String) item[1] );
+            dto.setNcDateCreat((Date) item[2] );
+            dto.setNcSummary((String) item[3] );
+            dto.setNcsn(((Number) item[4]).longValue());
+            response.add( dto );
+        }
+        
+        return response;
+    }
+    
+    public List<NclineD> ncParetoLineDList(Long ncsn, List<String> businessUnitList){
+        List<NclineD> response = new ArrayList<>();
+        Session session = sessionFactory.getCurrentSession();
+        StringBuilder sb = new StringBuilder( 2048 );
+
+        sb.append(" SELECT lineD.NC_LETTER, lineD.LINE_NUMBER, lineD.LINE_QTY, lineD.CAUSE_CODE, lineD.DISPOSITION, lineD.LOGINID \n"
+                + " FROM NCLINE_D as lineD \n"
+                + " LEFT JOIN NCLINE as line ON line.NCSN = lineD.NCSN and line.NC_LETTER = lineD.NC_LETTER and line.BUSINESS_UNIT = lineD.BUSINESS_UNIT \n" 
+                + " WHERE lineD.BUSINESS_UNIT in :businessUnitList \n"
+                + " and lineD.NCSN = :ncsn \n" );
+                
+        NativeQuery query = session.createNativeQuery( sb.toString() );
+        query.setParameterList("businessUnitList", businessUnitList);
+        query.setParameter("ncsn", ncsn);
+        List<Object[]> qlist = query.list();
+        
+        for ( Object item[] : qlist ) {
+            NclineD dto = new NclineD();
+            dto.setNcLetter((String) item[0] );
+            dto.setLineNumber(((Number) item[1]).longValue());
+            dto.setLineQty((BigDecimal) item[2] );
+            dto.setCauseCode((String) item[3] );
+            dto.setDisposition((String) item[4] );
+            dto.setLoginid((String) item[5] );
+            response.add( dto );
+        }
+        
+        return response;
+    }
+    
+    public List<NcParetoCountDTO> ncParetoCountList(NcParetoRequestDTO req, String groupTable, String groupDesc, String joinNc, String joinGroup, List<String> businessUnitList){
+        List<NcParetoCountDTO> response = new ArrayList<>();
+        Session session = sessionFactory.getCurrentSession();
+        StringBuilder sb = new StringBuilder( 2048 );
+        //Quantity Nonconforming 
+        if(req.getParetoOption().equals("Q")){
+            if(req.getGroupBy().equals("causeCode") || req.getGroupBy().equals("dispositionCode")){
+                sb.append(" SELECT DISTINCT " + joinNc + " as groupRow, sum( lnd.LINE_QTY ) as qtySum, de." + groupDesc + " as description \n"
+                    + " FROM NONCONFORM as nc \n");
+                sb.append(" LEFT JOIN NCLINE_D as lnd ON nc.BUSINESS_UNIT = lnd.BUSINESS_UNIT and nc.NCSN = lnd.NCSN \n");
+                sb.append(" LEFT JOIN " + groupTable + " as de ON nc.BUSINESS_UNIT = de.BUSINESS_UNIT and " + joinNc + " = de." + joinGroup + " \n" 
+                    + " WHERE nc.BUSINESS_UNIT in :businessUnitList \n" 
+                    + " and nc.NC_TYPE in :ncType \n"
+                    + " and nc.NC_STATUS in :ncStatus \n");
+                
+                //get in query fields for lineD items 
+                sb.append(ncParetoNclineDSelectSql(req));
+                
+                //get in query fields for line items 
+                StringBuilder lineString = ncParetoNclineSelectSql(req);
+                
+                if(!StringHelper.isNullorEmpty(lineString.toString())){
+
+                    //check for avalibale ncsn if line items exist
+                    sb.append(" AND  (nc.NCSN IN ( SELECT ln.NCSN  from NCLINE as ln where 1=1 \n"
+                        + " and ln.BUSINESS_UNIT = :businessUnitList \n");
+
+                    //add in query fields for line items  
+                    sb.append(lineString);
+
+                    sb.append(" )) ");
+                    
+                }
+ 
+            }
+            else if(req.getGroupBy().equals("defectCode") || req.getGroupBy().equals("defectLocation") ){   
+                sb.append(" SELECT DISTINCT " + joinNc + " as groupRow, sum( ln.LINE_QTY ) as qtySum, de." + groupDesc + " as description \n"
+                    + " FROM NONCONFORM as nc \n");
+                sb.append(" LEFT JOIN NCLINE as ln ON nc.BUSINESS_UNIT = ln.BUSINESS_UNIT and nc.NCSN = ln.NCSN \n");
+                sb.append(" LEFT JOIN " + groupTable + " as de ON nc.BUSINESS_UNIT = de.BUSINESS_UNIT and " + joinNc + " = de." + joinGroup + " \n" 
+                    + " WHERE nc.BUSINESS_UNIT in :businessUnitList \n" 
+                    + " and nc.NC_TYPE in :ncType \n"
+                    + " and nc.NC_STATUS in :ncStatus \n");
+                
+                //get in query fields for line items 
+                sb.append(ncParetoNclineSelectSql(req));
+                
+                //get in query fields for lineD items 
+                StringBuilder lineDString = ncParetoNclineDSelectSql(req);
+                
+                if(!StringHelper.isNullorEmpty(lineDString.toString())){
+
+                    //check for avalibale ncsn if lineD items exist
+                    sb.append(" AND  (nc.NCSN IN ( SELECT lnd.NCSN  from NCLINE_D as lnd where 1=1 \n"
+                        + " and lnd.BUSINESS_UNIT = :businessUnitList \n");
+
+                    //add in query fields for line items  
+                    sb.append(lineDString);
+
+                    sb.append(" )) ");
+                    
+                }
+
+            }
+            else{
+                sb.append(" SELECT DISTINCT " + joinNc + " as groupRow, sum( nc.NC_QTY_NC ) as qtySum, de." + groupDesc + " as description \n"
+                    + " FROM NONCONFORM as nc \n");
+                sb.append(" LEFT JOIN " + groupTable + " as de ON nc.BUSINESS_UNIT = de.BUSINESS_UNIT and " + joinNc + " = de." + joinGroup + " \n" 
+                    + " WHERE nc.BUSINESS_UNIT in :businessUnitList \n" 
+                    + " and nc.NC_TYPE in :ncType \n"
+                    + " and nc.NC_STATUS in :ncStatus \n");
+                
+                //get in query fields for line items 
+                StringBuilder lineString = ncParetoNclineSelectSql(req);
+                
+                if(!StringHelper.isNullorEmpty(lineString.toString())){
+
+                    //check for avalibale ncsn if line items exist
+                    sb.append(" AND  (nc.NCSN IN ( SELECT ln.NCSN  from NCLINE as ln where 1=1 \n"
+                        + " and ln.BUSINESS_UNIT = :businessUnitList \n");
+
+                    //add in query fields for line items  
+                    sb.append(lineString);
+
+                    sb.append(" )) ");
+                    
+                }
+                
+                //get in query fields for lineD items 
+                StringBuilder lineDString = ncParetoNclineDSelectSql(req);
+                
+                if(!StringHelper.isNullorEmpty(lineDString.toString())){
+
+                    //check for avalibale ncsn if lineD items exist
+                    sb.append(" AND  (nc.NCSN IN ( SELECT lnd.NCSN  from NCLINE_D as lnd where 1=1 \n"
+                        + " and lnd.BUSINESS_UNIT = :businessUnitList \n");
+
+                    //add in query fields for line items  
+                    sb.append(lineDString);
+
+                    sb.append(" )) ");
+                    
+                }
+
+            }
+        } else if (req.getParetoOption().equals("D")){
+            if(req.getGroupBy().equals("causeCode") || req.getGroupBy().equals("dispositionCode")){
+                sb.append(" SELECT DISTINCT " + joinNc + " as groupRow, sum( ln.DEFECT_QTY / ln.LINE_QTY * lnd.LINE_QTY ) as qtySum, de." + groupDesc + " as description \n"
+                    + " FROM NONCONFORM as nc \n");
+                sb.append(" LEFT JOIN NCLINE_D as lnd ON nc.BUSINESS_UNIT = lnd.BUSINESS_UNIT and nc.NCSN = lnd.NCSN \n");
+                sb.append(" LEFT JOIN NCLINE as ln ON nc.BUSINESS_UNIT = ln.BUSINESS_UNIT and nc.NCSN = ln.NCSN \n");
+                sb.append(" LEFT JOIN " + groupTable + " as de ON nc.BUSINESS_UNIT = de.BUSINESS_UNIT and " + joinNc + " = de." + joinGroup + " \n" 
+                    + " WHERE nc.BUSINESS_UNIT in :businessUnitList \n" 
+                    + " and nc.NC_TYPE in :ncType \n"
+                    + " and nc.NC_STATUS in :ncStatus \n"
+                    + " and ln.DEFECT_QTY > 0 and ln.LINE_QTY > 0 and lnd.LINE_QTY > 0 \n");
+                
+                //get in query fields for line items 
+                sb.append(ncParetoNclineSelectSql(req));
+                
+                //get in query fields for lineD items 
+                sb.append(ncParetoNclineDSelectSql(req));
+                
+            }
+            else{   
+                sb.append(" SELECT DISTINCT " + joinNc + " as groupRow, sum( ln.DEFECT_QTY ) as qtySum, de." + groupDesc + " as description \n"
+                    + " FROM NONCONFORM as nc \n");
+                sb.append(" LEFT JOIN NCLINE as ln ON nc.BUSINESS_UNIT = ln.BUSINESS_UNIT and nc.NCSN = ln.NCSN \n");
+                sb.append(" LEFT JOIN " + groupTable + " as de ON nc.BUSINESS_UNIT = de.BUSINESS_UNIT and " + joinNc + " = de." + joinGroup + " \n" 
+                    + " WHERE nc.BUSINESS_UNIT in :businessUnitList \n" 
+                    + " and nc.NC_TYPE in :ncType \n"
+                    + " and nc.NC_STATUS in :ncStatus \n");
+                
+                //get in query fields for line items 
+                sb.append(ncParetoNclineSelectSql(req));
+                
+                //get in query fields for lineD items 
+                StringBuilder lineDString = ncParetoNclineDSelectSql(req);
+                
+                if(!StringHelper.isNullorEmpty(lineDString.toString())){
+
+                    //check for avalibale ncsn if lineD items exist
+                    sb.append(" AND  (nc.NCSN IN ( SELECT lnd.NCSN  from NCLINE_D as lnd where 1=1 \n"
+                        + " and lnd.BUSINESS_UNIT = :businessUnitList \n");
+
+                    //add in query fields for line items  
+                    sb.append(lineDString);
+
+                    sb.append(" )) ");
+                    
+                }                
+            }
+        } else if(req.getParetoOption().equals("C")){
+            sb.append(" SELECT DISTINCT " + joinNc + " as groupRow, sum( lnd.COST_OF_QUALITY ) as qtySum, de." + groupDesc + " as description \n"
+                + " FROM NONCONFORM as nc \n");
+            sb.append(" LEFT JOIN NCLINE_D as lnd ON nc.BUSINESS_UNIT = lnd.BUSINESS_UNIT and nc.NCSN = lnd.NCSN \n");
+            sb.append(" LEFT JOIN " + groupTable + " as de ON nc.BUSINESS_UNIT = de.BUSINESS_UNIT and " + joinNc + " = de." + joinGroup + " \n" 
+                + " WHERE nc.BUSINESS_UNIT in :businessUnitList \n" 
+                + " and nc.NC_TYPE in :ncType \n"
+                + " and nc.NC_STATUS in :ncStatus \n");
+
+            //get in query fields for lineD items 
+            sb.append(ncParetoNclineDSelectSql(req));
+
+            //get in query fields for line items 
+            StringBuilder lineString = ncParetoNclineSelectSql(req);
+
+            if(!StringHelper.isNullorEmpty(lineString.toString())){
+
+                //check for avalibale ncsn if line items exist
+                sb.append(" AND  (nc.NCSN IN ( SELECT ln.NCSN  from NCLINE as ln where 1=1 \n"
+                    + " and ln.BUSINESS_UNIT = :businessUnitList \n");
+
+                //add in query fields for line items  
+                sb.append(lineString);
+
+                sb.append(" )) ");
+
+            }
+        }
+
+        sb.append("and " + joinNc + " != '' \n");
+        
+        //allow blank groups 
+        if(req.isShowBlank()== false){
+            sb.append("and " + joinNc + " IS NOT NULL \n");
+        }
+
+        //add in query fields for nonconform table
+        sb.append(ncParetoNonconformSelectSql(req));
+
+        sb.append(" GROUP BY " + joinNc + ", de." + groupDesc + " \n" 
+            + " HAVING sum( " + ncParetoCountColumn(req) + " ) > :minPareto \n" 
+            + " ORDER BY qtySum DESC \n" );
+
+        NativeQuery query = session.createNativeQuery( sb.toString() );
+        query.setParameterList("businessUnitList", businessUnitList);
+        query.setParameterList("ncStatus", req.getNcStatus());
+        query.setParameterList("ncType", req.getNcType());
+        query.setParameter("minPareto", req.getMinPareto());
+        List<Object[]> qlist = query.list();
+        
+        for ( Object item[] : qlist ) {
+            NcParetoCountDTO dto = new NcParetoCountDTO();
+            dto.setGroup((String) item[0] );
+            dto.setQtySum(((Number) item[1]).longValue() );
+            dto.setGroupDesc((String) item[2] );
+            response.add(dto);
+        }
+        
+        return response;
+    }
+    
+    private String ncParetoCountColumn(NcParetoRequestDTO req){
+        String column = new String();
+        if(req.getParetoOption().equals("Q")){
+            if(req.getGroupBy().equals("causeCode") || req.getGroupBy().equals("dispositionCode") ){
+                column = "lnd.LINE_QTY";
+            } else if(req.getGroupBy().equals("defectCode") || req.getGroupBy().equals("defectLocation") ){
+                column = "ln.LINE_QTY";
+            } else{
+                column = "nc.NC_QTY_NC";
+            }
+        }
+        if(req.getParetoOption().equals("D")){
+            if(req.getGroupBy().equals("causeCode") || req.getGroupBy().equals("dispositionCode") ){
+                column = "ln.DEFECT_QTY / ln.LINE_QTY * lnd.LINE_QTY";
+            } else{
+                column = "ln.DEFECT_QTY";
+            }
+        }
+        if(req.getParetoOption().equals("C")){
+            column = "lnd.COST_OF_QUALITY"; 
+        }
+        return column;
+    }
+    
+    private StringBuilder ncParetoNonconformSelectSql(NcParetoRequestDTO req){
+        StringBuilder sb = new StringBuilder( 2048 );
+        if(!StringHelper.isNullorEmpty(req.getDateTo())){
+            sb.append(" and nc.NC_DATE_CREAT < '" + req.getDateTo() + "' \n");
+        }
+        if(!StringHelper.isNullorEmpty(req.getDateFrom())){
+            sb.append(" and nc.NC_DATE_CREAT > '" + req.getDateFrom() + "' \n");
+        }
+        
+        if(!StringHelper.isNullorEmpty(req.getNcPn())) {
+            if(req.getNcPn().contains("%") || req.getNcPn().contains("_")) {
+               sb.append(" and nc.NC_PN Like " + req.getNcPn() + " \n"); 
+            } else {
+               sb.append(" and nc.NC_PN = '" + req.getNcPn() + "' \n");
+            }
+        }
+        if(!StringHelper.isNullorEmpty(req.getNcNumber())) {
+            if(req.getNcNumber().contains("%") || req.getNcNumber().contains("_")) {
+               sb.append(" and nc.NCNUMBER Like " + req.getNcNumber() + " \n"); 
+            } else {
+               sb.append(" and nc.NCNUMBER = '" + req.getNcNumber() + "' \n");
+            }
+        }
+        if(!StringHelper.isNullorEmpty(req.getNcCommodity())) {
+            if(req.getNcCommodity().contains("%") || req.getNcCommodity().contains("_")) {
+               sb.append(" and nc.NC_COMMODITY Like " + req.getNcCommodity() + " \n"); 
+            } else {
+               sb.append(" and nc.NC_COMMODITY = '" + req.getNcCommodity() + "' \n");
+            }
+        }
+        if(!StringHelper.isNullorEmpty(req.getNcLocation())) {
+            if(req.getNcLocation().contains("%") || req.getNcLocation().contains("_")) {
+               sb.append(" and nc.NC_LOCATION Like " + req.getNcLocation() + " \n"); 
+            } else {
+               sb.append(" and nc.NC_LOCATION = '" + req.getNcLocation() + "' \n");
+            }
+        }
+        if(!StringHelper.isNullorEmpty(req.getWhoModified())) {
+            if(req.getWhoModified().contains("%") || req.getWhoModified().contains("_")) {
+               sb.append(" and nc.WHO_MODIFIED Like " + req.getWhoModified() + " \n"); 
+            } else {
+               sb.append(" and nc.WHO_MODIFIED = '" + req.getWhoModified() + "' \n");
+            }
+        }
+        if(!StringHelper.isNullorEmpty(req.getNcDeptResp())) {
+            if(req.getNcDeptResp().contains("%") || req.getNcDeptResp().contains("_")) {
+               sb.append(" and nc.NC_DEPT_RESP Like " + req.getNcDeptResp() + " \n"); 
+            } else {
+               sb.append(" and nc.NC_DEPT_RESP = '" + req.getNcDeptResp() + "' \n");
+            }
+        }
+        if(!StringHelper.isNullorEmpty(req.getNcPo())) {
+            if(req.getNcPo().contains("%") || req.getNcPo().contains("_")) {
+               sb.append(" and nc.NC_PO Like " + req.getNcPo() + " \n"); 
+            } else {
+               sb.append(" and nc.NC_PO = '" + req.getNcPo() + "' \n");
+            }
+        }
+        if(!StringHelper.isNullorEmpty(req.getNcSupplier())) {
+            if(req.getNcSupplier().contains("%") || req.getNcSupplier().contains("_")) {
+               sb.append(" and nc.NC_SUPPLIER Like " + req.getNcSupplier() + " \n"); 
+            } else {
+               sb.append(" and nc.NC_SUPPLIER = '" + req.getNcSupplier() + "' \n");
+            }
+        }
+        if(!StringHelper.isNullorEmpty(req.getNcFactoryCode())) {
+            if(req.getNcFactoryCode().contains("%") || req.getNcFactoryCode().contains("_")) {
+               sb.append(" and nc.NC_FACTORY_CODE Like " + req.getNcFactoryCode() + " \n"); 
+            } else {
+               sb.append(" and nc.NC_FACTORY_CODE = '" + req.getNcFactoryCode() + "' \n");
+            }
+        }
+        if(!StringHelper.isNullorEmpty(req.getCustomerNumber())) {
+            if(req.getCustomerNumber().contains("%") || req.getCustomerNumber().contains("_")) {
+               sb.append(" and nc.CUSTOMER_NUMBER Like " + req.getCustomerNumber() + " \n"); 
+            } else {
+               sb.append(" and nc.CUSTOMER_NUMBER = '" + req.getCustomerNumber() + "' \n");
+            }
+        }
+        if(!StringHelper.isNullorEmpty(req.getOperationCode())) {
+            if(req.getOperationCode().contains("%") || req.getOperationCode().contains("_")) {
+               sb.append(" and nc.OPERATION_CODE Like " + req.getOperationCode() + " \n"); 
+            } else {
+               sb.append(" and nc.OPERATION_CODE = '" + req.getOperationCode() + "' \n");
+            }
+        }
+        if(!StringHelper.isNullorEmpty(req.getNcContract())) {
+            if(req.getNcContract().contains("%") || req.getNcContract().contains("_")) {
+               sb.append(" and nc.NC_CONTRACT Like " + req.getNcContract() + " \n"); 
+            } else {
+               sb.append(" and nc.NC_CONTRACT = '" + req.getNcContract() + "' \n");
+            }
+        }
+        if(!StringHelper.isNullorEmpty(req.getNcProject())) {
+            if(req.getNcProject().contains("%") || req.getNcProject().contains("_")) {
+               sb.append(" and nc.NC_PROJECT Like " + req.getNcProject() + " \n"); 
+            } else {
+               sb.append(" and nc.NC_PROJECT = '" + req.getNcProject() + "' \n");
+            }
+        }
+        if(!StringHelper.isNullorEmpty(req.getNcPriority())) {
+            if(req.getNcPriority().contains("%") || req.getNcPriority().contains("_")) {
+               sb.append(" and nc.NC_PRIORITY Like " + req.getNcPriority() + " \n"); 
+            } else {
+               sb.append(" and nc.NC_PRIORITY = '" + req.getNcPriority() + "' \n");
+            }
+        }
+        if(!StringHelper.isNullorEmpty(req.getNcProgramcode())) {
+            if(req.getNcProgramcode().contains("%") || req.getNcProgramcode().contains("_")) {
+               sb.append(" and nc.NC_PROGRAMCODE Like " + req.getNcProgramcode() + " \n"); 
+            } else {
+               sb.append(" and nc.NC_PROGRAMCODE = '" + req.getNcProgramcode() + "' \n");
+            }
+        }
+        if(!StringHelper.isNullorEmpty(req.getWorkOrder())) {
+            if(req.getWorkOrder().contains("%") || req.getWorkOrder().contains("_")) {
+               sb.append(" and nc.WORK_ORDER Like " + req.getWorkOrder() + " \n"); 
+            } else {
+               sb.append(" and nc.WORK_ORDER = '" + req.getWorkOrder() + "' \n");
+            }
+        }
+        if(!StringHelper.isNullorEmpty(req.getProcessCode())) {
+            if(req.getProcessCode().contains("%") || req.getProcessCode().contains("_")) {
+               sb.append(" and nc.PROCESS_CODE Like " + req.getProcessCode() + " \n"); 
+            } else {
+               sb.append(" and nc.PROCESS_CODE = '" + req.getProcessCode() + "' \n");
+            }
+        }
+        return sb;
+    }
+    
+    private StringBuilder ncParetoNclineSelectSql(NcParetoRequestDTO req){
+        StringBuilder sb = new StringBuilder( 2048 );
+        if(!StringHelper.isNullorEmpty(req.getLineDefectCode())) {
+            if(req.getLineDefectCode().contains("%") || req.getLineDefectCode().contains("_")) {
+               sb.append(" and ln.DEFECT_CODE Like " + req.getLineDefectCode() + " \n"); 
+            } else {
+               sb.append(" and ln.DEFECT_CODE = '" + req.getLineDefectCode() + "' \n");
+            }
+        }
+        if(!StringHelper.isNullorEmpty(req.getLineDefectLocation())) {
+            if(req.getLineDefectLocation().contains("%") || req.getLineDefectLocation().contains("_")) {
+               sb.append(" and ln.DEFECT_LOCATION Like " + req.getLineDefectLocation() + " \n"); 
+            } else {
+               sb.append(" and ln.DEFECT_LOCATION = '" + req.getLineDefectLocation() + "' \n");
+            }
+        }
+        if(!StringHelper.isNullorEmpty(req.getLineDispositionCode())) {
+            if(req.getLineDispositionCode().contains("%") || req.getLineDispositionCode().contains("_")) {
+               sb.append(" and ln.DISPOSITION Like " + req.getLineDispositionCode() + " \n"); 
+            } else {
+               sb.append(" and ln.DISPOSITION = '" + req.getLineDispositionCode() + "' \n");
+            }
+        }
+        if(!StringHelper.isNullorEmpty(req.getLineCauseCode())) {
+            if(req.getLineCauseCode().contains("%") || req.getLineCauseCode().contains("_")) {
+               sb.append(" and ln.CAUSE_CODE Like " + req.getLineCauseCode() + " \n"); 
+            } else {
+               sb.append(" and ln.CAUSE_CODE = '" + req.getLineCauseCode() + "' \n");
+            }
+        }
+        if(!StringHelper.isNullorEmpty(req.getLineComplaintCode())) {
+            if(req.getLineComplaintCode().contains("%") || req.getLineComplaintCode().contains("_")) {
+               sb.append(" and ln.COMPLAINT_CODE Like " + req.getLineComplaintCode() + " \n"); 
+            } else {
+               sb.append(" and ln.COMPLAINT_CODE = '" + req.getLineComplaintCode() + "' \n");
+            }
+        }
+        if(!StringHelper.isNullorEmpty(req.getLineProcessCode())) {
+            if(req.getLineProcessCode().contains("%") || req.getLineProcessCode().contains("_")) {
+               sb.append(" and ln.PROCESS_CODE Like " + req.getLineProcessCode() + " \n"); 
+            } else {
+               sb.append(" and ln.PROCESS_CODE = '" + req.getLineProcessCode() + "' \n");
+            }
+        }
+        if(!StringHelper.isNullorEmpty(req.getLineSubassy())) {
+            if(req.getLineSubassy().contains("%") || req.getLineSubassy().contains("_")) {
+               sb.append(" and ln.DISP_PN Like " + req.getLineSubassy() + " \n"); 
+            } else {
+               sb.append(" and ln.DISP_PN = '" + req.getLineSubassy() + "' \n");
+            }
+        }
+        return sb;
+    }
+    
+        
+    private StringBuilder ncParetoNclineDSelectSql(NcParetoRequestDTO req){
+        StringBuilder sb = new StringBuilder( 2048 );
+        if(!StringHelper.isNullorEmpty(req.getLineDispositionCode())) {
+            if(req.getLineDispositionCode().contains("%") || req.getLineDispositionCode().contains("_")) {
+               sb.append(" and lnd.DISPOSITION Like " + req.getLineDispositionCode() + " \n"); 
+            } else {
+               sb.append(" and lnd.DISPOSITION = '" + req.getLineDispositionCode() + "' \n");
+            }
+        }
+        if(!StringHelper.isNullorEmpty(req.getLineCauseCode())) {
+            if(req.getLineCauseCode().contains("%") || req.getLineCauseCode().contains("_")) {
+               sb.append(" and lnd.CAUSE_CODE Like " + req.getLineCauseCode() + " \n"); 
+            } else {
+               sb.append(" and lnd.CAUSE_CODE = '" + req.getLineCauseCode() + "' \n");
+            }
+        }
+        if(!StringHelper.isNullorEmpty(req.getLineSubassy())) {
+            if(req.getLineSubassy().contains("%") || req.getLineSubassy().contains("_")) {
+               sb.append(" and lnd.DISP_PN Like " + req.getLineSubassy() + " \n"); 
+            } else {
+               sb.append(" and lnd.DISP_PN = '" + req.getLineSubassy() + "' \n");
+            }
+        }
+        return sb;
+    }
+
 }

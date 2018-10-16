@@ -1,12 +1,19 @@
-// LINT_TAG E0B6DC9F14E318588562B70D9A42BBAD68FD6ABDF53BF7AB08D01A325D2EE9F8
+// LINT_TAG 9D86108F9F1C33E044BFD3DBC2B6D1448385ABC12F5AB07C31BDBB68704E2368
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.RecordLockingDAO;
+import com.tiptech.tipqadatamodel.domain.GLockFile;
+import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqaservices.dto.RecordLockQueryRequestDTO;
 import com.tiptech.tipqaservices.dto.RecordLockQueryResponseDTO;
 import com.tiptech.tipqaservices.dto.RecordLockingResponseDTO;
+import com.tiptech.tipqaservices.dto.SaveRecordLockRequestDTO;
+import com.tiptech.tipqaservices.dto.SaveRecordLockResponseDTO;
+import com.tiptech.tipqaservices.dto.SuccessDTO;
+import com.tiptech.tipqaservices.dto.UnlockRecordLockRequestDTO;
 import static com.tiptech.tipqaservices.util.DebugUtility.objToString;
+import java.sql.SQLException;
 import java.util.List;
 import static java.util.Objects.isNull;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -22,6 +29,12 @@ public class RecordLockingService {
     
     @Autowired
     private BusinessUnitService businessUnitService;
+    
+    @Autowired
+    private UserInfo userInfo;
+    
+    @Autowired
+    private DateUtils dateUtils;
     
     public RecordLockingResponseDTO lockRecord(long lockSN, String moduleCode, String loginId, String businessUnit) throws Exception{
          Object[] lockedResponse = recordLockingDAO.determineRecordLock(lockSN, moduleCode, loginId, businessUnit);
@@ -70,6 +83,38 @@ public class RecordLockingService {
         }
         response.setRecordLockList(recordLockingDAO.getRecordLocks(request.getLockSn(), request.getLockBy(), request.getLockDateFrom(), request.getLockDateTo(),
                 request.getModuleCode(), request.getRecordLocked(), request.getLockedForOffline(), businessUnitList));
+        return response;
+    }
+    
+    public SaveRecordLockResponseDTO saveOrUpdateRecordLock(SaveRecordLockRequestDTO request) throws SQLException {
+        SaveRecordLockResponseDTO response = new SaveRecordLockResponseDTO();
+        GLockFile gLockFileToSave = request.getRecordLock();
+        if(gLockFileToSave != null) {
+            gLockFileToSave.setLockBy(userInfo.getLoginId());
+            gLockFileToSave.setLockDate(dateUtils.getCurrentDBDate());
+            response.setSuccess(recordLockingDAO.saveOrUpdateRecordLock(request.getRecordLock(), false));
+            response.setRecordLock(gLockFileToSave);
+        }
+        return response;
+    }
+    
+    public SaveRecordLockResponseDTO deleteRecordLock(SaveRecordLockRequestDTO request) {
+        SaveRecordLockResponseDTO response = new SaveRecordLockResponseDTO();
+        GLockFile gLockFileTodelete = request.getRecordLock();
+        if(gLockFileTodelete != null) {
+            response.setSuccess(recordLockingDAO.deleteRecordLock(request.getRecordLock()));
+        }
+        return response;
+    }
+    
+    public SuccessDTO unlockRecordLocks(UnlockRecordLockRequestDTO request) {
+        SuccessDTO response = new SuccessDTO();
+        List<Long> gLockFilePkList = request.getgLockFilePkList();
+        if(gLockFilePkList != null && gLockFilePkList.size() > 0) {
+            response.setSuccess(recordLockingDAO.unlockRecordLocks(gLockFilePkList));
+        } else {
+            response.setSuccess(true);
+        }
         return response;
     }
 }

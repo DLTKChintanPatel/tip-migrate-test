@@ -1,4 +1,4 @@
-// LINT_TAG B73E13463C2F0F80EB5877DB86D170AD48EAA1B85D426628EEAA365F1B10BA2A
+// LINT_TAG 8A363908DBE2AC8287C3E003AFBA1AA02D07C0150481C6D3980EE51ADC6C7ABA
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcIdSupplierRel;
@@ -76,16 +76,17 @@ public class AccessControlDAO extends BaseDAO {
 
     public List<LoginIdDTO> getLoginIdQueryResult(LoginIdQueryRequestDTO request) {
         StringBuilder sql = new StringBuilder(2048);
-        sql.append("SELECT AC_IDS.AC_IDS_PK, AC_IDS.LOGINID, AC_IDS_BUM.BUSINESS_UNIT, AC_IDS.FIRSTNAME, AC_IDS.LASTNAME, AC_IDS.DFLT_BUSINESS_UNIT, AC_IDS_BUM.DEPT_NUM,")
+        sql.append(" SELECT AC_IDS.AC_IDS_PK, AC_IDS.LOGINID, AC_IDS_BUM.BUSINESS_UNIT, AC_IDS.FIRSTNAME, AC_IDS.LASTNAME, AC_IDS.DFLT_BUSINESS_UNIT, AC_IDS_BUM.DEPT_NUM,")
                 .append(" AC_IDS_BUM.SUPERVISOR, AC_IDS.INSP_STAMP_ID, AC_IDS_BUM.RESTRICT_CUSTOMER, G_CUSTOMER.CUSTOMER_NAME, AC_IDS.LAST_LOGGED_IN_DATE, AC_IDS.FAILED_LOGINS,")
-                .append(" AC_IDS.CHG_PW_NEXT_LOGIN, AC_IDS.PART_BUYER, AC_IDS.PART_PLANNER, AC_IDS.LOGINID_ALIAS, AC_IDS.PERSONNEL_ID, AC_IDS_BUM.WORK_SHIFT")
+                .append(" AC_IDS.CHG_PW_NEXT_LOGIN, AC_IDS.PART_BUYER, AC_IDS.PART_PLANNER, AC_IDS.LOGINID_ALIAS, AC_IDS.PERSONNEL_ID, AC_IDS_BUM.WORK_SHIFT, ")
+                .append(" AC_IDS_BUM.SHOW_PART_COST, AC_IDS_BUM.PRINT_PART_COST ")
                 .append(" FROM AC_IDS ")
                 .append(" LEFT OUTER JOIN AC_IDS_BUM ON AC_IDS.LOGINID = AC_IDS_BUM.LOGINID ")
                 .append(" LEFT OUTER JOIN G_CUSTOMER ON AC_IDS_BUM.RESTRICT_CUSTOMER = G_CUSTOMER.CUSTOMER_NUMBER ")
                 .append(" AND AC_IDS_BUM.BUSINESS_UNIT = G_CUSTOMER.BUSINESS_UNIT")
                 .append(" WHERE ")
                 .append(" (AC_IDS_BUM.ALLOW_BU_ACCESS = 'T')");
-        
+
         if(!StringHelper.isNullorEmpty(request.getSecurityGroupId())) {
             sql.append(" AND (AC_IDS.LOGINID IN (SELECT LOGINID FROM AC_ID_SECGRP_REL WHERE (SECURITY_GROUP = :securityGroupId)");
 
@@ -181,10 +182,10 @@ public class AccessControlDAO extends BaseDAO {
         if (!StringHelper.isNullorEmpty(request.getrStatus())) {
             sql.append(" AND (AC_IDS.R_STATUS = :rStatus)");
         }
-        
+
         //sql.append(" ORDER BY AC_IDS.LOGINID");
-        
-        
+
+
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
 
@@ -517,7 +518,7 @@ public class AccessControlDAO extends BaseDAO {
             session.close();
         }
     }
-    
+
     public List<SecurityGroupAllBusinessUnitsDTO> getLoginIdSecurityGroupListAllBusinessUnitsData(String loginid){
         StringBuilder sql = new StringBuilder();
 
@@ -534,7 +535,7 @@ public class AccessControlDAO extends BaseDAO {
 
         query.setParameter("LOGINID", loginid);
         List<SecurityGroupAllBusinessUnitsDTO> allBusinessUnits = new ArrayList<SecurityGroupAllBusinessUnitsDTO>();
-        
+
         List<Object[]> resultList = query.list();
         for(Object[] element: resultList) {
             SecurityGroupAllBusinessUnitsDTO record = new SecurityGroupAllBusinessUnitsDTO(element);
@@ -542,7 +543,7 @@ public class AccessControlDAO extends BaseDAO {
         }
         return allBusinessUnits;
     }
-    
+
     public List<SecurityGroupAuditTrailDTO> getLoginIdSecurityGroupListAuditTrailData(String loginid, String businessUnit){
         StringBuilder sql = new StringBuilder();
 
@@ -559,9 +560,9 @@ public class AccessControlDAO extends BaseDAO {
 
         query.setParameter("LOGINID", loginid);
         query.setParameter("BUSINESS_UNIT", businessUnit);
-        
+
         List<SecurityGroupAuditTrailDTO> auditTrail = new ArrayList<SecurityGroupAuditTrailDTO>();
-        
+
         List<Object[]> resultList = query.list();
         for(Object[] element: resultList) {
             SecurityGroupAuditTrailDTO record = new SecurityGroupAuditTrailDTO(element);
@@ -569,7 +570,7 @@ public class AccessControlDAO extends BaseDAO {
         }
         return auditTrail;
     }
-    
+
     public List<LoginIdSecurityGroupDTO> getLoginIdSecurityGroupListData(String loginid, String businessUnit){
         StringBuilder sql = new StringBuilder();
 
@@ -586,9 +587,9 @@ public class AccessControlDAO extends BaseDAO {
 
         query.setParameter("LOGINID", loginid);
         query.setParameter("BUSINESS_UNIT", businessUnit);
-        
+
         List<LoginIdSecurityGroupDTO> securityGroupList = new ArrayList<LoginIdSecurityGroupDTO>();
-        
+
         List<Object[]> resultList = query.list();
         for(Object[] element: resultList) {
             LoginIdSecurityGroupDTO record = new LoginIdSecurityGroupDTO(element);
@@ -596,7 +597,7 @@ public class AccessControlDAO extends BaseDAO {
         }
         return securityGroupList;
     }
-    
+
     public SaveLoginIdSecurityGroupListResponseDTO saveLoginIdSecurityGroupListData(SaveLoginIdSecurityGroupRequest request) {
         Transaction transaction = null;
         Session session = sessionFactory.openSession();
@@ -604,10 +605,10 @@ public class AccessControlDAO extends BaseDAO {
         try {
             transaction = session.beginTransaction();
             transaction.setTimeout(1000);
-            
+
             List<SaveLoginIdSecurityGroupDTO> responseInsertedSecurityGroups = new ArrayList<SaveLoginIdSecurityGroupDTO>();
             List<SaveLoginIdSecurityGroupDTO> responseUpdatedSecurityGroups = new ArrayList<SaveLoginIdSecurityGroupDTO>();
-            
+
             List<AcIdSecgrpRel> deletedSecurityGroups = request.getDeletedSecurityGroups();
             for(AcIdSecgrpRel group : deletedSecurityGroups){
                 AcIdSecgrpRelAudit audit = new AcIdSecgrpRelAudit();
@@ -617,7 +618,7 @@ public class AccessControlDAO extends BaseDAO {
                 session.delete(group);
                 session.save(audit);
             }
-            
+
             List<AcIdSecgrpRel> insertedSecurityGroups = request.getInsertedSecurityGroups();
             for(AcIdSecgrpRel group : insertedSecurityGroups){
                 AcIdSecgrpRelAudit audit = new AcIdSecgrpRelAudit();
@@ -634,7 +635,7 @@ public class AccessControlDAO extends BaseDAO {
                 responseGroup.setWhoModified(group.getWhoModified());
                 responseInsertedSecurityGroups.add(responseGroup);
             }
-            
+
             List<AcIdSecgrpRel> updatedSecurityGroups = request.getUpdatedSecurityGroups();
             for(AcIdSecgrpRel group : updatedSecurityGroups){
                 AcIdSecgrpRelAudit audit = new AcIdSecgrpRelAudit();
@@ -650,7 +651,7 @@ public class AccessControlDAO extends BaseDAO {
                 responseGroup.setWhoModified(group.getWhoModified());
                 responseUpdatedSecurityGroups.add(responseGroup);
             }
-            
+
             transaction.commit();
             session.close();
             response.setInsertedSecurityGroups(responseInsertedSecurityGroups);
@@ -671,10 +672,9 @@ public class AccessControlDAO extends BaseDAO {
 
         sql.append(" SELECT EXPORT_LICENSE, EXPORT_LICENSE_DESC, BUSINESS_UNIT ");
         sql.append(" FROM AC_EXPORT_LICENSE ");
-        sql.append(" WHERE LOGINID = :loginid ");
-        sql.append(" AND BUSINESS_UNIT IN (:businessUnit, :masterBusinessUnit) ");
+        sql.append(" WHERE BUSINESS_UNIT IN (:businessUnit, :masterBusinessUnit) ");
         sql.append(" AND R_STATUS = :rstatus ");
-        sql.append(" (EXPORT_DATE_VALID IS NULL OR EXPORT_DATE_VALID >= :datevalid) ");
+        sql.append(" AND (EXPORT_DATE_VALID IS NULL OR EXPORT_DATE_VALID >= :datevalid) ");
         sql.append(" AND (ELSN IN (SELECT ELSN FROM AC_EXPORT_LICENSE_DETAIL " );
         sql.append(" WHERE ((LOGINID = :loginid) OR (COUNTRY_CODE IN (SELECT " );
         sql.append(" COUNTRY_CODE FROM AC_ID_COUNTRY_CODE_REL WHERE LOGINID = :loginid))) ");
@@ -685,9 +685,9 @@ public class AccessControlDAO extends BaseDAO {
 
         query.setParameter("loginid", loginid);
         query.setParameter("businessUnit", businessUnit);
-        query.setParameter("masterbusinessUnit", masterBusinessUnit);        
+        query.setParameter("masterBusinessUnit", masterBusinessUnit);
         query.setParameter("rstatus", "A");
-        
+
         Calendar calendar = Calendar.getInstance(); // this would default to now
         query.setParameter("datevalid", calendar.getTime());
 
@@ -709,18 +709,29 @@ public class AccessControlDAO extends BaseDAO {
         AcIds acIds = (AcIds) cr.uniqueResult();
         return acIds;
     }
-    
+
+    public AcIds getLoginId(String loginid, String loginidAlias) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(AcIds.class);
+        cr.add(Restrictions.or(
+                Restrictions.eq("loginid", loginid),
+                Restrictions.eq("loginidAlias", loginidAlias))
+               );
+        AcIds acIds = (AcIds) cr.uniqueResult();
+        return acIds;
+    }
+
     public List<GCountryCode> getCountryCodeByLoginId(String loginid) {
         StringBuilder sql = new StringBuilder(2048);
         sql.append("SELECT GCC.* FROM  G_COUNTRY_CODE GCC, AC_ID_COUNTRY_CODE_REL REL")
                 .append(" WHERE (GCC.COUNTRY_CODE = REL.COUNTRY_CODE) and (REL.LOGINID =  :loginid )");
-        
+
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
         query.setParameter("loginid", loginid);
         List<Object[]> queryResult = query.list();
         List<GCountryCode> response = new ArrayList();
-        
+
         for(Object[] element : queryResult) {
             GCountryCode gCountryCode = new GCountryCode();
             gCountryCode.setCountryCode((String)element[0]);
@@ -728,17 +739,17 @@ public class AccessControlDAO extends BaseDAO {
             gCountryCode.setGCountryCodePk(((Number)element[5]).longValue());
             response.add(gCountryCode);
         }
-        
+
         return response;
     }
-    
+
     public AcIdsBum getAcIdsBumByLoginIdAndBusinessUnit(String loginid, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(AcIdsBum.class);
         cr.add(Restrictions.in("loginid", loginid));
         cr.add(Restrictions.in("businessUnit", businessUnit));
         AcIdsBum acIdsBum = (AcIdsBum) cr.uniqueResult();
-        
+
         cr = session.createCriteria(AcIdsBumExt.class);
         cr.add(Restrictions.in("loginid", loginid));
         cr.add(Restrictions.in("businessUnit", businessUnit));
@@ -746,10 +757,10 @@ public class AccessControlDAO extends BaseDAO {
         if (acIdsBumExt!= null) {
             acIdsBum.setMdAccess(acIdsBumExt.getMdAccess());
         }
-        
+
         return acIdsBum;
     }
-    
+
     public boolean saveOrUpdateLoginId(AcIds acIds, boolean isNew) {
         Transaction transaction = null;
         Session session = sessionFactory.openSession();
@@ -762,7 +773,7 @@ public class AccessControlDAO extends BaseDAO {
             } else {
                 session.update( acIds );
             }
-            
+
             AcIdsAudit acIdsAudit = new AcIdsAudit();
             PropertyHelper.copyProperties(acIds, acIdsAudit, PropertyHelper.getNullPropertyNames(acIds));
             acIdsAudit.setAcIdsAuditPk(0);
@@ -783,7 +794,51 @@ public class AccessControlDAO extends BaseDAO {
 
         return isSuccess;
     }
-    
+
+    public void saveLoginIdWithSecurityGroups(AcIds acIds, List<AcIdSecgrpRel> securityGroups) throws Exception {
+        Transaction transaction = null;
+        Session session = sessionFactory.openSession();
+        try {
+            transaction = session.beginTransaction();
+            transaction.setTimeout( 1000 );
+
+            AcIdsAudit acIdsAudit = new AcIdsAudit();
+            PropertyHelper.copyProperties(acIds, acIdsAudit, PropertyHelper.getNullPropertyNames(acIds));
+            acIdsAudit.setAcIdsAuditPk(0);
+
+            session.save( acIds );
+            session.save(acIdsAudit);
+            saveLoginIdSecurityGroups(securityGroups, session);
+
+            transaction.commit();
+            session.close();
+        } catch ( Exception e ) {
+            if ( transaction != null ) {
+                transaction.rollback();
+            }
+
+            session.close();
+            throw e;
+        }
+    }
+
+    public void saveLoginIdSecurityGroups(List<AcIdSecgrpRel> securityGroups, Session session) {
+        if (securityGroups == null || securityGroups.size() == 0) {
+            throw new IllegalArgumentException();
+        }
+
+        for(AcIdSecgrpRel group : securityGroups){
+            AcIdSecgrpRelAudit audit = new AcIdSecgrpRelAudit();
+            PropertyHelper.copyProperties(group, audit, PropertyHelper.getNullPropertyNames(group));
+            group.setAcIdSecgrpRelPk(0);
+            audit.setAcIdSecgrpRelAuditPk(0);
+            audit.setRecordStatus("ADDED");
+            group.setRecordStatus("ADDED");
+            session.save(group);
+            session.save(audit);
+        }
+    }
+
     public boolean saveOrUpdateAcIdsBum(AcIdsBum acIdsBum, boolean isNew) throws Exception {
         Transaction transaction = null;
         Session session = sessionFactory.openSession();
@@ -797,7 +852,7 @@ public class AccessControlDAO extends BaseDAO {
                 session.update(acIdsBum);
             }
             saveOrUpdateAcIdsBumExtTable(session, acIdsBum);
-            
+
             AcIdsBumAudit acIdsBumAudit = new AcIdsBumAudit();
             PropertyHelper.copyProperties(acIdsBum, acIdsBumAudit, PropertyHelper.getNullPropertyNames(acIdsBum));
             acIdsBumAudit.setAcIdsBumAuditPk(0);
@@ -810,17 +865,17 @@ public class AccessControlDAO extends BaseDAO {
             if (transaction != null) {
                 transaction.rollback();
             }
-            
+
             session.close();
             isSuccess = false;
             throw e;
         }
-        
+
         return isSuccess;
     }
-    
+
     private void saveOrUpdateAcIdsBumExtTable(Session session, AcIdsBum login) throws Exception {
-        
+
         Criteria cr = session.createCriteria(AcIdsBumExt.class);
         cr.add(Restrictions.eq("loginid", login.getLoginid()));
         cr.add(Restrictions.eq("businessUnit", login.getBusinessUnit()));
@@ -835,7 +890,7 @@ public class AccessControlDAO extends BaseDAO {
 //            acIdsBumExt.setMdAccess(login.getMdAccess());
             session.save(acIdsBumExt);
         }
-        
+
     }
 
     private void saveAcIdsBumAuditExtTable(Session session, AcIdsBumAudit acIdsBumAudit) throws Exception {
@@ -847,7 +902,7 @@ public class AccessControlDAO extends BaseDAO {
         bumAuditExt.setRevision(acIdsBumAudit.getRevision());
         session.save(bumAuditExt);
     }
-    
+
     public boolean massUpdateAcIdsBum(LoginIdMassUpdateRequestDTO request, String revisedBy) throws Exception {
         boolean isSuccess = false;
         Session session = sessionFactory.openSession();
@@ -873,7 +928,7 @@ public class AccessControlDAO extends BaseDAO {
                 AcIdsBumAudit acIdsBumAudit = new AcIdsBumAudit();
                 PropertyHelper.copyProperties(acIdsBum, acIdsBumAudit, PropertyHelper.getNullPropertyNames(acIdsBum));
                 acIdsBumAudit.setAcIdsBumAuditPk(0);
-                
+
                 session.update(acIdsBum);
                 session.save(acIdsBumAudit);
                 saveOrUpdateAcIdsBumExtTable(session, login);
@@ -894,7 +949,7 @@ public class AccessControlDAO extends BaseDAO {
 
         return isSuccess;
     }
-    
+
     public boolean addOrDeleteAcIdCountryCode(AcIdCountryCodeRel countryCode, boolean added) {
         Transaction transaction = null;
         Session session = sessionFactory.openSession();
@@ -907,7 +962,7 @@ public class AccessControlDAO extends BaseDAO {
             } else {
                 session.delete(countryCode);
             }
-            
+
             AcIdCountryCodeRelAudit countryCodeAudit = new AcIdCountryCodeRelAudit();
             PropertyHelper.copyProperties(countryCode, countryCodeAudit, PropertyHelper.getNullPropertyNames(countryCode));
             countryCodeAudit.setAcIdCntryCodeRelAuditPk(0);
@@ -928,7 +983,7 @@ public class AccessControlDAO extends BaseDAO {
 
         return isSuccess;
     }
-    
+
     public AcIdCountryCodeRel getAcIdCountryCodeRelByLoginIdAndCountryCode(String loginid, String countryCode) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(AcIdCountryCodeRel.class);
@@ -937,7 +992,7 @@ public class AccessControlDAO extends BaseDAO {
         AcIdCountryCodeRel acIdCountryCode = (AcIdCountryCodeRel) cr.uniqueResult();
         return acIdCountryCode;
     }
-    
+
     public List<AcIdCountryCodeRelAuditDTO> getAcIdCountryCodeRelAuditByLoginId(String loginid) {
         StringBuilder sql = new StringBuilder(2048);
         sql.append("SELECT AC_ID_COUNTRY_CODE_REL_AUDIT.*, G_COUNTRY_CODE.COUNTRY_NAME FROM AC_ID_COUNTRY_CODE_REL_AUDIT, G_COUNTRY_CODE")
@@ -947,17 +1002,17 @@ public class AccessControlDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
         query.setParameter("loginid", loginid);
-        
+
         List<Object[]> queryResult = query.list();
         List<AcIdCountryCodeRelAuditDTO> response = new ArrayList();
         for(Object[] element: queryResult) {
             AcIdCountryCodeRelAuditDTO record = new AcIdCountryCodeRelAuditDTO(element);
             response.add(record);
         }
-            
+
         return response;
     }
-    
+
     public List<AcIdsDTO> getLoginIdAuditByLoginId(String loginid) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(AcIdsAudit.class);
@@ -972,7 +1027,7 @@ public class AccessControlDAO extends BaseDAO {
         }
         return response;
     }
-    
+
     public AcPersonnelTitle getPersonnelTitle(String personnelTitle, List<String> businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(AcPersonnelTitle.class);
@@ -981,7 +1036,7 @@ public class AccessControlDAO extends BaseDAO {
         AcPersonnelTitle acPersonnelTitle = (AcPersonnelTitle) cr.uniqueResult();
         return acPersonnelTitle;
     }
-    
+
     public List<AcPersonnelTitle> getPersonnelTitles(String personnelTitle, String personnelTitleDesc, String rStatus, List<String> businessUnitList) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(AcPersonnelTitle.class);
@@ -1005,11 +1060,11 @@ public class AccessControlDAO extends BaseDAO {
         if(!StringHelper.isNullorEmpty(rStatus)) {
             cr.add(Restrictions.eq("RStatus", rStatus));
         }
-        
+
         List<AcPersonnelTitle> acPersonnelTitle = cr.list();
         return acPersonnelTitle;
     }
-    
+
     public GDepartments getDepartmentByDepartmentNumber(String deptNumber,  List<String> businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GDepartments.class);
@@ -1018,7 +1073,7 @@ public class AccessControlDAO extends BaseDAO {
         GDepartments gDepartments = (GDepartments) cr.uniqueResult();
         return gDepartments;
     }
-    
+
     public TmWorkShift getTmWorkShift(String workShift, List<String> businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(TmWorkShift.class);
@@ -1027,12 +1082,12 @@ public class AccessControlDAO extends BaseDAO {
         TmWorkShift tmWorkShift = (TmWorkShift) cr.uniqueResult();
         return tmWorkShift;
     }
-    
+
     public List<TmWorkShift> getTmWorkShifts(String workShift, String workShiftDesc, String rStatus, List<String> businessUnitList) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(TmWorkShift.class);
         cr.add(Restrictions.in("businessUnit", businessUnitList));
-        
+
         if(!StringHelper.isNullorEmpty(workShift)) {
             if(workShift.contains("%") || workShift.contains("_")) {
                 cr.add(Restrictions.like("workShift", workShift));
@@ -1040,7 +1095,7 @@ public class AccessControlDAO extends BaseDAO {
                 cr.add(Restrictions.eq("workShift", workShift));
             }
         }
-        
+
         if(!StringHelper.isNullorEmpty(workShiftDesc)) {
             if(workShiftDesc.contains("%") || workShiftDesc.contains("_")) {
                 cr.add(Restrictions.like("workShiftDesc", workShiftDesc));
@@ -1048,15 +1103,15 @@ public class AccessControlDAO extends BaseDAO {
                 cr.add(Restrictions.eq("workShiftDesc", workShiftDesc));
             }
         }
-        
+
         if(!StringHelper.isNullorEmpty(rStatus)) {
             cr.add(Restrictions.eq("RStatus", rStatus));
         }
-        
+
         List<TmWorkShift> tmWorkShifts = cr.list();
         return tmWorkShifts;
     }
-    
+
     public List<AcIdsBumAudit> getCurrentBusinessUnitAuditTrail(String loginid, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(AcIdsBumAudit.class);
@@ -1211,7 +1266,7 @@ public class AccessControlDAO extends BaseDAO {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
             for (GContract gContract: gContractList) {
-                gContract.setRStatus(getRStatusValue(allowOrDeny));
+                gContract.setRStatus(allowOrDeny);
                 session.saveOrUpdate(gContract);
             }
             tx.commit();
@@ -1231,22 +1286,11 @@ public class AccessControlDAO extends BaseDAO {
         Criteria criteria = sessionFactory.getCurrentSession().createCriteria(GContract.class);
         criteria
                 .add(Restrictions.in("project", projects))
-                .add(Restrictions.ne("RStatus", getRStatusValue(allowOrDeny)));
+                .add(Restrictions.ne("RStatus", allowOrDeny));
 
         return criteria.list();
     }
 
-    private String getRStatusValue(String allowOrDeny) throws Exception {
-        switch (allowOrDeny) {
-            case "A":
-                return "A";
-            case "D":
-                return "I";
-            default:
-                throw new IllegalArgumentException();
-        }
-    }
-    
     public TmWorkShift saveOrUpdateWorkShiftRecord(TmWorkShift record, boolean isNew) throws Exception{
         Transaction tx = null;
         Session session = sessionFactory.openSession();
@@ -1271,7 +1315,7 @@ public class AccessControlDAO extends BaseDAO {
         return record;
     }
 
-    public void saveOrUpdateTitleOccupationData(
+    public AcPersonnelTitle saveOrUpdateTitleOccupationData(
             Long acPersonnelTitlePk,
             String personnelTitle,
             String personnelTitleDesc,
@@ -1279,7 +1323,7 @@ public class AccessControlDAO extends BaseDAO {
             String businessUnit) throws Exception {
         AcPersonnelTitle acPersonnelTitle = new AcPersonnelTitle();
 
-        if (acPersonnelTitlePk != null) {
+        if (acPersonnelTitlePk != null && acPersonnelTitlePk > 0) {
             acPersonnelTitle.setAcPersonnelTitlePk(acPersonnelTitlePk);
         }
         acPersonnelTitle.setPersonnelTitle(personnelTitle);
@@ -1292,7 +1336,12 @@ public class AccessControlDAO extends BaseDAO {
         try {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
-            session.saveOrUpdate(acPersonnelTitle);
+            if(acPersonnelTitlePk == 0 || acPersonnelTitlePk == null){
+                session.save(acPersonnelTitle);
+            }
+            else{
+                session.update(acPersonnelTitle);
+            }
             tx.commit();
             session.close();
         } catch (IllegalArgumentException e) {
@@ -1304,6 +1353,15 @@ public class AccessControlDAO extends BaseDAO {
             session.close();
         }
 
+        return acPersonnelTitle;
     }
-    
+
+    public AcPersonnelTitle getPersonnelTitleRecord(String businessUnit, String personnelTitle) {
+        Criteria criteria = sessionFactory.getCurrentSession().createCriteria(AcPersonnelTitle.class);
+        criteria.add(Restrictions.eq("businessUnit", businessUnit));
+        criteria.add(Restrictions.eq("personnelTitle", personnelTitle));
+        AcPersonnelTitle acPersonnelTitle = (AcPersonnelTitle) criteria.uniqueResult();
+        return acPersonnelTitle;
+    }
+
 }

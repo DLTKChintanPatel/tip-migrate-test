@@ -185,7 +185,7 @@
                 field it must be correct as validated against the table, however, a blank entry will be acceptable).</comment>
       </column>
     </property>
-    <property name="RNmbrValidate" type="string">
+    <property name="rNmbrValidate" type="string">
       <column length="1" name="R_NMBR_VALIDATE" not-null="true">
         <comment>Require Operation code to exist on the routing. Parameter to set the system for some level of Data validation. The options are:N = No validation. If this
                 value is selected, the user can complete individual inspection criteria with no text entered in the free form text results field. Text results are entered during

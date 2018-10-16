@@ -1,4 +1,4 @@
-// LINT_TAG FF33B29F63922E535B10435AA642434433F0943F2BF4FC90B32F24A27537FC61
+// LINT_TAG AE47E7E12F7FC05E7019271188C43A5B8E3D07686DF2DE1BB400958F2750AD88
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -20,10 +20,14 @@ import com.tiptech.tipqadatamodel.domain.NclineD;
 import com.tiptech.tipqadatamodel.domain.NcTaskPlan;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
 import com.tiptech.tipqadatamodel.dto.LabelValuePairDTO;
+import com.tiptech.tipqadatamodel.dto.NCDailyActivityLogRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcCreatePreDispReportDTO;
+import com.tiptech.tipqadatamodel.dto.NcParetoCountDTO;
 import com.tiptech.tipqadatamodel.dto.NcParetoDTO;
 import com.tiptech.tipqadatamodel.dto.NcParetoListDTO;
+import com.tiptech.tipqadatamodel.dto.NcParetoRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcTaskPlanReportDTO;
+import com.tiptech.tipqadatamodel.util.DateUtils;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.NcBaseDTO;
@@ -35,8 +39,13 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.math.BigDecimal;
 import java.sql.SQLException;
+import java.text.DateFormat;
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.Calendar;
+import java.util.Collections;
 import java.util.Date;
+import java.util.GregorianCalendar;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -52,7 +61,6 @@ import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
-
 
 @Service(value = "NonconformanceReportService")
 @Scope("singleton")
@@ -74,7 +82,13 @@ public class NonconformanceReportService {
     private NonconformanceDAO nonconformanceDAO;
     
     @Autowired
+    DateUtils dateUtils;
+
+    @Autowired
     private NonconformanceTaskDAO nonconformanceTaskDAO;
+       
+    @Autowired
+    private BusinessUnitService businessUnitService;
     
     public ReportResponseDTO generateNcReport(NcBaseDTO request) throws JRException, IOException, Exception {
         ReportResponseDTO response = new ReportResponseDTO();
@@ -136,7 +150,6 @@ public class NonconformanceReportService {
         ArrayList<NcTaskPlanReportDTO> ncTaskPlanData = new ArrayList<>();
         fillTaskPlanData(ncTaskPlanData, ncRecord);
         JRBeanCollectionDataSource ncTaskPlanDataSource = new JRBeanCollectionDataSource(ncTaskPlanData);
-        
         
         Map parameters = new HashMap();
         byte dearr[] = userInfo.getReportHeaderImage();
@@ -207,11 +220,11 @@ public class NonconformanceReportService {
     private void fillIdentificationData(ArrayList<LabelValuePairDTO> identificationData, Nonconform ncRecord, HashMap<String,String> reportLabels) throws IllegalArgumentException, IllegalAccessException {//NOPMD
         reportService.createLableValuePairForReport(identificationData, ncRecord, reportLabels, "identification");
     }
+
     private List<NcAging> fillNcActionHistory(ArrayList<NcAging> response, Nonconform ncRecord) {//NOPMD
         response.addAll(nonconformanceDAO.getNcActionHistory(ncRecord.getNcsn(), ncRecord.getBusinessUnit()));
         return response;
     }
-    
     
     private void fillCreatePreDispData(ArrayList<NcCreatePreDispReportDTO> createPreDispData, Nonconform ncRecord, HashMap<String,String> reportLabels) throws IllegalArgumentException, IllegalAccessException, SQLException {//NOPMD
         List<Ncline> nclines = nonconformanceDAO.getNclines(ncRecord.getNcsn(), ncRecord.getBusinessUnit());
@@ -299,7 +312,6 @@ public class NonconformanceReportService {
         }
     }
      
-     
     private void fillNcClosureData(ArrayList<NcCreatePreDispReportDTO> closureData, Nonconform ncRecord, HashMap<String,String> reportLabels) throws IllegalArgumentException, IllegalAccessException, SQLException {//NOPMD
         List<NclineCls> nclinesCls = nonconformanceDAO.getNclinesCls(ncRecord.getNcsn(), ncRecord.getBusinessUnit());
          for(NclineCls nclineCls : nclinesCls){
@@ -338,7 +350,7 @@ public class NonconformanceReportService {
         }
     }
     
-    public ReportResponseDTO generateDailyActivityReport(NcBaseDTO request) throws JRException, IOException, Exception {
+    public ReportResponseDTO generateDailyActivityReport(NCDailyActivityLogRequestDTO request) throws JRException, IOException, Exception {
         ReportResponseDTO response = new ReportResponseDTO();
         String webAppContextPath = context.getRealPath("");
         String compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"ncDailyActivityLog" + File.separator + "ncDailyActivityLog.jasper";
@@ -346,16 +358,19 @@ public class NonconformanceReportService {
         return response;
     }
     
-    public ReportResponseDTO fillDailyActivityReport(String compiledReportFilePath, NcBaseDTO request) throws IOException, JRException, IllegalArgumentException, IllegalAccessException, SQLException {        
+    public ReportResponseDTO fillDailyActivityReport(String compiledReportFilePath, NCDailyActivityLogRequestDTO request) throws IOException, JRException, IllegalArgumentException, IllegalAccessException, SQLException {
          
         //NC Daily Activity Data      
         ArrayList<NcActivityLog> ncActivityLogData = new ArrayList<>();
-        fillNcDailyActivity(ncActivityLogData);
+        fillNcDailyActivity(ncActivityLogData, request);
         JRBeanCollectionDataSource ncDailyActivityDataSource = new JRBeanCollectionDataSource(ncActivityLogData);
          
         Map parameters = new HashMap();
         parameters.put("reportHeader", "NC Daily Activity Log");
-//      parameters.put("ncDailyActivityDataSource", ncDailyActivityDataSource);
+        DateFormat df = new SimpleDateFormat("MM/dd/yyyy");
+        String fromDateString = df.format(request.getDateFrom());
+        String toDateString = df.format(request.getDateTo());
+        parameters.put("dateRange", fromDateString + " TO " + toDateString);
                
         long start = System.currentTimeMillis();
         JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, ncDailyActivityDataSource);
@@ -366,73 +381,370 @@ public class NonconformanceReportService {
         return response;
     }
 
-    private void fillNcDailyActivity(ArrayList<NcActivityLog> ncActivityLogData) {//NOPMD
-        ncActivityLogData.add(new NcActivityLog(new Long(1), new Date(), new Long(2), new Long(4), new Long(6), new Long(12), new Long(14), new Long(16), new Long(18), new Long(19), "PRD"));
-        ncActivityLogData.add(new NcActivityLog(new Long(1), new Date(), new Long(2), new Long(4), new Long(6), new Long(12), new Long(14), new Long(16), new Long(18), new Long(19), "PRD"));
-        ncActivityLogData.add(new NcActivityLog(new Long(1), new Date(), new Long(2), new Long(4), new Long(6), new Long(12), new Long(14), new Long(16), new Long(18), new Long(19), "PRD"));
+    private void fillNcDailyActivity(ArrayList<NcActivityLog> ncActivityLogData, NCDailyActivityLogRequestDTO request) {//NOPMD
+
+        //Get Date Range Array
+        List<Date> dateRange = new ArrayList<>();
+        Date toDatePlusOne = dateUtils.addDay(request.getDateTo(), 1);
+        dateRange = getDaysBetweenDates(request.getDateFrom(), toDatePlusOne);
+
+        // Remove Time from toDate
+        Date date = removeTimeFromDate(request.getDateTo());
+
+        //Add one day to get data till 11:59pm.
+        Date oneDayplus = dateUtils.addDay(date, 1);
+
+        //Get NCData Over To Date
+        List<Nonconform> NcListOverToDate = nonconformanceDAO.getOpenNcOverToDate(request, oneDayplus);
+
+        for (Date selctedDate : dateRange) {
+
+            Date onlyDate = removeTimeFromDate(selctedDate);
+            
+            //Add one day to get data till 11:59pm.
+            Date baseDate = dateUtils.addDay(onlyDate, 1);
+            NcActivityLog ncActivityLogObj = new NcActivityLog();
+            int qtyCreated = 0;
+            int qtyClosed = 0;
+            int currentlyOpen = 0;
+            int over30DaysOpen = 0;
+            int over90DaysOpen = 0;
+            int over120DaysOpen = 0;
+            int over180DaysOpen = 0;
+            int over365DaysOpen = 0;
+
+            for (Nonconform nonconform : NcListOverToDate) {
+
+                //check Created Qty
+                Date ncDateCreat = removeTimeFromDate(nonconform.getNcDateCreat());
+                if (ncDateCreat.compareTo(baseDate) == 0) {
+                    qtyCreated++;
     }
     
+                //check Closed Qty
+                if (!isNull(nonconform.getNcDateCls())) {
+                    Date ncDateCls = removeTimeFromDate(nonconform.getNcDateCls());
+                    if (baseDate.compareTo(ncDateCls) == 0) {
+                        qtyClosed++;
+                    }
+                }
     
-    public ReportResponseDTO generateParetoReport(NcBaseDTO request) throws JRException, IOException, Exception {
+                //boolean for open till BaseDate Nc
+                boolean hasOpenQty = (nonconform.getNcDateCls() == null || (!isNull(nonconform.getNcDateCls()) && removeTimeFromDate(nonconform.getNcDateCls()).compareTo(baseDate) > 0)) && (removeTimeFromDate(nonconform.getNcDateCreat()).compareTo(baseDate) < 0);
+
+                //Check Open Qty
+                if (hasOpenQty) {
+                    currentlyOpen++;
+                }
+
+                //check Over 30 Days
+                Date dateBefore30Days = dateUtils.addDay(baseDate, -30);
+                if (hasOpenQty && nonconform.getNcDateCreat().compareTo(dateBefore30Days) < 0) {
+                    over30DaysOpen++;
+                }
+
+                //check Over 90 Days
+                Date dateBefore90Days = dateUtils.addDay(baseDate, -90);
+                if (hasOpenQty && nonconform.getNcDateCreat().compareTo(dateBefore90Days) < 0) {
+                    over90DaysOpen++;
+                }
+
+                //check Over 120 Days
+                Date dateBefore120Days = dateUtils.addDay(baseDate, -120);
+                if (hasOpenQty && nonconform.getNcDateCreat().compareTo(dateBefore120Days) < 0) {
+                    over120DaysOpen++;
+                }
+
+                //check Over 180 Days
+                Date dateBefore180Days = dateUtils.addDay(baseDate, -180);
+                if (hasOpenQty && nonconform.getNcDateCreat().compareTo(dateBefore180Days) < 0) {
+                    over180DaysOpen++;
+                }
+
+                //check Over 365 Days
+                Date dateBefore365Days = dateUtils.addDay(baseDate, -365);
+                if (hasOpenQty && nonconform.getNcDateCreat().compareTo(dateBefore365Days) < 0) {
+                    over365DaysOpen++;
+                }
+
+            }
+
+            ncActivityLogObj.setQtyNcCreate(Long.valueOf(qtyCreated));
+            ncActivityLogObj.setQtyNcClosed(Long.valueOf(qtyClosed));
+            ncActivityLogObj.setQtyNcOpen(Long.valueOf(currentlyOpen));
+            ncActivityLogObj.setQtyNcOpen30(Long.valueOf(over30DaysOpen));
+            ncActivityLogObj.setQtyNcOpen90(Long.valueOf(over90DaysOpen));
+            ncActivityLogObj.setQtyNcOpen120(Long.valueOf(over120DaysOpen));
+            ncActivityLogObj.setQtyNcOpen180(Long.valueOf(over180DaysOpen));
+            ncActivityLogObj.setQtyNcOpen365(Long.valueOf(over365DaysOpen));
+            ncActivityLogObj.setActivityDate(baseDate);
+            ncActivityLogData.add(ncActivityLogObj);
+
+        }
+
+    }
+
+    public static List<Date> getDaysBetweenDates(Date startdate, Date enddate) {
+        List<Date> dates = new ArrayList<Date>();
+        Calendar calendar = new GregorianCalendar();
+        calendar.setTime(startdate);
+
+        while (calendar.getTime().before(enddate)) {
+            Date result = calendar.getTime();
+            dates.add(result);
+            calendar.add(Calendar.DATE, 1);
+        }
+        return dates;
+    }
+
+    public static Date removeTimeFromDate(Date date) {
+
+        // Get Calendar object set to the date and time of the given Date object
+        Calendar cal = Calendar.getInstance();
+        cal.setTime(date);
+
+        // Set time fields to zero
+        cal.set(Calendar.HOUR_OF_DAY, 0);
+        cal.set(Calendar.MINUTE, 0);
+        cal.set(Calendar.SECOND, 0);
+        cal.set(Calendar.MILLISECOND, 0);
+
+        // Put it back in the Date object
+        return date = cal.getTime();
+    }
+
+    public ReportResponseDTO generateParetoReport(NcParetoRequestDTO request) throws JRException, IOException, Exception {
         ReportResponseDTO response = new ReportResponseDTO();
         String webAppContextPath = context.getRealPath("");
-        String compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"ncPareto" + File.separator + "ncPareto.jasper";
-        response = this.fillPareto(compiledReportFilePath, request);
+        if(request.getParetoOption().equals("N")){
+           String compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"ncPareto" + File.separator + "ncPareto.jasper";
+           response = this.fillParetoNcCount(compiledReportFilePath, request); 
+        } else {
+            String compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"ncPareto" + File.separator + "ncParetoCount.jasper";
+            response = this.fillParetoCount(compiledReportFilePath, request);
+        }
+        
         return response;
     }
     
-    public ReportResponseDTO fillPareto(String compiledReportFilePath, NcBaseDTO request) throws IOException, JRException, IllegalArgumentException, IllegalAccessException, SQLException {        
-         
-        //NC Pareto Data      
-        List<NcParetoDTO> ncParetoData = new ArrayList<>();
-        fillNcPareto(ncParetoData);
+    public ReportResponseDTO fillParetoCount(String compiledReportFilePath, NcParetoRequestDTO request) throws IOException, JRException, IllegalArgumentException, IllegalAccessException, SQLException {
+        //get map of joins and column headers
+        HashMap<String,String> groupMap = setNcParetoGroupBy(request.getGroupBy());
+        //set date
+        DateFormat df = new SimpleDateFormat("MM/dd/yyyy");
+        String dateTo = df.format(request.getDateCreatedTo());
+        String dateFrom = df.format(request.getDateCreatedFrom());
+        String dateRange = dateFrom + " TO " + dateTo;
+        request.setDateFrom(dateFrom);
+        request.setDateTo(dateTo);
+        
+        //get count list
+        List<NcParetoCountDTO> ncParetoData = new ArrayList<>();
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+                                                         
+        ncParetoData = nonconformanceDAO.ncParetoCountList(request, groupMap.get("groupTable"), groupMap.get("groupDesc"), groupMap.get("joinNc") , groupMap.get("joinGroup"), businessUnits);
+        
         JRBeanCollectionDataSource ncParetoGroupDataSource = new JRBeanCollectionDataSource(ncParetoData);
-         
         Map parameters = new HashMap();
         parameters.put("reportHeader", "NC Pareto");
-        parameters.put("dateRange", "4/7/2018 TO 10/4/2018");
-        parameters.put("groupByName", "Part Number");
+        parameters.put("dateRange", dateRange);
+        parameters.put("groupByName", groupMap.get("columnHeader2"));
+        
+        //setheader names depending on quantity type
+        if(request.getParetoOption().equals("Q")){
+            parameters.put("columnHeader1", "Quantity Nonconforming");
+        }
+        if(request.getParetoOption().equals("D")){
+            parameters.put("columnHeader1", "Defect Quantity");
+        }
+        if(request.getParetoOption().equals("C")){
+            parameters.put("columnHeader1", "Cost of Quantity");
+        }
+        parameters.put("columnHeader2", groupMap.get("columnHeader2"));
+        parameters.put("columnHeader3", groupMap.get("columnHeader3"));
+        
+        long start = System.currentTimeMillis();
+        
+        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, ncParetoGroupDataSource);
+        System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
+        ReportResponseDTO response = new ReportResponseDTO();
+        reportService.exportToPdf(jasperPrint, response, "NC Pareto.pdf");
+        return response;
+    }
+    
+    public ReportResponseDTO fillParetoNcCount(String compiledReportFilePath, NcParetoRequestDTO request) throws IOException, JRException, IllegalArgumentException, IllegalAccessException, SQLException {        
+        //get map of joins and column headers
+        HashMap<String,String> groupMap = setNcParetoGroupBy(request.getGroupBy());
+        //set date
+        DateFormat df = new SimpleDateFormat("MM/dd/yyyy");
+        String dateTo = df.format(request.getDateCreatedTo());
+        String dateFrom = df.format(request.getDateCreatedFrom());
+        String dateRange = dateFrom + " TO " + dateTo;
+        request.setDateFrom(dateFrom);
+        request.setDateTo(dateTo);
+        
+        //NC Pareto Data      
+        List<NcParetoDTO> ncParetoData = new ArrayList<>();
+
+        fillNcPareto(ncParetoData, request, groupMap);
+        JRBeanCollectionDataSource ncParetoGroupDataSource = new JRBeanCollectionDataSource(ncParetoData);
+ 
+        Map parameters = new HashMap();
+        parameters.put("reportHeader", "NC Pareto");
+        parameters.put("dateRange", dateRange);
+        parameters.put("groupByName", groupMap.get("columnHeader2"));
         parameters.put("columnHeader1", "Nonconformance Count");
-        parameters.put("columnHeader2", "Part Number");
-        parameters.put("columnHeader3", "Description");
+        parameters.put("columnHeader2", groupMap.get("columnHeader2"));
+        parameters.put("columnHeader3", groupMap.get("columnHeader3"));
         parameters.put("ncParetoGroupDataSource", ncParetoGroupDataSource);
                
         long start = System.currentTimeMillis();
-        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, ncParetoGroupDataSource);
+
+        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, new JREmptyDataSource());
         System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
         ReportResponseDTO response = new ReportResponseDTO();
         reportService.exportToPdf(jasperPrint, response, "NC Pareto.pdf");
         
         return response;
     }
+
+    private void fillNcPareto(List<NcParetoDTO> ncParetoGroupDataSource, NcParetoRequestDTO req, HashMap<String,String> groupMap) {        
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        List<NcParetoDTO> groupedList = nonconformanceDAO.ncParetoGroupList(req, groupMap.get("groupTable"), groupMap.get("groupDesc"), groupMap.get("joinNc") , groupMap.get("joinGroup"), businessUnits);
+        for(NcParetoDTO listItem : groupedList){
+            if(req.getReportOption().equals("D")){
+                listItem.setNcParetoList(ncParetoNonconformList(req, listItem.getHeaderValue2(), groupMap.get("groupTable"), groupMap.get("groupDesc"), groupMap.get("joinNc") , groupMap.get("joinGroup")));
+            }
+            ncParetoGroupDataSource.add(listItem);
+        }  
+    }
     
-    private void fillNcPareto(List<NcParetoDTO> ncParetoGroupDataSource) {
-        NclineD line1 = new NclineD("A", new Long(1), "Cause", "Disposition", "rjs", new BigDecimal(3));
-        NclineD line2 = new NclineD("B", new Long(1), "Cause", "Disposition", "rjs", new BigDecimal(3));
-        List<NclineD> tempLine = new ArrayList<>();
-        tempLine.add(line1);
-        tempLine.add(line2);
+    private List<NcParetoListDTO> ncParetoNonconformList(NcParetoRequestDTO req, String group, String groupTable, String groupDesc, String joinNc, String joinGroup ){
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        List<NcParetoListDTO> response = nonconformanceDAO.ncParetoNonconformList(req, group, groupTable, groupDesc, joinNc, joinGroup, businessUnits);
+        for(NcParetoListDTO ncList : response){
+            ncList.setNcLine(ncParetoNcLineList(req, ncList.getNcsn()));
+        }
+        return response;
+    }
+    
+    private List<NclineD> ncParetoNcLineList(NcParetoRequestDTO req, long ncsn){
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        List<NclineD> response = nonconformanceDAO.ncParetoLineDList(ncsn, businessUnits);
+        return response;
+    }
+    
+    private HashMap<String,String> setNcParetoGroupBy(String groupBy){
+        HashMap<String,String> map = new HashMap<>();
+        switch(groupBy){
+            case "partNumber":
+                map.put("joinNc", "nc.NC_PN");//nc column that is being used for join
+                map.put("groupTable", "G_ITEM_MASTER");//Table that is being joined to
+                map.put("joinGroup", "PART_NUMBER");//column used to join to nc table
+                map.put("groupDesc", "PART_DESC");//description from the joined group
+                map.put("columnHeader2", "Part Number");//actual Group by
+                map.put("columnHeader3", "Description");
+                break;
+            case "supplier":
+                map.put("joinNc", "nc.NC_SUPPLIER");
+                map.put("groupTable", "G_VENDOR");
+                map.put("joinGroup", "V_NUMBER");
+                map.put("groupDesc", "V_NAME");
+                map.put("columnHeader2", "Supplier");
+                map.put("columnHeader3", "Description");
+                break;
+            case "causeCode":
+                map.put("joinNc", "lnd.CAUSE_CODE");
+                map.put("groupTable", "G_CAUSE_CODES");
+                map.put("joinGroup", "CAUSE_CODE");
+                map.put("groupDesc", "CAUSE_LONG_DESC");
+                map.put("columnHeader2", "Cause Code");
+                map.put("columnHeader3", "Description");
+                break;
+            case "dispositionCode": 
+                map.put("joinNc", "lnd.DISPOSITION");
+                map.put("groupTable", "G_DISP_CODES");
+                map.put("joinGroup", "DIS_CODE");
+                map.put("groupDesc", "DIS_LONG_DESC");
+                map.put("columnHeader2", "Disposition Code");
+                map.put("columnHeader3", "Description");
+                break;
+            case "ncType":
+                map.put("joinNc", "nc.NC_TYPE");
+                map.put("groupTable", "NC_TYPE");
+                map.put("joinGroup", "TYPE_CODE");
+                map.put("groupDesc", "TYPE_DESC");
+                map.put("columnHeader2", "NC Type");
+                map.put("columnHeader3", "Description");
+                break;
+            case "factoryCode":
+                map.put("joinNc", "nc.NC_FACTORY_CODE");
+                map.put("groupTable", "G_FACTORY_CODE");
+                map.put("joinGroup", "FACTORY_CODE");
+                map.put("groupDesc", "FACTORY_DESC");
+                map.put("columnHeader2", "Factory Code");
+                map.put("columnHeader3", "Description");
+                break;
+            case "defectCode": 
+                map.put("joinNc", "ln.DEFECT_CODE");
+                map.put("groupTable", "G_DEFECT_CODES");
+                map.put("joinGroup", "DEFECT_CODE");
+                map.put("groupDesc", "DEF_LONG_DESC");
+                map.put("columnHeader2", "Defect Code");
+                map.put("columnHeader3", "Description");
+                break;
+            case "project":
+                map.put("joinNc", "nc.NC_PROJECT");
+                map.put("groupTable", "G_CONTRACT");
+                map.put("joinGroup", "PROJECT");
+                map.put("groupDesc", "PROJECT_DESC");
+                map.put("columnHeader2", "Project");
+                map.put("columnHeader3", null);
+                break;
+            case "contract":
+                map.put("joinNc", "nc.NC_CONTRACT");
+                map.put("groupTable", "G_CONTRACT");
+                map.put("joinGroup", "CONTRACT");
+                map.put("groupDesc", "PROJECT_DESC");
+                map.put("columnHeader2", "Contract");
+                map.put("columnHeader3", null);
+                break;
+            case "workCenter":
+                map.put("joinNc", "nc.WORK_CENTER");
+                map.put("groupTable", "G_WORK_CENTER");
+                map.put("joinGroup", "WORK_CENTER");
+                map.put("groupDesc", "WC_DESC");
+                map.put("columnHeader2", "Work Center");
+                map.put("columnHeader3", "Description");
+                break;
+            case "processCode":
+                map.put("joinNc", "nc.PROCESS_CODE");
+                map.put("groupTable", "G_PROCESS_CODE");
+                map.put("joinGroup", "PROCESS_CODE");
+                map.put("groupDesc", "PROCESS_DESC");
+                map.put("columnHeader2", "Process Code");
+                map.put("columnHeader3", "Description");
+                break;
+            case "defectLocation": 
+                map.put("joinNc", "ln.DEFECT_LOCATION");
+                map.put("groupTable", "G_DEFECT_LOCATION");
+                map.put("joinGroup", "DEFECT_LOCATION");
+                map.put("groupDesc", "DEFECT_LOC_DESC");
+                map.put("columnHeader2", "Defect Location");
+                map.put("columnHeader3", "Description");
+                break;
+            case "locationCode":
+                map.put("joinNc", "nc.NC_LOCATION");
+                map.put("groupTable", "G_LOCATION_CODES");
+                map.put("joinGroup", "LOCATE_CODE");
+                map.put("groupDesc", "LOCATE_CODE_DESC");
+                map.put("columnHeader2", "Location Code");
+                map.put("columnHeader3", "Description");
+                break;                
+            default:
+                break;
+        }
         
-        NcParetoListDTO pareto1 = new NcParetoListDTO(); 
-        pareto1.setNcnumber("NC001");
-        pareto1.setNcStatus("WCL");
-        pareto1.setNcSummary("summary first");
-        pareto1.setNcLine(tempLine);
-        
-        NcParetoListDTO pareto2 = new NcParetoListDTO(); 
-        pareto2.setNcnumber("NC001");
-        pareto2.setNcStatus("WCL");
-        pareto2.setNcSummary("summary Second");
-        pareto2.setNcLine(tempLine);
-        
-        List<NcParetoListDTO> finalTemp = new ArrayList<>();
-        finalTemp.add(pareto1);
-        finalTemp.add(pareto2);
-        
-        ncParetoGroupDataSource.add(new NcParetoDTO(new Long(1), "WCL", "This is the first summary", finalTemp));
-        ncParetoGroupDataSource.add(new NcParetoDTO(new Long(2), "WCL", "This is the second summary", finalTemp));
-        ncParetoGroupDataSource.add(new NcParetoDTO(new Long(3), "WCL", "This is the third summary", finalTemp));
-        ncParetoGroupDataSource.add(new NcParetoDTO(new Long(4), "WCL", "This is the fourth summary", finalTemp));
-        
+        return map;
     }
 }

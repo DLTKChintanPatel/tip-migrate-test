@@ -1,4 +1,4 @@
-// LINT_TAG AA3B176AF89CEA30DE704B22082A65598B62730334E726221CE7728683A911D6
+// LINT_TAG EC6F0F86921B6E8116C8E5E5C010A0E99CFF191DBD9BD6834EB8E37F2E1BC1C1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -39,7 +39,7 @@ import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.GetNcTypeToNcProcessReportTypeResponseDTO;
 import com.tiptech.tipqadatamodel.dto.updateNcTypeCaRelationRequestDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
-import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.CreateOrUpdateNcApprovalGroupRequestDTO;
 import com.tiptech.tipqaservices.dto.CreateOrUpdateNcProcReportTypeRequestDTO;
 import com.tiptech.tipqaservices.dto.CreateUpdateDeleteNcTypeToCauseCodeRequestDTO;
@@ -126,7 +126,6 @@ public class NcTypeService {
     @Autowired
     private  DefectCodesDAO  defectCodesDAO;
     
-    
     public NcTypeHistoryListResponseDTO getNcTypeHistList(NcTypeRequestDTO request){
         NcTypeHistoryListResponseDTO response = new NcTypeHistoryListResponseDTO();
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
@@ -164,7 +163,7 @@ public class NcTypeService {
         List<NcApprovals> ncApprovalsRequestList =  request.getNcApprovalsList();
         for(NcApprovals element: ncApprovalsRequestList){
             if(!element.getIsDelete().equals("T") && ( element.getIsNew().equals("T") || element.getIsEdited().equals("T"))){
-                if(!isNullorEmpty(element.getDisposition())){
+                if(!StringHelper.isNullorEmpty(element.getDisposition())){
                     element.setDisposition(element.getDisposition().toUpperCase());
                     if(element.getDisposition().contains("%") || element.getDisposition().contains("_")){
                         response.setMessage("INVALID_DISPOSITION");
@@ -177,7 +176,7 @@ public class NcTypeService {
                         return response;
                     }
                 }
-                if(!isNullorEmpty(element.getApprovalGroup())){
+                if(!StringHelper.isNullorEmpty(element.getApprovalGroup())){
                     element.setApprovalGroup(element.getApprovalGroup().toUpperCase());
                     if(element.getApprovalGroup().contains("%") || element.getApprovalGroup().contains("_")){
                         response.setMessage("INVALID_APPROVAL_GROUP");
@@ -191,7 +190,7 @@ public class NcTypeService {
                     }
                 }
                 
-                if(!isNullorEmpty(element.getLocateCode())){
+                if(!StringHelper.isNullorEmpty(element.getLocateCode())){
                     element.setLocateCode(element.getLocateCode().toUpperCase());
                     if(element.getLocateCode().contains("%") || element.getLocateCode().contains("_")){
                         response.setMessage("INVALID_LOCATION_CODE");
@@ -205,7 +204,7 @@ public class NcTypeService {
                     }
                 }
                 
-                if(isNullorEmpty(element.getApplyToWa()) || (!element.getApplyToWa().equalsIgnoreCase("T") && !element.getApplyToWa().equalsIgnoreCase("F"))){
+                if(StringHelper.isNullorEmpty(element.getApplyToWa()) || (!element.getApplyToWa().equalsIgnoreCase("T") && !element.getApplyToWa().equalsIgnoreCase("F"))){
                     response.setMessage("INVALID_WA");
                     return response;
                 }
@@ -220,16 +219,16 @@ public class NcTypeService {
         }
         
         for(NcApprovals element: ncApprovalsRequestList){
-            if(!isNullorEmpty(element.getIsDelete()) && element.getIsDelete().equals("T")){
+            if(!StringHelper.isNullorEmpty(element.getIsDelete()) && element.getIsDelete().equals("T")){
                 ncTypeDAO.deleteNcApproval(element);
             }
-            else if(!isNullorEmpty(element.getIsNew()) && element.getIsNew().equals("T")){
+            else if(!StringHelper.isNullorEmpty(element.getIsNew()) && element.getIsNew().equals("T")){
                 element.setDateModified(dateUtils.getCurrentDBDate());
                 element.setWhoModified(userInfo.getLoginId());
                 ncTypeDAO.updateSaveNcApproval(element, true);
             }
             else{
-                if(!isNullorEmpty(element.getIsEdited()) && element.getIsEdited().equals("T")){
+                if(!StringHelper.isNullorEmpty(element.getIsEdited()) && element.getIsEdited().equals("T")){
                     element.setDateModified(dateUtils.getCurrentDBDate());
                     element.setWhoModified(userInfo.getLoginId());
                     ncTypeDAO.updateSaveNcApproval(element, false);
@@ -271,7 +270,7 @@ public class NcTypeService {
         for(int i = 0; i < taskPlanTemplateList.size(); i++) {
             TaskPlanTemplateForNcTypeDTO element = taskPlanTemplateList.get(i);
             if(!"T".equals(element.getIsDelete()) && ( "T".equals(element.getIsNew()) || "T".equals(element.getIsEdited()))){
-                if (isNullorEmpty(element.getDisposition()) || element.getDisposition().contains("%") || element.getDisposition().contains("_")) {
+                if (StringHelper.isNullorEmpty(element.getDisposition()) || element.getDisposition().contains("%") || element.getDisposition().contains("_")) {
                     response.setMessage("INVALID_DISPOSITION");
                     response.setErrorIndex((long)i);
                     return response;
@@ -284,7 +283,7 @@ public class NcTypeService {
                     response.setErrorIndex((long)i);
                     return response;
                 }
-                if (isNullorEmpty(element.getTemplateName()) || element.getTemplateName().contains("%") || element.getTemplateName().contains("_")) {
+                if (StringHelper.isNullorEmpty(element.getTemplateName()) || element.getTemplateName().contains("%") || element.getTemplateName().contains("_")) {
                     response.setMessage("INVALID_TASK_PLAN_TEMPLATE");
                     response.setErrorIndex((long)i);
                     return response;
@@ -308,16 +307,16 @@ public class NcTypeService {
         }
         
         for(TaskPlanTemplateForNcTypeDTO element: taskPlanTemplateList){
-            if(!isNullorEmpty(element.getIsDelete()) && "T".equals(element.getIsDelete())){
+            if(!StringHelper.isNullorEmpty(element.getIsDelete()) && "T".equals(element.getIsDelete())){
                 ncTypeDAO.deleteTaskPlanTemplateRelation(element);
             }
-            else if(!isNullorEmpty(element.getIsNew()) && "T".equals(element.getIsNew())){
+            else if(!StringHelper.isNullorEmpty(element.getIsNew()) && "T".equals(element.getIsNew())){
                 element.setDateModified(dateUtils.getCurrentDBDate());
                 element.setWhoModified(userInfo.getLoginId());
                 ncTypeDAO.updateSaveTaskPlanTemplateRelation(element, true);
             }
             else{
-                if(!isNullorEmpty(element.getIsEdited()) && "T".equals(element.getIsEdited())){
+                if(!StringHelper.isNullorEmpty(element.getIsEdited()) && "T".equals(element.getIsEdited())){
                     element.setDateModified(dateUtils.getCurrentDBDate());
                     element.setWhoModified(userInfo.getLoginId());
                     ncTypeDAO.updateSaveTaskPlanTemplateRelation(element, false);
@@ -373,7 +372,7 @@ public class NcTypeService {
         List<NcTypeRptTypeRel> ncTypeToNcProcessTypeRequestList =  request.getNcTypeToNcProcessTypeList();
         for(NcTypeRptTypeRel element: ncTypeToNcProcessTypeRequestList){
             if(!element.getIsDelete().equals("T") && ( element.getIsNew().equals("T") || element.getIsEdited().equals("T"))){
-                if(!isNullorEmpty(element.getNcRptType())){
+                if(!StringHelper.isNullorEmpty(element.getNcRptType())){
                     element.setNcRptType(element.getNcRptType().toUpperCase());
                     if(element.getNcRptType().contains("%") || element.getNcRptType().contains("_")){
                         response.setMessage("INVALID_PROCESS_REPORT_TYPE");
@@ -396,16 +395,16 @@ public class NcTypeService {
         }
         
         for(NcTypeRptTypeRel element: ncTypeToNcProcessTypeRequestList){
-            if(!isNullorEmpty(element.getIsDelete()) && element.getIsDelete().equals("T")){
+            if(!StringHelper.isNullorEmpty(element.getIsDelete()) && element.getIsDelete().equals("T")){
                 ncTypeRptTypeRelDAO.deleteNcTypeRptTypeRel(element);
             }
-            else if(!isNullorEmpty(element.getIsNew()) && element.getIsNew().equals("T")){
+            else if(!StringHelper.isNullorEmpty(element.getIsNew()) && element.getIsNew().equals("T")){
                 element.setDateModified(dateUtils.getCurrentDBDate());
                 element.setWhoModified(userInfo.getLoginId());
                 ncTypeRptTypeRelDAO.saveOrUpdateNcTypeRptTypeRel(element, true);
             }
             else{
-                if(!isNullorEmpty(element.getIsEdited()) && element.getIsEdited().equals("T")){
+                if(!StringHelper.isNullorEmpty(element.getIsEdited()) && element.getIsEdited().equals("T")){
                     element.setDateModified(dateUtils.getCurrentDBDate());
                     element.setWhoModified(userInfo.getLoginId());
                     ncTypeRptTypeRelDAO.saveOrUpdateNcTypeRptTypeRel(element, false);
@@ -478,7 +477,7 @@ public class NcTypeService {
         List<NcTypeCcCdRel> ncTypeToCauseCodeRequestList =  request.getNcTypeToCauseCodeRelationList();
         for(NcTypeCcCdRel element: ncTypeToCauseCodeRequestList){
             if(!element.getIsDelete().equals("T") && ( element.getIsNew().equals("T") || element.getIsEdited().equals("T"))){
-                if(!isNullorEmpty(element.getCauseCode())){
+                if(!StringHelper.isNullorEmpty(element.getCauseCode())){
                     element.setCauseCode(element.getCauseCode().toUpperCase());
                     if(element.getCauseCode().contains("%") || element.getCauseCode().contains("_")){
                         response.setMessage("INVALID_CAUSE_CODE");
@@ -504,16 +503,16 @@ public class NcTypeService {
         }
         
         for(NcTypeCcCdRel element: ncTypeToCauseCodeRequestList){
-            if(!isNullorEmpty(element.getIsDelete()) && element.getIsDelete().equals("T")){
+            if(!StringHelper.isNullorEmpty(element.getIsDelete()) && element.getIsDelete().equals("T")){
                 ncTypeDAO.deleteNcTypeToCauseCode(element);
             }
-            else if(!isNullorEmpty(element.getIsNew()) && element.getIsNew().equals("T")){
+            else if(!StringHelper.isNullorEmpty(element.getIsNew()) && element.getIsNew().equals("T")){
                 element.setDateModified(dateUtils.getCurrentDBDate());
                 element.setWhoModified(userInfo.getLoginId());
                 ncTypeDAO.createUpdateNcTypeToCauseCode(element, true);
             }
             else{
-                if(!isNullorEmpty(element.getIsEdited()) && element.getIsEdited().equals("T")){
+                if(!StringHelper.isNullorEmpty(element.getIsEdited()) && element.getIsEdited().equals("T")){
                     element.setDateModified(dateUtils.getCurrentDBDate());
                     element.setWhoModified(userInfo.getLoginId());
                     ncTypeDAO.createUpdateNcTypeToCauseCode(element, false);
@@ -552,7 +551,7 @@ public class NcTypeService {
         List<NcTypDefCdRel> ncTypeToDefectCodeRequestList =  request.getNcTypeToDefectCodeRelationList();
         for(NcTypDefCdRel element: ncTypeToDefectCodeRequestList){
             if(!element.getIsDelete().equals("T") && ( element.getIsNew().equals("T") || element.getIsEdited().equals("T"))){
-                if(!isNullorEmpty(element.getDefectCode())){
+                if(!StringHelper.isNullorEmpty(element.getDefectCode())){
                     element.setDefectCode(element.getDefectCode().toUpperCase());
                     if(element.getDefectCode().contains("%") || element.getDefectCode().contains("_")){
                         response.setMessage("INVALID_DEFECT_CODE");
@@ -578,16 +577,16 @@ public class NcTypeService {
         }
         
         for(NcTypDefCdRel element: ncTypeToDefectCodeRequestList){
-            if(!isNullorEmpty(element.getIsDelete()) && element.getIsDelete().equals("T")){
+            if(!StringHelper.isNullorEmpty(element.getIsDelete()) && element.getIsDelete().equals("T")){
                 ncTypeDAO.deleteNcTypeToDefectCode(element);
             }
-            else if(!isNullorEmpty(element.getIsNew()) && element.getIsNew().equals("T")){
+            else if(!StringHelper.isNullorEmpty(element.getIsNew()) && element.getIsNew().equals("T")){
                 element.setDateModified(dateUtils.getCurrentDBDate());
                 element.setWhoModified(userInfo.getLoginId());
                 ncTypeDAO.createUpdateNcTypeToDefectCode(element, true);
             }
             else{
-                if(!isNullorEmpty(element.getIsEdited()) && element.getIsEdited().equals("T")){
+                if(!StringHelper.isNullorEmpty(element.getIsEdited()) && element.getIsEdited().equals("T")){
                     element.setDateModified(dateUtils.getCurrentDBDate());
                     element.setWhoModified(userInfo.getLoginId());
                     ncTypeDAO.createUpdateNcTypeToDefectCode(element, false);
@@ -626,7 +625,7 @@ public class NcTypeService {
         List<NcTypDisCdRel> ncTypeToDispCodeRequestList =  request.getNcTypeToDispCodeRelationList();
         for(NcTypDisCdRel element: ncTypeToDispCodeRequestList){
             if(!element.getIsDelete().equals("T") && ( element.getIsNew().equals("T") || element.getIsEdited().equals("T"))){
-                if(!isNullorEmpty(element.getDisCode())){
+                if(!StringHelper.isNullorEmpty(element.getDisCode())){
                     element.setDisCode(element.getDisCode().toUpperCase());
                     if(element.getDisCode().contains("%") || element.getDisCode().contains("_")){
                         response.setMessage("INVALID_DISP_CODE");
@@ -652,16 +651,16 @@ public class NcTypeService {
         }
         
         for(NcTypDisCdRel element: ncTypeToDispCodeRequestList){
-            if(!isNullorEmpty(element.getIsDelete()) && element.getIsDelete().equals("T")){
+            if(!StringHelper.isNullorEmpty(element.getIsDelete()) && element.getIsDelete().equals("T")){
                 ncTypeDAO.deleteNcTypeToDispCode(element);
             }
-            else if(!isNullorEmpty(element.getIsNew()) && element.getIsNew().equals("T")){
+            else if(!StringHelper.isNullorEmpty(element.getIsNew()) && element.getIsNew().equals("T")){
                 element.setDateModified(dateUtils.getCurrentDBDate());
                 element.setWhoModified(userInfo.getLoginId());
                 ncTypeDAO.createUpdateNcTypeToDispCode(element, true);
             }
             else{
-                if(!isNullorEmpty(element.getIsEdited()) && element.getIsEdited().equals("T")){
+                if(!StringHelper.isNullorEmpty(element.getIsEdited()) && element.getIsEdited().equals("T")){
                     element.setDateModified(dateUtils.getCurrentDBDate());
                     element.setWhoModified(userInfo.getLoginId());
                     ncTypeDAO.createUpdateNcTypeToDispCode(element, false);

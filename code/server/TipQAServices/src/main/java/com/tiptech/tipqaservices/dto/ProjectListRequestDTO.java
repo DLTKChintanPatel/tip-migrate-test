@@ -1,4 +1,4 @@
-// LINT_TAG 2DAEF44065C18DDB4B6BF2936F78DC69D1AC9141AD69B5973E42B4E5CEE88AF2
+// LINT_TAG C9C4A5F79E5AB62674F2EB5872745ABE3A7DFCEF4B1548D8902691013CC1808B
 
 package com.tiptech.tipqaservices.dto;
 
@@ -12,7 +12,8 @@ public class ProjectListRequestDTO extends BaseRequestDTO{
     private String project;
     private String contract;
     private String priorityRating;
-
+    private String projectDesc;
+    
     public String getProject() {
         return project;
     }
@@ -35,6 +36,14 @@ public class ProjectListRequestDTO extends BaseRequestDTO{
 
     public void setPriorityRating(String priorityRating) {
         this.priorityRating = priorityRating;
+    }
+
+    public String getProjectDesc() {
+        return projectDesc;
+    }
+
+    public void setProjectDesc(String projectDesc) {
+        this.projectDesc = projectDesc;
     }
     
 }
