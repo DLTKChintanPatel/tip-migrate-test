@@ -7,8 +7,17 @@
 
 package com.tiptech.tipqaweb.controller;
 
+import com.tiptech.tipqadatamodel.dto.SecGrpToAmTypeRelResponseDTO;
+import com.tiptech.tipqadatamodel.dto.SecGrpToAmTypeRelSaveRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SecGrpToCaTypeRelResponseDTO;
+import com.tiptech.tipqadatamodel.dto.SecGrpToCaTypeRelSaveRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SecGrpToChTypeRelResponseDTO;
+import com.tiptech.tipqadatamodel.dto.SecGrpToChTypeRelSaveRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SecGrpToDmTypeRelResponseDTO;
+import com.tiptech.tipqadatamodel.dto.SecGrpToDmTypeRelSaveRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SecGrpToLoginIdListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SecGrpToLoginIdListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.SecGrpToSprTypeRelResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SecurityGroupFindFormRequestDTO;
 import com.tiptech.tipqaservices.dto.SecGrpRelListRequestDTO;
 import com.tiptech.tipqaservices.dto.SecGrpToApprRelListResponseDTO;
@@ -136,6 +145,141 @@ public class SecurityGroupController {
         } catch ( Exception e ) {
             logger.error( e.getMessage(), e );
             response = new SecGrpToNcTypeRelResponseDTO();
+            response.setMessage( "Service failed due to unexpected exception." + e.getMessage() );
+        }
+        return response;
+    }
+    
+    @RequestMapping( value = "securityGroup/amTypeRel/list", method = RequestMethod.PUT )
+    public @ResponseBody SecGrpToAmTypeRelResponseDTO getSecToAmTypeRelList(@RequestBody SecGrpRelListRequestDTO req){
+        SecGrpToAmTypeRelResponseDTO response = new SecGrpToAmTypeRelResponseDTO();
+        try {
+            if (req != null && req.validate()) {
+                response = securityGroupService.getSecToAmTypeRelList( req );
+            }
+        } catch ( Exception e ) {
+            logger.error( e.getMessage(), e );
+            response = new SecGrpToAmTypeRelResponseDTO();
+            response.setMessage( "Service failed due to unexpected exception." + e.getMessage() );
+        }
+        return response;
+    }
+    
+    @RequestMapping( value = "securityGroup/amTypeRel/update", method = RequestMethod.PUT )
+    public @ResponseBody SecGrpToAmTypeRelResponseDTO saveUpdateSecToAmTypeRel(@RequestBody SecGrpToAmTypeRelSaveRequestDTO req){
+        SecGrpToAmTypeRelResponseDTO response = new SecGrpToAmTypeRelResponseDTO();
+        try {
+            if (req != null && req.validate()) {
+                response = securityGroupService.saveUpdateSecToAmTypeRel( req );
+            }
+        } catch ( Exception e ) {
+            logger.error( e.getMessage(), e );
+            response = new SecGrpToAmTypeRelResponseDTO();
+            response.setMessage( "Service failed due to unexpected exception." + e.getMessage() );
+        }
+        return response;
+    }
+    
+    @RequestMapping( value = "securityGroup/caTypeRel/list", method = RequestMethod.PUT )
+    public @ResponseBody SecGrpToCaTypeRelResponseDTO getSecToCaTypeRelList(@RequestBody SecGrpRelListRequestDTO req){
+        SecGrpToCaTypeRelResponseDTO response = new SecGrpToCaTypeRelResponseDTO();
+        try {
+            if (req != null && req.validate()) {
+                response = securityGroupService.getSecToCaTypeRelList( req );
+            }
+        } catch ( Exception e ) {
+            logger.error( e.getMessage(), e );
+            response = new SecGrpToCaTypeRelResponseDTO();
+            response.setMessage( "Service failed due to unexpected exception." + e.getMessage() );
+        }
+        return response;
+    }
+    
+    @RequestMapping( value = "securityGroup/caTypeRel/update", method = RequestMethod.PUT )
+    public @ResponseBody SecGrpToCaTypeRelResponseDTO saveUpdateSecToCaTypeRel(@RequestBody SecGrpToCaTypeRelSaveRequestDTO req){
+        SecGrpToCaTypeRelResponseDTO response = new SecGrpToCaTypeRelResponseDTO();
+        try {
+            if (req != null && req.validate()) {
+                response = securityGroupService.saveUpdateSecToCaTypeRel( req );
+            }
+        } catch ( Exception e ) {
+            logger.error( e.getMessage(), e );
+            response = new SecGrpToCaTypeRelResponseDTO();
+            response.setMessage( "Service failed due to unexpected exception." + e.getMessage() );
+        }
+        return response;
+    }
+    
+    @RequestMapping( value = "securityGroup/chTypeRel/list", method = RequestMethod.PUT )
+    public @ResponseBody SecGrpToChTypeRelResponseDTO getSecToChTypeRelList(@RequestBody SecGrpRelListRequestDTO req){
+        SecGrpToChTypeRelResponseDTO response = new SecGrpToChTypeRelResponseDTO();
+        try {
+            if (req != null && req.validate()) {
+                response = securityGroupService.getSecToChTypeRelList( req );
+            }
+        } catch ( Exception e ) {
+            logger.error( e.getMessage(), e );
+            response = new SecGrpToChTypeRelResponseDTO();
+            response.setMessage( "Service failed due to unexpected exception." + e.getMessage() );
+        }
+        return response;
+    }
+    
+    @RequestMapping( value = "securityGroup/chTypeRel/update", method = RequestMethod.PUT )
+    public @ResponseBody SecGrpToChTypeRelResponseDTO saveUpdateSecToChTypeRel(@RequestBody SecGrpToChTypeRelSaveRequestDTO req){
+        SecGrpToChTypeRelResponseDTO response = new SecGrpToChTypeRelResponseDTO();
+        try {
+            if (req != null && req.validate()) {
+                response = securityGroupService.saveUpdateSecToChTypeRel( req );
+            }
+        } catch ( Exception e ) {
+            logger.error( e.getMessage(), e );
+            response = new SecGrpToChTypeRelResponseDTO();
+            response.setMessage( "Service failed due to unexpected exception." + e.getMessage() );
+        }
+        return response;
+    }
+    
+    @RequestMapping( value = "securityGroup/dmTypeRel/list", method = RequestMethod.PUT )
+    public @ResponseBody SecGrpToDmTypeRelResponseDTO getSecToDmTypeRelList(@RequestBody SecGrpRelListRequestDTO req){
+        SecGrpToDmTypeRelResponseDTO response = new SecGrpToDmTypeRelResponseDTO();
+        try {
+            if (req != null && req.validate()) {
+                response = securityGroupService.getSecToDmTypeRelList( req );
+            }
+        } catch ( Exception e ) {
+            logger.error( e.getMessage(), e );
+            response = new SecGrpToDmTypeRelResponseDTO();
+            response.setMessage( "Service failed due to unexpected exception." + e.getMessage() );
+        }
+        return response;
+    }
+    
+    @RequestMapping( value = "securityGroup/dmTypeRel/update", method = RequestMethod.PUT )
+    public @ResponseBody SecGrpToDmTypeRelResponseDTO saveUpdateSecToDmTypeRel(@RequestBody SecGrpToDmTypeRelSaveRequestDTO req){
+        SecGrpToDmTypeRelResponseDTO response = new SecGrpToDmTypeRelResponseDTO();
+        try {
+            if (req != null && req.validate()) {
+                response = securityGroupService.saveUpdateSecToDmTypeRel( req );
+            }
+        } catch ( Exception e ) {
+            logger.error( e.getMessage(), e );
+            response = new SecGrpToDmTypeRelResponseDTO();
+            response.setMessage( "Service failed due to unexpected exception." + e.getMessage() );
+        }
+        return response;
+    }
+    
+    @RequestMapping( value = "securityGroup/sprTypeRel/list", method = RequestMethod.PUT )
+    public @ResponseBody SecGrpToSprTypeRelResponseDTO getSecToSprTypeRelList(@RequestBody SecGrpRelListRequestDTO req){
+        SecGrpToSprTypeRelResponseDTO response = new SecGrpToSprTypeRelResponseDTO();
+        try {
+            if (req != null && req.validate()) {
+                response = securityGroupService.getSecToSprTypeRelList( req );
+            }
+        } catch ( Exception e ) {
+            logger.error( e.getMessage(), e );
+            response = new SecGrpToSprTypeRelResponseDTO();
             response.setMessage( "Service failed due to unexpected exception." + e.getMessage() );
         }
         return response;
