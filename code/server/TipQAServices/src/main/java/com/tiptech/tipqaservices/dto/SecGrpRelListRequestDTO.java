@@ -10,7 +10,7 @@ package com.tiptech.tipqaservices.dto;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 
 
-public class SecGrpToApprRelListRequestDTO {
+public class SecGrpRelListRequestDTO {
     
     private String securityGroup;
     private String businessUnit;
