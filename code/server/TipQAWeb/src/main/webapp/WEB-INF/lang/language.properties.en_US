@@ -5669,3 +5669,8 @@ ENTER_SECURITY_GROUP = Please Enter Security Group
 PLEASE_ENTER_A_LOGIN_ID_BEFORE_CONTINUING = Please enter a Login Id before Continuing.
 EMAIL_ABSENT_FOR_RECEIVE_EMAIL_MESSAGE = If any "Receive Email Message" box is checked, you must enter an Email Address for this Login Id.ENTER_SECURITY_GROUP = Please Enter Security Group
 LOGIN_ID_LIST = Login Id List
+ENTER_VALID_AM_TYPE = Please enter valid AM Type before continuing.
+ENTER_VALID_CA_TYPE = Please enter valid CA Type before continuing.
+ENTER_VALID_CH_TYPE = Please enter valid CH Type before continuing.
+ENTER_VALID_DM_TYPE = Please enter valid DM Type before continuing.
+ENTER_VALID_SPR_TYPE = Please enter valid SPR Type before continuing.

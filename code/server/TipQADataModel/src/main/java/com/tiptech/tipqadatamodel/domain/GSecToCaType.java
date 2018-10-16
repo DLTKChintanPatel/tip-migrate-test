@@ -1,5 +1,13 @@
+// LINT_TAG F37D0F0766588A59474D2386E93D36C29FAFC90DF3DA97E272B635C057CE5D32
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
+
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import java.util.Date;
+
 
 
 
@@ -19,6 +27,10 @@ public class GSecToCaType  implements java.io.Serializable {
      private String allowEdit;
      private String allowView;
      private String allowClose;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
+    private Date dateModified;
+    private String whoModified;
 
     public GSecToCaType() {
     }
@@ -107,8 +119,21 @@ public class GSecToCaType  implements java.io.Serializable {
         this.allowClose = allowClose;
     }
 
+    public Date getDateModified() {
+        return dateModified;
+    }
 
+    public void setDateModified(Date dateModified) {
+        this.dateModified = dateModified;
+    }
 
+    public String getWhoModified() {
+        return whoModified;
+    }
+
+    public void setWhoModified(String whoModified) {
+        this.whoModified = whoModified;
+    }
 
 }
 
