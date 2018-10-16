@@ -13,11 +13,13 @@ import acSecurityGroupQuery from './acSecurityGroupQuery/acSecurityGroupQuery';
 import acSecurityGroupSecurityView from './acSecurityGroupSecurityView/acSecurityGroupSecurityView';
 import acSecurityGroupList from './acSecurityGroupList/acSecurityGroupList';
 import acSecurityGroupApprovalRel from './acSecurityGroupApprovalRel/acSecurityGroupApprovalRel';
+import acSecurityGroupLoginId from './acSecurityGroupLoginId/acSecurityGroupLoginId';
 
 let acSecurityGroup = angular.module( 'app.acsecuritygroup', [
     'ui.router',
     'ui.bootstrap',  
     acSecurityGroupQuery.name , acSecurityGroupSecurityView.name, acSecurityGroupList.name, acSecurityGroupApprovalRel.name,
+    acSecurityGroupLoginId.name, 
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
         $urlRouterProvider.otherwise( '/' );

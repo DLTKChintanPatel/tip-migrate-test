@@ -1,4 +1,4 @@
-// LINT_TAG 92238E01AF20D425EC4070C92E145981C50C105D8CC6D3B678655FC1DC7470B2
+// LINT_TAG F661A6E588236519C5D2222D68AE714563F452489EB47010E6DD7A5047D398FA
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../components.controller';
@@ -314,6 +314,9 @@ class LoginIdController extends ComponentController {
                         self.domain.preserveCurrentBusinessUnitDetail = angular.copy(self.domain.currentBusinessUnitDetail);
                         self.loadCurrentBusinessUnitCommentText(self);
                     }
+                    if(!self.domain.loginIdGridData.some(item => item.loginid === self.domain.currentSelectedLoginIdDetail.loginid)) {
+                        self.insertNewLoginIdIntoList(self);
+                    }
                     self.domain.addedCountryCodeList = [];
                     self.domain.deletedCountryCodeList = [];
                     self.domain.isEditMode = false;
@@ -324,6 +327,24 @@ class LoginIdController extends ComponentController {
                 }
             })
         }
+    }
+
+    insertNewLoginIdIntoList(self) {
+        let tempLoginIdRecord = {
+            ...self.domain.currentSelectedLoginIdDetail,
+            supervisor: self.domain.currentBusinessUnitDetail.supervisor,
+            businessUnit: self.domain.currentBusinessUnitDetail.businessUnit,
+            departmentNum: self.domain.currentBusinessUnitDetail.deptNum,
+            restrictAccessToCustomer: self.domain.currentBusinessUnitDetail.restrictCustomer,
+            customerName: self.domain.currentBusinessUnitDetail.restrictCustomerName,
+            workShift: self.domain.currentBusinessUnitDetail.workShift,
+            showPartCost: self.domain.currentBusinessUnitDetail.printPartCost,
+            printPartCost: self.domain.currentBusinessUnitDetail.showPartCost
+        }
+        self.domain.currentSelectedLoginIdRecord = tempLoginIdRecord;
+        self.domain.loginIdGridData.push(self.domain.currentSelectedLoginIdRecord);
+        self.domain.currentLoginIdGridResults.push(self.domain.currentSelectedLoginIdRecord);
+        self.domain.currentRecordIndex = self.domain.loginIdGridData.length - 1;
     }
 
     deleteLoginId() {

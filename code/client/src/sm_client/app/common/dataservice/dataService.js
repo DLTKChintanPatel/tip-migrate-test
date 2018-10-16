@@ -4151,6 +4151,10 @@ class DataService {
         return this.doPut("securityGroup/saveOrUpdate", params);
     }
 
+    getSecGrpToLoginIdList(params) {
+        return this.doPut("securityGroup/loginId/list", params);
+    }
+
     static factory ( $q, $http, restService ) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService( $q, $http, restService );
