@@ -1,4 +1,4 @@
-// LINT_TAG 79C54DD8F585A0381F4E2541FEA462541380F74C5AF714CC22AF17BBB94A3012
+// LINT_TAG FFEAE0F0B69F2A7A7C4B4BF321D2F0A7BDD407069F4D639AAE20668467E5E1D
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -91,6 +91,8 @@ class ReceiverFindFormController {
                 angular.element( '#warningMess' ).modal( 'show' );
             } else {
                 this.receiverListGridData = data.data.receiverList;
+                let datagrid = getGridInstance( this.receiverListGridContainer );
+                datagrid.refresh();
             }
         } );
     }

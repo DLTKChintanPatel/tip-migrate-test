@@ -1,4 +1,4 @@
-// LINT_TAG F93C26DA1201DBC2645F476D3D1A3B63127B42BAE4566191E60E85ECA6B8D0AE
+// LINT_TAG 3CB750C22D8D8623B7F4B1CFA2EF2322007F3F658DEC74593C7C1BAB97882330
 'use strict';
 import $log from 'hlog';
 import acSecurityGroupController from '../acSecurityGroup.controller';
@@ -99,7 +99,6 @@ class acSecurityGroupAmTypeRelController extends acSecurityGroupController {
             allowCreate: "F",
             allowEdit: "F",
             allowView: "F",
-            allowClose: "F",
             gsecToAmTypePk: 0
         }
         this.secGrpToAmTypeRelationGridData.push(params);
@@ -244,7 +243,7 @@ class acSecurityGroupAmTypeRelController extends acSecurityGroupController {
             $log.info('onEditingStart', e);
             var index = self.secGrpToAmTypeRelationGridData.indexOf(e.data);
             if (index != self.selectedRelationIndex) {
-                if(e.column.dataField == 'allowCreate' || e.column.dataField == 'allowEdit' || e.column.dataField == 'allowView' || e.column.dataField == 'allowClose'){
+                if(e.column.dataField == 'allowCreate' || e.column.dataField == 'allowEdit' || e.column.dataField == 'allowView'){
                     e.cancel = true;
                 }
                 if(self.relationDataEdited == true) {
@@ -291,14 +290,7 @@ class acSecurityGroupAmTypeRelController extends acSecurityGroupController {
                     self.dataModified(true, false);
                 };
             }
-            if ( e.dataField == "allowClose" ) {
-                e.editorOptions.onValueChanged = function ( args ) {
-                    $log.info( 'onValueChanged', args );
-                    e.row.data.allowClose = args.value == true ? 'T' : 'F';
-                    self.dataModified(true, false);
                 };
-            }
-        };
 
         let superCustomizeColumns = gridConfig.customizeColumns;
         gridConfig.customizeColumns = (columns, refreshColumnOnly) => {
