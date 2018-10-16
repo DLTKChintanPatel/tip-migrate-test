@@ -1,4 +1,4 @@
-// LINT_TAG 97BF2A32E86DED9F00A3C0E5EC8CB47DB34F9DC34E1B98B97A547BA27CDC35A
+// LINT_TAG 6753E577BDD78DBA2E3715B24A42CC8810AE868A0784EA4B417BF55524C32607
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -2371,7 +2371,7 @@ class ncDiscrepancyController extends NonconformanceController {
     }
 
     updateQuantityBasedOnGrid () {
-        if ( this.serialAssignGridData && this.ncData.seralized ) {
+        if ( this.serialAssignGridData && (this.ncRecord.ncSerials === 'T' || this.ncRecord.ncLotControlled === 'T') ) {
             let quantity = 0;
             for ( let i = 0; i < this.serialAssignGridData.length ; i++ ) {
                 quantity = quantity + this.serialAssignGridData[i].quantity;
