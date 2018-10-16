@@ -11,7 +11,7 @@ import com.tiptech.tipqadatamodel.domain.GSecToApprGrp;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.util.List;
 
-public class SecGrpToApprRelSaveReqestDTO {
+public class SecGrpToApprRelSaveRequestDTO {
     
     private String securityGroup;
     private String businessUnit;

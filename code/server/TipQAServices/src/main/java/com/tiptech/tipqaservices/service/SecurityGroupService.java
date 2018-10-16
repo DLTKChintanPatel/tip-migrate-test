@@ -1,4 +1,4 @@
-// LINT_TAG 1D70DD2AEE0C4D3FB0199B122CA559024CCF4567A7DF4D4EDB6D9D1CAC7BD79A
+// LINT_TAG 287DD686684D2D8EF746D491F4FC376F143EBBC6165D248F507E4678CD6129A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,6 +8,7 @@
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.GApprovalGroupsDAO;
+import com.tiptech.tipqadatamodel.dao.NcTypeDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.domain.AcPwadmin;
 import com.tiptech.tipqadatamodel.domain.AcSecurityGroup;
@@ -17,8 +18,10 @@ import com.tiptech.tipqadatamodel.domain.ChPwadmin;
 import com.tiptech.tipqadatamodel.domain.DmPwadmin;
 import com.tiptech.tipqadatamodel.domain.GApprGroups;
 import com.tiptech.tipqadatamodel.domain.GSecToApprGrp;
+import com.tiptech.tipqadatamodel.domain.GSecToNcType;
 import com.tiptech.tipqadatamodel.domain.IpPwadmin;
 import com.tiptech.tipqadatamodel.domain.NcPwadmin;
+import com.tiptech.tipqadatamodel.domain.NcType;
 import com.tiptech.tipqadatamodel.domain.RiPwadmin;
 import com.tiptech.tipqadatamodel.domain.SfePwadmin;
 import com.tiptech.tipqadatamodel.domain.SnPwadmin;
@@ -29,9 +32,12 @@ import com.tiptech.tipqadatamodel.dto.SecurityGroupFindFormRequestDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.SecGrpToApprDTO;
-import com.tiptech.tipqaservices.dto.SecGrpToApprRelListRequestDTO;
+import com.tiptech.tipqaservices.dto.SecGrpRelListRequestDTO;
 import com.tiptech.tipqaservices.dto.SecGrpToApprRelListResponseDTO;
-import com.tiptech.tipqaservices.dto.SecGrpToApprRelSaveReqestDTO;
+import com.tiptech.tipqaservices.dto.SecGrpToApprRelSaveRequestDTO;
+import com.tiptech.tipqaservices.dto.SecGrpToNcTypeRelDTO;
+import com.tiptech.tipqaservices.dto.SecGrpToNcTypeRelResponseDTO;
+import com.tiptech.tipqaservices.dto.SecGrpToNcTypeRelSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.SecurityGroupQueryResponseDTO;
 import com.tiptech.tipqaservices.dto.SecurityGroupSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.SecurityGroupSaveResponseDTO;
@@ -59,6 +65,9 @@ public class SecurityGroupService {
     
     @Autowired
     private GApprovalGroupsDAO gApprovalGroupDao;
+    
+    @Autowired
+    private NcTypeDAO ncTypeDao;
     
     @Autowired
     private DateUtils dateUtils;
@@ -128,12 +137,12 @@ public class SecurityGroupService {
         securityDao.saveOrUpdateObjectInDb(dmPwadmin);
     }
     
-    public SecGrpToApprRelListResponseDTO getSecToApprRelList(SecGrpToApprRelListRequestDTO request) {
+    public SecGrpToApprRelListResponseDTO getSecToApprRelList(SecGrpRelListRequestDTO request) {
         SecGrpToApprRelListResponseDTO response = new SecGrpToApprRelListResponseDTO();
         List<SecGrpToApprDTO> res = new ArrayList();
 
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
-        List<GSecToApprGrp> secGrpToApprList = securityDao.getSecGrpToApprRelList(request.getSecurityGroup(), request.getBusinessUnit());
+        List<GSecToApprGrp> secGrpToApprList = securityDao.getSecGrpRelList(request.getSecurityGroup(), request.getBusinessUnit(), GSecToApprGrp.class);
 
         for (int i = 0; i < secGrpToApprList.size(); i++) {
             SecGrpToApprDTO obj = new SecGrpToApprDTO();
@@ -147,7 +156,7 @@ public class SecurityGroupService {
         return response;
     }
 
-    public SecGrpToApprRelListResponseDTO saveUpdateSecToApprRel(SecGrpToApprRelSaveReqestDTO request) throws Exception {
+    public SecGrpToApprRelListResponseDTO saveUpdateSecToApprRel(SecGrpToApprRelSaveRequestDTO request) throws Exception {
         SecGrpToApprRelListResponseDTO response = new SecGrpToApprRelListResponseDTO();
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         for (int i = 0; i < request.getSecGrpToApprRelList().size(); i++) {
@@ -163,10 +172,55 @@ public class SecurityGroupService {
                 securityDao.deleteObjectInDb(request.getSecGrpToApprRelList().get(i));
             }  
             if(StringHelper.isNullorEmpty(response.getMessage())) {
-                SecGrpToApprRelListRequestDTO listRequest = new SecGrpToApprRelListRequestDTO();
+                SecGrpRelListRequestDTO listRequest = new SecGrpRelListRequestDTO();
                 listRequest.setSecurityGroup(request.getSecurityGroup());
                 listRequest.setBusinessUnit(request.getBusinessUnit());
                 response = this.getSecToApprRelList(listRequest);
+            }
+        }
+        return response;
+    }
+    
+    public SecGrpToNcTypeRelResponseDTO getSecToNcTypeRelList(SecGrpRelListRequestDTO request) {
+        SecGrpToNcTypeRelResponseDTO response = new SecGrpToNcTypeRelResponseDTO();
+        List<SecGrpToNcTypeRelDTO> res = new ArrayList();
+
+        List<GSecToNcType> secGrpToNcTypes = securityDao.getSecGrpRelList(request.getSecurityGroup(), request.getBusinessUnit(), GSecToNcType.class);
+
+        for (int i = 0; i < secGrpToNcTypes.size(); i++) {
+            SecGrpToNcTypeRelDTO obj = new SecGrpToNcTypeRelDTO();
+            BeanUtils.copyProperties(secGrpToNcTypes.get(i), obj);
+            NcType ncType = ncTypeDao.getNcType(secGrpToNcTypes.get(i).getNcType(), 0, request.getBusinessUnit());
+            obj.setNcTypeDesc(ncType.getTypeDesc());
+            res.add(obj);
+        }
+        response.setSecurityGrpToNcTypeRelList(res);
+
+        return response;
+    }
+
+    public SecGrpToNcTypeRelResponseDTO saveUpdateSecToNcTypeRel(SecGrpToNcTypeRelSaveRequestDTO request) throws Exception {
+        SecGrpToNcTypeRelResponseDTO response = new SecGrpToNcTypeRelResponseDTO();
+        //There is no NC type in Master Business unit hence just use business unit
+        //Need to use businessUnits in other ralations
+//        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        for (int i = 0; i < request.getSecGrpToNcTypeRelList().size(); i++) {
+            if(!request.isIsDeleting()) {
+                NcType ncType = ncTypeDao.getNcType( request.getSecGrpToNcTypeRelList().get(i).getNcType(), 0, request.getBusinessUnit());
+                if (!isNull(ncType)) {
+                    request.getSecGrpToNcTypeRelList().get(i).setDateModified(dateUtils.getCurrentDBDate());
+                    securityDao.saveOrUpdate(request.getSecGrpToNcTypeRelList().get(i));
+                } else {
+                    response.setMessage("ENTER_VALID_NC_TYPE");
+                }
+            } else {
+                securityDao.deleteObjectInDb(request.getSecGrpToNcTypeRelList().get(i));
+            }  
+            if(StringHelper.isNullorEmpty(response.getMessage())) {
+                SecGrpRelListRequestDTO listRequest = new SecGrpRelListRequestDTO();
+                listRequest.setSecurityGroup(request.getSecurityGroup());
+                listRequest.setBusinessUnit(request.getBusinessUnit());
+                response = this.getSecToNcTypeRelList(listRequest);
             }
         }
         return response;

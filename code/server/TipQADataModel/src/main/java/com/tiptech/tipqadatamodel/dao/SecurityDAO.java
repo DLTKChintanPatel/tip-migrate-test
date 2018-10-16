@@ -1,4 +1,4 @@
-// LINT_TAG 414768A2EE42C16E808DAA828B055CB479DB0691F32147760C5A272940D4AA9A
+// LINT_TAG F4D40EEAF7F0C464BB8FB058E555FE12795A01A3358A10AB9E7028E40BE2052E
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcGtAccess;
@@ -739,14 +739,22 @@ public class SecurityDAO extends BaseDAO {
         return secGrpToApp;
     }
 
-   public List<GSecToApprGrp> getSecGrpToApprRelList(String securityGroup, String businessUnit) {
+//   public List<GSecToApprGrp> getSecGrpToApprRelList(String securityGroup, String businessUnit) {
+//        Session session = sessionFactory.getCurrentSession();
+//        Criteria cr = session.createCriteria(GSecToApprGrp.class);
+//        cr.add(Restrictions.eq("securityGroup", securityGroup));
+//        cr.add(Restrictions.in("businessUnit", businessUnit));
+//        List<GSecToApprGrp> secGrpToApp = cr.list();
+//        return secGrpToApp;
+//    }
+   
+    public <T> List<T> getSecGrpRelList(String securityGroup, String businessUnit, Class<T> classType) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GSecToApprGrp.class);
+        Criteria cr = session.createCriteria(classType);
         cr.add(Restrictions.eq("securityGroup", securityGroup));
         cr.add(Restrictions.in("businessUnit", businessUnit));
-        List<GSecToApprGrp> secGrpToApp = cr.list();
-        return secGrpToApp;
+        List<T> securityGroupRelObjList = (List<T>) cr.list();
+        return securityGroupRelObjList;
     }
-
     
 }

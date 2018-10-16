@@ -1,6 +1,12 @@
+// LINT_TAG E90537A6A02E1FEA9F0A25A03E2B4B9FA371DE6BFC5F677D2CBB79A071C5E9A
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import java.util.Date;
 
 
 /**
@@ -19,11 +25,15 @@ public class GSecToNcType  implements java.io.Serializable {
      private String allowEdit;
      private String allowView;
      private String allowClose;
+     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)
+     private Date dateModified;
+     private String whoModified;
 
     public GSecToNcType() {
     }
 
-    public GSecToNcType(long GSecToNcTypePk, String securityGroup, String ncType, String businessUnit, String denyCreate, String denyViewEdit, String allowCreate, String allowEdit, String allowView, String allowClose) {
+    public GSecToNcType(long GSecToNcTypePk, String securityGroup, String ncType, String businessUnit, String denyCreate, String denyViewEdit, String allowCreate, String allowEdit, String allowView, String allowClose, Date dateModified, String whoModified) {
        this.GSecToNcTypePk = GSecToNcTypePk;
        this.securityGroup = securityGroup;
        this.ncType = ncType;
@@ -34,6 +44,8 @@ public class GSecToNcType  implements java.io.Serializable {
        this.allowEdit = allowEdit;
        this.allowView = allowView;
        this.allowClose = allowClose;
+       this.dateModified = dateModified;
+       this.whoModified = whoModified;
     }
    
     public long getGSecToNcTypePk() {
@@ -107,9 +119,21 @@ public class GSecToNcType  implements java.io.Serializable {
         this.allowClose = allowClose;
     }
 
+    public Date getDateModified() {
+        return dateModified;
+    }
 
+    public void setDateModified(Date dateModified) {
+        this.dateModified = dateModified;
+    }
 
+    public String getWhoModified() {
+        return whoModified;
+    }
 
+    public void setWhoModified(String whoModified) {
+        this.whoModified = whoModified;
+    }
 }
 
 

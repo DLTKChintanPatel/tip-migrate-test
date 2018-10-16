@@ -1,4 +1,4 @@
-// LINT_TAG F0760262B7FE0A8ADB7A9782E23E554EFADE558BD8B3CF6544734198D884B9D8
+// LINT_TAG 94D7DD4D2743272842CE70FD45023C5794AB6F1E588C7D652C3DB0B7495676EE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,9 +8,11 @@
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.SecurityGroupFindFormRequestDTO;
-import com.tiptech.tipqaservices.dto.SecGrpToApprRelListRequestDTO;
+import com.tiptech.tipqaservices.dto.SecGrpRelListRequestDTO;
 import com.tiptech.tipqaservices.dto.SecGrpToApprRelListResponseDTO;
-import com.tiptech.tipqaservices.dto.SecGrpToApprRelSaveReqestDTO;
+import com.tiptech.tipqaservices.dto.SecGrpToApprRelSaveRequestDTO;
+import com.tiptech.tipqaservices.dto.SecGrpToNcTypeRelResponseDTO;
+import com.tiptech.tipqaservices.dto.SecGrpToNcTypeRelSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.SecurityGroupQueryResponseDTO;
 import com.tiptech.tipqaservices.dto.SecurityGroupSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.SecurityGroupSaveResponseDTO;
@@ -63,7 +65,7 @@ public class SecurityGroupController {
     }
     
     @RequestMapping( value = "securityGroup/apprGrpRel/list", method = RequestMethod.PUT )
-    public @ResponseBody SecGrpToApprRelListResponseDTO getSecGrpToApprRelList(@RequestBody SecGrpToApprRelListRequestDTO req){
+    public @ResponseBody SecGrpToApprRelListResponseDTO getSecGrpToApprRelList(@RequestBody SecGrpRelListRequestDTO req){
         SecGrpToApprRelListResponseDTO response = new SecGrpToApprRelListResponseDTO();
         try {
             if (req != null && req.validate()) {
@@ -78,7 +80,7 @@ public class SecurityGroupController {
     }
     
     @RequestMapping( value = "securityGroup/apprGrpRel/update", method = RequestMethod.PUT )
-    public @ResponseBody SecGrpToApprRelListResponseDTO getSecGrpToApprRelUpdate(@RequestBody SecGrpToApprRelSaveReqestDTO req){
+    public @ResponseBody SecGrpToApprRelListResponseDTO getSecGrpToApprRelUpdate(@RequestBody SecGrpToApprRelSaveRequestDTO req){
         SecGrpToApprRelListResponseDTO response = new SecGrpToApprRelListResponseDTO();
         try {
             if (req != null && req.validate()) {
@@ -87,6 +89,36 @@ public class SecurityGroupController {
         } catch ( Exception e ) {
             logger.error( e.getMessage(), e );
             response = new SecGrpToApprRelListResponseDTO();
+            response.setMessage( "Service failed due to unexpected exception." + e.getMessage() );
+        }
+        return response;
+    }
+    
+    @RequestMapping( value = "securityGroup/ncTypeRel/list", method = RequestMethod.PUT )
+    public @ResponseBody SecGrpToNcTypeRelResponseDTO getSecToNcTypeRelList(@RequestBody SecGrpRelListRequestDTO req){
+        SecGrpToNcTypeRelResponseDTO response = new SecGrpToNcTypeRelResponseDTO();
+        try {
+            if (req != null && req.validate()) {
+                response = securityGroupService.getSecToNcTypeRelList( req );
+            }
+        } catch ( Exception e ) {
+            logger.error( e.getMessage(), e );
+            response = new SecGrpToNcTypeRelResponseDTO();
+            response.setMessage( "Service failed due to unexpected exception." + e.getMessage() );
+        }
+        return response;
+    }
+    
+    @RequestMapping( value = "securityGroup/ncTypeRel/update", method = RequestMethod.PUT )
+    public @ResponseBody SecGrpToNcTypeRelResponseDTO saveUpdateSecToNcTypeRel(@RequestBody SecGrpToNcTypeRelSaveRequestDTO req){
+        SecGrpToNcTypeRelResponseDTO response = new SecGrpToNcTypeRelResponseDTO();
+        try {
+            if (req != null && req.validate()) {
+                response = securityGroupService.saveUpdateSecToNcTypeRel( req );
+            }
+        } catch ( Exception e ) {
+            logger.error( e.getMessage(), e );
+            response = new SecGrpToNcTypeRelResponseDTO();
             response.setMessage( "Service failed due to unexpected exception." + e.getMessage() );
         }
         return response;
