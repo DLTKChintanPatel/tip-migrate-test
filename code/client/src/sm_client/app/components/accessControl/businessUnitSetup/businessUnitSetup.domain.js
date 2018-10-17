@@ -33,7 +33,7 @@ class BusinessUnitSetupDomain {
 
     createNewRecord () {
         this.currentBuRecord = {
-            GBusinessUnitPk: 0,
+            gbusinessUnitPk: 0,
             businessUnit: '',
             businessUnitRev: 0,
             businessUnitDesc: '',
@@ -178,10 +178,22 @@ class BusinessUnitSetupDomain {
             ipCreateOutboundOnComplete: 'T',
             ipCreateOutboundOnUpdate: 'F',
             usePickListCreateConfig: 'F',
-            allowMassUpdateItemMaster: 'F'
+            allowMassUpdateItemMaster: 'F',
+
+            workOrderAsLotCode: 'F',
+            useCauseCodePaymentDisp: 'F',
+            approvalGroup: 'F',
+            costpointDitPaymentDisp: 'F',
+            activatePurgeData: 'F',
+            oraRiSerialTrans: 'F',
+            sendOnlyCompletedReceiver: 'F',
+            autoCreateLotConfiguration: 'F',
         };
         this.originalRecord = null;
         this.dataModified = true;
+        this.createNewDisable = true;
+        this.saveDataDisable = false;
+        this.deleteDisable = true;
     }
 
     isDataModified () {
