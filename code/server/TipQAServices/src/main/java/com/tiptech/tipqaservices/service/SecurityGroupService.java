@@ -1,4 +1,4 @@
-// LINT_TAG CF780591E81EEE85BF06FD2E7EC80AED579049A4F6F7075C10E7D01D33DF2687
+// LINT_TAG 604BCAC29F300098033815938AE0759A607A3F7699C79D7F73409E07D1C88036
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -82,6 +82,7 @@ import com.tiptech.tipqaservices.dto.SecurityGroupQueryResponseDTO;
 import com.tiptech.tipqaservices.dto.SecurityGroupSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.SecurityGroupSaveResponseDTO;
 import java.util.ArrayList;
+import java.util.Iterator;
 import java.util.List;
 import static java.util.Objects.isNull;
 import org.apache.logging.log4j.LogManager;
@@ -260,12 +261,17 @@ public class SecurityGroupService {
 
         List<GSecToNcType> secGrpToNcTypes = securityDao.getSecGrpRelList(request.getSecurityGroup(), request.getBusinessUnit(), GSecToNcType.class);
 
-        for (int i = 0; i < secGrpToNcTypes.size(); i++) {
+        for(Iterator<GSecToNcType> iterator = secGrpToNcTypes.iterator(); iterator.hasNext(); ){
             SecGrpToNcTypeRelDTO obj = new SecGrpToNcTypeRelDTO();
-            BeanUtils.copyProperties(secGrpToNcTypes.get(i), obj);
-            NcType ncType = ncTypeDao.getNcType(secGrpToNcTypes.get(i).getNcType(), 0, request.getBusinessUnit());
-            obj.setNcTypeDesc(ncType.getTypeDesc());
-            res.add(obj);
+            GSecToNcType currentRelation = iterator.next();
+            BeanUtils.copyProperties(currentRelation, obj);
+            NcType ncType = ncTypeDao.getNcType(currentRelation.getNcType(), 0, request.getBusinessUnit());
+            if( ncType != null ) {
+                obj.setNcTypeDesc(ncType.getTypeDesc());
+                res.add(obj);
+            } else {
+               iterator.remove(); 
+            }
         }
         response.setSecurityGrpToNcTypeRelList(res);
 
@@ -305,13 +311,19 @@ public class SecurityGroupService {
         List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         List<GSecToAmType> secGrpToAmTypes = securityDao.getSecGrpRelList(request.getSecurityGroup(), request.getBusinessUnit(), GSecToAmType.class);
 
-        for (int i = 0; i < secGrpToAmTypes.size(); i++) {
+        for(Iterator<GSecToAmType> iterator = secGrpToAmTypes.iterator(); iterator.hasNext(); ){
             SecGrpToAmTypeRelDTO obj = new SecGrpToAmTypeRelDTO();
-            BeanUtils.copyProperties(secGrpToAmTypes.get(i), obj);
-            AmType amType = auditDAO.getAmType(secGrpToAmTypes.get(i).getAuditTypeCode(), 0, businessUnits);
-            obj.setAmTypeDesc(amType.getTypeDesc());
-            res.add(obj);
+            GSecToAmType currentRelation = iterator.next();
+            BeanUtils.copyProperties(currentRelation, obj);
+            AmType amType = auditDAO.getAmType(currentRelation.getAuditTypeCode(), 0, businessUnits);
+            if( amType != null ) {
+                obj.setAmTypeDesc(amType.getTypeDesc());
+                res.add(obj);
+            } else {
+               iterator.remove(); 
+            }
         }
+        
         response.setSecurityGrpToAmTypeRelList(res);
 
         return response;
@@ -348,13 +360,19 @@ public class SecurityGroupService {
         List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         List<GSecToCaType> secGrpToCaTypes = securityDao.getSecGrpRelList(request.getSecurityGroup(), request.getBusinessUnit(), GSecToCaType.class);
 
-        for (int i = 0; i < secGrpToCaTypes.size(); i++) {
+        for(Iterator<GSecToCaType> iterator = secGrpToCaTypes.iterator(); iterator.hasNext(); ){
             SecGrpToCaTypeRelDTO obj = new SecGrpToCaTypeRelDTO();
-            BeanUtils.copyProperties(secGrpToCaTypes.get(i), obj);
-            CaType caType = caTypeDAO.getCaType(businessUnits, secGrpToCaTypes.get(i).getCaType());
-            obj.setCaTypeDesc(caType.getTypeDesc());
-            res.add(obj);
+            GSecToCaType currentRelation = iterator.next();
+            BeanUtils.copyProperties(currentRelation, obj);
+            CaType caType = caTypeDAO.getCaType(businessUnits, currentRelation.getCaType());
+            if( caType != null ) {
+                obj.setCaTypeDesc(caType.getTypeDesc());
+                res.add(obj);
+            } else {
+               iterator.remove(); 
+            }
         }
+        
         response.setSecurityGrpToCaTypeRelList(res);
 
         return response;
@@ -391,12 +409,17 @@ public class SecurityGroupService {
         List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         List<GSecToChType> secGrpToChTypes = securityDao.getSecGrpRelList(request.getSecurityGroup(), request.getBusinessUnit(), GSecToChType.class);
 
-        for (int i = 0; i < secGrpToChTypes.size(); i++) {
+        for(Iterator<GSecToChType> iterator = secGrpToChTypes.iterator(); iterator.hasNext(); ){
             SecGrpToChTypeRelDTO obj = new SecGrpToChTypeRelDTO();
-            BeanUtils.copyProperties(secGrpToChTypes.get(i), obj);
-            ChType chType = chTypeDAO.getCaType(secGrpToChTypes.get(i).getChType(), 0, businessUnits);
-            obj.setChTypeDesc(chType.getTypeDesc());
-            res.add(obj);
+            GSecToChType currentRelation = iterator.next();
+            BeanUtils.copyProperties(currentRelation, obj);
+            ChType chType = chTypeDAO.getCaType(currentRelation.getChType(), 0, businessUnits);
+            if( chType != null ) {
+                obj.setChTypeDesc(chType.getTypeDesc());
+                res.add(obj);
+            } else {
+               iterator.remove(); 
+            }
         }
         response.setSecurityGrpToChTypeRelList(res);
 
@@ -434,12 +457,17 @@ public class SecurityGroupService {
         List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         List<GSecToDmType> secGrpToDmTypes = securityDao.getSecGrpRelList(request.getSecurityGroup(), request.getBusinessUnit(), GSecToDmType.class);
 
-        for (int i = 0; i < secGrpToDmTypes.size(); i++) {
+        for(Iterator<GSecToDmType> iterator = secGrpToDmTypes.iterator(); iterator.hasNext(); ){
             SecGrpToDmTypeRelDTO obj = new SecGrpToDmTypeRelDTO();
-            BeanUtils.copyProperties(secGrpToDmTypes.get(i), obj);
-            DmType dmType = dmTypeDAO.getDmType(businessUnits, secGrpToDmTypes.get(i).getDmTypeCode());
-            obj.setDmTypeDesc(dmType.getTypeDesc());
-            res.add(obj);
+            GSecToDmType currentRelation = iterator.next();
+            BeanUtils.copyProperties(currentRelation, obj);
+            DmType dmType = dmTypeDAO.getDmType(businessUnits, currentRelation.getDmTypeCode());
+            if( dmType != null ) {
+                obj.setDmTypeDesc(dmType.getTypeDesc());
+                res.add(obj);
+            } else {
+               iterator.remove(); 
+            }
         }
         response.setSecurityGrpToDmTypeRelList(res);
 
@@ -477,13 +505,19 @@ public class SecurityGroupService {
         List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         List<GSecToSprType> secGrpToSprTypes = securityDao.getSecGrpRelList(request.getSecurityGroup(), request.getBusinessUnit(), GSecToSprType.class);
 
-        for (int i = 0; i < secGrpToSprTypes.size(); i++) {
+        for(Iterator<GSecToSprType> iterator = secGrpToSprTypes.iterator(); iterator.hasNext(); ){
             SecGrpToSprTypeRelDTO obj = new SecGrpToSprTypeRelDTO();
-            BeanUtils.copyProperties(secGrpToSprTypes.get(i), obj);
-            SprType sprType = sprTypeDAO.getSprType(secGrpToSprTypes.get(i).getSprType(), businessUnits);
-            obj.setSprTypeDesc(sprType.getTypeDesc());
-            res.add(obj);
+            GSecToSprType currentRelation = iterator.next();
+            BeanUtils.copyProperties(currentRelation, obj);
+            SprType sprType = sprTypeDAO.getSprType(currentRelation.getSprType(), businessUnits);
+            if( sprType != null ) {
+                obj.setSprTypeDesc(sprType.getTypeDesc());
+                res.add(obj);
+            } else {
+               iterator.remove(); 
+            }
         }
+        
         response.setSecurityGrpToSprTypeRelList(res);
 
         return response;
@@ -520,13 +554,19 @@ public class SecurityGroupService {
         List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         List<GSecToDisCdRel> secGrpToDispCds = securityDao.getSecGrpRelList(request.getSecurityGroup(), request.getBusinessUnit(), GSecToDisCdRel.class);
 
-        for (int i = 0; i < secGrpToDispCds.size(); i++) {
+        for(Iterator<GSecToDisCdRel> iterator = secGrpToDispCds.iterator(); iterator.hasNext(); ){
             SecGrpToDispCdRelDTO obj = new SecGrpToDispCdRelDTO();
-            BeanUtils.copyProperties(secGrpToDispCds.get(i), obj);
-            GDispCodes gDispCodes = nonconformanceGeneralDAO.getDispCode(businessUnits, secGrpToDispCds.get(i).getDisCode());
-            obj.setDispCdDesc(gDispCodes.getDisLongDesc());
-            res.add(obj);
+            GSecToDisCdRel currentRelation = iterator.next();
+            BeanUtils.copyProperties(currentRelation, obj);
+            GDispCodes gDispCodes = nonconformanceGeneralDAO.getDispCode(businessUnits, currentRelation.getDisCode());
+            if( gDispCodes != null ) {
+                obj.setDispCdDesc(gDispCodes.getDisLongDesc());
+                res.add(obj);
+            } else {
+               iterator.remove(); 
+            }
         }
+        
         response.setSecurityGrpToDispCdRelList(res);
 
         return response;

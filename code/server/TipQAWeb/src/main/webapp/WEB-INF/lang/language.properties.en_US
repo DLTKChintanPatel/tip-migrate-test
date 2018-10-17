@@ -5718,3 +5718,5 @@ WARRING_DUPLICATE_CUSTOMER_RECORD = A Duplicate Customer record exist.
 WARRING_ENTER_CUSTOMER_ADDRESS = Please enter a Customer Address before continuing
 CONTACT = Contact
 HOST_CONTACT_ID = Host Contact ID
+BUSINESS_UNITS = Business Units
+RESTRICT_SUPPLIER = Restrict Supplier

@@ -1,4 +1,4 @@
-// LINT_TAG E80400B07F8728E5B59311C4176B75465402BA55D0A0AF835991E7ECD806ED78
+// LINT_TAG 73CC3139CBE40C2A7A0A57CC0FCD7DA4592B3299FA46F818A13768BDAA81317F
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.AcMenuItemListResponseDTO;
@@ -14,6 +14,8 @@ import com.tiptech.tipqadatamodel.dto.SecurityGroupListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SecurityGroupListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ncPwAdminResponseDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqaservices.dto.AllowedModulesRequestDTO;
+import com.tiptech.tipqaservices.dto.AllowedModulesResponseDTO;
 import com.tiptech.tipqaservices.service.AccessService;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -134,6 +136,22 @@ public class AccessController {
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
+        return response;
+    }
+
+    @RequestMapping(value = "/getAllowedModules", method = RequestMethod.PUT)
+    AllowedModulesResponseDTO getAllowedModules(@RequestBody AllowedModulesRequestDTO request) {
+        AllowedModulesResponseDTO response = null;
+
+        try {
+            response = accessService.getAllowedModules(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new AllowedModulesResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+
         return response;
     }
     
