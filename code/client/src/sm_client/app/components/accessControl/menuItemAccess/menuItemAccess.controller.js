@@ -1,4 +1,4 @@
-// LINT_TAG 8A4A337F3C85E42B55371736E42EC68B92C946F478CE9EBAAB503E35A0245F89
+// LINT_TAG 60CF9145D7E8A35FE209B969A8A08AF2DA494BE05A30D9B6FD0AD3033B987D84
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -12,6 +12,7 @@ class MenuItemAccessController extends ComponentController {
         this.menuItemAccessService = menuItemAccessService;
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
+        this.loadAllowedModules();
         if (!this.vari) {
             this.initLanguage($timeout);
         }
@@ -29,7 +30,29 @@ class MenuItemAccessController extends ComponentController {
                 self.springlogout();
             }
         });
+
+        if(!this.$state.previousState.name.includes("app.accesscontrol.menuitemaccess")){
+            this.domain.clearDomain();
+        }
+
         this.activate();
+    }
+
+    loadAllowedModules() {
+        this.menuItemAccessService
+            .getAllowedModules({businessUnit: this.userData.businessUnit})
+            .then(data => {
+                if (data.message) {
+                    self.warningMessage = data.message;
+                    angular.element("#menuItemAccessWarningModal").modal("show");
+                } else {
+                    if (data.moduleList) {
+                        this.domain.moduleList = data.moduleList;
+                    } else {
+                        this.domain.moduleList = [];
+                    }
+                }
+            })
     }
 
     switchTabs(tab) {

@@ -1,3 +1,4 @@
+// LINT_TAG 67D50C42B0B58D563F0CDDA501CF2C3AB972095B8879D00B8DF3624FFF1F1C86
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -7,17 +8,6 @@ class SourceInspectionService {
 
     constructor(dataService) {
         this.dataService = dataService;
-    }
-
-    getSiConfigData(params){
-        let userData = this.dataService.getUser().getUserData();
-        let request = {
-            "supplier": params.supplier,
-            "businessUnit": userData.businessUnit,
-            "securityGroups": userData.securityGroups
-        }
-        
-        return this.dataService.getSIConfig(request).then(result => result.data);
     }
 
     setSICreateData(params){

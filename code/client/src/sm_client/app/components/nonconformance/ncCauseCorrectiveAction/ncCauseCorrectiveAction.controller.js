@@ -1,4 +1,4 @@
-// LINT_TAG 70AD54BBCA3DB8DB704C8BA7DDECB1DC48939FF915C8DDEBB2CB7AE83CD475A9
+// LINT_TAG F3FE367E96951EC41E9C1B66CD9AD50CB55AE59ABC7AF5F6B00CEE582BD5C7F2
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -298,11 +298,6 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
 
     loadNcDomainData () {
         this.bindDataToScreen();
-        if ( this.ncRecord && this.ncRecord.ncsn > 0 ) {
-            if(!this.getIsStatusViewOnly()) {
-                super.lockNc( this.ncRecord.ncsn );
-            }
-        }
     }
 
     //  /** bindDataToScreen binds the CACause information to the UI: Fields, grids and the CACause Objective attachment bar. */
@@ -820,9 +815,13 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
         if ( this.ncRecord.ncStatus == 'WPD' ) {
             // this.$state.go('app.nonconformance.ncdiscrepancy');
             super.navigateToPage( 'ncdiscrepancy' );
-        } else if ( this.ncRecord.ncStatus == 'WD' && this.domain.pwAdmin.allowViewWdPriorToWcl == 'F' ) {
-            // this.$state.go('app.nonconformance.ncidentification');
-            super.navigateToPage( 'ncidentification' );
+        } else if ( this.ncRecord.ncStatus == 'WD' ) {
+            if (this.domain.pwAdmin.allowViewWdPriorToWcl == 'F' ) {
+                // this.$state.go('app.nonconformance.ncidentification');
+                super.navigateToPage( 'ncidentification' );
+            } else {
+                super.navigateToPage( 'ncdisposition' );
+            }
         } else if ( this.ncRecord.ncStatus == 'WA' ) {
             // this.$state.go('app.nonconformance.ncapprovals');
             super.navigateToPage( 'ncapprovals' );
@@ -897,6 +896,11 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
                     }
                 }
 
+                if (this.ncRecord && this.ncRecord.ncsn > 0) {
+                    if (!this.getIsStatusViewOnly()) {
+                        super.lockNc(this.ncRecord.ncsn);
+                    }
+                }
                 this.enableDisableFields();
                 if( this.isFromNcUIConfig ) {
                     this.uiConfigSetup(); //Only for NcType maintenance

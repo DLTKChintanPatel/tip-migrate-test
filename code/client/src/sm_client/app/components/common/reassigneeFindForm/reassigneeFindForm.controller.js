@@ -1,4 +1,4 @@
-// LINT_TAG CF8B19CDBF94AB1919CD905ACDD31E119AD3EFAFA275C5527DDC33DFEFA60230
+// LINT_TAG D2A20F9CB0FA8D4FBF9008ADFB15E8728349B4F094819C17CFB30AFE15F1B197
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -8,6 +8,7 @@ import Enums from '../../common/enums';
 
 var parentScope = {};
 var fromModuleScreen = "";
+var viewApprovalGroupOnly = false;
 
 class ReassigneeFindFormController{
 	constructor($stateParams, $state, $q, $scope, $compile, dataService){
@@ -49,7 +50,7 @@ class ReassigneeFindFormController{
 
     findAssigneeModalClickCancel(){
         angular.element('#findAssigneeModel').modal('hide');
-        if((fromModuleScreen == "AM_IDENTIFICATION") || (fromModuleScreen =="NC_APPROVALS") || (fromModuleScreen == "CA_APPROVALS")){
+        if((fromModuleScreen == "AM_IDENTIFICATION") || (fromModuleScreen =="NC_APPROVALS") || (fromModuleScreen == "CA_APPROVALS") || (fromModuleScreen == "NC_TYPE_APPR") || (fromModuleScreen == "APPROVAL_FIND_FORM")){
             angular.element('#reassignModel').modal('hide');
         }
         else{
@@ -89,6 +90,11 @@ class ReassigneeFindFormController{
             }
             else{
                 this.assigneeListGridData = data.data.assigneeRecordList;
+                if( viewApprovalGroupOnly ) {
+                    this.assigneeListGridData = this.assigneeListGridData.filter(function (row) {
+                        return row.apprGrp? true : false;
+                    });
+                }
             }
         })
     }
@@ -485,9 +491,10 @@ export function openReassignModal(parentType, pageScope, fromModule) {
     }
 }
 
-export function openPersonApprovalGroupModal(pageScope, fromModule){
+export function openPersonApprovalGroupModal(pageScope, fromModule, approvalOnly){
     parentScope = pageScope;
     fromModuleScreen = fromModule;
+    viewApprovalGroupOnly = approvalOnly;
     angular.element('#findAssigneeModel').modal('show');
     angular.element('#approvalGroupQueryTab').trigger('click');
 }

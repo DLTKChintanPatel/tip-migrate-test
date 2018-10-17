@@ -1,4 +1,4 @@
-// LINT_TAG 33115ACC7D0B3692457A65277C21D632B9E543F9DFE3AE02978D61DE942F83FE
+// LINT_TAG CE99E172B91FE5DC06B64CB2C6F5F3B576390022B63178925C22A4B02D1D6D37
 'use strict';
 import $log from 'hlog';
 import RecordLockController from '../recordLock.controller'
@@ -13,7 +13,8 @@ class RecordLockQueryController extends RecordLockController {
         this.parentScope = $scope.$parent.$parent.vm;
 
         angular.element("#record-lock-date-locked").daterangepicker({
-            opens: 'center'
+            opens: 'center',
+            autoUpdateInput: false
         }, (start, end, label) => {
             this.domain.queryData.lockDateFrom = start.toDate();
             this.domain.queryData.lockDateTo = end.toDate();

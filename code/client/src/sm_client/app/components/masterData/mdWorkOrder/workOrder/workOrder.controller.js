@@ -1,4 +1,4 @@
-// LINT_TAG 5324CCF6D5A748DCE9FFD2A010E63BF25F1BAAA6986DE770A09F938713E70727
+// LINT_TAG CB5E839A5AA7807AF7F79314EB031767DB6399F931255ACBF6DEE82612C4E6F3
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -89,6 +89,10 @@ class WorkOrderController extends MasterDataController {
             this.workOrderData = angular.copy(this.domain.selectedListRow);
         } else if(this.domain.newRecord) {
             this.workOrderData = {};
+            this.workOrderData.whoModifiedRouting = this.userData.loginId;
+            let currentDate = new Date();
+            currentDate = this.dateToFrmtDate(currentDate);
+            this.workOrderData.dateModifiedRouting = currentDate;
         }
         this.getWoStepRelationData();
         this.loadDefaultData();

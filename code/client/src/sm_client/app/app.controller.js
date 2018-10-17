@@ -1,4 +1,4 @@
-// LINT_TAG 4C7FD3EF4907750B0A20D2EB9FA3B66E5D79D9D3DC9143D019EAB074ADE3BB0A
+// LINT_TAG A9E10FD06ABB4AEF5C0E7FC37707345F75A03A131106E32DD5C4BD293F6CBAFE
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2139,6 +2139,12 @@ class AppController extends ComponentController {
                                         "isVisible": this.userCanViewPage('RIfrmRIInspect2'),
                                         "name": "Source Inspection",//TODO: need to cahange as lang.Server_Menu_Key_Name
                                         "url": "app.sourceinspection.sourcelist"
+                                    },
+                                    {
+                                        "isVisible": this.userCanViewPage('RIfrmRiPoLineItem2'),
+                                        "name":"Purchasing Detail",//TODO: need to cahange as lang.Server_Menu_Key_Name
+                                        "url": "app.suppliermanagement.purchasingdetail.querybuild",
+                                        "accessType": this.userData.menuAccessMap["RIfrmRiPoLineItem2"] ? this.userData.menuAccessMap["RIfrmRiPoLineItem2"].accessType : "N"
                                     }
                                 ]
                             }
@@ -2860,28 +2866,28 @@ class AppController extends ComponentController {
                             {
                                 "li": [
                                     {
-                                        "isVisible": this.userCanViewPage('NCfrmGBinLocationCodes188'),
+                                        "isVisible": this.userCanViewPage('MDfrmBinLocation953'),
                                         "name": lang.BIN_LOCATION,
                                         "url": "app.codemaintenance.binlocation.binlocationquery",
-                                        "accessType": this.userData.menuAccessMap["NCfrmGBinLocationCodes188"] ? this.userData.menuAccessMap["NCfrmGBinLocationCodes188"].accessType : "N"
+                                        "accessType": this.userData.menuAccessMap["MDfrmBinLocation953"] ? this.userData.menuAccessMap["MDfrmBinLocation953"].accessType : "N"
                                     },
                                     {
-                                        "isVisible": this.userCanViewPage('NCfrmGCauseCodes188'),
+                                        "isVisible": this.userCanViewPage('MDfrmCause953'),
                                         "name": lang.CAUSE_CODE,
                                         "url": "app.codemaintenance.causecode.causecodequery",
-                                        "accessType": this.userData.menuAccessMap["NCfrmGCauseCodes188"] ? this.userData.menuAccessMap["NCfrmGCauseCodes188"].accessType : "N"
+                                        "accessType": this.userData.menuAccessMap["MDfrmCause953"] ? this.userData.menuAccessMap["MDfrmCause953"].accessType : "N"
                                     },
                                     {
-                                        "isVisible": this.userCanViewPage('NCfrmGComplaintCode188'),
+                                        "isVisible": this.userCanViewPage('MDfrmComplaintCode953'),
                                         "name": lang.COMPLAINT_CODE,
                                         "url": "app.codemaintenance.complaintcode.complaintcodequery",
-                                        "accessType": this.userData.menuAccessMap["NCfrmGComplaintCode188"] ? this.userData.menuAccessMap["NCfrmGComplaintCode188"].accessType : "N"
+                                        "accessType": this.userData.menuAccessMap["MDfrmComplaintCode953"] ? this.userData.menuAccessMap["MDfrmComplaintCode953"].accessType : "N"
                                     },
                                     {
-                                        "isVisible": this.userCanViewPage('NCfrmGCaCode188'),
+                                        "isVisible": this.userCanViewPage('MDfrmCorrectiveAction953'),
                                         "name": lang.CORRECTIVE_ACTION,
                                         "url": "app.codemaintenance.correctiveactioncode.correctiveactioncodequery",
-                                        "accessType": this.userData.menuAccessMap["NCfrmGCaCode188"] ? this.userData.menuAccessMap["NCfrmGCaCode188"].accessType : "N"
+                                        "accessType": this.userData.menuAccessMap["MDfrmCorrectiveAction953"] ? this.userData.menuAccessMap["MDfrmCorrectiveAction953"].accessType : "N"
                                     },
                                     {
                                         "isVisible": this.userCanViewPage('MDfrmDataSegments953'),
@@ -2890,22 +2896,22 @@ class AppController extends ComponentController {
                                         "accessType": this.userData.menuAccessMap["MDfrmDataSegments953"] ? this.userData.menuAccessMap["MDfrmDataSegments953"].accessType : "N"
                                     },
                                     {
-                                        "isVisible": this.userCanViewPage('NCfrmGDefectCodes188'),
+                                        "isVisible": this.userCanViewPage('MDfrmDefect953'),
                                         "name": lang.DEFECT_CODE,
                                         "url": "app.codemaintenance.defectcode.defectcodequery",
-                                        "accessType": this.userData.menuAccessMap["NCfrmGDefectCodes188"] ? this.userData.menuAccessMap["NCfrmGDefectCodes188"].accessType : "N"
+                                        "accessType": this.userData.menuAccessMap["MDfrmDefect953"] ? this.userData.menuAccessMap["MDfrmDefect953"].accessType : "N"
                                     },
                                     {
-                                        "isVisible": this.userCanViewPage('NCfrmGDefectLocation188'),
+                                        "isVisible": this.userCanViewPage('MDfrmDefectLocation953'),
                                         "name": lang.DEFECT_LOCATION,
                                         "url": "app.codemaintenance.defectlocation.defectlocationquery",
-                                        "accessType": this.userData.menuAccessMap["NCfrmGDefectLocation188"] ? this.userData.menuAccessMap["NCfrmGDefectLocation188"].accessType : "N"
+                                        "accessType": this.userData.menuAccessMap["MDfrmDefectLocation953"] ? this.userData.menuAccessMap["MDfrmDefectLocation953"].accessType : "N"
                                     },
                                     {
-                                        "isVisible": this.userCanViewPage('NCfrmGDesignAuthority188'),
+                                        "isVisible": this.userCanViewPage('MDfrmDesignAuthority953'),
                                         "name": lang.DESIGN_AUTHORITY,
                                         "url": "app.codemaintenance.designauthority.designauthorityquery",
-                                        "accessType": this.userData.menuAccessMap["NCfrmGDesignAuthority188"] ? this.userData.menuAccessMap["NCfrmGDesignAuthority188"].accessType : "N"
+                                        "accessType": this.userData.menuAccessMap["MDfrmDesignAuthority953"] ? this.userData.menuAccessMap["MDfrmDesignAuthority953"].accessType : "N"
                                     },
                                     {
                                         "isVisible": true,//TODO: need to update
@@ -2913,10 +2919,10 @@ class AppController extends ComponentController {
                                         "url": "app.operationcode.operationcodequery"
                                     },
                                     {
-                                        "isVisible": this.userCanViewPage('NCfrmNcTaskCode188'),
+                                        "isVisible": this.userCanViewPage('MDfrmProgram953'),
                                         "name": lang.PROGRAM_CODE,
                                         "url": "app.codemaintenance.programcode.programcodequery",
-                                        "accessType": this.userData.menuAccessMap["NCfrmNcTaskCode188"] ? this.userData.menuAccessMap["NCfrmNcTaskCode188"].accessType : "N"
+                                        "accessType": this.userData.menuAccessMap["MDfrmProgram953"] ? this.userData.menuAccessMap["MDfrmProgram953"].accessType : "N"
                                     },
                                     {
                                         "isVisible": this.userCanViewPage('NCfrmNcTaskCode188'),
@@ -2931,10 +2937,10 @@ class AppController extends ComponentController {
                                         "accessType": this.userData.menuAccessMap["NCfrmNcTaskCode188"] ? this.userData.menuAccessMap["NCfrmNcTaskCode188"].accessType : "N"
                                     },
                                     {
-                                        "isVisible": this.userCanViewPage('NCfrmGCustomer188'),
+                                        "isVisible": this.userCanViewPage('MDfrmCustomerMaster953'),
                                         "name": lang.CUSTOMER_MASTER,
                                         "url": "app.codemaintenance.customermaster.customermasterquery",
-                                        "accessType": this.userData.menuAccessMap["NCfrmGCustomer188"] ? this.userData.menuAccessMap["NCfrmGCustomer188"].accessType : "N"
+                                        "accessType": this.userData.menuAccessMap["MDfrmCustomerMaster953"] ? this.userData.menuAccessMap["MDfrmCustomerMaster953"].accessType : "N"
                                     },
                                     {
                                         "name": lang.WAREHOUSE,

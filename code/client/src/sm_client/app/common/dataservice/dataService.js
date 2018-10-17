@@ -1,4 +1,4 @@
-// LINT_TAG 41914A157C37389FF4AC302B925170C8B213E3B65E05A0B1103D4E61A3056840
+// LINT_TAG 3AE40CEF9ABFFEAAC29059306AE6B46641267409433D6174105A94F99C01BE31
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2220,6 +2220,13 @@ class DataService {
         return this.doPut( 'Si/lock', params );
     }
 
+    //Receiving Inspection
+
+    getPoClauseDetailData ( params ) {
+        return this.doPut( 'Si/getPoClauseDetailList', params );
+    }
+
+
     getProcessMonthlyResultsData ( params ) {
         return this.doPut( 'SupplierPerformance/calculateSupplierRating', params );
     }
@@ -3230,6 +3237,10 @@ class DataService {
 
     getCurrentBusinessUnitAuditTrail(params) {
         return this.doPut("getcurrentbusinessunitaudittrail", params);
+    }
+
+    getAllBusinessUnits(params) {
+        return this.doPut("getAllBusinessUnits", params);
     }
 
     // Supplier Access

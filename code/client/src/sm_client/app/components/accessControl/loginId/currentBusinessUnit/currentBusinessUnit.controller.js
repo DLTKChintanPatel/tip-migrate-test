@@ -1,4 +1,4 @@
-// LINT_TAG 4A25616EEF8FC67B206AEE0EA42ADCBA106756B9DE5E487C74636EC2AD7892E7
+// LINT_TAG 7DCC132A946A469051EE21C295B79C929FA83F60460B928492619BF5C0EBB45A
 'use strict';
 import $log from 'hlog';
 import LoginIdController from '../loginId.controller';
@@ -132,192 +132,47 @@ class CurrentBusinessUnitController extends LoginIdController {
         this.currentBusinessUnitDataChanged();
         this.domain.currentBusinessUnitDetail.commentTextUpdated = true;
     }
-
-    //Change BU
-    updateBU(BU) {
-        this.newBU = BU;
-        console.log("NEW BU", this.newBU);
-    }
-
-    changeBusinessUnit() {
+    
+    allBusinessUnit() {
         let self = this;
-        var gridConfig = new GridController().getGridDefaultConfig();
-        var customGridConfig = {
-            "dataSource": {
-                "store": {
-                    "type": "array",
-                    "key": "businessUnit",
-                    "data": []
-                }
-            },
-            "columnAutoWidth": false,
-            "height": 200,
-            "headerFilter": { "visible": false },
-            "wordWrapEnabled": false,
-            "onRowClick": (info) => {
-                self.updateBU(info.data.businessUnit);
-                document.getElementById("currentBusinessUnitDefaultBUBtn").disabled = false;
-                document.getElementById("currentBusinessUnitSubmitBU").disabled = false;
-                console.log("CliCKED");
-            },
-            "columns": [{
-                "dataField": "businessUnit",
-                "caption": "Business Unit"
-            },
-            {
-                "dataField": "parentBu",
-                "caption": "Parent Business Unit"
-            },
-            {
-                "dataField": "businessUnitDesc",
-                "caption": "Business Unit Description"
-            },
-            {
-                "dataField": "buIsMasterBu",
-                "caption": "Master Business Unit?"
-            },
-            {
-                "dataField": "defaultBU",
-                "caption": "Default BU ?"
-            }
-            ],
-            "masterDetail": {
-                "enabled": true,
-                "template": function (container, options) {
-                    var ChildData = options.data;
+        this.allBusinessUnitGridCanEdit = false;
+        this.allBusinessUnitListGridContainer = this.enums.ALL_BUSINESS_UNIT_LIST_GRID_CONTAINER;
+        this.allBusinessUnitListGridGenericName = this.enums.ALL_BUSINESS_UNIT_LIST_GRID_GENERIC_NAME;
+        this.allBusinessUnitGridConfig = this.getAllBusinessUnitGridConfirg();
 
-                    container.addClass("internal-grid-container");
-
-                    $("<div>")
-                        .addClass("internal-grid")
-                        .dxDataGrid({
-                            "allowColumnReordering": true,
-                            //allowColumnResizing: true,
-                            "headerFilter": {
-                                "visible": false
-                            },
-                            "rowAlternationEnabled": true,
-                            "selection": {
-                                "mode": 'single'
-                            },
-                            "wordWrapEnabled": false,
-                            "columnAutoWidth": true,
-                            "onRowClick": (info) => {
-                                self.updateBU(info.data.childBU);
-                                document.getElementById("currentBusinessUnitDefaultBUBtn").disabled = false;
-                                document.getElementById("currentBusinessUnitSubmitBU").disabled = false;
-                                console.log(" CHILD CliCKED");
-                                // this.isSelectedBU = true;
-                                $('#currentBusinessUnitSubmitBU,#currentBusinessUnitDefaultBUBtn').removeClass("disabled");
-                                info.jQueryEvent.stopPropagation();
-                            },
-                            "columns": [{
-                                "dataField": "childBU",
-                                "caption": "Business Unit"
-                            },
-                            {
-                                "dataField": "parentBu",
-                                "caption": "Parent Business Unit"
-                            },
-                            {
-                                "dataField": "businessUnitDesc",
-                                "caption": "Business Unit Description"
-                            },
-                            {
-                                "dataField": "buIsMasterBu",
-                                "caption": "Master Business Unit?"
-                            },
-                            {
-                                "dataField": "defaultBU",
-                                "caption": "Default BU?"
-                            }
-                            ],
-                            "dataSource": ChildData.childBU
-                        }).appendTo(container);
-                }
-            }
-        };
-        this.myConfig = angular.merge({}, gridConfig, customGridConfig);
-        $("#currentBusinessUnitGridContainerBU").dxDataGrid(this.myConfig);
-
-        this.dataService.getBUList({ "loginId": this.dataService.getUser().getUserData().loginId }).then(result => {
-            let resultData = [];
-            console.log("Mbu Cbu List ", result);
-            if (result.data.masterBUList && result.data.masterBUList.length > 1) {
-                let userObject = self.dataService.getUser().getUserData();
-                let defaultBU = userObject.defaultBU;
-                resultData = result.data.masterBUList;
-                for (var i = 0; i < resultData.length; i++) {
-                    if (resultData[i].businessUnit == defaultBU/* DEFAULT BU*/) {
-                        resultData[i].defaultBU = "Yes";
-                        break;
-                    } else {
-                        for (var j = 0; resultData[i].childBU && j < resultData[i].childBU.length; j++) {
-                            if (resultData[i].childBU[j].childBU == defaultBU) {
-                                resultData[i].childBU[j].defaultBU = "Yes";
-                            }
-                        }
-                    }
-                }
-            } else {
-                resultData = [];
-            }
-            $("#currentBusinessUnitGridContainerBU").dxDataGrid({
-                "dataSource": {
-                    "store": {
-                        "data": resultData
-                    }
-                }
-            });
-            angular.element("#currentBusinessUnitSelectBU").modal('show');
-        });
-    }
-
-    newBUSubmit() {
-        let self = this;
-        let buObj = { "businessUnit": this.newBU };
-        this.dataService.getUserFromServerWhenChangeBusinessUnit(buObj).then(result => {
-            console.log("NEW User Data", result.data);
-            if (result.data.message) {
-                angular.element("#currentBusinessUnitSelectBU").modal("hide");
-                angular.element("#currentBusinessUnitBuChangeFailed").modal("hide");
-            } else {
-                self.dataService.getUser().setUserData(result.data);
-                console.log("NEW Dataservice user Data", self.dataService.getUser().getUserData());
-                self.scope.$emit('BUSINESS_UNIT_CHANGED');
-                self.scope.$emit('LOGIN_ID_RECORD_CHANGED');
-                super.updateUserData(self.newBU);
-                angular.element("#currentBusinessUnitSelectBU").modal("hide");
-                document.getElementById("currentBusinessUnitDefaultBUBtn").disabled = true;
-                document.getElementById("currentBusinessUnitSubmitBU").disabled = true;
-            }
-        });
-    }
-
-    cancelBUModal() {
-        this.newBU ="";
-        $('#currentBusinessUnitSubmitBU,#currentBusinessUnitDefaultBUBtn').addClass("disabled");
-    }
-
-    setDefaultBU() {
-        let loginId = this.dataService.getUser().getUserData().loginId;
-        let defaultBU = this.newBU;
-        console.log("SET DEFAULTdata",defaultBU);
-        let obj ={
-            "loginId" : loginId,
-            "defaultBU" : defaultBU
+        let params = {
+            loginid: this.domain.currentBusinessUnitDetail.loginid
         }
-        this.dataService.setDefaultBusinessUnit(obj).then(result =>{
-            console.log("SET DEFAULT",result.data);
-            if(result.data.message == "Success"){
-                let userObj = self.dataService.getUser().getUserData();
-                userObj.defaultBU = defaultBU;
-                console.log(self.dataService.getUser().getUserData());
-                // angular.element('#successUpdate').modal('show');
+
+        this.currentBusinessUnitService.getAllBusinessUnits(params).then(data => {
+            if(data.message) {
+                self.warningMessage = self.vari[0][data.message] ? self.vari[0][data.message] : data.message;
+                angular.element('#currentBusinessUnitWarningModal').modal('show');
+            } else {
+                self.allBusinessUnitGridData = data.businessUnitList ? data.businessUnitList : [];
+                angular.element('#allBusinessUnitModal').modal('show');
             }
-        });
+        })
     }
-    //Change BU
+
+    getAllBusinessUnitGridConfirg() {
+        let gridConfig = new GridController().getGridDefaultConfig();
+        gridConfig.columns = this.currentBusinessUnitService.getAllBusinessUnitGridColumns(this.vari[0]);
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+        gridConfig.export = {
+            enabled: false
+        }
+        gridConfig.scrolling = {
+            mode: 'infinite'
+        }
+        gridConfig.height = 245
+        gridConfig.bindingOptions = {
+            dataSource: 'vm.results'
+        }
+
+        return gridConfig;
+    }
 
     openDepartmentFindForm() {
         angular.element( '#departmentQuery' ).modal( 'show' );

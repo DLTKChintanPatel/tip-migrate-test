@@ -1,4 +1,4 @@
-// LINT_TAG DD8C1580E8F8400F607D2E0AF51595C6A346C2FF1C88B144375EDBA64FF3C88C
+// LINT_TAG 1F40B09604E4E9F364D49C6E2CC9B265C59AC73EF427863794F04934B4C5AFFF
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -20,7 +20,6 @@ class CorrectiveActionCodeController extends CodeMaintenanceController {
 
         if($stateParams && $stateParams.accessType && $stateParams.accessType == "E"){
             this.domain.viewOnly = false;
-            console.log(this.userData)
         }else{
             this.domain.viewOnly = true;
         }

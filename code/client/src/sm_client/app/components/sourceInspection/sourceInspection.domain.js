@@ -1,3 +1,4 @@
+// LINT_TAG AE71FBC074714A84296A8AC2D7CB76FDF3DB061F2F2E1BF3395691BE0AA98AEE
 'use strict';
 import $log from 'hlog';
 
@@ -26,6 +27,8 @@ class SourceInspectionDomain {
         this.highestLetter = '';
         this.currentGridResults = [];
         this.selectedListRow = null;
+        this.siConfig = null;
+        this.enablePurchaseDetail = false;
         
     }
      /* MUST BE JSON/OBJECT */

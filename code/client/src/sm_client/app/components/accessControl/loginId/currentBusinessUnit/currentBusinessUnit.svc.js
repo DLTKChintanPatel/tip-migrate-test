@@ -1,4 +1,4 @@
-// LINT_TAG 4B0CBA46643B266E6DB4248344CDDD121F5AF0413FBC26C78E96B5C5B4D45910
+// LINT_TAG 5198B0B2286960EC5703267862B78A4EEE4B31C458FE463A1AC207A9E50AEDAF
 'use strict';
 
 class currentBusinessUnitService {
@@ -193,6 +193,101 @@ class currentBusinessUnitService {
         } else {
             return null;
         }
+    }
+
+    getAllBusinessUnitGridColumns(lang) {
+        let columns = [
+            {            
+                alignment: 'center',
+                dataField: 'businessUnit',
+                caption: lang.BUSINESS_UNIT
+            },
+            {            
+                alignment: 'center',
+                dataField: 'allowBuAccess',
+                caption: lang.ALLOW_ACCESS
+            },
+            {            
+                alignment: 'center',
+                dataField: 'deptNum',
+                caption: lang.DEPARTMENT_NUMBER
+            },
+            {            
+                alignment: 'center',
+                dataField: 'supervisor',
+                caption: lang.SUPERVISOR
+            },
+            {            
+                alignment: 'center',
+                dataField: 'amTrace',
+                caption: 'AM'
+            },
+            {            
+                alignment: 'center',
+                dataField: 'caTrace',
+                caption: 'CA'
+            },
+            {            
+                alignment: 'center',
+                dataField: 'ipTrace',
+                caption: 'IP'
+            },
+            {            
+                alignment: 'center',
+                dataField: 'gtTrace',
+                caption: 'GT'
+            },
+            {            
+                alignment: 'center',
+                dataField: 'ncTrace',
+                caption: 'NC'
+            },
+            {            
+                alignment: 'center',
+                dataField: 'riTrace',
+                caption: 'RI'
+            },
+            {            
+                alignment: 'center',
+                dataField: 'snTrace',
+                caption: 'SN'
+            },
+            {            
+                alignment: 'center',
+                dataField: 'spcTrace',
+                caption: 'SPC'
+            },
+            {            
+                alignment: 'center',
+                dataField: 'srTrace',
+                caption: 'SR'
+            },
+            {            
+                alignment: 'center',
+                dataField: 'restrictSupplier',
+                caption: lang.RESTRICT_SUPPLIER
+            },
+            {            
+                alignment: 'center',
+                dataField: 'showPartCost',
+                caption: lang.SHOW_PART_COST
+            },
+            {            
+                alignment: 'center',
+                dataField: 'projectAccess',
+                caption: lang.PROJECT_ACCESS
+            },
+            {            
+                alignment: 'center',
+                dataField: 'webAdministrator',
+                caption: lang.UI_ADMINISTRATOR
+            }
+        ];
+        return columns;
+    }
+
+    getAllBusinessUnits(params) {
+        return this.dataService.getAllBusinessUnits(params).then(result => result.data);
     }
 
     static factory (dataService) {

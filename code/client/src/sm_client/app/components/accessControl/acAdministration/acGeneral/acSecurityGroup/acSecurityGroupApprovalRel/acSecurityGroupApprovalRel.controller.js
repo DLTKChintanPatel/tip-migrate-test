@@ -1,4 +1,4 @@
-// LINT_TAG 5834AEE3E074CFEFDD17DA5F39CA1D87C8F58D2D7C986585B54C308C283B6D64
+// LINT_TAG F89177AF0A1DD2997788A3838D63ED1C687E8903A0D10DECD673095BE987CDE9
 'use strict';
 import $log from 'hlog';
 import acSecurityGroupController from '../acSecurityGroup.controller';
@@ -296,13 +296,13 @@ class acSecurityGroupApprovalRelController extends acSecurityGroupController {
         this.gridDataCopyBeforeInserting = angular.copy(this.secGrpToApprRelationGridData);
         this.oldRecord = this.gridKey;
         this.multiSelectFindForm = false;
-        openPersonApprovalGroupModal(this, "APPROVAL_FIND_FORM");
+        openPersonApprovalGroupModal(this, "APPROVAL_FIND_FORM", true);
     }
 
     openApprovalGroupFindFormToInsertMultiple() {
         // angular.element('#locationQuery').modal('show');
         this.multiSelectFindForm = true;
-        openPersonApprovalGroupModal(this, "APPROVAL_FIND_FORM");
+        openPersonApprovalGroupModal(this, "APPROVAL_FIND_FORM", true);
     }
 
     approvalGroupClickOk(data) {

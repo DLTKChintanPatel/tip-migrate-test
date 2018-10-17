@@ -1,4 +1,4 @@
-// LINT_TAG F0CCAE5C6B761583C8D3A89BB558ABF821D2466872DD8549A3ADFA6327898839
+// LINT_TAG 73F5C98ABDB562BB562879BEACD7D3C910106F4B6A0B497A4271F2A99E40BB27
 'use strict';
 import $log from 'hlog';
 import LoginIdController from '../loginId.controller';
@@ -40,7 +40,8 @@ class LoginIdQueryController extends LoginIdController {
         });
 
         angular.element("#login-id-query-last-logged-in").daterangepicker({
-            opens: 'left'
+            opens: 'left',
+            autoUpdateInput: false
         }, (start, end, label) => {
             this.domain.loginIdQuery.lastLoggedInDateFrom = start.toDate();
             this.domain.loginIdQuery.lastLoggedInDateTo = end.toDate();

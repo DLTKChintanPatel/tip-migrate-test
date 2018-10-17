@@ -1,4 +1,4 @@
-// LINT_TAG E4A1C747E22C37C6F27354CC38CC3A1E3A71FF09D6B926622DB0467F79487870
+// LINT_TAG 7547B6347792BE05DDC1696D15ECF3DB07FC6460FDD077701FDB26D7FE144B2F
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -320,11 +320,6 @@ class ncClosureController extends NonconformanceController {
 
     loadNCClosureData () {
         this.bindDataToScreen();
-        if ( this.ncRecord && this.ncRecord.ncsn > 0 ) {
-            if(!this.getIsStatusViewOnly()) {
-                super.lockNc( this.ncRecord.ncsn );
-            }
-        }
     }
 
     /** bindDataToScreen binds the Nc Dispsotion information to the UI: Fields, grids and the Nc Dispsotion Objective attachment bar. */
@@ -821,6 +816,11 @@ class ncClosureController extends NonconformanceController {
                     }
                 } else {
                     this.setScreenViewOnly();
+                }
+                if (this.ncRecord && this.ncRecord.ncsn > 0) {
+                    if (!this.getIsStatusViewOnly()) {
+                        super.lockNc(this.ncRecord.ncsn);
+                    }
                 }
                 if ( this.isFromNcUIConfig != true ) {
                     this.enableDisableFields();
