@@ -1,4 +1,4 @@
-// LINT_TAG 1A38A0314DBA54DD4E2C15DF89C4BD4D3042015D7891E9B60F53593B4EFAE14B
+// LINT_TAG 6899B982555AB31671EC8DBC9F90E7C554AA6FB78E9CF132FD727514632DB4DB
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -3232,6 +3232,10 @@ class DataService {
         return this.doPut("getcurrentbusinessunitaudittrail", params);
     }
 
+    getAllBusinessUnits(params) {
+        return this.doPut("getAllBusinessUnits", params);
+    }
+
     // Supplier Access
     getLoginIdSupplierAccess ( params ) {
         return this.doPut( 'getLoginIdSupplierAccess', params );
@@ -4220,10 +4224,6 @@ class DataService {
 
     getSecGrpToLoginIdList(params) {
         return this.doPut("securityGroup/loginId/list", params);
-    }
-
-    getAllowedModules(params) {
-        return this.doPut("getAllowedModules", params);
     }
 
     static factory ( $q, $http, restService ) {
