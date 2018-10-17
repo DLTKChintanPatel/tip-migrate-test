@@ -210,16 +210,16 @@ class BusinessUnitSetupController extends ComponentController {
                 this.preventWarningMessageClickOk = null
             }
             else{
-                if(data.data.businessUnitObj){
+                if(data.data.businessUnitResponseObj){
                     // this.useHistory = false
-                    this.domain.currentBuRecord = data.data.businessUnitObj;
+                    this.domain.currentBuRecord = data.data.businessUnitResponseObj;
                     this.domain.currentBuRecord.isCommentRevised = "F";
                     this.domain.currentBuRecord.commentText ="";
                     this.domain.originalNcType = angular.copy(this.domain.currentBuRecord);
                     if ( !params.isCreating ) {
-                        this.domain.businessUnitList[this.domain.currentRecordIndex] = data.data.businessUnitObj;
+                        this.domain.businessUnitList[this.domain.currentRecordIndex] = data.data.businessUnitResponseObj;
                     } else {
-                        this.domain.businessUnitList.push( data.data.businessUnitObj );
+                        this.domain.businessUnitList.push( data.data.businessUnitResponseObj );
                         this.domain.currentRecordIndex = this.domain.businessUnitList.length - 1;
                     }
                     this.domain.createNewDisable = false;

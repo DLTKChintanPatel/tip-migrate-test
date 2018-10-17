@@ -93,7 +93,7 @@
                             <label style="float:right">{{vm.vari[0].CONTROL_SAMPLING_FIRST_ARTICLE_SKIP_LOT_INSP_MBU_LEVEL}}</label>
                         </div>
                         <div class="col-md-1 col-sm-1">
-                            <input type="checkbox" ng-model="vm.currentBuRecord.controlInspectionsAtMbu" ng-true-value="'T'"
+                            <input type="checkbox" ng-model="vm.domain.currentBuRecord.controlInspectionsAtMbu" ng-true-value="'T'"
                                 ng-false-value="'F'" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()">
                         </div>
                     </div>
@@ -102,7 +102,7 @@
                             <label style="float:right">{{vm.vari[0].ENABLE_DATA_ARCHIVING}}</label>
                         </div>
                         <div class="col-md-1 col-sm-1">
-                            <input type="checkbox" ng-model="vm.currentBuRecord.activateArchiveData" ng-true-value="'T'"
+                            <input type="checkbox" ng-model="vm.domain.currentBuRecord.activateArchiveData" ng-true-value="'T'"
                                 ng-false-value="'F'" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()">
                         </div>
                     </div>
@@ -111,7 +111,7 @@
                             <label style="float:right">{{vm.vari[0].ENABLE_DATA_PURGING}}</label>
                         </div>
                         <div class="col-md-1 col-sm-1">
-                            <input type="checkbox" ng-model="vm.currentBuRecord.activatePurgeData" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.screenIsViewOnly"
+                            <input type="checkbox" ng-model="vm.domain.currentBuRecord.activatePurgeData" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.screenIsViewOnly"
                                 ng-change="vm.dataModified()">
                         </div>
                     </div>
@@ -121,7 +121,7 @@
                             <label style="float:right">{{vm.vari[0].APPROVAL_GRP_ALLOW_PURGING}}</label>
                         </div>
                         <div class="col-md-3 col-sm-5">
-                            <input type="input" class="form-control" ng-disabled="vm.screenIsViewOnly" ng-model="vm.currentBuRecord.approvalGroup"
+                            <input type="input" class="form-control" ng-disabled="vm.screenIsViewOnly" ng-model="vm.domain.currentBuRecord.approvalGroup"
                                 ng-change="vm.dataModified()" />
                         </div>
                     </div>
@@ -130,7 +130,7 @@
                             <label style="float:right">{{vm.vari[0].ALLOW_SYNC_ITEM_MASTER_PG_IC_DN}}</label>
                         </div>
                         <div class="col-md-1 col-sm-1">
-                            <input type="checkbox" ng-model="vm.currentBuRecord.allowMassUpdateItemMaster" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.screenIsViewOnly"
+                            <input type="checkbox" ng-model="vm.domain.currentBuRecord.allowMassUpdateItemMaster" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.screenIsViewOnly"
                                 ng-change="vm.dataModified()">
                         </div>
                     </div>
@@ -149,22 +149,22 @@
                                 <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].INCREASE_LEVEL_PROCESS_SCREEN_AUDIT_TRAIL_RECORDING}}">{{vm.vari[0].INCREASE_LEVEL_PROCESS_SCREEN_AUDIT_TRAIL_RECORDING}}</legend>
                                 <div class="col-md-2 col-sm-6">
                                     <label>{{vm.vari[0].AM_}}</label>
-                                    <input type="checkbox" ng-model="vm.currentBuRecord.activateAmAudit" ng-true-value="'T'" ng-false-value="'F'"
+                                    <input type="checkbox" ng-model="vm.domain.currentBuRecord.activateAmAudit" ng-true-value="'T'" ng-false-value="'F'"
                                         ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()">
                                 </div>
                                 <div class="col-md-2 col-sm-6">
                                     <label>{{vm.vari[0].CA_}}</label>
-                                    <input type="checkbox" ng-model="vm.currentBuRecord.activateCaAudit" ng-true-value="'T'" ng-false-value="'F'"
+                                    <input type="checkbox" ng-model="vm.domain.currentBuRecord.activateCaAudit" ng-true-value="'T'" ng-false-value="'F'"
                                         ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()">
                                 </div>
                                 <div class="col-md-2 col-sm-6">
                                     <label>{{vm.vari[0].CH_}}</label>
-                                    <input type="checkbox" ng-model="vm.currentBuRecord.activateChAudit" ng-true-value="'T'" ng-false-value="'F'"
+                                    <input type="checkbox" ng-model="vm.domain.currentBuRecord.activateChAudit" ng-true-value="'T'" ng-false-value="'F'"
                                         ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()">
                                 </div>
                                 <div class="col-md-2 col-sm-6">
                                     <label>{{vm.vari[0].NC_}}</label>
-                                    <input type="checkbox" ng-model="vm.currentBuRecord.activateNcAudit" ng-true-value="'T'" ng-false-value="'F'"
+                                    <input type="checkbox" ng-model="vm.domain.currentBuRecord.activateNcAudit" ng-true-value="'T'" ng-false-value="'F'"
                                         ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()">
                                 </div>
                             </fieldset>
@@ -181,7 +181,7 @@
                                         <label style="float:right">{{vm.vari[0].MEDICAL_DEVICE_MFG}}</label>
                                     </div>
                                     <div class="col-md-1 col-sm-1">
-                                        <input type="radio" ng-model="vm.currentBuRecord.complaintHandlingType" value="MED" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()">
+                                        <input type="radio" ng-model="vm.domain.currentBuRecord.complaintHandlingType" value="MED" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()">
                                     </div>
                                 </div>
                                 <div class="row">
@@ -189,7 +189,7 @@
                                         <label style="float:right">{{vm.vari[0].STANDARD_COMPLAINT_HANDLING}}</label>
                                     </div>
                                     <div class="col-md-1 col-sm-1">
-                                        <input type="radio" ng-model="vm.currentBuRecord.complaintHandlingType" value="STD" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()">
+                                        <input type="radio" ng-model="vm.domain.currentBuRecord.complaintHandlingType" value="STD" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()">
                                     </div>
                                 </div>
                             </fieldset>
@@ -213,7 +213,7 @@
                                                 </div>
                                                 <div class="col-md-7 col-sm-6">
                                                     <input type="input" class="form-control" ng-disabled="vm.screenIsViewOnly"
-                                                        ng-model="vm.currentBuRecord.insertTagStart" ng-change="vm.dataModified()" />
+                                                        ng-model="vm.domain.currentBuRecord.insertTagStart" ng-change="vm.dataModified()" />
                                                 </div>
                                             </div>
                                             <div class="row">
@@ -222,7 +222,7 @@
                                                 </div>
                                                 <div class="col-md-7 col-sm-6">
                                                     <input type="input" class="form-control" ng-disabled="vm.screenIsViewOnly"
-                                                        ng-model="vm.currentBuRecord.insertTagEnd" ng-change="vm.dataModified()" />
+                                                        ng-model="vm.domain.currentBuRecord.insertTagEnd" ng-change="vm.dataModified()" />
                                                 </div>
                                             </div>
                                             <div class="row">
@@ -231,7 +231,7 @@
                                                 </div>
                                                 <div class="col-md-7 col-sm-6">
                                                     <input type="input" class="form-control" ng-disabled="vm.screenIsViewOnly"
-                                                        ng-model="vm.currentBuRecord.updateTagStart" ng-change="vm.dataModified()" />
+                                                        ng-model="vm.domain.currentBuRecord.updateTagStart" ng-change="vm.dataModified()" />
                                                 </div>
                                             </div>
                                             <div class="row">
@@ -240,7 +240,7 @@
                                                 </div>
                                                 <div class="col-md-7 col-sm-6">
                                                     <input type="input" class="form-control" ng-disabled="vm.screenIsViewOnly"
-                                                        ng-model="vm.currentBuRecord.updateTagEnd" ng-change="vm.dataModified()" />
+                                                        ng-model="vm.domain.currentBuRecord.updateTagEnd" ng-change="vm.dataModified()" />
                                                 </div>
                                             </div>
                                             <div class="row">
@@ -248,7 +248,7 @@
                                                     <label style="float:right">{{vm.vari[0].ALLOW_COMMENT_SEARCH}}</label>
                                                 </div>
                                                 <div class="col-md-7 col-sm-2">
-                                                    <input type="checkbox" ng-model="vm.currentBuRecord.allowSearchComments" ng-true-value="'T'"
+                                                    <input type="checkbox" ng-model="vm.domain.currentBuRecord.allowSearchComments" ng-true-value="'T'"
                                                         ng-false-value="'F'" ng-disabled="vm.screenIsViewOnly"
                                                         ng-change="vm.dataModified()">
                                                 </div>
@@ -276,7 +276,7 @@
                                     <label style="float:right">{{vm.vari[0].ALLOW_INSERTING_ATTACHMENTS}}</label>
                                 </div>
                                 <div class="col-md-1 col-sm-1">
-                                    <input type="checkbox" ng-model="vm.currentBuRecord.attachmentInsert" ng-true-value="'T'" ng-false-value="'F'"
+                                    <input type="checkbox" ng-model="vm.domain.currentBuRecord.attachmentInsert" ng-true-value="'T'" ng-false-value="'F'"
                                         ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()">
                                 </div>
                             </div>
@@ -285,7 +285,7 @@
                                     <label style="float:right">{{vm.vari[0].ALLOW_LINKING_ATTACHMENTS}}</label>
                                 </div>
                                 <div class="col-md-1 col-sm-1">
-                                    <input type="checkbox" ng-model="vm.currentBuRecord.attachmentLink" ng-true-value="'T'" ng-false-value="'F'"
+                                    <input type="checkbox" ng-model="vm.domain.currentBuRecord.attachmentLink" ng-true-value="'T'" ng-false-value="'F'"
                                         ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()">
                                 </div>
                             </div>
@@ -294,7 +294,7 @@
                                     <label style="float:right">{{vm.vari[0].ALLOW_LINKING_DM_DOCUMENTS}}</label>
                                 </div>
                                 <div class="col-md-1 col-sm-1">
-                                    <input type="checkbox" ng-model="vm.currentBuRecord.attachmentDoc" ng-true-value="'T'" ng-false-value="'F'"
+                                    <input type="checkbox" ng-model="vm.domain.currentBuRecord.attachmentDoc" ng-true-value="'T'" ng-false-value="'F'"
                                         ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()">
                                 </div>
                             </div>
@@ -303,7 +303,7 @@
                                     <label style="float:right">{{vm.vari[0].ALLOW_ATTACHMENT_FOR_NC_CA_ORACLE}}</label>
                                 </div>
                                 <div class="col-md-1 col-sm-1">
-                                    <input type="checkbox" ng-model="vm.currentBuRecord.allowSearchAttachments" ng-true-value="'T'" ng-false-value="'F'"
+                                    <input type="checkbox" ng-model="vm.domain.currentBuRecord.allowSearchAttachments" ng-true-value="'T'" ng-false-value="'F'"
                                         ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()">
                                 </div>
                             </div>
@@ -318,7 +318,7 @@
                                     <label style="float:right">{{vm.vari[0].ALLOW_REMOVING_ATTACHMENTS}}</label>
                                 </div>
                                 <div class="col-md-1 col-sm-1">
-                                    <input type="checkbox" ng-model="vm.currentBuRecord.attachmentRemove" ng-true-value="'T'" ng-false-value="'F'"
+                                    <input type="checkbox" ng-model="vm.domain.currentBuRecord.attachmentRemove" ng-true-value="'T'" ng-false-value="'F'"
                                         ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()">
                                 </div>
                             </div>
@@ -327,7 +327,7 @@
                                     <label style="float:right">{{vm.vari[0].ALLOW_WEB_LINKING_ATTACHMENTS}}</label>
                                 </div>
                                 <div class="col-md-1 col-sm-1">
-                                    <input type="checkbox" ng-model="vm.currentBuRecord.attachmentWeb" ng-true-value="'T'" ng-false-value="'F'"
+                                    <input type="checkbox" ng-model="vm.domain.currentBuRecord.attachmentWeb" ng-true-value="'T'" ng-false-value="'F'"
                                         ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()">
                                 </div>
                             </div>
@@ -336,7 +336,7 @@
                                     <label style="float:right">{{vm.vari[0].ALLOW_TO_ACQUIRE_FILE_USING_TWAIN_COMPLIANT}}</label>
                                 </div>
                                 <div class="col-md-1 col-sm-1">
-                                    <input type="checkbox" ng-model="vm.currentBuRecord.attachmentScan" ng-true-value="'T'" ng-false-value="'F'"
+                                    <input type="checkbox" ng-model="vm.domain.currentBuRecord.attachmentScan" ng-true-value="'T'" ng-false-value="'F'"
                                         ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()">
                                 </div>
                             </div>
@@ -345,7 +345,7 @@
                                     <label style="float:right">{{vm.vari[0].ALLOW_ABILITY_TO_OBTAIN_DM_TEMPLATES}}</label>
                                 </div>
                                 <div class="col-md-1 col-sm-1">
-                                    <input type="checkbox" ng-model="vm.currentBuRecord.attachmentObtainTemplate" ng-true-value="'T'" ng-false-value="'F'"
+                                    <input type="checkbox" ng-model="vm.domain.currentBuRecord.attachmentObtainTemplate" ng-true-value="'T'" ng-false-value="'F'"
                                         ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()">
                                 </div>
                             </div>
@@ -354,7 +354,7 @@
                                     <label style="float:right">{{vm.vari[0].PROMPT_USER_CONFIRM_ATTACHMENT_CONSIDERED_PROP_EXPORT_RESTRICTED}}</label>
                                 </div>
                                 <div class="col-md-1 col-sm-1">
-                                    <input type="checkbox" ng-model="vm.currentBuRecord.proprietaryAttachments" ng-true-value="'T'" ng-false-value="'F'"
+                                    <input type="checkbox" ng-model="vm.domain.currentBuRecord.proprietaryAttachments" ng-true-value="'T'" ng-false-value="'F'"
                                         ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()">
                                 </div>
                             </div>
@@ -363,7 +363,7 @@
                                     <label style="float:right">{{vm.vari[0].ALLOW_ABILITY_LINK_DM_TEMPLATES_SPEC_MAINTENANCE}}</label>
                                 </div>
                                 <div class="col-md-1 col-sm-1">
-                                    <input type="checkbox" ng-model="vm.currentBuRecord.allowAttachLinkTemplate" ng-true-value="'T'" ng-false-value="'F'"
+                                    <input type="checkbox" ng-model="vm.domain.currentBuRecord.allowAttachLinkTemplate" ng-true-value="'T'" ng-false-value="'F'"
                                         ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()">
                                 </div>
                             </div>
@@ -387,7 +387,7 @@
                                     <label style="float:right">{{vm.vari[0].ACTION_TIME_CHARGING_DATA_COLLECTION}}</label>
                                 </div>
                                 <div class="col-md-1 col-sm-2">
-                                    <input type="checkbox" ng-model="vm.currentBuRecord.activateTimeCharging" ng-true-value="'T'" ng-false-value="'F'"
+                                    <input type="checkbox" ng-model="vm.domain.currentBuRecord.activateTimeCharging" ng-true-value="'T'" ng-false-value="'F'"
                                         ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()">
                                 </div>
                             </div>
