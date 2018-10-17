@@ -20,7 +20,6 @@ class CorrectiveActionCodeController extends CodeMaintenanceController {
 
         if($stateParams && $stateParams.accessType && $stateParams.accessType == "E"){
             this.domain.viewOnly = false;
-            console.log(this.userData)
         }else{
             this.domain.viewOnly = true;
         }
