@@ -53,5 +53,8 @@
         <comment>Tip Default: Indicator of a non-editable or removable row of data.</comment>
       </column>
     </property>
+    <property name="samplePlanType" type="string">
+      <column length="1" name="SMAPLE_TYPE_PLAN" />
+    </property>
   </class>
 </hibernate-mapping>

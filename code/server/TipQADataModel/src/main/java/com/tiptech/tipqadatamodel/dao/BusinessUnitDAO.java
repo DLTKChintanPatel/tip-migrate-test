@@ -4,10 +4,12 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.AcIdSecgrpRel;
 import com.tiptech.tipqadatamodel.domain.AcIds;
 import com.tiptech.tipqadatamodel.domain.AcIdsBum;
+import com.tiptech.tipqadatamodel.domain.AcIdsBumAudit;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.dto.MasterBUDTO;
 import com.tiptech.tipqadatamodel.dto.ChildBUDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import java.sql.SQLException;
 import java.util.ArrayList;
@@ -23,6 +25,7 @@ import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
 import org.hibernate.criterion.Restrictions;
 import org.hibernate.query.NativeQuery;
+import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -283,7 +286,7 @@ public class BusinessUnitDAO extends BaseDAO {
         return result;
     }
     
-    public boolean saveOrUpdateBusinessUnit(GBusinessUnit businessUnitObj, GBusinessUnit businessUnitObjOld, boolean isNew) throws Exception {
+    public boolean updateBusinessUnit(GBusinessUnit businessUnitObj, GBusinessUnit businessUnitObjOld) throws Exception {
         Transaction tx = null;
         Session session = sessionFactory.openSession();
         Boolean success = false;
@@ -292,16 +295,19 @@ public class BusinessUnitDAO extends BaseDAO {
            tx.setTimeout(1000);
 
            session.save(businessUnitObj);
-           if(!isNew){
-               session.update(businessUnitObjOld);
-           }
+           session.update(businessUnitObjOld);
+           
            AcIdsBum acIdsBum = getAcIdsBumByBusinessUnitAndLoginId(businessUnitObj.getBusinessUnit(), businessUnitObj.getAdministrator(), businessUnitObj.getRevisedBy());
+           AcIdsBumAudit acIdsBumAudit = new AcIdsBumAudit();
            if(acIdsBum.getRevision() == 1){
                session.save(acIdsBum);
+               
            }
            else{
                session.update(acIdsBum);
            }
+           BeanUtils.copyProperties(acIdsBum, acIdsBumAudit);
+           session.save(acIdsBumAudit);
            
            AcIdSecgrpRel acIdSecgrpRel = securityDAO.getAcIdSecgrpRel(businessUnitObj.getBusinessUnit(), businessUnitObj.getAdministrator());
            if(isNull(acIdSecgrpRel)){
@@ -378,5 +384,67 @@ public class BusinessUnitDAO extends BaseDAO {
         acIdsBum.setPrintPartCost("F");
         acIdsBum.setProjectAccess("D");
      }
+     
+    public boolean createBusinessUnit(GBusinessUnit businessUnitObj) throws Exception {
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        Boolean success = false;
+        try{
+           tx = session.beginTransaction();
+           tx.setTimeout(1000);
+
+           session.save(businessUnitObj);
+           
+           
+           
+           
+           
+           
+           AcIdsBum acIdsBum = getAcIdsBumByBusinessUnitAndLoginId(businessUnitObj.getBusinessUnit(), businessUnitObj.getAdministrator(), businessUnitObj.getRevisedBy());
+           AcIdsBumAudit acIdsBumAudit = new AcIdsBumAudit();
+           if(acIdsBum.getRevision() == 1){
+               session.save(acIdsBum);
+               
+           }
+           else{
+               session.update(acIdsBum);
+           }
+           BeanUtils.copyProperties(acIdsBum, acIdsBumAudit);
+           session.save(acIdsBumAudit);
+           
+           AcIdSecgrpRel acIdSecgrpRel = securityDAO.getAcIdSecgrpRel(businessUnitObj.getBusinessUnit(), businessUnitObj.getAdministrator());
+           if(isNull(acIdSecgrpRel)){
+               acIdSecgrpRel = new AcIdSecgrpRel();
+               acIdSecgrpRel.setAcIdSecgrpRelPk(0);
+               acIdSecgrpRel.setLoginid(businessUnitObj.getAdministrator());
+               acIdSecgrpRel.setSecurityGroup("SUPERUSER");
+               acIdSecgrpRel.setBusinessUnit(businessUnitObj.getBusinessUnit());
+               acIdSecgrpRel.setAllowMaintainPublicGrids("F");
+               session.save(acIdSecgrpRel);
+           }
+           
+           tx.commit();
+           session.close();
+           success = true;
+        }catch(Exception e){
+            if(tx != null){
+                tx.rollback();
+            }
+            success = false;
+            throw e;
+        } finally {
+            session.close();
+        }
+        return success;
+    }
+    
+    public void saveOrUpdateObjectInDb(Object object, Session session) throws Exception {
+        try {
+            session.saveOrUpdate(object);
+        } catch (IllegalArgumentException e) {
+            Exception exception = new Exception(e);
+            throw exception;
+        }
+    }
 }
 
