@@ -1,4 +1,4 @@
-// LINT_TAG 63135B8776941B0F4D7EB1679B7B17CB094E5D77624E62BC818553B5AF65D2FD
+// LINT_TAG FA08242F41AD8E2034411BE8527B6B840CA0F3AB7D6BC1D87F619819DFC0A4FC
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -815,9 +815,13 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
         if ( this.ncRecord.ncStatus == 'WPD' ) {
             // this.$state.go('app.nonconformance.ncdiscrepancy');
             super.navigateToPage( 'ncdiscrepancy' );
-        } else if ( this.ncRecord.ncStatus == 'WD' && this.domain.pwAdmin.allowViewWdPriorToWcl == 'F' ) {
-            // this.$state.go('app.nonconformance.ncidentification');
-            super.navigateToPage( 'ncidentification' );
+        } else if ( this.ncRecord.ncStatus == 'WD' ) {
+            if (this.domain.pwAdmin.allowViewWdPriorToWcl == 'F' ) {
+                // this.$state.go('app.nonconformance.ncidentification');
+                super.navigateToPage( 'ncidentification' );
+            } else {
+                super.navigateToPage( 'ncdisposition' );
+            }
         } else if ( this.ncRecord.ncStatus == 'WA' ) {
             // this.$state.go('app.nonconformance.ncapprovals');
             super.navigateToPage( 'ncapprovals' );
