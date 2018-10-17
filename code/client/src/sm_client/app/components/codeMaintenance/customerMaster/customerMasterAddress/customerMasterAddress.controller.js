@@ -1,4 +1,4 @@
-// LINT_TAG 9E2B5D8F2C9D05062BD5295483608A20930142BE0E51D1E59BEC01B5FB5B890D
+// LINT_TAG CE3B7A17191CF26BEE6565BA5F34A1A8E5B59388735FB44145FAD36EC2EF09EB
 'use strict';
 import $log from 'hlog';
 import CustomerMasterController from '../customerMaster.controller'
@@ -15,6 +15,8 @@ class CustomerMasterFormViewController extends CustomerMasterController {
         this.customerMasterService = customermasterservice;
         this.domain = customermasterdomain;
         this.userData = this.dataService.getUser().getUserData();
+        this.vari = this.dataService.returnLanguage();
+        this.addressDataEdited = false;
         this.setScreenData();
 
         let self = this;
@@ -51,13 +53,27 @@ class CustomerMasterFormViewController extends CustomerMasterController {
         //         self.record = angular.copy(self.domain.currentSelectedRecord);
         //     } );
 
-        /*  $scope.$on( '$stateChangeStart', function ( event, toState, toParams, fromState, fromParams ) {
-             if ( self.domain.addressDataEdited ) {
-                 event.preventDefault();
-                 self.scope.$emit("SET_WARNING_MESS",self.vari[0].SAVE_DATA_WARNING);
-                 angular.element('#warningMess').modal('show');
-             }
-         } ); */
+        $scope.$on( '$stateChangeStart', function ( event, toState, toParams, fromState, fromParams ) {
+            if ( self.addressDataEdited ) {
+                event.preventDefault();
+                self.scope.$emit("SET_WARNING_MESS",self.vari[0].SAVE_DATA_WARNING);
+                angular.element('#warningMess').modal('show');
+            }
+        } );
+
+         $scope.$on('tip:logout', (event) => {
+            $log.info("CustomerMasterAddress tip:logout");
+            this.removeOrAddListeners(false);
+            var doLogout = this.cleanup("tip:logout");
+            if ( angular.isUndefined(doLogout) ) {
+                doLogout = true;
+            }
+            if (doLogout) {
+                this.logout(true);
+            } else {
+                this.springlogout();
+            }
+        });
     }
 
     setScreenData() {
@@ -92,12 +108,12 @@ class CustomerMasterFormViewController extends CustomerMasterController {
 
 
     saveAddress(){
-        if(this.selectedAddress.county && this.selectedAddress.address1 != null){
-            if(!this.selectedAddress.GCustomerSitesPk){
-                this.selectedAddress.GCustomerSitesPk = 0;
+        if(this.selectedAddress.country && this.selectedAddress.address1 != null){
+            if(!this.selectedAddress.gCustomerSitesPk){
+                this.selectedAddress.gCustomerSitesPk = 0;
             }
             let params = {
-                gCustomerSites: this.selectedAddress,
+                gCustomerSites: this.selectedAddress
             }
     
             this.dataService.saveUpdateCustomerAddress( params )
@@ -107,20 +123,60 @@ class CustomerMasterFormViewController extends CustomerMasterController {
                             this.scope.$emit("SET_WARNING_MESS",data.data.message);
                             angular.element('#warningMess').modal('show');
                     } else {
-                        this.domain.selectedCustomerSiteData = data.data.gCustomerSites;
+                        this.addressDataObj = data.data.gCustomerSites;
+                        //this.domain.selectedCustomerSiteData = data.data.gCustomerSites;
                         if ( this.addressNewRecord == true ) {
-                            this.addressDataObj.push( data.data.gCustomerSites );
-                            this.selectedAddressIndex = ( this.addressDataObj.length - 1 );
-                        } else {
-                            this.addressDataObj[this.selectedAddressIndex] = data.data.gCustomerSites;
+                            //this.addressDataObj.push( data.data.gCustomerSites );
+                            this.selectedAddressIndex = ( this.addressDataObj.length - 1 );     
                         }
-                        this.domain.selectedCustomerSiteData = this.addressDataObj;
+                        this.selectedAddress = this.addressDataObj[this.selectedAddressIndex];
                         this.addressNewRecord = false;
                         this.addressDataEdited = false;
                     }
                 } );
+        }else{
+            this.scope.$emit("SET_WARNING_MESS", this.vari[0].WARRING_ENTER_CUSTOMER_ADDRESS);
+            angular.element('#warningMess').modal('show');
         }
-    } 
+    }
+    
+    deleteAddress() {
+        this.warningMessage = this.vari[0].DELETE_REC_YES_NO;
+        angular.element('#yesNoAddressWarningModal').modal('show');
+    }
+
+    
+    modelClickYes() {
+        this.deleteAddress();
+    }
+
+    deleteAddress() {
+        let params = {
+            "gCustomerSitesPk": this.selectedAddress.gCustomerSitesPk,
+            "customerNumber": this.selectedAddress.customerNumber,
+            "RStatus": this.selectedAddress.RStatus,
+            "businessUnit": this.selectedAddress.businessUnit
+        };
+        this.dataService.deleteCustomerAddress(params).then(data => {
+            if (data.data.message) {
+                this.scope.$emit("SET_WARNING_MESS", data.data.message);
+                angular.element('#warningMess').modal('show');
+            } else {
+                this.addressDataObj = data.data.gCustomerSites;
+                if (this.addressDataObj.length > 0) {
+                    if (this.selectedAddressIndex == 0) {
+                        this.selectedAddress = this.addressDataObj[this.selectedAddressIndex];
+                    } else {
+                        this.selectedAddressIndex--;
+                        this.newRec = this.selectedAddressIndex;
+                        this.selectedAddress = this.addressDataObj[this.selectedAddressIndex];
+                    }
+                }else{
+                    this.selectedAddress = {};
+                }
+            }
+        });
+    }
 
     //navigation
     prevRecord() {
