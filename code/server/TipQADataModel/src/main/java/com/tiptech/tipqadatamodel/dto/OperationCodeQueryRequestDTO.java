@@ -6,6 +6,7 @@
  */
 package com.tiptech.tipqadatamodel.dto;
 
+import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -42,7 +43,7 @@ public class OperationCodeQueryRequestDTO {
     private String segmentType;
     private String segmentName;
     //list of operations
-    private List<String> opCodeList;
+    private List<String> opCodeList = new ArrayList<>();
     private String filterOpcodeFindForm;
 
     public long getGOperationPk() {

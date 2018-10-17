@@ -814,7 +814,7 @@ public class LookupService {
         });
         
         List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
-        
+        //opRequest.setOpCodeList(new ArrayList<>());
         if(req.getFilterOpcodeFindForm().equals("T")){
             List<GWorkOrderOperationSteps> woOpList = routeCodeDAO.getOpCodesFromWo(req.getWorkOrder(), businessUnits);
             for(GWorkOrderOperationSteps tempOp : woOpList){

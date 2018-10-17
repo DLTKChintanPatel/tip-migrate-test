@@ -108,7 +108,7 @@ public class OperationDAO extends BaseDAO {
         }
         
         if(!StringHelper.isNullorEmpty(request.getFilterOpcodeFindForm()) && request.getFilterOpcodeFindForm().equals("T")){
-            if(request.getOpCodeList().size() > 0){
+            if(request.getOpCodeList() != null && request.getOpCodeList().size() > 0){
                 cr.add(Restrictions.in("operationCode", request.getOpCodeList()));
             }
             else{
