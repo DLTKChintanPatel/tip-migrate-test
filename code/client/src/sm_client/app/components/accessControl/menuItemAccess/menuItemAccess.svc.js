@@ -1,4 +1,4 @@
-// LINT_TAG 37803D04537C11B85214CB8D1F5DF35944D26A5B75E707FE80981CB06A34B567
+// LINT_TAG F6806DBE44E93613469F226E2342A95C3BFA633093C00B2803BE7565263B613C
 'use strict';
 
 class MenuItemAccessService {
@@ -7,6 +7,11 @@ class MenuItemAccessService {
     }
 
     // All the service functions for MenuItemAccess will go here.
+    getAllowedModules(params) {
+        return this.dataService
+            .getAllowedModules(params)
+            .then(result => result.data);
+    }
 
     static factory(dataService) {
         return new MenuItemAccessService(dataService);

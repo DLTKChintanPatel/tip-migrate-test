@@ -1,4 +1,4 @@
-// LINT_TAG 36B0D993109C3CD6C93AD54D105652DD38793D972162517BD4D6384D2581452A
+// LINT_TAG 20D834E0CC19783092A359043E64290117CA2CBFA62FF54ED44D5E3D82324DF9
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -247,8 +247,8 @@ class ncDiscrepancyController extends NonconformanceController {
         if ( isNaN(this.ncLineItem.lineQty) || this.ncLineItem.lineQty < 0 ) {
             this.ncLineItem.lineQty = null;
         }
-        if ( this.ncLineItem.defectQty > limit) {
-            this.ncLineItem.defectQty = limit;
+        if ( this.ncLineItem.defectQty < this.ncLineItem.lineQty) {
+            this.ncLineItem.defectQty = this.ncLineItem.lineQty;
         }
         if ( isNaN(this.ncLineItem.defectQty) || this.ncLineItem.defectQty < 0 ) {
             this.ncLineItem.defectQty = null;
@@ -657,11 +657,6 @@ class ncDiscrepancyController extends NonconformanceController {
 
     loadNCDiscrepancyData () {
         this.bindDataToScreen();
-        if ( this.ncRecord && this.ncRecord.ncsn > 0 ) {
-            if(!this.getIsStatusViewOnly()) {
-                super.lockNc( this.ncRecord.ncsn );
-            }
-        }
     }
 
     /** bindDataToScreen binds the CADiscrepancy information to the UI: Fields, grids and the CADiscrepancy Objective attachment bar. */
@@ -2079,6 +2074,11 @@ class ncDiscrepancyController extends NonconformanceController {
                     }
                 }
                 this.enableDisableFields();
+                if (this.ncRecord && this.ncRecord.ncsn > 0) {
+                    if (!this.getIsStatusViewOnly()) {
+                        super.lockNc(this.ncRecord.ncsn);
+                    }
+                }
                 if( this.isFromNcUIConfig ) {
                     this.uiConfigSetup(); //Only for NcType maintenance
                 } else {

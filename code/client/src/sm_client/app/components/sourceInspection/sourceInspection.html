@@ -30,6 +30,12 @@
     <div class="hidden-xs" style="display: inline-block;">
         <a class="open-detail" data-toggle="collapse" data-target=".header-menu"><i class="glyphicon glyphicon-th-list"></i></a>
     </div>
+    <div id="purchasingDetail" style="margin-left:10%">
+        <button class="btn btn-primary" title="{{vm.vari[0].PURCHASING_DETAIL }}" ng-attr-title="{{vm.vari[0].PURCHASING_DETAIL }}" ng-disabled="!vm.domain.enablePurchaseDetail"
+            ng-click="vm.openPoClauseDetail()">
+            <div class="fixed-length" style="width: 120px;">{{vm.vari[0].PURCHASING_DETAIL }}</div>
+        </button>
+    </div>
     <div class="pull-right">
             <button class="btn" title="Beginning" ng-disabled="!vm.allowFirst()" ng-click="vm.firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
             <button class="btn" title="Back" ng-disabled="!vm.allowPrev()" ng-click="vm.prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
@@ -355,6 +361,56 @@
                     </div>
                     </br>
                 </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal" id="poDetail" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 120px;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+                <h4 class="modal-title">Purchasing Detail</h4>
+            </div>
+            <div class="modal-body"></div>
+            <div class="row margin-btn-rows">
+                <div class="col-sm-12">
+                    <tipgrid gridcontainer="vm.poDetailGridContainer" gridconfig="vm.poDetailGridConfig" results="vm.poDetailGridData"></tipgrid>
+                </div>
+            </div>
+            <div class="row margin-btn-rows">
+                <div class="col-sm-12 col-md-12 col-lg-12" id="poDetailContainer">
+                    <textarea ng-change="vm.updateText()" ng-disabled="vm.domain.screenIsViewOnly == true" id="poDetailMemo" class="form-control textarea-smaller"
+                        rows="3" ng-model="vm.poDetailNotes" ng-attr-title="{{vm.validations.resultRemarks.tooltip}}" readonly></textarea>
+                </div>
+            </div>
+            <div class="row margin-btn-rows">
+                <div class="col-sm-12 col-md-12 col-lg-12">
+                    <attachmentbar settings="vm.poDetailAttachSettings"></attachmentbar>
+                </div>
+            </div>
+            <div class="row margin-btn-rows">
+                <div class="col-sm-12 col-md-12 col-lg-12" id="poLineContainer">
+                    <textarea ng-change="vm.updateText()" ng-disabled="vm.domain.screenIsViewOnly == true" id="poLineMemo" class="form-control textarea-smaller"
+                        rows="3" ng-model="vm.poLineNotes" ng-attr-title="{{vm.validations.resultRemarks.tooltip}}" readonly></textarea>
+                </div>
+            </div>
+            <div class="row margin-btn-rows">
+                <div class="col-sm-12 col-md-12 col-lg-12">
+                    <attachmentbar settings="vm.poLineAttachSettings"></attachmentbar>
+                </div>
+            </div>
+            <div class="row margin-btn-rows">
+                <div class="col-sm-12 col-md-12 col-lg-12" id="poHeaderContainer">
+                    <textarea ng-change="vm.updateText()" ng-disabled="vm.domain.screenIsViewOnly == true" id="poHeaderMemo" class="form-control textarea-smaller"
+                        rows="3" ng-model="vm.poHeaderNotes" ng-attr-title="{{vm.validations.resultRemarks.tooltip}}" readonly></textarea>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}">
+                    <div class="fixed-length" style="width: 30px;">Ok</div>
+                </button>
             </div>
         </div>
     </div>
