@@ -1,4 +1,4 @@
-// LINT_TAG F28C9296E37E79A3F1178A916864593B9E9D0190675429D511BF7987A9D7A8E3
+// LINT_TAG 96C4000826F3965E91F1988B6ACEE6E3B90965E538EDCBE9B368103B3D5A8927
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -8,10 +8,8 @@ import com.tiptech.tipqadatamodel.dao.GSetupDAO;
 import com.tiptech.tipqadatamodel.dao.GUserSettingsDAO;
 import com.tiptech.tipqadatamodel.dao.GVendorDAO;
 import com.tiptech.tipqadatamodel.dao.OperationDAO;
-import com.tiptech.tipqadatamodel.dao.QueryDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.dao.SfeClockDAO;
-import com.tiptech.tipqadatamodel.dao.SupplierMasterDAO;
 import com.tiptech.tipqadatamodel.dao.UserDAO;
 import com.tiptech.tipqadatamodel.domain.AcIdSupplierRel;
 import com.tiptech.tipqadatamodel.domain.AcIds;
@@ -22,13 +20,11 @@ import com.tiptech.tipqadatamodel.domain.GOperation;
 import com.tiptech.tipqadatamodel.domain.GSetup;
 import com.tiptech.tipqadatamodel.domain.GSkillsToEmp;
 import com.tiptech.tipqadatamodel.domain.GUserSettings;
-import com.tiptech.tipqadatamodel.domain.QSavedQuery;
 import com.tiptech.tipqadatamodel.dto.AcIdsPwAndSaltDTO;
 import com.tiptech.tipqadatamodel.dto.GridConfigAccessDTO;
 import com.tiptech.tipqadatamodel.dto.MasterBUDTO;
 import com.tiptech.tipqadatamodel.dto.MenuAccessDataDTO;
 import com.tiptech.tipqadatamodel.dto.MenuItemDTO;
-import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.SQMDashboardPrefsDTO;
 import com.tiptech.tipqadatamodel.dto.SQMDashboardQueryDTO;
 import com.tiptech.tipqadatamodel.dto.UserSavedQueryResponseDTO;
@@ -102,12 +98,6 @@ public class UserService {
     private GUserSettingsDAO gUserSettingsDAO;
     
     @Autowired
-    private QueryDAO queryDAO;
-   
-    @Autowired
-    private QueryService queryService;
-    
-    @Autowired
     private SecurityDAO securityDAO;
     
     @Autowired
@@ -130,9 +120,6 @@ public class UserService {
     
     @Autowired
     private ExportLicenseDAO exportLicenseDAO;
-    
-    @Autowired
-    private SupplierMasterDAO supplierMasterDAO;
     
     @Autowired
     private OperationDAO operationDAO;
@@ -246,16 +233,6 @@ public class UserService {
                 if (supplierRel.getSiteCode() != null){
                     siteCodeSet.add(supplierRel.getSiteCode());    
                 }
-            }
-        } else {
-            // get default query for internal users
-            String queryType = "SM";
-            QSavedQuery query =  queryDAO.getDefaultQuery(loginId, queryType);
-            if (query != null) { //only if default query is there
-                QueryOptionsDTO qOptions = queryService.processQuery(queryType, query.getConditions());
-                List<String> temp = supplierMasterDAO.getVNumbers(businessUnits, qOptions);
-                // add to supplierList
-                supplierList.addAll(temp);       
             }
         }
        

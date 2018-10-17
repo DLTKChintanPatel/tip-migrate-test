@@ -68,6 +68,7 @@ import com.tiptech.tipqadatamodel.domain.GSerialAssign;
 import com.tiptech.tipqadatamodel.domain.GStandardText;
 import com.tiptech.tipqadatamodel.domain.GWarehouse;
 import com.tiptech.tipqadatamodel.domain.GWorkCenter;
+import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
 import com.tiptech.tipqadatamodel.domain.IpCommCrit;
 import com.tiptech.tipqadatamodel.domain.NcTaskCode;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
@@ -129,6 +130,7 @@ import com.tiptech.tipqadatamodel.dto.ProgramCodeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.QueryIpCommonCriteriaRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiPoLineItemDTO;
 import com.tiptech.tipqadatamodel.dto.ReceiverTracebilityDTO;
+import com.tiptech.tipqadatamodel.dto.RoutingListRequestDTO;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import static com.tiptech.tipqadatamodel.util.StringHelper.simpleStringToBoolean;
@@ -173,6 +175,7 @@ import com.tiptech.tipqaservices.dto.PersonnelTitleFindFormResponseDTO;
 import com.tiptech.tipqaservices.dto.RecordLockFindFormRequestDTO;
 import com.tiptech.tipqaservices.dto.RecordLockFindFormResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SecurityGroupFindFormRequestDTO;
+import com.tiptech.tipqaservices.dto.RoutingListResponseDTO;
 import com.tiptech.tipqaservices.dto.SecurityGroupFindFormResponseDTO;
 import com.tiptech.tipqaservices.dto.SubscriptionIdentFindFormRequestDTO;
 import com.tiptech.tipqaservices.dto.SubscriptionIdentFindFormResponseDTO;
@@ -323,7 +326,7 @@ public class LookupService {
         
     @Autowired
     private MemoService memoService;
-
+    
     final static Logger logger = LogManager.getLogger(LookupService.class);
     
     public FindFormBinLocationResponseDTO getBinLocationList(BinLocationDTO req) throws Exception {
@@ -809,14 +812,22 @@ public class LookupService {
                     break;
             };
         });
-
+        
         List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        
+        if(req.getFilterOpcodeFindForm().equals("T")){
+            List<GWorkOrderOperationSteps> woOpList = routeCodeDAO.getOpCodesFromWo(req.getWorkOrder(), businessUnits);
+            for(GWorkOrderOperationSteps tempOp : woOpList){
+                opRequest.addOpCodeList(tempOp.getOperationCode());
+            }
+        }
+        
         List<GOperation> operations = operationDAO.getOperationCodes(opRequest, businessUnits);
         response.setOperationList(operations);
 
         return response;
     }
-
+    
     public FindStandardTextResponseDTO findStandardText(FindStandardTextRequestDTO req) {
         FindStandardTextResponseDTO response = new FindStandardTextResponseDTO();
         List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());

@@ -24,6 +24,8 @@ public class FindOperationRequestDTO extends BaseRequestDTO{
     private List<String> appliesTo;
     private String useFactoryToOperation;
     private String factory;
+    private String filterOpcodeFindForm;
+    private String workOrder;
 
     public FindOperationRequestDTO () {
     }
@@ -107,4 +109,21 @@ public class FindOperationRequestDTO extends BaseRequestDTO{
     public void setFactory(String factory) {
         this.factory = factory;
     }    
+
+    public String getFilterOpcodeFindForm() {
+        return filterOpcodeFindForm;
+    }
+
+    public void setFilterOpcodeFindForm(String filterOpcodeFindForm) {
+        this.filterOpcodeFindForm = filterOpcodeFindForm;
+    }
+
+    public String getWorkOrder() {
+        return workOrder;
+    }
+
+    public void setWorkOrder(String workOrder) {
+        this.workOrder = workOrder;
+    }
+
 }

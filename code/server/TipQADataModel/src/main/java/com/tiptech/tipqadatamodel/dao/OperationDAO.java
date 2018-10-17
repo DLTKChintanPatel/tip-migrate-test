@@ -107,6 +107,16 @@ public class OperationDAO extends BaseDAO {
             }
         }
         
+        if(!StringHelper.isNullorEmpty(request.getFilterOpcodeFindForm()) && request.getFilterOpcodeFindForm().equals("T")){
+            if(request.getOpCodeList().size() > 0){
+                cr.add(Restrictions.in("operationCode", request.getOpCodeList()));
+            }
+            else{
+                cr.add(Restrictions.eq("operationCode", ""));
+            }
+            
+        }
+        
         if(!StringHelper.isNullorEmpty(request.getLaunchExternalType())){
             cr.add(Restrictions.eq("launchExternalType", request.getLaunchExternalType()));
         }

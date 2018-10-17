@@ -8,6 +8,7 @@ package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GRouteCode;
 import com.tiptech.tipqadatamodel.domain.GRouteOperationSteps;
+import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
 import com.tiptech.tipqadatamodel.dto.FindFormRouteCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RoutingListDTO;
 import com.tiptech.tipqadatamodel.dto.RoutingListRequestDTO;
@@ -499,5 +500,13 @@ public class GRouteCodeDAO {
         GRouteCode routeCodeObj = (GRouteCode) cr.uniqueResult();   
         return routeCodeObj;
     }
-   
+    
+    public List<GWorkOrderOperationSteps> getOpCodesFromWo(String workOrder, List<String> businessUnitList){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GWorkOrderOperationSteps.class);
+        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        cr.add(Restrictions.eq("workOrder", workOrder));
+        List<GWorkOrderOperationSteps> opCodes = cr.list();   
+        return opCodes;
+    }       
 }

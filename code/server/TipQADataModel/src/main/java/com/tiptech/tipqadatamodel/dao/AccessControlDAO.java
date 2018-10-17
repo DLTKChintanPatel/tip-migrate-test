@@ -1,4 +1,4 @@
-// LINT_TAG E34B48EEE560BEC25F60B40E9380B31B8230E9816D0DA357C79D081F2B23CEAF
+// LINT_TAG BC9EE6D8EFEA0B05D936EE7BF0EF7A06A3CF26BA84AC7A324F17C152A5116BC3
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcIdSupplierRel;
@@ -46,6 +46,9 @@ import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.List;
 import java.util.stream.Collectors;
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Root;
 import org.hibernate.Criteria;
 
 import org.hibernate.SQLQuery;
@@ -1372,6 +1375,27 @@ public class AccessControlDAO extends BaseDAO {
         criteria.add(Restrictions.eq("personnelTitle", personnelTitle));
         AcPersonnelTitle acPersonnelTitle = (AcPersonnelTitle) criteria.uniqueResult();
         return acPersonnelTitle;
+    }
+    
+    public List<AcIdsBum> getAllBusinessUnits(String loginId) {
+        Session session = sessionFactory.getCurrentSession();
+        
+        List<AcIdsBum> acIdsBums = null;
+        try {
+            CriteriaBuilder builder = session.getCriteriaBuilder();
+            CriteriaQuery<AcIdsBum> criteria = builder.createQuery(AcIdsBum.class);
+            Root<AcIdsBum> root = criteria.from(AcIdsBum.class);
+            criteria.select(root).where(
+                    builder.equal(root.get("loginid"), loginId));
+            acIdsBums = session.createQuery(criteria).getResultList();
+        } catch (Exception ex) {
+            throw ex;
+        }
+        
+        if (acIdsBums == null) {
+            acIdsBums = new ArrayList<>();
+        }
+        return acIdsBums;
     }
 
 }
