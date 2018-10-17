@@ -1,4 +1,4 @@
-// LINT_TAG EB595141D0FB8F27B8239D998C3D92B5435F121611F2D1393922F132C047D433
+// LINT_TAG 3CD8D934DEE37338B6DF6751C5D92A43711FA0EF2B752352375D7F06C648FACD
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -39,6 +39,7 @@ class CopyMultiNcFormController {
         this.copyMultiNcListLineGridContainer = 'copyMultiNcListLineGridContainer';
         this.ncCounter = 1;
         this.newNcList = [];
+        this.typeCodeList = [];
         this.newNcListLines = new Map();
         this.cmnfListIdx = -1;
         this.newNc = {};
@@ -155,9 +156,6 @@ class CopyMultiNcFormController {
             'overflow': 'auto'
         };
         $log.info("pheight", this.pheight);
-
-        this.copyMultiNcListGridConfig = this.getCopyMultiNcGridConfig(this);
-        this.copyMultiNcListLineGridConfig = this.getCopyMultiNcLineGridConfig(this);
     }
 
     buildIdDisplayMap() {
@@ -1339,10 +1337,16 @@ class CopyMultiNcFormController {
 
     refreshCmnfGrid() {
         if (!this.cmnfMainGrid) {
+            if(!this.copyMultiNcListGridConfig) {
+                this.copyMultiNcListGridConfig = this.getCopyMultiNcGridConfig(this);
+            }
             this.cmnfMainGrid = getGridInstance(this.copyMultiNcListGridContainer);
         }
         this.cmnfMainGrid.refresh();
         if (!this.cmnfLineGrid) {
+            if(!this.copyMultiNcListLineGridConfig) {
+                this.copyMultiNcListLineGridConfig = this.getCopyMultiNcLineGridConfig(this);
+            }
             this.cmnfLineGrid = getGridInstance(this.copyMultiNcListLineGridContainer);
         }
         this.cmnfLineGrid.refresh();
