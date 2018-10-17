@@ -1,4 +1,4 @@
-// LINT_TAG 92569045E47D6D1ECF85A8F876FDC453A2B944C55B4584941FBB80A0FF9FCA89
+// LINT_TAG 51E20FDF96C8BEEB6A93D5A8BA42B75694D476490699CC81E715F6B8587C272E
 import $log from 'hlog';
 
 const OC = new WeakMap();
@@ -10,14 +10,25 @@ class BusinessUnitSetupDomain {
     }
 
     initializeDomain() {
+        this.screenIsViewOnly = false;
+        this.createNewDisable = false;
+        this.deleteDisable = false;
+        this.saveDataDisable = true;
+        this.edited = false;
         this.businessUnitList = [];
         this.currentBuRecord = {};
         this.originalRecord = {};
+        this.editedBuObj = {};
+        this.accessType = "";
+        this.currentRecordIndex = 0;
     }
 
     setCurrentRecord(record){
         this.currentBuRecord = record;
         this.originalRecord = angular.copy(this.currentBuRecord);
+        this.editedBuObj = {};
+        this.edited = false;
+        this.saveDataDisable = true;
     }
 
     createNewRecord () {
@@ -187,6 +198,17 @@ class BusinessUnitSetupDomain {
 
     clearDomain() {
       this.initializeDomain();
+    }
+
+    resetBuObj(){
+        // if(this.originalNcType.typeCode != null){
+            this.currentBuRecord = angular.copy(this.originalRecord);
+        // }else{
+        //     this.setDefaults();
+        // }
+        this.editedBuObj= {};
+        this.edited = false;
+        this.saveDataDisable = true;
     }
 
     dumpToLog() {

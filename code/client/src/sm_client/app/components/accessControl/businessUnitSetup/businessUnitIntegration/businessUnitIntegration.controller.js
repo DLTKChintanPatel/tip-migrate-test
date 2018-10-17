@@ -1,4 +1,4 @@
-// LINT_TAG D3E3AE078739AC6C41D07E6A63EF0C7FDDB9AE1B3FDFDC983E5DA6382D94C890
+// LINT_TAG A7B9631D9B2402F8ED6D552287F8E30243946671C03069D4CCA19427FEB97351
 'use strict';
 import $log from 'hlog';
 import BusinessUnitSetupController from '../businessUnitSetup.controller';
@@ -13,6 +13,17 @@ class BusinessUnitIntegrationController extends BusinessUnitSetupController {
         this.businessUnitIntegrationService = businessUnitIntegrationService;
         this.initAttachmentBars();
         this.loadData();
+
+        let self = this;
+        $scope.$on( 'RECORD_CHANGED', function ( event, arg ) {
+            self.initAttachmentBars();
+            self.loadData();
+        } );
+
+        $scope.$on( 'CANCEL_DATA', function ( event, arg ) {
+            self.initAttachmentBars();
+            self.loadData();
+        } );
     }
 
     initAttachmentBars () {

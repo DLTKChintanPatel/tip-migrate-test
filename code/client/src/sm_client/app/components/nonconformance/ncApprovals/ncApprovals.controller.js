@@ -1,4 +1,4 @@
-// LINT_TAG 2580D01F0437A225EE81C53FB5F5C693871790BBD3365013A0B4735374098122
+// LINT_TAG FC1011BF9653AFA59733191A6B9CB6B84815D2B6C732FDE30109F94A14F50942
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -103,8 +103,9 @@ class NcApprovalsController extends NonconformanceController {
             if ( this.ncRecord.approvalMtsn ) {
                 this.loadCommentMemoText();
             }
-
-            super.lockNc( this.ncRecord.ncsn );
+            if(!this.getIsStatusViewOnly()) {
+                super.lockNc( this.ncRecord.ncsn );
+            }
         }
     }
 
@@ -167,6 +168,11 @@ class NcApprovalsController extends NonconformanceController {
     setIsStatusViewOnly ( disabled ) {
         this.isStatusViewOnly = disabled;
         this.domain.setProcessEnabled( !disabled );
+        if(this.isStatusViewOnly) {
+            if(this.ncRecord && this.ncRecord.ncsn > 0) {
+                super.unlockNc(this.ncRecord.ncsn);
+            }
+        }
     }
 
     getIsStatusViewOnly () {

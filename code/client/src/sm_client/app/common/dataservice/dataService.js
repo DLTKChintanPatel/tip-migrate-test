@@ -1,4 +1,4 @@
-// LINT_TAG 723235C64B1B09A48030E0E1714DFD89C881FA61A6698A594F09A0C0817FD086
+// LINT_TAG 6FC8F0F7CFC1B7557E6C9ED1DEF07ACFB4CFC8B46CD81D5512E097BF8C052726
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4100,6 +4100,66 @@ class DataService {
         return this.doPut("securityGroup/apprGrpRel/update", params);
     }
 
+    getSecGrpToNcTypeRelList( params ) {
+        return this.doPut("securityGroup/ncTypeRel/list", params);
+    }
+
+    updateSecGrpToNcTypeRel( params ) {
+        return this.doPut("securityGroup/ncTypeRel/update", params);
+    }
+
+    getSecGrpToAmTypeRelList( params ) {
+        return this.doPut("securityGroup/amTypeRel/list", params);
+    }
+
+    updateSecGrpToAmTypeRel( params ) {
+        return this.doPut("securityGroup/amTypeRel/update", params);
+    }
+
+    getSecGrpToCaTypeRelList( params ) {
+        return this.doPut("securityGroup/caTypeRel/list", params);
+    }
+
+    updateSecGrpToCaTypeRel( params ) {
+        return this.doPut("securityGroup/caTypeRel/update", params);
+    }
+
+    getSecGrpToChTypeRelList( params ) {
+        return this.doPut("securityGroup/chTypeRel/list", params);
+    }
+
+    updateSecGrpToChTypeRel( params ) {
+        return this.doPut("securityGroup/chTypeRel/update", params);
+    }
+
+    getSecGrpToDmTypeRelList( params ) {
+        return this.doPut("securityGroup/dmTypeRel/list", params);
+    }
+
+    updateSecGrpToDmTypeRel( params ) {
+        return this.doPut("securityGroup/dmTypeRel/update", params);
+    }
+
+    getSecGrpToSprTypeRelList( params ) {
+        return this.doPut("securityGroup/sprTypeRel/list", params);
+    }
+
+    updateSecGrpToSprTypeRel( params ) {
+        return this.doPut("securityGroup/sprTypeRel/update", params);
+    }
+
+    getSecGrpToDispCdRelList( params ) {
+        return this.doPut("securityGroup/dispCdRel/list", params);
+    }
+
+    updateSecGrpToDispCdRel( params ) {
+        return this.doPut("securityGroup/dispCdRel/update", params);
+    }
+
+    getActiveTypeList( params ) {
+        return this.doPut("securityGroup/getAllActiveType", params);
+    }
+
     //Record Lock
     saveOrUpdateRecordLock(params) {
         return this.doPut("saveOrUpdateRecordLock", params);
@@ -4126,6 +4186,10 @@ class DataService {
         return this.doPut("/getAllBusinessUnitObjList");
     }
 
+    saveOrUpdateBusinessUnit(params){
+        return this.doPut("/saveOrUpdateBusinessUnit", params);
+    }
+
     // Warehouse
     getWarehouseQueryResult(params) {
         return this.doPut("cm/getWarehouseQueryResult", params);
@@ -4147,6 +4211,9 @@ class DataService {
         return this.doPut("cm/saveUpdateGeneralCustomerData", params);
     }
 
+   saveUpdateCustomerAddress(params) {
+        return this.doPut("cm/saveUpdateCustomerAddress", params);
+    }
     saveOrUpdateSecurityGroup(params) {
         return this.doPut("securityGroup/saveOrUpdate", params);
     }

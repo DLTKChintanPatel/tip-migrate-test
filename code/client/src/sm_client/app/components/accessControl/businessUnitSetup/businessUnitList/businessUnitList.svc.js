@@ -1,4 +1,4 @@
-// LINT_TAG 80B4FAB764788BFCE945DB477C313A85AEE3EFFE41208F1E971BB844B135B79C
+// LINT_TAG 9D43C329BE5EF1B7A508451B525947A78B274445AC5AB18493736F71A89B2E5A
 'use strict';
 
 class BusinessUnitListService {
@@ -14,7 +14,7 @@ class BusinessUnitListService {
             },
             {
                 alignment: 'center',
-                dataField: 'parentBU',
+                dataField: 'parentBu',
                 caption: lang.PARENT_BUSINESS_UNIT
             },
             {

@@ -1,4 +1,4 @@
-// LINT_TAG 614A574AEC2D05E02242683ED3315E9FD9EDB9E0DC428C60B1513E14A3D461A2
+// LINT_TAG 5324CCF6D5A748DCE9FFD2A010E63BF25F1BAAA6986DE770A09F938713E70727
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -74,11 +74,11 @@ class WorkOrderController extends MasterDataController {
         this.activate();
         document.getElementById("partNumber").onchange = function() {
             if(!self.isDataLoading){
-                self.pnChanged = true
-                self.isPnMessageFromSave = false
+                self.pnChanged = true;
+                self.isPnMessageFromSave = false;
                 self.skipPartValidation = false;
-    }
-            self.dataChanged()
+            }
+            self.dataChanged();
         };
     }
 
@@ -314,6 +314,24 @@ class WorkOrderController extends MasterDataController {
         this.useWORouting = false;
     }
 
+    populatePartData(pn) {
+        $log.info("populatePartData: ", pn);
+        this.workOrderData.partRevision = pn.partRevision;
+        if ( pn.snPattern ) {
+            this.workOrderData.snPattern = pn.snPattern;
+        }
+        this.workOrderData.partStdCost = pn.partStdCost;
+        this.workOrderData.planner = pn.partPlanner;
+        this.workOrderData.productGroup = pn.prodGroup;
+        this.workOrderData.productSubgroup = pn.productSubgroup;
+        this.workOrderData.routeCodeSn = pn.routeCodeSn;
+        if (pn.fracasIdentifier) {
+            this.workOrderData.fracasIdentifier = pn.fracasIdentifier;
+        }
+        this.skipPartValidation = true;
+        this.specificRoutingInit = true;
+    }
+
     validatePartNumAndPopulateData() {
         let params = {
             businessUnit: this.userData.businessUnit,
@@ -332,16 +350,7 @@ class WorkOrderController extends MasterDataController {
                         // this. validPnQuestionAsked = true;
                         angular.element('#partNumYesNoModel').modal('show');
                     } else {
-                        this.workOrderData.partRevision = data.data.partRevision;
-                        this.workOrderData.snPattern = data.data.snPattern;
-                        this.workOrderData.partStdCost = data.data.partStdCost;
-                        this.workOrderData.planner = data.data.partPlanner;
-                        this.workOrderData.productGroup = data.data.prodGroup;
-                        this.workOrderData.productSubgroup = data.data.productSubgroup;
-                        this.workOrderData.routeCodeSn = data.data.routeCodeSn;
-                        this.workOrderData.fracasIdentifier = data.data.fracasIdentifier;
-                        this.skipPartValidation = true;
-                        this.specificRoutingInit = true;
+                        this.populatePartData(data.data);
                     }
                 }
             });
@@ -423,7 +432,8 @@ class WorkOrderController extends MasterDataController {
     partNumberFindFormGridClickOK(data) {
         angular.element('#partNumberQuery').modal('hide');
         this.workOrderData.partNumber = data[0].partNumber;
-        this.validateAndPopulatePartNumData();
+        this.populatePartData(data[0]);
+        // this.validateAndPopulatePartNumData();
     }
 
     openProjectFindForm() {

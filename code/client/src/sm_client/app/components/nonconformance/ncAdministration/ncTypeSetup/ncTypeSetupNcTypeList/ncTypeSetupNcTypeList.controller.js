@@ -1,9 +1,9 @@
-// LINT_TAG 77EBF1BA4DA49E15484D3D3B81366FCB85BF32FF8F134D487931303B833DAC3F
+// LINT_TAG 6827C7600E454F5DBAE0BCFB4AB66E01062DD877DDDF74AC178C2995A9B3DB5E
 'use strict';
 import $log from 'hlog';
 import ncTypeSetupController from '../ncTypeSetup.controller';
 import GridController from '../../../../grid/grid.controller';
-import { getGridInstance, getToolBarConfig, initGridStateStoring } from '../../../../grid/grid.controller';
+import { getGridInstance, getToolBarConfig, initGridStateStoring, gridDoubleClick } from '../../../../grid/grid.controller';
 
 
 class ncTypeSetupNcTypeListController extends ncTypeSetupController {
@@ -125,8 +125,13 @@ class ncTypeSetupNcTypeListController extends ncTypeSetupController {
             $log.info('onRowClick', e);
             this.domain.setNcType( e.data );
             this.domain.currentRecordIndex = this.domain.ncTypeListGridData.indexOf(e.data);
-            this.getDispositionCodes();
-            // this.$state.go("app.nctypesetup.nctypesetupactivation.general");
+            if(gridDoubleClick(e)) {
+                this.getDispositionCodes().then(() => {
+                    this.$state.go("app.nctypesetup.nctypesetupactivation.general");
+                });
+            } else {
+                setTimeout(() => { this.getDispositionCodes(); }, 400);
+            }
         }
         gridConfig.stateStoring = initGridStateStoring(self, self.ncTypeListGridContainer, self.ncTypeListGenericName);
         gridConfig.onToolbarPreparing = (e) => {
@@ -156,6 +161,7 @@ class ncTypeSetupNcTypeListController extends ncTypeSetupController {
     }
 
     getDispositionCodes(){
+        let defer = $.Deferred();
         if(this.domain.ncType && this.domain.ncType.typeCode){
             let params = {
                 ncType: this.domain.ncType.typeCode,
@@ -169,8 +175,10 @@ class ncTypeSetupNcTypeListController extends ncTypeSetupController {
                 else{
                     this.domain.dispositionCodeList = data.data.gNcTypeToDispCodeList ? data.data.gNcTypeToDispCodeList : (data.data.gDispCodes ? data.data.gDispCodes : []);
                 }
+                defer.resolve([]);
             });
         }
+        return defer.promise();
     }
 
 }

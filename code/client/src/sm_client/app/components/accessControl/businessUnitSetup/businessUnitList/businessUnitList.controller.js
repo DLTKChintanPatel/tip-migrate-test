@@ -1,4 +1,4 @@
-// LINT_TAG EC1D70C5C211FF31C3ED0B0E1656A96AA3F2C467D6640DEA4C46D0851297B155
+// LINT_TAG D1601E02B4EDCE333287FEC48ED3C33B6C31CC6EDA16D8274D4854FAAC903593
 'use strict';
 import $log from 'hlog';
 import BusinessUnitSetupController from '../businessUnitSetup.controller';
@@ -19,18 +19,21 @@ class BusinessUnitListController extends BusinessUnitSetupController {
         super('businessUnitList', dataService, businessUnitSetupDomain, businessUnitListService, $state, $stateParams, $q, $scope, $timeout);
         super.activate();
         this.dataService = dataService;
+        this.$state = $state;
         this.businessUnitListScope = $scope;
         this.domain = businessUnitSetupDomain;
         this.businessUnitListService = businessUnitListService;
         this.buListTreeViewContainer = this.enums.BUSINESS_UNIT_LIST_GRID_CONTAINER;
-        // this.businessUnitListTreeView = this.enums.BUSINESS_UNIT_LIST_GENERIC_NAME;
+        if($stateParams && $stateParams.accessType){
+            this.domain.accessType = $stateParams.accessType;
+        }
         this.businessUnitListTreeView = [];
         this.loadData();
         
     }
 
     loadData(){
-        if(!this.domain.businessUnitList || this.domain.businessUnitList.length == 0 ){
+        if(!this.$state.previousState.name.includes("app.accesscontrol.businessunitsetup") || !this.domain.businessUnitList || this.domain.businessUnitList.length == 0 ){
             this.businessUnitListService.getAllBusinessUnitList().then(data => {
                 if (data.message) {
                     this.warningMessage = data.message;

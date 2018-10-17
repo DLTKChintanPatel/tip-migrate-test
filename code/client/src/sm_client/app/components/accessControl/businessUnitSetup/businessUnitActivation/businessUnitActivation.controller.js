@@ -1,4 +1,4 @@
-// LINT_TAG 28B9494D1FF4C177D1698CF543F0BCB45F2C8E210874455419348580C90137D4
+// LINT_TAG 2E6620544C6A8AA6EE8C72CC62E7F51F695B2D1CF9A257F113609BE032E30D90
 'use strict';
 import $log from 'hlog';
 import BusinessUnitSetupController from '../businessUnitSetup.controller';
@@ -23,6 +23,15 @@ class BusinessUnitActivationController extends BusinessUnitSetupController {
         this.domain = businessUnitSetupDomain;
         this.businessUnitActivationService = businessUnitActivationService;
         // this.loadData();
+        let self = this;
+        $scope.$on( 'RECORD_CHANGED', function ( event, arg ) {
+            self.loadInit();
+        } );
+
+        $scope.$on( 'CANCEL_DATA', function ( event, arg ) {
+            self.loadInit();
+        } );
+
         this.loadInit();
         
     }

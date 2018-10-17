@@ -1,4 +1,4 @@
-// LINT_TAG D29A884DC433E178C3CAD25EEF6C06817D5FDDB5FE9709812678B52E3590F606
+// LINT_TAG 992EDE192664532F8ABA78140F046BF2F88FB5D4087EDFF9946DE39DA6961A9
 'use strict';
 import $log from 'hlog';
 import { openAlternatePartFindForm } from '../../common/alternatePartFindForm/alternatePartFindForm.controller';
@@ -590,11 +590,11 @@ class NcIdentificationController extends NonconformanceController {
                             this.getNcRecordInfo( data ).then( () => {
                                 //Can not save cutom element data without NCSN
                                 this.saveCustomElementsData();
+                                super.ncDataWasSaved ();
+                                if(this.domain.isShopFloorNc){
+                                    this.$scope.$emit('UPDATE_STEP_NC_STATUS');
+                                }
                             });
-                            super.ncDataWasSaved ();
-                            if(this.domain.isShopFloorNc){
-                                this.$scope.$emit('UPDATE_STEP_NC_STATUS');
-                            }
                         }
                     } );
             }
@@ -614,6 +614,7 @@ class NcIdentificationController extends NonconformanceController {
 
         return this.ncIdentificationService.getNcRecord( reqParams )
             .then( ncData => {
+                $log.info("getNcRecord: ", ncData);
                 if ( ncData.message ) {
                     this.warningMessage = ncData.message;
                     angular.element( '#warningMessNcIdent' ).modal( 'show' );
@@ -701,6 +702,11 @@ class NcIdentificationController extends NonconformanceController {
 
     setIsStatusViewOnly ( disabled ) {
         this.isStatusViewOnly = disabled;
+        if(this.isStatusViewOnly) {
+            if(this.ncRecord && this.ncRecord.ncsn > 0) {
+                super.unlockNc(this.ncRecord.ncsn);
+            }
+        }
     }
 
     getIsStatusViewOnly () {
@@ -2555,7 +2561,9 @@ class NcIdentificationController extends NonconformanceController {
     loadNcIdentificationData () {
         this.bindDataToScreen();
         if ( this.ncRecord && this.ncRecord.ncsn > 0 ) {
-            super.lockNc( this.ncRecord.ncsn );
+            if(!this.getIsStatusViewOnly()) {
+                super.lockNc( this.ncRecord.ncsn );
+            }
         }
     }
 
@@ -3011,6 +3019,21 @@ class NcIdentificationController extends NonconformanceController {
                 gridSelectRows( this.traceByLotGridContainer, e.key, false );
             }
         };
+        gridConfig.onEditorPreparing = (e) => {
+            $log.info('onEditorPreparing',e);
+            if (e.parentType === 'dataRow') {
+                if (e.dataField === 'lotCode') {
+                    e.editorElement.addClass('uppercase');
+                    this.columnValueChanged(e, 'lotCode');
+                } else if (e.dataField === 'heatCode') {
+                    e.editorElement.addClass('uppercase');
+                    this.columnValueChanged(e, 'heatCode');
+                } else if (e.dataField === 'dateCode') {
+                    e.editorElement.addClass('uppercase');
+                    this.columnValueChanged(e, 'dateCode');
+                }
+            }
+        }
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
             //On grid data update this event is getting fired with null selected data
@@ -3108,6 +3131,13 @@ class NcIdentificationController extends NonconformanceController {
             // });
         };
         return gridConfig;
+    }
+
+    columnValueChanged(e, fieldName){
+        e.editorOptions.onValueChanged = (args) => {
+            $log.info('onValueChanged', args);
+            e.row.data[fieldName] = args.value ? args.value.toUpperCase() : null;
+        };
     }
 
     getAssociatedWoGridConfig () {

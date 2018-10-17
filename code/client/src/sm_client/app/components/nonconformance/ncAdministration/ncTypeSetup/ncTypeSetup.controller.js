@@ -1,4 +1,4 @@
-// LINT_TAG 862A4CDCC59BA0C285F72F74D4B390C21D0EA4C39381C840C6E55635F71613FA
+// LINT_TAG 6C613F48EB21AE43944424F13D4302603C86B9263933A05208E7BBD99900B940
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -280,7 +280,7 @@ class NcTypeSetupController extends ComponentController {
             memoText = wrapped.html();
             $log.info( 'Modified text with Head and Body removed :' + memoText );
             return memoText;
-}
+        }
         else{
             return memoText;
         }

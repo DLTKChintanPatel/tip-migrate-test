@@ -1,4 +1,4 @@
-// LINT_TAG BBA519FA4EA3EAF31E1B6EA67050451CD6CBB38E4848A1A890F337D346771F47
+// LINT_TAG DAEF389D53395FA343A50B47EE517791413460708C6C007319EEC1CA55AD5E00
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -24,7 +24,10 @@ let businessUnitList = angular.module('businessUnitList', [
             .state('app.accesscontrol.businessunitsetup.businessunitlist', {
                 url: '/businessunitlist',
                 abstract: false,
-                template: '<businessunitlist></businessunitlist>'
+                template: '<businessunitlist></businessunitlist>',
+                "params": {
+                    accessType : null,  
+                },
             });
     })
     .directive('businessunitlist', businessUnitListComponent)

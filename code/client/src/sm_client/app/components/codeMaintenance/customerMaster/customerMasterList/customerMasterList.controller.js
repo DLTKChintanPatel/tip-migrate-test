@@ -1,9 +1,9 @@
-// LINT_TAG 2ECBF24199CF016B36126B84D0097F62C82228BDEC7087BF79FBCFDAA82873EB
+// LINT_TAG 3F006BBB30589EF69FC6FA4EE159968B2A3419E49E18BBF6D4945A65FEBAC6C9
 'use strict';
 import $log from 'hlog';
 import CustomerMasterController from '../customerMaster.controller'
 import GridController from './../../../grid/grid.controller';
-import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig } from './../../../grid/grid.controller';
+import { getGridInstance } from './../../../grid/grid.controller';
 
 class CustomerMasterListController extends CustomerMasterController {
     constructor(customerMasterListService, dataService, $state, customermasterdomain, $stateParams, $q, $scope, $location, $timeout, customermasterservice) {
@@ -17,7 +17,6 @@ class CustomerMasterListController extends CustomerMasterController {
         this.customerMasterService = customermasterservice;
         this.domain = customermasterdomain;
         this.userData = this.dataService.getUser().getUserData();
-        this.isRowClicked = false;
 
         this.gridListContainer = 'gridListContainer';
         this.gridListConfig = this.getListGridConfigs(this);
@@ -28,6 +27,10 @@ class CustomerMasterListController extends CustomerMasterController {
         if(this.domain.customerListGridData){
             this.customerListGridData = this.domain.customerListGridData;
         }
+
+        $scope.$on('CUSTOMER_CHANGED', function (event, arg) {
+            self.updateGridRow();
+        });
 /*    
         $scope.$on( 'RECORD_CHANGED', function ( event, arg ) {
             self.updateGridRow();
@@ -38,10 +41,10 @@ class CustomerMasterListController extends CustomerMasterController {
 
     } 
 
-//    updateGridRow(){
-//         let dataGrid = getGridInstance( this.gridListContainer );
-//         dataGrid.selectRows(this.domain.currentSelectedRecord, false );
-//     }
+   updateGridRow(){
+        let dataGrid = getGridInstance( this.gridListContainer );
+        dataGrid.selectRows(this.domain.currentSelectedRecord, false );
+    }
 
     getListGridConfigs (self) {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
@@ -64,21 +67,20 @@ class CustomerMasterListController extends CustomerMasterController {
                     self.domain.currentRecordIndex = self.domain.customerListGridData.indexOf(self.domain.currentSelectedRecord);
                     self.domain.currentSelectedRecord = self.domain.customerListGridData[self.domain.customerListGridData.indexOf(self.domain.currentSelectedRecord)];
                 }
-                self.loadCustomerSiteData();
+                self.loadCustomerSiteData(false);
             }
         };
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );  
             self.domain.currentRecordIndex = self.domain.customerListGridData.indexOf(e.selectedRowsData[0]);
             self.domain.currentSelectedRecord = self.domain.customerListGridData[self.domain.customerListGridData.indexOf(e.selectedRowsData[0])];
-            self.loadCustomerSiteData();           
+            self.loadCustomerSiteData(false);           
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
             if(e.data){
                 self.domain.currentSelectedRecord = e.data;
-                self.isRowClicked = true;
-                self.loadCustomerSiteData();
+                self.loadCustomerSiteData(true);
             }
         };
         return gridConfig;
@@ -128,29 +130,6 @@ class CustomerMasterListController extends CustomerMasterController {
             }
         ]
         return columns;
-    }
-    
-    loadCustomerSiteData(){
-        $log.info( 'loadCustomerSiteData' );
-        let params = {
-            customerNumber: this.domain.currentSelectedRecord.customerNumber,
-            RStatus: this.domain.currentSelectedRecord.RStatus,
-            businessUnit: this.userData.businessUnit
-        };
-        this.dataService.getCustomerSites( params )
-            .then( data => {
-                $log.info( 'getCustomerSites: ', data );
-                if ( data.data.message ) {
-                    this.scope.$emit("SET_WARNING_MESS",data.data.message);
-                    angular.element('#warningMess').modal('show');
-                } else {
-                    this.domain.SelectedCustomerSiteData = data.data.customerSitesData;
-                    if(this.isRowClicked){
-                        this.navToGeneralTab(); 
-                        this.isRowClicked = false;
-                    }  
-                }
-            } );
     }
   
 }

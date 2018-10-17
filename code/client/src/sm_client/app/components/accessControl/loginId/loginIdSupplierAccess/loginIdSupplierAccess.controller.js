@@ -1,4 +1,4 @@
-// LINT_TAG F6CC1F4C1644FEC53AD415EC786B765641A4A03D4F3873301A64216E49FCC22E
+// LINT_TAG 1D37C6FC305D3CAF28407B5C3B56465515B96859C5A02430E9072B546B8404BD
 'use strict';
 import $log from 'hlog';
 import LoginIdController from '../loginId.controller';
@@ -262,7 +262,7 @@ class loginIdSupplierAccessController extends LoginIdController {
     supplierFindFormGridClickOK(data) {
         this.dataService.getCurrentDBTime().then(result => {
             const isDuplicate = this.loginIdSupplierAccessGridData &&
-                this.loginIdSupplierAccessGridData.some(row => row.supplier === data.supplierNumber);
+                this.loginIdSupplierAccessGridData.some(row => (row.supplier === data.supplierNumber && row.siteCode === data.siteCode));
             const isFirst = this.loginIdSupplierAccessGridData && this.loginIdSupplierAccessGridData.length;
 
             if (isDuplicate) {
@@ -341,8 +341,6 @@ class loginIdSupplierAccessController extends LoginIdController {
 
         return gridConfig;
     }
-
-
 
     openAuditTrailModal() {
         this.supplierHistoryGridConfig = this.getAuditTrailGridConfig();
