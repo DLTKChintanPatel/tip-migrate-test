@@ -425,11 +425,7 @@ class mdRoutingOpStepController extends mdRoutingController {
                     self.domain.recordEdited = true;
                 }
             }
-            
-        };
 
-        gridConfig.onEditorPreparing = ( e ) => {
-            $log.info( 'onEditorPreparing', e );
             if ( e.parentType == 'dataRow' ) {
                 if ( e.dataField == 'operationCode' ) {
                     e.editorElement.addClass( "uppercase" );
@@ -452,8 +448,10 @@ class mdRoutingOpStepController extends mdRoutingController {
                     e.editorElement.addClass( "uppercase" );
                 }
             }
+            
         };
 
+    
         gridConfig.onRowUpdating = ( e ) => {
             if ( e.newData.operationCode ) {
                 e.newData.operationCode = e.newData.operationCode ? e.newData.operationCode.toUpperCase() : null;
