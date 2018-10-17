@@ -1,4 +1,4 @@
-// LINT_TAG 42F77764596C6A8E835CE783989D102F1953342D14E383E09F55FD4D3DB0B617
+// LINT_TAG 5D460517ED206F7B9EF2012CD46FAE93DA2D7508541B81990AAE6248733310E0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -21,6 +21,9 @@ import com.tiptech.tipqadatamodel.dto.SecurityGroupListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SecurityGroupListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ncPwAdminResponseDTO;
 import java.util.List;
+
+import com.tiptech.tipqaservices.dto.AllowedModulesRequestDTO;
+import com.tiptech.tipqaservices.dto.AllowedModulesResponseDTO;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -35,6 +38,9 @@ public class AccessService {
 
     @Autowired
     private SecurityDAO securityDAO;
+
+    @Autowired
+    private UserInfo userInfo;
 
     public SecurityGroupListResponseDTO getSecurityGroupList(SecurityGroupListRequestDTO request) {
         SecurityGroupListResponseDTO response = new SecurityGroupListResponseDTO();
@@ -79,6 +85,17 @@ public class AccessService {
         List<MenuItemAccessSaveDTO> moduleAccessChanges = securityDAO.saveOrUpdateModuleAccess(acModuleAccessList);
         MenuItemAccessSaveResponceDTO response = new MenuItemAccessSaveResponceDTO();
         response.setModuleAccessChanges(moduleAccessChanges);
+        return response;
+    }
+
+    public AllowedModulesResponseDTO getAllowedModules(AllowedModulesRequestDTO request) {
+        String loginId = userInfo.getLoginId();
+        String businessUnit = request.getBusinessUnit();
+
+        List<String> allowedModules = securityDAO.getAllowedModules(loginId, businessUnit);
+        AllowedModulesResponseDTO response = new AllowedModulesResponseDTO();
+        response.setModuleList(allowedModules);
+
         return response;
     }
 }
