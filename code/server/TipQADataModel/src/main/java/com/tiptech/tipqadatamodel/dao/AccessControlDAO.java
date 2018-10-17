@@ -1,4 +1,4 @@
-// LINT_TAG 8A363908DBE2AC8287C3E003AFBA1AA02D07C0150481C6D3980EE51ADC6C7ABA
+// LINT_TAG E34B48EEE560BEC25F60B40E9380B31B8230E9816D0DA357C79D081F2B23CEAF
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcIdSupplierRel;
@@ -40,6 +40,7 @@ import com.tiptech.tipqadatamodel.dto.SecurityGroupAuditTrailDTO;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import java.math.BigDecimal;
 
 import java.util.ArrayList;
 import java.util.Calendar;
@@ -317,7 +318,7 @@ public class AccessControlDAO extends BaseDAO {
     }
 
     public LoginIdSupplierAccessDTO saveLoginIdSupplierAccess
-            (String loginid, String businessUnit, String supplier, String whoModified, String isDefault) throws Exception {
+            (String loginid, String businessUnit, String supplier, String siteCode, String whoModified, String isDefault) throws Exception {
         boolean isFirst = isFirstSupplierAccess(loginid, businessUnit);
 
         if (isFirst && (!isDefault.equals(IS_DEFAULT.TRUE))) {
@@ -327,6 +328,7 @@ public class AccessControlDAO extends BaseDAO {
         AcIdSupplierRel acIdSupplierRel = new AcIdSupplierRel();
         acIdSupplierRel.setLoginid(loginid);
         acIdSupplierRel.setSupplierNumber(supplier);
+        acIdSupplierRel.setSiteCode(siteCode);
         acIdSupplierRel.setBusinessUnit(businessUnit);
         acIdSupplierRel.setIsDefault(isDefault);
         acIdSupplierRel.setDateModified(dateUtils.getCurrentDBDate());
@@ -357,8 +359,16 @@ public class AccessControlDAO extends BaseDAO {
         } finally {
             session.close();
         }
+        
+        LoginIdSupplierAccessDTO response = new LoginIdSupplierAccessDTO();
+        response.setAcIdSupplierRelPk(new BigDecimal(acIdSupplierRel.getaCIdSupplierRelPk()));
+        response.setSupplier(acIdSupplierRel.getSupplierNumber());
+        response.setSiteCode(acIdSupplierRel.getSiteCode());
+        response.setDateModified(acIdSupplierRel.getDateModified());
+        response.setWhoModified(acIdSupplierRel.getWhoModified());
+        response.setIsDefault(acIdSupplierRel.getIsDefault());
 
-        return new LoginIdSupplierAccessDTO();
+        return response;
     }
 
     private boolean isFirstSupplierAccess(String loginid, String businessUnit) {

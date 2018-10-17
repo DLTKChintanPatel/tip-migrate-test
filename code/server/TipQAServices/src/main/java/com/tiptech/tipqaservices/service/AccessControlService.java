@@ -1,4 +1,4 @@
-// LINT_TAG B334CD94FBFF6395377337F789FBC792D0335992FAB5DC2E36913C2CDE20E8FA
+// LINT_TAG 2EDA6ED4CD8F8CA283B453AD1DD90E719AB96893B1D201807BFC0B30D6D0581
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -127,11 +127,12 @@ public class AccessControlService {
         String loginid = request.getLoginId();
         String whoModified = userInfo.getLoginId();
         String supplier = request.getSupplier();
+        String siteCode = request.getSiteCode();
         String businessUnit = userInfo.getBusinessUnit();
         String isDefault = request.getIsDefault();
 
         LoginIdSupplierAccessDTO loginIdSupplierAccessDTO = accessControlDAO
-                .saveLoginIdSupplierAccess(loginid, businessUnit, supplier, whoModified, isDefault);
+                .saveLoginIdSupplierAccess(loginid, businessUnit, supplier, siteCode, whoModified, isDefault);
 
         response.setLoginIdSupplierAccess(loginIdSupplierAccessDTO);
 
