@@ -6,6 +6,8 @@
  */
 package com.tiptech.tipqadatamodel.dto;
 
+import java.util.List;
+
 /**
  *
  * @author Dhaivat
@@ -39,6 +41,9 @@ public class OperationCodeQueryRequestDTO {
     private String customDataCaptureEnabled;
     private String segmentType;
     private String segmentName;
+    //list of operations
+    private List<String> opCodeList;
+    private String filterOpcodeFindForm;
 
     public long getGOperationPk() {
         return GOperationPk;
@@ -248,5 +253,25 @@ public class OperationCodeQueryRequestDTO {
     public void setSegmentName(String segmentName) {
         this.segmentName = segmentName;
     }
+
+    public List<String> getOpCodeList() {
+        return opCodeList;
+    }
+
+    public void setOpCodeList(List<String> opCodeList) {
+        this.opCodeList = opCodeList;
+    }
     
+    public void addOpCodeList(String opCodeList) {
+        this.opCodeList.add(opCodeList);
+    }
+
+    public String getFilterOpcodeFindForm() {
+        return filterOpcodeFindForm;
+    }
+
+    public void setFilterOpcodeFindForm(String filterOpcodeFindForm) {
+        this.filterOpcodeFindForm = filterOpcodeFindForm;
+    }
+ 
 }
