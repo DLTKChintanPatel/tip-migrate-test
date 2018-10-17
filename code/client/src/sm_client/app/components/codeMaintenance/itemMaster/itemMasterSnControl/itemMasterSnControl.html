@@ -18,18 +18,18 @@
                     </div>
                 </div>
             </div>
-            <div class="col-md-5 col-sm-12">
+            <div class="col-md-7 col-sm-12">
                 <div class="margin-betn-divs">
                     <span style="padding:0 !important">{{vm.vari[0].SERIAL_NUMBER_UNIQUENESS_CONTROL }}</span>
                     <div class="row">
                         <div class="col-md-4 col-sm-4">
-                            <label>{{vm.vari[0].PART_SERIAL_NUMBER}} </label><span><input type="radio" value="P" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.itemMasterRecord.serialNumberUniqueness" ></span>
+                            <label>{{vm.vari[0].PART_SERIAL_NUMBER}} </label><span><input type="radio" value="P" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly || vm.itemmasterdomain.snSetupObj.snUniqueOrSnPn == 'S'" ng-model="vm.itemMasterRecord.serialNumberUniqueness" ></span>
                         </div>
                         <div class="col-md-4 col-sm-4">
-                            <label>{{vm.vari[0].SERIAL_NUMBER_UNIQUE}} </label><span><input type="radio" value="S" ng-change="vm.dataChanged(); " ng-disabled="vm.isScreenReadOnly" ng-model="vm.itemMasterRecord.serialNumberUniqueness" ></span>
+                            <label>{{vm.vari[0].SERIAL_NUMBER_UNIQUE}} </label><span><input type="radio" value="S" ng-change="vm.dataChanged(); " ng-disabled="vm.isScreenReadOnly || vm.itemmasterdomain.snSetupObj.snUniqueOrSnPn == 'P'" ng-model="vm.itemMasterRecord.serialNumberUniqueness" ></span>
                         </div>
                         <div class="col-md-4 col-sm-4">
-                            <label>{{vm.vari[0].FROM_PART_FAMILY}} </label><span><input type="radio" value="F" ng-change="vm.dataChanged(); vm.itemMasterRecord.serialNumberUniqueness !='F'? (itemMasterRecord.partFamily = ''):'' " ng-disabled="vm.isScreenReadOnly" ng-model="vm.itemMasterRecord.serialNumberUniqueness" ></span>
+                            <label>{{vm.vari[0].PART_FAMILY}} </label><span><input type="radio" value="F" ng-change="vm.dataChanged(); vm.itemMasterRecord.serialNumberUniqueness !='F'? (itemMasterRecord.partFamily = ''):'' " ng-disabled="vm.isScreenReadOnly || vm.itemmasterdomain.snSetupObj.snUniqueOrSnPn == 'S'" ng-model="vm.itemMasterRecord.serialNumberUniqueness" ></span>
                         </div>
                     </div>
                 </div>
