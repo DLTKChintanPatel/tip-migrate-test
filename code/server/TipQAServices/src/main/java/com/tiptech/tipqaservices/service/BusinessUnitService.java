@@ -192,7 +192,7 @@ public class BusinessUnitService {
             buFromDb.setRevisedBy(userInfo.getLoginId());
             buFromDb.setDateRevised(dateUtils.getCurrentDBDate());
             if("T".equals(request.getBusinessUnitObj().getIsCommentRevised())){
-                request.getBusinessUnitObj().setHomescreenCommentsMtsn(memoService.saveMemoHtml("AC", request.getBusinessUnitObj().getBusinessUnit(), request.getBusinessUnitObj().getCommentText(), request.getBusinessUnitObj().getHomescreenCommentsMtsn()));
+                buFromDb.setHomescreenCommentsMtsn(memoService.saveMemoHtml("AC", request.getBusinessUnitObj().getBusinessUnit(), request.getBusinessUnitObj().getCommentText(), request.getBusinessUnitObj().getHomescreenCommentsMtsn()));
             }
             GBusinessUnit buFromDbOld = businessUnitDao.getGBusinessUnit(request.getBusinessUnitObj().getBusinessUnit());
             buFromDbOld.setRStatus("I");
