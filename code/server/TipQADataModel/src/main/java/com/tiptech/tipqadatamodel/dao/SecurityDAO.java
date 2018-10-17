@@ -1,4 +1,4 @@
-// LINT_TAG 8300C510D2A697FD4799F6A00B8F6D2FF86294BC9131F4EDA9BD00E2DE4AC2DA
+// LINT_TAG 2F6908BE1CF7C36A1821CF83DBD53080B439C9083651C6F1FBEE7DDA4894BAD4
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcGtAccess;
@@ -22,7 +22,9 @@ import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.math.BigDecimal;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.stream.Collectors;
 
 import org.hibernate.Criteria;
@@ -788,7 +790,6 @@ public class SecurityDAO extends BaseDAO {
         return response;
    }
 
-
     public List<String> getAllowedModules(String loginid, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         CriteriaBuilder criteriaBuilder = session.getCriteriaBuilder();
@@ -811,26 +812,41 @@ public class SecurityDAO extends BaseDAO {
         }
     }
 
-    List<String> getAllowedModulesFromAcIdsBum(AcIdsBum acIdsBum) {
+    private List<String> getAllowedModulesFromAcIdsBum(AcIdsBum acIdsBum) {
+        Map<String, String> modulePropertyMap = getModulePropertyMap();
+
         List<String> allowedModules = PropertyHelper
                 .getPropertyNamesByCondition(
                         acIdsBum,
-                        (name, value) -> (name.endsWith("Trace") || "Access".equals(name)) && "T".equals(value)
+                        (name, value) -> modulePropertyMap.containsKey(name) && "T".equals(value)
                 )
                 .stream()
-                .map(propertyName -> {
-                    if (propertyName.endsWith("Trace")) {
-                        return propertyName
-                                .substring(0, propertyName.lastIndexOf("Trace"))
-                                .toUpperCase();
-                    } else if ("mdAccess".equals(propertyName)) {
-                        return "md";
-                    } else {
-                        return "";
-                    }
-                })
+                .map(propertyName -> modulePropertyMap.get(propertyName))
+                .sorted()
                 .collect(Collectors.toList());
 
         return allowedModules;
+    }
+
+    private Map<String, String> getModulePropertyMap() {
+        HashMap<String, String> modulePropertyMap = new HashMap<>();
+
+        modulePropertyMap.put("acTrace", "AC");
+        modulePropertyMap.put("amTrace", "AM");
+        modulePropertyMap.put("caTrace", "CA");
+        modulePropertyMap.put("chTrace", "CH");
+        modulePropertyMap.put("dmTrace", "DM");
+        modulePropertyMap.put("gtTrace", "GT");
+        modulePropertyMap.put("ipTrace", "IP");
+        modulePropertyMap.put("ncTrace", "NC");
+        modulePropertyMap.put("riTrace", "RI");
+        modulePropertyMap.put("sfeTrace", "SFE");
+        modulePropertyMap.put("snTrace", "SN");
+        modulePropertyMap.put("spcTrace", "SPC");
+        modulePropertyMap.put("srTrace", "SR");
+        modulePropertyMap.put("tmTrace", "TM");
+        modulePropertyMap.put("mdAccess", "MD");
+
+        return modulePropertyMap;
     }
 }
