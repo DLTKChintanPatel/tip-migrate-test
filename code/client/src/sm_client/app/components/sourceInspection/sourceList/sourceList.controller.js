@@ -1,4 +1,4 @@
-// LINT_TAG 9BB92BA344443B630909023680E1BF990F2E6AEF8F8BC9DA373515CC9C394BF6
+// LINT_TAG 2E82D6ABA7A8AEB9270606D0E027D7157CF0AA8396A93828CB1197445444D0D5
 'use strict';
 import $log from 'hlog';
 import SourceInspectionController from '../sourceInspection.controller';
@@ -151,6 +151,7 @@ class SourceListController extends SourceInspectionController {
             } else if (lastSelectedRow) {
                 let idx = e.component.getRowIndexByKey(lastSelectedRow);
                 e.component.selectRowsByIndexes(idx);
+                self.domain.enablePurchaseDetail = lastSelectedRow.inspStatus === "W" ? false : true;  //W-waiting
                 super.setHeaderInfo(lastSelectedRow, self.parentScope);
 
             }

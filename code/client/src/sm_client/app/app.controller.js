@@ -1,4 +1,4 @@
-// LINT_TAG 4C7FD3EF4907750B0A20D2EB9FA3B66E5D79D9D3DC9143D019EAB074ADE3BB0A
+// LINT_TAG 47F571D0A7D8C8F8607B8C52EBFF1472B983F087BC500CAA9C6D381FBDA513EC
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2139,6 +2139,12 @@ class AppController extends ComponentController {
                                         "isVisible": this.userCanViewPage('RIfrmRIInspect2'),
                                         "name": "Source Inspection",//TODO: need to cahange as lang.Server_Menu_Key_Name
                                         "url": "app.sourceinspection.sourcelist"
+                                    },
+                                    {
+                                        "isVisible": this.userCanViewPage('RIfrmRiPoLineItem2'),
+                                        "name":"Purchasing Detail",//TODO: need to cahange as lang.Server_Menu_Key_Name
+                                        "url": "app.suppliermanagement.purchasingdetail.querybuild",
+                                        "accessType": this.userData.menuAccessMap["RIfrmRiPoLineItem2"] ? this.userData.menuAccessMap["RIfrmRiPoLineItem2"].accessType : "N"
                                     }
                                 ]
                             }

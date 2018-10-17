@@ -1,4 +1,4 @@
-// LINT_TAG 6899B982555AB31671EC8DBC9F90E7C554AA6FB78E9CF132FD727514632DB4DB
+// LINT_TAG F4582F60B22263422E4209729178ECFA3CA96470139A1515498AE3E9CF02B59D
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2219,6 +2219,13 @@ class DataService {
     lockSourceInspection ( params ) {
         return this.doPut( 'Si/lock', params );
     }
+
+    //Receiving Inspection
+
+    getPoClauseDetailData ( params ) {
+        return this.doPut( 'Si/getPoClauseDetailList', params );
+    }
+
 
     getProcessMonthlyResultsData ( params ) {
         return this.doPut( 'SupplierPerformance/calculateSupplierRating', params );
