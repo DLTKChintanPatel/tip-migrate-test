@@ -1,4 +1,4 @@
-// LINT_TAG 36B0D993109C3CD6C93AD54D105652DD38793D972162517BD4D6384D2581452A
+// LINT_TAG E16A796EA27553831C0C11ECB46CE4A1C01EF0CADA6C0C021D1967B9374C4F6F
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -247,8 +247,8 @@ class ncDiscrepancyController extends NonconformanceController {
         if ( isNaN(this.ncLineItem.lineQty) || this.ncLineItem.lineQty < 0 ) {
             this.ncLineItem.lineQty = null;
         }
-        if ( this.ncLineItem.defectQty > limit) {
-            this.ncLineItem.defectQty = limit;
+        if ( this.ncLineItem.defectQty < this.ncLineItem.lineQty) {
+            this.ncLineItem.defectQty = this.ncLineItem.lineQty;
         }
         if ( isNaN(this.ncLineItem.defectQty) || this.ncLineItem.defectQty < 0 ) {
             this.ncLineItem.defectQty = null;
