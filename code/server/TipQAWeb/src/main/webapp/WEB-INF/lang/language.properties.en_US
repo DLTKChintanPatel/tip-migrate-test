@@ -4283,7 +4283,6 @@ DELETE_RECORD = Delete Record ?
 DUPLICATE_PART_NUMBER_EXIST = A duplicate Part Number already exists in the database.
 PART_NUMBER_CANNOT_BE_EMPTY = Part Number field cannot be empty.
 ROUTE_CODE_MUST_BE_GREATER_THAN_ZERO = If a Route Code has been entered, The Routing Number must be greater than zero.
-ENTER_PART_FAMILY = Please enter Part family
 ENTER_VALID_PART_FAMILY = Please enter a valid Part Family before continuing
 SN_CONTAINS_PROHIBITED_SPECIAL_CHARACTERS_START_SN = The Serial Number / SN Pattern contains a prohibited Special Character for this Part Number that does not allow special characters.
 SN_CONTAINS_PROHIBITED_SPECIAL_CHARACTERS_LAST_SN = The Serial Number / SN Pattern contains a prohibited Special Character for this Part Number that does not allow special characters.
