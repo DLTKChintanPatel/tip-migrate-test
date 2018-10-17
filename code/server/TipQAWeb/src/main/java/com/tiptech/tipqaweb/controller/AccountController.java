@@ -1,4 +1,4 @@
-// LINT_TAG D1D85F8FD8C41C80BE9BF3603CDE83154B178089CADB9CDA269140CCE6126EDA
+// LINT_TAG 9B54FBDAE94E7DA1D7495481CEA338367C96C4A76F4A70AA4666EE6B34DD70E1
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -29,6 +29,7 @@ import com.tiptech.tipqaservices.dto.LoginIdSupplierAccessHistoryResponseDTO;
 import com.tiptech.tipqaservices.dto.AcIdCountryCodeRelAuditResponseDTO;
 import com.tiptech.tipqaservices.dto.AcIdsAuditResponseDTO;
 import com.tiptech.tipqaservices.dto.AcIdsBumAuditResponseDTO;
+import com.tiptech.tipqaservices.dto.AllBusinessUnitResponseDTO;
 import com.tiptech.tipqaservices.dto.DeleteLoginIdRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveLoginIdRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveLoginIdResponseDTO;
@@ -438,6 +439,21 @@ public class AccountController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new SaveOrUpdateLoginIdSupplierAccessResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+
+        return response;
+    }
+    
+    @RequestMapping(value = "/getAllBusinessUnits", method = RequestMethod.PUT)
+    AllBusinessUnitResponseDTO getAllBusinessUnits(@RequestBody LoginIdRequestDTO request) {
+        AllBusinessUnitResponseDTO response = null;
+        try {
+            response = accessControlService.getAllBusinessUnits(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new AllBusinessUnitResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
