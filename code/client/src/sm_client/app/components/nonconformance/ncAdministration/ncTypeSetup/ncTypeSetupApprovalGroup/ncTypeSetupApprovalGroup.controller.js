@@ -1,4 +1,4 @@
-// LINT_TAG 485404B22F77692D5D6B6DF7CA97EE861E91947702F11349CA2324FB4C1F7898
+// LINT_TAG 5B7E2C6C0A35758DD2D1693A49C620C10D77D725F2DB0EB6C1AEB0406B976189
 'use strict';
 import $log from 'hlog';
 import ncTypeSetupController from '../ncTypeSetup.controller';
@@ -587,7 +587,7 @@ class ncTypeSetupApprovalGroupController extends ncTypeSetupController {
         if(!this.isScreenReadOnlyGrid){
             let datagrid = getGridInstance(this.approvalGroupNcTypeListGridContainer);
             this.gridDataKey = datagrid.getKeyByRowIndex(index);
-            openPersonApprovalGroupModal(this, "NC_TYPE_APPR");
+            openPersonApprovalGroupModal(this, "NC_TYPE_APPR", true);
         }
     }
 
