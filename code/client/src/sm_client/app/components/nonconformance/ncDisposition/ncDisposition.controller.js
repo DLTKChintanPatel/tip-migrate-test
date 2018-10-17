@@ -1,4 +1,4 @@
-// LINT_TAG 9BE114DE6DBE81A2E53B33B80FD1C7240A78CA3D0CBA1D6B782730907364B9C3
+// LINT_TAG 5CF603DD9E5F40F2FD9DF823B08D3DBBACA90588065DD52B618B3923848DE7CD
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -670,11 +670,6 @@ class ncDispositionController extends NonconformanceController {
 
     loadNCDispositionData () {
         this.bindDataToScreen();
-        if ( this.ncRecord && this.ncRecord.ncsn > 0 ) {
-            if(!this.getIsStatusViewOnly()) {
-                super.lockNc( this.ncRecord.ncsn );
-            }
-        }
     }
 
     /** bindDataToScreen binds the Nc Dispsotion information to the UI: Fields, grids and the Nc Dispsotion Objective attachment bar. */
@@ -1939,6 +1934,11 @@ class ncDispositionController extends NonconformanceController {
                     self.isFirstLoad = true;
                 }
                 self.enableDisableFields();
+                if (this.ncRecord && this.ncRecord.ncsn > 0) {
+                    if (!this.getIsStatusViewOnly()) {
+                        super.lockNc(this.ncRecord.ncsn);
+                    }
+                }
                 if( this.isFromNcUIConfig ) {
                     this.uiConfigSetup(); //Only for NcType maintenance
                 }

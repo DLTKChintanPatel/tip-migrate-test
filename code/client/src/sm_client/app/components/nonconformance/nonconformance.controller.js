@@ -1,4 +1,4 @@
-// LINT_TAG 71D97AC57F36F626290CDB8825208B8FFE75E6B9C743A1E9525A07839639E003
+// LINT_TAG DCA6798EEAC090222BC8FD14B8749E720B8CA74550261EC59091E5B9FD2ECD72
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -812,6 +812,9 @@ class NonconformanceController extends ComponentController {
     }
 
     isProcessEnabled () {
+        if (this.domain.isNcUpdating) {
+            return false;
+        }
         return this.domain.getProcessEnabled();
     }
 
