@@ -1,3 +1,4 @@
+// LINT_TAG 30C1547E2D3E019E16B9C037197E74CBEEB4E3621744F3C49B8FA366D9306308
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -13,6 +14,8 @@ import java.util.List;
 import java.util.Objects;
 import static java.util.Objects.isNull;
 import java.util.Set;
+import java.util.function.BiPredicate;
+
 import org.springframework.beans.BeanWrapper;
 import org.springframework.beans.BeanWrapperImpl;
 import org.springframework.beans.BeanUtils;
@@ -169,7 +172,9 @@ public final class PropertyHelper {
         Set<String> emptyNames = new HashSet<String>();
         for(java.beans.PropertyDescriptor pd : pds) {
             Object srcValue = src.getPropertyValue(pd.getName());
-            if (srcValue == null) emptyNames.add(pd.getName());
+            if (srcValue == null) {
+                emptyNames.add(pd.getName());
+            }
         }
         String[] result = new String[emptyNames.size()];
         return emptyNames.toArray(result);
@@ -199,6 +204,22 @@ public final class PropertyHelper {
         Object testValue = src.getPropertyValue(validName);
         
         return aValue.equals(testValue);
+    }
+
+    public static List<String> getPropertyNamesByCondition(Object source, BiPredicate<String, Object> conditionLambda) {
+        final BeanWrapper src = new BeanWrapperImpl(source);
+        java.beans.PropertyDescriptor[] pds = src.getPropertyDescriptors();
+
+        Set<String> propertyNames = new HashSet<String>();
+        for(java.beans.PropertyDescriptor pd : pds) {
+            String propertyName = pd.getName();
+            Object propertyValue = src.getPropertyValue(pd.getName());
+            if (conditionLambda.test(propertyName, propertyValue)) {
+                propertyNames.add(pd.getName());
+            }
+        }
+
+        return new ArrayList<String>(propertyNames);
     }
     
 }

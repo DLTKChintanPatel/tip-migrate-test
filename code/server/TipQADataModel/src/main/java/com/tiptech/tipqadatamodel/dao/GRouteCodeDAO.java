@@ -1,4 +1,4 @@
-// LINT_TAG 6CA844489F08DB1459C2B351EED1E54A882836BB97F0C955B1270034B1D9FCBD
+// LINT_TAG DF495949F3F40755D12693DF064114979DE1BCB5A32D2572E66B03AE6364977F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,6 +8,7 @@ package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GRouteCode;
 import com.tiptech.tipqadatamodel.domain.GRouteOperationSteps;
+import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
 import com.tiptech.tipqadatamodel.dto.FindFormRouteCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RoutingListDTO;
 import com.tiptech.tipqadatamodel.dto.RoutingListRequestDTO;
@@ -499,5 +500,13 @@ public class GRouteCodeDAO {
         GRouteCode routeCodeObj = (GRouteCode) cr.uniqueResult();   
         return routeCodeObj;
     }
-   
+    
+    public List<GWorkOrderOperationSteps> getOpCodesFromWo(String workOrder, List<String> businessUnitList){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GWorkOrderOperationSteps.class);
+        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        cr.add(Restrictions.eq("workOrder", workOrder));
+        List<GWorkOrderOperationSteps> opCodes = cr.list();   
+        return opCodes;
+    }       
 }

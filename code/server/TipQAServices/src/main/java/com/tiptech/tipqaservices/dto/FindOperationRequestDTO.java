@@ -1,3 +1,4 @@
+// LINT_TAG 45155727E7D22CD6BAA820E615E1EBC1ECAD2931ED6D8009FAD19DD1943ED1CB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -24,6 +25,8 @@ public class FindOperationRequestDTO extends BaseRequestDTO{
     private List<String> appliesTo;
     private String useFactoryToOperation;
     private String factory;
+    private String filterOpcodeFindForm;
+    private String workOrder;
 
     public FindOperationRequestDTO () {
     }
@@ -107,4 +110,21 @@ public class FindOperationRequestDTO extends BaseRequestDTO{
     public void setFactory(String factory) {
         this.factory = factory;
     }    
+
+    public String getFilterOpcodeFindForm() {
+        return filterOpcodeFindForm;
+    }
+
+    public void setFilterOpcodeFindForm(String filterOpcodeFindForm) {
+        this.filterOpcodeFindForm = filterOpcodeFindForm;
+    }
+
+    public String getWorkOrder() {
+        return workOrder;
+    }
+
+    public void setWorkOrder(String workOrder) {
+        this.workOrder = workOrder;
+    }
+
 }
