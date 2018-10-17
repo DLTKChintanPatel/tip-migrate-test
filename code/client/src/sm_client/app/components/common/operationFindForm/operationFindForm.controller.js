@@ -74,6 +74,8 @@ class OperationFindFormController extends ComponentController {
             "appliesTo":              lookupParams.appliesTo,
             "useFactoryToOperation":  ( lookupParams.useFactoryToOperation && lookupParams.useFactoryToOperation == "T" ) ? "T" : "F",
             "factory":                ( lookupParams.factory ) ? lookupParams.factory : "",
+            "filterOpcodeFindForm":   ( lookupParams.filterOpcodeFindForm && lookupParams.filterOpcodeFindForm == "T" ) ? "T" : "F",
+            "workOrder":              ( lookupParams.workOrder ) ? lookupParams.workOrder : "",
 
         };
 

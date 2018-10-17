@@ -3495,6 +3495,8 @@ class NcIdentificationController extends NonconformanceController {
         findFormParams.appliesTo = [ "APPLIES_TO_NC" ];
         findFormParams.useFactoryToOperation = this.ncType.useFactoryToOperation;
         findFormParams.factory = this.ncRecord.ncFactoryCode;
+        findFormParams.workOrder = this.ncRecord.workOrder;
+        findFormParams.filterOpcodeFindForm = this.ncType.filterOpcodeFindForm;
 
         angular.element( '#OperationFind' ).modal( 'show' );
         openOperationFindForm( this, findFormParams );
