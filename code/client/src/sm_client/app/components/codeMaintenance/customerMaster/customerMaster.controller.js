@@ -1,4 +1,4 @@
-// LINT_TAG 94C3049EA4B13DB68EE39738BFE32EAD2393DA5FC55E31E4EB74A07BDB0F45EC
+// LINT_TAG A525641D01448C6E5FAACB1C9E4F00E441D04AE19F71C2C747733AA603C830E5
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -29,7 +29,7 @@ class CustomerMasterController extends CodeMaintenanceController {
             self.vari = self.dataService.returnLanguage();
         });
         $scope.$on('tip:logout', (event) => {
-            $log.info("CustomerMasterController tip:logout");
+            $log.info("CustomerMasterQuery tip:logout");
             this.removeOrAddListeners(false);
             var doLogout = this.cleanup("tip:logout");
             if ( angular.isUndefined(doLogout) ) {
