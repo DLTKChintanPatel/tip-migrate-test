@@ -1,4 +1,4 @@
-// LINT_TAG A6AF230473914A5479C14B5076E4D5EF4AE35AC7C898427B3E8FB46F847E203C
+// LINT_TAG AA13C6A7FEB1FD2A0B070F8BC5BAA7E6E0636A68F3C94D4EE3B4B1D91A43DCA1
 'use strict';
 
 class loginIdSupplierAccessService {
@@ -145,6 +145,7 @@ class loginIdSupplierAccessService {
                 loginId: supplierAccess.loginId,
                 businessUnit: supplierAccess.businessUnit,
                 supplier: supplierAccess.supplier,
+                siteCode: supplierAccess.siteCode,
                 isDefault: supplierAccess.isDefault
             });
         });
