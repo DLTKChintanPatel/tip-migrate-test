@@ -1,4 +1,4 @@
-// LINT_TAG 2D3322CA25ADC2506F3F04A1781A6F9F1576CF72FB79669D5837634942845BF
+// LINT_TAG D2A6CFAD9FDB280D84C70E111A143CE52AACB3494EA856FCBA135D365CC125D3
 'use strict';
 import $log from 'hlog';
 import { openAlternatePartFindForm } from '../../common/alternatePartFindForm/alternatePartFindForm.controller';
@@ -3019,6 +3019,21 @@ class NcIdentificationController extends NonconformanceController {
                 gridSelectRows( this.traceByLotGridContainer, e.key, false );
             }
         };
+        gridConfig.onEditorPreparing = (e) => {
+            $log.info('onEditorPreparing',e);
+            if (e.parentType === 'dataRow') {
+                if (e.dataField === 'lotCode') {
+                    e.editorElement.addClass('uppercase');
+                    this.columnValueChanged(e, 'lotCode');
+                } else if (e.dataField === 'heatCode') {
+                    e.editorElement.addClass('uppercase');
+                    this.columnValueChanged(e, 'heatCode');
+                } else if (e.dataField === 'dateCode') {
+                    e.editorElement.addClass('uppercase');
+                    this.columnValueChanged(e, 'dateCode');
+                }
+            }
+        }
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
             //On grid data update this event is getting fired with null selected data
@@ -3116,6 +3131,13 @@ class NcIdentificationController extends NonconformanceController {
             // });
         };
         return gridConfig;
+    }
+
+    columnValueChanged(e, fieldName){
+        e.editorOptions.onValueChanged = (args) => {
+            $log.info('onValueChanged', args);
+            e.row.data[fieldName] = args.value ? args.value.toUpperCase() : null;
+        };
     }
 
     getAssociatedWoGridConfig () {
