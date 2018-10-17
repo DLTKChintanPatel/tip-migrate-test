@@ -1,4 +1,4 @@
-// LINT_TAG 992EDE192664532F8ABA78140F046BF2F88FB5D4087EDFF9946DE39DA6961A9
+// LINT_TAG F7228EA82006D2F036EADE6950C284D7B759A4C59C00835BDB3DDE79664F1F0A
 'use strict';
 import $log from 'hlog';
 import { openAlternatePartFindForm } from '../../common/alternatePartFindForm/alternatePartFindForm.controller';
@@ -1152,6 +1152,11 @@ class NcIdentificationController extends NonconformanceController {
                     }
                 }
                 this.enableDisableFields();
+                if (this.ncRecord && this.ncRecord.ncsn > 0) {
+                    if (!this.getIsStatusViewOnly()) {
+                        super.lockNc(this.ncRecord.ncsn);
+                    }
+                }
                 if( this.isFromNcUIConfig ) {
                     this.uiConfigSetup(); //Only for NcType maintenance
                 }
@@ -2560,11 +2565,6 @@ class NcIdentificationController extends NonconformanceController {
 
     loadNcIdentificationData () {
         this.bindDataToScreen();
-        if ( this.ncRecord && this.ncRecord.ncsn > 0 ) {
-            if(!this.getIsStatusViewOnly()) {
-                super.lockNc( this.ncRecord.ncsn );
-            }
-        }
     }
 
     /** bindDataToScreen binds the NC information to the UI: Fields, grids and the NC Objective attachment bar. */

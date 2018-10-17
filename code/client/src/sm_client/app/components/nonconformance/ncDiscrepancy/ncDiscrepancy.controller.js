@@ -1,4 +1,4 @@
-// LINT_TAG 36B0D993109C3CD6C93AD54D105652DD38793D972162517BD4D6384D2581452A
+// LINT_TAG A28DDBA1A1CD8801ADA30C997894421C99A9DA66DCB0030B285C209CA68C2CEB
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -657,11 +657,6 @@ class ncDiscrepancyController extends NonconformanceController {
 
     loadNCDiscrepancyData () {
         this.bindDataToScreen();
-        if ( this.ncRecord && this.ncRecord.ncsn > 0 ) {
-            if(!this.getIsStatusViewOnly()) {
-                super.lockNc( this.ncRecord.ncsn );
-            }
-        }
     }
 
     /** bindDataToScreen binds the CADiscrepancy information to the UI: Fields, grids and the CADiscrepancy Objective attachment bar. */
@@ -2079,6 +2074,11 @@ class ncDiscrepancyController extends NonconformanceController {
                     }
                 }
                 this.enableDisableFields();
+                if (this.ncRecord && this.ncRecord.ncsn > 0) {
+                    if (!this.getIsStatusViewOnly()) {
+                        super.lockNc(this.ncRecord.ncsn);
+                    }
+                }
                 if( this.isFromNcUIConfig ) {
                     this.uiConfigSetup(); //Only for NcType maintenance
                 } else {

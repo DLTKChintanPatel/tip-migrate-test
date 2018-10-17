@@ -1,4 +1,4 @@
-// LINT_TAG 70AD54BBCA3DB8DB704C8BA7DDECB1DC48939FF915C8DDEBB2CB7AE83CD475A9
+// LINT_TAG 63135B8776941B0F4D7EB1679B7B17CB094E5D77624E62BC818553B5AF65D2FD
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -298,11 +298,6 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
 
     loadNcDomainData () {
         this.bindDataToScreen();
-        if ( this.ncRecord && this.ncRecord.ncsn > 0 ) {
-            if(!this.getIsStatusViewOnly()) {
-                super.lockNc( this.ncRecord.ncsn );
-            }
-        }
     }
 
     //  /** bindDataToScreen binds the CACause information to the UI: Fields, grids and the CACause Objective attachment bar. */
@@ -897,6 +892,11 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
                     }
                 }
 
+                if (this.ncRecord && this.ncRecord.ncsn > 0) {
+                    if (!this.getIsStatusViewOnly()) {
+                        super.lockNc(this.ncRecord.ncsn);
+                    }
+                }
                 this.enableDisableFields();
                 if( this.isFromNcUIConfig ) {
                     this.uiConfigSetup(); //Only for NcType maintenance
