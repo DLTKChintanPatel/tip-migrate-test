@@ -1,4 +1,4 @@
-// LINT_TAG 2EDA6ED4CD8F8CA283B453AD1DD90E719AB96893B1D201807BFC0B30D6D0581
+// LINT_TAG F5C3CDFB952A8588C45D96DF0A567B4A51287DBE90218B71C0939521F2AC5081
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -55,6 +55,7 @@ import com.tiptech.tipqaservices.dto.LoginIdSupplierAccessHistoryResponseDTO;
 import com.tiptech.tipqaservices.dto.AcIdCountryCodeRelAuditResponseDTO;
 import com.tiptech.tipqaservices.dto.AcIdsAuditResponseDTO;
 import com.tiptech.tipqaservices.dto.AcIdsBumAuditResponseDTO;
+import com.tiptech.tipqaservices.dto.AllBusinessUnitResponseDTO;
 import com.tiptech.tipqaservices.dto.DeleteLoginIdRequestDTO;
 import com.tiptech.tipqaservices.dto.LoginIdSupplierAccessResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveOrUpdateLoginIdSupplierAccessRequestDTO;
@@ -571,5 +572,11 @@ public class AccessControlService {
         String allowOrDeny = request.getAllowOrDeny();
 
         accessControlDAO.allowOrDenyProjects(projects, allowOrDeny);
+    }
+    
+    public AllBusinessUnitResponseDTO getAllBusinessUnits(LoginIdRequestDTO request) {
+        AllBusinessUnitResponseDTO response = new AllBusinessUnitResponseDTO();
+        response.setBusinessUnitList(accessControlDAO.getAllBusinessUnits(request.getLoginid()));
+        return response;
     }
 }
