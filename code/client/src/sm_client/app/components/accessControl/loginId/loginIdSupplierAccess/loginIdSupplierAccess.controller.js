@@ -1,4 +1,4 @@
-// LINT_TAG 1D37C6FC305D3CAF28407B5C3B56465515B96859C5A02430E9072B546B8404BD
+// LINT_TAG A862C2AD2613CE7117875F8D0E6BF1015A82B648CD9BF667E8AD46FD02919F1D
 'use strict';
 import $log from 'hlog';
 import LoginIdController from '../loginId.controller';
@@ -156,7 +156,7 @@ class loginIdSupplierAccessController extends LoginIdController {
         }
 
         gridConfig.onCellClick = (e) => {
-            if (e.column.dataField === "isDefault") {
+            if (e.column.dataField === "isDefault" && e.data.isDefault === "F" && !this.domain.isScreenReadOnly) {
                 // Set the other items to false as there can only be one default
                 this.loginIdSupplierAccessGridData.forEach(row => {
                     row.isDefault = 'F';
@@ -170,6 +170,7 @@ class loginIdSupplierAccessController extends LoginIdController {
                     loginId: this.domain.currentSelectedLoginIdRecord.loginid,
                     businessUnit: this.domain.currentSelectedLoginIdRecord.businessUnit
                 };
+                this.dataModified();
 
                 // Select the clicked row
                 this.domain.currentSelectedSupplierAccessRecord = e.data;
@@ -229,7 +230,7 @@ class loginIdSupplierAccessController extends LoginIdController {
     deleteSupplierAccess() {
         const deletedSupplierAccess = this.domain.currentSelectedSupplierAccessRecord;
 
-        if (this.deleteSupplierAccess.isDefault) {
+        if (deleteSupplierAccess.isDefault === "T") {
             return;
         }
 
@@ -470,7 +471,7 @@ class loginIdSupplierAccessController extends LoginIdController {
                     !this.domain.defaultSupplier.current.new;
 
                 if (needUpdateDefault) {
-                    this.loginIdSupplierAccessService.setDefaultLoginIdSupplierAccess(this.domain.defaultSupplier.requestData);
+                    return this.loginIdSupplierAccessService.setDefaultLoginIdSupplierAccess(this.domain.defaultSupplier.requestData);
                 }
             })
             .then(() => {

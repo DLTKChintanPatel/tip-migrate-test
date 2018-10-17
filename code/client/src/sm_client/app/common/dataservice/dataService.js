@@ -1,4 +1,4 @@
-// LINT_TAG 6FC8F0F7CFC1B7557E6C9ED1DEF07ACFB4CFC8B46CD81D5512E097BF8C052726
+// LINT_TAG 1A38A0314DBA54DD4E2C15DF89C4BD4D3042015D7891E9B60F53593B4EFAE14B
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4220,6 +4220,10 @@ class DataService {
 
     getSecGrpToLoginIdList(params) {
         return this.doPut("securityGroup/loginId/list", params);
+    }
+
+    getAllowedModules(params) {
+        return this.doPut("getAllowedModules", params);
     }
 
     static factory ( $q, $http, restService ) {
