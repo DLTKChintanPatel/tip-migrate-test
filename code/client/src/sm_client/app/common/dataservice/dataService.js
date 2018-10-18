@@ -4233,6 +4233,10 @@ class DataService {
         return this.doPut("securityGroup/loginId/list", params);
     }
 
+    getToolForBuCreate(params) {
+        return this.doPut("getToolForBuCreate", params);
+    }
+
     static factory ( $q, $http, restService ) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService( $q, $http, restService );
