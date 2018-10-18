@@ -1,4 +1,4 @@
-// LINT_TAG EA613E953D2B144CC77290462BC1154ADBAB65C4A872055E78F9C45B052F17B2
+// LINT_TAG 8CCE53926EA23D9F2BF41AD5BD04593078A72548453090E31668FC5F39ABA1EC
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcIdSecgrpRel;
@@ -10,7 +10,6 @@ import com.tiptech.tipqadatamodel.domain.GtType;
 import com.tiptech.tipqadatamodel.dto.MasterBUDTO;
 import com.tiptech.tipqadatamodel.dto.ChildBUDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
-import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import java.sql.SQLException;
 import java.util.ArrayList;

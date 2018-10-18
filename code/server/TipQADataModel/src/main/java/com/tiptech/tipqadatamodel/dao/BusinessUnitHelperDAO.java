@@ -1,3 +1,4 @@
+// LINT_TAG 3B842653116FB45959504CBA75B759B2278AE6838794AE810745083F30A8C8E1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -802,14 +803,14 @@ public class BusinessUnitHelperDAO {
         query.setParameter("USE_WORK_DAYS", "T");
         query.setParameter("CA_STATUS_RATE", "CLS");
         query.setParameter("SR_CERT_FROM_SM_PN", "S");
-        query.setParameter("VALUE_FOR_NO_MONTH", new Long(100));
+        query.setParameter("VALUE_FOR_NO_MONTH", Long.valueOf(100));
         query.setParameter("RECALC_CA_DATE_REQ", "F");
         query.setParameter("DATE_FOR_DELIVERY", "P");
         query.setParameter("VALUE_FOR_DORMANT", -1);
-        query.setParameter("DORMANT_INACTIVE_MONTHS", new Long(24));
+        query.setParameter("DORMANT_INACTIVE_MONTHS", Long.valueOf(24));
         query.setParameter("CALC_ACTIVE_OR_CAL", "C");
         query.setParameter("NULL_DATE_ONTIME", "F");
-        query.setParameter("COMMENTS_MTSN", new Long(0));
+        query.setParameter("COMMENTS_MTSN", Long.valueOf(0));
         query.setParameter("ATTACHMENT_GRP", 0);
         query.setParameter("WIN_OR_SCALE_DEL", "Window");
         query.setParameter("CARRYOVER_FOR_NO_ACTIV", "T");
@@ -823,22 +824,22 @@ public class BusinessUnitHelperDAO {
         query.setParameter("PART_STATUS_EFFECTIVE_TO", "T");
         query.setParameter("SUPL_STAT_FOR_CALC", "A");
         query.setParameter("RTNG_TYPE_ON_LETT", "B");
-        query.setParameter("CA_POINTS", new BigDecimal(5));
-        query.setParameter("CA_LATE_POINTS", new BigDecimal(10));
-        query.setParameter("CA_LATE_FLW_PNTS", new BigDecimal(15));
-        query.setParameter("RI_WEIGHT_PIECES", new Long(100));
-        query.setParameter("RI_DELIV_PIECES", new Long(100));
-        query.setParameter("EARLY_SHIP_DAYS", new Long(999));
-        query.setParameter("LATE_SHIP_DAYS", new Long(3));
-        query.setParameter("NCP_WEIGHT_PIECES", new Long(100));
-        query.setParameter("NCR_WEIGHT_PIECES", new Long(100));
-        query.setParameter("Q_NC_REC", new BigDecimal(80));
-        query.setParameter("Q_CA", new BigDecimal(20));
-        query.setParameter("R_RI_DEL", new BigDecimal(40));
-        query.setParameter("R_NC_REC", new BigDecimal(50));
-        query.setParameter("R_CA", new BigDecimal(10));
-        query.setParameter("GBL_DLVR_PRFM_TRGT", new Long(95));
-        query.setParameter("GBL_QLTY_PRFM_TRGT", new Long(98));
+        query.setParameter("CA_POINTS", BigDecimal.valueOf(5));
+        query.setParameter("CA_LATE_POINTS", BigDecimal.TEN);
+        query.setParameter("CA_LATE_FLW_PNTS", BigDecimal.valueOf(15));
+        query.setParameter("RI_WEIGHT_PIECES", Long.valueOf(100));
+        query.setParameter("RI_DELIV_PIECES", Long.valueOf(100));
+        query.setParameter("EARLY_SHIP_DAYS", Long.valueOf(999));
+        query.setParameter("LATE_SHIP_DAYS", Long.valueOf(3));
+        query.setParameter("NCP_WEIGHT_PIECES", Long.valueOf(100));
+        query.setParameter("NCR_WEIGHT_PIECES", Long.valueOf(100));
+        query.setParameter("Q_NC_REC", BigDecimal.valueOf(80));
+        query.setParameter("Q_CA", BigDecimal.valueOf(20));
+        query.setParameter("R_RI_DEL", BigDecimal.valueOf(40));
+        query.setParameter("R_NC_REC", BigDecimal.valueOf(50));
+        query.setParameter("R_CA", BigDecimal.TEN);
+        query.setParameter("GBL_DLVR_PRFM_TRGT", Long.valueOf(95));
+        query.setParameter("GBL_QLTY_PRFM_TRGT", Long.valueOf(98));
         query.setParameter("BUSINESS_UNIT", businessUnit);
         query.setParameter("R_STATUS", "A");
         query.setParameter("CA_INCLUDE_LATE_TASKS", "F");

@@ -1,9 +1,10 @@
-// LINT_TAG DC52C03811A3F5068240538BE8DD34BB18B2B194D4B11E8DF4D616EE0ED5033D
+// LINT_TAG 567D3D81A4FAB573B510ACDE820984DD3F32D0E918106E53D78F4EF6F5291FF6
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.ApprGroupsListResponseDTO;
 import com.tiptech.tipqaservices.dto.ApprGroupsLoginRelationResponseDTO;
+import com.tiptech.tipqaservices.dto.ApprGroupsRelUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.ApprGroupsRequestDTO;
 import com.tiptech.tipqaservices.dto.ResultDTO;
 import com.tiptech.tipqaservices.dto.removeApprGroupRelRequestDTO;
@@ -22,16 +23,17 @@ import org.springframework.web.bind.annotation.RestController;
  */
 @RestController(value = "ApprovalGroupController")
 public class ApprovalGroupController {
+
     final static Logger logger = LogManager.getLogger(NonconformanceListController.class);
-    
+
     @Autowired
     private ApprovalGroupService approvalGroupService;
-    
+
     @RequestMapping(value = "ac/getApprovalGroupsList", method = RequestMethod.PUT)
     public ApprGroupsListResponseDTO getApprovalGroupsList(@RequestBody ApprGroupsRequestDTO req) {
         ApprGroupsListResponseDTO response = null;
         try {
-            if (req != null && req.validate()) {
+            if(req != null && req.validate()) {
                 response = approvalGroupService.getApprovalGroupsList(req);
             }
         } catch (Throwable e) {
@@ -42,12 +44,12 @@ public class ApprovalGroupController {
         }
         return response;
     }
-    
+
     @RequestMapping(value = "ac/getApprGroupsRelationList", method = RequestMethod.PUT)
     public ApprGroupsLoginRelationResponseDTO getApprovalGroupsToLoginRelList(@RequestBody ApprGroupsRequestDTO req) {
         ApprGroupsLoginRelationResponseDTO response = null;
         try {
-            if (req != null && req.validate()) {
+            if(req != null && req.validate()) {
                 response = approvalGroupService.getApprovalGroupsToLoginRelList(req);
             }
         } catch (Throwable e) {
@@ -58,12 +60,12 @@ public class ApprovalGroupController {
         }
         return response;
     }
-    
+
     @RequestMapping(value = "ac/updateApprovalGroup", method = RequestMethod.PUT)
     public ResultDTO updateApprovalGroup(@RequestBody ApprGroupsRequestDTO req) {
         ResultDTO response = null;
         try {
-            if (req != null && req.validate()) {
+            if(req != null && req.validate()) {
                 response = approvalGroupService.updateApprovalGroup(req);
             }
         } catch (Throwable e) {
@@ -74,17 +76,33 @@ public class ApprovalGroupController {
         }
         return response;
     }
-    
+
     @RequestMapping(value = "ac/removeApprovalGroupRel", method = RequestMethod.PUT)
     public ResultDTO removeGApprGroupsToLoginRel(@RequestBody removeApprGroupRelRequestDTO req) {
         ResultDTO response = null;
         try {
-            if (req != null && req.validate()) {
+            if(req != null && req.validate()) {
                 response = approvalGroupService.removeGApprGroupsToLoginRel(req);
             }
         } catch (Throwable e) {
             logger.error(e.getMessage(), e);
             response = new ResultDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "ac/updateApprovalGroupRel", method = RequestMethod.PUT)
+    public ApprGroupsLoginRelationResponseDTO updateGApprGroupsToLoginRel(@RequestBody ApprGroupsRelUpdateRequestDTO req) {
+        ApprGroupsLoginRelationResponseDTO response = null;
+        try {
+            if(req != null && req.validate()) {
+                response = approvalGroupService.updateGApprGroupsToLoginRel(req);
+            }
+        } catch (Throwable e) {
+            logger.error(e.getMessage(), e);
+            response = new ApprGroupsLoginRelationResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }

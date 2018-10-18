@@ -1,4 +1,4 @@
-// LINT_TAG BCE1DD674E05F222433E71C14CC64DEE07382FD0FFD9D61668938E288E1C9453
+// LINT_TAG F9199AACCAEE363458BFE26F7DED9DC9BACFD320587E784E429F736392F45EDC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -40,6 +40,7 @@ import com.tiptech.tipqadatamodel.domain.GCauseCodes;
 import com.tiptech.tipqadatamodel.domain.GComplaintCode;
 import com.tiptech.tipqadatamodel.domain.GCountryCode;
 import com.tiptech.tipqadatamodel.domain.GCustomer;
+import com.tiptech.tipqadatamodel.domain.GCustomerSiteContacts;
 import com.tiptech.tipqadatamodel.domain.GCustomerSites;
 import com.tiptech.tipqadatamodel.domain.GDefectCodes;
 import com.tiptech.tipqadatamodel.domain.GDefectLocation;
@@ -71,12 +72,16 @@ import com.tiptech.tipqadatamodel.dto.ComplaintCodeUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ComplaintCodeUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CorrectiveActionCodeUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CustomerMasterDeleteAddressRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CustomerMasterDeleteContactRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CustomerMasterQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CustomerMasterQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CustomerMasterSaveAddressRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CustomerMasterSaveAddressResponseDTO;
+import com.tiptech.tipqadatamodel.dto.CustomerMasterSaveContactRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CustomerMasterSaveGeneralRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CustomerMasterSaveGeneralResponseDTO;
+import com.tiptech.tipqadatamodel.dto.CustomerSiteContactRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CustomerSiteContactResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CustomerSitesRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CustomerSitesResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DefectCodeUpdateRequestDTO;
@@ -828,4 +833,36 @@ public class CommonCodeMaintService {
         response.setgCustomerSites(customerSitesList);
         return response;
     }
+    
+    public CustomerSiteContactResponseDTO getCustomerSiteContactData(CustomerSiteContactRequestDTO request) {
+        CustomerSiteContactResponseDTO response = new CustomerSiteContactResponseDTO();
+        List<GCustomerSiteContacts> customerContacts = customerDAO.getCustomerSiteContactData(request.getSiteId(), request.getRStatus(), request.getCustomerNumber(), request.getBusinessUnit());
+        response.setCustomerSiteContactsData(customerContacts);
+        return response;
+    }
+    
+    public CustomerSiteContactResponseDTO deleteCustomerContact(CustomerMasterDeleteContactRequestDTO request) {
+        CustomerSiteContactResponseDTO response = new CustomerSiteContactResponseDTO();
+        customerDAO.deleteCustomerContact(request.getGCustomerSiteContactsPk());
+        List<GCustomerSiteContacts> customerContacts = customerDAO.getCustomerSiteContactData(request.getSiteId(), request.getRStatus(), request.getCustomerNumber(), request.getBusinessUnit());
+        response.setCustomerSiteContactsData(customerContacts);
+        return response;
+    }
+    
+    public CustomerSiteContactResponseDTO saveUpdateCustomerContact(CustomerMasterSaveContactRequestDTO request) {
+        CustomerSiteContactResponseDTO response = new CustomerSiteContactResponseDTO();
+        List<GCustomerSiteContacts> contacts = customerDAO.getCustomerSiteContactData(request.getgCustomerSiteContacts().getSiteId(), request.getgCustomerSiteContacts().getRStatus(), request.getgCustomerSiteContacts().getCustomerNumber(), request.getgCustomerSiteContacts().getBusinessUnit());
+        long numberOfContacts;
+        if(contacts.size() > 0){
+            numberOfContacts = contacts.size();
+        }else{
+            numberOfContacts = 0;
+        }
+        request.getgCustomerSiteContacts().setContactId(numberOfContacts + 1);
+        customerDAO.saveUpdateCustomerContact(request.getgCustomerSiteContacts());
+        List<GCustomerSiteContacts> contactsList = customerDAO.getCustomerSiteContactData(request.getgCustomerSiteContacts().getSiteId(), request.getgCustomerSiteContacts().getRStatus(), request.getgCustomerSiteContacts().getCustomerNumber(), request.getgCustomerSiteContacts().getBusinessUnit());
+        response.setCustomerSiteContactsData(contactsList);
+        return response;
+    }
+    
 }

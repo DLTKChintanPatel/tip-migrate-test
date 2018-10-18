@@ -1,4 +1,4 @@
-// LINT_TAG 604BCAC29F300098033815938AE0759A607A3F7699C79D7F73409E07D1C88036
+// LINT_TAG 177EC211B2F585A2ECFC920424574F493D7A0569970D491A4E7B110431484D89
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -87,7 +87,6 @@ import java.util.List;
 import static java.util.Objects.isNull;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import org.hibernate.SessionFactory;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;

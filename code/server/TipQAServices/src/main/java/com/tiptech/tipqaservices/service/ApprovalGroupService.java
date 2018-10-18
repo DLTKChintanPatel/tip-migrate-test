@@ -1,4 +1,4 @@
-// LINT_TAG D503ADEDA1D538E0B8702B815FAFCAEF4AF5399A5CB81C3DF823378B56DCB76
+// LINT_TAG 25566249AD7F6F2655581AAF4AD0921D5A462EA1428B5EF5ECBACFE93BE7DBF7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -425,15 +425,19 @@ public class ApprovalGroupService {
                     rec.setApprovalGroup(req.getApprovalGroup());
                     rec.setLoginid(relation.getLoginid());
                 }
+                if ( "T".equals(relation.getUseAsEscalation()) ) {
+                    // clear existing
+                    gApprGroupsToLoginRelDAO.clearUseForEscalation(req.getApprovalGroup(), req.getBusinessUnit(), req.getAppliesToModule(), session);
+                    rec.setUseAsEscalation("T");
+                } else if(relation.getUseAsEscalation() == null && isNew) {
+                    rec.setUseAsEscalation("F");
+                } else if(relation.getUseAsEscalation() != null) {
+                    rec.setUseAsEscalation(relation.getUseAsEscalation());
+                }
                 if(relation.getAppliesToApprovals() == null && isNew) {
                     rec.setAppliesToApprovals("F");
                 } else if(relation.getAppliesToApprovals() != null) {
                     rec.setAppliesToApprovals(relation.getAppliesToApprovals());
-                }
-                if(relation.getUseAsEscalation() == null && isNew) {
-                    rec.setUseAsEscalation("F");
-                } else if(relation.getUseAsEscalation() != null) {
-                    rec.setUseAsEscalation(relation.getUseAsEscalation());
                 }
                 if(relation.getUseAsPrimary() == null && isNew) {
                     rec.setUseAsPrimary("F");
