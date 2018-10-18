@@ -17,11 +17,13 @@ import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Repository;
 
 /**
  *
  * @author Dhaivat
  */
+@Repository(value = "BusinessUnitHelperDAO")
 public class BusinessUnitHelperDAO {
     
     @Autowired
