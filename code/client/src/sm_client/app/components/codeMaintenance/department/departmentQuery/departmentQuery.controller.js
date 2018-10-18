@@ -1,4 +1,4 @@
-// LINT_TAG 426AEC05AB6148DCF5D1B76DC969E3282C2AC8018796AFD8C31D5849B1E20B8A
+// LINT_TAG BDC13E0A0779A8D770F3003CC90B78414BADFAB2E8EB0E48B4629B5451213921
 'use strict';
 import $log from 'hlog';
 import DepartmentController from '../department.controller'
@@ -13,7 +13,7 @@ class DepartmentQueryController extends DepartmentController {
         this.departmentQueryService = departmentQueryService;
         this.parentScope = $scope.$parent.$parent.vm;
         this.departmentService = departmentService;
-        this.domain = departmentDomain;     
+        this.domain = departmentDomain;
 
         let self = this;
 
@@ -21,7 +21,7 @@ class DepartmentQueryController extends DepartmentController {
             $log.info( 'recordChanged' );
         } );
 
-    } 
+    }
 
     clearQuery(){
         $log.info( 'clearQuery' );
@@ -31,8 +31,8 @@ class DepartmentQueryController extends DepartmentController {
     queryData(){
         $log.info( 'queryData' );
         let params = {
-            deptCode: this.domain.queryData.departmentCode,
-            deptNumber: this.domain.queryData.departmentNumber,
+            deptCode: this.domain.queryData.deptCode,
+            deptNumber: this.domain.queryData.deptNumber,
             deptName: this.domain.queryData.deptName,
             rStatus: this.domain.active == true ? "A" : "I",
             businessUnit: this.userData.businessUnit,
@@ -56,7 +56,7 @@ class DepartmentQueryController extends DepartmentController {
                 }
             } );
     }
-  
+
 }
 
 export default DepartmentQueryController;

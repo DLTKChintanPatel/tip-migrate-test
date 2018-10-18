@@ -1,4 +1,4 @@
-// LINT_TAG 5198B0B2286960EC5703267862B78A4EEE4B31C458FE463A1AC207A9E50AEDAF
+// LINT_TAG EBB36B090DE363E3B169782185CE2489EB70A0768BCB978D4F37F2D43B00DCA5
 'use strict';
 
 class currentBusinessUnitService {
@@ -108,6 +108,11 @@ class currentBusinessUnitService {
             },
             {            
                 alignment: 'center',
+                dataField: 'mdAccess',
+                caption: lang.SECURITY_ACCESS_TO_MD
+            },
+            {            
+                alignment: 'center',
                 dataField: 'supervisor',
                 caption: lang.SUPERVISOR
             },
@@ -200,87 +205,104 @@ class currentBusinessUnitService {
             {            
                 alignment: 'center',
                 dataField: 'businessUnit',
-                caption: lang.BUSINESS_UNIT
+                caption: lang.BUSINESS_UNIT,
+                minWidth: 110
             },
             {            
                 alignment: 'center',
                 dataField: 'allowBuAccess',
-                caption: lang.ALLOW_ACCESS
+                caption: lang.ALLOW_ACCESS,
+                minWidth: 110
             },
             {            
                 alignment: 'center',
                 dataField: 'deptNum',
-                caption: lang.DEPARTMENT_NUMBER
+                caption: lang.DEPARTMENT_NUMBER,
+                minWidth: 150
             },
             {            
                 alignment: 'center',
                 dataField: 'supervisor',
-                caption: lang.SUPERVISOR
+                caption: lang.SUPERVISOR,
+                minWidth: 110
             },
             {            
                 alignment: 'center',
                 dataField: 'amTrace',
-                caption: 'AM'
+                caption: 'AM',
+                minWidth: 80
             },
             {            
                 alignment: 'center',
                 dataField: 'caTrace',
-                caption: 'CA'
+                caption: 'CA',
+                minWidth: 80
             },
             {            
                 alignment: 'center',
                 dataField: 'ipTrace',
-                caption: 'IP'
+                caption: 'IP',
+                minWidth: 80
             },
             {            
                 alignment: 'center',
                 dataField: 'gtTrace',
-                caption: 'GT'
+                caption: 'GT',
+                minWidth: 80
             },
             {            
                 alignment: 'center',
                 dataField: 'ncTrace',
-                caption: 'NC'
+                caption: 'NC',
+                minWidth: 80
             },
             {            
                 alignment: 'center',
                 dataField: 'riTrace',
-                caption: 'RI'
+                caption: 'RI',
+                minWidth: 80
             },
             {            
                 alignment: 'center',
                 dataField: 'snTrace',
-                caption: 'SN'
+                caption: 'SN',
+                minWidth: 80
             },
             {            
                 alignment: 'center',
                 dataField: 'spcTrace',
-                caption: 'SPC'
+                caption: 'SPC',
+                minWidth: 80
             },
             {            
                 alignment: 'center',
                 dataField: 'srTrace',
-                caption: 'SR'
+                caption: 'SR',
+                minWidth: 80
             },
             {            
                 alignment: 'center',
                 dataField: 'restrictSupplier',
-                caption: lang.RESTRICT_SUPPLIER
+                caption: lang.RESTRICT_SUPPLIER,
+                minWidth: 120
             },
             {            
                 alignment: 'center',
                 dataField: 'showPartCost',
-                caption: lang.SHOW_PART_COST
+                caption: lang.SHOW_PART_COST,
+                minWidth: 120
             },
             {            
                 alignment: 'center',
                 dataField: 'projectAccess',
-                caption: lang.PROJECT_ACCESS
+                caption: lang.PROJECT_ACCESS,
+                minWidth: 110
             },
             {            
                 alignment: 'center',
                 dataField: 'webAdministrator',
-                caption: lang.UI_ADMINISTRATOR
+                caption: lang.UI_ADMINISTRATOR,
+                minWidth: 120
             }
         ];
         return columns;

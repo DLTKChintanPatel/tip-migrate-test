@@ -1,4 +1,4 @@
-// LINT_TAG 835540FC8EAB47BB9253A6FDDBCCAA7EA68AF1DE4DA64DB3DE67E911CC221D0E
+// LINT_TAG A16A9E8F4BF870CCD5B60E575212320C5DA8C95242996155817CDE03D036BAF4
 'use strict';
 import $log from 'hlog';
 
@@ -17,11 +17,12 @@ class WorkShiftDomain {
         this.newRecord = false;
         this.saveDataDisable = true;
         this.originalGridData = [];
+        this.currentWorkShiftGridResults = [];
     }
 
     dumpToLog () {
         $log.info( 'workShiftDomain ', AP.get( this ) );
-    }   
+    }
 
     static factory () {
         return new WorkShiftDomain();
