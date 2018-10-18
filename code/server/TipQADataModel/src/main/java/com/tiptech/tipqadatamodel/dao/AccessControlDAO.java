@@ -1,4 +1,4 @@
-// LINT_TAG E34B48EEE560BEC25F60B40E9380B31B8230E9816D0DA357C79D081F2B23CEAF
+// LINT_TAG 1B3943FB02411286A4046A5F3D1A56AC0DA7333C71CFE34732157D34CA2D64CF
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcIdSupplierRel;
@@ -46,6 +46,9 @@ import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.List;
 import java.util.stream.Collectors;
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Root;
 import org.hibernate.Criteria;
 
 import org.hibernate.SQLQuery;
@@ -885,30 +888,27 @@ public class AccessControlDAO extends BaseDAO {
     }
 
     private void saveOrUpdateAcIdsBumExtTable(Session session, AcIdsBum login) throws Exception {
-
         Criteria cr = session.createCriteria(AcIdsBumExt.class);
         cr.add(Restrictions.eq("loginid", login.getLoginid()));
         cr.add(Restrictions.eq("businessUnit", login.getBusinessUnit()));
         AcIdsBumExt acIdsBumExt = (AcIdsBumExt) cr.uniqueResult();
         if (acIdsBumExt != null) {
-//            acIdsBumExt.setMdAccess(login.getMdAccess());
+            acIdsBumExt.setMdAccess(login.getMdAccess());
             session.update(acIdsBumExt);
         } else {
             acIdsBumExt = new AcIdsBumExt();
             acIdsBumExt.setLoginid(login.getLoginid());
             acIdsBumExt.setBusinessUnit(login.getBusinessUnit());
-//            acIdsBumExt.setMdAccess(login.getMdAccess());
+            acIdsBumExt.setMdAccess(login.getMdAccess());
             session.save(acIdsBumExt);
         }
-
     }
 
     private void saveAcIdsBumAuditExtTable(Session session, AcIdsBumAudit acIdsBumAudit) throws Exception {
-//        AcIdsBumAuditExt bumAuditExt = (AcIdsBumAuditExt) acIdsBumAudit;
         AcIdsBumAuditExt bumAuditExt = new AcIdsBumAuditExt();
         bumAuditExt.setLoginid(acIdsBumAudit.getLoginid());
         bumAuditExt.setBusinessUnit(acIdsBumAudit.getBusinessUnit());
-//        bumAuditExt.setMdAccess(acIdsBumAudit.getMdAccess());
+        bumAuditExt.setMdAccess(acIdsBumAudit.getMdAccess());
         bumAuditExt.setRevision(acIdsBumAudit.getRevision());
         session.save(bumAuditExt);
     }
@@ -921,12 +921,7 @@ public class AccessControlDAO extends BaseDAO {
             transaction = session.beginTransaction();
             List<AcIdsBum> selectedLogins = request.getSelectedLoginids();
             for (AcIdsBum login : selectedLogins) {
-
-                Criteria cr = session.createCriteria(AcIdsBum.class);
-                cr.add(Restrictions.eq("loginid", login.getLoginid()));
-                cr.add(Restrictions.eq("businessUnit", login.getBusinessUnit()));
-                AcIdsBum acIdsBum = (AcIdsBum) cr.uniqueResult();
-
+                AcIdsBum acIdsBum = getAcIdsBumByLoginIdAndBusinessUnit(login.getLoginid(), login.getBusinessUnit());
                 acIdsBum.setDeptNum(request.getDepartmentNumber());
                 acIdsBum.setSupervisor(request.getSupervisor());
                 acIdsBum.setShowPartCost(request.getWhenViewingScreen());
@@ -941,8 +936,10 @@ public class AccessControlDAO extends BaseDAO {
 
                 session.update(acIdsBum);
                 session.save(acIdsBumAudit);
-                saveOrUpdateAcIdsBumExtTable(session, login);
-                saveAcIdsBumAuditExtTable(session, acIdsBumAudit);
+                if(acIdsBum.getMdAccess() != null) {
+                    saveOrUpdateAcIdsBumExtTable(session, acIdsBum);
+                    saveAcIdsBumAuditExtTable(session, acIdsBumAudit);
+                }
             }
 
             transaction.commit();
@@ -1129,6 +1126,17 @@ public class AccessControlDAO extends BaseDAO {
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         cr.addOrder(Order.desc("revision"));
         List<AcIdsBumAudit> response = cr.list();
+        //TODO: We need to do audit trail by AuditTrailService
+        for(AcIdsBumAudit acIdsBumAudit : response) {
+            cr = session.createCriteria(AcIdsBumAuditExt.class);
+            cr.add(Restrictions.eq("loginid", acIdsBumAudit.getLoginid()));
+            cr.add(Restrictions.eq("businessUnit", acIdsBumAudit.getBusinessUnit()));
+            cr.add(Restrictions.eq("revision", acIdsBumAudit.getRevision()));
+            AcIdsBumAuditExt acIdsBumAuditExt = (AcIdsBumAuditExt)cr.uniqueResult();
+            if(acIdsBumAuditExt != null) {
+                acIdsBumAudit.setMdAccess(acIdsBumAuditExt.getMdAccess());
+            }
+        }
         return response;
     }
 
@@ -1372,6 +1380,27 @@ public class AccessControlDAO extends BaseDAO {
         criteria.add(Restrictions.eq("personnelTitle", personnelTitle));
         AcPersonnelTitle acPersonnelTitle = (AcPersonnelTitle) criteria.uniqueResult();
         return acPersonnelTitle;
+    }
+    
+    public List<AcIdsBum> getAllBusinessUnits(String loginId) {
+        Session session = sessionFactory.getCurrentSession();
+        
+        List<AcIdsBum> acIdsBums = null;
+        try {
+            CriteriaBuilder builder = session.getCriteriaBuilder();
+            CriteriaQuery<AcIdsBum> criteria = builder.createQuery(AcIdsBum.class);
+            Root<AcIdsBum> root = criteria.from(AcIdsBum.class);
+            criteria.select(root).where(
+                    builder.equal(root.get("loginid"), loginId));
+            acIdsBums = session.createQuery(criteria).getResultList();
+        } catch (Exception ex) {
+            throw ex;
+        }
+        
+        if (acIdsBums == null) {
+            acIdsBums = new ArrayList<>();
+        }
+        return acIdsBums;
     }
 
 }

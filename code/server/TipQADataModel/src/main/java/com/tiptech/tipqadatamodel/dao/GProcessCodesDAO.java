@@ -1,3 +1,4 @@
+// LINT_TAG CCFB676F4C9CBDB30AABFFD190634455C20E26B448E8C43C4734ACE98AD6F4DE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,13 +7,11 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AmAuditToProc;
-import com.tiptech.tipqadatamodel.domain.CaTypeCategoryCdRel;
 import com.tiptech.tipqadatamodel.domain.CaTypeProcessCdRel;
 import com.tiptech.tipqadatamodel.domain.GProcessCodes;
 import com.tiptech.tipqadatamodel.domain.IpRecordToProc;
 import com.tiptech.tipqadatamodel.util.EnumTypes.MODULE_NAME;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
-import java.util.ArrayList;
 import java.util.List;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
@@ -87,24 +86,27 @@ public class GProcessCodesDAO {
         Criteria cr = session.createCriteria(GProcessCodes.class);
         cr.add(Restrictions.in("businessUnit", businessUnitList));
         cr.add(Restrictions.eq("processCode", processCode));
-        switch (moduleName) {
-            case AM:
-                cr.add(Restrictions.eq("appliesToAm", "T"));
-                break;
-            case CA:
-                cr.add(Restrictions.eq("appliesToCa", "T"));
-                break;
-            case IP:
-                cr.add(Restrictions.eq("appliesToIp", "T"));
-                break;
-            case NC:
-                if (isNcIdent) {
-                    cr.add(Restrictions.eq("appliesToNcIdent", "T"));
-                } else {
-                    cr.add(Restrictions.eq("appliesToCreate", "T"));
-                }
-                
-                break;                
+        if( moduleName != null ) {
+            switch (moduleName) {
+                case AM:
+                    cr.add(Restrictions.eq("appliesToAm", "T"));
+                    break;
+                case CA:
+                    cr.add(Restrictions.eq("appliesToCa", "T"));
+                    break;
+                case IP:
+                    cr.add(Restrictions.eq("appliesToIp", "T"));
+                    break;
+                case NC:
+                    if (isNcIdent) {
+                        cr.add(Restrictions.eq("appliesToNcIdent", "T"));
+                    } else {
+                        cr.add(Restrictions.eq("appliesToCreate", "T"));
+                    }
+                    break;
+                default:    
+                    break;                
+            }
         }
         GProcessCodes gProcessCode = (GProcessCodes) cr.uniqueResult();   
         return gProcessCode;
@@ -199,22 +201,22 @@ public class GProcessCodesDAO {
         cr.add(Restrictions.in("businessUnit", businessUnitList));
         cr.add(Restrictions.eq("RStatus", "A"));
         if(!isNullorEmpty(screenOrModule)){//added because it did not seem required for processToCommonRelation
-            if(screenOrModule.equals("AM")){
+            if("AM".equals(screenOrModule)){
                 cr.add(Restrictions.eq("appliesToAm", "T"));
             }
-            else if(screenOrModule.equals("CA")){
+            else if("CA".equals(screenOrModule)){
                 cr.add(Restrictions.eq("appliesToCa", "T"));
             }
-            else if(screenOrModule.equals("IP")){
+            else if("IP".equals(screenOrModule)){
                 cr.add(Restrictions.eq("appliesToIp", "T"));
             }
-            else if(screenOrModule.equals("SR")){
+            else if("SR".equals(screenOrModule)){
                 cr.add(Restrictions.eq("appliesToSr", "T"));
             }
-            else if(screenOrModule.equals("NC_IDENTIFICATION")){
+            else if("NC_IDENTIFICATION".equals(screenOrModule)){
                 cr.add(Restrictions.eq("appliesToNcIdent", "T"));
             }
-            else if(screenOrModule.equals("NC_CREATE_PRE_DISP")){
+            else if("NC_CREATE_PRE_DISP".equals("screenOrModule")){
                 cr.add(Restrictions.eq("appliesToNcCreate", "T"));
             }
         }
