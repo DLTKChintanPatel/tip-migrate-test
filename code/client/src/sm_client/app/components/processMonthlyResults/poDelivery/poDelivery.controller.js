@@ -1,4 +1,4 @@
-// LINT_TAG 6C565C0FA8D70AAF2360463C8695A9FEF38A6061AB5C10D6C5ACF6FD4DD12968
+// LINT_TAG AB46841641D8BBF497316C8865019F3BCE4F6E8BC58ABEBAB601893391098982
 'use strict';
 import $log from 'hlog';
 import ProcessMonthlyResultsController from '../processMonthlyResults.controller';
@@ -7,7 +7,7 @@ import AdminUIDrawerController from '../../common/adminUiDrawer/adminUiDrawer.co
 import { gridGetSelectedRowKeys, getGridInstance, getToolBarConfig, initGridStateStoring } from '../../grid/grid.controller';
 class PODeliveryController extends ProcessMonthlyResultsController {
     constructor(poDeliveryService, dataService, $state, processmonthlyresultsdomain, $stateParams, $q, $scope, $timeout) {
-        super('processMonthlyResults', dataService, processmonthlyresultsdomain, poDeliveryService, $state, $stateParams, $q, $scope, $timeout);
+        super('PODelivery', dataService, processmonthlyresultsdomain, poDeliveryService, $state, $stateParams, $q, $scope, $timeout);
         
         this.vari = this.dataService.returnLanguage();  
           
