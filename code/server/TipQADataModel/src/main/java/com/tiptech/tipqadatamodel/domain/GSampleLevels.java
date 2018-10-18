@@ -1,4 +1,4 @@
-// LINT_TAG 6D929DF1EBE22A270889B1458B3FF6CE459817E584BF7F81FCF61D39CC78C0D9
+// LINT_TAG 5E2478FFBA51D04FC92C915CCE25B64BAB000552C12C3769A1FA4B6164565C94
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -31,6 +31,17 @@ public class GSampleLevels implements java.io.Serializable {
         this.businessUnit = businessUnit;
         this.tipDefault = tipDefault;
     }
+
+    public GSampleLevels(long GSampleLevelsPk, String inspectionLevel, String inspLevelName, String businessUnit, String tipDefault, String planCode) {
+        this.GSampleLevelsPk = GSampleLevelsPk;
+        this.inspectionLevel = inspectionLevel;
+        this.inspLevelName = inspLevelName;
+        this.businessUnit = businessUnit;
+        this.tipDefault = tipDefault;
+        this.planCode = planCode;
+    }
+    
+    
 
     public long getGSampleLevelsPk () {
         return this.GSampleLevelsPk;

@@ -1,3 +1,4 @@
+// LINT_TAG 9F937B9017F47A4DCE2794BA48AABBF85E4B48B17012345D34A6CDD4E4BA1B7A
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -19,6 +20,7 @@ public class GAqlSample  implements java.io.Serializable {
      private String RStatus;
      private String businessUnit;
      private String tipDefault;
+     private String samplePlanType;
 
     public GAqlSample() {
     }
@@ -41,6 +43,31 @@ public class GAqlSample  implements java.io.Serializable {
        this.businessUnit = businessUnit;
        this.tipDefault = tipDefault;
     }
+
+    public GAqlSample(long GAqlSamplePk, BigDecimal aql, String sampleCode, String planCode, Long sampleSize, Long rejectQty, String RStatus, String businessUnit, String tipDefault, String samplePlanType) {
+        this.GAqlSamplePk = GAqlSamplePk;
+        this.aql = aql;
+        this.sampleCode = sampleCode;
+        this.planCode = planCode;
+        this.sampleSize = sampleSize;
+        this.rejectQty = rejectQty;
+        this.RStatus = RStatus;
+        this.businessUnit = businessUnit;
+        this.tipDefault = tipDefault;
+        this.samplePlanType = samplePlanType;
+    }
+    
+    
+
+    public String getSamplePlanType() {
+        return samplePlanType;
+    }
+
+    public void setSamplePlanType(String samplePlanType) {
+        this.samplePlanType = samplePlanType;
+    }
+    
+    
    
     public long getGAqlSamplePk() {
         return this.GAqlSamplePk;

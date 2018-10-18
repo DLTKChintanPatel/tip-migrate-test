@@ -1,4 +1,4 @@
-// LINT_TAG CECEC2269D5FA7A2A9DC75A035D5E14DCBFB9581196E23F3906C6D5472D94A5B
+// LINT_TAG 853976EB61D399E4D6AC02B1B3FB769DC00233C2CC631798D2F7371D6202AAB3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -15,6 +15,7 @@ import com.tiptech.tipqadatamodel.dao.DefectLocationDAO;
 import com.tiptech.tipqadatamodel.dao.DepartmentDAO;
 import com.tiptech.tipqadatamodel.dao.DesignAuthorityDAO;
 import com.tiptech.tipqadatamodel.dao.DispositionCodesDAO;
+import com.tiptech.tipqadatamodel.dao.FactoryDAO;
 import com.tiptech.tipqadatamodel.dao.GBinLocationCodesDAO;
 import com.tiptech.tipqadatamodel.dao.GCauseCodesDAO;
 import com.tiptech.tipqadatamodel.dao.GComplaintCodeDAO;
@@ -46,6 +47,7 @@ import com.tiptech.tipqadatamodel.domain.GDefectLocation;
 import com.tiptech.tipqadatamodel.domain.GDepartments;
 import com.tiptech.tipqadatamodel.domain.GDesignAuthority;
 import com.tiptech.tipqadatamodel.domain.GDispCodes;
+import com.tiptech.tipqadatamodel.domain.GFactoryCode;
 import com.tiptech.tipqadatamodel.domain.GInspSkillLevel;
 import com.tiptech.tipqadatamodel.domain.GProgramCode;
 import com.tiptech.tipqadatamodel.domain.GStandardClosure;
@@ -90,6 +92,8 @@ import com.tiptech.tipqadatamodel.dto.DefectLocationUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DesignAuthorityUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DispositionCodeUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DispositionCodeUpdateResponseDTO;
+import com.tiptech.tipqadatamodel.dto.FactoryCodeUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.FactoryCodeUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GetWarehouseItemRelationListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetWarehouseItemRelationListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GetWarehouseListRequestDTO;
@@ -233,6 +237,9 @@ public class CommonCodeMaintService {
     
     @Autowired
     private WarehouseDAO warehouseDAO;
+    
+    @Autowired
+    private FactoryDAO factoryDAO;
     
     public BinLocationListResponseDTO getBinLocationList(BinLocationListRequestDTO request) throws Exception{
         BinLocationListResponseDTO response = new BinLocationListResponseDTO();
@@ -499,6 +506,19 @@ public class CommonCodeMaintService {
         }else{
             workOrderDAO.updateSaveWorkOrderType(request.getWorkRecord(), request.isIsNew());
             response.setWorkRecord(workOrderDAO.getWorkOrderType(request.getWorkRecord().getWorkOrderType(), businessUnits));
+        }
+        return response;
+    }
+    
+    public FactoryCodeUpdateResponseDTO updateSaveFactoryCode(FactoryCodeUpdateRequestDTO request) throws Exception{
+        FactoryCodeUpdateResponseDTO response = new FactoryCodeUpdateResponseDTO();
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        GFactoryCode factoryCode = factoryDAO.getFactory(request.getFactoryRecord().getFactoryCode(), businessUnits);
+        if(factoryCode != null && request.isIsNew() == true){
+            response.setMessage("DUPLICATE_FACTORY_CODE");
+        }else{
+            factoryDAO.updateSaveFactoryCode(request.getFactoryRecord(), request.isIsNew());
+            response.setFactoryRecord(factoryDAO.getFactory(request.getFactoryRecord().getFactoryCode(), businessUnits));
         }
         return response;
     }

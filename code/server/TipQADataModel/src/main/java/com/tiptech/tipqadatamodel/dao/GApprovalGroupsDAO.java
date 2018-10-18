@@ -1,3 +1,4 @@
+// LINT_TAG 2B6C0730A7533D601B97051E877C287A9228576F51BD41D36A0FC577F3683034
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,11 +7,20 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GApprGroups;
+import com.tiptech.tipqadatamodel.util.StringHelper;
+import java.util.ArrayList;
 import java.util.List;
 import static java.util.Objects.isNull;
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Predicate;
+import javax.persistence.criteria.Root;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
+import org.hibernate.Transaction;
 import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
@@ -30,6 +40,9 @@ import org.springframework.transaction.annotation.Transactional;
 @Repository(value = "GApprovalGroupsDAO")
 @Transactional
 public class GApprovalGroupsDAO extends BaseDAO{
+    
+    final static Logger logger = LogManager.getLogger(GApprovalGroupsDAO.class);
+    
     @Autowired
     private SessionFactory sessionFactory;
    
@@ -44,5 +57,84 @@ public class GApprovalGroupsDAO extends BaseDAO{
             return null;
         }
         return gApprGroupRecord;
+    }
+    
+    
+    public List<GApprGroups> getApprovalGroups(
+            List<String> businessUnitList, 
+            String approvalGroup,
+            String approvalGrpDesc,
+            String forceLoginIDUse,
+            String sendReminderEmail,
+            String rStatus) {
+
+        List<GApprGroups> approvalGroupsList = null;
+        try {
+            Session session = sessionFactory.getCurrentSession();
+            CriteriaBuilder builder = session.getCriteriaBuilder();
+            CriteriaQuery<GApprGroups> criteria = builder.createQuery(GApprGroups.class);
+            Root<GApprGroups> root = criteria.from(GApprGroups.class);
+
+            /** Build Predicate List Begins */
+            final List<Predicate> predicates = new ArrayList<>(6);
+            if (!StringHelper.isNullorEmpty(approvalGroup)) {
+                if (approvalGroup.contains("%")) {
+                    predicates.add(builder.like(root.<String>get("approvalGroup"), approvalGroup));
+                } else {
+                    predicates.add(builder.equal(root.get("approvalGroup"), approvalGroup));
+                }
+            }
+
+            if (!StringHelper.isNullorEmpty(approvalGrpDesc)) {
+                if (approvalGrpDesc.contains("%")) {
+                    predicates.add(builder.like(root.<String>get("groupName"), approvalGrpDesc));
+                } else {
+                    predicates.add(builder.equal(root.get("groupName"), approvalGrpDesc));
+                }
+            }
+
+            if (!StringHelper.isNullorEmpty(forceLoginIDUse)) {
+                predicates.add(builder.equal(root.get("forceLoginidUse"), forceLoginIDUse));
+            }
+            if (!StringHelper.isNullorEmpty(sendReminderEmail)) {
+                predicates.add(builder.equal(root.get("sendReminderEmail"), sendReminderEmail));
+            }
+            if (!StringHelper.isNullorEmpty(rStatus)) {
+                predicates.add(builder.equal(root.get("RStatus"), rStatus));
+            }
+
+            if (businessUnitList != null && !businessUnitList.isEmpty()) {
+                predicates.add(builder.in(root.get("businessUnit")).value(businessUnitList));
+            }
+            /** Build Predicate List Ends */
+            criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+            approvalGroupsList = session.createQuery(criteria).getResultList();
+        } catch (Exception ex) {
+            logger.error("Unable to load all fields from the database.", ex);
+        }
+
+        return approvalGroupsList;
+    }
+    
+    
+    public boolean saveGAppGroups(GApprGroups group, boolean isNew) throws Throwable {
+        Transaction tx = null;
+        try(Session session = sessionFactory.openSession()) {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+            if(isNew) {
+                session.persist(group);
+            } else {
+                session.update(group);
+            }
+            tx.commit();
+        } catch (Throwable e) {
+            if(tx != null) {
+                tx.rollback();
+            }
+            logger.error(e.getMessage());
+            throw (e);
+        }
+        return true;
     }
 }
