@@ -19,6 +19,7 @@ import com.tiptech.tipqadatamodel.domain.GSecToApprGrp;
 import com.tiptech.tipqadatamodel.domain.GSetup;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.ApprGroupsListResponseDTO;
+import com.tiptech.tipqaservices.dto.ApprGroupsLoginRelationResponseDTO;
 import com.tiptech.tipqaservices.dto.ApprGroupsRequestDTO;
 import com.tiptech.tipqaservices.dto.ValidateApprovedGrpRequestDTO;
 import com.tiptech.tipqaservices.dto.ValidateApprovedGrpResponseDTO;
@@ -28,6 +29,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import org.apache.maven.shared.utils.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
@@ -307,9 +309,27 @@ public class ApprovalGroupService {
     public ApprGroupsListResponseDTO getApprovalGroupsList(ApprGroupsRequestDTO req) {
         ApprGroupsListResponseDTO response = new ApprGroupsListResponseDTO();
 
-        List<GApprGroups> result = gApprovalGroupsDAO.getGApprGroupList();
+        List<String> buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        String rstat = req.getRStatus();
+        if(StringUtils.isEmpty(rstat)) {
+            rstat = "A";
+        }
+
+        List<GApprGroups> result = gApprovalGroupsDAO.getGApprGroupList(req.getApprovalGroup(), req.getGroupName(), req.getForceLoginidUse(), req.getSendReminderEMail(), buList, rstat);
 
         response.setGroupList(result);
+
+        return response;
+    }
+
+    public ApprGroupsLoginRelationResponseDTO getApprovalGroupsToLoginRelList(ApprGroupsRequestDTO req) {
+        ApprGroupsLoginRelationResponseDTO response = new ApprGroupsLoginRelationResponseDTO();
+
+        List<String> buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+
+        List<GApprGroupsToLoginRel> result = gApprGroupsToLoginRelDAO.getGApprGroupsToLoginRelRecords(req.getApprovalGroup(), buList);
+
+        response.setRelations(result);
 
         return response;
     }
