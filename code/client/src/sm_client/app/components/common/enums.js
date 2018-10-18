@@ -1,4 +1,4 @@
-// LINT_TAG 31CCA13F8F150101E017EF19EEF8D9DEC4589641E202F22730DEBF8DCC789D5D
+// LINT_TAG C98132A02097F8BD6E87C96BDE4D91E2A1077B903DCBEC066CF5A8F5A1957B52
 'use strict';
 
 class Enums {
@@ -366,6 +366,11 @@ class Enums {
         this.WAREHOUSE_LIST_GENERIC_NAME = "masterDataWarehouseListGenericName";
         this.WAREHOUSE_PART_NUMBER_LIST_GRID_CONTAINER = "wareHousePartNumberRelationGridContainer";
         this.WAREHOUSE_PART_NUMBER_LIST_GENERIC_NAME = "wareHousePartNumberRelationGenericName";
+
+        //Approval Group Maintenance
+        this.APPROVAL_GROUP_LIST_GRID_CONTAINER = "approvalGroupListGridContainer";
+        this.APPROVAL_GROUP_LIST_GENERIC_NAME = "approvalGroupList";
+
         //Work Order Maintenance
         this.WO_OPERATION_STEP_GRID_CONTAINER = "woOperationStepGridContainer";
         this.WO_OPERATION_STEP_GRID_GENERIC_NAME = "woOperationStepList";

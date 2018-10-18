@@ -1,4 +1,4 @@
-// LINT_TAG F92BA8B7808680D077FE92A02232701F88F5376DA2E4058DABBFF7ED989929E0
+// LINT_TAG 474E3DF2C2AD2A9367A58C669D5C70950D48775B7821D9EFE3D87F5C6B243681
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 import './nonconformance/nonconformance';
@@ -54,6 +54,7 @@ import './ipCommodityToCommonRelation/ipCommodityToCommonRelation';
 import './processToCommonRelation/processToCommonRelation';
 import './serialAssign/serialAssign';
 import './codeMaintenance/dataSegment/dataSegment';
+import './codeMaintenance/approvalGroup/approvalGroup';
 import './workInstruction/workInstruction';
 import './accessControl/accessControl';
 // import './codeMaintenance/department/department';
@@ -113,6 +114,7 @@ export default angular.module( 'app.components', [
     'app.ipcommoditytocommonrelation',
     'app.processtocommonrelation',
     'app.datasegment',
+    'app.approvalgroup',
     'app.workinstruction',
     'app.itemmaster',
     'app.ncprocessreporttype',

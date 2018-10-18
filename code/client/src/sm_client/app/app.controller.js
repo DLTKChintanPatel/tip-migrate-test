@@ -1,4 +1,4 @@
-// LINT_TAG A9E10FD06ABB4AEF5C0E7FC37707345F75A03A131106E32DD5C4BD293F6CBAFE
+// LINT_TAG 266716AF5A6FAA3DDF2531D113EA0317C6DC874513C4AAA67B3DC1CDFCB1FC6F
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2733,6 +2733,11 @@ class AppController extends ComponentController {
                             {
                             "name": lang.CODE_MAINTENANCE,
                             "li": [
+                                {
+                                    "isVisible": this.userCanViewPage('ACfrmGApprGroups330'),
+                                    "name": lang.APPROVAL_GROUP,
+                                    "url": "app.approvalgroup.approvalgroupquery",
+                                },
                                 {
                                     "isVisible": this.userCanViewPage('ACfrmAcCountryCode330'),
                                     "name": lang.COUNTRY_CODE,
