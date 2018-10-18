@@ -8,6 +8,8 @@
 package com.tiptech.tipqaservices.service;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
+import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
+import com.tiptech.tipqadatamodel.dto.getToolForBuCreateRequestDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
@@ -213,6 +215,12 @@ public class BusinessUnitService {
             response.setBusinessUnitResponseObj(buDTO);
         }
         return response;        
+    }
+    
+    public getToolForBuCreateRequestDTO getToolForBuCreate(BaseRequestDTO req){
+        getToolForBuCreateRequestDTO response = new getToolForBuCreateRequestDTO();
+        response.setToolType(businessUnitDao.getToolForBuCreate());
+        return response;
     }
 
 }

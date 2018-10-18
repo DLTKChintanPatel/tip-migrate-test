@@ -6,6 +6,8 @@
  */
 package com.tiptech.tipqaweb.controller;
 
+import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
+import com.tiptech.tipqadatamodel.dto.getToolForBuCreateRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.BusinessUnitListResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveOrUpdateBusinessUnitRequestDTO;
@@ -54,6 +56,21 @@ public class BusinessUnitController {
         } catch(Exception e) {
             logger.error(e.getMessage(), e);
             response = new SaveOrUpdateBusinessUnitRequestDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        
+        return response;
+    }
+    
+    @RequestMapping(value = "/getToolForBuCreate", method = RequestMethod.PUT)
+    public @ResponseBody getToolForBuCreateRequestDTO getToolForBuCreate(@RequestBody BaseRequestDTO request) {
+        getToolForBuCreateRequestDTO response = null;
+        try{
+            response = businessUnitService.getToolForBuCreate(request);
+        } catch(Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new getToolForBuCreateRequestDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
