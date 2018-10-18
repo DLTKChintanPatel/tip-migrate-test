@@ -1,4 +1,4 @@
-// LINT_TAG 77E006786CD69D75D3133930366CD8A83465E39A9D84427DF4E1D31270066EF
+// LINT_TAG F7535E9DCE8C5FC772318B7C1380E773562AAF61F05DC127A0FCFE392D1EC83C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,6 +7,7 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GApprGroups;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.util.ArrayList;
 import java.util.List;
 import static java.util.Objects.isNull;
@@ -76,7 +77,7 @@ public class GApprovalGroupsDAO extends BaseDAO{
 
             /** Build Predicate List Begins */
             final List<Predicate> predicates = new ArrayList<>(6);
-            if (approvalGroup != null) {
+            if (!StringHelper.isNullorEmpty(approvalGroup)) {
                 if (approvalGroup.contains("%")) {
                     predicates.add(builder.like(root.<String>get("approvalGroup"), approvalGroup));
                 } else {
@@ -84,7 +85,7 @@ public class GApprovalGroupsDAO extends BaseDAO{
                 }
             }
 
-            if (approvalGrpDesc != null) {
+            if (!StringHelper.isNullorEmpty(approvalGrpDesc)) {
                 if (approvalGrpDesc.contains("%")) {
                     predicates.add(builder.like(root.<String>get("groupName"), approvalGrpDesc));
                 } else {
@@ -92,13 +93,13 @@ public class GApprovalGroupsDAO extends BaseDAO{
                 }
             }
 
-            if (forceLoginIDUse != null) {
+            if (!StringHelper.isNullorEmpty(forceLoginIDUse)) {
                 predicates.add(builder.equal(root.get("forceLoginidUse"), forceLoginIDUse));
             }
-            if (sendReminderEmail != null) {
+            if (!StringHelper.isNullorEmpty(sendReminderEmail)) {
                 predicates.add(builder.equal(root.get("sendReminderEmail"), sendReminderEmail));
             }
-            if (rStatus != null) {
+            if (!StringHelper.isNullorEmpty(rStatus)) {
                 predicates.add(builder.equal(root.get("RStatus"), rStatus));
             }
 
