@@ -1,4 +1,4 @@
-// LINT_TAG 3AE40CEF9ABFFEAAC29059306AE6B46641267409433D6174105A94F99C01BE31
+// LINT_TAG 72170B33FF35A07329D35A718F77A300522B80832ACDF3EBB68CCF180AE87A49
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4235,6 +4235,14 @@ class DataService {
 
     deleteCustomerAddress(params) {
         return this.doPut("cm/deleteCustomerAddress", params);
+    }
+
+    saveUpdateFactoryCode( params ){
+        return this.doPut( 'cm/updateSaveFactoryCode', params );
+    }
+
+    listFactoryCodes(params) {
+        return this.doPut("cm/listFactoryCodes", params);
     }
 
     static factory ( $q, $http, restService ) {

@@ -1,4 +1,4 @@
-// LINT_TAG 9B450079610D68B0D2BF110F675760BC38806762AC12760662E919093CC0C68A
+// LINT_TAG D196567B1EA0208F6B264057F7CEB7A50F81F8AF7D5B75269A6C43AA6013DD61
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -37,6 +37,7 @@ import countryCode from './countryCode/countryCode';
 import recordLock from './recordLock/recordLock';
 import customerMaster from './customerMaster/customerMaster';
 import warehouse from './warehouse/warehouse';
+import factoryCode from './factoryCode/factoryCode';
 import 'angular-ui-sortable';
 
 let codemaintenance = angular.module('app.codemaintenance', [
@@ -69,7 +70,8 @@ let codemaintenance = angular.module('app.codemaintenance', [
         workShift.name,
         countryCode.name,
         recordLock.name,
-        warehouse.name
+        warehouse.name,
+        factoryCode.name
 ])
     .config(($stateProvider, $urlRouterProvider) => {
         $urlRouterProvider.otherwise('/');
