@@ -2,6 +2,7 @@ package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.ApprGroupsListResponseDTO;
+import com.tiptech.tipqaservices.dto.ApprGroupsLoginRelationResponseDTO;
 import com.tiptech.tipqaservices.dto.ApprGroupsRequestDTO;
 import com.tiptech.tipqaservices.service.ApprovalGroupService;
 import org.apache.logging.log4j.LogManager;
@@ -33,6 +34,22 @@ public class ApprovalGroupController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new ApprGroupsListResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "ac/getApprGroupsRelationList", method = RequestMethod.PUT)
+    public ApprGroupsLoginRelationResponseDTO getApprovalGroupsToLoginRelList(@RequestBody ApprGroupsRequestDTO req) {
+        ApprGroupsLoginRelationResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = approvalGroupService.getApprovalGroupsToLoginRelList(req);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new ApprGroupsLoginRelationResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }

@@ -10,6 +10,10 @@ import com.tiptech.tipqadatamodel.domain.GApprGroupsToLoginRel;
 import java.util.ArrayList;
 import java.util.List;
 import static java.util.Objects.isNull;
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaBuilder.In;
+import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Root;
 import org.codehaus.plexus.util.StringUtils;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
@@ -42,6 +46,36 @@ public class GApprGroupsToLoginRelDAO {
         List<GApprGroupsToLoginRel> recordList = cr.list();
         if ( isNull( recordList ) || recordList.isEmpty() ) {
             return null;
+        }
+        return recordList;
+    }
+    
+    public List<GApprGroupsToLoginRel> getGApprGroupsToLoginRelRecords(String approvalGroup, List<String> buList) {
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<GApprGroupsToLoginRel> criteria = builder.createQuery(GApprGroupsToLoginRel.class);
+        Root<GApprGroupsToLoginRel> root = criteria.from(GApprGroupsToLoginRel.class);
+        if(StringUtils.isNotEmpty(approvalGroup)) {
+            if(approvalGroup.contains("%") || approvalGroup.contains("_")) {
+                criteria.select(root).where(builder.like(root.get("approvalGroup"), approvalGroup));
+            } else {
+                criteria.select(root).where(builder.equal(root.get("approvalGroup"), approvalGroup));
+            }
+        }
+        In<String> inBuList = builder.in(root.get("businessUnit"));
+        if(buList.isEmpty()) {
+            inBuList.value((String)null);
+        } else {
+            for(String bu : buList) {
+                inBuList.value(bu);
+            }
+        }
+        criteria.where(inBuList);
+
+        List<GApprGroupsToLoginRel> recordList = session.createQuery(criteria).getResultList();
+
+        if ( isNull( recordList ) ) {
+            recordList = new ArrayList<>();
         }
         return recordList;
     }
