@@ -1,4 +1,4 @@
-// LINT_TAG 77D29BDB7D10D420DD83D4ED1936D871941A1B06688F4DD5DBE56BE3A5B78041
+// LINT_TAG BAFFC4B4797A9FD9BB1CFEED68062603E608A378376941066DB90BF4A2BCF1E8
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -1189,13 +1189,13 @@ class AppController extends ComponentController {
     getTMMenu(lang) {
         return [{
             "keyId": 1,
-            "menuHeading": "Process",//TODO: need to cahange as lang.Server_Menu_Key_Name
+            "menuHeading": lang.PROCESS,
             "markedFavorite": false,
             "parentID": 0,
             "checkBoxVisible": false
         }, {
             "keyId": 2,
-            "menuHeading": "Reports",//TODO: need to cahange as lang.Server_Menu_Key_Name
+            "menuHeading": lang.REPORTS,
             "markedFavorite": false,
             "parentID": 0,
             "checkBoxVisible": false
@@ -1217,13 +1217,13 @@ class AppController extends ComponentController {
     getSPCMenu(lang) {
         return [{
             "keyId": 1,
-            "menuHeading": "Process",//TODO: need to cahange as lang.Server_Menu_Key_Name
+            "menuHeading": lang.PROCESS,
             "markedFavorite": false,
             "parentID": 0,
             "checkBoxVisible": false
         }, {
             "keyId": 2,
-            "menuHeading": "Reports",//TODO: need to cahange as lang.Server_Menu_Key_Name
+            "menuHeading": lang.REPORTS,
             "markedFavorite": false,
             "parentID": 0,
             "checkBoxVisible": false
@@ -1245,7 +1245,7 @@ class AppController extends ComponentController {
     getSNMenu(lang) {
         return [{
             "keyId": 1,
-            "menuHeading": "Process",//TODO: need to cahange as lang.Server_Menu_Key_Name
+            "menuHeading": lang.PROCESS,
             "markedFavorite": false,
             "parentID": 0,
             "checkBoxVisible": false
@@ -1259,7 +1259,7 @@ class AppController extends ComponentController {
             "checkBoxVisible": true
         }, {
             "keyId": 3,
-            "menuHeading": "Reports",//TODO: need to cahange as lang.Server_Menu_Key_Name
+            "menuHeading": lang.REPORTS,
             "markedFavorite": false,
             "parentID": 0,
             "checkBoxVisible": false
@@ -1285,7 +1285,7 @@ class AppController extends ComponentController {
             "checkBoxVisible": true
         }, {
             "keyId": 7,
-            "menuHeading": "General",//TODO: need to cahange as lang.Server_Menu_Key_Name
+            "menuHeading": lang.GENERAL,
             "markedFavorite": false,
             "parentID": 4,
             "checkBoxVisible": true
@@ -1317,7 +1317,7 @@ class AppController extends ComponentController {
     getSMMenu(lang) {
         return [{
             "keyId": 1,
-            "menuHeading": "Process",//TODO: need to cahange as lang.Server_Menu_Key_Name
+            "menuHeading": lang.PROCESS,
             "markedFavorite": false,
             "parentID": 0,
             "checkBoxVisible": false
@@ -1371,7 +1371,7 @@ class AppController extends ComponentController {
             "checkBoxVisible": true
         }, {
             "keyId": 8,
-            "menuHeading": "Reports",//TODO: need to cahange as lang.Server_Menu_Key_Name
+            "menuHeading": lang.REPORTS,
             "markedFavorite": false,
             "parentID": 1,
             "checkBoxVisible": true
@@ -1429,7 +1429,7 @@ class AppController extends ComponentController {
             "checkBoxVisible": true
         }, {
             "keyId": 16,
-            "menuHeading": "General",//TODO: need to cahange as lang.Server_Menu_Key_Name
+            "menuHeading": lang.GENERAL,
             "markedFavorite": false,
             "parentID": 9,
             "checkBoxVisible": false
@@ -1461,13 +1461,13 @@ class AppController extends ComponentController {
     getNCMenu(lang) {
         return [{
             "keyId": 1,
-            "menuHeading": "Process",//TODO: need to cahange as lang.Server_Menu_Key_Name
+            "menuHeading": lang.PROCESS,
             "markedFavorite": false,
             "parentID": 0,
             "checkBoxVisible": false
         }, {
             "keyId": 2,
-            "menuHeading": "Nonconformance",//TODO: need to cahange as lang.Server_Menu_Key_Name
+            "menuHeading": lang.NONCONFORMANCE,
             "markedFavorite": false,
             "url": "app.nonconformance.nclist",
             "isAMIAccess": true,//TODO: need to update
@@ -1475,7 +1475,7 @@ class AppController extends ComponentController {
             "checkBoxVisible": true
         }, {
             "keyId": 3,
-            "menuHeading": "Reports",//TODO: need to cahange as lang.Server_Menu_Key_Name
+            "menuHeading": lang.REPORTS,
             "markedFavorite": false,
             "parentID": 0,
             "checkBoxVisible": false
@@ -1497,13 +1497,13 @@ class AppController extends ComponentController {
     getIPMenu(lang) {
         return [{
             "keyId": 1,
-            "menuHeading": "Process",//TODO: need to cahange as lang.Server_Menu_Key_Name
+            "menuHeading": lang.PROCESS,
             "markedFavorite": false,
             "parentID": 0,
             "checkBoxVisible": false
         }, {
             "keyId": 2,
-            "menuHeading": "Reports",//TODO: need to cahange as lang.Server_Menu_Key_Name
+            "menuHeading": lang.REPORTS,
             "markedFavorite": false,
             "parentID": 0,
             "checkBoxVisible": false
@@ -1521,13 +1521,13 @@ class AppController extends ComponentController {
             "checkBoxVisible": true
         }, {
             "keyId": 5,
-            "menuHeading": "General",//TODO: need to cahange as lang.Server_Menu_Key_Name
+            "menuHeading": lang.GENERAL,
             "markedFavorite": false,
             "parentID": 3,
             "checkBoxVisible": false
         }, {
             "keyId": 6,
-            "menuHeading": "Commodity to Common Relation",//TODO: need to cahange as lang.Server_Menu_Key_Name
+            "menuHeading": lang.COMMODITY_TO_COMMON_RELATION,
             "markedFavorite": false,
             "url": "app.ipcommoditytocommonrelation.commoditytocommonquery",
             "isAMIAccess": this.userCanViewPage('IPfrmIpCommodityToCriteria121'),
@@ -1567,7 +1567,7 @@ class AppController extends ComponentController {
             "checkBoxVisible": true
         }, {
             "keyId": 11,
-            "menuHeading": "Process to Common Relation",//TODO: need to cahange as lang.Server_Menu_Key_Name
+            "menuHeading": lang.PROCESS_TO_COMMON_RELATION,
             "markedFavorite": false,
             "url": "app.processtocommonrelation.processtocommonquery",
             "isAMIAccess": this.userCanViewPage('IPfrmIpProcessToCrit121'),
@@ -1593,13 +1593,13 @@ class AppController extends ComponentController {
     getGTMenu(lang) {
         return [{
             "keyId": 1,
-            "menuHeading": "Process",//TODO: need to cahange as lang.Server_Menu_Key_Name
+            "menuHeading": lang.PROCESS,
             "markedFavorite": false,
             "parentID": 0,
             "checkBoxVisible": false
         }, {
             "keyId": 2,
-            "menuHeading": "Reports",//TODO: need to cahange as lang.Server_Menu_Key_Name
+            "menuHeading": lang.REPORTS,
             "markedFavorite": false,
             "parentID": 0,
             "checkBoxVisible": false
@@ -1621,13 +1621,13 @@ class AppController extends ComponentController {
     getDMMenu(lang) {
         return [{
             "keyId": 1,
-            "menuHeading": "Process",//TODO: need to cahange as lang.Server_Menu_Key_Name
+            "menuHeading": lang.PROCESS,
             "markedFavorite": false,
             "parentID": 0,
             "checkBoxVisible": false
         }, {
             "keyId": 2,
-            "menuHeading": "Document Management",//TODO: need to cahange as lang.Server_Menu_Key_Name
+            "menuHeading": lang.DOCUMENT_MANAGEMENT,
             "markedFavorite": false,
             "url": "#",//TODO: need to update
             "isAMIAccess": true,//TODO: need to update
@@ -1635,7 +1635,7 @@ class AppController extends ComponentController {
             "checkBoxVisible": true
         }, {
             "keyId": 3,
-            "menuHeading": "Reports",//TODO: need to cahange as lang.Server_Menu_Key_Name
+            "menuHeading": lang.REPORTS,
             "markedFavorite": false,
             "parentID": 0,
             "checkBoxVisible": false
@@ -1653,7 +1653,7 @@ class AppController extends ComponentController {
             "checkBoxVisible": false
         }, {
             "keyId": 6,
-            "menuHeading": "Task Code",//TODO: need to cahange as lang.Server_Menu_Key_Name
+            "menuHeading": lang.TASK_CODE,
             "markedFavorite": false,
             "url": "#",//TODO: need to update
             "isAMIAccess": true,//TODO: need to update
@@ -1661,13 +1661,13 @@ class AppController extends ComponentController {
             "checkBoxVisible": true
         }, {
             "keyId": 7,
-            "menuHeading": "General",//TODO: need to cahange as lang.Server_Menu_Key_Name
+            "menuHeading": lang.GENERAL,
             "markedFavorite": false,
             "parentID": 4,
             "checkBoxVisible": false
         }, {
             "keyId": 8,
-            "menuHeading": "Task Plan Template",//TODO: need to cahange as lang.Server_Menu_Key_Name
+            "menuHeading": lang.TASK_PLAN_TEMPLATE,
             "markedFavorite": false,
             "url": "#",//TODO: need to update
             "isAMIAccess": true,//TODO: need to update
@@ -1685,13 +1685,13 @@ class AppController extends ComponentController {
     getCHMenu(lang) {
         return [{
             "keyId": 1,
-            "menuHeading": "Process",//TODO: need to cahange as lang.Server_Menu_Key_Name
+            "menuHeading": lang.PROCESS,
             "markedFavorite": false,
             "parentID": 0,
             "checkBoxVisible": false
         }, {
             "keyId": 2,
-            "menuHeading": "Reports",//TODO: need to cahange as lang.Server_Menu_Key_Name
+            "menuHeading": lang.REPORTS,
             "markedFavorite": false,
             "parentID": 0,
             "checkBoxVisible": false
@@ -1713,13 +1713,13 @@ class AppController extends ComponentController {
     getCAMenu(lang) {
         return [{
             "keyId": 1,
-            "menuHeading": "Process",//TODO: need to cahange as lang.Server_Menu_Key_Name
+            "menuHeading": lang.PROCESS,
             "markedFavorite": false,
             "parentID": 0,
             "checkBoxVisible": false
         }, {
             "keyId": 2,
-            "menuHeading": "Corrective Action",//TODO: need to cahange as lang.Server_Menu_Key_Name
+            "menuHeading": lang.CORRECTIVE_ACTION,
             "markedFavorite": false,
             "url": "app.correctiveaction.calist",
             "isAMIAccess": true,//TODO: need to update
@@ -1727,7 +1727,7 @@ class AppController extends ComponentController {
             "checkBoxVisible": true
         }, {
             "keyId": 3,
-            "menuHeading": "Reports",//TODO: need to cahange as lang.Server_Menu_Key_Name
+            "menuHeading": lang.REPORTS,
             "markedFavorite": false,
             "parentID": 0,
             "checkBoxVisible": false
@@ -1749,13 +1749,13 @@ class AppController extends ComponentController {
     getAMMenu(lang) {
         return [{
             "keyId": 1,
-            "menuHeading": "Process",//TODO: need to cahange as lang.Server_Menu_Key_Name
+            "menuHeading": lang.PROCESS,
             "markedFavorite": false,
             "parentID": 0,
             "checkBoxVisible": false
         }, {
             "keyId": 2,
-            "menuHeading": "Audit Management",//TODO: need to cahange as lang.Server_Menu_Key_Name
+            "menuHeading": lang.AUDIT_MANAGEMENT,
             "markedFavorite": false,
             "url": "app.auditprocess.auditlist",
             "isAMIAccess": this.userCanViewPage('AMfrmAMAudit384'),
@@ -1763,7 +1763,7 @@ class AppController extends ComponentController {
             "checkBoxVisible": true
         }, {
             "keyId": 3,
-            "menuHeading": "Reports",//TODO: need to cahange as lang.Server_Menu_Key_Name
+            "menuHeading": lang.REPORTS,
             "markedFavorite": false,
             "parentID": 0,
             "checkBoxVisible": false
@@ -1784,13 +1784,13 @@ class AppController extends ComponentController {
     getACMenu(lang) {
         return [{
             "keyId": 1,
-            "menuHeading": "Process",//TODO: need to cahange as lang.Server_Menu_Key_Name
+            "menuHeading": lang.PROCESS,
             "markedFavorite": false,
             "parentID": 0,
             "checkBoxVisible": false
         }, {
             "keyId": 2,
-            "menuHeading": "Reports",//TODO: need to cahange as lang.Server_Menu_Key_Name
+            "menuHeading": lang.REPORTS,
             "markedFavorite": false,
             "parentID": 0,
             "checkBoxVisible": false
@@ -1922,10 +1922,10 @@ class AppController extends ComponentController {
     getShopFloorExecution(lang) {
         let megaMenu = {
             "megaMenu": {
-                "heading": "Shop Floor Execution",//TODO: need to cahange as lang.Server_Menu_Key_Name
+                "heading": lang.SHOP_FLOOR_EXECUTION,
                 "menuItem": [
                     {
-                        "menuName": "Process",//TODO: need to cahange as lang.Server_Menu_Key_Name
+                        "menuName": lang.PROCESS,
                         "ul": [
                             {
                                 "li": [
@@ -1950,7 +1950,7 @@ class AppController extends ComponentController {
                         ]
                     },
                     {
-                        "menuName": "Reports"//TODO: need to cahange as lang.Server_Menu_Key_Name
+                        "menuName": lang.REPORTS
                     },
                     {
                         "menuName": lang.ADMINISTRATION,
@@ -1973,7 +1973,7 @@ class AppController extends ComponentController {
                                 ]
                             },
                             {
-                                "name": "General",//TODO: need to cahange as lang.Server_Menu_Key_Name
+                                "name": lang.GENERAL,
                                 "li": [
                                     {
                                         "isVisible": this.userCanViewPage('SFEfrmGRouting827'),
@@ -1982,7 +1982,7 @@ class AppController extends ComponentController {
                                     },
                                     {
                                         "isVisible": this.userCanViewPage('SFEfrmIpCommodityToCriteria827'),
-                                        "name": "Commodity to Common Relation",//TODO: need to cahange as lang.Server_Menu_Key_Name
+                                        "name": lang.COMMODITY_TO_COMMON_RELATION,
                                         "url": "app.ipcommoditytocommonrelation.commoditytocommonquery",
                                         "accessType": this.userData.menuAccessMap["SFEfrmIpCommodityToCriteria827"] ? this.userData.menuAccessMap["SFEfrmIpCommodityToCriteria827"].accessType : "N"
                                     },
@@ -2011,7 +2011,7 @@ class AppController extends ComponentController {
                                     },
                                     {
                                         "isVisible": this.userCanViewPage('SFEfrmIpProcessToCrit827'),
-                                        "name": "Process to Common Relation",//TODO: need to cahange as lang.Server_Menu_Key_Name
+                                        "name": lang.PROCESS_TO_COMMON_RELATION,
                                         "url": "app.processtocommonrelation.processtocommonquery",
                                         "accessType": this.userData.menuAccessMap["SFEfrmIpProcessToCrit827"] ? this.userData.menuAccessMap["SFEfrmIpProcessToCrit827"].accessType : "N"
                                     },
@@ -2024,30 +2024,13 @@ class AppController extends ComponentController {
                                     },
                                     {
                                         "isVisible": this.userCanViewPage('SFEtsWOPriority834'),
-                                        "name": "Work Order",//TODO: need to cahange as lang.Server_Menu_Key_Name
+                                        "name": lang.WORK_ORDER,
                                         "url": "app.masterdata.mdworkorder.woquery"
                                     }
                                 ]
                             }
                         ]
                     },
-                    // {
-                    //     "menuName": lang.SET_UP,
-                    //     "ul": [
-                    //         {
-                    //             "li": [
-
-
-                    //                 //{
-                    //                     //"isVisible": this.userCanViewPage('SFEfrmGWorkOrders822'),
-                    //                     //"name": "Work Order",//TODO: need to cahange as lang.Server_Menu_Key_Name
-                    //                     //"url": "#"//TODO: need to update
-                    //                 //}
-
-                    //             ]
-                    //         }
-                    //     ]
-                    // }
                 ]
             }
         };
@@ -2059,10 +2042,10 @@ class AppController extends ComponentController {
 
         let megaMenu = {
             "megaMenu": {
-                "heading": "Configuration Management",//TODO: need to cahange as lang.Server_Menu_Key_Name
+                "heading": lang.CONFIGURATION_MANAGEMENT,
                 "menuItem": [
                     {
-                        "menuName": "Process",//TODO: need to cahange as lang.Server_Menu_Key_Name
+                        "menuName": lang.PROCESS,
                         "ul": [
                             {
                                 "li": [
@@ -2076,7 +2059,7 @@ class AppController extends ComponentController {
                         ]
                     },
                     {
-                        "menuName": "Reports"//TODO: need to cahange as lang.Server_Menu_Key_Name
+                        "menuName": lang.REPORTS
                     },
                     {
                         "menuName": lang.ADMINISTRATION,
@@ -2094,7 +2077,7 @@ class AppController extends ComponentController {
                                 ]
                             },
                             {
-                                "name": "General"//TODO: need to cahange as lang.Server_Menu_Key_Name
+                                "name": lang.GENERAL
                             }
                         ]
                     },
@@ -2159,13 +2142,13 @@ class AppController extends ComponentController {
     getInProcessInspection(lang) {
         let megaMenu = {
             "megaMenu": {
-                "heading": "In-Process Inspection",//TODO: need to cahange as lang.Server_Menu_Key_Name
+                "heading": lang.INPROCESS_INSPECTION,
                 "menuItem": [
                     {
-                        "menuName": "Process"//TODO: need to cahange as lang.Server_Menu_Key_Name
+                        "menuName": lang.PROCESS
                     },
                     {
-                        "menuName": "Reports"//TODO: need to cahange as lang.Server_Menu_Key_Name
+                        "menuName": lang.REPORTS
                     },
                     {
                         "menuName": lang.ADMINISTRATION,
@@ -2176,12 +2159,12 @@ class AppController extends ComponentController {
                                 ]
                             },
                             {
-                                "name": "General",//TODO: need to cahange as lang.Server_Menu_Key_Name
+                                "name": lang.GENERAL,
 
                                 "li": [
                                     {
                                         "isVisible": this.userCanViewPage('IPfrmIpCommodityToCriteria121'),
-                                        "name": "Commodity to Common Relation",//TODO: need to cahange as lang.Server_Menu_Key_Name
+                                        "name": lang.COMMODITY_TO_COMMON_RELATION,
                                         "url": "app.ipcommoditytocommonrelation.commoditytocommonquery",
                                         "accessType": this.userData.menuAccessMap["IPfrmIpCommodityToCriteria121"] ? this.userData.menuAccessMap["IPfrmIpCommodityToCriteria121"].accessType : "N"
                                     },
@@ -2211,7 +2194,7 @@ class AppController extends ComponentController {
                                     },
                                     {
                                         "isVisible": this.userCanViewPage('IPfrmIpProcessToCrit121'),
-                                        "name": "Process to Common Relation",//TODO: need to cahange as lang.Server_Menu_Key_Name
+                                        "name": lang.PROCESS_TO_COMMON_RELATION,
                                         "url": "app.processtocommonrelation.processtocommonquery",
                                         "accessType": this.userData.menuAccessMap["IPfrmIpProcessToCrit121"] ? this.userData.menuAccessMap["IPfrmIpProcessToCrit121"].accessType : "N"
                                     },
@@ -2237,16 +2220,16 @@ class AppController extends ComponentController {
     getDocumentManagement(lang) {
         let megaMenu = {
             "megaMenu": {
-                "heading": "Document Management",//TODO: need to cahange as lang.Server_Menu_Key_Name
+                "heading": lang.DOCUMENT_MANAGEMENT,
                 "menuItem": [
                     {
-                        "menuName": "Process",//TODO: need to cahange as lang.Server_Menu_Key_Name
+                        "menuName": lang.PROCESS,
                         "ul": [
                             {
                                 "li": [
                                     {
                                         "isVisible": true,//TODO: need to update
-                                        "name": "Document Management",//TODO: need to cahange as lang.Server_Menu_Key_Name
+                                        "name": lang.DOCUMENT_MANAGEMENT,
                                         "url": "#"//TODO: need to update
                                     }
                                 ]
@@ -2254,7 +2237,7 @@ class AppController extends ComponentController {
                         ]
                     },
                     {
-                        "menuName": "Reports"//TODO: need to cahange as lang.Server_Menu_Key_Name
+                        "menuName": lang.REPORTS
                     },
                     {
                         "menuName": lang.ADMINISTRATION,
@@ -2264,17 +2247,17 @@ class AppController extends ComponentController {
                                 "li": [
                                     {
                                         "isVisible": true,//TODO: need to update
-                                        "name": "Task Code",//TODO: need to cahange as lang.Server_Menu_Key_Name
+                                        "name": lang.TASK_CODE,
                                         "url": "#"//TODO: need to update
                                     }
                                 ]
                             },
                             {
-                                "name": "General",//TODO: need to cahange as lang.Server_Menu_Key_Name
+                                "name": lang.GENERAL,
                                 "li": [
                                     {
                                         "isVisible": true,//TODO: need to update
-                                        "name": "Task Plan Template",//TODO: need to cahange as lang.Server_Menu_Key_Name
+                                        "name": lang.TASK_PLAN_TEMPLATE,
                                         "url": "#"//TODO: need to update
                                     }
                                 ]
@@ -2293,13 +2276,13 @@ class AppController extends ComponentController {
     getStatisticalProcessControl(lang) {
         let megaMenu = {
             "megaMenu": {
-                "heading": "Statistical Process Control",//TODO: need to cahange as lang.Server_Menu_Key_Name
+                "heading": lang.STATISTICAL_PROCESS_CONTROL,
                 "menuItem": [
                     {
-                        "menuName": "Process"//TODO: need to cahange as lang.Server_Menu_Key_Name
+                        "menuName": lang.PROCESS
                     },
                     {
-                        "menuName": "Reports"//TODO: need to cahange as lang.Server_Menu_Key_Name
+                        "menuName": lang.REPORTS
                     },
                     {
                         "menuName": lang.ADMINISTRATION,
@@ -2311,7 +2294,7 @@ class AppController extends ComponentController {
                                 ]
                             },
                             {
-                                "name": "General"
+                                "name": lang.GENERAL
                             }
                         ]
                     },
@@ -2327,13 +2310,13 @@ class AppController extends ComponentController {
     getTrainingManagement(lang) {
         let megaMenu = {
             "megaMenu": {
-                "heading": "Training Management",//TODO: need to cahange as lang.Server_Menu_Key_Name
+                "heading": lang.TRAINING_MANAGEMENT,
                 "menuItem": [
                     {
-                        "menuName": "Process"//TODO: need to cahange as lang.Server_Menu_Key_Name
+                        "menuName": lang.PROCESS
                     },
                     {
-                        "menuName": "Reports"//TODO: need to cahange as lang.Server_Menu_Key_Name
+                        "menuName": lang.REPORTS
                     },
                     {
                         "menuName": lang.ADMINISTRATION
@@ -2350,10 +2333,10 @@ class AppController extends ComponentController {
     getSupplierManagement(lang) {
         let megaMenu = {
             "megaMenu": {
-                "heading": "Supplier Management",//TODO: need to cahange as lang.Server_Menu_Key_Name
+                "heading": lang.SUPPLIER_MANAGEMENT,
                 "menuItem": [
                     {
-                        "menuName": "Process",//TODO: need to cahange as lang.Server_Menu_Key_Name
+                        "menuName": lang.PROCESS,
                         "ul": [
                             {
                                 "li": [
@@ -2392,7 +2375,7 @@ class AppController extends ComponentController {
                         ]
                     },
                     {
-                        "menuName": "Reports"//TODO: need to cahange as lang.Server_Menu_Key_Name
+                        "menuName": lang.REPORTS
                     },
                     {
                         "menuName": lang.ADMINISTRATION,
@@ -2429,7 +2412,7 @@ class AppController extends ComponentController {
                                 ]
                             },
                             {
-                                "name": "General"//TODO: need to cahange as lang.Server_Menu_Key_Name
+                                "name": lang.GENERAL
                             }
                         ]
                     },
@@ -2532,7 +2515,7 @@ class AppController extends ComponentController {
                                 ]
                             },
                             {
-                                "name": "General", //TODO: need to cahange as lang.Server_Menu_Key_Name
+                                "name": lang.GENERAL,
                                 "li": [
                                     {
                                         "isVisible": this.userCanViewPage('NCfrmFactoryToDispCmnts199'),
@@ -2598,16 +2581,16 @@ class AppController extends ComponentController {
     getCorrectiveAction(lang) {
         let megaMenu = {
             "megaMenu": {
-                "heading": "Corrective Action",//TODO: need to cahange as lang.Server_Menu_Key_Name
+                "heading": lang.CORRECTIVE_ACTION,
                 "menuItem": [
                     {
-                        "menuName": "Process",//TODO: need to cahange as lang.Server_Menu_Key_Name
+                        "menuName": lang.PROCESS,
                         "ul": [
                             {
                                 "li": [
                                     {
                                         "isVisible": true,//TODO: need to update
-                                        "name": "Corrective Action",//TODO: need to cahange as lang.Server_Menu_Key_Name
+                                        "name": lang.CORRECTIVE_ACTION,
                                         "url": "app.correctiveaction.calist"
                                     }
                                 ]
@@ -2615,7 +2598,7 @@ class AppController extends ComponentController {
                         ]
                     },
                     {
-                        "menuName": "Reports"//TODO: need to cahange as lang.Server_Menu_Key_Name
+                        "menuName": lang.REPORTS
                     },
                     {
                         "menuName": lang.ADMINISTRATION,
@@ -2626,7 +2609,7 @@ class AppController extends ComponentController {
                                 ]
                             },
                             {
-                                "name": "General"
+                                "name": lang.GENERAL
                             }
                         ]
                     },
@@ -2642,13 +2625,13 @@ class AppController extends ComponentController {
     getGageTool(lang) {
         let megaMenu = {
             "megaMenu": {
-                "heading": "Gage & Tool",//TODO: need to cahange as lang.Server_Menu_Key_Name
+                "heading": lang.GAGE_AND_TOOL_MANAGEMENT,
                 "menuItem": [
                     {
-                        "menuName": "Process"//TODO: need to cahange as lang.Server_Menu_Key_Name
+                        "menuName": lang.PROCESS
                     },
                     {
-                        "menuName": "Reports"//TODO: need to cahange as lang.Server_Menu_Key_Name
+                        "menuName": lang.REPORTS
                     },
                     {
                         "menuName": lang.ADMINISTRATION,
@@ -2673,10 +2656,10 @@ class AppController extends ComponentController {
     getAccessControl(lang) {
         let megaMenu = {
             "megaMenu": {
-                "heading": "Access Control",//TODO: need to cahange as lang.Server_Menu_Key_Name
+                "heading": lang.ACCESS_CONTROL,
                 "menuItem": [
                     {
-                        "menuName": "Process",//TODO: need to cahange as lang.Server_Menu_Key_Name
+                        "menuName": lang.PROCESS,
                         "ul": [
                             {
                                 "li": [
@@ -2696,13 +2679,13 @@ class AppController extends ComponentController {
                         ]
                     },
                     {
-                        "menuName": "Reports" //TODO: need to cahange as lang.Server_Menu_Key_Name
+                        "menuName": lang.REPORTS
                     },
                     {
                         "menuName": lang.ADMINISTRATION,
                         "ul": [
                             {
-                            "name": "General",
+                            "name": lang.GENERAL,
                             "li": [{
                                 "name": "Record Lock",
                                 "url": "app.codemaintenance.recordlock.recordlockquery",
@@ -2774,13 +2757,13 @@ class AppController extends ComponentController {
     getComplaintHandling(lang) {
         let megaMenu = {
             "megaMenu": {
-                "heading": "Complaint Handling",//TODO: need to cahange as lang.Server_Menu_Key_Name
+                "heading": lang.COMPLAINT_HANDLING,
                 "menuItem": [
                     {
-                        "menuName": "Process"//TODO: need to cahange as lang.Server_Menu_Key_Name
+                        "menuName": lang.PROCESS
                     },
                     {
-                        "menuName": "Reports"//TODO: need to cahange as lang.Server_Menu_Key_Name
+                        "menuName": lang.REPORTS
                     },
                     {
                         "menuName": lang.ADMINISTRATION,
@@ -2791,7 +2774,7 @@ class AppController extends ComponentController {
                                 ]
                             },
                             {
-                                "name": "General"
+                                "name": lang.GENERAL
                             }
                         ]
                     },
@@ -2807,16 +2790,16 @@ class AppController extends ComponentController {
     getAuditManagement(lang) {
         let megaMenu = {
             "megaMenu": {
-                "heading": "Audit Management",//TODO: need to cahange as lang.Server_Menu_Key_Name
+                "heading": lang.AUDIT_MANAGEMENT,
                 "menuItem": [
                     {
-                        "menuName": "Process",//TODO: need to cahange as lang.Server_Menu_Key_Name
+                        "menuName": lang.PROCESS,
                         "ul": [
                             {
                                 "li": [
                                     {
                                         "isVisible": this.userCanViewPage('AMfrmAMAudit384'),
-                                        "name": "Audit Management",//TODO: need to cahange as lang.Server_Menu_Key_Name
+                                        "name": lang.AUDIT_MANAGEMENT,
                                         "url": "app.auditprocess.auditlist"
                                     }
                                 ]
@@ -2824,7 +2807,7 @@ class AppController extends ComponentController {
                         ]
                     },
                     {
-                        "menuName": "Reports"//TODO: need to cahange as lang.Server_Menu_Key_Name
+                        "menuName": lang.REPORTS
                     },
                     {
                         "menuName": lang.ADMINISTRATION,
@@ -2848,7 +2831,7 @@ class AppController extends ComponentController {
     getMasterDataManagement(lang) {
         let megaMenu = {
             "megaMenu": {
-                "heading": "Master Data Management",//TODO: need to cahange as lang.Server_Menu_Key_Name
+                "heading": lang.MASTER_DATA,
                 "menuItem": [
                     {
                         "menuName": lang.CODE_MAINTENANCE,
@@ -2942,7 +2925,7 @@ class AppController extends ComponentController {
                         ]
                     },
                     {
-                        "menuName": "General", //TODO: need to cahange as lang.Server_Menu_Key_Name
+                        "menuName": lang.GENERAL,
                         "ul": [
                             {
                                 "li": [
@@ -3011,7 +2994,7 @@ class AppController extends ComponentController {
                         ]
                     },
                     {
-                        "menuName": "Master Data",//TODO: need to cahange as lang.Server_Menu_Key_Name
+                        "menuName": lang.MASTER_DATA,
                         "ul": [
                             {
                                 "li": [
