@@ -4,11 +4,13 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.AcIdSecgrpRel;
 import com.tiptech.tipqadatamodel.domain.AcIds;
 import com.tiptech.tipqadatamodel.domain.AcIdsBum;
+import com.tiptech.tipqadatamodel.domain.AcIdsBumAudit;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GtType;
 import com.tiptech.tipqadatamodel.dto.MasterBUDTO;
 import com.tiptech.tipqadatamodel.dto.ChildBUDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import java.sql.SQLException;
 import java.util.ArrayList;
@@ -24,6 +26,7 @@ import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
 import org.hibernate.criterion.Restrictions;
 import org.hibernate.query.NativeQuery;
+import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -105,9 +108,9 @@ public class BusinessUnitDAO extends BaseDAO {
         
         sql.append("select BUSINESS_UNIT \n");
         sql.append("from G_BUSINESS_UNIT \n");
-        sql.append("where (R_STATUS = 'A') \n");
+        sql.append("where (R_STATUS = A) \n");
         sql.append("and (PARENT_BU  = :businessUnit) \n");
-        sql.append("and (BUSINESS_UNIT in (select business_unit from AC_IDS_BUM where LOGINID = :login and ALLOW_BU_ACCESS = 'T') \n ");
+        sql.append("and (BUSINESS_UNIT in (select business_unit from AC_IDS_BUM where LOGINID = :login and ALLOW_BU_ACCESS = T) \n ");
         sql.append("or  BUSINESS_UNIT in (select business_unit from ");
         sql.append(pwadmin);
         sql.append(" where SECURITY_GROUP in (:secGroup)) ) \n");
@@ -157,7 +160,7 @@ public class BusinessUnitDAO extends BaseDAO {
         sql.append( "SELECT BUSINESS_UNIT \n" );
         sql.append( "FROM AC_IDS_BUM \n" );
         sql.append( "WHERE LOGINID = :log \n");
-        sql.append( "AND ALLOW_BU_ACCESS = 'T' \n");
+        sql.append( "AND ALLOW_BU_ACCESS = T \n");
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("log", loginId);
         List<Object[]> queryResult = query.list();
@@ -181,7 +184,7 @@ public class BusinessUnitDAO extends BaseDAO {
 //                    "FROM  G_BUSINESS_UNIT \n" +
 //                    "WHERE BUSINESS_UNIT = B.BUSINESS_UNIT) \n" +
 //                    "AND  A.LOGINID = :loginId \n" +
-//                    "and B.R_STATUS = 'A'");
+//                    "and B.R_STATUS = A");
 //        
         sql.append("SELECT A.BUSINESS_UNIT, B.BU_IS_MASTER_BU, B.PARENT_BU, B.BUSINESS_UNIT_DESC \n" +
                     "FROM AC_IDS_BUM A \n" +
@@ -193,7 +196,7 @@ public class BusinessUnitDAO extends BaseDAO {
                     "    WHERE BUSINESS_UNIT = B.BUSINESS_UNIT \n" +
                     "  ) \n" +
                     "WHERE A.LOGINID  = :loginId \n" +
-                    "AND B.R_STATUS = 'A'");
+                    "AND B.R_STATUS = A");
         
         SQLQuery query = session.createSQLQuery(sql.toString());
         query.setParameter("loginId", loginId);
@@ -250,12 +253,12 @@ public class BusinessUnitDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sql = new StringBuilder(2048);
         String selectSql = "select BUSINESS_UNIT from G_BUSINESS_UNIT ";
-        String whereSql = "where (R_STATUS = 'A') ";
+        String whereSql = "where (R_STATUS = A) ";
 
         sql.append(selectSql);
         sql.append(whereSql);
         sql.append("  and (BUSINESS_UNIT = :businessUnit) ");
-        sql.append("  and ((PARENT_BU is null) or (PARENT_BU = '') or (PARENT_BU <> BUSINESS_UNIT)) ");
+        sql.append("  and ((PARENT_BU is null) or (PARENT_BU = ) or (PARENT_BU <> BUSINESS_UNIT)) ");
         sql.append("union ");
         sql.append(selectSql);
         sql.append(whereSql);
@@ -276,7 +279,7 @@ public class BusinessUnitDAO extends BaseDAO {
                     "                   FROM G_BUSINESS_UNIT\n" +
                     "                  WHERE     BUSINESS_UNIT = BU.BUSINESS_UNIT\n" +
                     "                        AND (R_STATUS = BU.R_STATUS)))\n" +
-                    "       AND (R_STATUS = 'A')");          
+                    "       AND (R_STATUS = A)");          
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.addEntity(GBusinessUnit.class);
@@ -284,7 +287,7 @@ public class BusinessUnitDAO extends BaseDAO {
         return result;
     }
     
-    public boolean saveOrUpdateBusinessUnit(GBusinessUnit businessUnitObj, GBusinessUnit businessUnitObjOld, boolean isNew) throws Exception {
+    public boolean updateBusinessUnit(GBusinessUnit businessUnitObj, GBusinessUnit businessUnitObjOld) throws Exception {
         Transaction tx = null;
         Session session = sessionFactory.openSession();
         Boolean success = false;
@@ -293,16 +296,19 @@ public class BusinessUnitDAO extends BaseDAO {
            tx.setTimeout(1000);
 
            session.save(businessUnitObj);
-           if(!isNew){
-               session.update(businessUnitObjOld);
-           }
+           session.update(businessUnitObjOld);
+           
            AcIdsBum acIdsBum = getAcIdsBumByBusinessUnitAndLoginId(businessUnitObj.getBusinessUnit(), businessUnitObj.getAdministrator(), businessUnitObj.getRevisedBy());
+           AcIdsBumAudit acIdsBumAudit = new AcIdsBumAudit();
            if(acIdsBum.getRevision() == 1){
                session.save(acIdsBum);
+               
            }
            else{
                session.update(acIdsBum);
            }
+           BeanUtils.copyProperties(acIdsBum, acIdsBumAudit);
+           session.save(acIdsBumAudit);
            
            AcIdSecgrpRel acIdSecgrpRel = securityDAO.getAcIdSecgrpRel(businessUnitObj.getBusinessUnit(), businessUnitObj.getAdministrator());
            if(isNull(acIdSecgrpRel)){
