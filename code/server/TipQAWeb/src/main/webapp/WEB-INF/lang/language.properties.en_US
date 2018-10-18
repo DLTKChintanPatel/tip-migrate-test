@@ -5717,3 +5717,4 @@ CONTACT = Contact
 HOST_CONTACT_ID = Host Contact ID
 BUSINESS_UNITS = Business Units
 RESTRICT_SUPPLIER = Restrict Supplier
+SECURITY_ACCESS_TO_MD = Security Access To MD
