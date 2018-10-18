@@ -32,6 +32,17 @@ public class GSampleLevels implements java.io.Serializable {
         this.tipDefault = tipDefault;
     }
 
+    public GSampleLevels(long GSampleLevelsPk, String inspectionLevel, String inspLevelName, String businessUnit, String tipDefault, String planCode) {
+        this.GSampleLevelsPk = GSampleLevelsPk;
+        this.inspectionLevel = inspectionLevel;
+        this.inspLevelName = inspLevelName;
+        this.businessUnit = businessUnit;
+        this.tipDefault = tipDefault;
+        this.planCode = planCode;
+    }
+    
+    
+
     public long getGSampleLevelsPk () {
         return this.GSampleLevelsPk;
     }

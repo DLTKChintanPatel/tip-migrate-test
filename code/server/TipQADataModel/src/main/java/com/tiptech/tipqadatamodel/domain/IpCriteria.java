@@ -309,6 +309,48 @@ public class IpCriteria implements java.io.Serializable, IpCriteriaIntfc {
         this.isCompletedByModified = isCompletedByModified;
     }
 
+    public IpCriteria(long ipCriteriaPk, long critSn, String operationCode, String partNumber, String partRevision, String critCode, Long critRev, String critDesc, String measurementReq, Date critDate, String whoModified, String planCode, String processCode, String periodType, String firstarticle, String lotByLot, String rework, Long displayOrder, Long percentQty, Long instMtsn, String engineering, long attachmentGrp, String businessUnit, String accountability, String critStatus, long attachmentGrpTemplate, String measurementType, String toleranceType, String preloadQtyType, long attachmentGrpViewable, String toolNumbersRequired, Long minimumNumberToolsRequired, String allowAttributeSpecs, String requireRevision, Long reviewCommentsMtsn, String isReviewTextRevised, String prvntIfPriorCritIncmp) {
+        this.ipCriteriaPk = ipCriteriaPk;
+        this.critSn = critSn;
+        this.operationCode = operationCode;
+        this.partNumber = partNumber;
+        this.partRevision = partRevision;
+        this.critCode = critCode;
+        this.critRev = critRev;
+        this.critDesc = critDesc;
+        this.measurementReq = measurementReq;
+        this.critDate = critDate;
+        this.whoModified = whoModified;
+        this.planCode = planCode;
+        this.firstarticle = firstarticle;
+        this.lotByLot = lotByLot;
+        this.rework = rework;
+        this.displayOrder = displayOrder;
+        this.percentQty = percentQty;
+        this.instMtsn = instMtsn;
+        this.engineering = engineering;
+        this.attachmentGrp = attachmentGrp;
+        this.businessUnit = businessUnit;
+        this.processCode = processCode;
+        this.periodType = periodType;
+        this.accountability = accountability;
+        this.critStatus = critStatus;
+        this.attachmentGrpTemplate = attachmentGrpTemplate;
+        this.measurementType = measurementType;
+        this.toleranceType = toleranceType;
+        this.preloadQtyType = preloadQtyType;
+        this.attachmentGrpViewable = attachmentGrpViewable;
+        this.toolNumbersRequired = toolNumbersRequired;
+        this.minimumNumberToolsRequired = minimumNumberToolsRequired;
+        this.allowAttributeSpecs = allowAttributeSpecs;
+        this.requireRevision = requireRevision;
+        this.reviewCommentsMtsn = reviewCommentsMtsn;
+        this.isReviewTextRevised = isReviewTextRevised;
+        this.prvntIfPriorCritIncmp = prvntIfPriorCritIncmp;
+    }
+    
+    
+
     public long getIpCriteriaPk() {
         return this.ipCriteriaPk;
     }
