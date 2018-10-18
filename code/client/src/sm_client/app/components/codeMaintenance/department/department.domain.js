@@ -1,4 +1,4 @@
-// LINT_TAG E15855F5825D818F2AF1421A364872402C35BC0F42BF0D316D9C15697769C08D
+// LINT_TAG 57AAC59475539F28C06D503C02A38A5948A39EBE11647DFE5B80EF83A575BC3C
 'use strict';
 import $log from 'hlog';
 
@@ -14,6 +14,7 @@ class DepartmentDomain {
         this.newRecord = false;
         this.saveDataDisable = true;
         this.originalGridData = [];
+        this.currentDepartmentGridResults = [];
     }
 
     clear () {
@@ -22,7 +23,7 @@ class DepartmentDomain {
 
     dumpToLog () {
         $log.info( 'departmentDomain ', AP.get( this ) );
-    }   
+    }
 
     static factory () {
         return new DepartmentDomain();
