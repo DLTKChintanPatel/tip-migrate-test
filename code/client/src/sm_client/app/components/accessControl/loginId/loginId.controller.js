@@ -1,4 +1,4 @@
-// LINT_TAG B8A5C531C7420618540D980BEC1946423912F037D06FBA9D04D2A2E90AAB8116
+// LINT_TAG 94E72AC40222BCBBEE22736C58864B649BA7974E419F8538608A6D64D10D15B5
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../components.controller';
@@ -88,14 +88,14 @@ class LoginIdController extends ComponentController {
             let params = {
                 moduleType: 'AC',
                 rStatus: 'A',
-                //As we are saving digital signature attachment grp id in AC_IDS 
+                //As we are saving digital signature attachment grp id in AC_IDS
                 //table so we need to use default business unit to fetch image
                 businessUnit: self.domain.currentSelectedLoginIdDetail.dfltBusinessUnit,
                 atSn: 0,
                 atRev: 0,
                 attachmentGrp: self.domain.currentSelectedLoginIdDetail.attachmentGrpSignature
             }
-    
+
             self.dataService.getAdhocAttachment(params).then(result => {
                 if(result.data.attachment) {
                     self.domain.digitalSignatureImageSrc = result.data.attachment;
@@ -345,6 +345,12 @@ class LoginIdController extends ComponentController {
         self.domain.loginIdGridData.push(self.domain.currentSelectedLoginIdRecord);
         self.domain.currentLoginIdGridResults.push(self.domain.currentSelectedLoginIdRecord);
         self.domain.currentRecordIndex = self.domain.loginIdGridData.length - 1;
+    }
+
+    deleteData() {
+        this.warningYesNoMessage = this.vari[0].DELETE_RECORD_QUESTION;
+        angular.element("#loginIdYesNoWarningModal").modal("show");
+        this.softWarningMessageClickYes = this.deleteLoginId.bind(this);
     }
 
     deleteLoginId() {
