@@ -8,23 +8,28 @@ package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.GApprGroupsToLoginRelDAO;
+import com.tiptech.tipqadatamodel.dao.GApprovalGroupsDAO;
 import com.tiptech.tipqadatamodel.dao.GSetupDAO;
 import com.tiptech.tipqadatamodel.dao.UserDAO;
 import com.tiptech.tipqadatamodel.domain.AcIdSecgrpRel;
 import com.tiptech.tipqadatamodel.domain.AcIds;
+import com.tiptech.tipqadatamodel.domain.GApprGroups;
 import com.tiptech.tipqadatamodel.domain.GApprGroupsToLoginRel;
 import com.tiptech.tipqadatamodel.domain.GSecToApprGrp;
 import com.tiptech.tipqadatamodel.domain.GSetup;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqaservices.dto.ApprGroupsListResponseDTO;
+import com.tiptech.tipqaservices.dto.ApprGroupsLoginRelationResponseDTO;
+import com.tiptech.tipqaservices.dto.ApprGroupsRequestDTO;
 import com.tiptech.tipqaservices.dto.ValidateApprovedGrpRequestDTO;
 import com.tiptech.tipqaservices.dto.ValidateApprovedGrpResponseDTO;
-import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import org.apache.maven.shared.utils.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
@@ -37,20 +42,24 @@ public class ApprovalGroupService {
     private BusinessUnitDAO businessUnitDAO;
 
     @Autowired
+    private BusinessUnitService businessUnitService;
+
+    @Autowired
+    private GApprovalGroupsDAO gApprovalGroupsDAO;
+    
+    @Autowired
+    private GApprGroupsToLoginRelDAO gApprGroupsToLoginRelDAO;
+    
+    @Autowired
     private GSetupDAO gSetupDAO;
 
     @Autowired
     private UserDAO userDAO;
 
     @Autowired
-    private BusinessUnitService businessUnitService;
-
-    @Autowired
     private UserService userService;
 
-    @Autowired
-    private GApprGroupsToLoginRelDAO gApprGroupsToLoginRelDAO;
-
+    
     public ValidateApprovedGrpResponseDTO validateApprovedGrp ( ValidateApprovedGrpRequestDTO req ) throws Throwable {
         ValidateApprovedGrpResponseDTO response = new ValidateApprovedGrpResponseDTO();
 
@@ -293,6 +302,34 @@ public class ApprovalGroupService {
         for ( GApprGroupsToLoginRel rec : tempList ) {
             response.add( rec.getLoginid() );
         }
+
+        return response;
+    }
+    
+    public ApprGroupsListResponseDTO getApprovalGroupsList(ApprGroupsRequestDTO req) {
+        ApprGroupsListResponseDTO response = new ApprGroupsListResponseDTO();
+
+        List<String> buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        String rstat = req.getRStatus();
+        if(StringUtils.isEmpty(rstat)) {
+            rstat = "A";
+        }
+
+        List<GApprGroups> result = gApprovalGroupsDAO.getGApprGroupList(req.getApprovalGroup(), req.getGroupName(), req.getForceLoginidUse(), req.getSendReminderEMail(), buList, rstat);
+
+        response.setGroupList(result);
+
+        return response;
+    }
+
+    public ApprGroupsLoginRelationResponseDTO getApprovalGroupsToLoginRelList(ApprGroupsRequestDTO req) {
+        ApprGroupsLoginRelationResponseDTO response = new ApprGroupsLoginRelationResponseDTO();
+
+        List<String> buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+
+        List<GApprGroupsToLoginRel> result = gApprGroupsToLoginRelDAO.getGApprGroupsToLoginRelRecords(req.getApprovalGroup(), buList);
+
+        response.setRelations(result);
 
         return response;
     }
