@@ -1,3 +1,4 @@
+// LINT_TAG 976FEFD886C6544A3CA61B7751FF5B6B82B62E7C0E3CE45777E493025B75CBE4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -26,6 +27,7 @@ import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Set;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -113,7 +115,7 @@ public class PurchasingDetailDAO extends BaseDAO {
         }
         Map<String, Set<String>> supplierSiteCodeMap = request.getSupplierSiteCodeMap();
         List<String> supList = request.getSupplier();
-        if(!supplierSiteCodeMap.isEmpty()){
+        if(!Objects.isNull(supplierSiteCodeMap) && !supplierSiteCodeMap.isEmpty()){
             Set<String> suppliers = supplierSiteCodeMap.keySet();
             
             if(suppliers.size() > 0){
@@ -301,7 +303,7 @@ public class PurchasingDetailDAO extends BaseDAO {
             query.setParameter("supplierPartNumber", request.getSupplierPartNumber());
         }
         
-        if(!supplierSiteCodeMap.isEmpty()){
+        if(!Objects.isNull(supplierSiteCodeMap) && !supplierSiteCodeMap.isEmpty()){
             if ( supList != null && supList.size() > 0 ) {
                 if ( supList.size() == 1 && (supList.get(0).contains("%") || supList.get(0).contains("_")) ) {
                     query.setParameter("supplier", supList.get(0)); 

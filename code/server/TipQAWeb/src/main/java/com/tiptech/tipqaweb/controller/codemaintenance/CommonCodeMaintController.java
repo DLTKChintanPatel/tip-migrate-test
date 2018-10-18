@@ -1,4 +1,4 @@
-// LINT_TAG 97583AB3B9DF2988038BDB0DF31C546A65E9144D9751F78829FC7A90CF9061F2
+// LINT_TAG 5B07E0BB1E482EA189FCA0E8ABCABC4AFB63DFAAB1DBA5F242067451E6EFB76A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -24,6 +24,7 @@ import com.tiptech.tipqadatamodel.dto.ComplaintCodeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ComplaintCodeUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ComplaintCodeUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CorrectiveActionCodeUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CustomerMasterDeleteAddressRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CustomerMasterQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CustomerMasterQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CustomerMasterSaveAddressRequestDTO;
@@ -757,6 +758,20 @@ public class CommonCodeMaintController {
         CustomerMasterSaveAddressResponseDTO response = null;
         try {
             response = commonCodeMaintService.saveUpdateCustomerAddress(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new CustomerMasterSaveAddressResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/cm/deleteCustomerAddress", method = RequestMethod.PUT)
+    public CustomerMasterSaveAddressResponseDTO deleteCustomerAddress(@RequestBody CustomerMasterDeleteAddressRequestDTO request) {
+        CustomerMasterSaveAddressResponseDTO response = null;
+        try {
+            response = commonCodeMaintService.deleteCustomerAddress(request);
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new CustomerMasterSaveAddressResponseDTO();

@@ -29,6 +29,8 @@ import com.tiptech.tipqadatamodel.domain.SpcPwadmin;
 import com.tiptech.tipqadatamodel.domain.SrPwadmin;
 import com.tiptech.tipqadatamodel.domain.TmPwadmin;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
+import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
+import com.tiptech.tipqadatamodel.dto.getToolForBuCreateRequestDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
@@ -258,6 +260,12 @@ public class BusinessUnitService {
             response.setBusinessUnitResponseObj(buDTO);
         }
         return response;        
+    }
+    
+    public getToolForBuCreateRequestDTO getToolForBuCreate(BaseRequestDTO req){
+        getToolForBuCreateRequestDTO response = new getToolForBuCreateRequestDTO();
+        response.setToolType(businessUnitDao.getToolForBuCreate());
+        return response;
     }
     
     private void createBusinessUnit(GBusinessUnit businessUnit) throws Exception{

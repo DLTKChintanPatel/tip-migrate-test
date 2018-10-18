@@ -1,4 +1,4 @@
-// LINT_TAG 89BB2D1BE1D7700DC265F7FE6AF325415C77C5A32FD0758DE9C276090373F81B
+// LINT_TAG ED4BB16B8C19CE96EA0D411B7E371CD3165DA46828C75C43A6B7F1F2593CA056
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -68,6 +68,7 @@ import com.tiptech.tipqadatamodel.domain.GSerialAssign;
 import com.tiptech.tipqadatamodel.domain.GStandardText;
 import com.tiptech.tipqadatamodel.domain.GWarehouse;
 import com.tiptech.tipqadatamodel.domain.GWorkCenter;
+import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
 import com.tiptech.tipqadatamodel.domain.IpCommCrit;
 import com.tiptech.tipqadatamodel.domain.NcTaskCode;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
@@ -323,7 +324,7 @@ public class LookupService {
         
     @Autowired
     private MemoService memoService;
-
+    
     final static Logger logger = LogManager.getLogger(LookupService.class);
     
     public FindFormBinLocationResponseDTO getBinLocationList(BinLocationDTO req) throws Exception {
@@ -809,14 +810,22 @@ public class LookupService {
                     break;
             };
         });
-
+        
         List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        //opRequest.setOpCodeList(new ArrayList<>());
+        if(req.getFilterOpcodeFindForm().equals("T")){
+            List<GWorkOrderOperationSteps> woOpList = routeCodeDAO.getOpCodesFromWo(req.getWorkOrder(), businessUnits);
+            for(GWorkOrderOperationSteps tempOp : woOpList){
+                opRequest.addOpCodeList(tempOp.getOperationCode());
+            }
+        }
+        
         List<GOperation> operations = operationDAO.getOperationCodes(opRequest, businessUnits);
         response.setOperationList(operations);
 
         return response;
     }
-
+    
     public FindStandardTextResponseDTO findStandardText(FindStandardTextRequestDTO req) {
         FindStandardTextResponseDTO response = new FindStandardTextResponseDTO();
         List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());

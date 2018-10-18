@@ -6,6 +6,7 @@ import com.tiptech.tipqadatamodel.domain.AcIds;
 import com.tiptech.tipqadatamodel.domain.AcIdsBum;
 import com.tiptech.tipqadatamodel.domain.AcIdsBumAudit;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
+import com.tiptech.tipqadatamodel.domain.GtType;
 import com.tiptech.tipqadatamodel.dto.MasterBUDTO;
 import com.tiptech.tipqadatamodel.dto.ChildBUDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
@@ -23,6 +24,7 @@ import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
+import org.hibernate.criterion.Projections;
 import org.hibernate.criterion.Restrictions;
 import org.hibernate.query.NativeQuery;
 import org.springframework.beans.BeanUtils;
@@ -384,6 +386,16 @@ public class BusinessUnitDAO extends BaseDAO {
         acIdsBum.setPrintPartCost("F");
         acIdsBum.setProjectAccess("D");
      }
-    
+     
+    public List<GtType> getToolForBuCreate() {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GtType.class);
+        //unknown why max rev was being called
+//        cr.setProjection(Projections.projectionList()
+//            .add(Projections.groupProperty("gtTypePk"))
+//            .add(Projections.max("typeRev")));
+        List<GtType> response = cr.list();
+        return response;
+    }
 }
 
