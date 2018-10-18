@@ -4243,7 +4243,7 @@ class DataService {
         return this.doPut("cm/saveUpdateGeneralCustomerData", params);
     }
 
-    saveUpdateCustomerAddress(params) {
+   saveUpdateCustomerAddress(params) {
         return this.doPut("cm/saveUpdateCustomerAddress", params);
     }
     saveOrUpdateSecurityGroup(params) {
@@ -4256,6 +4256,10 @@ class DataService {
 
     deleteCustomerAddress(params) {
         return this.doPut("cm/deleteCustomerAddress", params);
+    }
+
+    getToolForBuCreate(params) {
+        return this.doPut("getToolForBuCreate", params);
     }
 
     static factory ( $q, $http, restService ) {
