@@ -14,6 +14,7 @@ class ncClosureController extends NonconformanceController {
         this.processClick = false;
         this.ncClosureService = ncClosureService;
         this.ncScope = $scope;
+        this.$q = $q;
         this.lookUp = {};
         this.siState = this.domain.getSiStateData();
         this.parentScope = $scope.$parent.$parent.vm;
@@ -431,11 +432,7 @@ class ncClosureController extends NonconformanceController {
                     let message = data.message;
                     let self = this;
                     if ( message ) {
-                        if ( message.indexOf( "exception" ) >= 0 ) {
-                            this.warningMessage = message;
-                        } else {
-                            this.warningMessage = this.vari[0][message];
-                        }
+                        this.warningMessage = this.getVariMessage(message);
                         angular.element( '#warningMessNcClose' ).modal( 'show' );
                     } else {
                         this.ncData.nclinesCls = data.ncLineClsList;
@@ -673,8 +670,9 @@ class ncClosureController extends NonconformanceController {
         this.ncLineItemOrig = jQuery.extend( true, {}, this.ncLineItem );
         // this.formatDate();
         this.clsAttachSettings.attachmentGrp = this.ncLineItem.attachmentGrp;
-        this.loadMemoTextForLetter();
-        this.assignViewDataSources( this.generalView, this.standardView, this.NCDrawerView );
+        this.loadMemoTextForLetter().then( () => {
+            this.assignViewDataSources( this.generalView, this.standardView, this.NCDrawerView );
+        });
     }
 
     updateMemosTextForLetter () {
@@ -706,6 +704,10 @@ class ncClosureController extends NonconformanceController {
         } else {
             this.ncLineItem.clsCommentsText = '';
         }
+        let prom = this.$q((resolve,reject) => {
+            resolve();
+        });
+        return prom;
     }
 
     saveClsCommentsAttachments ( attachmentGrp ) {
