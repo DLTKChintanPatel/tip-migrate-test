@@ -1,4 +1,4 @@
-// LINT_TAG 3AE40CEF9ABFFEAAC29059306AE6B46641267409433D6174105A94F99C01BE31
+// LINT_TAG 78C120E8886509A6DEFE8438A51BA33444C60DB48D6596F8C932B8EC47BE956F
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4169,6 +4169,23 @@ class DataService {
 
     getActiveTypeList( params ) {
         return this.doPut("securityGroup/getAllActiveType", params);
+    }
+
+    //Approval group code maintenance
+    findApprovalGroup( params ) {
+        return this.doPut("approvalGroup/query", params);
+    }
+
+    updateApprovalGroup( params ) {
+        return this.doPut("approvalGroup/createOrUpdate", params);
+    }
+
+    getApprovalLoginIdRelation( params ) {
+        return this.doPut("approvalGroup/loginIdRelation/list", params);
+    }
+
+    updateApprovalLoginIdRelation( params ) {
+        return this.doPut("approvalGroup/loginIdRelation/update", params);
     }
 
     //Record Lock
