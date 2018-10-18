@@ -1,4 +1,4 @@
-// LINT_TAG F4582F60B22263422E4209729178ECFA3CA96470139A1515498AE3E9CF02B59D
+// LINT_TAG 78C120E8886509A6DEFE8438A51BA33444C60DB48D6596F8C932B8EC47BE956F
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4171,6 +4171,23 @@ class DataService {
         return this.doPut("securityGroup/getAllActiveType", params);
     }
 
+    //Approval group code maintenance
+    findApprovalGroup( params ) {
+        return this.doPut("approvalGroup/query", params);
+    }
+
+    updateApprovalGroup( params ) {
+        return this.doPut("approvalGroup/createOrUpdate", params);
+    }
+
+    getApprovalLoginIdRelation( params ) {
+        return this.doPut("approvalGroup/loginIdRelation/list", params);
+    }
+
+    updateApprovalLoginIdRelation( params ) {
+        return this.doPut("approvalGroup/loginIdRelation/update", params);
+    }
+
     //Record Lock
     saveOrUpdateRecordLock(params) {
         return this.doPut("saveOrUpdateRecordLock", params);
@@ -4231,6 +4248,10 @@ class DataService {
 
     getSecGrpToLoginIdList(params) {
         return this.doPut("securityGroup/loginId/list", params);
+    }
+
+    deleteCustomerAddress(params) {
+        return this.doPut("cm/deleteCustomerAddress", params);
     }
 
     getToolForBuCreate(params) {

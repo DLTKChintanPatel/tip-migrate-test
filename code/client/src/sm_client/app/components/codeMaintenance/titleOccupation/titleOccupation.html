@@ -15,7 +15,8 @@
             <button class="btn" title="Cancel" ng-disabled="vm.domain.saveDataDisable || vm.readOnly || !vm.domain.currentSelectedTitleOccupationRecord" ng-click="vm.cancelData()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
             <button
                 class="btn btn-md btn-primary"
-                ng-disabled="vm.domain.reactivateDisable || !vm.domain.currentSelectedTitleOccupationRecord || vm.domain.currentSelectedTitleOccupationRecord.rstatus != 'I'  || vm.readOnly ||  vm.domain.currentSelectedTitleOccupationRecord.businessUnit != vm.userData.businessUnit"
+                ng-hide="vm.domain.currentSelectedTitleOccupationRecord.rstatus != 'I'"
+                ng-disabled="vm.domain.reactivateDisable || !vm.domain.currentSelectedTitleOccupationRecord  || vm.readOnly ||  vm.domain.currentSelectedTitleOccupationRecord.businessUnit != vm.userData.businessUnit"
                 ng-click="vm.reactivateTitleOccupation()">{{vm.vari[0].REACTIVATE}}
             </button>
         </div>

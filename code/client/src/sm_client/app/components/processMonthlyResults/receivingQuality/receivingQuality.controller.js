@@ -1,4 +1,4 @@
-// LINT_TAG 6BFAE5CF481D91981ABACF7B177F39D13458ED08894129E7FC11DFD22547FEAC
+// LINT_TAG 20F2A4D031F6F20993913BB88B7943FB8FE868E0ADE7E7137AC0166A6675AE7D
 'use strict';
 import $log from 'hlog';
 import ProcessMonthlyResultsController from '../processMonthlyResults.controller';
@@ -7,7 +7,7 @@ import AdminUIDrawerController from '../../common/adminUiDrawer/adminUiDrawer.co
 import { gridGetSelectedRowKeys, getGridInstance, getToolBarConfig, initGridStateStoring } from '../../grid/grid.controller';
 class ReceivingQualityController extends ProcessMonthlyResultsController {
     constructor(receivingQualityService, dataService, $state, processmonthlyresultsdomain, $stateParams, $q, $scope, $timeout) {
-        super('processMonthlyResults', dataService, processmonthlyresultsdomain, receivingQualityService, $state, $stateParams, $q, $scope, $timeout);
+        super('receivingQuality', dataService, processmonthlyresultsdomain, receivingQualityService, $state, $stateParams, $q, $scope, $timeout);
 
         this.vari = this.dataService.returnLanguage();
         let self = this;

@@ -1,4 +1,4 @@
-// LINT_TAG 2A69778BE4F2FABCABF64997A0AD0BC2C4FF5560084FED37B1244D99608455C0
+// LINT_TAG E579C8F2C4BC489CE044A7619F622D1DAADF260D6D806CC601A2BCB8D8794EA5
 'use strict';
 import $log from 'hlog';
 import ProcessMonthlyResultsController from '../processMonthlyResults.controller';
@@ -7,7 +7,7 @@ import AdminUIDrawerController from '../../common/adminUiDrawer/adminUiDrawer.co
 import { gridGetSelectedRowKeys, getGridInstance } from '../../grid/grid.controller';
 class TwelveMonthController extends ProcessMonthlyResultsController {
     constructor(twelveMonthService, dataService, $state, processmonthlyresultsdomain, $stateParams, $q, $scope, $timeout) {
-        super('processMonthlyResults', dataService, processmonthlyresultsdomain, twelveMonthService, $state, $stateParams, $q, $scope, $timeout);
+        super('twelveMonth', dataService, processmonthlyresultsdomain, twelveMonthService, $state, $stateParams, $q, $scope, $timeout);
 
         this.vari = this.dataService.returnLanguage();  
         let self = this;

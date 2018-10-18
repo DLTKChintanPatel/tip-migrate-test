@@ -1,4 +1,4 @@
-// LINT_TAG B6423EADBAC951D2F9454BF08652BC860C2C125E1F86F00D80F21F85991C78B0
+// LINT_TAG 508AD7736CACED5C9DE5CF259CC8318AA750775BCDB0EB2A326BC882FA65CAD2
 'use strict';
 import $log from 'hlog';
 import CustomerMasterController from '../customerMaster.controller'
@@ -70,6 +70,20 @@ class CustomerMasterFormViewController extends CustomerMasterController {
                 angular.element('#warningMess').modal('show');
             }
         } );
+
+        $scope.$on('tip:logout', (event) => {
+            $log.info("CustomerMasterGeneral tip:logout");
+            this.removeOrAddListeners(false);
+            var doLogout = this.cleanup("tip:logout");
+            if ( angular.isUndefined(doLogout) ) {
+                doLogout = true;
+            }
+            if (doLogout) {
+                this.logout(true);
+            } else {
+                this.springlogout();
+            }
+        });
     }
 
     dataModified(){
@@ -80,38 +94,43 @@ class CustomerMasterFormViewController extends CustomerMasterController {
 
     
     saveData(record){
-        if(!record.GCustomerPk){
-            record.GCustomerPk = 0;
-            record.appliesToFracas = "F";
-            record.RStatus = "A";
-        }
-        let params = {
-            gCustomer: record,
-        }
-
-        this.dataService.saveUpdateGeneralCustomerData( params )
-            .then( data => {
-                $log.info( 'saveUpdateCustomerMaster: ', data );
-                if ( data.data.message ) {
-                    // if ( data.data.message == "DUPLICATE_COMPLAINT_CODE" ) {
-                    //     this.customerScope.$emit("SET_WARNING_MESS",this.vari[0].DUPLICATE_COMPLAINT_CODE);
-                    //     angular.element('#warningMess').modal('show');
-                    // }else{
-                        this.customerScope.$emit("SET_WARNING_MESS",data.data.message);
-                        angular.element('#warningMess').modal('show');
-                    // }
-                } else {
-                    this.domain.currentSelectedRecord = data.data.gCustomer;
-                    if ( this.domain.newRecord == true ) {
-                        this.domain.customerListGridData.push( data.data.gCustomer );
-                        this.domain.currentRecordIndex = ( this.domain.customerListGridData.length - 1 );
+        if(record.customerNumber && record.customerName != null){
+            if(!record.GCustomerPk){
+                record.GCustomerPk = 0;
+                record.appliesToFracas = "F";
+                record.RStatus = "A";
+            }
+            let params = {
+                gCustomer: record
+            }
+    
+            this.dataService.saveUpdateGeneralCustomerData( params )
+                .then( data => {
+                    $log.info( 'saveUpdateCustomerMaster: ', data );
+                    if ( data.data.message ) {
+                        if ( data.data.message == "WARRING_DUPLICATE_CUSTOMER_RECORD" ) {
+                            this.customerScope.$emit("SET_WARNING_MESS", this.vari[0].WARRING_DUPLICATE_CUSTOMER_RECORD);
+                            angular.element('#warningMess').modal('show');
+                        }else{
+                            this.customerScope.$emit("SET_WARNING_MESS",data.data.message);
+                            angular.element('#warningMess').modal('show');
+                        }
                     } else {
-                        this.domain.customerListGridData[this.domain.currentRecordIndex] = data.data.gCustomer;
+                        this.domain.currentSelectedRecord = data.data.gCustomer;
+                        if ( this.domain.newRecord == true ) {
+                            this.domain.customerListGridData.push( data.data.gCustomer );
+                            this.domain.currentRecordIndex = ( this.domain.customerListGridData.length - 1 );
+                        } else {
+                            this.domain.customerListGridData[this.domain.currentRecordIndex] = data.data.gCustomer;
+                        }
+                        this.domain.saveCancel();
+                        this.gerenarlDataObj = this.domain.currentSelectedRecord;
                     }
-                    this.domain.saveCancel();
-                    this.gerenarlDataObj = this.domain.currentSelectedRecord;
-                }
-            } );
+                } );
+        }else{
+            this.scope.$emit("SET_WARNING_MESS", this.vari[0].WARRING_PLEASE_ENTER_CUSTOMER);
+            angular.element('#warningMess').modal('show');
+        }
         
     }
 

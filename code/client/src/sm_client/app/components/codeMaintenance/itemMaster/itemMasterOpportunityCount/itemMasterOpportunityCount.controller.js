@@ -1,4 +1,4 @@
-// LINT_TAG 97C3A16988F72F3A2202217019893AEB3E928C8780F378FA8C325558A043EFFA
+// LINT_TAG BEA446735339CB6C7C0A60574274191632184C5C36960836FD606840DE0D49B4
 'use strict';
 import $log from 'hlog';
 import ItemMasterController from '../itemMaster.controller';
@@ -77,6 +77,12 @@ class ItemMasterOpportunityCount extends ItemMasterController {
 
         // this.isDataModified = false
         this.loadDataOnScreen();
+
+        $( '#warningMess' ).on( 'hidden.bs.modal', function () {
+            self.focusCell(self.focusId);
+        } );
+
+
     }
 
     loadDataOnScreen () {
@@ -117,7 +123,7 @@ class ItemMasterOpportunityCount extends ItemMasterController {
 
     loadOpportunityCountData(){
         let params ={
-            businessUnit: this.userData.businessUnit,
+            businessUnit: this.itemMasterRecord.businessUnit,
             partNumber: this.itemMasterRecord.partNumber
         }
         this.itemMasterOpportunityCountService.getOpportunityCountDataForItemMaster(params).then( data =>{
@@ -305,12 +311,12 @@ class ItemMasterOpportunityCount extends ItemMasterController {
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
             if (self.isDataModified == false) {
-                let data =  e.selectedRowsData.length > 0? e.selectedRowsData[0] : null;
+                let data = e.selectedRowsData.length > 0? e.selectedRowsData[0] : null;
                 if(data){
-                    self.selectedRelationIndex = self.approvalGroupNcTypeList.indexOf(data);
+                    self.selectedRelationIndex = self.opportunityCountList.indexOf(data);
                 }
                 else{
-                    self.selectedRelationIndex = self.approvalGroupNcTypeList.length-1;
+                    self.selectedRelationIndex = self.opportunityCountList.length-1;
                 }
             } else {
                 e.component.selectRowsByIndexes(self.selectedRelationIndex);
@@ -402,12 +408,6 @@ class ItemMasterOpportunityCount extends ItemMasterController {
             },
             {
                 alignment: 'center',
-                dataField: 'businessUnit',
-                "allowEditing": false,
-                caption: lang.BUSINESS_UNIT
-            },
-            {
-                alignment: 'center',
                 dataField: 'opportunityCount',
                 "allowEditing": true,
                 caption: lang.OPPORTUNITY_COUNT,
@@ -417,13 +417,15 @@ class ItemMasterOpportunityCount extends ItemMasterController {
                 alignment: 'center',
                 dataField: 'applyToDpm',
                 "allowEditing": true,
-                caption: lang.USE_FOR_DPM_OPERATION_CALCULATION
+                caption: lang.USE_FOR_DPM_OPERATION_CALCULATION,
+                width: 190
             },
             {
                 alignment: 'center',
                 dataField: 'processDefault',
                 "allowEditing": true,
-                caption: lang.AUTOFILL_PROCESS_CODE_FOR_NEW_IN_PROCESS_INSPECTION
+                caption: lang.AUTOFILL_PROCESS_CODE_FOR_NEW_IN_PROCESS_INSPECTION,
+                width: 220
             },
             {
                 alignment: 'center',
@@ -576,10 +578,13 @@ class ItemMasterOpportunityCount extends ItemMasterController {
                     if ( data.message == "RELATION_EXIST" ) {
                         this.warningMessage = this.vari[0].DUPLICATE_RECORD_EXIST;
                     } else if ( data.message == "INVALID_PROCESS_CODE" ) {
+                        this.focusId = 'processCode';
                         this.warningMessage = this.vari[0].PLEASE_ENTER_VALID_PROCESS_CODE;
                     } else if ( data.message == "INVALID_OPERATION" ) {
+                        this.focusId = 'operationCode';
                         this.warningMessage = this.vari[0].PLEASE_ENTER_VALID_OPERATION;
                     } else if ( data.message == "INVALID_LOGINID" ) {
+                        this.focusId = 'emailTo';
                         this.warningMessage = this.vari[0].INVALID_LOGINID;
                     }
                     else{
@@ -592,6 +597,16 @@ class ItemMasterOpportunityCount extends ItemMasterController {
                     this.isDataModified = false;
                 }
             } );
+        }
+    }
+
+    focusCell( dataField ) {
+        let dataGrid = getGridInstance( this.opportunityCountListGridContainer );
+        let selectedRow = dataGrid.getSelectedRowsData()[0];
+        if ( selectedRow && dataField ) {
+            let rIndex = gridGetRowIndexByKey( this.opportunityCountListGridContainer, selectedRow );
+            dataGrid.focus(dataGrid.getCellElement(rIndex, dataField));
+            this.focusId = "";
         }
     }
 
@@ -631,7 +646,7 @@ class ItemMasterOpportunityCount extends ItemMasterController {
     }
 
     processCodeFindFormGridClickOK(data) {
-        angular.element('#programQuery').modal('hide');
+        angular.element('#processCodeQuery').modal('hide');
         if(data && data[0].processCode){
             this.gridDataKey.processCode = data[0].processCode;
             this.dataChanged()
@@ -641,7 +656,7 @@ class ItemMasterOpportunityCount extends ItemMasterController {
     openGridOperationCodeFindForm(index) {
         let datagrid = getGridInstance(this.opportunityCountListGridContainer);
         this.gridDataKey = datagrid.getKeyByRowIndex(index);
-        if(gridDataKey.isNew){
+        if(this.gridDataKey.isNew){
             let params = {}
             params.appliesTo = ["APPLIES_TO_NC"]
             openOperationFindForm(this, params);
@@ -649,8 +664,8 @@ class ItemMasterOpportunityCount extends ItemMasterController {
     }
 
     selectOperationFind(data) {
-        if(data && data.operationCode){
-            this.gridDataKey.operationCode = data.operationCode;
+        if(data && data[0] && data[0].operationCode){
+            this.gridDataKey.operationCode = data[0].operationCode;
             this.dataChanged()
         }
     }

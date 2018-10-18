@@ -1,4 +1,4 @@
-// LINT_TAG 8287D032344BF2053F84D004307177FC516C3F3359AB14F5C209362057861DF2
+// LINT_TAG 74AB5FC2D10D138C9905D22704D7050ED30AB2D4E69ADDDD2D05546BCAD335B2
 'use strict';
 import $log from 'hlog';
 import LoginIdController from '../loginId.controller';
@@ -138,38 +138,40 @@ class CurrentBusinessUnitController extends LoginIdController {
         this.allBusinessUnitGridCanEdit = false;
         this.allBusinessUnitListGridContainer = this.enums.ALL_BUSINESS_UNIT_LIST_GRID_CONTAINER;
         this.allBusinessUnitListGridGenericName = this.enums.ALL_BUSINESS_UNIT_LIST_GRID_GENERIC_NAME;
+        this.allBusinessUnitGridData = [];
         this.allBusinessUnitGridConfig = this.getAllBusinessUnitGridConfirg();
 
         let params = {
             loginid: this.domain.currentBusinessUnitDetail.loginid
         }
-
+        angular.element('#allBusinessUnitModal').modal('show');
         this.currentBusinessUnitService.getAllBusinessUnits(params).then(data => {
             if(data.message) {
                 self.warningMessage = self.vari[0][data.message] ? self.vari[0][data.message] : data.message;
                 angular.element('#currentBusinessUnitWarningModal').modal('show');
+                angular.element('#allBusinessUnitModal').modal('hide');
             } else {
                 self.allBusinessUnitGridData = data.businessUnitList ? data.businessUnitList : [];
-                angular.element('#allBusinessUnitModal').modal('show');
             }
         })
     }
 
     getAllBusinessUnitGridConfirg() {
+        let self = this;
         let gridConfig = new GridController().getGridDefaultConfig();
         gridConfig.columns = this.currentBusinessUnitService.getAllBusinessUnitGridColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
-            enabled: false
-        }
+            "enabled": false
+        };
         gridConfig.scrolling = {
-            mode: 'infinite'
-        }
-        gridConfig.height = 245
+            "mode": 'virtual'
+        };
+        gridConfig.height = 300;
         gridConfig.bindingOptions = {
             dataSource: 'vm.results'
-        }
+        };
 
         return gridConfig;
     }
