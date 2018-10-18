@@ -1,4 +1,4 @@
-// LINT_TAG 3D6912D1033A90300CD55A97295BC1AF72EDEE4902A95445311370A6B08A61FB
+// LINT_TAG 1266B819BCD81C0424F64196A02B9D52E41FAB7413F71B9295D66566FC953E1D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -76,6 +76,8 @@ public class GApprGroupsToLoginRelDAO {
             }
         }
         criteria.where(inBuList);
+        criteria.orderBy(builder.asc(root.get("appliesToModule")));
+        criteria.orderBy(builder.asc(root.get("loginid")));
 
         List<GApprGroupsToLoginRel> recordList = session.createQuery(criteria).getResultList();
 
