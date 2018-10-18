@@ -1,4 +1,4 @@
-// LINT_TAG 5B85DB74A129AC495BD2E400BC7E081C34566D1C7D5F33BF8DF7316707730D14
+// LINT_TAG 6A77921128491732A35F0D39FA6BDAF1DB6ED74363349FE39F6093507B7EE0EC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -68,6 +68,7 @@ import com.tiptech.tipqadatamodel.dto.ComplaintCodeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ComplaintCodeUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ComplaintCodeUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CorrectiveActionCodeUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CustomerMasterDeleteAddressRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CustomerMasterQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CustomerMasterQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CustomerMasterSaveAddressRequestDTO;
@@ -710,7 +711,7 @@ public class CommonCodeMaintService {
         CustomerSitesResponseDTO response = new CustomerSitesResponseDTO();
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         
-        List<GCustomerSites> customerSitesList = customerDAO.getCustomerSites(request, businessUnitList);
+        List<GCustomerSites> customerSitesList = customerDAO.getCustomerSites(request.getCustomerNumber(),request.getRStatus(), businessUnitList);
         response.setCustomerSitesData(customerSitesList);
         
         return response;
@@ -768,18 +769,43 @@ public class CommonCodeMaintService {
     public CustomerMasterSaveGeneralResponseDTO saveGeneralCustomerData(CustomerMasterSaveGeneralRequestDTO request) {
         CustomerMasterSaveGeneralResponseDTO response = new CustomerMasterSaveGeneralResponseDTO();
         
-        customerDAO.saveGeneralCustomerData(request.getgCustomer());
-        GCustomer customerData = customerDAO.getGeneralCustomerData(request.getgCustomer());
-        response.setgCustomer(customerData);
-        
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getgCustomer().getBusinessUnit());
+        GCustomer aRecord = customerDAO.getCustomerRecord(request.getgCustomer().getCustomerNumber(), businessUnitList);
+        if(isNull(aRecord)){
+            customerDAO.saveGeneralCustomerData(request.getgCustomer());
+            GCustomer customerData = customerDAO.getGeneralCustomerData(request.getgCustomer());
+            response.setgCustomer(customerData);
+        }else{
+            response.setMessage("WARRING_DUPLICATE_CUSTOMER_RECORD");
+        }
         return response;
     }
     
     public CustomerMasterSaveAddressResponseDTO saveUpdateCustomerAddress(CustomerMasterSaveAddressRequestDTO request) {
         CustomerMasterSaveAddressResponseDTO response = new CustomerMasterSaveAddressResponseDTO();
         
-        customerDAO.saveAddressCustomerData(request.getgCustomerSites());
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getgCustomerSites().getBusinessUnit());
         
+        List<GCustomerSites> customerSites = customerDAO.getCustomerSites(request.getgCustomerSites().getCustomerNumber(),request.getgCustomerSites().getRStatus(), businessUnitList);
+        long numberOfCustomers;
+        if(customerSites.size() > 0){
+            numberOfCustomers = customerSites.size();
+        }else{
+            numberOfCustomers = 0;
+        }
+        request.getgCustomerSites().setSiteId(numberOfCustomers + 1);
+        customerDAO.saveAddressCustomerData(request.getgCustomerSites());
+        List<GCustomerSites> customerSitesList = customerDAO.getCustomerSites(request.getgCustomerSites().getCustomerNumber(),request.getgCustomerSites().getRStatus(), businessUnitList);
+        response.setgCustomerSites(customerSitesList);
+        return response;
+    }
+    
+    public CustomerMasterSaveAddressResponseDTO deleteCustomerAddress(CustomerMasterDeleteAddressRequestDTO request) {
+        CustomerMasterSaveAddressResponseDTO response = new CustomerMasterSaveAddressResponseDTO();
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        customerDAO.deleteCustomerAddress(request.getGCustomerSitesPk());
+        List<GCustomerSites> customerSitesList = customerDAO.getCustomerSites(request.getCustomerNumber(),request.getRStatus(), businessUnitList);
+        response.setgCustomerSites(customerSitesList);
         return response;
     }
 }

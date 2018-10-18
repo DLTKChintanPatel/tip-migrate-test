@@ -1,4 +1,4 @@
-// LINT_TAG 92B7991D21A8BA0D105FEA1C83A7D309C01303A2B61E8F248BAFD95103BC5883
+// LINT_TAG 33FC266621B8335206FBA7E1A3D1A82613FBE0B472EF36B6B34D9201FBEE59F2
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GOperation;
@@ -108,7 +108,7 @@ public class OperationDAO extends BaseDAO {
         }
         
         if(!StringHelper.isNullorEmpty(request.getFilterOpcodeFindForm()) && request.getFilterOpcodeFindForm().equals("T")){
-            if(request.getOpCodeList().size() > 0){
+            if(request.getOpCodeList() != null && request.getOpCodeList().size() > 0){
                 cr.add(Restrictions.in("operationCode", request.getOpCodeList()));
             }
             else{

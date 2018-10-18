@@ -1,4 +1,4 @@
-// LINT_TAG 89BB2D1BE1D7700DC265F7FE6AF325415C77C5A32FD0758DE9C276090373F81B
+// LINT_TAG ED4BB16B8C19CE96EA0D411B7E371CD3165DA46828C75C43A6B7F1F2593CA056
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -130,7 +130,6 @@ import com.tiptech.tipqadatamodel.dto.ProgramCodeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.QueryIpCommonCriteriaRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiPoLineItemDTO;
 import com.tiptech.tipqadatamodel.dto.ReceiverTracebilityDTO;
-import com.tiptech.tipqadatamodel.dto.RoutingListRequestDTO;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import static com.tiptech.tipqadatamodel.util.StringHelper.simpleStringToBoolean;
@@ -175,7 +174,6 @@ import com.tiptech.tipqaservices.dto.PersonnelTitleFindFormResponseDTO;
 import com.tiptech.tipqaservices.dto.RecordLockFindFormRequestDTO;
 import com.tiptech.tipqaservices.dto.RecordLockFindFormResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SecurityGroupFindFormRequestDTO;
-import com.tiptech.tipqaservices.dto.RoutingListResponseDTO;
 import com.tiptech.tipqaservices.dto.SecurityGroupFindFormResponseDTO;
 import com.tiptech.tipqaservices.dto.SubscriptionIdentFindFormRequestDTO;
 import com.tiptech.tipqaservices.dto.SubscriptionIdentFindFormResponseDTO;
@@ -814,7 +812,7 @@ public class LookupService {
         });
         
         List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
-        
+        //opRequest.setOpCodeList(new ArrayList<>());
         if(req.getFilterOpcodeFindForm().equals("T")){
             List<GWorkOrderOperationSteps> woOpList = routeCodeDAO.getOpCodesFromWo(req.getWorkOrder(), businessUnits);
             for(GWorkOrderOperationSteps tempOp : woOpList){

@@ -1,4 +1,4 @@
-// LINT_TAG 9E3581E05EE72167329F5C4BA1E8D042A50414FD7A861FF1926A210A1CB79A14
+// LINT_TAG 38632703294C08CEEA9F101DF6C10FBCE086D4E4AFA7AA77077CD8FF549FE76
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,7 +9,6 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.GCustomer;
 import com.tiptech.tipqadatamodel.domain.GCustomerSites;
 import com.tiptech.tipqadatamodel.dto.CustomerMasterQueryRequestDTO;
-import com.tiptech.tipqadatamodel.dto.CustomerSitesRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormCustomerRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormCustomerResponseDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
@@ -253,12 +252,12 @@ public class CustomerDAO {
         return customerData;
     }
     
-    public List<GCustomerSites> getCustomerSites(CustomerSitesRequestDTO req, List<String> buList) {
+    public List<GCustomerSites> getCustomerSites(String customerNumber,String rStatus, List<String> buList) {
         Session session = sessionFactory.getCurrentSession();
         Criteria ca = session.createCriteria(GCustomerSites.class);
         ca.add(Restrictions.in("businessUnit", buList));
-        ca.add(Restrictions.eq("RStatus", req.getRStatus()));
-        ca.add(Restrictions.eq("customerNumber", req.getCustomerNumber()));
+        ca.add(Restrictions.eq("RStatus", rStatus));
+        ca.add(Restrictions.eq("customerNumber", customerNumber));
         List<GCustomerSites> customerRecord = ca.list();
         return customerRecord;
     }
@@ -317,5 +316,19 @@ public class CustomerDAO {
 
     }
     
+    public Boolean deleteCustomerAddress(Long GCustomerSitesPk) {
+        Session session = sessionFactory.getCurrentSession();
+
+        StringBuilder sb = new StringBuilder(2000);
+        sb.append("DELETE FROM G_CUSTOMER_SITES \n"
+                + "WHERE G_CUSTOMER_SITES_PK = :G_CUSTOMER_SITES_PK");
+        SQLQuery query = session.createSQLQuery(sb.toString());
+        query.setParameter("G_CUSTOMER_SITES_PK", GCustomerSitesPk);
+        query.executeUpdate();
+        return true;
+    }
+
     
+    
+
 }

@@ -1,4 +1,4 @@
-// LINT_TAG A78219EF3EB66A1DF0722A4AFD8E377BEE757D4F6C5D3EDA5F824D98FA1CF47
+// LINT_TAG 6CFE3EABD39B3AEF6C88CC033BBCECB5658401F6FF501993244E4A5E9086A1AB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,6 +6,7 @@
  */
 package com.tiptech.tipqadatamodel.dto;
 
+import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -42,7 +43,7 @@ public class OperationCodeQueryRequestDTO {
     private String segmentType;
     private String segmentName;
     //list of operations
-    private List<String> opCodeList;
+    private List<String> opCodeList = new ArrayList<>();
     private String filterOpcodeFindForm;
 
     public long getGOperationPk() {
