@@ -1,4 +1,4 @@
-// LINT_TAG B4D1840660A6962622D686187EB8EA557D797FC8C5D2EF8CF38E9710FF4F6403
+// LINT_TAG 62466C86447BA122E5AE6003A8377C918117ED423B3EBF3EDBBA4D7F70DB5A69
 'use strict';
 import $log from 'hlog';
 import ApprovalGroupController from './../approvalGroup.controller';
@@ -57,17 +57,6 @@ class ApprovalGroupFormViewController extends ApprovalGroupController {
     loadData () {
         if (this.domain.currentSelectedRecord) {
             this.segmentRecord = angular.copy(this.domain.currentSelectedRecord);
-            this.selectedElementType = this.segmentTypeList.find( x => x.id === this.segmentRecord.elementType );
-            //Convert String to JSON object
-            if (this.segmentRecord.attributes) {
-                let lData = JSON.parse(this.segmentRecord.attributes);
-                for (var key in lData) {
-                    this.segmentRecord[key] = lData[key];
-                }
-            }
-            this.segmentRecord.radioGroupOptions = this.segmentRecord.radioGroupOptions && this.segmentRecord.radioGroupOptions.length > 0 ? this.segmentRecord.radioGroupOptions.join() : "";
-            this.segmentRecord.dropDownOptions = this.segmentRecord.dropdownselection && this.segmentRecord.dropdownselection.length > 0 ? this.segmentRecord.dropdownselection.join() : "";
-            this.updatePreviewElement();
         } else {
             this.segmentRecord = {};
         }
