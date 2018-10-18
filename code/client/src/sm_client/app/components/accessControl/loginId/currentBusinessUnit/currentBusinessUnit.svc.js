@@ -1,4 +1,4 @@
-// LINT_TAG 3D6E3B4F20B438F155C80B7CB74B085EB68715F2DDADF63CEF55717FFE81DE9C
+// LINT_TAG EBB36B090DE363E3B169782185CE2489EB70A0768BCB978D4F37F2D43B00DCA5
 'use strict';
 
 class currentBusinessUnitService {
@@ -105,6 +105,11 @@ class currentBusinessUnitService {
                 alignment: 'center',
                 dataField: 'sfeTrace',
                 caption: lang.SECURITY_ACCESS_TO_SFE
+            },
+            {            
+                alignment: 'center',
+                dataField: 'mdAccess',
+                caption: lang.SECURITY_ACCESS_TO_MD
             },
             {            
                 alignment: 'center',
