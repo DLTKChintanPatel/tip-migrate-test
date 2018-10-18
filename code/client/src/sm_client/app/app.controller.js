@@ -1,4 +1,4 @@
-// LINT_TAG C9838E1EAD837156492C7C82604318206FDAB5AE247E58D552E5F02520941E1D
+// LINT_TAG 17C12B5D7B44A236A45E5CA1458D98AEF0877E66279E5C0D1077C53EA3A37530
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2910,10 +2910,10 @@ class AppController extends ComponentController {
                                         "accessType": this.userData.menuAccessMap["NCfrmNcTaskCode188"] ? this.userData.menuAccessMap["NCfrmNcTaskCode188"].accessType : "N"
                                     },
                                     {
-                                        "isVisible": this.userCanViewPage('MDfrmCustomerMaster953'),
+                                        "isVisible": this.userCanViewPage('ACfrmGCustomer330'),
                                         "name": lang.CUSTOMER_MASTER,
                                         "url": "app.codemaintenance.customermaster.customermasterquery",
-                                        "accessType": this.userData.menuAccessMap["MDfrmCustomerMaster953"] ? this.userData.menuAccessMap["MDfrmCustomerMaster953"].accessType : "N"
+                                        "accessType": this.userData.menuAccessMap["ACfrmGCustomer330"] ? this.userData.menuAccessMap["ACfrmGCustomer330"].accessType : "N"
                                     },
                                     {
                                         "name": lang.WAREHOUSE,
