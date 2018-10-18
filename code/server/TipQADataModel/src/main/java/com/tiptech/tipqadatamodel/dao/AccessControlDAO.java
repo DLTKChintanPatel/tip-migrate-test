@@ -1,4 +1,4 @@
-// LINT_TAG 61A99601721407D2E3E561026484E0EDF183AE74709E5C47564BFCEE598FE28E
+// LINT_TAG 1B3943FB02411286A4046A5F3D1A56AC0DA7333C71CFE34732157D34CA2D64CF
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcIdSupplierRel;
@@ -888,30 +888,27 @@ public class AccessControlDAO extends BaseDAO {
     }
 
     private void saveOrUpdateAcIdsBumExtTable(Session session, AcIdsBum login) throws Exception {
-
         Criteria cr = session.createCriteria(AcIdsBumExt.class);
         cr.add(Restrictions.eq("loginid", login.getLoginid()));
         cr.add(Restrictions.eq("businessUnit", login.getBusinessUnit()));
         AcIdsBumExt acIdsBumExt = (AcIdsBumExt) cr.uniqueResult();
         if (acIdsBumExt != null) {
-//            acIdsBumExt.setMdAccess(login.getMdAccess());
+            acIdsBumExt.setMdAccess(login.getMdAccess());
             session.update(acIdsBumExt);
         } else {
             acIdsBumExt = new AcIdsBumExt();
             acIdsBumExt.setLoginid(login.getLoginid());
             acIdsBumExt.setBusinessUnit(login.getBusinessUnit());
-//            acIdsBumExt.setMdAccess(login.getMdAccess());
+            acIdsBumExt.setMdAccess(login.getMdAccess());
             session.save(acIdsBumExt);
         }
-
     }
 
     private void saveAcIdsBumAuditExtTable(Session session, AcIdsBumAudit acIdsBumAudit) throws Exception {
-//        AcIdsBumAuditExt bumAuditExt = (AcIdsBumAuditExt) acIdsBumAudit;
         AcIdsBumAuditExt bumAuditExt = new AcIdsBumAuditExt();
         bumAuditExt.setLoginid(acIdsBumAudit.getLoginid());
         bumAuditExt.setBusinessUnit(acIdsBumAudit.getBusinessUnit());
-//        bumAuditExt.setMdAccess(acIdsBumAudit.getMdAccess());
+        bumAuditExt.setMdAccess(acIdsBumAudit.getMdAccess());
         bumAuditExt.setRevision(acIdsBumAudit.getRevision());
         session.save(bumAuditExt);
     }
@@ -924,12 +921,7 @@ public class AccessControlDAO extends BaseDAO {
             transaction = session.beginTransaction();
             List<AcIdsBum> selectedLogins = request.getSelectedLoginids();
             for (AcIdsBum login : selectedLogins) {
-
-                Criteria cr = session.createCriteria(AcIdsBum.class);
-                cr.add(Restrictions.eq("loginid", login.getLoginid()));
-                cr.add(Restrictions.eq("businessUnit", login.getBusinessUnit()));
-                AcIdsBum acIdsBum = (AcIdsBum) cr.uniqueResult();
-
+                AcIdsBum acIdsBum = getAcIdsBumByLoginIdAndBusinessUnit(login.getLoginid(), login.getBusinessUnit());
                 acIdsBum.setDeptNum(request.getDepartmentNumber());
                 acIdsBum.setSupervisor(request.getSupervisor());
                 acIdsBum.setShowPartCost(request.getWhenViewingScreen());
@@ -944,8 +936,10 @@ public class AccessControlDAO extends BaseDAO {
 
                 session.update(acIdsBum);
                 session.save(acIdsBumAudit);
-                saveOrUpdateAcIdsBumExtTable(session, login);
-                saveAcIdsBumAuditExtTable(session, acIdsBumAudit);
+                if(acIdsBum.getMdAccess() != null) {
+                    saveOrUpdateAcIdsBumExtTable(session, acIdsBum);
+                    saveAcIdsBumAuditExtTable(session, acIdsBumAudit);
+                }
             }
 
             transaction.commit();
@@ -1132,6 +1126,17 @@ public class AccessControlDAO extends BaseDAO {
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         cr.addOrder(Order.desc("revision"));
         List<AcIdsBumAudit> response = cr.list();
+        //TODO: We need to do audit trail by AuditTrailService
+        for(AcIdsBumAudit acIdsBumAudit : response) {
+            cr = session.createCriteria(AcIdsBumAuditExt.class);
+            cr.add(Restrictions.eq("loginid", acIdsBumAudit.getLoginid()));
+            cr.add(Restrictions.eq("businessUnit", acIdsBumAudit.getBusinessUnit()));
+            cr.add(Restrictions.eq("revision", acIdsBumAudit.getRevision()));
+            AcIdsBumAuditExt acIdsBumAuditExt = (AcIdsBumAuditExt)cr.uniqueResult();
+            if(acIdsBumAuditExt != null) {
+                acIdsBumAudit.setMdAccess(acIdsBumAuditExt.getMdAccess());
+            }
+        }
         return response;
     }
 
