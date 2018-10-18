@@ -1,4 +1,4 @@
-// LINT_TAG 39910A61691B6E12EBA837AB5A69EF3B935F66B032AC10BE729224AE11BCA5A0
+// LINT_TAG C46AE7692ECCEDBA108B3513CB93D677A4C29B3D03BA8A5AA4F3B710D2E0A98D
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4172,20 +4172,24 @@ class DataService {
     }
 
     //Approval group code maintenance
-    findApprovalGroup( params ) {
-        return this.doPut("approvalGroup/query", params);
+    findApprovalGroup(params) {
+        return this.doPut("ac/getApprovalGroupsList", params);
     }
 
-    updateApprovalGroup( params ) {
-        return this.doPut("approvalGroup/createOrUpdate", params);
+    updateApprovalGroup(params) {
+        return this.doPut("ac/updateApprovalGroup", params);
     }
 
-    getApprovalLoginIdRelation( params ) {
-        return this.doPut("approvalGroup/loginIdRelation/list", params);
+    getApprovalLoginIdRelation(params) {
+        return this.doPut("ac/getApprGroupsRelationList", params);
     }
 
-    updateApprovalLoginIdRelation( params ) {
-        return this.doPut("approvalGroup/loginIdRelation/update", params);
+    updateApprovalLoginIdRelation(params) {
+        return this.doPut("ac/updateApprovalGroupRel", params);
+    }
+
+    removeApprovalLoginIdRelation(params) {
+        return this.doPut("ac/removeApprovalGroupRel", params);
     }
 
     //Record Lock
@@ -4239,7 +4243,7 @@ class DataService {
         return this.doPut("cm/saveUpdateGeneralCustomerData", params);
     }
 
-    saveUpdateCustomerAddress(params) {
+   saveUpdateCustomerAddress(params) {
         return this.doPut("cm/saveUpdateCustomerAddress", params);
     }
     saveOrUpdateSecurityGroup(params) {
@@ -4252,6 +4256,10 @@ class DataService {
 
     deleteCustomerAddress(params) {
         return this.doPut("cm/deleteCustomerAddress", params);
+    }
+
+    getToolForBuCreate(params) {
+        return this.doPut("getToolForBuCreate", params);
     }
 
     static factory ( $q, $http, restService ) {

@@ -1,4 +1,4 @@
-// LINT_TAG 51E20FDF96C8BEEB6A93D5A8BA42B75694D476490699CC81E715F6B8587C272E
+// LINT_TAG DE56272287E2DAACC7FF52AF9220E318F51C16AE7CD75AB36FC81FF3053A257C
 import $log from 'hlog';
 
 const OC = new WeakMap();
@@ -21,6 +21,12 @@ class BusinessUnitSetupDomain {
         this.editedBuObj = {};
         this.accessType = "";
         this.currentRecordIndex = 0;
+        this.newRec = false;
+        this.buTypeList = [
+            "CHILD", 
+            "MASTER",
+            "STANDALONE",
+        ]
     }
 
     setCurrentRecord(record){
@@ -29,12 +35,17 @@ class BusinessUnitSetupDomain {
         this.editedBuObj = {};
         this.edited = false;
         this.saveDataDisable = true;
+        this.newRec = false;
+        this.createNewDisable = false;
     }
 
-    createNewRecord () {
+    createNewRecord (record) {
+        //set old record to go back to if cancel instead of create
+        this.originalRecord = angular.copy(this.currentBuRecord);
+
         this.currentBuRecord = {
-            GBusinessUnitPk: 0,
-            businessUnit: '',
+            //GBusinessUnitPk: 0,
+            businessUnit: record.businessUnit,
             businessUnitRev: 0,
             businessUnitDesc: '',
             administrator: '',
@@ -78,7 +89,7 @@ class BusinessUnitSetupDomain {
             updatePartgrpViaSkiplot: 'F',
             poFrom: 'I',
             activateTmPm: 'F',
-            buIsMasterBu: 'F',
+            buIsMasterBu: record.buType = "MASTER" ? 'T' : 'F',
             controlInspectionsAtMbu: 'F',
             allowWoDeactivate: 'T',
             useEmailForDm: 'T',
@@ -133,7 +144,7 @@ class BusinessUnitSetupDomain {
             allowSearchAttachments: 'F',
             activateOutSnAssignments: 'F',
             usePrvntWoDfltInInt: 'T',
-            parentBu: null,
+            parentBu: record.parentBu,
             allowReleasedFlag: 'F',
             activateOutboundTestInsp: 'F',
             startingAssetNumber: 1,
@@ -180,8 +191,10 @@ class BusinessUnitSetupDomain {
             usePickListCreateConfig: 'F',
             allowMassUpdateItemMaster: 'F'
         };
-        this.originalRecord = null;
         this.dataModified = true;
+        this.newRec = true;
+        this.saveDataDisable = false;
+        this.createNewDisable = true;
     }
 
     isDataModified () {
@@ -194,6 +207,8 @@ class BusinessUnitSetupDomain {
 
     dataSavedOrCleared () {
         this.dataModified = false;
+        this.newRec = false;
+        this.createNewDisable = false;
     }
 
     clearDomain() {
