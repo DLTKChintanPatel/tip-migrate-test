@@ -1,4 +1,4 @@
-// LINT_TAG 78C120E8886509A6DEFE8438A51BA33444C60DB48D6596F8C932B8EC47BE956F
+// LINT_TAG BAF14629ABDE2E05C8F6980E6E9FCC340C476139537434597DE68EE589C43624
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4172,20 +4172,24 @@ class DataService {
     }
 
     //Approval group code maintenance
-    findApprovalGroup( params ) {
-        return this.doPut("approvalGroup/query", params);
+    findApprovalGroup(params) {
+        return this.doPut("ac/getApprovalGroupsList", params);
     }
 
-    updateApprovalGroup( params ) {
-        return this.doPut("approvalGroup/createOrUpdate", params);
+    updateApprovalGroup(params) {
+        return this.doPut("ac/updateApprovalGroup", params);
     }
 
-    getApprovalLoginIdRelation( params ) {
-        return this.doPut("approvalGroup/loginIdRelation/list", params);
+    getApprovalLoginIdRelation(params) {
+        return this.doPut("ac/getApprGroupsRelationList", params);
     }
 
-    updateApprovalLoginIdRelation( params ) {
-        return this.doPut("approvalGroup/loginIdRelation/update", params);
+    updateApprovalLoginIdRelation(params) {
+        return this.doPut("ac/updateApprovalGroupRel", params);
+    }
+
+    removeApprovalLoginIdRelation(params) {
+        return this.doPut("ac/removeApprovalGroupRel", params);
     }
 
     //Record Lock
