@@ -1,4 +1,4 @@
-// LINT_TAG 906F4009D4A7914AA20445257F6E0C93E07F1113BDAF53F35CEDB69CDE955C27
+// LINT_TAG D3186C669462B0771B7A0C60F2F95D93F7BFF5C7037D7964CA252B9AF8A6C3B1
 'use strict';
 import $log from 'hlog';
 import ApprovalGroupController from './../approvalGroup.controller';
@@ -37,12 +37,12 @@ class ApprovalGroupQueryController extends ApprovalGroupController {
 
     performQuery(){
         let params ={
-            "approvalGroup": this.queryData.approvalGroup,
-            "groupName": this.queryData.groupName ? this.queryData.groupName : "",
+            "approvalGroup": this.domain.queryData.approvalGroup,
+            "groupName": this.domain.queryData.groupName ? this.domain.queryData.groupName : "",
             "businessUnit": this.userData.businessUnit,
-            "forceLoginidUse": this.queryData.forceLoginidUse == true ? "T" : (this.queryData.forceLoginidUse == false ? 'F' : this.queryData.forceLoginidUse),
-            "sendReminderEmail": this.queryData.sendReminderEmail == true ? "T" : (this.queryData.sendReminderEmail == false ? 'F' : this.queryData.sendReminderEmail),
-            "RStatus": this.domain.active == true ? "A" : "I"
+            "forceLoginidUse": this.domain.queryData.forceLoginidUse == true ? "T" : (this.domain.queryData.forceLoginidUse == false ? 'F' : this.domain.queryData.forceLoginidUse),
+            "sendReminderEmail": this.domain.queryData.sendReminderEmail == true ? "T" : (this.domain.queryData.sendReminderEmail == false ? 'F' : this.domain.queryData.sendReminderEmail),
+            "rstatus": this.domain.active == true ? "A" : "I"
         };
         this.approvalGroupQueryService.findApprovalGroup(params).then(data =>{
             if(data.message){
