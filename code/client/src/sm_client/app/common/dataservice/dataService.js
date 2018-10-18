@@ -1,4 +1,4 @@
-// LINT_TAG C46AE7692ECCEDBA108B3513CB93D677A4C29B3D03BA8A5AA4F3B710D2E0A98D
+// LINT_TAG A38A54C6DE65DD9CD7F0223EF79F8834C1988771C2FF62197A5099B27947ADA0
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4171,7 +4171,7 @@ class DataService {
         return this.doPut("securityGroup/getAllActiveType", params);
     }
 
-    //Approval group code maintenance
+    //Record Lock
     findApprovalGroup(params) {
         return this.doPut("ac/getApprovalGroupsList", params);
     }
@@ -4243,7 +4243,7 @@ class DataService {
         return this.doPut("cm/saveUpdateGeneralCustomerData", params);
     }
 
-   saveUpdateCustomerAddress(params) {
+    saveUpdateCustomerAddress(params) {
         return this.doPut("cm/saveUpdateCustomerAddress", params);
     }
     saveOrUpdateSecurityGroup(params) {
@@ -4258,9 +4258,22 @@ class DataService {
         return this.doPut("cm/deleteCustomerAddress", params);
     }
 
-    getToolForBuCreate(params) {
+    getCustomerSiteContactData(params) {
+        return this.doPut("cm/getCustomerSiteContactData", params);
+    }
+
+    deleteCustomerContact(params) {
+        return this.doPut("cm/deleteCustomerContact", params);
+    }
+
+    saveUpdateCustomerContact(params) {
+        return this.doPut("cm/saveUpdateCustomerContact", params);
+    }
+
+	getToolForBuCreate(params) {
         return this.doPut("getToolForBuCreate", params);
     }
+
 
     static factory ( $q, $http, restService ) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/

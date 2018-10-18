@@ -1,4 +1,4 @@
-// LINT_TAG A525641D01448C6E5FAACB1C9E4F00E441D04AE19F71C2C747733AA603C830E5
+// LINT_TAG E1311EA734B9FB56122DD859605297237D52FFF612BCA27618E1BE759E7BBEB6
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -161,7 +161,7 @@ class CustomerMasterController extends CodeMaintenanceController {
                 } else {
                     this.domain.selectedCustomerSiteData = data.data.customerSitesData;
                     this.copyAddressData = {};
-                    if(this.domain.selectedCustomerSiteData){
+                    if(this.domain.selectedCustomerSiteData.length > 0){
                         this.addressDataObj = this.domain.selectedCustomerSiteData[0];
                         this.copyAddressData = angular.copy(this.domain.selectedCustomerSiteData);
                     }else{

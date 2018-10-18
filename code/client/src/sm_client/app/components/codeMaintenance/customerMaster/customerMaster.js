@@ -1,4 +1,4 @@
-// LINT_TAG 1F5ADFDDFAF1DD1F1F8195594E870DDB06EAFDA08E0A79A8D97551EF0C6C262C
+// LINT_TAG 45B98B68AC3BDAC4D171AA31ADB120B26DC9BA000821954FFFC7D3E3B2FC39DC
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -14,6 +14,7 @@ import customerMasterList from './customerMasterList/customerMasterList';
 import customerMasterGeneral from './customerMasterGeneral/customerMasterGeneral';
 import customerMasterAddress from './customerMasterAddress/customerMasterAddress';
 import customerMasterContact from './customerMasterContact/customerMasterContact';
+import customerMasterPartNumber from './customerMasterPartNumber/customerMasterPartNumber';
 import customerMasterDomain from './customerMaster.domain';
 
 import 'angular-ui-sortable';
@@ -25,7 +26,8 @@ let customerMaster = angular.module('customermaster', [
     customerMasterList.name,
     customerMasterGeneral.name,
     customerMasterAddress.name,
-    customerMasterContact.name
+    customerMasterContact.name,
+    customerMasterPartNumber.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
