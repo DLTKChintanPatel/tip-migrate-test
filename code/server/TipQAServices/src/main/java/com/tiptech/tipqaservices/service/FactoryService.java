@@ -1,3 +1,4 @@
+// LINT_TAG BFBEB70DDAA601796355A666781CCAEE2249DA09A164D259AAA92EE707F7A0CB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,6 +9,7 @@ package com.tiptech.tipqaservices.service;
 import com.tiptech.tipqadatamodel.dao.FactoryDAO;
 import com.tiptech.tipqadatamodel.domain.GFactoryCode;
 import com.tiptech.tipqadatamodel.dto.FindFormFactoryCodeRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ListFactoryCodeRequestDTO;
 import com.tiptech.tipqaservices.dto.FactoryCodeListRequestDTO;
 import com.tiptech.tipqaservices.dto.FactoryCodeListResponseDTO;
 import java.util.ArrayList;
@@ -62,6 +64,14 @@ public class FactoryService {
         FactoryCodeListResponseDTO response = new FactoryCodeListResponseDTO();
         List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         List<GFactoryCode> factoryCodes = factoryDAO.getFactoryCodesPerModule(businessUnits, req);
+        response.setgFactoryCodesList(factoryCodes);
+        return response;
+    }
+    
+    public FactoryCodeListResponseDTO listFactoryCodes(ListFactoryCodeRequestDTO req) {
+        FactoryCodeListResponseDTO response = new FactoryCodeListResponseDTO();
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<GFactoryCode> factoryCodes = factoryDAO.listFactoryCodes(businessUnits, req);
         response.setgFactoryCodesList(factoryCodes);
         return response;
     }

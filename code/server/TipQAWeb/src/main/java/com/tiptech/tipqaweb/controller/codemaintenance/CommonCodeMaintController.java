@@ -1,4 +1,4 @@
-// LINT_TAG 5B07E0BB1E482EA189FCA0E8ABCABC4AFB63DFAAB1DBA5F242067451E6EFB76A
+// LINT_TAG 55BE9ACA3033296B50EF43CDD880B99CFE56E51435B363821660F93A2DEF52D7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -41,10 +41,13 @@ import com.tiptech.tipqadatamodel.dto.DefectLocationUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DesignAuthorityUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DispositionCodeUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DispositionCodeUpdateResponseDTO;
+import com.tiptech.tipqadatamodel.dto.FactoryCodeUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.FactoryCodeUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GetWarehouseItemRelationListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetWarehouseItemRelationListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GetWarehouseListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetWarehouseListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.ListFactoryCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ProgramCodeListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ProgramCodeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ProgramCodeUpdateRequestDTO;
@@ -87,6 +90,7 @@ import com.tiptech.tipqaservices.dto.DefectCodeUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.DesignAuthorityListRequestDTO;
 import com.tiptech.tipqaservices.dto.DesignAuthorityListResponseDTO;
 import com.tiptech.tipqaservices.dto.DesignAuthorityUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.FactoryCodeListResponseDTO;
 import com.tiptech.tipqaservices.dto.GetPersonnelTitleDTO;
 import com.tiptech.tipqaservices.dto.SaveOrUpdateTitleOccupationRequestDTO;
 import com.tiptech.tipqaservices.dto.TitleOccupationQueryRequestDTO;
@@ -95,6 +99,7 @@ import com.tiptech.tipqaservices.dto.SaveCountryCodeRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveCountryCodeResponseDTO;
 import com.tiptech.tipqaservices.dto.SuccessDTO;
 import com.tiptech.tipqaservices.service.CommonCodeMaintService;
+import com.tiptech.tipqaservices.service.FactoryService;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -115,6 +120,26 @@ public class CommonCodeMaintController {
     
     @Autowired
     private CommonCodeMaintService commonCodeMaintService;
+    
+    @Autowired
+    private FactoryService factoryService;
+    
+
+    @RequestMapping(value = "/cm/listFactoryCodes", method = RequestMethod.PUT)
+    public FactoryCodeListResponseDTO listFactoryCodes(@RequestBody ListFactoryCodeRequestDTO req) {
+        FactoryCodeListResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = factoryService.listFactoryCodes(req);
+            }
+        } catch (Exception e) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new FactoryCodeListResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
     
     @RequestMapping(value = "/cm/getBinLocationList", method = RequestMethod.PUT)
     public BinLocationListResponseDTO commonCriteriaLookup(@RequestBody BinLocationListRequestDTO request) {
@@ -478,6 +503,22 @@ public class CommonCodeMaintController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new WorkOrderTypeUpdateResponseDTO();
+            response.setMessage(e.getMessage());
+            return response;
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/cm/updateSaveFactoryCode", method = RequestMethod.PUT)
+    public FactoryCodeUpdateResponseDTO updateSaveFactoryCode(@RequestBody FactoryCodeUpdateRequestDTO request) {
+        FactoryCodeUpdateResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = commonCodeMaintService.updateSaveFactoryCode(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new FactoryCodeUpdateResponseDTO();
             response.setMessage(e.getMessage());
             return response;
         }
