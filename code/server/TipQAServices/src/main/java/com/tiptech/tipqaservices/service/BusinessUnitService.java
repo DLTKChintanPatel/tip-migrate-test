@@ -1,4 +1,4 @@
-// LINT_TAG E92F2B6D982015368681B83D18F8A3DF004A13823579F750DB930B24E95476C4
+// LINT_TAG A5420CC26F096DCBD7883988D98DA9C549672BCDC5C83DB7FA84E8221F524242
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,6 +8,8 @@
 package com.tiptech.tipqaservices.service;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
+import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
+import com.tiptech.tipqadatamodel.dto.getToolForBuCreateRequestDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
@@ -213,6 +215,12 @@ public class BusinessUnitService {
             response.setBusinessUnitResponseObj(buDTO);
         }
         return response;        
+    }
+    
+    public getToolForBuCreateRequestDTO getToolForBuCreate(BaseRequestDTO req){
+        getToolForBuCreateRequestDTO response = new getToolForBuCreateRequestDTO();
+        response.setToolType(businessUnitDao.getToolForBuCreate());
+        return response;
     }
 
 }

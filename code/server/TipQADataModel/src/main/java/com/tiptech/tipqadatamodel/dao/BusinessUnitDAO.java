@@ -1,10 +1,11 @@
-// LINT_TAG 753483DB9EE16E5CF0DA2ED4CABB9668597A3F1E1C667172B0E4D8A53E2AEF4
+// LINT_TAG EA613E953D2B144CC77290462BC1154ADBAB65C4A872055E78F9C45B052F17B2
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcIdSecgrpRel;
 import com.tiptech.tipqadatamodel.domain.AcIds;
 import com.tiptech.tipqadatamodel.domain.AcIdsBum;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
+import com.tiptech.tipqadatamodel.domain.GtType;
 import com.tiptech.tipqadatamodel.dto.MasterBUDTO;
 import com.tiptech.tipqadatamodel.dto.ChildBUDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
@@ -378,5 +379,16 @@ public class BusinessUnitDAO extends BaseDAO {
         acIdsBum.setPrintPartCost("F");
         acIdsBum.setProjectAccess("D");
      }
+     
+    public List<GtType> getToolForBuCreate() {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GtType.class);
+        //unknown why max rev was being called
+//        cr.setProjection(Projections.projectionList()
+//            .add(Projections.groupProperty("gtTypePk"))
+//            .add(Projections.max("typeRev")));
+        List<GtType> response = cr.list();
+        return response;
+    }
 }
 
