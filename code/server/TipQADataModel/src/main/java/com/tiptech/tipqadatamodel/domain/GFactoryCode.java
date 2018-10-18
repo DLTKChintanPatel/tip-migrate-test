@@ -1,5 +1,9 @@
+// LINT_TAG 698DCF040ECDCAF95429D4EF6E64940D0BB801626B0F2F95643A7090EEE8BCBB
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
+
+import com.fasterxml.jackson.annotation.JsonProperty;
+
 
 
 
@@ -12,6 +16,7 @@ public class GFactoryCode  implements java.io.Serializable {
      private long GFactoryCodePk;
      private String factoryCode;
      private String factoryDesc;
+     @JsonProperty("RStatus")
      private String RStatus;
      private String appliesToAm;
      private String appliesToIp;

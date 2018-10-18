@@ -1,10 +1,12 @@
-// LINT_TAG AC36E29772263D18AC4A9404BD3817AD5BEC1E7F0C60FF71516480D8A5A20F00
+// LINT_TAG 8D304234C298C6581BFB8AA04927263AEC418BFAD5A40FDBB8D9B80F4D5C1EF7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
  * and open the template in the editor.
  */
 package com.tiptech.tipqadatamodel.dto;
+
+import com.fasterxml.jackson.annotation.JsonProperty;
 
 /**
  *
@@ -14,6 +16,7 @@ public class ListFactoryCodeRequestDTO extends BaseRequestDTO {
 
     private String factoryCode;
     private String factoryDesc;
+    @JsonProperty("RStatus")
     private String RStatus;
     private String appliesToAm;
     private String appliesToIp;

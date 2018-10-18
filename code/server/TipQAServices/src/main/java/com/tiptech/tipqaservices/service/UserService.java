@@ -1,4 +1,4 @@
-// LINT_TAG EFE3C03723AC3C26C870578835545D92E8660B5931B4745B4B176A14D471B345
+// LINT_TAG E82156088DFC5CCAA0B782EDD10D498D17767A901124ACF248E525E4795FDDA3
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -424,12 +424,8 @@ public class UserService {
             Map.Entry<String, MenuItemDTO> menuAccessEntry =  (Map.Entry<String, MenuItemDTO>) menuAccessEntrySetIter.next();
             MenuItemDTO menuItem = menuAccessEntry.getValue();
             if(menuItem.getAccessType().equals("N") || menuItem.getAccessType().equals("V")) {
-                System.out.println("GOT ACCESS TYPE - " + menuAccessEntry.getKey() + " : " + menuItem.getAccessType());
+                System.out.println("GOT ACCESS TYPE - " + menuAccessEntry.getKey() + " : " + menuItem.getAccessType() + "\n\t");
             }
-            if(menuAccessEntry.getKey().startsWith("IP")) {
-               System.out.println(menuAccessEntry.getKey() + "\n\t" +menuAccessEntry.getValue());
-            }
-            System.out.println("MENU ACCESS KEY: " + menuAccessEntry.getKey() + "\n\t");
         }
         */
         // ---------------------------------------

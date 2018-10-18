@@ -1,4 +1,4 @@
-// LINT_TAG ACD045D4D8BDF85FE77BBE68BD484CE11C3025884FF80656D6E5AFF988CD84DD
+// LINT_TAG 6D8B2D7F2AE324AC70BE8DA1A38CF883D48DDE9A4C6FB30C80BBB12334C95F9B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -146,32 +146,32 @@ public class FactoryDAO {
         if("T".equals(req.getAppliesToAm())) {
             cr.add(Restrictions.eq("appliesToAm", "T"));
         } else if("F".equals(req.getAppliesToAm())) {
-            cr.add(Restrictions.eq("appliesToAm", "T"));
+            cr.add(Restrictions.eq("appliesToAm", "F"));
         }
         if("T".equals(req.getAppliesToIp())) {
             cr.add(Restrictions.eq("appliesToIp", "T"));
         } else if("F".equals(req.getAppliesToIp())) {
-            cr.add(Restrictions.eq("appliesToIp", "T"));
+            cr.add(Restrictions.eq("appliesToIp", "F"));
         }
         if("T".equals(req.getAppliesToRi())) {
             cr.add(Restrictions.eq("appliesToRi", "T"));
         } else if("F".equals(req.getAppliesToRi())) {
-            cr.add(Restrictions.eq("appliesToRi", "T"));
+            cr.add(Restrictions.eq("appliesToRi", "F"));
         }
         if("T".equals(req.getAppliesToNc())) {
             cr.add(Restrictions.eq("appliesToNc", "T"));
         } else if("F".equals(req.getAppliesToNc())) {
-            cr.add(Restrictions.eq("appliesToNc", "T"));
+            cr.add(Restrictions.eq("appliesToNc", "F"));
         }
         if("T".equals(req.getAppliesToCa())) {
             cr.add(Restrictions.eq("appliesToCa", "T"));
         } else if("F".equals(req.getAppliesToCa())) {
-            cr.add(Restrictions.eq("appliesToCa", "T"));
+            cr.add(Restrictions.eq("appliesToCa", "F"));
         }
         if("T".equals(req.getAppliesToDm())) {
             cr.add(Restrictions.eq("appliesToDm", "T"));
         } else if("F".equals(req.getAppliesToDm())) {
-            cr.add(Restrictions.eq("appliesToDm", "T"));
+            cr.add(Restrictions.eq("appliesToDm", "F"));
         }
     
         List<GFactoryCode> factoryCodes = cr.list();
