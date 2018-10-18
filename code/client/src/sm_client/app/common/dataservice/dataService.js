@@ -1,4 +1,4 @@
-// LINT_TAG F14AEC9DEA5F9628798FADD42170ADC8CDBA0FECE517CF2E23DA221004E9FC1F
+// LINT_TAG A38A54C6DE65DD9CD7F0223EF79F8834C1988771C2FF62197A5099B27947ADA0
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4172,6 +4172,27 @@ class DataService {
     }
 
     //Record Lock
+    findApprovalGroup(params) {
+        return this.doPut("ac/getApprovalGroupsList", params);
+    }
+
+    updateApprovalGroup(params) {
+        return this.doPut("ac/updateApprovalGroup", params);
+    }
+
+    getApprovalLoginIdRelation(params) {
+        return this.doPut("ac/getApprGroupsRelationList", params);
+    }
+
+    updateApprovalLoginIdRelation(params) {
+        return this.doPut("ac/updateApprovalGroupRel", params);
+    }
+
+    removeApprovalLoginIdRelation(params) {
+        return this.doPut("ac/removeApprovalGroupRel", params);
+    }
+
+    //Record Lock
     saveOrUpdateRecordLock(params) {
         return this.doPut("saveOrUpdateRecordLock", params);
     }
@@ -4248,6 +4269,11 @@ class DataService {
     saveUpdateCustomerContact(params) {
         return this.doPut("cm/saveUpdateCustomerContact", params);
     }
+
+	getToolForBuCreate(params) {
+        return this.doPut("getToolForBuCreate", params);
+    }
+
 
     static factory ( $q, $http, restService ) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/

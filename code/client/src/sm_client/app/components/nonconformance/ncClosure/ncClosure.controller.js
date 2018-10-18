@@ -1,4 +1,4 @@
-// LINT_TAG 7547B6347792BE05DDC1696D15ECF3DB07FC6460FDD077701FDB26D7FE144B2F
+// LINT_TAG 6B2B7449A677DB5FD25797BE1C6674FC090D45557DC0B71801E197AC7F96F928
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -14,6 +14,7 @@ class ncClosureController extends NonconformanceController {
         this.processClick = false;
         this.ncClosureService = ncClosureService;
         this.ncScope = $scope;
+        this.$q = $q;
         this.lookUp = {};
         this.siState = this.domain.getSiStateData();
         this.parentScope = $scope.$parent.$parent.vm;
@@ -426,11 +427,7 @@ class ncClosureController extends NonconformanceController {
                     let message = data.message;
                     let self = this;
                     if ( message ) {
-                        if ( message.indexOf( "exception" ) >= 0 ) {
-                            this.warningMessage = message;
-                        } else {
-                            this.warningMessage = this.vari[0][message];
-                        }
+                        this.warningMessage = this.getVariMessage(message);
                         angular.element( '#warningMessNcClose' ).modal( 'show' );
                     } else {
                         this.ncData.nclinesCls = data.ncLineClsList;
@@ -668,8 +665,9 @@ class ncClosureController extends NonconformanceController {
         this.ncLineItemOrig = jQuery.extend( true, {}, this.ncLineItem );
         // this.formatDate();
         this.clsAttachSettings.attachmentGrp = this.ncLineItem.attachmentGrp;
-        this.loadMemoTextForLetter();
-        this.assignViewDataSources( this.generalView, this.standardView, this.NCDrawerView );
+        this.loadMemoTextForLetter().then( () => {
+            this.assignViewDataSources( this.generalView, this.standardView, this.NCDrawerView );
+        });
     }
 
     updateMemosTextForLetter () {
@@ -701,6 +699,10 @@ class ncClosureController extends NonconformanceController {
         } else {
             this.ncLineItem.clsCommentsText = '';
         }
+        let prom = this.$q((resolve,reject) => {
+            resolve();
+        });
+        return prom;
     }
 
     saveClsCommentsAttachments ( attachmentGrp ) {

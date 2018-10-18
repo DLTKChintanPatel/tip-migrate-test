@@ -1,4 +1,4 @@
-// LINT_TAG 3CD8D934DEE37338B6DF6751C5D92A43711FA0EF2B752352375D7F06C648FACD
+// LINT_TAG BEB28DCF95C24218F0005E4024584D27DE3957988058907DB131BE7AB15848A0
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -750,7 +750,8 @@ class CopyMultiNcFormController {
             }
         } else {
             $log.info("copyNC from new nc list");
-            if (this.cmnfSelectedRow.ncsn == this.newNc.ncsn) {
+            
+            if (!this.cmnfSelectedRow || (this.cmnfSelectedRow.ncsn == this.newNc.ncsn)) {
                 this.ncCounter++;
             }
             // get copy from last in list

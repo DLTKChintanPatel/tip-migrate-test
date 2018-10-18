@@ -1,0 +1,28 @@
+// LINT_TAG 35486885D78B730EA59BB0A603CBD6726D476EABD6448FCB6AE93A291E2A9336
+'use strict';
+import angular from 'angular';
+import 'angular-ui-router';
+import 'angular-sanitize';
+import * as jQuery from 'jquery';
+import * as Globalize from 'jquery/globalize';
+import * as dx from 'DevExpress';
+import Grid from './../../../grid/grid';
+import approvalGroupListComponent from './approvalGroupList.component';
+import approvalGroupListService from './approvalGroupList.svc';
+
+let approvalGroupList = angular.module('approvalGroupList', [
+	'ui.router','dx','ngSanitize','app.common', 'grid'
+])
+    .config(($stateProvider, $urlRouterProvider)=>{
+        $urlRouterProvider.otherwise('/');
+
+        $stateProvider
+            .state('app.approvalgroup.approvalgrouplist', {
+                url: '/approvalgrouplist',
+                template: '<approvalgrouplist></approvalgrouplist>'
+            });
+    })
+.directive('approvalgrouplist', approvalGroupListComponent)
+.factory('approvalGroupListService', approvalGroupListService.factory);
+
+export default approvalGroupList;
