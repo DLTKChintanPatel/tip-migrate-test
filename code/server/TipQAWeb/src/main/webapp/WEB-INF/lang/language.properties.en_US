@@ -5766,3 +5766,4 @@ CATEGORY_VALIDATION = Category Validation
 LOCATION_VALIDATION = Location Validation 
 MAINTENANCE_SCREEN = Maintenance Screen 
 TOOL_TYPE = Tool Type
+ENTER_FACTORY_CODE =  Please enter a Factory Code before continuing.
