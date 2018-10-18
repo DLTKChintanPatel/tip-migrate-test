@@ -107,9 +107,9 @@ public class BusinessUnitDAO extends BaseDAO {
         
         sql.append("select BUSINESS_UNIT \n");
         sql.append("from G_BUSINESS_UNIT \n");
-        sql.append("where (R_STATUS = 'A') \n");
+        sql.append("where (R_STATUS = A) \n");
         sql.append("and (PARENT_BU  = :businessUnit) \n");
-        sql.append("and (BUSINESS_UNIT in (select business_unit from AC_IDS_BUM where LOGINID = :login and ALLOW_BU_ACCESS = 'T') \n ");
+        sql.append("and (BUSINESS_UNIT in (select business_unit from AC_IDS_BUM where LOGINID = :login and ALLOW_BU_ACCESS = T) \n ");
         sql.append("or  BUSINESS_UNIT in (select business_unit from ");
         sql.append(pwadmin);
         sql.append(" where SECURITY_GROUP in (:secGroup)) ) \n");
@@ -159,7 +159,7 @@ public class BusinessUnitDAO extends BaseDAO {
         sql.append( "SELECT BUSINESS_UNIT \n" );
         sql.append( "FROM AC_IDS_BUM \n" );
         sql.append( "WHERE LOGINID = :log \n");
-        sql.append( "AND ALLOW_BU_ACCESS = 'T' \n");
+        sql.append( "AND ALLOW_BU_ACCESS = T \n");
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("log", loginId);
         List<Object[]> queryResult = query.list();
@@ -183,7 +183,7 @@ public class BusinessUnitDAO extends BaseDAO {
 //                    "FROM  G_BUSINESS_UNIT \n" +
 //                    "WHERE BUSINESS_UNIT = B.BUSINESS_UNIT) \n" +
 //                    "AND  A.LOGINID = :loginId \n" +
-//                    "and B.R_STATUS = 'A'");
+//                    "and B.R_STATUS = A");
 //        
         sql.append("SELECT A.BUSINESS_UNIT, B.BU_IS_MASTER_BU, B.PARENT_BU, B.BUSINESS_UNIT_DESC \n" +
                     "FROM AC_IDS_BUM A \n" +
@@ -195,7 +195,7 @@ public class BusinessUnitDAO extends BaseDAO {
                     "    WHERE BUSINESS_UNIT = B.BUSINESS_UNIT \n" +
                     "  ) \n" +
                     "WHERE A.LOGINID  = :loginId \n" +
-                    "AND B.R_STATUS = 'A'");
+                    "AND B.R_STATUS = A");
         
         SQLQuery query = session.createSQLQuery(sql.toString());
         query.setParameter("loginId", loginId);
@@ -252,12 +252,12 @@ public class BusinessUnitDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sql = new StringBuilder(2048);
         String selectSql = "select BUSINESS_UNIT from G_BUSINESS_UNIT ";
-        String whereSql = "where (R_STATUS = 'A') ";
+        String whereSql = "where (R_STATUS = A) ";
 
         sql.append(selectSql);
         sql.append(whereSql);
         sql.append("  and (BUSINESS_UNIT = :businessUnit) ");
-        sql.append("  and ((PARENT_BU is null) or (PARENT_BU = '') or (PARENT_BU <> BUSINESS_UNIT)) ");
+        sql.append("  and ((PARENT_BU is null) or (PARENT_BU = ) or (PARENT_BU <> BUSINESS_UNIT)) ");
         sql.append("union ");
         sql.append(selectSql);
         sql.append(whereSql);
@@ -278,7 +278,7 @@ public class BusinessUnitDAO extends BaseDAO {
                     "                   FROM G_BUSINESS_UNIT\n" +
                     "                  WHERE     BUSINESS_UNIT = BU.BUSINESS_UNIT\n" +
                     "                        AND (R_STATUS = BU.R_STATUS)))\n" +
-                    "       AND (R_STATUS = 'A')");          
+                    "       AND (R_STATUS = A)");          
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.addEntity(GBusinessUnit.class);
@@ -384,67 +384,6 @@ public class BusinessUnitDAO extends BaseDAO {
         acIdsBum.setPrintPartCost("F");
         acIdsBum.setProjectAccess("D");
      }
-     
-    public boolean createBusinessUnit(GBusinessUnit businessUnitObj) throws Exception {
-        Transaction tx = null;
-        Session session = sessionFactory.openSession();
-        Boolean success = false;
-        try{
-           tx = session.beginTransaction();
-           tx.setTimeout(1000);
-
-           session.save(businessUnitObj);
-           
-           
-           
-           
-           
-           
-           AcIdsBum acIdsBum = getAcIdsBumByBusinessUnitAndLoginId(businessUnitObj.getBusinessUnit(), businessUnitObj.getAdministrator(), businessUnitObj.getRevisedBy());
-           AcIdsBumAudit acIdsBumAudit = new AcIdsBumAudit();
-           if(acIdsBum.getRevision() == 1){
-               session.save(acIdsBum);
-               
-           }
-           else{
-               session.update(acIdsBum);
-           }
-           BeanUtils.copyProperties(acIdsBum, acIdsBumAudit);
-           session.save(acIdsBumAudit);
-           
-           AcIdSecgrpRel acIdSecgrpRel = securityDAO.getAcIdSecgrpRel(businessUnitObj.getBusinessUnit(), businessUnitObj.getAdministrator());
-           if(isNull(acIdSecgrpRel)){
-               acIdSecgrpRel = new AcIdSecgrpRel();
-               acIdSecgrpRel.setAcIdSecgrpRelPk(0);
-               acIdSecgrpRel.setLoginid(businessUnitObj.getAdministrator());
-               acIdSecgrpRel.setSecurityGroup("SUPERUSER");
-               acIdSecgrpRel.setBusinessUnit(businessUnitObj.getBusinessUnit());
-               acIdSecgrpRel.setAllowMaintainPublicGrids("F");
-               session.save(acIdSecgrpRel);
-           }
-           
-           tx.commit();
-           session.close();
-           success = true;
-        }catch(Exception e){
-            if(tx != null){
-                tx.rollback();
-            }
-            success = false;
-            throw e;
-        } finally {
-            session.close();
-        }
-        return success;
-    }
     
-    public void saveOrUpdateObjectInDb(Object object, Session session) throws Exception {
-        try {
-            session.saveOrUpdate(object);
-        } catch (IllegalArgumentException e) {
-            Exception exception = new Exception(e);
-            throw exception;
-        }
-    }
 }
 
