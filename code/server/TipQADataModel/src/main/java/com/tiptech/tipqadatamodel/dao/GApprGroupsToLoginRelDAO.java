@@ -10,10 +10,17 @@ import com.tiptech.tipqadatamodel.domain.GApprGroupsToLoginRel;
 import java.util.ArrayList;
 import java.util.List;
 import static java.util.Objects.isNull;
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaBuilder.In;
+import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Root;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.codehaus.plexus.util.StringUtils;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
+import org.hibernate.Transaction;
 import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
@@ -27,6 +34,8 @@ import org.springframework.transaction.annotation.Transactional;
 @Transactional
 public class GApprGroupsToLoginRelDAO {
 
+    final static Logger logger = LogManager.getLogger(GApprGroupsToLoginRelDAO.class);
+    
     @Autowired
     private SessionFactory sessionFactory;
 
@@ -42,6 +51,36 @@ public class GApprGroupsToLoginRelDAO {
         List<GApprGroupsToLoginRel> recordList = cr.list();
         if ( isNull( recordList ) || recordList.isEmpty() ) {
             return null;
+        }
+        return recordList;
+    }
+    
+    public List<GApprGroupsToLoginRel> getGApprGroupsToLoginRelRecords(String approvalGroup, List<String> buList) {
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<GApprGroupsToLoginRel> criteria = builder.createQuery(GApprGroupsToLoginRel.class);
+        Root<GApprGroupsToLoginRel> root = criteria.from(GApprGroupsToLoginRel.class);
+        if(StringUtils.isNotEmpty(approvalGroup)) {
+            if(approvalGroup.contains("%") || approvalGroup.contains("_")) {
+                criteria.select(root).where(builder.like(root.get("approvalGroup"), approvalGroup));
+            } else {
+                criteria.select(root).where(builder.equal(root.get("approvalGroup"), approvalGroup));
+            }
+        }
+        In<String> inBuList = builder.in(root.get("businessUnit"));
+        if(buList.isEmpty()) {
+            inBuList.value((String)null);
+        } else {
+            for(String bu : buList) {
+                inBuList.value(bu);
+            }
+        }
+        criteria.where(inBuList);
+
+        List<GApprGroupsToLoginRel> recordList = session.createQuery(criteria).getResultList();
+
+        if ( isNull( recordList ) ) {
+            recordList = new ArrayList<>();
         }
         return recordList;
     }
@@ -71,6 +110,45 @@ public class GApprGroupsToLoginRelDAO {
             recordList = new ArrayList<>();
         }
         return recordList;
+    }
+    
+    public GApprGroupsToLoginRel getGApprGroupsToLoginRel(String approvalGroup, String businessUnit, String appliesToModule, String loginid) throws Exception {
+        Session session = sessionFactory.getCurrentSession();
+
+        return getGApprGroupsToLoginRel(approvalGroup, businessUnit, appliesToModule, loginid, session);
+    }
+
+    public GApprGroupsToLoginRel getGApprGroupsToLoginRel(String approvalGroup, String businessUnit, String appliesToModule, String loginid, Session session) throws Exception {
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<GApprGroupsToLoginRel> criteria = builder.createQuery(GApprGroupsToLoginRel.class);
+        Root<GApprGroupsToLoginRel> root = criteria.from(GApprGroupsToLoginRel.class);
+        criteria.select(root).where(builder.equal(root.get("approvalGroup"), approvalGroup));
+        criteria.select(root).where(builder.equal(root.get("businessUnit"), businessUnit));
+        criteria.select(root).where(builder.equal(root.get("appliesToModule"), appliesToModule));
+        criteria.select(root).where(builder.equal(root.get("loginid"), loginid));
+        GApprGroupsToLoginRel record = session.createQuery(criteria).getSingleResult();
+
+        return record;
+    }
+
+    public boolean deleteGApprGroupsToLoginRel(String approvalGroup, String businessUnit, String appliesToModule, String loginid) throws Exception {
+        Transaction tx = null;
+        try(Session session = sessionFactory.openSession()) {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+
+            GApprGroupsToLoginRel record = getGApprGroupsToLoginRel(approvalGroup, businessUnit, appliesToModule, loginid, session);
+            session.delete(record);
+
+            tx.commit();
+        } catch (Throwable e) {
+            if(tx != null) {
+                tx.rollback();
+            }
+            logger.error(e.getMessage());
+            throw (e);
+        }
+        return true;
     }
 
 }
