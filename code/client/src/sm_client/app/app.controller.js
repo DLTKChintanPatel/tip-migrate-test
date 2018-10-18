@@ -1,4 +1,4 @@
-// LINT_TAG A9E10FD06ABB4AEF5C0E7FC37707345F75A03A131106E32DD5C4BD293F6CBAFE
+// LINT_TAG 7D36E55DDBE613FA62B5CFD40BEEA37989653BB7C43D63FA51CA56A7A3BCC0ED
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2128,42 +2128,27 @@ class AppController extends ComponentController {
     getReceivingInspection(lang) {
         let megaMenu = {
             "megaMenu": {
-                "heading": "Source Inspection",//TODO: need to cahange as lang.Server_Menu_Key_Name
+                "heading": lang.SOURCE_INSPECTION,
                 "menuItem": [
                     {
-                        "menuName": "Process",//TODO: need to cahange as lang.Server_Menu_Key_Name
+                        "menuName": lang.PROCESS,
                         "ul": [
                             {
                                 "li": [
                                     {
                                         "isVisible": this.userCanViewPage('RIfrmRIInspect2'),
-                                        "name": "Source Inspection",//TODO: need to cahange as lang.Server_Menu_Key_Name
+                                        "name": lang.SOURCE_INSPECTION,
                                         "url": "app.sourceinspection.sourcelist"
                                     },
                                     {
                                         "isVisible": this.userCanViewPage('RIfrmRiPoLineItem2'),
-                                        "name":"Purchasing Detail",//TODO: need to cahange as lang.Server_Menu_Key_Name
+                                        "name":lang.PURCHASING_DETAIL,
                                         "url": "app.suppliermanagement.purchasingdetail.querybuild",
                                         "accessType": this.userData.menuAccessMap["RIfrmRiPoLineItem2"] ? this.userData.menuAccessMap["RIfrmRiPoLineItem2"].accessType : "N"
                                     }
                                 ]
                             }
                         ]
-                    },
-                    {
-                        "menuName": "Reports"//TODO: need to cahange as lang.Server_Menu_Key_Name
-                    },
-                    {
-                        "menuName": lang.ADMINISTRATION,
-                        "ul": [
-                            {
-                                "li": [
-                                ]
-                            }
-                        ]
-                    },
-                    {
-                        "menuName": lang.SET_UP
                     }
                 ]
             }
