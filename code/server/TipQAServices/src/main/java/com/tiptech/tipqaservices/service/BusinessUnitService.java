@@ -1,4 +1,4 @@
-// LINT_TAG E92F2B6D982015368681B83D18F8A3DF004A13823579F750DB930B24E95476C4
+// LINT_TAG C8D317E3A57DB90705A291D4A3F1841C61EBD13A0DFE6F69891355216E3755EE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -34,6 +34,12 @@ public class BusinessUnitService {
     @Autowired
     private BusinessUnitDAO businessUnitDao;
     
+//    @Autowired
+//    private BusinessUnitHelperDAO businessUnitHelperDao;
+//    
+//    @Autowired
+//    private SecurityGroupService securityGroupService;
+//    
     @Autowired
     private DateUtils dateUtils;
     
@@ -43,6 +49,9 @@ public class BusinessUnitService {
     @Autowired
     private UserInfo userInfo;
     
+//    @Autowired
+//    private SessionFactory sessionFactory;
+//    
      /* If current BU is MBU then return MBU. If current BU is CBU then return CBU and its MBU*/
     public List<String> getBusinessUnitList(String childBusinessUnit){
         GBusinessUnit gBusinessUnit = businessUnitDao.getGBusinessUnit(childBusinessUnit);
@@ -198,11 +207,23 @@ public class BusinessUnitService {
             }
             GBusinessUnit buFromDbOld = businessUnitDao.getGBusinessUnit(request.getBusinessUnitObj().getBusinessUnit());
             buFromDbOld.setRStatus("I");
-            businessUnitDao.saveOrUpdateBusinessUnit(buFromDb, buFromDbOld, false);
+            businessUnitDao.updateBusinessUnit(buFromDb, buFromDbOld);
             
         }
         else if(request.isIsCreating()){
             //TODO
+            buFromDb = businessUnitDao.getGBusinessUnit(request.getBusinessUnitObj().getBusinessUnit());
+            if(!isNull(buFromDb)){
+                if(buFromDb.getRStatus().equals("A")){
+                    response.setMessage("ACTIVE_DUPLICATE_BU_EXIST");
+                }
+                else{
+                    response.setMessage("INACTIVE_DUPLICATE_BU_EXIST");
+                }
+            }
+            else{
+//                this.createBusinessUnit(request.getBusinessUnitObj());
+            }
         }
         if(isNullorEmpty(response.getMessage())){
 //            if("T".equals(request.getNcType().getIsCommentRevised())){
@@ -222,5 +243,320 @@ public class BusinessUnitService {
         response.setToolType(businessUnitDao.getToolForBuCreate());
         return response;
     }
+    
+//    private void createBusinessUnit(GBusinessUnit businessUnit) throws Exception{
+//        Session session = sessionFactory.openSession();
+//        Transaction tx = session.beginTransaction();
+//        tx.setTimeout(10000);
+//        
+//        try {
+//            businessUnit.setDateRevised(dateUtils.getCurrentDBDate());
+//            businessUnit.setBusinessUnitRev(1);
+//            businessUnit.setRevisedBy(userInfo.getLoginId());
+//            this.handleInsertingSecurityGroupAndPwAdmin(businessUnit, session);
+//            //this.handleInsertingMiscData(businessUnit, session);
+//            this.handleGtCriteriaData(businessUnit, session);
+//            this.handleIpModuleDefaultData(businessUnit, session);
+//            this.handleNcModuleDeafultData(businessUnit, session);
+//            this.handleRiModuleDeafultData(businessUnit, session);
+//            this.handleSrModuleDefaulrData(businessUnit, session);
+////            this.handleAgentsDefaulrData(businessUnit, session); // TODO
+//            tx.commit();
+//            session.close();
+//        } catch (Exception e) {
+//            tx.rollback();
+//            session.close();
+//            throw e;
+//        }
+//    }
+    
+//    private void handleInsertingSecurityGroupAndPwAdmin(GBusinessUnit businessUnitObj, Session session) throws Exception{
+//        String businessUnit = businessUnitObj.getBusinessUnit();
+//        AcSecurityGroup secGroup = new AcSecurityGroup(0, "SUPERUSER", "Administrator's Security Group", businessUnit, "T", "T", "F", "F", "D", "D", "D", "D", "D", "D", "F",  "F",  "F",  "F",  "F", "A", "T", "F", "F", "F", "F", "F", "F", "T", "T");
+//        CaPwadmin caPwadmin = null;
+//        AcPwadmin acPwadmin = null;
+//        ChPwadmin chPwadmin = null;
+//        IpPwadmin ipPwadmin = null;
+//        NcPwadmin ncPwadmin = null;
+//        RiPwadmin riPwadmin = null;
+//        SnPwadmin snPwadmin = null;
+//        SpcPwadmin spcPwadmin = null;
+//        SfePwadmin sfePwadmin = null;
+//        SrPwadmin srPwadmin = null;
+//        TmPwadmin tmPwadmin = null;
+//        AmPwadmin amPwadmin = null;
+//        DmPwadmin dmPwadmin = null;
+//        securityGroupService.setDeafultPwadmins(caPwadmin, acPwadmin, chPwadmin, ipPwadmin, ncPwadmin, riPwadmin, snPwadmin, spcPwadmin, sfePwadmin, srPwadmin, tmPwadmin, amPwadmin, dmPwadmin, "SUPERUSER", businessUnit);
+//        ZNextId zNextIdForGt = new ZNextId(0, "AC_GT_ACCESS", "AC_GTSN", 1, businessUnit);
+//        GtPwadmin gtPwadmin = new GtPwadmin(0, 1, "F", "T", "F", "F", businessUnit, "F", "F", "F", "F", "F", "F", "F", "F", "F", "F", "T", "T", "F", "F", "F", "F");
+//        businessUnitHelperDao.saveOrUpdateObjectInDb(secGroup, session);
+//        businessUnitHelperDao.saveOrUpdateObjectInDb(caPwadmin, session);
+//        businessUnitHelperDao.saveOrUpdateObjectInDb(acPwadmin, session);
+//        businessUnitHelperDao.saveOrUpdateObjectInDb(chPwadmin, session);
+//        businessUnitHelperDao.saveOrUpdateObjectInDb(ipPwadmin, session);
+//        businessUnitHelperDao.saveOrUpdateObjectInDb(ncPwadmin, session);
+//        businessUnitHelperDao.saveOrUpdateObjectInDb(riPwadmin, session);
+//        businessUnitHelperDao.saveOrUpdateObjectInDb(snPwadmin, session);
+//        businessUnitHelperDao.saveOrUpdateObjectInDb(spcPwadmin, session);
+//        businessUnitHelperDao.saveOrUpdateObjectInDb(sfePwadmin, session);
+//        businessUnitHelperDao.saveOrUpdateObjectInDb(srPwadmin, session);
+//        businessUnitHelperDao.saveOrUpdateObjectInDb(tmPwadmin, session);
+//        businessUnitHelperDao.saveOrUpdateObjectInDb(amPwadmin, session);
+//        businessUnitHelperDao.saveOrUpdateObjectInDb(dmPwadmin, session);
+//        businessUnitHelperDao.saveOrUpdateObjectInDb(zNextIdForGt, session);
+//        businessUnitHelperDao.saveOrUpdateObjectInDb(gtPwadmin, session);
+//    }
+    
+    //private void handleInsertingMiscData(GBusinessUnit businessUnitObj, Session session) throws Exception{
+        //Need to chnage Design since there is around 1000 insert happens
+//        String businessUnit = businessUnitObj.getBusinessUnit();
+//        GSamplePlans samplePlan1 = new GSamplePlans(0, "%", businessUnit, "Percentage", new Long(1), "T", "T", "T");
+//        GSamplePlans samplePlan2 = new GSamplePlans(0, "F", businessUnit, "Fixed Quantity", new Long(2), "T", "T", "T");
+//        GSamplePlans samplePlan3 = new GSamplePlans(0, "AUTO", businessUnit, "Automatic Sampling Code", new Long(3), "T", null, "T");
+//        GSamplePlans samplePlan4 = new GSamplePlans(0, "Z14", businessUnit, "ANSI/ASQC Z1.4 Sampling Procedure", new Long(4), "T", "T", "T");
+//        GSamplePlans samplePlan5 = new GSamplePlans(0, "1916", businessUnit, "MIL-STD 1916 Sampling Procedure", new Long(5), "T", "T", "T");
+//        GAqlSample aqlsample1 = new GAqlSample(0, new BigDecimal(0.01), "A", "Z14N", new Long(1250), new Long(0), "A", businessUnit, "T");
+//        GAqlSample aqlsample2 = new GAqlSample(0, new BigDecimal(0.01), "B", "Z14N", new Long(1250), new Long(0), "A", businessUnit, "T");
+//        GAqlSample aqlsample3 = new GAqlSample(0, new BigDecimal(0.01), "C", "Z14N", new Long(1250), new Long(0), "A", businessUnit, "T");
+//        GAqlSample aqlsample4 = new GAqlSample(0, null, "A", "1916-I", new Long(5), new Long(0), "A", businessUnit, "T", "A");
+//        GAqlSample aqlsample5 = new GAqlSample(0, null, "B", "1916-I", new Long(6), new Long(0), "A", businessUnit, "T", "A");
+//        GAqlSample aqlsample6 = new GAqlSample(0, null, "C", "1916-I", new Long(8), new Long(0), "A", businessUnit, "T", "A");
+//        GSampleLevels sampleLevel1 = new GSampleLevels(0, "Z14S1", "Z1.4 Special Inspection Level S1", businessUnit, "T", "Z14");
+//        GSampleLevels sampleLevel2 = new GSampleLevels(0, "Z14S2", "Z1.4 Special Inspection Level S2", businessUnit, "T", "Z14");
+//        GSampleLevels sampleLevel3 = new GSampleLevels(0, "Z14S3", "Z1.4 Special Inspection Level S3", businessUnit, "T", "Z14");
+//        GSampleLevels sampleLevel4 = new GSampleLevels(0, "1916-I", "MIL-STD_1916 VL I", businessUnit, "T", "1916");
+//        GSampleLevels sampleLevel5 = new GSampleLevels(0, "1916-II", "MIL-STD_1916 VL II", businessUnit, "T", "1916");
+//        GSampleLevels sampleLevel6 = new GSampleLevels(0, "1916-III", "MIL-STD_1916 VL III", businessUnit, "T", "1916");
+//        GSampleLetters sampleLetter1 =  new GSampleLetters(0, "Z14S1", "A", new Long(8), "A", businessUnit, "T");
+////        GSampleLetters sampleLetter2 =  new GSampleLetters(0, "Z14S1", "A", new Long(8), "A", businessUnit, "T");
+//        GSampleLetters sampleLetter3 =  new GSampleLetters(0, "Z14S1", "A", new Long(25), "A", businessUnit, "T");
+//        GSampleLetters sampleLetter4 =  new GSampleLetters(0, "1916-I", "A", new Long(2), "A", businessUnit, "T");
+//        GAutoLevel autoLevel1 = new GAutoLevel(0, "Z14R", "ANSI/ASQC Z1.4 Reduced Sample Plan", 3, "Z14R", null, null, null, businessUnit, "T", "Z1.4");
+////        GAutoLevel autoLevel2 = new GAutoLevel(0, "Z14R", "ANSI/ASQC Z1.4 Reduced Sample Plan", 3, "Z14R", null, null, null, businessUnit, "T", "Z1.4");
+//        GAutoLevel autoLevel3 = new GAutoLevel(0, "Z14T", "ANSI/ASQC Z1.4 Tightened Sample Plan", 1, "Z14T", null, null, null, businessUnit, "T", "Z1.4");
+//        GStandardDeviation stdDev1 = new GStandardDeviation
+//        businessUnitDao.saveOrUpdateObjectInDb(samplePlan1, session);
+//        businessUnitDao.saveOrUpdateObjectInDb(samplePlan2, session);
+//        businessUnitDao.saveOrUpdateObjectInDb(samplePlan3, session);
+//        businessUnitDao.saveOrUpdateObjectInDb(samplePlan4, session);
+//        businessUnitDao.saveOrUpdateObjectInDb(samplePlan5, session);
+//        businessUnitDao.saveOrUpdateObjectInDb(aqlsample1, session);
+//        businessUnitDao.saveOrUpdateObjectInDb(aqlsample2, session);
+//        businessUnitDao.saveOrUpdateObjectInDb(aqlsample3, session);
+//        businessUnitDao.saveOrUpdateObjectInDb(aqlsample4, session);
+//        businessUnitDao.saveOrUpdateObjectInDb(aqlsample5, session);
+//        businessUnitDao.saveOrUpdateObjectInDb(aqlsample6, session);
+//        businessUnitDao.saveOrUpdateObjectInDb(sampleLevel1, session);
+//        businessUnitDao.saveOrUpdateObjectInDb(sampleLevel2, session);
+//        businessUnitDao.saveOrUpdateObjectInDb(sampleLevel3, session);
+//        businessUnitDao.saveOrUpdateObjectInDb(sampleLevel4, session);
+//        businessUnitDao.saveOrUpdateObjectInDb(sampleLevel5, session);
+//        businessUnitDao.saveOrUpdateObjectInDb(sampleLevel6, session);
+//        businessUnitDao.saveOrUpdateObjectInDb(sampleLetter1, session);
+//        businessUnitDao.saveOrUpdateObjectInDb(sampleLetter3, session);
+//        businessUnitDao.saveOrUpdateObjectInDb(sampleLetter4, session);
+//        businessUnitDao.saveOrUpdateObjectInDb(autoLevel1, session);
+//        businessUnitDao.saveOrUpdateObjectInDb(autoLevel3, session);
+    //}
+    
+    
+//    private void handleGtCriteriaData(GBusinessUnit businessUnitObj, Session session) throws SQLException, Exception{
+//        String businessUnit = businessUnitObj.getBusinessUnit();
+//        ZNextId zNextIdForGtCrit = new ZNextId(0, "GT_CRITERIA", "CRIT_SN", 1, businessUnit);
+//        GtCalCriteria gtCrit = new GtCalCriteria(0, 1, "DFLT", "DFLT", 1, "Default", "F", "F", dateUtils.getCurrentDBDate(), businessUnitObj.getRevisedBy(), "T", "T", new Long(0), new Long(1), new Long(0), businessUnit, "F", "F", "F", "F", "F", "F", 0, "F", "A", "T", "1", 0, "F", new Long(0), "F", "F", "F");
+////        GtCalCriteriahist gtCritHist =  new GtCalCriteriahist
+//        businessUnitHelperDao.saveOrUpdateObjectInDb(zNextIdForGtCrit, session);
+//        businessUnitHelperDao.saveOrUpdateObjectInDb(gtCrit, session);
+//    }
+    
+//    private void handleIpModuleDefaultData(GBusinessUnit businessUnitObj, Session session) throws SQLException, Exception{
+//        String businessUnit = businessUnitObj.getBusinessUnit();
+//        ZNextId zNextIdForIpCrit = new ZNextId(0, "IP_CRITERIA", "CRIT_SN", 1, businessUnit);
+//        IpCriteria ipCriteria = new IpCriteria(0, 1, "DFLT", "DFLT", "DFLT", "DFLT", new Long(1), "Default Criteria", "F", dateUtils.getCurrentDBDate(), businessUnitObj.getRevisedBy(), "%", "DFLT", "N", "T", "T", "T", new Long(1), new Long(100), new Long(0), "T", 0, businessUnit, "C", "A", 0, "A", "T", String.valueOf(1), 0, "F", new Long(0), "F", "F", new Long(0), "F", "F");
+//        IpType ipType = new IpType();
+//        this.getDeafultIpType(ipType, businessUnit);
+//        IpSetup ipSetup = new IpSetup();
+//        this.getDeafultIpSetup(ipSetup, businessUnit);
+//        businessUnitHelperDao.saveOrUpdateObjectInDb(zNextIdForIpCrit, session);
+//        businessUnitHelperDao.saveOrUpdateObjectInDb(ipCriteria, session);
+//        businessUnitHelperDao.saveOrUpdateObjectInDb(ipType, session);
+//        businessUnitHelperDao.saveOrUpdateObjectInDb(ipSetup, session);
+//        
+//    }
+    
+//    private void handleNcModuleDeafultData(GBusinessUnit businessUnitObj, Session session){
+//        businessUnitHelperDao.insertDeafultNcProcessReport(session, businessUnitObj.getBusinessUnit());
+//    }
+    
+//    private void handleRiModuleDeafultData(GBusinessUnit businessUnitObj, Session session) throws Exception{
+//        String businessUnit = businessUnitObj.getBusinessUnit();
+//        ZNextId zNextIdForRiCrit = new ZNextId(0, "RI_CRITERIA", "CRIT_SN", 1, businessUnit);
+//        businessUnitHelperDao.saveOrUpdateObjectInDb(zNextIdForRiCrit, session);
+//        businessUnitHelperDao.insertDeafultRiCriteria(session, businessUnit, userInfo.getLoginId());
+//        businessUnitHelperDao.insertDeafultRiSetup(session, businessUnit, userInfo.getLoginId());
+//    }
+    
+//    private void handleSrModuleDefaulrData(GBusinessUnit businessUnitObj, Session session) throws Exception{
+//        String businessUnit = businessUnitObj.getBusinessUnit();
+//        businessUnitHelperDao.insertDeafultSrSetup(session, businessUnit, userInfo.getLoginId());
+//    }
+    
+    
+    
+//    private void getDeafultIpType(IpType ipType, String businessUnit) throws SQLException{
+//        ipType.setIpTypePk(0);
+//        ipType.setRequireStepOrder("F");
+//        ipType.setRequireStepOrderSub("F");
+//        ipType.setUseProjectToProgram("F");
+//        ipType.setRStatus("A");
+//        ipType.setAttachmentGrp(0);
+//        ipType.setAllowModPartRev("T");
+//        ipType.setUseDefIfnoCrit("T");
+//        ipType.setUsingNcTrace("T");
+//        ipType.setPreventCompleteWoNc("A");
+//        ipType.setAlwDtEntOnLot("F");
+//        ipType.setAllowNcWoMrb("F");
+//        ipType.setPrmptBfLblPrint("F");
+//        ipType.setDispLotNmbrLabl("F");
+//        ipType.setActivateTimeTrac("T");
+//        ipType.setWdsBarCode("F");
+//        ipType.setSaveNumInIpSpc("F");
+//        ipType.setEditExpirDate("F");
+//        ipType.setHoldOpenInMrb("F");
+//        ipType.setGageValidate("O");
+//        ipType.setFaiProcessType("S");
+//        ipType.setFirstReceipt("F");
+//        ipType.setForceFiIfFirst("F");
+//        ipType.setNotifyFai("T");
+//        ipType.setActivateFaiRslt("T");
+//        ipType.setPnValidate("O");
+//        ipType.setOperationValidate("O");
+//        ipType.setPcValidate("O");
+//        ipType.setPartgroupValidate("O");
+//        ipType.setProjectValidate("O");
+//        ipType.setLockWorkSupervisorFld("F");
+//        ipType.setWorkSupervisorValidate("O");
+//        ipType.setWoValidate("O");
+//        ipType.setWcValidate("O");
+//        ipType.setFactoryValidate("O");
+//        ipType.setWarehouseValidate("O");
+//        ipType.setReqResultText("N");
+//        ipType.setReqPassFail("M");
+//        ipType.setAlwPfEdAftMeas("P");
+//        ipType.setDispIpNcBthHst("B");
+//        ipType.setStatusRequired("T");
+//        ipType.setPrvntInspCmplt("T");
+//        ipType.setPrvntCmpltOnNcr("T");
+//        ipType.setLabelPrompt("F");
+//        ipType.setLabelSn(new Long(0));
+//        ipType.setCheckPartRev("F");
+//        ipType.setLockProcessCode("F");
+//        ipType.setEditPn("T");
+//        ipType.setEditProject("T");
+//        ipType.setEditContract("T");
+//        ipType.setProgramValidate("O");
+//        ipType.setLocationValidate("O");
+//        ipType.setUseSerialFromSn("T");
+//        ipType.setAllowDefectCode("T");
+//        ipType.setUseDefectLocRel("F");
+//        ipType.setUseProcessToDefect("F");
+//        ipType.setCritInstToNc("T");
+//        ipType.setRequireSerialMeasurements("T");
+//        ipType.setForceWoSn("T");
+//        ipType.setCritInstHeaderToNc("T");
+//        ipType.setCritRmrkToNc("T");
+//        ipType.setCritRmrkHeaderToNc("T");
+//        ipType.setAllowCauseCode("T");
+//        ipType.setCheckForOpenNc("M");
+//        ipType.setWarnIpCantComplete("T");
+//        ipType.setEnableConfigUpdate("T");
+//        ipType.setAddPageFooter("F");
+//        ipType.setAddPageHeader("F");
+//        ipType.setPageHeaderMtsn(new Long(0));
+//        ipType.setPageFooterMtsn(new Long(0));
+//        ipType.setCommentsMtsn(new Long(0));
+//        ipType.setLockInspectedBy("F");
+//        ipType.setCreateSnTransRecord("T");
+//        ipType.setCreateTraceableTransRecord("T");
+//        ipType.setCreateWorkorderTransRecord("T");
+//        ipType.setDefaultReportLayout("S");
+//        ipType.setCommCodeValidate("O");
+//        ipType.setHostOrderNumValidate("O");
+//        ipType.setPlannerValidate("O");
+//        ipType.setManProcessRefValidate("O");
+//        ipType.setSupplierPartNumValidate("O");
+//        ipType.setManPartNumValidate("O");
+//        ipType.setFracasIdValidate("O");
+//        ipType.setProductGroupValidate("O");
+//        ipType.setProductSubGroupValidate("O");
+//        ipType.setActivateSupersededParts("F");
+//        ipType.setDefPassCritFaiComplete("F");
+//        ipType.setPrevFailCritFaiComplete("F");
+//        ipType.setActivateFaiButton("F");
+//        ipType.setReqInspectRemarkAttach("F");
+//        ipType.setRNmbrValidate("N");
+//        ipType.setFilterOpcodeFindForm("F");
+//        ipType.setActivateCompReplacement("F");
+//        ipType.setDefaultManProcRefToWo("F");
+//        ipType.setSalesOrdNumValidate("O");
+//        ipType.setSalesOrdLineNumValidate("O");
+//        ipType.setFirstArticleKeyRel("O");
+//        ipType.setFrcCmpltLotPop("F");
+//        ipType.setTypeLotPopup("N");
+//        ipType.setFrcDefectCodeFailCrit("M");
+//        ipType.setNoCritCmnt1("No Inspection Criteria exist for this receipt");
+//        ipType.setNoCritCmnt2("please contact your Supervisor");
+//        ipType.setDfltCritStatusOnPass("COMP");
+//        ipType.setDfltCritStatusOnFail("FAIL");
+//        ipType.setCritAutoSaveFreq(new Long(1));
+//        ipType.setSpecGrpOrd(new Long(1));
+//        ipType.setCommGrpOrd(new Long(1));
+//        ipType.setOperationGrpOrd(new Long(1));
+//        ipType.setPgrpGrpOrd(new Long(1));
+//        ipType.setProcessGrpOrd(new Long(1));
+//        ipType.setDfltNewInspType("L");
+//        ipType.setCountry("USA");
+//        ipType.setTypeCode("DEFAULT");
+//        ipType.setBusinessUnit(businessUnit);
+//        ipType.setTypeRev(1);
+//        ipType.setTypeDesc("Default Inspection Type");
+//        ipType.setTypeOrder(new Long(1));
+//        ipType.setRevisionDate(dateUtils.getCurrentDBDate());
+//        ipType.setRevisedBy("system");
+//        
+//    }
+    
+    
+//    private void getDeafultIpSetup(IpSetup ipSetup, String businessUnit) throws SQLException{
+//        ipSetup.setIpSetupPk(0);
+//        ipSetup.setIpsetupSn(1);
+//        ipSetup.setIgnorePartRev("T");
+//        ipSetup.setRevisionDate(dateUtils.getCurrentDBDate());
+//        ipSetup.setRevisedBy("system");
+//        ipSetup.setDfltKeyValue("N/A");
+//        ipSetup.setSkipCoOfOrigin("F");
+//        ipSetup.setSampMthdDflt("%");
+//        ipSetup.setDfltFirstarticle("T");
+//        ipSetup.setDfltLotByLot("T");
+//        ipSetup.setDfltRework("F");
+//        ipSetup.setDfltEngineering("F");
+//        ipSetup.setZ14StopSampling("T");
+//        ipSetup.setZ14NumStopSamp(10);
+//        ipSetup.setZ14InitSampLvl("Z14N");
+//        ipSetup.setLockoutZCritAql("T");
+//        ipSetup.setCommentsMtsn(new Long(0));
+//        ipSetup.setAttachmentGrp(0);
+//        ipSetup.setBusinessUnit(businessUnit);
+//        ipSetup.setReqCritApproval("F");
+//        ipSetup.setReqApprovalDiff("F");
+//        ipSetup.setActivateIpOffline("F");
+//        ipSetup.setPnValidate("O");
+//        ipSetup.setOperationValidate("O");
+//        ipSetup.setPartgroupValidate("O");
+//        ipSetup.setPcValidate("O");
+//        ipSetup.setToolNumbersEntered("N");
+//        ipSetup.setLockoutZCritInspLevel("T");
+//        ipSetup.setReqNewCritReadyAppr("F");
+//    }
 
 }

@@ -112,7 +112,7 @@ APPLIES_TO_EXTERNAL = Applies to External
 APPLIES_TO_FRACAS = Applies to FRACAS
 APPLIES_TO_GT = Applies to GT
 APPLIES_TO_IP = Applies To IP
-APPLIES_TO_MODULE_OR_SCREEN = Applies To Module or Screen
+APPLIES_TO_MODULE_OR_SCREEN = Applies to Module or Screen
 APPLIES_TO_NC = Applies To NC
 APPLIES_TO_NC_CAUSE = Applies to NC Cause
 APPLIES_TO_NC_CAUSE = Applies to NC Cause
@@ -5740,6 +5740,7 @@ HOST_CONTACT_ID = Host Contact ID
 BUSINESS_UNITS = Business Units
 RESTRICT_SUPPLIER = Restrict Supplier
 SECURITY_ACCESS_TO_MD = Security Access To MD
+DUPLICATE_FACTORY_CODE = A duplicate Active Factory Code already exists in the Database. Please re-enter.
 RESTRICT_SUPPLIER = Restrict Supplier
 ADD_BUSINESS_UNIT Add Business Unit
 ASSOCIATE_STANDALONE_BU_TO_MASTER = Associate Standalone BU's to Master

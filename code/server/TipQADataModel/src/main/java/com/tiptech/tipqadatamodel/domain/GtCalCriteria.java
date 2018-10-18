@@ -1,3 +1,4 @@
+// LINT_TAG 284AA1B176D01D9EAFDCDC1178A15B3A54EB30AAC73AB9A9D471070017433F16
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -139,6 +140,44 @@ public class GtCalCriteria  implements java.io.Serializable {
        this.appliesToPmUses = appliesToPmUses;
        this.appliesToPmIntervals = appliesToPmIntervals;
     }
+
+    public GtCalCriteria(long gtCalCriteriaPk, long critSn, String toolNum, String critCode, long critRev, String critDesc, String measurementReq, String alwNumValues, Date critDate, String whoModified, String newArticle, String calArticle, Long instMtsn, Long critCodeOrder, long attachmentGrp, String businessUnit, String passFailRequired, String appliesToPmNewArticle, String appliesToPmMonthly, String appliesToPmQuarterly, String appliesToPmSemiAnnual, String appliesToPmAnnual, long attachmentGrpTemplate, String appliesToPmWeekly, String measurementType, String toleranceType, String preloadQtyType, long attachmentGrpViewable, String toolNumbersRequired, Long minimumNumberToolsRequired, String allowAttributeSpecs, String appliesToPmUses, String appliesToPmIntervals) {
+        this.gtCalCriteriaPk = gtCalCriteriaPk;
+        this.critSn = critSn;
+        this.toolNum = toolNum;
+        this.critCode = critCode;
+        this.critRev = critRev;
+        this.critDesc = critDesc;
+        this.measurementReq = measurementReq;
+        this.alwNumValues = alwNumValues;
+        this.critDate = critDate;
+        this.whoModified = whoModified;
+        this.newArticle = newArticle;
+        this.calArticle = calArticle;
+        this.instMtsn = instMtsn;
+        this.critCodeOrder = critCodeOrder;
+        this.attachmentGrp = attachmentGrp;
+        this.businessUnit = businessUnit;
+        this.passFailRequired = passFailRequired;
+        this.appliesToPmNewArticle = appliesToPmNewArticle;
+        this.appliesToPmMonthly = appliesToPmMonthly;
+        this.appliesToPmQuarterly = appliesToPmQuarterly;
+        this.appliesToPmSemiAnnual = appliesToPmSemiAnnual;
+        this.appliesToPmAnnual = appliesToPmAnnual;
+        this.attachmentGrpTemplate = attachmentGrpTemplate;
+        this.appliesToPmWeekly = appliesToPmWeekly;
+        this.measurementType = measurementType;
+        this.toleranceType = toleranceType;
+        this.preloadQtyType = preloadQtyType;
+        this.attachmentGrpViewable = attachmentGrpViewable;
+        this.toolNumbersRequired = toolNumbersRequired;
+        this.minimumNumberToolsRequired = minimumNumberToolsRequired;
+        this.allowAttributeSpecs = allowAttributeSpecs;
+        this.appliesToPmUses = appliesToPmUses;
+        this.appliesToPmIntervals = appliesToPmIntervals;
+    }
+    
+    
    
     public long getGtCalCriteriaPk() {
         return this.gtCalCriteriaPk;

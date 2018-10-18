@@ -1,4 +1,4 @@
-// LINT_TAG 1266B819BCD81C0424F64196A02B9D52E41FAB7413F71B9295D66566FC953E1D
+// LINT_TAG B253808600730D01D37839EDBD90EB0ABAE2054F45194ACDF28A9674EC63A03E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -22,6 +22,7 @@ import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
 import org.hibernate.criterion.Restrictions;
+import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -151,6 +152,23 @@ public class GApprGroupsToLoginRelDAO {
             throw (e);
         }
         return true;
+    }
+    
+    public int clearUseForEscalation(String approvalGroup, String businessUnit, String appliesToModule, Session session) {
+        StringBuilder sql = new StringBuilder(256);
+        sql.append("UPDATE G_APPR_GROUPS_TO_LOGIN_REL \n");
+        sql.append("SET USE_AS_ESCALATION = 'F' \n");
+        sql.append("WHERE APPROVAL_GROUP = :apprGroup \n");
+        sql.append("AND APPLIES_TO_MODULE = :module \n");
+        sql.append("AND BUSINESS_UNIT = :busUnit");
+
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("apprGroup", approvalGroup);
+        query.setParameter("busUnit", businessUnit);
+        query.setParameter("module", appliesToModule);
+        int updateCnt = query.executeUpdate();
+
+        return updateCnt;
     }
 
 }

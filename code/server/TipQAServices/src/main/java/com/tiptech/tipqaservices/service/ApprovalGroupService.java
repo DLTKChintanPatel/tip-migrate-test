@@ -1,4 +1,4 @@
-// LINT_TAG 7C07A7B7E534D87FF54F3308CE71525F43B6D0A9F11504C4A5DA1F5251F355D7
+// LINT_TAG 29F9BCBF4B5B88FD5BE21D5C5CE07E8549C1562DCB7AF4BBF892E41823FFDF36
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -394,6 +394,7 @@ public class ApprovalGroupService {
     public ResultDTO removeGApprGroupsToLoginRel(removeApprGroupRelRequestDTO req) throws Throwable {
         ResultDTO response = new ResultDTO();
         boolean result = gApprGroupsToLoginRelDAO.deleteGApprGroupsToLoginRel(req.getApprovalGroup(), req.getBusinessUnit(), req.getAppliesToModule(), req.getLoginid());
+        if(result) {}
         return response;
     }
 
@@ -424,15 +425,19 @@ public class ApprovalGroupService {
                     rec.setApprovalGroup(req.getApprovalGroup());
                     rec.setLoginid(relation.getLoginid());
                 }
+                if ( "T".equals(relation.getUseAsEscalation()) ) {
+                    // clear existing
+                    gApprGroupsToLoginRelDAO.clearUseForEscalation(req.getApprovalGroup(), req.getBusinessUnit(), req.getAppliesToModule(), session);
+                    rec.setUseAsEscalation("T");
+                } else if(relation.getUseAsEscalation() == null && isNew) {
+                    rec.setUseAsEscalation("F");
+                } else if(relation.getUseAsEscalation() != null) {
+                    rec.setUseAsEscalation(relation.getUseAsEscalation());
+                }
                 if(relation.getAppliesToApprovals() == null && isNew) {
                     rec.setAppliesToApprovals("F");
                 } else if(relation.getAppliesToApprovals() != null) {
                     rec.setAppliesToApprovals(relation.getAppliesToApprovals());
-                }
-                if(relation.getUseAsEscalation() == null && isNew) {
-                    rec.setUseAsEscalation("F");
-                } else if(relation.getUseAsEscalation() != null) {
-                    rec.setUseAsEscalation(relation.getUseAsEscalation());
                 }
                 if(relation.getUseAsPrimary() == null && isNew) {
                     rec.setUseAsPrimary("F");
