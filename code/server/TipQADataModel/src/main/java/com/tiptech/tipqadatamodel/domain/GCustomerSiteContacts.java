@@ -1,5 +1,9 @@
+// LINT_TAG 1EAB158449B304A3B636A17ABD995E5067DCEE1848F6785C84959F997BD8BC1E
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
+
+import com.fasterxml.jackson.annotation.JsonProperty;
+
 
 
 
@@ -20,6 +24,7 @@ public class GCustomerSiteContacts  implements java.io.Serializable {
      private String faxNumber;
      private String emailAddress;
      private String hostContactId;
+     @JsonProperty("RStatus")
      private String RStatus;
      private String hostAddressId;
 

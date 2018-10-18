@@ -5718,3 +5718,4 @@ HOST_CONTACT_ID = Host Contact ID
 BUSINESS_UNITS = Business Units
 RESTRICT_SUPPLIER = Restrict Supplier
 SECURITY_ACCESS_TO_MD = Security Access To MD
+WARRING_ENTER_LAST_NAME = Please enter a Last Name before continuing

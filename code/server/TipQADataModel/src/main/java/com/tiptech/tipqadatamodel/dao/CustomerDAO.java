@@ -1,4 +1,4 @@
-// LINT_TAG 38632703294C08CEEA9F101DF6C10FBCE086D4E4AFA7AA77077CD8FF549FE76
+// LINT_TAG B06149292E09EE92898CBEFD3E3314940B5F8FCB0F1798B1A502D2B5A52516B9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,6 +7,7 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GCustomer;
+import com.tiptech.tipqadatamodel.domain.GCustomerSiteContacts;
 import com.tiptech.tipqadatamodel.domain.GCustomerSites;
 import com.tiptech.tipqadatamodel.dto.CustomerMasterQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormCustomerRequestDTO;
@@ -327,8 +328,50 @@ public class CustomerDAO {
         query.executeUpdate();
         return true;
     }
-
     
+    public List<GCustomerSiteContacts> getCustomerSiteContactData(long siteId, String rStatus, String customerNum, String bu ) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria ca = session.createCriteria(GCustomerSiteContacts.class);
+        ca.add(Restrictions.eq("businessUnit", bu));
+        ca.add(Restrictions.eq("RStatus", rStatus));
+        ca.add(Restrictions.eq("customerNumber", customerNum));
+        ca.add(Restrictions.eq("siteId", siteId));
+        List<GCustomerSiteContacts> customerContactsRecord = ca.list();
+        return customerContactsRecord;
+    }
     
+    public Boolean deleteCustomerContact(Long GCustomerSiteContactsPk) {
+        Session session = sessionFactory.getCurrentSession();
 
+        StringBuilder sb = new StringBuilder(2000);
+        sb.append("DELETE FROM G_CUSTOMER_SITE_CONTACTS \n"
+                + "WHERE G_CUSTOMER_SITE_CONTACTS_PK = :G_CUSTOMER_SITE_CONTACTS_PK");
+        SQLQuery query = session.createSQLQuery(sb.toString());
+        query.setParameter("G_CUSTOMER_SITE_CONTACTS_PK", GCustomerSiteContactsPk);
+        query.executeUpdate();
+        return true;
+    }
+    
+    public void saveUpdateCustomerContact(GCustomerSiteContacts gCustomerSiteContacts) {
+
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+
+            session.saveOrUpdate(gCustomerSiteContacts);
+            tx.commit();
+            session.close();
+
+        } catch (Exception e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            session.close();
+            throw e;
+        }
+
+    }
+    
 }

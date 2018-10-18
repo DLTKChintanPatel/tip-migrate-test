@@ -1,4 +1,4 @@
-// LINT_TAG 5B07E0BB1E482EA189FCA0E8ABCABC4AFB63DFAAB1DBA5F242067451E6EFB76A
+// LINT_TAG 55F71B501D9526EB8A06D563D786EC6CFA1648EFF643BA11669782CF91683432
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -25,12 +25,16 @@ import com.tiptech.tipqadatamodel.dto.ComplaintCodeUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ComplaintCodeUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CorrectiveActionCodeUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CustomerMasterDeleteAddressRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CustomerMasterDeleteContactRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CustomerMasterQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CustomerMasterQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CustomerMasterSaveAddressRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CustomerMasterSaveAddressResponseDTO;
+import com.tiptech.tipqadatamodel.dto.CustomerMasterSaveContactRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CustomerMasterSaveGeneralRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CustomerMasterSaveGeneralResponseDTO;
+import com.tiptech.tipqadatamodel.dto.CustomerSiteContactRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CustomerSiteContactResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CustomerSitesRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CustomerSitesResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DefectCodeUpdateRequestDTO;
@@ -775,6 +779,48 @@ public class CommonCodeMaintController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new CustomerMasterSaveAddressResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/cm/getCustomerSiteContactData", method = RequestMethod.PUT)
+    public CustomerSiteContactResponseDTO getCustomerSiteContactData(@RequestBody CustomerSiteContactRequestDTO request) {
+        CustomerSiteContactResponseDTO response = null;
+        try {
+            response = commonCodeMaintService.getCustomerSiteContactData(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new CustomerSiteContactResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/cm/deleteCustomerContact", method = RequestMethod.PUT)
+    public CustomerSiteContactResponseDTO deleteCustomerContact(@RequestBody CustomerMasterDeleteContactRequestDTO request) {
+        CustomerSiteContactResponseDTO response = null;
+        try {
+            response = commonCodeMaintService.deleteCustomerContact(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new CustomerSiteContactResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/cm/saveUpdateCustomerContact", method = RequestMethod.PUT)
+    public CustomerSiteContactResponseDTO saveUpdateCustomerContact(@RequestBody CustomerMasterSaveContactRequestDTO request) {
+        CustomerSiteContactResponseDTO response = null;
+        try {
+            response = commonCodeMaintService.saveUpdateCustomerContact(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new CustomerSiteContactResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
