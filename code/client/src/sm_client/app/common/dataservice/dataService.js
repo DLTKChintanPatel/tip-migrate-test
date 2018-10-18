@@ -1,4 +1,4 @@
-// LINT_TAG 3AE40CEF9ABFFEAAC29059306AE6B46641267409433D6174105A94F99C01BE31
+// LINT_TAG F14AEC9DEA5F9628798FADD42170ADC8CDBA0FECE517CF2E23DA221004E9FC1F
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4235,6 +4235,18 @@ class DataService {
 
     deleteCustomerAddress(params) {
         return this.doPut("cm/deleteCustomerAddress", params);
+    }
+
+    getCustomerSiteContactData(params) {
+        return this.doPut("cm/getCustomerSiteContactData", params);
+    }
+
+    deleteCustomerContact(params) {
+        return this.doPut("cm/deleteCustomerContact", params);
+    }
+
+    saveUpdateCustomerContact(params) {
+        return this.doPut("cm/saveUpdateCustomerContact", params);
     }
 
     static factory ( $q, $http, restService ) {

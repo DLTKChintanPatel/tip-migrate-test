@@ -53,8 +53,10 @@
         <div class="row">
             <div class="col-md-10 col-sm-12">
                 <div class="equal-margin">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ADDRESS}}">{{vm.vari[0].ADDRESS}}</label><span class="required">*</span>
-                    <input type="text" class="form-control" ng-change="vm.dataModified()" ng-model="vm.selectedAddress.address1" required>
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ADDRESS}}">{{vm.vari[0].ADDRESS}}</label><span
+                        class="required">*</span>
+                    <input type="text" class="form-control" ng-change="vm.dataModified()" ng-model="vm.selectedAddress.address1"
+                        required>
                 </div>
             </div>
         </div>
@@ -140,8 +142,10 @@
         <div class="row">
             <div class="col-md-5 col-sm-12">
                 <div class="equal-margin">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].COUNTRY}}">{{vm.vari[0].COUNTRY}}</label><span class="required">*</span>
-                    <input type="text" class="form-control uppercase" ng-change="vm.dataModified()" ng-model="vm.selectedAddress.country" required>
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].COUNTRY}}">{{vm.vari[0].COUNTRY}}</label><span
+                        class="required">*</span>
+                    <input type="text" class="form-control uppercase" ng-change="vm.dataModified()" ng-model="vm.selectedAddress.country"
+                        required>
                 </div>
             </div>
         </div>
@@ -191,15 +195,15 @@
 
 <!-- General routing yes model -->
 <div class="modal" id="yesNoAddressWarningModal" tabindex="-1" role="dialog" data-backdrop="static">
-        <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
-            <div class="modal-content">
-                <div class="modal-body">
-                    {{vm.warningMessage}}
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].NO}}</button>
-                    <button type="button" class="btn-sm btn-primary" ng-click="vm.modelClickYes()" data-dismiss="modal">{{vm.vari[0].YES}}</button>
-                </div>
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-body">
+                {{vm.warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].NO}}</button>
+                <button type="button" class="btn-sm btn-primary" ng-click="vm.modelClickYes()" data-dismiss="modal">{{vm.vari[0].YES}}</button>
             </div>
         </div>
     </div>
+</div>
