@@ -1,4 +1,4 @@
-// LINT_TAG 62466C86447BA122E5AE6003A8377C918117ED423B3EBF3EDBBA4D7F70DB5A69
+// LINT_TAG 2BC50280352BBA7AC179A6E161A7C82BBB5CAD565EA2F70EFBE84AA31C0F725C
 'use strict';
 import $log from 'hlog';
 import ApprovalGroupController from './../approvalGroup.controller';
@@ -29,6 +29,7 @@ class ApprovalGroupFormViewController extends ApprovalGroupController {
         } );
         $scope.$on( 'SAVE_DATA', function ( event, arg ) {
             // self.addCustomElement();
+            console.log('save: ' + 'approvalGroupFormView');
         } );
         $scope.$on( 'CANCEL_DATA', function ( event, arg ) {
             // self.cancelChanges();
