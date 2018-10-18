@@ -1,4 +1,4 @@
-// LINT_TAG DC523AAD945CDEB0548153D14A9647E59B046053B280255031C8E352FCC1F31D
+// LINT_TAG 31CCA13F8F150101E017EF19EEF8D9DEC4589641E202F22730DEBF8DCC789D5D
 'use strict';
 
 class Enums {
@@ -276,6 +276,8 @@ class Enums {
         this.LOGIN_ID_AUDIT_TRAIL_LIST_GENERIC_NAME = "loginIdAuditTrailList";
         this.CURRENT_BUSINESS_UNIT_AUDIT_TRAIL_LIST_GRID_CONTAINER = "currentBusinessUnitAuditTrailListGridContainer";
         this.CURRENT_BUSINESS_UNIT_AUDIT_TRAIL_LIST_GENERIC_NAME = "currentBusinessUnitAuditTrailList";
+        this.ALL_BUSINESS_UNIT_LIST_GRID_CONTAINER = "allBusinessUnitListGridContainer";
+        this.ALL_BUSINESS_UNIT_LIST_GRID_GENERIC_NAME = "allBusinessUnitListGridGenericName";
         this.LOGIN_ID_SECURITY_GROUP_LIST_GRID_CONTAINER = "loginIdSecurityGroupListGridContainer";
         this.LOGIN_ID_SECURITY_GROUP_LIST_GENERIC_NAME = "loginIdSecurityGroupList";
         this.SECURITY_GROUP_AUDIT_TRAIL_GRID_CONTAINER = "securityGroupAuditTrailGridContainer";

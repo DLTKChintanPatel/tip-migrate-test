@@ -1,4 +1,4 @@
-// LINT_TAG 52A3AFC299408514EB5EECA7FC5ADA649E6944E40D710DE6B0ACD4973751F81
+// LINT_TAG C493A6D85F0CE70F85BE691A2B36A2D50E1F8C6D66FBE780168BD5D7238DCA76
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -2423,12 +2423,12 @@ class ShopFloorExecutionController extends ComponentController {
                 if ( data.data.success ) {
                     deferred.resolve();
                 } else if ( this.domain.currentOperationInfo.woOperationStepRecord.reqSfeWitness == 'M' ) {
-                    let warningMessage = this.vari[0].NOT_WITNESSED_NONSERIAL_QTY_WARN;
+                    this.warningMessage = this.vari[0].NOT_WITNESSED_NONSERIAL_QTY_WARN;
                     //this.warningMessage = warningMessage.replace( "%1%", totalCompleteQty );
                     angular.element( "#notWitnessedQuantityWarn" ).modal( "show" );
                     deferred.reject();
                 } else if ( this.domain.currentOperationInfo.woOperationStepRecord.reqSfeWitness == 'P' ) {
-                    let warningMessage = this.vari[0].NOT_WITNESSED_NONSERIAL_QTY_PREV;
+                    this.warningMessage = this.vari[0].NOT_WITNESSED_NONSERIAL_QTY_PREV;
                     //this.warningMessage = warningMessage.replace( "%1%", totalCompleteQty );
                     angular.element( "#notWitnessedQuantityPrev" ).modal( "show" );
                     deferred.reject();

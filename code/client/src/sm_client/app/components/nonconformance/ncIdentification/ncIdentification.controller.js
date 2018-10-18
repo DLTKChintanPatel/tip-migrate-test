@@ -1,4 +1,4 @@
-// LINT_TAG 992EDE192664532F8ABA78140F046BF2F88FB5D4087EDFF9946DE39DA6961A9
+// LINT_TAG 3D8000973DE4EBEFECE5F31280352ECE5426C5B70CDD879D75E783B76437E827
 'use strict';
 import $log from 'hlog';
 import { openAlternatePartFindForm } from '../../common/alternatePartFindForm/alternatePartFindForm.controller';
@@ -1152,6 +1152,11 @@ class NcIdentificationController extends NonconformanceController {
                     }
                 }
                 this.enableDisableFields();
+                if (this.ncRecord && this.ncRecord.ncsn > 0) {
+                    if (!this.getIsStatusViewOnly()) {
+                        super.lockNc(this.ncRecord.ncsn);
+                    }
+                }
                 if( this.isFromNcUIConfig ) {
                     this.uiConfigSetup(); //Only for NcType maintenance
                 }
@@ -2560,11 +2565,6 @@ class NcIdentificationController extends NonconformanceController {
 
     loadNcIdentificationData () {
         this.bindDataToScreen();
-        if ( this.ncRecord && this.ncRecord.ncsn > 0 ) {
-            if(!this.getIsStatusViewOnly()) {
-                super.lockNc( this.ncRecord.ncsn );
-            }
-        }
     }
 
     /** bindDataToScreen binds the NC information to the UI: Fields, grids and the NC Objective attachment bar. */
@@ -3495,6 +3495,8 @@ class NcIdentificationController extends NonconformanceController {
         findFormParams.appliesTo = [ "APPLIES_TO_NC" ];
         findFormParams.useFactoryToOperation = this.ncType.useFactoryToOperation;
         findFormParams.factory = this.ncRecord.ncFactoryCode;
+        findFormParams.workOrder = this.ncRecord.workOrder;
+        findFormParams.filterOpcodeFindForm = this.ncType.filterOpcodeFindForm;
 
         angular.element( '#OperationFind' ).modal( 'show' );
         openOperationFindForm( this, findFormParams );

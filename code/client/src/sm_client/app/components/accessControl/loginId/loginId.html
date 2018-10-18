@@ -19,7 +19,7 @@
                 <button class="btn" title="Forward" ng-click="vm.nextRecord()" ng-disabled="vm.domain.isEditMode || vm.domain.isCreatingNew"><i class="glyphicon glyphicon-forward noMargin"></i></button>
                 <button class="btn" title="End"  ng-click="vm.lastRecord()" ng-disabled="vm.domain.isEditMode || vm.domain.isCreatingNew"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
                 <button class="btn" title="New" ng-click="vm.createNewLoginId()" ng-disabled="vm.domain.isScreenReadOnly || vm.domain.isEditMode || vm.domain.isCreatingNew || vm.domain.cantAddNewLoginId"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-                <button class="btn" title="Delete" ng-click="vm.deleteLoginId()" ng-disabled="vm.domain.isScreenReadOnly || vm.domain.isEditMode || vm.domain.isCreatingNew"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                <button class="btn" title="Delete" ng-click="vm.deleteData()" ng-disabled="vm.domain.isScreenReadOnly || vm.domain.isEditMode || vm.domain.isCreatingNew"><i class="glyphicon glyphicon-minus noMargin"></i></button>
                 <button class="btn" title="Save" ng-click="vm.saveData()" ng-disabled="vm.domain.isScreenReadOnly || !vm.domain.isEditMode"><i class="glyphicon glyphicon-ok noMargin"></i></button>
                 <button class="btn" title="Cancel" ng-click="vm.cancelData()" ng-disabled="vm.domain.isScreenReadOnly || !(vm.domain.isEditMode || vm.domain.isCreatingNew)"><i class="glyphicon glyphicon-remove noMargin"></i></button>
             </div>
@@ -94,6 +94,21 @@
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div></button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Yes/No Modal -->
+<div class="modal2 fade" id="loginIdYesNoWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.warningYesNoMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" data-dismiss="modal" ng-attr-title="{{vm.vari[0].NO}}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].NO}}</div></button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].YES}}" ng-click="vm.softWarningMessageClickYes()"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].YES}}</div></button>
             </div>
         </div>
     </div>

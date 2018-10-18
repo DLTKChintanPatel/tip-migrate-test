@@ -1,4 +1,4 @@
-// LINT_TAG 1A38A0314DBA54DD4E2C15DF89C4BD4D3042015D7891E9B60F53593B4EFAE14B
+// LINT_TAG 3AE40CEF9ABFFEAAC29059306AE6B46641267409433D6174105A94F99C01BE31
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2220,6 +2220,13 @@ class DataService {
         return this.doPut( 'Si/lock', params );
     }
 
+    //Receiving Inspection
+
+    getPoClauseDetailData ( params ) {
+        return this.doPut( 'Si/getPoClauseDetailList', params );
+    }
+
+
     getProcessMonthlyResultsData ( params ) {
         return this.doPut( 'SupplierPerformance/calculateSupplierRating', params );
     }
@@ -3232,6 +3239,10 @@ class DataService {
         return this.doPut("getcurrentbusinessunitaudittrail", params);
     }
 
+    getAllBusinessUnits(params) {
+        return this.doPut("getAllBusinessUnits", params);
+    }
+
     // Supplier Access
     getLoginIdSupplierAccess ( params ) {
         return this.doPut( 'getLoginIdSupplierAccess', params );
@@ -4211,7 +4222,7 @@ class DataService {
         return this.doPut("cm/saveUpdateGeneralCustomerData", params);
     }
 
-   saveUpdateCustomerAddress(params) {
+    saveUpdateCustomerAddress(params) {
         return this.doPut("cm/saveUpdateCustomerAddress", params);
     }
     saveOrUpdateSecurityGroup(params) {
@@ -4222,8 +4233,8 @@ class DataService {
         return this.doPut("securityGroup/loginId/list", params);
     }
 
-    getAllowedModules(params) {
-        return this.doPut("getAllowedModules", params);
+    deleteCustomerAddress(params) {
+        return this.doPut("cm/deleteCustomerAddress", params);
     }
 
     static factory ( $q, $http, restService ) {
