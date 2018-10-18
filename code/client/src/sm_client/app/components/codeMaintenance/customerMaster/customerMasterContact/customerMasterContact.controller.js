@@ -1,4 +1,4 @@
-// LINT_TAG 9E2B5D8F2C9D05062BD5295483608A20930142BE0E51D1E59BEC01B5FB5B890D
+// LINT_TAG 97D33D3FEF85D931A9E065638428CEAEF70D28270F6E0041422A2A26508EAC40
 'use strict';
 import $log from 'hlog';
 import CustomerMasterController from '../customerMaster.controller'
@@ -147,7 +147,7 @@ class CustomerMasterFormViewController extends CustomerMasterController {
            {            
                alignment: 'center',
                dataField: 'institution',
-               caption: lang.INSTUTION
+               caption: lang.INSTITUTION
            }, 
            {            
                 alignment: 'center',
