@@ -1,4 +1,4 @@
-// LINT_TAG D39A80C61A34DAAD8E54D5D2D2D9F4E1FB8876D4497775DDC8BFE410D3CCA146
+// LINT_TAG 7C07A7B7E534D87FF54F3308CE71525F43B6D0A9F11504C4A5DA1F5251F355D7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -315,7 +315,7 @@ public class ApprovalGroupService {
             rstat = "A";
         }
 
-        List<GApprGroups> result = gApprovalGroupsDAO.getGApprGroupList(req.getApprovalGroup(), req.getGroupName(), req.getForceLoginidUse(), req.getSendReminderEMail(), buList, rstat);
+        List<GApprGroups> result = gApprovalGroupsDAO.getApprovalGroups(buList, req.getApprovalGroup(), req.getGroupName(), req.getForceLoginidUse(), req.getSendReminderEMail(), rstat);
 
         response.setGroupList(result);
 
