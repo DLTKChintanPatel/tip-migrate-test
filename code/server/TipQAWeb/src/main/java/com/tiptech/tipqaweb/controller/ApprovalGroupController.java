@@ -4,6 +4,8 @@ import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.ApprGroupsListResponseDTO;
 import com.tiptech.tipqaservices.dto.ApprGroupsLoginRelationResponseDTO;
 import com.tiptech.tipqaservices.dto.ApprGroupsRequestDTO;
+import com.tiptech.tipqaservices.dto.ResultDTO;
+import com.tiptech.tipqaservices.dto.removeApprGroupRelRequestDTO;
 import com.tiptech.tipqaservices.service.ApprovalGroupService;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -31,7 +33,7 @@ public class ApprovalGroupController {
             if (req != null && req.validate()) {
                 response = approvalGroupService.getApprovalGroupsList(req);
             }
-        } catch (Exception e) {
+        } catch (Throwable e) {
             logger.error(e.getMessage(), e);
             response = new ApprGroupsListResponseDTO();
             response.setMessage(e.getMessage());
@@ -47,9 +49,41 @@ public class ApprovalGroupController {
             if (req != null && req.validate()) {
                 response = approvalGroupService.getApprovalGroupsToLoginRelList(req);
             }
-        } catch (Exception e) {
+        } catch (Throwable e) {
             logger.error(e.getMessage(), e);
             response = new ApprGroupsLoginRelationResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "ac/updateApprovalGroup", method = RequestMethod.PUT)
+    public ResultDTO updateApprovalGroup(@RequestBody ApprGroupsRequestDTO req) {
+        ResultDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = approvalGroupService.updateApprovalGroup(req);
+            }
+        } catch (Throwable e) {
+            logger.error(e.getMessage(), e);
+            response = new ResultDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "ac/removeApprovalGroupRel", method = RequestMethod.PUT)
+    public ResultDTO removeGApprGroupsToLoginRel(@RequestBody removeApprGroupRelRequestDTO req) {
+        ResultDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = approvalGroupService.removeGApprGroupsToLoginRel(req);
+            }
+        } catch (Throwable e) {
+            logger.error(e.getMessage(), e);
+            response = new ResultDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }

@@ -6,6 +6,7 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
+import static com.tiptech.tipqadatamodel.dao.ConditionalFormatDAO.logger;
 import com.tiptech.tipqadatamodel.domain.GApprGroups;
 import java.util.ArrayList;
 import java.util.List;
@@ -16,9 +17,12 @@ import javax.persistence.criteria.Predicate;
 import javax.persistence.criteria.Root;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
+import org.hibernate.Transaction;
 import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
@@ -39,7 +43,7 @@ import org.springframework.transaction.annotation.Transactional;
 @Transactional
 public class GApprovalGroupsDAO extends BaseDAO{
     
-    final static Logger logger = LogManager.getLogger( QueryDAO.class );
+    final static Logger logger = LogManager.getLogger(GApprovalGroupsDAO.class);
     
     @Autowired
     private SessionFactory sessionFactory;
@@ -114,4 +118,25 @@ public class GApprovalGroupsDAO extends BaseDAO{
         return approvalGroupsList;
     }
     
+    
+    public boolean saveGAppGroups(GApprGroups group, boolean isNew) throws Throwable {
+        Transaction tx = null;
+        try(Session session = sessionFactory.openSession()) {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+            if(isNew) {
+                session.persist(group);
+            } else {
+                session.update(group);
+            }
+            tx.commit();
+        } catch (Throwable e) {
+            if(tx != null) {
+                tx.rollback();
+            }
+            logger.error(e.getMessage());
+            throw (e);
+        }
+        return true;
+    }
 }
