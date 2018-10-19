@@ -170,13 +170,13 @@ class BusinessUnitSetupController extends ComponentController {
             //     return;
             // }
             buObjReq = this.domain.currentBuRecord
-            buObjReq.gbusinessUnitPk = this.domain.currentBuRecord.gbusinessUnitPk? this.domain.currentBuRecord.gbusinessUnitPk : 0;
+            //buObjReq.gbusinessUnitPk = this.domain.currentBuRecord.gbusinessUnitPk? this.domain.currentBuRecord.gbusinessUnitPk : 0;
         }
         else{
             // if(!this.validateDispositionForce()){
             //     return;
             // }
-            buObjReq.gbusinessUnitPk = this.domain.currentBuRecord.gbusinessUnitPk? this.domain.currentBuRecord.gbusinessUnitPk : 0;
+            //buObjReq.gbusinessUnitPk = this.domain.currentBuRecord.gbusinessUnitPk? this.domain.currentBuRecord.gbusinessUnitPk : 0;
             buObjReq.businessUnit = this.domain.currentBuRecord.businessUnit;
             buObjReq.businessUnitRev = this.domain.currentBuRecord.businessUnitRev;
             for(var prop in this.domain.currentBuRecord){
@@ -249,8 +249,9 @@ class BusinessUnitSetupController extends ComponentController {
         }
         this.addBusinessUnit = [];
         this.addBusinessUnit.buType = "CHILD"
-        this.addBusinessUnit.assocaiteStandalone = false;
-        this.addBusinessUnit.inspMbuLevel = false;
+        //taken out possibly put into clean db
+        // this.addBusinessUnit.assocaiteStandalone = false;
+        // this.addBusinessUnit.inspMbuLevel = false;
         this.addBusinessUnit.parentBu = "";
         this.addBusinessUnit.whoModified = this.userData.loginId;
         let currentDate = new Date();
@@ -260,8 +261,9 @@ class BusinessUnitSetupController extends ComponentController {
     }
 
     updateCreateModel(){
-        this.addBusinessUnit.assocaiteStandalone = false;
-        this.addBusinessUnit.inspMbuLevel = false;
+        //taken out possibly put into clean db
+        // this.addBusinessUnit.assocaiteStandalone = false;
+        // this.addBusinessUnit.inspMbuLevel = false;
         this.addBusinessUnit.parentBu = "";
     }
 
