@@ -1,4 +1,4 @@
-// LINT_TAG 551497AC5BED6AFC558FE3847670C54DC0B428475A00E0F49F1787710D17D49D
+// LINT_TAG DCF489A2EE0C0E8AB3D23EFD4C2253D53EE9FDB075725A54A433B4847837B599
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4281,6 +4281,24 @@ class DataService {
     getToolForBuCreate(params) {
         return this.doPut("getToolForBuCreate", params);
     }
+
+    saveUpdateCustomerPartRel(params) {
+        return this.doPut("saveUpdateCustomerPartRel", params);
+    }
+
+    deleteCustomerPartRel(params) {
+        return this.doPut("deleteCustomerPartRel", params);
+    }
+    
+    inactivateCustomer(params) {
+        return this.doPut("inactivateCustomer", params);
+    }
+
+    reactivateCustomer(params) {
+        return this.doPut("reactivateCustomer", params);
+    }
+
+
 
     static factory ( $q, $http, restService ) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
