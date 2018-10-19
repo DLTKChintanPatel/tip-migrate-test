@@ -1,4 +1,4 @@
-// LINT_TAG D2A20F9CB0FA8D4FBF9008ADFB15E8728349B4F094819C17CFB30AFE15F1B197
+// LINT_TAG FF1D2B39531F357C83B0AE8FC757BA82B828286F3539AF50E50FC49712905B53
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -68,7 +68,8 @@ class ReassigneeFindFormController{
             apprGroup = this.assigneeFindForm.apprGrp.toUpperCase()
         }
         let params = {
-            isSearchByPerson: this.searchBy == 'personOrApprGroup'? true: false,
+            isSearchByPerson: this.searchBy == 'person'? true: false,
+            isSearchByApprGrp: this.searchBy == 'apprGroup'? true: false,
             isSearchByCommCode: this.searchBy == 'commCode'? true: false,
             isSearchByEndUsePartModelNumber: this.searchBy == 'endUsePartOrModelNum'?  true: false,
             departmentNumber:this.assigneeFindForm.departmentNumber,
@@ -90,7 +91,7 @@ class ReassigneeFindFormController{
             }
             else{
                 this.assigneeListGridData = data.data.assigneeRecordList;
-                if( viewApprovalGroupOnly ) {
+                if( viewApprovalGroupOnly || this.searchBy === 'apprGroup') {
                     this.assigneeListGridData = this.assigneeListGridData.filter(function (row) {
                         return row.apprGrp? true : false;
                     });
