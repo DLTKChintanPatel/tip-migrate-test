@@ -31,19 +31,46 @@
             </div>
         </div>
     </div>
-    <div id="print-view-container">
-        <div class="Header-drawable-wrapper">
-            <ul class="nav nav-tabs" role="tablist">
-                <li id="caList" role="presentation" ui-sref-active="active">
-                    <a id="tab_7" ng-attr-title="{{vm.vari[0].NC_LOGIN_ID_RELATION}}" class="inner_tab wrap-lablel" ui-sref="app.approvalgroup.approvalgroupformview.ncloginidrelation" aria-controls="tab_disposition"
-                        role="tab">
+    <div class="Header-drawable-wrapper">
+        <ul class="nav nav-tabs" role="tablist">
+            <li id="amLoginIdRelation" role="presentation" ui-sref-active="active" style="max-width:12em">
+                <a id="tab_1" ng-attr-title="{{vm.vari[0].AM_LOGIN_ID_RELATION}}" class="inner_tab wrap-lablel" ui-sref="app.approvalgroup.approvalgroupformview.amloginidrelation" aria-controls="tab_disposition" role="tab">
+                        {{vm.vari[0].AM_LOGIN_ID_RELATION}}
+                </a>
+            </li>
+            <li id="caLoginIdRelation" role="presentation" ui-sref-active="active" style="max-width:12em">
+                <a id="tab_2" ng-attr-title="{{vm.vari[0].CA_LOGIN_ID_RELATION}}" class="inner_tab wrap-lablel" ui-sref="app.approvalgroup.approvalgroupformview.caloginidrelation" aria-controls="tab_disposition" role="tab">
+                        {{vm.vari[0].CA_LOGIN_ID_RELATION}}
+                </a>
+            </li>
+            <li id="chLoginIdRelation" role="presentation" ui-sref-active="active" style="max-width:12em">
+                <a id="tab_3" ng-attr-title="{{vm.vari[0].CH_LOGIN_ID_RELATION}}" class="inner_tab wrap-lablel" ui-sref="app.approvalgroup.approvalgroupformview.chloginidrelation" aria-controls="tab_disposition" role="tab">
+                        {{vm.vari[0].CH_LOGIN_ID_RELATION}}
+                </a>
+            </li>
+            <li id="dmLoginIdRelation" role="presentation" ui-sref-active="active" style="max-width:12em">
+                <a id="tab_4" ng-attr-title="{{vm.vari[0].DM_LOGIN_ID_RELATION}}" class="inner_tab wrap-lablel" ui-sref="app.approvalgroup.approvalgroupformview.dmloginidrelation" aria-controls="tab_disposition" role="tab">
+                        {{vm.vari[0].DM_LOGIN_ID_RELATION}}
+                </a>
+            </li>
+            <li id="ncLoginIdRelation" role="presentation" ui-sref-active="active" style="max-width:6em">
+                <a id="tab_5" ng-attr-title="{{vm.vari[0].NC_LOGIN_ID_RELATION}}" class="inner_tab wrap-lablel" ui-sref="app.approvalgroup.approvalgroupformview.ncloginidrelation" aria-controls="tab_disposition" role="tab">
                         {{vm.vari[0].NC_LOGIN_ID_RELATION}}
-                    </a>
-                </li>
-            </ul>
-            <ui-view></ui-view>
-        </div>
+                </a>
+            </li>
+            <li id="tmLoginIdRelation" role="presentation" ui-sref-active="active" style="max-width:12em">
+                <a id="tab_6" ng-attr-title="{{vm.vari[0].TM_LOGIN_ID_RELATION}}" class="inner_tab wrap-lablel" ui-sref="app.approvalgroup.approvalgroupformview.tmloginidrelation" aria-controls="tab_disposition" role="tab">
+                        {{vm.vari[0].TM_LOGIN_ID_RELATION}}
+                </a>
+            </li>
+            <!-- <li id="amLoginIdRelation" role="presentation" ui-sref-active="active" style="max-width:12em">
+                <a id="tab_2" ng-attr-title="{{vm.vari[0].APPROVAL_GROUP_RELATION_OVERVIEW}}" class="inner_tab wrap-lablel" ui-sref="app.approvalgroup.approvalgroupformview.relationoverview" aria-controls="tab_disposition" role="tab">
+                        {{vm.vari[0].APPROVAL_GROUP_RELATION_OVERVIEW}}
+                </a>
+            </li> -->
+        </ul>
     </div>
+    <ui-view></ui-view>
 </div>
 
 <!-- Warning Modal -->

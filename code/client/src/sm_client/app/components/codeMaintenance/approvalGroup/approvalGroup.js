@@ -1,4 +1,4 @@
-// LINT_TAG FAD3DBA4C8F1E73B7F314B576282F5224DD3FEB4A4B9339B18FB5A307516D44
+// LINT_TAG 38597424826FD7917B424EED7A22FAF693D5481F83CF2F5B2B16CD6855048EFF
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -13,7 +13,11 @@ import approvalGroupQuery from './approvalGroupQuery/approvalGroupQuery';
 import approvalGroupList from './approvalGroupList/approvalGroupList';
 import approvalGroupFormView from './approvalGroupFormView/approvalGroupFormView';
 import ncLoginIdRelation from './approvalGroupFormView/ncLoginIdRelation/ncLoginIdRelation';
-/// import auditResult from './auditResult/auditResult';
+import amLoginIdRelation from './approvalGroupFormView/amLoginIdRelation/amLoginIdRelation';
+import caLoginIdRelation from './approvalGroupFormView/caLoginIdRelation/caLoginIdRelation';
+import chLoginIdRelation from './approvalGroupFormView/chLoginIdRelation/chLoginIdRelation';
+import dmLoginIdRelation from './approvalGroupFormView/dmLoginIdRelation/dmLoginIdRelation';
+import tmLoginIdRelation from './approvalGroupFormView/tmLoginIdRelation/tmLoginIdRelation';
 import approvalGroupDomain from './approvalGroup.domain';
 
 import 'angular-ui-sortable';
@@ -24,7 +28,12 @@ let approvalGroup = angular.module('app.approvalgroup', [
     approvalGroupQuery.name,
     approvalGroupList.name,
     approvalGroupFormView.name,
-    ncLoginIdRelation.name
+    ncLoginIdRelation.name,
+    amLoginIdRelation.name,
+    caLoginIdRelation.name,
+    chLoginIdRelation.name,
+    dmLoginIdRelation.name,
+    tmLoginIdRelation.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
