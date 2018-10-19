@@ -1,6 +1,6 @@
+// LINT_TAG 162788B697F3167295EEF85F39460696F3DBC3D8DD0EBCE24F11CDE7474F8845
 'use strict';
 import $log from 'hlog';
-import lodash from 'lodash';
 
 
 class PurchasingDetailService {
@@ -170,7 +170,7 @@ class PurchasingDetailService {
                 }
                 
                 if (this.currentPOLine.purchaseNotesMtsn && this.currentPOLine.purchaseNotesMtsn != 0) {
-                    this.getSpecificRemarks(this.currentPOLine.purchaseNotesMtsn).then(data => {
+                    this.getSpecificRemarks(this.currentPOLine.purchaseNotesMtsn).then(dataRemarks => {
                         if (message) {
                             if (message.indexOf("exception") >= 0) {
                                 this.warningMessage = message;
@@ -179,15 +179,15 @@ class PurchasingDetailService {
                             }
                             angular.element('#warningMess').modal('show');
                         } else {   
-                            $log.info('current purchase notes data', data);
+                            $log.info('current purchase notes data', dataRemarks);
                             
-                            this.currentPOLine.poLineNotes = data.text;
-                            this.origPoLineNotes = data.text;
+                            this.currentPOLine.poLineNotes = dataRemarks.text;
+                            this.origPoLineNotes = dataRemarks.text;
                         }
-                    });;
+                    });
                 }
                 if (this.currentPOLine.purchaseHeaderNotesMtsn && this.currentPOLine.purchaseHeaderNotesMtsn != 0){
-                    this.getSpecificRemarks(this.currentPOLine.purchaseHeaderNotesMtsn).then(data => {
+                    this.getSpecificRemarks(this.currentPOLine.purchaseHeaderNotesMtsn).then(dataRemarks => {
                         if (message) {
                             if (message.indexOf("exception") >= 0) {
                                 this.warningMessage = message;
@@ -196,11 +196,11 @@ class PurchasingDetailService {
                             }
                             angular.element('#warningMess').modal('show');
                         } else {   
-                            $log.info('current purchase header notes data', data);
+                            $log.info('current purchase header notes data', dataRemarks);
                             
-                            this.currentPOLine.poHeaderNotes = data.text
+                            this.currentPOLine.poHeaderNotes = dataRemarks.text
                         }
-                    });;
+                    });
                 }
             }
         });
@@ -557,6 +557,48 @@ class PurchasingDetailService {
         return columns;
     }
 
+    getShipmentsGridColumns(lang){
+        let columns = [
+            {
+                alignment: 'center',
+                dataField: 'shipmentNum',
+                caption: lang.SHIPMENT_NUMBER,
+            },
+            {
+                alignment: 'center',
+                dataField: 'shipmentQty',
+                caption: lang.SHIPMENT_QTY,
+            },
+            {
+                alignment: 'center',
+                dataField: 'scheduleDate',
+                caption: lang.DATE_SCHEDULED,
+            },
+            {
+                alignment: 'center',
+                dataField: 'dateMrpNeeded',
+                caption: lang.DATE_MRP_NEEDED,
+            },
+            {
+                alignment: 'center',
+                dataField: 'dateOrgPromised',
+                caption: lang.DATE_ORIGINALLY_PROMISED,
+            },
+            {
+                alignment: 'center',
+                dataField: 'origBusinessUnit',
+                caption: lang.ORIGINATING_BUSINESS_UNIT,
+            },
+            {
+                alignment: 'center',
+                dataField: 'businessUnit',
+                caption: lang.BUSINESS_UNIT,
+            }
+        ];
+        
+        return columns;
+    }
+    
     getParamBase() {
         let userData = this.dataService.getUser().getUserData();
         let activeStatus = 'A';
@@ -664,7 +706,7 @@ class PurchasingDetailService {
 
     updatePD(params){
         if ( this.userCanEdit ) {
-            var response = this.dataService.updatePurchaseDetail(params).then(data => {
+            this.dataService.updatePurchaseDetail(params).then(data => {
                 let message = data.message;
                 if (message) {
                     if (message.indexOf("exception") >= 0) {
