@@ -1,4 +1,4 @@
-// LINT_TAG E4E02ACCC918257D359B4227FAFA66961AA6E26ABC33B0DC8A5A37392649C16F
+// LINT_TAG CA05DCAA7F239760FA908BA6E6804F252DC72EA44AE60BB5F7823931F48A4DCF
 
 package com.tiptech.tipqadatamodel.dto;
 
@@ -11,7 +11,8 @@ import java.util.List;
  */
 public class CustomerSitesResponseDTO extends BaseDTO{
     List<GCustomerSites> customerSitesData;
-
+    List<CustomerPartNumberRelDTO> customerPartNumberRel;
+    
     public List<GCustomerSites> getCustomerSitesData() {
         return customerSitesData;
     }
@@ -19,6 +20,13 @@ public class CustomerSitesResponseDTO extends BaseDTO{
     public void setCustomerSitesData(List<GCustomerSites> customerSitesData) {
         this.customerSitesData = customerSitesData;
     }
-    
+
+    public List<CustomerPartNumberRelDTO> getCustomerPartNumberRel() {
+        return customerPartNumberRel;
+    }
+
+    public void setCustomerPartNumberRel(List<CustomerPartNumberRelDTO> customerPartNumberRel) {
+        this.customerPartNumberRel = customerPartNumberRel;
+    }
 
 }
