@@ -1,4 +1,4 @@
-// LINT_TAG C91E26AB96B814E0409908473C514E2AA11538AFE5E9E165C011378C57F1E7E2
+// LINT_TAG 7E8582782DBEFF883AED69E8E48A05B54CAAB38E07D0309A77D3C164E0496AA9
 'use strict';
 import $log from 'hlog';
 import ApprovalGroupController from './../approvalGroup.controller';
@@ -107,7 +107,7 @@ class ApprovalGroupListController extends ApprovalGroupController {
             $log.info('onRowClick', e);
             this.domain.currentSelectedRecord = e.data
             this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
-            this.$state.go("app.approvalgroup.approvalgroupformview");
+            this.$state.go("app.approvalgroup.approvalgroupformview.ncloginidrelation");
         }
         gridConfig.stateStoring = initGridStateStoring(self, self.approvalGroupListGridContainer, self.approvalGroupListGenericName);
         gridConfig.onToolbarPreparing = (e) => {
