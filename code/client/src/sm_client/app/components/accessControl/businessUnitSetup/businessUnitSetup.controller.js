@@ -252,6 +252,10 @@ class BusinessUnitSetupController extends ComponentController {
         this.addBusinessUnit.assocaiteStandalone = false;
         this.addBusinessUnit.inspMbuLevel = false;
         this.addBusinessUnit.parentBu = "";
+        this.addBusinessUnit.whoModified = this.userData.loginId;
+        let currentDate = new Date();
+        currentDate = this.dateToFrmtDate(currentDate);
+        this.addBusinessUnit.dateRevised = currentDate;
         angular.element("#buCreateModal").modal("show");
     }
 
