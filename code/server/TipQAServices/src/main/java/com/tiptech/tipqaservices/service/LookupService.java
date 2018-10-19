@@ -1,4 +1,4 @@
-// LINT_TAG ED4BB16B8C19CE96EA0D411B7E371CD3165DA46828C75C43A6B7F1F2593CA056
+// LINT_TAG 5FB3D47B840E7286AD8AE158E821A2EC81A4BDF0272F13ADF0609ECA86396EB4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -131,7 +131,6 @@ import com.tiptech.tipqadatamodel.dto.QueryIpCommonCriteriaRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiPoLineItemDTO;
 import com.tiptech.tipqadatamodel.dto.ReceiverTracebilityDTO;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
-import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import static com.tiptech.tipqadatamodel.util.StringHelper.simpleStringToBoolean;
 import com.tiptech.tipqaservices.dto.AssigneeRecordDataDTO;
 import com.tiptech.tipqaservices.dto.FindAssigneeResponseDTO;
@@ -399,7 +398,7 @@ public class LookupService {
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         List<AssigneeRecordDataDTO> assigneeList = new ArrayList<>();
         if (req.isIsSearchByPerson()) {
-            if (isNullorEmpty(req.getApprGrp()) && isNullorEmpty(req.getDescription())) {
+            
                 List<Object[]> personList = findpersonOrApprGrpDAO.findAssigneeByPerson(req);
                 for (Object[] personRecord : personList) {
                     AssigneeRecordDataDTO assigneeData = new AssigneeRecordDataDTO();
@@ -414,14 +413,8 @@ public class LookupService {
                     assigneeData.setBusinessUnit((String) personRecord[8]);
                     assigneeList.add(assigneeData);
                 }
-
-                if (isNullorEmpty(req.getLoginId()) && isNullorEmpty(req.getDepartmentNumber()) && isNullorEmpty(req.getFirstName()) && isNullorEmpty(req.getLastName()) && isNullorEmpty(req.getEmail())) {
-                    getApprovalgroupList(businessUnitList, assigneeList, req);
-                }
-            } else {
-                getApprovalgroupList(businessUnitList, assigneeList, req);
-            }
-
+        } else if (req.isIsSearchByApprGrp()) {
+            getApprovalgroupList(businessUnitList, assigneeList, req);
         } else if (req.isIsSearchByEndUsePartModelNumber()) {
             List<Object[]> personList = findpersonOrApprGrpDAO.findAssigneeByEndUserPartOrModelNum(req);
             for (Object[] personRecord : personList) {

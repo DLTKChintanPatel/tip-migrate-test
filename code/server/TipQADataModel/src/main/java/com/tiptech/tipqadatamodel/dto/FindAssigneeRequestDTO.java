@@ -1,3 +1,4 @@
+// LINT_TAG 31FFB30289C70C47368B66FC1924566FF6CCEFC7BB71FBA9983B05433C8F3F22
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -12,6 +13,7 @@ package com.tiptech.tipqadatamodel.dto;
 public class FindAssigneeRequestDTO {
 
     private boolean isSearchByPerson;
+    private boolean isSearchByApprGrp;
     private boolean isSearchByCommCode;
     private boolean isSearchByEndUsePartModelNumber;
     private String businessUnit;
@@ -163,6 +165,14 @@ public class FindAssigneeRequestDTO {
 
     public void setSupervisor(String supervisor) {
         this.supervisor = supervisor;
+    }
+
+    public boolean isIsSearchByApprGrp() {
+        return isSearchByApprGrp;
+    }
+
+    public void setIsSearchByApprGrp(boolean isSearchByApprGrp) {
+        this.isSearchByApprGrp = isSearchByApprGrp;
     }
     
     public boolean validate() throws Exception {
