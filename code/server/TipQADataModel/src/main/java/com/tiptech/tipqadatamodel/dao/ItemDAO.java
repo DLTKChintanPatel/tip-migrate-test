@@ -1,4 +1,4 @@
-// LINT_TAG 20F979FDE07E81A984D52E2772B75F17A61F8CD7480D893847F0B16F57AB985
+// LINT_TAG 93EA0D5D01C56BE2FD344402D1E57308064432DD1985E59B5941C93078B573DE
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAltItem;
@@ -2246,6 +2246,17 @@ public class ItemDAO extends BaseDAO {
             session.close();
             throw e;
         }
+    }
+    
+    public GItemMaster getGItemMaster(String partNumber, String businessUnit) {
+        Session session = sessionFactory.openSession();
+        Criteria cr = session.createCriteria(GItemMaster.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("partNumber", partNumber));
+        cr.add(Restrictions.eq("RStatus", "A"));
+
+        GItemMaster gItemMaster = (GItemMaster) cr.uniqueResult();
+        return gItemMaster;
     }
      
 }
