@@ -1,4 +1,4 @@
-// LINT_TAG 46F7C5DBB77D9470B8A5F93D9D2617AE031B7608B5B2B68F35827978EDC87CCC
+// LINT_TAG 76964BAE8C48AD49FB14266FC8444527BA88527749FCB960569130AA746A74B3
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -833,10 +833,7 @@ class NonconformanceController extends ComponentController {
                 angular.element( '#reassignModel' ).modal( 'show' );
                 openReassignModal( this.ncType, this, "NC" );
             }
-        } else {
-            this.warningMessage = this.vari[0].SAVE_NC_FIRST;
-            angular.element( '#warningMessNc' ).modal( 'show' );
-        }
+        } 
     }
 
     reassignNc ( newWhoResp ) {
