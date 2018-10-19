@@ -1,4 +1,4 @@
-// LINT_TAG F1FE3894A0EEA1A123975EBBD3F4EA8E50C4A1FFC09A7FAA201FD17D5C5362BC
+// LINT_TAG 38EACDA8206FCC38CD1C88E846E06F9C045B94319BF9A46C41F93FA47870CD3B
 'use strict';
 import $log from 'hlog';
 import ProcessMonthlyResultsController from '../processMonthlyResults.controller';
@@ -7,7 +7,7 @@ import AdminUIDrawerController from '../../common/adminUiDrawer/adminUiDrawer.co
 import { gridGetSelectedRowKeys, getGridInstance, getToolBarConfig, initGridStateStoring } from '../../grid/grid.controller';
 class PmrNonconformanceController extends ProcessMonthlyResultsController {
     constructor(pmrNonconformanceService, dataService, $state, processmonthlyresultsdomain, $stateParams, $q, $scope, $timeout) {
-        super('processMonthlyResults', dataService, processmonthlyresultsdomain, pmrNonconformanceService, $state, $stateParams, $q, $scope, $timeout);
+        super('PmrNonconformance', dataService, processmonthlyresultsdomain, pmrNonconformanceService, $state, $stateParams, $q, $scope, $timeout);
         
         this.vari = this.dataService.returnLanguage();  
         

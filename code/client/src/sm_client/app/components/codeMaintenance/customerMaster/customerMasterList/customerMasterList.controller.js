@@ -1,4 +1,4 @@
-// LINT_TAG 3F006BBB30589EF69FC6FA4EE159968B2A3419E49E18BBF6D4945A65FEBAC6C9
+// LINT_TAG 8AFE57EE45BA71E49E54437A401E2A1D88BE1DB0C5F4DCE43A784380F7980439
 'use strict';
 import $log from 'hlog';
 import CustomerMasterController from '../customerMaster.controller'
@@ -30,6 +30,20 @@ class CustomerMasterListController extends CustomerMasterController {
 
         $scope.$on('CUSTOMER_CHANGED', function (event, arg) {
             self.updateGridRow();
+        });
+
+        $scope.$on('tip:logout', (event) => {
+            $log.info("CustomerMasterList tip:logout");
+            this.removeOrAddListeners(false);
+            var doLogout = this.cleanup("tip:logout");
+            if ( angular.isUndefined(doLogout) ) {
+                doLogout = true;
+            }
+            if (doLogout) {
+                this.logout(true);
+            } else {
+                this.springlogout();
+            }
         });
 /*    
         $scope.$on( 'RECORD_CHANGED', function ( event, arg ) {

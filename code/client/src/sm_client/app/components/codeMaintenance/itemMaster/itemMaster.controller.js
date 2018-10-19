@@ -1,4 +1,4 @@
-// LINT_TAG 12EB1C665641D56ABCF2138D5BF8361BE247BB11D0EB4F5CA4978797F36B5963
+// LINT_TAG 9B552F0646E3CA0FC93C1453432AB7D1B2837E24F323D67D6EF9909833E52042
 
 'use strict';
 import $log from 'hlog';
@@ -398,8 +398,8 @@ class ItemMasterController extends ComponentController {
             }
             this.dataService.saveOrUpdateItemMasterHold(params).then(data =>{
                 if(data.data.message){
-                    this.warningMessage = data.data.message
-                    angular.element("#warningMess").modal("show");
+                    this.warningMessage = data.data.message;
+                    angular.element("#itemMasterParentWarningModal").modal("show");
                 }
                 else{
                     //update itemmaster
@@ -583,17 +583,20 @@ class ItemMasterController extends ComponentController {
            {            
                 alignment: 'center',
                 dataField: 'classKDefectLimit',
-                caption: lang.CLASS_K_DEFECT_LIMIT
+                caption: lang.CLASS_K_DEFECT_LIMIT,
+                width: 192
             },
             {            
                 alignment: 'center',
                 dataField: 'excessiveReworkLimit',
-                caption: lang.EXCESSIVE_REWORK_LIMIT
+                caption: lang.EXCESSIVE_REWORK_LIMIT,
+                width: 166
             },
             {            
                 alignment: 'center',
                 dataField: 'excessiveDeliddingLimit',
-                caption: lang.EXCESSIVE_DELIDDING_LIMIT
+                caption: lang.EXCESSIVE_DELIDDING_LIMIT,
+                width: 160
             },
            {            
                alignment: 'center',
@@ -828,6 +831,7 @@ class ItemMasterController extends ComponentController {
                 alignment: 'center',
                 dataField: 'prvntWoCloseOpenIp',
                 caption: lang.PREVENT_ASSOCIATED_WORK_ORDER_FROM_BEING_CLOSED_IF_OPEN_IP_TRANSACTION_EXIST,
+                width: 216,
                 dataType: "boolean",
                 "calculateCellValue": function ( data ) {
                     let cellvalue = ( data.prvntWoCloseOpenIp == 'T' || data.prvntWoCloseOpenIp == true ) ? true : false;
@@ -838,6 +842,7 @@ class ItemMasterController extends ComponentController {
                 alignment: 'center',
                 dataField: 'prvntWoCloseOpenNc',
                 caption: lang.PREVENT_ASSOCIATED_WORK_ORDER_FROM_BEING_CLOSED_IF_OPEN_NCS_EXIST,
+                width: 205,
                 dataType: "boolean",
                 "calculateCellValue": function ( data ) {
                     let cellvalue = ( data.prvntWoCloseOpenNc == 'T' || data.prvntWoCloseOpenNc == true ) ? true : false;
@@ -848,6 +853,7 @@ class ItemMasterController extends ComponentController {
                 alignment: 'center',
                 dataField: 'prvntWoCloseMissingConfig',
                 caption: lang.PREVENT_ASSOCIATED_WORK_ORDER_FROM_BEING_CLOSED_IF_PART_REQUIRES_A_CONFIGURATION_AND_NONE_EXIST,
+                width: 252,
                 dataType: "boolean",
                 "calculateCellValue": function ( data ) {
                     let cellvalue = ( data.prvntWoCloseMissingConfig == 'T' || data.prvntWoCloseMissingConfig == true ) ? true : false;
@@ -858,6 +864,7 @@ class ItemMasterController extends ComponentController {
                 alignment: 'center',
                 dataField: 'prvntWoCloseIncompConfig',
                 caption: lang.PREVENT_ASSOCIATED_WORK_ORDER_FROM_BEING_CLOSED_IF_INCOMPLETE_CONFIGURATIONS_EXIST,
+                width: 232,
                 dataType: "boolean",
                 "calculateCellValue": function ( data ) {
                     let cellvalue = ( data.prvntWoCloseIncompConfig == 'T' || data.prvntWoCloseIncompConfig == true ) ? true : false;
@@ -868,6 +875,7 @@ class ItemMasterController extends ComponentController {
                 alignment: 'center',
                 dataField: 'prvntWoCloseDeviceConfig',
                 caption: lang.PREVENT_ASSOCIATED_WORK_ORDER_FROM_BEING_CLOSED_IF_DEVICE_APPROVAL_IS_NOT_COMPLETED,
+                width: 212,
                 dataType: "boolean",
                 "calculateCellValue": function ( data ) {
                     let cellvalue = ( data.prvntWoCloseDeviceConfig == 'T' || data.prvntWoCloseDeviceConfig == true ) ? true : false;
@@ -878,6 +886,7 @@ class ItemMasterController extends ComponentController {
                 alignment: 'center',
                 dataField: 'prvntWoCloseRoutedQty',
                 caption: lang.PREVENT_ASSOCIATED_WORK_ORDER_FROM_BEING_CLOSED_IF_EACH_ROUTED_OPERATION_CODE_DOES_NOT_HAVE_FULL_ORDER_QUANTITY_COMPLETE,
+                width: 287,
                 dataType: "boolean",
                 "calculateCellValue": function ( data ) {
                     let cellvalue = ( data.prvntWoCloseRoutedQty == 'T' || data.prvntWoCloseRoutedQty == true ) ? true : false;
@@ -987,6 +996,7 @@ class ItemMasterController extends ComponentController {
                 alignment: 'center',
                 dataField: 'promptCustSnInfo',
                 caption: lang.PROMPT_FOR_CUSTOMER_SN_INFO_DURING_SERIAL_NUMBER_ASSIGNMENT,
+                width: 205,
                 dataType: "boolean",
                 "calculateCellValue": function ( data ) {
                     let cellvalue = ( data.promptCustSnInfo == 'T' || data.promptCustSnInfo == true ) ? true : false;

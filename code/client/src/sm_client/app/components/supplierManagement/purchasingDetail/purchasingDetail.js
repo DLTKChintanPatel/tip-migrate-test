@@ -1,3 +1,4 @@
+// LINT_TAG 8D8D233805704D5CB20B2FC2A73863779C7B08AC3D1C9F87E6FDCD9B08F4A7B3
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -17,6 +18,7 @@ import poLine from './poLine/poLine';
 import queryBuild from './queryBuild/queryBuild';
 import receipts from './receipts/receipts';
 import infoDrilldownForm from '../../common/infoDrilldownForm/infoDrilldownForm';
+import shipments from './shipments/shipments';
 
 let purchasingDetail = angular.module('purchasingdetail', [
     'ui.router', 'ui.bootstrap', 'app.common', 'grid','dx','ui.bootstrap',
@@ -24,7 +26,8 @@ let purchasingDetail = angular.module('purchasingdetail', [
     gridView.name,
     poLine.name,
     receipts.name,
-    queryBuild.name
+    queryBuild.name,
+    shipments.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

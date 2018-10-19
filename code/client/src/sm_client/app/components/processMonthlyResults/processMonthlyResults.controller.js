@@ -1,4 +1,4 @@
-// LINT_TAG A59361F998C6116C325AA65C2C605C55195C53A6E3D8BFB7FBEED1DC151C5287
+// LINT_TAG 50E08103508CDF85923BAC3B18655B391A8412CBF62646B4560B61DCE3A9F5DC
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -37,10 +37,15 @@ class ProcessMonthlyResultsController extends ComponentController {
         this.toDateFormat = "";
         this.vari = this.dataService.returnLanguage();
         let self = this;
+        
         if (!this.vari){
             this.initLanguage($timeout);
         }
         this.userData = this.dataService.getUser().getUserData();
+        if(this.userData.restrictSupplier && name === 'processmonthlyresults') {
+            this.supplier = this.userData.restrictSupplier;
+            this.findSupplier();
+        }
         $scope.$on('UPDATE_LANG', function (event, arg) {
             self.vari = self.dataService.returnLanguage();
         });

@@ -1,4 +1,4 @@
-// LINT_TAG 94C3049EA4B13DB68EE39738BFE32EAD2393DA5FC55E31E4EB74A07BDB0F45EC
+// LINT_TAG 50D2FBE769A8D7A8AF186B6D80DAD6345B538A09B10763DBB9CA3A3E55B07B73
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -29,7 +29,7 @@ class CustomerMasterController extends CodeMaintenanceController {
             self.vari = self.dataService.returnLanguage();
         });
         $scope.$on('tip:logout', (event) => {
-            $log.info("CustomerMasterController tip:logout");
+            $log.info("CustomerMasterQuery tip:logout");
             this.removeOrAddListeners(false);
             var doLogout = this.cleanup("tip:logout");
             if ( angular.isUndefined(doLogout) ) {
@@ -161,7 +161,7 @@ class CustomerMasterController extends CodeMaintenanceController {
                 } else {
                     this.domain.selectedCustomerSiteData = data.data.customerSitesData;
                     this.copyAddressData = {};
-                    if(this.domain.selectedCustomerSiteData){
+                    if(this.domain.selectedCustomerSiteData.length > 0){
                         this.addressDataObj = this.domain.selectedCustomerSiteData[0];
                         this.copyAddressData = angular.copy(this.domain.selectedCustomerSiteData);
                     }else{

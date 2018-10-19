@@ -1,4 +1,4 @@
-// LINT_TAG 3A80A3C291E99F5627615443B870B37730CBD0333C70E5D966B8BB650872710D
+// LINT_TAG F0E7BC06C8B292FF69A55E8BCD42B8A888B48EEC67DB6380B66D4DDA29BEC0BF
 'use strict';
 import $log from 'hlog';
 import ProcessMonthlyResultsController from '../processMonthlyResults.controller';
@@ -7,7 +7,7 @@ import AdminUIDrawerController from '../../common/adminUiDrawer/adminUiDrawer.co
 import { gridGetSelectedRowKeys, getGridInstance, getToolBarConfig, initGridStateStoring } from '../../grid/grid.controller';
 class PmrCorrectiveActionController extends ProcessMonthlyResultsController {
     constructor(pmrCorrectiveActionService, dataService, $state, processmonthlyresultsdomain, $stateParams, $q, $scope, $timeout) {
-        super('processMonthlyResults', dataService, processmonthlyresultsdomain, pmrCorrectiveActionService, $state, $stateParams, $q, $scope, $timeout);
+        super('PmrCorrectiveAction', dataService, processmonthlyresultsdomain, pmrCorrectiveActionService, $state, $stateParams, $q, $scope, $timeout);
 
         this.vari = this.dataService.returnLanguage();
         

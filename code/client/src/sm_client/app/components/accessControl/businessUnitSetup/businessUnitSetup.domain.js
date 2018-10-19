@@ -1,4 +1,4 @@
-// LINT_TAG 51E20FDF96C8BEEB6A93D5A8BA42B75694D476490699CC81E715F6B8587C272E
+// LINT_TAG FD783AF7B144926B444EDC677DF32FB8A69296B3D19749EFF9CE322ABCC0A396
 import $log from 'hlog';
 
 const OC = new WeakMap();
@@ -21,6 +21,12 @@ class BusinessUnitSetupDomain {
         this.editedBuObj = {};
         this.accessType = "";
         this.currentRecordIndex = 0;
+        this.newRec = false;
+        this.buTypeList = [
+            "CHILD", 
+            "MASTER",
+            "STANDALONE",
+        ]
     }
 
     setCurrentRecord(record){
@@ -29,17 +35,22 @@ class BusinessUnitSetupDomain {
         this.editedBuObj = {};
         this.edited = false;
         this.saveDataDisable = true;
+        this.newRec = false;
+        this.createNewDisable = false;
     }
 
-    createNewRecord () {
+    createNewRecord (record) {
+        //set old record to go back to if cancel instead of create
+        this.originalRecord = angular.copy(this.currentBuRecord);
+
         this.currentBuRecord = {
-            gbusinessUnitPk: 0,
-            businessUnit: '',
+            //GBusinessUnitPk: 0,
+            businessUnit: record.businessUnit,
             businessUnitRev: 0,
             businessUnitDesc: '',
             administrator: '',
-            revisedBy: '',
-            dateRevised: null,
+            revisedBy: record.whoModified,
+            dateRevised: record.dateRevised,
             businessName: '',
             businessAdd1: '',
             businessAdd2: '',
@@ -78,7 +89,7 @@ class BusinessUnitSetupDomain {
             updatePartgrpViaSkiplot: 'F',
             poFrom: 'I',
             activateTmPm: 'F',
-            buIsMasterBu: 'F',
+            buIsMasterBu: record.buType = "MASTER" ? 'T' : 'F',
             controlInspectionsAtMbu: 'F',
             allowWoDeactivate: 'T',
             useEmailForDm: 'T',
@@ -133,7 +144,7 @@ class BusinessUnitSetupDomain {
             allowSearchAttachments: 'F',
             activateOutSnAssignments: 'F',
             usePrvntWoDfltInInt: 'T',
-            parentBu: null,
+            parentBu: record.parentBu,
             allowReleasedFlag: 'F',
             activateOutboundTestInsp: 'F',
             startingAssetNumber: 1,
@@ -189,10 +200,10 @@ class BusinessUnitSetupDomain {
             sendOnlyCompletedReceiver: 'F',
             autoCreateLotConfiguration: 'F',
         };
-        this.originalRecord = null;
         this.dataModified = true;
-        this.createNewDisable = true;
+        this.newRec = true;
         this.saveDataDisable = false;
+        this.createNewDisable = true;
         this.deleteDisable = true;
     }
 
@@ -206,6 +217,8 @@ class BusinessUnitSetupDomain {
 
     dataSavedOrCleared () {
         this.dataModified = false;
+        this.newRec = false;
+        this.createNewDisable = false;
     }
 
     clearDomain() {

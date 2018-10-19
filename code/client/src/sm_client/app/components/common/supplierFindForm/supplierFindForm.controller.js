@@ -1,21 +1,23 @@
-// LINT_TAG 22BD525B2F5AC00E7164A1D9AE5BE6F1BD42D99D55F34BD58239AC4EBFEBB28D
+// LINT_TAG D82BB0D0F9594A6B7D186FF6208524FBED3AC99750985AAE5574502E3C46746C
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
+import ComponentController from '../../components.controller';
 import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '../../grid/grid.controller';
 var parentScope = {};
 
-class SupplierFindFormController {
-	constructor($stateParams, $state, $q, $scope, dataService){
+class SupplierFindFormController extends ComponentController {
+	constructor($stateParams, $state, $q, $scope, dataService) {
+        super('supplierFindForm', dataService, $state, $q, $scope);
         this.name = 'supplierFindForm';
         this.dataService = dataService;
         this.supplierListGridContainer = 'supplierListGridContainer';
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
-        this.initialize();
+        this.initializeForm();
     }
     
-    initialize(){
+    initializeForm(){
         this.supplierListGridConfig = this.getSupplierListGridConfig();
         this.supplierListGridData = [];
         this.findForm ={};
@@ -23,9 +25,9 @@ class SupplierFindFormController {
 
     isNullOrEmpty(field){
         if(field == '' || field == null || field == 0){
-            return true
+            return true;
         }
-        return false
+        return false;
     }
 
     findSuppliers(){

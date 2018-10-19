@@ -1,4 +1,4 @@
-// LINT_TAG D309081AE2DFF056BCA9DC68B74619E6F6794C1F982E0185A95CEF7FB6910E68
+// LINT_TAG 3139E3DE21091A976552CA3FF807F01E366BF441CDA501A1F8BEB0E97CC35C91
 'use strict';
 import $log from 'hlog';
 import SubscriptionIdentifierController from '../subscriptionIdentifier.controller'
@@ -112,7 +112,8 @@ class SubscriptionIdentifierFormViewController extends SubscriptionIdentifierCon
                     this.domain.currentSelectedRecord = subscriptionIdentifierRecord;
                     this.record = data.subscriptionIdentifierRecord;
                 } else {
-                    this.record = data.subscriptionIdentifierRecord;
+                    this.record = Object.assign(data.subscriptionIdentifierRecord,
+                        {tipDefault: data.subscriptionIdentifierRecord === "T"});
                     this.domain.currentSubscriptionIdentifierGridResults.push(angular.copy(this.record));
                     this.domain.originalGridData.push(angular.copy(this.record));
                     this.domain.currentSelectedRecord = angular.copy(this.record);

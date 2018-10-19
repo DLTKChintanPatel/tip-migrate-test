@@ -14,11 +14,11 @@
                 <button class="btn" ng-attr-title="{{vm.vari[0].END}}" ng-disabled="!vm.allowLast()" ng-click="vm.lastRecord()">
                     <i class="glyphicon glyphicon-step-forward noMargin"></i>
                 </button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].NEW}}" ng-disabled="((!this.selectedAddress) || vm.addressDataEdited == true || vm.domain.screenIsViewOnly)"
+                <button class="btn" ng-attr-title="{{vm.vari[0].NEW}}" ng-disabled="(vm.addressDataEdited == true || vm.domain.screenIsViewOnly)"
                     ng-click="vm.addAddress()">
                     <i class="glyphicon glyphicon-plus noMargin"></i>
                 </button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].DELETE}}" ng-disabled="((!this.selectedAddress) || vm.addressDataEdited == true  || vm.domain.screenIsViewOnly)"
+                <button class="btn" ng-attr-title="{{vm.vari[0].DELETE}}" ng-disabled="(vm.addressDataEdited == true  || vm.domain.screenIsViewOnly)"
                     ng-click="vm.deleteAddress()">
                     <i class="glyphicon glyphicon-minus noMargin"></i>
                 </button>
@@ -37,7 +37,7 @@
         <div class="row">
             <div class="col-md-7 col-sm-12">
                 <div class="equal-margin">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].INSTUTION}}">{{vm.vari[0].INSTUTION}}</label>
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].INSTITUTION}}">{{vm.vari[0].INSTITUTION}}</label>
                     <input type="text" class="form-control" ng-change="vm.dataModified()" ng-model="vm.selectedAddress.institution">
                 </div>
             </div>
@@ -53,8 +53,10 @@
         <div class="row">
             <div class="col-md-10 col-sm-12">
                 <div class="equal-margin">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ADDRESS}}">{{vm.vari[0].ADDRESS}}</label>
-                    <input type="text" class="form-control" ng-change="vm.dataModified()" ng-model="vm.selectedAddress.address1" required>
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ADDRESS}}">{{vm.vari[0].ADDRESS}}</label><span
+                        class="required">*</span>
+                    <input type="text" class="form-control" ng-change="vm.dataModified()" ng-model="vm.selectedAddress.address1"
+                        required>
                 </div>
             </div>
         </div>
@@ -105,7 +107,7 @@
                     <div class="col-md-3 col-sm-12">
                         <div class="equal-margin">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].STATE}}">{{vm.vari[0].STATE}}</label>
-                            <input type="text" class="form-control" ng-change="vm.dataModified()" ng-model="vm.selectedAddress.State">
+                            <input type="text" class="form-control uppercase" ng-change="vm.dataModified()" ng-model="vm.selectedAddress.State">
                         </div>
                     </div>
                     <div class="col-md-4 col-sm-12">
@@ -123,7 +125,7 @@
                     <div class="col-md-5 col-sm-12">
                         <div class="equal-margin">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].COUNTY}}">{{vm.vari[0].COUNTY}}</label>
-                            <input type="text" class="form-control" ng-change="vm.dataModified()" ng-model="vm.selectedAddress.county" required>
+                            <input type="text" class="form-control uppercase" ng-change="vm.dataModified()" ng-model="vm.selectedAddress.county">
                         </div>
                     </div>
                     <div class="col-md-2 col-sm-12">
@@ -140,8 +142,10 @@
         <div class="row">
             <div class="col-md-5 col-sm-12">
                 <div class="equal-margin">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].COUNTRY}}">{{vm.vari[0].COUNTRY}}</label>
-                    <input type="text" class="form-control" ng-change="vm.dataModified()" ng-model="vm.selectedAddress.country">
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].COUNTRY}}">{{vm.vari[0].COUNTRY}}</label><span
+                        class="required">*</span>
+                    <input type="text" class="form-control uppercase" ng-change="vm.dataModified()" ng-model="vm.selectedAddress.country"
+                        required>
                 </div>
             </div>
         </div>
@@ -184,6 +188,21 @@
                     <input type="checkbox" ng-change="vm.dataModified()" ng-model="vm.selectedAddress.useForComplaintReport"
                         ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.screenIsViewOnly">
                 </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- General routing yes model -->
+<div class="modal" id="yesNoAddressWarningModal" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-body">
+                {{vm.warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].NO}}</button>
+                <button type="button" class="btn-sm btn-primary" ng-click="vm.modelClickYes()" data-dismiss="modal">{{vm.vari[0].YES}}</button>
             </div>
         </div>
     </div>

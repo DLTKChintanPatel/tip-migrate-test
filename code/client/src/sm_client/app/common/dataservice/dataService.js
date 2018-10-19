@@ -1,4 +1,4 @@
-// LINT_TAG 1A38A0314DBA54DD4E2C15DF89C4BD4D3042015D7891E9B60F53593B4EFAE14B
+// LINT_TAG DC0B0229C6113623D4EECF0E98618B139631AFB6EC3FC4D1B52FAEF61CEC7BC9
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2220,6 +2220,13 @@ class DataService {
         return this.doPut( 'Si/lock', params );
     }
 
+    //Receiving Inspection
+
+    getPoClauseDetailData ( params ) {
+        return this.doPut( 'Si/getPoClauseDetailList', params );
+    }
+
+
     getProcessMonthlyResultsData ( params ) {
         return this.doPut( 'SupplierPerformance/calculateSupplierRating', params );
     }
@@ -3232,6 +3239,10 @@ class DataService {
         return this.doPut("getcurrentbusinessunitaudittrail", params);
     }
 
+    getAllBusinessUnits(params) {
+        return this.doPut("getAllBusinessUnits", params);
+    }
+
     // Supplier Access
     getLoginIdSupplierAccess ( params ) {
         return this.doPut( 'getLoginIdSupplierAccess', params );
@@ -4161,6 +4172,27 @@ class DataService {
     }
 
     //Record Lock
+    findApprovalGroup(params) {
+        return this.doPut("ac/getApprovalGroupsList", params);
+    }
+
+    updateApprovalGroup(params) {
+        return this.doPut("ac/updateApprovalGroup", params);
+    }
+
+    getApprovalLoginIdRelation(params) {
+        return this.doPut("ac/getApprGroupsRelationList", params);
+    }
+
+    updateApprovalLoginIdRelation(params) {
+        return this.doPut("ac/updateApprovalGroupRel", params);
+    }
+
+    removeApprovalLoginIdRelation(params) {
+        return this.doPut("ac/removeApprovalGroupRel", params);
+    }
+
+    //Record Lock
     saveOrUpdateRecordLock(params) {
         return this.doPut("saveOrUpdateRecordLock", params);
     }
@@ -4211,7 +4243,7 @@ class DataService {
         return this.doPut("cm/saveUpdateGeneralCustomerData", params);
     }
 
-   saveUpdateCustomerAddress(params) {
+    saveUpdateCustomerAddress(params) {
         return this.doPut("cm/saveUpdateCustomerAddress", params);
     }
     saveOrUpdateSecurityGroup(params) {
@@ -4222,8 +4254,32 @@ class DataService {
         return this.doPut("securityGroup/loginId/list", params);
     }
 
-    getAllowedModules(params) {
-        return this.doPut("getAllowedModules", params);
+    deleteCustomerAddress(params) {
+        return this.doPut("cm/deleteCustomerAddress", params);
+    }
+
+    saveUpdateFactoryCode( params ){
+        return this.doPut( 'cm/updateSaveFactoryCode', params );
+    }
+
+    listFactoryCodes(params) {
+        return this.doPut("cm/listFactoryCodes", params);
+    }
+
+    getCustomerSiteContactData(params) {
+        return this.doPut("cm/getCustomerSiteContactData", params);
+    }
+
+    deleteCustomerContact(params) {
+        return this.doPut("cm/deleteCustomerContact", params);
+    }
+
+    saveUpdateCustomerContact(params) {
+        return this.doPut("cm/saveUpdateCustomerContact", params);
+    }
+
+    getToolForBuCreate(params) {
+        return this.doPut("getToolForBuCreate", params);
     }
 
     static factory ( $q, $http, restService ) {

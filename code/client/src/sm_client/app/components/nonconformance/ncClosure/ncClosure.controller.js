@@ -1,4 +1,4 @@
-// LINT_TAG E4A1C747E22C37C6F27354CC38CC3A1E3A71FF09D6B926622DB0467F79487870
+// LINT_TAG F9DAA1291AA44436868B6B2A377663E04FA3443B58A82BC7FB714F5EA0342AA2
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -14,6 +14,7 @@ class ncClosureController extends NonconformanceController {
         this.processClick = false;
         this.ncClosureService = ncClosureService;
         this.ncScope = $scope;
+        this.$q = $q;
         this.lookUp = {};
         this.siState = this.domain.getSiStateData();
         this.parentScope = $scope.$parent.$parent.vm;
@@ -320,11 +321,6 @@ class ncClosureController extends NonconformanceController {
 
     loadNCClosureData () {
         this.bindDataToScreen();
-        if ( this.ncRecord && this.ncRecord.ncsn > 0 ) {
-            if(!this.getIsStatusViewOnly()) {
-                super.lockNc( this.ncRecord.ncsn );
-            }
-        }
     }
 
     /** bindDataToScreen binds the Nc Dispsotion information to the UI: Fields, grids and the Nc Dispsotion Objective attachment bar. */
@@ -431,11 +427,7 @@ class ncClosureController extends NonconformanceController {
                     let message = data.message;
                     let self = this;
                     if ( message ) {
-                        if ( message.indexOf( "exception" ) >= 0 ) {
-                            this.warningMessage = message;
-                        } else {
-                            this.warningMessage = this.vari[0][message];
-                        }
+                        this.warningMessage = this.getVariMessage(message);
                         angular.element( '#warningMessNcClose' ).modal( 'show' );
                     } else {
                         this.ncData.nclinesCls = data.ncLineClsList;
@@ -673,8 +665,9 @@ class ncClosureController extends NonconformanceController {
         this.ncLineItemOrig = jQuery.extend( true, {}, this.ncLineItem );
         // this.formatDate();
         this.clsAttachSettings.attachmentGrp = this.ncLineItem.attachmentGrp;
-        this.loadMemoTextForLetter();
-        this.assignViewDataSources( this.generalView, this.standardView, this.NCDrawerView );
+        this.loadMemoTextForLetter().then( () => {
+            this.assignViewDataSources( this.generalView, this.standardView, this.NCDrawerView );
+        });
     }
 
     updateMemosTextForLetter () {
@@ -706,6 +699,10 @@ class ncClosureController extends NonconformanceController {
         } else {
             this.ncLineItem.clsCommentsText = '';
         }
+        let prom = this.$q((resolve,reject) => {
+            resolve();
+        });
+        return prom;
     }
 
     saveClsCommentsAttachments ( attachmentGrp ) {
@@ -821,6 +818,11 @@ class ncClosureController extends NonconformanceController {
                     }
                 } else {
                     this.setScreenViewOnly();
+                }
+                if (this.ncRecord && this.ncRecord.ncsn > 0) {
+                    if (!this.getIsStatusViewOnly()) {
+                        super.lockNc(this.ncRecord.ncsn);
+                    }
                 }
                 if ( this.isFromNcUIConfig != true ) {
                     this.enableDisableFields();
