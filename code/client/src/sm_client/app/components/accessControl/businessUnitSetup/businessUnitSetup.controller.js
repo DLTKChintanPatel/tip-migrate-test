@@ -1,4 +1,4 @@
-// LINT_TAG 9F663A8CB78CDCA86D14F6B5FF738E9A24ED220CBAF006827BFC5EB3571E634E
+// LINT_TAG BB09E3E58D4351905E051F374B6FB2E9C53C105D7C5780FD99BE67FE1F9889C6
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -252,6 +252,10 @@ class BusinessUnitSetupController extends ComponentController {
         this.addBusinessUnit.assocaiteStandalone = false;
         this.addBusinessUnit.inspMbuLevel = false;
         this.addBusinessUnit.parentBu = "";
+        this.addBusinessUnit.whoModified = this.userData.loginId;
+        let currentDate = new Date();
+        currentDate = this.dateToFrmtDate(currentDate);
+        this.addBusinessUnit.dateRevised = currentDate;
         angular.element("#buCreateModal").modal("show");
     }
 

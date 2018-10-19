@@ -1,4 +1,4 @@
-// LINT_TAG 487038B8177E7D6489D50A18FE650C664A999023F4FF1AB28D13C8AAB337BDAD
+// LINT_TAG FD783AF7B144926B444EDC677DF32FB8A69296B3D19749EFF9CE322ABCC0A396
 import $log from 'hlog';
 
 const OC = new WeakMap();
@@ -49,8 +49,8 @@ class BusinessUnitSetupDomain {
             businessUnitRev: 0,
             businessUnitDesc: '',
             administrator: '',
-            revisedBy: '',
-            dateRevised: null,
+            revisedBy: record.whoModified,
+            dateRevised: record.dateRevised,
             businessName: '',
             businessAdd1: '',
             businessAdd2: '',
