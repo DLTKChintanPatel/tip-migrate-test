@@ -1,4 +1,4 @@
-// LINT_TAG 177EC211B2F585A2ECFC920424574F493D7A0569970D491A4E7B110431484D89
+// LINT_TAG 4224C261E0CB477546262558FC04A24C96311B3EBCD8DF04DED1667DC03E0C7D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -158,7 +158,7 @@ public class SecurityGroupService {
             if(StringHelper.isNullorEmpty(response.getMessage())) {
                 String[] excludedProperties = {"acSecurityGroupPk"};   
                 BeanUtils.copyProperties(securityGroupDto, securityGroup, excludedProperties);
-                success = securityDao.saveOrUpdateObjectInDb(securityGroup);
+                success = securityDao.saveOrUpdate(securityGroup);
             }
             if( success && request.isIsNewSecurityGroup()) {
                 this.createPwadminRecords(request.getSecurityGroup().getSecurityGroup(), request.getSecurityGroup().getBusinessUnit());
@@ -199,19 +199,19 @@ public class SecurityGroupService {
         AmPwadmin amPwadmin = null;
         DmPwadmin dmPwadmin = null;
         this.setDeafultPwadmins(caPwadmin, acPwadmin, chPwadmin, ipPwadmin, ncPwadmin, riPwadmin, snPwadmin, spcPwadmin, sfePwadmin, srPwadmin, tmPwadmin, amPwadmin, dmPwadmin, securityGroup, businessUnit);
-        securityDao.saveOrUpdateObjectInDb(caPwadmin);
-        securityDao.saveOrUpdateObjectInDb(acPwadmin);
-        securityDao.saveOrUpdateObjectInDb(chPwadmin);
-        securityDao.saveOrUpdateObjectInDb(ipPwadmin);
-        securityDao.saveOrUpdateObjectInDb(ncPwadmin);
-        securityDao.saveOrUpdateObjectInDb(riPwadmin);
-        securityDao.saveOrUpdateObjectInDb(snPwadmin);
-        securityDao.saveOrUpdateObjectInDb(spcPwadmin);
-        securityDao.saveOrUpdateObjectInDb(sfePwadmin);
-        securityDao.saveOrUpdateObjectInDb(srPwadmin);
-        securityDao.saveOrUpdateObjectInDb(tmPwadmin);
-        securityDao.saveOrUpdateObjectInDb(amPwadmin);
-        securityDao.saveOrUpdateObjectInDb(dmPwadmin);
+        securityDao.saveOrUpdate(caPwadmin);
+        securityDao.saveOrUpdate(acPwadmin);
+        securityDao.saveOrUpdate(chPwadmin);
+        securityDao.saveOrUpdate(ipPwadmin);
+        securityDao.saveOrUpdate(ncPwadmin);
+        securityDao.saveOrUpdate(riPwadmin);
+        securityDao.saveOrUpdate(snPwadmin);
+        securityDao.saveOrUpdate(spcPwadmin);
+        securityDao.saveOrUpdate(sfePwadmin);
+        securityDao.saveOrUpdate(srPwadmin);
+        securityDao.saveOrUpdate(tmPwadmin);
+        securityDao.saveOrUpdate(amPwadmin);
+        securityDao.saveOrUpdate(dmPwadmin);
     }
     
     public ObjectListResponseDTO getAllActiveTypeList(GetActiveTypeListRequestDTO request) throws ClassNotFoundException {
@@ -256,7 +256,7 @@ public class SecurityGroupService {
                     response.setMessage("PLEASE_ENTER_VALID_APPROVAL_GROUP");
                 }
             } else {
-                securityDao.deleteObjectInDb(request.getSecGrpToApprRelList().get(i));
+                securityDao.deleteObject(request.getSecGrpToApprRelList().get(i));
             }  
             if(StringHelper.isNullorEmpty(response.getMessage())) {
                 SecGrpRelListRequestDTO listRequest = new SecGrpRelListRequestDTO();
@@ -311,7 +311,7 @@ public class SecurityGroupService {
                     response.setMessage("ENTER_VALID_NC_TYPE");
                 }
             } else {
-                securityDao.deleteObjectInDb(request.getSecGrpToNcTypeRelList().get(i));
+                securityDao.deleteObject(request.getSecGrpToNcTypeRelList().get(i));
             }  
             if(StringHelper.isNullorEmpty(response.getMessage())) {
                 SecGrpRelListRequestDTO listRequest = new SecGrpRelListRequestDTO();
@@ -360,7 +360,7 @@ public class SecurityGroupService {
                     response.setMessage("ENTER_VALID_AM_TYPE");
                 }
             } else {
-                securityDao.deleteObjectInDb(request.getSecGrpToAmTypeRelList().get(i));
+                securityDao.deleteObject(request.getSecGrpToAmTypeRelList().get(i));
             }  
             if(StringHelper.isNullorEmpty(response.getMessage())) {
                 SecGrpRelListRequestDTO listRequest = new SecGrpRelListRequestDTO();
@@ -409,7 +409,7 @@ public class SecurityGroupService {
                     response.setMessage("ENTER_VALID_CA_TYPE");
                 }
             } else {
-                securityDao.deleteObjectInDb(request.getSecGrpToCaTypeRelList().get(i));
+                securityDao.deleteObject(request.getSecGrpToCaTypeRelList().get(i));
             }  
             if(StringHelper.isNullorEmpty(response.getMessage())) {
                 SecGrpRelListRequestDTO listRequest = new SecGrpRelListRequestDTO();
@@ -457,7 +457,7 @@ public class SecurityGroupService {
                     response.setMessage("ENTER_VALID_CH_TYPE");
                 }
             } else {
-                securityDao.deleteObjectInDb(request.getSecGrpToChTypeRelList().get(i));
+                securityDao.deleteObject(request.getSecGrpToChTypeRelList().get(i));
             }  
             if(StringHelper.isNullorEmpty(response.getMessage())) {
                 SecGrpRelListRequestDTO listRequest = new SecGrpRelListRequestDTO();
@@ -505,7 +505,7 @@ public class SecurityGroupService {
                     response.setMessage("ENTER_VALID_DM_TYPE");
                 }
             } else {
-                securityDao.deleteObjectInDb(request.getSecGrpToDmTypeRelList().get(i));
+                securityDao.deleteObject(request.getSecGrpToDmTypeRelList().get(i));
             }  
             if(StringHelper.isNullorEmpty(response.getMessage())) {
                 SecGrpRelListRequestDTO listRequest = new SecGrpRelListRequestDTO();
@@ -554,7 +554,7 @@ public class SecurityGroupService {
                     response.setMessage("ENTER_VALID_SPR_TYPE");
 }
             } else {
-                securityDao.deleteObjectInDb(request.getSecGrpToSprTypeRelList().get(i));
+                securityDao.deleteObject(request.getSecGrpToSprTypeRelList().get(i));
             }  
             if(StringHelper.isNullorEmpty(response.getMessage())) {
                 SecGrpRelListRequestDTO listRequest = new SecGrpRelListRequestDTO();
@@ -603,7 +603,7 @@ public class SecurityGroupService {
                     response.setMessage("ENTER_VALID_DISP_CD");
                 }
             } else {
-                securityDao.deleteObjectInDb(request.getSecGrpToDispCdRelList().get(i));
+                securityDao.deleteObject(request.getSecGrpToDispCdRelList().get(i));
             }  
             if(StringHelper.isNullorEmpty(response.getMessage())) {
                 SecGrpRelListRequestDTO listRequest = new SecGrpRelListRequestDTO();

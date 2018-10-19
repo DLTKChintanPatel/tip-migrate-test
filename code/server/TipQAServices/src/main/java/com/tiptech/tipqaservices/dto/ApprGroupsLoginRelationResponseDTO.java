@@ -1,4 +1,4 @@
-// LINT_TAG 64E4511513163773036327BA410E16231BE380A2591569B4099225106C72C0D6
+// LINT_TAG C327FCB273CB7C3DA304FB65BC2DCA92C8195A2F57285E223CF1A30BCBA6B716
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.domain.GApprGroupsToLoginRel;
@@ -12,6 +12,7 @@ import java.util.List;
 public class ApprGroupsLoginRelationResponseDTO extends BaseDTO {
 
     private List<GApprGroupsToLoginRel> relations;
+    private List<String> invalidLoginIds;
 
     public ApprGroupsLoginRelationResponseDTO() {
     }
@@ -22,6 +23,14 @@ public class ApprGroupsLoginRelationResponseDTO extends BaseDTO {
 
     public void setRelations(List<GApprGroupsToLoginRel> relations) {
         this.relations = relations;
+    }
+
+    public List<String> getInvalidLoginIds() {
+        return invalidLoginIds;
+    }
+
+    public void setInvalidLoginIds(List<String> invalidLoginIds) {
+        this.invalidLoginIds = invalidLoginIds;
     }
 
 }

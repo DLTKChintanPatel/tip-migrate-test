@@ -1,4 +1,4 @@
-// LINT_TAG D0971A88EE1C69DF7197BD570C1948A6A4A17CB9939C20C22DD0C66E5B95F7F8
+// LINT_TAG 9858E66F03E361B8288927F2E145829F9DABCADBBE563DCBD077957F18094E92
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -33,7 +33,7 @@ import org.springframework.transaction.annotation.Transactional;
  */
 @Repository( value = "GApprGroupsToLoginRelDAO" )
 @Transactional
-public class GApprGroupsToLoginRelDAO {
+public class GApprGroupsToLoginRelDAO extends BaseDAO {
 
     final static Logger logger = LogManager.getLogger(GApprGroupsToLoginRelDAO.class);
     
@@ -63,7 +63,7 @@ public class GApprGroupsToLoginRelDAO {
         Root<GApprGroupsToLoginRel> root = criteria.from(GApprGroupsToLoginRel.class);
 
         /** Build Predicate List Begins */
-        final List<Predicate> predicates = new ArrayList<>(6);
+        final List<Predicate> predicates = new ArrayList<>(2);
         predicates.add(builder.equal(root.get("approvalGroup"), approvalGroup));
 
         if (buList != null && !buList.isEmpty()) {
@@ -118,10 +118,12 @@ public class GApprGroupsToLoginRelDAO {
         CriteriaBuilder builder = session.getCriteriaBuilder();
         CriteriaQuery<GApprGroupsToLoginRel> criteria = builder.createQuery(GApprGroupsToLoginRel.class);
         Root<GApprGroupsToLoginRel> root = criteria.from(GApprGroupsToLoginRel.class);
-        criteria.select(root).where(builder.equal(root.get("approvalGroup"), approvalGroup));
-        criteria.select(root).where(builder.equal(root.get("businessUnit"), businessUnit));
-        criteria.select(root).where(builder.equal(root.get("appliesToModule"), appliesToModule));
-        criteria.select(root).where(builder.equal(root.get("loginid"), loginid));
+        final List<Predicate> predicates = new ArrayList<>(4);
+        predicates.add(builder.equal(root.get("approvalGroup"), approvalGroup));
+        predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
+        predicates.add(builder.equal(root.get("appliesToModule"), appliesToModule));
+        predicates.add(builder.equal(root.get("loginid"), loginid));
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
         GApprGroupsToLoginRel record = session.createQuery(criteria).getSingleResult();
 
         return record;
@@ -129,7 +131,8 @@ public class GApprGroupsToLoginRelDAO {
 
     public boolean deleteGApprGroupsToLoginRel(String approvalGroup, String businessUnit, String appliesToModule, String loginid) throws Exception {
         Transaction tx = null;
-        try(Session session = sessionFactory.openSession()) {
+        Session session = sessionFactory.openSession();
+        try {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
 
@@ -143,22 +146,45 @@ public class GApprGroupsToLoginRelDAO {
             }
             logger.error(e.getMessage());
             throw (e);
+        } finally {
+            session.close();
         }
         return true;
     }
     
-    public int clearUseForEscalation(String approvalGroup, String businessUnit, String appliesToModule, Session session) {
+    public int clearUseForEscalation(String approvalGroup, String businessUnit, String appliesToModule, String loginId) {
         StringBuilder sql = new StringBuilder(256);
         sql.append("UPDATE G_APPR_GROUPS_TO_LOGIN_REL \n");
         sql.append("SET USE_AS_ESCALATION = 'F' \n");
         sql.append("WHERE APPROVAL_GROUP = :apprGroup \n");
         sql.append("AND APPLIES_TO_MODULE = :module \n");
-        sql.append("AND BUSINESS_UNIT = :busUnit");
-
+        sql.append("AND BUSINESS_UNIT = :busUnit \n");
+        sql.append("AND LOGINID <> :loginId");
+        Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("apprGroup", approvalGroup);
         query.setParameter("busUnit", businessUnit);
         query.setParameter("module", appliesToModule);
+        query.setParameter("loginId", loginId);
+        int updateCnt = query.executeUpdate();
+
+        return updateCnt;
+    }
+    
+    public int clearUseAsPrimary(String approvalGroup, String businessUnit, String appliesToModule, String loginId) {
+        StringBuilder sql = new StringBuilder(256);
+        sql.append("UPDATE G_APPR_GROUPS_TO_LOGIN_REL \n");
+        sql.append("SET USE_AS_PRIMARY = 'F' \n");
+        sql.append("WHERE APPROVAL_GROUP = :apprGroup \n");
+        sql.append("AND APPLIES_TO_MODULE = :module \n");
+        sql.append("AND BUSINESS_UNIT = :busUnit \n");
+        sql.append("AND LOGINID <> :loginId");
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("apprGroup", approvalGroup);
+        query.setParameter("busUnit", businessUnit);
+        query.setParameter("module", appliesToModule);
+        query.setParameter("loginId", loginId);
         int updateCnt = query.executeUpdate();
 
         return updateCnt;

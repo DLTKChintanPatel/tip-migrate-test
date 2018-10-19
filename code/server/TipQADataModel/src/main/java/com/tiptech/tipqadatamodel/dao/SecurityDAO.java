@@ -1,4 +1,4 @@
-// LINT_TAG 980DA886079B592EECEED1E43C7BD24803CD42C0043D911E09DDE63B7775588B
+// LINT_TAG 57B231B41DE5D2E280F2528FD5FA5C8E0A720C46D4807D096C3EB39CFDF86DC
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcGtAccess;
@@ -27,7 +27,6 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
-
 import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
@@ -39,7 +38,6 @@ import org.hibernate.criterion.Subqueries;
 import org.hibernate.query.NativeQuery;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
-
 import javax.persistence.criteria.CriteriaBuilder;
 import javax.persistence.criteria.CriteriaQuery;
 import javax.persistence.criteria.Predicate;
@@ -591,48 +589,7 @@ public class SecurityDAO extends BaseDAO {
         return response;
     }
 
-    public boolean saveOrUpdateObjectInDb(Object object) throws Exception {
-        Transaction tx = null;
-        boolean success = true;
-        Session session = sessionFactory.openSession();
-        try {
-            tx = session.beginTransaction();
-            tx.setTimeout(1000);
-            session.saveOrUpdate(object);
-            tx.commit();
-            session.close();
-        } catch (IllegalArgumentException e) {
-            tx.rollback();
-            session.close();
-            Exception exception = new Exception(e);
-            throw exception;
-        } finally {
-            session.close();
-        }
-        return success;
-    }
-
-    public boolean deleteObjectInDb(Object object) throws Exception {
-        Transaction tx = null;
-        boolean success = true;
-        Session session = sessionFactory.openSession();
-        try {
-            tx = session.beginTransaction();
-            tx.setTimeout(1000);
-            session.delete(object);
-            tx.commit();
-            session.close();
-        } catch (IllegalArgumentException e) {
-            tx.rollback();
-            session.close();
-            Exception exception = new Exception(e);
-            throw exception;
-        } finally {
-            session.close();
-        }
-        return success;
-    }
-
+    
     public AcSecurityGroup getSecurityGroup(String securityGroup, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(AcSecurityGroup.class);

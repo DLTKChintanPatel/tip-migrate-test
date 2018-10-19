@@ -1,6 +1,6 @@
+// LINT_TAG 290522838800F0A9D5985E3D50742B9232187CC7CA952C02B70BCF3DEE6E4F0A
 package com.tiptech.tipqadatamodel.dao;
 
-import com.tiptech.tipqadatamodel.domain.SrValidStatus;
 import com.tiptech.tipqadatamodel.util.NextIdGenerator;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
@@ -40,7 +40,8 @@ public class BaseDAO {
     public Boolean saveOrUpdate(Object object){
         Transaction tx = null;
         Boolean isSuccess = false;
-        try ( Session session = sessionFactory.openSession() ) {
+        Session session = sessionFactory.openSession();
+        try {
             tx = session.beginTransaction(); 
             tx.setTimeout(1000); 
             session.saveOrUpdate(object); 
@@ -52,8 +53,33 @@ public class BaseDAO {
             } 
             isSuccess = false;
             throw e; 
-        } 
+        } finally {
+            session.close();
+        }
         return isSuccess;
+    }
+    
+    public boolean deleteObject(Object object) throws Exception {
+        Transaction tx = null;
+        boolean success = true;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+            session.delete(object);
+            tx.commit();
+            session.close();
+            success = true;
+        } catch (IllegalArgumentException e) {
+            tx.rollback();
+            success = false;
+            session.close();
+            Exception exception = new Exception(e);
+            throw exception;
+        } finally {
+            session.close();
+        }
+        return success;
     }
 /*    
     public void saveNext(ZNextId zNextId, Session session) {
