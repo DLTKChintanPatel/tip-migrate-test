@@ -1,7 +1,9 @@
-// LINT_TAG B00F919398A3B04BD2F8AF1AA206DD49CBCB3F1E091236134157FE436CF754CC
+// LINT_TAG FAEF1FCAAF7D708E3E1A4991A1620606D11D3DA7177726779164A8E9C61A7514
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
+import GridController from '../../grid/grid.controller';
+import { getGridInstance, initGridStateStoring, getToolBarConfig } from '../../grid/grid.controller';
 
 class BusinessUnitSetupController extends ComponentController {
     constructor(name, dataService, businessUnitSetupDomain, businessUnitSetupService, $state, $stateParams, $q, $scope, $timeout) {
@@ -11,6 +13,7 @@ class BusinessUnitSetupController extends ComponentController {
         this.domain = businessUnitSetupDomain;
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
+        this.state = $state;
         this.buscope = $scope;
         if (!this.vari) {
             this.initLanguage($timeout);
@@ -237,6 +240,230 @@ class BusinessUnitSetupController extends ComponentController {
         }
     }
 
+    createTrigger(){
+        this.parentBuList = [];
+        for(var i=0; i < this.domain.businessUnitList.length; i++){
+            if(this.domain.businessUnitList[i].buIsMasterBu == "T"){
+                this.parentBuList.push(this.domain.businessUnitList[i].businessUnit);
+            }
+        }
+        this.addBusinessUnit = [];
+        this.addBusinessUnit.buType = "CHILD"
+        this.addBusinessUnit.assocaiteStandalone = false;
+        this.addBusinessUnit.inspMbuLevel = false;
+        this.addBusinessUnit.parentBu = "";
+        angular.element("#buCreateModal").modal("show");
+    }
+
+    updateCreateModel(){
+        this.addBusinessUnit.assocaiteStandalone = false;
+        this.addBusinessUnit.inspMbuLevel = false;
+        this.addBusinessUnit.parentBu = "";
+    }
+
+    validateCreateBu(){
+        if(this.addBusinessUnit.businessUnit != null && this.addBusinessUnit.businessUnit != ""){
+            if(this.addBusinessUnit.buType == "CHILD" && this.addBusinessUnit.parentBu == ""){
+                this.buscope.$emit("SET_WARNING_MESS", this.vari[0].A_PARENT_BUSINESS_UNIT_MUST_BE_ACTIVATE_AND_MUST_BE_FLAGGED_AS_A_MASTER_BU);
+                angular.element('#warningMess').modal('show');
+            }
+            else if(this.addBusinessUnit.buType == "MASTER"){
+                angular.element("#buCreateModal").modal("hide");
+                this.createBusinessUnit();
+            }
+            else{
+                angular.element("#buCreateModal").modal("hide");
+                this.selectToolType();
+            }
+        }
+        else{
+            this.buscope.$emit("SET_WARNING_MESS", this.vari[0].PLEASE_ENTER_A_BUSINESS_UNIT_BEFORE_CONTINUING);
+            angular.element('#warningMess').modal('show');
+        }
+    }
+
+    selectToolType(){
+        this.createToolSelect = [];
+
+        let params = {
+            businessUnit: this.userData.businessUnit,
+        }
+
+        this.dataService.getToolForBuCreate(params).then(data =>{
+            if(data.data.message){
+                this.warningMessage = data.data.message;
+                angular.element("#parentWarningMess").modal("show")
+            }
+            else{
+                this.createToolSelect = data.data.toolType;
+                this.gridGtContainer = "gridGtContainer";
+                this.gridGtConfig = this.getGtGridConfigs(this);
+                angular.element("#gtSelectModal").modal("show");
+            }
+        }) 
+    }
+
+    
+    createBusinessUnit(){
+        this.domain.createNewRecord(this.addBusinessUnit);
+        this.buscope.$broadcast('RECORD_CHANGED');
+        this.state.go('app.accesscontrol.businessunitsetup.businessunitactivation');
+    }
+
+    getGtGridConfigs (self) {
+        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
+        gridConfig.columns = this.getGtGridColumns( this.vari[0] );
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+        gridConfig.columnMinWidth = 200;
+        gridConfig.editing = {
+            "mode": 'row'
+        };
+        gridConfig.onContentReady = ( e ) => {
+            $log.info( 'onContentReady', e ); 
+            var keys = e.component.getSelectedRowKeys();
+        };
+        gridConfig.onSelectionChanged = ( e ) => {
+            $log.info( 'onSelectionChanged', e );            
+        };
+        gridConfig.onRowClick = ( e ) => {
+            $log.info( 'onRowClick', e );
+        };
+        return gridConfig;
+    }
+
+    getGtGridColumns(lang){
+        let columns = [
+           {            
+               alignment: 'center',
+               dataField: 'businessUnit',
+               caption: lang.BUSINESS_UNIT
+           }, 
+           {            
+                alignment: 'center',
+                dataField: 'gtype',
+                caption: lang.TOOL_TYPE
+            },
+            {            
+                alignment: 'center',
+                dataField: 'gtypeDesc',
+                caption: lang.DESCRIPTION
+            },
+            {            
+                alignment: 'center',
+                dataField: 'maintScreen',
+                caption: lang.MAINTENANCE_SCREEN
+            },
+            {            
+                alignment: 'center',
+                dataField: 'typeOrder',
+                caption: lang.ORDER_TYPE
+            },
+            {            
+                alignment: 'center',
+                dataField: 'locValidate',
+                caption: lang.LOCATION_VALIDATION
+            },
+            {            
+                alignment: 'center',
+                dataField: 'categoryValidate',
+                caption: lang.CATEGORY_VALIDATION
+            },
+            {            
+                alignment: 'center',
+                dataField: 'repairValidate',
+                caption: lang.REPAIR_VALIDATION
+            },
+            {            
+                alignment: 'center',
+                dataField: 'employeeValidate',
+                caption: lang.EMPLOYEE_VALIDATION
+            },
+            {            
+                alignment: 'center',
+                dataField: 'calDueConfig',
+                caption: lang.DATE_NEXT_CALIBRATION_DUE
+            },
+            {            
+                alignment: 'center',
+                dataField: 'dfltNumInvTrans',
+                caption: lang.DFLT_NUM_INV_TRANS
+            },
+            {            
+                alignment: 'center',
+                dataField: 'calLabelPrint',
+                caption: lang.CALIBRATION_LABEL_COMMAND
+            },
+            {            
+                alignment: 'center',
+                dataField: 'usingNcTrace',
+                caption: lang.NC_USAGE
+            },
+            {            
+                alignment: 'center',
+                dataField: 'calDueOnCkIn',
+                caption: lang.CALIBRATION_MESSAGE_BEFORE_CHECK_IN
+            },
+            {            
+                alignment: 'center',
+                dataField: 'calDueBfCkOut',
+                caption: lang.CALIBRATION_MESSAGE_BEFORE_CHECK_OUT
+            },
+            {            
+                alignment: 'center',
+                dataField: 'woValidate',
+                caption: lang.WORK_ORDER_VALIDATION
+            },
+            {            
+                alignment: 'center',
+                dataField: 'editCalEmployee',
+                caption: lang.EDIT_CAL_EMPLOYEE
+            },
+            {            
+                alignment: 'center',
+                dataField: 'supValidate',
+                caption: lang.SUPPLIER_VALIDATION
+            },
+            {            
+                alignment: 'center',
+                dataField: 'poValidate',
+                caption: lang.PO_NUMBER_VALIDATION
+            },
+            {            
+                alignment: 'center',
+                dataField: 'escOverduePm',
+                caption: lang.VERIFY_QUANTITY_ON_HAND
+            },
+            {            
+                alignment: 'center',
+                dataField: 'defaultStockRoom',
+                caption: lang.DEFAULT_STOCK_ROOM
+            },
+            {            
+                alignment: 'center',
+                dataField: 'typeRev',
+                caption: lang.REVISION
+            },
+            {            
+                alignment: 'center',
+                dataField: 'revDate',
+                caption: lang.DATE_REVISED
+            },
+            {            
+                alignment: 'center',
+                dataField: 'whoModified',
+                caption: lang.REVISED_BY
+            },
+            {            
+                alignment: 'center',
+                dataField: 'sendWarnDirectToEscid',
+                caption: lang.SEND_WARNING_EMAIL_DIRECTLY_TO_THE_ESCALATION_ID_IF_THERE_IS_NO_WARN_USER_SETUP
+            },
+        ]
+        return columns;
+    }
+
+
     removeHeadAndBodyTagsFromHTML ( memoText ) {
         if(memoText){
             let htmlText = memoText;
@@ -252,6 +479,9 @@ class BusinessUnitSetupController extends ComponentController {
             return memoText;
         }
     }
+
+
+
 
 }
 

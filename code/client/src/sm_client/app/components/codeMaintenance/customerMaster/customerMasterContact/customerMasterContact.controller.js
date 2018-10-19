@@ -1,4 +1,4 @@
-// LINT_TAG 97D33D3FEF85D931A9E065638428CEAEF70D28270F6E0041422A2A26508EAC40
+// LINT_TAG 62DC6380AE0219F05DAA6146E9711A6D48E103BBEC242F6562C1A9ED97EABE99
 'use strict';
 import $log from 'hlog';
 import CustomerMasterController from '../customerMaster.controller'
@@ -21,60 +21,25 @@ class CustomerMasterFormViewController extends CustomerMasterController {
         this.contactDataEdited = false;
         this.gridListContainer = 'gridListContainer';
         this.gridListConfig = this.getListGridConfigs(this);
-        //this.setScreenData();
-
-        this.contactListGridData = []
-        // if(this.domain.contactListGridData){
-        //     this.contactListGridData = this.domain.contactListGridData;
-        // }
-
+        this.setScreenData();
         let self = this;
-        // $scope.$on('CUSTOMER_CHANGED', function (event, arg) {
-        //     self.setScreenData();
-        // });
+        $scope.$on('CUSTOMER_CHANGED', function (event, arg) {
+            self.setScreenData();
+        });
 
-        /*   $scope.$on( 'SAVE_DATA', function ( event, arg ) {
-              if(self.contactDataObj.customerNumber && self.contactDataObj.customerName != ""){
-                  self.saveData(self.contactDataObj);
-              }else{
-                  self.scope.$emit("SET_WARNING_MESS",self.vari[0].PLEASE_ENTER_CUSTOMER_NAME_BEFORE_CONTINUING);
-                  angular.element('#warningMess').modal('show');
-              }
-          } );
-  
-          $scope.$on( 'CANCEL_DATA', function ( event, arg ) {
-              self.contactDataObj = angular.copy(self.copyContactData);
-          } );
-  
-          $scope.$on( 'CREATE_DATA', function ( event, arg ) {
-              self.copyContactData  = angular.copy(self.contactDataObj);
-              self.contactDataObj = {};
-              self.contactDataObj = {
-                  businessUnit: self.userData.businessUnit,
-              }
-          } );
-  
-          $scope.$on('CUSTOMER_CHANGED', function (event, arg) {
-              self.contactDataObj = self.currentSelectedContactRecord;
-              self.domain.contactDataEdited = false;
-          }); */
-        //     $scope.$on( 'DELETE_DATA', function ( event, arg ) {
-        //         self.record = angular.copy(self.currentSelectedContactRecord);
-        //     } );
-
-        $scope.$on( '$stateChangeStart', function ( event, toState, toParams, fromState, fromParams ) {
-            if ( self.contactDataEdited ) {
+        $scope.$on('$stateChangeStart', function (event, toState, toParams, fromState, fromParams) {
+            if (self.contactDataEdited) {
                 event.preventDefault();
-                self.scope.$emit("SET_WARNING_MESS",self.vari[0].SAVE_DATA_WARNING);
+                self.scope.$emit("SET_WARNING_MESS", self.vari[0].SAVE_DATA_WARNING);
                 angular.element('#warningMess').modal('show');
             }
-        } );
+        });
 
-         $scope.$on('tip:logout', (event) => {
+        $scope.$on('tip:logout', (event) => {
             $log.info("CustomerMasterContact tip:logout");
             this.removeOrAddListeners(false);
             var doLogout = this.cleanup("tip:logout");
-            if ( angular.isUndefined(doLogout) ) {
+            if (angular.isUndefined(doLogout)) {
                 doLogout = true;
             }
             if (doLogout) {
@@ -85,126 +50,241 @@ class CustomerMasterFormViewController extends CustomerMasterController {
         });
     }
 
-    // setScreenData() {
-    //     if (this.domain.selectedCustomerSiteData) {
-    //         this.selectedContactIndex = 0;
-    //         this.selectedContact = this.domain.selectedCustomerSiteData[this.selectedContactIndex];
-    //         this.contactDataObj = this.domain.selectedCustomerSiteData;
-    //     } else {
-    //         this.contactDataObj = {};
-    //     }
-    // }
+    setScreenData() {
+        if (this.domain.selectedCustomerSiteData) {
+            this.selectedContactListGridIndex = 0;
+            this.selectedContactListGrid = this.domain.selectedCustomerSiteData[this.selectedContactListGridIndex];
+            this.contactDataObj = this.domain.selectedCustomerSiteData;
+        } else {
+            this.contactDataObj = {};
+        }
+        this.contactDataEdited = false;
+        this.contactNewRecord = false;
+    }
+
+    dataModified() {
+        this.selectedContactCopy = angular.copy(this.selectedContact);
+        this.contactDataEdited = true;
+        this.contactNewRecord = false;
+    }
+
+    rowCancelChanges() {
+        this.selectedContact = this.selectedContactCopy;
+        this.contactDataEdited = false;
+        this.contactNewRecord = false;
+    }
+
+    addContact() {
+        this.selectedContactCopy = angular.copy(this.selectedContact);
+        this.selectedContact = {};
+        this.contactDataEdited = true;
+        this.contactNewRecord = true;
+    }
+
+    deleteContact() {
+        this.warningMessage = this.vari[0].DELETE_REC_YES_NO;
+        angular.element('#yesNoContactWarningModal').modal('show');
+    }
 
 
-    // dataModified(){
-    //     this.selectedContactCopy = angular.copy(this.selectedContact);
-    //     this.contactDataEdited = true;
-    //     this.contactNewRecord = false;
-    // }
+    modelClickYes() {
+        this.deleteContactData();
+    }
 
-    getListGridConfigs (self) {
+    deleteContactData() {
+        let params = {
+            GCustomerSiteContactsPk: this.selectedAddress.GCustomerSiteContactsPk,
+            siteId: this.selectedContactListGrid.siteId,
+            customerNumber: this.selectedContactListGrid.customerNumber,
+            RStatus: this.domain.currentSelectedRecord.RStatus,
+            businessUnit: this.userData.businessUnit
+        };
+        this.dataService.deleteCustomerContact(params).then(data => {
+            if (data.data.message) {
+                this.scope.$emit("SET_WARNING_MESS", data.data.message);
+                angular.element('#warningMess').modal('show');
+            } else {
+                this.contactRecordsObj = data.data.customerSiteContactsData;
+                if (this.contactRecordsObj.length > 0) {
+                    if (this.selectedContactIndex == 0) {
+                        this.selectedContact = this.contactRecordsObj[this.selectedContactIndex];
+                    } else {
+                        this.selectedContactIndex--;
+                        this.newRec = this.selectedContactIndex;
+                        this.selectedContact = this.contactRecordsObj[this.selectedContactIndex];
+                    }
+                } else {
+                    this.contactRecordsObj = {};
+                }
+            }
+        });
+    }
+
+    saveContact() {
+        if (this.selectedContact.lastName != null) {
+            if (!this.selectedContact.gCustomerSiteContactsPk) {
+                this.selectedContact.gCustomerSiteContactsPk = 0;
+            }
+            let params = {
+                gcustomerSiteContacts: this.selectedContact
+            }
+
+            this.dataService.saveUpdateCustomerContact(params)
+                .then(data => {
+                    $log.info('saveUpdateCustomerContact: ', data);
+                    if (data.data.message) {
+                        this.scope.$emit("SET_WARNING_MESS", data.data.message);
+                        angular.element('#warningMess').modal('show');
+                    } else {
+                        this.contactRecordsObj = data.data.customerSiteContactsData;
+                        //this.domain.selectedCustomerSiteData = data.data.gCustomerSites;
+                        if (this.contactNewRecord == true) {
+                            //this.addressDataObj.push( data.data.gCustomerSites );
+                            this.selectedContactIndex = (this.contactRecordsObj.length - 1);
+                        }
+                        this.selectedAddress = this.contactRecordsObj[this.selectedContactIndex];
+                        this.contactNewRecord = false;
+                        this.contactDataEdited = false;
+                    }
+                });
+        } else {
+            this.scope.$emit("SET_WARNING_MESS", this.vari[0].WARRING_ENTER_LAST_NAME);
+            angular.element('#warningMess').modal('show');
+        }
+    }
+
+
+    getCustomerSiteContactData() {
+        $log.info('getCustomerSiteContactData');
+        let params = {
+            siteId: this.selectedContactListGrid.siteId,
+            customerNumber: this.selectedContactListGrid.customerNumber,
+            RStatus: this.domain.currentSelectedRecord.RStatus,
+            businessUnit: this.userData.businessUnit
+        };
+        this.dataService.getCustomerSiteContactData(params)
+            .then(data => {
+                $log.info('getCustomerSiteContactData: ', data);
+                if (data.data.message) {
+                    this.scope.$emit("SET_WARNING_MESS", data.data.message);
+                    angular.element('#warningMess').modal('show');
+                } else {
+                    this.contactRecordsObj = data.data.customerSiteContactsData;
+                    this.copyContactRecordsObj = {};
+                    if (this.contactRecordsObj.length > 0) {
+                        this.selectedContactIndex = 0;
+                        this.selectedContact = this.contactRecordsObj[this.selectedContactIndex];
+                        this.copyContactRecordsObj = angular.copy(this.contactRecordsObj);
+                    } else {
+                        this.contactRecordsObj = {};
+                    }
+                }
+            });
+    }
+
+    getListGridConfigs(self) {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = this.getListGridColumns( this.vari[0] );
+        gridConfig.columns = this.getListGridColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
             "mode": 'row'
         };
-        gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady', e ); 
+        gridConfig.onContentReady = (e) => {
+            $log.info('onContentReady', e);
             var keys = e.component.getSelectedRowKeys();
-            if(self.domain.contactListGridData.length > 0){
-                if ( keys.length == 0 &&  self.currentSelectedContactRecord == null) {
-                    e.component.selectRowsByIndexes( 0 );
-                    self.currentContactRecordIndex = 0;
-                    self.currentSelectedContactRecord = (self.domain.contactListGridData && self.domain.contactListGridData.length > 0) ? self.domain.contactListGridData[0]: {};
-                }else{
-                    e.component.selectRowsByIndexes(self.domain.contactListGridData.indexOf(self.currentSelectedContactRecord));
-                    self.currentContactRecordIndex = self.domain.contactListGridData.indexOf(self.currentSelectedContactRecord);
-                    self.currentSelectedContactRecord = self.domain.contactListGridData[self.domain.contactListGridData.indexOf(self.currentSelectedContactRecord)];
+            if (self.contactDataObj.length > 0) {
+                if (keys.length == 0 && self.selectedContactListGrid == null) {
+                    e.component.selectRowsByIndexes(0);
+                    self.selectedContactListGridIndex = 0;
+                    self.selectedContactListGrid = (self.contactDataObj && self.contactDataObj.length > 0) ? self.contactDataObj[0] : {};
+                } else {
+                    e.component.selectRowsByIndexes(self.contactDataObj.indexOf(self.selectedContactListGrid));
+                    self.selectedContactListGridIndex = self.contactDataObj.indexOf(self.selectedContactListGrid);
+                    self.selectedContactListGrid = self.contactDataObj[self.contactDataObj.indexOf(self.selectedContactListGrid)];
                 }
-                self.loadCustomerSiteData(false);
+                self.getCustomerSiteContactData();
             }
         };
-        gridConfig.onSelectionChanged = ( e ) => {
-            $log.info( 'onSelectionChanged', e );  
-            self.currentContactRecordIndex = self.domain.contactListGridData.indexOf(e.selectedRowsData[0]);
-            self.currentSelectedContactRecord = self.domain.contactListGridData[self.domain.contactListGridData.indexOf(e.selectedRowsData[0])];
-            self.loadCustomerSiteData(false);           
+        gridConfig.onSelectionChanged = (e) => {
+            $log.info('onSelectionChanged', e);
+            // self.selectedContactListGridIndex = self.contactDataObj.indexOf(e.selectedRowsData[0]);
+            // self.selectedContactListGrid = self.contactDataObj[self.contactDataObj.indexOf(e.selectedRowsData[0])];
+            // self.getCustomerSiteContactData();           
         };
-        gridConfig.onRowClick = ( e ) => {
-            $log.info( 'onRowClick', e );
-            if(e.data){
-                self.currentSelectedContactRecord = e.data;
-                self.loadCustomerSiteData(true);
+        gridConfig.onRowClick = (e) => {
+            $log.info('onRowClick', e);
+            if (e.data) {
+                self.selectedContactListGrid = e.data;
+                self.getCustomerSiteContactData();
             }
         };
         return gridConfig;
     }
 
-    getListGridColumns(lang){
+    getListGridColumns(lang) {
         let columns = [
-           {            
-               alignment: 'center',
-               dataField: 'institution',
+            {
+                alignment: 'center',
+                dataField: 'institution',
                caption: lang.INSTITUTION
-           }, 
-           {            
+            },
+            {
                 alignment: 'center',
                 dataField: 'address1',
                 caption: lang.ADDRESS_1
             },
-            {            
+            {
                 alignment: 'center',
                 dataField: 'address2',
                 caption: lang.ADDRESS_2
             },
-            {            
+            {
                 alignment: 'center',
                 dataField: 'address3',
                 caption: lang.ADDRESS_3
             },
-            {            
+            {
                 alignment: 'center',
                 dataField: 'address4',
                 caption: lang.ADDRESS_4
             },
-            {            
+            {
                 alignment: 'center',
                 dataField: 'city',
                 caption: lang.CITY
             },
-            {            
+            {
                 alignment: 'center',
                 dataField: 'state',
                 caption: lang.STATE
             },
-            {            
+            {
                 alignment: 'center',
                 dataField: 'county',
                 caption: lang.COUNTY
             },
-            {            
+            {
                 alignment: 'center',
                 dataField: 'province',
                 caption: lang.PROVINCE
             },
-            {            
+            {
                 alignment: 'center',
                 dataField: 'country',
                 caption: lang.COUNTRY
             },
-            {            
+            {
                 alignment: 'center',
                 dataField: 'postalCode',
                 caption: lang.ZIP_CODE
             },
-            {            
+            {
                 alignment: 'center',
                 dataField: 'location',
                 caption: lang.LOCATION
             },
-            {            
+            {
                 alignment: 'center',
                 dataField: 'hostAddressId',
                 caption: lang.HOST_ADDRESS_ID
@@ -212,7 +292,7 @@ class CustomerMasterFormViewController extends CustomerMasterController {
         ]
         return columns;
     }
-    
+
     //navigation
     prevRecord() {
         if (this.contactDataObj && this.contactDataObj.length > 1 && this.selectedContactIndex > 0) {

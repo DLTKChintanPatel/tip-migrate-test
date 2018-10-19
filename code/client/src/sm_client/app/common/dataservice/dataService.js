@@ -1,4 +1,4 @@
-// LINT_TAG 72170B33FF35A07329D35A718F77A300522B80832ACDF3EBB68CCF180AE87A49
+// LINT_TAG 551497AC5BED6AFC558FE3847670C54DC0B428475A00E0F49F1787710D17D49D
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4172,6 +4172,27 @@ class DataService {
     }
 
     //Record Lock
+    findApprovalGroup(params) {
+        return this.doPut("ac/getApprovalGroupsList", params);
+    }
+
+    updateApprovalGroup(params) {
+        return this.doPut("ac/updateApprovalGroup", params);
+    }
+
+    getApprovalLoginIdRelation(params) {
+        return this.doPut("ac/getApprGroupsRelationList", params);
+    }
+
+    updateApprovalLoginIdRelation(params) {
+        return this.doPut("ac/updateApprovalGroupRel", params);
+    }
+
+    removeApprovalLoginIdRelation(params) {
+        return this.doPut("ac/removeApprovalGroupRel", params);
+    }
+
+    //Record Lock
     saveOrUpdateRecordLock(params) {
         return this.doPut("saveOrUpdateRecordLock", params);
     }
@@ -4243,6 +4264,22 @@ class DataService {
 
     listFactoryCodes(params) {
         return this.doPut("cm/listFactoryCodes", params);
+    }
+
+    getCustomerSiteContactData(params) {
+        return this.doPut("cm/getCustomerSiteContactData", params);
+    }
+
+    deleteCustomerContact(params) {
+        return this.doPut("cm/deleteCustomerContact", params);
+    }
+
+    saveUpdateCustomerContact(params) {
+        return this.doPut("cm/saveUpdateCustomerContact", params);
+    }
+
+    getToolForBuCreate(params) {
+        return this.doPut("getToolForBuCreate", params);
     }
 
     static factory ( $q, $http, restService ) {

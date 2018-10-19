@@ -1,15 +1,11 @@
 <div class=" white-bk" style="padding:20px">
     <div class="row">
         <div class="col-xs-12">
-            <tipgrid 
-            gridcontainer="vm.gridListContainer" 
-            gridconfig="vm.gridListConfig" 
-            results="vm.contactListGridData"
-            lang= "vm.vari[0]"
-            pagescope= "vm"></tipgrid>     
+            <tipgrid gridcontainer="vm.gridListContainer" gridconfig="vm.gridListConfig" results="vm.contactDataObj"
+                lang="vm.vari[0]" pagescope="vm"></tipgrid>
         </div>
     </div>
-    <br/><br/>
+    <br /><br />
     <div class="row ">
         <div class="col-md-6 col-sm-12">
             <div class="pull-right">
@@ -56,8 +52,9 @@
         <div class="row">
             <div class="col-md-7 col-sm-12">
                 <div class="equal-margin">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].LAST_NAME}}">{{vm.vari[0].LAST_NAME}}</label>
-                    <input type="text" class="form-control" ng-change="vm.dataModified()" ng-model="vm.selectedContact.lastName">
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].LAST_NAME}}">{{vm.vari[0].LAST_NAME}}</label><span
+                    class="required">*</span>
+                    <input type="text" class="form-control" ng-change="vm.dataModified()" ng-model="vm.selectedContact.lastName" required>
                 </div>
             </div>
         </div>
@@ -89,7 +86,7 @@
             <div class="col-md-7 col-sm-12">
                 <div class="equal-margin">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].HOST_CONTACT_ID}}">{{vm.vari[0].HOST_CONTACT_ID}}</label>
-                    <input type="text" class="form-control" ng-change="vm.dataModified()" ng-model="vm.selectedContact.hostContactId">
+                    <input type="text" class="form-control" ng-change="vm.dataModified()" ng-model="vm.selectedContact.hostContactId" readonly>
                 </div>
             </div>
         </div>
@@ -98,15 +95,15 @@
 
 <!-- General routing yes model -->
 <div class="modal" id="yesNoContactWarningModal" tabindex="-1" role="dialog" data-backdrop="static">
-        <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
-            <div class="modal-content">
-                <div class="modal-body">
-                    {{vm.warningMessage}}
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].NO}}</button>
-                    <button type="button" class="btn-sm btn-primary" ng-click="vm.modelClickYes()" data-dismiss="modal">{{vm.vari[0].YES}}</button>
-                </div>
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-body">
+                {{vm.warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].NO}}</button>
+                <button type="button" class="btn-sm btn-primary" ng-click="vm.modelClickYes()" data-dismiss="modal">{{vm.vari[0].YES}}</button>
             </div>
         </div>
     </div>
+</div>

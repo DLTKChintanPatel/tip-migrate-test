@@ -1,0 +1,61 @@
+<div id="reporting" class=" white-bk" style="padding:20px">
+    <div class="row">
+        <div class="col-md-4 col-sm-6">
+            <div class="row">
+                <div class="col-md-8 col-sm-6">
+                    <div class="equal-margin">
+                        <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].APPROVAL_GROUP}}">{{vm.vari[0].APPROVAL_GROUP}}</label>
+                        <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.approvalGroup" maxlength="8">
+                    </div>
+                </div>
+                <div class="col-md-4 col-sm-6">
+                    <div class="equal-margin">
+                        <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].BUSINESS_UNIT}}">{{vm.vari[0].BUSINESS_UNIT}}</label>
+                        <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.businessUnit" readonly>
+                    </div>
+                </div>
+            </div>
+            <div class="equal-margin">
+                <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
+                <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.groupName" maxlength="40">
+            </div>
+        </div>
+        <div class="col-md-12 col-sm-12">
+            <div class="equal-margin">
+                <input type="checkbox" ng-model="vm.domain.currentSelectedRecord.forceLoginidUse" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified();">    
+                <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].FORCE_LOGIN_ID_FOR_APPROVAL_GROUP}}">{{vm.vari[0].FORCE_LOGIN_ID_FOR_APPROVAL_GROUP}}</label>
+            </div>
+            <div class="equal-margin">
+                <input type="checkbox" ng-model="vm.domain.currentSelectedRecord.sendReminderEmail" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified();">    
+                <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].SEND_REMINDER_TO_LAST_ACTION}}">{{vm.vari[0].SEND_REMINDER_TO_LAST_ACTION}}</label>
+            </div>
+        </div>
+    </div>
+    <div id="print-view-container">
+        <div class="Header-drawable-wrapper">
+            <ul class="nav nav-tabs" role="tablist">
+                <li id="caList" role="presentation" ui-sref-active="active">
+                    <a id="tab_7" ng-attr-title="{{vm.vari[0].NC_LOGIN_ID_RELATION}}" class="inner_tab wrap-lablel" ui-sref="app.approvalgroup.approvalgroupformview.ncloginidrelation" aria-controls="tab_disposition"
+                        role="tab">
+                        {{vm.vari[0].NC_LOGIN_ID_RELATION}}
+                    </a>
+                </li>
+            </ul>
+            <ui-view></ui-view>
+        </div>
+    </div>
+</div>
+
+<!-- Warning Modal -->
+<div class="modal fade" id="warningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div></button>
+            </div>
+        </div>
+    </div>
+</div>
