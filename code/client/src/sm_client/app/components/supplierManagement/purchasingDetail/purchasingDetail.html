@@ -83,6 +83,12 @@
                     {{vm.vari[0].PO_LINE}}
                 </a>
             </li>
+            <li id="poShipments" role="presentation" ui-sref-active="active" style="max-width:9em">
+                <a id="tabShipments" ng-attr-title="{{vm.vari[0].SHIPMENTS}}" class="inner_tab wrap-lablel" ui-sref="app.suppliermanagement.purchasingdetail.shipments"
+                    aria-controls="tab_disposition" role="tab">
+                    {{vm.vari[0].SHIPMENTS}} 
+                </a>
+            </li>
             <li id="commIntro" role="presentation" ui-sref-active="active" style="max-width:9em">
                 <a id="tabReceipts" ng-attr-title="{{vm.vari[0].RECEIPTS}}" class="inner_tab wrap-lablel" ui-sref="app.suppliermanagement.purchasingdetail.receipts"
                     aria-controls="tab_disposition" role="tab">
