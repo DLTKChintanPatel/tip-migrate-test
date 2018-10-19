@@ -1,4 +1,4 @@
-// LINT_TAG 17C12B5D7B44A236A45E5CA1458D98AEF0877E66279E5C0D1077C53EA3A37530
+// LINT_TAG F91F96D90810EC20C5EC458E445DF52620853CB3A56AA4F44E13BD1E00CD8558
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2908,6 +2908,12 @@ class AppController extends ComponentController {
                                         "name": lang.WORK_ORDER_TYPE,
                                         "url": "app.codemaintenance.workordertype.workordertypequery",
                                         "accessType": this.userData.menuAccessMap["NCfrmNcTaskCode188"] ? this.userData.menuAccessMap["NCfrmNcTaskCode188"].accessType : "N"
+                                    },
+                                    {
+                                        "isVisible": this.userCanViewPage('NCfrmGFactoryCode188'),
+                                        "name": lang.FACTORY_CODE,
+                                        "url": "app.codemaintenance.factorycode.factorycodequery",
+                                        "accessType": this.userData.menuAccessMap["NCfrmGFactoryCode188"] ? this.userData.menuAccessMap["NCfrmGFactoryCode188"].accessType : "N"
                                     },
                                     {
                                         "isVisible": this.userCanViewPage('ACfrmGCustomer330'),

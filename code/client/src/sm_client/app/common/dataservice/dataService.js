@@ -1,4 +1,4 @@
-// LINT_TAG A38A54C6DE65DD9CD7F0223EF79F8834C1988771C2FF62197A5099B27947ADA0
+// LINT_TAG DC0B0229C6113623D4EECF0E98618B139631AFB6EC3FC4D1B52FAEF61CEC7BC9
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4258,6 +4258,14 @@ class DataService {
         return this.doPut("cm/deleteCustomerAddress", params);
     }
 
+    saveUpdateFactoryCode( params ){
+        return this.doPut( 'cm/updateSaveFactoryCode', params );
+    }
+
+    listFactoryCodes(params) {
+        return this.doPut("cm/listFactoryCodes", params);
+    }
+
     getCustomerSiteContactData(params) {
         return this.doPut("cm/getCustomerSiteContactData", params);
     }
@@ -4270,10 +4278,9 @@ class DataService {
         return this.doPut("cm/saveUpdateCustomerContact", params);
     }
 
-	getToolForBuCreate(params) {
+    getToolForBuCreate(params) {
         return this.doPut("getToolForBuCreate", params);
     }
-
 
     static factory ( $q, $http, restService ) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
