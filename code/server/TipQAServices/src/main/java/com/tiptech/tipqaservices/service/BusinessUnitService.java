@@ -1,4 +1,4 @@
-// LINT_TAG 7660353C3BAC8219C98D3BD791631150F24308ECFD3E14363DCDD766672D51DB
+// LINT_TAG 41F038098474F4CA55D00CE1967E0CAE58FDD5B56A3D1B854FE8F0E32A77313B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -15,7 +15,6 @@ import com.tiptech.tipqadatamodel.domain.CaPwadmin;
 import com.tiptech.tipqadatamodel.domain.ChPwadmin;
 import com.tiptech.tipqadatamodel.domain.DmPwadmin;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
-import com.tiptech.tipqadatamodel.domain.GtCalCriteria;
 import com.tiptech.tipqadatamodel.domain.GtPwadmin;
 import com.tiptech.tipqadatamodel.domain.IpCriteria;
 import com.tiptech.tipqadatamodel.domain.IpPwadmin;
@@ -278,8 +277,9 @@ public class BusinessUnitService {
           businessUnit.setBusinessUnitRev(1);
             businessUnit.setRevisedBy(userInfo.getLoginId());
            this.handleInsertingSecurityGroupAndPwAdmin(businessUnit, session);
-            //this.handleInsertingMiscData(businessUnit, session);
-            this.handleGtCriteriaData(businessUnit, session);
+//            this.handleInsertingMiscData(businessUnit, session);
+//            this.handleGtCriteriaData(businessUnit, session); DDD: as discussed not needed as of now 10/19/2018
+//          Default  Defect Codes not needed DDD: as discussed not needed as of now 10/19/2018
             this.handleIpModuleDefaultData(businessUnit, session);
             this.handleNcModuleDeafultData(businessUnit, session);
             this.handleRiModuleDeafultData(businessUnit, session);
@@ -287,8 +287,8 @@ public class BusinessUnitService {
             this.handleAmModuleDefaultData(businessUnit, session);
             this.handleCaModuleDefaultData(businessUnit, session);
             this.handleSnModuleDefaultData(businessUnit, session);
-    
-//            this.handleAgentsDefaulrData(businessUnit, session); // TODO
+//            this.handleSpcModuleDefaultData(businessUnit, session); DDD: as discussed not needed as of now 10/19/2018
+//            this.handleAgentsDefaultData(businessUnit, session); // TODO
             tx.commit();
             session.close();
         } catch (Exception e) {
@@ -388,14 +388,14 @@ public class BusinessUnitService {
     //}
     
     
-    private void handleGtCriteriaData(GBusinessUnit businessUnitObj, Session session) throws SQLException, Exception{
-        String businessUnit = businessUnitObj.getBusinessUnit();
-        ZNextId zNextIdForGtCrit = new ZNextId(0, "GT_CRITERIA", "CRIT_SN", 1, businessUnit);
-        GtCalCriteria gtCrit = new GtCalCriteria(0, 1, "DFLT", "DFLT", 1, "Default", "F", "F", dateUtils.getCurrentDBDate(), businessUnitObj.getRevisedBy(), "T", "T", new Long(0), new Long(1), new Long(0), businessUnit, "F", "F", "F", "F", "F", "F", 0, "F", "A", "T", "1", 0, "F", new Long(0), "F", "F", "F");
-//        GtCalCriteriahist gtCritHist =  new GtCalCriteriahist
-        businessUnitHelperDao.saveOrUpdateObjectInDb(zNextIdForGtCrit, session);
-        businessUnitHelperDao.saveOrUpdateObjectInDb(gtCrit, session);
-    }
+//    private void handleGtCriteriaData(GBusinessUnit businessUnitObj, Session session) throws SQLException, Exception{
+//        String businessUnit = businessUnitObj.getBusinessUnit();
+//        ZNextId zNextIdForGtCrit = new ZNextId(0, "GT_CRITERIA", "CRIT_SN", 1, businessUnit);
+//        GtCalCriteria gtCrit = new GtCalCriteria(0, 1, "DFLT", "DFLT", 1, "Default", "F", "F", dateUtils.getCurrentDBDate(), businessUnitObj.getRevisedBy(), "T", "T", new Long(0), new Long(1), new Long(0), businessUnit, "F", "F", "F", "F", "F", "F", 0, "F", "A", "T", "1", 0, "F", new Long(0), "F", "F", "F");
+////        GtCalCriteriahist gtCritHist =  new GtCalCriteriahist
+//        businessUnitHelperDao.saveOrUpdateObjectInDb(zNextIdForGtCrit, session);
+//        businessUnitHelperDao.saveOrUpdateObjectInDb(gtCrit, session);
+//    }
     
     private void handleIpModuleDefaultData(GBusinessUnit businessUnitObj, Session session) throws SQLException, Exception{
         String businessUnit = businessUnitObj.getBusinessUnit();
