@@ -1,4 +1,4 @@
-// LINT_TAG 8CCE53926EA23D9F2BF41AD5BD04593078A72548453090E31668FC5F39ABA1EC
+// LINT_TAG 8987372EB0871B823EB8ABD727253825A7DEA812612F4959E998302F0C39AB6D
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcIdSecgrpRel;
@@ -278,7 +278,7 @@ public class BusinessUnitDAO extends BaseDAO {
                     "                   FROM G_BUSINESS_UNIT\n" +
                     "                  WHERE     BUSINESS_UNIT = BU.BUSINESS_UNIT\n" +
                     "                        AND (R_STATUS = BU.R_STATUS)))\n" +
-                    "       AND (R_STATUS = 'A')");          
+                    "       AND (BU.R_STATUS = 'A')");          
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.addEntity(GBusinessUnit.class);
