@@ -1,4 +1,4 @@
-// LINT_TAG D9D307E111FD9AB721EC606A7423A3B7CB77EC50525E279CB5DC54C89DAB182A
+// LINT_TAG FAD3DBA4C8F1E73B7F314B576282F5224DD3FEB4A4B9339B18FB5A307516D44
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -12,6 +12,7 @@ import approvalGroupService from './approvalGroup.svc';
 import approvalGroupQuery from './approvalGroupQuery/approvalGroupQuery';
 import approvalGroupList from './approvalGroupList/approvalGroupList';
 import approvalGroupFormView from './approvalGroupFormView/approvalGroupFormView';
+import ncLoginIdRelation from './approvalGroupFormView/ncLoginIdRelation/ncLoginIdRelation';
 /// import auditResult from './auditResult/auditResult';
 import approvalGroupDomain from './approvalGroup.domain';
 
@@ -22,7 +23,8 @@ let approvalGroup = angular.module('app.approvalgroup', [
     'ui.bootstrap',
     approvalGroupQuery.name,
     approvalGroupList.name,
-    approvalGroupFormView.name
+    approvalGroupFormView.name,
+    ncLoginIdRelation.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

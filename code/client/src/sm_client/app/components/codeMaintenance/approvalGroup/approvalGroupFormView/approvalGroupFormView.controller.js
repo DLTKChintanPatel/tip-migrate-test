@@ -1,4 +1,4 @@
-// LINT_TAG 2666A790696C6049D8EE72F1ED44179ED0B4981570199A1AA141FED72E55B839
+// LINT_TAG 7B46AC06F38D1A2D59BD0C882A21F936AAE97217B5F6D92ECCF84A948AE2E6C1
 'use strict';
 import $log from 'hlog';
 import ApprovalGroupController from './../approvalGroup.controller';
@@ -29,6 +29,7 @@ class ApprovalGroupFormViewController extends ApprovalGroupController {
         } );
         $scope.$on( 'SAVE_DATA', function ( event, arg ) {
             // self.addCustomElement();
+            console.log('save: ' + 'approvalGroupFormView');
         } );
         $scope.$on( 'CANCEL_DATA', function ( event, arg ) {
             // self.cancelChanges();
@@ -57,17 +58,6 @@ class ApprovalGroupFormViewController extends ApprovalGroupController {
     loadData () {
         if (this.domain.currentSelectedRecord) {
             this.segmentRecord = angular.copy(this.domain.currentSelectedRecord);
-            this.selectedElementType = this.segmentTypeList.find( x => x.id === this.segmentRecord.elementType );
-            //Convert String to JSON object
-            if (this.segmentRecord.attributes) {
-                let lData = JSON.parse(this.segmentRecord.attributes);
-                for (var key in lData) {
-                    this.segmentRecord[key] = lData[key];
-                }
-            }
-            this.segmentRecord.radioGroupOptions = this.segmentRecord.radioGroupOptions && this.segmentRecord.radioGroupOptions.length > 0 ? this.segmentRecord.radioGroupOptions.join() : "";
-            this.segmentRecord.dropDownOptions = this.segmentRecord.dropdownselection && this.segmentRecord.dropdownselection.length > 0 ? this.segmentRecord.dropdownselection.join() : "";
-            this.updatePreviewElement();
         } else {
             this.segmentRecord = {};
         }

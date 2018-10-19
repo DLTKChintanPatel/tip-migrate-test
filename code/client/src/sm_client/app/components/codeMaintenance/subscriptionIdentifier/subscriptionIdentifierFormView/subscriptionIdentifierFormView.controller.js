@@ -1,4 +1,4 @@
-// LINT_TAG 916AD85E9D78C3E3F30DE9A8FD76FAA01F8F7D3EF701A1B99E8EA4A72DA507
+// LINT_TAG 299EC2E324232485634E8DB5406C92E831CEE5B5FED0C6EC006C8A3F7BBE3D1D
 'use strict';
 import $log from 'hlog';
 import SubscriptionIdentifierController from '../subscriptionIdentifier.controller'

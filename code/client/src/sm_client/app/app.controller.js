@@ -1,4 +1,4 @@
-// LINT_TAG BAFFC4B4797A9FD9BB1CFEED68062603E608A378376941066DB90BF4A2BCF1E8
+// LINT_TAG 72CBB5A2A446A5A465C4295664533B12F9ED12942F938DE7D22A82269747F586
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2910,10 +2910,16 @@ class AppController extends ComponentController {
                                         "accessType": this.userData.menuAccessMap["NCfrmNcTaskCode188"] ? this.userData.menuAccessMap["NCfrmNcTaskCode188"].accessType : "N"
                                     },
                                     {
-                                        "isVisible": this.userCanViewPage('MDfrmCustomerMaster953'),
+                                        "isVisible": this.userCanViewPage('NCfrmGFactoryCode188'),
+                                        "name": lang.FACTORY_CODE,
+                                        "url": "app.codemaintenance.factorycode.factorycodequery",
+                                        "accessType": this.userData.menuAccessMap["NCfrmGFactoryCode188"] ? this.userData.menuAccessMap["NCfrmGFactoryCode188"].accessType : "N"
+                                    },
+                                    {
+                                        "isVisible": this.userCanViewPage('ACfrmGCustomer330'),
                                         "name": lang.CUSTOMER_MASTER,
                                         "url": "app.codemaintenance.customermaster.customermasterquery",
-                                        "accessType": this.userData.menuAccessMap["MDfrmCustomerMaster953"] ? this.userData.menuAccessMap["MDfrmCustomerMaster953"].accessType : "N"
+                                        "accessType": this.userData.menuAccessMap["ACfrmGCustomer330"] ? this.userData.menuAccessMap["ACfrmGCustomer330"].accessType : "N"
                                     },
                                     {
                                         "name": lang.WAREHOUSE,

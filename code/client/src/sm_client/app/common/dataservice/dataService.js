@@ -1,4 +1,4 @@
-// LINT_TAG 78C120E8886509A6DEFE8438A51BA33444C60DB48D6596F8C932B8EC47BE956F
+// LINT_TAG 551497AC5BED6AFC558FE3847670C54DC0B428475A00E0F49F1787710D17D49D
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4171,21 +4171,25 @@ class DataService {
         return this.doPut("securityGroup/getAllActiveType", params);
     }
 
-    //Approval group code maintenance
-    findApprovalGroup( params ) {
-        return this.doPut("approvalGroup/query", params);
+    //Record Lock
+    findApprovalGroup(params) {
+        return this.doPut("ac/getApprovalGroupsList", params);
     }
 
-    updateApprovalGroup( params ) {
-        return this.doPut("approvalGroup/createOrUpdate", params);
+    updateApprovalGroup(params) {
+        return this.doPut("ac/updateApprovalGroup", params);
     }
 
-    getApprovalLoginIdRelation( params ) {
-        return this.doPut("approvalGroup/loginIdRelation/list", params);
+    getApprovalLoginIdRelation(params) {
+        return this.doPut("ac/getApprGroupsRelationList", params);
     }
 
-    updateApprovalLoginIdRelation( params ) {
-        return this.doPut("approvalGroup/loginIdRelation/update", params);
+    updateApprovalLoginIdRelation(params) {
+        return this.doPut("ac/updateApprovalGroupRel", params);
+    }
+
+    removeApprovalLoginIdRelation(params) {
+        return this.doPut("ac/removeApprovalGroupRel", params);
     }
 
     //Record Lock
@@ -4239,7 +4243,7 @@ class DataService {
         return this.doPut("cm/saveUpdateGeneralCustomerData", params);
     }
 
-   saveUpdateCustomerAddress(params) {
+    saveUpdateCustomerAddress(params) {
         return this.doPut("cm/saveUpdateCustomerAddress", params);
     }
     saveOrUpdateSecurityGroup(params) {
@@ -4252,6 +4256,26 @@ class DataService {
 
     deleteCustomerAddress(params) {
         return this.doPut("cm/deleteCustomerAddress", params);
+    }
+
+    saveUpdateFactoryCode( params ){
+        return this.doPut( 'cm/updateSaveFactoryCode', params );
+    }
+
+    listFactoryCodes(params) {
+        return this.doPut("cm/listFactoryCodes", params);
+    }
+
+    getCustomerSiteContactData(params) {
+        return this.doPut("cm/getCustomerSiteContactData", params);
+    }
+
+    deleteCustomerContact(params) {
+        return this.doPut("cm/deleteCustomerContact", params);
+    }
+
+    saveUpdateCustomerContact(params) {
+        return this.doPut("cm/saveUpdateCustomerContact", params);
     }
 
     getToolForBuCreate(params) {

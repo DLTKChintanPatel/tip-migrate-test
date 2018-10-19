@@ -1,4 +1,4 @@
-// LINT_TAG 7B533BF9238FC39CE2BCE70E41A86D91AFA5B2791FF111E9D4B15D5340D33370
+// LINT_TAG 8E148AF51CB466350FB6D5719C153AFC6C1ED39E270BFD61A10921289030C55
 'use strict';
 import $log from 'hlog';
 import ApprovalGroupController from './../approvalGroup.controller';
@@ -37,21 +37,21 @@ class ApprovalGroupQueryController extends ApprovalGroupController {
 
     performQuery(){
         let params ={
-            approvalGroup: this.queryData.approvalGroup,
-            groupName: this.queryData.groupName ? this.queryData.groupName : "",
-            businessUnit: this.userData.businessUnit,
-            forceLoginidUse: this.queryData.forceLoginidUse == true ? "T" : (this.queryData.forceLoginidUse == false ? 'F' : this.queryData.forceLoginidUse),
-            sendReminderEmail: this.queryData.sendReminderEmail == true ? "T" : (this.queryData.sendReminderEmail == false ? 'F' : this.queryData.sendReminderEmail),
-            rstatus: this.domain.active == true ? "A" : "I"
+            "approvalGroup": this.domain.queryData.approvalGroup,
+            "groupName": this.domain.queryData.groupName ? this.domain.queryData.groupName : "",
+            "businessUnit": this.userData.businessUnit,
+            "forceLoginidUse": this.domain.queryData.forceLoginidUse == true ? "T" : (this.domain.queryData.forceLoginidUse == false ? 'F' : this.domain.queryData.forceLoginidUse),
+            "sendReminderEmail": this.domain.queryData.sendReminderEmail == true ? "T" : (this.domain.queryData.sendReminderEmail == false ? 'F' : this.domain.queryData.sendReminderEmail),
+            "rstatus": this.domain.active == true ? "A" : "I"
         };
         this.approvalGroupQueryService.findApprovalGroup(params).then(data =>{
             if(data.message){
-                this.warningMessage = data.message
+                this.warningMessage = this.getVariMessage(data.message);
                 angular.element("#warningModal").modal("show");
             }
             else{
-                if(data.approvalGroupList){
-                    this.domain.approvalGroupGridData = data.approvalGroupList
+                if(data.groupList){
+                    this.domain.approvalGroupGridData = data.groupList
                 }
                 else{
                     this.domain.approvalGroupGridData = []
