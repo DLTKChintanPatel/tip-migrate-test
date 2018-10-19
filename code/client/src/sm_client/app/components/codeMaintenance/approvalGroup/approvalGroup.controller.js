@@ -1,4 +1,4 @@
-// LINT_TAG 89A2182AAFCC0697DAE3976134083A16D752FD491A12775143268EBEED59F5F7
+// LINT_TAG 190190F48FDB901AB44B71AD4F2BBB5E324A3F439265A840C2B4442580D84B08
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../components.controller';
@@ -39,6 +39,13 @@ class ApprovalGroupController extends ComponentController {
             }
         });
 
+    }
+
+    getLoginIdRelationByModule( allRelations, module ) {
+        let relationForModule = allRelations.filter( relation => {
+            return relation.appliesToModule == module;
+        })
+        return relationForModule;
     }
 
     // save data

@@ -1,8 +1,8 @@
 <div role="tabpanel" class="tab-pane active white-bk" id="tab_secGrpToNcType">
     <div class="row ">
-        <!-- <div class="col-md-8 col-xs-12">
-            <button class="btn btn-md btn-sm btn-primary ng-binding" ng-disabled="((!vm.domain.currentSelectedRecord) || vm.domain.screenIsViewOnly)" ng-click="vm.openNcTypeGroupFindFormToInsertMultiple()">{{vm.vari[0].INSERT_MULTIPLE}}</button>
-        </div> -->
+        <div class="col-md-8 col-xs-12">
+            <button class="btn btn-md btn-sm btn-primary ng-binding" ng-disabled="((!vm.domain.currentSelectedRecord) || vm.domain.screenIsViewOnly)" ng-click="vm.openLoginIdFindFormToInsertMultiple()">{{vm.vari[0].INSERT_MULTIPLE}}</button>
+        </div>
         <div class="col-md-3 col-xs-12">
             <div class="pull-right">
                 <button class="btn btn-sm" ng-attr-title="{{vm.vari[0].NEW}}" ng-disabled="((!vm.domain.currentSelectedRecord) || vm.relationDataEdited == true || vm.domain.screenIsViewOnly)"
@@ -10,7 +10,7 @@
                     <i class="glyphicon glyphicon-plus noMargin"></i>
                 </button>
                 <button class="btn btn-sm" ng-attr-title="{{vm.vari[0].DELETE}}" ng-disabled="((!vm.domain.currentSelectedRecord) || vm.relationDataEdited == true  || vm.domain.screenIsViewOnly || vm.disableDeleteButton)"
-                    ng-click="vm.deleteRelation()">
+                    ng-click="vm.deleteRelationWarning()">
                     <i class="glyphicon glyphicon-minus noMargin"></i>
                 </button>
                 <button class="btn btn-sm" ng-attr-title="{{vm.vari[0].SAVE}}" ng-disabled="vm.relationDataEdited == false || vm.domain.screenIsViewOnly"
@@ -61,3 +61,8 @@
         </div>
     </div>
 </div>
+
+<tiploginidfindform lang="vm.vari[0]" pagescope="vm"  style="z-index: 1070;"></tiploginidfindform>
+
+<tipinfodrilldownform lang='vm.vari[0]' pagescope='vm'></tipinfodrilldownform>
+ 
