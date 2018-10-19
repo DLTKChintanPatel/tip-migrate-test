@@ -1,4 +1,4 @@
-// LINT_TAG 551497AC5BED6AFC558FE3847670C54DC0B428475A00E0F49F1787710D17D49D
+// LINT_TAG 21477B068486F95736953C0A2A06B056717247E69817F6FB2E47C5504DC5E182
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4280,6 +4280,10 @@ class DataService {
 
     getToolForBuCreate(params) {
         return this.doPut("getToolForBuCreate", params);
+    }
+
+    getAllowedModules(params) {
+        return this.doPut("getAllowedModules", params);
     }
 
     static factory ( $q, $http, restService ) {

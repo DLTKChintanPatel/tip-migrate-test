@@ -1,4 +1,4 @@
-// LINT_TAG DEDDD8AB06854E3DF7197F12288B248F44FC63AE41819CB654110759B3178726
+// LINT_TAG 811E4702436217BCB175D3B1098B5ED1D4404A76CACC78C8F0BDEE882EE31BB7
 'use strict';
 
 class MenuItemAccessDetailsService {
@@ -34,6 +34,13 @@ class MenuItemAccessDetailsService {
             ...defaultColumnConfig
         }];
         return columns;
+    }
+
+        // All the service functions for MenuItemAccess will go here.
+    getAllowedModules(params) {
+        return this.dataService
+            .getAllowedModules(params)
+            .then(result => result.data);
     }
 
     getMenuItemAccessList(params) {
