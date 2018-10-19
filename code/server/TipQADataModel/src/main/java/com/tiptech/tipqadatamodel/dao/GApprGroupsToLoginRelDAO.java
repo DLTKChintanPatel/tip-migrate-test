@@ -1,4 +1,4 @@
-// LINT_TAG 79F64317F619E15111D6C384DB12F06F31C0C401E3111F156D4C381294BB01B7
+// LINT_TAG D0971A88EE1C69DF7197BD570C1948A6A4A17CB9939C20C22DD0C66E5B95F7F8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -11,8 +11,8 @@ import java.util.ArrayList;
 import java.util.List;
 import static java.util.Objects.isNull;
 import javax.persistence.criteria.CriteriaBuilder;
-import javax.persistence.criteria.CriteriaBuilder.In;
 import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Predicate;
 import javax.persistence.criteria.Root;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -61,25 +61,18 @@ public class GApprGroupsToLoginRelDAO {
         CriteriaBuilder builder = session.getCriteriaBuilder();
         CriteriaQuery<GApprGroupsToLoginRel> criteria = builder.createQuery(GApprGroupsToLoginRel.class);
         Root<GApprGroupsToLoginRel> root = criteria.from(GApprGroupsToLoginRel.class);
-        if(StringUtils.isNotEmpty(approvalGroup)) {
-            if(approvalGroup.contains("%") || approvalGroup.contains("_")) {
-                criteria.select(root).where(builder.like(root.get("approvalGroup"), approvalGroup));
-            } else {
-                criteria.select(root).where(builder.equal(root.get("approvalGroup"), approvalGroup));
-            }
+
+        /** Build Predicate List Begins */
+        final List<Predicate> predicates = new ArrayList<>(6);
+        predicates.add(builder.equal(root.get("approvalGroup"), approvalGroup));
+
+        if (buList != null && !buList.isEmpty()) {
+            predicates.add(builder.in(root.get("businessUnit")).value(buList));
         }
-        In<String> inBuList = builder.in(root.get("businessUnit"));
-        if(buList.isEmpty()) {
-            inBuList.value((String)null);
-        } else {
-            for(String bu : buList) {
-                inBuList.value(bu);
-            }
-        }
-        criteria.where(inBuList);
+        /** Build Predicate List Ends */
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
         criteria.orderBy(builder.asc(root.get("appliesToModule")));
         criteria.orderBy(builder.asc(root.get("loginid")));
-
         List<GApprGroupsToLoginRel> recordList = session.createQuery(criteria).getResultList();
 
         if ( isNull( recordList ) ) {
