@@ -1,4 +1,4 @@
-// LINT_TAG 45F8F42951CB90583CEB2D74E062CE82058B2C555A436603E3B8AC06D7FDC030
+// LINT_TAG 1DC149C4846D9CDA38542DC37A7738AE9D843B659818E00FD607002D81CD5F1C
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -9,7 +9,7 @@ import * as dx from 'DevExpress';
 import Grid from './../../../grid/grid';
 import customerMasterPartNumberComponent from './customerMasterPartNumber.component';
 import customerMasterPartNumberService from './customerMasterPartNumber.svc';
-import PartNumberFindForm from '../../common/partNumberFindForm/partNumberFindForm';
+import PartNumberFindForm from '../../../common/partNumberFindForm/partNumberFindForm';
 
 let customerMasterPartNumber = angular.module('customerMasterPartNumber', [
 	'ui.router','dx','ngSanitize','app.common', 'grid'
