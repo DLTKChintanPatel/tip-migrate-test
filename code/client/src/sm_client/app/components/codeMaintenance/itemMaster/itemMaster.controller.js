@@ -1,4 +1,4 @@
-// LINT_TAG 5128AEE20B0CD26EBAED919DED6EE28BF126F6C4C8AF9A5D234D6C32454F9260
+// LINT_TAG C8132143941A21EAA5E165291E1F72F4CCF19EF1A31DCA301660B13571C2671B
 
 'use strict';
 import $log from 'hlog';
@@ -398,8 +398,8 @@ class ItemMasterController extends ComponentController {
             }
             this.dataService.saveOrUpdateItemMasterHold(params).then(data =>{
                 if(data.data.message){
-                    this.warningMessage = data.data.message
-                    angular.element("#warningMess").modal("show");
+                    this.warningMessage = data.data.message;
+                    angular.element("#itemMasterParentWarningModal").modal("show");
                 }
                 else{
                     //update itemmaster
