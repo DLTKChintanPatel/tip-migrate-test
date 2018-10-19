@@ -152,14 +152,15 @@
                 <label for="warehouse">{{vm.vari[0].WAREHOUSE}}</label>
                 <select ng-model="vm.workOrderData.warehouse" ng-change="vm.dataChanged()" ng-disabled="vm.viewOnlyState" class="form-control input-sm" ng-options="warehouseList for warehouseList in vm.gWarehouseList"></select>
             </div>
-            <div class="col-sm-12 col-md-4 col-lg-4">
+            <!-- Should not be on Form View tab only on query -->
+            <!-- <div class="col-sm-12 col-md-4 col-lg-4">
                 <label for="">{{vm.vari[0].SERIAL_NUMBER}}</label>
                 <input class="form-control   input-sm" ng-change="vm.dataChanged()" ng-disabled="vm.viewOnlyState" ng-model="vm.workOrderDaa.serialNum" capitalize="true">
             </div>
             <div class="col-sm-12 col-md-4 col-lg-4">
                 <div dx-check-box="{value: undefined, disabled: vm.viewOnlyState, onValueChanged: vm.checkBoxValueChanged }" ng-model="vm.workOrderData.currentSnAssigOnly"></div>
                 <label style="margin-left:5px;">{{vm.vari[0].CURRENT_SN_ASSIG_ONLY}}</label>
-            </div>
+            </div> -->
         </div>
 
         <div class="row">
@@ -223,11 +224,13 @@
 
             <div class="row">
                 <div class="col-sm-12 col-md-4 col-lg-4">
-                    <div dx-check-box="{value: undefined, disabled: vm.viewOnlyState || vm.domain.newRecord, onValueChanged: vm.checkBoxValueChanged }"  ng-model="vm.workOrderData.routeReleased"></div>
+                    <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.dataChanged()" ng-disabled="vm.viewOnlyState" ng-model="vm.workOrderData.routeReleased"/>
+                    <!-- <div dx-check-box="{value: undefined, disabled: vm.viewOnlyState || vm.domain.newRecord, onValueChanged: vm.checkBoxValueChanged }"  ng-model="vm.workOrderData.routeReleased"></div> -->
                     <label style="margin-left:5px;">{{vm.vari[0].ROUTING_RELEASED}}</label>
                 </div>
                 <div class="col-sm-12 col-md-4 col-lg-4">
-                    <div dx-check-box="{value: undefined, disabled: vm.viewOnlyState || vm.domain.newRecord, onValueChanged: vm.checkBoxValueChanged}"  ng-model="vm.workOrderData.routingFromHost"></div>
+                    <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.dataChanged()" ng-disabled="vm.viewOnlyState" ng-model="vm.workOrderData.routingFromHost"/>
+                    <!-- <div dx-check-box="{value: undefined, disabled: vm.viewOnlyState || vm.domain.newRecord, onValueChanged: vm.checkBoxValueChanged}"  ng-model="vm.workOrderData.routingFromHost"></div> -->
                     <label style="margin-left:5px;">{{vm.vari[0].FROM_HOST}}</label>
                 </div>
                 <div class="col-sm-12 col-md-4 col-lg-4">

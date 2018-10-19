@@ -1,4 +1,4 @@
-// LINT_TAG EB4128623477D18CE2ECD64AFE8EFF0D81BEE79727DD86D756712646F5157140
+// LINT_TAG 687B6D041339FC6066FF6614F29E4434ED5C3C620978589741F558C1C750F84E
 import $log from 'hlog';
 
 const OC = new WeakMap();
@@ -189,12 +189,22 @@ class BusinessUnitSetupDomain {
             ipCreateOutboundOnComplete: 'T',
             ipCreateOutboundOnUpdate: 'F',
             usePickListCreateConfig: 'F',
-            allowMassUpdateItemMaster: 'F'
+            allowMassUpdateItemMaster: 'F',
+
+            workOrderAsLotCode: 'F',
+            useCauseCodePaymentDisp: 'F',
+            approvalGroup: 'F',
+            costpointDitPaymentDisp: 'F',
+            activatePurgeData: 'F',
+            oraRiSerialTrans: 'F',
+            sendOnlyCompletedReceiver: 'F',
+            autoCreateLotConfiguration: 'F',
         };
         this.dataModified = true;
         this.newRec = true;
         this.saveDataDisable = false;
         this.createNewDisable = true;
+        this.deleteDisable = true;
     }
 
     isDataModified () {

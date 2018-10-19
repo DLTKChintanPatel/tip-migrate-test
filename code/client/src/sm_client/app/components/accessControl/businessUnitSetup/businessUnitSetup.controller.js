@@ -1,4 +1,4 @@
-// LINT_TAG FAEF1FCAAF7D708E3E1A4991A1620606D11D3DA7177726779164A8E9C61A7514
+// LINT_TAG 7D5A995465BDA84996882932F20E62ADB6C6490BF7EAFB21743B5B89EA9EEE55
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -170,13 +170,13 @@ class BusinessUnitSetupController extends ComponentController {
             //     return;
             // }
             buObjReq = this.domain.currentBuRecord
-            buObjReq.gbusinessUnitPk = this.domain.currentBuRecord.gbusinessUnitPk? this.domain.currentBuRecord.gbusinessUnitPk : 0;
+            //buObjReq.gbusinessUnitPk = this.domain.currentBuRecord.gbusinessUnitPk? this.domain.currentBuRecord.gbusinessUnitPk : 0;
         }
         else{
             // if(!this.validateDispositionForce()){
             //     return;
             // }
-            buObjReq.gbusinessUnitPk = this.domain.currentBuRecord.gbusinessUnitPk? this.domain.currentBuRecord.gbusinessUnitPk : 0;
+            //buObjReq.gbusinessUnitPk = this.domain.currentBuRecord.gbusinessUnitPk? this.domain.currentBuRecord.gbusinessUnitPk : 0;
             buObjReq.businessUnit = this.domain.currentBuRecord.businessUnit;
             buObjReq.businessUnitRev = this.domain.currentBuRecord.businessUnitRev;
             for(var prop in this.domain.currentBuRecord){
@@ -249,8 +249,9 @@ class BusinessUnitSetupController extends ComponentController {
         }
         this.addBusinessUnit = [];
         this.addBusinessUnit.buType = "CHILD"
-        this.addBusinessUnit.assocaiteStandalone = false;
-        this.addBusinessUnit.inspMbuLevel = false;
+        //taken out possibly put into clean db
+        // this.addBusinessUnit.assocaiteStandalone = false;
+        // this.addBusinessUnit.inspMbuLevel = false;
         this.addBusinessUnit.parentBu = "";
         this.addBusinessUnit.whoModified = this.userData.loginId;
         let currentDate = new Date();
@@ -260,8 +261,9 @@ class BusinessUnitSetupController extends ComponentController {
     }
 
     updateCreateModel(){
-        this.addBusinessUnit.assocaiteStandalone = false;
-        this.addBusinessUnit.inspMbuLevel = false;
+        //taken out possibly put into clean db
+        // this.addBusinessUnit.assocaiteStandalone = false;
+        // this.addBusinessUnit.inspMbuLevel = false;
         this.addBusinessUnit.parentBu = "";
     }
 

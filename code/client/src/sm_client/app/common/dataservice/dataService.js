@@ -1,4 +1,4 @@
-// LINT_TAG 551497AC5BED6AFC558FE3847670C54DC0B428475A00E0F49F1787710D17D49D
+// LINT_TAG FA24029965D8CDDBB059A53AC03C8F433FBE67A527FEA354C7DE6F846CEC60D4
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4280,6 +4280,27 @@ class DataService {
 
     getToolForBuCreate(params) {
         return this.doPut("getToolForBuCreate", params);
+    }
+
+
+    saveUpdateCustomerPartRel(params) {
+        return this.doPut("saveUpdateCustomerPartRel", params);
+    }
+
+    deleteCustomerPartRel(params) {
+        return this.doPut("deleteCustomerPartRel", params);
+    }
+    
+    inactivateCustomer(params) {
+        return this.doPut("inactivateCustomer", params);
+    }
+
+    reactivateCustomer(params) {
+        return this.doPut("reactivateCustomer", params);
+    }
+	
+    getAllowedModules(params) {
+        return this.doPut("getAllowedModules", params);
     }
 
     static factory ( $q, $http, restService ) {
