@@ -5775,6 +5775,10 @@ PURCHASE_ORDER = Purchase Order
 PURCHASE_SCHEDULE = Purchase Schedule
 SHIPMENTS = Shipments
 SHIPMENT_QTY = Shipment Quantity
+OPPORTUNITY_COUNT = Opportunity Count
+ENTER_COMMODITY_CODE = Please enter a Commodity Code before continuing
+OPPORTUNITY_COUNT_MUST_BE_A_NUMBER = Opportunity Count must be a number
 DUPLICATE_PART_NUMBER_REL_EXIST = A duplicate Part Number Record already exist. Please re-enter.
-ENTER_VALID_PART_NUMBER = Please enter a Valid Part NumberSHIPMENT_QTY = Shipment Quantity
-UPDATE_FAILED = Update failed!
+ENTER_VALID_PART_NUMBER = Please enter a Valid Part Number
+SHIPMENT_QTY = Shipment Quantity
+UPDATE_FAILED = Update failed!ENTER_VALID_PART_NUMBER = Please enter a Valid Part Number

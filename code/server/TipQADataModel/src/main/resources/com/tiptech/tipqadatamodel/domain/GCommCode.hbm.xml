@@ -30,5 +30,8 @@
                 system.</comment>
       </column>
     </property>
+    <property name="opportunityCount" type="long">
+        <column name="OPPORTUNITY_COUNT" precision="4" scale="0"/>
+    </property>
   </class>
 </hibernate-mapping>

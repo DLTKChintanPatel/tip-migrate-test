@@ -1,0 +1,85 @@
+// LINT_TAG 5B9CE66CA7D3677430FB4A44E5EFE4C47649A61A9C63F7BDB52F7C07E984276D
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package com.tiptech.tipqadatamodel.dto;
+
+import com.fasterxml.jackson.annotation.JsonProperty;
+
+/**
+ *
+ * @author rs
+ */
+public class ListCommCodeRequestDTO extends BaseRequestDTO {
+
+    private String commRefNum;
+    private String commDesc;
+    @JsonProperty("RStatus")
+    private String RStatus;
+    private Long opportunityCount;
+    private String loginId;
+    private String clauseCode;
+
+    public String getCommRefNum() {
+        return commRefNum;
+    }
+
+    public void setCommRefNum(String commRefNum) {
+        this.commRefNum = commRefNum;
+    }
+
+    public String getCommDesc() {
+        return commDesc;
+    }
+
+    public void setCommDesc(String commDesc) {
+        this.commDesc = commDesc;
+    }
+
+    public String getRStatus() {
+        return RStatus;
+    }
+
+    public void setRStatus(String RStatus) {
+        this.RStatus = RStatus;
+    }
+
+    public Long getOpportunityCount() {
+        return opportunityCount;
+    }
+
+    public void setOpportunityCount(Long opportunityCount) {
+        this.opportunityCount = opportunityCount;
+    }
+
+    public String getLoginId() {
+        return loginId;
+    }
+
+    public void setLoginId(String loginId) {
+        this.loginId = loginId;
+    }
+
+    public String getClauseCode() {
+        return clauseCode;
+    }
+
+    public void setClauseCode(String clauseCode) {
+        this.clauseCode = clauseCode;
+    }
+
+    @Override
+    public boolean validate() throws Exception {
+        boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
+        if (this.getBusinessUnit() == null) {
+            String message = "Find Form Factory Code request expects a value for the following : \nReceived the values :\nBusiness Unit : " + getBusinessUnit();
+            throw new IllegalArgumentException(message);
+        }
+        result = true;
+
+        return result;
+    }
+
+}
