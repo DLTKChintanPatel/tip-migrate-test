@@ -1,4 +1,4 @@
-// LINT_TAG 79F130CA6B4C0545AB54FDF1376D65976D220B82FA2C726C6658DC14725369A9
+// LINT_TAG C426A319EEC8341D2EBC7A348CE86988AFFCC0FB7C3B90593D7B1EE07A81000E
 'use strict';
 import 'angular-ui';
 import angular from 'angular';
@@ -27,6 +27,7 @@ import ProgramFindForm from '../../common/programFindForm/programFindForm';
 import ProjectFindForm from '../../common/projectFindForm/projectFindForm';
 import RecieverFindForm from '../../common/receiverFindForm/receiverFindForm';
 import SupplierFindForm from '../../common/supplierFindForm/supplierFindForm';
+import TwoPaneForm from '../../common/twoPaneForm/twoPaneForm';
 import WorkCenterFindForm from '../../common/workCenterFindForm/workCenterFindForm';
 import WorkOrderFindForm from '../../common/workOrderFindForm/workOrderFindForm';
 import ZoomMemoForm from '../../common/zoomMemoForm/zoomMemoForm';
@@ -38,7 +39,7 @@ let ncIdentification = angular.module('ncIdentification', [
     'ponumberfindform', 'zoommemoform', 'customerfindform', 'receiverfindform', 'workorderfindform',
     'infodrilldownform', 'locationfindform', 'programfindform', 'operationfindform', 'alternatepartfindform',
     'factoryfindform', 'productgroupfindform', 'productsubgroupfindform', 'workcenterfindform',
-    'projectfindform', 'contractfindform', 'datasegmentfindform'
+    'projectfindform', 'contractfindform', 'datasegmentfindform', 'twopaneform'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

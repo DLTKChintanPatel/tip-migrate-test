@@ -1,4 +1,4 @@
-// LINT_TAG 6CA83495F222264AC2A7AB023CB5989DF6EDE0B7147A86381E447986AD6D4EDD
+// LINT_TAG 5C4756FB63A0BEA8FBE090ADCBD222B392E3432099BE41DA30AA1A718E45360F
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -93,7 +93,7 @@ class ncClosureController extends NonconformanceController {
         var displayAdminPane = false;
         this.handleAdminUIPaneOpenClose("NCClosureId",displayAdminPane);
 
-        $scope.$on('LANGUAGE_READY', function ( event ) {
+        $scope.$on('LANGUAGE_READY', function () {
             self.vari = self.dataService.returnLanguage();
             self.serialAssignGridConfig = self.getSerialAssignGridConfig();
         });
@@ -683,11 +683,12 @@ class ncClosureController extends NonconformanceController {
             "mtsn":         this.ncLineItem.closeMtsn,
             "businessUnit": this.userData.businessUnit
         };
+        this.ncLineItem.clsCommentsText = "";
 
         if ( descriptionMemoReqDto.mtsn != null && descriptionMemoReqDto.mtsn != 0 ) {
             let clMemoText = this.domain.getMemoText( descriptionMemoReqDto.mtsn );
 
-            if ( clMemoText != null ) {
+            if ( clMemoText ) {
                 this.ncLineItem.clsCommentsText = clMemoText;
             } else {
                 return this.ncClosureService.getMemoText( descriptionMemoReqDto )
@@ -696,11 +697,13 @@ class ncClosureController extends NonconformanceController {
                         this.domain.setMemoText( descriptionMemoReqDto.mtsn, data.text );
                     } );
             }
-        } else {
-            this.ncLineItem.clsCommentsText = '';
         }
         let prom = this.$q((resolve,reject) => {
-            resolve();
+            if (true) {
+                resolve();
+            } else {
+                reject();
+            }
         });
         return prom;
     }
