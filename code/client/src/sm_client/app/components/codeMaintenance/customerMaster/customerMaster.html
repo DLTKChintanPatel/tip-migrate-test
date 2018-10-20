@@ -34,7 +34,7 @@
                 <button class="btn" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-disabled="vm.domain.saveDataDisable || vm.domain.viewOnly || (vm.domain.newRecord == false && vm.domain.currentSelectedRecord.businessUnit != vm.userData.businessUnit)"
                     ng-hide="vm.domain.currentSelectedRecord.RStatus == 'I'" ng-click="vm.cancelData()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
                 <button class="btn btn-primary" title="Reactivate" ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.businessUnit != vm.userData.businessUnit"
-                    ng-hide="vm.domain.currentSelectedRecord.RStatus != 'I'" ng-click="vm.reactivateSegment()">
+                    ng-hide="vm.domain.currentSelectedRecord.RStatus != 'I'" ng-click="vm.reactivateCustomer()">
                     {{vm.vari[0].REACTIVATE }}</button>
             </div>
         </div>
@@ -94,7 +94,7 @@
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].NO}}</button>
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal" ng-click="vm.deleteCustomerData()">{{vm.vari[0].YES}}</button>
+                <button type="button" class="btn-sm btn-primary" data-dismiss="modal" ng-click="vm.inactiveCustomer()">{{vm.vari[0].YES}}</button>
             </div>
         </div>
     </div>

@@ -1,4 +1,4 @@
-// LINT_TAG 64EC60D450113583BA397F9A35603F6FA3D6013FE929F170DF23B33BC6E4D721
+// LINT_TAG 8398CE11B00EE6C68281A8FCE30097AA1323BE19C17FB70CA70B7B965EA0E640
 'use strict';
 
 class ncLoginIdRelationService {
@@ -12,7 +12,7 @@ class ncLoginIdRelationService {
                 "alignment":    'center',
                 "dataField":    'loginid',
                 "caption":      lang.LOGIN_ID,
-                "customizeText": (e) => e.value ? e.value.toUpperCase() : null,
+                // "customizeText": (e) => e.value ? e.value.toUpperCase() : null,
             },
             {
                 "alignment":    'center',

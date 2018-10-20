@@ -1,9 +1,11 @@
-// LINT_TAG 78AD5EF9B604FC4B8E7E547CB15276205056939E56B44CB5115226EF1D5A5E81
+// LINT_TAG 28F3C5A2A1F3C2D342D3B8C23A6ED9C54D2478CFDA93A40B8579107A25C948EF
 'use strict';
 import $log from 'hlog';
 import ApprovalGroupController from './../../approvalGroup.controller';
 import GridController from './../../../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig } from './../../../../grid/grid.controller';
+import { openLoginIdFindForm } from '../../../../common/loginIdFindForm/loginIdFindForm.controller';
+import { showInfoDrilldown } from '../../../../common/infoDrilldownForm/infoDrilldownForm.controller';
 
 class NcLoginIdRelationController extends ApprovalGroupController {
     constructor(ncLoginIdRelationService, dataService, $state, approvalgroupdomain, $stateParams, $q, $scope, $location, $timeout, $compile) {
@@ -16,7 +18,7 @@ class NcLoginIdRelationController extends ApprovalGroupController {
         this.domain = approvalgroupdomain;
         this.ncLoginIdRelationService = ncLoginIdRelationService;
         this.userData = this.dataService.getUser().getUserData();
-
+        this.appliesToModule = "NC";
         this.ncLoginIdRelationGridData = [];
         this.gridDataCopyBeforeInserting = [];
         this.oldRecord = {};
@@ -81,7 +83,7 @@ class NcLoginIdRelationController extends ApprovalGroupController {
                 }
                 else {
                     if (data.data.relations) {
-                        this.ncLoginIdRelationGridData = data.data.relations;
+                        this.ncLoginIdRelationGridData = this.getLoginIdRelationByModule(data.data.relations, this.appliesToModule);
                     } else {
                         this.ncLoginIdRelationGridData = [];
                     }
@@ -91,20 +93,23 @@ class NcLoginIdRelationController extends ApprovalGroupController {
             });
     }
 
-    addRelation() {
-        this.relationDataEdited = true;
-        this.relationNewRecord = true;
+    initDefaultRow() {
         let params = {
             approvalGroup: this.domain.currentSelectedRecord.approvalGroup,
             businessUnit: this.userData.businessUnit,
-            denyCreate: "T",
-            denyViewEdit: "F",
-            allowCreate: "F",
-            allowEdit: "F",
-            allowView: "F",
-            allowClose: "F",
-            gapprGroupsToLoginRelPk: 0
+            loginid: "",
+            appliesToModule: this.appliesToModule,
+            useAsPrimary: this.ncLoginIdRelationGridData.length > 0 ? "F" : "T",
+            useAsEscalation: this.ncLoginIdRelationGridData.length > 0 ? "F" : "T",
+            appliesToApprovals: "T"
         }
+        return params;
+    }
+
+    addRelation() {
+        this.relationDataEdited = true;
+        this.relationNewRecord = true;
+        let params = this.initDefaultRow();
         this.ncLoginIdRelationGridData.push(params);
         this.selectedRelationIndex = this.ncLoginIdRelationGridData.length - 1;
         this.selectedRelation = this.ncLoginIdRelationGridData[this.selectedRelationIndex];
@@ -113,7 +118,7 @@ class NcLoginIdRelationController extends ApprovalGroupController {
         dataGrid.selectRowsByIndexes(this.selectedRelationIndex);
     }
 
-    deleteRelation() {
+    deleteRelationWarning() {
         this.warningMessage = this.vari[0].DELETE_REC_YES_NO;
         angular.element('#yesNoApprovalGroupRelWarningModal').modal('show');
     }
@@ -123,36 +128,79 @@ class NcLoginIdRelationController extends ApprovalGroupController {
     }
 
     deleteRelation() {
-        // let params = {
-        //     "relations": [],
-        //     "approvalGroup": this.domain.currentSelectedRecord.approvalGroup,
-        //     "businessUnit" : this.userData.businessUnit,
-        //     "isDeleting" : true
-        // };
-        // params.relations.push(this.selectedRelation);
-        // this.dataService.updateNcLoginIdRel(params).then(data => {
-        //     if (data.data.message) {
-        //         this.warningMessage = data.data.message;
-        //         angular.element('#ncLoginIdRelationWarningModal').modal('show');
-        //     } else {
-        //         this.ncLoginIdRelationGridData.splice(this.selectedRelationIndex, 1);
-        //         if (this.ncLoginIdRelationGridData.length > 0) {
-        //             if (this.selectedRelationIndex == 0) {
-        //                 this.selectedRelation = this.ncLoginIdRelationGridData[this.selectedRelationIndex];
-        //             } else {
-        //                 this.selectedRelationIndex--;
-        //                 this.newRec = this.selectedRelationIndex;
-        //                 this.selectedRelation = this.ncLoginIdRelationGridData[this.selectedRelationIndex];
-        //             }
-        //             let dataGrid = getGridInstance(this.gridListContainer);
-        //             dataGrid.selectRows(this.selectedRelation, false);
-        //         }
-        //         this.ncLoginIdRelationGridData = data.data.relations;
-        //         getGridInstance(this.gridListContainer).refresh();
-        //     }
-        // });
+        let params = {
+            "approvalGroup": this.selectedRelation.approvalGroup,
+            "businessUnit" : this.userData.businessUnit,
+            "appliesToModule" : this.appliesToModule,
+            "loginid": this.selectedRelation.loginid
+        };
+        this.dataService.removeApprovalLoginIdRelation(params).then(data => {
+            if (data.data.message) {
+                this.warningMessage = data.data.message;
+                angular.element('#ncLoginIdRelationWarningModal').modal('show');
+            } else {
+                this.ncLoginIdRelationGridData.splice(this.selectedRelationIndex, 1);
+                if (this.ncLoginIdRelationGridData.length > 0) {
+                    if (this.selectedRelationIndex == 0) {
+                        this.selectedRelation = this.ncLoginIdRelationGridData[this.selectedRelationIndex];
+                    } else {
+                        this.selectedRelationIndex--;
+                        this.newRec = this.selectedRelationIndex;
+                        this.selectedRelation = this.ncLoginIdRelationGridData[this.selectedRelationIndex];
+                    }
+                    let dataGrid = getGridInstance(this.gridListContainer);
+                    dataGrid.selectRows(this.selectedRelation, false);
+                }
+                this.gridDataCopyBeforeInserting = angular.copy(this.ncLoginIdRelationGridData);
+                // this.ncLoginIdRelationGridData = data.data.relations;
+                // getGridInstance(this.gridListContainer).refresh();
+            }
+        });
     }
 
+    //Find Form Start
+    openLoginIdFindForm(index) {
+        let datagrid = getGridInstance(this.gridListContainer);
+        this.gridKey = datagrid.getKeyByRowIndex(index);
+        this.gridDataCopyBeforeInserting = angular.copy(this.ncLoginIdRelationGridData);
+        this.oldRecord = this.gridKey;
+        this.multiSelectFindForm = false;
+        angular.element("#loginIdQuery").modal("show")
+        openLoginIdFindForm(this, false);
+    }
+
+    openLoginIdFindFormToInsertMultiple() {
+        // angular.element('#locationQuery').modal('show');
+        this.multiSelectFindForm = true;
+        angular.element("#loginIdQuery").modal("show")
+        openLoginIdFindForm(this, true);
+    }
+
+    loginIdFindFormGridClickOK(data) {
+        angular.element('#loginIdQuery').modal('hide');
+        if( this.multiSelectFindForm ) {
+            //For multiple
+            if( data && data.length > 0) {
+                let newRows = [];
+                for(let i=0; i< data.length; i++) {
+                    let params = this.initDefaultRow();
+                    params.loginid = data[i].loginId;
+                    newRows.push(params);
+                }
+                this.relationNewRecord = true;
+                this.saveNcLoginIdRel(newRows);
+            }
+        } else {
+            //For Single
+            if( data && data[0] ) {
+                this.gridKey.loginid = data[0].loginId;
+                this.gridKey.businessUnit = this.userData.businessUnit;
+                this.relationDataEdited = true;
+                this.relationNewRecord = true;
+            }
+        }
+    }
+    
     saveRelation() {
         let data = [];
         let param = angular.copy(this.selectedRelation);
@@ -163,26 +211,32 @@ class NcLoginIdRelationController extends ApprovalGroupController {
     }
 
     rowCancelChanges() {
-        if (this.selectedRelation.gapprGroupsToLoginRelPk == 0) {
-            this.ncLoginIdRelationGridData.splice(this.selectedRelationIndex, 1);
-            if (this.ncLoginIdRelationGridData.length > 0) {
-                if (this.selectedRelationIndex == 0) {
-                    this.selectedRelation = this.ncLoginIdRelationGridData[this.selectedRelationIndex];
-                } else {
-                    this.selectedRelationIndex--;
-                    this.newRec = this.selectedRelationIndex;
-                    this.selectedRelation = this.ncLoginIdRelationGridData[this.selectedRelationIndex];
-                }
-                let dataGrid = getGridInstance(this.gridListContainer);
-                dataGrid.selectRows(this.selectedRelation, false);
-            }
-        } else {
-            this.selectedRelation = this.selectedRelationCopy;
-            this.ncLoginIdRelationGridData[this.selectedRelationIndex] = this.selectedRelationCopy;
-        }
-
+        this.loadNcLoginIdRelationGridData();
         this.relationDataEdited = false;
         this.relationNewRecord = false;
+    }
+
+    drilldownLoginId(index) {
+        let datagrid = getGridInstance(this.gridListContainer);
+        let key = datagrid.getKeyByRowIndex(index);
+        if (key) {
+            datagrid.byKey(key).then(data => {
+                this.viewInfoDrilldown(data.loginid, this.vari[0].LOGIN_ID, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+            });
+        }
+    }
+
+    viewInfoDrilldown ( value, caption, type ) {
+        //caption is the title for said drilldown
+        if ( !this.isNullOrEmpty( value ) && type != null ) {
+            let userData = this.dataService.getUser().getUserData();
+            let params = {
+                "drilldownValue": value,
+                "businessUnit":   userData.businessUnit,
+                "drilldownType":  type
+            };
+            showInfoDrilldown( this, caption, params );
+        }
     }
 
     getListGridConfigs() {
@@ -247,7 +301,7 @@ class NcLoginIdRelationController extends ApprovalGroupController {
             $log.info('onEditingStart', e);
             var index = self.ncLoginIdRelationGridData.indexOf(e.data);
             if (index != self.selectedRelationIndex) {
-                if(e.column.dataField == 'allowCreate' || e.column.dataField == 'allowEdit' || e.column.dataField == 'allowView' || e.column.dataField == 'allowClose'){
+                if(e.column.dataField == 'useAsPrimary' || e.column.dataField == 'useAsEscalation' || e.column.dataField == 'appliesToApprovals' ){
                     e.cancel = true;
                 }
                 if(self.relationDataEdited == true) {
@@ -259,10 +313,38 @@ class NcLoginIdRelationController extends ApprovalGroupController {
             // self.gridDataCopyBeforeInserting = angular.copy(self.ncLoginIdRelationGridData);
         };
 
+        let superCustomizeColumns = gridConfig.customizeColumns;
+        gridConfig.customizeColumns = (columns, refreshColumnOnly) => {
+            superCustomizeColumns(columns);
+            if (refreshColumnOnly) {
+                return;
+            }
+            $.each(columns, function (index, col) {
+                if (col.dataField === 'loginid') {
+                    col.cellTemplate = (container, options) => {
+                        if (options.data.loginid) {
+                            container.append(`${options.data.loginid} `);
+                        } else {
+                            container.append(`${""} `);
+                        }
+                        if (options.data.businessUnit == self.userData.businessUnit) {
+                            container.append(self.$compile(`<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownLoginId(${options.rowIndex})"></i><i class="fa fa-ellipsis-v pull-right" ng-click="vm.openLoginIdFindForm(${options.rowIndex})"></i>`)(self.scope));
+                        }
+                    };
+                    col.validationRules = [
+                        {
+                            type: "required",
+                            message: self.vari[0].ENTER_VALID_LOGIN_ID
+                        },
+                    ];
+                }
+            });
+        };
+
         gridConfig.onEditorPreparing = ( e ) => {
             $log.info( 'onEditorPreparing', e );
-            self.selectedRelationIndex = e.row.rowIndex;
-            self.selectedRow = self.ncLoginIdRelationGridData[self.selectedRelationIndex];
+            // self.selectedRelationIndex = e.row.rowIndex;
+            // self.selectedRow = self.ncLoginIdRelationGridData[self.selectedRelationIndex];
             // e.component.selectRowsByIndexes( this.selectedRelationIndex );
 
             if ( e.dataField == "loginid" ) {
@@ -272,52 +354,28 @@ class NcLoginIdRelationController extends ApprovalGroupController {
                     self.dataModified(true, true);
                 };
             }
-            if ( e.dataField == "allowCreate" ) {
+            if ( e.dataField == "useAsPrimary" ) {
                 e.editorOptions.onValueChanged = function ( args ) {
                     $log.info( 'onValueChanged', args );
-                    e.row.data.allowCreate = args.value == true ? 'T' : 'F';
+                    e.row.data.useAsPrimary = args.value == true ? 'T' : 'F';
                     self.dataModified(true, false);
                 };
             }
-            if ( e.dataField == "allowEdit" ) {
+            if ( e.dataField == "useAsEscalation" ) {
                 e.editorOptions.onValueChanged = function ( args ) {
                     $log.info( 'onValueChanged', args );
-                    e.row.data.allowEdit = args.value == true ? 'T' : 'F';
+                    e.row.data.useAsEscalation = args.value == true ? 'T' : 'F';
                     self.dataModified(true, false);
                 };
             }
-            if ( e.dataField == "allowView" ) {
+            if ( e.dataField == "appliesToApprovals" ) {
                 e.editorOptions.onValueChanged = function ( args ) {
                     $log.info( 'onValueChanged', args );
-                    e.row.data.allowView = args.value == true ? 'T' : 'F';
-                    self.dataModified(true, false);
-                };
-            }
-            if ( e.dataField == "allowClose" ) {
-                e.editorOptions.onValueChanged = function ( args ) {
-                    $log.info( 'onValueChanged', args );
-                    e.row.data.allowClose = args.value == true ? 'T' : 'F';
+                    e.row.data.appliesToApprovals = args.value == true ? 'T' : 'F';
                     self.dataModified(true, false);
                 };
             }
         };
-
-        // let superCustomizeColumns = gridConfig.customizeColumns;
-        // gridConfig.customizeColumns = (columns, refreshColumnOnly) => {
-        //     superCustomizeColumns(columns);
-        //     if (refreshColumnOnly) {
-        //         return;
-        //     }
-            // $.each( columns, function ( index, col ) {
-            //     if(col.dataField === 'loginid'){
-            //         col.lookup = {
-            //             "dataSource": self.loginidList,
-            //             "valueExpr": 'typeCode',
-            //             "displayExpr": 'typeCode'
-            //         };
-            //     }
-            // } );
-        // };
 
         return gridConfig;
     }
@@ -333,7 +391,8 @@ class NcLoginIdRelationController extends ApprovalGroupController {
         let params = {
             "relations": [],
             "approvalGroup": null,
-            "businessUnit": this.userData.businessUnit
+            "businessUnit": this.userData.businessUnit,
+            "appliesToModule": this.appliesToModule
         };
         for (var i = 0; i < data.length; i++) {
             if(data[i].loginid){
@@ -349,13 +408,9 @@ class NcLoginIdRelationController extends ApprovalGroupController {
                 }
                 if (!exists) {
                     let ncLoginIdRel = angular.copy(data[i]);
-                    ncLoginIdRel.gapprGroupsToLoginRelPk = this.oldRecord.gapprGroupsToLoginRelPk ? this.oldRecord.gapprGroupsToLoginRelPk : 0;
-                    ncLoginIdRel.whoModified = this.userData.loginId;
-                    ncLoginIdRel.dateModified = this.getCurrentDate();
                     params.relations.push(ncLoginIdRel);
-                    params.isDeleting = false;
                 } else {
-                    this.warningMessage = this.vari[0].DUPLICATE_NC_TYPE_REL_EXIST
+                    this.warningMessage = this.vari[0].DUPLICATE_LOGIN_ID_REL_EXIST
                     angular.element('#ncLoginIdRelationWarningModal').modal('show');
                     if (data[i].gapprGroupsToLoginRelPk == 0) {
                         this.setParamOnError();    
@@ -367,17 +422,27 @@ class NcLoginIdRelationController extends ApprovalGroupController {
                 params.approvalGroup = this.domain.currentSelectedRecord.approvalGroup;
 
             }else{
-                this.warningMessage = this.vari[0].ENTER_VALID_NC_TYPE;
+                this.warningMessage = this.vari[0].ENTER_VALID_LOGIN_ID;
                 angular.element('#ncLoginIdRelationWarningModal').modal('show');
                 exists = true;
                 this.setParamOnError();
             }
         }
         if (!exists) {
-            this.dataService.updateNcLoginIdRel(params).then(result => {
+            this.dataService.updateApprovalLoginIdRelation(params).then(result => {
                 if (result.data.message) {
-                    if (result.data.message == "ENTER_VALID_NC_TYPE") {
-                        this.warningMessage = this.vari[0].ENTER_VALID_NC_TYPE;
+                    if (result.data.message == "ENTER_VALID_LOGIN_ID") {
+                        this.warningMessage = this.vari[0].ENTER_VALID_LOGIN_ID;
+                        angular.element('#ncLoginIdRelationWarningModal').modal('show');
+                        if (this.oldRecord.gapprGroupsToLoginRelPk != 0) {
+                            this.loadNcLoginIdRelationGridData();
+                        }
+                    } else if(result.data.message == "LOGIN_ID_NOT_CONFIGURED") {
+                        let warningMessage = this.vari[0].LOGIN_ID_NOT_CONFIGURED;
+                        this.warningMessage = warningMessage.replace( "%1%", this.appliesToModule );
+                        for(let k = 0; k < result.data.invalidLoginIds.length; k++) {
+                            this.warningMessage = this.warningMessage.concat( "\n" + result.data.invalidLoginIds[k] );
+                        }
                         angular.element('#ncLoginIdRelationWarningModal').modal('show');
                         if (this.oldRecord.gapprGroupsToLoginRelPk != 0) {
                             this.loadNcLoginIdRelationGridData();
@@ -386,14 +451,13 @@ class NcLoginIdRelationController extends ApprovalGroupController {
                         this.warningMessage = result.data.message;
                         angular.element('#ncLoginIdRelationWarningModal').modal('show');
                     }
-
                 } else {
                     if (this.multiSelectFindForm) {
                         this.multiSelectFindForm = false;
                     }
                     this.relationDataEdited = false;
                     this.relationNewRecord = false;
-                    this.ncLoginIdRelationGridData = result.data.relations;
+                    this.ncLoginIdRelationGridData = this.getLoginIdRelationByModule(result.data.relations, this.appliesToModule);
                     this.gridDataCopyBeforeInserting = angular.copy(this.ncLoginIdRelationGridData)
                     getGridInstance(this.gridListContainer).refresh();
                 }

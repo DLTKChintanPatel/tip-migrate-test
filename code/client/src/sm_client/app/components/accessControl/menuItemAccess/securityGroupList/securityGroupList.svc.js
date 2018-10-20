@@ -1,9 +1,16 @@
-// LINT_TAG 1D3FA2A4341F06F6960010983EE086DDD2157130F148E34C505556603CA821B7
+// LINT_TAG 355333FF48B1831AC27645C838A7F9C3092C644E9286BA393F844D41061BC84
 'use strict';
 
 class SecurityGroupListService {
     constructor(dataService) {
         this.dataService = dataService;
+    }
+
+        // All the service functions for MenuItemAccess will go here.
+    getAllowedModules(params) {
+        return this.dataService
+            .getAllowedModules(params)
+            .then(result => result.data);
     }
 
     getListGridColumns(lang) {

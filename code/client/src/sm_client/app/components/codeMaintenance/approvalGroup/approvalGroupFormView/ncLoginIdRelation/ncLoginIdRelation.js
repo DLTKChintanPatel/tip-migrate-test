@@ -1,4 +1,4 @@
-// LINT_TAG E126972A709F7E3A6CF6FBCC3DAFAAFD3F2EA5DFECBFFAC7FF3AF319C7EC0A6E
+// LINT_TAG BED9288B8240CD683FD7011F4CEF51346C195C3F2E6FC0B814D87188C2493B6C
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -9,9 +9,11 @@ import * as dx from 'DevExpress';
 import Grid from './../../../../grid/grid';
 import ncLoginIdRelationComponent from './ncLoginIdRelation.component';
 import ncLoginIdRelationService from './ncLoginIdRelation.svc';
+import loginIdFindForm from '../../../../common/loginIdFindForm/loginIdFindForm';
+import infoDrilldownForm from '../../../../common/infoDrilldownForm/infoDrilldownForm';
 
 let ncLoginIdRelation = angular.module('ncLoginIdRelation', [
-	'ui.router','dx','ngSanitize','app.common', 'grid'
+	'ui.router','dx','ngSanitize','app.common', 'grid', 'loginidfindform', 'infodrilldownform'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

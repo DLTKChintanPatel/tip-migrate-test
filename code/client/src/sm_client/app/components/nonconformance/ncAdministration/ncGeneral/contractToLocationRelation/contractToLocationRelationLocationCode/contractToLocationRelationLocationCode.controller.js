@@ -1,4 +1,4 @@
-// LINT_TAG 1274D7BB6B69B3A59DC93F4854A9F02E94C1A5432BC333777601979052BFCA76
+// LINT_TAG 906BE481D70E04D80F4BF653FEA9E0C8A03AD7D5803E9598DEC1EEB5C9E6879C
 'use strict';
 import $log from 'hlog';
 import contractToLocationRelationController from '../contractToLocationRelation.controller';
@@ -119,7 +119,7 @@ class contractToLocationRelationLocationCodeController extends contractToLocatio
 
     deleteLocationCodeRelation() {
         this.warningMessage = this.vari[0].DELETE_REC_YES_NO;
-        angular.element('#yesNoLocationRelWarningModal').modal('show');
+        angular.element('#yesNoPartNumberRelWarningModal').modal('show');
     }
 
     modelClickYes() {
@@ -193,7 +193,7 @@ class contractToLocationRelationLocationCodeController extends contractToLocatio
     getListGridConfigs() {
         var self = this;
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = self.contractToLocationRelationLocationCodeService.getListGridColumns(this.vari[0], this.userData);
+        gridConfig.columns = self.contractToLocationRelationLocationCodeService.getListGridColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {

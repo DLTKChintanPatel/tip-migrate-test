@@ -1,4 +1,4 @@
-// LINT_TAG 666C75922A5A976A5B7D3205BBB44B43A9B78F75144FD1D215A3C14F43FC2BF0
+// LINT_TAG A8470758E495DD946D7B3035C1AA742537B06901CB3EB9792BB1DF401189ED4C
 'use strict';
 import $log from 'hlog';
 import CustomerMasterController from '../customerMaster.controller'
@@ -292,35 +292,35 @@ class CustomerMasterFormViewController extends CustomerMasterController {
         ]
         return columns;
     }
-
+    
     //navigation
     prevRecord() {
-        if (this.contactDataObj && this.contactDataObj.length > 1 && this.selectedContactIndex > 0) {
+        if (this.contactRecordsObj && this.contactRecordsObj.length > 1 && this.selectedContactIndex > 0) {
             this.selectedContactIndex--;
-            this.selectedContact = this.contactDataObj[this.selectedContactIndex];
+            this.selectedContact = this.contactRecordsObj[this.selectedContactIndex];
         }
     }
 
     nextRecord() {
-        if (this.contactDataObj && this.contactDataObj.length > 1 && this.selectedContactIndex < this.contactDataObj.length - 1) {
+        if (this.contactRecordsObj && this.contactRecordsObj.length > 1 && this.selectedContactIndex < this.contactRecordsObj.length - 1) {
             this.selectedContactIndex++;
-            this.selectedContact = this.contactDataObj[this.selectedContactIndex];
+            this.selectedContact = this.contactRecordsObj[this.selectedContactIndex];
         }
 
     }
 
     firstRecord() {
-        if (this.contactDataObj && this.contactDataObj.length > 1) {
+        if (this.contactRecordsObj && this.contactRecordsObj.length > 1) {
             this.selectedContactIndex = 0;
-            this.selectedContact = this.contactDataObj[this.selectedContactIndex];
+            this.selectedContact = this.contactRecordsObj[this.selectedContactIndex];
         }
 
     }
 
     lastRecord() {
-        if (this.contactDataObj && this.contactDataObj.length > 1) {
-            this.selectedContactIndex = this.contactDataObj.length - 1;
-            this.selectedContact = this.contactDataObj[this.selectedContactIndex];
+        if (this.contactRecordsObj && this.contactRecordsObj.length > 1) {
+            this.selectedContactIndex = this.contactRecordsObj.length - 1;
+            this.selectedContact = this.contactRecordsObj[this.selectedContactIndex];
         }
     }
 
@@ -342,8 +342,8 @@ class CustomerMasterFormViewController extends CustomerMasterController {
 
     allowNext() {
         let result = false;
-        if (this.contactDataObj) {
-            result = (this.selectedContactIndex < (this.contactDataObj.length - 1) ? true : false);
+        if (this.contactRecordsObj) {
+            result = (this.selectedContactIndex < (this.contactRecordsObj.length - 1) ? true : false);
             if (this.contactDataEdited == true) {
                 result = false;
             }
@@ -353,8 +353,8 @@ class CustomerMasterFormViewController extends CustomerMasterController {
 
     allowLast() {
         let result = false;
-        if (this.contactDataObj) {
-            result = (this.selectedContactIndex < (this.contactDataObj.length - 1) ? true : false);
+        if (this.contactRecordsObj) {
+            result = (this.selectedContactIndex < (this.contactRecordsObj.length - 1) ? true : false);
             if (this.contactDataEdited == true) {
                 result = false;
             }

@@ -1,4 +1,4 @@
-// LINT_TAG C08E4A9B2BA512295C1D91ACF90B040A03556AC3090F8A639D37D55BA466246D
+// LINT_TAG 22CEAABBD6914D5220FEE6E4C785908E4A284D4E2FE552AF816476F2FAAC7F6
 'use strict';
 import $log from 'hlog';
 
@@ -7,7 +7,7 @@ class contractToLocationRelationLocationCodeService {
         this.dataService = dataService;
     }
 
-    getListGridColumns ( lang, userData) {
+    getListGridColumns ( lang) {
         let columns = [
             {
                 "alignment":    'center',
