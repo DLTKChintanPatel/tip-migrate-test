@@ -1,4 +1,4 @@
-// LINT_TAG 9499FE27BF5ED3B89DD68167587D03D2113906D07FC4D7A4536DA8AF76923807
+// LINT_TAG CC690C6A5E24193BA69A61BF1E40D242F1CF71B4B5DA6634142675E5ADAB1C8A
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2914,6 +2914,12 @@ class AppController extends ComponentController {
                                         "name": lang.FACTORY_CODE,
                                         "url": "app.codemaintenance.factorycode.factorycodequery",
                                         "accessType": this.userData.menuAccessMap["NCfrmGFactoryCode188"] ? this.userData.menuAccessMap["NCfrmGFactoryCode188"].accessType : "N"
+                                    },
+                                    {
+                                        "isVisible": this.userCanViewPage('NCfrmGCommCode188'),
+                                        "name": lang.COMMODITY_CODE,
+                                        "url": "app.codemaintenance.commoditycode.commoditycodequery",
+                                        "accessType": this.userData.menuAccessMap["NCfrmGCommCode188"] ? this.userData.menuAccessMap["NCfrmGCommCode188"].accessType : "N"
                                     },
                                     {
                                         "isVisible": this.userCanViewPage('ACfrmGCustomer330'),

@@ -1,4 +1,4 @@
-// LINT_TAG FA24029965D8CDDBB059A53AC03C8F433FBE67A527FEA354C7DE6F846CEC60D4
+// LINT_TAG 4CA84B3399A0D966B45A49B3450FF1B981B84EA9944530B4AA9394F147B872B8
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4192,6 +4192,10 @@ class DataService {
         return this.doPut("ac/removeApprovalGroupRel", params);
     }
 
+    getApprGrpRelationOverview(params) {
+        return this.doPut("ac/getApprGrpRelationOverview", params);
+    }
+
     //Record Lock
     saveOrUpdateRecordLock(params) {
         return this.doPut("saveOrUpdateRecordLock", params);
@@ -4264,6 +4268,14 @@ class DataService {
 
     listFactoryCodes(params) {
         return this.doPut("cm/listFactoryCodes", params);
+    }
+
+    saveUpdateCommodityCode( params ){
+        return this.doPut( 'cm/updateSaveCommodityCode', params );
+    }
+
+    listCommodityCodes(params) {
+        return this.doPut("cm/listCommodityCodes", params);
     }
 
     getCustomerSiteContactData(params) {
