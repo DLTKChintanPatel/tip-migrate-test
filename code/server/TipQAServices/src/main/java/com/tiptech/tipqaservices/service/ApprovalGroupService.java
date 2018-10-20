@@ -1,4 +1,4 @@
-// LINT_TAG 8B9B6C02B7687BB88D9A4896DB55F5F773C444703E4DDA7F610D629D416C77F1
+// LINT_TAG 69481C268762983E3C8B53CC8E8F05796DFD0BAAECBEB3C53362D2F4FEA96F0D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -21,6 +21,7 @@ import com.tiptech.tipqadatamodel.domain.GSetup;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqaservices.dto.ApprGroupsListResponseDTO;
 import com.tiptech.tipqaservices.dto.ApprGroupsLoginRelationResponseDTO;
 import com.tiptech.tipqaservices.dto.ApprGroupsRelUpdateRequestDTO;
@@ -336,7 +337,7 @@ public class ApprovalGroupService {
             rstat = "A";
         }
 
-        List<GApprGroups> result = gApprovalGroupsDAO.getApprovalGroups(buList, req.getApprovalGroup(), req.getGroupName(), req.getForceLoginidUse(), req.getSendReminderEMail(), rstat);
+        List<GApprGroups> result = gApprovalGroupsDAO.getApprovalGroups(buList, req.getApprovalGroup(), req.getGroupName(), req.getForceLoginidUse(), req.getSendReminderEmail(), rstat);
 
         response.setGroupList(result);
 
@@ -361,28 +362,26 @@ public class ApprovalGroupService {
         List<String> buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
 
         boolean isNew = false;
-        GApprGroups group = gApprovalGroupsDAO.getGApprovalGroups(buList, req.getApprovalGroup());
-        if(group == null) {
+        GApprGroups group = gApprovalGroupsDAO.getGApprovalGroups(buList, req.getApprovalGroup(), null);
+        if (group == null) {
             group = new GApprGroups();
+            PropertyHelper.copyProperties(req, group);
             isNew = true;
+        } else {
+            group.setGroupName(req.getGroupName());
+            if(req.getForceLoginidUse() != null) {
+                group.setForceLoginidUse(req.getForceLoginidUse());
+            }
+            if(req.getSendReminderEmail() != null) {
+                group.setSendReminderEmail(req.getSendReminderEmail());
+            }
         }
 
-        if(req.getForceLoginidUse() == null && isNew) {
-            group.setForceLoginidUse("F");
-        } else if(req.getForceLoginidUse() != null) {
-            group.setForceLoginidUse(req.getForceLoginidUse());
-        }
-        if(req.getSendReminderEMail() == null && isNew) {
-            group.setSendReminderEmail("F");
-        } else if(req.getSendReminderEMail() != null) {
-            group.setSendReminderEmail(req.getSendReminderEMail());
-        }
-        if(req.getRStatus() == null && isNew) {
+        if(req.getRStatus() == null || isNew) {
             group.setRStatus("A");
         } else if(req.getRStatus() != null) {
             group.setRStatus(req.getRStatus());
         }
-        group.setGroupName(req.getGroupName());
 
         boolean res = gApprovalGroupsDAO.saveGAppGroups(group, isNew);
 
