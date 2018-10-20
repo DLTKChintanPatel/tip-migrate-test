@@ -1,4 +1,4 @@
-// LINT_TAG 5D523108EE04AC70E5492C10A164B155F3ADDD027D30C649037B01EDF18FB659
+// LINT_TAG AB2ECA029FB9A507D7E4AFFE3CF7C1758351E75513682EB16B4D9F47E00E828A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -19,6 +19,9 @@ import com.tiptech.tipqadatamodel.domain.SaveCodeMaintenanceWorkShiftRequestDTO;
 import com.tiptech.tipqadatamodel.domain.SaveCodeMaintenanceWorkShiftResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CauseCodeListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CodeMaintenanceDepartmentListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CommCodeListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.CommCodeUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CommCodeUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ComplaintCodeListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ComplaintCodeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ComplaintCodeUpdateRequestDTO;
@@ -51,6 +54,7 @@ import com.tiptech.tipqadatamodel.dto.GetWarehouseItemRelationListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetWarehouseItemRelationListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GetWarehouseListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetWarehouseListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.ListCommCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ListFactoryCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ProgramCodeListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ProgramCodeListResponseDTO;
@@ -139,6 +143,22 @@ public class CommonCodeMaintController {
         } catch (Exception e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
             response = new FactoryCodeListResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/cm/listCommodityCodes", method = RequestMethod.PUT)
+    public CommCodeListResponseDTO listCommodityCodes(@RequestBody ListCommCodeRequestDTO req) {
+        CommCodeListResponseDTO response = null;
+        try { 
+            if (req != null && req.validate()) {
+                response = commonCodeMaintService.listCommodityCodes(req);
+            }
+        } catch (Exception e) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new CommCodeListResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
@@ -523,6 +543,22 @@ public class CommonCodeMaintController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new FactoryCodeUpdateResponseDTO();
+            response.setMessage(e.getMessage());
+            return response;
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/cm/updateSaveCommodityCode", method = RequestMethod.PUT)
+    public CommCodeUpdateResponseDTO updateSaveCommodityCode(@RequestBody CommCodeUpdateRequestDTO request) {
+        CommCodeUpdateResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = commonCodeMaintService.updateSaveCommodityCode(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new CommCodeUpdateResponseDTO();
             response.setMessage(e.getMessage());
             return response;
         }

@@ -5772,3 +5772,6 @@ PURCHASE_ORDER = Purchase Order
 PURCHASE_SCHEDULE = Purchase Schedule
 SHIPMENTS = Shipments
 SHIPMENT_QTY = Shipment Quantity
+OPPORTUNITY_COUNT = Opportunity Count
+ENTER_COMMODITY_CODE = Please enter a Commodity Code before continuing
+OPPORTUNITY_COUNT_MUST_BE_A_NUMBER = Opportunity Count must be a number
