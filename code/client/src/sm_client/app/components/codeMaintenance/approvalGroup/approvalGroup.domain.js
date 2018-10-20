@@ -1,4 +1,4 @@
-// LINT_TAG FA01BD509955562C23A876F263B04DD1DF1E685FE0FC1AB6987DC1AF44E2DBA4
+// LINT_TAG 5AE3EF88F1889E6AA7B86423FE13AC4FC2D225641F93A8329D13B5C714A013E0
 'use strict';
 import $log from 'hlog';
 
@@ -9,6 +9,7 @@ class ApprovalGroupDomain {
         this.mapSource = [];
         this.memoMap = new Map();
         this.queryData = {};
+        this.active = true;
     }
 
     clearQueryData() {

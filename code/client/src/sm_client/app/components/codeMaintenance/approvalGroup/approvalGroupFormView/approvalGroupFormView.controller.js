@@ -1,4 +1,4 @@
-// LINT_TAG 340FD8B6612BA8A363383FE4DB549148EEED038D5E1D0AC4008D61E437C6EB16
+// LINT_TAG 3CC238358D343236D0AEBCD9930E165B655CB0F0E25E66FAE2AC210E23672C00
 'use strict';
 import $log from 'hlog';
 import ApprovalGroupController from './../approvalGroup.controller';
@@ -10,78 +10,115 @@ class ApprovalGroupFormViewController extends ApprovalGroupController {
         super('approvalGroupFormView', dataService, approvalgroupdomain, approvalGroupFormViewService, $state, $stateParams, $q, $scope, $timeout, $location);
         this.scope = $scope;
         this.location = $location;
-        this.$state = $state;
-        this.fromState = $stateParams.fromState;
+        this.redirectToState = $stateParams.redirectToState;
+        $log.info("redirectToState: ", this.redirectToState);
         this.approvalGroupFormViewService = approvalGroupFormViewService;
         this.parentScope = $scope.$parent.$parent.vm;
         this.approvalGroupService = approvalgroupservice;
         this.domain = approvalgroupdomain;
         super.activate();
-        this.loadData();
-        this.setUserAccess();
-        this.redirectToState = $stateParams.redirectToState;
+        
         let self = this;
         $scope.$on( 'LANGUAGE_READY', function ( event, arg ) {
             self.vari = self.dataService.returnLanguage();
         } );
         $scope.$on( 'RECORD_CHANGED', function ( event, arg ) {
             self.loadData();
+            self.setUserAccess();
         } );
         $scope.$on( 'SAVE_DATA', function ( event, arg ) {
-            // self.addCustomElement();
+            self.saveFormData();
             console.log('save: ' + 'approvalGroupFormView');
         } );
         $scope.$on( 'CANCEL_DATA', function ( event, arg ) {
-            // self.cancelChanges();
+            self.cancelChanges();
         } );
         $scope.$on( 'CREATE_RECORD', function ( event, arg ) {
-            // self.initNew();
+            self.initNew();
         } );
         $scope.$on( 'DELETE_RECORD', function ( event, arg ) {
             // self.deleteCustomElement();
         } );
 
+        if (this.redirectToState == 'new') {
+            this.initNew();
+        } else {
+            this.loadData();
+            this.setUserAccess();
+        }
     }
 
     setUserAccess() {
         this.screenIsViewOnly = false;
         if(this.segmentRecord && !angular.equals(this.segmentRecord, {})) {
             this.screenIsViewOnly = (this.userData.businessUnit != this.segmentRecord.businessUnit);
+            this.domain.createNewDisable = false;
+            this.domain.deleteDisable = this.screenIsViewOnly? true : false;
         } else {
+            // empty record
+            this.domain.deleteDisable = true;
+            if (isNew) {
+                this.screenIsViewOnly = false;
+                this.domain.createNewDisable = true;
+                
+            } else {
+                this.screenIsViewOnly = true;
+                this.domain.createNewDisable = false;
+            }
+        }
+        if (this.domain.viewOnly) {
             this.screenIsViewOnly = true;
         }
-        this.domain.createNewDisable = false;
-        this.domain.deleteDisable = this.screenIsViewOnly? true : false;
-        this.domain.saveDataDisable = true;
+        
     }
     
     loadData () {
+        $log.info("loadData");
         if (this.domain.currentSelectedRecord) {
             this.segmentRecord = angular.copy(this.domain.currentSelectedRecord);
         } else {
             this.segmentRecord = {};
         }
+        this.domain.saveDataDisable = true;
+        this.dataChanged = false;
     }
 
     initNew () {
-        // this.segmentRecord = {};
-        // this.segmentRecord.guiElementsPk = 0;
-        // this.segmentRecord.radioGroupOptions = "";
-        // this.segmentRecord.dropDownOptions = "";
-        // this.segmentRecord.mruCapable = "F";
-        // this.segmentRecord.appliesToOperation = "F";
-        // this.segmentRecord.appliesToNc = "F";
-        // this.segmentRecord.appliesToRi = "F";
-        // this.screenIsViewOnly = false;
+        $log.info("initNew");
+        this.segmentRecord = {};
+        this.segmentRecord.businessUnit = this.userData.businessUnit;
+        this.segmentRecord.forceLoginidUse = "F";
+        this.segmentRecord.sendReminderEmail = "F";
+        this.segmentRecord.rstatus = "A";
+
+        this.isNew = true;
+        this.setUserAccess();
+    }
+
+    saveFormData() {
+        if (!this.segmentRecord.approvalGroup) {
+        } else {
+            this.saveRecord(this.segmentRecord).then( () => {
+                this.loadData();
+                this.setUserAccess();
+            });
+            
+        }
     }
 
     dataModified() {
-        // this.domain.saveDataDisable = false;
+        this.dataChanged = true;
+        this.domain.saveDataDisable = false;
     }
 
     cancelChanges () {
-        // this.domain.saveDataDisable = true;
-        // this.loadData();
+        if (this.isNew) {
+            this.isNew = false;
+        }
+        this.loadData();
+        this.setUserAccess();
+        this.dataChanged = false;
+        this.domain.saveDataDisable = true;
     }
 
     cleanup ( eventType, event ) {

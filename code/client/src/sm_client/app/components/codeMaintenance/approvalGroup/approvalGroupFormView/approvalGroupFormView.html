@@ -1,32 +1,34 @@
 <div id="reporting" class=" white-bk" style="padding:20px">
     <div class="row">
-        <div class="col-md-4 col-sm-6">
+        <div class="col-md-8 col-sm-12">
             <div class="row">
-                <div class="col-md-8 col-sm-6">
-                    <div class="equal-margin">
-                        <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].APPROVAL_GROUP}}">{{vm.vari[0].APPROVAL_GROUP}}</label>
-                        <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.approvalGroup" maxlength="8">
-                    </div>
-                </div>
                 <div class="col-md-4 col-sm-6">
                     <div class="equal-margin">
-                        <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].BUSINESS_UNIT}}">{{vm.vari[0].BUSINESS_UNIT}}</label>
-                        <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.businessUnit" readonly>
+                        <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].APPROVAL_GROUP}}">{{vm.vari[0].APPROVAL_GROUP}}</label>
+                        <input type="text" class="form-control" ng-readonly="vm.screenIsViewOnly && !vm.isNew" ng-model="vm.segmentRecord.approvalGroup" maxlength="8" ng-change="vm.dataModified();">
                     </div>
                 </div>
-            </div>
-            <div class="equal-margin">
-                <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
-                <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.groupName" maxlength="40">
+                <div class="col-md-6 col-sm-6">
+                    <div class="equal-margin">
+                        <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
+                        <input type="text" class="form-control" ng-readonly="vm.screenIsViewOnly" ng-model="vm.segmentRecord.groupName" maxlength="40" ng-change="vm.dataModified();">
+                    </div>
+                </div>
+                <div class="col-md-2 col-sm-6">
+                    <div class="equal-margin">
+                        <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].BUSINESS_UNIT}}">{{vm.vari[0].BUSINESS_UNIT}}</label>
+                        <input type="text" class="form-control" ng-model="vm.segmentRecord.businessUnit" readonly>
+                    </div>
+                </div>
             </div>
         </div>
         <div class="col-md-12 col-sm-12">
             <div class="equal-margin">
-                <input type="checkbox" ng-model="vm.domain.currentSelectedRecord.forceLoginidUse" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified();">    
+                <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-model="vm.segmentRecord.forceLoginidUse" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified();">    
                 <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].FORCE_LOGIN_ID_FOR_APPROVAL_GROUP}}">{{vm.vari[0].FORCE_LOGIN_ID_FOR_APPROVAL_GROUP}}</label>
             </div>
             <div class="equal-margin">
-                <input type="checkbox" ng-model="vm.domain.currentSelectedRecord.sendReminderEmail" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified();">    
+                <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-model="vm.segmentRecord.sendReminderEmail" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified();">    
                 <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].SEND_REMINDER_TO_LAST_ACTION}}">{{vm.vari[0].SEND_REMINDER_TO_LAST_ACTION}}</label>
             </div>
         </div>
