@@ -1,4 +1,4 @@
-// LINT_TAG 303606C0AC2B4A184E9FEC3F06BEB083CE899110A5727D564E96BEA09E659C4E
+// LINT_TAG 438971939A09DE7F05843A364BFD9872C001C4E9E17DA1587406E6280784662D
 'use strict';
 import $log from 'hlog';
 import LoginIdController from '../loginId.controller';
@@ -124,10 +124,15 @@ class loginIdListController extends LoginIdController {
                     .done(function (items) {
                         $log.info('My filtered datasource', items);
                         self.domain.currentLoginIdGridResults = items;
-                        if(!self.domain.firstLoad){
-                            self.domain.currentRecordIndex = 0;
-                            self.setRecord(( self.domain.currentLoginIdGridResults[self.domain.currentRecordIndex]));
-                            self.changeSelectedRow();
+                        if(!self.domain.firstLoad) {
+                            const newCurrentRecordIndex = items.indexOf(self.domain.currentSelectedLoginIdRecord);
+                            if (newCurrentRecordIndex === -1) {
+                                self.domain.currentRecordIndex = 0;
+                                self.setRecord(( self.domain.currentLoginIdGridResults[self.domain.currentRecordIndex]));
+                                self.changeSelectedRow();
+                            } else {
+                                self.domain.currentRecordIndex = newCurrentRecordIndex;
+                            }
                         }
                         else{
                             self.domain.firstLoad = false;
@@ -142,13 +147,15 @@ class loginIdListController extends LoginIdController {
         }
 
         gridConfig.onRowClick = (e) => {
-            $log.info('onRowClick', e);
-            this.domain.currentSelectedLoginIdRecord = e.data
-            this.domain.currentRecordIndex = this.domain.currentLoginIdGridResults.indexOf(e.data);
-            this.domain.currentSelectedLoginIdDetail = {};
-            this.domain.loginIdCountryCodeGridData = [];
-            if (this.userCanViewPage('ACtsFormView319')) {
-                this.$state.go("app.accesscontrol.loginid.loginiddetails");
+            if (gridDoubleClick(e)) {
+                if (this.userCanViewPage('ACtsFormView319')) {
+                    this.$state.go("app.accesscontrol.loginid.loginiddetails");
+                }
+            } else {
+                this.domain.currentSelectedLoginIdRecord = e.data
+                this.domain.currentRecordIndex = this.domain.currentLoginIdGridResults.indexOf(e.data);
+                this.domain.currentSelectedLoginIdDetail = {};
+                this.domain.loginIdCountryCodeGridData = [];
             }
         }
 
