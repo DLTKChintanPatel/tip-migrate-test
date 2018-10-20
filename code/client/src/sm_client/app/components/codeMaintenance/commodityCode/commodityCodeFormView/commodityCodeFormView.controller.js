@@ -1,4 +1,4 @@
-// LINT_TAG 9A9F9CE961F6CAAB16CF741B4C6400FF335DC33C5343E0A69115636122725BCA
+// LINT_TAG 830E85CD02803ABAB0ADE88E105EA5239AEF5AEA8DA8E258AAE6B8A91772802D
 'use strict';
 import CommodityCodeController from '../commodityCode.controller'
 
@@ -33,12 +33,20 @@ class CommodityCodeFormViewController extends CommodityCodeController {
             self.record = angular.copy(self.domain.currentSelectedRecord);
         } );
         $scope.$on( 'SAVE_DATA', function ( ) {
-            if(self.record.commRefNum && self.record.commRefNum != ""){
-                self.saveData(self.record);
-            }else{
-                self.warningMessage = self.vari[0].ENTER_COMMODITY_CODE;
+            if (self.record.opportunityCount !== undefined && self.record.opportunityCount !== null) {
+                if (self.record.commRefNum && self.record.commRefNum != "") {
+                    self.saveData(self.record);
+                } else {
+                    self.warningMessage = self.vari[0].ENTER_COMMODITY_CODE;
+                    self.warningMessOkClickAction = () => {
+                        setTimeout(() => { $('#commRefNum').focus(); }, 500);
+                    };
+                    angular.element('#warningMessCommodityCodeFormView').modal('show');
+                }
+            } else {
+                self.warningMessage = self.vari[0].OPPORTUNITY_COUNT_MUST_BE_A_NUMBER;
                 self.warningMessOkClickAction = () => {
-                    setTimeout(() => { $('#commRefNum').focus(); }, 500);
+                    setTimeout(() => { $('#opportunityCount').focus(); }, 500);
                 };
                 angular.element('#warningMessCommodityCodeFormView').modal('show');
             }
