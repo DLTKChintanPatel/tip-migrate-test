@@ -1,4 +1,4 @@
-// LINT_TAG 5C4756FB63A0BEA8FBE090ADCBD222B392E3432099BE41DA30AA1A718E45360F
+// LINT_TAG 815E513B14C2D6FBDF8F061F99D64DA8388E406F4EED472D98EB6640BADD2300
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -665,7 +665,7 @@ class ncClosureController extends NonconformanceController {
         this.ncLineItemOrig = jQuery.extend( true, {}, this.ncLineItem );
         // this.formatDate();
         this.clsAttachSettings.attachmentGrp = this.ncLineItem.attachmentGrp;
-        this.loadMemoTextForLetter().then( () => {
+        this.loadMemoTextForLetter(this).then( () => {
             this.assignViewDataSources( this.generalView, this.standardView, this.NCDrawerView );
         });
     }
@@ -676,36 +676,34 @@ class ncClosureController extends NonconformanceController {
         }
     }
 
-    loadMemoTextForLetter () {
+    loadMemoTextForLetter (self) {
         let descriptionMemoReqDto = {
             "moduleType":   "NC",
             "rStatus":      "A",
-            "mtsn":         this.ncLineItem.closeMtsn,
-            "businessUnit": this.userData.businessUnit
+            "mtsn":         self.ncLineItem.closeMtsn,
+            "businessUnit": self.ncLineItem.businessUnit
         };
-        this.ncLineItem.clsCommentsText = "";
-
+        
+        let deferred = this.$q.defer();
         if ( descriptionMemoReqDto.mtsn != null && descriptionMemoReqDto.mtsn != 0 ) {
-            let clMemoText = this.domain.getMemoText( descriptionMemoReqDto.mtsn );
+            let clMemoText = self.domain.getMemoText( descriptionMemoReqDto.mtsn );
 
             if ( clMemoText ) {
-                this.ncLineItem.clsCommentsText = clMemoText;
+                self.ncLineItem.clsCommentsText = clMemoText;
+                deferred.resolve();
             } else {
-                return this.ncClosureService.getMemoText( descriptionMemoReqDto )
+                self.ncClosureService.getMemoText( descriptionMemoReqDto )
                     .then( data => {
-                        this.ncLineItem.clsCommentsText = data.text;
-                        this.domain.setMemoText( descriptionMemoReqDto.mtsn, data.text );
+                        self.ncLineItem.clsCommentsText = data.text;
+                        self.domain.setMemoText( descriptionMemoReqDto.mtsn, data.text );
+                        deferred.resolve();
                     } );
             }
+        } else {
+            self.ncLineItem.clsCommentsText = "";
+            deferred.resolve();
         }
-        let prom = this.$q((resolve,reject) => {
-            if (true) {
-                resolve();
-            } else {
-                reject();
-            }
-        });
-        return prom;
+        return deferred.promise;
     }
 
     saveClsCommentsAttachments ( attachmentGrp ) {
