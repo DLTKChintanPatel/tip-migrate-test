@@ -1,4 +1,4 @@
-// LINT_TAG FA24029965D8CDDBB059A53AC03C8F433FBE67A527FEA354C7DE6F846CEC60D4
+// LINT_TAG 4B035B62DB5F16CDABC889E151F11759E2C243B2EF68CC12DE8F2AB59DF39B4D
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4190,6 +4190,10 @@ class DataService {
 
     removeApprovalLoginIdRelation(params) {
         return this.doPut("ac/removeApprovalGroupRel", params);
+    }
+
+    getApprGrpRelationOverview(params) {
+        return this.doPut("ac/getApprGrpRelationOverview", params);
     }
 
     //Record Lock
