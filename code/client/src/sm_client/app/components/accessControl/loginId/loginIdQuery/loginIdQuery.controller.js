@@ -1,4 +1,4 @@
-// LINT_TAG 73F5C98ABDB562BB562879BEACD7D3C910106F4B6A0B497A4271F2A99E40BB27
+// LINT_TAG A0159084B753DB7E2FBB79D7EE30F9F1C8C150791B57A749A1FAF848ED6A0996
 'use strict';
 import $log from 'hlog';
 import LoginIdController from '../loginId.controller';
@@ -16,7 +16,7 @@ class LoginIdQueryController extends LoginIdController {
         this.location =  $location;
         this.fromState = $stateParams.fromState;
         if(!this.$state.previousState.name.includes("app.accesscontrol.loginid")) {
-            this.domain.clear();
+            this.initializeVariables();
         }
         if ( this.userData.menuAccessMap.ACfrmLoginIdSetup318.accessType == "V" ){
             this.domain.isScreenReadOnly = true;
@@ -49,8 +49,10 @@ class LoginIdQueryController extends LoginIdController {
     }
 
     initializeVariables() {
+        this.domain.clear();
         this.domain.loginIdQuery = {
-            activeRecords: true
+            activeRecords: true,
+            accesToBusinessUnit: this.userData.businessUnit
         };
     }
 
