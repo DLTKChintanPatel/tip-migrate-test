@@ -1,4 +1,4 @@
-// LINT_TAG 278B8F64C681BCE76C19CA13FBDF0773E4D246B7C9E609CA62DD260EF04C4095
+// LINT_TAG 94DC24D1C9628852DDCB8E38771F91B81AA7CA32978F71EB0B0D935E697211EE
 'use strict';
 import $log from 'hlog';
 import DepartmentController from '../department.controller'
@@ -8,7 +8,8 @@ import {
     getToolBarConfig,
     initGridStateStoring,
     activatePivotGrid,
-    updatePivotGridConfig
+    updatePivotGridConfig,
+    gridDoubleClick
 } from './../../../grid/grid.controller';
 
 class DepartmentListController extends DepartmentController {
@@ -31,6 +32,7 @@ class DepartmentListController extends DepartmentController {
         this.departmentListData = [];
 
         $scope.$on('DEPARTMENT_RECORD_CHANGED', function (event, arg) {
+            self.loadData();
             self.changeSelectedRow();
         });
         $scope.$on('DELETE_DEPARTMENT_RECORD', function (event, arg) {
@@ -106,9 +108,14 @@ class DepartmentListController extends DepartmentController {
                             $log.info('My filtered datasource', items);
                             self.domain.currentDepartmentGridResults = items;
                             if (!self.domain.firstLoad) {
-                                self.domain.currentRecordIndex = 0;
-                                self.setRecord(self.domain.currentDepartmentGridResults[self.domain.currentRecordIndex]);
-                                self.changeSelectedRow();
+                                const newCurrentRecordIndex = items.indexOf(self.domain.currentSelectedRecord);
+                                if (newCurrentRecordIndex === -1) {
+                                    self.domain.currentRecordIndex = 0;
+                                    self.setRecord(self.domain.currentDepartmentGridResults[self.domain.currentRecordIndex]);
+                                    self.changeSelectedRow();
+                                } else {
+                                    self.domain.currentRecordIndex = newCurrentRecordIndex;
+                                }
                             } else {
                                 self.domain.firstLoad = false;
                             }
@@ -120,12 +127,16 @@ class DepartmentListController extends DepartmentController {
         gridConfig.onToolbarPreparing = (e) => {
             getToolBarConfig(e, self, self.departmentGridContainer, self.departmentGenericName, self.gridConfigList, self.vari[0]);
         };
+
         gridConfig.onRowClick = (e) => {
-            this.domain.currentSelectedRecord = e.data
-            this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
-            this.changeSelectedRow();
-            this.$state.go('app.codemaintenance.department.departmentformview');
-        };
+            if (gridDoubleClick(e)) {
+                this.$state.go('app.codemaintenance.department.departmentformview');
+            } else {
+                this.domain.currentSelectedRecord = e.data
+                this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
+                this.changeSelectedRow();
+            }
+        }
 
         return gridConfig;
     }

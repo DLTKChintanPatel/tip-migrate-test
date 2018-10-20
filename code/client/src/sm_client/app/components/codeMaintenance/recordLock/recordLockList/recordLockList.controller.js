@@ -1,4 +1,4 @@
-// LINT_TAG 77C725A9A8E037C6EB316A7964817984E2CEB0333A2E62E810C5CA77E4C0C1
+// LINT_TAG 88E97BC397109ED8EBCACDD84D33F1B4B85B6BD9D9A429831E1F648E89A6F870
 'use strict';
 import $log from 'hlog';
 import RecordLockController from '../recordLock.controller'
@@ -8,7 +8,8 @@ import {
     getToolBarConfig,
     initGridStateStoring,
     activatePivotGrid,
-    updatePivotGridConfig
+    updatePivotGridConfig,
+    gridDoubleClick
 } from './../../../grid/grid.controller';
 
 class RecordLockListController extends RecordLockController {
@@ -102,9 +103,14 @@ class RecordLockListController extends RecordLockController {
                             $log.info('My filtered datasource', items);
                             self.domain.currentRecordLockGridResults = items;
                             if (!self.domain.firstLoad) {
-                                self.domain.currentRecordIndex = 0;
-                                self.setRecord(self.domain.currentRecordLockGridResults[self.domain.currentRecordIndex]);
-                                self.changeSelectedRow();
+                                const newCurrentRecordIndex = items.indexOf(self.domain.currentSelectedRecord);
+                                if (newCurrentRecordIndex === -1) {
+                                    self.domain.currentRecordIndex = 0;
+                                    self.setRecord(self.domain.currentRecordLockGridResults[self.domain.currentRecordIndex]);
+                                    self.changeSelectedRow();
+                                } else {
+                                    self.domain.currentRecordIndex = newCurrentRecordIndex;
+                                }
                             } else {
                                 self.domain.firstLoad = false;
                             }
@@ -119,11 +125,14 @@ class RecordLockListController extends RecordLockController {
         };
 
         gridConfig.onRowClick = (e) => {
-            this.domain.currentSelectedRecord = e.data
-            this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
-            this.changeSelectedRow();
-            this.$state.go('app.codemaintenance.recordlock.recordlockformview');
-        };
+            if (gridDoubleClick(e)) {
+                this.$state.go('app.codemaintenance.recordlock.recordlockformview');
+            } else {
+                this.domain.currentSelectedRecord = e.data
+                this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
+                this.changeSelectedRow();
+            }
+        }
 
         return gridConfig;
     }

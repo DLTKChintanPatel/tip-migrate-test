@@ -1,18 +1,24 @@
 <div class="white-bk">
     <div class="row margin-btn-rows">
-        <div class="col-md-7 col-sm-6">
+        <div class="col-md-4 col-sm-3">
             <h4>{{ vm.vari[0].APPROVAL_GROUP}}</h4>
+        </div>
+        <div class="col-sm-3">
+            <span ng-if="!vm.domain.viewOnly && vm.domain.currentSelectedRecord.rstatus == 'I'">
+                <button class="btn btn-primary btn-md" type="button" ng-click="vm.reactivate()">{{vm.vari[0].REACTIVATE}}</button>
+            </span>
         </div>
         <div class="col-md-5 col-sm-6">
             <button class="btn" title="Beginning" ng-disabled="!vm.allowPrev()" ng-click="vm.firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
             <button class="btn" title="Back" ng-disabled="!vm.allowPrev()" ng-click="vm.prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
             <button class="btn" title="Forward" ng-disabled="!vm.allowNext()" ng-click="vm.nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
             <button class="btn" title="End" ng-disabled="!vm.allowNext()" ng-click="vm.lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-            <button class="btn" title="New" ng-disabled="vm.domain.createNewDisable" ng-click="vm.createRecord()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-            <button class="btn" title="Delete" ng-disabled="vm.domain.deleteDisable" ng-click="vm.deleteRecord()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
-            <button class="btn" title="Save" ng-disabled="vm.domain.saveDataDisable" ng-click="vm.saveData()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-            <button class="btn" title="Cancel" ng-disabled="vm.domain.saveDataDisable" ng-click="vm.cancelData()"><i class="glyphicon glyphicon-remove noMargin"></i></button>                      
+            <button class="btn" title="New" ng-disabled="vm.domain.createNewDisable || vm.domain.viewOnly" ng-click="vm.createRecord()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+            <button class="btn" title="Delete" ng-disabled="vm.domain.deleteDisable || vm.domain.viewOnly" ng-click="vm.deleteRecord()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+            <button class="btn" title="Save" ng-disabled="vm.domain.saveDataDisable || vm.domain.viewOnly" ng-click="vm.saveData()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+            <button class="btn" title="Cancel" ng-disabled="vm.domain.saveDataDisable || vm.domain.viewOnly" ng-click="vm.cancelData()"><i class="glyphicon glyphicon-remove noMargin"></i></button>                      
         </div>
+        
     </div>
     <div class="row margin-btn-rows">
         <div class="col-md-5 col-sm-5">
@@ -58,5 +64,18 @@
             </li>
         </ul>
         <ui-view></ui-view>
+    </div>
+</div>
+
+<div class="modal fade" id="agWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div></button>
+            </div>
+        </div>
     </div>
 </div>

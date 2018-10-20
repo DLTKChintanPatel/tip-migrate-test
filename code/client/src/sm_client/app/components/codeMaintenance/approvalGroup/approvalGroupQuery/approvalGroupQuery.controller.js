@@ -1,4 +1,4 @@
-// LINT_TAG 187BB02935C21D410DED648768F7CDB1C93877677F3E8E569B66D3E279C4D2A9
+// LINT_TAG 523BF67EF3251369531D8EDA223DDFABBC85F56E19EFFF43BE1B75173DB06111
 'use strict';
 import $log from 'hlog';
 import ApprovalGroupController from './../approvalGroup.controller';
@@ -45,6 +45,7 @@ class ApprovalGroupQueryController extends ApprovalGroupController {
             "rstatus": this.domain.active == true ? "A" : "I"
         };
         this.approvalGroupQueryService.findApprovalGroup(params).then(data =>{
+            $log.info("findApprovalGroup: ", data);
             if(data.message){
                 this.warningMessage = this.getVariMessage(data.message);
                 angular.element("#warningModal").modal("show");
@@ -52,15 +53,14 @@ class ApprovalGroupQueryController extends ApprovalGroupController {
             else{
                 if(data.groupList){
                     this.domain.approvalGroupGridData = data.groupList
-                }
-                else{
+                } else{
                     this.domain.approvalGroupGridData = []
                 }
                 this.domain.firstLoad = true;
                 this.domain.currentSelectedRecord = {};
                 this.$state.go("app.approvalgroup.approvalgrouplist");
             }
-        })
+        });
     }
 
     clear(){

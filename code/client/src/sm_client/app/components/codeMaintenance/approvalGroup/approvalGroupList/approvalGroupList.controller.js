@@ -1,4 +1,4 @@
-// LINT_TAG 9BB22C7F610095CD256D4048D4E85AE7789691F68C70D23104FDA8DC16A7BE4A
+// LINT_TAG B69E6C1FB92C14CA498D869516B38BCDFA34D3BA06731885DB2FBB857C2B1D85
 'use strict';
 import $log from 'hlog';
 import ApprovalGroupController from './../approvalGroup.controller';
@@ -18,7 +18,7 @@ class ApprovalGroupListController extends ApprovalGroupController {
         this.approvalGroupListGridCanEdit = false;
         this.approvalGroupGridData =[]
         this.warningMessage = "";
-        this.domain.createNewDisable = true;
+        this.domain.createNewDisable = false;
         this.domain.deleteDisable = true;
         this.domain.saveDataDisable = true;
         this.loadData();
@@ -75,6 +75,7 @@ class ApprovalGroupListController extends ApprovalGroupController {
                     if(rowData){
                         this.domain.currentRecordIndex = 0;
                         this.domain.currentSelectedRecord = rowData;
+                        this.domain.deleteDisable = (this.domain.currentSelectedRecord.businessUnit != this.userData.businessUnit);
                     }
                 } else if ( lastSelectedRow ) {
                     this.changeSelectedRow();
@@ -119,6 +120,7 @@ class ApprovalGroupListController extends ApprovalGroupController {
     changeSelectedRow() {
         let dataGrid = getGridInstance(this.approvalGroupListGridContainer);
         dataGrid.selectRows(this.domain.currentSelectedRecord, false);
+        this.domain.deleteDisable = (this.domain.currentSelectedRecord.businessUnit != this.userData.businessUnit);
     }
 }
 

@@ -1,4 +1,4 @@
-// LINT_TAG 713CB16561E4613A6F541FD831411F729728A77E18F9CB545814FE50745FE24A
+// LINT_TAG 29688C05A646F1886F1B8016CF26BE58A6A9236728280F52805F25FD74FE1D3B
 'use strict';
 import $log from 'hlog';
 import TitleOccupationController from '../titleOccupation.controller';
@@ -122,26 +122,31 @@ class TitleOccupationListController extends TitleOccupationController {
                     this.changeSelectedRow();
                 }
 
-                // self.mapSource.filter(filter ? filter: null);
-                // self.mapSource.sort(sortOptions ? sortOptions:null);
+                self.mapSource.filter(filter ? filter: null);
+                self.mapSource.sort(sortOptions ? sortOptions:null);
 
-                // self.domain.currentTitleOccupationGridResults = self.mapSource.store()._array;
+                self.domain.currentTitleOccupationGridResults = self.mapSource.store()._array;
 
-                // if (filter || sortOptions){
-                //     self.mapSource.load()
-                //     .done(function (items) {
-                //         $log.info('My filtered datasource', items);
-                //         self.domain.currentTitleOccupationGridResults = items;
-                //         if(!self.domain.firstLoad){
-                //             self.domain.currentRecordIndex = 0;
-                //             self.setRecord(( self.domain.currentTitleOccupationGridResults[self.domain.currentRecordIndex]));
-                //             self.changeSelectedRow();
-                //         }
-                //         else{
-                //             self.domain.firstLoad = false;
-                //         }
-                //     });
-                // }
+                if (filter || sortOptions){
+                    self.mapSource.load()
+                    .done(function (items) {
+                        $log.info('My filtered datasource', items);
+                        self.domain.currentTitleOccupationGridResults = items;
+                        if(!self.domain.firstLoad){
+                            const newCurrentRecordIndex = items.indexOf(self.domain.currentSelectedTitleOccupationRecord);
+                            if (newCurrentRecordIndex === -1) {
+                                self.domain.currentRecordIndex = 0;
+                                self.setRecord(( self.domain.currentTitleOccupationGridResults[self.domain.currentRecordIndex]));
+                                self.changeSelectedRow();
+                            } else {
+                                self.domain.currentRecordIndex = newCurrentRecordIndex;
+                            }
+                        }
+                        else{
+                            self.domain.firstLoad = false;
+                        }
+                    });
+                }
             }
         }
 
@@ -150,11 +155,14 @@ class TitleOccupationListController extends TitleOccupationController {
 
         }
 
-        gridConfig.onRowClick = (e) => {
-            $log.info('onRowClick', e);
-            this.domain.currentSelectedTitleOccupationRecord = e.data
-            this.domain.currentRecordIndex = this.titleOccupationGridData.indexOf(e.data);
-            this.$state.go("app.codemaintenance.titleoccupation.titleoccupationdetails");
+        gridConfig['onRowClick'] = (e) => {
+            if (gridDoubleClick(e)) {
+                this.$state.go("app.codemaintenance.titleoccupation.titleoccupationdetails");
+            } else {
+                this.domain.currentSelectedTitleOccupationRecord = e.data
+                this.domain.currentRecordIndex = this.titleOccupationGridData.indexOf(e.data);
+                this.changeSelectedRow();
+            }
         }
 
         gridConfig.stateStoring = initGridStateStoring(self, self.titleOccupationListGridContainer, self.titleOccupationListGenericName);
@@ -228,7 +236,7 @@ class TitleOccupationListController extends TitleOccupationController {
         });
     }
 
-    
+
 
     cancelChanges() {
         if(this.domain.titleOccupationGridData) {
