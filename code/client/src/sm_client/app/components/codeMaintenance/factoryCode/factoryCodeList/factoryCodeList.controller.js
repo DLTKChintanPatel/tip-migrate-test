@@ -1,9 +1,9 @@
-// LINT_TAG 345903AF6CB04BE026C73E3BE1B864A7F65D2AF68F7D6775F8A8A9EC637EDC5E
+// LINT_TAG BDC8806D71CE8E0DD5769667C36AB62152434D60AD5F7B6FB8BFDE731412B199
 'use strict';
 import $log from 'hlog';
 import FactoryCodeController from '../factoryCode.controller'
 import GridController from './../../../grid/grid.controller';
-import { getGridInstance } from './../../../grid/grid.controller';
+import { getGridInstance, initGridStateStoring, getToolBarConfig } from './../../../grid/grid.controller';
 
 class FactoryCodeListController extends FactoryCodeController {
     constructor(factoryCodeListService, dataService, $state, factorycodedomain, $stateParams, $q, $scope, $location, $timeout, factorycodeservice) {
@@ -18,6 +18,7 @@ class FactoryCodeListController extends FactoryCodeController {
         this.domain = factorycodedomain;
 
         this.gridListContainer = 'gridListContainer';
+        this.gridListGenericName = 'factoryCodeGridList';
         this.gridListConfig = this.getListGridConfigs(this);
 
         let self = this;
@@ -72,6 +73,10 @@ class FactoryCodeListController extends FactoryCodeController {
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
             self.navToFormViewTab(); 
+        };
+        gridConfig.stateStoring = initGridStateStoring(self, self.gridListContainer, self.gridListGenericName);
+        gridConfig.onToolbarPreparing = (e) => {
+            getToolBarConfig(e, self, self.gridListContainer, self.gridListGenericName, self.gridConfigList, self.vari[0]);
         };
         return gridConfig;
     }

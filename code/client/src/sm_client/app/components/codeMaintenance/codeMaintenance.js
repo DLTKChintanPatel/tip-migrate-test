@@ -1,4 +1,4 @@
-// LINT_TAG 3B71A8A03750C6B0F36F2FAB4645ABCDC7F456CCFB65F82EA75478B80ABBF53E
+// LINT_TAG D86C25748E11D744AC0EAE6F95D5766CC48FA9CCFEAB57285B5B2C09C7AF09A0
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -38,6 +38,7 @@ import recordLock from './recordLock/recordLock';
 import customerMaster from './customerMaster/customerMaster';
 import warehouse from './warehouse/warehouse';
 import factoryCode from './factoryCode/factoryCode';
+import commodityCode from './commodityCode/commodityCode';
 import 'angular-ui-sortable';
 
 let codemaintenance = angular.module('app.codemaintenance', [
@@ -71,7 +72,8 @@ let codemaintenance = angular.module('app.codemaintenance', [
         countryCode.name,
         recordLock.name,
         warehouse.name,
-        factoryCode.name
+        factoryCode.name,
+        commodityCode.name
 ])
     .config(($stateProvider, $urlRouterProvider) => {
         $urlRouterProvider.otherwise('/');
