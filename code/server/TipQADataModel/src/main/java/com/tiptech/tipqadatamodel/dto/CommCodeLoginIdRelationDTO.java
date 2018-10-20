@@ -1,4 +1,4 @@
-// LINT_TAG 397E6878D219297933CE5094D5C6CE4C27A9CC068B91E95B9C330728962398F4
+// LINT_TAG 7EE537B9F63F73E89CE3E8890B020CAF9691DD95A4CD89815281C99ACD40C575
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -16,6 +16,7 @@ public class CommCodeLoginIdRelationDTO extends BaseDTO{
     private String firstName;
     private String lastName;
     private String phoneNumber;
+    private String departmentNumber;
     private String title;
     private String businessUnit;
 
@@ -57,6 +58,14 @@ public class CommCodeLoginIdRelationDTO extends BaseDTO{
 
     public void setPhoneNumber(String phoneNumber) {
         this.phoneNumber = phoneNumber;
+    }
+
+    public String getDepartmentNumber() {
+        return departmentNumber;
+    }
+
+    public void setDepartmentNumber(String departmentNumber) {
+        this.departmentNumber = departmentNumber;
     }
 
     public String getTitle() {
