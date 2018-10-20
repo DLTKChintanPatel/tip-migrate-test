@@ -1,4 +1,4 @@
-// LINT_TAG 127995A539F6FB632728047369D6244B6FCEF3CAF0254237D867B911E74A8E61
+// LINT_TAG 94DC24D1C9628852DDCB8E38771F91B81AA7CA32978F71EB0B0D935E697211EE
 'use strict';
 import $log from 'hlog';
 import DepartmentController from '../department.controller'
@@ -32,6 +32,7 @@ class DepartmentListController extends DepartmentController {
         this.departmentListData = [];
 
         $scope.$on('DEPARTMENT_RECORD_CHANGED', function (event, arg) {
+            self.loadData();
             self.changeSelectedRow();
         });
         $scope.$on('DELETE_DEPARTMENT_RECORD', function (event, arg) {
