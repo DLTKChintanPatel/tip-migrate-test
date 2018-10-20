@@ -1,4 +1,4 @@
-// LINT_TAG 7F8D39046A005CFEF6D554B3021F7C3CABF5D677B3439F581162AADE9C928077
+// LINT_TAG 6AB7B508F5D849EEF82A12FCCEA81D9CA07442F8D5720C38844B7B04F5FBA30
 'use strict';
 import template from './customerMasterPartNumber.html!text';
 import controller from './customerMasterPartNumber.controller';

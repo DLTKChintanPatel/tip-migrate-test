@@ -1,4 +1,4 @@
-// LINT_TAG D5D87EFB5BC307A35F8F5143217BAEA39E90523AC190CA18D7B4F19078CD139
+// LINT_TAG B5E506ACEECABF68D9FA5B9A83DB0599BEF590CDD98BEA01E3767320C1CABAF7
 'use strict';
 import $log from 'hlog';
 
@@ -561,12 +561,12 @@ class PurchasingDetailService {
         let columns = [
             {
                 alignment: 'center',
-                dataField: 'shipmentNum',
+                dataField: 'shipmentNumber',
                 caption: lang.SHIPMENT_NUMBER,
             },
             {
                 alignment: 'center',
-                dataField: 'shipmentQty',
+                dataField: 'shipmentQuantity',
                 caption: lang.SHIPMENT_QTY,
             },
             {
@@ -581,13 +581,8 @@ class PurchasingDetailService {
             },
             {
                 alignment: 'center',
-                dataField: 'dateOrgPromised',
+                dataField: 'dateOrigPromised',
                 caption: lang.DATE_ORIGINALLY_PROMISED,
-            },
-            {
-                alignment: 'center',
-                dataField: 'origBusinessUnit',
-                caption: lang.ORIGINATING_BUSINESS_UNIT,
             },
             {
                 alignment: 'center',
