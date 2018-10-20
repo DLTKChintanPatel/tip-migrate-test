@@ -1,8 +1,12 @@
-// LINT_TAG 2F8969D743EF0524930C4A68709096EEDD47C8337A7AB17DB5CDC7100D735D84
+// LINT_TAG BFB177B49476CBEF883065B7A3DD47AD98D42E81C814780015EBEBBDF81B8DCE
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.sql.Blob;
 import java.util.Date;
 
@@ -18,6 +22,8 @@ public class GBusinessUnit  implements java.io.Serializable {
      private String businessUnitDesc;
      private String administrator;
      private String revisedBy;
+    @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonSerialize(using=JsonDateSerializer.class)
      private Date dateRevised;
      private String businessName;
      private String businessAdd1;

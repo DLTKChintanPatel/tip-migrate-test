@@ -1,4 +1,4 @@
-// LINT_TAG 3B842653116FB45959504CBA75B759B2278AE6838794AE810745083F30A8C8E1
+// LINT_TAG 57D79DC1BAF96078081916471609D59CA554F256EB650C8916CD9B2448756299
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -10,12 +10,15 @@ import com.tiptech.tipqadatamodel.domain.AcIdSecgrpRel;
 import com.tiptech.tipqadatamodel.domain.AcIdsBum;
 import com.tiptech.tipqadatamodel.domain.AcIdsBumAudit;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
+import com.tiptech.tipqadatamodel.domain.SnSetup;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import java.math.BigDecimal;
 import java.sql.SQLException;
 import static java.util.Objects.isNull;
+import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
+import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
@@ -490,260 +493,235 @@ public class BusinessUnitHelperDAO {
     
     
     
-//    public void insertDeafultSnSetup(Session session, String businessUnit, String loginId) throws SQLException{
-//         StringBuilder sb = new StringBuilder(2000);
-//        sb.append(" INSERT INTO SN_SETUP (SNSETUP_SN, REVISION_DATE,  \n" +
-//            "      REVISED_BY, SN_VALIDATE, PN_VALIDATE, WO_VALIDATE,  \n" +
-//            "      DEFECT_VALIDATE, CNFG_U_SN_VALIDATE, CNFG_L_SN_VALIDATE,  \n" +
-//            "      R_NMBR_VALIDATE, COMPONENT_VALIDATE, SUPPLIER_VALIDATE,  \n" +
-//            "      CUST_SN_VALIDATE, SN_UNIQUE_OR_SN_PN,  \n" +
-//            "      CSN_UNIQ_OR_SN_PN, DFLT_WAVE_OP_CODE, DFLT_LABEL_OP_CODE,  \n" +
-//            "      DFLT_STOCK_OP_CODE, DFLT_SCRAP_OP_CODE, DFLT_RE_ASGN_OPCDE,  \n" +
-//            "      SKIP_DEFECT_NO_P_F, USING_NC_TRACE, UPDT_NXT_RTED_OPCD,  \n" +
-//            "      UPDT_QUE_TIME_HRS, UPDT_WO_STATUS, REQ_CNFM_DFCT_INFO,  \n" +
-//            "      SN_GTR_THAN_WO_QTY, EMPLOYEE_VALIDATE,  \n" +
-//            "      OPERATION_VALIDATE, ALLOW_DUP_LL,  \n" +
-//            "      SET_RETST_REINSPCT, ALW_RETST_REINSPCT, DFLT_ESS_OP_CODE,  \n" +
-//            "      CHECK_PART_REV, DFLT_UN_ASGN_OPCDE, USE_SN_FROM_RI,  \n" +
-//            "      LOCK_PART_REV, REV_FROM_BOM_RECV, BUSINESS_UNIT,  \n" +
-//            "      LOCK_UL_CONFG_CMNT, SUBST_PART_REV, USING_SPEC_INSTRUCTIONS,  \n" +
-//            "      INVOKE_TRACE_CONTROL, INVOKE_TRACE_CONTROL_DEVICE,  \n" +
-//            "      CLEAR_ALL_TI_FIELDS, COMMENTS_MTSN, ATTACHMENT_GRP,  \n" +
-//            "      RECEIVER_VALIDATE, DATE_CODE_VALIDATE, LOT_CODE_VALIDATE,  \n" +
-//            "      SUBST_PART_NUMBER, USE_OPERATION_TO_DEFECT_REL,  \n" +
-//            "      WORK_CENTER_VALIDATE, ALLOW_DATE_CODE_ENTRY,  \n" +
-//            "      DISABLE_COMP_DETAILS, SUPPRESS_NON_TRACE_ITEMS,  \n" +
-//            "      INCREMENT_BOM_REVISION_TRACE, UPDATE_BOM_FROM_ITEM_MASTER,  \n" +
-//            "      VALIDATE_CONFIG_AFTER_CHANGE, ALLOW_COMMENT_WITH_ZERO_DEFECT,  \n" +
-//            "      PROMPT_TEST_INSP_PRINT, HEAT_CODE_VALIDATE,  \n" +
-//            "      TRACE_CODE_VALIDATE, ACTIVATE_TRACE_ITEM_CONFIG,  \n" +
-//            "      ALLOW_MULTIPLE_TI_ENTRY, ENABLE_CONFIG_UPDATE,  \n" +
-//            "      USE_EFF_DATE_TO_CREATE_CONFIG,  \n" +
-//            "      USE_REFDESIG_COMP_FROM_BOM, LOWER_WORK_ORDER_VALIDATE,  \n" +
-//            "      DEFAULT_ALLOW_REV_DIFF_VALUE, SUBST_WORK_ORDER,  \n" +
-//            "      MOVE_OPCODE_AFTER_PART, UPDATE_OPCODE_IN_CONFIG_CHAIN,  \n" +
-//            "      FILTER_OPCODE_FIND_FORM, UPDATE_CONFIG_FROM_BOM,  \n" +
-//            "      AUTO_CREATE_CONFIGURATION, ALLOW_PHANTOM_SN_ASSIGN,  \n" +
-//            "      DEFAULT_OPCODE_CONFIG, ACTIVATE_REV_DIFF_CHECK,  \n" +
-//            "      IGNORE_TRACE_BY_UID, VALIDATE_LOWER_LEVEL_COMPLETE,  \n" +
-//            "      ENABLE_LOWER_QA_CONFIRM, USE_ALL_REVS_WHEN_USING_BOM,  \n" +
-//            "      USE_DEV_HIST_RECS_ONLY, GAGE_VALIDATE, TOOL_NUMBERS_ENTERED,  \n" +
-//            "      REQUIRE_GOTO_USES_SNPN, REMOVE_FAIL_CHAIN_CHILD_RECS,  \n" +
-//            "      LOCK_OPCODE_ON_FAIL_CHAIN, WARN_IF_RETEST_INSP,  \n" +
-//            "      LOWER_REV_FROM_BOM_RECV, FORCE_COMP_DETAILS_BY_DEFECT,  \n" +
-//            "      COMPONENT_SN_VALIDATE, COMPONENT_HEAT_VALIDATE,  \n" +
-//            "      COMPONENT_DATE_VALIDATE, COMPONENT_LOT_VALIDATE,  \n" +
-//            "      COMPONENT_TRACE_VALIDATE, COMPONENT_REF_DESIG_VALIDATE,  \n" +
-//            "      VALIDATE_PHANTOM_NEXT_ASSEMBLY,  \n" +
-//            "      SHOW_ALL_NC_VIEW_CONFIG, ALLOW_DEV_APPR_OPEN_NC,  \n" +
-//            "      ALLOW_SUPPRESS_EXT_PARTS, SHOW_ITEM_MASTER_PART_REV,  \n" +
-//            "      SHOW_INSPECTION_PART_REV, SHOW_WO_INFO_ON_INSPECTION,  \n" +
-//            "      USE_ALT_OP_DEVICE_APPROVAL, CONTRACT_VALIDATE,  \n" +
-//            "      LOCK_CONTRACT_FLD, PROJECT_VALIDATE, LOCK_PROJECT_FLD,  \n" +
-//            "      REQUIRE_STEP_ORDER, REQUIRE_STEP_ORDER_SUB,  \n" +
-//            "      TURN_OFF_PART_REV_SPEC_INST, SUBST_PART_REV_SPEC_INST  \n" +
-//            "      ) select  \n" +
-//            "      :SNSETUP_SN, :REVISION_DATE, :REVISED_BY, :SN_VALIDATE,  \n" +
-//            "      :PN_VALIDATE, :WO_VALIDATE, :DEFECT_VALIDATE,  \n" +
-//            "      :CNFG_U_SN_VALIDATE, :CNFG_L_SN_VALIDATE,  \n" +
-//            "      :R_NMBR_VALIDATE, :COMPONENT_VALIDATE, :SUPPLIER_VALIDATE,  \n" +
-//            "      :CUST_SN_VALIDATE, :SN_UNIQUE_OR_SN_PN,  \n" +
-//            "      :CSN_UNIQ_OR_SN_PN, :DFLT_WAVE_OP_CODE, :DFLT_LABEL_OP_CODE,  \n" +
-//            "      :DFLT_STOCK_OP_CODE, :DFLT_SCRAP_OP_CODE,  \n" +
-//            "      :DFLT_RE_ASGN_OPCDE, :SKIP_DEFECT_NO_P_F,  \n" +
-//            "      :USING_NC_TRACE, :UPDT_NXT_RTED_OPCD, :UPDT_QUE_TIME_HRS,  \n" +
-//            "      :UPDT_WO_STATUS, :REQ_CNFM_DFCT_INFO, :SN_GTR_THAN_WO_QTY,  \n" +
-//            "      :EMPLOYEE_VALIDATE,  \n" +
-//            "      :OPERATION_VALIDATE, :ALLOW_DUP_LL,  \n" +
-//            "      :SET_RETST_REINSPCT, :ALW_RETST_REINSPCT,  \n" +
-//            "      :DFLT_ESS_OP_CODE, :CHECK_PART_REV, :DFLT_UN_ASGN_OPCDE,  \n" +
-//            "      :USE_SN_FROM_RI, :LOCK_PART_REV, :REV_FROM_BOM_RECV,  \n" +
-//            "      :BUSINESS_UNIT, :LOCK_UL_CONFG_CMNT, :SUBST_PART_REV,  \n" +
-//            "      :USING_SPEC_INSTRUCTIONS, :INVOKE_TRACE_CONTROL,  \n" +
-//            "      :INVOKE_TRACE_CONTROL_DEVICE, :CLEAR_ALL_TI_FIELDS,  \n" +
-//            "      :COMMENTS_MTSN, :ATTACHMENT_GRP, :RECEIVER_VALIDATE,  \n" +
-//            "      :DATE_CODE_VALIDATE, :LOT_CODE_VALIDATE,  \n" +
-//            "      :SUBST_PART_NUMBER, :USE_OPERATION_TO_DEFECT_REL,  \n" +
-//            "      :WORK_CENTER_VALIDATE, :ALLOW_DATE_CODE_ENTRY,  \n" +
-//            "      :DISABLE_COMP_DETAILS, :SUPPRESS_NON_TRACE_ITEMS,  \n" +
-//            "      :INCREMENT_BOM_REVISION_TRACE, :UPDATE_BOM_FROM_ITEM_MASTER,  \n" +
-//            "      :VALIDATE_CONFIG_AFTER_CHANGE, :ALLOW_COMMENT_WITH_ZERO_DEFECT,  \n" +
-//            "      :PROMPT_TEST_INSP_PRINT, :HEAT_CODE_VALIDATE,  \n" +
-//            "      :TRACE_CODE_VALIDATE, :ACTIVATE_TRACE_ITEM_CONFIG,  \n" +
-//            "      :ALLOW_MULTIPLE_TI_ENTRY, :ENABLE_CONFIG_UPDATE,  \n" +
-//            "      :USE_EFF_DATE_TO_CREATE_CONFIG,  \n" +
-//            "      :USE_REFDESIG_COMP_FROM_BOM, :LOWER_WORK_ORDER_VALIDATE,  \n" +
-//            "      :DEFAULT_ALLOW_REV_DIFF_VALUE, :SUBST_WORK_ORDER,  \n" +
-//            "      :MOVE_OPCODE_AFTER_PART, :UPDATE_OPCODE_IN_CONFIG_CHAIN,  \n" +
-//            "      :FILTER_OPCODE_FIND_FORM, :UPDATE_CONFIG_FROM_BOM,  \n" +
-//            "      :AUTO_CREATE_CONFIGURATION, :ALLOW_PHANTOM_SN_ASSIGN,  \n" +
-//            "      :DEFAULT_OPCODE_CONFIG, :ACTIVATE_REV_DIFF_CHECK,  \n" +
-//            "      :IGNORE_TRACE_BY_UID, :VALIDATE_LOWER_LEVEL_COMPLETE,  \n" +
-//            "      :ENABLE_LOWER_QA_CONFIRM, :USE_ALL_REVS_WHEN_USING_BOM,  \n" +
-//            "      :USE_DEV_HIST_RECS_ONLY, :GAGE_VALIDATE,  \n" +
-//            "      :TOOL_NUMBERS_ENTERED, :REQUIRE_GOTO_USES_SNPN,  \n" +
-//            "      :REMOVE_FAIL_CHAIN_CHILD_RECS, :LOCK_OPCODE_ON_FAIL_CHAIN,  \n" +
-//            "      :WARN_IF_RETEST_INSP, :LOWER_REV_FROM_BOM_RECV,  \n" +
-//            "      :FORCE_COMP_DETAILS_BY_DEFECT, :COMPONENT_SN_VALIDATE,  \n" +
-//            "      :COMPONENT_HEAT_VALIDATE, :COMPONENT_DATE_VALIDATE,  \n" +
-//            "      :COMPONENT_LOT_VALIDATE, :COMPONENT_TRACE_VALIDATE,  \n" +
-//            "      :COMPONENT_REF_DESIG_VALIDATE, :VALIDATE_PHANTOM_NEXT_ASSEMBLY,  \n" +
-//            "      :SHOW_ALL_NC_VIEW_CONFIG,  \n" +
-//            "      :ALLOW_DEV_APPR_OPEN_NC, :ALLOW_SUPPRESS_EXT_PARTS,  \n" +
-//            "      :SHOW_ITEM_MASTER_PART_REV, :SHOW_INSPECTION_PART_REV,  \n" +
-//            "      :SHOW_WO_INFO_ON_INSPECTION, :USE_ALT_OP_DEVICE_APPROVAL,  \n" +
-//            "      :CONTRACT_VALIDATE, :LOCK_CONTRACT_FLD, :PROJECT_VALIDATE,  \n" +
-//            "      :LOCK_PROJECT_FLD, :REQUIRE_STEP_ORDER, :REQUIRE_STEP_ORDER_SUB,  \n" +
-//            "      :TURN_OFF_PART_REV_SPEC_INST, :SUBST_PART_REV_SPEC_INST  FromClause \n" +
-//            "       where not exists (select SNSETUP_SN from SN_SETUP where SNSETUP_SN = :SNSETUP_SN and BUSINESS_UNIT = :BUSINESS_UNIT)");
-//
-//        SQLQuery query = session.createSQLQuery(sb.toString());
-//        query.setParameter("RISETUP_SN", 1);
-//        query.setParameter("USING_NC_TRACE", "T");
-//        query.setParameter("DISP_RI_NC_BTH_HST", "B");
-//        query.setParameter("FIRST_RECEIPT", "F");
-//        query.setParameter("HOLD_OPEN_IN_MRB", "T");
-//        query.setParameter("REQ_RESULT_TEXT", "N");
-//        query.setParameter("REQ_PASS_FAIL", "M");
-//        query.setParameter("ALW_PF_ED_AFT_MEAS", "P");
-//        query.setParameter("SKIPACTIVE", "F");
-//        query.setParameter("COUNTRY", "USA");
-//        query.setParameter("DEF_UNITS", "EA");
-//        query.setParameter("FORCE_FI_IF_FIRST", "F");
-//        query.setParameter("SAMP_MTHD_DFLT", "%");
-//        query.setParameter("USE_DEF_IFNO_CRIT", "T");
-//        query.setParameter("REC_OR_PART_PRIOR", "R");
-//        query.setParameter("ALLOW_MOD_PART_REV", "F");
-//        query.setParameter("NO_CRIT_CMNT1", "Comment");
-//        query.setParameter("ALW_DT_ENT_ON_LOT", "F");
-//        query.setParameter("SKIP_CO_OF_ORIGIN", "F");
-//        query.setParameter("EDIT_EXPIR_DATE", "T");
-//        query.setParameter("PRMPT_BF_LBL_PRINT", "F");
-//        query.setParameter("DISP_LOT_NMBR_LABL", "F");
-//        query.setParameter("PRNT_NON_REQ_INSP", "F");
-//        query.setParameter("ACTIVATE_TIME_TRAC", "T");
-//        query.setParameter("REVISION_DATE", dateUtils.getCurrentDBDate());
-//        query.setParameter("REVISED_BY", "system");
-//        query.setParameter("PGRP_GRP_ORD", new Long(1));
-//        query.setParameter("COMM_GRP_ORD", new Long(1));
-//        query.setParameter("SPEC_GRP_ORD", new Long(1));
-//        query.setParameter("STATUS_REQUIRED", "T");
-//        query.setParameter("LOCATION_VALIDATE", "O");
-//        query.setParameter("MANUFACTR_VALIDATE", "O");
-//        query.setParameter("FACTORY_VALIDATE", "O");
-//        query.setParameter("GAGE_VALIDATE", "O");
-//        query.setParameter("FIRST_RCPT_KEY_REL", "S");
-//        query.setParameter("SKIP_LOT_KEY_REL", "S");
-//        query.setParameter("AUTO_SAMP_KEY_REL", "S");
-//        query.setParameter("DFLT_KEY_REL_VAL", "N/A");
-//        query.setParameter("SUBST_PART_REV", "N/A");
-//        query.setParameter("IGNORE_PART_REV", "F");
-//        query.setParameter("INSERT_AUTO_SAMP", "F");
-//        query.setParameter("INSP_TYPE_DFLT", "L");
-//        query.setParameter("LABEL_SN", 0);
-//        query.setParameter("LABEL_PROMPT", "F");
-//        query.setParameter("SKIP_LOT_REJECT", "F");
-//        query.setParameter("SKIP_LOT_SCRAP", "F");
-//        query.setParameter("SKIP_LOT_MRB", "F");
-//        query.setParameter("ACTIVATE_SRC_INSP", "F");
-//        query.setParameter("CHECK_PART_REV", "N");
-//        query.setParameter("AUTOFILL_RCVR_CRIT", "A");
-//        query.setParameter("APPLIES_TO_SI_LOC", "T");
-//        query.setParameter("APPLIES_TO_SI_MAN", "T");
-//        query.setParameter("APPLIES_TO_SI_FAC", "T");
-//        query.setParameter("BUSINESS_UNIT", businessUnit);
-//        query.setParameter("USE_SUP_OR_PN_CERT", "B");
-//        query.setParameter("Z14_STOP_SAMPLING", "T");
-//        query.setParameter("Z14_NUM_STOP_SAMP", 10);
-//        query.setParameter("Z14_INIT_SAMP_LVL", "Z14N");
-//        query.setParameter("PROJECT_VALIDATE", "O");
-//        query.setParameter("APPLIES_TO_SI_PROJ", "T");
-//        query.setParameter("LOCK_PROJECT_FLD", "F");
-//        query.setParameter("SUPPLIER_VALIDATE", "O");
-//        query.setParameter("APPLIES_TO_SI_SUP", "T");
-//        query.setParameter("IGNORE_CRIT_CERT", "T");
-//        query.setParameter("LOCKOUT_Z_CRIT_AQL", "T");
-//        query.setParameter("REQUIRE_SERIAL_MEASUREMENTS", "T");
-//        query.setParameter("INVOKE_TRACE_CONTROL", "p");
-//        query.setParameter("COMMENTS_MTSN", new Long(0));
-//        query.setParameter("ATTACHMENT_GRP", 0);
-//        query.setParameter("CHECK_DUP_PN_SN", "M");
-//        query.setParameter("FORCE_RI_MAINT_CMNTS", "T");
-//        query.setParameter("PO_NUMBER_VALIDATE", "O");
-//        query.setParameter("APPLIES_TO_SI_PO_NUMBER", "T");
-//        query.setParameter("LOCK_PO_FLD", "F");
-//        query.setParameter("LOCK_PO_LINE_FLD", "F");
-//        query.setParameter("PROGRAM_VALIDATE", "O");
-//        query.setParameter("APPLIES_TO_SI_PROGRAM", "T");
-//        query.setParameter("ACTIVATE_PLANNING_CHECK", "F");
-//        query.setParameter("ALLOW_ALL_NC_SAMP", "F");
-//        query.setParameter("DFLT_CRIT_STATUS", "COMP");
-//        query.setParameter("AUTOFILL_MAN_W_SUP", "F");
-//        query.setParameter("REQ_CRIT_APPROVAL", "F");
-//        query.setParameter("REQ_APPROVAL_DIFF", "F");
-//        query.setParameter("APPROVAL_GROUP", "");
-//        query.setParameter("USE_ITEM_MASTER_PART_GROUP", "T");
-//        query.setParameter("ALLOW_DEFECT_CODE", "T");
-//        query.setParameter("CRIT_INST_TO_NC", "T");
-//        query.setParameter("CRIT_INST_HEADER_TO_NC", "T");
-//        query.setParameter("CRIT_RMRK_TO_NC", "T");
-//        query.setParameter("CRIT_RMRK_HEADER_TO_NC", "T");
-//        query.setParameter("ALLOW_NC_WO_MRB", "F");
-//        query.setParameter("LOCK_SITE_CODE", "T");
-//        query.setParameter("REQ_PO_LINE_NUM_SI", "T");
-//        query.setParameter("CLAUSE_GRP_ORD", new Long(1));
-//        query.setParameter("ALLOW_AUTO_GEN_TRACE_CODE", "F");
-//        query.setParameter("REQ_INSPECTOR_ATTACH", "F");
-//        query.setParameter("ACTIVATE_FIRST_ARTICLE", "F");
-//        query.setParameter("FORCE_FI_IF_FIRST_ARTICLE", "F");
-//        query.setParameter("NOTIFY_FAI", "F");
-//        query.setParameter("ACTIVATE_FAI_RSLT", "F");
-//        query.setParameter("ACTIVATE_PURCH_DETAIL", "D");
-//        query.setParameter("ACTIVATE_PURCH_OUTBOUND", "F");
-//        query.setParameter("OUTBOUND_ARD_TYPE", "D");
-//        query.setParameter("PREVENT_COMPLETE_WO_NC", "T");
-//        query.setParameter("PAGE_HEADER_MTSN", new Long(0));
-//        query.setParameter("PAGE_FOOTER_MTSN", new Long(0));
-//        query.setParameter("ADD_PAGE_FOOTER", "F");
-//        query.setParameter("ADD_PAGE_HEADER", "F");
-//        query.setParameter("REQ_INSPECTOR_REMARKS", "N");
-//        query.setParameter("SKIP_CO_OF_MELT", "F");
-//        query.setParameter("COUNTRY_OF_MELT", "USA");
-//        query.setParameter("ALLOW_LBL_PRINTING_STARTED", "F");
-//        query.setParameter("PART_FAMILY_VALIDATE", "O");
-//        query.setParameter("USE_ITEM_MASTER_PART_FAMILY", "T");
-//        query.setParameter("APPLIES_TO_SI_PART_FAMILY", "F");
-//        query.setParameter("USE_PROJECT_TO_PROGRAM", "F");
-//        query.setParameter("ACTIVATE_SAMPLING_OVERRIDE", "F");
-//        query.setParameter("NUM_GOOD_RI_SAMP_OVERRIDE", 30);
-//        query.setParameter("NUM_BAD_RI_STOP_SAMP_OVERRIDE", 1);
-//        query.setParameter("NUM_NC_STOP_SAMP_OVERRIDE", 1);
-//        query.setParameter("LOCK_INSPECTION_REQUIRED", "F");
-//        query.setParameter("TRACE_CODE_METHOD", "L");
-//        query.setParameter("LAST_SHORT_VALUE_USED", "AAAAA");
-//        query.setParameter("TOOL_NUMBERS_ENTERED", "N");
-//        query.setParameter("REQ_ARD_OR_NC", "F");
-//        query.setParameter("LOCKOUT_Z_CRIT_INSP_LEVEL", "T");
-//        query.setParameter("CONTRACT_VALIDATE", "O");
-//        query.setParameter("COMM_CODE_VALIDATE", "O");
-//        query.setParameter("HOST_ORDER_NUM_VALIDATE", "O");
-//        query.setParameter("MAN_PROCESS_REF_VALIDATE", "O");
-//        query.setParameter("SUPPLIER_PART_NUM_VALIDATE", "O");
-//        query.setParameter("MAN_PART_NUM_VALIDATE", "O");
-//        query.setParameter("PO_INSP_REQUIRED_VALIDATE", "N");
-//        query.setParameter("WAREHOUSE_VALIDATE", "O");
-//        query.setParameter("PART_GROUP_VALIDATE", "O");
-//        query.setParameter("SALES_ORD_NUM_VALIDATE", "O");
-//        query.setParameter("SALES_ORD_LINE_NUM_VALIDATE", "O");
-//        query.setParameter("ENABLE_CONFIG_UPDATE", "F");
-//        query.setParameter("DEACTIVATE_FAI_FOR_COTS", "F");
-//        query.setParameter("USE_ITEM_MASTER_COMM_REF_NUM", "T");
-//        query.setParameter("FRC_DEFECT_CODE_FAIL_CRIT", "M");
-//        query.setParameter("ARD_NUM_AT_TRACE", "F");
-//        query.setParameter("LOCK_CONTRACT_FLD", "F");
-//        query.setParameter("APPLIES_TO_SI_CONTRACT", "T");
-//        query.executeUpdate();
-//    }
+    public void insertDeafultSnSetup(Session session, String businessUnit, String loginId) throws SQLException{
+        Criteria cr = session.createCriteria(SnSetup.class);
+        cr.add(Restrictions.eq("snsetupSn", 1));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        SnSetup record = (SnSetup)cr.uniqueResult();
+        if(isNull(record)){
+            StringBuilder sb = new StringBuilder(2000);
+            sb.append(" INSERT INTO SN_SETUP (SNSETUP_SN, REVISION_DATE,  \n" +
+                "      REVISED_BY, SN_VALIDATE, PN_VALIDATE, WO_VALIDATE,  \n" +
+                "      DEFECT_VALIDATE, CNFG_U_SN_VALIDATE, CNFG_L_SN_VALIDATE,  \n" +
+                "      R_NMBR_VALIDATE, COMPONENT_VALIDATE, SUPPLIER_VALIDATE,  \n" +
+                "      CUST_SN_VALIDATE, SN_UNIQUE_OR_SN_PN,  \n" +
+                "      CSN_UNIQ_OR_SN_PN, DFLT_WAVE_OP_CODE, DFLT_LABEL_OP_CODE,  \n" +
+                "      DFLT_STOCK_OP_CODE, DFLT_SCRAP_OP_CODE, DFLT_RE_ASGN_OPCDE,  \n" +
+                "      SKIP_DEFECT_NO_P_F, USING_NC_TRACE, UPDT_NXT_RTED_OPCD,  \n" +
+                "      UPDT_QUE_TIME_HRS, UPDT_WO_STATUS, REQ_CNFM_DFCT_INFO,  \n" +
+                "      SN_GTR_THAN_WO_QTY, EMPLOYEE_VALIDATE,  \n" +
+                "      OPERATION_VALIDATE, ALLOW_DUP_LL,  \n" +
+                "      SET_RETST_REINSPCT, ALW_RETST_REINSPCT, DFLT_ESS_OP_CODE,  \n" +
+                "      CHECK_PART_REV, DFLT_UN_ASGN_OPCDE, USE_SN_FROM_RI,  \n" +
+                "      LOCK_PART_REV, REV_FROM_BOM_RECV, BUSINESS_UNIT,  \n" +
+                "      LOCK_UL_CONFG_CMNT, SUBST_PART_REV, USING_SPEC_INSTRUCTIONS,  \n" +
+                "      INVOKE_TRACE_CONTROL, INVOKE_TRACE_CONTROL_DEVICE,  \n" +
+                "      CLEAR_ALL_TI_FIELDS, COMMENTS_MTSN, ATTACHMENT_GRP,  \n" +
+                "      RECEIVER_VALIDATE, DATE_CODE_VALIDATE, LOT_CODE_VALIDATE,  \n" +
+                "      SUBST_PART_NUMBER, USE_OPERATION_TO_DEFECT_REL,  \n" +
+                "      WORK_CENTER_VALIDATE, ALLOW_DATE_CODE_ENTRY,  \n" +
+                "      DISABLE_COMP_DETAILS, SUPPRESS_NON_TRACE_ITEMS,  \n" +
+                "      INCREMENT_BOM_REVISION_TRACE, UPDATE_BOM_FROM_ITEM_MASTER,  \n" +
+                "      VALIDATE_CONFIG_AFTER_CHANGE, ALLOW_COMMENT_WITH_ZERO_DEFECT,  \n" +
+                "      PROMPT_TEST_INSP_PRINT, HEAT_CODE_VALIDATE,  \n" +
+                "      TRACE_CODE_VALIDATE, ACTIVATE_TRACE_ITEM_CONFIG,  \n" +
+                "      ALLOW_MULTIPLE_TI_ENTRY, ENABLE_CONFIG_UPDATE,  \n" +
+                "      USE_EFF_DATE_TO_CREATE_CONFIG,  \n" +
+                "      USE_REFDESIG_COMP_FROM_BOM, LOWER_WORK_ORDER_VALIDATE,  \n" +
+                "      DEFAULT_ALLOW_REV_DIFF_VALUE, SUBST_WORK_ORDER,  \n" +
+                "      MOVE_OPCODE_AFTER_PART, UPDATE_OPCODE_IN_CONFIG_CHAIN,  \n" +
+                "      FILTER_OPCODE_FIND_FORM, UPDATE_CONFIG_FROM_BOM,  \n" +
+                "      AUTO_CREATE_CONFIGURATION, ALLOW_PHANTOM_SN_ASSIGN,  \n" +
+                "      DEFAULT_OPCODE_CONFIG, ACTIVATE_REV_DIFF_CHECK,  \n" +
+                "      IGNORE_TRACE_BY_UID, VALIDATE_LOWER_LEVEL_COMPLETE,  \n" +
+                "      ENABLE_LOWER_QA_CONFIRM, USE_ALL_REVS_WHEN_USING_BOM,  \n" +
+                "      USE_DEV_HIST_RECS_ONLY, GAGE_VALIDATE, TOOL_NUMBERS_ENTERED,  \n" +
+                "      REQUIRE_GOTO_USES_SNPN, REMOVE_FAIL_CHAIN_CHILD_RECS,  \n" +
+                "      LOCK_OPCODE_ON_FAIL_CHAIN, WARN_IF_RETEST_INSP,  \n" +
+                "      LOWER_REV_FROM_BOM_RECV, FORCE_COMP_DETAILS_BY_DEFECT,  \n" +
+                "      COMPONENT_SN_VALIDATE, COMPONENT_HEAT_VALIDATE,  \n" +
+                "      COMPONENT_DATE_VALIDATE, COMPONENT_LOT_VALIDATE,  \n" +
+                "      COMPONENT_TRACE_VALIDATE, COMPONENT_REF_DESIG_VALIDATE,  \n" +
+                "      VALIDATE_PHANTOM_NEXT_ASSEMBLY,  \n" +
+                "      SHOW_ALL_NC_VIEW_CONFIG, ALLOW_DEV_APPR_OPEN_NC,  \n" +
+                "      ALLOW_SUPPRESS_EXT_PARTS, SHOW_ITEM_MASTER_PART_REV,  \n" +
+                "      SHOW_INSPECTION_PART_REV, SHOW_WO_INFO_ON_INSPECTION,  \n" +
+                "      USE_ALT_OP_DEVICE_APPROVAL, CONTRACT_VALIDATE,  \n" +
+                "      LOCK_CONTRACT_FLD, PROJECT_VALIDATE, LOCK_PROJECT_FLD,  \n" +
+                "      REQUIRE_STEP_ORDER, REQUIRE_STEP_ORDER_SUB,  \n" +
+                "      TURN_OFF_PART_REV_SPEC_INST, SUBST_PART_REV_SPEC_INST  \n" +
+                "      ) values (  \n" +
+                "      :SNSETUP_SN, :REVISION_DATE, :REVISED_BY, :SN_VALIDATE,  \n" +
+                "      :PN_VALIDATE, :WO_VALIDATE, :DEFECT_VALIDATE,  \n" +
+                "      :CNFG_U_SN_VALIDATE, :CNFG_L_SN_VALIDATE,  \n" +
+                "      :R_NMBR_VALIDATE, :COMPONENT_VALIDATE, :SUPPLIER_VALIDATE,  \n" +
+                "      :CUST_SN_VALIDATE, :SN_UNIQUE_OR_SN_PN,  \n" +
+                "      :CSN_UNIQ_OR_SN_PN, :DFLT_WAVE_OP_CODE, :DFLT_LABEL_OP_CODE,  \n" +
+                "      :DFLT_STOCK_OP_CODE, :DFLT_SCRAP_OP_CODE,  \n" +
+                "      :DFLT_RE_ASGN_OPCDE, :SKIP_DEFECT_NO_P_F,  \n" +
+                "      :USING_NC_TRACE, :UPDT_NXT_RTED_OPCD, :UPDT_QUE_TIME_HRS,  \n" +
+                "      :UPDT_WO_STATUS, :REQ_CNFM_DFCT_INFO, :SN_GTR_THAN_WO_QTY,  \n" +
+                "      :EMPLOYEE_VALIDATE,  \n" +
+                "      :OPERATION_VALIDATE, :ALLOW_DUP_LL,  \n" +
+                "      :SET_RETST_REINSPCT, :ALW_RETST_REINSPCT,  \n" +
+                "      :DFLT_ESS_OP_CODE, :CHECK_PART_REV, :DFLT_UN_ASGN_OPCDE,  \n" +
+                "      :USE_SN_FROM_RI, :LOCK_PART_REV, :REV_FROM_BOM_RECV,  \n" +
+                "      :BUSINESS_UNIT, :LOCK_UL_CONFG_CMNT, :SUBST_PART_REV,  \n" +
+                "      :USING_SPEC_INSTRUCTIONS, :INVOKE_TRACE_CONTROL,  \n" +
+                "      :INVOKE_TRACE_CONTROL_DEVICE, :CLEAR_ALL_TI_FIELDS,  \n" +
+                "      :COMMENTS_MTSN, :ATTACHMENT_GRP, :RECEIVER_VALIDATE,  \n" +
+                "      :DATE_CODE_VALIDATE, :LOT_CODE_VALIDATE,  \n" +
+                "      :SUBST_PART_NUMBER, :USE_OPERATION_TO_DEFECT_REL,  \n" +
+                "      :WORK_CENTER_VALIDATE, :ALLOW_DATE_CODE_ENTRY,  \n" +
+                "      :DISABLE_COMP_DETAILS, :SUPPRESS_NON_TRACE_ITEMS,  \n" +
+                "      :INCREMENT_BOM_REVISION_TRACE, :UPDATE_BOM_FROM_ITEM_MASTER,  \n" +
+                "      :VALIDATE_CONFIG_AFTER_CHANGE, :ALLOW_COMMENT_WITH_ZERO_DEFECT,  \n" +
+                "      :PROMPT_TEST_INSP_PRINT, :HEAT_CODE_VALIDATE,  \n" +
+                "      :TRACE_CODE_VALIDATE, :ACTIVATE_TRACE_ITEM_CONFIG,  \n" +
+                "      :ALLOW_MULTIPLE_TI_ENTRY, :ENABLE_CONFIG_UPDATE,  \n" +
+                "      :USE_EFF_DATE_TO_CREATE_CONFIG,  \n" +
+                "      :USE_REFDESIG_COMP_FROM_BOM, :LOWER_WORK_ORDER_VALIDATE,  \n" +
+                "      :DEFAULT_ALLOW_REV_DIFF_VALUE, :SUBST_WORK_ORDER,  \n" +
+                "      :MOVE_OPCODE_AFTER_PART, :UPDATE_OPCODE_IN_CONFIG_CHAIN,  \n" +
+                "      :FILTER_OPCODE_FIND_FORM, :UPDATE_CONFIG_FROM_BOM,  \n" +
+                "      :AUTO_CREATE_CONFIGURATION, :ALLOW_PHANTOM_SN_ASSIGN,  \n" +
+                "      :DEFAULT_OPCODE_CONFIG, :ACTIVATE_REV_DIFF_CHECK,  \n" +
+                "      :IGNORE_TRACE_BY_UID, :VALIDATE_LOWER_LEVEL_COMPLETE,  \n" +
+                "      :ENABLE_LOWER_QA_CONFIRM, :USE_ALL_REVS_WHEN_USING_BOM,  \n" +
+                "      :USE_DEV_HIST_RECS_ONLY, :GAGE_VALIDATE,  \n" +
+                "      :TOOL_NUMBERS_ENTERED, :REQUIRE_GOTO_USES_SNPN,  \n" +
+                "      :REMOVE_FAIL_CHAIN_CHILD_RECS, :LOCK_OPCODE_ON_FAIL_CHAIN,  \n" +
+                "      :WARN_IF_RETEST_INSP, :LOWER_REV_FROM_BOM_RECV,  \n" +
+                "      :FORCE_COMP_DETAILS_BY_DEFECT, :COMPONENT_SN_VALIDATE,  \n" +
+                "      :COMPONENT_HEAT_VALIDATE, :COMPONENT_DATE_VALIDATE,  \n" +
+                "      :COMPONENT_LOT_VALIDATE, :COMPONENT_TRACE_VALIDATE,  \n" +
+                "      :COMPONENT_REF_DESIG_VALIDATE, :VALIDATE_PHANTOM_NEXT_ASSEMBLY,  \n" +
+                "      :SHOW_ALL_NC_VIEW_CONFIG,  \n" +
+                "      :ALLOW_DEV_APPR_OPEN_NC, :ALLOW_SUPPRESS_EXT_PARTS,  \n" +
+                "      :SHOW_ITEM_MASTER_PART_REV, :SHOW_INSPECTION_PART_REV,  \n" +
+                "      :SHOW_WO_INFO_ON_INSPECTION, :USE_ALT_OP_DEVICE_APPROVAL,  \n" +
+                "      :CONTRACT_VALIDATE, :LOCK_CONTRACT_FLD, :PROJECT_VALIDATE,  \n" +
+                "      :LOCK_PROJECT_FLD, :REQUIRE_STEP_ORDER, :REQUIRE_STEP_ORDER_SUB,  \n" +
+                "      :TURN_OFF_PART_REV_SPEC_INST, :SUBST_PART_REV_SPEC_INST) ");
+
+            SQLQuery query = session.createSQLQuery(sb.toString());
+            query.setParameter("SNSETUP_SN",1);
+            query.setParameter("REVISED_BY","system");
+            query.setParameter("REVISION_DATE",dateUtils.getCurrentDBDate());
+            query.setParameter("SN_VALIDATE","V");
+            query.setParameter("PN_VALIDATE","O");
+            query.setParameter("WO_VALIDATE","O");
+            query.setParameter("DEFECT_VALIDATE","O");
+            query.setParameter("CNFG_U_SN_VALIDATE","V");
+            query.setParameter("CNFG_L_SN_VALIDATE","V");
+            query.setParameter("R_NMBR_VALIDATE","M");
+            query.setParameter("COMPONENT_VALIDATE","O");
+            query.setParameter("SUPPLIER_VALIDATE","O");
+            query.setParameter("CUST_SN_VALIDATE","V");
+            query.setParameter("SN_UNIQUE_OR_SN_PN","P");
+            query.setParameter("CSN_UNIQ_OR_SN_PN","P");
+            query.setParameter("DFLT_WAVE_OP_CODE","WAVE");
+            query.setParameter("DFLT_LABEL_OP_CODE","ASSIGN");
+            query.setParameter("DFLT_STOCK_OP_CODE","STOCK");
+            query.setParameter("DFLT_SCRAP_OP_CODE","SCRAP");
+            query.setParameter("DFLT_RE_ASGN_OPCDE","REASSIGN");
+            query.setParameter("SKIP_DEFECT_NO_P_F","T"); 
+            query.setParameter("USING_NC_TRACE","T"); 
+            query.setParameter("UPDT_NXT_RTED_OPCD","T"); 
+            query.setParameter("UPDT_QUE_TIME_HRS","T"); 
+            query.setParameter("UPDT_WO_STATUS","T"); 
+            query.setParameter("REQ_CNFM_DFCT_INFO","T"); 
+            query.setParameter("SN_GTR_THAN_WO_QTY","P");
+            query.setParameter("EMPLOYEE_VALIDATE","O");
+            query.setParameter("OPERATION_VALIDATE","O");
+            query.setParameter("ALLOW_DUP_LL","F");
+            query.setParameter("SET_RETST_REINSPCT","T");
+            query.setParameter("ALW_RETST_REINSPCT","T");
+            query.setParameter("DFLT_ESS_OP_CODE","ESS");
+            query.setParameter("CHECK_PART_REV","F");
+            query.setParameter("DFLT_UN_ASGN_OPCDE","UNASSIGN");
+            query.setParameter("USE_SN_FROM_RI","T");
+            query.setParameter("LOCK_PART_REV","F");
+            query.setParameter("REV_FROM_BOM_RECV","R");
+            query.setParameter("BUSINESS_UNIT",businessUnit);
+            query.setParameter("LOCK_UL_CONFG_CMNT","F");
+            query.setParameter("SUBST_PART_REV","N/A");
+            query.setParameter("USING_SPEC_INSTRUCTIONS","T");
+            query.setParameter("INVOKE_TRACE_CONTROL","P");
+            query.setParameter("INVOKE_TRACE_CONTROL_DEVICE","T");
+            query.setParameter("CLEAR_ALL_TI_FIELDS","F");
+            query.setParameter("COMMENTS_MTSN", new Long(0));
+            query.setParameter("ATTACHMENT_GRP", 0);
+            query.setParameter("RECEIVER_VALIDATE","O");
+            query.setParameter("LOT_CODE_VALIDATE","O");
+            query.setParameter("DATE_CODE_VALIDATE","O");
+            query.setParameter("SUBST_PART_NUMBER","N/A");
+            query.setParameter("USE_OPERATION_TO_DEFECT_REL","F"); 
+            query.setParameter("WORK_CENTER_VALIDATE","O");
+            query.setParameter("ALLOW_DATE_CODE_ENTRY","T");
+            query.setParameter("DISABLE_COMP_DETAILS","F");
+            query.setParameter("SUPPRESS_NON_TRACE_ITEMS","T");
+            query.setParameter("INCREMENT_BOM_REVISION_TRACE","F");
+            query.setParameter("UPDATE_BOM_FROM_ITEM_MASTER","T");
+            query.setParameter("VALIDATE_CONFIG_AFTER_CHANGE","F");
+            query.setParameter("ALLOW_COMMENT_WITH_ZERO_DEFECT","T");
+            query.setParameter("PROMPT_TEST_INSP_PRINT","F");
+            query.setParameter("HEAT_CODE_VALIDATE","O");
+            query.setParameter("TRACE_CODE_VALIDATE","O");
+            query.setParameter("ACTIVATE_TRACE_ITEM_CONFIG","F");
+            query.setParameter("ALLOW_MULTIPLE_TI_ENTRY","F");
+            query.setParameter("ENABLE_CONFIG_UPDATE","T");
+            query.setParameter("USE_EFF_DATE_TO_CREATE_CONFIG","F");
+            query.setParameter("USE_REFDESIG_COMP_FROM_BOM","F");
+            query.setParameter("LOWER_WORK_ORDER_VALIDATE","O");
+            query.setParameter("DEFAULT_ALLOW_REV_DIFF_VALUE","F");
+            query.setParameter("SUBST_WORK_ORDER","N/A");
+            query.setParameter("MOVE_OPCODE_AFTER_PART","T");
+            query.setParameter("UPDATE_OPCODE_IN_CONFIG_CHAIN","T");
+            query.setParameter("FILTER_OPCODE_FIND_FORM","F");
+            query.setParameter("UPDATE_CONFIG_FROM_BOM","D");
+            query.setParameter("AUTO_CREATE_CONFIGURATION","T");
+            query.setParameter("ALLOW_PHANTOM_SN_ASSIGN","F");
+            query.setParameter("DEFAULT_OPCODE_CONFIG","ASBLT");
+            query.setParameter("ACTIVATE_REV_DIFF_CHECK","T");
+            query.setParameter("IGNORE_TRACE_BY_UID","T");
+            query.setParameter("VALIDATE_LOWER_LEVEL_COMPLETE","P");
+            query.setParameter("ENABLE_LOWER_QA_CONFIRM","F");
+            query.setParameter("USE_ALL_REVS_WHEN_USING_BOM","T");
+            query.setParameter("USE_DEV_HIST_RECS_ONLY","T");
+            query.setParameter("GAGE_VALIDATE","O");
+            query.setParameter("TOOL_NUMBERS_ENTERED","N");
+            query.setParameter("REQUIRE_GOTO_USES_SNPN","F");
+            query.setParameter("REMOVE_FAIL_CHAIN_CHILD_RECS","F");
+            query.setParameter("LOCK_OPCODE_ON_FAIL_CHAIN","F");
+            query.setParameter("WARN_IF_RETEST_INSP","T");
+            query.setParameter("LOWER_REV_FROM_BOM_RECV","T");
+            query.setParameter("FORCE_COMP_DETAILS_BY_DEFECT","F");
+            query.setParameter("COMPONENT_SN_VALIDATE","O");
+            query.setParameter("COMPONENT_HEAT_VALIDATE","O");
+            query.setParameter("COMPONENT_DATE_VALIDATE","O");
+            query.setParameter("COMPONENT_LOT_VALIDATE","O");
+            query.setParameter("COMPONENT_TRACE_VALIDATE","O");
+            query.setParameter("COMPONENT_REF_DESIG_VALIDATE","O");
+            query.setParameter("VALIDATE_PHANTOM_NEXT_ASSEMBLY","O");
+            query.setParameter("SHOW_ALL_NC_VIEW_CONFIG","T");
+            query.setParameter("ALLOW_DEV_APPR_OPEN_NC","M");
+            query.setParameter("ALLOW_SUPPRESS_EXT_PARTS","T");
+            query.setParameter("SHOW_ITEM_MASTER_PART_REV","F");
+            query.setParameter("SHOW_INSPECTION_PART_REV","T");
+            query.setParameter("SHOW_WO_INFO_ON_INSPECTION","F");
+            query.setParameter("USE_ALT_OP_DEVICE_APPROVAL","F"); 
+            query.setParameter("CONTRACT_VALIDATE","O");
+            query.setParameter("LOCK_CONTRACT_FLD","F");
+            query.setParameter("LOCK_PROJECT_FLD","F");
+            query.setParameter("PROJECT_VALIDATE","O");
+            query.setParameter("REQUIRE_STEP_ORDER","F");
+            query.setParameter("REQUIRE_STEP_ORDER_SUB","F");
+            query.setParameter("TURN_OFF_PART_REV_SPEC_INST","T");
+            query.setParameter("SUBST_PART_REV_SPEC_INST","N/A");
+            query.executeUpdate();
+        }
+    }
     
     
     public void insertDeafultSrSetup(Session session, String businessUnit, String loginId) throws SQLException{
@@ -852,4 +830,149 @@ public class BusinessUnitHelperDAO {
         query.setParameter("PO_NULL_DATE_ONTIME", "F");
         query.executeUpdate();
     }
+    
+    public void insertDeafultAmReports(Session session, String businessUnit, String loginId) throws SQLException{
+         StringBuilder sb = new StringBuilder(2000);
+        sb.append(" INSERT INTO AM_AUDIT_REPORT (AM_RPT_TYPE,   \n" +
+        "        BUSINESS_UNIT, AM_RPT_TYPE_ORDER, SHOW_SUPP_CONTACT,   \n" +
+        "        SHOW_INTRO_MTSN, INTRO_MTSN, SHOW_NC_LIST,   \n" +
+        "        SHOW_RECEIPT_HIST, SHOW_COMM_LIST, SHOW_PROCESS_LIST,    \n" +
+        "        SHOW_PARTGRP_LIST, SHOW_PARTNUM_LIST, SHOW_AUDIT_RESULT,    \n" +
+        "        SHOW_AUDIT_PROC, MONTHS_NC_HIST, MONTHS_RECPT_HIST,    \n" +
+        "        NC_STATUS_RATE, USE_NC_CCA_CODE, DFLT_LINES_HEADER,    \n" +
+        "        DFLT_LINES_BODY, DFLT_LINES_FOOTER, AM_RPT_INT_EXT,    \n" +
+        "        REPORT_STYLE, SHOW_ATTENTION, SHOW_REPORT_TITLE,   \n" +
+        "        CLOSE_MTSN, SHOW_CLOSE_MTSN, SHOW_AUTHOR,   \n" +
+        "        SHOW_AUTH_TITLE, ADD_PAGE_HEADER, ADD_PAGE_FOOTER,   \n" +
+        "        SHOW_IDENTIFICATION, REPORT_ID_TYPE, SHOW_PROJECT, SHOW_SCORING)   \n" +
+        "        values (:AM_RPT_TYPE, :BUSINESS_UNIT,    \n" +
+        "        :AM_RPT_TYPE_ORDER, :SHOW_SUPP_CONTACT, :SHOW_INTRO_MTSN,    \n" +
+        "        :INTRO_MTSN, :SHOW_NC_LIST, :SHOW_RECEIPT_HIST,    \n" +
+        "        :SHOW_COMM_LIST, :SHOW_PROCESS_LIST, :SHOW_PARTGRP_LIST,    \n" +
+        "        :SHOW_PARTNUM_LIST, :SHOW_AUDIT_RESULT, :SHOW_AUDIT_PROC,    \n" +
+        "        :MONTHS_NC_HIST, :MONTHS_RECPT_HIST, :NC_STATUS_RATE,    \n" +
+        "        :USE_NC_CCA_CODE, :DFLT_LINES_HEADER, :DFLT_LINES_BODY,    \n" +
+        "        :DFLT_LINES_FOOTER, :AM_RPT_INT_EXT, :REPORT_STYLE,    \n" +
+        "        :SHOW_ATTENTION, :SHOW_REPORT_TITLE, :CLOSE_MTSN,   \n" +
+        "        :SHOW_CLOSE_MTSN, :SHOW_AUTHOR, :SHOW_AUTH_TITLE, :ADD_PAGE_HEADER, :ADD_PAGE_FOOTER,   \n" +
+        "        :SHOW_IDENTIFICATION, :REPORT_ID_TYPE, :SHOW_PROJECT, :SHOW_SCORING) ");
+
+        SQLQuery query = session.createSQLQuery(sb.toString());
+        query.setParameter("AM_RPT_TYPE", "DEFAULT");
+        query.setParameter("BUSINESS_UNIT", businessUnit);
+        query.setParameter("AM_RPT_TYPE_ORDER", 1);
+        query.setParameter("SHOW_SUPP_CONTACT", "T");
+        query.setParameter("SHOW_INTRO_MTSN", "T");
+        query.setParameter("INTRO_MTSN", new Long(0));
+        query.setParameter("SHOW_NC_LIST", "T");
+        query.setParameter("SHOW_RECEIPT_HIST", "T");
+        query.setParameter("SHOW_COMM_LIST", "T");
+        query.setParameter("SHOW_PROCESS_LIST", "T");
+        query.setParameter("SHOW_PARTGRP_LIST", "T");
+        query.setParameter("SHOW_PARTNUM_LIST", "T");
+        query.setParameter("SHOW_AUDIT_RESULT", "T");
+        query.setParameter("SHOW_AUDIT_PROC", "T");
+        query.setParameter("MONTHS_NC_HIST", 6);
+        query.setParameter("MONTHS_RECPT_HIST", 6);
+        query.setParameter("NC_STATUS_RATE", "WCL");
+        query.setParameter("USE_NC_CCA_CODE", "T");
+        query.setParameter("DFLT_LINES_HEADER", new Long(7));
+        query.setParameter("DFLT_LINES_BODY", new Long(7));
+        query.setParameter("DFLT_LINES_FOOTER", new Long(7));
+        query.setParameter("AM_RPT_INT_EXT", "I");
+        query.setParameter("REPORT_STYLE", "N");
+        query.setParameter("SHOW_ATTENTION", "T");
+        query.setParameter("SHOW_REPORT_TITLE", "T");
+        query.setParameter("CLOSE_MTSN", new Long(0));
+        query.setParameter("SHOW_CLOSE_MTSN", "T");
+        query.setParameter("SHOW_AUTHOR", "T");
+        query.setParameter("SHOW_AUTH_TITLE", "T");
+        query.setParameter("ADD_PAGE_HEADER", "F");
+        query.setParameter("ADD_PAGE_FOOTER", "F");
+        query.setParameter("SHOW_IDENTIFICATION", "T");
+        query.setParameter("REPORT_ID_TYPE", "F");
+        query.setParameter("SHOW_PROJECT", "T");
+        query.setParameter("SHOW_SCORING", "T");
+        query.executeUpdate();
+    }
+    
+    public void insertDeafultCaReports(Session session, String businessUnit, String loginId) throws SQLException{
+         StringBuilder sb = new StringBuilder(2000);
+        sb.append(" INSERT INTO CA_PROCESS_REPORT (CA_RPT_TYPE,    \n" +
+                "        CA_RPT_TYPE_ORDER, SHOW_DISCREPANCY, SHOW_CAUSE_CA,    \n" +
+                "        SHOW_APPROVALS, SHOW_FOLLOWUP, SHOW_CLOSURE,    \n" +
+                "        SHOW_ACTION_HIST, SHOW_PART_COST, DFLT_LINES_HEADER,    \n" +
+                "        DFLT_LINES_BODY, DFLT_LINES_FOOTER, REPORT_STYLE,    \n" +
+                "        SHOW_ATTENTION, CA_RPT_INT_EXT,     SHOW_REPORT_TITLE, INTRO_MTSN,    \n" +
+                "        SHOW_INTRO_MTSN, CLOSE_MTSN, SHOW_CLOSE_MTSN,    \n" +
+                "        SHOW_AUTHOR, SHOW_AUTH_TILE,    \n" +
+                "        BUSINESS_UNIT, SHOW_BLANK_NEW, SHOW_BLANK_WCA,    \n" +
+                "        SHOW_BLANK_WA, SHOW_BLANK_WFL, SHOW_BLANK_WCL, CA_ENABLE_SUP_EMAIL_DEST, ADD_PAGE_HEADER, ADD_PAGE_FOOTER  \n" +
+                "        ) values (:CA_RPT_TYPE, :CA_RPT_TYPE_ORDER,    \n" +
+                "        :SHOW_DISCREPANCY, :SHOW_CAUSE_CA, :SHOW_APPROVALS,    \n" +
+                "        :SHOW_FOLLOWUP, :SHOW_CLOSURE, :SHOW_ACTION_HIST,    \n" +
+                "        :SHOW_PART_COST, :DFLT_LINES_HEADER, :DFLT_LINES_BODY,    \n" +
+                "        :DFLT_LINES_FOOTER, :REPORT_STYLE, :SHOW_ATTENTION,   \n" +
+                "        :CA_RPT_INT_EXT, :SHOW_REPORT_TITLE, :INTRO_MTSN,   \n" +
+                "        :SHOW_INTRO_MTSN, :CLOSE_MTSN, :SHOW_CLOSE_MTSN,   \n" +
+                "        :SHOW_AUTHOR, :SHOW_AUTH_TILE, :BUSINESS_UNIT,   \n" +
+                "        :SHOW_BLANK_NEW, :SHOW_BLANK_WCA, :SHOW_BLANK_WA,    \n" +
+                "        :SHOW_BLANK_WFL, :SHOW_BLANK_WCL, :CA_ENABLE_SUP_EMAIL_DEST, :ADD_PAGE_HEADER, :ADD_PAGE_FOOTER) ");
+
+        SQLQuery query = session.createSQLQuery(sb.toString());
+        query.setParameter("CA_RPT_TYPE", "DEFAULT");
+        query.setParameter("CA_RPT_TYPE_ORDER", 1);
+        query.setParameter("SHOW_DISCREPANCY", "T");
+        query.setParameter("SHOW_CAUSE_CA", "T");
+        query.setParameter("SHOW_APPROVALS", "T");
+        query.setParameter("SHOW_FOLLOWUP", "T");
+        query.setParameter("SHOW_CLOSURE", "T");
+        query.setParameter("SHOW_ACTION_HIST", "T");
+        query.setParameter("SHOW_PART_COST", "F");
+        query.setParameter("DFLT_LINES_HEADER", new Long(7));
+        query.setParameter("DFLT_LINES_BODY", new Long(7));
+        query.setParameter("DFLT_LINES_FOOTER", new Long(7));
+        query.setParameter("REPORT_STYLE", "N");
+        query.setParameter("SHOW_ATTENTION", "F");
+        query.setParameter("CA_RPT_INT_EXT", "I");
+        query.setParameter("SHOW_REPORT_TITLE", "F");
+        query.setParameter("INTRO_MTSN", new Long(0));
+        query.setParameter("SHOW_INTRO_MTSN", "F");
+        query.setParameter("CLOSE_MTSN", new Long(7));
+        query.setParameter("SHOW_CLOSE_MTSN", "F");
+        query.setParameter("SHOW_AUTHOR", "F");
+        query.setParameter("SHOW_AUTH_TILE", "F");
+        query.setParameter("BUSINESS_UNIT", businessUnit);
+        query.setParameter("SHOW_BLANK_NEW", "F");
+        query.setParameter("SHOW_BLANK_WCA", "F");
+        query.setParameter("SHOW_BLANK_WA", "F");
+        query.setParameter("SHOW_BLANK_WFL", "F");
+        query.setParameter("SHOW_BLANK_WCL", "F");
+        query.setParameter("CA_ENABLE_SUP_EMAIL_DEST", "F");
+        query.setParameter("ADD_PAGE_HEADER", "F");
+        query.setParameter("ADD_PAGE_FOOTER", "F");
+        query.executeUpdate();
+    }
+    
+        
+    public void insertDeafultCaLetters(Session session, String businessUnit, String loginId) throws SQLException{
+        StringBuilder sb = new StringBuilder(2000);
+        sb.append(" INSERT INTO CA_LETTER (CONFIG_NAME, INTRO_MTSN, CLOSE_MTSN, BUSINESS_UNIT)   \n" +
+                    "   values (:CONFIG_NAME, :INTRO_MTSN, :CLOSE_MTSN, :BUSINESS_UNIT) ");   
+
+        SQLQuery query = session.createSQLQuery(sb.toString());
+        query.setParameter("CONFIG_NAME", "LTRESPONSE");
+        query.setParameter("INTRO_MTSN", new Long(0));
+        query.setParameter("CLOSE_MTSN", new Long(0));
+        query.setParameter("BUSINESS_UNIT", businessUnit);
+        query.executeUpdate();
+        
+        query.setParameter("CONFIG_NAME", "DEFAULT");
+        query.setParameter("INTRO_MTSN", new Long(0));
+        query.setParameter("CLOSE_MTSN", new Long(0));
+        query.setParameter("BUSINESS_UNIT", businessUnit);
+        query.executeUpdate();
+    }
+    
+    
 }

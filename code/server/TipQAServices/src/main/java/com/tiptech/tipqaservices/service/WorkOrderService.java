@@ -1,4 +1,4 @@
-// LINT_TAG E2511FBF2DEE84D977B45256258C200CB0397C9B603AA28B6C67013E4BCF75DF
+// LINT_TAG D53E44854E3EBB4A0693E7AA5F6947B2199B42F792A4237D18AB23737BBED27E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -340,7 +340,7 @@ public class WorkOrderService {
         if ( request.isSpecificRoutingInit() ) {
             GItemMaster gItemMaster = itemDAO.getItemMaster(workOrderNew.getPartNumber(), businessUnits);
             //check Part number's Route code and  Routing Template Used or Work Order Template
-            if (!isNull(gItemMaster) && !isNull(gItemMaster.getRouteCodeSn())) {
+            if (!isNull(gItemMaster) && !StringHelper.isNullorEmpty(gItemMaster.getRouteCodeSn())) {
                 if (isNull(workOrderNew.getTemplateRouteCodeUsed()) && isNull(workOrderNew.getWoRoutingTemplate())) {
                     response.setMessage("WANT_TO_CREATE_WO_SPECIFIC_ROUTING_USING_ROUTE_CODE");
                     response.setRouteCodeSn(gItemMaster.getRouteCodeSn());

@@ -1,4 +1,4 @@
-// LINT_TAG AB2ECA029FB9A507D7E4AFFE3CF7C1758351E75513682EB16B4D9F47E00E828A
+// LINT_TAG 473B5A86817D57452051CA2C5CE597A9434D7929CF48BF56FD5A35C32EF5776D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -29,6 +29,8 @@ import com.tiptech.tipqadatamodel.dto.ComplaintCodeUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CorrectiveActionCodeUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CustomerMasterDeleteAddressRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CustomerMasterDeleteContactRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CustomerMasterDeletePartNumberRelRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CustomerMasterInactivateCustomerRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CustomerMasterQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CustomerMasterQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CustomerMasterSaveAddressRequestDTO;
@@ -36,6 +38,7 @@ import com.tiptech.tipqadatamodel.dto.CustomerMasterSaveAddressResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CustomerMasterSaveContactRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CustomerMasterSaveGeneralRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CustomerMasterSaveGeneralResponseDTO;
+import com.tiptech.tipqadatamodel.dto.CustomerMasterSavePartNumberRelRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CustomerSiteContactRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CustomerSiteContactResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CustomerSitesRequestDTO;
@@ -891,7 +894,7 @@ public class CommonCodeMaintController {
     }
     
     @RequestMapping(value = "/cm/saveUpdateCustomerContact", method = RequestMethod.PUT)
-    public CustomerSiteContactResponseDTO saveUpdateCustomerContact(@RequestBody CustomerMasterSaveContactRequestDTO request) {
+    public CustomerSiteContactResponseDTO saveUpdateCustomerContact(@RequestBody CustomerMasterSaveContactRequestDTO request) { 
         CustomerSiteContactResponseDTO response = null;
         try {
             response = commonCodeMaintService.saveUpdateCustomerContact(request);
@@ -903,4 +906,42 @@ public class CommonCodeMaintController {
         }
         return response;
     }
+    
+    @RequestMapping(value = "/cm/saveUpdateCustomerPartRel", method = RequestMethod.PUT)
+    public CustomerSitesResponseDTO saveUpdateCustomerPartRel(@RequestBody CustomerMasterSavePartNumberRelRequestDTO request) { 
+        CustomerSitesResponseDTO response = null;
+        try {
+            response = commonCodeMaintService.saveUpdateCustomerPartRel(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new CustomerSitesResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/cm/deleteCustomerPartRel", method = RequestMethod.PUT)
+    public CustomerSitesResponseDTO deleteCustomerPartRel(@RequestBody CustomerMasterDeletePartNumberRelRequestDTO request) { 
+        CustomerSitesResponseDTO response = null;
+        try {
+            response = commonCodeMaintService.deleteCustomerPartRel(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new CustomerSitesResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/cm/inactivateOrActiveCustomer", method = RequestMethod.PUT)
+    public void inactivateOrActiveCustomer(@RequestBody CustomerMasterInactivateCustomerRequestDTO request) {
+        try {
+            commonCodeMaintService.inactivateOrActiveCustomer(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+        }
+    }
+    
 }
