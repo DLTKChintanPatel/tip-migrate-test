@@ -1,4 +1,4 @@
-// LINT_TAG 69481C268762983E3C8B53CC8E8F05796DFD0BAAECBEB3C53362D2F4FEA96F0D
+// LINT_TAG 8058A1E917E1B04D993367F85CA8E6FD794F1EA04739F015E2331F2DCFCB62F5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -18,12 +18,14 @@ import com.tiptech.tipqadatamodel.domain.GApprGroups;
 import com.tiptech.tipqadatamodel.domain.GApprGroupsToLoginRel;
 import com.tiptech.tipqadatamodel.domain.GSecToApprGrp;
 import com.tiptech.tipqadatamodel.domain.GSetup;
+import com.tiptech.tipqadatamodel.dto.ApprGroupsOverviewDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqaservices.dto.ApprGroupsListResponseDTO;
 import com.tiptech.tipqaservices.dto.ApprGroupsLoginRelationResponseDTO;
+import com.tiptech.tipqaservices.dto.ApprGroupsOverviewResponseDTO;
 import com.tiptech.tipqaservices.dto.ApprGroupsRelUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.ApprGroupsRequestDTO;
 import com.tiptech.tipqaservices.dto.ResultDTO;
@@ -486,6 +488,15 @@ public class ApprovalGroupService {
         } else {
             response.setInvalidLoginIds(invalidLoginIds);
         }
+        return response;
+    }
+    
+    public ApprGroupsOverviewResponseDTO getApprGroupsOverview(ApprGroupsRequestDTO req) throws Throwable {
+        ApprGroupsOverviewResponseDTO response = new ApprGroupsOverviewResponseDTO();
+        
+        List<ApprGroupsOverviewDTO> res = gApprGroupsToLoginRelDAO.getApprGroupsOverview(req.getApprovalGroup(), req.getBusinessUnit());
+        response.setApprovalGroupRelOverview(res);
+        
         return response;
     }
 }

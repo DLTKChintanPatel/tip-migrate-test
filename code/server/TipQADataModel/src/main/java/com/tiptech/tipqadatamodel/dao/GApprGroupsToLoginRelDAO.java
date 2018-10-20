@@ -1,4 +1,4 @@
-// LINT_TAG 2E77B28DC789E8B5D54D3357DB51F444B6E70E8AA607885F925D6DFAFF9711C7
+// LINT_TAG 5F3208B287E8A979609E82FB79D13C135B52490E3616487A971512DCC7E411A0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,6 +7,7 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GApprGroupsToLoginRel;
+import com.tiptech.tipqadatamodel.dto.ApprGroupsOverviewDTO;
 import java.util.ArrayList;
 import java.util.List;
 import static java.util.Objects.isNull;
@@ -188,6 +189,89 @@ public class GApprGroupsToLoginRelDAO extends BaseDAO {
         int updateCnt = query.executeUpdate();
 
         return updateCnt;
+    }
+    
+    public List<ApprGroupsOverviewDTO> getApprGroupsOverview(String approvalGroup, String businessUnit) {
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append("SELECT A.LOGINID, \n");
+        sql.append("       A.FIRSTNAME, \n");
+        sql.append("       A.LASTNAME, \n");
+        sql.append("       A.PHONE, \n");
+        sql.append("       A.PHONE_EXTENSION, \n");
+        sql.append("       A.EMAIL, \n");
+        sql.append("       (SELECT PERSONNEL_TITLE \n");
+        sql.append("          FROM AC_IDS_bum \n");
+        sql.append("         WHERE LOGINID = A.LOGINID AND BUSINESS_UNIT = AR.BUSINESS_UNIT) \n");
+        sql.append("           AS PERSONNEL_TITLE, \n");
+        sql.append("       ('T')             AS SECURITY_GROUP_RELATION, \n");
+        sql.append("       ('F')             AS NCCA_APPROVAL_GROUP_RELATION, \n");
+        sql.append("       ('F')             AS APPLIES_TO_CA, \n");
+        sql.append("       ('F')             AS APPLIES_TO_NC, \n");
+        sql.append("       AR.SECURITY_GROUP AS SECURITY_GROUP, \n");
+        sql.append("       AR.BUSINESS_UNIT  AS ORIGINATIONBUSINESSUNIT \n");
+        sql.append("  FROM AC_IDS A, AC_ID_SECGRP_REL AR, G_SEC_TO_APPR_GRP G \n");
+        sql.append(" WHERE     AR.LOGINID = A.LOGINID \n");
+        sql.append("       AND AR.SECURITY_GROUP = G.SECURITY_GROUP \n");
+        sql.append("       AND AR.BUSINESS_UNIT = G.BUSINESS_UNIT \n");
+        sql.append("       AND G.APPROVAL_GROUP = :apprGroup \n");
+        sql.append("       AND A.R_STATUS = 'A' \n");
+        sql.append("       AND AR.BUSINESS_UNIT = :busUnit \n");
+        sql.append("UNION \n");
+        sql.append("SELECT A.LOGINID, \n");
+        sql.append("       A.FIRSTNAME, \n");
+        sql.append("       A.LASTNAME, \n");
+        sql.append("       A.PHONE, \n");
+        sql.append("       A.PHONE_EXTENSION, \n");
+        sql.append("       A.EMAIL, \n");
+        sql.append("       (SELECT PERSONNEL_TITLE \n");
+        sql.append("          FROM AC_IDS_bum \n");
+        sql.append("         WHERE LOGINID = A.LOGINID AND BUSINESS_UNIT = G.BUSINESS_UNIT) \n");
+        sql.append("           AS PERSONNEL_TITLE, \n");
+        sql.append("       ('F')           AS SECURITY_GROUP_RELATION, \n");
+        sql.append("       (CASE WHEN APPLIES_TO_MODULE IN ('NC', 'CA') THEN 'T' ELSE 'F' END) \n");
+        sql.append("           AS NCCA_APPROVAL_GROUP_RELATION, \n");
+        sql.append("       (CASE WHEN APPLIES_TO_MODULE = 'CA' THEN 'T' ELSE 'F' END) \n");
+        sql.append("           AS APPLIES_TO_CA, \n");
+        sql.append("       (CASE WHEN G.APPLIES_TO_MODULE = 'NC' THEN 'T' ELSE 'F' END) \n");
+        sql.append("           AS APPLIES_TO_NC, \n");
+        sql.append("       ('')            AS SECURITY_GROUP, \n");
+        sql.append("       G.Business_unit AS ORIGINATIONBUSINESSUNIT \n");
+        sql.append("  FROM AC_IDS A, G_APPR_GROUPS_TO_LOGIN_REL G \n");
+        sql.append(" WHERE     G.APPROVAL_GROUP = :apprGroup \n");
+        sql.append("       AND A.R_STATUS = 'A' \n");
+        sql.append("       AND G.BUSINESS_UNIT = :busUnit \n");
+        sql.append("       AND (A.LOGINID = G.LOGINID)");
+
+        logger.debug(sql.toString());
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("apprGroup", approvalGroup);
+        query.setParameter("busUnit", businessUnit);
+
+        List<Object[]> queryResponse = query.list();
+        List<ApprGroupsOverviewDTO> result = new ArrayList<>();
+        for(Object item[] : queryResponse) {
+            ApprGroupsOverviewDTO dto = new ApprGroupsOverviewDTO();
+
+            dto.setLoginid((String)item[0]);
+            dto.setFirstname((String)item[1]);
+            dto.setLastname((String)item[2]);
+            dto.setPhone((String)item[3]);
+            dto.setPhoneExtension((String)item[4]);
+            dto.setEmail((String)item[5]);
+            dto.setPersonnelTitle((String)item[6]);
+            dto.setSecurityGroupRelation((String)item[7]);
+            dto.setApprovalGroupRelation((String)item[8]);
+            dto.setAppliesToCa((String)item[9]);
+            dto.setAppliesToNc((String)item[10]);
+            dto.setSecurityGroup((String)item[11]);
+            dto.setBusinessUnit((String)item[12]);
+
+            result.add(dto);
+        }
+
+        return result;
     }
 
 }
