@@ -1,4 +1,4 @@
-// LINT_TAG EAE0BDE7110B72E84D54F32CCDCAF749953016906F4EC6CEA4996E779B299124
+// LINT_TAG 2B79364D2DFE449B592B478746434324272F999EB197514E93992CD914790F13
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -66,7 +66,6 @@ import com.tiptech.tipqaservices.dto.SecurityGroupAllBusinessUnitsRequestDTO;
 import com.tiptech.tipqaservices.dto.SecurityGroupAuditTrailResponseDTO;
 import com.tiptech.tipqaservices.dto.SuccessDTO;
 import java.sql.SQLException;
-import java.util.ArrayList;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.stereotype.Service;
@@ -252,8 +251,7 @@ public class AccessControlService {
     }
 
     private void getCurrentBusinessUnitDetails(CurrentBusinessUnitDTO currentBusinessUnitDTO) {
-        List<String> businessUnits = new ArrayList<>();
-        businessUnits.add(currentBusinessUnitDTO.getBusinessUnit());
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(currentBusinessUnitDTO.getBusinessUnit());
 
         if(!StringHelper.isNullorEmpty(currentBusinessUnitDTO.getPersonnelTitle())) {
             AcPersonnelTitle acPersonelTitle = accessControlDAO.getPersonnelTitle(currentBusinessUnitDTO.getPersonnelTitle(), businessUnits);
