@@ -1,4 +1,4 @@
-// LINT_TAG F7116F947EF1F1E13DBBF1869A544BEF3F0BA85F104C4059A2F414B021B35A5F
+// LINT_TAG D12EFDDD9FEF0E00159266D2B5D8D4ED9BE4A340F55C08FA2CDDAA70E25A47F5
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../components.controller';
@@ -325,6 +325,8 @@ class LoginIdController extends ComponentController {
                     }
                     if (self.domain.isCreatingNew) {
                         self.modifyPasswordOpen();
+                        self.domain.isCreatingNew = false;
+                        this.Scope.$broadcast("REFRESH_SECURITY_GROUP_DATA");
                     }
                     self.domain.addedCountryCodeList = [];
                     self.domain.deletedCountryCodeList = [];
