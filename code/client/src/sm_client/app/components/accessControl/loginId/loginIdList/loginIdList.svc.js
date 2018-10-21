@@ -1,4 +1,4 @@
-// LINT_TAG 227930E27E59F9EBB0FEDE04B01BAA4B136EE57BD2B30A58960B58CC6F4D2532
+// LINT_TAG DE9195AB4D29B26BB4E0D7B88C52CAC5D6BD08F31407DD6F8496C86C7BCDF291
 'use strict';
 
 class loginIdListService {
@@ -116,8 +116,12 @@ class loginIdListService {
                     let cellvalue = (data.printPartCost == 'T' || data.printPartCost == true)? true: false;
                     return cellvalue;
                 },
+            },
+            {
+                alignment: 'center',
+                dataField: 'rstatus',
+                caption: lang.STATUS
             }
-
         ];
         return columns;
     }
