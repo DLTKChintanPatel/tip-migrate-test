@@ -1,4 +1,4 @@
-// LINT_TAG 59C1AA9D7C003F3F45100DB630E3990E5178B198ED86A6C254DE2E13C944E86
+// LINT_TAG F42CFDD65063A9D9D96908D630DD73F0AB817A04985BF61A494D558E9E288D81
 'use strict';
 import $log from 'hlog';
 import LoginIdController from '../loginId.controller';
@@ -133,7 +133,7 @@ class LoginIdDetailsController extends LoginIdController {
         return gridConfig;
     }
 
-    parentModifyPasswordOpen(){
+    openModifyPassword(){
         this.parentScope.modifyPasswordOpen();
     }
 
