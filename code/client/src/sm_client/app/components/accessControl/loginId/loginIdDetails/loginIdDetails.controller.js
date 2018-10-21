@@ -1,4 +1,4 @@
-// LINT_TAG F42CFDD65063A9D9D96908D630DD73F0AB817A04985BF61A494D558E9E288D81
+// LINT_TAG A5EAD1F50A1EBF5D6B9A0D1FBDD5FDA70C1208233A75FDCE263FBD2FD817F659
 'use strict';
 import $log from 'hlog';
 import LoginIdController from '../loginId.controller';
@@ -18,7 +18,7 @@ class LoginIdDetailsController extends LoginIdController {
         this.loginIdCountryCodeListGenericName = this.enums.LOGIN_ID_COUNTRY_CODE_LIST_GENERIC_NAME;
         this.initAttachmentBars();
 
-        if (!this.domain.currentSelectedLoginIdDetail.loginid) {
+        if (!this.domain.currentSelectedLoginIdDetail.loginid || this.domain.currentSelectedLoginIdRecord.loginid != this.domain.currentSelectedLoginIdDetail.loginid) {
             this.loadLoginIdDetails();
         }
         this.refreshData()
@@ -26,6 +26,9 @@ class LoginIdDetailsController extends LoginIdController {
         this.loginIdCountryCodeGridCanEdit = !(self.domain.isScreenReadOnly);
 
         $scope.$on('CANCEL_EDIT_MODE', function (event, arg) {
+            if (!self.domain.currentSelectedLoginIdDetail.loginid || self.domain.currentSelectedLoginIdRecord.loginid != self.domain.currentSelectedLoginIdDetail.loginid) {
+                self.loadLoginIdDetails();
+            }
             self.refreshDigitalSignature(self);
         });
         $scope.$on('LOGIN_ID_RECORD_CHANGED', function (event, arg) {

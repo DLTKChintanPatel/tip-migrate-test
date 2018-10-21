@@ -1,4 +1,4 @@
-// LINT_TAG A0159084B753DB7E2FBB79D7EE30F9F1C8C150791B57A749A1FAF848ED6A0996
+// LINT_TAG 4FFC710526D394CD9750ACFB165F85ABD7761F6AE7F6AD7E561DB5E75ED9DD12
 'use strict';
 import $log from 'hlog';
 import LoginIdController from '../loginId.controller';
@@ -96,7 +96,11 @@ class LoginIdQueryController extends LoginIdController {
                 } else {
                     self.domain.loginIdGridData = [];
                 }
+
+                self.domain.showingInactiveRecords = !self.domain.loginIdQuery.activeRecords;
                 self.domain.currentSelectedLoginIdRecord = {};
+                self.domain.currentSelectedLoginIdDetail = {};
+                self.clearPreserveRecords.call(self);
                 self.domain.currentRecordIndex = 0;
                 self.$state.go("app.accesscontrol.loginid.loginidlist");
             }
