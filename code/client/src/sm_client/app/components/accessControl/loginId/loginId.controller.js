@@ -1,4 +1,4 @@
-// LINT_TAG 14AFD0B4E37DEA41131476DEC677B5A697227D87AE92BE860072324169463A4F
+// LINT_TAG A853E8D650B0B474C0F538A0075785544E34A74A995BA0A9B263ABE168807558
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../components.controller';
@@ -317,6 +317,9 @@ class LoginIdController extends ComponentController {
                     if(!self.domain.loginIdGridData.some(item => item.loginid === self.domain.currentSelectedLoginIdDetail.loginid)) {
                         self.insertNewLoginIdIntoList(self);
                     }
+                    if (self.domain.isCreatingNew) {
+                        self.modifyPasswordOpen();
+                    }
                     self.domain.addedCountryCodeList = [];
                     self.domain.deletedCountryCodeList = [];
                     self.domain.isEditMode = false;
@@ -502,6 +505,37 @@ class LoginIdController extends ComponentController {
             self.domain.currentBusinessUnitDetail.webAdministratorValue = self.domain.currentBusinessUnitDetail.webAdministrator == 'T' ? true : false;
             self.domain.currentBusinessUnitDetail.mdAccessValue = self.domain.currentBusinessUnitDetail.mdAccess == 'T' ? true : false;
         }
+    }
+
+    modifyPasswordOpen() {
+        this.modifyPassword = {
+            loginId: this.userData.loginId,
+            password: "",
+            newpassword: "",
+            confirmpassword: "",
+            chgPwNextLogin: false,
+            loginIdToChangePassword: this.domain.currentSelectedLoginIdDetail.loginid
+        }
+        angular.element("#modifyPassword").modal("show");
+    }
+
+    changePassword() {
+        let self = this;
+        this.modifyPassword.chgPwNextLogin = this.modifyPassword.chgPwNextLogin == true ? 'T' : 'F';
+        this.dataService.changeOtherPassword(this.modifyPassword).then(result => {
+            let message = result.data.message;
+            console.log(message);
+            if (message == "SUCCESS") {
+                angular.element('#modifyPassword').modal('hide');
+                angular.element('#successUpdate').modal('show');
+            } else {
+                if (message) {
+                    self.error = self.vari[0][message];
+                }
+                angular.element('#modifyPassword').modal('hide');
+                angular.element('#pwChangeFailed').modal('show');
+            }
+        });
     }
 
     checkShouldPreventStateChange () {

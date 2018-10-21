@@ -1,4 +1,4 @@
-// LINT_TAG EB48FE1D2D193859632EBEC56B0E3C63A03C9914535ACDD2B4A2D59868960D0B
+// LINT_TAG 59C1AA9D7C003F3F45100DB630E3990E5178B198ED86A6C254DE2E13C944E86
 'use strict';
 import $log from 'hlog';
 import LoginIdController from '../loginId.controller';
@@ -133,35 +133,8 @@ class LoginIdDetailsController extends LoginIdController {
         return gridConfig;
     }
 
-    modifyPasswordOpen() {
-        this.modifyPassword = {
-            loginId: this.userData.loginId,
-            password: "",
-            newpassword: "",
-            confirmpassword: "",
-            chgPwNextLogin: false,
-            loginIdToChangePassword: this.domain.currentSelectedLoginIdDetail.loginid
-        }
-        angular.element("#modifyPassword").modal("show");
-    }
-
-    changePassword() {
-        let self = this;
-        this.modifyPassword.chgPwNextLogin = this.modifyPassword.chgPwNextLogin == true ? 'T' : 'F';
-        this.dataService.changeOtherPassword(this.modifyPassword).then(result => {
-            let message = result.data.message;
-            console.log(message);
-            if (message == "SUCCESS") {
-                angular.element('#modifyPassword').modal('hide');
-                angular.element('#successUpdate').modal('show');
-            } else {
-                if (message) {
-                    self.error = self.vari[0][message];
-                }
-                angular.element('#modifyPassword').modal('hide');
-                angular.element('#pwChangeFailed').modal('show');
-            }
-        });
+    parentModifyPasswordOpen(){
+        this.parentScope.modifyPasswordOpen();
     }
 
     countryCodeAuditTrail() {
