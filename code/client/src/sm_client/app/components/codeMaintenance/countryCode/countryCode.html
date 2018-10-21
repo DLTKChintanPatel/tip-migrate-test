@@ -1,9 +1,9 @@
 <div class="white-bk">
     <div class="row margin-btn-rows">
-        <div class="col-md-4 col-sm-4">
-            <h4>{{ vm.vari[0].COUNTRY_CODE}}</h4>
+        <div class="col-md-8 col-sm-8 font-weight-bold">
+            <h5> <strong>{{ vm.vari[0].COUNTRY_CODE_MAINTENANCE_HEADER_LABEL ? vm.vari[0].COUNTRY_CODE_MAINTENANCE_HEADER_LABEL : COUNTRY_CODE_MAINTENANCE_HEADER_LABEL}}</strong></h5>
         </div>
-        <div class="col-md-8 col-sm-8">
+        <div class="col-md-4 col-sm-4">
             <div class="pull-right">
                 <button class="btn" title="Beginning" ng-disabled="!vm.domain.saveDataDisable" ng-click="vm.firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
                 <button class="btn" title="Back" ng-disabled="!vm.domain.saveDataDisable" ng-click="vm.prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
