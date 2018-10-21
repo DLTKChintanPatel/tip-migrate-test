@@ -1,4 +1,4 @@
-// LINT_TAG 3CD9D3A1387810372046C09BDF0E16B231274710C92754DBF8D8434A77EAA971
+// LINT_TAG F346DE6C42E9D7EFDC49E4C8509E3D3EA83FDFFBE367F9D659DEA1BBFB7EF094
 package com.tiptech.tipqadatamodel.dto;
 
 import java.util.Date;
@@ -26,6 +26,7 @@ public class LoginIdDTO {
     private String workShift;
     private String showPartCost;
     private String printPartCost;
+    private String RStatus;
     
     public LoginIdDTO(Object[] element) {
         this.acIdsPk = ((Number)element[0]).longValue();
@@ -52,6 +53,7 @@ public class LoginIdDTO {
         this.workShift = (String)element[18];
         this.showPartCost = (String)element[19];
         this.printPartCost = (String)element[20];
+        this.RStatus = (String)element[21];
     }
 
     public void setAcIdsPk(long acIdsPk) {
@@ -222,4 +224,11 @@ public class LoginIdDTO {
         this.printPartCost = printPartCost;
     }
 
+    public void setRStatus(String RStatus) {
+        this.RStatus = RStatus;
+    }
+
+    public String getRStatus() {
+        return RStatus;
+    }
 }
