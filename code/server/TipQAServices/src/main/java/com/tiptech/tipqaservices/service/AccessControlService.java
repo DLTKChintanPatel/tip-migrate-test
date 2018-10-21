@@ -1,4 +1,4 @@
-// LINT_TAG 2B79364D2DFE449B592B478746434324272F999EB197514E93992CD914790F13
+// LINT_TAG 9840EE6555818149C3C1E1EE1F656B403257F531698E41638B1636EF9A61D04B
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -305,7 +305,11 @@ public class AccessControlService {
                 AcIds existingAcIds = accessControlDAO.getLoginId(acIdsDTO.getLoginid(),acIdsDTO.getLoginidAlias());
                 if(!isNull(existingAcIds)) {
                     isValid = false;
-                    errorMessage = "DUPLICATE_LOGIN_ID_OR_LOGIN_ALIAS";
+                    if(existingAcIds.getRStatus().equals("A")) {
+                        errorMessage = "DUPLICATE_LOGIN_ID_OR_LOGIN_ALIAS";
+                    } else {
+                        errorMessage = "LOGIN_ID_REACTIVATE_CONFIRM";
+                    }
                     errorMessage += ":loginiddetails";
                 } else if(request.getSecurityGroups() == null || request.getSecurityGroups().size() == 0) {
                     isValid = false;
@@ -460,7 +464,7 @@ public class AccessControlService {
         return response;
     }
 
-    public LoginIdResponseDTO deleteLoginId(DeleteLoginIdRequestDTO request) throws SQLException {
+    public LoginIdResponseDTO activateOrDeleteLoginId(DeleteLoginIdRequestDTO request) throws SQLException {
         LoginIdResponseDTO response = new LoginIdResponseDTO();
         AcIds acIdsToDelete = accessControlDAO.getLoginId(request.getLoginid());
         if(acIdsToDelete != null) {
@@ -477,6 +481,16 @@ public class AccessControlService {
             AcIdsDTO acIdsDTO = new AcIdsDTO();
             PropertyHelper.copyProperties(acIdsToDelete, acIdsDTO, PropertyHelper.getNullPropertyNames(acIdsToDelete));
             response.setAcIds(acIdsDTO);
+            if(acIdsDTO.getRStatus().equals("A")) {
+                AcIdsBum acIdsBum = accessControlDAO.getAcIdsBumByLoginIdAndBusinessUnit(request.getLoginid(), userInfo.getBusinessUnit());
+                if(acIdsBum != null) {
+                    CurrentBusinessUnitDTO currentBusinessUnitDTO = new CurrentBusinessUnitDTO();
+                    PropertyHelper.copyProperties(acIdsBum, currentBusinessUnitDTO, PropertyHelper.getNullPropertyNames(acIdsBum));
+                    getCurrentBusinessUnitDetails(currentBusinessUnitDTO);
+                    response.setCurrentBusinessUnit(currentBusinessUnitDTO);
+                }
+                response.setCountryCodeList(accessControlDAO.getCountryCodeByLoginId(request.getLoginid()));
+            }
         }
 
         return response;
