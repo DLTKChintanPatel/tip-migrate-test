@@ -5782,3 +5782,4 @@ DUPLICATE_PART_NUMBER_REL_EXIST = A duplicate Part Number Record already exist. 
 ENTER_VALID_PART_NUMBER = Please enter a Valid Part Number
 SHIPMENT_QTY = Shipment Quantity
 UPDATE_FAILED = Update failed!ENTER_VALID_PART_NUMBER = Please enter a Valid Part Number
+COUNTRY_CODE_MAINTENANCE_HEADER_LABEL = The Country Code is not Business Unit Specific. All Country Codes can be used by all Business Units.
