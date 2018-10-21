@@ -1,4 +1,4 @@
-// LINT_TAG A853E8D650B0B474C0F538A0075785544E34A74A995BA0A9B263ABE168807558
+// LINT_TAG DD1D712999A087220FC46742CD4C8385B6B69FE0C8AF71523D8B497176DA149F
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../components.controller';
@@ -317,13 +317,9 @@ class LoginIdController extends ComponentController {
                     if(!self.domain.loginIdGridData.some(item => item.loginid === self.domain.currentSelectedLoginIdDetail.loginid)) {
                         self.insertNewLoginIdIntoList(self);
                     }
-                    if (self.domain.isCreatingNew) {
-                        self.modifyPasswordOpen();
-                    }
                     self.domain.addedCountryCodeList = [];
                     self.domain.deletedCountryCodeList = [];
                     self.domain.isEditMode = false;
-                    self.domain.isCreatingNew = false;
                     self.domain.loginIdDataModified = false;
                     self.domain.currentBusinessUnitDataModified = false;
                     self.domain.countryCodeDataModified = false;

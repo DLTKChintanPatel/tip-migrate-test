@@ -1,4 +1,4 @@
-// LINT_TAG 8EBF2719096C2CA5F8D6E278154DE7CF05FA1ECF6ABFF804BFB609DEE733BAA8
+// LINT_TAG C5B8A85BCFB33953C7A409EE045922AC89AAB0D791B14C8D91A3ECABC9133D4D
 'use strict';
 import $log from 'hlog';
 import LoginIdController from '../loginId.controller';
@@ -57,6 +57,12 @@ class securityGroupListController extends LoginIdController {
             self.cancelChanges();
         });
 
+        $scope.$on('REFRESH_SECURITY_GROUP_DATA', () => {
+            this.unChangedSecurityGroupList = [];
+            this.deletedSecurityGroups = [];
+            this.securityGroupGridData = [];
+            this.loadData();
+        });
 
         this.mapSource = new DevExpress.data.DataSource({
             store: this.securityGroupGridData.slice(),
@@ -254,14 +260,22 @@ class securityGroupListController extends LoginIdController {
                 this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
                 angular.element('#warningModal').modal('show');
             } else {
-                let securityGroup = {};
-                securityGroup.securityGroup = selectedRows[0].securityGroup;
-                securityGroup.allowMaintainPublicGrids = false;
-                securityGroup.businessUnit = selectedRows[0].businessUnit;
-                securityGroup.securityDesc = this.vari[0][selectedRows[0].securityDesc] ? this.vari[0][selectedRows[0].securityDesc] : selectedRows[0].securityDesc;
-                this.domain.securityGroupGridData.push(securityGroup);
-                this.domain.isEditMode = true;
-
+                const deletedIndex = this.deletedSecurityGroups.findIndex(group => group.securityGroup === selectedRows[0].securityGroup);
+                if (deletedIndex !== -1) {
+                    this.domain.securityGroupGridData.push({
+                        ...this.deletedSecurityGroups[deletedIndex],
+                        allowMaintainPublicGrids: this.deletedSecurityGroups[deletedIndex].allowMaintainPublicGrids === 'T'
+                    });
+                    this.deletedSecurityGroups.splice(deletedIndex, 1);
+                } else {
+                    let securityGroup = {};
+                    securityGroup.securityGroup = selectedRows[0].securityGroup;
+                    securityGroup.allowMaintainPublicGrids = false;
+                    securityGroup.businessUnit = selectedRows[0].businessUnit;
+                    securityGroup.securityDesc = this.vari[0][selectedRows[0].securityDesc] ? this.vari[0][selectedRows[0].securityDesc] : selectedRows[0].securityDesc;
+                    this.domain.securityGroupGridData.push(securityGroup);
+                    this.domain.isEditMode = true;
+                }
             }
         }
         angular.element('#securityGroupQuery').modal('hide');
