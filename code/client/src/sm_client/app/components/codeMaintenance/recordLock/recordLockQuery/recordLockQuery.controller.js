@@ -1,4 +1,4 @@
-// LINT_TAG CE99E172B91FE5DC06B64CB2C6F5F3B576390022B63178925C22A4B02D1D6D37
+// LINT_TAG 286A9BDDFB65222B99092044634C3369E2F08688A837F6C1E9278F07AEE45DC0
 'use strict';
 import $log from 'hlog';
 import RecordLockController from '../recordLock.controller'
@@ -19,7 +19,12 @@ class RecordLockQueryController extends RecordLockController {
             this.domain.queryData.lockDateFrom = start.toDate();
             this.domain.queryData.lockDateTo = end.toDate();
         });
-    } 
+
+        // TODO: Shawon - 10/11/2018 - Need to identify how to remove this code
+        angular.element("#record-lock-date-locked").on('apply.daterangepicker', function(ev, picker) {
+            $(this).val(picker.startDate.format('MM/DD/YYYY') + ' - ' + picker.endDate.format('MM/DD/YYYY'));
+        });
+    }
 
     clearQuery(){
         $log.info( 'clearQuery' );
@@ -27,6 +32,11 @@ class RecordLockQueryController extends RecordLockController {
             recordLocked: true,
             includeChild: false
         };
+
+        // TODO: Shawon - 10/11/2018 - Need to identify how to remove this code
+        angular.element("#record-lock-date-locked").on('apply.daterangepicker', function(ev, picker) {
+            $(this).val('');
+        });
     }
 
     queryData(){
@@ -62,7 +72,7 @@ class RecordLockQueryController extends RecordLockController {
                 }
             } );
     }
-  
+
 }
 
 export default RecordLockQueryController;

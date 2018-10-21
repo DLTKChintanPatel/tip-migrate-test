@@ -1,4 +1,4 @@
-// LINT_TAG 4FFC710526D394CD9750ACFB165F85ABD7761F6AE7F6AD7E561DB5E75ED9DD12
+// LINT_TAG 3B732FABBA9C7E1547127956417969F3C283B0897A5B9FFF91CB50DFA6F7A10D
 'use strict';
 import $log from 'hlog';
 import LoginIdController from '../loginId.controller';
@@ -46,6 +46,11 @@ class LoginIdQueryController extends LoginIdController {
             this.domain.loginIdQuery.lastLoggedInDateFrom = start.toDate();
             this.domain.loginIdQuery.lastLoggedInDateTo = end.toDate();
         });
+
+        // TODO: Shawon - 10/11/2018 - Need to identify how to remove this code
+        angular.element("#login-id-query-last-logged-in").on('apply.daterangepicker', function(ev, picker) {
+            $(this).val(picker.startDate.format('MM/DD/YYYY') + ' - ' + picker.endDate.format('MM/DD/YYYY'));
+        });
     }
 
     initializeVariables() {
@@ -58,6 +63,11 @@ class LoginIdQueryController extends LoginIdController {
 
     clear() {
         this.initializeVariables();
+
+        // TODO: Shawon - 10/11/2018 - Need to identify how to remove this code
+        angular.element("#login-id-query-last-logged-in").on('apply.daterangepicker', function(ev, picker) {
+            $(this).val('');
+        });
     }
 
     performQuery() {

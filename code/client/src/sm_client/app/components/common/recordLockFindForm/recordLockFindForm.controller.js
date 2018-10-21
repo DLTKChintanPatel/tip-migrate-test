@@ -1,4 +1,4 @@
-// LINT_TAG 8722E306D1BBFF289C2C04F4B03C28197B1C3BF6B3AA2914FF6E4C1EDE992E31
+// LINT_TAG ED5C98591E41FB67D9D40B6B4D32F28656DA33C51344C48D72F7DCAFAE214FC7
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -14,12 +14,18 @@ class RecordLockFindFormController {
         this.vari = this.dataService.returnLanguage();
         this.initialize();
         angular.element("#record-lock-date-locked").daterangepicker({
-            opens: 'center'
+            opens: 'center',
+            autoUpdateInput: false
         }, (start, end, label) => {
             this.findForm.lockDateFrom = start.toDate();
             this.findForm.lockDateTo = end.toDate();
         });
-        
+
+        // TODO: Shawon - 10/11/2018 - Need to identify how to remove this code
+        angular.element("#record-lock-date-locked").on('apply.daterangepicker', function(ev, picker) {
+            $(this).val(picker.startDate.format('MM/DD/YYYY') + ' - ' + picker.endDate.format('MM/DD/YYYY'));
+        });
+
         $scope.checkBoxToggled = function (e) {
             $log.info(e);
             if (e.value == undefined) {
@@ -92,19 +98,19 @@ class RecordLockFindFormController {
         }
         gridConfig['height'] = 320
         let superOnContentReady = gridConfig['onContentReady'];
-        gridConfig['onContentReady'] = (e) => {   
+        gridConfig['onContentReady'] = (e) => {
             $log.info('onContentReady');
-            superOnContentReady(e);  
+            superOnContentReady(e);
             var dataGrid = getGridInstance(this.recordLockFindFormGridContainer);
             var keys = dataGrid.getSelectedRowKeys();
             if (keys.length == 0) {
                 e.component.selectRowsByIndexes(0);
-            }     
+            }
         }
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
         }
-        return gridConfig; 
+        return gridConfig;
     }
 
     getRecordLockGridColumns(lang){
@@ -161,7 +167,7 @@ class RecordLockFindFormController {
     recordLockGridClickOK(){
         let dataGrid = getGridInstance(this.recordLockFindFormGridContainer);
         let selectedRows = dataGrid.getSelectedRowsData();
-        parentScope.recordLockFindFormGridClickOK(selectedRows);  
+        parentScope.recordLockFindFormGridClickOK(selectedRows);
     }
 
     recordLockGridClickCancel(){
@@ -170,6 +176,11 @@ class RecordLockFindFormController {
 
     clearFields(){
         this.findForm ={}
+
+        // TODO: Shawon - 10/11/2018 - Need to identify how to remove this code
+        angular.element("#record-lock-date-locked").on('apply.daterangepicker', function(ev, picker) {
+            $(this).val('');
+        });
     }
 
     dateToFrmtDate(dateObj) {
