@@ -1,4 +1,4 @@
-// LINT_TAG 14AFD0B4E37DEA41131476DEC677B5A697227D87AE92BE860072324169463A4F
+// LINT_TAG F7360BD9DB8EE4EC0B0D725A7989D0D2357917CCACAC24E0C8D7682EE3A911A9
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../components.controller';
@@ -317,10 +317,15 @@ class LoginIdController extends ComponentController {
                     if(!self.domain.loginIdGridData.some(item => item.loginid === self.domain.currentSelectedLoginIdDetail.loginid)) {
                         self.insertNewLoginIdIntoList(self);
                     }
+
+                    if (self.domain.isCreatingNew) {
+                        self.domain.isCreatingNew = false;
+                        this.Scope.$broadcast("REFRESH_SECURITY_GROUP_DATA");
+                    }
+
                     self.domain.addedCountryCodeList = [];
                     self.domain.deletedCountryCodeList = [];
                     self.domain.isEditMode = false;
-                    self.domain.isCreatingNew = false;
                     self.domain.loginIdDataModified = false;
                     self.domain.currentBusinessUnitDataModified = false;
                     self.domain.countryCodeDataModified = false;
