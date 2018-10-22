@@ -1,4 +1,4 @@
-// LINT_TAG 32F827DE7694E22AACF8227F69CA318077D4B1436B196FDCB87FF94B90CC6E59
+// LINT_TAG E77DF31C85624CBEC0C2E44CFC5298F1D61D7F90F5F3B716B9839E523F04ED5E
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2745,6 +2745,12 @@ class AppController extends ComponentController {
                                 "url": "app.accesscontrol.businessunitsetup.businessunitlist",
                                 "isVisible": this.userCanViewPage('ACfrmAcBum332'),
                                 "accessType": this.userData.menuAccessMap["ACfrmAcBum332"] ? this.userData.menuAccessMap["ACfrmAcBum332"].accessType : "N"
+                            },
+                            {
+                                "name": lang.GLOBAL_PRODUCT_PARAMETERS,
+                                "url": "app.accesscontrol.globalproductparameters.globalproductparametersactivation",
+                                "isVisible": this.userCanViewPage('ACfrmGSetup332'),
+                                "accessType": this.userData.menuAccessMap["ACfrmGSetup332"] ? this.userData.menuAccessMap["ACfrmGSetup332"].accessType : "N"
                             }]
                         }]
                     }
