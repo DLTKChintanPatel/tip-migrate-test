@@ -1,4 +1,4 @@
-// LINT_TAG 89346456318463B05F03856442B13701C0C3CC16DE74A10A4B739A9CC9BEB083
+// LINT_TAG 655B82D0921ACD279942D7FFD9D6EEC9A1E13AABED3CB902E63B1D9BD965FAB8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -496,7 +496,7 @@ public class BusinessUnitHelperDAO {
     
     public void insertDefaultSnSetup(Session session, String businessUnit, String loginId) throws SQLException{
         Criteria cr = session.createCriteria(SnSetup.class);
-        cr.add(Restrictions.eq("snsetupSn", 1));
+        cr.add(Restrictions.eq("snsetupSn", 1L));
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         SnSetup record = (SnSetup)cr.uniqueResult();
         if(isNull(record)){
@@ -606,7 +606,7 @@ public class BusinessUnitHelperDAO {
                 "      :TURN_OFF_PART_REV_SPEC_INST, :SUBST_PART_REV_SPEC_INST) ");
 
             SQLQuery query = session.createSQLQuery(sb.toString());
-            query.setParameter("SNSETUP_SN",1);
+            query.setParameter("SNSETUP_SN",1L);
             query.setParameter("REVISED_BY","system");
             query.setParameter("REVISION_DATE",dateUtils.getCurrentDBDate());
             query.setParameter("SN_VALIDATE","V");
@@ -999,19 +999,21 @@ public class BusinessUnitHelperDAO {
         
         String[][] hostInfo = 
         {
-            {"INFOR", "INFOR_BAAN_IV"}, {"INFOR", "INFOR_BAAN_V"},
-            {"INFOR", "INFOR_ERP_LN_FP3"}, {"INFOR", "INFOR_ERP_LN_FP5"},
-            {"INFOR", "INFOR_ERP_LN_10_4"}, {"INFOR", "INFOR_ERP_LN_10_4_DIRECT"},
-            {"MANUGISTICS", "CC V2.2"}, {"MANUGISTICS", "CC V5.0"},
-            {"MANUGISTICS", "CC V6.X"}, {"MANUGISTICS", "CC V7.X"},
-            {"MANUGISTICS", "MTO V7.X"}, {"TIPQA", "N/A"},
-            {"ORACLE", "V11.0"}, {"ORACLE", "V11.5.2"},
-            {"ORACLE", "V11.5.9"}, {"ORACLE", "R12"},
-            {"ORACLE", "R12.2.5"}, {"DELTEK", "DELTEKV70"},
-            {"DELTEK", "DELTEKV71"}, {"DELTEK", "DELTEKV71142"},
-            {"SAP", "SAPVECC50"}, {"SAP", "SAPVECC60"},
-            {"SAP", "SAPVECC60_EhP6"}, {"SAP", "SAPVECC60_EhP7"},
-            {"MSDAX", "MSDAXVR2"}            
+            {"INFOR", "BAAN 2.2b"}, {"INFOR", "BAAN 7.1c"},
+            {"INFOR", "ERP LN FP3"}, {"INFOR", "ERP LN FP5"},
+            {"INFOR", "ERP LN 10.4"}, 
+            //{"INFOR", "INFOR_ERP_LN_10_4_DIRECT"},
+            {"MANUGISTICS", "CC V2.2"}, {"MANUGISTICS", "CC V5.0"}, 
+            {"MANUGISTICS", "CC V5.X"}, {"MANUGISTICS", "CC V6.X"}, 
+            {"MANUGISTICS", "CC V7.X"}, {"MANUGISTICS", "MTO V7.X"}, 
+            {"TIPQA", "N/A"},
+            {"ORACLE", "V11.0"}, {"ORACLE", "V11.5.2"}, 
+            {"ORACLE", "V11.5.9"}, {"ORACLE", "R12"}, {"ORACLE", "R12.2.5"}, 
+            {"DELTEK", "V7.0"}, {"DELTEK", "V7.1"}, 
+            {"DELTEK", "V7.1.1.42"},
+            {"SAP", "ECC5.0"}, {"SAP", "ECC6.0"},
+            {"SAP", "ECC6.0-EhP6"}, {"SAP", "ECC6.0-EhP7"},
+            {"MSDAX", "R2CU7"}            
         };
                 
         sb.append("INSERT INTO G_HOST_INFO (MRP_TYPE, MRP_VERSION, BUSINESS_UNIT) \n" +
@@ -1021,6 +1023,7 @@ public class BusinessUnitHelperDAO {
         for(int i = 0; i < hostInfo.length; i++){
             query.setParameter("MRP_TYPE", hostInfo[i][0]);
             query.setParameter("MRP_VERSION", hostInfo[i][1]);
+            
             query.setParameter("BUSINESS_UNIT", businessUnit);
             query.executeUpdate();
         }         
@@ -2005,11 +2008,11 @@ public class BusinessUnitHelperDAO {
     public void insertAgentServer(Session session, String serverName) throws SQLException{
         StringBuilder sb = new StringBuilder(2000);
         
-        sb.append("INSERT INTO G_AGENT_SERVERS (AGENT_SERVER) VALUES (:AGENT_SERVER) \n " +
-                    "WHERE NOT EXISTS (SELECT AGENT_SERVER FROM G_AGENT_SERVERS WHERE AGENT_SERVER = :AGENT_SERVER)");
+        sb.append(" INSERT INTO G_AGENT_SERVERS (AGENT_SERVER) SELECT (:serverName) \n " +
+                    " WHERE NOT EXISTS (SELECT AGENT_SERVER FROM G_AGENT_SERVERS WHERE AGENT_SERVER = :serverName) ");
         
         SQLQuery query = session.createSQLQuery(sb.toString());
-        query.setParameter("AGENT_SERVER", serverName);
+        query.setParameter("serverName", serverName);
         query.executeUpdate();
         
     }
@@ -2018,7 +2021,7 @@ public class BusinessUnitHelperDAO {
         StringBuilder sb = new StringBuilder(2000);
         
         sb.append("INSERT INTO G_AGENT_STATUS (AGENT_SERVERS_PK, AGENT_PK, AGENT_STATUS, INTERFACE_OPTIONS_PK, AGENT_OPTIONS_PK) \n" +
-                    "VALUES (:AGENT_SERVERS_PK, :AGENT_PK, :AGENT_STATUS, :INTERFACE_OPTIONS_PK, :AGENT_OPTIONS_PK)");
+                    " VALUES (:AGENT_SERVERS_PK, :AGENT_PK, :AGENT_STATUS, :INTERFACE_OPTIONS_PK, :AGENT_OPTIONS_PK)");
         
         SQLQuery query = session.createSQLQuery(sb.toString());
         query.setParameter("AGENT_SERVERS_PK", agentServerPk);

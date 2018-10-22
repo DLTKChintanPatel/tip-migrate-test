@@ -1,4 +1,4 @@
-// LINT_TAG 81D70C1D82C80D5A2BB1ABC6B5A2BBCA6A298EA3D7ACC67F581D3784F0230F9B
+// LINT_TAG C454F4C137F0CD90C9D0A15CF6BC1F2AF3AE54BF30391601660BA02387FA1169
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -256,6 +256,9 @@ public class BusinessUnitService {
 //                request.getNcType().setCommentsMtsn(memoService.saveMemoHtml("NC", request.getNcType().getBusinessUnit(), request.getNcType().getCommentText(), request.getNcType().getCommentsMtsn()));
 //            }
 //            NcType savedNcType = ncTypeDAO.saveOrUpdateNcType(request.getNcType(), request.isNewNcType());
+            if (buFromDb == null) {
+                buFromDb = request.getBusinessUnitObj();
+            }
             BusinessUnitDTO buDTO = new BusinessUnitDTO();
             PropertyHelper.copyProperties(buFromDb, buDTO);
             buDTO.setReportHeaderImageFromBlob(buFromDb.getReportHeaderImage());
@@ -431,7 +434,9 @@ public class BusinessUnitService {
         String businessUnit = businessUnitObj.getBusinessUnit();
         businessUnitHelperDao.insertDefaultHostInfo(session, businessUnit);
         String serverName = InetAddress.getLocalHost().getHostName();
-        businessUnitHelperDao.insertAgentServer(session, serverName);
+        if(serverName != null && serverName.trim().length() > 0) {
+            businessUnitHelperDao.insertAgentServer(session, serverName);
+        }
         //TODO 10/21/2018 - need to change insertAgentServer to return the AGENT_SERVERS_PK value, this is the last parameter for each of the following calls
 //        businessUnitHelperDao.insertDefaultCronAgents(session, businessUnit, Long.MIN_VALUE);
 //        businessUnitHelperDao.insertDefaultReportAgents(session, businessUnit, Long.MIN_VALUE);

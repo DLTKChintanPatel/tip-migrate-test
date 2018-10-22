@@ -1,4 +1,4 @@
-// LINT_TAG 473B5A86817D57452051CA2C5CE597A9434D7929CF48BF56FD5A35C32EF5776D
+// LINT_TAG 45EC1A84EE8CEC56E8555C1C53D3E323C1F8FCEE7465721670D2D7B7E935DE54
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -20,6 +20,10 @@ import com.tiptech.tipqadatamodel.domain.SaveCodeMaintenanceWorkShiftResponseDTO
 import com.tiptech.tipqadatamodel.dto.CauseCodeListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CodeMaintenanceDepartmentListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CommCodeListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.CommCodeLoginIdRelationListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CommCodeLoginIdRelationListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.CommCodeLoginIdRelationUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CommCodeLoginIdRelationUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CommCodeUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CommCodeUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ComplaintCodeListRequestDTO;
@@ -162,6 +166,23 @@ public class CommonCodeMaintController {
         } catch (Exception e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
             response = new CommCodeListResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/cm/listCommodityCodeLoginIdRelations", method = RequestMethod.PUT)
+    public CommCodeLoginIdRelationListResponseDTO listCommodityCodeLoginIdRelations(@RequestBody CommCodeLoginIdRelationListRequestDTO req) {
+        CommCodeLoginIdRelationListResponseDTO response = null;
+        try { 
+            if (req != null && req.validate()) {
+                response = new CommCodeLoginIdRelationListResponseDTO();
+                //response = commonCodeMaintService.listCommodityCodeLoginIdRelations(req);
+            }
+        } catch (Exception e) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new CommCodeLoginIdRelationListResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
@@ -562,6 +583,23 @@ public class CommonCodeMaintController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new CommCodeUpdateResponseDTO();
+            response.setMessage(e.getMessage());
+            return response;
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/cm/updateSaveCommodityCodeLoginIdRelation", method = RequestMethod.PUT)
+    public CommCodeLoginIdRelationUpdateResponseDTO updateSaveCommodityCodeLoginIdRelation(@RequestBody CommCodeLoginIdRelationUpdateRequestDTO request) {
+        CommCodeLoginIdRelationUpdateResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = new CommCodeLoginIdRelationUpdateResponseDTO();
+//                response = commonCodeMaintService.updateSaveCommodityCodeLoginIdRelation(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new CommCodeLoginIdRelationUpdateResponseDTO();
             response.setMessage(e.getMessage());
             return response;
         }
