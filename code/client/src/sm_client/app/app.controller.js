@@ -1,4 +1,4 @@
-// LINT_TAG D31398EF2D364F0B125B3C7AC70EF7997E53D9A1731EAD069D4A066AC26BB14C
+// LINT_TAG E41D3A600C4157BA1A91303DE1DEDE0A0DECB1218469AEFE74C9C32D99D0376
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -1932,12 +1932,14 @@ class AppController extends ComponentController {
                                     {
                                         "isVisible": this.userCanViewPage('SFEfrmGSerialAssignments822'),
                                         "name": lang.SERIALNUM_ASSIGNMENT,
-                                        "url": "serialassign"
+                                        "url": "serialassign",
+                                        "accessType": this.userData.menuAccessMap["SFEfrmGSerialAssignments822"] ? this.userData.menuAccessMap["SFEfrmGSerialAssignments822"].accessType : "N"
                                     },
                                     {
                                         "isVisible": this.userCanViewPage('SFEfrmSfeProcess822'),
                                         "name": lang.SHOP_FLOOR,
-                                        "url": "app.shopfloorexecution.sfelist"
+                                        "url": "app.shopfloorexecution.sfelist",
+                                        "accessType": this.userData.menuAccessMap["SFEfrmSfeProcess822"] ? this.userData.menuAccessMap["SFEfrmSfeProcess822"].accessType : "N"
                                     },
                                     {
                                         "isVisible": this.userCanViewPage('SFEfrmSfeWorkInstructions822'),
@@ -1978,7 +1980,8 @@ class AppController extends ComponentController {
                                     {
                                         "isVisible": this.userCanViewPage('SFEfrmGRouting827'),
                                         "name": lang.ROUTING,
-                                        "url": "app.masterdata.mdrouting.mdroutingquery"
+                                        "url": "app.masterdata.mdrouting.mdroutingquery",
+                                        "accessType": this.userData.menuAccessMap["SFEfrmGRouting827"] ? this.userData.menuAccessMap["SFEfrmGRouting827"].accessType : "N"
                                     },
                                     {
                                         "isVisible": this.userCanViewPage('SFEfrmIpCommodityToCriteria827'),
@@ -1995,7 +1998,8 @@ class AppController extends ComponentController {
                                     {
                                         "isVisible": this.userCanViewPage('SFEfrmIpFirstReceipt827'),
                                         "name": lang.FAI_INSPECT,
-                                        "url": "app.fai.faiquery"
+                                        "url": "app.fai.faiquery",
+                                        "accessType": this.userData.menuAccessMap["SFEfrmIpFirstReceipt827"] ? this.userData.menuAccessMap["SFEfrmIpFirstReceipt827"].accessType : "N"
                                     },
                                     {
                                         "isVisible": this.userCanViewPage('SFEfrmIpOperationToCrit827'),
@@ -2025,7 +2029,8 @@ class AppController extends ComponentController {
                                     {
                                         "isVisible": this.userCanViewPage('SFEtsWOPriority834'),
                                         "name": lang.WORK_ORDER,
-                                        "url": "app.masterdata.mdworkorder.woquery"
+                                        "url": "app.masterdata.mdworkorder.woquery",
+                                        "accessType": this.userData.menuAccessMap["SFEtsWOPriority834"] ? this.userData.menuAccessMap["SFEtsWOPriority834"].accessType : "N"
                                     }
                                 ]
                             }
