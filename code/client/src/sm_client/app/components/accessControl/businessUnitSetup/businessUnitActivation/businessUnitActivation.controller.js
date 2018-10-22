@@ -1,4 +1,4 @@
-// LINT_TAG 83BCAD1B0540D46B7ED0D0DF4731A594D25B58784DBE983210F9DF27F48A365
+// LINT_TAG 8B98945FA29AE23A6EDBF6A8A13A23E7622A6170CA2F1030FB8E9BC29F12D530
 'use strict';
 import $log from 'hlog';
 import BusinessUnitSetupController from '../businessUnitSetup.controller';
@@ -25,35 +25,39 @@ class BusinessUnitActivationController extends BusinessUnitSetupController {
         // this.loadData();
         let self = this;
         $scope.$on( 'RECORD_CHANGED', function ( event, arg ) {
-            self.loadInit();
+            self.loadData();
         } );
 
         $scope.$on( 'CANCEL_DATA', function ( event, arg ) {
-            self.loadInit();
+            self.loadData();
         } );
 
-        this.loadInit();
+        this.loadData();
         
     }
 
+    loadData(){
+        this.loadInit();
+        this.screenIsViewOnly = false;
+        if(this.domain.currentBuRecord){
+            this.setScreenAcess();
+        }
+        else{
+            this.screenIsViewOnly = true;
+        }
+    }
+
+    setScreenAcess(){
+        if(this.domain.accessType != "E" || this.domain.showBuHistory){
+            this.screenIsViewOnly = true;
+        }
+        else{
+            this.screenIsViewOnly = false;
+        }
+    }
     
     loadInit(){
-        this.agencyCodeList = [
-            {"id":"D"},
-            {"id":"LB"}, 
-            {"id":"LD"},
-            {"id":"LH"}, 
-            {"id":"0"}, 
-            {"id":"1"}, 
-            {"id":"2"}, 
-            {"id":"3"}, 
-            {"id":"4"}, 
-            {"id":"5"}, 
-            {"id":"6"}, 
-            {"id":"7"}, 
-            {"id":"8"}, 
-            {"id":"9"}
-        ];
+        this.agencyCodeList = [ "D","lB","LD","LH","UN","0","1","2","3","4","5","6","7","8","9"];
 
         if(this.domain.currentBuRecord){
             if(this.domain.currentBuRecord.buIsMasterBu && this.domain.currentBuRecord.buIsMasterBu == "T"){

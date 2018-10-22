@@ -1,4 +1,4 @@
-// LINT_TAG 58937F1A9BE837740741553F48564C0995C05E356DB91EE00C1131EDBF365DE8
+// LINT_TAG DFD4CBCD779A4AD9020C7AF5156E099C4427B9D916542925F2E0E94E21DD9364
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4224,6 +4224,10 @@ class DataService {
 
     saveOrUpdateBusinessUnit(params){
         return this.doPut("/saveOrUpdateBusinessUnit", params);
+    }
+
+    getBusinessUnitHistory(params){
+        return this.doPut("/getBusinessUnitHistory", params);
     }
 
     //Global product Parameters
