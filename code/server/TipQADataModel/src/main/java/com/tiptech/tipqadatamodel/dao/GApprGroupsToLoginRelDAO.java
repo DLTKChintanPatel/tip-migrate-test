@@ -1,4 +1,4 @@
-// LINT_TAG 5F3208B287E8A979609E82FB79D13C135B52490E3616487A971512DCC7E411A0
+// LINT_TAG 2FF641FCF06F600A22F8FD92B48BB93AA6C53DABC2EE068E91980A0612C9C03D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -261,10 +261,10 @@ public class GApprGroupsToLoginRelDAO extends BaseDAO {
             dto.setPhoneExtension((String)item[4]);
             dto.setEmail((String)item[5]);
             dto.setPersonnelTitle((String)item[6]);
-            dto.setSecurityGroupRelation((String)item[7]);
-            dto.setApprovalGroupRelation((String)item[8]);
-            dto.setAppliesToCa((String)item[9]);
-            dto.setAppliesToNc((String)item[10]);
+            dto.setSecurityGroupRelation(String.valueOf(item[7]));
+            dto.setApprovalGroupRelation(String.valueOf(item[8]));
+            dto.setAppliesToCa(String.valueOf(item[9]));
+            dto.setAppliesToNc(String.valueOf(item[10]));
             dto.setSecurityGroup((String)item[11]);
             dto.setBusinessUnit((String)item[12]);
 
