@@ -1,3 +1,4 @@
+// LINT_TAG 2D8021D815C30E20B8D778B0CA5459AD23A30F6B6B42FE1E5458DB88FE07862F
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
