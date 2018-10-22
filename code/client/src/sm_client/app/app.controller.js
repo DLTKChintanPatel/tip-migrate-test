@@ -1,4 +1,4 @@
-// LINT_TAG 965844B615105A48DCC26888F8861A5AB66804C19CF95D2633AEBCE6FDC3BC97
+// LINT_TAG 32F827DE7694E22AACF8227F69CA318077D4B1436B196FDCB87FF94B90CC6E59
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2887,9 +2887,10 @@ class AppController extends ComponentController {
                                         "accessType": this.userData.menuAccessMap["MDfrmDesignAuthority953"] ? this.userData.menuAccessMap["MDfrmDesignAuthority953"].accessType : "N"
                                     },
                                     {
-                                        "isVisible": true,//TODO: need to update
+                                        "isVisible": this.userCanViewPage('MDfrmOperation953'),
                                         "name": lang.OPERATION_CODE,
-                                        "url": "app.operationcode.operationcodequery"
+                                        "url": "app.operationcode.operationcodequery",
+                                        "accessType": this.userData.menuAccessMap["MDfrmOperation953"] ? this.userData.menuAccessMap["MDfrmOperation953"].accessType : "N"
                                     },
                                     {
                                         "isVisible": this.userCanViewPage('MDfrmProgram953'),
@@ -2898,16 +2899,16 @@ class AppController extends ComponentController {
                                         "accessType": this.userData.menuAccessMap["MDfrmProgram953"] ? this.userData.menuAccessMap["MDfrmProgram953"].accessType : "N"
                                     },
                                     {
-                                        "isVisible": this.userCanViewPage('NCfrmNcTaskCode188'),
+                                        "isVisible": this.userCanViewPage('NCfrmGWorkCenter188'),
                                         "name": lang.WORK_CENTER,
                                         "url": "app.codemaintenance.workcenter.workcenterquery",
-                                        "accessType": this.userData.menuAccessMap["NCfrmNcTaskCode188"] ? this.userData.menuAccessMap["NCfrmNcTaskCode188"].accessType : "N"
+                                        "accessType": this.userData.menuAccessMap["NCfrmGWorkCenter188"] ? this.userData.menuAccessMap["NCfrmGWorkCenter188"].accessType : "N"
                                     },
                                     {
-                                        "isVisible": this.userCanViewPage('NCfrmNcTaskCode188'),
+                                        "isVisible": this.userCanViewPage('NCfrmGWorkOrderType188'),
                                         "name": lang.WORK_ORDER_TYPE,
                                         "url": "app.codemaintenance.workordertype.workordertypequery",
-                                        "accessType": this.userData.menuAccessMap["NCfrmNcTaskCode188"] ? this.userData.menuAccessMap["NCfrmNcTaskCode188"].accessType : "N"
+                                        "accessType": this.userData.menuAccessMap["NCfrmGWorkOrderType188"] ? this.userData.menuAccessMap["NCfrmGWorkOrderType188"].accessType : "N"
                                     },
                                     {
                                         "isVisible": this.userCanViewPage('NCfrmGFactoryCode188'),
