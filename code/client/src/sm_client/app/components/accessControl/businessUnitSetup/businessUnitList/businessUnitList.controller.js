@@ -1,4 +1,4 @@
-// LINT_TAG D1601E02B4EDCE333287FEC48ED3C33B6C31CC6EDA16D8274D4854FAAC903593
+// LINT_TAG 61662D9B3EB3D6876BB057A79F6915A35FC7C36BA77A808299BFC1DA425CF6F6
 'use strict';
 import $log from 'hlog';
 import BusinessUnitSetupController from '../businessUnitSetup.controller';
@@ -34,6 +34,7 @@ class BusinessUnitListController extends BusinessUnitSetupController {
 
     loadData(){
         if(!this.$state.previousState.name.includes("app.accesscontrol.businessunitsetup") || !this.domain.businessUnitList || this.domain.businessUnitList.length == 0 ){
+            this.domain.showBuHistory = false;
             this.businessUnitListService.getAllBusinessUnitList().then(data => {
                 if (data.message) {
                     this.warningMessage = data.message;
@@ -64,7 +65,13 @@ class BusinessUnitListController extends BusinessUnitSetupController {
         }
         gridConfig['columnAutoWidth'] = true;
         gridConfig['wordWrapEnabled'] = true;
-        gridConfig['keyExpr'] = "businessUnit";
+        if(this.domain.showBuHistory){
+            gridConfig['keyExpr'] = "businessUnitRev";
+        }
+        else{
+            gridConfig['keyExpr'] = "businessUnit";
+        }
+        
         gridConfig['parentIdExpr'] = "parentId";
         gridConfig['showRowLines'] = true;    
         gridConfig['onSelectionChanged'] = (e) => {    

@@ -1,4 +1,4 @@
-// LINT_TAG 19B140C56F8979F68EC01919892BAE637D009F13488AF53D1E2C1D4F6129A146
+// LINT_TAG 8B83F097950C0BF5B643D1C573215FA25E17CC70C55E9D4C2DB21F0E7774AE9B
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4224,6 +4224,10 @@ class DataService {
 
     saveOrUpdateBusinessUnit(params){
         return this.doPut("/saveOrUpdateBusinessUnit", params);
+    }
+
+    getBusinessUnitHistory(params){
+        return this.doPut("/getBusinessUnitHistory", params);
     }
 
     // Warehouse

@@ -44,10 +44,10 @@
                 <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].GRAPHIC_IMAGE}}">{{vm.vari[0].GRAPHIC_IMAGE}}</legend>
                 <div class="row margin-btn-rows">
                     <div class="col-md-2 col-sm-2  col-xs-2">
-                        <button class="btn btn-sm btn-default">{{ vm.vari[0].GET_IMAGE }}</button>
+                        <button class="btn btn-sm btn-default" ng-disabled="vm.screenIsViewOnly">{{ vm.vari[0].GET_IMAGE }}</button>
                     </div>
                     <div class="col-md-2 col-sm-2  col-xs-2">
-                        <button class="btn btn-sm btn-default">{{ vm.vari[0].REMOVE_IMAGE }}</button>
+                        <button class="btn btn-sm btn-default" ng-disabled="vm.screenIsViewOnly">{{ vm.vari[0].REMOVE_IMAGE }}</button>
                     </div>
                     <div class="col-md-8 col-sm-8  col-xs-8">
                         <label>{{vm.vari[0].IMAGE_FILE_NAME}}</label>
