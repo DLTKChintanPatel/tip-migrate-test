@@ -5,7 +5,9 @@
   <class name="com.tiptech.tipqadatamodel.domain.NcRootCausePopupHist" optimistic-lock="version" table="NC_ROOT_CAUSE_POPUP_HIST">
     <id name="ncRootCausePopupHistPk" type="long">
       <column name="NC_ROOT_CAUSE_POPUP_HIST_PK" precision="10" scale="0"/>
-      <generator class="assigned"/>
+      <generator class="native">
+          <param name="sequence">NC_ROOT_CAUSE_POPUP_HIST_SEQ</param>
+      </generator>
     </id>
     <property name="ncsn" type="long">
       <column name="NCSN" not-null="true" precision="10" scale="0"/>
