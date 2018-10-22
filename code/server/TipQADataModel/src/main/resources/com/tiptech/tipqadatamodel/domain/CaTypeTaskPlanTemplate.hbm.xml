@@ -5,7 +5,9 @@
   <class name="com.tiptech.tipqadatamodel.domain.CaTypeTaskPlanTemplate" optimistic-lock="version" table="CA_TYPE_TASK_PLAN_TEMPLATE">
     <id name="caTypeTaskPlanTemplatePk" type="long">
       <column name="CA_TYPE_TASK_PLAN_TEMPLATE_PK" precision="10" scale="0"/>
-      <generator class="assigned"/>
+      <generator class="native">
+          <param name="sequence">CA_TYPE_TASK_PLAN_TEMPLATE_SEQ</param>
+      </generator>
     </id>
     <property name="caType" type="string">
       <column length="2" name="CA_TYPE" not-null="true"/>

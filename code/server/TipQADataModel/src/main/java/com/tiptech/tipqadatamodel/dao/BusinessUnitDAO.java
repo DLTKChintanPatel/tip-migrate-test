@@ -1,4 +1,4 @@
-// LINT_TAG 8987372EB0871B823EB8ABD727253825A7DEA812612F4959E998302F0C39AB6D
+// LINT_TAG C4DEBF3B9E413D01D11A557EEC4D1A1EFBABE81843C9A1B2FF0F7189890319F7
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcIdSecgrpRel;
@@ -23,7 +23,12 @@ import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
+import org.hibernate.criterion.DetachedCriteria;
+import org.hibernate.criterion.Order;
+import org.hibernate.criterion.Projection;
+import org.hibernate.criterion.Projections;
 import org.hibernate.criterion.Restrictions;
+import org.hibernate.criterion.Subqueries;
 import org.hibernate.query.NativeQuery;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -90,6 +95,29 @@ public class BusinessUnitDAO extends BaseDAO {
         cr.add(Restrictions.eq("RStatus", "A"));
         GBusinessUnit gBusinessUnit = (GBusinessUnit) cr.uniqueResult();
         return gBusinessUnit;
+    }
+    
+    public List<GBusinessUnit> getBusinessUnitHistory(String businessUnit){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GBusinessUnit.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.addOrder(Order.desc("businessUnitRev"));
+        List<GBusinessUnit> gBusinessUnitList = cr.list();
+        return gBusinessUnitList;
+    }
+    
+    public GBusinessUnit getMaxRevBusinessUnit(String businessUnit){
+        Session session = sessionFactory.getCurrentSession();
+        DetachedCriteria maxRevisionQuery = DetachedCriteria.forClass(GBusinessUnit.class);
+        Projection proj = Projections.max("businessUnitRev");
+        maxRevisionQuery.add(Restrictions.eq("businessUnit", businessUnit));
+        maxRevisionQuery.setProjection(proj);
+
+        Criteria cr = session.createCriteria(GBusinessUnit.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Subqueries.propertyEq("businessUnitRev", maxRevisionQuery));
+        GBusinessUnit result = (GBusinessUnit) cr.uniqueResult();
+        return result;
     }
     
     public List<GBusinessUnit> getGBusinessUnitChildren(String parentUnit) {
