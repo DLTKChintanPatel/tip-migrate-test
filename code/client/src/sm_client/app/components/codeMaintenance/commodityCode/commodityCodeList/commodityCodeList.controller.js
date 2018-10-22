@@ -1,4 +1,4 @@
-// LINT_TAG 6A7185D8A7583DB185268C3506EE39C049FFE739EDEABEA8FE204BC5AEC77131
+// LINT_TAG C81168725B141512CF0D9F22EFFD980CF396712B081124124EF6935EBB06F996
 'use strict';
 import $log from 'hlog';
 import CommodityCodeController from '../commodityCode.controller'
@@ -6,8 +6,8 @@ import GridController from './../../../grid/grid.controller';
 import { getGridInstance, initGridStateStoring, getToolBarConfig } from './../../../grid/grid.controller';
 
 class CommodityCodeListController extends CommodityCodeController {
-    constructor(commodityCodeListService, dataService, $state, commoditycodedomain, $stateParams, $q, $scope, $location, $timeout, commoditycodeservice) {
-        super(commodityCodeListService, dataService, $state, commoditycodedomain, $stateParams, $q, $scope)
+    constructor(commodityCodeListService, dataService, $state, commoditycodedomain, $stateParams, $q, $scope, $compile, $location, $timeout, commoditycodeservice) {
+        super(commodityCodeListService, dataService, $state, commoditycodedomain, $stateParams, $q, $scope, $compile)
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;

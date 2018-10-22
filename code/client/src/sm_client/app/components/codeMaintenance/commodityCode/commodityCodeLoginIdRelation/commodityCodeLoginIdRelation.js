@@ -1,4 +1,4 @@
-// LINT_TAG 593D21086C8205648202F07FE7779DFAA979E46AABAED3D078A02A00BE3F22BA
+// LINT_TAG 45EE7EFBD214F6BA37B557F21BCFFF1E37521ABB8688A9A5F945144BB63009C0
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -11,12 +11,13 @@ import * as dx from 'DevExpress';
 import commodityCodeLoginIdRelationService from './commodityCodeLoginIdRelation.svc';
 import 'angular-ui-sortable';
 import Grid from '../../../grid/grid';
-import LoginIdFindForm from '../../../common/loginIdFindForm/loginIdFindForm';
+import PivotGrid from '../../../pivotGrid/pivotGrid';
+import loginIdFindForm from '../../../common/loginIdFindForm/loginIdFindForm';
 // import TipAdminUIDrawer from '../../common/adminUiDrawer/adminUiDrawer';
 // import TipqaUi from '../../common/tipqaUi/tipqaUi';
 
 let commoditycodeloginIdrelation = angular.module('commoditycodeloginidrelation', [
-    'ui.router','dx','ngSanitize','app.common','ui.sortable', 'loginidfindform'
+    'ui.router','dx','ngSanitize','app.common','ui.sortable', 'grid', 'pivotgrid', loginIdFindForm.name
     // 'adminuidrawer','tipqauicomponent'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{

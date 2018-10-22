@@ -1,10 +1,10 @@
-// LINT_TAG F3EF8837B7E44FBE88E52C1434406C138BFB0179F8BB66E5A9D15215916F969F
+// LINT_TAG 6096EE8B7AEEB5469BCD9AE9822FB0BA277A448A7052075D0917B77CD72C986D
 'use strict';
 import CommodityCodeController from '../commodityCode.controller'
 
 class CommodityCodeFormViewController extends CommodityCodeController {
-    constructor(commodityCodeFormViewService, dataService, $state, commoditycodedomain, $stateParams, $q, $scope, $location, $timeout, commoditycodeservice) {
-        super(commodityCodeFormViewService, dataService, $state, commoditycodedomain, $stateParams, $q, $scope)
+    constructor(commodityCodeFormViewService, dataService, $state, commoditycodedomain, $stateParams, $q, $scope, $compile, $location, $timeout, commoditycodeservice) {
+        super(commodityCodeFormViewService, dataService, $state, commoditycodedomain, $stateParams, $q, $scope, $compile)
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
