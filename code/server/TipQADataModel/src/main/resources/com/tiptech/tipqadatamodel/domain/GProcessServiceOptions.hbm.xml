@@ -5,7 +5,9 @@
   <class name="com.tiptech.tipqadatamodel.domain.GProcessServiceOptions" optimistic-lock="version" table="G_PROCESS_SERVICE_OPTIONS">
     <id name="GProcessServiceOptionsPk" type="long">
       <column name="G_PROCESS_SERVICE_OPTIONS_PK" precision="10" scale="0"/>
-      <generator class="assigned"/>
+      <generator class="native">
+          <param name="sequence">G_PROCESS_SERVICE_OPTIONS_SEQ</param>
+      </generator>
     </id>
     <property name="serviceType" type="string">
       <column length="20" name="SERVICE_TYPE" not-null="true"/>

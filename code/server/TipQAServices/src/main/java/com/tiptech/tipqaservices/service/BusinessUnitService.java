@@ -1,4 +1,4 @@
-// LINT_TAG C454F4C137F0CD90C9D0A15CF6BC1F2AF3AE54BF30391601660BA02387FA1169
+// LINT_TAG EFF90569E6175F87CE9FF8722F35A8BC3F1EBCA67B4DD160EC09D1D3C7B4D0B2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -195,19 +195,19 @@ public class BusinessUnitService {
     public BusinessUnitListResponseDTO getAllBusinessUnitList() throws SQLException{
         BusinessUnitListResponseDTO response = new BusinessUnitListResponseDTO();
         List<GBusinessUnit> buObjList = businessUnitDao.getAllBusinessUnitList();
-        List<BusinessUnitDTO> buList = this.convertBusinessUnitListToTreeList(buObjList);
+        List<BusinessUnitDTO> buList = this.convertBusinessUnitListToTreeList(buObjList, false);
         response.setBusinessUnitList(buList);
         return response;
     }
     
-    private List<BusinessUnitDTO> convertBusinessUnitListToTreeList(List<GBusinessUnit> buObjList) throws SQLException{
+    private List<BusinessUnitDTO> convertBusinessUnitListToTreeList(List<GBusinessUnit> buObjList, Boolean userHistory) throws SQLException{
         List<BusinessUnitDTO> response = new ArrayList<>();
         if(!isNull(buObjList) && !buObjList.isEmpty() ){
             for(GBusinessUnit buObj: buObjList){
                 BusinessUnitDTO buDTO = new BusinessUnitDTO();
                 PropertyHelper.copyProperties(buObj, buDTO);
                 buDTO.setReportHeaderImageFromBlob(buObj.getReportHeaderImage());    
-                if(buDTO.getBuIsMasterBu().equals("T") || isNullorEmpty(buDTO.getParentBu()) || buDTO.getParentBu().equals(buDTO.getBusinessUnit())){
+                if(buDTO.getBuIsMasterBu().equals("T") || isNullorEmpty(buDTO.getParentBu()) || buDTO.getParentBu().equals(buDTO.getBusinessUnit()) || userHistory){
                     buDTO.setParentId(String.valueOf(0));
                 }
                 else{
@@ -216,6 +216,14 @@ public class BusinessUnitService {
                 response.add(buDTO);
             }
         }
+        return response;
+    }
+    
+    public BusinessUnitListResponseDTO getBusinessUnitHistory(BaseRequestDTO request) throws SQLException{
+        BusinessUnitListResponseDTO response = new BusinessUnitListResponseDTO();
+        List<GBusinessUnit> buObjList = businessUnitDao.getBusinessUnitHistory(request.getBusinessUnit());
+        List<BusinessUnitDTO> buList = this.convertBusinessUnitListToTreeList(buObjList, true);
+        response.setBusinessUnitList(buList);
         return response;
     }
     
@@ -238,7 +246,7 @@ public class BusinessUnitService {
         }
         else if(request.isIsCreating()){
             //TODO
-            buFromDb = businessUnitDao.getGBusinessUnit(request.getBusinessUnitObj().getBusinessUnit());
+            buFromDb = businessUnitDao.getMaxRevBusinessUnit(request.getBusinessUnitObj().getBusinessUnit());
             if(!isNull(buFromDb)){
                 if(buFromDb.getRStatus().equals("A")){
                     response.setMessage("ACTIVE_DUPLICATE_BU_EXIST");
@@ -252,10 +260,6 @@ public class BusinessUnitService {
             }
         }
         if(isNullorEmpty(response.getMessage())){
-//            if("T".equals(request.getNcType().getIsCommentRevised())){
-//                request.getNcType().setCommentsMtsn(memoService.saveMemoHtml("NC", request.getNcType().getBusinessUnit(), request.getNcType().getCommentText(), request.getNcType().getCommentsMtsn()));
-//            }
-//            NcType savedNcType = ncTypeDAO.saveOrUpdateNcType(request.getNcType(), request.isNewNcType());
             if (buFromDb == null) {
                 buFromDb = request.getBusinessUnitObj();
             }
@@ -434,24 +438,28 @@ public class BusinessUnitService {
         String businessUnit = businessUnitObj.getBusinessUnit();
         businessUnitHelperDao.insertDefaultHostInfo(session, businessUnit);
         String serverName = InetAddress.getLocalHost().getHostName();
+        long gAgentServersPk = 0;
         if(serverName != null && serverName.trim().length() > 0) {
-            businessUnitHelperDao.insertAgentServer(session, serverName);
+           gAgentServersPk = businessUnitHelperDao.insertAgentServer(session, serverName);
         }
         //TODO 10/21/2018 - need to change insertAgentServer to return the AGENT_SERVERS_PK value, this is the last parameter for each of the following calls
-//        businessUnitHelperDao.insertDefaultCronAgents(session, businessUnit, Long.MIN_VALUE);
-//        businessUnitHelperDao.insertDefaultReportAgents(session, businessUnit, Long.MIN_VALUE);
-//        businessUnitHelperDao.insertDefaultDeltekInboundAgents(session, businessUnit, Long.MIN_VALUE);
-//        businessUnitHelperDao.insertDefaultDeltekOutboundAgents(session, businessUnit, Long.MIN_VALUE);
-//        businessUnitHelperDao.insertDefaultInforInboundAgents(session, businessUnit, Long.MIN_VALUE);
-//        businessUnitHelperDao.insertDefaultInforOutboundAgents(session, businessUnit, Long.MIN_VALUE);
-//        businessUnitHelperDao.insertDefaultManugisticsValidationAgents(session, businessUnit, Long.MIN_VALUE);
-//        businessUnitHelperDao.insertDefaultManugisticsAgents(session, businessUnit, Long.MIN_VALUE);
-//        businessUnitHelperDao.insertDefaultMsDaxInboundAgents(session, businessUnit, Long.MIN_VALUE);
-//        businessUnitHelperDao.insertDefaultMsDaxOutboundAgents(session, businessUnit, Long.MIN_VALUE);
-//        businessUnitHelperDao.insertDefaultOracleInboundAgents(session, businessUnit, Long.MIN_VALUE);
-//        businessUnitHelperDao.insertDefaultOracleOutboundAgents(session, businessUnit, Long.MIN_VALUE);
-//        businessUnitHelperDao.insertDefaultSapOutboundAgents(session, businessUnit, Long.MIN_VALUE);
-//        businessUnitHelperDao.insertDefaultTipQaInboundAgents(session, businessUnit, Long.MIN_VALUE);
+        if(gAgentServersPk > 0){
+//        businessUnitHelperDao.insertDefaultCronAgents(session, businessUnit, gAgentServersPk);
+//        businessUnitHelperDao.insertDefaultReportAgents(session, businessUnit, gAgentServersPk);
+//        businessUnitHelperDao.insertDefaultDeltekInboundAgents(session, businessUnit, gAgentServersPk);
+//        businessUnitHelperDao.insertDefaultDeltekOutboundAgents(session, businessUnit, gAgentServersPk);
+//        businessUnitHelperDao.insertDefaultInforInboundAgents(session, businessUnit, gAgentServersPk);
+//        businessUnitHelperDao.insertDefaultInforOutboundAgents(session, businessUnit, gAgentServersPk);
+//        businessUnitHelperDao.insertDefaultManugisticsValidationAgents(session, businessUnit, gAgentServersPk);
+//        businessUnitHelperDao.insertDefaultManugisticsAgents(session, businessUnit, gAgentServersPk);
+//        businessUnitHelperDao.insertDefaultMsDaxInboundAgents(session, businessUnit, gAgentServersPk);
+//        businessUnitHelperDao.insertDefaultMsDaxOutboundAgents(session, businessUnit, gAgentServersPk);
+//        businessUnitHelperDao.insertDefaultOracleInboundAgents(session, businessUnit, gAgentServersPk);
+//        businessUnitHelperDao.insertDefaultOracleOutboundAgents(session, businessUnit, gAgentServersPk);
+//        businessUnitHelperDao.insertDefaultSapOutboundAgents(session, businessUnit, gAgentServersPk);
+//        businessUnitHelperDao.insertDefaultTipQaInboundAgents(session, businessUnit, gAgentServersPk);
+        }
+
     }
         
     private void getDefaultIpType(IpType ipType, String businessUnit) throws SQLException{
