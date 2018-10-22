@@ -1,4 +1,4 @@
-// LINT_TAG 58483320EC99C00AA514C73919109E691FEB891755E6E80D6D080AC135856047
+// LINT_TAG 43ED597C6E1C3C12DA68A1E3C14BA11951480BA526C40F1C8CFDC5D5D3FCA998
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,6 +7,7 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GCommCode;
+import com.tiptech.tipqadatamodel.domain.GCommCodeToClauseRel;
 import com.tiptech.tipqadatamodel.domain.GCommCodeToLoginRel;
 import com.tiptech.tipqadatamodel.dto.ListCommCodeRequestDTO;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
@@ -92,7 +93,7 @@ public class GCommCodeDAO {
             cr.add(Subqueries.propertyIn("commRefNum", detachedCr));
         }
         if(!isNullorEmpty(req.getClauseCode())){
-            DetachedCriteria detachedCr = DetachedCriteria.forClass(GCommCodeToLoginRel.class);
+            DetachedCriteria detachedCr = DetachedCriteria.forClass(GCommCodeToClauseRel.class);
             detachedCr.add(Restrictions.in("businessUnit", businessUnitList));
             detachedCr.add(Restrictions.eq("clauseCode", req.getClauseCode()));
             detachedCr.setProjection(Projections.projectionList().add(Projections.groupProperty("commRefNum")));

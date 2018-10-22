@@ -1,5 +1,9 @@
+// LINT_TAG 23F5E1AB1EDBA275750CD28BE39443FF4CF3E83D97F95AD2B6AE72A16D8A97CC
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
+
+import com.fasterxml.jackson.annotation.JsonProperty;
+
 
 
 
@@ -12,6 +16,7 @@ public class GClauseCode  implements java.io.Serializable {
      private long GClauseCodePk;
      private String clauseCode;
      private String clauseDesc;
+     @JsonProperty("RStatus")
      private String RStatus;
      private String businessUnit;
      private Long clauseMtsn;
