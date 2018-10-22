@@ -41,9 +41,10 @@ public class SnPwadmin  implements java.io.Serializable {
      private String allowConfigCreate;
 
     public SnPwadmin() {
+        super();
     }
 
-    public SnPwadmin(long snPwadminPk, String securityGroup, String modSpecificHlp, String modSpecificMotd, String businessUnit, String upperConfigDel, String lowerConfigDel, String promptUserForBom, String allowChangeTraceMethod, String allowSnUnassign, String allowConfigUpdate, String allowEditConfigEffDate, String allowEditRevDiffInConfig, String allowEditDesignRev, String allowConfigComplete, String allowDeviceApprConfig, String allowModifyKeyDataConfig, String allowModifyKeyDataBom, String allowCopyBom, String allowChangeNontraceFields, String allowCreateNewConfig, String allowRefreshPartRevision, String forcePwOnDeviceAppr, String allowLowerQaConfirm, String allowLowerConfigInsert, String allowDevhistPriorConfig, String allowSecControlData, String allowLimitOpcodeConfigs, String allowManualSnAssign, String allowConfigCreate) {
+    public void update(long snPwadminPk, String securityGroup, String modSpecificHlp, String modSpecificMotd, String businessUnit, String upperConfigDel, String lowerConfigDel, String promptUserForBom, String allowChangeTraceMethod, String allowSnUnassign, String allowConfigUpdate, String allowEditConfigEffDate, String allowEditRevDiffInConfig, String allowEditDesignRev, String allowConfigComplete, String allowDeviceApprConfig, String allowModifyKeyDataConfig, String allowModifyKeyDataBom, String allowCopyBom, String allowChangeNontraceFields, String allowCreateNewConfig, String allowRefreshPartRevision, String forcePwOnDeviceAppr, String allowLowerQaConfirm, String allowLowerConfigInsert, String allowDevhistPriorConfig, String allowSecControlData, String allowLimitOpcodeConfigs, String allowManualSnAssign, String allowConfigCreate) {
        this.snPwadminPk = snPwadminPk;
        this.securityGroup = securityGroup;
        this.modSpecificHlp = modSpecificHlp;

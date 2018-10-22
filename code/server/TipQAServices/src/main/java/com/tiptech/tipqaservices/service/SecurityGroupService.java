@@ -167,20 +167,22 @@ public class SecurityGroupService {
         return response;
     }
     
-    public void setDeafultPwadmins(CaPwadmin caPwadmin, AcPwadmin acPwadmin, ChPwadmin chPwadmin, IpPwadmin ipPwadmin, NcPwadmin ncPwadmin, RiPwadmin riPwadmin, SnPwadmin snPwadmin, SpcPwadmin spcPwadmin, SfePwadmin sfePwadmin, SrPwadmin srPwadmin, TmPwadmin tmPwadmin, AmPwadmin amPwadmin, DmPwadmin dmPwadmin, String securityGroup, String businessUnit) {
-        acPwadmin = new AcPwadmin(0, securityGroup, businessUnit, 1, "F");
-        chPwadmin = new ChPwadmin(0, securityGroup, businessUnit, "T", "T", "T", "T", "F", "F", "F", "F", "F", "F", "F", "F", "F", "T", "F", "F", "F", "F");
-        ipPwadmin = new IpPwadmin(0, securityGroup, "F", "T", "T", "T", "T", businessUnit, "F", "F", "F", "F", "F", "F", "T", "F", "T", "F", "F", "T", "F", "F");
-        ncPwadmin = new NcPwadmin(0, securityGroup, "T", "T", "T", "T", "T", "T", "T", "T", businessUnit, "T", "T", "T", "T", "T", "F", "F", "F", "F", "F", "F", "F", "T", "F", "F", "F", "F", "F", "F", "T", "T", "F", "F", "F", "F", "T", "F", "F", "2", "T", "T", "0", "F", "F", "F", "T", "F", "F", "F", "F", "T", "F", "T", "F", "F", "F");
-        riPwadmin = new RiPwadmin(0, securityGroup, "F", "T", "T", "T", "T", "T", businessUnit, "F", "T", "T", "F", "F", "F", "F", "T", "F", "T", "F", "F", "T", "F", "F", "F");
-        snPwadmin = new SnPwadmin(0, securityGroup, "F", "T", businessUnit, "F", "F", "F", "F", "F", "F", "F", "F", "F", "T", "T", "T", "T", "T", "T", "T", "T", "F", "F", "T", "F", "T", "T", "T", "F");
-        spcPwadmin = new SpcPwadmin(0, securityGroup, "F", "T", businessUnit, "F");
-        sfePwadmin = new SfePwadmin(0, securityGroup, "F", "T", businessUnit, "T", "T", "F","F", "F", "F", "F", "F");
-        srPwadmin = new SrPwadmin(0, securityGroup, "F", "T", businessUnit);
-        tmPwadmin = new TmPwadmin(0, securityGroup, "F", "T", businessUnit, 2, "F", "F", "F", "F", "F");
-        amPwadmin = new AmPwadmin(0, securityGroup, "F", "T", businessUnit, "F", "F", "F", "F", "F", "T", "F", "F", "T", "T", "F", "F", "F", "F");
-        dmPwadmin = new DmPwadmin(0, securityGroup, "T", businessUnit, "T", "T", "T", "T", "T", "T", "T", "T", "T", "F", "F", "F", "F", "F", "T", "T", "T");
-        caPwadmin = new CaPwadmin(0, securityGroup, "T", "T", "T", "T", "T", "T", "T", businessUnit, "T", "F", "T", "T", "F", "F", "T", "F", "T", "T", "F", "F", "T", "T", "T", "T", "F", "F", "F", "T", "F", "F", "F", "T", "F", "T", "T", "T");
+    public void setDeafultPwadmins(CaPwadmin caPwadmin, AcPwadmin acPwadmin, ChPwadmin chPwadmin, IpPwadmin ipPwadmin, 
+            NcPwadmin ncPwadmin, RiPwadmin riPwadmin, SnPwadmin snPwadmin, SpcPwadmin spcPwadmin, SfePwadmin sfePwadmin, 
+            SrPwadmin srPwadmin, TmPwadmin tmPwadmin, AmPwadmin amPwadmin, DmPwadmin dmPwadmin, String securityGroup, String businessUnit) {
+        acPwadmin.update(0, securityGroup, businessUnit, 1, "F");
+        chPwadmin.update(0, securityGroup, businessUnit, "T", "T", "T", "T", "F", "F", "F", "F", "F", "F", "F", "F", "F", "T", "F", "F", "F", "F");
+        ipPwadmin.update(0, securityGroup, "F", "T", "T", "T", "T", businessUnit, "F", "F", "F", "F", "F", "F", "T", "F", "T", "F", "F", "T", "F", "F");
+        ncPwadmin.update(0, securityGroup, "T", "T", "T", "T", "T", "T", "T", "T", businessUnit, "T", "T", "T", "T", "T", "F", "F", "F", "F", "F", "F", "F", "T", "F", "F", "F", "F", "F", "F", "T", "T", "F", "F", "F", "F", "T", "F", "F", "2", "T", "T", "0", "F", "F", "F", "T", "F", "F", "F", "F", "T", "F", "T", "F", "F", "F");
+        riPwadmin.update(0, securityGroup, "F", "T", "T", "T", "T", "T", businessUnit, "F", "T", "T", "F", "F", "F", "F", "T", "F", "T", "F", "F", "T", "F", "F", "F");
+        snPwadmin.update(0, securityGroup, "F", "T", businessUnit, "F", "F", "F", "F", "F", "F", "F", "F", "F", "T", "T", "T", "T", "T", "T", "T", "T", "F", "F", "T", "F", "T", "T", "T", "F");
+        spcPwadmin.update(0, securityGroup, "F", "T", businessUnit, "F");
+        sfePwadmin.update(0, securityGroup, "F", "T", businessUnit, "T", "T", "F","F", "F", "F", "F", "F");
+        srPwadmin.update(0, securityGroup, "F", "T", businessUnit);
+        tmPwadmin.update(0, securityGroup, "F", "T", businessUnit, 2, "F", "F", "F", "F", "F");
+        amPwadmin.update(0, securityGroup, "F", "T", businessUnit, "F", "F", "F", "F", "F", "T", "F", "F", "T", "T", "F", "F", "F", "F");
+        dmPwadmin.update(0, securityGroup, "T", businessUnit, "T", "T", "T", "T", "T", "T", "T", "T", "T", "F", "F", "F", "F", "F", "T", "T", "T");
+        caPwadmin.update(0, securityGroup, "T", "T", "T", "T", "T", "T", "T", businessUnit, "T", "F", "T", "T", "F", "F", "T", "F", "T", "T", "F", "F", "T", "T", "T", "T", "F", "F", "F", "T", "F", "F", "F", "T", "F", "T", "T", "T");
 
     }
     

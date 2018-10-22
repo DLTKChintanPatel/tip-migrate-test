@@ -32,9 +32,10 @@ public class DmPwadmin  implements java.io.Serializable {
      private String alwSupersededDocPrint;
 
     public DmPwadmin() {
+        super();
     }
 
-    public DmPwadmin(long dmPwadminPk, String securityGroup, String alwReassign, String businessUnit, String modSpecificMotd, String allowDocumentCreation, String allowChkinChkout, String allowUndochkout, String allowMarkObs, String apprOverride, String alwApprGroupAdd, String alwRvrsRvsOther, String alwRvrsRvsCls, String alwClearIfRvrs, String allowReassignEmailCc, String allowSubscribeOwnLogin, String allowSubscribeAllLogin, String alwEditWoRev, String alwProcessRptPrint, String alwObsoleteDocPrint, String alwSupersededDocPrint) {
+    public void update(long dmPwadminPk, String securityGroup, String alwReassign, String businessUnit, String modSpecificMotd, String allowDocumentCreation, String allowChkinChkout, String allowUndochkout, String allowMarkObs, String apprOverride, String alwApprGroupAdd, String alwRvrsRvsOther, String alwRvrsRvsCls, String alwClearIfRvrs, String allowReassignEmailCc, String allowSubscribeOwnLogin, String allowSubscribeAllLogin, String alwEditWoRev, String alwProcessRptPrint, String alwObsoleteDocPrint, String alwSupersededDocPrint) {
        this.dmPwadminPk = dmPwadminPk;
        this.securityGroup = securityGroup;
        this.alwReassign = alwReassign;

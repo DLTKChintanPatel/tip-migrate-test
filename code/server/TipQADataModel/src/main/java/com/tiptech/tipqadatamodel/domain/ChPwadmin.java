@@ -32,9 +32,10 @@ public class ChPwadmin  implements java.io.Serializable {
      private String alwEditWoRev;
 
     public ChPwadmin() {
+        super();
     }
 
-    public ChPwadmin(long chPwadminPk, String securityGroup, String businessUnit, String modSpecificMotd, String alwReassign, String alwRvrsRvsOther, String alwRvrsRvsCls, String alwApprGroupAdd, String apprOverride, String allowProcWc, String allowProcWe, String allowProcWca, String allowProcWcl, String alwClearIfRvrs, String allowSubscribeOwnLogin, String allowSubscribeAllLogin, String allowDocumentCreation, String allowReassignEmailCc, String allowFracasReporting, String allowEarlyEditWclComments, String alwEditWoRev) {
+    public void update(long chPwadminPk, String securityGroup, String businessUnit, String modSpecificMotd, String alwReassign, String alwRvrsRvsOther, String alwRvrsRvsCls, String alwApprGroupAdd, String apprOverride, String allowProcWc, String allowProcWe, String allowProcWca, String allowProcWcl, String alwClearIfRvrs, String allowSubscribeOwnLogin, String allowSubscribeAllLogin, String allowDocumentCreation, String allowReassignEmailCc, String allowFracasReporting, String allowEarlyEditWclComments, String alwEditWoRev) {
        this.chPwadminPk = chPwadminPk;
        this.securityGroup = securityGroup;
        this.businessUnit = businessUnit;

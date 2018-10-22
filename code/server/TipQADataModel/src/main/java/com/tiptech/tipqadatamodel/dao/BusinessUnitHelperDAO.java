@@ -131,6 +131,7 @@ public class BusinessUnitHelperDAO {
         query.setParameter("INTRO_MTSN", new Long(0));
         query.setParameter("SHOW_INTRO_MTSN", new Long(0));
         query.setParameter("SHOW_CLOSE_MTSN", new Long(0));
+        query.setParameter("CLOSE_MTSN", new Long(0));
         query.setParameter("SHOW_AUTHOR", "F");
         query.setParameter("SHOW_AUTH_TILE", "F");
         query.setParameter("BUSINESS_UNIT", businessUnit);
@@ -1017,7 +1018,7 @@ public class BusinessUnitHelperDAO {
                     "VALUES (:MRP_TYPE, :MRP_VERSION, :BUSINESS_UNIT) ");
         
         SQLQuery query = session.createSQLQuery(sb.toString());
-        for(int i = 0; 1 < hostInfo.length; i++){
+        for(int i = 0; i < hostInfo.length; i++){
             query.setParameter("MRP_TYPE", hostInfo[i][0]);
             query.setParameter("MRP_VERSION", hostInfo[i][1]);
             query.setParameter("BUSINESS_UNIT", businessUnit);
@@ -1050,7 +1051,7 @@ public class BusinessUnitHelperDAO {
                     "VALUES (:INSPECTION_LEVEL, :INSP_LEVEL_NAME, :BUSINESS_UNIT, :TIP_DEFAULT, :PLAN_CODE) ");
         
         SQLQuery query = session.createSQLQuery(sb.toString());
-        for(int i = 0; 1 < sampleLevels.length; i++){
+        for(int i = 0; i < sampleLevels.length; i++){
             query.setParameter("INSPECTION_LEVEL", sampleLevels[i][0]);
             query.setParameter("INSP_LEVEL_NAME", sampleLevels[i][1]);
             query.setParameter("BUSINESS_UNIT", businessUnit);
@@ -1090,15 +1091,15 @@ public class BusinessUnitHelperDAO {
             {"E", "1916-T", "3.76", ".128"}        
         };
                 
-        sb.append("INSERT INTO G_STANDARD_DEVIATION (SAMPLE_CODE, INSPECTION_LEVEL, K_VALUE, F_VALUE, BUSINESS_UNIT) \n" +
+        sb.append("INSERT INTO G_STANDARD_DEVIATION (SAMPLE_CODE, INSPECTION_LEVEL, KVALUE, FVALUE, BUSINESS_UNIT) \n" +
                     "VALUES (:SAMPLE_CODE, :INSPECTION_LEVEL, :K_VALUE, :F_VALUE, :BUSINESS_UNIT) ");
         
         SQLQuery query = session.createSQLQuery(sb.toString());
-        for(int i = 0; 1 < standardDeviation.length; i++){
+        for(int i = 0; i < standardDeviation.length; i++){
             query.setParameter("SAMPLE_CODE", standardDeviation[i][0]);
             query.setParameter("INSPECTION_LEVEL", standardDeviation[i][1]);
             query.setParameter("K_VALUE", Double.parseDouble(standardDeviation[i][2]));
-            query.setParameter("K_VALUE", Double.parseDouble(standardDeviation[i][3]));
+            query.setParameter("F_VALUE", Double.parseDouble(standardDeviation[i][3]));
             query.setParameter("BUSINESS_UNIT", businessUnit);
             
             query.executeUpdate();
@@ -1148,7 +1149,7 @@ public class BusinessUnitHelperDAO {
                     ":TIP_DEFAULT, :SAMPLE_PLAN_TYPE, :REJECT_QTY) ");
         
         SQLQuery query = session.createSQLQuery(sb.toString());
-        for(int i = 0; 1 < aqlSample.length; i++){
+        for(int i = 0; i < aqlSample.length; i++){
             query.setParameter("SAMPLE_CODE", aqlSample[i][0]);
             query.setParameter("PLAN_CODE", aqlSample[i][3]);
             query.setParameter("SAMPLE_SIZE", Long.parseLong(aqlSample[i][1]));
@@ -1202,11 +1203,11 @@ public class BusinessUnitHelperDAO {
             {"Z14N", "0.4", "A", "32", "0"}, {"Z14N", "0.4", "B", "32", "0"}, {"Z14N", "0.4", "C", "32", "0"}, {"Z14N", "0.4", "D", "32", "0"}, 
             {"Z14N", "0.4", "E", "32", "0"}, {"Z14N", "0.4", "F", "32", "0"}, {"Z14N", "0.4", "G", "32", "0"}, {"Z14N", "0.4", "H", "32", "0"}, 
             {"Z14N", "0.4", "J", "125", "1"}, {"Z14N", "0.4", "K", "125", "1"}, {"Z14N", "0.4", "L", "200", "2"}, {"Z14N", "0.4", "M", "315", "3"},
-            {"Z14N", "0.4", "N", "500", "5"}, {"Z14N", "0.4", "P", "800", "7"}, {"Z14N", "0.4", "Q", "1250", "10"}, {"0.4", "R", "2000", "14"},
+            {"Z14N", "0.4", "N", "500", "5"}, {"Z14N", "0.4", "P", "800", "7"}, {"Z14N", "0.4", "Q", "1250", "10"}, {"Z14N","0.4", "R", "2000", "14"},
             {"Z14N", "0.65", "A", "20", "0"}, {"Z14N", "0.65", "B", "20", "0"}, {"Z14N", "0.65", "C", "20", "0"}, {"Z14N", "0.65", "D", "20", "0"},
             {"Z14N", "0.65", "E", "20", "0"}, {"Z14N", "0.65", "F", "20", "0"}, {"Z14N", "0.65", "G", "20", "0"}, {"Z14N", "0.65", "H", "80", "1"},
-            {"Z14N", "0.65", "J", "80", "1"}, {"Z14N", "0.65", "K", "125", "2"}, {"Z14N", "0.65", "L", "200", "3"}, {"0.65", "M", "315", "5"},
-            {"Z14N", "0.65", "N", "500", "7"}, {"Z14N", "0.65", "P", "800", "10"}, {"Z14N", "0.65", "Q", "1250", "14"}, {"0.65", "R", "2000", "21"},
+            {"Z14N", "0.65", "J", "80", "1"}, {"Z14N", "0.65", "K", "125", "2"}, {"Z14N", "0.65", "L", "200", "3"}, {"Z14N", "0.65", "M", "315", "5"},
+            {"Z14N", "0.65", "N", "500", "7"}, {"Z14N", "0.65", "P", "800", "10"}, {"Z14N", "0.65", "Q", "1250", "14"}, {"Z14N", "0.65", "R", "2000", "21"},
             {"Z14N", "1", "A", "13", "0"}, {"Z14N", "1", "B", "13", "0"}, {"Z14N", "1", "C", "13", "0"}, {"Z14N", "1", "D", "13", "0"},
             {"Z14N", "1", "E", "13", "0"}, {"Z14N", "1", "F", "13", "0"}, {"Z14N", "1", "G", "50", "1"}, {"Z14N", "1", "H", "50", "1"},
             {"Z14N", "1", "J", "80", "2"}, {"Z14N", "1", "K", "125", "3"}, {"Z14N", "1", "L", "200", "5"}, {"Z14N", "1", "M", "315", "7"},
@@ -1214,11 +1215,11 @@ public class BusinessUnitHelperDAO {
             {"Z14N", "1.5", "A", "8", "0"}, {"Z14N", "1.5", "B", "8", "0"}, {"Z14N", "1.5", "C", "8", "0"}, {"Z14N", "1.5", "D", "8", "0"},
             {"Z14N", "1.5", "E", "8", "0"}, {"Z14N", "1.5", "F", "32", "1"}, {"Z14N", "1.5", "G", "32", "1"}, {"Z14N", "1.5", "H", "50", "2"},
             {"Z14N", "1.5", "J", "80", "3"}, {"Z14N", "1.5", "K", "125", "5"}, {"Z14N", "1.5", "L", "200", "7"}, {"Z14N", "1.5", "M", "315", "10"},
-            {"Z14N", "1.5", "N", "500", "14"}, {"Z14N", "1.5", "P", "800", "21"}, {"Z14N", "1.5", "Q", "800", "21"}, {"1.5", "R", "800", "21"},
+            {"Z14N", "1.5", "N", "500", "14"}, {"Z14N", "1.5", "P", "800", "21"}, {"Z14N", "1.5", "Q", "800", "21"}, {"Z14N", "1.5", "R", "800", "21"},
             {"Z14N", "2.5", "A", "5", "0"}, {"Z14N", "2.5", "B", "5", "0"}, {"Z14N", "2.5", "C", "5", "0"}, {"Z14N", "2.5", "D", "5", "0"},
             {"Z14N", "2.5", "E", "20", "1"}, {"Z14N", "2.5", "F", "20", "1"}, {"Z14N", "2.5", "G", "32", "2"}, {"Z14N", "2.5", "H", "50", "3"},
-            {"Z14N", "2.5", "J", "80", "5"}, {"Z14N", "2.5", "K", "125", "7"}, {"Z14N", "2.5", "L", "200", "10"}, {"2.5", "M", "315", "14"},
-            {"Z14N", "2.5", "N", "500", "21"}, {"Z14N", "2.5", "P", "500", "21"}, {"Z14N", "2.5", "Q", "500", "21"}, {"2.5", "R", "500", "21"},
+            {"Z14N", "2.5", "J", "80", "5"}, {"Z14N", "2.5", "K", "125", "7"}, {"Z14N", "2.5", "L", "200", "10"}, {"Z14N", "2.5", "M", "315", "14"},
+            {"Z14N", "2.5", "N", "500", "21"}, {"Z14N", "2.5", "P", "500", "21"}, {"Z14N", "2.5", "Q", "500", "21"}, {"Z14N", "2.5", "R", "500", "21"},
             {"Z14N", "4", "A", "3", "0"}, {"Z14N", "4", "B", "3", "0"}, {"Z14N", "4", "C", "3", "0"}, {"Z14N", "4", "D", "13", "1"},
             {"Z14N", "4", "E", "13", "1"}, {"Z14N", "4", "F", "20", "2"}, {"Z14N", "4", "G", "32", "3"}, {"Z14N", "4", "H", "50", "5"},
             {"Z14N", "4", "J", "80", "7"}, {"Z14N", "4", "K", "125", "10"}, {"Z14N", "4", "L", "200", "14"}, {"Z14N", "4", "M", "315", "21"},
@@ -1310,11 +1311,11 @@ public class BusinessUnitHelperDAO {
             {"Z14T", "0.4", "A", "50", "0"}, {"Z14T", "0.4", "B", "50", "0"}, {"Z14T", "0.4", "C", "50", "0"}, {"Z14T", "0.4", "D", "50", "0"},
             {"Z14T", "0.4", "E", "50", "0"}, {"Z14T", "0.4", "F", "50", "0"}, {"Z14T", "0.4", "G", "50", "0"}, {"Z14T", "0.4", "H", "50", "0"},
             {"Z14T", "0.4", "J", "200", "1"}, {"Z14T", "0.4", "K", "200", "1"}, {"Z14T", "0.4", "L", "200", "1"}, {"Z14T", "0.4", "M", "315", "2"},
-            {"Z14T", "0.4", "N", "500", "3"}, {"Z14T", "0.4", "P", "800", "5"}, {"Z14T", "0.4", "Q", "1250", "8"}, {"0.4", "R", "2000", "12"},
-            {"Z14T", "0.4", "S", "2000", "12"}, {"Z14T", "0.65", "A", "32", "0"}, {"Z14T", "0.65", "B", "32", "0"}, {"0.65", "C", "32", "0"},
+            {"Z14T", "0.4", "N", "500", "3"}, {"Z14T", "0.4", "P", "800", "5"}, {"Z14T", "0.4", "Q", "1250", "8"}, {"Z14T", "0.4", "R", "2000", "12"},
+            {"Z14T", "0.4", "S", "2000", "12"}, {"Z14T", "0.65", "A", "32", "0"}, {"Z14T", "0.65", "B", "32", "0"}, {"Z14T", "0.65", "C", "32", "0"},
             {"Z14T", "0.65", "D", "32", "0"}, {"Z14T", "0.65", "E", "32", "0"}, {"Z14T", "0.65", "F", "32", "0"}, {"Z14T", "0.65", "G", "32", "0"},
-            {"Z14T", "0.65", "H", "125", "1"}, {"Z14T", "0.65", "J", "125", "1"}, {"Z14T", "0.65", "K", "125", "1"}, {"0.65", "L", "200", "2"},
-            {"Z14T", "0.65", "M", "315", "3"}, {"Z14T", "0.65", "N", "500", "5"}, {"Z14T", "0.65", "P", "800", "8"}, {"0.65", "Q", "1250", "12"},
+            {"Z14T", "0.65", "H", "125", "1"}, {"Z14T", "0.65", "J", "125", "1"}, {"Z14T", "0.65", "K", "125", "1"}, {"Z14T", "0.65", "L", "200", "2"},
+            {"Z14T", "0.65", "M", "315", "3"}, {"Z14T", "0.65", "N", "500", "5"}, {"Z14T", "0.65", "P", "800", "8"}, {"Z14T", "0.65", "Q", "1250", "12"},
             {"Z14T", "0.65", "R", "2000", "18"}, {"Z14T", "0.65", "S", "2000", "18"}, {"Z14T", "1", "A", "20", "0"}, {"Z14T", "1", "B", "20", "0"},
             {"Z14T", "1", "C", "20", "0"}, {"Z14T", "1", "D", "20", "0"}, {"Z14T", "1", "E", "20", "0"}, {"Z14T", "1", "F", "20", "0"},
             {"Z14T", "1", "G", "80", "1"}, {"Z14T", "1", "H", "80", "1"}, {"Z14T", "1", "J", "80", "1"}, {"Z14T", "1", "K", "125", "2"},
@@ -1322,12 +1323,12 @@ public class BusinessUnitHelperDAO {
             {"Z14T", "1", "Q", "1250", "18"}, {"Z14T", "1", "R", "1250", "18"}, {"Z14T", "1", "S", "1250", "18"}, {"Z14T", "1.5", "A", "13", "0"},
             {"Z14T", "1.5", "B", "13", "0"}, {"Z14T", "1.5", "C", "13", "0"}, {"Z14T", "1.5", "D", "13", "0"}, {"Z14T", "1.5", "E", "13", "0"},
             {"Z14T", "1.5", "F", "50", "1"}, {"Z14T", "1.5", "G", "50", "1"}, {"Z14T", "1.5", "H", "50", "1"}, {"Z14T", "1.5", "J", "80", "2"},
-            {"Z14T", "1.5", "K", "125", "3"}, {"Z14T", "1.5", "L", "200", "5"}, {"Z14T", "1.5", "M", "315", "8"}, {"1.5", "N", "500", "12"},
-            {"Z14T", "1.5", "P", "800", "18"}, {"Z14T", "1.5", "Q", "800", "18"}, {"Z14T", "1.5", "R", "800", "18"}, {"1.5", "S", "800", "18"},
+            {"Z14T", "1.5", "K", "125", "3"}, {"Z14T", "1.5", "L", "200", "5"}, {"Z14T", "1.5", "M", "315", "8"}, {"Z14T", "1.5", "N", "500", "12"},
+            {"Z14T", "1.5", "P", "800", "18"}, {"Z14T", "1.5", "Q", "800", "18"}, {"Z14T", "1.5", "R", "800", "18"}, {"Z14T", "1.5", "S", "800", "18"},
             {"Z14T", "2.5", "A", "8", "0"}, {"Z14T", "2.5", "B", "8", "0"}, {"Z14T", "2.5", "C", "8", "0"}, {"Z14T", "2.5", "D", "8", "0"},
             {"Z14T", "2.5", "E", "32", "1"}, {"Z14T", "2.5", "F", "32", "1"}, {"Z14T", "2.5", "G", "32", "1"}, {"Z14T", "2.5", "H", "50", "2"},
             {"Z14T", "2.5", "J", "80", "3"}, {"Z14T", "2.5", "K", "125", "5"}, {"Z14T", "2.5", "L", "200", "8"}, {"Z14T", "2.5", "M", "315", "12"},
-            {"Z14T", "2.5", "N", "500", "18"}, {"Z14T", "2.5", "P", "500", "18"}, {"Z14T", "2.5", "Q", "500", "18"}, {"2.5", "R", "500", "18"},
+            {"Z14T", "2.5", "N", "500", "18"}, {"Z14T", "2.5", "P", "500", "18"}, {"Z14T", "2.5", "Q", "500", "18"}, {"Z14T", "2.5", "R", "500", "18"},
             {"Z14T", "2.5", "S", "500", "18"}, {"Z14T", "4", "A", "5", "0"}, {"Z14T", "4", "B", "5", "0"}, {"Z14T", "4", "C", "5", "0"},
             {"Z14T", "4", "D", "20", "1"}, {"Z14T", "4", "E", "20", "1"}, {"Z14T", "4", "F", "20", "1"}, {"Z14T", "4", "G", "32", "2"},
             {"Z14T", "4", "H", "50", "3"}, {"Z14T", "4", "J", "80", "5"}, {"Z14T", "4", "K", "125", "8"}, {"Z14T", "4", "L", "200", "12"},
@@ -1496,13 +1497,13 @@ public class BusinessUnitHelperDAO {
             {"Z14R", "1000", "N", "2", "30"}, {"Z14R", "1000", "P", "2", "30"}, {"Z14R", "1000", "Q", "2", "30"}, {"Z14R", "1000", "R", "2", "30"}
         };
                 
-        sb.append("INSERT INTO G_AQL_SAMPLE (AQL, SAMPLE_CODE, PLAN_CODE, SAMPLE_SIZE, REJECT_QTY, R_STATUS, \n" +
+        sb.append("INSERT INTO G_AQL_SAMPLE (AQL, SAMPLE_CODE, PLAN_CODE, SAMPLE_SIZE, R_STATUS, \n" +
                     "BUSINESS_UNIT, TIP_DEFAULT, REJECT_QTY) \n" +
                     "VALUES (:AQL, :SAMPLE_CODE, :PLAN_CODE, :SAMPLE_SIZE, :R_STATUS, :BUSINESS_UNIT, \n" +
                     ":TIP_DEFAULT, :REJECT_QTY) ");
         
         SQLQuery query = session.createSQLQuery(sb.toString());
-        for(int i = 0; 1 < aqlSample.length; i++){
+        for(int i = 0; i < aqlSample.length; i++){
             query.setParameter("AQL", Double.parseDouble(aqlSample[i][1]));
             query.setParameter("SAMPLE_CODE", aqlSample[i][2]);
             query.setParameter("PLAN_CODE", aqlSample[i][0]);
@@ -1604,7 +1605,7 @@ public class BusinessUnitHelperDAO {
                     "VALUES (:INSPECTION_LEVEL, :CODE_LETTER, :LOT_SIZE, :R_STATUS, :BUSINESS_UNIT, :TIP_DEFAULT) ");
         
         SQLQuery query = session.createSQLQuery(sb.toString());
-        for(int i = 0; 1 < sampleLetter.length; i++){
+        for(int i = 0; i < sampleLetter.length; i++){
             query.setParameter("INSPECTION_LEVEL", sampleLetter[i][0]);
             query.setParameter("CODE_LETTER", sampleLetter[i][2]);
             query.setParameter("LOT_SIZE", Long.parseLong(sampleLetter[i][1]));
@@ -1640,7 +1641,7 @@ public class BusinessUnitHelperDAO {
                     "VALUES (:AUTO_LEVEL, :AUTO_LEVEL_DESC, :AUTO_LEVEL_ORDER, :PLAN_CODE, :BUSINESS_UNIT, :TIP_DEFAULT, :SAMPLE_TYPE) ");
         
         SQLQuery query = session.createSQLQuery(sb.toString());
-        for(int i = 0; 1 < autoLevels.length; i++){
+        for(int i = 0; i < autoLevels.length; i++){
             query.setParameter("AUTO_LEVEL", autoLevels[i][0]);
             query.setParameter("AUTO_LEVEL_DESC", autoLevels[i][1]);
             query.setParameter("AUTO_LEVEL_ORDER", Long.parseLong(autoLevels[i][2]));
@@ -1663,7 +1664,7 @@ public class BusinessUnitHelperDAO {
                     "VALUES (:BUSINESS_UNIT, :SERVICE_TYPE, :INTERFACE_TYPE, :AGENT_TYPE) ");
         
         SQLQuery query = session.createSQLQuery(sb.toString());
-        for(int i = 0; 1 < agentType.length; i++){
+        for(int i = 0; i < agentType.length; i++){
             query.setParameter("BUSINESS_UNIT", businessUnit);
             query.setParameter("SERVICE_TYPE", "CRONS");
             query.setParameter("INTERFACE_TYPE", "CRONS");
@@ -1685,7 +1686,7 @@ public class BusinessUnitHelperDAO {
                     "VALUES (:BUSINESS_UNIT, :SERVICE_TYPE, :INTERFACE_TYPE, :AGENT_TYPE) ");
         
         SQLQuery query = session.createSQLQuery(sb.toString());
-        for(int i = 0; 1 < agentType.length; i++){
+        for(int i = 0; i < agentType.length; i++){
             query.setParameter("BUSINESS_UNIT", businessUnit);
             query.setParameter("SERVICE_TYPE", "REPORTS");
             query.setParameter("INTERFACE_TYPE", "REPORTS");
@@ -1711,7 +1712,7 @@ public class BusinessUnitHelperDAO {
                     "VALUES (:BUSINESS_UNIT, :SERVICE_TYPE, :INTERFACE_TYPE, :AGENT_TYPE) ");
         
         SQLQuery query = session.createSQLQuery(sb.toString());
-        for(int i = 0; 1 < agentType.length; i++){
+        for(int i = 0; i < agentType.length; i++){
             query.setParameter("BUSINESS_UNIT", businessUnit);
             query.setParameter("SERVICE_TYPE", "DELTEK");
             query.setParameter("INTERFACE_TYPE", "DELTEKTOQA");
@@ -1736,7 +1737,7 @@ public class BusinessUnitHelperDAO {
                     "VALUES (:BUSINESS_UNIT, :SERVICE_TYPE, :INTERFACE_TYPE, :AGENT_TYPE) ");
         
         SQLQuery query = session.createSQLQuery(sb.toString());
-        for(int i = 0; 1 < agentType.length; i++){
+        for(int i = 0; i < agentType.length; i++){
             query.setParameter("BUSINESS_UNIT", businessUnit);
             query.setParameter("SERVICE_TYPE", "DELTEK");
             query.setParameter("INTERFACE_TYPE", "QATODELTEK");
@@ -1762,7 +1763,7 @@ public class BusinessUnitHelperDAO {
                     "VALUES (:BUSINESS_UNIT, :SERVICE_TYPE, :INTERFACE_TYPE, :AGENT_TYPE) ");
         
         SQLQuery query = session.createSQLQuery(sb.toString());
-        for(int i = 0; 1 < agentType.length; i++){
+        for(int i = 0; i < agentType.length; i++){
             query.setParameter("BUSINESS_UNIT", businessUnit);
             query.setParameter("SERVICE_TYPE", "INFOR");
             query.setParameter("INTERFACE_TYPE", "INFORTOQA");
@@ -1787,7 +1788,7 @@ public class BusinessUnitHelperDAO {
                     "VALUES (:BUSINESS_UNIT, :SERVICE_TYPE, :INTERFACE_TYPE, :AGENT_TYPE) ");
         
         SQLQuery query = session.createSQLQuery(sb.toString());
-        for(int i = 0; 1 < agentType.length; i++){
+        for(int i = 0; i < agentType.length; i++){
             query.setParameter("BUSINESS_UNIT", businessUnit);
             query.setParameter("SERVICE_TYPE", "INFOR");
             query.setParameter("INTERFACE_TYPE", "QATOINFOR");
@@ -1812,7 +1813,7 @@ public class BusinessUnitHelperDAO {
                     "VALUES (:BUSINESS_UNIT, :SERVICE_TYPE, :INTERFACE_TYPE, :AGENT_TYPE) ");
         
         SQLQuery query = session.createSQLQuery(sb.toString());
-        for(int i = 0; 1 < agentType.length; i++){
+        for(int i = 0; i < agentType.length; i++){
             query.setParameter("BUSINESS_UNIT", businessUnit);
             query.setParameter("SERVICE_TYPE", "MANUGISTICS");
             query.setParameter("INTERFACE_TYPE", "QAVALIDATION");
@@ -1834,7 +1835,7 @@ public class BusinessUnitHelperDAO {
                     "VALUES (:BUSINESS_UNIT, :SERVICE_TYPE, :INTERFACE_TYPE, :AGENT_TYPE) ");
         
         SQLQuery query = session.createSQLQuery(sb.toString());
-        for(int i = 0; 1 < agentType.length; i++){
+        for(int i = 0; i < agentType.length; i++){
             query.setParameter("BUSINESS_UNIT", businessUnit);
             query.setParameter("SERVICE_TYPE", "MANUGISTICS");
             query.setParameter("INTERFACE_TYPE", "MANUGISTICS");
@@ -1860,7 +1861,7 @@ public class BusinessUnitHelperDAO {
                     "VALUES (:BUSINESS_UNIT, :SERVICE_TYPE, :INTERFACE_TYPE, :AGENT_TYPE) ");
         
         SQLQuery query = session.createSQLQuery(sb.toString());
-        for(int i = 0; 1 < agentType.length; i++){
+        for(int i = 0; i < agentType.length; i++){
             query.setParameter("BUSINESS_UNIT", businessUnit);
             query.setParameter("SERVICE_TYPE", "MSDAX");
             query.setParameter("INTERFACE_TYPE", "MSDAXTOQA");
@@ -1885,7 +1886,7 @@ public class BusinessUnitHelperDAO {
                     "VALUES (:BUSINESS_UNIT, :SERVICE_TYPE, :INTERFACE_TYPE, :AGENT_TYPE) ");
         
         SQLQuery query = session.createSQLQuery(sb.toString());
-        for(int i = 0; 1 < agentType.length; i++){
+        for(int i = 0; i < agentType.length; i++){
             query.setParameter("BUSINESS_UNIT", businessUnit);
             query.setParameter("SERVICE_TYPE", "MSDAX");
             query.setParameter("INTERFACE_TYPE", "QATOMSDAX");
@@ -1911,7 +1912,7 @@ public class BusinessUnitHelperDAO {
                     "VALUES (:BUSINESS_UNIT, :SERVICE_TYPE, :INTERFACE_TYPE, :AGENT_TYPE) ");
         
         SQLQuery query = session.createSQLQuery(sb.toString());
-        for(int i = 0; 1 < agentType.length; i++){
+        for(int i = 0; i < agentType.length; i++){
             query.setParameter("BUSINESS_UNIT", businessUnit);
             query.setParameter("SERVICE_TYPE", "ORACLE");
             query.setParameter("INTERFACE_TYPE", "ORACLETOQA");
@@ -1936,7 +1937,7 @@ public class BusinessUnitHelperDAO {
                     "VALUES (:BUSINESS_UNIT, :SERVICE_TYPE, :INTERFACE_TYPE, :AGENT_TYPE) ");
         
         SQLQuery query = session.createSQLQuery(sb.toString());
-        for(int i = 0; 1 < agentType.length; i++){
+        for(int i = 0; i < agentType.length; i++){
             query.setParameter("BUSINESS_UNIT", businessUnit);
             query.setParameter("SERVICE_TYPE", "ORACLE");
             query.setParameter("INTERFACE_TYPE", "QATOORACLE");
@@ -1962,7 +1963,7 @@ public class BusinessUnitHelperDAO {
                     "VALUES (:BUSINESS_UNIT, :SERVICE_TYPE, :INTERFACE_TYPE, :AGENT_TYPE) ");
         
         SQLQuery query = session.createSQLQuery(sb.toString());
-        for(int i = 0; 1 < agentType.length; i++){
+        for(int i = 0; i < agentType.length; i++){
             query.setParameter("BUSINESS_UNIT", businessUnit);
             query.setParameter("SERVICE_TYPE", "SAP");
             query.setParameter("INTERFACE_TYPE", "QATOSAP");
@@ -1989,7 +1990,7 @@ public class BusinessUnitHelperDAO {
                     "VALUES (:BUSINESS_UNIT, :SERVICE_TYPE, :INTERFACE_TYPE, :AGENT_TYPE) ");
         
         SQLQuery query = session.createSQLQuery(sb.toString());
-        for(int i = 0; 1 < agentType.length; i++){
+        for(int i = 0; i < agentType.length; i++){
             query.setParameter("BUSINESS_UNIT", businessUnit);
             query.setParameter("SERVICE_TYPE", "TIPA");
             query.setParameter("INTERFACE_TYPE", "HOSTTOQA");

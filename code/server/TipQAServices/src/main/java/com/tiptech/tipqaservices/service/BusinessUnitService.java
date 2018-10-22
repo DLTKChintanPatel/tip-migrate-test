@@ -306,19 +306,19 @@ public class BusinessUnitService {
     private void handleInsertingSecurityGroupAndPwAdmin(GBusinessUnit businessUnitObj, Session session) throws Exception{
         String businessUnit = businessUnitObj.getBusinessUnit();
         AcSecurityGroup secGroup = new AcSecurityGroup(0, "SUPERUSER", "Administrator's Security Group", businessUnit, "T", "T", "F", "F", "D", "D", "D", "D", "D", "D", "F",  "F",  "F",  "F",  "F", "A", "T", "F", "F", "F", "F", "F", "F", "T", "T");
-        CaPwadmin caPwadmin = null;
-        AcPwadmin acPwadmin = null;
-        ChPwadmin chPwadmin = null;
-        IpPwadmin ipPwadmin = null;
-        NcPwadmin ncPwadmin = null;
-        RiPwadmin riPwadmin = null;
-        SnPwadmin snPwadmin = null;
-        SpcPwadmin spcPwadmin = null;
-        SfePwadmin sfePwadmin = null;
-        SrPwadmin srPwadmin = null;
-        TmPwadmin tmPwadmin = null;
-        AmPwadmin amPwadmin = null;
-        DmPwadmin dmPwadmin = null;
+        CaPwadmin caPwadmin =  new CaPwadmin();
+        AcPwadmin acPwadmin = new AcPwadmin();
+        ChPwadmin chPwadmin =  new ChPwadmin();
+        IpPwadmin ipPwadmin =  new IpPwadmin();
+        NcPwadmin ncPwadmin =  new NcPwadmin();
+        RiPwadmin riPwadmin =  new RiPwadmin();
+        SnPwadmin snPwadmin =  new SnPwadmin();
+        SpcPwadmin spcPwadmin =  new SpcPwadmin();
+        SfePwadmin sfePwadmin =  new SfePwadmin();
+        SrPwadmin srPwadmin =  new SrPwadmin();
+        TmPwadmin tmPwadmin =  new TmPwadmin();
+        AmPwadmin amPwadmin =  new AmPwadmin();
+        DmPwadmin dmPwadmin =  new DmPwadmin();
         securityGroupService.setDeafultPwadmins(caPwadmin, acPwadmin, chPwadmin, ipPwadmin, ncPwadmin, riPwadmin, snPwadmin, spcPwadmin, sfePwadmin, srPwadmin, tmPwadmin, amPwadmin, dmPwadmin, "SUPERUSER", businessUnit);
         ZNextId zNextIdForGt = new ZNextId(0, "AC_GT_ACCESS", "AC_GTSN", 1, businessUnit);
         GtPwadmin gtPwadmin = new GtPwadmin(0, 1, "F", "T", "F", "F", businessUnit, "F", "F", "F", "F", "F", "F", "F", "F", "F", "F", "T", "T", "F", "F", "F", "F");
@@ -354,7 +354,7 @@ public class BusinessUnitService {
         String businessUnit = businessUnitObj.getBusinessUnit();
         GSamplePlans samplePlan1 = new GSamplePlans(0, "%", businessUnit, "Percentage", new Long(1), "T", "T", "T");
         GSamplePlans samplePlan2 = new GSamplePlans(0, "F", businessUnit, "Fixed Quantity", new Long(2), "T", "T", "T");
-        GSamplePlans samplePlan3 = new GSamplePlans(0, "AUTO", businessUnit, "Automatic Sampling Code", new Long(3), "T", null, "T");
+        GSamplePlans samplePlan3 = new GSamplePlans(0, "AUTO", businessUnit, "Automatic Sampling Code", new Long(3), "T", "F", "T");
         GSamplePlans samplePlan4 = new GSamplePlans(0, "Z14", businessUnit, "ANSI/ASQC Z1.4 Sampling Procedure", new Long(4), "T", "T", "T");
         GSamplePlans samplePlan5 = new GSamplePlans(0, "1916", businessUnit, "MIL-STD 1916 Sampling Procedure", new Long(5), "T", "T", "T");
         businessUnitHelperDao.saveOrUpdateObjectInDb(samplePlan1, session);
@@ -500,6 +500,7 @@ public class BusinessUnitService {
         ipType.setEditPn("T");
         ipType.setEditProject("T");
         ipType.setEditContract("T");
+        ipType.setContractValidate("O");
         ipType.setProgramValidate("O");
         ipType.setLocationValidate("O");
         ipType.setUseSerialFromSn("T");
@@ -569,6 +570,7 @@ public class BusinessUnitService {
         ipType.setTypeOrder(new Long(1));
         ipType.setRevisionDate(dateUtils.getCurrentDBDate());
         ipType.setRevisedBy("system");
+        ipType.setLockManProcRef("F");
         
     }
     
@@ -603,6 +605,7 @@ public class BusinessUnitService {
         ipSetup.setToolNumbersEntered("N");
         ipSetup.setLockoutZCritInspLevel("T");
         ipSetup.setReqNewCritReadyAppr("F");
+        ipSetup.setSkipactive("F");
     }
 
 }

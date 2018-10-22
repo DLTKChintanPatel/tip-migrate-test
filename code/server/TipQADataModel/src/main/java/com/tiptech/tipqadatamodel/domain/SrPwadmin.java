@@ -16,9 +16,10 @@ public class SrPwadmin  implements java.io.Serializable {
      private String businessUnit;
 
     public SrPwadmin() {
+        super();
     }
 
-    public SrPwadmin(long srPwadminPk, String securityGroup, String modSpecificHlp, String modSpecificMotd, String businessUnit) {
+    public void update(long srPwadminPk, String securityGroup, String modSpecificHlp, String modSpecificMotd, String businessUnit) {
        this.srPwadminPk = srPwadminPk;
        this.securityGroup = securityGroup;
        this.modSpecificHlp = modSpecificHlp;

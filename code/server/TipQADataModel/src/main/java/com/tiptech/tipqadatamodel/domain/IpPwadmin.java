@@ -33,9 +33,10 @@ public class IpPwadmin  implements java.io.Serializable {
      private String allowInspectReverse;
 
     public IpPwadmin() {
+        super();                
     }
 
-    public IpPwadmin(long ipPwadminPk, String securityGroup, String modSpecificHlp, String modSpecificMotd, String editClosedInsp, String editClosedQty, String editClosedSerial, String businessUnit, String useTemplates, String insertCriteria, String allowEditKeyData, String allowOffline, String allowUnlockOffline, String allowConfigUpdate, String allowViewEditInspections, String allowEditInspectBy, String allowCompleteInspection, String allowUncheckFaiComplete, String allowCheckFaiRecComplete, String allowEditClsInspCrit, String allowConfigCreate, String allowInspectReverse) {
+    public void update(long ipPwadminPk, String securityGroup, String modSpecificHlp, String modSpecificMotd, String editClosedInsp, String editClosedQty, String editClosedSerial, String businessUnit, String useTemplates, String insertCriteria, String allowEditKeyData, String allowOffline, String allowUnlockOffline, String allowConfigUpdate, String allowViewEditInspections, String allowEditInspectBy, String allowCompleteInspection, String allowUncheckFaiComplete, String allowCheckFaiRecComplete, String allowEditClsInspCrit, String allowConfigCreate, String allowInspectReverse) {
        this.ipPwadminPk = ipPwadminPk;
        this.securityGroup = securityGroup;
        this.modSpecificHlp = modSpecificHlp;

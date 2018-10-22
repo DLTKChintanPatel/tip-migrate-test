@@ -24,9 +24,10 @@ public class SfePwadmin  implements java.io.Serializable {
      private String allowViewAllWorkOrderTime;
 
     public SfePwadmin() {
+        super();
     }
 
-    public SfePwadmin(long sfePwadminPk, String securityGroup, String modSpecificHlp, String modSpecificMotd, String businessUnit, String allowViewWorkOrderNotes, String allowViewNonconformTab, String workAssignmentsByDept, String workAssignmentsSupBy, String shopFloorInspection, String shopFloorManufacturing, String shopFloorOther, String allowViewAllWorkOrderTime) {
+    public void update(long sfePwadminPk, String securityGroup, String modSpecificHlp, String modSpecificMotd, String businessUnit, String allowViewWorkOrderNotes, String allowViewNonconformTab, String workAssignmentsByDept, String workAssignmentsSupBy, String shopFloorInspection, String shopFloorManufacturing, String shopFloorOther, String allowViewAllWorkOrderTime) {
        this.sfePwadminPk = sfePwadminPk;
        this.securityGroup = securityGroup;
        this.modSpecificHlp = modSpecificHlp;

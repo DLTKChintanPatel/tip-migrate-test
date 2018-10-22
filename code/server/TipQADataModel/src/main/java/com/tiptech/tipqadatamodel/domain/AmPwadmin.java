@@ -30,9 +30,10 @@ public class AmPwadmin  implements java.io.Serializable {
      private String allowAuditUnapprove;
 
     public AmPwadmin() {
+        super();
     }
 
-    public AmPwadmin(long amPwadminPk, String securityGroup, String modSpecificHlp, String modSpecificMotd, String businessUnit, String editCompletedAudit, String alwRvrsRvsCls, String alwRvrsRvsOther, String alwDelStatWa, String alwDelStatAll, String alwCompleteAudit, String alwAssignedToEditOnly, String insertCriteria, String alwProcessRptPrint, String alwProcessGridExport, String allowViewSupplierStatus, String allowEditSupplierStatus, String allowAuditApprove, String allowAuditUnapprove) {
+    public void update(long amPwadminPk, String securityGroup, String modSpecificHlp, String modSpecificMotd, String businessUnit, String editCompletedAudit, String alwRvrsRvsCls, String alwRvrsRvsOther, String alwDelStatWa, String alwDelStatAll, String alwCompleteAudit, String alwAssignedToEditOnly, String insertCriteria, String alwProcessRptPrint, String alwProcessGridExport, String allowViewSupplierStatus, String allowEditSupplierStatus, String allowAuditApprove, String allowAuditUnapprove) {
        this.amPwadminPk = amPwadminPk;
        this.securityGroup = securityGroup;
        this.modSpecificHlp = modSpecificHlp;

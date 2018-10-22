@@ -37,9 +37,10 @@ public class RiPwadmin  implements java.io.Serializable {
      private String allowConfigCreate;
 
     public RiPwadmin() {
+        super();
     }
 
-    public RiPwadmin(long riPwadminPk, String securityGroup, String modSpecificHlp, String modSpecificMotd, String editClosedInsp, String recordSourceInsp, String editClosedQty, String editClosedSerial, String businessUnit, String alwInspReverse, String allowRtv, String allowScrap, String editQtysOnMaint, String allowEditKeyData, String insertCriteria, String allowMassUpdateMaster, String allowAddRemoveClause, String useTemplates, String allowDestroy, String allowReprocessAutomation, String allowNcr, String allowViewEditInspections, String allowConfigUpdate, String allowCheckFaiRecComplete, String allowConfigCreate) {
+    public void update(long riPwadminPk, String securityGroup, String modSpecificHlp, String modSpecificMotd, String editClosedInsp, String recordSourceInsp, String editClosedQty, String editClosedSerial, String businessUnit, String alwInspReverse, String allowRtv, String allowScrap, String editQtysOnMaint, String allowEditKeyData, String insertCriteria, String allowMassUpdateMaster, String allowAddRemoveClause, String useTemplates, String allowDestroy, String allowReprocessAutomation, String allowNcr, String allowViewEditInspections, String allowConfigUpdate, String allowCheckFaiRecComplete, String allowConfigCreate) {
         this.riPwadminPk = riPwadminPk;
         this.securityGroup = securityGroup;
         this.modSpecificHlp = modSpecificHlp;

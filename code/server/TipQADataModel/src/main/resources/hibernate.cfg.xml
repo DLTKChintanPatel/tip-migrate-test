@@ -389,6 +389,7 @@
     <mapping resource="com/tiptech/tipqadatamodel/domain/ChPwadmin.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/SpcPwadmin.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/SrPwadmin.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/GtPwadmin.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/TmPwadmin.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/GCustomerSiteContacts.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/GCustomerParts.hbm.xml"/>

@@ -17,15 +17,18 @@ public class AcPwadmin  implements java.io.Serializable {
      private String alwApprScheduleRecPurge;
 
     public AcPwadmin() {
+        super();
     }
 
-    public AcPwadmin(long acPwadminPk, String securityGroup, String businessUnit, long alwFullOrLimitedLoginEdit, String alwApprScheduleRecPurge) {
+    
+    public void update(long acPwadminPk, String securityGroup, String businessUnit, long alwFullOrLimitedLoginEdit, String alwApprScheduleRecPurge) {
        this.acPwadminPk = acPwadminPk;
        this.securityGroup = securityGroup;
        this.businessUnit = businessUnit;
        this.alwFullOrLimitedLoginEdit = alwFullOrLimitedLoginEdit;
        this.alwApprScheduleRecPurge = alwApprScheduleRecPurge;
     }
+    
    
     public long getAcPwadminPk() {
         return this.acPwadminPk;

@@ -22,9 +22,10 @@ public class TmPwadmin  implements java.io.Serializable {
      private String alwSkillValidationOverride;
 
     public TmPwadmin() {
+        super();
     }
 
-    public TmPwadmin(long tmPwadminPk, String securityGroup, String modSpecificHlp, String modSpecificMotd, String businessUnit, long personnelAccess, String editInstructorInfo, String removePersonnelFromSchedule, String editScaFields, String editReasonForAbsence, String alwSkillValidationOverride) {
+    public void update(long tmPwadminPk, String securityGroup, String modSpecificHlp, String modSpecificMotd, String businessUnit, long personnelAccess, String editInstructorInfo, String removePersonnelFromSchedule, String editScaFields, String editReasonForAbsence, String alwSkillValidationOverride) {
        this.tmPwadminPk = tmPwadminPk;
        this.securityGroup = securityGroup;
        this.modSpecificHlp = modSpecificHlp;

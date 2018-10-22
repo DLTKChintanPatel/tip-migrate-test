@@ -17,9 +17,10 @@ public class SpcPwadmin  implements java.io.Serializable {
      private String alwRecalcControlLimits;
 
     public SpcPwadmin() {
+        super();
     }
 
-    public SpcPwadmin(long spcPwadminPk, String securityGroup, String modSpecificHlp, String modSpecificMotd, String businessUnit, String alwRecalcControlLimits) {
+    public void update(long spcPwadminPk, String securityGroup, String modSpecificHlp, String modSpecificMotd, String businessUnit, String alwRecalcControlLimits) {
        this.spcPwadminPk = spcPwadminPk;
        this.securityGroup = securityGroup;
        this.modSpecificHlp = modSpecificHlp;
