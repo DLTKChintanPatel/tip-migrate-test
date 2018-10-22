@@ -1,4 +1,4 @@
-// LINT_TAG 309F08AC51B25F1D5AEC469E44055DF8EB96BC1F94F7155C6646E855CF455509
+// LINT_TAG 81D70C1D82C80D5A2BB1ABC6B5A2BBCA6A298EA3D7ACC67F581D3784F0230F9B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -37,6 +37,8 @@ import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import com.tiptech.tipqaservices.dto.BusinessUnitDTO;
 import com.tiptech.tipqaservices.dto.BusinessUnitListResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveOrUpdateBusinessUnitRequestDTO;
+import java.net.InetAddress;
+import java.net.UnknownHostException;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -425,9 +427,26 @@ public class BusinessUnitService {
         businessUnitHelperDao.insertDefaultSpcMachines(session, businessUnit);
     }   
     
-    private void handleAgentsDefaultData(GBusinessUnit businessUnitObj, Session session) throws SQLException{
+    private void handleAgentsDefaultData(GBusinessUnit businessUnitObj, Session session) throws SQLException, UnknownHostException{
         String businessUnit = businessUnitObj.getBusinessUnit();
         businessUnitHelperDao.insertDefaultHostInfo(session, businessUnit);
+        String serverName = InetAddress.getLocalHost().getHostName();
+        businessUnitHelperDao.insertAgentServer(session, serverName);
+        //TODO 10/21/2018 - need to change insertAgentServer to return the AGENT_SERVERS_PK value, this is the last parameter for each of the following calls
+//        businessUnitHelperDao.insertDefaultCronAgents(session, businessUnit, Long.MIN_VALUE);
+//        businessUnitHelperDao.insertDefaultReportAgents(session, businessUnit, Long.MIN_VALUE);
+//        businessUnitHelperDao.insertDefaultDeltekInboundAgents(session, businessUnit, Long.MIN_VALUE);
+//        businessUnitHelperDao.insertDefaultDeltekOutboundAgents(session, businessUnit, Long.MIN_VALUE);
+//        businessUnitHelperDao.insertDefaultInforInboundAgents(session, businessUnit, Long.MIN_VALUE);
+//        businessUnitHelperDao.insertDefaultInforOutboundAgents(session, businessUnit, Long.MIN_VALUE);
+//        businessUnitHelperDao.insertDefaultManugisticsValidationAgents(session, businessUnit, Long.MIN_VALUE);
+//        businessUnitHelperDao.insertDefaultManugisticsAgents(session, businessUnit, Long.MIN_VALUE);
+//        businessUnitHelperDao.insertDefaultMsDaxInboundAgents(session, businessUnit, Long.MIN_VALUE);
+//        businessUnitHelperDao.insertDefaultMsDaxOutboundAgents(session, businessUnit, Long.MIN_VALUE);
+//        businessUnitHelperDao.insertDefaultOracleInboundAgents(session, businessUnit, Long.MIN_VALUE);
+//        businessUnitHelperDao.insertDefaultOracleOutboundAgents(session, businessUnit, Long.MIN_VALUE);
+//        businessUnitHelperDao.insertDefaultSapOutboundAgents(session, businessUnit, Long.MIN_VALUE);
+//        businessUnitHelperDao.insertDefaultTipQaInboundAgents(session, businessUnit, Long.MIN_VALUE);
     }
     
     private void getDefaultIpType(IpType ipType, String businessUnit) throws SQLException{

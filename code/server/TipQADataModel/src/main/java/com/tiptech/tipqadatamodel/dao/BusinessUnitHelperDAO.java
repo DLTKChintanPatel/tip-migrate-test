@@ -1,4 +1,4 @@
-// LINT_TAG A6229C82EDDDB1C77A76A09A9BBF456F97EDC6BBC709F57FD225E6FCEA6E1FCA
+// LINT_TAG 89346456318463B05F03856442B13701C0C3CC16DE74A10A4B739A9CC9BEB083
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1651,6 +1651,487 @@ public class BusinessUnitHelperDAO {
             
             query.executeUpdate();
         }         
+    }
+    
+    public void insertDefaultCronAgents(Session session, String businessUnit, Long agentServerPk) throws SQLException{
+        StringBuilder sb = new StringBuilder(2000);
+        
+        String[] agentType= 
+        {"SNPROC", "EMAIL", "DPM", "AUTOSAMP", "GTCAL", "ESCALATION", "SRMNTHRSLT", "PODETAIL", "DASHBOARD", "RIROUTINGS", "APARCHIVE", "APPURGE"};
+        
+        sb.append("INSERT INTO G_AGENTS (BUSINESS_UNIT, SERVICE_TYPE, INTERFACE_TYPE, AGENT_TYPE) \n" +
+                    "VALUES (:BUSINESS_UNIT, :SERVICE_TYPE, :INTERFACE_TYPE, :AGENT_TYPE) ");
+        
+        SQLQuery query = session.createSQLQuery(sb.toString());
+        for(int i = 0; 1 < agentType.length; i++){
+            query.setParameter("BUSINESS_UNIT", businessUnit);
+            query.setParameter("SERVICE_TYPE", "CRONS");
+            query.setParameter("INTERFACE_TYPE", "CRONS");
+            query.setParameter("AGENT_TYPE", agentType[i]);
+            
+            query.executeUpdate();
+        } 
+        
+        //TODO 10/21/2018 - need to add call to insertAgentOptions and then insertAgentStatus for each agent type
+    }
+    
+    public void insertDefaultReportAgents(Session session, String businessUnit, Long agentServerPk) throws SQLException{
+        StringBuilder sb = new StringBuilder(2000);
+        
+        String[] agentType= 
+        {"SKIPLOT", "SRRATING", "RIWARNING"};
+        
+        sb.append("INSERT INTO G_AGENTS (BUSINESS_UNIT, SERVICE_TYPE, INTERFACE_TYPE, AGENT_TYPE) \n" +
+                    "VALUES (:BUSINESS_UNIT, :SERVICE_TYPE, :INTERFACE_TYPE, :AGENT_TYPE) ");
+        
+        SQLQuery query = session.createSQLQuery(sb.toString());
+        for(int i = 0; 1 < agentType.length; i++){
+            query.setParameter("BUSINESS_UNIT", businessUnit);
+            query.setParameter("SERVICE_TYPE", "REPORTS");
+            query.setParameter("INTERFACE_TYPE", "REPORTS");
+            query.setParameter("AGENT_TYPE", agentType[i]);
+            
+            query.executeUpdate();
+        }    
+        
+        //TODO 10/21/2018 - need to add call to insertAgentOptions and then insertAgentStatus for each agent type
+    }
+    
+    public void insertDefaultDeltekInboundAgents(Session session, String businessUnit, Long agentServerPk) throws SQLException{
+        StringBuilder sb = new StringBuilder(2000);
+        
+        //TODO 10/21/2018 - need to add call to insertAgentOptions passing in 'deltekinbound' the returned value
+        //will be the interfaceOptionsPk that is passed in to insertAgentStatus 
+        
+        String[] agentType= 
+        {"Contract", "ItemMaster", "Commodity", "Department", "WorkCenter", "Vendor", "WorkOrder", "SNAssign", "POLine",
+            "Receiver", "BOM", "Operation", "Routing", "Customer", "Personnel", "ASL"};
+        
+        sb.append("INSERT INTO G_AGENTS (BUSINESS_UNIT, SERVICE_TYPE, INTERFACE_TYPE, AGENT_TYPE) \n" +
+                    "VALUES (:BUSINESS_UNIT, :SERVICE_TYPE, :INTERFACE_TYPE, :AGENT_TYPE) ");
+        
+        SQLQuery query = session.createSQLQuery(sb.toString());
+        for(int i = 0; 1 < agentType.length; i++){
+            query.setParameter("BUSINESS_UNIT", businessUnit);
+            query.setParameter("SERVICE_TYPE", "DELTEK");
+            query.setParameter("INTERFACE_TYPE", "DELTEKTOQA");
+            query.setParameter("AGENT_TYPE", agentType[i]);
+            
+            query.executeUpdate();
+        }
+        
+        //TODO 10/21/2018 - need to add call to insertAgentOptions and then insertAgentStatus for each agent type
+    }
+    
+    public void insertDefaultDeltekOutboundAgents(Session session, String businessUnit, Long agentServerPk) throws SQLException{
+        StringBuilder sb = new StringBuilder(2000);
+        
+        //TODO 10/21/2018 - need to add call to insertAgentOptions passing in 'deltekoutbound' the returned value
+        //will be the interfaceOptionsPk that is passed in to insertAgentStatus
+        
+        String[] agentType= 
+        {"Operation", "VendorApproval", "ReceiverOut", "ASLOut", "Manufacturing"};
+        
+        sb.append("INSERT INTO G_AGENTS (BUSINESS_UNIT, SERVICE_TYPE, INTERFACE_TYPE, AGENT_TYPE) \n" +
+                    "VALUES (:BUSINESS_UNIT, :SERVICE_TYPE, :INTERFACE_TYPE, :AGENT_TYPE) ");
+        
+        SQLQuery query = session.createSQLQuery(sb.toString());
+        for(int i = 0; 1 < agentType.length; i++){
+            query.setParameter("BUSINESS_UNIT", businessUnit);
+            query.setParameter("SERVICE_TYPE", "DELTEK");
+            query.setParameter("INTERFACE_TYPE", "QATODELTEK");
+            query.setParameter("AGENT_TYPE", agentType[i]);
+            
+            query.executeUpdate();
+        }  
+
+        //TODO 10/21/2018 - need to add call to insertAgentOptions and then insertAgentStatus for each agent type        
+    }
+    
+    public void insertDefaultInforInboundAgents(Session session, String businessUnit, Long agentServerPk) throws SQLException{
+        StringBuilder sb = new StringBuilder(2000);
+        
+        //TODO 10/21/2018 - need to add call to insertAgentOptions passing in 'inforinbound' the returned value
+        //will be the interfaceOptionsPk that is passed in to insertAgentStatus
+        
+        String[] agentType= 
+        {"ItemMaster", "Commodity", "Vendor", "WorkOrder", "POQualityClause", "POLine",
+            "Receiver", "Project", "BOM", "Customer"};
+        
+        sb.append("INSERT INTO G_AGENTS (BUSINESS_UNIT, SERVICE_TYPE, INTERFACE_TYPE, AGENT_TYPE) \n" +
+                    "VALUES (:BUSINESS_UNIT, :SERVICE_TYPE, :INTERFACE_TYPE, :AGENT_TYPE) ");
+        
+        SQLQuery query = session.createSQLQuery(sb.toString());
+        for(int i = 0; 1 < agentType.length; i++){
+            query.setParameter("BUSINESS_UNIT", businessUnit);
+            query.setParameter("SERVICE_TYPE", "INFOR");
+            query.setParameter("INTERFACE_TYPE", "INFORTOQA");
+            query.setParameter("AGENT_TYPE", agentType[i]);
+            
+            query.executeUpdate();
+        }  
+
+        //TODO 10/21/2018 - need to add call to insertAgentOptions and then insertAgentStatus for each agent type        
+    }
+    
+    public void insertDefaultInforOutboundAgents(Session session, String businessUnit, Long agentServerPk) throws SQLException{
+        StringBuilder sb = new StringBuilder(2000);
+        
+        //TODO 10/21/2018 - need to add call to insertAgentOptions passing in 'inforoutbound' the returned value
+        //will be the interfaceOptionsPk that is passed in to insertAgentStatus
+        
+        String[] agentType= 
+        {"ReceiverOut", "In-Process", "Purchase", "Certifications"};
+        
+        sb.append("INSERT INTO G_AGENTS (BUSINESS_UNIT, SERVICE_TYPE, INTERFACE_TYPE, AGENT_TYPE) \n" +
+                    "VALUES (:BUSINESS_UNIT, :SERVICE_TYPE, :INTERFACE_TYPE, :AGENT_TYPE) ");
+        
+        SQLQuery query = session.createSQLQuery(sb.toString());
+        for(int i = 0; 1 < agentType.length; i++){
+            query.setParameter("BUSINESS_UNIT", businessUnit);
+            query.setParameter("SERVICE_TYPE", "INFOR");
+            query.setParameter("INTERFACE_TYPE", "QATOINFOR");
+            query.setParameter("AGENT_TYPE", agentType[i]);
+            
+            query.executeUpdate();
+        }
+        
+        //TODO 10/21/2018 - need to add call to insertAgentOptions and then insertAgentStatus for each agent type
+    }
+    
+    public void insertDefaultManugisticsValidationAgents(Session session, String businessUnit, Long agentServerPk) throws SQLException{
+        StringBuilder sb = new StringBuilder(2000);
+        
+        //TODO 10/21/2018 - need to add call to insertAgentOptions passing in 'qavalidation' the returned value
+        //will be the interfaceOptionsPk that is passed in to insertAgentStatus
+        
+        String[] agentType= 
+        {"ItemMaster", "Vendor", "WorkOrder", "Receiver", "Project"};
+        
+        sb.append("INSERT INTO G_AGENTS (BUSINESS_UNIT, SERVICE_TYPE, INTERFACE_TYPE, AGENT_TYPE) \n" +
+                    "VALUES (:BUSINESS_UNIT, :SERVICE_TYPE, :INTERFACE_TYPE, :AGENT_TYPE) ");
+        
+        SQLQuery query = session.createSQLQuery(sb.toString());
+        for(int i = 0; 1 < agentType.length; i++){
+            query.setParameter("BUSINESS_UNIT", businessUnit);
+            query.setParameter("SERVICE_TYPE", "MANUGISTICS");
+            query.setParameter("INTERFACE_TYPE", "QAVALIDATION");
+            query.setParameter("AGENT_TYPE", agentType[i]);
+            
+            query.executeUpdate();
+        } 
+        
+        //TODO 10/21/2018 - need to add call to insertAgentOptions and then insertAgentStatus for each agent type
+    }
+    
+    public void insertDefaultManugisticsAgents(Session session, String businessUnit, Long agentServerPk) throws SQLException{
+        StringBuilder sb = new StringBuilder(2000);
+        
+        String[] agentType= 
+        {"QAACKNOWLEDGE", "QATRANSACTION", "SRTOMANU"};
+        
+        sb.append("INSERT INTO G_AGENTS (BUSINESS_UNIT, SERVICE_TYPE, INTERFACE_TYPE, AGENT_TYPE) \n" +
+                    "VALUES (:BUSINESS_UNIT, :SERVICE_TYPE, :INTERFACE_TYPE, :AGENT_TYPE) ");
+        
+        SQLQuery query = session.createSQLQuery(sb.toString());
+        for(int i = 0; 1 < agentType.length; i++){
+            query.setParameter("BUSINESS_UNIT", businessUnit);
+            query.setParameter("SERVICE_TYPE", "MANUGISTICS");
+            query.setParameter("INTERFACE_TYPE", "MANUGISTICS");
+            query.setParameter("AGENT_TYPE", agentType[i]);
+            
+            query.executeUpdate();
+        } 
+        
+        //TODO 10/21/2018 - need to add call to insertAgentOptions and then insertAgentStatus for each agent type
+    }
+    
+    public void insertDefaultMsDaxInboundAgents(Session session, String businessUnit, Long agentServerPk) throws SQLException{
+        StringBuilder sb = new StringBuilder(2000);
+        
+        //TODO 10/21/2018 - need to add call to insertAgentOptions passing in 'msdaxinbound' the returned value
+        //will be the interfaceOptionsPk that is passed in to insertAgentStatus
+        
+        String[] agentType= 
+        {"Contract", "ItemMaster", "Commodity", "Department", "Vendor", "WorkOrder", "WorkOrderPickList", "SNAssign", "POLine",
+            "Receiver", "BOM", "Routing", "Customer", "Personnel", "ASL"};
+        
+        sb.append("INSERT INTO G_AGENTS (BUSINESS_UNIT, SERVICE_TYPE, INTERFACE_TYPE, AGENT_TYPE) \n" +
+                    "VALUES (:BUSINESS_UNIT, :SERVICE_TYPE, :INTERFACE_TYPE, :AGENT_TYPE) ");
+        
+        SQLQuery query = session.createSQLQuery(sb.toString());
+        for(int i = 0; 1 < agentType.length; i++){
+            query.setParameter("BUSINESS_UNIT", businessUnit);
+            query.setParameter("SERVICE_TYPE", "MSDAX");
+            query.setParameter("INTERFACE_TYPE", "MSDAXTOQA");
+            query.setParameter("AGENT_TYPE", agentType[i]);
+            
+            query.executeUpdate();
+        } 
+        
+        //TODO 10/21/2018 - need to add call to insertAgentOptions and then insertAgentStatus for each agent type
+    }
+    
+    public void insertDefaultMsDaxOutboundAgents(Session session, String businessUnit, Long agentServerPk) throws SQLException{
+        StringBuilder sb = new StringBuilder(2000);
+        
+        //TODO 10/21/2018 - need to add call to insertAgentOptions passing in 'msdaxoutbound' the returned value
+        //will be the interfaceOptionsPk that is passed in to insertAgentStatus
+        
+        String[] agentType= 
+        {"VendorApproval", "ReceiverOut", "ASLOut"};
+        
+        sb.append("INSERT INTO G_AGENTS (BUSINESS_UNIT, SERVICE_TYPE, INTERFACE_TYPE, AGENT_TYPE) \n" +
+                    "VALUES (:BUSINESS_UNIT, :SERVICE_TYPE, :INTERFACE_TYPE, :AGENT_TYPE) ");
+        
+        SQLQuery query = session.createSQLQuery(sb.toString());
+        for(int i = 0; 1 < agentType.length; i++){
+            query.setParameter("BUSINESS_UNIT", businessUnit);
+            query.setParameter("SERVICE_TYPE", "MSDAX");
+            query.setParameter("INTERFACE_TYPE", "QATOMSDAX");
+            query.setParameter("AGENT_TYPE", agentType[i]);
+            
+            query.executeUpdate();
+        }   
+        
+        //TODO 10/21/2018 - need to add call to insertAgentOptions and then insertAgentStatus for each agent type
+    }
+    
+    public void insertDefaultOracleInboundAgents(Session session, String businessUnit, Long agentServerPk) throws SQLException{
+        StringBuilder sb = new StringBuilder(2000);
+        
+        //TODO 10/21/2018 - need to add call to insertAgentOptions passing in 'oracleinbound' the returned value
+        //will be the interfaceOptionsPk that is passed in to insertAgentStatus
+        
+        String[] agentType= 
+        {"Contract", "ItemMaster", "Commodity", "Vendor", "WorkOrder", "POLine",
+            "Receiver", "BOM", "Routing", "Customer", "ASL", "RepairOrder"};
+        
+        sb.append("INSERT INTO G_AGENTS (BUSINESS_UNIT, SERVICE_TYPE, INTERFACE_TYPE, AGENT_TYPE) \n" +
+                    "VALUES (:BUSINESS_UNIT, :SERVICE_TYPE, :INTERFACE_TYPE, :AGENT_TYPE) ");
+        
+        SQLQuery query = session.createSQLQuery(sb.toString());
+        for(int i = 0; 1 < agentType.length; i++){
+            query.setParameter("BUSINESS_UNIT", businessUnit);
+            query.setParameter("SERVICE_TYPE", "ORACLE");
+            query.setParameter("INTERFACE_TYPE", "ORACLETOQA");
+            query.setParameter("AGENT_TYPE", agentType[i]);
+            
+            query.executeUpdate();
+        }  
+
+        //TODO 10/21/2018 - need to add call to insertAgentOptions and then insertAgentStatus for each agent type        
+    }
+    
+    public void insertDefaultOracleOutboundAgents(Session session, String businessUnit, Long agentServerPk) throws SQLException{
+        StringBuilder sb = new StringBuilder(2000);
+        
+        //TODO 10/21/2018 - need to add call to insertAgentOptions passing in 'oracleoutbound' the returned value
+        //will be the interfaceOptionsPk that is passed in to insertAgentStatus
+        
+        String[] agentType= 
+        {"ReceiverOut", "ASLOut"};
+        
+        sb.append("INSERT INTO G_AGENTS (BUSINESS_UNIT, SERVICE_TYPE, INTERFACE_TYPE, AGENT_TYPE) \n" +
+                    "VALUES (:BUSINESS_UNIT, :SERVICE_TYPE, :INTERFACE_TYPE, :AGENT_TYPE) ");
+        
+        SQLQuery query = session.createSQLQuery(sb.toString());
+        for(int i = 0; 1 < agentType.length; i++){
+            query.setParameter("BUSINESS_UNIT", businessUnit);
+            query.setParameter("SERVICE_TYPE", "ORACLE");
+            query.setParameter("INTERFACE_TYPE", "QATOORACLE");
+            query.setParameter("AGENT_TYPE", agentType[i]);
+            
+            query.executeUpdate();
+        } 
+        
+        //TODO 10/21/2018 - need to add call to insertAgentOptions and then insertAgentStatus for each agent type
+    }
+    
+    public void insertDefaultSapOutboundAgents(Session session, String businessUnit, Long agentServerPk) throws SQLException{
+        StringBuilder sb = new StringBuilder(2000);
+        
+        //TODO 10/21/2018 - need to query for the AGENT_OPTIONS_PK value in G_AGENT_OPTIONS for the entry that contains TSAPOptions
+        //the returned value will be the interfaceOptionsPk that is passed in to insertAgentStatus - unlike the other interface
+        //options, this one only gets entered one time for the product, not for each business unit
+        
+        String[] agentType= 
+        {"VendorAproval", "ReceiverOut", "Certifications", "PurchaseUpdates", "RiRoutingsInterface"};
+        
+        sb.append("INSERT INTO G_AGENTS (BUSINESS_UNIT, SERVICE_TYPE, INTERFACE_TYPE, AGENT_TYPE) \n" +
+                    "VALUES (:BUSINESS_UNIT, :SERVICE_TYPE, :INTERFACE_TYPE, :AGENT_TYPE) ");
+        
+        SQLQuery query = session.createSQLQuery(sb.toString());
+        for(int i = 0; 1 < agentType.length; i++){
+            query.setParameter("BUSINESS_UNIT", businessUnit);
+            query.setParameter("SERVICE_TYPE", "SAP");
+            query.setParameter("INTERFACE_TYPE", "QATOSAP");
+            query.setParameter("AGENT_TYPE", agentType[i]);
+            
+            query.executeUpdate();
+        } 
+        
+        //TODO 10/21/2018 - need to add call to insertAgentOptions and then insertAgentStatus for each agent type
+    }
+    
+    public void insertDefaultTipQaInboundAgents(Session session, String businessUnit, Long agentServerPk) throws SQLException{
+        StringBuilder sb = new StringBuilder(2000);
+        
+        //TODO 10/21/2018 - need to add call to insertAgentOptions passing in 'tipqainbound' the returned value
+        //will be the interfaceOptionsPk that is passed in to insertAgentStatus
+        
+        String[] agentType= 
+        {"Contract", "ItemMaster", "Commodity", "Department", "Vendor", "WorkOrder", "POLine",
+            "Receiver", "ReceiverStock", "SNConfig", "Routing", "Customer", "NC", "Gage",
+            "GtCalibration", "Personnel", "SpecificCriteria"};
+        
+        sb.append("INSERT INTO G_AGENTS (BUSINESS_UNIT, SERVICE_TYPE, INTERFACE_TYPE, AGENT_TYPE) \n" +
+                    "VALUES (:BUSINESS_UNIT, :SERVICE_TYPE, :INTERFACE_TYPE, :AGENT_TYPE) ");
+        
+        SQLQuery query = session.createSQLQuery(sb.toString());
+        for(int i = 0; 1 < agentType.length; i++){
+            query.setParameter("BUSINESS_UNIT", businessUnit);
+            query.setParameter("SERVICE_TYPE", "TIPA");
+            query.setParameter("INTERFACE_TYPE", "HOSTTOQA");
+            query.setParameter("AGENT_TYPE", agentType[i]);
+            
+            query.executeUpdate();
+        } 
+        
+        //TODO 10/21/2018 - need to add call to insertAgentOptions and then insertAgentStatus for each agent type
+    }
+    
+    public void insertAgentServer(Session session, String serverName) throws SQLException{
+        StringBuilder sb = new StringBuilder(2000);
+        
+        sb.append("INSERT INTO G_AGENT_SERVERS (AGENT_SERVER) VALUES (:AGENT_SERVER) \n " +
+                    "WHERE NOT EXISTS (SELECT AGENT_SERVER FROM G_AGENT_SERVERS WHERE AGENT_SERVER = :AGENT_SERVER)");
+        
+        SQLQuery query = session.createSQLQuery(sb.toString());
+        query.setParameter("AGENT_SERVER", serverName);
+        query.executeUpdate();
+        
+    }
+    
+    public void insertAgentStatus(Session session, Long agentServerPk, Long agentPk, Long interfaceOptionsPk, Long agentOptionsPk) throws SQLException{
+        StringBuilder sb = new StringBuilder(2000);
+        
+        sb.append("INSERT INTO G_AGENT_STATUS (AGENT_SERVERS_PK, AGENT_PK, AGENT_STATUS, INTERFACE_OPTIONS_PK, AGENT_OPTIONS_PK) \n" +
+                    "VALUES (:AGENT_SERVERS_PK, :AGENT_PK, :AGENT_STATUS, :INTERFACE_OPTIONS_PK, :AGENT_OPTIONS_PK)");
+        
+        SQLQuery query = session.createSQLQuery(sb.toString());
+        query.setParameter("AGENT_SERVERS_PK", agentServerPk);
+        query.setParameter("AGENT_PK", agentPk);
+        query.setParameter("AGENT_STATUS", "Stopped");
+        query.setParameter("INTERFACE_OPTIONS_PK", interfaceOptionsPk);
+        query.setParameter("AGENT_OPTIONS_PK", agentOptionsPk);
+        query.executeUpdate();        
+    }
+    
+    public void insertAgentOptions(Session session, String agentName) throws SQLException{
+        //TODO 10/21/2018 - need to change this method to return the G_AGENT_OPTIONS_PK value 
+        StringBuilder sb = new StringBuilder(2000);
+        
+        String agentOptions = "";
+        
+        switch (agentName.toLowerCase()){
+            case "aparchive":
+                agentOptions = "{\"TAPArchiveOptions.Data\":{\"ArchiveProfileName\":\"\",\"ScheduleInterval\":\"\",\"ScheduleType\":\"\",\"LogFileSize\":1,\"AdminLoginId\":\"\",\"ErrorLoggingName\":\"\"}}";
+                break;
+            case "appurge":
+                agentOptions = "{\"TAPArchivePurgeOptions.Data\":{\"ArchiveProfileName\":\"\",\"ScheduleInterval\":\"\",\"ScheduleType\":\"\",\"LogFileSize\":1,\"AdminLoginId\":\"\",\"ErrorLoggingName\":\"\"}}";
+                break;
+            case "autosamp":
+                agentOptions = "{\"TAutoSampOptions.Data\":{\"ScheduleInterval\":\"\",\"ScheduleType\":\"\",\"LogFileSize\":1,\"AdminLoginId\":\"\",\"ErrorLoggingName\":\"\"}}";
+                break;  
+            case "dashboard":
+                agentOptions = "{\"TDashboardOptions.Data\":{\"ScheduleInterval\":\"\",\"ScheduleType\":\"\",\"LogFileSize\":1,\"AdminLoginId\":\"\",\"ErrorLoggingName\":\"\"}}";
+                break;     
+            case "dpm":
+                agentOptions = "{\"TDPMOptions.Data\":{\"ScheduleInterval\":\"\",\"ScheduleType\":\"\",\"LogFileSize\":1,\"AdminLoginId\":\"\",\"ErrorLoggingName\":\"\"}}";
+                break;
+            case "email":
+                agentOptions = "{\"TEmailOptions.Data\":{\"SMTPServer\":\"\",\"SMTPPort\":0,\"SMTPUserName\":\"\",\"SMTPPwd\":\"\",\"SMTPUserAuth\":false,\"SMTPUseTLS\":false,\"SMTPEmailPurgeDays\":0,\"SMTPEmailAttachUnZip\":false,\"SMTPIncludeHttpEmailLink\":false,\"SMTPHttpEmailOverrideServer\":\"\",\"AC\":{\"SMTPFrom\":\"\",\"SMTPReplyTo\":\"\",\"SMTPSubject\":\"\",\"SMTPCarbonCopy\":\"\",\"SMTPHeaderMsg\":\"\",\"SMTPFooterMsg\":\"\"},\"AM\":{\"SMTPFrom\":\"\",\"SMTPReplyTo\":\"\",\"SMTPSubject\":\"\",\"SMTPCarbonCopy\":\"\",\"SMTPHeaderMsg\":\"\",\"SMTPFooterMsg\":\"\"},\"CA\":{\"SMTPFrom\":\"\",\"SMTPReplyTo\":\"\",\"SMTPSubject\":\"\",\"SMTPCarbonCopy\":\"\",\"SMTPHeaderMsg\":\"\",\"SMTPFooterMsg\":\"\"},\"CH\":{\"SMTPFrom\":\"\",\"SMTPReplyTo\":\"\",\"SMTPSubject\":\"\",\"SMTPCarbonCopy\":\"\",\"SMTPHeaderMsg\":\"\",\"SMTPFooterMsg\":\"\"},\"DM\":{\"SMTPFrom\":\"\",\"SMTPReplyTo\":\"\",\"SMTPSubject\":\"\",\"SMTPCarbonCopy\":\"\",\"SMTPHeaderMsg\":\"\",\"SMTPFooterMsg\":\"\"},\"GT\":{\"SMTPFrom\":\"\",\"SMTPReplyTo\":\"\",\"SMTPSubject\":\"\",\"SMTPCarbonCopy\":\"\",\"SMTPHeaderMsg\":\"\",\"SMTPFooterMsg\":\"\"},\"IP\":{\"SMTPFrom\":\"\",\"SMTPReplyTo\":\"\",\"SMTPSubject\":\"\",\"SMTPCarbonCopy\":\"\",\"SMTPHeaderMsg\":\"\",\"SMTPFooterMsg\":\"\"},\"NC\":{\"SMTPFrom\":\"\",\"SMTPReplyTo\":\"\",\"SMTPSubject\":\"\",\"SMTPCarbonCopy\":\"\",\"SMTPHeaderMsg\":\"\",\"SMTPFooterMsg\":\"\"},\"RI\":{\"SMTPFrom\":\"\",\"SMTPReplyTo\":\"\",\"SMTPSubject\":\"\",\"SMTPCarbonCopy\":\"\",\"SMTPHeaderMsg\":\"\",\"SMTPFooterMsg\":\"\"},\"RIWarn\":{\"SMTPFrom\":\"\",\"SMTPReplyTo\":\"\",\"SMTPSubject\":\"\",\"SMTPCarbonCopy\":\"\",\"SMTPHeaderMsg\":\"\",\"SMTPFooterMsg\":\"\"},\"SN\":{\"SMTPFrom\":\"\",\"SMTPReplyTo\":\"\",\"SMTPSubject\":\"\",\"SMTPCarbonCopy\":\"\",\"SMTPHeaderMsg\":\"\",\"SMTPFooterMsg\":\"\"},\"SPR\":{\"SMTPFrom\":\"\",\"SMTPReplyTo\":\"\",\"SMTPSubject\":\"\",\"SMTPCarbonCopy\":\"\",\"SMTPHeaderMsg\":\"\",\"SMTPFooterMsg\":\"\"},\"SR\":{\"SMTPFrom\":\"\",\"SMTPReplyTo\":\"\",\"SMTPSubject\":\"\",\"SMTPCarbonCopy\":\"\",\"SMTPHeaderMsg\":\"\",\"SMTPFooterMsg\":\"\"},\"SRWarn\":{\"SMTPFrom\":\"\",\"SMTPReplyTo\":\"\",\"SMTPSubject\":\"\",\"SMTPCarbonCopy\":\"\",\"SMTPHeaderMsg\":\"\",\"SMTPFooterMsg\":\"\"},\"TM\":{\"SMTPFrom\":\"\",\"SMTPReplyTo\":\"\",\"SMTPSubject\":\"\",\"SMTPCarbonCopy\":\"\",\"SMTPHeaderMsg\":\"\",\"SMTPFooterMsg\":\"\"},\"DASHBOARD\":{\"SMTPFrom\":\"\",\"SMTPReplyTo\":\"\",\"SMTPSubject\":\"\",\"SMTPCarbonCopy\":\"\",\"SMTPHeaderMsg\":\"\",\"SMTPFooterMsg\":\"\"},\"ScheduleInterval\":\"\",\"ScheduleType\":\"\",\"LogFileSize\":1,\"AdminLoginId\":\"\",\"ErrorLoggingName\":\"\"}}";
+                break;
+            case "escalation":
+                agentOptions = "{\"TEscalationOptions.Data\":{\"SendCC\":false,\"IncludeAutoAssignee\":false,\"IncludeAutoCCList\":false,\"IncludeAntiFool\":false,\"ScheduleInterval\":\"\",\"ScheduleType\":\"\",\"LogFileSize\":1,\"AdminLoginId\":\"\",\"ErrorLoggingName\":\"\"}}";
+                break;    
+            case "gtcal":
+                agentOptions = "{\"TGTCalOptions.Data\":{\"ScheduleInterval\":\"\",\"ScheduleType\":\"\",\"LogFileSize\":1,\"AdminLoginId\":\"\",\"ErrorLoggingName\":\"\"}}";
+                break;  
+            case "podetail":
+                agentOptions = "{\"TPODetailOptions.Data\":{\"ReprocessRouteCode\":false,\"ScheduleInterval\":\"\",\"ScheduleType\":\"\",\"LogFileSize\":1,\"AdminLoginId\":\"\",\"ErrorLoggingName\":\"\"}}";
+                break; 
+            case "riroutings":
+                agentOptions = "{\"TRIRoutingsOptions.Data\":{\"HostProfileName\":\"\",\"TableName\":\"\",\"ScheduleInterval\":\"\",\"ScheduleType\":\"\",\"LogFileSize\":1,\"AdminLoginId\":\"\",\"ErrorLoggingName\":\"\"}}";
+                break;     
+            case "snproc":
+                agentOptions = "{\"TSNProcOptions.Data\":{\"ScheduleInterval\":\"\",\"ScheduleType\":\"\",\"LogFileSize\":1,\"AdminLoginId\":\"\",\"ErrorLoggingName\":\"\"}}";
+                break;
+            case "riwarning":
+                agentOptions = "{\"TRIWarningOptions.Data\":{\"EmailRecipient\":\"\",\"ScheduleInterval\":\"\",\"ScheduleType\":\"\",\"LogFileSize\":1,\"AdminLoginId\":\"\",\"ErrorLoggingName\":\"\"}}";
+                break;     
+            case "srmnthrslt":
+                agentOptions = "{\"TSRMnthRsltOptions.Data\":{\"CalcTypeSet\":\"[]\",\"SupplierNum\":\"\",\"PartNum\":\"\",\"CommCode\":\"\",\"PrintGrp\":\"\",\"MM\":\"\",\"YYYY\":\"\",\"EndMM\":\"\",\"EndYYYY\":\"\",\"RatingType\":\"ALL\",\"DateGreater\":\"1899-12-30\",\"DateLess\":\"1899-12-30\",\"MonthBtns\":\"trbPrevious\",\"WhatIf\":false,\"SRCategory\":\"\",\"SRCategory_Partnbr\":\"\",\"SRCategory_CommRef\":\"\",\"SiteLevelRating\":false,\"SiteCode\":\"\",\"IncludeChildSuppliers\":false,\"ScheduleInterval\":\"\",\"ScheduleType\":\"\",\"LogFileSize\":1,\"AdminLoginId\":\"\",\"ErrorLoggingName\":\"\"}}";
+                break;
+            case "srrating":
+                agentOptions = "{\"TSRRatingOptions.Data\":{\"MonthBtns\":\"trbPrevious\",\"PrevMM\":\"\",\"MM\":\"\",\"PrevYYYY\":\"\",\"YYYY\":\"\",\"ScheduleInterval\":\"\",\"ScheduleType\":\"\",\"LogFileSize\":1,\"AdminLoginId\":\"\",\"ErrorLoggingName\":\"\"}}";
+                break;    
+            case "qaacknowledge":
+                agentOptions = "{\"TQAAcknowledgeOptions.Data\":{\"ProcessName\":\"\",\"TableName\":\"\",\"OverwriteSettings\":[],\"ScheduleInterval\":\"\",\"ScheduleType\":\"\",\"LogFileSize\":1,\"AdminLoginId\":\"\",\"ErrorLoggingName\":\"\"}}";
+                break;
+            case "qavalidation":
+                agentOptions = "{\"TQAValidationOptions.Data\":{\"ProcessName\":\"\",\"TableName\":\"\",\"OverwriteSettings\":[],\"ScheduleInterval\":\"\",\"ScheduleType\":\"\",\"LogFileSize\":1,\"AdminLoginId\":\"\",\"ErrorLoggingName\":\"\"}}";
+                break;
+            case "qatransaction":
+                agentOptions = "{\"TQATransactionOptions.Data\":{\"ProcessName\":\"\",\"TableName\":\"\",\"OverwriteSettings\":[],\"ScheduleInterval\":\"\",\"ScheduleType\":\"\",\"LogFileSize\":1,\"AdminLoginId\":\"\",\"ErrorLoggingName\":\"\"}}";
+                break;  
+            case "inforinbound":
+                agentOptions = "{\"TInforToQAOptions.Data\":{\"HostProfileName\":\"\",\"CompanyID\":\"\",\"DbLinkName\":\"\",\"SubsitutePartNumber\":\"\",\"ActivateWorkOrderSNAssign\":false,\"OverwriteSettings\":[],\"ScheduleInterval\":\"\",\"ScheduleType\":\"\",\"LogFileSize\":1,\"AdminLoginId\":\"\",\"ErrorLoggingName\":\"\"}}";
+                break;  
+            case "inforoutbound":
+                agentOptions = "{\"TQAToInforOptions.Data\":{\"HostProfileName\":\"\",\"CompanyID\":\"\",\"DbLinkName\":\"\",\"SubsitutePartNumber\":\"\",\"ActivateWorkOrderSNAssign\":false,\"OverwriteSettings\":[],\"ScheduleInterval\":\"\",\"ScheduleType\":\"\",\"LogFileSize\":1,\"AdminLoginId\":\"\",\"ErrorLoggingName\":\"\"}}";
+                break; 
+            case "deltekinbound":
+                agentOptions = "{\"TDeltekToQAOptions.Data\":{\"StartDate\":\"\",\"RevisionControl\":false,\"UnitOfMeasureControl\":false,\"SiteCodeUFR\":\"\",\"SubstitutePartNumber\":\"\",\"POLineTypes\":\"\",\"ActivateWorkOrderPickList\":false,\"Organizations\":[],\"NLCharsForOrgFilter\":0,\"Warehouses\":[],\"ActivateLoginCP\":false,\"ActivateCPADMIN\":false,\"ActivateSecurityGroup\":false,\"LoginIDLength\":0,\"HostProfileName\":\"\",\"CompanyID\":\"\",\"OverwriteSettings\":[],\"ScheduleInterval\":\"\",\"ScheduleType\":\"\",\"LogFileSize\":1,\"AdminLoginId\":\"\",\"ErrorLoggingName\":\"\"}}";
+                break;  
+            case "deltekoutbound":
+                agentOptions = "{\"TQAToDeltekOptions.Data\":{\"WebServiceURL\":\"\",\"WSTokenUsername\":\"\",\"WSTokenPassword\":\"\",\"DeltekSystem\":\"\",\"OrderPmtDispCode\":\"\",\"DefaultPIDForAutoRI\":\"\",\"HostProfileName\":\"\",\"CompanyID\":\"\",\"OverwriteSettings\":[],\"ScheduleInterval\":\"\",\"ScheduleType\":\"\",\"LogFileSize\":1,\"AdminLoginId\":\"\",\"ErrorLoggingName\":\"\"}}";
+                break;    
+            case "msdaxinbound":
+                agentOptions = "{\"TMSDAXToQAOptions.Data\":{\"StartDate\":\"\",\"PurgeIntTables\":false,\"NoOfDaysToPurge\":0,\"HostProfileName\":\"\",\"CompanyID\":\"\",\"OverwriteSettings\":[],\"ScheduleInterval\":\"\",\"ScheduleType\":\"\",\"LogFileSize\":1,\"AdminLoginId\":\"\",\"ErrorLoggingName\":\"\"}}";
+                break;  
+            case "msdaxoutbound":
+                agentOptions = "{\"TQAToMSDAXOptions.Data\":{\"HostProfileName\":\"\",\"CompanyID\":\"\",\"OverwriteSettings\":[],\"ScheduleInterval\":\"\",\"ScheduleType\":\"\",\"LogFileSize\":1,\"AdminLoginId\":\"\",\"ErrorLoggingName\":\"\"}}";
+                break; 
+            case "oracleinbound":
+                agentOptions = "{\"TOracleToQAOptions.Data\":{\"Project\":\"\",\"ParentBU\":\"\",\"StartDate\":\"\",\"ProjTblName\":\"\",\"CustSitePhoneType\":\"\",\"CustSiteFaxType\":\"\",\"CustSiteContactPhoneType\":\"\",\"CustSiteContactFaxType\":\"\",\"PrefixReceiver\":false,\"AttachmentCategories\":\"\",\"AttachmentTitleFilter\":\"\",\"SubstitutePartNumber\":\"\",\"RepairTypes\":\"\",\"RepairOrderStartDate\":\"\",\"ExplodeBOM\":false,\"SNAssignFrom\":0,\"SNAssignTransTypeList\":[],\"ActivateWorkOrderPickList\":false,\"ActivateWOBOM\":false,\"ActivateWORouting\":false,\"ActivateAttachments\":false,\"AttachmentUsageType\":\"\",\"AttachmentOrganization\":\"\",\"ActivateReceiverDistributions\":false,\"ActivateRISerials\":false,\"ActivateReceiverInternal\":false,\"EmbeddedSNAssign\":false,\"ActivateWOCustomer\":false,\"MasterItemOrganization\":\"\",\"HostProfileName\":\"\",\"CommCode\":\"\",\"OrganizationID\":\"\",\"CombineReceivers\":false,\"OverwriteSettings\":[],\"ScheduleInterval\":\"\",\"ScheduleType\":\"\",\"LogFileSize\":1,\"AdminLoginId\":\"\",\"ErrorLoggingName\":\"\"}}";
+                break;  
+            case "oracleoutbound":
+                agentOptions = "{\"TQAToOracleOptions.Data\":{\"TransactionOption\":0,\"HostProfileName\":\"\",\"CommCode\":\"\",\"OrganizationID\":\"\",\"CombineReceivers\":false,\"OverwriteSettings\":[],\"ScheduleInterval\":\"\",\"ScheduleType\":\"\",\"LogFileSize\":1,\"AdminLoginId\":\"\",\"ErrorLoggingName\":\"\"}}";
+                break;     
+            case "skiplot":
+                agentOptions = "{\"TSkipLotOptions.Data\":{\"ScheduleInterval\":\"\",\"ScheduleType\":\"\",\"LogFileSize\":1,\"AdminLoginId\":\"\",\"ErrorLoggingName\":\"\"}}";
+                break;   
+            case "srtomanu":
+                agentOptions = "{\"TSRToManuOptions.Data\":{\"FTPSettings\":{\"PerformFTP\":false,\"FileName\":\"\",\"LocalPath\":\"\",\"FTPServer\":\"\",\"ServerDirectory\":\"\",\"FTPUserName\":\"\",\"FTPPwd\":\"\"},\"ProcessName\":\"\",\"TableName\":\"\",\"OverwriteSettings\":[],\"ScheduleInterval\":\"\",\"ScheduleType\":\"\",\"LogFileSize\":1,\"AdminLoginId\":\"\",\"ErrorLoggingName\":\"\"}}";
+                break;    
+            case "tipqainbound":
+                agentOptions = "{\"THostToQAOptions.Data\":{\"CreateMatchingOperation\":false,\"ActivateWorkOrderSNAssign\":false,\"NoOfDaysToPurge\":0,\"ActivateWOPickList\":false,\"ActivateWOBOM\":false,\"ActivateWORouting\":false,\"OverwriteSettings\":[],\"ScheduleInterval\":\"\",\"ScheduleType\":\"\",\"LogFileSize\":1,\"AdminLoginId\":\"\",\"ErrorLoggingName\":\"\"}}";
+                break;     
+            default:
+                agentOptions = "{\"TInterfaceAgentOptions.Data\":{\"OverwriteSettings\":[],\"ScheduleInterval\":\"\",\"ScheduleType\":\"\",\"LogFileSize\":1,\"AdminLoginId\":\"\",\"ErrorLoggingName\":\"\"}}";
+                break;
+        }
+        
+        sb.append("INSERT INTO G_AGENT_OPTIONS (AGENT_OPTIONS, REVISED_BY, DATE_REVISED) \n" +
+                    "VALUES (:AGENT_OPTIONS, :REVISED_BY, :DATE_REVISED)");
+        
+        SQLQuery query = session.createSQLQuery(sb.toString());
+        query.setParameter("AGENT_OPTIONS", agentOptions);
+        query.setParameter("REVISED_BY", "system");
+        query.setParameter("DATE_REVISED", dateUtils.getCurrentDBDate());
+        query.executeUpdate();                
     }
     
     
