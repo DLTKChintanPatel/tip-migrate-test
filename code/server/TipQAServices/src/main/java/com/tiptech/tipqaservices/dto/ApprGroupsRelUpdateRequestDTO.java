@@ -1,6 +1,7 @@
-// LINT_TAG 55F738CFF43EC87F54A8E7D4C3B8E87B6461A3985EADF15B3C9B000952E6D096
+// LINT_TAG FD1571DE6486246880C3E993699128089FCBA5447A4E92E9D563A41F897B3FC9
 package com.tiptech.tipqaservices.dto;
 
+import com.tiptech.tipqadatamodel.domain.GApprGroupsToLoginRel;
 import com.tiptech.tipqadatamodel.dto.RequestDTO;
 import java.util.ArrayList;
 import java.util.List;
@@ -14,7 +15,7 @@ public class ApprGroupsRelUpdateRequestDTO extends RequestDTO {
     private String approvalGroup;
     private String businessUnit;
     private String appliesToModule;
-    private List<ApprGroupsRelationsDTO> relations;
+    private List<GApprGroupsToLoginRel> relations;
     
     public ApprGroupsRelUpdateRequestDTO() {
         this.relations = new ArrayList<>();
@@ -44,11 +45,11 @@ public class ApprGroupsRelUpdateRequestDTO extends RequestDTO {
         this.appliesToModule = appliesToModule;
     }
 
-    public List<ApprGroupsRelationsDTO> getRelations() {
+    public List<GApprGroupsToLoginRel> getRelations() {
         return relations;
     }
 
-    public void setRelations(List<ApprGroupsRelationsDTO> relations) {
+    public void setRelations(List<GApprGroupsToLoginRel> relations) {
         this.relations = relations;
     }
     

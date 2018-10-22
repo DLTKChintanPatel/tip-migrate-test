@@ -1,3 +1,4 @@
+// LINT_TAG 500CF3F03314DD491A631D026A8A63471A6E2861148007EB600B1DC0762AEA42
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -29,6 +30,7 @@ public class PurchasingDetailShipment {
     @JsonSerialize(using=JsonDateSerializer.class)
     @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date dateOrigPromised;
+    private String businessUnit; 
     
     public PurchasingDetailShipment(Object[] queryResult) {
         if (!isNull(queryResult[0])) {
@@ -39,6 +41,7 @@ public class PurchasingDetailShipment {
         this.scheduleDate = (Date)queryResult[2];
         this.dateMrpNeeded = (Date)queryResult[3];
         this.dateOrigPromised = (Date)queryResult[4];
+        this.businessUnit = (String)queryResult[5];
     }
 
     public long getShipmentNumber() {
@@ -79,6 +82,14 @@ public class PurchasingDetailShipment {
 
     public void setDateOrigPromised(Date dateOrigPromised) {
         this.dateOrigPromised = dateOrigPromised;
+    }
+
+    public String getBusinessUnit() {
+        return businessUnit;
+    }
+
+    public void setBusinessUnit(String businessUnit) {
+        this.businessUnit = businessUnit;
     }
         
 }

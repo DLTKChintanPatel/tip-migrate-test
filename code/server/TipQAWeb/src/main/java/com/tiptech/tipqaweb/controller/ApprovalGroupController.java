@@ -1,9 +1,10 @@
-// LINT_TAG 567D3D81A4FAB573B510ACDE820984DD3F32D0E918106E53D78F4EF6F5291FF6
+// LINT_TAG F99A2690DBD8FB2DD3EB9D428A3CE5A9A99E7E7A8292C10BFF4AB89D9DD0039E
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.ApprGroupsListResponseDTO;
 import com.tiptech.tipqaservices.dto.ApprGroupsLoginRelationResponseDTO;
+import com.tiptech.tipqaservices.dto.ApprGroupsOverviewResponseDTO;
 import com.tiptech.tipqaservices.dto.ApprGroupsRelUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.ApprGroupsRequestDTO;
 import com.tiptech.tipqaservices.dto.ResultDTO;
@@ -103,6 +104,22 @@ public class ApprovalGroupController {
         } catch (Throwable e) {
             logger.error(e.getMessage(), e);
             response = new ApprGroupsLoginRelationResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "ac/getApprGrpRelationOverview", method = RequestMethod.PUT)
+    public ApprGroupsOverviewResponseDTO getApprGroupsOverview(@RequestBody ApprGroupsRequestDTO req) {
+        ApprGroupsOverviewResponseDTO response = null;
+        try {
+            if(req != null && req.validate()) {
+                response = approvalGroupService.getApprGroupsOverview(req);
+            }
+        } catch (Throwable e) {
+            logger.error(e.getMessage(), e);
+            response = new ApprGroupsOverviewResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }

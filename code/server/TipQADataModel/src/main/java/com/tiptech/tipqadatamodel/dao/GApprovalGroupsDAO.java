@@ -1,4 +1,4 @@
-// LINT_TAG 569E750E3D3538192BFA869E719AD615E2CBDAB40F9DED27F0429CCC4A2F72E9
+// LINT_TAG 86845B25EDA373C9F17D31CBBF118B94A8AAC4F0ED0AA7F67FE8599B4C08D7C6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -15,6 +15,7 @@ import javax.persistence.criteria.CriteriaBuilder;
 import javax.persistence.criteria.CriteriaQuery;
 import javax.persistence.criteria.Predicate;
 import javax.persistence.criteria.Root;
+import org.apache.commons.lang.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
@@ -46,11 +47,17 @@ public class GApprovalGroupsDAO extends BaseDAO{
     @Autowired
     private SessionFactory sessionFactory;
    
-    public GApprGroups getGApprovalGroups(List<String> businessUnitList, String approvalGroup) {
+    public GApprGroups getGApprovalGroups(List<String> buList, String approvalGroup) {
+        return getGApprovalGroups(buList, approvalGroup, "A");
+    }
+    
+    public GApprGroups getGApprovalGroups(List<String> businessUnitList, String approvalGroup, String rstatus) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GApprGroups.class);
         cr.add(Restrictions.in("businessUnit", businessUnitList));
-        cr.add(Restrictions.eq("RStatus", "A"));
+        if (StringUtils.isNotEmpty(rstatus)) {
+            cr.add(Restrictions.eq("RStatus", rstatus));
+        }
         cr.add(Restrictions.eq("approvalGroup", approvalGroup));
         GApprGroups gApprGroupRecord = (GApprGroups) cr.uniqueResult();
         if(isNull(gApprGroupRecord)){

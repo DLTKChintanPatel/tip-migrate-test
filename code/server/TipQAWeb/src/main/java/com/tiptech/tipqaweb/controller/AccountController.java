@@ -1,4 +1,4 @@
-// LINT_TAG 43750FC684E7D9CAA0DB14B071105F861D921713881C6124FEDDD0EC1C12413B
+// LINT_TAG DC26668B3A32EC04C86DF387A866C9DDCBBC73486B0171B05B8219606CFD80FD
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -283,11 +283,11 @@ public class AccountController {
         return response;
     }
     
-    @RequestMapping(value = "/deleteloginid", method = RequestMethod.PUT)
-    LoginIdResponseDTO deleteLoginId(@RequestBody DeleteLoginIdRequestDTO request) {
+    @RequestMapping(value = "/activateOrDeleteLoginId", method = RequestMethod.PUT)
+    LoginIdResponseDTO activateOrDeleteLoginId(@RequestBody DeleteLoginIdRequestDTO request) {
         LoginIdResponseDTO response = null;
         try {
-            response = accessControlService.deleteLoginId(request);
+            response = accessControlService.activateOrDeleteLoginId(request);
         } catch(Exception e) {
             logger.error(e.getMessage(), e);
             response = new LoginIdResponseDTO();

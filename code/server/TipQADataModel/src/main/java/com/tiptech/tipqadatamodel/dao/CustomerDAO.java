@@ -1,4 +1,4 @@
-// LINT_TAG D32630BA532BCE50A0A994DE7C140CA3F549150D93A44994BF12CEE1EBCAF60D
+// LINT_TAG 1F4ACB7585CC3F2F16A1FE00F51180DCC73FC8945B0B5228DE565CBC07E6C96
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,6 +7,7 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GCustomer;
+import com.tiptech.tipqadatamodel.domain.GCustomerParts;
 import com.tiptech.tipqadatamodel.domain.GCustomerSiteContacts;
 import com.tiptech.tipqadatamodel.domain.GCustomerSites;
 import com.tiptech.tipqadatamodel.dto.CustomerMasterQueryRequestDTO;
@@ -28,7 +29,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
-
 /**
  *
  * @author rs
@@ -36,14 +36,14 @@ import org.springframework.transaction.annotation.Transactional;
 @Repository(value = "CustomerDAO")
 @Transactional
 public class CustomerDAO {
-    
+
     @Autowired
     private SessionFactory sessionFactory;
-    
-    public List<FindFormCustomerResponseDTO> getCustomerList(FindFormCustomerRequestDTO req, List<String> businessUnitList){
+
+    public List<FindFormCustomerResponseDTO> getCustomerList(FindFormCustomerRequestDTO req, List<String> businessUnitList) {
         StringBuilder sql = new StringBuilder(2048);
         sql.append("SELECT  G_CUSTOMER.CUSTOMER_NUMBER, G_CUSTOMER.CUSTOMER_NAME,  G_CUSTOMER_SITES.CUSTOMER_NAME_2,  \n");
-        sql.append("    G_CUSTOMER_SITES.CITY, \n"); 
+        sql.append("    G_CUSTOMER_SITES.CITY, \n");
         sql.append("    G_CUSTOMER_SITES.STATE, \n");
         sql.append("    G_CUSTOMER_SITES.COUNTRY, \n");
         sql.append("    G_CUSTOMER_SITES.HOST_ADDRESS_ID, \n");
@@ -52,107 +52,100 @@ public class CustomerDAO {
         sql.append("    LEFT JOIN G_CUSTOMER_SITES ON(G_CUSTOMER.CUSTOMER_NUMBER = G_CUSTOMER_SITES.CUSTOMER_NUMBER) \n");
         sql.append("    AND (G_CUSTOMER.BUSINESS_UNIT = G_CUSTOMER_SITES.BUSINESS_UNIT) \n");
         sql.append("    WHERE  G_CUSTOMER.BUSINESS_UNIT IN (:businessUnit) AND G_CUSTOMER.R_STATUS = 'A' \n");
-        
-        if(!StringHelper.isNullorEmpty(req.getCustomer())){
-            if(req.getCustomer().contains("%")){
+
+        if (!StringHelper.isNullorEmpty(req.getCustomer())) {
+            if (req.getCustomer().contains("%")) {
                 sql.append("  AND (G_CUSTOMER.CUSTOMER_NUMBER like :customer) \n");
-            }
-            else{
+            } else {
                 sql.append("  AND (G_CUSTOMER.CUSTOMER_NUMBER = :customer) \n");
             }
         }
-        if(!StringHelper.isNullorEmpty(req.getCustomerName())){
-            if(req.getCustomerName().contains("%")){
+        if (!StringHelper.isNullorEmpty(req.getCustomerName())) {
+            if (req.getCustomerName().contains("%")) {
                 sql.append("  AND (G_CUSTOMER.CUSTOMER_NAME like :customerName) \n");
-            }
-            else{
+            } else {
                 sql.append("  AND (G_CUSTOMER.CUSTOMER_NAME = :customerName) \n");
             }
         }
-        if(!StringHelper.isNullorEmpty(req.getCustomerName2())){
-            if(req.getCustomerName2().contains("%")){
+        if (!StringHelper.isNullorEmpty(req.getCustomerName2())) {
+            if (req.getCustomerName2().contains("%")) {
                 sql.append("  AND (G_CUSTOMER_SITES.CUSTOMER_NAME_2 like :customerName2) \n");
-            }
-            else{
+            } else {
                 sql.append("  AND (G_CUSTOMER_SITES.CUSTOMER_NAME_2 = :customerName2) \n");
             }
         }
-        if(!StringHelper.isNullorEmpty(req.getCity())){            
-            if(req.getCity().contains("%")){
+        if (!StringHelper.isNullorEmpty(req.getCity())) {
+            if (req.getCity().contains("%")) {
                 sql.append("  AND (G_CUSTOMER_SITES.CITY like :city) \n");
-            }
-            else{            
+            } else {
                 sql.append("  AND (G_CUSTOMER_SITES.CITY = :city) \n");
             }
         }
-        if(!StringHelper.isNullorEmpty(req.getState())){
-            if(req.getState().contains("%")){
+        if (!StringHelper.isNullorEmpty(req.getState())) {
+            if (req.getState().contains("%")) {
                 sql.append("  AND (G_CUSTOMER_SITES.STATE like :state) \n");
-            }
-            else{              
+            } else {
                 sql.append("  AND (G_CUSTOMER_SITES.STATE = :state) \n");
             }
         }
-        if(!StringHelper.isNullorEmpty(req.getCountry())){
-            if(req.getCountry().contains("%")){
+        if (!StringHelper.isNullorEmpty(req.getCountry())) {
+            if (req.getCountry().contains("%")) {
                 sql.append("  AND (G_CUSTOMER_SITES.COUNTRY like :country) \n");
-            }
-            else{             
+            } else {
                 sql.append("  AND (G_CUSTOMER_SITES.COUNTRY = :country) \n");
             }
         }
-        if(!StringHelper.isNullorEmpty(req.getHostAddressId())){
-            if(req.getHostAddressId().contains("%")){
+        if (!StringHelper.isNullorEmpty(req.getHostAddressId())) {
+            if (req.getHostAddressId().contains("%")) {
                 sql.append("  AND (G_CUSTOMER_SITES.HOST_ADDRESS_ID like :hostAddressId) \n");
-            }
-            else{ 
+            } else {
                 sql.append("  AND (G_CUSTOMER_SITES.HOST_ADDRESS_ID = :hostAddressId) \n");
             }
         }
-        if(!StringHelper.isNullorEmpty(req.getAppliesToFracas())){
+        if (!StringHelper.isNullorEmpty(req.getAppliesToFracas())) {
             sql.append("  AND (G_CUSTOMER.APPLIES_TO_FRACAS = :appliesToFracas) \n");
         }
-        
+
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
         query.setParameterList("businessUnit", businessUnitList);
-        
-        if(!StringHelper.isNullorEmpty(req.getCustomer())){
+
+        if (!StringHelper.isNullorEmpty(req.getCustomer())) {
             query.setParameter("customer", req.getCustomer());
         }
-        if(!StringHelper.isNullorEmpty(req.getCustomerName())){
+        if (!StringHelper.isNullorEmpty(req.getCustomerName())) {
             query.setParameter("customerName", req.getCustomerName());
         }
-        if(!StringHelper.isNullorEmpty(req.getCustomerName2())){
+        if (!StringHelper.isNullorEmpty(req.getCustomerName2())) {
             query.setParameter("customerName2", req.getCustomerName2());
         }
-        if(!StringHelper.isNullorEmpty(req.getCity())){
+        if (!StringHelper.isNullorEmpty(req.getCity())) {
             query.setParameter("city", req.getCity());
         }
-        if(!StringHelper.isNullorEmpty(req.getState())){
+        if (!StringHelper.isNullorEmpty(req.getState())) {
             query.setParameter("state", req.getState());
         }
-        if(!StringHelper.isNullorEmpty(req.getCountry())){
+        if (!StringHelper.isNullorEmpty(req.getCountry())) {
             query.setParameter("country", req.getCountry());
         }
-        if(!StringHelper.isNullorEmpty(req.getHostAddressId())){
+        if (!StringHelper.isNullorEmpty(req.getHostAddressId())) {
             query.setParameter("hostAddressId", req.getHostAddressId());
         }
-        if(!StringHelper.isNullorEmpty(req.getAppliesToFracas())){
+        if (!StringHelper.isNullorEmpty(req.getAppliesToFracas())) {
             query.setParameter("appliesToFracas", req.getAppliesToFracas());
         }
-        
+
         List<Object[]> queryList = query.list();
-        
+
         List<FindFormCustomerResponseDTO> response = new ArrayList<>();
-        for(Object[] element : queryList){
+        for (Object[] element : queryList) {
             FindFormCustomerResponseDTO record = new FindFormCustomerResponseDTO(element);
             response.add(record);
         }
 
         return response;
     }
-    
+
     public GCustomer getCustomerRecord(String customerNumber, List<String> buList) {
         Session session = sessionFactory.getCurrentSession();
         return getCustomerRecord(customerNumber, buList, session);
@@ -162,98 +155,98 @@ public class CustomerDAO {
         Criteria ca = session.createCriteria(GCustomer.class);
         ca.add(Restrictions.in("businessUnit", buList));
         ca.add(Restrictions.eq("customerNumber", customerNumber));
-        GCustomer customerRecord = (GCustomer)ca.uniqueResult();
+        GCustomer customerRecord = (GCustomer) ca.uniqueResult();
         return customerRecord;
     }
-    
-    public List<GCustomer> getCustomerInfo(CustomerMasterQueryRequestDTO req, List<String> businessUnitList){
+
+    public List<GCustomer> getCustomerInfo(CustomerMasterQueryRequestDTO req, List<String> businessUnitList) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GCustomer.class);
         DetachedCriteria detachedCr = DetachedCriteria.forClass(GCustomerSites.class);
         cr.add(Restrictions.in("businessUnit", businessUnitList));
         detachedCr.add(Restrictions.in("businessUnit", businessUnitList));
         cr.add(Restrictions.eq("RStatus", req.getRStatus()));
-        
-        if(!StringHelper.isNullorEmpty(req.getCustomerNumber())){
+
+        if (!StringHelper.isNullorEmpty(req.getCustomerNumber())) {
             if (req.getCustomerNumber().contains("%") || req.getCustomerNumber().contains(" ")) {
                 detachedCr.add(Restrictions.like("customerNumber", req.getCustomerNumber()));
-            }else{
+            } else {
                 detachedCr.add(Restrictions.eq("customerNumber", req.getCustomerNumber()));
-            }  
+            }
         }
-        
-        if(!StringHelper.isNullorEmpty(req.getCustomerName())){
+
+        if (!StringHelper.isNullorEmpty(req.getCustomerName())) {
             if (req.getCustomerName().contains("%") || req.getCustomerName().contains(" ")) {
                 detachedCr.add(Restrictions.like("customerName", req.getCustomerName()));
-            }else{
+            } else {
                 detachedCr.add(Restrictions.eq("customerName", req.getCustomerName()));
-            }  
+            }
         }
-        
-        if(!StringHelper.isNullorEmpty(req.getCity())){
+
+        if (!StringHelper.isNullorEmpty(req.getCity())) {
             if (req.getCity().contains("%") || req.getCity().contains(" ")) {
                 detachedCr.add(Restrictions.like("city", req.getCity()));
-            }else{
+            } else {
                 detachedCr.add(Restrictions.eq("city", req.getCity()));
-            }  
+            }
         }
-        
-        if(!StringHelper.isNullorEmpty(req.getState())){
+
+        if (!StringHelper.isNullorEmpty(req.getState())) {
             if (req.getState().contains("%") || req.getState().contains(" ")) {
                 detachedCr.add(Restrictions.like("state", req.getState()));
-            }else{
+            } else {
                 detachedCr.add(Restrictions.eq("state", req.getState()));
-            }  
+            }
         }
-        
-        if(!StringHelper.isNullorEmpty(req.getCounty())){
+
+        if (!StringHelper.isNullorEmpty(req.getCounty())) {
             if (req.getCounty().contains("%") || req.getCounty().contains(" ")) {
                 detachedCr.add(Restrictions.like("county", req.getCounty()));
-            }else{
+            } else {
                 detachedCr.add(Restrictions.eq("county", req.getCounty()));
-            }  
+            }
         }
-        
-        if(!StringHelper.isNullorEmpty(req.getHostAddressId())){
+
+        if (!StringHelper.isNullorEmpty(req.getHostAddressId())) {
             if (req.getHostAddressId().contains("%") || req.getHostAddressId().contains(" ")) {
                 detachedCr.add(Restrictions.like("hostAddressId", req.getHostAddressId()));
-            }else{
+            } else {
                 detachedCr.add(Restrictions.eq("hostAddressId", req.getHostAddressId()));
-            }  
+            }
         }
-        
-        if(!StringHelper.isNullorEmpty(req.getAppliesToFracas())){
+
+        if (!StringHelper.isNullorEmpty(req.getAppliesToFracas())) {
             if (req.getAppliesToFracas().contains("%") || req.getAppliesToFracas().contains(" ")) {
                 cr.add(Restrictions.like("appliesToFracas", req.getAppliesToFracas()));
-            }else{
+            } else {
                 cr.add(Restrictions.eq("appliesToFracas", req.getAppliesToFracas()));
-            }  
+            }
         }
-        
-        if(!StringHelper.isNullorEmpty(req.getIssuingAgencyCode())){
+
+        if (!StringHelper.isNullorEmpty(req.getIssuingAgencyCode())) {
             if (req.getIssuingAgencyCode().contains("%") || req.getIssuingAgencyCode().contains(" ")) {
                 cr.add(Restrictions.like("issuingAgencyCode", req.getIssuingAgencyCode()));
-            }else{
+            } else {
                 cr.add(Restrictions.eq("issuingAgencyCode", req.getIssuingAgencyCode()));
-            }  
+            }
         }
-        
-        if(!StringHelper.isNullorEmpty(req.getEnterpriseIdentifier())){
+
+        if (!StringHelper.isNullorEmpty(req.getEnterpriseIdentifier())) {
             if (req.getEnterpriseIdentifier().contains("%") || req.getEnterpriseIdentifier().contains(" ")) {
                 cr.add(Restrictions.like("enterpriseIdentifier", req.getEnterpriseIdentifier()));
-            }else{
+            } else {
                 cr.add(Restrictions.eq("enterpriseIdentifier", req.getEnterpriseIdentifier()));
-            }  
+            }
         }
-        
+
         detachedCr.setProjection(Projections.projectionList().add(Projections.groupProperty("customerNumber")));
         cr.add(Subqueries.propertyIn("customerNumber", detachedCr));
         List<GCustomer> customerData = cr.list();
-        
+
         return customerData;
     }
-    
-    public List<GCustomerSites> getCustomerSites(String customerNumber,String rStatus, List<String> buList) {
+
+    public List<GCustomerSites> getCustomerSites(String customerNumber, String rStatus, List<String> buList) {
         Session session = sessionFactory.getCurrentSession();
         Criteria ca = session.createCriteria(GCustomerSites.class);
         ca.add(Restrictions.in("businessUnit", buList));
@@ -262,7 +255,16 @@ public class CustomerDAO {
         List<GCustomerSites> customerRecord = ca.list();
         return customerRecord;
     }
-    
+
+    public List<GCustomerParts> getCustomerPartNumRel(String customerNumber, String bu) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria ca = session.createCriteria(GCustomerParts.class);
+        ca.add(Restrictions.eq("businessUnit", bu));
+        ca.add(Restrictions.eq("customerNumber", customerNumber));
+        List<GCustomerParts> customerPartRel = ca.list();
+        return customerPartRel;
+    }
+
     public void saveGeneralCustomerData(GCustomer gCustomer) {
 
         Transaction tx = null;
@@ -284,17 +286,17 @@ public class CustomerDAO {
         }
 
     }
-    
+
     public GCustomer getGeneralCustomerData(GCustomer req) {
         Session session = sessionFactory.getCurrentSession();
         Criteria ca = session.createCriteria(GCustomer.class);
         ca.add(Restrictions.eq("businessUnit", req.getBusinessUnit()));
         ca.add(Restrictions.eq("RStatus", req.getRStatus()));
         ca.add(Restrictions.eq("customerNumber", req.getCustomerNumber()));
-        GCustomer customerRecord = (GCustomer)ca.uniqueResult();
+        GCustomer customerRecord = (GCustomer) ca.uniqueResult();
         return customerRecord;
     }
-    
+
     public void saveAddressCustomerData(GCustomerSites gCustomerSites) {
 
         Transaction tx = null;
@@ -316,7 +318,7 @@ public class CustomerDAO {
         }
 
     }
-    
+
     public Boolean deleteCustomerAddress(Long GCustomerSitesPk) {
         Session session = sessionFactory.getCurrentSession();
 
@@ -328,8 +330,8 @@ public class CustomerDAO {
         query.executeUpdate();
         return true;
     }
-    
-    public List<GCustomerSiteContacts> getCustomerSiteContactData(long siteId, String rStatus, String customerNum, String bu ) {
+
+    public List<GCustomerSiteContacts> getCustomerSiteContactData(long siteId, String rStatus, String customerNum, String bu) {
         Session session = sessionFactory.getCurrentSession();
         Criteria ca = session.createCriteria(GCustomerSiteContacts.class);
         ca.add(Restrictions.eq("businessUnit", bu));
@@ -339,7 +341,7 @@ public class CustomerDAO {
         List<GCustomerSiteContacts> customerContactsRecord = ca.list();
         return customerContactsRecord;
     }
-    
+
     public Boolean deleteCustomerContact(Long GCustomerSiteContactsPk) {
         Session session = sessionFactory.getCurrentSession();
 
@@ -351,7 +353,7 @@ public class CustomerDAO {
         query.executeUpdate();
         return true;
     }
-    
+
     public void saveUpdateCustomerContact(GCustomerSiteContacts gCustomerSiteContacts) {
 
         Transaction tx = null;
@@ -373,5 +375,59 @@ public class CustomerDAO {
         }
 
     }
+
+    public void saveUpdateCustomerPartRel(GCustomerParts gCustomerParts) {
+
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+
+            session.saveOrUpdate(gCustomerParts);
+            tx.commit();
+            session.close();
+
+        } catch (Exception e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            session.close();
+            throw e;
+        }
+    }
+
+    public Boolean deleteCustomerPartRel(Long GCustomerPartsPk) {
+        Session session = sessionFactory.getCurrentSession();
+
+        StringBuilder sb = new StringBuilder(2000);
+        sb.append("DELETE FROM G_CUSTOMER_PARTS \n"
+                + "WHERE G_CUSTOMER_PARTS_PK = :G_CUSTOMER_SITES_PK");
+        SQLQuery query = session.createSQLQuery(sb.toString());
+        query.setParameter("G_CUSTOMER_PARTS_PK", GCustomerPartsPk);
+        query.executeUpdate();
+        return true;
+    }
     
+    public void saveUpdateCustomerData(GCustomer gCustomer) {
+
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+
+            session.saveOrUpdate(gCustomer);
+            tx.commit();
+            session.close();
+
+        } catch (Exception e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            session.close();
+            throw e;
+        }
+    }
+
 }

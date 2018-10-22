@@ -1,4 +1,4 @@
-// LINT_TAG 860CACF4AF4370D889EF117B5E9513294F327CCEB60BAFADD2AD77FA1BE26A98
+// LINT_TAG 89346456318463B05F03856442B13701C0C3CC16DE74A10A4B739A9CC9BEB083
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -76,7 +76,7 @@ public class BusinessUnitHelperDAO {
         }
     }
     
-    public void insertDeafultNcProcessReport(Session session, String businessUnit){
+    public void insertDefaultNcProcessReport(Session session, String businessUnit){
          StringBuilder sb = new StringBuilder(2000);
         sb.append(" INSERT INTO NC_PROCESS_REPORT (NC_RPT_TYPE,   \n" +
         "        NC_RPT_TYPE_ORDER, SHOW_CREATE_PRE, SHOW_CAUSE_CA,   \n" +
@@ -162,7 +162,7 @@ public class BusinessUnitHelperDAO {
         query.executeUpdate();
     }
     
-    public void insertDeafultRiCriteria(Session session, String businessUnit, String loginId) throws SQLException{
+    public void insertDefaultRiCriteria(Session session, String businessUnit, String loginId) throws SQLException{
          StringBuilder sb = new StringBuilder(2000);
         sb.append(" INSERT INTO RI_CRITERIA (CRIT_SN,  \n" +
             "      CRIT_CODE, CRIT_DESC, CRIT_REV, MEASUREMENT_REQ,   \n" +
@@ -217,7 +217,7 @@ public class BusinessUnitHelperDAO {
         query.executeUpdate();
     }
     
-    public void insertDeafultRiSetup(Session session, String businessUnit, String loginId) throws SQLException{
+    public void insertDefaultRiSetup(Session session, String businessUnit, String loginId) throws SQLException{
          StringBuilder sb = new StringBuilder(2000);
         sb.append(" INSERT INTO RI_SETUP (RISETUP_SN,  \n" +
         "      USING_NC_TRACE, DISP_RI_NC_BTH_HST,  \n" +
@@ -493,7 +493,7 @@ public class BusinessUnitHelperDAO {
     
     
     
-    public void insertDeafultSnSetup(Session session, String businessUnit, String loginId) throws SQLException{
+    public void insertDefaultSnSetup(Session session, String businessUnit, String loginId) throws SQLException{
         Criteria cr = session.createCriteria(SnSetup.class);
         cr.add(Restrictions.eq("snsetupSn", 1));
         cr.add(Restrictions.eq("businessUnit", businessUnit));
@@ -724,7 +724,7 @@ public class BusinessUnitHelperDAO {
     }
     
     
-    public void insertDeafultSrSetup(Session session, String businessUnit, String loginId) throws SQLException{
+    public void insertDefaultSrSetup(Session session, String businessUnit, String loginId) throws SQLException{
          StringBuilder sb = new StringBuilder(2000);
         sb.append(" INSERT INTO SR_SETUP (SR_CATEGORY, SR_CATEGORY_DESC,  \n" +
         "      SR_CATEGORY_REV, REVISED_BY, REVISION_DATE, VENDOR_TYPE_VALIDATE,  \n" +
@@ -831,7 +831,7 @@ public class BusinessUnitHelperDAO {
         query.executeUpdate();
     }
     
-    public void insertDeafultAmReports(Session session, String businessUnit, String loginId) throws SQLException{
+    public void insertDefaultAmReports(Session session, String businessUnit, String loginId) throws SQLException{
          StringBuilder sb = new StringBuilder(2000);
         sb.append(" INSERT INTO AM_AUDIT_REPORT (AM_RPT_TYPE,   \n" +
         "        BUSINESS_UNIT, AM_RPT_TYPE_ORDER, SHOW_SUPP_CONTACT,   \n" +
@@ -896,7 +896,7 @@ public class BusinessUnitHelperDAO {
         query.executeUpdate();
     }
     
-    public void insertDeafultCaReports(Session session, String businessUnit, String loginId) throws SQLException{
+    public void insertDefaultCaReports(Session session, String businessUnit, String loginId) throws SQLException{
          StringBuilder sb = new StringBuilder(2000);
         sb.append(" INSERT INTO CA_PROCESS_REPORT (CA_RPT_TYPE,    \n" +
                 "        CA_RPT_TYPE_ORDER, SHOW_DISCREPANCY, SHOW_CAUSE_CA,    \n" +
@@ -955,7 +955,7 @@ public class BusinessUnitHelperDAO {
     }
     
         
-    public void insertDeafultCaLetters(Session session, String businessUnit, String loginId) throws SQLException{
+    public void insertDefaultCaLetters(Session session, String businessUnit, String loginId) throws SQLException{
         StringBuilder sb = new StringBuilder(2000);
         sb.append(" INSERT INTO CA_LETTER (CONFIG_NAME, INTRO_MTSN, CLOSE_MTSN, BUSINESS_UNIT)   \n" +
                     "   values (:CONFIG_NAME, :INTRO_MTSN, :CLOSE_MTSN, :BUSINESS_UNIT) ");   
@@ -974,165 +974,1165 @@ public class BusinessUnitHelperDAO {
         query.executeUpdate();
     }
     
-    public void insertDeafultGHostInfo(Session session, String businessUnit) throws SQLException{
+    public void insertDefaultSpcMachines(Session session, String businessUnit) throws SQLException{
         StringBuilder sb = new StringBuilder(2000);
-        sb.append(" INSERT INTO G_HOST_INFO (MRP_TYPE, MRP_VERSION,  \n" +
-                    "   BUSINESS_UNIT) values (:MRP_TYPE, :MRP_VERSION,  ' + ':BUSINESS_UNIT)  ");   
-
+        sb.append("INSERT INTO SPC_MACHINES (MACHINE, MACHINE_DESC, R_STATUS, BUSINESS_UNIT) \n" +
+                    " VALUES (:MACHINE, :MACHINE_DESC, :R_STATUS, :BUSINESS_UNIT) ");
+        
         SQLQuery query = session.createSQLQuery(sb.toString());
-        // {** RJW TUG 5/20/07 **}
-        query.setParameter("MRP_TYPE", "INFOR");
-        query.setParameter("MRP_VERSION", "INFOR_BAAN_V");  //'BAAN 7.1c';
+        query.setParameter("MACHINE", "FROMIP");
+        query.setParameter("MACHINE_DESC", "MACHINE CODE FOR IP RESULT FLOW");
+        query.setParameter("R_STATUS", "A");
         query.setParameter("BUSINESS_UNIT", businessUnit);
-        query.executeUpdate();
+        query.executeUpdate(); 
         
-        //JPC 5/9/08 ATS#15378 Added ERP LN and renamed BAAN to INFOR above.
-        query.setParameter("MRP_TYPE", "INFOR");
-        query.setParameter("MRP_VERSION", "INFOR_ERP_LN_FP3");  //'ERP LN FP3';
+        query.setParameter("MACHINE", "FROMRI");
+        query.setParameter("MACHINE_DESC", "MACHINE CODE FOR RI RESULT FLOW");
+        query.setParameter("R_STATUS", "A");
         query.setParameter("BUSINESS_UNIT", businessUnit);
         query.executeUpdate();
-        
-        //JPC 12/09/08 ID#Boeing Commercial Airplanes TIPQA to INFOR ERPLN Interface Enhancement, no ID#.
-        query.setParameter("MRP_TYPE", "INFOR");
-        query.setParameter("MRP_VERSION", "INFOR_ERP_LN_FP5");  //'ERP LN FP5';
-        query.setParameter("BUSINESS_UNIT", businessUnit);
-        query.executeUpdate();
-
-        query.setParameter("MRP_TYPE", "INFOR");
-        query.setParameter("MRP_VERSION", "INFOR_ERP_LN_10_4"); //bsb 30875 1/13/16
-        query.setParameter("BUSINESS_UNIT", businessUnit);
-        query.executeUpdate();
-
-        query.setParameter("MRP_TYPE", "INFOR");
-        query.setParameter("MRP_VERSION", "INFOR_ERP_LN_10_4_DIRECT");  //bsb 30875 1/13/16
-        query.setParameter("BUSINESS_UNIT", businessUnit);
-        query.executeUpdate();
-
-        query.setParameter("MRP_TYPE", "MANUGISTICS");
-        query.setParameter("MRP_VERSION", "CC V2.2");
-        query.setParameter("BUSINESS_UNIT", businessUnit);
-        query.executeUpdate();
-
-        query.setParameter("MRP_TYPE", "MANUGISTICS");
-        query.setParameter("MRP_VERSION", "CC V5.0");
-        query.setParameter("BUSINESS_UNIT", businessUnit);
-        query.executeUpdate();
-
-        query.setParameter("MRP_TYPE", "MANUGISTICS");
-        query.setParameter("MRP_VERSION", "CC V6.X");
-        query.setParameter("BUSINESS_UNIT", businessUnit);
-        query.executeUpdate();
-
-        query.setParameter("MRP_TYPE", "MANUGISTICS");
-        query.setParameter("MRP_VERSION", "CC V7.X");
-        query.setParameter("BUSINESS_UNIT", businessUnit);
-        query.executeUpdate();
-
-        query.setParameter("MRP_TYPE", "MANUGISTICS");
-        //query.setParameter("MRP_VERSION", "MTO 7.0.X");
-        query.setParameter("MRP_VERSION", "MTO V7.X"); //14839
-        query.setParameter("BUSINESS_UNIT", businessUnit);
-        query.executeUpdate();
-
-	query.setParameter("MRP_TYPE", "CQA");
-	query.setParameter("MRP_VERSION", "V2.2");
-	query.setParameter("BUSINESS_UNIT", businessUnit);
-	query.executeUpdate();
-
-	query.setParameter("MRP_TYPE", "CQA");
-	query.setParameter("MRP_VERSION", "V5.0");
-	query.setParameter("BUSINESS_UNIT", businessUnit);
-	query.executeUpdate();
-
-	query.setParameter("MRP_TYPE", "CQA");
-	query.setParameter("MRP_VERSION", "V6.X");
-	query.setParameter("BUSINESS_UNIT", businessUnit);
-	query.executeUpdate();
-
-	query.setParameter("MRP_TYPE", "CQA");
-	query.setParameter("MRP_VERSION", "V7.X");
-	query.setParameter("BUSINESS_UNIT", businessUnit);
-	query.executeUpdate();
-
-	query.setParameter("MRP_TYPE", "TIPQA"); //12974
-	query.setParameter("MRP_VERSION", "N/A");
-	query.setParameter("BUSINESS_UNIT", businessUnit);
-	query.executeUpdate();
-	  
-	  
-        // #12506 nm 09/20/2005
-        query.setParameter("MRP_TYPE", "ORACLE");
-        query.setParameter("MRP_VERSION", "V11.0");
-        query.setParameter("BUSINESS_UNIT", businessUnit);
-        query.executeUpdate();
-
-        query.setParameter("MRP_TYPE", "ORACLE");
-        query.setParameter("MRP_VERSION", "V11.5.2");
-        query.setParameter("BUSINESS_UNIT", businessUnit);
-        query.executeUpdate();
-
-        query.setParameter("MRP_TYPE", "ORACLE");
-        query.setParameter("MRP_VERSION", "V11.5.9");
-        query.setParameter("BUSINESS_UNIT", businessUnit);
-        query.executeUpdate();
-
-        query.setParameter("MRP_TYPE", "ORACLE");
-        query.setParameter("MRP_VERSION", "R12");      //17641 - lgh
-        query.setParameter("BUSINESS_UNIT", businessUnit);
-        query.executeUpdate();
-
-        //mob 11/09/16 #33163: Added Oracle MRP ver R12.2.5
-        query.setParameter("MRP_TYPE", "ORACLE");
-        query.setParameter("MRP_VERSION", "R12.2.5");
-        query.setParameter("BUSINESS_UNIT", businessUnit);
-        query.executeUpdate();
-
-        //mob 09/25/18 #35605: Reinstate support for CP7.0x
-        query.setParameter("MRP_TYPE", "DELTEK");
-        query.setParameter("MRP_VERSION", "DELTEKV70");  //mob 09/15/14: Found missing
-        query.setParameter("BUSINESS_UNIT", businessUnit);
-        query.executeUpdate();
-
-        query.setParameter("MRP_TYPE", "DELTEK");
-        query.setParameter("MRP_VERSION", "DELTEKV71");  //mob 09/15/14 #27411: Found missing
-        query.setParameter("BUSINESS_UNIT", businessUnit);
-        query.executeUpdate();
-
-        query.setParameter("MRP_TYPE", "DELTEK");
-        query.setParameter("MRP_VERSION", "DELTEKV71142");  // lgh 11/10/17 #34387
-        query.setParameter("BUSINESS_UNIT", businessUnit);
-        query.executeUpdate();
-
-        //mob 03/28/11 #20374: Add SAP interface.
-        query.setParameter("MRP_TYPE", "SAP");
-        query.setParameter("MRP_VERSION", "SAPVECC50");  //'ECC4.7';  //mob 05/08/12 #21937
-        query.setParameter("BUSINESS_UNIT", businessUnit);
-        query.executeUpdate();
-
-        //mob 05/08/12 #21937
-        query.setParameter("MRP_TYPE", "SAP");
-        query.setParameter("MRP_VERSION", "SAPVECC60");
-        query.setParameter("BUSINESS_UNIT", businessUnit);
-        query.executeUpdate();
-
-        //mob 05/17/16 #31710
-        query.setParameter("MRP_TYPE", "SAP");
-        query.setParameter("MRP_VERSION", "SAPVECC60_EhP6");
-        query.setParameter("BUSINESS_UNIT", businessUnit);
-        query.executeUpdate();
-
-        //mob 05/17/16 #31710
-        query.setParameter("MRP_TYPE", "SAP");
-        query.setParameter("MRP_VERSION", "SAPVECC60_EhP7");
-        query.setParameter("BUSINESS_UNIT", businessUnit);
-        query.executeUpdate();
-
-        //mob 03/05/2014 #27374: Add MSDAX interface.
-        query.setParameter("MRP_TYPE", "MSDAX");
-        query.setParameter("MRP_VERSION", "MSDAXVR2");
-        query.setParameter("BUSINESS_UNIT", businessUnit);
-        query.executeUpdate();
-
     }
+    
+    public void insertDefaultHostInfo(Session session, String businessUnit) throws SQLException{
+        StringBuilder sb = new StringBuilder(2000);
+        
+        String[][] hostInfo = 
+        {
+            {"INFOR", "INFOR_BAAN_IV"}, {"INFOR", "INFOR_BAAN_V"},
+            {"INFOR", "INFOR_ERP_LN_FP3"}, {"INFOR", "INFOR_ERP_LN_FP5"},
+            {"INFOR", "INFOR_ERP_LN_10_4"}, {"INFOR", "INFOR_ERP_LN_10_4_DIRECT"},
+            {"MANUGISTICS", "CC V2.2"}, {"MANUGISTICS", "CC V5.0"},
+            {"MANUGISTICS", "CC V6.X"}, {"MANUGISTICS", "CC V7.X"},
+            {"MANUGISTICS", "MTO V7.X"}, {"TIPQA", "N/A"},
+            {"ORACLE", "V11.0"}, {"ORACLE", "V11.5.2"},
+            {"ORACLE", "V11.5.9"}, {"ORACLE", "R12"},
+            {"ORACLE", "R12.2.5"}, {"DELTEK", "DELTEKV70"},
+            {"DELTEK", "DELTEKV71"}, {"DELTEK", "DELTEKV71142"},
+            {"SAP", "SAPVECC50"}, {"SAP", "SAPVECC60"},
+            {"SAP", "SAPVECC60_EhP6"}, {"SAP", "SAPVECC60_EhP7"},
+            {"MSDAX", "MSDAXVR2"}            
+        };
+                
+        sb.append("INSERT INTO G_HOST_INFO (MRP_TYPE, MRP_VERSION, BUSINESS_UNIT) \n" +
+                    "VALUES (:MRP_TYPE, :MRP_VERSION, :BUSINESS_UNIT) ");
+        
+        SQLQuery query = session.createSQLQuery(sb.toString());
+        for(int i = 0; 1 < hostInfo.length; i++){
+            query.setParameter("MRP_TYPE", hostInfo[i][0]);
+            query.setParameter("MRP_VERSION", hostInfo[i][1]);
+            query.setParameter("BUSINESS_UNIT", businessUnit);
+            query.executeUpdate();
+        }         
+    }
+    
+    public void insertDefaultSampleLevels(Session session, String businessUnit) throws SQLException{
+        StringBuilder sb = new StringBuilder(2000);
+        
+        String[][] sampleLevels = 
+        {
+            {"Z14S1", "Z1.4 Special Inspection Level S1", "Z14"}, 
+            {"Z14S2", "Z1.4 Special Inspection Level S2", "Z14"},
+            {"Z14S3", "Z1.4 Special Inspection Level S3", "Z14"},
+            {"Z14S4", "Z1.4 Special Inspection Level S4", "Z14"},
+            {"Z14_I", "Z1.4 General Inspection Level I", "Z14"},
+            {"Z14_II", "Z1.4 General Inspection Level II", "Z14"},
+            {"Z14_III", "Z1.4 General Inspection Level III", "Z14"},
+            {"1916-I", "MIL-STD-1916 VL I", "1916"},
+            {"1916-II", "MIL-STD-1916 VL II", "1916"},
+            {"1916-III", "MIL-STD-1916 VL III", "1916"},
+            {"1916-IV", "MIL-STD-1916 VL IV", "1916"},
+            {"1916-V", "MIL-STD-1916 VL V", "1916"},
+            {"1916-VI", "MIL-STD-1916 VL VI", "1916"},
+            {"1916-VII", "MIL-STD-1916 VL VII", "1916"}            
+        };
+                
+        sb.append("INSERT INTO G_SAMPLE_LEVELS (INSPECTION_LEVEL, INSP_LEVEL_NAME, BUSINESS_UNIT, TIP_DEFAULT, PLAN_CODE) \n" +
+                    "VALUES (:INSPECTION_LEVEL, :INSP_LEVEL_NAME, :BUSINESS_UNIT, :TIP_DEFAULT, :PLAN_CODE) ");
+        
+        SQLQuery query = session.createSQLQuery(sb.toString());
+        for(int i = 0; 1 < sampleLevels.length; i++){
+            query.setParameter("INSPECTION_LEVEL", sampleLevels[i][0]);
+            query.setParameter("INSP_LEVEL_NAME", sampleLevels[i][1]);
+            query.setParameter("BUSINESS_UNIT", businessUnit);
+            query.setParameter("TIP_DEFAULT", "T");
+            query.setParameter("PLAN_CODE", sampleLevels[i][2]);
+            query.executeUpdate();
+        }         
+    }
+    
+    public void insertDefaultStandardDeviation(Session session, String businessUnit) throws SQLException{
+        StringBuilder sb = new StringBuilder(2000);
+        
+        String[][] standardDeviation= 
+        {
+            {"A", "1916-I", "1.21", ".370"}, {"B", "1916-I", "1.33", ".333"},
+            {"C", "1916-I", "1.45", ".301"}, {"D", "1916-I", "1.56", ".283"},
+            {"E", "1916-I", "1.64", ".271"}, {"A", "1916-II", "1.64", ".271"},
+            {"B", "1916-II", "1.77", ".253"}, {"C", "1916-II", "1.86", ".242"},
+            {"D", "1916-II", "1.93", ".233"}, {"E", "1916-II", "2.05", ".222"},
+            {"A", "1916-III", "2.05", ".222"}, {"B", "1916-III", "2.14", ".214"},
+            {"C", "1916-III", "2.21", ".208"}, {"D", "1916-III", "2.32", ".199"},
+            {"E", "1916-III", "2.40", ".193"}, {"A", "1916-IV", "2.40", ".193"},
+            {"B", "1916-IV", "2.46",  ".188"}, {"C", "1916-IV", "2.56", ".182"},
+            {"D", "1916-IV", "2.63", ".177"}, {"E", "1916-IV", "2.69",".174"},
+            {"A", "1916-V", "2.69", ".174"}, {"B", "1916-V", "2.79", ".168"},
+            {"C", "1916-V", "2.86", ".165"}, {"D", "1916-V", "2.91", ".162"},
+            {"E", "1916-V", "3.00", ".157"}, {"A", "1916-VI", "3.00", ".157"}, 
+            {"B", "1916-VI", "3.07", ".154"}, {"C", "1916-VI", "3.12", ".152"},
+            {"D", "1916-VI", "3.21", ".148"}, {"E", "1916-VI", "3.27", ".145"},
+            {"A", "1916-VII", "3.27", ".145"}, {"B", "1916-VII", "3.32", ".143"},
+            {"C", "1916-VII", "3.40", ".140"}, {"D", "1916-VII", "3.46",".138"},
+            {"E", "1916-VII", "3.51",".136"}, {"A", "1916-R", "1.20", ".707"},
+            {"B", "1916-R", "1.20", ".707"}, {"C", "1916-R", "1.20", ".707"},
+            {"D", "1916-R", "1.20", ".435"}, {"E", "1916-R", "1.21", ".370"},
+            {"A", "1916-T", "3.51",".136"}, {"B", "1916-T", "3.58", ".134"},
+            {"C", "1916-T", "3.64", ".132"}, {"D", "1916-T", "3.69", ".130"},
+            {"E", "1916-T", "3.76", ".128"}        
+        };
+                
+        sb.append("INSERT INTO G_STANDARD_DEVIATION (SAMPLE_CODE, INSPECTION_LEVEL, K_VALUE, F_VALUE, BUSINESS_UNIT) \n" +
+                    "VALUES (:SAMPLE_CODE, :INSPECTION_LEVEL, :K_VALUE, :F_VALUE, :BUSINESS_UNIT) ");
+        
+        SQLQuery query = session.createSQLQuery(sb.toString());
+        for(int i = 0; 1 < standardDeviation.length; i++){
+            query.setParameter("SAMPLE_CODE", standardDeviation[i][0]);
+            query.setParameter("INSPECTION_LEVEL", standardDeviation[i][1]);
+            query.setParameter("K_VALUE", Double.parseDouble(standardDeviation[i][2]));
+            query.setParameter("K_VALUE", Double.parseDouble(standardDeviation[i][3]));
+            query.setParameter("BUSINESS_UNIT", businessUnit);
+            
+            query.executeUpdate();
+        }         
+    }
+    
+    public void insertDefault1916AQLSample(Session session, String businessUnit) throws SQLException{
+        StringBuilder sb = new StringBuilder(2000);
+        
+        String[][] aqlSample= 
+        {
+            {"A", "5", "A", "1916-I"}, {"B", "6", "A", "1916-I"}, {"C", "8", "A", "1916-I"},
+            {"D", "10", "A", "1916-I"}, {"E", "12", "A", "1916-I"}, {"A", "12", "A", "1916-II"}, 
+            {"B", "16", "A", "1916-II"}, {"C", "20", "A", "1916-II"}, {"D", "24", "A", "1916-II"}, 
+            {"E", "32", "A", "1916-II"}, {"A", "32", "A", "1916-III"}, {"B", "40", "A", "1916-III"}, 
+            {"C", "48", "A", "1916-III"}, {"D", "64", "A", "1916-III"}, {"E", "80", "A", "1916-III"},
+            {"A", "80", "A", "1916-IV"}, {"B", "96", "A", "1916-IV"}, {"C", "128", "A", "1916-IV"},
+            {"D", "160", "A", "1916-IV"}, {"E", "192", "A", "1916-IV"}, {"A", "192", "A", "1916-V"}, 
+            {"B", "256", "A", "1916-V"}, {"C", "320", "A",  "1916-V"}, {"D", "384", "A", "1916-V"},
+            {"E", "512", "A",  "1916-V"}, {"A", "512", "A", "1916-VI"}, {"B", "640", "A", "1916-VI"}, 
+            {"C", "768", "A", "1916-VI"}, {"D", "1024", "A", "1916-VI"}, {"E", "1280", "A", "1916-VI"},
+            {"A", "1280", "A", "1916-VII"}, {"B", "1536", "A", "1916-VII"}, {"C", "2048", "A", "1916-VII"},
+            {"D", "2560", "A", "1916-VII"}, {"E", "3072", "A",  "1916-VII"}, {"A", "3072", "A", "1916-T"}, 
+            {"B", "4096", "A", "1916-T"}, {"C", "5120", "A", "1916-T"}, {"D", "6144", "A", "1916-T"}, 
+            {"E", "8192", "A", "1916-T"}, {"A", "3", "A", "1916-R"}, {"B", "3", "A", "1916-R"}, 
+            {"C", "3", "A", "1916-R"}, {"D", "4", "A", "1916-R"}, {"E", "5", "A", "1916-R"},
+            {"A", "4", "V", "1916-I"}, {"B", "5", "V", "1916-I"}, {"C", "7", "V", "1916-I"},
+            {"D", "8", "V", "1916-I"}, {"E", "9", "V", "1916-I"}, {"A", "9", "V", "1916-II"}, 
+            {"B", "11", "V", "1916-II"}, {"C", "13", "V", "1916-II"}, {"D", "15", "V", "1916-II"},
+            {"E", "18", "V", "1916-II"}, {"A", "18", "V", "1916-III"}, {"B", "20", "V", "1916-III"}, 
+            {"C", "23", "V", "1916-III"}, {"D", "26", "V", "1916-III"}, {"E", "29", "V", "1916-III"},
+            {"A", "29", "V", "1916-IV"}, {"B", "32", "V", "1916-IV"}, {"C", "37", "V", "1916-IV"}, 
+            {"D", "41", "V", "1916-IV"}, {"E", "44", "V", "1916-IV"}, {"A", "44", "V", "1916-V"}, 
+            {"B", "49", "V", "1916-V"}, {"C", "54", "V", "1916-V"}, {"D", "58", "V", "1916-V"}, 
+            {"E", "64", "V", "1916-V"}, {"A", "64", "V", "1916-VI"}, {"B", "69", "V", "1916-VI"}, 
+            {"C", "74", "V", "1916-VI"}, {"D", "81", "V", "1916-VI"}, {"E", "87", "V", "1916-VI"},
+            {"A", "87", "V", "1916-VII"}, {"B", "92", "V", "1916-VII"}, {"C", "100", "V", "1916-VII"},
+            {"D", "107", "V", "1916-VII"}, {"E", "113", "V", "1916-VII"}, {"A", "113", "V", "1916-T" },
+            {"B", "122", "V", "1916-T"}, {"C", "129", "V", "1916-T"}, {"D", "136", "V", "1916-T"},
+            {"E", "145", "V", "1916-T"}, {"A", "2", "V", "1916-R"}, {"B", "2", "V", "1916-R"}, 
+            {"C", "2", "V", "1916-R"}, {"D", "3", "V", "1916-R"}, {"E", "4", "V", "1916-R"}          
+        };
+                
+        sb.append("INSERT INTO G_AQL_SAMPLE (SAMPLE_CODE, PLAN_CODE, SAMPLE_SIZE, R_STATUS, BUSINESS_UNIT, \n" +
+                    "TIP_DEFAULT, SAMPLE_PLAN_TYPE, REJECT_QTY) \n" +
+                    "VALUES (:SAMPLE_CODE, :PLAN_CODE, :SAMPLE_SIZE, :R_STATUS, :BUSINESS_UNIT, \n" +
+                    ":TIP_DEFAULT, :SAMPLE_PLAN_TYPE, :REJECT_QTY) ");
+        
+        SQLQuery query = session.createSQLQuery(sb.toString());
+        for(int i = 0; 1 < aqlSample.length; i++){
+            query.setParameter("SAMPLE_CODE", aqlSample[i][0]);
+            query.setParameter("PLAN_CODE", aqlSample[i][3]);
+            query.setParameter("SAMPLE_SIZE", Long.parseLong(aqlSample[i][1]));
+            query.setParameter("R_STATUS", "A");
+            query.setParameter("BUSINESS_UNIT", businessUnit);
+            query.setParameter("TIP_DEFAULT", "T");
+            query.setParameter("SAMPLE_PLAN_TYPE", aqlSample[i][2]);
+            query.setParameter("REJECT_QTY", new Long(0));
+            
+            query.executeUpdate();
+        }         
+    }
+    
+    public void insertDefaultZ14AQLSample(Session session, String businessUnit) throws SQLException{
+        StringBuilder sb = new StringBuilder(2000);
+        
+        String[][] aqlSample= 
+        {
+            {"Z14N", "0.01", "A", "1250", "0"}, {"Z14N", "0.01", "B", "1250", "0"}, {"Z14N", "0.01", "C", "1250", "0"}, {"Z14N", "0.01", "D", "1250", "0"},
+            {"Z14N", "0.01", "E", "1250", "0"}, {"Z14N", "0.01", "F", "1250", "0"}, {"Z14N", "0.01", "G", "1250", "0"}, {"Z14N", "0.01", "H", "1250", "0"},
+            {"Z14N", "0.01", "J", "1250", "0"}, {"Z14N", "0.01", "K", "1250", "0"}, {"Z14N", "0.01", "L", "1250", "0"}, {"Z14N", "0.01", "M", "1250", "0"},
+            {"Z14N", "0.01", "N", "1250", "0"}, {"Z14N", "0.01", "P", "1250", "0"}, {"Z14N", "0.01", "Q", "1250", "0"}, {"Z14N", "0.01", "R", "1250", "0"},
+            {"Z14N", "0.015", "A", "800", "0"}, {"Z14N", "0.015", "B", "800", "0"}, {"Z14N", "0.015", "C", "800", "0"}, {"Z14N", "0.015", "D", "800", "0"},
+            {"Z14N", "0.015", "E", "800", "0"}, {"Z14N", "0.015", "F", "800", "0"}, {"Z14N", "0.015", "G", "800", "0"}, {"Z14N", "0.015", "H", "800", "0"},
+            {"Z14N", "0.015", "J", "800", "0"}, {"Z14N", "0.015", "K", "800", "0"}, {"Z14N", "0.015", "L", "800", "0"}, {"Z14N", "0.015", "M", "800", "0"},
+            {"Z14N", "0.015", "N", "800", "0"}, {"Z14N", "0.015", "P", "800", "0"}, {"Z14N", "0.015", "Q", "800", "0"}, {"Z14N", "0.015", "R", "800", "0"},
+            {"Z14N", "0.025", "A", "500", "0"}, {"Z14N", "0.025", "B", "500", "0"}, {"Z14N", "0.025", "C", "500", "0"}, {"Z14N", "0.025", "D", "500", "0"},
+            {"Z14N", "0.025", "E", "500", "0"}, {"Z14N", "0.025", "F", "500", "0"}, {"Z14N", "0.025", "G", "500", "0"}, {"Z14N", "0.025", "H", "500", "0"},
+            {"Z14N", "0.025", "J", "500", "0"}, {"Z14N", "0.025", "K", "500", "0"}, {"Z14N", "0.025", "L", "500", "0"}, {"Z14N", "0.025", "M", "500", "0"},
+            {"Z14N", "0.025", "N", "500", "0"}, {"Z14N", "0.025", "P", "500", "0"}, {"Z14N", "0.025", "Q", "2000", "1"}, {"Z14N", "0.025", "R", "2000", "1"},
+            {"Z14N", "0.04", "A", "315", "0"}, {"Z14N", "0.04", "B", "315", "0"}, {"Z14N", "0.04", "C", "315", "0"}, {"Z14N", "0.04", "D", "315", "0"},
+            {"Z14N", "0.04", "E", "315", "0"}, {"Z14N", "0.04", "F", "315", "0"}, {"Z14N", "0.04", "G", "315", "0"}, {"Z14N", "0.04", "H", "315", "0"},
+            {"Z14N", "0.04", "J", "315", "0"}, {"Z14N", "0.04", "K", "315", "0"}, {"Z14N", "0.04", "L", "315", "0"}, {"Z14N", "0.04", "M", "315", "0"},
+            {"Z14N", "0.04", "N", "315", "0"}, {"Z14N", "0.04", "P", "1250", "1"}, {"Z14N", "0.04", "Q", "1250", "1"}, {"Z14N", "0.04", "R", "2000", "2"},
+            {"Z14N", "0.065", "A", "200", "0"}, {"Z14N", "0.065", "B", "200", "0"}, {"Z14N", "0.065", "C", "200", "0"}, {"Z14N", "0.065", "D", "200", "0"},
+            {"Z14N", "0.065", "E", "200", "0"}, {"Z14N", "0.065", "F", "200", "0"}, {"Z14N", "0.065", "G", "200", "0"}, {"Z14N", "0.065", "H", "200", "0"},
+            {"Z14N", "0.065", "J", "200", "0"}, {"Z14N", "0.065", "K", "200", "0"}, {"Z14N", "0.065", "L", "200", "0"}, {"Z14N", "0.065", "M", "200", "0"},
+            {"Z14N", "0.065", "N", "800", "1"}, {"Z14N", "0.065", "P", "800", "1"}, {"Z14N", "0.065", "Q", "1250", "2"}, {"Z14N", "0.065", "R", "2000", "3"},
+            {"Z14N", "0.1", "A", "125", "0"}, {"Z14N", "0.1", "B", "125", "0"}, {"Z14N", "0.1", "C", "125", "0"}, {"Z14N", "0.1", "D", "125", "0"},
+            {"Z14N", "0.1", "E", "125", "0"}, {"Z14N", "0.1", "F", "125", "0"}, {"Z14N", "0.1", "G", "125", "0"}, {"Z14N", "0.1", "H", "125", "0"},
+            {"Z14N", "0.1", "J", "125", "0"}, {"Z14N", "0.1", "K", "125", "0"}, {"Z14N", "0.1", "L", "125", "0"}, {"Z14N", "0.1", "M", "500", "1"},
+            {"Z14N", "0.1", "N", "500", "1"}, {"Z14N", "0.1", "P", "800", "2"}, {"Z14N", "0.1", "Q", "1250", "3"}, {"Z14N", "0.1", "R", "2000", "5"},
+            {"Z14N", "0.15", "A", "80", "0"}, {"Z14N", "0.15", "B", "80", "0"}, {"Z14N", "0.15", "C", "80", "0"}, {"Z14N", "0.15", "D", "80", "0"},
+            {"Z14N", "0.15", "E", "80", "0"}, {"Z14N", "0.15", "F", "80", "0"}, {"Z14N", "0.15", "G", "80", "0"}, {"Z14N", "0.15", "H", "80", "0"},
+            {"Z14N", "0.15", "J", "80", "0"}, {"Z14N", "0.15", "K", "80", "0"}, {"Z14N", "0.15", "L", "315", "1"}, {"Z14N", "0.15", "M", "315", "1"},
+            {"Z14N", "0.15", "N", "500", "2"}, {"Z14N", "0.15", "P", "800", "3"}, {"Z14N", "0.15", "Q", "1250", "5"}, {"Z14N", "0.15", "R", "2000", "7"},
+            {"Z14N", "0.25", "A", "50", "0"}, {"Z14N", "0.25", "B", "50", "0"}, {"Z14N", "0.25", "C", "50", "0"}, {"Z14N", "0.25", "D", "50", "0"},
+            {"Z14N", "0.25", "E", "50", "0"}, {"Z14N", "0.25", "F", "50", "0"}, {"Z14N", "0.25", "G", "50", "0"}, {"Z14N", "0.25", "H", "50", "0"}, 
+            {"Z14N", "0.25", "J", "50", "0"}, {"Z14N", "0.25", "K", "200", "1"}, {"Z14N", "0.25", "L", "200", "1"}, {"Z14N", "0.25", "M", "315", "2"},
+            {"Z14N", "0.25", "N", "500", "3"}, {"Z14N", "0.25", "P", "800", "5"}, {"Z14N", "0.25", "Q", "1250", "7"}, {"Z14N", "0.25", "R", "2000", "10"},
+            {"Z14N", "0.4", "A", "32", "0"}, {"Z14N", "0.4", "B", "32", "0"}, {"Z14N", "0.4", "C", "32", "0"}, {"Z14N", "0.4", "D", "32", "0"}, 
+            {"Z14N", "0.4", "E", "32", "0"}, {"Z14N", "0.4", "F", "32", "0"}, {"Z14N", "0.4", "G", "32", "0"}, {"Z14N", "0.4", "H", "32", "0"}, 
+            {"Z14N", "0.4", "J", "125", "1"}, {"Z14N", "0.4", "K", "125", "1"}, {"Z14N", "0.4", "L", "200", "2"}, {"Z14N", "0.4", "M", "315", "3"},
+            {"Z14N", "0.4", "N", "500", "5"}, {"Z14N", "0.4", "P", "800", "7"}, {"Z14N", "0.4", "Q", "1250", "10"}, {"0.4", "R", "2000", "14"},
+            {"Z14N", "0.65", "A", "20", "0"}, {"Z14N", "0.65", "B", "20", "0"}, {"Z14N", "0.65", "C", "20", "0"}, {"Z14N", "0.65", "D", "20", "0"},
+            {"Z14N", "0.65", "E", "20", "0"}, {"Z14N", "0.65", "F", "20", "0"}, {"Z14N", "0.65", "G", "20", "0"}, {"Z14N", "0.65", "H", "80", "1"},
+            {"Z14N", "0.65", "J", "80", "1"}, {"Z14N", "0.65", "K", "125", "2"}, {"Z14N", "0.65", "L", "200", "3"}, {"0.65", "M", "315", "5"},
+            {"Z14N", "0.65", "N", "500", "7"}, {"Z14N", "0.65", "P", "800", "10"}, {"Z14N", "0.65", "Q", "1250", "14"}, {"0.65", "R", "2000", "21"},
+            {"Z14N", "1", "A", "13", "0"}, {"Z14N", "1", "B", "13", "0"}, {"Z14N", "1", "C", "13", "0"}, {"Z14N", "1", "D", "13", "0"},
+            {"Z14N", "1", "E", "13", "0"}, {"Z14N", "1", "F", "13", "0"}, {"Z14N", "1", "G", "50", "1"}, {"Z14N", "1", "H", "50", "1"},
+            {"Z14N", "1", "J", "80", "2"}, {"Z14N", "1", "K", "125", "3"}, {"Z14N", "1", "L", "200", "5"}, {"Z14N", "1", "M", "315", "7"},
+            {"Z14N", "1", "N", "500", "10"}, {"Z14N", "1", "P", "800", "14"}, {"Z14N", "1", "Q", "1250", "21"}, {"Z14N", "1", "R", "1250", "21"},
+            {"Z14N", "1.5", "A", "8", "0"}, {"Z14N", "1.5", "B", "8", "0"}, {"Z14N", "1.5", "C", "8", "0"}, {"Z14N", "1.5", "D", "8", "0"},
+            {"Z14N", "1.5", "E", "8", "0"}, {"Z14N", "1.5", "F", "32", "1"}, {"Z14N", "1.5", "G", "32", "1"}, {"Z14N", "1.5", "H", "50", "2"},
+            {"Z14N", "1.5", "J", "80", "3"}, {"Z14N", "1.5", "K", "125", "5"}, {"Z14N", "1.5", "L", "200", "7"}, {"Z14N", "1.5", "M", "315", "10"},
+            {"Z14N", "1.5", "N", "500", "14"}, {"Z14N", "1.5", "P", "800", "21"}, {"Z14N", "1.5", "Q", "800", "21"}, {"1.5", "R", "800", "21"},
+            {"Z14N", "2.5", "A", "5", "0"}, {"Z14N", "2.5", "B", "5", "0"}, {"Z14N", "2.5", "C", "5", "0"}, {"Z14N", "2.5", "D", "5", "0"},
+            {"Z14N", "2.5", "E", "20", "1"}, {"Z14N", "2.5", "F", "20", "1"}, {"Z14N", "2.5", "G", "32", "2"}, {"Z14N", "2.5", "H", "50", "3"},
+            {"Z14N", "2.5", "J", "80", "5"}, {"Z14N", "2.5", "K", "125", "7"}, {"Z14N", "2.5", "L", "200", "10"}, {"2.5", "M", "315", "14"},
+            {"Z14N", "2.5", "N", "500", "21"}, {"Z14N", "2.5", "P", "500", "21"}, {"Z14N", "2.5", "Q", "500", "21"}, {"2.5", "R", "500", "21"},
+            {"Z14N", "4", "A", "3", "0"}, {"Z14N", "4", "B", "3", "0"}, {"Z14N", "4", "C", "3", "0"}, {"Z14N", "4", "D", "13", "1"},
+            {"Z14N", "4", "E", "13", "1"}, {"Z14N", "4", "F", "20", "2"}, {"Z14N", "4", "G", "32", "3"}, {"Z14N", "4", "H", "50", "5"},
+            {"Z14N", "4", "J", "80", "7"}, {"Z14N", "4", "K", "125", "10"}, {"Z14N", "4", "L", "200", "14"}, {"Z14N", "4", "M", "315", "21"},
+            {"Z14N", "4", "N", "315", "21"}, {"Z14N", "4", "P", "315", "21"}, {"Z14N", "4", "Q", "315", "21"}, {"Z14N", "4", "R", "315", "21"},
+            {"Z14N", "6.5", "A", "2", "0"}, {"Z14N", "6.5", "B", "3", "0"}, {"Z14N", "6.5", "C", "5", "1"}, {"Z14N", "6.5", "D", "8", "1"},
+            {"Z14N", "6.5", "E", "13", "2"}, {"Z14N", "6.5", "F", "20", "3"}, {"Z14N", "6.5", "G", "32", "5"}, {"Z14N", "6.5", "H", "50", "7"},
+            {"Z14N", "6.5", "J", "80", "10"}, {"Z14N", "6.5", "K", "125", "14"}, {"Z14N", "6.5", "L", "200", "21"}, {"Z14N", "6.5", "M", "315", "21"},
+            {"Z14N", "6.5", "N", "500", "21"}, {"Z14N", "6.5", "P", "800", "21"}, {"Z14N", "6.5", "Q", "1250", "21"}, {"Z14N", "6.5", "R", "2000", "21"},
+            {"Z14N", "10", "A", "2", "1"}, {"Z14N", "10", "B", "3", "1"}, {"Z14N", "10", "C", "5", "1"}, {"Z14N", "10", "D", "8", "2"},
+            {"Z14N", "10", "E", "13", "3"}, {"Z14N", "10", "F", "20", "5"}, {"Z14N", "10", "G", "32", "7"}, {"Z14N", "10", "H", "50", "10"},
+            {"Z14N", "10", "J", "80", "14"}, {"Z14N", "10", "K", "125", "21"}, {"Z14N", "10", "L", "200", "21"}, {"Z14N", "10", "M", "315", "21"},
+            {"Z14N", "10", "N", "500", "21"}, {"Z14N", "10", "P", "800", "21"}, {"Z14N", "10", "Q", "1250", "21"}, {"Z14N", "10", "R", "2000", "21"},
+            {"Z14N", "15", "A", "2", "1"}, {"Z14N", "15", "B", "3", "1"}, {"Z14N", "15", "C", "5", "2"}, {"Z14N", "15", "D", "8", "3"},
+            {"Z14N", "15", "E", "13", "5"}, {"Z14N", "15", "F", "20", "7"}, {"Z14N", "15", "G", "32", "10"}, {"Z14N", "15", "H", "50", "14"},
+            {"Z14N", "15", "J", "80", "21"}, {"Z14N", "15", "K", "125", "21"}, {"Z14N", "15", "L", "200", "21"}, {"Z14N", "15", "M", "315", "21"},
+            {"Z14N", "15", "N", "500", "21"}, {"Z14N", "15", "P", "800", "21"}, {"Z14N", "15", "Q", "1250", "21"}, {"Z14N", "15", "R", "2000", "21"},
+            {"Z14N", "25", "A", "2", "1"}, {"Z14N", "25", "B", "3", "2"}, {"Z14N", "25", "C", "5", "3"}, {"Z14N", "25", "D", "8", "5"},
+            {"Z14N", "25", "E", "13", "7"}, {"Z14N", "25", "F", "20", "10"}, {"Z14N", "25", "G", "32", "14"}, {"Z14N", "25", "H", "50", "21"},
+            {"Z14N", "25", "J", "80", "21"}, {"Z14N", "25", "K", "125", "21"}, {"Z14N", "25", "L", "200", "21"}, {"Z14N", "25", "M", "315", "21"},
+            {"Z14N", "25", "N", "500", "21"}, {"Z14N", "25", "P", "800", "21"}, {"Z14N", "25", "Q", "1250", "21"}, {"Z14N", "25", "R", "2000", "21"},
+            {"Z14N", "40", "A", "2", "2"}, {"Z14N", "40", "B", "3", "3"}, {"Z14N", "40", "C", "5", "5"}, {"Z14N", "40", "D", "8", "7"},
+            {"Z14N", "40", "E", "13", "10"}, {"Z14N", "40", "F", "20", "14"}, {"Z14N", "40", "G", "32", "21"}, {"Z14N", "40", "H", "32", "21"},
+            {"Z14N", "40", "J", "32", "21"}, {"Z14N", "40", "K", "32", "21"}, {"Z14N", "40", "L", "32", "21"}, {"Z14N", "40", "M", "32", "21"},
+            {"Z14N", "40", "N", "32", "21"}, {"Z14N", "40", "P", "32", "21"}, {"Z14N", "40", "Q", "32", "21"}, {"Z14N", "40", "R", "32", "21"},
+            {"Z14N", "65", "A", "2", "3"}, {"Z14N", "65", "B", "3", "5"}, {"Z14N", "65", "C", "5", "7"}, {"Z14N", "65", "D", "8", "10"},
+            {"Z14N", "65", "E", "13", "14"}, {"Z14N", "65", "F", "20", "21"}, {"Z14N", "65", "G", "20", "21"}, {"Z14N", "65", "H", "20", "21"},
+            {"Z14N", "65", "J", "20", "21"}, {"Z14N", "65", "K", "20", "21"}, {"Z14N", "65", "L", "20", "21"}, {"Z14N", "65", "M", "20", "21"},
+            {"Z14N", "65", "N", "20", "21"}, {"Z14N", "65", "P", "20", "21"}, {"Z14N", "65", "Q", "20", "21"}, {"Z14N", "65", "R", "20", "21"},
+            {"Z14N", "100", "A", "2", "5"}, {"Z14N", "100", "B", "3", "7"}, {"Z14N", "100", "C", "5", "10"}, {"Z14N", "100", "D", "8", "14"},
+            {"Z14N", "100", "E", "13", "21"}, {"Z14N", "100", "F", "13", "21"}, {"Z14N", "100", "G", "13", "21"}, {"Z14N", "100", "H", "13", "21"},
+            {"Z14N", "100", "J", "13", "21"}, {"Z14N", "100", "K", "13", "21"}, {"Z14N", "100", "L", "13", "21"}, {"Z14N", "100", "M", "13", "21"},
+            {"Z14N", "100", "N", "13", "21"}, {"Z14N", "100", "P", "13", "21"}, {"Z14N", "100", "Q", "13", "21"}, {"Z14N", "100", "R", "13", "21"},
+            {"Z14N", "150", "A", "2", "7"}, {"Z14N", "150", "B", "3", "10"}, {"Z14N", "150", "C", "5", "14"}, {"Z14N", "150", "D", "8", "21"},
+            {"Z14N", "150", "E", "13", "30"}, {"Z14N", "150", "F", "13", "30"}, {"Z14N", "150", "G", "13", "30"}, {"Z14N", "150", "H", "13", "30"},
+            {"Z14N", "150", "J", "13", "30"}, {"Z14N", "150", "K", "13", "30"}, {"Z14N", "150", "L", "13", "30"}, {"Z14N", "150", "M", "13", "30"},
+            {"Z14N", "150", "N", "13", "30"}, {"Z14N", "150", "P", "13", "30"}, {"Z14N", "150", "Q", "13", "30"}, {"Z14N", "150", "R", "13", "30"},
+            {"Z14N", "250", "A", "2", "10"}, {"Z14N", "250", "B", "3", "14"}, {"Z14N", "250", "C", "5", "21"}, {"Z14N", "250", "D", "8", "30"},
+            {"Z14N", "250", "E", "13", "44"}, {"Z14N", "250", "F", "13", "44"}, {"Z14N", "250", "G", "13", "44"}, {"Z14N", "250", "H", "13", "44"},
+            {"Z14N", "250", "J", "13", "44"}, {"Z14N", "250", "K", "13", "44"}, {"Z14N", "250", "L", "13", "44"}, {"Z14N", "250", "M", "13", "44"},
+            {"Z14N", "250", "N", "13", "44"}, {"Z14N", "250", "P", "13", "44"}, {"Z14N", "250", "Q", "13", "44"}, {"Z14N", "250", "R", "13", "44"},
+            {"Z14N", "400", "A", "2", "14"}, {"Z14N", "400", "B", "3", "21"}, {"Z14N", "400", "C", "5", "30"}, {"Z14N", "400", "D", "8", "44"},
+            {"Z14N", "400", "E", "8", "44"}, {"Z14N", "400", "F", "8", "44"}, {"Z14N", "400", "G", "8", "44"}, {"Z14N", "400", "H", "8", "44"},
+            {"Z14N", "400", "J", "8", "44"}, {"Z14N", "400", "K", "8", "44"}, {"Z14N", "400", "L", "8", "44"}, {"Z14N", "400", "M", "8", "44"},
+            {"Z14N", "400", "N", "8", "44"}, {"Z14N", "400", "P", "8", "44"}, {"Z14N", "400", "Q", "8", "44"}, {"Z14N", "400", "R", "8", "44"},
+            {"Z14N", "650", "A", "2", "21"}, {"Z14N", "650", "B", "3", "30"}, {"Z14N", "650", "C", "5", "44"}, {"Z14N", "650", "D", "5", "44"},
+            {"Z14N", "650", "E", "5", "44"}, {"Z14N", "650", "F", "5", "44"}, {"Z14N", "650", "G", "5", "44"}, {"Z14N", "650", "H", "5", "44"},
+            {"Z14N", "650", "J", "5", "44"}, {"Z14N", "650", "K", "5", "44"}, {"Z14N", "650", "L", "5", "44"}, {"Z14N", "650", "M", "5", "44"},
+            {"Z14N", "650", "N", "5", "44"}, {"Z14N", "650", "P", "5", "44"}, {"Z14N", "650", "Q", "5", "44"}, {"Z14N", "650", "R", "5", "44"},
+            {"Z14N", "1000", "A", "2", "30"}, {"Z14N", "1000", "B", "3", "44"}, {"Z14N", "1000", "C", "3", "44"}, {"Z14N", "1000", "D", "3", "44"},
+            {"Z14N", "1000", "E", "3", "44"}, {"Z14N", "1000", "F", "3", "44"}, {"Z14N", "1000", "G", "3", "44"}, {"Z14N", "1000", "H", "3", "44"},
+            {"Z14N", "1000", "J", "3", "44"}, {"Z14N", "1000", "K", "3", "44"}, {"Z14N", "1000", "L", "3", "44"}, {"Z14N", "1000", "M", "3", "44"},
+            {"Z14N", "1000", "N", "3", "44"}, {"Z14N", "1000", "P", "3", "44"}, {"Z14N", "1000", "Q", "3", "44"}, {"Z14N", "1000", "R", "3", "44"},
+            {"Z14T", "0.01", "A", "2000", "0"}, {"Z14T", "0.01", "B", "2000", "0"}, {"Z14T", "0.01", "C", "2000", "0"}, {"Z14T", "0.01", "D", "2000", "0"},
+            {"Z14T", "0.01", "E", "2000", "0"}, {"Z14T", "0.01", "F", "2000", "0"}, {"Z14T", "0.01", "G", "2000", "0"}, {"Z14T", "0.01", "H", "2000", "0"},
+            {"Z14T", "0.01", "J", "2000", "0"}, {"Z14T", "0.01", "K", "2000", "0"}, {"Z14T", "0.01", "L", "2000", "0"}, {"Z14T", "0.01", "M", "2000", "0"},
+            {"Z14T", "0.01", "N", "2000", "0"}, {"Z14T", "0.01", "P", "2000", "0"}, {"Z14T", "0.01", "Q", "2000", "0"}, {"Z14T", "0.01", "R", "2000", "0"},
+            {"Z14T", "0.01", "S", "3150", "0"}, {"Z14T", "0.015", "A", "1250", "0"}, {"Z14T", "0.015", "B", "1250", "0"}, {"Z14T", "0.015", "C", "1250", "0"},
+            {"Z14T", "0.015", "D", "1250", "0"}, {"Z14T", "0.015", "E", "1250", "0"}, {"Z14T", "0.015", "F", "1250", "0"}, {"Z14T", "0.015", "G", "1250", "0"},
+            {"Z14T", "0.015", "H", "1250", "0"}, {"Z14T", "0.015", "J", "1250", "0"}, {"Z14T", "0.015", "K", "1250", "0"}, {"Z14T", "0.015", "L", "1250", "0"},
+            {"Z14T", "0.015", "M", "1250", "0"}, {"Z14T", "0.015", "N", "1250", "0"}, {"Z14T", "0.015", "P", "1250", "0"}, {"Z14T", "0.015", "Q", "1250", "0"},
+            {"Z14T", "0.015", "R", "3150", "0"}, {"Z14T", "0.015", "S", "3150", "0"}, {"Z14T", "0.025", "A", "800", "0"}, {"Z14T", "0.025", "B", "800", "0"},
+            {"Z14T", "0.025", "C", "800", "0"}, {"Z14T", "0.025", "D", "800", "0"}, {"Z14T", "0.025", "E", "800", "0"}, {"Z14T", "0.025", "F", "800", "0"},
+            {"Z14T", "0.025", "G", "800", "0"}, {"Z14T", "0.025", "H", "800", "0"}, {"Z14T", "0.025", "J", "800", "0"}, {"Z14T", "0.025", "K", "800", "0"},
+            {"Z14T", "0.025", "L", "800", "0"}, {"Z14T", "0.025", "M", "800", "0"}, {"Z14T", "0.025", "N", "800", "0"}, {"Z14T", "0.025", "P", "800", "0"},
+            {"Z14T", "0.025", "Q", "3150", "1"}, {"Z14T", "0.025", "R", "3150", "1"}, {"Z14T", "0.025", "S", "3150", "1"}, {"Z14T", "0.04", "A", "500", "0"},
+            {"Z14T", "0.04", "B", "500", "0"}, {"Z14T", "0.04", "C", "500", "0"}, {"Z14T", "0.04", "D", "500", "0"}, {"Z14T", "0.04", "E", "500", "0"},
+            {"Z14T", "0.04", "F", "500", "0"}, {"Z14T", "0.04", "G", "500", "0"}, {"Z14T", "0.04", "H", "500", "0"}, {"Z14T", "0.04", "J", "500", "0"},
+            {"Z14T", "0.04", "K", "500", "0"}, {"Z14T", "0.04", "L", "500", "0"}, {"Z14T", "0.04", "M", "500", "0"}, {"Z14T", "0.04", "N", "500", "0"},
+            {"Z14T", "0.04", "P", "2000", "1"}, {"Z14T", "0.04", "Q", "2000", "1"}, {"Z14T", "0.04", "R", "2000", "1"}, {"Z14T", "0.04", "S", "3150", "1"},
+            {"Z14T", "0.065", "A", "315", "0"}, {"Z14T", "0.065", "B", "315", "0"}, {"Z14T", "0.065", "C", "315", "0"}, {"Z14T", "0.065", "D", "315", "0"},
+            {"Z14T", "0.065", "E", "315", "0"}, {"Z14T", "0.065", "F", "315", "0"}, {"Z14T", "0.065", "G", "315", "0"}, {"Z14T", "0.065", "H", "315", "0"},
+            {"Z14T", "0.065", "J", "315", "0"}, {"Z14T", "0.065", "K", "315", "0"}, {"Z14T", "0.065", "L", "315", "0"}, {"Z14T", "0.065", "M", "315", "0"},
+            {"Z14T", "0.065", "N", "1250", "1"}, {"Z14T", "0.065", "P", "1250", "1"}, {"Z14T", "0.065", "Q", "1250", "1"}, {"Z14T", "0.065", "R", "2000", "2"},
+            {"Z14T", "0.065", "S", "3150", "2"}, {"Z14T", "0.1", "A", "200", "0"}, {"Z14T", "0.1", "B", "200", "0"}, {"Z14T", "0.1", "C", "200", "0"},
+            {"Z14T", "0.1", "D", "200", "0"}, {"Z14T", "0.1", "E", "200", "0"}, {"Z14T", "0.1", "F", "200", "0"}, {"Z14T", "0.1", "G", "200", "0"},
+            {"Z14T", "0.1", "H", "200", "0"}, {"Z14T", "0.1", "J", "200", "0"}, {"Z14T", "0.1", "K", "200", "0"}, {"Z14T", "0.1", "L", "200", "0"},
+            {"Z14T", "0.1", "M", "800", "1"}, {"Z14T", "0.1", "N", "800", "1"}, {"Z14T", "0.1", "P", "800", "1"}, {"Z14T", "0.1", "Q", "1250", "2"},
+            {"Z14T", "0.1", "R", "2000", "3"}, {"Z14T", "0.1", "S", "3150", "3"}, {"Z14T", "0.15", "A", "125", "0"}, {"Z14T", "0.15", "B", "125", "0"},
+            {"Z14T", "0.15", "C", "125", "0"}, {"Z14T", "0.15", "D", "125", "0"}, {"Z14T", "0.15", "E", "125", "0"}, {"Z14T", "0.15", "F", "125", "0"},
+            {"Z14T", "0.15", "G", "125", "0"}, {"Z14T", "0.15", "H", "125", "0"}, {"Z14T", "0.15", "J", "125", "0"}, {"Z14T", "0.15", "K", "125", "0"},
+            {"Z14T", "0.15", "L", "500", "1"}, {"Z14T", "0.15", "M", "500", "1"}, {"Z14T", "0.15", "N", "500", "1"}, {"Z14T", "0.15", "P", "800", "2"},
+            {"Z14T", "0.15", "Q", "1250", "3"}, {"Z14T", "0.15", "R", "2000", "5"}, {"Z14T", "0.15", "S", "3150", "5"}, {"Z14T", "40", "A", "2", "1"},
+            {"Z14T", "0.25", "A", "80", "0"}, {"Z14T", "0.25", "B", "80", "0"}, {"Z14T", "0.25", "C", "80", "0"},
+            {"Z14T", "0.25", "D", "80", "0"}, {"Z14T", "0.25", "E", "80", "0"}, {"Z14T", "0.25", "F", "80", "0"},
+            {"Z14T", "0.25", "G", "80", "0"}, {"Z14T", "0.25", "H", "80", "0"}, {"Z14T", "0.25", "J", "80", "0"},
+            {"Z14T", "0.25", "K", "315", "1"}, {"Z14T", "0.25", "L", "315", "1"}, {"Z14T", "0.25", "M", "315", "1"},
+            {"Z14T", "0.25", "N", "500", "2"}, {"Z14T", "0.25", "P", "800", "3"}, {"Z14T", "0.25", "Q", "1250", "5"},
+            {"Z14T", "0.25", "R", "2000", "8"}, {"Z14T", "0.25", "S", "3150", "8"},
+            {"Z14T", "0.4", "A", "50", "0"}, {"Z14T", "0.4", "B", "50", "0"}, {"Z14T", "0.4", "C", "50", "0"}, {"Z14T", "0.4", "D", "50", "0"},
+            {"Z14T", "0.4", "E", "50", "0"}, {"Z14T", "0.4", "F", "50", "0"}, {"Z14T", "0.4", "G", "50", "0"}, {"Z14T", "0.4", "H", "50", "0"},
+            {"Z14T", "0.4", "J", "200", "1"}, {"Z14T", "0.4", "K", "200", "1"}, {"Z14T", "0.4", "L", "200", "1"}, {"Z14T", "0.4", "M", "315", "2"},
+            {"Z14T", "0.4", "N", "500", "3"}, {"Z14T", "0.4", "P", "800", "5"}, {"Z14T", "0.4", "Q", "1250", "8"}, {"0.4", "R", "2000", "12"},
+            {"Z14T", "0.4", "S", "2000", "12"}, {"Z14T", "0.65", "A", "32", "0"}, {"Z14T", "0.65", "B", "32", "0"}, {"0.65", "C", "32", "0"},
+            {"Z14T", "0.65", "D", "32", "0"}, {"Z14T", "0.65", "E", "32", "0"}, {"Z14T", "0.65", "F", "32", "0"}, {"Z14T", "0.65", "G", "32", "0"},
+            {"Z14T", "0.65", "H", "125", "1"}, {"Z14T", "0.65", "J", "125", "1"}, {"Z14T", "0.65", "K", "125", "1"}, {"0.65", "L", "200", "2"},
+            {"Z14T", "0.65", "M", "315", "3"}, {"Z14T", "0.65", "N", "500", "5"}, {"Z14T", "0.65", "P", "800", "8"}, {"0.65", "Q", "1250", "12"},
+            {"Z14T", "0.65", "R", "2000", "18"}, {"Z14T", "0.65", "S", "2000", "18"}, {"Z14T", "1", "A", "20", "0"}, {"Z14T", "1", "B", "20", "0"},
+            {"Z14T", "1", "C", "20", "0"}, {"Z14T", "1", "D", "20", "0"}, {"Z14T", "1", "E", "20", "0"}, {"Z14T", "1", "F", "20", "0"},
+            {"Z14T", "1", "G", "80", "1"}, {"Z14T", "1", "H", "80", "1"}, {"Z14T", "1", "J", "80", "1"}, {"Z14T", "1", "K", "125", "2"},
+            {"Z14T", "1", "L", "200", "3"}, {"Z14T", "1", "M", "315", "5"}, {"Z14T", "1", "N", "500", "8"}, {"Z14T", "1", "P", "800", "12"},
+            {"Z14T", "1", "Q", "1250", "18"}, {"Z14T", "1", "R", "1250", "18"}, {"Z14T", "1", "S", "1250", "18"}, {"Z14T", "1.5", "A", "13", "0"},
+            {"Z14T", "1.5", "B", "13", "0"}, {"Z14T", "1.5", "C", "13", "0"}, {"Z14T", "1.5", "D", "13", "0"}, {"Z14T", "1.5", "E", "13", "0"},
+            {"Z14T", "1.5", "F", "50", "1"}, {"Z14T", "1.5", "G", "50", "1"}, {"Z14T", "1.5", "H", "50", "1"}, {"Z14T", "1.5", "J", "80", "2"},
+            {"Z14T", "1.5", "K", "125", "3"}, {"Z14T", "1.5", "L", "200", "5"}, {"Z14T", "1.5", "M", "315", "8"}, {"1.5", "N", "500", "12"},
+            {"Z14T", "1.5", "P", "800", "18"}, {"Z14T", "1.5", "Q", "800", "18"}, {"Z14T", "1.5", "R", "800", "18"}, {"1.5", "S", "800", "18"},
+            {"Z14T", "2.5", "A", "8", "0"}, {"Z14T", "2.5", "B", "8", "0"}, {"Z14T", "2.5", "C", "8", "0"}, {"Z14T", "2.5", "D", "8", "0"},
+            {"Z14T", "2.5", "E", "32", "1"}, {"Z14T", "2.5", "F", "32", "1"}, {"Z14T", "2.5", "G", "32", "1"}, {"Z14T", "2.5", "H", "50", "2"},
+            {"Z14T", "2.5", "J", "80", "3"}, {"Z14T", "2.5", "K", "125", "5"}, {"Z14T", "2.5", "L", "200", "8"}, {"Z14T", "2.5", "M", "315", "12"},
+            {"Z14T", "2.5", "N", "500", "18"}, {"Z14T", "2.5", "P", "500", "18"}, {"Z14T", "2.5", "Q", "500", "18"}, {"2.5", "R", "500", "18"},
+            {"Z14T", "2.5", "S", "500", "18"}, {"Z14T", "4", "A", "5", "0"}, {"Z14T", "4", "B", "5", "0"}, {"Z14T", "4", "C", "5", "0"},
+            {"Z14T", "4", "D", "20", "1"}, {"Z14T", "4", "E", "20", "1"}, {"Z14T", "4", "F", "20", "1"}, {"Z14T", "4", "G", "32", "2"},
+            {"Z14T", "4", "H", "50", "3"}, {"Z14T", "4", "J", "80", "5"}, {"Z14T", "4", "K", "125", "8"}, {"Z14T", "4", "L", "200", "12"},
+            {"Z14T", "4", "M", "315", "18"}, {"Z14T", "4", "N", "315", "18"}, {"Z14T", "4", "P", "315", "18"}, {"Z14T", "4", "Q", "315", "18"},
+            {"Z14T", "4", "R", "315", "18"}, {"Z14T", "4", "S", "315", "18"},
+            {"Z14T", "6.5", "A", "2", "0"}, {"Z14T", "6.5", "B", "3", "0"}, {"Z14T", "6.5", "C", "5", "1"}, {"Z14T", "6.5", "D", "8", "1"},
+            {"Z14T", "6.5", "E", "13", "1"}, {"Z14T", "6.5", "F", "20", "2"}, {"Z14T", "6.5", "G", "32", "3"}, {"Z14T", "6.5", "H", "50", "5"},
+            {"Z14T", "6.5", "J", "80", "8"}, {"Z14T", "6.5", "K", "125", "12"}, {"Z14T", "6.5", "L", "200", "18"}, {"Z14T", "6.5", "M", "315", "18"},
+            {"Z14T", "6.5", "N", "500", "18"}, {"Z14T", "6.5", "P", "800", "18"}, {"Z14T", "6.5", "Q", "1250", "18"}, {"Z14T", "6.5", "R", "2000", "18"},
+            {"Z14T", "6.5", "S", "3150", "18"}, {"Z14T", "10", "A", "2", "1"}, {"Z14T", "10", "B", "3", "1"}, {"Z14T", "10", "C", "5", "1"},
+            {"Z14T", "10", "D", "8", "1"}, {"Z14T", "10", "E", "13", "2"}, {"Z14T", "10", "F", "20", "3"}, {"Z14T", "10", "G", "32", "5"},
+            {"Z14T", "10", "H", "50", "8"}, {"Z14T", "10", "J", "80", "12"}, {"Z14T", "10", "K", "125", "18"}, {"Z14T", "10", "L", "200", "18"},
+            {"Z14T", "10", "M", "315", "18"}, {"Z14T", "10", "N", "500", "18"}, {"Z14T", "10", "P", "800", "18"}, {"Z14T", "10", "Q", "1250", "18"},
+            {"Z14T", "10", "R", "2000", "18"}, {"Z14T", "10", "S", "3150", "18"}, {"Z14T", "15", "A", "2", "1"}, {"Z14T", "15", "B", "3", "1"},
+            {"Z14T", "15", "C", "5", "1"}, {"Z14T", "15", "D", "8", "2"}, {"Z14T", "15", "E", "13", "3"}, {"Z14T", "15", "F", "20", "5"},
+            {"Z14T", "15", "G", "32", "8"}, {"Z14T", "15", "H", "50", "12"}, {"Z14T", "15", "J", "80", "18"}, {"Z14T", "15", "K", "125", "18"},
+            {"Z14T", "15", "L", "200", "18"}, {"Z14T", "15", "M", "315", "18"}, {"Z14T", "15", "N", "500", "18"}, {"Z14T", "15", "P", "800", "18"},
+            {"Z14T", "15", "Q", "1250", "18"}, {"Z14T", "15", "R", "2000", "18"}, {"Z14T", "15", "S", "3150", "18"}, {"Z14T", "25", "A", "2", "1"},
+            {"Z14T", "25", "B", "3", "1"}, {"Z14T", "25", "C", "5", "2"}, {"Z14T", "25", "D", "8", "3"}, {"Z14T", "25", "E", "13", "5"},
+            {"Z14T", "25", "F", "20", "8"}, {"Z14T", "25", "G", "32", "12"}, {"Z14T", "25", "H", "50", "18"}, {"Z14T", "25", "J", "80", "18"},
+            {"Z14T", "25", "K", "125", "18"}, {"Z14T", "25", "L", "200", "18"}, {"Z14T", "25", "M", "315", "18"}, {"Z14T", "25", "N", "500", "18"},
+            {"Z14T", "25", "P", "800", "18"}, {"Z14T", "25", "Q", "1250", "18"}, {"Z14T", "25", "R", "2000", "18"}, {"Z14T", "25", "S", "3150", "18"},
+            {"Z14T", "40", "B", "3", "2"}, {"Z14T", "40", "C", "5", "3"}, {"Z14T", "40", "D", "8", "5"}, {"Z14T", "40", "E", "13", "8"},
+            {"Z14T", "40", "F", "20", "12"}, {"Z14T", "40", "G", "32", "18"}, {"Z14T", "40", "H", "32", "18"}, {"Z14T", "40", "J", "32", "18"},
+            {"Z14T", "40", "K", "32", "18"}, {"Z14T", "40", "L", "32", "18"}, {"Z14T", "40", "M", "32", "18"}, {"Z14T", "40", "N", "32", "18"},
+            {"Z14T", "40", "P", "32", "18"}, {"Z14T", "40", "Q", "32", "18"}, {"Z14T", "40", "R", "32", "18"}, {"Z14T", "40", "S", "32", "18"},
+            {"Z14T", "65", "A", "2", "2"}, {"Z14T", "65", "B", "3", "3"}, {"Z14T", "65", "C", "5", "5"}, {"Z14T", "65", "D", "8", "8"},
+            {"Z14T", "65", "E", "13", "12"}, {"Z14T", "65", "F", "20", "18"}, {"Z14T", "65", "G", "20", "18"}, {"Z14T", "65", "H", "20", "18"},
+            {"Z14T", "65", "J", "20", "18"}, {"Z14T", "65", "K", "20", "18"}, {"Z14T", "65", "L", "20", "18"}, {"Z14T", "65", "M", "20", "18"},
+            {"Z14T", "65", "N", "20", "18"}, {"Z14T", "65", "P", "20", "18"}, {"Z14T", "65", "Q", "20", "18"}, {"Z14T", "65", "R", "20", "18"},
+            {"Z14T", "65", "S", "20", "18"}, {"Z14T", "100", "A", "2", "3"}, {"Z14T", "100", "B", "3", "5"}, {"Z14T", "100", "C", "5", "8"},
+            {"Z14T", "100", "D", "8", "12"}, {"Z14T", "100", "E", "13", "18"}, {"Z14T", "100", "F", "13", "18"}, {"Z14T", "100", "G", "13", "18"},
+            {"Z14T", "100", "H", "13", "18"}, {"Z14T", "100", "J", "13", "18"}, {"Z14T", "100", "K", "13", "18"}, {"Z14T", "100", "L", "13", "18"},
+            {"Z14T", "100", "M", "13", "18"}, {"Z14T", "100", "N", "13", "18"}, {"Z14T", "100", "P", "13", "18"}, {"Z14T", "100", "Q", "13", "18"},
+            {"Z14T", "100", "R", "13", "18"}, {"Z14T", "100", "S", "13", "18"}, {"Z14T", "150", "A", "2", "5"}, {"Z14T", "150", "B", "3", "8"},
+            {"Z14T", "150", "C", "5", "12"}, {"Z14T", "150", "D", "8", "18"}, {"Z14T", "150", "E", "13", "27"}, {"Z14T", "150", "F", "13", "27"},
+            {"Z14T", "150", "G", "13", "27"}, {"Z14T", "150", "H", "13", "27"}, {"Z14T", "150", "J", "13", "27"}, {"Z14T", "150", "K", "13", "27"},
+            {"Z14T", "150", "L", "13", "27"}, {"Z14T", "150", "M", "13", "27"}, {"Z14T", "150", "N", "13", "27"}, {"Z14T", "150", "P", "13", "27"},
+            {"Z14T", "150", "Q", "13", "27"}, {"Z14T", "150", "R", "13", "27"}, {"Z14T", "150", "S", "13", "27"}, {"Z14T", "250", "A", "2", "8"},
+            {"Z14T", "250", "B", "3", "12"}, {"Z14T", "250", "C", "5", "18"}, {"Z14T", "250", "D", "8", "27"}, {"Z14T", "250", "E", "13", "41"},
+            {"Z14T", "250", "F", "13", "41"}, {"Z14T", "250", "G", "13", "41"}, {"Z14T", "250", "H", "13", "41"}, {"Z14T", "250", "J", "13", "41"},
+            {"Z14T", "250", "K", "13", "41"}, {"Z14T", "250", "L", "13", "41"}, {"Z14T", "250", "M", "13", "41"}, {"Z14T", "250", "N", "13", "41"},
+            {"Z14T", "250", "P", "13", "41"}, {"Z14T", "250", "Q", "13", "41"}, {"Z14T", "250", "R", "13", "41"}, {"Z14T", "250", "S", "13", "41"},
+            {"Z14T", "400", "A", "2", "12"}, {"Z14T", "400", "B", "3", "18"}, {"Z14T", "400", "C", "5", "27"}, {"Z14T", "400", "D", "8", "41"},
+            {"Z14T", "400", "E", "8", "41"}, {"Z14T", "400", "F", "8", "41"}, {"Z14T", "400", "G", "8", "41"}, {"Z14T", "400", "H", "8", "41"},
+            {"Z14T", "400", "J", "8", "41"}, {"Z14T", "400", "K", "8", "41"}, {"Z14T", "400", "L", "8", "41"}, {"Z14T", "400", "M", "8", "41"},
+            {"Z14T", "400", "N", "8", "41"}, {"Z14T", "400", "P", "8", "41"}, {"Z14T", "400", "Q", "8", "41"}, {"Z14T", "400", "R", "8", "41"},
+            {"Z14T", "400", "S", "8", "41"}, {"Z14T", "650", "A", "2", "18"}, {"Z14T", "650", "B", "3", "27"}, {"Z14T", "650", "C", "5", "41"},
+            {"Z14T", "650", "D", "5", "41"}, {"Z14T", "650", "E", "5", "41"}, {"Z14T", "650", "F", "5", "41"}, {"Z14T", "650", "G", "5", "41"},
+            {"Z14T", "650", "H", "5", "41"}, {"Z14T", "650", "J", "5", "41"}, {"Z14T", "650", "K", "5", "41"}, {"Z14T", "650", "L", "5", "41"},
+            {"Z14T", "650", "M", "5", "41"}, {"Z14T", "650", "N", "5", "41"}, {"Z14T", "650", "P", "5", "41"}, {"Z14T", "650", "Q", "5", "41"},
+            {"Z14T", "650", "R", "5", "41"}, {"Z14T", "650", "S", "5", "41"}, {"Z14T", "1000", "A", "2", "27"}, {"Z14T", "1000", "B", "3", "41"},
+            {"Z14T", "1000", "C", "3", "41"}, {"Z14T", "1000", "D", "3", "41"}, {"Z14T", "1000", "E", "3", "41"}, {"Z14T", "1000", "F", "3", "41"},
+            {"Z14T", "1000", "G", "3", "41"}, {"Z14T", "1000", "H", "3", "41"}, {"Z14T", "1000", "J", "3", "41"}, {"Z14T", "1000", "K", "3", "41"},
+            {"Z14T", "1000", "L", "3", "41"}, {"Z14T", "1000", "M", "3", "41"}, {"Z14T", "1000", "N", "3", "41"}, {"Z14T", "1000", "P", "3", "41"},
+            {"Z14T", "1000", "Q", "3", "41"}, {"Z14T", "1000", "R", "3", "41"}, {"Z14T", "1000", "S", "3", "41"},
+            {"Z14R", "0.01", "A", "500", "0"}, {"Z14R", "0.01", "B", "500", "0"}, {"Z14R", "0.01", "C", "500", "0"}, {"Z14R", "0.01", "D", "500", "0"},
+            {"Z14R", "0.01", "E", "500", "0"}, {"Z14R", "0.01", "F", "500", "0"}, {"Z14R", "0.01", "G", "500", "0"}, {"Z14R", "0.01", "H", "500", "0"},
+            {"Z14R", "0.01", "J", "500", "0"}, {"Z14R", "0.01", "K", "500", "0"}, {"Z14R", "0.01", "L", "500", "0"}, {"Z14R", "0.01", "M", "500", "0"},
+            {"Z14R", "0.01", "N", "500", "0"}, {"Z14R", "0.01", "P", "500", "0"}, {"Z14R", "0.01", "Q", "500", "0"}, {"Z14R", "0.01", "R", "500", "0"},
+            {"Z14R", "0.015", "A", "315", "0"}, {"Z14R", "0.015", "B", "315", "0"}, {"Z14R", "0.015", "C", "315", "0"}, {"Z14R", "0.015", "D", "315", "0"},
+            {"Z14R", "0.015", "E", "315", "0"}, {"Z14R", "0.015", "F", "315", "0"}, {"Z14R", "0.015", "G", "315", "0"}, {"Z14R", "0.015", "H", "315", "0"},
+            {"Z14R", "0.015", "J", "315", "0"}, {"Z14R", "0.015", "K", "315", "0"}, {"Z14R", "0.015", "L", "315", "0"}, {"Z14R", "0.015", "M", "315", "0"},
+            {"Z14R", "0.015", "N", "315", "0"}, {"Z14R", "0.015", "P", "315", "0"}, {"Z14R", "0.015", "Q", "315", "0"}, {"Z14R", "0.015", "R", "315", "0"},
+            {"Z14R", "0.025", "A", "200", "0"}, {"Z14R", "0.025", "B", "200", "0"}, {"Z14R", "0.025", "C", "200", "0"}, {"Z14R", "0.025", "D", "200", "0"},
+            {"Z14R", "0.025", "E", "200", "0"}, {"Z14R", "0.025", "F", "200", "0"}, {"Z14R", "0.025", "G", "200", "0"}, {"Z14R", "0.025", "H", "200", "0"},
+            {"Z14R", "0.025", "J", "200", "0"}, {"Z14R", "0.025", "K", "200", "0"}, {"Z14R", "0.025", "L", "200", "0"}, {"Z14R", "0.025", "M", "200", "0"},
+            {"Z14R", "0.025", "N", "200", "0"}, {"Z14R", "0.025", "P", "200", "0"}, {"Z14R", "0.025", "Q", "800", "0"}, {"Z14R", "0.025", "R", "800", "0"},
+            {"Z14R", "0.04", "A", "125", "0"}, {"Z14R", "0.04", "B", "125", "0"}, {"Z14R", "0.04", "C", "125", "0"}, {"Z14R", "0.04", "D", "125", "0"},
+            {"Z14R", "0.04", "E", "125", "0"}, {"Z14R", "0.04", "F", "125", "0"}, {"Z14R", "0.04", "G", "125", "0"}, {"Z14R", "0.04", "H", "125", "0"},
+            {"Z14R", "0.04", "J", "125", "0"}, {"Z14R", "0.04", "K", "125", "0"}, {"Z14R", "0.04", "L", "125", "0"}, {"Z14R", "0.04", "M", "125", "0"},
+            {"Z14R", "0.04", "N", "125", "0"}, {"Z14R", "0.04", "P", "500", "0"}, {"Z14R", "0.04", "Q", "500", "0"}, {"Z14R", "0.04", "R", "800", "1"},
+            {"Z14R", "0.065", "A", "80", "0"}, {"Z14R", "0.065", "B", "80", "0"}, {"Z14R", "0.065", "C", "80", "0"}, {"Z14R", "0.065", "D", "80", "0"},
+            {"Z14R", "0.065", "E", "80", "0"}, {"Z14R", "0.065", "F", "80", "0"}, {"Z14R", "0.065", "G", "80", "0"}, {"Z14R", "0.065", "H", "80", "0"},
+            {"Z14R", "0.065", "J", "80", "0"}, {"Z14R", "0.065", "K", "80", "0"}, {"Z14R", "0.065", "L", "80", "0"}, {"Z14R", "0.065", "M", "80", "0"},
+            {"Z14R", "0.065", "N", "315", "0"}, {"Z14R", "0.065", "P", "315", "0"}, {"Z14R", "0.065", "Q", "500", "1"}, {"Z14R", "0.065", "R", "800", "2"},
+            {"Z14R", "0.1", "A", "50", "0"}, {"Z14R", "0.1", "B", "50", "0"}, {"Z14R", "0.1", "C", "50", "0"}, {"Z14R", "0.1", "D", "50", "0"},
+            {"Z14R", "0.1", "E", "50", "0"}, {"Z14R", "0.1", "F", "50", "0"}, {"Z14R", "0.1", "G", "50", "0"}, {"Z14R", "0.1", "H", "50", "0"},
+            {"Z14R", "0.1", "J", "50", "0"}, {"Z14R", "0.1", "K", "50", "0"}, {"Z14R", "0.1", "L", "50", "0"}, {"Z14R", "0.1", "M", "200", "0"},
+            {"Z14R", "0.1", "N", "200", "0"}, {"Z14R", "0.1", "P", "315", "1"}, {"Z14R", "0.1", "Q", "500", "1"}, {"Z14R", "0.1", "R", "800", "2"},
+            {"Z14R", "0.15", "A", "32", "0"}, {"Z14R", "0.15", "B", "32", "0"}, {"Z14R", "0.15", "C", "32", "0"}, {"Z14R", "0.15", "D", "32", "0"},
+            {"Z14R", "0.15", "E", "32", "0"}, {"Z14R", "0.15", "F", "32", "0"}, {"Z14R", "0.15", "G", "32", "0"}, {"Z14R", "0.15", "H", "32", "0"},
+            {"Z14R", "0.15", "J", "32", "0"}, {"Z14R", "0.15", "K", "32", "0"}, {"Z14R", "0.15", "L", "125", "0"}, {"Z14R", "0.15", "M", "125", "0"},
+            {"Z14R", "0.15", "N", "200", "1"}, {"Z14R", "0.15", "P", "315", "1"}, {"Z14R", "0.15", "Q", "500", "2"}, {"Z14R", "0.15", "R", "800", "3"},
+            {"Z14R", "0.25", "A", "20", "0"}, {"Z14R", "0.25", "B", "20", "0"}, {"Z14R", "0.25", "C", "20", "0"},
+            {"Z14R", "0.25", "D", "20", "0"}, {"Z14R", "0.25", "E", "20", "0"}, {"Z14R", "0.25", "F", "20", "0"},
+            {"Z14R", "0.25", "G", "20", "0"}, {"Z14R", "0.25", "H", "20", "0"}, {"Z14R", "0.25", "J", "20", "0"},
+            {"Z14R", "0.25", "K", "80", "0"}, {"Z14R", "0.25", "L", "80", "0"}, {"Z14R", "0.25", "M", "125", "1"},
+            {"Z14R", "0.25", "N", "200", "1"}, {"Z14R", "0.25", "P", "315", "2"}, {"Z14R", "0.25", "Q", "500", "3"},
+            {"Z14R", "0.25", "R", "800", "5"},
+            {"Z14R", "0.4", "A", "13", "0"}, {"Z14R", "0.4", "B", "13", "0"}, {"Z14R", "0.4", "C", "13", "0"}, {"Z14R", "0.4", "D", "13", "0"},
+            {"Z14R", "0.4", "E", "13", "0"}, {"Z14R", "0.4", "F", "13", "0"}, {"Z14R", "0.4", "G", "13", "0"}, {"Z14R", "0.4", "H", "13", "0"},
+            {"Z14R", "0.4", "J", "50", "0"}, {"Z14R", "0.4", "K", "50", "0"}, {"Z14R", "0.4", "L", "80", "1"}, {"Z14R", "0.4", "M", "125", "1"},
+            {"Z14R", "0.4", "N", "200", "2"}, {"Z14R", "0.4", "P", "315", "3"}, {"Z14R", "0.4", "Q", "500", "5"}, {"Z14R", "0.4", "R", "800", "7"},
+            {"Z14R", "0.65", "A", "8", "0"}, {"Z14R", "0.65", "B", "8", "0"}, {"Z14R", "0.65", "C", "8", "0"}, {"Z14R", "0.65", "D", "8", "0"},
+            {"Z14R", "0.65", "E", "8", "0"}, {"Z14R", "0.65", "F", "8", "0"}, {"Z14R", "0.65", "G", "8", "0"}, {"Z14R", "0.65", "H", "32", "0"},
+            {"Z14R", "0.65", "J", "32", "0"}, {"Z14R", "0.65", "K", "50", "1"}, {"Z14R", "0.65", "L", "80", "1"},
+            {"Z14R", "0.65", "M", "125", "2"},
+            {"Z14R", "0.65", "N", "200", "3"}, {"Z14R", "0.65", "P", "315", "5"}, {"Z14R", "0.65", "Q", "500", "7"},
+            {"Z14R", "0.65", "R", "800", "10"},
+            {"Z14R", "1", "A", "5", "0"}, {"Z14R", "1", "B", "5", "0"}, {"Z14R", "1", "C", "5", "0"}, {"Z14R", "1", "D", "5", "0"},
+            {"Z14R", "1", "E", "5", "0"}, {"Z14R", "1", "F", "5", "0"}, {"Z14R", "1", "G", "20", "0"}, {"Z14R", "1", "H", "20", "0"},
+            {"Z14R", "1", "J", "32", "1"}, {"Z14R", "1", "K", "50", "1"}, {"Z14R", "1", "L", "80", "2"}, {"Z14R", "1", "M", "125", "3"},
+            {"Z14R", "1", "N", "200", "5"}, {"Z14R", "1", "P", "315", "7"}, {"Z14R", "1", "Q", "500", "10"}, {"Z14R", "1", "R", "500", "10"},
+            {"Z14R", "1.5", "A", "3", "0"}, {"Z14R", "1.5", "B", "3", "0"}, {"Z14R", "1.5", "C", "3", "0"}, {"Z14R", "1.5", "D", "3", "0"},
+            {"Z14R", "1.5", "E", "3", "0"}, {"Z14R", "1.5", "F", "13", "0"}, {"Z14R", "1.5", "G", "13", "0"}, {"Z14R", "1.5", "H", "20", "1"},
+            {"Z14R", "1.5", "J", "32", "1"}, {"Z14R", "1.5", "K", "50", "2"}, {"Z14R", "1.5", "L", "80", "3"}, {"Z14R", "1.5", "M", "125", "5"},
+            {"Z14R", "1.5", "N", "200", "7"}, {"Z14R", "1.5", "P", "315", "10"}, {"Z14R", "1.5", "Q", "315", "10"},
+            {"Z14R", "1.5", "R", "315", "10"},
+            {"Z14R", "2.5", "A", "2", "0"}, {"Z14R", "2.5", "B", "2", "0"}, {"Z14R", "2.5", "C", "2", "0"}, {"Z14R", "2.5", "D", "2", "0"},
+            {"Z14R", "2.5", "E", "8", "0"}, {"Z14R", "2.5", "F", "8", "0"}, {"Z14R", "2.5", "G", "13", "1"}, {"Z14R", "2.5", "H", "20", "1"},
+            {"Z14R", "2.5", "J", "32", "2"}, {"Z14R", "2.5", "K", "50", "3"}, {"Z14R", "2.5", "L", "80", "5"}, {"Z14R", "2.5", "M", "125", "7"},
+            {"Z14R", "2.5", "N", "200", "10"}, {"Z14R", "2.5", "P", "200", "10"}, {"Z14R", "2.5", "Q", "200", "10"},
+            {"Z14R", "2.5", "R", "200", "10"},
+            {"Z14R", "4", "A", "2", "0"}, {"Z14R", "4", "B", "2", "0"}, {"Z14R", "4", "C", "2", "0"}, {"Z14R", "4", "D", "5", "0"},
+            {"Z14R", "4", "E", "5", "0"}, {"Z14R", "4", "F", "8", "1"}, {"Z14R", "4", "G", "13", "1"}, {"Z14R", "4", "H", "20", "2"},
+            {"Z14R", "4", "J", "32", "3"}, {"Z14R", "4", "K", "50", "5"}, {"Z14R", "4", "L", "80", "7"}, {"Z14R", "4", "M", "125", "10"},
+            {"Z14R", "4", "N", "125", "10"}, {"Z14R", "4", "P", "125", "10"}, {"Z14R", "4", "Q", "125", "10"}, {"Z14R", "4", "R", "125", "10"},
+            {"Z14R", "6.5", "A", "2", "0"}, {"Z14R", "6.5", "B", "2", "0"}, {"Z14R", "6.5", "C", "2", "0"}, {"Z14R", "6.5", "D", "3", "0"},
+            {"Z14R", "6.5", "E", "5", "1"}, {"Z14R", "6.5", "F", "8", "1"}, {"Z14R", "6.5", "G", "13", "2"}, {"Z14R", "6.5", "H", "20", "3"},
+            {"Z14R", "6.5", "J", "32", "5"}, {"Z14R", "6.5", "K", "50", "7"}, {"Z14R", "6.5", "L", "80", "10"}, {"Z14R", "6.5", "M", "125", "10"},
+            {"Z14R", "6.5", "N", "200", "10"}, {"Z14R", "6.5", "P", "315", "10"}, {"Z14R", "6.5", "Q", "500", "10"}, {"Z14R", "6.5", "R", "800", "10"},
+            {"Z14R", "10", "A", "2", "0"}, {"Z14R", "10", "B", "2", "0"}, {"Z14R", "10", "C", "2", "0"}, {"Z14R", "10", "D", "3", "1"},
+            {"Z14R", "10", "E", "5", "1"}, {"Z14R", "10", "F", "8", "2"}, {"Z14R", "10", "G", "13", "3"}, {"Z14R", "10", "H", "20", "5"},
+            {"Z14R", "10", "J", "32", "7"}, {"Z14R", "10", "K", "50", "10"}, {"Z14R", "10", "L", "80", "10"}, {"Z14R", "10", "M", "125", "10"},
+            {"Z14R", "10", "N", "200", "10"}, {"Z14R", "10", "P", "315", "10"}, {"Z14R", "10", "Q", "500", "10"}, {"Z14R", "10", "R", "800", "10"},
+            {"Z14R", "15", "A", "2", "0"}, {"Z14R", "15", "B", "2", "0"}, {"Z14R", "15", "C", "2", "1"}, {"Z14R", "15", "D", "3", "1"},
+            {"Z14R", "15", "E", "5", "2"}, {"Z14R", "15", "F", "8", "3"}, {"Z14R", "15", "G", "13", "5"}, {"Z14R", "15", "H", "20", "7"},
+            {"Z14R", "15", "J", "32", "10"}, {"Z14R", "15", "K", "50", "10"}, {"Z14R", "15", "L", "80", "10"}, {"Z14R", "15", "M", "125", "10"},
+            {"Z14R", "15", "N", "200", "10"}, {"Z14R", "15", "P", "315", "10"}, {"Z14R", "15", "Q", "500", "10"}, {"Z14R", "15", "R", "800", "10"},
+            {"Z14R", "25", "A", "2", "1"}, {"Z14R", "25", "B", "2", "1"}, {"Z14R", "25", "C", "2", "1"}, {"Z14R", "25", "D", "3", "2"},
+            {"Z14R", "25", "E", "5", "3"}, {"Z14R", "25", "F", "8", "5"}, {"Z14R", "25", "G", "13", "7"}, {"Z14R", "25", "H", "20", "10"},
+            {"Z14R", "25", "J", "32", "10"}, {"Z14R", "25", "K", "50", "10"}, {"Z14R", "25", "L", "80", "10"}, {"Z14R", "25", "M", "125", "10"},
+            {"Z14R", "25", "N", "200", "10"}, {"Z14R", "25", "P", "315", "10"}, {"Z14R", "25", "Q", "500", "10"}, {"Z14R", "25", "R", "800", "10"},
+            {"Z14R", "40", "A", "2", "2"}, {"Z14R", "40", "B", "2", "2"}, {"Z14R", "40", "C", "2", "2"}, {"Z14R", "40", "D", "3", "3"},
+            {"Z14R", "40", "E", "5", "5"}, {"Z14R", "40", "F", "8", "7"}, {"Z14R", "40", "G", "13", "10"}, {"Z14R", "40", "H", "13", "10"},
+            {"Z14R", "40", "J", "13", "10"}, {"Z14R", "40", "K", "13", "10"}, {"Z14R", "40", "L", "13", "10"}, {"Z14R", "40", "M", "13", "10"},
+            {"Z14R", "40", "N", "13", "10"}, {"Z14R", "40", "P", "13", "10"}, {"Z14R", "40", "Q", "13", "10"}, {"Z14R", "40", "R", "13", "10"},
+            {"Z14R", "65", "A", "2", "3"}, {"Z14R", "65", "B", "2", "3"}, {"Z14R", "65", "C", "2", "3"}, {"Z14R", "65", "D", "3", "5"},
+            {"Z14R", "65", "E", "5", "7"}, {"Z14R", "65", "F", "8", "10"}, {"Z14R", "65", "G", "8", "10"}, {"Z14R", "65", "H", "8", "10"},
+            {"Z14R", "65", "J", "8", "10"}, {"Z14R", "65", "K", "8", "10"}, {"Z14R", "65", "L", "8", "10"}, {"Z14R", "65", "M", "8", "10"},
+            {"Z14R", "65", "N", "8", "10"}, {"Z14R", "65", "P", "8", "10"}, {"Z14R", "65", "Q", "8", "10"}, {"Z14R", "65", "R", "8", "10"},
+            {"Z14R", "100", "A", "2", "5"}, {"Z14R", "100", "B", "2", "5"}, {"Z14R", "100", "C", "2", "5"}, {"Z14R", "100", "D", "3", "7"},
+            {"Z14R", "100", "E", "5", "10"}, {"Z14R", "100", "F", "5", "10"}, {"Z14R", "100", "G", "5", "10"}, {"Z14R", "100", "H", "5", "10"},
+            {"Z14R", "100", "J", "5", "10"}, {"Z14R", "100", "K", "5", "10"}, {"Z14R", "100", "L", "5", "10"}, {"Z14R", "100", "M", "5", "10"},
+            {"Z14R", "100", "N", "5", "10"}, {"Z14R", "100", "P", "5", "10"}, {"Z14R", "100", "Q", "5", "10"}, {"Z14R", "100", "R", "5", "10"},
+            {"Z14R", "150", "A", "2", "7"}, {"Z14R", "150", "B", "2", "7"}, {"Z14R", "150", "C", "2", "7"}, {"Z14R", "150", "D", "3", "10"},
+            {"Z14R", "150", "E", "5", "14"}, {"Z14R", "150", "F", "5", "14"}, {"Z14R", "150", "G", "5", "14"}, {"Z14R", "150", "H", "5", "14"},
+            {"Z14R", "150", "J", "5", "14"}, {"Z14R", "150", "K", "5", "14"}, {"Z14R", "150", "L", "5", "14"}, {"Z14R", "150", "M", "5", "14"},
+            {"Z14R", "150", "N", "5", "14"}, {"Z14R", "150", "P", "5", "14"}, {"Z14R", "150", "Q", "5", "14"}, {"Z14R", "150", "R", "5", "14"},
+            {"Z14R", "250", "A", "2", "10"}, {"Z14R", "250", "B", "2", "10"}, {"Z14R", "250", "C", "2", "10"}, {"Z14R", "250", "D", "3", "14"},
+            {"Z14R", "250", "E", "5", "21"}, {"Z14R", "250", "F", "5", "21"}, {"Z14R", "250", "G", "5", "21"}, {"Z14R", "250", "H", "5", "21"},
+            {"Z14R", "250", "J", "5", "21"}, {"Z14R", "250", "K", "5", "21"}, {"Z14R", "250", "L", "5", "21"}, {"Z14R", "250", "M", "5", "21"},
+            {"Z14R", "250", "N", "5", "21"}, {"Z14R", "250", "P", "5", "21"}, {"Z14R", "250", "Q", "5", "21"}, {"Z14R", "250", "R", "5", "21"},
+            {"Z14R", "400", "A", "2", "14"}, {"Z14R", "400", "B", "2", "14"}, {"Z14R", "400", "C", "2", "14"}, {"Z14R", "400", "D", "3", "21"},
+            {"Z14R", "400", "E", "3", "21"}, {"Z14R", "400", "F", "3", "21"}, {"Z14R", "400", "G", "3", "21"}, {"Z14R", "400", "H", "3", "21"},
+            {"Z14R", "400", "J", "3", "21"}, {"Z14R", "400", "K", "3", "21"}, {"Z14R", "400", "L", "3", "21"}, {"Z14R", "400", "M", "3", "21"},
+            {"Z14R", "400", "N", "3", "21"}, {"Z14R", "400", "P", "3", "21"}, {"Z14R", "400", "Q", "3", "21"}, {"Z14R", "400", "R", "3", "21"},
+            {"Z14R", "650", "A", "2", "21"}, {"Z14R", "650", "B", "2", "21"}, {"Z14R", "650", "C", "2", "21"}, {"Z14R", "650", "D", "2", "21"},
+            {"Z14R", "650", "E", "2", "21"}, {"Z14R", "650", "F", "2", "21"}, {"Z14R", "650", "G", "2", "21"}, {"Z14R", "650", "H", "2", "21"},
+            {"Z14R", "650", "J", "2", "21"}, {"Z14R", "650", "K", "2", "21"}, {"Z14R", "650", "L", "2", "21"}, {"Z14R", "650", "M", "2", "21"},
+            {"Z14R", "650", "N", "2", "21"}, {"Z14R", "650", "P", "2", "21"}, {"Z14R", "650", "Q", "2", "21"}, {"Z14R", "650", "R", "2", "21"},
+            {"Z14R", "1000", "A", "2", "30"}, {"Z14R", "1000", "B", "2", "30"}, {"Z14R", "1000", "C", "2", "30"}, {"Z14R", "1000", "D", "2", "30"},
+            {"Z14R", "1000", "E", "2", "30"}, {"Z14R", "1000", "F", "2", "30"}, {"Z14R", "1000", "G", "2", "30"}, {"Z14R", "1000", "H", "2", "30"},
+            {"Z14R", "1000", "J", "2", "30"}, {"Z14R", "1000", "K", "2", "30"}, {"Z14R", "1000", "L", "2", "30"}, {"Z14R", "1000", "M", "2", "30"},
+            {"Z14R", "1000", "N", "2", "30"}, {"Z14R", "1000", "P", "2", "30"}, {"Z14R", "1000", "Q", "2", "30"}, {"Z14R", "1000", "R", "2", "30"}
+        };
+                
+        sb.append("INSERT INTO G_AQL_SAMPLE (AQL, SAMPLE_CODE, PLAN_CODE, SAMPLE_SIZE, REJECT_QTY, R_STATUS, \n" +
+                    "BUSINESS_UNIT, TIP_DEFAULT, REJECT_QTY) \n" +
+                    "VALUES (:AQL, :SAMPLE_CODE, :PLAN_CODE, :SAMPLE_SIZE, :R_STATUS, :BUSINESS_UNIT, \n" +
+                    ":TIP_DEFAULT, :REJECT_QTY) ");
+        
+        SQLQuery query = session.createSQLQuery(sb.toString());
+        for(int i = 0; 1 < aqlSample.length; i++){
+            query.setParameter("AQL", Double.parseDouble(aqlSample[i][1]));
+            query.setParameter("SAMPLE_CODE", aqlSample[i][2]);
+            query.setParameter("PLAN_CODE", aqlSample[i][0]);
+            query.setParameter("SAMPLE_SIZE", Long.parseLong(aqlSample[i][3]));
+            query.setParameter("R_STATUS", "A");
+            query.setParameter("BUSINESS_UNIT", businessUnit);
+            query.setParameter("TIP_DEFAULT", "T");
+            query.setParameter("REJECT_QTY", Long.parseLong(aqlSample[i][4]));
+            
+            query.executeUpdate();
+        }         
+    }
+    
+    public void insertDefaultSampleLetters(Session session, String businessUnit) throws SQLException{
+        StringBuilder sb = new StringBuilder(2000);
+        
+        String[][] sampleLetter= 
+        {
+            {"1916-I", "2", "A"}, {"1916-I", "170", "A"}, {"1916-I", "171", "B"}, 
+            {"1916-I", "288", "B"}, {"1916-I", "289", "C"}, {"1916-I", "544", "C"},
+            {"1916-I", "545", "D"}, {"1916-I", "960", "D"}, {"1916-I", "961", "E"}, 
+            {"1916-I", "1632", "E"}, {"1916-I", "1633", "E"}, {"1916-I", "3072", "E"},
+            {"1916-I", "3073", "E"}, {"1916-I", "5440", "E"}, {"1916-I", "5441", "E"},
+            {"1916-I", "9216", "E"}, {"1916-I", "9217", "E"}, {"1916-I", "17408", "E"},
+            {"1916-I", "17409", "E"}, {"1916-I", "30720", "E"}, {"1916-I", "30721", "E"},
+            {"1916-II", "2", "A"}, {"1916-II", "170", "A"}, {"1916-II", "171", "A"}, 
+            {"1916-II", "288", "A"}, {"1916-II", "289", "B"}, {"1916-II", "544", "B"},
+            {"1916-II", "545", "C"}, {"1916-II", "960", "C"}, {"1916-II", "961", "D"}, 
+            {"1916-II", "1632", "D"}, {"1916-II", "1633", "E"}, {"1916-II", "3072", "E"},
+            {"1916-II", "3073", "E"}, {"1916-II", "5440", "E"}, {"1916-II", "5441", "E"}, 
+            {"1916-II", "9216", "E"}, {"1916-II", "9217", "E"}, {"1916-II", "17408", "E"},
+            {"1916-II", "17409", "E"}, {"1916-II", "30720", "E"}, {"1916-II", "30721", "E"},
+            {"1916-III", "2", "A"}, {"1916-III", "170", "A"}, {"1916-III", "171", "A"},
+            {"1916-III", "288", "A"}, {"1916-III", "289", "A"}, {"1916-III", "544", "A"},
+            {"1916-III", "545", "B"}, {"1916-III", "960", "B"}, {"1916-III", "961", "C"},
+            {"1916-III", "1632", "C"}, {"1916-III", "1633", "D"}, {"1916-III", "3072", "D"},
+            {"1916-III", "3073", "E"}, {"1916-III", "5440", "E"}, {"1916-III", "5441", "E"}, 
+            {"1916-III", "9216", "E"}, {"1916-III", "9217", "E"}, {"1916-III", "17408", "E"},
+            {"1916-III", "17409", "E"}, {"1916-III", "30720", "E"}, {"1916-III", "30721", "E"},
+            {"1916-IV", "2", "A"}, {"1916-IV", "170", "A"}, {"1916-IV", "171", "A"},
+            {"1916-IV", "288", "A"}, {"1916-IV", "289", "A"}, {"1916-IV", "544", "A"},
+            {"1916-IV", "545", "A"}, {"1916-IV", "960", "A"},{"1916-IV", "961", "B"},
+            {"1916-IV", "1632", "B"}, {"1916-IV", "1633", "C"}, {"1916-IV", "3072", "C"},
+            {"1916-IV", "3073", "D"}, {"1916-IV", "5440", "D"}, {"1916-IV", "5441", "E"},
+            {"1916-IV", "9216", "E"}, {"1916-IV", "9217", "E"}, {"1916-IV", "17408", "E"},
+            {"1916-IV", "17409", "E"}, {"1916-IV", "30720", "E"}, {"1916-IV", "30721", "E"},
+            {"1916-V", "2", "A"}, {"1916-V", "170", "A"}, {"1916-V", "171", "A"}, 
+            {"1916-V", "288", "A"}, {"1916-V", "289", "A"}, {"1916-V", "544", "A"},
+            {"1916-V", "545", "A"}, {"1916-V", "960", "A"}, {"1916-V", "961", "A"}, 
+            {"1916-V", "1632", "A"}, {"1916-V", "1633", "B"}, {"1916-V", "3072", "B"},
+            {"1916-V", "3073", "C"}, {"1916-V", "5440", "C"}, {"1916-V", "5441", "D"},
+            {"1916-V", "9216", "D"}, {"1916-V", "9217", "E"}, {"1916-V", "17408", "E"},
+            {"1916-V", "17409", "E"}, {"1916-V", "30720", "E"}, {"1916-V", "30721", "E"},
+            {"1916-VI", "2", "A"}, {"1916-VI", "170", "A"}, {"1916-VI", "171", "A"}, 
+            {"1916-VI", "288", "A"}, {"1916-VI", "289", "A"}, {"1916-VI", "544", "A"},
+            {"1916-VI", "545", "A"}, {"1916-VI", "960", "A"}, {"1916-VI", "961", "A"}, 
+            {"1916-VI", "1632", "A"}, {"1916-VI", "1633", "A"}, {"1916-VI", "3072", "A"},
+            {"1916-VI", "3073", "B"}, {"1916-VI", "5440", "B"}, {"1916-VI", "5441", "C"},
+            {"1916-VI", "9216", "C"}, {"1916-VI", "9217", "D"}, {"1916-VI", "17408", "D"},
+            {"1916-VI", "17409", "E"}, {"1916-VI", "30720", "E"}, {"1916-VI", "30721", "E"},
+            {"1916-VII", "2", "A"}, {"1916-VII", "170", "A"}, {"1916-VII", "171", "A"},
+            {"1916-VII", "288", "A"}, {"1916-VII", "289", "A"}, {"1916-VII", "544", "A"},
+            {"1916-VII", "545", "A"}, {"1916-VII", "960", "A"}, {"1916-VII", "961", "A"},
+            {"1916-VII", "1632", "A"}, {"1916-VII", "1633", "A"}, {"1916-VII", "3072", "A"},
+            {"1916-VII", "3073", "A"}, {"1916-VII", "5440", "A"}, {"1916-VII", "5441", "B"},
+            {"1916-VII", "9216", "B"}, {"1916-VII", "9217", "C"}, {"1916-VII", "17408", "C"},
+            {"1916-VII", "17409", "D"}, {"1916-VII", "30720", "D"},
+            {"Z14S1", "8", "A"}, {"Z14S1", "15", "A"}, {"Z14S1", "25", "A"}, {"Z14S1", "50", "A"},
+            {"Z14S1", "90", "B"}, {"Z14S1", "150", "B"}, {"Z14S1", "280", "B"}, {"Z14S1", "500", "B"},
+            {"Z14S1", "1200", "C"}, {"Z14S1", "3200", "C"}, {"Z14S1", "10000", "C"}, {"Z14S1", "35000", "C"},
+            {"Z14S1", "150000", "D"}, {"Z14S1", "500000", "D"}, {"Z14S1", "5000000", "D"},
+            {"Z14S2", "8", "A"}, {"Z14S2", "15", "A"}, {"Z14S2", "25", "A"}, {"Z14S2", "50", "B"}, 
+            {"Z14S2", "90", "B"}, {"Z14S2", "150", "B"}, {"Z14S2", "280", "C"}, {"Z14S2", "500", "C"}, 
+            {"Z14S2", "1200", "C"}, {"Z14S2", "3200", "D"}, {"Z14S2", "10000", "D"}, {"Z14S2", "35000", "D"}, 
+            {"Z14S2", "150000", "E"}, {"Z14S2", "500000", "E"}, {"Z14S2", "5000000", "E"}, 
+            {"Z14S3", "8", "A"}, {"Z14S3", "15", "A"}, {"Z14S3", "25", "B"}, {"Z14S3", "50", "B"},
+            {"Z14S3", "90", "C"}, {"Z14S3", "150", "C"}, {"Z14S3", "280", "D"}, {"Z14S3", "500", "D"},
+            {"Z14S3", "1200", "E"}, {"Z14S3", "3200", "E"}, {"Z14S3", "10000", "F"}, {"Z14S3", "35000", "F"},
+            {"Z14S3", "150000", "G"}, {"Z14S3", "500000", "G"}, {"Z14S3", "5000000", "H"}, 
+            {"Z14S4", "8", "A"}, {"Z14S4", "15", "A"}, {"Z14S4", "25", "B"}, {"Z14S4", "50", "C"}, 
+            {"Z14S4", "90", "C"}, {"Z14S4", "150", "D"}, {"Z14S4", "280", "E"}, {"Z14S4", "500", "E"}, 
+            {"Z14S4", "1200", "F"}, {"Z14S4", "3200", "G"}, {"Z14S4", "10000", "G"}, {"Z14S4", "35000", "H"}, 
+            {"Z14S4", "150000", "J"}, {"Z14S4", "500000", "J"}, {"Z14S4", "5000000", "K"}, 
+            {"Z14_I", "8", "A"}, {"Z14_I", "15", "A"}, {"Z14_I", "25", "B"}, {"Z14_I", "50", "C"}, 
+            {"Z14_I", "90", "C"}, {"Z14_I", "150", "D"}, {"Z14_I", "280", "E"}, {"Z14_I", "500", "F"},
+            {"Z14_I", "1200", "G"}, {"Z14_I", "3200", "H"}, {"Z14_I", "10000", "J"}, {"Z14_I", "35000", "K"}, 
+            {"Z14_I", "150000", "L"}, {"Z14_I", "500000", "M"}, {"Z14_I", "5000000", "N"}, 
+            {"Z14_II", "8", "A"}, {"Z14_II", "15", "B"}, {"Z14_II", "25", "C"}, {"Z14_II", "50", "D"}, 
+            {"Z14_II", "90", "E"}, {"Z14_II", "150", "F"}, {"Z14_II", "280", "G"}, {"Z14_II", "500", "H"},
+            {"Z14_II", "1200", "J"}, {"Z14_II", "3200", "K"}, {"Z14_II", "10000", "L"}, {"Z14_II", "35000", "M"}, 
+            {"Z14_II", "150000", "N"}, {"Z14_II", "500000", "P"}, {"Z14_II", "5000000", "Q"}, 
+            {"Z14_III", "8", "B"}, {"Z14_III", "15", "C"}, {"Z14_III", "25", "D"}, {"Z14_III", "50", "E"}, 
+            {"Z14_III", "90", "F"}, {"Z14_III", "150", "G"}, {"Z14_III", "280", "H"}, {"Z14_III", "500", "J"},
+            {"Z14_III", "1200", "K"}, {"Z14_III", "3200", "L"}, {"Z14_III", "10000", "M"}, {"Z14_III", "35000", "N"}, 
+            {"Z14_III", "150000", "P"}, {"Z14_III", "500000", "Q"}, {"Z14_III", "5000000", "R"}
+        };
+                
+        sb.append("INSERT INTO G_SAMPLE_LETTERS (INSPECTION_LEVEL, CODE_LETTER, LOT_SIZE, R_STATUS, BUSINESS_UNIT, TIP_DEFAULT) \n" +
+                    "VALUES (:INSPECTION_LEVEL, :CODE_LETTER, :LOT_SIZE, :R_STATUS, :BUSINESS_UNIT, :TIP_DEFAULT) ");
+        
+        SQLQuery query = session.createSQLQuery(sb.toString());
+        for(int i = 0; 1 < sampleLetter.length; i++){
+            query.setParameter("INSPECTION_LEVEL", sampleLetter[i][0]);
+            query.setParameter("CODE_LETTER", sampleLetter[i][2]);
+            query.setParameter("LOT_SIZE", Long.parseLong(sampleLetter[i][1]));
+            query.setParameter("R_STATUS", "A");
+            query.setParameter("BUSINESS_UNIT", businessUnit);
+            query.setParameter("TIP_DEFAULT", "T");
+            
+            query.executeUpdate();
+        }         
+    }
+    
+    public void insertDefaultSampleAutoLevels(Session session, String businessUnit) throws SQLException{
+        StringBuilder sb = new StringBuilder(2000);
+        
+        String[][] autoLevels = 
+        {
+            {"1916-T", "MIL-STD-1916 Tightened Sampling Plan", "1", "1916-T", "1916"}, 
+            {"1916-VII", "MIL-STD-1916-VII Sampling Plan", "2", "1916-VII", "1916"},
+            {"1916-VI", "MIL-STD-1916-VI Sampling Plan", "3", "1916-VI", "1916"},
+            {"1916-V", "MIL-STD-1916-V Sampling Plan", "4", "1916-V", "1916"},
+            {"1916-IV", "MIL-STD-1916-IV Sampling Plan", "5", "1916-IV", "1916"},
+            {"1916-III", "MIL-STD-1916-III Sampling Plan", "6", "1916-III", "1916"},
+            {"1916-II", "MIL-STD-1916-II Sampling Plan", "7", "1916-II", "1916"},
+            {"1916-I", "MIL-STD-1916-I Sampling Plan", "8", "1916-I", "1916"},
+            {"1916-R", "MIL-STD-1916 Reduced Sampling Plan", "9", "1916-R", "1916"},
+            {"Z14R", "ANSI/ASQC Z1.4 Reduced Sample Plan", "3", "Z14R", "Z1.4"},
+            {"Z14N", "ANSI/ASQC Z1.4 Normal Sample Plan", "2", "Z14N", "Z1.4"},
+            {"Z14T", "ANSI/ASQC Z1.4 Tightened Sample Plan", "1", "Z14T", "Z1.4"}
+        };
+                
+        sb.append("INSERT INTO G_AUTO_LEVEL (AUTO_LEVEL, AUTO_LEVEL_DESC, AUTO_LEVEL_ORDER, PLAN_CODE, \n" +
+                    "BUSINESS_UNIT, TIP_DEFAULT, SAMPLE_TYPE) \n" +
+                    "VALUES (:AUTO_LEVEL, :AUTO_LEVEL_DESC, :AUTO_LEVEL_ORDER, :PLAN_CODE, :BUSINESS_UNIT, :TIP_DEFAULT, :SAMPLE_TYPE) ");
+        
+        SQLQuery query = session.createSQLQuery(sb.toString());
+        for(int i = 0; 1 < autoLevels.length; i++){
+            query.setParameter("AUTO_LEVEL", autoLevels[i][0]);
+            query.setParameter("AUTO_LEVEL_DESC", autoLevels[i][1]);
+            query.setParameter("AUTO_LEVEL_ORDER", Long.parseLong(autoLevels[i][2]));
+            query.setParameter("PLAN_CODE", autoLevels[i][3]);
+            query.setParameter("BUSINESS_UNIT", businessUnit);
+            query.setParameter("TIP_DEFAULT", "T");
+            query.setParameter("SAMPLE_TYPE", autoLevels[i][4]);
+            
+            query.executeUpdate();
+        }         
+    }
+    
+    public void insertDefaultCronAgents(Session session, String businessUnit, Long agentServerPk) throws SQLException{
+        StringBuilder sb = new StringBuilder(2000);
+        
+        String[] agentType= 
+        {"SNPROC", "EMAIL", "DPM", "AUTOSAMP", "GTCAL", "ESCALATION", "SRMNTHRSLT", "PODETAIL", "DASHBOARD", "RIROUTINGS", "APARCHIVE", "APPURGE"};
+        
+        sb.append("INSERT INTO G_AGENTS (BUSINESS_UNIT, SERVICE_TYPE, INTERFACE_TYPE, AGENT_TYPE) \n" +
+                    "VALUES (:BUSINESS_UNIT, :SERVICE_TYPE, :INTERFACE_TYPE, :AGENT_TYPE) ");
+        
+        SQLQuery query = session.createSQLQuery(sb.toString());
+        for(int i = 0; 1 < agentType.length; i++){
+            query.setParameter("BUSINESS_UNIT", businessUnit);
+            query.setParameter("SERVICE_TYPE", "CRONS");
+            query.setParameter("INTERFACE_TYPE", "CRONS");
+            query.setParameter("AGENT_TYPE", agentType[i]);
+            
+            query.executeUpdate();
+        } 
+        
+        //TODO 10/21/2018 - need to add call to insertAgentOptions and then insertAgentStatus for each agent type
+    }
+    
+    public void insertDefaultReportAgents(Session session, String businessUnit, Long agentServerPk) throws SQLException{
+        StringBuilder sb = new StringBuilder(2000);
+        
+        String[] agentType= 
+        {"SKIPLOT", "SRRATING", "RIWARNING"};
+        
+        sb.append("INSERT INTO G_AGENTS (BUSINESS_UNIT, SERVICE_TYPE, INTERFACE_TYPE, AGENT_TYPE) \n" +
+                    "VALUES (:BUSINESS_UNIT, :SERVICE_TYPE, :INTERFACE_TYPE, :AGENT_TYPE) ");
+        
+        SQLQuery query = session.createSQLQuery(sb.toString());
+        for(int i = 0; 1 < agentType.length; i++){
+            query.setParameter("BUSINESS_UNIT", businessUnit);
+            query.setParameter("SERVICE_TYPE", "REPORTS");
+            query.setParameter("INTERFACE_TYPE", "REPORTS");
+            query.setParameter("AGENT_TYPE", agentType[i]);
+            
+            query.executeUpdate();
+        }    
+        
+        //TODO 10/21/2018 - need to add call to insertAgentOptions and then insertAgentStatus for each agent type
+    }
+    
+    public void insertDefaultDeltekInboundAgents(Session session, String businessUnit, Long agentServerPk) throws SQLException{
+        StringBuilder sb = new StringBuilder(2000);
+        
+        //TODO 10/21/2018 - need to add call to insertAgentOptions passing in 'deltekinbound' the returned value
+        //will be the interfaceOptionsPk that is passed in to insertAgentStatus 
+        
+        String[] agentType= 
+        {"Contract", "ItemMaster", "Commodity", "Department", "WorkCenter", "Vendor", "WorkOrder", "SNAssign", "POLine",
+            "Receiver", "BOM", "Operation", "Routing", "Customer", "Personnel", "ASL"};
+        
+        sb.append("INSERT INTO G_AGENTS (BUSINESS_UNIT, SERVICE_TYPE, INTERFACE_TYPE, AGENT_TYPE) \n" +
+                    "VALUES (:BUSINESS_UNIT, :SERVICE_TYPE, :INTERFACE_TYPE, :AGENT_TYPE) ");
+        
+        SQLQuery query = session.createSQLQuery(sb.toString());
+        for(int i = 0; 1 < agentType.length; i++){
+            query.setParameter("BUSINESS_UNIT", businessUnit);
+            query.setParameter("SERVICE_TYPE", "DELTEK");
+            query.setParameter("INTERFACE_TYPE", "DELTEKTOQA");
+            query.setParameter("AGENT_TYPE", agentType[i]);
+            
+            query.executeUpdate();
+        }
+        
+        //TODO 10/21/2018 - need to add call to insertAgentOptions and then insertAgentStatus for each agent type
+    }
+    
+    public void insertDefaultDeltekOutboundAgents(Session session, String businessUnit, Long agentServerPk) throws SQLException{
+        StringBuilder sb = new StringBuilder(2000);
+        
+        //TODO 10/21/2018 - need to add call to insertAgentOptions passing in 'deltekoutbound' the returned value
+        //will be the interfaceOptionsPk that is passed in to insertAgentStatus
+        
+        String[] agentType= 
+        {"Operation", "VendorApproval", "ReceiverOut", "ASLOut", "Manufacturing"};
+        
+        sb.append("INSERT INTO G_AGENTS (BUSINESS_UNIT, SERVICE_TYPE, INTERFACE_TYPE, AGENT_TYPE) \n" +
+                    "VALUES (:BUSINESS_UNIT, :SERVICE_TYPE, :INTERFACE_TYPE, :AGENT_TYPE) ");
+        
+        SQLQuery query = session.createSQLQuery(sb.toString());
+        for(int i = 0; 1 < agentType.length; i++){
+            query.setParameter("BUSINESS_UNIT", businessUnit);
+            query.setParameter("SERVICE_TYPE", "DELTEK");
+            query.setParameter("INTERFACE_TYPE", "QATODELTEK");
+            query.setParameter("AGENT_TYPE", agentType[i]);
+            
+            query.executeUpdate();
+        }  
+
+        //TODO 10/21/2018 - need to add call to insertAgentOptions and then insertAgentStatus for each agent type        
+    }
+    
+    public void insertDefaultInforInboundAgents(Session session, String businessUnit, Long agentServerPk) throws SQLException{
+        StringBuilder sb = new StringBuilder(2000);
+        
+        //TODO 10/21/2018 - need to add call to insertAgentOptions passing in 'inforinbound' the returned value
+        //will be the interfaceOptionsPk that is passed in to insertAgentStatus
+        
+        String[] agentType= 
+        {"ItemMaster", "Commodity", "Vendor", "WorkOrder", "POQualityClause", "POLine",
+            "Receiver", "Project", "BOM", "Customer"};
+        
+        sb.append("INSERT INTO G_AGENTS (BUSINESS_UNIT, SERVICE_TYPE, INTERFACE_TYPE, AGENT_TYPE) \n" +
+                    "VALUES (:BUSINESS_UNIT, :SERVICE_TYPE, :INTERFACE_TYPE, :AGENT_TYPE) ");
+        
+        SQLQuery query = session.createSQLQuery(sb.toString());
+        for(int i = 0; 1 < agentType.length; i++){
+            query.setParameter("BUSINESS_UNIT", businessUnit);
+            query.setParameter("SERVICE_TYPE", "INFOR");
+            query.setParameter("INTERFACE_TYPE", "INFORTOQA");
+            query.setParameter("AGENT_TYPE", agentType[i]);
+            
+            query.executeUpdate();
+        }  
+
+        //TODO 10/21/2018 - need to add call to insertAgentOptions and then insertAgentStatus for each agent type        
+    }
+    
+    public void insertDefaultInforOutboundAgents(Session session, String businessUnit, Long agentServerPk) throws SQLException{
+        StringBuilder sb = new StringBuilder(2000);
+        
+        //TODO 10/21/2018 - need to add call to insertAgentOptions passing in 'inforoutbound' the returned value
+        //will be the interfaceOptionsPk that is passed in to insertAgentStatus
+        
+        String[] agentType= 
+        {"ReceiverOut", "In-Process", "Purchase", "Certifications"};
+        
+        sb.append("INSERT INTO G_AGENTS (BUSINESS_UNIT, SERVICE_TYPE, INTERFACE_TYPE, AGENT_TYPE) \n" +
+                    "VALUES (:BUSINESS_UNIT, :SERVICE_TYPE, :INTERFACE_TYPE, :AGENT_TYPE) ");
+        
+        SQLQuery query = session.createSQLQuery(sb.toString());
+        for(int i = 0; 1 < agentType.length; i++){
+            query.setParameter("BUSINESS_UNIT", businessUnit);
+            query.setParameter("SERVICE_TYPE", "INFOR");
+            query.setParameter("INTERFACE_TYPE", "QATOINFOR");
+            query.setParameter("AGENT_TYPE", agentType[i]);
+            
+            query.executeUpdate();
+        }
+        
+        //TODO 10/21/2018 - need to add call to insertAgentOptions and then insertAgentStatus for each agent type
+    }
+    
+    public void insertDefaultManugisticsValidationAgents(Session session, String businessUnit, Long agentServerPk) throws SQLException{
+        StringBuilder sb = new StringBuilder(2000);
+        
+        //TODO 10/21/2018 - need to add call to insertAgentOptions passing in 'qavalidation' the returned value
+        //will be the interfaceOptionsPk that is passed in to insertAgentStatus
+        
+        String[] agentType= 
+        {"ItemMaster", "Vendor", "WorkOrder", "Receiver", "Project"};
+        
+        sb.append("INSERT INTO G_AGENTS (BUSINESS_UNIT, SERVICE_TYPE, INTERFACE_TYPE, AGENT_TYPE) \n" +
+                    "VALUES (:BUSINESS_UNIT, :SERVICE_TYPE, :INTERFACE_TYPE, :AGENT_TYPE) ");
+        
+        SQLQuery query = session.createSQLQuery(sb.toString());
+        for(int i = 0; 1 < agentType.length; i++){
+            query.setParameter("BUSINESS_UNIT", businessUnit);
+            query.setParameter("SERVICE_TYPE", "MANUGISTICS");
+            query.setParameter("INTERFACE_TYPE", "QAVALIDATION");
+            query.setParameter("AGENT_TYPE", agentType[i]);
+            
+            query.executeUpdate();
+        } 
+        
+        //TODO 10/21/2018 - need to add call to insertAgentOptions and then insertAgentStatus for each agent type
+    }
+    
+    public void insertDefaultManugisticsAgents(Session session, String businessUnit, Long agentServerPk) throws SQLException{
+        StringBuilder sb = new StringBuilder(2000);
+        
+        String[] agentType= 
+        {"QAACKNOWLEDGE", "QATRANSACTION", "SRTOMANU"};
+        
+        sb.append("INSERT INTO G_AGENTS (BUSINESS_UNIT, SERVICE_TYPE, INTERFACE_TYPE, AGENT_TYPE) \n" +
+                    "VALUES (:BUSINESS_UNIT, :SERVICE_TYPE, :INTERFACE_TYPE, :AGENT_TYPE) ");
+        
+        SQLQuery query = session.createSQLQuery(sb.toString());
+        for(int i = 0; 1 < agentType.length; i++){
+            query.setParameter("BUSINESS_UNIT", businessUnit);
+            query.setParameter("SERVICE_TYPE", "MANUGISTICS");
+            query.setParameter("INTERFACE_TYPE", "MANUGISTICS");
+            query.setParameter("AGENT_TYPE", agentType[i]);
+            
+            query.executeUpdate();
+        } 
+        
+        //TODO 10/21/2018 - need to add call to insertAgentOptions and then insertAgentStatus for each agent type
+    }
+    
+    public void insertDefaultMsDaxInboundAgents(Session session, String businessUnit, Long agentServerPk) throws SQLException{
+        StringBuilder sb = new StringBuilder(2000);
+        
+        //TODO 10/21/2018 - need to add call to insertAgentOptions passing in 'msdaxinbound' the returned value
+        //will be the interfaceOptionsPk that is passed in to insertAgentStatus
+        
+        String[] agentType= 
+        {"Contract", "ItemMaster", "Commodity", "Department", "Vendor", "WorkOrder", "WorkOrderPickList", "SNAssign", "POLine",
+            "Receiver", "BOM", "Routing", "Customer", "Personnel", "ASL"};
+        
+        sb.append("INSERT INTO G_AGENTS (BUSINESS_UNIT, SERVICE_TYPE, INTERFACE_TYPE, AGENT_TYPE) \n" +
+                    "VALUES (:BUSINESS_UNIT, :SERVICE_TYPE, :INTERFACE_TYPE, :AGENT_TYPE) ");
+        
+        SQLQuery query = session.createSQLQuery(sb.toString());
+        for(int i = 0; 1 < agentType.length; i++){
+            query.setParameter("BUSINESS_UNIT", businessUnit);
+            query.setParameter("SERVICE_TYPE", "MSDAX");
+            query.setParameter("INTERFACE_TYPE", "MSDAXTOQA");
+            query.setParameter("AGENT_TYPE", agentType[i]);
+            
+            query.executeUpdate();
+        } 
+        
+        //TODO 10/21/2018 - need to add call to insertAgentOptions and then insertAgentStatus for each agent type
+    }
+    
+    public void insertDefaultMsDaxOutboundAgents(Session session, String businessUnit, Long agentServerPk) throws SQLException{
+        StringBuilder sb = new StringBuilder(2000);
+        
+        //TODO 10/21/2018 - need to add call to insertAgentOptions passing in 'msdaxoutbound' the returned value
+        //will be the interfaceOptionsPk that is passed in to insertAgentStatus
+        
+        String[] agentType= 
+        {"VendorApproval", "ReceiverOut", "ASLOut"};
+        
+        sb.append("INSERT INTO G_AGENTS (BUSINESS_UNIT, SERVICE_TYPE, INTERFACE_TYPE, AGENT_TYPE) \n" +
+                    "VALUES (:BUSINESS_UNIT, :SERVICE_TYPE, :INTERFACE_TYPE, :AGENT_TYPE) ");
+        
+        SQLQuery query = session.createSQLQuery(sb.toString());
+        for(int i = 0; 1 < agentType.length; i++){
+            query.setParameter("BUSINESS_UNIT", businessUnit);
+            query.setParameter("SERVICE_TYPE", "MSDAX");
+            query.setParameter("INTERFACE_TYPE", "QATOMSDAX");
+            query.setParameter("AGENT_TYPE", agentType[i]);
+            
+            query.executeUpdate();
+        }   
+        
+        //TODO 10/21/2018 - need to add call to insertAgentOptions and then insertAgentStatus for each agent type
+    }
+    
+    public void insertDefaultOracleInboundAgents(Session session, String businessUnit, Long agentServerPk) throws SQLException{
+        StringBuilder sb = new StringBuilder(2000);
+        
+        //TODO 10/21/2018 - need to add call to insertAgentOptions passing in 'oracleinbound' the returned value
+        //will be the interfaceOptionsPk that is passed in to insertAgentStatus
+        
+        String[] agentType= 
+        {"Contract", "ItemMaster", "Commodity", "Vendor", "WorkOrder", "POLine",
+            "Receiver", "BOM", "Routing", "Customer", "ASL", "RepairOrder"};
+        
+        sb.append("INSERT INTO G_AGENTS (BUSINESS_UNIT, SERVICE_TYPE, INTERFACE_TYPE, AGENT_TYPE) \n" +
+                    "VALUES (:BUSINESS_UNIT, :SERVICE_TYPE, :INTERFACE_TYPE, :AGENT_TYPE) ");
+        
+        SQLQuery query = session.createSQLQuery(sb.toString());
+        for(int i = 0; 1 < agentType.length; i++){
+            query.setParameter("BUSINESS_UNIT", businessUnit);
+            query.setParameter("SERVICE_TYPE", "ORACLE");
+            query.setParameter("INTERFACE_TYPE", "ORACLETOQA");
+            query.setParameter("AGENT_TYPE", agentType[i]);
+            
+            query.executeUpdate();
+        }  
+
+        //TODO 10/21/2018 - need to add call to insertAgentOptions and then insertAgentStatus for each agent type        
+    }
+    
+    public void insertDefaultOracleOutboundAgents(Session session, String businessUnit, Long agentServerPk) throws SQLException{
+        StringBuilder sb = new StringBuilder(2000);
+        
+        //TODO 10/21/2018 - need to add call to insertAgentOptions passing in 'oracleoutbound' the returned value
+        //will be the interfaceOptionsPk that is passed in to insertAgentStatus
+        
+        String[] agentType= 
+        {"ReceiverOut", "ASLOut"};
+        
+        sb.append("INSERT INTO G_AGENTS (BUSINESS_UNIT, SERVICE_TYPE, INTERFACE_TYPE, AGENT_TYPE) \n" +
+                    "VALUES (:BUSINESS_UNIT, :SERVICE_TYPE, :INTERFACE_TYPE, :AGENT_TYPE) ");
+        
+        SQLQuery query = session.createSQLQuery(sb.toString());
+        for(int i = 0; 1 < agentType.length; i++){
+            query.setParameter("BUSINESS_UNIT", businessUnit);
+            query.setParameter("SERVICE_TYPE", "ORACLE");
+            query.setParameter("INTERFACE_TYPE", "QATOORACLE");
+            query.setParameter("AGENT_TYPE", agentType[i]);
+            
+            query.executeUpdate();
+        } 
+        
+        //TODO 10/21/2018 - need to add call to insertAgentOptions and then insertAgentStatus for each agent type
+    }
+    
+    public void insertDefaultSapOutboundAgents(Session session, String businessUnit, Long agentServerPk) throws SQLException{
+        StringBuilder sb = new StringBuilder(2000);
+        
+        //TODO 10/21/2018 - need to query for the AGENT_OPTIONS_PK value in G_AGENT_OPTIONS for the entry that contains TSAPOptions
+        //the returned value will be the interfaceOptionsPk that is passed in to insertAgentStatus - unlike the other interface
+        //options, this one only gets entered one time for the product, not for each business unit
+        
+        String[] agentType= 
+        {"VendorAproval", "ReceiverOut", "Certifications", "PurchaseUpdates", "RiRoutingsInterface"};
+        
+        sb.append("INSERT INTO G_AGENTS (BUSINESS_UNIT, SERVICE_TYPE, INTERFACE_TYPE, AGENT_TYPE) \n" +
+                    "VALUES (:BUSINESS_UNIT, :SERVICE_TYPE, :INTERFACE_TYPE, :AGENT_TYPE) ");
+        
+        SQLQuery query = session.createSQLQuery(sb.toString());
+        for(int i = 0; 1 < agentType.length; i++){
+            query.setParameter("BUSINESS_UNIT", businessUnit);
+            query.setParameter("SERVICE_TYPE", "SAP");
+            query.setParameter("INTERFACE_TYPE", "QATOSAP");
+            query.setParameter("AGENT_TYPE", agentType[i]);
+            
+            query.executeUpdate();
+        } 
+        
+        //TODO 10/21/2018 - need to add call to insertAgentOptions and then insertAgentStatus for each agent type
+    }
+    
+    public void insertDefaultTipQaInboundAgents(Session session, String businessUnit, Long agentServerPk) throws SQLException{
+        StringBuilder sb = new StringBuilder(2000);
+        
+        //TODO 10/21/2018 - need to add call to insertAgentOptions passing in 'tipqainbound' the returned value
+        //will be the interfaceOptionsPk that is passed in to insertAgentStatus
+        
+        String[] agentType= 
+        {"Contract", "ItemMaster", "Commodity", "Department", "Vendor", "WorkOrder", "POLine",
+            "Receiver", "ReceiverStock", "SNConfig", "Routing", "Customer", "NC", "Gage",
+            "GtCalibration", "Personnel", "SpecificCriteria"};
+        
+        sb.append("INSERT INTO G_AGENTS (BUSINESS_UNIT, SERVICE_TYPE, INTERFACE_TYPE, AGENT_TYPE) \n" +
+                    "VALUES (:BUSINESS_UNIT, :SERVICE_TYPE, :INTERFACE_TYPE, :AGENT_TYPE) ");
+        
+        SQLQuery query = session.createSQLQuery(sb.toString());
+        for(int i = 0; 1 < agentType.length; i++){
+            query.setParameter("BUSINESS_UNIT", businessUnit);
+            query.setParameter("SERVICE_TYPE", "TIPA");
+            query.setParameter("INTERFACE_TYPE", "HOSTTOQA");
+            query.setParameter("AGENT_TYPE", agentType[i]);
+            
+            query.executeUpdate();
+        } 
+        
+        //TODO 10/21/2018 - need to add call to insertAgentOptions and then insertAgentStatus for each agent type
+    }
+    
+    public void insertAgentServer(Session session, String serverName) throws SQLException{
+        StringBuilder sb = new StringBuilder(2000);
+        
+        sb.append("INSERT INTO G_AGENT_SERVERS (AGENT_SERVER) VALUES (:AGENT_SERVER) \n " +
+                    "WHERE NOT EXISTS (SELECT AGENT_SERVER FROM G_AGENT_SERVERS WHERE AGENT_SERVER = :AGENT_SERVER)");
+        
+        SQLQuery query = session.createSQLQuery(sb.toString());
+        query.setParameter("AGENT_SERVER", serverName);
+        query.executeUpdate();
+        
+    }
+    
+    public void insertAgentStatus(Session session, Long agentServerPk, Long agentPk, Long interfaceOptionsPk, Long agentOptionsPk) throws SQLException{
+        StringBuilder sb = new StringBuilder(2000);
+        
+        sb.append("INSERT INTO G_AGENT_STATUS (AGENT_SERVERS_PK, AGENT_PK, AGENT_STATUS, INTERFACE_OPTIONS_PK, AGENT_OPTIONS_PK) \n" +
+                    "VALUES (:AGENT_SERVERS_PK, :AGENT_PK, :AGENT_STATUS, :INTERFACE_OPTIONS_PK, :AGENT_OPTIONS_PK)");
+        
+        SQLQuery query = session.createSQLQuery(sb.toString());
+        query.setParameter("AGENT_SERVERS_PK", agentServerPk);
+        query.setParameter("AGENT_PK", agentPk);
+        query.setParameter("AGENT_STATUS", "Stopped");
+        query.setParameter("INTERFACE_OPTIONS_PK", interfaceOptionsPk);
+        query.setParameter("AGENT_OPTIONS_PK", agentOptionsPk);
+        query.executeUpdate();        
+    }
+    
+    public void insertAgentOptions(Session session, String agentName) throws SQLException{
+        //TODO 10/21/2018 - need to change this method to return the G_AGENT_OPTIONS_PK value 
+        StringBuilder sb = new StringBuilder(2000);
+        
+        String agentOptions = "";
+        
+        switch (agentName.toLowerCase()){
+            case "aparchive":
+                agentOptions = "{\"TAPArchiveOptions.Data\":{\"ArchiveProfileName\":\"\",\"ScheduleInterval\":\"\",\"ScheduleType\":\"\",\"LogFileSize\":1,\"AdminLoginId\":\"\",\"ErrorLoggingName\":\"\"}}";
+                break;
+            case "appurge":
+                agentOptions = "{\"TAPArchivePurgeOptions.Data\":{\"ArchiveProfileName\":\"\",\"ScheduleInterval\":\"\",\"ScheduleType\":\"\",\"LogFileSize\":1,\"AdminLoginId\":\"\",\"ErrorLoggingName\":\"\"}}";
+                break;
+            case "autosamp":
+                agentOptions = "{\"TAutoSampOptions.Data\":{\"ScheduleInterval\":\"\",\"ScheduleType\":\"\",\"LogFileSize\":1,\"AdminLoginId\":\"\",\"ErrorLoggingName\":\"\"}}";
+                break;  
+            case "dashboard":
+                agentOptions = "{\"TDashboardOptions.Data\":{\"ScheduleInterval\":\"\",\"ScheduleType\":\"\",\"LogFileSize\":1,\"AdminLoginId\":\"\",\"ErrorLoggingName\":\"\"}}";
+                break;     
+            case "dpm":
+                agentOptions = "{\"TDPMOptions.Data\":{\"ScheduleInterval\":\"\",\"ScheduleType\":\"\",\"LogFileSize\":1,\"AdminLoginId\":\"\",\"ErrorLoggingName\":\"\"}}";
+                break;
+            case "email":
+                agentOptions = "{\"TEmailOptions.Data\":{\"SMTPServer\":\"\",\"SMTPPort\":0,\"SMTPUserName\":\"\",\"SMTPPwd\":\"\",\"SMTPUserAuth\":false,\"SMTPUseTLS\":false,\"SMTPEmailPurgeDays\":0,\"SMTPEmailAttachUnZip\":false,\"SMTPIncludeHttpEmailLink\":false,\"SMTPHttpEmailOverrideServer\":\"\",\"AC\":{\"SMTPFrom\":\"\",\"SMTPReplyTo\":\"\",\"SMTPSubject\":\"\",\"SMTPCarbonCopy\":\"\",\"SMTPHeaderMsg\":\"\",\"SMTPFooterMsg\":\"\"},\"AM\":{\"SMTPFrom\":\"\",\"SMTPReplyTo\":\"\",\"SMTPSubject\":\"\",\"SMTPCarbonCopy\":\"\",\"SMTPHeaderMsg\":\"\",\"SMTPFooterMsg\":\"\"},\"CA\":{\"SMTPFrom\":\"\",\"SMTPReplyTo\":\"\",\"SMTPSubject\":\"\",\"SMTPCarbonCopy\":\"\",\"SMTPHeaderMsg\":\"\",\"SMTPFooterMsg\":\"\"},\"CH\":{\"SMTPFrom\":\"\",\"SMTPReplyTo\":\"\",\"SMTPSubject\":\"\",\"SMTPCarbonCopy\":\"\",\"SMTPHeaderMsg\":\"\",\"SMTPFooterMsg\":\"\"},\"DM\":{\"SMTPFrom\":\"\",\"SMTPReplyTo\":\"\",\"SMTPSubject\":\"\",\"SMTPCarbonCopy\":\"\",\"SMTPHeaderMsg\":\"\",\"SMTPFooterMsg\":\"\"},\"GT\":{\"SMTPFrom\":\"\",\"SMTPReplyTo\":\"\",\"SMTPSubject\":\"\",\"SMTPCarbonCopy\":\"\",\"SMTPHeaderMsg\":\"\",\"SMTPFooterMsg\":\"\"},\"IP\":{\"SMTPFrom\":\"\",\"SMTPReplyTo\":\"\",\"SMTPSubject\":\"\",\"SMTPCarbonCopy\":\"\",\"SMTPHeaderMsg\":\"\",\"SMTPFooterMsg\":\"\"},\"NC\":{\"SMTPFrom\":\"\",\"SMTPReplyTo\":\"\",\"SMTPSubject\":\"\",\"SMTPCarbonCopy\":\"\",\"SMTPHeaderMsg\":\"\",\"SMTPFooterMsg\":\"\"},\"RI\":{\"SMTPFrom\":\"\",\"SMTPReplyTo\":\"\",\"SMTPSubject\":\"\",\"SMTPCarbonCopy\":\"\",\"SMTPHeaderMsg\":\"\",\"SMTPFooterMsg\":\"\"},\"RIWarn\":{\"SMTPFrom\":\"\",\"SMTPReplyTo\":\"\",\"SMTPSubject\":\"\",\"SMTPCarbonCopy\":\"\",\"SMTPHeaderMsg\":\"\",\"SMTPFooterMsg\":\"\"},\"SN\":{\"SMTPFrom\":\"\",\"SMTPReplyTo\":\"\",\"SMTPSubject\":\"\",\"SMTPCarbonCopy\":\"\",\"SMTPHeaderMsg\":\"\",\"SMTPFooterMsg\":\"\"},\"SPR\":{\"SMTPFrom\":\"\",\"SMTPReplyTo\":\"\",\"SMTPSubject\":\"\",\"SMTPCarbonCopy\":\"\",\"SMTPHeaderMsg\":\"\",\"SMTPFooterMsg\":\"\"},\"SR\":{\"SMTPFrom\":\"\",\"SMTPReplyTo\":\"\",\"SMTPSubject\":\"\",\"SMTPCarbonCopy\":\"\",\"SMTPHeaderMsg\":\"\",\"SMTPFooterMsg\":\"\"},\"SRWarn\":{\"SMTPFrom\":\"\",\"SMTPReplyTo\":\"\",\"SMTPSubject\":\"\",\"SMTPCarbonCopy\":\"\",\"SMTPHeaderMsg\":\"\",\"SMTPFooterMsg\":\"\"},\"TM\":{\"SMTPFrom\":\"\",\"SMTPReplyTo\":\"\",\"SMTPSubject\":\"\",\"SMTPCarbonCopy\":\"\",\"SMTPHeaderMsg\":\"\",\"SMTPFooterMsg\":\"\"},\"DASHBOARD\":{\"SMTPFrom\":\"\",\"SMTPReplyTo\":\"\",\"SMTPSubject\":\"\",\"SMTPCarbonCopy\":\"\",\"SMTPHeaderMsg\":\"\",\"SMTPFooterMsg\":\"\"},\"ScheduleInterval\":\"\",\"ScheduleType\":\"\",\"LogFileSize\":1,\"AdminLoginId\":\"\",\"ErrorLoggingName\":\"\"}}";
+                break;
+            case "escalation":
+                agentOptions = "{\"TEscalationOptions.Data\":{\"SendCC\":false,\"IncludeAutoAssignee\":false,\"IncludeAutoCCList\":false,\"IncludeAntiFool\":false,\"ScheduleInterval\":\"\",\"ScheduleType\":\"\",\"LogFileSize\":1,\"AdminLoginId\":\"\",\"ErrorLoggingName\":\"\"}}";
+                break;    
+            case "gtcal":
+                agentOptions = "{\"TGTCalOptions.Data\":{\"ScheduleInterval\":\"\",\"ScheduleType\":\"\",\"LogFileSize\":1,\"AdminLoginId\":\"\",\"ErrorLoggingName\":\"\"}}";
+                break;  
+            case "podetail":
+                agentOptions = "{\"TPODetailOptions.Data\":{\"ReprocessRouteCode\":false,\"ScheduleInterval\":\"\",\"ScheduleType\":\"\",\"LogFileSize\":1,\"AdminLoginId\":\"\",\"ErrorLoggingName\":\"\"}}";
+                break; 
+            case "riroutings":
+                agentOptions = "{\"TRIRoutingsOptions.Data\":{\"HostProfileName\":\"\",\"TableName\":\"\",\"ScheduleInterval\":\"\",\"ScheduleType\":\"\",\"LogFileSize\":1,\"AdminLoginId\":\"\",\"ErrorLoggingName\":\"\"}}";
+                break;     
+            case "snproc":
+                agentOptions = "{\"TSNProcOptions.Data\":{\"ScheduleInterval\":\"\",\"ScheduleType\":\"\",\"LogFileSize\":1,\"AdminLoginId\":\"\",\"ErrorLoggingName\":\"\"}}";
+                break;
+            case "riwarning":
+                agentOptions = "{\"TRIWarningOptions.Data\":{\"EmailRecipient\":\"\",\"ScheduleInterval\":\"\",\"ScheduleType\":\"\",\"LogFileSize\":1,\"AdminLoginId\":\"\",\"ErrorLoggingName\":\"\"}}";
+                break;     
+            case "srmnthrslt":
+                agentOptions = "{\"TSRMnthRsltOptions.Data\":{\"CalcTypeSet\":\"[]\",\"SupplierNum\":\"\",\"PartNum\":\"\",\"CommCode\":\"\",\"PrintGrp\":\"\",\"MM\":\"\",\"YYYY\":\"\",\"EndMM\":\"\",\"EndYYYY\":\"\",\"RatingType\":\"ALL\",\"DateGreater\":\"1899-12-30\",\"DateLess\":\"1899-12-30\",\"MonthBtns\":\"trbPrevious\",\"WhatIf\":false,\"SRCategory\":\"\",\"SRCategory_Partnbr\":\"\",\"SRCategory_CommRef\":\"\",\"SiteLevelRating\":false,\"SiteCode\":\"\",\"IncludeChildSuppliers\":false,\"ScheduleInterval\":\"\",\"ScheduleType\":\"\",\"LogFileSize\":1,\"AdminLoginId\":\"\",\"ErrorLoggingName\":\"\"}}";
+                break;
+            case "srrating":
+                agentOptions = "{\"TSRRatingOptions.Data\":{\"MonthBtns\":\"trbPrevious\",\"PrevMM\":\"\",\"MM\":\"\",\"PrevYYYY\":\"\",\"YYYY\":\"\",\"ScheduleInterval\":\"\",\"ScheduleType\":\"\",\"LogFileSize\":1,\"AdminLoginId\":\"\",\"ErrorLoggingName\":\"\"}}";
+                break;    
+            case "qaacknowledge":
+                agentOptions = "{\"TQAAcknowledgeOptions.Data\":{\"ProcessName\":\"\",\"TableName\":\"\",\"OverwriteSettings\":[],\"ScheduleInterval\":\"\",\"ScheduleType\":\"\",\"LogFileSize\":1,\"AdminLoginId\":\"\",\"ErrorLoggingName\":\"\"}}";
+                break;
+            case "qavalidation":
+                agentOptions = "{\"TQAValidationOptions.Data\":{\"ProcessName\":\"\",\"TableName\":\"\",\"OverwriteSettings\":[],\"ScheduleInterval\":\"\",\"ScheduleType\":\"\",\"LogFileSize\":1,\"AdminLoginId\":\"\",\"ErrorLoggingName\":\"\"}}";
+                break;
+            case "qatransaction":
+                agentOptions = "{\"TQATransactionOptions.Data\":{\"ProcessName\":\"\",\"TableName\":\"\",\"OverwriteSettings\":[],\"ScheduleInterval\":\"\",\"ScheduleType\":\"\",\"LogFileSize\":1,\"AdminLoginId\":\"\",\"ErrorLoggingName\":\"\"}}";
+                break;  
+            case "inforinbound":
+                agentOptions = "{\"TInforToQAOptions.Data\":{\"HostProfileName\":\"\",\"CompanyID\":\"\",\"DbLinkName\":\"\",\"SubsitutePartNumber\":\"\",\"ActivateWorkOrderSNAssign\":false,\"OverwriteSettings\":[],\"ScheduleInterval\":\"\",\"ScheduleType\":\"\",\"LogFileSize\":1,\"AdminLoginId\":\"\",\"ErrorLoggingName\":\"\"}}";
+                break;  
+            case "inforoutbound":
+                agentOptions = "{\"TQAToInforOptions.Data\":{\"HostProfileName\":\"\",\"CompanyID\":\"\",\"DbLinkName\":\"\",\"SubsitutePartNumber\":\"\",\"ActivateWorkOrderSNAssign\":false,\"OverwriteSettings\":[],\"ScheduleInterval\":\"\",\"ScheduleType\":\"\",\"LogFileSize\":1,\"AdminLoginId\":\"\",\"ErrorLoggingName\":\"\"}}";
+                break; 
+            case "deltekinbound":
+                agentOptions = "{\"TDeltekToQAOptions.Data\":{\"StartDate\":\"\",\"RevisionControl\":false,\"UnitOfMeasureControl\":false,\"SiteCodeUFR\":\"\",\"SubstitutePartNumber\":\"\",\"POLineTypes\":\"\",\"ActivateWorkOrderPickList\":false,\"Organizations\":[],\"NLCharsForOrgFilter\":0,\"Warehouses\":[],\"ActivateLoginCP\":false,\"ActivateCPADMIN\":false,\"ActivateSecurityGroup\":false,\"LoginIDLength\":0,\"HostProfileName\":\"\",\"CompanyID\":\"\",\"OverwriteSettings\":[],\"ScheduleInterval\":\"\",\"ScheduleType\":\"\",\"LogFileSize\":1,\"AdminLoginId\":\"\",\"ErrorLoggingName\":\"\"}}";
+                break;  
+            case "deltekoutbound":
+                agentOptions = "{\"TQAToDeltekOptions.Data\":{\"WebServiceURL\":\"\",\"WSTokenUsername\":\"\",\"WSTokenPassword\":\"\",\"DeltekSystem\":\"\",\"OrderPmtDispCode\":\"\",\"DefaultPIDForAutoRI\":\"\",\"HostProfileName\":\"\",\"CompanyID\":\"\",\"OverwriteSettings\":[],\"ScheduleInterval\":\"\",\"ScheduleType\":\"\",\"LogFileSize\":1,\"AdminLoginId\":\"\",\"ErrorLoggingName\":\"\"}}";
+                break;    
+            case "msdaxinbound":
+                agentOptions = "{\"TMSDAXToQAOptions.Data\":{\"StartDate\":\"\",\"PurgeIntTables\":false,\"NoOfDaysToPurge\":0,\"HostProfileName\":\"\",\"CompanyID\":\"\",\"OverwriteSettings\":[],\"ScheduleInterval\":\"\",\"ScheduleType\":\"\",\"LogFileSize\":1,\"AdminLoginId\":\"\",\"ErrorLoggingName\":\"\"}}";
+                break;  
+            case "msdaxoutbound":
+                agentOptions = "{\"TQAToMSDAXOptions.Data\":{\"HostProfileName\":\"\",\"CompanyID\":\"\",\"OverwriteSettings\":[],\"ScheduleInterval\":\"\",\"ScheduleType\":\"\",\"LogFileSize\":1,\"AdminLoginId\":\"\",\"ErrorLoggingName\":\"\"}}";
+                break; 
+            case "oracleinbound":
+                agentOptions = "{\"TOracleToQAOptions.Data\":{\"Project\":\"\",\"ParentBU\":\"\",\"StartDate\":\"\",\"ProjTblName\":\"\",\"CustSitePhoneType\":\"\",\"CustSiteFaxType\":\"\",\"CustSiteContactPhoneType\":\"\",\"CustSiteContactFaxType\":\"\",\"PrefixReceiver\":false,\"AttachmentCategories\":\"\",\"AttachmentTitleFilter\":\"\",\"SubstitutePartNumber\":\"\",\"RepairTypes\":\"\",\"RepairOrderStartDate\":\"\",\"ExplodeBOM\":false,\"SNAssignFrom\":0,\"SNAssignTransTypeList\":[],\"ActivateWorkOrderPickList\":false,\"ActivateWOBOM\":false,\"ActivateWORouting\":false,\"ActivateAttachments\":false,\"AttachmentUsageType\":\"\",\"AttachmentOrganization\":\"\",\"ActivateReceiverDistributions\":false,\"ActivateRISerials\":false,\"ActivateReceiverInternal\":false,\"EmbeddedSNAssign\":false,\"ActivateWOCustomer\":false,\"MasterItemOrganization\":\"\",\"HostProfileName\":\"\",\"CommCode\":\"\",\"OrganizationID\":\"\",\"CombineReceivers\":false,\"OverwriteSettings\":[],\"ScheduleInterval\":\"\",\"ScheduleType\":\"\",\"LogFileSize\":1,\"AdminLoginId\":\"\",\"ErrorLoggingName\":\"\"}}";
+                break;  
+            case "oracleoutbound":
+                agentOptions = "{\"TQAToOracleOptions.Data\":{\"TransactionOption\":0,\"HostProfileName\":\"\",\"CommCode\":\"\",\"OrganizationID\":\"\",\"CombineReceivers\":false,\"OverwriteSettings\":[],\"ScheduleInterval\":\"\",\"ScheduleType\":\"\",\"LogFileSize\":1,\"AdminLoginId\":\"\",\"ErrorLoggingName\":\"\"}}";
+                break;     
+            case "skiplot":
+                agentOptions = "{\"TSkipLotOptions.Data\":{\"ScheduleInterval\":\"\",\"ScheduleType\":\"\",\"LogFileSize\":1,\"AdminLoginId\":\"\",\"ErrorLoggingName\":\"\"}}";
+                break;   
+            case "srtomanu":
+                agentOptions = "{\"TSRToManuOptions.Data\":{\"FTPSettings\":{\"PerformFTP\":false,\"FileName\":\"\",\"LocalPath\":\"\",\"FTPServer\":\"\",\"ServerDirectory\":\"\",\"FTPUserName\":\"\",\"FTPPwd\":\"\"},\"ProcessName\":\"\",\"TableName\":\"\",\"OverwriteSettings\":[],\"ScheduleInterval\":\"\",\"ScheduleType\":\"\",\"LogFileSize\":1,\"AdminLoginId\":\"\",\"ErrorLoggingName\":\"\"}}";
+                break;    
+            case "tipqainbound":
+                agentOptions = "{\"THostToQAOptions.Data\":{\"CreateMatchingOperation\":false,\"ActivateWorkOrderSNAssign\":false,\"NoOfDaysToPurge\":0,\"ActivateWOPickList\":false,\"ActivateWOBOM\":false,\"ActivateWORouting\":false,\"OverwriteSettings\":[],\"ScheduleInterval\":\"\",\"ScheduleType\":\"\",\"LogFileSize\":1,\"AdminLoginId\":\"\",\"ErrorLoggingName\":\"\"}}";
+                break;     
+            default:
+                agentOptions = "{\"TInterfaceAgentOptions.Data\":{\"OverwriteSettings\":[],\"ScheduleInterval\":\"\",\"ScheduleType\":\"\",\"LogFileSize\":1,\"AdminLoginId\":\"\",\"ErrorLoggingName\":\"\"}}";
+                break;
+        }
+        
+        sb.append("INSERT INTO G_AGENT_OPTIONS (AGENT_OPTIONS, REVISED_BY, DATE_REVISED) \n" +
+                    "VALUES (:AGENT_OPTIONS, :REVISED_BY, :DATE_REVISED)");
+        
+        SQLQuery query = session.createSQLQuery(sb.toString());
+        query.setParameter("AGENT_OPTIONS", agentOptions);
+        query.setParameter("REVISED_BY", "system");
+        query.setParameter("DATE_REVISED", dateUtils.getCurrentDBDate());
+        query.executeUpdate();                
+    }
+    
     
 }

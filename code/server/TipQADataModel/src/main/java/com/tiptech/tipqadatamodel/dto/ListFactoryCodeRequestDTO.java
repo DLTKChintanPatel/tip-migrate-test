@@ -1,4 +1,4 @@
-// LINT_TAG F1B2F61A057E853E974A62BE1DC3715B52E1A9B6F72316C10014C07D1628B607
+// LINT_TAG 790D45752EF366F53EE34884294CE3BC60E9316B73746CEC81D0FAEBEF9FF8E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -23,7 +23,6 @@ public class ListFactoryCodeRequestDTO extends BaseRequestDTO {
     private String appliesToRi;
     private String appliesToNc;
     private String appliesToCa;
-    private String businessUnit;
     private String appliesToDm;
 
     public String getFactoryCode() {
@@ -88,14 +87,6 @@ public class ListFactoryCodeRequestDTO extends BaseRequestDTO {
 
     public void setAppliesToCa(String appliesToCa) {
         this.appliesToCa = appliesToCa;
-    }
-
-    public String getBusinessUnit() {
-        return businessUnit;
-    }
-
-    public void setBusinessUnit(String businessUnit) {
-        this.businessUnit = businessUnit;
     }
 
     public String getAppliesToDm() {
