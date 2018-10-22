@@ -10,7 +10,7 @@
                             <label style="float:right">{{vm.vari[0].BUSINESS_UNIT}}</label>
                         </div>
                         <div class="col-md-2 col-sm-6">
-                            <input type="input" class="form-control" ng-disabled="vm.screenIsViewOnly" ng-model="vm.domain.currentBuRecord.businessUnit"
+                            <input ng-disabled="true" type="input" class="form-control" ng-model="vm.domain.currentBuRecord.businessUnit"
                                 ng-change="vm.dataModified()" />
                         </div>
                         <div class="col-md-2 col-sm-6">
@@ -67,8 +67,7 @@
                                     <label style="float:right">{{vm.vari[0].BUSINESS_UNIT_TYPE}}</label>
                                 </div>
                                 <div class="col-md-4 col-sm-6">
-                                    <select ng-model="vm.domain.currentBuRecord.issuingAgencyCode" class="form-control"
-                                        ng-options=""></select>
+                                    <input type="input" class="form-control" ng-disabled="true" ng-model="vm.currentBuType"/>
                                 </div>
                             </div>
                         </div>
@@ -80,7 +79,7 @@
                                     <label style="float:right">{{vm.vari[0].MASTER_BUSINESS_UNIT}}</label>
                                 </div>
                                 <div class="col-md-4 col-sm-6">
-                                    <input type="input" class="form-control" ng-disabled="vm.screenIsViewOnly" ng-model="vm.domain.currentBuRecord.parentBu"
+                                    <input type="input" class="form-control" ng-disabled="true" ng-model="vm.domain.currentBuRecord.parentBu"
                                         ng-change="vm.dataModified()" />
                                 </div>
                             </div>

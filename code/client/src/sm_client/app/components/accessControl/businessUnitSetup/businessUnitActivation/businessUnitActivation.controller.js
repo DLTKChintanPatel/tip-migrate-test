@@ -54,6 +54,18 @@ class BusinessUnitActivationController extends BusinessUnitSetupController {
             {"id":"8"}, 
             {"id":"9"}
         ];
+
+        if(this.domain.currentBuRecord){
+            if(this.domain.currentBuRecord.buIsMasterBu && this.domain.currentBuRecord.buIsMasterBu == "T"){
+                this.currentBuType = "MASTER";
+            }
+            else if(this.domain.currentBuRecord.parentBu && this.domain.currentBuRecord.parentBu != null && this.domain.currentBuRecord.parentBu != ""){
+                this.currentBuType = "CHILD";
+            }else{
+                this.currentBuType = "STANDALONE";
+            }
+        }
+         
     }
 
 }
