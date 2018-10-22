@@ -22,7 +22,7 @@ class BusinessUnitSetupDetailsController extends BusinessUnitSetupController {
         super('businessUnitSetupDetails', dataService, businessUnitSetupDomain, businessUnitSetupDetailsService, $state, $stateParams, $q, $scope, $timeout);
         super.activate();
         this.dataService = dataService;
-        this.allowedFileTypes = ["png", "jpg"];
+        this.allowedFileTypes = ["png", "jpg", "BMP", "JPEG", "GIF"];
         this.$scope = $scope;
         this.domain = businessUnitSetupDomain;
         this.businessUnitSetupDetailsService = businessUnitSetupDetailsService;
