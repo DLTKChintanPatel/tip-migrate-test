@@ -1,4 +1,4 @@
-// LINT_TAG 7A1EA4F09D2F49B230E07FF2458FDB8228C4FC7C87E81FE3E82934A0CAD3C6E1
+// LINT_TAG 7AC8AEF65728FFACF962D8EC2DA2850840DF6454B8C8072F347C55FBDEE10CF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -71,6 +71,21 @@ public class BusinessUnitController {
         } catch(Exception e) {
             logger.error(e.getMessage(), e);
             response = new getToolForBuCreateRequestDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        
+        return response;
+    }
+    
+    @RequestMapping(value = "/getBusinessUnitHistory", method = RequestMethod.PUT)
+    public @ResponseBody BusinessUnitListResponseDTO getBusinessUnitHistory(@RequestBody BaseRequestDTO request) {
+        BusinessUnitListResponseDTO response = null;
+        try{
+            response = businessUnitService.getBusinessUnitHistory(request);
+        } catch(Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new BusinessUnitListResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }

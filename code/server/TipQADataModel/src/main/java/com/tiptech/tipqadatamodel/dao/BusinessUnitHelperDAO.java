@@ -1,4 +1,4 @@
-// LINT_TAG 3CF19E96D529DA20DE692F65B18167EDD44A6E1252BFCA08AAE6F47328F870D7
+// LINT_TAG 583C2487D0F31DC25B88E89C8EDD372DCF6A425E6CF11B7DC532E5E03CBC35A0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,6 +9,7 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.AcIdSecgrpRel;
 import com.tiptech.tipqadatamodel.domain.AcIdsBum;
 import com.tiptech.tipqadatamodel.domain.AcIdsBumAudit;
+import com.tiptech.tipqadatamodel.domain.GAgentServers;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.SnSetup;
 import com.tiptech.tipqadatamodel.util.DateUtils;
@@ -19,6 +20,7 @@ import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.criterion.Restrictions;
+import org.hibernate.query.NativeQuery;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
@@ -2005,7 +2007,17 @@ public class BusinessUnitHelperDAO {
         //TODO 10/21/2018 - need to add call to insertAgentOptions and then insertAgentStatus for each agent type
     }
     
-    public void insertAgentServer(Session session, String serverName) throws SQLException{
+    private GAgentServers getAgentServer(Session session, String serverName){
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append(" SELECT AGENT_SERVER FROM G_AGENT_SERVERS WHERE AGENT_SERVER = :serverName ");          
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("serverName", serverName);
+        query.addEntity(GAgentServers.class);
+        GAgentServers result =  (GAgentServers) query.uniqueResult();
+        return result;
+    }
+    
+    public long insertAgentServer(Session session, String serverName) throws SQLException{
         StringBuilder sb = new StringBuilder(2000);
         
         sb.append(" INSERT INTO G_AGENT_SERVERS (AGENT_SERVER) SELECT (:serverName) \n " +
@@ -2015,6 +2027,13 @@ public class BusinessUnitHelperDAO {
         query.setParameter("serverName", serverName);
         query.executeUpdate();
         
+        GAgentServers gAgentServer = this.getAgentServer(session,serverName);
+        if(!isNull(gAgentServer)){
+            return gAgentServer.getAgentServersPk();
+        }
+        else{
+            return 0;
+        }
     }
     
     public void insertAgentStatus(Session session, Long agentServerPk, Long agentPk, Long interfaceOptionsPk, Long agentOptionsPk) throws SQLException{
