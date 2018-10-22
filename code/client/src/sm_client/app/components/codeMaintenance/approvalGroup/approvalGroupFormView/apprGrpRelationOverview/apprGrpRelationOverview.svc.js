@@ -1,4 +1,4 @@
-// LINT_TAG 91D106E1CC9777FA79AA77D06086E69B891A35B5E0253E727DDC616D124B471E
+// LINT_TAG FFBC97FD73216704C3CBA23580B30FDF9EB71DD843222711C827F7750C69EFF3
 'use strict';
 
 class apprGrpRelationOverviewService {
@@ -61,6 +61,20 @@ class apprGrpRelationOverviewService {
                 "alignment":    'center',
                 "dataField":    'securityGroup',
                 "caption":      lang.SECURITY_GROUP
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'approvalGroupRelation',
+                "caption":      lang.APPROVAL_GROUP_RELATION,
+                "dataType": 'boolean',
+                calculateCellValue: function (data) {
+                    let cellvalue = (data.approvalGroupRelation == 'T' || data.approvalGroupRelation == true) ? true : false;
+                    return cellvalue;
+                },
+                setCellValue: function (rowData, value) {
+                    var newValue = (value == true ? 'T' : 'F');
+                    this.defaultSetCellValue(rowData, newValue);
+                }
             },
             {
                 "alignment":    'center',

@@ -44,13 +44,14 @@
                 <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].GRAPHIC_IMAGE}}">{{vm.vari[0].GRAPHIC_IMAGE}}</legend>
                 <div class="row margin-btn-rows">
                     <div class="col-md-2 col-sm-2  col-xs-2">
-                        <button class="btn btn-sm btn-default" ng-disabled="vm.screenIsViewOnly">{{ vm.vari[0].GET_IMAGE }}</button>
+                        <button class="btn btn-sm btn-default" ng-disabled="vm.screenIsViewOnly" ng-click="vm.getImage()">{{ vm.vari[0].GET_IMAGE }}</button>
                     </div>
                     <div class="col-md-2 col-sm-2  col-xs-2">
-                        <button class="btn btn-sm btn-default" ng-disabled="vm.screenIsViewOnly">{{ vm.vari[0].REMOVE_IMAGE }}</button>
+                        <button class="btn btn-sm btn-default" ng-disabled="vm.screenIsViewOnly" ng-click="vm.removeImage()">{{ vm.vari[0].REMOVE_IMAGE }}</button>
                     </div>
                     <div class="col-md-8 col-sm-8  col-xs-8">
                         <label>{{vm.vari[0].IMAGE_FILE_NAME}}</label>
+                        <span ng-hide="vm.domain.currentBuRecord.reportImageFilename == null || vm.domain.currentBuRecord.reportImageFilename == '' ">{{ vm.domain.currentBuRecord.reportImageFilename }} </span> 
                         <div class="row">
                             <div class="col-md-7 col-sm-7 col-xs-7">
                                 <span> {{vm.vari[0].INCLUDE_IMAGE_ON_REPORTS }} <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()" ng-model="vm.domain.currentBuRecord.printReportImage" ng-true-value="'T'" ng-false-value="'F'" ></span>
@@ -63,8 +64,8 @@
                 </div>
                 <div class="row">
                     <div class="col-xs-12 col-sm-12 col-md-6">
-                            <!-- <attachmentbar class="dropdown" settings="vm.visibleAttachmentSettings" save-parent="vm.headerAttchmentSaveEvent(attachmentGrp)"></attachmentbar>
-                        <img class="img-responsive" ng-src="data:image/*;base64,{{vm.buHeaderImage}}" id="bu-header-image" style="height:350px;"/> -->
+                            <!-- <attachmentbar class="dropdown" settings="vm.visibleAttachmentSettings" save-parent="vm.headerAttchmentSaveEvent(attachmentGrp)"></attachmentbar> -->
+                        <img ng-hide="vm.domain.currentBuRecord.reportHeaderImage == null || vm.domain.currentBuRecord.reportHeaderImage == '' " class="img-responsive" ng-src="data:image/*;base64,{{vm.buHeaderImage}}" id="bu-header-image" style="height:350px;"/>
                     </div>
                 </div>
             </fieldset>
