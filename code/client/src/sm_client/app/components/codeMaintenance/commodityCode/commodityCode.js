@@ -1,4 +1,4 @@
-// LINT_TAG 4DADA531B6C31A688FB0EC93E40C86785524302AF1A2DE696A55F5ACF6E20D64
+// LINT_TAG E8F2D81D1585B0EFCE68FE9D613EF0FEBBBFD3775E54E52F745A08885CE9239
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -9,6 +9,7 @@ import commodityCodeService from './commodityCode.svc';
 import commodityCodeQuery from './commodityCodeQuery/commodityCodeQuery';
 import commodityCodeList from './commodityCodeList/commodityCodeList';
 import commodityCodeFormView from './commodityCodeFormView/commodityCodeFormView';
+import commodityCodeLoginIdRelation from './commodityCodeLoginIdRelation/commodityCodeLoginIdRelation';
 import commodityCodeDomain from './commodityCode.domain';
 
 import 'angular-ui-sortable';
@@ -18,7 +19,8 @@ let commodityCode = angular.module('commoditycode', [
     'ui.bootstrap',
     commodityCodeQuery.name,
     commodityCodeList.name,
-    commodityCodeFormView.name
+    commodityCodeFormView.name,
+    commodityCodeLoginIdRelation.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
