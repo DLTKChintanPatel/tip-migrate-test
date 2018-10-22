@@ -1,4 +1,4 @@
-// LINT_TAG 32F827DE7694E22AACF8227F69CA318077D4B1436B196FDCB87FF94B90CC6E59
+// LINT_TAG D31398EF2D364F0B125B3C7AC70EF7997E53D9A1731EAD069D4A066AC26BB14C
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2665,14 +2665,15 @@ class AppController extends ComponentController {
                                 "li": [
                                     {
                                         "isVisible": this.userCanViewPage('ACfrmLoginIdSetup318'),
-                                        "name": "Login Id",
+                                        "name": lang.LOGIN_ID,
                                         "url": "app.accesscontrol.loginid.loginidquery",
                                         "accessType": this.userData.menuAccessMap["ACfrmLoginIdSetup318"] ? this.userData.menuAccessMap["ACfrmLoginIdSetup318"].accessType : "N"
                                     },
                                     {
-                                        "isVisible": true,
-                                        "name": "Menu Access Control",
+                                        "isVisible": this.userCanViewPage('ACfrmAcAccessSetup318'),
+                                        "name": lang.MENU_ITEM_ACCESS,
                                         "url": "app.accesscontrol.menuitemaccess.securitygrouplist",
+                                        "accessType": this.userData.menuAccessMap["ACfrmAcAccessSetup318"] ? this.userData.menuAccessMap["ACfrmAcAccessSetup318"].accessType : "N"
                                     }
                                 ]
                             }
@@ -2687,9 +2688,10 @@ class AppController extends ComponentController {
                             {
                             "name": lang.GENERAL,
                             "li": [{
-                                "name": "Record Lock",
+                                "name": lang.RECORD_LOCK,
                                 "url": "app.codemaintenance.recordlock.recordlockquery",
-                                "isVisible": this.userCanViewPage('ACfrmGLockFile326')
+                                "isVisible": this.userCanViewPage('ACfrmGLockFile326'),
+                                "accessType": this.userData.menuAccessMap["ACfrmGLockFile326"] ? this.userData.menuAccessMap["ACfrmGLockFile326"].accessType : "N"
                             },{
                                 "name": lang.SECURITY_GROUP,
                                 "url": "app.accesscontrol.acsecuritygroup.acsecuritygroupquery",
@@ -2705,26 +2707,31 @@ class AppController extends ComponentController {
                                     "isVisible": this.userCanViewPage('ACfrmGApprGroups330'),
                                     "name": lang.APPROVAL_GROUP,
                                     "url": "app.approvalgroup.approvalgroupquery",
+                                    "accessType": this.userData.menuAccessMap["ACfrmGApprGroups330"] ? this.userData.menuAccessMap["ACfrmGApprGroups330"].accessType : "N"
                                 },
                                 {
                                     "isVisible": this.userCanViewPage('ACfrmAcCountryCode330'),
                                     "name": lang.COUNTRY_CODE,
                                     "url": "app.codemaintenance.countrycode.countrycodequery",
+                                    "accessType": this.userData.menuAccessMap["ACfrmAcCountryCode330"] ? this.userData.menuAccessMap["ACfrmAcCountryCode330"].accessType : "N"
                                 },
                                 {
                                     "name": lang.DEPARTMENT,
                                     "url": "app.codemaintenance.department.departmentquery",
                                     "isVisible": this.userCanViewPage('ACfrmGDepartments330'),
+                                    "accessType": this.userData.menuAccessMap["ACfrmGDepartments330"] ? this.userData.menuAccessMap["ACfrmGDepartments330"].accessType : "N"
                                 },
                                 {
                                     "name": lang.SUBSCRIPTION_IDENTIFIER,
                                     "url": "app.codemaintenance.subscriptionidentifier.subscriptionidentifierquery",
                                     "isVisible": this.userCanViewPage('ACfrmGSubscriptionIdent330'),
+                                    "accessType": this.userData.menuAccessMap["ACfrmGSubscriptionIdent330"] ? this.userData.menuAccessMap["ACfrmGSubscriptionIdent330"].accessType : "N"
                                 },
                                 {
                                     "name": lang.WORK_SHIFT,
                                     "url": "app.codemaintenance.workshift.workshiftquery",
                                     "isVisible": this.userCanViewPage('ACfrmGWorkShift330'),
+                                    "accessType": this.userData.menuAccessMap["ACfrmGWorkShift330"] ? this.userData.menuAccessMap["ACfrmGWorkShift330"].accessType : "N"
                                 },
                                 {
                                     "name": lang.TITLE_OCCUPATION,
@@ -2800,7 +2807,8 @@ class AppController extends ComponentController {
                                     {
                                         "isVisible": this.userCanViewPage('AMfrmAMAudit384'),
                                         "name": lang.AUDIT_MANAGEMENT,
-                                        "url": "app.auditprocess.auditlist"
+                                        "url": "app.auditprocess.auditlist",
+                                        "accessType": this.userData.menuAccessMap["AMfrmAMAudit384"] ? this.userData.menuAccessMap["AMfrmAMAudit384"].accessType : "N"
                                     }
                                 ]
                             }
@@ -3013,14 +3021,16 @@ class AppController extends ComponentController {
                             {
                                 "li": [
                                     {
-                                        "isVisible": this.userCanViewPage('SFEtsWORouting834'),//TODO: need to update
+                                        "isVisible": this.userCanViewPage('SFEtsWORouting834'),
                                         "name": lang.ROUTING,
-                                        "url": "app.masterdata.mdrouting.mdroutingquery"
+                                        "url": "app.masterdata.mdrouting.mdroutingquery",
+                                        "accessType": this.userData.menuAccessMap["SFEtsWORouting834"] ? this.userData.menuAccessMap["SFEtsWORouting834"].accessType : "N"
                                     },
                                     {
                                         "isVisible": this.userCanViewPage('SFEtsWOPriority834'),//TODO: need to update
                                         "name": lang.WORK_ORDER,
-                                        "url": "app.masterdata.mdworkorder.woquery"
+                                        "url": "app.masterdata.mdworkorder.woquery",
+                                        "accessType": this.userData.menuAccessMap["SFEtsWOPriority834"] ? this.userData.menuAccessMap["SFEtsWOPriority834"].accessType : "N"
                                     },
                                     {
                                         "isVisible": this.userCanViewPage('NCfrmGItemMaster188'),
