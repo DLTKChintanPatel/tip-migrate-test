@@ -1,4 +1,4 @@
-// LINT_TAG 3F2222991358389D66A0293765B796E9096A371480311C031DC6186D20757DEA
+// LINT_TAG 57623E57190F88D64A226DB00F6EFB27EDAE022DCE28006A7A480502246FB4AA
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -3215,8 +3215,8 @@ class DataService {
         return this.doPut( 'saveorupdateloginid', params);
     }
 
-    deleteLoginId( params ) {
-        return this.doPut("deleteloginid", params);
+    activateOrDeleteLoginId( params ) {
+        return this.doPut("activateOrDeleteLoginId", params);
     }
 
     clearFailedLoginCount(params) {

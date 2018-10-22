@@ -1,4 +1,4 @@
-// LINT_TAG A0159084B753DB7E2FBB79D7EE30F9F1C8C150791B57A749A1FAF848ED6A0996
+// LINT_TAG 9EA416BFD1899720897969659EA725BD5AA32769C382D53661786F8DCAC2A75C
 'use strict';
 import $log from 'hlog';
 import LoginIdController from '../loginId.controller';
@@ -46,6 +46,11 @@ class LoginIdQueryController extends LoginIdController {
             this.domain.loginIdQuery.lastLoggedInDateFrom = start.toDate();
             this.domain.loginIdQuery.lastLoggedInDateTo = end.toDate();
         });
+
+        // TODO: Shawon - 10/11/2018 - Need to identify how to remove this code
+        angular.element("#login-id-query-last-logged-in").on('apply.daterangepicker', function(ev, picker) {
+            $(this).val(picker.startDate.format('MM/DD/YYYY') + ' - ' + picker.endDate.format('MM/DD/YYYY'));
+        });
     }
 
     initializeVariables() {
@@ -58,6 +63,11 @@ class LoginIdQueryController extends LoginIdController {
 
     clear() {
         this.initializeVariables();
+
+        // TODO: Shawon - 10/11/2018 - Need to identify how to remove this code
+        angular.element("#login-id-query-last-logged-in").on('apply.daterangepicker', function(ev, picker) {
+            $(this).val('');
+        });
     }
 
     performQuery() {
@@ -96,7 +106,11 @@ class LoginIdQueryController extends LoginIdController {
                 } else {
                     self.domain.loginIdGridData = [];
                 }
+
+                self.domain.showingInactiveRecords = !self.domain.loginIdQuery.activeRecords;
                 self.domain.currentSelectedLoginIdRecord = {};
+                self.domain.currentSelectedLoginIdDetail = {};
+                self.clearPreserveRecords.call(self);
                 self.domain.currentRecordIndex = 0;
                 self.$state.go("app.accesscontrol.loginid.loginidlist");
             }

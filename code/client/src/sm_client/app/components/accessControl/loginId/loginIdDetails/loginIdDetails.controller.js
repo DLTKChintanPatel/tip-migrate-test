@@ -1,4 +1,4 @@
-// LINT_TAG EB48FE1D2D193859632EBEC56B0E3C63A03C9914535ACDD2B4A2D59868960D0B
+// LINT_TAG C24611084E7772B14EE629B38658877FA7A56E2EFDC207B16617707ED7CDCBEB
 'use strict';
 import $log from 'hlog';
 import LoginIdController from '../loginId.controller';
@@ -18,7 +18,7 @@ class LoginIdDetailsController extends LoginIdController {
         this.loginIdCountryCodeListGenericName = this.enums.LOGIN_ID_COUNTRY_CODE_LIST_GENERIC_NAME;
         this.initAttachmentBars();
 
-        if (!this.domain.currentSelectedLoginIdDetail.loginid) {
+        if (!this.domain.currentSelectedLoginIdDetail.loginid || this.domain.currentSelectedLoginIdRecord.loginid != this.domain.currentSelectedLoginIdDetail.loginid) {
             this.loadLoginIdDetails();
         }
         this.refreshData()
@@ -26,6 +26,9 @@ class LoginIdDetailsController extends LoginIdController {
         this.loginIdCountryCodeGridCanEdit = !(self.domain.isScreenReadOnly);
 
         $scope.$on('CANCEL_EDIT_MODE', function (event, arg) {
+            if (!self.domain.currentSelectedLoginIdDetail.loginid || self.domain.currentSelectedLoginIdRecord.loginid != self.domain.currentSelectedLoginIdDetail.loginid) {
+                self.loadLoginIdDetails();
+            }
             self.refreshDigitalSignature(self);
         });
         $scope.$on('LOGIN_ID_RECORD_CHANGED', function (event, arg) {
@@ -133,35 +136,8 @@ class LoginIdDetailsController extends LoginIdController {
         return gridConfig;
     }
 
-    modifyPasswordOpen() {
-        this.modifyPassword = {
-            loginId: this.userData.loginId,
-            password: "",
-            newpassword: "",
-            confirmpassword: "",
-            chgPwNextLogin: false,
-            loginIdToChangePassword: this.domain.currentSelectedLoginIdDetail.loginid
-        }
-        angular.element("#modifyPassword").modal("show");
-    }
-
-    changePassword() {
-        let self = this;
-        this.modifyPassword.chgPwNextLogin = this.modifyPassword.chgPwNextLogin == true ? 'T' : 'F';
-        this.dataService.changeOtherPassword(this.modifyPassword).then(result => {
-            let message = result.data.message;
-            console.log(message);
-            if (message == "SUCCESS") {
-                angular.element('#modifyPassword').modal('hide');
-                angular.element('#successUpdate').modal('show');
-            } else {
-                if (message) {
-                    self.error = self.vari[0][message];
-                }
-                angular.element('#modifyPassword').modal('hide');
-                angular.element('#pwChangeFailed').modal('show');
-            }
-        });
+    openModifyPassword(){
+        this.parentScope.modifyPasswordOpen();
     }
 
     countryCodeAuditTrail() {

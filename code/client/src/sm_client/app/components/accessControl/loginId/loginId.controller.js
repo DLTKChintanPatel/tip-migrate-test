@@ -1,4 +1,4 @@
-// LINT_TAG 14AFD0B4E37DEA41131476DEC677B5A697227D87AE92BE860072324169463A4F
+// LINT_TAG AB680A2D5F7F0793D0E3E8A768EFE65D134BFD6D252711FE58920206CB7498F
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../components.controller';
@@ -38,7 +38,7 @@ class LoginIdController extends ComponentController {
         if(!this.$state.previousState.name.includes("app.accesscontrol.loginid")){
             this.domain.clear();
         }
-        if (this.userData.menuAccessMap.ACfrmLoginIdSetup318.accessType == "V") {
+        if (this.userData.menuAccessMap.ACfrmLoginIdSetup318.accessType == "V" || this.domain.showingInactiveRecords) {
             this.domain.isScreenReadOnly = true;
         }
 
@@ -297,7 +297,13 @@ class LoginIdController extends ComponentController {
                     let message = data.message.split(":")[0];
                     let erroneousTab = data.message.split(":").length > 1 ? data.message.split(":")[1] : null;
                     self.warningMessage = self.vari[0][message] ? self.vari[0][message] : message;
-                    angular.element("#loginIdModal").modal("show");
+                    if(message === "LOGIN_ID_REACTIVATE_CONFIRM") {
+                        self.warningYesNoMessage = self.vari[0][message] ? self.vari[0][message] : message;
+                        self.softWarningMessageClickYes = self.activateDuplicateLoginIdRecord.bind(self);
+                        angular.element("#loginIdYesNoWarningModal").modal("show");
+                    } else {
+                        angular.element("#loginIdModal").modal("show");
+                    }
                     if(erroneousTab) {
                         self.$state.go("app.accesscontrol.loginid." + erroneousTab);
                     }
@@ -317,30 +323,39 @@ class LoginIdController extends ComponentController {
                     if(!self.domain.loginIdGridData.some(item => item.loginid === self.domain.currentSelectedLoginIdDetail.loginid)) {
                         self.insertNewLoginIdIntoList(self);
                     }
+                    if (self.domain.isCreatingNew) {
+                        self.modifyPasswordOpen();
+                        self.domain.isCreatingNew = false;
+                        this.Scope.$broadcast("REFRESH_SECURITY_GROUP_DATA");
+                    }
                     self.domain.addedCountryCodeList = [];
                     self.domain.deletedCountryCodeList = [];
-                    self.domain.isEditMode = false;
-                    self.domain.isCreatingNew = false;
-                    self.domain.loginIdDataModified = false;
-                    self.domain.currentBusinessUnitDataModified = false;
-                    self.domain.countryCodeDataModified = false;
+                    self.resetEditStatus.call(self);
                 }
             })
         }
     }
 
     insertNewLoginIdIntoList(self) {
-        let tempLoginIdRecord = {
-            ...self.domain.currentSelectedLoginIdDetail,
-            supervisor: self.domain.currentBusinessUnitDetail.supervisor,
-            businessUnit: self.domain.currentBusinessUnitDetail.businessUnit,
-            departmentNum: self.domain.currentBusinessUnitDetail.deptNum,
-            restrictAccessToCustomer: self.domain.currentBusinessUnitDetail.restrictCustomer,
-            customerName: self.domain.currentBusinessUnitDetail.restrictCustomerName,
-            workShift: self.domain.currentBusinessUnitDetail.workShift,
-            showPartCost: self.domain.currentBusinessUnitDetail.printPartCost,
-            printPartCost: self.domain.currentBusinessUnitDetail.showPartCost
+        let tempLoginIdRecord = null;
+        if(self.domain.currentBusinessUnitDetail) {
+            tempLoginIdRecord = {
+                ...self.domain.currentSelectedLoginIdDetail,
+                supervisor: self.domain.currentBusinessUnitDetail.supervisor,
+                businessUnit: self.domain.currentBusinessUnitDetail.businessUnit,
+                departmentNum: self.domain.currentBusinessUnitDetail.deptNum,
+                restrictAccessToCustomer: self.domain.currentBusinessUnitDetail.restrictCustomer,
+                customerName: self.domain.currentBusinessUnitDetail.restrictCustomerName,
+                workShift: self.domain.currentBusinessUnitDetail.workShift,
+                showPartCost: self.domain.currentBusinessUnitDetail.printPartCost,
+                printPartCost: self.domain.currentBusinessUnitDetail.showPartCost
+            }
+        } else {
+            tempLoginIdRecord = {
+                ...self.domain.currentSelectedLoginIdDetail
+            }
         }
+
         self.domain.currentSelectedLoginIdRecord = tempLoginIdRecord;
         self.domain.loginIdGridData.push(self.domain.currentSelectedLoginIdRecord);
         self.domain.currentLoginIdGridResults.push(self.domain.currentSelectedLoginIdRecord);
@@ -350,30 +365,90 @@ class LoginIdController extends ComponentController {
     deleteData() {
         this.warningYesNoMessage = this.vari[0].DELETE_RECORD_QUESTION;
         angular.element("#loginIdYesNoWarningModal").modal("show");
-        this.softWarningMessageClickYes = this.deleteLoginId.bind(this);
+        this.softWarningMessageClickYes = this.activateOrDeleteLoginId.bind(this);
+
     }
 
-    deleteLoginId() {
+    reactivateLoginId() {
+        this.warningYesNoMessage = this.vari[0].LOGIN_ID_REACTIVATE_CONFIRM;
+        angular.element("#loginIdYesNoWarningModal").modal("show");
+        this.softWarningMessageClickYes = this.activateOrDeleteLoginId.bind(this);
+    }
+
+    activateDuplicateLoginIdRecord() {
+        let self = this;
+        if(this.domain.currentSelectedLoginIdDetail != null && this.domain.currentSelectedLoginIdDetail.loginid) {
+            let params = {
+                loginid: this.domain.currentSelectedLoginIdDetail.loginid
+            }
+            this.dataService.activateOrDeleteLoginId(params).then(result => {
+                let data = result.data;
+                if(data.message) {
+                    self.warningMessage = self.vari[0][data.message] ? self.vari[0][data.message] : data.message;
+                    angular.element("#loginIdModal").modal("show");
+                } else {
+                    self.domain.currentSelectedLoginIdDetail = data.acIds;
+                    self.domain.currentBusinessUnitDetail = data.currentBusinessUnit;
+                    self.domain.loginIdCountryCodeGridData = data.countryCodeList;
+                    self.domain.digitalSignatureAttachmentSettings.businessUnit = self.domain.currentSelectedLoginIdDetail.dfltBusinessUnit;
+                    self.domain.digitalSignatureAttachmentSettings.attachmentGrp = self.domain.currentSelectedLoginIdDetail.attachmentGrpSignature;
+                    self.convertLoginIdDetailsData(self);
+                    self.domain.preserveCurrentSelectedLoginIdDetail = angular.copy(self.domain.currentSelectedLoginIdDetail);
+                    self.domain.preserveLoginIdCountryCodeGridData = angular.copy(self.domain.loginIdCountryCodeGridData);
+                    self.convertCurrentBusinessUnitDetailData(self);
+                    self.domain.preserveCurrentBusinessUnitDetail = angular.copy(self.domain.currentBusinessUnitDetail);
+                    self.loadLoginIdCommentText(self);
+                    self.loadCurrentBusinessUnitCommentText(self);
+                    self.getDigitalSignatureImage(self);
+                    self.resetEditStatus.call(self);
+                    self.insertNewLoginIdIntoList(self);
+                    self.Scope.$broadcast('LOGIN_ID_RECORD_CHANGED');
+                    self.warningMessage = self.vari[0].SUCCESSFULLY_DONE;
+                    angular.element("#loginIdModal").modal("show");
+                }
+            })
+        }
+    }
+
+    activateOrDeleteLoginId() {
+        let self = this;
         this.domain.currentLoginIdRStatus = this.domain.currentSelectedLoginIdRecord.rstatus;
         if(this.domain.currentSelectedLoginIdRecord != null && this.domain.currentSelectedLoginIdRecord.loginid) {
             let params = {
                 loginid: this.domain.currentSelectedLoginIdRecord.loginid
             }
-            let self = this;
-            this.dataService.deleteLoginId(params).then(result => {
+            this.dataService.activateOrDeleteLoginId(params).then(result => {
                 let data = result.data;
                 if(data.message) {
-                    self.warningMessage = data.message;
+                    self.warningMessage = self.vari[0][data.message] ? self.vari[0][data.message] : data.message;
                     angular.element("#loginIdModal").modal("show");
                 } else {
                     self.domain.currentSelectedLoginIdDetail = data.acIds;
                     self.updateloginIdGridData()
+                    self.domain.currentSelectedLoginIdDetail = {};
+                    self.domain.currentBusinessUnitDetail = {};
+                    self.domain.loginIdCountryCodeGridData = {};
+                    self.clearPreserveRecords.call(self);
                     self.Scope.$broadcast('LOGIN_ID_RECORD_CHANGED');
-                    self.warningMessage = "Successfuly Done";
+                    self.warningMessage = self.vari[0].SUCCESSFULLY_DONE;
                     angular.element("#loginIdModal").modal("show");
                 }
             })
         }
+    }
+
+    clearPreserveRecords() {
+        this.domain.preserveCurrentSelectedLoginIdDetail = {};
+        this.domain.preserveLoginIdCountryCodeGridData = {};
+        this.domain.preserveCurrentBusinessUnitDetail = {};
+    }
+
+    resetEditStatus() {
+        this.domain.isEditMode = false;
+        this.domain.isCreatingNew = false;
+        this.domain.currentBusinessUnitDataModified = false;
+        this.domain.loginIdDataModified = false;
+        this.domain.countryCodeDataModified = false;
     }
 
     updateloginIdGridData () {
@@ -383,10 +458,6 @@ class LoginIdController extends ComponentController {
                 if ( rowIndex > -1 ) {
                     if ( this.domain.currentSelectedLoginIdDetail.rstatus != this.domain.currentLoginIdRStatus ) {
                         this.domain.loginIdGridData.splice( rowIndex, 1 );
-                        if(this.domain.loginIdGridData.length == rowIndex && this.domain.loginIdGridData.length > 0) {
-                            rowIndex = 0;
-                        }
-                        this.domain.currentSelectedLoginIdRecord = this.domain.loginIdGridData[rowIndex];
                     }
                 }
             }
@@ -395,12 +466,19 @@ class LoginIdController extends ComponentController {
                 if ( rowIndex > -1 ) {
                     if ( this.domain.currentSelectedLoginIdDetail.rstatus != this.domain.currentLoginIdRStatus ) {
                         this.domain.currentLoginIdGridResults.splice( rowIndex, 1 );
+                        if(this.domain.currentLoginIdGridResults.length == rowIndex && this.domain.currentLoginIdGridResults.length > 0) {
+                            rowIndex = 0;
+                        }
+                        if(rowIndex < this.domain.currentLoginIdGridResults.length) {
+                            this.domain.currentSelectedLoginIdRecord = this.domain.currentLoginIdGridResults[rowIndex];
+                        } else {
+                            this.domain.currentSelectedLoginIdRecord = {};
+                        }
                     }
                 }
             }
         }
     }
-
 
     loadLoginIdCommentText(self) {
         if(self.domain.currentSelectedLoginIdDetail && self.domain.currentSelectedLoginIdDetail.commentsMtsn != null && self.domain.currentSelectedLoginIdDetail.commentsMtsn != 0) {
@@ -442,11 +520,7 @@ class LoginIdController extends ComponentController {
         if (this.domain.isCreatingNew) {
             this.domain.securityGroupGridData = [];
         }
-        this.domain.isEditMode = false;
-        this.domain.isCreatingNew = false;
-        this.domain.currentBusinessUnitDataModified = false;
-        this.domain.loginIdDataModified = false;
-        this.domain.countryCodeDataModified = false;
+        this.resetEditStatus();
         this.domain.currentSelectedLoginIdDetail = angular.copy( this.domain.preserveCurrentSelectedLoginIdDetail );
         this.domain.loginIdCountryCodeGridData = angular.copy( this.domain.preserveLoginIdCountryCodeGridData );
         this.domain.currentBusinessUnitDetail = angular.copy(this.domain.preserveCurrentBusinessUnitDetail);
@@ -502,6 +576,37 @@ class LoginIdController extends ComponentController {
             self.domain.currentBusinessUnitDetail.webAdministratorValue = self.domain.currentBusinessUnitDetail.webAdministrator == 'T' ? true : false;
             self.domain.currentBusinessUnitDetail.mdAccessValue = self.domain.currentBusinessUnitDetail.mdAccess == 'T' ? true : false;
         }
+    }
+
+    modifyPasswordOpen() {
+        this.modifyPassword = {
+            loginId: this.userData.loginId,
+            password: "",
+            newpassword: "",
+            confirmpassword: "",
+            chgPwNextLogin: false,
+            loginIdToChangePassword: this.domain.currentSelectedLoginIdDetail.loginid
+        }
+        angular.element("#modifyPassword").modal("show");
+    }
+
+    changePassword() {
+        let self = this;
+        this.modifyPassword.chgPwNextLogin = this.modifyPassword.chgPwNextLogin == true ? 'T' : 'F';
+        this.dataService.changeOtherPassword(this.modifyPassword).then(result => {
+            let message = result.data.message;
+            console.log(message);
+            if (message == "SUCCESS") {
+                angular.element('#modifyPassword').modal('hide');
+                angular.element('#successUpdate').modal('show');
+            } else {
+                if (message) {
+                    self.error = self.vari[0][message];
+                }
+                angular.element('#modifyPassword').modal('hide');
+                angular.element('#pwChangeFailed').modal('show');
+            }
+        });
     }
 
     checkShouldPreventStateChange () {

@@ -1,4 +1,4 @@
-// LINT_TAG 2E6620544C6A8AA6EE8C72CC62E7F51F695B2D1CF9A257F113609BE032E30D90
+// LINT_TAG 83BCAD1B0540D46B7ED0D0DF4731A594D25B58784DBE983210F9DF27F48A365
 'use strict';
 import $log from 'hlog';
 import BusinessUnitSetupController from '../businessUnitSetup.controller';
@@ -54,6 +54,18 @@ class BusinessUnitActivationController extends BusinessUnitSetupController {
             {"id":"8"}, 
             {"id":"9"}
         ];
+
+        if(this.domain.currentBuRecord){
+            if(this.domain.currentBuRecord.buIsMasterBu && this.domain.currentBuRecord.buIsMasterBu == "T"){
+                this.currentBuType = "MASTER";
+            }
+            else if(this.domain.currentBuRecord.parentBu && this.domain.currentBuRecord.parentBu != null && this.domain.currentBuRecord.parentBu != ""){
+                this.currentBuType = "CHILD";
+            }else{
+                this.currentBuType = "STANDALONE";
+            }
+        }
+         
     }
 
 }

@@ -1,4 +1,4 @@
-// LINT_TAG CC690C6A5E24193BA69A61BF1E40D242F1CF71B4B5DA6634142675E5ADAB1C8A
+// LINT_TAG 965844B615105A48DCC26888F8861A5AB66804C19CF95D2633AEBCE6FDC3BC97
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2931,6 +2931,7 @@ class AppController extends ComponentController {
                                         "name": lang.WAREHOUSE,
                                         "url": "app.codemaintenance.warehouse.warehousequery",
                                         "isVisible": this.userCanViewPage('RIfrmGWarehouse92'),
+                                        "accessType": this.userData.menuAccessMap["RIfrmGWarehouse92"] ? this.userData.menuAccessMap["RIfrmGWarehouse92"].accessType : "N"
                                     }
                                 ]
                             }

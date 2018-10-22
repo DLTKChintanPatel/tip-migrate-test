@@ -1,4 +1,4 @@
-// LINT_TAG 74AB5FC2D10D138C9905D22704D7050ED30AB2D4E69ADDDD2D05546BCAD335B2
+// LINT_TAG 77AE9F4E5D6F6B1FCBF0E74B7636432148110FF73FAEB951A75EFD9EB89BA22E
 'use strict';
 import $log from 'hlog';
 import LoginIdController from '../loginId.controller';
@@ -22,14 +22,16 @@ class CurrentBusinessUnitController extends LoginIdController {
         var self = this;
 
         $scope.$on('CANCEL_EDIT_MODE', function(event,arg){
-
+            if (!self.domain.currentSelectedLoginIdDetail.loginid || self.domain.currentSelectedLoginIdRecord.loginid != self.domain.currentSelectedLoginIdDetail.loginid) {
+                self.loadLoginIdDetails();
+            }
         });
         
         $scope.$on('LOGIN_ID_RECORD_CHANGED', function(event,arg){
             self.loadLoginIdDetails();
         });
 
-        if(!this.domain.currentSelectedLoginIdDetail.loginid) {
+        if (!this.domain.currentSelectedLoginIdDetail.loginid || this.domain.currentSelectedLoginIdRecord.loginid != this.domain.currentSelectedLoginIdDetail.loginid) {
             this.loadLoginIdDetails();
         }
 
@@ -142,7 +144,7 @@ class CurrentBusinessUnitController extends LoginIdController {
         this.allBusinessUnitGridConfig = this.getAllBusinessUnitGridConfirg();
 
         let params = {
-            loginid: this.domain.currentBusinessUnitDetail.loginid
+            loginid: this.domain.currentSelectedLoginIdDetail.loginid
         }
         angular.element('#allBusinessUnitModal').modal('show');
         this.currentBusinessUnitService.getAllBusinessUnits(params).then(data => {
