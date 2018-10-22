@@ -96,28 +96,28 @@
                     <div class="col-md-4 col-sm-3 col-xs-6">
                         <label style="float:right">{{vm.vari[0].NUMBER_OF_USERS}}</label>
                     </div>
-                    <div class="col-md-2 col-sm-2 col-xs-6">
-                        <input type="input" class="form-control" ng-disabled="true"  />
+                    <div class="col-md-3 col-sm-3 col-xs-6">
+                        <input type="input" class="form-control" ng-model="vm.userData.licenseInfo.modSeats" ng-disabled="true"  />
                     </div>
-                    <div class="col-md-4 col-sm-3  col-xs-6">
+                    <div class="col-md-3 col-sm-3  col-xs-6">
                         <label style="float:right">{{vm.vari[0].PORTAL_LICENSE}}</label>
                     </div>
                     <div class="col-md-2 col-sm-2  col-xs-6">
-                        <input type="input" class="form-control" ng-disabled="true"  />
+                        <input type="input" class="form-control" ng-disabled="true" ng-model="vm.userData.licenseInfo.psSeats" />
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-4 col-sm-3 col-xs-6">
                         <label style="float:right">{{vm.vari[0].LICENSE_EXPIRATION_DATE}}</label>
                     </div>
-                    <div class="col-md-2 col-sm-2 col-xs-6">
-                        <input type="input" class="form-control" ng-disabled="true"  />
+                    <div class="col-md-3 col-sm-3 col-xs-6">
+                        <input type="input" class="form-control" ng-disabled="true"  ng-model="vm.userData.licenseInfo.expiration"/>
                     </div>
-                    <div class="col-md-4 col-sm-3  col-xs-6">
+                    <div class="col-md-3 col-sm-3  col-xs-6">
                         <label style="float:right">{{vm.vari[0].SHOP_FLOOR_LICESNCE}}</label>
                     </div>
                     <div class="col-md-2 col-sm-2  col-xs-6">
-                        <input type="input" class="form-control" ng-disabled="true"  />
+                        <input type="input" class="form-control" ng-disabled="true"  ng-model="vm.userData.licenseInfo.sfeSeats"/>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
@@ -133,7 +133,7 @@
                         <label style="float:right">{{vm.vari[0].SQM_LICENSED_SUPPLIERS}}</label>
                     </div>
                     <div class="col-md-2 col-sm-6 col-xs-6">
-                        <input type="input" class="form-control" ng-disabled="true" />
+                        <input type="input" class="form-control" ng-disabled="true"  ng-model="vm.userData.licenseInfo.sqmSeats"/>
                     </div>
                 </div>
             </fieldset>
