@@ -5790,3 +5790,4 @@ SET_PASSWORD = Set Password
 LOGIN_ID_REACTIVATE_CONFIRM = This login id is currently inactive. Would you like to reactivate?
 SUCCESSFULLY_DONE = Successfully Done
 INVALID_FILE_TYPE = Invalid File Type
+CURRENT = Current
