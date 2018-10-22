@@ -6,7 +6,9 @@
     <comment>Nonconformance Enviroment Variable Popup.</comment>
     <id name="ncEnvironmentVarPopupPk" type="long">
       <column name="NC_ENVIRONMENT_VAR_POPUP_PK" precision="10" scale="0"/>
-      <generator class="assigned"/>
+      <generator class="native">
+          <param name="sequence">NC_ENVIRONMENT_VAR_POPUP_SEQ</param>
+      </generator>
     </id>
     <property name="ncsn" type="long">
       <column name="NCSN" not-null="true" precision="10" scale="0">
