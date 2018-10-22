@@ -1,4 +1,4 @@
-// LINT_TAG 5553C512B5EA7861E5C028B2C24982F17D4BF1F228921D47C1E6C25E9E4CE792
+// LINT_TAG 593D21086C8205648202F07FE7779DFAA979E46AABAED3D078A02A00BE3F22BA
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -15,7 +15,7 @@ import LoginIdFindForm from '../../../common/loginIdFindForm/loginIdFindForm';
 // import TipAdminUIDrawer from '../../common/adminUiDrawer/adminUiDrawer';
 // import TipqaUi from '../../common/tipqaUi/tipqaUi';
 
-let commoditycodeloginIdrelation = angular.module('commoditycodeloginIdrelation', [
+let commoditycodeloginIdrelation = angular.module('commoditycodeloginidrelation', [
     'ui.router','dx','ngSanitize','app.common','ui.sortable', 'loginidfindform'
     // 'adminuidrawer','tipqauicomponent'
 ])
@@ -23,12 +23,12 @@ let commoditycodeloginIdrelation = angular.module('commoditycodeloginIdrelation'
         $urlRouterProvider.otherwise('/');
 
         $stateProvider
-            .state('app.commoditycode.commoditycodeloginIdrelation', {
-                url: '/commoditycodeloginIdrelation',
-                template: '<commoditycodeloginIdrelation></commoditycodeloginIdrelation>'
+            .state('app.codemaintenance.commoditycode.commoditycodeloginidrelation', {
+                url: '/commoditycodeloginidrelation',
+                template: '<commoditycodeloginidrelation></commoditycodeloginidrelation>'
             });
     })
-.directive('commoditycodeloginIdrelation', commodityCodeLoginIdRelationComponent)
+.directive('commoditycodeloginidrelation', commodityCodeLoginIdRelationComponent)
 .factory('commodityCodeLoginIdRelationService', commodityCodeLoginIdRelationService.factory);
 
 export default commoditycodeloginIdrelation;

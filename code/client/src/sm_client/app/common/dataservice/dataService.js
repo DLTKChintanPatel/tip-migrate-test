@@ -1,4 +1,4 @@
-// LINT_TAG 19B140C56F8979F68EC01919892BAE637D009F13488AF53D1E2C1D4F6129A146
+// LINT_TAG 57623E57190F88D64A226DB00F6EFB27EDAE022DCE28006A7A480502246FB4AA
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4276,6 +4276,14 @@ class DataService {
 
     listCommodityCodes(params) {
         return this.doPut("cm/listCommodityCodes", params);
+    }
+
+    saveUpdateCommodityCodeLoginIdRelation(params){
+        return this.doPut('cm/updateSaveCommodityCodeLoginIdRelation', params);
+    }
+
+    listCommodityCodeLoginIdRelations(params){
+        return this.doPut('cm/listCommodityCodeLoginIdRelations', params);
     }
 
     getCustomerSiteContactData(params) {

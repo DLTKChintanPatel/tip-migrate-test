@@ -1,4 +1,4 @@
-// LINT_TAG B979AB08D5E0BC8CB16D109039A24AC332EF652EA335DCD1B3B18A94AAE9FFAA
+// LINT_TAG F8C3C0404109B441D919F3A0C3D6BFA3FDE3E791CF38062BF73C90C3BF36A3DD
 'use strict';
 import $log from 'hlog';
 
@@ -8,32 +8,60 @@ class CommodityCodeLoginIdRelationService
         this.dataService = dataService;
     }
 
-    getOperationLoginIdRelationList(params){
-        return this.dataService.getOperationLoginIdRelationList(params).then(result => result.data);
+    listCommodityCodeLoginIdRelations(params){
+        return this.dataService.listCommodityCodeLoginIdRelations(params).then(result => result.data);
     }
 
-    saveOrUpdateCommodityCodeData(params){
-        return this.dataService.saveOrUpdateCommodityCodeData(params).then(result => result.data);
+    saveUpdateCommodityCodeLoginIdRelation(params){
+        return this.dataService.saveUpdateCommodityCodeLoginIdRelation(params).then(result => result.data);
+    }
+
+    getLoginIdList(params) {
+        return this.dataService.getLoginIdList(params).then(result => result.data);
     }
     
-    getLoginIdRelationGridColumns(lang) {
+    getCommodityCodeLoginIdRelationGridColumns(lang) {
         let columns = [
             {
-                allowEditing: false,
+                allowEditing: true,
                 alignment: 'center',
-                dataField: 'gOperationLoginId.loginId',
-                caption: lang.DEFECT_CODE
-            }, 
+                dataField: 'loginID',
+                caption: lang.LOGIN_ID
+            },
             {
                 allowEditing: false,
                 alignment: 'center',
-                dataField: 'loginIdDesc',
-                caption: lang.DESCRIPTION
-            }, 
+                dataField: 'firstName',
+                caption: lang.FIRST_NAME
+            },
             {
                 allowEditing: false,
                 alignment: 'center',
-                dataField: 'gOperationLoginId.businessUnit',
+                dataField: 'lastName',
+                caption: lang.LAST_NAME
+            },
+            {
+                allowEditing: false,
+                alignment: 'center',
+                dataField: 'phoneNumber',
+                caption: lang.TELEPHONE_NUMBER
+            },
+            {
+                allowEditing: false,
+                alignment: 'center',
+                dataField: 'departmentNumber',
+                caption: lang.DEPARTMENT_NUMBER,
+            },
+            {
+                allowEditing: false,
+                alignment: 'center',
+                dataField: 'title',
+                caption: lang.TITLE_OCCUPATION
+            },
+            {
+                allowEditing: false,
+                alignment: 'center',
+                dataField: 'businessUnit',
                 caption: lang.BUSINESS_UNIT
             }
         ];
