@@ -1,4 +1,4 @@
-// LINT_TAG F77F88AA4457F48670ACC2F020A1E4C4A19B1742AB62EA61F89364B3CB6ED540
+// LINT_TAG D173124B96297182F7D37D0C27E5D422B0204397E6C0EF7C707FF5E8ABC20908
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -50,9 +50,10 @@ public class CaPwadmin  implements java.io.Serializable {
      private String allowDateActionEdit;
              
     public CaPwadmin() {
+        super();
     }
 
-    public CaPwadmin(long caPwadminPk, String securityGroup, String apprOverride, String alwReassign, String alwEditWoRev, String modSpecificMotd, String alwApprGroupAdd, String alwRvrsRvsOther, String alwRvrsRvsCls, String businessUnit, String alwClearIfRvrs, String alwEditTaskPlanFlw, String allowProcWfl, String allowProcWcl, String allowSubscribeOwnLogin, String allowSubscribeAllLogin, String allowDocumentCreation, String allowReassignEmailCc, String allowProcNew, String allowProcWca, String allowFracasReporting, String allowMassEmail, String alwProcessRptPrint, String alwProcessGridExport, String allowFullAccessDiscrep, String allowDateContainEdit, String allowEditTaskPlanReq, String allowEarlyEditWclComments, String allowFirstPassYield, String allowEditCaAssocDocs, String allowMassComments, String allowTaskPlanSequence, String allowEditRiskAssessment, String alwEditWoRevCls, String allowTaskPlanWca, String allowDateResponseEdit, String allowDateExtendedEdit, String allowDateActionEdit) {
+    public void update(long caPwadminPk, String securityGroup, String apprOverride, String alwReassign, String alwEditWoRev, String modSpecificMotd, String alwApprGroupAdd, String alwRvrsRvsOther, String alwRvrsRvsCls, String businessUnit, String alwClearIfRvrs, String alwEditTaskPlanFlw, String allowProcWfl, String allowProcWcl, String allowSubscribeOwnLogin, String allowSubscribeAllLogin, String allowDocumentCreation, String allowReassignEmailCc, String allowProcNew, String allowProcWca, String allowFracasReporting, String allowMassEmail, String alwProcessRptPrint, String alwProcessGridExport, String allowFullAccessDiscrep, String allowDateContainEdit, String allowEditTaskPlanReq, String allowEarlyEditWclComments, String allowFirstPassYield, String allowEditCaAssocDocs, String allowMassComments, String allowTaskPlanSequence, String allowEditRiskAssessment, String alwEditWoRevCls, String allowTaskPlanWca, String allowDateResponseEdit, String allowDateExtendedEdit, String allowDateActionEdit) {
        this.caPwadminPk = caPwadminPk;
        this.securityGroup = securityGroup;
        this.apprOverride = apprOverride;

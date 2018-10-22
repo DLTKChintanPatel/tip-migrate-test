@@ -1,3 +1,4 @@
+// LINT_TAG 9C6CE4B3AA014C483C881003A0EBA577A0C399C65F4DC535D30752256C6A879C
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -16,9 +17,10 @@ public class SrPwadmin  implements java.io.Serializable {
      private String businessUnit;
 
     public SrPwadmin() {
+        super();
     }
 
-    public SrPwadmin(long srPwadminPk, String securityGroup, String modSpecificHlp, String modSpecificMotd, String businessUnit) {
+    public void update(long srPwadminPk, String securityGroup, String modSpecificHlp, String modSpecificMotd, String businessUnit) {
        this.srPwadminPk = srPwadminPk;
        this.securityGroup = securityGroup;
        this.modSpecificHlp = modSpecificHlp;

@@ -1,4 +1,4 @@
-// LINT_TAG 5145B1E954679CD90987F28495EBB4FF43B701076633D9AC6EEBDC8E1E5FDDB1
+// LINT_TAG 6C3FFC5750AC954A198253582CCBA872AF2860D8117661B658DEF760760D7957
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -17,15 +17,18 @@ public class AcPwadmin  implements java.io.Serializable {
      private String alwApprScheduleRecPurge;
 
     public AcPwadmin() {
+        super();
     }
 
-    public AcPwadmin(long acPwadminPk, String securityGroup, String businessUnit, long alwFullOrLimitedLoginEdit, String alwApprScheduleRecPurge) {
+    
+    public void update(long acPwadminPk, String securityGroup, String businessUnit, long alwFullOrLimitedLoginEdit, String alwApprScheduleRecPurge) {
        this.acPwadminPk = acPwadminPk;
        this.securityGroup = securityGroup;
        this.businessUnit = businessUnit;
        this.alwFullOrLimitedLoginEdit = alwFullOrLimitedLoginEdit;
        this.alwApprScheduleRecPurge = alwApprScheduleRecPurge;
     }
+    
    
     public long getAcPwadminPk() {
         return this.acPwadminPk;

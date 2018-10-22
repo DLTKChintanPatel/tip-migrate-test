@@ -1,4 +1,4 @@
-// LINT_TAG FAE1DF8013B03D3D87A6A91BF1A4FD9C5FA6D53DDD1B665945A32A46E6272362
+// LINT_TAG C454F4C137F0CD90C9D0A15CF6BC1F2AF3AE54BF30391601660BA02387FA1169
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -15,6 +15,7 @@ import com.tiptech.tipqadatamodel.domain.CaPwadmin;
 import com.tiptech.tipqadatamodel.domain.ChPwadmin;
 import com.tiptech.tipqadatamodel.domain.DmPwadmin;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
+import com.tiptech.tipqadatamodel.domain.GSamplePlans;
 import com.tiptech.tipqadatamodel.domain.GtPwadmin;
 import com.tiptech.tipqadatamodel.domain.IpCriteria;
 import com.tiptech.tipqadatamodel.domain.IpPwadmin;
@@ -36,6 +37,8 @@ import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import com.tiptech.tipqaservices.dto.BusinessUnitDTO;
 import com.tiptech.tipqaservices.dto.BusinessUnitListResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveOrUpdateBusinessUnitRequestDTO;
+import java.net.InetAddress;
+import java.net.UnknownHostException;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -253,6 +256,9 @@ public class BusinessUnitService {
 //                request.getNcType().setCommentsMtsn(memoService.saveMemoHtml("NC", request.getNcType().getBusinessUnit(), request.getNcType().getCommentText(), request.getNcType().getCommentsMtsn()));
 //            }
 //            NcType savedNcType = ncTypeDAO.saveOrUpdateNcType(request.getNcType(), request.isNewNcType());
+            if (buFromDb == null) {
+                buFromDb = request.getBusinessUnitObj();
+            }
             BusinessUnitDTO buDTO = new BusinessUnitDTO();
             PropertyHelper.copyProperties(buFromDb, buDTO);
             buDTO.setReportHeaderImageFromBlob(buFromDb.getReportHeaderImage());
@@ -277,18 +283,20 @@ public class BusinessUnitService {
           businessUnit.setBusinessUnitRev(1);
             businessUnit.setRevisedBy(userInfo.getLoginId());
            this.handleInsertingSecurityGroupAndPwAdmin(businessUnit, session);
-//            this.handleInsertingMiscData(businessUnit, session);
+            this.handleSamplingDefaultData(businessUnit, session);
 //            this.handleGtCriteriaData(businessUnit, session); DDD: as discussed not needed as of now 10/19/2018
-//          Default  Defect Codes not needed DDD: as discussed not needed as of now 10/19/2018
             this.handleIpModuleDefaultData(businessUnit, session);
-            this.handleNcModuleDeafultData(businessUnit, session);
-            this.handleRiModuleDeafultData(businessUnit, session);
+            this.handleNcModuleDefaultData(businessUnit, session);
+            this.handleRiModuleDefaultData(businessUnit, session);
             this.handleSrModuleDefaultData(businessUnit, session);
             this.handleAmModuleDefaultData(businessUnit, session);
             this.handleCaModuleDefaultData(businessUnit, session);
             this.handleSnModuleDefaultData(businessUnit, session);
-//            this.handleSpcModuleDefaultData(businessUnit, session); DDD: as discussed not needed as of now 10/19/2018
-//            this.handleAgentsDefaultData(businessUnit, session); // TODO
+            if (("T".equals(businessUnit.getBuIsMasterBu())) || 
+                ("F".equals(businessUnit.getBuIsMasterBu()) && isNullorEmpty(businessUnit.getParentBu()))){
+                this.handleSpcModuleDefaultData(businessUnit, session);                
+            }
+            this.handleAgentsDefaultData(businessUnit, session); // TODO
             tx.commit();
             session.close();
         } catch (Exception e) {
@@ -301,19 +309,19 @@ public class BusinessUnitService {
     private void handleInsertingSecurityGroupAndPwAdmin(GBusinessUnit businessUnitObj, Session session) throws Exception{
         String businessUnit = businessUnitObj.getBusinessUnit();
         AcSecurityGroup secGroup = new AcSecurityGroup(0, "SUPERUSER", "Administrator's Security Group", businessUnit, "T", "T", "F", "F", "D", "D", "D", "D", "D", "D", "F",  "F",  "F",  "F",  "F", "A", "T", "F", "F", "F", "F", "F", "F", "T", "T");
-        CaPwadmin caPwadmin = null;
-        AcPwadmin acPwadmin = null;
-        ChPwadmin chPwadmin = null;
-        IpPwadmin ipPwadmin = null;
-        NcPwadmin ncPwadmin = null;
-        RiPwadmin riPwadmin = null;
-        SnPwadmin snPwadmin = null;
-        SpcPwadmin spcPwadmin = null;
-        SfePwadmin sfePwadmin = null;
-        SrPwadmin srPwadmin = null;
-        TmPwadmin tmPwadmin = null;
-        AmPwadmin amPwadmin = null;
-        DmPwadmin dmPwadmin = null;
+        CaPwadmin caPwadmin =  new CaPwadmin();
+        AcPwadmin acPwadmin = new AcPwadmin();
+        ChPwadmin chPwadmin =  new ChPwadmin();
+        IpPwadmin ipPwadmin =  new IpPwadmin();
+        NcPwadmin ncPwadmin =  new NcPwadmin();
+        RiPwadmin riPwadmin =  new RiPwadmin();
+        SnPwadmin snPwadmin =  new SnPwadmin();
+        SpcPwadmin spcPwadmin =  new SpcPwadmin();
+        SfePwadmin sfePwadmin =  new SfePwadmin();
+        SrPwadmin srPwadmin =  new SrPwadmin();
+        TmPwadmin tmPwadmin =  new TmPwadmin();
+        AmPwadmin amPwadmin =  new AmPwadmin();
+        DmPwadmin dmPwadmin =  new DmPwadmin();
         securityGroupService.setDeafultPwadmins(caPwadmin, acPwadmin, chPwadmin, ipPwadmin, ncPwadmin, riPwadmin, snPwadmin, spcPwadmin, sfePwadmin, srPwadmin, tmPwadmin, amPwadmin, dmPwadmin, "SUPERUSER", businessUnit);
         ZNextId zNextIdForGt = new ZNextId(0, "AC_GT_ACCESS", "AC_GTSN", 1, businessUnit);
         GtPwadmin gtPwadmin = new GtPwadmin(0, 1, "F", "T", "F", "F", businessUnit, "F", "F", "F", "F", "F", "F", "F", "F", "F", "F", "T", "T", "F", "F", "F", "F");
@@ -335,58 +343,29 @@ public class BusinessUnitService {
         businessUnitHelperDao.saveOrUpdateObjectInDb(gtPwadmin, session);
     }
     
-    //private void handleInsertingMiscData(GBusinessUnit businessUnitObj, Session session) throws Exception{
-        //Need to chnage Design since there is around 1000 insert happens
-//        String businessUnit = businessUnitObj.getBusinessUnit();
-//        GSamplePlans samplePlan1 = new GSamplePlans(0, "%", businessUnit, "Percentage", new Long(1), "T", "T", "T");
-//        GSamplePlans samplePlan2 = new GSamplePlans(0, "F", businessUnit, "Fixed Quantity", new Long(2), "T", "T", "T");
-//        GSamplePlans samplePlan3 = new GSamplePlans(0, "AUTO", businessUnit, "Automatic Sampling Code", new Long(3), "T", null, "T");
-//        GSamplePlans samplePlan4 = new GSamplePlans(0, "Z14", businessUnit, "ANSI/ASQC Z1.4 Sampling Procedure", new Long(4), "T", "T", "T");
-//        GSamplePlans samplePlan5 = new GSamplePlans(0, "1916", businessUnit, "MIL-STD 1916 Sampling Procedure", new Long(5), "T", "T", "T");
-//        GAqlSample aqlsample1 = new GAqlSample(0, new BigDecimal(0.01), "A", "Z14N", new Long(1250), new Long(0), "A", businessUnit, "T");
-//        GAqlSample aqlsample2 = new GAqlSample(0, new BigDecimal(0.01), "B", "Z14N", new Long(1250), new Long(0), "A", businessUnit, "T");
-//        GAqlSample aqlsample3 = new GAqlSample(0, new BigDecimal(0.01), "C", "Z14N", new Long(1250), new Long(0), "A", businessUnit, "T");
-//        GAqlSample aqlsample4 = new GAqlSample(0, null, "A", "1916-I", new Long(5), new Long(0), "A", businessUnit, "T", "A");
-//        GAqlSample aqlsample5 = new GAqlSample(0, null, "B", "1916-I", new Long(6), new Long(0), "A", businessUnit, "T", "A");
-//        GAqlSample aqlsample6 = new GAqlSample(0, null, "C", "1916-I", new Long(8), new Long(0), "A", businessUnit, "T", "A");
-//        GSampleLevels sampleLevel1 = new GSampleLevels(0, "Z14S1", "Z1.4 Special Inspection Level S1", businessUnit, "T", "Z14");
-//        GSampleLevels sampleLevel2 = new GSampleLevels(0, "Z14S2", "Z1.4 Special Inspection Level S2", businessUnit, "T", "Z14");
-//        GSampleLevels sampleLevel3 = new GSampleLevels(0, "Z14S3", "Z1.4 Special Inspection Level S3", businessUnit, "T", "Z14");
-//        GSampleLevels sampleLevel4 = new GSampleLevels(0, "1916-I", "MIL-STD_1916 VL I", businessUnit, "T", "1916");
-//        GSampleLevels sampleLevel5 = new GSampleLevels(0, "1916-II", "MIL-STD_1916 VL II", businessUnit, "T", "1916");
-//        GSampleLevels sampleLevel6 = new GSampleLevels(0, "1916-III", "MIL-STD_1916 VL III", businessUnit, "T", "1916");
-//        GSampleLetters sampleLetter1 =  new GSampleLetters(0, "Z14S1", "A", new Long(8), "A", businessUnit, "T");
-////        GSampleLetters sampleLetter2 =  new GSampleLetters(0, "Z14S1", "A", new Long(8), "A", businessUnit, "T");
-//        GSampleLetters sampleLetter3 =  new GSampleLetters(0, "Z14S1", "A", new Long(25), "A", businessUnit, "T");
-//        GSampleLetters sampleLetter4 =  new GSampleLetters(0, "1916-I", "A", new Long(2), "A", businessUnit, "T");
-//        GAutoLevel autoLevel1 = new GAutoLevel(0, "Z14R", "ANSI/ASQC Z1.4 Reduced Sample Plan", 3, "Z14R", null, null, null, businessUnit, "T", "Z1.4");
-////        GAutoLevel autoLevel2 = new GAutoLevel(0, "Z14R", "ANSI/ASQC Z1.4 Reduced Sample Plan", 3, "Z14R", null, null, null, businessUnit, "T", "Z1.4");
-//        GAutoLevel autoLevel3 = new GAutoLevel(0, "Z14T", "ANSI/ASQC Z1.4 Tightened Sample Plan", 1, "Z14T", null, null, null, businessUnit, "T", "Z1.4");
-//        GStandardDeviation stdDev1 = new GStandardDeviation
-//        businessUnitDao.saveOrUpdateObjectInDb(samplePlan1, session);
-//        businessUnitDao.saveOrUpdateObjectInDb(samplePlan2, session);
-//        businessUnitDao.saveOrUpdateObjectInDb(samplePlan3, session);
-//        businessUnitDao.saveOrUpdateObjectInDb(samplePlan4, session);
-//        businessUnitDao.saveOrUpdateObjectInDb(samplePlan5, session);
-//        businessUnitDao.saveOrUpdateObjectInDb(aqlsample1, session);
-//        businessUnitDao.saveOrUpdateObjectInDb(aqlsample2, session);
-//        businessUnitDao.saveOrUpdateObjectInDb(aqlsample3, session);
-//        businessUnitDao.saveOrUpdateObjectInDb(aqlsample4, session);
-//        businessUnitDao.saveOrUpdateObjectInDb(aqlsample5, session);
-//        businessUnitDao.saveOrUpdateObjectInDb(aqlsample6, session);
-//        businessUnitDao.saveOrUpdateObjectInDb(sampleLevel1, session);
-//        businessUnitDao.saveOrUpdateObjectInDb(sampleLevel2, session);
-//        businessUnitDao.saveOrUpdateObjectInDb(sampleLevel3, session);
-//        businessUnitDao.saveOrUpdateObjectInDb(sampleLevel4, session);
-//        businessUnitDao.saveOrUpdateObjectInDb(sampleLevel5, session);
-//        businessUnitDao.saveOrUpdateObjectInDb(sampleLevel6, session);
-//        businessUnitDao.saveOrUpdateObjectInDb(sampleLetter1, session);
-//        businessUnitDao.saveOrUpdateObjectInDb(sampleLetter3, session);
-//        businessUnitDao.saveOrUpdateObjectInDb(sampleLetter4, session);
-//        businessUnitDao.saveOrUpdateObjectInDb(autoLevel1, session);
-//        businessUnitDao.saveOrUpdateObjectInDb(autoLevel3, session);
-    //}
+    private void handleSamplingDefaultData(GBusinessUnit businessUnit, Session session) throws SQLException,Exception{
+        this.handleSamplePlanDefaultData(businessUnit, session);
+        businessUnitHelperDao.insertDefaultSampleLevels(session, businessUnit.getBusinessUnit());
+        businessUnitHelperDao.insertDefaultStandardDeviation(session, businessUnit.getBusinessUnit());
+        businessUnitHelperDao.insertDefault1916AQLSample(session, businessUnit.getBusinessUnit());
+        businessUnitHelperDao.insertDefaultZ14AQLSample(session, businessUnit.getBusinessUnit());
+        businessUnitHelperDao.insertDefaultSampleLetters(session, businessUnit.getBusinessUnit());
+        businessUnitHelperDao.insertDefaultSampleAutoLevels(session, businessUnit.getBusinessUnit());
+    }
     
+    private void handleSamplePlanDefaultData(GBusinessUnit businessUnitObj, Session session) throws Exception{
+        String businessUnit = businessUnitObj.getBusinessUnit();
+        GSamplePlans samplePlan1 = new GSamplePlans(0, "%", businessUnit, "Percentage", new Long(1), "T", "T", "T");
+        GSamplePlans samplePlan2 = new GSamplePlans(0, "F", businessUnit, "Fixed Quantity", new Long(2), "T", "T", "T");
+        GSamplePlans samplePlan3 = new GSamplePlans(0, "AUTO", businessUnit, "Automatic Sampling Code", new Long(3), "T", "F", "T");
+        GSamplePlans samplePlan4 = new GSamplePlans(0, "Z14", businessUnit, "ANSI/ASQC Z1.4 Sampling Procedure", new Long(4), "T", "T", "T");
+        GSamplePlans samplePlan5 = new GSamplePlans(0, "1916", businessUnit, "MIL-STD 1916 Sampling Procedure", new Long(5), "T", "T", "T");
+        businessUnitHelperDao.saveOrUpdateObjectInDb(samplePlan1, session);
+        businessUnitHelperDao.saveOrUpdateObjectInDb(samplePlan2, session);
+        businessUnitHelperDao.saveOrUpdateObjectInDb(samplePlan3, session);
+        businessUnitHelperDao.saveOrUpdateObjectInDb(samplePlan4, session);
+        businessUnitHelperDao.saveOrUpdateObjectInDb(samplePlan5, session);
+    }
     
 //    private void handleGtCriteriaData(GBusinessUnit businessUnitObj, Session session) throws SQLException, Exception{
 //        String businessUnit = businessUnitObj.getBusinessUnit();
@@ -402,9 +381,9 @@ public class BusinessUnitService {
         ZNextId zNextIdForIpCrit = new ZNextId(0, "IP_CRITERIA", "CRIT_SN", 1, businessUnit);
         IpCriteria ipCriteria = new IpCriteria(0, 1, "DFLT", "DFLT", "DFLT", "DFLT", new Long(1), "Default Criteria", "F", dateUtils.getCurrentDBDate(), businessUnitObj.getRevisedBy(), "%", "DFLT", "N", "T", "T", "T", new Long(1), new Long(100), new Long(0), "T", 0, businessUnit, "C", "A", 0, "A", "T", String.valueOf(1), 0, "F", new Long(0), "F", "F", new Long(0), "F", "F");
         IpType ipType = new IpType();
-        this.getDeafultIpType(ipType, businessUnit);
+        this.getDefaultIpType(ipType, businessUnit);
         IpSetup ipSetup = new IpSetup();
-        this.getDeafultIpSetup(ipSetup, businessUnit);
+        this.getDefaultIpSetup(ipSetup, businessUnit);
         businessUnitHelperDao.saveOrUpdateObjectInDb(zNextIdForIpCrit, session);
         businessUnitHelperDao.saveOrUpdateObjectInDb(ipCriteria, session);
         businessUnitHelperDao.saveOrUpdateObjectInDb(ipType, session);
@@ -412,43 +391,70 @@ public class BusinessUnitService {
         
     }
     
-    private void handleNcModuleDeafultData(GBusinessUnit businessUnitObj, Session session){
-        businessUnitHelperDao.insertDeafultNcProcessReport(session, businessUnitObj.getBusinessUnit());
+    private void handleNcModuleDefaultData(GBusinessUnit businessUnitObj, Session session){
+        businessUnitHelperDao.insertDefaultNcProcessReport(session, businessUnitObj.getBusinessUnit());
     }
     
-    private void handleRiModuleDeafultData(GBusinessUnit businessUnitObj, Session session) throws Exception{
+    private void handleRiModuleDefaultData(GBusinessUnit businessUnitObj, Session session) throws Exception{
         String businessUnit = businessUnitObj.getBusinessUnit();
         ZNextId zNextIdForRiCrit = new ZNextId(0, "RI_CRITERIA", "CRIT_SN", 1, businessUnit);
         businessUnitHelperDao.saveOrUpdateObjectInDb(zNextIdForRiCrit, session);
-        businessUnitHelperDao.insertDeafultRiCriteria(session, businessUnit, userInfo.getLoginId());
-        businessUnitHelperDao.insertDeafultRiSetup(session, businessUnit, userInfo.getLoginId());
+        businessUnitHelperDao.insertDefaultRiCriteria(session, businessUnit, userInfo.getLoginId());
+        businessUnitHelperDao.insertDefaultRiSetup(session, businessUnit, userInfo.getLoginId());
     }
     
     private void handleSrModuleDefaultData(GBusinessUnit businessUnitObj, Session session) throws Exception{
         String businessUnit = businessUnitObj.getBusinessUnit();
-        businessUnitHelperDao.insertDeafultSrSetup(session, businessUnit, userInfo.getLoginId());
+        businessUnitHelperDao.insertDefaultSrSetup(session, businessUnit, userInfo.getLoginId());
     }
     
       private void handleAmModuleDefaultData(GBusinessUnit businessUnitObj, Session session) throws SQLException{
         String businessUnit = businessUnitObj.getBusinessUnit();
-        businessUnitHelperDao.insertDeafultAmReports(session, businessUnit, userInfo.getLoginId());
+        businessUnitHelperDao.insertDefaultAmReports(session, businessUnit, userInfo.getLoginId());
       }
       
       
     private void handleCaModuleDefaultData(GBusinessUnit businessUnitObj, Session session) throws SQLException{
         String businessUnit = businessUnitObj.getBusinessUnit();
-        businessUnitHelperDao.insertDeafultCaReports(session, businessUnit, userInfo.getLoginId());
-        businessUnitHelperDao.insertDeafultCaLetters(session, businessUnit, userInfo.getLoginId());
+        businessUnitHelperDao.insertDefaultCaReports(session, businessUnit, userInfo.getLoginId());
+        businessUnitHelperDao.insertDefaultCaLetters(session, businessUnit, userInfo.getLoginId());
     }
       
      private void handleSnModuleDefaultData(GBusinessUnit businessUnitObj, Session session) throws SQLException{
         String businessUnit = businessUnitObj.getBusinessUnit();
-        businessUnitHelperDao.insertDeafultCaReports(session, businessUnit, userInfo.getLoginId());
+        businessUnitHelperDao.insertDefaultSnSetup(session, businessUnit, userInfo.getLoginId());
     }
+     
+    private void handleSpcModuleDefaultData(GBusinessUnit businessUnitObj, Session session) throws SQLException{
+        String businessUnit = businessUnitObj.getBusinessUnit();
+        businessUnitHelperDao.insertDefaultSpcMachines(session, businessUnit);
+    }   
     
-    
-    
-    private void getDeafultIpType(IpType ipType, String businessUnit) throws SQLException{
+    private void handleAgentsDefaultData(GBusinessUnit businessUnitObj, Session session) throws SQLException, UnknownHostException{
+        String businessUnit = businessUnitObj.getBusinessUnit();
+        businessUnitHelperDao.insertDefaultHostInfo(session, businessUnit);
+        String serverName = InetAddress.getLocalHost().getHostName();
+        if(serverName != null && serverName.trim().length() > 0) {
+            businessUnitHelperDao.insertAgentServer(session, serverName);
+        }
+        //TODO 10/21/2018 - need to change insertAgentServer to return the AGENT_SERVERS_PK value, this is the last parameter for each of the following calls
+//        businessUnitHelperDao.insertDefaultCronAgents(session, businessUnit, Long.MIN_VALUE);
+//        businessUnitHelperDao.insertDefaultReportAgents(session, businessUnit, Long.MIN_VALUE);
+//        businessUnitHelperDao.insertDefaultDeltekInboundAgents(session, businessUnit, Long.MIN_VALUE);
+//        businessUnitHelperDao.insertDefaultDeltekOutboundAgents(session, businessUnit, Long.MIN_VALUE);
+//        businessUnitHelperDao.insertDefaultInforInboundAgents(session, businessUnit, Long.MIN_VALUE);
+//        businessUnitHelperDao.insertDefaultInforOutboundAgents(session, businessUnit, Long.MIN_VALUE);
+//        businessUnitHelperDao.insertDefaultManugisticsValidationAgents(session, businessUnit, Long.MIN_VALUE);
+//        businessUnitHelperDao.insertDefaultManugisticsAgents(session, businessUnit, Long.MIN_VALUE);
+//        businessUnitHelperDao.insertDefaultMsDaxInboundAgents(session, businessUnit, Long.MIN_VALUE);
+//        businessUnitHelperDao.insertDefaultMsDaxOutboundAgents(session, businessUnit, Long.MIN_VALUE);
+//        businessUnitHelperDao.insertDefaultOracleInboundAgents(session, businessUnit, Long.MIN_VALUE);
+//        businessUnitHelperDao.insertDefaultOracleOutboundAgents(session, businessUnit, Long.MIN_VALUE);
+//        businessUnitHelperDao.insertDefaultSapOutboundAgents(session, businessUnit, Long.MIN_VALUE);
+//        businessUnitHelperDao.insertDefaultTipQaInboundAgents(session, businessUnit, Long.MIN_VALUE);
+    }
+        
+    private void getDefaultIpType(IpType ipType, String businessUnit) throws SQLException{
         ipType.setIpTypePk(0);
         ipType.setRequireStepOrder("F");
         ipType.setRequireStepOrderSub("F");
@@ -499,6 +505,7 @@ public class BusinessUnitService {
         ipType.setEditPn("T");
         ipType.setEditProject("T");
         ipType.setEditContract("T");
+        ipType.setContractValidate("O");
         ipType.setProgramValidate("O");
         ipType.setLocationValidate("O");
         ipType.setUseSerialFromSn("T");
@@ -568,11 +575,12 @@ public class BusinessUnitService {
         ipType.setTypeOrder(new Long(1));
         ipType.setRevisionDate(dateUtils.getCurrentDBDate());
         ipType.setRevisedBy("system");
+        ipType.setLockManProcRef("F");
         
     }
     
     
-    private void getDeafultIpSetup(IpSetup ipSetup, String businessUnit) throws SQLException{
+    private void getDefaultIpSetup(IpSetup ipSetup, String businessUnit) throws SQLException{
         ipSetup.setIpSetupPk(0);
         ipSetup.setIpsetupSn(1);
         ipSetup.setIgnorePartRev("T");
@@ -602,6 +610,7 @@ public class BusinessUnitService {
         ipSetup.setToolNumbersEntered("N");
         ipSetup.setLockoutZCritInspLevel("T");
         ipSetup.setReqNewCritReadyAppr("F");
+        ipSetup.setSkipactive("F");
     }
 
 }

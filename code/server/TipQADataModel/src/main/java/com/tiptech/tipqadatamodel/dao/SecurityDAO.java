@@ -1,4 +1,4 @@
-// LINT_TAG 2BF5177BD276FD1BDE11F49861535F8F2F3BECEC4810806EA0A6B8D63275C486
+// LINT_TAG C0FA90E5EBBED5395FCF2785791D594F3A27A6CB128575F4A94D407958170E31
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcGtAccess;
@@ -36,16 +36,15 @@ import org.hibernate.criterion.Projections;
 import org.hibernate.criterion.Restrictions;
 import org.hibernate.criterion.Subqueries;
 import org.hibernate.query.NativeQuery;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
-import javax.persistence.criteria.CriteriaBuilder;
-import javax.persistence.criteria.CriteriaQuery;
-import javax.persistence.criteria.Predicate;
-import javax.persistence.criteria.Root;
 
 @Repository(value = "SecurityDAO")
 @Transactional
 public class SecurityDAO extends BaseDAO {
+    @Autowired
+    AccessControlDAO accessControlDAO;
 
     public List<SnPwadmin> getSnPwadminList(List securityGroupList, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
@@ -767,25 +766,8 @@ public class SecurityDAO extends BaseDAO {
    }
 
     public List<String> getAllowedModules(String loginid, String businessUnit) {
-        Session session = sessionFactory.getCurrentSession();
-        CriteriaBuilder criteriaBuilder = session.getCriteriaBuilder();
-        CriteriaQuery<AcIdsBum> criteriaQuery = criteriaBuilder.createQuery(AcIdsBum.class);
-        Root<AcIdsBum> root = criteriaQuery.from(AcIdsBum.class);
-
-
-        Predicate[] predicates = new Predicate[]{
-                criteriaBuilder.equal(root.get("loginid"), loginid),
-                criteriaBuilder.equal(root.get("businessUnit"), businessUnit)
-        };
-
-        criteriaQuery.select(root).where(predicates);
-        List<AcIdsBum> acIdsBums = session.createQuery(criteriaQuery).getResultList();
-
-        if (acIdsBums.size() == 0) {
-            return new ArrayList<String>();
-        } else {
-            return getAllowedModulesFromAcIdsBum(acIdsBums.get(0));
-        }
+        AcIdsBum acIdsBum = accessControlDAO.getAcIdsBumByLoginIdAndBusinessUnit(loginid, businessUnit);
+        return getAllowedModulesFromAcIdsBum(acIdsBum);
     }
 
     private List<String> getAllowedModulesFromAcIdsBum(AcIdsBum acIdsBum) {

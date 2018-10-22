@@ -5785,3 +5785,7 @@ UPDATE_FAILED = Update failed!ENTER_VALID_PART_NUMBER = Please enter a Valid Par
 TELEPHONE_NUMBER = Telephone Number
 DUPLICATE_LOGIN_ID_RELATION = A duplicate Login ID Relation exists. Please re-enter
 LOGIN_ID_RELATION = Login ID Relation
+COUNTRY_CODE_MAINTENANCE_HEADER_LABEL = The Country Code is not Business Unit specific. All Country Codes can be used by all Business Units.
+SET_PASSWORD = Set Password
+LOGIN_ID_REACTIVATE_CONFIRM = This login id is currently inactive. Would you like to reactivate?
+SUCCESSFULLY_DONE = Successfully Done
