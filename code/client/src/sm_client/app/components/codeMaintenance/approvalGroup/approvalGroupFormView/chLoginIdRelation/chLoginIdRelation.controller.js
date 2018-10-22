@@ -1,4 +1,4 @@
-// LINT_TAG E1135DFD3953197A98D60956ABEA99AA396DCB0EDBF0AAB19D350EDA18A174DE
+// LINT_TAG F202B18EEEF59A00C3E8D01D9982B07E578F093D2F7DD4857C0F3280B0F3F8A1
 'use strict';
 import $log from 'hlog';
 import ApprovalGroupController from './../../approvalGroup.controller';
@@ -331,12 +331,6 @@ class ChLoginIdRelationController extends ApprovalGroupController {
                             container.append(self.$compile(`<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownLoginId(${options.rowIndex})"></i><i class="fa fa-ellipsis-v pull-right" ng-click="vm.openLoginIdFindForm(${options.rowIndex})"></i>`)(self.scope));
                         }
                     };
-                    col.validationRules = [
-                        {
-                            type: "required",
-                            message: self.vari[0].ENTER_VALID_LOGIN_ID
-                        },
-                    ];
                 }
             });
         };

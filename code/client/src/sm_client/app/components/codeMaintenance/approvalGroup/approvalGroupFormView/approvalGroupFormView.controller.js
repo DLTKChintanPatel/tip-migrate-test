@@ -1,4 +1,4 @@
-// LINT_TAG 3CC238358D343236D0AEBCD9930E165B655CB0F0E25E66FAE2AC210E23672C00
+// LINT_TAG FD0FB4DD76EE0132D26869A603A470BDB69C66BC2CC1676E02384E929E8492A2
 'use strict';
 import $log from 'hlog';
 import ApprovalGroupController from './../approvalGroup.controller';
@@ -57,7 +57,7 @@ class ApprovalGroupFormViewController extends ApprovalGroupController {
         } else {
             // empty record
             this.domain.deleteDisable = true;
-            if (isNew) {
+            if (this.isNew) {
                 this.screenIsViewOnly = false;
                 this.domain.createNewDisable = true;
                 
