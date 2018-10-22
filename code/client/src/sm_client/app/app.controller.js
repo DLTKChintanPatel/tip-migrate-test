@@ -2946,6 +2946,14 @@ class AppController extends ComponentController {
                                         "url": "app.codemaintenance.warehouse.warehousequery",
                                         "isVisible": this.userCanViewPage('RIfrmGWarehouse92'),
                                         "accessType": this.userData.menuAccessMap["RIfrmGWarehouse92"] ? this.userData.menuAccessMap["RIfrmGWarehouse92"].accessType : "N"
+                                    },
+                                    {
+                                        "name": lang.LOCATION,
+                                        "url": "app.codemaintenance.locationcode.locationcodequery",
+                                        "isVisible": true,
+                                        "accessType": "E"
+                                        //"isVisible": this.userCanViewPage('RIfrmGWarehouse92'),
+                                        //"accessType": this.userData.menuAccessMap["RIfrmGWarehouse92"] ? this.userData.menuAccessMap["RIfrmGWarehouse92"].accessType : "N"
                                     }
                                 ]
                             }
