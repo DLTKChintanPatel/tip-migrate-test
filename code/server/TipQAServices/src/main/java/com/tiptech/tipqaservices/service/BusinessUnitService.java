@@ -287,6 +287,7 @@ public class BusinessUnitService {
             this.handleAmModuleDefaultData(businessUnit, session);
             this.handleCaModuleDefaultData(businessUnit, session);
             this.handleSnModuleDefaultData(businessUnit, session);
+            this.handleGbiNewModuleDefaultData(businessUnit, session);
 //            this.handleSpcModuleDefaultData(businessUnit, session); DDD: as discussed not needed as of now 10/19/2018
 //            this.handleAgentsDefaultData(businessUnit, session); // TODO
             tx.commit();
@@ -445,9 +446,13 @@ public class BusinessUnitService {
         String businessUnit = businessUnitObj.getBusinessUnit();
         businessUnitHelperDao.insertDeafultCaReports(session, businessUnit, userInfo.getLoginId());
     }
+     
+    private void handleGbiNewModuleDefaultData(GBusinessUnit businessUnitObj, Session session) throws SQLException{
+        String businessUnit = businessUnitObj.getBusinessUnit();
+        businessUnitHelperDao.insertDeafultGHostInfo(session, businessUnit);
+    }
     
-    
-    
+        
     private void getDeafultIpType(IpType ipType, String businessUnit) throws SQLException{
         ipType.setIpTypePk(0);
         ipType.setRequireStepOrder("F");

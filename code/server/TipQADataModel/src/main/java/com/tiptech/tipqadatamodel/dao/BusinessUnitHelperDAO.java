@@ -974,5 +974,165 @@ public class BusinessUnitHelperDAO {
         query.executeUpdate();
     }
     
+    public void insertDeafultGHostInfo(Session session, String businessUnit) throws SQLException{
+        StringBuilder sb = new StringBuilder(2000);
+        sb.append(" INSERT INTO G_HOST_INFO (MRP_TYPE, MRP_VERSION,  \n" +
+                    "   BUSINESS_UNIT) values (:MRP_TYPE, :MRP_VERSION,  ' + ':BUSINESS_UNIT)  ");   
+
+        SQLQuery query = session.createSQLQuery(sb.toString());
+        // {** RJW TUG 5/20/07 **}
+        query.setParameter("MRP_TYPE", "INFOR");
+        query.setParameter("MRP_VERSION", "INFOR_BAAN_V");  //'BAAN 7.1c';
+        query.setParameter("BUSINESS_UNIT", businessUnit);
+        query.executeUpdate();
+        
+        //JPC 5/9/08 ATS#15378 Added ERP LN and renamed BAAN to INFOR above.
+        query.setParameter("MRP_TYPE", "INFOR");
+        query.setParameter("MRP_VERSION", "INFOR_ERP_LN_FP3");  //'ERP LN FP3';
+        query.setParameter("BUSINESS_UNIT", businessUnit);
+        query.executeUpdate();
+        
+        //JPC 12/09/08 ID#Boeing Commercial Airplanes TIPQA to INFOR ERPLN Interface Enhancement, no ID#.
+        query.setParameter("MRP_TYPE", "INFOR");
+        query.setParameter("MRP_VERSION", "INFOR_ERP_LN_FP5");  //'ERP LN FP5';
+        query.setParameter("BUSINESS_UNIT", businessUnit);
+        query.executeUpdate();
+
+        query.setParameter("MRP_TYPE", "INFOR");
+        query.setParameter("MRP_VERSION", "INFOR_ERP_LN_10_4"); //bsb 30875 1/13/16
+        query.setParameter("BUSINESS_UNIT", businessUnit);
+        query.executeUpdate();
+
+        query.setParameter("MRP_TYPE", "INFOR");
+        query.setParameter("MRP_VERSION", "INFOR_ERP_LN_10_4_DIRECT");  //bsb 30875 1/13/16
+        query.setParameter("BUSINESS_UNIT", businessUnit);
+        query.executeUpdate();
+
+        query.setParameter("MRP_TYPE", "MANUGISTICS");
+        query.setParameter("MRP_VERSION", "CC V2.2");
+        query.setParameter("BUSINESS_UNIT", businessUnit);
+        query.executeUpdate();
+
+        query.setParameter("MRP_TYPE", "MANUGISTICS");
+        query.setParameter("MRP_VERSION", "CC V5.0");
+        query.setParameter("BUSINESS_UNIT", businessUnit);
+        query.executeUpdate();
+
+        query.setParameter("MRP_TYPE", "MANUGISTICS");
+        query.setParameter("MRP_VERSION", "CC V6.X");
+        query.setParameter("BUSINESS_UNIT", businessUnit);
+        query.executeUpdate();
+
+        query.setParameter("MRP_TYPE", "MANUGISTICS");
+        query.setParameter("MRP_VERSION", "CC V7.X");
+        query.setParameter("BUSINESS_UNIT", businessUnit);
+        query.executeUpdate();
+
+        query.setParameter("MRP_TYPE", "MANUGISTICS");
+        //query.setParameter("MRP_VERSION", "MTO 7.0.X");
+        query.setParameter("MRP_VERSION", "MTO V7.X"); //14839
+        query.setParameter("BUSINESS_UNIT", businessUnit);
+        query.executeUpdate();
+
+	query.setParameter("MRP_TYPE", "CQA");
+	query.setParameter("MRP_VERSION", "V2.2");
+	query.setParameter("BUSINESS_UNIT", businessUnit);
+	query.executeUpdate();
+
+	query.setParameter("MRP_TYPE", "CQA");
+	query.setParameter("MRP_VERSION", "V5.0");
+	query.setParameter("BUSINESS_UNIT", businessUnit);
+	query.executeUpdate();
+
+	query.setParameter("MRP_TYPE", "CQA");
+	query.setParameter("MRP_VERSION", "V6.X");
+	query.setParameter("BUSINESS_UNIT", businessUnit);
+	query.executeUpdate();
+
+	query.setParameter("MRP_TYPE", "CQA");
+	query.setParameter("MRP_VERSION", "V7.X");
+	query.setParameter("BUSINESS_UNIT", businessUnit);
+	query.executeUpdate();
+
+	query.setParameter("MRP_TYPE", "TIPQA"); //12974
+	query.setParameter("MRP_VERSION", "N/A");
+	query.setParameter("BUSINESS_UNIT", businessUnit);
+	query.executeUpdate();
+	  
+	  
+        // #12506 nm 09/20/2005
+        query.setParameter("MRP_TYPE", "ORACLE");
+        query.setParameter("MRP_VERSION", "V11.0");
+        query.setParameter("BUSINESS_UNIT", businessUnit);
+        query.executeUpdate();
+
+        query.setParameter("MRP_TYPE", "ORACLE");
+        query.setParameter("MRP_VERSION", "V11.5.2");
+        query.setParameter("BUSINESS_UNIT", businessUnit);
+        query.executeUpdate();
+
+        query.setParameter("MRP_TYPE", "ORACLE");
+        query.setParameter("MRP_VERSION", "V11.5.9");
+        query.setParameter("BUSINESS_UNIT", businessUnit);
+        query.executeUpdate();
+
+        query.setParameter("MRP_TYPE", "ORACLE");
+        query.setParameter("MRP_VERSION", "R12");      //17641 - lgh
+        query.setParameter("BUSINESS_UNIT", businessUnit);
+        query.executeUpdate();
+
+        //mob 11/09/16 #33163: Added Oracle MRP ver R12.2.5
+        query.setParameter("MRP_TYPE", "ORACLE");
+        query.setParameter("MRP_VERSION", "R12.2.5");
+        query.setParameter("BUSINESS_UNIT", businessUnit);
+        query.executeUpdate();
+
+        //mob 09/25/18 #35605: Reinstate support for CP7.0x
+        query.setParameter("MRP_TYPE", "DELTEK");
+        query.setParameter("MRP_VERSION", "DELTEKV70");  //mob 09/15/14: Found missing
+        query.setParameter("BUSINESS_UNIT", businessUnit);
+        query.executeUpdate();
+
+        query.setParameter("MRP_TYPE", "DELTEK");
+        query.setParameter("MRP_VERSION", "DELTEKV71");  //mob 09/15/14 #27411: Found missing
+        query.setParameter("BUSINESS_UNIT", businessUnit);
+        query.executeUpdate();
+
+        query.setParameter("MRP_TYPE", "DELTEK");
+        query.setParameter("MRP_VERSION", "DELTEKV71142");  // lgh 11/10/17 #34387
+        query.setParameter("BUSINESS_UNIT", businessUnit);
+        query.executeUpdate();
+
+        //mob 03/28/11 #20374: Add SAP interface.
+        query.setParameter("MRP_TYPE", "SAP");
+        query.setParameter("MRP_VERSION", "SAPVECC50");  //'ECC4.7';  //mob 05/08/12 #21937
+        query.setParameter("BUSINESS_UNIT", businessUnit);
+        query.executeUpdate();
+
+        //mob 05/08/12 #21937
+        query.setParameter("MRP_TYPE", "SAP");
+        query.setParameter("MRP_VERSION", "SAPVECC60");
+        query.setParameter("BUSINESS_UNIT", businessUnit);
+        query.executeUpdate();
+
+        //mob 05/17/16 #31710
+        query.setParameter("MRP_TYPE", "SAP");
+        query.setParameter("MRP_VERSION", "SAPVECC60_EhP6");
+        query.setParameter("BUSINESS_UNIT", businessUnit);
+        query.executeUpdate();
+
+        //mob 05/17/16 #31710
+        query.setParameter("MRP_TYPE", "SAP");
+        query.setParameter("MRP_VERSION", "SAPVECC60_EhP7");
+        query.setParameter("BUSINESS_UNIT", businessUnit);
+        query.executeUpdate();
+
+        //mob 03/05/2014 #27374: Add MSDAX interface.
+        query.setParameter("MRP_TYPE", "MSDAX");
+        query.setParameter("MRP_VERSION", "MSDAXVR2");
+        query.setParameter("BUSINESS_UNIT", businessUnit);
+        query.executeUpdate();
+
+    }
     
 }
