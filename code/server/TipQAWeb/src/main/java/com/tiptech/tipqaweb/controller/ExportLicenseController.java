@@ -1,4 +1,4 @@
-// LINT_TAG 25E4EC4CD52BD1759AC8FB51BABFA8AC1FE4BEDE85C5ED90463E6A6D0354631A
+// LINT_TAG E09269FC8242F615545A378E6FCA5FE9FFDE2D510DBFB11F4B35DB9143C74D93
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -11,6 +11,8 @@ import com.tiptech.tipqaservices.dto.ExportLicenseGetRequestDTO;
 import com.tiptech.tipqaservices.dto.ExportLicenseGetResponseDTO;
 import com.tiptech.tipqaservices.dto.ExportLicenseListDTO;
 import com.tiptech.tipqaservices.dto.ExportLicenseQueryRequestDTO;
+import com.tiptech.tipqaservices.dto.ExportLicenseUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.ExportLicenseUpdateResponseDTO;
 import com.tiptech.tipqaservices.service.ExportLicenseService;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -45,15 +47,28 @@ public class ExportLicenseController {
     }
     
     @RequestMapping( value = "exportLicense/get", method = RequestMethod.PUT )
-    public @ResponseBody ExportLicenseGetResponseDTO getExportLicenseQueryResult(@RequestBody ExportLicenseGetRequestDTO req){
+    public @ResponseBody ExportLicenseGetResponseDTO getExportLicenseData(@RequestBody ExportLicenseGetRequestDTO req){
         ExportLicenseGetResponseDTO response = new ExportLicenseGetResponseDTO();
         try {
             if (req != null && req.validate()) {
-                response = exportLicenseService.getExportLicenseQueryResult( req );
+                response = exportLicenseService.getExportLicenseData( req );
             }
         } catch ( Exception e ) {
             logger.error( e.getMessage(), e );
             response = new ExportLicenseGetResponseDTO();
+            response.setMessage( "Service failed due to unexpected exception." + e.getMessage() );
+        }
+        return response;
+    }
+    
+    @RequestMapping( value = "exportLicense/update", method = RequestMethod.PUT )
+    public @ResponseBody ExportLicenseUpdateResponseDTO updateExportLicense(@RequestBody ExportLicenseUpdateRequestDTO req){
+        ExportLicenseUpdateResponseDTO response = new ExportLicenseUpdateResponseDTO();
+        try {
+            response = exportLicenseService.updateExportLicense( req );
+        } catch ( Exception e ) {
+            logger.error( e.getMessage(), e );
+            response = new ExportLicenseUpdateResponseDTO();
             response.setMessage( "Service failed due to unexpected exception." + e.getMessage() );
         }
         return response;
