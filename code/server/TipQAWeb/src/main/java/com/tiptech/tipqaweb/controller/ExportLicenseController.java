@@ -1,4 +1,4 @@
-// LINT_TAG B0E1E9AF8C6D3CC3DB8103D5AE0466F0B2EF9B5FC2986552AD8BA78F4AFEE4E2
+// LINT_TAG 25E4EC4CD52BD1759AC8FB51BABFA8AC1FE4BEDE85C5ED90463E6A6D0354631A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,6 +7,8 @@
 
 package com.tiptech.tipqaweb.controller;
 
+import com.tiptech.tipqaservices.dto.ExportLicenseGetRequestDTO;
+import com.tiptech.tipqaservices.dto.ExportLicenseGetResponseDTO;
 import com.tiptech.tipqaservices.dto.ExportLicenseListDTO;
 import com.tiptech.tipqaservices.dto.ExportLicenseQueryRequestDTO;
 import com.tiptech.tipqaservices.service.ExportLicenseService;
@@ -37,6 +39,21 @@ public class ExportLicenseController {
         } catch ( Exception e ) {
             logger.error( e.getMessage(), e );
             response = new ExportLicenseListDTO();
+            response.setMessage( "Service failed due to unexpected exception." + e.getMessage() );
+        }
+        return response;
+    }
+    
+    @RequestMapping( value = "exportLicense/get", method = RequestMethod.PUT )
+    public @ResponseBody ExportLicenseGetResponseDTO getExportLicenseQueryResult(@RequestBody ExportLicenseGetRequestDTO req){
+        ExportLicenseGetResponseDTO response = new ExportLicenseGetResponseDTO();
+        try {
+            if (req != null && req.validate()) {
+                response = exportLicenseService.getExportLicenseQueryResult( req );
+            }
+        } catch ( Exception e ) {
+            logger.error( e.getMessage(), e );
+            response = new ExportLicenseGetResponseDTO();
             response.setMessage( "Service failed due to unexpected exception." + e.getMessage() );
         }
         return response;

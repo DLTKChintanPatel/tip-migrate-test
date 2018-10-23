@@ -1,4 +1,4 @@
-// LINT_TAG E7F9B82009DA0BD208AAB3016B3D6A3C0F0773F13BD2F7F9D9FD4B108F8D3EAA
+// LINT_TAG AD78C29DE2E83A86E9D0198981788A8912BB6C483FDF5A45CA79FE600896956C
 package com.tiptech.tipqadatamodel.dao;
 
 import static com.tiptech.tipqadatamodel.dao.GApprovalGroupsDAO.logger;
@@ -13,8 +13,10 @@ import javax.persistence.criteria.CriteriaBuilder;
 import javax.persistence.criteria.CriteriaQuery;
 import javax.persistence.criteria.Predicate;
 import javax.persistence.criteria.Root;
+import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
+import org.hibernate.criterion.Restrictions;
 import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
@@ -211,5 +213,23 @@ public class ExportLicenseDAO {
         }
 
         return approvalGroupsList;
+    }
+    
+    public AcExportLicense getExportLicenseRecord ( long elsn, List<String> businessUnitList ) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria( AcExportLicense.class );
+        cr.add( Restrictions.in( "businessUnit", businessUnitList ) );
+        cr.add( Restrictions.eq( "elsn", elsn ) );
+        AcExportLicense record = (AcExportLicense) cr.uniqueResult();
+        return record;
+    }
+    
+    public List<AcExportLicenseDetail> getExportLicenseRelation( long elsn, List<String> businessUnitList ) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria( AcExportLicenseDetail.class );
+        cr.add( Restrictions.in( "businessUnit", businessUnitList ) );
+        cr.add( Restrictions.eq( "elsn", elsn ) );
+        List<AcExportLicenseDetail> record = cr.list();
+        return record;
     }
 }
