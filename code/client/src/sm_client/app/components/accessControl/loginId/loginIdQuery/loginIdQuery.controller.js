@@ -1,6 +1,7 @@
-// LINT_TAG B90F37A65DF4C2510B096E3212CD411F52DA4653406049CAB5CC9922B1338B9D
+// LINT_TAG 1D6DB806456221F2404EA5788A80DB4385A0CE77F2E19DA3AFDA7FC0BDF1B16D
 'use strict';
 import $log from 'hlog';
+import moment from 'moment';
 import LoginIdController from '../loginId.controller';
 import { openSecurityGroupFindForm } from './../../../common/securityGroupFindForm/securityGroupFindForm.controller';
 import { openDepartmentFindForm } from './../../../common/departmentFindForm/departmentFindForm.controller';
@@ -38,19 +39,6 @@ class LoginIdQueryController extends LoginIdController {
                 self.springlogout();
             }
         });
-
-        angular.element("#login-id-query-last-logged-in").daterangepicker({
-            opens: 'left',
-            autoUpdateInput: false
-        }, (start, end, label) => {
-            this.domain.loginIdQuery.lastLoggedInDateFrom = start.toDate();
-            this.domain.loginIdQuery.lastLoggedInDateTo = end.toDate();
-        });
-
-        // TODO: Shawon - 10/11/2018 - Need to identify how to remove this code
-        angular.element("#login-id-query-last-logged-in").on('apply.daterangepicker', function(ev, picker) {
-            $(this).val(picker.startDate.format('MM/DD/YYYY') + ' - ' + picker.endDate.format('MM/DD/YYYY'));
-        });
     }
 
     initializeVariables() {
@@ -63,14 +51,20 @@ class LoginIdQueryController extends LoginIdController {
 
     clear() {
         this.initializeVariables();
-
-        // TODO: Shawon - 10/11/2018 - Need to identify how to remove this code
-        angular.element("#login-id-query-last-logged-in").on('apply.daterangepicker', function(ev, picker) {
-            $(this).val('');
-        });
     }
 
     performQuery() {
+        let lastLoggedInDateTo = angular.copy(this.domain.loginIdQuery.lastLoggedInDateTo);
+        let lastLoggedInDateFrom = angular.copy(this.domain.loginIdQuery.lastLoggedInDateFrom);
+
+        if(lastLoggedInDateFrom && !lastLoggedInDateTo) {
+            lastLoggedInDateTo = lastLoggedInDateFrom;
+        } else if(!lastLoggedInDateFrom && lastLoggedInDateTo) {
+            lastLoggedInDateFrom = lastLoggedInDateTo
+        }
+
+        lastLoggedInDateTo = lastLoggedInDateTo ? moment(new Date(lastLoggedInDateTo)).add(1, 'days').subtract(1, 'second').toDate() : null;
+
         let params = {
             loginid: this.domain.loginIdQuery.loginid,
             personnelId: this.domain.loginIdQuery.personnelId,
@@ -80,8 +74,8 @@ class LoginIdQueryController extends LoginIdController {
             inspStampId: this.domain.loginIdQuery.inspStampId,
             email: this.domain.loginIdQuery.email,
             dfltBusinessUnit: this.domain.loginIdQuery.dfltBusinessUnit,
-            lastLoggedInDateFrom: this.domain.loginIdQuery.lastLoggedInDateFrom,
-            lastLoggedInDateTo: this.domain.loginIdQuery.lastLoggedInDateTo,
+            lastLoggedInDateFrom: lastLoggedInDateFrom,
+            lastLoggedInDateTo: lastLoggedInDateTo,
             failedLogins: this.domain.loginIdQuery.failedLogins,
             departmentNumber: this.domain.loginIdQuery.departmentNumber,
             supervisorId: this.domain.loginIdQuery.supervisorId,
@@ -116,6 +110,14 @@ class LoginIdQueryController extends LoginIdController {
             }
 
         })
+    }
+
+    dateChanged(dateField) {
+        if(this.domain.loginIdQuery.lastLoggedInDateFrom && this.domain.loginIdQuery.lastLoggedInDateTo && this.domain.loginIdQuery.lastLoggedInDateFrom > this.domain.loginIdQuery.lastLoggedInDateTo) {
+            this.domain.loginIdQuery[dateField] = null;
+            this.warningMessage = this.vari[0].FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE ? this.vari[0].FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE : "FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE";
+            angular.element("#loginIdQueryWarningModal").modal("show");
+        }
     }
 
     openSecurityGroupFindForm() {

@@ -12,7 +12,7 @@ exports.config = {
 			//baseUrl: 'http://localhost:3000/',
 		//Local User Environment:
 			host: 'http://localhost:8080/',
-			baseUrl: 'http://localhost:8080/TipQAWeb/sqm/',
+			baseUrl: 'http://localhost:8080/TipQAWeb/views/',
 		//Test Server(s):
 			//Oracle Business Unit:
 				// host: 'http://10.0.1.113:8080/',

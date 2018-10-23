@@ -1,9 +1,10 @@
-// LINT_TAG 14784C052838A562D451BD5071D1F671F3278635BC807B59513EAE9BE68BF9EE
+// LINT_TAG 657E536A4C4CB63372BF900B38BF7D61DC5EF9D16E15DE303D79154D1A17C4C6
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '../../grid/grid.controller';
 var parentScope = {};
+import moment from 'moment';
 
 class RecordLockFindFormController {
     constructor($stateParams, $state, $q, $scope, dataService){
@@ -13,18 +14,6 @@ class RecordLockFindFormController {
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
         this.initialize();
-        angular.element("#record-lock-date-locked").daterangepicker({
-            opens: 'center',
-            autoUpdateInput: false
-        }, (start, end, label) => {
-            this.findForm.lockDateFrom = start.toDate();
-            this.findForm.lockDateTo = end.toDate();
-        });
-
-        // TODO: Shawon - 10/11/2018 - Need to identify how to remove this code
-        angular.element("#record-lock-date-locked").on('apply.daterangepicker', function(ev, picker) {
-            $(this).val(picker.startDate.format('MM/DD/YYYY') + ' - ' + picker.endDate.format('MM/DD/YYYY'));
-        });
 
         $scope.checkBoxToggled = function (e) {
             $log.info(e);
@@ -64,12 +53,24 @@ class RecordLockFindFormController {
 
     findRecordLockList(){
         angular.element('#recordLockResult').trigger('click');
+
+        let lockDateTo = angular.copy(this.findForm.lockDateTo);
+        let lockDateFrom = angular.copy(this.findForm.lockDateFrom);
+
+        if (lockDateFrom && !lockDateTo) {
+            lockDateTo = lockDateFrom;
+        } else if (!lockDateFrom && lockDateTo) {
+            lockDateFrom = lockDateTo
+        }
+
+        lockDateTo = lockDateTo ? moment(new Date(lockDateTo)).add(1, 'days').subtract(1, 'second').toDate() : null;
+
         this.recordLockFindFormGridData = [];
         let params ={
             lockSn: this.findForm.lockSn,
             lockBy: this.findForm.lockBy,
-            lockDateFrom: this.findForm.lockDateFrom,
-            lockDateTo: this.findForm.lockDateTo,
+            lockDateFrom: lockDateFrom,
+            lockDateTo: lockDateTo,
             moduleCode: this.findForm.moduleCode,
             recordLocked: this.findForm.recordLocked == null ? null : (this.findForm.recordLocked ? 'T' : 'F'),
             lockedForOffline: this.findForm.lockedForOffline == null ? null : (this.findForm.lockedForOffline ? 'T' : 'F'),
@@ -175,12 +176,7 @@ class RecordLockFindFormController {
     }
 
     clearFields(){
-        this.findForm ={}
-
-        // TODO: Shawon - 10/11/2018 - Need to identify how to remove this code
-        angular.element("#record-lock-date-locked").on('apply.daterangepicker', function(ev, picker) {
-            $(this).val('');
-        });
+        this.findForm ={};
     }
 
     dateToFrmtDate(dateObj) {
@@ -207,6 +203,14 @@ class RecordLockFindFormController {
             return frmtDate;
         } else {
             return null;
+        }
+    }
+
+    dateChanged(dateField) {
+        if (this.findForm.lockDateFrom && this.findForm.lockDateTo && this.findForm.lockDateFrom > this.findForm.lockDateTo) {
+            this.findForm[dateField] = null;
+            this.warningMessage = this.vari[0]['FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE'] ? this.vari[0]['FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE'] : 'FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE';
+            angular.element("#recordLockFindFormWarningModal").modal("show");
         }
     }
 }

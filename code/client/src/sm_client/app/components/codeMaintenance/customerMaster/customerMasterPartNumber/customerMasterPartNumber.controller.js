@@ -1,17 +1,18 @@
-// LINT_TAG B33F9946E0AA1414864BA40424BBC824F8073775C1086A9E4B7CA76E39C95F82
+// LINT_TAG CCC36B33697680EB7756F79D9E9A8ECC96365A95B601D154BFC324D2AC216B0D
 'use strict';
 import $log from 'hlog';
 import CustomerMasterController from '../customerMaster.controller'
-import GridController from './../../../grid/grid.controller';
-import { getGridInstance } from './../../../grid/grid.controller';
+import GridController from '../../../grid/grid.controller';
+import { getGridInstance } from '../../../grid/grid.controller';
 import { openPartNumberFindForm } from '../../../common/partNumberFindForm/partNumberFindForm.controller';
 
 class CustomerMasterFormViewController extends CustomerMasterController {
-    constructor(customerMasterPartNumberService, dataService, $state, customermasterdomain, $stateParams, $q, $scope, $location, $timeout, customermasterservice) {
+    constructor(customerMasterPartNumberService, dataService, $state, customermasterdomain, $stateParams, $q, $scope, $location, $compile, $timeout, customermasterservice) {
         super(customerMasterPartNumberService, dataService, $state, customermasterdomain, $stateParams, $q, $scope)
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
+        this.$compile = $compile;
         this.fromState = $stateParams.fromState;
         this.customerMasterPartNumberService = customerMasterPartNumberService;
         this.parentScope = $scope.$parent.$parent.vm;
@@ -20,8 +21,9 @@ class CustomerMasterFormViewController extends CustomerMasterController {
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
         this.partNumberDataEdited = false;
+        this.partNumberDataObj = {};
         this.gridListContainer = 'gridListContainer';
-        this.gridListConfig = this.getListGridConfigs(this);
+        this.gridListConfig = this.getListGridConfigs();
         this.setScreenData();
         let self = this;
         $scope.$on('CUSTOMER_CHANGED', function (event, arg) {
@@ -220,7 +222,7 @@ class CustomerMasterFormViewController extends CustomerMasterController {
     getListGridConfigs() {
         var self = this;
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = self.getListGridColumns(this.vari[0]);
+        gridConfig.columns = self.getListGridColumns(self.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
@@ -309,6 +311,8 @@ class CustomerMasterFormViewController extends CustomerMasterController {
                 };
             }
         };
+
+        return gridConfig;
     }
 
     getListGridColumns(lang) {
@@ -412,7 +416,7 @@ class CustomerMasterFormViewController extends CustomerMasterController {
     }
 
     //Find Form Start
-    lookupPartNumber() {
+    lookupPartNumber(rowIndex) {
         $log.info("lookupPartNumber");
         openPartNumberFindForm(this, true)
         angular.element('#partNumberQuery').modal('show');

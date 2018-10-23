@@ -1,6 +1,7 @@
-// LINT_TAG E3CC8D9FEFB9D77DD15C9F182326B1AEDD503E2459D324419F760D4EBB232EF2
+// LINT_TAG 355B9CE479B69150A35029EA54160E872DE659DEA5EA9224717B6604F47B2442
 'use strict';
 import $log from 'hlog';
+import moment from 'moment';
 import RecordLockController from '../recordLock.controller'
 
 class RecordLockQueryController extends RecordLockController {
@@ -11,19 +12,6 @@ class RecordLockQueryController extends RecordLockController {
         this.$state = $state;
         this.recordLockQueryService = recordLockQueryService;
         this.parentScope = $scope.$parent.$parent.vm;
-
-        angular.element("#record-lock-date-locked").daterangepicker({
-            opens: 'center',
-            autoUpdateInput: false
-        }, (start, end, label) => {
-            this.domain.queryData.lockDateFrom = start.toDate();
-            this.domain.queryData.lockDateTo = end.toDate();
-        });
-
-        // TODO: Shawon - 10/11/2018 - Need to identify how to remove this code
-        angular.element("#record-lock-date-locked").on('apply.daterangepicker', function(ev, picker) {
-            $(this).val(picker.startDate.format('MM/DD/YYYY') + ' - ' + picker.endDate.format('MM/DD/YYYY'));
-        });
     }
 
     clearQuery(){
@@ -32,20 +20,27 @@ class RecordLockQueryController extends RecordLockController {
             recordLocked: true,
             includeChild: false
         };
-
-        // TODO: Shawon - 10/11/2018 - Need to identify how to remove this code
-        angular.element("#record-lock-date-locked").on('apply.daterangepicker', function(ev, picker) {
-            $(this).val('');
-        });
     }
 
     queryData(){
         $log.info( 'queryData' );
+
+        let lockDateTo = angular.copy(this.domain.queryData.lockDateTo);
+        let lockDateFrom = angular.copy(this.domain.queryData.lockDateFrom);
+
+        if(lockDateFrom && !lockDateTo) {
+            lockDateTo = lockDateFrom;
+        } else if(!lockDateFrom && lockDateTo) {
+            lockDateFrom = lockDateTo
+        }
+
+        lockDateTo = lockDateTo ? moment(new Date(lockDateTo)).add(1, 'days').subtract(1, 'second').toDate() : null;
+
         let params = {
             lockSn: this.domain.queryData.lockSn,
             lockBy: this.domain.queryData.lockBy,
-            lockDateFrom: this.domain.queryData.lockDateFrom,
-            lockDateTo: this.domain.queryData.lockDateTo,
+            lockDateFrom: lockDateFrom,
+            lockDateTo: lockDateTo,
             moduleCode: this.domain.queryData.moduleCode,
             recordLocked: this.domain.queryData.recordLocked == null ? null : (this.domain.queryData.recordLocked ? 'T' : 'F'),
             lockedForOffline: this.domain.queryData.lockedForOffline == null ? null : (this.domain.queryData.lockedForOffline ? 'T' : 'F'),
@@ -71,6 +66,14 @@ class RecordLockQueryController extends RecordLockController {
                     this.$state.go('app.codemaintenance.recordlock.recordlocklist');
                 }
             } );
+    }
+
+    dateChanged(dateField) {
+        if(this.domain.queryData.lockDateFrom  && this.domain.queryData.lockDateTo && this.domain.queryData.lockDateFrom  > this.domain.queryData.lockDateTo) {
+            this.domain.queryData[dateField] = null;
+            this.warningMessage = this.vari[0].FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE ? this.vari[0].FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE : "FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE";
+            angular.element("#recordLockQueryWarningModal").modal("show");
+        }
     }
 
 }

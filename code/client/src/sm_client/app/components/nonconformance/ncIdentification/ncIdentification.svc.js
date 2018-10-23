@@ -1,4 +1,4 @@
-// LINT_TAG FA7E1BF38E82CF3C3E10148E489E88EA96B9373DE8C19B1DB134B54121B096CD
+// LINT_TAG 79086D65B2867B517200324F0781B7C77D3DF9E1CA61DC8173F44FF24BF5FF4C
 'use strict';
 
 class ncIdentificationService {
@@ -32,6 +32,10 @@ class ncIdentificationService {
 
     getItemMasterList ( params ) {
         return this.dataService.getItemMasterList( params ).then( result => result.data );
+    }
+
+    getItemMaster(params) {
+        return this.dataService.getItemMaster(params).then(result => result.data);
     }
 
     getWoSerialNumbers ( params ) {

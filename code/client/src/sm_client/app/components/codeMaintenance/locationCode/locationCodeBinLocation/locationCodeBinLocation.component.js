@@ -1,3 +1,4 @@
+// LINT_TAG AC15019FD0E4BF5006D094540ADC3449F64C328FA9542BA3DB7306B218F83F21
 'use strict';
 
 import template from './locationCodeBinLocation.html!text';
