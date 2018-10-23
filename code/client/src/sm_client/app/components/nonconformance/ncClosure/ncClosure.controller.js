@@ -1,4 +1,4 @@
-// LINT_TAG 815E513B14C2D6FBDF8F061F99D64DA8388E406F4EED472D98EB6640BADD2300
+// LINT_TAG 5E0DAF752F1CEED63C8D6B318CC035A3C126F9CCC844009AD6B52C7181F9FCED
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -838,17 +838,19 @@ class ncClosureController extends NonconformanceController {
 
     openTaskPlanning () {
         $log.info( 'openTaskPlanning' );
-        let params = {
-            "currentLetter":    this.ncLineItem.ncLetter,
-            "fromState":        this.$state.current.name,
-            "recordIsViewOnly": this.getIsStatusViewOnly(),
-            "lineNumber":       this.ncLineItem.lineNumber
-        };
-        if (this.domain.isShopFloorNc) {
-            this.$state.go('app.shopfloorexecution.sfenonconformance.sfenctaskplan', params);
-        } else {
-            this.$state.go('app.nonconformance.nctaskplan', params);
-        }
+        this.saveData().then( () => {
+            let params = {
+                "currentLetter":    this.ncLineItem.ncLetter,
+                "fromState":        this.$state.current.name,
+                "recordIsViewOnly": this.getIsStatusViewOnly(),
+                "lineNumber":       this.ncLineItem.lineNumber
+            };
+            if (this.domain.isShopFloorNc) {
+                this.$state.go('app.shopfloorexecution.sfenonconformance.sfenctaskplan', params);
+            } else {
+                this.$state.go('app.nonconformance.nctaskplan', params);
+            }
+        });
     }
 
     getDefaultContacts () {

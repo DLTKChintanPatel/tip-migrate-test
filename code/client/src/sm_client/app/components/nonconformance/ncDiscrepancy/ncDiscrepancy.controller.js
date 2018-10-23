@@ -1,4 +1,4 @@
-// LINT_TAG 864C3E87C34AE78332109D6862D053C69E0F5A267F626638AAE60A3155365B88
+// LINT_TAG 5FFCBCBBC86BE8DE57F73E0D7AB66FC5022AE8D9ACDE2B25869FF4AA88ACD40
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -2373,28 +2373,30 @@ class ncDiscrepancyController extends NonconformanceController {
 
     deleteNcSerialCreate ( moveData ) {
         let ncSerailCreateList = [];
-        for ( var i = 0;i < moveData.length ; i++ ) {
-            let element = {
-                "ncsn":         moveData[i].ncsn,
-                "ncLetter":     moveData[i].ncLetter,
-                "businessUnit": moveData[i].businessUnit,
-                "ncTransactSn": moveData[i].ncTransactSn,
-                "quantity":     moveData[i].quantity,
+        if(moveData){
+            for ( var i = 0;i < moveData.length ; i++ ) {
+                let element = {
+                    "ncsn":         moveData[i].ncsn,
+                    "ncLetter":     moveData[i].ncLetter,
+                    "businessUnit": moveData[i].businessUnit,
+                    "ncTransactSn": moveData[i].ncTransactSn,
+                    "quantity":     moveData[i].quantity,
+                };
+                ncSerailCreateList.push( element );
+            }
+            let params = {
+                "ncSerailCreateList": ncSerailCreateList
             };
-            ncSerailCreateList.push( element );
+            this.ncDiscrepancyService.deleteNcSerialCreate( params )
+                .then( data => {
+                    if ( data.message ) {
+    
+                    } else {
+                        this.getAllocatedBasedOnLetter( true );
+                        this.moveData = [];
+                    }
+                } );
         }
-        let params = {
-            "ncSerailCreateList": ncSerailCreateList
-        };
-        this.ncDiscrepancyService.deleteNcSerialCreate( params )
-            .then( data => {
-                if ( data.message ) {
-
-                } else {
-                    this.getAllocatedBasedOnLetter( true );
-                    this.moveData = [];
-                }
-            } );
     }
 
     updateQuantityBasedOnGrid () {
