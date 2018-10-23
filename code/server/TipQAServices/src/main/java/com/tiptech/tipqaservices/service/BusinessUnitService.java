@@ -1,4 +1,4 @@
-// LINT_TAG DF66EDB6BD121439A9C83F7CAB221447401638CCCE383D0491DA93101BF9662C
+// LINT_TAG E176B82C34FABCB4D5C559D9C90F8A70885F99BE656169DFF1250B69039C88D4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -231,7 +231,13 @@ public class BusinessUnitService {
     public SaveOrUpdateBusinessUnitRequestDTO saveOrUpdateBusinessUnit(SaveOrUpdateBusinessUnitRequestDTO request)throws Exception{
         SaveOrUpdateBusinessUnitRequestDTO response = new SaveOrUpdateBusinessUnitRequestDTO();
         GBusinessUnit buFromDb = null;
-        if(request.isIsUpdating()){
+        if(request.isIsDeleting()){
+            buFromDb = businessUnitDao.getGBusinessUnit(request.getBusinessUnitObj().getBusinessUnit());
+            buFromDb.setRStatus("I");
+            buFromDb.setDateRevised(dateUtils.getCurrentDBDate());
+            businessUnitDao.saveOrUpdateObject(buFromDb);
+        }
+        else if(request.isIsUpdating()){
             buFromDb = businessUnitDao.getGBusinessUnit(request.getBusinessUnitObj().getBusinessUnit());
             BeanUtils.copyProperties(request.getBusinessUnitObj(), buFromDb,PropertyHelper.getNullPropertyNames(request.getBusinessUnitObj()));
             buFromDb.setBusinessUnitRev(buFromDb.getBusinessUnitRev() + 1);
@@ -260,7 +266,7 @@ public class BusinessUnitService {
                 this.createBusinessUnit(request.getBusinessUnitObj());
             }
         }
-        if(isNullorEmpty(response.getMessage())){
+        if(isNullorEmpty(response.getMessage()) && !request.isIsDeleting()){
             if (buFromDb == null) {
                 buFromDb = request.getBusinessUnitObj();
             }
