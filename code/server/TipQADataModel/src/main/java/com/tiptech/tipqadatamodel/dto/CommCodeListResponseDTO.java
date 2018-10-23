@@ -1,3 +1,4 @@
+// LINT_TAG 2E48849A78A57C336B2CCDEEBC2D36BE1BBFB676AA8DF59C28595CD271608A0F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -12,9 +13,8 @@ import java.util.List;
  *
  * @author jmc
  */
-public class CommCodeListResponseDTO {
-    	private List<GCommCode> commCodeList;
-        private String message;
+public class CommCodeListResponseDTO extends BaseDTO {
+    private List<GCommCode> commCodeList;
 
     public CommCodeListResponseDTO() {
     }
@@ -26,15 +26,4 @@ public class CommCodeListResponseDTO {
     public void setCommCodeList(List<GCommCode> commCodeList) {
         this.commCodeList = commCodeList;
     }
-
-    public String getMessage() {
-        return message;
-    }
-
-    public void setMessage(String message) {
-        this.message = message;
-    }
-        
-        
-
 }

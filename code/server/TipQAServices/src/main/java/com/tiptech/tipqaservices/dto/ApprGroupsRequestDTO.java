@@ -1,4 +1,4 @@
-// LINT_TAG 65785A51D1531B4B2007F9E98C6ADBA2BFD97A7EE830DCE14158CC462888591A
+// LINT_TAG C6196A769103F340777DDD675F57D4026C320DDB5F78800AA52DB059A27AF8E7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -18,7 +18,7 @@ public class ApprGroupsRequestDTO extends RequestDTO {
     private String businessUnit;
     private String groupName;
     private String forceLoginidUse;
-    private String sendReminderEMail;
+    private String sendReminderEmail;
     private String RStatus;
     
     public ApprGroupsRequestDTO() {}
@@ -55,12 +55,12 @@ public class ApprGroupsRequestDTO extends RequestDTO {
         this.forceLoginidUse = forceLoginidUse;
     }
 
-    public String getSendReminderEMail() {
-        return sendReminderEMail;
+    public String getSendReminderEmail() {
+        return sendReminderEmail;
     }
 
-    public void setSendReminderEMail(String sendReminderEMail) {
-        this.sendReminderEMail = sendReminderEMail;
+    public void setSendReminderEmail(String sendReminderEmail) {
+        this.sendReminderEmail = sendReminderEmail;
     }
 
     public String getRStatus() {

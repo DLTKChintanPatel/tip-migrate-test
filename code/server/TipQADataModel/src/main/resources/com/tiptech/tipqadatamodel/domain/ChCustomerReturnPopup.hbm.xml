@@ -5,7 +5,9 @@
   <class name="com.tiptech.tipqadatamodel.domain.ChCustomerReturnPopup" optimistic-lock="version" table="CH_CUSTOMER_RETURN_POPUP">
     <id name="chCustomerReturnPopupPk" type="long">
       <column name="CH_CUSTOMER_RETURN_POPUP_PK" precision="10" scale="0"/>
-      <generator class="assigned"/>
+      <generator class="native">
+          <param name="sequence">CH_CUSTOMER_RETURN_POPUP_SEQ</param>
+      </generator>
     </id>
     <property name="chsn" type="long">
       <column name="CHSN" not-null="true" precision="10" scale="0">

@@ -1,4 +1,4 @@
-// LINT_TAG 980DA886079B592EECEED1E43C7BD24803CD42C0043D911E09DDE63B7775588B
+// LINT_TAG C0FA90E5EBBED5395FCF2785791D594F3A27A6CB128575F4A94D407958170E31
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcGtAccess;
@@ -27,7 +27,6 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
-
 import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
@@ -37,17 +36,15 @@ import org.hibernate.criterion.Projections;
 import org.hibernate.criterion.Restrictions;
 import org.hibernate.criterion.Subqueries;
 import org.hibernate.query.NativeQuery;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
-
-import javax.persistence.criteria.CriteriaBuilder;
-import javax.persistence.criteria.CriteriaQuery;
-import javax.persistence.criteria.Predicate;
-import javax.persistence.criteria.Root;
 
 @Repository(value = "SecurityDAO")
 @Transactional
 public class SecurityDAO extends BaseDAO {
+    @Autowired
+    AccessControlDAO accessControlDAO;
 
     public List<SnPwadmin> getSnPwadminList(List securityGroupList, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
@@ -591,48 +588,7 @@ public class SecurityDAO extends BaseDAO {
         return response;
     }
 
-    public boolean saveOrUpdateObjectInDb(Object object) throws Exception {
-        Transaction tx = null;
-        boolean success = true;
-        Session session = sessionFactory.openSession();
-        try {
-            tx = session.beginTransaction();
-            tx.setTimeout(1000);
-            session.saveOrUpdate(object);
-            tx.commit();
-            session.close();
-        } catch (IllegalArgumentException e) {
-            tx.rollback();
-            session.close();
-            Exception exception = new Exception(e);
-            throw exception;
-        } finally {
-            session.close();
-        }
-        return success;
-    }
-
-    public boolean deleteObjectInDb(Object object) throws Exception {
-        Transaction tx = null;
-        boolean success = true;
-        Session session = sessionFactory.openSession();
-        try {
-            tx = session.beginTransaction();
-            tx.setTimeout(1000);
-            session.delete(object);
-            tx.commit();
-            session.close();
-        } catch (IllegalArgumentException e) {
-            tx.rollback();
-            session.close();
-            Exception exception = new Exception(e);
-            throw exception;
-        } finally {
-            session.close();
-        }
-        return success;
-    }
-
+    
     public AcSecurityGroup getSecurityGroup(String securityGroup, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(AcSecurityGroup.class);
@@ -810,25 +766,8 @@ public class SecurityDAO extends BaseDAO {
    }
 
     public List<String> getAllowedModules(String loginid, String businessUnit) {
-        Session session = sessionFactory.getCurrentSession();
-        CriteriaBuilder criteriaBuilder = session.getCriteriaBuilder();
-        CriteriaQuery<AcIdsBum> criteriaQuery = criteriaBuilder.createQuery(AcIdsBum.class);
-        Root<AcIdsBum> root = criteriaQuery.from(AcIdsBum.class);
-
-
-        Predicate[] predicates = new Predicate[]{
-                criteriaBuilder.equal(root.get("loginid"), loginid),
-                criteriaBuilder.equal(root.get("businessUnit"), businessUnit)
-        };
-
-        criteriaQuery.select(root).where(predicates);
-        List<AcIdsBum> acIdsBums = session.createQuery(criteriaQuery).getResultList();
-
-        if (acIdsBums.size() == 0) {
-            return new ArrayList<String>();
-        } else {
-            return getAllowedModulesFromAcIdsBum(acIdsBums.get(0));
-        }
+        AcIdsBum acIdsBum = accessControlDAO.getAcIdsBumByLoginIdAndBusinessUnit(loginid, businessUnit);
+        return getAllowedModulesFromAcIdsBum(acIdsBum);
     }
 
     private List<String> getAllowedModulesFromAcIdsBum(AcIdsBum acIdsBum) {

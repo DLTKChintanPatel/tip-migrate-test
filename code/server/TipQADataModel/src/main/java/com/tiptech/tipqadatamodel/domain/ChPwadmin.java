@@ -1,3 +1,4 @@
+// LINT_TAG 1EC714FE9985D634056353DA8A44068454979DF3E623D1C6A40DB9CE8468E8F3
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -32,9 +33,10 @@ public class ChPwadmin  implements java.io.Serializable {
      private String alwEditWoRev;
 
     public ChPwadmin() {
+        super();
     }
 
-    public ChPwadmin(long chPwadminPk, String securityGroup, String businessUnit, String modSpecificMotd, String alwReassign, String alwRvrsRvsOther, String alwRvrsRvsCls, String alwApprGroupAdd, String apprOverride, String allowProcWc, String allowProcWe, String allowProcWca, String allowProcWcl, String alwClearIfRvrs, String allowSubscribeOwnLogin, String allowSubscribeAllLogin, String allowDocumentCreation, String allowReassignEmailCc, String allowFracasReporting, String allowEarlyEditWclComments, String alwEditWoRev) {
+    public void update(long chPwadminPk, String securityGroup, String businessUnit, String modSpecificMotd, String alwReassign, String alwRvrsRvsOther, String alwRvrsRvsCls, String alwApprGroupAdd, String apprOverride, String allowProcWc, String allowProcWe, String allowProcWca, String allowProcWcl, String alwClearIfRvrs, String allowSubscribeOwnLogin, String allowSubscribeAllLogin, String allowDocumentCreation, String allowReassignEmailCc, String allowFracasReporting, String allowEarlyEditWclComments, String alwEditWoRev) {
        this.chPwadminPk = chPwadminPk;
        this.securityGroup = securityGroup;
        this.businessUnit = businessUnit;

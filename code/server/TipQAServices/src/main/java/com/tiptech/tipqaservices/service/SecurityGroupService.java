@@ -1,4 +1,4 @@
-// LINT_TAG 177EC211B2F585A2ECFC920424574F493D7A0569970D491A4E7B110431484D89
+// LINT_TAG 2E71AC8AF1C999067ADBEE1D1414E1C7B206AD6BB9D1E0BDBACDF61C10F91027
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -158,7 +158,7 @@ public class SecurityGroupService {
             if(StringHelper.isNullorEmpty(response.getMessage())) {
                 String[] excludedProperties = {"acSecurityGroupPk"};   
                 BeanUtils.copyProperties(securityGroupDto, securityGroup, excludedProperties);
-                success = securityDao.saveOrUpdateObjectInDb(securityGroup);
+                success = securityDao.saveOrUpdate(securityGroup);
             }
             if( success && request.isIsNewSecurityGroup()) {
                 this.createPwadminRecords(request.getSecurityGroup().getSecurityGroup(), request.getSecurityGroup().getBusinessUnit());
@@ -167,20 +167,22 @@ public class SecurityGroupService {
         return response;
     }
     
-    public void setDeafultPwadmins(CaPwadmin caPwadmin, AcPwadmin acPwadmin, ChPwadmin chPwadmin, IpPwadmin ipPwadmin, NcPwadmin ncPwadmin, RiPwadmin riPwadmin, SnPwadmin snPwadmin, SpcPwadmin spcPwadmin, SfePwadmin sfePwadmin, SrPwadmin srPwadmin, TmPwadmin tmPwadmin, AmPwadmin amPwadmin, DmPwadmin dmPwadmin, String securityGroup, String businessUnit) {
-        acPwadmin = new AcPwadmin(0, securityGroup, businessUnit, 1, "F");
-        chPwadmin = new ChPwadmin(0, securityGroup, businessUnit, "T", "T", "T", "T", "F", "F", "F", "F", "F", "F", "F", "F", "F", "T", "F", "F", "F", "F");
-        ipPwadmin = new IpPwadmin(0, securityGroup, "F", "T", "T", "T", "T", businessUnit, "F", "F", "F", "F", "F", "F", "T", "F", "T", "F", "F", "T", "F", "F");
-        ncPwadmin = new NcPwadmin(0, securityGroup, "T", "T", "T", "T", "T", "T", "T", "T", businessUnit, "T", "T", "T", "T", "T", "F", "F", "F", "F", "F", "F", "F", "T", "F", "F", "F", "F", "F", "F", "T", "T", "F", "F", "F", "F", "T", "F", "F", "2", "T", "T", "0", "F", "F", "F", "T", "F", "F", "F", "F", "T", "F", "T", "F", "F", "F");
-        riPwadmin = new RiPwadmin(0, securityGroup, "F", "T", "T", "T", "T", "T", businessUnit, "F", "T", "T", "F", "F", "F", "F", "T", "F", "T", "F", "F", "T", "F", "F", "F");
-        snPwadmin = new SnPwadmin(0, securityGroup, "F", "T", businessUnit, "F", "F", "F", "F", "F", "F", "F", "F", "F", "T", "T", "T", "T", "T", "T", "T", "T", "F", "F", "T", "F", "T", "T", "T", "F");
-        spcPwadmin = new SpcPwadmin(0, securityGroup, "F", "T", businessUnit, "F");
-        sfePwadmin = new SfePwadmin(0, securityGroup, "F", "T", businessUnit, "T", "T", "F","F", "F", "F", "F", "F");
-        srPwadmin = new SrPwadmin(0, securityGroup, "F", "T", businessUnit);
-        tmPwadmin = new TmPwadmin(0, securityGroup, "F", "T", businessUnit, 2, "F", "F", "F", "F", "F");
-        amPwadmin = new AmPwadmin(0, securityGroup, "F", "T", businessUnit, "F", "F", "F", "F", "F", "T", "F", "F", "T", "T", "F", "F", "F", "F");
-        dmPwadmin = new DmPwadmin(0, securityGroup, "T", businessUnit, "T", "T", "T", "T", "T", "T", "T", "T", "T", "F", "F", "F", "F", "F", "T", "T", "T");
-        caPwadmin = new CaPwadmin(0, securityGroup, "T", "T", "T", "T", "T", "T", "T", businessUnit, "T", "F", "T", "T", "F", "F", "T", "F", "T", "T", "F", "F", "T", "T", "T", "T", "F", "F", "F", "T", "F", "F", "F", "T", "F", "T", "T", "T");
+    public void setDeafultPwadmins(CaPwadmin caPwadmin, AcPwadmin acPwadmin, ChPwadmin chPwadmin, IpPwadmin ipPwadmin, 
+            NcPwadmin ncPwadmin, RiPwadmin riPwadmin, SnPwadmin snPwadmin, SpcPwadmin spcPwadmin, SfePwadmin sfePwadmin, 
+            SrPwadmin srPwadmin, TmPwadmin tmPwadmin, AmPwadmin amPwadmin, DmPwadmin dmPwadmin, String securityGroup, String businessUnit) {
+        acPwadmin.update(0, securityGroup, businessUnit, 1, "F");
+        chPwadmin.update(0, securityGroup, businessUnit, "T", "T", "T", "T", "F", "F", "F", "F", "F", "F", "F", "F", "F", "T", "F", "F", "F", "F");
+        ipPwadmin.update(0, securityGroup, "F", "T", "T", "T", "T", businessUnit, "F", "F", "F", "F", "F", "F", "T", "F", "T", "F", "F", "T", "F", "F");
+        ncPwadmin.update(0, securityGroup, "T", "T", "T", "T", "T", "T", "T", "T", businessUnit, "T", "T", "T", "T", "T", "F", "F", "F", "F", "F", "F", "F", "T", "F", "F", "F", "F", "F", "F", "T", "T", "F", "F", "F", "F", "T", "F", "F", "2", "T", "T", "0", "F", "F", "F", "T", "F", "F", "F", "F", "T", "F", "T", "F", "F", "F");
+        riPwadmin.update(0, securityGroup, "F", "T", "T", "T", "T", "T", businessUnit, "F", "T", "T", "F", "F", "F", "F", "T", "F", "T", "F", "F", "T", "F", "F", "F");
+        snPwadmin.update(0, securityGroup, "F", "T", businessUnit, "F", "F", "F", "F", "F", "F", "F", "F", "F", "T", "T", "T", "T", "T", "T", "T", "T", "F", "F", "T", "F", "T", "T", "T", "F");
+        spcPwadmin.update(0, securityGroup, "F", "T", businessUnit, "F");
+        sfePwadmin.update(0, securityGroup, "F", "T", businessUnit, "T", "T", "F","F", "F", "F", "F", "F");
+        srPwadmin.update(0, securityGroup, "F", "T", businessUnit);
+        tmPwadmin.update(0, securityGroup, "F", "T", businessUnit, 2, "F", "F", "F", "F", "F");
+        amPwadmin.update(0, securityGroup, "F", "T", businessUnit, "F", "F", "F", "F", "F", "T", "F", "F", "T", "T", "F", "F", "F", "F");
+        dmPwadmin.update(0, securityGroup, "T", businessUnit, "T", "T", "T", "T", "T", "T", "T", "T", "T", "F", "F", "F", "F", "F", "T", "T", "T");
+        caPwadmin.update(0, securityGroup, "T", "T", "T", "T", "T", "T", "T", businessUnit, "T", "F", "T", "T", "F", "F", "T", "F", "T", "T", "F", "F", "T", "T", "T", "T", "F", "F", "F", "T", "F", "F", "F", "T", "F", "T", "T", "T");
 
     }
     
@@ -199,19 +201,19 @@ public class SecurityGroupService {
         AmPwadmin amPwadmin = null;
         DmPwadmin dmPwadmin = null;
         this.setDeafultPwadmins(caPwadmin, acPwadmin, chPwadmin, ipPwadmin, ncPwadmin, riPwadmin, snPwadmin, spcPwadmin, sfePwadmin, srPwadmin, tmPwadmin, amPwadmin, dmPwadmin, securityGroup, businessUnit);
-        securityDao.saveOrUpdateObjectInDb(caPwadmin);
-        securityDao.saveOrUpdateObjectInDb(acPwadmin);
-        securityDao.saveOrUpdateObjectInDb(chPwadmin);
-        securityDao.saveOrUpdateObjectInDb(ipPwadmin);
-        securityDao.saveOrUpdateObjectInDb(ncPwadmin);
-        securityDao.saveOrUpdateObjectInDb(riPwadmin);
-        securityDao.saveOrUpdateObjectInDb(snPwadmin);
-        securityDao.saveOrUpdateObjectInDb(spcPwadmin);
-        securityDao.saveOrUpdateObjectInDb(sfePwadmin);
-        securityDao.saveOrUpdateObjectInDb(srPwadmin);
-        securityDao.saveOrUpdateObjectInDb(tmPwadmin);
-        securityDao.saveOrUpdateObjectInDb(amPwadmin);
-        securityDao.saveOrUpdateObjectInDb(dmPwadmin);
+        securityDao.saveOrUpdate(caPwadmin);
+        securityDao.saveOrUpdate(acPwadmin);
+        securityDao.saveOrUpdate(chPwadmin);
+        securityDao.saveOrUpdate(ipPwadmin);
+        securityDao.saveOrUpdate(ncPwadmin);
+        securityDao.saveOrUpdate(riPwadmin);
+        securityDao.saveOrUpdate(snPwadmin);
+        securityDao.saveOrUpdate(spcPwadmin);
+        securityDao.saveOrUpdate(sfePwadmin);
+        securityDao.saveOrUpdate(srPwadmin);
+        securityDao.saveOrUpdate(tmPwadmin);
+        securityDao.saveOrUpdate(amPwadmin);
+        securityDao.saveOrUpdate(dmPwadmin);
     }
     
     public ObjectListResponseDTO getAllActiveTypeList(GetActiveTypeListRequestDTO request) throws ClassNotFoundException {
@@ -256,7 +258,7 @@ public class SecurityGroupService {
                     response.setMessage("PLEASE_ENTER_VALID_APPROVAL_GROUP");
                 }
             } else {
-                securityDao.deleteObjectInDb(request.getSecGrpToApprRelList().get(i));
+                securityDao.deleteObject(request.getSecGrpToApprRelList().get(i));
             }  
             if(StringHelper.isNullorEmpty(response.getMessage())) {
                 SecGrpRelListRequestDTO listRequest = new SecGrpRelListRequestDTO();
@@ -311,7 +313,7 @@ public class SecurityGroupService {
                     response.setMessage("ENTER_VALID_NC_TYPE");
                 }
             } else {
-                securityDao.deleteObjectInDb(request.getSecGrpToNcTypeRelList().get(i));
+                securityDao.deleteObject(request.getSecGrpToNcTypeRelList().get(i));
             }  
             if(StringHelper.isNullorEmpty(response.getMessage())) {
                 SecGrpRelListRequestDTO listRequest = new SecGrpRelListRequestDTO();
@@ -360,7 +362,7 @@ public class SecurityGroupService {
                     response.setMessage("ENTER_VALID_AM_TYPE");
                 }
             } else {
-                securityDao.deleteObjectInDb(request.getSecGrpToAmTypeRelList().get(i));
+                securityDao.deleteObject(request.getSecGrpToAmTypeRelList().get(i));
             }  
             if(StringHelper.isNullorEmpty(response.getMessage())) {
                 SecGrpRelListRequestDTO listRequest = new SecGrpRelListRequestDTO();
@@ -409,7 +411,7 @@ public class SecurityGroupService {
                     response.setMessage("ENTER_VALID_CA_TYPE");
                 }
             } else {
-                securityDao.deleteObjectInDb(request.getSecGrpToCaTypeRelList().get(i));
+                securityDao.deleteObject(request.getSecGrpToCaTypeRelList().get(i));
             }  
             if(StringHelper.isNullorEmpty(response.getMessage())) {
                 SecGrpRelListRequestDTO listRequest = new SecGrpRelListRequestDTO();
@@ -457,7 +459,7 @@ public class SecurityGroupService {
                     response.setMessage("ENTER_VALID_CH_TYPE");
                 }
             } else {
-                securityDao.deleteObjectInDb(request.getSecGrpToChTypeRelList().get(i));
+                securityDao.deleteObject(request.getSecGrpToChTypeRelList().get(i));
             }  
             if(StringHelper.isNullorEmpty(response.getMessage())) {
                 SecGrpRelListRequestDTO listRequest = new SecGrpRelListRequestDTO();
@@ -505,7 +507,7 @@ public class SecurityGroupService {
                     response.setMessage("ENTER_VALID_DM_TYPE");
                 }
             } else {
-                securityDao.deleteObjectInDb(request.getSecGrpToDmTypeRelList().get(i));
+                securityDao.deleteObject(request.getSecGrpToDmTypeRelList().get(i));
             }  
             if(StringHelper.isNullorEmpty(response.getMessage())) {
                 SecGrpRelListRequestDTO listRequest = new SecGrpRelListRequestDTO();
@@ -554,7 +556,7 @@ public class SecurityGroupService {
                     response.setMessage("ENTER_VALID_SPR_TYPE");
 }
             } else {
-                securityDao.deleteObjectInDb(request.getSecGrpToSprTypeRelList().get(i));
+                securityDao.deleteObject(request.getSecGrpToSprTypeRelList().get(i));
             }  
             if(StringHelper.isNullorEmpty(response.getMessage())) {
                 SecGrpRelListRequestDTO listRequest = new SecGrpRelListRequestDTO();
@@ -603,7 +605,7 @@ public class SecurityGroupService {
                     response.setMessage("ENTER_VALID_DISP_CD");
                 }
             } else {
-                securityDao.deleteObjectInDb(request.getSecGrpToDispCdRelList().get(i));
+                securityDao.deleteObject(request.getSecGrpToDispCdRelList().get(i));
             }  
             if(StringHelper.isNullorEmpty(response.getMessage())) {
                 SecGrpRelListRequestDTO listRequest = new SecGrpRelListRequestDTO();

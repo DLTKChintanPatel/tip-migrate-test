@@ -1,0 +1,448 @@
+// LINT_TAG 99B8075DBC811945CD3DB1DAAFB8164B40EEE9FAE040F384167CF1E31256E290
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+
+package com.tiptech.tipqaservices.dto;
+
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import java.util.Date;
+
+
+public class GSetupDTO extends BaseDTO {
+    
+    private long gsetupSn;
+    private String menuHeading;
+    private String companyId;
+    private String companyName;
+    private String companyAdd1;
+    private String companyAdd2;
+    private String companyAdd3;
+    private String location;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
+    private Date revisionDate;
+    private String revisedBy;
+    private String dbType;
+    private String dbUpdateRev;
+    private Long numUsers;
+    private String usePasswds;
+    private String allwUsrChng;
+    private Long frcPasswordChg;
+    private String allwSingleLogin;
+    private long maxRecordCount;
+    private String usePwTimeout;
+    private int dfltPwValidTime;
+    private long lockLoginCount;
+    private String denyOverMaxCnt;
+    private String loginCursorLoc;
+    private String adminLoginId;
+    private String restrictAccess;
+    private String restrictAccessId;
+    private Long maxAttachmentSize;
+    private Long commentsMtsn;
+    private String commentsText;
+    private long attachmentGrp;
+    private Byte passwdMinLength;
+    private String passwdAllowAlpha;
+    private String passwdDiffAlias;
+    private Byte passwdNumToRemember;
+    private Byte passwdMinAge;
+    private Short passwdInactiveNumDays;
+    private String inactiveUserLogout;
+    private short inactiveUserTime;
+    private String inactiveUserNotify;
+    private String organizationName;
+    private String activateExportControl;
+    private Short maxLoginComputers;
+    private String overrideSsoForTi;
+    private Long clientEnabledModules;
+    
+    //For update only
+    private String loginId;
+    private boolean isClientEnabledModuleUpdating;
+    private boolean isCommentsUpdating;
+
+    public long getGsetupSn() {
+        return gsetupSn;
+    }
+
+    public void setGsetupSn(long gsetupSn) {
+        this.gsetupSn = gsetupSn;
+    }
+
+    public String getMenuHeading() {
+        return menuHeading;
+    }
+
+    public void setMenuHeading(String menuHeading) {
+        this.menuHeading = menuHeading;
+    }
+
+    public String getCompanyId() {
+        return companyId;
+    }
+
+    public void setCompanyId(String companyId) {
+        this.companyId = companyId;
+    }
+
+    public String getCompanyName() {
+        return companyName;
+    }
+
+    public void setCompanyName(String companyName) {
+        this.companyName = companyName;
+    }
+
+    public String getCompanyAdd1() {
+        return companyAdd1;
+    }
+
+    public void setCompanyAdd1(String companyAdd1) {
+        this.companyAdd1 = companyAdd1;
+    }
+
+    public String getCompanyAdd2() {
+        return companyAdd2;
+    }
+
+    public void setCompanyAdd2(String companyAdd2) {
+        this.companyAdd2 = companyAdd2;
+    }
+
+    public String getCompanyAdd3() {
+        return companyAdd3;
+    }
+
+    public void setCompanyAdd3(String companyAdd3) {
+        this.companyAdd3 = companyAdd3;
+    }
+
+    public String getLocation() {
+        return location;
+    }
+
+    public void setLocation(String location) {
+        this.location = location;
+    }
+
+    public Date getRevisionDate() {
+        return revisionDate;
+    }
+
+    public void setRevisionDate(Date revisionDate) {
+        this.revisionDate = revisionDate;
+    }
+
+    public String getRevisedBy() {
+        return revisedBy;
+    }
+
+    public void setRevisedBy(String revisedBy) {
+        this.revisedBy = revisedBy;
+    }
+
+    public String getDbType() {
+        return dbType;
+    }
+
+    public void setDbType(String dbType) {
+        this.dbType = dbType;
+    }
+
+    public String getDbUpdateRev() {
+        return dbUpdateRev;
+    }
+
+    public void setDbUpdateRev(String dbUpdateRev) {
+        this.dbUpdateRev = dbUpdateRev;
+    }
+
+    public Long getNumUsers() {
+        return numUsers;
+    }
+
+    public void setNumUsers(Long numUsers) {
+        this.numUsers = numUsers;
+    }
+
+    public String getUsePasswds() {
+        return usePasswds;
+    }
+
+    public void setUsePasswds(String usePasswds) {
+        this.usePasswds = usePasswds;
+    }
+
+    public String getAllwUsrChng() {
+        return allwUsrChng;
+    }
+
+    public void setAllwUsrChng(String allwUsrChng) {
+        this.allwUsrChng = allwUsrChng;
+    }
+
+    public Long getFrcPasswordChg() {
+        return frcPasswordChg;
+    }
+
+    public void setFrcPasswordChg(Long frcPasswordChg) {
+        this.frcPasswordChg = frcPasswordChg;
+    }
+
+    public String getAllwSingleLogin() {
+        return allwSingleLogin;
+    }
+
+    public void setAllwSingleLogin(String allwSingleLogin) {
+        this.allwSingleLogin = allwSingleLogin;
+    }
+
+    public long getMaxRecordCount() {
+        return maxRecordCount;
+    }
+
+    public void setMaxRecordCount(long maxRecordCount) {
+        this.maxRecordCount = maxRecordCount;
+    }
+
+    public String getUsePwTimeout() {
+        return usePwTimeout;
+    }
+
+    public void setUsePwTimeout(String usePwTimeout) {
+        this.usePwTimeout = usePwTimeout;
+    }
+
+    public int getDfltPwValidTime() {
+        return dfltPwValidTime;
+    }
+
+    public void setDfltPwValidTime(int dfltPwValidTime) {
+        this.dfltPwValidTime = dfltPwValidTime;
+    }
+
+    public long getLockLoginCount() {
+        return lockLoginCount;
+    }
+
+    public void setLockLoginCount(long lockLoginCount) {
+        this.lockLoginCount = lockLoginCount;
+    }
+
+    public String getDenyOverMaxCnt() {
+        return denyOverMaxCnt;
+    }
+
+    public void setDenyOverMaxCnt(String denyOverMaxCnt) {
+        this.denyOverMaxCnt = denyOverMaxCnt;
+    }
+
+    public String getLoginCursorLoc() {
+        return loginCursorLoc;
+    }
+
+    public void setLoginCursorLoc(String loginCursorLoc) {
+        this.loginCursorLoc = loginCursorLoc;
+    }
+
+    public String getAdminLoginId() {
+        return adminLoginId;
+    }
+
+    public void setAdminLoginId(String adminLoginId) {
+        this.adminLoginId = adminLoginId;
+    }
+
+    public String getRestrictAccess() {
+        return restrictAccess;
+    }
+
+    public void setRestrictAccess(String restrictAccess) {
+        this.restrictAccess = restrictAccess;
+    }
+
+    public String getRestrictAccessId() {
+        return restrictAccessId;
+    }
+
+    public void setRestrictAccessId(String restrictAccessId) {
+        this.restrictAccessId = restrictAccessId;
+    }
+
+    public Long getMaxAttachmentSize() {
+        return maxAttachmentSize;
+    }
+
+    public void setMaxAttachmentSize(Long maxAttachmentSize) {
+        this.maxAttachmentSize = maxAttachmentSize;
+    }
+
+    public Long getCommentsMtsn() {
+        return commentsMtsn;
+    }
+
+    public void setCommentsMtsn(Long commentsMtsn) {
+        this.commentsMtsn = commentsMtsn;
+    }
+
+    public long getAttachmentGrp() {
+        return attachmentGrp;
+    }
+
+    public void setAttachmentGrp(long attachmentGrp) {
+        this.attachmentGrp = attachmentGrp;
+    }
+
+    public Byte getPasswdMinLength() {
+        return passwdMinLength;
+    }
+
+    public void setPasswdMinLength(Byte passwdMinLength) {
+        this.passwdMinLength = passwdMinLength;
+    }
+
+    public String getPasswdAllowAlpha() {
+        return passwdAllowAlpha;
+    }
+
+    public void setPasswdAllowAlpha(String passwdAllowAlpha) {
+        this.passwdAllowAlpha = passwdAllowAlpha;
+    }
+
+    public String getPasswdDiffAlias() {
+        return passwdDiffAlias;
+    }
+
+    public void setPasswdDiffAlias(String passwdDiffAlias) {
+        this.passwdDiffAlias = passwdDiffAlias;
+    }
+
+    public Byte getPasswdNumToRemember() {
+        return passwdNumToRemember;
+    }
+
+    public void setPasswdNumToRemember(Byte passwdNumToRemember) {
+        this.passwdNumToRemember = passwdNumToRemember;
+    }
+
+    public Byte getPasswdMinAge() {
+        return passwdMinAge;
+    }
+
+    public void setPasswdMinAge(Byte passwdMinAge) {
+        this.passwdMinAge = passwdMinAge;
+    }
+
+    public Short getPasswdInactiveNumDays() {
+        return passwdInactiveNumDays;
+    }
+
+    public void setPasswdInactiveNumDays(Short passwdInactiveNumDays) {
+        this.passwdInactiveNumDays = passwdInactiveNumDays;
+    }
+
+    public String getInactiveUserLogout() {
+        return inactiveUserLogout;
+    }
+
+    public void setInactiveUserLogout(String inactiveUserLogout) {
+        this.inactiveUserLogout = inactiveUserLogout;
+    }
+
+    public short getInactiveUserTime() {
+        return inactiveUserTime;
+    }
+
+    public void setInactiveUserTime(short inactiveUserTime) {
+        this.inactiveUserTime = inactiveUserTime;
+    }
+
+    public String getInactiveUserNotify() {
+        return inactiveUserNotify;
+    }
+
+    public void setInactiveUserNotify(String inactiveUserNotify) {
+        this.inactiveUserNotify = inactiveUserNotify;
+    }
+
+    public String getOrganizationName() {
+        return organizationName;
+    }
+
+    public void setOrganizationName(String organizationName) {
+        this.organizationName = organizationName;
+    }
+
+    public String getActivateExportControl() {
+        return activateExportControl;
+    }
+
+    public void setActivateExportControl(String activateExportControl) {
+        this.activateExportControl = activateExportControl;
+    }
+
+    public Short getMaxLoginComputers() {
+        return maxLoginComputers;
+    }
+
+    public void setMaxLoginComputers(Short maxLoginComputers) {
+        this.maxLoginComputers = maxLoginComputers;
+    }
+
+    public String getOverrideSsoForTi() {
+        return overrideSsoForTi;
+    }
+
+    public void setOverrideSsoForTi(String overrideSsoForTi) {
+        this.overrideSsoForTi = overrideSsoForTi;
+    }
+
+    public Long getClientEnabledModules() {
+        return clientEnabledModules;
+    }
+
+    public void setClientEnabledModules(Long clientEnabledModules) {
+        this.clientEnabledModules = clientEnabledModules;
+    }
+
+    public String getCommentsText() {
+        return commentsText;
+    }
+
+    public void setCommentsText(String commentsText) {
+        this.commentsText = commentsText;
+    }
+
+    public String getLoginId() {
+        return loginId;
+    }
+
+    public void setLoginId(String loginId) {
+        this.loginId = loginId;
+    }
+
+    public boolean isIsClientEnabledModuleUpdating() {
+        return isClientEnabledModuleUpdating;
+    }
+
+    public void setIsClientEnabledModuleUpdating(boolean isClientEnabledModuleUpdating) {
+        this.isClientEnabledModuleUpdating = isClientEnabledModuleUpdating;
+    }
+
+    public boolean isIsCommentsUpdating() {
+        return isCommentsUpdating;
+    }
+
+    public void setIsCommentsUpdating(boolean isCommentsUpdating) {
+        this.isCommentsUpdating = isCommentsUpdating;
+    }
+
+}

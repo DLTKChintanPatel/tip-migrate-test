@@ -5,7 +5,9 @@
   <class name="com.tiptech.tipqadatamodel.domain.GRiskAssessmentLevel" optimistic-lock="version" table="G_RISK_ASSESSMENT_LEVEL">
     <id name="GRiskAssessmentLevelPk" type="long">
       <column name="G_RISK_ASSESSMENT_LEVEL_PK" precision="10" scale="0"/>
-      <generator class="assigned"/>
+      <generator class="native">
+          <param name="sequence">G_RISK_ASSESSMENT_LEVEL_SEQ</param>
+      </generator>
     </id>
     <property name="riskAssessmentLevel" type="string">
       <column length="20" name="RISK_ASSESSMENT_LEVEL" not-null="true"/>

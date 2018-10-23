@@ -1,3 +1,4 @@
+// LINT_TAG D95998481DFF9479BFA47E6B6397E499708760F3C4F528B6CC4EE18A9B04C09F
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -41,9 +42,10 @@ public class SnPwadmin  implements java.io.Serializable {
      private String allowConfigCreate;
 
     public SnPwadmin() {
+        super();
     }
 
-    public SnPwadmin(long snPwadminPk, String securityGroup, String modSpecificHlp, String modSpecificMotd, String businessUnit, String upperConfigDel, String lowerConfigDel, String promptUserForBom, String allowChangeTraceMethod, String allowSnUnassign, String allowConfigUpdate, String allowEditConfigEffDate, String allowEditRevDiffInConfig, String allowEditDesignRev, String allowConfigComplete, String allowDeviceApprConfig, String allowModifyKeyDataConfig, String allowModifyKeyDataBom, String allowCopyBom, String allowChangeNontraceFields, String allowCreateNewConfig, String allowRefreshPartRevision, String forcePwOnDeviceAppr, String allowLowerQaConfirm, String allowLowerConfigInsert, String allowDevhistPriorConfig, String allowSecControlData, String allowLimitOpcodeConfigs, String allowManualSnAssign, String allowConfigCreate) {
+    public void update(long snPwadminPk, String securityGroup, String modSpecificHlp, String modSpecificMotd, String businessUnit, String upperConfigDel, String lowerConfigDel, String promptUserForBom, String allowChangeTraceMethod, String allowSnUnassign, String allowConfigUpdate, String allowEditConfigEffDate, String allowEditRevDiffInConfig, String allowEditDesignRev, String allowConfigComplete, String allowDeviceApprConfig, String allowModifyKeyDataConfig, String allowModifyKeyDataBom, String allowCopyBom, String allowChangeNontraceFields, String allowCreateNewConfig, String allowRefreshPartRevision, String forcePwOnDeviceAppr, String allowLowerQaConfirm, String allowLowerConfigInsert, String allowDevhistPriorConfig, String allowSecControlData, String allowLimitOpcodeConfigs, String allowManualSnAssign, String allowConfigCreate) {
        this.snPwadminPk = snPwadminPk;
        this.securityGroup = securityGroup;
        this.modSpecificHlp = modSpecificHlp;

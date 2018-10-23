@@ -1,4 +1,4 @@
-// LINT_TAG 38ED18D8EE97860C0EE1BFCEDA43C549EF98F0DFBA6590AED351FCA22917CD7C
+// LINT_TAG 6A258272F500EB1D9DC143301B256A7727FF17955835BC2BD1AC34CAE0A10A82
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -21,6 +21,7 @@ public class LicenseResponseDTO extends BaseDTO {
     private long modSeats;
     private long psSeats;
     private long sfeSeats;
+    private long sqmSeats;
     private String siteName;
     private String location;
     private String instanceID;
@@ -368,4 +369,13 @@ public class LicenseResponseDTO extends BaseDTO {
         this.sqm = sqm;
     }
 
+    public long getSqmSeats() {
+        return sqmSeats;
+    }
+
+    public void setSqmSeats(long sqmSeats) {
+        this.sqmSeats = sqmSeats;
+    }
+
+    
 }

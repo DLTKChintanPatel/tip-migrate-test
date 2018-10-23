@@ -1,5 +1,9 @@
+// LINT_TAG D740B53670DCBD3EA7DED54C54E52F1037C5107DDB6784CBA20428255BD4AE32
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
+
+import com.fasterxml.jackson.annotation.JsonProperty;
+
 
 
 
@@ -12,8 +16,10 @@ public class GCommCode  implements java.io.Serializable {
      private long GCommCodePk;
      private String commRefNum;
      private String commDesc;
+     @JsonProperty("RStatus")
      private String RStatus;
      private String businessUnit;
+     private long opportunityCount;
 
     public GCommCode() {
     }
@@ -69,9 +75,13 @@ public class GCommCode  implements java.io.Serializable {
         this.businessUnit = businessUnit;
     }
 
+    public long getOpportunityCount() {
+        return opportunityCount;
+    }
 
-
-
+    public void setOpportunityCount(long opportunityCount) {
+        this.opportunityCount = opportunityCount;
+    }
 }
 
 

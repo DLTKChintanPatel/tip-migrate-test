@@ -1,4 +1,4 @@
-// LINT_TAG 887B290BDE3EFFFB84C00A7D2F2A2C0C758CFC8D9D35357D503364A8E6AE8E0F
+// LINT_TAG 4BE76D34E05B68B5220EED98E59F1B477164BABC86966E6C92125EFC6835C344
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -468,7 +468,7 @@ public class PurchasingDetailDAO extends BaseDAO {
             long releaseNumber, String businessUnit, long shipmentNumber) {
         StringBuilder sql = new StringBuilder(2048);
         sql.append("select SHIPMENT_NUM, SHIPMENT_QTY, SCHEDULE_DATE, ");
-        sql.append("DATE_MRP_NEEDED, DATE_ORG_PROMISED ");
+        sql.append("DATE_MRP_NEEDED, DATE_ORG_PROMISED, BUSINESS_UNIT ");
         sql.append("from RI_PO_LINE_SHIPMENT ");
         sql.append("where PO_NUMBER = :poNumber and PO_LINE = :poLine and RELEASE_NUM = :releaseNum ");
         sql.append("and BUSINESS_UNIT = :businessUnit and SHIPMENT_NUM = :shipmentNumber ");

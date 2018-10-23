@@ -1,4 +1,4 @@
-// LINT_TAG C1B6A2ACC19F86D45BAE21E916D770819868CE18958A639C93D53EEC83A5C8C7
+// LINT_TAG A52F4E7D83F8FDC6C956EB198581376F5B13E9BC1C6AC2D452AE1DC2AFEB4858
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -37,9 +37,10 @@ public class RiPwadmin  implements java.io.Serializable {
      private String allowConfigCreate;
 
     public RiPwadmin() {
+        super();
     }
 
-    public RiPwadmin(long riPwadminPk, String securityGroup, String modSpecificHlp, String modSpecificMotd, String editClosedInsp, String recordSourceInsp, String editClosedQty, String editClosedSerial, String businessUnit, String alwInspReverse, String allowRtv, String allowScrap, String editQtysOnMaint, String allowEditKeyData, String insertCriteria, String allowMassUpdateMaster, String allowAddRemoveClause, String useTemplates, String allowDestroy, String allowReprocessAutomation, String allowNcr, String allowViewEditInspections, String allowConfigUpdate, String allowCheckFaiRecComplete, String allowConfigCreate) {
+    public void update(long riPwadminPk, String securityGroup, String modSpecificHlp, String modSpecificMotd, String editClosedInsp, String recordSourceInsp, String editClosedQty, String editClosedSerial, String businessUnit, String alwInspReverse, String allowRtv, String allowScrap, String editQtysOnMaint, String allowEditKeyData, String insertCriteria, String allowMassUpdateMaster, String allowAddRemoveClause, String useTemplates, String allowDestroy, String allowReprocessAutomation, String allowNcr, String allowViewEditInspections, String allowConfigUpdate, String allowCheckFaiRecComplete, String allowConfigCreate) {
         this.riPwadminPk = riPwadminPk;
         this.securityGroup = securityGroup;
         this.modSpecificHlp = modSpecificHlp;

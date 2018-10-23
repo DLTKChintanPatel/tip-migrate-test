@@ -1,3 +1,4 @@
+// LINT_TAG ED57B466482A76EEDF9A24BB0059A9A7993AAE96F434DFAF8BF34D6751714250
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -22,9 +23,10 @@ public class TmPwadmin  implements java.io.Serializable {
      private String alwSkillValidationOverride;
 
     public TmPwadmin() {
+        super();
     }
 
-    public TmPwadmin(long tmPwadminPk, String securityGroup, String modSpecificHlp, String modSpecificMotd, String businessUnit, long personnelAccess, String editInstructorInfo, String removePersonnelFromSchedule, String editScaFields, String editReasonForAbsence, String alwSkillValidationOverride) {
+    public void update(long tmPwadminPk, String securityGroup, String modSpecificHlp, String modSpecificMotd, String businessUnit, long personnelAccess, String editInstructorInfo, String removePersonnelFromSchedule, String editScaFields, String editReasonForAbsence, String alwSkillValidationOverride) {
        this.tmPwadminPk = tmPwadminPk;
        this.securityGroup = securityGroup;
        this.modSpecificHlp = modSpecificHlp;

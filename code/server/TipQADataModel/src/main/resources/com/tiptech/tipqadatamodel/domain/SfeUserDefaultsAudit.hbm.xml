@@ -5,7 +5,9 @@
   <class name="com.tiptech.tipqadatamodel.domain.SfeUserDefaultsAudit" optimistic-lock="version" table="SFE_USER_DEFAULTS_AUDIT">
     <id name="sfeUserDefaultsAuditPk" type="long">
       <column name="SFE_USER_DEFAULTS_AUDIT_PK" precision="10" scale="0"/>
-      <generator class="assigned"/>
+      <generator class="native">
+          <param name="sequence">SFE_USER_DEFAULTS_AUDIT_SEQ</param>
+      </generator>
     </id>
     <property name="loginid" type="string">
       <column length="8" name="LOGINID" not-null="true"/>

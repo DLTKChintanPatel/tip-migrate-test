@@ -1,3 +1,4 @@
+// LINT_TAG 2D8021D815C30E20B8D778B0CA5459AD23A30F6B6B42FE1E5458DB88FE07862F
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -33,9 +34,10 @@ public class IpPwadmin  implements java.io.Serializable {
      private String allowInspectReverse;
 
     public IpPwadmin() {
+        super();                
     }
 
-    public IpPwadmin(long ipPwadminPk, String securityGroup, String modSpecificHlp, String modSpecificMotd, String editClosedInsp, String editClosedQty, String editClosedSerial, String businessUnit, String useTemplates, String insertCriteria, String allowEditKeyData, String allowOffline, String allowUnlockOffline, String allowConfigUpdate, String allowViewEditInspections, String allowEditInspectBy, String allowCompleteInspection, String allowUncheckFaiComplete, String allowCheckFaiRecComplete, String allowEditClsInspCrit, String allowConfigCreate, String allowInspectReverse) {
+    public void update(long ipPwadminPk, String securityGroup, String modSpecificHlp, String modSpecificMotd, String editClosedInsp, String editClosedQty, String editClosedSerial, String businessUnit, String useTemplates, String insertCriteria, String allowEditKeyData, String allowOffline, String allowUnlockOffline, String allowConfigUpdate, String allowViewEditInspections, String allowEditInspectBy, String allowCompleteInspection, String allowUncheckFaiComplete, String allowCheckFaiRecComplete, String allowEditClsInspCrit, String allowConfigCreate, String allowInspectReverse) {
        this.ipPwadminPk = ipPwadminPk;
        this.securityGroup = securityGroup;
        this.modSpecificHlp = modSpecificHlp;

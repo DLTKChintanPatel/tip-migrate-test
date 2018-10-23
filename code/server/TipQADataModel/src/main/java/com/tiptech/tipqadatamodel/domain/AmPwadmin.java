@@ -1,3 +1,4 @@
+// LINT_TAG F1384E9A15AD13DF159777AD431BB2A900E072EE3568B2DD1CD77868E45BC6DC
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -30,9 +31,10 @@ public class AmPwadmin  implements java.io.Serializable {
      private String allowAuditUnapprove;
 
     public AmPwadmin() {
+        super();
     }
 
-    public AmPwadmin(long amPwadminPk, String securityGroup, String modSpecificHlp, String modSpecificMotd, String businessUnit, String editCompletedAudit, String alwRvrsRvsCls, String alwRvrsRvsOther, String alwDelStatWa, String alwDelStatAll, String alwCompleteAudit, String alwAssignedToEditOnly, String insertCriteria, String alwProcessRptPrint, String alwProcessGridExport, String allowViewSupplierStatus, String allowEditSupplierStatus, String allowAuditApprove, String allowAuditUnapprove) {
+    public void update(long amPwadminPk, String securityGroup, String modSpecificHlp, String modSpecificMotd, String businessUnit, String editCompletedAudit, String alwRvrsRvsCls, String alwRvrsRvsOther, String alwDelStatWa, String alwDelStatAll, String alwCompleteAudit, String alwAssignedToEditOnly, String insertCriteria, String alwProcessRptPrint, String alwProcessGridExport, String allowViewSupplierStatus, String allowEditSupplierStatus, String allowAuditApprove, String allowAuditUnapprove) {
        this.amPwadminPk = amPwadminPk;
        this.securityGroup = securityGroup;
        this.modSpecificHlp = modSpecificHlp;

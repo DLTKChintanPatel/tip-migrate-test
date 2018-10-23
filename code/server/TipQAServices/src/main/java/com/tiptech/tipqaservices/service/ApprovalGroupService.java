@@ -1,4 +1,4 @@
-// LINT_TAG 25566249AD7F6F2655581AAF4AD0921D5A462EA1428B5EF5ECBACFE93BE7DBF7
+// LINT_TAG 8058A1E917E1B04D993367F85CA8E6FD794F1EA04739F015E2331F2DCFCB62F5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,6 +6,7 @@
  */
 package com.tiptech.tipqaservices.service;
 
+import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.GApprGroupsToLoginRelDAO;
 import com.tiptech.tipqadatamodel.dao.GApprovalGroupsDAO;
@@ -17,12 +18,15 @@ import com.tiptech.tipqadatamodel.domain.GApprGroups;
 import com.tiptech.tipqadatamodel.domain.GApprGroupsToLoginRel;
 import com.tiptech.tipqadatamodel.domain.GSecToApprGrp;
 import com.tiptech.tipqadatamodel.domain.GSetup;
+import com.tiptech.tipqadatamodel.dto.ApprGroupsOverviewDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqaservices.dto.ApprGroupsListResponseDTO;
 import com.tiptech.tipqaservices.dto.ApprGroupsLoginRelationResponseDTO;
+import com.tiptech.tipqaservices.dto.ApprGroupsOverviewResponseDTO;
 import com.tiptech.tipqaservices.dto.ApprGroupsRelUpdateRequestDTO;
-import com.tiptech.tipqaservices.dto.ApprGroupsRelationsDTO;
 import com.tiptech.tipqaservices.dto.ApprGroupsRequestDTO;
 import com.tiptech.tipqaservices.dto.ResultDTO;
 import com.tiptech.tipqaservices.dto.ValidateApprovedGrpRequestDTO;
@@ -34,13 +38,11 @@ import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import static java.util.Objects.isNull;
 import java.util.Set;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.apache.maven.shared.utils.StringUtils;
-import org.hibernate.Session;
-import org.hibernate.SessionFactory;
-import org.hibernate.Transaction;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
@@ -68,9 +70,6 @@ public class ApprovalGroupService {
     
     @Autowired
     private GSetupDAO gSetupDAO;
-
-    @Autowired
-    private SessionFactory sessionFactory;
     
     @Autowired
     private UserDAO userDAO;
@@ -80,6 +79,9 @@ public class ApprovalGroupService {
 
     @Autowired
     private UserService userService;
+    
+    @Autowired
+    private AccessControlDAO accessControlDao;
 
     
     public ValidateApprovedGrpResponseDTO validateApprovedGrp ( ValidateApprovedGrpRequestDTO req ) throws Throwable {
@@ -337,7 +339,7 @@ public class ApprovalGroupService {
             rstat = "A";
         }
 
-        List<GApprGroups> result = gApprovalGroupsDAO.getApprovalGroups(buList, req.getApprovalGroup(), req.getGroupName(), req.getForceLoginidUse(), req.getSendReminderEMail(), rstat);
+        List<GApprGroups> result = gApprovalGroupsDAO.getApprovalGroups(buList, req.getApprovalGroup(), req.getGroupName(), req.getForceLoginidUse(), req.getSendReminderEmail(), rstat);
 
         response.setGroupList(result);
 
@@ -362,28 +364,26 @@ public class ApprovalGroupService {
         List<String> buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
 
         boolean isNew = false;
-        GApprGroups group = gApprovalGroupsDAO.getGApprovalGroups(buList, req.getApprovalGroup());
-        if(group == null) {
+        GApprGroups group = gApprovalGroupsDAO.getGApprovalGroups(buList, req.getApprovalGroup(), null);
+        if (group == null) {
             group = new GApprGroups();
+            PropertyHelper.copyProperties(req, group);
             isNew = true;
+        } else {
+            group.setGroupName(req.getGroupName());
+            if(req.getForceLoginidUse() != null) {
+                group.setForceLoginidUse(req.getForceLoginidUse());
+            }
+            if(req.getSendReminderEmail() != null) {
+                group.setSendReminderEmail(req.getSendReminderEmail());
+            }
         }
 
-        if(req.getForceLoginidUse() == null && isNew) {
-            group.setForceLoginidUse("F");
-        } else if(req.getForceLoginidUse() != null) {
-            group.setForceLoginidUse(req.getForceLoginidUse());
-        }
-        if(req.getSendReminderEMail() == null && isNew) {
-            group.setSendReminderEmail("F");
-        } else if(req.getSendReminderEMail() != null) {
-            group.setSendReminderEmail(req.getSendReminderEMail());
-        }
-        if(req.getRStatus() == null && isNew) {
+        if(req.getRStatus() == null || isNew) {
             group.setRStatus("A");
         } else if(req.getRStatus() != null) {
             group.setRStatus(req.getRStatus());
         }
-        group.setGroupName(req.getGroupName());
 
         boolean res = gApprovalGroupsDAO.saveGAppGroups(group, isNew);
 
@@ -397,74 +397,106 @@ public class ApprovalGroupService {
         if(result) {}
         return response;
     }
+    
+    public String canLoginIdReceiveEmail( String moduleId, AcIds loginIdObj ) {
+        String result = "F";
+        switch(moduleId) {
+            case "AM":
+                result = loginIdObj.getReceiveAmEmail();
+                break;
+            case "CA": 
+                result = loginIdObj.getReceiveCaEmail();
+                break;
+            case "CH":
+                result = loginIdObj.getReceiveChEmail();
+                break;
+            case "DM": 
+                result = loginIdObj.getReceiveDmEmail();
+                break;
+            case "NC":
+                result = loginIdObj.getReceiveNcEmail();
+                break;
+            case "RI": 
+                result = loginIdObj.getReceiveRiEmail();
+                break;
+            case "SPR":
+                result = loginIdObj.getReceiveSprEmail();
+                break;
+            case "TM": 
+                result = loginIdObj.getReceiveTmEmail();
+                break;
+            case "GT":
+                result = loginIdObj.getReceiveGtEmail();
+                break;
+              default: 
+                break;
+        }
+        return result;
+    }
 
     public ApprGroupsLoginRelationResponseDTO updateGApprGroupsToLoginRel(ApprGroupsRelUpdateRequestDTO req) throws Throwable {
         
         ApprGroupsLoginRelationResponseDTO response = new ApprGroupsLoginRelationResponseDTO();
+        List<String> invalidLoginIds = new ArrayList<>();
 
         String modBy = userInfo.getLoginId();
-
-        Transaction tx = null;
-        try(Session session = sessionFactory.openSession()) {
-            tx = session.beginTransaction();
-            tx.setTimeout(1000);
-
-            for(ApprGroupsRelationsDTO relation : req.getRelations()) {
-                boolean isNew = false;
-                GApprGroupsToLoginRel rec = gApprGroupsToLoginRelDAO.getGApprGroupsToLoginRel(req.getApprovalGroup(), req.getBusinessUnit(), req.getAppliesToModule(), relation.getLoginid(), session);
-                if(rec == null) {
-                    rec = new GApprGroupsToLoginRel();
-                    isNew = true;
-                }
-                Date now = dateUtils.getCurrentDBDate();
-                rec.setWhoModified(modBy);
-                rec.setDateModified(now);
-                if(isNew) {
-                    rec.setAppliesToModule(req.getAppliesToModule());
-                    rec.setBusinessUnit(req.getBusinessUnit());
-                    rec.setApprovalGroup(req.getApprovalGroup());
-                    rec.setLoginid(relation.getLoginid());
-                }
-                if ( "T".equals(relation.getUseAsEscalation()) ) {
-                    // clear existing
-                    gApprGroupsToLoginRelDAO.clearUseForEscalation(req.getApprovalGroup(), req.getBusinessUnit(), req.getAppliesToModule(), session);
-                    rec.setUseAsEscalation("T");
-                } else if(relation.getUseAsEscalation() == null && isNew) {
-                    rec.setUseAsEscalation("F");
-                } else if(relation.getUseAsEscalation() != null) {
-                    rec.setUseAsEscalation(relation.getUseAsEscalation());
-                }
-                if(relation.getAppliesToApprovals() == null && isNew) {
-                    rec.setAppliesToApprovals("F");
-                } else if(relation.getAppliesToApprovals() != null) {
-                    rec.setAppliesToApprovals(relation.getAppliesToApprovals());
-                }
-                if(relation.getUseAsPrimary() == null && isNew) {
-                    rec.setUseAsPrimary("F");
-                } else if(relation.getUseAsPrimary() != null) {
-                    rec.setUseAsPrimary(relation.getUseAsPrimary());
-                }
-
-                if(isNew) {
-                    session.persist(rec);
+        Date now = dateUtils.getCurrentDBDate();
+        for (int i = 0; i < req.getRelations().size(); i++) {
+            AcIds loginIdObj = accessControlDao.getLoginId(req.getRelations().get(i).getLoginid());
+            if (!isNull(loginIdObj)) {
+                if(StringHelper.isNullorEmpty(loginIdObj.getEmail()) || "F".equals(this.canLoginIdReceiveEmail(req.getAppliesToModule(), loginIdObj))) {
+                    invalidLoginIds.add(loginIdObj.getLoginid());
+                    response.setMessage("LOGIN_ID_NOT_CONFIGURED");
                 } else {
-                    session.update(rec);
+                    GApprGroupsToLoginRel rec = req.getRelations().get(i);
+                    boolean isNew = rec.getGApprGroupsToLoginRelPk() == 0? true : false;
+                    rec.setWhoModified(modBy);
+                    rec.setDateModified(now);
+                    if(isNew) {
+                        rec.setAppliesToModule(req.getAppliesToModule());
+                        rec.setBusinessUnit(req.getBusinessUnit());
+                        rec.setApprovalGroup(req.getApprovalGroup());
+                        rec.setLoginid(rec.getLoginid());
+                    }
+                    if ( "T".equals(rec.getUseAsEscalation()) ) {
+                        // clear existing
+                        gApprGroupsToLoginRelDAO.clearUseForEscalation(req.getApprovalGroup(), req.getBusinessUnit(), req.getAppliesToModule(), rec.getLoginid());
+                        rec.setUseAsEscalation("T");
+                    } else if(StringHelper.isNullorEmpty(rec.getUseAsEscalation())) {
+                        rec.setUseAsEscalation("F");
+                    } 
+                    if(StringHelper.isNullorEmpty(rec.getAppliesToApprovals())) {
+                        rec.setAppliesToApprovals("F");
+                    }
+                    if("T".equals(rec.getUseAsPrimary())) {
+                        // clear existing
+                        gApprGroupsToLoginRelDAO.clearUseAsPrimary(req.getApprovalGroup(), req.getBusinessUnit(), req.getAppliesToModule(), rec.getLoginid());
+                        rec.setUseAsPrimary("T");
+                    } else if(StringHelper.isNullorEmpty(rec.getUseAsPrimary())) {
+                        rec.setUseAsPrimary("F");
+                    }
+                    gApprGroupsToLoginRelDAO.saveOrUpdate(rec);
                 }
+            } else {
+                response.setMessage("ENTER_VALID_LOGIN_ID");
             }
-        } catch (Throwable e) {
-            if(tx != null) {
-                tx.rollback();
-            }
-            logger.error(e.getMessage());
-            throw (e);
         }
+        if(StringHelper.isNullorEmpty(response.getMessage())) {
+            List<String> buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+            List<GApprGroupsToLoginRel> result = gApprGroupsToLoginRelDAO.getGApprGroupsToLoginRelRecords(req.getApprovalGroup(), buList);
+            response.setRelations(result);
+        } else {
+            response.setInvalidLoginIds(invalidLoginIds);
+        }
+        return response;
+    }
+    
+    public ApprGroupsOverviewResponseDTO getApprGroupsOverview(ApprGroupsRequestDTO req) throws Throwable {
+        ApprGroupsOverviewResponseDTO response = new ApprGroupsOverviewResponseDTO();
         
-        List<String> buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
-
-        List<GApprGroupsToLoginRel> result = gApprGroupsToLoginRelDAO.getGApprGroupsToLoginRelRecords(req.getApprovalGroup(), buList);
-
-        response.setRelations(result);
-
+        List<ApprGroupsOverviewDTO> res = gApprGroupsToLoginRelDAO.getApprGroupsOverview(req.getApprovalGroup(), req.getBusinessUnit());
+        response.setApprovalGroupRelOverview(res);
+        
         return response;
     }
 }
