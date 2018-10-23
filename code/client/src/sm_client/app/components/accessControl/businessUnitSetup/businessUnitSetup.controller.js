@@ -1,4 +1,4 @@
-// LINT_TAG 86999248A10F2E8B079D355FB66FF403B165AE1BF588BDD331AD596E5B192E8C
+// LINT_TAG 7629F1554B14D44039CF26205215020E7483F8B49BC6DB675743F0BCF6A068F5
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -170,13 +170,13 @@ class BusinessUnitSetupController extends ComponentController {
             //     return;
             // }
             buObjReq = this.domain.currentBuRecord
-            //buObjReq.gbusinessUnitPk = this.domain.currentBuRecord.gbusinessUnitPk? this.domain.currentBuRecord.gbusinessUnitPk : 0;
+            // buObjReq.gbusinessUnitPk = this.domain.currentBuRecord.gbusinessUnitPk? this.domain.currentBuRecord.gbusinessUnitPk : 0;
         }
         else{
             // if(!this.validateDispositionForce()){
             //     return;
             // }
-            //buObjReq.gbusinessUnitPk = this.domain.currentBuRecord.gbusinessUnitPk? this.domain.currentBuRecord.gbusinessUnitPk : 0;
+            buObjReq.gbusinessUnitPk = this.domain.currentBuRecord.gbusinessUnitPk? this.domain.currentBuRecord.gbusinessUnitPk : 0;
             buObjReq.businessUnit = this.domain.currentBuRecord.businessUnit;
             buObjReq.businessUnitRev = this.domain.currentBuRecord.businessUnitRev;
             for(var prop in this.domain.currentBuRecord){
