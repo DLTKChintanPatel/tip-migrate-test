@@ -1,3 +1,4 @@
+// LINT_TAG 373B4EDE5E3E4890227E6BDE4A20FF0EC999BB060FABADE05F17B620E0CC5297
 'use strict';
 import LocationCodeController from '../locationCode.controller'
 import { openLoginIdFindForm } from '../../../common/loginIdFindForm/loginIdFindForm.controller';
@@ -23,7 +24,19 @@ class LocationCodeFormViewController extends LocationCodeController {
         if(this.domain.recordEdited){
             this.record = {
                 businessUnit: this.userData.businessUnit,
-                opportunityCount: 1
+                appliesToAm: "F",
+                appliesToCa: "F",
+                appliesToCh: "F",
+                appliesToGt: "F",
+                appliesToIp: "F",
+                appliesToNc: "F",
+                appliesToRi: "F",
+                appliesToTm: "F",
+                appliesToDm: "F",
+                appliesToSn: "F",
+                fromHost: "F",
+                useLocToBinLocRel: "F",
+                locateCode: "",
             }
         }
 
@@ -33,23 +46,15 @@ class LocationCodeFormViewController extends LocationCodeController {
             self.record = angular.copy(self.domain.currentSelectedRecord);
         } );
         $scope.$on( 'SAVE_DATA', function ( ) {
-            // if (self.record.opportunityCount !== undefined && self.record.opportunityCount !== null) {
-            //     if (self.record.commRefNum && self.record.commRefNum != "") {
-            //         self.saveData(self.record);
-            //     } else {
-            //         self.warningMessage = self.vari[0].ENTER_COMMODITY_CODE;
-            //         self.warningMessOkClickAction = () => {
-            //             setTimeout(() => { $('#commRefNum').focus(); }, 500);
-            //         };
-            //         angular.element('#warningMesslocationCodeFormView').modal('show');
-            //     }
-            // } else {
-            //     self.warningMessage = self.vari[0].OPPORTUNITY_COUNT_MUST_BE_A_NUMBER;
-            //     self.warningMessOkClickAction = () => {
-            //         setTimeout(() => { $('#opportunityCount').focus(); }, 500);
-            //     };
-            //     angular.element('#warningMessLocationCodeFormView').modal('show');
-            // }
+            if (self.record.locateCode && self.record.locateCode != "") {
+                self.saveData(self.record);
+            } else {
+                self.warningMessage = self.vari[0].ENTER_LOCATION_CODE;
+                self.warningMessOkClickAction = () => {
+                    setTimeout(() => { $('#locateCode').focus(); }, 500);
+                };
+                angular.element('#warningMesslocationCodeFormView').modal('show');
+            } 
         } );
         $scope.$on( 'CANCEL_DATA', function ( ) {
             self.record = angular.copy(self.domain.currentSelectedRecord);
@@ -58,7 +63,19 @@ class LocationCodeFormViewController extends LocationCodeController {
             self.record = [];
             self.record = {
                 businessUnit: self.userData.businessUnit,
-                opportunityCount: 1
+                appliesToAm: "F",
+                appliesToCa: "F",
+                appliesToCh: "F",
+                appliesToGt: "F",
+                appliesToIp: "F",
+                appliesToNc: "F",
+                appliesToRi: "F",
+                appliesToTm: "F",
+                appliesToDm: "F",
+                appliesToSn: "F",
+                fromHost: "F",
+                useLocToBinLocRel: "F",
+                locateCode: "",
             }
         } );
         $scope.$on( 'DELETE_DATA', function ( ) {
