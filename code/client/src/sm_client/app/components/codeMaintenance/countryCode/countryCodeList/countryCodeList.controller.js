@@ -1,4 +1,4 @@
-// LINT_TAG 380B3BF189AE067E7283E508B442E016EE48C6CE0D55B8FE06035212622167FF
+// LINT_TAG 1CB799BEBC571E80045BBA4D3884AEF44F01F0B1705BCFD34EAB8FE5D983EA4A
 'use strict';
 import $log from 'hlog';
 import CountryCodeController from '../countryCode.controller'
@@ -8,7 +8,8 @@ import {
     getToolBarConfig,
     initGridStateStoring,
     activatePivotGrid,
-    updatePivotGridConfig
+    updatePivotGridConfig,
+    gridDoubleClick
 } from './../../../grid/grid.controller';
 
 class CountryCodeListController extends CountryCodeController {
@@ -34,7 +35,7 @@ class CountryCodeListController extends CountryCodeController {
         $scope.$on( 'LANGUAGE_READY', function () {
             self.vari = self.dataService.returnLanguage();
         } );
-        
+
         this.mapSource = new DevExpress.data.DataSource({
             store: this.domain.originalGridData.slice(),
             paginate: false
@@ -105,9 +106,14 @@ class CountryCodeListController extends CountryCodeController {
                             $log.info('My filtered datasource', items);
                             self.domain.currentCountryCodeGridResults = items;
                             if (!self.domain.firstLoad) {
-                                self.domain.currentRecordIndex = 0;
-                                self.setRecord(self.domain.currentCountryCodeGridResults[self.domain.currentRecordIndex]);
-                                self.changeSelectedRow();
+                                const newCurrentRecordIndex = items.indexOf(self.domain.currentSelectedRecord);
+                                if (newCurrentRecordIndex === -1) {
+                                    self.domain.currentRecordIndex = 0;
+                                    self.setRecord(self.domain.currentCountryCodeGridResults[self.domain.currentRecordIndex]);
+                                    self.changeSelectedRow();
+                                } else {
+                                    self.domain.currentRecordIndex = newCurrentRecordIndex;
+                                }
                             } else {
                                 self.domain.firstLoad = false;
                             }
@@ -120,14 +126,17 @@ class CountryCodeListController extends CountryCodeController {
         gridConfig.onToolbarPreparing = (e) => {
             getToolBarConfig(e, self, self.countryCodeGridContainer, self.countryCodeGridGenericName, self.gridConfigList, self.vari[0]);
         };
-        
+
         gridConfig.onRowClick = (e) => {
-            this.domain.currentSelectedRecord = e.data
-            this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
-            this.changeSelectedRow();
-            this.clearDomainFlags();
-            this.$state.go('app.codemaintenance.countrycode.countrycodeformview');
-        };
+            if (gridDoubleClick(e)) {
+                this.clearDomainFlags();
+                this.$state.go('app.codemaintenance.countrycode.countrycodeformview');
+            } else {
+                this.domain.currentSelectedRecord = e.data
+                this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
+                this.changeSelectedRow();
+            }
+        }
 
         return gridConfig;
     }

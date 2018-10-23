@@ -1,4 +1,4 @@
-// LINT_TAG E5628A72DAE31926D3C40D62229FC52CC7BE9E97C8049911DDE6700FCEC5DB2E
+// LINT_TAG CAA875619D1BF521514CC1CEA4ECD4B58309388E27963EF78F625E9E545967C5
 'use strict';
 import $log from 'hlog';
 import BusinessUnitSetupController from '../businessUnitSetup.controller';
@@ -15,12 +15,14 @@ import {
 import TreeListController from '../../../treeList/treeList.controller';
 
 const TRANSPARENT_IMAGE = "R0lGODlhAQABAPAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==";
+var inputElem = null;
 
 class BusinessUnitSetupDetailsController extends BusinessUnitSetupController {
     constructor(dataService, businessUnitSetupDomain, businessUnitSetupDetailsService, $state, $stateParams, $q, $scope, $timeout) {
         super('businessUnitSetupDetails', dataService, businessUnitSetupDomain, businessUnitSetupDetailsService, $state, $stateParams, $q, $scope, $timeout);
         super.activate();
         this.dataService = dataService;
+        this.allowedFileTypes = ["png", "jpg", "BMP", "JPEG", "GIF"];
         this.$scope = $scope;
         this.domain = businessUnitSetupDomain;
         this.businessUnitSetupDetailsService = businessUnitSetupDetailsService;
@@ -83,18 +85,19 @@ class BusinessUnitSetupDetailsController extends BusinessUnitSetupController {
         this.screenIsViewOnly = false;
         if(this.domain.currentBuRecord){
             this.homeScreenCommentsAttachSettings.attachmentGrp = this.domain.currentBuRecord.attachGrpComments
-            this.getCommentText();
             this.setScreenAcess();
+            this.setBuImage();
         }
         else{
             this.screenIsViewOnly = true;
         }
+        this.getCommentText();
         this.homeScreenCommentsAttachSettings.isViewOnly = this.screenIsViewOnly;
         // this.visibleAttachmentSettings.isViewOnly = this.screenIsViewOnly;
     }
 
     setScreenAcess(){
-        if(this.domain.accessType != "E"){
+        if(this.domain.accessType != "E" || this.domain.showBuHistory){
             this.screenIsViewOnly = true;
         }
         else{
@@ -139,6 +142,72 @@ class BusinessUnitSetupDetailsController extends BusinessUnitSetupController {
     // headerAttchmentSaveEvent(attachmentGrp){
     //     this.dataModified()
     // }
+
+    setBuImage(){
+        if(this.domain.currentBuRecord.reportHeaderImage && this.domain.currentBuRecord.reportHeaderImage != null){
+            this.buHeaderImage = this.domain.currentBuRecord.reportHeaderImage;
+        }else{
+             this.buHeaderImage = TRANSPARENT_IMAGE;
+        }
+        
+    }
+
+    removeImage(){
+        this.buHeaderImage = TRANSPARENT_IMAGE;
+        this.domain.currentBuRecord.reportHeaderImage = null;
+        this.domain.currentBuRecord.reportImageFilename = null;
+        this.dataModified();
+    }
+
+    getImage(){
+
+        if ( inputElem == null ) {
+            inputElem = document.createElement( "INPUT" );
+            inputElem.setAttribute( "type", "file" );
+            inputElem.setAttribute( "ng-model", "file" );
+            inputElem.setAttribute( "ng-change", "convertFile()" );
+            //inputElem = document.getElementById('fileSelect');
+
+            var self = this;
+            inputElem.addEventListener( 'change', function ( evt ) {
+                var selectedFiles = evt.target.files;
+                var fileRef = selectedFiles[0];
+                self.convertFile(fileRef);
+                evt.target.value = null; //JPC 3/16/16 Joe found that inserting the same attachment again does nothing.
+            }, false );
+        }
+        inputElem.click();
+
+
+    }
+
+    convertFile(file){        
+        var reader = new FileReader();
+        var self = this;
+        reader.onload = (function(evt) {
+           var binary = '';
+           var bytes = new Uint8Array(evt.target.result);
+           var len = bytes.byteLength;     
+           for (var i = 0; i < len; i++) {
+                binary += String.fromCharCode( bytes[ i ] );
+            }
+                
+            self.buHeaderImage = window.btoa( binary );
+            self.domain.currentBuRecord.reportHeaderImage = window.btoa( binary );
+            self.dataModified();
+
+        });
+        
+        let filenameSplit = file.name.split(".");
+        let fileExtention = filenameSplit[filenameSplit.length -1];
+        if(this.allowedFileTypes.indexOf(fileExtention) == -1){
+            this.$scope.$emit("SET_WARNING_MESS",this.vari[0].INVALID_FILE_TYPE);
+            angular.element('#warningMess').modal('show');
+        }else{
+            this.domain.currentBuRecord.reportImageFilename = file.name;
+            reader.readAsArrayBuffer(file);  
+        } 
+    }
 
 
 }

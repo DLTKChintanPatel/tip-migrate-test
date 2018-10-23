@@ -1,4 +1,4 @@
-// LINT_TAG 227930E27E59F9EBB0FEDE04B01BAA4B136EE57BD2B30A58960B58CC6F4D2532
+// LINT_TAG 560642F9BE411D5F30939FE175D30EE5B6ECF942765140E2DAFB5135B5BC7E5B
 'use strict';
 
 class loginIdListService {
@@ -75,7 +75,11 @@ class loginIdListService {
             {
                 alignment: 'center',
                 dataField: 'forceChangeNextLogin',
-                caption: lang.FORCE_CHANGE_NEXT_LOGIN
+                caption: lang.FORCE_CHANGE_NEXT_LOGIN,
+                calculateCellValue: function (data) {
+                    let cellvalue = data.forceChangeNextLogin ? 'T' : 'F';
+                    return cellvalue;
+                }
             },
             {
                 alignment: 'center',
@@ -100,24 +104,18 @@ class loginIdListService {
             {
                 alignment: 'center',
                 dataField: 'showPartCost',
-                caption: lang.SHOW_PART_COST,
-                dataType: 'boolean',
-                calculateCellValue: function (data) {
-                    let cellvalue = (data.showPartCost == 'T' || data.showPartCost == true)? true: false;
-                    return cellvalue;
-                },
+                caption: lang.SHOW_PART_COST
             },
             {
                 alignment: 'center',
                 dataField: 'printPartCost',
-                caption: lang.PRINT_PART_COST,
-                dataType: 'boolean',
-                calculateCellValue: function (data) {
-                    let cellvalue = (data.printPartCost == 'T' || data.printPartCost == true)? true: false;
-                    return cellvalue;
-                },
+                caption: lang.PRINT_PART_COST
+            },
+            {
+                alignment: 'center',
+                dataField: 'rstatus',
+                caption: lang.STATUS
             }
-
         ];
         return columns;
     }

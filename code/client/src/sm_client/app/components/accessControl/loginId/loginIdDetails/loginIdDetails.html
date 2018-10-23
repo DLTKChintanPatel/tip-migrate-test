@@ -241,7 +241,7 @@
                                 <label class="wrap-lablel equal-margin" ng-attr-title="{{vm.vari[0].FORCE_CHANGE_NEXT_LOGIN}}">{{vm.vari[0].FORCE_CHANGE_NEXT_LOGIN}}</label>
                             </div>
                             <div class="col-sm-4 col-md-4">
-                                <button class="btn" ng-disabled="vm.domain.isScreenReadOnly || vm.domain.isEditMode" ng-attr-title="{{vm.vari[0].MODIFY_PASSWORD}}" ng-click="vm.modifyPasswordOpen()">{{vm.vari[0].MODIFY_PASSWORD}}</button>
+                                <button class="btn" ng-disabled="vm.domain.isScreenReadOnly || vm.domain.isEditMode" ng-attr-title="{{vm.vari[0].MODIFY_PASSWORD}}" ng-click="vm.openModifyPassword()">{{vm.vari[0].MODIFY_PASSWORD}}</button>
                             </div>
                         </div>
                     </div>
@@ -268,96 +268,6 @@
             <div style="border: 1px solid #e2e0e1; padding: 10px;">
                 <label class="wrap-lablel equal-margin" ng-attr-title="{{vm.vari[0].LOGIN_ID_COMMENTS}}">{{vm.vari[0].LOGIN_ID_COMMENTS}}</label>
                 <textarea id="" class="form-control" ng-disabled="vm.domain.isScreenReadOnly" ng-change="vm.commentTextUpdated()" rows="15" ng-model="vm.domain.currentSelectedLoginIdDetail.acIdsCommentText"></textarea>
-            </div>
-        </div>
-    </div>
-</div>
-
-
-<!-- Change password Modal -->
-<div class="modal fade" id="modifyPassword" tabindex="-1" role="dialog" data-backdrop="static">
-    <div class="modal-dialog" role="document" style="margin-top: 165px;">
-        <div class="modal-content" style="height:300px;width:500px;">
-            <div class="modal-header text-center">
-                <h5 class="modal-title " ng-attr-title="{{vm.vari[0].CHANGE_PASSWORD}}">
-                    <div class="fixed-length" style="width: 270px;">{{vm.vari[0].CHANGE_PASSWORD}}</div>
-                </h5>
-            </div>
-            <div class="modal-body">
-                <div class="row">
-                    <div class="col-sm-12">
-                        <div class="col-sm-5" align="right">
-                            <label for="passWord">{{vm.vari[0].ENTER_YOUR_PASSWORD}}</label>
-                        </div>
-                        <div class="col-sm-7">
-                            <input type="password" id="passWord" ng-model="vm.modifyPassword.password" />
-                        </div>
-                        <div class="col-sm-5" align="right">
-                            <label for="loginId">{{vm.vari[0].USERNAME}}</label>
-                        </div>
-                        <div class="col-sm-7">
-                            <input type="text" id="loginId" ng-model="vm.modifyPassword.loginId" readonly />
-                        </div>
-                        <div class="col-sm-5" align="right">
-                            <label for="newPassword">{{vm.vari[0].NEW_PASSWORD}}</label>
-                        </div>
-                        <div class="col-sm-7">
-                            <input type="password" id="newPassword" ng-model="vm.modifyPassword.newpassword" />
-                        </div>
-                        <div class="col-sm-5" align="right">
-                            <label for="confirmPassword">{{vm.vari[0].CONFIRM_PASSWORD}}</label>
-                        </div>
-                        <div class="col-sm-7">
-                            <input type="password" id="confirmPassword" ng-model="vm.modifyPassword.confirmpassword" />
-                        </div>
-                        <div class="col-sm-10 text-right">
-                            <div dx-check-box="{value: false}" ng-model="vm.modifyPassword.chgPwNextLogin"></div>
-                            <label>{{vm.vari[0].FORCE_CHANGE_NEXT_LOGIN}}</label>
-                        </div>
-                    </div>
-                    <div style="margin-top:10px" align="center">
-                        <button class="btn btn-primary" type="button" ng-click="vm.changePassword()" ng-attr-title="{{vm.vari[0].SUBMIT}}">
-                            <div class="fixed-length" style="width: 60px;">{{vm.vari[0].OK}} </div>
-                        </button>
-                        <button class="btn btn-default" type="button"  data-dismiss="modal"  ng-attr-title="{{vm.vari[0].CANCEL}}">
-                            <div class="fixed-length" style="width: 60px;">{{vm.vari[0].CANCEL}} </div>
-                        </button>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
-
-<!-- Password Change Success -->
-<div class="modal fade" id="successUpdate" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
-    <div class="modal-dialog" style="margin-top: 165px;" role="document">
-        <div class="modal-content">
-            <div class="modal-body" style="font-size:16px;">
-                {{vm.vari[0].PW_CHANGE_SUCCESS}}
-                <br/>
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}">
-                    <div class="fixed-length" style="width:30px;">{{vm.vari[0].OK}}</div>
-                </button>
-            </div>
-        </div>
-    </div>
-</div>
-
-<!-- pw change failed modal -->
-<div class="modal fade" id="pwChangeFailed" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-    <div class="modal-dialog" role="document" style="margin-top: 160px;">
-        <div class="modal-content">
-            <div class="modal-body" style="white-space:pre-line;">
-                {{vm.vari[0].PW_CHANGE_FAILED}}
-                <br/> {{vm.error}}
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}">
-                    <div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK }}</div>
-                </button>
             </div>
         </div>
     </div>

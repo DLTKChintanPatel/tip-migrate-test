@@ -1,6 +1,7 @@
-// LINT_TAG 73F5C98ABDB562BB562879BEACD7D3C910106F4B6A0B497A4271F2A99E40BB27
+// LINT_TAG DF1C7D04CD35B8F0125B79A88FE753558CF87483E3287E25BF868556101A83A2
 'use strict';
 import $log from 'hlog';
+import moment from 'moment';
 import LoginIdController from '../loginId.controller';
 import { openSecurityGroupFindForm } from './../../../common/securityGroupFindForm/securityGroupFindForm.controller';
 import { openDepartmentFindForm } from './../../../common/departmentFindForm/departmentFindForm.controller';
@@ -16,7 +17,7 @@ class LoginIdQueryController extends LoginIdController {
         this.location =  $location;
         this.fromState = $stateParams.fromState;
         if(!this.$state.previousState.name.includes("app.accesscontrol.loginid")) {
-            this.domain.clear();
+            this.initializeVariables();
         }
         if ( this.userData.menuAccessMap.ACfrmLoginIdSetup318.accessType == "V" ){
             this.domain.isScreenReadOnly = true;
@@ -38,19 +39,13 @@ class LoginIdQueryController extends LoginIdController {
                 self.springlogout();
             }
         });
-
-        angular.element("#login-id-query-last-logged-in").daterangepicker({
-            opens: 'left',
-            autoUpdateInput: false
-        }, (start, end, label) => {
-            this.domain.loginIdQuery.lastLoggedInDateFrom = start.toDate();
-            this.domain.loginIdQuery.lastLoggedInDateTo = end.toDate();
-        });
     }
 
     initializeVariables() {
+        this.domain.clear();
         this.domain.loginIdQuery = {
-            activeRecords: true
+            activeRecords: true,
+            accesToBusinessUnit: this.userData.businessUnit
         };
     }
 
@@ -59,6 +54,17 @@ class LoginIdQueryController extends LoginIdController {
     }
 
     performQuery() {
+        let lastLoggedInDateTo = angular.copy(this.domain.loginIdQuery.lastLoggedInDateTo);
+        let lastLoggedInDateFrom = angular.copy(this.domain.loginIdQuery.lastLoggedInDateFrom);
+
+        if(lastLoggedInDateFrom && !lastLoggedInDateTo) {
+            lastLoggedInDateTo = lastLoggedInDateFrom;
+        } else if(!lastLoggedInDateFrom && lastLoggedInDateTo) {
+            lastLoggedInDateFrom = lastLoggedInDateTo
+        }
+
+        lastLoggedInDateTo = lastLoggedInDateTo ? moment(new Date(lastLoggedInDateTo)).add(1, 'days').subtract(1, 'second').toDate() : null;
+
         let params = {
             loginid: this.domain.loginIdQuery.loginid,
             personnelId: this.domain.loginIdQuery.personnelId,
@@ -68,8 +74,8 @@ class LoginIdQueryController extends LoginIdController {
             inspStampId: this.domain.loginIdQuery.inspStampId,
             email: this.domain.loginIdQuery.email,
             dfltBusinessUnit: this.domain.loginIdQuery.dfltBusinessUnit,
-            lastLoggedInDateFrom: this.domain.loginIdQuery.lastLoggedInDateFrom,
-            lastLoggedInDateTo: this.domain.loginIdQuery.lastLoggedInDateTo,
+            lastLoggedInDateFrom: lastLoggedInDateFrom,
+            lastLoggedInDateTo: lastLoggedInDateTo,
             failedLogins: this.domain.loginIdQuery.failedLogins,
             departmentNumber: this.domain.loginIdQuery.departmentNumber,
             supervisorId: this.domain.loginIdQuery.supervisorId,
@@ -94,12 +100,24 @@ class LoginIdQueryController extends LoginIdController {
                 } else {
                     self.domain.loginIdGridData = [];
                 }
+
+                self.domain.showingInactiveRecords = !self.domain.loginIdQuery.activeRecords;
                 self.domain.currentSelectedLoginIdRecord = {};
+                self.domain.currentSelectedLoginIdDetail = {};
+                self.clearPreserveRecords.call(self);
                 self.domain.currentRecordIndex = 0;
                 self.$state.go("app.accesscontrol.loginid.loginidlist");
             }
 
         })
+    }
+
+    dateChanged(dateField) {
+        if(this.domain.loginIdQuery.lastLoggedInDateFrom && this.domain.loginIdQuery.lastLoggedInDateTo && this.domain.loginIdQuery.lastLoggedInDateFrom > this.domain.loginIdQuery.lastLoggedInDateTo) {
+            this.domain.loginIdQuery[dateField] = null;
+            this.warningMessage = this.vari[0].FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE ? this.vari[0].FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE : "FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE";
+            angular.element("#loginIdQueryWarningModal").modal("show");
+        }
     }
 
     openSecurityGroupFindForm() {

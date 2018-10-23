@@ -1,4 +1,4 @@
-// LINT_TAG FA24029965D8CDDBB059A53AC03C8F433FBE67A527FEA354C7DE6F846CEC60D4
+// LINT_TAG F870EC57C5DACC393BDA962B1E2A2E0C3B1DE0DEFBB8CEC806CEC0AB78C15E73
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -3215,8 +3215,8 @@ class DataService {
         return this.doPut( 'saveorupdateloginid', params);
     }
 
-    deleteLoginId( params ) {
-        return this.doPut("deleteloginid", params);
+    activateOrDeleteLoginId( params ) {
+        return this.doPut("activateOrDeleteLoginId", params);
     }
 
     clearFailedLoginCount(params) {
@@ -4192,6 +4192,10 @@ class DataService {
         return this.doPut("ac/removeApprovalGroupRel", params);
     }
 
+    getApprGrpRelationOverview(params) {
+        return this.doPut("ac/getApprGrpRelationOverview", params);
+    }
+
     //Record Lock
     saveOrUpdateRecordLock(params) {
         return this.doPut("saveOrUpdateRecordLock", params);
@@ -4221,6 +4225,24 @@ class DataService {
     saveOrUpdateBusinessUnit(params){
         return this.doPut("/saveOrUpdateBusinessUnit", params);
     }
+
+    getBusinessUnitHistory(params){
+        return this.doPut("/getBusinessUnitHistory", params);
+    }
+
+    //Global product Parameters
+    getGSetup(params){
+        return this.doPut("gSetup/get", params);
+    }
+
+    updateGSetup(params) {
+        return this.doPut("gSetup/update", params);
+    }
+
+    getGSetupHist(params){
+        return this.doPut("gSetup/hist", params);
+    }
+
 
     // Warehouse
     getWarehouseQueryResult(params) {
@@ -4266,6 +4288,22 @@ class DataService {
         return this.doPut("cm/listFactoryCodes", params);
     }
 
+    saveUpdateCommodityCode( params ){
+        return this.doPut( 'cm/updateSaveCommodityCode', params );
+    }
+
+    listCommodityCodes(params) {
+        return this.doPut("cm/listCommodityCodes", params);
+    }
+
+    saveUpdateCommodityCodeLoginIdRelation(params){
+        return this.doPut('cm/updateSaveCommodityCodeLoginIdRelation', params);
+    }
+
+    listCommodityCodeLoginIdRelations(params){
+        return this.doPut('cm/listCommodityCodeLoginIdRelations', params);
+    }
+
     getCustomerSiteContactData(params) {
         return this.doPut("cm/getCustomerSiteContactData", params);
     }
@@ -4301,6 +4339,10 @@ class DataService {
 	
     getAllowedModules(params) {
         return this.doPut("getAllowedModules", params);
+    }
+
+    listClauseCodes(params) {
+        return this.doPut('cm/listClauseCodes', params);
     }
 
     static factory ( $q, $http, restService ) {

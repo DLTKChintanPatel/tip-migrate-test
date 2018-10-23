@@ -14,7 +14,8 @@
             <input type="text" ng-model="vm.domain.currentBuRecord.businessUnitRev" class="form-control" readonly>
         </div>
         <div class="col-md-2 col-sm-2">
-            <button class="btn btn-deafult">{{vm.vari[0].HISTORY}}</button>
+            <button ng-if="!vm.domain.showBuHistory" class="btn btn-deafult" ng-click="vm.getBusinessUnitHistoryList()" ng-disabled="!vm.domain.currentBuRecord || !vm.domain.currentBuRecord.gbusinessUnitPk">{{vm.vari[0].HISTORY}}</button>
+            <button ng-if="vm.domain.showBuHistory" class="btn btn-deafult" ng-click="vm.getBusinessUnitList()">{{vm.vari[0].CURRENT}}</button>
         </div>
         <div class="col-md-6">
             <div class="pull-right">
@@ -59,7 +60,7 @@
 </div>
 
 <!-- Warning Modal -->
-<div class="modal fade" id="menuItemAccessWarningModal" tabindex="-1" role="dialog" data-backdrop="static"
+<div class="modal fade" id="menuItemBuWarningModal" tabindex="-1" role="dialog" data-backdrop="static"
     aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">

@@ -10,8 +10,8 @@
                             <label style="float:right">{{vm.vari[0].BUSINESS_UNIT}}</label>
                         </div>
                         <div class="col-md-2 col-sm-6">
-                            <input type="input" class="form-control" ng-disabled="vm.screenIsViewOnly" ng-model="vm.domain.currentBuRecord.businessUnit"
-                                ng-change="vm.dataModified()" />
+                            <input ng-disabled="true" type="input" class="form-control" ng-model="vm.domain.currentBuRecord.businessUnit"
+                                ng-change="vm.dataModified()" ng-disabled="vm.screenIsViewOnly"/>
                         </div>
                         <div class="col-md-2 col-sm-6">
                             <label style="float:right">{{vm.vari[0].ADMINISTRATOR}}</label>
@@ -37,8 +37,9 @@
                             <label style="float:right">{{vm.vari[0].ISSUING_AGENCY_CODE}}</label>
                         </div>
                         <div class="col-md-8 col-sm-6">
-                            <select ng-model="vm.domain.currentBuRecord.issuingAgencyCode" class="form-control"
-                                ng-options="temp.id as temp.id for temp in vm.agencyCodeList"></select>
+                            <select class="form-control" ng-model="vm.domain.currentBuRecord.issuingAgencyCode" ng-disabled="vm.screenIsViewOnly">
+                                <option ng-repeat="select in vm.agencyCodeList" value="{{select}}">{{select}}</option>
+                            </select> 
                         </div>
                     </div>
                     <div class="row">
@@ -67,8 +68,7 @@
                                     <label style="float:right">{{vm.vari[0].BUSINESS_UNIT_TYPE}}</label>
                                 </div>
                                 <div class="col-md-4 col-sm-6">
-                                    <select ng-model="vm.domain.currentBuRecord.issuingAgencyCode" class="form-control"
-                                        ng-options=""></select>
+                                    <input type="input" class="form-control" ng-disabled="true" ng-model="vm.currentBuType" ng-disabled="vm.screenIsViewOnly"/>
                                 </div>
                             </div>
                         </div>
@@ -80,8 +80,8 @@
                                     <label style="float:right">{{vm.vari[0].MASTER_BUSINESS_UNIT}}</label>
                                 </div>
                                 <div class="col-md-4 col-sm-6">
-                                    <input type="input" class="form-control" ng-disabled="vm.screenIsViewOnly" ng-model="vm.domain.currentBuRecord.parentBu"
-                                        ng-change="vm.dataModified()" />
+                                    <input type="input" class="form-control" ng-disabled="true" ng-model="vm.domain.currentBuRecord.parentBu"
+                                        ng-change="vm.dataModified()" ng-disabled="vm.screenIsViewOnly"/>
                                 </div>
                             </div>
                         </div>

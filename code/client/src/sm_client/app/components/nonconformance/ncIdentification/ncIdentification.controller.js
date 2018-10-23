@@ -1,4 +1,4 @@
-// LINT_TAG 3D8000973DE4EBEFECE5F31280352ECE5426C5B70CDD879D75E783B76437E827
+// LINT_TAG 798D5B97ABD21C98C0C5D4C518525A458D6FB163552537B6719F698D2FD259E7
 'use strict';
 import $log from 'hlog';
 import { openAlternatePartFindForm } from '../../common/alternatePartFindForm/alternatePartFindForm.controller';
@@ -17,6 +17,7 @@ import { openProgramFindForm } from '../../common/programFindForm/programFindFor
 import { openProjectFindForm } from '../../common/projectFindForm/projectFindForm.controller';
 import { openReceiverFindForm } from '../../common/receiverFindForm/receiverFindForm.controller';
 import { openSupplierFindForm } from '../../common/supplierFindForm/supplierFindForm.controller';
+import { openTwoPaneForm } from '../../common/twoPaneForm/twoPaneForm.controller';
 import { openWorkCenterFindForm } from '../../common/workCenterFindForm/workCenterFindForm.controller';
 import { openWorkOrderFindForm } from '../../common/workOrderFindForm/workOrderFindForm.controller';
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
@@ -856,26 +857,60 @@ class NcIdentificationController extends NonconformanceController {
         }
     }
 
-    clickOkOnTraceModal () {
-        if ( this.isTraceBySerial == true && this.isTraceByLotDateHeat == false ) {
-            //Modal for Serail Number generation
-            angular.element( '#traceBySerial' ).modal( 'show' );
-            this.ncPn = this.ncRecord.ncPn;
-            this.setDomainTracebility();
-            this.loadTraceBySerialGrid();
-        } else if ( this.isTraceBySerial == false && this.isTraceByLotDateHeat == true ) {
+    assignSerial() {
+        this.assigned = [];
+        this.unassigned = [];
+        for (let i = 0; i < this.workOrderSerials.length; i++) {
+            let obj = this.workOrderSerials[i];
+            this.unassigned.push(obj.serialNumber);
+        }
+        let minLeft = 0;
+        let minRight = this.ncRecord.ncQtyNc;
+        let lrparams = {
+            "title": this.vari[0].Allocated_SN_FROM_WO,
+            "itemOneTitle": this.vari[0].PART_NUMBER,
+            "itemOne": this.ncRecord.ncPn,
+            "itemTwoTitle": this.vari[0].WORK_ORDER,
+            "itemTwo": this.ncRecord.workOrder,
+            "leftTitle": this.vari[0].UNASSIGNED,
+            "leftItems": this.unassigned,
+            "rightTitle": this.vari[0].ASSIGNED,
+            "rightItems": this.assigned,
+            "minLeft": minLeft,
+            "minRight": minRight
+        };
+        openTwoPaneForm(this, lrparams);
+        angular.element("#twoPaneForm").modal("show");
+    }
+
+    createSerial() {
+        //Modal for Serial Number generation
+        angular.element('#traceBySerial').modal('show');
+        this.ncPn = this.ncRecord.ncPn;
+        this.loadTraceBySerialGrid();
+    }
+
+    clickOkOnTraceModal() {
+        this.setDomainTracebility();
+        if (this.isTraceBySerial == true && this.isTraceByLotDateHeat == false) {
+            if (this.workOrderSerials.length >= this.ncRecord.ncQtyNc) {
+                this.assignSerial();
+            } else {
+                this.createSerial();
+            }
+        } else if (this.isTraceBySerial == false && this.isTraceByLotDateHeat == true) {
             //Modal for Heat,Lot and Date Code
-            angular.element( '#traceByLot' ).modal( 'show' );
-            this.setDomainTracebility();
+            angular.element('#traceByLot').modal('show');
             this.loadTraceByLotGrid();
-        } else if ( this.isTraceBySerial == true && this.isTraceByLotDateHeat == true ) {
+        } else if (this.isTraceBySerial == true && this.isTraceByLotDateHeat == true) {
             //Modal for both
-            angular.element( '#traceBySerial' ).modal( 'show' );
-            this.setDomainTracebility();
             this.ncPn = this.ncRecord.ncPn;
-            this.loadTraceBySerialGrid();
-        } else if ( this.isTraceBySerial == false && this.isTraceByLotDateHeat == false ) {
-            this.setDomainTracebility();
+            if (this.workOrderSerials.length >= this.ncRecord.ncQtyNc) {
+                this.assignSerial();
+            } else {
+                this.createSerial();
+            }
+        } else if (this.isTraceBySerial == false && this.isTraceByLotDateHeat == false) {
             this.saveNcDataToDb();
         }
     }
@@ -906,6 +941,23 @@ class NcIdentificationController extends NonconformanceController {
         $log.info( 'traceBySerialOk' );
         if ( this.validateTraceBySerial() ) {
             angular.element( '#traceBySerial' ).modal( 'hide' );
+            this.processNextFromSerialModel();
+        }
+    }
+
+    twoPaneDone() {
+        $log.info("twoPaneDone");
+        if ( this.assigned.length > this.ncRecord.ncLotQty ) {
+            this.warningMessForSerial = this.vari[0].SERIAL_NUMS_CANNOT_BE_GREATER_THAN_LOT_QTY;
+             angular.element( '#warningMessForSerial' ).modal( 'show' );
+        } else  {
+            this.traceBySerialGridData = [];
+            for (let i = 0; i < this.assigned.length; i++) {
+                let obj = {
+                    "serialNumber": this.assigned[i]
+                }
+                this.traceBySerialGridData.push(obj);
+            }
             this.processNextFromSerialModel();
         }
     }

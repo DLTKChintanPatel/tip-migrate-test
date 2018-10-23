@@ -1,9 +1,10 @@
-// LINT_TAG 8722E306D1BBFF289C2C04F4B03C28197B1C3BF6B3AA2914FF6E4C1EDE992E31
+// LINT_TAG 5ED4F5C5485AA4A3CC9C196BEEEE2851BDE90028B2E7EEB8766101E24C383E31
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '../../grid/grid.controller';
 var parentScope = {};
+import moment from 'moment';
 
 class RecordLockFindFormController {
     constructor($stateParams, $state, $q, $scope, dataService){
@@ -13,13 +14,7 @@ class RecordLockFindFormController {
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
         this.initialize();
-        angular.element("#record-lock-date-locked").daterangepicker({
-            opens: 'center'
-        }, (start, end, label) => {
-            this.findForm.lockDateFrom = start.toDate();
-            this.findForm.lockDateTo = end.toDate();
-        });
-        
+
         $scope.checkBoxToggled = function (e) {
             $log.info(e);
             if (e.value == undefined) {
@@ -58,12 +53,24 @@ class RecordLockFindFormController {
 
     findRecordLockList(){
         angular.element('#recordLockResult').trigger('click');
+
+        let lockDateTo = angular.copy(this.findForm.lockDateTo);
+        let lockDateFrom = angular.copy(this.findForm.lockDateFrom);
+
+        if (lockDateFrom && !lockDateTo) {
+            lockDateTo = lockDateFrom;
+        } else if (!lockDateFrom && lockDateTo) {
+            lockDateFrom = lockDateTo
+        }
+
+        lockDateTo = lockDateTo ? moment(new Date(lockDateTo)).add(1, 'days').subtract(1, 'second').toDate() : null;
+
         this.recordLockFindFormGridData = [];
         let params ={
             lockSn: this.findForm.lockSn,
             lockBy: this.findForm.lockBy,
-            lockDateFrom: this.findForm.lockDateFrom,
-            lockDateTo: this.findForm.lockDateTo,
+            lockDateFrom: lockDateFrom,
+            lockDateTo: lockDateTo,
             moduleCode: this.findForm.moduleCode,
             recordLocked: this.findForm.recordLocked == null ? null : (this.findForm.recordLocked ? 'T' : 'F'),
             lockedForOffline: this.findForm.lockedForOffline == null ? null : (this.findForm.lockedForOffline ? 'T' : 'F'),
@@ -92,19 +99,19 @@ class RecordLockFindFormController {
         }
         gridConfig['height'] = 320
         let superOnContentReady = gridConfig['onContentReady'];
-        gridConfig['onContentReady'] = (e) => {   
+        gridConfig['onContentReady'] = (e) => {
             $log.info('onContentReady');
-            superOnContentReady(e);  
+            superOnContentReady(e);
             var dataGrid = getGridInstance(this.recordLockFindFormGridContainer);
             var keys = dataGrid.getSelectedRowKeys();
             if (keys.length == 0) {
                 e.component.selectRowsByIndexes(0);
-            }     
+            }
         }
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
         }
-        return gridConfig; 
+        return gridConfig;
     }
 
     getRecordLockGridColumns(lang){
@@ -161,7 +168,7 @@ class RecordLockFindFormController {
     recordLockGridClickOK(){
         let dataGrid = getGridInstance(this.recordLockFindFormGridContainer);
         let selectedRows = dataGrid.getSelectedRowsData();
-        parentScope.recordLockFindFormGridClickOK(selectedRows);  
+        parentScope.recordLockFindFormGridClickOK(selectedRows);
     }
 
     recordLockGridClickCancel(){
@@ -169,7 +176,7 @@ class RecordLockFindFormController {
     }
 
     clearFields(){
-        this.findForm ={}
+        this.findForm ={};
     }
 
     dateToFrmtDate(dateObj) {
@@ -196,6 +203,14 @@ class RecordLockFindFormController {
             return frmtDate;
         } else {
             return null;
+        }
+    }
+
+    dateChanged(dateField) {
+        if (this.findForm.lockDateFrom && this.findForm.lockDateTo && this.findForm.lockDateFrom > this.findForm.lockDateTo) {
+            this.findForm[dateField] = null;
+            this.warningMessage = this.vari[0]['FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE'] ? this.vari[0]['FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE'] : 'FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE';
+            angular.element("#recordLockFindFormWarningModal").modal("show");
         }
     }
 }

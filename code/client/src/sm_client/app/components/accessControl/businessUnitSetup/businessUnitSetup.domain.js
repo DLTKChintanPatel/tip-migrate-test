@@ -1,4 +1,4 @@
-// LINT_TAG 687B6D041339FC6066FF6614F29E4434ED5C3C620978589741F558C1C750F84E
+// LINT_TAG 4198A3D38D2A38E17C09A9B2BF8A7E7664881FC45C1A79AC7F4F58F596AE1DF2
 import $log from 'hlog';
 
 const OC = new WeakMap();
@@ -10,6 +10,7 @@ class BusinessUnitSetupDomain {
     }
 
     initializeDomain() {
+        this.showBuHistory = false;
         this.screenIsViewOnly = false;
         this.createNewDisable = false;
         this.deleteDisable = false;
