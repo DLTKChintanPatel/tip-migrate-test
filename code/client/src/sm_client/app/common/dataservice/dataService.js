@@ -4344,9 +4344,24 @@ class DataService {
     listClauseCodes(params) {
         return this.doPut('cm/listClauseCodes', params);
     }
-    
+
     getExportLicenseQueryResult(params) {
         return this.doPut('exportLicense/query', params);
+    }
+    listLocationCodes(params) {
+        return this.doPut('cm/getLocationCodeList', params);
+    }
+
+    saveUpdateLocationCode(params) {
+        return this.doPut('cm/saveOrUpdateLocationCode', params);
+    }
+
+    listLocationCodeBinLocations(params) {
+        return this.doPut('cm/locCodeBinRelList', params);
+    }
+
+    saveUpdateLocationCodeBinLocation(params){
+        return this.doPut('cm/locCodeBinRelUpdate', params);
     }
 
     static factory ( $q, $http, restService ) {

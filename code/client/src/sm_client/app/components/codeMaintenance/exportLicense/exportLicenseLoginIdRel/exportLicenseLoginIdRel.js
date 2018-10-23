@@ -1,4 +1,4 @@
-// LINT_TAG F8D7A53C5BAEA43B6AD0A257882857A67C387EC590AB34F9D9FD598966E08D4C
+// LINT_TAG 566398BA7BEB524287993FC3E7981614D0F6482DDDCCD8F0C7CC851FE872B8CA
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -10,10 +10,14 @@ import Grid from './../../../grid/grid';
 import exportLicenseLoginIdRelComponent from './exportLicenseLoginIdRel.component';
 import exportLicenseLoginIdRelService from './exportLicenseLoginIdRel.svc';
 
+import loginIdFindForm from '../../../common/loginIdFindForm/loginIdFindForm';
+
+
 let exportLicenseLoginIdRel = angular.module('exportLicenseLoginIdRel', [
-	'ui.router','dx','ngSanitize','app.common', 'grid'
+    'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid',
+    loginIdFindForm.name
 ])
-    .config(($stateProvider, $urlRouterProvider)=>{
+    .config(($stateProvider, $urlRouterProvider) => {
         $urlRouterProvider.otherwise('/');
 
         $stateProvider
@@ -25,7 +29,7 @@ let exportLicenseLoginIdRel = angular.module('exportLicenseLoginIdRel', [
                 template: '<exportlicenseloginidrel></exportlicenseloginidrel>'
             });
     })
-.directive('exportlicenseloginidrel', exportLicenseLoginIdRelComponent)
-.factory('exportLicenseLoginIdRelService', exportLicenseLoginIdRelService.factory);
+    .directive('exportlicenseloginidrel', exportLicenseLoginIdRelComponent)
+    .factory('exportLicenseLoginIdRelService', exportLicenseLoginIdRelService.factory);
 
 export default exportLicenseLoginIdRel;
