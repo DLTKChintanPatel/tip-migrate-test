@@ -1,9 +1,9 @@
-// LINT_TAG 7FE88248B0EBAA891D9F59C7BE2635B5EF6E61E72C144B68462B3451FFF108A8
+// LINT_TAG A68F61711120630534E7A6FF766E8B48408BC1E491D3577E21435D98566A0DBD
 'use strict';
 import template from './exportLicenseLoginIdRel.html!text';
 import controller from './exportLicenseLoginIdRel.controller';
 
-let exportLicenseLoginIdRelComponent = function(){
+let exportLicenseLoginIdRelComponent = function () {
 	return {
 		template,
 		controller,
