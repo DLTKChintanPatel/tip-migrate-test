@@ -1,4 +1,4 @@
-// LINT_TAG 79D5083D2BE3EF6BD6261251F256CBE881E2C5BED15807882F32C0BC60030A04
+// LINT_TAG AF023DDA3D5F1D7E3080958BEF2498948D51FEF9BD2BAC97B9E5A91D7492DC41
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -76,6 +76,8 @@ import com.tiptech.tipqadatamodel.dto.ClauseCodeListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ClauseCodeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CodeMaintenanceDepartmentListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CommCodeListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.CommCodeLoginIdRelationListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CommCodeLoginIdRelationListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CommCodeUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CommCodeUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ComplaintCodeListRequestDTO;
@@ -984,6 +986,13 @@ public class CommonCodeMaintService {
         customerDAO.saveUpdateCustomerData(gCustomer);
         return response;
     }
-    
 
+    public CommCodeLoginIdRelationListResponseDTO listCommodityCodeLoginIdRelations(CommCodeLoginIdRelationListRequestDTO req) throws Exception {
+        CommCodeLoginIdRelationListResponseDTO commCodeLoginIdRelations = new CommCodeLoginIdRelationListResponseDTO();
+        commCodeLoginIdRelations.setRelationList(
+                gCommCodeDAO.getCommodityCodeToLoginIdRelationRecords(
+                        req.getCommRefNum(), 
+                        businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit())));
+        return commCodeLoginIdRelations;
+    }
 }
