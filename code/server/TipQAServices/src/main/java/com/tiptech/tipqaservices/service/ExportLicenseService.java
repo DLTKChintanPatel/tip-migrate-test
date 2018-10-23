@@ -1,4 +1,4 @@
-// LINT_TAG 54ADDF6641CCC84438F4F70FC3C95E94F2A2DF7D622CD505E3E45DAC4959FB53
+// LINT_TAG CE9D3F959E58CB0BE9DFCF7BED59126866FA07047F967A1A428B15BF03B3E5C8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -10,8 +10,11 @@ import com.tiptech.tipqadatamodel.domain.AcExportLicenseDetail;
 import com.tiptech.tipqadatamodel.dao.ExportLicenseDAO;
 import com.tiptech.tipqadatamodel.domain.AcExportLicense;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
+import com.tiptech.tipqaservices.dto.ExportLicenseGetRequestDTO;
+import com.tiptech.tipqaservices.dto.ExportLicenseGetResponseDTO;
 import com.tiptech.tipqaservices.dto.ExportLicenseListDTO;
 import com.tiptech.tipqaservices.dto.ExportLicenseQueryRequestDTO;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import static java.util.Objects.isNull;
@@ -199,4 +202,20 @@ public class ExportLicenseService {
         response.setExportLicenseList(licenseList);
         return response;
     }
+    
+    public ExportLicenseGetResponseDTO getExportLicenseQueryResult(ExportLicenseGetRequestDTO request ) {
+        ExportLicenseGetResponseDTO response = new ExportLicenseGetResponseDTO();
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        AcExportLicense exportLicenseRecord = exportLicenseDAO.getExportLicenseRecord(request.getElsn(), businessUnitList);
+        List<AcExportLicenseDetail> exportLicenseRelation = new ArrayList<>();
+        if(exportLicenseRecord != null) {
+            exportLicenseRelation = exportLicenseDAO.getExportLicenseRelation(request.getElsn(), businessUnitList);    
+            response.setExportLicenseRecord(exportLicenseRecord);
+            response.setExportLicenseRelations(exportLicenseRelation);
+        } else {
+            response.setMessage("RECORD_NOT_FOUND");
+        }        
+        return response;
+    }
+    
 }
