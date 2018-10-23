@@ -5850,3 +5850,6 @@ PERMANENT_EXPORT = Permanent Export
 TEMPORARY_EXPORT = Temporary Export
 TEMPORARY_IMPORT = Temporary Import
 PM_DDTC_APPLICANT_REGISTRANT_CODE = PM/DDTC/Applicant/Registrant Code
+ACTIVE_DUPLICATE_BU_EXIST = An Active Business Unit already exist in the database. Please re-enter.
+INACTIVE_DUPLICATE_BU_EXIST = An Inactive Business Unit already exist in the database. Please re-enter.
+COUNTRY_CODE_REL = Country Code Relation
