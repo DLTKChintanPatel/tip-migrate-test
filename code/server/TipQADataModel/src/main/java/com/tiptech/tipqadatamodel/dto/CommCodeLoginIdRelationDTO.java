@@ -1,4 +1,4 @@
-// LINT_TAG 7EE537B9F63F73E89CE3E8890B020CAF9691DD95A4CD89815281C99ACD40C575
+// LINT_TAG 36D5A50B50998EE56524AE319539267365B2E61E27666EA954473881F754FF35
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,11 +6,40 @@
  */
 package com.tiptech.tipqadatamodel.dto;
 
-/**
- *
- * @author rs
- */
-public class CommCodeLoginIdRelationDTO extends BaseDTO{
+import java.io.Serializable;
+/*import javax.persistence.Entity;
+import javax.persistence.EntityResult;
+import javax.persistence.FieldResult;
+import javax.persistence.Id;
+import javax.persistence.SqlResultSetMapping;
+
+@Entity
+@SqlResultSetMapping(
+    name="CommCodeLoginIdRelationDTOMapping",
+    entities={
+        @EntityResult(entityClass=CommCodeLoginIdRelationDTO.class),
+        @EntityResult(
+            entityClass=CommCodeLoginIdRelationDTO.class,
+            fields={
+                @FieldResult(name="commRefNum", column="commRefNum"),
+                @FieldResult(name="loginId", column="loginId"),
+                @FieldResult(name="firstName", column="firstName"),
+                @FieldResult(name="lastName", column="lastName"),
+                @FieldResult(name="phoneNumber", column="phoneNumber"),
+                @FieldResult(name="departmentNumber", column="departmentNumber"),
+                @FieldResult(name="title", column="title"),
+                @FieldResult(name="businessUnit", column="businessUnit")
+            }
+        )
+    }
+)*/
+public class CommCodeLoginIdRelationDTO extends BaseDTO implements Serializable{
+
+    /*
+    @Id
+    private String id = "CommCodeLoginIdRelationDTOMapping";
+*/
+   
     private String commRefNum;
     private String loginId;
     private String firstName;
@@ -20,6 +49,8 @@ public class CommCodeLoginIdRelationDTO extends BaseDTO{
     private String title;
     private String businessUnit;
 
+    
+    
     public String getCommRefNum() {
         return commRefNum;
     }
@@ -83,4 +114,13 @@ public class CommCodeLoginIdRelationDTO extends BaseDTO{
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
     }
+
+    /*
+    public String getId() {
+        return id;
+    }
+
+    public void setId(String id) {
+        this.id = id;
+    }*/
 }

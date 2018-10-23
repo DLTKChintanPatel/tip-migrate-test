@@ -1,4 +1,4 @@
-// LINT_TAG 297C3E83FE78664FC9AB14B010E281D8F9CC204C9B36FB67678C7F3ACB1C033
+// LINT_TAG EC42C22E46A2319A56FC58AFB34315671A10819D96CAFB318E33433ACB99B6C8
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -3496,9 +3496,10 @@ public class NonconformanceService {
                             ncAppr.setRevision(aNonconformance.getNcRev());
                             ncAppr.setBusinessUnit(aNonconformance.getBusinessUnit());
                             ncAppr.setAsmntOrder(approvalGroups.get(i).getAsmntOrder());
-                            if(approvalGroups.get(i).getAsmntOrder() > lastAsmntOrder) {
+                            if(!isNull(approvalGroups.get(i).getAsmntOrder()) && approvalGroups.get(i).getAsmntOrder() > lastAsmntOrder){
                                 lastAsmntOrder = approvalGroups.get(i).getAsmntOrder();
                             }
+
                             nonconformanceDAO.saveNcAppr(ncAppr);
                         }
                     }

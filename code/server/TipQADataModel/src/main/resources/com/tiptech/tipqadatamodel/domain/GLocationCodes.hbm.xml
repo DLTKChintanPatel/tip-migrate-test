@@ -120,5 +120,10 @@
         <comment>alternate contact : the id of alternate contact</comment>
       </column>
     </property>
+    <property name="useLocToBinLocRel" type="string">
+      <column length="1" name="USE_LOC_TO_BIN_LOC_REL" not-null="true">
+        <comment>Use Location To Bin Location Relation</comment>
+      </column>
+    </property>
   </class>
 </hibernate-mapping>

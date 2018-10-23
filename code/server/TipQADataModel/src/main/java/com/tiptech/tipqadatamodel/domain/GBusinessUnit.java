@@ -1,8 +1,9 @@
-// LINT_TAG BFB177B49476CBEF883065B7A3DD47AD98D42E81C814780015EBEBBDF81B8DCE
+// LINT_TAG C17FB7B132660B83782B7CFD63404E8991A0174458F4FA730F60F80FC324EEA
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
@@ -45,6 +46,7 @@ public class GBusinessUnit  implements java.io.Serializable {
      private String inclNullProjects;
      private String webHelpRootDir;
      private String businessHelpFile;
+     @JsonProperty("RStatus") 
      private String RStatus;
      private String secInterfaceType;
      private String forceFromHost;

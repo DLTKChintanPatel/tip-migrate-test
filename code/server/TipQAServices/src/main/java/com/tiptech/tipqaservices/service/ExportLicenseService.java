@@ -1,3 +1,4 @@
+// LINT_TAG C03EF335EFB6AC41C7A2DBCCF706E6E2B367EE2344B2EFBED8DEA9EC03A2F980
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,7 +8,13 @@ package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.domain.AcExportLicenseDetail;
 import com.tiptech.tipqadatamodel.dao.ExportLicenseDAO;
+import com.tiptech.tipqadatamodel.domain.AcExportLicense;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
+import com.tiptech.tipqaservices.dto.ExportLicenseGetRequestDTO;
+import com.tiptech.tipqaservices.dto.ExportLicenseGetResponseDTO;
+import com.tiptech.tipqaservices.dto.ExportLicenseListDTO;
+import com.tiptech.tipqaservices.dto.ExportLicenseQueryRequestDTO;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import static java.util.Objects.isNull;
@@ -98,7 +105,7 @@ public class ExportLicenseService {
         countryCode = StringUtils.trimToEmpty(countryCode); // remove control characters, whitespace & convert null to ""
         
         if ("".equals(countryCode) || exportLicense.getCountryCodeMap().containsKey(countryCode)) {
-            if ("F".equals(gItemMaster.getProprietary())) {
+            if ("F".equals(gItemMaster.getProprietary())) {//NOPMD
                 restricted = false;
                 hm.put(partNumber, restricted);
                 return restricted;
@@ -129,7 +136,7 @@ public class ExportLicenseService {
             }
             
             if ("L".equals(recordType)) {
-                if (exportLicense.getLoginId().equals(licenseDetail.getLoginid())) {
+                if (exportLicense.getLoginId().equals(licenseDetail.getLoginid())) {//NOPMD
                     foundLogin = true;
                     if ("T".equals(licenseDetail.getPermission())) {
                         denyLogin = false;
@@ -155,7 +162,7 @@ public class ExportLicenseService {
         if (elsn > 0) {
             // We've completed a license, time to check and see if it allows access.
 
-            if (!(foundLogin && denyLogin)) {  // We've denied access for this user to either the country or part
+            if (!(foundLogin && denyLogin)) {  // We've denied access for this user to either the country or part   //NOPMD    
                 // For the license to be valid, it needs to contain either a PartNumber
                 // or a country.
                 if (foundPart && foundLogin) {
@@ -166,7 +173,7 @@ public class ExportLicenseService {
                 }
                 
                 if (response && foundPartCountry && foundLogin) {
-                    if ((hasParts && foundPart) || !hasParts) {
+                    if ((hasParts && foundPart) || !hasParts) {     //NOPMD
                       response = false;  // Permission granted, user can see this part.
                     }
                 }
@@ -187,4 +194,28 @@ public class ExportLicenseService {
       
         return response;
     }
+    
+    public ExportLicenseListDTO getExportLicenseQueryResult(ExportLicenseQueryRequestDTO request ) {
+        ExportLicenseListDTO response = new ExportLicenseListDTO();
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        List<AcExportLicense> licenseList = exportLicenseDAO.getExportLicenseQueryResult(businessUnitList, request.getExportLicense(), request.getExportLicenseDesc(), request.getExportAgency(), request.getExportDestCountry(), request.getExportDatePreparedFrom(), request.getExportDatePreparedTo(), request.getExportDateValidFrom(), request.getExportDateValidTo(), request.getExportType(), request.getPmddtcCode(), request.getIsLicenseDeleted());
+        response.setExportLicenseList(licenseList);
+        return response;
+    }
+    
+    public ExportLicenseGetResponseDTO getExportLicenseQueryResult(ExportLicenseGetRequestDTO request ) {
+        ExportLicenseGetResponseDTO response = new ExportLicenseGetResponseDTO();
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        AcExportLicense exportLicenseRecord = exportLicenseDAO.getExportLicenseRecord(request.getElsn(), businessUnitList);
+        List<AcExportLicenseDetail> exportLicenseRelation = new ArrayList<>();
+        if(exportLicenseRecord != null) {
+            exportLicenseRelation = exportLicenseDAO.getExportLicenseRelation(request.getElsn(), businessUnitList);    
+            response.setExportLicenseRecord(exportLicenseRecord);
+            response.setExportLicenseRelations(exportLicenseRelation);
+        } else {
+            response.setMessage("RECORD_NOT_FOUND");
+        }        
+        return response;
+    }
+    
 }

@@ -1,4 +1,4 @@
-// LINT_TAG 58E23E0256B0313243C13780B82CAA3E32DE074D3E822403F4E8E45BAC3334D2
+// LINT_TAG E9C50FAF98066631231D3C807CA8C68B82607BC2597C0644ACBEF617F4FD71A9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -45,14 +45,14 @@ public class BusinessUnitHelperDAO {
     @Autowired
     SecurityDAO securityDAO;
     
-    public void createBusinessUnit(GBusinessUnit businessUnitObj, Session session) throws Exception {
+    public void createBusinessUnitInDb(GBusinessUnit businessUnitObj, Session session) throws Exception {
         try{
 
            session.save(businessUnitObj);
          
            AcIdsBum acIdsBum = businessUnitDAO.getAcIdsBumByBusinessUnitAndLoginId(businessUnitObj.getBusinessUnit(), businessUnitObj.getAdministrator(), businessUnitObj.getRevisedBy());
            AcIdsBumAudit acIdsBumAudit = new AcIdsBumAudit();
-           if(acIdsBum.getRevision() == 1){
+           if(acIdsBum.getAcIdsBumPk() == 0){
                session.save(acIdsBum);
            }
            BeanUtils.copyProperties(acIdsBum, acIdsBumAudit);
