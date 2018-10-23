@@ -393,5 +393,9 @@
     <mapping resource="com/tiptech/tipqadatamodel/domain/TmPwadmin.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/GCustomerSiteContacts.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/GCustomerParts.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/GAgentServers.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/GAgentOptions.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/GAgents.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/GAgentStatus.hbm.xml"/>
   </session-factory>
 </hibernate-configuration>

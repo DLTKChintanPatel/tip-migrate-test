@@ -1,4 +1,4 @@
-// LINT_TAG A3C486C3FF47C5FADD0E6DCE61EBAAA2270ADDAB6E8EA09DED2C3A57DCC9DF83
+// LINT_TAG 86B204E0374180E8656F8E5EC0FD801F263DB98212D0940013175FE9BACCEFA5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -16,6 +16,8 @@ public class CommCodeClauseCodeRelationDTO {
     private String description;
     private String businessUnit;
     private String originatingBusinessUnit;
+    private Long clauseMtsn;
+    private long attachmentGrp;
 
     public String getCommRefNum() {
         return commRefNum;
@@ -55,5 +57,21 @@ public class CommCodeClauseCodeRelationDTO {
 
     public void setOriginatingBusinessUnit(String originatingBusinessUnit) {
         this.originatingBusinessUnit = originatingBusinessUnit;
+    }
+    
+    public Long getClauseMtsn() {
+        return this.clauseMtsn;
+    }
+    
+    public void setClauseMtsn(Long clauseMtsn) {
+        this.clauseMtsn = clauseMtsn;
+    }
+    
+    public long getAttachmentGrp() {
+        return this.attachmentGrp;
+    }
+    
+    public void setAttachmentGrp(long attachmentGrp) {
+        this.attachmentGrp = attachmentGrp;
     }
 }

@@ -1,4 +1,4 @@
-// LINT_TAG 45EC1A84EE8CEC56E8555C1C53D3E323C1F8FCEE7465721670D2D7B7E935DE54
+// LINT_TAG FC2870898D10DA843D83292372DCCEB00975841CEFB3A08AFACB7D09BA810A02
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -18,6 +18,8 @@ import com.tiptech.tipqadatamodel.domain.SaveCodeMaintenanceSubscriptionIdentRes
 import com.tiptech.tipqadatamodel.domain.SaveCodeMaintenanceWorkShiftRequestDTO;
 import com.tiptech.tipqadatamodel.domain.SaveCodeMaintenanceWorkShiftResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CauseCodeListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ClauseCodeListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ClauseCodeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CodeMaintenanceDepartmentListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CommCodeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CommCodeLoginIdRelationListRequestDTO;
@@ -166,6 +168,22 @@ public class CommonCodeMaintController {
         } catch (Exception e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
             response = new CommCodeListResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/cm/listClauseCodes", method = RequestMethod.PUT)
+    public ClauseCodeListResponseDTO listClauseCodes(@RequestBody ClauseCodeListRequestDTO req) {
+        ClauseCodeListResponseDTO response = null;
+        try { 
+            if (req != null && req.validate()) {
+                response = commonCodeMaintService.listClauseCodes(req);
+            }
+        } catch (Exception e) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new ClauseCodeListResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }

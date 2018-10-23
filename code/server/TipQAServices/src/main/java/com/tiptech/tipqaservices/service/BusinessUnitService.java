@@ -1,4 +1,4 @@
-// LINT_TAG EFF90569E6175F87CE9FF8722F35A8BC3F1EBCA67B4DD160EC09D1D3C7B4D0B2
+// LINT_TAG 5185A4825EEF316E563050D775AFA1E509B734282B9E03C8AE1B78CB902BAD78
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,6 +8,7 @@
 package com.tiptech.tipqaservices.service;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitHelperDAO;
+import com.tiptech.tipqadatamodel.domain.AcModuleAccess;
 import com.tiptech.tipqadatamodel.domain.AcPwadmin;
 import com.tiptech.tipqadatamodel.domain.AcSecurityGroup;
 import com.tiptech.tipqadatamodel.domain.AmPwadmin;
@@ -284,9 +285,9 @@ public class BusinessUnitService {
         
         try {
             businessUnit.setDateRevised(dateUtils.getCurrentDBDate());
-          businessUnit.setBusinessUnitRev(1);
+            businessUnit.setBusinessUnitRev(1);
             businessUnit.setRevisedBy(userInfo.getLoginId());
-           this.handleInsertingSecurityGroupAndPwAdmin(businessUnit, session);
+            this.handleInsertingSecurityGroupAndPwAdmin(businessUnit, session);
             this.handleSamplingDefaultData(businessUnit, session);
 //            this.handleGtCriteriaData(businessUnit, session); DDD: as discussed not needed as of now 10/19/2018
             this.handleIpModuleDefaultData(businessUnit, session);
@@ -313,6 +314,8 @@ public class BusinessUnitService {
     private void handleInsertingSecurityGroupAndPwAdmin(GBusinessUnit businessUnitObj, Session session) throws Exception{
         String businessUnit = businessUnitObj.getBusinessUnit();
         AcSecurityGroup secGroup = new AcSecurityGroup(0, "SUPERUSER", "Administrator's Security Group", businessUnit, "T", "T", "F", "F", "D", "D", "D", "D", "D", "D", "F",  "F",  "F",  "F",  "F", "A", "T", "F", "F", "F", "F", "F", "F", "T", "T");
+        AcModuleAccess processMenuAccess = new AcModuleAccess(0, "SUPERUSER", "AC", "E", 0, 318, businessUnit);
+        AcModuleAccess menuItemAccess = new AcModuleAccess(0, "SUPERUSER", "AC", "E", 0, 321, businessUnit);
         CaPwadmin caPwadmin =  new CaPwadmin();
         AcPwadmin acPwadmin = new AcPwadmin();
         ChPwadmin chPwadmin =  new ChPwadmin();
@@ -330,6 +333,8 @@ public class BusinessUnitService {
         ZNextId zNextIdForGt = new ZNextId(0, "AC_GT_ACCESS", "AC_GTSN", 1, businessUnit);
         GtPwadmin gtPwadmin = new GtPwadmin(0, 1, "F", "T", "F", "F", businessUnit, "F", "F", "F", "F", "F", "F", "F", "F", "F", "F", "T", "T", "F", "F", "F", "F");
         businessUnitHelperDao.saveOrUpdateObjectInDb(secGroup, session);
+        businessUnitHelperDao.saveOrUpdateObjectInDb(processMenuAccess, session);
+        businessUnitHelperDao.saveOrUpdateObjectInDb(menuItemAccess, session);
         businessUnitHelperDao.saveOrUpdateObjectInDb(caPwadmin, session);
         businessUnitHelperDao.saveOrUpdateObjectInDb(acPwadmin, session);
         businessUnitHelperDao.saveOrUpdateObjectInDb(chPwadmin, session);
@@ -442,8 +447,9 @@ public class BusinessUnitService {
         if(serverName != null && serverName.trim().length() > 0) {
            gAgentServersPk = businessUnitHelperDao.insertAgentServer(session, serverName);
         }
-        //TODO 10/21/2018 - need to change insertAgentServer to return the AGENT_SERVERS_PK value, this is the last parameter for each of the following calls
+        
         if(gAgentServersPk > 0){
+            
 //        businessUnitHelperDao.insertDefaultCronAgents(session, businessUnit, gAgentServersPk);
 //        businessUnitHelperDao.insertDefaultReportAgents(session, businessUnit, gAgentServersPk);
 //        businessUnitHelperDao.insertDefaultDeltekInboundAgents(session, businessUnit, gAgentServersPk);

@@ -1,4 +1,4 @@
-// LINT_TAG 724E24D0AE409DAB8E5C2582B3BE278C99BBDA30D46B8339FCC751FE1C7CAF13
+// LINT_TAG 6ED812326E0EDAEC3E17097EE353CA0406BE1C311FACA72FDA44524D4B907A49
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -16,6 +16,8 @@ public class PartGroupClauseCodeRelationDTO {
     private String description;
     private String businessUnit;
     private String originatingBusinessUnit;
+    private Long clauseMtsn;
+    private long attachmentGrp;
 
     public String getPartGroup() {
         return partGroup;
@@ -55,5 +57,21 @@ public class PartGroupClauseCodeRelationDTO {
 
     public void setOriginatingBusinessUnit(String originatingBusinessUnit) {
         this.originatingBusinessUnit = originatingBusinessUnit;
+    }
+    
+    public Long getClauseMtsn() {
+        return this.clauseMtsn;
+    }
+    
+    public void setClauseMtsn(Long clauseMtsn) {
+        this.clauseMtsn = clauseMtsn;
+    }
+    
+    public long getAttachmentGrp() {
+        return this.attachmentGrp;
+    }
+    
+    public void setAttachmentGrp(long attachmentGrp) {
+        this.attachmentGrp = attachmentGrp;
     }
 }
