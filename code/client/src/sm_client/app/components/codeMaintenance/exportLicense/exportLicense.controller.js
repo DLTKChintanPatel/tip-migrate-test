@@ -1,4 +1,4 @@
-// LINT_TAG FB0FEA0BB2EF67F4E97BD1E7EB7169FE9224B2318A28F2C8A3E12012E8DF4636
+// LINT_TAG DA00A3F653C2B5FFC30062BFEE07E1F920D2F70BCB9B11C97F115AD8A5C636C1
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../components.controller';
@@ -42,9 +42,9 @@ class ExportLicenseController extends ComponentController {
 
     }
 
-    navToListTab(){
-        this.$state.go('app.exportlicense.exportlicenselist');
-    }
+    // navToListTab(){
+    //     this.$state.go('app.exportlicense.exportlicenselist');
+    // }
 
 }
 
