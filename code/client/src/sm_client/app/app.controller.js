@@ -1,4 +1,4 @@
-// LINT_TAG BD164FE9F5181814A69D435E9751D7F1E54D1BE77BC9226D29B982F29CE7316B
+// LINT_TAG F74505C7B0E815B52D69F893781E71C547B75A9C445A7BA5431748106F77BB22
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2966,6 +2966,12 @@ class AppController extends ComponentController {
                                         "url": "app.codemaintenance.partgroup.partgroupquery",
                                         "isVisible": this.userCanViewPage('NCfrmGPartGroup188'),
                                         "accessType": this.userData.menuAccessMap["NCfrmGPartGroup188"] ? this.userData.menuAccessMap["NCfrmGPartGroup188"].accessType : "N"
+                                    },
+                                    {
+                                        "name": lang.EXPORT_LICENSE,
+                                        "url": "app.exportlicense.exportlicensequery",
+                                        "isVisible": true,
+                                        "accessType": "E"
                                     }
                                 ]
                             }
