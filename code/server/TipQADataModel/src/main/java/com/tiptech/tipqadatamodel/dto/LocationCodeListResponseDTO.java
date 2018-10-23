@@ -1,4 +1,4 @@
-// LINT_TAG 290EB667BDD9B1B6E45201F44503C15F7CE9F88590BEF3507BB28EA961D040B4
+// LINT_TAG AE9ACD990FF0B79E505CA5884ADC20AC98E963B558BDBA0223A79E59D47DF87
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,6 +6,7 @@
  */
 package com.tiptech.tipqadatamodel.dto;
 
+import com.tiptech.tipqadatamodel.domain.GLocationCodes;
 import java.util.List;
 
 /**
@@ -13,13 +14,14 @@ import java.util.List;
  * @author rs
  */
 public class LocationCodeListResponseDTO extends BaseDTO{
-    private List<LocationCodeDTO> locationCodeList;
+    private List<GLocationCodes> locCodeList;
 
-    public List<LocationCodeDTO> getLocationCodeList() {
-        return locationCodeList;
+    public List<GLocationCodes> getLocCodeList() {
+        return locCodeList;
     }
 
-    public void setLocationCodeList(List<LocationCodeDTO> locationCodeList) {
-        this.locationCodeList = locationCodeList;
+    public void setLocCodeList(List<GLocationCodes> locCodeList) {
+        this.locCodeList = locCodeList;
     }
+
 }

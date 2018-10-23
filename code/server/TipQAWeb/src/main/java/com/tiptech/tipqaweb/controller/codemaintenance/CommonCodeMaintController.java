@@ -1,4 +1,4 @@
-// LINT_TAG 57B18ADBE57D2F7DAFFE08CD03FEAAD60398BC656419B4C1DBE8422DF3CDA6D2
+// LINT_TAG 63C1579123EC8EDB573D8F1934B642A79223BA998CF2356F850F74DF165B7063
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -65,10 +65,17 @@ import com.tiptech.tipqadatamodel.dto.GetWarehouseListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetWarehouseListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ListCommCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ListFactoryCodeRequestDTO;
+import com.tiptech.tipqadatamodel.dto.LocCodeBinRelListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.LocCodeBinRelResponseDTO;
+import com.tiptech.tipqadatamodel.dto.LocCodeBinRelSaveRequestDTO;
+import com.tiptech.tipqadatamodel.dto.LocationCodeListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.LocationCodeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ProgramCodeListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ProgramCodeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ProgramCodeUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ProgramCodeUpdateResponseDTO;
+import com.tiptech.tipqadatamodel.dto.SaveLocationCodeRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SaveLocationCodeResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SaveWarehouseRecordRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SaveWarehouseRecordResponseDTO;
 import com.tiptech.tipqadatamodel.dto.StandardClosureListRequestDTO;
@@ -123,6 +130,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
+import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.RestController;
 
 /**
@@ -997,6 +1005,66 @@ public class CommonCodeMaintController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
         }
+    }
+    
+    @RequestMapping(value = "/cm/getLocationCodeList", method = RequestMethod.PUT)
+    public LocationCodeListResponseDTO getLocationCodeList(@RequestBody LocationCodeListRequestDTO request) {
+        LocationCodeListResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = commonCodeMaintService.getLocationCodeList(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new LocationCodeListResponseDTO();
+            response.setMessage(e.getMessage());
+            return response;
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/cm/saveOrUpdateLocationCode", method = RequestMethod.PUT)
+    public SaveLocationCodeResponseDTO saveOrUpdateLocationCode(@RequestBody SaveLocationCodeRequestDTO request) {
+        SaveLocationCodeResponseDTO response = null;
+        try {
+            response = commonCodeMaintService.saveOrUpdateLocationCode(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new SaveLocationCodeResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping( value = "cm/locCodeBinRelUpdate", method = RequestMethod.PUT )
+    public @ResponseBody LocCodeBinRelResponseDTO locCodeBinRelUpdate(@RequestBody LocCodeBinRelSaveRequestDTO req){
+        LocCodeBinRelResponseDTO response = new LocCodeBinRelResponseDTO();
+        try {
+            if (req != null && req.validate()) {
+                response = commonCodeMaintService.locCodeBinRelUpdate( req );
+            }
+        } catch ( Exception e ) {
+            logger.error( e.getMessage(), e );
+            response = new LocCodeBinRelResponseDTO();
+            response.setMessage( "Service failed due to unexpected exception." + e.getMessage() );
+        }
+        return response;
+    }
+    
+    @RequestMapping( value = "cm/locCodeBinRelList", method = RequestMethod.PUT )
+    public @ResponseBody LocCodeBinRelResponseDTO locCodeBinRelList(@RequestBody LocCodeBinRelListRequestDTO req){
+        LocCodeBinRelResponseDTO response = new LocCodeBinRelResponseDTO();
+        try {
+            if (req != null && req.validate()) {
+                response = commonCodeMaintService.locCodeBinRelList( req );
+            }
+        } catch ( Exception e ) {
+            logger.error( e.getMessage(), e );
+            response = new LocCodeBinRelResponseDTO();
+            response.setMessage( "Service failed due to unexpected exception." + e.getMessage() );
+        }
+        return response;
     }
     
 }
