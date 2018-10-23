@@ -1,4 +1,4 @@
-// LINT_TAG BFCEE8B0CBEB614A185A4D4B2002376B6EB3FA30C9E23567437996CF183A09A
+// LINT_TAG 1093CF023E74FB5485305A41C3ED992C6DE72C4A2EE7EAC5EF6747C8E48FB13A
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -416,39 +416,44 @@ class ncClosureController extends NonconformanceController {
             "loginId":       this.userData.loginId
         };
 
-        this.domain.clearMemoText();
+        //this.domain.clearMemoText();
+        let deferred = this.$q.defer();
 
         if ( cleanup ) {
-            return super.saveAndCleanup( params, cleanup );
+            super.saveAndCleanup( params, cleanup ).then( () => {
+                deferred.resolve();
+            });
         } else {
             let self = this;
-            return this.ncClosureService.saveNcClosure( params )
-                .then( data => {
-                    let dataaaaa = angular.copy(data);
-                    $log.info( 'Received: ', dataaaaa );
-                    let message = data.message;
-                    if ( message ) {
-                        self.warningMessage = self.getVariMessage(message);
-                        angular.element( '#warningMessNcClose' ).modal( 'show' );
-                    } else {
-                        self.ncData.nclinesCls = data.ncLineClsList;
-                        super.ncDataWasSaved ();
-                        self.dataLoading = true;
-                        self.saveCustomElementsData(self.ncLineItem.ncLetter, self.ncLineItem.lineNumber);
-                        self.ncLineItem = self.getNCLine( self.scope.currentNumber );
-                        self.ncLineItem.lineQty = self.getLineQtyFromNclineD( self.ncLineItem.letterAndLine );
-                        self.domain.setNcData( self.ncData );
-                        self.updateWithNcRecord(self.ncData.ncRecord);
-                        if ( !self.processClick ) {
-                            self.checkFromState();
-                        }
-                        self.updateViews(self);
-                        setTimeout( function () {
-                            self.dataLoading = false;
-                        }, 250 );
+            this.ncClosureService.saveNcClosure( params ).then( data => {
+                let dataaaaa = angular.copy(data);
+                $log.info( 'Received: ', dataaaaa );
+                let message = data.message;
+                if ( message ) {
+                    self.warningMessage = self.getVariMessage(message);
+                    angular.element( '#warningMessNcClose' ).modal( 'show' );
+                } else {
+                    self.ncData.nclinesCls = data.ncLineClsList;
+                    super.ncDataWasSaved ();
+                    self.dataLoading = true;
+                    self.saveCustomElementsData(self.ncLineItem.ncLetter, self.ncLineItem.lineNumber);
+                    self.ncLineItem = self.getNCLine( self.scope.currentNumber );
+                    self.ncLineItem.lineQty = self.getLineQtyFromNclineD( self.ncLineItem.letterAndLine );
+                    self.domain.setNcData( self.ncData );
+                    self.updateWithNcRecord(self.ncData.ncRecord);
+                    if ( !self.processClick ) {
+                        self.checkFromState();
                     }
-                } );
+                    self.updateViews(self).then( () => {
+                        deferred.resolve();
+                    });
+                    setTimeout( function () {
+                        self.dataLoading = false;
+                    }, 250 );
+                }
+            } );
         }
+        return deferred.promise;
     }
 
     checkFromState () {
@@ -665,13 +670,16 @@ class ncClosureController extends NonconformanceController {
 
     updateViews (self) {
         $log.info( 'updateViews ncLineItem: ', self.ncLineItem );
+        let deferred = this.$q.defer();
         self.ncLineItemOrig = jQuery.extend( true, {}, self.ncLineItem );
         // this.formatDate();
         self.clsAttachSettings.attachmentGrp = self.ncLineItem.attachmentGrp;
         self.loadMemoTextForLetter(self).then( () => {
             $log.info("assignViewDataSources ncLineItem: ", self.ncLineItem);
             self.assignViewDataSources( self.generalView, self.standardView, self.NCDrawerView );
+            deferred.resolve();
         });
+        return deferred.promise;
     }
 
     updateMemosTextForLetter () {
