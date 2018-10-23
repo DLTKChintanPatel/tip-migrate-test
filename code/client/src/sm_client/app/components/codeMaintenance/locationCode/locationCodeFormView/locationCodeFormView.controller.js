@@ -1,3 +1,4 @@
+// LINT_TAG 4ADA09044FBC4CA59FF03AA16C189118D314E32AF21CD558B333C0C5CE2AE310
 'use strict';
 import LocationCodeController from '../locationCode.controller'
 import { openLoginIdFindForm } from '../../../common/loginIdFindForm/loginIdFindForm.controller';

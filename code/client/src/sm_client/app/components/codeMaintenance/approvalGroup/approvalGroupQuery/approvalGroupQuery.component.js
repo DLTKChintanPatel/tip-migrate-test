@@ -1,4 +1,4 @@
-// LINT_TAG A8F4048A9B6D325659689950297E13A967C6AE009FC0AA1F21A7B4D29F6CE5D5
+// LINT_TAG 6384E06BD24CEF344224E0C32BC1088EE6A85ABEBAA86163FB4627B94B7B98AA
 'use strict';
 import template from './approvalGroupQuery.html!text';
 import controller from './approvalGroupQuery.controller';
