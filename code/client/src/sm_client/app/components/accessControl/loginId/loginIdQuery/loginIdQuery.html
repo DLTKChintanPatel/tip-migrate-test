@@ -1,6 +1,6 @@
 <div id="reporting" class="white-bk">
     <div class="row">
-        <div class="col-md-4 col-sm-4">
+        <div class="col-md-5 col-sm-5">
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].LOGIN_ID}}">{{vm.vari[0].LOGIN_ID}}</label>
                 <input type="text" class="form-control"  ng-model="vm.domain.loginIdQuery.loginid">
@@ -42,7 +42,7 @@
                 <input type="text" class="form-control" ng-model="vm.domain.loginIdQuery.countryCodeId" maxlength="3" capitalize="true"><span ng-click="vm.openCountryCodeFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
             </div>
         </div>
-        <div class="col-md-4 col-sm-4">
+        <div class="col-md-5 col-sm-5">
             <div class="equal-margin">
                 <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].EMAIL}}">{{vm.vari[0].EMAIL}}</label>
                 <input type="text" class="form-control" ng-model="vm.domain.loginIdQuery.email">
@@ -56,8 +56,21 @@
                 <input type="text" class="form-control" ng-model="vm.domain.loginIdQuery.dfltBusinessUnit" maxlength="3" capitalize="true">
             </div>
             <div class="equal-margin">
-                <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DATE_LAST_LOGGED_IN}}">{{vm.vari[0].DATE_LAST_LOGGED_IN}}</label>
-                <input id="login-id-query-last-logged-in" type="text" class="form-control">
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_LAST_LOGGED_IN}}">{{vm.vari[0].DATE_LAST_LOGGED_IN}}</label>
+                <div class="row">
+                    <div class="col-sm-1">
+                        <label class="wrap-lablel">{{vm.vari[0].DATE_FROM}}</label>
+                    </div>
+                    <div class="col-sm-5">
+                        <input type="date" class="form-control" ng-model="vm.domain.loginIdQuery.lastLoggedInDateFrom" ng-change="vm.dateChanged('lastLoggedInDateFrom')">
+                    </div>
+                    <div class="col-sm-1">
+                        <label class="wrap-lablel">{{vm.vari[0].DATE_TO}}</label>
+                    </div>
+                    <div class="col-sm-5" style="padding-left: 0 !important;">
+                        <input type="date" class="form-control" ng-model="vm.domain.loginIdQuery.lastLoggedInDateTo" ng-change="vm.dateChanged('lastLoggedInDateTo')">
+                    </div>
+                </div>
             </div>
             <div class="equal-margin">
                 <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].FAILED_LOGIN_COUNT}}">{{vm.vari[0].FAILED_LOGIN_COUNT}}</label>
@@ -83,7 +96,7 @@
                 <input type="text" class="form-control" ng-model="vm.domain.loginIdQuery.project"><span ng-click="vm.openProjectFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
             </div>
         </div>
-        <div class="col-md-4 col-sm-4">
+        <div class="col-md-2 col-sm-2">
             <div class="pull-right">
                 <div dx-check-box='{value: true}' ng-model="vm.domain.loginIdQuery.activeRecords"></div><label>{{vm.vari[0].ACTIVE}}</label>
                 <button class="btn btn-md  btn-primary" ng-click="vm.clear()">{{ vm.vari[0].CLEAR }}</button>

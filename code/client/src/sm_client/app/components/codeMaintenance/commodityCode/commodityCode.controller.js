@@ -1,13 +1,15 @@
-// LINT_TAG 634C4A0944F407136DBFCED6531C0D9ACCB118690358DAA5EC5C7BCC6541166C
+// LINT_TAG 91163106D321EDF1E90DA1130E82923AAAF648B5AD60B5C3A225A1C267C311C2
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
 
 class CommodityCodeController extends CodeMaintenanceController {
-    constructor(commoditycodeservice, dataService, $state, commoditycodedomain, $stateParams, $q, $scope) {
-        super('commodityCode', dataService, commoditycodedomain, $state, $stateParams, $q, $scope);
+    constructor(commoditycodeservice, dataService, $state, commoditycodedomain, $stateParams, $q, $scope, $compile) {
+        super('commodityCode', dataService, commoditycodedomain, $state, $stateParams, $q, $scope, $compile);
         this.domain = commoditycodedomain;
         this.Scope = $scope.vm;
+        this.$compile = $compile;
+        this.$scope = $scope;
         this.segmentScope = $scope;
         this.dataService = dataService;
         this.userData = this.dataService.getUser().getUserData();

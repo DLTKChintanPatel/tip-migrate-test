@@ -1,3 +1,4 @@
+// LINT_TAG B1189AC9B789CE67E98677EE6702171D3E7348D5E083941279190260CB634A2C
 'use strict';
 import $log from 'hlog';
 import LocationCodeController from '../locationCode.controller'

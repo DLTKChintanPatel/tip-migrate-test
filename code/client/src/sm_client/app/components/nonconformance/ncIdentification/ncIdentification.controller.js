@@ -1,4 +1,4 @@
-// LINT_TAG B1B10C27B2A59D0AD77F6271FF89CC0AC5DFBEA465388C82D39627552CD1CB59
+// LINT_TAG 25E53814D466B3FA6636F88B885545629860F19FBFBF9283F7FDF4BDA61652F
 'use strict';
 import $log from 'hlog';
 import { openAlternatePartFindForm } from '../../common/alternatePartFindForm/alternatePartFindForm.controller';
@@ -794,6 +794,15 @@ class NcIdentificationController extends NonconformanceController {
         return true;
     }
 
+    setTraceableByPart( self, partObject ) {
+        self.isTraceBySerial = partObject.traceBySerialNumber == 'T' ? true : false;
+        let traceByLot = partObject.traceByLotCode == 'T' ? true : false;
+        let traceByDate = partObject.traceByDateCode == 'T' ? true : false;
+        let traceByHeat = partObject.traceByHeatCode == 'T' ? true : false;
+        self.isTraceByLotDateHeat = traceByLot || traceByDate || traceByHeat;
+        self.isTraceByNone = !(self.isTraceBySerial || self.isTraceByLotDateHeat);
+    }
+
     popUpTracebilityModal() {
         if (this.ncRecord.workOrder) {
             let foundSerial = false;
@@ -801,41 +810,83 @@ class NcIdentificationController extends NonconformanceController {
                 workOrder: this.ncRecord.workOrder,
                 businessUnit: this.userData.businessUnit
             };
-            this.workOrderSerials = []
+            this.workOrderSerials = [];
+            let self = this;
             this.ncIdentificationService.getWoSerialNumbers(params).then(data => {
+                $log.info("getWoSerialNumbers: ", data);
                 if (data.message) {
-                    this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    self.warningMessage = self.getVariMessage(data.message);
                     angular.element('#warningMessNcIdent').modal('show');
                 } else {
                     for (let entry of data.snTransCurrList) {
                         let serialNumObj = {
                             "serialNumber": entry.serialnum
                         };
-                        this.workOrderSerials.push(serialNumObj);
+                        self.workOrderSerials.push(serialNumObj);
                         foundSerial = true;
                     }
-                    console.log(`SERIALS: ${JSON.stringify(this.workOrderSerials)}`);
+                    console.log(`SERIALS: ${JSON.stringify(self.workOrderSerials)}`);
                     if (foundSerial) {
-                        this.isTraceBySerial = true;
-                        this.isTraceByLotDateHeat = false;
-                        this.isTraceByNone = false;
-                    } else {
-                        this.isTraceBySerial = false;
-                        this.isTraceByLotDateHeat = false;
-                        if (this.isTraceByLotDateHeatDisabled) {
-                            this.isTraceByLotDateHeat = true;
-                            this.isTraceByNone = false;
+                        self.isTraceBySerial = true;
+                        self.isTraceByLotDateHeat = false;
+                        self.isTraceByNone = false;
+                        if ( self.ncType.promptForTraceability == 'T' ) {
+                            angular.element( '#tracebility' ).modal( 'show' );
+                        } else {
+                            self.clickOkOnTraceModal();
                         }
-                        if (this.isTraceBySerialDisabled) {
-                            this.isTraceBySerial = true;
-                            this.isTraceByNone = false;
+                    } else if ( self.ncRecord.ncPn ) {
+                        // check trace by on item master
+                        let p1 = {
+                            "partNumber": self.ncRecord.ncPn,
+                            "businessUnit": self.userData.businessUnit
+                        }
+                        self.ncIdentificationService.getItemMaster(p1).then( data1 => {
+                            $log.info("getItemMaster: ", data1);
+                            if ( data1.message ) {
+                                self.warningMessage = self.getVariMessage(data1.message);
+                                angular.element('#warningMessNcIdent').modal('show');
+                            } else {
+                                let part = data1.itemMaster;
+                                if ( part ) {
+                                    self.setTraceableByPart(self, part);
+                                } else {
+                                    self.isTraceBySerial = false;
+                                    self.isTraceByLotDateHeat = false;
+                                    if (self.isTraceByLotDateHeatDisabled) {
+                                        self.isTraceByLotDateHeat = true;
+                                        self.isTraceByNone = false;
+                                    }
+                                    if (self.isTraceBySerialDisabled) {
+                                        self.isTraceBySerial = true;
+                                        self.isTraceByNone = false;
+                                    }
+                                }
+                                if (self.ncType.promptForTraceability == 'T') {
+                                    angular.element('#tracebility').modal('show');
+                                } else {
+                                    self.clickOkOnTraceModal();
+                                }
+                            }
+                        });
+                    } else {
+                        self.isTraceBySerial = false;
+                        self.isTraceByLotDateHeat = false;
+                        if (self.isTraceByLotDateHeatDisabled) {
+                            self.isTraceByLotDateHeat = true;
+                            self.isTraceByNone = false;
+                        }
+                        if (self.isTraceBySerialDisabled) {
+                            self.isTraceBySerial = true;
+                            self.isTraceByNone = false;
+                        }
+                        if ( self.ncType.promptForTraceability == 'T' ) {
+                            angular.element( '#tracebility' ).modal( 'show' );
+                        } else {
+                            self.clickOkOnTraceModal();
                         }
                     }
-                    if (this.ncType.promptForTraceability == 'T') {
-                        angular.element('#tracebility').modal('show');
-                    } else {
-                        this.clickOkOnTraceModal();
-                    }
+                    
                 }
             });
         } else {
@@ -849,12 +900,13 @@ class NcIdentificationController extends NonconformanceController {
                 this.isTraceBySerial = true;
                 this.isTraceByNone = false;
             }
+            if ( this.ncType.promptForTraceability == 'T' ) {
+                angular.element( '#tracebility' ).modal( 'show' );
+            } else {
+                this.clickOkOnTraceModal();
+            }
         }
-        if ( this.ncType.promptForTraceability == 'T' ) {
-            angular.element( '#tracebility' ).modal( 'show' );
-        } else {
-            this.clickOkOnTraceModal();
-        }
+        
     }
 
     assignSerial() {
@@ -950,7 +1002,7 @@ class NcIdentificationController extends NonconformanceController {
         if ( this.assigned.length > this.ncRecord.ncLotQty ) {
             this.warningMessForSerial = this.vari[0].SERIAL_NUMS_CANNOT_BE_GREATER_THAN_LOT_QTY;
              angular.element( '#warningMessForSerial' ).modal( 'show' );
-        } else  {
+        } else {
             this.traceBySerialGridData = [];
             for (let i = 0; i < this.assigned.length; i++) {
                 let obj = {

@@ -1,12 +1,12 @@
-// LINT_TAG 45E93614B61204B47D727420C9C41A93950E23C411E558638CF254C7A511D02
+// LINT_TAG 633EF32D3DE5BD2E1B3BA0BD988923D24AD80A7DB093D46DB76EBEFDA1BE388C
 'use strict';
 import $log from 'hlog';
 import CommodityCodeController from '../commodityCode.controller';
 import { openLoginIdFindForm } from '../../../common/loginIdFindForm/loginIdFindForm.controller';
 
 class CommodityCodeQueryController extends CommodityCodeController {
-    constructor(commodityCodeQueryService, dataService, $state, commoditycodedomain, $stateParams, $q, $scope, $location, $timeout, commoditycodeservice) {
-        super(commodityCodeQueryService, dataService, $state, commoditycodedomain, $stateParams, $q, $scope);
+    constructor(commodityCodeQueryService, dataService, $state, commoditycodedomain, $stateParams, $q, $scope, $compile, $location, $timeout, commoditycodeservice) {
+        super(commodityCodeQueryService, dataService, $state, commoditycodedomain, $stateParams, $q, $scope, $compile);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;

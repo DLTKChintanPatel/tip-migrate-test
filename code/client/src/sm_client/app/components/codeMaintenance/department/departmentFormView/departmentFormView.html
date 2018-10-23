@@ -11,7 +11,7 @@
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
                 <label>{{vm.vari[0].DEPARTMENT_CODE}}</label>
-                <input type="text" class="form-control uppercase" ng-model="vm.record.deptCode" ng-change="vm.valueChanged()"  ng-disabled="vm.readOnly" maxlength="20"/>
+                <input type="text" class="form-control uppercase" ng-model="vm.record.deptCode" ng-change="vm.valueChanged()"  ng-disabled="vm.readOnly || vm.record.businessUnit != vm.userData.businessUnit" maxlength="20"/>
             </div>
         </div>
     </div>
@@ -19,7 +19,7 @@
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
                 <label>{{vm.vari[0].DEPARTMENT_NAME}}</label>
-                <input type="text" class="form-control" ng-model="vm.record.deptName" ng-disabled="vm.readOnly" ng-change="vm.valueChanged()" maxlength="20"/>
+                <input type="text" class="form-control" ng-model="vm.record.deptName" ng-disabled="vm.readOnly || vm.record.businessUnit != vm.userData.businessUnit" ng-change="vm.valueChanged()" maxlength="20"/>
             </div>
         </div>
     </div>
@@ -33,8 +33,8 @@
     </div>
     <div class="row">
         <div class="col-md-12">
-            <div dx-check-box="{value: false, text: vm.vari[0].ALLOW_DEPARTMENT_NUMBER_TO_BE_AVAILABLE_ON_THE_DM_VIEWER_QUERY_DROPDOWN_SELECTIONS_WHEN_THE_USER_IS_NOT_LOGGED_IN}" 
-            ng-model='vm.record.appliesToDmViewer' ng-change="vm.valueChanged()" class="dx-check-box-font-fix"  ng-disabled="vm.readOnly"></div>
+            <div dx-check-box="{value: false, bindingOptions: {disabled: 'vm.record.businessUnit != vm.userData.businessUnit || vm.readOnly'}, text: vm.vari[0].ALLOW_DEPARTMENT_NUMBER_TO_BE_AVAILABLE_ON_THE_DM_VIEWER_QUERY_DROPDOWN_SELECTIONS_WHEN_THE_USER_IS_NOT_LOGGED_IN}" 
+            ng-model='vm.record.appliesToDmViewer' ng-change="vm.valueChanged()" class="dx-check-box-font-fix"></div>
         </div>
     </div>
 </div>

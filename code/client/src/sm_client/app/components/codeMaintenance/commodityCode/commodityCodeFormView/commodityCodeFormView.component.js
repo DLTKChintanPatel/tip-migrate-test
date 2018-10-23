@@ -1,4 +1,4 @@
-// LINT_TAG B25CCD0992939963656AF35D747B7553C4291578E08BCE5605F18AD131079045
+// LINT_TAG BB3B202F474B0A9C0CFDEA7473720B0780B4FBA4737A1DCDC8D8D9AF7BAA07DF
 'use strict';
 import template from './commodityCodeFormView.html!text';
 import controller from './commodityCodeFormView.controller';

@@ -1,4 +1,4 @@
-// LINT_TAG 6A7185D8A7583DB185268C3506EE39C049FFE739EDEABEA8FE204BC5AEC77131
+// LINT_TAG E78EE19684646A6F8A2629EFB2998A22B5D00805BC825F67D6BB07974B02CB36
 'use strict';
 import $log from 'hlog';
 import CommodityCodeController from '../commodityCode.controller'
@@ -6,8 +6,8 @@ import GridController from './../../../grid/grid.controller';
 import { getGridInstance, initGridStateStoring, getToolBarConfig } from './../../../grid/grid.controller';
 
 class CommodityCodeListController extends CommodityCodeController {
-    constructor(commodityCodeListService, dataService, $state, commoditycodedomain, $stateParams, $q, $scope, $location, $timeout, commoditycodeservice) {
-        super(commodityCodeListService, dataService, $state, commoditycodedomain, $stateParams, $q, $scope)
+    constructor(commodityCodeListService, dataService, $state, commoditycodedomain, $stateParams, $q, $scope, $compile, $location, $timeout, commoditycodeservice) {
+        super(commodityCodeListService, dataService, $state, commoditycodedomain, $stateParams, $q, $scope, $compile)
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -17,8 +17,8 @@ class CommodityCodeListController extends CommodityCodeController {
         this.commodityCodeService = commoditycodeservice;
         this.domain = commoditycodedomain;
 
-        this.gridListContainer = 'gridListContainer';
-        this.gridListGenericName = 'commodityCodeGridList';
+        this.gridListContainer = this.enums.COMMODITY_CODE_LIST_GRID_CONTAINER;
+        this.gridListGenericName = this.enums.COMMODITY_CODE_LIST_GENERIC_NAME;
         this.gridListConfig = this.getListGridConfigs(this);
 
         let self = this;

@@ -1,6 +1,12 @@
 <div class="white-bk">
     <div class="row margin-btn-rows">
-        <div class="col-md-8 col-sm-8">
+        <div class="col-md-6 col-sm-6">
+            <div class="equal-margin has-feedback">
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].COMMODITY_CODE}}">{{vm.vari[0].COMMODITY_CODE}}</label>
+                <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.commRefNum" readonly />
+            </div>
+        </div>
+        <div class="col-md-6 col-sm-6">
             <div class="pull-right">
                 <button class="btn" title="Beginning" ng-disabled="!vm.allowPrev()" ng-click="vm.firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
                 <button class="btn" title="Back" ng-disabled="!vm.allowPrev()" ng-click="vm.prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
@@ -40,6 +46,12 @@
                 <a id="tab_7" ng-attr-title="{{vm.vari[0].LOGIN_ID_RELATION}}" class="inner_tab wrap-lablel" ui-sref="app.codemaintenance.commoditycode.commoditycodeloginidrelation" aria-controls="tab_disposition"
                     role="tab">
                     {{vm.vari[0].LOGIN_ID_RELATION}}
+                </a>
+            </li>
+            <li role="presentation" ui-sref-active="active">
+                <a id="tab_7" ng-attr-title="{{vm.vari[0].CLAUSE_ID_RELATION}}" class="inner_tab wrap-lablel" ui-sref="app.codemaintenance.commoditycode.commoditycodeclausecoderelation" aria-controls="tab_disposition"
+                    role="tab">
+                    {{vm.vari[0].CLAUSE_ID_RELATION}}
                 </a>
             </li>
         </ul>
