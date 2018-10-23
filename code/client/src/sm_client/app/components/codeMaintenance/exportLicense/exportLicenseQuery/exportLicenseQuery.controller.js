@@ -1,4 +1,4 @@
-// LINT_TAG E456E18FDE8A1E4F9781EF67B2D7E0F9DC1F83B459A4F1B7D44690B281EC43D5
+// LINT_TAG 25DD500510063A5F14D4A0B0EAD5CF2844A1A721E8E87E2CF65086CFB1C08993
 'use strict';
 import $log from 'hlog';
 import ExportLicenseController from './../exportLicense.controller';
@@ -14,6 +14,7 @@ class ExportLicenseQueryController extends ExportLicenseController {
         this.exportLicenseQueryService = exportLicenseQueryService;
         this.exportLicenseService = exportlicenseservice;
         this.parentScope = $scope.$parent.$parent.vm;
+        this.userData = this.dataService.getUser().getUserData();
         super.activate();
         this.domain = exportlicensedomain;
         this.domain.clear();
@@ -37,6 +38,38 @@ class ExportLicenseQueryController extends ExportLicenseController {
             }
         });
     }
+
+    clearQuery(){
+        $log.info( 'clearQuery' );
+        this.domain.queryData = [];
+    }
+
+
+    queryData(){
+        $log.info( 'queryData' );
+        let params = {
+            exportLicense: this.domain.queryData.exportLicense,
+            exportLicenseDesc: this.domain.queryData.exportLicenseDesc,
+            exportAgency: this.domain.queryData.exportAgency,
+            exportDestCountry: this.domain.queryData.exportDestCountry,
+            exportDatePrepared: this.domain.queryData.exportDatePrepared,
+            exportDateValid: this.domain.queryData.exportDateValid,
+            exportType: this.domain.queryData.exportType,
+            pmddtcCode: this.domain.queryData.pmddtcCode,
+            RStatus: this.domain.active == true ? "A" : "I",
+            businessUnit: this.userData.businessUnit
+        };
+        this.dataService.getExportLicenseQueryResult( params )
+            .then( data => {
+                $log.info( 'getExportLicenseQueryResult: ', data );
+                if ( data.data.message ) {
+                    this.warningMessage = data.data.message;
+                    angular.element('#warningModal').modal('show');
+                } else {
+                    this.navToListTab();
+                }
+            } );
+    } 
   
 }
 
