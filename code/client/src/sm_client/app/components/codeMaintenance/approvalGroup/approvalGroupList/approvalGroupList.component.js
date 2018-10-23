@@ -1,4 +1,4 @@
-// LINT_TAG B43DCA8EE0399E79FBFFC1FB059B4C9519EF31C6EAF0E26C009E02D1D97FC16
+// LINT_TAG 1B8CB534A080370DFC4AAFBF48E8E8A989E4A787CF5F66F5EF14F7CB0EDBF76C
 'use strict';
 import template from './approvalGroupList.html!text';
 import controller from './approvalGroupList.controller';

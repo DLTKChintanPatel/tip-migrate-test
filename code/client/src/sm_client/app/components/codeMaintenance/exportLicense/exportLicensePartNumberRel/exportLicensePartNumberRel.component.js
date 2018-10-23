@@ -1,4 +1,4 @@
-// LINT_TAG BFD6086BBB79201B69A2635985964629EEC91CFE56AAB09ADF9DFEB00575807D
+// LINT_TAG DA9F8896143F1E95A6190ACD6B2C3C0EBC6800F55291C2961DD9AA5879474390
 'use strict';
 import template from './exportLicensePartNumberRel.html!text';
 import controller from './exportLicensePartNumberRel.controller';

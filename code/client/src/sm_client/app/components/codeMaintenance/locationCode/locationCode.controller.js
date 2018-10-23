@@ -1,11 +1,11 @@
-// LINT_TAG D6F743D339339001EBC99FCE39A9CC5C6FA840249067F2809446A654E03DA9DB
+// LINT_TAG A003111540477059C5233B60B15E73D90686255AB791D4A3012F0F362E8EC71E
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
 
 class LocationCodeController extends CodeMaintenanceController {
-    constructor(locationcodeservice, dataService, $state, locationcodedomain, $stateParams, $q, $scope) {
-        super('locationCode', dataService, locationcodedomain, $state, $stateParams, $q, $scope);
+    constructor(locationcodeservice, dataService, $state, locationcodedomain, $stateParams, $q, $scope, $compile) {
+        super('locationCode', dataService, locationcodedomain, $state, $stateParams, $q, $scope, $compile);
         this.domain = locationcodedomain;
         this.Scope = $scope.vm;
         this.segmentScope = $scope;
@@ -13,6 +13,7 @@ class LocationCodeController extends CodeMaintenanceController {
         this.userData = this.dataService.getUser().getUserData();
         this.locationCodeService = locationcodeservice;
         this.vari = this.dataService.returnLanguage();
+        this.$compile = $compile;
 
         if ( !this.vari ) {
             this.initLanguage( $timeout );
@@ -29,7 +30,7 @@ class LocationCodeController extends CodeMaintenanceController {
             self.vari = self.dataService.returnLanguage();
         });
         $scope.$on('tip:logout', ( ) => {
-            $log.info("OperationCodeController tip:logout");
+            $log.info("LocationCodeController tip:logout");
             this.removeOrAddListeners(false);
             var doLogout = this.cleanup("tip:logout");
             if ( angular.isUndefined(doLogout) ) {
@@ -52,7 +53,7 @@ class LocationCodeController extends CodeMaintenanceController {
 
         let params = {
             isNew: this.domain.newRecord,
-            commRecord: record,
+            locCode: record,
             businessUnit: this.userData.businessUnit
         };
 
@@ -63,12 +64,12 @@ class LocationCodeController extends CodeMaintenanceController {
                     // this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     // angular.element('#warningMessLocationCode').modal('show');
                 } else {
-                    this.domain.currentSelectedRecord = data.commRecord;
+                    this.domain.currentSelectedRecord = data.locCode;
                     if ( this.domain.newRecord == true ) {
-                        this.domain.originalGridData.push( data.commRecord );
+                        this.domain.originalGridData.push( data.locCode );
                         this.domain.currentRecordIndex = ( this.domain.originalGridData.length - 1 );
                     } else {
-                        this.domain.originalGridData[this.domain.currentRecordIndex] = data.commRecord;
+                        this.domain.originalGridData[this.domain.currentRecordIndex] = data.locCode;
                     }
                     this.domain.saveCancel();
                     this.segmentScope.$broadcast('RECORD_CHANGED');
@@ -108,10 +109,10 @@ class LocationCodeController extends CodeMaintenanceController {
 
         let params = {
             isNew: false,
-            commRecord: this.domain.currentSelectedRecord,
+            locCode: this.domain.currentSelectedRecord,
             businessUnit: this.userData.businessUnit
         }
-        params.commRecord.RStatus = "I";
+        params.locCode.RStatus = "I";
 
         this.saveUpdateLocationCode( params )
             .then( data => {
@@ -143,10 +144,10 @@ class LocationCodeController extends CodeMaintenanceController {
 
         let params = {
             isNew: false,
-            commRecord: this.domain.currentSelectedRecord,
+            locCode: this.domain.currentSelectedRecord,
             businessUnit: this.userData.businessUnit
         }
-        params.commRecord.RStatus = "A";
+        params.locCode.RStatus = "A";
 
         this.saveUpdateLocationCode( params )
             .then( data => {

@@ -1,4 +1,4 @@
-// LINT_TAG 49FE88F294ABF68E93422D01E61CABFE14EFDD5470FF41CD965FBB61C6D7DAD0
+// LINT_TAG 1C83C7F891F15AA45EF5A1B5E0D0CC69D201EB1A6D2BE7D948E5A4430E6AA739
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4343,6 +4343,25 @@ class DataService {
 
     listClauseCodes(params) {
         return this.doPut('cm/listClauseCodes', params);
+    }
+
+    getExportLicenseQueryResult(params) {
+        return this.doPut('exportLicense/query', params);
+    }
+    listLocationCodes(params) {
+        return this.doPut('cm/getLocationCodeList', params);
+    }
+
+    saveUpdateLocationCode(params) {
+        return this.doPut('cm/saveOrUpdateLocationCode', params);
+    }
+
+    listLocationCodeBinLocations(params) {
+        return this.doPut('cm/locCodeBinRelList', params);
+    }
+
+    saveUpdateLocationCodeBinLocation(params){
+        return this.doPut('cm/locCodeBinRelUpdate', params);
     }
 
     static factory ( $q, $http, restService ) {

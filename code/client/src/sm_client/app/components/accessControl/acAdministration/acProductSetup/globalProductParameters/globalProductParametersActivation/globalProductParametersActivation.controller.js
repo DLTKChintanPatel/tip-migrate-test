@@ -1,4 +1,4 @@
-// LINT_TAG DD7179612F9E7FB211FD715026409A31A9614E4FC903D38E7D0AF555917799EE
+// LINT_TAG F3525CFA4A396C79CD4C38E5142B4177ABF90471B6FFC69A3DC53DE6299609CD
 'use strict';
 //import $log from 'hlog';
 import globalProductParametersController from '../globalProductParameters.controller';
