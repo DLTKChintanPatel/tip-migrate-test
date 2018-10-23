@@ -1,4 +1,4 @@
-// LINT_TAG 583C2487D0F31DC25B88E89C8EDD372DCF6A425E6CF11B7DC532E5E03CBC35A0
+// LINT_TAG 9C6A131EBE9A5D18DB0F2282A147E12F7F23DFD1031BDB36CB30C8CF29E6BD1D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,11 +9,15 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.AcIdSecgrpRel;
 import com.tiptech.tipqadatamodel.domain.AcIdsBum;
 import com.tiptech.tipqadatamodel.domain.AcIdsBumAudit;
+import com.tiptech.tipqadatamodel.domain.GAgentOptions;
 import com.tiptech.tipqadatamodel.domain.GAgentServers;
+import com.tiptech.tipqadatamodel.domain.GAgents;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.SnSetup;
+import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import java.math.BigDecimal;
+import java.sql.Clob;
 import java.sql.SQLException;
 import static java.util.Objects.isNull;
 import org.hibernate.Criteria;
@@ -1955,7 +1959,7 @@ public class BusinessUnitHelperDAO {
     }
     
     public void insertDefaultSapOutboundAgents(Session session, String businessUnit, Long agentServerPk) throws SQLException{
-        StringBuilder sb = new StringBuilder(2000);
+        //long interfaceOptionsPk = 0L;
         
         //TODO 10/21/2018 - need to query for the AGENT_OPTIONS_PK value in G_AGENT_OPTIONS for the entry that contains TSAPOptions
         //the returned value will be the interfaceOptionsPk that is passed in to insertAgentStatus - unlike the other interface
@@ -1964,63 +1968,81 @@ public class BusinessUnitHelperDAO {
         String[] agentType= 
         {"VendorAproval", "ReceiverOut", "Certifications", "PurchaseUpdates", "RiRoutingsInterface"};
         
-        sb.append("INSERT INTO G_AGENTS (BUSINESS_UNIT, SERVICE_TYPE, INTERFACE_TYPE, AGENT_TYPE) \n" +
-                    "VALUES (:BUSINESS_UNIT, :SERVICE_TYPE, :INTERFACE_TYPE, :AGENT_TYPE) ");
+        //long gAgentsPk = 0L;
+        //long agentOptionsPk = 0L;
         
-        SQLQuery query = session.createSQLQuery(sb.toString());
         for(int i = 0; i < agentType.length; i++){
-            query.setParameter("BUSINESS_UNIT", businessUnit);
-            query.setParameter("SERVICE_TYPE", "SAP");
-            query.setParameter("INTERFACE_TYPE", "QATOSAP");
-            query.setParameter("AGENT_TYPE", agentType[i]);
+            GAgents agentSettings = new GAgents();
+            agentSettings.setBusinessUnit(businessUnit);
+            agentSettings.setServiceType("SAP");
+            agentSettings.setInterfaceType("QATOSAP");
+            agentSettings.setAgentType(agentType[i]);
             
-            query.executeUpdate();
+            session.save(agentSettings);
+            
+            //gAgentsPk = agentSettings.getAgentPk();
+            
+            //if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
+            //    gAgentsPk++;
+            //}
         } 
         
         //TODO 10/21/2018 - need to add call to insertAgentOptions and then insertAgentStatus for each agent type
     }
     
     public void insertDefaultTipQaInboundAgents(Session session, String businessUnit, Long agentServerPk) throws SQLException{
-        StringBuilder sb = new StringBuilder(2000);
-        
-        //TODO 10/21/2018 - need to add call to insertAgentOptions passing in 'tipqainbound' the returned value
-        //will be the interfaceOptionsPk that is passed in to insertAgentStatus
+        long interfaceOptionsPk = this.insertAgentOptions(session, "tipqainbound");
         
         String[] agentType= 
         {"Contract", "ItemMaster", "Commodity", "Department", "Vendor", "WorkOrder", "POLine",
             "Receiver", "ReceiverStock", "SNConfig", "Routing", "Customer", "NC", "Gage",
             "GtCalibration", "Personnel", "SpecificCriteria"};
         
-        sb.append("INSERT INTO G_AGENTS (BUSINESS_UNIT, SERVICE_TYPE, INTERFACE_TYPE, AGENT_TYPE) \n" +
-                    "VALUES (:BUSINESS_UNIT, :SERVICE_TYPE, :INTERFACE_TYPE, :AGENT_TYPE) ");
+        long gAgentsPk = 0L;
+        long agentOptionsPk = 0L;
         
-        SQLQuery query = session.createSQLQuery(sb.toString());
         for(int i = 0; i < agentType.length; i++){
-            query.setParameter("BUSINESS_UNIT", businessUnit);
-            query.setParameter("SERVICE_TYPE", "TIPA");
-            query.setParameter("INTERFACE_TYPE", "HOSTTOQA");
-            query.setParameter("AGENT_TYPE", agentType[i]);
+            GAgents agentSettings = new GAgents();
+            agentSettings.setBusinessUnit(businessUnit);
+            agentSettings.setServiceType("TIPQA");
+            agentSettings.setInterfaceType("HOSTTOQA");
+            agentSettings.setAgentType(agentType[i]);
             
-            query.executeUpdate();
+            session.save(agentSettings);
+            
+            gAgentsPk = agentSettings.getAgentPk();
+            
+            if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
+                gAgentsPk++;
+            }
+            
+            agentOptionsPk = this.insertAgentOptions(session, agentType[i]);
+            
+            this.insertAgentStatus(session, agentServerPk, gAgentsPk, interfaceOptionsPk, agentOptionsPk);
         } 
         
-        //TODO 10/21/2018 - need to add call to insertAgentOptions and then insertAgentStatus for each agent type
     }
     
     private GAgentServers getAgentServer(Session session, String serverName){
         StringBuilder sql = new StringBuilder(2048);
-        sql.append(" SELECT AGENT_SERVER FROM G_AGENT_SERVERS WHERE AGENT_SERVER = :serverName ");          
+        sql.append(" SELECT * FROM G_AGENT_SERVERS WHERE AGENT_SERVER = :serverName ");          
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("serverName", serverName);
         query.addEntity(GAgentServers.class);
-        GAgentServers result =  (GAgentServers) query.uniqueResult();
+        GAgentServers result = (GAgentServers) query.uniqueResult();
         return result;
     }
     
     public long insertAgentServer(Session session, String serverName) throws SQLException{
         StringBuilder sb = new StringBuilder(2000);
         
-        sb.append(" INSERT INTO G_AGENT_SERVERS (AGENT_SERVER) SELECT (:serverName) \n " +
+        String fromClause = "";
+        
+        if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
+            fromClause = "from dual";
+        }
+        
+        sb.append(" INSERT INTO G_AGENT_SERVERS (AGENT_SERVER) Select :serverName \n " + fromClause +
                     " WHERE NOT EXISTS (SELECT AGENT_SERVER FROM G_AGENT_SERVERS WHERE AGENT_SERVER = :serverName) ");
         
         SQLQuery query = session.createSQLQuery(sb.toString());
@@ -2051,10 +2073,7 @@ public class BusinessUnitHelperDAO {
         query.executeUpdate();        
     }
     
-    public void insertAgentOptions(Session session, String agentName) throws SQLException{
-        //TODO 10/21/2018 - need to change this method to return the G_AGENT_OPTIONS_PK value 
-        StringBuilder sb = new StringBuilder(2000);
-        
+    public long insertAgentOptions(Session session, String agentName) throws SQLException{
         String agentOptions = "";
         
         switch (agentName.toLowerCase()){
@@ -2147,14 +2166,25 @@ public class BusinessUnitHelperDAO {
                 break;
         }
         
-        sb.append("INSERT INTO G_AGENT_OPTIONS (AGENT_OPTIONS, REVISED_BY, DATE_REVISED) \n" +
-                    "VALUES (:AGENT_OPTIONS, :REVISED_BY, :DATE_REVISED)");
         
-        SQLQuery query = session.createSQLQuery(sb.toString());
-        query.setParameter("AGENT_OPTIONS", agentOptions);
-        query.setParameter("REVISED_BY", "system");
-        query.setParameter("DATE_REVISED", dateUtils.getCurrentDBDate());
-        query.executeUpdate();                
+        long agentOptionsPk = 0L;
+        
+        Clob clob = org.hibernate.Hibernate.getLobCreator(session).createClob(agentOptions);
+        
+        GAgentOptions gAgentOptions = new GAgentOptions();
+        gAgentOptions.setAgentOptions(clob);
+        gAgentOptions.setRevisedBy("system");
+        gAgentOptions.setDateRevised(dateUtils.getCurrentDBDate());
+            
+        session.save(gAgentOptions);
+            
+        agentOptionsPk = gAgentOptions.getAgentOptionsPk();
+            
+        if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
+            agentOptionsPk++;
+        } 
+        
+        return agentOptionsPk;
     }
     
     
