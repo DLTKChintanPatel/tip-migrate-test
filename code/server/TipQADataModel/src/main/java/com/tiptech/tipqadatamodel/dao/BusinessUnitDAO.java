@@ -1,4 +1,4 @@
-// LINT_TAG 235347703CB428AE80DCC794B0089B31F9A77CB9EF8E82B87C18FAF77FF8DA80
+// LINT_TAG 4C8BBAFA079B610AA66CD066BEAA7CD8C86DE52F0B459BCDD371740CA899246D
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcIdSecgrpRel;
@@ -360,6 +360,26 @@ public class BusinessUnitDAO extends BaseDAO {
             session.close();
         }
         return success;
+    }
+    
+    public void saveOrUpdateObject(Object object){
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try{
+           tx = session.beginTransaction();
+           tx.setTimeout(1000);
+           session.saveOrUpdate(object);
+
+           tx.commit();
+           session.close();
+        }catch(Exception e){
+            if(tx != null){
+                tx.rollback();
+            }
+            throw e;
+        } finally {
+            session.close();
+        }
     }
     
      public AcIdsBum getAcIdsBumByBusinessUnitAndLoginId(String businessUnit, String loginid, String modifiedBy) throws SQLException {
