@@ -1,4 +1,4 @@
-// LINT_TAG 4A329DDC705F00F3F9C6C25F1CCCF538640251EBC49A6DD737CFC2687396F818
+// LINT_TAG F4640D1F190CF72D611276C3A6DA97D3F97E32D23CA7086AEC8C58801A83736
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -150,6 +150,35 @@ class BusinessUnitSetupController extends ComponentController {
         this.buscope.$broadcast('CANCEL_DATA');
     }
 
+    deleteBuConfirm(){
+        this.warningYesNoMessage = this.vari[0].CONFIRM_BU_DELETE
+        angular.element("#menuItemBuWarningYesNoModal").modal("show")
+        this.softWarningMessageClickYes = this.deleteRecord
+        this.softWarningMessageClickNo = null;
+    }
+
+    deleteRecord(){
+        let params = {
+            businessUnitObj :   this.domain.currentBuRecord,
+            isCreating:         false,
+            isUpdating:         false,
+            isDeleting:         true
+
+     // save data
+        }
+        this.dataService.saveOrUpdateBusinessUnit(params).then(data =>{
+            if(data.data.message){
+                this.warningMessage = data.data.message;
+                angular.element("#menuItemBuWarningModal").modal("show")
+                this.preventWarningMessageClickOk = null
+            }
+            else{
+                this.domain.businessUnitList = []
+                this.$state.go( 'app.accesscontrol.businessunitsetup.businessunitlist', {}, { "reload": 'app.accesscontrol.businessunitsetup.businessunitlist' } );
+            }
+        });
+    }
+
      // save data
      saveData(){
         let buObjReq = {}
@@ -190,6 +219,7 @@ class BusinessUnitSetupController extends ComponentController {
             businessUnitObj :   buObjReq,
             isCreating:         buObjReq.gbusinessUnitPk? false: true,
             isUpdating:         buObjReq.gbusinessUnitPk? true: false,
+            isDeleting:         false
             // useHistory:         this.useHistory
         }
         this.dataService.saveOrUpdateBusinessUnit(params).then(data =>{
