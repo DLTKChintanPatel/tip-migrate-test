@@ -1,4 +1,4 @@
-// LINT_TAG 57623E57190F88D64A226DB00F6EFB27EDAE022DCE28006A7A480502246FB4AA
+// LINT_TAG D13CC4197A096BB6B60378726DE231B867B77B8E7EAB1D87D35BCF888942E988
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4321,6 +4321,10 @@ class DataService {
 	
     getAllowedModules(params) {
         return this.doPut("getAllowedModules", params);
+    }
+
+    listClauseCodes(params) {
+        return this.doPut('cm/listClauseCodes', params);
     }
 
     static factory ( $q, $http, restService ) {

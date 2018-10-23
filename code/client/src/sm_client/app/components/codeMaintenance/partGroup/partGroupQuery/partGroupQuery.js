@@ -1,15 +1,13 @@
-// LINT_TAG 7D0D87D9FE336ED448641E9F395C3CD4AE2DDCD17FFDCA7F078EDC6210971460
+// LINT_TAG E298B9305EC08D7B1CC1F019D9C6D2FCDE105F1384C4DA9E6D833CEFA2B53EE2
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
 import 'angular-sanitize';
 import partGroupQueryComponent from './partGroupQuery.component';
 import partGroupQueryService from './partGroupQuery.svc';
-import clauseCodeFindForm from '../../../common/clauseCodeFindForm/clauseCodeFindForm';
 
 let partGroupQuery = angular.module('partGroupQuery', [
-	'ui.router','dx','ngSanitize','app.common', 'grid',
-    clauseCodeFindForm.name
+	'ui.router','dx','ngSanitize','app.common', 'grid'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

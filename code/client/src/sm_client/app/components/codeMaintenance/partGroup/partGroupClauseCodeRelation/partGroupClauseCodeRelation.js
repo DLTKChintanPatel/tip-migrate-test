@@ -1,4 +1,4 @@
-// LINT_TAG 26EAD610744C52D738E1B7153380377F0FD03A328BD773A2CCAF290187046565
+// LINT_TAG BB3BF48CD04F17AA2311576BD22B15BFDC35A66D6BC02D5416798D45F5CD440E
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -12,12 +12,11 @@ import partGroupClauseCodeRelationService from './partGroupClauseCodeRelation.sv
 import 'angular-ui-sortable';
 import Grid from '../../../grid/grid';
 import PivotGrid from '../../../pivotGrid/pivotGrid';
-import clauseCodeFindForm from '../../../common/clauseCodeFindForm/clauseCodeFindForm';
 // import TipAdminUIDrawer from '../../common/adminUiDrawer/adminUiDrawer';
 // import TipqaUi from '../../common/tipqaUi/tipqaUi';
 
 let partgroupclauseCoderelation = angular.module('partgroupclausecoderelation', [
-    'ui.router','dx','ngSanitize','app.common','ui.sortable', 'grid', 'pivotgrid', clauseCodeFindForm.name
+    'ui.router','dx','ngSanitize','app.common','attachmentBar', 'ui.sortable', 'grid', 'pivotgrid'
     // 'adminuidrawer','tipqauicomponent'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{

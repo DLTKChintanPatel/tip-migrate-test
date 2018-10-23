@@ -1,4 +1,4 @@
-// LINT_TAG E41D3A600C4157BA1A91303DE1DEDE0A0DECB1218469AEFE74C9C32D99D0376
+// LINT_TAG 24FD1C9F0953229A0A35B8F2E58AACE9FBB9BE5D1E71FADD6A03C873FB28720B
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2954,6 +2954,12 @@ class AppController extends ComponentController {
                                         "accessType": "E"
                                         //"isVisible": this.userCanViewPage('RIfrmGWarehouse92'),
                                         //"accessType": this.userData.menuAccessMap["RIfrmGWarehouse92"] ? this.userData.menuAccessMap["RIfrmGWarehouse92"].accessType : "N"
+                                    },
+                                    {
+                                        "name": lang.PART_GROUP,
+                                        "url": "app.codemaintenance.partgroup.partgroupquery",
+                                        "isVisible": this.userCanViewPage('NCfrmGPartGroup188'),
+                                        "accessType": this.userData.menuAccessMap["NCfrmGPartGroup188"] ? this.userData.menuAccessMap["NCfrmGPartGroup188"].accessType : "N"
                                     }
                                 ]
                             }

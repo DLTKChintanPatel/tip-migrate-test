@@ -1,4 +1,4 @@
-// LINT_TAG 5B47A5CBFE8646A3519F3BC09A76979C0668DF21EB4BEE39AED4BBD2AC298562
+// LINT_TAG 8A72DE588AFB4050AEC7ACB0F190CC8304F511DA859E056EA511179F93C39562
 'use strict';
 import $log from 'hlog';
 import PartGroupController from '../partGroup.controller'
@@ -17,8 +17,8 @@ class PartGroupListController extends PartGroupController {
         this.partGroupService = partgroupservice;
         this.domain = partgroupdomain;
 
-        this.gridListContainer = 'gridListContainer';
-        this.gridListGenericName = 'partGroupGridList';
+        this.gridListContainer = this.enums.PART_GROUP_LIST_GRID_CONTAINER;
+        this.gridListGenericName = this.enums.PART_GROUP_LIST_GENERIC_NAME;
         this.gridListConfig = this.getListGridConfigs(this);
 
         let self = this;

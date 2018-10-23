@@ -1,4 +1,4 @@
-// LINT_TAG F37B965EE9E7F1EB7B42543509B58040A4388C5F78581919BDC3BCB73D1D47C0
+// LINT_TAG 4AE064E05A3D961212985E1509CA2B39555B69BAC14DB8D9D97635422D0C3634
 'use strict';
 
 class Enums {
@@ -367,8 +367,18 @@ class Enums {
         this.WAREHOUSE_LIST_GENERIC_NAME = "masterDataWarehouseListGenericName";
         this.WAREHOUSE_PART_NUMBER_LIST_GRID_CONTAINER = "wareHousePartNumberRelationGridContainer";
         this.WAREHOUSE_PART_NUMBER_LIST_GENERIC_NAME = "wareHousePartNumberRelationGenericName";
+        this.FACTORY_CODE_LIST_GRID_CONTAINER = "factoryCodeListGridContainer";
+        this.FACTORY_CODE_LIST_GENERIC_NAME = "factoryCodeListGenericName";
+        this.COMMODITY_CODE_LIST_GRID_CONTAINER = "commodityCodeListGridContainer";
+        this.COMMODITY_CODE_LIST_GENERIC_NAME = "commodityCodeListGenericName";
+        this.PART_GROUP_LIST_GRID_CONTAINER = "partGroupListGridContainer";
+        this.PART_GROUP_LIST_GENERIC_NAME = "partGroupListGenericName";
         this.COMMODITY_CODE_LOGIN_ID_RELATION_LIST_GRID_CONTAINER = "commodityCodeLoginIdRelationListGridContainer";
         this.COMMODITY_CODE_LOGIN_ID_RELATION_LIST_GENERIC_NAME = "commodityCodeLoginIdRelationListGenericName";
+        this.COMMODITY_CODE_CLAUSE_CODE_RELATION_LIST_GRID_CONTAINER = "commodityCodeClauseCodeRelationListGridContainer";
+        this.COMMODITY_CODE_CLAUSE_CODE_RELATION_LIST_GENERIC_NAME = "commodityCodeClauseCodeRelationListGenericName";
+        this.PART_GROUP_CLAUSE_CODE_RELATION_LIST_GRID_CONTAINER = "partGroupClauseCodeRelationListGridContainer";
+        this.PART_GROUP_CLAUSE_CODE_RELATION_LIST_GENERIC_NAME = "partGroupClauseCodeRelationListGenericName";
 
         //Approval Group Maintenance
         this.APPROVAL_GROUP_LIST_GRID_CONTAINER = "approvalGroupListGridContainer";

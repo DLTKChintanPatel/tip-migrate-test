@@ -1,4 +1,4 @@
-// LINT_TAG DBC8A957DCEDE55DC888B73902E40CBD987B04EC2FB21D85CCD05EC9C5280616
+// LINT_TAG 375E8F8FD1ECEE5EC9962877EFF477559947FF0E48023DBA74D6381704670172
 'use strict';
 import $log from 'hlog';
 import CommodityCodeController from '../commodityCode.controller';
@@ -86,7 +86,7 @@ class CommodityCodeLoginIdRelationController extends CommodityCodeController {
         gridConfig.height = 500;
         gridConfig.bindingOptions = {
             "dataSource": 'vm.results',
-            "allowEditiing": 'vm.gridcanedit'
+            "editing.allowUpdating": 'vm.gridcanedit'
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
@@ -141,7 +141,7 @@ class CommodityCodeLoginIdRelationController extends CommodityCodeController {
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
             if (!self.domain.recordEdited) {
-                let key = e.selectedRowsKeys.length > 0? e.selectedRowsKeys[0] : null;
+                let key = e.selectedRowKeys.length > 0? e.selectedRowKeys[0] : null;
                 self.selectedRelationKey = key;
             }
         };
@@ -168,7 +168,7 @@ class CommodityCodeLoginIdRelationController extends CommodityCodeController {
         if ( this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.commRefNum ) {
             let params = {
                 "commRefNum": this.domain.currentSelectedRecord.commRefNum,
-                "businessUnit":  this.domain.currentSelectedRecord.businessUnit,
+                "businessUnit":  this.domain.currentSelectedRecord.businessUnit
             };
             this.listCommodityCodeLoginIdRelations( params ).then( data =>{
                 if ( data.message ) {
@@ -213,6 +213,7 @@ class CommodityCodeLoginIdRelationController extends CommodityCodeController {
             }
             this.commodityCodeLoginIdRelationListData.push(entry);
             this.selectedRelationKey = entry;
+            this.newRelation = true;
             this.domain.recordIsEdited();
         }
     }
@@ -233,7 +234,7 @@ class CommodityCodeLoginIdRelationController extends CommodityCodeController {
                         for(let loginIdEntry of data.loginIdList) {
                             if(loginIdEntry.loginId === keyData.loginId) {
                                 let count = 0;
-                                for(let relation of this.commodityCodeLoginIdRelationListData.length) {
+                                for(let relation of this.commodityCodeLoginIdRelationListData) {
                                     if(relation.loginId === keyData.loginId) {
                                         count++;
                                     }
@@ -271,14 +272,14 @@ class CommodityCodeLoginIdRelationController extends CommodityCodeController {
             let dataGrid = getGridInstance(this.commodityCodeLoginIdRelationListGridContainer);
             dataGrid.byKey(this.selectedRelationKey).then(keyData => {
                 let params = {
-                    "isNew": this.selectedRelationKey === undefined,
-                    "isUpdate": this.selectedRelationKey !== undefined,
+                    "isNew": this.newRelation,
+                    "isUpdate": !this.newRelation,
                     "isDelete": false,
-                    "commRefNum": this.currentSelectedRecord.commRefNum,
+                    "commRefNum": this.domain.currentSelectedRecord.commRefNum,
                     "loginId": keyData.loginId,
                     "businessUnit": this.userData.businessUnit
                 };
-                this.saveUpdateComodityCodeLoginIdRelation(params).then(data => {
+                this.saveUpdateCommodityCodeLoginIdRelation(params).then(data => {
                     if (data.message) {
                         this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                         angular.element("#commodityCodeLoginIdRelationWarningModal").modal("show");
@@ -318,10 +319,11 @@ class CommodityCodeLoginIdRelationController extends CommodityCodeController {
                 "isNew": false,
                 "isUpdate": false,
                 "isDelete": true,
-                "commRefNum": this.currentSelectedRecord.commRefNum,
-                "loginId": record.loginId
+                "commRefNum": this.domain.currentSelectedRecord.commRefNum,
+                "loginId": record.loginId,
+                "businessUnit": this.userData.businessUnit
             };
-            this.saveUpdateComodityCodeLoginIdRelation(params).then(data => {
+            this.saveUpdateCommodityCodeLoginIdRelation(params).then(data => {
                 if (data.message) {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     angular.element("#commodityCodeLoginIdRelationWarningModal").modal("show");
@@ -345,7 +347,7 @@ class CommodityCodeLoginIdRelationController extends CommodityCodeController {
     }
 
     warningModalOkClick() {
-        let action = this.clickOkAction();
+        let action = this.clickOkAction;
         this.clickOkAction = null;
         if(action) {
             action();

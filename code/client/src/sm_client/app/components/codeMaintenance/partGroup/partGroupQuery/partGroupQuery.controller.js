@@ -1,8 +1,7 @@
-// LINT_TAG E8DAD2258D26BCFD3B0F65BDDFD8BAEDBCABCA921C316C3A1A99DB6DA6CDD58
+// LINT_TAG C25F9DDC79CCC3D34C3771A5BCCA9FD7DE7B4BB6495750B555EB5B40F0D1F85E
 'use strict';
 import $log from 'hlog';
 import PartGroupController from '../partGroup.controller';
-import { openClauseCodeFindForm } from '../../../common/clauseCodeFindForm/clauseCodeFindForm.controller';
 
 class PartGroupQueryController extends PartGroupController {
     constructor(partGroupQueryService, dataService, $state, partgroupdomain, $stateParams, $q, $scope, $compile, $location, $timeout, partgroupservice) {
@@ -53,18 +52,6 @@ class PartGroupQueryController extends PartGroupController {
 
     listPartGroups( params ) {
         return this.dataService.listPartGroups(params).then(result => result.data);
-    }
-
-    openClauseCodeForm(){
-        angular.element("#clauseCodeQuery").modal("show")
-        openClauseCodeFindForm(this);
-    }
-
-    clauseCodeFindFormGridClickOK(selectedRow){
-        angular.element('#clauseCodeQuery').modal('hide');
-        if(selectedRow && selectedRow[0].clauseCode){
-            this.domain.queryData.clauseCode = selectedRow[0].clauseCode;
-        }
     }
 }
 

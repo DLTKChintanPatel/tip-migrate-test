@@ -1,4 +1,4 @@
-// LINT_TAG C81168725B141512CF0D9F22EFFD980CF396712B081124124EF6935EBB06F996
+// LINT_TAG 27092DBC7A8D8FC56163B73F8B0EA19E1DAECE5E9825C7ADC3FE73B7A146CE32
 'use strict';
 import $log from 'hlog';
 import CommodityCodeController from '../commodityCode.controller'
@@ -17,8 +17,8 @@ class CommodityCodeListController extends CommodityCodeController {
         this.commodityCodeService = commoditycodeservice;
         this.domain = commoditycodedomain;
 
-        this.gridListContainer = 'gridListContainer';
-        this.gridListGenericName = 'commodityCodeGridList';
+        this.gridListContainer = this.enums.COMMODITY_CODE_LIST_GRID_CONTAINER;
+        this.gridListGenericName = this.enums.COMMODITY_CODE_LIST_GENERIC_NAME;
         this.gridListConfig = this.getListGridConfigs(this);
 
         let self = this;

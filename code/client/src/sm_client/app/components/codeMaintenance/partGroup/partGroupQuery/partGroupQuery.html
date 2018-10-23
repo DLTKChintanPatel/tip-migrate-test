@@ -27,29 +27,13 @@
     <div class="row">
         <div class="col-md-3 col-sm-6">
             <div class="equal-margin has-feedback">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].LOGIN_ID}}">{{vm.vari[0].LOGIN_ID}}</label>
-                <div class="input-group add-on">
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].LOGIN_ID}}">{{vm.vari[0].CLAUSE_ID}}</label>
+                <!-- <div class="input-group add-on"> -->
                     <input type="text" maxlength="8" class="form-control" ng-model="vm.domain.queryData.clauseCode">
-                    <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;" ng-click="vm.openClauseCodeForm()">
+                    <!-- <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;" ng-click="vm.openClauseCodeForm()">
                         <i class="fa fa-ellipsis-v"></i>
                     </span>
-                </div>
-            </div>
-        </div>
-    </div>
-    <div class="row">
-        <div class="col-md-3 col-sm-6">
-            <div class="equal-margin has-feedback">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CLAUSE_ID}}">{{vm.vari[0].CLAUSE_ID}}</label>
-                <input type="text" maxlength="20" class="form-control" ng-model="vm.domain.queryData.clauseCode">
-            </div>
-        </div>
-    </div>
-    <div class="row">
-        <div class="col-md-3 col-sm-6">
-            <div class="equal-margin has-feedback">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].OPPORTUNITY_COUNT}}">{{vm.vari[0].OPPORTUNITY_COUNT}}</label>
-                <input type="number" class="form-control" ng-model="vm.domain.queryData.opportunityCount">
+                </div> -->
             </div>
         </div>
     </div>
@@ -67,5 +51,3 @@
         </div>
     </div>
 </div>
-
-<tipclausecodefindform lang="vm.vari[0]" pagescope="vm"></tipclausecodefindform>

@@ -28,11 +28,14 @@
         </tipgrid> 
         </div>
     </div>
+    <div class="row">{{vm.vari[0].CLAUSE_ID_NOTES}}</div>
+    <div class="row">
+        <div class="col-sm-12">
+            <div id="clauseCodeNotes" contenteditable="false" class="form-control input-md" style="overflow:auto;resize:both;height:400px" ng-model="vm.clauseCodeCommentsModel"></div>
+            <attachmentbar id="clauseCodeToolbar" class="dropdown" settings="vm.clauseCodeAttachmentSettings" save-parent="vm.dmTemplateAttachmentSaveEvent(attachmentGrp)" ng-disabled="!vm.domain.currentSelectedRecord"></attachmentbar>
+        </div>
+    </div>
 </div>
-
-<!-- Reassign and Find Skill Level model -->
-<tipclausecodefindform lang='vm.vari[0]' pagescope='vm'></tipclausecodefindform>
-
 
 <!-- Warning Modal -->
 <div class="modal fade" id="partGroupClauseCodeRelationWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
