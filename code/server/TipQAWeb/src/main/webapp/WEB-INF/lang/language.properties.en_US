@@ -5839,3 +5839,5 @@ UNLOCK_ALL = Unlock All
 DATE_FROM = From:
 DATE_TO = To:
 FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE = FromDate must be less than or equal to ToDate
+ACTIVE_DUPLICATE_BU_EXIST = An Active Business Unit already exist in the database. Please re-enter.
+INACTIVE_DUPLICATE_BU_EXIST = An Inactive Business Unit already exist in the database. Please re-enter.
