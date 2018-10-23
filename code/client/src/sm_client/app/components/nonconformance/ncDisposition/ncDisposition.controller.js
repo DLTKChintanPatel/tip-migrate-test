@@ -1,4 +1,4 @@
-// LINT_TAG 4270F69E52956A3C5B3906D325AD664BB6CA562BA84D941378CBBF164CFE9F35
+// LINT_TAG 4C0EE0C3667321398DCBA496BFBD8101131FF1D27D0C162E2428DF85BD8923F7
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -447,6 +447,7 @@ class ncDispositionController extends NonconformanceController {
         } else {
             this.taskPlanEnable = false;
         }
+        this.dataModified();
     }
 
     dataModified () {

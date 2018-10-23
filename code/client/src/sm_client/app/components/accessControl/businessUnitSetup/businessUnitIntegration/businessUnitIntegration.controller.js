@@ -1,4 +1,4 @@
-// LINT_TAG A7B9631D9B2402F8ED6D552287F8E30243946671C03069D4CCA19427FEB97351
+// LINT_TAG C29F2FBB60AA7D11FD0F6D405EB76D770CB08941F39A96CA618A716642551F31
 'use strict';
 import $log from 'hlog';
 import BusinessUnitSetupController from '../businessUnitSetup.controller';
@@ -11,68 +11,82 @@ class BusinessUnitIntegrationController extends BusinessUnitSetupController {
         this.$scope = $scope;
         this.domain = businessUnitSetupDomain;
         this.businessUnitIntegrationService = businessUnitIntegrationService;
-        this.initAttachmentBars();
+        // this.initAttachmentBars();
         this.loadData();
 
         let self = this;
         $scope.$on( 'RECORD_CHANGED', function ( event, arg ) {
-            self.initAttachmentBars();
+            // self.initAttachmentBars();
             self.loadData();
         } );
 
         $scope.$on( 'CANCEL_DATA', function ( event, arg ) {
-            self.initAttachmentBars();
+            // self.initAttachmentBars();
             self.loadData();
         } );
     }
 
-    initAttachmentBars () {
-        this.homeScreenCommentsAttachSettings = {
-            "isViewOnly":          true,
-            "moduleType":          "AC",
-            "canInsertAttachment": true,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       0,
-            "viewingDoc":          false
-        };
+    // initAttachmentBars () {
+    //     this.homeScreenCommentsAttachSettings = {
+    //         "isViewOnly":          true,
+    //         "moduleType":          "AC",
+    //         "canInsertAttachment": true,
+    //         "maxAttachmentSize":   0,
+    //         "allowProprietary":    false,
+    //         "canShowProprietary":  false,
+    //         "businessUnit":        "",
+    //         "attachmentGrp":       0,
+    //         "viewingDoc":          false
+    //     };
 
-        this.setupAttachBars( this.homeScreenCommentsAttachSettings );
-        this.homeScreenCommentsAttachSettings.businessUnit = this.domain.currentBuRecord.businessUnit;
-        this.homeScreenCommentsAttachSettings.canInsertAttachment = this.domain.currentBuRecord.attachmentInsert == "T";
-        this.homeScreenCommentsAttachSettings.canShowProprietary = this.domain.currentBuRecord.proprietaryAttachments == "T";
-    }
+    //     this.setupAttachBars( this.homeScreenCommentsAttachSettings );
+    //     this.homeScreenCommentsAttachSettings.businessUnit = this.domain.currentBuRecord.businessUnit;
+    //     this.homeScreenCommentsAttachSettings.canInsertAttachment = this.domain.currentBuRecord.attachmentInsert == "T";
+    //     this.homeScreenCommentsAttachSettings.canShowProprietary = this.domain.currentBuRecord.proprietaryAttachments == "T";
+    // }
 
     loadData(){
+        this.screenIsViewOnly = false;
         if(this.domain.currentBuRecord){
-            this.homeScreenCommentsAttachSettings.attachmentGrp = this.domain.currentBuRecord.attachGrpComments
-            this.getCommentText();
+            // this.homeScreenCommentsAttachSettings.attachmentGrp = this.domain.currentBuRecord.attachGrpComments
+            // this.getCommentText();
+            this.setScreenAcess();
+        }
+        else{
+            this.screenIsViewOnly = true;
         }
     }
 
-    getCommentText(){
-        if(this.domain.currentBuRecord && this.domain.currentBuRecord){
-            let memoRequestDto = {
-                "moduleType":   "AC",
-                "rStatus":      "A",
-                "mtsn":         this.domain.currentBuRecord.homescreenCommentsMtsn,
-                "businessUnit": this.domain.currentBuRecord.businessUnit
-            };
-            if ( memoRequestDto.mtsn != null && memoRequestDto.mtsn != 0 ) {
-                this.dataService.getMemo( memoRequestDto )
-                    .then( data => {
-                        $("#homeScreenComments").html(data.data.memoHtml);
-                    } );
-            } else {
-                $("#homeScreenComments").html("");
-            }
+    setScreenAcess(){
+        if(this.domain.accessType != "E" || this.domain.showBuHistory){
+            this.screenIsViewOnly = true;
         }
         else{
-            $("#homeScreenComments").html("");
+            this.screenIsViewOnly = false;
         }
     }
+
+    // getCommentText(){
+    //     if(this.domain.currentBuRecord && this.domain.currentBuRecord){
+    //         let memoRequestDto = {
+    //             "moduleType":   "AC",
+    //             "rStatus":      "A",
+    //             "mtsn":         this.domain.currentBuRecord.homescreenCommentsMtsn,
+    //             "businessUnit": this.domain.currentBuRecord.businessUnit
+    //         };
+    //         if ( memoRequestDto.mtsn != null && memoRequestDto.mtsn != 0 ) {
+    //             this.dataService.getMemo( memoRequestDto )
+    //                 .then( data => {
+    //                     $("#homeScreenComments").html(data.data.memoHtml);
+    //                 } );
+    //         } else {
+    //             $("#homeScreenComments").html("");
+    //         }
+    //     }
+    //     else{
+    //         $("#homeScreenComments").html("");
+    //     }
+    // }
 
 }
 

@@ -1,4 +1,4 @@
-// LINT_TAG E5628A72DAE31926D3C40D62229FC52CC7BE9E97C8049911DDE6700FCEC5DB2E
+// LINT_TAG 779986DFA2BF4F707477BD30975CCD845B1C06D725040D1AFAA50E56E558C331
 'use strict';
 import $log from 'hlog';
 import BusinessUnitSetupController from '../businessUnitSetup.controller';
@@ -85,19 +85,19 @@ class BusinessUnitSetupDetailsController extends BusinessUnitSetupController {
         this.screenIsViewOnly = false;
         if(this.domain.currentBuRecord){
             this.homeScreenCommentsAttachSettings.attachmentGrp = this.domain.currentBuRecord.attachGrpComments
-            this.getCommentText();
             this.setScreenAcess();
             this.setBuImage();
         }
         else{
             this.screenIsViewOnly = true;
         }
+        this.getCommentText();
         this.homeScreenCommentsAttachSettings.isViewOnly = this.screenIsViewOnly;
         // this.visibleAttachmentSettings.isViewOnly = this.screenIsViewOnly;
     }
 
     setScreenAcess(){
-        if(this.domain.accessType != "E"){
+        if(this.domain.accessType != "E" || this.domain.showBuHistory){
             this.screenIsViewOnly = true;
         }
         else{

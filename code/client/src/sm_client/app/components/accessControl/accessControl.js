@@ -1,4 +1,4 @@
-// LINT_TAG 3592E32B79832C2DC3647C64CD291616055AECB08B34F75046FEBD9C370BBA66
+// LINT_TAG CAFB239253102B384997F2C830A250463A6B2028443BF4B2BC5A854E36934905
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -12,7 +12,8 @@ import accessControlDomain from './accessControl.domain';
 import loginId from './loginId/loginId';
 import menuItemAccess from './menuItemAccess/menuItemAccess';
 import businessUnitSetup from './businessUnitSetup/businessUnitSetup';
-import acSecurityGroup from './acAdministration/acGeneral/acSecurityGroup/acSecurityGroup'
+import acSecurityGroup from './acAdministration/acGeneral/acSecurityGroup/acSecurityGroup';
+import globalProductParameters from './acAdministration/acProductSetup/globalProductParameters/globalProductParameters';
 import 'angular-ui-sortable';
 
 let accessControl = angular.module('app.accessControl', [
@@ -22,6 +23,7 @@ let accessControl = angular.module('app.accessControl', [
         menuItemAccess.name,
         businessUnitSetup.name,
         acSecurityGroup.name,
+        globalProductParameters.name
 ])
     .config(($stateProvider, $urlRouterProvider) => {
         $urlRouterProvider.otherwise('/');

@@ -1,4 +1,4 @@
-// LINT_TAG 1A4873812C6E1A7B656B144DB906551AD020B97EF086E9F8D12B7DE198184875
+// LINT_TAG 83619EC0D3CDAB21F49111415BBF34B2A1FAD0C75C1D8A43A01F12F566D95CC2
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -71,12 +71,12 @@ class BusinessUnitSetupController extends ComponentController {
     //     } else {
     //         this.warningMessage = this.vari[0].PLEASE_SAVE_OR_CANCEL_YOUR_CHANGES_BEFORE_CONTINUING;
     //     }
-    //     angular.element("#menuItemAccessWarningModal").modal("show");
+    //     angular.element("#menuItemBuWarningModal").modal("show");
     // }
 
     // showWarningForModuleSelect() {
     //     this.warningMessage = this.vari[0].PREVENT_UM_0007;
-    //     angular.element("#menuItemAccessWarningModal").modal("show");
+    //     angular.element("#menuItemBuWarningModal").modal("show");
     // }
 
     prevRecord() {
@@ -158,8 +158,8 @@ class BusinessUnitSetupController extends ComponentController {
         
         if( !this.domain.currentBuRecord.gbusinessUnitPk){
             if(!this.domain.currentBuRecord.businessUnit || this.domain.currentBuRecord.businessUnit.length < 3){
-                this.warningMessage = this.vari[0].PLEASE_ENTER_VALID_NC_TYPE;
-                angular.element("#parentWarningMess").modal("show")
+                this.warningMessage = this.vari[0].PLEASE_ENTER_VALID_BUSINESS_UNIT;
+                angular.element("#menuItemBuWarningModal").modal("show")
                 // this.preventWarningMessageClickOk = function(){ 
                 //     setTimeout( function () {
                 //         $("#ncTypeFld").focus();
@@ -193,23 +193,21 @@ class BusinessUnitSetupController extends ComponentController {
             // useHistory:         this.useHistory
         }
         this.dataService.saveOrUpdateBusinessUnit(params).then(data =>{
-            // if(data.data.message == "NC_TYPE_EXIST"){
-            //     this.warningMessage = this.vari[0].NC_TYPE_EXIST;
-            //     angular.element("#parentWarningMess").modal("show")
-            //     this.preventWarningMessageClickOk = null
-            // }
-            // else if(data.data.message == "NC_TYPE_HIST_EXIST"){
-            //     this.warningYesNoMessage = this.vari[0].NC_TYPE_HIST_EXIST;
-            //     angular.element("#warningMessYesNo").modal("show")
+            if(data.data.message == "ACTIVE_DUPLICATE_BU_EXIST"){
+                this.warningMessage = this.vari[0].ACTIVE_DUPLICATE_BU_EXIST;
+                angular.element("#menuItemBuWarningModal").modal("show")
+                // this.preventWarningMessageClickOk = null
+            }
+            else if(data.data.message == "INACTIVE_DUPLICATE_BU_EXIST"){
+                this.warningYesNoMessage = this.vari[0].INACTIVE_DUPLICATE_BU_EXIST;
+                angular.element("#menuItemBuWarningModal").modal("show")
             //     this.typeHist = data.data.ncTypeHist;
             //     this.domain.ncType.typeRev = this.typeHist.typeRev;
             //     this.clickWarningYes = this.setHistoryToData;
             //     this.clickWarningNo = this.saveData;
-            // }
-            // else
-             if(data.data.message){
+            } else if(data.data.message){
                 this.warningMessage = data.data.message;
-                angular.element("#parentWarningMess").modal("show")
+                angular.element("#menuItemBuWarningModal").modal("show")
                 this.preventWarningMessageClickOk = null
             }
             else{
@@ -298,7 +296,7 @@ class BusinessUnitSetupController extends ComponentController {
         this.dataService.getToolForBuCreate(params).then(data =>{
             if(data.data.message){
                 this.warningMessage = data.data.message;
-                angular.element("#parentWarningMess").modal("show")
+                angular.element("#menuItemBuWarningModal").modal("show")
             }
             else{
                 this.createToolSelect = data.data.toolType;
@@ -486,8 +484,45 @@ class BusinessUnitSetupController extends ComponentController {
         }
     }
 
+    // BU History
+    getBusinessUnitHistoryList(){
+        let params ={
+            "businessUnit" : this.domain.currentBuRecord.businessUnit
+        }
+        this.dataService.getBusinessUnitHistory(params).then(data => {
+            if (data.data.message) {
+                this.warningMessage = data.data.message;
+                angular.element('#menuItemBuWarningModal').modal('show');
+            } else {
+                if (data.data.businessUnitList) {
+                    this.domain.businessUnitList = data.data.businessUnitList
+                    this.domain.showBuHistory = true
+                } else {
+                    this.domain.businessUnitList = [];
+                }
+                this.$state.go( 'app.accesscontrol.businessunitsetup.businessunitlist', {}, { "reload": 'app.accesscontrol.businessunitsetup.businessunitlist' } );
+            }
+        });
+    }
 
+    getBusinessUnitList(){
+        this.dataService.getAllBusinessUnitList().then(data => {
+            if (data.message) {
+                this.warningMessage = data.message;
+                angular.element('#menuItemBuWarningModal').modal('show');
+            } else {
+                if (data.businessUnitList) {
+                    this.domain.businessUnitList = data.businessUnitList
+                    this.domain.showBuHistory = false
+                } else {
+                    this.domain.businessUnitList = [];
+                    this.businessUnitListTreeView = [];
+                }
+                this.$state.go( 'app.accesscontrol.businessunitsetup.businessunitlist', {}, { "reload": 'app.accesscontrol.businessunitsetup.businessunitlist' } );
 
+            }
+        });
+    }
 
 }
 

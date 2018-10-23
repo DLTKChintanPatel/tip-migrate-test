@@ -255,7 +255,7 @@
             </div>
             <div>
                 <input type="checkbox" id="assignAuthorAfterTaskplan" class="ng-pristine ng-untouched ng-valid ng-empty" ng-true-value="'T'" ng-false-value="'F'"
-                ng-disabled="vm.screenIsViewOnly || vm.domain.ncType.autoAssignTaskplanWcl != 'T'"
+                ng-disabled="vm.screenIsViewOnly"
                 ng-model="vm.domain.ncType.assignAuthorAfterTaskplan" ng-change="vm.domain.setEditedNcType('assignAuthorAfterTaskplan', vm.domain.ncType.assignAuthorAfterTaskplan);"/>
                 <label>{{vm.vari[0].NCTYPE_ASSIGN_AUTHOR_AFTER_TASKPLAN}}</label>
             </div>
