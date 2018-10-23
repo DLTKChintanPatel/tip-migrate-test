@@ -1,11 +1,18 @@
+// LINT_TAG E7F9B82009DA0BD208AAB3016B3D6A3C0F0773F13BD2F7F9D9FD4B108F8D3EAA
 package com.tiptech.tipqadatamodel.dao;
 
+import static com.tiptech.tipqadatamodel.dao.GApprovalGroupsDAO.logger;
+import com.tiptech.tipqadatamodel.domain.AcExportLicense;
 import com.tiptech.tipqadatamodel.domain.AcExportLicenseDetail;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
-import org.hibernate.SQLQuery;
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Predicate;
+import javax.persistence.criteria.Root;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.query.NativeQuery;
@@ -116,5 +123,93 @@ public class ExportLicenseDAO {
         }
         
         return acExportLicenseDetail;        
+    }
+    
+    public List<AcExportLicense> getExportLicenseQueryResult(
+            List<String> businessUnitList, 
+            String exportLicense,
+            String exportLicenseDesc,
+            String exportAgency,
+            String exportDestCountry,
+            Date exportDatePreparedFrom,
+            Date exportDatePreparedTo,
+            Date exportDateValidFrom,
+            Date exportDateValidTo,
+            String exportType,
+            String pmddtcCode,
+            String isLicenseDeleted) {
+
+        List<AcExportLicense> approvalGroupsList = null;
+        try {
+            Session session = sessionFactory.getCurrentSession();
+            CriteriaBuilder builder = session.getCriteriaBuilder();
+            CriteriaQuery<AcExportLicense> criteria = builder.createQuery(AcExportLicense.class);
+            Root<AcExportLicense> root = criteria.from(AcExportLicense.class);
+
+            /** Build Predicate List Begins */
+            final List<Predicate> predicates = new ArrayList<>();
+            if (!StringHelper.isNullorEmpty(exportLicense)) {
+                if (exportLicense.contains("%")) {
+                    predicates.add(builder.like(root.<String>get("exportLicense"), exportLicense));
+                } else {
+                    predicates.add(builder.equal(root.get("exportLicense"), exportLicense));
+                }
+            }
+
+            if (!StringHelper.isNullorEmpty(exportLicenseDesc)) {
+                if (exportLicenseDesc.contains("%")) {
+                    predicates.add(builder.like(root.<String>get("exportLicenseDesc"), exportLicenseDesc));
+                } else {
+                    predicates.add(builder.equal(root.get("exportLicenseDesc"), exportLicenseDesc));
+                }
+            }
+            if (!StringHelper.isNullorEmpty(exportAgency)) {
+                if (exportAgency.contains("%")) {
+                    predicates.add(builder.like(root.<String>get("exportAgency"), exportAgency));
+                } else {
+                    predicates.add(builder.equal(root.get("exportAgency"), exportAgency));
+                }
+            }
+            if (!StringHelper.isNullorEmpty(exportDestCountry)) {
+                if (exportDestCountry.contains("%")) {
+                    predicates.add(builder.like(root.<String>get("exportDestCountry"), exportDestCountry));
+                } else {
+                    predicates.add(builder.equal(root.get("exportDestCountry"), exportDestCountry));
+                }
+            }
+            
+            if (!StringHelper.isNullorEmpty(exportType)) {//P, T, I
+                predicates.add(builder.equal(root.get("exportType"), exportType));
+            }
+            
+            if (!StringHelper.isNullorEmpty(pmddtcCode)) {
+                if (pmddtcCode.contains("%")) {
+                    predicates.add(builder.like(root.<String>get("pmddtcCode"), pmddtcCode));
+                } else {
+                    predicates.add(builder.equal(root.get("pmddtcCode"), pmddtcCode));
+                }
+            }
+            if (!StringHelper.isNullorEmpty(isLicenseDeleted)) {
+                predicates.add(builder.equal(root.get("isLicenseDeleted"), isLicenseDeleted));
+            }
+            
+            if (businessUnitList != null && !businessUnitList.isEmpty()) {
+                predicates.add(builder.in(root.get("businessUnit")).value(businessUnitList));
+            }
+            
+            //TODO Date filters
+//            Date exportDatePreparedFrom,
+//            Date exportDatePreparedTo,
+//            Date exportDateValidFrom,
+//            Date exportDateValidTo,
+            
+            /** Build Predicate List Ends */
+            criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+            approvalGroupsList = session.createQuery(criteria).getResultList();
+        } catch (Exception ex) {
+            logger.error("Unable to load all fields from the database.", ex);
+        }
+
+        return approvalGroupsList;
     }
 }
