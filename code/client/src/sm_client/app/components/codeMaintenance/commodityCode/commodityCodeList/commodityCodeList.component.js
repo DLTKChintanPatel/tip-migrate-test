@@ -1,4 +1,4 @@
-// LINT_TAG A48EB3F70491BCBF34D58708C2494E115B0914A023017D3B634DD65C45CC2ABD
+// LINT_TAG 8B9ACDDE13BB3A659CC832343208B52E816A2E5A1BF058436DDFDBF12C4D7FFD
 'use strict';
 import template from './commodityCodeList.html!text';
 import controller from './commodityCodeList.controller';

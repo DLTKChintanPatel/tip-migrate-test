@@ -1,4 +1,4 @@
-// LINT_TAG 2DD8766A0C5AD4CF6C918F45BA05CF1F532F96FA429EC5F12AE73AC29C051BC2
+// LINT_TAG 2571A7ABECF0B3F6711B3D108E8860985085A10A2F2D5E73F4AAC7B357DF4359
 'use strict';
 import template from './apprGrpRelationOverview.html!text';
 import controller from './apprGrpRelationOverview.controller';

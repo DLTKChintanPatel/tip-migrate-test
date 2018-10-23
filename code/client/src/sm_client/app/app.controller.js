@@ -1,4 +1,4 @@
-// LINT_TAG F74505C7B0E815B52D69F893781E71C547B75A9C445A7BA5431748106F77BB22
+// LINT_TAG 675612ADC457C9B1A2CEBC39265D03775364D47E3D58AEB8A506BBDA96556D7B
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2744,6 +2744,12 @@ class AppController extends ComponentController {
                                     "isVisible": this.userCanViewPage('ACfrmAcPersonnelTitle330'),
                                     "accessType": this.userData.menuAccessMap["ACfrmAcPersonnelTitle330"] ? this.userData.menuAccessMap["ACfrmAcPersonnelTitle330"].accessType : "N"
 
+                                },
+                                {
+                                    "name": lang.EXPORT_LICENSE,
+                                    "url": "app.exportlicense.exportlicensequery",
+                                    "isVisible": this.userCanViewPage('ACfrmExportLicense330'),
+                                    "accessType": this.userData.menuAccessMap["ACfrmExportLicense330"] ? this.userData.menuAccessMap["ACfrmExportLicense330"].accessType : "N"
                                 }
                             ]
                         }]
@@ -2966,12 +2972,6 @@ class AppController extends ComponentController {
                                         "url": "app.codemaintenance.partgroup.partgroupquery",
                                         "isVisible": this.userCanViewPage('NCfrmGPartGroup188'),
                                         "accessType": this.userData.menuAccessMap["NCfrmGPartGroup188"] ? this.userData.menuAccessMap["NCfrmGPartGroup188"].accessType : "N"
-                                    },
-                                    {
-                                        "name": lang.EXPORT_LICENSE,
-                                        "url": "app.exportlicense.exportlicensequery",
-                                        "isVisible": true,
-                                        "accessType": "E"
                                     }
                                 ]
                             }
