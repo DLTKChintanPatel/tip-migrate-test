@@ -1,4 +1,4 @@
-// LINT_TAG 403F821802075207E80B36912A34CD6E5F46F9C6B516C1A4A89F28C379D550B5
+// LINT_TAG 8D743380A4C036DF2A4767E17A93F1E91FBEC71F3C4AD09A618703285D3C92E1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -12,13 +12,22 @@ import com.tiptech.tipqadatamodel.domain.GCommCodeToLoginRel;
 import com.tiptech.tipqadatamodel.dto.CommCodeLoginIdRelationDTO;
 import com.tiptech.tipqadatamodel.dto.ListCommCodeRequestDTO;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
+import java.util.ArrayList;
 import java.util.List;
+/*
+import java.lang.annotation.Annotation;
+import javax.persistence.ColumnResult;
+import javax.persistence.ConstructorResult;
+import javax.persistence.EntityResult;
+import javax.persistence.FieldResult;
+import javax.persistence.SqlResultSetMapping;*/
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
+import org.hibernate.query.NativeQuery;
 import org.hibernate.criterion.DetachedCriteria;
 import org.hibernate.criterion.Projections;
 import org.hibernate.criterion.Restrictions;
@@ -89,19 +98,54 @@ public class GCommCodeDAO {
     
     public List<CommCodeLoginIdRelationDTO> getCommodityCodeToLoginIdRelationRecords(
             String commRefNum, 
-            String businessUnit) {
+            List<String> businessUnitList) throws Exception {
+        if(isNullorEmpty(commRefNum) || businessUnitList == null || businessUnitList.isEmpty()) {
+            throw new IllegalArgumentException("CommodityCode and Business Unit Input cannot be NULL or Empty");
+        }
         List<CommCodeLoginIdRelationDTO> commCodeLoginIdRelRecords = null;
-         /*try {
-            Session session = sessionFactory.getCurrentSession();
-            CriteriaBuilder builder = session.getCriteriaBuilder();
-            CriteriaQuery<GCommCodeToLoginRel> criteria = builder.createQuery(GCommCodeToLoginRel.class);
-            Root<GCommCodeToLoginRel> root = criteria.from(GCommCodeToLoginRel.class);
-            
-            
-            
+         try {
+             StringBuilder nativeQueryStr = new StringBuilder(500);
+             nativeQueryStr.append(" SELECT ");
+             nativeQueryStr.append(" GCommCodeToLoginRel.COMM_REF_NUM as commRefNum, ");
+             nativeQueryStr.append(" Acids.LOGINID as loginId, Acids.FIRSTNAME as firstName, ");
+             nativeQueryStr.append(" Acids.LASTNAME as lastName, Acids.PHONE as phoneNumber, ");
+             nativeQueryStr.append(" AcidsBum.DEPT_NUM as departmentNumber, AcidsBum.PERSONNEL_TITLE as title, ");
+             nativeQueryStr.append(" AcidsBum.BUSINESS_UNIT as businessUnit ");
+             nativeQueryStr.append(" FROM ");
+             nativeQueryStr.append(" AC_IDS Acids, G_COMM_CODE_TO_LOGIN_REL GCommCodeToLoginRel, AC_IDS_BUM AcidsBum ");
+             nativeQueryStr.append(" WHERE ");
+             nativeQueryStr.append(" GCommCodeToLoginRel.COMM_REF_NUM like (:COMMCODE) ");
+             nativeQueryStr.append(" AND GCommCodeToLoginRel.LOGINID = Acids.LOGINID ");
+             nativeQueryStr.append(" AND AcidsBum.BUSINESS_UNIT IN (:BULIST) ");
+             nativeQueryStr.append(" AND AcidsBum.LOGINID = Acids.LOGINID ");
+             
+                        
+             Session session = sessionFactory.getCurrentSession();
+             NativeQuery commCodeToLoginRelQuery = session.createNativeQuery(nativeQueryStr.toString());
+             //commCodeToLoginRelQuery.setResultSetMapping("CommCodeLoginIdRelationDTOMapping");
+             commCodeToLoginRelQuery.setParameter("COMMCODE", commRefNum);
+             commCodeToLoginRelQuery.setParameterList("BULIST", businessUnitList);
+              List<Object[]> queryResultList = commCodeToLoginRelQuery.getResultList();
+              if(queryResultList != null && !queryResultList.isEmpty()) {
+                  commCodeLoginIdRelRecords = new ArrayList<>(queryResultList.size());
+                  for(Object[] queryResult:queryResultList) {
+                      CommCodeLoginIdRelationDTO commCodeLoginIdRelationDTO = new CommCodeLoginIdRelationDTO();
+                      commCodeLoginIdRelationDTO.setCommRefNum((String)queryResult[0]);
+                      commCodeLoginIdRelationDTO.setLoginId((String)queryResult[1]);
+                      commCodeLoginIdRelationDTO.setFirstName((String)queryResult[2]);
+                      commCodeLoginIdRelationDTO.setLastName((String)queryResult[3]);
+                      commCodeLoginIdRelationDTO.setPhoneNumber((String)queryResult[4]);
+                      commCodeLoginIdRelationDTO.setDepartmentNumber((String)queryResult[5]);
+                      commCodeLoginIdRelationDTO.setTitle((String)queryResult[6]);
+                      commCodeLoginIdRelationDTO.setBusinessUnit((String)queryResult[7]);
+                      
+                      commCodeLoginIdRelRecords.add(commCodeLoginIdRelationDTO);
+                  }
+              }
          } catch (Exception ex) {
              logger.error("Unable to load all fields from the database.", ex);
-         }*/
+             throw ex;
+         }
         return commCodeLoginIdRelRecords;
     }
     

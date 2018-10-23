@@ -1,4 +1,4 @@
-// LINT_TAG FC2870898D10DA843D83292372DCCEB00975841CEFB3A08AFACB7D09BA810A02
+// LINT_TAG 57B18ADBE57D2F7DAFFE08CD03FEAAD60398BC656419B4C1DBE8422DF3CDA6D2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -195,8 +195,7 @@ public class CommonCodeMaintController {
         CommCodeLoginIdRelationListResponseDTO response = null;
         try { 
             if (req != null && req.validate()) {
-                response = new CommCodeLoginIdRelationListResponseDTO();
-                //response = commonCodeMaintService.listCommodityCodeLoginIdRelations(req);
+                response = commonCodeMaintService.listCommodityCodeLoginIdRelations(req);
             }
         } catch (Exception e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
