@@ -18,7 +18,7 @@
                     <platforms>all</platforms>
                     <runAsAdmin>0</runAsAdmin>
                     <runInTerminal>0</runInTerminal>
-                    <url>https://localhost:${sslPort}/TipQAWeb/sqm/home.html</url>
+                    <url>https://localhost:${sslPort}/TipQAWeb/views/home.html</url>
                     <windowsIcon></windowsIcon>
                     <ruleList>
                         <compareText>
@@ -60,7 +60,7 @@
                     <platforms>all</platforms>
                     <runAsAdmin>0</runAsAdmin>
                     <runInTerminal>0</runInTerminal>
-                    <url>https://localhost/TipQAWeb/sqm/home.html</url>
+                    <url>https://localhost/TipQAWeb/views/home.html</url>
                     <windowsIcon></windowsIcon>
                     <ruleList>
                         <compareText>
@@ -100,7 +100,7 @@
                     <platforms>all</platforms>
                     <runAsAdmin>0</runAsAdmin>
                     <runInTerminal>0</runInTerminal>
-                    <url>http://localhost/TipQAWeb/sqm/home.html</url>
+                    <url>http://localhost/TipQAWeb/views/home.html</url>
                     <windowsIcon></windowsIcon>
                     <ruleList>
                         <compareText>
@@ -140,7 +140,7 @@
                     <platforms>all</platforms>
                     <runAsAdmin>0</runAsAdmin>
                     <runInTerminal>0</runInTerminal>
-                    <url>http://localhost:${tomcatPort}/TipQAWeb/sqm/home.html</url>
+                    <url>http://localhost:${tomcatPort}/TipQAWeb/views/home.html</url>
                     <windowsIcon></windowsIcon>
                     <ruleList>
                         <ruleGroup>
@@ -1777,7 +1777,7 @@ The installer found Java at = ${javaw_executable}</text>
     <finalPageActionList>
         <showText>
             <progressText>How to Launch TIPWEB</progressText>
-            <text>TIPWEB has been installed.  To start TIPWEB on this computer use this URL:  https://localhost:${sslPort}/TipQAWeb/sqm/home.html or https://localhost:${sslPort}/TipQAWeb/sfe/home.html</text>
+            <text>TIPWEB has been installed.  To start TIPWEB on this computer use this URL:  https://localhost:${sslPort}/TipQAWeb/views/home.html or https://localhost:${sslPort}/TipQAWeb/sfe/home.html</text>
             <title>Run TIPWEB</title>
             <ruleList>
                 <compareText>
@@ -1793,7 +1793,7 @@ The installer found Java at = ${javaw_executable}</text>
         </showText>
         <showText>
             <progressText>How to Launch TIPWEB</progressText>
-            <text>TIPQA Web has been installed.  To start TIPWEB on this computer use this URL:  https://localhost/TipQAWeb/sqm/home.html or https://localhost/TipQAWeb/sfe/home.html</text>
+            <text>TIPQA Web has been installed.  To start TIPWEB on this computer use this URL:  https://localhost/TipQAWeb/views/home.html or https://localhost/TipQAWeb/sfe/home.html</text>
             <title>Run TIPWEB</title>
             <ruleList>
                 <compareText>
@@ -1808,7 +1808,7 @@ The installer found Java at = ${javaw_executable}</text>
         </showText>
         <showText>
             <progressText>How to Launch TIPWEB</progressText>
-            <text>TIPWEB has been installed.  To start TIPWEB on this computer use this URL:  http://localhost/TipQAWeb/sqm/home.html or http://localhost/TipQAWeb/sfe/home.html</text>
+            <text>TIPWEB has been installed.  To start TIPWEB on this computer use this URL:  http://localhost/TipQAWeb/views/home.html or http://localhost/TipQAWeb/sfe/home.html</text>
             <title>Run TIPWEB</title>
             <ruleList>
                 <compareText>
@@ -1823,7 +1823,7 @@ The installer found Java at = ${javaw_executable}</text>
         </showText>
         <showText>
             <progressText>How to Launch TIPWEB</progressText>
-            <text>TIPWEB has been installed.  To start TIPWEB on this computer use this URL:  http://localhost:${tomcatPort}/TipQAWeb/sqm/home.html or http://localhost:${tomcatPort}/TipQAWeb/sfe/home.html</text>
+            <text>TIPWEB has been installed.  To start TIPWEB on this computer use this URL:  http://localhost:${tomcatPort}/TipQAWeb/views/home.html or http://localhost:${tomcatPort}/TipQAWeb/sfe/home.html</text>
             <title>Run TIPWEB</title>
             <ruleList>
                 <compareText>
