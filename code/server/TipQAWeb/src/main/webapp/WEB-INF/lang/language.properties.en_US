@@ -5839,6 +5839,22 @@ UNLOCK_ALL = Unlock All
 DATE_FROM = From:
 DATE_TO = To:
 FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE = FromDate must be less than or equal to ToDate
-ENTER_LOCATION_CODE = Enter Location Code
+COUNTRY_CODE_REL = Country Code Relation
+ISSUING_AGENCY = Issuing Agency
+DESTINATION_COUNTRY = Destination Country
+DATE_PREPARED = Date Prepared
+LICENSE_VALID_UNTIL = License Valid Until
+LICENSE_TYPE = License Type
+ALL_LICENSE_TYPES = All License Types
+PERMANENT_EXPORT = Permanent Export
+TEMPORARY_EXPORT = Temporary Export
+TEMPORARY_IMPORT = Temporary Import
+PM_DDTC_APPLICANT_REGISTRANT_CODE = PM/DDTC/Applicant/Registrant Code
+ACTIVE_DUPLICATE_BU_EXIST = An Active Business Unit already exist in the database. Please re-enter.
+INACTIVE_DUPLICATE_BU_EXIST = An Inactive Business Unit already exist in the database. Please re-enter.
+
+CONFIRM_BU_DELETE = Are you sure you want to Delete the Business Unit?
+
+COUNTRY_CODE_REL = Country Code RelationENTER_LOCATION_CODE = Enter Location Code
 DUPLICATE_LOCATION_CODE = Duplicate Location Code Exists
 ENTER_VALID_BIN_LOCATION = Please Enter Valid Bin Location

@@ -109,6 +109,7 @@
     <mapping resource="com/tiptech/tipqadatamodel/domain/IpResultToolUsageHist.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/GItemMasterHold.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/GUserSettings.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/AcExportLicense.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/AcExportLicenseDetail.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/DmRepository.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/GtMaster.hbm.xml"/>

@@ -1,4 +1,4 @@
-// LINT_TAG 91834CD0D0C699C61E64BD8526033CE2EF3C310021A1ED23BEE6BB936E8C4557
+// LINT_TAG AF023DDA3D5F1D7E3080958BEF2498948D51FEF9BD2BAC97B9E5A91D7492DC41
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -79,6 +79,8 @@ import com.tiptech.tipqadatamodel.dto.ClauseCodeListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ClauseCodeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CodeMaintenanceDepartmentListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CommCodeListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.CommCodeLoginIdRelationListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CommCodeLoginIdRelationListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CommCodeUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CommCodeUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ComplaintCodeListRequestDTO;
@@ -999,6 +1001,16 @@ public class CommonCodeMaintService {
         return response;
     }
     
+    public CommCodeLoginIdRelationListResponseDTO listCommodityCodeLoginIdRelations(CommCodeLoginIdRelationListRequestDTO req) throws Exception {
+        CommCodeLoginIdRelationListResponseDTO commCodeLoginIdRelations = new CommCodeLoginIdRelationListResponseDTO();
+        commCodeLoginIdRelations.setRelationList(
+                gCommCodeDAO.getCommodityCodeToLoginIdRelationRecords(
+                        req.getCommRefNum(), 
+                        businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit())));
+        return commCodeLoginIdRelations;
+        
+    }
+            
     public LocationCodeListResponseDTO getLocationCodeList(LocationCodeListRequestDTO req){
         LocationCodeListResponseDTO response = new LocationCodeListResponseDTO();
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
@@ -1030,7 +1042,7 @@ public class CommonCodeMaintService {
                     gLocationCodeDAO.saveOrUpdate(request.getLocToBinLocRel().get(i));
                 } else {
                     response.setMessage("ENTER_VALID_BIN_LOCATION");
-}
+                }
             } else {
                 gLocationCodeDAO.deleteObject(request.getLocToBinLocRel().get(i));
             }  
@@ -1058,4 +1070,5 @@ public class CommonCodeMaintService {
         }
         return response;
     }
+
 }

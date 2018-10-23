@@ -1,4 +1,4 @@
-// LINT_TAG A215CAEDF0273F5DB38A9C5B5DDFB4475FE36D36740502DAC7BA26EC784C0C5D
+// LINT_TAG 4D2DE1356CB127C20D96C84119DE3A312C028EDAF9BAD889EE7589997A5035A0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -20,4 +20,17 @@ public class CommCodeLoginIdRelationListRequestDTO extends BaseRequestDTO{
     public void setCommRefNum(String commRefNum) {
         this.commRefNum = commRefNum;
     }
+
+    @Override
+    public boolean validate() throws Exception {
+        boolean isValid = super.validate();
+        if (isValid && this.getCommRefNum() == null) {
+            String message = "Request expects a value for the following : \nReceived the values :\nCommodity Code : " + getCommRefNum();
+            throw new IllegalArgumentException(message);
+        }
+        isValid = true;
+        return isValid;
+    }
+    
+    
 }
