@@ -1,4 +1,4 @@
-// LINT_TAG 43ED597C6E1C3C12DA68A1E3C14BA11951480BA526C40F1C8CFDC5D5D3FCA998
+// LINT_TAG 403F821802075207E80B36912A34CD6E5F46F9C6B516C1A4A89F28C379D550B5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,9 +9,12 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.GCommCode;
 import com.tiptech.tipqadatamodel.domain.GCommCodeToClauseRel;
 import com.tiptech.tipqadatamodel.domain.GCommCodeToLoginRel;
+import com.tiptech.tipqadatamodel.dto.CommCodeLoginIdRelationDTO;
 import com.tiptech.tipqadatamodel.dto.ListCommCodeRequestDTO;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import java.util.List;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
@@ -31,6 +34,8 @@ import org.springframework.transaction.annotation.Transactional;
 @Repository(value = "GCommCodeDAO")
 @Transactional
 public class GCommCodeDAO {
+    
+    final static Logger logger = LogManager.getLogger(GCommCodeDAO.class);
     
     @Autowired
     private SessionFactory sessionFactory;
@@ -80,6 +85,24 @@ public class GCommCodeDAO {
         cr.add(Restrictions.eq("RStatus", "A"));
         GCommCode commCodes = (GCommCode) cr.uniqueResult();   
         return commCodes;
+    }
+    
+    public List<CommCodeLoginIdRelationDTO> getCommodityCodeToLoginIdRelationRecords(
+            String commRefNum, 
+            String businessUnit) {
+        List<CommCodeLoginIdRelationDTO> commCodeLoginIdRelRecords = null;
+         /*try {
+            Session session = sessionFactory.getCurrentSession();
+            CriteriaBuilder builder = session.getCriteriaBuilder();
+            CriteriaQuery<GCommCodeToLoginRel> criteria = builder.createQuery(GCommCodeToLoginRel.class);
+            Root<GCommCodeToLoginRel> root = criteria.from(GCommCodeToLoginRel.class);
+            
+            
+            
+         } catch (Exception ex) {
+             logger.error("Unable to load all fields from the database.", ex);
+         }*/
+        return commCodeLoginIdRelRecords;
     }
     
     public List<GCommCode> listCommodityCodes(ListCommCodeRequestDTO req, List<String> businessUnitList) {

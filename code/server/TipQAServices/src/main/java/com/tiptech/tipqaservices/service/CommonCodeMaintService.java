@@ -1,4 +1,4 @@
-// LINT_TAG BFDF7E38E263B39EFC606DA4570F2674D0DDD7BA447D022E9142EAEF519DAB53
+// LINT_TAG 79D5083D2BE3EF6BD6261251F256CBE881E2C5BED15807882F32C0BC60030A04
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -18,6 +18,7 @@ import com.tiptech.tipqadatamodel.dao.DispositionCodesDAO;
 import com.tiptech.tipqadatamodel.dao.FactoryDAO;
 import com.tiptech.tipqadatamodel.dao.GBinLocationCodesDAO;
 import com.tiptech.tipqadatamodel.dao.GCauseCodesDAO;
+import com.tiptech.tipqadatamodel.dao.GClauseCodeDAO;
 import com.tiptech.tipqadatamodel.dao.GCommCodeDAO;
 import com.tiptech.tipqadatamodel.dao.GComplaintCodeDAO;
 import com.tiptech.tipqadatamodel.dao.GInspSkillLevelDAO;
@@ -39,6 +40,7 @@ import com.tiptech.tipqadatamodel.domain.AcPersonnelTitle;
 import com.tiptech.tipqadatamodel.domain.GBinLocationCodes;
 import com.tiptech.tipqadatamodel.domain.GCaCode;
 import com.tiptech.tipqadatamodel.domain.GCauseCodes;
+import com.tiptech.tipqadatamodel.domain.GClauseCode;
 import com.tiptech.tipqadatamodel.domain.GCommCode;
 import com.tiptech.tipqadatamodel.domain.GComplaintCode;
 import com.tiptech.tipqadatamodel.domain.GCountryCode;
@@ -70,6 +72,8 @@ import com.tiptech.tipqadatamodel.domain.SaveCodeMaintenanceWorkShiftRequestDTO;
 import com.tiptech.tipqadatamodel.domain.SaveCodeMaintenanceWorkShiftResponseDTO;
 import com.tiptech.tipqadatamodel.domain.TmWorkShift;
 import com.tiptech.tipqadatamodel.dto.CauseCodeListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ClauseCodeListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ClauseCodeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CodeMaintenanceDepartmentListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CommCodeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CommCodeUpdateRequestDTO;
@@ -261,6 +265,9 @@ public class CommonCodeMaintService {
     
     @Autowired
     private ItemDAO itemDAO;
+    
+    @Autowired
+    private GClauseCodeDAO gClauseCodeDAO;
 
     public BinLocationListResponseDTO getBinLocationList(BinLocationListRequestDTO request) throws Exception {
         BinLocationListResponseDTO response = new BinLocationListResponseDTO();
@@ -560,6 +567,14 @@ public class CommonCodeMaintService {
         List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         List<GCommCode> commodityCodes = gCommCodeDAO.listCommodityCodes(req, businessUnits);
         response.setCommCodeList(commodityCodes);
+        return response;
+    }
+    
+    public ClauseCodeListResponseDTO listClauseCodes(ClauseCodeListRequestDTO req) {
+        ClauseCodeListResponseDTO response = new ClauseCodeListResponseDTO();
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<GClauseCode> clauseCodes = gClauseCodeDAO.listClauseCodes(businessUnits, req);
+        response.setClauseCodeList(clauseCodes);
         return response;
     }
     
