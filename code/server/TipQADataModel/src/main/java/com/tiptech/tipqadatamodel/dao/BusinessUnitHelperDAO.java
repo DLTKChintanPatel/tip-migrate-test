@@ -1,4 +1,4 @@
-// LINT_TAG FDC7091212CEEB3D8FDEFB0C22E866D5F43F36989705E4734B6CE394839E9D60
+// LINT_TAG B53B4B8A41A23A44BB613D608B938FAE7FD92ECF6920C2A83E537B44742611FC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -17,9 +17,19 @@ import com.tiptech.tipqadatamodel.domain.SnSetup;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import java.math.BigDecimal;
-import java.sql.Clob;
+import java.sql.CallableStatement;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.sql.Statement;
 import static java.util.Objects.isNull;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+import javax.naming.InitialContext;
+import javax.naming.NamingException;
+import javax.sql.DataSource;
+import oracle.jdbc.OracleTypes;
 import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
@@ -1680,9 +1690,20 @@ public class BusinessUnitHelperDAO {
             query.setParameter("AGENT_TYPE", agentType[i]);
             
             query.executeUpdate();
+            
+            long gAgentsPk = 0L;
+            long agentOptionsPk = 0L;
+            
+            GAgents agentSettings = this.getAgentSettings(session, businessUnit, "CRONS", "CRONS", agentType[i]);
+            if(!isNull(agentSettings)){
+                gAgentsPk = agentSettings.getAgentPk();
+            }
+            
+            agentOptionsPk = this.insertAgentOptions(session, agentType[i]);
+            
+            this.insertAgentStatus(session, agentServerPk, gAgentsPk, null, agentOptionsPk);
         } 
         
-        //TODO 10/21/2018 - need to add call to insertAgentOptions and then insertAgentStatus for each agent type
     }
     
     public void insertDefaultReportAgents(Session session, String businessUnit, Long agentServerPk) throws SQLException{
@@ -1702,16 +1723,26 @@ public class BusinessUnitHelperDAO {
             query.setParameter("AGENT_TYPE", agentType[i]);
             
             query.executeUpdate();
+            
+            long gAgentsPk = 0L;
+            long agentOptionsPk = 0L;
+            
+            GAgents agentSettings = this.getAgentSettings(session, businessUnit, "REPORTS", "REPORTS", agentType[i]);
+            if(!isNull(agentSettings)){
+                gAgentsPk = agentSettings.getAgentPk();
+            }
+            
+            agentOptionsPk = this.insertAgentOptions(session, agentType[i]);
+            
+            this.insertAgentStatus(session, agentServerPk, gAgentsPk, null, agentOptionsPk);
         }    
         
-        //TODO 10/21/2018 - need to add call to insertAgentOptions and then insertAgentStatus for each agent type
     }
     
     public void insertDefaultDeltekInboundAgents(Session session, String businessUnit, Long agentServerPk) throws SQLException{
         StringBuilder sb = new StringBuilder(2000);
         
-        //TODO 10/21/2018 - need to add call to insertAgentOptions passing in 'deltekinbound' the returned value
-        //will be the interfaceOptionsPk that is passed in to insertAgentStatus 
+        long interfaceOptionsPk = this.insertAgentOptions(session, "deltekinbound");
         
         String[] agentType= 
         {"Contract", "ItemMaster", "Commodity", "Department", "WorkCenter", "Vendor", "WorkOrder", "SNAssign", "POLine",
@@ -1728,16 +1759,26 @@ public class BusinessUnitHelperDAO {
             query.setParameter("AGENT_TYPE", agentType[i]);
             
             query.executeUpdate();
+            
+            long gAgentsPk = 0L;
+            long agentOptionsPk = 0L;
+            
+            GAgents agentSettings = this.getAgentSettings(session, businessUnit, "DELTEK", "DELTEKTOQA", agentType[i]);
+            if(!isNull(agentSettings)){
+                gAgentsPk = agentSettings.getAgentPk();
+            }
+            
+            agentOptionsPk = this.insertAgentOptions(session, agentType[i]);
+            
+            this.insertAgentStatus(session, agentServerPk, gAgentsPk, interfaceOptionsPk, agentOptionsPk);
         }
         
-        //TODO 10/21/2018 - need to add call to insertAgentOptions and then insertAgentStatus for each agent type
     }
     
     public void insertDefaultDeltekOutboundAgents(Session session, String businessUnit, Long agentServerPk) throws SQLException{
         StringBuilder sb = new StringBuilder(2000);
         
-        //TODO 10/21/2018 - need to add call to insertAgentOptions passing in 'deltekoutbound' the returned value
-        //will be the interfaceOptionsPk that is passed in to insertAgentStatus
+        long interfaceOptionsPk = this.insertAgentOptions(session, "deltekoutbound");
         
         String[] agentType= 
         {"Operation", "VendorApproval", "ReceiverOut", "ASLOut", "Manufacturing"};
@@ -1753,16 +1794,26 @@ public class BusinessUnitHelperDAO {
             query.setParameter("AGENT_TYPE", agentType[i]);
             
             query.executeUpdate();
+            
+            long gAgentsPk = 0L;
+            long agentOptionsPk = 0L;
+            
+            GAgents agentSettings = this.getAgentSettings(session, businessUnit, "DELTEK", "QATODELTEK", agentType[i]);
+            if(!isNull(agentSettings)){
+                gAgentsPk = agentSettings.getAgentPk();
+            }
+            
+            agentOptionsPk = this.insertAgentOptions(session, agentType[i]);
+            
+            this.insertAgentStatus(session, agentServerPk, gAgentsPk, interfaceOptionsPk, agentOptionsPk);
         }  
-
-        //TODO 10/21/2018 - need to add call to insertAgentOptions and then insertAgentStatus for each agent type        
+      
     }
     
     public void insertDefaultInforInboundAgents(Session session, String businessUnit, Long agentServerPk) throws SQLException{
         StringBuilder sb = new StringBuilder(2000);
         
-        //TODO 10/21/2018 - need to add call to insertAgentOptions passing in 'inforinbound' the returned value
-        //will be the interfaceOptionsPk that is passed in to insertAgentStatus
+        long interfaceOptionsPk = this.insertAgentOptions(session, "inforinbound");
         
         String[] agentType= 
         {"ItemMaster", "Commodity", "Vendor", "WorkOrder", "POQualityClause", "POLine",
@@ -1779,16 +1830,26 @@ public class BusinessUnitHelperDAO {
             query.setParameter("AGENT_TYPE", agentType[i]);
             
             query.executeUpdate();
+            
+            long gAgentsPk = 0L;
+            long agentOptionsPk = 0L;
+            
+            GAgents agentSettings = this.getAgentSettings(session, businessUnit, "INFOR", "INFORTOQA", agentType[i]);
+            if(!isNull(agentSettings)){
+                gAgentsPk = agentSettings.getAgentPk();
+            }
+            
+            agentOptionsPk = this.insertAgentOptions(session, agentType[i]);
+            
+            this.insertAgentStatus(session, agentServerPk, gAgentsPk, interfaceOptionsPk, agentOptionsPk);
         }  
 
-        //TODO 10/21/2018 - need to add call to insertAgentOptions and then insertAgentStatus for each agent type        
     }
     
     public void insertDefaultInforOutboundAgents(Session session, String businessUnit, Long agentServerPk) throws SQLException{
         StringBuilder sb = new StringBuilder(2000);
         
-        //TODO 10/21/2018 - need to add call to insertAgentOptions passing in 'inforoutbound' the returned value
-        //will be the interfaceOptionsPk that is passed in to insertAgentStatus
+        long interfaceOptionsPk = this.insertAgentOptions(session, "inforoutbound");
         
         String[] agentType= 
         {"ReceiverOut", "In-Process", "Purchase", "Certifications"};
@@ -1804,16 +1865,26 @@ public class BusinessUnitHelperDAO {
             query.setParameter("AGENT_TYPE", agentType[i]);
             
             query.executeUpdate();
+            
+            long gAgentsPk = 0L;
+            long agentOptionsPk = 0L;
+            
+            GAgents agentSettings = this.getAgentSettings(session, businessUnit, "INFOR", "QATOINFOR", agentType[i]);
+            if(!isNull(agentSettings)){
+                gAgentsPk = agentSettings.getAgentPk();
+            }
+            
+            agentOptionsPk = this.insertAgentOptions(session, agentType[i]);
+            
+            this.insertAgentStatus(session, agentServerPk, gAgentsPk, interfaceOptionsPk, agentOptionsPk);
         }
         
-        //TODO 10/21/2018 - need to add call to insertAgentOptions and then insertAgentStatus for each agent type
     }
     
     public void insertDefaultManugisticsValidationAgents(Session session, String businessUnit, Long agentServerPk) throws SQLException{
         StringBuilder sb = new StringBuilder(2000);
         
-        //TODO 10/21/2018 - need to add call to insertAgentOptions passing in 'qavalidation' the returned value
-        //will be the interfaceOptionsPk that is passed in to insertAgentStatus
+        long interfaceOptionsPk = this.insertAgentOptions(session, "qavalidation");
         
         String[] agentType= 
         {"ItemMaster", "Vendor", "WorkOrder", "Receiver", "Project"};
@@ -1829,9 +1900,20 @@ public class BusinessUnitHelperDAO {
             query.setParameter("AGENT_TYPE", agentType[i]);
             
             query.executeUpdate();
+            
+            long gAgentsPk = 0L;
+            long agentOptionsPk = 0L;
+            
+            GAgents agentSettings = this.getAgentSettings(session, businessUnit, "MANUGISTICS", "QAVALIDATION", agentType[i]);
+            if(!isNull(agentSettings)){
+                gAgentsPk = agentSettings.getAgentPk();
+            }
+            
+            agentOptionsPk = this.insertAgentOptions(session, agentType[i]);
+            
+            this.insertAgentStatus(session, agentServerPk, gAgentsPk, interfaceOptionsPk, agentOptionsPk);
         } 
         
-        //TODO 10/21/2018 - need to add call to insertAgentOptions and then insertAgentStatus for each agent type
     }
     
     public void insertDefaultManugisticsAgents(Session session, String businessUnit, Long agentServerPk) throws SQLException{
@@ -1851,16 +1933,26 @@ public class BusinessUnitHelperDAO {
             query.setParameter("AGENT_TYPE", agentType[i]);
             
             query.executeUpdate();
+            
+            long gAgentsPk = 0L;
+            long agentOptionsPk = 0L;
+            
+            GAgents agentSettings = this.getAgentSettings(session, businessUnit, "MANUGISTICS", "MANUGISTICS", agentType[i]);
+            if(!isNull(agentSettings)){
+                gAgentsPk = agentSettings.getAgentPk();
+            }
+            
+            agentOptionsPk = this.insertAgentOptions(session, agentType[i]);
+            
+            this.insertAgentStatus(session, agentServerPk, gAgentsPk, null, agentOptionsPk);
         } 
         
-        //TODO 10/21/2018 - need to add call to insertAgentOptions and then insertAgentStatus for each agent type
     }
     
     public void insertDefaultMsDaxInboundAgents(Session session, String businessUnit, Long agentServerPk) throws SQLException{
         StringBuilder sb = new StringBuilder(2000);
         
-        //TODO 10/21/2018 - need to add call to insertAgentOptions passing in 'msdaxinbound' the returned value
-        //will be the interfaceOptionsPk that is passed in to insertAgentStatus
+        long interfaceOptionsPk = this.insertAgentOptions(session, "msdaxinbound");
         
         String[] agentType= 
         {"Contract", "ItemMaster", "Commodity", "Department", "Vendor", "WorkOrder", "WorkOrderPickList", "SNAssign", "POLine",
@@ -1877,16 +1969,26 @@ public class BusinessUnitHelperDAO {
             query.setParameter("AGENT_TYPE", agentType[i]);
             
             query.executeUpdate();
+            
+            long gAgentsPk = 0L;
+            long agentOptionsPk = 0L;
+            
+            GAgents agentSettings = this.getAgentSettings(session, businessUnit, "MSDAX", "MSDAXTOQA", agentType[i]);
+            if(!isNull(agentSettings)){
+                gAgentsPk = agentSettings.getAgentPk();
+            }
+            
+            agentOptionsPk = this.insertAgentOptions(session, agentType[i]);
+            
+            this.insertAgentStatus(session, agentServerPk, gAgentsPk, interfaceOptionsPk, agentOptionsPk);
         } 
         
-        //TODO 10/21/2018 - need to add call to insertAgentOptions and then insertAgentStatus for each agent type
     }
     
     public void insertDefaultMsDaxOutboundAgents(Session session, String businessUnit, Long agentServerPk) throws SQLException{
         StringBuilder sb = new StringBuilder(2000);
         
-        //TODO 10/21/2018 - need to add call to insertAgentOptions passing in 'msdaxoutbound' the returned value
-        //will be the interfaceOptionsPk that is passed in to insertAgentStatus
+        long interfaceOptionsPk = this.insertAgentOptions(session, "msdaxoutbound");
         
         String[] agentType= 
         {"VendorApproval", "ReceiverOut", "ASLOut"};
@@ -1902,16 +2004,26 @@ public class BusinessUnitHelperDAO {
             query.setParameter("AGENT_TYPE", agentType[i]);
             
             query.executeUpdate();
+            
+            long gAgentsPk = 0L;
+            long agentOptionsPk = 0L;
+            
+            GAgents agentSettings = this.getAgentSettings(session, businessUnit, "MSDAX", "QATOMSDAX", agentType[i]);
+            if(!isNull(agentSettings)){
+                gAgentsPk = agentSettings.getAgentPk();
+            }
+            
+            agentOptionsPk = this.insertAgentOptions(session, agentType[i]);
+            
+            this.insertAgentStatus(session, agentServerPk, gAgentsPk, interfaceOptionsPk, agentOptionsPk);
         }   
         
-        //TODO 10/21/2018 - need to add call to insertAgentOptions and then insertAgentStatus for each agent type
     }
     
     public void insertDefaultOracleInboundAgents(Session session, String businessUnit, Long agentServerPk) throws SQLException{
         StringBuilder sb = new StringBuilder(2000);
         
-        //TODO 10/21/2018 - need to add call to insertAgentOptions passing in 'oracleinbound' the returned value
-        //will be the interfaceOptionsPk that is passed in to insertAgentStatus
+        long interfaceOptionsPk = this.insertAgentOptions(session, "oracleinbound");
         
         String[] agentType= 
         {"Contract", "ItemMaster", "Commodity", "Vendor", "WorkOrder", "POLine",
@@ -1928,16 +2040,26 @@ public class BusinessUnitHelperDAO {
             query.setParameter("AGENT_TYPE", agentType[i]);
             
             query.executeUpdate();
+            
+            long gAgentsPk = 0L;
+            long agentOptionsPk = 0L;
+            
+            GAgents agentSettings = this.getAgentSettings(session, businessUnit, "ORACLE", "ORACLETOQA", agentType[i]);
+            if(!isNull(agentSettings)){
+                gAgentsPk = agentSettings.getAgentPk();
+            }
+            
+            agentOptionsPk = this.insertAgentOptions(session, agentType[i]);
+            
+            this.insertAgentStatus(session, agentServerPk, gAgentsPk, interfaceOptionsPk, agentOptionsPk);
         }  
 
-        //TODO 10/21/2018 - need to add call to insertAgentOptions and then insertAgentStatus for each agent type        
     }
     
     public void insertDefaultOracleOutboundAgents(Session session, String businessUnit, Long agentServerPk) throws SQLException{
         StringBuilder sb = new StringBuilder(2000);
         
-        //TODO 10/21/2018 - need to add call to insertAgentOptions passing in 'oracleoutbound' the returned value
-        //will be the interfaceOptionsPk that is passed in to insertAgentStatus
+        long interfaceOptionsPk = this.insertAgentOptions(session, "oracleoutbound");
         
         String[] agentType= 
         {"ReceiverOut", "ASLOut"};
@@ -1953,67 +2075,13 @@ public class BusinessUnitHelperDAO {
             query.setParameter("AGENT_TYPE", agentType[i]);
             
             query.executeUpdate();
-        } 
-        
-        //TODO 10/21/2018 - need to add call to insertAgentOptions and then insertAgentStatus for each agent type
-    }
-    
-    public void insertDefaultSapOutboundAgents(Session session, String businessUnit, Long agentServerPk) throws SQLException{
-        //long interfaceOptionsPk = 0L;
-        
-        //TODO 10/21/2018 - need to query for the AGENT_OPTIONS_PK value in G_AGENT_OPTIONS for the entry that contains TSAPOptions
-        //the returned value will be the interfaceOptionsPk that is passed in to insertAgentStatus - unlike the other interface
-        //options, this one only gets entered one time for the product, not for each business unit
-        
-        String[] agentType= 
-        {"VendorAproval", "ReceiverOut", "Certifications", "PurchaseUpdates", "RiRoutingsInterface"};
-        
-        //long gAgentsPk = 0L;
-        //long agentOptionsPk = 0L;
-        
-        for(int i = 0; i < agentType.length; i++){
-            GAgents agentSettings = new GAgents();
-            agentSettings.setBusinessUnit(businessUnit);
-            agentSettings.setServiceType("SAP");
-            agentSettings.setInterfaceType("QATOSAP");
-            agentSettings.setAgentType(agentType[i]);
             
-            session.save(agentSettings);
+            long gAgentsPk = 0L;
+            long agentOptionsPk = 0L;
             
-            //gAgentsPk = agentSettings.getAgentPk();
-            
-            //if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
-            //    gAgentsPk++;
-            //}
-        } 
-        
-        //TODO 10/21/2018 - need to add call to insertAgentOptions and then insertAgentStatus for each agent type
-    }
-    
-    public void insertDefaultTipQaInboundAgents(Session session, String businessUnit, Long agentServerPk) throws SQLException{
-        long interfaceOptionsPk = this.insertAgentOptions(session, "tipqainbound");
-        
-        String[] agentType= 
-        {"Contract", "ItemMaster", "Commodity", "Department", "Vendor", "WorkOrder", "POLine",
-            "Receiver", "ReceiverStock", "SNConfig", "Routing", "Customer", "NC", "Gage",
-            "GtCalibration", "Personnel", "SpecificCriteria"};
-        
-        long gAgentsPk = 0L;
-        long agentOptionsPk = 0L;
-        
-        for(int i = 0; i < agentType.length; i++){
-            GAgents agentSettings = new GAgents();
-            agentSettings.setBusinessUnit(businessUnit);
-            agentSettings.setServiceType("TIPQA");
-            agentSettings.setInterfaceType("HOSTTOQA");
-            agentSettings.setAgentType(agentType[i]);
-            
-            session.save(agentSettings);
-            
-            gAgentsPk = agentSettings.getAgentPk();
-            
-            if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
-                gAgentsPk++;
+            GAgents agentSettings = this.getAgentSettings(session, businessUnit, "ORACLE", "QATOORACLE", agentType[i]);
+            if(!isNull(agentSettings)){
+                gAgentsPk = agentSettings.getAgentPk();
             }
             
             agentOptionsPk = this.insertAgentOptions(session, agentType[i]);
@@ -2021,6 +2089,107 @@ public class BusinessUnitHelperDAO {
             this.insertAgentStatus(session, agentServerPk, gAgentsPk, interfaceOptionsPk, agentOptionsPk);
         } 
         
+    }
+    
+    public void insertDefaultSapOutboundAgents(Session session, String businessUnit, Long agentServerPk) throws SQLException{
+        StringBuilder sb = new StringBuilder(2000);
+        
+        long interfaceOptionsPk = 0L;
+        
+        GAgentOptions sapOptions = this.getSapOptions(session);
+        if(!isNull(sapOptions)){
+            interfaceOptionsPk = sapOptions.getAgentOptionsPk();
+        }
+        
+        String[] agentType= 
+        {"VendorAproval", "ReceiverOut", "Certifications", "PurchaseUpdates", "RiRoutingsInterface"};
+        
+        sb.append("INSERT INTO G_AGENTS (BUSINESS_UNIT, SERVICE_TYPE, INTERFACE_TYPE, AGENT_TYPE) \n" +
+                    "VALUES (:BUSINESS_UNIT, :SERVICE_TYPE, :INTERFACE_TYPE, :AGENT_TYPE) ");
+        
+        SQLQuery query = session.createSQLQuery(sb.toString());
+        for(int i = 0; i < agentType.length; i++){
+            query.setParameter("BUSINESS_UNIT", businessUnit);
+            query.setParameter("SERVICE_TYPE", "SAP");
+            query.setParameter("INTERFACE_TYPE", "QATOSAP");
+            query.setParameter("AGENT_TYPE", agentType[i]);
+            
+            query.executeUpdate();
+            
+            long gAgentsPk = 0L;
+            long agentOptionsPk = 0L;
+            
+            GAgents agentSettings = this.getAgentSettings(session, businessUnit, "SAP", "QATOSAP", agentType[i]);
+            if(!isNull(agentSettings)){
+                gAgentsPk = agentSettings.getAgentPk();
+            }
+            
+            agentOptionsPk = this.insertAgentOptions(session, agentType[i]);
+            
+            this.insertAgentStatus(session, agentServerPk, gAgentsPk, interfaceOptionsPk, agentOptionsPk);
+        } 
+        
+    }
+    
+    private GAgentOptions getSapOptions(Session session){
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append(" SELECT * FROM G_AGENT_OPTIONS WHERE AGENT_OPTIONS LIKE :sapOptions \n");          
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("sapOptions", "%TSAPOptions%");
+        query.addEntity(GAgentOptions.class);
+        GAgentOptions result = (GAgentOptions) query.uniqueResult();
+        return result;
+    }
+    
+    public void insertDefaultTipQaInboundAgents(Session session, String businessUnit, Long agentServerPk) throws SQLException{
+        StringBuilder sb = new StringBuilder(2000);
+        
+        long interfaceOptionsPk = this.insertAgentOptions(session, "tipqainbound");
+        
+        String[] agentType= 
+        {"Contract", "ItemMaster", "Commodity", "Department", "Vendor", "WorkOrder", "POLine",
+            "Receiver", "ReceiverStock", "SNConfig", "Routing", "Customer", "NC", "Gage",
+            "GtCalibration", "Personnel", "SpecificCriteria"};
+        
+        sb.append("INSERT INTO G_AGENTS (BUSINESS_UNIT, SERVICE_TYPE, INTERFACE_TYPE, AGENT_TYPE) \n" +
+                    "VALUES (:BUSINESS_UNIT, :SERVICE_TYPE, :INTERFACE_TYPE, :AGENT_TYPE) ");
+        
+        SQLQuery query = session.createSQLQuery(sb.toString());
+        for(int i = 0; i < agentType.length; i++){
+            query.setParameter("BUSINESS_UNIT", businessUnit);
+            query.setParameter("SERVICE_TYPE", "TIPQA");
+            query.setParameter("INTERFACE_TYPE", "HOSTTOQA");
+            query.setParameter("AGENT_TYPE", agentType[i]);
+            
+            query.executeUpdate();
+            
+            long gAgentsPk = 0L;
+            long agentOptionsPk = 0L;
+            
+            GAgents agentSettings = this.getAgentSettings(session, businessUnit, "TIPQA", "HOSTTOQA", agentType[i]);
+            if(!isNull(agentSettings)){
+                gAgentsPk = agentSettings.getAgentPk();
+            }
+            
+            agentOptionsPk = this.insertAgentOptions(session, agentType[i]);
+            
+            this.insertAgentStatus(session, agentServerPk, gAgentsPk, interfaceOptionsPk, agentOptionsPk);
+        } 
+        
+    }
+    
+    private GAgents getAgentSettings(Session session, String businessUnit, String serviceType, String interfaceType, String agentType){
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append(" SELECT * FROM G_AGENTS WHERE BUSINESS_UNIT = :businessUnit AND SERVICE_TYPE = :serviceType \n" +
+                    "AND INTERFACE_TYPE = :interfaceType and AGENT_TYPE = :agentType");          
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("serviceType", serviceType);
+        query.setParameter("interfaceType", interfaceType);
+        query.setParameter("agentType", agentType);
+        query.addEntity(GAgents.class);
+        GAgents result = (GAgents) query.uniqueResult();
+        return result;
     }
     
     private GAgentServers getAgentServer(Session session, String serverName){
@@ -2061,19 +2230,28 @@ public class BusinessUnitHelperDAO {
     public void insertAgentStatus(Session session, Long agentServerPk, Long agentPk, Long interfaceOptionsPk, Long agentOptionsPk) throws SQLException{
         StringBuilder sb = new StringBuilder(2000);
         
-        sb.append("INSERT INTO G_AGENT_STATUS (AGENT_SERVERS_PK, AGENT_PK, AGENT_STATUS, INTERFACE_OPTIONS_PK, AGENT_OPTIONS_PK) \n" +
-                    " VALUES (:AGENT_SERVERS_PK, :AGENT_PK, :AGENT_STATUS, :INTERFACE_OPTIONS_PK, :AGENT_OPTIONS_PK)");
+        if(isNull(interfaceOptionsPk)){
+            sb.append("INSERT INTO G_AGENT_STATUS (AGENT_SERVERS_PK, AGENT_PK, AGENT_STATUS, AGENT_OPTIONS_PK) \n" +
+                        " VALUES (:AGENT_SERVERS_PK, :AGENT_PK, :AGENT_STATUS, :AGENT_OPTIONS_PK)");            
+        } else {
+            sb.append("INSERT INTO G_AGENT_STATUS (AGENT_SERVERS_PK, AGENT_PK, AGENT_STATUS, INTERFACE_OPTIONS_PK, AGENT_OPTIONS_PK) \n" +
+                        " VALUES (:AGENT_SERVERS_PK, :AGENT_PK, :AGENT_STATUS, :INTERFACE_OPTIONS_PK, :AGENT_OPTIONS_PK)");
+        }
         
         SQLQuery query = session.createSQLQuery(sb.toString());
         query.setParameter("AGENT_SERVERS_PK", agentServerPk);
         query.setParameter("AGENT_PK", agentPk);
         query.setParameter("AGENT_STATUS", "Stopped");
-        query.setParameter("INTERFACE_OPTIONS_PK", interfaceOptionsPk);
+        if(!isNull(interfaceOptionsPk)){
+            query.setParameter("INTERFACE_OPTIONS_PK", interfaceOptionsPk);
+        }
         query.setParameter("AGENT_OPTIONS_PK", agentOptionsPk);
         query.executeUpdate();        
     }
     
     public long insertAgentOptions(Session session, String agentName) throws SQLException{
+        StringBuilder sb = new StringBuilder(2000);
+        
         String agentOptions = "";
         
         switch (agentName.toLowerCase()){
@@ -2169,21 +2347,41 @@ public class BusinessUnitHelperDAO {
         
         long agentOptionsPk = 0L;
         
-        Clob clob = org.hibernate.Hibernate.getLobCreator(session).createClob(agentOptions);
-        
-        GAgentOptions gAgentOptions = new GAgentOptions();
-        gAgentOptions.setAgentOptions(clob);
-        gAgentOptions.setRevisedBy("system");
-        gAgentOptions.setDateRevised(dateUtils.getCurrentDBDate());
-            
-        session.save(gAgentOptions);
-            
-        agentOptionsPk = gAgentOptions.getAgentOptionsPk();
-            
-        if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
-            agentOptionsPk++;
-        } 
-        
+        InitialContext ctx;
+        try {
+            ctx = new InitialContext();
+            Object dsObj = ctx.lookup("java:comp/env/jdbc/tipqa");
+            DataSource dataSourceObj = (DataSource) dsObj;
+            Connection conn = dataSourceObj.getConnection();
+            if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)){
+                sb.append("BEGIN INSERT INTO G_AGENT_OPTIONS (AGENT_OPTIONS, REVISED_BY, DATE_REVISED) \n" +
+                            "VALUES (:AGENT_OPTIONS, :REVISED_BY, :DATE_REVISED) returning AGENT_OPTIONS_PK into :AGENT_OPTIONS_PK; END;");
+                CallableStatement cs = conn.prepareCall(sb.toString());
+                cs.setString("AGENT_OPTIONS", agentOptions);
+                cs.setString("REVISED_BY", "system");
+                cs.setTimestamp("DATE_REVISED", new java.sql.Timestamp(dateUtils.getCurrentDBDate().getTime()));
+                cs.registerOutParameter("AGENT_OPTIONS_PK", OracleTypes.NUMBER);
+                cs.execute();
+                agentOptionsPk = cs.getLong("AGENT_OPTIONS_PK");
+            } else {
+                sb.append("BEGIN INSERT INTO G_AGENT_OPTIONS (AGENT_OPTIONS, REVISED_BY, DATE_REVISED) VALUES (?, ?, ?) \n");
+                PreparedStatement ps = conn.prepareStatement(sb.toString(), Statement.RETURN_GENERATED_KEYS);
+                ps.setString(1, agentOptions);
+                ps.setString(2, "system");
+                ps.setTimestamp(3, new java.sql.Timestamp(dateUtils.getCurrentDBDate().getTime()));
+                
+                ps.executeUpdate();
+                
+                ResultSet generatedKeys = ps.getGeneratedKeys();
+                if (generatedKeys.next()){
+                    agentOptionsPk = generatedKeys.getLong("AGENT_OPTIONS_PK");
+                }
+            }
+                
+        } catch (NamingException ex) {
+            Logger.getLogger(BusinessUnitHelperDAO.class.getName()).log(Level.SEVERE, null, ex);
+        }
+                
         return agentOptionsPk;
     }
     

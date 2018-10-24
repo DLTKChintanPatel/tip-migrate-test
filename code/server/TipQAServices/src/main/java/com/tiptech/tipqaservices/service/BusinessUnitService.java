@@ -1,4 +1,4 @@
-// LINT_TAG 7442D5B68B585CF2FD682931941584410D3F791F3D0653D9682783FD8920ED3E
+// LINT_TAG 352B32B17373FC0AB96D6A76E0730F1CDBAC954983078AA8527A0732E2254D82
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -464,20 +464,20 @@ public class BusinessUnitService {
         
         if(gAgentServersPk > 0){
             
-//        businessUnitHelperDao.insertDefaultCronAgents(session, businessUnit, gAgentServersPk);
-//        businessUnitHelperDao.insertDefaultReportAgents(session, businessUnit, gAgentServersPk);
-//        businessUnitHelperDao.insertDefaultDeltekInboundAgents(session, businessUnit, gAgentServersPk);
-//        businessUnitHelperDao.insertDefaultDeltekOutboundAgents(session, businessUnit, gAgentServersPk);
-//        businessUnitHelperDao.insertDefaultInforInboundAgents(session, businessUnit, gAgentServersPk);
-//        businessUnitHelperDao.insertDefaultInforOutboundAgents(session, businessUnit, gAgentServersPk);
-//        businessUnitHelperDao.insertDefaultManugisticsValidationAgents(session, businessUnit, gAgentServersPk);
-//        businessUnitHelperDao.insertDefaultManugisticsAgents(session, businessUnit, gAgentServersPk);
-//        businessUnitHelperDao.insertDefaultMsDaxInboundAgents(session, businessUnit, gAgentServersPk);
-//        businessUnitHelperDao.insertDefaultMsDaxOutboundAgents(session, businessUnit, gAgentServersPk);
-//        businessUnitHelperDao.insertDefaultOracleInboundAgents(session, businessUnit, gAgentServersPk);
-//        businessUnitHelperDao.insertDefaultOracleOutboundAgents(session, businessUnit, gAgentServersPk);
-//        businessUnitHelperDao.insertDefaultSapOutboundAgents(session, businessUnit, gAgentServersPk);
-//        businessUnitHelperDao.insertDefaultTipQaInboundAgents(session, businessUnit, gAgentServersPk);
+            businessUnitHelperDao.insertDefaultCronAgents(session, businessUnit, gAgentServersPk);
+            //businessUnitHelperDao.insertDefaultReportAgents(session, businessUnit, gAgentServersPk);
+            //businessUnitHelperDao.insertDefaultDeltekInboundAgents(session, businessUnit, gAgentServersPk);
+            //businessUnitHelperDao.insertDefaultDeltekOutboundAgents(session, businessUnit, gAgentServersPk);
+            //businessUnitHelperDao.insertDefaultInforInboundAgents(session, businessUnit, gAgentServersPk);
+            //businessUnitHelperDao.insertDefaultInforOutboundAgents(session, businessUnit, gAgentServersPk);
+            //businessUnitHelperDao.insertDefaultManugisticsValidationAgents(session, businessUnit, gAgentServersPk);
+            //businessUnitHelperDao.insertDefaultManugisticsAgents(session, businessUnit, gAgentServersPk);
+            //businessUnitHelperDao.insertDefaultMsDaxInboundAgents(session, businessUnit, gAgentServersPk);
+            //businessUnitHelperDao.insertDefaultMsDaxOutboundAgents(session, businessUnit, gAgentServersPk);
+            //businessUnitHelperDao.insertDefaultOracleInboundAgents(session, businessUnit, gAgentServersPk);
+            //businessUnitHelperDao.insertDefaultOracleOutboundAgents(session, businessUnit, gAgentServersPk);
+            //businessUnitHelperDao.insertDefaultSapOutboundAgents(session, businessUnit, gAgentServersPk);
+            businessUnitHelperDao.insertDefaultTipQaInboundAgents(session, businessUnit, gAgentServersPk);
         }
 
     }
