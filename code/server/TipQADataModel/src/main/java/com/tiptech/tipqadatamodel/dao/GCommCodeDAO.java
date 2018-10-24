@@ -1,4 +1,4 @@
-// LINT_TAG 8D743380A4C036DF2A4767E17A93F1E91FBEC71F3C4AD09A618703285D3C92E1
+// LINT_TAG B208300CBBBA6C6C4317B457EC763442FF848E8995E5E602648DFA4066F4668F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,9 +9,11 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.GCommCode;
 import com.tiptech.tipqadatamodel.domain.GCommCodeToClauseRel;
 import com.tiptech.tipqadatamodel.domain.GCommCodeToLoginRel;
+import com.tiptech.tipqadatamodel.dto.CommCodeClauseCodeRelationDTO;
 import com.tiptech.tipqadatamodel.dto.CommCodeLoginIdRelationDTO;
 import com.tiptech.tipqadatamodel.dto.ListCommCodeRequestDTO;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
+import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 /*
@@ -105,18 +107,18 @@ public class GCommCodeDAO {
         List<CommCodeLoginIdRelationDTO> commCodeLoginIdRelRecords = null;
          try {
              StringBuilder nativeQueryStr = new StringBuilder(500);
-             nativeQueryStr.append(" SELECT ");
+             nativeQueryStr.append(" SELECT DISTINCT ");
              nativeQueryStr.append(" GCommCodeToLoginRel.COMM_REF_NUM as commRefNum, ");
              nativeQueryStr.append(" Acids.LOGINID as loginId, Acids.FIRSTNAME as firstName, ");
              nativeQueryStr.append(" Acids.LASTNAME as lastName, Acids.PHONE as phoneNumber, ");
              nativeQueryStr.append(" AcidsBum.DEPT_NUM as departmentNumber, AcidsBum.PERSONNEL_TITLE as title, ");
-             nativeQueryStr.append(" AcidsBum.BUSINESS_UNIT as businessUnit ");
+             nativeQueryStr.append(" GCommCodeToLoginRel.BUSINESS_UNIT as businessUnit ");
              nativeQueryStr.append(" FROM ");
              nativeQueryStr.append(" AC_IDS Acids, G_COMM_CODE_TO_LOGIN_REL GCommCodeToLoginRel, AC_IDS_BUM AcidsBum ");
              nativeQueryStr.append(" WHERE ");
              nativeQueryStr.append(" GCommCodeToLoginRel.COMM_REF_NUM like (:COMMCODE) ");
              nativeQueryStr.append(" AND GCommCodeToLoginRel.LOGINID = Acids.LOGINID ");
-             nativeQueryStr.append(" AND AcidsBum.BUSINESS_UNIT IN (:BULIST) ");
+             nativeQueryStr.append(" AND GCommCodeToLoginRel.BUSINESS_UNIT IN (:BULIST) ");
              nativeQueryStr.append(" AND AcidsBum.LOGINID = Acids.LOGINID ");
              
                         
@@ -147,6 +149,258 @@ public class GCommCodeDAO {
              throw ex;
          }
         return commCodeLoginIdRelRecords;
+    }
+    
+    public CommCodeLoginIdRelationDTO getCommodityCodeLoginIdRelation(
+            String commRefNum,
+            String loginId,
+            List<String> businessUnitList) throws Exception {
+        if (isNullorEmpty(commRefNum) || isNullorEmpty(loginId) || businessUnitList == null || businessUnitList.isEmpty()) {
+            throw new IllegalArgumentException("Commodity Code, Login ID, and Business Unit Input cannot be NULL or Empty");
+        }
+        CommCodeLoginIdRelationDTO commCodeLoginIdRelationDTO = null;
+        try {
+            StringBuilder nativeQueryStr = new StringBuilder(500);
+            nativeQueryStr.append(" SELECT DISTINCT ");
+            nativeQueryStr.append(" GCommCodeToLoginRel.COMM_REF_NUM as commRefNum, ");
+            nativeQueryStr.append(" Acids.LOGINID as loginId, Acids.FIRSTNAME as firstName, ");
+            nativeQueryStr.append(" Acids.LASTNAME as lastName, Acids.PHONE as phoneNumber, ");
+            nativeQueryStr.append(" AcidsBum.DEPT_NUM as departmentNumber, AcidsBum.PERSONNEL_TITLE as title, ");
+            nativeQueryStr.append(" GCommCodeToLoginRel.BUSINESS_UNIT as businessUnit ");
+            nativeQueryStr.append(" FROM ");
+            nativeQueryStr.append(" AC_IDS Acids, G_COMM_CODE_TO_LOGIN_REL GCommCodeToLoginRel, AC_IDS_BUM AcidsBum ");
+            nativeQueryStr.append(" WHERE ");
+            nativeQueryStr.append(" GCommCodeToLoginRel.COMM_REF_NUM like (:COMMCODE) ");
+            nativeQueryStr.append(" AND GCommCodeToLoginRel.LOGINID like (:LOGINID) ");
+            nativeQueryStr.append(" AND GCommCodeToLoginRel.LOGINID = Acids.LOGINID ");
+            nativeQueryStr.append(" AND GCommCodeToLoginRel.BUSINESS_UNIT IN (:BULIST) ");
+            nativeQueryStr.append(" AND AcidsBum.LOGINID = Acids.LOGINID ");
+
+            Session session = sessionFactory.getCurrentSession();
+            NativeQuery commCodeToLoginRelQuery = session.createNativeQuery(nativeQueryStr.toString());
+            //commCodeToLoginRelQuery.setResultSetMapping("CommCodeLoginIdRelationDTOMapping");
+            commCodeToLoginRelQuery.setParameter("COMMCODE", commRefNum);
+            commCodeToLoginRelQuery.setParameter("LOGINID", loginId);
+            commCodeToLoginRelQuery.setParameterList("BULIST", businessUnitList);
+            Object[] queryResult = (Object[])commCodeToLoginRelQuery.uniqueResult();
+            if (queryResult != null) {
+                commCodeLoginIdRelationDTO = new CommCodeLoginIdRelationDTO();
+                commCodeLoginIdRelationDTO.setCommRefNum((String) queryResult[0]);
+                commCodeLoginIdRelationDTO.setLoginId((String) queryResult[1]);
+                commCodeLoginIdRelationDTO.setFirstName((String) queryResult[2]);
+                commCodeLoginIdRelationDTO.setLastName((String) queryResult[3]);
+                commCodeLoginIdRelationDTO.setPhoneNumber((String) queryResult[4]);
+                commCodeLoginIdRelationDTO.setDepartmentNumber((String) queryResult[5]);
+                commCodeLoginIdRelationDTO.setTitle((String) queryResult[6]);
+                commCodeLoginIdRelationDTO.setBusinessUnit((String) queryResult[7]);
+            }
+        } catch (Exception ex) {
+            logger.error("Unable to load all fields from the database.", ex);
+            throw ex;
+        }
+        return commCodeLoginIdRelationDTO;
+    }
+    
+    public GCommCodeToLoginRel getGCommCodeToLoginRel(String commRefNum, String loginId, List<String> businessUnitList){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GCommCodeToLoginRel.class);
+        cr.add(Restrictions.eq("commRefNum", commRefNum));
+        cr.add(Restrictions.eq("loginid", loginId));
+        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        GCommCodeToLoginRel gCommCodeToLoginRel = (GCommCodeToLoginRel) cr.uniqueResult();   
+        return gCommCodeToLoginRel;
+    }
+    
+    public List<CommCodeClauseCodeRelationDTO> listCommCodeClauseCodeRelations(String commRefNum, List<String> businessUnitList){
+        if (isNullorEmpty(commRefNum) || businessUnitList == null || businessUnitList.isEmpty()) {
+            throw new IllegalArgumentException("Commodity Code and Business Unit Input cannot be NULL or Empty");
+        }
+        List<CommCodeClauseCodeRelationDTO> commCodeClauseCodeRelationDTOs = null;
+        try {
+            StringBuilder nativeQueryStr = new StringBuilder(500);
+            nativeQueryStr.append(" SELECT DISTINCT ");
+            nativeQueryStr.append(" GCommCodeToClauseRel.COMM_REF_NUM as commRefNum, ");
+            nativeQueryStr.append(" GCommCodeToClauseRel.CLAUSE_CODE as clauseCode, ");
+            nativeQueryStr.append(" GCommCodeToClauseRel.BUSINESS_UNIT as businessUnit, ");
+            nativeQueryStr.append(" GCommCodeToClauseRel.ORIG_BUSINESS_UNIT as origBusinessUnit, ");
+            nativeQueryStr.append(" GClauseCode.CLAUSE_DESC as clauseDesc, ");
+            nativeQueryStr.append(" GClauseCode.CLAUSE_MTSN as clauseMtsn, ");
+            nativeQueryStr.append(" GClauseCode.ATTACHMENT_GRP as attachmentGrp ");
+            nativeQueryStr.append(" FROM ");
+            nativeQueryStr.append(" G_COMM_CODE_TO_CLAUSE_REL GCommCodeToClauseRel, G_CLAUSE_CODE GClauseCode ");
+            nativeQueryStr.append(" WHERE ");
+            nativeQueryStr.append(" GCommCodeToClauseRel.COMM_REF_NUM like (:COMMCODE) ");
+            nativeQueryStr.append(" AND GCommCodeToClauseRel.CLAUSE_CODE = GCLauseCode.CLAUSE_CODE ");
+            nativeQueryStr.append(" AND GCommCodeToClauseRel.BUSINESS_UNIT IN (:BULIST) ");
+            Session session = sessionFactory.getCurrentSession();
+            NativeQuery commCodeToClauseRelQuery = session.createNativeQuery(nativeQueryStr.toString());
+            commCodeToClauseRelQuery.setParameter("COMMCODE", commRefNum);
+            commCodeToClauseRelQuery.setParameterList("BULIST", businessUnitList);
+            List<Object[]> queryResults = (List<Object[]>)commCodeToClauseRelQuery.uniqueResult();
+            if (queryResults != null && !queryResults.isEmpty()) {
+                for (Object[] queryResult : queryResults) {
+                    CommCodeClauseCodeRelationDTO commCodeClauseCodeRelationDTO = new CommCodeClauseCodeRelationDTO();
+                    commCodeClauseCodeRelationDTO.setCommRefNum((String) queryResult[0]);
+                    commCodeClauseCodeRelationDTO.setClauseCode((String) queryResult[1]);
+                    commCodeClauseCodeRelationDTO.setBusinessUnit((String) queryResult[2]);
+                    commCodeClauseCodeRelationDTO.setOrigBusinessUnit((String) queryResult[3]);
+                    commCodeClauseCodeRelationDTO.setClauseDesc((String) queryResult[4]);
+                    commCodeClauseCodeRelationDTO.setClauseMtsn(((BigDecimal) queryResult[5]).longValue());
+                    commCodeClauseCodeRelationDTO.setAttachmentGrp(((BigDecimal) queryResult[6]).longValue());
+                    commCodeClauseCodeRelationDTOs.add(commCodeClauseCodeRelationDTO);
+                }
+            }
+        } catch (Exception ex) {
+            logger.error("Unable to load all fields from the database.", ex);
+            throw ex;
+        }
+        return commCodeClauseCodeRelationDTOs;
+    }
+    
+    public CommCodeClauseCodeRelationDTO getCommCodeClauseCodeRelation(String commRefNum, String clauseCode, List<String> businessUnitList){
+        if (isNullorEmpty(commRefNum) || isNullorEmpty(clauseCode) || businessUnitList == null || businessUnitList.isEmpty()) {
+            throw new IllegalArgumentException("Commodity Code, Clause Code and Business Unit Input cannot be NULL or Empty");
+        }
+        CommCodeClauseCodeRelationDTO commCodeClauseCodeRelationDTO = null;
+        try {
+            StringBuilder nativeQueryStr = new StringBuilder(500);
+            nativeQueryStr.append(" SELECT DISTINCT ");
+            nativeQueryStr.append(" GCommCodeToClauseRel.COMM_REF_NUM as commRefNum, ");
+            nativeQueryStr.append(" GCommCodeToClauseRel.CLAUSE_CODE as clauseCode, ");
+            nativeQueryStr.append(" GCommCodeToClauseRel.BUSINESS_UNIT as businessUnit, ");
+            nativeQueryStr.append(" GCommCodeToClauseRel.ORIG_BUSINESS_UNIT as origBusinessUnit, ");
+            nativeQueryStr.append(" GClauseCode.CLAUSE_DESC as clauseDesc, ");
+            nativeQueryStr.append(" GClauseCode.CLAUSE_MTSN as clauseMtsn, ");
+            nativeQueryStr.append(" GClauseCode.ATTACHMENT_GRP as attachmentGrp ");
+            nativeQueryStr.append(" FROM ");
+            nativeQueryStr.append(" G_COMM_CODE_TO_CLAUSE_REL GCommCodeToClauseRel, G_CLAUSE_CODE GClauseCode ");
+            nativeQueryStr.append(" WHERE ");
+            nativeQueryStr.append(" GCommCodeToClauseRel.COMM_REF_NUM like (:COMMCODE) ");
+            nativeQueryStr.append(" GCommCodeToClauseRel.CLAUSE_CODE like (:CLAUSE_CODE) ");
+            nativeQueryStr.append(" AND GCommCodeToClauseRel.CLAUSE_CODE = GCLauseCode.CLAUSE_CODE ");
+            nativeQueryStr.append(" AND GCommCodeToClauseRel.BUSINESS_UNIT IN (:BULIST) ");
+            Session session = sessionFactory.getCurrentSession();
+            NativeQuery commCodeToClauseRelQuery = session.createNativeQuery(nativeQueryStr.toString());
+            commCodeToClauseRelQuery.setParameter("COMMCODE", commRefNum);
+            commCodeToClauseRelQuery.setParameter("CLAUSE_CODE", clauseCode);
+            commCodeToClauseRelQuery.setParameterList("BULIST", businessUnitList);
+            Object[] queryResult = (Object[])commCodeToClauseRelQuery.uniqueResult();
+            if (queryResult != null) {
+                commCodeClauseCodeRelationDTO = new CommCodeClauseCodeRelationDTO();
+                commCodeClauseCodeRelationDTO.setCommRefNum((String) queryResult[0]);
+                commCodeClauseCodeRelationDTO.setClauseCode((String) queryResult[1]);
+                commCodeClauseCodeRelationDTO.setBusinessUnit((String) queryResult[2]);
+                commCodeClauseCodeRelationDTO.setOrigBusinessUnit((String) queryResult[3]);
+                commCodeClauseCodeRelationDTO.setClauseDesc((String) queryResult[4]);
+                commCodeClauseCodeRelationDTO.setClauseMtsn(((BigDecimal) queryResult[5]).longValue());
+                commCodeClauseCodeRelationDTO.setAttachmentGrp(((BigDecimal) queryResult[6]).longValue());
+            }
+        } catch (Exception ex) {
+            logger.error("Unable to load all fields from the database.", ex);
+            throw ex;
+        }
+        return commCodeClauseCodeRelationDTO;
+    }
+    
+    
+    public GCommCodeToClauseRel getGCommCodeToClauseRel(String commRefNum, String clauseCode, List<String> businessUnitList){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GCommCodeToClauseRel.class);
+        cr.add(Restrictions.eq("commRefNum", commRefNum));
+        cr.add(Restrictions.eq("clauseCode", clauseCode));
+        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        GCommCodeToClauseRel gCommCodeToClauseRel = (GCommCodeToClauseRel) cr.uniqueResult();   
+        return gCommCodeToClauseRel;
+    }
+    
+    public void updateSaveGCommCodeToLoginRel(GCommCodeToLoginRel gCommCodeToLoginRel, Boolean isNewRecord) throws Exception{
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+
+            if(isNewRecord){
+                session.save(gCommCodeToLoginRel);
+            }
+            else{
+                session.update(gCommCodeToLoginRel);
+            }
+
+            tx.commit();
+            session.close();
+        } catch (Exception e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            session.close();
+            throw e;
+        }
+    }
+    
+    public void deleteGCommCodeToLoginRel(GCommCodeToLoginRel gCommCodeToLoginRel) throws Exception{
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+
+            session.delete(gCommCodeToLoginRel);
+
+            tx.commit();
+            session.close();
+        } catch (Exception e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            session.close();
+            throw e;
+        }
+    }
+    
+    public void updateSaveGCommCodeToClauseRel(GCommCodeToClauseRel gCommCodeToClauseRel, Boolean isNewRecord) throws Exception{
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+
+            if(isNewRecord){
+                session.save(gCommCodeToClauseRel);
+            }
+            else{
+                session.update(gCommCodeToClauseRel);
+            }
+
+            tx.commit();
+            session.close();
+        } catch (Exception e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            session.close();
+            throw e;
+        }
+    }
+    
+    public void deleteGCommCodeToClauseRel(GCommCodeToClauseRel gCommCodeToClauseRel) throws Exception{
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+
+            session.delete(gCommCodeToClauseRel);
+
+            tx.commit();
+            session.close();
+        } catch (Exception e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            session.close();
+            throw e;
+        }
     }
     
     public List<GCommCode> listCommodityCodes(ListCommCodeRequestDTO req, List<String> businessUnitList) {

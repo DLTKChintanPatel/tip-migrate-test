@@ -1,4 +1,4 @@
-// LINT_TAG 57B18ADBE57D2F7DAFFE08CD03FEAAD60398BC656419B4C1DBE8422DF3CDA6D2
+// LINT_TAG D89E22B29A7D44409AE7C62B54A4AE1462C1FA9A387BE5125BE6B0CE52A3BC08
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -21,6 +21,10 @@ import com.tiptech.tipqadatamodel.dto.CauseCodeListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ClauseCodeListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ClauseCodeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CodeMaintenanceDepartmentListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CommCodeClauseCodeRelationListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CommCodeClauseCodeRelationListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.CommCodeClauseCodeRelationUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CommCodeClauseCodeRelationUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CommCodeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CommCodeLoginIdRelationListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CommCodeLoginIdRelationListResponseDTO;
@@ -65,6 +69,14 @@ import com.tiptech.tipqadatamodel.dto.GetWarehouseListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetWarehouseListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ListCommCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ListFactoryCodeRequestDTO;
+import com.tiptech.tipqadatamodel.dto.PartGroupClauseCodeRelationListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.PartGroupClauseCodeRelationListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.PartGroupClauseCodeRelationUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.PartGroupClauseCodeRelationUpdateResponseDTO;
+import com.tiptech.tipqadatamodel.dto.PartGroupListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.PartGroupListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.PartGroupUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.PartGroupUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ProgramCodeListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ProgramCodeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ProgramCodeUpdateRequestDTO;
@@ -174,6 +186,22 @@ public class CommonCodeMaintController {
         return response;
     }
     
+    @RequestMapping(value = "/cm/listPartGroups", method = RequestMethod.PUT)
+    public PartGroupListResponseDTO listPartGroups(@RequestBody PartGroupListRequestDTO req) {
+        PartGroupListResponseDTO response = null;
+        try { 
+            if (req != null && req.validate()) {
+                response = commonCodeMaintService.listPartGroups(req);
+            }
+        } catch (Exception e) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new PartGroupListResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
     @RequestMapping(value = "/cm/listClauseCodes", method = RequestMethod.PUT)
     public ClauseCodeListResponseDTO listClauseCodes(@RequestBody ClauseCodeListRequestDTO req) {
         ClauseCodeListResponseDTO response = null;
@@ -200,6 +228,38 @@ public class CommonCodeMaintController {
         } catch (Exception e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
             response = new CommCodeLoginIdRelationListResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/cm/listCommodityCodeClauseCodeRelations", method = RequestMethod.PUT)
+    public CommCodeClauseCodeRelationListResponseDTO listCommodityCodeClauseCodeRelations(@RequestBody CommCodeClauseCodeRelationListRequestDTO req) {
+        CommCodeClauseCodeRelationListResponseDTO response = null;
+        try { 
+            if (req != null && req.validate()) {
+                response = commonCodeMaintService.listCommCodeClauseCodeRelations(req);
+            }
+        } catch (Exception e) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new CommCodeClauseCodeRelationListResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/cm/listPartGroupClauseCodeRelations", method = RequestMethod.PUT)
+    public PartGroupClauseCodeRelationListResponseDTO listPartGroupClauseCodeRelations(@RequestBody PartGroupClauseCodeRelationListRequestDTO req) {
+        PartGroupClauseCodeRelationListResponseDTO response = null;
+        try { 
+            if (req != null && req.validate()) {
+                response = commonCodeMaintService.listPartGroupClauseCodeRelations(req);
+            }
+        } catch (Exception e) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new PartGroupClauseCodeRelationListResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
@@ -605,18 +665,65 @@ public class CommonCodeMaintController {
         }
         return response;
     }
+
+    @RequestMapping(value = "/cm/updateSavePartGroup", method = RequestMethod.PUT)
+    public PartGroupUpdateResponseDTO updateSavePartGroup(@RequestBody PartGroupUpdateRequestDTO request) {
+        PartGroupUpdateResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = commonCodeMaintService.updateSavePartGroup(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new PartGroupUpdateResponseDTO();
+            response.setMessage(e.getMessage());
+            return response;
+        }
+        return response;
+    }
     
     @RequestMapping(value = "/cm/updateSaveCommodityCodeLoginIdRelation", method = RequestMethod.PUT)
     public CommCodeLoginIdRelationUpdateResponseDTO updateSaveCommodityCodeLoginIdRelation(@RequestBody CommCodeLoginIdRelationUpdateRequestDTO request) {
         CommCodeLoginIdRelationUpdateResponseDTO response = null;
         try {
             if (request != null && request.validate()) {
-                response = new CommCodeLoginIdRelationUpdateResponseDTO();
-//                response = commonCodeMaintService.updateSaveCommodityCodeLoginIdRelation(request);
+                response = commonCodeMaintService.updateSaveCommodityCodeLoginIdRelation(request);
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new CommCodeLoginIdRelationUpdateResponseDTO();
+            response.setMessage(e.getMessage());
+            return response;
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/cm/updateSaveCommodityCodeClauseCodeRelation", method = RequestMethod.PUT)
+    public CommCodeClauseCodeRelationUpdateResponseDTO updateSaveCommodityCodeClauseCodeRelation(@RequestBody CommCodeClauseCodeRelationUpdateRequestDTO request) {
+        CommCodeClauseCodeRelationUpdateResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = commonCodeMaintService.updateSaveCommodityCodeClauseCodeRelation(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new CommCodeClauseCodeRelationUpdateResponseDTO();
+            response.setMessage(e.getMessage());
+            return response;
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/cm/updateSavePartGroupClauseCodeRelation", method = RequestMethod.PUT)
+    public PartGroupClauseCodeRelationUpdateResponseDTO updateSavePartGroupClauseCodeRelation(@RequestBody PartGroupClauseCodeRelationUpdateRequestDTO request) {
+        PartGroupClauseCodeRelationUpdateResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = commonCodeMaintService.updateSavePartGroupClauseCodeRelation(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new PartGroupClauseCodeRelationUpdateResponseDTO();
             response.setMessage(e.getMessage());
             return response;
         }

@@ -1,4 +1,4 @@
-// LINT_TAG AF023DDA3D5F1D7E3080958BEF2498948D51FEF9BD2BAC97B9E5A91D7492DC41
+// LINT_TAG 1FAF5999037F8F6260E6B173501C010CEBDB699AB24706E3ABF86AFC1862FAF2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -22,6 +22,7 @@ import com.tiptech.tipqadatamodel.dao.GClauseCodeDAO;
 import com.tiptech.tipqadatamodel.dao.GCommCodeDAO;
 import com.tiptech.tipqadatamodel.dao.GComplaintCodeDAO;
 import com.tiptech.tipqadatamodel.dao.GInspSkillLevelDAO;
+import com.tiptech.tipqadatamodel.dao.GPartGroupDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceTaskDAO;
 import com.tiptech.tipqadatamodel.dao.ProgramDAO;
@@ -42,6 +43,8 @@ import com.tiptech.tipqadatamodel.domain.GCaCode;
 import com.tiptech.tipqadatamodel.domain.GCauseCodes;
 import com.tiptech.tipqadatamodel.domain.GClauseCode;
 import com.tiptech.tipqadatamodel.domain.GCommCode;
+import com.tiptech.tipqadatamodel.domain.GCommCodeToClauseRel;
+import com.tiptech.tipqadatamodel.domain.GCommCodeToLoginRel;
 import com.tiptech.tipqadatamodel.domain.GComplaintCode;
 import com.tiptech.tipqadatamodel.domain.GCountryCode;
 import com.tiptech.tipqadatamodel.domain.GCustomer;
@@ -56,6 +59,8 @@ import com.tiptech.tipqadatamodel.domain.GDispCodes;
 import com.tiptech.tipqadatamodel.domain.GFactoryCode;
 import com.tiptech.tipqadatamodel.domain.GInspSkillLevel;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
+import com.tiptech.tipqadatamodel.domain.GPartGroup;
+import com.tiptech.tipqadatamodel.domain.GPartGroupToClauseRel;
 import com.tiptech.tipqadatamodel.domain.GProgramCode;
 import com.tiptech.tipqadatamodel.domain.GStandardClosure;
 import com.tiptech.tipqadatamodel.domain.GStandardDisp;
@@ -75,9 +80,15 @@ import com.tiptech.tipqadatamodel.dto.CauseCodeListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ClauseCodeListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ClauseCodeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CodeMaintenanceDepartmentListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CommCodeClauseCodeRelationListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CommCodeClauseCodeRelationListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.CommCodeClauseCodeRelationUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CommCodeClauseCodeRelationUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CommCodeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CommCodeLoginIdRelationListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CommCodeLoginIdRelationListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.CommCodeLoginIdRelationUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CommCodeLoginIdRelationUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CommCodeUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CommCodeUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ComplaintCodeListRequestDTO;
@@ -118,6 +129,15 @@ import com.tiptech.tipqadatamodel.dto.GetWarehouseItemRelationListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GetWarehouseListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetWarehouseListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ListCommCodeRequestDTO;
+import com.tiptech.tipqadatamodel.dto.PartGroupClauseCodeRelationListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.PartGroupClauseCodeRelationListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.PartGroupClauseCodeRelationUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.PartGroupClauseCodeRelationUpdateResponseDTO;
+import com.tiptech.tipqadatamodel.dto.PartGroupDTO;
+import com.tiptech.tipqadatamodel.dto.PartGroupListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.PartGroupListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.PartGroupUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.PartGroupUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ProgramCodeListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ProgramCodeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ProgramCodeUpdateRequestDTO;
@@ -176,6 +196,7 @@ import java.util.ArrayList;
 import static java.util.Objects.isNull;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.web.bind.annotation.RequestBody;
 
 /**
  *
@@ -270,6 +291,9 @@ public class CommonCodeMaintService {
     
     @Autowired
     private GClauseCodeDAO gClauseCodeDAO;
+    
+    @Autowired
+    private GPartGroupDAO gPartGroupDAO;
 
     public BinLocationListResponseDTO getBinLocationList(BinLocationListRequestDTO request) throws Exception {
         BinLocationListResponseDTO response = new BinLocationListResponseDTO();
@@ -564,6 +588,117 @@ public class CommonCodeMaintService {
         return response;
     }
     
+    public PartGroupUpdateResponseDTO updateSavePartGroup(PartGroupUpdateRequestDTO request) throws Exception{
+        PartGroupUpdateResponseDTO response = new PartGroupUpdateResponseDTO();
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        GPartGroup partGroup = gPartGroupDAO.getPartGroup(request.getPartGroupRecord().getPartGroup(), businessUnits);
+        if(partGroup != null && request.isIsNew() == true){
+            response.setMessage("DUPLICATE_COMM_CODE");
+        }else{
+            GPartGroup updatedGPartGroup;
+            if(partGroup != null) {
+                updatedGPartGroup = partGroup;
+            } else {
+                updatedGPartGroup = new GPartGroup();
+                updatedGPartGroup.setPartGroup(request.getPartGroupRecord().getPartGroup());
+            }
+            updatedGPartGroup.setPartGroupDesc(request.getPartGroupRecord().getPartGroupDesc());
+            updatedGPartGroup.setRStatus(request.getPartGroupRecord().getRStatus());
+            gPartGroupDAO.updateSaveGPartGroup(updatedGPartGroup, request.isIsNew());
+            response.setPartGroup(gPartGroupDAO.getPartGroupAsDTO(request.getPartGroupRecord().getPartGroup(), businessUnits));
+        }
+        return response;
+    }
+    
+    public CommCodeLoginIdRelationUpdateResponseDTO updateSaveCommodityCodeLoginIdRelation(@RequestBody CommCodeLoginIdRelationUpdateRequestDTO request) throws Exception {
+        CommCodeLoginIdRelationUpdateResponseDTO response = new CommCodeLoginIdRelationUpdateResponseDTO();
+        List<String> businessUnits = new ArrayList<>();
+        businessUnits.add(request.getBusinessUnit());
+        GCommCodeToLoginRel relation = gCommCodeDAO.getGCommCodeToLoginRel(request.getCommRefNum(), request.getLoginId(), businessUnits);
+        if(relation != null && request.isIsNew() == true){
+            response.setMessage("DUPLICATE_LOGIN_ID_RELATION");
+        } else if(request.isIsDelete()) {
+            if(relation != null) {
+                gCommCodeDAO.deleteGCommCodeToLoginRel(relation);
+            }
+            response.setRelation(null);
+        }else{
+            if(relation == null) {
+                relation = new GCommCodeToLoginRel();
+            }
+            relation.setCommRefNum(request.getCommRefNum());
+            relation.setLoginid(request.getLoginId());
+            relation.setBusinessUnit(request.getBusinessUnit());
+            gCommCodeDAO.updateSaveGCommCodeToLoginRel(relation, request.isIsNew());
+            response.setRelation(gCommCodeDAO.getCommodityCodeLoginIdRelation(request.getCommRefNum(), request.getLoginId(), businessUnits));
+        }
+        return response;
+    }
+    
+    public CommCodeClauseCodeRelationListResponseDTO listCommCodeClauseCodeRelations(CommCodeClauseCodeRelationListRequestDTO request) throws Exception {
+        CommCodeClauseCodeRelationListResponseDTO response = new CommCodeClauseCodeRelationListResponseDTO();
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        response.setRelationList(gCommCodeDAO.listCommCodeClauseCodeRelations(request.getCommRefNum(), businessUnits));
+        return response;
+    }
+    
+    public PartGroupClauseCodeRelationListResponseDTO listPartGroupClauseCodeRelations(PartGroupClauseCodeRelationListRequestDTO request) throws Exception {
+        PartGroupClauseCodeRelationListResponseDTO response = new PartGroupClauseCodeRelationListResponseDTO();
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        response.setRelationList(gPartGroupDAO.listPartGroupClauseCodeRelations(request.getPartGroup(), businessUnits));
+        return response;
+    }
+    
+    public CommCodeClauseCodeRelationUpdateResponseDTO updateSaveCommodityCodeClauseCodeRelation(@RequestBody CommCodeClauseCodeRelationUpdateRequestDTO request) throws Exception {
+        CommCodeClauseCodeRelationUpdateResponseDTO response = new CommCodeClauseCodeRelationUpdateResponseDTO();
+        List<String> businessUnits = new ArrayList<>();
+        businessUnits.add(request.getBusinessUnit());
+        GCommCodeToClauseRel relation = gCommCodeDAO.getGCommCodeToClauseRel(request.getCommRefNum(), request.getClauseCode(), businessUnits);
+        if(relation != null && request.isIsNew() == true){
+            response.setMessage("DUPLICATE_CLAUSE_CODE_RELATION");
+        } else if(request.isIsDelete()) {
+            if(relation != null) {
+                gCommCodeDAO.deleteGCommCodeToClauseRel(relation);
+            }
+            response.setRelation(null);
+        }else{
+            if(relation == null) {
+                relation = new GCommCodeToClauseRel();
+            }
+            relation.setCommRefNum(request.getCommRefNum());
+            relation.setClauseCode(request.getClauseCode());
+            relation.setBusinessUnit(request.getBusinessUnit());
+            gCommCodeDAO.updateSaveGCommCodeToClauseRel(relation, request.isIsNew());
+            response.setRelation(gCommCodeDAO.getCommCodeClauseCodeRelation(request.getCommRefNum(), request.getClauseCode(), businessUnits));
+        }
+        return response;
+    }
+    
+    public PartGroupClauseCodeRelationUpdateResponseDTO updateSavePartGroupClauseCodeRelation(@RequestBody PartGroupClauseCodeRelationUpdateRequestDTO request) throws Exception {
+        PartGroupClauseCodeRelationUpdateResponseDTO response = new PartGroupClauseCodeRelationUpdateResponseDTO();
+        List<String> businessUnits = new ArrayList<>();
+        businessUnits.add(request.getBusinessUnit());
+        GPartGroupToClauseRel relation = gPartGroupDAO.getGPartGroupToClauseRel(request.getPartGroup(), request.getClauseCode(), businessUnits);
+        if(relation != null && request.isIsNew() == true){
+            response.setMessage("DUPLICATE_CLAUSE_CODE_RELATION");
+        } else if(request.isIsDelete()) {
+            if(relation != null) {
+                gPartGroupDAO.deleteGPartGroupToClauseRel(relation);
+            }
+            response.setRelation(null);
+        }else{
+            if(relation == null) {
+                relation = new GPartGroupToClauseRel();
+            }
+            relation.setPartGroup(request.getPartGroup());
+            relation.setClauseCode(request.getClauseCode());
+            relation.setBusinessUnit(request.getBusinessUnit());
+            gPartGroupDAO.updateSaveGPartGroupToClauseRel(relation, request.isIsNew());
+            response.setRelation(gPartGroupDAO.getPartGroupClauseCodeRelation(request.getPartGroup(), request.getClauseCode(), businessUnits));
+        }
+        return response;
+    }
+    
     public CommCodeListResponseDTO listCommodityCodes(ListCommCodeRequestDTO req) {
         CommCodeListResponseDTO response = new CommCodeListResponseDTO();
         List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
@@ -577,6 +712,14 @@ public class CommonCodeMaintService {
         List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         List<GClauseCode> clauseCodes = gClauseCodeDAO.listClauseCodes(businessUnits, req);
         response.setClauseCodeList(clauseCodes);
+        return response;
+    }
+    
+    public PartGroupListResponseDTO listPartGroups(PartGroupListRequestDTO req) {
+        PartGroupListResponseDTO response = new PartGroupListResponseDTO();
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<PartGroupDTO> partGroups = gPartGroupDAO.listPartGroups(req, businessUnits);
+        response.setPartGroupList(partGroups);
         return response;
     }
     
