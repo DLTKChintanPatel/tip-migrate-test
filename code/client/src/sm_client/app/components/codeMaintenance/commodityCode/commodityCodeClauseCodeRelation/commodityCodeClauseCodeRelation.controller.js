@@ -1,4 +1,4 @@
-// LINT_TAG D53E75D0DCDD4B25011F7A6459C29B14FAA8E32995140E995BD3678B98C80703
+// LINT_TAG EF41A0C1D87BC9EF7FB231B184DA31C93F1F5DD647F84C3A3F959044D7364F90
 'use strict';
 import $log from 'hlog';
 import CommodityCodeController from '../commodityCode.controller';
@@ -226,6 +226,7 @@ class CommodityCodeClauseCodeRelationController extends CommodityCodeController 
                         this.commodityCodeClauseCodeRelationListData = [];
                     }
                     this.originalClauseCodeRelationData = angular.copy( this.commodityCodeClauseCodeRelationListData );
+                    getGridInstance(this.commodityCodeClauseCodeRelationListGridContainer).refresh();
                 }
             } );
         }
@@ -269,7 +270,11 @@ class CommodityCodeClauseCodeRelationController extends CommodityCodeController 
                                     }
                                 }
                                 if(count === 1) {
-                                    this.saveData();
+                                    let origBusinessUnit = keyData.origBusinessUnit;
+                                    if(!origBusinessUnit) {
+                                        origBusinessUnit = clauseCodeEntry.businessUnit;
+                                    }
+                                    this.saveData(origBusinessUnit);
                                 } else if (count > 1) {
                                     this.warningMessage = this.vari[0].DUPLICATE_CLAUSE_CODE_RELATION;
                                     let clickOkAction = () => {
@@ -296,7 +301,7 @@ class CommodityCodeClauseCodeRelationController extends CommodityCodeController 
         }
     }
 
-    saveData () {
+    saveData (origBusinessUnit) {
         if ( this.domain.recordEdited && this.clauseCode ) {
             let params = {
                 "isNew": this.newRelation,
@@ -304,22 +309,20 @@ class CommodityCodeClauseCodeRelationController extends CommodityCodeController 
                 "isDelete": false,
                 "commRefNum": this.domain.currentSelectedRecord.commRefNum,
                 "clauseCode": this.clauseCode,
-                "businessUnit": this.userData.businessUnit
+                "businessUnit": this.userData.businessUnit,
+                "origBusinessUnit": origBusinessUnit
             };
             this.saveUpdateCommodityCodeClauseCodeRelation(params).then(data => {
                 if (data.message) {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     angular.element("#commodityCodeClauseCodeRelationWarningModal").modal("show");
                 } else {
-                    for (let field of Object.getOwnPropertyNames(data.relation)) {
-                        keyData[field] = data.relation[field];
-                    }
-                    this.originalClauseCodeRelationData = angular.copy(this.commodityCodeClauseCodeRelationListData);
                     this.domain.recordEdited = false;
                     this.domain.saveDataDisable = true;
                     this.selectedRelationKey = null;
                     this.newRelation = false;
                     this.clauseCode = null;
+                    this.loadCommodityCodeClauseCodeRelationList();
                 }
             });
         }
@@ -333,9 +336,9 @@ class CommodityCodeClauseCodeRelationController extends CommodityCodeController 
                 $log.info('clickDelete getSelectedRowKeys', dataGrid.getSelectedRowKeys());
                 let rowKeys = dataGrid.getSelectedRowKeys();
                 let self = this;
-                angular.forEach(rowKeys, (row, key) => {
-                    $log.info('clickDelete row', row);
-                    let rIndex = gridGetRowIndexByKey(self.commodityCodeClauseCodeRelationListGridContainer, row);
+                angular.forEach(rowKeys, (key, index) => {
+                    $log.info('clickDelete row', key);
+                    let rIndex = gridGetRowIndexByKey(self.commodityCodeClauseCodeRelationListGridContainer, key);
                     gridDeleteRow(self.commodityCodeClauseCodeRelationListGridContainer, rIndex);
                 });
             }
@@ -343,19 +346,21 @@ class CommodityCodeClauseCodeRelationController extends CommodityCodeController 
     }
 
     deleteRelation (record) {
-        if (!this.domain.recordEdited && this.clauseCode) {
+        if (!this.domain.recordEdited && record.clauseCode) {
             let params = {
                 "isNew": false,
                 "isUpdate": false,
                 "isDelete": true,
                 "commRefNum": this.domain.currentSelectedRecord.commRefNum,
-                "clauseCode": this.clauseCode,
-                "businessUnit": this.userData.businessUnit
+                "clauseCode": record.clauseCode,
+                "businessUnit": record.businessUnit
             };
             this.saveUpdateCommodityCodeClauseCodeRelation(params).then(data => {
                 if (data.message) {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     angular.element("#commodityCodeClauseCodeRelationWarningModal").modal("show");
+                } else {
+                    this.loadCommodityCodeClauseCodeRelationList();
                 }
             });
         }
@@ -406,7 +411,7 @@ class CommodityCodeClauseCodeRelationController extends CommodityCodeController 
             {
                 allowEditing: false,
                 alignment: 'center',
-                dataField: 'description',
+                dataField: 'clauseDesc',
                 caption: lang.DESCRIPTION,
                 cssClass: 'readonly'
             },
@@ -420,7 +425,7 @@ class CommodityCodeClauseCodeRelationController extends CommodityCodeController 
             {
                 allowEditing: false,
                 alignment: 'center',
-                dataField: 'originatingBusinessUnit',
+                dataField: 'origBusinessUnit',
                 caption: lang.ORIGINATING_BUSINESS_UNIT,
                 cssClass: 'readonly'
             }
