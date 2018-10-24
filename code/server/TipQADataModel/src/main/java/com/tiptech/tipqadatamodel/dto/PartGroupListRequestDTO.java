@@ -1,4 +1,4 @@
-// LINT_TAG 8D90A2C915BC8CC29F7DDA2D683417260E70295F025169866595BFC8B5F0973C
+// LINT_TAG 9A6A995305D29E66167F52A12E9280EB9429D34D86500CC14253140825E77963
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -14,6 +14,7 @@ public class PartGroupListRequestDTO extends BaseRequestDTO{
     private String partGroup;
     private String partGroupDesc;
     private String RStatus;
+    private String clauseCode;
 
     public String getPartGroup() {
         return partGroup;
@@ -37,5 +38,13 @@ public class PartGroupListRequestDTO extends BaseRequestDTO{
 
     public void setRStatus(String RStatus) {
         this.RStatus = RStatus;
+    }
+
+    public String getClauseCode() {
+        return clauseCode;
+    }
+
+    public void setClauseCode(String clauseCode) {
+        this.clauseCode = clauseCode;
     }
 }

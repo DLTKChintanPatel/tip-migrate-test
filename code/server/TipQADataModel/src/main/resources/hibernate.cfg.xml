@@ -109,6 +109,7 @@
     <mapping resource="com/tiptech/tipqadatamodel/domain/IpResultToolUsageHist.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/GItemMasterHold.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/GUserSettings.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/AcExportLicense.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/AcExportLicenseDetail.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/DmRepository.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/GtMaster.hbm.xml"/>
@@ -261,6 +262,7 @@
     <mapping resource="com/tiptech/tipqadatamodel/domain/QOperation.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/QOpGroup.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/GPartGroup.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/GPartGroupToClauseRel.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/AmPgrpToCrit.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/QSavedQuery.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/GFracasIdentifier.hbm.xml"/>
@@ -333,6 +335,7 @@
     <mapping resource="com/tiptech/tipqadatamodel/domain/GOperationCustomPopup.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/SnTransSpecInstRel.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/GClassCode.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/GClauseCode.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/GSampleLevels.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/GSamplePlans.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/GAqlSample.hbm.xml"/>
@@ -397,5 +400,6 @@
     <mapping resource="com/tiptech/tipqadatamodel/domain/GAgentOptions.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/GAgents.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/GAgentStatus.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/GLocToBinLocRel.hbm.xml"/>
   </session-factory>
 </hibernate-configuration>

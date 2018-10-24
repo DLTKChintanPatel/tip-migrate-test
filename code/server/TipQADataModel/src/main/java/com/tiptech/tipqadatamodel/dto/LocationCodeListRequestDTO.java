@@ -1,4 +1,4 @@
-// LINT_TAG A985CD5B47ED6AE38C01B3D67F449B169404CEAB4B98307176D7BE6B4C3CD58D
+// LINT_TAG A32BD7C474237370A79B51AFFA88E2596811EC7D96714A2B821F145E43781A9D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -12,7 +12,7 @@ package com.tiptech.tipqadatamodel.dto;
  */
 public class LocationCodeListRequestDTO extends BaseRequestDTO{
     private String locateCode;
-    private String RStatus;
+    private String rStatus;
     private String locateCodeDesc;
     private String primaryLocationContact;
     private String secondaryLocationContact;
@@ -26,12 +26,12 @@ public class LocationCodeListRequestDTO extends BaseRequestDTO{
         this.locateCode = locateCode;
     }
 
-    public String getRStatus() {
-        return RStatus;
+    public String getrStatus() {
+        return rStatus;
     }
 
-    public void setRStatus(String RStatus) {
-        this.RStatus = RStatus;
+    public void setrStatus(String rStatus) {
+        this.rStatus = rStatus;
     }
 
     public String getLocateCodeDesc() {

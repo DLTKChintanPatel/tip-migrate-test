@@ -1,4 +1,4 @@
-// LINT_TAG 6ED812326E0EDAEC3E17097EE353CA0406BE1C311FACA72FDA44524D4B907A49
+// LINT_TAG 57716B0AF0E9C0B6A5BCD2E55FA7F5B81ED2283ABFD421E76F9FF8442A21DE0E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -13,9 +13,9 @@ package com.tiptech.tipqadatamodel.dto;
 public class PartGroupClauseCodeRelationDTO {
     private String partGroup;
     private String clauseCode;
-    private String description;
+    private String clauseDesc;
     private String businessUnit;
-    private String originatingBusinessUnit;
+    private String origBusinessUnit;
     private Long clauseMtsn;
     private long attachmentGrp;
 
@@ -35,12 +35,12 @@ public class PartGroupClauseCodeRelationDTO {
         this.clauseCode = clauseCode;
     }
 
-    public String getDescription() {
-        return description;
+    public String getClauseDesc() {
+        return clauseDesc;
     }
 
-    public void setDescription(String description) {
-        this.description = description;
+    public void setClauseDesc(String clauseDesc) {
+        this.clauseDesc = clauseDesc;
     }
 
     public String getBusinessUnit() {
@@ -51,12 +51,12 @@ public class PartGroupClauseCodeRelationDTO {
         this.businessUnit = businessUnit;
     }
 
-    public String getOriginatingBusinessUnit() {
-        return originatingBusinessUnit;
+    public String getOrigBusinessUnit() {
+        return origBusinessUnit;
     }
 
-    public void setOriginatingBusinessUnit(String originatingBusinessUnit) {
-        this.originatingBusinessUnit = originatingBusinessUnit;
+    public void setOrigBusinessUnit(String origBusinessUnit) {
+        this.origBusinessUnit = origBusinessUnit;
     }
     
     public Long getClauseMtsn() {

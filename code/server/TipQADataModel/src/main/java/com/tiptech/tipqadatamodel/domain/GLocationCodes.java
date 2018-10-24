@@ -1,7 +1,9 @@
+// LINT_TAG 9AE84C4B313485CA8257395F3F73EBA09AFEF1304F313154EEB5BF020BCEE85
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import java.util.Date;
 
 /**
@@ -12,6 +14,7 @@ public class GLocationCodes  implements java.io.Serializable {
 
      private long GLocationCodesPk;
      private String locateCode;
+     @JsonProperty("RStatus")
      private String RStatus;
      private String locateCodeDesc;
      private String businessUnit;

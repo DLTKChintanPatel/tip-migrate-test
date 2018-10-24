@@ -1,4 +1,4 @@
-// LINT_TAG 5A9308CB71005EAE164F1D76262153130919998DB9CDF9769A2205B6428DBB96
+// LINT_TAG 295674C6AE641A167710E18849C4B13EF91B2E6096C191F23D3B9E2B42A5D3A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -48,9 +48,9 @@ public class GClauseCodeDAO {
         
         if(!StringHelper.isNullorEmpty(req.getClauseCode())){
             if(req.getClauseCode().contains("%") || req.getClauseCode().contains("_")){
-                cr.add(Restrictions.like("factoryCode", req.getClauseCode()));
+                cr.add(Restrictions.like("clauseCode", req.getClauseCode()));
             }else{
-                cr.add(Restrictions.eq("factoryCode", req.getClauseCode()));
+                cr.add(Restrictions.eq("clauseCode", req.getClauseCode()));
             }
         }
     
