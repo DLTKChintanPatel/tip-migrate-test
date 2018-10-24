@@ -1,4 +1,4 @@
-// LINT_TAG 67A403E6B5FD1CE2207D88D379C4CBA92F4CCEF1284E3CEC43D1D0A7021C6BC3
+// LINT_TAG 80C82F1F9D67B4D70673FAC30AADF8C7684AA2F73E2115954EB2294B93A10553
 'use strict';
 import $log from 'hlog';
 import PartGroupController from '../partGroup.controller';
@@ -24,6 +24,7 @@ class PartGroupClauseCodeRelationController extends PartGroupController {
         this.domain.recordEdited = false;
         this.newRelation = false;
         this.selectedRelationKey = null;
+        this.clauseCode = null;
         this.clickOkAction = null;
         console.log(`$compile ${JSON.stringify($compile)}`);
 
@@ -89,7 +90,7 @@ class PartGroupClauseCodeRelationController extends PartGroupController {
         gridConfig.scrolling = {
             "mode": 'infinite'
         };
-        gridConfig.height = 500;
+        gridConfig.height = 300;
         gridConfig.bindingOptions = {
             "dataSource": 'vm.results',
             "editing.allowUpdating": 'vm.gridcanedit'
@@ -126,11 +127,18 @@ class PartGroupClauseCodeRelationController extends PartGroupController {
         //         }
         //     } );
         // };
+        gridConfig.onEditorPreparing = (e) => {
+            $log.info('onEditorPreparing',e);
+            if (e.parentType == 'dataRow' && e.dataField == 'clauseCode') {
+                e.editorOptions.maxLength = 20;
+                e.editorElement.addClass("uppercase"); 
+            }
+        };
         gridConfig.onEditingStart = (e) => {
             $log.info('onEditingStart', e);
             let index = self.partGroupClauseCodeRelationListData.indexOf(e.data);
             console.log(`domain.recordEdited: ${JSON.stringify(self.domain.recordEdited)} e.key: ${JSON.stringify(e.key)} selectedRelationKey: ${JSON.stringify(self.selectedRelationKey)} e.key != selectedRelationKey: ${JSON.stringify(e.key != self.selectedRelationKey)}`);
-            if ((self.domain.recordEdited && e.key != self.selectedRelationKey) || self.domain.currentSelectedRecord.businessUnit != self.userData.businessUnit) {
+            if ((self.domain.recordEdited && e.key != self.selectedRelationKey) || self.selectedRelationKey.businessUnit != self.userData.businessUnit) {
                 e.cancel = true;
             }
         };
@@ -139,6 +147,8 @@ class PartGroupClauseCodeRelationController extends PartGroupController {
                 self.selectedRelationKey = e.key;
                 self.domain.recordIsEdited();
             }
+            e.newData.clauseCode = e.newData.clauseCode ? e.newData.clauseCode.toUpperCase() : null;
+            self.clauseCode = e.newData.clauseCode;
         };
         gridConfig.onCellClick = (e) => {
             $log.info('onCellClick', e);
@@ -149,6 +159,7 @@ class PartGroupClauseCodeRelationController extends PartGroupController {
             if(e.selectedRowKeys.length > 0) {
                 if(!self.domain.recordEdited) {
                     self.selectedRelationKey = e.selectedRowKeys[0];
+                    self.clauseCode = e.selectedRowsData[0].clauseCode;
                 }
                 e.component.byKey(e.selectedRowKeys[0]).then(keyData => {
                     let memoRequestDto = {
@@ -171,6 +182,7 @@ class PartGroupClauseCodeRelationController extends PartGroupController {
             } else {
                 if(!self.domain.recordEdited) {
                     self.selectedRelationKey = null;
+                    self.clauseCode = null;
                 }
                 $("#clauseCodeNotes").html("");
                 this.clauseCodeAttachmentSettings.attachmentGrp = 0;
@@ -181,6 +193,7 @@ class PartGroupClauseCodeRelationController extends PartGroupController {
             self.domain.recordEdited = false;
             self.domain.saveDataDisable = true;
             self.selectedRelationKey = null;
+            self.clauseCode = null;
             self.deleteRelation(e.data);
         }
         gridConfig.stateStoring = initGridStateStoring( self, self.partGroupClauseCodeRelationListGridContainer, self.partGroupClauseCodeRelationListGenericName );
@@ -227,6 +240,7 @@ class PartGroupClauseCodeRelationController extends PartGroupController {
             this.partGroupClauseCodeRelationListData.push(entry);
             this.selectedRelationKey = entry;
             this.newRelation = true;
+            this.clauseCode = null;
             this.domain.recordIsEdited();
         }
     }
@@ -281,59 +295,59 @@ class PartGroupClauseCodeRelationController extends PartGroupController {
     }
 
     saveData () {
-        if ( this.domain.recordEdited ) {
-            let dataGrid = getGridInstance(this.partGroupClauseCodeRelationListGridContainer);
-            dataGrid.byKey(this.selectedRelationKey).then(keyData => {
-                let params = {
-                    "isNew": this.selectedRelationKey === undefined,
-                    "isUpdate": this.selectedRelationKey !== undefined,
-                    "isDelete": false,
-                    "partGroup": this.domain.currentSelectedRecord.partGroup,
-                    "clauseCode": keyData.clauseCode,
-                    "businessUnit": this.userData.businessUnit
-                };
-                this.saveUpdatePartGroupClauseCodeRelation(params).then(data => {
-                    if (data.message) {
-                        this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                        angular.element("#partGroupClauseCodeRelationWarningModal").modal("show");
-                    } else {
-                        for(let field of Object.getOwnPropertyNames(data.relation)) {
-                            keyData[field] = data.relation[field];
-                        }
-                        this.originalClauseCodeRelationData = angular.copy(this.partGroupClauseCodeRelationListData);
-                        this.domain.recordEdited = false;
-                        this.domain.saveDataDisable = true;
-                        this.selectedRelationKey = null;
-                        this.newRelation = false;
+        if ( this.domain.recordEdited && this.clauseCode ) {
+            let params = {
+                "isNew": this.newRelation,
+                "isUpdate": !this.newRelation,
+                "isDelete": false,
+                "partGroup": this.domain.currentSelectedRecord.partGroup,
+                "clauseCode": this.clauseCode,
+                "businessUnit": this.userData.businessUnit
+            };
+            this.saveUpdatePartGroupClauseCodeRelation(params).then(data => {
+                if (data.message) {
+                    this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    angular.element("#partGroupClauseCodeRelationWarningModal").modal("show");
+                } else {
+                    for (let field of Object.getOwnPropertyNames(data.relation)) {
+                        keyData[field] = data.relation[field];
                     }
-                });
+                    this.originalClauseCodeRelationData = angular.copy(this.partGroupClauseCodeRelationListData);
+                    this.domain.recordEdited = false;
+                    this.domain.saveDataDisable = true;
+                    this.selectedRelationKey = null;
+                    this.newRelation = false;
+                    this.clauseCode = null;
+                }
             });
         }
     }
 
     triggerDeleteRelation () {
-        let dataGrid = getGridInstance( this.partGroupClauseCodeRelationListGridContainer );
-        let selectedRows = dataGrid.getSelectedRowsData();
-        if ( selectedRows && this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.partGroup ) {
-            $log.info( 'clickDelete getSelectedRowKeys', dataGrid.getSelectedRowKeys() );
-            let rowKeys = dataGrid.getSelectedRowKeys();
-            let self = this;
-            angular.forEach( rowKeys, ( row, key ) => {
-                $log.info( 'clickDelete row', row );
-                let rIndex = gridGetRowIndexByKey( self.partGroupClauseCodeRelationListGridContainer, row );
-                gridDeleteRow( self.partGroupClauseCodeRelationListGridContainer, rIndex );
-            } );
+        if (!this.domain.recordEdited && this.clauseCode) {
+            let dataGrid = getGridInstance(this.partGroupClauseCodeRelationListGridContainer);
+            let selectedRows = dataGrid.getSelectedRowsData();
+            if (selectedRows && this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.partGroup) {
+                $log.info('clickDelete getSelectedRowKeys', dataGrid.getSelectedRowKeys());
+                let rowKeys = dataGrid.getSelectedRowKeys();
+                let self = this;
+                angular.forEach(rowKeys, (row, key) => {
+                    $log.info('clickDelete row', row);
+                    let rIndex = gridGetRowIndexByKey(self.partGroupClauseCodeRelationListGridContainer, row);
+                    gridDeleteRow(self.partGroupClauseCodeRelationListGridContainer, rIndex);
+                });
+            }
         }
     }
 
     deleteRelation (record) {
-        if (this.domain.recordEdited) {
+        if (!this.domain.recordEdited && this.clauseCode) {
             let params = {
                 "isNew": false,
                 "isUpdate": false,
                 "isDelete": true,
                 "partGroup": this.domain.currentSelectedRecord.partGroup,
-                "clauseCode": record.clauseCode,
+                "clauseCode": this.clauseCode,
                 "businessUnit": this.userData.businessUnit
             };
             this.saveUpdatePartGroupClauseCodeRelation(params).then(data => {

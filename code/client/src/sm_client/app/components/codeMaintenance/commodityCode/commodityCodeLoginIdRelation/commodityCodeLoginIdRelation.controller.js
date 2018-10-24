@@ -1,4 +1,4 @@
-// LINT_TAG 93637DF9738B1749118CF09A2914D6FF549C3B0EED024170BF91339306C6FE8
+// LINT_TAG 29DBCF3CBAD5C2B75B2747519954743EC77143F270270BDCF5D130BF98E77AC
 'use strict';
 import $log from 'hlog';
 import CommodityCodeController from '../commodityCode.controller';
@@ -124,7 +124,7 @@ class CommodityCodeLoginIdRelationController extends CommodityCodeController {
             $log.info('onEditingStart', e);
             let index = self.commodityCodeLoginIdRelationListData.indexOf(e.data);
             console.log(`domain.recordEdited: ${JSON.stringify(self.domain.recordEdited)} e.key: ${JSON.stringify(e.key)} selectedRelationKey: ${JSON.stringify(self.selectedRelationKey)} e.key != selectedRelationKey: ${JSON.stringify(e.key != self.selectedRelationKey)}`);
-            if ((self.domain.recordEdited && e.key != self.selectedRelationKey) || self.domain.currentSelectedRecord.businessUnit != self.userData.businessUnit) {
+            if ((self.domain.recordEdited && e.key != self.selectedRelationKey) || (self.selectedRelationKey.businessUnit != self.userData.businessUnit)) {
                 e.cancel = true;
             }
         };
@@ -209,7 +209,8 @@ class CommodityCodeLoginIdRelationController extends CommodityCodeController {
         if(this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.commRefNum) {
             let entry = {
                 commRefNum: this.domain.currentSelectedRecord.commRefNum,
-                loginId: ''
+                loginId: '',
+                businessUnit: this.userData.businessUnit
             }
             this.commodityCodeLoginIdRelationListData.push(entry);
             this.selectedRelationKey = entry;
@@ -314,7 +315,7 @@ class CommodityCodeLoginIdRelationController extends CommodityCodeController {
     }
 
     deleteRelation (record) {
-        if (this.domain.recordEdited) {
+        if (!this.domain.recordEdited) {
             let params = {
                 "isNew": false,
                 "isUpdate": false,

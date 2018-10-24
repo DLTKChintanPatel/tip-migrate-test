@@ -1,4 +1,4 @@
-// LINT_TAG F870EC57C5DACC393BDA962B1E2A2E0C3B1DE0DEFBB8CEC806CEC0AB78C15E73
+// LINT_TAG AD6E8AC57A0C07CF709ACA25B4A35C52AF3AF6684B64020460C69EA26F309917
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4343,6 +4343,30 @@ class DataService {
 
     listClauseCodes(params) {
         return this.doPut('cm/listClauseCodes', params);
+    }
+
+    listCommodityCodeClauseCodeRelations(params) {
+        return this.doPut('cm/listCommodityCodeClauseCodeRelations', params);
+    }
+
+    saveUpdateCommodityCodeClauseCodeRelation(params) {
+        return this.doPut('cm/updateSaveCommodityCodeClauseCodeRelation', params);
+    }
+
+    listPartGroups(params) {
+        return this.doPut('cm/listPartGroups', params);
+    }
+
+    saveUpdatePartGroup(params) {
+        return this.doPut('cm/updateSavePartGroup', params);
+    }
+
+    listPartGroupClauseCodeRelations(params) {
+        return this.doPut('cm/listPartGroupClauseCodeRelations', params);
+    }
+
+    saveUpdatePartGroupClauseCodeRelation(param) {
+        return this.doPut('cm/updateSavePartGroupClauseCodeRelation', params);
     }
 
     static factory ( $q, $http, restService ) {
