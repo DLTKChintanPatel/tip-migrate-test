@@ -1,4 +1,4 @@
-// LINT_TAG 3004BC90DC3DC50A773501FCC2F107C42E5C3AAFE8E4D5F17C40286D41D9E7F2
+// LINT_TAG 3656D8224522422F9506275F0F720FDB730AA7AE8DEA03A6C6EFF80C1091E70A
 'use strict';
 import $log from 'hlog';
 import ExportLicenseController from './../exportLicense.controller';
@@ -40,6 +40,7 @@ class ExportLicenseLoginIdRelController extends ExportLicenseController {
 
         this.elLoginContainer = "elLoginContainer";
         this.elLoginGridConfig = this.listGetGridConfig(this);
+        this.elLoginGridCanEdit = !this.domain.viewOnly;
     }
 
     listGetGridConfig(self) {

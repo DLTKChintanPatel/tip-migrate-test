@@ -1,4 +1,4 @@
-// LINT_TAG 16FF7869588212FCDD888080FB369E313D4F09C6C980AC7CE7A13E095DC690DD
+// LINT_TAG 984293B67319436E39D08FF41FE14C123DA8BB0698AE6A223266DF9AAAC7E31D
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -6,12 +6,14 @@ import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress';
-import Grid from './../../../grid/grid';
+import Grid from '../../../grid/grid';
 import exportLicensePartNumberRelComponent from './exportLicensePartNumberRel.component';
 import exportLicensePartNumberRelService from './exportLicensePartNumberRel.svc';
 
+import PartNumberFindForm from '../../../common/partNumberFindForm/partNumberFindForm';
+
 let exportLicensePartNumberRel = angular.module('exportLicensePartNumberRel', [
-	'ui.router','dx','ngSanitize','app.common', 'grid'
+	'ui.router','dx','ngSanitize','app.common', 'grid', 'partnumberfindform'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

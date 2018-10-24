@@ -1,4 +1,4 @@
-// LINT_TAG AC9BF12E10BF6CE8B2629DF7C50DDF836E305AF9B2F7DA1C288225EBA0C6A6B0
+// LINT_TAG C741054B2CC082245E2AFCCA2B50173C05DE780915323A8F512FABFF95473900
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4365,7 +4365,7 @@ class DataService {
         return this.doPut('cm/listPartGroupClauseCodeRelations', params);
     }
 
-    saveUpdatePartGroupClauseCodeRelation(param) {
+    saveUpdatePartGroupClauseCodeRelation(params) {
         return this.doPut('cm/updateSavePartGroupClauseCodeRelation', params);
     }
 
