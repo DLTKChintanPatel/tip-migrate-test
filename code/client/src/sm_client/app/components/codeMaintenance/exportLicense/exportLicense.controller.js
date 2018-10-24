@@ -1,4 +1,4 @@
-// LINT_TAG 13CC19579CBFC76823EBFAF9AE47C016A451FD352DBCC8F8816F9CF4E13AD058
+// LINT_TAG 88718852F75CCBA1D1B841B53C69F4C62D948AC75E6F781E6FD63DBEE0827C54
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../components.controller';
@@ -68,7 +68,7 @@ class ExportLicenseController extends ComponentController {
     createNewRecord() {
         this.domain.createRecord();
         this.navToFormViewTab();
-        this.customerScope.$broadcast('CREATE_EXPORT_LICENSE_DATA');
+        this.scope.$broadcast('CREATE_EXPORT_LICENSE_DATA');
     }
 
     saveData() {
@@ -111,7 +111,7 @@ class ExportLicenseController extends ComponentController {
     cancelData() {
         this.domain.currentSelectedRecord.isCommentUpdating = false;
         this.domain.recordEdited = false;
-        this.domain.currentSelectedRecord = this.domain.copycurrentSelectedRecord;
+        this.scope.$broadcast('CANCEL_DATA');
     }
 
     prevRecord() {

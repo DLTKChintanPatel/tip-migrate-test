@@ -1,4 +1,4 @@
-// LINT_TAG 1678434782E166335E3D510F7F43CE3C6AB53E523457D90766600E33ADEB3B22
+// LINT_TAG 7B1AB3135DB1BB4855B685AAA2345378D8B37B76F7BE6336FEEE791FBA0EEC93
 'use strict';
 import $log from 'hlog';
 import ExportLicenseController from './../exportLicense.controller';
@@ -42,6 +42,10 @@ class ExportLicenseFormViewController extends ExportLicenseController {
             self.domain.recordEdited = false;
         });
 
+        $scope.$on('CANCEL_DATA', function (event, arg) {
+            this.domain.currentSelectedRecord = this.domain.copycurrentSelectedRecord;
+        });
+        
         $scope.$on('CREATE_EXPORT_LICENSE_DATA', function (event, arg) {
             this.domain.copycurrentSelectedRecord = angular.copy(this.domain.currentSelectedRecord);
             self.domain.currentSelectedRecord = {};
