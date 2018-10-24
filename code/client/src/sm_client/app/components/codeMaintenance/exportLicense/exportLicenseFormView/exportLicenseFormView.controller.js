@@ -1,4 +1,4 @@
-// LINT_TAG BFE63A39F8DCCC40667A95BC4888A0F296BBA1508054F479F425ABC4C9440451
+// LINT_TAG 83D1A8F5FF894916857C2A5514793CEC9F9AAB645677257959EDF272BF3F5596
 'use strict';
 import $log from 'hlog';
 import ExportLicenseController from './../exportLicense.controller';
@@ -16,13 +16,17 @@ class ExportLicenseFormViewController extends ExportLicenseController {
         this.parentScope = $scope.$parent.$parent.vm;
         this.exportLicenseService = exportlicenseservice;
         this.domain = exportlicensedomain;
-        
+        this.getMemoText();
         let self = this;
-        $scope.$on( 'LANGUAGE_READY', function ( event, arg ) {
+        $scope.$on('LANGUAGE_READY', function (event, arg) {
             self.vari = self.dataService.returnLanguage();
-        } );
-
-        this.exportLicenseFormViewAttachSettings = {
+        });
+        if (this.domain.currentSelectedRecord) {
+            this.attachmentGrp = this.domain.currentSelectedRecord.attachmentGrp;
+        }else{
+            this.attachmentGrp = o;
+        }
+        self.exportLicenseFormViewAttachSettings = {
             "isViewOnly": true,
             "moduleType": "AC",
             "canInsertAttachment": true,
@@ -30,15 +34,28 @@ class ExportLicenseFormViewController extends ExportLicenseController {
             "allowProprietary": false,
             "canShowProprietary": false,
             "businessUnit": "",
-            "attachmentGrp": 0,
+            "attachmentGrp": this.attachmentGrp,
             "viewingDoc": false
         };
+
+        $scope.$on('EXPORT_LICENSE_CHANGED', function (event, arg) {
+            self.gerenarlDataObj = self.domain.currentSelectedRecord;
+            self.domain.recordEdited = false;
+        });
+
+        $scope.$on('$stateChangeStart', function (event, toState, toParams, fromState, fromParams) {
+            if (self.domain.recordEdited) {
+                event.preventDefault();
+                self.scope.$emit("SET_WARNING_MESS", self.vari[0].SAVE_DATA_WARNING);
+                angular.element('#warningMess').modal('show');
+            }
+        });
 
         $scope.$on('tip:logout', (event) => {
             $log.info("exportLicenseFormView tip:logout");
             this.removeOrAddListeners(false);
             var doLogout = this.cleanup("tip:logout");
-            if ( angular.isUndefined(doLogout) ) {
+            if (angular.isUndefined(doLogout)) {
                 doLogout = true;
             }
             if (doLogout) {
@@ -48,8 +65,35 @@ class ExportLicenseFormViewController extends ExportLicenseController {
             }
         });
     }
-    
-  
+
+    getMemoText() {
+        if (this.domain.currentSelectedRecord) {
+            let parm = {};
+            parm.moduleType = 'AC';
+            parm.businessUnit = this.domain.currentSelectedRecord.businessUnit;
+            parm.rStatus = 'A';
+            parm.mtsn = this.domain.currentSelectedRecord.exportCommentMtsn;
+            this.dataService.getStandardRemarkMemo(parm).then(data => {
+                if (data.data.message) {
+                    this.domain.currentSelectedRecord.memoText = "";
+                } else {
+                    this.domain.currentSelectedRecord.memoText = data.data.text;
+                }
+            });
+        }
+    }
+
+    commentModified(){
+        this.domain.currentSelectedRecord.isCommentUpdating = true;
+        this.dataModified();
+    }
+    dataModified() {
+        this.domain.copycurrentSelectedRecord = angular.copy(this.domain.currentSelectedRecord);
+        this.domain.recordEdited = true;
+        this.domain.saveDataDisable = false;
+    }
+
+
 }
 
 export default ExportLicenseFormViewController;
