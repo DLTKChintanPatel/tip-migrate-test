@@ -1,4 +1,4 @@
-// LINT_TAG CB64EAF3F5F0B0FD3922EBD92B48C794E2078E33462A35787FA030C2562C49DE
+// LINT_TAG FD90A2401C335F296613C152A80B2AFA44876ED74E4A89020FF72A79811D2803
 'use strict';
 import $log from 'hlog';
 import PartGroupController from '../partGroup.controller';
@@ -267,7 +267,11 @@ class PartGroupClauseCodeRelationController extends PartGroupController {
                                     }
                                 }
                                 if(count === 1) {
-                                    this.saveData();
+                                    let origBusinessUnit = keyData.origBusinessUnit;
+                                    if(!origBusinessUnit) {
+                                        origBusinessUnit = clauseCodeEntry.businessUnit;
+                                    }
+                                    this.saveData(origBusinessUnit);
                                 } else if (count > 1) {
                                     this.warningMessage = this.vari[0].DUPLICATE_CLAUSE_CODE_RELATION;
                                     let clickOkAction = () => {
@@ -294,7 +298,7 @@ class PartGroupClauseCodeRelationController extends PartGroupController {
         }
     }
 
-    saveData () {
+    saveData (origBusinessUnit) {
         if ( this.domain.recordEdited && this.clauseCode ) {
             let params = {
                 "isNew": this.newRelation,
@@ -302,22 +306,20 @@ class PartGroupClauseCodeRelationController extends PartGroupController {
                 "isDelete": false,
                 "partGroup": this.domain.currentSelectedRecord.partGroup,
                 "clauseCode": this.clauseCode,
-                "businessUnit": this.userData.businessUnit
+                "businessUnit": this.userData.businessUnit,
+                "origBusinessUnit": origBusinessUnit
             };
             this.saveUpdatePartGroupClauseCodeRelation(params).then(data => {
                 if (data.message) {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     angular.element("#partGroupClauseCodeRelationWarningModal").modal("show");
                 } else {
-                    for (let field of Object.getOwnPropertyNames(data.relation)) {
-                        keyData[field] = data.relation[field];
-                    }
-                    this.originalClauseCodeRelationData = angular.copy(this.partGroupClauseCodeRelationListData);
                     this.domain.recordEdited = false;
                     this.domain.saveDataDisable = true;
                     this.selectedRelationKey = null;
                     this.newRelation = false;
                     this.clauseCode = null;
+                    this.loadPartGroupClauseCodeRelationList();
                 }
             });
         }
@@ -331,9 +333,9 @@ class PartGroupClauseCodeRelationController extends PartGroupController {
                 $log.info('clickDelete getSelectedRowKeys', dataGrid.getSelectedRowKeys());
                 let rowKeys = dataGrid.getSelectedRowKeys();
                 let self = this;
-                angular.forEach(rowKeys, (row, key) => {
-                    $log.info('clickDelete row', row);
-                    let rIndex = gridGetRowIndexByKey(self.partGroupClauseCodeRelationListGridContainer, row);
+                angular.forEach(rowKeys, (key, index) => {
+                    $log.info('clickDelete row', key);
+                    let rIndex = gridGetRowIndexByKey(self.partGroupClauseCodeRelationListGridContainer, key);
                     gridDeleteRow(self.partGroupClauseCodeRelationListGridContainer, rIndex);
                 });
             }
@@ -341,19 +343,21 @@ class PartGroupClauseCodeRelationController extends PartGroupController {
     }
 
     deleteRelation (record) {
-        if (!this.domain.recordEdited && this.clauseCode) {
+        if (!this.domain.recordEdited && record.clauseCode) {
             let params = {
                 "isNew": false,
                 "isUpdate": false,
                 "isDelete": true,
                 "partGroup": this.domain.currentSelectedRecord.partGroup,
-                "clauseCode": this.clauseCode,
-                "businessUnit": this.userData.businessUnit
+                "clauseCode": record.clauseCode,
+                "businessUnit": record.userData.businessUnit
             };
             this.saveUpdatePartGroupClauseCodeRelation(params).then(data => {
                 if (data.message) {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     angular.element("#partGroupClauseCodeRelationWarningModal").modal("show");
+                } else {
+                    this.loadPartGroupClauseCodeRelationList();
                 }
             });
         }
@@ -404,7 +408,7 @@ class PartGroupClauseCodeRelationController extends PartGroupController {
             {
                 allowEditing: false,
                 alignment: 'center',
-                dataField: 'description',
+                dataField: 'clauseDesc',
                 caption: lang.DESCRIPTION,
                 cssClass: 'readonly'
             },
@@ -418,7 +422,7 @@ class PartGroupClauseCodeRelationController extends PartGroupController {
             {
                 allowEditing: false,
                 alignment: 'center',
-                dataField: 'originatingBusinessUnit',
+                dataField: 'origBusinessUnit',
                 caption: lang.ORIGINATING_BUSINESS_UNIT,
                 cssClass: 'readonly'
             }
