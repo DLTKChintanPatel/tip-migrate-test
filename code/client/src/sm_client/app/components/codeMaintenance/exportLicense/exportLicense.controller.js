@@ -1,4 +1,4 @@
-// LINT_TAG DF03C2860E87DDB8E2AD41C3F3F7D2F852207E214773735C95B47A3EE3E315B5
+// LINT_TAG 2ABD0551BB6ACB31C382EEFCAA6718220F19E531B4CFE3313E91857F9F1D6EF2
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../components.controller';
@@ -59,7 +59,7 @@ class ExportLicenseController extends ComponentController {
                     if(onClick){
                         this.navToFormViewTab();
                     }else {
-                        this.customerScope.$broadcast('EXPORT_LICENSE_CHANGED');
+                        this.scope.$broadcast('EXPORT_LICENSE_CHANGED');
                     }  
                 }
             } );
