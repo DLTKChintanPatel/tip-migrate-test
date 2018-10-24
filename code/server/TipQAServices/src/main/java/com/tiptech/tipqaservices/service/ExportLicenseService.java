@@ -1,4 +1,4 @@
-// LINT_TAG FFCCF52296779170FDA4AD73238E95506D683347A9CF58C73DBD26BC825387AA
+// LINT_TAG D74CC7CC94A6972AE0A5442E7EAFD79EACBBA8FDD1515BD91FD8432491A8EFA3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -224,8 +224,7 @@ public class ExportLicenseService {
     
     public ExportLicenseGetResponseDTO getExportLicenseData(ExportLicenseGetRequestDTO request ) {
         ExportLicenseGetResponseDTO response = new ExportLicenseGetResponseDTO();
-        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
-        AcExportLicense exportLicenseRecord = exportLicenseDAO.getExportLicenseRecord(request.getElsn(), businessUnitList);
+        AcExportLicense exportLicenseRecord = exportLicenseDAO.getExportLicenseRecord(request.getElsn(), request.getBusinessUnit());
         List<AcExportLicenseDetail> exportLicenseRelation = new ArrayList<>();
         if(exportLicenseRecord != null) {
             exportLicenseRelation = exportLicenseDAO.getExportLicenseRelation(request.getElsn(), exportLicenseRecord.getBusinessUnit());    
