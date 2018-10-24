@@ -1,4 +1,4 @@
-// LINT_TAG BD164FE9F5181814A69D435E9751D7F1E54D1BE77BC9226D29B982F29CE7316B
+// LINT_TAG FFBEB80D577E91ED86A820F15CE92FBF15B73C6F55D8B370141BB5DF1880BC15
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2744,6 +2744,12 @@ class AppController extends ComponentController {
                                     "isVisible": this.userCanViewPage('ACfrmAcPersonnelTitle330'),
                                     "accessType": this.userData.menuAccessMap["ACfrmAcPersonnelTitle330"] ? this.userData.menuAccessMap["ACfrmAcPersonnelTitle330"].accessType : "N"
 
+                                },
+                                {
+                                    "name": lang.EXPORT_LICENSE,
+                                    "url": "app.exportlicense.exportlicensequery",
+                                    "isVisible": this.userCanViewPage('ACfrmExportLicense330'),
+                                    "accessType": this.userData.menuAccessMap["ACfrmExportLicense330"] ? this.userData.menuAccessMap["ACfrmExportLicense330"].accessType : "N"
                                 }
                             ]
                         }]

@@ -1,4 +1,4 @@
-// LINT_TAG B720FF100914293A3EC1D3C7694EFE27BB2C89DD3BD4D5209B24035B5612B42E
+// LINT_TAG F0F2C7092DA68416C587419A602CD82FC6868C6C845E1159BE273EF173F91EBD
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -150,6 +150,35 @@ class BusinessUnitSetupController extends ComponentController {
         this.buscope.$broadcast('CANCEL_DATA');
     }
 
+    deleteBuConfirm(){
+        this.warningYesNoMessage = this.vari[0].CONFIRM_BU_DELETE
+        angular.element("#menuItemBuWarningYesNoModal").modal("show")
+        this.softWarningMessageClickYes = this.deleteRecord
+        this.softWarningMessageClickNo = null;
+    }
+
+    deleteRecord(){
+        let params = {
+            businessUnitObj :   this.domain.currentBuRecord,
+            isCreating:         false,
+            isUpdating:         false,
+            isDeleting:         true
+
+     // save data
+        }
+        this.dataService.saveOrUpdateBusinessUnit(params).then(data =>{
+            if(data.data.message){
+                this.warningMessage = data.data.message;
+                angular.element("#menuItemBuWarningModal").modal("show")
+                this.preventWarningMessageClickOk = null
+            }
+            else{
+                this.domain.businessUnitList = []
+                this.$state.go( 'app.accesscontrol.businessunitsetup.businessunitlist', {}, { "reload": 'app.accesscontrol.businessunitsetup.businessunitlist' } );
+            }
+        });
+    }
+
      // save data
      saveData(){
         let buObjReq = {}
@@ -170,13 +199,13 @@ class BusinessUnitSetupController extends ComponentController {
             //     return;
             // }
             buObjReq = this.domain.currentBuRecord
-            //buObjReq.gbusinessUnitPk = this.domain.currentBuRecord.gbusinessUnitPk? this.domain.currentBuRecord.gbusinessUnitPk : 0;
+            // buObjReq.gbusinessUnitPk = this.domain.currentBuRecord.gbusinessUnitPk? this.domain.currentBuRecord.gbusinessUnitPk : 0;
         }
         else{
             // if(!this.validateDispositionForce()){
             //     return;
             // }
-            //buObjReq.gbusinessUnitPk = this.domain.currentBuRecord.gbusinessUnitPk? this.domain.currentBuRecord.gbusinessUnitPk : 0;
+            buObjReq.gbusinessUnitPk = this.domain.currentBuRecord.gbusinessUnitPk? this.domain.currentBuRecord.gbusinessUnitPk : 0;
             buObjReq.businessUnit = this.domain.currentBuRecord.businessUnit;
             buObjReq.businessUnitRev = this.domain.currentBuRecord.businessUnitRev;
             for(var prop in this.domain.currentBuRecord){
@@ -190,6 +219,7 @@ class BusinessUnitSetupController extends ComponentController {
             businessUnitObj :   buObjReq,
             isCreating:         buObjReq.gbusinessUnitPk? false: true,
             isUpdating:         buObjReq.gbusinessUnitPk? true: false,
+            isDeleting:         false
             // useHistory:         this.useHistory
         }
         this.dataService.saveOrUpdateBusinessUnit(params).then(data =>{

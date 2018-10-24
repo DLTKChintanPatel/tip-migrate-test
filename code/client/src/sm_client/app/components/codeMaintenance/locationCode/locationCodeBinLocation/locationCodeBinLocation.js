@@ -1,4 +1,4 @@
-// LINT_TAG 543B79E80411BA9E662265AA034873C3FA8E808CEEB9ADCD8CC7659F92573605
+// LINT_TAG F8B247D72EEFF8A4F45B2490D4CDC502BAC24D0BF25AD853ED847A6DEA3A2584
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -19,7 +19,7 @@ let locationCodeBinLocation = angular.module('locationcodebinlocation', [
         $urlRouterProvider.otherwise('/');
 
         $stateProvider
-            .state('app.codemaintenance.commoditycode.locationcodebinlocation', {
+            .state('app.codemaintenance.locationcode.locationcodebinlocation', {
                 url: '/locationcodebinlocation',
                 template: '<locationcodebinlocation></locationcodebinlocation>'
             });

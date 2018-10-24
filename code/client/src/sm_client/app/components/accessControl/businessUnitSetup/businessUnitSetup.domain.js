@@ -1,4 +1,4 @@
-// LINT_TAG 4198A3D38D2A38E17C09A9B2BF8A7E7664881FC45C1A79AC7F4F58F596AE1DF2
+// LINT_TAG DEFD2164B8924871F9BC8E8791B96BD0EACB29EE6E86BB736AAAFCBF3F7A2D43
 import $log from 'hlog';
 
 const OC = new WeakMap();
@@ -47,9 +47,9 @@ class BusinessUnitSetupDomain {
         this.currentBuRecord = {
             //GBusinessUnitPk: 0,
             businessUnit: record.businessUnit,
-            businessUnitRev: 0,
+            businessUnitRev: 1,
             businessUnitDesc: '',
-            administrator: '',
+            administrator: 'admin',
             revisedBy: record.whoModified,
             dateRevised: record.dateRevised,
             businessName: '',
@@ -69,7 +69,7 @@ class BusinessUnitSetupDomain {
             printCsvLblFile: 'T',
             activateProjAccs: 'F',
             sigNumOfPrjCh: null,
-            inclNullProjects: null,
+            inclNullProjects: "T",
             webHelpRootDir: null,
             businessHelpFile: null,
             RStatus: 'A',
@@ -90,7 +90,7 @@ class BusinessUnitSetupDomain {
             updatePartgrpViaSkiplot: 'F',
             poFrom: 'I',
             activateTmPm: 'F',
-            buIsMasterBu: record.buType = "MASTER" ? 'T' : 'F',
+            buIsMasterBu: record.buType == "MASTER" ? 'T' : 'F',
             controlInspectionsAtMbu: 'F',
             allowWoDeactivate: 'T',
             useEmailForDm: 'T',
@@ -191,7 +191,7 @@ class BusinessUnitSetupDomain {
             ipCreateOutboundOnUpdate: 'F',
             usePickListCreateConfig: 'F',
             allowMassUpdateItemMaster: 'F',
-
+            enableWarehouseItemRel:"F",
             workOrderAsLotCode: 'F',
             useCauseCodePaymentDisp: 'F',
             approvalGroup: 'F',
@@ -200,6 +200,9 @@ class BusinessUnitSetupDomain {
             oraRiSerialTrans: 'F',
             sendOnlyCompletedReceiver: 'F',
             autoCreateLotConfiguration: 'F',
+
+            hostOrganizationAslEnabled:"F",
+            hostOrganizationAslList:"F"
         };
         this.dataModified = true;
         this.newRec = true;
@@ -235,6 +238,9 @@ class BusinessUnitSetupDomain {
         this.editedBuObj= {};
         this.edited = false;
         this.saveDataDisable = true;
+        this.createNewDisable = false;
+        this.newRec = false;
+        this.deleteDisable = false;
     }
 
     dumpToLog() {
