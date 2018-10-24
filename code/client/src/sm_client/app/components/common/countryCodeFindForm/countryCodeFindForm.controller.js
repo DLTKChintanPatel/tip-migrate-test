@@ -1,9 +1,10 @@
-// LINT_TAG 8C4CF81DD158C634003970731A86C4E3093ABE6FAEF8566EC4FD16FC19521810
+// LINT_TAG 66224FA10A5BB0E79FD0ED73B991A804B842E1B1794235E83DF58C68CDA505D
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '../../grid/grid.controller';
 var parentScope = {};
+var multiSelect = false;
 
 class CountryCodeFindFormController{
 	constructor($stateParams, $state, $q, $scope, dataService){
@@ -59,6 +60,11 @@ class CountryCodeFindFormController{
         gridConfig['onContentReady'] = (e) => {   
             $log.info('onContentReady');
             superOnContentReady(e);  
+            if ( multiSelect ) {
+                getGridInstance( this.countryCodeListGridContainer ).option( 'selection.mode', 'multiple' );
+            } else {
+                getGridInstance( this.countryCodeListGridContainer ).option( 'selection.mode', 'single' );
+            } 
             var dataGrid = getGridInstance(this.countryCodeListGridContainer);
             var keys = dataGrid.getSelectedRowKeys();
             if (keys.length == 0) {
@@ -104,9 +110,19 @@ class CountryCodeFindFormController{
 
 }
 
-export function openCountryCodeFindForm(pageScope){
+export function openCountryCodeFindForm(pageScope, selectionModeMultiple){
     angular.element('#countryQuery').trigger('click');
     parentScope = pageScope;
+
+    if ( selectionModeMultiple ) {
+        if ( selectionModeMultiple == true ) {
+            multiSelect = true;
+        } else {
+            multiSelect = false;
+        }
+    } else {
+        multiSelect = false;
+    }
 }
 
 export default CountryCodeFindFormController;
