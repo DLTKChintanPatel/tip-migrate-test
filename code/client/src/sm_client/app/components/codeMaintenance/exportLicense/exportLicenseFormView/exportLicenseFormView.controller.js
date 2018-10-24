@@ -1,4 +1,4 @@
-// LINT_TAG 7B1AB3135DB1BB4855B685AAA2345378D8B37B76F7BE6336FEEE791FBA0EEC93
+// LINT_TAG 76063E9351FA13E03DCCA6430677C8AE2D6BD3C736E6252E6F7D8452FD4FE14B
 'use strict';
 import $log from 'hlog';
 import ExportLicenseController from './../exportLicense.controller';
@@ -43,11 +43,11 @@ class ExportLicenseFormViewController extends ExportLicenseController {
         });
 
         $scope.$on('CANCEL_DATA', function (event, arg) {
-            this.domain.currentSelectedRecord = this.domain.copycurrentSelectedRecord;
+            self.domain.currentSelectedRecord = self.domain.copycurrentSelectedRecord;
         });
         
         $scope.$on('CREATE_EXPORT_LICENSE_DATA', function (event, arg) {
-            this.domain.copycurrentSelectedRecord = angular.copy(this.domain.currentSelectedRecord);
+            self.domain.copycurrentSelectedRecord = angular.copy(self.domain.currentSelectedRecord);
             self.domain.currentSelectedRecord = {};
         });
         
@@ -61,15 +61,15 @@ class ExportLicenseFormViewController extends ExportLicenseController {
 
         $scope.$on('tip:logout', (event) => {
             $log.info("exportLicenseFormView tip:logout");
-            this.removeOrAddListeners(false);
-            var doLogout = this.cleanup("tip:logout");
+            self.removeOrAddListeners(false);
+            var doLogout = self.cleanup("tip:logout");
             if (angular.isUndefined(doLogout)) {
                 doLogout = true;
             }
             if (doLogout) {
-                this.logout(true);
+                self.logout(true);
             } else {
-                this.springlogout();
+                self.springlogout();
             }
         });
     }
