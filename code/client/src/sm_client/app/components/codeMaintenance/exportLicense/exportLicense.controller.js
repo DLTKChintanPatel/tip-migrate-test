@@ -1,4 +1,4 @@
-// LINT_TAG DA00A3F653C2B5FFC30062BFEE07E1F920D2F70BCB9B11C97F115AD8A5C636C1
+// LINT_TAG DF03C2860E87DDB8E2AD41C3F3F7D2F852207E214773735C95B47A3EE3E315B5
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../components.controller';
@@ -42,9 +42,36 @@ class ExportLicenseController extends ComponentController {
 
     }
 
-    // navToListTab(){
-    //     this.$state.go('app.exportlicense.exportlicenselist');
-    // }
+    loadExportLicenseData(onClick){
+        $log.info( 'loadExportLicenseData' );
+        let params = {
+            elsn: this.domain.currentSelectedRecord.elsn,
+            businessUnit: this.domain.currentSelectedRecord.businessUnit
+        };
+        this.dataService.getExportLicenseData( params )
+            .then( data => {
+                $log.info( 'getExportLicenseData: ', data );
+                if ( data.data.message ) {
+                    this.warningMessage = data.data.message;
+                    angular.element('#elWarningModal').modal('show');
+                } else {
+                    this.domain.selectedExportLicenseData = data.data.customerSitesData;
+                    if(onClick){
+                        this.navToFormViewTab();
+                    }else {
+                        this.customerScope.$broadcast('EXPORT_LICENSE_CHANGED');
+                    }  
+                }
+            } );
+    }
+
+    navToListTab(){
+        this.$state.go('app.exportlicense.exportlicensegridview');
+    }
+
+    navToFormViewTab(){
+        this.$state.go('app.exportlicense.exportlicenseformview');
+    }
 
 }
 
