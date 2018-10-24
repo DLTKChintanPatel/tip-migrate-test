@@ -1,4 +1,4 @@
-// LINT_TAG 22C73EEDC293DA39850870EF8A52308856623A12A6A9E92C8C4245EF86E3AC48
+// LINT_TAG C2B3333A1DC17BD6C7ADA2D7AB8A49D444586B395BB13A9D1052163EB047A435
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -3692,7 +3692,7 @@ public class NonconformanceService {
     }
 
     public boolean isPventClsWOpenCaOk(Nonconform aNonconformance, NcTypeHist ncTypeHistObj) {
-        return (ncTypeHistObj.getPventClsWOpnCa().equals("F") || (ncTypeHistObj.getPventClsWOpnCa().equals("T") && !isCaClosed(aNonconformance)));
+        return (ncTypeHistObj.getPventClsWOpnCa().equals("F") || (ncTypeHistObj.getPventClsWOpnCa().equals("T") && isCaClosed(aNonconformance)));
     }
 
     public boolean isPhysicalAccountabilityOk(Nonconform aNonconformance, NcTypeHist ncTypeHistObj) {
