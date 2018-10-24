@@ -1,4 +1,4 @@
-// LINT_TAG 76063E9351FA13E03DCCA6430677C8AE2D6BD3C736E6252E6F7D8452FD4FE14B
+// LINT_TAG E97F85F7574E6BD89903B8A620952A0D7AC29A135970CD8D44A6EB981B8CDD88
 'use strict';
 import $log from 'hlog';
 import ExportLicenseController from './../exportLicense.controller';
@@ -22,6 +22,7 @@ class ExportLicenseFormViewController extends ExportLicenseController {
             self.vari = self.dataService.returnLanguage();
         });
         if (this.domain.currentSelectedRecord) {
+            this.domain.copycurrentSelectedRecord = angular.copy(this.domain.currentSelectedRecord);
             this.attachmentGrp = this.domain.currentSelectedRecord.attachmentGrp;
         }else{
             this.attachmentGrp = 0;
@@ -96,7 +97,6 @@ class ExportLicenseFormViewController extends ExportLicenseController {
         this.dataModified();
     }
     dataModified() {
-        this.domain.copycurrentSelectedRecord = angular.copy(this.domain.currentSelectedRecord);
         this.domain.recordEdited = true;
         this.domain.saveDataDisable = false;
     }
