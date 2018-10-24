@@ -1,4 +1,4 @@
-// LINT_TAG EB6F7D8BE81E438E6408BE4219BCF5F4D8ACA29C774845CC9461FD521997B76A
+// LINT_TAG 6F72282DF501583C84974F0436EE3F11CAAF7852A713A0F3E3C7B0D950B63D73
 'use strict';
 import $log from 'hlog';
 import PartGroupController from '../partGroup.controller';
@@ -226,6 +226,7 @@ class PartGroupClauseCodeRelationController extends PartGroupController {
                         this.partGroupClauseCodeRelationListData = [];
                     }
                     this.originalClauseCodeRelationData = angular.copy( this.partGroupClauseCodeRelationListData );
+                    getGridInstance(this.partGroupClauseCodeRelationListGridContainer).refresh();
                 }
             } );
         }
@@ -235,7 +236,8 @@ class PartGroupClauseCodeRelationController extends PartGroupController {
         if(this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.partGroup) {
             let entry = {
                 partGroup: this.domain.currentSelectedRecord.partGroup,
-                clauseCode: ''
+                clauseCode: '',
+                businessUnit: this.userData.businessUnit
             }
             this.partGroupClauseCodeRelationListData.push(entry);
             this.selectedRelationKey = entry;
@@ -350,7 +352,7 @@ class PartGroupClauseCodeRelationController extends PartGroupController {
                 "isDelete": true,
                 "partGroup": this.domain.currentSelectedRecord.partGroup,
                 "clauseCode": record.clauseCode,
-                "businessUnit": record.userData.businessUnit
+                "businessUnit": record.businessUnit
             };
             this.saveUpdatePartGroupClauseCodeRelation(params).then(data => {
                 if (data.message) {
