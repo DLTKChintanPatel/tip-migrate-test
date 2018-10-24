@@ -1,4 +1,4 @@
-// LINT_TAG DDF304A0E2C4514E8C3B9B66EFC37CFF1BC7FD159DEAD69FE85A4348048A157F
+// LINT_TAG 79E9454CE026DFC5ACAEB761FD4B97C7878E8BE43AAD2FCE0A8AAD5CFA32F17E
 'use strict';
 import $log from 'hlog';
 import ExportLicenseController from '../exportLicense.controller';
@@ -60,8 +60,8 @@ class ExportLicensePartNumberRelController extends ExportLicenseController {
         gridConfig.scrolling = {
             "mode": "virtual"
         };
-        // gridConfig.height = 500;
-        // gridConfig.pageSize = 10;
+    
+  
         gridConfig.bindingOptions = {
             'dataSource': 'vm.results'
         };

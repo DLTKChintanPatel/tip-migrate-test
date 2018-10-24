@@ -1,4 +1,4 @@
-// LINT_TAG C4692058ADA9EF9D24C2B76107313E9462F7E409949AA9BA388FCB4CB6690D0A
+// LINT_TAG C741054B2CC082245E2AFCCA2B50173C05DE780915323A8F512FABFF95473900
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4372,6 +4372,11 @@ class DataService {
     getExportLicenseQueryResult(params) {
         return this.doPut('exportLicense/query', params);
     }
+
+    getExportLicenseData(params) {
+        return this.doPut('exportLicense/get', params);
+    }
+    
     listLocationCodes(params) {
         return this.doPut('cm/getLocationCodeList', params);
     }

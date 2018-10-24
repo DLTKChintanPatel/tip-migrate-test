@@ -1,4 +1,4 @@
-// LINT_TAG 8389673568CE558549C5A36F043207FC0FE7D60D8CEAD60682F412CE722126A5
+// LINT_TAG 50F8B79419E6EA0F5826CB8C9FA72DDFA1E31BC25029F21E04C1E3094F414D69
 'use strict';
 import template from './locationCodeFormView.html!text';
 import controller from './locationCodeFormView.controller';

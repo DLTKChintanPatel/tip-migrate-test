@@ -1,4 +1,4 @@
-// LINT_TAG A58491690A95988174A8C47E329C0D6B8E938BC26628E05331F36C209ED60E7E
+// LINT_TAG B6EF7EE7732DC0DC356DDC4C586B71BBBEF569016A34CF557EC7433081615454
 'use strict';
 import template from './exportLicenseLoginIdRel.html!text';
 import controller from './exportLicenseLoginIdRel.controller';
