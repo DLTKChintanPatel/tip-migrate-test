@@ -1,4 +1,4 @@
-// LINT_TAG 79E4EF779A054CCAA081ABBB2C31C8342C0969329C922918C0EDF33E875F3B06
+// LINT_TAG 6EA27B9DBA32C070ACC51863D0AAE2A099E0F740E796E7E5547C8ACEE92691C
 'use strict';
 import template from './exportLicenseFormView.html!text';
 import controller from './exportLicenseFormView.controller';

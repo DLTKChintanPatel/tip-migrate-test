@@ -1,4 +1,4 @@
-// LINT_TAG 83D1A8F5FF894916857C2A5514793CEC9F9AAB645677257959EDF272BF3F5596
+// LINT_TAG 1678434782E166335E3D510F7F43CE3C6AB53E523457D90766600E33ADEB3B22
 'use strict';
 import $log from 'hlog';
 import ExportLicenseController from './../exportLicense.controller';
@@ -24,7 +24,7 @@ class ExportLicenseFormViewController extends ExportLicenseController {
         if (this.domain.currentSelectedRecord) {
             this.attachmentGrp = this.domain.currentSelectedRecord.attachmentGrp;
         }else{
-            this.attachmentGrp = o;
+            this.attachmentGrp = 0;
         }
         self.exportLicenseFormViewAttachSettings = {
             "isViewOnly": true,
@@ -39,10 +39,14 @@ class ExportLicenseFormViewController extends ExportLicenseController {
         };
 
         $scope.$on('EXPORT_LICENSE_CHANGED', function (event, arg) {
-            self.gerenarlDataObj = self.domain.currentSelectedRecord;
             self.domain.recordEdited = false;
         });
 
+        $scope.$on('CREATE_EXPORT_LICENSE_DATA', function (event, arg) {
+            this.domain.copycurrentSelectedRecord = angular.copy(this.domain.currentSelectedRecord);
+            self.domain.currentSelectedRecord = {};
+        });
+        
         $scope.$on('$stateChangeStart', function (event, toState, toParams, fromState, fromParams) {
             if (self.domain.recordEdited) {
                 event.preventDefault();

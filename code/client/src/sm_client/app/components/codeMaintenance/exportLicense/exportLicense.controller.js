@@ -1,4 +1,4 @@
-// LINT_TAG 974225726F7C008CC24D255B701CDC0DB9F8BFE244E7F2278ABEE45038A1C6D0
+// LINT_TAG 13CC19579CBFC76823EBFAF9AE47C016A451FD352DBCC8F8816F9CF4E13AD058
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../components.controller';
@@ -65,6 +65,12 @@ class ExportLicenseController extends ComponentController {
             });
     }
 
+    createNewRecord() {
+        this.domain.createRecord();
+        this.navToFormViewTab();
+        this.customerScope.$broadcast('CREATE_EXPORT_LICENSE_DATA');
+    }
+
     saveData() {
         let params = {
             "exportLicenseRecord": this.domain.currentSelectedRecord,
@@ -104,6 +110,7 @@ class ExportLicenseController extends ComponentController {
 
     cancelData() {
         this.domain.currentSelectedRecord.isCommentUpdating = false;
+        this.domain.recordEdited = false;
         this.domain.currentSelectedRecord = this.domain.copycurrentSelectedRecord;
     }
 
