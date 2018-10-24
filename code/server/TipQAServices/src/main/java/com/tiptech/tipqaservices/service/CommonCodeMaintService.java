@@ -1,4 +1,4 @@
-// LINT_TAG 627D69ED0DD0B6E852D8478276D3034436EE604C72726B7A15AE2B6C86EDD671
+// LINT_TAG 6ED27DAEC1C6CF326CEED8437FEDF94E7A1532082BAC80FBFE37B92D291341B6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -614,10 +614,12 @@ public class CommonCodeMaintService {
                 updatedGPartGroup = partGroup;
             } else {
                 updatedGPartGroup = new GPartGroup();
+                updatedGPartGroup.setGPartGroupPk(request.getPartGroupRecord().getGPartGroupPk());
                 updatedGPartGroup.setPartGroup(request.getPartGroupRecord().getPartGroup());
             }
             updatedGPartGroup.setPartGroupDesc(request.getPartGroupRecord().getPartGroupDesc());
             updatedGPartGroup.setRStatus(request.getPartGroupRecord().getRStatus());
+            updatedGPartGroup.setBusinessUnit(request.getPartGroupRecord().getBusinessUnit());
             gPartGroupDAO.updateSaveGPartGroup(updatedGPartGroup, request.isIsNew());
             response.setPartGroup(gPartGroupDAO.getPartGroupAsDTO(request.getPartGroupRecord().getPartGroup(), businessUnits));
         }
