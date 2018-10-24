@@ -1,4 +1,4 @@
-// LINT_TAG F09116E99353A1E4E7AFC0C423455240494114CE7841C8336ED5385BCF61CD00
+// LINT_TAG B89BCBFA0508362BF28E6BD2BE3C8B1225F9E93E4C09A53445959C65866FEE89
 package com.tiptech.tipqadatamodel.dao;
 
 import static com.tiptech.tipqadatamodel.dao.GApprovalGroupsDAO.logger;
@@ -19,6 +19,7 @@ import javax.persistence.criteria.Root;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
+import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Restrictions;
 import org.hibernate.query.NativeQuery;
 import org.springframework.beans.BeanUtils;
@@ -219,6 +220,16 @@ public class ExportLicenseDAO extends BaseDAO {
         return approvalGroupsList;
     }
     
+    public List<AcExportLicenseAudit> getExportLicenseAuditTrailList( long elsn, String businessUnit ) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria( AcExportLicenseAudit.class );
+        cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
+        cr.add( Restrictions.eq( "elsn", elsn ) );
+        cr.addOrder(Order.desc("revision"));
+        List<AcExportLicenseAudit> record = cr.list();
+        return record;
+    }
+    
     public AcExportLicense getExportLicenseRecord ( long elsn, String businessUnit ) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria( AcExportLicense.class );
@@ -237,6 +248,26 @@ public class ExportLicenseDAO extends BaseDAO {
         return record;
     }
     
+    public AcExportLicenseAudit getExportLicenseAuditRecord ( long elsn, long revision, String businessUnit ) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria( AcExportLicenseAudit.class );
+        cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
+        cr.add( Restrictions.eq( "elsn", elsn ) );
+        cr.add( Restrictions.eq( "revision", revision ) );
+        AcExportLicenseAudit record = (AcExportLicenseAudit) cr.uniqueResult();
+        return record;
+    }
+    
+    public List<AcExportLicenseDetailAudit> getExportLicenseRelationAudit( long elsn, long revision, String businessUnitList ) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria( AcExportLicenseDetailAudit.class );
+        cr.add( Restrictions.eq( "businessUnit", businessUnitList ) );
+        cr.add( Restrictions.eq( "elsn", elsn ) );
+        cr.add( Restrictions.eq( "revision", revision ) );
+        List<AcExportLicenseDetailAudit> record = cr.list();
+        return record;
+    }
+    
     public boolean saveExportLicense(AcExportLicense exportLicense, Session session) {
         if(exportLicense.getElsn() == 0) {
             ZNextId nextId = getNext("AC_EXPORT_LICENSE", exportLicense.getBusinessUnit(), "ELSN");
@@ -252,7 +283,7 @@ public class ExportLicenseDAO extends BaseDAO {
     public boolean saveExportLicenseDetail(AcExportLicenseDetail exportLicenseRelation, Session session) {
         if(exportLicenseRelation.getDetailElsn() == 0) {
             ZNextId nextId = getNext("AC_EXPORT_LICENSE_DETAIL", exportLicenseRelation.getBusinessUnit(), "DETAIL_ELSN");
-            exportLicenseRelation.setElsn(nextId.getNextId());
+            exportLicenseRelation.setDetailElsn(nextId.getNextId());
         }
         session.saveOrUpdate(exportLicenseRelation);
         AcExportLicenseDetailAudit exportLicenseDetailHist = new AcExportLicenseDetailAudit();

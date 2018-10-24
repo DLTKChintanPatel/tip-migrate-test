@@ -5830,6 +5830,9 @@ DUPLICATE_CLAUSE_CODE_RELATION = A duplicate Clause ID Relation exists. Please r
 INVALID_FILE_TYPE = Invalid File Type
 LOCATION_TO_BIN_LOCATION = Location To Bin Location
 USE_LOCATION_TO_BIN_LOCATION = Use Location To Bin Location
+EL_PART_NUMBERS_IS_INVALID = Part Number (%1%) is invalid.
+EL_LOGIN_IDS_IS_INVALID = Login ID (%1%) is invalid.
+EL_COUNTRY_CODES_IS_INVALID = Country Code (%1%) is invalid.
 TM_ = TM
 SN_ = SN
 DM_ = DM
@@ -5856,5 +5859,6 @@ CONFIRM_BU_DELETE = Are you sure you want to Delete the Business Unit?
 COUNTRY_CODE_REL = Country Code Relation
 ENTER_LOCATION_CODE = Enter Location Code
 DUPLICATE_LOCATION_CODE = Duplicate Location Code Exists
-ENTER_VALID_BIN_LOCATION = Please Enter Valid Bin LocationPERMISSION = Permission
+ENTER_VALID_BIN_LOCATION = Please Enter Valid Bin Location
+PERMISSION = Permission
 LOGINID_REQUIRED = Login Id Required

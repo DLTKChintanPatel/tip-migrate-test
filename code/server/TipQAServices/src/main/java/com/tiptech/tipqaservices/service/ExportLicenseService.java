@@ -1,4 +1,4 @@
-// LINT_TAG 93B08F494EE4EAC0B13CD9D1B802CE60B3C43E24DEE08739FA2321772C6B9037
+// LINT_TAG 6520A689C240E19754E165855B0A90EA8E6E1174809B829F1686F53FAF78C0D1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,12 +6,20 @@
  */
 package com.tiptech.tipqaservices.service;
 
+import com.tiptech.tipqadatamodel.dao.CountryCodeDAO;
 import com.tiptech.tipqadatamodel.domain.AcExportLicenseDetail;
 import com.tiptech.tipqadatamodel.dao.ExportLicenseDAO;
+import com.tiptech.tipqadatamodel.dao.ItemDAO;
+import com.tiptech.tipqadatamodel.dao.UserDAO;
 import com.tiptech.tipqadatamodel.domain.AcExportLicense;
+import com.tiptech.tipqadatamodel.domain.AcExportLicenseAudit;
+import com.tiptech.tipqadatamodel.domain.AcExportLicenseDetailAudit;
+import com.tiptech.tipqadatamodel.domain.AcIds;
+import com.tiptech.tipqadatamodel.domain.GCountryCode;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.dto.AcExportLicenseDetailDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqaservices.dto.ExportLicenseAuditTrailListResponseDTO;
 import com.tiptech.tipqaservices.dto.ExportLicenseGetRequestDTO;
 import com.tiptech.tipqaservices.dto.ExportLicenseGetResponseDTO;
 import com.tiptech.tipqaservices.dto.ExportLicenseListDTO;
@@ -60,6 +68,18 @@ public class ExportLicenseService {
     
     @Autowired
     private DateUtils dateUtils;
+    
+    @Autowired
+    private ItemDAO itemDao;
+    
+    @Autowired
+    private UserDAO userDAO;
+    
+    @Autowired
+    private CountryCodeDAO countryCodeDAO;
+    
+    @Autowired
+    private MemoService memoService;
     
     private long elsn = 0L;
     private boolean hasParts = false;
@@ -222,12 +242,40 @@ public class ExportLicenseService {
         return response;
     }
     
+    public ExportLicenseAuditTrailListResponseDTO getExportLicenseAuditTrailList(ExportLicenseGetRequestDTO request ) {
+        ExportLicenseAuditTrailListResponseDTO response = new ExportLicenseAuditTrailListResponseDTO();
+        List<AcExportLicenseAudit> licenseList = exportLicenseDAO.getExportLicenseAuditTrailList(request.getElsn(), request.getBusinessUnit());
+        response.setExportLicenseHistoryList(licenseList);
+        return response;
+    }
+    
     public ExportLicenseGetResponseDTO getExportLicenseData(ExportLicenseGetRequestDTO request ) {
         ExportLicenseGetResponseDTO response = new ExportLicenseGetResponseDTO();
-        AcExportLicense exportLicenseRecord = exportLicenseDAO.getExportLicenseRecord(request.getElsn(), request.getBusinessUnit());
+        AcExportLicense exportLicenseRecord = null;
+        if(request.getRevision() == 0) {
+            exportLicenseRecord = exportLicenseDAO.getExportLicenseRecord(request.getElsn(), request.getBusinessUnit());
+        } else {
+            AcExportLicenseAudit exportLicenseAudit = exportLicenseDAO.getExportLicenseAuditRecord(request.getElsn(), request.getRevision(), request.getBusinessUnit());
+            if(exportLicenseAudit != null) {
+                exportLicenseRecord = new AcExportLicense();
+                BeanUtils.copyProperties(exportLicenseAudit, exportLicenseRecord);
+            }
+        }
         List<AcExportLicenseDetail> exportLicenseRelation = new ArrayList<>();
         if(exportLicenseRecord != null) {
-            exportLicenseRelation = exportLicenseDAO.getExportLicenseRelation(request.getElsn(), exportLicenseRecord.getBusinessUnit());    
+            if( request.getRevision() != 0 ) {
+                exportLicenseRelation = exportLicenseDAO.getExportLicenseRelation(request.getElsn(), exportLicenseRecord.getBusinessUnit());    
+                List<AcExportLicenseDetailAudit> acExportLicenseRelationAudit = exportLicenseDAO.getExportLicenseRelationAudit(request.getElsn(), request.getRevision(), exportLicenseRecord.getBusinessUnit());
+                if(!acExportLicenseRelationAudit.isEmpty()) {
+                    for(AcExportLicenseDetailAudit relationHist : acExportLicenseRelationAudit) {
+                        AcExportLicenseDetail relation = new AcExportLicenseDetail();
+                        BeanUtils.copyProperties(relationHist, relation);
+                        exportLicenseRelation.add(relation);
+                    }
+                } 
+            } else {
+                exportLicenseRelation = exportLicenseDAO.getExportLicenseRelation(request.getElsn(), exportLicenseRecord.getBusinessUnit());    
+            }
             response.setExportLicenseRecord(exportLicenseRecord);
             response.setExportLicenseRelations(exportLicenseRelation);
         } else {
@@ -251,6 +299,10 @@ public class ExportLicenseService {
             }
             
         }
+        //Return if there is any invalid data
+        if(!this.validateExportLicenseRelations(request.getExportLicenseRecord().getBusinessUnit(), request.getExportLicenseRelations(), response)) {
+            return response;
+        }
         AcExportLicense exportLicenseDto = request.getExportLicenseRecord();
         String[] propertiesToIgnore = {"acExportLicensePk", "dateModified", "whoModified", "revision"};
         BeanUtils.copyProperties(exportLicenseDto, exportLicense, propertiesToIgnore);
@@ -263,6 +315,9 @@ public class ExportLicenseService {
         } else {
             exportLicense.setRStatus("A");
             exportLicense.setIsLicenseDeleted("F");
+        }
+        if(request.isIsCommentUpdating()) {
+            exportLicense.setExportCommentMtsn(memoService.saveMemo("AC", exportLicense.getBusinessUnit(), request.getCommentText(), exportLicense.getExportCommentMtsn()));
         }
         Session session = sessionFactory.openSession();
         Transaction tx = session.beginTransaction();
@@ -277,38 +332,23 @@ public class ExportLicenseService {
                 Map<Long, AcExportLicenseDetail> oldRelationsMap = oldRelations.stream().collect(Collectors.toMap(AcExportLicenseDetail::getDetailElsn, Function.identity()));
                 List<AcExportLicenseDetailDTO> relationRecords = request.getExportLicenseRelations();
                 Map<Long, AcExportLicenseDetail> newRelationsMap = new HashMap<>();
-                   //Add new relations in DB
+                
+                //Add new relations in DB
                 for( int i =0 ; i< relationRecords.size(); i++) {
                     boolean isNew = false;
-//                    AcExportLicenseDetailDTO relationDTO = relationRecords.get(i);
-                    AcExportLicenseDetail relation = relationRecords.get(i);
+                    AcExportLicenseDetailDTO relationDTO = relationRecords.get(i);
+                    AcExportLicenseDetail relation = new AcExportLicenseDetail();
+                    BeanUtils.copyProperties(relationDTO, relation);
                     if(relation.getDetailElsn() == 0) {
                         isNew = true;
                     }
                     if(isNew) {
-                        String recordType = relation.getRecordType();
-                        switch(recordType){
-                            case "L":       //Login relation
-                                //TODO validate login id
-                                break;
-                            case "U":    //Part Relation
-                            case "P":
-                                //TODO validate part
-                                break;
-                            case "C":
-                                //TODO country code
-                                break;
-                            default:
-                                break;
-                        }
                         relation.setWhoModified(request.getLoginId());
                         relation.setDateModified(now); 
                         relation.setElsn(exportLicense.getElsn());
                         relation.setPermission(relation.getPermission() == null? "T" : relation.getPermission());
-                        relation.setRevision(1);
-                    } else {
-                        relation.setRevision(oldRelationsMap.get(relation.getDetailElsn()).getRevision() + 1);
                     }
+                    relation.setRevision(exportLicense.getRevision());
                     exportLicenseDAO.saveExportLicenseDetail(relation, session);
                 }
                 //Remove deleted relation from DB
@@ -321,9 +361,11 @@ public class ExportLicenseService {
             }
             tx.commit();
             session.close();
+            response.setSuccess(true);
         } catch (Exception e) {
             tx.rollback();
             session.close();
+            response.setSuccess(false);
             throw e;
         }
         
@@ -332,6 +374,45 @@ public class ExportLicenseService {
         response.setExportLicenseRelations(exportLicenseRelation);
       
         return response;
+    }
+    
+    private boolean validateExportLicenseRelations(String businessUnit, List<AcExportLicenseDetailDTO> relationRecords, ExportLicenseUpdateResponseDTO response) {
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(businessUnit);
+        //Validate Data
+        for( int i =0 ; relationRecords != null && i< relationRecords.size(); i++) {
+            String recordType = relationRecords.get(i).getRecordType();
+            switch(recordType){
+                case "L":     //Login relation
+                    AcIds acId = userDAO.getAcIds(relationRecords.get(i).getLoginid());
+                    if(acId == null) {
+                        response.setMessage("EL_LOGIN_IDS_IS_INVALID");
+                        response.setInvalidData(relationRecords.get(i).getLoginid());
+                        return false;
+                    }
+                    break;
+                case "U":    //Part Relation
+                case "P":
+                    GItemMaster aRecord = itemDao.getItemMaster(relationRecords.get(i).getPartNumber(), businessUnitList);
+                    if(aRecord == null) {
+                        response.setMessage("EL_PART_NUMBERS_IS_INVALID");
+                        response.setInvalidData(relationRecords.get(i).getPartNumber());
+                        return false;
+                    }
+                    break;
+                case "C":
+                    //TODO country code
+                    GCountryCode countryCode = countryCodeDAO.getCountryCode(relationRecords.get(i).getCountryCode());
+                     if(countryCode == null) {
+                        response.setMessage("EL_COUNTRY_CODES_IS_INVALID");
+                        response.setInvalidData(relationRecords.get(i).getCountryCode());
+                        return false;
+                    }
+                    break;
+                default:
+                    break;
+            }
+        }
+        return true;
     }
     
 }

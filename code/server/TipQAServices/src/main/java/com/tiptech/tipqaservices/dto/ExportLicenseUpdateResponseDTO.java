@@ -1,4 +1,4 @@
-// LINT_TAG 2EB05255BA98D90A3AB3B66F9A8357BB6A067813544C35ABF62A500715C51A60
+// LINT_TAG 2F9A64EABA0412897C6BEDA04D553EE505914F2EC1F496686CF732C5DC0C8A81
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -18,6 +18,7 @@ public class ExportLicenseUpdateResponseDTO extends BaseDTO{
     private AcExportLicense exportLicenseRecord;
     private List<AcExportLicenseDetail> exportLicenseRelations;
     private boolean success;
+    private String invalidData;
 
     public AcExportLicense getExportLicenseRecord() {
         return exportLicenseRecord;
@@ -41,6 +42,14 @@ public class ExportLicenseUpdateResponseDTO extends BaseDTO{
 
     public void setSuccess(boolean success) {
         this.success = success;
+    }
+
+    public String getInvalidData() {
+        return invalidData;
+    }
+
+    public void setInvalidData(String invalidData) {
+        this.invalidData = invalidData;
     }
     
 }
