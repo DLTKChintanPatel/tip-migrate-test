@@ -1,4 +1,4 @@
-// LINT_TAG 5B007CB0F4A7318B414FE0EC50375F35700C8B1D89C0BD0E8DBB786A23EE3B6E
+// LINT_TAG 28BF2771B3CC011FB63D162CAA1051B4B7FFCA06A584EBD436FCFCDDFDBFF415
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -12,7 +12,8 @@ import customerMasterPartNumberService from './customerMasterPartNumber.svc';
 import PartNumberFindForm from '../../../common/partNumberFindForm/partNumberFindForm';
 
 let customerMasterPartNumber = angular.module('customerMasterPartNumber', [
-	'ui.router','dx','ngSanitize','app.common', 'grid'
+    'ui.router','dx','ngSanitize','app.common', 'grid',
+    PartNumberFindForm.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
