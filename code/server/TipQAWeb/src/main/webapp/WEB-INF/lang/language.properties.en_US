@@ -5852,10 +5852,9 @@ TEMPORARY_IMPORT = Temporary Import
 PM_DDTC_APPLICANT_REGISTRANT_CODE = PM/DDTC/Applicant/Registrant Code
 ACTIVE_DUPLICATE_BU_EXIST = An Active Business Unit already exist in the database. Please re-enter.
 INACTIVE_DUPLICATE_BU_EXIST = An Inactive Business Unit already exist in the database. Please re-enter.
-
 CONFIRM_BU_DELETE = Are you sure you want to Delete the Business Unit?
-
-COUNTRY_CODE_REL = Country Code RelationENTER_LOCATION_CODE = Enter Location Code
+COUNTRY_CODE_REL = Country Code Relation
+ENTER_LOCATION_CODE = Enter Location Code
 DUPLICATE_LOCATION_CODE = Duplicate Location Code Exists
 ENTER_VALID_BIN_LOCATION = Please Enter Valid Bin LocationPERMISSION = Permission
 LOGINID_REQUIRED = Login Id Required
