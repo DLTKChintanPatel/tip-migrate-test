@@ -127,9 +127,8 @@ class LocationCodeBinLocationController extends LocationCodeController {
 
         gridConfig.onEditingStart = ( e ) => {
             $log.info( 'onEditingStart', e );
-
             var index = self.locationCodeBinLocationListData.indexOf( e.data );
-            if(self.domain.recordEdited == true && index != self.selectedRelationKey){
+            if(self.domain.recordEdited == true && index != self.locationCodeBinLocationListData.indexOf( self.selectedRelationKey )){
                e.cancel = true;
             }
             
@@ -169,7 +168,7 @@ class LocationCodeBinLocationController extends LocationCodeController {
                 self.selectedRelationKey = key;
             }
             else{
-                 e.component.selectRowsByIndexes( self.locationCodeBinLocationListData.indexOf(e.selectedRowsData[0]) );
+                 e.component.selectRowsByIndexes( self.locationCodeBinLocationListData.indexOf(self.selectedRelationKey) );
             }
         };
         gridConfig.onRowRemoved = (e) => {
