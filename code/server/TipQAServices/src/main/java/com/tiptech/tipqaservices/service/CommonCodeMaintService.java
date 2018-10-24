@@ -1,4 +1,4 @@
-// LINT_TAG 957413838DA27EA18D9D8E1499A43B8C25F785D19B886B46760BC89DC5EB51E2
+// LINT_TAG 627D69ED0DD0B6E852D8478276D3034436EE604C72726B7A15AE2B6C86EDD671
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -674,7 +674,6 @@ public class CommonCodeMaintService {
             if(relation != null) {
                 gCommCodeDAO.deleteGCommCodeToClauseRel(relation);
             }
-            response.setRelation(null);
         }else{
             if(relation == null) {
                 relation = new GCommCodeToClauseRel();
@@ -682,8 +681,8 @@ public class CommonCodeMaintService {
             relation.setCommRefNum(request.getCommRefNum());
             relation.setClauseCode(request.getClauseCode());
             relation.setBusinessUnit(request.getBusinessUnit());
+            relation.setOrigBusinessUnit(request.getOrigBusinessUnit());
             gCommCodeDAO.updateSaveGCommCodeToClauseRel(relation, request.isIsNew());
-            response.setRelation(gCommCodeDAO.getCommCodeClauseCodeRelation(request.getCommRefNum(), request.getClauseCode(), businessUnits));
         }
         return response;
     }
@@ -699,7 +698,6 @@ public class CommonCodeMaintService {
             if(relation != null) {
                 gPartGroupDAO.deleteGPartGroupToClauseRel(relation);
             }
-            response.setRelation(null);
         }else{
             if(relation == null) {
                 relation = new GPartGroupToClauseRel();
@@ -707,8 +705,8 @@ public class CommonCodeMaintService {
             relation.setPartGroup(request.getPartGroup());
             relation.setClauseCode(request.getClauseCode());
             relation.setBusinessUnit(request.getBusinessUnit());
+            relation.setOrigBusinessUnit(request.getOrigBusinessUnit());
             gPartGroupDAO.updateSaveGPartGroupToClauseRel(relation, request.isIsNew());
-            response.setRelation(gPartGroupDAO.getPartGroupClauseCodeRelation(request.getPartGroup(), request.getClauseCode(), businessUnits));
         }
         return response;
     }

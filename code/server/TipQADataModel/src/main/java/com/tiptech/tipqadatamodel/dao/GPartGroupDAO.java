@@ -1,4 +1,4 @@
-// LINT_TAG 384424C9CC5C8D2749CE0ED314159A785D3967132209EE0FC1A9C19E33035F7F
+// LINT_TAG 79AC4C202144F5024F9CDC6CE1AF10AC80158B45F6018F025838AFE0D8FBF737
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -80,7 +80,7 @@ public class GPartGroupDAO {
         if (isNullorEmpty(partGroup) || businessUnitList == null || businessUnitList.isEmpty()) {
             throw new IllegalArgumentException("Commodity Code and Business Unit Input cannot be NULL or Empty");
         }
-        List<PartGroupClauseCodeRelationDTO> partGroupClauseCodeRelationDTOs = null;
+        List<PartGroupClauseCodeRelationDTO> partGroupClauseCodeRelationDTOs = new ArrayList<>();
         try {
             StringBuilder nativeQueryStr = new StringBuilder(500);
             nativeQueryStr.append(" SELECT DISTINCT ");
@@ -101,7 +101,7 @@ public class GPartGroupDAO {
             NativeQuery partGroupToClauseRelQuery = session.createNativeQuery(nativeQueryStr.toString());
             partGroupToClauseRelQuery.setParameter("PARTGROUP", partGroup);
             partGroupToClauseRelQuery.setParameterList("BULIST", businessUnitList);
-            List<Object[]> queryResults = (List<Object[]>)partGroupToClauseRelQuery.uniqueResult();
+            List<Object[]> queryResults = (List<Object[]>)partGroupToClauseRelQuery.list();
             if (queryResults != null && !queryResults.isEmpty()) {
                 for (Object[] queryResult : queryResults) {
                     PartGroupClauseCodeRelationDTO partGroupClauseCodeRelationDTO = new PartGroupClauseCodeRelationDTO();
@@ -140,8 +140,8 @@ public class GPartGroupDAO {
             nativeQueryStr.append(" FROM ");
             nativeQueryStr.append(" G_COMM_CODE_TO_CLAUSE_REL GPartGroupToClauseRel, G_CLAUSE_CODE GClauseCode ");
             nativeQueryStr.append(" WHERE ");
-            nativeQueryStr.append(" GPartGroupToClauseRel.PART_GROUP like (:PARTGROUP) ");
-            nativeQueryStr.append(" GPartGroupToClauseRel.CLAUSE_CODE like (:CLAUSE_CODE) ");
+            nativeQueryStr.append(" GPartGroupToClauseRel.PART_GROUP = (:PARTGROUP) ");
+            nativeQueryStr.append(" GPartGroupToClauseRel.CLAUSE_CODE = (:CLAUSE_CODE) ");
             nativeQueryStr.append(" AND GPartGroupToClauseRel.CLAUSE_CODE = GCLauseCode.CLAUSE_CODE ");
             nativeQueryStr.append(" AND GPartGroupToClauseRel.BUSINESS_UNIT IN (:BULIST) ");
             Session session = sessionFactory.getCurrentSession();
