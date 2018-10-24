@@ -5,21 +5,21 @@
         <div class="col-sm-12">
             <div class="pull-right">
                 <button class="btn" title="New" ng-disabled="vm.domain.recordEdited || !vm.domain.currentSelectedRecord || !vm.domain.currentSelectedRecord.commRefNum || vm.domain.viewOnly || vm.domain.currentSelectedRecord.RStatus == 'I' || vm.domain.currentSelectedRecord.businessUnit != vm.userData.businessUnit" ng-click="vm.createNewRelation()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-                <button class="btn" title="Delete" ng-disabled="vm.domain.recordEdited || !vm.domain.currentSelectedRecord || !vm.domain.currentSelectedRecord.commRefNum || vm.domain.viewOnly || vm.domain.currentSelectedRecord.RStatus == 'I' || vm.domain.currentSelectedRecord.businessUnit != vm.userData.businessUnit" ng-click="vm.triggerDeleteRelation()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
-                <button class="btn" title="Save" ng-disabled="vm.domain.saveDataDisable || !vm.domain.currentSelectedRecord || !vm.domain.currentSelectedRecord.commRefNum || vm.domain.viewOnly || vm.domain.currentSelectedRecord.RStatus == 'I' || vm.domain.currentSelectedRecord.businessUnit != vm.userData.businessUnit" ng-click="vm.triggerSaveRelation()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                <button class="btn" title="Cancel" ng-disabled="vm.domain.saveDataDisable || !vm.domain.currentSelectedRecord || !vm.domain.currentSelectedRecord.commRefNum || vm.domain.viewOnly || vm.domain.currentSelectedRecord.RStatus == 'I' || vm.domain.currentSelectedRecord.businessUnit != vm.userData.businessUnit" ng-click="vm.cancelRelationData()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+                <button class="btn" title="Delete" ng-disabled="vm.domain.recordEdited || !vm.domain.currentSelectedRecord || !vm.domain.currentSelectedRecord.commRefNum || vm.domain.viewOnly || vm.domain.currentSelectedRecord.RStatus == 'I' || vm.domain.currentSelectedRecord.businessUnit != vm.userData.businessUnit || (vm.selectedRelationKey && vm.selectedRelationKey.businessUnit != vm.userData.businessUnit) || !vm.clauseCode" ng-click="vm.triggerDeleteRelation()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                <button class="btn" title="Save" ng-disabled="vm.domain.saveDataDisable || !vm.domain.currentSelectedRecord || !vm.domain.currentSelectedRecord.commRefNum || vm.domain.viewOnly || vm.domain.currentSelectedRecord.RStatus == 'I' || vm.domain.currentSelectedRecord.businessUnit != vm.userData.businessUnit || (vm.selectedRelationKey && vm.selectedRelationKey.businessUnit != vm.userData.businessUnit) || !vm.clauseCode" ng-click="vm.triggerSaveRelation()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                <button class="btn" title="Cancel" ng-disabled="vm.domain.saveDataDisable || !vm.domain.currentSelectedRecord || !vm.domain.currentSelectedRecord.commRefNum || vm.domain.viewOnly || vm.domain.currentSelectedRecord.RStatus == 'I' || vm.domain.currentSelectedRecord.businessUnit != vm.userData.businessUnit || (vm.selectedRelationKey && vm.selectedRelationKey.businessUnit != vm.userData.businessUnit)" ng-click="vm.cancelRelationData()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
             </div>
         </div>
     </div>
     <div class="row margin-btn-rows">
         <div class="col-xs-12">
             <tipgrid 
-            gridcontainer="vm.commRefNumClauseCodeRelationListGridContainer" 
-            gridconfig="vm.commRefNumClauseCodeRelationListGridConfig" 
-            results="vm.commRefNumClauseCodeRelationListData" 
+            gridcontainer="vm.commodityCodeClauseCodeRelationListGridContainer" 
+            gridconfig="vm.commodityCodeClauseCodeRelationListGridConfig" 
+            results="vm.commodityCodeClauseCodeRelationListData" 
             gridcanedit="vm.gridcanedit"
-            stategenericname="vm.commRefNumClauseCodeRelationListGenericName"
-            selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.commRefNumClauseCodeRelationListGridConfig]"
+            stategenericname="vm.commodityCodeClauseCodeRelationListGenericName"
+            selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.commodityCodeClauseCodeRelationListGridConfig]"
             lang="vm.vari[0]"
             securitygroups= "vm.securityGroups"
             savestate="vm.saveGridConfigOkClick"
@@ -28,10 +28,16 @@
         </tipgrid> 
         </div>
     </div>
-    <div class="row">{{vm.vari[0].CLAUSE_ID_NOTES}}</div>
+    <div class="row">
+        <div class="col-md-6 col-sm-6">
+            <div class="equal-margin has-feedback">
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CLAUSE_ID_NOTES}}">{{vm.vari[0].CLAUSE_ID_NOTES}}</label>
+            </div>
+        </div>
+    </div>
     <div class="row">
         <div class="col-sm-12">
-            <div id="clauseCodeNotes" contenteditable="false" class="form-control input-md" style="overflow:auto;resize:both;height:400px" ng-model="vm.clauseCodeCommentsModel"></div>
+            <div id="clauseCodeNotes" contenteditable="false" class="form-control input-md" style="overflow:auto;resize:both;height:200px" ng-model="vm.clauseCodeCommentsModel"></div>
             <attachmentbar id="clauseCodeToolbar" class="dropdown" settings="vm.clauseCodeAttachmentSettings" save-parent="vm.dmTemplateAttachmentSaveEvent(attachmentGrp)" ng-disabled="!vm.domain.currentSelectedRecord"></attachmentbar>
         </div>
     </div>

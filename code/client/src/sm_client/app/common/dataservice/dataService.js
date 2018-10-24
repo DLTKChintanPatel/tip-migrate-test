@@ -1,4 +1,4 @@
-// LINT_TAG 65A5BFE4B57E456FE6B16714C17BC34F73CA46FB5DB68C1124C0EFA7DBC9DB28
+// LINT_TAG AC9BF12E10BF6CE8B2629DF7C50DDF836E305AF9B2F7DA1C288225EBA0C6A6B0
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4343,6 +4343,30 @@ class DataService {
 
     listClauseCodes(params) {
         return this.doPut('cm/listClauseCodes', params);
+    }
+
+    listCommodityCodeClauseCodeRelations(params) {
+        return this.doPut('cm/listCommodityCodeClauseCodeRelations', params);
+    }
+
+    saveUpdateCommodityCodeClauseCodeRelation(params) {
+        return this.doPut('cm/updateSaveCommodityCodeClauseCodeRelation', params);
+    }
+
+    listPartGroups(params) {
+        return this.doPut('cm/listPartGroups', params);
+    }
+
+    saveUpdatePartGroup(params) {
+        return this.doPut('cm/updateSavePartGroup', params);
+    }
+
+    listPartGroupClauseCodeRelations(params) {
+        return this.doPut('cm/listPartGroupClauseCodeRelations', params);
+    }
+
+    saveUpdatePartGroupClauseCodeRelation(param) {
+        return this.doPut('cm/updateSavePartGroupClauseCodeRelation', params);
     }
 
     getExportLicenseQueryResult(params) {
