@@ -1,4 +1,4 @@
-// LINT_TAG F328C8B3700F52010A18A9A06DB4FC469E092704F9020E9719DF142C960B71AF
+// LINT_TAG 3AD29C24F2B90458160DB7737FEBBDEA713DDF116ECC70084A2C4498DB1C6755
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -9,9 +9,10 @@ import * as dx from 'DevExpress';
 import Grid from './../../../grid/grid';
 import exportLicenseCountryCodeRelComponent from './exportLicenseCountryCodeRel.component';
 import exportLicenseCountryCodeRelService from './exportLicenseCountryCodeRel.svc';
+import countryCodeFindForm from '../../../common/countryCodeFindForm/countryCodeFindForm';
 
 let exportLicenseCountryCodeRel = angular.module('exportLicenseCountryCodeRel', [
-	'ui.router','dx','ngSanitize','app.common', 'grid'
+	'ui.router','dx','ngSanitize','app.common', 'grid','countrycodefindform'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

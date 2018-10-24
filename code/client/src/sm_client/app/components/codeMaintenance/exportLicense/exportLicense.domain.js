@@ -1,4 +1,4 @@
-// LINT_TAG DEF4C9F19035E069023A318C5D6B2B9A31229DADDFA146660DBCA0E8761E4E25
+// LINT_TAG 232B01D0391590AD265C3414AA0FFF4F3B23F66094DEC4BB3C1C92D522752ABC
 'use strict';
 import $log from 'hlog';
 
@@ -11,6 +11,8 @@ class ExportLicenseDomain {
         this.queryData = {};
         this.active = true;
         this.exportLicenseGridData = [];
+        this.currentLicenseRecord = {}
+        this.accessType = "";
     }
 
     clearQueryData() {
