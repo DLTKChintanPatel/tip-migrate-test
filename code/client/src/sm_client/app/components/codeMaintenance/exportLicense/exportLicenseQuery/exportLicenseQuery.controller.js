@@ -1,4 +1,4 @@
-// LINT_TAG 21680C3B7CC7698FD8C9B92AB67E5F28A1F039F9030649531540EEF4ADEF1DB8
+// LINT_TAG 4EA14720C5265CEAE57718C13C23F1EFB008B0D7C1F6A9E7CA8C3EBA1F273E54
 'use strict';
 import $log from 'hlog';
 import ExportLicenseController from './../exportLicense.controller';
@@ -18,6 +18,7 @@ class ExportLicenseQueryController extends ExportLicenseController {
         super.activate();
         this.domain = exportlicensedomain;
         this.domain.clear();
+        this.domain.exportLicenseListGridData = null;
         this.warningMessage = ""
         let self1= this;
         $scope.$on('LANGUAGE_READY', function (event, arg) {
@@ -45,7 +46,7 @@ class ExportLicenseQueryController extends ExportLicenseController {
     }
 
 
-    queryData(){
+    performQuery(){
         $log.info( 'queryData' );
         let params = {
             exportLicense: this.domain.queryData.exportLicense,
@@ -66,6 +67,7 @@ class ExportLicenseQueryController extends ExportLicenseController {
                     this.warningMessage = data.data.message;
                     angular.element('#warningModal').modal('show');
                 } else {
+                    this.domain.exportLicenseListGridData =  data.data.exportLicenseList;
                     this.navToListTab();
                 }
             } );

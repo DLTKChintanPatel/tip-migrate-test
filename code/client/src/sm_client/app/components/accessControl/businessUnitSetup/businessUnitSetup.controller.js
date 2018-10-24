@@ -1,4 +1,4 @@
-// LINT_TAG F0F2C7092DA68416C587419A602CD82FC6868C6C845E1159BE273EF173F91EBD
+// LINT_TAG 151F11549600F31C62F395692CC48BD5960ED348FB0B8C7A6F0CDFE3BF224DC2
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -163,8 +163,6 @@ class BusinessUnitSetupController extends ComponentController {
             isCreating:         false,
             isUpdating:         false,
             isDeleting:         true
-
-     // save data
         }
         this.dataService.saveOrUpdateBusinessUnit(params).then(data =>{
             if(data.data.message){

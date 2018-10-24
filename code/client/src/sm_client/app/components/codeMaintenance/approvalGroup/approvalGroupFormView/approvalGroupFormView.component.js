@@ -1,4 +1,4 @@
-// LINT_TAG E60C8845F93A5D6AA21D733104AECC200312751DF26E87F8CBBC3B134D481467
+// LINT_TAG 6AC7EC5ADCDF644F7C065C2930AFFBD75877C1D6B038005F715F7F789686674B
 'use strict';
 import template from './approvalGroupFormView.html!text';
 import controller from './approvalGroupFormView.controller';
