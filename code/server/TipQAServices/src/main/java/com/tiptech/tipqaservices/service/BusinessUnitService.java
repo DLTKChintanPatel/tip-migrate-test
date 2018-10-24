@@ -1,4 +1,4 @@
-// LINT_TAG 5185A4825EEF316E563050D775AFA1E509B734282B9E03C8AE1B78CB902BAD78
+// LINT_TAG 7442D5B68B585CF2FD682931941584410D3F791F3D0653D9682783FD8920ED3E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -231,7 +231,13 @@ public class BusinessUnitService {
     public SaveOrUpdateBusinessUnitRequestDTO saveOrUpdateBusinessUnit(SaveOrUpdateBusinessUnitRequestDTO request)throws Exception{
         SaveOrUpdateBusinessUnitRequestDTO response = new SaveOrUpdateBusinessUnitRequestDTO();
         GBusinessUnit buFromDb = null;
-        if(request.isIsUpdating()){
+        if(request.isIsDeleting()){
+            buFromDb = businessUnitDao.getGBusinessUnit(request.getBusinessUnitObj().getBusinessUnit());
+            buFromDb.setRStatus("I");
+            buFromDb.setDateRevised(dateUtils.getCurrentDBDate());
+            businessUnitDao.saveOrUpdateObject(buFromDb);
+        }
+        else if(request.isIsUpdating()){
             buFromDb = businessUnitDao.getGBusinessUnit(request.getBusinessUnitObj().getBusinessUnit());
             BeanUtils.copyProperties(request.getBusinessUnitObj(), buFromDb,PropertyHelper.getNullPropertyNames(request.getBusinessUnitObj()));
             buFromDb.setBusinessUnitRev(buFromDb.getBusinessUnitRev() + 1);
@@ -260,13 +266,19 @@ public class BusinessUnitService {
                 this.createBusinessUnit(request.getBusinessUnitObj());
             }
         }
-        if(isNullorEmpty(response.getMessage())){
+        if(isNullorEmpty(response.getMessage()) && !request.isIsDeleting()){
             if (buFromDb == null) {
                 buFromDb = request.getBusinessUnitObj();
             }
             BusinessUnitDTO buDTO = new BusinessUnitDTO();
             PropertyHelper.copyProperties(buFromDb, buDTO);
             buDTO.setReportHeaderImageFromBlob(buFromDb.getReportHeaderImage());
+            if(buDTO.getBuIsMasterBu().equals("T") || isNullorEmpty(buDTO.getParentBu()) || buDTO.getParentBu().equals(buDTO.getBusinessUnit())){
+                buDTO.setParentId(String.valueOf(0));
+            }
+            else{
+                buDTO.setParentId(buDTO.getParentBu());
+            }
             response.setBusinessUnitResponseObj(buDTO);
         }
         return response;        
@@ -287,6 +299,7 @@ public class BusinessUnitService {
             businessUnit.setDateRevised(dateUtils.getCurrentDBDate());
             businessUnit.setBusinessUnitRev(1);
             businessUnit.setRevisedBy(userInfo.getLoginId());
+            businessUnitHelperDao.createBusinessUnitInDb(businessUnit, session);
             this.handleInsertingSecurityGroupAndPwAdmin(businessUnit, session);
             this.handleSamplingDefaultData(businessUnit, session);
 //            this.handleGtCriteriaData(businessUnit, session); DDD: as discussed not needed as of now 10/19/2018
@@ -302,6 +315,7 @@ public class BusinessUnitService {
                 this.handleSpcModuleDefaultData(businessUnit, session);                
             }
             this.handleAgentsDefaultData(businessUnit, session); // TODO
+            
             tx.commit();
             session.close();
         } catch (Exception e) {

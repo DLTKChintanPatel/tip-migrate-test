@@ -1,4 +1,4 @@
-// LINT_TAG 1FAF5999037F8F6260E6B173501C010CEBDB699AB24706E3ABF86AFC1862FAF2
+// LINT_TAG 957413838DA27EA18D9D8E1499A43B8C25F785D19B886B46760BC89DC5EB51E2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -23,6 +23,7 @@ import com.tiptech.tipqadatamodel.dao.GCommCodeDAO;
 import com.tiptech.tipqadatamodel.dao.GComplaintCodeDAO;
 import com.tiptech.tipqadatamodel.dao.GInspSkillLevelDAO;
 import com.tiptech.tipqadatamodel.dao.GPartGroupDAO;
+import com.tiptech.tipqadatamodel.dao.GLocationCodeDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceTaskDAO;
 import com.tiptech.tipqadatamodel.dao.ProgramDAO;
@@ -61,6 +62,8 @@ import com.tiptech.tipqadatamodel.domain.GInspSkillLevel;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GPartGroup;
 import com.tiptech.tipqadatamodel.domain.GPartGroupToClauseRel;
+import com.tiptech.tipqadatamodel.domain.GLocToBinLocRel;
+import com.tiptech.tipqadatamodel.domain.GLocationCodes;
 import com.tiptech.tipqadatamodel.domain.GProgramCode;
 import com.tiptech.tipqadatamodel.domain.GStandardClosure;
 import com.tiptech.tipqadatamodel.domain.GStandardDisp;
@@ -138,10 +141,18 @@ import com.tiptech.tipqadatamodel.dto.PartGroupListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.PartGroupListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PartGroupUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.PartGroupUpdateResponseDTO;
+import com.tiptech.tipqadatamodel.dto.LocCodeBinRelDTO;
+import com.tiptech.tipqadatamodel.dto.LocCodeBinRelListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.LocCodeBinRelResponseDTO;
+import com.tiptech.tipqadatamodel.dto.LocCodeBinRelSaveRequestDTO;
+import com.tiptech.tipqadatamodel.dto.LocationCodeListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.LocationCodeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ProgramCodeListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ProgramCodeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ProgramCodeUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ProgramCodeUpdateResponseDTO;
+import com.tiptech.tipqadatamodel.dto.SaveLocationCodeRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SaveLocationCodeResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SaveWarehouseRecordRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SaveWarehouseRecordResponseDTO;
 import com.tiptech.tipqadatamodel.dto.StandardClosureListRequestDTO;
@@ -294,6 +305,9 @@ public class CommonCodeMaintService {
     
     @Autowired
     private GPartGroupDAO gPartGroupDAO;
+
+    @Autowired
+    private GLocationCodeDAO gLocationCodeDAO;
 
     public BinLocationListResponseDTO getBinLocationList(BinLocationListRequestDTO request) throws Exception {
         BinLocationListResponseDTO response = new BinLocationListResponseDTO();
@@ -1129,7 +1143,7 @@ public class CommonCodeMaintService {
         customerDAO.saveUpdateCustomerData(gCustomer);
         return response;
     }
-
+    
     public CommCodeLoginIdRelationListResponseDTO listCommodityCodeLoginIdRelations(CommCodeLoginIdRelationListRequestDTO req) throws Exception {
         CommCodeLoginIdRelationListResponseDTO commCodeLoginIdRelations = new CommCodeLoginIdRelationListResponseDTO();
         commCodeLoginIdRelations.setRelationList(
@@ -1137,5 +1151,67 @@ public class CommonCodeMaintService {
                         req.getCommRefNum(), 
                         businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit())));
         return commCodeLoginIdRelations;
+        
     }
+            
+    public LocationCodeListResponseDTO getLocationCodeList(LocationCodeListRequestDTO req){
+        LocationCodeListResponseDTO response = new LocationCodeListResponseDTO();
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        response.setLocCodeList(gLocationCodeDAO.getLocationList(req.getLocateCode(), req.getLocateCodeDesc(), req.getPrimaryLocationContact(), req.getSecondaryLocationContact(), req.getAlternateLocationContact(), req.getrStatus(), businessUnits));
+        return response;
+    }
+    
+    public SaveLocationCodeResponseDTO saveOrUpdateLocationCode(SaveLocationCodeRequestDTO req) throws Exception{
+        SaveLocationCodeResponseDTO response = new SaveLocationCodeResponseDTO();
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        GLocationCodes locationCode = gLocationCodeDAO.getLocationCode(req.getLocCode().getLocateCode(), businessUnits);
+        if (locationCode != null && req.isIsNew()) {
+            response.setMessage("DUPLICATE_LOCATION_CODE");
+        } else {
+            gLocationCodeDAO.updateSaveLocationCode(req.getLocCode(), req.isIsNew());
+            response.setLocCode(gLocationCodeDAO.getLocationCode(req.getLocCode().getLocateCode(), businessUnits));
+        }
+        return response;
+    }
+    
+    public LocCodeBinRelResponseDTO locCodeBinRelUpdate(LocCodeBinRelSaveRequestDTO request) throws Exception {
+        LocCodeBinRelResponseDTO response = new LocCodeBinRelResponseDTO();
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        for (int i = 0; i < request.getLocToBinLocRel().size(); i++) {
+            if(!request.isIsDeleting()) {
+                GBinLocationCodes binCode = gBinLocationCodesDAO.getBinLocationCode(request.getLocToBinLocRel().get(i).getBinLocationCode(), businessUnits);
+                if (!isNull(binCode)) {
+                    request.getLocToBinLocRel().get(i).setOrigBusinessUnit(binCode.getBusinessUnit());
+                    gLocationCodeDAO.saveOrUpdate(request.getLocToBinLocRel().get(i));
+                } else {
+                    response.setMessage("ENTER_VALID_BIN_LOCATION");
+                }
+            } else {
+                gLocationCodeDAO.deleteObject(request.getLocToBinLocRel().get(i));
+            }  
+            if(StringHelper.isNullorEmpty(response.getMessage())) {
+                LocCodeBinRelListRequestDTO listRequest = new LocCodeBinRelListRequestDTO();
+                listRequest.setLocationCode(request.getLocationCode().getLocateCode());
+                listRequest.setOrgBu(request.getLocationCode().getBusinessUnit());
+                listRequest.setBusinessUnit(request.getBusinessUnit());
+                response = this.locCodeBinRelList(listRequest);
+            }
+        }
+        return response;
+    }
+    
+    public LocCodeBinRelResponseDTO locCodeBinRelList(LocCodeBinRelListRequestDTO request) {
+        LocCodeBinRelResponseDTO response = new LocCodeBinRelResponseDTO();
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        List<GLocToBinLocRel> relation = gLocationCodeDAO.getLocationCodeToBinRel(request.getLocationCode(), request.getBusinessUnit());
+        for(GLocToBinLocRel temp : relation){
+            LocCodeBinRelDTO record = new LocCodeBinRelDTO();
+            PropertyHelper.copyProperties(temp, record);
+            GBinLocationCodes binCode = gBinLocationCodesDAO.getBinLocationCode(temp.getBinLocationCode(), businessUnits);
+            record.setDescription(binCode.getBinLocationCodeDesc());
+            response.addLocToBinLocRel(record);
+        }
+        return response;
+    }
+
 }

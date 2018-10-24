@@ -1,4 +1,4 @@
-// LINT_TAG C4DEBF3B9E413D01D11A557EEC4D1A1EFBABE81843C9A1B2FF0F7189890319F7
+// LINT_TAG FB9EE983578DC47477C04E6AAC371272E4A93057166B1CE4AE4ED79E7B969ADB
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcIdSecgrpRel;
@@ -327,9 +327,8 @@ public class BusinessUnitDAO extends BaseDAO {
            
            AcIdsBum acIdsBum = getAcIdsBumByBusinessUnitAndLoginId(businessUnitObj.getBusinessUnit(), businessUnitObj.getAdministrator(), businessUnitObj.getRevisedBy());
            AcIdsBumAudit acIdsBumAudit = new AcIdsBumAudit();
-           if(acIdsBum.getRevision() == 1){
+           if(acIdsBum.getAcIdsBumPk() == 0){
                session.save(acIdsBum);
-               
            }
            else{
                session.update(acIdsBum);
@@ -363,6 +362,26 @@ public class BusinessUnitDAO extends BaseDAO {
         return success;
     }
     
+    public void saveOrUpdateObject(Object object){
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try{
+           tx = session.beginTransaction();
+           tx.setTimeout(1000);
+           session.saveOrUpdate(object);
+
+           tx.commit();
+           session.close();
+        }catch(Exception e){
+            if(tx != null){
+                tx.rollback();
+            }
+            throw e;
+        } finally {
+            session.close();
+        }
+    }
+    
      public AcIdsBum getAcIdsBumByBusinessUnitAndLoginId(String businessUnit, String loginid, String modifiedBy) throws SQLException {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(AcIdsBum.class);
@@ -377,9 +396,34 @@ public class BusinessUnitDAO extends BaseDAO {
             acIdsBum.setAcIdsBumPk(0);
             acIdsBum.setRevision(1);
             acIdsBum.setPwRevalidTime(0);
+            acIdsBum.setLoginid(loginid);
+            acIdsBum.setAcTrace("T");
+            acIdsBum.setAmTrace("T");
+            acIdsBum.setCaTrace("T");
+            acIdsBum.setChTrace("T");
+            acIdsBum.setDmTrace("T");
+            acIdsBum.setGtTrace("T");
+            acIdsBum.setIpTrace("T");
+            acIdsBum.setNcTrace("T");
+            acIdsBum.setPsTrace("T");
+            acIdsBum.setRiTrace("T");
+            acIdsBum.setSfeTrace("T");
+            acIdsBum.setSnTrace("T");
+            acIdsBum.setSpcTrace("T");
+            acIdsBum.setSprTrace("T");
+            acIdsBum.setSrTrace("T");
+            acIdsBum.setTmTrace("T");
+            acIdsBum.setSnTrace("T");
+            acIdsBum.setShowPartCost("F");
+            acIdsBum.setProjectAccess("D");
+            acIdsBum.setDateRevised(dateUtils.getCurrentDBDate());
+            acIdsBum.setAllowBuAccess("T");
+            acIdsBum.setPrintPartCost("F");
+            acIdsBum.setWebAdministrator("F");
         }
         else{
             acIdsBum.setRevision(acIdsBum.getRevision() + 1);
+            acIdsBum.setDateRevised(dateUtils.getCurrentDBDate());
         }
         this.setDefaultAcIdBum(acIdsBum, loginid, businessUnit, modifiedBy);
         
