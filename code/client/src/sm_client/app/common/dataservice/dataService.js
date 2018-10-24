@@ -1,4 +1,4 @@
-// LINT_TAG 1C83C7F891F15AA45EF5A1B5E0D0CC69D201EB1A6D2BE7D948E5A4430E6AA739
+// LINT_TAG C741054B2CC082245E2AFCCA2B50173C05DE780915323A8F512FABFF95473900
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4344,9 +4344,53 @@ class DataService {
     listClauseCodes(params) {
         return this.doPut('cm/listClauseCodes', params);
     }
-    
+
+    listCommodityCodeClauseCodeRelations(params) {
+        return this.doPut('cm/listCommodityCodeClauseCodeRelations', params);
+    }
+
+    saveUpdateCommodityCodeClauseCodeRelation(params) {
+        return this.doPut('cm/updateSaveCommodityCodeClauseCodeRelation', params);
+    }
+
+    listPartGroups(params) {
+        return this.doPut('cm/listPartGroups', params);
+    }
+
+    saveUpdatePartGroup(params) {
+        return this.doPut('cm/updateSavePartGroup', params);
+    }
+
+    listPartGroupClauseCodeRelations(params) {
+        return this.doPut('cm/listPartGroupClauseCodeRelations', params);
+    }
+
+    saveUpdatePartGroupClauseCodeRelation(params) {
+        return this.doPut('cm/updateSavePartGroupClauseCodeRelation', params);
+    }
+
     getExportLicenseQueryResult(params) {
         return this.doPut('exportLicense/query', params);
+    }
+
+    getExportLicenseData(params) {
+        return this.doPut('exportLicense/get', params);
+    }
+    
+    listLocationCodes(params) {
+        return this.doPut('cm/getLocationCodeList', params);
+    }
+
+    saveUpdateLocationCode(params) {
+        return this.doPut('cm/saveOrUpdateLocationCode', params);
+    }
+
+    listLocationCodeBinLocations(params) {
+        return this.doPut('cm/locCodeBinRelList', params);
+    }
+
+    saveUpdateLocationCodeBinLocation(params){
+        return this.doPut('cm/locCodeBinRelUpdate', params);
     }
 
     static factory ( $q, $http, restService ) {

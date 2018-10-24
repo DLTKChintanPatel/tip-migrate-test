@@ -1,4 +1,4 @@
-// LINT_TAG B28CBEB484FD288499C1B4919307BDF102E7FB8D44A501DEE31D1E3447FCEDFB
+// LINT_TAG BFE63A39F8DCCC40667A95BC4888A0F296BBA1508054F479F425ABC4C9440451
 'use strict';
 import $log from 'hlog';
 import ExportLicenseController from './../exportLicense.controller';
@@ -21,6 +21,18 @@ class ExportLicenseFormViewController extends ExportLicenseController {
         $scope.$on( 'LANGUAGE_READY', function ( event, arg ) {
             self.vari = self.dataService.returnLanguage();
         } );
+
+        this.exportLicenseFormViewAttachSettings = {
+            "isViewOnly": true,
+            "moduleType": "AC",
+            "canInsertAttachment": true,
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": 0,
+            "viewingDoc": false
+        };
 
         $scope.$on('tip:logout', (event) => {
             $log.info("exportLicenseFormView tip:logout");

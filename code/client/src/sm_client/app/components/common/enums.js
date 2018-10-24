@@ -1,4 +1,4 @@
-// LINT_TAG 9E59994613A2E05E2C86E39B6D359B47D06328BE2BC7BF62DA1796E0C3D3207F
+// LINT_TAG F00E5002656C0E0615E82B7BAA5BA93EE79E657CE70EA9C6E82CC7B93A382238
 'use strict';
 
 class Enums {
@@ -379,6 +379,8 @@ class Enums {
         this.COMMODITY_CODE_CLAUSE_CODE_RELATION_LIST_GENERIC_NAME = "commodityCodeClauseCodeRelationListGenericName";
         this.PART_GROUP_CLAUSE_CODE_RELATION_LIST_GRID_CONTAINER = "partGroupClauseCodeRelationListGridContainer";
         this.PART_GROUP_CLAUSE_CODE_RELATION_LIST_GENERIC_NAME = "partGroupClauseCodeRelationListGenericName";
+        this.LOCATION_CODE_BIN_LOCATION_GRID_CONTAINER = "locationCodeBinLocationGridContainer";
+        this.LOCATION_CODE_BIN_LOCATION_GENERIC_NAME = "locationCodeBinLocationGenericName";
 
         //Approval Group Maintenance
         this.APPROVAL_GROUP_LIST_GRID_CONTAINER = "approvalGroupListGridContainer";

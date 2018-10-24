@@ -1,3 +1,4 @@
+// LINT_TAG 5BAADD47B0608ECC5A986231700442A488AB548FBE7F46A14CE10399B9F42DF
 // conf.js
 let SpecReporter = require('jasmine-spec-reporter').SpecReporter;
 var HtmlReporter = require('protractor-beautiful-reporter');
