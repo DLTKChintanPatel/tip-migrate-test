@@ -1,4 +1,4 @@
-// LINT_TAG 150BF30F31CF9D64087F3B063745E87A2B6CD21389C7D324779EC959981FAC85
+// LINT_TAG E6B96038172B9BC5D4640F77A380E63E7CA5139370DE879C2461658791C9F692
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../components.controller';
@@ -55,7 +55,7 @@ class ExportLicenseController extends ComponentController {
                     this.warningMessage = data.data.message;
                     angular.element('#elWarningModal').modal('show');
                 } else {
-                    this.domain.selectedExportLicenseData = data.data.exportLicenseRelations;
+                    this.domain.exportLicenseRelations = data.data.exportLicenseRelations;
                     if(onClick){
                         this.navToFormViewTab();
                     }else {
