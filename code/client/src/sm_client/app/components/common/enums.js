@@ -1,4 +1,4 @@
-// LINT_TAG F00E5002656C0E0615E82B7BAA5BA93EE79E657CE70EA9C6E82CC7B93A382238
+// LINT_TAG FFF146A8671B255E42C622DEDFC872953730645BEF7674EC15E5FE92EEDC7020
 'use strict';
 
 class Enums {
@@ -397,6 +397,8 @@ class Enums {
         // Export License
         this.COUNTRY_CODE_EXPORT_REL_LIST_GRID_CONTAINER = "countryCodeExportRelListGridContainer";
         this.COUNTRY_CODE_EXPORT_REL_LIST_GRID_GENERIC_NAME = "countryCodeExportRelListGridGenericName";
+        this.LOGIN_ID_EXPORT_REL_LIST_GRID_CONTAINER = "loginIdExportRelListGridContainer";
+        this.LOGIN_ID_EXPORT_REL_LIST_GRID_GENERIC_NAME = "loginIdExportRelListGridGenericName";
     }
 }
 

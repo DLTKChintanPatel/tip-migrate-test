@@ -1,4 +1,4 @@
-// LINT_TAG E6B96038172B9BC5D4640F77A380E63E7CA5139370DE879C2461658791C9F692
+// LINT_TAG 62373137B573C3BBAAE57FB842DC7934D7601E0DD85EB9BDE5E9CFC10E6A910C
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../components.controller';
@@ -56,6 +56,7 @@ class ExportLicenseController extends ComponentController {
                     angular.element('#elWarningModal').modal('show');
                 } else {
                     this.domain.exportLicenseRelations = data.data.exportLicenseRelations;
+                    this.domain.orignialExportLicenseRelations = angular.copy(this.domain.exportLicenseRelations);
                     if(onClick){
                         this.navToFormViewTab();
                     }else {
@@ -63,6 +64,10 @@ class ExportLicenseController extends ComponentController {
                     }  
                 }
             } );
+    }
+
+    cancelData(){
+        this.scope.$broadcast('CANCEL_DATA');
     }
 
     navToListTab(){

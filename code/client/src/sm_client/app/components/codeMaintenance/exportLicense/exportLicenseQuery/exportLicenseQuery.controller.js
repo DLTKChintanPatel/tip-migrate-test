@@ -1,4 +1,4 @@
-// LINT_TAG AB04E6EBFD0169C2BB37012B519ADBF952810B372CD206055116C0EB5B4EF267
+// LINT_TAG 7A933A1AB0826CB33A9A8A85F56C2F86D6B1A181782DBC6F1648154D5796F34C
 'use strict';
 import $log from 'hlog';
 import ExportLicenseController from './../exportLicense.controller';
@@ -65,7 +65,7 @@ class ExportLicenseQueryController extends ExportLicenseController {
                 $log.info( 'getExportLicenseQueryResult: ', data );
                 if ( data.data.message ) {
                     this.warningMessage = data.data.message;
-                    angular.element('#warningModal').modal('show');
+                    angular.element('#elQueryWarningModal').modal('show');
                 } else {
                     this.domain.exportLicenseListGridData =  data.data.exportLicenseList;
                     this.navToListTab();

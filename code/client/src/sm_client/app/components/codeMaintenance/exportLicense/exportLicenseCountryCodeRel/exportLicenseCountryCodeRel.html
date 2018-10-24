@@ -3,19 +3,30 @@
         <div class="col-md-12 col-sm-12 col-xs-12">
             <div class="row margin-btn-rows" style="margin-bottom: 5px">
                 <div class=" col-md-12 col-sm-12">
-                    <div class="float-left">
-                        <button class="btn btn-default" ng-attr-title="{{vm.vari[0].NEW}}" ng-disabled="vm.isGridDataModified || vm.isScreenReadOnlyGrid || !vm.domain.currentLicenseRecord|| !(vm.domain.currentLicenseRecord.acExportLicensePk > 0)"
-                                ng-click="vm.openMultiSelectCountryCodeFindForm()">
+                    <div class="row margin-btn-rows" style="margin-left: 0px;margin-right: 0px">
+                        <button class="btn btn-default" ng-disabled=" vm.isScreenReadOnlyGrid || vm.domain.currentSelectedRecord.businessUnit != vm.userData.businessUnit || !vm.domain.currentSelectedRecord|| !(vm.domain.currentSelectedRecord.acExportLicensePk > 0)"
+                             ng-click="vm.addRow()" ng-attr-title="{{vm.vari[0].NEW}}">
+                            <span class="glyphicon glyphicon-plus"></span>
+                        </button><button class="btn btn-default" ng-disabled=" vm.isScreenReadOnlyGrid || vm.disableDeleteButton || vm.domain.currentSelectedRecord.businessUnit != vm.userData.businessUnit || !vm.domain.currentSelectedRecord|| !(vm.domain.currentSelectedRecord.acExportLicensePk > 0)"
+                             ng-click="vm.deleteData()"  ng-attr-title="{{vm.vari[0].DELETE}}">
+                            <span class="glyphicon glyphicon-minus"></span>
+                        </button>
+                        <button type="button" class="btn btn-default" ng-attr-title="{{vm.vari[0].INSERT_MULTIPLE}}" ng-click="vm.openGridMultipleCountryCodeFieldModal()"
+                            ng-disabled="vm.isScreenReadOnlyGrid || !vm.domain.currentSelectedRecord|| !(vm.domain.currentSelectedRecord.acExportLicensePk > 0)">{{vm.vari[0].INSERT_MULTIPLE }}</button>
+                    </div>
+                    <!-- <div class="float-left">
+                        <button class="btn btn-default" ng-attr-title="{{vm.vari[0].NEW}}" ng-disabled="vm.isScreenReadOnlyGrid || !vm.domain.currentSelectedRecord|| !(vm.domain.currentSelectedRecord.acExportLicensePk > 0)"
+                                ng-click="vm.openGridMultipleCountryCodeFieldModal()">
                                 {{ vm.vari[0].INSERT_MULTIPLE }}
                         </button>
                     </div>
                     <div class="pull-right"> 
-                            <!-- !vm.domain.currentLicenseRecord|| !(vm.domain.currentLicenseRecord.acExportLicensePk > 0) -->
-                        <button class="btn btn-default" ng-attr-title="{{vm.vari[0].NEW}}" ng-disabled="vm.isGridDataModified || vm.isScreenReadOnlyGrid "
+                            !vm.domain.currentSelectedRecord|| !(vm.domain.currentSelectedRecord.acExportLicensePk > 0)
+                        <button class="btn btn-default" ng-attr-title="{{vm.vari[0].NEW}}" ng-disabled=" vm.isScreenReadOnlyGrid || !vm.domain.currentSelectedRecord|| !(vm.domain.currentSelectedRecord.acExportLicensePk > 0)"
                             ng-click="vm.addRow()">
                             <i class="glyphicon glyphicon-plus noMargin"></i>
                         </button>
-                        <button class="btn btn-default" ng-attr-title="{{vm.vari[0].DELETE}}" ng-disabled="vm.isGridDataModified  || vm.isScreenReadOnlyGrid "
+                        <button class="btn btn-default" ng-attr-title="{{vm.vari[0].DELETE}}" ng-disabled=" vm.isScreenReadOnlyGrid || !vm.domain.currentSelectedRecord|| !(vm.domain.currentSelectedRecord.acExportLicensePk > 0)"
                             ng-click="vm.deleteData()">
                             <i class="glyphicon glyphicon-minus noMargin"></i>
                         </button>
@@ -27,7 +38,7 @@
                             ng-click="vm.cancelChange()">
                             <i class="glyphicon glyphicon-remove noMargin"></i>
                         </button>
-                    </div>
+                    </div> -->
                 </div>
             </div>
             <tipgrid 
