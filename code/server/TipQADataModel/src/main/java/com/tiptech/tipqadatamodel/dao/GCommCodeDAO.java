@@ -1,4 +1,4 @@
-// LINT_TAG 27741F8FDFB19003221AEFAD4C734D0A0C0EEE380580F636D54720B9AF7DFA68
+// LINT_TAG 1C6C687754DB31B6E68F8516B9A68E7CCE73032007DF37826E1800ED99D864F7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -215,7 +215,7 @@ public class GCommCodeDAO {
         if (isNullorEmpty(commRefNum) || businessUnitList == null || businessUnitList.isEmpty()) {
             throw new IllegalArgumentException("Commodity Code and Business Unit Input cannot be NULL or Empty");
         }
-        List<CommCodeClauseCodeRelationDTO> commCodeClauseCodeRelationDTOs = null;
+        List<CommCodeClauseCodeRelationDTO> commCodeClauseCodeRelationDTOs = new ArrayList<>();
         try {
             StringBuilder nativeQueryStr = new StringBuilder(500);
             nativeQueryStr.append(" SELECT DISTINCT ");
@@ -236,7 +236,7 @@ public class GCommCodeDAO {
             NativeQuery commCodeToClauseRelQuery = session.createNativeQuery(nativeQueryStr.toString());
             commCodeToClauseRelQuery.setParameter("COMMCODE", commRefNum);
             commCodeToClauseRelQuery.setParameterList("BULIST", businessUnitList);
-            List<Object[]> queryResults = (List<Object[]>)commCodeToClauseRelQuery.uniqueResult();
+            List<Object[]> queryResults = (List<Object[]>)commCodeToClauseRelQuery.list();
             if (queryResults != null && !queryResults.isEmpty()) {
                 for (Object[] queryResult : queryResults) {
                     CommCodeClauseCodeRelationDTO commCodeClauseCodeRelationDTO = new CommCodeClauseCodeRelationDTO();
@@ -275,8 +275,8 @@ public class GCommCodeDAO {
             nativeQueryStr.append(" FROM ");
             nativeQueryStr.append(" G_COMM_CODE_TO_CLAUSE_REL GCommCodeToClauseRel, G_CLAUSE_CODE GClauseCode ");
             nativeQueryStr.append(" WHERE ");
-            nativeQueryStr.append(" GCommCodeToClauseRel.COMM_REF_NUM like (:COMMCODE) ");
-            nativeQueryStr.append(" GCommCodeToClauseRel.CLAUSE_CODE like (:CLAUSE_CODE) ");
+            nativeQueryStr.append(" GCommCodeToClauseRel.COMM_REF_NUM = (:COMMCODE) ");
+            nativeQueryStr.append(" GCommCodeToClauseRel.CLAUSE_CODE = (:CLAUSE_CODE) ");
             nativeQueryStr.append(" AND GCommCodeToClauseRel.CLAUSE_CODE = GCLauseCode.CLAUSE_CODE ");
             nativeQueryStr.append(" AND GCommCodeToClauseRel.BUSINESS_UNIT IN (:BULIST) ");
             Session session = sessionFactory.getCurrentSession();

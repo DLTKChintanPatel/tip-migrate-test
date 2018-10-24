@@ -1,4 +1,4 @@
-// LINT_TAG 58AEC1B0DD392359CD967D238BE46EDDABAC473E4759FD1F1433C31AA8A23ECC
+// LINT_TAG 31A49CF5E88AF02FC898D31AEBFAC0471D0D3A1B441510160F324EC4976A5EF9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -11,13 +11,4 @@ package com.tiptech.tipqadatamodel.dto;
  * @author rs
  */
 public class PartGroupClauseCodeRelationUpdateResponseDTO extends BaseDTO{
-    private PartGroupClauseCodeRelationDTO relation;
-
-    public PartGroupClauseCodeRelationDTO getRelation() {
-        return relation;
-    }
-
-    public void setRelation(PartGroupClauseCodeRelationDTO relation) {
-        this.relation = relation;
-    }
 }
