@@ -1,4 +1,4 @@
-// LINT_TAG B53B4B8A41A23A44BB613D608B938FAE7FD92ECF6920C2A83E537B44742611FC
+// LINT_TAG 112726107C54DBAFC51AC9EB3E53BD65DEC51E41454B252F45890FC2A709D5B9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2364,7 +2364,7 @@ public class BusinessUnitHelperDAO {
                 cs.execute();
                 agentOptionsPk = cs.getLong("AGENT_OPTIONS_PK");
             } else {
-                sb.append("BEGIN INSERT INTO G_AGENT_OPTIONS (AGENT_OPTIONS, REVISED_BY, DATE_REVISED) VALUES (?, ?, ?) \n");
+                sb.append("INSERT INTO G_AGENT_OPTIONS (AGENT_OPTIONS, REVISED_BY, DATE_REVISED) VALUES (?, ?, ?) \n");
                 PreparedStatement ps = conn.prepareStatement(sb.toString(), Statement.RETURN_GENERATED_KEYS);
                 ps.setString(1, agentOptions);
                 ps.setString(2, "system");
