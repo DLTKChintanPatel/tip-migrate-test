@@ -1,4 +1,4 @@
-// LINT_TAG B89BCBFA0508362BF28E6BD2BE3C8B1225F9E93E4C09A53445959C65866FEE89
+// LINT_TAG BFB06E0FF294D6271AE9EFCB628842C1897BD07CDDFEEF926A9E8C4A7F1B2ECB
 package com.tiptech.tipqadatamodel.dao;
 
 import static com.tiptech.tipqadatamodel.dao.GApprovalGroupsDAO.logger;
@@ -8,6 +8,7 @@ import com.tiptech.tipqadatamodel.domain.AcExportLicenseDetail;
 import com.tiptech.tipqadatamodel.domain.AcExportLicenseDetailAudit;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
+import com.tiptech.tipqadatamodel.dto.AcExportLicenseDetailDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.util.ArrayList;
 import java.util.Date;
@@ -17,6 +18,7 @@ import javax.persistence.criteria.CriteriaQuery;
 import javax.persistence.criteria.Predicate;
 import javax.persistence.criteria.Root;
 import org.hibernate.Criteria;
+import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.criterion.Order;
@@ -203,13 +205,14 @@ public class ExportLicenseDAO extends BaseDAO {
             if (businessUnitList != null && !businessUnitList.isEmpty()) {
                 predicates.add(builder.in(root.get("businessUnit")).value(businessUnitList));
             }
-            
-            //TODO Date filters
-//            Date exportDatePreparedFrom,
-//            Date exportDatePreparedTo,
-//            Date exportDateValidFrom,
-//            Date exportDateValidTo,
-            
+            if(exportDatePreparedFrom != null && exportDatePreparedTo != null) {
+                predicates.add(builder.greaterThanOrEqualTo(root.<Date>get("exportDatePrepared"), exportDatePreparedFrom));
+                predicates.add(builder.lessThanOrEqualTo(root.<Date>get("exportDatePrepared"), exportDatePreparedTo));
+            }
+            if(exportDateValidFrom != null && exportDateValidTo != null) {
+                predicates.add(builder.greaterThanOrEqualTo(root.<Date>get("exportDateValid"), exportDateValidFrom));
+                predicates.add(builder.lessThanOrEqualTo(root.<Date>get("exportDateValid"), exportDateValidTo));
+            }
             /** Build Predicate List Ends */
             criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
             approvalGroupsList = session.createQuery(criteria).getResultList();
@@ -239,13 +242,79 @@ public class ExportLicenseDAO extends BaseDAO {
         return record;
     }
     
-    public List<AcExportLicenseDetail> getExportLicenseRelation( long elsn, String businessUnitList ) {
+    public List<AcExportLicenseDetail> getExportLicenseRelation( long elsn, String businessUnit ) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria( AcExportLicenseDetail.class );
-        cr.add( Restrictions.eq( "businessUnit", businessUnitList ) );
+        cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
         cr.add( Restrictions.eq( "elsn", elsn ) );
         List<AcExportLicenseDetail> record = cr.list();
         return record;
+    }
+    
+    private String getExportLicenseRelationQuery(String tableName, boolean useHistory) {
+        StringBuilder sb = new StringBuilder(1024);
+        sb.append("SELECT EL.DETAIL_ELSN, \n" +
+            "		EL.ELSN, \n" +
+            "		EL.REVISION, \n" +
+            "		EL.RECORD_TYPE, \n" +
+            "		EL.PART_NUMBER, \n" +
+            "		EL.PART_TYPE,\n" +
+            "		EL.LOGINID, \n" +
+            "		EL.PERMISSION, \n" +
+            "		EL.COUNTRY_CODE, \n" +
+            "		EL.BUSINESS_UNIT,\n" +
+            "		EL.DATE_MODIFIED, \n" +
+            "		EL.WHO_MODIFIED, \n" +
+            "		EL.AC_EXPORT_LICENSE_DETAIL_PK, \n" +
+            "		IM.PART_DESC,\n" +
+            "		CD.COUNTRY_NAME,\n" +
+            "		ACID.FIRSTNAME,\n" +
+            "		ACID.LASTNAME \n" +
+            "		from \n" +
+            tableName +" EL\n" +
+            "	LEFT JOIN\n" +
+            "	G_ITEM_MASTER IM ON\n" +
+            "		IM.PART_NUMBER = EL.PART_NUMBER AND IM.BUSINESS_UNIT IN (:businessUnitList)\n" +
+            "	LEFT JOIN\n" +
+            "	G_COUNTRY_CODE CD ON\n" +
+            "		CD.COUNTRY_CODE = EL.COUNTRY_CODE\n" +
+            "	LEFT JOIN\n" +
+            "	AC_IDS ACID ON\n" +
+            "		ACID.LOGINID = EL.LOGINID\n" +
+            "	WHERE EL.BUSINESS_UNIT = :businessUnit\n" +
+            "	AND EL.ELSN = :elsn\n");
+        if(useHistory) {
+            sb.append(" AND EL.REVISION = :revision ");
+        }
+                
+        return sb.toString();
+    }
+    public List<AcExportLicenseDetailDTO> getExportLicenseRelation( long elsn, long revision, String businessUnit , List<String> businessUnitList) {
+        Session session = sessionFactory.getCurrentSession();
+        boolean useHistory;
+        String tableName = null;
+        if(revision != 0) {
+            useHistory = true;
+            tableName = "AC_EXPORT_LICENSE_DETAIL_AUDIT";
+        } else {
+            useHistory = false;
+            tableName = "AC_EXPORT_LICENSE_DETAIL";
+        }
+        String exportLicenseQuery = this.getExportLicenseRelationQuery(tableName, useHistory);
+        SQLQuery query = session.createSQLQuery(exportLicenseQuery);
+        query.setParameter("elsn", elsn);
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameterList("businessUnitList", businessUnitList);
+        if(useHistory) {
+            query.setParameter("revision", revision);
+        }
+        List<Object[]> results = query.list();
+        List<AcExportLicenseDetailDTO> response = new ArrayList<>();
+        for (Object item[] : results) {
+            AcExportLicenseDetailDTO record = new AcExportLicenseDetailDTO(item);
+            response.add(record);
+        }
+        return response;
     }
     
     public AcExportLicenseAudit getExportLicenseAuditRecord ( long elsn, long revision, String businessUnit ) {
@@ -255,16 +324,6 @@ public class ExportLicenseDAO extends BaseDAO {
         cr.add( Restrictions.eq( "elsn", elsn ) );
         cr.add( Restrictions.eq( "revision", revision ) );
         AcExportLicenseAudit record = (AcExportLicenseAudit) cr.uniqueResult();
-        return record;
-    }
-    
-    public List<AcExportLicenseDetailAudit> getExportLicenseRelationAudit( long elsn, long revision, String businessUnitList ) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria( AcExportLicenseDetailAudit.class );
-        cr.add( Restrictions.eq( "businessUnit", businessUnitList ) );
-        cr.add( Restrictions.eq( "elsn", elsn ) );
-        cr.add( Restrictions.eq( "revision", revision ) );
-        List<AcExportLicenseDetailAudit> record = cr.list();
         return record;
     }
     
