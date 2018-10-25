@@ -1,4 +1,4 @@
-// LINT_TAG F6BA2A81600ADCF1604FEF24E5E7768BDBD18C193AC07F97D3A034FB27401EE8
+// LINT_TAG 813A2CB529E5DDA8A485E8F264D32B5DABD766E8CF94CE24AAFFE6C9D94A7F5E
 'use strict';
 import $log from 'hlog';
 import SubscriptionIdentifierController from '../subscriptionIdentifier.controller'
@@ -8,7 +8,8 @@ import {
     getToolBarConfig,
     initGridStateStoring,
     activatePivotGrid,
-    updatePivotGridConfig
+    updatePivotGridConfig,
+    gridDoubleClick
 } from './../../../grid/grid.controller';
 
 class SubscriptionIdentifierListController extends SubscriptionIdentifierController {
@@ -121,10 +122,13 @@ class SubscriptionIdentifierListController extends SubscriptionIdentifierControl
             getToolBarConfig(e, self, self.subscriptionIdentifierGridContainer, self.subscriptionIdentifierGenericName, self.gridConfigList, self.vari[0]);
         };
         gridConfig.onRowClick = (e) => {
-            this.domain.currentSelectedRecord = e.data
-            this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
-            this.changeSelectedRow();
-            this.$state.go('app.codemaintenance.subscriptionidentifier.subscriptionidentifierformview');
+            if (gridDoubleClick(e)) {
+                this.$state.go('app.codemaintenance.subscriptionidentifier.subscriptionidentifierformview');
+            } else {
+                this.domain.currentSelectedRecord = e.data
+                this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
+                this.changeSelectedRow();
+            }
         };
 
         return gridConfig;

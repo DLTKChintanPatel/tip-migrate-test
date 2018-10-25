@@ -1,8 +1,8 @@
-// LINT_TAG 87AC825F349B374C2F83086FA39BEBE82E6D33897874094284775CF9379FB20A
+// LINT_TAG B1DCBB6E7B9544D19FD02BA3BED177A3094C93EA98B162F96209C913250D706B
 'use strict';
 import mdRoutingController from '../mdRouting.controller';
 import GridController from '../../../grid/grid.controller';
-import { getGridInstance } from '../../../grid/grid.controller';
+import { getGridInstance, gridDoubleClick } from '../../../grid/grid.controller';
 import $log from 'hlog';
 
 class mdRoutingListController extends mdRoutingController {
@@ -80,7 +80,12 @@ class mdRoutingListController extends mdRoutingController {
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            self.getRouteCodeData(self.domain.selectedRouting,true);  
+            if (gridDoubleClick(e)) {
+                self.getRouteCodeData(self.domain.selectedRouting,true);  
+            } else {
+                self.domain.selectedRoutingIndex = self.domain.routingList.indexOf(e.data);
+                self.domain.selectedRouting = e.data;
+            }
         };
         return gridConfig;
     }

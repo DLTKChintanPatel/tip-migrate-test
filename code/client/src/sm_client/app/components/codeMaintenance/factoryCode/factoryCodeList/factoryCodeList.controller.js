@@ -1,9 +1,9 @@
-// LINT_TAG ED67AFF48DAB269F9CBF7527DB41558416AD1384CD94800BB69FEEA3D7EFBD7D
+// LINT_TAG 126875C88F1C49EB0F8569C9ED163B7CD6919E74575A16B7DB95318D20EB18E1
 'use strict';
 import $log from 'hlog';
 import FactoryCodeController from '../factoryCode.controller'
 import GridController from './../../../grid/grid.controller';
-import { getGridInstance, initGridStateStoring, getToolBarConfig } from './../../../grid/grid.controller';
+import { getGridInstance, initGridStateStoring, getToolBarConfig, gridDoubleClick } from './../../../grid/grid.controller';
 
 class FactoryCodeListController extends FactoryCodeController {
     constructor(factoryCodeListService, dataService, $state, factorycodedomain, $stateParams, $q, $scope, $location, $timeout, factorycodeservice) {
@@ -72,7 +72,12 @@ class FactoryCodeListController extends FactoryCodeController {
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            self.navToFormViewTab(); 
+            if (gridDoubleClick(e)) {
+                self.navToFormViewTab(); 
+            } else {
+                this.domain.currentSelectedRecord = e.data;
+                this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
+            }
         };
         gridConfig.stateStoring = initGridStateStoring(self, self.gridListContainer, self.gridListGenericName);
         gridConfig.onToolbarPreparing = (e) => {

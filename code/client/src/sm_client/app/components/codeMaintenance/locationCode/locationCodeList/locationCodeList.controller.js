@@ -1,9 +1,9 @@
-// LINT_TAG BC88E6120D59A9D831CAA0F9E2C9C3F57DCA8B7CE10DF12BBD2424A087102F02
+// LINT_TAG BA0A563F40626786F7C8AA1FD67CBB570155DFB3D3ACCB0A31BBCF0F6BE95DC3
 'use strict';
 import $log from 'hlog';
 import LocationCodeController from '../locationCode.controller'
 import GridController from './../../../grid/grid.controller';
-import { getGridInstance, initGridStateStoring, getToolBarConfig } from './../../../grid/grid.controller';
+import { getGridInstance, initGridStateStoring, getToolBarConfig, gridDoubleClick } from './../../../grid/grid.controller';
 
 class LocationCodeListController extends LocationCodeController {
     constructor(locationCodeListService, dataService, $state, locationcodedomain, $stateParams, $q, $scope, $location, $timeout, locationcodeservice) {
@@ -72,7 +72,12 @@ class LocationCodeListController extends LocationCodeController {
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            self.navToFormViewTab(); 
+            if (gridDoubleClick(e)) {
+                self.navToFormViewTab(); 
+            } else {
+                this.domain.currentSelectedRecord = e.data;
+                this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
+            }
         };
         gridConfig.stateStoring = initGridStateStoring(self, self.gridListContainer, self.gridListGenericName);
         gridConfig.onToolbarPreparing = (e) => {

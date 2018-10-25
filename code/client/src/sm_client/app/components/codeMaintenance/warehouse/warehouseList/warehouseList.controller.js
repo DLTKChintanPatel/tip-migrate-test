@@ -1,4 +1,4 @@
-// LINT_TAG 3E7941264B657E02850972F274A06E78BC4B6126BD3ABBA6A0C2EAA206CF748C
+// LINT_TAG 73B7358D3F5F19ED819BB5B794AF6E0F02E78577F5EB1FF7BA032D4542072987
 'use strict';
 import $log from 'hlog';
 import WarehouseController from '../warehouse.controller'
@@ -8,7 +8,8 @@ import {
     getToolBarConfig,
     initGridStateStoring,
     activatePivotGrid,
-    updatePivotGridConfig
+    updatePivotGridConfig,
+    gridDoubleClick
 } from './../../../grid/grid.controller';
 
 class WarehouseListController extends WarehouseController {
@@ -121,10 +122,13 @@ class WarehouseListController extends WarehouseController {
             getToolBarConfig(e, self, self.warehouseGridContainer, self.warehouseGenericName, self.gridConfigList, self.vari[0]);
         };
         gridConfig.onRowClick = (e) => {
-            this.domain.currentSelectedRecord = e.data
-            this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
-            this.changeSelectedRow();
-            this.$state.go('app.codemaintenance.warehouse.warehouseformview');
+            if (gridDoubleClick(e)) {
+                this.$state.go('app.codemaintenance.warehouse.warehouseformview');
+            } else {
+                this.domain.currentSelectedRecord = e.data
+                this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
+                this.changeSelectedRow();
+            }
         };
 
         return gridConfig;

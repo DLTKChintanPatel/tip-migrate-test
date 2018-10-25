@@ -1,9 +1,9 @@
-// LINT_TAG 88242073352D65456CF69705FC01FEC97484DACDBF44B4FD371379CB400BC7F9
+// LINT_TAG 3626A47755F78A917BD4652E5BAE9CD557B24EE095DDEFC3D22009A63A0441FD
 'use strict';
 import $log from 'hlog';
 import acSecurityGroupController from '../acSecurityGroup.controller';
 import GridController from '../../../../../grid/grid.controller';
-import { getGridInstance, initGridStateStoring, getToolBarConfig } from '../../../../../grid/grid.controller';
+import { getGridInstance, initGridStateStoring, getToolBarConfig, gridDoubleClick } from '../../../../../grid/grid.controller';
 
 class acSecurityGroupListController extends acSecurityGroupController {
     constructor(acSecurityGroupListService, dataService, $state, acsecuritygroupdomain, $stateParams, $q, $scope, $timeout) {
@@ -85,9 +85,12 @@ class acSecurityGroupListController extends acSecurityGroupController {
         }
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
-            this.domain.currentSelectedRecord = e.data
-            this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
-            this.$state.go("app.accesscontrol.acsecuritygroup.acsecuritygroupsecurityview");
+            if (gridDoubleClick(e)) {
+                this.$state.go("app.accesscontrol.acsecuritygroup.acsecuritygroupsecurityview");
+            } else {
+                this.domain.currentSelectedRecord = e.data
+                this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
+            }
         }
         gridConfig.stateStoring = initGridStateStoring(self, self.gridSecurityGroupListContainer, self.gridSecurityGroupGenericName);
         gridConfig.onToolbarPreparing = (e) => {
