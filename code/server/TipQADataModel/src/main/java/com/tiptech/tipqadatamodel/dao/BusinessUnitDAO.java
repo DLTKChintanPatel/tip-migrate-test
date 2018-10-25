@@ -280,12 +280,12 @@ public class BusinessUnitDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sql = new StringBuilder(2048);
         String selectSql = "select BUSINESS_UNIT from G_BUSINESS_UNIT ";
-        String whereSql = "where (R_STATUS = A) ";
+        String whereSql = "where (R_STATUS = 'A') ";
 
         sql.append(selectSql);
         sql.append(whereSql);
         sql.append("  and (BUSINESS_UNIT = :businessUnit) ");
-        sql.append("  and ((PARENT_BU is null) or (PARENT_BU = ) or (PARENT_BU <> BUSINESS_UNIT)) ");
+        sql.append("  and ((PARENT_BU is null) or (PARENT_BU = '') or (PARENT_BU <> BUSINESS_UNIT)) ");
         sql.append("union ");
         sql.append(selectSql);
         sql.append(whereSql);
