@@ -1,4 +1,4 @@
-// LINT_TAG 1DD826F734EBBE666BB0324733943D1FA336FBD5DA07240590F17AE7CC2F55DB
+// LINT_TAG 3B01F9853977436258149EB68CB809C5BB4C0C3005E006BC0E11D8ABC25E4796
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcIdSecgrpRel;
@@ -135,9 +135,9 @@ public class BusinessUnitDAO extends BaseDAO {
         
         sql.append("select BUSINESS_UNIT \n");
         sql.append("from G_BUSINESS_UNIT \n");
-        sql.append("where (R_STATUS = A) \n");
+        sql.append("where (R_STATUS = 'A') \n");
         sql.append("and (PARENT_BU  = :businessUnit) \n");
-        sql.append("and (BUSINESS_UNIT in (select business_unit from AC_IDS_BUM where LOGINID = :login and ALLOW_BU_ACCESS = T) \n ");
+        sql.append("and (BUSINESS_UNIT in (select business_unit from AC_IDS_BUM where LOGINID = :login and ALLOW_BU_ACCESS = 'T') \n ");
         sql.append("or  BUSINESS_UNIT in (select business_unit from ");
         sql.append(pwadmin);
         sql.append(" where SECURITY_GROUP in (:secGroup)) ) \n");
@@ -187,7 +187,7 @@ public class BusinessUnitDAO extends BaseDAO {
         sql.append( "SELECT BUSINESS_UNIT \n" );
         sql.append( "FROM AC_IDS_BUM \n" );
         sql.append( "WHERE LOGINID = :log \n");
-        sql.append( "AND ALLOW_BU_ACCESS = T \n");
+        sql.append( "AND ALLOW_BU_ACCESS = 'T' \n");
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("log", loginId);
         List<Object[]> queryResult = query.list();
@@ -211,7 +211,7 @@ public class BusinessUnitDAO extends BaseDAO {
 //                    "FROM  G_BUSINESS_UNIT \n" +
 //                    "WHERE BUSINESS_UNIT = B.BUSINESS_UNIT) \n" +
 //                    "AND  A.LOGINID = :loginId \n" +
-//                    "and B.R_STATUS = A");
+//                    "and B.R_STATUS = 'A'");
 //        
         sql.append("SELECT A.BUSINESS_UNIT, B.BU_IS_MASTER_BU, B.PARENT_BU, B.BUSINESS_UNIT_DESC \n" +
                     "FROM AC_IDS_BUM A \n" +
@@ -223,7 +223,7 @@ public class BusinessUnitDAO extends BaseDAO {
                     "    WHERE BUSINESS_UNIT = B.BUSINESS_UNIT \n" +
                     "  ) \n" +
                     "WHERE A.LOGINID  = :loginId \n" +
-                    "AND B.R_STATUS = A");
+                    "AND B.R_STATUS = 'A'");
         
         SQLQuery query = session.createSQLQuery(sql.toString());
         query.setParameter("loginId", loginId);

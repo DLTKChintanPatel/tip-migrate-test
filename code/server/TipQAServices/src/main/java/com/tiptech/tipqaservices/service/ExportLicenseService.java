@@ -1,4 +1,4 @@
-// LINT_TAG AC0DE8FB69DF0F2B1AA8C8BE9103BBC5DE1B09AEBAFFC76ADFCC98BEC928337D
+// LINT_TAG 2048E8A48DC6B3D76876459DE0A774E54A917F665CBF527FEFA63F4CE6E51C99
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -114,7 +114,7 @@ public class ExportLicenseService {
     
     public void checkAllRestricted() {
         List<String> businessUnits = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());        
-        Map<String, ExportLicensePartInfo> entries = exportLicenseDAO.getAllPartProperties(businessUnits);
+        Map<String, ExportLicensePartInfo> entries = exportLicenseDAO.getAllPartProperties(businessUnits, exportLicense.getActivateExportControl());
         synchronized(ExportLicensePartsInfo.getInstance()) {
             ExportLicensePartsInfo.getInstance().setExportLicensePartsInfo(entries);
         }
