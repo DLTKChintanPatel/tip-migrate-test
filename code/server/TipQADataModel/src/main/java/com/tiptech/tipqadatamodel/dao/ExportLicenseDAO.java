@@ -1,4 +1,4 @@
-// LINT_TAG BFB06E0FF294D6271AE9EFCB628842C1897BD07CDDFEEF926A9E8C4A7F1B2ECB
+// LINT_TAG 35009B7ED8D490B6C5DA08A47A01B1221640C364FD9DB7B4AA0411BF922E4BC5
 package com.tiptech.tipqadatamodel.dao;
 
 import static com.tiptech.tipqadatamodel.dao.GApprovalGroupsDAO.logger;
@@ -105,7 +105,7 @@ public class ExportLicenseDAO extends BaseDAO {
         return response;
     }
             
-    public Map<String, ExportLicensePartInfo> getAllPartProperties(List<String> businessUnits) {
+    public Map<String, ExportLicensePartInfo> getAllPartProperties(List<String> businessUnits, boolean exportLicenseControl) {
         //Build the query string:
         StringBuilder sql = new StringBuilder(2048);
         sql.append("SELECT PROPRIETARY, COUNTRY_CODE, PART_NUMBER FROM G_ITEM_MASTER ");
@@ -120,15 +120,25 @@ public class ExportLicenseDAO extends BaseDAO {
         Map<String, ExportLicensePartInfo> response = new HashMap<>();
         if (objects != null) {
             for (Object[] o : objects) {
-                ExportLicensePartInfo item = new ExportLicensePartInfo();
                 if (o != null) {
-                    item.setProprietary((String) o[0]);
-                    item.setCountryCode((String) o[1]);
-                } else {
-                    item.setProprietary("F");
-                    item.setCountryCode("");
+                    if (exportLicenseControl) {
+                        ExportLicensePartInfo item = new ExportLicensePartInfo();
+                        item.setProprietary(("T".equals(o[0])));
+                        item.setCountryCode((String) o[1]);
+                        item.setIsCountryCodeRestricted(true);
+                        response.put((String) o[2], item);
+                        System.out.println("part: " + (String)o[2] + " proprietary: " + (String)o[0] + " country code: " + (String)o[1]);
+                    } else {
+                        if ("T".equals((String) o[0])) {
+                            ExportLicensePartInfo item = new ExportLicensePartInfo();
+                            item.setProprietary(true);
+                            item.setCountryCode(null);
+                            item.setIsCountryCodeRestricted(false);
+                            response.put((String) o[2], item);
+                        }
+                        System.out.println("part: " + (String)o[2] + " proprietary: " + (String)o[0]);
+                    }
                 }
-                response.put((String) o[2], item );
             }
         }
         
