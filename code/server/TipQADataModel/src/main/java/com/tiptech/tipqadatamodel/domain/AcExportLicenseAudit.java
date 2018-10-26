@@ -1,8 +1,12 @@
-// LINT_TAG 7FF1AB29B26B920BC02D1FA9278C9AADF8A2D26102B12289615C4CCDFCFD95D8
+// LINT_TAG EA07BA03A4AE6E5544292AE0AF2DFC73D52219631F0DCFEA46A174692D94B3E0
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.util.Date;
 
 /**
@@ -19,9 +23,15 @@ public class AcExportLicenseAudit  extends DomainBase {
      private String exportAgency;
      private String exportDestCountry;
      private String exportType;
+     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date exportDatePrepared;
+     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date exportDateValid;
      private String pmddtcCode;
+     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date dateModified;
      private String whoModified;
      private long revision;
