@@ -1,4 +1,4 @@
-// LINT_TAG 16C4C101E0B1565973FD41E402EA68B9C01A8FD9AF7657F017DD4137BBDD5893
+// LINT_TAG FED04E6FD979BFAF3AEE4182FED1F50876639C331E3453124866C20FF18F00DE
 'use strict';
 import $log from 'hlog';
 import ExportLicenseController from './../exportLicense.controller';
@@ -25,6 +25,10 @@ class ExportLicenseGridViewController extends ExportLicenseController {
         }
         
         let self = this;
+        $scope.$on('EXPORT_LICENSE_CHANGED', function (event, arg) {
+            self.updateGridRow();
+        });
+
         $scope.$on( 'LANGUAGE_READY', function ( event, arg ) {
             self.vari = self.dataService.returnLanguage();
         } );
@@ -42,6 +46,11 @@ class ExportLicenseGridViewController extends ExportLicenseController {
                 self.springlogout();
             }
         });
+    }
+
+    updateGridRow() {
+        let dataGrid = getGridInstance(this.gridListContainer);
+        dataGrid.selectRows(this.currentSelectedRecord, false);
     }
 
     getListGridConfigs () {
