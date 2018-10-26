@@ -1,4 +1,4 @@
-// LINT_TAG 78948197A4D5C61511929CEB3B7FEE2FB02B91B413C9433935831C1F291D6A84
+// LINT_TAG EF8A8E0235B632EDCF137CBAB3EC2826D3965537DAC296093FA6CB051C6E9D9F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -25,19 +25,24 @@ public class TipQAInterceptor extends org.hibernate.EmptyInterceptor {
     @Override
     public boolean onLoad(Object entity, Serializable id, Object[] state, String[] propertyNames, Type[] types) {
         boolean found = false;
-        if((DomainBase)entity != null) {
+        if(entity != null && entity instanceof DomainBase) {
             StringBuilder builder = new StringBuilder(2048);
             for(int i = 0; i < propertyNames.length; i++) {
-                if(propertyNames[i].toLowerCase().startsWith("part")) {
+                String propertyName = propertyNames[i].toLowerCase();
+                if(propertyName.startsWith("part") || propertyName.startsWith("pn")) {
                     synchronized(ExportLicensePartsInfo.getInstance()) {
                         Map<String, ExportLicensePartInfo> exportLicensePartsInfo = ExportLicensePartsInfo.getInstance().getExportLicensePartsInfo();
-                        if(state[i] != null && (String)state[i] != null) {
+                        if(state[i] != null && state[i] instanceof String) {
                             ExportLicensePartInfo info = exportLicensePartsInfo.get((String)state[i]);
                             if(info != null) {
                                 DomainBase domainBase = (DomainBase)entity;
-                                domainBase.setPartIsProprietary("T".equals(info.getProprietary()));
+                                domainBase.setPartIsProprietary(info.getProprietary());
                                 domainBase.setPartHasCountryCode(info.getCountryCode());
+                                domainBase.setPartHasCountryCodeRestrictions(info.getIsCountryCodeRestricted());
+                                System.out.println("GOT PART FIELD: " + propertyNames[i] + " partIsProprietary: " + info.getProprietary() + " countryCode: " + info.getCountryCode() + " isCountryCodeRestricted: " + info.getIsCountryCodeRestricted());
                                 found = true;
+                            } else {
+                                System.out.println("GOT PART FIELD: " + propertyNames[i] + " no data available ");
                             }
                         }
                     }
@@ -62,6 +67,7 @@ public class TipQAInterceptor extends org.hibernate.EmptyInterceptor {
                 DomainBase domainBase = (DomainBase) entity;
                 domainBase.setPartIsProprietary(false);
                 domainBase.setPartHasCountryCode(null);
+                domainBase.setPartHasCountryCodeRestrictions(false);
             }
         }
         return true;
