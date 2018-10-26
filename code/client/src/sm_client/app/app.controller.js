@@ -1,4 +1,4 @@
-// LINT_TAG B87B6D7AE19AEF6F3048CCA8AC88945264EFC1AB63135300D3721D2ECCDDDFE9
+// LINT_TAG 6362E0D5D4E950C2D4FDCF221F96C7C5226C207EAFA28AE335AB3CAF267908C6
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -473,7 +473,7 @@ class AppController extends ComponentController {
             this.dataService.getBUList({ "loginId": this.dataService.getUser().getUserData().loginId }).then(result => {
                 let resultData = [];
                 console.log("Mbu Cbu List ", result);
-                if (result.data.masterBUList && result.data.masterBUList.length > 1) {
+                if (result.data.masterBUList && result.data.masterBUList.length > 0) {
                     let userObject = self.dataService.getUser().getUserData();
                     let defaultBU = userObject.defaultBU;
 

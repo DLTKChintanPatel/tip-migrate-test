@@ -1,4 +1,4 @@
-// LINT_TAG 1996C13BB782FB2676F7338D2CA2720A0A6BD42587EA613C8C30D71665905250
+// LINT_TAG 8482B07727D69D4B6081FF94144AA297384D82DCACE0352467B7F4B5C6445D77
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../components.controller';
@@ -120,6 +120,14 @@ class ExportLicenseController extends ComponentController {
         this.domain.saveDataDisable = true; // accessTypeCheck
         this.domain.deleteDisable = (this.domain.exportLicenseListGridData && this.domain.exportLicenseListGridData.length > 0)? false : true;
         this.domain.createNewDisable = false;
+    }
+
+    getCountryRecordsFromDomain(element){
+        return element.recordType == "L";
+    }
+
+    getCountryRecordsFromDomain(element){
+        return element.recordType == "C";
     }
 
     prevRecord() {
