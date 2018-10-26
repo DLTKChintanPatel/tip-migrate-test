@@ -4376,6 +4376,10 @@ class DataService {
     getExportLicenseData(params) {
         return this.doPut('exportLicense/get', params);
     }
+
+    saveUpdateExportLicenseData (params){
+        return this.doPut('exportLicense/update', params);
+    }
     
     listLocationCodes(params) {
         return this.doPut('cm/getLocationCodeList', params);
