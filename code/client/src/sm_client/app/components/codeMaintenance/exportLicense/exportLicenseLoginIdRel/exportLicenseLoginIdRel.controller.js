@@ -86,7 +86,7 @@ class ExportLicenseLoginIdRelController extends ExportLicenseController {
     }
 
     getLoginIdExportRelData(){
-        this.loginIdRelationList = this.domain.exportLicenseRelations ? this.domain.exportLicenseRelations.filter(this.getCountryRecordsFromDomain) : [];
+        this.loginIdRelationList = this.domain.exportLicenseRelations ? this.domain.exportLicenseRelations.filter(this.getLoginRecordsFromDomain) : [];
         this.orignalGridData = [];
         this.orignalGridData = angular.copy(this.loginIdRelationList);
     }

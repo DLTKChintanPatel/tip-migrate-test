@@ -122,13 +122,22 @@ class ExportLicenseController extends ComponentController {
         this.domain.createNewDisable = false;
     }
 
-    getCountryRecordsFromDomain(element){
+    getLoginRecordsFromDomain(element){
         return element.recordType == "L";
     }
 
     getCountryRecordsFromDomain(element){
         return element.recordType == "C";
     }
+
+    getUpperPartRecordsFromDomain(element){
+        return element.recordType == "U";
+    }
+
+    getLowerPartRecordsFromDomain(element){
+        return element.recordType == "P";
+    }
+
 
     prevRecord() {
         if (this.domain.exportLicenseListGridData && this.domain.exportLicenseListGridData.length > 1 && this.domain.currentRecordIndex > 0) {
