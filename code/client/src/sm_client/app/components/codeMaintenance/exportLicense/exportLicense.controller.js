@@ -1,4 +1,4 @@
-// LINT_TAG 4365C0055376AF02FDB414233D203899A17CE20BF9AC277F866F4EC2B6B1412E
+// LINT_TAG 1996C13BB782FB2676F7338D2CA2720A0A6BD42587EA613C8C30D71665905250
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../components.controller';
@@ -112,7 +112,14 @@ class ExportLicenseController extends ComponentController {
     cancelData() {
         this.domain.currentSelectedRecord.isCommentUpdating = false;
         this.domain.recordEdited = false;
+        this.resetNavFlags();
         this.scope.$broadcast('CANCEL_DATA');
+    }
+
+    resetNavFlags(){
+        this.domain.saveDataDisable = true; // accessTypeCheck
+        this.domain.deleteDisable = (this.domain.exportLicenseListGridData && this.domain.exportLicenseListGridData.length > 0)? false : true;
+        this.domain.createNewDisable = false;
     }
 
     prevRecord() {
@@ -162,6 +169,12 @@ class ExportLicenseController extends ComponentController {
 
     navToFormViewTab() {
         this.$state.go('app.exportlicense.exportlicenseformview');
+    }
+
+    dataChanged(){
+        this.domain.saveDataDisable = false;
+        this.domain.deleteDisable = true;
+        this.domain.createNewDisable = true;
     }
 
 }

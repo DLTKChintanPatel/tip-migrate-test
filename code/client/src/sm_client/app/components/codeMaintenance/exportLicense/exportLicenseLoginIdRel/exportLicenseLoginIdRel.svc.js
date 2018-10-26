@@ -1,4 +1,4 @@
-// LINT_TAG 6177E8E14CD82C2153BD1DEA86F548CA4875E89F870B3A4F4AA98ED6B1FA671B
+// LINT_TAG 6713A953FDBB8AE5AE33655A20DFBB1060D229EFC1A08C89A5FEFAE0E6907C72
 'use strict';
 
 class exportLicenseLoginIdRelService {
@@ -22,15 +22,17 @@ class exportLicenseLoginIdRelService {
             },
             {
                 alignment: 'center',
-                dataField: 'firstName',
+                dataField: 'firstname',
                 caption: lang.FIRST_NAME,
-                allowEditing: false
+                allowEditing: false,
+                cssClass: 'readonly',
             },
             {
                 alignment: 'center',
-                dataField: 'lastName',
+                dataField: 'lastname',
                 caption: lang.LAST_NAME,
-                allowEditing: false
+                allowEditing: false,
+                cssClass: 'readonly',
             },
             {
                 alignment: 'center',
@@ -51,20 +53,23 @@ class exportLicenseLoginIdRelService {
                 alignment: 'center',
                 dataField: 'revision',
                 caption: lang.REVISION,
-                allowEditing: false
+                allowEditing: false,
+                cssClass: 'readonly',
             },
             {
                 alignment: 'center',
                 dataField: 'dateModified',
                 dateType: 'date',
                 caption: lang.DATE_REVISED,
-                allowEditing: false
+                allowEditing: false,
+                cssClass: 'readonly',
             },
             {
                 alignment: 'center',
                 dataField: 'whoModified',
                 caption: lang.REVISED_BY,
-                allowEditing: false
+                allowEditing: false,
+                cssClass: 'readonly',
             }
         ];
 
