@@ -1,3 +1,4 @@
+// LINT_TAG EC74283098DCCDAF93E70BA6B158B457730DE62848FFCDB62798628995AD56A3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -12,7 +13,7 @@ import static java.util.Objects.isNull;
  *
  * @author mwi
  */
-public class PurchasingDetailClause implements java.io.Serializable {
+public class PurchasingDetailClause extends DomainBase {
     private String businessUnit;
     private String clauseCode;
     private String origBusinessUnit;

@@ -1,3 +1,4 @@
+// LINT_TAG 6E90C8F877407D99AEF8E16C0324DEEF0AF13427954A48AE24F60A49DE162974
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,7 +8,7 @@
 package com.tiptech.tipqadatamodel.domain;
 
 
-public class SrQicWeights implements java.io.Serializable{
+public class SrQicWeights extends DomainBase{
     
     private String qicCode;
     private Long qicWeight;

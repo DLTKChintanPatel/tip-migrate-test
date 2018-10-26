@@ -1,4 +1,4 @@
-// LINT_TAG 97945F4C40146CEA3064BE859AE59E7BB5E1B8ECE80A2B723931E9EE9BF41290
+// LINT_TAG 7F064BA97895DD8F1CDBB85CB2FC682ACA2CB4A935E339B61552F880B3DFC72
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,7 +6,7 @@
  */
 package com.tiptech.tipqadatamodel.domain;
 
-import java.io.Serializable;
+
 import javax.persistence.Entity;
 
 
@@ -16,7 +16,7 @@ import javax.persistence.Entity;
  * @author Paul
  */
 @Entity
-public class QSavedQuery implements Serializable {
+public class QSavedQuery extends DomainBase {
     private long id;
     private String ownerId;
     private String name;

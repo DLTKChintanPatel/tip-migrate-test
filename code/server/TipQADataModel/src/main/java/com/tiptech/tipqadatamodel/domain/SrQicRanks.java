@@ -1,3 +1,4 @@
+// LINT_TAG EC1BF65283BF812FB3C2A0E8D757F926C72C98817B4012FA769822145F99F398
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,7 +10,7 @@ package com.tiptech.tipqadatamodel.domain;
 import java.math.BigDecimal;
 
 
-public class SrQicRanks implements java.io.Serializable {
+public class SrQicRanks extends DomainBase {
     private String supplierNumber;
     private String qicCode;
     private long qicWeight;

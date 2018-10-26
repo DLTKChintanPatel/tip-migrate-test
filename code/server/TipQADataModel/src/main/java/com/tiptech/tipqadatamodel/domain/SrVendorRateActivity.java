@@ -1,3 +1,4 @@
+// LINT_TAG 9D5C240D4D3C392C94270F69B008E0D9A82B0F27BA363BA21C3341A25DE4ABAB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,7 +10,7 @@ package com.tiptech.tipqadatamodel.domain;
  *
  * @author mob
  */
-public class SrVendorRateActivity implements java.io.Serializable {
+public class SrVendorRateActivity extends DomainBase {
     private String ratingType;
     private String VNumber;
     private String siteCode;
