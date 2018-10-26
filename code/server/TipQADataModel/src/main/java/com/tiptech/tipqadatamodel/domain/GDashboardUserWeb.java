@@ -1,8 +1,9 @@
+// LINT_TAG 7EADD2669269D0F1F89EB8B7AA3A2A1EA320564C779DE3394A7B9A0580522460
 package com.tiptech.tipqadatamodel.domain;
 
-import java.io.Serializable;
 
-public class GDashboardUserWeb implements Serializable {
+
+public class GDashboardUserWeb extends DomainBase {
 
     private long gDBUserWebPk;
 

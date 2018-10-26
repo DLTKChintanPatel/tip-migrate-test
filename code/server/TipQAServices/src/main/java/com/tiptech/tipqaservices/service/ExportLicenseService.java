@@ -1,4 +1,4 @@
-// LINT_TAG 6520A689C240E19754E165855B0A90EA8E6E1174809B829F1686F53FAF78C0D1
+// LINT_TAG 90985F114831B6C7975138A49E7E217F998C937F7EA72E9550636393DF7A8A1F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -15,6 +15,8 @@ import com.tiptech.tipqadatamodel.domain.AcExportLicense;
 import com.tiptech.tipqadatamodel.domain.AcExportLicenseAudit;
 import com.tiptech.tipqadatamodel.domain.AcExportLicenseDetailAudit;
 import com.tiptech.tipqadatamodel.domain.AcIds;
+import com.tiptech.tipqadatamodel.domain.ExportLicensePartInfo;
+import com.tiptech.tipqadatamodel.domain.ExportLicensePartsInfo;
 import com.tiptech.tipqadatamodel.domain.GCountryCode;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.dto.AcExportLicenseDetailDTO;
@@ -111,6 +113,14 @@ public class ExportLicenseService {
         }
         return response;
     }
+    
+    public void checkAllRestricted() {
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());        
+        Map<String, ExportLicensePartInfo> entries = exportLicenseDAO.getAllPartProperties(businessUnits);
+        synchronized(ExportLicensePartsInfo.getInstance()) {
+            ExportLicensePartsInfo.getInstance().setExportLicensePartsInfo(entries);
+        }
+    }
 
     private Boolean checkRestricted(String partNumber, String countryCode) {
         List<String> businessUnits = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());        
@@ -143,7 +153,7 @@ public class ExportLicenseService {
         
         countryCode = StringUtils.trimToEmpty(countryCode); // remove control characters, whitespace & convert null to ""
         
-        if ("".equals(countryCode) || exportLicense.getCountryCodeMap().containsKey(countryCode)) {
+        if (exportLicense.getCountryCodeMap().containsKey(countryCode)) {
             if ("F".equals(gItemMaster.getProprietary())) {//NOPMD
                 restricted = false;
                 hm.put(partNumber, restricted);

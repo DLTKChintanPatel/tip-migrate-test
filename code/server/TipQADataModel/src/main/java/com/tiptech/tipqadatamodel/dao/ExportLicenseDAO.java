@@ -1,4 +1,4 @@
-// LINT_TAG B89BCBFA0508362BF28E6BD2BE3C8B1225F9E93E4C09A53445959C65866FEE89
+// LINT_TAG BF41A6F47CF37A290025BB75110EA9575A4EE39A2D32590B1B9D2D0680CE3EB6
 package com.tiptech.tipqadatamodel.dao;
 
 import static com.tiptech.tipqadatamodel.dao.GApprovalGroupsDAO.logger;
@@ -6,12 +6,15 @@ import com.tiptech.tipqadatamodel.domain.AcExportLicense;
 import com.tiptech.tipqadatamodel.domain.AcExportLicenseAudit;
 import com.tiptech.tipqadatamodel.domain.AcExportLicenseDetail;
 import com.tiptech.tipqadatamodel.domain.AcExportLicenseDetailAudit;
+import com.tiptech.tipqadatamodel.domain.ExportLicensePartInfo;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.util.ArrayList;
 import java.util.Date;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import javax.persistence.criteria.CriteriaBuilder;
 import javax.persistence.criteria.CriteriaQuery;
 import javax.persistence.criteria.Predicate;
@@ -95,6 +98,36 @@ public class ExportLicenseDAO extends BaseDAO {
         } else {
             response.setProprietary("F");
             response.setCountryCode("");
+        }
+        
+        return response;
+    }
+            
+    public Map<String, ExportLicensePartInfo> getAllPartProperties(List<String> businessUnits) {
+        //Build the query string:
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append("SELECT PROPRIETARY, COUNTRY_CODE, PART_NUMBER FROM G_ITEM_MASTER ");
+        sql.append("where BUSINESS_UNIT in :businessUnits ");
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        
+        query.setParameterList("businessUnits", businessUnits);
+
+        List<Object[]> objects  = (List<Object[]>)query.list();
+        Map<String, ExportLicensePartInfo> response = new HashMap<>();
+        if (objects != null) {
+            for (Object[] o : objects) {
+                ExportLicensePartInfo item = new ExportLicensePartInfo();
+                if (o != null) {
+                    item.setProprietary((String) o[0]);
+                    item.setCountryCode((String) o[1]);
+                } else {
+                    item.setProprietary("F");
+                    item.setCountryCode("");
+                }
+                response.put((String) o[2], item );
+            }
         }
         
         return response;

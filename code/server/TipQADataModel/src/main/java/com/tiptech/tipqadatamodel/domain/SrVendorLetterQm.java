@@ -1,6 +1,7 @@
+// LINT_TAG 202CA81861B83184C3B966E895260A6C872C79B126A78302097D94ACBC8E2877
 package com.tiptech.tipqadatamodel.domain;
 
-public class SrVendorLetterQm  implements java.io.Serializable {
+public class SrVendorLetterQm  extends DomainBase {
 
     private String configName;
     private String businessUnit;

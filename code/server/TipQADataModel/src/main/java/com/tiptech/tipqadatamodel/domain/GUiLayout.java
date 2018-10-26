@@ -1,3 +1,4 @@
+// LINT_TAG BCBAF15871AD133F14A6C2BDFDF000BFC094B7A497346090D41090BA324FF677
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -11,7 +12,7 @@ import java.sql.Clob;
  *
  * @author Dhaivat
  */
-public class GUiLayout implements java.io.Serializable{
+public class GUiLayout extends DomainBase{
     
     private String screenName;
     private String typeCode;
