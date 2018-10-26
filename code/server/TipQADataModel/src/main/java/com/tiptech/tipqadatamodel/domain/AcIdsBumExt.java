@@ -1,4 +1,4 @@
-// LINT_TAG 38E252770DFBAA77FBDF1FE34D593224DB1B78900E180413F633ABE691424C98
+// LINT_TAG 23DD14A7685BBC948DA6895733160A42FC73D804AB70B116ED6E09775B9F4722
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,7 +9,7 @@ package com.tiptech.tipqadatamodel.domain;
 import java.util.Objects;
 
 
-public class AcIdsBumExt implements java.io.Serializable {
+public class AcIdsBumExt extends DomainBase {
 
 //    private long acIdsBumExtPk;
     private String loginid;

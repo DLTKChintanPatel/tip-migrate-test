@@ -1,3 +1,4 @@
+// LINT_TAG 3405F17522FFA2C4216038F7726EBF9FBF414A8DFFF95A9A7A60EAA07753269E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,7 +10,7 @@ package com.tiptech.tipqadatamodel.domain;
  *
  * @author mob
  */
-public class GtToolCriticality implements java.io.Serializable {
+public class GtToolCriticality extends DomainBase {
     private long gtToolCriticalityPk;
     private String toolCriticalityCode;
     private String toolCriticalityDesc;

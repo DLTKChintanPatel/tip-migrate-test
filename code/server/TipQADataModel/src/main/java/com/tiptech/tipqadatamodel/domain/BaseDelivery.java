@@ -1,3 +1,4 @@
+// LINT_TAG FD19FDE5082D8037802E0CE309BEF4A5F5D6E1C98F412318BC16598D2D1092E7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -11,7 +12,7 @@ import java.math.BigDecimal;
  *
  * @author mob
  */
-public class BaseDelivery implements java.io.Serializable {
+public class BaseDelivery extends DomainBase {
     
      private String businessUnit;
      private BigDecimal daysEarly;

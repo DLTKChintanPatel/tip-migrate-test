@@ -1,4 +1,4 @@
-// LINT_TAG FB9EE983578DC47477C04E6AAC371272E4A93057166B1CE4AE4ED79E7B969ADB
+// LINT_TAG 1DD826F734EBBE666BB0324733943D1FA336FBD5DA07240590F17AE7CC2F55DB
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcIdSecgrpRel;
@@ -280,12 +280,12 @@ public class BusinessUnitDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sql = new StringBuilder(2048);
         String selectSql = "select BUSINESS_UNIT from G_BUSINESS_UNIT ";
-        String whereSql = "where (R_STATUS = A) ";
+        String whereSql = "where (R_STATUS = 'A') ";
 
         sql.append(selectSql);
         sql.append(whereSql);
         sql.append("  and (BUSINESS_UNIT = :businessUnit) ");
-        sql.append("  and ((PARENT_BU is null) or (PARENT_BU = ) or (PARENT_BU <> BUSINESS_UNIT)) ");
+        sql.append("  and ((PARENT_BU is null) or (PARENT_BU = '') or (PARENT_BU <> BUSINESS_UNIT)) ");
         sql.append("union ");
         sql.append(selectSql);
         sql.append(whereSql);

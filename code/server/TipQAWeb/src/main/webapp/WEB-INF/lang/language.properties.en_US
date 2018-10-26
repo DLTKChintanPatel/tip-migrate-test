@@ -5862,4 +5862,4 @@ DUPLICATE_LOCATION_CODE = Duplicate Location Code Exists
 ENTER_VALID_BIN_LOCATION = Please Enter Valid Bin Location
 PERMISSION = Permission
 LOGINID_REQUIRED = Login Id Required
-COUNTRY_CODE_REQUIRED = Country Code Required
+COUNTRY_CODE_REQUIRED = Country Code RequiredEXPORT_LICENSE_AUDIT_TRAIL = Export License Audit Trail

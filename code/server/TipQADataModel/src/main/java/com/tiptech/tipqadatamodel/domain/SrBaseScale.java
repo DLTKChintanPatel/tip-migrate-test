@@ -1,3 +1,4 @@
+// LINT_TAG D038DF75B87F1E5BBD160125EAF7095F492D16309F7EDE5C0572C98F91A0BCCB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -11,7 +12,7 @@ import java.math.BigDecimal;
  *
  * @author mob
  */
-public class SrBaseScale implements java.io.Serializable {
+public class SrBaseScale extends DomainBase {
     
     private long daysEarlyLate;
     private BigDecimal scaleFactor;

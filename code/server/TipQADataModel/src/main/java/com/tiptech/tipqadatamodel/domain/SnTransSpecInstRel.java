@@ -1,6 +1,7 @@
+// LINT_TAG 23A161446E4DE90F59FCF3969AF6E0F01007F92D8C5A4DD1BB3F9DB40F77AC98
 package com.tiptech.tipqadatamodel.domain;
 
-public class SnTransSpecInstRel implements java.io.Serializable{
+public class SnTransSpecInstRel extends DomainBase{
     private long snTransSpecInstRelPk;
     private long snsn;
     private long snrev;

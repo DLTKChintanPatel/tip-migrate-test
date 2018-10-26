@@ -1,3 +1,4 @@
+// LINT_TAG 6503C99FBCF7A8CA81A50472B7526DCDA6BF72C4FA5960162473134BD9A3E226
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -15,7 +16,7 @@ import java.util.Date;
  *
  * @author Dhaivat
  */
-public class SrQICCodes implements java.io.Serializable{
+public class SrQICCodes extends DomainBase{
     private long qicCodesPk;
     private String qicCode;
     private String qicDesc;

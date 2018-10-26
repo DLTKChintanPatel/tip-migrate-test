@@ -1,7 +1,7 @@
-// LINT_TAG A55FC95E88C37A9EC00C5149B46C0A766F39B59D2B7F1111534EE97F7D236D93
+// LINT_TAG D570EF679C53875DC98FFABCFA7DA974B68E0268BD5E6AEAF8C03B0306517856
 package com.tiptech.tipqadatamodel.domain;
 
-public class GLocToBinLocRel  implements java.io.Serializable {
+public class GLocToBinLocRel  extends DomainBase {
     private long GLocToBinLocRelPk;
     private String locateCode;
     private String binLocationCode;
