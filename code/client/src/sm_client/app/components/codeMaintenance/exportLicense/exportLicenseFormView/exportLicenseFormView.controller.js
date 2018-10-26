@@ -1,4 +1,4 @@
-// LINT_TAG 8E47BB501527364BA53216865F486D5EF6BD87B8791C9A755230759C1C7E220B
+// LINT_TAG 23143E377D13119B7E3B725C7ABBA062B536CFE2D5B6D77579C12606FFE6B685
 'use strict';
 import $log from 'hlog';
 import ExportLicenseController from './../exportLicense.controller';
@@ -20,6 +20,8 @@ class ExportLicenseFormViewController extends ExportLicenseController {
         this.auditExportLicenseGridContainer = "auditExportLicenseGridContainer";
         this.auditLoginIdRelationListGridContainer = "auditLoginIdRelationListGridContainer";
         this.auditCountryCodeRelationListGridContainer = "auditCountryCodeRelationListGridContainer";
+        this.auditUpperPartNumRelListGridContainer = "auditUpperPartNumRelListGridContainer";
+        this.auditLowerPartNumRelListGridContainer = "auditLowerPartNumRelListGridContainer";
         this.auditExportLicenseGridData = [];
         this.auditExportLicenseGridConfig = this.getAuditExportLicenseGridConfig();
         let self = this;
@@ -140,6 +142,11 @@ class ExportLicenseFormViewController extends ExportLicenseController {
         this.auditLoginIdRelationListGridConfig = this.getAuditLoginIdRelationListGridConfigs();
         this.auditCountryCodeRelationList = [];
         this.auditCountryCodeRelationListGridConfig = this.getAuditCountryCodeRelationListGridConfigs();
+        this.auditUpperPartNumRelList = [];
+        this.auditUpperPartNumRelListGridConfig = this.getAuditUpperPartNumRelListGridConfigs();
+        this.auditLowerPartNumRelList = [];
+        this.auditLowerPartNumRelListGridConfig = this.getAuditLowerPartNumRelListGridConfigs();
+        
         if (this.domain.currentSelectedRecord) {
             let params = {
                 "elsn": this.domain.currentSelectedRecord.elsn,
@@ -289,7 +296,9 @@ class ExportLicenseFormViewController extends ExportLicenseController {
                     this.auditExportLicenseRelations = data.data.exportLicenseRelations;
                     this.auditLoginIdRelationListGridData = this.auditExportLicenseRelations ? this.auditExportLicenseRelations.filter(this.getCountryRecordsFromDomain) : [];
                     this.auditCountryCodeRelationList = this.auditExportLicenseRelations ? this.auditExportLicenseRelations.filter(this.getCountryRecordsFromDomain) : [];
-                    
+                    this.auditUpperPartNumRelList = this.auditExportLicenseRelations ? this.auditExportLicenseRelations.filter(this.getUpperPartRecordsFromDomain) : [];
+                    this.auditLowerPartNumRelList = this.auditExportLicenseRelations ? this.auditExportLicenseRelations.filter(this.getLowerPartRecordsFromDomain) : [];
+                    this.auditExportLicenseRelations = data.data.exportLicenseRelations;
                 }
             });
     }
@@ -350,6 +359,117 @@ class ExportLicenseFormViewController extends ExportLicenseController {
 
         return columns;
     }
+
+    //Audit Trail Upper Part Num Rel
+    getAuditUpperPartNumRelListGridConfigs () {
+        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
+        gridConfig.columns = this.getAuditUpperPartNumRelListColumns( this.vari[0] );
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+        gridConfig.height = 300;
+        return gridConfig;
+    }
+
+    
+    getAuditUpperPartNumRelListColumns(lang){
+        let columns = [
+            {
+                alignment: 'center',
+                dataField: 'partNumber',
+                "allowEditing": false,
+                caption: lang.UPPER_PART_NUM ,
+            },
+            {
+                alignment: 'center',
+                dataField: 'partDescription',
+                "allowEditing": false,
+                caption: lang.DESCRIPTION,
+                cssClass: 'readonly'
+            },
+            {
+                alignment: 'center',
+                dataField: 'partType',
+                "allowEditing": false,
+                caption: lang.PART_TYPE,
+                cssClass: 'readonly',
+            },
+            {
+                alignment: 'center',
+                dataField: 'revision',
+                "allowEditing": false,
+                caption: lang.REVISION,
+                cssClass: 'readonly',
+            },
+            {
+                alignment: 'center',
+                dataField: 'dateRevised',
+                "allowEditing": false,
+                caption: lang.DATE_REVISION,
+                dataType: 'date',
+                cssClass: 'readonly',
+            },
+            {
+                alignment: 'center',
+                dataField: 'whoModified',
+                "allowEditing": false,
+                caption: lang.REVISED_BY,
+                cssClass: 'readonly',
+            }
+        ];
+        return columns;
+    }
+
+        //Audit Trail Upper Part Num Rel
+        getAuditLowerPartNumRelListGridConfigs () {
+            let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
+            gridConfig.columns = this.getAuditLowerPartNumRelListColumns( this.vari[0] );
+            gridConfig.columnAutoWidth = true;
+            gridConfig.wordWrapEnabled = true;
+            gridConfig.height = 300;
+            return gridConfig;
+        }
+    
+        
+        getAuditLowerPartNumRelListColumns(lang){
+            let columns = [
+                {
+                    alignment: 'center',
+                    dataField: 'partNumber',
+                    "allowEditing": false,
+                    caption: lang.LOWER_PART_NUM,
+                },
+                {
+                    alignment: 'center',
+                    dataField: 'partDescription',
+                    "allowEditing": false,
+                    caption: lang.DESCRIPTION,
+                    cssClass: 'readonly'
+                },
+                {
+                    alignment: 'center',
+                    dataField: 'revision',
+                    "allowEditing": false,
+                    caption: lang.REVISION,
+                    cssClass: 'readonly',
+                },
+                {
+                    alignment: 'center',
+                    dataField: 'dateRevised',
+                    "allowEditing": false,
+                    caption: lang.DATE_REVISION,
+                    dataType: 'date',
+                    cssClass: 'readonly',
+                },
+                {
+                    alignment: 'center',
+                    dataField: 'whoModified',
+                    "allowEditing": false,
+                    caption: lang.REVISED_BY,
+                    cssClass: 'readonly',
+                }
+            ];
+            return columns;
+        }
 
     //Audit Trail Country Code Relation
     getAuditCountryCodeRelationListGridConfigs () {

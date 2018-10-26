@@ -1,4 +1,4 @@
-// LINT_TAG F77916DEB892DD8C86AC7B623D7A1FC72D600A154689AF84FBA2C67B7994E6FE
+// LINT_TAG 9E903F7FFB88DF68C4621C17A58C8B5EA95DF1A75B558D423C179077A5075B78
 'use strict';
 import $log from 'hlog';
 import ExportLicenseController from './../exportLicense.controller';
@@ -85,7 +85,7 @@ class ExportLicenseLoginIdRelController extends ExportLicenseController {
     }
 
     getLoginIdExportRelData(){
-        this.loginIdRelationList = this.domain.exportLicenseRelations ? this.domain.exportLicenseRelations.filter(this.getCountryRecordsFromDomain) : [];
+        this.loginIdRelationList = this.domain.exportLicenseRelations ? this.domain.exportLicenseRelations.filter(this.getLoginRecordsFromDomain) : [];
         this.orignalGridData = [];
         this.orignalGridData = angular.copy(this.loginIdRelationList);
     }

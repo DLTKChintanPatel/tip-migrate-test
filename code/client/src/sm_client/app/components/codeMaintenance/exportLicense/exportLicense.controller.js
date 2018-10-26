@@ -1,4 +1,4 @@
-// LINT_TAG 38821FDE63B8109907E5BE67266C95F0D188464099351A47E8B025D7266448D0
+// LINT_TAG 17CD828C363E21A7416321CC0DAD09F045EBA4A48D23A57028EA5FCDD0B5FCC2
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../components.controller';
@@ -115,13 +115,22 @@ class ExportLicenseController extends ComponentController {
         this.scope.$broadcast('CANCEL_DATA');
     }
 
-    getCountryRecordsFromDomain(element){
+    getLoginRecordsFromDomain(element){
         return element.recordType == "L";
     }
 
     getCountryRecordsFromDomain(element){
         return element.recordType == "C";
     }
+
+    getUpperPartRecordsFromDomain(element){
+        return element.recordType == "U";
+    }
+
+    getLowerPartRecordsFromDomain(element){
+        return element.recordType == "P";
+    }
+
 
     prevRecord() {
         if (this.domain.exportLicenseListGridData && this.domain.exportLicenseListGridData.length > 1 && this.domain.currentRecordIndex > 0) {

@@ -179,6 +179,19 @@
                 </div>
                 <div id="auditTrailPartNumRel" class="tabcontent" style="display: none;">
                     <div class="row">
+                        <div class="col-sm-12" style="height: 300px">
+                            <tipgrid gridcontainer="vm.auditUpperPartNumRelListGridContainer" gridconfig="vm.auditUpperPartNumRelListGridConfig"
+                                results="vm.auditUpperPartNumRelList" pagescope="vm">
+                            </tipgrid>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-12" style="height: 300px">
+                            <tipgrid gridcontainer="vm.auditLowerPartNumRelListGridContainer" gridconfig="vm.auditLowerPartNumRelListGridConfig"
+                                results="vm.auditLowerPartNumRelList" pagescope="vm">
+                            </tipgrid>
+                        </div>
+                    </div>
                 </div>
                 <div id="auditTrailLoginIdRel" class="tabcontent" style="display: none;">
                     <div class="row">
@@ -202,7 +215,7 @@
                     </div>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-sm btn-primary" ng-click="vm.warningClickOk()">{{vm.vari[0].OK}}</button>
+                    <button type="button" class="btn btn-sm btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}">{{vm.vari[0].OK}}</button>
                 </div>
             </div>
         </div>
