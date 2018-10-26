@@ -99,3 +99,126 @@
         </div>
     </div>
 </div>
+
+
+<!-- Audit Trail model -->
+<div class="modal" id="auditTrailExportLicense" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px; width:70%;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">{{vm.vari[0].EXPORT_LICENSE_AUDIT_TRAIL}}</h5>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-md-3 col-sm-12">
+                        <label>{{ vm.vari[0].EXPORT_LICENSE}}</label>
+                        <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.exportLicense"
+                            readonly>
+                    </div>
+                    <div class="col-md-3 col-sm-12">
+                        <label>{{ vm.vari[0].REVISION}}</label>
+                        <input type="text" class="form-control" ng-model="vm.currentSelecteAuditExportLicenseRecord.revision"
+                            readonly>
+                    </div>
+                    <div class="col-md-5 col-sm-12 pull-right">
+                        <button class="btn" title="Beginning" ng-disabled="!vm.allowPrev()" ng-click="vm.firstRecord()"><i
+                                class="glyphicon glyphicon-step-backward noMargin"></i></button>
+                        <button class="btn" title="Back" ng-disabled="!vm.allowPrev()" ng-click="vm.prevRecord()"><i
+                                class="glyphicon glyphicon-backward noMargin"></i></button>
+                        <button class="btn" title="Forward" ng-disabled="!vm.allowNext()" ng-click="vm.nextRecord()"><i
+                                class="glyphicon glyphicon-forward noMargin"></i></button>
+                        <button class="btn" title="End" ng-disabled="!vm.allowNext()" ng-click="vm.lastRecord()"><i
+                                class="glyphicon glyphicon-step-forward noMargin"></i></button>
+                    </div>
+                </div>
+                <ul class="nav nav-tabs" role="tablist">
+                    <li id="exportLicenseTab" role="presentation" class="tablinks active" onclick="openTab(event, 'auditExportLicense')">
+                        <a id="mtffresult" ng-attr-title="{{vm.vari[0].EXPORT_LICENSE}}" class="inner_tab wrap-lablel "
+                            aria-controls="">
+                            {{vm.vari[0].EXPORT_LICENSE}}
+                        </a>
+                    </li>
+                    <li id="partNumberRelTab" role="presentation" class="tablinks" onclick="openTab(event, 'auditTrailPartNumRel')">
+                        <a id="mtffopnote" ng-attr-title="{{vm.vari[0].PART_NUMBER_RELATION}}" class="inner_tab wrap-lablel "
+                            aria-controls="">
+                            {{vm.vari[0].PART_NUMBER_RELATION}}
+                        </a>
+                    </li>
+                    <li id="loginIdRelTab" role="presentation" class="tablinks" onclick="openTab(event, 'auditTrailLoginIdRel')">
+                        <a id="mtffrtraceability" ng-attr-title="{{vm.vari[0].LOGIN_ID_RELATION}}" ng-click="vm.refreshTcGrid()"
+                            class="inner_tab wrap-lablel " aria-controls="">
+                            {{vm.vari[0].LOGIN_ID_RELATION}}
+                        </a>
+                    </li>
+                    <li id="countryCodeRelTab" role="presentation" class="tablinks" onclick="openTab(event, 'auditTrailCountryCodeRel')">
+                        <a id="mtffquery" ng-attr-title="{{vm.vari[0].COUNTRY_CODE_REL}}" class="inner_tab wrap-lablel "
+                            aria-controls="">
+                            {{vm.vari[0].COUNTRY_CODE_REL}}
+                        </a>
+                    </li>
+                </ul>
+                <div id="auditExportLicense" class="tabcontent" style="display: none;">
+                    <div class="row">
+                        <div class="col-sm-12" style="height: 300px">
+                            <tipgrid gridcontainer="vm.auditExportLicenseGridContainer" gridconfig="vm.auditExportLicenseGridConfig"
+                                results="vm.auditExportLicenseGridData" pagescope="vm">
+                            </tipgrid>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-12" id="resultInstructionsContainer">
+                            <textarea ng-model="vm.currentSelecteAuditMemoText" class="form-control textarea-smaller"
+                                rows="3" readonly></textarea>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <attachmentbar settings="vm.auditExportLicenseAttachSettings"></attachmentbar>
+                        </div>
+                    </div>
+                </div>
+                <div id="auditTrailPartNumRel" class="tabcontent" style="display: none;">
+                    <div class="row">
+                </div>
+                <div id="auditTrailLoginIdRel" class="tabcontent" style="display: none;">
+                    <div class="row">
+                        <div class="col-sm-12" style="height: 300px">
+                            <tipgrid gridcontainer="vm.auditLoginIdRelationListGridContainer" gridconfig="vm.auditLoginIdRelationListGridConfig"
+                                results="vm.auditLoginIdRelationListGridData">
+                            </tipgrid>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="auditTrailCountryCodeRel" class="tabcontent" style="display: block;">
+                    <div class="col-xs-12 col-sm-12 col-md-12">
+                        <div class="row">
+                            <div class="col-sm-12" style="height: 300px">
+                                <tipgrid gridcontainer="vm.auditCountryCodeRelationListGridContainer" gridconfig="vm.auditCountryCodeRelationListGridConfig"
+                                    results="vm.auditCountryCodeRelationList" pagescope="vm">
+                                </tipgrid>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-sm btn-primary" ng-click="vm.warningClickOk()">{{vm.vari[0].OK}}</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Warning Modal -->
+<div class="modal3" id="warningModalParent" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-body">
+                <span>{{ vm.warningMessage }}</span>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-sm btn-primary" ng-click="vm.warningClickOk()">{{vm.vari[0].OK}}</button>
+            </div>
+        </div>
+    </div>
+</div>

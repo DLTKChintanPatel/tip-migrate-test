@@ -1,4 +1,4 @@
-// LINT_TAG 1E0CB8B54930A0347049CBF9EADE3B4CF7751B345C489E13B5763730A7E82C10
+// LINT_TAG E85ADBBF299F725BD29B15AD2B5A268B327CED6E82DDF25468A7B3AE59E69AFE
 'use strict';
 import $log from 'hlog';
 import ExportLicenseController from './../exportLicense.controller';
@@ -89,10 +89,6 @@ class ExportLicenseCountryCodeRelController extends ExportLicenseController {
         this.countryCodeRelationList = this.domain.exportLicenseRelations ? this.domain.exportLicenseRelations.filter(this.getCountryRecordsFromDomain) : [];
         this.orignalGridData = [];
         this.orignalGridData = angular.copy(this.countryCodeRelationList);
-    }
-
-    getCountryRecordsFromDomain(element){
-        return element.recordType == "C";
     }
 
     countryCodeExportRelGetGridConfig(self){

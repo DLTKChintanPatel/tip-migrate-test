@@ -1,4 +1,4 @@
-// LINT_TAG 4365C0055376AF02FDB414233D203899A17CE20BF9AC277F866F4EC2B6B1412E
+// LINT_TAG 38821FDE63B8109907E5BE67266C95F0D188464099351A47E8B025D7266448D0
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../components.controller';
@@ -113,6 +113,14 @@ class ExportLicenseController extends ComponentController {
         this.domain.currentSelectedRecord.isCommentUpdating = false;
         this.domain.recordEdited = false;
         this.scope.$broadcast('CANCEL_DATA');
+    }
+
+    getCountryRecordsFromDomain(element){
+        return element.recordType == "L";
+    }
+
+    getCountryRecordsFromDomain(element){
+        return element.recordType == "C";
     }
 
     prevRecord() {

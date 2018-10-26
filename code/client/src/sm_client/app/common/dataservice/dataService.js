@@ -1,4 +1,4 @@
-// LINT_TAG 5478CA16A332961654D9C91D72134B23535061D6EBCC40A0BA7E60CA295994E4
+// LINT_TAG 1E7B5C7409349DD21F30806A7B207E0EC9F4EEC0AD3F7980F56451AFB8B9AFAF
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4391,6 +4391,10 @@ class DataService {
 
     saveUpdateLocationCodeBinLocation(params){
         return this.doPut('cm/locCodeBinRelUpdate', params);
+    }
+
+    getExportLicenseAuditTrailData(params){
+        return this.doPut('exportLicense/auditTrailList', params);
     }
 
     static factory ( $q, $http, restService ) {
