@@ -1,9 +1,9 @@
-// LINT_TAG 399987E9928492883F1043383EAE80B35B8ED3E82778AB9B418D6482E055BE22
+// LINT_TAG A3B32B92F7F6975D530B08861FAD9B3F6B0DE68B0610D22C8B8A66464E20EBA3
 'use strict';
 import $log from 'hlog';
 import StandardClosureController from '../standardClosure.controller'
 import GridController from './../../../grid/grid.controller';
-import { getGridInstance } from './../../../grid/grid.controller';
+import { getGridInstance, gridDoubleClick } from './../../../grid/grid.controller';
 
 class StandardClosureListController extends StandardClosureController {
     constructor(standardClosureListService, dataService, $state, standardclosuredomain, $stateParams, $q, $scope, $location, $timeout, standardclosureservice) {
@@ -71,7 +71,12 @@ class StandardClosureListController extends StandardClosureController {
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            self.navToFormViewTab(); 
+            if (gridDoubleClick(e)) {
+                self.navToFormViewTab(); 
+            } else {
+                self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(e.data);
+                self.domain.currentSelectedRecord = e.data;
+            }
         };
         return gridConfig;
     }
