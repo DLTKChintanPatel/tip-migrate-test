@@ -1,8 +1,9 @@
+// LINT_TAG 49D8E3B69914E188B70FF8F8DD504B2958E5E955415B32286A409EF3938F84B4
 'use strict';
 import $log from 'hlog';
 import ComplaintCodeController from '../complaintCode.controller'
 import GridController from './../../../grid/grid.controller';
-import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig } from './../../../grid/grid.controller';
+import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig, gridDoubleClick } from './../../../grid/grid.controller';
 
 class ComplaintCodeListController extends ComplaintCodeController {
     constructor(complaintCodeListService, dataService, $state, complaintcodedomain, $stateParams, $q, $scope, $location, $timeout, complaintcodeservice) {
@@ -70,7 +71,12 @@ class ComplaintCodeListController extends ComplaintCodeController {
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            self.navToFormViewTab(); 
+            if (gridDoubleClick(e)) {
+                self.navToFormViewTab(); 
+            } else {
+                self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(e.data);
+                self.domain.currentSelectedRecord = e.data;
+            }
         };
         return gridConfig;
     }

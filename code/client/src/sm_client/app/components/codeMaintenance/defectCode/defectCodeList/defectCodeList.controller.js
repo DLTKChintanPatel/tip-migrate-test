@@ -1,9 +1,9 @@
-// LINT_TAG D1B780F10EFDA9B30824F74C029962A3FEC5BC1DC7E230BB3B9AE0CB1C005827
+// LINT_TAG A7B9652A694805AA24835D7F75BEADB5E2F4A9D8CF64DE01CA99B1A7ED8BA813
 'use strict';
 import $log from 'hlog';
 import DefectCodeController from '../defectCode.controller'
 import GridController from './../../../grid/grid.controller';
-import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig } from './../../../grid/grid.controller';
+import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig, gridDoubleClick } from './../../../grid/grid.controller';
 
 class DefectCodeListController extends DefectCodeController {
     constructor(defectCodeListService, dataService, $state, defectcodedomain, $stateParams, $q, $scope, $location, $timeout, defectcodeservice) {
@@ -71,7 +71,12 @@ class DefectCodeListController extends DefectCodeController {
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            self.navToFormViewTab(); 
+            if (gridDoubleClick(e)) {
+                self.navToFormViewTab(); 
+            } else {
+                self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(e.data);
+                self.domain.currentSelectedRecord = e.data;
+            }
         };
         return gridConfig;
     }
