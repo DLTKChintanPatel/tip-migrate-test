@@ -1,4 +1,4 @@
-// LINT_TAG 926559B91CCA73ED74618A611DC5BED550EA883A6A8CFDF2B87AF794D35951B3
+// LINT_TAG CAC3DFF5111CA7DE0017F309AB127CF8B4DB06E3D34E2D1B549091B032C366C9
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -607,9 +607,14 @@ class NcTaskPlanController extends NonconformanceController {
         for ( let i = 0;i < this.ncTaskPlanGridData.length;i++ ) {
             if ( this.ncTaskPlanGridData[i].taskComplete == true || this.ncTaskPlanGridData[i].taskComplete == 'T' ) {
                 this.ncTaskPlanGridData[i].taskComplete = 'T';
+                this.ncTaskPlanGridData[i].isTaskCompleting = true;
             } else {
                 this.ncTaskPlanGridData[i].taskComplete = 'F';
                 this.ncTaskPlanGridData[i].dateCompleted = null;
+                this.ncTaskPlanGridData[i].isTaskCompleting = false;
+                if ( this.ncTaskPlanGridData[i].dateCompleted ) {
+                    this.ncTaskPlanGridData[i].isTaskReopening = true;
+                }
             }
             if ( this.ncTaskPlanGridData[i].inspectComplete == true || this.ncTaskPlanGridData[i].inspectComplete == 'T' ) {
                 this.ncTaskPlanGridData[i].inspectComplete = 'T';
@@ -617,6 +622,7 @@ class NcTaskPlanController extends NonconformanceController {
                 this.ncTaskPlanGridData[i].inspectComplete = 'F';
                 this.ncTaskPlanGridData[i].dateInspected = null;
             }
+            
             if ( !continueWithoutResultComment && ( this.isNulllOrEmpty( this.ncTaskPlanGridData[i].resultMtsn ) && this.isNulllOrEmpty( this.ncTaskPlanGridData[i].resultsText ) ) && this.ncType.mustEnterTaskResults != "N" ) {
                 if ( ( this.ncTaskPlanGridData[i].inspectComplete == true || this.ncTaskPlanGridData[i].inspectComplete == 'T' ) || ( this.ncTaskPlanGridData[i].taskComplete == true || this.ncTaskPlanGridData[i].taskComplete == 'T' ) ) {
                     if ( this.ncType.mustEnterTaskResults == "M" && !continueWithoutResultComment ) {

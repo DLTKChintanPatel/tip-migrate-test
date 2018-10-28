@@ -1,4 +1,4 @@
-// LINT_TAG 522180B2E0E43CA044764A94D745A110CC322BF7AB00BA9A555743F56D95D731
+// LINT_TAG 2CBE6DE34527CBCB0569316E6808CF87A8D2B0846F3B809F8063F547115E0CB2
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1721,6 +1721,7 @@ class NonconformanceController extends ComponentController {
                 this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                 angular.element('#warningMessNc').modal('show');
             } else {
+                this.scope.$broadcast( 'NC_MODIFY_KEY_DATA_UPDATED' );
                 angular.element('#modifyKeyDataModal').modal('hide');
             }
         });

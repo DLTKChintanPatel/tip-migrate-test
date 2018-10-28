@@ -1,4 +1,4 @@
-// LINT_TAG 843116D8DADAAAEF4FE459355E9A0573359FB5F3AC2D38E3A3507D14CE107C82
+// LINT_TAG 17CD828C363E21A7416321CC0DAD09F045EBA4A48D23A57028EA5FCDD0B5FCC2
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../components.controller';
@@ -6,8 +6,8 @@ import GridController from './../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, gridDoubleClick } from './../../grid/grid.controller';
 
 class ExportLicenseController extends ComponentController {
-    constructor ( name, dataService, exportlicensedomain, exportlicenseservice, $state, $stateParams, $q, $scope, $timeout ) {
-        super( name, dataService, $state, $q, $scope );
+    constructor(name, dataService, exportlicensedomain, exportlicenseservice, $state, $stateParams, $q, $scope, $timeout) {
+        super(name, dataService, $state, $q, $scope);
         this.domain = exportlicensedomain;
         this.Scope = $scope.vm;
         this.scope = $scope;
@@ -18,10 +18,10 @@ class ExportLicenseController extends ComponentController {
         this.exportLicenseService = exportlicenseservice;
         this.vari = this.dataService.returnLanguage();
 
-        if ( !this.vari ) {
-            this.initLanguage( $timeout );
+        if (!this.vari) {
+            this.initLanguage($timeout);
         }
-        
+
         let self = this;
         $scope.$on('UPDATE_LANG', function (event, arg) {
             self.vari = self.dataService.returnLanguage();
@@ -30,7 +30,7 @@ class ExportLicenseController extends ComponentController {
             $log.info("ExportLicenseController tip:logout");
             this.removeOrAddListeners(false);
             var doLogout = this.cleanup("tip:logout");
-            if ( angular.isUndefined(doLogout) ) {
+            if (angular.isUndefined(doLogout)) {
                 doLogout = true;
             }
             if (doLogout) {
@@ -42,9 +42,144 @@ class ExportLicenseController extends ComponentController {
 
     }
 
-    // navToListTab(){
-    //     this.$state.go('app.exportlicense.exportlicenselist');
-    // }
+    loadExportLicenseData(onClick) {
+        $log.info('loadExportLicenseData');
+        let params = {
+            elsn: this.domain.currentSelectedRecord.elsn,
+            businessUnit: this.domain.currentSelectedRecord.businessUnit
+        };
+        this.dataService.getExportLicenseData(params)
+            .then(data => {
+                $log.info('getExportLicenseData: ', data);
+                if (data.data.message) {
+                    this.warningMessage = data.data.message;
+                    angular.element('#elWarningModal').modal('show');
+                } else {
+                    this.domain.exportLicenseRelations = data.data.exportLicenseRelations;
+                    this.domain.orignialExportLicenseRelations = angular.copy(this.domain.exportLicenseRelations);
+                    if(onClick){
+                        this.navToFormViewTab();
+                    } else {
+                        this.scope.$broadcast('EXPORT_LICENSE_CHANGED');
+                    }
+                }
+            });
+    }
+
+    createNewRecord() {
+        this.domain.createRecord();
+        this.navToFormViewTab();
+        this.scope.$broadcast('CREATE_EXPORT_LICENSE_DATA');
+    }
+
+    saveData() {
+        let params = {
+            "exportLicenseRecord": this.domain.currentSelectedRecord,
+            "exportLicenseRelations": this.domain.exportLicenseRelations,
+            "loginId": this.userData.loginId,
+            "isNew": this.domain.currentSelectedRecord.acExportLicensePk == 0 ? true : false,
+            "isDeleting": this.isDeleting,
+            "isCommentUpdating": this.domain.currentSelectedRecord.isCommentUpdating,
+            "commentText": this.domain.currentSelectedRecord.memoText
+        }
+
+        this.dataService.saveUpdateExportLicenseData(params)
+            .then(data => {
+                $log.info('saveUpdateExportLicenseData: ', data);
+                if (data.data.message) {
+                    if (data.data.message == "RECORD_NOT_FOUND") {
+                        this.warningMessage = this.vari[0].RECORD_NOT_FOUND;
+                        angular.element('#elWarningModal').modal('show');
+                    } else {
+                        this.warningMessage = data.data.message;
+                        angular.element('#elWarningModal').modal('show');
+                    }
+                } else {
+                    this.domain.currentSelectedRecord = data.data.exportLicenseRecord;
+                    this.domain.exportLicenseRelations = data.data.exportLicenseRelations;
+                    this.isDeleting = false;
+                    this.domain.currentSelectedRecord.isCommentUpdating = false;
+                }
+            });
+
+    }
+
+    deleteRecord() {
+        this.isDeleting = true;
+        this.saveData();
+    }
+
+    cancelData() {
+        this.domain.currentSelectedRecord.isCommentUpdating = false;
+        this.domain.recordEdited = false;
+        this.scope.$broadcast('CANCEL_DATA');
+    }
+
+    getLoginRecordsFromDomain(element){
+        return element.recordType == "L";
+    }
+
+    getCountryRecordsFromDomain(element){
+        return element.recordType == "C";
+    }
+
+    getUpperPartRecordsFromDomain(element){
+        return element.recordType == "U";
+    }
+
+    getLowerPartRecordsFromDomain(element){
+        return element.recordType == "P";
+    }
+
+
+    prevRecord() {
+        if (this.domain.exportLicenseListGridData && this.domain.exportLicenseListGridData.length > 1 && this.domain.currentRecordIndex > 0) {
+            this.domain.currentRecordIndex--;
+            this.domain.currentSelectedRecord = this.domain.exportLicenseListGridData[this.domain.currentRecordIndex];
+            this.loadExportLicenseData(false);
+        }
+    }
+
+    nextRecord() {
+        if (this.domain.exportLicenseListGridData && this.domain.exportLicenseListGridData.length > 1 && this.domain.currentRecordIndex < this.domain.exportLicenseListGridData.length - 1) {
+            this.domain.currentRecordIndex++;
+            this.domain.currentSelectedRecord = this.domain.exportLicenseListGridData[this.domain.currentRecordIndex];
+            this.loadExportLicenseData(false);
+        }
+    }
+
+    firstRecord() {
+        if (this.domain.exportLicenseListGridData && this.domain.exportLicenseListGridData.length > 1) {
+            this.domain.currentRecordIndex = 0;
+            this.domain.currentSelectedRecord = this.domain.exportLicenseListGridData[this.domain.currentRecordIndex];
+            this.loadExportLicenseData(false);
+        }
+    }
+
+    lastRecord() {
+        if (this.domain.exportLicenseListGridData && this.domain.exportLicenseListGridData.length > 1) {
+            this.domain.currentRecordIndex = this.domain.exportLicenseListGridData.length - 1;
+            this.domain.currentSelectedRecord = this.domain.exportLicenseListGridData[this.domain.currentRecordIndex];
+            this.loadExportLicenseData(false);
+        }
+    }
+
+    allowPrev() {
+        return (this.domain.exportLicenseListGridData && this.domain.saveDataDisable && this.domain.currentRecordIndex > 0) ? true : false;
+    }
+
+    allowNext() {
+        return (this.domain.exportLicenseListGridData && this.domain.saveDataDisable && this.domain.currentRecordIndex < (this.domain.exportLicenseListGridData.length - 1)) ? true : false;
+    }
+
+
+    navToListTab() {
+        this.$state.go('app.exportlicense.exportlicensegridview');
+    }
+
+    navToFormViewTab() {
+        this.$state.go('app.exportlicense.exportlicenseformview');
+    }
 
 }
 

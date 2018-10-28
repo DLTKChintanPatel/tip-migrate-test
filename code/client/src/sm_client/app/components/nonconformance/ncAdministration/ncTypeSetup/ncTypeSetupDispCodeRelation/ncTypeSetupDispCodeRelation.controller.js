@@ -1,4 +1,4 @@
-// LINT_TAG 7288045ACF83B8778DF239F9F265F4F5C92424534199C2ACB74D8C4C16069B01
+// LINT_TAG F25F067C8316C478CE75C5499B8376AF6DBBE4801F2FAEE474E20A347A780C10
 'use strict';
 import $log from 'hlog';
 import ncTypeSetupController from '../ncTypeSetup.controller';
@@ -18,8 +18,8 @@ class ncTypeSetupDispCodeRelationController extends ncTypeSetupController {
         this.vari = this.dataService.returnLanguage();
         this.$compile = $compile;
 
-        this.ncTypeDispCodeRelationListGridContainer = this.enums.DEFECT_CODE_NC_TYPE_LIST_GRID_CONTAINER;
-        this.ncTypeDispCodeRelationListGenericName = this.enums.DEFECT_CODE_NC_TYPE_LIST_GRID_GENERIC_NAME;
+        this.ncTypeDispCodeRelationListGridContainer = this.enums.DISP_CODE_NC_TYPE_LIST_GRID_CONTAINER;
+        this.ncTypeDispCodeRelationListGenericName = this.enums.DISP_CODE_NC_TYPE_LIST_GRID_GENERIC_NAME;
         this.ncTypeDispCodeRelationList = [];
         this.ncTypeDispCodeRelationListGridConfig = null;
         this.selectedRelationIndex = 0;

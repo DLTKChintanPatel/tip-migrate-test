@@ -1,4 +1,4 @@
-// LINT_TAG FDAE0F332BA730593F6044AC36F1A2CD8C8D3CF910454F11BB50446A2188846D
+// LINT_TAG 6B1428D26A325B5E0353CD8449D64B6B3F67C7DA876DBCC71CA8418888B86F4C
 'use strict';
 import template from './locationCodeQuery.html!text';
 import controller from './locationCodeQuery.controller';

@@ -1,4 +1,4 @@
-// LINT_TAG 75E83AA95AAA85224761086666A9F4E76665AF867D50D32C887CBFCF94B2F680
+// LINT_TAG 50C39625E1ADFA5765B0D322AFDA938118CD4A3CCA935F746E5E678C9AE1B30
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -10,7 +10,7 @@ import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress';
 import exportLicenseService from './exportLicense.svc';
 import exportLicenseQuery from './exportLicenseQuery/exportLicenseQuery';
-import exportLicenseList from './exportLicenseList/exportLicenseList';
+import exportLicenseGridView from './exportLicenseGridView/exportLicenseGridView';
 import exportLicenseFormView from './exportLicenseFormView/exportLicenseFormView';
 import exportLicensePartNumberRel from './exportLicensePartNumberRel/exportLicensePartNumberRel';
 import exportLicenseLoginIdRel from './exportLicenseLoginIdRel/exportLicenseLoginIdRel';
@@ -23,7 +23,7 @@ let exportLicense = angular.module('app.exportlicense', [
     'ui.router',
     'ui.bootstrap',
     exportLicenseQuery.name,
-    exportLicenseList.name,
+    exportLicenseGridView.name,
     exportLicenseFormView.name,
     exportLicensePartNumberRel.name,
     exportLicenseLoginIdRel.name,

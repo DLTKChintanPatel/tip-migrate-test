@@ -1,4 +1,4 @@
-// LINT_TAG 31CF0AE9F74C68DBE35F3083FD149B16431E6B2F0E538C75DD0EED6940790488
+// LINT_TAG A7E398C10E1736CCEACC501C4D604575E593FB7A1D7F7D1968552D65ACFC80A2
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -134,6 +134,10 @@ class ncDispositionController extends NonconformanceController {
         $scope.$on( 'NC_RECORD_PROCESS', () => {
             this.saveCustomElementsData(this.ncLineItem.ncLetter, this.ncLineItem.lineNumber);
             this.process();
+        } );
+
+        $scope.$on( 'NC_MODIFY_KEY_DATA_UPDATED', () => {
+            this.getAllocatedBasedOnLetter();
         } );
 
         var displayAdminPane = false;
