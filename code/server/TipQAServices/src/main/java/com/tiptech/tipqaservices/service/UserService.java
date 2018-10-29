@@ -1,4 +1,4 @@
-// LINT_TAG D8F01882A5F67E4C17AE4F5205D584E41F711C76399AD7B67DD26971FF5FC0F
+// LINT_TAG 8D29DB1C6B28FA35AF17D79BED0CCD564D8206A9783E46004B1BFFB586AA7AF7
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -120,9 +120,6 @@ public class UserService {
     
     @Autowired
     private ExportLicenseDAO exportLicenseDAO;
-    
-    @Autowired
-    private ExportLicenseService exportLicenseService;
     
     @Autowired
     private OperationDAO operationDAO;
@@ -503,7 +500,7 @@ public class UserService {
             }
         }
         
-        exportLicenseService.checkAllRestricted();
+//        exportLicenseService.checkAllRestricted();
                  
         return userLoginResponseDTO;
     }

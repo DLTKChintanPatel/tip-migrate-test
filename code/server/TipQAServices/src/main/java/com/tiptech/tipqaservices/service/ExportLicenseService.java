@@ -1,4 +1,4 @@
-// LINT_TAG 2048E8A48DC6B3D76876459DE0A774E54A917F665CBF527FEFA63F4CE6E51C99
+// LINT_TAG 8B43806EB6C9ECF13B46989CD06B3E9CD33B9C658F5607E69D230492677D9795
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -14,8 +14,6 @@ import com.tiptech.tipqadatamodel.dao.UserDAO;
 import com.tiptech.tipqadatamodel.domain.AcExportLicense;
 import com.tiptech.tipqadatamodel.domain.AcExportLicenseAudit;
 import com.tiptech.tipqadatamodel.domain.AcIds;
-import com.tiptech.tipqadatamodel.domain.ExportLicensePartInfo;
-import com.tiptech.tipqadatamodel.domain.ExportLicensePartsInfo;
 import com.tiptech.tipqadatamodel.domain.GCountryCode;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.dto.AcExportLicenseDetailDTO;
@@ -112,13 +110,13 @@ public class ExportLicenseService {
         return response;
     }
     
-    public void checkAllRestricted() {
-        List<String> businessUnits = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());        
-        Map<String, ExportLicensePartInfo> entries = exportLicenseDAO.getAllPartProperties(businessUnits, exportLicense.getActivateExportControl());
-        synchronized(ExportLicensePartsInfo.getInstance()) {
-            ExportLicensePartsInfo.getInstance().setExportLicensePartsInfo(entries);
-        }
-    }
+//    public void checkAllRestricted() {
+//        List<String> businessUnits = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());        
+//        Map<String, ExportLicensePartInfo> entries = exportLicenseDAO.getAllPartProperties(businessUnits);
+//        synchronized(ExportLicensePartsInfo.getInstance()) {
+//            ExportLicensePartsInfo.getInstance().setExportLicensePartsInfo(entries);
+//        }
+//    }
 
     private Boolean checkRestricted(String partNumber, String countryCode) {
         List<String> businessUnits = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());        
