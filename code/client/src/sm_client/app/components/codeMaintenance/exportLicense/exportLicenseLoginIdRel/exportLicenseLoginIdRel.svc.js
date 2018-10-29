@@ -1,4 +1,4 @@
-// LINT_TAG 6713A953FDBB8AE5AE33655A20DFBB1060D229EFC1A08C89A5FEFAE0E6907C72
+// LINT_TAG E75995A634822B9B19BEE55C687C001BDB8D2042B5D148112D03235C0583805B
 'use strict';
 
 class exportLicenseLoginIdRelService {
@@ -13,12 +13,12 @@ class exportLicenseLoginIdRelService {
                 dataField: 'loginid',
                 caption: lang.LOGIN_ID,
                 allowEditing: false,
-                validationRules: [
-                    {
-                        type: "required",
-                        message: lang.LOGINID_REQUIRED
-                    }
-                ]
+                // validationRules: [
+                //     {
+                //         type: "required",
+                //         message: lang.LOGINID_REQUIRED
+                //     }
+                // ]
             },
             {
                 alignment: 'center',

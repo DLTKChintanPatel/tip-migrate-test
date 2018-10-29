@@ -1,4 +1,4 @@
-// LINT_TAG FFF2D3FB048C3DFCEFA1028152B9637DAB7EDAED4AECF844F6A55373C348F762
+// LINT_TAG 21F7FDCAA1593816E8DDA4A53E7819AD8964C87FEFC6AA02C732366C7755210B
 'use strict';
 import $log from 'hlog';
 import ExportLicenseController from './../exportLicense.controller';
@@ -29,6 +29,13 @@ class ExportLicenseLoginIdRelController extends ExportLicenseController {
         });
 
         $scope.$on( 'CANCEL_DATA', function ( event, arg ) {
+            self.initData();
+            self.domain.exportLicenseRelations = angular.copy(self.domain.orignialExportLicenseRelations);
+            getGridInstance(self.loginIdRelationListGridContainer).cancelEditData()
+            self.loadGridData();
+        } );
+
+        $scope.$on( 'RELOAD_DATA', function ( event, arg ) {
             self.initData();
             self.domain.exportLicenseRelations = angular.copy(self.domain.orignialExportLicenseRelations);
             getGridInstance(self.loginIdRelationListGridContainer).cancelEditData()
@@ -113,8 +120,6 @@ class ExportLicenseLoginIdRelController extends ExportLicenseController {
         gridConfig.editing = {
             "mode": 'cell',
             "allowUpdating": this.gridCanEdit,
-            // "allowDeleting": this.gridCanEdit,
-            // "allowAdding":   this.gridCanEdit,
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
@@ -125,18 +130,8 @@ class ExportLicenseLoginIdRelController extends ExportLicenseController {
             // if ( keys.length == 0 && !this.newRecIndex) {
             //     self.selectedRelationIndex = 0;
             //     e.component.selectRowsByIndexes( 0 );
-            //     if (!self.loginIdRelationList[0] || self.loginIdRelationList[0].acExportLicenseDetailPk == 0 ) {
-            //         self.disableDeleteButton = true;
-            //     } else if(self.loginIdRelationList[0].acExportLicenseDetailPk > 0) {
-            //         self.disableDeleteButton = false;
-            //     }
             // } else {
             //     e.component.selectRowsByIndexes(this.newRecIndex);
-            //     if (!self.loginIdRelationList[self.newRecIndex] || self.loginIdRelationList[self.newRecIndex].acExportLicenseDetailPk == 0 ) {
-            //         self.disableDeleteButton = true;
-            //     } else if(self.loginIdRelationList[self.newRecIndex].acExportLicenseDetailPk > 0) {
-            //         self.disableDeleteButton = false;
-            //     }
             // }
         };
         let superCustomizeColumns = gridConfig.customizeColumns;
@@ -235,9 +230,18 @@ class ExportLicenseLoginIdRelController extends ExportLicenseController {
         gridConfig['onRowInserting'] = (e) => {
             $log.info('onRowInserting', e);
             if(e.data.loginid){
-                this.insertRowData = e;
-                this.updateDomainRelationRecords();
-                e.cancel = false;
+                if(!this.checkIfSameRecordExist(e.data.loginid)){
+                    this.updateDomainRelationRecords();
+                    e.cancel = false;
+                }
+                else{
+                    this.warningMessage = this.vari[0].DUPLICATE_LOGIN_RECORD_EXPORT_REL_EXIST
+                    this.warningMessage = this.warningMessage.replace("%1%", e.data.loginid);
+                    angular.element("#loginIdRelWarningMess").modal("show");
+                    e.data.loginid = "";
+                    e.cancel = true;
+                }
+
             }else{
                 e.cancel = true;
             }
@@ -329,44 +333,62 @@ class ExportLicenseLoginIdRelController extends ExportLicenseController {
         angular.element("#loginIdQuery").modal("hide");
         if(selectedRowData && !this.selectMultiple){
             if(selectedRowData && selectedRowData[0].loginId){
-                this.gridDataKey.loginid = selectedRowData[0].loginId;
-                this.gridDataKey.firstname = selectedRowData[0].firstName;
-                this.gridDataKey.lastname = selectedRowData[0].lastName;
-                this.gridDataKey.isUpdated = "T";
-                this.dataChangedInGrid()
-                this.updateDomainRelationRecords();
-                this.selectMultiple = false;
+                if(!this.checkIfSameRecordExist(selectedRowData[0].loginId)){
+                    this.gridDataKey.loginid = selectedRowData[0].loginId;
+                    this.gridDataKey.firstname = selectedRowData[0].firstName;
+                    this.gridDataKey.lastname = selectedRowData[0].lastName;
+                    this.gridDataKey.isUpdated = "T";
+                    this.dataChangedInGrid()
+                    this.updateDomainRelationRecords();
+                    this.selectMultiple = false;
+                }
+                else{
+                    this.warningMessage = this.vari[0].DUPLICATE_LOGIN_RECORD_EXPORT_REL_EXIST
+                    this.warningMessage = this.warningMessage.replace("%1%",selectedRowData[0].loginId);
+                    angular.element("#loginIdRelWarningMess").modal("show");
+                }
             }
         }
         else if(selectedRowData && selectedRowData.length > 0 && this.selectMultiple){
             this.selectMultiple = false;
+            let duplicateLoginIdArray = []
             for(let i = 0;i<selectedRowData.length;i++){
-                let row ={            
-                    "acExportLicenseDetailPk": 0,
-                    "detailElsn": 0,
-                    "elsn": this.domain.currentSelectedRecord.elsn,
-                    "revision": 0,
-                    "recordType": "L",
-                    "partNumber": null,
-                    "partType": null,
-                    "loginid": selectedRowData[i].loginId,
-                    "permission": "T",
-                    "countryCode": "",
-                    "countryName":"",
-                    "lastname":selectedRowData[i].lastName,
-                    "firstname":selectedRowData[i].firstName,
-                    "businessUnit": this.domain.currentSelectedRecord.businessUnit,
-                    "dateModified": null,
-                    "whoModified": this.userData.loginId,
-                    "isUpdated":                 "T",
-                    // "isDeleted":                 "F"
+                if(!this.checkIfSameRecordExist(selectedRowData[i].loginId)){
+                    let row ={            
+                        "acExportLicenseDetailPk": 0,
+                        "detailElsn": 0,
+                        "elsn": this.domain.currentSelectedRecord.elsn,
+                        "revision": 0,
+                        "recordType": "L",
+                        "partNumber": null,
+                        "partType": null,
+                        "loginid": selectedRowData[i].loginId,
+                        "permission": "T",
+                        "countryCode": "",
+                        "countryName":"",
+                        "lastname":selectedRowData[i].lastName,
+                        "firstname":selectedRowData[i].firstName,
+                        "businessUnit": this.domain.currentSelectedRecord.businessUnit,
+                        "dateModified": null,
+                        "whoModified": this.userData.loginId,
+                        "isUpdated":                 "T",
+                        // "isDeleted":                 "F"
+                    }
+                    this.loginIdRelationList.push(row);
                 }
-                this.loginIdRelationList.push(row);
+                else{
+                    duplicateLoginIdArray.push(selectedRowData[i].loginId);
+                }
             }
-            this.selectedRelationIndex = this.loginIdRelationList.length - 1;
-            this.newRecIndex = this.selectedRelationIndex;
+            if(duplicateLoginIdArray.length > 0){
+                this.warningMessage = this.vari[0].DUPLICATE_LOGIN_RECORD_EXPORT_REL_EXIST
+                this.warningMessage = this.warningMessage.replace("%1%", duplicateLoginIdArray.join());
+                angular.element("#loginIdRelWarningMess").modal("show");
+            }
+            // this.selectedRelationIndex = this.loginIdRelationList.length - 1;
+            // this.newRecIndex = this.selectedRelationIndex;
             let dataGrid = getGridInstance(this.loginIdRelationListGridContainer);
-            dataGrid.selectRowsByIndexes(this.selectedRelationIndex);
+            // dataGrid.selectRowsByIndexes(this.selectedRelationIndex);
             this.dataChangedInGrid()
             this.updateDomainRelationRecords();
         }
@@ -392,6 +414,15 @@ class ExportLicenseLoginIdRelController extends ExportLicenseController {
             }
         }
         return null;
+    }
+
+    checkIfSameRecordExist(valueToBeMatched){
+        for(let i=0;i<this.loginIdRelationList.length;i++){
+            if(valueToBeMatched == this.loginIdRelationList[i].loginid){
+                return true;
+            }
+        }
+        return false;
     }
 
 

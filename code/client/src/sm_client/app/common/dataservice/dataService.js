@@ -1,4 +1,4 @@
-// LINT_TAG 1E7B5C7409349DD21F30806A7B207E0EC9F4EEC0AD3F7980F56451AFB8B9AFAF
+// LINT_TAG 3EED2F3BEF225950F0510DDAA9D19E7447673AD2D38AA481F54E6131605E8D32
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4379,6 +4379,10 @@ class DataService {
 
     saveUpdateExportLicenseData (params){
         return this.doPut('exportLicense/update', params);
+    }
+
+    getAllLowerLevelPartList (params){
+        return this.doPut('/tc/getSnBOMLower', params);
     }
     
     listLocationCodes(params) {

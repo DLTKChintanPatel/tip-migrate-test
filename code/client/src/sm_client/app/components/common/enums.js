@@ -1,4 +1,4 @@
-// LINT_TAG F6B63C5E81C87693190BA40E3DA6470C40AFAD8135BD145BD8B3A253C9521746
+// LINT_TAG 5243D00EA54B1118A05B97729ECB8E35EA4856FB7AB5D1ED1DD2FFEA925DC22B
 'use strict';
 
 class Enums {
@@ -399,6 +399,10 @@ class Enums {
         this.COUNTRY_CODE_EXPORT_REL_LIST_GRID_GENERIC_NAME = "countryCodeExportRelListGridGenericName";
         this.LOGIN_ID_EXPORT_REL_LIST_GRID_CONTAINER = "loginIdExportRelListGridContainer";
         this.LOGIN_ID_EXPORT_REL_LIST_GRID_GENERIC_NAME = "loginIdExportRelListGridGenericName";
+        this.PN_EXPORT_REL_LIST_GRID_CONTAINER = "pnExportRelListGridContainer";
+        this.PN_EXPORT_REL_LIST_GRID_GENERIC_NAME = "pnExportRelListGridGenericName";
+        this.LOWER_PN_EXPORT_REL_LIST_GRID_CONTAINER = "lowerPnExportRelListGridContainer";
+        this.LOWER_PN_EXPORT_REL_LIST_GRID_GENERIC_NAME = "lowerPnExportRelListGridGenericName";
     }
 }
 

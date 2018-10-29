@@ -1,4 +1,4 @@
-// LINT_TAG 1996C13BB782FB2676F7338D2CA2720A0A6BD42587EA613C8C30D71665905250
+// LINT_TAG 83A1ACE018D6212AB267398EC749378CC2FE117655556F13E79B77F705440D44
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../components.controller';
@@ -90,18 +90,47 @@ class ExportLicenseController extends ComponentController {
                     if (data.data.message == "RECORD_NOT_FOUND") {
                         this.warningMessage = this.vari[0].RECORD_NOT_FOUND;
                         angular.element('#elWarningModal').modal('show');
-                    } else {
+                    } else if (data.data.message == "EL_LOGIN_IDS_IS_INVALID") {
+                        this.warningMessage = this.vari[0].EL_LOGIN_IDS_IS_INVALID;
+                        this.warningMessage = this.getReplacedWarningMessage(this.warningMessage, "%1%", data.data.invalidData);
+                        angular.element('#elWarningModal').modal('show');
+                    }
+                    else if (data.data.message == "EL_PART_NUMBERS_IS_INVALID") {
+                        this.warningMessage = this.vari[0].EL_PART_NUMBERS_IS_INVALID;
+                        this.warningMessage =this.getReplacedWarningMessage(this.warningMessage, "%1%", data.data.invalidData);
+                        angular.element('#elWarningModal').modal('show');
+                    }
+                    else if (data.data.message == "EL_COUNTRY_CODES_IS_INVALID") {
+                        this.warningMessage = this.vari[0].EL_COUNTRY_CODES_IS_INVALID;
+                        this.warningMessage = this.getReplacedWarningMessage(this.warningMessage, "%1%", data.data.invalidData);
+                        angular.element('#elWarningModal').modal('show');
+                    }
+                     else {
                         this.warningMessage = data.data.message;
                         angular.element('#elWarningModal').modal('show');
                     }
+
                 } else {
                     this.domain.currentSelectedRecord = data.data.exportLicenseRecord;
                     this.domain.exportLicenseRelations = data.data.exportLicenseRelations;
+                    this.domain.orignialExportLicenseRelations = angular.copy(this.domain.exportLicenseRelations);
                     this.isDeleting = false;
                     this.domain.currentSelectedRecord.isCommentUpdating = false;
+                    this.updateExportLicenseGridList(params, data.data);
+                    this.resetNavFlags();
+                    this.scope.$broadcast('RELOAD_DATA');
                 }
             });
 
+    }
+
+    updateExportLicenseGridList(params, result){
+        if(params.isNew){
+            this.domain.exportLicenseListGridData.push(result.exportLicenseRecord)
+        }
+        else if(params.isDeleting){
+            this.domain.exportLicenseListGridData.splice(this.domain.exportLicenseListGridData.indexOf(params.exportLicenseRecord), 1);
+        }
     }
 
     deleteRecord() {
@@ -192,6 +221,10 @@ class ExportLicenseController extends ComponentController {
         this.domain.saveDataDisable = false;
         this.domain.deleteDisable = true;
         this.domain.createNewDisable = true;
+    }
+
+    getReplacedWarningMessage(warningMessage, patterToBePlaced, dataValue){
+        return warningMessage.replace(patterToBePlaced, dataValue);
     }
 
 }
