@@ -1,4 +1,4 @@
-// LINT_TAG 5FB3D47B840E7286AD8AE158E821A2EC81A4BDF0272F13ADF0609ECA86396EB4
+// LINT_TAG FC5EF1CCF25D122D32247B67E7D9396C5A4A80A96119AF02B50692E634125E23
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -45,6 +45,7 @@ import com.tiptech.tipqadatamodel.dao.SubscriptionDAO;
 import com.tiptech.tipqadatamodel.dao.UserDAO;
 import com.tiptech.tipqadatamodel.dao.WarehouseDAO;
 import com.tiptech.tipqadatamodel.dao.WorkCenterDAO;
+import com.tiptech.tipqadatamodel.domain.AmCommCrit;
 import com.tiptech.tipqadatamodel.domain.ChProductGroup;
 import com.tiptech.tipqadatamodel.domain.ChProductSubgroup;
 import com.tiptech.tipqadatamodel.domain.GAltItem;
@@ -81,7 +82,9 @@ import com.tiptech.tipqadatamodel.dto.DefectCodeFindFormRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DefectCodeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FindAssigneeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormAltItemRequestDTO;
+import com.tiptech.tipqadatamodel.dto.FindFormAmCommonCriteriaResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormCauseCodeRequestDTO;
+import com.tiptech.tipqadatamodel.dto.FindFormCommonCriteriaRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormCorrectiveActionListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormCorrectiveActionRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormCorrectiveActionResponseDTO;
@@ -760,6 +763,14 @@ public class LookupService {
         FindFormIpCommonCriteriaResponseDTO response = new FindFormIpCommonCriteriaResponseDTO();
         List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         List<IpCommCrit> commCritList = critieraDAO.getIpCommonCriteriaList(businessUnits, req.getCritCode(), req.getCritDesc(), req.getClassification());
+        response.setCommonCriteriaList(commCritList);
+        return response;
+    }
+    
+    public FindFormAmCommonCriteriaResponseDTO getAmCommonCriteriaList(FindFormCommonCriteriaRequestDTO req) {
+        FindFormAmCommonCriteriaResponseDTO response = new FindFormAmCommonCriteriaResponseDTO();
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<AmCommCrit> commCritList = critieraDAO.getAmCommonCriteriaList(businessUnits, req.getCritCode(), req.getCritDesc());
         response.setCommonCriteriaList(commCritList);
         return response;
     }

@@ -1,4 +1,4 @@
-// LINT_TAG 7B599138F4258CE80BB835F5B85D20C3E0EEB65BDDB9A7CAB6A111798A39C3
+// LINT_TAG 6BA0A5AAA19B60B1804D0469B47E773945711D0A7E258638191079EABF3899F3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -12,7 +12,9 @@ import com.tiptech.tipqadatamodel.dto.DefectCodeFindFormRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DefectCodeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FindAssigneeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormAltItemRequestDTO;
+import com.tiptech.tipqadatamodel.dto.FindFormAmCommonCriteriaResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormCauseCodeRequestDTO;
+import com.tiptech.tipqadatamodel.dto.FindFormCommonCriteriaRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormCorrectiveActionListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormCorrectiveActionRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormCustomerListResponseDTO;
@@ -718,6 +720,21 @@ public class LookupController {
         } catch (Exception e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
             response = new FindFormIpCommonCriteriaResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    public FindFormAmCommonCriteriaResponseDTO getAmCommonCriteriaList(@RequestBody FindFormCommonCriteriaRequestDTO req) {
+        FindFormAmCommonCriteriaResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = lookupService.getAmCommonCriteriaList(req);
+            }
+        } catch (Exception e) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new FindFormAmCommonCriteriaResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }

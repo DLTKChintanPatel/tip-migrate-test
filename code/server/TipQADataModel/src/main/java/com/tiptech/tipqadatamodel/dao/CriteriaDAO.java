@@ -1,4 +1,4 @@
-// LINT_TAG 3F8C8AF6B11C55B9D5E6D5134205556664720581AEA5A69E62C8DF37EB1B2547
+// LINT_TAG 3D734F0302CB6BF35873B8DCC09A2F8682088F60B792AE37716246954CE8B037
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
@@ -836,6 +836,28 @@ public class CriteriaDAO extends BaseDAO{
         for(IpCommCrit entry : response) {
             entry.setIsReviewTextRevised("F");
         }
+        return response;
+    }
+    
+    public List<AmCommCrit> getAmCommonCriteriaList(List<String> businessUnits, String critCode, String critDesc){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(AmCommCrit.class);
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+        if(!isNullorEmpty(critCode)){
+           if(critCode.contains("%") || critCode.contains("_")){
+               cr.add(Restrictions.like("critCode", critCode));
+           }else{
+               cr.add(Restrictions.eq("critCode", critCode));
+           }
+        }
+        if(!isNullorEmpty(critDesc)){
+           if(critDesc.contains("%") || critDesc.contains("_")){
+               cr.add(Restrictions.like("critDesc", critDesc));
+           }else{
+               cr.add(Restrictions.eq("critDesc", critDesc));
+           }
+        }
+        List<AmCommCrit> response = cr.list();
         return response;
     }
     
