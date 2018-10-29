@@ -1,4 +1,4 @@
-// LINT_TAG 35009B7ED8D490B6C5DA08A47A01B1221640C364FD9DB7B4AA0411BF922E4BC5
+// LINT_TAG 7B0EBB84ECD584A6A6B0C3D371FB4C33BB7499DEA295192DDC46C84ABEDC4FE
 package com.tiptech.tipqadatamodel.dao;
 
 import static com.tiptech.tipqadatamodel.dao.GApprovalGroupsDAO.logger;
@@ -6,16 +6,13 @@ import com.tiptech.tipqadatamodel.domain.AcExportLicense;
 import com.tiptech.tipqadatamodel.domain.AcExportLicenseAudit;
 import com.tiptech.tipqadatamodel.domain.AcExportLicenseDetail;
 import com.tiptech.tipqadatamodel.domain.AcExportLicenseDetailAudit;
-import com.tiptech.tipqadatamodel.domain.ExportLicensePartInfo;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.AcExportLicenseDetailDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.util.ArrayList;
 import java.util.Date;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 import javax.persistence.criteria.CriteriaBuilder;
 import javax.persistence.criteria.CriteriaQuery;
 import javax.persistence.criteria.Predicate;
@@ -105,45 +102,42 @@ public class ExportLicenseDAO extends BaseDAO {
         return response;
     }
             
-    public Map<String, ExportLicensePartInfo> getAllPartProperties(List<String> businessUnits, boolean exportLicenseControl) {
-        //Build the query string:
-        StringBuilder sql = new StringBuilder(2048);
-        sql.append("SELECT PROPRIETARY, COUNTRY_CODE, PART_NUMBER FROM G_ITEM_MASTER ");
-        sql.append("where BUSINESS_UNIT in :businessUnits ");
-
-        Session session = sessionFactory.getCurrentSession();
-        NativeQuery query = session.createNativeQuery(sql.toString());
-        
-        query.setParameterList("businessUnits", businessUnits);
-
-        List<Object[]> objects  = (List<Object[]>)query.list();
-        Map<String, ExportLicensePartInfo> response = new HashMap<>();
-        if (objects != null) {
-            for (Object[] o : objects) {
-                if (o != null) {
-                    if (exportLicenseControl) {
-                        ExportLicensePartInfo item = new ExportLicensePartInfo();
-                        item.setProprietary(("T".equals(o[0])));
-                        item.setCountryCode((String) o[1]);
-                        item.setIsCountryCodeRestricted(true);
-                        response.put((String) o[2], item);
-                        System.out.println("part: " + (String)o[2] + " proprietary: " + (String)o[0] + " country code: " + (String)o[1]);
-                    } else {
-                        if ("T".equals((String) o[0])) {
-                            ExportLicensePartInfo item = new ExportLicensePartInfo();
-                            item.setProprietary(true);
-                            item.setCountryCode(null);
-                            item.setIsCountryCodeRestricted(false);
-                            response.put((String) o[2], item);
-                        }
-                        System.out.println("part: " + (String)o[2] + " proprietary: " + (String)o[0]);
-                    }
-                }
-            }
-        }
-        
-        return response;
-    }
+//    public Map<String, ExportLicensePartInfo> getAllPartProperties(List<String> businessUnits) {
+//        //Build the query string:
+//        StringBuilder sql = new StringBuilder(2048);
+//        sql.append("SELECT PROPRIETARY, COUNTRY_CODE, PART_NUMBER FROM G_ITEM_MASTER ");
+//        sql.append("where BUSINESS_UNIT in :businessUnits ");
+//
+//        Session session = sessionFactory.getCurrentSession();
+//        NativeQuery query = session.createNativeQuery(sql.toString());
+//        
+//        query.setParameterList("businessUnits", businessUnits);
+//
+//        List<Object[]> objects  = (List<Object[]>)query.list();
+//        Map<String, ExportLicensePartInfo> response = new HashMap<>();
+//        if (objects != null) {
+//            for (Object[] o : objects) {
+//                if (o != null) {
+//                    ExportLicensePartInfo item = new ExportLicensePartInfo();
+//                    item.setProprietary(("T".equals(o[0])));
+//                    item.setCountryCode((String) o[1]);
+//                    item.setIsCountryCodeRestricted(true);
+//                    response.put((String) o[2], item);
+//                    System.out.println("part: " + (String)o[2] + " proprietary: " + (String)o[0] + " country code: " + (String)o[1]);
+//                }
+//            }
+//        }
+//        
+//        session.clear();
+//        
+//        Cache cache = sessionFactory.getCache();
+//        
+//        if(cache != null) {
+//            cache.evictAllRegions();
+//        }
+//        
+//        return response;
+//    }
     
     public List<AcExportLicenseDetail> getLicenseDetails(List<String> businessUnits) {
 

@@ -14,8 +14,6 @@ import com.tiptech.tipqadatamodel.dao.UserDAO;
 import com.tiptech.tipqadatamodel.domain.AcExportLicense;
 import com.tiptech.tipqadatamodel.domain.AcExportLicenseAudit;
 import com.tiptech.tipqadatamodel.domain.AcIds;
-import com.tiptech.tipqadatamodel.domain.ExportLicensePartInfo;
-import com.tiptech.tipqadatamodel.domain.ExportLicensePartsInfo;
 import com.tiptech.tipqadatamodel.domain.GCountryCode;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.dto.AcExportLicenseDetailDTO;
@@ -113,13 +111,13 @@ public class ExportLicenseService {
         return response;
     }
     
-    public void checkAllRestricted() {
-        List<String> businessUnits = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());        
-        Map<String, ExportLicensePartInfo> entries = exportLicenseDAO.getAllPartProperties(businessUnits, exportLicense.getActivateExportControl());
-        synchronized(ExportLicensePartsInfo.getInstance()) {
-            ExportLicensePartsInfo.getInstance().setExportLicensePartsInfo(entries);
-        }
-    }
+//    public void checkAllRestricted() {
+//        List<String> businessUnits = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());        
+//        Map<String, ExportLicensePartInfo> entries = exportLicenseDAO.getAllPartProperties(businessUnits);
+//        synchronized(ExportLicensePartsInfo.getInstance()) {
+//            ExportLicensePartsInfo.getInstance().setExportLicensePartsInfo(entries);
+//        }
+//    }
 
     private Boolean checkRestricted(String partNumber, String countryCode) {
         List<String> businessUnits = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());        

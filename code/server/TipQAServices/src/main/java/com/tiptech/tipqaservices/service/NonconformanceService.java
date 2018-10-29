@@ -1,4 +1,4 @@
-// LINT_TAG E6EF37A0AE995D80782C60533208623D41311E46A653C1BF0A28AA0DFFC9052
+// LINT_TAG 2835F21B3DC1D6EF8944C1FE2AB7683C15F27BF6B939B5FE3A43D5C35C9196A1
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -436,11 +436,14 @@ public class NonconformanceService {
         }
 
         if(!aRequest.isIsNcViewOnly()) {
-        RecordLockingResponseDTO lockResponse = recordLockingService.lockRecord(ncResponse.getNcsn(), "NC", ncResponse.getLoginId(), ncResponse.getBusinessUnit());
-        if (!lockResponse.isSuccess()) {
-            ncResponse.setMessage(lockResponse.getMessage());
-            ncResponse.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
-        }
+            RecordLockingResponseDTO lockResponse = recordLockingService.lockRecord(ncResponse.getNcsn(), "NC", ncResponse.getLoginId(), ncResponse.getBusinessUnit());
+            if (!lockResponse.isSuccess()) {
+                ncResponse.setRecordAlreadyLocked(true);
+                ncResponse.setMessage(lockResponse.getMessage());
+                ncResponse.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+            } else {
+                ncResponse.setRecordAlreadyLocked(false);
+            }
         }
 
         return ncResponse;
