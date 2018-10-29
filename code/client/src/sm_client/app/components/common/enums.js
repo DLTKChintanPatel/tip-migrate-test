@@ -1,4 +1,4 @@
-// LINT_TAG FFF146A8671B255E42C622DEDFC872953730645BEF7674EC15E5FE92EEDC7020
+// LINT_TAG 62B66303D183BC98D219EEF28DD7D6D984052CC448B9581708533D19AF3CCCCB
 'use strict';
 
 class Enums {
@@ -399,6 +399,16 @@ class Enums {
         this.COUNTRY_CODE_EXPORT_REL_LIST_GRID_GENERIC_NAME = "countryCodeExportRelListGridGenericName";
         this.LOGIN_ID_EXPORT_REL_LIST_GRID_CONTAINER = "loginIdExportRelListGridContainer";
         this.LOGIN_ID_EXPORT_REL_LIST_GRID_GENERIC_NAME = "loginIdExportRelListGridGenericName";
+
+        //Message Dialog Box
+        this.MESSAGE_DIALOG_BOX = {
+            YES: "Yes",
+            NO: "No",
+            CANCEL: "CANCEL",
+            OK: "Ok",
+            YESNO: "YesNo",
+            YESNOCANCEL: "YesNoCancel"
+        };
     }
 }
 
