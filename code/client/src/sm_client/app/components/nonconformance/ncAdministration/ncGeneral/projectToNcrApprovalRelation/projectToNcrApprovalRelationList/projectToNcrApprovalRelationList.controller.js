@@ -1,9 +1,9 @@
-// LINT_TAG 92E20A9CDD579CAF0B7A8755BDBB5AC1E809971FC364C6F9E85240F3B7B4E1B5
+// LINT_TAG 1900EBC7998848723C71FC1250EA229EC69D3A217666160074694DC44CB01970
 'use strict';
 import $log from 'hlog';
 import projectToNcrApprovalRelationController from '../projectToNcrApprovalRelation.controller';
 import GridController from '../../../../../grid/grid.controller';
-import { getGridInstance } from '../../../../../grid/grid.controller';
+import { getGridInstance, gridDoubleClick } from '../../../../../grid/grid.controller';
 
 class projectToNcrApprovalRelationListController extends projectToNcrApprovalRelationController {
     constructor(projectToNcrApprovalRelationListService, dataService, $state, projecttoncrapprovalrelationdomain, $stateParams, $q, $scope, $timeout) {
@@ -85,7 +85,12 @@ class projectToNcrApprovalRelationListController extends projectToNcrApprovalRel
         };
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
-            self.getProjectData(self.domain.selectedProject, true);
+            if (gridDoubleClick(e)) {
+                self.getProjectData(self.domain.selectedProject, true);
+            } else {
+                self.domain.selectedProjectIndex = self.domain.projectList.indexOf(e.data);
+                self.domain.selectedProject = e.data;
+            }
         };
         return gridConfig;
     }
