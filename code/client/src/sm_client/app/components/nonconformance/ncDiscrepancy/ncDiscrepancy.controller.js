@@ -1,4 +1,4 @@
-// LINT_TAG 85439DAA4E1B6ECCBC9B03C37EA1FC47113BD039E7DF43E3A33A69F919E9A58B
+// LINT_TAG BDA05F3119024979781CC64445524374F0406D3B18294F95952DA3BAB249EC1C
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -1709,6 +1709,7 @@ class ncDiscrepancyController extends NonconformanceController {
         this.getAllocatedBasedOnLetter();
         this.updateViews();
         this.creatingNc = false;
+        this.domain.isNcUpdating = true;
     }
 
     clickDelete () {
