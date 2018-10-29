@@ -1,4 +1,4 @@
-// LINT_TAG F2534A992F8986DF6A1F568CF6C1EB41FBAA2AE976BB896875F42D931E9188AF
+// LINT_TAG CCA43AAAFE121529AC2D03A6C768CB4D2428D473EB7BF667CDF8871BC0AF8EAC
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -3126,6 +3126,10 @@ class DataService {
 
     findCommonCriteriaIpList ( params ) {
         return this.doPut( 'find/getIpCommonCriteriaList', params );
+    }
+
+    findCommonCriteriaAmList ( params ) {
+        return this.doPut( 'find/getAmCommonCriteriaList', params );
     }
 
     //Traceable Configuration

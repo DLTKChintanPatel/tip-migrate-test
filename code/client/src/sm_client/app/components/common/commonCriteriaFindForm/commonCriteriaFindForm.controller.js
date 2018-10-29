@@ -1,3 +1,4 @@
+// LINT_TAG 345EF651954495740198297BB14C5479F654285A4FDA46183D51B08FC940A647
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -5,6 +6,7 @@ import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '.
 var parentScope = {};
 var moduleType = "";
 var multiSelect = false;
+var ffo;
 //Currently supported module types (IP) From web release II
 
 class CommonCriteriaFindFormController {
@@ -17,6 +19,7 @@ class CommonCriteriaFindFormController {
         this.addedColumns = false;
         this.allowMultipleSelect = false;
         this.initialize();
+        ffo = this;
     }
 
     initialize () {
@@ -24,6 +27,10 @@ class CommonCriteriaFindFormController {
         this.commonCriteriaListGridData = [];
         this.findForm = {};
         this.commonCriteriaMRUValues = this.dataService.getMRUList( "commonCriteriaMRU" );
+    }
+
+    setup(){
+        this.moduleType = moduleType;
     }
 
     isNullOrEmpty ( field ) {
@@ -49,6 +56,24 @@ class CommonCriteriaFindFormController {
             };
 
             this.dataService.findCommonCriteriaIpList( params ).then( data =>{
+                if ( data.data.message ) {
+                    this.warningMessage = data.data.message;
+                    angular.element( '#warningMess' ).modal( 'show' );
+                } else {
+                    this.commonCriteriaListGridData = data.data.commonCriteriaList;
+                }
+            } );
+        }
+
+        if( moduleType == "AM" ) {
+            angular.element( '#commonCriteriaListTab' ).trigger( 'click' );
+            this.commonCriteriaListGridData = [];
+            let params = {
+                "critCode":       this.findForm.critCode,
+                "critDesc":       this.findForm.critDesc,
+                "businessUnit":   this.userData.businessUnit
+            };
+            this.dataService.findCommonCriteriaAmList( params ).then( data =>{
                 if ( data.data.message ) {
                     this.warningMessage = data.data.message;
                     angular.element( '#warningMess' ).modal( 'show' );
@@ -151,6 +176,9 @@ export function openCommonCriteriaFindForm ( pageScope, type, selectionModeMulti
     if ( type == "IP" ) {
         angular.element( '#ipCriteria' ).show();
     }
+    if ( type == "AM" ) {
+        angular.element( '#amCriteria' ).show();
+    }
     if ( selectionModeMultiple ) {
         if ( selectionModeMultiple == true ) {
             multiSelect = true;
@@ -163,6 +191,7 @@ export function openCommonCriteriaFindForm ( pageScope, type, selectionModeMulti
 
     parentScope = pageScope;
     moduleType = type;
+    ffo.setup();
 }
 
 export default CommonCriteriaFindFormController;
