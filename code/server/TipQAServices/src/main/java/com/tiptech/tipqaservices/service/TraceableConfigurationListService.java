@@ -1,4 +1,4 @@
-// LINT_TAG BD6A796C636CA144F907AE4ACEE2B5A9EF63675E4B210774185C242297969749
+// LINT_TAG 745338965692D92A6280C1D56BF7F86C92C74FB9794656F49671865E5BA6F73C
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -42,6 +42,9 @@ import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.LowerConfigurationDTO;
+import com.tiptech.tipqaservices.dto.SnBOMResponse;
+import com.tiptech.tipqaservices.dto.SnBOMResponseListDTO;
+import com.tiptech.tipqaservices.dto.SnBomLowerRequestDTO;
 import com.tiptech.tipqaservices.dto.TcBOMLowerRequestDTO;
 import com.tiptech.tipqaservices.dto.TcBOMLowerResponseDTO;
 import com.tiptech.tipqaservices.dto.TcBOMUpperRequestDTO;
@@ -467,6 +470,9 @@ public class TraceableConfigurationListService {
             bomUpperLevelList = itemDAO.getBomUpperLevelList(request.getPartNumber(), "N/A", request.getBusinessUnit());
         }
         response.setSnBOMUpperList(bomUpperLevelList);
+//        if(isNull(bomUpperLevelList) || bomUpperLevelList.isEmpty()){
+//            response.setMessage("UPPER_PN_NOT_FOUND");
+//        }
 
         return response;
     }
@@ -1728,5 +1734,41 @@ public class TraceableConfigurationListService {
         TcGetResponseDTO response = getTraceableConfiguration(getReq);
 
         return response;
+    }
+    
+    
+    public SnBOMResponseListDTO getAllLowerLevelSnBOM(SnBomLowerRequestDTO req) {
+        SnBOMResponseListDTO response = new SnBOMResponseListDTO();
+        SnBOMResponse snUpperBomRecord = new SnBOMResponse();
+        List<SnBOMResponse> lowerLevelList = new ArrayList<>();
+        SnBomUpper snBomUpper = itemDAO.getUpperBomRecord(req.getBusinessUnit(), req.getPartRev(), req.getUlPartNumber());
+        if(!isNull(snBomUpper)){
+            snUpperBomRecord.setPartNumber(snBomUpper.getUlPartNumber());
+            snUpperBomRecord.setPartDesc(snBomUpper.getPartDesc());
+            snUpperBomRecord.setBusinessUnit(snBomUpper.getBusinessUnit());
+            this.getAllLowerPartNumber(snBomUpper, lowerLevelList);
+        }
+        response.setSnUpperBomRecord(snUpperBomRecord);
+        response.setSnLowerBomList(lowerLevelList);
+        return response;   
+    }
+    
+    private void getAllLowerPartNumber(SnBomUpper snUpperBom, List<SnBOMResponse> response){
+        
+        if(!isNull(snUpperBom)){
+            List<SnBomLower> snBOmLowerlist = itemDAO.getLowerBomRecords(snUpperBom.getBusinessUnit(), snUpperBom.getUlsn());
+            for(SnBomLower snBomLower: snBOmLowerlist){
+                SnBOMResponse snBOMRecord =  new SnBOMResponse();
+                snBOMRecord.setPartNumber(snBomLower.getLlPartNumber());
+                snBOMRecord.setPartDesc(snBomLower.getPartDesc());
+                snBOMRecord.setBusinessUnit(snBomLower.getBusinessUnit());
+                response.add(snBOMRecord);
+                SnBomUpper snBomUpper = itemDAO.getUpperBomRecord(snBomLower.getBusinessUnit(), snBomLower.getLlPnRev(), snBomLower.getLlPartNumber());
+                if(!isNull(snBomUpper)){
+                    this.getAllLowerPartNumber(snBomUpper, response);
+                }
+            }
+        }
+
     }
 }

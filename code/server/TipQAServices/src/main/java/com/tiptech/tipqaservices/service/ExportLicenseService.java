@@ -1,4 +1,4 @@
-// LINT_TAG 2048E8A48DC6B3D76876459DE0A774E54A917F665CBF527FEFA63F4CE6E51C99
+// LINT_TAG FB0A1473327B852F3A5F5E8FB21B258DDEFECF71EF167A8A7844A7638FC5FBA6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -28,6 +28,7 @@ import com.tiptech.tipqaservices.dto.ExportLicenseQueryRequestDTO;
 import com.tiptech.tipqaservices.dto.ExportLicenseUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.ExportLicenseUpdateResponseDTO;
 import java.sql.SQLException;
+import java.util.ArrayList;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
@@ -329,7 +330,8 @@ public class ExportLicenseService {
                 List<AcExportLicenseDetail> oldRelations = exportLicenseDAO.getExportLicenseRelation(request.getExportLicenseRecord().getElsn(), request.getExportLicenseRecord().getBusinessUnit());
                 Map<Long, AcExportLicenseDetail> oldRelationsMap = oldRelations.stream().collect(Collectors.toMap(AcExportLicenseDetail::getDetailElsn, Function.identity()));
                 List<AcExportLicenseDetailDTO> relationRecords = request.getExportLicenseRelations();
-                Map<Long, AcExportLicenseDetailDTO> newRelationsMap = new HashMap<>();
+                Map<Long, AcExportLicenseDetail> newRelationsMap = new HashMap<>();
+                List<AcExportLicenseDetail> updatedRelationRecords = new ArrayList<>();
                 
                 //Add new relations in DB
                 for( int i =0 ; i< relationRecords.size(); i++) {
@@ -348,9 +350,10 @@ public class ExportLicenseService {
                     }
                     relation.setRevision(exportLicense.getRevision());
                     exportLicenseDAO.saveExportLicenseDetail(relation, session);
+                    updatedRelationRecords.add(relation);
                 }
                 //Remove deleted relation from DB
-                newRelationsMap = relationRecords.stream().collect(Collectors.toMap(AcExportLicenseDetailDTO::getDetailElsn, Function.identity()));
+                newRelationsMap = updatedRelationRecords.stream().collect(Collectors.toMap(AcExportLicenseDetail::getDetailElsn, Function.identity()));
                 for(Long elsn : oldRelationsMap.keySet()) {
                     if(newRelationsMap.get(elsn) == null) {
                         session.delete(oldRelationsMap.get(elsn));

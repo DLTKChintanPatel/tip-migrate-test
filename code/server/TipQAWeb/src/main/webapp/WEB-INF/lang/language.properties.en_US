@@ -5862,4 +5862,14 @@ DUPLICATE_LOCATION_CODE = Duplicate Location Code Exists
 ENTER_VALID_BIN_LOCATION = Please Enter Valid Bin Location
 PERMISSION = Permission
 LOGINID_REQUIRED = Login Id Required
-COUNTRY_CODE_REQUIRED = Country Code RequiredEXPORT_LICENSE_AUDIT_TRAIL = Export License Audit Trail
+COUNTRY_CODE_REQUIRED = Country Code Required
+EXPORT_LICENSE_AUDIT_TRAIL = Export License Audit Trail
+DUPLICATE_LOGIN_RECORD_EXPORT_REL_EXIST = The Following Login IDs were Duplucate and were not added: (%1%)
+DUPLICATE_COUNTRY_CODE_RECORD_EXPORT_REL_EXIST = The Following Country Codes were Duplucate and were not added: (%1%)
+ADD_LOWER_LEVEL_IDENTURE_BOM = If Upper part Number exists in the Traceability BOM, do you wish to add the indetured BOM(Lower Part Number) to Export License?
+LOWER_PART_NUMBER = Lower Part Number
+UPPER_PART_NUMBER = Upper Part Number
+EL_LOGIN_IDS_IS_INVALID =  LoginId(%1%) on Export License LoginId Relation Screen is invalid. Please re-enter.
+EL_PART_NUMBERS_IS_INVALID =  Part Number(%1%) on Export License Part Number Relation Screen is invalid. Please re-enter.
+EL_COUNTRY_CODES_IS_INVALID = Country Code(%1%) on Export License Country Code Relation Screen is invalid. Please re-enter.
+PART_NUMBER_RECORD_EXPORT_REL_EXIST = The Following Part Number were Duplucate and were not added: (%1%)
