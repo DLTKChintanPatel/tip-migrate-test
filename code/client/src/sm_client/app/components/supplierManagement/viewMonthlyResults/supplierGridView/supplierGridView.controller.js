@@ -1,9 +1,9 @@
-// LINT_TAG DB13466C7F3AEA2A7798AC3F498488388EF5F09FA8C7F4F2A9CC0FABC892D02B
+// LINT_TAG CACE32227F6400D26165273F09E0D4C980BC77A4352ECC795819EB7DB18D99E5
 'use strict';
 import $log from 'hlog';
 import ViewMonthlyResultsController from '../viewMonthlyResults.controller';
 import GridController from '../../../grid/grid.controller';
-import { gridGetSelectedRowKeys , getGridInstance, getToolBarConfig, initGridStateStoring } from '../../../grid/grid.controller';
+import { gridGetSelectedRowKeys , getGridInstance, getToolBarConfig, initGridStateStoring, gridDoubleClick } from '../../../grid/grid.controller';
 
 
 class SupplierGridViewController extends ViewMonthlyResultsController{
@@ -86,13 +86,17 @@ class SupplierGridViewController extends ViewMonthlyResultsController{
             $log.info('onSelectionChanged', e);
             if(e.selectedRowsData.length){
                 this.supplierGridViewService.resultsFilters.supplierHeader = e.selectedRowsData[0].supplier; 
-                this.supplierGridViewService.resultsFilters.supplierNameHeader = e.selectedRowsData[0].supplierName;  
-              //  this.supplierGridViewService.resultsFilters.businessUnitHeader = e.selectedRowsData[0].businessUnit;  
-                this.supplierGridViewService.getSelectedSupplierMonthlyResults(e.selectedRowsData[0].supplier);
+                this.supplierGridViewService.resultsFilters.supplierNameHeader = e.selectedRowsData[0].supplierName;
             }
         }
         gridConfig['onRowClick'] = (e) =>{
-            angular.element('#tabBySupplier').trigger('click');
+            if (gridDoubleClick(e)) {  
+                this.supplierGridViewService.getSelectedSupplierMonthlyResults(e.data.supplier);
+                this.$state.go('app.suppliermanagement.viewmonthlyresults.bysupplier');
+            } else {
+                this.supplierGridViewService.resultsFilters.supplierHeader = e.data.supplier; 
+                this.supplierGridViewService.resultsFilters.supplierNameHeader = e.data.supplierName;  
+            }
         }
         gridConfig['stateStoring'] = initGridStateStoring(this, this.gridContainer, this.supplierViewMonthListGenericName);
         gridConfig['onToolbarPreparing'] = (e) => getToolBarConfig(e, this, this.gridContainer, this.supplierViewMonthListGenericName, this.gridConfigList, this.vari[0]);
