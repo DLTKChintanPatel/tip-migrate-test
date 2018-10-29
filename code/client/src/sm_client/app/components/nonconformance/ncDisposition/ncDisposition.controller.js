@@ -1,4 +1,4 @@
-// LINT_TAG A7E398C10E1736CCEACC501C4D604575E593FB7A1D7F7D1968552D65ACFC80A2
+// LINT_TAG 6249FEC805F4C2799470530F06C6EDF912A9D4F9CEB798B60BBEA58EF776AF10
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -2539,6 +2539,8 @@ class ncDispositionController extends NonconformanceController {
                             this.ncData = ncData;
                             this.ncRecord = ncData.ncRecord;
                             this.updateWithNcRecord(this.ncRecord);
+                            this.determineCanEditThisStatus()
+                            this.enableDisableFields();
                             if (this.userData.restrictSupplier) {
                                 this.getDefaultContacts();
                             }
