@@ -1,11 +1,12 @@
-// LINT_TAG E8D37314834767DB6FC7E0D0B9EA54E2288AD66478A110137BCE56D3D47309DA
+// LINT_TAG 144DD95D540FA548BA16CCB383D326145DC77451D376546BF2B2CC416EB5F667
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../components.controller';
 
 class LoginIdController extends ComponentController {
-    constructor ( name, dataService, loginIdDomain, loginIdService, $state, $stateParams, $q, $scope, $timeout ) {
+    constructor ( name, dataService, loginIdDomain, loginIdService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
         super( name, dataService, $state, $q, $scope, $timeout );
+        this.messageDialogBoxService = messageDialogBoxService;
         this.domain = loginIdDomain;
         this.Scope = $scope;
         this.$stateParams = $stateParams;
@@ -61,7 +62,7 @@ class LoginIdController extends ComponentController {
             this.loginIdService.getLoginIdData(params).then(data => {
                 if(data.message) {
                     self.warningMessage = self.vari[0][data.message] ? self.vari[0][data.message] : data.message;
-                    angular.element("#loginIdModal").modal("show");
+                    self.messageDialogBoxService.show(self.warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     self.domain.currentSelectedLoginIdDetail = data.acIds;
                     //As we are saving digital signature attachment grp id in AC_IDS table so we need to
@@ -285,11 +286,9 @@ class LoginIdController extends ComponentController {
         }
 
         if(!this.domain.currentSelectedLoginIdDetail.loginid) {
-            this.warningMessage = this.vari[0].PLEASE_ENTER_A_LOGIN_ID_BEFORE_CONTINUING;
-            angular.element("#loginIdModal").modal("show");
+            this.messageDialogBoxService.show(this.vari[0].PLEASE_ENTER_A_LOGIN_ID_BEFORE_CONTINUING, this.enums.MESSAGE_DIALOG_BOX.OK);
         } else if(emailAbsent) {
-            this.warningMessage = this.vari[0].EMAIL_ABSENT_FOR_RECEIVE_EMAIL_MESSAGE;
-            angular.element("#loginIdModal").modal("show");
+            this.messageDialogBoxService.show(this.vari[0].EMAIL_ABSENT_FOR_RECEIVE_EMAIL_MESSAGE, this.enums.MESSAGE_DIALOG_BOX.OK);
         } else {
             let self = this;
             this.loginIdService.saveOrUpdateLoginId(param).then(data => {
@@ -298,11 +297,14 @@ class LoginIdController extends ComponentController {
                     let erroneousTab = data.message.split(":").length > 1 ? data.message.split(":")[1] : null;
                     self.warningMessage = self.vari[0][message] ? self.vari[0][message] : message;
                     if(message === "LOGIN_ID_REACTIVATE_CONFIRM") {
-                        self.warningYesNoMessage = self.vari[0][message] ? self.vari[0][message] : message;
-                        self.softWarningMessageClickYes = self.activateDuplicateLoginIdRecord.bind(self);
-                        angular.element("#loginIdYesNoWarningModal").modal("show");
+                        self.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                            .then(response => {
+                                if(response == self.enums.MESSAGE_DIALOG_BOX.YES) {
+                                    self.activateDuplicateLoginIdRecord.call(self);
+                                }
+                            });
                     } else {
-                        angular.element("#loginIdModal").modal("show");
+                        self.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     }
                     if(erroneousTab) {
                         self.$state.go("app.accesscontrol.loginid." + erroneousTab);
@@ -363,16 +365,21 @@ class LoginIdController extends ComponentController {
     }
 
     deleteData() {
-        this.warningYesNoMessage = this.vari[0].DELETE_RECORD_QUESTION;
-        angular.element("#loginIdYesNoWarningModal").modal("show");
-        this.softWarningMessageClickYes = this.activateOrDeleteLoginId.bind(this);
-
+        this.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_QUESTION, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            .then(response => {
+                if(response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.activateOrDeleteLoginId.call(this);
+            }
+        })
     }
 
     reactivateLoginId() {
-        this.warningYesNoMessage = this.vari[0].LOGIN_ID_REACTIVATE_CONFIRM;
-        angular.element("#loginIdYesNoWarningModal").modal("show");
-        this.softWarningMessageClickYes = this.activateOrDeleteLoginId.bind(this);
+        this.messageDialogBoxService.show(this.vari[0].LOGIN_ID_REACTIVATE_CONFIRM, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            .then(response => {
+                if(response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.activateOrDeleteLoginId.call(this);
+            }
+        })
     }
 
     activateDuplicateLoginIdRecord() {
@@ -385,7 +392,7 @@ class LoginIdController extends ComponentController {
                 let data = result.data;
                 if(data.message) {
                     self.warningMessage = self.vari[0][data.message] ? self.vari[0][data.message] : data.message;
-                    angular.element("#loginIdModal").modal("show");
+                    self.messageDialogBoxService.show(self.warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     self.domain.currentSelectedLoginIdDetail = data.acIds;
                     self.domain.currentBusinessUnitDetail = data.currentBusinessUnit;
@@ -403,8 +410,7 @@ class LoginIdController extends ComponentController {
                     self.resetEditStatus.call(self);
                     self.insertNewLoginIdIntoList(self);
                     self.Scope.$broadcast('LOGIN_ID_RECORD_CHANGED');
-                    self.warningMessage = self.vari[0].SUCCESSFULLY_DONE;
-                    angular.element("#loginIdModal").modal("show");
+                    self.messageDialogBoxService.show(self.vari[0].SUCCESSFULLY_DONE, self.enums.MESSAGE_DIALOG_BOX.OK);
                 }
             })
         }
@@ -421,7 +427,7 @@ class LoginIdController extends ComponentController {
                 let data = result.data;
                 if(data.message) {
                     self.warningMessage = self.vari[0][data.message] ? self.vari[0][data.message] : data.message;
-                    angular.element("#loginIdModal").modal("show");
+                    self.messageDialogBoxService.show(self.warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     self.domain.currentSelectedLoginIdDetail = data.acIds;
                     self.updateloginIdGridData()
@@ -430,8 +436,7 @@ class LoginIdController extends ComponentController {
                     self.domain.loginIdCountryCodeGridData = {};
                     self.clearPreserveRecords.call(self);
                     self.Scope.$broadcast('LOGIN_ID_RECORD_CHANGED');
-                    self.warningMessage = self.vari[0].SUCCESSFULLY_DONE;
-                    angular.element("#loginIdModal").modal("show");
+                    self.messageDialogBoxService.show(self.vari[0].SUCCESSFULLY_DONE, self.enums.MESSAGE_DIALOG_BOX.OK);
                 }
             })
         }
@@ -631,8 +636,7 @@ class LoginIdController extends ComponentController {
                 const shouldPreventStateChange =  this.domain.isEditMode && this.checkShouldPreventStateChange();
                 if ( shouldPreventStateChange ) {
                     event.preventDefault();
-                    this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
-                    angular.element( '#loginIdModal' ).modal( 'show' );
+                    this.messageDialogBoxService.show(this.vari[0].SAVE_DATA_WARNING, this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
                 doLogout = false;
 
