@@ -1,9 +1,9 @@
-// LINT_TAG E3FEDF111D7D9A182DF4FD6F72FE0F387108F1BD193F8F64834AE2C6EE0389B4
+// LINT_TAG 8E5BABB1ED182019A80BFF4187DB7F7F250AB74C3CB1A8348197E8A961F532ED
 'use strict';
 import $log from 'hlog';
 import TaskCodeController from '../taskCode.controller'
 import GridController from './../../../grid/grid.controller';
-import { getGridInstance } from './../../../grid/grid.controller';
+import { getGridInstance, gridDoubleClick } from './../../../grid/grid.controller';
 
 class TaskCodeListController extends TaskCodeController {
     constructor(taskCodeListService, dataService, $state, taskcodedomain, $stateParams, $q, $scope, $location, $timeout, taskcodeservice) {
@@ -71,7 +71,12 @@ class TaskCodeListController extends TaskCodeController {
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            self.navToFormViewTab(); 
+            if (gridDoubleClick(e)) {
+                self.navToFormViewTab(); 
+            } else {
+                self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(e.data);
+                self.domain.currentSelectedRecord = e.data;
+            }
         };
         return gridConfig;
     }

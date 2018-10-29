@@ -1,9 +1,9 @@
-// LINT_TAG 41E59C4027BACC232D7655F866281227B44EAC0071E72D89FBD4F4A27A6DE734
+// LINT_TAG 945A6B0046A1B6F1EB841713752CEE941CFF047813827127ACEC3EF5A70FC2C8
 'use strict';
 import $log from 'hlog';
 import factoryToOperationRelationController from '../factoryToOperationRelation.controller';
 import GridController from '../../../../../grid/grid.controller';
-import { getGridInstance } from '../../../../../grid/grid.controller';
+import { getGridInstance, gridDoubleClick } from '../../../../../grid/grid.controller';
 
 class factoryToOperationRelationListController extends factoryToOperationRelationController {
     constructor(factoryToOperationRelationListService, dataService, $state, factorytooperationrelationdomain, $stateParams, $q, $scope, $timeout) {
@@ -80,12 +80,15 @@ class factoryToOperationRelationListController extends factoryToOperationRelatio
         };
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
-            self.domain.selectedFactoryIndex = self.domain.factoryList.indexOf(e.selectedRowsData[0]);
-            self.domain.selectedFactory = self.domain.factoryList[self.domain.factoryList.indexOf(e.selectedRowsData[0])];
         };
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
-            self.getFactoryData(self.domain.selectedFactory, true);
+            if (gridDoubleClick(e)) {
+                self.getFactoryData(self.domain.selectedFactory, true);
+            } else {
+                self.domain.selectedFactoryIndex = self.domain.factoryList.indexOf(e.data);
+                self.domain.selectedFactory = e.data;
+            }
         };
         return gridConfig;
     }

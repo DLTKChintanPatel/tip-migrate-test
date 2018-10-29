@@ -1,9 +1,9 @@
-// LINT_TAG BFFB548BAA1C6123171D8528D906AC6375B51EC6A6BA0A082FB906326C514F79
+// LINT_TAG 7DD9EBA704F735C060877D1E6554CE4C592BA5FA847CEE162C0DA501A98730E8
 'use strict';
 import $log from 'hlog';
 import DesignAuthorityController from '../designAuthority.controller'
 import GridController from './../../../grid/grid.controller';
-import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig } from './../../../grid/grid.controller';
+import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig, gridDoubleClick } from './../../../grid/grid.controller';
 
 class DesignAuthorityListController extends DesignAuthorityController {
     constructor(designAuthorityListService, dataService, $state, designauthoritydomain, $stateParams, $q, $scope, $location, $timeout, designauthorityservice) {
@@ -71,7 +71,12 @@ class DesignAuthorityListController extends DesignAuthorityController {
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            self.navToFormViewTab(); 
+            if (gridDoubleClick(e)) {
+                self.navToFormViewTab(); 
+            } else {
+                self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(e.data);
+                self.domain.currentSelectedRecord = e.data;
+            }
         };
         return gridConfig;
     }

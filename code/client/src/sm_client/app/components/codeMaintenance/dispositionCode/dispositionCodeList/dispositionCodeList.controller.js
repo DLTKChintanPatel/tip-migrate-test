@@ -1,9 +1,9 @@
-// LINT_TAG 75BBD9B6C2A957564559BCE36DCD14B451181B177DBD3E616E12E177089B7F30
+// LINT_TAG C1D93A988FAF50E7A79D6FAF8365704CC5B716D8DDCCBC52F0FC16E6F5D4DEF5
 'use strict';
 import $log from 'hlog';
 import DispositionCodeController from '../dispositionCode.controller'
 import GridController from './../../../grid/grid.controller';
-import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig } from './../../../grid/grid.controller';
+import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig, gridDoubleClick } from './../../../grid/grid.controller';
 
 class DispositionCodeListController extends DispositionCodeController {
     constructor(dispositionCodeListService, dataService, $state, dispositioncodedomain, $stateParams, $q, $scope, $location, $timeout, dispositioncodeservice) {
@@ -71,7 +71,12 @@ class DispositionCodeListController extends DispositionCodeController {
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            self.navToFormViewTab(); 
+            if (gridDoubleClick(e)) {
+                self.navToFormViewTab(); 
+            } else {
+                self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(e.data);
+                self.domain.currentSelectedRecord = e.data;
+            }
         };
         return gridConfig;
     }

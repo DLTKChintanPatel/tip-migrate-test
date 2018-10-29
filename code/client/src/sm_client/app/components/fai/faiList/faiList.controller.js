@@ -1,8 +1,8 @@
-// LINT_TAG ED7B640FA50B9446EDEB8D21D7443CEE4AFC2307CA89A47DC808F05282FF80D1
+// LINT_TAG 6A94BABE08292AE009E44DDC04BD98C2523E4B8EE58A02057AE4EBC40849A795
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
-import { getGridInstance, getToolBarConfig, initGridStateStoring } from '../../grid/grid.controller';
+import { getGridInstance, getToolBarConfig, initGridStateStoring, gridDoubleClick } from '../../grid/grid.controller';
 
 import FaiController from '../fai.controller';
 
@@ -114,10 +114,13 @@ class FaiListController extends FaiController {
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
             if ( e.key ) {
-                self.domain.selectedRow = e.key;
-                self.domain.faiListIdx = e.component.getRowIndexByKey( e.key );
-                this.setCurrentRecordFromSelected();
-                this.$state.go( 'app.fai.faiinspect' );
+                if (gridDoubleClick(e)) {
+                    this.$state.go( 'app.fai.faiinspect' );
+                } else {
+                    self.domain.selectedRow = e.key;
+                    self.domain.faiListIdx = e.component.getRowIndexByKey( e.key );
+                    this.setCurrentRecordFromSelected();
+                }
             }
         };
         gridConfig.stateStoring = initGridStateStoring( this, this.gridContainer, this.faiListGridName );

@@ -1,9 +1,9 @@
-// LINT_TAG 218D515EC05CD61771B14D6113F45ACBBDD49BEA1AC8133ACA1B301153ABB9AD
+// LINT_TAG 9CE09A46143FE14D491DB4D01A77D930B94A132FE2FDF78D8F4E3E13F3F04EFA
 'use strict';
 import $log from 'hlog';
 import WorkOrderTypeController from '../workOrderType.controller'
 import GridController from './../../../grid/grid.controller';
-import { getGridInstance } from './../../../grid/grid.controller';
+import { getGridInstance, gridDoubleClick } from './../../../grid/grid.controller';
 
 class WorkOrderTypeListController extends WorkOrderTypeController {
     constructor(workOrderTypeListService, dataService, $state, workordertypedomain, $stateParams, $q, $scope, $location, $timeout, workordertypeservice) {
@@ -71,7 +71,12 @@ class WorkOrderTypeListController extends WorkOrderTypeController {
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            self.navToFormViewTab(); 
+            if (gridDoubleClick(e)) {
+                self.navToFormViewTab(); 
+            } else {
+                this.domain.currentSelectedRecord = e.data;
+                this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
+            }
         };
         return gridConfig;
     }

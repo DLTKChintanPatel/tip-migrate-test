@@ -1,9 +1,9 @@
-// LINT_TAG 48DE50871E929960B0E2D5380345AF4D7AAB23FFECFAD9EDB3AB264FA009D28F
+// LINT_TAG E2CDA3459BF102537CB5C4221B79D2BF62C823FB44F1B911B2EB141A07FDD44
 'use strict';
 import $log from 'hlog';
 import ncVoidController from '../ncVoid.controller';
 import GridController from '../../grid/grid.controller';
-import { getGridInstance } from '../../grid/grid.controller';
+import { getGridInstance, gridDoubleClick } from '../../grid/grid.controller';
 
 class ncVoidListController extends ncVoidController {
     constructor(ncVoidListService, dataService, $state, ncvoiddomain, $stateParams, $q, $scope, $timeout) {
@@ -65,9 +65,12 @@ class ncVoidListController extends ncVoidController {
         };
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
-            self.domain.currentVoidIndex = self.domain.voidGridData.indexOf(e.data);
-            self.domain.currentVoidRecord = self.domain.voidGridData[self.domain.currentVoidIndex];
-            self.navToFormViewTab(e);
+            if(gridDoubleClick(e)) {
+                self.navToFormViewTab(e);
+            } else {
+                self.domain.currentVoidIndex = self.domain.voidGridData.indexOf(e.data);
+                self.domain.currentVoidRecord = self.domain.voidGridData[self.domain.currentVoidIndex];
+            }
         };
         return gridConfig;
     }

@@ -1,4 +1,4 @@
-// LINT_TAG 23143E377D13119B7E3B725C7ABBA062B536CFE2D5B6D77579C12606FFE6B685
+// LINT_TAG F53D8977F2AFCD2596528FB6690C4CCD31CBB642B6085C6E0BFDA670B43BE5AD
 'use strict';
 import $log from 'hlog';
 import ExportLicenseController from './../exportLicense.controller';
@@ -22,8 +22,6 @@ class ExportLicenseFormViewController extends ExportLicenseController {
         this.auditCountryCodeRelationListGridContainer = "auditCountryCodeRelationListGridContainer";
         this.auditUpperPartNumRelListGridContainer = "auditUpperPartNumRelListGridContainer";
         this.auditLowerPartNumRelListGridContainer = "auditLowerPartNumRelListGridContainer";
-        this.auditExportLicenseGridData = [];
-        this.auditExportLicenseGridConfig = this.getAuditExportLicenseGridConfig();
         let self = this;
         $scope.$on('LANGUAGE_READY', function (event, arg) {
             self.vari = self.dataService.returnLanguage();
@@ -47,15 +45,15 @@ class ExportLicenseFormViewController extends ExportLicenseController {
         };
 
         self.auditExportLicenseAttachSettings = {
-            "isViewOnly":          true,
-            "moduleType":          "AC",
+            "isViewOnly": true,
+            "moduleType": "AC",
             "canInsertAttachment": false,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       0,
-            "viewingDoc":          false
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": 0,
+            "viewingDoc": false
         };
 
         $scope.$on('EXPORT_LICENSE_CHANGED', function (event, arg) {
@@ -138,6 +136,8 @@ class ExportLicenseFormViewController extends ExportLicenseController {
     }
 
     auditTrail() {
+        this.auditExportLicenseGridData = [];
+        this.auditExportLicenseGridConfig = this.getAuditExportLicenseGridConfig();
         this.auditLoginIdRelationListGridData = [];
         this.auditLoginIdRelationListGridConfig = this.getAuditLoginIdRelationListGridConfigs();
         this.auditCountryCodeRelationList = [];
@@ -146,49 +146,45 @@ class ExportLicenseFormViewController extends ExportLicenseController {
         this.auditUpperPartNumRelListGridConfig = this.getAuditUpperPartNumRelListGridConfigs();
         this.auditLowerPartNumRelList = [];
         this.auditLowerPartNumRelListGridConfig = this.getAuditLowerPartNumRelListGridConfigs();
-        
-        if (this.domain.currentSelectedRecord) {
-            let params = {
-                "elsn": this.domain.currentSelectedRecord.elsn,
-                "businessUnit": this.domain.currentSelectedRecord.businessUnit
-            };
-            this.dataService.getExportLicenseAuditTrailData(params)
-                .then(data => {
-                    $log.info('getExportLicenseAuditTrailData ', data);
-                    if (data.data.message) {
-                        this.warningMessage = data.data.message;
-                        angular.element("#warningModalParent").modal("show");
+
+        let params = {
+            "elsn": this.domain.currentSelectedRecord.elsn,
+            "businessUnit": this.domain.currentSelectedRecord.businessUnit
+        };
+        this.dataService.getExportLicenseAuditTrailData(params)
+            .then(data => {
+                $log.info('getExportLicenseAuditTrailData ', data);
+                if (data.data.message) {
+                    this.warningMessage = data.data.message;
+                    angular.element("#warningModalParent").modal("show");
+                } else {
+                    if (data.data.exportLicenseHistoryList) {
+                        this.auditExportLicenseGridData = data.data.exportLicenseHistoryList;
                     } else {
-                        if (data.data.exportLicenseHistoryList) {
-                            this.auditExportLicenseGridData = data.data.exportLicenseHistoryList;
-                        } else {
-                            this.auditExportLicenseGridData = [];
-                        }
-                        this.auditExportLicenseGridConfig = this.getAuditExportLicenseGridConfig();
-                        angular.element("#auditTrailExportLicense").modal("show");
+                        this.auditExportLicenseGridData = [];
                     }
-                });
-        } else {
-            angular.element("#auditTrailExportLicense").modal("show");
-        }
+                    this.auditExportLicenseGridConfig = this.getAuditExportLicenseGridConfig();
+                    angular.element("#auditTrailExportLicense").modal("show");
+                }
+            });
     }
 
-    getAuditExportLicenseGridConfig () {
+    getAuditExportLicenseGridConfig() {
         let self = this;
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = this.getExportLicenseAuditGridColumns( this.vari[0] );
+        gridConfig.columns = this.getExportLicenseAuditGridColumns(this.vari[0]);
         gridConfig.height = 300;
         let superOnContentReady = gridConfig.onContentReady;
-        gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady', e );
-            superOnContentReady(e); 
+        gridConfig.onContentReady = (e) => {
+            $log.info('onContentReady', e);
+            superOnContentReady(e);
             var keys = e.component.getSelectedRowKeys();
-            if(self.auditExportLicenseGridData.length > 0){
-                if ( keys.length == 0 &&  self.currentSelecteAuditExportLicenseRecord == null) {
-                    e.component.selectRowsByIndexes( 0 );
+            if (self.auditExportLicenseGridData.length > 0) {
+                if (keys.length == 0 && self.currentSelecteAuditExportLicenseRecord == null) {
+                    e.component.selectRowsByIndexes(0);
                     self.currentAuditExportLicenseRecordIndex = 0;
-                    self.currentSelecteAuditExportLicenseRecord = (self.auditExportLicenseGridData && self.auditExportLicenseGridData.length > 0) ? self.auditExportLicenseGridData[0]: {};
-                }else{
+                    self.currentSelecteAuditExportLicenseRecord = (self.auditExportLicenseGridData && self.auditExportLicenseGridData.length > 0) ? self.auditExportLicenseGridData[0] : {};
+                } else {
                     e.component.selectRowsByIndexes(self.auditExportLicenseGridData.indexOf(self.currentSelecteAuditExportLicenseRecord));
                     self.currentAuditExportLicenseRecordIndex = self.auditExportLicenseGridData.indexOf(self.currentSelecteAuditExportLicenseRecord);
                     self.currentSelecteAuditExportLicenseRecord = self.auditExportLicenseGridData[self.auditExportLicenseGridData.indexOf(self.currentSelecteAuditExportLicenseRecord)];
@@ -196,15 +192,14 @@ class ExportLicenseFormViewController extends ExportLicenseController {
                 self.loadExpoLicenseData();
             }
         };
-        gridConfig.onSelectionChanged = ( e ) => {
-            $log.info( 'onSelectionChanged', e );  
+        gridConfig.onSelectionChanged = (e) => {
+            $log.info('onSelectionChanged', e);
             self.currentAuditExportLicenseRecordIndex = self.auditExportLicenseGridData.indexOf(e.selectedRowsData[0]);
             self.currentSelecteAuditExportLicenseRecord = self.auditExportLicenseGridData[self.auditExportLicenseGridData.indexOf(e.selectedRowsData[0])];
-            self.loadExpoLicenseData();           
         };
-        gridConfig.onRowClick = ( e ) => {
-            $log.info( 'onRowClick', e );
-            if(e.data){
+        gridConfig.onRowClick = (e) => {
+            $log.info('onRowClick', e);
+            if (e.data) {
                 self.currentSelecteAuditExportLicenseRecord = e.data;
                 self.loadExpoLicenseData();
             }
@@ -214,7 +209,7 @@ class ExportLicenseFormViewController extends ExportLicenseController {
 
     getExportLicenseAuditGridColumns(lang) {
         let columns = [
-            
+
             {
                 alignment: 'center',
                 dataField: 'revision',
@@ -280,7 +275,9 @@ class ExportLicenseFormViewController extends ExportLicenseController {
     }
 
     loadExpoLicenseData() {
-        $log.info('loadExportLicenseData');
+        $log.info('loadExpoLicenseData');
+        this.auditExportLicenseAttachSettings.attachmentGrp = this.currentSelecteAuditExportLicenseRecord.attachmentGrp;
+        this.getAuditMemoText();
         let params = {
             "elsn": this.currentSelecteAuditExportLicenseRecord.elsn,
             "businessUnit": this.currentSelecteAuditExportLicenseRecord.businessUnit,
@@ -294,19 +291,19 @@ class ExportLicenseFormViewController extends ExportLicenseController {
                     angular.element('#warningModalParent').modal('show');
                 } else {
                     this.auditExportLicenseRelations = data.data.exportLicenseRelations;
+
                     this.auditLoginIdRelationListGridData = this.auditExportLicenseRelations ? this.auditExportLicenseRelations.filter(this.getCountryRecordsFromDomain) : [];
                     this.auditCountryCodeRelationList = this.auditExportLicenseRelations ? this.auditExportLicenseRelations.filter(this.getCountryRecordsFromDomain) : [];
                     this.auditUpperPartNumRelList = this.auditExportLicenseRelations ? this.auditExportLicenseRelations.filter(this.getUpperPartRecordsFromDomain) : [];
                     this.auditLowerPartNumRelList = this.auditExportLicenseRelations ? this.auditExportLicenseRelations.filter(this.getLowerPartRecordsFromDomain) : [];
-                    this.auditExportLicenseRelations = data.data.exportLicenseRelations;
                 }
             });
     }
 
     //Audit Trail Login Id Relation
-    getAuditLoginIdRelationListGridConfigs () {
+    getAuditLoginIdRelationListGridConfigs() {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = this.getAuditLoginIdRelationListGridColumns( this.vari[0] );
+        gridConfig.columns = this.getAuditLoginIdRelationListGridColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.height = 300;
@@ -361,23 +358,23 @@ class ExportLicenseFormViewController extends ExportLicenseController {
     }
 
     //Audit Trail Upper Part Num Rel
-    getAuditUpperPartNumRelListGridConfigs () {
+    getAuditUpperPartNumRelListGridConfigs() {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = this.getAuditUpperPartNumRelListColumns( this.vari[0] );
+        gridConfig.columns = this.getAuditUpperPartNumRelListColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.height = 300;
         return gridConfig;
     }
 
-    
-    getAuditUpperPartNumRelListColumns(lang){
+
+    getAuditUpperPartNumRelListColumns(lang) {
         let columns = [
             {
                 alignment: 'center',
                 dataField: 'partNumber',
                 "allowEditing": false,
-                caption: lang.UPPER_PART_NUM ,
+                caption: lang.UPPER_PART_NUM,
             },
             {
                 alignment: 'center',
@@ -419,70 +416,70 @@ class ExportLicenseFormViewController extends ExportLicenseController {
         return columns;
     }
 
-        //Audit Trail Upper Part Num Rel
-        getAuditLowerPartNumRelListGridConfigs () {
-            let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-            gridConfig.columns = this.getAuditLowerPartNumRelListColumns( this.vari[0] );
-            gridConfig.columnAutoWidth = true;
-            gridConfig.wordWrapEnabled = true;
-            gridConfig.height = 300;
-            return gridConfig;
-        }
-    
-        
-        getAuditLowerPartNumRelListColumns(lang){
-            let columns = [
-                {
-                    alignment: 'center',
-                    dataField: 'partNumber',
-                    "allowEditing": false,
-                    caption: lang.LOWER_PART_NUM,
-                },
-                {
-                    alignment: 'center',
-                    dataField: 'partDescription',
-                    "allowEditing": false,
-                    caption: lang.DESCRIPTION,
-                    cssClass: 'readonly'
-                },
-                {
-                    alignment: 'center',
-                    dataField: 'revision',
-                    "allowEditing": false,
-                    caption: lang.REVISION,
-                    cssClass: 'readonly',
-                },
-                {
-                    alignment: 'center',
-                    dataField: 'dateRevised',
-                    "allowEditing": false,
-                    caption: lang.DATE_REVISION,
-                    dataType: 'date',
-                    cssClass: 'readonly',
-                },
-                {
-                    alignment: 'center',
-                    dataField: 'whoModified',
-                    "allowEditing": false,
-                    caption: lang.REVISED_BY,
-                    cssClass: 'readonly',
-                }
-            ];
-            return columns;
-        }
-
-    //Audit Trail Country Code Relation
-    getAuditCountryCodeRelationListGridConfigs () {
+    //Audit Trail Upper Part Num Rel
+    getAuditLowerPartNumRelListGridConfigs() {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = this.getCountryCodeExportRelListColumns( this.vari[0] );
+        gridConfig.columns = this.getAuditLowerPartNumRelListColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.height = 300;
         return gridConfig;
     }
 
-    
-    getCountryCodeExportRelListColumns(lang){
+
+    getAuditLowerPartNumRelListColumns(lang) {
+        let columns = [
+            {
+                alignment: 'center',
+                dataField: 'partNumber',
+                "allowEditing": false,
+                caption: lang.LOWER_PART_NUM,
+            },
+            {
+                alignment: 'center',
+                dataField: 'partDescription',
+                "allowEditing": false,
+                caption: lang.DESCRIPTION,
+                cssClass: 'readonly'
+            },
+            {
+                alignment: 'center',
+                dataField: 'revision',
+                "allowEditing": false,
+                caption: lang.REVISION,
+                cssClass: 'readonly',
+            },
+            {
+                alignment: 'center',
+                dataField: 'dateRevised',
+                "allowEditing": false,
+                caption: lang.DATE_REVISION,
+                dataType: 'date',
+                cssClass: 'readonly',
+            },
+            {
+                alignment: 'center',
+                dataField: 'whoModified',
+                "allowEditing": false,
+                caption: lang.REVISED_BY,
+                cssClass: 'readonly',
+            }
+        ];
+        return columns;
+    }
+
+    //Audit Trail Country Code Relation
+    getAuditCountryCodeRelationListGridConfigs() {
+        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
+        gridConfig.columns = this.getCountryCodeExportRelListColumns(this.vari[0]);
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+        gridConfig.height = 300;
+        return gridConfig;
+    }
+
+
+    getCountryCodeExportRelListColumns(lang) {
         let columns = [
             {
                 alignment: 'center',
@@ -561,7 +558,7 @@ class ExportLicenseFormViewController extends ExportLicenseController {
     }
 
     allowPrev() {
-        return (this.auditExportLicenseGridData &&  this.currentAuditExportLicenseRecordIndex > 0) ? true : false;
+        return (this.auditExportLicenseGridData && this.currentAuditExportLicenseRecordIndex > 0) ? true : false;
     }
 
     allowNext() {
@@ -572,8 +569,6 @@ class ExportLicenseFormViewController extends ExportLicenseController {
         let dataGrid = getGridInstance(this.auditExportLicenseGridContainer);
         dataGrid.selectRows(this.currentSelecteAuditExportLicenseRecord, false);
     }
-
-
 
 }
 

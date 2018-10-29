@@ -1,4 +1,4 @@
-// LINT_TAG 4677DB475BF04FA3540102ADFD0E940A975BD930AA3282B89A24E968B88C29F3
+// LINT_TAG 6249FEC805F4C2799470530F06C6EDF912A9D4F9CEB798B60BBEA58EF776AF10
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -134,6 +134,10 @@ class ncDispositionController extends NonconformanceController {
         $scope.$on( 'NC_RECORD_PROCESS', () => {
             this.saveCustomElementsData(this.ncLineItem.ncLetter, this.ncLineItem.lineNumber);
             this.process();
+        } );
+
+        $scope.$on( 'NC_MODIFY_KEY_DATA_UPDATED', () => {
+            this.getAllocatedBasedOnLetter();
         } );
 
         var displayAdminPane = false;
@@ -2535,6 +2539,8 @@ class ncDispositionController extends NonconformanceController {
                             this.ncData = ncData;
                             this.ncRecord = ncData.ncRecord;
                             this.updateWithNcRecord(this.ncRecord);
+                            this.determineCanEditThisStatus()
+                            this.enableDisableFields();
                             if (this.userData.restrictSupplier) {
                                 this.getDefaultContacts();
                             }
