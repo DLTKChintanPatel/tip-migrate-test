@@ -1,4 +1,4 @@
-// LINT_TAG F53D8977F2AFCD2596528FB6690C4CCD31CBB642B6085C6E0BFDA670B43BE5AD
+// LINT_TAG B68C5FED93E8E8310CFEC43D0AF3BDCA5EAA6A07C69420C77BAE81B90F18DA6B
 'use strict';
 import $log from 'hlog';
 import ExportLicenseController from './../exportLicense.controller';
@@ -10,8 +10,8 @@ class ExportLicenseFormViewController extends ExportLicenseController {
         super('exportLicenseFormView', dataService, exportlicensedomain, exportLicenseFormViewService, $state, $stateParams, $q, $scope, $timeout, $location);
         this.scope = $scope;
         this.location = $location;
-        this.redirectToState = $stateParams.redirectToState;
-        $log.info("redirectToState: ", this.redirectToState);
+        // this.redirectToState = $stateParams.redirectToState;
+        // $log.info("redirectToState: ", this.redirectToState);
         this.exportLicenseFormViewService = exportLicenseFormViewService;
         this.parentScope = $scope.$parent.$parent.vm;
         this.exportLicenseService = exportlicenseservice;
@@ -33,7 +33,7 @@ class ExportLicenseFormViewController extends ExportLicenseController {
             this.attachmentGrp = 0;
         }
         self.exportLicenseFormViewAttachSettings = {
-            "isViewOnly": true,
+            "isViewOnly": false,
             "moduleType": "AC",
             "canInsertAttachment": true,
             "maxAttachmentSize": 0,
@@ -58,15 +58,20 @@ class ExportLicenseFormViewController extends ExportLicenseController {
 
         $scope.$on('EXPORT_LICENSE_CHANGED', function (event, arg) {
             self.domain.recordEdited = false;
+            self.setMenuAccess();
+            self.getMemoText();
         });
 
         $scope.$on('CANCEL_DATA', function (event, arg) {
             self.domain.currentSelectedRecord = self.domain.copycurrentSelectedRecord;
+            self.setMenuAccess();
+            self.getMemoText();
         });
 
         $scope.$on('CREATE_EXPORT_LICENSE_DATA', function (event, arg) {
             self.domain.copycurrentSelectedRecord = angular.copy(self.domain.currentSelectedRecord);
             self.domain.currentSelectedRecord = {};
+            // self.getMemoText();
         });
 
         $scope.$on('$stateChangeStart', function (event, toState, toParams, fromState, fromParams) {
@@ -90,10 +95,20 @@ class ExportLicenseFormViewController extends ExportLicenseController {
                 self.springlogout();
             }
         });
+
+        this.setMenuAccess();
+    }
+
+    setMenuAccess(){
+        this.isScreenReadOnly = false;
+        if(!this.domain.currentSelectedRecord || this.domain.accessType != "E" ||this.domain.currentSelectedRecord.rstatus != "A"){
+            this.isScreenReadOnly = true;
+        }
+        this.exportLicenseFormViewAttachSettings.isViewOnly = this.isScreenReadOnly;
     }
 
     getMemoText() {
-        if (this.domain.currentSelectedRecord) {
+        if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.exportCommentMtsn > 0) {
             let parm = {};
             parm.moduleType = 'AC';
             parm.businessUnit = this.domain.currentSelectedRecord.businessUnit;
@@ -110,7 +125,7 @@ class ExportLicenseFormViewController extends ExportLicenseController {
     }
 
     getAuditMemoText() {
-        if (this.currentSelecteAuditExportLicenseRecord) {
+        if (this.currentSelecteAuditExportLicenseRecord && this.currentSelecteAuditExportLicenseRecord.exportCommentMtsn > 0) {
             let parm = {};
             parm.moduleType = 'AC';
             parm.businessUnit = this.currentSelecteAuditExportLicenseRecord.businessUnit;

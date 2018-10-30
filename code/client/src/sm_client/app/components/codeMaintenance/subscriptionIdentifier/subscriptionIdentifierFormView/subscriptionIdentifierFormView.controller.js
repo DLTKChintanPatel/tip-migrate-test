@@ -1,11 +1,11 @@
-// LINT_TAG 155DC42E21018E1BE23A2FE8FC8F6685789892CC8691E6C21191C15E3E34A40A
+// LINT_TAG 79278BA2EB95909122B6B28A45F5595ED1439512A5D613F1F73BD179F0975FE4
 'use strict';
 import $log from 'hlog';
 import SubscriptionIdentifierController from '../subscriptionIdentifier.controller'
 
 class SubscriptionIdentifierFormViewController extends SubscriptionIdentifierController {
-    constructor(subscriptionIdentifierFormViewService, dataService, $state, subscriptionIdentifierDomain, $stateParams, $q, $scope, $location, $timeout, subscriptionIdentifierService) {
-        super("subscriptionidentifierformview", subscriptionIdentifierFormViewService, dataService, $state, subscriptionIdentifierDomain, $stateParams, $q, $scope)
+    constructor(subscriptionIdentifierFormViewService, dataService, $state, subscriptionIdentifierDomain, $stateParams, $q, $scope, $location, $timeout, subscriptionIdentifierService, messageDialogBoxService) {
+        super("subscriptionidentifierformview", subscriptionIdentifierFormViewService, dataService, $state, subscriptionIdentifierDomain, $stateParams, $q, $scope, messageDialogBoxService)
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -65,8 +65,8 @@ class SubscriptionIdentifierFormViewController extends SubscriptionIdentifierCon
 
     validationCheck() {
         if( !this.record.subscriptionIdent ) {
-            this.warningMessage = this.vari[0].ENTER_SUBSCRIPTION_IDENTIFIER;
-            angular.element('#warningSubscriptionIdentifierForm').modal('show');
+            let warningMessage = this.vari[0].ENTER_SUBSCRIPTION_IDENTIFIER;
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             return true
         }
         return false;
@@ -96,8 +96,8 @@ class SubscriptionIdentifierFormViewController extends SubscriptionIdentifierCon
         this.subscriptionIdentifierFormViewService.saveOrUpdateRecord(params).then(data => {
             if (data.message) {
                 let message = data.message;
-                this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
-                angular.element('#warningSubscriptionIdentifierForm').modal('show');
+                let warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else if (data.subscriptionIdentifierRecord) {
                 if (!params.isNew) {
                     let subscriptionIdentifierRecord = angular.copy(data.subscriptionIdentifierRecord);
@@ -122,6 +122,33 @@ class SubscriptionIdentifierFormViewController extends SubscriptionIdentifierCon
                 this.clearDomainFlags();
             }
         })
+    }
+
+    cleanup(eventType, event) {
+        $log.info("cleanup eventType =" + eventType);
+        var doLogout = true;
+        switch (eventType) {
+            case "stateChange":
+                super.cleanup();
+                $log.info("goingtostate=", super.getGoingToState());
+                if (this.checkNavigationValidity()) {
+                    event.preventDefault();
+                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                }
+                doLogout = false;
+
+                break;
+            case "tip:download":
+                doLogout = false;
+                break;
+            case "unloadHandler":
+            case "tip:logout":
+                $log.info("unloadHandler");
+                doLogout = false;
+                break;
+        }
+        return doLogout;
     }
 }
 

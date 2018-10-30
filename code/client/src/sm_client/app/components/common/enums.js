@@ -1,4 +1,4 @@
-// LINT_TAG 62B66303D183BC98D219EEF28DD7D6D984052CC448B9581708533D19AF3CCCCB
+// LINT_TAG C05BA84E067E9A446EA3687D859FD6AC3BCE1A68BDFE987818D9660ABD3CFB8B
 'use strict';
 
 class Enums {
@@ -399,6 +399,10 @@ class Enums {
         this.COUNTRY_CODE_EXPORT_REL_LIST_GRID_GENERIC_NAME = "countryCodeExportRelListGridGenericName";
         this.LOGIN_ID_EXPORT_REL_LIST_GRID_CONTAINER = "loginIdExportRelListGridContainer";
         this.LOGIN_ID_EXPORT_REL_LIST_GRID_GENERIC_NAME = "loginIdExportRelListGridGenericName";
+        this.PN_EXPORT_REL_LIST_GRID_CONTAINER = "pnExportRelListGridContainer";
+        this.PN_EXPORT_REL_LIST_GRID_GENERIC_NAME = "pnExportRelListGridGenericName";
+        this.LOWER_PN_EXPORT_REL_LIST_GRID_CONTAINER = "lowerPnExportRelListGridContainer";
+        this.LOWER_PN_EXPORT_REL_LIST_GRID_GENERIC_NAME = "lowerPnExportRelListGridGenericName";
 
         //Message Dialog Box
         this.MESSAGE_DIALOG_BOX = {

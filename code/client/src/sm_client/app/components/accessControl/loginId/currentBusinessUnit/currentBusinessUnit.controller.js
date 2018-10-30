@@ -1,4 +1,4 @@
-// LINT_TAG C82E96AD40E4EEF694985C1AF1A1EF40A0F9CFE9BF04ACAC5B8697B3918648A1
+// LINT_TAG 8BC1338E59284B79F97FA63B8C9ECC3D050B3D1711DC460AD463A91286DB236D
 'use strict';
 import $log from 'hlog';
 import LoginIdController from '../loginId.controller';
@@ -11,8 +11,8 @@ import { openPersonnelTitleFindForm } from '../../../common/personnelTitleFindFo
 import { openCustomerFindForm } from '../../../common/customerFindForm/customerFindForm.controller';
 
 class CurrentBusinessUnitController extends LoginIdController {
-    constructor(currentBusinessUnitService, dataService, $state, loginIdDomain, $stateParams, $q, $scope, $location, $timeout) {
-        super('currentBusinessUnit', dataService, loginIdDomain, currentBusinessUnitService, $state, $stateParams, $q, $scope, $timeout, $location);
+    constructor(currentBusinessUnitService, dataService, $state, loginIdDomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService) {
+        super('currentBusinessUnit', dataService, loginIdDomain, currentBusinessUnitService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.location =  $location;
         this.fromState = $stateParams.fromState;
@@ -65,9 +65,9 @@ class CurrentBusinessUnitController extends LoginIdController {
             angular.element("#currentBusinessUnitAuditTrailModal").modal("show");
             this.currentBusinessUnitService.getCurrentBusinessUnitAuditTrail(params).then(data => {
                 if(data.message) {
-                    self.warningMessage = data.message;
+                    let warningMessage = data.message;
                     angular.element("#currentBusinessUnitAuditTrailModal").modal("hide");
-                    angular.element("#currentBusinessUnitWarningModal").modal("show");
+                    self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     self.currentBusinessUnitAuditTrailListGridConfig = self.getCurrentBusinessUnitAuditTrailGridConfig(self);
                     if(data.acIdsBumAuditList) {
@@ -149,9 +149,9 @@ class CurrentBusinessUnitController extends LoginIdController {
         angular.element('#allBusinessUnitModal').modal('show');
         this.currentBusinessUnitService.getAllBusinessUnits(params).then(data => {
             if(data.message) {
-                self.warningMessage = self.vari[0][data.message] ? self.vari[0][data.message] : data.message;
-                angular.element('#currentBusinessUnitWarningModal').modal('show');
+                let warningMessage = self.vari[0][data.message] ? self.vari[0][data.message] : data.message;
                 angular.element('#allBusinessUnitModal').modal('hide');
+                self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 self.allBusinessUnitGridData = data.businessUnitList ? data.businessUnitList : [];
             }

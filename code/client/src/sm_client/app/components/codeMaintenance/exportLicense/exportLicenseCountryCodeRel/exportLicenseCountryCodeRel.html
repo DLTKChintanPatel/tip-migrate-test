@@ -7,7 +7,8 @@
                         <button class="btn btn-default" ng-disabled=" vm.isScreenReadOnlyGrid || vm.domain.currentSelectedRecord.businessUnit != vm.userData.businessUnit || !vm.domain.currentSelectedRecord|| !(vm.domain.currentSelectedRecord.acExportLicensePk > 0)"
                              ng-click="vm.addRow()" ng-attr-title="{{vm.vari[0].NEW}}">
                             <span class="glyphicon glyphicon-plus"></span>
-                        </button><button class="btn btn-default" ng-disabled=" vm.isScreenReadOnlyGrid || vm.disableDeleteButton || vm.domain.currentSelectedRecord.businessUnit != vm.userData.businessUnit || !vm.domain.currentSelectedRecord|| !(vm.domain.currentSelectedRecord.acExportLicensePk > 0)"
+                        </button>
+                        <button class="btn btn-default" ng-disabled=" vm.isScreenReadOnlyGrid || vm.disableDeleteButton || vm.domain.currentSelectedRecord.businessUnit != vm.userData.businessUnit || !vm.domain.currentSelectedRecord|| !(vm.domain.currentSelectedRecord.acExportLicensePk > 0)"
                              ng-click="vm.deleteData()"  ng-attr-title="{{vm.vari[0].DELETE}}">
                             <span class="glyphicon glyphicon-minus"></span>
                         </button>
@@ -70,6 +71,21 @@
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div></button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Warning YES NO Modal -->
+<div class="modal fade" id="countryCodeRelWarningYesNoMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.warningYesNoMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-deafult" data-dismiss="modal" ng-attr-title="{{vm.vari[0].NO}}" ng-click="vm.clickNoSoftWarning()"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].NO}}</div></button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].YES}}" ng-click="vm.clickYesSoftWarning()"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].YES}}</div></button>
             </div>
         </div>
     </div>

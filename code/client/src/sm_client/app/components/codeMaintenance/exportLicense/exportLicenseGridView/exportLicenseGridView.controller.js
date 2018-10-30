@@ -1,4 +1,4 @@
-// LINT_TAG E269662BB434D203F0BCD50B3759F4551700E7B2BA426FC32AE155BB6CC3CBDF
+// LINT_TAG 45B1CBA65C411C7DA58CB545471A3D673074E422EEDCB99488240632F1671BB6
 'use strict';
 import $log from 'hlog';
 import ExportLicenseController from './../exportLicense.controller';
@@ -93,9 +93,11 @@ class ExportLicenseGridViewController extends ExportLicenseController {
         };
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );  
+            if(e.selectedRowsData[0]){
             self.domain.currentRecordIndex = self.domain.exportLicenseListGridData.indexOf(e.selectedRowsData[0]);
             self.domain.currentSelectedRecord = self.domain.exportLicenseListGridData[self.domain.exportLicenseListGridData.indexOf(e.selectedRowsData[0])];
             //self.loadExportLicenseData(false);           
+            }
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );

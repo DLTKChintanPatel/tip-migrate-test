@@ -1,4 +1,4 @@
-// LINT_TAG 6177E8E14CD82C2153BD1DEA86F548CA4875E89F870B3A4F4AA98ED6B1FA671B
+// LINT_TAG 586DA63673AAF1EBCAA6703E2FBD7318D4CB0EE6E997E0893BEDAB0078633B46
 'use strict';
 
 class exportLicenseLoginIdRelService {
@@ -13,24 +13,26 @@ class exportLicenseLoginIdRelService {
                 dataField: 'loginid',
                 caption: lang.LOGIN_ID,
                 allowEditing: false,
-                validationRules: [
-                    {
-                        type: "required",
-                        message: lang.LOGINID_REQUIRED
-                    }
-                ]
+                // validationRules: [
+                //     {
+                //         type: "required",
+                //         message: lang.LOGINID_REQUIRED
+                //     }
+                // ]
             },
             {
                 alignment: 'center',
-                dataField: 'firstName',
+                dataField: 'firstname',
                 caption: lang.FIRST_NAME,
-                allowEditing: false
+                allowEditing: false,
+                cssClass: 'readonly',
             },
             {
                 alignment: 'center',
-                dataField: 'lastName',
+                dataField: 'lastname',
                 caption: lang.LAST_NAME,
-                allowEditing: false
+                allowEditing: false,
+                cssClass: 'readonly',
             },
             {
                 alignment: 'center',
@@ -51,20 +53,23 @@ class exportLicenseLoginIdRelService {
                 alignment: 'center',
                 dataField: 'revision',
                 caption: lang.REVISION,
-                allowEditing: false
+                allowEditing: false,
+                cssClass: 'readonly',
             },
             {
                 alignment: 'center',
                 dataField: 'dateModified',
                 dateType: 'date',
                 caption: lang.DATE_REVISED,
-                allowEditing: false
+                allowEditing: false,
+                cssClass: 'readonly',
             },
             {
                 alignment: 'center',
                 dataField: 'whoModified',
                 caption: lang.REVISED_BY,
-                allowEditing: false
+                allowEditing: false,
+                cssClass: 'readonly',
             }
         ];
 

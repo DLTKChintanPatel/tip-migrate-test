@@ -1,4 +1,4 @@
-// LINT_TAG 2BD097B2B7CA82F64AA13B04D1CE66E29C85CB374B035C4D4D3CBDBFA4B7E2A8
+// LINT_TAG D3DCC05EF23DB65EA231C5B3702D3B988FCDE1C38FDC2B315AC040334754D44A
 'use strict';
 import $log from 'hlog';
 import LoginIdController from '../loginId.controller';
@@ -12,8 +12,8 @@ import lodash from 'lodash';
 import { openSecurityGroupFindForm } from './../../../common/securityGroupFindForm/securityGroupFindForm.controller'
 
 class securityGroupListController extends LoginIdController {
-    constructor(loginIdSecurityGroupListService, dataService, $state, loginIdDomain, $stateParams, $q, $scope, $location, $timeout) {
-        super('loginidsecuritygrouplist', dataService, loginIdDomain, loginIdSecurityGroupListService, $state, $stateParams, $q, $scope, $timeout, $location);
+    constructor(loginIdSecurityGroupListService, dataService, $state, loginIdDomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService) {
+        super('loginidsecuritygrouplist', dataService, loginIdDomain, loginIdSecurityGroupListService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.fromState = $stateParams.fromState;
@@ -135,8 +135,8 @@ class securityGroupListController extends LoginIdController {
         this.securityGroupListService.saveLoginIdSecurityGroupList(params).then(data=>{
             let message = data.message;
             if (message) {
-                this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
-                angular.element('#warningModal').modal('show');
+                message = this.vari[0][message] ? this.vari[0][message] : message;
+                this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.domain.isEditMode = false;
                 this.deletedSecurityGroups = [];
@@ -257,8 +257,8 @@ class securityGroupListController extends LoginIdController {
 
             if (isDuplicate) {
                 let message = 'DUPLICATE_SECURITY_GROUP_EXISTS';
-                this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
-                angular.element('#warningModal').modal('show');
+                message = this.vari[0][message] ? this.vari[0][message] : message;
+                this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 const deletedIndex = this.deletedSecurityGroups.findIndex(group => group.securityGroup === selectedRows[0].securityGroup);
                 if (deletedIndex !== -1) {
@@ -305,8 +305,8 @@ class securityGroupListController extends LoginIdController {
         this.securityGroupListService.getAllBusinessUnitsData(params).then(data => {
             let message = data.message;
             if (message) {
-                this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
-                angular.element('#warningModal').modal('show');
+                message = this.vari[0][message] ? this.vari[0][message] : message;
+                this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 if (data.allBusinessUnitsData) {
                     this.allBusinessUnitsData = data.allBusinessUnitsData.map(row => {
@@ -341,8 +341,8 @@ class securityGroupListController extends LoginIdController {
         this.securityGroupListService.getAuditTrailData(params).then(data => {
             let message = data.message;
             if (message) {
-                this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
-                angular.element('#warningModal').modal('show');
+                message = this.vari[0][message] ? this.vari[0][message] : message;
+                this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 if (data.auditTrail) {
                     data.auditTrail = data.auditTrail.map(row => {

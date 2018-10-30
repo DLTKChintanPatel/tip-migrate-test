@@ -1,4 +1,4 @@
-// LINT_TAG 144DD95D540FA548BA16CCB383D326145DC77451D376546BF2B2CC416EB5F667
+// LINT_TAG CEF5A1724F72D1EF3DF6A163E1ACD853D3B3E797F7FF100E23BAE55294AACA26
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../components.controller';
@@ -636,7 +636,8 @@ class LoginIdController extends ComponentController {
                 const shouldPreventStateChange =  this.domain.isEditMode && this.checkShouldPreventStateChange();
                 if ( shouldPreventStateChange ) {
                     event.preventDefault();
-                    this.messageDialogBoxService.show(this.vari[0].SAVE_DATA_WARNING, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    angular.element('#loginIdModal').modal( 'show' );
                 }
                 doLogout = false;
 
