@@ -1,4 +1,4 @@
-// LINT_TAG 94CE823F66EFE550291BB033D76614138EC109E7583B47736EBA48E892D0C21
+// LINT_TAG 747A5F76A828F891C21A8F66D3B4E04152E36231B0B8E354088266A818F42371
 'use strict';
 import $log from 'hlog';
 import MenuItemAccessController from '../menuItemAccess.controller';
@@ -16,8 +16,8 @@ import {openAccessControlModule} from '../../../common/moduleSetup/accessControl
 import { openNonConformanceModule } from "../../../common/moduleSetup/nonConformanceModule/nonConformanceModule.controller";
 
 class MenuItemAccessDetailsController extends MenuItemAccessController {
-    constructor(dataService, menuItemAccessDomain, menuItemAccessDetailsService, $state, $stateParams, $q, $scope, $timeout) {
-        super('menuItemAccessDetails', dataService, menuItemAccessDomain, menuItemAccessDetailsService, $state, $stateParams, $q, $scope, $timeout);
+    constructor(dataService, menuItemAccessDomain, menuItemAccessDetailsService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
+        super('menuItemAccessDetails', dataService, menuItemAccessDomain, menuItemAccessDetailsService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         super.activate();
         this.dataService = dataService;
         this.menuItemAccessDetailsScope = $scope;
@@ -65,8 +65,13 @@ class MenuItemAccessDetailsController extends MenuItemAccessController {
     }
 
     confirmCancelChanges() {
-        this.confirmMessage = this.vari[0].CANCEL_CURRENT_CHANGES;
-        angular.element(menuItemAccessDetailsConfirmModal).modal("show");
+        let confirmMessage = this.vari[0].CANCEL_CURRENT_CHANGES;
+        this.messageDialogBoxService.show(confirmMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            .then(response => {
+                if(response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.cancelAccessTypeChanges();
+                }
+            });
     }
 
     setDefaultAccessType() {
@@ -164,8 +169,8 @@ class MenuItemAccessDetailsController extends MenuItemAccessController {
         };
         this.menuItemAccessDetailsService.saveMenuItemAccessList(params).then(data => {
             if (data.message) {
-                this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
-                angular.element('#warningModal').modal('show');
+                let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 if (data.moduleAccessChanges) {
                     this.updateModuleAccessKey(data.moduleAccessChanges);
@@ -189,8 +194,8 @@ class MenuItemAccessDetailsController extends MenuItemAccessController {
         };
         this.menuItemAccessDetailsService.getMenuItemAccessList(params).then(data => {
             if (data.message) {
-                this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
-                angular.element('#warningModal').modal('show');
+                let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 if (data.menuItemAccessList) {
                     this.menuItemAccessGridData = this.buildHierarchyList(data.menuItemAccessList);

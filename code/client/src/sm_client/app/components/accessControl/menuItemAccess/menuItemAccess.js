@@ -1,4 +1,4 @@
-// LINT_TAG 75C00AFC6830EC32DC20D855DE47D789A5D41DA2D7F527CC84C461E88093F07D
+// LINT_TAG 67AA6650A0DE33DE56158682B4DDD92B3AA4F7E6CEEB1EB7BF5C5257A09C0595
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -13,6 +13,7 @@ import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress';
 import 'angular-ui-sortable';
+import messageDialogBox from '../../messageDialogBox/messageDialogBox'
 // import Grid from '../../grid/grid';
 
 let menuItemAccess = angular.module('app.accessControl.menuItemAccess', [
@@ -20,6 +21,7 @@ let menuItemAccess = angular.module('app.accessControl.menuItemAccess', [
         'ui.bootstrap',
         securityGroupList.name,
         menuItemAccessDetails.name,
+        messageDialogBox.name
     ])
     .config(($stateProvider, $urlRouterProvider) => {
         $urlRouterProvider.otherwise('/');

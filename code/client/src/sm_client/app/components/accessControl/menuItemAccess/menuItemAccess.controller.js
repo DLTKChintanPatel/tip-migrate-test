@@ -1,15 +1,16 @@
-// LINT_TAG 60CF9145D7E8A35FE209B969A8A08AF2DA494BE05A30D9B6FD0AD3033B987D84
+// LINT_TAG C8495634386D80BC478238223F1897377FC3A919EAAF88A0C2A2CE36290A65EF
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
 
 class MenuItemAccessController extends ComponentController {
-    constructor(name, dataService, menuItemAccessDomain, menuItemAccessService, $state, $stateParams, $q, $scope, $timeout) {
+    constructor(name, dataService, menuItemAccessDomain, menuItemAccessService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
         super(name, dataService, $state, $q, $scope);
         this.dataService = dataService;
         this.menuItemAccessScope = $scope;
         this.domain = menuItemAccessDomain;
         this.menuItemAccessService = menuItemAccessService;
+        this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
         this.loadAllowedModules();
@@ -43,8 +44,8 @@ class MenuItemAccessController extends ComponentController {
             .getAllowedModules({businessUnit: this.userData.businessUnit})
             .then(data => {
                 if (data.message) {
-                    self.warningMessage = data.message;
-                    angular.element("#menuItemAccessWarningModal").modal("show");
+                    let warningMessage = data.message;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     if (data.moduleList) {
                         this.domain.moduleList = data.moduleList;
@@ -86,17 +87,18 @@ class MenuItemAccessController extends ComponentController {
     }
 
     showWarningForSaveOrCancel( switchTab = false ) {
+        let warningMessage;
         if (switchTab) {
-            this.warningMessage = this.vari[0].PLEASE_SAVE_OR_CANCEL_YOUR_CHANGES_BEFORE_LEAVING_THIS_TAB;
+            warningMessage = this.vari[0].PLEASE_SAVE_OR_CANCEL_YOUR_CHANGES_BEFORE_LEAVING_THIS_TAB;
         } else {
-            this.warningMessage = this.vari[0].PLEASE_SAVE_OR_CANCEL_YOUR_CHANGES_BEFORE_CONTINUING;
+            warningMessage = this.vari[0].PLEASE_SAVE_OR_CANCEL_YOUR_CHANGES_BEFORE_CONTINUING;
         }
-        angular.element("#menuItemAccessWarningModal").modal("show");
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
     }
 
     showWarningForModuleSelect() {
-        this.warningMessage = this.vari[0].PREVENT_UM_0007;
-        angular.element("#menuItemAccessWarningModal").modal("show");
+        let warningMessage = this.vari[0].PREVENT_UM_0007;
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
     }
 
     prevRecord() {
