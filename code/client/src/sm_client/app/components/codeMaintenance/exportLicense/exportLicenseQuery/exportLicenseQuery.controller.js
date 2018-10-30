@@ -1,4 +1,4 @@
-// LINT_TAG E117BF33F469AEAD41A4B0B891B83C0913C6F5ED87A15CB1507122D6DD84BF7
+// LINT_TAG 20B4EF73A7CC6CFF6AA11384E6108E1ED3EF31519AAD5D2733CB01CBD1499603
 'use strict';
 import $log from 'hlog';
 import ExportLicenseController from './../exportLicense.controller';
@@ -19,6 +19,9 @@ class ExportLicenseQueryController extends ExportLicenseController {
         this.domain = exportlicensedomain;
         if(!$state.previousState.name.includes("app.exportlicense")){
             this.domain.clear();
+        }
+        if($stateParams && $stateParams.accessType){
+            this.domain.accessType = $stateParams.accessType;
         }
         this.warningMessage = ""
         let self1= this;

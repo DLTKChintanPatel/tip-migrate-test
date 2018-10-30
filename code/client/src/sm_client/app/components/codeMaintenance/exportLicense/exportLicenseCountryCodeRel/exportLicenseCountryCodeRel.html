@@ -7,7 +7,8 @@
                         <button class="btn btn-default" ng-disabled=" vm.isScreenReadOnlyGrid || vm.domain.currentSelectedRecord.businessUnit != vm.userData.businessUnit || !vm.domain.currentSelectedRecord|| !(vm.domain.currentSelectedRecord.acExportLicensePk > 0)"
                              ng-click="vm.addRow()" ng-attr-title="{{vm.vari[0].NEW}}">
                             <span class="glyphicon glyphicon-plus"></span>
-                        </button><button class="btn btn-default" ng-disabled=" vm.isScreenReadOnlyGrid || vm.disableDeleteButton || vm.domain.currentSelectedRecord.businessUnit != vm.userData.businessUnit || !vm.domain.currentSelectedRecord|| !(vm.domain.currentSelectedRecord.acExportLicensePk > 0)"
+                        </button>
+                        <button class="btn btn-default" ng-disabled=" vm.isScreenReadOnlyGrid || vm.disableDeleteButton || vm.domain.currentSelectedRecord.businessUnit != vm.userData.businessUnit || !vm.domain.currentSelectedRecord|| !(vm.domain.currentSelectedRecord.acExportLicensePk > 0)"
                              ng-click="vm.deleteData()"  ng-attr-title="{{vm.vari[0].DELETE}}">
                             <span class="glyphicon glyphicon-minus"></span>
                         </button>
