@@ -5879,3 +5879,5 @@ IITYPE_P = P - Periodic
 IITYPE_E = E - Engineering
 IITYPE_S = S - Skip Lot
 IITYPE_O = O - Outside Source Inspection
+CONFIRM_INSP_REQUIRED = Receipt Records exist for this Purchase Order and Line. Do you want to change the Inspection Requirement?
+CALC_MASS_SUPPLIER_PERFORM = Ratings for more than one search records are processed. However, the result of the first Vendor record is displayed. Please see "View Monthly Results" for all Supplier Performance ratings.

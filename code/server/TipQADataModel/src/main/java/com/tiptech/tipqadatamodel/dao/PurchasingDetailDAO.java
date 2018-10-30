@@ -147,12 +147,15 @@ public class PurchasingDetailDAO extends BaseDAO {
             if(suppliers.size() > 0){
                 sql.append(") ");
             }
-        }else{
-            if ( supList != null && supList.size() > 0 ) {
-                if ( supList.size() == 1 && (supList.get(0).contains("%") || supList.get(0).contains("_")) ) {
-                    sql.append("and RI.SUPPLIER like :supplier ");
-                } else {
+        } else{
+            if (supList != null && supList.size() > 0) {
+                if (supList.size() > 1) {
                     sql.append("and RI.SUPPLIER IN (:supplier) ");
+                } 
+                else if (!StringHelper.isNullorEmpty(supList.get(0))) {
+                    if (supList.get(0).contains("%") || supList.get(0).contains("_")) {
+                        sql.append("and RI.SUPPLIER like :supplier ");
+                    }
                 }
             } 
             if (!StringHelper.isNullorEmpty(request.getSiteCode())) {
@@ -303,14 +306,16 @@ public class PurchasingDetailDAO extends BaseDAO {
             query.setParameter("supplierPartNumber", request.getSupplierPartNumber());
         }
         
-        if(!Objects.isNull(supplierSiteCodeMap) && !supplierSiteCodeMap.isEmpty()){
-            if ( supList != null && supList.size() > 0 ) {
-                if ( supList.size() == 1 && (supList.get(0).contains("%") || supList.get(0).contains("_")) ) {
-                    query.setParameter("supplier", supList.get(0)); 
-                } else {
+        if (Objects.isNull(supplierSiteCodeMap) || supplierSiteCodeMap.isEmpty()){
+            if (supList != null && supList.size() > 0) {
+                if (supList.size() > 1) {
                     query.setParameterList("supplier", supList);
+                } else if (!StringHelper.isNullorEmpty(supList.get(0))) {
+                    if (supList.get(0).contains("%") || supList.get(0).contains("_")) {
+                        query.setParameter("supplier", supList.get(0)); 
+                    }
                 }
-            }
+            } 
 
             if (!StringHelper.isNullorEmpty(request.getSiteCode())) {
                 query.setParameter("siteCode", request.getSiteCode());
