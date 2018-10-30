@@ -1,4 +1,4 @@
-// LINT_TAG 2835F21B3DC1D6EF8944C1FE2AB7683C15F27BF6B939B5FE3A43D5C35C9196A1
+// LINT_TAG 9BA413F7AFC985A0F09D0EF158A34368A818D43EFFCA2B4E0722F764EA9E53AE
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -436,14 +436,14 @@ public class NonconformanceService {
         }
 
         if(!aRequest.isIsNcViewOnly()) {
-            RecordLockingResponseDTO lockResponse = recordLockingService.lockRecord(ncResponse.getNcsn(), "NC", ncResponse.getLoginId(), ncResponse.getBusinessUnit());
-            if (!lockResponse.isSuccess()) {
+        RecordLockingResponseDTO lockResponse = recordLockingService.lockRecord(ncResponse.getNcsn(), "NC", ncResponse.getLoginId(), ncResponse.getBusinessUnit());
+        if (!lockResponse.isSuccess()) {
                 ncResponse.setRecordAlreadyLocked(true);
-                ncResponse.setMessage(lockResponse.getMessage());
-                ncResponse.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+            ncResponse.setMessage(lockResponse.getMessage());
+            ncResponse.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
             } else {
                 ncResponse.setRecordAlreadyLocked(false);
-            }
+        }
         }
 
         return ncResponse;
@@ -2651,8 +2651,11 @@ public class NonconformanceService {
         });
         List<NclineCls> nclinesCls = nonconformanceDAO.getNclinesCls(ncResponse.getNcsn(), ncResponse.getBusinessUnit());
         if(nclinesD != null && nclinesCls != null && !nclinesCls.isEmpty() && !nclinesD.isEmpty() &&(nclinesCls.size() ==  nclinesD.size())){
-            for(int i=0;i<nclinesD.size()-1;i++){
+            for(int i=0; i< nclinesD.size(); i++){
                 nclinesCls.get(i).setLineQty(nclinesD.get(i).getLineQty());
+                if("F".equals(nonconformance.getNcSerials())){
+                    nclinesCls.get(i).setPhysicalQty(BigDecimal.ZERO);
+                }
             }
         }
         nclinesCls.forEach((ncLineCls) -> {
