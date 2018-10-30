@@ -1,4 +1,4 @@
-// LINT_TAG BDA05F3119024979781CC64445524374F0406D3B18294F95952DA3BAB249EC1C
+// LINT_TAG A08E53B55C822F46B3FDA2CA6642A30CF8B276D99D02EA7C891A35D055FC42E2
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -143,6 +143,10 @@ class ncDiscrepancyController extends NonconformanceController {
         if(this.ncData && this.ncData.nclines){
             for ( let i = 0; i < this.ncData.nclines.length; i++ ) {
                 this.oldCaValues.set( i, this.ncData.nclines[i].canumber );
+                this.ncData.nclines[i].isTextRevised = 'F';
+                this.ncData.nclines[i].isInvestTextRevised = 'F';
+                this.ncData.nclines[i].isAttachmentRevised = 'F';
+                this.ncData.nclines[i].isInvestAttachmentRevised = 'F';
             }
         }
         
@@ -1842,10 +1846,10 @@ class ncDiscrepancyController extends NonconformanceController {
     updateMemosTextForLetter () {
         for ( let i = 0; i < this.ncData.nclines.length; i++ ) {
             if ( this.ncData.nclines[i].isTextRevised == 'T' ) {
-                this.domain.setMemoText( this.ncLineItem.nclineMtsn, this.ncLineItem.ncDesc );
+                this.domain.setMemoText( this.ncData.nclines[i].nclineMtsn, this.ncData.nclines[i].ncDesc );
             }
             if ( this.ncData.nclines[i].isInvestTextRevised == 'T' ) {
-                this.domain.setMemoText( this.ncLineItem.investigationMtsn, this.ncLineItem.ncInvestigation );
+                this.domain.setMemoText( this.ncData.nclines[i].investigationMtsn, this.ncData.nclines[i].ncInvestigation );
             }
         }
     }
@@ -1877,7 +1881,8 @@ class ncDiscrepancyController extends NonconformanceController {
                 "businessUnit": this.userData.businessUnit
             };
 
-            if ( memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0 ) {
+            // if ( memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0 ) {
+            if (this.ncData.nclines[lineIndex].isTextRevised !== 'T') {
                 let memoText = this.domain.getMemoText( memoTextReqDto.mtsn );
 
                 if ( memoText != null ) {
@@ -1895,12 +1900,13 @@ class ncDiscrepancyController extends NonconformanceController {
                 }
             } else {
                 if ( !this.creatingNC ) {
-                    if ( this.ncType.autofillNcdescWithSummary == 'T' && this.ncLineItem.ncLetter == 'A' ) {
+                    if ( this.ncType.autofillNcdescWithSummary == 'T' && this.ncLineItem.ncLetter == 'A' && !this.ncData.nclines[lineIndex].ncDesc) {
                         this.ncData.nclines[lineIndex].ncDesc = this.ncRecord.ncSummary;
                         this.ncData.nclines[lineIndex].isTextRevised = 'T';
-                    } else {
-                        this.ncData.nclines[lineIndex].ncDesc = '';
                     }
+                    // } else {
+                    //     this.ncData.nclines[lineIndex].ncDesc = '';
+                    // }
                 }
                 deferred.resolve( [] );
             }
@@ -1924,7 +1930,8 @@ class ncDiscrepancyController extends NonconformanceController {
                 "businessUnit": this.userData.businessUnit
             };
 
-            if ( memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0 ) {
+            // if ( memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0 ) {
+            if (this.ncData.nclines[lineIndex].isInvestTextRevised !== 'T') {
                 let memoText = this.domain.getMemoText( memoTextReqDto.mtsn );
 
                 if ( memoText != null ) {
@@ -1939,13 +1946,13 @@ class ncDiscrepancyController extends NonconformanceController {
                                 this.ncData.nclines[lineIndex].ncInvestigation = data.text;
                                 this.domain.setMemoText( memoTextReqDto.mtsn, data.text );
                             }
-                            deferred.resolve( [] );
+                           deferred.resolve( [] );
                         } );
                 }
             } else {
-                if ( !this.creatingNC && this.ncData.nclines[lineIndex].ncInvestigation === null ) {
-                    this.ncData.nclines[lineIndex].ncInvestigation = '';
-                }
+                // if ( !this.creatingNC && this.ncData.nclines[lineIndex].ncInvestigation === null ) {
+                //     this.ncData.nclines[lineIndex].ncInvestigation = '';
+                // }
                 deferred.resolve( [] );
             }
         } else {
