@@ -1,4 +1,4 @@
-// LINT_TAG B390685BCF7374C8AACD97A4F30C1344E2EF29435F0171FA5C76D5AA4050F4A7
+// LINT_TAG B6669B69A57F864FE2BBD956DDFE6C5262315A302F26123DC532E187CDB28A79
 'use strict';
 import $log from 'hlog';
 import LoginIdController from '../loginId.controller';
@@ -14,8 +14,8 @@ import {
 } from '../../../grid/grid.controller';
 
 class loginIdSupplierAccessController extends LoginIdController {
-    constructor(loginIdSupplierAccessService, dataService, $state, loginIdDomain, $stateParams, $q, $scope, $location, $timeout) {
-        super('loginidsupplieraccess', dataService, loginIdDomain, loginIdSupplierAccessService, $state, $stateParams, $q, $scope, $timeout, $location);
+    constructor(loginIdSupplierAccessService, dataService, $state, loginIdDomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService) {
+        super('loginidsupplieraccess', dataService, loginIdDomain, loginIdSupplierAccessService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.fromState = $stateParams.fromState;
@@ -196,8 +196,8 @@ class loginIdSupplierAccessController extends LoginIdController {
             this.loginIdSupplierAccessService.getLoginIdSupplierAccess(params)
                 .then(data => {
                     if (data.message) {
-                        self.warningMessage = data.message;
-                        angular.element("#loginIdSupplierAccessWarningModal").modal("show");
+                        let warningMessage = data.message;
+                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
                         if (data.loginIdSupplierAccessList) {
                             this.loginIdSupplierAccessGridData = data.loginIdSupplierAccessList;
@@ -267,8 +267,8 @@ class loginIdSupplierAccessController extends LoginIdController {
             const isFirst = this.loginIdSupplierAccessGridData && this.loginIdSupplierAccessGridData.length;
 
             if (isDuplicate) {
-                this.warningMessage = this.vari[0].DUPLICATE_SUPPLIER_FOR_LOGIN;
-                angular.element('#loginIdSupplierAccessWarningModal').modal('show');
+                let warningMessage = this.vari[0].DUPLICATE_SUPPLIER_FOR_LOGIN;
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 if (data && data.vName) {
                     const newSupplierAccess = {
@@ -353,8 +353,7 @@ class loginIdSupplierAccessController extends LoginIdController {
         this.loginIdSupplierAccessService.getLoginIdSupplierAccessAuditTrail(params).then(data => {
             let message = data.message;
             if (message) {
-                this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
-                angular.element('#warningModal').modal('show');
+                this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 if (data.loginIdSupplierAccessHistoryList) {
                     this.supplierHistoryData = data.loginIdSupplierAccessHistoryList;
@@ -413,8 +412,8 @@ class loginIdSupplierAccessController extends LoginIdController {
         this.loginIdSupplierAccessService.getLoginIdSupplierAccessAllBusinessUnits(params).then(data => {
             let message = data.message;
             if (message) {
-                this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
-                angular.element('#warningModal').modal('show');
+                message = this.vari[0][message] ? this.vari[0][message] : message;
+                this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 if (data.loginIdSupplierAccessBusinessUnitList) {
                     this.allBusinessUnitsData = data.loginIdSupplierAccessBusinessUnitList;
