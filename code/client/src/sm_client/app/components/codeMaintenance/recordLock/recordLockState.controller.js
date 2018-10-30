@@ -1,10 +1,10 @@
-// LINT_TAG E567149E2B441446E1B5E00F9328CA64968C9ED233D16C931ECD1677E9F3CAE8
+// LINT_TAG BD5413EE4D54B18443141E79F057C685452A85FB6989F9BDB5D2C62923810435
 'use strict';
 import RecordLockController from './recordLock.controller'
 
 class RecordLockStateController extends RecordLockController {
-    constructor(dataService, recordLockDomain, recordLockService, $state, $stateParams, $q, $scope, $timeout){
-        super('recordlock', recordLockService, dataService, $state, recordLockDomain, $stateParams, $q, $scope);
+    constructor(dataService, recordLockDomain, recordLockService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService){
+        super('recordlock', recordLockService, dataService, $state, recordLockDomain, $stateParams, $q, $scope, messageDialogBoxService);
         this.scope = $scope;
         this.activate();
     }

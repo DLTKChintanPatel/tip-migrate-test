@@ -1,4 +1,4 @@
-// LINT_TAG 11270F90BE5221DFC5259C002D314783774F3C65EDF364598C7A82E5B806D1EF
+// LINT_TAG A1820D03873A51902B2A107474E585F721B71E9B4C7F7EEA9BA8A5439E8AE60F
 'use strict';
 import $log from 'hlog';
 import RecordLockController from '../recordLock.controller'
@@ -13,8 +13,8 @@ import {
 } from './../../../grid/grid.controller';
 
 class RecordLockListController extends RecordLockController {
-    constructor(recordLockListService, dataService, $state, recordLockDomain, $stateParams, $q, $scope, $location, $timeout) {
-        super("recordLocklList", recordLockListService, dataService, $state, recordLockDomain, $stateParams, $q, $scope)
+    constructor(recordLockListService, dataService, $state, recordLockDomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService) {
+        super("recordLocklList", recordLockListService, dataService, $state, recordLockDomain, $stateParams, $q, $scope, messageDialogBoxService)
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -138,8 +138,13 @@ class RecordLockListController extends RecordLockController {
     }
 
     openUnlockAllWarningModal() {
-        this.warningMessage = this.vari[0]['UNLOCK_ALL_RECORD_LOCK_WARNING'];
-        angular.element("#unlockAllRecordLockWarningModal").modal('show');
+        let warningMessage = this.vari[0]['UNLOCK_ALL_RECORD_LOCK_WARNING'];
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            .then(response => {
+                if(response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.unlockAll();
+                }
+            });
     }
 
     unlockAll() {
@@ -179,8 +184,8 @@ class RecordLockListController extends RecordLockController {
                     });
                 });
             } else {
-                this.warningMessage = data.message;
-                angular.element("#recordLockListWarningModal").modal('show');
+                let warningMessage = data.message;
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             }
         })
     }
