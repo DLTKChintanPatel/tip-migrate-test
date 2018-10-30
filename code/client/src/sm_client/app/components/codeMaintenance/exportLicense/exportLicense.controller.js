@@ -1,4 +1,4 @@
-// LINT_TAG 17CD828C363E21A7416321CC0DAD09F045EBA4A48D23A57028EA5FCDD0B5FCC2
+// LINT_TAG 4C54C1E85291C36925D7775B1E1358BC5BB1089F0149D006A6A29023BA26A798
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../components.controller';
@@ -113,6 +113,12 @@ class ExportLicenseController extends ComponentController {
         this.domain.currentSelectedRecord.isCommentUpdating = false;
         this.domain.recordEdited = false;
         this.scope.$broadcast('CANCEL_DATA');
+    }
+
+    reactivate(){
+        this.domain.currentSelectedRecord.RStatus =  "A";
+        this.scope.$broadcast('REACTIVATE_RECORD');
+        this.saveData();
     }
 
     getLoginRecordsFromDomain(element){

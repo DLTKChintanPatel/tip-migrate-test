@@ -1,4 +1,4 @@
-// LINT_TAG 85439DAA4E1B6ECCBC9B03C37EA1FC47113BD039E7DF43E3A33A69F919E9A58B
+// LINT_TAG E2E6FC70CCF8B5AC7DBAD5DEC10145CED9B0CB9A1ACBC129D0A72F44A34DCC45
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -99,6 +99,11 @@ class ncDiscrepancyController extends NonconformanceController {
         $scope.$on( 'RECORD_CHANGED', function () {
             //Called from UI config tab of NC Type Setup
             self.$state.go( self.stateName, {}, { "reload": self.stateName } );
+        } );
+
+        
+        $scope.$on( 'NC_MODIFY_KEY_DATA_UPDATED', () => {
+            this.getAllocatedBasedOnLetter();
         } );
 
         $scope.$on( 'NC_RECORD_SAVE', () => {

@@ -1,4 +1,4 @@
-// LINT_TAG FED04E6FD979BFAF3AEE4182FED1F50876639C331E3453124866C20FF18F00DE
+// LINT_TAG E269662BB434D203F0BCD50B3759F4551700E7B2BA426FC32AE155BB6CC3CBDF
 'use strict';
 import $log from 'hlog';
 import ExportLicenseController from './../exportLicense.controller';
@@ -29,6 +29,19 @@ class ExportLicenseGridViewController extends ExportLicenseController {
             self.updateGridRow();
         });
 
+        $scope.$on('REACTIVATE_RECORD', function (event, arg) {
+            self.domain.exportLicenseListGridData.splice(currentRecordIndex, 1);
+            if (self.domain.exportLicenseListGridData.length > 0) {
+                self.domain.currentRecordIndex = 0;
+                self.domain.currentSelectedRecord = self.domain.exportLicenseListGridData[0];
+            } else {
+                self.domain.currentRecordIndex = -1;
+                self.domain.currentSelectedRecord = {};
+            }
+            self.updateGridRow();
+            self.loadExportLicenseData(false);
+        });
+
         $scope.$on( 'LANGUAGE_READY', function ( event, arg ) {
             self.vari = self.dataService.returnLanguage();
         } );
@@ -50,7 +63,7 @@ class ExportLicenseGridViewController extends ExportLicenseController {
 
     updateGridRow() {
         let dataGrid = getGridInstance(this.gridListContainer);
-        dataGrid.selectRows(this.currentSelectedRecord, false);
+        dataGrid.selectRows(this.domain.currentSelectedRecord, false);
     }
 
     getListGridConfigs () {
@@ -82,7 +95,7 @@ class ExportLicenseGridViewController extends ExportLicenseController {
             $log.info( 'onSelectionChanged', e );  
             self.domain.currentRecordIndex = self.domain.exportLicenseListGridData.indexOf(e.selectedRowsData[0]);
             self.domain.currentSelectedRecord = self.domain.exportLicenseListGridData[self.domain.exportLicenseListGridData.indexOf(e.selectedRowsData[0])];
-            self.loadExportLicenseData(false);           
+            //self.loadExportLicenseData(false);           
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
