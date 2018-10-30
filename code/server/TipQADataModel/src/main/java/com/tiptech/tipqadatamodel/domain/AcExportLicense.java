@@ -1,8 +1,9 @@
-// LINT_TAG 787501A4E447CF14C1332623A003B3F0D7876F38C8704B87998D4ECB4796D17C
+// LINT_TAG D5D2B37D71D54295485D0DF8DA244FD36CEAE2181F950221312652805C888171
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
@@ -37,6 +38,7 @@ public class AcExportLicense  extends DomainBase {
      private long revision;
      private Long exportCommentMtsn;
      private long attachmentGrp;
+     @JsonProperty("RStatus")
      private String RStatus;
      private String isLicenseDeleted;
 

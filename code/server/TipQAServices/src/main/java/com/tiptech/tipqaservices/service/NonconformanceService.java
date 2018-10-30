@@ -1,4 +1,4 @@
-// LINT_TAG E6EF37A0AE995D80782C60533208623D41311E46A653C1BF0A28AA0DFFC9052
+// LINT_TAG 73A22298F9EAEB57C1A28147835A3225994E6616A111D3F0F406C21211DFF88D
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -2648,8 +2648,11 @@ public class NonconformanceService {
         });
         List<NclineCls> nclinesCls = nonconformanceDAO.getNclinesCls(ncResponse.getNcsn(), ncResponse.getBusinessUnit());
         if(nclinesD != null && nclinesCls != null && !nclinesCls.isEmpty() && !nclinesD.isEmpty() &&(nclinesCls.size() ==  nclinesD.size())){
-            for(int i=0;i<nclinesD.size()-1;i++){
+            for(int i=0; i< nclinesD.size(); i++){
                 nclinesCls.get(i).setLineQty(nclinesD.get(i).getLineQty());
+                if("F".equals(nonconformance.getNcSerials())){
+                    nclinesCls.get(i).setPhysicalQty(BigDecimal.ZERO);
+                }
             }
         }
         nclinesCls.forEach((ncLineCls) -> {

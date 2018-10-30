@@ -1,4 +1,4 @@
-// LINT_TAG 4DD3BE158518B899419E6E8A5BC6E36DF243C784E47E467EFFEBE38863B63480
+// LINT_TAG C8B5AC418A3560ECD8F6C2A10B5777363674BFD3EA71934D4DEA1A4DA533130F
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
@@ -134,7 +134,7 @@ public class AttachmentsService {
         return attachGrp;
     }
     
-    public ReportResponseDTO getUserGuide() throws FileNotFoundException, IOException {
+    public ReportResponseDTO getSqmUserGuide() throws FileNotFoundException, IOException {
         ReportResponseDTO response = new ReportResponseDTO();
         String webAppContextPath = context.getRealPath("");
         
@@ -157,6 +157,33 @@ public class AttachmentsService {
         }
         response.setAttachment(bytes);
         response.setFilename("TIPSQM User Guide.pdf");
+        
+        return response;
+    }
+    
+    public ReportResponseDTO getSfeUserGuide() throws FileNotFoundException, IOException {
+        ReportResponseDTO response = new ReportResponseDTO();
+        String webAppContextPath = context.getRealPath("");
+        
+        String userGuideFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"userGuide"+File.separator+"TIPSFEUserGuide.pdf";
+        logger.debug("UserGuide path: "+userGuideFilePath);
+        
+        InputStream inputStream = null;
+        byte[] bytes = null;
+        try 
+        {
+            inputStream = new FileInputStream(userGuideFilePath);
+            bytes = readFully(inputStream);
+        } 
+        finally
+        {
+            if (inputStream != null)
+            {
+                inputStream.close();
+            }
+        }
+        response.setAttachment(bytes);
+        response.setFilename("TIPSFE User Guide.pdf");
         
         return response;
     }
