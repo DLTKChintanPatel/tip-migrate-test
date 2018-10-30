@@ -1,4 +1,4 @@
-// LINT_TAG 13C067A8FA58A823C9B05B35CA88DBA11A3394C0ED2CD8A2CE6888CFC8FB7B7B
+// LINT_TAG 793EB548894F9F6573E175C570A08D37B04C1EFFA0A8429A51AD3EBDC886B82
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -19,7 +19,10 @@ let exportLicenseQuery = angular.module('exportLicenseQuery', [
         $stateProvider
             .state('app.exportlicense.exportlicensequery', {
                 url: '/exportlicensequery',
-                template: '<exportlicensequery></exportlicensequery>'
+                template: '<exportlicensequery></exportlicensequery>',
+                params: {
+                    accessType: null
+                },
             });
     })
 .directive('exportlicensequery', exportLicenseQueryComponent)

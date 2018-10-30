@@ -2,37 +2,37 @@
     <div class="row">
         <div class="equal-margin col-md-6 col-sm-12">
             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].EXPORT_LICENSE}}">{{vm.vari[0].EXPORT_LICENSE}}</label>
-            <input type="text" class="form-control uppercase" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.exportLicense">
+            <input type="text" class="form-control uppercase" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.exportLicense" ng-disabled="vm.isScreenReadOnly">
         </div>
     </div>
     <div class="row">
         <div class="equal-margin col-md-8 col-sm-12">
             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
-            <input type="text" class="form-control" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.exportLicenseDesc">
+            <input type="text" class="form-control" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.exportLicenseDesc" ng-disabled="vm.isScreenReadOnly">
         </div>
     </div>
     <div class="row">
         <div class="equal-margin col-md-6 col-sm-12">
             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].ISSUING_AGENCY}}">{{vm.vari[0].ISSUING_AGENCY}}</label>
-            <input type="text" class="form-control uppercase" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.exportAgency">
+            <input type="text" class="form-control uppercase" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.exportAgency" ng-disabled="vm.isScreenReadOnly">
         </div>
     </div>
     <div class="row">
         <div class="equal-margin col-md-4 col-sm-12">
             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DESTINATION_COUNTRY}}">{{vm.vari[0].DESTINATION_COUNTRY}}</label>
-            <input type="text" class="form-control uppercase" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.exportDestCountry">
+            <input type="text" class="form-control uppercase" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.exportDestCountry" ng-disabled="vm.isScreenReadOnly">
         </div>
     </div>
     <div class="row">
         <div class="equal-margin col-md-4 col-sm-12">
             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DATE_PREPARED }}">{{vm.vari[0].DATE_PREPARED}}</label>
-            <input type="date" class="form-control input-sm" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.exportDatePrepared">
+            <input type="date" class="form-control input-sm" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.exportDatePrepared" ng-disabled="vm.isScreenReadOnly">
         </div>
     </div>
     <div class="row">
         <div class="equal-margin col-md-4 col-sm-12">
             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].LICENSE_VALID_UNTIL}}">{{vm.vari[0].LICENSE_VALID_UNTIL}}</label>
-            <input type="date" class="form-control input-sm" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.exportDateValid">
+            <input type="date" class="form-control input-sm" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.exportDateValid" ng-disabled="vm.isScreenReadOnly">
         </div>
     </div>
     <!-- License Type Fieldset -->
@@ -43,13 +43,13 @@
                 <div class="col-md-8 col-sm-12">
                     <div class="row" id="radioset">
                         <div class="col-md-3 col-sm-6">
-                            <input type="radio" id="radio2" name="radio"><label for="radio1">{{vm.vari[0].PERMANENT_EXPORT}}</label>
+                            <input type="radio" id="radio2" ng-model="vm.domain.currentSelectedRecord.exportType" name="radio" value="" ng-disabled="vm.isScreenReadOnly"><label>{{vm.vari[0].PERMANENT_EXPORT}}</label>
                         </div>
                         <div class="col-md-3 col-sm-6">
-                            <input type="radio" id="radio3" name="radio"><label for="radio1">{{vm.vari[0].TEMPORARY_EXPORT}}</label>
+                            <input type="radio" id="radio3" ng-model="vm.domain.currentSelectedRecord.exportType" name="radio" value="" ng-disabled="vm.isScreenReadOnly"><label>{{vm.vari[0].TEMPORARY_EXPORT}}</label>
                         </div>
                         <div class="col-md-3 col-sm-6">
-                            <input type="radio" id="radio4" name="radio"><label for="radio1">{{vm.vari[0].TEMPORARY_IMPORT}}</label>
+                            <input type="radio" id="radio4" ng-model="vm.domain.currentSelectedRecord.exportType" name="radio" value="" ng-disabled="vm.isScreenReadOnly"><label>{{vm.vari[0].TEMPORARY_IMPORT}}</label>
                         </div>
                     </div>
                 </div>
@@ -59,7 +59,7 @@
     <div class="row">
         <div class="equal-margin col-md-6 col-sm-12">
             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].PM_DDTC_APPLICANT_REGISTRANT_CODE}}">{{vm.vari[0].PM_DDTC_APPLICANT_REGISTRANT_CODE}}</label>
-            <input type="text" class="form-control uppercase" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.pmddtcCode">
+            <input type="text" class="form-control uppercase" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.pmddtcCode" ng-disabled="vm.isScreenReadOnly">
         </div>
     </div>
     <div class="row">
@@ -94,7 +94,7 @@
             <span>
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].COMMENTS}}">{{vm.vari[0].COMMENTS}}</label>
             </span>
-            <textarea class="form-control form-control-static" rows="5" ng-change="vm.commentModified()" ng-model="vm.domain.currentSelectedRecord.memoText"></textarea>
+            <textarea class="form-control form-control-static" rows="5" ng-change="vm.commentModified()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.domain.currentSelectedRecord.memoText"></textarea>
             <attachmentbar class="dropdown" settings="vm.exportLicenseFormViewAttachSettings"></attachmentbar>
         </div>
     </div>
@@ -121,13 +121,13 @@
                             readonly>
                     </div>
                     <div class="col-md-5 col-sm-12 pull-right">
-                        <button class="btn" title="Beginning" ng-disabled="!vm.allowPrev()" ng-click="vm.firstRecord()"><i
+                        <button class="btn" title="Beginning" ng-disabledd="!vm.allowPrev()" ng-click="vm.firstRecord()"><i
                                 class="glyphicon glyphicon-step-backward noMargin"></i></button>
-                        <button class="btn" title="Back" ng-disabled="!vm.allowPrev()" ng-click="vm.prevRecord()"><i
+                        <button class="btn" title="Back" ng-disabledd="!vm.allowPrev()" ng-click="vm.prevRecord()"><i
                                 class="glyphicon glyphicon-backward noMargin"></i></button>
-                        <button class="btn" title="Forward" ng-disabled="!vm.allowNext()" ng-click="vm.nextRecord()"><i
+                        <button class="btn" title="Forward" ng-disabledd="!vm.allowNext()" ng-click="vm.nextRecord()"><i
                                 class="glyphicon glyphicon-forward noMargin"></i></button>
-                        <button class="btn" title="End" ng-disabled="!vm.allowNext()" ng-click="vm.lastRecord()"><i
+                        <button class="btn" title="End" ng-disabledd="!vm.allowNext()" ng-click="vm.lastRecord()"><i
                                 class="glyphicon glyphicon-step-forward noMargin"></i></button>
                     </div>
                 </div>
