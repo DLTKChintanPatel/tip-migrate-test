@@ -1,4 +1,4 @@
-// LINT_TAG 5706DB112B50371CAC3AB1D727D84EB30EBCEAA1F4827744598D045116FA77C2
+// LINT_TAG 69FB7037605D41F4C499C103469843E369F95474C3328768C92FD002ED05AEAB
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaweb.controller;
 
@@ -21,6 +21,8 @@ import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.LowerConfigurationDTO;
 import com.tiptech.tipqaservices.dto.LowerLevelRowValidationResponseDTO;
 import com.tiptech.tipqaservices.dto.PartNumberValidationResponseDTO;
+import com.tiptech.tipqaservices.dto.SnBOMResponseListDTO;
+import com.tiptech.tipqaservices.dto.SnBomLowerRequestDTO;
 import com.tiptech.tipqaservices.dto.TcBOMLowerRequestDTO;
 import com.tiptech.tipqaservices.dto.TcBOMLowerResponseDTO;
 import com.tiptech.tipqaservices.dto.TcBOMUpperRequestDTO;
@@ -667,7 +669,7 @@ public class TraceableConfigurationController {
     }
 
     @RequestMapping(value = "/tc/complete", method = RequestMethod.PUT)
-    public TcGetResponseDTO traceableConfigurationComplete(@RequestBody traceableConfigurationCompleteRequestDTO req) throws Exception {
+    public  TcGetResponseDTO traceableConfigurationComplete(@RequestBody traceableConfigurationCompleteRequestDTO req) throws Exception {
         TcGetResponseDTO response = null;
         try {
             if (req != null && req.validate()) {
@@ -682,4 +684,18 @@ public class TraceableConfigurationController {
         return response;
     }
 
+    @RequestMapping(value = "/tc/getSnBOMLower", method = RequestMethod.PUT)
+    public @ResponseBody SnBOMResponseListDTO getAllLowerLevelSnBOM(@RequestBody SnBomLowerRequestDTO request) throws Exception {
+        SnBOMResponseListDTO response = null;
+        try {
+//            if (request != null && request.validate()) {
+                response = traceableConfigurationListService.getAllLowerLevelSnBOM(request);
+//            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new SnBOMResponseListDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
 }
