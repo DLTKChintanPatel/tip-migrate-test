@@ -1,11 +1,11 @@
-// LINT_TAG F4BB1549A800EDE9532BA851930D5DFD7E28A4EB17F3FB4577595611CA822203
+// LINT_TAG 4D2AB8A68BF89D64F24DA527EA9B176431EC9A98CC9465C5C67C7B2CD33C47E
 'use strict';
 import $log from 'hlog';
 import CountryCodeController from '../countryCode.controller'
 
 class CountryCodeFormViewController extends CountryCodeController {
-    constructor(countryCodeFormViewService, dataService, $state, countryCodeDomain, $stateParams, $q, $scope, $location, $timeout) {
-        super("countryCodeFormView",countryCodeFormViewService, dataService, $state, countryCodeDomain, $stateParams, $q, $scope)
+    constructor(countryCodeFormViewService, dataService, $state, countryCodeDomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService) {
+        super("countryCodeFormView",countryCodeFormViewService, dataService, $state, countryCodeDomain, $stateParams, $q, $scope, messageDialogBoxService)
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -61,8 +61,8 @@ class CountryCodeFormViewController extends CountryCodeController {
 
     validationCheck(){
         if( !this.record.countryCode ) {
-            this.warningMessage = this.vari[0].ENTER_COUNTRY_CODE;
-            angular.element('#countryCodeForm').modal('show');
+            let warningMessage = this.vari[0].ENTER_COUNTRY_CODE;
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             return true
         }
         return false;
@@ -83,8 +83,8 @@ class CountryCodeFormViewController extends CountryCodeController {
             let self = this;
             if(data.message){
                 let message = data.message;
-                this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
-                angular.element('#countryCodeForm').modal('show');
+                let warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else if (data.gCountryCode){
                 let countryCodeRecord = data.gCountryCode;
                 countryCodeRecord.dateModifiedValue = self.dateToFrmtDateDetailed(countryCodeRecord.dateModified);
@@ -106,6 +106,41 @@ class CountryCodeFormViewController extends CountryCodeController {
                 this.clearDomainFlags();
             }
         });
+    }
+
+    checkGoingToStateToSaveModifiedData () {
+        let goingToState = super.getGoingToState();
+        if (goingToState == "app.codemaintenance.countrycode.countrycodeformview") {
+            return false;
+        }
+        return true;
+    }
+
+    cleanup ( eventType, event ) {
+        $log.info( "cleanup eventType =" + eventType );
+        var doLogout = true;
+        switch ( eventType ) {
+            case "stateChange":
+                super.cleanup();
+                $log.info( "goingtostate=", super.getGoingToState() );
+                 if (this.domain.recordEdited && this.checkGoingToStateToSaveModifiedData()) {
+                    event.preventDefault();
+                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                }
+                doLogout = false;
+
+                break;
+            case "tip:download":
+                doLogout = false;
+                break;
+            case "unloadHandler":
+            case "tip:logout":
+                $log.info( "unloadHandler" );
+                doLogout = false;
+                break;
+        }
+        return doLogout;
     }
 }
 

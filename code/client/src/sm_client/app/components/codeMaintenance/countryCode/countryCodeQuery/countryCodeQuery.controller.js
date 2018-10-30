@@ -1,11 +1,11 @@
-// LINT_TAG CBBB62DFB4A1D5E3E4B9685366C1193CA0D873EC9580A73AC8309074A0B338FC
+// LINT_TAG B5E3AB551F340F0C319B80EF684D6C787EFC603CF6124B36B0CB1B4346EACE80
 'use strict';
 import $log from 'hlog';
 import CountryCodeController from '../countryCode.controller'
 
 class CountryCodeQueryController extends CountryCodeController {
-    constructor(countryCodeQueryService, dataService, $state, countryCodeDomain, $stateParams, $q, $scope, $location, $timeout) {
-        super("countryCodeQuery", countryCodeQueryService, dataService, $state, countryCodeDomain, $stateParams, $q, $scope)
+    constructor(countryCodeQueryService, dataService, $state, countryCodeDomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService) {
+        super("countryCodeQuery", countryCodeQueryService, dataService, $state, countryCodeDomain, $stateParams, $q, $scope, messageDialogBoxService)
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -36,8 +36,8 @@ class CountryCodeQueryController extends CountryCodeController {
             .then( data => {
                 $log.info( 'countryCodeList: ', data );
                 if ( data.message ) {
-                    this.scope.$emit("SET_WARNING_MESS",data.message);
-                    angular.element('#warningMess').modal('show');
+                    let warningMessage = data.message;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     let modifiedData;
                     if(data.countryCodeList != null) {

@@ -1,4 +1,4 @@
-// LINT_TAG CEC29C388CA49F40484E4DA672FBCAF26325DCA1A9701A54782E80790E193ECC
+// LINT_TAG C63C2B8DE5D1D52F5CFC05CDC31D843D42026281E0087C22681C52046F141521
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -13,7 +13,7 @@ import countryCodeList from './countryCodeList/countryCodeList';
 import countryCodeFormView from './countryCodeFormView/countryCodeFormView';
 import countryCodeService from './countryCode.svc';
 import countryCodeDomain from './countryCode.domain';
-
+import messageDialogBox from '../../messageDialogBox/messageDialogBox'
 import 'angular-ui-sortable';
 
 let countryCode = angular.module('countryCode', [
@@ -21,7 +21,8 @@ let countryCode = angular.module('countryCode', [
     'ui.bootstrap',
     countryCodeQuery.name,
     countryCodeList.name,
-    countryCodeFormView.name
+    countryCodeFormView.name,
+    messageDialogBox.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
