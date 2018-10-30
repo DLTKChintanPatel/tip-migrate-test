@@ -1,4 +1,4 @@
-// LINT_TAG 57CB1411319A216598D1CD1BBF024A3D21BC389072500A5045474F950BE7D20C
+// LINT_TAG DA139F0D83BD8F344A2DF59393C9AA2FAAAFB03FA97B67A8B00B05C62168F342
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,6 +8,10 @@ package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.domain.AmPwadmin;
 import com.tiptech.tipqadatamodel.domain.AmType;
+import com.tiptech.tipqadatamodel.dto.AmTypeToCommCritAuditListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.AmTypeToCommCritAuditListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.AmTypeToCommCritListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.AmTypeToCommCritListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AuditSchedulingQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AuditSchedulingTypeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AuditTypeCommonCritRequestDTO;
@@ -51,6 +55,7 @@ import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.MemoResponseDTO;
 import com.tiptech.tipqaservices.dto.ProcessCodeListDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
+import com.tiptech.tipqadatamodel.dto.UpdateAmTypeToCommCritRequestDTO;
 import com.tiptech.tipqaservices.dto.ReassignAuditRequestDTO;
 import com.tiptech.tipqaservices.dto.ReassignAuditResponseDTO;
 import com.tiptech.tipqaservices.dto.RecordLockingResponseDTO;
@@ -937,5 +942,55 @@ public class AuditController {
         }
         return response;
     }
-
+    
+    @RequestMapping(value = "/audit/AmTypeToCommCritAuditList", method = RequestMethod.PUT)
+    public @ResponseBody AmTypeToCommCritAuditListResponseDTO AmTypeToCommCritAuditList(@RequestBody AmTypeToCommCritAuditListRequestDTO request) {
+        AmTypeToCommCritAuditListResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = auditService.AmTypeToCommCritAuditList(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new AmTypeToCommCritAuditListResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            return response;
+        }   
+        return response;
+    }
+    
+    @RequestMapping(value = "/audit/getAmTypeToCommCritList", method = RequestMethod.PUT)
+    public @ResponseBody AmTypeToCommCritListResponseDTO getAmTypeToCommCritList(@RequestBody AmTypeToCommCritListRequestDTO request) {
+        AmTypeToCommCritListResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = auditService.getAmTypeToCommCritList(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new AmTypeToCommCritListResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            return response;
+        }   
+        return response;
+    }
+    
+    @RequestMapping(value = "/audit/updateAmTypeToCommCrit", method = RequestMethod.PUT)
+    public @ResponseBody AmTypeToCommCritListResponseDTO updateAmTypeToCommCrit(@RequestBody UpdateAmTypeToCommCritRequestDTO request) {
+        AmTypeToCommCritListResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = auditService.updateAmTypeToCommCrit(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new AmTypeToCommCritListResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            return response;
+        }   
+        return response;
+    }
 }
