@@ -1,4 +1,4 @@
-// LINT_TAG A08E53B55C822F46B3FDA2CA6642A30CF8B276D99D02EA7C891A35D055FC42E2
+// LINT_TAG 14D4774100D2642C9563EDD9B3CABE95EB5D7C7719691AEA6E4673A1A6471C86
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -99,6 +99,11 @@ class ncDiscrepancyController extends NonconformanceController {
         $scope.$on( 'RECORD_CHANGED', function () {
             //Called from UI config tab of NC Type Setup
             self.$state.go( self.stateName, {}, { "reload": self.stateName } );
+        } );
+
+        
+        $scope.$on( 'NC_MODIFY_KEY_DATA_UPDATED', () => {
+            this.getAllocatedBasedOnLetter();
         } );
 
         $scope.$on( 'NC_RECORD_SAVE', () => {
@@ -1946,7 +1951,7 @@ class ncDiscrepancyController extends NonconformanceController {
                                 this.ncData.nclines[lineIndex].ncInvestigation = data.text;
                                 this.domain.setMemoText( memoTextReqDto.mtsn, data.text );
                             }
-                           deferred.resolve( [] );
+                            deferred.resolve( [] );
                         } );
                 }
             } else {

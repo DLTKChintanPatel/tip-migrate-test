@@ -1,4 +1,4 @@
-// LINT_TAG 3EED2F3BEF225950F0510DDAA9D19E7447673AD2D38AA481F54E6131605E8D32
+// LINT_TAG 35F514B83236CD926957F4C86F500535E0B80F65DB40818BB19FDC1806A58419
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4404,7 +4404,6 @@ class DataService {
     getExportLicenseAuditTrailData(params){
         return this.doPut('exportLicense/auditTrailList', params);
     }
-
     static factory ( $q, $http, restService ) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService( $q, $http, restService );
