@@ -1,9 +1,7 @@
-// LINT_TAG C6E360BEB53377EC2B629F184929029FAB3C774F10E92F1471D4840C4D4D119D
+// LINT_TAG DBB3EC72EC976EBFA494B18D0376AFAAC8F3BB1FFA88D2062E87B63D11A9AD8F
 'use strict';
 import $log from 'hlog';
 import SupplierManagementController from '../supplierManagement.controller';
-import GridController from '../../grid/grid.controller';
-import { gridGetSelectedRowKeys, gridGetSelectedRowsDataAll , getGridInstance } from '../../grid/grid.controller';
 
 class PurchasingDetailController extends SupplierManagementController{
     constructor(purchasingDetailService, dataService, suppliermanagementdomain, $state, $stateParams, $q, $scope, $timeout) {
@@ -21,7 +19,7 @@ class PurchasingDetailController extends SupplierManagementController{
         this.gridViewDataGrid = this.pdService.gridViewDataGrid;
        
         let self = this;
-        $scope.$on('UPDATE_LANG',function(event,arg){
+        $scope.$on('UPDATE_LANG',function(){
             self.vari = self.dataService.returnLanguage();
         });          
         
@@ -162,8 +160,7 @@ class PurchasingDetailController extends SupplierManagementController{
         var self = this;
         $log.info("savePO");
         // is a save actually needed?
-        var test = self.pdService;
-        if   ( self.pdService.currentPOLine.routeCode !== self.pdService.newRouteCode ||
+        if (self.pdService.currentPOLine.routeCode !== self.pdService.newRouteCode ||
                self.pdService.TFtoBoolean(self.pdService.currentPOLine.inspRequired) !== self.pdService.newInspRequired ||
                self.pdService.currentPOLine.poLineNotes !== self.pdService.origPoLineNotes ||
                self.pdService.currentPOLine.planningStatus !== self.pdService.newPlanningStatus ||
@@ -192,7 +189,7 @@ class PurchasingDetailController extends SupplierManagementController{
             if (!(self.pdService.newInspRequired == null)) {
                 if (self.pdService.newInspRequired){
                     inspectionRequiredString = "T"
-                } else  {
+                } else {
                     inspectionRequiredString = "F"
                 }
             }
@@ -223,6 +220,23 @@ class PurchasingDetailController extends SupplierManagementController{
             this.pdService.canSave = false;
         }
         $log.info("canSave: " + this.pdService.canSave);
+    }
+
+    inspReqClick() {
+        if (this.pdService.riSetupData.poInspRequiredValidate == 'M') {
+            this.warningMessage = this.vari[0].CONFIRM_INSP_REQUIRED;
+            angular.element("#warnPoInspRequired").modal("show");
+        }
+    }
+
+    clickWarningYes () {
+        this.newInspRequired = true;
+        angular.element("#warnPoInspRequired").modal("hide");
+    }
+
+    clickWarningNo () {
+        //this.newInspRequired = false;
+        angular.element("#warnPoInspRequired").modal("hide");
     }
 }
 
