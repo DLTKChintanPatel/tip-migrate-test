@@ -1,4 +1,4 @@
-// LINT_TAG 8EDB16F88E0334231EAB28E93633E7602A2BA08ADF5B4B0C935DDA6A71298FA8
+// LINT_TAG 910791EE113382E01A78E462F6153E7A1F15FD76E659E14257FF54067E899EA9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -253,6 +253,45 @@ public class AuditDAO extends BaseDAO{
             cr.add(Restrictions.eq("RStatus", "A"));
             cr.add(Restrictions.eq("businessUnit", businessUnit));
             cr.add(Restrictions.in("auditTypeCode", auditTypesToEdit));
+
+            amTypeRecord = cr.list();
+        } catch (Exception ex) {
+            StringBuilder strBuild = new StringBuilder(150);
+            strBuild.append("Exception occured while trying to extract AM types for editing.")
+                    .append("\n The input parameters are : ")
+                    .append("Audit Type Codes :")
+                    .append(auditTypesToEdit.toString())
+                    .append(" and Business Unit :")
+                    .append(businessUnit);
+            logger.log(Level.ERROR, strBuild.toString(), ex);
+            throw new Exception("There are no AM types configured for editing. Please verify user setup.");//BADRI : TODO from Lang
+        }
+        return amTypeRecord;
+    }
+    
+    public List<AmType> getAmTypeForEditing(List<String> businessUnit, String auditType, String description, List<String> auditTypesToEdit) throws Exception {
+        List<AmType> amTypeRecord = null;
+        try {
+            Session session = sessionFactory.getCurrentSession();
+            Criteria cr = session.createCriteria(AmType.class);
+            cr.add(Restrictions.eq("RStatus", "A"));
+            if(!StringHelper.isNullorEmpty(auditType)){
+                if(auditType.contains("%")){
+                    cr.add(Restrictions.like("auditTypeCode", auditType));
+                }
+                else{
+                    cr.add(Restrictions.eq("auditTypeCode", auditType));
+                }
+            }
+            if(!StringHelper.isNullorEmpty(description)){
+                if(description.contains("%")){
+                    cr.add(Restrictions.like("typeDesc", description));
+                }
+                else{
+                    cr.add(Restrictions.eq("typeDesc", description));
+                }
+            }
+            cr.add(Restrictions.in("businessUnit", businessUnit));
 
             amTypeRecord = cr.list();
         } catch (Exception ex) {
@@ -1739,5 +1778,13 @@ public class AuditDAO extends BaseDAO{
 
     } 
     
+    public List<AmAuditToCrit> getAmTypeToCommCritList(String auditTypeCode, List<String> businessUnit){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(AmAuditToCrit.class);
+        cr.add(Restrictions.eq("auditTypeCode", auditTypeCode));
+        cr.add(Restrictions.in("businessUnit", businessUnit));
+        List<AmAuditToCrit> result = cr.list();
+        return result;
+    }
     
 }

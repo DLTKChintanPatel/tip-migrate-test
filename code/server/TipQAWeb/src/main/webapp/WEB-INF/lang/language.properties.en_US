@@ -5858,3 +5858,4 @@ ENTER_LOCATION_CODE = Enter Location Code
 DUPLICATE_LOCATION_CODE = Duplicate Location Code Exists
 ENTER_VALID_BIN_LOCATION = Please Enter Valid Bin LocationPERMISSION = Permission
 LOGINID_REQUIRED = Login Id Required
+ENTER_VALID_COMMON_CRITERIA = Please Enter A Valid Common Criteria

@@ -1,4 +1,4 @@
-// LINT_TAG 51B57ECF25B562B2AA6F10331550A314647930DC6EA2EC9845C0FD90D3ADC83D
+// LINT_TAG E9DEC19EEF142D484C02D0F30A531A940A86D107514C4E21D9B6D2E8F4F33CF5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -52,6 +52,11 @@ import com.tiptech.tipqadatamodel.domain.GProcessCodes;
 import com.tiptech.tipqadatamodel.domain.GProgramCode;
 import com.tiptech.tipqadatamodel.domain.GVendor;
 import com.tiptech.tipqadatamodel.domain.SrSetup;
+import com.tiptech.tipqadatamodel.dto.AmTypeToCommCritAuditListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.AmTypeToCommCritAuditListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.AmTypeToCommCritDTO;
+import com.tiptech.tipqadatamodel.dto.AmTypeToCommCritListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.AmTypeToCommCritListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentUpdateRequestDTO;
@@ -122,6 +127,7 @@ import com.tiptech.tipqaservices.dto.LocationCodeRequestDTO;
 import com.tiptech.tipqaservices.dto.LocationCodeResponseListDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.QuerySpecificDTO;
+import com.tiptech.tipqadatamodel.dto.UpdateAmTypeToCommCritRequestDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.ReassignAuditRequestDTO;
 import com.tiptech.tipqaservices.dto.ReassignAuditResponseDTO;
@@ -2338,6 +2344,68 @@ public class AuditService {
               // Statements
         }
         return criteriaGroupOrd;
+    }
+    
+    public AmTypeToCommCritAuditListResponseDTO AmTypeToCommCritAuditList(AmTypeToCommCritAuditListRequestDTO req){
+        AmTypeToCommCritAuditListResponseDTO response = new AmTypeToCommCritAuditListResponseDTO();     
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        try {
+            List<AmType> auditTypes = new ArrayList<>();
+            Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
+            List<String> auditTypesToEdit = allowDenyMap.get("AMTypesEdit");
+            if (auditTypesToEdit != null && !auditTypesToEdit.isEmpty()) {
+                auditTypes = auditDAO.getAmTypeForEditing(businessUnits, req.getAuditType(), req.getDescription(), auditTypesToEdit);
+            }
+        response.setAmTypes(auditTypes);
+        } catch (Exception ex) {
+            response.setMessage(ex.getMessage());
+        }
+        return response;
+    }
+    
+    public AmTypeToCommCritListResponseDTO getAmTypeToCommCritList(AmTypeToCommCritListRequestDTO req){
+        AmTypeToCommCritListResponseDTO response = new AmTypeToCommCritListResponseDTO();
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        List<AmAuditToCrit> critRelation = auditDAO.getAmTypeToCommCritList(req.getAuditType(), businessUnits);
+        for(AmAuditToCrit temp : critRelation){
+            AmTypeToCommCritDTO crit = new AmTypeToCommCritDTO();
+            AmCommCrit commCrit = criteriaDAO.getAmCommCrit(temp.getCritCode(), businessUnits);
+            BeanUtils.copyProperties(temp, crit);
+            crit.setDescription(commCrit.getCritDesc());
+            response.addCriteriaCodes(crit);
+        }
+        return response;
+    }
+    
+    public AmTypeToCommCritListResponseDTO updateAmTypeToCommCrit(UpdateAmTypeToCommCritRequestDTO req) throws Exception{
+        AmTypeToCommCritListResponseDTO response = new AmTypeToCommCritListResponseDTO();
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        //AmAuditToCrit crit = criteriaDAO.getAmToCommCrit(req.getCriteriaCode().getCritCode(), req.getCriteriaCode().getAuditTypeCode(), businessUnits);
+        AmAuditToCrit crit = new AmAuditToCrit();
+        BeanUtils.copyProperties(req.getCriteriaCode(), crit);
+        if(req.isIsDeleting()){
+            criteriaDAO.deleteObject(crit);
+        }else{
+            AmCommCrit commCrit = criteriaDAO.getAmCommCrit(req.getCriteriaCode().getCritCode(), businessUnits);
+            if(commCrit == null){
+              response.setMessage("ENTER_VALID_COMMON_CRITERIA");
+            } else{
+                if(!isNullorEmpty(crit.getOrigBusinessUnit())){
+                    crit.setOrigBusinessUnit(req.getBusinessUnit());
+                }
+                if(!isNullorEmpty(crit.getrStatus())){
+                    crit.setrStatus("A");
+                }
+                crit.setWhoModified(userInfo.getLoginId());
+                crit.setDateModified(dateUtils.getCurrentDBDate());
+                criteriaDAO.saveOrUpdate(crit);
+            }
+        }
+        if(!isNullorEmpty(req.getMessage())){
+           response = getAmTypeToCommCritList(new AmTypeToCommCritListRequestDTO(req.getAuditType())); 
+        }
+        
+        return response;
     }
 }
 

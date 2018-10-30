@@ -1,4 +1,4 @@
-// LINT_TAG 3D734F0302CB6BF35873B8DCC09A2F8682088F60B792AE37716246954CE8B037
+// LINT_TAG C0CA9189792FF3C72CA6FA8DD8C7508BD50932EC79EDC4A07224742714953247
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
@@ -1767,4 +1767,31 @@ public class CriteriaDAO extends BaseDAO{
         }
             return isSuccess;
     }
+    
+    public AmCommCrit getAmCommCrit(String critCode, List<String> businessUnits) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(AmCommCrit.class);
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+        cr.add(Restrictions.eq("RStatus", "A"));
+        if(!isNullorEmpty(critCode)){
+            cr.add(Restrictions.like("critCode", critCode));
+        }
+        AmCommCrit amCommCritList = (AmCommCrit) cr.uniqueResult();
+        return amCommCritList;
+    }
+    
+    public AmAuditToCrit getAmToCommCrit(String critCode, String auditTypeCode, List<String> businessUnits) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(AmAuditToCrit.class);
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+        if(!isNullorEmpty(critCode)){
+            cr.add(Restrictions.like("critCode", critCode));
+        }
+        if(!isNullorEmpty(auditTypeCode)){
+            cr.add(Restrictions.like("auditTypeCode", auditTypeCode));
+        }
+        AmAuditToCrit amCommCritList = (AmAuditToCrit) cr.uniqueResult();
+        return amCommCritList;
+    }
+    
 }
