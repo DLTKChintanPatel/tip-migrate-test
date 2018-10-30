@@ -1,10 +1,10 @@
-// LINT_TAG B4329976A8C1A95F53FE61B6197798D277A1EAE0DCE74128FE6A528D8796FC81
+// LINT_TAG 5DA95B8BBC045FF3D69874B57AE9F0AC8FD972531471B23D8B9D0DD5697A173A
 'use strict';
 import DepartmentController from './department.controller'
 
 class DepartmentStateController extends DepartmentController {
-    constructor(dataService, departmentDomain, departmentService, $state, $stateParams, $q, $scope, $timeout){
-        super('department', departmentService, dataService, $state, departmentDomain, $stateParams, $q, $scope);
+    constructor(dataService, departmentDomain, departmentService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService){
+        super('department', departmentService, dataService, $state, departmentDomain, $stateParams, $q, $scope, messageDialogBoxService);
         this.scope = $scope;
         this.activate();
     }
