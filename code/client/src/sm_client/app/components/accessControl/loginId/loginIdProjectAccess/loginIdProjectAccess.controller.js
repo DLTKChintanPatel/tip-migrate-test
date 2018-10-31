@@ -1,4 +1,4 @@
-// LINT_TAG CA71DC082391D509FBABB24A2031CFC1E04D5C2432F9438DAF6BDE7D0B4549E9
+// LINT_TAG 551C2A129FA43DC9117D89E769A729E9ED8EF9A856D4443D7B9567B98573DB5B
 'use strict';
 import $log from 'hlog';
 import LoginIdController from '../loginId.controller';
@@ -33,6 +33,7 @@ class loginIdProjectAccessController extends LoginIdController {
         this.allBusinessUnitsData = [];
         this.globalConfigList = {};
         this.loadData();
+        this.setMenuItemAccess("ACtsProjAccess319");
         var self = this;
         this.loginIdProjectAccessGridCanEdit = !(self.domain.isScreenReadOnly);
         self.result = {};

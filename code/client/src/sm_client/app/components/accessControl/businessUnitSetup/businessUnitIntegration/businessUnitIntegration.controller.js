@@ -1,4 +1,4 @@
-// LINT_TAG 15CEA055B5D30E37249F92F23810F009D734F2250C62235D487CB8F30ED41D04
+// LINT_TAG CC7814D15C73F6BECA5E3144A5C4C2610A6C17AAD08B22F18147D7B67C0A4DA7
 'use strict';
 import $log from 'hlog';
 import BusinessUnitSetupController from '../businessUnitSetup.controller';
@@ -24,6 +24,8 @@ class BusinessUnitIntegrationController extends BusinessUnitSetupController {
             // self.initAttachmentBars();
             self.loadData();
         } );
+
+        this.contractTypeArray = ["O","L","V"]
     }
 
     // initAttachmentBars () {

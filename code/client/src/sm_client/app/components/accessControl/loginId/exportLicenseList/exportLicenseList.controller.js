@@ -1,4 +1,4 @@
-// LINT_TAG 6B92D4F2C323BA4524E2B09EDFF7B3BD8CBA48E88073AB572B2361B3BA75E3C
+// LINT_TAG 7C79C001DD0587ABF2D4260A3E17A159D0BBA9FCD8DA36FFE916286B047C2D4F
 'use strict';
 import $log from 'hlog';
 import LoginIdController from '../loginId.controller';
@@ -15,8 +15,9 @@ class ExportLicenseListController extends LoginIdController {
         this.domain = loginIdDomain;
         this.exportLicenseListService = exportLicenseListService;
         this.parentScope = $scope.$parent.$parent.vm;
+        this.setMenuItemAccess("ACtsExportLicense319");
         this.exportLicenseListGridContainer = 'exportLicenseListGridContainer';
-        this.exportLicenseListGridCanEdit = this.gridCanEdit;
+        this.exportLicenseListGridCanEdit = !this.domain.isScreenReadOnly;
 
         this.getExportLicenseList();
         

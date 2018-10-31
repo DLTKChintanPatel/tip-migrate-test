@@ -1,4 +1,4 @@
-// LINT_TAG D3DCC05EF23DB65EA231C5B3702D3B988FCDE1C38FDC2B315AC040334754D44A
+// LINT_TAG 27E2D50F7D6FA9A70859073E8E1648BFF32D3C76E473EB0DC5C07099F927127C
 'use strict';
 import $log from 'hlog';
 import LoginIdController from '../loginId.controller';
@@ -27,6 +27,7 @@ class securityGroupListController extends LoginIdController {
         this.unChangedSecurityGroupList = [];
         this.deletedSecurityGroups = [];
         this.securityGroupGridData = [];
+        this.setMenuItemAccess("ACtsSecurityGroups319");
         let self = this;
         self.securityGroupListGridCanEdit = !(self.domain.isScreenReadOnly);
         this.loadData();
@@ -69,6 +70,7 @@ class securityGroupListController extends LoginIdController {
             paginate: false
         })
     }
+    
 
     cancelChanges() {
         this.deletedSecurityGroups = [];
