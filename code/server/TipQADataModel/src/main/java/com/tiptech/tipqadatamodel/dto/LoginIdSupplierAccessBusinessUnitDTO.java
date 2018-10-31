@@ -1,4 +1,4 @@
-// LINT_TAG CBD1E70F677275E69AF47D19EBF45E2DD8AC3207EDFC57B79A1EE21517F54D16
+// LINT_TAG 61304F3A1A853BE3C790587092A2289DC723AD30D92B98CF543AED9EBEE1EE20
 package com.tiptech.tipqadatamodel.dto;
 
 public class LoginIdSupplierAccessBusinessUnitDTO {
@@ -14,10 +14,10 @@ public class LoginIdSupplierAccessBusinessUnitDTO {
     public LoginIdSupplierAccessBusinessUnitDTO(Object[] queryResult) {
         this.businessUnit = (String) queryResult[0];
         this.allowBuAccess = (String) queryResult[1];
-        this.loginid = (String) queryResult[1];
-        this.supplier = (String) queryResult[1];
-        this.supplierName = (String) queryResult[1];
-        this.siteCode = (String) queryResult[1];
+        this.loginid = (String) queryResult[2];
+        this.supplier = (String) queryResult[3];
+        this.supplierName = (String) queryResult[4];
+        this.siteCode = (String) queryResult[5];
     }
 
     public String getBusinessUnit() {

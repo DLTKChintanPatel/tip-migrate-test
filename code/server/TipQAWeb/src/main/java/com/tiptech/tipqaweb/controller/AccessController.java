@@ -1,4 +1,4 @@
-// LINT_TAG 73CC3139CBE40C2A7A0A57CC0FCD7DA4592B3299FA46F818A13768BDAA81317F
+// LINT_TAG 3BD7A6EE1EA933CC3703A1A635AA5D49E5C5BA8D4FFBCCE0E5ED78C12C709DA3
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.AcMenuItemListResponseDTO;
@@ -13,7 +13,9 @@ import com.tiptech.tipqadatamodel.dto.SaveNonConformanceModuleDTO;
 import com.tiptech.tipqadatamodel.dto.SecurityGroupListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SecurityGroupListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ncPwAdminResponseDTO;
+import com.tiptech.tipqadatamodel.dto.pwAdminRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqaservices.dto.AcPwadminResponseDTO;
 import com.tiptech.tipqaservices.dto.AllowedModulesRequestDTO;
 import com.tiptech.tipqaservices.dto.AllowedModulesResponseDTO;
 import com.tiptech.tipqaservices.service.AccessService;
@@ -23,6 +25,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
+import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.RestController;
 
 /*
@@ -152,6 +155,22 @@ public class AccessController {
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
 
+        return response;
+    }
+    
+    @RequestMapping(value = "/ac/pwAdmin", method = RequestMethod.PUT)
+    public @ResponseBody
+    AcPwadminResponseDTO getAcPwadmin(@RequestBody pwAdminRequestDTO request) {
+        AcPwadminResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = accessService.getPwadmin(request);
+            }
+        } catch (Exception e) {
+            response = new AcPwadminResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
         return response;
     }
     
