@@ -1,14 +1,13 @@
-// LINT_TAG 64719F568D981118F9B73847BF2C2972D4509416E2B9265BC8962EB4623C1519
+// LINT_TAG 78CBB73711FE8A7F617E5765555003C071D0DC1E42C12DAC7CFE6FC2DE81155E
 'use strict';
 import $log from 'hlog';
 import TitleOccupationController from '../titleOccupation.controller';
 import GridController from '../../../grid/grid.controller';
 import { gridGetSelectedRowKeys , getGridInstance } from '../../../grid/grid.controller';
 
-
 class TitleOccupationQueryController extends TitleOccupationController {
-    constructor(titleOccupationQueryService, dataService, $state, titleOccupationDomain, $stateParams, $q, $scope, $location, $timeout) {
-        super('titleoccupationquery', dataService, titleOccupationDomain, titleOccupationQueryService, $state, $stateParams, $q, $scope, $timeout, $location);
+    constructor(titleOccupationQueryService, dataService, $state, titleOccupationDomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService) {
+        super('titleoccupationquery', dataService, titleOccupationDomain, titleOccupationQueryService, $state, $stateParams, $q, $scope, messageDialogBoxService);
         super.activate();
         this.titleOccupationQueryService = titleOccupationQueryService;
         this.dataService = dataService;
@@ -70,8 +69,8 @@ class TitleOccupationQueryController extends TitleOccupationController {
 
         this.titleOccupationQueryService.getTitleOccupationQueryResult(params).then(data => {
             if(data.message) {
-                this.warningMessage = data.message
-                angular.element("#titleOccupationQueryWarningModal").modal("show");
+                let warningMessage = data.message
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 if(data.personnelTitleList) {
                     this.domain.titleOccupationGridData = data.personnelTitleList;
