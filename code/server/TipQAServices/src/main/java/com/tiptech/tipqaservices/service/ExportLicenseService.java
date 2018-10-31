@@ -1,4 +1,4 @@
-// LINT_TAG FB0A1473327B852F3A5F5E8FB21B258DDEFECF71EF167A8A7844A7638FC5FBA6
+// LINT_TAG F39F936E94E44910C056CB561379D00EBB87F40F2F9A5B7BD6A53E10978CA236
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -123,7 +123,7 @@ public class ExportLicenseService {
         List<String> businessUnits = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());        
         GItemMaster gItemMaster = exportLicenseDAO.getPartProperties(partNumber, businessUnits);
         
-        Boolean restricted = true;
+        Boolean restricted = false;
         Map hm = exportLicense.getPartNumberMap();
         if (isNull(exportLicense.getCountryCodeMap()) || isNull(exportLicense.getLoginId())) {
             throw new IllegalArgumentException(exportLicense.toString());
