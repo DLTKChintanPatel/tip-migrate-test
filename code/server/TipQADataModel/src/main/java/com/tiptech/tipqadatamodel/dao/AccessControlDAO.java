@@ -1,4 +1,4 @@
-// LINT_TAG 168C3EDC805CCEACFBB581451378A76F3B5F78F00C9ABC89C5F11A9E8D6958F1
+// LINT_TAG 653E30901B2545D63DACC62989342BD336F10F11F6CEA3DED04585D0E784FC2
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcIdSupplierRel;
@@ -92,7 +92,7 @@ public class AccessControlDAO extends BaseDAO {
                 .append(" (AC_IDS_BUM.ALLOW_BU_ACCESS = 'T')");
 
         if(!StringHelper.isNullorEmpty(request.getSecurityGroupId())) {
-            sql.append(" AND (AC_IDS.LOGINID IN (SELECT LOGINID FROM AC_ID_SECGRP_REL WHERE (SECURITY_GROUP = :securityGroupId)");
+            sql.append(" AND (AC_IDS.LOGINID IN (SELECT LOGINID FROM AC_ID_SECGRP_REL WHERE (SECURITY_GROUP like :securityGroupId)");
 
             if (StringHelper.isNullorEmpty(request.getAccesToBusinessUnit())) {
                 sql.append("))");
@@ -106,7 +106,13 @@ public class AccessControlDAO extends BaseDAO {
         }
 
         if (!StringHelper.isNullorEmpty(request.getProject())) {
-            sql.append(" AND (AC_IDS.LOGINID IN (SELECT LOGINID FROM G_PROJECT_ID_REL WHERE (PROJECT = :project)");
+            sql.append(" AND (AC_IDS.LOGINID IN (SELECT LOGINID FROM G_PROJECT_ID_REL WHERE ");
+            if(request.getProject().contains("%") || request.getProject().contains("_")){
+                sql.append("(PROJECT like :project)");
+            }
+            else{
+                sql.append("(PROJECT = :project)");
+            }
 
             if (StringHelper.isNullorEmpty(request.getAccesToBusinessUnit())) {
                 sql.append("))");
@@ -116,11 +122,11 @@ public class AccessControlDAO extends BaseDAO {
         }
 
         if (!StringHelper.isNullorEmpty(request.getSupplier())) {
-            sql.append(" AND (AC_IDS.LOGINID IN (SELECT LOGINID FROM AC_ID_SUPPLIER_REL WHERE (SUPPLIER_NUMBER = :supplier)))");
+            sql.append(" AND (AC_IDS.LOGINID IN (SELECT LOGINID FROM AC_ID_SUPPLIER_REL WHERE (SUPPLIER_NUMBER like :supplier)))");
         }
 
         if (!StringHelper.isNullorEmpty(request.getSiteCode())) {
-            sql.append(" AND (AC_IDS.LOGINID IN (SELECT LOGINID FROM AC_ID_SUPPLIER_REL WHERE (SITE_CODE = :siteCode)))");
+            sql.append(" AND (AC_IDS.LOGINID IN (SELECT LOGINID FROM AC_ID_SUPPLIER_REL WHERE (SITE_CODE like :siteCode)))");
         }
 
         if (!StringHelper.isNullorEmpty(request.getAccesToBusinessUnit())) {
@@ -136,11 +142,11 @@ public class AccessControlDAO extends BaseDAO {
         }
 
         if (!StringHelper.isNullorEmpty(request.getFirstname())) {
-            sql.append(" AND (UPPER (AC_IDS.FIRSTNAME) like :firstname)");
+            sql.append(" AND ((AC_IDS.FIRSTNAME) like :firstname)");
         }
 
         if (!StringHelper.isNullorEmpty(request.getLastname())) {
-            sql.append(" AND (UPPER (AC_IDS.LASTNAME) like :lastname)");
+            sql.append(" AND ((AC_IDS.LASTNAME) like :lastname)");
         }
 
         if (request.getDepartmentNumber() != null) {
@@ -231,11 +237,11 @@ public class AccessControlDAO extends BaseDAO {
         }
 
         if (!StringHelper.isNullorEmpty(request.getFirstname())) {
-            query.setParameter("firstname", request.getFirstname().toUpperCase());
+            query.setParameter("firstname", request.getFirstname());
         }
 
         if (!StringHelper.isNullorEmpty(request.getLastname())) {
-            query.setParameter("lastname", request.getLastname().toLowerCase());
+            query.setParameter("lastname", request.getLastname());
         }
 
         if (!StringHelper.isNullorEmpty(request.getDepartmentNumber())) {
