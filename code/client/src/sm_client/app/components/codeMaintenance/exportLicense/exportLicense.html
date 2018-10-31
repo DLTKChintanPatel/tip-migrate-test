@@ -4,9 +4,9 @@
             <h4>{{ vm.vari[0].EXPORT_LICENSE}}</h4>
         </div>
         <div class="col-sm-3">
-            <!-- <span ng-if="!vm.domain.viewOnly && vm.domain.currentSelectedRecord.rstatus == 'I'">
+            <span ng-if="vm.domain.currentSelectedRecord.Rstatus == 'I'">
                 <button class="btn btn-primary btn-md" type="button" ng-click="vm.reactivate()">{{vm.vari[0].REACTIVATE}}</button>
-            </span> -->
+            </span>
         </div>
         <div class="col-md-5 col-sm-6">
             <button class="btn" title="Beginning" ng-disabled="!vm.allowPrev()" ng-click="vm.firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>

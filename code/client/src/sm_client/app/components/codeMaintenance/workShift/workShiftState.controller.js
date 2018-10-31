@@ -1,10 +1,10 @@
-// LINT_TAG A9CA73D452E1F9DB336BB2C8D6AF5EDB57EC33766DB4EF3F4F6410F6395A365F
+// LINT_TAG 29C729691EB847D493FD3B1912C6DDE8CE36EB6EFF59FAA43B5494F3F0492ACF
 'use strict';
 import WorkShiftController from './workShift.controller'
 
 class WorkShiftStateController extends WorkShiftController {
-    constructor(dataService, workShiftDomain, workShiftService, $state, $stateParams, $q, $scope, $timeout){
-        super('workShift', workShiftService, dataService, $state, workShiftDomain, $stateParams, $q, $scope);
+    constructor(dataService, workShiftDomain, workShiftService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService){
+        super('workShift', workShiftService, dataService, $state, workShiftDomain, $stateParams, $q, $scope, messageDialogBoxService);
         this.scope = $scope;
         this.activate();
     }

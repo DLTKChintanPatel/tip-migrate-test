@@ -1,4 +1,4 @@
-// LINT_TAG C7456205709C6BD32B902C89A657F96DF1A3D7024899456DEBFDBFCA53F319A1
+// LINT_TAG D6CE5C9A909621257A4BEEE37200A6954E9C2800DC44CF69A9399A4422782FA6
 'use strict';
 import $log from 'hlog';
 import { openAlternatePartFindForm } from '../../common/alternatePartFindForm/alternatePartFindForm.controller';
@@ -1271,7 +1271,7 @@ class NcIdentificationController extends NonconformanceController {
                     }
                 }
             }
-            if (!userCanEdit || !this.canEditThisStatus || (self.userData.restrictSupplier && !self.isSameLoginIdOrValidApprGrpMember(self.userData.loginId, self.ncRecord.ncWhoResp, self.enums.MODULE_NAME.NC))) {
+            if (!userCanEdit || !this.canEditThisStatus || (this.userData.restrictSupplier && !this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, this.ncRecord.ncWhoResp, this.enums.MODULE_NAME.NC))) {
                 this.setScreenViewOnly();
             }
         }
