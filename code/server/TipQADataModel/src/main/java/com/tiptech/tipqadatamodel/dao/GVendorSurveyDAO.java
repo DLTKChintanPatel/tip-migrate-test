@@ -1,3 +1,4 @@
+// LINT_TAG A1FF20345DD3EDB274D694D27C601AEB475A2ECBCFCDCAC6DAFE160BCDA76119
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -58,10 +59,11 @@ public class GVendorSurveyDAO {
        
        List<GVendorSurvey> surveyList = cr.list();
        
-       if ( surveyList.size() == 0 )
+       if ( (surveyList.size()) == 0 ) {
            return new GVendorSurvey();
-       else
+       } else {
            return (GVendorSurvey)surveyList.get(0);
+       }
     }
     
     public GVendorSurvey getGVendorSurvey(String supplier, String siteCode, String businessUnit, boolean manageSupplierBySiteCode){
@@ -71,6 +73,8 @@ public class GVendorSurveyDAO {
         cr.add(Restrictions.eq("supplier", supplier));
         if(manageSupplierBySiteCode){
             cr.add(Restrictions.eq("siteCode", siteCode));
+        } else {
+            cr.add(Restrictions.eq("siteCode", "N/A"));
         }
         GVendorSurvey surveyList = (GVendorSurvey) cr.uniqueResult();
         if ( surveyList == null ) {
