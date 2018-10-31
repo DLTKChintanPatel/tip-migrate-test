@@ -1,4 +1,4 @@
-// LINT_TAG 3F49DC362C9E16CE14C34E3576EE6691FAFBFBC5E07E15B80EF0BC2559E47AD0
+// LINT_TAG 7A4942D61996EB4DD2EAB1041A72FBBAAC5F3907C5A43B4A3760A7097C0D4C7B
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 import './nonconformance/nonconformance';
@@ -57,6 +57,7 @@ import './codeMaintenance/dataSegment/dataSegment';
 import './codeMaintenance/approvalGroup/approvalGroup';
 import './workInstruction/workInstruction';
 import './accessControl/accessControl';
+import './receivingInspection/receivingInspection';
 // import './codeMaintenance/department/department';
 import DataService from '../common/dataservice/dataService';
 import error from './error/error';
@@ -121,6 +122,7 @@ export default angular.module( 'app.components', [
     'app.ncreports',
     error.name,
     'angularjs-dropdown-multiselect',
-    'app.accessControl'
+    'app.accessControl',
+    'app.receivinginspection'
 ] )
     .controller( 'ComponentController', ComponentController );

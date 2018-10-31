@@ -1,4 +1,4 @@
-// LINT_TAG 86D14081729B035296CA06635786E6087A58B950AC06E67F48E74B02F7D5BAA1
+// LINT_TAG A3A41A3EB7CF9B9AE0E522F83BF20FDC6C96782CADC8A6A5855D3BA6D49F8034
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2127,6 +2127,11 @@ class AppController extends ComponentController {
                                         "isVisible": this.userCanViewPage('RIfrmRIInspect2'),
                                         "name": lang.SOURCE_INSPECTION,
                                         "url": "app.sourceinspection.sourcelist"
+                                    },
+                                    {
+                                        "isVisible": this.userCanViewPage('RIfrmRIInspect2'),
+                                        "name": lang.RECEIVING_INSPECTION,
+                                        "url": "app.receivinginspection.receivinginspectionlist"
                                     },
                                     {
                                         "isVisible": this.userCanViewPage('RIfrmRiPoLineItem2'),
