@@ -5875,3 +5875,4 @@ EL_COUNTRY_CODES_IS_INVALID = Country Code(%1%) on Export License Country Code R
 PART_NUMBER_RECORD_EXPORT_REL_EXIST = The Following Part Number were Duplucate and were not added: (%1%)IS_LICENSE_DELETED = Is License Deleted
 UPPER_PART_NUM = Upper Part Number
 LOWER_PART_NUM = Lower Part Number
+OPERATION_CODE_WITH_OPERATION_CONTROL_SET_TO_INSPECTION_MUST_HAVE_DEFAULT_OPERATION_METHOD_I_OR_S = An Operation Code with Operation Control set to Inspection must have a Default Operation Method 'I' or 'S'
