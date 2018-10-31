@@ -1,4 +1,4 @@
-// LINT_TAG 5B53FD8A2E2F8D6EB93D2993A64E9842A20001853528810AF2E744B5A5C0702B
+// LINT_TAG AE19BA8F5F63E7B616F465CADD7B3B9F40007A3FBC4A72A400ED1FB8370039E9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1419,21 +1419,21 @@ public class ShopFloorService {
         List<String> criteria = new ArrayList<>();
         List<String> joins = new ArrayList<>();
         Map<String, Date> dates = new HashMap<>();
-
-        if ( req.getWorkOrder() != null ) {
+        
+        if ( !StringHelper.isNullorEmpty(req.getWorkOrder())) {
             String str = "G_WORK_ORDERS.WORK_ORDER LIKE '" + req.getWorkOrder() + "'";
             criteria.add( str );
         }
-        if ( req.getPartNumber() != null ) {
+        if ( !StringHelper.isNullorEmpty(req.getPartNumber()) ) {
             String str = "G_WORK_ORDERS.PART_NUMBER LIKE '" + req.getPartNumber() + "'";
             criteria.add( str );
         }
-        if ( req.getSerialnum() != null ) {
+        if ( !StringHelper.isNullorEmpty(req.getSerialnum()) ) {
             String str = "G_SERIAL_ASSIGN.SERIALNUM LIKE '" + req.getSerialnum() + "'";
             criteria.add( str );
             joins.add( "INNER JOIN G_SERIAL_ASSIGN ON G_SERIAL_ASSIGN.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER AND G_SERIAL_ASSIGN.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT" );
         }
-        if ( req.getPartRevision() != null ) {
+        if ( !StringHelper.isNullorEmpty(req.getPartRevision()) ) {
             String str = "G_WORK_ORDERS.PART_REVISION LIKE '" + req.getPartRevision() + "'";
             criteria.add( str );
         }
@@ -1453,15 +1453,15 @@ public class ShopFloorService {
                 dcnt += 2;
             }
         }
-        if ( req.getProject() != null ) {
+        if ( !StringHelper.isNullorEmpty(req.getProject())) {
             String str = "G_WORK_ORDERS.PROJECT LIKE '" + req.getProject() + "'";
             criteria.add( str );
         }
-        if ( req.getContract() != null ) {
+        if ( !StringHelper.isNullorEmpty(req.getContract()) ) {
             String str = "G_WORK_ORDERS.CONTRACT LIKE '" + req.getContract() + "'";
             criteria.add( str );
         }
-        if ( req.getPriority() != null ) {
+        if ( !StringHelper.isNullorEmpty(req.getPriority())) {
             String str = "SFE_PRIORITY.PRIORITY LIKE '" + req.getPriority() + "'";
             criteria.add( str );
             joins.add( "INNER JOIN SFE_PRIORITY ON SFE_PRIORITY.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER AND SFE_PRIORITY.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT" );
@@ -1474,11 +1474,11 @@ public class ShopFloorService {
                 dcnt += 2;
             }
         }
-        if ( req.getWorkOrderType() != null ) {
+        if ( !StringHelper.isNullorEmpty(req.getWorkOrderType())) {
             String str = "G_WORK_ORDERS.WORK_ORDER_TYPE LIKE '" + req.getWorkOrderType() + "'";
             criteria.add( str );
         }
-        if ( req.getAcctClassCode() != null ) {
+        if ( !StringHelper.isNullorEmpty(req.getAcctClassCode())) {
             String str = "G_WORK_ORDERS.ACCT_CLASS_CODE LIKE '" + req.getAcctClassCode() + "'";
             criteria.add( str );
         }
@@ -1486,23 +1486,23 @@ public class ShopFloorService {
             String str = "G_WORK_ORDERS.ORDER_QTY = " + req.getOrderQty().toString();
             criteria.add( str );
         }
-        if ( req.getRouteReleased() != null ) {
+        if ( !StringHelper.isNullorEmpty(req.getRouteReleased())) {
             String str = "G_WORK_ORDERS.ROUTE_RELEASED LIKE '" + req.getRouteReleased() + "'";
             criteria.add( str );
         }
-        if ( req.getWorkOrderStatus() != null ) {
+        if ( !StringHelper.isNullorEmpty(req.getWorkOrderStatus())) {
             String str = "G_WORK_ORDERS.WORK_ORDER_STATUS LIKE '" + req.getWorkOrderStatus() + "'";
             criteria.add( str );
         }
-        if ( req.getPlanner() != null ) {
+        if ( !StringHelper.isNullorEmpty(req.getPlanner())) {
             String str = "G_WORK_ORDERS.PLANNER LIKE '" + req.getPlanner() + "'";
             criteria.add( str );
         }
-        if ( req.getSubjobNum() != null ) {
+        if ( !StringHelper.isNullorEmpty(req.getSubjobNum())) {
             String str = "G_WORK_ORDERS.SUBJOB_NUM LIKE '" + req.getSubjobNum() + "'";
             criteria.add( str );
         }
-        if ( req.getCustomerId() != null ) {
+        if ( !StringHelper.isNullorEmpty(req.getCustomerId())) {
             String str = "G_WORK_ORDERS.CUSTOMER_ID LIKE '" + req.getCustomerId() + "'";
             criteria.add( str );
         }
@@ -1514,11 +1514,11 @@ public class ShopFloorService {
             String str = "G_WORK_ORDERS.WO_OFFSET = " + req.getWoOffset().toString();
             criteria.add( str );
         }
-        if ( req.getWorkSupervisor() != null ) {
+        if ( !StringHelper.isNullorEmpty(req.getWorkSupervisor())) {
             String str = "G_WORK_ORDERS.WORK_SUPERVISOR LIKE '" + req.getWorkSupervisor() + "'";
             criteria.add( str );
         }
-        if ( req.getTemplateRouteCodeUsed() != null ) {
+        if ( !StringHelper.isNullorEmpty(req.getTemplateRouteCodeUsed())) {
             String str = "G_WORK_ORDERS.TEMPLATE_ROUTE_CODE_USED LIKE '" + req.getTemplateRouteCodeUsed() + "'";
             criteria.add( str );
         }
@@ -1526,7 +1526,7 @@ public class ShopFloorService {
             String str = "G_WORK_ORDERS.TEMPLATE_ROUTE_REV_USED = " + req.getTemplateRouteRevUsed().toString();
             criteria.add( str );
         }
-        if ( req.getRouteType() != null ) {
+        if ( !StringHelper.isNullorEmpty(req.getRouteType()) ) {
             String str = "G_WORK_ORDERS.ROUTE_TYPE LIKE '" + req.getRouteType() + "'";
             criteria.add( str );
         }
