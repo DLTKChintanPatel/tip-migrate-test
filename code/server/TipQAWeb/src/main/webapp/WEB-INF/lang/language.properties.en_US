@@ -5887,3 +5887,4 @@ MANUFACTURER_PROCESS_REF = Manufacturer Process Ref.
 DELIVERY_DATE_DETAILS = Delivery Date Detail
 ADDREMOVE_SN = Add / Remove SN
 ADDREMOVE_TRACEABILITY = Add / Remove Traceability
+TYPE_OF_CRIT = Type of Criteria

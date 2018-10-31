@@ -1,4 +1,4 @@
-// LINT_TAG 7FBBD88CAEC18ECF858D991F0609C2A4EA9B2B38C7067FDF286C4DFF83E9B351
+// LINT_TAG A7322141829FED52C27F357977931D3577B8FF107A99D3F0900F19FE8236DA4B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,7 +6,6 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
-import static com.tiptech.tipqadatamodel.dao.InspectionDAO.logger;
 import com.tiptech.tipqadatamodel.domain.GClauseCode;
 import com.tiptech.tipqadatamodel.domain.RiNumResult;
 import com.tiptech.tipqadatamodel.domain.RiPoLineItem;
@@ -17,7 +16,10 @@ import com.tiptech.tipqadatamodel.domain.RiSrcResultAudit;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.PoClauseDetailDTO;
 import com.tiptech.tipqadatamodel.dto.PoClauseDetailRequestDTO;
+import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.ReceiverQueryResponseDTO;
+import com.tiptech.tipqadatamodel.dto.ReceivingInspectionRecordDTO;
+import com.tiptech.tipqadatamodel.dto.SelectDTO;
 import com.tiptech.tipqadatamodel.enums.RecordStatus;
 import java.math.BigDecimal;
 import java.time.LocalDate;
@@ -25,9 +27,12 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Date;
 import java.util.List;
+import java.util.Map;
 import static java.util.Objects.isNull;
 import java.util.stream.Collectors;
 import org.apache.commons.beanutils.BeanUtils;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
@@ -35,6 +40,7 @@ import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
 import org.hibernate.criterion.Disjunction;
 import org.hibernate.criterion.Restrictions;
+import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -42,6 +48,8 @@ import org.springframework.transaction.annotation.Transactional;
 @Repository(value = "ReceivingDAO")
 @Transactional
 public class ReceivingDAO extends BaseDAO {
+    
+    final static Logger logger = LogManager.getLogger(ReceivingDAO.class);
     
     @Autowired
     private SessionFactory sessionFactory;
@@ -542,4 +550,168 @@ public class ReceivingDAO extends BaseDAO {
         query.executeUpdate();
     }
     
+    public List<ReceivingInspectionRecordDTO> queryRiList(List<String> buList, QueryOptionsDTO qOptions) {
+        List<ReceivingInspectionRecordDTO> results = new ArrayList<>();
+        
+        List<SelectDTO> selects = qOptions.getSelects();
+        
+        StringBuilder sql = new StringBuilder(6144);
+        sql.append("SELECT RI_RECORD.RECEIVER_NUM, \n");
+        sql.append("  RI_RECORD.RISN, \n");
+        sql.append("  RI_RECORD.INSP_ORIGIN, \n");
+        sql.append("  RI_RECORD.INSP_STATUS, \n");
+        sql.append("  RI_RECORD.INSP_PRIORITY, \n");
+        sql.append("  RI_RECORD.PART_NUMBER, \n");
+        sql.append("  RI_RECORD.LOT_QTY, \n");
+        sql.append("  RI_RECORD.PART_CRITICALITY_CODE, \n");
+        sql.append("  RI_RECORD.PART_FAMILY, \n");
+        sql.append("  RI_RECORD.SUPPLIER, \n");
+        sql.append("  RI_RECORD.SITE_CODE, \n");
+        sql.append("  RI_RECORD.SUPPLIER_PART_NUMBER, \n");
+        sql.append("  RI_RECORD.MANUFACTURER, \n");
+        sql.append("  RI_RECORD.MFG_PART_NUMBER, \n");
+        sql.append("  RI_RECORD.MFG_CAGE_CODE, \n");
+        sql.append("  RI_RECORD.DUE_DATE,\n");
+        sql.append("  RI_RECORD.UNIT_OF_MEASURE, \n");
+        sql.append("  RI_RECORD.PO_NUMBER, \n");
+        sql.append("  RI_RECORD.RELEASE_NUM, \n");
+        sql.append("  RI_RECORD.LINE_NUMBER, \n");
+        sql.append("  RI_RECORD.PURCH_PRICE, \n");
+        sql.append("  RI_RECORD.RECEIPT_LINE, \n");
+        sql.append("  RI_RECORD.INSP_BY, \n");
+        sql.append("  RI_RECORD.DATE_INSP,\n");
+        sql.append("  RI_RECORD.QTY_ACCEPTED,\n");
+        sql.append("  RI_RECORD.QTY_REJECTED,\n");
+        sql.append("  RI_RECORD.QTY_MRB, \n");
+        sql.append("  RI_RECORD.QTY_SCRAP, \n");
+        sql.append("  RI_RECORD.QTY_DESTROYED, \n");
+        sql.append("  RI_RECORD.FACTORY_CODE, \n");
+        sql.append("  RI_RECORD.COUNTRY, \n");
+        sql.append("  RI_RECORD.COUNTRY_OF_MELT, \n");
+        sql.append("  RI_RECORD.WORK_ORDER, \n");
+        sql.append("  RI_RECORD.STEP_ORDER, \n");
+        sql.append("  RI_RECORD.STEP_ORDER_DESC, \n");
+        sql.append("  RI_RECORD.LOCATION, \n");
+        sql.append("  RI_RECORD.PART_BUYER, \n");
+        sql.append("  RI_RECORD.WAREHOUSE, \n");
+        sql.append("  RI_RECORD.DATE_COMPLETED, \n");
+        sql.append("  RI_RECORD.WDS_PROJECT, \n");
+        sql.append("  RI_RECORD.CONTRACT,\n");
+        sql.append("  RI_RECORD.PART_REVISION,\n");
+        sql.append("  RI_RECORD.QTY_OPEN, \n");
+        sql.append("  RI_RECORD.INSP_REQUIRED, \n");
+        sql.append("  RI_RECORD.DATE_REC, \n");
+        sql.append("  RI_RECORD.TIME_SPENT, \n");
+        sql.append("  RI_RECORD.COMM_REF_NUM, \n");
+        sql.append("  RI_RECORD.PART_GROUP, \n");
+        sql.append("  RI_RECORD.CURRENT_OPERATION, \n");
+        sql.append("  RI_RECORD.CURRENT_OPER_DESC, \n");
+        sql.append("  RI_RECORD.HOST_ORDER_NUMBER, \n");
+        sql.append("  RI_RECORD.IS_SERIALIZED, \n");
+        sql.append("  RI_RECORD.SRC_DATE_INSERTED,\n");
+        sql.append("  RI_RECORD.IITYPE, \n");
+        sql.append("  RI_RECORD.STARTED_BY, \n");
+        sql.append("  RI_RECORD.WHO_MODIFIED, \n");
+        sql.append("  RI_RECORD.AUTO_RECEIVER, \n");
+        sql.append("  RI_RECORD.PROGRAM_CODE, \n");
+        sql.append("  RI_RECORD.REINSPECT, \n");
+        sql.append("  RI_RECORD.HAS_INSPECTOR_ATTACH, \n");
+        sql.append("  RI_RECORD.ARD_NUMBER, \n");
+        sql.append("  RI_RECORD.DATE_CREATED, \n");
+        sql.append("  RI_RECORD.SALES_ORDER_NUMBER, \n");
+        sql.append("  RI_RECORD.SALES_ORDER_LINE_NUMBER, \n");
+        sql.append("  RI_RECORD.CUSTOMER_NUMBER, \n");
+        sql.append("  RI_RECORD.HOST_ORGANIZATION, \n");
+        sql.append("  RI_RECORD.SRCSN, \n");
+        sql.append("  RI_MASTER.USE_AS_SKIP_LOT, \n");
+        sql.append("  RI_MASTER.LOTS_SKIPPED, \n");
+        sql.append("  RI_MASTER.SKIP_FREQUENCY, \n");
+        sql.append("  RI_MASTER.QUAL_LOTS_COMPL, \n");
+        sql.append("  RI_MASTER.QUAL_LOTS_REQ, \n");
+        sql.append("  RI_MASTER.LAST_INSPECTION, \n");
+        sql.append("  RI_MASTER.OVERRIDE_DAYS, \n");
+        sql.append("  RI_MASTER.FORCE_F_ON_NEXT_R, \n");
+        sql.append("  RI_MASTER.USE_AS_FIRST_RCPT, \n");
+        sql.append("  RI_MASTER.FIRST_DATE, \n");
+        sql.append("  RI_SKIP_LOT_TMPL.SKIP_FREQUENCY AS T_SKIP_FREQ, \n");
+        sql.append("  RI_SKIP_LOT_TMPL.QUAL_LOTS_REQ AS T_QUAL_LOTS_REQ, \n");
+        sql.append("    AC_IDS.FIRSTNAME, \n");
+        sql.append("  AC_IDS.LASTNAME, \n");
+        sql.append("  G_ITEM_MASTER.PART_DESC, \n");
+        sql.append("  G_ITEM_MASTER.PART_IS_ON_HOLD, \n");
+        sql.append("  RI_PO_LINE_ITEM.CONTRACT_HEADER, \n");
+        sql.append("  RI_PO_LINE_ITEM.CONTRACT_LINE_ITEM, \n");
+        sql.append("  RI_PO_LINE_ITEM.PRIORITY_RATING, \n");
+        sql.append("  G_VENDOR.V_NAME");
+        // handle selection additions here
+        for ( SelectDTO s : selects ) {
+            sql.append(", \n");
+            sql.append(s.getDbField());
+            sql.append(" AS ");
+            sql.append(s.getSelectAs());
+        }
+        sql.append(" \n");
+        
+        sql.append("FROM RI_RECORD \n");
+        sql.append("LEFT JOIN G_ITEM_MASTER ON G_ITEM_MASTER.PART_NUMBER = RI_RECORD.PART_NUMBER AND G_ITEM_MASTER.BUSINESS_UNIT IN ( :buList ) \n");
+        sql.append("LEFT JOIN AC_IDS ON AC_IDS.LOGINID = RI_RECORD.INSP_BY \n");
+        sql.append("LEFT JOIN RI_PO_LINE_ITEM ON RI_PO_LINE_ITEM.PO_NUMBER = RI_RECORD.PO_NUMBER \n");
+        sql.append("    AND RI_PO_LINE_ITEM.PO_LINE = RI_RECORD.LINE_NUMBER \n");
+        sql.append("    AND RI_PO_LINE_ITEM.RELEASE_NUM = RI_RECORD.RELEASE_NUM \n");
+        sql.append("    AND RI_PO_LINE_ITEM.BUSINESS_UNIT = RI_RECORD.BUSINESS_UNIT \n");
+        sql.append("LEFT JOIN G_VENDOR ON G_VENDOR.V_NUMBER = RI_RECORD.SUPPLIER AND G_VENDOR.BUSINESS_UNIT IN ( :buList ) \n");
+        sql.append("LEFT JOIN RI_MASTER M ON (M.PART_NUMBER = RD.PART_NUMBER) \n");
+        sql.append("    AND (M.BUSINESS_UNIT = RD.BUSINESS_UNIT) \n");
+        sql.append("    AND (M.R_STATUS = 'A') \n");
+        sql.append("    AND ( (M.PART_REVISION = RD.PART_REVISION) \n");
+        sql.append("      OR (M.PART_REVISION = 'N/A')) \n");
+        sql.append("    AND ( (M.MANUFACTURER = RD.MANUFACTURER) \n");
+        sql.append("      OR (M.MANUFACTURER = 'N/A')) \n");
+        sql.append("    AND ( (M.SUPPLIER = RD.SUPPLIER)\n");
+        sql.append("      OR ( (RD.SUPPLIER IS NULL) AND (M.SUPPLIER = 'N/A'))) \n");
+        sql.append("    AND (   (M.SITE_CODE = RD.SITE_CODE) \n");
+        sql.append("      OR ( (RD.SITE_CODE IS NULL) AND (M.SITE_CODE = 'N/A'))) \n");
+        sql.append("LEFT JOIN RI_SKIP_LOT_TMPL T ON (T.PART_GROUP = RD.PART_GROUP) \n");
+        sql.append("    AND (T.BUSINESS_UNIT = RD.BUSINESS_UNIT OR T.BUSINESS_UNIT = 'NULL') \n");
+        sql.append("    AND (T.R_STATUS = 'A') \n");
+        sql.append("    AND (T.SKIP_FREQUENCY > 0) \n");
+        
+        for (String join : qOptions.getJoins()) {
+            sql.append(join);
+            sql.append("\n");
+        }
+        
+        sql.append("WHERE RI_RECORD.R_STATUS = 'A' \n");
+        sql.append("  AND RI_RECORD.BUSINESS_UNIT = :busUnit \n");
+        
+        for (String crit : qOptions.getCriteria()) {
+            sql.append(crit);
+            sql.append("\n");
+        }
+        
+        logger.debug("queryRiList: " + sql.toString());
+        
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        
+        query.setParameter("busUnit", buList.get(0));
+        query.setParameterList("buList", buList);
+        
+        Map<String, List> vars = qOptions.getLists();
+        for (String key : vars.keySet()) {
+            query.setParameterList(key, vars.get(key));
+        }
+        Map<String, Date> dates = qOptions.getDates();
+        for (String key : dates.keySet()) {
+            query.setParameter(key, dates.get(key));
+        }
+
+        List<Object[]> queryResponse = query.list();
+
+        for (Object item[] : queryResponse) {
+            //TODO
+        }
+        
+        return results;
+    }
 }

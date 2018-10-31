@@ -1,4 +1,4 @@
-// LINT_TAG 51435618F80E059C7F5DF8320ED72C36C0560DAB3A549CA33B762382F821F465
+// LINT_TAG 235AC6034A636DABB17236F011AEED298660AE91C24D23341DD89DDC6EA05217
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
@@ -8,22 +8,27 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RestController;
 import com.tiptech.tipqaservices.dto.RIListResponseDTO;
+import com.tiptech.tipqaservices.service.ReceivingInspectionService;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import org.springframework.beans.factory.annotation.Autowired;
 
 @RestController(value = "ReceivingInspectionController")
 public class ReceivingInspectionController {
     
     final static Logger logger = LogManager.getLogger(ReceivingInspectionController.class);
     
+    @Autowired
+    private ReceivingInspectionService receivingInspectionService;
+    
     @RequestMapping(value = "/Ri/queryRIList", method = RequestMethod.PUT)
     public RIListResponseDTO queryRiList(@RequestBody QueryRequestDTO req) {
         RIListResponseDTO response = null;
         try {
             if (true || (req != null && req.validate())) {
-                response = null;
+                response = receivingInspectionService.queryRiList(req);
             }
-        } catch (Exception e) {
+        } catch (Throwable e) {
             response = new RIListResponseDTO();
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
