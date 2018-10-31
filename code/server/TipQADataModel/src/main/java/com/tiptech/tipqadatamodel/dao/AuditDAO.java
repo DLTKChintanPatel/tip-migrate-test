@@ -1,4 +1,4 @@
-// LINT_TAG 910791EE113382E01A78E462F6153E7A1F15FD76E659E14257FF54067E899EA9
+// LINT_TAG 54FDE4867DE40DBD48C95E6EF0F72EC8A770D80067DCA950BB6ADD811440B499
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -221,7 +221,7 @@ public class AuditDAO extends BaseDAO{
         return amTypeRecord; 
     }
     
-    public List<AmType> getAmTypeForViewing(List<String> buList, List<String> auditTypesToView) throws Exception {
+    public List<AmType> getAmTypeForViewing(List<String> buList, List<String> auditTypesToView, String auditTypeCode, String typeDesc) throws Exception {
         List<AmType> amTypeRecord = null;
         try {
             Session session = sessionFactory.getCurrentSession();
@@ -229,6 +229,12 @@ public class AuditDAO extends BaseDAO{
             cr.add(Restrictions.eq("RStatus", "A"));
             cr.add(Restrictions.in("businessUnit", buList));
             cr.add(Restrictions.in("auditTypeCode", auditTypesToView));
+            if(!StringHelper.isNullorEmpty(auditTypeCode)){
+                cr.add(Restrictions.in("auditTypeCode", auditTypeCode));
+            }
+            if(!StringHelper.isNullorEmpty(typeDesc)){
+                cr.add(Restrictions.in("typeDesc", typeDesc));
+            }
 
             amTypeRecord = cr.list();
         } catch (Exception ex) {

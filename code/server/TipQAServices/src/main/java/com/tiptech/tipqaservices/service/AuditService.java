@@ -1,4 +1,4 @@
-// LINT_TAG E9DEC19EEF142D484C02D0F30A531A940A86D107514C4E21D9B6D2E8F4F33CF5
+// LINT_TAG FE53E50096BE53380A6DA1B2B2D716004A397BF67136A2F19FE9B23AAAD042C6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -69,6 +69,8 @@ import com.tiptech.tipqadatamodel.dto.AuditTypeCommonCritResponseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CommonCriteriaQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DMAttachmentRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GetAmProccessCodeListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GetAmProccessCodeListResponseDTO;
 import com.tiptech.tipqaservices.dto.AmAuditToCommCodeTabDTO;
 import com.tiptech.tipqaservices.dto.AmAuditToPartNumTabDTO;
 import com.tiptech.tipqaservices.dto.AmAuditToPgrpTabDTO;
@@ -128,6 +130,7 @@ import com.tiptech.tipqaservices.dto.LocationCodeResponseListDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.QuerySpecificDTO;
 import com.tiptech.tipqadatamodel.dto.UpdateAmTypeToCommCritRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ViewableAuditTypeListRequestDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.ReassignAuditRequestDTO;
 import com.tiptech.tipqaservices.dto.ReassignAuditResponseDTO;
@@ -714,7 +717,7 @@ public class AuditService {
         return response;
     }
     
-    public AmTypeListResponseDTO getAvailableAmTypeForView() {
+    public AmTypeListResponseDTO getAvailableAmTypeForView(ViewableAuditTypeListRequestDTO req) {
         
         AmTypeListResponseDTO response = new AmTypeListResponseDTO();
         try {
@@ -724,7 +727,7 @@ public class AuditService {
             Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
             List<String> auditTypesToView = allowDenyMap.get("AMTypesView");
             if (auditTypesToView != null && !auditTypesToView.isEmpty()) {
-                auditTypes = auditDAO.getAmTypeForViewing(buList, auditTypesToView);
+                auditTypes = auditDAO.getAmTypeForViewing(buList, auditTypesToView, req.getAuditTypeCode(), req.getTypeDesc());
             }
             for (AmType amType : auditTypes) {
                 AmTypeDTO amTypeDto = new AmTypeDTO();
@@ -2405,6 +2408,14 @@ public class AuditService {
            response = getAmTypeToCommCritList(new AmTypeToCommCritListRequestDTO(req.getAuditType())); 
         }
         
+        return response;
+    }
+    
+    public GetAmProccessCodeListResponseDTO getAmProccessCodeListList(GetAmProccessCodeListRequestDTO req){
+        GetAmProccessCodeListResponseDTO response = new GetAmProccessCodeListResponseDTO();
+        List<String> businessUnitList = businessUnitService.getAmListOfCBUAndMBU();
+        List<GProcessCodes> processCodeList = criteriaDAO.getAmProcessCode(req.getProcessCode(), req.getDescription(), businessUnitList);
+        response.setProcessCodeList(processCodeList);
         return response;
     }
 }

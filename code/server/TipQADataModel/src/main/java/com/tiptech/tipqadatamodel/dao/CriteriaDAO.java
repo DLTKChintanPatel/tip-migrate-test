@@ -1,4 +1,4 @@
-// LINT_TAG C0CA9189792FF3C72CA6FA8DD8C7508BD50932EC79EDC4A07224742714953247
+// LINT_TAG 917B415ED1C9BA2133DCF9EED06EF8EA1A59F395EAE03A315D756AB1BF042E57
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
@@ -11,6 +11,7 @@ import com.tiptech.tipqadatamodel.domain.AmCriteria;
 import com.tiptech.tipqadatamodel.domain.AmPgrpToCrit;
 import com.tiptech.tipqadatamodel.domain.AmProcessToCrit;
 import com.tiptech.tipqadatamodel.domain.AmProcessToCritHist;
+import com.tiptech.tipqadatamodel.domain.GProcessCodes;
 import com.tiptech.tipqadatamodel.domain.IpCommCrit;
 import com.tiptech.tipqadatamodel.domain.IpCommToCrit;
 import com.tiptech.tipqadatamodel.domain.IpCommToCritExt;
@@ -535,7 +536,12 @@ public class CriteriaDAO extends BaseDAO{
             if (isNewRecord) {
                 session.save(amCommToCrit);
             } else {
-                session.update(amCommToCrit);
+                if(amCommToCrit.getrStatus().equals("I")){
+                   session.delete(amCommToCrit);
+                }else{
+                   session.update(amCommToCrit); 
+                }
+                
             }
             session.save(amCommToCritHist);
             tx.commit();
@@ -580,7 +586,9 @@ public class CriteriaDAO extends BaseDAO{
                         " JOIN AM_COMM_CRIT \n" +
                         " ON AM_PROCESS_TO_CRIT.CRIT_CODE = AM_COMM_CRIT.CRIT_CODE \n" +
                         " AND AM_PROCESS_TO_CRIT.ORIG_BUSINESS_UNIT = AM_COMM_CRIT.BUSINESS_UNIT \n" +
-                        " WHERE AM_COMM_CRIT.R_STATUS        = 'A' AND AM_PROCESS_TO_CRIT.R_STATUS = :rStatus \n" +
+                        " WHERE AM_COMM_CRIT.R_STATUS        = 'A' \n" +
+                        // taken out because legacy does not take rStatus so old records would not appear
+                       // " AND AM_PROCESS_TO_CRIT.R_STATUS = :rStatus \n" +
                         " AND AM_PROCESS_TO_CRIT.BUSINESS_UNIT IN (:businessUnitList) \n" +
                         " AND AM_PROCESS_TO_CRIT.PROCESS_CODE = :processCode");
             
@@ -590,12 +598,12 @@ public class CriteriaDAO extends BaseDAO{
         //Add parameters in:
         query.setParameterList("businessUnitList", businessUnits);
         query.setParameter("processCode", processCode);
-        if(activatedCriterias){
-            query.setParameter("rStatus", "A");
-        }
-        else{
-            query.setParameter("rStatus", "I");
-        }
+//        if(activatedCriterias){
+//            query.setParameter("rStatus", "A");
+//        }
+//        else{
+//            query.setParameter("rStatus", "I");
+//        }
         //Execute query and get response:
          List<Object[]> queryResponseList = query.list();
         List<AmProcessToCrit> response = new ArrayList<>();
@@ -643,7 +651,12 @@ public class CriteriaDAO extends BaseDAO{
             if (isNewRecord) {
                 session.save(amProcessToCrit);
             } else {
-                session.update(amProcessToCrit);
+                if(amProcessToCrit.getrStatus().endsWith("I")){
+                    session.delete(amProcessToCrit);
+                }else{
+                    session.update(amProcessToCrit);
+                }
+                
             }
             session.save(amProcessToCritHist);
             tx.commit();
@@ -719,7 +732,12 @@ public class CriteriaDAO extends BaseDAO{
             if (isNewRecord) {
                 session.save(amAuditToCrit);
             } else {
-                session.update(amAuditToCrit);
+                if(amAuditToCrit.getrStatus().equals("I")){
+                    session.delete(amAuditToCrit);
+                }else{
+                    session.update(amAuditToCrit);
+                }
+                
             }
             session.save(amAuditToCritHist);
             tx.commit();
@@ -795,7 +813,12 @@ public class CriteriaDAO extends BaseDAO{
             if (isNewRecord) {
                 session.save(amPartGroupToCrit);
             } else {
-                session.update(amPartGroupToCrit);
+                if(amPartGroupToCrit.getrStatus().equals("I")){
+                    session.delete(amPartGroupToCrit);
+                } else {
+                    session.update(amPartGroupToCrit);
+                }
+                
             }
 //            session.save(amProcessToCritHist);
             tx.commit();
@@ -1792,6 +1815,20 @@ public class CriteriaDAO extends BaseDAO{
         }
         AmAuditToCrit amCommCritList = (AmAuditToCrit) cr.uniqueResult();
         return amCommCritList;
+    }
+    
+    public List<GProcessCodes> getAmProcessCode(String processCode, String processDesc, List<String> businessUnits) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GProcessCodes.class);
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+        if(!isNullorEmpty(processCode)){
+            cr.add(Restrictions.like("processCode", processCode));
+        }
+        if(!isNullorEmpty(processDesc)){
+            cr.add(Restrictions.like("processDesc", processDesc));
+        }
+        List<GProcessCodes> response = cr.list();
+        return response;
     }
     
 }

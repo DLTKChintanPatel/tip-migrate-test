@@ -40,12 +40,11 @@ import com.tiptech.tipqaservices.dto.GetCommodityCodesRequestDTO;
 import com.tiptech.tipqaservices.dto.GetCommodityCodesResponseDTO;
 import com.tiptech.tipqaservices.dto.GetPartGroupForAMRequestDTO;
 import com.tiptech.tipqaservices.dto.GetPartGroupResponseDTO;
-import com.tiptech.tipqaservices.dto.GetProcessCodesRequestDTO;
-import com.tiptech.tipqaservices.dto.GetProcessCodesResponseDTO;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.MemoResponseDTO;
 import com.tiptech.tipqaservices.dto.ProcessCodeListDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ViewableAuditTypeListRequestDTO;
 import com.tiptech.tipqaservices.dto.ReassignAuditRequestDTO;
 import com.tiptech.tipqaservices.dto.ReassignAuditResponseDTO;
 import com.tiptech.tipqaservices.dto.RecordLockingResponseDTO;
@@ -61,7 +60,6 @@ import org.junit.AfterClass;
 import org.junit.BeforeClass;
 import org.junit.Test;
 import static org.junit.Assert.*;
-import org.junit.Ignore;
 import org.springframework.http.ResponseEntity;
 import org.springframework.mock.web.MockHttpServletRequest;
 
@@ -96,7 +94,7 @@ public class AuditControllerTest {
     private final String testGetAMCommonCriteria = "testGetAMCommonCriteria";
     private final String testGetAmCommonCritRelationList = "testGetAmCommonCritRelationList";
     private final String testAmCommodityToCommonCritSaveOrUpdate = "testAmCommodityToCommonCritSaveOrUpdate";
-    private final String testGetProcessCodeListForProcessToCommonCritRelation = "testGetProcessCodeListForProcessToCommonCritRelation";
+    //private final String testGetProcessCodeListForProcessToCommonCritRelation = "testGetProcessCodeListForProcessToCommonCritRelation";
     private final String testGetProcessToCommonCritRelationList = "testGetProcessToCommonCritRelationList";
     private final String testAmProcessToCommonCritSaveOrUpdate = "testAmProcessToCommonCritSaveOrUpdate";
     private final String testGetAuditTypeCommonCriteria = "testGetAuditTypeCommonCriteria";
@@ -2035,7 +2033,7 @@ public class AuditControllerTest {
             AuditController instance = new AuditController();
 
             //Act
-            AmTypeListResponseDTO result = instance.getViewableAuditTypeList();
+            AmTypeListResponseDTO result = instance.getViewableAuditTypeList(new ViewableAuditTypeListRequestDTO());
 
             //Assert
             assertNotNull(result);

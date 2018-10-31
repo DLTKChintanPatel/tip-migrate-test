@@ -1,4 +1,4 @@
-// LINT_TAG DA139F0D83BD8F344A2DF59393C9AA2FAAAFB03FA97B67A8B00B05C62168F342
+// LINT_TAG CE30A31531EAEBDABC0639472E43F5BAF9F8EDAA397FC610C4C95758CB04D6FA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -17,6 +17,8 @@ import com.tiptech.tipqadatamodel.dto.AuditSchedulingTypeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AuditTypeCommonCritRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AuditTypeCommonCritResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AuditTypeCommCritSaveRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GetAmProccessCodeListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GetAmProccessCodeListResponseDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.AmAuditToCommSaveOrDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.AmAuditToPartGroupSaveOrDeleteRequestDTO;
@@ -56,6 +58,7 @@ import com.tiptech.tipqaservices.dto.MemoResponseDTO;
 import com.tiptech.tipqaservices.dto.ProcessCodeListDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.UpdateAmTypeToCommCritRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ViewableAuditTypeListRequestDTO;
 import com.tiptech.tipqaservices.dto.ReassignAuditRequestDTO;
 import com.tiptech.tipqaservices.dto.ReassignAuditResponseDTO;
 import com.tiptech.tipqaservices.dto.RecordLockingResponseDTO;
@@ -262,11 +265,11 @@ public class AuditController {
     }
     
     @RequestMapping(value = "/audit/getViewableAuditTypeList", method = RequestMethod.PUT)
-    public @ResponseBody AmTypeListResponseDTO getViewableAuditTypeList(){
+    public @ResponseBody AmTypeListResponseDTO getViewableAuditTypeList(@RequestBody ViewableAuditTypeListRequestDTO req){
         AmTypeListResponseDTO response = null;
         try {
             
-            response = auditService.getAvailableAmTypeForView();
+            response = auditService.getAvailableAmTypeForView(req);
             
         } catch (Exception e) {
             response = new AmTypeListResponseDTO();
@@ -481,6 +484,23 @@ public class AuditController {
             response = new AmCommToCritSaveOrUpdateRequestDTO();
             response.setMessage("Service failed due to unexpected exception : \n"+ e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }   
+        return response;
+    }
+    
+    @RequestMapping(value = "/audit/getProcessCodeListForProcessCodesToCommonCritRel", method = RequestMethod.PUT)
+    public @ResponseBody GetAmProccessCodeListResponseDTO getAmProccessCodeListList(@RequestBody GetAmProccessCodeListRequestDTO request) {
+        GetAmProccessCodeListResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = auditService.getAmProccessCodeListList(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new GetAmProccessCodeListResponseDTO();
+            response.setMessage("Service failed due to unexpected exception : \n"+ e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            
         }   
         return response;
     }
