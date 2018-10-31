@@ -1,4 +1,4 @@
-// LINT_TAG 23E54325701F53F0B48BC900915E4002E71189D4C41491D21EBA637A8BF469BE
+// LINT_TAG 513C34B9B5DE7348806349055D30855667BEE31F4FDCE57D782A22FBC2FF14D5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,12 +8,15 @@ package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.CaType;
 import com.tiptech.tipqadatamodel.domain.CaTypeHist;
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
+import java.util.ArrayList;
 import java.util.List;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Restrictions;
+import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -59,8 +62,55 @@ public class CaTypeDAO {
         Criteria ca = session.createCriteria(CaType.class);
         ca.add(Restrictions.in("businessUnit", businessUnitList));
         ca.add(Restrictions.eq("type", type));
-        CaType caTypes = (CaType) ca.uniqueResult();   
-        return caTypes;
+        ca.addOrder(Order.desc("typeRev"));
+        List<CaType> caTypes = (List<CaType>)ca.list();
+        if(caTypes != null && caTypes.isEmpty()) {
+            return caTypes.get(0);
+        } else {
+            return null;
+        }
     }
+    
+    public List<CaType> getCaTypeList(String type, List<String> businessUnitList) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria ca = session.createCriteria(CaType.class);
+        ca.add(Restrictions.in("businessUnit", businessUnitList));
+        if(!isNullorEmpty(type)) {
+            ca.add(Restrictions.like("type", type));
+        }
+        List<CaType> caTypes = (List<CaType>)ca.list();
+        List<CaType> response = new ArrayList<>();
+        if(caTypes != null && caTypes.isEmpty()) {
+            response.addAll(caTypes);
+        }
+        return response;
+    }
+    
+    public void updateSaveCaTypeRecord(CaType caType, boolean isNew) {
+        Session session = sessionFactory.getCurrentSession();
+        
+        if(isNew) {
+            session.save(caType);
+        } else {
+            session.update(caType);
+        }
+    }
+    
+    public Boolean deleteCaTypeRecord(String type, String businessUnit) {
+        StringBuilder sb = new StringBuilder(2048);
+        sb.append("DELETE \n");
+        sb.append("FROM CA_TYPE \n");
+        sb.append("WHERE CA_TYPE.TYPE = :type \n");
+        sb.append("AND CA_TYPE.BUSINESS_UNIT = :businessUnit \n");
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sb.toString());
+
+        query.setParameter("type", type);
+        query.setParameter("businessUnit", businessUnit);
+        query.executeUpdate();
+        return true;
+    }
+
     
 }
