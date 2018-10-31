@@ -1,4 +1,4 @@
-// LINT_TAG 3AC9AA95D5280EC3D790606005AA1F9276A924C438CBC1B9A5782B8C27DC7B05
+// LINT_TAG 1472473C4B6F24278D7FDFD89319D997F6B8FC350574FE0DE1F0CFFAAE5F5E6F
 'use strict';
 import $log from 'hlog';
 import acSecurityGroupController from '../acSecurityGroup.controller';
@@ -6,8 +6,8 @@ import GridController from '../../../../../grid/grid.controller';
 import { getGridInstance } from '../../../../../grid/grid.controller';
 
 class acSecurityGroupAmTypeRelController extends acSecurityGroupController {
-    constructor(acSecurityGroupAmTypeRelService, dataService, $state, acsecuritygroupdomain, $stateParams, $q, $scope, $timeout, $compile) {
-        super('acSecurityGroupAmTypeRel', dataService, acsecuritygroupdomain, acSecurityGroupAmTypeRelService, $state, $stateParams, $q, $scope, $timeout);
+    constructor(acSecurityGroupAmTypeRelService, dataService, $state, acsecuritygroupdomain, $stateParams, $q, $scope, $timeout, $compile, messageDialogBoxService) {
+        super('acSecurityGroupAmTypeRel', dataService, acsecuritygroupdomain, acSecurityGroupAmTypeRelService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.dataService = dataService;
         this.scope = $scope;
         this.$compile = $compile;
@@ -50,16 +50,16 @@ class acSecurityGroupAmTypeRelController extends acSecurityGroupController {
             if(self.domain.currentSelectedRecord.securityGroup) {
                 self.saveSecurityGroup(self.domain.currentSelectedRecord);
             } else {
-                self.scope.$emit("SET_WARNING_MESS",self.vari[0].ENTER_SECURITY_GROUP);
-                angular.element('#warningMess').modal('show');
+                let warningMessage = self.vari[0].ENTER_SECURITY_GROUP;
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             }
         } );
 
         $scope.$on('$stateChangeStart', function (event, toState, toParams, fromState, fromParams) {
             if (self.relationDataEdited) {
                 event.preventDefault();
-                self.warningMessage = self.vari[0].SAVE_DATA_WARNING;
-                angular.element('#secGrpToAmTypeRelWarningModal').modal('show');
+                let warningMessage = self.vari[0].SAVE_DATA_WARNING;
+                self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
             }
         });
     }
@@ -73,8 +73,8 @@ class acSecurityGroupAmTypeRelController extends acSecurityGroupController {
             .then(data => {
                 $log.info('secGrpToAmTypeRelationGridData: ', data);
                 if (data.data.message) {
-                    this.warningMessage = data.data.message;
-                    angular.element('#secGrpToAmTypeRelWarningModal').modal('show');
+                    let warningMessage = data.data.message;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
                 else {
                     if (data.data.securityGrpToAmTypeRelList) {
@@ -110,8 +110,13 @@ class acSecurityGroupAmTypeRelController extends acSecurityGroupController {
     }
 
     deleteSecurityGroupRelation() {
-        this.warningMessage = this.vari[0].DELETE_REC_YES_NO;
-        angular.element('#yesNoSecurityGrpRelWarningModal').modal('show');
+        let warningMessage = this.vari[0].DELETE_REC_YES_NO;
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            .then(response => {
+                if(response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.modelClickYes();
+                }
+            });
     }
 
     modelClickYes() {
@@ -128,8 +133,8 @@ class acSecurityGroupAmTypeRelController extends acSecurityGroupController {
         params.secGrpToAmTypeRelList.push(this.selectedRelation);
         this.dataService.updateSecGrpToAmTypeRel(params).then(data => {
             if (data.data.message) {
-                this.warningMessage = data.data.message;
-                angular.element('#secGrpToAmTypeRelWarningModal').modal('show');
+                let warningMessage = data.data.message;
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.secGrpToAmTypeRelationGridData.splice(this.selectedRelationIndex, 1);
                 if (this.secGrpToAmTypeRelationGridData.length > 0) {
@@ -356,8 +361,8 @@ class acSecurityGroupAmTypeRelController extends acSecurityGroupController {
                     params.secGrpToAmTypeRelList.push(secGrpToAmTypeRel);
                     params.isDeleting = false;
                 } else {
-                    this.warningMessage = this.vari[0].DUPLICATE_AM_TYPE_REL_EXIST
-                    angular.element('#secGrpToAmTypeRelWarningModal').modal('show');
+                    let warningMessage = this.vari[0].DUPLICATE_AM_TYPE_REL_EXIST;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     if (data[i].gsecToAmTypePk == 0) {
                         this.setParamOnError();    
                     } else {
@@ -368,8 +373,8 @@ class acSecurityGroupAmTypeRelController extends acSecurityGroupController {
                 params.securityGroup = this.domain.currentSelectedRecord.securityGroup;
 
             }else{
-                this.warningMessage = this.vari[0].ENTER_VALID_AM_TYPE;
-                angular.element('#secGrpToAmTypeRelWarningModal').modal('show');
+                let warningMessage = this.vari[0].ENTER_VALID_AM_TYPE;
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 exists = true;
                 this.setParamOnError();
             }
@@ -378,14 +383,14 @@ class acSecurityGroupAmTypeRelController extends acSecurityGroupController {
             this.dataService.updateSecGrpToAmTypeRel(params).then(result => {
                 if (result.data.message) {
                     if (result.data.message == "ENTER_VALID_AM_TYPE") {
-                        this.warningMessage = this.vari[0].ENTER_VALID_AM_TYPE;
-                        angular.element('#secGrpToAmTypeRelWarningModal').modal('show');
+                        let warningMessage = this.vari[0].ENTER_VALID_AM_TYPE;
+                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                         if (this.oldRecord.gsecToAmTypePk != 0) {
                             this.loadSecGrpToAmTypeRelationGridData();
                         }
                     } else {
-                        this.warningMessage = result.data.message;
-                        angular.element('#secGrpToAmTypeRelWarningModal').modal('show');
+                        let warningMessage = result.data.message;
+                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     }
 
                 } else {
@@ -411,8 +416,8 @@ class acSecurityGroupAmTypeRelController extends acSecurityGroupController {
             .then( result => {
                 $log.info( 'Received: ', result );
                 if ( result.data.message ) {
-                    this.warningMessage = result.data.message;
-                    angular.element('#secGrpToAmTypeRelWarningModal').modal('show');
+                    let warningMessage = result.data.message;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.auditTypeCodeList = result.data.objectList;
                 }

@@ -1,11 +1,11 @@
-// LINT_TAG CC74CB4FF94CBBE3A9450BEB8D543C5BBE35AA5FFCD0D849352F12D0745B4F5C
+// LINT_TAG 823B6CE4B49EEC8A92EB4D939615839E4F0A8D58421C3DE0020AA1B145BDBBE8
 'use strict';
 //import $log from 'hlog';
 import acSecurityGroupController from '../acSecurityGroup.controller';
 
 class acSecurityGroupQueryController extends acSecurityGroupController {
-    constructor(acSecurityGroupQueryService, dataService, $state, acsecuritygroupdomain, $stateParams, $q, $scope, $timeout) {
-        super('acSecurityGroupQuery', dataService, acsecuritygroupdomain, acSecurityGroupQueryService, $state, $stateParams, $q, $scope, $timeout);
+    constructor(acSecurityGroupQueryService, dataService, $state, acsecuritygroupdomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
+        super('acSecurityGroupQuery', dataService, acsecuritygroupdomain, acSecurityGroupQueryService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.dataService = dataService;
         this.scope = $scope;
         this.domain = acsecuritygroupdomain;
