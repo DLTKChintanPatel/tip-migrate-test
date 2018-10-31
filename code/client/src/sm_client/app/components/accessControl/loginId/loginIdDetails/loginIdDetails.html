@@ -232,16 +232,16 @@
                                 <input type="number" class="form-control" readonly ng-model="vm.domain.currentSelectedLoginIdDetail.failedLogins">
                             </div>
                             <div class="col-sm-6 col-md-6 text-right">
-                                <button class="btn" ng-disabled="vm.domain.isScreenReadOnly || vm.domain.isEditMode || !vm.domain.currentSelectedLoginIdDetail.failedLogins" ng-attr-title="{{vm.vari[0].CLEAR_FAILED_LOGIN_COUNT}}" ng-click="vm.showClearFailedLoginConfirmation()">{{vm.vari[0].CLEAR_FAILED_LOGIN_COUNT}}</button>
+                                <button class="btn" ng-disabled="vm.isScreenReadOnly || vm.domain.isEditMode || !vm.domain.currentSelectedLoginIdDetail.failedLogins" ng-attr-title="{{vm.vari[0].CLEAR_FAILED_LOGIN_COUNT}}" ng-click="vm.showClearFailedLoginConfirmation()">{{vm.vari[0].CLEAR_FAILED_LOGIN_COUNT}}</button>
                             </div>
                         </div>
                         <div class="row equal-margin">
                             <div class="col-sm-7 col-md-7">
-                                <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-model="vm.domain.currentSelectedLoginIdDetail.chgPwNextLoginValue" ng-change="vm.loginIdDataChenged()"></div>
+                                <div dx-check-box="{bindingOptions: {disabled: 'vm.isScreenReadOnly'}}" ng-model="vm.domain.currentSelectedLoginIdDetail.chgPwNextLoginValue" ng-change="vm.loginIdDataChenged()"></div>
                                 <label class="wrap-lablel equal-margin" ng-attr-title="{{vm.vari[0].FORCE_CHANGE_NEXT_LOGIN}}">{{vm.vari[0].FORCE_CHANGE_NEXT_LOGIN}}</label>
                             </div>
                             <div class="col-sm-4 col-md-4">
-                                <button class="btn" ng-disabled="vm.domain.isScreenReadOnly || vm.domain.isEditMode" ng-attr-title="{{vm.vari[0].MODIFY_PASSWORD}}" ng-click="vm.openModifyPassword()">{{vm.vari[0].MODIFY_PASSWORD}}</button>
+                                <button class="btn" ng-disabled="vm.isScreenReadOnly || vm.domain.isEditMode" ng-attr-title="{{vm.vari[0].MODIFY_PASSWORD}}" ng-click="vm.openModifyPassword()">{{vm.vari[0].MODIFY_PASSWORD}}</button>
                             </div>
                         </div>
                     </div>

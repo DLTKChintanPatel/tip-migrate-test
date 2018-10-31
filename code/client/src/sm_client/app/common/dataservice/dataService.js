@@ -1,4 +1,4 @@
-// LINT_TAG 3EED2F3BEF225950F0510DDAA9D19E7447673AD2D38AA481F54E6131605E8D32
+// LINT_TAG EEB259A50530AC8F5F7BBE854379047D19232F8D05EF837672A84AF21C2C5C66
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2851,6 +2851,12 @@ class DataService {
     getSnPwAdmin ( params ) {
         return this.doPut( 'sn/pwAdmin', params );
     }
+
+    getAcPwAdmin ( params ) {
+        return this.doPut( 'ac/pwAdmin', params );
+    }
+
+    //////////// End of PwAdmins
 
     getDmType ( params ) {
         return this.doPut( 'dm/dmType', params );

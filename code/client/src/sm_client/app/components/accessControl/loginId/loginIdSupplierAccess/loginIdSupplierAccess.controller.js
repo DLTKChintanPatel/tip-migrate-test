@@ -1,4 +1,4 @@
-// LINT_TAG B6669B69A57F864FE2BBD956DDFE6C5262315A302F26123DC532E187CDB28A79
+// LINT_TAG 372A0F6C3B53B168F307F1C97090FE24E12EADA97E5A9AFFB7C9442ACD1B5319
 'use strict';
 import $log from 'hlog';
 import LoginIdController from '../loginId.controller';
@@ -33,6 +33,7 @@ class loginIdSupplierAccessController extends LoginIdController {
         this.allBusinessUnitsData = [];
         this.globalConfigList = {};
         this.userData = this.dataService.getUser().getUserData();
+        this.setMenuItemAccess("ACtsSupplierAccess319");
         this.activateBySiteCode = this.userData.businessUnitObj.activateSupplierBySiteCode == 'T';
         this.loadData();
         var self = this;
@@ -133,7 +134,7 @@ class loginIdSupplierAccessController extends LoginIdController {
                             $log.info('My filtered datasource', items);
                             self.domain.loginIdSupplierAccessGridData = items;
                             if (!self.domain.firstLoad) {
-                                this.currentSelectedSupplierAccessRecord = this.loginIdSupplierAccessGridData[0];
+                                self.currentSelectedSupplierAccessRecord = self.loginIdSupplierAccessGridData[0];
                                 self.changeSelectedRow();
                             }
                             else {
@@ -176,6 +177,10 @@ class loginIdSupplierAccessController extends LoginIdController {
                 this.domain.currentSelectedSupplierAccessRecord = e.data;
                 this.changeSelectedRow();
             }
+        }
+
+        gridConfig.onRowUpdated = (e) => {
+            this.dataModified();
         }
 
         gridConfig.stateStoring = initGridStateStoring(self, self.loginIdSupplierAccessGridContainer, self.loginIdSupplierAccessGenericName);
@@ -230,7 +235,7 @@ class loginIdSupplierAccessController extends LoginIdController {
     deleteSupplierAccess() {
         const deletedSupplierAccess = this.domain.currentSelectedSupplierAccessRecord;
 
-        if (deleteSupplierAccess.isDefault === "T") {
+        if (deletedSupplierAccess.isDefault === "T") {
             return;
         }
 
@@ -322,7 +327,7 @@ class loginIdSupplierAccessController extends LoginIdController {
                 self.vari[0]
             );
         }
-
+        let superOnContentReady = gridConfig.onContentReady;
         gridConfig['onContentReady'] = (e) => {
             $log.info('onContentReady');
             superOnContentReady(e);
@@ -382,7 +387,7 @@ class loginIdSupplierAccessController extends LoginIdController {
                 this.vari[0]
             );
         }
-
+        let superOnContentReady = gridConfig.onContentReady;
         gridConfig['onContentReady'] = (e) => {
             $log.info('onContentReady');
             superOnContentReady(e);
