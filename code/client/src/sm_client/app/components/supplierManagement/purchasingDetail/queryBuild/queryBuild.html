@@ -229,13 +229,15 @@
                 </div>
                 <div class="col-sm-12">
                     <div class="col-sm-5">
-
+                        <label for="{{vm.vari[0].INSPECTION_REQUIRED}}" style="float:right">{{vm.vari[0].INSPECTION_REQUIRED}}</label>
                     </div>
                     <div class="col-sm-7">
-                        <label>
-                    <input type="checkbox" id="inspectionRequired" placeholder="" ng-disabled="!vm.pdService.userCanEdit" ng-model="vm.purchaseData.inspectionRequired">
-                    {{vm.vari[0].INSPECTION_REQUIRED}}
-                </label>
+                        <div id="inspectionRequired" 
+                            dx-check-box="{value: undefined, onValueChanged: checkBoxToggled}" 
+                            placeholder="" 
+                            ng-disabled="!vm.pdService.userCanEdit" 
+                            ng-model="vm.purchaseData.inspectionRequired">
+                        </div>
                     </div>
                 </div>
                 <div class="col-sm-12">&nbsp;</div>

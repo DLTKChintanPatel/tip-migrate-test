@@ -1,4 +1,4 @@
-// LINT_TAG 4D1FAC411298A57EDD78C77F19618ED7CD1C182FDFBA81B08D849A1ABE125400
+// LINT_TAG 1404152CD40A980B941CFBD1D3903196354553ED045BBBF949A262E832EAB496
 'use strict';
 import $log from 'hlog';
 
@@ -23,8 +23,25 @@ class PurchasingDetailService {
         this.listLoaded = false;
         
         this.multipleSelection = false;
-        this.resetPurchaseDataFilters();
+        this.getRiSetupData();
     }
+
+    getRiSetupData() {
+        let userData = this.dataService.getUser().getUserData();
+        let params = {
+            businessUnit: userData.businessUnit
+        }
+        this.dataService.getSIConfig(params)
+        .then(result => {
+            $log.info('Received: ', result.data);
+            if (result.data.message) {
+                this.$state.go('error', { data: result.data.message });
+            } else {
+                this.riSetupData = result.data.riSetup;
+            }
+        });
+    }
+
 
     AStatusToBoolean(val){
         if(val == "A"){
@@ -51,12 +68,27 @@ class PurchasingDetailService {
     }
 
     BooleanToTF(val) {
-        if (!val) {
+        if (val == undefined) {
             return "";
-        } else if ( val ) {
+        }
+        else if ( val ) {
             return "T";
-        } else {
+        }
+        else {
             return "F"
+        }
+    }
+
+    /** Convert string date into javascript object */
+    frmtDateToDate(strDate, ignoreSeconds) {
+        if (strDate) {
+            let date = new Date(strDate);
+            if (ignoreSeconds) {
+                date.setSeconds(0);
+            }
+            return date;
+        } else {
+            return null;
         }
     }
 
@@ -239,7 +271,7 @@ class PurchasingDetailService {
         this.purchaseData.purchaseType = "";
         this.purchaseData.dateProcessed = null;
         this.purchaseData.transactionStatus = "";
-        this.purchaseData.inspectionRequired = null;
+        this.purchaseData.inspectionRequired = undefined;
         this.purchaseData.dateMrpNeeded = null;
     }
 
@@ -252,9 +284,9 @@ class PurchasingDetailService {
         params.altPartNumber = this.purchaseData.altPartNumSearch;
         params.mfgPartNumber = this.purchaseData.mfgPartNumSearch;
         params.supplierPartNumber = this.purchaseData.supplierPartNumSearch;
-        if ( this.purchaseData.supplierSearch.length > 0 ) {
+        //if ( this.purchaseData.supplierSearch.length > 0 ) {
             params.supplier = [this.purchaseData.supplierSearch];
-        } 
+        //} 
         params.siteCode = this.purchaseData.siteCodeSearch;
         params.partFamily = this.purchaseData.partFamily;
         params.partCriticalityCode = this.purchaseData.partCriticalityCode;
@@ -263,9 +295,9 @@ class PurchasingDetailService {
         params.routeCode = this.purchaseData.routeCode;
         params.dateScheduled = this.purchaseData.dateScheduled;
         params.dateOriginallyPromised = this.purchaseData.dateOriginallyPromised;
-        params.dateProcessed = this.purchaseData.dateProcessed;
+        params.dateProcessed = this.frmtDateToDate(this.purchaseData.dateProcessed, true);
         params.poLineStatus = this.purchaseData.poLineStatus;
-        params.inspRequired = this.purchaseData.inspectionRequired;
+        params.inspRequired = this.BooleanToTF(this.purchaseData.inspectionRequired);
         params.planningStatus = this.purchaseData.planningStatus;
         params.purchaseType = this.purchaseData.purchaseType;
         params.contractHeader = this.purchaseData.contractHeader;
@@ -702,7 +734,7 @@ class PurchasingDetailService {
     updatePD(params){
         if ( this.userCanEdit ) {
             this.dataService.updatePurchaseDetail(params).then(data => {
-                let message = data.message;
+                let message = data.data.message;
                 if (message) {
                     if (message.indexOf("exception") >= 0) {
                         this.warningMessage = message;
