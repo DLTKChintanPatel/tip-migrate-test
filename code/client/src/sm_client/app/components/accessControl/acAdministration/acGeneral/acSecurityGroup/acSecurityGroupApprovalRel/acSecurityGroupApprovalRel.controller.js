@@ -1,4 +1,4 @@
-// LINT_TAG F89177AF0A1DD2997788A3838D63ED1C687E8903A0D10DECD673095BE987CDE9
+// LINT_TAG EB90526E195D3CD1D1EADE0992DEFD061196E9ACE1041EE41F6BF5B1342A9E19
 'use strict';
 import $log from 'hlog';
 import acSecurityGroupController from '../acSecurityGroup.controller';
@@ -7,8 +7,8 @@ import { getGridInstance } from '../../../../../grid/grid.controller';
 import { openPersonApprovalGroupModal } from '../../../../../common/reassigneeFindForm/reassigneeFindForm.controller';
 
 class acSecurityGroupApprovalRelController extends acSecurityGroupController {
-    constructor(acSecurityGroupApprovalRelService, dataService, $state, acsecuritygroupdomain, $stateParams, $q, $scope, $timeout, $compile) {
-        super('acSecurityGroupApprovalRel', dataService, acsecuritygroupdomain, acSecurityGroupApprovalRelService, $state, $stateParams, $q, $scope, $timeout);
+    constructor(acSecurityGroupApprovalRelService, dataService, $state, acsecuritygroupdomain, $stateParams, $q, $scope, $timeout, $compile, messageDialogBoxService) {
+        super('acSecurityGroupApprovalRel', dataService, acsecuritygroupdomain, acSecurityGroupApprovalRelService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.dataService = dataService;
         this.scope = $scope;
         this.$compile = $compile;
@@ -54,8 +54,8 @@ class acSecurityGroupApprovalRelController extends acSecurityGroupController {
         $scope.$on('$stateChangeStart', function (event, toState, toParams, fromState, fromParams) {
             if (self.relationDataEdited) {
                 event.preventDefault();
-                self.warningMessage = self.vari[0].SAVE_DATA_WARNING;
-                angular.element('#secGrpToApprRelWarningModal').modal('show');
+                let warningMessage = self.vari[0].SAVE_DATA_WARNING;
+                self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
             }
         });
     }
@@ -69,8 +69,8 @@ class acSecurityGroupApprovalRelController extends acSecurityGroupController {
             .then(data => {
                 $log.info('secGrpToApprRelationGridData: ', data);
                 if (data.data.message) {
-                    this.warningMessage = data.data.message;
-                    angular.element('#secGrpToApprRelWarningModal').modal('show');
+                    let warningMessage = data.data.message;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
                 else {
                     if (data.data.securityGrpToApprRelList) {
@@ -101,8 +101,13 @@ class acSecurityGroupApprovalRelController extends acSecurityGroupController {
     }
 
     deleteSecurityGroupRelation() {
-        this.warningMessage = this.vari[0].DELETE_REC_YES_NO;
-        angular.element('#yesNoSecurityGrpRelWarningModal').modal('show');
+        let warningMessage = this.vari[0].DELETE_REC_YES_NO;
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            .then(response => {
+                if(response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.modelClickYes();
+                }
+            });
     }
 
     modelClickYes() {
@@ -119,8 +124,8 @@ class acSecurityGroupApprovalRelController extends acSecurityGroupController {
         params.secGrpToApprRelList.push(this.selectedRelation);
         this.dataService.updateSecGrpToApprRel(params).then(data => {
             if (data.data.message) {
-                this.warningMessage = data.data.message;
-                angular.element('#secGrpToApprRelWarningModal').modal('show');
+                let warningMessage = data.data.message;
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.secGrpToApprRelationGridData.splice(this.selectedRelationIndex, 1);
                 if (this.secGrpToApprRelationGridData.length > 0) {
@@ -365,8 +370,8 @@ class acSecurityGroupApprovalRelController extends acSecurityGroupController {
                     params.secGrpToApprRelList.push(secGrpToApprRel);
                     params.isDeleting = false;
                 } else {
-                    this.warningMessage = this.vari[0].DUPLICATE_APPROVAL_REL_EXIST
-                    angular.element('#secGrpToApprRelWarningModal').modal('show');
+                    let warningMessage = this.vari[0].DUPLICATE_APPROVAL_REL_EXIST
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     if (data[i].gsecToApprGrpPk == 0) {
                         this.setParamOnError();    
                     } else {
@@ -377,8 +382,8 @@ class acSecurityGroupApprovalRelController extends acSecurityGroupController {
                 params.securityGroup = this.domain.currentSelectedRecord.securityGroup;
 
             }else{
-                this.warningMessage = this.vari[0].PLEASE_ENTER_VALID_APPROVAL_GROUP;
-                angular.element('#secGrpToApprRelWarningModal').modal('show');
+                let warningMessage = this.vari[0].PLEASE_ENTER_VALID_APPROVAL_GROUP;
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 var exists = true;
                 this.setParamOnError();
             }
@@ -387,14 +392,14 @@ class acSecurityGroupApprovalRelController extends acSecurityGroupController {
             this.dataService.updateSecGrpToApprRel(params).then(result => {
                 if (result.data.message) {
                     if (result.data.message == "PLEASE_ENTER_VALID_APPROVAL_GROUP") {
-                        this.warningMessage = this.vari[0].PLEASE_ENTER_VALID_APPROVAL_GROUP;
-                        angular.element('#secGrpToApprRelWarningModal').modal('show');
+                        let warningMessage = this.vari[0].PLEASE_ENTER_VALID_APPROVAL_GROUP;
+                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                         if (this.oldRecord.gsecToApprGrpPk != 0) {
                             this.loadSecGrpToApprRelationGridData();
                         }
                     } else {
-                        this.warningMessage = result.data.message;
-                        angular.element('#secGrpToApprRelWarningModal').modal('show');
+                        let warningMessage = result.data.message;
+                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     }
 
                 } else {
