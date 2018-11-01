@@ -1,4 +1,4 @@
-// LINT_TAG C05BA84E067E9A446EA3687D859FD6AC3BCE1A68BDFE987818D9660ABD3CFB8B
+// LINT_TAG F5F913CE682B5CA6F62649EE7DEBC1A3BDD3C21BE20DA9AFFCD2566E9DC0A03A
 'use strict';
 
 class Enums {
@@ -413,6 +413,10 @@ class Enums {
             YESNO: "YesNo",
             YESNOCANCEL: "YesNoCancel"
         };
+
+        //Ca Type List
+        this.CA_TYPE_LIST_GRID_CONTAINER = "caTypeListGridContainer";
+        this.CA_TYPE_LIST_GRID_GENERIC_NAME = "caTypeListGridGenericName";
     }
 }
 
