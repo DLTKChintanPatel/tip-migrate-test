@@ -109,15 +109,22 @@
                     </div>
                 </div>
             </div>
-            <div class="row">
-                <div class="col-md-6">
+            <div class="row" style="margin-bottom:10px;margin-top:10px;">
+                <div class="col-md-4">
+                    <div class="equal-margin has-feedback">
+                        <label>{{vm.vari[0].PART_CRITICALITY_DESCRIPTION}}</label>
+                        <input type="text" class="form-control" ng-model="vm.record.partCriticalityDesc" ng-change="vm.valueChanged()" />
+                    </div>
+                </div>
+
+                <div class="col-md-4">
                     <div class="equal-margin has-feedback">
                         <label>{{vm.vari[0].PO_LINE_NUMBER}}</label>
                         <input type="text" class="form-control" ng-model="vm.record.lineNumber" ng-change="vm.valueChanged()" />
                     </div>
                 </div>
 
-                <div class="col-md-6">
+                <div class="col-md-4">
                     <div class="equal-margin has-feedback">
                         <label>{{vm.vari[0].RECEIVER_NUMBER}}</label>
                         <input type="text" class="form-control" ng-model="vm.record.receiverNum" ng-change="vm.valueChanged()" />
