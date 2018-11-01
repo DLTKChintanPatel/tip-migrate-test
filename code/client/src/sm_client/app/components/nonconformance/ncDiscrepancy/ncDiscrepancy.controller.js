@@ -1,4 +1,4 @@
-// LINT_TAG 14D4774100D2642C9563EDD9B3CABE95EB5D7C7719691AEA6E4673A1A6471C86
+// LINT_TAG 85C22CFCAE21E860E141BAA0D6978A7F7FC93B22413B6AB8FDB7CB84B8980251
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -895,7 +895,7 @@ class ncDiscrepancyController extends NonconformanceController {
                 let readOnly = (this.ncPwAdmin.allowEditInvestigation == "1") ? "T" : "F";
                 validate = (this.ncPwAdmin.allowEditInvestigation == "1" || this.ncPwAdmin.allowEditInvestigation == "2") ? "O" : "D";
                 this.setElementState("ncInvestigation", readOnly, validate, (this.ncType.mustEnterInvestigation == "P") ? "T" : "F", this.ncType.editInvestOnCreateTab);
-                this.investigationAttachSettings.isViewOnly = readOnly === 'T';
+                this.investigationAttachSettings.isViewOnly = readOnly === 'T' || this.getIsStatusViewOnly();
                 if ((this.ncRecord.ncStatus != 'WCL') && (this.ncRecord.ncStatus != 'CLS')) {
                     let allowCaNumberEdit = this.ncType.allowCaAssociation === 'T';
                     this.setElementState("canumber", allowCaNumberEdit ? 'F' : 'T', 'O', 'F');

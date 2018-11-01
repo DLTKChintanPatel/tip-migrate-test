@@ -1,4 +1,4 @@
-// LINT_TAG B68C54164B6632A5AD412F22D9AD44D3B81D3A0297266983482872A503E77339
+// LINT_TAG 2DC07199DA64E12F298C28394B244D0F026928B6003A16A4CF9B52DFFB5E6641
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2624,6 +2624,16 @@ class AppController extends ComponentController {
                             },
                             {
                                 "name": lang.GENERAL
+                            },
+                            {
+                                "name": lang.MODULE_SETUP,
+                                "li": [
+                                    {
+                                        "isVisible": true,//TODO: need to update
+                                        "name": lang.CA_TYPE,
+                                        "url": "app.catype.catypelist"
+                                    }
+                                ]
                             }
                         ]
                     },

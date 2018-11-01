@@ -1,4 +1,4 @@
-// LINT_TAG 83D7F98DA3447F0E25CF4D6CBA2ED1FC3D7F887914F7CF7CF2554D9D314D62F9
+// LINT_TAG C5CE4A1F372B6599AB55FEC000B283BF8A22FC6CD2C85C26A35810178EB94BE7
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1707,6 +1707,12 @@ class DataService {
         return this.doPut( 'ca/createLinkedCA', params );
     }
 
+    //Corrective Action -> Ca Type 
+    //As getCaTypeList is declared so Current is added to this method
+    getCaTypeCurrentList(params) {
+        return this.doPut('ca/getCaTypeList', params);
+    }
+
     validatePO ( params ) {
         return this.doPut( 'ca/validateAndGetPart', params );
     }
@@ -2847,6 +2853,12 @@ class DataService {
     getSnPwAdmin ( params ) {
         return this.doPut( 'sn/pwAdmin', params );
     }
+
+    getAcPwAdmin ( params ) {
+        return this.doPut( 'ac/pwAdmin', params );
+    }
+
+    //////////// End of PwAdmins
 
     getDmType ( params ) {
         return this.doPut( 'dm/dmType', params );

@@ -1,4 +1,4 @@
-// LINT_TAG CEF5A1724F72D1EF3DF6A163E1ACD853D3B3E797F7FF100E23BAE55294AACA26
+// LINT_TAG EEDD847CC0313CA7C9313539DFA256E9E9AA7C5F348DB78654E64AEE87C5CE76
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../components.controller';
@@ -48,6 +48,25 @@ class LoginIdController extends ComponentController {
         });
 
         this.activate();
+        this.getAcPwAdmin();
+    }
+
+    getAcPwAdmin(){
+        if(!this.domain.acPwAdmin){
+            let params = {
+                loginId: this.userData.loginId,
+                businessUnit: this.userData.businessUnit
+            }
+            this.dataService.getAcPwAdmin(params).then(data =>{
+                if(data.data.message){
+                    this.warningMessage = data.data.message;
+                    angular.element("#loginIdModal").modal("show");
+                }
+                else{
+                    this.domain.acPwAdmin = data.data.acPwadmin ? data.data.acPwadmin : null;
+                }
+            })
+        }
     }
 
     loadLoginIdDetails() {
@@ -109,12 +128,21 @@ class LoginIdController extends ComponentController {
         }
     }
 
+    setMenuItemAccess(menuItem){
+        if (this.userCanEditPage(menuItem)) {
+            this.domain.isScreenReadOnly = false;
+        }
+        else{
+            this.domain.isScreenReadOnly = true;
+        }
+    }
+
     userCanViewPage(menuItem) {
         return (!this.objectIsEmpty(this.userData.menuAccessMap[menuItem]) && this.userData.menuAccessMap[menuItem].accessType != 'N');
     }
 
     userCanEditPage(menuItem) {
-        return (!this.objectIsEmpty(this.userData.menuAccessMap[menuItem]) && this.userData.menuAccessMap[menuItem].accessType == 'E');
+        return (this.userData.menuAccessMap.ACfrmLoginIdSetup318.accessType != "V" && !this.objectIsEmpty(this.userData.menuAccessMap[menuItem]) && this.userData.menuAccessMap[menuItem].accessType == 'E');
     }
 
     firstRecord() {

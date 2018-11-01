@@ -1,4 +1,4 @@
-// LINT_TAG A600AA6A0B10C5181200F19BB91AE77741B4B0670D6BF69F7B812D7137F70102
+// LINT_TAG 26C8F47699287708C12590AE7596254A3B3F36F1F704ABADEFFA58048EA7C180
 import $log from 'hlog';
 
 const OC = new WeakMap();
@@ -194,7 +194,7 @@ class BusinessUnitSetupDomain {
             enableWarehouseItemRel:"F",
             workOrderAsLotCode: 'F',
             useCauseCodePaymentDisp: 'F',
-            approvalGroup: 'F',
+            approvalGroup: "",
             costpointDitPaymentDisp: 'F',
             activatePurgeData: 'F',
             oraRiSerialTrans: 'F',

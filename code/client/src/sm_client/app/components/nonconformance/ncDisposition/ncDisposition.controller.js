@@ -1,4 +1,4 @@
-// LINT_TAG AFC087202FAD55E48C7028A78BCEC4927A8676736FD70F1107180EE9F4338D7B
+// LINT_TAG 6D861522AEBF384DD490CDEDFFB4F5630EBCB508179D1E010481E239DBF148D3
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -803,6 +803,7 @@ class ncDispositionController extends NonconformanceController {
             let readOnly = (this.ncPwAdmin.allowEditInvestigation == "1") ? "T" : "F";
             validate = (this.ncPwAdmin.allowEditInvestigation == "1" || this.ncPwAdmin.allowEditInvestigation == "2") ? "O" : "D";
             this.setElementState("ncInvestigation", readOnly, validate, (this.ncType.mustEnterInvestigation == "P") ? "T" : "F", this.ncType.editInvestOnDispTab);
+            this.investigationAttachSettings.isViewOnly = readOnly === 'T' || this.getIsStatusViewOnly();
         } else {
             setTimeout(() => this.enableDisableFields(), 0);
         }
@@ -1873,6 +1874,7 @@ class ncDispositionController extends NonconformanceController {
         this.setIsStatusViewOnly( true );
         this.dispositionAttachSettings.isViewOnly = true;
         this.standardDispoAttachSettings.isViewOnly = true;
+        this.investigationAttachSettings.isViewOnly = true;
         let combinedArrayOfAllSection = [ this.generalView, this.standardView, this.NCDrawerView ];
         super.setScreenViewOnly( combinedArrayOfAllSection );
     }

@@ -1,4 +1,4 @@
-// LINT_TAG 45B045BCB977F7FAD73B3D50F1FE3ADECFB92F445F57B1638294269716740D29
+// LINT_TAG B64F1A5C257122D3A94284842A3AE55D1C0A2E2BF0965B92D4A4890313D3144C
 'use strict';
 import $log from 'hlog';
 import LoginIdController from '../loginId.controller';
@@ -16,6 +16,17 @@ class LoginIdDetailsController extends LoginIdController {
         this.parentScope = $scope.$parent.$parent.vm;
         this.loginIdCountryCodeListGridContainer = this.enums.LOGIN_ID_COUNTRY_CODE_LIST_GRID_CONTAINER;
         this.loginIdCountryCodeListGenericName = this.enums.LOGIN_ID_COUNTRY_CODE_LIST_GENERIC_NAME;
+        this.isScreenReadOnly = false;
+        this.setMenuItemAccess("ACtsFormView319");
+        if(!this.domain.isScreenReadOnly){
+            if(this.userData.menuAccessMap.ACtsAccessControlPrivileges319.accessType == "E" && this.domain.acPwAdmin && this.domain.acPwAdmin.alwFullOrLimitedLoginEdit == 0){
+                this.isScreenReadOnly = false;
+                this.domain.isScreenReadOnly = true;
+            }
+        }
+        else{
+            this.isScreenReadOnly = true;
+        }
         this.initAttachmentBars();
 
         if (!this.domain.currentSelectedLoginIdDetail.loginid || this.domain.currentSelectedLoginIdRecord.loginid != this.domain.currentSelectedLoginIdDetail.loginid) {
@@ -78,6 +89,7 @@ class LoginIdDetailsController extends LoginIdController {
             this.domain.digitalSignatureAttachmentSettings.businessUnit = this.domain.currentSelectedLoginIdDetail.dfltBusinessUnit;
             this.domain.digitalSignatureAttachmentSettings.attachmentGrp = this.domain.currentSelectedLoginIdDetail.attachmentGrpSignature;
         }
+        this.domain.digitalSignatureAttachmentSettings.isViewOnly = this.domain.isScreenReadOnly;
     }
 
     saveDigitalSignatureAttachment(attachmentGrp) {
@@ -236,13 +248,13 @@ class LoginIdDetailsController extends LoginIdController {
         this.countryCodeDataChanged();
     }
 
-    saveCountryCodeData() {
+    // saveCountryCodeData() {
 
-    }
+    // }
 
-    cancelCountryCodeData() {
+    // cancelCountryCodeData() {
 
-    }
+    // }
 
     commentTextUpdated() {
         this.domain.currentSelectedLoginIdDetail.acIdsCommentTextUpdated = true;
