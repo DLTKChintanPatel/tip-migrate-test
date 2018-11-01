@@ -1,4 +1,4 @@
-// LINT_TAG 31B00921718F35CD0C85B1FB21ED95B4F2289EACF466CA91BBB3310186EB3A68
+// LINT_TAG AE663E2AC33F5EFF7FF8C6B729405158315DF67A66CA35D7936A3196DE4D9EC6
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -18,32 +18,13 @@ public class DmAppr  extends DomainBase {
      private Long asmntOrder;
      private String approvedBy;
      private Date datetimeAppr;
-     private String NA;
+     private String approvalStatus;
      private String businessUnit;
 
     public DmAppr() {
+        super();
     }
 
-	
-    public DmAppr(long dmApprPk, long dmsn, String presp, String docRev, String businessUnit) {
-        this.dmApprPk = dmApprPk;
-        this.dmsn = dmsn;
-        this.presp = presp;
-        this.docRev = docRev;
-        this.businessUnit = businessUnit;
-    }
-    public DmAppr(long dmApprPk, long dmsn, String presp, String docRev, Long asmntOrder, String approvedBy, Date datetimeAppr, String NA, String businessUnit) {
-       this.dmApprPk = dmApprPk;
-       this.dmsn = dmsn;
-       this.presp = presp;
-       this.docRev = docRev;
-       this.asmntOrder = asmntOrder;
-       this.approvedBy = approvedBy;
-       this.datetimeAppr = datetimeAppr;
-       this.NA = NA;
-       this.businessUnit = businessUnit;
-    }
-   
     public long getDmApprPk() {
         return this.dmApprPk;
     }
@@ -93,13 +74,15 @@ public class DmAppr  extends DomainBase {
     public void setDatetimeAppr(Date datetimeAppr) {
         this.datetimeAppr = datetimeAppr;
     }
-    public String getNA() {
-        return this.NA;
+
+    public String getApprovalStatus() {
+        return approvalStatus;
     }
-    
-    public void setNA(String NA) {
-        this.NA = NA;
+
+    public void setApprovalStatus(String approvalStatus) {
+        this.approvalStatus = approvalStatus;
     }
+
     public String getBusinessUnit() {
         return this.businessUnit;
     }

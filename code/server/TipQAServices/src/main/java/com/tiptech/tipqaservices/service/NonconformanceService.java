@@ -1,4 +1,4 @@
-// LINT_TAG A90B5E3C558D6AF131B4C9BB492C28BE17E7582166FB0A69A92442825F7DF51C
+// LINT_TAG E328CF6FFB64755C61C8E297D2EF437DE821E39F0C4048AD4AD4C6C9C0D90FEC
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -4557,12 +4557,12 @@ public class NonconformanceService {
         ncAppr.setNcsn(req.getNcsn());
         ncAppr.setPresp(req.getGroupId());
         ncAppr.setRevision(isNullorEmpty(req.getRevision())? nonconform.getNcRev() : req.getRevision());
-        if(req.getNA() != null){
+        if(req.getApprovalStatus()!= null){
             ncAppr.setDatetimeAppr(dateUtils.getCurrentDBDate());
             isUpdate = true;
         }
         ncAppr.setApprovedby(req.getNcWhoResp());
-        ncAppr.setNA(req.getNA());
+        ncAppr.setApprovalStatus(req.getApprovalStatus());
         ncAppr.setNcApprPk(req.getNcApprPk());
         ncAppr.setBusinessUnit(nonconform.getBusinessUnit());
         ncAppr.setAsmntOrder(req.getAsmntOrder());
