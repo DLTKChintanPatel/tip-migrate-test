@@ -1,4 +1,4 @@
-// LINT_TAG 1705D9C09E942A741FDBA9C9A095EAC45F3EDD0B4B5255BD59AF60879CABB9D
+// LINT_TAG 5DD0A9C032D606AF844FC90F05530F919C30068CD28820DD74E3284915A4CAC4
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -23,35 +23,15 @@ public class CaAppr  extends DomainBase {
     @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date datetimeAppr;
      private String approvedby;
-     private String NA;
+     private String approvalStatus;
      private Long asmntOrder;
      private String businessUnit;
      private String linkedApprGroup;
 
     public CaAppr() {
+        super();
     }
 
-	
-    public CaAppr(long caApprPk, long casn, String presp, String revision, String businessUnit) {
-        this.caApprPk = caApprPk;
-        this.casn = casn;
-        this.presp = presp;
-        this.revision = revision;
-        this.businessUnit = businessUnit;
-    }
-    public CaAppr(long caApprPk, long casn, String presp, String revision, Date datetimeAppr, String approvedby, String NA, Long asmntOrder, String businessUnit, String linkedApprGroup) {
-       this.caApprPk = caApprPk;
-       this.casn = casn;
-       this.presp = presp;
-       this.revision = revision;
-       this.datetimeAppr = datetimeAppr;
-       this.approvedby = approvedby;
-       this.NA = NA;
-       this.asmntOrder = asmntOrder;
-       this.businessUnit = businessUnit;
-       this.linkedApprGroup = linkedApprGroup;
-    }
-   
     public long getCaApprPk() {
         return this.caApprPk;
     }
@@ -94,13 +74,15 @@ public class CaAppr  extends DomainBase {
     public void setApprovedby(String approvedby) {
         this.approvedby = approvedby;
     }
-    public String getNA() {
-        return this.NA;
+
+    public String getApprovalStatus() {
+        return approvalStatus;
     }
-    
-    public void setNA(String NA) {
-        this.NA = NA;
+
+    public void setApprovalStatus(String approvalStatus) {
+        this.approvalStatus = approvalStatus;
     }
+
     public Long getAsmntOrder() {
         return this.asmntOrder;
     }

@@ -38,9 +38,9 @@
         <comment>Date/Time that approval was given on the document.</comment>
       </column>
     </property>
-    <property name="NA" type="string">
-      <column length="3" name="N_A">
-        <comment>Flag to denote whether the approval line was marked as 'Not Applicable'.</comment>
+    <property name="approvalStatus" type="string">
+      <column length="3" name="APPROVAL_STATUS">
+        <comment>Flag to denote the approval status.</comment>
       </column>
     </property>
     <property name="businessUnit" type="string">
