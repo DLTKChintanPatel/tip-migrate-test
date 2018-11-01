@@ -1,4 +1,4 @@
-// LINT_TAG 4A8A03779F40A18DC872CB4DBCBBF0356C112007D6D4617B56C124F5BF1E4DE
+// LINT_TAG 2F826CE7DAE4152632EAD4E97BDFC111ECE2E78C9F22F58CE84DBC8DF15512F7
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -24,7 +24,7 @@ public class NcAppr  extends DomainBase {
      @JsonSerialize(using=JsonDateSerializer.class)
      @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date datetimeAppr;
-     private String NA;
+     private String approvalStatus;
      private String businessUnit;
      private String linkedApprGroup;
      private String markNoNaAppr;
@@ -40,7 +40,7 @@ public class NcAppr  extends DomainBase {
         this.revision = revision;
         this.businessUnit = businessUnit;
     }
-    public NcAppr(long ncApprPk, String presp, long ncsn, String revision, Long asmntOrder, String approvedby, Date datetimeAppr, String NA, String businessUnit, String linkedApprGroup) {
+    public NcAppr(long ncApprPk, String presp, long ncsn, String revision, Long asmntOrder, String approvedby, Date datetimeAppr, String approvalStatus, String businessUnit, String linkedApprGroup) {
        this.ncApprPk = ncApprPk;
        this.presp = presp;
        this.ncsn = ncsn;
@@ -48,7 +48,7 @@ public class NcAppr  extends DomainBase {
        this.asmntOrder = asmntOrder;
        this.approvedby = approvedby;
        this.datetimeAppr = datetimeAppr;
-       this.NA = NA;
+       this.approvalStatus = approvalStatus;
        this.businessUnit = businessUnit;
        this.linkedApprGroup = linkedApprGroup;
     }
@@ -102,13 +102,15 @@ public class NcAppr  extends DomainBase {
     public void setDatetimeAppr(Date datetimeAppr) {
         this.datetimeAppr = datetimeAppr;
     }
-    public String getNA() {
-        return this.NA;
+
+    public String getApprovalStatus() {
+        return approvalStatus;
+    }
+
+    public void setApprovalStatus(String approvalStatus) {
+        this.approvalStatus = approvalStatus;
     }
     
-    public void setNA(String NA) {
-        this.NA = NA;
-    }
     public String getBusinessUnit() {
         return this.businessUnit;
     }
