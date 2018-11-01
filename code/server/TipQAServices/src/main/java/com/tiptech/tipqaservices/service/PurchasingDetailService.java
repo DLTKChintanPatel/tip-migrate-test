@@ -1,3 +1,4 @@
+// LINT_TAG 172ED3236FDF86F78E3A04DD2C249C8EA74CB8BB23399514ABF235DFE0E3F268
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,16 +8,17 @@ package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.ExportLicenseDAO;
-import com.tiptech.tipqadatamodel.dao.MemosDAO;
 import com.tiptech.tipqadatamodel.dao.GRouteCodeDAO;
 import com.tiptech.tipqadatamodel.dao.PurchasingDetailDAO;
 import com.tiptech.tipqadatamodel.dao.RiSetupDAO;
 import com.tiptech.tipqadatamodel.domain.PurchasingDetailUpdatePo;
 import com.tiptech.tipqadatamodel.domain.RiPoLineItem;
 import com.tiptech.tipqadatamodel.domain.RiSetup;
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GRouteCodeResponseDTO;
 import com.tiptech.tipqadatamodel.dto.MasterBUDTO;
+import com.tiptech.tipqadatamodel.dto.PurchasingDetailAuditTrailResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PurchasingDetailListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.PurchasingDetailListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PurchasingDetailMassUpdateRequestDTO;
@@ -32,10 +34,10 @@ import com.tiptech.tipqadatamodel.dto.PurchasingDetailClauseListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.PurchasingDetailClauseListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PurchasingDetailUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.PurchasingDetailUpdateResponseDTO;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
-import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -57,9 +59,6 @@ public class PurchasingDetailService {
     @Autowired
     private RiSetupDAO riSetupDao;
     
-    @Autowired
-    private MemosDAO memosDao;
-
     @Autowired
     private GRouteCodeDAO routeCodeDao;
     
@@ -101,11 +100,12 @@ public class PurchasingDetailService {
         PurchasingDetailResponseDTO response = new PurchasingDetailResponseDTO();
         List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
 
-        response.setClauses(purchasingDetailDao.getPuchasingDetailClause(request.getPoNumber(), request.getPoLine(), businessUnits, request.getReleaseNumber(), request.getShipmentNumber()));
-        response.setReceipts(purchasingDetailDao.getPuchasingDetailReceipts(request.getPoNumber(), request.getPoLine(),
-                request.getBusinessUnit()));
+        response.setClauses(purchasingDetailDao.getPuchasingDetailClause(request.getPoNumber(), 
+                request.getPoLine(), businessUnits, request.getReleaseNumber()));
+        response.setReceipts(purchasingDetailDao.getPuchasingDetailReceipts(request.getPoNumber(),
+                 request.getPoLine(), request.getBusinessUnit()));
         response.setShipments(purchasingDetailDao.getPuchasingDetailShipment(request.getPoNumber(), request.getPoLine(),
-                request.getReleaseNumber(), request.getBusinessUnit(), request.getShipmentNumber()));
+                request.getReleaseNumber(), request.getBusinessUnit()));
 
         return response;
     }
@@ -120,7 +120,8 @@ public class PurchasingDetailService {
     }
 
     public PurchasingDetailClauseCreateResponseDTO createPurchasingDetailClause(PurchasingDetailClauseCreateRequestDTO request) {
-        return purchasingDetailDao.createClause(request.getBusinessUnit(), request.getPoNumber(), request.getPoLine(), request.getClauseCode(), request.getMasterBusinessUnit(), request.getShipmentNum());
+        return purchasingDetailDao.createClause(request.getBusinessUnit(), request.getPoNumber(), 
+                request.getPoLine(), request.getClauseCode(), request.getMasterBusinessUnit(), request.getShipmentNum());
     }
 
     public PurchasingDetailClauseDeleteResponseDTO deletePurchasingDetailClause(PurchasingDetailClauseDeleteRequestDTO request) {
@@ -255,4 +256,29 @@ public class PurchasingDetailService {
 
         return response;
     }
+
+    private BaseDTO updatePO(PurchasingDetailRequestDTO request, String action) throws Exception {
+        BaseDTO response = new BaseDTO();
+        RiPoLineItem poRecord = purchasingDetailDao.getRiPoLineItemRecord(request.getBusinessUnit(), 
+                request.getPoLine(), request.getPoNumber(), request.getReleaseNumber(), 0);
+        poRecord.setRStatus(action);
+        boolean isSuccess = purchasingDetailDao.updatePoRecord(poRecord);
+        response.setMessageType(isSuccess? EnumTypes.MESSAGE_TYPE.INFO : EnumTypes.MESSAGE_TYPE.ERROR);
+        return response;
+    }
+
+    public BaseDTO deletePO(PurchasingDetailRequestDTO request) throws Exception {
+        return updatePO(request, "I");
+    }
+    
+    public BaseDTO reactivatePO(PurchasingDetailRequestDTO request) throws Exception {
+        return updatePO(request, "A");
+    }
+
+    public PurchasingDetailAuditTrailResponseDTO getPoAuditTrail(PurchasingDetailRequestDTO request) {
+        PurchasingDetailAuditTrailResponseDTO response = new PurchasingDetailAuditTrailResponseDTO();
+        response.setAuditTrail(purchasingDetailDao.getPoAuditTrail(request));
+        return response;
+    }
+
 }

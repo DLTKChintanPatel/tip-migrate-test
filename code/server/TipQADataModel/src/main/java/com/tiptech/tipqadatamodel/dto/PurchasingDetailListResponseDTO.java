@@ -1,3 +1,4 @@
+// LINT_TAG 3F6B7DDA7C97F8AC363AFB9E1BC689D003D3407FAE29B5E49FFF47E77BC28539
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -51,17 +52,17 @@ public class PurchasingDetailListResponseDTO extends BaseDTO {
     private String mfgPartNumber;
     private String supplierPartNumber;
     private long releaseNumber;
-    private long shipmentNumber;
-    private long orderQuantity;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
-    private Date dateScheduled;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
-    private Date dateMrpNeeded;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
-    private Date dateOrginallyPromised;
+//    private long shipmentNumber;
+//    private long orderQuantity;
+//    @JsonSerialize(using=JsonDateSerializer.class)
+//    @JsonDeserialize(using=JsonDateDeserializer.class)
+//    private Date dateScheduled;
+//    @JsonSerialize(using=JsonDateSerializer.class)
+//    @JsonDeserialize(using=JsonDateDeserializer.class)
+//    private Date dateMrpNeeded;
+//    @JsonSerialize(using=JsonDateSerializer.class)
+//    @JsonDeserialize(using=JsonDateDeserializer.class)
+//    private Date dateOrginallyPromised;
     private String commodityCode;
     private String partGroup;
     private String partCriticalityCode;
@@ -123,26 +124,26 @@ public class PurchasingDetailListResponseDTO extends BaseDTO {
             long relNum = ((BigDecimal)queryResult[27]).longValue();
             this.releaseNumber = relNum;
         }
-        if (!isNull(queryResult[28])) {
-            long num = ((BigDecimal)queryResult[28]).longValue();
-            this.shipmentNumber = num;
-        }
-        if (!isNull(queryResult[29])) {
-            long qty = ((BigDecimal)queryResult[29]).longValue();
-            this.orderQuantity = qty;
-        }
-        this.dateScheduled = (Date)queryResult[30];
-        this.dateMrpNeeded = (Date)queryResult[31];
-        this.dateOrginallyPromised = (Date)queryResult[32];
-        this.commodityCode = (String)queryResult[33];
-        this.partGroup = (String)queryResult[34];
-        this.partCriticalityCode = (String)queryResult[35];
-        this.partFamily = (String)queryResult[36];
-        this.partDescription = (String)queryResult[37];
-        this.supplierName = (String)queryResult[38];
-        this.hostOrganization = (String)queryResult[39];
-        if (!isNull(queryResult[40])) {
-            long pkNum = ((BigDecimal)queryResult[40]).longValue();
+//        if (!isNull(queryResult[28])) {
+//            long num = ((BigDecimal)queryResult[28]).longValue();
+//            this.shipmentNumber = num;
+//        }
+//        if (!isNull(queryResult[29])) {
+//            long qty = ((BigDecimal)queryResult[29]).longValue();
+//            this.orderQuantity = qty;
+//        }
+        //this.dateScheduled = (Date)queryResult[30];
+        //this.dateMrpNeeded = (Date)queryResult[31];
+        //this.dateOrginallyPromised = (Date)queryResult[32];
+        this.commodityCode = (String)queryResult[28];
+        this.partGroup = (String)queryResult[29];
+        this.partCriticalityCode = (String)queryResult[30];
+        this.partFamily = (String)queryResult[31];
+        this.partDescription = (String)queryResult[32];
+        this.supplierName = (String)queryResult[33];
+        this.hostOrganization = (String)queryResult[34];
+        if (!isNull(queryResult[35])) {
+            long pkNum = ((BigDecimal)queryResult[35]).longValue();
             this.riPoLineItemPk = pkNum;
         }
     }
@@ -250,14 +251,6 @@ public class PurchasingDetailListResponseDTO extends BaseDTO {
 
     public void setRouteCode(String routeCode) {
         this.routeCode = routeCode;
-    }
-
-    public Date getDateOrginallyPromised() {
-        return dateOrginallyPromised;
-    }
-
-    public void setDateOrginallyPromised(Date dateOrginallyPromised) {
-        this.dateOrginallyPromised = dateOrginallyPromised;
     }
 
     public Date getDateProcessed() {
@@ -388,22 +381,6 @@ public class PurchasingDetailListResponseDTO extends BaseDTO {
         this.releaseNumber = releaseNumber;
     }
 
-    public long getOrderQuantity() {
-        return orderQuantity;
-    }
-
-    public void setOrderQuantity(long orderQuantity) {
-        this.orderQuantity = orderQuantity;
-    }
-
-    public Date getDateMrpNeeded() {
-        return dateMrpNeeded;
-    }
-
-    public void setDateMrpNeeded(Date dateMrpNeeded) {
-        this.dateMrpNeeded = dateMrpNeeded;
-    }
-
     public long getPurchaseNotesMtsn() {
         return purchaseNotesMtsn;
     }
@@ -436,14 +413,6 @@ public class PurchasingDetailListResponseDTO extends BaseDTO {
         this.revision = revision;
     }
 
-    public Date getDateScheduled() {
-        return dateScheduled;
-    }
-
-    public void setDateScheduled(Date dateScheduled) {
-        this.dateScheduled = dateScheduled;
-    }
-
     public String getSupplierName() {
         return supplierName;
     }
@@ -452,14 +421,6 @@ public class PurchasingDetailListResponseDTO extends BaseDTO {
         this.supplierName = supplierName;
     }
 
-    public long getShipmentNumber() {
-        return shipmentNumber;
-    }
-
-    public void setShipmentNumber(long shipmentNumber) {
-        this.shipmentNumber = shipmentNumber;
-    }
-    
     public long getRiPoLineItemPk() {
         return riPoLineItemPk;
     }

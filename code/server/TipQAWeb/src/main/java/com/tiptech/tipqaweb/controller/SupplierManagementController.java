@@ -1,3 +1,4 @@
+// LINT_TAG 19506620717713E93EDA4F9D1645E015898E3AD7FB2556060F3C096B5B83D849
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -5,12 +6,14 @@
  */
 package com.tiptech.tipqaweb.controller;
 
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.BidCalculatorRequestDTO;
 import com.tiptech.tipqadatamodel.dto.BidCalculatorResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GItemMasterPartInfoRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GItemMasterPartInfoResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GRouteCodeResponseDTO;
+import com.tiptech.tipqadatamodel.dto.PurchasingDetailAuditTrailResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PurchasingDetailListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.PurchasingDetailListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PurchasingDetailMassUpdateRequestDTO;
@@ -25,7 +28,6 @@ import com.tiptech.tipqadatamodel.dto.PurchasingDetailRequestDTO;
 import com.tiptech.tipqadatamodel.dto.PurchasingDetailResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PurchasingDetailUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.PurchasingDetailUpdateResponseDTO;
-import com.tiptech.tipqadatamodel.dto.SupplierLetterDistributionRequestDTO;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
 import com.tiptech.tipqaservices.service.AttachmentsService;
 import com.tiptech.tipqaservices.service.BidCalculatorService;
@@ -41,7 +43,6 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import static org.springframework.http.MediaType.APPLICATION_FORM_URLENCODED_VALUE;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
@@ -102,6 +103,38 @@ public class SupplierManagementController {
         return response;
     }
 
+    @RequestMapping(value = "/SupplierManagement/deletePO", method = RequestMethod.PUT)
+    public @ResponseBody
+    BaseDTO deletePO (@RequestBody PurchasingDetailRequestDTO req) {
+        BaseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = purchasingDetailService.deletePO(req);
+            }
+        } catch (Exception e) {
+            response = new PurchasingDetailResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/SupplierManagement/reactivatePO", method = RequestMethod.PUT)
+    public @ResponseBody
+    BaseDTO reactivatePO (@RequestBody PurchasingDetailRequestDTO req) {
+        BaseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = purchasingDetailService.reactivatePO(req);
+            }
+        } catch (Exception e) {
+            response = new PurchasingDetailResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
     @RequestMapping(value = "/SupplierManagement/getPurchasingDetailClauseCodeList", method = RequestMethod.PUT)
     public @ResponseBody
     List<PurchasingDetailClauseListResponseDTO> getPurchasingDetailClause(@RequestBody PurchasingDetailClauseListRequestDTO req) {
@@ -146,6 +179,22 @@ public class SupplierManagementController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new PurchasingDetailClauseDeleteResponseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/SupplierManagement/getPoAuditTrail", method = RequestMethod.PUT)
+    public @ResponseBody
+    PurchasingDetailAuditTrailResponseDTO getPoAuditTrail(@RequestBody PurchasingDetailRequestDTO req) {
+        PurchasingDetailAuditTrailResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                return purchasingDetailService.getPoAuditTrail(req);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new PurchasingDetailAuditTrailResponseDTO();
             response.setMessage(e.getMessage());
         }
         return response;

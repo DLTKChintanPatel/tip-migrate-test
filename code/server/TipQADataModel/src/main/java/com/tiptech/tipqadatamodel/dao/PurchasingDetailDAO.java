@@ -1,4 +1,4 @@
-// LINT_TAG 4BE76D34E05B68B5220EED98E59F1B477164BABC86966E6C92125EFC6835C344
+// LINT_TAG 72101472128FBC3B9A0B92A850BF4258942DE329567FE596D16F80F317028CBA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -17,10 +17,12 @@ import com.tiptech.tipqadatamodel.domain.RiPoLineItemClause;
 import com.tiptech.tipqadatamodel.domain.RiRecord;
 import com.tiptech.tipqadatamodel.domain.RiRoutingsTransTmp;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
+import com.tiptech.tipqadatamodel.dto.PurchasingDetailAuditTrailDTO;
 import com.tiptech.tipqadatamodel.dto.PurchasingDetailClauseCreateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PurchasingDetailClauseListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PurchasingDetailListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.PurchasingDetailListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.PurchasingDetailRequestDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.lang.reflect.InvocationTargetException;
 import java.util.ArrayList;
@@ -48,14 +50,14 @@ public class PurchasingDetailDAO extends BaseDAO {
     
     public List<PurchasingDetailListResponseDTO> getPuchasingDetailList(PurchasingDetailListRequestDTO request, Boolean allowProprietary, List<String> businessUnitList) {
         StringBuilder sql = new StringBuilder(2048);
-        sql.append("select RI.BUSINESS_UNIT, RI.PO_NUMBER, RI.PO_LINE, RI.PART_NUMBER, RI.PART_REVISION, ");
+        sql.append("select distinct RI.BUSINESS_UNIT, RI.PO_NUMBER, RI.PO_LINE, RI.PART_NUMBER, RI.PART_REVISION, ");
         sql.append("RI.SUPPLIER, RI.PO_LINE_STATUS, RI.INSP_REQUIRED, RI.PROCESS_DATE, RI.R_STATUS, ");
         sql.append("RI.ROUTE_CODE_SN, RI.PURCH_NOTES_MTSN, RI.ATTACHMENT_GRP, RI.PURCHASE_TYPE, ");
         sql.append("RI.CONTRACT_HEADER, RI.CONTRACT_LINE_ITEM, RI.PLANNING_STATUS, ");
         sql.append("RI.PRIORITY_RATING, RI.PURCH_HEADER_NOTES_MTSN, RI.REVISION, RI.DATE_MODIFIED, ");
         sql.append("RI.WHO_MODIFIED, RI.SITE_CODE, RI.TRANSTAT, RI.ALT_MAT_NUM, RI.MFG_PART_NUMBER, ");
-        sql.append("RI.SUPPLIER_PART_NUMBER, RI.RELEASE_NUM, RIS.SHIPMENT_NUM, RIS.SHIPMENT_QTY, RIS.SCHEDULE_DATE, ");
-        sql.append("RIS.DATE_MRP_NEEDED, RIS.DATE_ORG_PROMISED, GIM.COMM_REF_NUM, GIM.PART_GROUP, GIM.PART_CRITICALITY_CODE, ");
+        sql.append("RI.SUPPLIER_PART_NUMBER, RI.RELEASE_NUM, ");
+        sql.append("GIM.COMM_REF_NUM, GIM.PART_GROUP, GIM.PART_CRITICALITY_CODE, ");
         sql.append("GIM.PART_FAMILY, GIM.PART_DESC, GV.V_NAME, RI.HOST_ORGANIZATION, RI.RI_PO_LINE_ITEM_PK ");
         sql.append("from RI_PO_LINE_ITEM RI ");
         sql.append("left join RI_PO_LINE_SHIPMENT RIS on RIS.PO_NUMBER = RI.PO_NUMBER and RIS.RELEASE_NUM = RI.RELEASE_NUM ");
@@ -152,10 +154,10 @@ public class PurchasingDetailDAO extends BaseDAO {
                 if (supList.size() > 1) {
                     sql.append("and RI.SUPPLIER IN (:supplier) ");
                 } 
-                else if (!StringHelper.isNullorEmpty(supList.get(0))) {
-                    if (supList.get(0).contains("%") || supList.get(0).contains("_")) {
+                else if ((!StringHelper.isNullorEmpty(supList.get(0)))
+                    && (supList.get(0).contains("%") || supList.get(0).contains("_"))) {
                         sql.append("and RI.SUPPLIER like :supplier ");
-                    }
+                    
                 }
             } 
             if (!StringHelper.isNullorEmpty(request.getSiteCode())) {
@@ -310,10 +312,9 @@ public class PurchasingDetailDAO extends BaseDAO {
             if (supList != null && supList.size() > 0) {
                 if (supList.size() > 1) {
                     query.setParameterList("supplier", supList);
-                } else if (!StringHelper.isNullorEmpty(supList.get(0))) {
-                    if (supList.get(0).contains("%") || supList.get(0).contains("_")) {
+                } else if ((!StringHelper.isNullorEmpty(supList.get(0)))
+                    && (supList.get(0).contains("%") || supList.get(0).contains("_"))) {
                         query.setParameter("supplier", supList.get(0)); 
-                    }
                 }
             } 
 
@@ -439,13 +440,13 @@ public class PurchasingDetailDAO extends BaseDAO {
         return resultList;
     }
 
-    public List<PurchasingDetailClause> getPuchasingDetailClause(String poNumber, long poLineNumber, List<String> businessUnits, Long releaseNum, long shipmentNum) {
+    public List<PurchasingDetailClause> getPuchasingDetailClause(String poNumber, long poLineNumber, List<String> businessUnits, Long releaseNum) {
         StringBuilder sql = new StringBuilder(2048);
         sql.append("select RC.BUSINESS_UNIT, RC.CLAUSE_CODE, RC.ORIG_BUSINESS_UNIT, ");
-        sql.append("GC.CLAUSE_DESC, GC.CLAUSE_MTSN, GC.ATTACHMENT_GRP, RC.RI_PO_LINE_ITEM_CLAUSE_PK ");
+        sql.append("GC.CLAUSE_DESC, GC.CLAUSE_MTSN, GC.ATTACHMENT_GRP, RC.RI_PO_LINE_ITEM_CLAUSE_PK, RC.SHIPMENT_NUM ");
         sql.append("from RI_PO_LINE_ITEM_CLAUSE RC, G_CLAUSE_CODE GC ");
         sql.append("where RC.CLAUSE_CODE = GC.CLAUSE_CODE and GC.BUSINESS_UNIT IN :businessUnits ");
-        sql.append("and RC.PO_NUMBER = :poNumber and RC.PO_LINE = :poLine and RC.RELEASE_NUM = :releaseNum and RC.SHIPMENT_NUM = :shipmentNum ");
+        sql.append("and RC.PO_NUMBER = :poNumber and RC.PO_LINE = :poLine and RC.RELEASE_NUM = :releaseNum ");
         sql.append("and RC.BUSINESS_UNIT IN :businessUnits ");
         sql.append("order by RC.CLAUSE_CODE");
 
@@ -454,7 +455,7 @@ public class PurchasingDetailDAO extends BaseDAO {
         query.setParameter("poNumber", poNumber);
         query.setParameter("poLine", poLineNumber);
         query.setParameter("releaseNum", releaseNum);
-        query.setParameter("shipmentNum", shipmentNum);
+        //query.setParameter("shipmentNum", shipmentNum);
         query.setParameterList("businessUnits", businessUnits);
 
         List<Object[]> qryResponse = query.list();
@@ -470,13 +471,13 @@ public class PurchasingDetailDAO extends BaseDAO {
     }
 
     public List<PurchasingDetailShipment> getPuchasingDetailShipment(String poNumber, long poLineNumber,
-            long releaseNumber, String businessUnit, long shipmentNumber) {
+            long releaseNumber, String businessUnit) {
         StringBuilder sql = new StringBuilder(2048);
         sql.append("select SHIPMENT_NUM, SHIPMENT_QTY, SCHEDULE_DATE, ");
         sql.append("DATE_MRP_NEEDED, DATE_ORG_PROMISED, BUSINESS_UNIT ");
         sql.append("from RI_PO_LINE_SHIPMENT ");
         sql.append("where PO_NUMBER = :poNumber and PO_LINE = :poLine and RELEASE_NUM = :releaseNum ");
-        sql.append("and BUSINESS_UNIT = :businessUnit and SHIPMENT_NUM = :shipmentNumber ");
+        sql.append("and BUSINESS_UNIT = :businessUnit ");
         sql.append("order by SHIPMENT_NUM");
 
         Session session = sessionFactory.getCurrentSession();
@@ -484,7 +485,6 @@ public class PurchasingDetailDAO extends BaseDAO {
         query.setParameter("poNumber", poNumber);
         query.setParameter("poLine", poLineNumber);
         query.setParameter("releaseNum", releaseNumber);
-        query.setParameter("shipmentNumber", shipmentNumber);
         query.setParameter("businessUnit", businessUnit);
 
         List<Object[]> qryResponse = query.list();
@@ -772,16 +772,59 @@ public class PurchasingDetailDAO extends BaseDAO {
         return routingRecords.size() > 0;
     }
 
-    private RiPoLineItem getRiPoLineItemRecord(String businessUnit, long poLine, String poNumber, long releaseNumber, long poRevision) {
+    public RiPoLineItem getRiPoLineItemRecord(String businessUnit, long poLine, String poNumber, long releaseNumber, long poRevision) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(RiPoLineItem.class);
         cr.add(Restrictions.eq("poNumber", poNumber));
         cr.add(Restrictions.eq("poLine", poLine));
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         cr.add(Restrictions.eq("releaseNum", releaseNumber));
-        cr.add(Restrictions.eq("revision", poRevision));
+        if (poRevision > 0) {
+            cr.add(Restrictions.eq("revision", poRevision));
+        }    
         RiPoLineItem poLineItem = (RiPoLineItem) cr.uniqueResult();
         return poLineItem;
     }
 
+    public Boolean updatePoRecord(RiPoLineItem poRecord) throws Exception{
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        Boolean isSuccess = false;
+        try { 
+            tx = session.beginTransaction(); 
+            tx.setTimeout(1000); 
+            session.saveOrUpdate(poRecord); 
+            tx.commit(); 
+            session.close(); 
+            isSuccess = true;
+        } catch (Exception e) { 
+            if (tx != null) { 
+                tx.rollback(); 
+            } 
+            session.close(); 
+            isSuccess = false;
+            throw e; 
+        } 
+        return isSuccess;
+    }
+
+    public List<PurchasingDetailAuditTrailDTO> getPoAuditTrail(PurchasingDetailRequestDTO request) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(RiPoLineItemAudit.class);
+        cr.add(Restrictions.eq("poNumber", request.getPoNumber()));
+        cr.add(Restrictions.eq("releaseNum", request.getReleaseNumber()));
+        cr.add(Restrictions.eq("poLine", request.getPoLine()));
+        cr.add(Restrictions.eq("businessUnit", request.getBusinessUnit()));
+
+        List<RiPoLineItemAudit> qryResponse = cr.list();
+
+        List<PurchasingDetailAuditTrailDTO> resultList = new ArrayList<>();
+
+        qryResponse.stream().map((item) -> new PurchasingDetailAuditTrailDTO(item)).forEachOrdered((dto) -> {
+            resultList.add(dto);
+        });
+
+        return resultList;
+    }
+    
 }

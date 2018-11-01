@@ -1,3 +1,4 @@
+// LINT_TAG 7BC24B561BDAD1B6BC1C1295957804A984E41D4A4EEFE4FEDC35537FC88CCF28
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -20,6 +21,7 @@ public class PurchasingDetailClause implements java.io.Serializable {
     private long clauseMtsn;
     private long attachmentGrp;
     private long riPoLineItemClausePk;
+    private long shipmentNumber;
     
     public PurchasingDetailClause(Object[] queryResult) {
         this.businessUnit = (String)queryResult[0];
@@ -35,9 +37,10 @@ public class PurchasingDetailClause implements java.io.Serializable {
             this.attachmentGrp = aGrp;
         }
         this.riPoLineItemClausePk = ((BigDecimal)queryResult[6]).longValue();
+        this.shipmentNumber = ((BigDecimal)queryResult[7]).longValue();
     }
     
-    public PurchasingDetailClause(String businessUnit, String clauseCode, String origBusinessUnit, String clauseDesc, long clauseMtsn, long attachmentGrp, long riPoLineItemClausePk) {
+    public PurchasingDetailClause(String businessUnit, String clauseCode, String origBusinessUnit, String clauseDesc, long clauseMtsn, long attachmentGrp, long riPoLineItemClausePk, long shipmentNumber) {
         this.businessUnit = businessUnit;
         this.clauseCode = clauseCode;
         this.origBusinessUnit = origBusinessUnit;
@@ -45,6 +48,7 @@ public class PurchasingDetailClause implements java.io.Serializable {
         this.clauseMtsn = clauseMtsn;
         this.attachmentGrp = attachmentGrp;
         this.riPoLineItemClausePk = riPoLineItemClausePk;     
+        this.shipmentNumber = shipmentNumber;     
     }
 
     public String getBusinessUnit() {
@@ -102,6 +106,13 @@ public class PurchasingDetailClause implements java.io.Serializable {
     public void setRiPoLineItemClausePk(long riPoLineItemClausePk) {
         this.riPoLineItemClausePk = riPoLineItemClausePk;
     }
+
+    public long getShipmentNumber() {
+        return shipmentNumber;
+    }
+
+    public void setShipmentNumber(long shipmentNumber) {
+        this.shipmentNumber = shipmentNumber;
+    }
         
-    
 }
