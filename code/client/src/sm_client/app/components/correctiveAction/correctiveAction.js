@@ -1,3 +1,4 @@
+// LINT_TAG 2AC3040D9D5E0936256557E432E6D08D904272B29CC80F9F28BBE255C5BA7BE3
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -20,7 +21,7 @@ import caTypeList from './caTypeList/caTypeList';
 /// import auditResult from './auditResult/auditResult';
 import correctiveActionDomain from './correctiveAction.domain';
 import infoDrilldownForm from '../common/infoDrilldownForm/infoDrilldownForm';
-
+import caType from './caAdministration/caModuleSetup/caType/caType';
 import 'angular-ui-sortable';
 
 let correctiveAction = angular.module('app.correctiveaction', [
@@ -35,7 +36,8 @@ let correctiveAction = angular.module('app.correctiveaction', [
      caFollowUp.name,
      caTaskPlan.name,
      caTypeList.name,
-     'infodrilldownform'
+     'infodrilldownform',
+     caType.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
