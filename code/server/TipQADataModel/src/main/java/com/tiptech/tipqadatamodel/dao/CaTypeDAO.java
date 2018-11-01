@@ -1,4 +1,4 @@
-// LINT_TAG 513C34B9B5DE7348806349055D30855667BEE31F4FDCE57D782A22FBC2FF14D5
+// LINT_TAG E0C205B73EC46E6EBABDDF426AE1BE0DC8048FAB27A1F1CEE27A461DACB78C6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -80,7 +80,7 @@ public class CaTypeDAO {
         }
         List<CaType> caTypes = (List<CaType>)ca.list();
         List<CaType> response = new ArrayList<>();
-        if(caTypes != null && caTypes.isEmpty()) {
+        if(caTypes != null && !caTypes.isEmpty()) {
             response.addAll(caTypes);
         }
         return response;

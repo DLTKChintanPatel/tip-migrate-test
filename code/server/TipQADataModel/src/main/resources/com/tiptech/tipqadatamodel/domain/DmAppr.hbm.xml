@@ -39,7 +39,7 @@
       </column>
     </property>
     <property name="NA" type="string">
-      <column length="1" name="N_A">
+      <column length="3" name="N_A">
         <comment>Flag to denote whether the approval line was marked as 'Not Applicable'.</comment>
       </column>
     </property>

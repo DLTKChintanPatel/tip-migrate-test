@@ -5877,3 +5877,7 @@ PART_NUMBER_RECORD_EXPORT_REL_EXIST = The Following Part Number were Duplucate a
 UPPER_PART_NUM = Upper Part Number
 LOWER_PART_NUM = Lower Part Number
 OPERATION_CODE_WITH_OPERATION_CONTROL_SET_TO_INSPECTION_MUST_HAVE_DEFAULT_OPERATION_METHOD_I_OR_S = An Operation Code with Operation Control set to Inspection must have a Default Operation Method 'I' or 'S'
+CA_TYPE_LIST = CA Type List
+WAITING_CLOSURE_ASSIGNMENT = Waiting Closure Assignment
+FOLLOW_UP_ASSIGNMENT = Follow Up Assignment
+WCA_ASSIGNMENT = WCA Assignment
