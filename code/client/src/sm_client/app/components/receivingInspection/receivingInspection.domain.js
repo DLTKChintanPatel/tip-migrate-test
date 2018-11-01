@@ -1,4 +1,4 @@
-// LINT_TAG F9AF4CC8732D70F6595B57C1ED2ECA6212F333262E987E16235E625C261A19C
+// LINT_TAG 55983026EBB12804FFD6F8B1B0BF9CCEFD85031B67C71CE4CBCF63DBEDBAE03E
 'use strict';
 import $log from 'hlog';
 
@@ -10,12 +10,22 @@ class ReceivingInspectionDomain {
 
     clear () {
         AP.set(this, {});
+        // List Tab
         this.receivingInspectionListData = [];
         this.currentReceivingInspectionGridResults = [];
         this.currentRIIndex = 0;
         this.firstRILoad = false;
         this.currentSelectedRI = {};
+
+        // Identification tab
         this.RIIdentDeliveryDateDetailListData = [];
+        
+        // Criteria Tab
+        this.RICriteriaListData = [];
+        this.currentSelectedRICriteria = {};
+        this.currentRICriteriaGridResults = [];
+        this.firstRICriteriaLoad = false;
+        this.currentRICriteriaIndex = 0;
     }
 
     dumpToLog () {

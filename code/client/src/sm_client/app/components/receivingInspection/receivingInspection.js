@@ -1,4 +1,4 @@
-// LINT_TAG 49D75FC70735E1B3330F0425455070799E2A9F0A83C26937AD963A9F68B85BE2
+// LINT_TAG 9697D97E7A6ED8E1B84E829309D4EAB76D9E906D23A87983431D6784204F7
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -10,6 +10,7 @@ import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress';
 import receivingInspectionList from './receivingInspectionList/receivingInspectionList';
 import receivingInspectionIdentification from './receivingInspectionIdentification/receivingInspectionIdentification';
+import receivingInspectionCriteria from './receivingInspectionCriteria/receivingInspectionCriteria';
 import receivingInspectionService from './receivingInspection.svc';
 import receivingInspectionDomain from './receivingInspection.domain';
 
@@ -18,7 +19,8 @@ let receivingInspection = angular.module('app.receivinginspection', [
     'ui.router',
     'ui.bootstrap',
     receivingInspectionList.name,
-    receivingInspectionIdentification.name
+    receivingInspectionIdentification.name,
+    receivingInspectionCriteria.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

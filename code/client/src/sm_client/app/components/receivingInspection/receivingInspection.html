@@ -82,6 +82,12 @@
                 {{vm.vari[0].IDENTIFICATION}}
             </a>
         </li>
+        <li id="auditCriteria" role="presentation" ui-sref-active="active" style="max-width:12em">
+            <a id="tab_2" ng-attr-title="{{vm.vari[0].CRITERIA}}" class="inner_tab wrap-lablel" ui-sref="app.receivinginspection.receivinginspectioncriteria"
+                aria-controls="tab_disposition" role="tab">
+                {{vm.vari[0].CRITERIA}}
+            </a>
+        </li>
     </ul>
     <ui-view></ui-view>
 </div>

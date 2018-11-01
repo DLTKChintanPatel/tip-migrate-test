@@ -1,4 +1,4 @@
-// LINT_TAG 8468094CFC534409DA62222820E14E90DC7F31AD2273627E9C61FC6C89CB42EF
+// LINT_TAG C4D1500551D0F4C18A9974FE11B23B47B4EFF67B6948058FBAB3E51212E217BE
 'use strict';
 
 class Enums {
@@ -401,6 +401,8 @@ class Enums {
         // Receiving Inspection
         this.RECEIVING_INSPECTION_LIST_GRID_CONTAINER = "receivingInspectionGridContainer";
         this.RECEIVING_INSPECTION_LIST_GENERIC_NAME = "receivingInspectionGridGenericName";
+        this.RECEIVING_INSPECTION_CRITERIA_LIST_GRID_CONTAINER = "receivingInspectionCriteriaGridContainer";
+        this.RECEIVING_INSPECTION_CRITERIA_LIST_GENERIC_NAME = "receivingInspectionCriteriaGridGenericName";
     }
 }
 
