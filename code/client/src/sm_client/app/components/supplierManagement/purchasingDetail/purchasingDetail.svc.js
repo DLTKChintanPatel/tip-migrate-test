@@ -1,4 +1,4 @@
-// LINT_TAG 1404152CD40A980B941CFBD1D3903196354553ED045BBBF949A262E832EAB496
+// LINT_TAG A93CFF7881CA90059F5158C377A3160ADFC2AEE15DFAC5D36BDB719025ACFA81
 'use strict';
 import $log from 'hlog';
 
@@ -162,7 +162,7 @@ class PurchasingDetailService {
         params.poNumber = rowData.poNumber;
         params.poLine = rowData.poLine;
         params.releaseNumber = rowData.releaseNumber;
-        params.shipmentNumber = rowData.shipmentNumber
+        //params.shipmentNumber = rowData.shipmentNumber
 
         this.currentPOLine = rowData;
         this.newRouteCode = rowData.routeCode;
@@ -242,7 +242,7 @@ class PurchasingDetailService {
         this.purchaseData.poNumber = "";
         this.purchaseData.releaseNumber = "";
         this.purchaseData.poLineNumber = "";
-        this.purchaseData.shipmentNumber = "";
+        //this.purchaseData.shipmentNumber = "";
         this.purchaseData.businessUnit = "";
 
         // Search Parameters
@@ -250,7 +250,7 @@ class PurchasingDetailService {
         this.purchaseData.poLineNumSearch = "";
         this.purchaseData.partNumSearch = "";
         this.purchaseData.releaseNumSearch = "";
-        this.purchaseData.shipNumSearch = "";
+        //this.purchaseData.shipNumSearch = "";
         this.purchaseData.altPartNumSearch = "";
         this.purchaseData.mfgPartNumSearch = "";
         this.purchaseData.supplierPartNumSearch = "";
@@ -305,7 +305,7 @@ class PurchasingDetailService {
         params.priorityRating = this.purchaseData.priorityRating;
         params.transactionStatus = this.purchaseData.transactionStatus;
         params.releaseNumber = this.purchaseData.releaseNumSearch;
-        params.shipmentNumber = this.purchaseData.shipNumSearch;
+        //params.shipmentNumber = this.purchaseData.shipNumSearch;
         params.dateMrpNeeded = this.purchaseData.dateMrpNeeded;
 
         return params;
@@ -313,6 +313,11 @@ class PurchasingDetailService {
 
     getClausesGridColumns(lang){
         let columns = [
+            {
+                alignment: 'center',
+                dataField: 'shipmentNumber',
+                caption: lang.SHIPMENT_NUMBER,
+            },
             {
                 alignment: 'center',
                 dataField: 'clauseCode',
@@ -442,16 +447,6 @@ class PurchasingDetailService {
             },
             {
                 alignment: 'center',
-                dataField: 'shipmentNumber',
-                caption: lang.SHIPMENT_NUMBER,
-            },
-            {
-                alignment: 'center',
-                dataField: 'dateScheduled',
-                caption: lang.DATE_SCHEDULED,
-            },
-            {
-                alignment: 'center',
                 dataField: 'inspRequired',
                 caption: lang.INSPECTION_REQUIRED,
             },
@@ -544,16 +539,6 @@ class PurchasingDetailService {
                 alignment: 'center',
                 dataField: 'dateProcessed',
                 caption: lang.DATE_PROCESSED,
-            },
-            {
-                alignment: 'center',
-                dataField: 'dateScheduled',
-                caption: lang.DATE_SCHEDULED,
-            },
-            {
-                alignment: 'center',
-                dataField: 'dateOrginallyPromised',
-                caption: lang.DATE_PROMISED,
             },
             {
                 alignment: 'center',

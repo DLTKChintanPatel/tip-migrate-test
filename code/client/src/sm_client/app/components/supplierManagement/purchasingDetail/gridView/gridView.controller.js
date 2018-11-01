@@ -1,4 +1,4 @@
-// LINT_TAG 1D574B42C381E0CA29C024BC2410ED68211929868A1044D0DD49B99F5A4838EF
+// LINT_TAG 941CCAAE231AFCF5F381FC8880D0E13AAA657A1B1B0A9C64F17EFBEC8B9D8F03
 'use strict';
 import $log from 'hlog';
 import PurchasingDetailController from '../purchasingDetail.controller';
@@ -156,7 +156,7 @@ class GridViewController extends PurchasingDetailController{
         this.gridViewService.purchaseData.poNumber = rowData.poNumber; 
         this.gridViewService.purchaseData.releaseNumber = rowData.releaseNumber;
         this.gridViewService.purchaseData.poLineNumber = rowData.poLine;
-        this.gridViewService.purchaseData.shipmentNumber = rowData.shipmentNumber;
+        //this.gridViewService.purchaseData.shipmentNumber = rowData.shipmentNumber;
         this.gridViewService.purchaseData.businessUnit = rowData.businessUnit;
 
         this.gridViewService.getPurchaseLineData(rowData);

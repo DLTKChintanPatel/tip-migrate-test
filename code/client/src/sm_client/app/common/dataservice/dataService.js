@@ -1,4 +1,4 @@
-// LINT_TAG CCA43AAAFE121529AC2D03A6C768CB4D2428D473EB7BF667CDF8871BC0AF8EAC
+// LINT_TAG CA2DE5D63D1343C8695BE4890873AF3C719ACC78B329F9CBC97C6E276A40849B
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2375,6 +2375,18 @@ class DataService {
         return this.doPut( 'SupplierManagement/getPurchasingDetail', params );
     }
 
+    deletePO ( params ) {
+        return this.doPut( 'SupplierManagement/deletePO', params );
+    }
+
+    reactivatePO ( params ) {
+        return this.doPut( 'SupplierManagement/reactivatePO', params );
+    }
+
+    getPoAuditTrail(params) {
+        return this.doPut('getPoAuditTrail', params);
+    }
+
     saveSmRecord ( params ) {
         return this.doPut( 'sm/createOrUpdate', params );
     }
@@ -2817,6 +2829,10 @@ class DataService {
 
     findRecordLockList ( params ) {
         return this.doPut( 'find/recordLock', params );
+    }
+
+    findClauseCodeList ( params ) {
+        return this.doPut( 'find/getClauseCodes', params );
     }
 
     //PwAdmins

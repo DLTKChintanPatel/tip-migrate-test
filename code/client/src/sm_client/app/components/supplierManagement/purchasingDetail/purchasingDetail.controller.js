@@ -1,4 +1,4 @@
-// LINT_TAG DBB3EC72EC976EBFA494B18D0376AFAAC8F3BB1FFA88D2062E87B63D11A9AD8F
+// LINT_TAG 8AA8C857E8F2B5A932A3E5486754F528DD77E1932E42E596E18FDD4B8A57AE2C
 'use strict';
 import $log from 'hlog';
 import SupplierManagementController from '../supplierManagement.controller';
@@ -55,7 +55,6 @@ class PurchasingDetailController extends SupplierManagementController{
 
     moveToFirstShipment(){
         this.pdService.shipIndex = 0;
-        this.purchaseData.shipmentNumber = this.pdService.currentPOLine.shipments[this.pdService.shipIndex].shipmentNumber;
         this.pdService.shipFirst = false;
         this.pdService.shipPrev = false;
         if (this.pdService.shipLastIdx > 0) {
@@ -66,66 +65,68 @@ class PurchasingDetailController extends SupplierManagementController{
             this.pdService.shipLast = false;
         }
     }
-    movePrevShipment(){
-        if (this.pdService.shipIndex > 0){
-            this.pdService.shipIndex--;
-            this.purchaseData.shipmentNumber = this.pdService.currentPOLine.shipments[this.pdService.shipIndex].shipmentNumber;
-        }
-        if ( this.pdService.shipIndex == 0 ) {
-            this.pdService.shipFirst = false;
-            this.pdService.shipPrev = false;
-        } else {
-            this.pdService.shipFirst = true;
-            this.pdService.shipPrev = true;
-        }
-        if ( this.pdService.shipIndex == this.pdService.shipLastIdx ) {
-            this.pdService.shipNext = false;
-            this.pdService.shipLast = false;
-        } else {
-            this.pdService.shipNext = true;
-            this.pdService.shipLast = true;
-        }
+
+    // movePrevShipment(){
+    //     if (this.pdService.shipIndex > 0){
+    //         this.pdService.shipIndex--;
+    //         //this.purchaseData.shipmentNumber = this.pdService.currentPOLine.shipments[this.pdService.shipIndex].shipmentNumber;
+    //     }
+    //     if ( this.pdService.shipIndex == 0 ) {
+    //         this.pdService.shipFirst = false;
+    //         this.pdService.shipPrev = false;
+    //     } else {
+    //         this.pdService.shipFirst = true;
+    //         this.pdService.shipPrev = true;
+    //     }
+    //     if ( this.pdService.shipIndex == this.pdService.shipLastIdx ) {
+    //         this.pdService.shipNext = false;
+    //         this.pdService.shipLast = false;
+    //     } else {
+    //         this.pdService.shipNext = true;
+    //         this.pdService.shipLast = true;
+    //     }
         
-    }
-    moveNextShipment(){
-        if (this.pdService.shipIndex < this.pdService.shipLastIdx ){
-            this.pdService.shipIndex++;
-            this.purchaseData.shipmentNumber = this.pdService.currentPOLine.shipments[this.pdService.shipIndex].shipmentNumber;
-        }
-        if ( this.pdService.shipIndex == 0 ) {
-            this.pdService.shipFirst = false;
-            this.pdService.shipPrev = false;
-        } else {
-            this.pdService.shipFirst = true;
-            this.pdService.shipPrev = true;
-        }
-        if ( this.pdService.shipIndex == this.pdService.shipLastIdx ) {
-            this.pdService.shipNext = false;
-            this.pdService.shipLast = false;
-        } else {
-            this.pdService.shipNext = true;
-            this.pdService.shipLast = true;
-        }
-    }
-    moveToLastShipment(){
-        this.pdService.shipIndex = this.pdService.shipLastIdx;
-        this.purchaseData.shipmentNumber = this.pdService.currentPOLine.shipments[this.pdService.shipIndex].shipmentNumber;
-        this.pdService.shipNext = false;
-        this.pdService.shipLast = false;
-        if ( this.pdService.shipIndex == 0 ) {
-            this.pdService.shipFirst = false;
-            this.pdService.shipPrev = false;
-        } else {
-            this.pdService.shipFirst = true;
-            this.pdService.shipPrev = true;
-        }
-    }
+    // }
+
+    // moveNextShipment(){
+    //     if (this.pdService.shipIndex < this.pdService.shipLastIdx ){
+    //         this.pdService.shipIndex++;
+    //         //this.purchaseData.shipmentNumber = this.pdService.currentPOLine.shipments[this.pdService.shipIndex].shipmentNumber;
+    //     }
+    //     if ( this.pdService.shipIndex == 0 ) {
+    //         this.pdService.shipFirst = false;
+    //         this.pdService.shipPrev = false;
+    //     } else {
+    //         this.pdService.shipFirst = true;
+    //         this.pdService.shipPrev = true;
+    //     }
+    //     if ( this.pdService.shipIndex == this.pdService.shipLastIdx ) {
+    //         this.pdService.shipNext = false;
+    //         this.pdService.shipLast = false;
+    //     } else {
+    //         this.pdService.shipNext = true;
+    //         this.pdService.shipLast = true;
+    //     }
+    // }
+    
+    // moveToLastShipment(){
+    //     this.pdService.shipIndex = this.pdService.shipLastIdx;
+    //     //this.purchaseData.shipmentNumber = this.pdService.currentPOLine.shipments[this.pdService.shipIndex].shipmentNumber;
+    //     this.pdService.shipNext = false;
+    //     this.pdService.shipLast = false;
+    //     if ( this.pdService.shipIndex == 0 ) {
+    //         this.pdService.shipFirst = false;
+    //         this.pdService.shipPrev = false;
+    //     } else {
+    //         this.pdService.shipFirst = true;
+    //         this.pdService.shipPrev = true;
+    //     }
+    // }
 
     selectPOLine(rowData){
         this.pdService.purchaseData.poNumber = rowData.poNumber; 
         this.pdService.purchaseData.releaseNumber = rowData.releaseNumber;
         this.pdService.purchaseData.poLineNumber = rowData.poLine;
-        this.pdService.purchaseData.shipmentNumber = rowData.shipmentNumber;
         this.pdService.purchaseData.businessUnit = rowData.businessUnit;
 
         this.pdService.getPurchaseLineData(rowData);
@@ -149,11 +150,6 @@ class PurchasingDetailController extends SupplierManagementController{
     moveToLast(){
         this.pdService.opLineIndex = this.pdService.sortedFilteredGpoLineList.length-1;
         this.selectPOLine(this.pdService.sortedFilteredGpoLineList[this.pdService.opLineIndex]); 
-    }
-
-
-    deletePO(){
-// TODO Finish
     }
 
     savePO() {
@@ -238,6 +234,58 @@ class PurchasingDetailController extends SupplierManagementController{
         //this.newInspRequired = false;
         angular.element("#warnPoInspRequired").modal("hide");
     }
+    
+    deletePO(action) {
+        let params = {
+            poNumber: this.pdService.currentPOLine.poNumber,
+            releaseNumber: this.pdService.currentPOLine.releaseNumber,
+            poLine: this.pdService.currentPOLine.poLineNumber,
+            businessUnit: this.pdService.currentPOLine.businessUnit
+        }
+        this.dataService.deletePO(params).then(data => {
+            if (data.message) {
+                this.warningMessage = data.message;
+                this.$state.go('error', { data: this.warningMessage });     
+            }
+            else {
+                //TODO Reload data!
+                //this.pdService.currentPOLine.rstatus = 'A';
+            }            
+        });
+    }
+    
+    viewReactivateButton() {
+        let canReactivate = false;
+        if ( (this.pdService.userCanEdit) 
+            && (this.pdService.currentPOLine.currentPOLine)
+            && (this.domain.pdService.currentPOLine.businessUnit == this.userData.businessUnit)
+            && (this.domain.pdService.currentPOLine.rstatus == 'I')
+           ) {
+            canReactivate = true;
+        }
+        return canReactivate;
+    }
+    
+    reactivatePO(action) {
+        let params = {
+            poNumber: this.pdService.currentPOLine.poNumber,
+            releaseNumber: this.pdService.currentPOLine.releaseNumber,
+            poLine: this.pdService.currentPOLine.poLineNumber,
+            businessUnit: this.pdService.currentPOLine.businessUnit
+        }
+        this.dataService.reactivatePO(params).then(data => {
+            if (data.message) {
+                this.warningMessage = data.message;
+                this.$state.go('error', { data: this.warningMessage });     
+            }
+            else {
+                //TODO Reload data!
+                //this.pdService.currentPOLine.rstatus = 'A';
+            }            
+        });
+    }
+    
 }
+
 
 export default PurchasingDetailController;
