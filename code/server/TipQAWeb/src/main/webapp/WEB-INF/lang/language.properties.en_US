@@ -5902,3 +5902,4 @@ COMPLETED_INSPECTION = Completed Inspection
 WAITING_SOURCE_INSPECTION = Waiting Source Inspection
 STARTED_SOURCE_INSPECTION = Started Source Inspection
 COMPLETED_SOURCE_INSPECTION = Completed Source Inspection
+PART_CRITICALITY_DESCRIPTION = Part Criticality Description
