@@ -1,4 +1,4 @@
-// LINT_TAG BDFE8A28CE990B4D860A84F8E0B7FE4BDD184041446FDAD9AAA101EDCBE2A0B9
+// LINT_TAG 79697FF6951948D19686839B6E07911EFADB6353C0645BB977A8193B7DDC590B
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../receivingInspection.controller'
@@ -35,10 +35,25 @@ class ReceivingInspectionListController extends ReceivingInspectionController {
             paginate: false
         });
         this.receivingInspectionGridConfig = this.getListGridConfig(this);
+
+        this.queryArg = {
+            queryType: 'RI',
+            accessName: '',
+            useDefault: false,
+            loadFunction: this.loadRIListGrid,
+            autoLoad: true,
+            ctx: this
+        };
+
+        $scope.$on('SEND_QB_PREP', function (event, arg) {
+            $log.info("Broadcast for prep_querybuilder");
+            $scope.$broadcast("PREP_QUERYBUILDER", self.queryArg);
+        });
     }
 
-    loadData() {
-
+    loadRIListGrid(params) {
+        console.log("RI params: ",params);
+        console.log("CheckBoxes: ", this.domain.queryCheckBoxData);
     }
 
     changeSelectedRow() {
