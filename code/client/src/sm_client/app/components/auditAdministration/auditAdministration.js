@@ -1,3 +1,4 @@
+// LINT_TAG 76E743BB27CE7362A21FC90C13D358D029B95BE09A3D29E7E0BDF6D1440211C3
 
 'use strict';
 import angular from 'angular';
@@ -15,6 +16,7 @@ import amCommodityQuery from './commodityToCommonCrit/amCommodityQuery/amCommodi
 import amProcessToCommonCrit from './processToCommonCrit/amProcessToCommonCrit/amProcessToCommonCrit';
 import amProcessQuery from './processToCommonCrit/amProcessQuery/amProcessQuery';
 import amProcessCodeList from './processToCommonCrit/amProcessCodeList/amProcessCodeList';
+import amAuditTypeQuery from './auditTypeToCommonCrit/amAuditTypeQuery/amAuditTypeQuery';
 import amAuditTypeList from './auditTypeToCommonCrit/amAuditTypeList/amAuditTypeList';
 import amAuditTypeToCommonCrit from './auditTypeToCommonCrit/amAuditTypeToCommonCrit/amAuditTypeToCommonCrit';
 // import amPartGroupQuery from './partGroupToCommonCrit/amPartGroupQuery/amPartGroupQuery';
@@ -29,6 +31,7 @@ let auditadministration = angular.module('app.auditadministration', [
         amProcessToCommonCrit.name,
         amProcessQuery.name,
         amProcessCodeList.name,
+        amAuditTypeQuery.name,
         amAuditTypeList.name,
         amAuditTypeToCommonCrit.name,
         // amPartGroupQuery.name

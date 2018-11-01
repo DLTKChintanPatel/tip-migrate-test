@@ -1,4 +1,4 @@
-// LINT_TAG 86D14081729B035296CA06635786E6087A58B950AC06E67F48E74B02F7D5BAA1
+// LINT_TAG 7007936D510EAE0D303B47F55E4A9B36D9AC2D34A00C47635B7696F41FCC9E6C
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2840,6 +2840,17 @@ class AppController extends ComponentController {
                             {
                                 "name": lang.CODE_MAINTENANCE,
                                 "li": [
+                                ]
+                            },
+                            {
+                                "name": lang.GENERAL,
+                                "li": [
+                                    {
+                                        "isVisible": this.userCanViewPage('AMfrmAmAuditToCrit389'),
+                                        "name": lang.AUDIT_TYPE_TO_COMMON_RELATION,
+                                        "url": "app.auditadministration.amaudittypequery",
+                                        "accessType": this.userData.menuAccessMap["AMfrmAmAuditToCrit389"] ? this.userData.menuAccessMap["NCfrmContractToLocation199"].accessType : "N"
+                                    }
                                 ]
                             }
                         ]

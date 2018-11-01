@@ -1,3 +1,4 @@
+// LINT_TAG 74B39531DA5E0F9123A479C435961877C1F8DB0A77BF1017BFFCD53904B758A9
 'use strict';
 import $log from 'hlog';
 import AuditAdministrationController from '../../auditAdministration.controller';
@@ -22,6 +23,7 @@ class AmAuditTypeToCommonCritController extends AuditAdministrationController {
         // this.gridInstance = null;
         this.amAuditTypeToCommonCritListGridConfig = this.getAuditTypeToCommonCritGridConfig();
         this.commonCritListGridConfig = this.getCommonCritGridConfig();
+        this.originalGridData = [];
         this.amAuditTypeToCommonCritListGridData = [];
         this.commonCritListGridData = [];
         this.relatedCriteriaCodeList = [];
@@ -43,19 +45,19 @@ class AmAuditTypeToCommonCritController extends AuditAdministrationController {
         if(currentAuditTypeCode && $('#auditType').val()){
             let params ={
                 auditTypeCode: currentAuditTypeCode.auditTypeCode,
-                businessUnit: this.userData.businessUnit,
-                parentBusinessUnit: this.userData.masterBusinessUnit,
-                allowQueryLbuCodeMaint: this.userData.consolidatedSecurityGroup.allowQueryLbuCodeMaint,
+                rStatus: "A",
                 activatedCriterias: !this.queryInactiveCriterias,
                 getAllRecords: false
             }
             this.amAuditTypeToCommonCritService.getAuditTypeToCommonCriteriaList(params).then(data =>{
                 if(data.message){
-                    this.warningMessage = data.message
-                    angular.element('#warningMessage').modal('show');
+                    this.auditTypeToCommonCritListWarningModal = data.message
+                    const modalElem = angular.element('#auditTypeToCommonCritListWarningModal');
+                    modalElem.modal('show');
                 }
                 else{
                     this.amAuditTypeToCommonCritListGridData = data.auditTypeToCommonCritList
+                    this.originalGridData = angular.copy(data.auditTypeToCommonCritList)
                 }
             })
         }
@@ -72,8 +74,14 @@ class AmAuditTypeToCommonCritController extends AuditAdministrationController {
 
         gridConfig['bindingOptions'] =  {
             dataSource: 'vm.results',
-            'editing.allowUpdating': 'vm.gridcanupdate',  
-            'editing.allowAdding': false, 
+            // 'editing.allowUpdating': 'vm.gridcanupdate',  
+            // 'editing.allowAdding': false, 
+        }
+        gridConfig.editing = {
+            mode: "row",
+            allowUpdating: !this.isScreenReadOnly,
+            allowAdding: false,
+            allowDeleting: false
         }
         let superOnContentReady = gridConfig['onContentReady'];
         gridConfig['onContentReady'] = (e) => {   
@@ -157,8 +165,8 @@ class AmAuditTypeToCommonCritController extends AuditAdministrationController {
         }
         this.amAuditTypeToCommonCritService.findCommonCritForAudit(params).then(data =>{
             if(data.message){
-                this.warningMessage = data.message
-                angular.element('#warningMessage').modal('show');
+                this.auditTypeToCommonCritListWarningModal = data.message
+                angular.element('#auditTypeToCommonCritListWarningModal').modal('show');
             }
             else{
                 this.commonCritListGridData = data.auditCommonCriteriaList
@@ -237,8 +245,8 @@ class AmAuditTypeToCommonCritController extends AuditAdministrationController {
             }
             this.amAuditTypeToCommonCritService.getAuditTypeToCommonCriteriaList(params).then(data =>{
                 if(data.message){
-                    this.warningMessage = data.message
-                    angular.element('#warningMessage').modal('show');
+                    this.auditTypeToCommonCritListWarningModal = data.message
+                    angular.element('#auditTypeToCommonCritListWarningModal').modal('show');
                 }
                 else{
                     if(data.auditTypeToCommonCritList){
@@ -246,8 +254,8 @@ class AmAuditTypeToCommonCritController extends AuditAdministrationController {
                             allRecords.push(data.auditTypeToCommonCritList[i].critCode);
                         }
 
-                        let dataGrid = getGridInstance(this.commonCritListGridContainer);
-                        let selectedCriterias = dataGrid.getSelectedRowsData();
+                        dataGrid = getGridInstance(this.commonCritListGridContainer);
+                        selectedCriterias = dataGrid.getSelectedRowsData();
                         let isCritExist = false;
                         let duplicateCritCode = ""
                         for(let i=0;i<selectedCriterias.length ; i++){
@@ -259,8 +267,8 @@ class AmAuditTypeToCommonCritController extends AuditAdministrationController {
                         }
                         angular.element('#commonCriteriaQueryModal3').modal('hide');
                         if(isCritExist == true){
-                            this.warningMessage = "Common Criteria Code " + duplicateCritCode +" already exists in the Audit Type to Common Criteria Relation. Please select again."
-                            angular.element('#warningMessage').modal('show');
+                            this.auditTypeToCommonCritListWarningModal = "Common Criteria Code " + duplicateCritCode +" already exists in the Audit Type to Common Criteria Relation. Please select again."
+                            angular.element('#auditTypeToCommonCritListWarningModal').modal('show');
                         }
                         else{
                             for(let i=0;i<selectedCriterias.length ; i++){
@@ -299,8 +307,8 @@ class AmAuditTypeToCommonCritController extends AuditAdministrationController {
             }
             this.amAuditTypeToCommonCritService.saveAuditTypeToCommonCritData(params).then(data =>{
                 if(data.message){
-                    this.warningMessage = data.message
-                    angular.element('#warningMessage').modal('show');
+                    this.auditTypeToCommonCritListWarningModal = data.message
+                    angular.element('#auditTypeToCommonCritListWarningModal').modal('show');
                 }
                 else{
                     this.loadCommonCritList()
@@ -338,8 +346,8 @@ class AmAuditTypeToCommonCritController extends AuditAdministrationController {
             }
             this.amAuditTypeToCommonCritService.saveAuditTypeToCommonCritData(params).then(data =>{
                 if(data.message){
-                    this.warningMessage = data.message
-                    angular.element('#warningMessage').modal('show');
+                    this.auditTypeToCommonCritListWarningModal = data.message
+                    angular.element('#auditTypeToCommonCritListWarningModal').modal('show');
                 }
                 else{
                     this.loadCommonCritList()
@@ -363,8 +371,8 @@ class AmAuditTypeToCommonCritController extends AuditAdministrationController {
             }
             this.amAuditTypeToCommonCritService.saveAuditTypeToCommonCritData(params).then(data =>{
                 if(data.message){
-                    this.warningMessage = data.message
-                    angular.element('#warningMessage').modal('show');
+                    this.auditTypeToCommonCritListWarningModal = data.message
+                    angular.element('#auditTypeToCommonCritListWarningModal').modal('show');
                 }
                 else{
                     this.loadCommonCritList()
@@ -374,6 +382,21 @@ class AmAuditTypeToCommonCritController extends AuditAdministrationController {
         else{
             
         }
+    }
+
+    addAuditTypeCommonCrit() {
+        const newAuditTypeToCommonCrit = {
+            critCode: '',
+            critDesc: '',
+            passFailedRequired: false,
+            businessUnit: this.userData.businessUnit,
+            auditTypeCode: this.auditadministrationdomain.getCurrentAuditTypeCodeData().auditTypeCode,
+        };
+        this.amAuditTypeToCommonCritListGridData.push(newAuditTypeToCommonCrit);
+        const newRowIndex = this.amAuditTypeToCommonCritListGridData.length - 1;
+        const dataGrid = getGridInstance(this.amAuditTypeToCommonCritListGridContainer);
+        dataGrid.selectRowsByIndexes(newRowIndex);
+        dataGrid.editRow(newRowIndex);
     }
 
 

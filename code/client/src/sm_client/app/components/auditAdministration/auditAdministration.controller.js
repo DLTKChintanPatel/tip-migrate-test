@@ -1,16 +1,23 @@
+// LINT_TAG A5FF16E7CE8A63D0DE4B99C07BDE179D95BA1B681937351E17F1C5856D43B574
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
 
 class AuditAdministrationController extends ComponentController {
-    constructor(name, dataService, auditadministrationdomain, $state, $stateParams, $q, $scope) {
-        super(name, dataService, $state, $q, $scope);
+    constructor(name, dataService, auditadministrationdomain, $state, $stateParams, $q, $scope, $timeout) {
+        super(name, dataService, $state, $q, $scope, $timeout);
         this.auditadministrationdomain= auditadministrationdomain;
+        this.dataService = dataService;
+        this.vari = this.dataService.returnLanguage();
         $log.info('Audit Administration Constructor for[', name, ']');
         var self = this
         $scope.$on('STATE_LOADED',function(event,arg){
             self.clearDomainBasedOnState(arg);
          });
+         
+        if ( !this.vari ) {
+            this.initLanguage( $timeout );
+        }
 
     }
 
