@@ -1,4 +1,4 @@
-// LINT_TAG 35F514B83236CD926957F4C86F500535E0B80F65DB40818BB19FDC1806A58419
+// LINT_TAG 83D7F98DA3447F0E25CF4D6CBA2ED1FC3D7F887914F7CF7CF2554D9D314D62F9
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1961,10 +1961,6 @@ class DataService {
 
     processToNextNcStatus ( params ) {
         return this.doPut( 'nc/processToNextNcState', params );
-    }
-
-    createNcApproval ( params ) {
-        return this.doPut( 'nc/createOrUpdateApproval', params );
     }
 
     saveCaCoForNc ( params ) {
