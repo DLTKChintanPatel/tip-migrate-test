@@ -1,4 +1,4 @@
-// LINT_TAG 54FDE4867DE40DBD48C95E6EF0F72EC8A770D80067DCA950BB6ADD811440B499
+// LINT_TAG 42386FD5D81280ACB718F3BBF484F223EF9057E4F5BD4A5BC33B4216285712DA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -19,9 +19,12 @@ import com.tiptech.tipqadatamodel.domain.AmRecordHist;
 import com.tiptech.tipqadatamodel.domain.AmResult;
 import com.tiptech.tipqadatamodel.domain.AmResultHist;
 import com.tiptech.tipqadatamodel.domain.AmType;
+import com.tiptech.tipqadatamodel.domain.Correct;
 import com.tiptech.tipqadatamodel.domain.GOperationStatus;
 import com.tiptech.tipqadatamodel.domain.GSkillsToEmp;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
+import com.tiptech.tipqadatamodel.dto.AmToCaRelReportDTO;
+import com.tiptech.tipqadatamodel.dto.AmToCaRelationDTO;
 import com.tiptech.tipqadatamodel.dto.AuditListResultDTO;
 import com.tiptech.tipqadatamodel.dto.AuditSchedulingQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CommonCriteriaQueryResponseDTO;
@@ -1790,6 +1793,188 @@ public class AuditDAO extends BaseDAO{
         cr.add(Restrictions.eq("auditTypeCode", auditTypeCode));
         cr.add(Restrictions.in("businessUnit", businessUnit));
         List<AmAuditToCrit> result = cr.list();
+        return result;
+    }
+    
+    public List<AmToCaRelationDTO> AmTypesForCaRelation(AmToCaRelReportDTO req, List<String> businessUnitList){
+        
+        StringBuilder sql = new StringBuilder(512);
+        sql.append("Select DISTINCT am.amsn, am.AUDIT_TYPE, am.SUPPLIER \n");
+        sql.append(" from AM_RECORD as am \n");
+        sql.append(" LEFT JOIN CORRECT as ca on am.amsn = ca.MOD_LINK_SN and am.BUSINESS_UNIT = ca.BUSINESS_UNIT \n");
+        sql.append(" Where am.BUSINESS_UNIT in :businessUnitList \n");
+        sql.append(" and ca.MOD_LINK_FROM = 'AM' \n");
+        sql.append(" and am.AUDIT_TYPE in :auditType \n");
+         
+        if(req.isShowInactive()){
+            sql.append(" am.R_STATUS = 'I' \n");
+        }else{
+            sql.append(" am.R_STATUS = 'A' \n");
+        }
+        
+        if(req.getAmsn() != null){
+            sql.append("and am.amsn in :amsn\n");
+        }
+        
+        if(!StringHelper.isNullorEmpty(req.getSupplier())){
+           if(req.getSupplier().contains("_") || req.getSupplier().contains("%"))
+           {
+               sql.append("and am.SUPPLIER LIKE :supplier\n");
+           }
+           else{
+               sql.append("and am.SUPPLIER = :supplier\n");
+           }
+        }
+        
+        if(!StringHelper.isNullorEmpty(req.getLocation())){
+           if(req.getLocation().contains("_") || req.getLocation().contains("%"))
+           {
+               sql.append("and am.LOCATION LIKE :location\n");
+           }
+           else{
+               sql.append("and am.LOCATION = :location\n");
+           }
+        }
+        
+        if(!StringHelper.isNullorEmpty(req.getFactoryCode())){
+           if(req.getFactoryCode().contains("_") || req.getFactoryCode().contains("%"))
+           {
+               sql.append("and am.FACTORY_CODE LIKE :factoryCode\n");
+           }
+           else{
+               sql.append("and am.FACTORY_CODE = :factoryCode\n");
+           }
+        }
+        
+        if(!StringHelper.isNullorEmpty(req.getAssignedTo())){
+           if(req.getAssignedTo().contains("_") || req.getAssignedTo().contains("%"))
+           {
+               sql.append("and am.ASSIGNED_TO LIKE :assignedTo\n");
+           }
+           else{
+               sql.append("and am.ASSIGNED_TO = :assignedTo\n");
+           }
+        }
+        
+        if(!StringHelper.isNullorEmpty(req.getToBeAudited())){
+           if(req.getToBeAudited().contains("_") || req.getToBeAudited().contains("%"))
+           {
+               sql.append("and am.TO_BE_AUDITED LIKE :toBeAudited\n");
+           }
+           else{
+               sql.append("and am.TO_BE_AUDITED = :toBeAudited\n");
+           }
+        }
+        
+        if(!StringHelper.isNullorEmpty(req.getProcessCode())){
+           if(req.getToBeAudited().contains("_") || req.getToBeAudited().contains("%"))
+           {
+               sql.append("and am.PROCESS LIKE :processCode\n");
+           }
+           else{
+               sql.append("and am.PROCESS = :processCode\n");
+           }
+        }
+        
+        if(!StringHelper.isNullorEmpty(req.getProgramCode())){
+           if(req.getProgramCode().contains("_") || req.getProgramCode().contains("%"))
+           {
+               sql.append("and am.PROGRAM_CODE LIKE :programCode\n");
+           }
+           else{
+               sql.append("and am.PROGRAM_CODE = :programCode\n");
+           }
+        }
+        
+        if(!StringHelper.isNullorEmpty(req.getSiteCode())){
+           if(req.getSiteCode().contains("_") || req.getSiteCode().contains("%"))
+           {
+               sql.append("and am.SITE_CODE LIKE :siteCode\n");
+           }
+           else{
+               sql.append("and am.SITE_CODE = :siteCode\n");
+           }
+        }
+        
+        if(!StringHelper.isNullorEmpty(req.getPartNumber())){
+           if(req.getPartNumber().contains("_") || req.getPartNumber().contains("%"))
+           {
+               sql.append("and am.CA_PN LIKE :partNumber\n");
+           }
+           else{
+               sql.append("and am.CA_PN = :partNumber\n");
+           }
+        }
+         
+         Session session = sessionFactory.getCurrentSession();
+         SQLQuery query = session.createSQLQuery(sql.toString());
+         
+                  
+        if(req.getAmsn() != null){
+            query.setParameter("amsn", req.getAmsn());
+        }
+                 
+        if(!StringHelper.isNullorEmpty(req.getSupplier())){
+           query.setParameter("supplier", req.getSupplier());
+        }
+        
+        if(!StringHelper.isNullorEmpty(req.getLocation())){
+            query.setParameter("location", req.getLocation());
+        }
+        
+        if(!StringHelper.isNullorEmpty(req.getFactoryCode())){
+            query.setParameter("factoryCode", req.getFactoryCode());
+        }
+        
+        if(!StringHelper.isNullorEmpty(req.getAssignedTo())){
+            query.setParameter("assignedTo", req.getAssignedTo());
+        }
+        
+        if(!StringHelper.isNullorEmpty(req.getToBeAudited())){
+            query.setParameter("toBeAudited", req.getToBeAudited());
+        }
+        
+        if(!StringHelper.isNullorEmpty(req.getProcessCode())){
+            query.setParameter("processCode", req.getProcessCode());
+        }
+        
+        if(!StringHelper.isNullorEmpty(req.getProgramCode())){
+            query.setParameter("programCode", req.getProgramCode());
+        }
+        
+        if(!StringHelper.isNullorEmpty(req.getSiteCode())){
+            query.setParameter("siteCode", req.getSiteCode());
+        }
+        
+        if(!StringHelper.isNullorEmpty(req.getPartNumber())){
+            query.setParameter("partNumber", req.getPartNumber());
+        }
+        
+         query.setParameterList("businessUnitList", businessUnitList);
+         query.setParameterList("auditType", req.getAuditType());
+         
+        
+
+        List<Object[]> queryResponse = query.list();
+        List<AmToCaRelationDTO> response = new ArrayList();
+        for (Object item[] : queryResponse) {
+            AmToCaRelationDTO temp = new AmToCaRelationDTO();
+            temp.setAmsn(((Number) item[0]).longValue());
+            temp.setAuditType((String)item[1]);
+            temp.setSupplier((String)item[2]);
+            response.add(temp);
+        }
+        return response;
+    } 
+    
+    public List<Correct> getCaForAmRelation(Long amsn, String pn, List<String> businessUnit){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(Correct.class);
+        cr.add(Restrictions.eq("modLinkSn", amsn));
+        cr.add(Restrictions.eq("modLinkFrom", pn));
+        cr.add(Restrictions.eq("caPn", "AM"));
+        cr.add(Restrictions.in("businessUnit", businessUnit));
+        List<Correct> result = cr.list();
         return result;
     }
     
