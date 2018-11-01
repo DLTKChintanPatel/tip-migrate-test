@@ -236,7 +236,11 @@ class loginIdSupplierAccessController extends LoginIdController {
         const deletedSupplierAccess = this.domain.currentSelectedSupplierAccessRecord;
 
         if (deletedSupplierAccess.isDefault === "T") {
-            return;
+            if(this.loginIdSupplierAccessGridData && this.loginIdSupplierAccessGridData.length > 1){
+                let warningMessage = this.vari[0].DEFAULT_SUPPLIER_DELETE_WARNING_WHEN_MULTIPLE_SUPPLIER_EXIST;
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                return;
+            }
         }
 
         if (!deletedSupplierAccess.new) {
