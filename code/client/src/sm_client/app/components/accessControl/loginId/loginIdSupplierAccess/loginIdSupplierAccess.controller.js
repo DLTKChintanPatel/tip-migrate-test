@@ -157,7 +157,7 @@ class loginIdSupplierAccessController extends LoginIdController {
         }
 
         gridConfig.onCellClick = (e) => {
-            if (e.column.dataField === "isDefault" && e.data.isDefault === "F" && !this.domain.isScreenReadOnly) {
+            if (e.column && e.column.dataField === "isDefault" && e.data.isDefault === "F" && !this.domain.isScreenReadOnly) {
                 // Set the other items to false as there can only be one default
                 this.loginIdSupplierAccessGridData.forEach(row => {
                     row.isDefault = 'F';
