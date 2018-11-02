@@ -1,4 +1,4 @@
-// LINT_TAG 917B415ED1C9BA2133DCF9EED06EF8EA1A59F395EAE03A315D756AB1BF042E57
+// LINT_TAG CE2A87058A538A85092B5A2DACC0B32A19EC60355A63CD96BDDD0F3372A1234
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
@@ -686,12 +686,12 @@ public class CriteriaDAO extends BaseDAO{
         //Add parameters in:
         query.setParameterList("businessUnits", businessUnits);
         query.setParameter("auditTypeCode", auditTypeCode);
-        if(activatedCriterias){
-            query.setParameter("rStatus", "A");
-        }
-        else{
-            query.setParameter("rStatus", "I");
-        }
+//        if(activatedCriterias){
+//            query.setParameter("rStatus", "A");
+//        }
+//        else{
+//            query.setParameter("rStatus", "I");
+//        }
         //Execute query and get response:
         List<Object[]> queryResponseList = query.list();
         List<AmAuditToCrit> response = new ArrayList<>();
