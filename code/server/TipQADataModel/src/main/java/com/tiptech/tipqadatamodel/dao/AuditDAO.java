@@ -1,4 +1,4 @@
-// LINT_TAG 42386FD5D81280ACB718F3BBF484F223EF9057E4F5BD4A5BC33B4216285712DA
+// LINT_TAG 1F2C2271E461D40B06553F2CFBCF143D32DE940C3ADF885A26E9088F94551518
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1805,16 +1805,27 @@ public class AuditDAO extends BaseDAO{
         sql.append(" Where am.BUSINESS_UNIT in :businessUnitList \n");
         sql.append(" and ca.MOD_LINK_FROM = 'AM' \n");
         sql.append(" and am.AUDIT_TYPE in :auditType \n");
-         
-        if(req.isShowInactive()){
-            sql.append(" am.R_STATUS = 'I' \n");
-        }else{
-            sql.append(" am.R_STATUS = 'A' \n");
+        
+        if(req.getStatusSelection().equals("A")){
+          sql.append(" and ca.CA_STATUS <> 'VD' \n");  
         }
         
-        if(req.getAmsn() != null){
+        if(req.getStatusSelection().equals("C")){
+          sql.append(" and ca.CA_STATUS = 'CLS' \n");  
+        }
+        
+        if(req.getStatusSelection().equals("O")){
+          sql.append(" and ca.CA_STATUS <> 'CLS' and ca.CA_STATUS <> 'VD' \n");  
+        }
+        
+        if(!req.isShowInactive()){
+            sql.append(" and am.R_STATUS = 'A' \n");
+        }
+        
+        if(req.getAmSn() != null){
             sql.append("and am.amsn in :amsn\n");
         }
+        
         
         if(!StringHelper.isNullorEmpty(req.getSupplier())){
            if(req.getSupplier().contains("_") || req.getSupplier().contains("%"))
@@ -1899,19 +1910,26 @@ public class AuditDAO extends BaseDAO{
         if(!StringHelper.isNullorEmpty(req.getPartNumber())){
            if(req.getPartNumber().contains("_") || req.getPartNumber().contains("%"))
            {
-               sql.append("and am.CA_PN LIKE :partNumber\n");
+               sql.append("and ca.CA_PN LIKE :partNumber\n");
            }
            else{
-               sql.append("and am.CA_PN = :partNumber\n");
+               sql.append("and ca.CA_PN = :partNumber\n");
            }
+        }
+        
+        if(!StringHelper.isNullorEmpty(req.getDateTo())){
+            sql.append(" and am.DATE_STARTED < '" + req.getDateTo() + "' \n");
+        }
+        if(!StringHelper.isNullorEmpty(req.getDateFrom())){
+            sql.append(" and am.DATE_STARTED > '" + req.getDateFrom() + "' \n");
         }
          
          Session session = sessionFactory.getCurrentSession();
          SQLQuery query = session.createSQLQuery(sql.toString());
          
                   
-        if(req.getAmsn() != null){
-            query.setParameter("amsn", req.getAmsn());
+        if(req.getAmSn()!= null){
+            query.setParameter("amsn", req.getAmSn());
         }
                  
         if(!StringHelper.isNullorEmpty(req.getSupplier())){
@@ -1971,8 +1989,17 @@ public class AuditDAO extends BaseDAO{
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(Correct.class);
         cr.add(Restrictions.eq("modLinkSn", amsn));
-        cr.add(Restrictions.eq("modLinkFrom", pn));
-        cr.add(Restrictions.eq("caPn", "AM"));
+        cr.add(Restrictions.eq("modLinkFrom", "AM"));
+        if(!StringHelper.isNullorEmpty(pn)){
+           if(pn.contains("_") || pn.contains("%"))
+           {
+               cr.add(Restrictions.like("caPn", pn));
+           }
+           else{
+               cr.add(Restrictions.eq("caPn", pn));
+           }
+        }
+        
         cr.add(Restrictions.in("businessUnit", businessUnit));
         List<Correct> result = cr.list();
         return result;

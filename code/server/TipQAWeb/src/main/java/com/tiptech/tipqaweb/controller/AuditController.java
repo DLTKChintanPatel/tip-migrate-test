@@ -8,6 +8,7 @@ package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.domain.AmPwadmin;
 import com.tiptech.tipqadatamodel.domain.AmType;
+import com.tiptech.tipqadatamodel.dto.AmToCaRelReportDTO;
 import com.tiptech.tipqadatamodel.dto.AmTypeToCommCritAuditListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AmTypeToCommCritAuditListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AmTypeToCommCritListRequestDTO;
@@ -71,11 +72,13 @@ import com.tiptech.tipqaservices.dto.UserLoginRequestDTO;
 import com.tiptech.tipqaservices.dto.amObjectiveCommentsRequestDTO;
 import com.tiptech.tipqaservices.dto.amObjectiveCommentsResponseDTO;
 import com.tiptech.tipqaservices.service.AuditProcessReportService;
+import com.tiptech.tipqaservices.service.AuditReportService;
 import com.tiptech.tipqaservices.service.AuditService;
 import com.tiptech.tipqaservices.service.PartGroupService;
 import com.tiptech.tipqaservices.service.ProcessCodeService;
 import com.tiptech.tipqaservices.service.RecordLockingService;
 import com.tiptech.tipqaservices.service.UserService;
+import static com.tiptech.tipqaweb.controller.NonconformanceController.logger;
 import java.util.List;
 import javax.servlet.ServletContext;
 import javax.servlet.http.HttpServletRequest;
@@ -124,6 +127,9 @@ public class AuditController {
     
     @Autowired
     AuditProcessReportService auditProcessReportService;
+    
+    @Autowired
+    AuditReportService auditReportService;
     
     public AuditController() {
     }
@@ -1011,6 +1017,36 @@ public class AuditController {
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
             return response;
         }   
+        return response;
+    }
+        
+    @RequestMapping(value = "/audit/amToCaRelationReport", consumes = MediaType.APPLICATION_FORM_URLENCODED_VALUE, method = RequestMethod.POST)
+    public ResponseEntity<byte[]> amToCaRelationReport(@ModelAttribute AmToCaRelReportDTO req) {
+        ResponseEntity<byte[]> response = null;
+        try {
+            if (req != null && req.validate()) {
+
+                ReportResponseDTO attachment = auditReportService.generateAmToCaRelReport(req);
+
+                byte[] contents = attachment.getAttachment();
+
+                HttpHeaders headers = new HttpHeaders();
+                headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
+                String filename = attachment.getFilename();
+                headers.setContentDispositionFormData("attachment", filename);
+                headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
+                response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+            }
+
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            HttpHeaders headers = new HttpHeaders();
+            headers.setContentDispositionFormData("", "");
+            byte[] contents = new byte[0];
+            response = new ResponseEntity<>(contents, headers, HttpStatus.INTERNAL_SERVER_ERROR);
+            //response.setMessage("Service failed due to unexpected exception.");
+
+        }
         return response;
     }
 }

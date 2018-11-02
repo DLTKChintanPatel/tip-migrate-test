@@ -1,3 +1,4 @@
+// LINT_TAG E0AD2D64CB9D978688B119F9BBF00A1A207A6E308A29C62603E0DAABE43A72CC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -56,10 +57,10 @@ public class AuditTypeCommonCritRequestDTO {
     
     public boolean validate() throws Exception {
         boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
-        if (this.getrStatus() == null) {
-            String message = "Audit Type to Common Criteria request expects a value for the following : \nReceived the values :\nr Status : " + getrStatus();
-            throw new IllegalArgumentException(message);
-        } 
+//        if (this.getrStatus() == null) {
+//            String message = "Audit Type to Common Criteria request expects a value for the following : \nReceived the values :\nr Status : " + getrStatus();
+//            throw new IllegalArgumentException(message);
+//        } 
         result = true;
         
         return result;

@@ -1,4 +1,4 @@
-// LINT_TAG E30450203FBDFCF39893419CE00AAF1AD77549316DADA9B631A260AA4F2FFD93
+// LINT_TAG 8FD43FF2AB3A966AD318232FDE167C2F4326C301DB43934D5799CE5EEA659D1E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -14,6 +14,8 @@ import com.tiptech.tipqaservices.dto.ReportResponseDTO;
 import java.io.File;
 import java.io.IOException;
 import java.sql.SQLException;
+import java.text.DateFormat;
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -55,7 +57,7 @@ public class AuditReportService {
     @Autowired
     private AuditDAO auditDAO;
     
-    public ReportResponseDTO generateNcReport(AmToCaRelReportDTO request) throws JRException, IOException, Exception {
+    public ReportResponseDTO generateAmToCaRelReport(AmToCaRelReportDTO request) throws JRException, IOException, Exception {
         ReportResponseDTO response = new ReportResponseDTO();
         String webAppContextPath = context.getRealPath("");
         String compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"amToCaRelReport" + File.separator + "amToCaRelReport.jasper";
@@ -64,16 +66,24 @@ public class AuditReportService {
     }
     
     public ReportResponseDTO fillAmToCaRelReport(String compiledReportFilePath, AmToCaRelReportDTO request) throws IOException, JRException, IllegalArgumentException, IllegalAccessException, SQLException { 
+        //set date
+        DateFormat df = new SimpleDateFormat("MM/dd/yyyy");
+        String dateTo = df.format(request.getToDate());
+        String dateFrom = df.format(request.getFromDate());
+        String dateRange = dateFrom + " TO " + dateTo;
+        request.setDateFrom(dateFrom);
+        request.setDateTo(dateTo);
         
-        //NC Identification Data
+        
         List<AmToCaRelationDTO> relationData = new ArrayList<>();
-        fillAmToCaRelationData(relationData, request);
+        relationData = fillAmToCaRelationData(request);
         JRBeanCollectionDataSource relationDataSource = new JRBeanCollectionDataSource(relationData);
         
         Map parameters = new HashMap();
         
         parameters.put("reportHeader", "AM to CA Relation");
         parameters.put("relationData", relationDataSource);
+        parameters.put("dateRange", dateRange);
         
         long start = System.currentTimeMillis();
         JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, new JREmptyDataSource());
@@ -85,12 +95,14 @@ public class AuditReportService {
    
     }
     
-    private void fillAmToCaRelationData(List<AmToCaRelationDTO> relationData, AmToCaRelReportDTO request){
+    private List<AmToCaRelationDTO> fillAmToCaRelationData(AmToCaRelReportDTO request){
+        List<AmToCaRelationDTO> relationData = new ArrayList<>();
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         relationData = auditDAO.AmTypesForCaRelation(request, businessUnits);
         for(AmToCaRelationDTO temp : relationData){
-            temp.setCaList(auditDAO.getCaForAmRelation(request.getAmsn(), request.getPartNumber(), businessUnits));
+            temp.setCaList(auditDAO.getCaForAmRelation(temp.getAmsn(), request.getPartNumber(), businessUnits));
         }
+        return relationData;
     }
     
 }
