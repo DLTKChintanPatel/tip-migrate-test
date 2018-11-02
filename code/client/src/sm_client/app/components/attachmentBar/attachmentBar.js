@@ -1,4 +1,4 @@
-// LINT_TAG D3F57574489BAABB228C79EB6DC6A2DF0DF968905C6DD19B7BD21194E89FB741
+// LINT_TAG CA167B96CCE0C47D8F7CF4B940DCD0542633FD1DE9FDE478F3CA8ABF3DE7AC3B
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -255,10 +255,15 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $scope, $http, $
             let fileExtention = filenameSplit[filenameSplit.length -1];
             if(thisScope.settings.allowedFileTypes.indexOf(fileExtention) == -1){
                 modalSettings = getDefaultModalSettings();
-            
-                modalSettings.modalHeader = "Error:";
-                modalSettings.modalMessage = "Selected file type is not allowed to Upload. Please select allowed file types.";
-                
+
+                if(thisScope.settings.invalidFileMessage){
+                    modalSettings.modalHeader = "Error:";
+                    modalSettings.modalMessage = thisScope.settings.invalidFileMessage;
+                }
+                else{
+                    modalSettings.modalHeader = "Error:";
+                    modalSettings.modalMessage = "Selected file type is not allowed to Upload. Please select allowed file types.";
+                }
                 showModal(modalSettings);
                 
                 fileRef = null;                       
