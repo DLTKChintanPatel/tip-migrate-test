@@ -5944,3 +5944,4 @@ PART_CRITICALITY_DESCRIPTION = Part Criticality Description
 OPEN_CA_DOCUMENTS = Open CA Documents 
 CLOSED_CA_DOCUMENTS = Closed CA Documents
 ALL_CA_DOCUMENTS = All CA Documents
+ASSIGNED_BY = Assigned By
