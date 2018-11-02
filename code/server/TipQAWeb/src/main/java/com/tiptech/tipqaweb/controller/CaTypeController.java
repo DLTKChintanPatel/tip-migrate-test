@@ -1,4 +1,4 @@
-// LINT_TAG 60E5B9A5CA42E3682F5DE92BA58A61FAC5F0B1E3D19F494B57BD34DBAB38E066
+// LINT_TAG 8BA75B07AF43E5728716B70073256B8F90DE8C46F3EB602FE9C27042F6530535
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -38,6 +38,10 @@ import com.tiptech.tipqaservices.dto.CaTypeProcessCdRelRequestDTO;
 import com.tiptech.tipqaservices.dto.CaTypeProcessCdRelUpdateSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.CaTypeProcessCdRelUpdateSaveResponseDTO;
 import com.tiptech.tipqaservices.dto.CaTypeRequestDTO;
+import com.tiptech.tipqaservices.dto.CaTypeStdLnRelListResponseDTO;
+import com.tiptech.tipqaservices.dto.CaTypeStdLnRelRequestDTO;
+import com.tiptech.tipqaservices.dto.CaTypeStdLnRelUpdateSaveRequestDTO;
+import com.tiptech.tipqaservices.dto.CaTypeStdLnRelUpdateSaveResponseDTO;
 import com.tiptech.tipqaservices.dto.CaTypeUpdateSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.CaTypeUpdateSaveResponseDTO;
 import com.tiptech.tipqaservices.service.CaTypeService;
@@ -420,6 +424,52 @@ public class CaTypeController {
         BaseDTO response = null;
         try {
             response = caTypeService.deleteCaTypeProcessCdRelRecord(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new BaseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        
+        return response;
+    }
+    
+    @RequestMapping(value = "ca/getCaTypeStdLnRelList", method = RequestMethod.PUT)
+    public @ResponseBody CaTypeStdLnRelListResponseDTO getCaTypeStdLnRelList(@RequestBody CaTypeRequestDTO aRequest) {
+        CaTypeStdLnRelListResponseDTO response = null;
+        try {
+            if (aRequest != null && aRequest.validate()) {
+                response = caTypeService.getCaTypeStdLnRelList(aRequest);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new CaTypeStdLnRelListResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "ca/updateSaveCaTypeStdLnRelRecord", method = RequestMethod.PUT)
+    public @ResponseBody CaTypeStdLnRelUpdateSaveResponseDTO updateSaveCaTypeStdLnRelRecord(@RequestBody CaTypeStdLnRelUpdateSaveRequestDTO request){
+        CaTypeStdLnRelUpdateSaveResponseDTO response = null;
+        try {
+            response = caTypeService.updateSaveCaTypeStdLnRelRecord(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new CaTypeStdLnRelUpdateSaveResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        
+        return response;
+    }
+    
+    @RequestMapping(value = "ca/deleteCaTypeStdLnRelRecord", method = RequestMethod.PUT)
+    public @ResponseBody BaseDTO deleteCaTypeStdLnRelRecord(@RequestBody CaTypeStdLnRelRequestDTO request){
+        BaseDTO response = null;
+        try {
+            response = caTypeService.deleteCaTypeStdLnRelRecord(request);
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new BaseDTO();

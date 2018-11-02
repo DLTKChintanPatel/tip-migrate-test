@@ -1,4 +1,4 @@
-// LINT_TAG A10BB3530DC8C6F3AA71956B1E1EAD59E23929FC6FD6C03E7BDDE3DE2AF9D7CC
+// LINT_TAG EC4BFE88E585EFEBEC07F2BBDE203D0645C9B1BBF1A9CCAF0ED10860689621A7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -17,11 +17,13 @@ import com.tiptech.tipqadatamodel.domain.CaTypeFactoryCodeRel;
 import com.tiptech.tipqadatamodel.dto.CaTypeCategoryCdRelDTO;
 import com.tiptech.tipqadatamodel.domain.CaTypeHist;
 import com.tiptech.tipqadatamodel.domain.CaTypeProcessCdRel;
+import com.tiptech.tipqadatamodel.domain.CaTypeStdLnRel;
 import com.tiptech.tipqadatamodel.dto.CaTypeApprGroupRelDTO;
 import com.tiptech.tipqadatamodel.dto.CaTypeCauseCdRelDTO;
 import com.tiptech.tipqadatamodel.dto.CaTypeCorrectCdRelDTO;
 import com.tiptech.tipqadatamodel.dto.CaTypeDefectLocRelDTO;
 import com.tiptech.tipqadatamodel.dto.CaTypeProcessCdRelDTO;
+import com.tiptech.tipqadatamodel.dto.CaTypeStdLnRelDTO;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import java.util.ArrayList;
 import java.util.Date;
@@ -682,16 +684,16 @@ public class CaTypeDAO {
 
     public List<CaTypeFactoryCdRelDTO> getCaTypeFactoryCdRelList(String caType, List<String> businessUnits){
         StringBuilder sql = new StringBuilder(512);
-        sql.append("SELECT CA_TYPE_PROCESS_CODE_REL.CA_TYPE, ");
-        sql.append(" CA_TYPE_PROCESS_CODE_REL.PROCESS_CODE, ");
-        sql.append(" G_PROCESS_CODE.FACTORY_DESC, ");
-        sql.append(" CA_TYPE_PROCESS_CODE_REL.BUSINESS_UNIT, ");
-        sql.append(" CA_TYPE_PROCESS_CODE_REL.ORIG_BUSINESS_UNIT, ");
-        sql.append(" CA_TYPE_PROCESS_CODE_REL.CA_TYPE_DEFECT_LOC_REL_PK ");
-        sql.append(" FROM CA_TYPE_PROCESS_CODE_REL CA_TYPE_PROCESS_CODE_REL, G_PROCESS_CODE G_DEFECT_LOCATION ");
-        sql.append(" WHERE CA_TYPE_PROCESS_CODE_REL.BUSINESS_UNIT IN (:businessUnits) ");
-        sql.append(" AND CA_TYPE_PROCESS_CODE_REL.CA_TYPE = (:caType) ");
-        sql.append(" AND CA_TYPE_PROCESS_CODE_REL.DEFECT_LOCATION = G_DEFECT_LOCATION.DEFECT_LOCATION \n");
+        sql.append("SELECT CA_TYPE_FACTORY_CODE_REL.CA_TYPE, ");
+        sql.append(" CA_TYPE_FACTORY_CODE_REL.FACTORY_CODE, ");
+        sql.append(" G_FACTORY_CODE.FACTORY_DESC, ");
+        sql.append(" CA_TYPE_FACTORY_CODE_REL.BUSINESS_UNIT, ");
+        sql.append(" CA_TYPE_FACTORY_CODE_REL.ORIG_BUSINESS_UNIT, ");
+        sql.append(" CA_TYPE_FACTORY_CODE_REL.CA_TYPE_DEFECT_LOC_REL_PK ");
+        sql.append(" FROM CA_TYPE_FACTORY_CODE_REL CA_TYPE_FACTORY_CODE_REL, G_FACTORY_CODE G_FACTORY_CODE ");
+        sql.append(" WHERE CA_TYPE_FACTORY_CODE_REL.BUSINESS_UNIT IN (:businessUnits) ");
+        sql.append(" AND CA_TYPE_FACTORY_CODE_REL.CA_TYPE = (:caType) ");
+        sql.append(" AND CA_TYPE_FACTORY_CODE_REL.FACTORY_CODE = G_FACTORY_CODE.FACTORY_CODE \n");
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
@@ -718,17 +720,17 @@ public class CaTypeDAO {
     
     public CaTypeFactoryCdRelDTO getCaTypeFactoryCdRel(String caType, String factoryCode, List<String> businessUnits){
         StringBuilder sql = new StringBuilder(512);
-        sql.append("SELECT CA_TYPE_PROCESS_CODE_REL.CA_TYPE, ");
-        sql.append(" CA_TYPE_PROCESS_CODE_REL.PROCESS_CODE, ");
-        sql.append(" G_PROCESS_CODE.FACTORY_DESC, ");
-        sql.append(" CA_TYPE_PROCESS_CODE_REL.BUSINESS_UNIT, ");
-        sql.append(" CA_TYPE_PROCESS_CODE_REL.ORIG_BUSINESS_UNIT, ");
-        sql.append(" CA_TYPE_PROCESS_CODE_REL.CA_TYPE_DEFECT_LOC_REL_PK ");
-        sql.append(" FROM CA_TYPE_PROCESS_CODE_REL CA_TYPE_PROCESS_CODE_REL, G_PROCESS_CODE G_DEFECT_LOCATION ");
-        sql.append(" WHERE CA_TYPE_PROCESS_CODE_REL.BUSINESS_UNIT IN (:businessUnits) ");
-        sql.append(" AND CA_TYPE_PROCESS_CODE_REL.CA_TYPE = (:caType) ");
-        sql.append(" AND CA_TYPE_PROCESS_CODE_REL.PROCESS_CODE = (:factoryCode) ");
-        sql.append(" AND CA_TYPE_PROCESS_CODE_REL.DEFECT_LOCATION = G_DEFECT_LOCATION.DEFECT_LOCATION \n");
+        sql.append("SELECT CA_TYPE_FACTORY_CODE_REL.CA_TYPE, ");
+        sql.append(" CA_TYPE_FACTORY_CODE_REL.FACTORY_CODE, ");
+        sql.append(" G_FACTORY_CODE.FACTORY_DESC, ");
+        sql.append(" CA_TYPE_FACTORY_CODE_REL.BUSINESS_UNIT, ");
+        sql.append(" CA_TYPE_FACTORY_CODE_REL.ORIG_BUSINESS_UNIT, ");
+        sql.append(" CA_TYPE_FACTORY_CODE_REL.CA_TYPE_DEFECT_LOC_REL_PK ");
+        sql.append(" FROM CA_TYPE_FACTORY_CODE_REL CA_TYPE_FACTORY_CODE_REL, G_FACTORY_CODE G_FACTORY_CODE ");
+        sql.append(" WHERE CA_TYPE_FACTORY_CODE_REL.BUSINESS_UNIT IN (:businessUnits) ");
+        sql.append(" AND CA_TYPE_FACTORY_CODE_REL.CA_TYPE = (:caType) ");
+        sql.append(" AND CA_TYPE_FACTORY_CODE_REL.FACTORY_CODE = (:factoryCode) ");
+        sql.append(" AND CA_TYPE_FACTORY_CODE_REL.FACTORY_CODE = G_FACTORY_CODE.FACTORY_CODE \n");
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
@@ -772,10 +774,10 @@ public class CaTypeDAO {
     public Boolean deleteCaTypeFactoryCdRelRecord(String caType, String factoryCode, String businessUnit) {
         StringBuilder sb = new StringBuilder(2048);
         sb.append("DELETE \n");
-        sb.append(" FROM CA_TYPE_PROCESS_CODE_REL CA_TYPE_PROCESS_CODE_REL \n");
-        sb.append(" WHERE CA_TYPE_PROCESS_CODE_REL.CA_TYPE = (:caType) \n");
-        sb.append(" AND CA_TYPE_PROCESS_CODE_REL.PROCESS_CODE = (:factoryCode) \n");
-        sb.append(" AND CA_TYPE_PROCESS_CODE_REL.BUSINESS_UNIT = (:businessUnit) \n");
+        sb.append(" FROM CA_TYPE_FACTORY_CODE_REL CA_TYPE_FACTORY_CODE_REL \n");
+        sb.append(" WHERE CA_TYPE_FACTORY_CODE_REL.CA_TYPE = (:caType) \n");
+        sb.append(" AND CA_TYPE_FACTORY_CODE_REL.FACTORY_CODE = (:factoryCode) \n");
+        sb.append(" AND CA_TYPE_FACTORY_CODE_REL.BUSINESS_UNIT = (:businessUnit) \n");
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sb.toString());
@@ -791,14 +793,14 @@ public class CaTypeDAO {
         StringBuilder sql = new StringBuilder(512);
         sql.append("SELECT CA_TYPE_PROCESS_CD_REL.CA_TYPE, ");
         sql.append(" CA_TYPE_PROCESS_CD_REL.PROCESS_CODE, ");
-        sql.append(" G_PROCESS_CODE.FACTORY_DESC, ");
+        sql.append(" G_PROCESS_CODE.PROCESS_DESC, ");
         sql.append(" CA_TYPE_PROCESS_CD_REL.BUSINESS_UNIT, ");
         sql.append(" CA_TYPE_PROCESS_CD_REL.ORIG_BUSINESS_UNIT, ");
         sql.append(" CA_TYPE_PROCESS_CD_REL.CA_TYPE_DEFECT_LOC_REL_PK ");
-        sql.append(" FROM CA_TYPE_PROCESS_CD_REL CA_TYPE_PROCESS_CD_REL, G_PROCESS_CODE G_DEFECT_LOCATION ");
+        sql.append(" FROM CA_TYPE_PROCESS_CD_REL CA_TYPE_PROCESS_CD_REL, G_PROCESS_CODE G_PROCESS_CODE ");
         sql.append(" WHERE CA_TYPE_PROCESS_CD_REL.BUSINESS_UNIT IN (:businessUnits) ");
         sql.append(" AND CA_TYPE_PROCESS_CD_REL.CA_TYPE = (:caType) ");
-        sql.append(" AND CA_TYPE_PROCESS_CD_REL.DEFECT_LOCATION = G_DEFECT_LOCATION.DEFECT_LOCATION \n");
+        sql.append(" AND CA_TYPE_PROCESS_CD_REL.PROCESS_CODE = G_PROCESS_CODE.PROCESS_CODE \n");
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
@@ -827,15 +829,15 @@ public class CaTypeDAO {
         StringBuilder sql = new StringBuilder(512);
         sql.append("SELECT CA_TYPE_PROCESS_CD_REL.CA_TYPE, ");
         sql.append(" CA_TYPE_PROCESS_CD_REL.PROCESS_CODE, ");
-        sql.append(" G_PROCESS_CODE.FACTORY_DESC, ");
+        sql.append(" G_PROCESS_CODE.PROCESS_DESC, ");
         sql.append(" CA_TYPE_PROCESS_CD_REL.BUSINESS_UNIT, ");
         sql.append(" CA_TYPE_PROCESS_CD_REL.ORIG_BUSINESS_UNIT, ");
         sql.append(" CA_TYPE_PROCESS_CD_REL.CA_TYPE_DEFECT_LOC_REL_PK ");
-        sql.append(" FROM CA_TYPE_PROCESS_CD_REL CA_TYPE_PROCESS_CD_REL, G_PROCESS_CODE G_DEFECT_LOCATION ");
+        sql.append(" FROM CA_TYPE_PROCESS_CD_REL CA_TYPE_PROCESS_CD_REL, G_PROCESS_CODE G_PROCESS_CODE ");
         sql.append(" WHERE CA_TYPE_PROCESS_CD_REL.BUSINESS_UNIT IN (:businessUnits) ");
         sql.append(" AND CA_TYPE_PROCESS_CD_REL.CA_TYPE = (:caType) ");
         sql.append(" AND CA_TYPE_PROCESS_CD_REL.PROCESS_CODE = (:processCode) ");
-        sql.append(" AND CA_TYPE_PROCESS_CD_REL.DEFECT_LOCATION = G_DEFECT_LOCATION.DEFECT_LOCATION \n");
+        sql.append(" AND CA_TYPE_PROCESS_CD_REL.PROCESS_CODE = G_PROCESS_CODE.PROCESS_CODE \n");
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
@@ -893,4 +895,120 @@ public class CaTypeDAO {
         query.executeUpdate();
         return true;
     }
+    
+    public List<CaTypeStdLnRelDTO> getCaTypeStdLnRelList(String caType, List<String> businessUnits){
+        StringBuilder sql = new StringBuilder(512);
+        sql.append("SELECT CA_TYPE_STD_LN_REL.CA_TYPE, ");
+        sql.append(" CA_TYPE_STD_LN_REL.MESSAGENUM, ");
+        sql.append(" CA_STD_LINES.STAND_MESS_MTSN, ");
+        sql.append(" CA_TYPE_STD_LN_REL.BUSINESS_UNIT, ");
+        sql.append(" CA_TYPE_STD_LN_REL.ORIG_BUSINESS_UNIT, ");
+        sql.append(" CA_STD_LINES.ATTACHMENT_GRP, ");
+        sql.append(" CA_STD_LINES.ATTACHMENT_GRP_TEMPLATE, ");
+        sql.append(" CA_TYPE_STD_LN_REL.CA_TYPE_DEFECT_LOC_REL_PK ");
+        sql.append(" FROM CA_TYPE_STD_LN_REL CA_TYPE_STD_LN_REL, CA_STD_LINES CA_STD_LINES ");
+        sql.append(" WHERE CA_TYPE_STD_LN_REL.BUSINESS_UNIT IN (:businessUnits) ");
+        sql.append(" AND CA_TYPE_STD_LN_REL.CA_TYPE = (:caType) ");
+        sql.append(" AND CA_TYPE_STD_LN_REL.MESSAGENUM = CA_STD_LINES.MESSAGENUM \n");
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+
+        query.setParameterList("businessUnits", businessUnits);
+        query.setParameter("caType", caType);
+
+        List<Object[]> queryResponse = query.list();
+        List<CaTypeStdLnRelDTO> response = new ArrayList<>();
+        if(queryResponse != null && !queryResponse.isEmpty()) {
+            for(Object[] entry : queryResponse) {
+                CaTypeStdLnRelDTO dto = new CaTypeStdLnRelDTO();
+                dto.setCaType((String)entry[0]);
+                dto.setMessagenum((String)entry[1]);
+                dto.setStandMessMtsn(Long.parseLong(((Number)entry[2]).toString()));
+                dto.setBusinessUnit((String)entry[3]);
+                dto.setOrigBusinessUnit((String)entry[4]);
+                dto.setAttachmentGrp(Long.parseLong(((Number)entry[5]).toString()));
+                dto.setAttachmentGrpTemplate(Long.parseLong(((Number)entry[6]).toString()));
+                dto.setCaTypeStdLnRelPk(Long.parseLong(((Number)entry[7]).toString()));
+                response.add(dto);
+            }
+        }
+        return response;
+    }
+    
+    public CaTypeStdLnRelDTO getCaTypeStdLnRel(String caType, String messagenum, List<String> businessUnits){
+        StringBuilder sql = new StringBuilder(512);
+        sql.append("SELECT CA_TYPE_STD_LN_REL.CA_TYPE, ");
+        sql.append(" CA_TYPE_STD_LN_REL.MESSAGENUM, ");
+        sql.append(" CA_STD_LINES.STAND_MESS_MTSN, ");
+        sql.append(" CA_TYPE_STD_LN_REL.BUSINESS_UNIT, ");
+        sql.append(" CA_TYPE_STD_LN_REL.ORIG_BUSINESS_UNIT, ");
+        sql.append(" CA_STD_LINES.ATTACHMENT_GRP, ");
+        sql.append(" CA_STD_LINES.ATTACHMENT_GRP_TEMPLATE, ");
+        sql.append(" CA_TYPE_STD_LN_REL.CA_TYPE_DEFECT_LOC_REL_PK ");
+        sql.append(" FROM CA_TYPE_STD_LN_REL CA_TYPE_STD_LN_REL, CA_STD_LINES CA_STD_LINES ");
+        sql.append(" WHERE CA_TYPE_STD_LN_REL.BUSINESS_UNIT IN (:businessUnits) ");
+        sql.append(" AND CA_TYPE_STD_LN_REL.CA_TYPE = (:caType) ");
+        sql.append(" AND CA_TYPE_STD_LN_REL.MESSAGENUM = (:messagenum) ");
+        sql.append(" AND CA_TYPE_STD_LN_REL.MESSAGENUM = CA_STD_LINES.MESSAGENUM \n");
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+
+        query.setParameterList("businessUnits", businessUnits);
+        query.setParameter("caType", caType);
+        query.setParameter("messagenum", messagenum);
+
+        Object[] queryResponse = (Object[])query.uniqueResult();
+        if (queryResponse != null) {
+            CaTypeStdLnRelDTO dto = new CaTypeStdLnRelDTO();
+            dto.setCaType((String) queryResponse[0]);
+            dto.setMessagenum((String) queryResponse[1]);
+            dto.setStandMessMtsn(Long.parseLong(((Number) queryResponse[2]).toString()));
+            dto.setBusinessUnit((String) queryResponse[3]);
+            dto.setOrigBusinessUnit((String) queryResponse[4]);
+            dto.setAttachmentGrp(Long.parseLong(((Number) queryResponse[5]).toString()));
+            dto.setAttachmentGrpTemplate(Long.parseLong(((Number) queryResponse[6]).toString()));
+            dto.setCaTypeStdLnRelPk(Long.parseLong(((Number) queryResponse[7]).toString()));
+            return dto;
+        }
+        return null;
+    }
+    
+    public boolean verifyCaTypeStdLnRelRecord(CaTypeStdLnRel caTypeStdLnRel) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria ca = session.createCriteria(CaTypeStdLnRel.class);
+        ca.add(Restrictions.eq("caTypeStdLnRelPk", caTypeStdLnRel.getCaTypeStdLnRelPk()));
+        List<CaTypeStdLnRel> items = (List<CaTypeStdLnRel>)ca.list();
+        return !items.isEmpty();
+    }
+    
+    public void updateSaveCaTypeStdLnRelRecord(CaTypeStdLnRel caTypeStdLnRel, boolean isNew) {
+        Session session = sessionFactory.getCurrentSession();
+        
+        if(isNew) {
+            session.save(caTypeStdLnRel);
+        } else {
+            session.update(caTypeStdLnRel);
+        }
+    }
+    
+    public Boolean deleteCaTypeStdLnRelRecord(String caType, String messagenum, String businessUnit) {
+        StringBuilder sb = new StringBuilder(2048);
+        sb.append("DELETE \n");
+        sb.append(" FROM CA_TYPE_STD_LN_REL CA_TYPE_STD_LN_REL \n");
+        sb.append(" WHERE CA_TYPE_STD_LN_REL.CA_TYPE = (:caType) \n");
+        sb.append(" AND CA_TYPE_STD_LN_REL.PROCESS_CODE = (:messagenum) \n");
+        sb.append(" AND CA_TYPE_STD_LN_REL.BUSINESS_UNIT = (:businessUnit) \n");
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sb.toString());
+
+        query.setParameter("caType", caType);
+        query.setParameter("messagenum", messagenum);
+        query.setParameter("businessUnit", businessUnit);
+        query.executeUpdate();
+        return true;
+    }
+    
 }

@@ -1,4 +1,4 @@
-// LINT_TAG C9B60F6C20E7CD9757FD8D41DA85224D7F20EDB49B63DA72EF8350506C112F8C
+// LINT_TAG 74424AFF054D20D62A940C2C73037D9F0449B919C68EA88B10B29FD8555167EB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -17,6 +17,7 @@ import com.tiptech.tipqadatamodel.domain.CaTypeCcCdRel;
 import com.tiptech.tipqadatamodel.domain.CaTypeDefectLocationRel;
 import com.tiptech.tipqadatamodel.domain.CaTypeFactoryCodeRel;
 import com.tiptech.tipqadatamodel.domain.CaTypeProcessCdRel;
+import com.tiptech.tipqadatamodel.domain.CaTypeStdLnRel;
 import com.tiptech.tipqadatamodel.dto.CaTypeCategoryCdRelDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.CaTypeApprGroupRelDTO;
@@ -24,6 +25,7 @@ import com.tiptech.tipqadatamodel.dto.CaTypeCauseCdRelDTO;
 import com.tiptech.tipqadatamodel.dto.CaTypeCorrectCdRelDTO;
 import com.tiptech.tipqadatamodel.dto.CaTypeDefectLocRelDTO;
 import com.tiptech.tipqadatamodel.dto.CaTypeProcessCdRelDTO;
+import com.tiptech.tipqadatamodel.dto.CaTypeStdLnRelDTO;
 import com.tiptech.tipqaservices.dto.CaTypeApprGroupRelListResponseDTO;
 import com.tiptech.tipqaservices.dto.CaTypeApprGroupRelRequestDTO;
 import com.tiptech.tipqaservices.dto.CaTypeApprGroupRelUpdateSaveRequestDTO;
@@ -54,6 +56,10 @@ import com.tiptech.tipqaservices.dto.CaTypeProcessCdRelRequestDTO;
 import com.tiptech.tipqaservices.dto.CaTypeProcessCdRelUpdateSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.CaTypeProcessCdRelUpdateSaveResponseDTO;
 import com.tiptech.tipqaservices.dto.CaTypeRequestDTO;
+import com.tiptech.tipqaservices.dto.CaTypeStdLnRelListResponseDTO;
+import com.tiptech.tipqaservices.dto.CaTypeStdLnRelRequestDTO;
+import com.tiptech.tipqaservices.dto.CaTypeStdLnRelUpdateSaveRequestDTO;
+import com.tiptech.tipqaservices.dto.CaTypeStdLnRelUpdateSaveResponseDTO;
 import com.tiptech.tipqaservices.dto.CaTypeUpdateSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.CaTypeUpdateSaveResponseDTO;
 import java.util.ArrayList;
@@ -471,6 +477,54 @@ public class CaTypeService {
             caTypeDAO.deleteCaTypeDefectLocRelRecord(dto.getCaType(), dto.getProcessCode(), dto.getBusinessUnit());
         } else {
             response.setMessage("CA_TYPE_PROCESS_CD_REL_NOT_FOUND");
+        }
+
+        return response;
+    }
+    
+    public CaTypeStdLnRelListResponseDTO getCaTypeStdLnRelList(CaTypeRequestDTO request) {
+        CaTypeStdLnRelListResponseDTO response = new CaTypeStdLnRelListResponseDTO();
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        List<CaTypeStdLnRelDTO> caTypeStdLnRelList = caTypeDAO.getCaTypeStdLnRelList(request.getType(), businessUnitList);
+        response.setCaTypeStdLnRelList(caTypeStdLnRelList);
+        return response;
+    }
+    
+    public CaTypeStdLnRelUpdateSaveResponseDTO updateSaveCaTypeStdLnRelRecord(CaTypeStdLnRelUpdateSaveRequestDTO request) {
+        CaTypeStdLnRelUpdateSaveResponseDTO response = new CaTypeStdLnRelUpdateSaveResponseDTO();
+        List<String> businessUnits = new ArrayList<>();
+        businessUnits.add(request.getBusinessUnit());
+        CaTypeStdLnRel newCaTypeStdLnRelRecord = new CaTypeStdLnRel();
+        String[] excluded = {"businessUnit", "standMessMtsn", "attachmentGrp", "attachmentGrpTemplate"};
+        BeanUtils.copyProperties(request.getCaTypeStdLnRelRecord(), newCaTypeStdLnRelRecord, excluded);
+        if(request.isIsNew()) {
+            newCaTypeStdLnRelRecord.setCaTypeStdLnRelPk(0);
+            newCaTypeStdLnRelRecord.setBusinessUnit(request.getBusinessUnit());
+            if(caTypeDAO.getCaTypeStdLnRel(request.getCaTypeStdLnRelRecord().getCaType(), request.getCaTypeStdLnRelRecord().getMessagenum(), businessUnits) != null) {
+                response.setMessage("DUPLICATE_CA_TYPE_TO_STD_LN_REL");
+                return response;
+            }
+        } else {
+            if(!caTypeDAO.verifyCaTypeStdLnRelRecord(newCaTypeStdLnRelRecord)) {
+                response.setMessage("CA_TYPE_STD_LN_REL_NOT_FOUND");
+                return response;
+            }
+        }
+        caTypeDAO.updateSaveCaTypeStdLnRelRecord(newCaTypeStdLnRelRecord, request.isIsNew());
+        CaTypeStdLnRelDTO dto = caTypeDAO.getCaTypeStdLnRel(request.getCaTypeStdLnRelRecord().getCaType(), request.getCaTypeStdLnRelRecord().getMessagenum(), businessUnits);
+        response.setCaTypeStdLnRelRecord(dto);
+        return response;
+    }
+
+    public BaseDTO deleteCaTypeStdLnRelRecord(CaTypeStdLnRelRequestDTO request) throws Exception {
+        BaseDTO response = new BaseDTO();
+        List<String> businessUnits = new ArrayList<>();
+        businessUnits.add(request.getBusinessUnit());
+        CaTypeStdLnRelDTO dto = caTypeDAO.getCaTypeStdLnRel(request.getCaType(), request.getMessagenum(), businessUnits);
+        if (!isNull(dto)) {
+            caTypeDAO.deleteCaTypeDefectLocRelRecord(dto.getCaType(), dto.getMessagenum(), dto.getBusinessUnit());
+        } else {
+            response.setMessage("CA_TYPE_STD_LN_REL_NOT_FOUND");
         }
 
         return response;
