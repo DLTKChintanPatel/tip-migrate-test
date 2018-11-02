@@ -1,4 +1,4 @@
-// LINT_TAG 663B1AF10E1567FE19001F6CDFCA7232D9444D10D9CF6FD096D00FB0A4E9914E
+// LINT_TAG A10BB3530DC8C6F3AA71956B1E1EAD59E23929FC6FD6C03E7BDDE3DE2AF9D7CC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,18 +6,22 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.dto.CaTypeFactoryCdRelDTO;
 import com.tiptech.tipqadatamodel.domain.CaApprovals;
 import com.tiptech.tipqadatamodel.domain.CaType;
 import com.tiptech.tipqadatamodel.domain.CaTypeCaCdRel;
 import com.tiptech.tipqadatamodel.domain.CaTypeCategoryCdRel;
 import com.tiptech.tipqadatamodel.domain.CaTypeCcCdRel;
 import com.tiptech.tipqadatamodel.domain.CaTypeDefectLocationRel;
+import com.tiptech.tipqadatamodel.domain.CaTypeFactoryCodeRel;
 import com.tiptech.tipqadatamodel.dto.CaTypeCategoryCdRelDTO;
 import com.tiptech.tipqadatamodel.domain.CaTypeHist;
+import com.tiptech.tipqadatamodel.domain.CaTypeProcessCdRel;
 import com.tiptech.tipqadatamodel.dto.CaTypeApprGroupRelDTO;
 import com.tiptech.tipqadatamodel.dto.CaTypeCauseCdRelDTO;
 import com.tiptech.tipqadatamodel.dto.CaTypeCorrectCdRelDTO;
 import com.tiptech.tipqadatamodel.dto.CaTypeDefectLocRelDTO;
+import com.tiptech.tipqadatamodel.dto.CaTypeProcessCdRelDTO;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import java.util.ArrayList;
 import java.util.Date;
@@ -426,10 +430,10 @@ public class CaTypeDAO {
         return null;
     }
     
-    public boolean verifyCaTypeCauseCdRelRecord(CaTypeCcCdRel caTypeCategoryCdRel) {
+    public boolean verifyCaTypeCauseCdRelRecord(CaTypeCcCdRel caTypeCauseCdRel) {
         Session session = sessionFactory.getCurrentSession();
         Criteria ca = session.createCriteria(CaTypeCcCdRel.class);
-        ca.add(Restrictions.eq("caTypeCcCdRelPk", caTypeCategoryCdRel.getCaTypeCcCdRelPk()));
+        ca.add(Restrictions.eq("caTypeCcCdRelPk", caTypeCauseCdRel.getCaTypeCcCdRelPk()));
         List<CaTypeCcCdRel> items = (List<CaTypeCcCdRel>)ca.list();
         return !items.isEmpty();
     }
@@ -533,10 +537,10 @@ public class CaTypeDAO {
         return null;
     }
     
-    public boolean verifyCaTypeCorrectCdRelRecord(CaTypeCaCdRel caTypeCategoryCdRel) {
+    public boolean verifyCaTypeCorrectCdRelRecord(CaTypeCaCdRel caTypeCorrectCdRel) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria ca = session.createCriteria(CaTypeCcCdRel.class);
-        ca.add(Restrictions.eq("caTypeCaCdRelPk", caTypeCategoryCdRel.getCaTypeCaCdRelPk()));
+        Criteria ca = session.createCriteria(CaTypeCaCdRel.class);
+        ca.add(Restrictions.eq("caTypeCaCdRelPk", caTypeCorrectCdRel.getCaTypeCaCdRelPk()));
         List<CaTypeCaCdRel> items = (List<CaTypeCaCdRel>)ca.list();
         return !items.isEmpty();
     }
@@ -640,10 +644,10 @@ public class CaTypeDAO {
         return null;
     }
     
-    public boolean verifyCaTypeDefectLocRelRecord(CaTypeDefectLocationRel caTypeCategoryCdRel) {
+    public boolean verifyCaTypeDefectLocRelRecord(CaTypeDefectLocationRel caTypeDefectLocRel) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria ca = session.createCriteria(CaTypeCcCdRel.class);
-        ca.add(Restrictions.eq("caTypeDefectLocRelPk", caTypeCategoryCdRel.getCaTypeDefectLocRelPk()));
+        Criteria ca = session.createCriteria(CaTypeDefectLocationRel.class);
+        ca.add(Restrictions.eq("caTypeDefectLocRelPk", caTypeDefectLocRel.getCaTypeDefectLocRelPk()));
         List<CaTypeDefectLocationRel> items = (List<CaTypeDefectLocationRel>)ca.list();
         return !items.isEmpty();
     }
@@ -671,6 +675,220 @@ public class CaTypeDAO {
 
         query.setParameter("caType", caType);
         query.setParameter("defectLocation", defectLocation);
+        query.setParameter("businessUnit", businessUnit);
+        query.executeUpdate();
+        return true;
+    }
+
+    public List<CaTypeFactoryCdRelDTO> getCaTypeFactoryCdRelList(String caType, List<String> businessUnits){
+        StringBuilder sql = new StringBuilder(512);
+        sql.append("SELECT CA_TYPE_PROCESS_CODE_REL.CA_TYPE, ");
+        sql.append(" CA_TYPE_PROCESS_CODE_REL.PROCESS_CODE, ");
+        sql.append(" G_PROCESS_CODE.FACTORY_DESC, ");
+        sql.append(" CA_TYPE_PROCESS_CODE_REL.BUSINESS_UNIT, ");
+        sql.append(" CA_TYPE_PROCESS_CODE_REL.ORIG_BUSINESS_UNIT, ");
+        sql.append(" CA_TYPE_PROCESS_CODE_REL.CA_TYPE_DEFECT_LOC_REL_PK ");
+        sql.append(" FROM CA_TYPE_PROCESS_CODE_REL CA_TYPE_PROCESS_CODE_REL, G_PROCESS_CODE G_DEFECT_LOCATION ");
+        sql.append(" WHERE CA_TYPE_PROCESS_CODE_REL.BUSINESS_UNIT IN (:businessUnits) ");
+        sql.append(" AND CA_TYPE_PROCESS_CODE_REL.CA_TYPE = (:caType) ");
+        sql.append(" AND CA_TYPE_PROCESS_CODE_REL.DEFECT_LOCATION = G_DEFECT_LOCATION.DEFECT_LOCATION \n");
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+
+        query.setParameterList("businessUnits", businessUnits);
+        query.setParameter("caType", caType);
+
+        List<Object[]> queryResponse = query.list();
+        List<CaTypeFactoryCdRelDTO> response = new ArrayList<>();
+        if(queryResponse != null && !queryResponse.isEmpty()) {
+            for(Object[] entry : queryResponse) {
+                CaTypeFactoryCdRelDTO dto = new CaTypeFactoryCdRelDTO();
+                dto.setCaType((String)entry[0]);
+                dto.setFactoryCode((String)entry[1]);
+                dto.setFactoryDesc((String)entry[2]);
+                dto.setBusinessUnit((String)entry[3]);
+                dto.setOrigBusinessUnit((String)entry[4]);
+                dto.setCaTypeFactoryCodeRelPk(Long.parseLong(((Number)entry[5]).toString()));
+                response.add(dto);
+            }
+        }
+        return response;
+    }
+    
+    public CaTypeFactoryCdRelDTO getCaTypeFactoryCdRel(String caType, String factoryCode, List<String> businessUnits){
+        StringBuilder sql = new StringBuilder(512);
+        sql.append("SELECT CA_TYPE_PROCESS_CODE_REL.CA_TYPE, ");
+        sql.append(" CA_TYPE_PROCESS_CODE_REL.PROCESS_CODE, ");
+        sql.append(" G_PROCESS_CODE.FACTORY_DESC, ");
+        sql.append(" CA_TYPE_PROCESS_CODE_REL.BUSINESS_UNIT, ");
+        sql.append(" CA_TYPE_PROCESS_CODE_REL.ORIG_BUSINESS_UNIT, ");
+        sql.append(" CA_TYPE_PROCESS_CODE_REL.CA_TYPE_DEFECT_LOC_REL_PK ");
+        sql.append(" FROM CA_TYPE_PROCESS_CODE_REL CA_TYPE_PROCESS_CODE_REL, G_PROCESS_CODE G_DEFECT_LOCATION ");
+        sql.append(" WHERE CA_TYPE_PROCESS_CODE_REL.BUSINESS_UNIT IN (:businessUnits) ");
+        sql.append(" AND CA_TYPE_PROCESS_CODE_REL.CA_TYPE = (:caType) ");
+        sql.append(" AND CA_TYPE_PROCESS_CODE_REL.PROCESS_CODE = (:factoryCode) ");
+        sql.append(" AND CA_TYPE_PROCESS_CODE_REL.DEFECT_LOCATION = G_DEFECT_LOCATION.DEFECT_LOCATION \n");
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+
+        query.setParameterList("businessUnits", businessUnits);
+        query.setParameter("caType", caType);
+        query.setParameter("factoryCode", factoryCode);
+
+        Object[] queryResponse = (Object[])query.uniqueResult();
+        if(queryResponse != null) {
+            CaTypeFactoryCdRelDTO dto = new CaTypeFactoryCdRelDTO();
+            dto.setCaType((String) queryResponse[0]);
+            dto.setFactoryCode((String) queryResponse[1]);
+            dto.setFactoryDesc((String) queryResponse[2]);
+            dto.setBusinessUnit((String) queryResponse[3]);
+            dto.setOrigBusinessUnit((String) queryResponse[4]);
+            dto.setCaTypeFactoryCodeRelPk(Long.parseLong(((Number) queryResponse[5]).toString()));
+            return dto;
+        }
+        return null;
+    }
+    
+    public boolean verifyCaTypeFactoryCdRelRecord(CaTypeFactoryCodeRel caTypeFactoryCdRel) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria ca = session.createCriteria(CaTypeFactoryCodeRel.class);
+        ca.add(Restrictions.eq("caTypeFactoryCodeRelPk", caTypeFactoryCdRel.getCaTypeFactoryCodeRelPk()));
+        List<CaTypeFactoryCodeRel> items = (List<CaTypeFactoryCodeRel>)ca.list();
+        return !items.isEmpty();
+    }
+    
+    public void updateSaveCaTypeFactoryCdRelRecord(CaTypeFactoryCodeRel caTypeFactoryCdRel, boolean isNew) {
+        Session session = sessionFactory.getCurrentSession();
+        
+        if(isNew) {
+            session.save(caTypeFactoryCdRel);
+        } else {
+            session.update(caTypeFactoryCdRel);
+        }
+    }
+    
+    public Boolean deleteCaTypeFactoryCdRelRecord(String caType, String factoryCode, String businessUnit) {
+        StringBuilder sb = new StringBuilder(2048);
+        sb.append("DELETE \n");
+        sb.append(" FROM CA_TYPE_PROCESS_CODE_REL CA_TYPE_PROCESS_CODE_REL \n");
+        sb.append(" WHERE CA_TYPE_PROCESS_CODE_REL.CA_TYPE = (:caType) \n");
+        sb.append(" AND CA_TYPE_PROCESS_CODE_REL.PROCESS_CODE = (:factoryCode) \n");
+        sb.append(" AND CA_TYPE_PROCESS_CODE_REL.BUSINESS_UNIT = (:businessUnit) \n");
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sb.toString());
+
+        query.setParameter("caType", caType);
+        query.setParameter("factoryCode", factoryCode);
+        query.setParameter("businessUnit", businessUnit);
+        query.executeUpdate();
+        return true;
+    }
+    
+    public List<CaTypeProcessCdRelDTO> getCaTypeProcessCdRelList(String caType, List<String> businessUnits){
+        StringBuilder sql = new StringBuilder(512);
+        sql.append("SELECT CA_TYPE_PROCESS_CD_REL.CA_TYPE, ");
+        sql.append(" CA_TYPE_PROCESS_CD_REL.PROCESS_CODE, ");
+        sql.append(" G_PROCESS_CODE.FACTORY_DESC, ");
+        sql.append(" CA_TYPE_PROCESS_CD_REL.BUSINESS_UNIT, ");
+        sql.append(" CA_TYPE_PROCESS_CD_REL.ORIG_BUSINESS_UNIT, ");
+        sql.append(" CA_TYPE_PROCESS_CD_REL.CA_TYPE_DEFECT_LOC_REL_PK ");
+        sql.append(" FROM CA_TYPE_PROCESS_CD_REL CA_TYPE_PROCESS_CD_REL, G_PROCESS_CODE G_DEFECT_LOCATION ");
+        sql.append(" WHERE CA_TYPE_PROCESS_CD_REL.BUSINESS_UNIT IN (:businessUnits) ");
+        sql.append(" AND CA_TYPE_PROCESS_CD_REL.CA_TYPE = (:caType) ");
+        sql.append(" AND CA_TYPE_PROCESS_CD_REL.DEFECT_LOCATION = G_DEFECT_LOCATION.DEFECT_LOCATION \n");
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+
+        query.setParameterList("businessUnits", businessUnits);
+        query.setParameter("caType", caType);
+
+        List<Object[]> queryResponse = query.list();
+        List<CaTypeProcessCdRelDTO> response = new ArrayList<>();
+        if(queryResponse != null && !queryResponse.isEmpty()) {
+            for(Object[] entry : queryResponse) {
+                CaTypeProcessCdRelDTO dto = new CaTypeProcessCdRelDTO();
+                dto.setCaType((String)entry[0]);
+                dto.setProcessCode((String)entry[1]);
+                dto.setProcessDesc((String)entry[2]);
+                dto.setBusinessUnit((String)entry[3]);
+                dto.setOrigBusinessUnit((String)entry[4]);
+                dto.setCaTypeProcessCdRelPk(Long.parseLong(((Number)entry[5]).toString()));
+                response.add(dto);
+            }
+        }
+        return response;
+    }
+    
+    public CaTypeProcessCdRelDTO getCaTypeProcessCdRel(String caType, String processCode, List<String> businessUnits){
+        StringBuilder sql = new StringBuilder(512);
+        sql.append("SELECT CA_TYPE_PROCESS_CD_REL.CA_TYPE, ");
+        sql.append(" CA_TYPE_PROCESS_CD_REL.PROCESS_CODE, ");
+        sql.append(" G_PROCESS_CODE.FACTORY_DESC, ");
+        sql.append(" CA_TYPE_PROCESS_CD_REL.BUSINESS_UNIT, ");
+        sql.append(" CA_TYPE_PROCESS_CD_REL.ORIG_BUSINESS_UNIT, ");
+        sql.append(" CA_TYPE_PROCESS_CD_REL.CA_TYPE_DEFECT_LOC_REL_PK ");
+        sql.append(" FROM CA_TYPE_PROCESS_CD_REL CA_TYPE_PROCESS_CD_REL, G_PROCESS_CODE G_DEFECT_LOCATION ");
+        sql.append(" WHERE CA_TYPE_PROCESS_CD_REL.BUSINESS_UNIT IN (:businessUnits) ");
+        sql.append(" AND CA_TYPE_PROCESS_CD_REL.CA_TYPE = (:caType) ");
+        sql.append(" AND CA_TYPE_PROCESS_CD_REL.PROCESS_CODE = (:processCode) ");
+        sql.append(" AND CA_TYPE_PROCESS_CD_REL.DEFECT_LOCATION = G_DEFECT_LOCATION.DEFECT_LOCATION \n");
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+
+        query.setParameterList("businessUnits", businessUnits);
+        query.setParameter("caType", caType);
+        query.setParameter("processCode", processCode);
+
+        Object[] queryResponse = (Object[])query.uniqueResult();
+        if(queryResponse != null) {
+            CaTypeProcessCdRelDTO dto = new CaTypeProcessCdRelDTO();
+            dto.setCaType((String) queryResponse[0]);
+            dto.setProcessCode((String) queryResponse[1]);
+            dto.setProcessDesc((String) queryResponse[2]);
+            dto.setBusinessUnit((String) queryResponse[3]);
+            dto.setOrigBusinessUnit((String) queryResponse[4]);
+            dto.setCaTypeProcessCdRelPk(Long.parseLong(((Number) queryResponse[5]).toString()));
+            return dto;
+        }
+        return null;
+    }
+    
+    public boolean verifyCaTypeProcessCdRelRecord(CaTypeProcessCdRel caTypeProcessCdRel) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria ca = session.createCriteria(CaTypeProcessCdRel.class);
+        ca.add(Restrictions.eq("caTypeProcessCdRelPk", caTypeProcessCdRel.getCaTypeProcessCdRelPk()));
+        List<CaTypeProcessCdRel> items = (List<CaTypeProcessCdRel>)ca.list();
+        return !items.isEmpty();
+    }
+    
+    public void updateSaveCaTypeProcessCdRelRecord(CaTypeProcessCdRel caTypeProcessCdRel, boolean isNew) {
+        Session session = sessionFactory.getCurrentSession();
+        
+        if(isNew) {
+            session.save(caTypeProcessCdRel);
+        } else {
+            session.update(caTypeProcessCdRel);
+        }
+    }
+    
+    public Boolean deleteCaTypeProcessCdRelRecord(String caType, String processCode, String businessUnit) {
+        StringBuilder sb = new StringBuilder(2048);
+        sb.append("DELETE \n");
+        sb.append(" FROM CA_TYPE_PROCESS_CD_REL CA_TYPE_PROCESS_CD_REL \n");
+        sb.append(" WHERE CA_TYPE_PROCESS_CD_REL.CA_TYPE = (:caType) \n");
+        sb.append(" AND CA_TYPE_PROCESS_CD_REL.PROCESS_CODE = (:processCode) \n");
+        sb.append(" AND CA_TYPE_PROCESS_CD_REL.BUSINESS_UNIT = (:businessUnit) \n");
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sb.toString());
+
+        query.setParameter("caType", caType);
+        query.setParameter("processCode", processCode);
         query.setParameter("businessUnit", businessUnit);
         query.executeUpdate();
         return true;

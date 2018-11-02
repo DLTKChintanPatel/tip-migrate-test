@@ -1,4 +1,4 @@
-// LINT_TAG 8D816286A8619A6B89ADE94AA2EDD23FFF6DE81A4989C85C9EC75561AC5CFBEB
+// LINT_TAG C9B60F6C20E7CD9757FD8D41DA85224D7F20EDB49B63DA72EF8350506C112F8C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,6 +7,7 @@
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.CaTypeDAO;
+import com.tiptech.tipqadatamodel.dto.CaTypeFactoryCdRelDTO;
 import com.tiptech.tipqadatamodel.dao.UtilDAO;
 import com.tiptech.tipqadatamodel.domain.CaApprovals;
 import com.tiptech.tipqadatamodel.domain.CaType;
@@ -14,12 +15,15 @@ import com.tiptech.tipqadatamodel.domain.CaTypeCaCdRel;
 import com.tiptech.tipqadatamodel.domain.CaTypeCategoryCdRel;
 import com.tiptech.tipqadatamodel.domain.CaTypeCcCdRel;
 import com.tiptech.tipqadatamodel.domain.CaTypeDefectLocationRel;
+import com.tiptech.tipqadatamodel.domain.CaTypeFactoryCodeRel;
+import com.tiptech.tipqadatamodel.domain.CaTypeProcessCdRel;
 import com.tiptech.tipqadatamodel.dto.CaTypeCategoryCdRelDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.CaTypeApprGroupRelDTO;
 import com.tiptech.tipqadatamodel.dto.CaTypeCauseCdRelDTO;
 import com.tiptech.tipqadatamodel.dto.CaTypeCorrectCdRelDTO;
 import com.tiptech.tipqadatamodel.dto.CaTypeDefectLocRelDTO;
+import com.tiptech.tipqadatamodel.dto.CaTypeProcessCdRelDTO;
 import com.tiptech.tipqaservices.dto.CaTypeApprGroupRelListResponseDTO;
 import com.tiptech.tipqaservices.dto.CaTypeApprGroupRelRequestDTO;
 import com.tiptech.tipqaservices.dto.CaTypeApprGroupRelUpdateSaveRequestDTO;
@@ -40,7 +44,15 @@ import com.tiptech.tipqaservices.dto.CaTypeDefectLocRelListResponseDTO;
 import com.tiptech.tipqaservices.dto.CaTypeDefectLocRelRequestDTO;
 import com.tiptech.tipqaservices.dto.CaTypeDefectLocRelUpdateSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.CaTypeDefectLocRelUpdateSaveResponseDTO;
+import com.tiptech.tipqaservices.dto.CaTypeFactoryCdRelListResponseDTO;
+import com.tiptech.tipqaservices.dto.CaTypeFactoryCdRelRequestDTO;
+import com.tiptech.tipqaservices.dto.CaTypeFactoryCdRelUpdateSaveRequestDTO;
+import com.tiptech.tipqaservices.dto.CaTypeFactoryCdRelUpdateSaveResponseDTO;
 import com.tiptech.tipqaservices.dto.CaTypeListResponseDTO;
+import com.tiptech.tipqaservices.dto.CaTypeProcessCdRelListResponseDTO;
+import com.tiptech.tipqaservices.dto.CaTypeProcessCdRelRequestDTO;
+import com.tiptech.tipqaservices.dto.CaTypeProcessCdRelUpdateSaveRequestDTO;
+import com.tiptech.tipqaservices.dto.CaTypeProcessCdRelUpdateSaveResponseDTO;
 import com.tiptech.tipqaservices.dto.CaTypeRequestDTO;
 import com.tiptech.tipqaservices.dto.CaTypeUpdateSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.CaTypeUpdateSaveResponseDTO;
@@ -363,6 +375,102 @@ public class CaTypeService {
             caTypeDAO.deleteCaTypeDefectLocRelRecord(dto.getCaType(), dto.getDefectLocation(), dto.getBusinessUnit());
         } else {
             response.setMessage("CA_TYPE_DEFECT_LOC_REL_NOT_FOUND");
+        }
+
+        return response;
+    }
+    
+    public CaTypeFactoryCdRelListResponseDTO getCaTypeFactoryCdRelList(CaTypeRequestDTO request) {
+        CaTypeFactoryCdRelListResponseDTO response = new CaTypeFactoryCdRelListResponseDTO();
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        List<CaTypeFactoryCdRelDTO> caTypeFactoryCdRelList = caTypeDAO.getCaTypeFactoryCdRelList(request.getType(), businessUnitList);
+        response.setCaTypeFactoryCdRelList(caTypeFactoryCdRelList);
+        return response;
+    }
+    
+    public CaTypeFactoryCdRelUpdateSaveResponseDTO updateSaveCaTypeFactoryCdRelRecord(CaTypeFactoryCdRelUpdateSaveRequestDTO request) {
+        CaTypeFactoryCdRelUpdateSaveResponseDTO response = new CaTypeFactoryCdRelUpdateSaveResponseDTO();
+        List<String> businessUnits = new ArrayList<>();
+        businessUnits.add(request.getBusinessUnit());
+        CaTypeFactoryCodeRel newCaTypeFactoryCdRelRecord = new CaTypeFactoryCodeRel();
+        String[] excluded = {"businessUnit", "factoryDesc"};
+        BeanUtils.copyProperties(request.getCaTypeFactoryCdRelRecord(), newCaTypeFactoryCdRelRecord, excluded);
+        if(request.isIsNew()) {
+            newCaTypeFactoryCdRelRecord.setCaTypeFactoryCodeRelPk(0);
+            newCaTypeFactoryCdRelRecord.setBusinessUnit(request.getBusinessUnit());
+            if(caTypeDAO.getCaTypeFactoryCdRel(request.getCaTypeFactoryCdRelRecord().getCaType(), request.getCaTypeFactoryCdRelRecord().getFactoryCode(), businessUnits) != null) {
+                response.setMessage("DUPLICATE_CA_TYPE_TO_FACTORY_CD_REL");
+                return response;
+            }
+        } else {
+            if(!caTypeDAO.verifyCaTypeFactoryCdRelRecord(newCaTypeFactoryCdRelRecord)) {
+                response.setMessage("CA_TYPE_FACTORY_CD_REL_NOT_FOUND");
+                return response;
+            }
+        }
+        caTypeDAO.updateSaveCaTypeFactoryCdRelRecord(newCaTypeFactoryCdRelRecord, request.isIsNew());
+        CaTypeFactoryCdRelDTO dto = caTypeDAO.getCaTypeFactoryCdRel(request.getCaTypeFactoryCdRelRecord().getCaType(), request.getCaTypeFactoryCdRelRecord().getFactoryCode(), businessUnits);
+        response.setCaTypeFactoryCdRelRecord(dto);
+        return response;
+    }
+
+    public BaseDTO deleteCaTypeFactoryCdRelRecord(CaTypeFactoryCdRelRequestDTO request) throws Exception {
+        BaseDTO response = new BaseDTO();
+        List<String> businessUnits = new ArrayList<>();
+        businessUnits.add(request.getBusinessUnit());
+        CaTypeFactoryCdRelDTO dto = caTypeDAO.getCaTypeFactoryCdRel(request.getCaType(), request.getFactoryCode(), businessUnits);
+        if (!isNull(dto)) {
+            caTypeDAO.deleteCaTypeDefectLocRelRecord(dto.getCaType(), dto.getFactoryCode(), dto.getBusinessUnit());
+        } else {
+            response.setMessage("CA_TYPE_FACTORY_CD_REL_NOT_FOUND");
+        }
+
+        return response;
+    }
+    
+    public CaTypeProcessCdRelListResponseDTO getCaTypeProcessCdRelList(CaTypeRequestDTO request) {
+        CaTypeProcessCdRelListResponseDTO response = new CaTypeProcessCdRelListResponseDTO();
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        List<CaTypeProcessCdRelDTO> caTypeProcessCdRelList = caTypeDAO.getCaTypeProcessCdRelList(request.getType(), businessUnitList);
+        response.setCaTypeProcessCdRelList(caTypeProcessCdRelList);
+        return response;
+    }
+    
+    public CaTypeProcessCdRelUpdateSaveResponseDTO updateSaveCaTypeProcessCdRelRecord(CaTypeProcessCdRelUpdateSaveRequestDTO request) {
+        CaTypeProcessCdRelUpdateSaveResponseDTO response = new CaTypeProcessCdRelUpdateSaveResponseDTO();
+        List<String> businessUnits = new ArrayList<>();
+        businessUnits.add(request.getBusinessUnit());
+        CaTypeProcessCdRel newCaTypeProcessCdRelRecord = new CaTypeProcessCdRel();
+        String[] excluded = {"businessUnit", "processDesc"};
+        BeanUtils.copyProperties(request.getCaTypeProcessCdRelRecord(), newCaTypeProcessCdRelRecord, excluded);
+        if(request.isIsNew()) {
+            newCaTypeProcessCdRelRecord.setCaTypeProcessCdRelPk(0);
+            newCaTypeProcessCdRelRecord.setBusinessUnit(request.getBusinessUnit());
+            if(caTypeDAO.getCaTypeProcessCdRel(request.getCaTypeProcessCdRelRecord().getCaType(), request.getCaTypeProcessCdRelRecord().getProcessCode(), businessUnits) != null) {
+                response.setMessage("DUPLICATE_CA_TYPE_TO_PROCESS_CD_REL");
+                return response;
+            }
+        } else {
+            if(!caTypeDAO.verifyCaTypeProcessCdRelRecord(newCaTypeProcessCdRelRecord)) {
+                response.setMessage("CA_TYPE_PROCESS_CD_REL_NOT_FOUND");
+                return response;
+            }
+        }
+        caTypeDAO.updateSaveCaTypeProcessCdRelRecord(newCaTypeProcessCdRelRecord, request.isIsNew());
+        CaTypeProcessCdRelDTO dto = caTypeDAO.getCaTypeProcessCdRel(request.getCaTypeProcessCdRelRecord().getCaType(), request.getCaTypeProcessCdRelRecord().getProcessCode(), businessUnits);
+        response.setCaTypeProcessCdRelRecord(dto);
+        return response;
+    }
+
+    public BaseDTO deleteCaTypeProcessCdRelRecord(CaTypeProcessCdRelRequestDTO request) throws Exception {
+        BaseDTO response = new BaseDTO();
+        List<String> businessUnits = new ArrayList<>();
+        businessUnits.add(request.getBusinessUnit());
+        CaTypeProcessCdRelDTO dto = caTypeDAO.getCaTypeProcessCdRel(request.getCaType(), request.getProcessCode(), businessUnits);
+        if (!isNull(dto)) {
+            caTypeDAO.deleteCaTypeDefectLocRelRecord(dto.getCaType(), dto.getProcessCode(), dto.getBusinessUnit());
+        } else {
+            response.setMessage("CA_TYPE_PROCESS_CD_REL_NOT_FOUND");
         }
 
         return response;
