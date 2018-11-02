@@ -1,17 +1,18 @@
 <div id="reporting" class=" white-bk" style="padding:20px">
     <div class="row equal-margin">
         <div class="row col-md-4">
+            <label>{{vm.vari[0].PROJECT_ACCESS}}</label>
             <select class="form-control col-md-2" id="allow-deny"
                 ng-disabled="vm.domain.isScreenReadOnly || !vm.loginIdProjectAccessGridData.length"
-                ng-change="vm.dataModified()"
-                ng-model="vm.allowOrDeny">
+                ng-change="vm.projectAccessChanged()"
+                ng-model="vm.domain.currentBusinessUnitDetail.projectAccess">
                 <option value = "A">A</option>
-                <option value = "I">D</option>
+                <option value = "D">D</option>
             </select>
             <label class="col-md-10" for="allow-deny">
                 <p>
-                    A = Allow Access to Only These Projects<br>
-                    D = Deny Access to These Projects
+                    A = {{vm.vari[0].ALLOW_ACCESS_TO_ONLY_THESE_PROJECTS}}<br>
+                    D = {{vm.vari[0].DENY_ACCESS_TO_THESE_PROJECTS}}
                 </p>
             </label>
         </div>
@@ -54,10 +55,11 @@
                     gridconfig="vm.projectHistoryGridConfig"
                     results="vm.projectHistoryData"
                     stategenericname="vm.projectHistoryGenericName"
-                    selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.dataSegmentHistoryGridContainer]"
+                    selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.projectHistoryGridContainer]"
                     savestate="vm.saveGridConfigOkClick"
                     deletestate="vm.onGridConfigDeleteClick"
                     securitygroups= "vm.securityGroups"
+                    lang="vm.vari[0]"
                     pagescope="vm">
                 </tipgrid>
             </div>
@@ -81,10 +83,11 @@
                     gridconfig="vm.allBusinessUnitsGridConfig"
                     results="vm.allBusinessUnitsData"
                     stategenericname="vm.allBusinessUnitsGenericName"
-                    selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.dataSegmentHistoryGridContainer]"
+                    selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.allBusinessUnitsGridContainer]"
                     savestate="vm.saveGridConfigOkClick"
                     deletestate="vm.onGridConfigDeleteClick"
                     securitygroups= "vm.securityGroups"
+                    lang="vm.vari[0]"
                     pagescope="vm">
                 </tipgrid>
             </div>

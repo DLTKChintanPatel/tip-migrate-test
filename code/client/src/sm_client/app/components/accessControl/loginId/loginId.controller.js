@@ -1,4 +1,4 @@
-// LINT_TAG 3781C1166B7D54655A091BCD59AA5A6AD5727012F499FA31F4AEAC587AF7574A
+// LINT_TAG 273AF383E7E5032ACA9702CD907E785925A69CCB75CE984DD935B34560C9EADA
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../components.controller';
@@ -82,21 +82,21 @@ class LoginIdController extends ComponentController {
             }
 
             let self = this;
-            this.loginIdService.getLoginIdData(params).then(data => {
-                if(data.message) {
-                    self.warningMessage = self.vari[0][data.message] ? self.vari[0][data.message] : data.message;
+            this.dataService.getLoginIdData(params).then(data => {
+                if(data.data.message) {
+                    self.warningMessage = self.vari[0][data.data.message] ? self.vari[0][data.data.message] : data.data.message;
                     self.messageDialogBoxService.show(self.warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    self.domain.currentSelectedLoginIdDetail = data.acIds;
+                    self.domain.currentSelectedLoginIdDetail = data.data.acIds;
                     //As we are saving digital signature attachment grp id in AC_IDS table so we need to
                     //use default business unit to upload and fetch image
                     self.domain.digitalSignatureAttachmentSettings.businessUnit = self.domain.currentSelectedLoginIdDetail.dfltBusinessUnit;
                     self.domain.digitalSignatureAttachmentSettings.attachmentGrp = self.domain.currentSelectedLoginIdDetail.attachmentGrpSignature;
                     self.convertLoginIdDetailsData(self);
                     self.domain.preserveCurrentSelectedLoginIdDetail = angular.copy(self.domain.currentSelectedLoginIdDetail);
-                    self.domain.loginIdCountryCodeGridData = data.countryCodeList;
+                    self.domain.loginIdCountryCodeGridData = data.data.countryCodeList;
                     self.domain.preserveLoginIdCountryCodeGridData = angular.copy(self.domain.loginIdCountryCodeGridData);
-                    self.domain.currentBusinessUnitDetail = data.currentBusinessUnit;
+                    self.domain.currentBusinessUnitDetail = data.data.currentBusinessUnit;
                     self.convertCurrentBusinessUnitDetailData(self);
                     self.domain.preserveCurrentBusinessUnitDetail = angular.copy(self.domain.currentBusinessUnitDetail);
                     self.loadLoginIdCommentText(self);
@@ -153,6 +153,7 @@ class LoginIdController extends ComponentController {
         if (this.domain.currentLoginIdGridResults && this.domain.currentLoginIdGridResults.length > 1) {
             this.domain.currentRecordIndex = 0;
             this.setRecord(this.domain.currentLoginIdGridResults[this.domain.currentRecordIndex]);
+            this.loadLoginIdDetails();
         }
     }
 
@@ -160,6 +161,7 @@ class LoginIdController extends ComponentController {
         if (this.domain.currentLoginIdGridResults && this.domain.currentLoginIdGridResults.length > 1 && this.domain.currentRecordIndex > 0) {
             this.domain.currentRecordIndex--;
             this.setRecord(this.domain.currentLoginIdGridResults[this.domain.currentRecordIndex]);
+            this.loadLoginIdDetails();
         }
     }
 
@@ -167,6 +169,7 @@ class LoginIdController extends ComponentController {
         if (this.domain.currentLoginIdGridResults && this.domain.currentLoginIdGridResults.length > 1 && this.domain.currentRecordIndex < this.domain.currentLoginIdGridResults.length - 1) {
             this.domain.currentRecordIndex++;
             this.setRecord(this.domain.currentLoginIdGridResults[this.domain.currentRecordIndex]);
+            this.loadLoginIdDetails();
         }
     }
 
@@ -174,6 +177,7 @@ class LoginIdController extends ComponentController {
         if (this.domain.currentLoginIdGridResults && this.domain.currentLoginIdGridResults.length > 1) {
             this.domain.currentRecordIndex = this.domain.currentLoginIdGridResults.length - 1;
             this.setRecord(this.domain.currentLoginIdGridResults[this.domain.currentRecordIndex]);
+            this.loadLoginIdDetails();
         }
     }
 
@@ -261,6 +265,8 @@ class LoginIdController extends ComponentController {
             this.domain.currentSelectedLoginIdDetail.receiveGtEmail = this.domain.currentSelectedLoginIdDetail.receiveGtEmailValue == true ? 'T' : 'F'
             acIdsToSave = this.domain.currentSelectedLoginIdDetail;
         }
+
+        
 
         if(this.domain.countryCodeDataModified && this.domain.addedCountryCodeList.length > 0) {
             countryCodeToAdd = this.domain.addedCountryCodeList;
