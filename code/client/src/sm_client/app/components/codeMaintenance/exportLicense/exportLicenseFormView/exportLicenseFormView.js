@@ -1,4 +1,4 @@
-// LINT_TAG BDD489C5502891D69C1AFC1202515C11A3DFFB60A221FA2E66A7F5A19C2D7C97
+// LINT_TAG 5D9C522FC3F7770C9D258362EA9F678C7B4376C45871BB3C27D1FF257365EFE8
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -19,9 +19,6 @@ let exportLicenseFormView = angular.module('exportLicenseFormView', [
         $stateProvider
             .state('app.exportlicense.exportlicenseformview', {
                 url: '/exportlicenseformview',
-                params: {
-                    redirectToState: null
-                },
                 template: '<exportlicenseformview></exportlicenseformview>'
             });
     })

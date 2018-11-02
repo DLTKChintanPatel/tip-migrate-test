@@ -1,9 +1,9 @@
-// LINT_TAG BFD488F30690CCA63EFBD5AE448CB0E9BF57AFB090F082BBAF85D5F034A406B7
+// LINT_TAG 2D40BFA71E2DFF1FC298C73C063CD00F671255A593C9B7F90227BE9D003BF009
 'use strict';
 import $log from 'hlog';
 import CauseCodeController from '../causeCode.controller'
 import GridController from './../../../grid/grid.controller';
-import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig } from './../../../grid/grid.controller';
+import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig, gridDoubleClick } from './../../../grid/grid.controller';
 
 class CauseCodeListController extends CauseCodeController {
     constructor(causeCodeListService, dataService, $state, causecodedomain, $stateParams, $q, $scope, $location, $timeout, causecodeservice) {
@@ -71,7 +71,12 @@ class CauseCodeListController extends CauseCodeController {
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            self.navToFormViewTab(); 
+            if (gridDoubleClick(e)) {
+                self.navToFormViewTab(); 
+            } else {
+                self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(e.data);
+                self.domain.currentSelectedRecord = e.data;
+            }
         };
         return gridConfig;
     }

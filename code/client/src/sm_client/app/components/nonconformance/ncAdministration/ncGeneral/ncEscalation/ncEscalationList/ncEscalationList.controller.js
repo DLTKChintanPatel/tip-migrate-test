@@ -1,9 +1,9 @@
-// LINT_TAG BD0E217D04EED3BD75A61F619A2A83C51AB6A3E3BA5FF2ED968C10B70BE00378
+// LINT_TAG AC8B5211A13C6137FF7DCB6EC9CB6562754EE0B38CACC852C024BDC6F158468E
 'use strict';
 import $log from 'hlog';
 import ncEscalationController from '../ncEscalation.controller';
 import GridController from '../../../../../grid/grid.controller';
-import { getGridInstance } from '../../../../../grid/grid.controller';
+import { getGridInstance, gridDoubleClick } from '../../../../../grid/grid.controller';
 
 class ncEscalationListController extends ncEscalationController {
     constructor(ncEscalationListService, dataService, $state, ncescalationdomain, $stateParams, $q, $scope, $timeout) {
@@ -91,6 +91,12 @@ class ncEscalationListController extends ncEscalationController {
         };
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
+            if (gridDoubleClick(e)) {
+                this.$state.go('app.ncescalation.ncescalationresult');
+            } else {
+                self.domain.selectedEscalationIndex = self.domain.EscalationList.indexOf(e.data);
+                self.domain.selectedEscalation = e.data;
+            }
         };
         return gridConfig;
     }

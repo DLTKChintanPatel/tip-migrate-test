@@ -1,4 +1,4 @@
-// LINT_TAG 9FD832B23C2332CF53D00F1EE11CFECD5CFBA325959F2D13CAE801CDF955BEB6
+// LINT_TAG A372CD70BFB888181333FCF13978D306970BECD5201806B4C473378A2A3A163E
 'use strict';
 import template from './exportLicenseGridView.html!text';
 import controller from './exportLicenseGridView.controller';

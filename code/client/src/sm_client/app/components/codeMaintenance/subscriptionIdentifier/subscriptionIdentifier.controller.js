@@ -1,15 +1,16 @@
-// LINT_TAG A56D85FE172A03F4F72351C3BF990535CC5FEA673F98C2AC26A734D8604FE941
+// LINT_TAG 16F5EC57FC22DA1AA8BB78B76F965ED692EFD544E3AAB0B5A4596DEA17FA548D
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
 
 class SubscriptionIdentifierController extends ComponentController {
-    constructor(name, subscriptionIdentifierService, dataService, $state, subscriptionIdentifierDomain, $stateParams, $q, $scope) {
+    constructor(name, subscriptionIdentifierService, dataService, $state, subscriptionIdentifierDomain, $stateParams, $q, $scope, messageDialogBoxService) {
         super(name, dataService, $state, $q, $scope);
         this.domain = subscriptionIdentifierDomain;
         this.Scope = $scope.vm;
         this.segmentScope = $scope;
         this.dataService = dataService;
+        this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.dataService.getUser().getUserData();
         this.subscriptionIdentifierService = subscriptionIdentifierService;
         this.vari = this.dataService.returnLanguage();
@@ -89,8 +90,13 @@ class SubscriptionIdentifierController extends ComponentController {
     }
 
     openDeleteConfirmModal() {
-        this.warningMessage = this.vari[0].DELETE_REC_YES_NO;
-        angular.element("#cmWarningDelete").modal('show');
+        let warningMessage = this.vari[0].DELETE_REC_YES_NO;
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            .then(response => {
+                if(response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.deleteSelectedRecord();
+                }
+            });
     }
 
     reactivateSelectedRecord() {
@@ -106,8 +112,8 @@ class SubscriptionIdentifierController extends ComponentController {
         this.subscriptionIdentifierService.deleteOrReactivateSubscriptionIdentifierRecord(params).then(data => {
             if (data.message) {
                 let message = data.message;
-                this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
-                angular.element('#warningSubscriptionIdentifier').modal('show');
+                let warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.removeFromGrid();
             }
@@ -127,8 +133,8 @@ class SubscriptionIdentifierController extends ComponentController {
         this.subscriptionIdentifierService.deleteOrReactivateSubscriptionIdentifierRecord(params).then(data => {
             if (data.message) {
                 let message = data.message;
-                this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
-                angular.element('#warningSubscriptionIdentifier').modal('show');
+                let warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.removeFromGrid();
             }
@@ -175,6 +181,7 @@ class SubscriptionIdentifierController extends ComponentController {
         this.domain.recordEdited = true;
         this.domain.saveDataDisable = false;
     }
+    
     checkNavigationValidity() {
         if (this.domain.recordEdited) {
             return true;
@@ -183,37 +190,9 @@ class SubscriptionIdentifierController extends ComponentController {
     }
 
     openSaveCancelWarningModal() {
-        this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
-        angular.element('#warningSubscriptionIdentifier').modal('show');
+        let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
     }
-
-    cleanup(eventType, event) {
-        $log.info("cleanup eventType =" + eventType);
-        var doLogout = true;
-        switch (eventType) {
-            case "stateChange":
-                super.cleanup();
-                $log.info("goingtostate=", super.getGoingToState());
-                if (this.checkNavigationValidity()) {
-                    event.preventDefault();
-                    this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
-                    angular.element('#warningSubscriptionIdentifier').modal('show');
-                }
-                doLogout = false;
-
-                break;
-            case "tip:download":
-                doLogout = false;
-                break;
-            case "unloadHandler":
-            case "tip:logout":
-                $log.info("unloadHandler");
-                doLogout = false;
-                break;
-        }
-        return doLogout;
-    }
-
 }
 
 export default SubscriptionIdentifierController;

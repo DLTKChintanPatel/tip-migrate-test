@@ -1,15 +1,16 @@
-// LINT_TAG B4EEB3A0B5BC9B6FCD59FB69FD06E4A901128C6AE7CF51AFD0130DBA373FFC7B
+// LINT_TAG DE0D97F49C2611102A8342914923042F78A2617A8805B6552B1D509F45F116A1
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
 
 class WorkShiftController extends ComponentController {
-    constructor(name, workShiftService, dataService, $state, workShiftDomain, $stateParams, $q, $scope) {
+    constructor(name, workShiftService, dataService, $state, workShiftDomain, $stateParams, $q, $scope, messageDialogBoxService) {
         super(name, dataService, $state, $q, $scope);
         this.domain = workShiftDomain;
         this.Scope = $scope.vm;
         this.segmentScope = $scope;
         this.dataService = dataService;
+        this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.dataService.getUser().getUserData();
         this.workShiftService = workShiftService;
         this.vari = this.dataService.returnLanguage();
@@ -85,8 +86,13 @@ class WorkShiftController extends ComponentController {
     }
 
     openDeleteConfirmModal() {
-        this.warningMessage = this.vari[0].DELETE_REC_YES_NO;
-        angular.element("#cmWarningDelete").modal('show');
+        let warningMessage = this.vari[0].DELETE_REC_YES_NO;
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            .then(response => {
+                if(response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.deleteSelectedRecord();
+                }
+            });
     }
 
     reactivateSelectedRecord() {
@@ -101,8 +107,8 @@ class WorkShiftController extends ComponentController {
         this.workShiftService.deleteOrReactivateWorkShiftRecord(params).then(data => {
             if (data.message) {
                 let message = data.message;
-                this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
-                angular.element('#warningWorkShift').modal('show');
+                let warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.removeFromGrid();
             }
@@ -121,8 +127,8 @@ class WorkShiftController extends ComponentController {
         this.workShiftService.deleteOrReactivateWorkShiftRecord(params).then(data => {
             if (data.message) {
                 let message = data.message;
-                this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
-                angular.element('#warningWorkShift').modal('show');
+                let warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.removeFromGrid();
             }
@@ -178,37 +184,9 @@ class WorkShiftController extends ComponentController {
     }
 
     openSaveCancelWarningModal() {
-        this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
-        angular.element('#warningWorkShift').modal('show');
+        let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
     }
-
-    cleanup(eventType, event) {
-        $log.info("cleanup eventType =" + eventType);
-        var doLogout = true;
-        switch (eventType) {
-            case "stateChange":
-                super.cleanup();
-                $log.info("goingtostate=", super.getGoingToState());
-                if (this.checkNavigationValidity()) {
-                    event.preventDefault();
-                    this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
-                    angular.element('#warningWorkShift').modal('show');
-                }
-                doLogout = false;
-
-                break;
-            case "tip:download":
-                doLogout = false;
-                break;
-            case "unloadHandler":
-            case "tip:logout":
-                $log.info("unloadHandler");
-                doLogout = false;
-                break;
-        }
-        return doLogout;
-    }
-
 }
 
 export default WorkShiftController;

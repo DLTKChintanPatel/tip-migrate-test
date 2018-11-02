@@ -1,4 +1,4 @@
-// LINT_TAG D0B87723E8AC62A3D6E34521847F11C28D477ACA8B12CFF91B711348106175AC
+// LINT_TAG 69B499C818B2D620BF0D5620EA9037676B3855E02CA2E17E3C265E2651FC2DF5
 'use strict';
 import $log from 'hlog';
 import CountryCodeController from '../countryCode.controller'
@@ -13,8 +13,8 @@ import {
 } from './../../../grid/grid.controller';
 
 class CountryCodeListController extends CountryCodeController {
-    constructor(countryCodeListService, dataService, $state, countryCodeDomain, $stateParams, $q, $scope, $location, $timeout) {
-        super("countryCodeList",countryCodeListService, dataService, $state, countryCodeDomain, $stateParams, $q, $scope)
+    constructor(countryCodeListService, dataService, $state, countryCodeDomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService) {
+        super("countryCodeList",countryCodeListService, dataService, $state, countryCodeDomain, $stateParams, $q, $scope, messageDialogBoxService)
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;

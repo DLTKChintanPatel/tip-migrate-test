@@ -1,9 +1,9 @@
-// LINT_TAG 9A1B9D1F366C3D7BB8692412CE559F8D79191F4FFD14090677DADC702E2C14F1
+// LINT_TAG EFB3C10AB7303C2FC3108F014D56D79487DD7C9B566EEEC80C38779B032C0D98
 'use strict';
 import $log from 'hlog';
 import StandardDispositionController from '../standardDisposition.controller'
 import GridController from './../../../grid/grid.controller';
-import { getGridInstance } from './../../../grid/grid.controller';
+import { getGridInstance, gridDoubleClick } from './../../../grid/grid.controller';
 
 class StandardDispositionListController extends StandardDispositionController {
     constructor(standardDispositionListService, dataService, $state, standarddispositiondomain, $stateParams, $q, $scope, $location, $timeout, standarddispositionservice) {
@@ -71,7 +71,12 @@ class StandardDispositionListController extends StandardDispositionController {
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            self.navToFormViewTab(); 
+            if (gridDoubleClick(e)) {
+                self.navToFormViewTab(); 
+            } else {
+                self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(e.data);
+                self.domain.currentSelectedRecord = e.data;
+            }
         };
         return gridConfig;
     }

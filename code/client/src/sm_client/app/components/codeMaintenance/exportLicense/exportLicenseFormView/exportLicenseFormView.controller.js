@@ -1,4 +1,4 @@
-// LINT_TAG 7F395A31D9EE90BCD32F196CFA853F35FA08B3F38299A856CD5E859AD0AC835
+// LINT_TAG B68C5FED93E8E8310CFEC43D0AF3BDCA5EAA6A07C69420C77BAE81B90F18DA6B
 'use strict';
 import $log from 'hlog';
 import ExportLicenseController from './../exportLicense.controller';
@@ -10,22 +10,44 @@ class ExportLicenseFormViewController extends ExportLicenseController {
         super('exportLicenseFormView', dataService, exportlicensedomain, exportLicenseFormViewService, $state, $stateParams, $q, $scope, $timeout, $location);
         this.scope = $scope;
         this.location = $location;
-        this.redirectToState = $stateParams.redirectToState;
-        $log.info("redirectToState: ", this.redirectToState);
+        // this.redirectToState = $stateParams.redirectToState;
+        // $log.info("redirectToState: ", this.redirectToState);
         this.exportLicenseFormViewService = exportLicenseFormViewService;
         this.parentScope = $scope.$parent.$parent.vm;
         this.exportLicenseService = exportlicenseservice;
         this.domain = exportlicensedomain;
-        
+        this.getMemoText();
+        this.auditExportLicenseGridContainer = "auditExportLicenseGridContainer";
+        this.auditLoginIdRelationListGridContainer = "auditLoginIdRelationListGridContainer";
+        this.auditCountryCodeRelationListGridContainer = "auditCountryCodeRelationListGridContainer";
+        this.auditUpperPartNumRelListGridContainer = "auditUpperPartNumRelListGridContainer";
+        this.auditLowerPartNumRelListGridContainer = "auditLowerPartNumRelListGridContainer";
         let self = this;
-        $scope.$on( 'LANGUAGE_READY', function ( event, arg ) {
+        $scope.$on('LANGUAGE_READY', function (event, arg) {
             self.vari = self.dataService.returnLanguage();
-        } );
-
-        this.exportLicenseFormViewAttachSettings = {
-            "isViewOnly": true,
+        });
+        if (this.domain.currentSelectedRecord) {
+            this.domain.copycurrentSelectedRecord = angular.copy(this.domain.currentSelectedRecord);
+            this.attachmentGrp = this.domain.currentSelectedRecord.attachmentGrp;
+        } else {
+            this.attachmentGrp = 0;
+        }
+        self.exportLicenseFormViewAttachSettings = {
+            "isViewOnly": false,
             "moduleType": "AC",
             "canInsertAttachment": true,
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": this.attachmentGrp,
+            "viewingDoc": false
+        };
+
+        self.auditExportLicenseAttachSettings = {
+            "isViewOnly": true,
+            "moduleType": "AC",
+            "canInsertAttachment": false,
             "maxAttachmentSize": 0,
             "allowProprietary": false,
             "canShowProprietary": false,
@@ -34,22 +56,535 @@ class ExportLicenseFormViewController extends ExportLicenseController {
             "viewingDoc": false
         };
 
+        $scope.$on('EXPORT_LICENSE_CHANGED', function (event, arg) {
+            self.domain.recordEdited = false;
+            self.setMenuAccess();
+            self.getMemoText();
+        });
+
+        $scope.$on('CANCEL_DATA', function (event, arg) {
+            self.domain.currentSelectedRecord = self.domain.copycurrentSelectedRecord;
+            self.setMenuAccess();
+            self.getMemoText();
+        });
+
+        $scope.$on('CREATE_EXPORT_LICENSE_DATA', function (event, arg) {
+            self.domain.copycurrentSelectedRecord = angular.copy(self.domain.currentSelectedRecord);
+            self.domain.currentSelectedRecord = {};
+            // self.getMemoText();
+        });
+
+        $scope.$on('$stateChangeStart', function (event, toState, toParams, fromState, fromParams) {
+            if (self.domain.recordEdited) {
+                event.preventDefault();
+                self.scope.$emit("SET_WARNING_MESS", self.vari[0].SAVE_DATA_WARNING);
+                angular.element('#warningMess').modal('show');
+            }
+        });
+
         $scope.$on('tip:logout', (event) => {
             $log.info("exportLicenseFormView tip:logout");
-            this.removeOrAddListeners(false);
-            var doLogout = this.cleanup("tip:logout");
-            if ( angular.isUndefined(doLogout) ) {
+            self.removeOrAddListeners(false);
+            var doLogout = self.cleanup("tip:logout");
+            if (angular.isUndefined(doLogout)) {
                 doLogout = true;
             }
             if (doLogout) {
-                this.logout(true);
+                self.logout(true);
             } else {
-                this.springlogout();
+                self.springlogout();
             }
         });
+
+        this.setMenuAccess();
     }
-    
-  
+
+    setMenuAccess(){
+        this.isScreenReadOnly = false;
+        if(!this.domain.currentSelectedRecord || this.domain.accessType != "E" ||this.domain.currentSelectedRecord.rstatus != "A"){
+            this.isScreenReadOnly = true;
+        }
+        this.exportLicenseFormViewAttachSettings.isViewOnly = this.isScreenReadOnly;
+    }
+
+    getMemoText() {
+        if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.exportCommentMtsn > 0) {
+            let parm = {};
+            parm.moduleType = 'AC';
+            parm.businessUnit = this.domain.currentSelectedRecord.businessUnit;
+            parm.rStatus = 'A';
+            parm.mtsn = this.domain.currentSelectedRecord.exportCommentMtsn;
+            this.dataService.getStandardRemarkMemo(parm).then(data => {
+                if (data.data.message) {
+                    this.domain.currentSelectedRecord.memoText = "";
+                } else {
+                    this.domain.currentSelectedRecord.memoText = data.data.text;
+                }
+            });
+        }
+    }
+
+    getAuditMemoText() {
+        if (this.currentSelecteAuditExportLicenseRecord && this.currentSelecteAuditExportLicenseRecord.exportCommentMtsn > 0) {
+            let parm = {};
+            parm.moduleType = 'AC';
+            parm.businessUnit = this.currentSelecteAuditExportLicenseRecord.businessUnit;
+            parm.rStatus = 'A';
+            parm.mtsn = this.currentSelecteAuditExportLicenseRecord.exportCommentMtsn;
+            this.dataService.getStandardRemarkMemo(parm).then(data => {
+                if (data.data.message) {
+                    this.currentSelecteAuditMemoText = "";
+                } else {
+                    this.currentSelecteAuditMemoText = data.data.text;
+                }
+            });
+        }
+    }
+
+    commentModified() {
+        this.domain.currentSelectedRecord.isCommentUpdating = true;
+        this.dataModified();
+    }
+    dataModified() {
+        this.domain.recordEdited = true;
+        this.domain.saveDataDisable = false;
+    }
+
+    auditTrail() {
+        this.auditExportLicenseGridData = [];
+        this.auditExportLicenseGridConfig = this.getAuditExportLicenseGridConfig();
+        this.auditLoginIdRelationListGridData = [];
+        this.auditLoginIdRelationListGridConfig = this.getAuditLoginIdRelationListGridConfigs();
+        this.auditCountryCodeRelationList = [];
+        this.auditCountryCodeRelationListGridConfig = this.getAuditCountryCodeRelationListGridConfigs();
+        this.auditUpperPartNumRelList = [];
+        this.auditUpperPartNumRelListGridConfig = this.getAuditUpperPartNumRelListGridConfigs();
+        this.auditLowerPartNumRelList = [];
+        this.auditLowerPartNumRelListGridConfig = this.getAuditLowerPartNumRelListGridConfigs();
+
+        let params = {
+            "elsn": this.domain.currentSelectedRecord.elsn,
+            "businessUnit": this.domain.currentSelectedRecord.businessUnit
+        };
+        this.dataService.getExportLicenseAuditTrailData(params)
+            .then(data => {
+                $log.info('getExportLicenseAuditTrailData ', data);
+                if (data.data.message) {
+                    this.warningMessage = data.data.message;
+                    angular.element("#warningModalParent").modal("show");
+                } else {
+                    if (data.data.exportLicenseHistoryList) {
+                        this.auditExportLicenseGridData = data.data.exportLicenseHistoryList;
+                    } else {
+                        this.auditExportLicenseGridData = [];
+                    }
+                    this.auditExportLicenseGridConfig = this.getAuditExportLicenseGridConfig();
+                    angular.element("#auditTrailExportLicense").modal("show");
+                }
+            });
+    }
+
+    getAuditExportLicenseGridConfig() {
+        let self = this;
+        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
+        gridConfig.columns = this.getExportLicenseAuditGridColumns(this.vari[0]);
+        gridConfig.height = 300;
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = (e) => {
+            $log.info('onContentReady', e);
+            superOnContentReady(e);
+            var keys = e.component.getSelectedRowKeys();
+            if (self.auditExportLicenseGridData.length > 0) {
+                if (keys.length == 0 && self.currentSelecteAuditExportLicenseRecord == null) {
+                    e.component.selectRowsByIndexes(0);
+                    self.currentAuditExportLicenseRecordIndex = 0;
+                    self.currentSelecteAuditExportLicenseRecord = (self.auditExportLicenseGridData && self.auditExportLicenseGridData.length > 0) ? self.auditExportLicenseGridData[0] : {};
+                } else {
+                    e.component.selectRowsByIndexes(self.auditExportLicenseGridData.indexOf(self.currentSelecteAuditExportLicenseRecord));
+                    self.currentAuditExportLicenseRecordIndex = self.auditExportLicenseGridData.indexOf(self.currentSelecteAuditExportLicenseRecord);
+                    self.currentSelecteAuditExportLicenseRecord = self.auditExportLicenseGridData[self.auditExportLicenseGridData.indexOf(self.currentSelecteAuditExportLicenseRecord)];
+                }
+                self.loadExpoLicenseData();
+            }
+        };
+        gridConfig.onSelectionChanged = (e) => {
+            $log.info('onSelectionChanged', e);
+            self.currentAuditExportLicenseRecordIndex = self.auditExportLicenseGridData.indexOf(e.selectedRowsData[0]);
+            self.currentSelecteAuditExportLicenseRecord = self.auditExportLicenseGridData[self.auditExportLicenseGridData.indexOf(e.selectedRowsData[0])];
+        };
+        gridConfig.onRowClick = (e) => {
+            $log.info('onRowClick', e);
+            if (e.data) {
+                self.currentSelecteAuditExportLicenseRecord = e.data;
+                self.loadExpoLicenseData();
+            }
+        };
+        return gridConfig;
+    }
+
+    getExportLicenseAuditGridColumns(lang) {
+        let columns = [
+
+            {
+                alignment: 'center',
+                dataField: 'revision',
+                caption: lang.REVISION
+            },
+            {
+                alignment: 'center',
+                dataField: 'exportLicense',
+                caption: lang.EXPORT_LICENSE
+            },
+            {
+                alignment: 'center',
+                dataField: 'exportLicenseDesc',
+                caption: lang.DESCRIPTION
+            },
+            {
+                alignment: 'center',
+                dataField: 'exportAgency',
+                caption: lang.ISSUING_AGENCY
+            },
+            {
+                alignment: 'center',
+                dataField: 'exportDestCountry',
+                caption: lang.DESTINATION_COUNTRY
+            },
+            {
+                alignment: 'center',
+                dataField: 'exportDatePrepared',
+                caption: lang.DATE_PREPARED
+            },
+            {
+                alignment: 'center',
+                dataField: 'exportDateValid',
+                caption: lang.LICENSE_VALID_UNTIL
+            },
+            {
+                alignment: 'center',
+                dataField: 'exportType',
+                caption: lang.LICENSE_TYPE
+            },
+            {
+                alignment: 'center',
+                dataField: 'pmddtcCode',
+                caption: lang.PM_DDTC_APPLICANT_REGISTRANT_CODE
+            },
+            {
+                alignment: 'center',
+                dataField: 'dateModified',
+                caption: lang.DATE_REVISED
+            },
+            {
+                alignment: 'center',
+                dataField: 'whoModified',
+                caption: lang.REVISED_BY
+            },
+            {
+                alignment: 'center',
+                dataField: 'isLicenseDeleted',
+                caption: lang.IS_LICENSE_DELETED
+            }
+        ];
+        return columns;
+    }
+
+    loadExpoLicenseData() {
+        $log.info('loadExpoLicenseData');
+        this.auditExportLicenseAttachSettings.attachmentGrp = this.currentSelecteAuditExportLicenseRecord.attachmentGrp;
+        this.getAuditMemoText();
+        let params = {
+            "elsn": this.currentSelecteAuditExportLicenseRecord.elsn,
+            "businessUnit": this.currentSelecteAuditExportLicenseRecord.businessUnit,
+            "revision": this.currentSelecteAuditExportLicenseRecord.revision
+        };
+        this.dataService.getExportLicenseData(params)
+            .then(data => {
+                $log.info('getExportLicenseData: ', data);
+                if (data.data.message) {
+                    this.warningMessage = data.data.message;
+                    angular.element('#warningModalParent').modal('show');
+                } else {
+                    this.auditExportLicenseRelations = data.data.exportLicenseRelations;
+
+                    this.auditLoginIdRelationListGridData = this.auditExportLicenseRelations ? this.auditExportLicenseRelations.filter(this.getCountryRecordsFromDomain) : [];
+                    this.auditCountryCodeRelationList = this.auditExportLicenseRelations ? this.auditExportLicenseRelations.filter(this.getCountryRecordsFromDomain) : [];
+                    this.auditUpperPartNumRelList = this.auditExportLicenseRelations ? this.auditExportLicenseRelations.filter(this.getUpperPartRecordsFromDomain) : [];
+                    this.auditLowerPartNumRelList = this.auditExportLicenseRelations ? this.auditExportLicenseRelations.filter(this.getLowerPartRecordsFromDomain) : [];
+                }
+            });
+    }
+
+    //Audit Trail Login Id Relation
+    getAuditLoginIdRelationListGridConfigs() {
+        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
+        gridConfig.columns = this.getAuditLoginIdRelationListGridColumns(this.vari[0]);
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+        gridConfig.height = 300;
+        return gridConfig;
+    }
+
+    getAuditLoginIdRelationListGridColumns(lang) {
+        let columns = [
+            {
+                alignment: 'center',
+                dataField: 'loginid',
+                caption: lang.LOGIN_ID,
+                allowEditing: false,
+            },
+            {
+                alignment: 'center',
+                dataField: 'permission',
+                dataType: 'boolean',
+                caption: lang.PERMISSION,
+                calculateCellValue: function (data) {
+                    let cellvalue = (data.permission == 'T' || data.permission == true) ? true : false;
+                    return cellvalue;
+                },
+                setCellValue: function (rowData, value) {
+                    var newValue = (value == true ? true : false);
+                    this.defaultSetCellValue(rowData, newValue);
+                },
+                allowEditing: false
+            },
+            {
+                alignment: 'center',
+                dataField: 'revision',
+                caption: lang.REVISION,
+                allowEditing: false
+            },
+            {
+                alignment: 'center',
+                dataField: 'dateModified',
+                dateType: 'date',
+                caption: lang.DATE_REVISED,
+                allowEditing: false
+            },
+            {
+                alignment: 'center',
+                dataField: 'whoModified',
+                caption: lang.REVISED_BY,
+                allowEditing: false
+            }
+        ];
+
+        return columns;
+    }
+
+    //Audit Trail Upper Part Num Rel
+    getAuditUpperPartNumRelListGridConfigs() {
+        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
+        gridConfig.columns = this.getAuditUpperPartNumRelListColumns(this.vari[0]);
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+        gridConfig.height = 300;
+        return gridConfig;
+    }
+
+
+    getAuditUpperPartNumRelListColumns(lang) {
+        let columns = [
+            {
+                alignment: 'center',
+                dataField: 'partNumber',
+                "allowEditing": false,
+                caption: lang.UPPER_PART_NUM,
+            },
+            {
+                alignment: 'center',
+                dataField: 'partDescription',
+                "allowEditing": false,
+                caption: lang.DESCRIPTION,
+                cssClass: 'readonly'
+            },
+            {
+                alignment: 'center',
+                dataField: 'partType',
+                "allowEditing": false,
+                caption: lang.PART_TYPE,
+                cssClass: 'readonly',
+            },
+            {
+                alignment: 'center',
+                dataField: 'revision',
+                "allowEditing": false,
+                caption: lang.REVISION,
+                cssClass: 'readonly',
+            },
+            {
+                alignment: 'center',
+                dataField: 'dateRevised',
+                "allowEditing": false,
+                caption: lang.DATE_REVISION,
+                dataType: 'date',
+                cssClass: 'readonly',
+            },
+            {
+                alignment: 'center',
+                dataField: 'whoModified',
+                "allowEditing": false,
+                caption: lang.REVISED_BY,
+                cssClass: 'readonly',
+            }
+        ];
+        return columns;
+    }
+
+    //Audit Trail Upper Part Num Rel
+    getAuditLowerPartNumRelListGridConfigs() {
+        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
+        gridConfig.columns = this.getAuditLowerPartNumRelListColumns(this.vari[0]);
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+        gridConfig.height = 300;
+        return gridConfig;
+    }
+
+
+    getAuditLowerPartNumRelListColumns(lang) {
+        let columns = [
+            {
+                alignment: 'center',
+                dataField: 'partNumber',
+                "allowEditing": false,
+                caption: lang.LOWER_PART_NUM,
+            },
+            {
+                alignment: 'center',
+                dataField: 'partDescription',
+                "allowEditing": false,
+                caption: lang.DESCRIPTION,
+                cssClass: 'readonly'
+            },
+            {
+                alignment: 'center',
+                dataField: 'revision',
+                "allowEditing": false,
+                caption: lang.REVISION,
+                cssClass: 'readonly',
+            },
+            {
+                alignment: 'center',
+                dataField: 'dateRevised',
+                "allowEditing": false,
+                caption: lang.DATE_REVISION,
+                dataType: 'date',
+                cssClass: 'readonly',
+            },
+            {
+                alignment: 'center',
+                dataField: 'whoModified',
+                "allowEditing": false,
+                caption: lang.REVISED_BY,
+                cssClass: 'readonly',
+            }
+        ];
+        return columns;
+    }
+
+    //Audit Trail Country Code Relation
+    getAuditCountryCodeRelationListGridConfigs() {
+        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
+        gridConfig.columns = this.getCountryCodeExportRelListColumns(this.vari[0]);
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+        gridConfig.height = 300;
+        return gridConfig;
+    }
+
+
+    getCountryCodeExportRelListColumns(lang) {
+        let columns = [
+            {
+                alignment: 'center',
+                dataField: 'countryCode',
+                "allowEditing": false,
+                caption: lang.COUNTRY_CODE,
+            },
+            {
+                alignment: 'center',
+                dataField: 'countryName',
+                "allowEditing": false,
+                caption: lang.COUNTRY_NAME,
+                cssClass: 'readonly'
+            },
+            {
+                alignment: 'center',
+                dataField: 'revision',
+                "allowEditing": false,
+                caption: lang.REVISION,
+                cssClass: 'readonly',
+            },
+            {
+                alignment: 'center',
+                dataField: 'dateRevised',
+                "allowEditing": false,
+                caption: lang.DATE_REVISION,
+                dataType: 'date',
+                cssClass: 'readonly',
+            },
+            {
+                alignment: 'center',
+                dataField: 'whoModified',
+                "allowEditing": false,
+                caption: lang.WHO_MODIFIED,
+                cssClass: 'readonly',
+            }
+        ];
+        return columns;
+    }
+
+
+    prevRecord() {
+        if (this.auditExportLicenseGridData && this.auditExportLicenseGridData.length > 1 && this.currentAuditExportLicenseRecordIndex > 0) {
+            this.currentAuditExportLicenseRecordIndex--;
+            this.currentSelecteAuditExportLicenseRecord = this.auditExportLicenseGridData[this.currentAuditExportLicenseRecordIndex];
+            this.updateGridRow();
+            this.loadExpoLicenseData();
+        }
+    }
+
+    nextRecord() {
+        if (this.auditExportLicenseGridData && this.auditExportLicenseGridData.length > 1 && this.currentAuditExportLicenseRecordIndex < this.auditExportLicenseGridData.length - 1) {
+            this.currentAuditExportLicenseRecordIndex++;
+            this.currentSelecteAuditExportLicenseRecord = this.auditExportLicenseGridData[this.currentAuditExportLicenseRecordIndex];
+            this.updateGridRow();
+            this.loadExpoLicenseData();
+        }
+    }
+
+    firstRecord() {
+        if (this.auditExportLicenseGridData && this.auditExportLicenseGridData.length > 1) {
+            this.currentAuditExportLicenseRecordIndex = 0;
+            this.currentSelecteAuditExportLicenseRecord = this.auditExportLicenseGridData[this.currentAuditExportLicenseRecordIndex];
+            this.updateGridRow();
+            this.loadExpoLicenseData();
+        }
+    }
+
+    lastRecord() {
+        if (this.auditExportLicenseGridData && this.auditExportLicenseGridData.length > 1) {
+            this.currentAuditExportLicenseRecordIndex = this.auditExportLicenseGridData.length - 1;
+            this.currentSelecteAuditExportLicenseRecord = this.auditExportLicenseGridData[this.currentAuditExportLicenseRecordIndex];
+            this.updateGridRow();
+            this.loadExpoLicenseData();
+        }
+    }
+
+    allowPrev() {
+        return (this.auditExportLicenseGridData && this.currentAuditExportLicenseRecordIndex > 0) ? true : false;
+    }
+
+    allowNext() {
+        return (this.auditExportLicenseGridData && this.currentAuditExportLicenseRecordIndex < (this.auditExportLicenseGridData.length - 1)) ? true : false;
+    }
+
+    updateGridRow() {
+        let dataGrid = getGridInstance(this.auditExportLicenseGridContainer);
+        dataGrid.selectRows(this.currentSelecteAuditExportLicenseRecord, false);
+    }
+
 }
 
 export default ExportLicenseFormViewController;

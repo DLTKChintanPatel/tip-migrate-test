@@ -1,4 +1,4 @@
-// LINT_TAG 482BC11E1F6D67F9A918396D37FCF3B71DB0B070100C2FCAE7467E505C170318
+// LINT_TAG C38279A79D42B5604B277D98102E74845225D18C1FEF06443B5DF89F9597EF94
 'use strict';
 import $log from 'hlog';
 import moment from 'moment';
@@ -11,8 +11,8 @@ import {openProjectFindForm} from './../../../common/projectFindForm/projectFind
 import {openCustomerFindForm} from './../../../common/customerFindForm/customerFindForm.controller';
 
 class LoginIdQueryController extends LoginIdController {
-    constructor(loginIdQueryService, dataService, $state, loginIdDomain, $stateParams, $q, $scope, $location, $timeout) {
-        super('loginIdQuery', dataService, loginIdDomain, loginIdQueryService, $state, $stateParams, $q, $scope, $timeout, $location);
+    constructor(loginIdQueryService, dataService, $state, loginIdDomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService) {
+        super('loginIdQuery', dataService, loginIdDomain, loginIdQueryService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.location =  $location;
         this.fromState = $stateParams.fromState;
@@ -92,8 +92,8 @@ class LoginIdQueryController extends LoginIdController {
         let self = this;
         this.loginIdQueryService.getLoginIdQueryResult(params).then(data => {
             if(data.message) {
-                self.warningMessage = data.message;
-                angular.element("#loginIdQueryWarningModal").modal("show");
+                let warningMessage = data.message;
+                self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 if(data.loginIdList) {
                     self.domain.loginIdGridData = data.loginIdList;
@@ -115,8 +115,8 @@ class LoginIdQueryController extends LoginIdController {
     dateChanged(dateField) {
         if(this.domain.loginIdQuery.lastLoggedInDateFrom && this.domain.loginIdQuery.lastLoggedInDateTo && this.domain.loginIdQuery.lastLoggedInDateFrom > this.domain.loginIdQuery.lastLoggedInDateTo) {
             this.domain.loginIdQuery[dateField] = null;
-            this.warningMessage = this.vari[0].FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE ? this.vari[0].FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE : "FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE";
-            angular.element("#loginIdQueryWarningModal").modal("show");
+            let warningMessage = this.vari[0].FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE ? this.vari[0].FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE : "FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE";
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
         }
     }
 

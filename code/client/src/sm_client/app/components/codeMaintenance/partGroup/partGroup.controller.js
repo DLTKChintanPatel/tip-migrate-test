@@ -1,4 +1,4 @@
-// LINT_TAG ADE4ABE91C9CE3B80B43680BFFA0DE2D87897E6AD29BD112C71299E364C06150
+// LINT_TAG 8CF020FBC71DED9DDAFCACAB96D0107919532369AF733D04E6475E51D8712A0E
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -65,12 +65,12 @@ class PartGroupController extends CodeMaintenanceController {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     angular.element('#warningMessPartGroup').modal('show');
                 } else {
-                    this.domain.currentSelectedRecord = data.partGroupRecord;
+                    this.domain.currentSelectedRecord = data.partGroup;
                     if ( this.domain.newRecord == true ) {
-                        this.domain.originalGridData.push( data.partGroupRecord );
+                        this.domain.originalGridData.push( data.partGroup );
                         this.domain.currentRecordIndex = ( this.domain.originalGridData.length - 1 );
                     } else {
-                        this.domain.originalGridData[this.domain.currentRecordIndex] = data.partGroupRecord;
+                        this.domain.originalGridData[this.domain.currentRecordIndex] = data.partGroup;
                     }
                     this.domain.saveCancel();
                     this.segmentScope.$broadcast('RECORD_CHANGED');

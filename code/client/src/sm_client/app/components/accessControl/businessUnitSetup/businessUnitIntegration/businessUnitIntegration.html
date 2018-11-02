@@ -139,13 +139,13 @@
                 <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].SUPPLIER_RATING_SETTINGS}}">{{vm.vari[0].SUPPLIER_RATING_SETTINGS}}</legend>
                 <div class="row margin-btn-rows">
                     <div class="col-md-3 col-sm-3 col-xs-12">
-                        <label> {{vm.vari[0].ACTIVATE_SUPPLIER_BY_SITE_CODE }} <span><input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()" ng-model="vm.domain.currentBuRecord.activateSupplierBySiteCode" ng-true-value="'T'" ng-false-value="'F'" > </span></label>
+                        <label> {{vm.vari[0].ACTIVATE_SUPPLIER_BY_SITE_CODE }} <span><input type="checkbox" ng-disabled="vm.screenIsViewOnly || vm.domain.currentBuRecord.activateSupplierBySiteCode == 'T'" ng-change="vm.dataModified()" ng-model="vm.domain.currentBuRecord.activateSupplierBySiteCode" ng-true-value="'T'" ng-false-value="'F'" > </span></label>
                     </div>
                     <div class="col-md-2 col-sm-2 col-xs-9">
                         <label style="float:right"> {{vm.vari[0].DEFAULT_SITE_CODE }} </label>
                     </div>
                     <div class="col-md-1 col-sm-2 col-xs-3">
-                        <input type="input" ng-disabled="vm.screenIsViewOnly" class="form-control" ng-change="vm.dataModified()" ng-model="vm.domain.currentBuRecord.defaultSiteCode" >
+                        <input type="input" ng-disabled="vm.screenIsViewOnly || vm.domain.currentBuRecord.activateSupplierBySiteCode == 'T'" class="form-control" ng-change="vm.dataModified()" ng-model="vm.domain.currentBuRecord.defaultSiteCode" >
                     </div>
                     <div class="col-md-6 col-sm-5 col-xs-12">
                         <label> {{vm.vari[0].INCLUDE_CHILD_SUPPLIERS }} <span><input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()" ng-model="vm.domain.currentBuRecord.includeChildSuppliers" ng-true-value="'T'" ng-false-value="'F'" > </span></label>
@@ -261,8 +261,8 @@
                     </div>
                     <div class="col-md-2 col-sm-2 col-xs-4">
                         <span>
-                            <select class="form-control" ng-model="vm.domain.currentBuRecord.contractTypeValidation" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataChanged()">
-                                <option ng-repeat="select in vm.mslLevelArray" value="{{select}}">{{select}}</option>
+                            <select class="form-control" ng-model="vm.domain.currentBuRecord.contractTypeValidate" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataChanged()">
+                                <option ng-repeat="select in vm.contractTypeArray" value="{{select}}">{{select}}</option>
                             </select> 
                         </span>            
                     </div>

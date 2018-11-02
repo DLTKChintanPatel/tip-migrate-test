@@ -1,4 +1,4 @@
-// LINT_TAG 8082D23D56EE9DF7726BE361A249C34B0D1AC0DFBF72FEA636BAD33B4F8FF80E
+// LINT_TAG 551C2A129FA43DC9117D89E769A729E9ED8EF9A856D4443D7B9567B98573DB5B
 'use strict';
 import $log from 'hlog';
 import LoginIdController from '../loginId.controller';
@@ -14,8 +14,8 @@ import {
 } from '../../../grid/grid.controller';
 
 class loginIdProjectAccessController extends LoginIdController {
-    constructor(loginIdProjectAccessService, dataService, $state, loginIdDomain, $stateParams, $q, $scope, $location, $timeout) {
-        super('loginidprojectaccess', dataService, loginIdDomain, loginIdProjectAccessService, $state, $stateParams, $q, $scope, $timeout, $location);
+    constructor(loginIdProjectAccessService, dataService, $state, loginIdDomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService) {
+        super('loginidprojectaccess', dataService, loginIdDomain, loginIdProjectAccessService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.fromState = $stateParams.fromState;
@@ -33,6 +33,7 @@ class loginIdProjectAccessController extends LoginIdController {
         this.allBusinessUnitsData = [];
         this.globalConfigList = {};
         this.loadData();
+        this.setMenuItemAccess("ACtsProjAccess319");
         var self = this;
         this.loginIdProjectAccessGridCanEdit = !(self.domain.isScreenReadOnly);
         self.result = {};
@@ -160,8 +161,8 @@ class loginIdProjectAccessController extends LoginIdController {
             this.loginIdProjectAccessService.getLoginIdProjectAccess(params)
                 .then(data => {
                     if (data.message) {
-                        self.warningMessage = data.message;
-                        angular.element("#loginIdProjectAccessWarningModal").modal("show");
+                        let warningMessage = data.message;
+                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
                         if (data.projectAccessLoginIdList && data.projectAccessLoginIdList.length) {
                             this.loginIdProjectAccessGridData = data.projectAccessLoginIdList;
@@ -233,8 +234,8 @@ class loginIdProjectAccessController extends LoginIdController {
 
             if (isDuplicate) {
                 angular.element('#projectQuery').modal('hide');
-                this.warningMessage = this.vari[0].DUPLICATE_PROJECT_FOR_LOGIN;
-                angular.element('#loginIdProjectAccessWarningModal').modal('show');
+                let warningMessage = this.vari[0].DUPLICATE_PROJECT_FOR_LOGIN ? this.vari[0].DUPLICATE_PROJECT_FOR_LOGIN : 'DUPLICATE_PROJECT_FOR_LOGIN';
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 const newProjectAccess = {
                     project: data.project,
@@ -303,8 +304,7 @@ class loginIdProjectAccessController extends LoginIdController {
         this.loginIdProjectAccessService.getLoginIdProjectAccessAuditTrail(params).then(data => {
             let message = data.message;
             if (message) {
-                this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
-                angular.element('#warningModal').modal('show');
+                this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 if (data.gProjectIdRelAuditList) {
                     this.projectHistoryData = data.gProjectIdRelAuditList;
@@ -345,8 +345,7 @@ class loginIdProjectAccessController extends LoginIdController {
         this.loginIdProjectAccessService.getLoginIdProjectAccessAllBusinessUnits(params).then(data => {
             let message = data.message;
             if (message) {
-                this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
-                angular.element('#warningModal').modal('show');
+                this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 if (data.projectAccessBusinessUnitList) {
                     this.allBusinessUnitsData = data.projectAccessBusinessUnitList;

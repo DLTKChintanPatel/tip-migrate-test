@@ -397,6 +397,26 @@ class Enums {
         // Export License
         this.COUNTRY_CODE_EXPORT_REL_LIST_GRID_CONTAINER = "countryCodeExportRelListGridContainer";
         this.COUNTRY_CODE_EXPORT_REL_LIST_GRID_GENERIC_NAME = "countryCodeExportRelListGridGenericName";
+        this.LOGIN_ID_EXPORT_REL_LIST_GRID_CONTAINER = "loginIdExportRelListGridContainer";
+        this.LOGIN_ID_EXPORT_REL_LIST_GRID_GENERIC_NAME = "loginIdExportRelListGridGenericName";
+        this.PN_EXPORT_REL_LIST_GRID_CONTAINER = "pnExportRelListGridContainer";
+        this.PN_EXPORT_REL_LIST_GRID_GENERIC_NAME = "pnExportRelListGridGenericName";
+        this.LOWER_PN_EXPORT_REL_LIST_GRID_CONTAINER = "lowerPnExportRelListGridContainer";
+        this.LOWER_PN_EXPORT_REL_LIST_GRID_GENERIC_NAME = "lowerPnExportRelListGridGenericName";
+
+        //Message Dialog Box
+        this.MESSAGE_DIALOG_BOX = {
+            YES: "Yes",
+            NO: "No",
+            CANCEL: "CANCEL",
+            OK: "Ok",
+            YESNO: "YesNo",
+            YESNOCANCEL: "YesNoCancel"
+        };
+
+        //Ca Type List
+        this.CA_TYPE_LIST_GRID_CONTAINER = "caTypeListGridContainer";
+        this.CA_TYPE_LIST_GRID_GENERIC_NAME = "caTypeListGridGenericName";
 
         // Receiving Inspection
         this.RECEIVING_INSPECTION_LIST_GRID_CONTAINER = "receivingInspectionGridContainer";

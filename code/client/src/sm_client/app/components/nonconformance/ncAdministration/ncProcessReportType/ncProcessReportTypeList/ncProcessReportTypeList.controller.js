@@ -1,9 +1,9 @@
-// LINT_TAG BEC3DB6D940ADC5A0B22D60A5FDD883E1ED5F95BED5C85C890C537FCAA214E03
+// LINT_TAG AF6BF3DA8F55927DADB3162AA25F44E6C67A93A3CBF610455BDAFCAF5EC63F97
 'use strict';
 import $log from 'hlog';
 import ncProcessReportTypeController from '../ncProcessReportType.controller';
 import GridController from '../../../../grid/grid.controller';
-import { getGridInstance } from '../../../../grid/grid.controller';
+import { getGridInstance, gridDoubleClick } from '../../../../grid/grid.controller';
 
 class ncProcessReportTypeListController extends ncProcessReportTypeController {
     constructor(ncProcessReportTypeListService, dataService, $state, ncprocessreporttypedomain, $stateParams, $q, $scope, $timeout) {
@@ -78,7 +78,12 @@ class ncProcessReportTypeListController extends ncProcessReportTypeController {
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            self.navToGeneralTab(); 
+            if (gridDoubleClick(e)) {
+                self.navToGeneralTab(); 
+            } else {
+                self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(e.data);
+                self.domain.currentSelectedRecord = e.data;
+            }
         };
         return gridConfig;
     }

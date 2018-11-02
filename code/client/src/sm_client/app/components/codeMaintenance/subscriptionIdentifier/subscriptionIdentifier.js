@@ -1,4 +1,4 @@
-// LINT_TAG EFC7DF01AA08CA776A656CE15E7F5AB3C448113E365C16847BCAD69016184E93
+// LINT_TAG B56F235FF61F8FAE639431C7BF61D469526C045F23A80B57AEFCA1CF776A9627
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -13,7 +13,7 @@ import subscriptionIdentifierList from './subscriptionIdentifierList/subscriptio
 import subscriptionIdentifierFormView from './subscriptionIdentifierFormView/subscriptionIdentifierFormView';
 import subscriptionIdentifierService from './subscriptionIdentifier.svc';
 import subscriptionIdentifierDomain from './subscriptionIdentifier.domain';
-
+import messageDialogBox from '../../messageDialogBox/messageDialogBox';
 import 'angular-ui-sortable';
 
 let subscriptionIdentifier = angular.module('subscriptionIdentifier', [
@@ -21,7 +21,8 @@ let subscriptionIdentifier = angular.module('subscriptionIdentifier', [
         'ui.bootstrap',
         subscriptionIdentifierQuery.name,
         subscriptionIdentifierList.name,
-        subscriptionIdentifierFormView.name
+        subscriptionIdentifierFormView.name,
+        messageDialogBox.name
     ])
     .config(($stateProvider, $urlRouterProvider) => {
         $urlRouterProvider.otherwise('/');

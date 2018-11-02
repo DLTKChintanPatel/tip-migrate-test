@@ -1,9 +1,9 @@
-// LINT_TAG 7667B7F5B8F63E832681ED69FA6544B7EDB36E8C70157C4D88AA24CD1C26A22
+// LINT_TAG FF6DC6BE66B38B04368D457B41AC06B247E37976F9C31AEDE08DA03E0B9C1580
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionCodeController from '../correctiveActionCode.controller'
 import GridController from '../../../grid/grid.controller';
-import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig } from '../../../grid/grid.controller';
+import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig, gridDoubleClick } from '../../../grid/grid.controller';
 
 class CorrectiveActionCodeListController extends CorrectiveActionCodeController {
     constructor(correctiveActionCodeListService, dataService, $state, correctiveactioncodedomain, $stateParams, $q, $scope, $location, $timeout, correctiveactioncodeservice) {
@@ -71,7 +71,12 @@ class CorrectiveActionCodeListController extends CorrectiveActionCodeController 
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            self.navToFormViewTab(); 
+            if (gridDoubleClick(e)) {
+                self.navToFormViewTab(); 
+            } else {
+                self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(e.data);
+                self.domain.currentSelectedRecord = e.data;
+            }
         };
         return gridConfig;
     }

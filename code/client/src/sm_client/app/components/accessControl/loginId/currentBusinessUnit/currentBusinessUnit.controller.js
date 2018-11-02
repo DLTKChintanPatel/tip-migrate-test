@@ -1,4 +1,4 @@
-// LINT_TAG 85AF62930D85A1DD51F0FF25A502489298C99A9E010B5974136FA8600B646784
+// LINT_TAG 6E78643A331E6490488B6D5045CE84E793B57934DFD70758712117303322CE32
 'use strict';
 import $log from 'hlog';
 import LoginIdController from '../loginId.controller';
@@ -11,8 +11,8 @@ import { openPersonnelTitleFindForm } from '../../../common/personnelTitleFindFo
 import { openCustomerFindForm } from '../../../common/customerFindForm/customerFindForm.controller';
 
 class CurrentBusinessUnitController extends LoginIdController {
-    constructor(currentBusinessUnitService, dataService, $state, loginIdDomain, $stateParams, $q, $scope, $location, $timeout) {
-        super('currentBusinessUnit', dataService, loginIdDomain, currentBusinessUnitService, $state, $stateParams, $q, $scope, $timeout, $location);
+    constructor(currentBusinessUnitService, dataService, $state, loginIdDomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService) {
+        super('currentBusinessUnit', dataService, loginIdDomain, currentBusinessUnitService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.location =  $location;
         this.fromState = $stateParams.fromState;
@@ -20,6 +20,11 @@ class CurrentBusinessUnitController extends LoginIdController {
         this.parentScope = $scope.$parent.$parent.vm;
         this.dataService = dataService;
         var self = this;
+
+        this.setMenuItemAccess("ACtsAccessControlPrivileges319");
+        if(this.userData.menuAccessMap.ACtsAccessControlPrivileges319.accessType == "E" && this.domain.acPwAdmin && this.domain.acPwAdmin.alwFullOrLimitedLoginEdit == 0){
+            this.domain.isScreenReadOnly = true;
+        }
 
         $scope.$on('CANCEL_EDIT_MODE', function(event,arg){
             if (!self.domain.currentSelectedLoginIdDetail.loginid || self.domain.currentSelectedLoginIdRecord.loginid != self.domain.currentSelectedLoginIdDetail.loginid) {
@@ -65,9 +70,9 @@ class CurrentBusinessUnitController extends LoginIdController {
             angular.element("#currentBusinessUnitAuditTrailModal").modal("show");
             this.currentBusinessUnitService.getCurrentBusinessUnitAuditTrail(params).then(data => {
                 if(data.message) {
-                    self.warningMessage = data.message;
+                    let warningMessage = data.message;
                     angular.element("#currentBusinessUnitAuditTrailModal").modal("hide");
-                    angular.element("#currentBusinessUnitWarningModal").modal("show");
+                    self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     self.currentBusinessUnitAuditTrailListGridConfig = self.getCurrentBusinessUnitAuditTrailGridConfig(self);
                     if(data.acIdsBumAuditList) {
@@ -149,9 +154,9 @@ class CurrentBusinessUnitController extends LoginIdController {
         angular.element('#allBusinessUnitModal').modal('show');
         this.currentBusinessUnitService.getAllBusinessUnits(params).then(data => {
             if(data.message) {
-                self.warningMessage = self.vari[0][data.message] ? self.vari[0][data.message] : data.message;
-                angular.element('#currentBusinessUnitWarningModal').modal('show');
+                let warningMessage = self.vari[0][data.message] ? self.vari[0][data.message] : data.message;
                 angular.element('#allBusinessUnitModal').modal('hide');
+                self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 self.allBusinessUnitGridData = data.businessUnitList ? data.businessUnitList : [];
             }

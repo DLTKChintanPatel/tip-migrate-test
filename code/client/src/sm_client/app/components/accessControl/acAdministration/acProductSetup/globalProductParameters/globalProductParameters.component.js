@@ -1,4 +1,4 @@
-// LINT_TAG 5C041D8727FFFA09D3151EA835EF3A3033B93DBE5C02F49A5B0682851D3F36DB
+// LINT_TAG 904A30C5E9EEA5D7FDD00AF5A626AC6FCBAB13583687628342DEE72124EDAB30
 'use strict';
 import template from './globalProductParameters.html!text';
 import controller from './globalProductParametersState.controller';

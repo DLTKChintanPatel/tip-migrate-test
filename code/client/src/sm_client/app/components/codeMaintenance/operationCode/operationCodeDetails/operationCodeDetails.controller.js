@@ -1,4 +1,4 @@
-// LINT_TAG 98FBB45BA795B3CBD7FCD02B044A076FA8B536EE22D1CA787E56AE56EC941A84
+// LINT_TAG 49C6BBCC7B9736B9E1B283E16C8D57ABD654BDB97DCED01B53A7599A0E201E5A
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -237,6 +237,9 @@ class OperationCodeDetailsController extends OperationCodeController {
         if ( this.operationRecord && this.operationRecord.operationCode ) {
             if ( ( this.operationRecord.launchExternalType == "I" || this.operationRecord.launchExternalType == "S" ) && this.operationRecord.opControlInspection != "T" ) {
                 this.warningMessage = this.vari[0].OPERATION_CODE_OPERATION_TYPE_NOT_SET_TO_INSPECTION_MUST_HAVE_AN_OPERATION_METHOD;
+                angular.element( "#operationCodeDetailsWarningModal" ).modal( "show" );
+            } else if (this.operationRecord.opControlInspection === 'T' && !(this.operationRecord.launchExternalType == "I" || this.operationRecord.launchExternalType == "S")) {
+                this.warningMessage = this.vari[0].OPERATION_CODE_WITH_OPERATION_CONTROL_SET_TO_INSPECTION_MUST_HAVE_DEFAULT_OPERATION_METHOD_I_OR_S;
                 angular.element( "#operationCodeDetailsWarningModal" ).modal( "show" );
             } else {
                 if ( this.isDataModified ) {

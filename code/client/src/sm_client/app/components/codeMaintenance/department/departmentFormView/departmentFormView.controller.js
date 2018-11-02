@@ -1,11 +1,11 @@
-// LINT_TAG ECD60FBC438F97D544ED704DCF1A560A30A4ACBD2AC012920EF1BD3B13A21E8D
+// LINT_TAG 9A51D0557B9A3727ED0B198350B53F6A64E039511A553C2324E41B6B08B08F87
 'use strict';
 import $log from 'hlog';
 import DepartmentController from '../department.controller'
 
 class DepartmentFormViewController extends DepartmentController {
-    constructor(departmentFormViewService, dataService, $state, departmentDomain, $stateParams, $q, $scope, $location, $timeout, departmentService) {
-        super("departmentformview",departmentFormViewService, dataService, $state, departmentDomain, $stateParams, $q, $scope)
+    constructor(departmentFormViewService, dataService, $state, departmentDomain, $stateParams, $q, $scope, $location, $timeout, departmentService, messageDialogBoxService) {
+        super("departmentformview",departmentFormViewService, dataService, $state, departmentDomain, $stateParams, $q, $scope, messageDialogBoxService)
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -66,12 +66,12 @@ class DepartmentFormViewController extends DepartmentController {
 
     validationCheck(){
         if( !this.record.deptNumber ) {
-            this.warningMessage = this.vari[0].ENTER_DEPARTMENT_NUMBER;
-            angular.element('#warningDepartmentForm').modal('show');
+            let warningMessage = this.vari[0].ENTER_DEPARTMENT_NUMBER;
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             return true
         } else if( !this.record.deptCode ) {
-            this.warningMessage = this.vari[0].ENTER_DEPARTMENT_CODE;
-            angular.element('#warningDepartmentForm').modal('show');
+            let warningMessage = this.vari[0].ENTER_DEPARTMENT_CODE;
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             return true
         }
         return false;
@@ -102,8 +102,8 @@ class DepartmentFormViewController extends DepartmentController {
         this.departmentFormViewService.saveOrUpdateRecord(params).then(data => {
             if(data.message){
                 let message = data.message;
-                this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
-                angular.element('#warningDepartmentForm').modal('show');
+                let warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else if (data.departmentRecord){
                 if(!params.isNew) {
                     let departmentRecord = angular.copy(data.departmentRecord);
@@ -127,6 +127,31 @@ class DepartmentFormViewController extends DepartmentController {
                 this.clearDomainFlags();
             }
         })
+    }
+
+    cleanup(eventType, event) {
+        $log.info("cleanup eventType =" + eventType);
+        var doLogout = true;
+        switch (eventType) {
+            case "stateChange":
+                super.cleanup();
+                $log.info("goingtostate=", super.getGoingToState());
+                if (this.checkNavigationValidity()) {
+                    event.preventDefault();
+                }
+                doLogout = false;
+
+                break;
+            case "tip:download":
+                doLogout = false;
+                break;
+            case "unloadHandler":
+            case "tip:logout":
+                $log.info("unloadHandler");
+                doLogout = false;
+                break;
+        }
+        return doLogout;
     }
 }
 

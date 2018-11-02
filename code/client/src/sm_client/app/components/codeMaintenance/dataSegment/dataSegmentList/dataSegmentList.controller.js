@@ -1,9 +1,9 @@
-// LINT_TAG A06DC044070624025FF235E0A3F9A031E8462F27A976F3663BF1FB6738931FB3
+// LINT_TAG 1FEDA20B7B5F1C002961FC8DE66B7DDDB1E5685D81A2F56A26B5720301A320BC
 'use strict';
 import $log from 'hlog';
 import DataSegmentController from './../dataSegment.controller';
 import GridController from './../../../grid/grid.controller';
-import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig } from './../../../grid/grid.controller';
+import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig, gridDoubleClick } from './../../../grid/grid.controller';
 
 class DataSegmentListController extends DataSegmentController {
     constructor(dataSegmentListService, dataService, $state, datasegmentdomain, $stateParams, $q, $scope, $location, $timeout, datasegmentservice) {
@@ -107,9 +107,12 @@ class DataSegmentListController extends DataSegmentController {
         }
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
-            this.domain.currentSelectedDataSegment = e.data
-            this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
-            this.$state.go("app.datasegment.datasegmentdetail");
+            if (gridDoubleClick(e)) {
+                this.$state.go("app.datasegment.datasegmentdetail");
+            } else {
+                this.domain.currentSelectedDataSegment = e.data
+                this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
+            }
         }
         gridConfig.stateStoring = initGridStateStoring(self, self.dataSegmentListGridContainer, self.dataSegmentListGenericName);
         gridConfig.onToolbarPreparing = (e) => {

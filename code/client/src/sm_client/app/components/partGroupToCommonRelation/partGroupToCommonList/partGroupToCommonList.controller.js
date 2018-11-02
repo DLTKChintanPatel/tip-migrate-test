@@ -1,4 +1,4 @@
-// LINT_TAG 33415184BAE8F0988DD700C5971C4CBD046BD469C9B8566971A68A102F5DAAEC
+// LINT_TAG F0AE6E53BE082AC56A636C20A23972380CFF5BDC471D34DC6C36A725A5D6F3B
 'use strict';
 import $log from 'hlog';
 import PartGroupToCommonRelationController from '../partGroupToCommonRelation.controller';
@@ -119,9 +119,12 @@ class PartGroupToCommonListController extends PartGroupToCommonRelationControlle
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            this.domain.currentSelectedPartGroupRecord = e.data;
-            this.domain.currentRecordIndex = this.domain.currentPartGroupToCommonGridResults.indexOf( e.data );
-            this.$state.go( "app.partgrouptocommonrelation.partgrouptocommoncriteria" );
+            if (gridDoubleClick(e)) {
+                this.$state.go( "app.partgrouptocommonrelation.partgrouptocommoncriteria" );
+            } else {
+                this.domain.currentSelectedPartGroupRecord = e.data;
+                this.domain.currentRecordIndex = this.domain.currentPartGroupToCommonGridResults.indexOf( e.data );
+            }
         };
         return gridConfig;
     }

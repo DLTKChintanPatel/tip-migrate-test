@@ -1,4 +1,4 @@
-// LINT_TAG EBBCF356A94D4F0A9529DC8FD014E4BCAC97921C2E0474ED2514BF1375A62C4E
+// LINT_TAG CA85A031E6C5AD868DF9AC895FD05F998C1A44C4B4CC4C54B5645F2E5173CC8A
 'use strict';
 import template from './factoryCodeFormView.html!text';
 import controller from './factoryCodeFormView.controller';

@@ -1,9 +1,9 @@
-// LINT_TAG 244542B3F96CE7401E5710BB79D8933271601832C12865C99A1606CD767DACD
+// LINT_TAG 10CB11DDC12433D1E8CE4BE68E25E30B77DD5F8CC3488810BDECBE275983EA90
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
 import GridController from '../grid/grid.controller';
-import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '../grid/grid.controller';
+import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey, gridDoubleClick } from '../grid/grid.controller';
 import { openZoomMemoForm } from '../common/zoomMemoForm/zoomMemoForm.controller';
 
 class SupplierCategoryController extends ComponentController {
@@ -332,14 +332,18 @@ class SupplierCategoryController extends ComponentController {
             $log.info('list onSelectionChanged', e);
             var dataGrid = getGridInstance(this.historyGridContainer);
             this.historyGridData = [];
-            dataGrid.refresh();
-            if (this.categoryListGridData && e.selectedRowsData[0]) {
-                this.getSrCategoryData(e.selectedRowsData[0]);
-            }
         }
         gridConfig['onRowClick'] = (e) => {
             $log.info('list onRowClick', e);
-            angular.element('#genTab').trigger('click');
+            if (gridDoubleClick(e)) {
+                angular.element('#genTab').trigger('click');
+                var dataGrid = getGridInstance(this.historyGridContainer);
+                this.historyGridData = [];
+                dataGrid.refresh();
+                if (this.categoryListGridData && e.data) {
+                    this.getSrCategoryData(e.data);
+                }
+            }
         }
         gridConfig['onRowRemoving'] = (e) => {
             $log.info('list onRowRemoving', e);

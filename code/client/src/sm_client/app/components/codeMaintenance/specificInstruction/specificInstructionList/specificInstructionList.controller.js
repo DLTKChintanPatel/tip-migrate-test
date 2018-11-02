@@ -1,4 +1,4 @@
-// LINT_TAG CA8E45296F0EF3FACE63E90F9E460EE295FAA8FC33DCF1C517180F27B5DB7588
+// LINT_TAG D9838906DCD882216B0B2891669D164CEA049795B357B4EDCA136FE3666D651C
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -127,9 +127,12 @@ class SpecificInstructionListController extends SpecificInstructionController {
 
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
-            this.domain.currentSelectedSpecificInstructionRecord = e.data
-            this.domain.currentRecordIndex = this.domain.currentSpecificInstructionGridResults.indexOf(e.data);
-            this.$state.go("app.codemaintenance.specificinstruction.specificinstructiondetails");
+            if (gridDoubleClick(e)) {
+                this.$state.go("app.codemaintenance.specificinstruction.specificinstructiondetails");
+            } else {
+                this.domain.currentSelectedSpecificInstructionRecord = e.data
+                this.domain.currentRecordIndex = this.domain.currentSpecificInstructionGridResults.indexOf(e.data);
+            }
         }
 
         gridConfig.stateStoring = initGridStateStoring(self, self.specificInstructionListGridContainer, self.specificInstructionListGenericName);
