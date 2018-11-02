@@ -1,4 +1,4 @@
-// LINT_TAG 33FC266621B8335206FBA7E1A3D1A82613FBE0B472EF36B6B34D9201FBEE59F2
+// LINT_TAG C14DAB9A5BBBFE0F0E11A0A7D2F5CD25B5F41BFF3D28676DA88C2F33B5964BE1
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GOperation;
@@ -29,6 +29,7 @@ import org.hibernate.Session;
 import org.hibernate.Transaction;
 import org.hibernate.criterion.DetachedCriteria;
 import org.hibernate.criterion.Disjunction;
+import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Projection;
 import org.hibernate.criterion.Projections;
 import org.hibernate.criterion.Restrictions;
@@ -172,6 +173,7 @@ public class OperationDAO extends BaseDAO {
         if ( cnt > 0 ) {
             cr.add(appliesToOr);
         }
+        cr.addOrder(Order.asc("operationCode"));
 //
 //        if ("T".equals(request.getUseFactoryToOperation())) {
 //            DetachedCriteria detachedCr = DetachedCriteria.forClass(GFactoryOperationRel.class);
