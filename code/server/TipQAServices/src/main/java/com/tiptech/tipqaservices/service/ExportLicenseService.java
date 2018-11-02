@@ -1,4 +1,4 @@
-// LINT_TAG F39F936E94E44910C056CB561379D00EBB87F40F2F9A5B7BD6A53E10978CA236
+// LINT_TAG AE7C4E9FBF6B1ADF1FAEAAADEEC500FB67A80E3270863E17940A67E12CEE600B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -244,7 +244,7 @@ public class ExportLicenseService {
     public ExportLicenseListDTO getExportLicenseQueryResult(ExportLicenseQueryRequestDTO request ) {
         ExportLicenseListDTO response = new ExportLicenseListDTO();
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
-        List<AcExportLicense> licenseList = exportLicenseDAO.getExportLicenseQueryResult(businessUnitList, request.getExportLicense(), request.getExportLicenseDesc(), request.getExportAgency(), request.getExportDestCountry(), request.getExportDatePreparedFrom(), request.getExportDatePreparedTo(), request.getExportDateValidFrom(), request.getExportDateValidTo(), request.getExportType(), request.getPmddtcCode(), request.getIsLicenseDeleted());
+        List<AcExportLicense> licenseList = exportLicenseDAO.getExportLicenseQueryResult(businessUnitList, request.getExportLicense(), request.getExportLicenseDesc(), request.getExportAgency(), request.getExportDestCountry(), request.getExportDatePreparedFrom(), request.getExportDatePreparedTo(), request.getExportDateValidFrom(), request.getExportDateValidTo(), request.getExportType(), request.getPmddtcCode(), request.getRStatus());
         response.setExportLicenseList(licenseList);
         return response;
     }
