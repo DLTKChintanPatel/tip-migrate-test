@@ -1,4 +1,4 @@
-// LINT_TAG F77B05A76EE9FC9BAF8D44CD9810E61FEE7D07175CF14A852BA4184783EBA0FF
+// LINT_TAG 663B1AF10E1567FE19001F6CDFCA7232D9444D10D9CF6FD096D00FB0A4E9914E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -11,11 +11,13 @@ import com.tiptech.tipqadatamodel.domain.CaType;
 import com.tiptech.tipqadatamodel.domain.CaTypeCaCdRel;
 import com.tiptech.tipqadatamodel.domain.CaTypeCategoryCdRel;
 import com.tiptech.tipqadatamodel.domain.CaTypeCcCdRel;
+import com.tiptech.tipqadatamodel.domain.CaTypeDefectLocationRel;
 import com.tiptech.tipqadatamodel.dto.CaTypeCategoryCdRelDTO;
 import com.tiptech.tipqadatamodel.domain.CaTypeHist;
 import com.tiptech.tipqadatamodel.dto.CaTypeApprGroupRelDTO;
 import com.tiptech.tipqadatamodel.dto.CaTypeCauseCdRelDTO;
 import com.tiptech.tipqadatamodel.dto.CaTypeCorrectCdRelDTO;
+import com.tiptech.tipqadatamodel.dto.CaTypeDefectLocRelDTO;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import java.util.ArrayList;
 import java.util.Date;
@@ -362,7 +364,7 @@ public class CaTypeDAO {
         sql.append(" CA_TYPE_CC_CD_REL.ORIG_BUSINESS_UNIT, ");
         sql.append(" CA_TYPE_CC_CD_REL.CA_TYPE_CATEGORY_CD_REL_PK ");
         sql.append(" FROM CA_TYPE_CC_CD_REL CA_TYPE_CC_CD_REL, G_CAUSE_CODE G_CAUSE_CODE ");
-        sql.append(" WHERE CA_TYPE_CATEGORY_CD_REL.BUSINESS_UNIT IN (:businessUnits) ");
+        sql.append(" WHERE CA_TYPE_CC_CD_REL.BUSINESS_UNIT IN (:businessUnits) ");
         sql.append(" AND CA_TYPE_CC_CD_REL.CA_TYPE = (:caType) ");
         sql.append(" AND CA_TYPE_CC_CD_REL.CAUSE_CODE = GT_CATEGORY.CAUSE_CODE \n");
 
@@ -398,7 +400,7 @@ public class CaTypeDAO {
         sql.append(" CA_TYPE_CC_CD_REL.ORIG_BUSINESS_UNIT, ");
         sql.append(" CA_TYPE_CC_CD_REL.CA_TYPE_CATEGORY_CD_REL_PK ");
         sql.append(" FROM CA_TYPE_CC_CD_REL CA_TYPE_CC_CD_REL, G_CAUSE_CODE G_CAUSE_CODE ");
-        sql.append(" WHERE CA_TYPE_CATEGORY_CD_REL.BUSINESS_UNIT IN (:businessUnits) ");
+        sql.append(" WHERE CA_TYPE_CC_CD_REL.BUSINESS_UNIT IN (:businessUnits) ");
         sql.append(" AND CA_TYPE_CC_CD_REL.CA_TYPE = (:caType) ");
         sql.append(" AND CA_TYPE_CC_CD_REL.CAUSE_CODE = (:causeCode) ");
         sql.append(" AND CA_TYPE_CC_CD_REL.CAUSE_CODE = GT_CATEGORY.CAUSE_CODE \n");
@@ -464,12 +466,12 @@ public class CaTypeDAO {
         StringBuilder sql = new StringBuilder(512);
         sql.append("SELECT CA_TYPE_CA_CD_REL.CA_TYPE, ");
         sql.append(" CA_TYPE_CA_CD_REL.CORRECT_CODE, ");
-        sql.append(" G_CAv_CODE.CORRECT_LONG_DESC, ");
+        sql.append(" G_CA_CODE.CORRECT_LONG_DESC, ");
         sql.append(" CA_TYPE_CA_CD_REL.BUSINESS_UNIT, ");
         sql.append(" CA_TYPE_CA_CD_REL.ORIG_BUSINESS_UNIT, ");
         sql.append(" CA_TYPE_CA_CD_REL.CA_TYPE_CATEGORY_CD_REL_PK ");
         sql.append(" FROM CA_TYPE_CA_CD_REL CA_TYPE_CA_CD_REL, G_CA_CODE G_CA_CODE ");
-        sql.append(" WHERE CA_TYPE_CATEGORY_CD_REL.BUSINESS_UNIT IN (:businessUnits) ");
+        sql.append(" WHERE CA_TYPE_CA_CD_REL.BUSINESS_UNIT IN (:businessUnits) ");
         sql.append(" AND CA_TYPE_CA_CD_REL.CA_TYPE = (:caType) ");
         sql.append(" AND CA_TYPE_CA_CD_REL.CORRECT_CODE = G_CA_CODE.CORRECT_CODE \n");
 
@@ -500,12 +502,12 @@ public class CaTypeDAO {
         StringBuilder sql = new StringBuilder(512);
         sql.append("SELECT CA_TYPE_CA_CD_REL.CA_TYPE, ");
         sql.append(" CA_TYPE_CA_CD_REL.CORRECT_CODE, ");
-        sql.append(" G_CAv_CODE.CORRECT_LONG_DESC, ");
+        sql.append(" G_CA_CODE.CORRECT_LONG_DESC, ");
         sql.append(" CA_TYPE_CA_CD_REL.BUSINESS_UNIT, ");
         sql.append(" CA_TYPE_CA_CD_REL.ORIG_BUSINESS_UNIT, ");
         sql.append(" CA_TYPE_CA_CD_REL.CA_TYPE_CATEGORY_CD_REL_PK ");
         sql.append(" FROM CA_TYPE_CA_CD_REL CA_TYPE_CA_CD_REL, G_CA_CODE G_CA_CODE ");
-        sql.append(" WHERE CA_TYPE_CATEGORY_CD_REL.BUSINESS_UNIT IN (:businessUnits) ");
+        sql.append(" WHERE CA_TYPE_CA_CD_REL.BUSINESS_UNIT IN (:businessUnits) ");
         sql.append(" AND CA_TYPE_CA_CD_REL.CA_TYPE = (:caType) ");
         sql.append(" AND CA_TYPE_CA_CD_REL.CORRECT_CODE = (:correctCode) ");
         sql.append(" AND CA_TYPE_CA_CD_REL.CORRECT_CODE = G_CA_CODE.CORRECT_CODE \n");
@@ -562,6 +564,113 @@ public class CaTypeDAO {
 
         query.setParameter("caType", caType);
         query.setParameter("correctCode", correctCode);
+        query.setParameter("businessUnit", businessUnit);
+        query.executeUpdate();
+        return true;
+    }
+    
+    public List<CaTypeDefectLocRelDTO> getCaTypeDefectLocRelList(String caType, List<String> businessUnits){
+        StringBuilder sql = new StringBuilder(512);
+        sql.append("SELECT CA_TYPE_DEFECT_LOCATION_REL.CA_TYPE, ");
+        sql.append(" CA_TYPE_DEFECT_LOCATION_REL.DEFECT_LOCATION, ");
+        sql.append(" G_DEFECT_LOCATION.DEFECT_LOC_DESC, ");
+        sql.append(" CA_TYPE_DEFECT_LOCATION_REL.BUSINESS_UNIT, ");
+        sql.append(" CA_TYPE_DEFECT_LOCATION_REL.ORIG_BUSINESS_UNIT, ");
+        sql.append(" CA_TYPE_DEFECT_LOCATION_REL.CA_TYPE_DEFECT_LOC_REL_PK ");
+        sql.append(" FROM CA_TYPE_DEFECT_LOCATION_REL CA_TYPE_DEFECT_LOCATION_REL, G_DEFECT_LOCATION G_DEFECT_LOCATION ");
+        sql.append(" WHERE CA_TYPE_DEFECT_LOCATION_REL.BUSINESS_UNIT IN (:businessUnits) ");
+        sql.append(" AND CA_TYPE_DEFECT_LOCATION_REL.CA_TYPE = (:caType) ");
+        sql.append(" AND CA_TYPE_DEFECT_LOCATION_REL.DEFECT_LOCATION = G_DEFECT_LOCATION.DEFECT_LOCATION \n");
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+
+        query.setParameterList("businessUnits", businessUnits);
+        query.setParameter("caType", caType);
+
+        List<Object[]> queryResponse = query.list();
+        List<CaTypeDefectLocRelDTO> response = new ArrayList<>();
+        if(queryResponse != null && !queryResponse.isEmpty()) {
+            for(Object[] entry : queryResponse) {
+                CaTypeDefectLocRelDTO dto = new CaTypeDefectLocRelDTO();
+                dto.setCaType((String)entry[0]);
+                dto.setDefectLocation((String)entry[1]);
+                dto.setDefectLocDesc((String)entry[2]);
+                dto.setBusinessUnit((String)entry[3]);
+                dto.setOrigBusinessUnit((String)entry[4]);
+                dto.setCaTypeDefectLocRelPk(Long.parseLong(((Number)entry[5]).toString()));
+                response.add(dto);
+            }
+        }
+        return response;
+    }
+    
+    public CaTypeDefectLocRelDTO getCaTypeDefectLocRel(String caType, String defectLocation, List<String> businessUnits){
+        StringBuilder sql = new StringBuilder(512);
+        sql.append("SELECT CA_TYPE_DEFECT_LOCATION_REL.CA_TYPE, ");
+        sql.append(" CA_TYPE_DEFECT_LOCATION_REL.DEFECT_LOCATION, ");
+        sql.append(" G_DEFECT_LOCATION.DEFECT_LOC_DESC, ");
+        sql.append(" CA_TYPE_DEFECT_LOCATION_REL.BUSINESS_UNIT, ");
+        sql.append(" CA_TYPE_DEFECT_LOCATION_REL.ORIG_BUSINESS_UNIT, ");
+        sql.append(" CA_TYPE_DEFECT_LOCATION_REL.CA_TYPE_DEFECT_LOC_REL_PK ");
+        sql.append(" FROM CA_TYPE_DEFECT_LOCATION_REL CA_TYPE_DEFECT_LOCATION_REL, G_DEFECT_LOCATION G_DEFECT_LOCATION ");
+        sql.append(" WHERE CA_TYPE_DEFECT_LOCATION_REL.BUSINESS_UNIT IN (:businessUnits) ");
+        sql.append(" AND CA_TYPE_DEFECT_LOCATION_REL.CA_TYPE = (:caType) ");
+        sql.append(" AND CA_TYPE_DEFECT_LOCATION_REL.DEFECT_LOCATION = (:defectLocation) ");
+        sql.append(" AND CA_TYPE_DEFECT_LOCATION_REL.DEFECT_LOCATION = G_DEFECT_LOCATION.DEFECT_LOCATION \n");
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+
+        query.setParameterList("businessUnits", businessUnits);
+        query.setParameter("caType", caType);
+        query.setParameter("defectLocation", defectLocation);
+
+        Object[] queryResponse = (Object[]) query.uniqueResult();
+        if (queryResponse != null) {
+            CaTypeDefectLocRelDTO dto = new CaTypeDefectLocRelDTO();
+            dto.setCaType((String) queryResponse[0]);
+            dto.setDefectLocation((String) queryResponse[1]);
+            dto.setDefectLocDesc((String) queryResponse[2]);
+            dto.setBusinessUnit((String) queryResponse[3]);
+            dto.setOrigBusinessUnit((String) queryResponse[4]);
+            dto.setCaTypeDefectLocRelPk(Long.parseLong(((Number) queryResponse[5]).toString()));
+            return dto;
+        }
+        return null;
+    }
+    
+    public boolean verifyCaTypeDefectLocRelRecord(CaTypeDefectLocationRel caTypeCategoryCdRel) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria ca = session.createCriteria(CaTypeCcCdRel.class);
+        ca.add(Restrictions.eq("caTypeDefectLocRelPk", caTypeCategoryCdRel.getCaTypeDefectLocRelPk()));
+        List<CaTypeDefectLocationRel> items = (List<CaTypeDefectLocationRel>)ca.list();
+        return !items.isEmpty();
+    }
+    
+    public void updateSaveCaTypeDefectLocRelRecord(CaTypeDefectLocationRel caTypeDefectLocRel, boolean isNew) {
+        Session session = sessionFactory.getCurrentSession();
+        
+        if(isNew) {
+            session.save(caTypeDefectLocRel);
+        } else {
+            session.update(caTypeDefectLocRel);
+        }
+    }
+    
+    public Boolean deleteCaTypeDefectLocRelRecord(String caType, String defectLocation, String businessUnit) {
+        StringBuilder sb = new StringBuilder(2048);
+        sb.append("DELETE \n");
+        sb.append(" FROM CA_TYPE_DEFECT_LOCATION_REL CA_TYPE_DEFECT_LOCATION_REL \n");
+        sb.append(" WHERE CA_TYPE_DEFECT_LOCATION_REL.CA_TYPE = (:caType) \n");
+        sb.append(" AND CA_TYPE_DEFECT_LOCATION_REL.DEFECT_LOCATION = (:defectLocation) \n");
+        sb.append(" AND CA_TYPE_DEFECT_LOCATION_REL.BUSINESS_UNIT = (:businessUnit) \n");
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sb.toString());
+
+        query.setParameter("caType", caType);
+        query.setParameter("defectLocation", defectLocation);
         query.setParameter("businessUnit", businessUnit);
         query.executeUpdate();
         return true;

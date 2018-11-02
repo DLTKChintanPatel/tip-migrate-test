@@ -1,4 +1,4 @@
-// LINT_TAG E618E857D6D179D2BEAAA561CD1719F9F7D3F04E2B91D33F8EE94EBA35BB2C78
+// LINT_TAG 8D816286A8619A6B89ADE94AA2EDD23FFF6DE81A4989C85C9EC75561AC5CFBEB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -13,11 +13,13 @@ import com.tiptech.tipqadatamodel.domain.CaType;
 import com.tiptech.tipqadatamodel.domain.CaTypeCaCdRel;
 import com.tiptech.tipqadatamodel.domain.CaTypeCategoryCdRel;
 import com.tiptech.tipqadatamodel.domain.CaTypeCcCdRel;
+import com.tiptech.tipqadatamodel.domain.CaTypeDefectLocationRel;
 import com.tiptech.tipqadatamodel.dto.CaTypeCategoryCdRelDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.CaTypeApprGroupRelDTO;
 import com.tiptech.tipqadatamodel.dto.CaTypeCauseCdRelDTO;
 import com.tiptech.tipqadatamodel.dto.CaTypeCorrectCdRelDTO;
+import com.tiptech.tipqadatamodel.dto.CaTypeDefectLocRelDTO;
 import com.tiptech.tipqaservices.dto.CaTypeApprGroupRelListResponseDTO;
 import com.tiptech.tipqaservices.dto.CaTypeApprGroupRelRequestDTO;
 import com.tiptech.tipqaservices.dto.CaTypeApprGroupRelUpdateSaveRequestDTO;
@@ -34,6 +36,10 @@ import com.tiptech.tipqaservices.dto.CaTypeCorrectCdRelListResponseDTO;
 import com.tiptech.tipqaservices.dto.CaTypeCorrectCdRelRequestDTO;
 import com.tiptech.tipqaservices.dto.CaTypeCorrectCdRelUpdateSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.CaTypeCorrectCdRelUpdateSaveResponseDTO;
+import com.tiptech.tipqaservices.dto.CaTypeDefectLocRelListResponseDTO;
+import com.tiptech.tipqaservices.dto.CaTypeDefectLocRelRequestDTO;
+import com.tiptech.tipqaservices.dto.CaTypeDefectLocRelUpdateSaveRequestDTO;
+import com.tiptech.tipqaservices.dto.CaTypeDefectLocRelUpdateSaveResponseDTO;
 import com.tiptech.tipqaservices.dto.CaTypeListResponseDTO;
 import com.tiptech.tipqaservices.dto.CaTypeRequestDTO;
 import com.tiptech.tipqaservices.dto.CaTypeUpdateSaveRequestDTO;
@@ -309,6 +315,54 @@ public class CaTypeService {
             caTypeDAO.deleteCaTypeCorrectCdRelRecord(dto.getCaType(), dto.getCorrectCode(), dto.getBusinessUnit());
         } else {
             response.setMessage("CA_TYPE_CORRECT_CD_REL_NOT_FOUND");
+        }
+
+        return response;
+    }
+    
+    public CaTypeDefectLocRelListResponseDTO getCaTypeDefectLocRelList(CaTypeRequestDTO request) {
+        CaTypeDefectLocRelListResponseDTO response = new CaTypeDefectLocRelListResponseDTO();
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        List<CaTypeDefectLocRelDTO> caTypeDefectLocRelList = caTypeDAO.getCaTypeDefectLocRelList(request.getType(), businessUnitList);
+        response.setCaTypeDefectLocRelList(caTypeDefectLocRelList);
+        return response;
+    }
+    
+    public CaTypeDefectLocRelUpdateSaveResponseDTO updateSaveCaTypeDefectLocRelRecord(CaTypeDefectLocRelUpdateSaveRequestDTO request) {
+        CaTypeDefectLocRelUpdateSaveResponseDTO response = new CaTypeDefectLocRelUpdateSaveResponseDTO();
+        List<String> businessUnits = new ArrayList<>();
+        businessUnits.add(request.getBusinessUnit());
+        CaTypeDefectLocationRel newCaTypeDefectLocRelRecord = new CaTypeDefectLocationRel();
+        String[] excluded = {"businessUnit", "defectLocDesc"};
+        BeanUtils.copyProperties(request.getCaTypeDefectLocRelRecord(), newCaTypeDefectLocRelRecord, excluded);
+        if(request.isIsNew()) {
+            newCaTypeDefectLocRelRecord.setCaTypeDefectLocRelPk(0);
+            newCaTypeDefectLocRelRecord.setBusinessUnit(request.getBusinessUnit());
+            if(caTypeDAO.getCaTypeDefectLocRel(request.getCaTypeDefectLocRelRecord().getCaType(), request.getCaTypeDefectLocRelRecord().getDefectLocation(), businessUnits) != null) {
+                response.setMessage("DUPLICATE_CA_TYPE_TO_DEFECT_LOC_REL");
+                return response;
+            }
+        } else {
+            if(!caTypeDAO.verifyCaTypeDefectLocRelRecord(newCaTypeDefectLocRelRecord)) {
+                response.setMessage("CA_TYPE_DEFECT_LOC_REL_NOT_FOUND");
+                return response;
+            }
+        }
+        caTypeDAO.updateSaveCaTypeDefectLocRelRecord(newCaTypeDefectLocRelRecord, request.isIsNew());
+        CaTypeDefectLocRelDTO dto = caTypeDAO.getCaTypeDefectLocRel(request.getCaTypeDefectLocRelRecord().getCaType(), request.getCaTypeDefectLocRelRecord().getDefectLocation(), businessUnits);
+        response.setCaTypeDefectLocRelRecord(dto);
+        return response;
+    }
+
+    public BaseDTO deleteCaTypeDefectLocRelRecord(CaTypeDefectLocRelRequestDTO request) throws Exception {
+        BaseDTO response = new BaseDTO();
+        List<String> businessUnits = new ArrayList<>();
+        businessUnits.add(request.getBusinessUnit());
+        CaTypeDefectLocRelDTO dto = caTypeDAO.getCaTypeDefectLocRel(request.getCaType(), request.getDefectLocation(), businessUnits);
+        if (!isNull(dto)) {
+            caTypeDAO.deleteCaTypeDefectLocRelRecord(dto.getCaType(), dto.getDefectLocation(), dto.getBusinessUnit());
+        } else {
+            response.setMessage("CA_TYPE_DEFECT_LOC_REL_NOT_FOUND");
         }
 
         return response;
