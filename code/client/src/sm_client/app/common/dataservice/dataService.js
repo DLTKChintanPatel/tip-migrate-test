@@ -1,4 +1,4 @@
-// LINT_TAG C2E854452E164ABB66527345372BD5B2BFD4F502F5F1C2E528EA1CAA9BA50A9D
+// LINT_TAG CA2DE5D63D1343C8695BE4890873AF3C719ACC78B329F9CBC97C6E276A40849B
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1707,6 +1707,12 @@ class DataService {
         return this.doPut( 'ca/createLinkedCA', params );
     }
 
+    //Corrective Action -> Ca Type 
+    //As getCaTypeList is declared so Current is added to this method
+    getCaTypeCurrentList(params) {
+        return this.doPut('ca/getCaTypeList', params);
+    }
+
     validatePO ( params ) {
         return this.doPut( 'ca/validateAndGetPart', params );
     }
@@ -1961,10 +1967,6 @@ class DataService {
 
     processToNextNcStatus ( params ) {
         return this.doPut( 'nc/processToNextNcState', params );
-    }
-
-    createNcApproval ( params ) {
-        return this.doPut( 'nc/createOrUpdateApproval', params );
     }
 
     saveCaCoForNc ( params ) {
@@ -2373,6 +2375,18 @@ class DataService {
 
     getPurchasingDetail ( params ) {
         return this.doPut( 'SupplierManagement/getPurchasingDetail', params );
+    }
+
+    deletePO ( params ) {
+        return this.doPut( 'SupplierManagement/deletePO', params );
+    }
+
+    reactivatePO ( params ) {
+        return this.doPut( 'SupplierManagement/reactivatePO', params );
+    }
+
+    getPoAuditTrail(params) {
+        return this.doPut('getPoAuditTrail', params);
     }
 
     saveSmRecord ( params ) {
@@ -2819,6 +2833,10 @@ class DataService {
         return this.doPut( 'find/recordLock', params );
     }
 
+    findClauseCodeList ( params ) {
+        return this.doPut( 'find/getClauseCodes', params );
+    }
+
     //PwAdmins
     getIPPwAdmin () {
         return this.doPut( 'ip/pwAdmin' );
@@ -2851,6 +2869,12 @@ class DataService {
     getSnPwAdmin ( params ) {
         return this.doPut( 'sn/pwAdmin', params );
     }
+
+    getAcPwAdmin ( params ) {
+        return this.doPut( 'ac/pwAdmin', params );
+    }
+
+    //////////// End of PwAdmins
 
     getDmType ( params ) {
         return this.doPut( 'dm/dmType', params );
@@ -4381,6 +4405,14 @@ class DataService {
         return this.doPut('exportLicense/get', params);
     }
     
+    saveUpdateExportLicenseData (params){
+        return this.doPut('exportLicense/update', params);
+    }
+
+    getAllLowerLevelPartList (params){
+        return this.doPut('/tc/getSnBOMLower', params);
+    }
+    
     listLocationCodes(params) {
         return this.doPut('cm/getLocationCodeList', params);
     }
@@ -4397,6 +4429,9 @@ class DataService {
         return this.doPut('cm/locCodeBinRelUpdate', params);
     }
 
+    getExportLicenseAuditTrailData(params){
+        return this.doPut('exportLicense/auditTrailList', params);
+    }
     AmTypeToCommCritAuditList(params){
        return this.doPut('audit/AmTypeToCommCritAuditList', params); 
     }

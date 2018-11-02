@@ -1,11 +1,11 @@
-// LINT_TAG 54D54528B641744D8B2AA92A3AB649ADFAD38179DD1AAF030013219A7A9A3C01
+// LINT_TAG 3F784FC602638E8466F47077C60C6A2601544A7DD538C0224A939658795E1D0E
 'use strict';
 import $log from 'hlog';
 import RecordLockController from '../recordLock.controller'
 
 class RecordLockFormViewController extends RecordLockController {
-    constructor(recordLockFormViewService, dataService, $state, recordLockDomain, $stateParams, $q, $scope, $location, $timeout) {
-        super("recordLockFormView",recordLockFormViewService, dataService, $state, recordLockDomain, $stateParams, $q, $scope)
+    constructor(recordLockFormViewService, dataService, $state, recordLockDomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService) {
+        super("recordLockFormView",recordLockFormViewService, dataService, $state, recordLockDomain, $stateParams, $q, $scope, messageDialogBoxService)
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -53,8 +53,8 @@ class RecordLockFormViewController extends RecordLockController {
 
         this.recordLockFormViewService.saveOrUpdateRecordLock(params).then(data => {
             if(data.message){
-                this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                angular.element("#recordLockFormViewWarningModal").modal("show");
+                let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else if (data.recordLock){
                 let recordLock = data.recordLock;
                 recordLock.lockDateValue = this.dateToFrmtDateDetailed(recordLock.lockDate);
@@ -76,6 +76,41 @@ class RecordLockFormViewController extends RecordLockController {
                 this.clearDomainFlags();
             }
         })
+    }
+
+    checkGoingToStateToSaveModifiedData () {
+        let goingToState = super.getGoingToState();
+        if (goingToState == "app.codemaintenance.recordlock.recordlockformview") {
+            return false;
+        }
+        return true;
+    }
+
+    cleanup ( eventType, event ) {
+        $log.info( "cleanup eventType =" + eventType );
+        var doLogout = true;
+        switch ( eventType ) {
+            case "stateChange":
+                super.cleanup();
+                $log.info( "goingtostate=", super.getGoingToState() );
+                 if (this.domain.recordEdited && this.checkGoingToStateToSaveModifiedData()) {
+                    event.preventDefault();
+                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                }
+                doLogout = false;
+
+                break;
+            case "tip:download":
+                doLogout = false;
+                break;
+            case "unloadHandler":
+            case "tip:logout":
+                $log.info( "unloadHandler" );
+                doLogout = false;
+                break;
+        }
+        return doLogout;
     }
 }
 

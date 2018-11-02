@@ -1,4 +1,4 @@
-// LINT_TAG 4B7B76F25407EDBD5AD73A04012477978D23BFF57B5A7C7DA3EE14EF7F9C1C97
+// LINT_TAG 27E2D50F7D6FA9A70859073E8E1648BFF32D3C76E473EB0DC5C07099F927127C
 'use strict';
 import $log from 'hlog';
 import LoginIdController from '../loginId.controller';
@@ -12,8 +12,8 @@ import lodash from 'lodash';
 import { openSecurityGroupFindForm } from './../../../common/securityGroupFindForm/securityGroupFindForm.controller'
 
 class securityGroupListController extends LoginIdController {
-    constructor(loginIdSecurityGroupListService, dataService, $state, loginIdDomain, $stateParams, $q, $scope, $location, $timeout) {
-        super('loginidsecuritygrouplist', dataService, loginIdDomain, loginIdSecurityGroupListService, $state, $stateParams, $q, $scope, $timeout, $location);
+    constructor(loginIdSecurityGroupListService, dataService, $state, loginIdDomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService) {
+        super('loginidsecuritygrouplist', dataService, loginIdDomain, loginIdSecurityGroupListService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.fromState = $stateParams.fromState;
@@ -27,6 +27,7 @@ class securityGroupListController extends LoginIdController {
         this.unChangedSecurityGroupList = [];
         this.deletedSecurityGroups = [];
         this.securityGroupGridData = [];
+        this.setMenuItemAccess("ACtsSecurityGroups319");
         let self = this;
         self.securityGroupListGridCanEdit = !(self.domain.isScreenReadOnly);
         this.loadData();
@@ -69,6 +70,7 @@ class securityGroupListController extends LoginIdController {
             paginate: false
         })
     }
+    
 
     cancelChanges() {
         this.deletedSecurityGroups = [];
@@ -135,8 +137,8 @@ class securityGroupListController extends LoginIdController {
         this.securityGroupListService.saveLoginIdSecurityGroupList(params).then(data=>{
             let message = data.message;
             if (message) {
-                this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
-                angular.element('#warningModal').modal('show');
+                message = this.vari[0][message] ? this.vari[0][message] : message;
+                this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.domain.isEditMode = false;
                 this.deletedSecurityGroups = [];
@@ -257,8 +259,8 @@ class securityGroupListController extends LoginIdController {
 
             if (isDuplicate) {
                 let message = 'DUPLICATE_SECURITY_GROUP_EXISTS';
-                this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
-                angular.element('#warningModal').modal('show');
+                message = this.vari[0][message] ? this.vari[0][message] : message;
+                this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 const deletedIndex = this.deletedSecurityGroups.findIndex(group => group.securityGroup === selectedRows[0].securityGroup);
                 if (deletedIndex !== -1) {
@@ -305,8 +307,8 @@ class securityGroupListController extends LoginIdController {
         this.securityGroupListService.getAllBusinessUnitsData(params).then(data => {
             let message = data.message;
             if (message) {
-                this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
-                angular.element('#warningModal').modal('show');
+                message = this.vari[0][message] ? this.vari[0][message] : message;
+                this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 if (data.allBusinessUnitsData) {
                     this.allBusinessUnitsData = data.allBusinessUnitsData.map(row => {
@@ -341,8 +343,8 @@ class securityGroupListController extends LoginIdController {
         this.securityGroupListService.getAuditTrailData(params).then(data => {
             let message = data.message;
             if (message) {
-                this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
-                angular.element('#warningModal').modal('show');
+                message = this.vari[0][message] ? this.vari[0][message] : message;
+                this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 if (data.auditTrail) {
                     data.auditTrail = data.auditTrail.map(row => {

@@ -1,14 +1,15 @@
-// LINT_TAG 4F7EFAC48158E80FF845A66B01144618657A234E7BBDCE6121BE0B9CE6D1B2DE
+// LINT_TAG 4497E7F0D874FF5448C762C22F485DFF49BD95BB67DCC91011064FBE022C8E6
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
 
 class RecordLockController extends ComponentController {
-    constructor(name, recordLockService, dataService, $state, recordLockDomain, $stateParams, $q, $scope) {
+    constructor(name, recordLockService, dataService, $state, recordLockDomain, $stateParams, $q, $scope, messageDialogBoxService) {
         super(name, dataService, $state, $q, $scope);
         this.domain = recordLockDomain;
         this.Scope = $scope;
         this.dataService = dataService;
+        this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.dataService.getUser().getUserData();
         this.recordLockService = recordLockService;
         this.vari = this.dataService.returnLanguage();
@@ -75,8 +76,13 @@ class RecordLockController extends ComponentController {
     }
 
     openDeleteConfirmModal() {
-        this.warningMessage = this.vari[0]['DELETE_RECORD'];
-        angular.element("#recordLockWarningDeleteModal").modal('show');
+        let warningMessage = this.vari[0]['DELETE_RECORD'];
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            .then(response => {
+                if(response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.deleteSelectedRecord();
+                }
+            });
     }
 
     deleteSelectedRecord() {
@@ -88,8 +94,8 @@ class RecordLockController extends ComponentController {
 
         this.recordLockService.deleteRecordLock(params).then(data => {
             if (data.message) {
-                this.warningMessage = data.message;
-                angular.element("#recordLockWarningModal").modal('show');
+                let warningMessage = data.message;
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.removeFromGrid();
                 this.Scope.$broadcast('DELETE_DATA');
@@ -128,41 +134,6 @@ class RecordLockController extends ComponentController {
     recordIsEdited() {
         this.domain.recordEdited = true;
         this.domain.saveDataDisable = false;
-    }
-
-    checkGoingToStateToSaveModifiedData () {
-        let goingToState = super.getGoingToState();
-        if (goingToState == "app.codemaintenance.recordlock.recordlockformview") {
-            return false;
-        }
-        return true;
-    }
-
-    cleanup ( eventType, event ) {
-        $log.info( "cleanup eventType =" + eventType );
-        var doLogout = true;
-        switch ( eventType ) {
-            case "stateChange":
-                super.cleanup();
-                $log.info( "goingtostate=", super.getGoingToState() );
-                 if (this.domain.recordEdited && this.checkGoingToStateToSaveModifiedData()) {
-                    event.preventDefault();
-                    this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
-                    angular.element('#recordLockWarningModal').modal( 'show' );
-                }
-                doLogout = false;
-
-                break;
-            case "tip:download":
-                doLogout = false;
-                break;
-            case "unloadHandler":
-            case "tip:logout":
-                $log.info( "unloadHandler" );
-                doLogout = false;
-                break;
-        }
-        return doLogout;
     }
 }
 

@@ -1,8 +1,9 @@
+// LINT_TAG 6CABCA55B5EA06D3376D06A8DE6BAA01717BF31EDCAB4D50511A102FE1DCC0CC
 'use strict';
 import $log from 'hlog';
 import WorkCenterController from '../workCenter.controller'
 import GridController from './../../../grid/grid.controller';
-import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig } from './../../../grid/grid.controller';
+import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig, gridDoubleClick } from './../../../grid/grid.controller';
 
 class WorkCenterListController extends WorkCenterController {
     constructor(workCenterListService, dataService, $state, workcenterdomain, $stateParams, $q, $scope, $location, $timeout, workcenterservice) {
@@ -70,7 +71,12 @@ class WorkCenterListController extends WorkCenterController {
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            self.navToFormViewTab(); 
+            if (gridDoubleClick(e)) {
+                self.navToFormViewTab(); 
+            } else {
+                this.domain.currentSelectedRecord = e.data;
+                this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
+            }
         };
         return gridConfig;
     }

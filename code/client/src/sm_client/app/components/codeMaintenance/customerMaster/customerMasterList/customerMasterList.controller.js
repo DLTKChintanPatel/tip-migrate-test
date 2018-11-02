@@ -1,9 +1,9 @@
-// LINT_TAG 8AFE57EE45BA71E49E54437A401E2A1D88BE1DB0C5F4DCE43A784380F7980439
+// LINT_TAG ED8DB2E0027936813209FC41BF9D51DC5D4722D94873696202EF98B7F65564BD
 'use strict';
 import $log from 'hlog';
 import CustomerMasterController from '../customerMaster.controller'
 import GridController from './../../../grid/grid.controller';
-import { getGridInstance } from './../../../grid/grid.controller';
+import { getGridInstance, gridDoubleClick } from './../../../grid/grid.controller';
 
 class CustomerMasterListController extends CustomerMasterController {
     constructor(customerMasterListService, dataService, $state, customermasterdomain, $stateParams, $q, $scope, $location, $timeout, customermasterservice) {
@@ -92,9 +92,13 @@ class CustomerMasterListController extends CustomerMasterController {
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            if(e.data){
+            if (gridDoubleClick(e)) {
+                if(e.data){
+                    self.loadCustomerSiteData(true);
+                }
+            } else {
                 self.domain.currentSelectedRecord = e.data;
-                self.loadCustomerSiteData(true);
+                this.domain.currentRecordIndex = this.domain.customerListGridData.indexOf(e.data);
             }
         };
         return gridConfig;

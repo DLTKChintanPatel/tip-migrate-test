@@ -1,4 +1,4 @@
-// LINT_TAG 3A658671109BB8F1F7B659D79F65B6022B762ADFB902184A2BF54B46A352D531
+// LINT_TAG 2BFE7B64B6A83B19C17D543789850F953DFD9BEE3463E24FC77284ED26BB7B2A
 'use strict';
 import $log from 'hlog';
 import OperationToCommonRelationController from '../operationToCommonRelation.controller';
@@ -119,9 +119,12 @@ class OperationToCommonListController extends OperationToCommonRelationControlle
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            this.domain.currentSelectedOperationRecord = e.data;
-            this.domain.currentRecordIndex = this.domain.currentOperationToCommonGridResults.indexOf( e.data );
-            this.$state.go( "app.operationtocommonrelation.operationtocommoncriteria" );
+            if (gridDoubleClick(e)) {
+                this.$state.go( "app.operationtocommonrelation.operationtocommoncriteria" );
+            } else {
+                this.domain.currentSelectedOperationRecord = e.data;
+                this.domain.currentRecordIndex = this.domain.currentOperationToCommonGridResults.indexOf( e.data );
+            }
         };
         return gridConfig;
     }

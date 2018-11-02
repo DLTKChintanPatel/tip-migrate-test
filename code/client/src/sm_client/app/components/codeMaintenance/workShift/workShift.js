@@ -1,4 +1,4 @@
-// LINT_TAG 25BA935D77E02ACA368A92AEF2C1140CDFFBB63FABA5C09197375DDE93C4F351
+// LINT_TAG C36156EBCCEB94DEF1FAE6ADB1ED0B3AC54DD8D69888CB653464BA960BC9DE2A
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -13,7 +13,7 @@ import workShiftList from './workShiftList/workShiftList';
 import workShiftFormView from './workShiftFormView/workShiftFormView';
 import workShiftService from './workShift.svc';
 import workShiftDomain from './workShift.domain';
-
+import messageDialogBox from '../../messageDialogBox/messageDialogBox';
 import 'angular-ui-sortable';
 
 let workShift = angular.module('workShift', [
@@ -21,7 +21,8 @@ let workShift = angular.module('workShift', [
     'ui.bootstrap',
     workShiftQuery.name,
     workShiftList.name,
-    workShiftFormView.name
+    workShiftFormView.name,
+    messageDialogBox.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

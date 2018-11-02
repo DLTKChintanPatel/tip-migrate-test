@@ -1,9 +1,9 @@
-// LINT_TAG 3111B17E43BE827FBD06C84C6F8F117D979E25487A3009DD027A542683217692
+// LINT_TAG 7912396B71F8E04DCDC50542919D1FFB369B28C8189FC60C814AF3A5ACC0AE84
 'use strict';
 import $log from 'hlog';
 import contractToProgramRelationController from '../contractToProgramRelation.controller';
 import GridController from '../../../../../grid/grid.controller';
-import { getGridInstance } from '../../../../../grid/grid.controller';
+import { getGridInstance, gridDoubleClick } from '../../../../../grid/grid.controller';
 
 class contractToProgramRelationListController extends contractToProgramRelationController {
     constructor(contractToProgramRelationListService, dataService, $state, contracttoprogramrelationdomain, $stateParams, $q, $scope, $timeout) {
@@ -85,7 +85,12 @@ class contractToProgramRelationListController extends contractToProgramRelationC
         };
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
-            self.getContractData(self.domain.selectedContract, true);
+            if (gridDoubleClick(e)) {
+                self.getContractData(self.domain.selectedContract, true);
+            } else {
+                self.domain.selectedContractIndex = self.domain.contractList.indexOf(e.data);
+                self.domain.selectedContract = e.data;
+            }
         };
         return gridConfig;
     }

@@ -1,12 +1,12 @@
-// LINT_TAG 75A1ED7413EB5CC5184FCF32703AEDBC9281CEB8150719F9068FE71B94A4CC0D
+// LINT_TAG C9809EE713265D5FE9FFD83137628D23F5B1BBCF20EEC1522CC878EB1E8C3124
 'use strict';
 import $log from 'hlog';
 import moment from 'moment';
 import RecordLockController from '../recordLock.controller'
 
 class RecordLockQueryController extends RecordLockController {
-    constructor(recordLockQueryService, dataService, $state, recordLockDomain, $stateParams, $q, $scope, $location, $timeout) {
-        super("recordLockQuery", recordLockQueryService, dataService, $state, recordLockDomain, $stateParams, $q, $scope)
+    constructor(recordLockQueryService, dataService, $state, recordLockDomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService) {
+        super("recordLockQuery", recordLockQueryService, dataService, $state, recordLockDomain, $stateParams, $q, $scope, messageDialogBoxService)
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -51,8 +51,7 @@ class RecordLockQueryController extends RecordLockController {
         this.recordLockQueryService.getRecordLockQueryResult( params ).then( data => {
                 $log.info( 'recordLockList: ', data );
                 if ( data.message ) {
-                    this.scope.$emit("SET_WARNING_MESS",data.message);
-                    angular.element('#warningMess').modal('show');
+                    this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     let modifiedData = data.recordLockList.map(row => {
                         row.lockDateValue = this.dateToFrmtDateDetailed(row.lockDate);
@@ -71,8 +70,8 @@ class RecordLockQueryController extends RecordLockController {
     dateChanged(dateField) {
         if(this.domain.queryData.lockDateFrom  && this.domain.queryData.lockDateTo && this.domain.queryData.lockDateFrom  > this.domain.queryData.lockDateTo) {
             this.domain.queryData[dateField] = null;
-            this.warningMessage = this.vari[0].FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE ? this.vari[0].FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE : "FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE";
-            angular.element("#recordLockQueryWarningModal").modal("show");
+            let warningMessage = this.vari[0].FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE ? this.vari[0].FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE : "FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE";
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
         }
     }
 

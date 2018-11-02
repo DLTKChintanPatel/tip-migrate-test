@@ -1,9 +1,9 @@
-// LINT_TAG 1F10068ADBE04CB7B84C4813F6CAE61185E39F2D60C2C1B4CB0F940A53DC6C66
+// LINT_TAG CEE45FF5FD3494281F0D4B4819045D370178BC26B4DE7521B8EF4228AE16A35D
 'use strict';
 import $log from 'hlog';
 import projectToProgramRelationController from '../projectToProgramRelation.controller';
 import GridController from '../../../../../grid/grid.controller';
-import { getGridInstance } from '../../../../../grid/grid.controller';
+import { getGridInstance, gridDoubleClick } from '../../../../../grid/grid.controller';
 
 class projectToProgramRelationListController extends projectToProgramRelationController {
     constructor(projectToProgramRelationListService, dataService, $state, projecttoprogramrelationdomain, $stateParams, $q, $scope, $timeout) {
@@ -85,7 +85,12 @@ class projectToProgramRelationListController extends projectToProgramRelationCon
         };
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
-            self.getProjectData(self.domain.selectedProject, true);
+            if (gridDoubleClick(e)) {
+                self.getProjectData(self.domain.selectedProject, true);
+            } else {
+                self.domain.selectedProjectIndex = self.domain.projectList.indexOf(e.data);
+                self.domain.selectedProject = e.data;
+            }
         };
         return gridConfig;
     }

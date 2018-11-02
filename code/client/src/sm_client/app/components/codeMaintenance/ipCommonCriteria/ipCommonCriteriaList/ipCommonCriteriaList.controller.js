@@ -1,9 +1,9 @@
-// LINT_TAG 5B0E15C2688E3FA5732B0CFD74D2612AEE1DA359F37B0A691267D7FEA09EA8D0
+// LINT_TAG 21E52733BF6A8A3C2974881E1C2379B56D698ECAED51D2BAD4E0419E6F56670E
 'use strict';
 import $log from 'hlog';
 import IpCommonCriteriaController from '../ipCommonCriteria.controller';
 import GridController from '../../../grid/grid.controller';
-import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig, gridScrollToRow } from '../../../grid/grid.controller';
+import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig, gridScrollToRow, gridDoubleClick } from '../../../grid/grid.controller';
 
 class IpCommonCriteriaListController extends IpCommonCriteriaController {
     constructor ( ipCommonCriteriaService, dataService, ipcommoncriteriadomain, $state, $stateParams, $q, $scope, $location, $timeout ) {
@@ -169,31 +169,13 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
             // this.domain.clear();
         };
         gridConfig.onRowClick = ( e ) => {
-            // standard gridDoubleClick doesn't work, as we need both single & double click.
-            // the only difference is whether or not we navigate to the new page
-            // if ( this.clickTimer && this.lastRowCLickedId === e.rowIndex ) {
-            //     clearTimeout( this.clickTimer );
-            //     this.clickTimer = null;
-            //     this.lastRowCLickedId = e.rowIndex;
-            //     // console.log('double');
-            //     this.listGridSelect( e, true );
-            // } else {
-            //     this.clickTimer = setTimeout( function () {
-            //         // console.log('single');
-            //         this.listGridSelect( e, false );
-            //     }, 350 );
-            // }
-            // this.lastRowCLickedId = e.rowIndex;
-            // $log.info('onRowClick', e);
-            // if ( gridDoubleClick(e) ) {
-            //     $log.info('gridDoubleClick', e);
-            //     this.listGridSelect(e, true);
-            // } else {
-            //     this.listGridSelect(e, false);
-            // }
-            this.ipcommoncriteriadomain.currentCritRecordIndex = this.ipcommoncriteriadomain.currentGridResults.indexOf( e.data );
-            this.ipcommoncriteriadomain.selectedListRow = this.ipcommoncriteriadomain.currentGridResults[this.ipcommoncriteriadomain.currentCritRecordIndex];
-            this.changeSelectedRow();
+            if (gridDoubleClick(e)) {
+                this.$state.go('app.ipcommoncriteria.ipcommoncriteriadetail');
+            } else {
+                this.ipcommoncriteriadomain.currentCritRecordIndex = this.ipcommoncriteriadomain.currentGridResults.indexOf( e.data );
+                this.ipcommoncriteriadomain.selectedListRow = this.ipcommoncriteriadomain.currentGridResults[this.ipcommoncriteriadomain.currentCritRecordIndex];
+                this.changeSelectedRow();
+            }
         };
         gridConfig.onRowRemoving = ( e ) => {
             $log.info( 'onRowRemoving', e );

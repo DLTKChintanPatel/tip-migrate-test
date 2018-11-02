@@ -1,9 +1,9 @@
-// LINT_TAG 83BF2C34168AD6D3F3FACE30540D8B30765E3BB5D072CA949AF34191BC294057
+// LINT_TAG 235DE9BA26177AEE0D53F48084B225F70D02322719C7296F439C36F866727CAB
 'use strict';
 import $log from 'hlog';
 import ApprovalGroupController from './../approvalGroup.controller';
 import GridController from './../../../grid/grid.controller';
-import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig } from './../../../grid/grid.controller';
+import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig, gridDoubleClick } from './../../../grid/grid.controller';
 
 class ApprovalGroupListController extends ApprovalGroupController {
     constructor(approvalGroupListService, dataService, $state, approvalgroupdomain, $stateParams, $q, $scope, $location, $timeout, approvalgroupservice) {
@@ -106,9 +106,12 @@ class ApprovalGroupListController extends ApprovalGroupController {
         }
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
-            this.domain.currentSelectedRecord = e.data
-            this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
-            this.$state.go("app.approvalgroup.approvalgroupformview.ncloginidrelation");
+            if (gridDoubleClick(e)) {
+                this.$state.go("app.approvalgroup.approvalgroupformview.ncloginidrelation");
+            } else {
+                this.domain.currentSelectedRecord = e.data
+                this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
+            }
         }
         gridConfig.stateStoring = initGridStateStoring(self, self.approvalGroupListGridContainer, self.approvalGroupListGenericName);
         gridConfig.onToolbarPreparing = (e) => {

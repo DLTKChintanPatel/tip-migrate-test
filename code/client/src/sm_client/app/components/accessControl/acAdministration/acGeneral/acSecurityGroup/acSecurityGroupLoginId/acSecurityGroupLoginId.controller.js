@@ -1,4 +1,4 @@
-// LINT_TAG 778E9E6A27AB1FF9193D4AA928DC5836B304923DD23564E972F66990EBFA9B0A
+// LINT_TAG 5BFBC4967E6739F971349396B49EAC7D2760DD40E50DE0E40CA1B22E77E11655
 'use strict';
 import $log from 'hlog';
 import acSecurityGroupController from '../acSecurityGroup.controller';
@@ -6,8 +6,8 @@ import GridController from '../../../../../grid/grid.controller';
 import { getGridInstance } from '../../../../../grid/grid.controller';
 
 class acSecurityGroupLoginIdController extends acSecurityGroupController {
-    constructor(acSecurityGroupLoginIdService, dataService, $state, acsecuritygroupdomain, $stateParams, $q, $scope, $timeout, $compile) {
-        super('acSecurityGroupLoginId', dataService, acsecuritygroupdomain, acSecurityGroupLoginIdService, $state, $stateParams, $q, $scope, $timeout);
+    constructor(acSecurityGroupLoginIdService, dataService, $state, acsecuritygroupdomain, $stateParams, $q, $scope, $timeout, $compile, messageDialogBoxService) {
+        super('acSecurityGroupLoginId', dataService, acsecuritygroupdomain, acSecurityGroupLoginIdService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.dataService = dataService;
         this.scope = $scope;
         this.$compile = $compile;
@@ -49,8 +49,8 @@ class acSecurityGroupLoginIdController extends acSecurityGroupController {
             .then(data => {
                 $log.info('getSecGrpToLoginIdList: ', data);
                 if (data.data.message) {
-                    self.scope.$emit("SET_WARNING_MESS", data.data.message);
-                    angular.element('#warningMess').modal('show');
+                    let warningMessage = data.data.message;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
                 else {
                     if (data.data.loginIdList) {

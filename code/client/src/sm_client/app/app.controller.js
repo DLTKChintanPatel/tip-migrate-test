@@ -473,7 +473,7 @@ class AppController extends ComponentController {
             this.dataService.getBUList({ "loginId": this.dataService.getUser().getUserData().loginId }).then(result => {
                 let resultData = [];
                 console.log("Mbu Cbu List ", result);
-                if (result.data.masterBUList && result.data.masterBUList.length > 1) {
+                if (result.data.masterBUList && result.data.masterBUList.length > 0) {
                     let userObject = self.dataService.getUser().getUserData();
                     let defaultBU = userObject.defaultBU;
 
@@ -902,16 +902,25 @@ class AppController extends ComponentController {
         }
     }
 
-    getUserGuide() {
-        let form = this.constructDownloadForm();
+    getSfeUserGuide() {
+        let path = 'sfe/downloadUserGuide';
+        let form = this.constructDownloadForm(path);
         form.submit();
         document.body.removeChild(form);
         return;
     }
 
-    constructDownloadForm() {
+    getSqmUserGuide() {
+        let path = 'sqm/downloadUserGuide';
+        let form = this.constructDownloadForm(path);
+        form.submit();
+        document.body.removeChild(form);
+        return;
+    }
+
+    constructDownloadForm(path) {
         this.API_BASE_URL = this.dataService.API_BASE_URL;
-        var url = this.API_BASE_URL + 'sqm/downloadUserGuide ';
+        var url = this.API_BASE_URL + path;
         var form = document.createElement("form");
         form.method = "POST";
         form.action = url;
@@ -2620,6 +2629,16 @@ class AppController extends ComponentController {
                             },
                             {
                                 "name": lang.GENERAL
+                            },
+                            {
+                                "name": lang.MODULE_SETUP,
+                                "li": [
+                                    {
+                                        "isVisible": true,//TODO: need to update
+                                        "name": lang.CA_TYPE,
+                                        "url": "app.catype.catypelist"
+                            }
+                        ]
                             }
                         ]
                     },

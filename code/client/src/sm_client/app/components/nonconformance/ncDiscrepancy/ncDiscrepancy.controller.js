@@ -1,4 +1,4 @@
-// LINT_TAG B1EFD0538BEC590AEACFFC023BAA50B499564CCCAB6DB5CA5256381204A21750
+// LINT_TAG 85C22CFCAE21E860E141BAA0D6978A7F7FC93B22413B6AB8FDB7CB84B8980251
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -101,6 +101,11 @@ class ncDiscrepancyController extends NonconformanceController {
             self.$state.go( self.stateName, {}, { "reload": self.stateName } );
         } );
 
+        
+        $scope.$on( 'NC_MODIFY_KEY_DATA_UPDATED', () => {
+            this.getAllocatedBasedOnLetter();
+        } );
+
         $scope.$on( 'NC_RECORD_SAVE', () => {
             this.saveCustomElementsData(this.ncLineItem.ncLetter);
             //this.validateNclinesData().then( () => {
@@ -143,6 +148,10 @@ class ncDiscrepancyController extends NonconformanceController {
         if(this.ncData && this.ncData.nclines){
             for ( let i = 0; i < this.ncData.nclines.length; i++ ) {
                 this.oldCaValues.set( i, this.ncData.nclines[i].canumber );
+                this.ncData.nclines[i].isTextRevised = 'F';
+                this.ncData.nclines[i].isInvestTextRevised = 'F';
+                this.ncData.nclines[i].isAttachmentRevised = 'F';
+                this.ncData.nclines[i].isInvestAttachmentRevised = 'F';
             }
         }
         
@@ -886,7 +895,7 @@ class ncDiscrepancyController extends NonconformanceController {
                 let readOnly = (this.ncPwAdmin.allowEditInvestigation == "1") ? "T" : "F";
                 validate = (this.ncPwAdmin.allowEditInvestigation == "1" || this.ncPwAdmin.allowEditInvestigation == "2") ? "O" : "D";
                 this.setElementState("ncInvestigation", readOnly, validate, (this.ncType.mustEnterInvestigation == "P") ? "T" : "F", this.ncType.editInvestOnCreateTab);
-                this.investigationAttachSettings.isViewOnly = readOnly === 'T';
+                this.investigationAttachSettings.isViewOnly = readOnly === 'T' || this.getIsStatusViewOnly();
                 if ((this.ncRecord.ncStatus != 'WCL') && (this.ncRecord.ncStatus != 'CLS')) {
                     let allowCaNumberEdit = this.ncType.allowCaAssociation === 'T';
                     this.setElementState("canumber", allowCaNumberEdit ? 'F' : 'T', 'O', 'F');
@@ -1709,6 +1718,7 @@ class ncDiscrepancyController extends NonconformanceController {
         this.getAllocatedBasedOnLetter();
         this.updateViews();
         this.creatingNc = false;
+        this.domain.isNcUpdating = true;
     }
 
     clickDelete () {
@@ -1841,10 +1851,10 @@ class ncDiscrepancyController extends NonconformanceController {
     updateMemosTextForLetter () {
         for ( let i = 0; i < this.ncData.nclines.length; i++ ) {
             if ( this.ncData.nclines[i].isTextRevised == 'T' ) {
-                this.domain.setMemoText( this.ncLineItem.nclineMtsn, this.ncLineItem.ncDesc );
+                this.domain.setMemoText( this.ncData.nclines[i].nclineMtsn, this.ncData.nclines[i].ncDesc );
             }
             if ( this.ncData.nclines[i].isInvestTextRevised == 'T' ) {
-                this.domain.setMemoText( this.ncLineItem.investigationMtsn, this.ncLineItem.ncInvestigation );
+                this.domain.setMemoText( this.ncData.nclines[i].investigationMtsn, this.ncData.nclines[i].ncInvestigation );
             }
         }
     }
@@ -1876,7 +1886,8 @@ class ncDiscrepancyController extends NonconformanceController {
                 "businessUnit": this.userData.businessUnit
             };
 
-            if ( memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0 ) {
+            // if ( memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0 ) {
+            if (this.ncData.nclines[lineIndex].isTextRevised !== 'T') {
                 let memoText = this.domain.getMemoText( memoTextReqDto.mtsn );
 
                 if ( memoText != null ) {
@@ -1894,12 +1905,13 @@ class ncDiscrepancyController extends NonconformanceController {
                 }
             } else {
                 if ( !this.creatingNC ) {
-                    if ( this.ncType.autofillNcdescWithSummary == 'T' && this.ncLineItem.ncLetter == 'A' ) {
+                    if ( this.ncType.autofillNcdescWithSummary == 'T' && this.ncLineItem.ncLetter == 'A' && !this.ncData.nclines[lineIndex].ncDesc) {
                         this.ncData.nclines[lineIndex].ncDesc = this.ncRecord.ncSummary;
                         this.ncData.nclines[lineIndex].isTextRevised = 'T';
-                    } else {
-                        this.ncData.nclines[lineIndex].ncDesc = '';
                     }
+                    // } else {
+                    //     this.ncData.nclines[lineIndex].ncDesc = '';
+                    // }
                 }
                 deferred.resolve( [] );
             }
@@ -1923,7 +1935,8 @@ class ncDiscrepancyController extends NonconformanceController {
                 "businessUnit": this.userData.businessUnit
             };
 
-            if ( memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0 ) {
+            // if ( memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0 ) {
+            if (this.ncData.nclines[lineIndex].isInvestTextRevised !== 'T') {
                 let memoText = this.domain.getMemoText( memoTextReqDto.mtsn );
 
                 if ( memoText != null ) {
@@ -1942,9 +1955,9 @@ class ncDiscrepancyController extends NonconformanceController {
                         } );
                 }
             } else {
-                if ( !this.creatingNC && this.ncData.nclines[lineIndex].ncInvestigation === null ) {
-                    this.ncData.nclines[lineIndex].ncInvestigation = '';
-                }
+                // if ( !this.creatingNC && this.ncData.nclines[lineIndex].ncInvestigation === null ) {
+                //     this.ncData.nclines[lineIndex].ncInvestigation = '';
+                // }
                 deferred.resolve( [] );
             }
         } else {

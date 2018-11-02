@@ -1,10 +1,10 @@
-// LINT_TAG 5048EEB1374F1344745619F23D50E99458DA4707AF398D7D6A7D1112F0CB6993
+// LINT_TAG 4035C32790A8BC25A62FE32D333245B2555B71681E64B1184F3E9371E95F0AE6
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
 import GridController from '../../grid/grid.controller';
 import QueryBuilderController from '../../common/queryBuilder/queryBuilder.controller'  
-import { gridGetSelectedRowKeys , getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig } from '../../grid/grid.controller';
+import { gridGetSelectedRowKeys , getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig, gridDoubleClick } from '../../grid/grid.controller';
 
 class SupplierQueryController extends SupplierMasterController {
     constructor(supplierQueryService, dataService, $state, suppliermasterdomain, $stateParams, $q, $scope, $location, $timeout) {
@@ -148,15 +148,18 @@ class SupplierQueryController extends SupplierMasterController {
             $log.info('onRowClick', e);
             this.smRowData = e.data;
             if(this.smRowData){
-                this.domain.currentRecordIndex = this.smListGridData.indexOf(e.data);
-                this.domain.setSmRecord(this.smRowData);
-                this.domain.setCurrentSupplier(this.smRowData);
-                this.domain.setSupplierSelected(true);
-                $log.info("domain.supplierSelected: " + this.domain.supplierSelected);
-                this.domain.setCurrentSupplierNumber(this.smRowData.supplier);
-                this.domain.setSupplierBusinessUnit(this.smRowData.businessUnit);
-                this.domain.setSupplierReadOnly((this.smRowData.businessUnit == this.userData.businessUnit && this.smRowData.rstatus == 'A')? false : true);
-                this.navigateToGeneralTab(this.smRowData);
+                if (gridDoubleClick(e)) {
+                    this.navigateToGeneralTab(this.smRowData);
+                } else {
+                    this.domain.currentRecordIndex = this.smListGridData.indexOf(e.data);
+                    this.domain.setSmRecord(this.smRowData);
+                    this.domain.setCurrentSupplier(this.smRowData);
+                    this.domain.setSupplierSelected(true);
+                    $log.info("domain.supplierSelected: " + this.domain.supplierSelected);
+                    this.domain.setCurrentSupplierNumber(this.smRowData.supplier);
+                    this.domain.setSupplierBusinessUnit(this.smRowData.businessUnit);
+                    this.domain.setSupplierReadOnly((this.smRowData.businessUnit == this.userData.businessUnit && this.smRowData.rstatus == 'A')? false : true);
+                }
             }
         }
         gridConfig.onRowRemoving = (e) => {

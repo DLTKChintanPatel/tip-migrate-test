@@ -1,13 +1,13 @@
-// LINT_TAG 88242073352D65456CF69705FC01FEC97484DACDBF44B4FD371379CB400BC7F9
+// LINT_TAG E88ABF08815CA4A4A98CAC519EA1B50D0FE1E075ABF46DF62653E4723693F427
 'use strict';
 import $log from 'hlog';
 import acSecurityGroupController from '../acSecurityGroup.controller';
 import GridController from '../../../../../grid/grid.controller';
-import { getGridInstance, initGridStateStoring, getToolBarConfig } from '../../../../../grid/grid.controller';
+import { getGridInstance, initGridStateStoring, getToolBarConfig, gridDoubleClick } from '../../../../../grid/grid.controller';
 
 class acSecurityGroupListController extends acSecurityGroupController {
-    constructor(acSecurityGroupListService, dataService, $state, acsecuritygroupdomain, $stateParams, $q, $scope, $timeout) {
-        super('acSecurityGroupList', dataService, acsecuritygroupdomain, acSecurityGroupListService, $state, $stateParams, $q, $scope, $timeout);
+    constructor(acSecurityGroupListService, dataService, $state, acsecuritygroupdomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
+        super('acSecurityGroupList', dataService, acsecuritygroupdomain, acSecurityGroupListService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.dataService = dataService;
         this.scope = $scope;
         this.domain = acsecuritygroupdomain;
@@ -85,9 +85,12 @@ class acSecurityGroupListController extends acSecurityGroupController {
         }
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
-            this.domain.currentSelectedRecord = e.data
-            this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
-            this.$state.go("app.accesscontrol.acsecuritygroup.acsecuritygroupsecurityview");
+            if (gridDoubleClick(e)) {
+                this.$state.go("app.accesscontrol.acsecuritygroup.acsecuritygroupsecurityview");
+            } else {
+                this.domain.currentSelectedRecord = e.data
+                this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
+            }
         }
         gridConfig.stateStoring = initGridStateStoring(self, self.gridSecurityGroupListContainer, self.gridSecurityGroupGenericName);
         gridConfig.onToolbarPreparing = (e) => {

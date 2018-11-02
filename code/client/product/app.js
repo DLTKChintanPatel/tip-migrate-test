@@ -50632,13 +50632,13 @@ $__System.register('1f5', ['3', '4', '5'], function (_export) {
                             allowEditing: false,
                             cssClass: 'readonly',
                             alignment: 'center',
-                            dataField: 'lotsEarly',
+                            dataField: 'lotEarly',
                             caption: lang.LOTS_EARLY
                         }, {
                             allowEditing: false,
                             cssClass: 'readonly',
                             alignment: 'center',
-                            dataField: 'lotsLate',
+                            dataField: 'lotLate',
                             caption: lang.LOTS_LATE
                         }, {
                             allowEditing: false,

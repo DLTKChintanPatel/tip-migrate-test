@@ -1,4 +1,4 @@
-// LINT_TAG 28DBDE54671AAC8ED748A15BA1291D4F862DA3F6877043F28AE6DA77BA4ED074
+// LINT_TAG 97B2720BB5075B2BB833C997F06EC01F6C2289327EE9674BC9936297B60AB966
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -13,7 +13,7 @@ import departmentList from './departmentList/departmentList';
 import departmentFormView from './departmentFormView/departmentFormView';
 import departmentService from './department.svc';
 import departmentDomain from './department.domain';
-
+import messageDialogBox from '../../messageDialogBox/messageDialogBox';
 import 'angular-ui-sortable';
 
 let department = angular.module('department', [
@@ -21,7 +21,8 @@ let department = angular.module('department', [
     'ui.bootstrap',
     departmentQuery.name,
     departmentList.name,
-    departmentFormView.name
+    departmentFormView.name,
+    messageDialogBox.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
