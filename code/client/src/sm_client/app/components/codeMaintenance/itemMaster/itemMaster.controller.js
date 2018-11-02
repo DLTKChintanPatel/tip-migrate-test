@@ -154,7 +154,7 @@ class ItemMasterController extends ComponentController {
                     this.domain.selectedListRow = null;
                     this.domain.modifiedItemMasterRecord = null;
                     this.updateHeaderInfo();
-                    this.$state.go( "app.itemmaster.itemmasterlist" );
+                    this.$state.go( 'app.itemmaster.itemmasterlist', {}, { "reload": 'app.itemmaster.itemmasterlist' } );
                 }
             } );
         }
