@@ -1,4 +1,4 @@
-// LINT_TAG 85C22CFCAE21E860E141BAA0D6978A7F7FC93B22413B6AB8FDB7CB84B8980251
+// LINT_TAG E0D9285A02461D2605A046E7AAC06AFE1CF1841B1DE763BC8E0FD9D46F3AECEC
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -888,9 +888,9 @@ class ncDiscrepancyController extends NonconformanceController {
                     this.setElementState("detailTaskPlanReq", (this.ncPwAdmin.allowEditTaskPlanReq == 'F') ? "T" : "F", validate, "F");
                 }
 
-                if (validate == "O") {
-                    this.lookUpUIElementById.detailTaskPlanReq.dataSource.detailTaskPlanReq = this.ncType.activateTaskPlanningDis;
-                }
+                // if (validate == "O") {
+                //     this.lookUpUIElementById.detailTaskPlanReq.dataSource.detailTaskPlanReq = this.ncType.activateTaskPlanningDis;
+                // }
         
                 let readOnly = (this.ncPwAdmin.allowEditInvestigation == "1") ? "T" : "F";
                 validate = (this.ncPwAdmin.allowEditInvestigation == "1" || this.ncPwAdmin.allowEditInvestigation == "2") ? "O" : "D";
@@ -1681,7 +1681,7 @@ class ncDiscrepancyController extends NonconformanceController {
                 "processCode":                '',
                 "isPopupRevised":             'F',
                 "isAttachmentRevised":        'F',
-                "detailTaskPlanReq":          this.ncType.activateDis == 'F' ? this.ncType.activateTaskPlanningDis : 'F',
+                "detailTaskPlanReq":          this.ncType.activateDis == 'T' ? this.ncType.activateTaskPlanningDis : 'F',
                 "isLetterDeleted":            'F',
                 "referenceDesignator":        null,
                 "investigationMtsn":          0,
