@@ -1,4 +1,4 @@
-// LINT_TAG E6EF37A0AE995D80782C60533208623D41311E46A653C1BF0A28AA0DFFC9052
+// LINT_TAG E328CF6FFB64755C61C8E297D2EF437DE821E39F0C4048AD4AD4C6C9C0D90FEC
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -438,8 +438,11 @@ public class NonconformanceService {
         if(!aRequest.isIsNcViewOnly()) {
         RecordLockingResponseDTO lockResponse = recordLockingService.lockRecord(ncResponse.getNcsn(), "NC", ncResponse.getLoginId(), ncResponse.getBusinessUnit());
         if (!lockResponse.isSuccess()) {
+                ncResponse.setRecordAlreadyLocked(true);
             ncResponse.setMessage(lockResponse.getMessage());
             ncResponse.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+            } else {
+                ncResponse.setRecordAlreadyLocked(false);
         }
         }
 
@@ -2648,8 +2651,11 @@ public class NonconformanceService {
         });
         List<NclineCls> nclinesCls = nonconformanceDAO.getNclinesCls(ncResponse.getNcsn(), ncResponse.getBusinessUnit());
         if(nclinesD != null && nclinesCls != null && !nclinesCls.isEmpty() && !nclinesD.isEmpty() &&(nclinesCls.size() ==  nclinesD.size())){
-            for(int i=0;i<nclinesD.size()-1;i++){
+            for(int i=0; i< nclinesD.size(); i++){
                 nclinesCls.get(i).setLineQty(nclinesD.get(i).getLineQty());
+                if("F".equals(nonconformance.getNcSerials())){
+                    nclinesCls.get(i).setPhysicalQty(BigDecimal.ZERO);
+                }
             }
         }
         nclinesCls.forEach((ncLineCls) -> {
@@ -4551,12 +4557,12 @@ public class NonconformanceService {
         ncAppr.setNcsn(req.getNcsn());
         ncAppr.setPresp(req.getGroupId());
         ncAppr.setRevision(isNullorEmpty(req.getRevision())? nonconform.getNcRev() : req.getRevision());
-        if(req.getNA() != null){
+        if(req.getApprovalStatus()!= null){
             ncAppr.setDatetimeAppr(dateUtils.getCurrentDBDate());
             isUpdate = true;
         }
         ncAppr.setApprovedby(req.getNcWhoResp());
-        ncAppr.setNA(req.getNA());
+        ncAppr.setApprovalStatus(req.getApprovalStatus());
         ncAppr.setNcApprPk(req.getNcApprPk());
         ncAppr.setBusinessUnit(nonconform.getBusinessUnit());
         ncAppr.setAsmntOrder(req.getAsmntOrder());

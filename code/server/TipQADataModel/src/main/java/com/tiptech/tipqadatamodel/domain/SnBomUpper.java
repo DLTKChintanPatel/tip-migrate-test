@@ -1,4 +1,4 @@
-// LINT_TAG 82FCDA7E09DCE53939518A46C7134C58418591236D2E4BEC50500DC275DA8CE0
+// LINT_TAG 7B04E19989E8193CEB0CE07EE02E008DEDC957A63C7D2656FFA4A2786514692E
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -33,8 +33,18 @@ public class SnBomUpper  extends DomainBase {
      private String alternate;
      private String hostMrpType;
      private Date hostLastImportDate;
+     //Non DB
+     private String partDesc;
 
     public SnBomUpper() {
+    }
+    
+    public SnBomUpper(Object[] element) {
+        this.ulPartNumber = (String)element[0];
+        this.partDesc = (String)element[1];
+        this.ulsn = element[2] != null? ((Number) element[2]).longValue(): 0; 
+        this.workOrder = (String) element[3];
+        this.businessUnit = (String) element[4];
     }
 
 	
@@ -221,6 +231,14 @@ public class SnBomUpper  extends DomainBase {
     
     public void setHostLastImportDate(Date hostLastImportDate) {
         this.hostLastImportDate = hostLastImportDate;
+    }
+
+    public String getPartDesc() {
+        return partDesc;
+    }
+
+    public void setPartDesc(String partDesc) {
+        this.partDesc = partDesc;
     }
 
 

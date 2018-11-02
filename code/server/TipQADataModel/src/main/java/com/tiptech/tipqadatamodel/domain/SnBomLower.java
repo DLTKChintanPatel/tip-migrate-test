@@ -1,4 +1,4 @@
-// LINT_TAG 8AF225FF94A7524C26538A2133680F2E5DD959CCA73A52417D2ACA4B572AE4FF
+// LINT_TAG 2CC75DBA8C51E3BC19A3199AE5F4CB46B88A4F48565312AF4F9011F78857AA53
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -61,6 +61,26 @@ public class SnBomLower  extends DomainBase {
      private String llPartPlanner;
      private String phantomNextAssembly;
      private String ecpNumber;
+     //Non DB Field
+     private String partDesc;
+     
+    public SnBomLower(Object[] element) {
+        this.llPartNumber = (String)element[0];
+        this.partDesc = (String)element[1];
+        this.workOrder = (String) element[2];
+        this.businessUnit = (String) element[3];
+        this.llPnRev = (String) element[4];
+    }
+
+    public String getPartDesc() {
+        return partDesc;
+    }
+
+    public void setPartDesc(String partDesc) {
+        this.partDesc = partDesc;
+    }
+     
+     
 
     public SnBomLower() {
         super();

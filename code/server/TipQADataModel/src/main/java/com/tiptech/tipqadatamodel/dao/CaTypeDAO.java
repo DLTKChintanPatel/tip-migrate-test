@@ -1,4 +1,4 @@
-// LINT_TAG 23E54325701F53F0B48BC900915E4002E71189D4C41491D21EBA637A8BF469BE
+// LINT_TAG 663B1AF10E1567FE19001F6CDFCA7232D9444D10D9CF6FD096D00FB0A4E9914E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,14 +6,28 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.CaApprovals;
 import com.tiptech.tipqadatamodel.domain.CaType;
+import com.tiptech.tipqadatamodel.domain.CaTypeCaCdRel;
+import com.tiptech.tipqadatamodel.domain.CaTypeCategoryCdRel;
+import com.tiptech.tipqadatamodel.domain.CaTypeCcCdRel;
+import com.tiptech.tipqadatamodel.domain.CaTypeDefectLocationRel;
+import com.tiptech.tipqadatamodel.dto.CaTypeCategoryCdRelDTO;
 import com.tiptech.tipqadatamodel.domain.CaTypeHist;
+import com.tiptech.tipqadatamodel.dto.CaTypeApprGroupRelDTO;
+import com.tiptech.tipqadatamodel.dto.CaTypeCauseCdRelDTO;
+import com.tiptech.tipqadatamodel.dto.CaTypeCorrectCdRelDTO;
+import com.tiptech.tipqadatamodel.dto.CaTypeDefectLocRelDTO;
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
+import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Restrictions;
+import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -59,8 +73,606 @@ public class CaTypeDAO {
         Criteria ca = session.createCriteria(CaType.class);
         ca.add(Restrictions.in("businessUnit", businessUnitList));
         ca.add(Restrictions.eq("type", type));
-        CaType caTypes = (CaType) ca.uniqueResult();   
-        return caTypes;
+        ca.addOrder(Order.desc("typeRev"));
+        List<CaType> caTypes = (List<CaType>)ca.list();
+        if(caTypes != null && caTypes.isEmpty()) {
+            return caTypes.get(0);
+        } else {
+            return null;
+        }
     }
     
+    public List<CaType> getCaTypeList(String type, List<String> businessUnitList) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria ca = session.createCriteria(CaType.class);
+        ca.add(Restrictions.in("businessUnit", businessUnitList));
+        if(!isNullorEmpty(type)) {
+            ca.add(Restrictions.like("type", type));
+        }
+        List<CaType> caTypes = (List<CaType>)ca.list();
+        List<CaType> response = new ArrayList<>();
+        if(caTypes != null && !caTypes.isEmpty()) {
+            response.addAll(caTypes);
+        }
+        return response;
+    }
+    
+    public void updateSaveCaTypeRecord(CaType caType, boolean isNew) {
+        Session session = sessionFactory.getCurrentSession();
+        
+        if(isNew) {
+            session.save(caType);
+        } else {
+            session.update(caType);
+        }
+    }
+    
+    public Boolean deleteCaTypeRecord(String type, String businessUnit) {
+        StringBuilder sb = new StringBuilder(2048);
+        sb.append("DELETE \n");
+        sb.append("FROM CA_TYPE CA_TYPE \n");
+        sb.append("WHERE CA_TYPE.TYPE = :type \n");
+        sb.append("AND CA_TYPE.BUSINESS_UNIT = :businessUnit \n");
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sb.toString());
+
+        query.setParameter("type", type);
+        query.setParameter("businessUnit", businessUnit);
+        query.executeUpdate();
+        return true;
+    }
+
+    public List<CaTypeApprGroupRelDTO> getCaTypeApprGroupRelList(String caType, List<String> businessUnits){
+        StringBuilder sql = new StringBuilder(512);
+        sql.append("SELECT CA_APPROVALS.CA_TYPE, ");
+        sql.append(" CA_APPROVALS.GROUP_ID, ");
+        sql.append(" CA_APPR_GROUPS.GROUP_NAME, ");
+        sql.append(" CA_APPROVALS.ASMNT_ORDER, ");
+        sql.append(" CA_APPROVALS.BUSINESS_UNIT, ");
+        sql.append(" CA_APPROVALS.ORIG_BUSINESS_UNIT, ");
+        sql.append(" CA_APPROVALS.LOCATE_CODE, ");
+        sql.append(" CA_APPROVALS.DATE_MODIFIED, ");
+        sql.append(" CA_APPROVALS.WHO_MODIFIED, ");
+        sql.append(" CA_APPROVALS.CA_APPROVALS_PK ");
+        sql.append(" FROM CA_APPROVALS CA_APPROVALS, G_APPR_GROUPS G_APPR_GROUPS ");
+        sql.append(" WHERE CA_APPROVALS.BUSINESS_UNIT IN (:businessUnits) ");
+        sql.append(" AND CA_APPROVALS.CA_TYPE = (:caType) ");
+        sql.append(" AND CA_APPROVALS.GROUP_ID = G_APPR_GROUPS.APPROVAL_GROUP");
+        sql.append(" ORDER BY CA_APROVALS.ASMNT_ORDER \n");
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+
+        query.setParameterList("businessUnits", businessUnits);
+        query.setParameter("caType", caType);
+
+        List<Object[]> queryResponse = query.list();
+        List<CaTypeApprGroupRelDTO> response = new ArrayList<>();
+        if(queryResponse != null && !queryResponse.isEmpty()) {
+            for(Object[] entry : queryResponse) {
+                CaTypeApprGroupRelDTO dto = new CaTypeApprGroupRelDTO();
+                dto.setCaType((String)entry[0]);
+                dto.setGroupId((String)entry[1]);
+                dto.setGroupDesc((String)entry[2]);
+                dto.setAsmntOrder(Long.parseLong(((Number)entry[3]).toString()));
+                dto.setBusinessUnit((String)entry[4]);
+                dto.setOrigBusinessUnit((String)entry[5]);
+                dto.setLocateCode((String)entry[6]);
+                dto.setDateModified((Date)entry[7]);
+                dto.setWhoModified((String)entry[8]);
+                dto.setCaApprovalsPk(Long.parseLong(((Number)entry[9]).toString()));
+                response.add(dto);
+            }
+        }
+        return response;
+    }
+    
+    public CaTypeApprGroupRelDTO getCaTypeApprGroupRel(String caType, String groupId, List<String> businessUnits){
+        StringBuilder sql = new StringBuilder(512);
+        sql.append("SELECT CA_APPROVALS.CA_TYPE, ");
+        sql.append(" CA_APPROVALS.GROUP_ID, ");
+        sql.append(" CA_APPR_GROUPS.GROUP_NAME, ");
+        sql.append(" CA_APPROVALS.ASMNT_ORDER, ");
+        sql.append(" CA_APPROVALS.BUSINESS_UNIT, ");
+        sql.append(" CA_APPROVALS.ORIG_BUSINESS_UNIT, ");
+        sql.append(" CA_APPROVALS.LOCATE_CODE, ");
+        sql.append(" CA_APPROVALS.DATE_MODIFIED, ");
+        sql.append(" CA_APPROVALS.WHO_MODIFIED, ");
+        sql.append(" CA_APPROVALS.CA_APPROVALS_PK ");
+        sql.append(" FROM CA_APPROVALS CA_APPROVALS, G_APPR_GROUPS G_APPR_GROUPS ");
+        sql.append(" WHERE CA_APPROVALS.BUSINESS_UNIT IN (:businessUnits) ");
+        sql.append(" AND CA_APPROVALS.CA_TYPE = (:caType) ");
+        sql.append(" AND CA_APPROVALS.GROUP_ID = (:groupId) ");
+        sql.append(" AND CA_APPROVALS.GROUP_ID = G_APPR_GROUPS.APPROVAL_GROUP");
+        sql.append(" ORDER BY CA_APROVALS.ASMNT_ORDER \n");
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+
+        query.setParameterList("businessUnits", businessUnits);
+        query.setParameter("caType", caType);
+        query.setParameter("groupId", groupId);
+
+        Object[] queryResponse = (Object[])query.uniqueResult();
+        if(queryResponse != null) {
+            CaTypeApprGroupRelDTO dto = new CaTypeApprGroupRelDTO();
+            dto.setCaType((String)queryResponse[0]);
+            dto.setGroupId((String)queryResponse[1]);
+            dto.setGroupDesc((String)queryResponse[2]);
+            dto.setAsmntOrder(Long.parseLong(((Number)queryResponse[3]).toString()));
+            dto.setBusinessUnit((String)queryResponse[4]);
+            dto.setOrigBusinessUnit((String)queryResponse[5]);
+            dto.setLocateCode((String)queryResponse[6]);
+            dto.setDateModified((Date)queryResponse[7]);
+            dto.setWhoModified((String)queryResponse[8]);
+            dto.setCaApprovalsPk(Long.parseLong(((Number)queryResponse[9]).toString()));
+            return dto;
+        }
+        return null;
+    }
+    
+    public boolean verifyCaTypeApprGroupRelRecord(CaApprovals caTypeApprGroupRel) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria ca = session.createCriteria(CaApprovals.class);
+        ca.add(Restrictions.eq("caApprovalsPk", caTypeApprGroupRel.getCaApprovalsPk()));
+        List<CaApprovals> items = (List<CaApprovals>)ca.list();
+        return !items.isEmpty();
+    }
+    
+    public void updateSaveCaTypeApprGroupRelRecord(CaApprovals caTypeApprGroupRel, boolean isNew) {
+        Session session = sessionFactory.getCurrentSession();
+        
+        if(isNew) {
+            session.save(caTypeApprGroupRel);
+        } else {
+            session.update(caTypeApprGroupRel);
+        }
+    }
+    
+    public Boolean deleteCaTypeApprGroupRelRecord(String caType, String groupId, String businessUnit) {
+        StringBuilder sb = new StringBuilder(2048);
+        sb.append("DELETE \n");
+        sb.append(" FROM CA_APPROVALS CA_APPROVALS \n");
+        sb.append(" WHERE CA_APPROVALS.CA_TYPE = (:caType) \n");
+        sb.append(" AND CA_APPROVALS.GROUP_ID = (:groupId) \n");
+        sb.append(" AND CA_TYPE.BUSINESS_UNIT = (:businessUnit) \n");
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sb.toString());
+
+        query.setParameter("caType", caType);
+        query.setParameter("groupId", groupId);
+        query.setParameter("businessUnit", businessUnit);
+        query.executeUpdate();
+        return true;
+    }
+    
+    public List<CaTypeCategoryCdRelDTO> getCaTypeCategoryCdRelList(String caType, List<String> businessUnits){
+        StringBuilder sql = new StringBuilder(512);
+        sql.append("SELECT CA_TYPE_CATEGORY_CD_REL.CA_TYPE, ");
+        sql.append(" CA_TYPE_CATEGORY_CD_REL.CA_CATEGORY, ");
+        sql.append(" GT_CATEGORY.CATEGORY_DESC, ");
+        sql.append(" CA_TYPE_CATEGORY_CD_REL.BUSINESS_UNIT, ");
+        sql.append(" CA_TYPE_CATEGORY_CD_REL.ORIG_BUSINESS_UNIT, ");
+        sql.append(" CA_TYPE_CATEGORY_CD_REL.CA_TYPE_CATEGORY_CD_REL_PK ");
+        sql.append(" FROM CA_TYPE_CATEGORY_CD_REL CA_TYPE_CATEGORY_CD_REL, GT_CATEGORY GT_CATEGORY ");
+        sql.append(" WHERE CA_TYPE_CATEGORY_CD_REL.BUSINESS_UNIT IN (:businessUnits) ");
+        sql.append(" AND CA_TYPE_CATEGORY_CD_REL.CA_TYPE = (:caType) ");
+        sql.append(" AND CA_TYPE_CATEGORY_CD_REL.CA_CATEGORY = GT_CATEGORY.CATEGORY \n");
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+
+        query.setParameterList("businessUnits", businessUnits);
+        query.setParameter("caType", caType);
+
+        List<Object[]> queryResponse = query.list();
+        List<CaTypeCategoryCdRelDTO> response = new ArrayList<>();
+        if(queryResponse != null && !queryResponse.isEmpty()) {
+            for(Object[] entry : queryResponse) {
+                CaTypeCategoryCdRelDTO dto = new CaTypeCategoryCdRelDTO();
+                dto.setCaType((String)entry[0]);
+                dto.setCaCategory((String)entry[1]);
+                dto.setCategoryDesc((String)entry[2]);
+                dto.setBusinessUnit((String)entry[3]);
+                dto.setOrigBusinessUnit((String)entry[4]);
+                dto.setCaTypeCategoryCdRelPk(Long.parseLong(((Number)entry[5]).toString()));
+                response.add(dto);
+            }
+        }
+        return response;
+    }
+    
+    public CaTypeCategoryCdRelDTO getCaTypeCategoryCdRel(String caType, String caCategory, List<String> businessUnits){
+        StringBuilder sql = new StringBuilder(512);
+        sql.append("SELECT CA_TYPE_CATEGORY_CD_REL.CA_TYPE, ");
+        sql.append(" CA_TYPE_CATEGORY_CD_REL.CA_CATEGORY, ");
+        sql.append(" GT_CATEGORY.CATEGORY_DESC, ");
+        sql.append(" CA_TYPE_CATEGORY_CD_REL.BUSINESS_UNIT, ");
+        sql.append(" CA_TYPE_CATEGORY_CD_REL.ORIG_BUSINESS_UNIT, ");
+        sql.append(" CA_TYPE_CATEGORY_CD_REL.CA_TYPE_CATEGORY_CD_REL_PK ");
+        sql.append(" FROM CA_TYPE_CATEGORY_CD_REL CA_TYPE_CATEGORY_CD_REL, GT_CATEGORY GT_CATEGORY ");
+        sql.append(" WHERE CA_TYPE_CATEGORY_CD_REL.BUSINESS_UNIT IN (:businessUnits) ");
+        sql.append(" AND CA_TYPE_CATEGORY_CD_REL.CA_TYPE = (:caType) ");
+        sql.append(" AND CA_TYPE_CATEGORY_CD_REL.CA_CATEGORY = (:caCategory) ");
+        sql.append(" AND CA_TYPE_CATEGORY_CD_REL.CA_CATEGORY = GT_CATEGORY.CATEGORY \n");
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+
+        query.setParameterList("businessUnits", businessUnits);
+        query.setParameter("caType", caType);
+        query.setParameter("caCategory", caCategory);
+
+        Object[] queryResponse = (Object[])query.uniqueResult();
+        if(queryResponse != null) {
+            CaTypeCategoryCdRelDTO dto = new CaTypeCategoryCdRelDTO();
+            dto.setCaType((String) queryResponse[0]);
+            dto.setCaCategory((String) queryResponse[1]);
+            dto.setCategoryDesc((String) queryResponse[2]);
+            dto.setBusinessUnit((String) queryResponse[3]);
+            dto.setOrigBusinessUnit((String) queryResponse[4]);
+            dto.setCaTypeCategoryCdRelPk(Long.parseLong(((Number) queryResponse[5]).toString()));
+            return dto;
+        }
+        return null;
+    }
+    
+    public boolean verifyCaTypeCategoryCdRelRecord(CaTypeCategoryCdRel caTypeCategoryCdRel) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria ca = session.createCriteria(CaTypeCategoryCdRel.class);
+        ca.add(Restrictions.eq("caTypeCategoryCdRelPk", caTypeCategoryCdRel.getCaTypeCategoryCdRelPk()));
+        List<CaTypeCategoryCdRel> items = (List<CaTypeCategoryCdRel>)ca.list();
+        return !items.isEmpty();
+    }
+    
+    public void updateSaveCaTypeCategoryCdRelRecord(CaTypeCategoryCdRel caTypeCategoryCdRel, boolean isNew) {
+        Session session = sessionFactory.getCurrentSession();
+        
+        if(isNew) {
+            session.save(caTypeCategoryCdRel);
+        } else {
+            session.update(caTypeCategoryCdRel);
+        }
+    }
+    
+    public Boolean deleteCaTypeCategoryCdRelRecord(String caType, String caCategory, String businessUnit) {
+        StringBuilder sb = new StringBuilder(2048);
+        sb.append("DELETE \n");
+        sb.append(" FROM CA_TYPE_CATEGORY_CD_REL \n");
+        sb.append(" WHERE CA_TYPE_CATEGORY_CD_REL.CA_TYPE = (:caType) \n");
+        sb.append(" AND CA_TYPE_CATEGORY_CD_REL.GROUP_ID = (:groupId) \n");
+        sb.append(" AND CA_TYPE_CATEGORY_CD_REL.BUSINESS_UNIT = (:businessUnit) \n");
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sb.toString());
+
+        query.setParameter("caType", caType);
+        query.setParameter("caCategory", caCategory);
+        query.setParameter("businessUnit", businessUnit);
+        query.executeUpdate();
+        return true;
+    }
+    
+    public List<CaTypeCauseCdRelDTO> getCaTypeCauseCdRelList(String caType, List<String> businessUnits){
+        StringBuilder sql = new StringBuilder(512);
+        sql.append("SELECT CA_TYPE_CC_CD_REL.CA_TYPE, ");
+        sql.append(" CA_TYPE_CC_CD_REL.CAUSE_CODE, ");
+        sql.append(" G_CAUSE_CODE.CAUSE_LONG_DESC, ");
+        sql.append(" CA_TYPE_CC_CD_REL.BUSINESS_UNIT, ");
+        sql.append(" CA_TYPE_CC_CD_REL.ORIG_BUSINESS_UNIT, ");
+        sql.append(" CA_TYPE_CC_CD_REL.CA_TYPE_CATEGORY_CD_REL_PK ");
+        sql.append(" FROM CA_TYPE_CC_CD_REL CA_TYPE_CC_CD_REL, G_CAUSE_CODE G_CAUSE_CODE ");
+        sql.append(" WHERE CA_TYPE_CC_CD_REL.BUSINESS_UNIT IN (:businessUnits) ");
+        sql.append(" AND CA_TYPE_CC_CD_REL.CA_TYPE = (:caType) ");
+        sql.append(" AND CA_TYPE_CC_CD_REL.CAUSE_CODE = GT_CATEGORY.CAUSE_CODE \n");
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+
+        query.setParameterList("businessUnits", businessUnits);
+        query.setParameter("caType", caType);
+
+        List<Object[]> queryResponse = query.list();
+        List<CaTypeCauseCdRelDTO> response = new ArrayList<>();
+        if(queryResponse != null && !queryResponse.isEmpty()) {
+            for(Object[] entry : queryResponse) {
+                CaTypeCauseCdRelDTO dto = new CaTypeCauseCdRelDTO();
+                dto.setCaType((String)entry[0]);
+                dto.setCauseCode((String)entry[1]);
+                dto.setCauseLongDesc((String)entry[2]);
+                dto.setBusinessUnit((String)entry[3]);
+                dto.setOrigBusinessUnit((String)entry[4]);
+                dto.setCaTypeCcCdRelPk(Long.parseLong(((Number)entry[5]).toString()));
+                response.add(dto);
+            }
+        }
+        return response;
+    }
+    
+    public CaTypeCauseCdRelDTO getCaTypeCauseCdRel(String caType, String causeCode, List<String> businessUnits){
+        StringBuilder sql = new StringBuilder(512);
+        sql.append("SELECT CA_TYPE_CC_CD_REL.CA_TYPE, ");
+        sql.append(" CA_TYPE_CC_CD_REL.CAUSE_CODE, ");
+        sql.append(" G_CAUSE_CODE.CAUSE_LONG_DESC, ");
+        sql.append(" CA_TYPE_CC_CD_REL.BUSINESS_UNIT, ");
+        sql.append(" CA_TYPE_CC_CD_REL.ORIG_BUSINESS_UNIT, ");
+        sql.append(" CA_TYPE_CC_CD_REL.CA_TYPE_CATEGORY_CD_REL_PK ");
+        sql.append(" FROM CA_TYPE_CC_CD_REL CA_TYPE_CC_CD_REL, G_CAUSE_CODE G_CAUSE_CODE ");
+        sql.append(" WHERE CA_TYPE_CC_CD_REL.BUSINESS_UNIT IN (:businessUnits) ");
+        sql.append(" AND CA_TYPE_CC_CD_REL.CA_TYPE = (:caType) ");
+        sql.append(" AND CA_TYPE_CC_CD_REL.CAUSE_CODE = (:causeCode) ");
+        sql.append(" AND CA_TYPE_CC_CD_REL.CAUSE_CODE = GT_CATEGORY.CAUSE_CODE \n");
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+
+        query.setParameterList("businessUnits", businessUnits);
+        query.setParameter("caType", caType);
+        query.setParameter("causeCode", causeCode);
+
+        Object[] queryResponse = (Object[])query.uniqueResult();
+        if(queryResponse != null) {
+            CaTypeCauseCdRelDTO dto = new CaTypeCauseCdRelDTO();
+            dto.setCaType((String)queryResponse[0]);
+            dto.setCauseCode((String)queryResponse[1]);
+            dto.setCauseLongDesc((String)queryResponse[2]);
+            dto.setBusinessUnit((String)queryResponse[3]);
+            dto.setOrigBusinessUnit((String)queryResponse[4]);
+            dto.setCaTypeCcCdRelPk(Long.parseLong(((Number)queryResponse[5]).toString()));
+            return dto;
+        }
+        return null;
+    }
+    
+    public boolean verifyCaTypeCauseCdRelRecord(CaTypeCcCdRel caTypeCategoryCdRel) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria ca = session.createCriteria(CaTypeCcCdRel.class);
+        ca.add(Restrictions.eq("caTypeCcCdRelPk", caTypeCategoryCdRel.getCaTypeCcCdRelPk()));
+        List<CaTypeCcCdRel> items = (List<CaTypeCcCdRel>)ca.list();
+        return !items.isEmpty();
+    }
+    
+    public void updateSaveCaTypeCauseCdRelRecord(CaTypeCcCdRel caTypeCauseCdRel, boolean isNew) {
+        Session session = sessionFactory.getCurrentSession();
+        
+        if(isNew) {
+            session.save(caTypeCauseCdRel);
+        } else {
+            session.update(caTypeCauseCdRel);
+        }
+    }
+    
+    public Boolean deleteCaTypeCauseCdRelRecord(String caType, String causeCode, String businessUnit) {
+        StringBuilder sb = new StringBuilder(2048);
+        sb.append("DELETE \n");
+        sb.append(" FROM CA_TYPE_CC_CD_REL CA_TYPE_CC_CD_REL \n");
+        sb.append(" WHERE CA_TYPE_CC_CD_REL.CA_TYPE = (:caType) \n");
+        sb.append(" AND CA_TYPE_CC_CD_REL.CAUSE_CODE = (:causeCode) \n");
+        sb.append(" AND CA_TYPE_CC_CD_REL.BUSINESS_UNIT = (:businessUnit) \n");
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sb.toString());
+
+        query.setParameter("caType", caType);
+        query.setParameter("causeCode", causeCode);
+        query.setParameter("businessUnit", businessUnit);
+        query.executeUpdate();
+        return true;
+    }
+    
+    public List<CaTypeCorrectCdRelDTO> getCaTypeCorrectCdRelList(String caType, List<String> businessUnits){
+        StringBuilder sql = new StringBuilder(512);
+        sql.append("SELECT CA_TYPE_CA_CD_REL.CA_TYPE, ");
+        sql.append(" CA_TYPE_CA_CD_REL.CORRECT_CODE, ");
+        sql.append(" G_CA_CODE.CORRECT_LONG_DESC, ");
+        sql.append(" CA_TYPE_CA_CD_REL.BUSINESS_UNIT, ");
+        sql.append(" CA_TYPE_CA_CD_REL.ORIG_BUSINESS_UNIT, ");
+        sql.append(" CA_TYPE_CA_CD_REL.CA_TYPE_CATEGORY_CD_REL_PK ");
+        sql.append(" FROM CA_TYPE_CA_CD_REL CA_TYPE_CA_CD_REL, G_CA_CODE G_CA_CODE ");
+        sql.append(" WHERE CA_TYPE_CA_CD_REL.BUSINESS_UNIT IN (:businessUnits) ");
+        sql.append(" AND CA_TYPE_CA_CD_REL.CA_TYPE = (:caType) ");
+        sql.append(" AND CA_TYPE_CA_CD_REL.CORRECT_CODE = G_CA_CODE.CORRECT_CODE \n");
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+
+        query.setParameterList("businessUnits", businessUnits);
+        query.setParameter("caType", caType);
+
+        List<Object[]> queryResponse = query.list();
+        List<CaTypeCorrectCdRelDTO> response = new ArrayList<>();
+        if(queryResponse != null && !queryResponse.isEmpty()) {
+            for(Object[] entry : queryResponse) {
+                CaTypeCorrectCdRelDTO dto = new CaTypeCorrectCdRelDTO();
+                dto.setCaType((String)entry[0]);
+                dto.setCorrectCode((String)entry[1]);
+                dto.setCorrectLongDesc((String)entry[2]);
+                dto.setBusinessUnit((String)entry[3]);
+                dto.setOrigBusinessUnit((String)entry[4]);
+                dto.setCaTypeCaCdRelPk(Long.parseLong(((Number)entry[5]).toString()));
+                response.add(dto);
+            }
+        }
+        return response;
+    }
+    
+    public CaTypeCorrectCdRelDTO getCaTypeCorrectCdRel(String caType, String correctCode, List<String> businessUnits){
+        StringBuilder sql = new StringBuilder(512);
+        sql.append("SELECT CA_TYPE_CA_CD_REL.CA_TYPE, ");
+        sql.append(" CA_TYPE_CA_CD_REL.CORRECT_CODE, ");
+        sql.append(" G_CA_CODE.CORRECT_LONG_DESC, ");
+        sql.append(" CA_TYPE_CA_CD_REL.BUSINESS_UNIT, ");
+        sql.append(" CA_TYPE_CA_CD_REL.ORIG_BUSINESS_UNIT, ");
+        sql.append(" CA_TYPE_CA_CD_REL.CA_TYPE_CATEGORY_CD_REL_PK ");
+        sql.append(" FROM CA_TYPE_CA_CD_REL CA_TYPE_CA_CD_REL, G_CA_CODE G_CA_CODE ");
+        sql.append(" WHERE CA_TYPE_CA_CD_REL.BUSINESS_UNIT IN (:businessUnits) ");
+        sql.append(" AND CA_TYPE_CA_CD_REL.CA_TYPE = (:caType) ");
+        sql.append(" AND CA_TYPE_CA_CD_REL.CORRECT_CODE = (:correctCode) ");
+        sql.append(" AND CA_TYPE_CA_CD_REL.CORRECT_CODE = G_CA_CODE.CORRECT_CODE \n");
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+
+        query.setParameterList("businessUnits", businessUnits);
+        query.setParameter("caType", caType);
+        query.setParameter("correctCode", correctCode);
+
+        Object[] queryResponse = (Object[])query.uniqueResult();
+        if(queryResponse != null) {
+            CaTypeCorrectCdRelDTO dto = new CaTypeCorrectCdRelDTO();
+            dto.setCaType((String) queryResponse[0]);
+            dto.setCorrectCode((String) queryResponse[1]);
+            dto.setCorrectLongDesc((String) queryResponse[2]);
+            dto.setBusinessUnit((String) queryResponse[3]);
+            dto.setOrigBusinessUnit((String) queryResponse[4]);
+            dto.setCaTypeCaCdRelPk(Long.parseLong(((Number) queryResponse[5]).toString()));
+            return dto;
+        }
+        return null;
+    }
+    
+    public boolean verifyCaTypeCorrectCdRelRecord(CaTypeCaCdRel caTypeCategoryCdRel) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria ca = session.createCriteria(CaTypeCcCdRel.class);
+        ca.add(Restrictions.eq("caTypeCaCdRelPk", caTypeCategoryCdRel.getCaTypeCaCdRelPk()));
+        List<CaTypeCaCdRel> items = (List<CaTypeCaCdRel>)ca.list();
+        return !items.isEmpty();
+    }
+    
+    public void updateSaveCaTypeCorrectCdRelRecord(CaTypeCaCdRel caTypeCorrectCdRel, boolean isNew) {
+        Session session = sessionFactory.getCurrentSession();
+        
+        if(isNew) {
+            session.save(caTypeCorrectCdRel);
+        } else {
+            session.update(caTypeCorrectCdRel);
+        }
+    }
+    
+    public Boolean deleteCaTypeCorrectCdRelRecord(String caType, String correctCode, String businessUnit) {
+        StringBuilder sb = new StringBuilder(2048);
+        sb.append("DELETE \n");
+        sb.append(" FROM CA_TYPE_CA_CD_REL CA_TYPE_CA_CD_REL \n");
+        sb.append(" WHERE CA_TYPE_CA_CD_REL.CA_TYPE = (:caType) \n");
+        sb.append(" AND CA_TYPE_CA_CD_REL.CORRECT_CODE = (:correctCode) \n");
+        sb.append(" AND CA_TYPE_CA_CD_REL.BUSINESS_UNIT = (:businessUnit) \n");
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sb.toString());
+
+        query.setParameter("caType", caType);
+        query.setParameter("correctCode", correctCode);
+        query.setParameter("businessUnit", businessUnit);
+        query.executeUpdate();
+        return true;
+    }
+    
+    public List<CaTypeDefectLocRelDTO> getCaTypeDefectLocRelList(String caType, List<String> businessUnits){
+        StringBuilder sql = new StringBuilder(512);
+        sql.append("SELECT CA_TYPE_DEFECT_LOCATION_REL.CA_TYPE, ");
+        sql.append(" CA_TYPE_DEFECT_LOCATION_REL.DEFECT_LOCATION, ");
+        sql.append(" G_DEFECT_LOCATION.DEFECT_LOC_DESC, ");
+        sql.append(" CA_TYPE_DEFECT_LOCATION_REL.BUSINESS_UNIT, ");
+        sql.append(" CA_TYPE_DEFECT_LOCATION_REL.ORIG_BUSINESS_UNIT, ");
+        sql.append(" CA_TYPE_DEFECT_LOCATION_REL.CA_TYPE_DEFECT_LOC_REL_PK ");
+        sql.append(" FROM CA_TYPE_DEFECT_LOCATION_REL CA_TYPE_DEFECT_LOCATION_REL, G_DEFECT_LOCATION G_DEFECT_LOCATION ");
+        sql.append(" WHERE CA_TYPE_DEFECT_LOCATION_REL.BUSINESS_UNIT IN (:businessUnits) ");
+        sql.append(" AND CA_TYPE_DEFECT_LOCATION_REL.CA_TYPE = (:caType) ");
+        sql.append(" AND CA_TYPE_DEFECT_LOCATION_REL.DEFECT_LOCATION = G_DEFECT_LOCATION.DEFECT_LOCATION \n");
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+
+        query.setParameterList("businessUnits", businessUnits);
+        query.setParameter("caType", caType);
+
+        List<Object[]> queryResponse = query.list();
+        List<CaTypeDefectLocRelDTO> response = new ArrayList<>();
+        if(queryResponse != null && !queryResponse.isEmpty()) {
+            for(Object[] entry : queryResponse) {
+                CaTypeDefectLocRelDTO dto = new CaTypeDefectLocRelDTO();
+                dto.setCaType((String)entry[0]);
+                dto.setDefectLocation((String)entry[1]);
+                dto.setDefectLocDesc((String)entry[2]);
+                dto.setBusinessUnit((String)entry[3]);
+                dto.setOrigBusinessUnit((String)entry[4]);
+                dto.setCaTypeDefectLocRelPk(Long.parseLong(((Number)entry[5]).toString()));
+                response.add(dto);
+            }
+        }
+        return response;
+    }
+    
+    public CaTypeDefectLocRelDTO getCaTypeDefectLocRel(String caType, String defectLocation, List<String> businessUnits){
+        StringBuilder sql = new StringBuilder(512);
+        sql.append("SELECT CA_TYPE_DEFECT_LOCATION_REL.CA_TYPE, ");
+        sql.append(" CA_TYPE_DEFECT_LOCATION_REL.DEFECT_LOCATION, ");
+        sql.append(" G_DEFECT_LOCATION.DEFECT_LOC_DESC, ");
+        sql.append(" CA_TYPE_DEFECT_LOCATION_REL.BUSINESS_UNIT, ");
+        sql.append(" CA_TYPE_DEFECT_LOCATION_REL.ORIG_BUSINESS_UNIT, ");
+        sql.append(" CA_TYPE_DEFECT_LOCATION_REL.CA_TYPE_DEFECT_LOC_REL_PK ");
+        sql.append(" FROM CA_TYPE_DEFECT_LOCATION_REL CA_TYPE_DEFECT_LOCATION_REL, G_DEFECT_LOCATION G_DEFECT_LOCATION ");
+        sql.append(" WHERE CA_TYPE_DEFECT_LOCATION_REL.BUSINESS_UNIT IN (:businessUnits) ");
+        sql.append(" AND CA_TYPE_DEFECT_LOCATION_REL.CA_TYPE = (:caType) ");
+        sql.append(" AND CA_TYPE_DEFECT_LOCATION_REL.DEFECT_LOCATION = (:defectLocation) ");
+        sql.append(" AND CA_TYPE_DEFECT_LOCATION_REL.DEFECT_LOCATION = G_DEFECT_LOCATION.DEFECT_LOCATION \n");
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+
+        query.setParameterList("businessUnits", businessUnits);
+        query.setParameter("caType", caType);
+        query.setParameter("defectLocation", defectLocation);
+
+        Object[] queryResponse = (Object[]) query.uniqueResult();
+        if (queryResponse != null) {
+            CaTypeDefectLocRelDTO dto = new CaTypeDefectLocRelDTO();
+            dto.setCaType((String) queryResponse[0]);
+            dto.setDefectLocation((String) queryResponse[1]);
+            dto.setDefectLocDesc((String) queryResponse[2]);
+            dto.setBusinessUnit((String) queryResponse[3]);
+            dto.setOrigBusinessUnit((String) queryResponse[4]);
+            dto.setCaTypeDefectLocRelPk(Long.parseLong(((Number) queryResponse[5]).toString()));
+            return dto;
+        }
+        return null;
+    }
+    
+    public boolean verifyCaTypeDefectLocRelRecord(CaTypeDefectLocationRel caTypeCategoryCdRel) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria ca = session.createCriteria(CaTypeCcCdRel.class);
+        ca.add(Restrictions.eq("caTypeDefectLocRelPk", caTypeCategoryCdRel.getCaTypeDefectLocRelPk()));
+        List<CaTypeDefectLocationRel> items = (List<CaTypeDefectLocationRel>)ca.list();
+        return !items.isEmpty();
+    }
+    
+    public void updateSaveCaTypeDefectLocRelRecord(CaTypeDefectLocationRel caTypeDefectLocRel, boolean isNew) {
+        Session session = sessionFactory.getCurrentSession();
+        
+        if(isNew) {
+            session.save(caTypeDefectLocRel);
+        } else {
+            session.update(caTypeDefectLocRel);
+        }
+    }
+    
+    public Boolean deleteCaTypeDefectLocRelRecord(String caType, String defectLocation, String businessUnit) {
+        StringBuilder sb = new StringBuilder(2048);
+        sb.append("DELETE \n");
+        sb.append(" FROM CA_TYPE_DEFECT_LOCATION_REL CA_TYPE_DEFECT_LOCATION_REL \n");
+        sb.append(" WHERE CA_TYPE_DEFECT_LOCATION_REL.CA_TYPE = (:caType) \n");
+        sb.append(" AND CA_TYPE_DEFECT_LOCATION_REL.DEFECT_LOCATION = (:defectLocation) \n");
+        sb.append(" AND CA_TYPE_DEFECT_LOCATION_REL.BUSINESS_UNIT = (:businessUnit) \n");
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sb.toString());
+
+        query.setParameter("caType", caType);
+        query.setParameter("defectLocation", defectLocation);
+        query.setParameter("businessUnit", businessUnit);
+        query.executeUpdate();
+        return true;
+    }
 }
