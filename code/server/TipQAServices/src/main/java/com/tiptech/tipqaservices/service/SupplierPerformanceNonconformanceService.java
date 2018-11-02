@@ -1,3 +1,4 @@
+// LINT_TAG FBD3D45DA0E35F12EEC7E20E5759AFA52CBD396E2FF89DF3108D5B9FAA4D7C79
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -28,7 +29,6 @@ import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
-import java.util.Objects;
 import static java.util.Objects.isNull;
 import java.util.stream.Collectors;
 import org.apache.logging.log4j.LogManager;
@@ -71,11 +71,11 @@ public class SupplierPerformanceNonconformanceService {
         List<SupplierNCRecord> ncRecordList = nonconformanceRatingDAO.getSupplierNonconformanceRecords(
              spSupplierSearch, srSetup, childBusinessUnitList, businessUnitMBUList, startDateOfMonth, endDateOfMonth);
         
-        if (!Objects.isNull(ncRecordList) && !ncRecordList.isEmpty()) {
+        if (!isNull(ncRecordList) && !ncRecordList.isEmpty()) {
 
             ncRecordList.forEach((dto) -> {
                 List<SupplierNcLetterAndLineLevel> ncDetails = nonconformanceRatingDAO.getLineAndLetterLevelDetails(dto.getNcsn(), dto.getBusinessUnit(), businessUnitMBUList);
-                if (!Objects.isNull(ncDetails) && !ncDetails.isEmpty()) {
+                if (!isNull(ncDetails) && !ncDetails.isEmpty()) {
                     for (SupplierNcLetterAndLineLevel ncLineDetails : ncDetails) {
                         SupplierNCLineRecords nonconformance = new SupplierNCLineRecords();
                         nonconformance.setNcsn(dto.getNcsn());
@@ -131,7 +131,7 @@ public class SupplierPerformanceNonconformanceService {
         List<SupplierNCLineRecords> resultList = getSupplierNonconformanceRecords(spSupplierSearch, 
                 srSetup, childBusinessUnitList, businessUnitMBUList, startDateOfMonth, endDateOfMonth);
         
-        if (!Objects.isNull(resultList) && !resultList.isEmpty()) {
+        if (!isNull(resultList) && !resultList.isEmpty()) {
             ncRate.setActivity(SUPPLIER_PERFORMANCE_ACTIVITY_TYPE.ACTIVITY_NC);
             calculateNcRating(srSetup, spSupplierRatingResult, resultList);            
         } else {
@@ -231,10 +231,11 @@ public class SupplierPerformanceNonconformanceService {
     public SpNcRate getPriorMonthNcRating(SrVendorRateQm priorSrVendorRateQm) {
         SpNcRate priorNcRating = new SpNcRate();
 
+        /**Carry forward only final rating not other things such as quantities**/
         priorNcRating.setTrueRating(priorSrVendorRateQm.getNcOverall());
         priorNcRating.setFinalRating(priorSrVendorRateQm.getNcOverallFinal());
-        priorNcRating.setNcLotsEval(priorSrVendorRateQm.getNcOverallLots());
-        priorNcRating.setNcPcsEval(priorSrVendorRateQm.getNcOverallPieces());
+//        priorNcRating.setNcLotsEval(priorSrVendorRateQm.getNcOverallLots());
+//        priorNcRating.setNcPcsEval(priorSrVendorRateQm.getNcOverallPieces());
 
         return priorNcRating;
     }

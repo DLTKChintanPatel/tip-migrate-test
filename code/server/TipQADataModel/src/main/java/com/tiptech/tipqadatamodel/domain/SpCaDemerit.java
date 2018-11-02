@@ -1,3 +1,4 @@
+// LINT_TAG E0DAAF133E1423897E42C5907CDD90E4002D3764C3FD15A95A0177E4BA3A0933
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,7 +7,6 @@
 package com.tiptech.tipqadatamodel.domain;
 
 import java.math.BigDecimal;
-import java.math.MathContext;
 import static java.util.Objects.isNull;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -16,7 +16,7 @@ import org.apache.logging.log4j.Logger;
  * @author mob
  */
 //Supplier Performance: CaRate/Demerit
-public class SpCaDemerit {
+public class SpCaDemerit implements Cloneable{
    
     final static Logger logger = LogManager.getLogger(SpCaDemerit.class);
     
@@ -102,5 +102,10 @@ public class SpCaDemerit {
                 pointModCA, pointModLateAction, pointModLateResponse);
     }
     
+    @Override
+    public SpCaDemerit clone() throws CloneNotSupportedException {
+        SpCaDemerit clonedObj = (SpCaDemerit) super.clone();
+        return clonedObj;
+    }
     
 }

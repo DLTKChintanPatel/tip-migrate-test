@@ -1,3 +1,4 @@
+// LINT_TAG 172BA4D827EFF32CDB3033488987A9B5D28F2282382A0B74F29ACC8DC8A726EB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -15,7 +16,7 @@ import org.apache.logging.log4j.Logger;
  * @author mob
  */
 //Supplier Performance: PO Delivery
-public class SpxDelivery extends SpDelivery {
+public class SpxDelivery extends SpDelivery implements Cloneable{
     
     final static Logger logger = LogManager.getLogger(SpxDelivery.class);
     
@@ -84,6 +85,12 @@ public class SpxDelivery extends SpDelivery {
 
     public void calculateResultOutstanding() {
         this.resultOutstanding = SpxDelivery.calculateResultOutstanding(this.qtyOrdered, super.getQtyTotal());
+    }
+    
+    @Override
+    public SpxDelivery clone() throws CloneNotSupportedException {
+        SpxDelivery clonedObj = (SpxDelivery) super.clone();
+        return clonedObj;
     }
 
 }

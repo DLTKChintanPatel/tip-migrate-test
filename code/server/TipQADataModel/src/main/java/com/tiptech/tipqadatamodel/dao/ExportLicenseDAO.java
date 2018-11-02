@@ -1,4 +1,4 @@
-// LINT_TAG 32A6D9F370BDEDC0D8F4D24B7421CC19CCD0F22E6AB93A6B18913287BC806B9E
+// LINT_TAG F2C7B924DD38225C4C0FCAF25779AA3B5743E969BB49E964A1A62104399AD7AF
 package com.tiptech.tipqadatamodel.dao;
 
 import static com.tiptech.tipqadatamodel.dao.GApprovalGroupsDAO.logger;
@@ -183,7 +183,7 @@ public class ExportLicenseDAO extends BaseDAO {
             Date exportDateValidTo,
             String exportType,
             String pmddtcCode,
-            String isLicenseDeleted) {
+            String rStatus) {
 
         List<AcExportLicense> approvalGroupsList = null;
         try {
@@ -235,8 +235,8 @@ public class ExportLicenseDAO extends BaseDAO {
                     predicates.add(builder.equal(root.get("pmddtcCode"), pmddtcCode));
                 }
             }
-            if (!StringHelper.isNullorEmpty(isLicenseDeleted)) {
-                predicates.add(builder.equal(root.get("isLicenseDeleted"), isLicenseDeleted));
+            if (!StringHelper.isNullorEmpty(rStatus)) {
+                predicates.add(builder.equal(root.get("RStatus"), rStatus));
             }
             
             if (businessUnitList != null && !businessUnitList.isEmpty()) {

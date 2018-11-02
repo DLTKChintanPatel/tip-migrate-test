@@ -1,4 +1,4 @@
-// LINT_TAG 653E30901B2545D63DACC62989342BD336F10F11F6CEA3DED04585D0E784FC2
+// LINT_TAG FE9A8E1DB3A0B6420E8FA1F1CEE69DEB0E08E964CE4C748F3ED6F37D61833C5D
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcIdSupplierRel;
@@ -1008,9 +1008,9 @@ public class AccessControlDAO extends BaseDAO {
 
     public List<AcIdCountryCodeRelAuditDTO> getAcIdCountryCodeRelAuditByLoginId(String loginid) {
         StringBuilder sql = new StringBuilder(2048);
-        sql.append("SELECT AC_ID_COUNTRY_CODE_REL_AUDIT.*, G_COUNTRY_CODE.COUNTRY_NAME FROM AC_ID_COUNTRY_CODE_REL_AUDIT, G_COUNTRY_CODE")
-                .append(" WHERE (AC_ID_COUNTRY_CODE_REL_AUDIT.COUNTRY_CODE = G_COUNTRY_CODE.COUNTRY_CODE(+))")
-                .append(" AND (AC_ID_COUNTRY_CODE_REL_AUDIT.LOGINID = :loginid)")
+        sql.append("SELECT AC_ID_COUNTRY_CODE_REL_AUDIT.*, G_COUNTRY_CODE.COUNTRY_NAME FROM AC_ID_COUNTRY_CODE_REL_AUDIT LEFT JOIN G_COUNTRY_CODE")
+                .append(" ON (AC_ID_COUNTRY_CODE_REL_AUDIT.COUNTRY_CODE = G_COUNTRY_CODE.COUNTRY_CODE)")
+                .append(" WHERE (AC_ID_COUNTRY_CODE_REL_AUDIT.LOGINID = :loginid)")
                 .append(" ORDER BY AC_ID_COUNTRY_CODE_REL_AUDIT.DATE_MODIFIED, AC_ID_COUNTRY_CODE_REL_AUDIT.COUNTRY_CODE");
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
