@@ -1,3 +1,4 @@
+// LINT_TAG F3D2F0C8D460BEC60C607E4A2D1D53EAC92C7F8A2A03A5728A8F10E70DC9DE88
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -135,7 +136,7 @@ public class SupplierPerformanceRIQualityService {
         List<SupplierRIQuality> resultList = getSupplierRIQualityRecords(spSupplierSearch, 
                 srSetup, childBusinessUnitList, businessUnitMBUList, startDateOfMonth, endDateOfMonth);
         
-        if (!Objects.isNull(resultList) && !resultList.isEmpty()) {
+        if (!isNull(resultList) && !resultList.isEmpty()) {
 
             calculateRIQualityResult(srSetup, riQualityRating, resultList);
             
@@ -218,21 +219,23 @@ public class SupplierPerformanceRIQualityService {
     public SpRIQuality getPriorMonthQualityRating(BaseVendorRate priorBaseVendorRate,
             SrVendorRateQm priorSrVendorRateQm) {
         SpRIQuality priorRIQualityRating = new SpRIQuality();
-        SpQuality qualityPieces = priorRIQualityRating.getQualityPieces();
-        SpQuality qualityLots = priorRIQualityRating.getQualityLots();
+//        SpQuality qualityPieces = priorRIQualityRating.getQualityPieces();
+//        SpQuality qualityLots = priorRIQualityRating.getQualityLots();
+//
+//        qualityPieces.setQtyAccepted(priorBaseVendorRate.getQtyAcc());
+//        qualityPieces.setQtyRejected(priorBaseVendorRate.getQtyRej());
+//        qualityPieces.setResult(priorBaseVendorRate.getQtyPercentAcc());
+//        qualityLots.setQtyAccepted(priorBaseVendorRate.getLotAcc());
+//        qualityLots.setQtyRejected(priorBaseVendorRate.getLotRej());
+//        qualityLots.setResult(priorBaseVendorRate.getLotPercentAcc());
 
-        qualityPieces.setQtyAccepted(priorBaseVendorRate.getQtyAcc());
-        qualityPieces.setQtyRejected(priorBaseVendorRate.getQtyRej());
-        qualityPieces.setResult(priorBaseVendorRate.getQtyPercentAcc());
-        qualityLots.setQtyAccepted(priorBaseVendorRate.getLotAcc());
-        qualityLots.setQtyRejected(priorBaseVendorRate.getLotRej());
-        qualityLots.setResult(priorBaseVendorRate.getLotPercentAcc());
+        /**Carry forward only final rating not other things such as quantities**/
         priorRIQualityRating.setResult(priorBaseVendorRate.getRiQuality());
-        if (!isNull(priorSrVendorRateQm)) {
-            priorRIQualityRating.setTotalDefects(priorSrVendorRateQm.getTotalDefectQty());
-            priorRIQualityRating.setTotalOpportunityCount(priorSrVendorRateQm.getTotalOpportunityCount());
-            priorRIQualityRating.setTotalQty(priorSrVendorRateQm.getTotalReceivingQty());
-        }
+//        if (!isNull(priorSrVendorRateQm)) {
+//            priorRIQualityRating.setTotalDefects(priorSrVendorRateQm.getTotalDefectQty());
+//            priorRIQualityRating.setTotalOpportunityCount(priorSrVendorRateQm.getTotalOpportunityCount());
+//            priorRIQualityRating.setTotalQty(priorSrVendorRateQm.getTotalReceivingQty());
+//        }
 
         return priorRIQualityRating;
     }

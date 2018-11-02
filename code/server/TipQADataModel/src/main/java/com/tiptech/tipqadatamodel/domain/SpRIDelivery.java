@@ -1,3 +1,4 @@
+// LINT_TAG 81D5FA2F17F0160C41F67454EABBD5D863DF61215464A90C9563415D89A14DF0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -14,7 +15,7 @@ import org.apache.logging.log4j.Logger;
  */
 
 //Supplier Performance: RIDelivery
-public class SpRIDelivery extends SpRIRate {    
+public class SpRIDelivery extends SpRIRate implements Cloneable {    
     final static Logger logger = LogManager.getLogger(SpRIDelivery.class);
     
     private SpDelivery deliveryPieces;
@@ -40,6 +41,14 @@ public class SpRIDelivery extends SpRIRate {
 
     public void setDeliveryLots(SpDelivery deliveryLots) {
         this.deliveryLots = deliveryLots;
+    }
+
+    @Override
+    public SpRIDelivery clone() throws CloneNotSupportedException {
+        SpRIDelivery clonedObj = (SpRIDelivery) super.clone();
+        clonedObj.deliveryLots = this.deliveryLots.clone();
+        clonedObj.deliveryPieces = this.deliveryPieces.clone();
+        return clonedObj; 
     }
 
 }

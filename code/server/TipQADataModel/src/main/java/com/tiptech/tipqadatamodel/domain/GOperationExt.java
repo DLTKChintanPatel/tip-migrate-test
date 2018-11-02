@@ -1,3 +1,4 @@
+// LINT_TAG B4B39DBD51335F40F86B71E02961513622722F9D2AD4AC3B82C5E7C21808B622
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,7 +10,7 @@ package com.tiptech.tipqadatamodel.domain;
  *
  * @author aef
  */
-public class GOperationExt implements java.io.Serializable{
+public class GOperationExt extends DomainBase{
     private String operationCode;
     private String businessUnit;
     private long revision; //links to gOperation or gOperationHist

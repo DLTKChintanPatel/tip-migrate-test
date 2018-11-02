@@ -1,4 +1,4 @@
-// LINT_TAG 7C3D4CB705CF299A10107A60F2DF7AF2A9EBBA66D618A3FBA35503137F04FCE9
+// LINT_TAG A4051E6649916537024770C0BD00136FCB67E0A70EAD34E8E7178E339D7F983A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -16,7 +16,7 @@ import java.util.Date;
  *
  * @author aef
  */
-public class IpPgrpToCritExt implements java.io.Serializable{
+public class IpPgrpToCritExt extends DomainBase{
     
     private long ipPgrpToCritPk;
     private String revisedBy;

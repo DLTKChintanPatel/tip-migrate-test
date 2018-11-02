@@ -1,3 +1,4 @@
+// LINT_TAG DEAA22F4A55259E495784B0369A73A7844492AE93AFF3025E25E784295D73BF9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -13,7 +14,7 @@ import java.math.BigDecimal;
  * @author mwi
  */
 
-public class SrVendorRateQic implements java.io.Serializable {
+public class SrVendorRateQic extends DomainBase {
     private String supplierNumber;
     private String siteCode;
     private String qicCode;

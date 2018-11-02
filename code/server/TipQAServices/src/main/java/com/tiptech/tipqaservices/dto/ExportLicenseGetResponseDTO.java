@@ -1,4 +1,4 @@
-// LINT_TAG 4A68E366BB494A18920D79E577F2C53DC6D03820432DA316127AC03757EDBB3F
+// LINT_TAG 1B50AD639C74AEA50FBEE25E064B839BE7F5F1E36F05543A92CAF819885F6734
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,7 +8,7 @@
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.domain.AcExportLicense;
-import com.tiptech.tipqadatamodel.domain.AcExportLicenseDetail;
+import com.tiptech.tipqadatamodel.dto.AcExportLicenseDetailDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import java.util.List;
 
@@ -16,7 +16,7 @@ import java.util.List;
 public class ExportLicenseGetResponseDTO extends BaseDTO{
     
     private AcExportLicense exportLicenseRecord;
-    private List<AcExportLicenseDetail> exportLicenseRelations;
+    private List<AcExportLicenseDetailDTO> exportLicenseRelations;
 
     public AcExportLicense getExportLicenseRecord() {
         return exportLicenseRecord;
@@ -26,11 +26,11 @@ public class ExportLicenseGetResponseDTO extends BaseDTO{
         this.exportLicenseRecord = exportLicenseRecord;
     }
 
-    public List<AcExportLicenseDetail> getExportLicenseRelations() {
+    public List<AcExportLicenseDetailDTO> getExportLicenseRelations() {
         return exportLicenseRelations;
     }
 
-    public void setExportLicenseRelations(List<AcExportLicenseDetail> exportLicenseRelations) {
+    public void setExportLicenseRelations(List<AcExportLicenseDetailDTO> exportLicenseRelations) {
         this.exportLicenseRelations = exportLicenseRelations;
     }
 

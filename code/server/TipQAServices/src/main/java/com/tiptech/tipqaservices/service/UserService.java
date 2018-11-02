@@ -1,4 +1,4 @@
-// LINT_TAG E82156088DFC5CCAA0B782EDD10D498D17767A901124ACF248E525E4795FDDA3
+// LINT_TAG 2D4D2AAD0569D1A2369FF4841B0BD0868822183FCAA608060B88724ADEB24C9D
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -499,6 +499,8 @@ public class UserService {
                 userLoginResponseDTO.setShowDashboard( userPref.showDashboard );
             }
         }
+        
+//        exportLicenseService.checkAllRestricted();
                  
         return userLoginResponseDTO;
     }

@@ -1,8 +1,9 @@
+// LINT_TAG 9EAE112A0B8793148EE4F93DCAC2DBB9FE07381FD959C8AD707949A4BBD32DD3
 package com.tiptech.tipqadatamodel.domain;
 
 import java.util.Date;
 
-public class NcDispManagerHist implements java.io.Serializable {
+public class NcDispManagerHist extends DomainBase {
 
      private long ncDispManagerHistPk;
      private long ncsn;

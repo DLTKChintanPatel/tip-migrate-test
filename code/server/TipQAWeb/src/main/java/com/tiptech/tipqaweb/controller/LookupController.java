@@ -1,4 +1,4 @@
-// LINT_TAG 6BA0A5AAA19B60B1804D0469B47E773945711D0A7E258638191079EABF3899F3
+// LINT_TAG 1E2B9FE3A5DD088B73701E21CCED42A92079402130F604BC17306AEDAB305B37
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,6 +8,8 @@ package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.BinLocationDTO;
+import com.tiptech.tipqadatamodel.dto.ClauseCodeListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ClauseCodeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DefectCodeFindFormRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DefectCodeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FindAssigneeRequestDTO;
@@ -468,6 +470,22 @@ public class LookupController {
         } catch (Exception e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
             response = new FindFormRouteCodeResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/find/getClauseCodes", method = RequestMethod.PUT)
+    public ClauseCodeListResponseDTO getClauseCodeList(@RequestBody ClauseCodeListRequestDTO req) {
+        ClauseCodeListResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = lookupService.getClauseCodeList(req);
+            }
+        } catch (Exception e) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new ClauseCodeListResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }

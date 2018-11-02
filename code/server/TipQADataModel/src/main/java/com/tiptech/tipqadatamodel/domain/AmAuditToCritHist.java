@@ -1,3 +1,4 @@
+// LINT_TAG 26519155D9BC35349F20286943A93D4FAC68917C6B5920CD6A1E3782A8663169
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -5,14 +6,14 @@
  */
 package com.tiptech.tipqadatamodel.domain;
 
-import java.io.Serializable;
+
 import java.util.Date;
 
 /**
  *
  * @author pkk
  */
-public class AmAuditToCritHist implements Serializable {
+public class AmAuditToCritHist extends DomainBase {
     
     private long amAuditToCritPk;
     private String auditTypeCode;

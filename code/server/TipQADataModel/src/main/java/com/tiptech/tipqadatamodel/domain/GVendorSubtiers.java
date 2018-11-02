@@ -1,3 +1,4 @@
+// LINT_TAG 8C298FC93D261B4889D9D7B71873CBA93B6B0058063F54837F049A0CCB28F79C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -5,13 +6,13 @@
  */
 package com.tiptech.tipqadatamodel.domain;
 
-import java.io.Serializable;
+
 
 /**
  *
  * @author pkk
  */
-public class GVendorSubtiers implements Serializable {
+public class GVendorSubtiers extends DomainBase {
     private long GVendorSitesPk;
     private long GVendorPk;
     
@@ -43,5 +44,12 @@ public class GVendorSubtiers implements Serializable {
         GVendorSubtiers noob = (GVendorSubtiers)obj;
         return (GVendorPk == noob.getGVendorPk() && GVendorSitesPk == noob.getGVendorSitesPk());
     }
-    
+
+    @Override
+    public int hashCode() {
+        int hash = 3;
+        hash = 83 * hash + (int) (this.GVendorSitesPk ^ (this.GVendorSitesPk >>> 32));
+        hash = 83 * hash + (int) (this.GVendorPk ^ (this.GVendorPk >>> 32));
+        return hash;
+    }
 }

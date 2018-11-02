@@ -1,3 +1,4 @@
+// LINT_TAG D89110109797E51C28A87DC92D04D1C4705F5878F0FD057847493B5E279FAB3A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -11,7 +12,7 @@ import java.util.Date;
  *
  * @author Dhaivat
  */
-public class GTransactionAudit implements java.io.Serializable {
+public class GTransactionAudit extends DomainBase {
     private long transactionSN;
     private String loginId;
     private String applicationId;

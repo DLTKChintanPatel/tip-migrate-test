@@ -1,4 +1,4 @@
-// LINT_TAG FC5EF1CCF25D122D32247B67E7D9396C5A4A80A96119AF02B50692E634125E23
+// LINT_TAG A165A95AA128BD24EA78D818E154E4E862101615CAC73512264983FDEB86AA86
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -20,6 +20,7 @@ import com.tiptech.tipqadatamodel.dao.DepartmentDAO;
 import com.tiptech.tipqadatamodel.dao.DispositionCodesDAO;
 import com.tiptech.tipqadatamodel.dao.FindPersonOrApprGrpDAO;
 import com.tiptech.tipqadatamodel.dao.GCauseCodesDAO;
+import com.tiptech.tipqadatamodel.dao.GClauseCodeDAO;
 import com.tiptech.tipqadatamodel.dao.GInspSkillLevelDAO;
 import com.tiptech.tipqadatamodel.dao.GManufacturerDAO;
 import com.tiptech.tipqadatamodel.dao.GProcessCodesDAO;
@@ -50,6 +51,7 @@ import com.tiptech.tipqadatamodel.domain.ChProductGroup;
 import com.tiptech.tipqadatamodel.domain.ChProductSubgroup;
 import com.tiptech.tipqadatamodel.domain.GAltItem;
 import com.tiptech.tipqadatamodel.domain.GCauseCodes;
+import com.tiptech.tipqadatamodel.domain.GClauseCode;
 import com.tiptech.tipqadatamodel.domain.GContract;
 import com.tiptech.tipqadatamodel.domain.GCountryCode;
 import com.tiptech.tipqadatamodel.domain.GDefectCodes;
@@ -77,6 +79,8 @@ import com.tiptech.tipqadatamodel.domain.RiRecord;
 import com.tiptech.tipqadatamodel.domain.RiSerial;
 import com.tiptech.tipqadatamodel.domain.RiTransact;
 import com.tiptech.tipqadatamodel.dto.BinLocationDTO;
+import com.tiptech.tipqadatamodel.dto.ClauseCodeListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ClauseCodeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DMTemplateDTO;
 import com.tiptech.tipqadatamodel.dto.DefectCodeFindFormRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DefectCodeListResponseDTO;
@@ -326,6 +330,9 @@ public class LookupService {
         
     @Autowired
     private MemoService memoService;
+    
+    @Autowired
+    private GClauseCodeDAO gClauseCodeDAO;
     
     final static Logger logger = LogManager.getLogger(LookupService.class);
     
@@ -667,6 +674,14 @@ public class LookupService {
         List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         List<RiRecord> receiverList = riRecordDAO.getReceiverList(req, businessUnits);
         response.setReceiverList(receiverList);
+        return response;
+    }
+
+    public ClauseCodeListResponseDTO getClauseCodeList(ClauseCodeListRequestDTO req) {
+        ClauseCodeListResponseDTO response = new ClauseCodeListResponseDTO();
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<GClauseCode> clauseCodeList = gClauseCodeDAO.listClauseCodes(businessUnits, req);
+        response.setClauseCodeList(clauseCodeList);
         return response;
     }
 

@@ -1,4 +1,4 @@
-// LINT_TAG 6732FF2988B32B2F1F557B583F1C6336439189EF11565A2EECCEDF57CE964781
+// LINT_TAG AE329B57D1E862A26F7E1C6CA5830F738A63691045F8B38F33217C6209F37D62
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,7 +8,7 @@
 package com.tiptech.tipqadatamodel.domain;
 
 
-public class GUiElementsRevisions implements java.io.Serializable {
+public class GUiElementsRevisions extends DomainBase {
     
     private String moduleName;
     private long moduleSn;

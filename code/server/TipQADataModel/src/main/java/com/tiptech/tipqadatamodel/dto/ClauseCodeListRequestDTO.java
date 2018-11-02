@@ -1,4 +1,4 @@
-// LINT_TAG DAE9F0681B16D4EE786BA9FCB0E6F8B1B0B4473739A43CB64FCB5E700B3B7437
+// LINT_TAG E0EA5E1CE3B231F10B4D4EFBD9CD94BEAE90EFEBB4FB30263B67943232B74D09
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -55,4 +55,9 @@ public class ClauseCodeListRequestDTO extends BaseRequestDTO {
         return result;
     }
 
+    @Override
+    public String toString() {
+        return "FindFormClauseCodeRequestDTO{" + "clauseCode=" + clauseCode + ", description=" + clauseDesc + '}';
+    }
+    
 }

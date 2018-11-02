@@ -404,7 +404,7 @@
       <column length="15" name="SITE_CODE"/>
     </property>
     <property name="customerNcnumber" type="string">
-      <column length="15" name="CUSTOMER_NCNUMBER">
+      <column length="40" name="CUSTOMER_NCNUMBER">
         <comment>The Customer Number of the Nonconformance record.</comment>
       </column>
     </property>

@@ -1,4 +1,4 @@
-// LINT_TAG 35D25249AA566F1E7EE83006BB2F880B626A13D6EC52CFC1E1539AFB7B19635B
+// LINT_TAG 49B312BB15930013492B9D94F4F1A8860C0A3C1EF17BB088C8E100FB5569BBDD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -687,7 +687,10 @@ public class DashboardService {
                                 } // end of opgroup = date
                                 break;
                             default:
-                                temp = ((String) value.get(0)).replace("'", "''");
+                                temp = ((String) value.get(0));
+                                if(!"choicemulti".equals(op.getValueType())) {
+                                    temp = ((String) value.get(0)).replace("'", "''");
+                                }
                                 break;
                         } // end of switch on opGroup
                     }

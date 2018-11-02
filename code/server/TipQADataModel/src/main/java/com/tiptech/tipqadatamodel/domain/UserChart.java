@@ -1,9 +1,10 @@
+// LINT_TAG DC5B513D9D578ECFDD3E7D7D588FD815910A0FBA97C29EA3F95E7480E8DA7E8F
 package com.tiptech.tipqadatamodel.domain;
 
-import java.io.Serializable;
+
 import java.util.Date;
 
-public class UserChart implements Serializable {
+public class UserChart extends DomainBase {
 
     private Long userCharPK;
     private String loginId;

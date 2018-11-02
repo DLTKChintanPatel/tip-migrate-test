@@ -1,3 +1,4 @@
+// LINT_TAG 4E6C578627CC49ED7C010996E8F3021D28E318BB4E45ECB85C53C55EE982364B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -5,7 +6,6 @@
  */
 package com.tiptech.tipqadatamodel.dto;
 
-import com.tiptech.tipqadatamodel.domain.PurchasingDetailClause;
 import java.math.BigDecimal;
 import static java.util.Objects.isNull;
 
@@ -22,6 +22,7 @@ public class PurchasingDetailClauseCreateResponseDTO extends BaseDTO {
     private long clauseMtsn;
     private long attachmentGrp;
     private long riPoLineItemClausePk;   //  RI_PO_LINE_ITEM_CLAUSE_PK (1) NUMBER(10)
+    private long shipmentNumber;
 
     public PurchasingDetailClauseCreateResponseDTO() {
         super();
@@ -41,6 +42,7 @@ public class PurchasingDetailClauseCreateResponseDTO extends BaseDTO {
         if (!isNull(queryResult[6])) {
             this.riPoLineItemClausePk = ((BigDecimal)queryResult[6]).longValue();
         }
+        this.shipmentNumber = ((BigDecimal)queryResult[7]).longValue();
     }
     
     public String getBusinessUnit() {
@@ -98,4 +100,13 @@ public class PurchasingDetailClauseCreateResponseDTO extends BaseDTO {
     public void setRiPoLineItemClausePk(long riPoLineItemClausePk) {
         this.riPoLineItemClausePk = riPoLineItemClausePk;
     }
+
+    public long getShipmentNumber() {
+        return shipmentNumber;
+    }
+
+    public void setShipmentNumber(long shipmentNumber) {
+        this.shipmentNumber = shipmentNumber;
+    }
+        
 }

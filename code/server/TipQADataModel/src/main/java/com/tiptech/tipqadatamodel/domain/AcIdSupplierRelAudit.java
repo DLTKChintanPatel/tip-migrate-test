@@ -1,4 +1,4 @@
-// LINT_TAG 510ACF516219AFE57B9D295B756EEE9701A78E6FE6363BB897AB17D2B8971041
+// LINT_TAG 92120CFF02B86A1FCCEA6BB26DF4D808C246E7F9E64971820963E9B8D99DB66
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,14 +6,14 @@
  */
 package com.tiptech.tipqadatamodel.domain;
 
-import java.io.Serializable;
+
 import java.util.Date;
 
 /**
  *
  * @author avmin
  */
-public class AcIdSupplierRelAudit implements Serializable {
+public class AcIdSupplierRelAudit extends DomainBase {
     private long aCIdSupplierRelAuditPk;
     private String loginid;
     private String supplierNumber;

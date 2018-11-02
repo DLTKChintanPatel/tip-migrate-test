@@ -1,10 +1,11 @@
+// LINT_TAG A911E494A6446B5DE945FBC49525D328B0E191D6A2BD3F328F70AA268DD1B1AC
 package com.tiptech.tipqadatamodel.domain;
 
 /**
  *
  * @author Paul
  */
-public class ConditionalField implements java.io.Serializable {
+public class ConditionalField extends DomainBase {
     private String id;
     private String moduleType;
     private String displayKey;

@@ -1,3 +1,4 @@
+// LINT_TAG A1CB90A1C801D5E1F48742467CC7603ED1E31F8E69BDCCBB5FF2F641782A27CA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -12,7 +13,7 @@ import java.math.BigDecimal;
  *
  * @author mob
  */
-public class PoDelivery extends BaseDelivery implements java.io.Serializable {
+public class PoDelivery extends BaseDelivery {
 
     private String poNumber;
     private long releaseNum;

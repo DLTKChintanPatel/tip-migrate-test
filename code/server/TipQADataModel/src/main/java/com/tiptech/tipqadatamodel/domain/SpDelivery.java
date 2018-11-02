@@ -1,3 +1,4 @@
+// LINT_TAG 46C176E19973B9A763E6AD181C5909A92BDE1AEB52AEE4D15872ED8C160EF7CD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -16,7 +17,7 @@ import org.apache.logging.log4j.Logger;
  */
 
 //Supplier Performance: Delivery
-public class SpDelivery {
+public class SpDelivery implements Cloneable {
     
     final static Logger logger = LogManager.getLogger(SpDelivery.class);
 
@@ -77,7 +78,7 @@ public class SpDelivery {
         BigDecimal result = BigDecimal.ZERO;
         try {
             if (!isNull(qtyTotal) && !isNull(qtyEarlyOrLate)) {
-                if ((qtyTotal.compareTo(BigDecimal.ZERO) > 0) && (qtyEarlyOrLate.compareTo(BigDecimal.ZERO) > 0) ) {
+                if ((qtyTotal.compareTo(BigDecimal.ZERO) > 0) && (qtyEarlyOrLate.compareTo(BigDecimal.ZERO) > 0) ) {//NOPMD
                     // we need to calc % to 2 decimal
                     result = (qtyEarlyOrLate.divide(qtyTotal, 4, BigDecimal.ROUND_HALF_UP)).multiply(BigDecimal.valueOf(100L));
                 }
@@ -136,4 +137,10 @@ public class SpDelivery {
         this.resultOnTime = SpDelivery.calculateOnTime(this.qtyTotal, this.qtyEarly, this.qtyLate);
     }
 
+    public SpDelivery clone() throws CloneNotSupportedException {
+        SpDelivery clonedObj = (SpDelivery) super.clone();
+        return clonedObj; 
+    }
+
+    
 }
