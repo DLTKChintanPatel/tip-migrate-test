@@ -1,11 +1,11 @@
-// LINT_TAG DC3FD65E87B9AB8AC67734EF4DFC08028B238DBCD954D65A087A49190128D800
+// LINT_TAG 31031AF047EEFEF5FD54127E5BC6E6069B2631201B3447DCFFE23202A6463F2B
 'use strict';
 import $log from 'hlog';
 import WorkShiftController from '../workShift.controller'
 
 class WorkShiftFormViewController extends WorkShiftController {
-    constructor(workShiftFormViewService, dataService, $state, workShiftDomain, $stateParams, $q, $scope, $location, $timeout, workShiftService) {
-        super("workShiftFormView", workShiftFormViewService, dataService, $state, workShiftDomain, $stateParams, $q, $scope)
+    constructor(workShiftFormViewService, dataService, $state, workShiftDomain, $stateParams, $q, $scope, $location, $timeout, workShiftService, messageDialogBoxService) {
+        super("workShiftFormView", workShiftFormViewService, dataService, $state, workShiftDomain, $stateParams, $q, $scope, messageDialogBoxService)
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -63,8 +63,8 @@ class WorkShiftFormViewController extends WorkShiftController {
 
     validationCheck() {
         if( !this.record.workShift ) {
-            this.warningMessage = this.vari[0].ENTER_WORK_SHIFT;
-            angular.element('#warningWorkShiftForm').modal('show');
+            let warningMessage = this.vari[0].ENTER_WORK_SHIFT;
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             return true
         }
         return false;
@@ -94,8 +94,8 @@ class WorkShiftFormViewController extends WorkShiftController {
         this.workShiftFormViewService.saveOrUpdateRecord(params).then(data => {
             if (data.message) {
                 let message = data.message;
-                this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
-                angular.element('#warningWorkShiftForm').modal('show');
+                let warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else if (data.workShiftRecord) {
                 if (!params.isNew) {
                     let workShiftRecord = angular.copy(data.workShiftRecord);
@@ -118,6 +118,33 @@ class WorkShiftFormViewController extends WorkShiftController {
                 this.clearDomainFlags();
             }
         })
+    }
+
+    cleanup(eventType, event) {
+        $log.info("cleanup eventType =" + eventType);
+        var doLogout = true;
+        switch (eventType) {
+            case "stateChange":
+                super.cleanup();
+                $log.info("goingtostate=", super.getGoingToState());
+                if (this.checkNavigationValidity()) {
+                    event.preventDefault();
+                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                }
+                doLogout = false;
+
+                break;
+            case "tip:download":
+                doLogout = false;
+                break;
+            case "unloadHandler":
+            case "tip:logout":
+                $log.info("unloadHandler");
+                doLogout = false;
+                break;
+        }
+        return doLogout;
     }
 }
 

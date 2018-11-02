@@ -1,4 +1,4 @@
-// LINT_TAG A7E398C10E1736CCEACC501C4D604575E593FB7A1D7F7D1968552D65ACFC80A2
+// LINT_TAG 6D861522AEBF384DD490CDEDFFB4F5630EBCB508179D1E010481E239DBF148D3
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -803,6 +803,7 @@ class ncDispositionController extends NonconformanceController {
             let readOnly = (this.ncPwAdmin.allowEditInvestigation == "1") ? "T" : "F";
             validate = (this.ncPwAdmin.allowEditInvestigation == "1" || this.ncPwAdmin.allowEditInvestigation == "2") ? "O" : "D";
             this.setElementState("ncInvestigation", readOnly, validate, (this.ncType.mustEnterInvestigation == "P") ? "T" : "F", this.ncType.editInvestOnDispTab);
+            this.investigationAttachSettings.isViewOnly = readOnly === 'T' || this.getIsStatusViewOnly();
         } else {
             setTimeout(() => this.enableDisableFields(), 0);
         }
@@ -1873,6 +1874,7 @@ class ncDispositionController extends NonconformanceController {
         this.setIsStatusViewOnly( true );
         this.dispositionAttachSettings.isViewOnly = true;
         this.standardDispoAttachSettings.isViewOnly = true;
+        this.investigationAttachSettings.isViewOnly = true;
         let combinedArrayOfAllSection = [ this.generalView, this.standardView, this.NCDrawerView ];
         super.setScreenViewOnly( combinedArrayOfAllSection );
     }
@@ -2539,6 +2541,8 @@ class ncDispositionController extends NonconformanceController {
                             this.ncData = ncData;
                             this.ncRecord = ncData.ncRecord;
                             this.updateWithNcRecord(this.ncRecord);
+                            this.determineCanEditThisStatus()
+                            this.enableDisableFields();
                             if (this.userData.restrictSupplier) {
                                 this.getDefaultContacts();
                             }

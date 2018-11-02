@@ -40,36 +40,5 @@
     </tipgrid>
 </div>
 
-<!--Reverse Completed Warning -->
-<div class="modal" id="menuItemAccessDetailsConfirmModal" tabindex="-1" role="dialog" data-backdrop="static">
-    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
-        <div class="modal-content">
-            <div class="modal-body">
-                {{vm.confirmMessage}}
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].NO}}</button>
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal" ng-click="vm.cancelAccessTypeChanges()">{{vm.vari[0].YES}}</button>
-            </div>
-        </div>
-    </div>
-</div>
-
 <accesscontrolmodule lang="vm.vari[0]" pagescope="vm"></accesscontrolmodule>
 <nonconformancemodule lang="vm.vari[0]" pagescope="vm"></nonconformancemodule>
-
-<!-- Warning Modal -->
-<div class="modal fade" id="warningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-    <div class="modal-dialog" role="document" style="margin-top: 160px;">
-        <div class="modal-content">
-            <div class="modal-body">
-                {{vm.warningMessage}}
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}">
-                    <div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div>
-                </button>
-            </div>
-        </div>
-    </div>
-</div>

@@ -1,4 +1,4 @@
-// LINT_TAG 399766657B5B5E721350E97A15719C9F106DEF70DDD93A3BCB17E660274A78DA
+// LINT_TAG 4CD7EBF670E4E9D8C12DE32D64530581442765954CFC6945BF5BE72C3BB6DE87
 'use strict';
 
 class loginIdSupplierAccessService {
@@ -101,7 +101,12 @@ class loginIdSupplierAccessService {
                 alignment: 'center',
                 dataField: 'supplierName',
                 caption: lang.SUPPLIER_NAME
-            }
+            },
+            // {
+            //     alignment: 'center',
+            //     dataField: 'siteCode',
+            //     caption: lang.SITE_CODE
+            // }
         ];
 
         return columns;

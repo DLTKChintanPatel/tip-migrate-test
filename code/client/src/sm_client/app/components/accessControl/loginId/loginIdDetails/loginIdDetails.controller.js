@@ -1,4 +1,4 @@
-// LINT_TAG D7D5717160BF92D0926544245471DDD160615FF2BB317AC9F820EF22CD31070C
+// LINT_TAG B64F1A5C257122D3A94284842A3AE55D1C0A2E2BF0965B92D4A4890313D3144C
 'use strict';
 import $log from 'hlog';
 import LoginIdController from '../loginId.controller';
@@ -7,8 +7,8 @@ import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotG
 import { openCountryCodeFindForm } from '../../../common/countryCodeFindForm/countryCodeFindForm.controller';
 
 class LoginIdDetailsController extends LoginIdController {
-    constructor(loginIdDetailsService, dataService, $state, loginIdDomain, $stateParams, $q, $scope, $location, $timeout) {
-        super('loginIdDetails', dataService, loginIdDomain, loginIdDetailsService, $state, $stateParams, $q, $scope, $timeout, $location);
+    constructor(loginIdDetailsService, dataService, $state, loginIdDomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService) {
+        super('loginIdDetails', dataService, loginIdDomain, loginIdDetailsService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.fromState = $stateParams.fromState;
@@ -16,6 +16,17 @@ class LoginIdDetailsController extends LoginIdController {
         this.parentScope = $scope.$parent.$parent.vm;
         this.loginIdCountryCodeListGridContainer = this.enums.LOGIN_ID_COUNTRY_CODE_LIST_GRID_CONTAINER;
         this.loginIdCountryCodeListGenericName = this.enums.LOGIN_ID_COUNTRY_CODE_LIST_GENERIC_NAME;
+        this.isScreenReadOnly = false;
+        this.setMenuItemAccess("ACtsFormView319");
+        if(!this.domain.isScreenReadOnly){
+            if(this.userData.menuAccessMap.ACtsAccessControlPrivileges319.accessType == "E" && this.domain.acPwAdmin && this.domain.acPwAdmin.alwFullOrLimitedLoginEdit == 0){
+                this.isScreenReadOnly = false;
+                this.domain.isScreenReadOnly = true;
+            }
+        }
+        else{
+            this.isScreenReadOnly = true;
+        }
         this.initAttachmentBars();
 
         if (!this.domain.currentSelectedLoginIdDetail.loginid || this.domain.currentSelectedLoginIdRecord.loginid != this.domain.currentSelectedLoginIdDetail.loginid) {
@@ -78,6 +89,7 @@ class LoginIdDetailsController extends LoginIdController {
             this.domain.digitalSignatureAttachmentSettings.businessUnit = this.domain.currentSelectedLoginIdDetail.dfltBusinessUnit;
             this.domain.digitalSignatureAttachmentSettings.attachmentGrp = this.domain.currentSelectedLoginIdDetail.attachmentGrpSignature;
         }
+        this.domain.digitalSignatureAttachmentSettings.isViewOnly = this.domain.isScreenReadOnly;
     }
 
     saveDigitalSignatureAttachment(attachmentGrp) {
@@ -154,9 +166,9 @@ class LoginIdDetailsController extends LoginIdController {
             angular.element("#loginIdCountryCodeAuditTrailModal").modal("show");
             this.loginIdDetailsService.getLoginIdCountryCodeAuditTrail(params).then(data => {
                 if (data.message) {
-                    self.warningMessage = data.message;
+                    let warningMessage = data.message;
                     angular.element("#loginIdCountryCodeAuditTrailModal").modal("hide");
-                    angular.element("#loginIdDetailsWarningModal").modal("show");
+                    self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     self.loginIdCountryCodeAuditTrailListGridConfig = self.getCountryCodeAuditTrailGridConfig(self);
                     if (data.acIdCountryCodeRelAuditList) {
@@ -183,9 +195,9 @@ class LoginIdDetailsController extends LoginIdController {
             angular.element("#loginIdAuditTrailModal").modal("show");
             this.loginIdDetailsService.getLoginIdAuditTrail(params).then(data => {
                 if (data.message) {
-                    self.warningMessage = data.message;
+                    let warningMessage = data.message;
                     angular.element("#loginIdAuditTrailModal").modal("hide");
-                    angular.element("#loginIdDetailsWarningModal").modal("show");
+                    self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     self.loginIdAuditTrailListGridConfig = self.getLoginIdAuditTrailGridConfig(self);
                     if (data.acIdsAuditList) {
@@ -208,8 +220,7 @@ class LoginIdDetailsController extends LoginIdController {
         if (selectedRow && selectedRow[0].countryCode) {
             let countryCodeItem = selectedRow[0];
             if (this.domain.loginIdCountryCodeGridData.filter(data => data.countryCode === countryCodeItem.countryCode).length > 0) {
-                this.warningMessage = this.vari[0].DUPLICATE_COUNTRY_CODE_EXISTS;
-                angular.element("#loginIdDetailsWarningModal").modal("show");
+                this.messageDialogBoxService.show(this.vari[0].DUPLICATE_COUNTRY_CODE_EXISTS, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 let index = this.domain.deletedCountryCodeList.findIndex(item => item.countryCode === countryCodeItem.countryCode);
                 if (index > -1) {
@@ -237,13 +248,13 @@ class LoginIdDetailsController extends LoginIdController {
         this.countryCodeDataChanged();
     }
 
-    saveCountryCodeData() {
+    // saveCountryCodeData() {
 
-    }
+    // }
 
-    cancelCountryCodeData() {
+    // cancelCountryCodeData() {
 
-    }
+    // }
 
     commentTextUpdated() {
         this.domain.currentSelectedLoginIdDetail.acIdsCommentTextUpdated = true;
@@ -251,7 +262,13 @@ class LoginIdDetailsController extends LoginIdController {
     }
 
     showClearFailedLoginConfirmation() {
-        angular.element("#clearFailedLoginWarning").modal("show");
+        let message = this.vari[0].CLEAR_FAILED_LOGIN_COUNT_CONFIRMATION ? this.vari[0].CLEAR_FAILED_LOGIN_COUNT_CONFIRMATION : 'CLEAR_FAILED_LOGIN_COUNT_CONFIRMATION';
+        this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            .then(response => {
+                if(response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.clearFailedLoginCount();
+                }
+            });
     }
 
     clearFailedLoginCount() {
@@ -263,8 +280,8 @@ class LoginIdDetailsController extends LoginIdController {
             if (data.success) {
                 self.domain.currentSelectedLoginIdDetail.failedLogins = 0;
             } else {
-                self.warningMessage = data.message;
-                angular.element("#loginIdDetailsWarningModal").modal("show");
+                let warningMessage = data.message;
+                self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
             }
         })
     }

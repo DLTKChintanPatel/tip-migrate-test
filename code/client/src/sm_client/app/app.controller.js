@@ -1,4 +1,4 @@
-// LINT_TAG 6362E0D5D4E950C2D4FDCF221F96C7C5226C207EAFA28AE335AB3CAF267908C6
+// LINT_TAG 2DC07199DA64E12F298C28394B244D0F026928B6003A16A4CF9B52DFFB5E6641
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -902,16 +902,25 @@ class AppController extends ComponentController {
         }
     }
 
-    getUserGuide() {
-        let form = this.constructDownloadForm();
+    getSfeUserGuide() {
+        let path = 'sfe/downloadUserGuide';
+        let form = this.constructDownloadForm(path);
         form.submit();
         document.body.removeChild(form);
         return;
     }
 
-    constructDownloadForm() {
+    getSqmUserGuide() {
+        let path = 'sqm/downloadUserGuide';
+        let form = this.constructDownloadForm(path);
+        form.submit();
+        document.body.removeChild(form);
+        return;
+    }
+
+    constructDownloadForm(path) {
         this.API_BASE_URL = this.dataService.API_BASE_URL;
-        var url = this.API_BASE_URL + 'sqm/downloadUserGuide ';
+        var url = this.API_BASE_URL + path;
         var form = document.createElement("form");
         form.method = "POST";
         form.action = url;
@@ -2615,6 +2624,16 @@ class AppController extends ComponentController {
                             },
                             {
                                 "name": lang.GENERAL
+                            },
+                            {
+                                "name": lang.MODULE_SETUP,
+                                "li": [
+                                    {
+                                        "isVisible": true,//TODO: need to update
+                                        "name": lang.CA_TYPE,
+                                        "url": "app.catype.catypelist"
+                                    }
+                                ]
                             }
                         ]
                     },

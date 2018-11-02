@@ -1,9 +1,9 @@
-// LINT_TAG D22134BE1D7FE646F52374356562A4C0CC842D77B45564C9A69ACFA6EC31DF14
+// LINT_TAG DD42681903AC611244F86C02E766C839A17277822447B9BD14BDC3BA6E0EA568
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
 import GridController from '../../grid/grid.controller';
-import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig } from '../../grid/grid.controller';
+import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig, gridDoubleClick } from '../../grid/grid.controller';
 
 class CaListController extends CorrectiveActionController {
     constructor ( caListService, dataService, $state, correctiveactiondomain, $stateParams, $q, $scope, $location, $timeout ) {
@@ -182,22 +182,24 @@ class CaListController extends CorrectiveActionController {
             }
         };
         gridConfig.onRowClick = ( e ) => {
-            $log.info( 'onRowClick', e );
-            let defer = this.getCA( e.data );
-            defer.then( data => {
-                $log.info( 'Received Selected Row Data: ', data );
-                if ( data.message && data.messageType === 'ERROR' ) {
-                    this.$state.go( 'error', { "data": data.message } );
-                } else {
-                    if ( data ) {
-                        this.domain.currentCaRecordIndex = this.domain.currentGridResults.indexOf( e.data );
-                        this.domain.setSelectedListRow( this.domain.currentGridResults[this.domain.currentCaRecordIndex] );
-                        super.updateDomainData( data, this.parentScope );
-                        // this.domain.setDomainData( data );
-                        this.navigateToIdentificationTab( data.caResults );
+            if(gridDoubleClick(e)) {
+                $log.info( 'onRowClick', e );
+                let defer = this.getCA( e.data );
+                defer.then( data => {
+                    $log.info( 'Received Selected Row Data: ', data );
+                    if ( data.message && data.messageType === 'ERROR' ) {
+                        this.$state.go( 'error', { "data": data.message } );
+                    } else {
+                        if ( data ) {
+                            this.domain.currentCaRecordIndex = this.domain.currentGridResults.indexOf( e.data );
+                            this.domain.setSelectedListRow( this.domain.currentGridResults[this.domain.currentCaRecordIndex] );
+                            super.updateDomainData( data, this.parentScope );
+                            // this.domain.setDomainData( data );
+                            this.navigateToIdentificationTab( data.caResults );
+                        }
                     }
-                }
-            } );
+                } );
+            }
         };
         gridConfig.stateStoring = initGridStateStoring( this, this.caListGridContainer, this.caListConfigGenericName );
         gridConfig.onToolbarPreparing = ( e ) => {

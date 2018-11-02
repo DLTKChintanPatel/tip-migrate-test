@@ -1,4 +1,4 @@
-// LINT_TAG A76752F5E7F7FFE92FF106C74CBE0301074879D87D09D611D0B18103A9B33D08
+// LINT_TAG 4FB47BC656C03459CAB81534ED8094A86C821FE9A513C6787B89E2E56665B965
 'use strict';
 import $log from 'hlog';
 import LoginIdController from '../loginId.controller';
@@ -25,8 +25,8 @@ import {
     openWorkCenterFindForm
 } from "../../../common/workCenterFindForm/workCenterFindForm.controller";
 class loginIdListController extends LoginIdController {
-    constructor(loginIdListService, dataService, $state, loginIdDomain, $stateParams, $q, $scope, $location, $timeout) {
-        super('loginidlist', dataService, loginIdDomain, loginIdListService, $state, $stateParams, $q, $scope, $timeout, $location);
+    constructor(loginIdListService, dataService, $state, loginIdDomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService) {
+        super('loginidlist', dataService, loginIdDomain, loginIdListService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.location =  $location;
         this.fromState = $stateParams.fromState;
@@ -267,8 +267,7 @@ class loginIdListController extends LoginIdController {
         this.loginIdListService.massUpdateAcIdBum(params).then(data => {
             let message = data.message;
             if (message) {
-                this.warningMessage = message;
-                angular.element('#warningModal').modal('show');
+                this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 let mapByLoginBU = {};
                 for (let login of this.loginIdGridData) {

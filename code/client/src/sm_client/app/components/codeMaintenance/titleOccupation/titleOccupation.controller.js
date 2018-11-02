@@ -1,4 +1,4 @@
-// LINT_TAG 87921D0E0045EC0966BB54DABA653DE5E097EDEE9188B5214CDAB2CD4B708744
+// LINT_TAG B6877FE13BBDBD97990E2351414940819353D74C4A159E9C3A642530D3D5571B
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -7,12 +7,13 @@ import { openOperationFindForm } from '../../common/operationFindForm/operationF
 import { openWorkOrderFindForm } from '../../common/workOrderFindForm/workOrderFindForm.controller';
 
 class TitleOccupationController extends ComponentController{
-    constructor(name, dataService, titleOccupationDomain, titleOccupationService, $state, $stateParams, $q, $scope) {
+    constructor(name, dataService, titleOccupationDomain, titleOccupationService, $state, $stateParams, $q, $scope, messageDialogBoxService) {
         super(name, dataService, $state, $q, $scope);
         this.dataService = dataService;
         this.titleOccupationScope = $scope;
         this.domain = titleOccupationDomain;
         this.titleOccupationService = titleOccupationService;
+        this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
 
@@ -69,9 +70,13 @@ class TitleOccupationController extends ComponentController{
     }
 
     deleteData() {
-        this.warningYesNoMessage = this.vari[0].DELETE_RECORD_QUESTION;
-        angular.element("#titleOccupationYesNoWarningModal").modal("show");
-        this.softWarningMessageClickYes = this.deleteRecord;
+        let warningMessage = this.vari[0].DELETE_RECORD_QUESTION;
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            .then(response => {
+                if(response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.deleteRecord();
+                }
+            });
     }
 
     deleteRecord(){
@@ -157,9 +162,9 @@ class TitleOccupationController extends ComponentController{
             reactivate: rStatus == "A"
         };
         this.dataService.saveOrUpdateTitleOccupationData(params).then(data => {
-            if (data.message) {
-                this.warningMessage = data.message;
-                angular.element("#titleOccupationDetailsWarningModal").modal("show");
+            if (data.data.message) {
+                let warningMessage = data.data.message;
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.domain.isDataModified = false;
                 this.domain.saveDataDisable = true;

@@ -1,11 +1,11 @@
-// LINT_TAG 68B3944EBDAC2F546FA36C6A289297CE5274D12A52D262D65DFCA2CAAF71BC68
+// LINT_TAG 35070666654FB5217F20B7E93FE4E0CA7885FC24754104D527A51B256BA2EBE3
 'use strict';
 import $log from 'hlog';
 import WorkShiftController from '../workShift.controller'
 
 class WorkShiftQueryController extends WorkShiftController {
-    constructor(workShiftQueryService, dataService, $state, workShiftDomain, $stateParams, $q, $scope, $location, $timeout, workShiftService) {
-        super("workShiftQuery", workShiftQueryService, dataService, $state, workShiftDomain, $stateParams, $q, $scope)
+    constructor(workShiftQueryService, dataService, $state, workShiftDomain, $stateParams, $q, $scope, $location, $timeout, workShiftService, messageDialogBoxService) {
+        super("workShiftQuery", workShiftQueryService, dataService, $state, workShiftDomain, $stateParams, $q, $scope, messageDialogBoxService)
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -36,8 +36,8 @@ class WorkShiftQueryController extends WorkShiftController {
             .then(data => {
                 $log.info('workShiftList: ', data);
                 if (data.message) {
-                    this.scope.$emit("SET_WARNING_MESS", data.message);
-                    angular.element('#warningMess').modal('show');
+                    let warningMessage = data.message;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     let modifiedData = data.workShiftList;
                     this.domain.originalGridData = modifiedData;

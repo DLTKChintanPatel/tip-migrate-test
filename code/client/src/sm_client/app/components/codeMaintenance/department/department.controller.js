@@ -1,15 +1,16 @@
-// LINT_TAG 8F5776A015FBEB517AA764A4A7CAD50AB4CEE53FABC4E809A9F50204905E8BD6
+// LINT_TAG F34AF5EC9F41D6D3AC613C18B5CAC01BA3358437C8142EA3907517C4811CA4AA
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
 
 class DepartmentController extends ComponentController {
-    constructor(name, departmentService, dataService, $state, departmentDomain, $stateParams, $q, $scope) {
+    constructor(name, departmentService, dataService, $state, departmentDomain, $stateParams, $q, $scope, messageDialogBoxService) {
         super(name, dataService, $state, $q, $scope);
         this.domain = departmentDomain;
         this.Scope = $scope.vm;
         this.segmentScope = $scope;
         this.dataService = dataService;
+        this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.dataService.getUser().getUserData();
         this.departmentService = departmentService;
         this.vari = this.dataService.returnLanguage();
@@ -84,8 +85,13 @@ class DepartmentController extends ComponentController {
     }
 
     openDeleteConfirmModal() {
-        this.warningMessage = this.vari[0].DELETE_REC_YES_NO;
-        angular.element("#cmWarningDelete").modal('show');
+        let warningMessage = this.vari[0].DELETE_REC_YES_NO;
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            .then(response => {
+                if(response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.deleteSelectedRecord();
+                }
+            });
     }
 
     reactivateSelectedRecord() {
@@ -101,8 +107,8 @@ class DepartmentController extends ComponentController {
         this.departmentService.deleteOrReactivateDepartmentRecord(params).then(data => {
             if (data.message) {
                 let message = data.message;
-                this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
-                angular.element('#warningDepartment').modal('show');
+                let warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.removeFromGrid();
             }
@@ -122,8 +128,8 @@ class DepartmentController extends ComponentController {
         this.departmentService.deleteOrReactivateDepartmentRecord(params).then(data => {
             if (data.message) {
                 let message = data.message;
-                this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
-                angular.element('#warningDepartment').modal('show');
+                let warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.removeFromGrid();
             }
@@ -180,37 +186,9 @@ class DepartmentController extends ComponentController {
     }
 
     openSaveCancelWarningModal() {
-        this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
-        angular.element('#warningDepartment').modal('show');
+        let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
     }
-
-    cleanup(eventType, event) {
-        $log.info("cleanup eventType =" + eventType);
-        var doLogout = true;
-        switch (eventType) {
-            case "stateChange":
-                super.cleanup();
-                $log.info("goingtostate=", super.getGoingToState());
-                if (this.checkNavigationValidity()) {
-                    event.preventDefault();
-                    this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
-                    angular.element('#warningDepartment').modal('show');
-                }
-                doLogout = false;
-
-                break;
-            case "tip:download":
-                doLogout = false;
-                break;
-            case "unloadHandler":
-            case "tip:logout":
-                $log.info("unloadHandler");
-                doLogout = false;
-                break;
-        }
-        return doLogout;
-    }
-
 }
 
 export default DepartmentController;

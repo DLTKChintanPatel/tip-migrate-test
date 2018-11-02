@@ -1,4 +1,4 @@
-// LINT_TAG 4E4284A1B32805364CCBBF8E24B1A53823A2DFB2ADD295479C29FBF5895B0118
+// LINT_TAG 9D653E99A4538505D19318FE27382BF97AFE2E3181F351072F1E7717FC7AF02C
 'use strict';
 import $log from 'hlog';
 import acSecurityGroupController from '../acSecurityGroup.controller';
@@ -7,8 +7,8 @@ import { getGridInstance } from '../../../../../grid/grid.controller';
 import { openDispositionCodeFindForm } from '../../../../../common/dispositionCodeFindForm/dispositionCodeFindForm.controller';
 
 class acSecurityGroupDispCdRelController extends acSecurityGroupController {
-    constructor(acSecurityGroupDispCdRelService, dataService, $state, acsecuritygroupdomain, $stateParams, $q, $scope, $timeout, $compile) {
-        super('acSecurityGroupDispCdRel', dataService, acsecuritygroupdomain, acSecurityGroupDispCdRelService, $state, $stateParams, $q, $scope, $timeout);
+    constructor(acSecurityGroupDispCdRelService, dataService, $state, acsecuritygroupdomain, $stateParams, $q, $scope, $timeout, $compile, messageDialogBoxService) {
+        super('acSecurityGroupDispCdRel', dataService, acsecuritygroupdomain, acSecurityGroupDispCdRelService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.dataService = dataService;
         this.scope = $scope;
         this.$compile = $compile;
@@ -54,8 +54,8 @@ class acSecurityGroupDispCdRelController extends acSecurityGroupController {
         $scope.$on('$stateChangeStart', function (event, toState, toParams, fromState, fromParams) {
             if (self.relationDataEdited) {
                 event.preventDefault();
-                self.warningMessage = self.vari[0].SAVE_DATA_WARNING;
-                angular.element('#secGrpToDispCdRelWarningModal').modal('show');
+                let warningMessage = self.vari[0].SAVE_DATA_WARNING;
+                self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
             }
         });
     }
@@ -69,8 +69,8 @@ class acSecurityGroupDispCdRelController extends acSecurityGroupController {
             .then(data => {
                 $log.info('secGrpToDispCdRelationGridData: ', data);
                 if (data.data.message) {
-                    this.warningMessage = data.data.message;
-                    angular.element('#secGrpToDispCdRelWarningModal').modal('show');
+                    let warningMessage = data.data.message;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
                 else {
                     if (data.data.securityGrpToDispCdRelList) {
@@ -101,8 +101,13 @@ class acSecurityGroupDispCdRelController extends acSecurityGroupController {
     }
 
     deleteSecurityGroupRelation() {
-        this.warningMessage = this.vari[0].DELETE_REC_YES_NO;
-        angular.element('#yesNoSecurityGrpRelWarningModal').modal('show');
+        let warningMessage = this.vari[0].DELETE_REC_YES_NO;
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            .then(response => {
+                if(response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.modelClickYes();
+                }
+            });
     }
 
     modelClickYes() {
@@ -119,8 +124,8 @@ class acSecurityGroupDispCdRelController extends acSecurityGroupController {
         params.secGrpToDispCdRelList.push(this.selectedRelation);
         this.dataService.updateSecGrpToDispCdRel(params).then(data => {
             if (data.data.message) {
-                this.warningMessage = data.data.message;
-                angular.element('#secGrpToDispCdRelWarningModal').modal('show');
+                let warningMessage = data.data.message;
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.secGrpToDispCdRelationGridData.splice(this.selectedRelationIndex, 1);
                 if (this.secGrpToDispCdRelationGridData.length > 0) {
@@ -362,8 +367,8 @@ class acSecurityGroupDispCdRelController extends acSecurityGroupController {
                     params.secGrpToDispCdRelList.push(secGrpToDispCdRel);
                     params.isDeleting = false;
                 } else {
-                    this.warningMessage = this.vari[0].DUPLICATE_NC_DISP_REL_EXIST
-                    angular.element('#secGrpToDispCdRelWarningModal').modal('show');
+                    let warningMessage = this.vari[0].DUPLICATE_NC_DISP_REL_EXIST
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     if (data[i].gsecToDisCdRelPk == 0) {
                         this.setParamOnError();    
                     } else {
@@ -374,8 +379,8 @@ class acSecurityGroupDispCdRelController extends acSecurityGroupController {
                 params.securityGroup = this.domain.currentSelectedRecord.securityGroup;
 
             }else{
-                this.warningMessage = this.vari[0].ENTER_VALID_DISP_CD;
-                angular.element('#secGrpToDispCdRelWarningModal').modal('show');
+                let warningMessage = this.vari[0].ENTER_VALID_DISP_CD;
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 var exists = true;
                 this.setParamOnError();
             }
@@ -384,14 +389,14 @@ class acSecurityGroupDispCdRelController extends acSecurityGroupController {
             this.dataService.updateSecGrpToDispCdRel(params).then(result => {
                 if (result.data.message) {
                     if (result.data.message == "ENTER_VALID_DISP_CD") {
-                        this.warningMessage = this.vari[0].ENTER_VALID_DISP_CD;
-                        angular.element('#secGrpToDispCdRelWarningModal').modal('show');
+                        let warningMessage = this.vari[0].ENTER_VALID_DISP_CD;
+                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                         if (this.oldRecord.gsecToDisCdRelPk != 0) {
                             this.loadSecGrpToDispCdRelationGridData();
                         }
                     } else {
-                        this.warningMessage = result.data.message;
-                        angular.element('#secGrpToDispCdRelWarningModal').modal('show');
+                        let warningMessage = result.data.message;
+                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     }
 
                 } else {

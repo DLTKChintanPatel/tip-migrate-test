@@ -1,4 +1,4 @@
-// LINT_TAG 3FC897A995B4DBF5DA330260E542E07EF502BE4A95DBDE12181CB37DFFC80667
+// LINT_TAG D33E4D3779800871191FFC8769FBE9590768E28F5018EF0D1E6DAB042CF2B8A3
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -347,16 +347,16 @@ class CaApprovalsController extends CorrectiveActionController {
     yesMarkNotAppli () {
         let params = {
 
-            "casn":         this.caRecord.casn,
-            "caType":       this.caType.type,
-            "businessUnit": this.userData.businessUnit,
-            "groupId":      this.selectedRowData.presp,
-            "caWhoResp":    this.userData.loginId,
-            "na":           "T",
-            "caApprPk":     this.selectedRowData.caApprPk,
-            "asmntOrder":   this.selectedRowData.asmntOrder,
-            "revision":     this.selectedRowData.revision,
-            "isInsert":     false
+            "casn":             this.caRecord.casn,
+            "caType":           this.caType.type,
+            "businessUnit":     this.userData.businessUnit,
+            "groupId":          this.selectedRowData.presp,
+            "caWhoResp":        this.userData.loginId,
+            "approvalStatus":   "N/A",
+            "caApprPk":         this.selectedRowData.caApprPk,
+            "asmntOrder":       this.selectedRowData.asmntOrder,
+            "revision":         this.selectedRowData.revision,
+            "isInsert":         false
         };
         this.markNotApplicable = this.caApprovalsService.markNotApplicable( params )
             .then( data => {
@@ -446,16 +446,16 @@ class CaApprovalsController extends CorrectiveActionController {
         var dataGrid = getGridInstance( this.caApprovalsGridContainer );
         let selectedRowData = dataGrid.getSelectedRowsData()[0];
         let params = {
-            "casn":         this.caRecord.casn,
-            "caType":       this.caType.type,
-            "businessUnit": this.userData.businessUnit,
-            "groupId":      selectedRowData.presp,
-            "caWhoResp":    this.ApprUserName ? this.ApprUserName : this.userData.loginId,
-            "na":           "F",
-            "caApprPk":     selectedRowData.caApprPk,
-            "asmntOrder":   selectedRowData.asmntOrder,
-            "revision":     selectedRowData.revision,
-            "isInsert":     false
+            "casn":             this.caRecord.casn,
+            "caType":           this.caType.type,
+            "businessUnit":     this.userData.businessUnit,
+            "groupId":          selectedRowData.presp,
+            "caWhoResp":        this.ApprUserName ? this.ApprUserName : this.userData.loginId,
+            "approvalStatus":   "ACC",
+            "caApprPk":         selectedRowData.caApprPk,
+            "asmntOrder":       selectedRowData.asmntOrder,
+            "revision":         selectedRowData.revision,
+            "isInsert":         false
         };
         this.markNotApplicable = this.caApprovalsService.markNotApplicable( params )
             .then( data => {

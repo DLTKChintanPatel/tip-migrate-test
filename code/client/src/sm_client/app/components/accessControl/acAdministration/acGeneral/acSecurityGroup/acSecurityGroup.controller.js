@@ -1,4 +1,4 @@
-// LINT_TAG DDC34BE2026598E2EDCD7C26ACF5D96A9AD1660C3BDA0F653BE0D2D5ABC047A8
+// LINT_TAG BB6C4F0C23E8C7610FCF5B010BDD2082E81821006BF45A9A3DF27D8CA8C4C806
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -6,11 +6,12 @@ import ComponentController from '../../../../components.controller';
 import GridController from '../../../../grid/grid.controller';
 
 class AcSecurityGroupController extends ComponentController {
-    constructor(name, dataService, acsecuritygroupdomain, acsecuritygroupservice, $state, $stateParams, $q, $scope, $timeout) {
+    constructor(name, dataService, acsecuritygroupdomain, acsecuritygroupservice, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
         super(name, dataService, $state, $q, $scope);
         this.domain = acsecuritygroupdomain;
         this.acsecuritygroupservice = acsecuritygroupservice;
         this.dataService = dataService;
+        this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.dataService.getUser().getUserData();
         this.Scope = $scope;
         this.vari = this.dataService.returnLanguage();
@@ -72,20 +73,10 @@ class AcSecurityGroupController extends ComponentController {
         this.dataService.saveOrUpdateSecurityGroup( params )
             .then( data => {
                 $log.info( 'saveOrUpdateSecurityGroup: ', data );
-                if ( data.message ) {
-                    if ( data.message == "INACTIVE_SECURITY_GROUP_EXIST" ) {
-                        this.Scope.$emit("SET_WARNING_MESS",this.vari[0].INACTIVE_SECURITY_GROUP_EXIST);
-                        angular.element('#warningMess').modal('show');
-                    } else if( data.message == "ACTIVE_SECURITY_GROUP_EXIST"){
-                        this.Scope.$emit("SET_WARNING_MESS",this.vari[0].ACTIVE_SECURITY_GROUP_EXIST);
-                        angular.element('#warningMess').modal('show');
-                    }else if( data.message == "SECURITY_GROUP_NOT_FOUND"){
-                        this.Scope.$emit("SET_WARNING_MESS",this.vari[0].SECURITY_GROUP_NOT_FOUND);
-                        angular.element('#warningMess').modal('show');
-                    }else{
-                        this.Scope.$emit("SET_WARNING_MESS",data.message);
-                        angular.element('#warningMess').modal('show');
-                    }
+                let message = data.data.message;
+                if (message) {
+                    let warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.domain.currentSelectedRecord = record;
                     if ( this.domain.newRecord == true ) {
@@ -101,8 +92,13 @@ class AcSecurityGroupController extends ComponentController {
     }
 
     triggerDelete(){
-        this.warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
-        angular.element('#acSecurityGroupWarningDelete').modal('show');
+        let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            .then(response => {
+                if(response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.deleteSecurityGroup();
+                }
+            });
     }
 
     reactivateSegment(){
@@ -116,9 +112,9 @@ class AcSecurityGroupController extends ComponentController {
         this.dataService.saveOrUpdateSecurityGroup( params )
             .then( data => {
                 $log.info( 'saveOrUpdateSecurityGroup: ', data );
-                if ( data.message ) {
-                    this.Scope.$emit("SET_WARNING_MESS",data.message);
-                    angular.element('#warningMess').modal('show');
+                if (data.data.message ) {
+                    let warningMessage = data.data.message;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.domain.originalGridData.splice(this.domain.currentRecordIndex,1);
                     if(this.domain.originalGridData.length > 0){
@@ -151,9 +147,9 @@ class AcSecurityGroupController extends ComponentController {
         this.dataService.saveOrUpdateSecurityGroup( params )
             .then( data => {
                 $log.info( 'saveOrUpdateSecurityGroup: ', data );
-                if ( data.message ) {
-                    this.Scope.$emit("SET_WARNING_MESS",data.message);
-                    angular.element('#warningMess').modal('show');
+                if (data.data.message ) {
+                    let warningMessage = data.data.message;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.domain.originalGridData.splice(this.domain.currentRecordIndex,1);
                     if(this.domain.originalGridData.length > 0){

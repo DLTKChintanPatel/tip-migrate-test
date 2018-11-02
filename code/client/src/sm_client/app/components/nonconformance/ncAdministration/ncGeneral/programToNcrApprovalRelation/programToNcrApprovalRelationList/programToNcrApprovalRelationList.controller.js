@@ -1,9 +1,9 @@
-// LINT_TAG 5E33B1C63C0B9AA6962FD4017D94B3EC26FD878426C5260117CC7A42BE6E6249
+// LINT_TAG 3FDDC5E865A7B2F4E2A326F4950E3998773738A19BDE2F5069B02D9F85B76228
 'use strict';
 import $log from 'hlog';
 import programToNcrApprovalRelationController from '../programToNcrApprovalRelation.controller';
 import GridController from '../../../../../grid/grid.controller';
-import { getGridInstance } from '../../../../../grid/grid.controller';
+import { getGridInstance, gridDoubleClick } from '../../../../../grid/grid.controller';
 
 class programToNcrApprovalRelationListController extends programToNcrApprovalRelationController {
     constructor(programToNcrApprovalRelationListService, dataService, $state, programtoncrapprovalrelationdomain, $stateParams, $q, $scope, $timeout) {
@@ -85,7 +85,12 @@ class programToNcrApprovalRelationListController extends programToNcrApprovalRel
         };
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
-            self.getProgramData(self.domain.selectedProgram, true);
+            if (gridDoubleClick(e)) {
+                self.getProgramData(self.domain.selectedProgram, true);
+            } else {
+                self.domain.selectedProgramIndex = self.domain.programCodeList.indexOf(e.data);
+                self.domain.selectedProgram = e.data;
+            }
         };
         return gridConfig;
     }

@@ -1,4 +1,4 @@
-// LINT_TAG 62B66303D183BC98D219EEF28DD7D6D984052CC448B9581708533D19AF3CCCCB
+// LINT_TAG F5F913CE682B5CA6F62649EE7DEBC1A3BDD3C21BE20DA9AFFCD2566E9DC0A03A
 'use strict';
 
 class Enums {
@@ -399,6 +399,10 @@ class Enums {
         this.COUNTRY_CODE_EXPORT_REL_LIST_GRID_GENERIC_NAME = "countryCodeExportRelListGridGenericName";
         this.LOGIN_ID_EXPORT_REL_LIST_GRID_CONTAINER = "loginIdExportRelListGridContainer";
         this.LOGIN_ID_EXPORT_REL_LIST_GRID_GENERIC_NAME = "loginIdExportRelListGridGenericName";
+        this.PN_EXPORT_REL_LIST_GRID_CONTAINER = "pnExportRelListGridContainer";
+        this.PN_EXPORT_REL_LIST_GRID_GENERIC_NAME = "pnExportRelListGridGenericName";
+        this.LOWER_PN_EXPORT_REL_LIST_GRID_CONTAINER = "lowerPnExportRelListGridContainer";
+        this.LOWER_PN_EXPORT_REL_LIST_GRID_GENERIC_NAME = "lowerPnExportRelListGridGenericName";
 
         //Message Dialog Box
         this.MESSAGE_DIALOG_BOX = {
@@ -409,6 +413,10 @@ class Enums {
             YESNO: "YesNo",
             YESNOCANCEL: "YesNoCancel"
         };
+
+        //Ca Type List
+        this.CA_TYPE_LIST_GRID_CONTAINER = "caTypeListGridContainer";
+        this.CA_TYPE_LIST_GRID_GENERIC_NAME = "caTypeListGridGenericName";
     }
 }
 

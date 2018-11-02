@@ -1,11 +1,11 @@
-// LINT_TAG 94F553D7046F5E31C24DAA95775834DD68D277B60568E9EC0395581A0D27AE4D
+// LINT_TAG 4AD5151E1C64B4F0EAB8317B9A269F0BC4D574B710CBF72AAB607C8173A9CC05
 'use strict';
 import $log from 'hlog';
 import DepartmentController from '../department.controller'
 
 class DepartmentQueryController extends DepartmentController {
-    constructor(departmentQueryService, dataService, $state, departmentDomain, $stateParams, $q, $scope, $location, $timeout, departmentService) {
-        super("departmentquery", departmentQueryService, dataService, $state, departmentDomain, $stateParams, $q, $scope)
+    constructor(departmentQueryService, dataService, $state, departmentDomain, $stateParams, $q, $scope, $location, $timeout, departmentService, messageDialogBoxService) {
+        super("departmentquery", departmentQueryService, dataService, $state, departmentDomain, $stateParams, $q, $scope, messageDialogBoxService)
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -42,8 +42,8 @@ class DepartmentQueryController extends DepartmentController {
             .then( data => {
                 $log.info( 'departmentList: ', data );
                 if ( data.message ) {
-                    this.scope.$emit("SET_WARNING_MESS",data.message);
-                    angular.element('#warningMess').modal('show');
+                    let warningMessage = data.message;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     let modifiedData = data.departmentList.map(row => {
                         row.appliesToDmViewer = row.appliesToDmViewer == 'T' ? true: false;

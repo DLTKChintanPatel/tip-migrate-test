@@ -1,4 +1,4 @@
-// LINT_TAG 3626A47755F78A917BD4652E5BAE9CD557B24EE095DDEFC3D22009A63A0441FD
+// LINT_TAG E88ABF08815CA4A4A98CAC519EA1B50D0FE1E075ABF46DF62653E4723693F427
 'use strict';
 import $log from 'hlog';
 import acSecurityGroupController from '../acSecurityGroup.controller';
@@ -6,8 +6,8 @@ import GridController from '../../../../../grid/grid.controller';
 import { getGridInstance, initGridStateStoring, getToolBarConfig, gridDoubleClick } from '../../../../../grid/grid.controller';
 
 class acSecurityGroupListController extends acSecurityGroupController {
-    constructor(acSecurityGroupListService, dataService, $state, acsecuritygroupdomain, $stateParams, $q, $scope, $timeout) {
-        super('acSecurityGroupList', dataService, acsecuritygroupdomain, acSecurityGroupListService, $state, $stateParams, $q, $scope, $timeout);
+    constructor(acSecurityGroupListService, dataService, $state, acsecuritygroupdomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
+        super('acSecurityGroupList', dataService, acsecuritygroupdomain, acSecurityGroupListService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.dataService = dataService;
         this.scope = $scope;
         this.domain = acsecuritygroupdomain;
