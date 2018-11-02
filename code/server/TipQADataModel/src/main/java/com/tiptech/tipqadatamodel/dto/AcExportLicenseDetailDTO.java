@@ -1,4 +1,4 @@
-// LINT_TAG A6891C9F5087C8ECB882B049460ACE1795EFA6D7F09CBAFAC82BE14BD5A54D0C
+// LINT_TAG 5931D7DE3A9B1CEC6959DA6B0B22E07CF8B191A630A6AB251EC995360AE28833
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,6 +8,8 @@
 package com.tiptech.tipqadatamodel.dto;
 
 import com.tiptech.tipqadatamodel.domain.AcExportLicenseDetail;
+import java.math.BigDecimal;
+import java.util.Date;
 
 
 public class AcExportLicenseDetailDTO extends AcExportLicenseDetail{
@@ -16,8 +18,31 @@ public class AcExportLicenseDetailDTO extends AcExportLicenseDetail{
     private String partType;
     private String firstname;
     private String lastname;
-    private boolean isUpdated;
+    private String countryName;
 
+    public AcExportLicenseDetailDTO() {
+    }
+
+    public AcExportLicenseDetailDTO(Object[] result) {
+        this.setDetailElsn(((BigDecimal) result[0]).longValue());
+        this.setElsn(((BigDecimal) result[1]).longValue());
+        this.setRevision(((BigDecimal) result[2]).longValue());
+        this.setRecordType((String) result[3]);
+        this.setPartNumber((String) result[4]);
+        this.setPartType((String) result[5]);
+        this.setLoginid((String) result[6]);
+        this.setPermission((String) result[7]);
+        this.setCountryCode((String) result[8]);
+        this.setBusinessUnit((String) result[9]);
+        this.setDateModified((Date) result[10]);
+        this.setWhoModified((String) result[11]);
+        this.setAcExportLicenseDetailPk(((BigDecimal) result[12]).longValue());
+        this.setPartDescription((String) result[13]);
+        this.setCountryName((String) result[14]);
+        this.setFirstname((String) result[15]);
+        this.setLastname((String) result[16]);
+    }
+    
     public String getPartDescription() {
         return partDescription;
     }
@@ -50,12 +75,12 @@ public class AcExportLicenseDetailDTO extends AcExportLicenseDetail{
         this.lastname = lastname;
     }
 
-    public boolean isIsUpdated() {
-        return isUpdated;
+    public String getCountryName() {
+        return countryName;
     }
 
-    public void setIsUpdated(boolean isUpdated) {
-        this.isUpdated = isUpdated;
+    public void setCountryName(String countryName) {
+        this.countryName = countryName;
     }
     
 }

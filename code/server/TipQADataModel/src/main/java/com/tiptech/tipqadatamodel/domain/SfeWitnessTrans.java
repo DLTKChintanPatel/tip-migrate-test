@@ -1,3 +1,4 @@
+// LINT_TAG 9549D0E847C0F21B6A343385E25A69602B5C257C454FD42D48F7D05130CA0D10
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -16,7 +17,7 @@ import java.util.Date;
  *
  * @author aef
  */
-public class SfeWitnessTrans implements java.io.Serializable{
+public class SfeWitnessTrans extends DomainBase{
     private String workOrder;
     private String businessUnit;
     private String operationCode;

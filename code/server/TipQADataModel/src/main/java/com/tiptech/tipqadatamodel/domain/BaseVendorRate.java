@@ -1,3 +1,4 @@
+// LINT_TAG F330F8F726FDDAF67DF76CE1150F1EDACF653FC6DA39C854E1A40DE156BC5D06
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -11,7 +12,7 @@ import java.math.BigDecimal;
  *
  * @author mob
  */
-public class BaseVendorRate implements java.io.Serializable {
+public class BaseVendorRate extends DomainBase {
 
      private String VNumber;
      private long RYr;

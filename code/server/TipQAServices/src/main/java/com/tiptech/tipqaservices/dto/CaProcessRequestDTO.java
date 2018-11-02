@@ -1,3 +1,4 @@
+// LINT_TAG 702102E020DF03CC73CA5695CC038176716EB433AF929C7733927542A1EA479F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -18,7 +19,7 @@ public class CaProcessRequestDTO extends CaBaseDTO{
     private Boolean isCreateApprovalGroup;
     private String groupId;
     private String caWhoResp;
-    private String NA;
+    private String approvalStatus;
     private long caApprPk;
     Boolean isInternalUser;
     private Long asmntOrder;
@@ -97,14 +98,14 @@ public class CaProcessRequestDTO extends CaBaseDTO{
         this.isInternalUser = isInternalUser;
     }
 
-    public String getNA() {
-        return NA;
+    public String getApprovalStatus() {
+        return approvalStatus;
     }
 
-    public void setNA(String NA) {
-        this.NA = NA;
+    public void setApprovalStatus(String approvalStatus) {
+        this.approvalStatus = approvalStatus;
     }
-    
+
     public long getCaApprPk() {
         return caApprPk;
     }

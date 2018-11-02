@@ -1,4 +1,4 @@
-// LINT_TAG 79AC4C202144F5024F9CDC6CE1AF10AC80158B45F6018F025838AFE0D8FBF737
+// LINT_TAG 61718CBC903F3A2B9609985183BFA3D2B1C768F7D07D33D54AA594BFDC8DE04B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -92,7 +92,7 @@ public class GPartGroupDAO {
             nativeQueryStr.append(" GClauseCode.CLAUSE_MTSN as clauseMtsn, ");
             nativeQueryStr.append(" GClauseCode.ATTACHMENT_GRP as attachmentGrp ");
             nativeQueryStr.append(" FROM ");
-            nativeQueryStr.append(" G_COMM_CODE_TO_CLAUSE_REL GPartGroupToClauseRel, G_CLAUSE_CODE GClauseCode ");
+            nativeQueryStr.append(" G_PART_GROUP_TO_CLAUSE_REL GPartGroupToClauseRel, G_CLAUSE_CODE GClauseCode ");
             nativeQueryStr.append(" WHERE ");
             nativeQueryStr.append(" GPartGroupToClauseRel.PART_GROUP like (:PARTGROUP) ");
             nativeQueryStr.append(" AND GPartGroupToClauseRel.CLAUSE_CODE = GCLauseCode.CLAUSE_CODE ");
@@ -138,7 +138,7 @@ public class GPartGroupDAO {
             nativeQueryStr.append(" GClauseCode.CLAUSE_MTSN as clauseMtsn, ");
             nativeQueryStr.append(" GClauseCode.ATTACHMENT_GRP as attachmentGrp ");
             nativeQueryStr.append(" FROM ");
-            nativeQueryStr.append(" G_COMM_CODE_TO_CLAUSE_REL GPartGroupToClauseRel, G_CLAUSE_CODE GClauseCode ");
+            nativeQueryStr.append(" G_PART_GROUP_TO_CLAUSE_REL GPartGroupToClauseRel, G_CLAUSE_CODE GClauseCode ");
             nativeQueryStr.append(" WHERE ");
             nativeQueryStr.append(" GPartGroupToClauseRel.PART_GROUP = (:PARTGROUP) ");
             nativeQueryStr.append(" GPartGroupToClauseRel.CLAUSE_CODE = (:CLAUSE_CODE) ");
@@ -235,6 +235,7 @@ public class GPartGroupDAO {
         PartGroupDTO partGroupDTO = null;
         if(partGroupData != null) {
             partGroupDTO = new PartGroupDTO();
+            partGroupDTO.setGPartGroupPk(partGroupData.getGPartGroupPk());
             partGroupDTO.setPartGroup(partGroupData.getPartGroup());
             partGroupDTO.setPartGroupDesc(partGroupData.getPartGroupDesc());
             partGroupDTO.setRStatus(partGroupData.getRStatus());
@@ -266,10 +267,10 @@ public class GPartGroupDAO {
         if(!isNullorEmpty(req.getPartGroupDesc())){
             if(req.getPartGroupDesc().contains("_") || req.getPartGroupDesc().contains("%"))
             {
-                cr.add(Restrictions.like("partDesc", req.getPartGroupDesc()));
+                cr.add(Restrictions.like("partGroupDesc", req.getPartGroupDesc()));
             }
             else{
-                cr.add(Restrictions.eq("partDesc", req.getPartGroupDesc()));
+                cr.add(Restrictions.eq("partGroupDesc", req.getPartGroupDesc()));
             }
         }
         if(!isNullorEmpty(req.getRStatus())) {
@@ -280,6 +281,7 @@ public class GPartGroupDAO {
         if(partGroups != null && !partGroups.isEmpty()) {
             for(GPartGroup partGroup : partGroups) {
                 PartGroupDTO partGroupDTO = new PartGroupDTO();
+                partGroupDTO.setGPartGroupPk(partGroup.getGPartGroupPk());
                 partGroupDTO.setPartGroup(partGroup.getPartGroup());
                 partGroupDTO.setPartGroupDesc(partGroup.getPartGroupDesc());
                 partGroupDTO.setRStatus(partGroup.getRStatus());

@@ -1,3 +1,4 @@
+// LINT_TAG DEBB9455D7668CD10CB4931CB73A45899E055975307D0C1F51AE14F55225F253
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -15,13 +16,13 @@ import org.apache.logging.log4j.Logger;
  * @author mob
  */
 //Supplier Performance: CaRate
-public class SpCaRate {
+public class SpCaRate implements Cloneable {
 
     final static Logger logger = LogManager.getLogger(SpCaRate.class);
 
     private int monthsFound = 0;
     private SpCaDemerit demerit;
-    private BigDecimal result = BigDecimal.ZERO;
+    private BigDecimal result = new BigDecimal(100);    //start with 100, then subtract penalties 
 
     
     public SpCaRate() {
@@ -73,4 +74,10 @@ public class SpCaRate {
         this.result = SpCaRate.calculate(this.demerit.getResult(), this.monthsFound);
     }
     
+    @Override
+    public SpCaRate clone() throws CloneNotSupportedException {
+        SpCaRate clonedObj = (SpCaRate) super.clone();
+        clonedObj.demerit = this.demerit.clone();
+        return clonedObj; 
+    }
 }

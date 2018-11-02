@@ -1,3 +1,4 @@
+// LINT_TAG 475A0938FEE8173FDD340265214899DBB97006CAEA717AA99BC9A02A5F809F50
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,7 +8,6 @@ package com.tiptech.tipqadatamodel.domain;
 
 import com.tiptech.tipqadatamodel.util.EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE;
 import java.math.BigDecimal;
-import static java.util.Objects.isNull;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
@@ -17,7 +17,7 @@ import org.apache.logging.log4j.Logger;
  */
 
 //Supplier Performance: Quality
-public class SpNcRate {
+public class SpNcRate implements Cloneable{
     
     final static Logger logger = LogManager.getLogger(SpNcRate.class);
     
@@ -103,5 +103,10 @@ public class SpNcRate {
         this.activity = activity;
     }
     
+    @Override
+    public SpNcRate clone() throws CloneNotSupportedException {
+        SpNcRate clonedObj = (SpNcRate) super.clone();
+        return clonedObj; 
+    }
     
 }

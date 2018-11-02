@@ -1,4 +1,4 @@
-// LINT_TAG 69C2E936037466174AC58FF5562E9D19B663BCE3BCD042CBBE742610065B53E2
+// LINT_TAG C8A31C7D9D8A43D8633067B453A3A3032667163F26779C36A6C74A1967E7F840
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -188,7 +188,7 @@ public class ItemMasterService {
     
     private void performItemMasterSynchronization(GItemMaster currentRecord){
         GBusinessUnit buObj = businessUnitDAO.getGBusinessUnit(currentRecord.getBusinessUnit());
-        if(buObj.getBuIsMasterBu().equals("F") && !buObj.getParentBu().equals(buObj.getBusinessUnit()) && buObj.getAllowMassUpdateItemMaster().equals("T")){
+        if("F".equals(buObj.getBuIsMasterBu()) && (buObj.getParentBu() == null || !buObj.getParentBu().equals(buObj.getBusinessUnit())) && "T".equals(buObj.getAllowMassUpdateItemMaster())){
             List<String> businessUnitList = businessUnitService.getChildBusinessUnits(userInfo.getBusinessUnit());
             List<GItemMaster> allItemMasterFromCBU = itemDAO.getItemMasterListFromAllCBUByPn(businessUnitList, currentRecord.getPartNumber());
             if(!isNull(allItemMasterFromCBU)){

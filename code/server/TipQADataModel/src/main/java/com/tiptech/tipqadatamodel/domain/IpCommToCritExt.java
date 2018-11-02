@@ -1,3 +1,4 @@
+// LINT_TAG 97BE2BB6DE66013ED8DBFD23D15000A4717141E0BE040A309E5B5A5A668B209E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -15,7 +16,7 @@ import java.util.Date;
  *
  * @author Dhaivat
  */
-public class IpCommToCritExt implements java.io.Serializable{
+public class IpCommToCritExt extends DomainBase{
     
     private long ipCommToCritPk;
     private String revisedBy;

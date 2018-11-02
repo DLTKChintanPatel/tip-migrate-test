@@ -1,3 +1,4 @@
+// LINT_TAG 5381F10193BBBCED121D4661AD548F2A9AC5222747E80C89C45BB2A0A0CABD11
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,7 +10,7 @@ package com.tiptech.tipqadatamodel.domain;
  *
  * @author Paul
  */
-public class ConditionalOperation implements java.io.Serializable {
+public class ConditionalOperation extends DomainBase {
 
     private String id;
     private String displayKey;

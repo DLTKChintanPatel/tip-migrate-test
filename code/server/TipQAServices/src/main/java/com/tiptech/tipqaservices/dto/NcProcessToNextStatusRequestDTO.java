@@ -1,3 +1,4 @@
+// LINT_TAG 5C86890CF00DE5ABDC609B182E9C53D897BAC3924F1588DB47328D639FD302F9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -18,7 +19,7 @@ public class NcProcessToNextStatusRequestDTO extends NcBaseDTO{
     private String locateCode;
     private boolean enableApprovalByLocateCode;
     private String groupId;
-    private String NA;
+    private String approvalStatus;
     private Long asmntOrder;
     private String ncType;
     private String ncWhoResp;
@@ -76,12 +77,12 @@ public class NcProcessToNextStatusRequestDTO extends NcBaseDTO{
         this.groupId = groupId;
     }
 
-    public String getNA() {
-        return NA;
+    public String getApprovalStatus() {
+        return approvalStatus;
     }
 
-    public void setNA(String NA) {
-        this.NA = NA;
+    public void setApprovalStatus(String approvalStatus) {
+        this.approvalStatus = approvalStatus;
     }
 
     public Long getAsmntOrder() {

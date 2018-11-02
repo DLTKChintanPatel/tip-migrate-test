@@ -1,3 +1,4 @@
+// LINT_TAG FD7D323B63389B40ED5BF13DF969A42D8FA45F1D7B4BB7C21464271C36E9DC9D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -5,14 +6,14 @@
  */
 package com.tiptech.tipqadatamodel.domain;
 
-import java.io.Serializable;
+
 import java.util.Date;
 
 /**
  *
  * @author avmin
  */
-public class AcIdSupplierRel implements Serializable {
+public class AcIdSupplierRel extends DomainBase {
      private long aCIdSupplierRelPk;
      private String loginid;
      private String supplierNumber;

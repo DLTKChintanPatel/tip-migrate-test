@@ -300,10 +300,10 @@ public class SupplierManagementController {
     }
 
     @RequestMapping(value = "/sqm/downloadUserGuide", consumes = APPLICATION_FORM_URLENCODED_VALUE, method = RequestMethod.POST)
-    public ResponseEntity<byte[]> downloadReport() {
+    public ResponseEntity<byte[]> downloadSqmReport() {
         try {
 
-            ReportResponseDTO attachment = attachmentService.getUserGuide();
+            ReportResponseDTO attachment = attachmentService.getSqmUserGuide();
 
             byte[] contents = attachment.getAttachment();
 
@@ -324,5 +324,32 @@ public class SupplierManagementController {
             //response.setMessage("Service failed due to unexpected exception.");
             return response;
         }
+    }
+    
+    @RequestMapping(value = "/sfe/downloadUserGuide", consumes = APPLICATION_FORM_URLENCODED_VALUE, method = RequestMethod.POST)
+    public ResponseEntity<byte[]> downloadSfeReport() {
+        try {
+
+            ReportResponseDTO attachment = attachmentService.getSfeUserGuide();
+
+            byte[] contents = attachment.getAttachment();
+
+            HttpHeaders headers = new HttpHeaders();
+            headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
+            String filename = attachment.getFilename();
+            headers.setContentDispositionFormData("attachment", filename);
+            headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
+            ResponseEntity<byte[]> response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+
+            return response;
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            HttpHeaders headers = new HttpHeaders();
+            headers.setContentDispositionFormData("", "");
+            byte[] contents = new byte[0];
+            ResponseEntity<byte[]> response = new ResponseEntity<>(contents, headers, HttpStatus.INTERNAL_SERVER_ERROR);
+            //response.setMessage("Service failed due to unexpected exception.");
+            return response;
+}
     }
 }

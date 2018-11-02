@@ -1,4 +1,4 @@
-// LINT_TAG C03167A90582955657B5D2DDE909A5E4895C35A01D09C5F97C88F377F91B523B
+// LINT_TAG A08310F0FF5EF5B36D7EF8149EFC9349EEB4701839DA7BEAFBF533436E599BD9
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAltItem;
@@ -2257,6 +2257,63 @@ public class ItemDAO extends BaseDAO {
 
         GItemMaster gItemMaster = (GItemMaster) cr.uniqueResult();
         return gItemMaster;
+    }
+    
+    public SnBomUpper getUpperBomRecord(String businessUnit, String partRev, String partNumber){
+        Session session = sessionFactory.getCurrentSession();
+        StringBuilder sql = new StringBuilder(200);
+        sql.append("SELECT UL.UL_PART_NUMBER, GI.PART_DESC, UL.ULSN, UL.WORK_ORDER, UL.BUSINESS_UNIT  ");
+        sql.append("FROM SN_BOM_UPPER UL, G_ITEM_MASTER GI ");
+        sql.append("WHERE UL.UL_PART_NUMBER = GI.PART_NUMBER ");
+        sql.append("AND UL.BUSINESS_UNIT = GI.BUSINESS_UNIT ");
+        sql.append("AND UL.UL_PART_NUMBER = :partNumber ");
+        sql.append("AND UL.UL_PART_REV = :partRev ");
+//        sql.append("AND SN_BOM_UPPER.ULSN = :ulsn ");
+        sql.append("AND (UL.WORK_ORDER = 'N/A' OR UL.WORK_ORDER IS NULL ) ");
+        sql.append("AND  UL.BUSINESS_UNIT = :businessUnit ");
+
+        
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameter("partNumber", partNumber);
+        query.setParameter("partRev", partRev);
+//        query.setParameter("ulsn", ulsn);
+        query.setParameter("businessUnit", businessUnit);
+        Object[] queryResult = (Object[]) query.uniqueResult();
+        SnBomUpper snBomUpper = null;
+        if(!isNull(queryResult)){
+            snBomUpper = new SnBomUpper(queryResult);
+        }
+
+        return snBomUpper;
+    }
+    
+    public List<SnBomLower> getLowerBomRecords(String businessUnit, long llUlsn){
+        Session session = sessionFactory.getCurrentSession();
+        StringBuilder sql = new StringBuilder(200);
+        sql.append("SELECT LL.LL_PART_NUMBER, GI.PART_DESC, LL.WORK_ORDER, LL.BUSINESS_UNIT, LL.LL_PN_REV  ");
+        sql.append("FROM SN_BOM_LOWER LL, G_ITEM_MASTER GI ");
+        sql.append("WHERE LL.LL_PART_NUMBER = GI.PART_NUMBER ");
+        sql.append("AND LL.BUSINESS_UNIT = GI.BUSINESS_UNIT ");
+        sql.append("AND LL.LL_ULSN = :llUlsn ");
+//        sql.append("AND SN_BOM_UPPER.ULSN = :ulsn ");
+        sql.append("AND (LL.WORK_ORDER = 'N/A' OR LL.WORK_ORDER IS NULL ) ");
+        sql.append("AND  LL.BUSINESS_UNIT = :businessUnit ");
+
+        
+        SQLQuery query = session.createSQLQuery(sql.toString());
+//        query.setParameter("partNumber", partNumber);
+        query.setParameter("llUlsn", llUlsn);
+        query.setParameter("businessUnit", businessUnit);
+        List<Object[]> queryResult = query.list();
+        List<SnBomLower> snBomLowerList = new ArrayList<>();
+        if(!queryResult.isEmpty()){
+            for(Object[] element: queryResult){
+               SnBomLower record = new SnBomLower(element);
+               snBomLowerList.add(record);
+            }
+        }
+
+        return snBomLowerList;
     }
      
 }

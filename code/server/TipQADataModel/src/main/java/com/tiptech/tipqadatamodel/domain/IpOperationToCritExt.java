@@ -1,3 +1,4 @@
+// LINT_TAG 1F63B01C3E1165FBDA6DB8FAECDD6CED4F6927089771A7952798A97F499950CD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -15,7 +16,7 @@ import java.util.Date;
  *
  * @author aef
  */
-public class IpOperationToCritExt implements java.io.Serializable{
+public class IpOperationToCritExt extends DomainBase{
     private Long ipOperationToCritPk;
     private String revisedBy;
     @JsonSerialize(using=JsonDateDetailedSerializer.class)

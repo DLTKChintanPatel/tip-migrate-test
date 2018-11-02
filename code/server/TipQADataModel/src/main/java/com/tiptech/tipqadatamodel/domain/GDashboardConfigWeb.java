@@ -1,3 +1,4 @@
+// LINT_TAG F7B27CBA9359D4F93AF6D3838F4162ACE9A3973D0E4573201F95B14DC89F802B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -5,19 +6,15 @@
  */
 package com.tiptech.tipqadatamodel.domain;
 
-import java.io.Serializable;
+
 import java.sql.Clob;
 import java.util.Date;
-import javax.persistence.GeneratedValue;
-import javax.persistence.GenerationType;
-import javax.persistence.Id;
-import javax.persistence.SequenceGenerator;
 
 /**
  *
  * @author prashant
  */
-public class GDashboardConfigWeb implements Serializable {
+public class GDashboardConfigWeb extends DomainBase {
 
     private long itemId;
     private String description;

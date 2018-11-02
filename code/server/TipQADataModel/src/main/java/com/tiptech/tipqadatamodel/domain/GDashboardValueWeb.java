@@ -1,3 +1,4 @@
+// LINT_TAG 52C85E6F525850B705872B9DBBD86D40EDCE3D1674D9895B304D32397852C165
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -5,7 +6,7 @@
  */
 package com.tiptech.tipqadatamodel.domain;
 
-import java.io.Serializable;
+
 import java.sql.Clob;
 import java.util.Date;
 
@@ -13,7 +14,7 @@ import java.util.Date;
  *
  * @author prashant
  */
-public class GDashboardValueWeb implements Serializable {
+public class GDashboardValueWeb extends DomainBase {
 
 
      private long gDashboardValueWebPk;

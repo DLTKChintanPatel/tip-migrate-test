@@ -1,3 +1,4 @@
+// LINT_TAG 2C69BD16D6602A4A7F4B4EDF0A239B045E7CD7CB80065FD636892D59AF93AC3E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -12,7 +13,7 @@ import java.util.Date;
  *
  * @author mob
  */
-public class RiPoLineShipment implements java.io.Serializable {
+public class RiPoLineShipment extends DomainBase {
     
     private String businessUnit;
     private String poNumber;

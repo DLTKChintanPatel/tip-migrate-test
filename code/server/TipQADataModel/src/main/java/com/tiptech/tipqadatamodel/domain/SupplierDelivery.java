@@ -1,3 +1,4 @@
+// LINT_TAG 18821B7358CE19E44B373FF5A7C95E158083CB16ACF75840C465769AA1D1EBFF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -50,8 +51,8 @@ public class SupplierDelivery {
     private BigDecimal daysLate;
     private BigDecimal qtyEarly;
     private BigDecimal qtyLate;
-    private BigDecimal lotsEarly;
-    private BigDecimal lotsLate;
+    private BigDecimal lotEarly;
+    private BigDecimal lotLate;
     private String srCategory;
     private long srCategoryRev;
 
@@ -259,20 +260,20 @@ public class SupplierDelivery {
         this.qtyLate = qtyLate;
     }
 
-    public BigDecimal getLotsEarly() {
-        return lotsEarly;
+    public BigDecimal getLotEarly() {
+        return lotEarly;
     }
 
-    public void setLotsEarly(BigDecimal lotsEarly) {
-        this.lotsEarly = lotsEarly;
+    public void setLotEarly(BigDecimal lotEarly) {
+        this.lotEarly = lotEarly;
     }
 
-    public BigDecimal getLotsLate() {
-        return lotsLate;
+    public BigDecimal getLotLate() {
+        return lotLate;
     }
 
-    public void setLotsLate(BigDecimal lotsLate) {
-        this.lotsLate = lotsLate;
+    public void setLotLate(BigDecimal lotLate) {
+        this.lotLate = lotLate;
     }
 
     public String getSrCategory() {

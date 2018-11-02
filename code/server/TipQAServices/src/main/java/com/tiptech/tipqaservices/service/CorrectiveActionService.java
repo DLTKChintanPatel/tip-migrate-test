@@ -1,4 +1,4 @@
-// LINT_TAG 5BBF8103C0ADE7F20AE8D86B6114DA7D72E854FA3175C6C4A70D2E1C7CF7ABCD
+// LINT_TAG B522006AF6B152D59DCE1EEE4A436B857C825DC63B5B6298B78979D085229F3C
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -1626,12 +1626,12 @@ public class CorrectiveActionService {
         caAppr.setCasn(req.getCasn());
         caAppr.setPresp(req.getGroupId());
         caAppr.setRevision(isNullorEmpty(req.getRevision())? correctObj.getCaRev() : req.getRevision());
-        if(req.getNA() != null){
+        if(req.getApprovalStatus()!= null){
             caAppr.setDatetimeAppr(dateUtils.getCurrentDBDate());
             isUpdate = true;
         }
         caAppr.setApprovedby(req.getCaWhoResp());
-        caAppr.setNA(req.getNA());
+        caAppr.setApprovalStatus(req.getApprovalStatus());
         caAppr.setCaApprPk(req.getCaApprPk());
         caAppr.setBusinessUnit(correctObj.getBusinessUnit());
         caAppr.setAsmntOrder(req.getAsmntOrder());

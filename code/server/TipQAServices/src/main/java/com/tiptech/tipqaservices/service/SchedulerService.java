@@ -1,3 +1,4 @@
+// LINT_TAG 7681238115C73506CED739FB5BAB3273800458983AEE13A53397BCDB139F92D8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -23,7 +24,6 @@ import java.io.StringReader;
 import java.util.Calendar;
 import java.util.Date;
 import java.util.List;
-import java.util.Map;
 import static java.util.Objects.isNull;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -147,7 +147,7 @@ public class SchedulerService {
             GDashboardConfigWebQuery q = objectMapper.readValue(sr, GDashboardConfigWebQuery.class);
 
             try {
-                if (!StringHelper.isNullorEmpty(q.getQueryType()) && q.getColumns().size() > 0 && q.getConditions().size() > 0) {
+                if (!StringHelper.isNullorEmpty(q.getQueryType()) && q.getColumnList().size() > 0 && q.getConditions().size() > 0) {
                     String query = formatValueQuery(q);
                     LOGGER.debug("Value Query formed :: \n" + query);
                     Long value = gDashboardConfigWebDAO.getAggregateValue(query);
@@ -203,6 +203,7 @@ public class SchedulerService {
                     aggregate = " avg(" + column + ") ";
                     break;
                 case "count":
+                default:
                     aggregate = " count(*) ";
                     break;
             }
