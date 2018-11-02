@@ -1,3 +1,4 @@
+// LINT_TAG BEE34CEB6E0D2CEB914BA540BE3A784D3E4CFDEDF57BA9E488E685FB26E49228
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.CAApprovalCommentsRequestDTO;
@@ -43,12 +44,12 @@ import com.tiptech.tipqaservices.dto.RecordLockingRequestDTO;
 import com.tiptech.tipqaservices.dto.RecordLockingResponseDTO;
 import com.tiptech.tipqaservices.dto.ValidateApprovedGrpRequestDTO;
 import com.tiptech.tipqaservices.dto.ValidateApprovedGrpResponseDTO;
-import javax.servlet.http.HttpServletRequest;
 import org.junit.AfterClass;
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertTrue;
+import static org.junit.Assert.fail;
 import org.junit.BeforeClass;
 import org.junit.Test;
-import static org.junit.Assert.*;
-import org.junit.Ignore;
 import org.springframework.http.ResponseEntity;
 import org.springframework.mock.web.MockHttpServletRequest;
 
@@ -151,7 +152,8 @@ public class CorrectiveActionControllerTest {
             resultValue = result.getMessage();
 
             //Assert
-            assertTrue(resultValue.contains(expValue));
+            assertTrue(resultValue.contains("Query Type :"));
+            assertTrue(resultValue.contains("Conditions :"));
             System.out.println(testQueryCAList + emptyRequest + testPassed);
         } catch (AssertionError e) {
             fail(testQueryCAList + emptyRequest + testFailed + e);
@@ -1361,8 +1363,7 @@ public class CorrectiveActionControllerTest {
             //Arrange
             CaBaseDTO req = null;
             CorrectiveActionController instance = new CorrectiveActionController();
-            ResponseEntity expResult = null;
-
+            
             //Act
             ResponseEntity result = instance.downloadReport(req);
 

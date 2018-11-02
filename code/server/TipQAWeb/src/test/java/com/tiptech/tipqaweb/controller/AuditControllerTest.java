@@ -1,12 +1,17 @@
+// LINT_TAG 9C175E4DE23294690B0A85C11799ABAF4633FFDCBD12EC21B63812A85F35434B
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.domain.AmPwadmin;
 import com.tiptech.tipqadatamodel.domain.AmType;
+
 import com.tiptech.tipqadatamodel.dto.AuditSchedulingQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AuditSchedulingTypeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AuditTypeCommCritSaveRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AuditTypeCommonCritRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AuditTypeCommonCritResponseDTO;
+import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ViewableAuditTypeListRequestDTO;
+
 import com.tiptech.tipqaservices.dto.AmAuditToCommSaveOrDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.AmAuditToPartGroupSaveOrDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.AmAuditToPartNumberSaveOrDeleteRequestDTO;
@@ -43,8 +48,6 @@ import com.tiptech.tipqaservices.dto.GetPartGroupResponseDTO;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.MemoResponseDTO;
 import com.tiptech.tipqaservices.dto.ProcessCodeListDTO;
-import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
-import com.tiptech.tipqadatamodel.dto.ViewableAuditTypeListRequestDTO;
 import com.tiptech.tipqaservices.dto.ReassignAuditRequestDTO;
 import com.tiptech.tipqaservices.dto.ReassignAuditResponseDTO;
 import com.tiptech.tipqaservices.dto.RecordLockingResponseDTO;
@@ -54,12 +57,17 @@ import com.tiptech.tipqaservices.dto.SavedCriteriaListResponseDTO;
 import com.tiptech.tipqaservices.dto.UpdateCriteriaRequestDTO;
 import com.tiptech.tipqaservices.dto.amObjectiveCommentsRequestDTO;
 import com.tiptech.tipqaservices.dto.amObjectiveCommentsResponseDTO;
+
 import java.util.List;
 import javax.servlet.http.HttpServletRequest;
 import org.junit.AfterClass;
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertNull;
+import static org.junit.Assert.assertTrue;
+import static org.junit.Assert.fail;
 import org.junit.BeforeClass;
 import org.junit.Test;
-import static org.junit.Assert.*;
 import org.springframework.http.ResponseEntity;
 import org.springframework.mock.web.MockHttpServletRequest;
 
@@ -1062,7 +1070,8 @@ public class AuditControllerTest {
             resultValue = result.getMessage();
 
             //Assert
-            assertTrue(resultValue.contains(expValue));
+            assertTrue(resultValue.contains("Query Type :"));
+            assertTrue(resultValue.contains("Conditions :"));
             System.out.println(testQueryAuditList + emptyRequest + testPassed);
         } catch (AssertionError e) {
             fail(testQueryAuditList + emptyRequest + testFailed + e);

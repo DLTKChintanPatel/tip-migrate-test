@@ -1,8 +1,9 @@
-// LINT_TAG DC004F4AA77FC3988CC87C7CEEC9D93F2FEAD64666C9153FED969B98D4BD08AE
+// LINT_TAG DE854BD9A42A4E70AB41BA9B440C48AF1E00DF21685767D0FCA681C54C2D733F
 package com.tiptech.tipqadatamodel.dto;
 
 import java.math.BigDecimal;
 import java.util.Date;
+import java.util.List;
 
 public class ReceivingInspectionRecordDTO {
 
@@ -85,6 +86,10 @@ public class ReceivingInspectionRecordDTO {
     private Long qualLotsCompl;
     private Long qualLotsReq;
     private Long srcsn;
+    private String useAsFirstRcpt;
+    private Date firstDate;
+    private String forceFOnNextR;
+    private List<CustomDataDTO> additionalFields;
 
     public ReceivingInspectionRecordDTO() {
     }
@@ -719,6 +724,38 @@ public class ReceivingInspectionRecordDTO {
 
     public void setSrcsn(Long srcsn) {
         this.srcsn = srcsn;
+    }
+
+    public String getUseAsFirstRcpt() {
+        return useAsFirstRcpt;
+    }
+
+    public void setUseAsFirstRcpt(String useAsFirstRcpt) {
+        this.useAsFirstRcpt = useAsFirstRcpt;
+    }
+
+    public Date getFirstDate() {
+        return firstDate;
+    }
+
+    public void setFirstDate(Date firstDate) {
+        this.firstDate = firstDate;
+    }
+
+    public String getForceFOnNextR() {
+        return forceFOnNextR;
+    }
+
+    public void setForceFOnNextR(String forceFOnNextR) {
+        this.forceFOnNextR = forceFOnNextR;
+    }
+
+    public List<CustomDataDTO> getAdditionalFields() {
+        return additionalFields;
+    }
+
+    public void setAdditionalFields(List<CustomDataDTO> additionalFields) {
+        this.additionalFields = additionalFields;
     }
     
 }

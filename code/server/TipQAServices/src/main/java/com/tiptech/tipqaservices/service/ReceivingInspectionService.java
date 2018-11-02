@@ -1,4 +1,4 @@
-// LINT_TAG CC68D2A782CAAE34B8AF55A4D9794766669DFDF032F169D6F62050D55D0AE6FF
+// LINT_TAG 84B5910C8B18C3300BD1B0B0B2CF483231D1CC7F15B8E41C4EED9FAD9D7C312C
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.ReceivingDAO;
@@ -14,6 +14,7 @@ import com.tiptech.tipqadatamodel.dto.ReceivingInspectionDTO;
 import com.tiptech.tipqadatamodel.dto.ReceivingInspectionRecordDTO;
 import com.tiptech.tipqadatamodel.enums.RecordStatus;
 import com.tiptech.tipqadatamodel.util.ProjectAccess;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.MemoResponseDTO;
 import com.tiptech.tipqaservices.dto.RIListResponseDTO;
@@ -30,11 +31,10 @@ import org.springframework.context.annotation.Scope;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-
 @Service(value = "ReceivingInspectionService")
 @Scope("singleton")
 public class ReceivingInspectionService {
-    
+
     final static Logger logger = LogManager.getLogger(ReceivingInspectionService.class);
 
     @Autowired
@@ -45,19 +45,19 @@ public class ReceivingInspectionService {
 
     @Autowired
     private MemoService memoService;
-    
+
     @Autowired
     private ProjectAccess projectAccess;
-    
+
     @Autowired
     private QueryService queryService;
-    
+
     @Autowired
     private ReceivingDAO receivingDAO;
-    
+
     @Autowired
     private UserInfo userInfo;
-    
+
     private void altRejDoc(StringBuilder sql, QuerySpecificDTO curr, Map<String, List> variables) {
         List<String> columns = new ArrayList<>();
         columns.add("RI_RECORD.ARD_NUMBER");
@@ -65,11 +65,11 @@ public class ReceivingInspectionService {
         String key = "QBRIardNumber";
         queryService.textSpecial(columns, sql, curr, variables, key);
     }
-    
+
     private void critType(StringBuilder sql, QuerySpecificDTO curr) {
         List vals = curr.getValues();
         String temp = vals.get(0).toString();
-        switch ( temp ) {
+        switch(temp) {
             case "C":
                 sql.append("RI_RESULT.CRIT_TYPE IN ('C','I','P','Q','X')");
                 break;
@@ -78,7 +78,7 @@ public class ReceivingInspectionService {
                 break;
             default:
                 logger.error("Unexpected value in critType handling request: " + temp);
-                if ( "AND".equals(curr.getRelation()) ) {
+                if("AND".equals(curr.getRelation())) {
                     sql.append("(1 = 1)"); // don't cause AND to fail
                 } else {
                     sql.append("(1 <> 1)"); // don't cause OR to succeed
@@ -86,7 +86,25 @@ public class ReceivingInspectionService {
                 break;
         }
     }
-    
+
+    private void specialHandlingJoins(QueryOptionsDTO qOptions) {
+        List<String> joins = qOptions.getJoins();
+        List<QuerySpecificDTO> specs = qOptions.getSpecialRequests();
+        for(QuerySpecificDTO entry : specs) {
+
+            switch(entry.getName()) {
+                case "SHAND_ALT_REJECT_DOC":
+                    if(!StringHelper.stringListHasSubstring(qOptions.getJoins(), "JOIN RI_TRANSACT ")) {
+                        String join = "LEFT JOIN RI_TRANSACT ON RI_TRANSACT.RECEIVER_NUM = RI_RECORD.RECEIVER_NUM AND RI_TRANSACT.BUSINESS_UNIT = RI_RECORD.BUSINESS_UNIT";
+                        joins.add(join);
+                    }
+                    break;
+                default:
+                    break;
+            }
+        }
+    }
+
     private void specialHandling(QueryOptionsDTO qOptions) throws Throwable {
         int critIdx = -1;
         int specIdx = -1;
@@ -118,7 +136,7 @@ public class ReceivingInspectionService {
                     break;
                 default:
                     logger.error("Unknown special handling request: " + crit);
-                    if ( "AND".equals(curr.getRelation()) ) {
+                    if("AND".equals(curr.getRelation())) {
                         sql.append("(1 = 1)"); // don't cause AND to fail
                     } else {
                         sql.append("(1 <> 1)"); // don't cause OR to succeed
@@ -127,38 +145,123 @@ public class ReceivingInspectionService {
                     break;
             }
         }
+        if(specIdx > -1) {
+            specialHandlingJoins(qOptions);
+        }
     }
-    
+
     public RIListResponseDTO queryRiList(QueryRequestDTO req) throws Throwable {
         RIListResponseDTO response = new RIListResponseDTO();
-        
+        String skippable = req.getSkippable();
+
         List<String> buList = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
-        
-        QueryOptionsDTO qOptions = queryService.processQuery("RI", req.getConditions());
-        
+
+        QueryOptionsDTO qOptions = queryService.processQuery(req.getQueryType(), req.getConditions());
+
         if(!qOptions.getSpecialRequests().isEmpty()) {
             specialHandling(qOptions);
         }
-        
-        String cond = projectAccess.createProjectSQL("RI_RECORD.WDS_PROJECT", userInfo.getLoginId(), userInfo.getBusinessUnit());
+
+        String cond = projectAccess.createProjectSQL("RI_RECORD.WDS_PROJECT", userInfo.getLoginId(), userInfo.getBusinessUnit(), true);
         qOptions.getCriteria().add(cond);
-        
+
+        // handle checkbox options
+        StringBuilder insp = new StringBuilder(128);
+        StringBuilder inspSrc = new StringBuilder(128);
+        if(req.getWaitingInspection() || req.getStartedInspection() || req.getCompletedInspection()) {
+            List<String> inspList = new ArrayList<>();
+            if(req.getWaitingInspection()) {
+                inspList.add("'W'");
+            }
+            if(req.getStartedInspection()) {
+                inspList.add("'S'");
+            }
+            if(req.getCompletedInspection()) {
+                inspList.add("'C'");
+            }
+
+            insp.append("(RI_RECORD.INSP_ORIGIN IN ('R', 'I') AND RI_RECORD.INSP_STATUS ");
+            if(inspList.size() > 1) {
+                insp.append("IN (");
+                boolean first = true;
+                for(String item : inspList) {
+                    if(!first) {
+                        insp.append(", ");
+                    }
+                    insp.append(item);
+                }
+                insp.append(")");
+            } else {
+                insp.append("= ");
+                insp.append(inspList.get(0));
+            }
+            insp.append(")");
+        }
+        if(req.getWaitingSourceInspection() || req.getStartedSourceInspection() || req.getCompletedSourceInspection()) {
+            List<String> inspList = new ArrayList<>();
+            if(req.getWaitingSourceInspection()) {
+                inspList.add("'W'");
+            }
+            if(req.getStartedSourceInspection()) {
+                inspList.add("'S'");
+            }
+            if(req.getCompletedSourceInspection()) {
+                inspList.add("'C'");
+            }
+
+            inspSrc.append("(RI_RECORD.INSP_ORIGIN = 'S' AND RI_RECORD.INSP_STATUS ");
+            if(inspList.size() > 1) {
+                inspSrc.append("IN (");
+                boolean first = true;
+                for(String item : inspList) {
+                    if(!first) {
+                        inspSrc.append(", ");
+                    }
+                    inspSrc.append(item);
+                }
+                inspSrc.append(")");
+            } else {
+                inspSrc.append("= ");
+                inspSrc.append(inspList.get(0));
+            }
+            inspSrc.append(")");
+        }
+        if(insp.length() > 0 || inspSrc.length() > 0) {
+            StringBuilder sb = new StringBuilder(256);
+            sb.append(" AND ");
+            if(insp.length() > 0 && inspSrc.length() > 0) {
+                sb.append("( ");
+                sb.append(insp);
+                sb.append(" OR ");
+                sb.append(inspSrc);
+                sb.append(" )");
+            } else if(insp.length() > 0) {
+                sb.append(insp);
+            } else {
+                sb.append(inspSrc);
+            }
+            qOptions.getCriteria().add(sb.toString());
+        }
+
         List<ReceivingInspectionRecordDTO> tlist = receivingDAO.queryRiList(buList, qOptions);
-        
+
         List<ReceivingInspectionRecordDTO> reslist = new ArrayList<>();
-        for(ReceivingInspectionRecordDTO rec : tlist){
-            if(!exportLicenseSvc.exportRestricted(rec.getPartNumber(), "", Boolean.TRUE)){
+        for(ReceivingInspectionRecordDTO rec : tlist) {
+            if(skippable != null && !skippable.equals(rec.getSkippable())) {
+                continue;
+            }
+            if(!exportLicenseSvc.exportRestricted(rec.getPartNumber(), "", Boolean.TRUE)) {
                 reslist.add(rec);
             }
         }
-        
+
         response.setRiRecords(reslist);
-        
+
         return response;
     }
 
     public List<ReceivingInspectionDTO> getReceivingInspectionRecords(ReceivingInspectionRequestDTO dto) throws Exception {
-        if(isNull(dto) || isNull(dto.getActivateSupplierBySiteCode())){
+        if(isNull(dto) || isNull(dto.getActivateSupplierBySiteCode())) {
             throw new IllegalArgumentException(objToString(dto, ReceivingInspectionRequestDTO.class));
         }
         String businessUnit = null;
@@ -177,8 +280,8 @@ public class ReceivingInspectionService {
                 supplierSite,
                 recordStatus);
         List<ReceivingInspectionDTO> receivingInspectionDTOList = new ArrayList(receivingInspection.size());
-        for (RiRecord rirecord : receivingInspection) {
-            if (!exportLicenseSvc.exportRestricted(rirecord.getPartNumber(), "", true)) {
+        for(RiRecord rirecord : receivingInspection) {
+            if(!exportLicenseSvc.exportRestricted(rirecord.getPartNumber(), "", true)) {
                 ReceivingInspectionDTO receivingInspectionDTO = new ReceivingInspectionDTO();
                 BeanUtils.copyProperties(receivingInspectionDTO, rirecord);
                 receivingInspectionDTOList.add(receivingInspectionDTO);
@@ -196,7 +299,7 @@ public class ReceivingInspectionService {
         MemoResponseDTO memoText = memoService.getMemoText(memoReq, businessUnit);
         return memoText.getText();
     }
-    
+
     public PoClauseDetailResponseDTO getPoClauseDetailList(PoClauseDetailRequestDTO req) {
         PoClauseDetailResponseDTO response = new PoClauseDetailResponseDTO();
         RiPoLineItem poRecord = receivingDAO.getPoRecord(req.getBusinessUnit(), req.getPoNumber(), req.getReleaseNum(), req.getPoLine());
@@ -204,14 +307,14 @@ public class ReceivingInspectionService {
         response.setPoLineMtsn(poRecord.getPurchNotesMtsn());
         response.setPoLineMemoText(getLocalMemoText(req.getBusinessUnit(), poRecord.getPurchNotesMtsn()));
         response.setPoLineAttachGrp(poRecord.getAttachmentGrp());
-        
+
         response.setPoHeaderMtsn(poRecord.getPurchHeaderNotesMtsn());
         response.setPoHeaderMemoText(getLocalMemoText(req.getBusinessUnit(), poRecord.getPurchHeaderNotesMtsn()));
-            
+
         List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         List<PoClauseDetailDTO> poClauseDetailList = receivingDAO.getPoClauseDetailList(businessUnits, req);
         PoClauseDetailDTO poClauseDetail;
-        for (int i = 0; i < poClauseDetailList.size(); i++) {
+        for(int i = 0; i < poClauseDetailList.size(); i++) {
             poClauseDetail = poClauseDetailList.get(i);
             poClauseDetail.setClauseMemoText(getLocalMemoText(poClauseDetail.getBusinessUnit(), poClauseDetail.getClauseMtsn()));
         }
@@ -219,5 +322,5 @@ public class ReceivingInspectionService {
         receivingDAO.updatePoDetailViewed(req.getBusinessUnit(), req.getRisn());
         return response;
     }
-    
+
 }

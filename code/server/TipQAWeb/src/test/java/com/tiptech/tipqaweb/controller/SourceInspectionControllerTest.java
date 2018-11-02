@@ -1,3 +1,4 @@
+// LINT_TAG FB2FD538F0936220D6FE75B4E06040A9BFF5CA35CBF53588705AD4D8705C1678
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.pwAdminRequestDTO;
@@ -15,19 +16,18 @@ import com.tiptech.tipqaservices.dto.SiIdentificationRequestDTO;
 import com.tiptech.tipqaservices.dto.SiIdentificationResponseDTO;
 import com.tiptech.tipqaservices.dto.SiInitiateRequestDTO;
 import com.tiptech.tipqaservices.dto.SiInitiateResponseDTO;
-import com.tiptech.tipqaservices.dto.SiListRequestDTO;
 import com.tiptech.tipqaservices.dto.SiListResponseDTO;
 import com.tiptech.tipqaservices.dto.SiPwAdminResponseDTO;
 import com.tiptech.tipqaservices.dto.SiRecordsRequestDTO;
 import com.tiptech.tipqaservices.dto.SiRecordsResponseDTO;
 import com.tiptech.tipqaservices.dto.SiStdLinesRequestDTO;
 import com.tiptech.tipqaservices.dto.SiStdLinesResponseDTO;
-import javax.servlet.http.HttpServletRequest;
 import org.junit.AfterClass;
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertTrue;
+import static org.junit.Assert.fail;
 import org.junit.BeforeClass;
 import org.junit.Test;
-import static org.junit.Assert.*;
-import org.junit.Ignore;
 import org.springframework.http.ResponseEntity;
 import org.springframework.mock.web.MockHttpServletRequest;
 
@@ -44,7 +44,7 @@ public class SourceInspectionControllerTest {
     private final String expHTTPCode = "500";
 
     private final String testQuerySiList = "testQuerySiList";
-    private final String testGetSiList = "testGetSiList";
+    //private final String testGetSiList = "testGetSiList";
     private final String testGetSiconfig = "testGetSiconfig";
     private final String testSiCreate = "testSiCreate";
     private final String testGetSIRecord = "testGetSIRecord";
@@ -117,7 +117,8 @@ public class SourceInspectionControllerTest {
             resultValue = result.getMessage();
 
             //Assert
-            assertTrue(resultValue.contains(expValue));
+            assertTrue(resultValue.contains("Query Type :"));
+            assertTrue(resultValue.contains("Conditions :"));
             System.out.println(testQuerySiList + emptyRequest + testPassed);
         } catch (AssertionError e) {
             fail(testQuerySiList + emptyRequest + testFailed + e);
