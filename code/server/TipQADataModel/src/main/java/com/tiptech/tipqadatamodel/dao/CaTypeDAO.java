@@ -1,4 +1,4 @@
-// LINT_TAG EC4BFE88E585EFEBEC07F2BBDE203D0645C9B1BBF1A9CCAF0ED10860689621A7
+// LINT_TAG EB4A658FADC7427D8822317FCD457C937A935BA2A9277E36A4CAD52833B4153E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -18,12 +18,14 @@ import com.tiptech.tipqadatamodel.dto.CaTypeCategoryCdRelDTO;
 import com.tiptech.tipqadatamodel.domain.CaTypeHist;
 import com.tiptech.tipqadatamodel.domain.CaTypeProcessCdRel;
 import com.tiptech.tipqadatamodel.domain.CaTypeStdLnRel;
+import com.tiptech.tipqadatamodel.domain.CaTypeTaskPlanTemplate;
 import com.tiptech.tipqadatamodel.dto.CaTypeApprGroupRelDTO;
 import com.tiptech.tipqadatamodel.dto.CaTypeCauseCdRelDTO;
 import com.tiptech.tipqadatamodel.dto.CaTypeCorrectCdRelDTO;
 import com.tiptech.tipqadatamodel.dto.CaTypeDefectLocRelDTO;
 import com.tiptech.tipqadatamodel.dto.CaTypeProcessCdRelDTO;
 import com.tiptech.tipqadatamodel.dto.CaTypeStdLnRelDTO;
+import com.tiptech.tipqadatamodel.dto.CaTypeTaskPlanTempRelDTO;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import java.util.ArrayList;
 import java.util.Date;
@@ -905,7 +907,7 @@ public class CaTypeDAO {
         sql.append(" CA_TYPE_STD_LN_REL.ORIG_BUSINESS_UNIT, ");
         sql.append(" CA_STD_LINES.ATTACHMENT_GRP, ");
         sql.append(" CA_STD_LINES.ATTACHMENT_GRP_TEMPLATE, ");
-        sql.append(" CA_TYPE_STD_LN_REL.CA_TYPE_DEFECT_LOC_REL_PK ");
+        sql.append(" CA_TYPE_STD_LN_REL.CA_TYPE_STD_LN_REL_PK ");
         sql.append(" FROM CA_TYPE_STD_LN_REL CA_TYPE_STD_LN_REL, CA_STD_LINES CA_STD_LINES ");
         sql.append(" WHERE CA_TYPE_STD_LN_REL.BUSINESS_UNIT IN (:businessUnits) ");
         sql.append(" AND CA_TYPE_STD_LN_REL.CA_TYPE = (:caType) ");
@@ -945,7 +947,7 @@ public class CaTypeDAO {
         sql.append(" CA_TYPE_STD_LN_REL.ORIG_BUSINESS_UNIT, ");
         sql.append(" CA_STD_LINES.ATTACHMENT_GRP, ");
         sql.append(" CA_STD_LINES.ATTACHMENT_GRP_TEMPLATE, ");
-        sql.append(" CA_TYPE_STD_LN_REL.CA_TYPE_DEFECT_LOC_REL_PK ");
+        sql.append(" CA_TYPE_STD_LN_REL.CA_TYPE_STD_LN_REL_PK ");
         sql.append(" FROM CA_TYPE_STD_LN_REL CA_TYPE_STD_LN_REL, CA_STD_LINES CA_STD_LINES ");
         sql.append(" WHERE CA_TYPE_STD_LN_REL.BUSINESS_UNIT IN (:businessUnits) ");
         sql.append(" AND CA_TYPE_STD_LN_REL.CA_TYPE = (:caType) ");
@@ -998,7 +1000,7 @@ public class CaTypeDAO {
         sb.append("DELETE \n");
         sb.append(" FROM CA_TYPE_STD_LN_REL CA_TYPE_STD_LN_REL \n");
         sb.append(" WHERE CA_TYPE_STD_LN_REL.CA_TYPE = (:caType) \n");
-        sb.append(" AND CA_TYPE_STD_LN_REL.PROCESS_CODE = (:messagenum) \n");
+        sb.append(" AND CA_TYPE_STD_LN_REL.MESSAGENUM = (:messagenum) \n");
         sb.append(" AND CA_TYPE_STD_LN_REL.BUSINESS_UNIT = (:businessUnit) \n");
 
         Session session = sessionFactory.getCurrentSession();
@@ -1011,4 +1013,106 @@ public class CaTypeDAO {
         return true;
     }
     
+    public List<CaTypeTaskPlanTempRelDTO> getCaTypeTaskPlanTempRelList(String caType, List<String> businessUnits){
+        StringBuilder sql = new StringBuilder(512);
+        sql.append("SELECT CA_TYPE_TASK_PLAN_TEMPLATE.CA_TYPE, ");
+        sql.append(" CA_TYPE_TASK_PLAN_TEMPLATE.TEMPLATE_NAME, ");
+        sql.append(" CA_TASK_PLAN_TEMPLATE_UPPER.TEMPLATE_DESC, ");
+        sql.append(" CA_TYPE_TASK_PLAN_TEMPLATE.BUSINESS_UNIT, ");
+        sql.append(" CA_TYPE_TASK_PLAN_TEMPLATE.CA_TYPE_TASK_PLAN_TEMPLATE_PK ");
+        sql.append(" FROM CA_TYPE_TASK_PLAN_TEMPLATE CA_TYPE_TASK_PLAN_TEMPLATE, CA_TASK_PLAN_TEMPLATE_UPPER CA_TASK_PLAN_TEMPLATE_UPPER ");
+        sql.append(" WHERE CA_TYPE_TASK_PLAN_TEMPLATE.BUSINESS_UNIT IN (:businessUnits) ");
+        sql.append(" AND CA_TYPE_TASK_PLAN_TEMPLATE.CA_TYPE = (:caType) ");
+        sql.append(" AND CA_TYPE_TASK_PLAN_TEMPLATE.TEMPLATE_NAME = CA_TASK_PLAN_TEMPLATE_UPPER.TEMPLATE_NAME \n");
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+
+        query.setParameterList("businessUnits", businessUnits);
+        query.setParameter("caType", caType);
+
+        List<Object[]> queryResponse = query.list();
+        List<CaTypeTaskPlanTempRelDTO> response = new ArrayList<>();
+        if(queryResponse != null && !queryResponse.isEmpty()) {
+            for(Object[] entry : queryResponse) {
+                CaTypeTaskPlanTempRelDTO dto = new CaTypeTaskPlanTempRelDTO();
+                dto.setCaType((String) entry[0]);
+                dto.setTemplateName((String) entry[1]);
+                dto.setTemplateDesc((String) entry[2]);
+                dto.setBusinessUnit((String) entry[3]);
+                dto.setCaTypeTaskPlanTemplatePk(Long.parseLong(((Number) entry[4]).toString()));
+                response.add(dto);
+            }
+        }
+        return response;
+    }
+    
+    public CaTypeTaskPlanTempRelDTO getCaTypeTaskPlanTempRel(String caType, String templateName, List<String> businessUnits){
+        StringBuilder sql = new StringBuilder(512);
+        sql.append("SELECT CA_TYPE_TASK_PLAN_TEMPLATE.CA_TYPE, ");
+        sql.append(" CA_TYPE_TASK_PLAN_TEMPLATE.TEMPLATE_NAME, ");
+        sql.append(" CA_TASK_PLAN_TEMPLATE_UPPER.TEMPLATE_DESC, ");
+        sql.append(" CA_TYPE_TASK_PLAN_TEMPLATE.BUSINESS_UNIT, ");
+        sql.append(" CA_TYPE_TASK_PLAN_TEMPLATE.CA_TYPE_TASK_PLAN_TEMPLATE_PK ");
+        sql.append(" FROM CA_TYPE_TASK_PLAN_TEMPLATE CA_TYPE_TASK_PLAN_TEMPLATE, CA_TASK_PLAN_TEMPLATE_UPPER CA_TASK_PLAN_TEMPLATE_UPPER ");
+        sql.append(" WHERE CA_TYPE_TASK_PLAN_TEMPLATE.BUSINESS_UNIT IN (:businessUnits) ");
+        sql.append(" AND CA_TYPE_TASK_PLAN_TEMPLATE.CA_TYPE = (:caType) ");
+        sql.append(" AND CA_TYPE_TASK_PLAN_TEMPLATE.TEMPLATE_NAME = (:templateName) ");
+        sql.append(" AND CA_TYPE_TASK_PLAN_TEMPLATE.TEMPLATE_NAME = CA_TASK_PLAN_TEMPLATE_UPPER.TEMPLATE_NAME \n");
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+
+        query.setParameterList("businessUnits", businessUnits);
+        query.setParameter("caType", caType);
+        query.setParameter("templateName", templateName);
+
+        Object[] queryResponse = (Object[])query.uniqueResult();
+        if (queryResponse != null) {
+            CaTypeTaskPlanTempRelDTO dto = new CaTypeTaskPlanTempRelDTO();
+            dto.setCaType((String) queryResponse[0]);
+            dto.setTemplateName((String) queryResponse[1]);
+            dto.setTemplateDesc((String) queryResponse[2]);
+            dto.setBusinessUnit((String) queryResponse[3]);
+            dto.setCaTypeTaskPlanTemplatePk(Long.parseLong(((Number) queryResponse[4]).toString()));
+            return dto;
+        }
+        return null;
+    }
+    
+    public boolean verifyCaTypeTaskPlanTempRelRecord(CaTypeTaskPlanTemplate caTypeTaskPlanTempRel) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria ca = session.createCriteria(CaTypeTaskPlanTemplate.class);
+        ca.add(Restrictions.eq("caTypeTaskPlanTemplatePk", caTypeTaskPlanTempRel.getCaTypeTaskPlanTemplatePk()));
+        List<CaTypeTaskPlanTemplate> items = (List<CaTypeTaskPlanTemplate>)ca.list();
+        return !items.isEmpty();
+    }
+    
+    public void updateSaveCaTypeTaskPlanTempRelRecord(CaTypeTaskPlanTemplate caTypeTaskPlanTempRel, boolean isNew) {
+        Session session = sessionFactory.getCurrentSession();
+        
+        if(isNew) {
+            session.save(caTypeTaskPlanTempRel);
+        } else {
+            session.update(caTypeTaskPlanTempRel);
+        }
+    }
+    
+    public Boolean deleteCaTypeTaskPlanTempRelRecord(String caType, String templateName, String businessUnit) {
+        StringBuilder sb = new StringBuilder(2048);
+        sb.append("DELETE \n");
+        sb.append(" FROM CA_TYPE_TASK_PLAN_TEMPLATE CA_TYPE_TASK_PLAN_TEMPLATE \n");
+        sb.append(" WHERE CA_TYPE_TASK_PLAN_TEMPLATE.CA_TYPE = (:caType) \n");
+        sb.append(" AND CA_TYPE_TASK_PLAN_TEMPLATE.TEMPLATE_NAME = (:templateName) \n");
+        sb.append(" AND CA_TYPE_TASK_PLAN_TEMPLATE.BUSINESS_UNIT = (:businessUnit) \n");
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sb.toString());
+
+        query.setParameter("caType", caType);
+        query.setParameter("templateName", templateName);
+        query.setParameter("businessUnit", businessUnit);
+        query.executeUpdate();
+        return true;
+    }
 }
