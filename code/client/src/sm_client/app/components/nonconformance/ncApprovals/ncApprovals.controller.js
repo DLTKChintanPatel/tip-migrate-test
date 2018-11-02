@@ -1,4 +1,4 @@
-// LINT_TAG FC1011BF9653AFA59733191A6B9CB6B84815D2B6C732FDE30109F94A14F50942
+// LINT_TAG 2F58EBC190324E8E8707973415940C25CD00B966136D343145417C9C290FEF44
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -546,16 +546,16 @@ class NcApprovalsController extends NonconformanceController {
             }
         } else {
             let params = {
-                "ncsn":         this.ncRecord.ncsn,
-                "ncType":       this.ncType.type,
-                "businessUnit": this.userData.businessUnit,
-                "groupId":      this.selectedRowData.presp,
-                "ncWhoResp":    this.userData.loginId,
-                "na":           "T",
-                "ncApprPk":     this.selectedRowData.ncApprPk,
-                "asmntOrder":   this.selectedRowData.asmntOrder,
-                "revision":     this.selectedRowData.revision,
-                "markNoNaAppr": this.selectedRowData.markNoNaAppr
+                "ncsn":             this.ncRecord.ncsn,
+                "ncType":           this.ncType.type,
+                "businessUnit":     this.userData.businessUnit,
+                "groupId":          this.selectedRowData.presp,
+                "ncWhoResp":        this.userData.loginId,
+                "approvalStatus":   "N/A",
+                "ncApprPk":         this.selectedRowData.ncApprPk,
+                "asmntOrder":       this.selectedRowData.asmntOrder,
+                "revision":         this.selectedRowData.revision,
+                "markNoNaAppr":     this.selectedRowData.markNoNaAppr
             };
             this.createOrUpdateNcApproval = this.ncApprovalsService.createOrUpdateNcApproval( params )
                 .then( data => {
@@ -605,16 +605,16 @@ class NcApprovalsController extends NonconformanceController {
             }
         } else {
             let params = {
-                "ncsn":         this.ncRecord.ncsn,
-                "ncType":       this.ncType.type,
-                "businessUnit": this.userData.businessUnit,
-                "groupId":      this.selectedRowData.presp,
-                "ncWhoResp":    this.ApprUserName ? this.ApprUserName : this.userData.loginId,
-                "na":           "F",
-                "ncApprPk":     this.selectedRowData.ncApprPk,
-                "asmntOrder":   this.selectedRowData.asmntOrder,
-                "revision":     this.selectedRowData.revision,
-                "markNoNaAppr": this.selectedRowData.markNoNaAppr
+                "ncsn":             this.ncRecord.ncsn,
+                "ncType":           this.ncType.type,
+                "businessUnit":     this.userData.businessUnit,
+                "groupId":          this.selectedRowData.presp,
+                "ncWhoResp":        this.ApprUserName ? this.ApprUserName : this.userData.loginId,
+                "approvalStatus":   "ACC",
+                "ncApprPk":         this.selectedRowData.ncApprPk,
+                "asmntOrder":       this.selectedRowData.asmntOrder,
+                "revision":         this.selectedRowData.revision,
+                "markNoNaAppr":     this.selectedRowData.markNoNaAppr
             };
             this.createOrUpdateNcApproval = this.ncApprovalsService.createOrUpdateNcApproval( params )
                 .then( data => {
@@ -738,7 +738,7 @@ class NcApprovalsController extends NonconformanceController {
         } else if ( this.siState == "app.shopfloorexecution.sfetestinspect.sfetestinspectnccreate" ) {
             this.$state.go( 'app.shopfloorexecution.sfetestinspect.sfetestinspectcreate' );
         }
-        else if(this.siState ==  "app.shopfloorexecution.sfeipinspect.sfeipinspectresult"){
+        else if(this.siState == "app.shopfloorexecution.sfeipinspect.sfeipinspectresult"){
             this.$state.go('app.shopfloorexecution.sfeipinspect.sfeipinspectresult')
         }
     }

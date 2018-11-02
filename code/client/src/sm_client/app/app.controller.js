@@ -1,4 +1,4 @@
-// LINT_TAG A3A41A3EB7CF9B9AE0E522F83BF20FDC6C96782CADC8A6A5855D3BA6D49F8034
+// LINT_TAG EB0BED01252686CA8B2C92574C562A7154079F05D72182C41AC4D0447F474BDE
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -473,7 +473,7 @@ class AppController extends ComponentController {
             this.dataService.getBUList({ "loginId": this.dataService.getUser().getUserData().loginId }).then(result => {
                 let resultData = [];
                 console.log("Mbu Cbu List ", result);
-                if (result.data.masterBUList && result.data.masterBUList.length > 1) {
+                if (result.data.masterBUList && result.data.masterBUList.length > 0) {
                     let userObject = self.dataService.getUser().getUserData();
                     let defaultBU = userObject.defaultBU;
 
@@ -902,16 +902,25 @@ class AppController extends ComponentController {
         }
     }
 
-    getUserGuide() {
-        let form = this.constructDownloadForm();
+    getSfeUserGuide() {
+        let path = 'sfe/downloadUserGuide';
+        let form = this.constructDownloadForm(path);
         form.submit();
         document.body.removeChild(form);
         return;
     }
 
-    constructDownloadForm() {
+    getSqmUserGuide() {
+        let path = 'sqm/downloadUserGuide';
+        let form = this.constructDownloadForm(path);
+        form.submit();
+        document.body.removeChild(form);
+        return;
+    }
+
+    constructDownloadForm(path) {
         this.API_BASE_URL = this.dataService.API_BASE_URL;
-        var url = this.API_BASE_URL + 'sqm/downloadUserGuide ';
+        var url = this.API_BASE_URL + path;
         var form = document.createElement("form");
         form.method = "POST";
         form.action = url;
@@ -2620,6 +2629,16 @@ class AppController extends ComponentController {
                             },
                             {
                                 "name": lang.GENERAL
+                            },
+                            {
+                                "name": lang.MODULE_SETUP,
+                                "li": [
+                                    {
+                                        "isVisible": true,//TODO: need to update
+                                        "name": lang.CA_TYPE,
+                                        "url": "app.catype.catypelist"
+                            }
+                        ]
                             }
                         ]
                     },
@@ -2837,7 +2856,25 @@ class AppController extends ComponentController {
                         ]
                     },
                     {
-                        "menuName": lang.REPORTS
+                        "menuName": lang.REPORTS,
+                        "ul": [
+                            {
+                                "li": [
+                                    {
+                                        "isVisible": true,
+                                        "name": "Am to Ca Relation",
+                                        "url": "app.auditadministration.amtocarelationreport",
+                                        "accessType":  "E"
+                                    },
+                                    {
+                                        "isVisible": true,
+                                        "name": "Audit Completion",
+                                        "url": "app.auditadministration.auditcompletionreport",
+                                        "accessType":  "E"
+                                    }
+                                ],
+                            }
+                        ]
                     },
                     {
                         "menuName": lang.ADMINISTRATION,

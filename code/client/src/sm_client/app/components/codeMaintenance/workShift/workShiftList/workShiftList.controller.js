@@ -1,4 +1,4 @@
-// LINT_TAG BF2D314C07FA73B04CE313F8C9273DB53645635E8A9514F547E0479D09F96AE8
+// LINT_TAG 13E50CBBAAD269A169BFC59143249C2AA378279148303099DC20D28154791CA0
 'use strict';
 import $log from 'hlog';
 import WorkShiftController from '../workShift.controller'
@@ -8,7 +8,8 @@ import {
     getToolBarConfig,
     initGridStateStoring,
     activatePivotGrid,
-    updatePivotGridConfig
+    updatePivotGridConfig,
+    gridDoubleClick
 } from './../../../grid/grid.controller';
 
 class WorkShiftListController extends WorkShiftController {
@@ -121,10 +122,13 @@ class WorkShiftListController extends WorkShiftController {
             getToolBarConfig(e, self, self.workShiftGridContainer, self.workShiftGenericName, self.gridConfigList, self.vari[0]);
         };
         gridConfig.onRowClick = (e) => {
-            this.domain.currentSelectedRecord = e.data
-            this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
-            this.changeSelectedRow();
-            this.$state.go('app.codemaintenance.workshift.workshiftformview');
+            if (gridDoubleClick(e)) {
+                this.$state.go('app.codemaintenance.workshift.workshiftformview');
+            } else {
+                this.domain.currentSelectedRecord = e.data
+                this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
+                this.changeSelectedRow();
+            }
         };
 
         return gridConfig;

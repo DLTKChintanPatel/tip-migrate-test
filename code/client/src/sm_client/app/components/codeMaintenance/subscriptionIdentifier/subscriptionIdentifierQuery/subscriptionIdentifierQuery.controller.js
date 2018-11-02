@@ -1,11 +1,11 @@
-// LINT_TAG 7306E96613B34A82E8EDF453F5A06C5B7960E01C1C443487AE90A9221D19E8D4
+// LINT_TAG 9B84C37BE30E62811653E0E1CD68992FEDA25F65E3A3A094F49A8662AC48EF3F
 'use strict';
 import $log from 'hlog';
 import SubscriptionIdentifierController from '../subscriptionIdentifier.controller'
 
 class SubscriptionIdentifierQueryController extends SubscriptionIdentifierController {
-    constructor(subscriptionIdentifierQueryService, dataService, $state, subscriptionIdentifierDomain, $stateParams, $q, $scope, $location, $timeout, subscriptionIdentifierService) {
-        super("subscriptionidentifierquery", subscriptionIdentifierQueryService, dataService, $state, subscriptionIdentifierDomain, $stateParams, $q, $scope);
+    constructor(subscriptionIdentifierQueryService, dataService, $state, subscriptionIdentifierDomain, $stateParams, $q, $scope, $location, $timeout, subscriptionIdentifierService, messageDialogBoxService) {
+        super("subscriptionidentifierquery", subscriptionIdentifierQueryService, dataService, $state, subscriptionIdentifierDomain, $stateParams, $q, $scope, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -33,8 +33,8 @@ class SubscriptionIdentifierQueryController extends SubscriptionIdentifierContro
             .then(data => {
                 $log.info('subscriptionIdentifierList: ', data);
                 if (data.message) {
-                    this.scope.$emit("SET_WARNING_MESS", data.message);
-                    angular.element('#warningMess').modal('show');
+                    let warningMessage = data.message;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     let modifiedData = data.subscriptionIdentifierList.map(row => {
                         row.tipDefault = (row.tipDefault == 'T') ? true : false;

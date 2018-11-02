@@ -1,11 +1,11 @@
-// LINT_TAG A01C04B5E1D5F94C99392149DFEB53083A24935A0E216184EAB4FA8E26D57CBE
+// LINT_TAG 7B7C80BA0F159B3E3363C5E02E2926570AE7EE1C9A055960138DA1ADE5D91170
 'use strict';
 //import $log from 'hlog';
 import acSecurityGroupController from '../acSecurityGroup.controller';
 
 class acSecurityGroupSecurityViewController extends acSecurityGroupController {
-    constructor(acSecurityGroupSecurityViewService, dataService, $state, acsecuritygroupdomain, $stateParams, $q, $scope, $timeout) {
-        super('acSecurityGroupSecurityView', dataService, acsecuritygroupdomain, acSecurityGroupSecurityViewService, $state, $stateParams, $q, $scope, $timeout);
+    constructor(acSecurityGroupSecurityViewService, dataService, $state, acsecuritygroupdomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
+        super('acSecurityGroupSecurityView', dataService, acsecuritygroupdomain, acSecurityGroupSecurityViewService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.dataService = dataService;
         this.scope = $scope;
         this.domain = acsecuritygroupdomain;
@@ -36,16 +36,16 @@ class acSecurityGroupSecurityViewController extends acSecurityGroupController {
             if(self.record.securityGroup && self.record.securityGroup != ""){
                 self.saveSecurityGroup(self.record);
             }else{
-                self.scope.$emit("SET_WARNING_MESS",self.vari[0].ENTER_SECURITY_GROUP);
-                angular.element('#warningMess').modal('show');
+                let warningMessage = self.vari[0].ENTER_SECURITY_GROUP;
+                self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
             }
         } );
 
         $scope.$on( '$stateChangeStart', function ( event, toState, toParams, fromState, fromParams ) {
             if ( self.domain.recordEdited ) {
                 event.preventDefault();
-                self.scope.$emit("SET_WARNING_MESS",self.vari[0].SAVE_DATA_WARNING);
-                angular.element('#warningMess').modal('show');
+                let warningMessage = self.vari[0].SAVE_DATA_WARNING;
+                self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
             }
             // transitionTo() promise will be rejected with
             // a 'transition prevented' error

@@ -1,4 +1,4 @@
-// LINT_TAG 4846C8FC1B9A15BF1FF63ED4EFCB50CED4666DFBBD79793ADF4B683C0982D452
+// LINT_TAG 2632021BA2E93899DB1BF632937CE8A2E0ED64254666F08F8EC6E0B2C83AFB55
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -13,7 +13,7 @@ import recordLockList from './recordLockList/recordLockList';
 import recordLockFormView from './recordLockFormView/recordLockFormView';
 import recordLockService from './recordLock.svc';
 import recordLockDomain from './recordLock.domain';
-
+import messageDialogBox from '../../messageDialogBox/messageDialogBox'
 import 'angular-ui-sortable';
 
 let recordLock = angular.module('recordLock', [
@@ -21,7 +21,8 @@ let recordLock = angular.module('recordLock', [
     'ui.bootstrap',
     recordLockQuery.name,
     recordLockList.name,
-    recordLockFormView.name
+    recordLockFormView.name,
+    messageDialogBox.name
 ])
 .config(($stateProvider, $urlRouterProvider)=>{
     $urlRouterProvider.otherwise('/');

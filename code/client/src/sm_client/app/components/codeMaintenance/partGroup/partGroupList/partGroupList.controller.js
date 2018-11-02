@@ -1,9 +1,9 @@
-// LINT_TAG 1AC047B8CB507A45EB49AC2DD38D1DD670DB7285694307D63B8290AB503833B6
+// LINT_TAG 997AE80289C220034E4D04B51D382C0611E403BF43C7D87E9050042A24FE1211
 'use strict';
 import $log from 'hlog';
 import PartGroupController from '../partGroup.controller'
 import GridController from './../../../grid/grid.controller';
-import { getGridInstance, initGridStateStoring, getToolBarConfig } from './../../../grid/grid.controller';
+import { getGridInstance, initGridStateStoring, getToolBarConfig, gridDoubleClick } from './../../../grid/grid.controller';
 
 class PartGroupListController extends PartGroupController {
     constructor(partGroupListService, dataService, $state, partgroupdomain, $stateParams, $q, $scope, $compile, $location, $timeout, partgroupservice) {
@@ -72,7 +72,12 @@ class PartGroupListController extends PartGroupController {
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            self.navToFormViewTab(); 
+            if (gridDoubleClick(e)) {
+                self.navToFormViewTab();
+            } else {
+                this.domain.currentSelectedRecord = e.data;
+                this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
+            }
         };
         gridConfig.stateStoring = initGridStateStoring(self, self.gridListContainer, self.gridListGenericName);
         gridConfig.onToolbarPreparing = (e) => {

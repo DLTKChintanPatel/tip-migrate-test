@@ -1,9 +1,9 @@
-// LINT_TAG 991DA7F1AA1B9F1459ABFDF4465F46DFECA26EDD537D3D481A6F986340534884
+// LINT_TAG 25DDB78739B630A65141435E238CA0E841AF8B9F2FD3E803E6DE56B6E7384746
 'use strict';
 import $log from 'hlog';
 import factoryToDefectRelationController from '../factoryToDefectRelation.controller';
 import GridController from '../../../../../grid/grid.controller';
-import { getGridInstance } from '../../../../../grid/grid.controller';
+import { getGridInstance, gridDoubleClick } from '../../../../../grid/grid.controller';
 
 class factoryToDefectRelationListController extends factoryToDefectRelationController {
     constructor(factoryToDefectRelationListService, dataService, $state, factorytodefectrelationdomain, $stateParams, $q, $scope, $timeout) {
@@ -85,7 +85,12 @@ class factoryToDefectRelationListController extends factoryToDefectRelationContr
         };
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
-            self.getFactoryData(self.domain.selectedFactory, true);
+            if (gridDoubleClick(e)) {
+                self.getFactoryData(self.domain.selectedFactory, true);
+            } else {
+                self.domain.selectedFactoryIndex = self.domain.factoryCodeList.indexOf(e.data);
+                self.domain.selectedFactory = e.data;
+            }
         };
         return gridConfig;
     }

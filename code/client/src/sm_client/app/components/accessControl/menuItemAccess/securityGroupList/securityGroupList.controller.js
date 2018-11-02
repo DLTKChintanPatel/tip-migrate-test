@@ -1,4 +1,4 @@
-// LINT_TAG 6EBEB454E17F1597F2BE345F7897E2D00D241904C3859EDB59512C2447195B6A
+// LINT_TAG 21CD0C628BB3D5C1FB70B040F185E00BD4FCE37B2488E12AD55B7E3460E7403A
 'use strict';
 import $log from 'hlog';
 import MenuItemAccessController from '../menuItemAccess.controller';
@@ -13,8 +13,8 @@ import {
 } from '../../../grid/grid.controller';
 
 class SecurityGroupListController extends MenuItemAccessController {
-    constructor(dataService, menuItemAccessDomain, securityGroupListService, $state, $stateParams, $q, $scope, $timeout) {
-        super('securityGroupList', dataService, menuItemAccessDomain, securityGroupListService, $state, $stateParams, $q, $scope, $timeout);
+    constructor(dataService, menuItemAccessDomain, securityGroupListService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
+        super('securityGroupList', dataService, menuItemAccessDomain, securityGroupListService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         super.activate();
         this.dataService = dataService;
         this.securityGroupListScope = $scope;
@@ -43,8 +43,8 @@ class SecurityGroupListController extends MenuItemAccessController {
         };
         this.securityGroupListService.getSecurityGroupList(params).then(data => {
             if (data.message) {
-                this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
-                angular.element('#warningModal').modal('show');
+                let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 if (data.securityGroupList) {
                     this.domain.securityGroupGridData = data.securityGroupList.map(row => {

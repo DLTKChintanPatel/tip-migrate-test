@@ -1,9 +1,9 @@
-// LINT_TAG 64AF39FEB96A2AE4968570545A32C7BF72B1FF77BFAC568D859684C2B468F2F1
+// LINT_TAG F39F9C72BEB4C663CF6C1F36F130846FF868DDC209D5B4DEEE053E354382CC6A
 'use strict';
 import $log from 'hlog';
 import processToDefectRelationController from '../processToDefectRelation.controller';
 import GridController from '../../../../../grid/grid.controller';
-import { getGridInstance } from '../../../../../grid/grid.controller';
+import { getGridInstance, gridDoubleClick } from '../../../../../grid/grid.controller';
 
 class processToDefectRelationListController extends processToDefectRelationController {
     constructor(processToDefectRelationListService, dataService, $state, peocesstodefectrelationdomain, $stateParams, $q, $scope, $timeout) {
@@ -85,7 +85,12 @@ class processToDefectRelationListController extends processToDefectRelationContr
         };
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
-            self.getProcessData(self.domain.selectedProcess, true);
+            if (gridDoubleClick(e)) {
+                self.getProcessData(self.domain.selectedProcess, true);
+            } else {
+                self.domain.selectedProcessIndex = self.domain.processList.indexOf(e.data);
+                self.domain.selectedProcess = e.data;
+            }
         };
         return gridConfig;
     }

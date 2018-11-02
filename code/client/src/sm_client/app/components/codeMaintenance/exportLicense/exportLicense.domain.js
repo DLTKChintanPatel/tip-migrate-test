@@ -1,34 +1,50 @@
-// LINT_TAG 78AC8B8A4EE7495B3AB9A832D8BB514A0DD40F14ACCBDE5E5214EF2D2BA41B64
+// LINT_TAG E0EF770F70B12C51C77CCF513E1F265CCBC00442FE64AA77A7C7BF5CA8BA1A5A
 'use strict';
 import $log from 'hlog';
 
 const AP = new WeakMap();
 class ExportLicenseDomain {
-    constructor () {
-        AP.set( this, {} );
-        this.mapSource = [];
+    constructor() {
+        AP.set(this, {});
         this.memoMap = new Map();
         this.queryData = {};
         this.active = true;
         this.exportLicenseListGridData = [];
-        this.currentLicenseRecord = {};
         this.exportLicenseRelations = [];
+        this.orignialExportLicenseRelations = [];
         this.accessType = "";
+        this.recordEdited = false;
+        this.newRecord = false;
+        this.saveDataDisable = true;
+    }
+
+    createRecord(){
+        this.recordEdited = true;
+        this.newRecord = true;
+        this.saveDataDisable = false;
     }
 
     clearQueryData() {
         this.queryData = {};
     }
 
-    clear () {
-        AP.set( this, {} );
+    clear() {
+        this.queryData = {};
+        this.active = true;
+        this.exportLicenseListGridData = [];
+        this.exportLicenseRelations = [];
+        this.orignialExportLicenseRelations = [];
+        this.accessType = "";
+        this.recordEdited = false;
+        this.newRecord = false;
+        this.saveDataDisable = true;
     }
 
-    dumpToLog () {
-        $log.info( 'exportLicenseDomain ', AP.get( this ) );
-    }   
+    dumpToLog() {
+        $log.info('exportLicenseDomain ', AP.get(this));
+    }
 
-    static factory () {
+    static factory() {
         return new ExportLicenseDomain();
     }
 }

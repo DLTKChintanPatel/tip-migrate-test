@@ -1,4 +1,4 @@
-// LINT_TAG 10604FC36FB0D6D498FC0FDEFAD0C0CA3E3845F0A44907512030004D1CB3CB16
+// LINT_TAG 45B1CBA65C411C7DA58CB545471A3D673074E422EEDCB99488240632F1671BB6
 'use strict';
 import $log from 'hlog';
 import ExportLicenseController from './../exportLicense.controller';
@@ -25,6 +25,23 @@ class ExportLicenseGridViewController extends ExportLicenseController {
         }
         
         let self = this;
+        $scope.$on('EXPORT_LICENSE_CHANGED', function (event, arg) {
+            self.updateGridRow();
+        });
+
+        $scope.$on('REACTIVATE_RECORD', function (event, arg) {
+            self.domain.exportLicenseListGridData.splice(currentRecordIndex, 1);
+            if (self.domain.exportLicenseListGridData.length > 0) {
+                self.domain.currentRecordIndex = 0;
+                self.domain.currentSelectedRecord = self.domain.exportLicenseListGridData[0];
+            } else {
+                self.domain.currentRecordIndex = -1;
+                self.domain.currentSelectedRecord = {};
+            }
+            self.updateGridRow();
+            self.loadExportLicenseData(false);
+        });
+
         $scope.$on( 'LANGUAGE_READY', function ( event, arg ) {
             self.vari = self.dataService.returnLanguage();
         } );
@@ -42,6 +59,11 @@ class ExportLicenseGridViewController extends ExportLicenseController {
                 self.springlogout();
             }
         });
+    }
+
+    updateGridRow() {
+        let dataGrid = getGridInstance(this.gridListContainer);
+        dataGrid.selectRows(this.domain.currentSelectedRecord, false);
     }
 
     getListGridConfigs () {
@@ -71,9 +93,11 @@ class ExportLicenseGridViewController extends ExportLicenseController {
         };
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );  
+            if(e.selectedRowsData[0]){
             self.domain.currentRecordIndex = self.domain.exportLicenseListGridData.indexOf(e.selectedRowsData[0]);
             self.domain.currentSelectedRecord = self.domain.exportLicenseListGridData[self.domain.exportLicenseListGridData.indexOf(e.selectedRowsData[0])];
-            self.loadExportLicenseData(false);           
+            //self.loadExportLicenseData(false);           
+            }
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );

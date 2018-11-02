@@ -1,9 +1,9 @@
-// LINT_TAG 5B13ECCE4D066C635F997C86E26A3C6200A0B110433CB1A2D4127147897A94BB
+// LINT_TAG 5B7598D8E7B9A6C109B083C8547138C4E6818DF0E30C7021B568657CAA08CED7
 'use strict';
 import $log from 'hlog';
 import factoryToDispositionRelationController from '../factoryToDispositionRelation.controller';
 import GridController from '../../../../../grid/grid.controller';
-import { getGridInstance } from '../../../../../grid/grid.controller';
+import { getGridInstance, gridDoubleClick } from '../../../../../grid/grid.controller';
 
 class factoryToDispositionRelationListController extends factoryToDispositionRelationController {
     constructor(factoryToDispositionRelationListService, dataService, $state, factorytodispositionrelationdomain, $stateParams, $q, $scope, $timeout) {
@@ -85,7 +85,12 @@ class factoryToDispositionRelationListController extends factoryToDispositionRel
         };
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
-            self.getFactoryData(self.domain.selectedFactory, true);
+            if (gridDoubleClick(e)) {
+                self.getFactoryData(self.domain.selectedFactory, true);
+            } else {
+                self.domain.selectedFactoryIndex = self.domain.factoryList.indexOf(e.data);
+                self.domain.selectedFactory = e.data;
+            }
         };
         return gridConfig;
     }

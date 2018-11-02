@@ -1259,7 +1259,7 @@ class SerialAssignController extends ComponentController {
                 if ( agencyCode != 'D' || !enterpriseId ) {
                     if ( !this.proceedNoUid ) {
                         this.autoAssignSerialFlag = true;
-                        this.warningMessage = self.vari[0].NOUID_GENERATION;
+                        this.warningMessage = this.vari[0].NOUID_GENERATION;
                         angular.element( '#sfeSnAssignYesNoModel' ).modal( 'show' );
                         return;
                     }
@@ -1498,7 +1498,7 @@ class SerialAssignController extends ComponentController {
                         self.warningMessage = data.data.message + " " + data.data.messageText;
                         break;
                     case 6:
-                        this.invalidSerialRangeMessage = this.vari[0][data.data.message] + " " + data.data.messageText;
+                        self.invalidSerialRangeMessage = self.vari[0][data.data.message] + " " + data.data.messageText;
                         break;
                     default:
                         self.warningMessage = data.data.message;

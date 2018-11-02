@@ -1,9 +1,9 @@
-// LINT_TAG 861C21C83E3FA41871D5F5B4555FF0A83FAB12F57872FAE6D0B0C6FB0D5B4901
+// LINT_TAG 6E28DF30299BF9CB5B2B5F776325FC2046A8C3CC91260D6CEF50547C125CCFA2
 'use strict';
 import $log from 'hlog';
 import defectLocationToDefectRelationController from '../defectLocationToDefectRelation.controller';
 import GridController from '../../../../../grid/grid.controller';
-import { getGridInstance } from '../../../../../grid/grid.controller';
+import { getGridInstance, gridDoubleClick } from '../../../../../grid/grid.controller';
 
 class defectLocationToDefectRelationListController extends defectLocationToDefectRelationController {
     constructor(defectLocationToDefectRelationListService, dataService, $state, defectlocationtodefectrelationdomain, $stateParams, $q, $scope, $timeout) {
@@ -85,7 +85,12 @@ class defectLocationToDefectRelationListController extends defectLocationToDefec
         };
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
-            self.getDefectLocationData(self.domain.selectedDefectLocation, true);
+            if (gridDoubleClick(e)) {
+                self.getDefectLocationData(self.domain.selectedDefectLocation, true);
+            } else {
+                self.domain.selecteDefectLocationIndex = self.domain.defectLocationList.indexOf(e.data);
+                self.domain.selectedDefectLocation = e.data;
+            }
         };
         return gridConfig;
     }

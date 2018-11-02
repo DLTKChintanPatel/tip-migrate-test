@@ -1,9 +1,9 @@
-// LINT_TAG 3B5CE6126601E8981A8D587AF5730B7F91506DB3D3D20A36A7B58DF2B702D09A
+// LINT_TAG 74549A440479DBD55D1354FE52E19066B8E590A1471C0AB4DF3F19DDDA5F806F
 'use strict';
 import $log from 'hlog';
 import BinLocationController from '../binLocation.controller'
 import GridController from './../../../grid/grid.controller';
-import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig } from './../../../grid/grid.controller';
+import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig, gridDoubleClick } from './../../../grid/grid.controller';
 
 class BinLocationListController extends BinLocationController {
     constructor(binLocationListService, dataService, $state, binlocationdomain, $stateParams, $q, $scope, $location, $timeout, binlocationservice) {
@@ -71,7 +71,12 @@ class BinLocationListController extends BinLocationController {
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            self.navToFormViewTab(); 
+            if (gridDoubleClick(e)) {
+                self.navToFormViewTab(); 
+            } else {
+                self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(e.data);
+                self.domain.currentSelectedRecord = e.data;
+            }
         };
         return gridConfig;
     }

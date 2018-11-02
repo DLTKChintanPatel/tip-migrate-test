@@ -1,9 +1,9 @@
-// LINT_TAG E09000AE9AA2B08AA1A2ACC1E36348892B1F7A14BD263F043B8255198D234470
+// LINT_TAG B9D8705D428A078E6AB96064260EE4D88781668132511C66A443FA7C31FBA87C
 'use strict';
 import $log from 'hlog';
 import ncTaskPlanTemplateController from '../ncTaskPlanTemplate.controller';
 import GridController from '../../../../../grid/grid.controller';
-import { getGridInstance } from '../../../../../grid/grid.controller';
+import { getGridInstance, gridDoubleClick } from '../../../../../grid/grid.controller';
 
 class ncTaskPlanTemplateListController extends ncTaskPlanTemplateController {
     constructor(ncTaskPlanTemplateListService, dataService, $state, nctaskplantemplatedomain, $stateParams, $q, $scope, $timeout) {
@@ -128,7 +128,12 @@ class ncTaskPlanTemplateListController extends ncTaskPlanTemplateController {
         };
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
-            self.getTemplateNameData(self.domain.selectedTemplateName, true);
+            if (gridDoubleClick(e)) {
+                self.getTemplateNameData(self.domain.selectedTemplateName, true);
+            } else {
+                self.domain.selectedTemplateNameIndex = self.domain.templateNameList.indexOf(e.data);
+                self.domain.selectedTemplateName = e.data;
+            }
         };
         return gridConfig;
     }

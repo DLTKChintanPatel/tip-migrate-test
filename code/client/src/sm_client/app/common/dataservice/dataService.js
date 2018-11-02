@@ -1707,6 +1707,12 @@ class DataService {
         return this.doPut( 'ca/createLinkedCA', params );
     }
 
+    //Corrective Action -> Ca Type 
+    //As getCaTypeList is declared so Current is added to this method
+    getCaTypeCurrentList(params) {
+        return this.doPut('ca/getCaTypeList', params);
+    }
+
     validatePO ( params ) {
         return this.doPut( 'ca/validateAndGetPart', params );
     }
@@ -1961,10 +1967,6 @@ class DataService {
 
     processToNextNcStatus ( params ) {
         return this.doPut( 'nc/processToNextNcState', params );
-    }
-
-    createNcApproval ( params ) {
-        return this.doPut( 'nc/createOrUpdateApproval', params );
     }
 
     saveCaCoForNc ( params ) {
@@ -2867,6 +2869,12 @@ class DataService {
     getSnPwAdmin ( params ) {
         return this.doPut( 'sn/pwAdmin', params );
     }
+
+    getAcPwAdmin ( params ) {
+        return this.doPut( 'ac/pwAdmin', params );
+    }
+
+    //////////// End of PwAdmins
 
     getDmType ( params ) {
         return this.doPut( 'dm/dmType', params );
@@ -4402,6 +4410,14 @@ class DataService {
         return this.doPut('exportLicense/get', params);
     }
     
+    saveUpdateExportLicenseData (params){
+        return this.doPut('exportLicense/update', params);
+    }
+
+    getAllLowerLevelPartList (params){
+        return this.doPut('/tc/getSnBOMLower', params);
+    }
+    
     listLocationCodes(params) {
         return this.doPut('cm/getLocationCodeList', params);
     }
@@ -4416,6 +4432,13 @@ class DataService {
 
     saveUpdateLocationCodeBinLocation(params){
         return this.doPut('cm/locCodeBinRelUpdate', params);
+    }
+
+    getExportLicenseAuditTrailData(params){
+        return this.doPut('exportLicense/auditTrailList', params);
+    }
+    AmTypeToCommCritAuditList(params){
+       return this.doPut('audit/AmTypeToCommCritAuditList', params); 
     }
 
     static factory ( $q, $http, restService ) {

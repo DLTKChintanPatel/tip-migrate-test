@@ -1,4 +1,4 @@
-// LINT_TAG DA1A2E352B4BDCEEACD77A96223BFBD6AF7E3635E254D5E2E08AA434C567B8B7
+// LINT_TAG D4EAE9897A24046F59A2A33B6FEE0A27AFB33CDCF23BCEF25EEF7772921AF810
 'use strict';
 import $log from 'hlog';
 import TitleOccupationController from '../titleOccupation.controller';
@@ -6,8 +6,8 @@ import GridController from '../../../grid/grid.controller';
 import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, getQueryConfig, getToolBarConfig, initGridStateStoring } from '../../../grid/grid.controller';
 
 class TitleOccupationDetailsController extends TitleOccupationController {
-    constructor(titleOccupationDetailsService, dataService, $state, titleOccupationDomain, $stateParams, $q, $scope, $location, $timeout) {
-        super('titleoccupationdetails', dataService, titleOccupationDomain, titleOccupationDetailsService, $state, $stateParams, $q, $scope);
+    constructor(titleOccupationDetailsService, dataService, $state, titleOccupationDomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService) {
+        super('titleoccupationdetails', dataService, titleOccupationDomain, titleOccupationDetailsService, $state, $stateParams, $q, $scope, messageDialogBoxService);
         super.activate();
         this.titleOccupationDetailsService = titleOccupationDetailsService;
         this.domain = titleOccupationDomain;
@@ -145,15 +145,15 @@ class TitleOccupationDetailsController extends TitleOccupationController {
             };
             this.titleOccupationDetailsService.saveOrUpdateTitleOccupationData(params).then(data => {
                 if (data.message == "ACTIVE_RECORD_EXIST") {
-                    this.warningMessage = this.vari[0].ACTIVE_TITLE_RECORD_EXIST;
-                    angular.element("#titleOccupationDetailsWarningModal").modal("show");
+                    let warningMessage = this.vari[0].ACTIVE_TITLE_RECORD_EXIST;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else if (data.message == "INACTIVE_RECORD_EXIST") {
-                    this.warningMessage = this.vari[0].INACTIVE_TITLE_RECORD_EXIST;
-                    angular.element("#titleOccupationDetailsWarningModal").modal("show");
+                    let warningMessage = this.vari[0].INACTIVE_TITLE_RECORD_EXIST;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } 
                 else if (data.message) {
-                    this.warningMessage = data.message;
-                    angular.element("#titleOccupationDetailsWarningModal").modal("show");
+                    let warningMessage = data.message;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.domain.isCreatingNewTitleOccupation = false;
                     this.domain.isDataModified = false;
@@ -171,8 +171,8 @@ class TitleOccupationDetailsController extends TitleOccupationController {
             });
         }
         else{
-            this.warningMessage = this.vari[0].ENTER_PERSONNEL_TITLE;
-            angular.element("#titleOccupationDetailsWarningModal").modal("show");
+            let warningMessage = this.vari[0].ENTER_PERSONNEL_TITLE;
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
         }
     }
 

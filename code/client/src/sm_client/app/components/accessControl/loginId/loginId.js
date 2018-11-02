@@ -1,4 +1,4 @@
-// LINT_TAG 5630497E118BDA71D48D1DD6323B7910B96CF5122C36CF82D21CEE58959E7C37
+// LINT_TAG B3676F72B8ED2F277C850C6D8FAF33474A3C182DA246D3E043BE1078A70EAE6
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -15,6 +15,7 @@ import loginIdSupplierAccess from './loginIdSupplierAccess/loginIdSupplierAccess
 import securityGroupList from './securityGroupList/securityGroupList';
 import exportLicenseList from './exportLicenseList/exportLicenseList';
 import loginIdProjectAccess from './loginIdProjectAccess/loginIdProjectAccess';
+import messageDialogBox from '../../messageDialogBox/messageDialogBox';
 
 import 'angular-ui-sortable';
 
@@ -28,7 +29,8 @@ let loginId = angular.module('app.accessControl.loginId', [
     loginIdSupplierAccess.name,
     securityGroupList.name,
     exportLicenseList.name,
-    loginIdProjectAccess.name
+    loginIdProjectAccess.name,
+    messageDialogBox.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
