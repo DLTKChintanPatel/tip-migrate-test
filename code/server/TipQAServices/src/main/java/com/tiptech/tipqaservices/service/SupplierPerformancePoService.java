@@ -1,3 +1,4 @@
+// LINT_TAG C589C661ABC16437AB1D567428434C17972BB311087E84BFEF603BAC66D152E8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -24,14 +25,10 @@ import com.tiptech.tipqadatamodel.util.EnumTypes;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.Comparator;
 import java.util.Date;
 import java.util.EnumSet;
-import java.util.HashMap;
-import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
-import java.util.Objects;
 import static java.util.Objects.isNull;
 import java.util.Set;
 import java.util.function.BiConsumer;
@@ -154,7 +151,7 @@ public class SupplierPerformancePoService {
         }
     }      
 
-    private void calculatePODeliveryResult(SrSetup srSetup, SpPoDelivery poDeliveryRating, 
+    private void calculatePODeliveryResult(SrSetup srSetup, SpPoDelivery poDeliveryRating, //NOPMD
             List<SupplierPODelivery> poDeliveries) {
         
         SpxDelivery deliveryPieces = poDeliveryRating.getDeliveryPieces();
@@ -306,7 +303,7 @@ public class SupplierPerformancePoService {
         List<SupplierPORecord> poRecords = getSupplierPORecords(spSupplierSearch, srSetup,
                 childBusinessUnitList, businessUnitMBUList, startDateOfMonth, endDateOfMonth, whichDueDate);
         
-        if (!Objects.isNull(poRecords) && !poRecords.isEmpty()) {
+        if (!isNull(poRecords) && !poRecords.isEmpty()) {
 
             for (SupplierPORecord po : poRecords) {
                 
@@ -322,7 +319,7 @@ public class SupplierPerformancePoService {
                 }
 
                 /* treat null date on-time */
-                if (Objects.isNull(dateDeadline) && srSetup.getNullDateOntime().equals("T")) {
+                if (isNull(dateDeadline) && srSetup.getNullDateOntime().equals("T")) {
                     dateDeadline = po.getProcessDate();
                 }
                 
@@ -463,16 +460,17 @@ public class SupplierPerformancePoService {
     
     public SpPoDelivery getPriorMonthDeliveryRating(SrVendorRateQm priorSrVendorRateQm) {
         SpPoDelivery priorPoDeliveryRating = new SpPoDelivery();
-        SpxDelivery deliveryPieces = priorPoDeliveryRating.getDeliveryPieces();
+//        SpxDelivery deliveryPieces = priorPoDeliveryRating.getDeliveryPieces();
+//        deliveryPieces.setQtyTotal(priorSrVendorRateQm.getPoQtyReceived());
+//        deliveryPieces.setQtyOrdered(priorSrVendorRateQm.getPoQtyOrdered());
+//        deliveryPieces.setQtyOutstanding(priorSrVendorRateQm.getPoQtyOutstanding());
+//        deliveryPieces.setQtyEarly(priorSrVendorRateQm.getPoQtyEarly());
+//        deliveryPieces.setQtyLate(priorSrVendorRateQm.getPoQtyLate());
+//        deliveryPieces.setResultOutstanding(priorSrVendorRateQm.getPoPercentOutstanding());
+//        deliveryPieces.setResultEarly(priorSrVendorRateQm.getPoPercentEarly());
+//        deliveryPieces.setResultLate(priorSrVendorRateQm.getPoPercentLate());
 
-        deliveryPieces.setQtyTotal(priorSrVendorRateQm.getPoQtyReceived());
-        deliveryPieces.setQtyOrdered(priorSrVendorRateQm.getPoQtyOrdered());
-        deliveryPieces.setQtyOutstanding(priorSrVendorRateQm.getPoQtyOutstanding());
-        deliveryPieces.setQtyEarly(priorSrVendorRateQm.getPoQtyEarly());
-        deliveryPieces.setQtyLate(priorSrVendorRateQm.getPoQtyLate());
-        deliveryPieces.setResultOutstanding(priorSrVendorRateQm.getPoPercentOutstanding());
-        deliveryPieces.setResultEarly(priorSrVendorRateQm.getPoPercentEarly());
-        deliveryPieces.setResultLate(priorSrVendorRateQm.getPoPercentLate());
+        /**Carry forward only final rating not other things such as quantities**/
         priorPoDeliveryRating.setResult(priorSrVendorRateQm.getPoDelivery());
 
         return priorPoDeliveryRating;

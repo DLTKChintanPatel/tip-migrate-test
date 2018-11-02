@@ -1,3 +1,4 @@
+// LINT_TAG 6CE00BCD0C54F04BC96279B30038AD0B7ED13358074F8C08BD8116A4A1CD2F4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -16,7 +17,7 @@ import org.apache.logging.log4j.Logger;
  */
 
 //Supplier Performance: RIQuality
-public class SpRIQuality extends SpRIRate {
+public class SpRIQuality extends SpRIRate implements Cloneable{
     
     final static Logger logger = LogManager.getLogger(SpRIQuality.class);
     
@@ -149,4 +150,11 @@ public class SpRIQuality extends SpRIRate {
         return result;
     }
     
+    @Override
+    public SpRIQuality clone() throws CloneNotSupportedException {
+        SpRIQuality clonedObj = (SpRIQuality) super.clone();
+        clonedObj.qualityPieces = this.qualityPieces.clone();
+        clonedObj.qualityLots = this.qualityLots.clone();
+        return clonedObj; 
+    }
 }
