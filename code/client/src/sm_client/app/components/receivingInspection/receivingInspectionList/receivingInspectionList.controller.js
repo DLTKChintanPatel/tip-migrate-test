@@ -1,4 +1,4 @@
-// LINT_TAG 79697FF6951948D19686839B6E07911EFADB6353C0645BB977A8193B7DDC590B
+// LINT_TAG 120CBFA351F9E10567B5E3FC662D319B82B5FFB281F39E8F50B13DCC17F7B746
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../receivingInspection.controller'
@@ -54,6 +54,32 @@ class ReceivingInspectionListController extends ReceivingInspectionController {
     loadRIListGrid(params) {
         console.log("RI params: ",params);
         console.log("CheckBoxes: ", this.domain.queryCheckBoxData);
+        params.waitingInspection = this.domain.queryCheckBoxData.waitingInspection;
+        params.startedInspection = this.domain.queryCheckBoxData.startedInspection;
+        params.completedInspection = this.domain.queryCheckBoxData.completedInspection;
+        params.waitingSourceInspection = this.domain.queryCheckBoxData.waitingSourceInspection;
+        params.startedSourceInspection = this.domain.queryCheckBoxData.startedSourceInspection;
+        params.completedSourceInspection = this.domain.queryCheckBoxData.completedSourceInspection;
+        if ( this.domain.queryCheckBoxData.skippable ) {
+            params.skippable = "T";
+        } else if ( this.domain.queryCheckBoxData.skippable === false) {
+            params.skippable = "F";
+        }
+        // Call service to get data and load it
+        let self = this;
+        this.receivingInspectionListService.queryRIList(params).then( data => {
+            $log.info("queryRIList result: ", data);
+            if ( data.message ) {
+                self.warningMessage = self.getVariMessage(data.message);
+                angular.element('#warningMessRiList').modal('show');
+            } else {
+                self.domain.receivingInspectionListData = data.riRecords;
+            }
+        });
+    }
+
+    warningClickOk() {
+        // nothing at the moment
     }
 
     changeSelectedRow() {

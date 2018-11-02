@@ -1,4 +1,4 @@
-// LINT_TAG CA2DE5D63D1343C8695BE4890873AF3C719ACC78B329F9CBC97C6E276A40849B
+// LINT_TAG B2864A04D9A32A7AA624C7CF8178ECD8AB6F453F4829F3A4D84BE554EE6F5AED
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4235,6 +4235,11 @@ class DataService {
 
     getCustomerSites(params) {
         return this.doPut("cm/getCustomerSites", params);
+    }
+
+    // RI Group
+    queryRIList(params) {
+        return this.doPut("/Ri/queryRIList", params);
     }
 
     //AC Business Unit Setup
