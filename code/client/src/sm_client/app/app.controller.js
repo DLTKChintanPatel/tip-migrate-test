@@ -1,4 +1,4 @@
-// LINT_TAG A3A41A3EB7CF9B9AE0E522F83BF20FDC6C96782CADC8A6A5855D3BA6D49F8034
+// LINT_TAG C2038F74222906F0F9C8D3B3DB842CAB9920C18DBEC428C6951CBD54A9DB1458
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2837,7 +2837,19 @@ class AppController extends ComponentController {
                         ]
                     },
                     {
-                        "menuName": lang.REPORTS
+                        "menuName": lang.REPORTS,
+                        "ul": [
+                            {
+                                "li": [
+                                    {
+                                        "isVisible": true,
+                                        "name": "Am to Ca Relation",
+                                        "url": "app.auditadministration.amtocarelationreport",
+                                        "accessType":  "E"
+                                    }
+                                ],
+                            }
+                        ]
                     },
                     {
                         "menuName": lang.ADMINISTRATION,

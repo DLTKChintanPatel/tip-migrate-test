@@ -1,4 +1,4 @@
-// LINT_TAG CCA43AAAFE121529AC2D03A6C768CB4D2428D473EB7BF667CDF8871BC0AF8EAC
+// LINT_TAG C2E854452E164ABB66527345372BD5B2BFD4F502F5F1C2E528EA1CAA9BA50A9D
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4395,6 +4395,10 @@ class DataService {
 
     saveUpdateLocationCodeBinLocation(params){
         return this.doPut('cm/locCodeBinRelUpdate', params);
+    }
+
+    AmTypeToCommCritAuditList(params){
+       return this.doPut('audit/AmTypeToCommCritAuditList', params); 
     }
 
     static factory ( $q, $http, restService ) {
