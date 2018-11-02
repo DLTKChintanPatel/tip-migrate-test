@@ -1,3 +1,4 @@
+// LINT_TAG EE73A7D07E2DF47FB7ADFBDFDDFA13BC8955AECBA423EF64A542207FC0AE6AED
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -15,7 +16,7 @@ import java.util.Date;
  *
  * @author Dhaivat
  */
-public class AmCommToCritHist implements java.io.Serializable {
+public class AmCommToCritHist extends DomainBase {
      private String commRefNum;
      private String critCode;
      private Long critCodeOrder;

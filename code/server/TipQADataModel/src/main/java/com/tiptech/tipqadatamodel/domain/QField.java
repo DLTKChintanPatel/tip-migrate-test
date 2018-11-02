@@ -1,4 +1,4 @@
-// LINT_TAG DBD84EFA3BF8CB629C298CD5025FB63D5DE647C778D4FB78811AC01F57C865E4
+// LINT_TAG C69D9128048D4F127A8087089BEAEAE6DFCA8E1061F6ADB559FF8AA3DA433D94
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,7 +6,7 @@
  */
 package com.tiptech.tipqadatamodel.domain;
 
-import java.io.Serializable;
+
 import javax.persistence.Entity;
 
 /**
@@ -14,7 +14,7 @@ import javax.persistence.Entity;
  * @author Paul
  */
 @Entity
-public class QField implements Serializable {
+public class QField extends DomainBase {
     private long id;
     private String displayKey;
     private String groupingKey;

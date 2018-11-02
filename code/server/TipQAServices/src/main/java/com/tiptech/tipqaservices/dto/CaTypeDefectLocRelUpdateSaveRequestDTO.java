@@ -1,0 +1,48 @@
+// LINT_TAG 5AA693D2AB59145C7F74A6E549C48B5A362186E8CAF96D5839CA26CBED71115B
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package com.tiptech.tipqaservices.dto;
+
+import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CaTypeDefectLocRelDTO;
+
+/**
+ *
+ * @author lgh
+ */
+public class CaTypeDefectLocRelUpdateSaveRequestDTO extends BaseRequestDTO {
+
+    private CaTypeDefectLocRelDTO caTypeDefectLocRelRecord;
+    private boolean isNew;
+
+    public CaTypeDefectLocRelDTO getCaTypeDefectLocRelRecord() {
+        return caTypeDefectLocRelRecord;
+    }
+
+    public void setCaTypeDefectLocRelRecord(CaTypeDefectLocRelDTO caTypeDefectLocRelRecord) {
+        this.caTypeDefectLocRelRecord = caTypeDefectLocRelRecord;
+    }
+
+    public boolean isIsNew() {
+        return isNew;
+    }
+
+    public void setIsNew(boolean isNew) {
+        this.isNew = isNew;
+    }
+    
+    @Override
+    public boolean validate() throws Exception {
+        boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
+        if (this.getBusinessUnit() == null) {
+            String message = " request expects a value for the following : \nReceived the values :\nBusiness Unit : " + getBusinessUnit();
+            throw new IllegalArgumentException(message);
+        }
+        result = true;
+
+        return result;
+    }
+}

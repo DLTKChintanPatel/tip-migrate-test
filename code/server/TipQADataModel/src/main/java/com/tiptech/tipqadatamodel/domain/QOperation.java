@@ -1,4 +1,4 @@
-// LINT_TAG 5D5920BFB0906D4CC2A47B2ACE51D9618CC61B4816ECEFBBDD85B269800096FE
+// LINT_TAG 256A493EC73443CC7A912C3D2E7C0707EA1FB6D0CAEF3DDC375A50160AE75F77
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,7 +6,7 @@
  */
 package com.tiptech.tipqadatamodel.domain;
 
-import java.io.Serializable;
+
 import javax.persistence.Entity;
 
 /**
@@ -14,7 +14,7 @@ import javax.persistence.Entity;
  * @author Paul
  */
 @Entity
-public class QOperation implements Serializable {
+public class QOperation extends DomainBase {
     private String id;
     private String displayKey;
     private String qOpGroupName;

@@ -1,4 +1,4 @@
-// LINT_TAG 3B6DAEF6159FF658DDC549D1E774EBED628DCBBF142913D80A89BE9B98FF6318
+// LINT_TAG 49080878E598532B254109BC5B83DA7F3609E79EFA609D9457300CACF7A3171D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -10,7 +10,7 @@ package com.tiptech.tipqadatamodel.domain;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 
 
-public class GUiRecordsToElements implements java.io.Serializable {
+public class GUiRecordsToElements extends DomainBase {
     
     private long GUiCustomRecordsPk;
     private long GUiElementsPk;

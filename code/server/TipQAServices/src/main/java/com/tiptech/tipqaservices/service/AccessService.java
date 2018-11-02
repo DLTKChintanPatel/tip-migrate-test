@@ -1,4 +1,4 @@
-// LINT_TAG 9AE7916A91653FD10F157215929E6705531A3F1284F630C048D8D095043DF74A
+// LINT_TAG 908DE8346D0AFA6E482CEA6FCC5D1ECA3BA81345CA92B1D1E3B88BB98425CDC7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,6 +8,7 @@ package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.domain.AcModuleAccess;
+import com.tiptech.tipqadatamodel.domain.AcPwadmin;
 import com.tiptech.tipqadatamodel.dto.AcMenuItemListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AccessControlModuleResponseDTO;
 import com.tiptech.tipqadatamodel.dto.MenuItemAccessRequestDTO;
@@ -20,6 +21,8 @@ import com.tiptech.tipqadatamodel.dto.SaveNonConformanceModuleDTO;
 import com.tiptech.tipqadatamodel.dto.SecurityGroupListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SecurityGroupListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ncPwAdminResponseDTO;
+import com.tiptech.tipqadatamodel.dto.pwAdminRequestDTO;
+import com.tiptech.tipqaservices.dto.AcPwadminResponseDTO;
 import java.util.List;
 
 import com.tiptech.tipqaservices.dto.AllowedModulesRequestDTO;
@@ -96,6 +99,13 @@ public class AccessService {
         AllowedModulesResponseDTO response = new AllowedModulesResponseDTO();
         response.setModuleList(allowedModules);
 
+        return response;
+    }
+    
+    public AcPwadminResponseDTO getPwadmin(pwAdminRequestDTO request) throws Exception{
+        AcPwadmin AcPwAdmin = securityDAO.getPwadmin(userInfo.getSecurityGroups(), request.getBusinessUnit(), AcPwadmin.class);
+        AcPwadminResponseDTO response = new AcPwadminResponseDTO();
+        response.setAcPwadmin(AcPwAdmin);
         return response;
     }
 }

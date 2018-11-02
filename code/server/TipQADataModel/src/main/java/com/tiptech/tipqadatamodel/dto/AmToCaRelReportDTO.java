@@ -1,4 +1,4 @@
-// LINT_TAG E7C8A9FF751F55AACD84E5D70455FA2B60855988E5281236A551154B4E0895D9
+// LINT_TAG D50CC0D08BADBB6BED85B68B7B6496B62567DA32EAB9F575FAD6E8832DAF854
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,6 +6,10 @@
  */
 package com.tiptech.tipqadatamodel.dto;
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.util.Date;
 import java.util.List;
 
@@ -15,7 +19,7 @@ import java.util.List;
  */
 public class AmToCaRelReportDTO extends BaseRequestDTO{
     
-private Long amsn;
+private Long amSn;
 private String supplier;
 private String siteCode;
 private String location;
@@ -26,10 +30,26 @@ private String toBeAudited;
 private String partNumber;
 private String processCode;
 private String programCode;
+@JsonSerialize(using=JsonDateSerializer.class)
+@JsonDeserialize(using=JsonDateDeserializer.class)
 private Date toDate;
+@JsonSerialize(using=JsonDateSerializer.class)
+@JsonDeserialize(using=JsonDateDeserializer.class)
 private Date fromDate;
 private List<String> auditType;
 private boolean showInactive;
+private String statusSelection;
+
+private String dateTo;
+private String dateFrom;
+
+    public String getStatusSelection() {
+        return statusSelection;
+    }
+
+    public void setStatusSelection(String statusSelection) {
+        this.statusSelection = statusSelection;
+    }
 
     public boolean isShowInactive() {
         return showInactive;
@@ -47,12 +67,12 @@ private boolean showInactive;
         this.auditType = auditType;
     }
 
-    public Long getAmsn() {
-        return amsn;
+    public Long getAmSn() {
+        return amSn;
     }
 
-    public void setAmsn(Long amsn) {
-        this.amsn = amsn;
+    public void setAmSn(Long amSn) {
+        this.amSn = amSn;
     }
 
     public String getSupplier() {
@@ -149,6 +169,22 @@ private boolean showInactive;
 
     public void setFromDate(Date fromDate) {
         this.fromDate = fromDate;
+    }
+
+    public String getDateTo() {
+        return dateTo;
+    }
+
+    public void setDateTo(String dateTo) {
+        this.dateTo = dateTo;
+    }
+
+    public String getDateFrom() {
+        return dateFrom;
+    }
+
+    public void setDateFrom(String dateFrom) {
+        this.dateFrom = dateFrom;
     }
 
 }

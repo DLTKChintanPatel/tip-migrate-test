@@ -1,3 +1,4 @@
+// LINT_TAG 3991176E21CA51717B53103F23A4E198119E7FF23E29EC6CC2BF5291AE6667CD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -15,7 +16,7 @@ import java.util.Date;
  *
  * @author Dhaivat
  */
-public class AmProcessToCritHist implements java.io.Serializable {
+public class AmProcessToCritHist extends DomainBase {
     private String processCode;
     private String critCode;
     private Long critCodeOrder;

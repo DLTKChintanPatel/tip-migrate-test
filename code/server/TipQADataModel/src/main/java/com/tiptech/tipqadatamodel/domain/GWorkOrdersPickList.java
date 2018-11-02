@@ -1,3 +1,4 @@
+// LINT_TAG 7E900099B9DBBF2FA7D358EF0AED7E4600CCB07EE5D86A7F841C26EBC683F279
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -7,7 +8,7 @@ import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.math.BigDecimal;
 import java.util.Date;
 
-public class GWorkOrdersPickList  implements java.io.Serializable {
+public class GWorkOrdersPickList  extends DomainBase {
 
      private long GWorkOrdersPickListPk;
      private String workOrder;

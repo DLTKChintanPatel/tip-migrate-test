@@ -1,3 +1,4 @@
+// LINT_TAG E3FBAEF1BD72ED48BF6582929889BB19FD3319D90DE18524DA6D0A712D4A0577
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -12,7 +13,7 @@ import java.math.BigDecimal;
  *
  * @author mob
  */
-public class SrVendorRateQm implements java.io.Serializable {
+public class SrVendorRateQm extends DomainBase {
     private String ratingType;
     private String VNumber;
     private String siteCode;

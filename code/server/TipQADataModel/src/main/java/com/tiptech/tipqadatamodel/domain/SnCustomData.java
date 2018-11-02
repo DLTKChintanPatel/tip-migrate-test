@@ -1,4 +1,4 @@
-// LINT_TAG D518EB14F28380B44049E14351546F64700F51E661C006D7FC44BAE40327576
+// LINT_TAG F4620357B7A31457C312673F495046B1BF7B1D6DDE8BCE32E4C464A8A124CEA6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -17,7 +17,7 @@ import java.math.BigDecimal;
 import java.util.Date;
 
 
-public class SnCustomData implements java.io.Serializable {
+public class SnCustomData extends DomainBase {
     
     private long SnCustomDataPk;
     private String textValue;

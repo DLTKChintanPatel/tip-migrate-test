@@ -1,3 +1,4 @@
+// LINT_TAG EC7B4AFA4372BDCB62A64B100AA023F1A8618043DB0ED9065DEAB8F2B56FC313
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -206,24 +207,27 @@ public class SupplierCaTransaction {
     
     public Boolean isLateResponse() {
         Boolean result = false; 
+        Date baseDate = null;
+        if(!isNull(caExtension)) {
+            baseDate = caExtension;
+        } else {
+            baseDate = caDateReq;
+        }
         
         if ("T".equals(useDateResponseReceived)) {
-            if (!isNull(caExtension)) {
+            if (!isNull(baseDate)) {
                 if (!isNull(dateResponseReceived)) {
-                    result = DateUtils.truncate(dateResponseReceived).after(DateUtils.truncate(caExtension));
+                    result = DateUtils.truncate(dateResponseReceived).after(DateUtils.truncate(baseDate));
                 }
                 else {
                     Date currDate = new Date();
-                    result = DateUtils.truncate(currDate).after(DateUtils.truncate(caExtension));
+                    result = DateUtils.truncate(currDate).after(DateUtils.truncate(baseDate));
                 }
             }
         }
         else if (!isNull(processDateCca)) {
-            if (!isNull(caExtension)) {
-                result = DateUtils.truncate(processDateCca).after(DateUtils.truncate(caExtension));
-            }
-            else if (!isNull(caDateReq)) {
-                result = DateUtils.truncate(processDateCca).after(DateUtils.truncate(caDateReq));
+            if (!isNull(baseDate)) {//NOPMD
+                result = DateUtils.truncate(processDateCca).after(DateUtils.truncate(baseDate));
             }
         }
         

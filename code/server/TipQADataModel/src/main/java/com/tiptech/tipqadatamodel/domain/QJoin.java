@@ -1,4 +1,4 @@
-// LINT_TAG A3592C3190067514AA97A56F472676D7B1F122174CECB9FC1FCB432855F54FDA
+// LINT_TAG 2C6F7FC83054B32622149A0C105FBE12F823C43C53C94BDEA6C995B5C5FF4287
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,13 +6,13 @@
  */
 package com.tiptech.tipqadatamodel.domain;
 
-import java.io.Serializable;
+
 
 /**
  *
  * @author Paul
  */
-public class QJoin implements Serializable, Comparable<QJoin> {
+public class QJoin extends DomainBase implements Comparable<QJoin> {
     
     private String joinTable;
     private String qType;

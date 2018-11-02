@@ -13,7 +13,7 @@ import static java.util.Objects.isNull;
  *
  * @author mwi
  */
-public class PurchasingDetailClause implements java.io.Serializable {
+public class PurchasingDetailClause extends DomainBase {
     private String businessUnit;
     private String clauseCode;
     private String origBusinessUnit;

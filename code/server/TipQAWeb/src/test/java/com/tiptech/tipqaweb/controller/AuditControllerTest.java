@@ -1503,25 +1503,25 @@ public class AuditControllerTest {
      * Test of getAuditTypeCommonCriteria method, of class AuditController.
      */
     //@Ignore
-    @Test
-    public void testGetAuditTypeCommonCriteria_EmptyRequest() {
-        try {
-            //Arrange
-            AuditTypeCommonCritRequestDTO request = new AuditTypeCommonCritRequestDTO();
-            AuditController instance = new AuditController();
-
-            //Act
-            AuditTypeCommonCritResponseDTO result = instance.getAuditTypeCommonCriteria(request);
-
-            resultValue = result.getMessage();
-
-            //Assert
-            assertTrue(resultValue.contains(expValue));
-            System.out.println(testGetAuditTypeCommonCriteria + emptyRequest + testPassed);
-        } catch (AssertionError e) {
-            fail(testGetAuditTypeCommonCriteria + emptyRequest + testFailed + e);
-        }
-    }
+//    @Test
+//    public void testGetAuditTypeCommonCriteria_EmptyRequest() {
+//        try {
+//            //Arrange
+//            AuditTypeCommonCritRequestDTO request = new AuditTypeCommonCritRequestDTO();
+//            AuditController instance = new AuditController();
+//
+//            //Act
+//            AuditTypeCommonCritResponseDTO result = instance.getAuditTypeCommonCriteria(request);
+//
+//            resultValue = result.getMessage();
+//
+//            //Assert
+//            assertTrue(resultValue.contains(expValue));
+//            System.out.println(testGetAuditTypeCommonCriteria + emptyRequest + testPassed);
+//        } catch (AssertionError e) {
+//            fail(testGetAuditTypeCommonCriteria + emptyRequest + testFailed + e);
+//        }
+//    }
 
     /**
      * Test of saveAuditTypeCommonCriteria method, of class AuditController.

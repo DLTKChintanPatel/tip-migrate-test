@@ -1,4 +1,4 @@
-// LINT_TAG 352B32B17373FC0AB96D6A76E0730F1CDBAC954983078AA8527A0732E2254D82
+// LINT_TAG D758892F0D616DA92E3505DA9951C462EACB0B45807E72410D9C633C13461384
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -40,12 +40,18 @@ import com.tiptech.tipqaservices.dto.BusinessUnitListResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveOrUpdateBusinessUnitRequestDTO;
 import java.net.InetAddress;
 import java.net.UnknownHostException;
+import java.sql.Connection;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import static java.util.Objects.isNull;
 import java.util.Set;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+import javax.naming.InitialContext;
+import javax.naming.NamingException;
+import javax.sql.DataSource;
 import org.apache.maven.shared.utils.StringUtils;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
@@ -453,9 +459,24 @@ public class BusinessUnitService {
         businessUnitHelperDao.insertDefaultSpcMachines(session, businessUnit);
     }   
     
-    private void handleAgentsDefaultData(GBusinessUnit businessUnitObj, Session session) throws SQLException, UnknownHostException{
+    private void handleAgentsDefaultData(GBusinessUnit businessUnitObj, Session session) throws SQLException, UnknownHostException, NamingException{
         String businessUnit = businessUnitObj.getBusinessUnit();
         businessUnitHelperDao.insertDefaultHostInfo(session, businessUnit);
+        
+        Connection conn = null;
+        InitialContext ctx;
+        try {
+            ctx = new InitialContext();
+            Object dsObj = ctx.lookup("java:comp/env/jdbc/tipqa");
+            DataSource dataSourceObj = (DataSource) dsObj;
+            conn = dataSourceObj.getConnection();
+        } 
+        catch (NamingException ex) {
+            Logger.getLogger(BusinessUnitService.class.getName()).log(Level.SEVERE, null, ex);
+        } 
+        
+        java.sql.Timestamp creationDate = new java.sql.Timestamp(dateUtils.getCurrentDBDate().getTime());
+        
         String serverName = InetAddress.getLocalHost().getHostName();
         long gAgentServersPk = 0;
         if(serverName != null && serverName.trim().length() > 0) {
@@ -464,20 +485,20 @@ public class BusinessUnitService {
         
         if(gAgentServersPk > 0){
             
-            businessUnitHelperDao.insertDefaultCronAgents(session, businessUnit, gAgentServersPk);
-            //businessUnitHelperDao.insertDefaultReportAgents(session, businessUnit, gAgentServersPk);
-            //businessUnitHelperDao.insertDefaultDeltekInboundAgents(session, businessUnit, gAgentServersPk);
-            //businessUnitHelperDao.insertDefaultDeltekOutboundAgents(session, businessUnit, gAgentServersPk);
-            //businessUnitHelperDao.insertDefaultInforInboundAgents(session, businessUnit, gAgentServersPk);
-            //businessUnitHelperDao.insertDefaultInforOutboundAgents(session, businessUnit, gAgentServersPk);
-            //businessUnitHelperDao.insertDefaultManugisticsValidationAgents(session, businessUnit, gAgentServersPk);
-            //businessUnitHelperDao.insertDefaultManugisticsAgents(session, businessUnit, gAgentServersPk);
-            //businessUnitHelperDao.insertDefaultMsDaxInboundAgents(session, businessUnit, gAgentServersPk);
-            //businessUnitHelperDao.insertDefaultMsDaxOutboundAgents(session, businessUnit, gAgentServersPk);
-            //businessUnitHelperDao.insertDefaultOracleInboundAgents(session, businessUnit, gAgentServersPk);
-            //businessUnitHelperDao.insertDefaultOracleOutboundAgents(session, businessUnit, gAgentServersPk);
-            //businessUnitHelperDao.insertDefaultSapOutboundAgents(session, businessUnit, gAgentServersPk);
-            businessUnitHelperDao.insertDefaultTipQaInboundAgents(session, businessUnit, gAgentServersPk);
+            businessUnitHelperDao.insertDefaultCronAgents(session, businessUnit, gAgentServersPk, conn, creationDate);
+            businessUnitHelperDao.insertDefaultReportAgents(session, businessUnit, gAgentServersPk, conn, creationDate);
+            businessUnitHelperDao.insertDefaultDeltekInboundAgents(session, businessUnit, gAgentServersPk, conn, creationDate);
+            businessUnitHelperDao.insertDefaultDeltekOutboundAgents(session, businessUnit, gAgentServersPk, conn, creationDate);
+            businessUnitHelperDao.insertDefaultInforInboundAgents(session, businessUnit, gAgentServersPk, conn, creationDate);
+            businessUnitHelperDao.insertDefaultInforOutboundAgents(session, businessUnit, gAgentServersPk, conn, creationDate);
+            businessUnitHelperDao.insertDefaultManugisticsValidationAgents(session, businessUnit, gAgentServersPk, conn, creationDate);
+            businessUnitHelperDao.insertDefaultManugisticsAgents(session, businessUnit, gAgentServersPk, conn, creationDate);
+            businessUnitHelperDao.insertDefaultMsDaxInboundAgents(session, businessUnit, gAgentServersPk, conn, creationDate);
+            businessUnitHelperDao.insertDefaultMsDaxOutboundAgents(session, businessUnit, gAgentServersPk, conn, creationDate);
+            businessUnitHelperDao.insertDefaultOracleInboundAgents(session, businessUnit, gAgentServersPk, conn, creationDate);
+            businessUnitHelperDao.insertDefaultOracleOutboundAgents(session, businessUnit, gAgentServersPk, conn, creationDate);
+            businessUnitHelperDao.insertDefaultSapOutboundAgents(session, businessUnit, gAgentServersPk, conn, creationDate);
+            businessUnitHelperDao.insertDefaultTipQaInboundAgents(session, businessUnit, gAgentServersPk, conn, creationDate);
         }
 
     }

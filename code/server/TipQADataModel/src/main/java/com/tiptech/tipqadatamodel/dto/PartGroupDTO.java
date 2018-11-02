@@ -1,4 +1,4 @@
-// LINT_TAG 349CEEA0158C411368AFCAD8534C8C95D688101B8676EEA9A73FDC3891505784
+// LINT_TAG 3A55E578BE724CD32D0BC4D24CE46C03A2AD4976F346C2AFFA79A37F84BD0F60
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,15 +6,27 @@
  */
 package com.tiptech.tipqadatamodel.dto;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
+
 /**
  *
  * @author rs
  */
 public class PartGroupDTO {
+    private long GPartGroupPk;
     private String partGroup;
     private String partGroupDesc;
+    @JsonProperty("RStatus")
     private String RStatus;
     private String businessUnit;
+
+    public long getGPartGroupPk() {
+        return GPartGroupPk;
+    }
+
+    public void setGPartGroupPk(long GPartGroupPk) {
+        this.GPartGroupPk = GPartGroupPk;
+    }
 
     public String getPartGroup() {
         return partGroup;

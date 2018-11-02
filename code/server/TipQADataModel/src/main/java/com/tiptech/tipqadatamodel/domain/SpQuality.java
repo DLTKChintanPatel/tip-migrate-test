@@ -1,3 +1,4 @@
+// LINT_TAG 74B92800C7AA8059E548314B724BDE369928A1DA1EACEEBFCB31A4626848BC44
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -16,7 +17,7 @@ import org.apache.logging.log4j.Logger;
  */
 
 //Supplier Performance: Quality
-public class SpQuality {
+public class SpQuality implements Cloneable{
     
     final static Logger logger = LogManager.getLogger(SpQuality.class);
     
@@ -73,6 +74,12 @@ public class SpQuality {
     
     public void calculate() {
         this.result = SpQuality.calculate(this.qtyAccepted, this.qtyRejected);
+    }
+    
+    @Override
+    public SpQuality clone() throws CloneNotSupportedException {
+        SpQuality clonedObj = (SpQuality) super.clone();
+        return clonedObj;
     }
 
 }

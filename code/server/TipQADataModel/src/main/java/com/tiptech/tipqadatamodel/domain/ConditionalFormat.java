@@ -1,14 +1,11 @@
+// LINT_TAG 55D9B40FDECBE2861857F122B33546F085F758D4518C754AAA00BE20A79BF55F
 package com.tiptech.tipqadatamodel.domain;
-
-import java.sql.Clob;
-import javax.sql.rowset.serial.SerialClob;
-import javax.sql.rowset.serial.SerialException;
 
 /**
  *
  * @author Paul
  */
-public class ConditionalFormat implements java.io.Serializable {
+public class ConditionalFormat extends DomainBase {
 
     private String ownerId;
     private String formatName;

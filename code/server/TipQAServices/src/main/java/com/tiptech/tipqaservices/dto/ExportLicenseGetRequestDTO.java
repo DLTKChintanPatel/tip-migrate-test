@@ -1,4 +1,4 @@
-// LINT_TAG 3816F9BF5F102E12D09BCCAC650126E16BDD52AE0A247A8D20518DE2A92E3E80
+// LINT_TAG B7DF171FA05118091471DC047FE5F743D8EA0E8CD837EC0D6502EAFB6F4A0F87
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -14,6 +14,7 @@ public class ExportLicenseGetRequestDTO {
     
     private long elsn;
     private String businessUnit;
+    private long revision;
 
     public long getElsn() {
         return elsn;
@@ -29,6 +30,14 @@ public class ExportLicenseGetRequestDTO {
 
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
+    }
+
+    public long getRevision() {
+        return revision;
+    }
+
+    public void setRevision(long revision) {
+        this.revision = revision;
     }
 
     public boolean validate() throws Exception {
