@@ -1,8 +1,12 @@
-// LINT_TAG ACC9A6EE497E8ED4B25816906DA9A05F4ECE48F4A5EA23A2B7BF70F0A83D87C5
+// LINT_TAG CA80010FBACB350EE623F23C7E611CDA6DC1A54CE8BDE52F2C254B8CC5942E71
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
 import java.sql.Clob;
 import java.util.Date;
 
@@ -34,7 +38,11 @@ public class AcIds  extends DomainBase {
      private String receiveChEmail;
      private String loginidAlias;
      private String receiveTmEmail;
+     @JsonSerialize(using=JsonDateDetailedSerializer.class)
+     @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
      private Date lastLoggedInDate;
+     @JsonSerialize(using=JsonDateDetailedSerializer.class)
+     @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
      private Date dateModified;
      private String whoModified;
      private long revision;
