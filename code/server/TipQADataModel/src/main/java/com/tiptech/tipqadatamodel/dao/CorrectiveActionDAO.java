@@ -1,4 +1,4 @@
-// LINT_TAG C0CEBBB9F8305A26E1BF389B4DF8F2908A7B291EE974B13F1F3B4F50E60A937F
+// LINT_TAG 709AE014528967197CBDE6A568EED5077E8F5C07B7C239FC0F229BD04284948E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1031,7 +1031,7 @@ public class CorrectiveActionDAO extends BaseDAO {
         return caApprovals;
     }
 
-        public List<CaAppr> getCaApprovals(long casn, String businessUnits){
+    public List<CaAppr> getCaApprovals(long casn, String businessUnits){
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(CaAppr.class);
         cr.add(Restrictions.eq("businessUnit", businessUnits));
@@ -1040,7 +1040,7 @@ public class CorrectiveActionDAO extends BaseDAO {
         List<CaAppr> caApprovals = (List<CaAppr>) cr.list();
         return caApprovals;
     }
-        
+    
         public List<GCaCode> getCorrectiveActionCodeList(String correctCode, String correctLongDesc, String ncTrace, String caTrace, String chTrace, String appliesToFracas, String appliesToSpr, String RStatus, List<String> businessUnitList){
             Session session = sessionFactory.getCurrentSession();
             Criteria cr = session.createCriteria(GCaCode.class);

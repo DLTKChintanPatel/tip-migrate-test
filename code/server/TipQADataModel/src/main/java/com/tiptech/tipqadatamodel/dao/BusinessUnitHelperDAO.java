@@ -1,4 +1,4 @@
-// LINT_TAG E91653851956ECE8FC4511F690AACD9DC3FD1A6341050069E4D91EBFE6773028
+// LINT_TAG D795A624300BC4E8717A6F6BBBFE3202400B042902F781F39569544459E3E6F7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -23,6 +23,7 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
+import java.util.List;
 import static java.util.Objects.isNull;
 import oracle.jdbc.OracleTypes;
 import org.hibernate.Criteria;
@@ -2132,7 +2133,11 @@ public class BusinessUnitHelperDAO {
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("sapOptions", "%TSAPOptions%");
         query.addEntity(GAgentOptions.class);
-        GAgentOptions result = (GAgentOptions) query.uniqueResult();
+        List<GAgentOptions> results = query.list();
+        GAgentOptions result = null;
+        if (results != null && !results.isEmpty()) {
+            result = (GAgentOptions) results.get(0);
+        }
         return result;
     }
     

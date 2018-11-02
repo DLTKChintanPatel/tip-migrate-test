@@ -1,3 +1,4 @@
+// LINT_TAG 82AD2B9900C506041FDC7E734C39DEB2F656E5CD37D9ABBA57B08A8D2846D1E0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -31,7 +32,7 @@ import java.math.BigDecimal;
 import java.util.Date;
 import java.util.List;
 import static java.util.Objects.isNull;
-import org.springframework.beans.BeanUtils;
+//import org.springframework.beans.BeanUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -123,26 +124,26 @@ public class SupplierPerformanceBlendService {
         SpDelivery riDelLot = blendRate.getRiDelivery().getDeliveryLots();
 
         if (vendorBlend.getLotTotal() != null) {
-            if (riDelPc.getQtyTotal() != null) {
+            if (riDelLot.getQtyTotal() != null) {
                 riDelLot.setQtyTotal(riDelLot.getQtyTotal().add(vendorBlend.getLotTotal()));
             } else {
-                riDelPc.setQtyTotal(vendorBlend.getLotTotal());
+                riDelLot.setQtyTotal(vendorBlend.getLotTotal());
             }
         }
 
         if (vendorBlend.getLotEarly() != null) {
-            if (riDelPc.getQtyEarly() != null) {
+            if (riDelLot.getQtyEarly() != null) {
                 riDelLot.setQtyEarly(riDelLot.getQtyEarly().add(vendorBlend.getLotEarly()));
             } else {
-                riDelPc.setQtyEarly(vendorBlend.getLotEarly());
+                riDelLot.setQtyEarly(vendorBlend.getLotEarly());
             }
         }
 
         if (vendorBlend.getLotLate() != null) {
-            if (riDelPc.getQtyLate() != null) {
+            if (riDelLot.getQtyLate() != null) {
                 riDelLot.setQtyLate(riDelLot.getQtyLate().add(vendorBlend.getLotLate()));
             } else {
-                riDelPc.setQtyLate(vendorBlend.getLotLate());
+                riDelLot.setQtyLate(vendorBlend.getLotLate());
             }
         }
     }
@@ -578,17 +579,10 @@ public class SupplierPerformanceBlendService {
     
     private void calculateBlend(SrSetup srSetup, SpRatingResult spSupplierRatingResult, 
             EnumTypes.SUPPLIER_PERFORMANCE_BLEND_MONTH blendMonth, List<SupplierRating> supplierBlendRecords
-        ) throws InvocationTargetException, IllegalAccessException {
+        ) throws InvocationTargetException, IllegalAccessException, Exception {
         
         int ratingMonthsFound = 0;
         SpBlendRate blendRate = spSupplierRatingResult.getBlendRate();
-        
-        SpRIDelivery blendRiDelivery = blendRate.getRiDelivery();
-        SpRIQuality blendRiQuality = blendRate.getRiQuality();
-        SpPoDelivery blendPoDelivery = blendRate.getPoDelivery();
-        SpCaRate blendCaRate = blendRate.getCaRate();
-        SpNcRate blendNcRate = blendRate.getNcRate();
-        SpQualitative blendQualitative = blendRate.getQualitativeRate();
 
         SpRIDelivery resultRiDelivery = spSupplierRatingResult.getRiDelivery();
         SpRIQuality resultRiQuality = spSupplierRatingResult.getRiQuality();
@@ -601,17 +595,18 @@ public class SupplierPerformanceBlendService {
 
         /* Need a deep copy of each Result object to the blended object so
             we don't update the actual values (ie CcRate, NcRate, etc */
-        BeanUtils.copyProperties(resultRiDelivery, blendRiDelivery);  
-        BeanUtils.copyProperties(resultRiQuality, blendRiQuality);
-        BeanUtils.copyProperties(resultPoDelivery, blendPoDelivery);        
-        
-        BeanUtils.copyProperties(resultCaRate.getMonthsFound(), blendCaRate.getMonthsFound());
-        BeanUtils.copyProperties(resultCaRate.getDemerit(), blendCaRate.getDemerit());
-        BeanUtils.copyProperties(resultCaRate.getResult(), blendCaRate.getResult());
-        
-        BeanUtils.copyProperties(resultNcRate, blendNcRate);
-        BeanUtils.copyProperties(resultQualitative, blendQualitative);       
-        
+        SpRIDelivery blendRiDelivery = resultRiDelivery.clone();
+        SpRIQuality blendRiQuality = resultRiQuality.clone();
+        SpPoDelivery blendPoDelivery = resultPoDelivery.clone();
+        SpCaRate blendCaRate = resultCaRate.clone();
+        SpNcRate blendNcRate = resultNcRate.clone();      
+        SpQualitative blendQualitative = resultQualitative.clone();
+        blendRate.setRiDelivery(blendRiDelivery);
+        blendRate.setRiQuality(blendRiQuality);
+        blendRate.setPoDelivery(blendPoDelivery);
+        blendRate.setCaRate(blendCaRate);
+        blendRate.setNcRate(blendNcRate);
+        blendRate.setQualitativeRate(blendQualitative);
         /* ONE month rating can be directly fetched from already calculated and 
             stored in spSupplierRatingResult for the curent period */
         if (EnumTypes.SUPPLIER_PERFORMANCE_BLEND_MONTH.ONE.equals(blendMonth) || isSupplierActive(spSupplierRatingResult)) {
@@ -663,12 +658,15 @@ public class SupplierPerformanceBlendService {
         
         String msg = "in calculating Blended Ratings";
         if (ratingMonthsFound != blendMonth.getValue()) {
-            if (ratingMonthsFound <= 0)
+            if (ratingMonthsFound <= 0) {
                 blendRate.setMessage(String.format("Warning: No rating periods in the %s Month Range were used %s", blendMonth.getValue(), msg));
-            else if (ratingMonthsFound == 1)
+            }
+            else if (ratingMonthsFound == 1) {
                 blendRate.setMessage(String.format("Warning: Only %s rating period in the %s Month Range was used %s", ratingMonthsFound, blendMonth.getValue(), msg));
-            else
+            }
+            else {
                 blendRate.setMessage(String.format("Warning: Only %s rating periods in the %s Month Range were used %s", ratingMonthsFound, blendMonth.getValue(), msg));
+            }
         }
         
     }

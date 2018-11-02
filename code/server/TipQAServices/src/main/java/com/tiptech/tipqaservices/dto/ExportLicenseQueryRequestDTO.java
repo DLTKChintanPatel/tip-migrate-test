@@ -1,4 +1,4 @@
-// LINT_TAG 98CD0B2BBE582FAC5AA5E4299E560AB9E02471441383D4BE40FFBFB7718B8254
+// LINT_TAG C52F75D95AB679F355B3411D5C2A74A5DA68A70569089F76522264D94CB60B9E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,6 +7,7 @@
 
 package com.tiptech.tipqaservices.dto;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
@@ -35,7 +36,8 @@ public class ExportLicenseQueryRequestDTO {
     private Date exportDateValidTo;
     private String exportType;
     private String pmddtcCode;
-    private String isLicenseDeleted;
+    @JsonProperty("RStatus")
+    private String RStatus;
 
     public String getBusinessUnit() {
         return businessUnit;
@@ -125,12 +127,12 @@ public class ExportLicenseQueryRequestDTO {
         this.pmddtcCode = pmddtcCode;
     }
 
-    public String getIsLicenseDeleted() {
-        return isLicenseDeleted;
+    public String getRStatus() {
+        return RStatus;
     }
 
-    public void setIsLicenseDeleted(String isLicenseDeleted) {
-        this.isLicenseDeleted = isLicenseDeleted;
+    public void setRStatus(String RStatus) {
+        this.RStatus = RStatus;
     }
     
     public boolean validate() throws Exception {

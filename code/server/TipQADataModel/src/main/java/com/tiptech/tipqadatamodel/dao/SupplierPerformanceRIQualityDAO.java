@@ -1,3 +1,4 @@
+// LINT_TAG 65B953FA70B0D3711DB2B39904FC8E61C7AD8F7E172335636147BE2575C4A69D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -14,8 +15,6 @@ import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
-import java.util.regex.Pattern;
-import java.util.stream.Collectors;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.SQLQuery;
@@ -109,7 +108,8 @@ public class SupplierPerformanceRIQualityDAO {
         //}
         
         // Receiver must have evidence of quality to show up
-        sql.append(" and (R.QTY_ACCEPTED + R.QTY_REJECTED > 0)");
+        //njp 11/01/18: don't filter the records with accepted and rejected qty 0.
+        //sql.append(" and (R.QTY_ACCEPTED + R.QTY_REJECTED > 0)");
 
         sql.append("ORDER BY R.RECEIVER_NUM, R.SITE_CODE, R.PART_NUMBER, R.DATE_REC, R.DATE_COMPLETED ");
         

@@ -36,9 +36,9 @@
         <comment>Login ID of the user granting approval.</comment>
       </column>
     </property>
-    <property name="NA" type="string">
-      <column length="1" name="N_A">
-        <comment>Flag to denote whether the approval line was marked as 'Not Applicable'.</comment>
+    <property name="approvalStatus" type="string">
+      <column length="3" name="APPROVAL_STATUS">
+        <comment>Flag to denote the approval status.</comment>
       </column>
     </property>
     <property name="asmntOrder" type="java.lang.Long">

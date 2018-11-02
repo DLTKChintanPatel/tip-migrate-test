@@ -1,3 +1,4 @@
+// LINT_TAG D1F6C912B355EB1C4E02979F84DB93BCB6CBCD15D4540825E8FA175D1212214
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -67,7 +68,6 @@ import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.Objects;
 import static java.util.Objects.isNull;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Function;
@@ -244,7 +244,7 @@ public class SupplierPerformanceService {
         
         List<SpSupplierSearch> suppliers = getSupplierCollection(request, businessUnitMBUList, startDateOfMonth, endDateOfMonth);
         boolean doNotCalculateRating = request.isDoNotCalculateRating();
-        if (!Objects.isNull(suppliers)) {
+        if (!isNull(suppliers)) {
             Boolean firstResultPopulated = false; 
             
             for (SpSupplierSearch spSupplierSearch : suppliers) {
@@ -455,14 +455,14 @@ public class SupplierPerformanceService {
     
                     /* Prior month's PO Delivery Rating */
                     if (!isNull(priorSrVendorRateQm)) {
-                        if (spRatingResult.getPoDelivery().getActivity().equals(EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE.NONE)) {
+                        if (spRatingResult.getPoDelivery().getActivity().equals(EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE.NONE)) {   //NOPMD
                             spRatingResult.setPoDelivery(supplierPerformancePoService.getPriorMonthDeliveryRating(priorSrVendorRateQm));
                         }
                     }
                     
                     /* Prior month's NC Rating */
                     if (!isNull(priorSrVendorRateQm)) {
-                        if (spRatingResult.getNcRate().getActivity().equals(EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE.NONE)) {
+                        if (spRatingResult.getNcRate().getActivity().equals(EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE.NONE)) {   //NOPMD
                             spRatingResult.setNcRate(supplierPerformanceNonconformanceService.getPriorMonthNcRating(priorSrVendorRateQm));
                         }
                     }
@@ -600,7 +600,7 @@ public class SupplierPerformanceService {
         
                 /* RI Delivery Activity takes precedence over Quality */
                 if (!isNull(riQualityRating)) {
-                    if (riDeliveryRating.getActivity().equals(EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE.NONE)) {
+                    if (riDeliveryRating.getActivity().equals(EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE.NONE)) { //NOPMD
                         srVendorRateActivity.setRiActivity(riQualityRating.getActivity().getValue());
                     }
                 }
@@ -726,13 +726,19 @@ public class SupplierPerformanceService {
         // if daysDiff = 0 then no late or early
         delivery.setDaysEarly(BigDecimal.ZERO);
         delivery.setDaysLate(BigDecimal.ZERO);
-        BigDecimal scaleFactor = BigDecimal.ONE;
+        BigDecimal scaleFactor = ("scale").equalsIgnoreCase(rateMethod)? BigDecimal.ZERO : BigDecimal.ONE;
         if (daysDiff > 0) {  //late
-            deviation = daysDiff - lateShipDays;
-            if (deviation > 0) {
-                delivery.setDaysLate(new BigDecimal(deviation));
+            if (("scale").equalsIgnoreCase(rateMethod)) {
+                //For scale, don't do anything, we do multiply with scale in caller function
+                delivery.setDaysLate(new BigDecimal(daysDiff));
+            } else {
+                //For window, remove allowable and and calculate actual late
+                deviation = daysDiff - lateShipDays;
+                if (deviation > 0) {
+                    delivery.setDaysLate(new BigDecimal(deviation));
+                }
             }
-            if (rateMethod.equalsIgnoreCase("scale")) {
+            if (("scale").equalsIgnoreCase(rateMethod)) {
                 SrBaseScale srScale = srBaseScales.stream().filter(scale ->
                                         (scale.getSrCategory().equals(srCategory)) 
                                           && (scale.getDaysEarlyLate() > 0)
@@ -747,17 +753,23 @@ public class SupplierPerformanceService {
             }
         }
         else if (daysDiff < 0) {  //early
-            deviation = daysDiff + earlyShipDays;
-            if (deviation < 0) {
-                delivery.setDaysEarly(new BigDecimal(deviation*-1));  // needs to be a positive number
+            if (("scale").equalsIgnoreCase(rateMethod)) {
+                //For scale, don't do anything, we multiply with scale in caller function
+                delivery.setDaysEarly(new BigDecimal(daysDiff*-1));     // needs to be a positive number
+            } else {
+                deviation = daysDiff + earlyShipDays;
+                if (deviation < 0) {
+                    delivery.setDaysEarly(new BigDecimal(deviation*-1));  // needs to be a positive number
+                }
             }
-            if (rateMethod.equalsIgnoreCase("scale")) {
+            
+            if (("scale").equalsIgnoreCase(rateMethod)) {
                 SrBaseScale srScale = srBaseScales.stream().filter(scale ->
                                         (scale.getSrCategory().equals(srCategory)) 
                                           && (scale.getDaysEarlyLate() < 0)
                                           && (scale.getDaysEarlyLate() >= daysDiff)
                                           && (scale.getBusinessUnit().equals(businessUnit)))
-                                       .sorted(Comparator.comparing(SrBaseScale::getDaysEarlyLate).reversed())
+                                       .sorted(Comparator.comparing(SrBaseScale::getDaysEarlyLate))
                                        .findFirst()//.get();
                                        .orElse(null);
                 if (!isNull(srScale)) {
@@ -776,7 +788,9 @@ public class SupplierPerformanceService {
         
         String calcByActiveOrCalendar = srSetup.getCalcActiveOrCal();
         long dormantInactiveMonths = srSetup.getDormantInactiveMonths();
-        if (dormantInactiveMonths == 0) dormantInactiveMonths = 1;
+        if (dormantInactiveMonths == 0) {
+            dormantInactiveMonths = 1;
+        }
         
         int startYear = Integer.parseInt(request.getRatingYear());
         int startMonth = Integer.parseInt(request.getRatingMonth());
