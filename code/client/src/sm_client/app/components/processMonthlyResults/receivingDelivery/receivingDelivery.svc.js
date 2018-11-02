@@ -1,3 +1,4 @@
+// LINT_TAG E6E6DF8F584FD668721F481C96924503FC26C604B4DE7B59A11C2BD96FD28235
 'use strict';
 import $log from 'hlog';
 
@@ -142,13 +143,13 @@ class ReceivingDeliveryService {
                 allowEditing: false,
                 cssClass: 'readonly',
                 alignment: 'center',
-                dataField: 'lotsEarly',
+                dataField: 'lotEarly',
                 caption: lang.LOTS_EARLY
             }, {
                 allowEditing: false,
                 cssClass: 'readonly',
                 alignment: 'center',
-                dataField: 'lotsLate',
+                dataField: 'lotLate',
                 caption: lang.LOTS_LATE
             }, {
                 allowEditing: false,

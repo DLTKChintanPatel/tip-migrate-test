@@ -1969,10 +1969,6 @@ class DataService {
         return this.doPut( 'nc/processToNextNcState', params );
     }
 
-    createNcApproval ( params ) {
-        return this.doPut( 'nc/createOrUpdateApproval', params );
-    }
-
     saveCaCoForNc ( params ) {
         return this.doPut( 'nc/saveCaCoForNc', params );
     }
