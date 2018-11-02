@@ -1,3 +1,4 @@
+// LINT_TAG AE133ECD281B12D82A8AAF1E64FF6B62E06DBAAC4E868CF4C09A231CF82EA164
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqaservices.dto.NcSQMListResponseDTO;
@@ -5,10 +6,12 @@ import com.tiptech.tipqaservices.dto.NonconformanceListRequestDTO;
 import com.tiptech.tipqaservices.dto.NonconformanceListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import org.junit.AfterClass;
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertTrue;
+import static org.junit.Assert.fail;
 import org.junit.BeforeClass;
 import org.junit.Test;
-import static org.junit.Assert.*;
-import org.junit.Ignore;
 
 /**
  *
@@ -132,6 +135,7 @@ public class NonconformanceListControllerTest {
 
             //Assert
             assertTrue(resultValue.contains(expValue));
+            
             System.out.println(testGetOpenNcData + emptyRequest + testPassed);
         } catch (AssertionError e) {
             fail(testGetOpenNcData + emptyRequest + testFailed + e);
@@ -177,7 +181,8 @@ public class NonconformanceListControllerTest {
             resultValue = result.getMessage();
 
             //Assert
-            assertTrue(resultValue.contains(expValue));
+            assertTrue(resultValue.contains("Query Type :"));
+            assertTrue(resultValue.contains("Conditions :"));
             System.out.println(testQueryListNc + emptyRequest + testPassed);
         } catch (AssertionError e) {
             fail(testQueryListNc + emptyRequest + testFailed + e);

@@ -1,3 +1,4 @@
+// LINT_TAG C44D1D8F7B91B7713BBD6F33F6288D472B97FE4F7C969528CC571011E1F556D4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -29,7 +30,7 @@ public class ProjectAccess {
     @Autowired
     private BusinessUnitDAO businessUnitDAO;
 
-    public String createProjectSQL ( String projectField, String loginId, String businessUnit ) {
+    public String createProjectSQL ( String projectField, String loginId, String businessUnit, boolean clean ) {
         AcIdsBum userBuInfo = businessUnitDAO.getAcIdsBum( loginId, businessUnit );
         GBusinessUnit busUnit = businessUnitDAO.getGBusinessUnit( businessUnit );
 
@@ -44,44 +45,56 @@ public class ProjectAccess {
         String includeNull = busUnit.getInclNullProjects();
         String accessType = userBuInfo.getProjectAccess();
 
-        return CreateProjectSQL(projectField, accessType, loginId, businessUnit, leftSignificantDigits, includeNull);
+        String sub = ConnectionStats.USED_DATABASE.equals( ConnectionStats.SUPPORTED_DATABASES.ORACLE ) ? "SUBSTR" : "SUBSTRING";
+        
+        return CreateProjectSQL(projectField, accessType, loginId, businessUnit, leftSignificantDigits, includeNull, sub, clean);
+    }
+    
+    public String createProjectSQL( String projectField, String loginId, String businessUnit) {
+        return createProjectSQL(projectField, loginId, businessUnit, false);
     }
 
-    public String CreateProjectSQL ( String projectField, String projectAccessType, String loginId, String businessUnit, long leftProjectDigits, String includeNullProjects ) {
-        String projectSelect;
-        String projectRelSelect;
+    public String CreateProjectSQL ( String projectField, String projectAccessType, String loginId, String businessUnit, long leftProjectDigits, String includeNullProjects, String sub, boolean clean ) {
+        StringBuilder projectSelect = new StringBuilder(1024);;
+        StringBuilder projectRelSelect = new StringBuilder(1024);;
         String isNotIn = "";
-        String result = "";
+        StringBuilder result = new StringBuilder(1024);
 
         if ( leftProjectDigits > 0 ) {
-            if ( ConnectionStats.USED_DATABASE.equals( ConnectionStats.SUPPORTED_DATABASES.ORACLE ) ) {
-                projectSelect = "SUBSTR(";
-                projectRelSelect = "SUBSTR(";
-            } else {
-                projectSelect = "SUBSTRING(";
-                projectRelSelect = "SUBSTRING(";
-            }
+            projectSelect.append(sub).append("(");
+            projectRelSelect.append(sub).append("(");
 
-            projectSelect = projectSelect + projectField + ", 1," + leftProjectDigits + ")";
-            projectRelSelect = projectRelSelect + "PROJECT, 1," + leftProjectDigits + ")";
+            projectSelect.append(projectField).append(", 1, ").append(leftProjectDigits).append(")");
+            projectRelSelect.append("PROJECT, 1, ").append(leftProjectDigits).append(")");
         } else {
-            projectSelect = projectField;
-            projectRelSelect = "PROJECT";
+            projectSelect.append(projectField);
+            projectRelSelect.append("PROJECT");
         }
 
         if ( !( "A".equals( projectAccessType ) ) ) {
-            isNotIn = "NOT";
+            isNotIn = " NOT";
         }
 
-        result = "AND (" + projectSelect + " " + isNotIn + " IN (SELECT " + projectRelSelect + " FROM G_PROJECT_ID_REL WHERE LOGINID = :loginId and BUSINESS_UNIT = :businessUnit )";
-
+        result.append("AND (").append(projectSelect).append(isNotIn).append(" IN (SELECT ").append(projectRelSelect);
+        result.append(" FROM G_PROJECT_ID_REL WHERE LOGINID = ");
+        if (clean) {
+            result.append("'").append(loginId).append("' AND BUSINESS_UNIT = '").append(businessUnit).append("')");
+        } else {
+            result.append(":loginId AND BUSINESS_UNIT = :businessUnit)");
+        }
+        
         if ( "T".equals( includeNullProjects ) ) {
-            result = result + " OR (" + projectField + " IS NULL)";
+            result.append(" OR (").append(projectField).append(" IS NULL)");
         }
 
-        result = result + ")";
+        result.append(")");
 
-        return result;
+        return result.toString();
+    }
+    
+    public String CreateProjectSQL ( String projectField, String projectAccessType, String loginId, String businessUnit, long leftProjectDigits, String includeNullProjects ) {
+        String sub = ConnectionStats.USED_DATABASE.equals( ConnectionStats.SUPPORTED_DATABASES.ORACLE ) ? "SUBSTR" : "SUBSTRING";
+        return CreateProjectSQL(projectField, projectAccessType, loginId, businessUnit, leftProjectDigits, includeNullProjects, sub, false);
     }
 
     public SQLQuery ProjAccessDataBind ( SQLQuery query, String loginId, String businessUnit ) {

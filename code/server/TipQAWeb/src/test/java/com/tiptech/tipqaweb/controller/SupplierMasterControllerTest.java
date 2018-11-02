@@ -1,9 +1,9 @@
+// LINT_TAG 7BAF4C1249065E11A113A2FD5222D6BBAC60D679004FFA37CDD7D34E573A7B1C
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CommCodeListResponseDTO;
-import com.tiptech.tipqadatamodel.dto.DMDocumentDownloadRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DMRepositoryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DMRepositoryResultDTO;
 import com.tiptech.tipqadatamodel.dto.DmDocumentListResultDTO;
@@ -61,7 +61,6 @@ import com.tiptech.tipqaservices.dto.CodeRequestDTO;
 import com.tiptech.tipqaservices.dto.PartValidateRequestDTO;
 import com.tiptech.tipqaservices.dto.ProcessCapabilityUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.ProcessCapabilityUpdateResponseDTO;
-import com.tiptech.tipqaservices.dto.ProcessCodeListDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqaservices.dto.SrCategoryRequestDTO;
 import com.tiptech.tipqaservices.dto.SrPnCertListDTO;
@@ -84,11 +83,12 @@ import com.tiptech.tipqaservices.dto.SupplierStatusUpdateRequestDTO;
 import com.tiptech.tipqaservices.util.ResultAndMessage;
 import java.util.List;
 import org.junit.AfterClass;
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertTrue;
+import static org.junit.Assert.fail;
 import org.junit.BeforeClass;
 import org.junit.Test;
-import static org.junit.Assert.*;
-import org.junit.Ignore;
-import org.springframework.http.ResponseEntity;
 
 /**
  *
@@ -100,7 +100,7 @@ public class SupplierMasterControllerTest {
     // <editor-fold defaultstate="collapsed" desc="My variables">
     private String resultValue;
     private final String expValue = "expects a value for";
-    private final String expHTTPCode = "500";
+    //private final String expHTTPCode = "500";
 
     private final String testGetSupplierList = "testGetSupplierList";
     private final String testGetDefaultVNumbers = "testGetDefaultVNumbers";
@@ -113,7 +113,7 @@ public class SupplierMasterControllerTest {
     private final String testGetSupplierRecoveryDocumentTypeList = "testGetSupplierRecoveryDocumentTypeList";
     private final String testSupplierProcessCapabilityList_BaseSupplierRequestDTO = "testSupplierProcessCapabilityList_BaseSupplierRequestDTO";
     private final String testSupplierProcessCapabilityList_ProcessCapabilityUpdateRequestDTO = "testSupplierProcessCapabilityList_ProcessCapabilityUpdateRequestDTO";
-    private final String testGetProcessCodesForSr = "testGetProcessCodesForSr";
+    //private final String testGetProcessCodesForSr = "testGetProcessCodesForSr";
     private final String testGetSiteDetails = "testGetSiteDetails";
     private final String testCreateOrUpdateSiteDetails = "testCreateOrUpdateSiteDetails";
     private final String testGetReportSetupRecord = "testGetReportSetupRecord";
@@ -143,7 +143,7 @@ public class SupplierMasterControllerTest {
     private final String testUpdateSupplierPartCertificationList = "testUpdateSupplierPartCertificationList";
     private final String testGetPnCertParams = "testGetPnCertParams";
     private final String testGetDmDocumentList = "testGetDmDocumentList";
-    private final String testDownloadDMDocument = "testDownloadDMDocument";
+    //private final String testDownloadDMDocument = "testDownloadDMDocument";
     private final String testGetMaxDmRepository = "testGetMaxDmRepository";
     private final String testGetDmRepository = "testGetDmRepository";
     private final String testGetMaxDmDocument = "testGetMaxDmDocument";
@@ -210,14 +210,14 @@ public class SupplierMasterControllerTest {
             //Arrange
             QueryRequestDTO req = new QueryRequestDTO();
             SupplierMasterController instance = new SupplierMasterController();
-            SupplierListResponseDTO expResult = null;
-
+            
             //Act
             SupplierListResponseDTO result = instance.getSupplierList(req);
             resultValue = result.getMessage();
 
             //Assert
-            assertTrue(resultValue.contains(expValue));
+            assertTrue(resultValue.contains("Query Type :"));
+            assertTrue(resultValue.contains("Conditions :"));
             System.out.println(testGetSupplierList + emptyRequest + testPassed);
         } catch (AssertionError e) {
             fail(testGetSupplierList + emptyRequest + testFailed + e);
