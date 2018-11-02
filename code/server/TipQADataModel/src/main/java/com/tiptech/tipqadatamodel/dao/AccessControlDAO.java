@@ -1,4 +1,4 @@
-// LINT_TAG FE9A8E1DB3A0B6420E8FA1F1CEE69DEB0E08E964CE4C748F3ED6F37D61833C5D
+// LINT_TAG DD01CE8F8473F18B2C39F5B49C667F162813474F5E6DA577398B7DADE937C530
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcIdSupplierRel;
@@ -19,7 +19,6 @@ import com.tiptech.tipqadatamodel.domain.AcIdSecgrpRel;
 import com.tiptech.tipqadatamodel.domain.AcIdSecgrpRelAudit;
 import com.tiptech.tipqadatamodel.domain.AcIdsBumAuditExt;
 import com.tiptech.tipqadatamodel.domain.AcIdsBumExt;
-import com.tiptech.tipqadatamodel.domain.GContract;
 import com.tiptech.tipqadatamodel.domain.GProjectIdRel;
 import com.tiptech.tipqadatamodel.domain.GProjectIdRelAudit;
 import com.tiptech.tipqadatamodel.dto.LoginIdDTO;
@@ -1281,39 +1280,39 @@ public class AccessControlDAO extends BaseDAO {
         }
     }
 
-    public void allowOrDenyProjects(List<String> projects, String allowOrDeny) throws Exception {
-        List<GContract> gContractList = getContractsForAllowOrDeny(projects, allowOrDeny);
+//    public void allowOrDenyProjects(List<String> projects, String allowOrDeny, List<String> businessUnitList) throws Exception {
+//        List<GContract> gContractList = getContractsForAllowOrDeny(projects, allowOrDeny, businessUnitList);
+//
+//        Transaction tx = null;
+//        Session session = sessionFactory.openSession();
+//        try {
+//            tx = session.beginTransaction();
+//            tx.setTimeout(1000);
+//            for (GContract gContract: gContractList) {
+//                gContract.setRStatus(allowOrDeny);
+//                session.saveOrUpdate(gContract);
+//            }
+//            tx.commit();
+//            session.close();
+//        } catch (IllegalArgumentException e) {
+//            tx.rollback();
+//            session.close();
+//            Exception exception = new Exception(e);
+//            throw exception;
+//        } finally {
+//            session.close();
+//        }
+//
+//    }
 
-        Transaction tx = null;
-        Session session = sessionFactory.openSession();
-        try {
-            tx = session.beginTransaction();
-            tx.setTimeout(1000);
-            for (GContract gContract: gContractList) {
-                gContract.setRStatus(allowOrDeny);
-                session.saveOrUpdate(gContract);
-            }
-            tx.commit();
-            session.close();
-        } catch (IllegalArgumentException e) {
-            tx.rollback();
-            session.close();
-            Exception exception = new Exception(e);
-            throw exception;
-        } finally {
-            session.close();
-        }
-
-    }
-
-    private List<GContract> getContractsForAllowOrDeny(List<String> projects, String allowOrDeny) throws Exception {
-        Criteria criteria = sessionFactory.getCurrentSession().createCriteria(GContract.class);
-        criteria
-                .add(Restrictions.in("project", projects))
-                .add(Restrictions.ne("RStatus", allowOrDeny));
-
-        return criteria.list();
-    }
+//    private List<GContract> getContractsForAllowOrDeny(List<String> projects, String allowOrDeny, List<String> businessUnitList) throws Exception {
+//        Criteria criteria = sessionFactory.getCurrentSession().createCriteria(GContract.class);
+//        criteria.add(Restrictions.in("project", projects));
+//        criteria.add(Restrictions.ne("RStatus", allowOrDeny));
+//        criteria.add(Restrictions.in("businessUnit", businessUnitList));
+//
+//        return criteria.list();
+//    }
 
     public TmWorkShift saveOrUpdateWorkShiftRecord(TmWorkShift record, boolean isNew) throws Exception{
         Transaction tx = null;

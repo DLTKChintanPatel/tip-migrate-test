@@ -5900,3 +5900,7 @@ DUPLICATE_CA_TYPE_TO_CATEGORY_CD_REL = A duplicate CA Type to Category Code Rela
 DUPLICATE_CA_TYPE_TO_CAUSE_CD_REL = A duplicate CA Type to Cause Code Relationship already exists. Please select a different relationship.
 DUPLICATE_CA_TYPE_TO_CORRECT_CD_REL = A duplicate CA Type to Corrective Action Code Relationship already exists. Please select a different relationship.
 DUPLICATE_CA_TYPE_TO_DEFECT_LOC_REL = A duplicate CA Type to Defect Location Relationship already exists. Please select a different relationship.
+PROJECT_ACCESS = Project Access
+ALLOW_ACCESS_TO_ONLY_THESE_PROJECTS = Allow Access To Only These Projects
+DENY_ACCESS_TO_THESE_PROJECTS = Deny Access To These Projects
+MANAGE_PUBLIC_GRID_SETTINGS = Manage Public Grid Settings

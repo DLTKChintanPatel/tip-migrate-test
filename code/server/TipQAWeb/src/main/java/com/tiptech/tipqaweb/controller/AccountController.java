@@ -1,4 +1,4 @@
-// LINT_TAG 72BB078A90B4056BF5C7EBB53C83D64FAE82949958582FA91DFEE823BEB4B412
+// LINT_TAG 4FEBCB39B466F05E05836A6DE02D38F9EAAED9AD1E540D53C405DF0DF82D788B
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -19,7 +19,6 @@ import com.tiptech.tipqaservices.dto.LoginIdProjectAccessAllBusinessUnitsRespons
 import com.tiptech.tipqaservices.dto.LoginIdProjectAccessHistoryResponseDTO;
 import com.tiptech.tipqaservices.dto.LoginIdProjectAccessResponseDTO;
 import com.tiptech.tipqaservices.dto.LoginIdProjectAccessSaveRequestDTO;
-import com.tiptech.tipqaservices.dto.LoginIdProjectAllowOrDenyRequestDTO;
 import com.tiptech.tipqaservices.dto.LoginIdSecurityGroupListRequestDTO;
 import com.tiptech.tipqaservices.dto.LoginIdSecurityGroupListResponseDTO;
 import com.tiptech.tipqaservices.dto.LoginIdSupplierAccessAllBusinessUnitsRequestDTO;
@@ -42,7 +41,6 @@ import com.tiptech.tipqaservices.dto.SecurityGroupAllBusinessUnitsRequestDTO;
 import com.tiptech.tipqaservices.dto.SecurityGroupAuditTrailResponseDTO;
 import com.tiptech.tipqaservices.dto.SuccessDTO;
 import com.tiptech.tipqaservices.service.AccessControlService;
-import static com.tiptech.tipqaweb.controller.AccessController.logger;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -431,20 +429,20 @@ public class AccountController {
         return response;
     }
 
-    @RequestMapping(value = "/allowOrDenyProjects", method = RequestMethod.PUT)
-    BaseDTO allowOrDenyProjects(@RequestBody LoginIdProjectAllowOrDenyRequestDTO request) {
-        SaveOrUpdateLoginIdSupplierAccessResponseDTO response = null;
-        try {
-            accessControlService.allowOrDenyProjects(request);
-        } catch (Exception e) {
-            logger.error(e.getMessage(), e);
-            response = new SaveOrUpdateLoginIdSupplierAccessResponseDTO();
-            response.setMessage(e.getMessage());
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-        }
-
-        return response;
-    }
+//    @RequestMapping(value = "/allowOrDenyProjects", method = RequestMethod.PUT)
+//    BaseDTO allowOrDenyProjects(@RequestBody LoginIdProjectAllowOrDenyRequestDTO request) {
+//        SaveOrUpdateLoginIdSupplierAccessResponseDTO response = null;
+//        try {
+//            accessControlService.allowOrDenyProjects(request);
+//        } catch (Exception e) {
+//            logger.error(e.getMessage(), e);
+//            response = new SaveOrUpdateLoginIdSupplierAccessResponseDTO();
+//            response.setMessage(e.getMessage());
+//            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+//        }
+//
+//        return response;
+//    }
     
     @RequestMapping(value = "/getAllBusinessUnits", method = RequestMethod.PUT)
     AllBusinessUnitResponseDTO getAllBusinessUnits(@RequestBody LoginIdRequestDTO request) {
