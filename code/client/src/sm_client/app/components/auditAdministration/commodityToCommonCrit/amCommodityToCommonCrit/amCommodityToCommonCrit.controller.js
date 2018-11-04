@@ -1,3 +1,4 @@
+// LINT_TAG 1AA59B79B70FF09815C79586B19666909D07F926567438D21351805F80ABFB27
 'use strict';
 import $log from 'hlog';
 import AuditAdministrationController from '../../auditAdministration.controller';
@@ -56,6 +57,7 @@ class AmCommodityToCommonCritController extends AuditAdministrationController {
                 }
                 else{
                     this.amCommodityToCommonCritListGridData = data.commodityToCommonCritList
+                    this.originalGridData = angular.copy(this.amCommodityToCommonCritListGridData);
                 }
             })
         }
@@ -72,9 +74,17 @@ class AmCommodityToCommonCritController extends AuditAdministrationController {
 
         gridConfig['bindingOptions'] =  {
             dataSource: 'vm.results',
-            'editing.allowUpdating': 'vm.gridcanupdate',  
-            'editing.allowAdding': false, 
+            // 'editing.allowUpdating': 'vm.gridcanupdate',  
+            // 'editing.allowAdding': false, 
         }
+
+        gridConfig.editing = {
+            mode: "row",
+            allowUpdating: !this.isScreenReadOnly,
+            allowAdding: false,
+            allowDeleting: false
+        }
+
         let superOnContentReady = gridConfig['onContentReady'];
         gridConfig['onContentReady'] = (e) => {   
             superOnContentReady(e);  
@@ -368,6 +378,28 @@ class AmCommodityToCommonCritController extends AuditAdministrationController {
         else{
             
         }
+    }
+
+    addCommodityCommonCrit() {
+        const newCommodityToCommonCrit = {
+            critCode: '',
+            critDesc: '',
+            critCodeOrder: '',
+            origBusinessUnit: '',
+            businessUnit: this.userData.businessUnit,
+            commRefNum: this.auditadministrationdomain.getCurrentCommodityCodeData().commRefNum,
+            rStatus: "A"
+        }
+
+        this.amCommodityToCommonCritListGridData.push(newCommodityToCommonCrit);
+        const newRowIndex = this.amCommodityToCommonCritListGridData.length - 1;
+        const dataGrid = getGridInstance(this.amCommodityToCommonCritListGridContainer);
+        dataGrid.selectRowsByIndexes(newRowIndex);
+        dataGrid.editRow(newRowIndex);
+    }
+
+    rowCancelChanges() {
+        this.amCommodityToCommonCritListGridData = this.originalGridData;
     }
 
 

@@ -1,4 +1,4 @@
-// LINT_TAG 6916F82EF9AE4CCBD607B9865A845A4D051432764B5A8119F0DAA063AD37179
+// LINT_TAG 575B6352B804B325DF19A47053186DD119A674CD1575CF0DB8197DBA0A566373
 'use strict';
 import $log from 'hlog';
 import AuditAdministrationController from '../../auditAdministration.controller';
@@ -15,23 +15,14 @@ class AmAuditTypeListController extends AuditAdministrationController {
         this.amAuditTypeListService = amAuditTypeListService;
         this.auditadministrationdomain = auditadministrationdomain;
         this.userData = this.dataService.getUser().getUserData();
-        this.auditadministrationdomain.clearScreenFlags();
-        this.auditadministrationdomain.isAuditTypeRelationActive = true
-        this.amAuditTypeListGridData = []
-        this.scope.$broadcast('STATE_LOADED', this);
-        if(this.auditadministrationdomain.auditTypeListForUI && this.auditadministrationdomain.auditTypeListForUI.length > 0 ){
-            this.amAuditTypeListGridData = this.auditadministrationdomain.auditTypeListForUI
-            this.mapSource = new DevExpress.data.DataSource({
-                store: this.amAuditTypeListGridData,
-                paginate: false
-            });  
-            this.amAuditTypeListGridConfig = this.getGridConfig();
-            
-        }
-        else{
-            this.loadAuditTypeList()
-        }
-
+        // this.auditadministrationdomain.clearScreenFlags();
+        // this.auditadministrationdomain.isAuditTypeRelationActive = true
+        this.amAuditTypeListGridConfig = this.getGridConfig();
+        this.amAuditTypeListGridData = this.auditadministrationdomain.getAuditTypeListForUI();
+        this.mapSource = new DevExpress.data.DataSource({
+            store: this.amAuditTypeListGridData,
+            paginate: false
+        });
 
         this.gridcanedit = false;
         var self = this
@@ -40,25 +31,6 @@ class AmAuditTypeListController extends AuditAdministrationController {
             self.changeSelectedRow();
          });
     }
-
-    loadAuditTypeList(){
-         this.amAuditTypeListService.getViewableAuditTypeList().then(data =>{
-             if(data.message){
-
-             }
-             else{
-                 this.amAuditTypeListGridData = data.amTypes
-                 this.auditadministrationdomain.auditTypeListForUI = data.amTypes
-                 this.mapSource = new DevExpress.data.DataSource({
-                    store: this.amAuditTypeListGridData,
-                    paginate: false
-                });  
-                this.amAuditTypeListGridConfig = this.getGridConfig();
-                
-             }
-         })
-    }
-    
 
     getGridConfig(){
         let gridConfig = new GridController().getGridDefaultConfig();

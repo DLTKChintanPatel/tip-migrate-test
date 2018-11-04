@@ -1,3 +1,4 @@
+// LINT_TAG 54425CAE02BF874157EA81FF2C20482C4676566188246362324B5C8A9F453FE9
 'use strict';
 import $log from 'hlog';
 import AuditAdministrationController from '../../auditAdministration.controller';
@@ -56,6 +57,7 @@ class AmProcessToCommonCritController extends AuditAdministrationController {
                 }
                 else{
                     this.amProcessToCommonCritListGridData = data.processCodesToCommonCritList
+                    this.originalGridData = angular.copy(this.amProcessToCommonCritListGridData);
                     // if(currentProcessCode.businessUnit != this.userData.businessUnit){
                     //     this.isScreenReadOnly = true
                     // }
@@ -78,9 +80,17 @@ class AmProcessToCommonCritController extends AuditAdministrationController {
 
         gridConfig['bindingOptions'] =  {
             dataSource: 'vm.results',
-            'editing.allowUpdating': 'vm.gridcanupdate',  
-            'editing.allowAdding': false, 
+            // 'editing.allowUpdating': 'vm.gridcanupdate',  
+            // 'editing.allowAdding': false, 
         }
+
+        gridConfig.editing = {
+            mode: "row",
+            allowUpdating: !this.isScreenReadOnly,
+            allowAdding: false,
+            allowDeleting: false
+        }
+
         let superOnContentReady = gridConfig['onContentReady'];
         gridConfig['onContentReady'] = (e) => {   
             $log.info('onContentReady', e);
@@ -382,6 +392,27 @@ class AmProcessToCommonCritController extends AuditAdministrationController {
         }
     }
 
+    addProcessToCommonCrit() {
+        const newProcessToCommonCrit = {
+            critCode: '',
+            critDesc: '',
+            critCodeOrder: '',
+            origBusinessUnit: '',
+            businessUnit: this.userData.businessUnit,
+            processCode: this.auditadministrationdomain.getCurrentProcessCodeData().processCode,
+            rStatus: "A"
+        }
+
+        this.amProcessToCommonCritListGridData.push(newProcessToCommonCrit);
+        const newRowIndex = this.amProcessToCommonCritListGridData.length - 1;
+        const dataGrid = getGridInstance(this.amProcessToCommonCritListGridContainer);
+        dataGrid.selectRowsByIndexes(newRowIndex);
+        dataGrid.editRow(newRowIndex);
+    }
+
+    rowCancelChanges() {
+        this.amProcessToCommonCritListGridData = this.originalGridData;
+    }
 
 }
 

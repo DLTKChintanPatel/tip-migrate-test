@@ -1,3 +1,4 @@
+// LINT_TAG 40A9784FB70026C528959016A1AFE57983301EA1628A7213765D2C9FB0DD22BE
 'use strict';
 import $log from 'hlog';
 
@@ -6,8 +7,6 @@ class AmAuditTypeListService
     constructor (dataService) {
         this.dataService = dataService;
     }
-
-    
 
     getAuditTypeListGridColumns() {
         let columns = [
@@ -28,11 +27,6 @@ class AmAuditTypeListService
             }
         ];
         return columns;
-    }
-
-    
-    getViewableAuditTypeList(){
-        return this.dataService.getAuditTypeViewList().then(result => result.data);
     }
 
     static factory (dataService) {
