@@ -1,4 +1,4 @@
-// LINT_TAG C493A6D85F0CE70F85BE691A2B36A2D50E1F8C6D66FBE780168BD5D7238DCA76
+// LINT_TAG B1C9C846BDCE481E7880F06C61739C43E97D05B4E18279167F052D426572BA93
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -3265,7 +3265,7 @@ class ShopFloorExecutionController extends ComponentController {
         let params = {
             "businessUnit": this.userData.businessUnit,
             "workOrder":    this.domain.selectedWorkOrderData.workOrder,
-            "ulOperation":  this.showCurrentOperationSelected ? this.domain.currentOperationInfo.woOperationStepRecord.operationCode : null
+            "stepOrder":  this.showCurrentOperationSelected ? this.domain.currentOperationInfo.woOperationStepRecord.stepOrder : null
         };
         this.tcDetailService.filterTraceableConfiguration( params ).then( data => {
             $log.info( "getTcLowerLevelList: ", data );

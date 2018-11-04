@@ -1,4 +1,4 @@
-// LINT_TAG 93A0365411AC07660F97E0D5AAD463A0323423FBA61C352FF178B2D036906A18
+// LINT_TAG A350BBAB28DCD9441695A11C0C76C6CE304761229A29223C0C7200174EC06FA5
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -514,14 +514,9 @@ class TcDetailController extends TraceableConfigurationController {
             if ( self.tcdomain.externalDomain && self.tcdomain.externalDomain.currentOperationInfo && self.tcdomain.externalDomain.currentOperationInfo.woOperationStepRecord ) {
                 let currentOp = self.tcdomain.externalDomain.currentOperationInfo.woOperationStepRecord;
                 opFilter = [
-                    [ "operationCode", "=", null ],
-                    "or",
-                    [
-                        [ "operationCode", "=", currentOp.operationCode ],
-                        [ "stepOrder", "=", currentOp.stepOrder ],
-                        [ "stepOrderSub", "=", currentOp.stepOrderSub ]
-                    ]
-
+                    // [ "operationCode", "=", null ],
+                    // "or",
+                    [ "stepOrder", "=", currentOp.stepOrder ]
                 ];
             }
         }
