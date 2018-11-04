@@ -1,4 +1,4 @@
-// LINT_TAG 74B39531DA5E0F9123A479C435961877C1F8DB0A77BF1017BFFCD53904B758A9
+// LINT_TAG 459903A782CFC4249A992E418626D4601E768BE82770AB0E3CFDCF03D20279E5
 'use strict';
 import $log from 'hlog';
 import AuditAdministrationController from '../../auditAdministration.controller';
@@ -6,8 +6,8 @@ import GridController from '../../../grid/grid.controller';
 import { gridGetSelectedRowKeys , getGridInstance, gridSelectRows, gridSaveEditData, gridGetRowIndexByKey, gridGetSelectedRowsDataAll } from '../../../grid/grid.controller';
 
 class AmAuditTypeToCommonCritController extends AuditAdministrationController {
-    constructor(amAuditTypeToCommonCritService, dataService, $state, auditadministrationdomain, $stateParams, $q, $scope) {
-        super('amAuditTypeToCommonCrit', dataService, auditadministrationdomain, $state, $stateParams, $q, $scope);
+    constructor(amAuditTypeToCommonCritService, dataService, $state, auditadministrationdomain, $stateParams, $q, $scope, $timeout) {
+        super('amAuditTypeToCommonCrit', dataService, auditadministrationdomain, $state, $stateParams, $q, $scope, $timeout);
         // super.activate();
         this.amAuditTypeToCommonCritListGridContainer = 'amAuditTypeToCommonCritListGridContainer';
         this.commonCritListGridContainer = 'commonCritListGridContainer'
@@ -390,16 +390,18 @@ class AmAuditTypeToCommonCritController extends AuditAdministrationController {
             critDesc: '',
             passFailedRequired: false,
             businessUnit: this.userData.businessUnit,
+            origBusinessUnit: '',
             auditTypeCode: this.auditadministrationdomain.getCurrentAuditTypeCodeData().auditTypeCode,
         };
         this.amAuditTypeToCommonCritListGridData.push(newAuditTypeToCommonCrit);
         const newRowIndex = this.amAuditTypeToCommonCritListGridData.length - 1;
         const dataGrid = getGridInstance(this.amAuditTypeToCommonCritListGridContainer);
         dataGrid.selectRowsByIndexes(newRowIndex);
-        dataGrid.editRow(newRowIndex);
     }
 
-
+    rowCancelChanges() {
+        this.amAuditTypeToCommonCritListGridData = this.originalGridData;
+    }
 }
 
 

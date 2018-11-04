@@ -26,16 +26,6 @@
             </div>
         </div>
         <div class="row margin-btn-rows">
-            <div class="col-sm-3">
-                <input type="checkbox" ng-model="vm.queryInactiveCriterias" ng-change="vm.getActiveInactiveCriterias()"> <label> Inactive Criteria</label>
-            </div>
-            <div class="col-sm-offset-6 col-sm-3">
-                <button type="button" class="btn btn-default" ng-click="vm.activateAuditTypeToCommonCritData()" ng-hide="!vm.queryInactiveCriterias" ng-disabled="vm.isScreenReadOnly">Activate</button>                    
-                <button type="button" class="btn btn-default" ng-click="vm.openCommonCritQueryModal()" ng-hide="vm.queryInactiveCriterias" ng-disabled="vm.isScreenReadOnly">Insert</button>
-                <button type="button" class="btn btn-primary" ng-click="vm.deactivateAuditTypeToCommonCritData()" ng-disabled="vm.isScreenReadOnly" ng-hide="vm.queryInactiveCriterias">Delete</button>
-            </div>
-        </div>
-        <div class="row margin-btn-rows">
             <div class="col-sm-12">
                 <tipgrid gridcontainer="vm.amAuditTypeToCommonCritListGridContainer" gridconfig="vm.amAuditTypeToCommonCritListGridConfig" results="vm.amAuditTypeToCommonCritListGridData"></tipgrid>
             </div>

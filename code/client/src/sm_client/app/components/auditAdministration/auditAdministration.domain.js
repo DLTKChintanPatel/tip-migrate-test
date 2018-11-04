@@ -1,3 +1,4 @@
+// LINT_TAG 1FCF5EF6E224E00E885C2519B802FD08220F96F4E964089115192E28EDF9E01D
 
 import $log from 'hlog';
 
@@ -36,8 +37,8 @@ class AuditAdministrationDomain {
 
         // Part Group to Common Crit Rel
         this.partGroupList = []
-        this.currentpartGroupData ={};
-        this.currentpartGroupRecordIndex = 0
+        this.currentPartGroupData ={};
+        this.currentPartGroupRecordIndex = 0
         this.partGroupListForUI =[]
         this.partGroupGridState = {}
 
@@ -71,6 +72,14 @@ class AuditAdministrationDomain {
         this.currentAuditTypeRecordIndex = 0
         this.auditTypeListForUI =[]
         this.auditTypeGridState = {}
+    }
+
+    clearPartGroupToCommCritDomain(){
+        this.partGroupList = []
+        this.currentPartGroupData ={};
+        this.currentPartGroupRecordIndex = 0
+        this.partGroupListForUI =[]
+        this.partGroupGridState = {}
     }
 
     clearScreenFlags(){
