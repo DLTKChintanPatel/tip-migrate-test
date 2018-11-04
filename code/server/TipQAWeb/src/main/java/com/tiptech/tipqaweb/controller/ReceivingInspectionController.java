@@ -1,8 +1,9 @@
-// LINT_TAG 235AC6034A636DABB17236F011AEED298660AE91C24D23341DD89DDC6EA05217
+// LINT_TAG 75A745C1A36E7ED3577D405AE86F88701B315BBDAC0B9565FB6237ED987BC2AA
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RIIdentificationRecordDTO;
+import com.tiptech.tipqaservices.dto.RICriteriaListResponseDTO;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
@@ -37,7 +38,7 @@ public class ReceivingInspectionController {
     }
     
     @RequestMapping(value = "/Ri/queryRiIdentificationRecord", method = RequestMethod.PUT)
-    public RIIdentificationRecordDTO queryRiIdentificationRecord(@RequestBody QueryRequestDTO req) {
+    public RIIdentificationRecordDTO queryRiIdentificationRecord(@RequestBody QueryRequestDTO req) { // QueryRequestDTO should be replaced with original request dto !!!
         RIIdentificationRecordDTO response = null;
         try {
             if (true || (req != null && req.validate())) {
@@ -45,6 +46,21 @@ public class ReceivingInspectionController {
             }
         } catch (Exception e) {
             response = new RIIdentificationRecordDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/Ri/getRiCriteriaList", method = RequestMethod.PUT)
+    public RICriteriaListResponseDTO getRiCriteriaList(@RequestBody QueryRequestDTO req) { // QueryRequestDTO should be replaced with original request dto !!!!
+        RICriteriaListResponseDTO response = null;
+        try {
+            if (true || (req != null && req.validate())) {
+                response = null;
+            }
+        } catch (Exception e) {
+            response = new RICriteriaListResponseDTO();
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
         }
