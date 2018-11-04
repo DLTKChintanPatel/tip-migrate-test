@@ -1,4 +1,4 @@
-// LINT_TAG FA69C59F800508A6297118ABF11A42D577159E31CBDE76EC69F8AF257813EEF6
+// LINT_TAG BF7E1D95B64662F7F267FC77CC8BBF737C4A5EEB6487A300D776E63D654A3EEE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -740,7 +740,8 @@ public class SnProcDAO extends BaseDAO {
     
     public SnTransCurr getSnTranCurrRecord ( String partNumber, String serialNumber, String businessUnit, Session session ) {
         
-        Criteria cr = session.createCriteria( SnTransCurr.class );
+        Session session2 = sessionFactory.getCurrentSession();
+        Criteria cr = session2.createCriteria( SnTransCurr.class );
         cr.add( Restrictions.eq( "partNumber", partNumber ) );
         cr.add( Restrictions.eq( "serialnum", serialNumber ) );
         cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
