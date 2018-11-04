@@ -88,6 +88,12 @@
                 {{vm.vari[0].CRITERIA}}
             </a>
         </li>
+        <li id="auditResult" role="presentation" ui-sref-active="active" style="max-width:12em">
+            <a id="tab_2" ng-attr-title="{{vm.vari[0].RESULTS}}" class="inner_tab wrap-lablel" ui-sref="app.receivinginspection.nontraceableresult"
+                aria-controls="tab_disposition" role="tab">
+                {{vm.vari[0].RESULTS}}
+            </a>
+        </li>
     </ul>
     <ui-view></ui-view>
 </div>

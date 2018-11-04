@@ -1,4 +1,4 @@
-// LINT_TAG 9697D97E7A6ED8E1B84E829309D4EAB76D9E906D23A87983431D6784204F7
+// LINT_TAG 6031D5AE55D395BCE96D080EDE2C129C3CFA0AA87EF3DFE863C271C76B8900F8
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -11,6 +11,7 @@ import * as dx from 'DevExpress';
 import receivingInspectionList from './receivingInspectionList/receivingInspectionList';
 import receivingInspectionIdentification from './receivingInspectionIdentification/receivingInspectionIdentification';
 import receivingInspectionCriteria from './receivingInspectionCriteria/receivingInspectionCriteria';
+import RINonTraceableResult from './receivingInspectionResult/nonTraceableResult/nonTraceableResult';
 import receivingInspectionService from './receivingInspection.svc';
 import receivingInspectionDomain from './receivingInspection.domain';
 
@@ -20,7 +21,8 @@ let receivingInspection = angular.module('app.receivinginspection', [
     'ui.bootstrap',
     receivingInspectionList.name,
     receivingInspectionIdentification.name,
-    receivingInspectionCriteria.name
+    receivingInspectionCriteria.name,
+    RINonTraceableResult.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
