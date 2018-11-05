@@ -1,4 +1,4 @@
-// LINT_TAG D9A97FED413CC0DBC2DE75468DD96DFDA1B2ECB2AEBF44503F832F38281C61D7
+// LINT_TAG 1613E78E29ECED0D98D0F0CCF5941CE37AE153724D3C3DEB94DF5D6C9F31105B
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -10,9 +10,10 @@ import Grid from '../../../grid/grid';
 import loginIdDetailsComponent from './loginIdDetails.component';
 import loginIdDetailsService from './loginIdDetails.svc';
 import countryCodeFindForm from '../../../common/countryCodeFindForm/countryCodeFindForm';
+import infoDrilldownForm from '../../../common/infoDrilldownForm/infoDrilldownForm'
 
 let loginIdDetails = angular.module('loginIdDetails', [
-    'ui.router','dx','ngSanitize','app.common', 'grid',
+    'ui.router','dx','ngSanitize','app.common', 'grid', 'infodrilldownform',
     countryCodeFindForm.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{

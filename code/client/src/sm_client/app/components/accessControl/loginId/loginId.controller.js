@@ -1,4 +1,4 @@
-// LINT_TAG EEDD847CC0313CA7C9313539DFA256E9E9AA7C5F348DB78654E64AEE87C5CE76
+// LINT_TAG 273AF383E7E5032ACA9702CD907E785925A69CCB75CE984DD935B34560C9EADA
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../components.controller';
@@ -21,6 +21,10 @@ class LoginIdController extends ComponentController {
         if ( !this.vari ) {
             this.initLanguage( $timeout );
         }
+
+        $scope.$on( 'LANGUAGE_READY', function ( event, arg ) {
+            self.vari = self.dataService.returnLanguage();
+        } );
 
         $scope.$on('tip:logout', (event) => {
             $log.info("LoginIdController tip:logout");
@@ -78,21 +82,21 @@ class LoginIdController extends ComponentController {
             }
 
             let self = this;
-            this.loginIdService.getLoginIdData(params).then(data => {
-                if(data.message) {
-                    self.warningMessage = self.vari[0][data.message] ? self.vari[0][data.message] : data.message;
+            this.dataService.getLoginIdData(params).then(data => {
+                if(data.data.message) {
+                    self.warningMessage = self.vari[0][data.data.message] ? self.vari[0][data.data.message] : data.data.message;
                     self.messageDialogBoxService.show(self.warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    self.domain.currentSelectedLoginIdDetail = data.acIds;
+                    self.domain.currentSelectedLoginIdDetail = data.data.acIds;
                     //As we are saving digital signature attachment grp id in AC_IDS table so we need to
                     //use default business unit to upload and fetch image
                     self.domain.digitalSignatureAttachmentSettings.businessUnit = self.domain.currentSelectedLoginIdDetail.dfltBusinessUnit;
                     self.domain.digitalSignatureAttachmentSettings.attachmentGrp = self.domain.currentSelectedLoginIdDetail.attachmentGrpSignature;
                     self.convertLoginIdDetailsData(self);
                     self.domain.preserveCurrentSelectedLoginIdDetail = angular.copy(self.domain.currentSelectedLoginIdDetail);
-                    self.domain.loginIdCountryCodeGridData = data.countryCodeList;
+                    self.domain.loginIdCountryCodeGridData = data.data.countryCodeList;
                     self.domain.preserveLoginIdCountryCodeGridData = angular.copy(self.domain.loginIdCountryCodeGridData);
-                    self.domain.currentBusinessUnitDetail = data.currentBusinessUnit;
+                    self.domain.currentBusinessUnitDetail = data.data.currentBusinessUnit;
                     self.convertCurrentBusinessUnitDetailData(self);
                     self.domain.preserveCurrentBusinessUnitDetail = angular.copy(self.domain.currentBusinessUnitDetail);
                     self.loadLoginIdCommentText(self);
@@ -149,6 +153,7 @@ class LoginIdController extends ComponentController {
         if (this.domain.currentLoginIdGridResults && this.domain.currentLoginIdGridResults.length > 1) {
             this.domain.currentRecordIndex = 0;
             this.setRecord(this.domain.currentLoginIdGridResults[this.domain.currentRecordIndex]);
+            this.loadLoginIdDetails();
         }
     }
 
@@ -156,6 +161,7 @@ class LoginIdController extends ComponentController {
         if (this.domain.currentLoginIdGridResults && this.domain.currentLoginIdGridResults.length > 1 && this.domain.currentRecordIndex > 0) {
             this.domain.currentRecordIndex--;
             this.setRecord(this.domain.currentLoginIdGridResults[this.domain.currentRecordIndex]);
+            this.loadLoginIdDetails();
         }
     }
 
@@ -163,6 +169,7 @@ class LoginIdController extends ComponentController {
         if (this.domain.currentLoginIdGridResults && this.domain.currentLoginIdGridResults.length > 1 && this.domain.currentRecordIndex < this.domain.currentLoginIdGridResults.length - 1) {
             this.domain.currentRecordIndex++;
             this.setRecord(this.domain.currentLoginIdGridResults[this.domain.currentRecordIndex]);
+            this.loadLoginIdDetails();
         }
     }
 
@@ -170,6 +177,7 @@ class LoginIdController extends ComponentController {
         if (this.domain.currentLoginIdGridResults && this.domain.currentLoginIdGridResults.length > 1) {
             this.domain.currentRecordIndex = this.domain.currentLoginIdGridResults.length - 1;
             this.setRecord(this.domain.currentLoginIdGridResults[this.domain.currentRecordIndex]);
+            this.loadLoginIdDetails();
         }
     }
 
@@ -258,6 +266,8 @@ class LoginIdController extends ComponentController {
             acIdsToSave = this.domain.currentSelectedLoginIdDetail;
         }
 
+        
+
         if(this.domain.countryCodeDataModified && this.domain.addedCountryCodeList.length > 0) {
             countryCodeToAdd = this.domain.addedCountryCodeList;
         }
@@ -288,7 +298,7 @@ class LoginIdController extends ComponentController {
             this.domain.currentBusinessUnitDetail.allowBuAccess = this.domain.currentBusinessUnitDetail.allowBuAccessValue == true ? 'T' : 'F';
             this.domain.currentBusinessUnitDetail.webAdministrator = this.domain.currentBusinessUnitDetail.webAdministratorValue == true ? 'T' : 'F';
             this.domain.currentBusinessUnitDetail.mdAccess = this.domain.currentBusinessUnitDetail.mdAccessValue == true ? 'T' : 'F';
-            currentBusinessUnitToSave = this.domain.currentBusinessUnitDetail;
+            currentBusinessUnitToSave = angular.copy(this.domain.currentBusinessUnitDetail);
         }
 
         let param = {
@@ -625,21 +635,36 @@ class LoginIdController extends ComponentController {
 
     changePassword() {
         let self = this;
-        this.modifyPassword.chgPwNextLogin = this.modifyPassword.chgPwNextLogin == true ? 'T' : 'F';
-        this.dataService.changeOtherPassword(this.modifyPassword).then(result => {
-            let message = result.data.message;
-            console.log(message);
-            if (message == "SUCCESS") {
-                angular.element('#modifyPassword').modal('hide');
-                angular.element('#successUpdate').modal('show');
-            } else {
-                if (message) {
-                    self.error = self.vari[0][message];
+        if(this.modifyPassword.password && this.modifyPassword.newpassword && this.modifyPassword.confirmpassword && this.modifyPassword.newpassword == this.modifyPassword.confirmpassword){
+            this.modifyPassword.chgPwNextLogin = this.modifyPassword.chgPwNextLogin == true ? 'T' : 'F';
+            this.dataService.changeOtherPassword(this.modifyPassword).then(result => {
+                let message = result.data.message;
+                console.log(message);
+                if (message == "SUCCESS") {
+                    angular.element('#modifyPassword').modal('hide');
+                    angular.element('#successUpdate').modal('show');
+                    this.Scope.$broadcast('LOGIN_ID_RECORD_CHANGED');
+                } else {
+                    if (message) {
+                        self.error = self.vari[0][message];
+                    }
+                    angular.element('#modifyPassword').modal('hide');
+                    angular.element('#pwChangeFailed').modal('show');
                 }
+            });       
+        }
+        else{
+            if(!this.modifyPassword.newpassword || !this.modifyPassword.confirmpassword || this.modifyPassword.newpassword != this.modifyPassword.confirmpassword){
+                self.error = this.vari[0].PASSWORDS_DO_NOT_MATCH
                 angular.element('#modifyPassword').modal('hide');
                 angular.element('#pwChangeFailed').modal('show');
             }
-        });
+            else if(!this.modifyPassword.password){
+                self.error = this.vari[0].PLEASE_ENTER_VALID_LOGINID_PASS_COMBINATION
+                angular.element('#modifyPassword').modal('hide');
+                angular.element('#pwChangeFailed').modal('show');
+            }
+        }
     }
 
     checkShouldPreventStateChange () {
