@@ -1,4 +1,4 @@
-// LINT_TAG 75A745C1A36E7ED3577D405AE86F88701B315BBDAC0B9565FB6237ED987BC2AA
+// LINT_TAG 854FE78E91897540A96976363D8FC9D0867C18672036F084930F631F57EFB76E
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
@@ -9,6 +9,8 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RestController;
 import com.tiptech.tipqaservices.dto.RIListResponseDTO;
+import com.tiptech.tipqaservices.dto.RINonTraceableResultsResponseDTO;
+import com.tiptech.tipqaservices.dto.RITraceableResultsResponseDTO;
 import com.tiptech.tipqaservices.service.ReceivingInspectionService;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -67,5 +69,34 @@ public class ReceivingInspectionController {
         return response;
     }
     
+    @RequestMapping(value = "/Ri/getRiTraceableResult", method = RequestMethod.PUT)
+    public RITraceableResultsResponseDTO getRiTraceableResult(@RequestBody QueryRequestDTO req) { // QueryRequestDTO should be replaced with original request dto !!!!
+        RITraceableResultsResponseDTO response = null;
+        try {
+            if (true || (req != null && req.validate())) {
+                response = null;
+            }
+        } catch (Exception e) {
+            response = new RITraceableResultsResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/Ri/getRiNonTraceableResult", method = RequestMethod.PUT)
+    public RINonTraceableResultsResponseDTO getRiNonTraceableResult(@RequestBody QueryRequestDTO req) { // QueryRequestDTO should be replaced with original request dto !!!!
+        RINonTraceableResultsResponseDTO response = null;
+        try {
+            if (true || (req != null && req.validate())) {
+                response = null;
+            }
+        } catch (Exception e) {
+            response = new RINonTraceableResultsResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
     
 }
