@@ -1,3 +1,4 @@
+// LINT_TAG EC2EC6EBEE835968086B98228145DA1026A6BF86B0BD5F1953107D512098C9AC
 'use strict';
 import $log from 'hlog';
 import auditAdministrationController from '../auditAdministration.controller';
@@ -125,6 +126,7 @@ class auditCompletionReportController extends auditAdministrationController {
             reportOption: this.record.reportOption,
             showInactive: this.record.showInactive,
             businessUnit: this.userData.businessUnit,
+            groupBy: this.record.groupBy,
         };
 
         return params;
