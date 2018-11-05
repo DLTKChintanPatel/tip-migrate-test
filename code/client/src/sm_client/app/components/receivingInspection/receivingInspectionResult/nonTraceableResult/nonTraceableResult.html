@@ -1,0 +1,175 @@
+<div class=" white-bk" style="padding:20px">
+    <div class="row">
+        <div class="col-md-6">
+            <div style="border: 1px solid #e2e0e1; padding: 10px;">
+                <label class="wrap-lablel equal-margin" ng-attr-title="{{vm.vari[0].DISPOSITION_QUANTITIES}}">{{vm.vari[0].DISPOSITION_QUANTITIES}}</label>
+                <div class="row" style="margin-top:5px; margin-bottom:5px;">
+                    <div class="col-md-3"></div>
+                    <div class="col-md-3 text-center"><label>{{vm.vari[0].CURRENT}}</label></div>
+                    <div class="col-md-3 text-center"><label>{{vm.vari[0].CHANGES}}</label></div>
+                    <div class="col-md-3 text-center"><label>{{vm.vari[0].NEW}}</label></div>
+                </div>
+                <div class="row" style="margin-top:5px; margin-bottom:5px;">
+                    <div class="col-md-3 text-right"><label>{{vm.vari[0].INSPECTED}}</label></div>
+                    <div class="col-md-3">
+                        <input type="text" class="form-control" ng-model="vm.record.lotQty"/>
+                    </div>
+                </div>
+                <div class="row" style="margin-top:5px; margin-bottom:5px;">
+                    <div class="col-md-3 text-right"><label>{{vm.vari[0].OPEN}}</label></div>
+                    <div class="col-md-3">
+                        <input type="text" class="form-control" ng-model="vm.record.qtyOpen"/>
+                    </div>
+                    <div class="col-md-3">
+                        <input type="text" class="form-control" ng-model=""/>
+                    </div>
+                    <div class="col-md-3">
+                        <input type="text" class="form-control" ng-model=""/>
+                    </div>
+                </div>
+                <div class="row" style="margin-top:5px; margin-bottom:5px;">
+                    <div class="col-md-3 text-right"><label>{{vm.vari[0].ACCEPTED}}</label></div>
+                    <div class="col-md-3">
+                        <input type="text" class="form-control" ng-model="vm.record.qtyAccepted"/>
+                    </div>
+                    <div class="col-md-3">
+                        <input type="text" class="form-control" ng-model=""/>
+                    </div>
+                    <div class="col-md-3">
+                        <input type="text" class="form-control" ng-model=""/>
+                    </div>
+                </div>
+                <div class="row" style="margin-top:5px; margin-bottom:5px;">
+                    <div class="col-md-3 text-right"><label>{{vm.vari[0].RTV}}</label></div>
+                    <div class="col-md-3">
+                        <input type="text" class="form-control" ng-model="vm.record.qtyRejected"/>
+                    </div>
+                    <div class="col-md-3">
+                        <input type="text" class="form-control" ng-model=""/>
+                    </div>
+                    <div class="col-md-3">
+                        <input type="text" class="form-control" ng-model=""/>
+                    </div>
+                </div>
+                <div class="row" style="margin-top:5px; margin-bottom:5px;">
+                    <div class="col-md-3 text-right"><label>{{vm.vari[0].NCR}}</label></div>
+                    <div class="col-md-3">
+                        <input type="text" class="form-control" ng-model="vm.record.qtyMrb"/>
+                    </div>
+                    <div class="col-md-3">
+                        <input type="text" class="form-control" ng-model=""/>
+                    </div>
+                    <div class="col-md-3">
+                        <input type="text" class="form-control" ng-model=""/>
+                    </div>
+                </div>
+                <div class="row" style="margin-top:5px; margin-bottom:5px;">
+                    <div class="col-md-3 text-right"><label>{{vm.vari[0].SCRAPPED}}</label></div>
+                    <div class="col-md-3">
+                        <input type="text" class="form-control" ng-model="vm.record.qtyScrap"/>
+                    </div>
+                    <div class="col-md-3">
+                        <input type="text" class="form-control" ng-model=""/>
+                    </div>
+                    <div class="col-md-3">
+                        <input type="text" class="form-control" ng-model=""/>
+                    </div>
+                </div>
+                <div class="row" style="margin-top:5px; margin-bottom:5px;">
+                    <div class="col-md-3 text-right"><label>{{vm.vari[0].DESTROYED_IN_TEST}}</label></div>
+                    <div class="col-md-3">
+                        <input type="text" class="form-control" ng-model="vm.record.qtyDestroyed"/>
+                    </div>
+                    <div class="col-md-3">
+                        <input type="text" class="form-control" ng-model=""/>
+                    </div>
+                    <div class="col-md-3">
+                        <input type="text" class="form-control" ng-model=""/>
+                    </div>
+                </div>
+                <div class="row" style="margin-top:5px; margin-bottom:5px;">
+                    <div class="col-md-3 text-right"><label>{{vm.vari[0].STOCKED}}</label></div>
+                    <div class="col-md-3">
+                        <input type="text" class="form-control" ng-model="vm.record.qtyStocked"/>
+                    </div>
+                </div>
+                
+                <div style="margin-top:5px; margin-bottom:5px;">
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <label>{{ vm.vari[0].INSPECTORS_REMARKS }}</label>
+                            <textarea id="" name="" maxlength="{{vm.element.maxlength}}" ng-model="vm.inspectorsRemarks" class="form-control" style="height:83px"  ng-disabled="vm.isReadOnly" ></textarea>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-12" style="height:24px;">
+                            <attachmentbar class="dropdown" settings="vm.inspectorsRemarksSettings" save-parent="vm.inspectorsRemarksSaveEvent(attachmentGrp)">
+                            </attachmentbar>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="row">
+                <div class="col-xs-12">
+                    <tipgrid gridcontainer="vm.RINonTraceableResultGridContainer" gridconfig="vm.RINonTraceableResultGridConfig"
+                        results="vm.domain.RINonTraceableResultData" stategenericname="vm.RINonTraceableResultGenericName"
+                        selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.RINonTraceableResultGridContainer]"
+                        lang="vm.vari[0]" securitygroups="vm.securityGroups" savestate="vm.saveGridConfigOkClick"
+                        deletestate="vm.onGridConfigDeleteClick" pagescope="vm">
+                    </tipgrid>
+                </div>
+            </div>
+            <div class="row" style="margin-top:5px; margin-bottom:5px;">
+                <div class="col-md-4 text-right"><label>{{vm.vari[0].DATE_INSPECTION_STARTED}}</label></div>
+                <div class="col-md-8">
+                    <input type="datetime-local" class="form-control" ng-model="vm.record.dateInsp"/>
+                </div>
+            </div>
+            <div class="row" style="margin-top:5px; margin-bottom:5px;">
+                <div class="col-md-4 text-right"><label>{{vm.vari[0].DATE_COMPLETED}}</label></div>
+                <div class="col-md-8">
+                    <input type="text" class="form-control" ng-model="vm.record.dateCompleted"/>
+                </div>
+            </div>
+            <div class="row" style="margin-top:5px; margin-bottom:5px;">
+                <div class="col-md-4 text-right"> <label>{{vm.vari[0].INSPECTED_BY}} </label></div>
+                <div class="col-md-8">
+                    <input type="text" class="form-control" ng-model="vm.record.inspBy"/>
+                </div>
+            </div>
+            <div class="row" style="margin-top:5px; margin-bottom:5px;">
+                <div class="col-md-4 text-right"> <label>{{vm.vari[0].COUNTRY_OF_ORIGIN}} </label></div>
+                <div class="col-md-2">
+                    <input type="text" class="form-control" ng-model="vm.record.country"/>
+                </div>
+                <div class="col-md-4 text-right"><label> {{vm.vari[0].COUNTRY_OF_MELT}} </label></div>
+                <div class="col-md-2">
+                    <input type="text" class="form-control" ng-model="vm.record.countryOfMelt"/>
+                </div>
+            </div>
+            <div class="row" style="margin-top:5px; margin-bottom:5px;">
+                <div class="col-md-4 text-right"><label> {{vm.vari[0].ADDITIONAL_CHANGES}} </label></div>
+                <div class="col-md-8">
+                    <input type="text" class="form-control" ng-model="vm.record.additionalChanges"/>
+                </div>
+            </div>
+        </div>
+    </div>
+<div class="row" style="margin-top:5px; margin-bottom:5px;">
+        <div class="col-md-4">
+            <button type="button" class="btn btn-primary" ng-click=""> {{vm.vari[0].STANDARD_REMARK}} </button>
+            <button type="button" class="btn btn-primary" ng-click=""> {{vm.vari[0].RI_NC_HISTORY}} </button>
+        </div>
+        <div class="col-md-4 text-center">
+            <button type="button" class="btn btn-primary" ng-click=""> {{vm.vari[0].AUDIT_TRAIL}} </button>
+            <button type="button" class="btn btn-primary" ng-click=""> {{vm.vari[0].PRINT_LABELS}} </button>
+            <button type="button" class="btn btn-primary" ng-click=""> {{vm.vari[0].GENERATE_NC}} </button>
+        </div>
+        <div class="col-md-4 text-center">
+            <button type="button" class="btn btn-primary" ng-click=""> {{vm.vari[0].INSPECTION_COMPLETE}} </button>
+            <button type="button" class="btn btn-primary" ng-click=""> {{vm.vari[0].ACCEPT_ALL_OPEN_COMPLETE}} </button>
+        </div>
+    </div>
+</div>

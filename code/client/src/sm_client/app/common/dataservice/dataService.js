@@ -1,4 +1,4 @@
-// LINT_TAG EDFDE881D13A0BF96EF7C489330588489C3BA4357B2E9471B052839E4D9B2203
+// LINT_TAG 54D2941A0FB6AB0D946DB70019F06D80919C08875753BB32A6B539C14AB2507
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1341,8 +1341,8 @@ class DataService {
         return this.doPut( 'audit/queryAuditList', params );
     }
 
-    getAuditTypeViewList () {
-        return this.doPut( 'audit/getViewableAuditTypeList' );
+    getAuditTypeViewList ( params ) {
+        return this.doPut( 'audit/getViewableAuditTypeList', params );
     }
 
     getAuditTypeList ( params ) {

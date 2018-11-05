@@ -1,4 +1,4 @@
-// LINT_TAG EB0BED01252686CA8B2C92574C562A7154079F05D72182C41AC4D0447F474BDE
+// LINT_TAG F2B188252807883EB6C773870097BFC6446FF096719D576523C342E1812C1210
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2894,6 +2894,35 @@ class AppController extends ComponentController {
                                         "url": "app.auditadministration.amprocessquery",
                                         "accessType":  "E"
                                     },
+                                ]
+                            },
+                            {
+                                "name": lang.GENERAL,
+                                "li": [
+                                    {
+                                        "isVisible": this.userCanViewPage('AMfrmAmAuditToCrit389'),
+                                        "name": lang.AUDIT_TYPE_TO_COMMON_RELATION,
+                                        "url": "app.auditadministration.amaudittypequery",
+                                        "accessType": this.userData.menuAccessMap["AMfrmAmAuditToCrit389"] ? this.userData.menuAccessMap["AMfrmAmAuditToCrit389"].accessType : "N"
+                                    },
+                                    {
+                                        "isVisible": this.userCanViewPage('AMfrmAmCommodityToCriteria389'),
+                                        "name": lang.AM_COMMODITY_TO_COMMON_CRITERIA,
+                                        "url": "app.auditadministration.amcommodityquery",
+                                        "accessType": this.userData.menuAccessMap["AMfrmAmCommodityToCriteria389"] ? this.userData.menuAccessMap["AMfrmAmCommodityToCriteria389"].accessType : "N"
+                                    },
+                                    {
+                                        "isVisible": this.userCanViewPage('AMfrmAmProcToCrit389'),
+                                        "name": lang.PROCESS_TO_COMMON_RELATION,
+                                        "url": "app.auditadministration.amprocessquery",
+                                        "accessType": this.userData.menuAccessMap["AMfrmAmProcToCrit389"] ? this.userData.menuAccessMap["AMfrmAmProcToCrit389"].accessType : "N"
+                                    },
+                                    {
+                                        "isVisible": this.userCanViewPage('AMfrmAmPgrpToCrit389'),
+                                        "name": lang.PART_GROUP_TO_COMMON_RELATION,
+                                        "url": "app.auditadministration.ampartgroupquery",
+                                        "accessType": this.userData.menuAccessMap["AMfrmAmPgrpToCrit389"] ? this.userData.menuAccessMap["AMfrmAmPgrpToCrit389"].accessType : "N"
+                                    }
                                 ]
                             }
                         ]

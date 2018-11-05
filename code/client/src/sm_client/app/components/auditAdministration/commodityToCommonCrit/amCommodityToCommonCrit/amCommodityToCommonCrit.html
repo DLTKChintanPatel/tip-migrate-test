@@ -1,13 +1,28 @@
 <div role="tabpanel" class="tab-pane active" id="tab_commodity_list">
     <div id="" class="white-bk">
-        <div class="row margin-btn-rows">
-            <div class="col-sm-3">
-                <!-- <input type="checkbox" ng-model="vm.queryInactiveCriterias" ng-change="vm.getActiveInactiveCriterias()"> <label> Inactive Criteria</label> -->
+        <div class="row ">
+            <div class="col-md-8 col-xs-12">
+                <button class="btn btn-md btn-sm btn-primary ng-binding" ng-disabled="isScreenReadOnly" ng-click="vm.openCommonCritQueryModal()">{{vm.vari[0].INSERT_MULTIPLE}}</button>
             </div>
-            <div class="col-sm-offset-6 col-sm-3">
-                <button type="button" class="btn btn-default" ng-click="vm.activateCommodityToCommonCritData()" ng-hide="!vm.queryInactiveCriterias" ng-disabled="vm.isScreenReadOnly">Activate</button>                    
-                <button type="button" class="btn btn-default" ng-click="vm.openCommonCritQueryModal()" ng-hide="vm.queryInactiveCriterias" ng-disabled="vm.isScreenReadOnly">Insert</button>
-                <button type="button" class="btn btn-primary"  ng-click="vm.deactivateCommodityToCommonCritData()" ng-disabled="vm.isScreenReadOnly" ng-hide="vm.queryInactiveCriterias">Delete</button>
+            <div class="col-md-4">
+                <div class="pull-right">
+                    <button class="btn" ng-attr-title="{{vm.vari[0].NEW}}" ng-disabled="(!vm.auditadministrationdomain.getCurrentAuditTypeCodeData() || vm.relationDataEdited == true || vm.domain.isScreenReadOnly)"
+                        ng-click="vm.addCommodityCommonCrit()">
+                        <i class="glyphicon glyphicon-plus noMargin"></i>
+                    </button>
+                    <button class="btn" ng-attr-title="{{vm.vari[0].DELETE}}" ng-disabled="(!vm.auditadministrationdomain.getCurrentAuditTypeCodeData() || vm.relationDataEdited == true  || vm.domain.isScreenReadOnly)"
+                        ng-click="vm.deactivateCommodityToCommonCritData()">
+                        <i class="glyphicon glyphicon-minus noMargin"></i>
+                    </button>
+                    <button class="btn" ng-attr-title="{{vm.vari[0].SAVE}}" ng-disabled="vm.relationDataEdited == false || vm.domain.isScreenReadOnly"
+                        ng-click="vm.saveCommodityToCommonCritData()">
+                        <i class="glyphicon glyphicon-ok noMargin"></i>
+                    </button>
+                    <button class="btn" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-disabled="vm.relationDataEdited == false || vm.domain.isScreenReadOnly"
+                        ng-click="vm.rowCancelChanges()">
+                        <i class="glyphicon glyphicon-remove noMargin"></i>
+                    </button>
+                </div>
             </div>
         </div>
         <div class="row margin-btn-rows">
