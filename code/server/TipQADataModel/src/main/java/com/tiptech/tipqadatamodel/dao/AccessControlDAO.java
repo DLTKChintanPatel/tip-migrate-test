@@ -1,4 +1,4 @@
-// LINT_TAG DD01CE8F8473F18B2C39F5B49C667F162813474F5E6DA577398B7DADE937C530
+// LINT_TAG 8E4F1DC07DE5D1DD0B5762533D8D0F1FA13A03D6484F2FAC149EC2310B960C1F
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcIdSupplierRel;
@@ -65,6 +65,7 @@ public class AccessControlDAO extends BaseDAO {
 
     @Autowired
     private DateUtils dateUtils;
+    
 
     private final class IS_DEFAULT {
         public static final String TRUE = "T";
@@ -796,6 +797,10 @@ public class AccessControlDAO extends BaseDAO {
             PropertyHelper.copyProperties(acIds, acIdsAudit, PropertyHelper.getNullPropertyNames(acIds));
             acIdsAudit.setAcIdsAuditPk(0);
             session.save(acIdsAudit);
+            
+            if(acIds.getRStatus().equals("I")){
+                this.deleteLoginIdApprGrpRelatedInfo(session, acIds.getLoginid());
+            }
 
             transaction.commit();
             session.close();
@@ -811,6 +816,14 @@ public class AccessControlDAO extends BaseDAO {
         }
 
         return isSuccess;
+    }
+    
+    private void deleteLoginIdApprGrpRelatedInfo(Session session, String loginId){
+        StringBuilder sql = new StringBuilder();
+        sql.append(" DELETE FROM G_APPR_GROUPS_TO_LOGIN_REL WHERE LOGINID = :loginId");
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameter("loginId", loginId);
+        query.executeUpdate();
     }
 
     public void saveLoginIdWithSecurityGroups(AcIds acIds, List<AcIdSecgrpRel> securityGroups) throws Exception {
