@@ -1,4 +1,4 @@
-// LINT_TAG ACB1B1FA1D3664E5D204CB04B67CB0B1A1974571B37418E2736C47FE6464A946
+// LINT_TAG 80430F08EF1E1E18CB9061FE2610ECB16DE263936AFD8915B9F034432BDEF30B
 'use strict';
 import $log from 'hlog';
 import { openAlternatePartFindForm } from '../../common/alternatePartFindForm/alternatePartFindForm.controller';
@@ -3132,7 +3132,7 @@ class NcIdentificationController extends NonconformanceController {
         gridConfig.editing = {
             "mode": 'cell'
         };
-        gridConfig.height = 400;
+        gridConfig.height = 350;
         gridConfig.bindingOptions = {
             "dataSource": 'vm.results',
             'editing.allowUpdating': 'vm.gridcanedit',
