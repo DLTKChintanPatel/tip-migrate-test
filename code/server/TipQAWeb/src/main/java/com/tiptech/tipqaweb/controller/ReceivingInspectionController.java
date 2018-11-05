@@ -1,4 +1,4 @@
-// LINT_TAG 854FE78E91897540A96976363D8FC9D0867C18672036F084930F631F57EFB76E
+// LINT_TAG ABD4619FE6AE5A00C4C8473826CBF3439A734D39BFC58E9F4F3441FFD96DE025
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
@@ -11,6 +11,7 @@ import org.springframework.web.bind.annotation.RestController;
 import com.tiptech.tipqaservices.dto.RIListResponseDTO;
 import com.tiptech.tipqaservices.dto.RINonTraceableResultsResponseDTO;
 import com.tiptech.tipqaservices.dto.RITraceableResultsResponseDTO;
+import com.tiptech.tipqaservices.dto.SiIdentificationRequestDTO;
 import com.tiptech.tipqaservices.service.ReceivingInspectionService;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -24,7 +25,7 @@ public class ReceivingInspectionController {
     @Autowired
     private ReceivingInspectionService receivingInspectionService;
     
-    @RequestMapping(value = "/Ri/queryRIList", method = RequestMethod.PUT)
+    @RequestMapping(value = "ri/queryRIList", method = RequestMethod.PUT)
     public RIListResponseDTO queryRiList(@RequestBody QueryRequestDTO req) {
         RIListResponseDTO response = null;
         try {
@@ -39,14 +40,14 @@ public class ReceivingInspectionController {
         return response;
     }
     
-    @RequestMapping(value = "/Ri/queryRiIdentificationRecord", method = RequestMethod.PUT)
-    public RIIdentificationRecordDTO queryRiIdentificationRecord(@RequestBody QueryRequestDTO req) { // QueryRequestDTO should be replaced with original request dto !!!
+    @RequestMapping(value = "ri/getRiIdentRecord", method = RequestMethod.PUT)
+    public RIIdentificationRecordDTO getRiIdentificationRecord(@RequestBody SiIdentificationRequestDTO req) {
         RIIdentificationRecordDTO response = null;
         try {
             if (true || (req != null && req.validate())) {
-                response = null;
+                response = receivingInspectionService.getRiIdentificationRecord(req);
             }
-        } catch (Exception e) {
+        } catch (Throwable e) {
             response = new RIIdentificationRecordDTO();
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());

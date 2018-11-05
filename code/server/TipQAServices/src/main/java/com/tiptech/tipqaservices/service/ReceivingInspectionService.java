@@ -1,4 +1,4 @@
-// LINT_TAG 84B5910C8B18C3300BD1B0B0B2CF483231D1CC7F15B8E41C4EED9FAD9D7C312C
+// LINT_TAG DF2B01BBB60609E076D93705ECEBC4C5A0C37F0DC7C49E81FC675521018B6DC4
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.ReceivingDAO;
@@ -10,8 +10,10 @@ import com.tiptech.tipqadatamodel.dto.PoClauseDetailResponseDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.QuerySpecificDTO;
+import com.tiptech.tipqadatamodel.dto.RIIdentificationRecordDTO;
 import com.tiptech.tipqadatamodel.dto.ReceivingInspectionDTO;
 import com.tiptech.tipqadatamodel.dto.ReceivingInspectionRecordDTO;
+import com.tiptech.tipqadatamodel.dto.RiAuxIdentInfoDTO;
 import com.tiptech.tipqadatamodel.enums.RecordStatus;
 import com.tiptech.tipqadatamodel.util.ProjectAccess;
 import com.tiptech.tipqadatamodel.util.StringHelper;
@@ -19,6 +21,7 @@ import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.MemoResponseDTO;
 import com.tiptech.tipqaservices.dto.RIListResponseDTO;
 import com.tiptech.tipqaservices.dto.ReceivingInspectionRequestDTO;
+import com.tiptech.tipqaservices.dto.SiIdentificationRequestDTO;
 import static com.tiptech.tipqaservices.util.DebugUtility.objToString;
 import java.util.ArrayList;
 import java.util.List;
@@ -257,6 +260,28 @@ public class ReceivingInspectionService {
 
         response.setRiRecords(reslist);
 
+        return response;
+    }
+    
+    public RIIdentificationRecordDTO getRiIdentificationRecord(SiIdentificationRequestDTO req) {
+        RIIdentificationRecordDTO response = new RIIdentificationRecordDTO();
+        
+        List<String> buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        
+        RiRecord riRecord = receivingDAO.getRiRecord(req.getBusinessUnit(), req.getRisn(), null);
+        
+        RiAuxIdentInfoDTO aux = receivingDAO.getRiRecordAuxInfo(buList, req.getRisn());
+        
+        response.setRiRecord(riRecord);
+        
+        response.setContractHeader(aux.getContractHeader());
+        response.setContractLineItem(aux.getContractLineItem());
+        response.setPartDesc(aux.getPartDesc());
+        response.setPartCriticalityDesc(aux.getPartCriticalityDesc());
+        response.setPartIsOnHold(aux.getPartIsOnHold());
+        response.setPriorityRating(aux.getPriorityRating());
+        response.setVname(aux.getVname());
+                
         return response;
     }
 
