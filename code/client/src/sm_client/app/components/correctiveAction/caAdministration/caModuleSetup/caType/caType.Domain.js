@@ -1,4 +1,4 @@
-// LINT_TAG BA5CD3DDD51007EA575B47844DC7DD98920A606748EA2C2627A5EA5979732559
+// LINT_TAG EED3A0DEA1A8DD00486BC47E5488B911EC1E6A759D67DD622DE225718DBC1677
 'use strict';
 import $log from 'hlog';
 
@@ -15,8 +15,11 @@ class CaTypeDomain {
         this.saveDataDisable = true;
         this.currentRecordIndex = 0;
         this.currentSelectedRecord = {};
+        this.caTypeGridOriginalData = [];
         this.caTypeGridData = [];
         this.caTypeGridResults = [];
+        this.caTypeFilterValue = "";
+        this.mapSource = {};
     }
 
     dumpToLog () {

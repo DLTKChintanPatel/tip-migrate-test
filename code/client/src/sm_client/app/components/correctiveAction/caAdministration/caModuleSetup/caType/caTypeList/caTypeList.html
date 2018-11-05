@@ -1,6 +1,14 @@
 <div class="white-bk" style="padding:20px">
     <div class="row">
-        <div class='col-xs-12'>
+        <div class="col-sm-2 text-right">
+            <label>CA Type Filter</label>
+        </div>
+        <div class="col-sm-2">
+            <input type="text" class="form-control" ng-keyup="vm.caTypeFilter()" ng-model="vm.domain.caTypeFilterValue" capitalize="true">
+        </div>
+    </div>
+    <div class="row">
+        <div class='col-sm-12'>
             <tipgrid 
                 gridcontainer="vm.caTypeListGridContainer"
                 gridconfig="vm.caTypeListCurrentGridConfig"

@@ -1,4 +1,4 @@
-// LINT_TAG 2327A4E2ACDA711AF9CAD697E031E5000CB3784A655452E6962486B884AE2E4D
+// LINT_TAG 5EB03BFCDC0E1E262E87E585D0DEEF0CA258893FB2F43A6B1FEAC1EEFD931145
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../../components.controller';
@@ -65,6 +65,13 @@ class CaTypeController extends ComponentController {
     recordIsEdited() {
         this.domain.recordEdited = true;
         this.domain.saveDataDisable = false;
+    }
+
+    createMapSource() {
+        this.domain.mapSource = new DevExpress.data.DataSource({
+            store: this.domain.caTypeGridData.slice(),
+            paginate: false
+        });
     }
 }
 

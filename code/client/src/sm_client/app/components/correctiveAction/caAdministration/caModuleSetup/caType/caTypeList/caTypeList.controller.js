@@ -1,4 +1,4 @@
-// LINT_TAG A3E2731AAF5CF4BF4144083164BFEB7B8A1035676975199C1AAC4F8C9569AFC9
+// LINT_TAG 9C3084A184660C52C61C2BE01C642AF92B21A3E4C4E47BAB57434F11DE965C56
 'use strict';
 import $log from 'hlog';
 import CaTypeController from '../caType.controller'
@@ -17,7 +17,7 @@ class CaTypeListController extends CaTypeController {
         this.location = $location;
         this.$state = $state;
         this.caTypeListService = caTypeListService;
-        this.parentScope = $scope.$parent.$parent.vm;
+        this.parentScope = $scope.$parent.$parent;
         this.caTypeService = caTypeService;
         this.caTypeListGridContainer = this.enums.CA_TYPE_LIST_GRID_CONTAINER;
         this.caTypeListGenericName = this.enums.CA_TYPE_LIST_GRID_GENERIC_NAME;
@@ -31,16 +31,9 @@ class CaTypeListController extends CaTypeController {
         this.loadData();
     }
 
-    createMapSource() {
-        this.mapSource = new DevExpress.data.DataSource({
-            store: this.domain.caTypeGridData.slice(),
-            paginate: false
-        });
-    }
-
     loadData() {
         this.caTypeListCurrentGridConfig = this.getCaTypeListCurrentGridConfig(this);
-        if (!this.domain.caTypeGridData || this.domain.caTypeGridData.length < 1) {
+        if (!this.domain.caTypeGridOriginalData || this.domain.caTypeGridOriginalData.length < 1) {
             let params = {
                 businessUnit: this.userData.businessUnit
             }
@@ -54,14 +47,16 @@ class CaTypeListController extends CaTypeController {
                             row.revDateText = this.dateToFrmtDateDetailed(row.revDate);
                             return row;
                         });
-                        this.domain.caTypeGridData = dateModifiedData;
-                        this.createMapSource();
+                        this.domain.caTypeGridOriginalData = dateModifiedData;
                     } else {
                         this.domain.caTypeGridData = [];
                     }
+                    this.caTypeFilter();
                     this.domain.firstLoad = true;
                 }
             });
+        } else {
+            this.caTypeFilter();
         }
         
     }
@@ -103,20 +98,23 @@ class CaTypeListController extends CaTypeController {
                     this.changeSelectedRow();
                 }
 
-                self.mapSource.filter(filter ? filter : null);
-                self.mapSource.sort(sortOptions ? sortOptions : null);
+                self.domain.mapSource.filter(filter ? filter : null);
+                self.domain.mapSource.sort(sortOptions ? sortOptions : null);
 
-                self.domain.caTypeGridResults = self.mapSource.store()._array;
+                self.domain.caTypeGridResults = self.domain.mapSource.store()._array;
 
                 if (filter || sortOptions) {
-                    self.mapSource.load()
+                    self.domain.mapSource.load()
                         .done(function (items) {
                             $log.info('My filtered datasource', items);
                             self.domain.caTypeGridResults = items;
                             if (!self.domain.firstLoad) {
-                                self.domain.currentRecordIndex = 0;
-                                self.setRecord(self.domain.caTypeGridResults[self.domain.currentRecordIndex]);
-                                self.changeSelectedRow();
+                                let newCurrentRecordIndex = items.indexOf(self.domain.currentSelectedRecord);
+                                if(newCurrentRecordIndex === -1) {
+                                    self.domain.currentRecordIndex = 0;
+                                    self.setRecord(self.domain.caTypeGridResults[self.domain.currentRecordIndex]);
+                                    self.changeSelectedRow();
+                                }
                             } else {
                                 self.domain.firstLoad = false;
                             }
@@ -145,6 +143,17 @@ class CaTypeListController extends CaTypeController {
     changeSelectedRow() {
         let dataGrid = getGridInstance(this.caTypeListGridContainer);
         dataGrid.selectRows(this.domain.currentSelectedRecord, false);
+    }
+
+    caTypeFilter() {
+        let previousLength = this.domain.caTypeGridData.length;
+        this.domain.caTypeGridData = this.domain.caTypeGridOriginalData.filter(item => item.type.startsWith(this.domain.caTypeFilterValue));
+        if(previousLength != this.domain.caTypeGridData.length) {
+            let dataGrid = getGridInstance(this.caTypeListGridContainer);
+            dataGrid.clearSelection();
+            this.domain.currentSelectedRecord = {};
+        }
+        this.createMapSource();
     }
 }
 

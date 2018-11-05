@@ -1,9 +1,13 @@
-// LINT_TAG E0E8BAF9EF9129A0820ACE483BE83CAF1E62A1061F608863ADB9353BC9C5459E
+// LINT_TAG 98E12DF667EEC19CBF63F7FC26C5A6E6EB95802A9BAADCC381C827D123F40D9
 'use strict';
 
 class CaTypeService {
     constructor(dataService) {
         this.dataService = dataService;
+    }
+
+    deleteCaTypeRecord(params) {
+        return this.dataService.deleteCaTypeRecord(params).then(result => result.data);
     }
 
     static factory(dataService) {
