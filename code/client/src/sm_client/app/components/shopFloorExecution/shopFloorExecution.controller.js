@@ -1,4 +1,4 @@
-// LINT_TAG B1C9C846BDCE481E7880F06C61739C43E97D05B4E18279167F052D426572BA93
+// LINT_TAG 4BCC6EFEE789004DC5A11CB2D524FBE7192C4FE0EC8A17C54905BEC34E4766FF
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -3261,11 +3261,11 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     getTcLowerLevelListForMassDataEntry () {
+        let self = this;
         let deferred = this.$q.defer();
         let params = {
             "businessUnit": this.userData.businessUnit,
             "workOrder":    this.domain.selectedWorkOrderData.workOrder,
-            "stepOrder":  this.showCurrentOperationSelected ? this.domain.currentOperationInfo.woOperationStepRecord.stepOrder : null
         };
         this.tcDetailService.filterTraceableConfiguration( params ).then( data => {
             $log.info( "getTcLowerLevelList: ", data );
@@ -3279,7 +3279,9 @@ class ShopFloorExecutionController extends ComponentController {
                 this.mapSource = {};
                 this.newData = {} ;
                 this.tcDetailService.updateTcDetailData( data.itemList, this );
-                this.tcLowerLevelGridConfig = this.getLowerLevelGridConfig( !this.recordIsViewOnly, this.isSerialized );
+                setTimeout(function () {
+                    self.filterChange(self);
+                }, 300)
                 return deferred.resolve( [] );
             }
         } );
@@ -3425,7 +3427,8 @@ class ShopFloorExecutionController extends ComponentController {
 
     toggleShowCurrentOperation () {
         this.showCurrentOperationSelected = !this.showCurrentOperationSelected;
-        this.getTcLowerLevelListForMassDataEntry();
+        // this.getTcLowerLevelListForMassDataEntry();
+        this.filterChange(this);
     }
 
     openZoomMemoForm ( element ) {
@@ -3495,6 +3498,41 @@ class ShopFloorExecutionController extends ComponentController {
                     this.loadWoOperationsList( this.domain.selectedWorkOrderData, this );
                 } );
             }
+        }
+    }
+
+    filterChange ( self ) {
+        if ( !self ) {
+            self = this;
+        }
+
+        let opFilter = null;
+        let comboFilter = null;
+
+        if ( self.showCurrentOperationSelected ) {
+            if ( self.domain.currentOperationInfo.woOperationStepRecord ) {
+                let currentOp = self.domain.currentOperationInfo.woOperationStepRecord;
+                opFilter = [
+                    // [ "stepOrder", "=", null ],
+                    // "or",
+                    // [
+                        [ "stepOrder", "=", currentOp.stepOrder ]
+                    // ]
+                ];
+            }
+        }
+
+        if ( opFilter ) {
+            comboFilter = [];
+            if ( opFilter ) {
+                comboFilter.push( opFilter );
+            }
+        }
+        let dataGrid = getGridInstance( self.tcLowerLevelGridContainer );
+        if ( dataGrid && comboFilter ) {
+            dataGrid.filter( comboFilter );
+        } else if ( dataGrid && !comboFilter ) {
+            dataGrid.clearFilter();
         }
     }
 }
