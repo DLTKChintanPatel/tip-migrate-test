@@ -1,4 +1,4 @@
-// LINT_TAG F05B95BE63D6DF5A1F61D06F733D377841EAF05B956077FF6C571A00E2149F04
+// LINT_TAG B2094BBEB656AA3EBE76E6D597712E6F109F4C8CE2AEF8601AB0A59926B9DAF0
 
 'use strict';
 import angular from 'angular';
@@ -20,7 +20,7 @@ import amAuditTypeQuery from './auditTypeToCommonCrit/amAuditTypeQuery/amAuditTy
 import amAuditTypeList from './auditTypeToCommonCrit/amAuditTypeList/amAuditTypeList';
 import amAuditTypeToCommonCrit from './auditTypeToCommonCrit/amAuditTypeToCommonCrit/amAuditTypeToCommonCrit';
 import amPartGroupQuery from './partGroupToCommonCrit/amPartGroupQuery/amPartGroupQuery';
-// import amPartGroupList from './partGroupToCommonCrit/amPartGroupList/amPartGroupList';
+import amPartGroupList from './partGroupToCommonCrit/amPartGroupList/amPartGroupList';
 import amToCaRelationReport from './amToCaRelationReport/amToCaRelationReport';
 import auditCompletionReport from './auditCompletionReport/auditCompletionReport';
 import 'angular-ui-sortable';
@@ -40,7 +40,7 @@ let auditadministration = angular.module('app.auditadministration', [
         amToCaRelationReport.name,
         auditCompletionReport.name,
         amPartGroupQuery.name,
-        // amPartGroupList.name
+        amPartGroupList.name
 ])
     .config(($stateProvider, $urlRouterProvider) => {
         $urlRouterProvider.otherwise('/');
