@@ -1,3 +1,4 @@
+// LINT_TAG E94443348640EE25A63820630C7269800550FB944634A02E513D435D974E9CBE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,7 +7,6 @@
 
 package com.tiptech.tipqaservices.service;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
 import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
 import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
@@ -25,8 +25,8 @@ import java.util.Arrays;
 import java.util.Enumeration;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Properties;
-import javax.servlet.ServletContext;
 import net.sf.jasperreports.engine.JRException;
 import net.sf.jasperreports.engine.JasperExportManager;
 import net.sf.jasperreports.engine.JasperPrint;
@@ -86,7 +86,7 @@ public class ReportService {
         return success;
     }
     
-    public void createLableValuePairForReport(ArrayList<LabelValuePairDTO> objectToFill, Object objectToPrint, HashMap<String,String> lablesToPrint, String screenPrefix) throws IllegalArgumentException, IllegalAccessException{
+    public void createLableValuePairForReport(List<LabelValuePairDTO> objectToFill, Object objectToPrint, Map<String,String> lablesToPrint, String screenPrefix) throws IllegalArgumentException, IllegalAccessException{
         Object fieldValueObject;
         List<Field> allFields = getAllFields(new ArrayList(), objectToPrint.getClass());
         for (Field field : allFields){
@@ -111,7 +111,7 @@ public class ReportService {
         return fields;
     }
     
-     public HashMap<String, String> getLabelsForReport(String filePath) throws FileNotFoundException, IOException{ 
+     public Map<String, String> getLabelsForReport(String filePath) throws FileNotFoundException, IOException{ 
         File file = new File(filePath);
         Properties properties;
         FileInputStream fileInput = new FileInputStream(file);

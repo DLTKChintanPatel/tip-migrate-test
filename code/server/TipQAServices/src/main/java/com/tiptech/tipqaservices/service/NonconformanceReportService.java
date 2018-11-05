@@ -1,4 +1,4 @@
-// LINT_TAG AE47E7E12F7FC05E7019271188C43A5B8E3D07686DF2DE1BB400958F2750AD88
+// LINT_TAG 7871FD8D6A1AD40E6807474E75C3B6022B058BC7835E7E875F8817FD17637F84
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -37,13 +37,11 @@ import java.io.ByteArrayInputStream;
 import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
-import java.math.BigDecimal;
 import java.sql.SQLException;
 import java.text.DateFormat;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Calendar;
-import java.util.Collections;
 import java.util.Date;
 import java.util.GregorianCalendar;
 import java.util.HashMap;
@@ -102,7 +100,7 @@ public class NonconformanceReportService {
         Nonconform ncRecord = nonconformanceDAO.getNonconformance(request.getNcsn(), request.getBusinessUnit());
         String webAppContextPath = context.getRealPath("");
         String fileForLabels = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"ncProcessReport" + File.separator + "ncProcessReport.properties";
-        HashMap<String,String> reportLabels = reportService.getLabelsForReport(fileForLabels);
+        Map<String,String> reportLabels = reportService.getLabelsForReport(fileForLabels);
         
         //NC Report Header Data
         ArrayList<LabelValuePairDTO> headerContents = new ArrayList<>();
@@ -192,7 +190,7 @@ public class NonconformanceReportService {
         return response;
     }
     
-    private void fillHeaderContents(ArrayList<LabelValuePairDTO> headerContents, Nonconform ncRecord, HashMap<String,String> reportLabels) {//NOPMD
+    private void fillHeaderContents(ArrayList<LabelValuePairDTO> headerContents, Nonconform ncRecord, Map<String,String> reportLabels) {//NOPMD
         //Manually add the pairs
         if(!isNullorEmpty(ncRecord.getNcnumber())){
             headerContents.add(new LabelValuePairDTO(reportLabels.get("identification.ncNumber"), ncRecord.getNcnumber()));
@@ -217,7 +215,7 @@ public class NonconformanceReportService {
         }        
     }
     
-    private void fillIdentificationData(ArrayList<LabelValuePairDTO> identificationData, Nonconform ncRecord, HashMap<String,String> reportLabels) throws IllegalArgumentException, IllegalAccessException {//NOPMD
+    private void fillIdentificationData(ArrayList<LabelValuePairDTO> identificationData, Nonconform ncRecord, Map<String,String> reportLabels) throws IllegalArgumentException, IllegalAccessException {//NOPMD
         reportService.createLableValuePairForReport(identificationData, ncRecord, reportLabels, "identification");
     }
 
@@ -226,7 +224,7 @@ public class NonconformanceReportService {
         return response;
     }
     
-    private void fillCreatePreDispData(ArrayList<NcCreatePreDispReportDTO> createPreDispData, Nonconform ncRecord, HashMap<String,String> reportLabels) throws IllegalArgumentException, IllegalAccessException, SQLException {//NOPMD
+    private void fillCreatePreDispData(ArrayList<NcCreatePreDispReportDTO> createPreDispData, Nonconform ncRecord, Map<String,String> reportLabels) throws IllegalArgumentException, IllegalAccessException, SQLException {//NOPMD
         List<Ncline> nclines = nonconformanceDAO.getNclines(ncRecord.getNcsn(), ncRecord.getBusinessUnit());
         for(Ncline ncLine : nclines){
             NcCreatePreDispReportDTO letter = new NcCreatePreDispReportDTO();
@@ -255,7 +253,7 @@ public class NonconformanceReportService {
         }
     }
     
-     private void fillNcCauseCa(ArrayList<NcCreatePreDispReportDTO> createPreDispData, Nonconform ncRecord, HashMap<String,String> reportLabels) throws IllegalArgumentException, IllegalAccessException, SQLException {//NOPMD
+     private void fillNcCauseCa(ArrayList<NcCreatePreDispReportDTO> createPreDispData, Nonconform ncRecord, Map<String,String> reportLabels) throws IllegalArgumentException, IllegalAccessException, SQLException {//NOPMD
          List<NclineC> nclinesCaCo = nonconformanceDAO.getNclinesCaCo(ncRecord.getNcsn(), ncRecord.getBusinessUnit());
          for(NclineC ncLineC : nclinesCaCo){
             NcCreatePreDispReportDTO letter = new NcCreatePreDispReportDTO();
@@ -283,7 +281,7 @@ public class NonconformanceReportService {
        }
      }
      
-     private void fillDispositionData(ArrayList<NcCreatePreDispReportDTO> dispositionData, Nonconform ncRecord, HashMap<String,String> reportLabels) throws IllegalArgumentException, IllegalAccessException, SQLException {//NOPMD
+     private void fillDispositionData(ArrayList<NcCreatePreDispReportDTO> dispositionData, Nonconform ncRecord, Map<String,String> reportLabels) throws IllegalArgumentException, IllegalAccessException, SQLException {//NOPMD
          List<NclineD> nclinesD = nonconformanceDAO.getNclinesD(ncRecord.getNcsn(), ncRecord.getBusinessUnit());
          for(NclineD ncLineD : nclinesD){
             NcCreatePreDispReportDTO letter = new NcCreatePreDispReportDTO();
@@ -312,7 +310,7 @@ public class NonconformanceReportService {
         }
     }
      
-    private void fillNcClosureData(ArrayList<NcCreatePreDispReportDTO> closureData, Nonconform ncRecord, HashMap<String,String> reportLabels) throws IllegalArgumentException, IllegalAccessException, SQLException {//NOPMD
+    private void fillNcClosureData(ArrayList<NcCreatePreDispReportDTO> closureData, Nonconform ncRecord, Map<String,String> reportLabels) throws IllegalArgumentException, IllegalAccessException, SQLException {//NOPMD
         List<NclineCls> nclinesCls = nonconformanceDAO.getNclinesCls(ncRecord.getNcsn(), ncRecord.getBusinessUnit());
          for(NclineCls nclineCls : nclinesCls){
             NcCreatePreDispReportDTO letter = new NcCreatePreDispReportDTO();
@@ -529,7 +527,7 @@ public class NonconformanceReportService {
     
     public ReportResponseDTO fillParetoCount(String compiledReportFilePath, NcParetoRequestDTO request) throws IOException, JRException, IllegalArgumentException, IllegalAccessException, SQLException {
         //get map of joins and column headers
-        HashMap<String,String> groupMap = setNcParetoGroupBy(request.getGroupBy());
+        Map<String,String> groupMap = setNcParetoGroupBy(request.getGroupBy());
         //set date
         DateFormat df = new SimpleDateFormat("MM/dd/yyyy");
         String dateTo = df.format(request.getDateCreatedTo());
@@ -574,7 +572,7 @@ public class NonconformanceReportService {
     
     public ReportResponseDTO fillParetoNcCount(String compiledReportFilePath, NcParetoRequestDTO request) throws IOException, JRException, IllegalArgumentException, IllegalAccessException, SQLException {        
         //get map of joins and column headers
-        HashMap<String,String> groupMap = setNcParetoGroupBy(request.getGroupBy());
+        Map<String,String> groupMap = setNcParetoGroupBy(request.getGroupBy());
         //set date
         DateFormat df = new SimpleDateFormat("MM/dd/yyyy");
         String dateTo = df.format(request.getDateCreatedTo());
@@ -608,7 +606,7 @@ public class NonconformanceReportService {
         return response;
     }
 
-    private void fillNcPareto(List<NcParetoDTO> ncParetoGroupDataSource, NcParetoRequestDTO req, HashMap<String,String> groupMap) {        
+    private void fillNcPareto(List<NcParetoDTO> ncParetoGroupDataSource, NcParetoRequestDTO req, Map<String,String> groupMap) {        
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         List<NcParetoDTO> groupedList = nonconformanceDAO.ncParetoGroupList(req, groupMap.get("groupTable"), groupMap.get("groupDesc"), groupMap.get("joinNc") , groupMap.get("joinGroup"), businessUnits);
         for(NcParetoDTO listItem : groupedList){
@@ -634,8 +632,8 @@ public class NonconformanceReportService {
         return response;
     }
     
-    private HashMap<String,String> setNcParetoGroupBy(String groupBy){
-        HashMap<String,String> map = new HashMap<>();
+    private Map<String,String> setNcParetoGroupBy(String groupBy){
+        Map<String,String> map = new HashMap<>();
         switch(groupBy){
             case "partNumber":
                 map.put("joinNc", "nc.NC_PN");//nc column that is being used for join
