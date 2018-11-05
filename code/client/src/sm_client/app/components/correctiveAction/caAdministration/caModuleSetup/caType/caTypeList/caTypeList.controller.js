@@ -1,4 +1,4 @@
-// LINT_TAG 9C3084A184660C52C61C2BE01C642AF92B21A3E4C4E47BAB57434F11DE965C56
+// LINT_TAG 38D43C0CC0675A9F4B8E8FC711FFDD36E358D0E46CBDBE5BC528BF84DF2DF065
 'use strict';
 import $log from 'hlog';
 import CaTypeController from '../caType.controller'
@@ -44,7 +44,8 @@ class CaTypeListController extends CaTypeController {
                 } else {
                     if(data.caTypeList) {
                         let dateModifiedData = data.caTypeList.map(row => {
-                            row.revDateText = this.dateToFrmtDateDetailed(row.revDate);
+                            this.convertDataForUi(row);
+                            
                             return row;
                         });
                         this.domain.caTypeGridOriginalData = dateModifiedData;
@@ -128,8 +129,7 @@ class CaTypeListController extends CaTypeController {
         };
         gridConfig.onRowClick = (e) => {
             if (gridDoubleClick(e)) {
-                alert(JSON.stringify(e));
-                //this.$state.go('app.catype.');
+                this.$state.go('app.catype.activation');
             } else {
                 this.domain.currentSelectedRecord = e.data
                 this.domain.currentRecordIndex = this.domain.caTypeGridResults.indexOf(e.data);

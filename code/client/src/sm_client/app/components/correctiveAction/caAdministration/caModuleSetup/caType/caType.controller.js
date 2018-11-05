@@ -1,4 +1,4 @@
-// LINT_TAG 5EB03BFCDC0E1E262E87E585D0DEEF0CA258893FB2F43A6B1FEAC1EEFD931145
+// LINT_TAG 264C8D6D348CE718A0E328A00F60A01BD8B231F4A3D85111C8513B91DF9517BC
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../../components.controller';
@@ -72,6 +72,31 @@ class CaTypeController extends ComponentController {
             store: this.domain.caTypeGridData.slice(),
             paginate: false
         });
+    }
+
+    convertDataForUi(item) {
+        item.revDateText = this.dateToFrmtDateDetailed(item.revDate);
+        item.autoAssignAuthorWaValue = item.autoAssignAuthorWa == 'T' ? true : false;
+        item.autoAssignAuthorWflValue = item.autoAssignAuthorWfl == 'T' ? true : false;
+        item.autoAssignAuthorWclValue = item.autoAssignAuthorWcl == 'T' ? true : false;
+        item.activateFirstPassValue = item.activateFirstPass == 'T' ? true : false;
+        item.activateHumanFactorValue = item.activateHumanFactor == 'T' ? true : false;
+        item.emergencyResponseValue = item.emergencyResponse == 'T' ? true : false;
+        item.containmentValue = item.containment == 'T' ? true : false;
+        item.useRiskAssessmentValue = item.useRiskAssessment == 'T' ? true : false;
+        item.effectivenessValue = item.effectiveness == 'T' ? true : false;
+        item.mustEnterContainmentTextValue = item.mustEnterContainmentText == 'T' ? true : false;
+        item.mustEnterEffectivenessTextValue = item.mustEnterEffectivenessText == 'T' ? true : false;
+        item.calcRespWWrkdayValue = item.calcRespWWrkday == 'T' ? true : false;
+        item.calcWflDueWithDefFlwDaysValue = item.calcWflDueWithDefFlwDays == 'T' ? true : false;
+        item.disableTaskPlanValue = item.disableTaskPlan == 'T' ? true : false;
+        item.activateTaskPlanningDisValue = item.activateTaskPlanningDis == 'T' ? true : false;
+        item.mustCompleteAssignToValue = item.mustCompleteAssignTo == 'T' ? true : false;
+        item.restrictTaskCompletionValue = item.restrictTaskCompletion == 'T' ? true : false;
+        item.consolidateTaskPlanValue = item.consolidateTaskPlan == 'T' ? true : false;
+        item.allowTypeEditTaskPlanReqValue = item.allowTypeEditTaskPlanReq == 'T' ? true : false;
+        item.editTaskPlanDateCompleteValue = item.editTaskPlanDateComplete == 'T' ? true : false;
+        item.activateParallelEmailsValue = item.activateParallelEmails == 'T' ? true : false;
     }
 }
 

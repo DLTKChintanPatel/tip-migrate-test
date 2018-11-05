@@ -1,4 +1,4 @@
-// LINT_TAG A0A4A0995B8F104651EA4CDE981C6B6BBB7FBD35D1A55E050762CBA846623B4C
+// LINT_TAG EA6A34CDF64F76C9CA1A1AAA52D755FBF5B4302E87393B269E45538A23BB5CC8
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -12,12 +12,14 @@ import caTypeComponent from './caType.component';
 import caTypeService from './caType.svc';
 import caTypeDomain from './caType.domain';
 import caTypeList from './caTypeList/caTypeList';
+import activation from './activation/activation';
 import messageDialogBox from '../../../../messageDialogBox/messageDialogBox';
 
 let caType = angular.module('app.caType', [
         'ui.router',
         'ui.bootstrap',
         caTypeList.name,
+        activation.name,
         messageDialogBox.name
     ])
     .config(($stateProvider, $urlRouterProvider)=>{
