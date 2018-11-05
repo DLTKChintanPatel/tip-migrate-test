@@ -1,4 +1,4 @@
-// LINT_TAG DB59F6E03039A6D9750BD26C83218790A399803F10C5D4D71EDDE0C39CB24478
+// LINT_TAG 536BDB5B0D01CC53418EF93BE13246324AE5BA73DC5CB3042158E59E57871C61
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,6 +6,7 @@
  */
 package com.tiptech.tipqaweb.controller;
 
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.CAApprovalCommentsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CAApprovalCommentsResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CaCreateOrUpdateRequestDTO;
@@ -53,6 +54,12 @@ import com.tiptech.tipqaservices.dto.CaTypesForAmRequestDTO;
 import com.tiptech.tipqaservices.dto.CorrectiveActionCleanupRequestDTO;
 import com.tiptech.tipqaservices.dto.CreateLinkedCAFromAMRequestDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
+import com.tiptech.tipqaservices.dto.CaActionHistoryListResponseDTO;
+import com.tiptech.tipqaservices.dto.CaProcessReportListResponseDTO;
+import com.tiptech.tipqaservices.dto.CaProcessReportRequestDTO;
+import com.tiptech.tipqaservices.dto.CaProcessReportUpdateSaveRequestDTO;
+import com.tiptech.tipqaservices.dto.CaProcessReportUpdateSaveResponseDTO;
+import com.tiptech.tipqaservices.dto.CaRequestDTO;
 import com.tiptech.tipqaservices.dto.ReassignCaRequestDTO;
 import com.tiptech.tipqaservices.dto.ReassignCaResponseDTO;
 import com.tiptech.tipqaservices.dto.RecordLockingRequestDTO;
@@ -705,6 +712,70 @@ public class CorrectiveActionController {
             response = new CaLinkedDocumentInsertResponseDTO();
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "ca/getCaActionHistoryList", method = RequestMethod.PUT)
+    public @ResponseBody CaActionHistoryListResponseDTO getCaActionHistoryList(@RequestBody CaRequestDTO aRequest) {
+        CaActionHistoryListResponseDTO response = null;
+        try {
+            if (aRequest != null && aRequest.validate()) {
+                response = correctiveActionService.getCaActionHistoryList(aRequest);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new CaActionHistoryListResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "ca/getCaProcessReportList", method = RequestMethod.PUT)
+    public @ResponseBody CaProcessReportListResponseDTO getCaProcessReportList(@RequestBody CaProcessReportRequestDTO aRequest) {
+        CaProcessReportListResponseDTO response = null;
+        try {
+            if (aRequest != null && aRequest.validate()) {
+                response = correctiveActionReportService.getCaProcessReportList(aRequest);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new CaProcessReportListResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "ca/updateSaveCaProcessReportRecord", method = RequestMethod.PUT)
+    public @ResponseBody CaProcessReportUpdateSaveResponseDTO updateSaveCaProcessReportRecord(@RequestBody CaProcessReportUpdateSaveRequestDTO aRequest) {
+        CaProcessReportUpdateSaveResponseDTO response = null;
+        try {
+            if (aRequest != null && aRequest.validate()) {
+                response = correctiveActionReportService.updateSaveCaProcessReportRecord(aRequest);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new CaProcessReportUpdateSaveResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "ca/deleteCaProcessReportRecord", method = RequestMethod.PUT)
+    public @ResponseBody BaseDTO deleteCaProcessReportRecord(@RequestBody CaProcessReportRequestDTO aRequest) {
+        BaseDTO response = null;
+        try {
+            if (aRequest != null && aRequest.validate()) {
+                response = correctiveActionReportService.deleteCaProcessReportRecord(aRequest);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new BaseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;
     }

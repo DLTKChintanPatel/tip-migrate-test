@@ -1,4 +1,4 @@
-// LINT_TAG 709AE014528967197CBDE6A568EED5077E8F5C07B7C239FC0F229BD04284948E
+// LINT_TAG EF55E43C4B80D5CD026D2A07B8705D6C9DF23AB868EFEF86CFE2E6943EE8577D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,6 +9,7 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.CaAging;
 import com.tiptech.tipqadatamodel.domain.CaAppr;
 import com.tiptech.tipqadatamodel.domain.CaApprovals;
+import com.tiptech.tipqadatamodel.domain.CaProcessReport;
 import com.tiptech.tipqadatamodel.domain.CalineCaCo;
 import com.tiptech.tipqadatamodel.domain.CalineCaCoHist;
 import com.tiptech.tipqadatamodel.domain.CalineCls;
@@ -22,6 +23,7 @@ import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.CAListResultDTO;
 import com.tiptech.tipqadatamodel.dto.CaLinkedDocumentInsertRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaLinkedDocumentInsertResponseDTO;
+import com.tiptech.tipqadatamodel.dto.CaProcessReportFullDTO;
 import com.tiptech.tipqadatamodel.dto.CorrectiveActionVerifyRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CorrectiveActionVerifyResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CustomDataDTO;
@@ -31,12 +33,18 @@ import com.tiptech.tipqadatamodel.dto.FindFormCorrectiveActionRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormCorrectiveActionResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SelectDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Date;
 import java.util.List;
 import java.util.Map;
+import static java.util.Objects.isNull;
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Predicate;
+import javax.persistence.criteria.Root;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
@@ -48,7 +56,8 @@ import org.hibernate.criterion.Criterion;
 import org.hibernate.criterion.LogicalExpression;
 import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Restrictions;
-import org.springframework.beans.BeanUtils;
+import org.hibernate.query.NativeQuery;
+import static org.springframework.beans.BeanUtils.copyProperties;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -723,7 +732,7 @@ public class CorrectiveActionDAO extends BaseDAO {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
             CorrectHist caRecordHist = new CorrectHist();
-            BeanUtils.copyProperties(caRecord, caRecordHist);
+            copyProperties(caRecord, caRecordHist);
             session.saveOrUpdate(caRecord);
             session.save(caRecordHist);
             tx.commit();
@@ -758,7 +767,7 @@ public class CorrectiveActionDAO extends BaseDAO {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
             session.delete(calineD);
-            BeanUtils.copyProperties(calineD, calineDHist);
+            copyProperties(calineD, calineDHist);
             calineDHist.setIsLetterDeleted("T");
             calineDHist.setRevision(calineDHist.getRevision() +1);
             session.save(calineDHist);
@@ -792,7 +801,7 @@ public class CorrectiveActionDAO extends BaseDAO {
             tx.setTimeout(1000);
 
             CalineDHist caLineDHist = new CalineDHist();
-            BeanUtils.copyProperties(calineD, caLineDHist);
+            copyProperties(calineD, caLineDHist);
             if(isNewRecord){
                 session.save(calineD);
             }
@@ -869,7 +878,7 @@ public class CorrectiveActionDAO extends BaseDAO {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
             CalineCaCoHist caLineCaCoHist = new CalineCaCoHist();
-            BeanUtils.copyProperties(calineCaCo, caLineCaCoHist);
+            copyProperties(calineCaCo, caLineCaCoHist);
             if(isNewRecord){
                 session.save(calineCaCo);
             }
@@ -935,7 +944,7 @@ public class CorrectiveActionDAO extends BaseDAO {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
             CalineClsHist caLineClsHist = new CalineClsHist();
-            BeanUtils.copyProperties(calineCls, caLineClsHist);
+            copyProperties(calineCls, caLineClsHist);
             if(isNewRecord){
                 session.save(calineCls);
             }
@@ -954,7 +963,7 @@ public class CorrectiveActionDAO extends BaseDAO {
         }
     }
     
-    public List<CaAging> getCaActionHistory(long casn, String businessUnit){
+    public List<CaAging> getCaActionHistoryList(long casn, String businessUnit){
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(CaAging.class);
         cr.add(Restrictions.eq("businessUnit", businessUnit));
@@ -1046,55 +1055,55 @@ public class CorrectiveActionDAO extends BaseDAO {
             Criteria cr = session.createCriteria(GCaCode.class);
             cr.add(Restrictions.in("businessUnit", businessUnitList));
 
-            if(!StringHelper.isNullorEmpty(RStatus)){
+            if(!isNullorEmpty(RStatus)){
                 cr.add(Restrictions.eq("RStatus", RStatus));
             }else{
                 cr.add(Restrictions.eq("RStatus", "A"));
             }
 
-            if(!StringHelper.isNullorEmpty(correctCode)){
+            if(!isNullorEmpty(correctCode)){
                 if(correctCode.contains("%") || correctCode.contains("_")){
                     cr.add(Restrictions.like("correctCode", correctCode));
                 }else{
                     cr.add(Restrictions.eq("correctCode", correctCode));
                 }
             }
-            if(!StringHelper.isNullorEmpty(correctLongDesc)){
+            if(!isNullorEmpty(correctLongDesc)){
                 if(correctLongDesc.contains("%") || correctLongDesc.contains("_")){
                     cr.add(Restrictions.like("correctLongDesc", correctLongDesc));
                 }else{
                     cr.add(Restrictions.eq("correctLongDesc", correctLongDesc));
                 }
             }
-            if(!StringHelper.isNullorEmpty(ncTrace)){
+            if(!isNullorEmpty(ncTrace)){
                 if(ncTrace.contains("%") || ncTrace.contains("_")){
                     cr.add(Restrictions.like("ncTrace", ncTrace));
                 }else{
                     cr.add(Restrictions.eq("ncTrace", ncTrace));
                 }
             }
-            if(!StringHelper.isNullorEmpty(caTrace)){
+            if(!isNullorEmpty(caTrace)){
                 if(caTrace.contains("%") || caTrace.contains("_")){
                     cr.add(Restrictions.like("caTrace", caTrace));
                 }else{
                     cr.add(Restrictions.eq("caTrace", caTrace));
                 }
             }
-            if(!StringHelper.isNullorEmpty(chTrace)){
+            if(!isNullorEmpty(chTrace)){
                 if(chTrace.contains("%") || chTrace.contains("_")){
                     cr.add(Restrictions.like("chTrace", chTrace));
                 }else{
                     cr.add(Restrictions.eq("chTrace", chTrace));
                 }
             }
-            if(!StringHelper.isNullorEmpty(appliesToFracas)){
+            if(!isNullorEmpty(appliesToFracas)){
                 if(appliesToFracas.contains("%") || appliesToFracas.contains("_")){
                     cr.add(Restrictions.like("appliesToFracas", appliesToFracas));
                 }else{
                     cr.add(Restrictions.eq("appliesToFracas", appliesToFracas));
                 }
             }
-            if(!StringHelper.isNullorEmpty(appliesToSpr)){
+            if(!isNullorEmpty(appliesToSpr)){
                 if(appliesToSpr.contains("%") || appliesToSpr.contains("_")){
                     cr.add(Restrictions.like("appliesToSpr", appliesToSpr));
                 }else{
@@ -1140,4 +1149,85 @@ public class CorrectiveActionDAO extends BaseDAO {
                 throw e;
             }
         }
+    
+    public List<CaProcessReportFullDTO> getCaProcessReportList(String caRptType, List<String> businessUnitList) {
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<CaProcessReport> criteria = builder.createQuery(CaProcessReport.class);
+        Root<CaProcessReport> root = criteria.from(CaProcessReport.class);
+
+        /** Build Predicate List Begins */
+        final List<Predicate> predicates = new ArrayList<>(2);
+        if(!isNullorEmpty(caRptType)) {
+            predicates.add(builder.like(root.get("caRptType"), caRptType));
+        }
+        predicates.add(builder.in(root.get("businessUnit")).value(businessUnitList));
+        /** Build Predicate List Ends */
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        criteria.orderBy(builder.asc(root.get("caRptTypeOrder")));
+        List<CaProcessReport> recordList = session.createQuery(criteria).getResultList();
+
+        if ( isNull( recordList ) ) {
+            recordList = new ArrayList<>();
+        }
+        ArrayList<CaProcessReportFullDTO> dtoList = new ArrayList<>();
+        for(CaProcessReport record : recordList) {
+            CaProcessReportFullDTO dto = new CaProcessReportFullDTO();
+            copyProperties(record, dto);
+            dtoList.add(dto);
+        }
+        return dtoList;
+    }
+    
+    public CaProcessReportFullDTO getCaProcessReport(String caRptType, List<String> businessUnitList) {
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<CaProcessReport> criteria = builder.createQuery(CaProcessReport.class);
+        Root<CaProcessReport> root = criteria.from(CaProcessReport.class);
+
+        /** Build Predicate List Begins */
+        final List<Predicate> predicates = new ArrayList<>(2);
+        if(!isNullorEmpty(caRptType)) {
+            predicates.add(builder.like(root.get("caRptType"), caRptType));
+        }
+        predicates.add(builder.in(root.get("businessUnit")).value(businessUnitList));
+        /** Build Predicate List Ends */
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        criteria.orderBy(builder.asc(root.get("caRptTypeOrder")));
+        CaProcessReport record = session.createQuery(criteria).getSingleResult();
+
+        if (!isNull(record)) {
+            CaProcessReportFullDTO dto = new CaProcessReportFullDTO();
+            copyProperties(record, dto);
+            return dto;
+        }
+
+        return null;
+    }
+    
+    public void updateSaveCaProcessReportRecord(CaProcessReport caType, boolean isNew) {
+        Session session = sessionFactory.getCurrentSession();
+        
+        if(isNew) {
+            session.save(caType);
+        } else {
+            session.update(caType);
+        }
+    }
+    
+    public Boolean deleteCaProcessReportRecord(String type, String businessUnit) {
+        StringBuilder sb = new StringBuilder(2048);
+        sb.append("DELETE \n");
+        sb.append("FROM CA_PROCESS_REPORT CA_PROCESS_REPORT \n");
+        sb.append("WHERE CA_PROCESS_REPORT.CA_RPT_TYPE = :caRptType \n");
+        sb.append("AND CA_TYPE.BUSINESS_UNIT = :businessUnit \n");
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sb.toString());
+
+        query.setParameter("caRptType", type);
+        query.setParameter("businessUnit", businessUnit);
+        query.executeUpdate();
+        return true;
+    }
 }

@@ -1,3 +1,4 @@
+// LINT_TAG 7B15D1EA4618DC7D7E2F9B666D45FC777D3E10D9C51EFC96DAF20C8D098372E0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -13,14 +14,21 @@ import com.tiptech.tipqadatamodel.dao.CalineDDAO;
 import com.tiptech.tipqadatamodel.dao.CorrectiveActionDAO;
 import com.tiptech.tipqadatamodel.domain.CaAging;
 import com.tiptech.tipqadatamodel.domain.CaAppr;
+import com.tiptech.tipqadatamodel.domain.CaProcessReport;
 import com.tiptech.tipqadatamodel.domain.CaTaskPlan;
 import com.tiptech.tipqadatamodel.domain.CalineCaCo;
 import com.tiptech.tipqadatamodel.domain.CalineCls;
 import com.tiptech.tipqadatamodel.domain.CalineD;
 import com.tiptech.tipqadatamodel.domain.Correct;
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.CaProcessReportDTO;
+import com.tiptech.tipqadatamodel.dto.CaProcessReportFullDTO;
 import com.tiptech.tipqadatamodel.dto.LabelValuePairDTO;
 import com.tiptech.tipqaservices.dto.CaBaseDTO;
+import com.tiptech.tipqaservices.dto.CaProcessReportListResponseDTO;
+import com.tiptech.tipqaservices.dto.CaProcessReportRequestDTO;
+import com.tiptech.tipqaservices.dto.CaProcessReportUpdateSaveRequestDTO;
+import com.tiptech.tipqaservices.dto.CaProcessReportUpdateSaveResponseDTO;
 import com.tiptech.tipqaservices.dto.CaTaskPlanReportDTO;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
@@ -79,6 +87,9 @@ public class CorrectiveActionReportService {
     @Autowired
     private CaTaskPlanDAO caTaskPlanDAO;
     
+    @Autowired
+    private BusinessUnitService businessUnitService;
+    
     public ReportResponseDTO generateCorrectiveActionReport(CaBaseDTO request) throws JRException, IOException, Exception {
         ReportResponseDTO response = new ReportResponseDTO();
         String webAppContextPath = context.getRealPath("");
@@ -91,7 +102,7 @@ public class CorrectiveActionReportService {
         Correct caRecord = correctiveActionDAO.getCaRecords(request.getBusinessUnit(), request.getCasn());
         String webAppContextPath = context.getRealPath("");
         String fileForLabels = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"caProcessReport" + File.separator + "caProcessReport.properties";
-        HashMap<String,String> reportLabels = reportService.getLabelsForReport(fileForLabels);
+        Map<String,String> reportLabels = reportService.getLabelsForReport(fileForLabels);
 
         //CA Report Header Data
         ArrayList<LabelValuePairDTO> headerContents = new ArrayList<>();
@@ -181,7 +192,7 @@ public class CorrectiveActionReportService {
         return response;
     }
     
-    private static void fillHeaderContents(ArrayList<LabelValuePairDTO> headerContents, Correct correct) {
+    private static void fillHeaderContents(List<LabelValuePairDTO> headerContents, Correct correct) {
         headerContents.add(new LabelValuePairDTO("CA Number", correct.getCanumber()));
         headerContents.add(new LabelValuePairDTO("Revision", correct.getCaRev()));
         headerContents.add(new LabelValuePairDTO("CA Quantity", correct.getCaLotQty()!=null?correct.getCaLotQty().toString() : null));
@@ -193,12 +204,12 @@ public class CorrectiveActionReportService {
     
     
     
-    private void fillIdentificationData(ArrayList<LabelValuePairDTO> identificationData, Correct caRecord, HashMap<String,String> reportLabels) throws IllegalArgumentException, IllegalAccessException {  
+    private void fillIdentificationData(List<LabelValuePairDTO> identificationData, Correct caRecord, Map<String,String> reportLabels) throws IllegalArgumentException, IllegalAccessException {  
         reportService.createLableValuePairForReport(identificationData, caRecord, reportLabels, "identification");
     }
     
 
-    private void fillCaDiscrepancyData(ArrayList<CaProcessReportDTO> response, Correct caRecord, HashMap<String,String> reportLabels) throws IllegalArgumentException, IllegalAccessException, SQLException {
+    private void fillCaDiscrepancyData(List<CaProcessReportDTO> response, Correct caRecord, Map<String,String> reportLabels) throws IllegalArgumentException, IllegalAccessException, SQLException {
         
         /** Section1 - "General"
          *  Section2 - "ERA"
@@ -248,7 +259,7 @@ public class CorrectiveActionReportService {
         }
     }
     
-    private void fillCaCauseCorrectiveData(ArrayList<CaProcessReportDTO> response, Correct caRecord, HashMap<String,String> reportLabels) throws IllegalArgumentException, IllegalAccessException, SQLException {
+    private void fillCaCauseCorrectiveData(List<CaProcessReportDTO> response, Correct caRecord, Map<String,String> reportLabels) throws IllegalArgumentException, IllegalAccessException, SQLException {
         
         /** Section1 - "General"
          *  Section2 - "Root cause analysis/cause description"
@@ -289,7 +300,7 @@ public class CorrectiveActionReportService {
         }
     }
     
-    private void fillFollowUpDate(ArrayList<CaProcessReportDTO> response, Correct caRecord, HashMap<String,String> reportLabels) throws IllegalArgumentException, IllegalAccessException, SQLException {
+    private void fillFollowUpDate(List<CaProcessReportDTO> response, Correct caRecord, Map<String,String> reportLabels) throws IllegalArgumentException, IllegalAccessException, SQLException {
         /** Section1 - "Follow up + Re-inspection result + Effectivity"
          *  Section2 - "Corrective Action Effectivity"
          *  Section3 - "Effectiveness"
@@ -319,7 +330,7 @@ public class CorrectiveActionReportService {
         response.add(followupData);
     }
      
-    private void fillCaClosure(ArrayList<CaProcessReportDTO> response, Correct caRecord, HashMap<String,String> reportLabels) throws IllegalArgumentException, IllegalAccessException, SQLException {
+    private void fillCaClosure(List<CaProcessReportDTO> response, Correct caRecord, Map<String,String> reportLabels) throws IllegalArgumentException, IllegalAccessException, SQLException {
         
         List<CalineCls> caClosure = calineClsDAO.getCaClosureForCa(caRecord.getBusinessUnit(), caRecord.getCasn());
         for(CalineCls caLetter : caClosure){
@@ -353,13 +364,14 @@ public class CorrectiveActionReportService {
                 attachments = reportService.getAttachmentFileNameList(caRecord.getAttachGrpAppr(), caRecord.getBusinessUnit(), "A", "CA");
            }
         //Todo add attachments
+        if(attachments != null) {}
      }
     
     private List<CaAging> fillActionHistory(Correct caRecord) {
-        return correctiveActionDAO.getCaActionHistory(caRecord.getCasn(), caRecord.getBusinessUnit());
+        return correctiveActionDAO.getCaActionHistoryList(caRecord.getCasn(), caRecord.getBusinessUnit());
     }
     
-    private void fillTaskPlanData(ArrayList<CaTaskPlanReportDTO> response, Correct caRecord) throws SQLException {  
+    private void fillTaskPlanData(List<CaTaskPlanReportDTO> response, Correct caRecord) throws SQLException {  
         List<CaTaskPlan> getCaTaskPlans = caTaskPlanDAO.getCaTaskPlans(caRecord.getBusinessUnit(), caRecord.getCasn(), null);
         for(CaTaskPlan caTaskPlan : getCaTaskPlans){
             CaTaskPlanReportDTO row = new CaTaskPlanReportDTO();
@@ -379,4 +391,66 @@ public class CorrectiveActionReportService {
         }
     } 
     
+    public CaProcessReportListResponseDTO getCaProcessReportList(CaProcessReportRequestDTO request) {
+        CaProcessReportListResponseDTO response = new CaProcessReportListResponseDTO();
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        List<CaProcessReportFullDTO> caProcessReportList = correctiveActionDAO.getCaProcessReportList(request.getCaRptType(), businessUnitList);
+        response.setCaProcessReportList(caProcessReportList);
+        return response;
+    }
+    
+    public CaProcessReportUpdateSaveResponseDTO updateSaveCaProcessReportRecord(CaProcessReportUpdateSaveRequestDTO request) {
+        CaProcessReportUpdateSaveResponseDTO response = new CaProcessReportUpdateSaveResponseDTO();
+        List<String> businessUnits = new ArrayList<>();
+        businessUnits.add(request.getBusinessUnit());
+        CaProcessReportFullDTO caProcessReportRecord = correctiveActionDAO.getCaProcessReport(request.getCaProcessReportRecord().getCaRptType(), businessUnits);
+        CaProcessReport newCaProcessReportRecord = new CaProcessReport();
+        if(request.isIsNew()) {
+            if(!isNull(caProcessReportRecord)) {
+                response.setMessage("DUPLICATE_CA_PROCESS_REPORT");
+                return response;
+            }
+        } else if (!isNull(caProcessReportRecord)) {
+            String[] excluded = {"introText", "introTextUpdated", "closeText", "closeTextUpdated", "pageHeaderText", "pageHeaderTextUpdated", "pageFooterText", "pageFooterTextUpdated"};
+            BeanUtils.copyProperties(caProcessReportRecord, newCaProcessReportRecord, excluded);
+        } else {
+            response.setMessage("CA_PROCESS_REPORT_NOT_FOUND");
+            return response;
+        }
+        String[] excluded = {"caProcessReportPk", "businessUnit", "introText", "introTextUpdated", "closeText", "closeTextUpdated", "pageHeaderText", "pageHeaderTextUpdated", "pageFooterText", "pageFooterTextUpdated"};
+        BeanUtils.copyProperties(request.getCaProcessReportRecord(), newCaProcessReportRecord, excluded);
+        if(request.isIsNew()) {
+            newCaProcessReportRecord.setBusinessUnit(request.getCaProcessReportRecord().getBusinessUnit());
+        }
+        if(request.getCaProcessReportRecord().isIntroTextUpdated()) {
+            newCaProcessReportRecord.setIntroMtsn(memoService.saveMemo("CA", newCaProcessReportRecord.getBusinessUnit(), request.getCaProcessReportRecord().getIntroText(), newCaProcessReportRecord.getIntroMtsn()));
+        }
+        if(request.getCaProcessReportRecord().isCloseTextUpdated()) {
+            newCaProcessReportRecord.setCloseMtsn(memoService.saveMemo("CA", newCaProcessReportRecord.getBusinessUnit(), request.getCaProcessReportRecord().getCloseText(), newCaProcessReportRecord.getCloseMtsn()));
+        }
+        if(request.getCaProcessReportRecord().isPageHeaderTextUpdated()) {
+            newCaProcessReportRecord.setPageHeaderMtsn(memoService.saveMemo("CA", newCaProcessReportRecord.getBusinessUnit(), request.getCaProcessReportRecord().getPageHeaderText(), newCaProcessReportRecord.getPageHeaderMtsn()));
+        }
+        if(request.getCaProcessReportRecord().isPageFooterTextUpdated()) {
+            newCaProcessReportRecord.setPageFooterMtsn(memoService.saveMemo("CA", newCaProcessReportRecord.getBusinessUnit(), request.getCaProcessReportRecord().getPageFooterText(), newCaProcessReportRecord.getPageFooterMtsn()));
+        }
+        correctiveActionDAO.updateSaveCaProcessReportRecord(newCaProcessReportRecord, request.isIsNew());
+        caProcessReportRecord = correctiveActionDAO.getCaProcessReport(request.getCaProcessReportRecord().getCaRptType(), businessUnits);
+        response.setCaProcessReportRecord(caProcessReportRecord);
+        return response;
+    }
+
+    public BaseDTO deleteCaProcessReportRecord(CaProcessReportRequestDTO request) throws Exception {
+        BaseDTO response = new BaseDTO();
+        List<String> businessUnits = new ArrayList<>();
+        businessUnits.add(request.getBusinessUnit());
+        CaProcessReportFullDTO caProcessReportRecord = correctiveActionDAO.getCaProcessReport(request.getCaRptType(), businessUnits);
+        if (!isNull(caProcessReportRecord)) {
+            correctiveActionDAO.deleteCaProcessReportRecord(caProcessReportRecord.getCaRptType(), caProcessReportRecord.getBusinessUnit());
+        } else {
+            response.setMessage("CA_PROCESS_REPORT_NOT_FOUND");
+        }
+
+        return response;
+    }
 }

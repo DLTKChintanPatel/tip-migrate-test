@@ -1,4 +1,4 @@
-// LINT_TAG A3F822A5A4156DF377A3EA211BD5FEA85F994FC398EE34C1B5FE3ECF44449A3E
+// LINT_TAG A6941FCB78643A907E52D1F67DFE040527224901E3A8E8D9AA316B48ED40DB31
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -30,12 +30,18 @@ import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
+import static java.util.Objects.isNull;
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Predicate;
+import javax.persistence.criteria.Root;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Restrictions;
 import org.hibernate.query.NativeQuery;
+import static org.springframework.beans.BeanUtils.copyProperties;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -105,6 +111,32 @@ public class CaTypeDAO {
         return response;
     }
     
+    public List<CaTypeHist> getCaTypeHistList(String type, List<String> businessUnitList) {
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<CaTypeHist> criteria = builder.createQuery(CaTypeHist.class);
+        Root<CaTypeHist> root = criteria.from(CaTypeHist.class);
+
+        /** Build Predicate List Begins */
+        final List<Predicate> predicates = new ArrayList<>(2);
+        if(!isNull(type) && !type.isEmpty()) {
+            predicates.add(builder.equal(root.get("type"), type));
+        }
+
+        if (businessUnitList != null && !businessUnitList.isEmpty()) {
+            predicates.add(builder.in(root.get("businessUnit")).value(businessUnitList));
+        }
+        /** Build Predicate List Ends */
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        criteria.orderBy(builder.desc(root.get("typeRev")));
+        List<CaTypeHist> recordList = session.createQuery(criteria).getResultList();
+
+        if ( isNull( recordList ) ) {
+            recordList = new ArrayList<>();
+        }
+        return recordList;
+    }
+    
     public void updateSaveCaTypeRecord(CaType caType, boolean isNew) {
         Session session = sessionFactory.getCurrentSession();
         
@@ -113,6 +145,17 @@ public class CaTypeDAO {
         } else {
             session.update(caType);
         }
+        List<String> businessUnits = new ArrayList<>();
+        businessUnits.add(caType.getBusinessUnit());
+        CaType caTypeNew = getCaType(businessUnits, caType.getType());
+        if(isNull(caTypeNew)) {
+            caTypeNew = new CaType();
+        }
+        String[] excluded = {"caTypePk"};
+        copyProperties(caType, caTypeNew, excluded);
+        CaTypeHist caTypeHist = new CaTypeHist();
+        copyProperties(caTypeNew, caTypeHist);
+        session.save(caTypeHist);
     }
     
     public Boolean deleteCaTypeRecord(String type, String businessUnit) {

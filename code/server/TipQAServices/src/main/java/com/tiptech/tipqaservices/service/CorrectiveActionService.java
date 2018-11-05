@@ -1,4 +1,4 @@
-// LINT_TAG B522006AF6B152D59DCE1EEE4A436B857C825DC63B5B6298B78979D085229F3C
+// LINT_TAG 77986058441F275C2D158BF0C0231A53CE3110103B02BF99794CE62925FDDA54
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -29,6 +29,7 @@ import com.tiptech.tipqadatamodel.dao.SrSetupDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
 import com.tiptech.tipqadatamodel.domain.AmResult;
 import com.tiptech.tipqadatamodel.domain.AmType;
+import com.tiptech.tipqadatamodel.domain.CaAging;
 import com.tiptech.tipqadatamodel.domain.CaAppr;
 import com.tiptech.tipqadatamodel.domain.CaApprovals;
 import com.tiptech.tipqadatamodel.domain.CaCategory;
@@ -109,6 +110,8 @@ import com.tiptech.tipqaservices.dto.CaTypesForAmRequestDTO;
 import com.tiptech.tipqaservices.dto.CreateLinkedCAFromAMRequestDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.QuerySpecificDTO;
+import com.tiptech.tipqaservices.dto.CaActionHistoryListResponseDTO;
+import com.tiptech.tipqaservices.dto.CaRequestDTO;
 import com.tiptech.tipqaservices.dto.ReassignCaRequestDTO;
 import com.tiptech.tipqaservices.dto.ReassignCaResponseDTO;
 import com.tiptech.tipqaservices.dto.RecordLockingResponseDTO;
@@ -2225,5 +2228,11 @@ public class CorrectiveActionService {
 
         return tempMessage.trim();
     }
-
+    
+    public CaActionHistoryListResponseDTO getCaActionHistoryList(CaRequestDTO request) {
+        CaActionHistoryListResponseDTO response = new CaActionHistoryListResponseDTO();
+        List<CaAging> caActionHistoryList = correctiveActionDAO.getCaActionHistoryList(request.getCasn(), request.getBusinessUnit());
+        response.setCaActionHistoryList(caActionHistoryList);
+        return response;
+    }
 }

@@ -1,4 +1,4 @@
-// LINT_TAG 48C4564C2AD715AA7B8E3CBF43B257A7A338D60EB1377AE2D7AE0AB1D9E8C7F1
+// LINT_TAG EA013063171FFAD78950E40838D6AA8A3FD99A7F43DEFACF5AA8634E6CB17924
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -16,6 +16,7 @@ import com.tiptech.tipqadatamodel.domain.CaTypeCategoryCdRel;
 import com.tiptech.tipqadatamodel.domain.CaTypeCcCdRel;
 import com.tiptech.tipqadatamodel.domain.CaTypeDefectLocationRel;
 import com.tiptech.tipqadatamodel.domain.CaTypeFactoryCodeRel;
+import com.tiptech.tipqadatamodel.domain.CaTypeHist;
 import com.tiptech.tipqadatamodel.domain.CaTypeProcessCdRel;
 import com.tiptech.tipqadatamodel.domain.CaTypeStdLnRel;
 import com.tiptech.tipqadatamodel.domain.CaTypeTaskPlanTemplate;
@@ -52,6 +53,7 @@ import com.tiptech.tipqaservices.dto.CaTypeFactoryCdRelListResponseDTO;
 import com.tiptech.tipqaservices.dto.CaTypeFactoryCdRelRequestDTO;
 import com.tiptech.tipqaservices.dto.CaTypeFactoryCdRelUpdateSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.CaTypeFactoryCdRelUpdateSaveResponseDTO;
+import com.tiptech.tipqaservices.dto.CaTypeHistListResponseDTO;
 import com.tiptech.tipqaservices.dto.CaTypeListResponseDTO;
 import com.tiptech.tipqaservices.dto.CaTypeProcessCdRelListResponseDTO;
 import com.tiptech.tipqaservices.dto.CaTypeProcessCdRelRequestDTO;
@@ -105,6 +107,14 @@ public class CaTypeService {
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         List<CaType> caTypeList = caTypeDAO.getCaTypeList(request.getType(), businessUnitList);
         response.setCaTypeList(caTypeList);
+        return response;
+    }
+    
+    public CaTypeHistListResponseDTO getCaTypeHistList(CaTypeRequestDTO request) {
+        CaTypeHistListResponseDTO response = new CaTypeHistListResponseDTO();
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        List<CaTypeHist> caTypeHistList = caTypeDAO.getCaTypeHistList(request.getType(), businessUnitList);
+        response.setCaTypeHistList(caTypeHistList);
         return response;
     }
 

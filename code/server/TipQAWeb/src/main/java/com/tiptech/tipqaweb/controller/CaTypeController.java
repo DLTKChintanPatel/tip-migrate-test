@@ -1,4 +1,4 @@
-// LINT_TAG D16BF5B80D694A809C9B968651ABD2D2F493F4F3AF59D3923C9B9856CC0C3FB7
+// LINT_TAG 152C1204A717B018165FB888713862712DBBF0CB44728F444CDD5E18C9572425
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -32,6 +32,7 @@ import com.tiptech.tipqaservices.dto.CaTypeFactoryCdRelListResponseDTO;
 import com.tiptech.tipqaservices.dto.CaTypeFactoryCdRelRequestDTO;
 import com.tiptech.tipqaservices.dto.CaTypeFactoryCdRelUpdateSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.CaTypeFactoryCdRelUpdateSaveResponseDTO;
+import com.tiptech.tipqaservices.dto.CaTypeHistListResponseDTO;
 import com.tiptech.tipqaservices.dto.CaTypeListResponseDTO;
 import com.tiptech.tipqaservices.dto.CaTypeProcessCdRelListResponseDTO;
 import com.tiptech.tipqaservices.dto.CaTypeProcessCdRelRequestDTO;
@@ -80,6 +81,22 @@ public class CaTypeController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new CaTypeListResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "ca/getCaTypeHistList", method = RequestMethod.PUT)
+    public @ResponseBody CaTypeHistListResponseDTO getCaTypeHistList(@RequestBody CaTypeRequestDTO aRequest) {
+        CaTypeHistListResponseDTO response = null;
+        try {
+            if (aRequest != null && aRequest.validate()) {
+                response = caTypeService.getCaTypeHistList(aRequest);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new CaTypeHistListResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
