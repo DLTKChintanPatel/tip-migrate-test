@@ -1,4 +1,4 @@
-// LINT_TAG E428D0D01F90EE6790492BED70A567F648F911768E5ED4F36814120116A7368E
+// LINT_TAG 48C4564C2AD715AA7B8E3CBF43B257A7A338D60EB1377AE2D7AE0AB1D9E8C7F1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -127,6 +127,9 @@ public class CaTypeService {
         }
         String[] excluded = {"caTypePk", "businessUnit", "typeRev", "revDate", "whoModified"};
         BeanUtils.copyProperties(request.getCaTypeRecord(), newCaTypeRecord, excluded);
+        if(request.isIsNew()) {
+            newCaTypeRecord.setBusinessUnit(request.getCaTypeRecord().getBusinessUnit());
+        }
         newCaTypeRecord.setTypeRev(newCaTypeRecord.getTypeRev() + 1);
         newCaTypeRecord.setRevDate(utilDAO.getDBCurrentDate());
         newCaTypeRecord.setWhoModified(userInfo.getLoginId());
@@ -167,7 +170,7 @@ public class CaTypeService {
         BeanUtils.copyProperties(request.getCaTypeApprGroupRelRecord(), newCaApprovalsRecord, excluded);
         if(request.isIsNew()) {
             newCaApprovalsRecord.setCaApprovalsPk(0);
-            newCaApprovalsRecord.setBusinessUnit(request.getBusinessUnit());
+            newCaApprovalsRecord.setBusinessUnit(request.getCaTypeApprGroupRelRecord().getBusinessUnit());
             if(caTypeDAO.getCaTypeApprGroupRel(request.getCaTypeApprGroupRelRecord().getCaType(), request.getCaTypeApprGroupRelRecord().getGroupId(), businessUnits) != null) {
                 response.setMessage("DUPLICATE_CA_TYPE_TO_APPR_GROUP_REL");
                 return response;
@@ -217,7 +220,7 @@ public class CaTypeService {
         BeanUtils.copyProperties(request.getCaTypeCategoryCdRelRecord(), newCaTypeCategoryCdRelRecord, excluded);
         if(request.isIsNew()) {
             newCaTypeCategoryCdRelRecord.setCaTypeCategoryCdRelPk(0);
-            newCaTypeCategoryCdRelRecord.setBusinessUnit(request.getBusinessUnit());
+            newCaTypeCategoryCdRelRecord.setBusinessUnit(request.getCaTypeCategoryCdRelRecord().getBusinessUnit());
             if(caTypeDAO.getCaTypeCategoryCdRel(request.getCaTypeCategoryCdRelRecord().getCaType(), request.getCaTypeCategoryCdRelRecord().getCaCategory(), businessUnits) != null) {
                 response.setMessage("DUPLICATE_CA_TYPE_TO_CATEGORY_CD_REL");
                 return response;
@@ -265,7 +268,7 @@ public class CaTypeService {
         BeanUtils.copyProperties(request.getCaTypeCauseCdRelRecord(), newCaTypeCauseCdRelRecord, excluded);
         if(request.isIsNew()) {
             newCaTypeCauseCdRelRecord.setCaTypeCcCdRelPk(0);
-            newCaTypeCauseCdRelRecord.setBusinessUnit(request.getBusinessUnit());
+            newCaTypeCauseCdRelRecord.setBusinessUnit(request.getCaTypeCauseCdRelRecord().getBusinessUnit());
             if(caTypeDAO.getCaTypeCauseCdRel(request.getCaTypeCauseCdRelRecord().getCaType(), request.getCaTypeCauseCdRelRecord().getCauseCode(), businessUnits) != null) {
                 response.setMessage("DUPLICATE_CA_TYPE_TO_CAUSE_CD_REL");
                 return response;
@@ -313,7 +316,7 @@ public class CaTypeService {
         BeanUtils.copyProperties(request.getCaTypeCorrectCdRelRecord(), newCaTypeCorrectCdRelRecord, excluded);
         if(request.isIsNew()) {
             newCaTypeCorrectCdRelRecord.setCaTypeCaCdRelPk(0);
-            newCaTypeCorrectCdRelRecord.setBusinessUnit(request.getBusinessUnit());
+            newCaTypeCorrectCdRelRecord.setBusinessUnit(request.getCaTypeCorrectCdRelRecord().getBusinessUnit());
             if(caTypeDAO.getCaTypeCorrectCdRel(request.getCaTypeCorrectCdRelRecord().getCaType(), request.getCaTypeCorrectCdRelRecord().getCorrectCode(), businessUnits) != null) {
                 response.setMessage("DUPLICATE_CA_TYPE_TO_CORRECT_CD_REL");
                 return response;
@@ -361,7 +364,7 @@ public class CaTypeService {
         BeanUtils.copyProperties(request.getCaTypeDefectLocRelRecord(), newCaTypeDefectLocRelRecord, excluded);
         if(request.isIsNew()) {
             newCaTypeDefectLocRelRecord.setCaTypeDefectLocRelPk(0);
-            newCaTypeDefectLocRelRecord.setBusinessUnit(request.getBusinessUnit());
+            newCaTypeDefectLocRelRecord.setBusinessUnit(request.getCaTypeDefectLocRelRecord().getBusinessUnit());
             if(caTypeDAO.getCaTypeDefectLocRel(request.getCaTypeDefectLocRelRecord().getCaType(), request.getCaTypeDefectLocRelRecord().getDefectLocation(), businessUnits) != null) {
                 response.setMessage("DUPLICATE_CA_TYPE_TO_DEFECT_LOC_REL");
                 return response;
@@ -409,7 +412,7 @@ public class CaTypeService {
         BeanUtils.copyProperties(request.getCaTypeFactoryCdRelRecord(), newCaTypeFactoryCdRelRecord, excluded);
         if(request.isIsNew()) {
             newCaTypeFactoryCdRelRecord.setCaTypeFactoryCodeRelPk(0);
-            newCaTypeFactoryCdRelRecord.setBusinessUnit(request.getBusinessUnit());
+            newCaTypeFactoryCdRelRecord.setBusinessUnit(request.getCaTypeFactoryCdRelRecord().getBusinessUnit());
             if(caTypeDAO.getCaTypeFactoryCdRel(request.getCaTypeFactoryCdRelRecord().getCaType(), request.getCaTypeFactoryCdRelRecord().getFactoryCode(), businessUnits) != null) {
                 response.setMessage("DUPLICATE_CA_TYPE_TO_FACTORY_CD_REL");
                 return response;
@@ -457,7 +460,7 @@ public class CaTypeService {
         BeanUtils.copyProperties(request.getCaTypeProcessCdRelRecord(), newCaTypeProcessCdRelRecord, excluded);
         if(request.isIsNew()) {
             newCaTypeProcessCdRelRecord.setCaTypeProcessCdRelPk(0);
-            newCaTypeProcessCdRelRecord.setBusinessUnit(request.getBusinessUnit());
+            newCaTypeProcessCdRelRecord.setBusinessUnit(request.getCaTypeProcessCdRelRecord().getBusinessUnit());
             if(caTypeDAO.getCaTypeProcessCdRel(request.getCaTypeProcessCdRelRecord().getCaType(), request.getCaTypeProcessCdRelRecord().getProcessCode(), businessUnits) != null) {
                 response.setMessage("DUPLICATE_CA_TYPE_TO_PROCESS_CD_REL");
                 return response;
@@ -505,7 +508,7 @@ public class CaTypeService {
         BeanUtils.copyProperties(request.getCaTypeStdLnRelRecord(), newCaTypeStdLnRelRecord, excluded);
         if(request.isIsNew()) {
             newCaTypeStdLnRelRecord.setCaTypeStdLnRelPk(0);
-            newCaTypeStdLnRelRecord.setBusinessUnit(request.getBusinessUnit());
+            newCaTypeStdLnRelRecord.setBusinessUnit(request.getCaTypeStdLnRelRecord().getBusinessUnit());
             if(caTypeDAO.getCaTypeStdLnRel(request.getCaTypeStdLnRelRecord().getCaType(), request.getCaTypeStdLnRelRecord().getMessagenum(), businessUnits) != null) {
                 response.setMessage("DUPLICATE_CA_TYPE_TO_STD_LN_REL");
                 return response;
@@ -553,7 +556,7 @@ public class CaTypeService {
         BeanUtils.copyProperties(request.getCaTypeTaskPlanTempRelRecord(), newCaTypeTaskPlanTempRelRecord, excluded);
         if(request.isIsNew()) {
             newCaTypeTaskPlanTempRelRecord.setCaTypeTaskPlanTemplatePk(0);
-            newCaTypeTaskPlanTempRelRecord.setBusinessUnit(request.getBusinessUnit());
+            newCaTypeTaskPlanTempRelRecord.setBusinessUnit(request.getCaTypeTaskPlanTempRelRecord().getBusinessUnit());
             if(caTypeDAO.getCaTypeTaskPlanTempRel(request.getCaTypeTaskPlanTempRelRecord().getCaType(), request.getCaTypeTaskPlanTempRelRecord().getTemplateName(), businessUnits) != null) {
                 response.setMessage("DUPLICATE_CA_TYPE_TO_TASK_PLAN_TEMP_REL");
                 return response;
