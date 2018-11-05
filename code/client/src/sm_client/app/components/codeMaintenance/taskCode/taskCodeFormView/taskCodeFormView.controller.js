@@ -1,4 +1,4 @@
-// LINT_TAG D4CFFFAEB1629760447EDE77630B58782C5C3E83E6BDDD23AC9E2800C3684FB6
+// LINT_TAG 2DBD3C50D87300093FBA421F866C5402D35D9EF740D3418D800998B74DC2EB7
 'use strict';
 import $log from 'hlog';
 import TaskCodeController from '../taskCode.controller'
@@ -100,6 +100,7 @@ class TaskCodeFormViewController extends TaskCodeController {
         $("#taskCodeMemo").prop('contenteditable', true);
         this.memoTextEdited = false;
         this.memoText = "";
+        this.taskCodeAttachSettings.attachmentGrp = 0;
         this.domain.currentSelectedRecord = this.record;
     }
 
