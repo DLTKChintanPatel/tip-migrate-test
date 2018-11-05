@@ -676,7 +676,7 @@ public class CriteriaDAO extends BaseDAO{
                     " JOIN AM_COMM_CRIT \n" +
                     " ON AM_AUDIT_TO_CRIT.CRIT_CODE = AM_COMM_CRIT.CRIT_CODE \n" +
                     " AND AM_AUDIT_TO_CRIT.ORIG_BUSINESS_UNIT = AM_COMM_CRIT.BUSINESS_UNIT \n" +
-                    " WHERE AM_COMM_CRIT.R_STATUS        = 'A' AND AM_AUDIT_TO_CRIT.R_STATUS = :rStatus \n" +
+                    " WHERE AM_COMM_CRIT.R_STATUS        = 'A' \n" +
                     " AND AM_AUDIT_TO_CRIT.BUSINESS_UNIT IN (:businessUnits) \n" +
                     " AND AM_AUDIT_TO_CRIT.AUDIT_TYPE_CODE = :auditTypeCode");
             
@@ -766,7 +766,7 @@ public class CriteriaDAO extends BaseDAO{
                         " JOIN AM_COMM_CRIT \n" +
                         " ON AM_PGRP_TO_CRIT.CRIT_CODE = AM_COMM_CRIT.CRIT_CODE \n" +
                         " AND AM_PGRP_TO_CRIT.ORIG_BUSINESS_UNIT = AM_COMM_CRIT.BUSINESS_UNIT \n" +
-                        " WHERE AM_COMM_CRIT.R_STATUS        = 'A' AND AM_PGRP_TO_CRIT.R_STATUS = :rStatus \n" +
+                        " WHERE AM_COMM_CRIT.R_STATUS        = 'A' \n" +
                         " AND AM_PGRP_TO_CRIT.BUSINESS_UNIT IN (:businessUnitList) \n" +
                         " AND AM_PGRP_TO_CRIT.PART_GROUP = :partGroup");
             
@@ -776,12 +776,12 @@ public class CriteriaDAO extends BaseDAO{
         //Add parameters in:
         query.setParameterList("businessUnitList", businessUnits);
         query.setParameter("partGroup", partGroup);
-        if(activatedCriterias){
-            query.setParameter("rStatus", "A");
-        }
-        else{
-            query.setParameter("rStatus", "I");
-        }
+//        if(activatedCriterias){
+//            query.setParameter("rStatus", "A");
+//        }
+//        else{
+//            query.setParameter("rStatus", "I");
+//        }
         //Execute query and get response:
         List<Object[]> queryResponseList = query.list();
         List<AmPgrpToCrit> response = new ArrayList<>();
