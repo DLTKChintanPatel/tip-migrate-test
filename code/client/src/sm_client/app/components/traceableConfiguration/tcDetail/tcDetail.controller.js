@@ -1,4 +1,4 @@
-// LINT_TAG 93A0365411AC07660F97E0D5AAD463A0323423FBA61C352FF178B2D036906A18
+// LINT_TAG 90A20EFB93F94A4DDC0472C78B5442F0F7AB4A57E638F793DE89E858E022EC37
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -514,14 +514,11 @@ class TcDetailController extends TraceableConfigurationController {
             if ( self.tcdomain.externalDomain && self.tcdomain.externalDomain.currentOperationInfo && self.tcdomain.externalDomain.currentOperationInfo.woOperationStepRecord ) {
                 let currentOp = self.tcdomain.externalDomain.currentOperationInfo.woOperationStepRecord;
                 opFilter = [
-                    [ "operationCode", "=", null ],
-                    "or",
-                    [
-                        [ "operationCode", "=", currentOp.operationCode ],
-                        [ "stepOrder", "=", currentOp.stepOrder ],
-                        [ "stepOrderSub", "=", currentOp.stepOrderSub ]
-                    ]
-
+                    // [ "stepOrder", "=", null ],
+                    // "or",
+                    // [
+                        [ "stepOrder", "=", currentOp.stepOrder ]
+                    // ]
                 ];
             }
         }
@@ -586,8 +583,10 @@ class TcDetailController extends TraceableConfigurationController {
         }
         if ( !self.massDataEntry ) {
             let dataGrid = getGridInstance( self.tcLowerLevelGridContainer );
-            if ( dataGrid ) {
+            if ( dataGrid && comboFilter ) {
                 dataGrid.filter( comboFilter );
+            } else if ( dataGrid && !comboFilter ) {
+                dataGrid.clearFilter();
             }
         } else {
             if ( self.checkSnUpperLevelFilterChange() ) {
