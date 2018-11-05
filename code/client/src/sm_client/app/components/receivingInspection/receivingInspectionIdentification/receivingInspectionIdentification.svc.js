@@ -1,4 +1,4 @@
-// LINT_TAG D37100082900821567AC9360B609242D9C39E0B363D8A84D97BCC27E8C6C3379
+// LINT_TAG 5E5A309E61512F51D89606795B1225EB0331DB9154D5958783A5F8D48D56EEC4
 'use strict';
 
 class ReceivingInspectionIdentificationService {
@@ -6,31 +6,35 @@ class ReceivingInspectionIdentificationService {
         this.dataService = dataService;
     }
 
+    getRIIdent(params) {
+        return this.dataService.getRIIdent(params).then(result => result.data);
+    }
+
     getListGridColumns(lang){
         let columns = [
             {
                 alignment: 'center',
-                dataField: 'a',
+                dataField: 'lotQty',
                 caption: lang.LOT_QUANTITY
             },
             {
                 alignment: 'center',
-                dataField: 'a',
+                dataField: 'scheduleDate',
                 caption: lang.DATE_SCHEDULED
             },
             {
                 alignment: 'center',
-                dataField: 'a',
+                dataField: 'dateOrgPromised',
                 caption: lang.DATE_ORIGINALLY_PROMISED
             },
             {
                 alignment: 'center',
-                dataField: 'a',
+                dataField: 'hostOrderNumber',
                 caption: lang.HOST_ORDER_NUMBER
             },
             {
                 alignment: 'center',
-                dataField: 'a',
+                dataField: 'shipmentNum',
                 caption: lang.SHIPMENT_NUMBER
             },
         ]

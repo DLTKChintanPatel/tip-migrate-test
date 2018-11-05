@@ -1,4 +1,4 @@
-// LINT_TAG A5DAF41F3FE0D14EE5CBE8B558910291AC99C036E3E4AEDEEFD50D054BAFF53E
+// LINT_TAG C927B455B1490EEFEDF422C878FA5F979E03B410BF80250C86463DBC72E848A4
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4255,7 +4255,11 @@ class DataService {
 
     // RI Group
     queryRIList(params) {
-        return this.doPut("/Ri/queryRIList", params);
+        return this.doPut("ri/queryRIList", params);
+    }
+
+    getRIIdent(params) {
+        return this.doPut("ri/getRiIdentRecord", params);
     }
 
     //AC Business Unit Setup
