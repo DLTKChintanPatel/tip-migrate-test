@@ -1,4 +1,4 @@
-// LINT_TAG 8DBCD6A7A79D74AB102777C49419CF2B3B16BEE24EE80692090AF216AA60474A
+// LINT_TAG ACB1B1FA1D3664E5D204CB04B67CB0B1A1974571B37418E2736C47FE6464A946
 'use strict';
 import $log from 'hlog';
 import { openAlternatePartFindForm } from '../../common/alternatePartFindForm/alternatePartFindForm.controller';
@@ -1050,6 +1050,7 @@ class NcIdentificationController extends NonconformanceController {
     }
 
     generateSerialNums() {
+        let serialsList = this.traceBySerialGridData;
         let params = {
             "serialPattern": this.serialPattern,
             "startingSerial": this.startSerialNum,
@@ -1084,7 +1085,6 @@ class NcIdentificationController extends NonconformanceController {
                         this.invalidSerialRangeMessage = data.data.message;
                 }
             } else {
-                let serialsList = [];
                 let serialNum = '';
                 for (let i = 0; i < data.data.serialNumbers.length; i++) {
                     serialNum = data.data.serialNumbers[i];
@@ -1098,6 +1098,21 @@ class NcIdentificationController extends NonconformanceController {
                 this.numberOfSn = this.traceBySerialGridData.length;
             }
         });
+    }
+
+    removeSerialNum() {
+        if (this.traceBySerialGridSelectedData) {
+            for (var i = this.traceBySerialGridData.length - 1; i--;) {
+                if (this.traceBySerialGridData[i].serialNumber === this.traceBySerialGridSelectedData) {
+                    this.traceBySerialGridData.splice(i, 1);
+                }
+            }
+            //this.traceBySerialGridData.filter(e => e.serialNumber !== this.traceBySerialGridSelectedData);
+            getGridInstance(this.traceBySerialGridContainer).refresh();
+        } else {
+            this.warningMessage = this.vari[0].PLEASE_SELECT_THE_SERIAL_NUMBER;
+            angular.element('#warningMessNcIdent').modal('show');
+        }
     }
 
     validateTraceBySerial() {
@@ -3222,6 +3237,7 @@ class NcIdentificationController extends NonconformanceController {
                     // this.followUpAttachSettings.attachmentGrp =   e.selectedRowsData[0].attachGrpFollowup;
                     this.selectedRowIndex = gridGetRowIndexByKey(this.traceBySerialGridContainer, e.selectedRowsData[0]);
                 }
+                this.traceBySerialGridSelectedData = e.selectedRowsData[0].serialNumber;
             }
             if (e.selectedRowsData.length == 0 && e.currentDeselectedRowKeys.length > 0) {
                 e.component.selectRowsByIndexes(this.selectedRowIndex);
