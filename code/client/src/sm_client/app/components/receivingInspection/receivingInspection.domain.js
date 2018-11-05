@@ -1,4 +1,4 @@
-// LINT_TAG 709C996F881979AE50BE3DE92021E778B934F1D11994CC05D04797314A14F6C
+// LINT_TAG ED14D03B5D7A147AEA1FFB7263DDC35CFD3B580449D1B1A56A639B6C65B1D716
 'use strict';
 import $log from 'hlog';
 
@@ -37,6 +37,13 @@ class ReceivingInspectionDomain {
         this.currentRINonTraceableResultResults = [];
         this.firstRINonTraceableResultLoad = false;
         this.currentRINonTraceableResultIndex = 0;
+
+        // Traceable Result
+        this.RITraceableResultData = [];
+        this.currentRITraceableResultRecord = {};
+        this.currentRITraceableResultResults = [];
+        this.firstRITraceableResultLoad = false;
+        this.currentRITraceableResultIndex = 0;
     }
 
     clearQueryCheckBoxData(){

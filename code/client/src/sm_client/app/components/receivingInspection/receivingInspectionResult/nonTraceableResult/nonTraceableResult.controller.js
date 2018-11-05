@@ -1,4 +1,4 @@
-// LINT_TAG 73840DDD968DD2B25CB164F9FFB18FC0D18E3A988EFF47C3A2FA6BC472C502DE
+// LINT_TAG 1ADCFC10C3B1965C36F18F68C4E78005AAF71F303AFBC9E384F285B169922DD5
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../../receivingInspection.controller'
@@ -28,7 +28,6 @@ class NonTraceableResultController extends ReceivingInspectionController {
         let self = this;
 
         $scope.$on('RECEIVING_INSPECTION_RECORD_CHANGED', function (event, arg) {
-            self.changeSelectedRow();
         });
         this.mapSource = new DevExpress.data.DataSource({
             store: this.domain.RINonTraceableResultData.slice(),
@@ -123,9 +122,9 @@ class NonTraceableResultController extends ReceivingInspectionController {
                 }
             }
         };
-        gridConfig.stateStoring = initGridStateStoring(self, self.RINonTraceableResultGridContainer, self.receivingInspectionGenericName);
+        gridConfig.stateStoring = initGridStateStoring(self, self.RINonTraceableResultGridContainer, self.RINonTraceableResultGenericName);
         gridConfig.onToolbarPreparing = (e) => {
-            getToolBarConfig(e, self, self.RINonTraceableResultGridContainer, self.receivingInspectionGenericName, self.gridConfigList, self.vari[0]);
+            getToolBarConfig(e, self, self.RINonTraceableResultGridContainer, self.RINonTraceableResultGenericName, self.gridConfigList, self.vari[0]);
         };
         gridConfig.onRowClick = (e) => {
             this.domain.currentRINonTraceableResultRecord = e.data
