@@ -1,3 +1,4 @@
+// LINT_TAG 68230C81309F92607292B03A4BDB5BD72840F35F9E8EA5AB2B2ED2A64A76E221
 'use strict';
 import $log from 'hlog';
 import AuditAdministrationController from '../../auditAdministration.controller';
@@ -5,8 +6,8 @@ import GridController from '../../../grid/grid.controller';
 import { gridGetSelectedRowKeys , getGridInstance } from '../../../grid/grid.controller';
 
 class AmPartGroupQueryController extends AuditAdministrationController {
-    constructor(amPartGroupQueryService, dataService, $state, auditadministrationdomain, $stateParams, $q, $scope) {
-        super('amPartGroupQuery', dataService, auditadministrationdomain, $state, $stateParams, $q, $scope);
+    constructor(amPartGroupQueryService, dataService, $state, auditadministrationdomain, $stateParams, $q, $scope, $timeout) {
+        super('amPartGroupQuery', dataService, auditadministrationdomain, $state, $stateParams, $q, $scope, $timeout);
         // super.activate();
         this.dataService = dataService;
         this.scope = $scope
@@ -32,8 +33,8 @@ class AmPartGroupQueryController extends AuditAdministrationController {
             else{
                 this.auditadministrationdomain.cleanDomainForPartGroupToCommonCrit();
                 this.auditadministrationdomain.setPartGroupListForUI(data.partGroupList);
-                // this.auditadministrationdomain.setCommodityList({});
-                // this.$state.go('app.auditadministration.ampartgrouplist');
+                // this.auditadministrationdomain.setPartGroupList({});
+                this.$state.go('app.auditadministration.ampartgrouplist');
             }
         })
     }
