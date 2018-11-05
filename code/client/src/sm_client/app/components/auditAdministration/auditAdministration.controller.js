@@ -1,4 +1,4 @@
-// LINT_TAG A5FF16E7CE8A63D0DE4B99C07BDE179D95BA1B681937351E17F1C5856D43B574
+// LINT_TAG 73030B33346AB2CE80677821BA49067877F133E0864386DD01234C40F7F31596
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -159,6 +159,46 @@ class AuditAdministrationController extends ComponentController {
             this.auditTypeDesc = rowData.typeDesc
             this.auditadministrationdomain.currentAuditTypeData = rowData;
             this.scope.$broadcast('AUDIT_TYPE_CHANGED');
+        }
+    }
+
+    
+
+    // Part Group to Common Crit Rel
+    moveToFirstPartGroup(){
+        if(this.auditadministrationdomain.partGroupList && this.auditadministrationdomain.partGroupList.length > 1){
+            this.auditadministrationdomain.currentPartGroupRecordIndex = 0;
+            this.updateHeaderPartGroup(this.auditadministrationdomain.partGroupList[this.auditadministrationdomain.currentPartGroupRecordIndex]);
+        }
+
+    }
+    moveToPrevPartGroup(){
+        if (this.auditadministrationdomain.partGroupList && this.auditadministrationdomain.partGroupList.length > 1 && this.auditadministrationdomain.currentPartGroupRecordIndex > 0){
+            this.auditadministrationdomain.currentPartGroupRecordIndex--;  
+            this.updateHeaderPartGroup(this.auditadministrationdomain.partGroupList[this.auditadministrationdomain.currentPartGroupRecordIndex]);              
+        }
+                        
+    }
+    moveToNextPartGroup(){
+        if (this.auditadministrationdomain.partGroupList && this.auditadministrationdomain.partGroupList.length > 1 && this.auditadministrationdomain.currentPartGroupRecordIndex < this.auditadministrationdomain.partGroupList.length-1){
+            this.auditadministrationdomain.currentPartGroupRecordIndex++;  
+            this.updateHeaderPartGroup(this.auditadministrationdomain.partGroupList[this.auditadministrationdomain.currentPartGroupRecordIndex]);              
+        }
+            
+    }
+    moveToLastPartGroup(){
+        if(this.auditadministrationdomain.partGroupList && this.auditadministrationdomain.partGroupList.length > 1){
+            this.auditadministrationdomain.currentPartGroupRecordIndex = this.auditadministrationdomain.partGroupList.length-1;
+            this.updateHeaderPartGroup(this.auditadministrationdomain.partGroupList[this.auditadministrationdomain.currentPartGroupRecordIndex]); 
+        }
+    }
+
+    updateHeaderPartGroup(rowData){
+        if(rowData){
+            this.partGroup = rowData.partGroup
+            this.partGroupDesc = rowData.partGroupDesc
+            this.auditadministrationdomain.currentPartGroupData = rowData;
+            this.scope.$broadcast('PART_GROUP_CHANGED');
         }
     }
     

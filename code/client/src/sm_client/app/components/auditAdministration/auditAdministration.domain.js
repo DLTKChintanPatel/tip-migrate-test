@@ -1,4 +1,4 @@
-// LINT_TAG 1FCF5EF6E224E00E885C2519B802FD08220F96F4E964089115192E28EDF9E01D
+// LINT_TAG F9A201EAA09C5B1F1BECF4860BBFE50913AD93B37C634D202DF4C14870E126D6
 
 import $log from 'hlog';
 
@@ -86,6 +86,7 @@ class AuditAdministrationDomain {
         this.isProcessRelationActive = false;
         this.isCommodityRelationActive = false;
         this.isAuditTypeRelationActive = false
+        this.isPartGroupRelationActive = false
     }
 
     // Commodity to Common Crit Rel
@@ -201,11 +202,11 @@ class AuditAdministrationDomain {
         return this.partGroupList
     }
 
-    getCurrentPartGroupCodeData(){
+    getCurrentPartGroupData(){
         return this.currentPartGroupData 
     }
 
-    setCurrentPartGroupCodeData(data){
+    setCurrentPartGroupData(data){
         this.currentPartGroupData = data
     }
 
