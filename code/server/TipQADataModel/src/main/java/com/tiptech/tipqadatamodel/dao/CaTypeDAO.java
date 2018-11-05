@@ -1,4 +1,4 @@
-// LINT_TAG EB4A658FADC7427D8822317FCD457C937A935BA2A9277E36A4CAD52833B4153E
+// LINT_TAG A3F822A5A4156DF377A3EA211BD5FEA85F994FC398EE34C1B5FE3ECF44449A3E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -83,7 +83,7 @@ public class CaTypeDAO {
         ca.add(Restrictions.eq("type", type));
         ca.addOrder(Order.desc("typeRev"));
         List<CaType> caTypes = (List<CaType>)ca.list();
-        if(caTypes != null && caTypes.isEmpty()) {
+        if(caTypes != null && !caTypes.isEmpty()) {
             return caTypes.get(0);
         } else {
             return null;
