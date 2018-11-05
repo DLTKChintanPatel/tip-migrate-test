@@ -1,4 +1,4 @@
-// LINT_TAG 698E73B7A1216DEE266103BDB2D315ADCD2EB99409748B6F2260E999BDD2D2DC
+// LINT_TAG B2B42EFB275B4ADC1DBF7369BC8168F376E086B912FE6EB5E9545A8A00D837C0
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -93,11 +93,12 @@ public class LowerLevelResponseDTO extends BaseDTO {
     private String llPartPlanner;
     private String phantomNextAssembly;
     private String ecpNumber;
+    private Long stepOrder;
 
     // from sn_trans_curr
-    private String operationCode;
-    private Long stepOrder;
-    private Long stepOrderSub;
+//    private String operationCode;
+//    private Long stepOrder;
+//    private Long stepOrderSub;
 
     // from GItemMaster
     private String partDesc;
@@ -194,9 +195,9 @@ public class LowerLevelResponseDTO extends BaseDTO {
         this.totalQuantity = queryResult[74] != null ? new BigDecimal( ( (Number) queryResult[74] ).toString() ) : null;
         this.partCriticality = (String) queryResult[75];
         this.externallyManaged = (String) queryResult[76];
-        this.operationCode = (String) queryResult[77];
-        this.stepOrder = queryResult[78] != null ? ( (BigDecimal) queryResult[78] ).longValue() : null;
-        this.stepOrderSub = queryResult[79] != null ? ( (BigDecimal) queryResult[79] ).longValue() : null;
+//        this.operationCode = (String) queryResult[77];
+        this.stepOrder = queryResult[77] != null ? ( (BigDecimal) queryResult[77] ).longValue() : null;
+//        this.stepOrderSub = queryResult[79] != null ? ( (BigDecimal) queryResult[79] ).longValue() : null;
         this.isDeleted = false;
         this.isModified = false;
         this.isInserted = false;
@@ -818,28 +819,12 @@ public class LowerLevelResponseDTO extends BaseDTO {
         this.externallyManaged = externallyManaged;
     }
 
-    public String getOperationCode () {
-        return operationCode;
-    }
-
-    public void setOperationCode ( String operationCode ) {
-        this.operationCode = operationCode;
-    }
-
     public Long getStepOrder () {
         return stepOrder;
     }
 
     public void setStepOrder ( Long stepOrder ) {
         this.stepOrder = stepOrder;
-    }
-
-    public Long getStepOrderSub () {
-        return stepOrderSub;
-    }
-
-    public void setStepOrderSub ( Long stepOrderSub ) {
-        this.stepOrderSub = stepOrderSub;
     }
 
     public List<String> getSerialNumList () {

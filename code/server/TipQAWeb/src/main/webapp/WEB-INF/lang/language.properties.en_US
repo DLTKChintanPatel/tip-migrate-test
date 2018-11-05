@@ -5902,7 +5902,10 @@ DUPLICATE_CA_TYPE_TO_DEFECT_LOC_REL = A duplicate CA Type to Defect Location Rel
 PROJECT_ACCESS = Project Access
 ALLOW_ACCESS_TO_ONLY_THESE_PROJECTS = Allow Access To Only These Projects
 DENY_ACCESS_TO_THESE_PROJECTS = Deny Access To These Projects
-MANAGE_PUBLIC_GRID_SETTINGS = Manage Public Grid Settings
+
+
 CH_MEDWATCH_3500A_REPORT_TYPE = CH Medwatch 3500A Report Type
 CH_MEDWATCH_3500A_REPORT  = CH Medwatch 3500A Report
-DUPLICATE_AM_TYPE_REL_EXIST = A duplicate AM Type Relation already exists. Please re-enter.
+DUPLICATE_AM_TYPE_REL_EXIST = A duplicate AM Type Relation already exists. Please re-enter.MANAGE_PUBLIC_GRID_SETTINGS = Manage Public Grid Settings
+REMOVE = Remove
+PLEASE_SELECT_THE_SERIAL_NUMBER = Please select the serial number.
