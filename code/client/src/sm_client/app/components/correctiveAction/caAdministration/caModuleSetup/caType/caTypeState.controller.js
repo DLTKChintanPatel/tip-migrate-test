@@ -1,4 +1,4 @@
-// LINT_TAG CDE6F357EB7E501431CA52475FCF355AE998E3FF9D2C3BD938C6BF13ECC74363
+// LINT_TAG BA4C9A6558E1AF05F15113E7DEDAD0B09D22F0394519CBD24DB145B29D7B1689
 'use strict';
 import CaTypeController from './caType.controller'
 
@@ -96,7 +96,57 @@ class CaTypeStateController extends CaTypeController {
         }
     }
 
+    saveChanges() {
+        this.convertDataForServer(this.domain.currentSelectedRecord);
+        let params = {
+            caTypeRecord: this.domain.currentSelectedRecord,
+            businessUnit: this.userData.businessUnit,
+            isNew: this.domain.newRecord
+        }
+        if(params.caTypeRecord.type && params.caTypeRecord.type != '') {
+            this.caTypeService.updateSaveCaTypeRecord(params).then(data => {
+                if(data.message) {
+                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.domain.currentSelectedRecordOriginalData = data.caTypeRecord;
+                    this.convertDataForUi(this.domain.currentSelectedRecordOriginalData);
+                    this.domain.currentSelectedRecord = angular.copy(this.domain.currentSelectedRecordOriginalData);
+                    this.updateCaTypeGridData();
+                    this.clearDomainFlags();
+                }
+            })
+        } else {
+            this.messageDialogBoxService.show("Enter CA Type", this.enums.MESSAGE_DIALOG_BOX.OK);
+        }
+    }
+
+    updateCaTypeGridData() {
+        if(this.domain.currentSelectedRecordOriginalData.typeRev > 1) {
+            if(this.domain.caTypeGridOriginalData && this.domain.caTypeGridOriginalData.length > 0) {
+                let rowIndex = this.domain.caTypeGridOriginalData.findIndex(item => item.type == this.domain.currentSelectedRecordOriginalData.type);
+                if(rowIndex != -1) {
+                    this.domain.caTypeGridOriginalData[rowIndex] = this.domain.currentSelectedRecordOriginalData;
+                }
+            }
+            if(this.domain.caTypeGridData && this.domain.caTypeGridData.length > 0) {
+                let rowIndex = this.domain.caTypeGridData.findIndex(item => item.type == this.domain.currentSelectedRecordOriginalData.type);
+                if(rowIndex != -1) {
+                    this.domain.caTypeGridData[rowIndex] = this.domain.currentSelectedRecordOriginalData;
+                    this.createMapSource();
+                }
+            }
+            if(this.domain.caTypeGridResults && this.domain.caTypeGridResults.length > 0) {
+                let rowIndex = this.domain.caTypeGridResults.findIndex(item => item.type == this.domain.currentSelectedRecordOriginalData.type);
+                if(rowIndex != -1) {
+                    this.domain.caTypeGridResults[rowIndex] = this.domain.currentSelectedRecordOriginalData;
+                }
+            }
+        }
+    }
+
     cancelChanges() {
+        this.domain.currentSelectedRecord = angular.copy(this.domain.currentSelectedRecordOriginalData);
         this.clearDomainFlags();
         this.scope.$broadcast('CANCEL_CA_TYPE_CHANGES');
     }

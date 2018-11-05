@@ -1,4 +1,4 @@
-// LINT_TAG 54D2941A0FB6AB0D946DB70019F06D80919C08875753BB32A6B539C14AB2507
+// LINT_TAG A5DAF41F3FE0D14EE5CBE8B558910291AC99C036E3E4AEDEEFD50D054BAFF53E
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1715,6 +1715,10 @@ class DataService {
 
     deleteCaTypeRecord(params) {
         return this.doPut('ca/deleteCaTypeRecord', params);
+    }
+
+    updateSaveCaTypeRecord(params) {
+        return this.doPut('ca/updateSaveCaTypeRecord', params);
     }
 
     validatePO ( params ) {

@@ -1,4 +1,4 @@
-// LINT_TAG 264C8D6D348CE718A0E328A00F60A01BD8B231F4A3D85111C8513B91DF9517BC
+// LINT_TAG DADD33AE93942ADFA4AAD095800AF6F1D4453C64E63E79EDA45F9F1ED8DD2B86
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../../components.controller';
@@ -49,6 +49,7 @@ class CaTypeController extends ComponentController {
 
     setRecord(record) {
         this.domain.currentSelectedRecord = record;
+        this.domain.currentSelectedRecordOriginalData = angular.copy(this.domain.currentSelectedRecord);
         this.Scope.$broadcast('CA_TYPE_RECORD_CHANGED');
     }
 
@@ -56,10 +57,6 @@ class CaTypeController extends ComponentController {
         this.domain.recordEdited = false;
         this.domain.newRecord = false;
         this.domain.saveDataDisable = true;
-    }
-
-    saveChanges() {
-        this.Scope.$broadcast('SAVE_WORK_SHIFT_CHANGES');
     }
 
     recordIsEdited() {
@@ -72,6 +69,11 @@ class CaTypeController extends ComponentController {
             store: this.domain.caTypeGridData.slice(),
             paginate: false
         });
+    }
+
+    dataModified() {
+        this.domain.isEditMode = true;
+        this.domain.saveDataDisable = false;
     }
 
     convertDataForUi(item) {
@@ -97,6 +99,30 @@ class CaTypeController extends ComponentController {
         item.allowTypeEditTaskPlanReqValue = item.allowTypeEditTaskPlanReq == 'T' ? true : false;
         item.editTaskPlanDateCompleteValue = item.editTaskPlanDateComplete == 'T' ? true : false;
         item.activateParallelEmailsValue = item.activateParallelEmails == 'T' ? true : false;
+    }
+
+    convertDataForServer(item) {
+        item.autoAssignAuthorWa = item.autoAssignAuthorWaValue == true ? 'T' : 'F';
+        item.autoAssignAuthorWfl = item.autoAssignAuthorWflValue == true ? 'T' : 'F';
+        item.autoAssignAuthorWcl = item.autoAssignAuthorWclValue == true ? 'T' : 'F';
+        item.activateFirstPass = item.activateFirstPassValue == true ? 'T' : 'F';
+        item.activateHumanFactor = item.activateHumanFactorValue == true ? 'T' : 'F';
+        item.emergencyResponse = item.emergencyResponseValue == true ? 'T' : 'F';
+        item.containment = item.containmentValue == true ? 'T' : 'F';
+        item.useRiskAssessment = item.useRiskAssessmentValue == true ? 'T' : 'F';
+        item.effectiveness = item.effectivenessValue == true ? 'T' : 'F';
+        item.mustEnterContainmentText = item.mustEnterContainmentTextValue == true ? 'T' : 'F';
+        item.mustEnterEffectivenessText = item.mustEnterEffectivenessTextValue == true ? 'T' : 'F';
+        item.calcRespWWrkday = item.calcRespWWrkdayValue == true ? 'T' : 'F';
+        item.calcWflDueWithDefFlwDays = item.calcWflDueWithDefFlwDaysValue == true ? 'T' : 'F';
+        item.disableTaskPlan = item.disableTaskPlanValue == true ? 'T' : 'F';
+        item.activateTaskPlanningDis = item.activateTaskPlanningDisValue == true ? 'T' : 'F';
+        item.mustCompleteAssignTo = item.mustCompleteAssignToValue == true ? 'T' : 'F';
+        item.restrictTaskCompletion = item.restrictTaskCompletionValue == true ? 'T' : 'F';
+        item.consolidateTaskPlan = item.consolidateTaskPlanValue == true ? 'T' : 'F';
+        item.allowTypeEditTaskPlanReq = item.allowTypeEditTaskPlanReqValue == true ? 'T' : 'F';
+        item.editTaskPlanDateComplete = item.editTaskPlanDateCompleteValue == true ? 'T' : 'F';
+        item.activateParallelEmails = item.activateParallelEmailsValue == true ? 'T' : 'F';
     }
 }
 
