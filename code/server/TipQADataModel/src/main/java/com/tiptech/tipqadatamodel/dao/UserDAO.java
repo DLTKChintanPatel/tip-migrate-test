@@ -1,4 +1,4 @@
-// LINT_TAG 2AB9450FBB6CA2E798AD24D9CB475791FED6195307CAA1016A966669081172A3
+// LINT_TAG F865881E39DA7A7CEDB1E382071E600C798D4ADB6895510A246575016C5F95F
 package com.tiptech.tipqadatamodel.dao;
 
 import com.chilkatsoft.CkGlobal;
@@ -138,8 +138,8 @@ public class UserDAO extends BaseDAO {
         return response;      
     }
 
-    public Boolean UpdatePassword(String loginid, String password, String passwordSalt, String whoModified, String chgPwNextLogin) {
-        Date chgDate = dateUtils.getDate();
+    public Boolean UpdatePassword(String loginid, String password, String passwordSalt, String whoModified, String chgPwNextLogin) throws SQLException {
+        Date chgDate = dateUtils.getCurrentDBDate();
         boolean result = false;
 
         Session session = sessionFactory.getCurrentSession();

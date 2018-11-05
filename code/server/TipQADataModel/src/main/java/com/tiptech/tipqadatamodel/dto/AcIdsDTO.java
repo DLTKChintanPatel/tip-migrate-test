@@ -1,6 +1,10 @@
-// LINT_TAG AD6143BB9FDE479000A857DF3CEE3352C547F9BB581EC42782DB098C354B2AE2
+// LINT_TAG C45D55FA71BCA0D5844D15A1315D3FB76AB10C6F251E4DC628F924F8F855DAFE
 package com.tiptech.tipqadatamodel.dto;
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
 import java.util.Date;
 
 public class AcIdsDTO {
@@ -23,7 +27,11 @@ public class AcIdsDTO {
     private String receiveChEmail;
     private String loginidAlias;
     private String receiveTmEmail;
+    @JsonSerialize(using=JsonDateDetailedSerializer.class)
+    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
     private Date lastLoggedInDate;
+    @JsonSerialize(using=JsonDateDetailedSerializer.class)
+    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
     private Date dateModified;
     private String whoModified;
     private long revision;
