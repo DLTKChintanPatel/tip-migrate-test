@@ -1,4 +1,4 @@
-// LINT_TAG 832BA6946F52E77FD0A4579B3BA38133E4E723CC2CEB71D7A9252DD8BAC00DB6
+// LINT_TAG D5C362F35DBEFDE6320CE1F454E8720051FD408E8F274E9939F86D05B8EADA9D
 'use strict';
 import $log from 'hlog';
 import { getGridInstance } from '../../grid/grid.controller';
@@ -725,10 +725,10 @@ class tcDetailService {
             },
             {
                 "alignment":    'center',
-                "dataField":    'operationCode',
+                "dataField":    'stepOrder',
                 "allowEditing": false,
-                "visible":      false,
-                "caption":      lang.OPERATION_CODE
+                "visible":      true,
+                "caption":      lang.STEP_ORDER
             },
             {
                 "alignment":    'center',
