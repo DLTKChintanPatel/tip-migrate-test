@@ -101,7 +101,8 @@ class loginIdSupplierAccessController extends LoginIdController {
                         alignment: 'center',
                         dataField: 'siteCode',
                         caption: this.vari[0].SITE_CODE,
-                        visibleIndex: 3
+                        visibleIndex: 3,
+                        allowEditing: this.activateBySiteCode
                     }
                 );
             }
@@ -148,6 +149,11 @@ class loginIdSupplierAccessController extends LoginIdController {
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
 
+        }
+
+        gridConfig.onEditingStart = (e) => {
+            $log.info('onEditingStart', e);
+             e.component.columnOption("siteCode", "allowEditing", this.activateBySiteCode);
         }
 
         gridConfig.onRowClick = (e) => {
