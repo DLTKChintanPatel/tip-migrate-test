@@ -1,3 +1,4 @@
+// LINT_TAG CA0F6E003A77BE7B5D1C43505BEF7CE278650FEA019CB2ECA169C63F7DE54EE4
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -18,7 +19,7 @@ let amcommodityquery = angular.module('amcommodityquery', [
         $urlRouterProvider.otherwise('/');
 
         $stateProvider
-            .state('app.auditadministration.amcommodityquery', {
+            .state('app.amcommoditytocommonrelation.amcommodityquery', {
                 url: '/amcommodityquery',
                 template: '<amcommodityquery></amcommodityquery>'
             });

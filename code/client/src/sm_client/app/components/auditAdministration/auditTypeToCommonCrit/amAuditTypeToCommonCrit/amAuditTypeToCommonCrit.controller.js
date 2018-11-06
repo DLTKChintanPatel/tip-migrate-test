@@ -1,13 +1,14 @@
-// LINT_TAG 459903A782CFC4249A992E418626D4601E768BE82770AB0E3CFDCF03D20279E5
+// LINT_TAG F72F1C7BA270514D37DE2F4C5163173B770402BD8667C6D926981E207077183D
 'use strict';
 import $log from 'hlog';
-import AuditAdministrationController from '../../auditAdministration.controller';
+import AuditTypeToCommonRelationController from '../amAuditTypeToCommonRelation.controller';
 import GridController from '../../../grid/grid.controller';
-import { gridGetSelectedRowKeys , getGridInstance, gridSelectRows, gridSaveEditData, gridGetRowIndexByKey, gridGetSelectedRowsDataAll } from '../../../grid/grid.controller';
+import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, getQueryConfig, getToolBarConfig, initGridStateStoring } from '../../../grid/grid.controller';
+import { openCommonCriteriaFindForm } from '../../../common/commonCriteriaFindForm/commonCriteriaFindForm.controller';
 
-class AmAuditTypeToCommonCritController extends AuditAdministrationController {
-    constructor(amAuditTypeToCommonCritService, dataService, $state, auditadministrationdomain, $stateParams, $q, $scope, $timeout) {
-        super('amAuditTypeToCommonCrit', dataService, auditadministrationdomain, $state, $stateParams, $q, $scope, $timeout);
+class AmAuditTypeToCommonCritController extends AuditTypeToCommonRelationController {
+    constructor(amAuditTypeToCommonCritService, dataService, $state, amaudittypetocommonrelationdomain, $stateParams, $q, $scope, $timeout) {
+        super('amAuditTypeToCommonCrit', dataService, amaudittypetocommonrelationdomain, amAuditTypeToCommonCritService, $state, $stateParams, $q, $scope, $timeout);
         // super.activate();
         this.amAuditTypeToCommonCritListGridContainer = 'amAuditTypeToCommonCritListGridContainer';
         this.commonCritListGridContainer = 'commonCritListGridContainer'
@@ -15,7 +16,7 @@ class AmAuditTypeToCommonCritController extends AuditAdministrationController {
         this.queryInactiveCriterias = false;
         this.isScreenReadOnly = false;
         this.amAuditTypeToCommonCritService = amAuditTypeToCommonCritService;
-        this.auditadministrationdomain = auditadministrationdomain;
+        this.domain = amaudittypetocommonrelationdomain;
         this.userData = this.dataService.getUser().getUserData();
         if(this.userData.menuAccessMap.AMfrmAmAuditToCrit389.accessType == "V"){
             this.isScreenReadOnly = true
@@ -41,7 +42,7 @@ class AmAuditTypeToCommonCritController extends AuditAdministrationController {
     }
 
     loadCommonCritList(){
-        let currentAuditTypeCode = this.auditadministrationdomain.getCurrentAuditTypeCodeData();
+        let currentAuditTypeCode = this.domain.getCurrentAuditTypeCodeData();
         if(currentAuditTypeCode && $('#auditType').val()){
             let params ={
                 auditTypeCode: currentAuditTypeCode.auditTypeCode,
@@ -176,7 +177,7 @@ class AmAuditTypeToCommonCritController extends AuditAdministrationController {
     }
 
     openCommonCritQueryModal(){
-        if(this.auditadministrationdomain.getCurrentAuditTypeCodeData().auditTypeCode){
+        if(this.domain.getCurrentAuditTypeCodeData().auditTypeCode){
             angular.element('#commonCriteriaQueryModal3').modal('show');
             this.commonCritListGridData = []
             this.clearFields();
@@ -233,7 +234,7 @@ class AmAuditTypeToCommonCritController extends AuditAdministrationController {
         let dataGrid = getGridInstance(this.commonCritListGridContainer);
         let selectedCriterias = dataGrid.getSelectedRowsData();
         if(selectedCriterias && selectedCriterias.length > 0){
-            let currentAuditTypeCode = this.auditadministrationdomain.getCurrentAuditTypeCodeData();
+            let currentAuditTypeCode = this.domain.getCurrentAuditTypeCodeData();
             let allRecords = []
             let params ={
                 auditTypeCode: currentAuditTypeCode.auditTypeCode,
@@ -278,7 +279,7 @@ class AmAuditTypeToCommonCritController extends AuditAdministrationController {
                                     critCodeOrder: selectedCriterias[i].critCodeOrder,
                                     origBusinessUnit: selectedCriterias[i].businessUnit,
                                     businessUnit: this.userData.businessUnit,
-                                    auditTypeCode: this.auditadministrationdomain.getCurrentAuditTypeCodeData().auditTypeCode,
+                                    auditTypeCode: this.domain.getCurrentAuditTypeCodeData().auditTypeCode,
                                     rStatus: "A"
                                 }
                                 this.amAuditTypeToCommonCritListGridData.push(criteriaObj)
@@ -298,7 +299,7 @@ class AmAuditTypeToCommonCritController extends AuditAdministrationController {
         if(this.amAuditTypeToCommonCritListGridData && this.amAuditTypeToCommonCritListGridData.length > 0){
             let params = {
                 auditAuditTypeToCommonCritList: this.amAuditTypeToCommonCritListGridData,
-                auditTypeCode: this.auditadministrationdomain.getCurrentAuditTypeCodeData().auditTypeCode,
+                auditTypeCode: this.domain.getCurrentAuditTypeCodeData().auditTypeCode,
                 businessUnit: this.userData.businessUnit,
                 parentBusinessUnit: this.userData.masterBusinessUnit,
                 allowQueryLbuCodeMaint: this.userData.consolidatedSecurityGroup.allowQueryLbuCodeMaint,
@@ -330,14 +331,14 @@ class AmAuditTypeToCommonCritController extends AuditAdministrationController {
                     critCodeOrder: selectedCriterias[i].critCodeOrder,
                     origBusinessUnit: selectedCriterias[i].origBusinessUnit,
                     businessUnit: selectedCriterias[i].businessUnit,
-                    auditTypeCode: this.auditadministrationdomain.getCurrentAuditTypeCodeData().auditTypeCode,
+                    auditTypeCode: this.domain.getCurrentAuditTypeCodeData().auditTypeCode,
                     rStatus: "A"
                 }
                 criteriasToBeActivated.push(criteriaObj)
             }
             let params = {
                 auditAuditTypeToCommonCritList:criteriasToBeActivated ,
-                auditTypeCode: this.auditadministrationdomain.getCurrentAuditTypeCodeData().auditTypeCode,
+                auditTypeCode: this.domain.getCurrentAuditTypeCodeData().auditTypeCode,
                 businessUnit: this.userData.businessUnit,
                 parentBusinessUnit: this.userData.masterBusinessUnit,
                 allowQueryLbuCodeMaint: this.userData.consolidatedSecurityGroup.allowQueryLbuCodeMaint,
@@ -362,7 +363,7 @@ class AmAuditTypeToCommonCritController extends AuditAdministrationController {
         if(selectedCriteriaRelationToBeDeactivated &&  selectedCriteriaRelationToBeDeactivated.length > 0 && selectedCriteriaRelationToBeDeactivated[0].businessUnit == this.userData.businessUnit){
             let params = {
                 auditAuditTypeToCommonCritList: selectedCriteriaRelationToBeDeactivated,
-                auditTypeCode: this.auditadministrationdomain.getCurrentAuditTypeCodeData().auditTypeCode,
+                auditTypeCode: this.domain.getCurrentAuditTypeCodeData().auditTypeCode,
                 businessUnit: this.userData.businessUnit,
                 parentBusinessUnit: this.userData.masterBusinessUnit,
                 allowQueryLbuCodeMaint: this.userData.consolidatedSecurityGroup.allowQueryLbuCodeMaint,
@@ -391,7 +392,7 @@ class AmAuditTypeToCommonCritController extends AuditAdministrationController {
             passFailedRequired: false,
             businessUnit: this.userData.businessUnit,
             origBusinessUnit: '',
-            auditTypeCode: this.auditadministrationdomain.getCurrentAuditTypeCodeData().auditTypeCode,
+            auditTypeCode: this.domain.getCurrentAuditTypeCodeData().auditTypeCode,
         };
         this.amAuditTypeToCommonCritListGridData.push(newAuditTypeToCommonCrit);
         const newRowIndex = this.amAuditTypeToCommonCritListGridData.length - 1;

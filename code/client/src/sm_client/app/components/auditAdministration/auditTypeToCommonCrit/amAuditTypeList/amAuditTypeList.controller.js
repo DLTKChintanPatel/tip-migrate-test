@@ -1,24 +1,24 @@
-// LINT_TAG 575B6352B804B325DF19A47053186DD119A674CD1575CF0DB8197DBA0A566373
+// LINT_TAG A3D03BC7A80EBE229A73FD2D20E6B998FF1F031ADFAE7FA957B0D4AFA630E0DE
 'use strict';
 import $log from 'hlog';
-import AuditAdministrationController from '../../auditAdministration.controller';
+import AuditTypeToCommonRelationController from '../amAuditTypeToCommonRelation.controller';
 import GridController from '../../../grid/grid.controller';
-import { gridGetSelectedRowKeys , getGridInstance } from '../../../grid/grid.controller';
+import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, getQueryConfig, getToolBarConfig, initGridStateStoring } from '../../../grid/grid.controller';
 
-class AmAuditTypeListController extends AuditAdministrationController {
-    constructor(amAuditTypeListService, dataService, $state, auditadministrationdomain, $stateParams, $q, $scope) {
-        super('amAuditTypeList', dataService, auditadministrationdomain, $state, $stateParams, $q, $scope);
+class AmAuditTypeListController extends AuditTypeToCommonRelationController {
+    constructor(amAuditTypeListService, dataService, $state, amaudittypetocommonrelationdomain, $stateParams, $q, $scope, $timeout) {
+        super('amAuditTypeList', dataService, amaudittypetocommonrelationdomain, amAuditTypeListService, $state, $stateParams, $q, $scope, $timeout);
         // super.activate();
         this.amAuditTypeListGridContainer = 'amAuditTypeListGridContainer';
         this.dataService = dataService;
         this.scope = $scope
         this.amAuditTypeListService = amAuditTypeListService;
-        this.auditadministrationdomain = auditadministrationdomain;
+        this.domain = amaudittypetocommonrelationdomain;
         this.userData = this.dataService.getUser().getUserData();
-        // this.auditadministrationdomain.clearScreenFlags();
-        // this.auditadministrationdomain.isAuditTypeRelationActive = true
+        // this.domain.clearScreenFlags();
+        // this.domain.isAuditTypeRelationActive = true
         this.amAuditTypeListGridConfig = this.getGridConfig();
-        this.amAuditTypeListGridData = this.auditadministrationdomain.getAuditTypeListForUI();
+        this.amAuditTypeListGridData = this.domain.getAuditTypeListForUI();
         this.mapSource = new DevExpress.data.DataSource({
             store: this.amAuditTypeListGridData,
             paginate: false
@@ -43,11 +43,11 @@ class AmAuditTypeListController extends AuditAdministrationController {
             dataSource: 'vm.results',
         }
         gridConfig['onInitialized'] = (e) =>{
-            if(!this.isEmpty(this.auditadministrationdomain.auditTypeGridState)){
-                if(!this.isEmpty(this.auditadministrationdomain.currentAuditTypeData)){
-                    this.auditadministrationdomain.auditTypeGridState.selectedRowKeys = this.auditadministrationdomain.currentAuditTypeData
+            if(!this.isEmpty(this.domain.auditTypeGridState)){
+                if(!this.isEmpty(this.domain.currentAuditTypeData)){
+                    this.domain.auditTypeGridState.selectedRowKeys = this.domain.currentAuditTypeData
                 }
-                e.component.state(this.auditadministrationdomain.auditTypeGridState);
+                e.component.state(this.domain.auditTypeGridState);
             }
         }
         let superOnContentReady = gridConfig['onContentReady'];
@@ -57,18 +57,18 @@ class AmAuditTypeListController extends AuditAdministrationController {
             let filter =  dataGrid.getCombinedFilter();
             let sortOptions =  dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
             if(filter){
-                this.auditadministrationdomain.currentAuditTypeData = {}
+                this.domain.currentAuditTypeData = {}
             }
-            if(!this.isEmpty(this.auditadministrationdomain.currentAuditTypeData)){
+            if(!this.isEmpty(this.domain.currentAuditTypeData)){
                 this.changeSelectedRow();
             }else{
                 e.component.selectRowsByIndexes(0);
-                this.auditadministrationdomain.currentAuditTypeData = e.component.getSelectedRowsData()[0]
+                this.domain.currentAuditTypeData = e.component.getSelectedRowsData()[0]
                 this.updateHeaderInfo(e.component.getSelectedRowsData()[0])
             }   
             this.mapSource.filter(filter ? filter: null);
             this.mapSource.sort(sortOptions ? sortOptions:null);
-            this.auditadministrationdomain.auditTypeList = this.mapSource.store()._array;
+            this.domain.auditTypeList = this.mapSource.store()._array;
             // dataGrid.filter(filter);
             let self_ = this
             if (filter || sortOptions){
@@ -76,14 +76,14 @@ class AmAuditTypeListController extends AuditAdministrationController {
                 .done(function (items) {
                     $log.info('My filtered datasource', items);
                     
-                    self_.auditadministrationdomain.auditTypeList= items;
+                    self_.domain.auditTypeList= items;
                 });
             }
 
         }
         gridConfig['onSelectionChanged'] = (e) => {    
             $log.info('onSelectionChanged', e);
-            this.auditadministrationdomain.setCurrentAuditTypeCodeData(e.selectedRowsData[0]);
+            this.domain.setCurrentAuditTypeCodeData(e.selectedRowsData[0]);
             this.updateHeaderInfo(e.selectedRowsData[0]);
             
         }
@@ -94,7 +94,7 @@ class AmAuditTypeListController extends AuditAdministrationController {
         }
         gridConfig['onDisposing'] = (e) => {
             
-            this.auditadministrationdomain.auditTypeGridState = e.component.state() ;
+            this.domain.auditTypeGridState = e.component.state() ;
             $log.info('onDisposing', e);
             
         }
@@ -102,12 +102,12 @@ class AmAuditTypeListController extends AuditAdministrationController {
     }
 
     changeState(){
-        this.$state.go('app.auditadministration.amaudittypetocommoncrit');
+        this.$state.go('app.amaudittypetocommonrelation.amaudittypetocommoncrit');
     }
 
     updateHeaderInfo(data){
         if(data){
-            this.auditadministrationdomain.currentAuditTypeRecordIndex = this.auditadministrationdomain.auditTypeListForUI.indexOf(data);
+            this.domain.currentAuditTypeRecordIndex = this.domain.auditTypeListForUI.indexOf(data);
             $("#auditType").val(data.auditTypeCode)
             $("#auditTypeDesc").val(data.typeDesc)
         }
@@ -116,7 +116,7 @@ class AmAuditTypeListController extends AuditAdministrationController {
 
     changeSelectedRow(){
         let dataGrid = getGridInstance(this.amAuditTypeListGridContainer);
-        dataGrid.selectRows(this.auditadministrationdomain.currentAuditTypeData, false);
+        dataGrid.selectRows(this.domain.currentAuditTypeData, false);
     }
 
     isEmpty(obj) {

@@ -1,21 +1,20 @@
+// LINT_TAG D387E4DB098399AE4126802CEFADBC5D049B0F17AEA970B591DFCFBB2A940BC
 'use strict';
 import $log from 'hlog';
-import AuditAdministrationController from '../../auditAdministration.controller';
+import CommodityToCommonRelation from '../amCommodityToCommonRelation.controller';
 import GridController from '../../../grid/grid.controller';
 import { gridGetSelectedRowKeys , getGridInstance } from '../../../grid/grid.controller';
 
-class AmCommodityQueryController extends AuditAdministrationController {
-    constructor(amCommodityQueryService, dataService, $state, auditadministrationdomain, $stateParams, $q, $scope) {
-        super('amCommodityQuery', dataService, auditadministrationdomain, $state, $stateParams, $q, $scope);
+class AmCommodityQueryController extends CommodityToCommonRelation {
+    constructor(amCommodityQueryService, dataService, $state, amcommoditytocommonrelationdomain, $stateParams, $q, $scope) {
+        super('amCommodityQuery', dataService, amcommoditytocommonrelationdomain, amCommodityQueryService, $state, $stateParams, $q, $scope);
         // super.activate();
         this.dataService = dataService;
         this.scope = $scope
         this.amCommodityQueryService = amCommodityQueryService;
-        this.auditadministrationdomain = auditadministrationdomain;
+        this.amcommoditytocommonrelationdomain = amcommoditytocommonrelationdomain;
         this.userData = this.dataService.getUser().getUserData();
-        this.auditadministrationdomain.clearScreenFlags();
-        this.auditadministrationdomain.isCommodityRelationActive = true
-        this.auditadministrationdomain.cleanDomainForProcessToCommonCrit();
+        this.amcommoditytocommonrelationdomain.isCommodityRelationActive = true
         this.scope.$broadcast('STATE_LOADED', this);
         $("#processCode").val("");
         $("#procCodeDesc").val("");
@@ -35,10 +34,10 @@ class AmCommodityQueryController extends AuditAdministrationController {
                 angular.element('#warningMessage').modal('show');
             }
             else{
-                this.auditadministrationdomain.cleanDomainForCommodityToCommonCrit();
-                this.auditadministrationdomain.setCommodityListForUI(data.commodityCodeList);
-                // this.auditadministrationdomain.setCommodityList({});
-                this.$state.go('app.auditadministration.amcommoditycodelist');
+                this.amcommoditytocommonrelationdomain.cleanDomainForCommodityToCommonCrit();
+                this.amcommoditytocommonrelationdomain.setCommodityListForUI(data.commodityCodeList);
+                // this.amcommoditytocommonrelationdomain.setCommodityList({});
+                this.$state.go('app.amcommoditytocommonrelation.amcommoditycodelist');
             }
         })
     }
