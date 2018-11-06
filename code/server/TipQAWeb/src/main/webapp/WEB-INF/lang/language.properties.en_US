@@ -5906,3 +5906,4 @@ DENY_ACCESS_TO_THESE_PROJECTS = Deny Access To These Projects
 MANAGE_PUBLIC_GRID_SETTINGS = Manage Public Grid Settings
 REMOVE = Remove
 PLEASE_SELECT_THE_SERIAL_NUMBER = Please select the serial number.
+ADD_SERIAL_NUMBERS_NC = Add Serial Numbers to a Nonconformance
