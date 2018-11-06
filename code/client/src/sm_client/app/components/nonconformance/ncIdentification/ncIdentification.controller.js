@@ -1,4 +1,4 @@
-// LINT_TAG 80430F08EF1E1E18CB9061FE2610ECB16DE263936AFD8915B9F034432BDEF30B
+// LINT_TAG A42618DF7BF14B9758D5D53551ACBE7819BF6E7E72AE1854D7DFEAB95F29B2FE
 'use strict';
 import $log from 'hlog';
 import { openAlternatePartFindForm } from '../../common/alternatePartFindForm/alternatePartFindForm.controller';
@@ -166,7 +166,6 @@ class NcIdentificationController extends NonconformanceController {
     activate() {
         super.activate();
         this.isWorkflowEnabled = false;
-
         //physical Accountability checks
         this.paDateCheckedStatus = null;
         this.isPaCommentsUpdating = false;
@@ -941,6 +940,7 @@ class NcIdentificationController extends NonconformanceController {
 
     createSerial() {
         //Modal for Serial Number generation
+        this.disOkRemoveSerialBtn = true;
         angular.element('#traceBySerial').modal('show');
         this.ncPn = this.ncRecord.ncPn;
         this.loadTraceBySerialGrid();
@@ -1092,6 +1092,7 @@ class NcIdentificationController extends NonconformanceController {
                         "serialNumber": serialNum
                     };
                     serialsList.push(serialNumObj);
+                    this.disOkRemoveSerialBtn = false;
                 }
 
                 this.traceBySerialGridData = serialsList;
@@ -1102,12 +1103,16 @@ class NcIdentificationController extends NonconformanceController {
 
     removeSerialNum() {
         if (this.traceBySerialGridSelectedData) {
-            for (var i = this.traceBySerialGridData.length - 1; i--;) {
+            for (var i = 0; i< this.traceBySerialGridData.length; i++) {
                 if (this.traceBySerialGridData[i].serialNumber === this.traceBySerialGridSelectedData) {
                     this.traceBySerialGridData.splice(i, 1);
                 }
             }
-            //this.traceBySerialGridData.filter(e => e.serialNumber !== this.traceBySerialGridSelectedData);
+            if(this.traceBySerialGridData.length == 0){
+                this.disOkRemoveSerialBtn = true;
+            }else{
+                this.disOkRemoveSerialBtn = false;
+            }   
             getGridInstance(this.traceBySerialGridContainer).refresh();
         } else {
             this.warningMessage = this.vari[0].PLEASE_SELECT_THE_SERIAL_NUMBER;
