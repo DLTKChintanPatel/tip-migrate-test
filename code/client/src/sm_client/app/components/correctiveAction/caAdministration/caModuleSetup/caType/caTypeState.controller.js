@@ -1,4 +1,4 @@
-// LINT_TAG A3A351D10ED97EE656A6DBCB0B9DAFC48203F31F8316F12C02A2999A87676778
+// LINT_TAG 73E41D55741723F4D7AC1CB2ED7C762A93C1F63BBBA84CA51EF065A8FCE20F70
 'use strict';
 import CaTypeController from './caType.controller'
 
@@ -144,6 +144,11 @@ class CaTypeStateController extends CaTypeController {
                     this.domain.caTypeGridResults[rowIndex] = this.domain.currentSelectedRecordOriginalData;
                 }
             }
+        } else {
+            this.domain.caTypeGridOriginalData.push(this.domain.currentSelectedRecordOriginalData);
+            this.domain.caTypeGridData.push(this.domain.currentSelectedRecordOriginalData);
+            this.domain.caTypeGridResults.push(this.domain.currentSelectedRecordOriginalData);
+            this.createMapSource();
         }
     }
 
@@ -163,9 +168,9 @@ class CaTypeStateController extends CaTypeController {
             activateParallelEmailsValue: false,
             activateTaskPlanningDis: "F",
             activateTaskPlanningDisValue: false,
-            allowCaInSrRpt: "F",
+            allowCaInSrRptValue: false,
             allowPopupPrinting: "T",
-            allowPortalViewWoCause: "F",
+            allowPortalViewWoCauseValue: false,
             allowTypeEditTaskPlanReq: "F",
             allowTypeEditTaskPlanReqValue: false,
             alwIdentEdit: "F",
@@ -176,8 +181,8 @@ class CaTypeStateController extends CaTypeController {
             alwVdFromWca: "T",
             alwVdFromWcl: "T",
             alwVdFromWfl: "T",
-            appliesToPs: "F",
-            appliesToSr: "F",
+            appliesToPsValue: false,
+            appliesToSrValue: false,
             approveAssignmnt: null,
             attachmentGrp: 0,
             autoAssignAuthorWa: "F",
@@ -213,7 +218,7 @@ class CaTypeStateController extends CaTypeController {
             dfltFollowupDays: null,
             dfltRespDays: null,
             disableTaskPlan: "T",
-            disableTaskPlanValue: true,
+            enableTaskPlanValue: false,
             drawingNumValidate: "O",
             drawingRevValidate: "O",
             editAssocDocsWoReverse: "F",
@@ -384,7 +389,7 @@ class CaTypeStateController extends CaTypeController {
             useCaToProcess: "F",
             useCaToStdText: "F",
             useCaTypeToFactory: "F",
-            useDateResponseReceived: "F",
+            useDateResponseReceivedValue: false,
             useProjectToProgram: "F",
             useRiskAssessment: "F",
             useRiskAssessmentValue: false,

@@ -1,4 +1,4 @@
-// LINT_TAG DADD33AE93942ADFA4AAD095800AF6F1D4453C64E63E79EDA45F9F1ED8DD2B86
+// LINT_TAG 8EC61BF48D986E573B3BCF54580C367086CE7BB062274AEE5BA0E6C569C85336
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../../components.controller';
@@ -91,7 +91,7 @@ class CaTypeController extends ComponentController {
         item.mustEnterEffectivenessTextValue = item.mustEnterEffectivenessText == 'T' ? true : false;
         item.calcRespWWrkdayValue = item.calcRespWWrkday == 'T' ? true : false;
         item.calcWflDueWithDefFlwDaysValue = item.calcWflDueWithDefFlwDays == 'T' ? true : false;
-        item.disableTaskPlanValue = item.disableTaskPlan == 'T' ? true : false;
+        item.enableTaskPlanValue = item.disableTaskPlan == 'T' ? false : true;
         item.activateTaskPlanningDisValue = item.activateTaskPlanningDis == 'T' ? true : false;
         item.mustCompleteAssignToValue = item.mustCompleteAssignTo == 'T' ? true : false;
         item.restrictTaskCompletionValue = item.restrictTaskCompletion == 'T' ? true : false;
@@ -99,6 +99,11 @@ class CaTypeController extends ComponentController {
         item.allowTypeEditTaskPlanReqValue = item.allowTypeEditTaskPlanReq == 'T' ? true : false;
         item.editTaskPlanDateCompleteValue = item.editTaskPlanDateComplete == 'T' ? true : false;
         item.activateParallelEmailsValue = item.activateParallelEmails == 'T' ? true : false;
+        item.allowCaInSrRptValue = item.allowCaInSrRpt == 'T' ? true : false;
+        item.appliesToSrValue = item.appliesToSr == 'T' ? true : false;
+        item.useDateResponseReceivedValue = item.useDateResponseReceived == 'T' ? true : false;
+        item.appliesToPsValue = item.appliesToPs == 'T' ? true : false;
+        item.allowPortalViewWoCauseValue = item.allowPortalViewWoCause == 'T' ? true : false;
     }
 
     convertDataForServer(item) {
@@ -115,7 +120,7 @@ class CaTypeController extends ComponentController {
         item.mustEnterEffectivenessText = item.mustEnterEffectivenessTextValue == true ? 'T' : 'F';
         item.calcRespWWrkday = item.calcRespWWrkdayValue == true ? 'T' : 'F';
         item.calcWflDueWithDefFlwDays = item.calcWflDueWithDefFlwDaysValue == true ? 'T' : 'F';
-        item.disableTaskPlan = item.disableTaskPlanValue == true ? 'T' : 'F';
+        item.disableTaskPlan = item.enableTaskPlanValue == true ? 'F' : 'T';
         item.activateTaskPlanningDis = item.activateTaskPlanningDisValue == true ? 'T' : 'F';
         item.mustCompleteAssignTo = item.mustCompleteAssignToValue == true ? 'T' : 'F';
         item.restrictTaskCompletion = item.restrictTaskCompletionValue == true ? 'T' : 'F';
@@ -123,6 +128,11 @@ class CaTypeController extends ComponentController {
         item.allowTypeEditTaskPlanReq = item.allowTypeEditTaskPlanReqValue == true ? 'T' : 'F';
         item.editTaskPlanDateComplete = item.editTaskPlanDateCompleteValue == true ? 'T' : 'F';
         item.activateParallelEmails = item.activateParallelEmailsValue == true ? 'T' : 'F';
+        item.allowCaInSrRpt = item.allowCaInSrRptValue == true ? 'T' : 'F';
+        item.appliesToSr = item.appliesToSrValue == true ? 'T' : 'F';
+        item.useDateResponseReceived = item.useDateResponseReceivedValue == true ? 'T' : 'F';
+        item.appliesToPs = item.appliesToPsValue == true ? 'T' : 'F';
+        item.allowPortalViewWoCause = item.allowPortalViewWoCauseValue == true ? 'T' : 'F';
     }
 }
 
