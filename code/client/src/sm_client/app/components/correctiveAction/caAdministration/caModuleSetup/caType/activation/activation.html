@@ -52,8 +52,8 @@
                     <div class="col-sm-4">
                         <input type="text" maxlength="8" ng-disabled="vm.domain.isScreenReadOnly" class="form-control" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.wcaAssignmnt">
                     </div>
-                    <div class="col-sm-4">
-                        <input type="text" maxlength="8" ng-disabled="vm.domain.isScreenReadOnly" class="form-control" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.wcaAssignmntCc">
+                    <div class="col-sm-4 has-feedback">
+                        <input type="text" maxlength="8" ng-disabled="vm.domain.isScreenReadOnly" class="form-control" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.wcaAssignmntCc"><span ng-click="vm.openLoginIdFindForm('wcaAssignmntCc')" ng-hide="vm.domain.isScreenReadOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
                 </div>
                 <div class="row equal-margin">
@@ -63,8 +63,8 @@
                     <div class="col-sm-4">
                         <input type="text" maxlength="8" class="form-control" ng-disabled="vm.domain.currentSelectedRecord.autoAssignAuthorWflValue || vm.domain.isScreenReadOnly" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.flwAssignmnt">
                     </div>
-                    <div class="col-sm-4">
-                        <input type="text" maxlength="8" ng-disabled="vm.domain.isScreenReadOnly" class="form-control" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.flwAssignmntCc">
+                    <div class="col-sm-4 has-feedback">
+                        <input type="text" maxlength="8" ng-disabled="vm.domain.isScreenReadOnly" class="form-control" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.flwAssignmntCc"><span ng-click="vm.openLoginIdFindForm('flwAssignmntCc')" ng-hide="vm.domain.isScreenReadOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
                 </div>
                 <div class="row equal-margin">
@@ -74,8 +74,8 @@
                     <div class="col-sm-4">
                         <input type="text" maxlength="8" class="form-control" ng-disabled="vm.domain.currentSelectedRecord.autoAssignAuthorWclValue || vm.domain.isScreenReadOnly" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.WaitclsAssignmnt">
                     </div>
-                    <div class="col-sm-4">
-                        <input type="text" maxlength="8" ng-disabled="vm.domain.isScreenReadOnly" class="form-control" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.WaitclsAssignmntCc" capitalize="false">
+                    <div class="col-sm-4 has-feedback">
+                        <input type="text" maxlength="8" ng-disabled="vm.domain.isScreenReadOnly" class="form-control" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.waitClsAssignmntCc" capitalize="false"><span ng-click="vm.openLoginIdFindForm('waitClsAssignmntCc')" ng-hide="vm.domain.isScreenReadOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
                 </div>
             </fieldset>
@@ -317,3 +317,5 @@
         </div>
     </div>
 </div>
+
+<tiploginidfindform lang="vm.vari[0]" pagescope="vm"></tiploginidfindform>
