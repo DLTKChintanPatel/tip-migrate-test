@@ -10,6 +10,7 @@ class acSecurityGroupDomain{
         this.recordEdited = false;
         this.newRecord = false;
         this.saveDataDisable = true;
+        this.originalGridData = []
     }
 
     createRecord(){
