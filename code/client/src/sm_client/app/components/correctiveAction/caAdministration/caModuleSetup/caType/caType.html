@@ -76,6 +76,12 @@
                     {{vm.vari[0].INTEGRATION}}
                 </a>
             </li>
+            <li role="presentation" ui-sref-active="active">
+                <a id="nav_tab_workshift_query" ng-attr-title="{{vm.vari[0].CODE_USAGE}}" class="inner_tab wrap-label" ui-sref="app.catype.codeusage" aria-controls="tab_disposition"
+                    role="tab">
+                    {{vm.vari[0].CODE_USAGE}}
+                </a>
+            </li>
         </ul>
         <ui-view></ui-view>
     </div>
