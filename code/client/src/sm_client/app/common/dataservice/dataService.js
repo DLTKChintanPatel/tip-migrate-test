@@ -2393,6 +2393,10 @@ class DataService {
         return this.doPut( 'SupplierManagement/reactivatePO', params );
     }
 
+    getInspectionPlans( params ) {
+        return this.doPut( 'SupplierManagement/getInspectionPlans', params );
+    }
+    
     getPoAuditTrail(params) {
         return this.doPut('getPoAuditTrail', params);
     }

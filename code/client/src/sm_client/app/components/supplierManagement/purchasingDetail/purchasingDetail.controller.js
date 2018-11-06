@@ -284,7 +284,87 @@ class PurchasingDetailController extends SupplierManagementController{
             }            
         });
     }
-    
+
+    downloadReport () {
+        $log.info( "downloadReport" );
+    }
+
+    //Inspection plan is a report
+    getInspectionPlan() {
+        if (this.pdService.currentPOLine.inspRequired == 'F') {
+            this.warningMessage = this.vari[0].NO_PO_PREVIEW_CRITERIA;
+            angular.element("#warnPoInspRequiredPreviewCrit").modal("show");
+        }
+        else {
+            let params = {
+                businessUnit: this.pdService.currentPOLine.businessUnit,
+                partNumber: this.pdService.currentPOLine.partNumber,
+                partRevision: this.pdService.currentPOLine.partRevision,
+                poNumber: this.pdService.currentPOLine.poNumber,
+                poLine: this.pdService.currentPOLine.poLine,
+                supplier: this.pdService.currentPOLine.supplier,
+                siteCode: this.pdService.currentPOLine.siteCode,
+                commodity: this.pdService.currentPOLine.commodityCode,
+                partGroup: this.pdService.currentPOLine.partGroup
+            }
+            this.dataService.getInspectionPlans(params).then(data => {
+                if (data.message) {
+                    this.warningMessage = data.message;
+                    this.$state.go('error', { data: this.warningMessage });     
+                }
+                else {
+                    //TODO: show inspection plan report using InspectionPlanDTO from InspectionPlanResponseDTO!
+                    //  critCode;
+                    //  critDesc;
+                    //  critType;
+                    //  critRev;
+                    //  skillLevel;
+                    //  planCode;  //method
+                    //  aql;
+                    //  sampleSize;
+                    //  measurementReq;
+                    //  manufacturer;
+                    //  instMtsn;
+                    //  receiverNum;
+                    //plus these below from 
+                    //  this.pdService.currentPOLine.partNumber
+                    //  this.pdService.currentPOLine.partRevision
+                    //  this.pdService.currentPOLine.poNumber
+                    //  his.pdService.currentPOLine.poLineNumber
+                    //  this.pdService.currentPOLine.commodityCode
+                    //  this.pdService.currentPOLine.supplier
+                    //  this.pdService.currentPOLine.siteCode
+                    //  this.pdService.currentPOLine.poLineNotes
+                    //  this.pdService.currentPOLine's attachment filename
+                }            
+            });
+
+            $log.info( "downloadReport" );
+        }
+    }
+
+    clickInspPlanWarningYes () {
+        angular.element("#warnPoInspRequiredPreviewCrit").modal("hide");
+    }
+
+    displayAuditTrail() {
+        let params = {
+            businessUnit: this.pdService.currentPOLine.businessUnit,
+            poNumber: this.pdService.currentPOLine.poNumber,
+            releaseNumber: this.pdService.currentPOLine.releaseNumber,
+            poLine: this.pdService.currentPOLine.poLine
+        }
+        this.dataService.getPoAuditTrail(params).then(data => {
+            if (data.message) {
+                this.warningMessage = data.message;
+                this.$state.go('error', { data: this.warningMessage });     
+            }
+            else {
+                //Display a modal form from result data
+            }
+        });
+    }
+
 }
 
 
