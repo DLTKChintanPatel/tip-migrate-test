@@ -1,4 +1,4 @@
-// LINT_TAG CCFB676F4C9CBDB30AABFFD190634455C20E26B448E8C43C4734ACE98AD6F4DE
+// LINT_TAG 2D5C01AE7A1E81B4B46BCE28A3BC9A264041E0F39E04BD127F889B89D4FDF184
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -62,7 +62,7 @@ public class GProcessCodesDAO {
         List<GProcessCodes> processCodes = cr.list();   
         return processCodes;
       }
-      
+    
     public List<GProcessCodes> getProcessCodesForSr (List<String> businessUnitList){
       Session session = sessionFactory.getCurrentSession();
       Criteria cr = session.createCriteria(GProcessCodes.class);
