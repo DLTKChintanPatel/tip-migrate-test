@@ -11,19 +11,19 @@
                 <div class="col-md-4">
                     <div class="equal-margin has-feedback">
                         <label>{{vm.vari[0].REVISED_BY}}</label>
-                        <input type="text" class="form-control" ng-model="vm.record.riRecord.partNumber" ng-change="vm.valueChanged()" />
+                        <input type="text" ng-disabled="vm.domain.isScreenReadOnly" class="form-control" ng-model="vm.record.riRecord.partNumber" ng-change="vm.valueChanged()" />
                     </div>
                 </div>
                 <div class="col-md-4">
                     <div class="equal-margin has-feedback">
                         <label>{{vm.vari[0].REVISION}}</label>
-                        <input type="text" class="form-control" ng-model="vm.record.partDesc" ng-change="vm.valueChanged()" />
+                        <input type="text" ng-disabled="vm.domain.isScreenReadOnly" class="form-control" ng-model="vm.record.partDesc" ng-change="vm.valueChanged()" />
                     </div>
                 </div>
                 <div class="col-md-4">
                     <div class="equal-margin has-feedback">
                         <label>{{vm.vari[0].DATE_REVISED}}</label>
-                        <input type="text" class="form-control" ng-model="vm.record.riRecord.dateModified" ng-change="vm.valueChanged()" />
+                        <input type="text" ng-disabled="vm.domain.isScreenReadOnly" class="form-control" ng-model="vm.record.riRecord.dateModified" ng-change="vm.valueChanged()" />
                     </div>
                 </div>
             </div>
@@ -41,19 +41,19 @@
                 <div class="col-md-6">
                     <div class="equal-margin has-feedback">
                         <label>{{vm.vari[0].PART_NUMBER}}</label>
-                        <input type="text" class="form-control" ng-model="vm.record.riRecord.partNumber" ng-change="vm.valueChanged()" />
+                        <input type="text" ng-disabled="vm.domain.isScreenReadOnly" class="form-control" ng-model="vm.record.riRecord.partNumber" ng-change="vm.valueChanged()" />
                     </div>
                 </div>
                 <div class="col-md-6">
                     <div class="equal-margin has-feedback">
                         <label>{{vm.vari[0].PART_DESCRIPTION}}</label>
-                        <input type="text" class="form-control" ng-model="vm.record.partDesc" ng-change="vm.valueChanged()" />
+                        <input type="text" ng-disabled="vm.domain.isScreenReadOnly" class="form-control" ng-model="vm.record.partDesc" ng-change="vm.valueChanged()" />
                     </div>
                 </div>
             </div>
             <div clas="row" style="margin-bottom:10px;margin-top:10px;">
                 <div class="col-md-12">
-                    <div dx-check-box='{value: null, text: vm.vari[0].ON_HOLD}' ng-change="vm.valueChanged()" ng-model="vm.record.partIsOnHold"
+                    <div dx-check-box='{value: null, bindingOptions: { disabled: "vm.domain.isScreenReadOnly"} text: vm.vari[0].ON_HOLD}' ng-change="vm.valueChanged()" ng-model="vm.record.partIsOnHold"
                         class="dx-check-box-font-fix"></div>
                 </div>
             </div>
@@ -61,14 +61,14 @@
                 <div class="col-md-6">
                     <div class="equal-margin has-feedback">
                         <label>{{vm.vari[0].SUPPLIER}}</label>
-                        <input type="text" class="form-control" ng-model="vm.record.riRecord.supplier" ng-change="vm.valueChanged()" />
+                        <input type="text" ng-disabled="vm.domain.isScreenReadOnly" class="form-control" ng-model="vm.record.riRecord.supplier" ng-change="vm.valueChanged()" />
                     </div>
                 </div>
 
                 <div class="col-md-6">
                     <div class="equal-margin has-feedback">
                         <label>{{vm.vari[0].SUPPLIER_NAME}}</label>
-                        <input type="text" class="form-control" ng-model="vm.record.vname" ng-change="vm.valueChanged()" />
+                        <input type="text" ng-disabled="vm.domain.isScreenReadOnly" class="form-control" ng-model="vm.record.vname" ng-change="vm.valueChanged()" />
                     </div>
                 </div>
             </div>
@@ -76,21 +76,21 @@
                 <div class="col-md-5">
                     <div class="equal-margin has-feedback">
                         <label>{{vm.vari[0].SITE_CODE}}</label>
-                        <input type="text" class="form-control" ng-model="vm.record.riRecord.siteCode" ng-change="vm.valueChanged()" />
+                        <input type="text" ng-disabled="vm.domain.isScreenReadOnly" class="form-control" ng-model="vm.record.riRecord.siteCode" ng-change="vm.valueChanged()" />
                     </div>
                 </div>
 
                 <div class="col-md-2">
                     <div class="equal-margin has-feedback">
                         <label>{{vm.vari[0].PRIORITY}}</label>
-                        <input type="text" class="form-control" ng-model="vm.record.riRecord.inspPriority" ng-change="vm.valueChanged()" />
+                        <input type="text" ng-disabled="vm.domain.isScreenReadOnly" class="form-control" ng-model="vm.record.riRecord.inspPriority" ng-change="vm.valueChanged()" />
                     </div>
                 </div>
 
                 <div class="col-md-5">
                     <div class="equal-margin has-feedback">
                         <label>{{vm.vari[0].PART_CRITICALITY_CODE}}</label>
-                        <input type="text" class="form-control" ng-model="vm.record.riRecord.partCriticalityCode" ng-change="vm.valueChanged()" />
+                        <input type="text" ng-disabled="vm.domain.isScreenReadOnly" class="form-control" ng-model="vm.record.riRecord.partCriticalityCode" ng-change="vm.valueChanged()" />
                     </div>
                 </div>
             </div>
@@ -98,14 +98,14 @@
                 <div class="col-md-6">
                     <div class="equal-margin has-feedback">
                         <label>{{vm.vari[0].PO_NUMBER}}</label>
-                        <input type="text" class="form-control" ng-model="vm.record.riRecord.poNumber" ng-change="vm.valueChanged()" />
+                        <input type="text" ng-disabled="vm.domain.isScreenReadOnly" class="form-control" ng-model="vm.record.riRecord.poNumber" ng-change="vm.valueChanged()" />
                     </div>
                 </div>
 
                 <div class="col-md-6">
                     <div class="equal-margin has-feedback">
                         <label>{{vm.vari[0].RELEASE_NUMBER}}</label>
-                        <input type="text" class="form-control" ng-model="vm.record.riRecord.releaseNum" ng-change="vm.valueChanged()" />
+                        <input type="text" ng-disabled="vm.domain.isScreenReadOnly" class="form-control" ng-model="vm.record.riRecord.releaseNum" ng-change="vm.valueChanged()" />
                     </div>
                 </div>
             </div>
@@ -113,21 +113,21 @@
                 <div class="col-md-4">
                     <div class="equal-margin has-feedback">
                         <label>{{vm.vari[0].PART_CRITICALITY_DESCRIPTION}}</label>
-                        <input type="text" class="form-control" ng-model="vm.record.partCriticalityDesc" ng-change="vm.valueChanged()" />
+                        <input type="text" ng-disabled="vm.domain.isScreenReadOnly" class="form-control" ng-model="vm.record.partCriticalityDesc" ng-change="vm.valueChanged()" />
                     </div>
                 </div>
 
                 <div class="col-md-4">
                     <div class="equal-margin has-feedback">
                         <label>{{vm.vari[0].PO_LINE_NUMBER}}</label>
-                        <input type="text" class="form-control" ng-model="vm.record.riRecord.lineNumber" ng-change="vm.valueChanged()" />
+                        <input type="text" ng-disabled="vm.domain.isScreenReadOnly" class="form-control" ng-model="vm.record.riRecord.lineNumber" ng-change="vm.valueChanged()" />
                     </div>
                 </div>
 
                 <div class="col-md-4">
                     <div class="equal-margin has-feedback">
                         <label>{{vm.vari[0].RECEIVER_NUMBER}}</label>
-                        <input type="text" class="form-control" ng-model="vm.record.riRecord.receiverNum" ng-change="vm.valueChanged()" />
+                        <input type="text" ng-disabled="vm.domain.isScreenReadOnly" class="form-control" ng-model="vm.record.riRecord.receiverNum" ng-change="vm.valueChanged()" />
                     </div>
                 </div>
             </div>
@@ -135,14 +135,14 @@
                 <div class="col-md-6">
                     <div class="equal-margin has-feedback">
                         <label>{{vm.vari[0].ENTERPRISE_IDENTIFIER}}</label>
-                        <input type="text" class="form-control" ng-model="vm.record.riRecord.enterpriseIdentifier" ng-change="vm.valueChanged()" />
+                        <input type="text" ng-disabled="vm.domain.isScreenReadOnly" class="form-control" ng-model="vm.record.riRecord.enterpriseIdentifier" ng-change="vm.valueChanged()" />
                     </div>
                 </div>
 
                 <div class="col-md-6">
                     <div class="equal-margin has-feedback">
                         <label>{{vm.vari[0].SEQUENCE_NUMBER}}</label>
-                        <input type="text" class="form-control" ng-model="vm.record.riRecord.risn" ng-change="vm.valueChanged()" />
+                        <input type="text" ng-disabled="vm.domain.isScreenReadOnly" class="form-control" ng-model="vm.record.riRecord.risn" ng-change="vm.valueChanged()" />
                     </div>
                 </div>
             </div>
@@ -150,14 +150,14 @@
                 <div class="col-md-6">
                     <div class="equal-margin has-feedback">
                         <label>{{vm.vari[0].RECEIPT_LINE}}</label>
-                        <input type="text" class="form-control" ng-model="vm.record.riRecord.receiptLine" ng-change="vm.valueChanged()" />
+                        <input type="text" ng-disabled="vm.domain.isScreenReadOnly" class="form-control" ng-model="vm.record.riRecord.receiptLine" ng-change="vm.valueChanged()" />
                     </div>
                 </div>
 
                 <div class="col-md-6">
                     <div class="equal-margin has-feedback">
                         <label>{{vm.vari[0].WORK_ORDER}}</label>
-                        <input type="text" class="form-control" ng-model="vm.record.riRecord.workOrder" ng-change="vm.valueChanged()" />
+                        <input type="text" ng-disabled="vm.domain.isScreenReadOnly" class="form-control" ng-model="vm.record.riRecord.workOrder" ng-change="vm.valueChanged()" />
                     </div>
                 </div>
             </div>
@@ -165,14 +165,14 @@
                 <div class="col-md-6">
                     <div class="equal-margin has-feedback">
                         <label>{{vm.vari[0].LOT_QUANTITY}}</label>
-                        <input type="text" class="form-control" ng-model="vm.record.riRecord.lotQty" ng-change="vm.valueChanged()" />
+                        <input type="text" ng-disabled="vm.domain.isScreenReadOnly" class="form-control" ng-model="vm.record.riRecord.lotQty" ng-change="vm.valueChanged()" />
                     </div>
                 </div>
 
                 <div class="col-md-6">
                     <div class="equal-margin has-feedback">
                         <label>{{vm.vari[0].UNIT_OF_MEASURE}}</label>
-                        <input type="text" class="form-control" ng-model="vm.record.riRecord.unitOfMeasure" ng-change="vm.valueChanged()" />
+                        <input type="text" ng-disabled="vm.domain.isScreenReadOnly" class="form-control" ng-model="vm.record.riRecord.unitOfMeasure" ng-change="vm.valueChanged()" />
                     </div>
                 </div>
             </div>
@@ -180,14 +180,14 @@
                 <div class="col-md-6">
                     <div class="equal-margin has-feedback">
                         <label>{{vm.vari[0].OPERATION_STEP_ORDER}}</label>
-                        <input type="text" class="form-control" ng-model="vm.record.riRecord.stepOrder" ng-change="vm.valueChanged()" />
+                        <input type="text" ng-disabled="vm.domain.isScreenReadOnly" class="form-control" ng-model="vm.record.riRecord.stepOrder" ng-change="vm.valueChanged()" />
                     </div>
                 </div>
 
                 <div class="col-md-6">
                     <div class="equal-margin has-feedback">
                         <label>{{vm.vari[0].STEP_ORDER_DESCRIPTION}}</label>
-                        <input type="text" class="form-control" ng-model="vm.record.riRecord.stepOrderDesc" ng-change="vm.valueChanged()" />
+                        <input type="text" ng-disabled="vm.domain.isScreenReadOnly" class="form-control" ng-model="vm.record.riRecord.stepOrderDesc" ng-change="vm.valueChanged()" />
                     </div>
                 </div>
             </div>
@@ -195,25 +195,25 @@
                 <div class="col-md-6">
                     <div class="equal-margin has-feedback">
                         <label>{{vm.vari[0].COMMODITY_CODE}}</label>
-                        <input type="text" class="form-control" ng-model="vm.record.riRecord.commRefNum" ng-change="vm.valueChanged()" />
+                        <input type="text" ng-disabled="vm.domain.isScreenReadOnly" class="form-control" ng-model="vm.record.riRecord.commRefNum" ng-change="vm.valueChanged()" />
                     </div>
                 </div>
 
                 <div class="col-md-6">
                     <div class="equal-margin has-feedback">
                         <label>{{vm.vari[0].PROJECT}}</label>
-                        <input type="text" class="form-control" ng-model="vm.record.riRecord.wdsProject" ng-change="vm.valueChanged()" />
+                        <input type="text" ng-disabled="vm.domain.isScreenReadOnly" class="form-control" ng-model="vm.record.riRecord.wdsProject" ng-change="vm.valueChanged()" />
                     </div>
                 </div>
             </div>
             <div class="row" style="margin-bottom:10px;margin-top:10px;">
                 <div class="col-md-6">
-                    <div dx-check-box='{value: null, text: vm.vari[0].AUTOMATED_RECEIVER}' ng-change="vm.valueChanged()"
+                    <div dx-check-box='{value: null, bindingOptions: { disabled: "vm.domain.isScreenReadOnly"} text: vm.vari[0].AUTOMATED_RECEIVER}' ng-change="vm.valueChanged()"
                         ng-model="vm.record.riRecord.autoReceiver" class="dx-check-box-font-fix"></div>
                 </div>
 
                 <div class="col-md-6">
-                    <div dx-check-box='{value: null, text: vm.vari[0].REINSPECTION}' ng-change="vm.valueChanged()"
+                    <div dx-check-box='{value: null, bindingOptions: { disabled: "vm.domain.isScreenReadOnly"} text: vm.vari[0].REINSPECTION}' ng-change="vm.valueChanged()"
                         ng-model="vm.record.riRecord.reinspect" class="dx-check-box-font-fix"></div>
                 </div>
             </div>
@@ -221,14 +221,14 @@
                 <div class="col-md-6">
                     <div class="equal-margin has-feedback">
                         <label>{{vm.vari[0].CONTRACT}}</label>
-                        <input type="text" class="form-control" ng-model="vm.record.riRecord.contract" ng-change="vm.valueChanged()" />
+                        <input type="text" ng-disabled="vm.domain.isScreenReadOnly" class="form-control" ng-model="vm.record.riRecord.contract" ng-change="vm.valueChanged()" />
                     </div>
                 </div>
 
                 <div class="col-md-6">
                     <div class="equal-margin has-feedback">
                         <label>{{vm.vari[0].DATE_RECEIVED}}</label>
-                        <input type="text" class="form-control" ng-model="vm.record.riRecord.dateRec" ng-change="vm.valueChanged()" />
+                        <input type="text" ng-disabled="vm.domain.isScreenReadOnly" class="form-control" ng-model="vm.record.riRecord.dateRec" ng-change="vm.valueChanged()" />
                     </div>
                 </div>
             </div>
@@ -236,14 +236,14 @@
                 <div class="col-md-6">
                     <div class="equal-margin has-feedback">
                         <label>{{vm.vari[0].DATE_MRP_NEEDED}}</label>
-                        <input type="text" class="form-control" ng-model="vm.record.riRecord.dueDate" ng-change="vm.valueChanged()" />
+                        <input type="text" ng-disabled="vm.domain.isScreenReadOnly" class="form-control" ng-model="vm.record.riRecord.dueDate" ng-change="vm.valueChanged()" />
                     </div>
                 </div>
 
                 <div class="col-md-6">
                     <div class="equal-margin has-feedback">
                         <label>{{vm.vari[0].INSPECTION_ORIGIN}}</label>
-                        <input type="text" class="form-control" ng-model="vm.record.riRecord.inspOrigin" ng-change="vm.valueChanged()" />
+                        <input type="text" ng-disabled="vm.domain.isScreenReadOnly" class="form-control" ng-model="vm.record.riRecord.inspOrigin" ng-change="vm.valueChanged()" />
                     </div>
                 </div>
             </div>
@@ -251,14 +251,14 @@
                 <div class="col-md-6">
                     <div class="equal-margin has-feedback">
                         <label>{{vm.vari[0].INSPECTION_STATUS}}</label>
-                        <input type="text" class="form-control" ng-model="vm.record.riRecord.inspStatus" ng-change="vm.valueChanged()" />
+                        <input type="text" ng-disabled="vm.domain.isScreenReadOnly" class="form-control" ng-model="vm.record.riRecord.inspStatus" ng-change="vm.valueChanged()" />
                     </div>
                 </div>
 
                 <div class="col-md-6">
                     <div class="equal-margin has-feedback">
                         <label>{{vm.vari[0].DATE_INSPECTION_STARTED}}</label>
-                        <input type="text" class="form-control" ng-model="vm.record.riRecord.dateInsp" ng-change="vm.valueChanged()" />
+                        <input type="text" ng-disabled="vm.domain.isScreenReadOnly" class="form-control" ng-model="vm.record.riRecord.dateInsp" ng-change="vm.valueChanged()" />
                     </div>
                 </div>
             </div>
@@ -266,14 +266,14 @@
                 <div class="col-md-6">
                     <div class="equal-margin has-feedback">
                         <label>{{vm.vari[0].STARTED_BY}}</label>
-                        <input type="text" class="form-control" ng-model="vm.record.riRecord.startedBy" ng-change="vm.valueChanged()" />
+                        <input type="text" ng-disabled="vm.domain.isScreenReadOnly" class="form-control" ng-model="vm.record.riRecord.startedBy" ng-change="vm.valueChanged()" />
                     </div>
                 </div>
 
                 <div class="col-md-6">
                     <div class="equal-margin has-feedback">
                         <label>{{vm.vari[0].SOURCE_INSPECTION}}</label>
-                        <input type="text" class="form-control" ng-model="vm.record.riRecord.srcsn" ng-change="vm.valueChanged()" />
+                        <input type="text" ng-disabled="vm.domain.isScreenReadOnly" class="form-control" ng-model="vm.record.riRecord.srcsn" ng-change="vm.valueChanged()" />
                     </div>
                 </div>
             </div>
@@ -281,14 +281,14 @@
                 <div class="col-md-6">
                     <div class="equal-margin has-feedback">
                         <label>{{vm.vari[0].HOST_ORGANIZATION}}</label>
-                        <input type="text" class="form-control" ng-model="vm.record.riRecord.hostOrganization" ng-change="vm.valueChanged()" />
+                        <input type="text" ng-disabled="vm.domain.isScreenReadOnly" class="form-control" ng-model="vm.record.riRecord.hostOrganization" ng-change="vm.valueChanged()" />
                     </div>
                 </div>
 
                 <div class="col-md-6">
                     <div class="equal-margin has-feedback">
                         <label>{{vm.vari[0].PART_GROUP}}</label>
-                        <input type="text" class="form-control" ng-model="vm.record.riRecord.partGroup" ng-change="vm.valueChanged()" />
+                        <input type="text" ng-disabled="vm.domain.isScreenReadOnly" class="form-control" ng-model="vm.record.riRecord.partGroup" ng-change="vm.valueChanged()" />
                     </div>
                 </div>
             </div>
@@ -296,14 +296,14 @@
                 <div class="col-md-6">
                     <div class="equal-margin has-feedback">
                         <label>{{vm.vari[0].HOST_ORDER_NUMBER}}</label>
-                        <input type="text" class="form-control" ng-model="vm.record.riRecord.hostOrderNumber" ng-change="vm.valueChanged()" />
+                        <input type="text" ng-disabled="vm.domain.isScreenReadOnly" class="form-control" ng-model="vm.record.riRecord.hostOrderNumber" ng-change="vm.valueChanged()" />
                     </div>
                 </div>
 
                 <div class="col-md-6">
                     <div class="equal-margin has-feedback">
                         <label>{{vm.vari[0].PART_REVISION}}</label>
-                        <input type="text" class="form-control" ng-model="vm.record.riRecord.partRevision" ng-change="vm.valueChanged()" />
+                        <input type="text" ng-disabled="vm.domain.isScreenReadOnly" class="form-control" ng-model="vm.record.riRecord.partRevision" ng-change="vm.valueChanged()" />
                     </div>
                 </div>
             </div>
@@ -311,14 +311,14 @@
                 <div class="col-md-6">
                     <div class="equal-margin has-feedback">
                         <label>{{vm.vari[0].CURRENT_OPERATION}}</label>
-                        <input type="text" class="form-control" ng-model="vm.record.riRecord.currentOperation" ng-change="vm.valueChanged()" />
+                        <input type="text" ng-disabled="vm.domain.isScreenReadOnly" class="form-control" ng-model="vm.record.riRecord.currentOperation" ng-change="vm.valueChanged()" />
                     </div>
                 </div>
 
                 <div class="col-md-6">
                     <div class="equal-margin has-feedback">
                         <label>{{vm.vari[0].CURRENT_OPERATION_DESCRIPTION}}</label>
-                        <input type="text" class="form-control" ng-model="vm.record.riRecord.currentOperDesc" ng-change="vm.valueChanged()" />
+                        <input type="text" ng-disabled="vm.domain.isScreenReadOnly" class="form-control" ng-model="vm.record.riRecord.currentOperDesc" ng-change="vm.valueChanged()" />
                     </div>
                 </div>
             </div>
@@ -326,14 +326,14 @@
                 <div class="col-md-6">
                     <div class="equal-margin has-feedback">
                         <label>{{vm.vari[0].FACTORY_CODE}}</label>
-                        <input type="text" class="form-control" ng-model="vm.record.riRecord.factoryCode" ng-change="vm.valueChanged()" />
+                        <input type="text" ng-disabled="vm.domain.isScreenReadOnly" class="form-control" ng-model="vm.record.riRecord.factoryCode" ng-change="vm.valueChanged()" />
                     </div>
                 </div>
 
                 <div class="col-md-6">
                     <div class="equal-margin has-feedback">
                         <label>{{vm.vari[0].PROGRAM_CODE}}</label>
-                        <input type="text" class="form-control" ng-model="vm.record.riRecord.programCode" ng-change="vm.valueChanged()" />
+                        <input type="text" ng-disabled="vm.domain.isScreenReadOnly" class="form-control" ng-model="vm.record.riRecord.programCode" ng-change="vm.valueChanged()" />
                     </div>
                 </div>
             </div>
@@ -341,14 +341,14 @@
                 <div class="col-md-6">
                     <div class="equal-margin has-feedback">
                         <label>{{vm.vari[0].LOCATION_CODE}}</label>
-                        <input type="text" class="form-control" ng-model="vm.record.riRecord.location" ng-change="vm.valueChanged()" />
+                        <input type="text" ng-disabled="vm.domain.isScreenReadOnly" class="form-control" ng-model="vm.record.riRecord.location" ng-change="vm.valueChanged()" />
                     </div>
                 </div>
 
                 <div class="col-md-6">
                     <div class="equal-margin has-feedback">
                         <label>{{vm.vari[0].BUYER}}</label>
-                        <input type="text" class="form-control" ng-model="vm.record.riRecord.partBuyer" ng-change="vm.valueChanged()" />
+                        <input type="text" ng-disabled="vm.domain.isScreenReadOnly" class="form-control" ng-model="vm.record.riRecord.partBuyer" ng-change="vm.valueChanged()" />
                     </div>
                 </div>
             </div>
@@ -356,14 +356,14 @@
                 <div class="col-md-6">
                     <div class="equal-margin has-feedback">
                         <label>{{vm.vari[0].WAREHOUSE}}</label>
-                        <input type="text" class="form-control" ng-model="vm.record.riRecord.warehouse" ng-change="vm.valueChanged()" />
+                        <input type="text" ng-disabled="vm.domain.isScreenReadOnly" class="form-control" ng-model="vm.record.riRecord.warehouse" ng-change="vm.valueChanged()" />
                     </div>
                 </div>
 
                 <div class="col-md-6">
                     <div class="equal-margin has-feedback">
                         <label>{{vm.vari[0].ISSUING_AGENCY_CODE}}</label>
-                        <input type="text" class="form-control" ng-model="vm.record.riRecord.issuingAgencyCode" ng-change="vm.valueChanged()" />
+                        <input type="text" ng-disabled="vm.domain.isScreenReadOnly" class="form-control" ng-model="vm.record.riRecord.issuingAgencyCode" ng-change="vm.valueChanged()" />
                     </div>
                 </div>
             </div>
@@ -371,14 +371,14 @@
                 <div class="col-md-6">
                     <div class="equal-margin has-feedback">
                         <label>{{vm.vari[0].DATE_CREATED}}</label>
-                        <input type="text" class="form-control" ng-model="vm.record.riRecord.dateCreated" ng-change="vm.valueChanged()" />
+                        <input type="text" ng-disabled="vm.domain.isScreenReadOnly" class="form-control" ng-model="vm.record.riRecord.dateCreated" ng-change="vm.valueChanged()" />
                     </div>
                 </div>
 
                 <div class="col-md-6">
                     <div class="equal-margin has-feedback">
                         <label>{{vm.vari[0].PO_CONTRACT_HEADER}}</label>
-                        <input type="text" class="form-control" ng-model="vm.record.contractHeader" ng-change="vm.valueChanged()" />
+                        <input type="text" ng-disabled="vm.domain.isScreenReadOnly" class="form-control" ng-model="vm.record.contractHeader" ng-change="vm.valueChanged()" />
                     </div>
                 </div>
             </div>
@@ -386,14 +386,14 @@
                 <div class="col-md-6">
                     <div class="equal-margin has-feedback">
                         <label>{{vm.vari[0].PO_CONTRACT_LINE_ITEM}}</label>
-                        <input type="text" class="form-control" ng-model="vm.record.contractLineItem" ng-change="vm.valueChanged()" />
+                        <input type="text" ng-disabled="vm.domain.isScreenReadOnly" class="form-control" ng-model="vm.record.contractLineItem" ng-change="vm.valueChanged()" />
                     </div>
                 </div>
 
                 <div class="col-md-6">
                     <div class="equal-margin has-feedback">
                         <label>{{vm.vari[0].DRAWING_NUMBER}}</label>
-                        <input type="text" class="form-control" ng-model="vm.record.riRecord.drawingNumber" ng-change="vm.valueChanged()" />
+                        <input type="text" ng-disabled="vm.domain.isScreenReadOnly" class="form-control" ng-model="vm.record.riRecord.drawingNumber" ng-change="vm.valueChanged()" />
                     </div>
                 </div>
             </div>
@@ -401,14 +401,14 @@
                 <div class="col-md-6">
                     <div class="equal-margin has-feedback">
                         <label>{{vm.vari[0].DRAWING_REVISION}}</label>
-                        <input type="text" class="form-control" ng-model="vm.record.riRecord.drawingRev" ng-change="vm.valueChanged()" />
+                        <input type="text" ng-disabled="vm.domain.isScreenReadOnly" class="form-control" ng-model="vm.record.riRecord.drawingRev" ng-change="vm.valueChanged()" />
                     </div>
                 </div>
 
                 <div class="col-md-6">
                     <div class="equal-margin has-feedback">
                         <label>{{vm.vari[0].SUPPLIER_PART_NUMBER}}</label>
-                        <input type="text" class="form-control" ng-model="vm.record.riRecord.supplierPartNumber" ng-change="vm.valueChanged()" />
+                        <input type="text" ng-disabled="vm.domain.isScreenReadOnly" class="form-control" ng-model="vm.record.riRecord.supplierPartNumber" ng-change="vm.valueChanged()" />
                     </div>
                 </div>
             </div>
@@ -416,14 +416,14 @@
                 <div class="col-md-6">
                     <div class="equal-margin has-feedback">
                         <label>{{vm.vari[0].PO_PRIORITY_RATING}}</label>
-                        <input type="text" class="form-control" ng-model="vm.record.priorityRating" ng-change="vm.valueChanged()" />
+                        <input type="text" ng-disabled="vm.domain.isScreenReadOnly" class="form-control" ng-model="vm.record.priorityRating" ng-change="vm.valueChanged()" />
                     </div>
                 </div>
 
                 <div class="col-md-6">
                     <div class="equal-margin has-feedback">
                         <label>{{vm.vari[0].MANUFACTURER}}</label>
-                        <input type="text" class="form-control" ng-model="vm.record.riRecord.manufacturer" ng-change="vm.valueChanged()" />
+                        <input type="text" ng-disabled="vm.domain.isScreenReadOnly" class="form-control" ng-model="vm.record.riRecord.manufacturer" ng-change="vm.valueChanged()" />
                     </div>
                 </div>
             </div>
@@ -431,14 +431,14 @@
                 <div class="col-md-6">
                     <div class="equal-margin has-feedback">
                         <label>{{vm.vari[0].SALES_ORDER_NUMBER}}</label>
-                        <input type="text" class="form-control" ng-model="vm.record.riRecord.salesOrderNumber" ng-change="vm.valueChanged()" />
+                        <input type="text" ng-disabled="vm.domain.isScreenReadOnly" class="form-control" ng-model="vm.record.riRecord.salesOrderNumber" ng-change="vm.valueChanged()" />
                     </div>
                 </div>
 
                 <div class="col-md-6">
                     <div class="equal-margin has-feedback">
                         <label>{{vm.vari[0].SALES_ORDER_LINE_NUMBER}}</label>
-                        <input type="text" class="form-control" ng-model="vm.record.riRecord.salesOrderLineNumber" ng-change="vm.valueChanged()" />
+                        <input type="text" ng-disabled="vm.domain.isScreenReadOnly" class="form-control" ng-model="vm.record.riRecord.salesOrderLineNumber" ng-change="vm.valueChanged()" />
                     </div>
                 </div>
             </div>
@@ -446,14 +446,14 @@
                 <div class="col-md-6">
                     <div class="equal-margin has-feedback">
                         <label>{{vm.vari[0].MANUFACTURER_PROCESS_REF}}</label>
-                        <input type="text" class="form-control" ng-model="vm.record.riRecord.mfgProcessRef" ng-change="vm.valueChanged()" />
+                        <input type="text" ng-disabled="vm.domain.isScreenReadOnly" class="form-control" ng-model="vm.record.riRecord.mfgProcessRef" ng-change="vm.valueChanged()" />
                     </div>
                 </div>
 
                 <div class="col-md-6">
                     <div class="equal-margin has-feedback">
                         <label>{{vm.vari[0].MANUFACTURER_PART_NUMBER}}</label>
-                        <input type="text" class="form-control" ng-model="vm.record.riRecord.mfgPartNumber" ng-change="vm.valueChanged()" />
+                        <input type="text" ng-disabled="vm.domain.isScreenReadOnly" class="form-control" ng-model="vm.record.riRecord.mfgPartNumber" ng-change="vm.valueChanged()" />
                     </div>
                 </div>
             </div>
@@ -461,14 +461,14 @@
                 <div class="col-md-6">
                     <div class="equal-margin has-feedback">
                         <label>{{vm.vari[0].CUSTOMER}}</label>
-                        <input type="text" class="form-control" ng-model="vm.record.riRecord.customerNumber" ng-change="vm.valueChanged()" />
+                        <input type="text" ng-disabled="vm.domain.isScreenReadOnly" class="form-control" ng-model="vm.record.riRecord.customerNumber" ng-change="vm.valueChanged()" />
                     </div>
                 </div>
 
                 <div class="col-md-6">
                     <div class="equal-margin has-feedback">
                         <label>{{vm.vari[0].PART_FAMILY}}</label>
-                        <input type="text" class="form-control" ng-model="vm.record.riRecord.partFamily" ng-change="vm.valueChanged()" />
+                        <input type="text" ng-disabled="vm.domain.isScreenReadOnly" class="form-control" ng-model="vm.record.riRecord.partFamily" ng-change="vm.valueChanged()" />
                     </div>
                 </div>
             </div>

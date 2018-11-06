@@ -1,4 +1,4 @@
-// LINT_TAG F2B188252807883EB6C773870097BFC6446FF096719D576523C342E1812C1210
+// LINT_TAG 137CE4700299EBF468053A1B94DF700761BE2F3BB477851EE88DBAD03077B5E9
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2123,7 +2123,7 @@ class AppController extends ComponentController {
     }
 
     getReceivingInspection(lang) {
-        let megaMenu = {
+        let megaMenu = (this.userData.restrictSupplier) ? {
             "megaMenu": {
                 "heading": lang.SOURCE_INSPECTION,
                 "menuItem": [
@@ -2138,11 +2138,6 @@ class AppController extends ComponentController {
                                         "url": "app.sourceinspection.sourcelist"
                                     },
                                     {
-                                        "isVisible": this.userCanViewPage('RIfrmRIInspect2'),
-                                        "name": lang.RECEIVING_INSPECTION,
-                                        "url": "app.receivinginspection.receivinginspectionlist"
-                                    },
-                                    {
                                         "isVisible": this.userCanViewPage('RIfrmRiPoLineItem2'),
                                         "name":lang.PURCHASING_DETAIL,
                                         "url": "app.suppliermanagement.purchasingdetail.querybuild",
@@ -2153,6 +2148,23 @@ class AppController extends ComponentController {
                         ]
                     }
                 ]
+            }
+        } : {
+            "megaMenu": {
+                "heading": lang.RECEIVING_INSPECTION,
+                "menuItem": [{
+                    "menuName": lang.PROCESS,
+                    "ul": [{
+                        "li": [
+                            {
+                                "isVisible": this.userCanViewPage('RIfrmRIInspect2'),
+                                "name": lang.RECEIVING_INSPECTION,
+                                "url": "app.receivinginspection.receivinginspectionlist",
+                                "accessType": this.userData.menuAccessMap["RIfrmRIInspect2"] ? this.userData.menuAccessMap["RIfrmRIInspect2"].accessType : "N"
+                            },
+                        ]
+                    }]
+                }]
             }
         };
         return megaMenu;
