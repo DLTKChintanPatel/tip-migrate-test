@@ -1,4 +1,4 @@
-// LINT_TAG E6351C30EF2A7EF1C8C9D0D7AE494505327D65D016AF0267096B8B1C936FB37
+// LINT_TAG B0A5F0FC4848699F450794B70E0653A05F2EE7963AC9C1281B8ED218F2932E99
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -476,14 +476,14 @@ public class CorrectiveActionReportService {
         CaLetter newCaLetterRecord = new CaLetter();
         if(request.isIsNew()) {
             if(!isNull(caLetterRecord)) {
-                response.setMessage("DUPLICATE_CA_PROCESS_REPORT");
+                response.setMessage("DUPLICATE_CA_LETTER");
                 return response;
             }
         } else if (!isNull(caLetterRecord)) {
             String[] excluded = {"introText", "introTextUpdated", "closeText", "closeTextUpdated"};
             BeanUtils.copyProperties(caLetterRecord, newCaLetterRecord, excluded);
         } else {
-            response.setMessage("CA_PROCESS_REPORT_NOT_FOUND");
+            response.setMessage("CA_LETTER_NOT_FOUND");
             return response;
         }
         String[] excluded = {"caLetterPk", "businessUnit", "introText", "introTextUpdated", "closeText", "closeTextUpdated"};
@@ -511,7 +511,7 @@ public class CorrectiveActionReportService {
         if (!isNull(caLetterRecord)) {
             correctiveActionDAO.deleteCaLetterRecord(caLetterRecord.getConfigName(), caLetterRecord.getBusinessUnit());
         } else {
-            response.setMessage("CA_PROCESS_REPORT_NOT_FOUND");
+            response.setMessage("CA_LETTER_NOT_FOUND");
         }
 
         return response;
