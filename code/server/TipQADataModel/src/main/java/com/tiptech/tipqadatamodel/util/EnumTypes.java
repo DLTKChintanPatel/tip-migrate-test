@@ -217,5 +217,23 @@ public final class EnumTypes {
         public String getValue() {
             return value;
         }
-    };    
+    };
+
+    public static enum INSP_PLAN_CRIT_TYPE {
+        SPECIFIC ('S'),
+        COMMODITY ('C'),
+        PART_GROUP ('P'),
+        CLAUSE_CODE ('Q');
+
+        private final char value;
+        private INSP_PLAN_CRIT_TYPE(char value) {
+            this.value = value;
+        }
+
+        public char getValue() {
+            return value;
+        }
+        
+    };
+    
 }

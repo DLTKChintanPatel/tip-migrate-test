@@ -7,6 +7,7 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GHostPurchaseUpdates;
+import com.tiptech.tipqadatamodel.domain.GSetup;
 import com.tiptech.tipqadatamodel.domain.PurchasingDetailClause;
 import com.tiptech.tipqadatamodel.domain.PurchasingDetailUpdatePo;
 import com.tiptech.tipqadatamodel.domain.PurchasingDetailReceipt;
@@ -17,12 +18,15 @@ import com.tiptech.tipqadatamodel.domain.RiPoLineItemClause;
 import com.tiptech.tipqadatamodel.domain.RiRecord;
 import com.tiptech.tipqadatamodel.domain.RiRoutingsTransTmp;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
+import com.tiptech.tipqadatamodel.dto.InspectionPlanDTO;
+import com.tiptech.tipqadatamodel.dto.InspectionPlanRequestDTO;
 import com.tiptech.tipqadatamodel.dto.PurchasingDetailAuditTrailDTO;
 import com.tiptech.tipqadatamodel.dto.PurchasingDetailClauseCreateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PurchasingDetailClauseListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PurchasingDetailListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.PurchasingDetailListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PurchasingDetailRequestDTO;
+import com.tiptech.tipqadatamodel.util.EnumTypes.INSP_PLAN_CRIT_TYPE;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.lang.reflect.InvocationTargetException;
 import java.util.ArrayList;
@@ -39,6 +43,7 @@ import org.hibernate.Session;
 import org.hibernate.Transaction;
 import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.BeanUtils;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -47,6 +52,9 @@ import org.springframework.transaction.annotation.Transactional;
 public class PurchasingDetailDAO extends BaseDAO {
 
     final static Logger logger = LogManager.getLogger(PurchasingDetailDAO.class);
+    
+    @Autowired
+    private GSetupDAO gSetupDAO;
     
     public List<PurchasingDetailListResponseDTO> getPuchasingDetailList(PurchasingDetailListRequestDTO request, Boolean allowProprietary, List<String> businessUnitList) {
         StringBuilder sql = new StringBuilder(2048);
@@ -825,6 +833,242 @@ public class PurchasingDetailDAO extends BaseDAO {
         });
 
         return resultList;
+    }
+    
+    public List<InspectionPlanDTO> getInspectionPlanForSpecificCriteria(List<String> businessUnits,  
+            String ignorePartRev, String reqCritApproval, InspectionPlanRequestDTO request) { 
+
+        List<InspectionPlanDTO> response = new ArrayList<>();
+
+        if (!StringHelper.isNullorEmpty(request.getPartNumber())
+                && !StringHelper.isNullorEmpty(request.getSupplier()) 
+                && !StringHelper.isNullorEmpty(request.getPoNumber())) {
+            
+            StringBuilder sql = new StringBuilder(512);
+            //CRIT_TYPE = 'S' - Specific
+            sql.append("SELECT CRIT_CODE, CRIT_DESC, 'S' as CRIT_TYPE, ");
+            sql.append(" CRIT_REV, SKILL_LEVEL, PLAN_CODE, ");
+            sql.append(" AQL, SAMPLE_SIZE, MEASUREMENT_REQ, ");
+            sql.append(" MANUFACTURER, INST_MTSN, NULL AS RECEIVER_NUM ");
+            sql.append("FROM RI_CRITERIA ");
+            sql.append("WHERE (BUSINESS_UNIT in (:businessUnits)) ");
+
+            if (("T").equals(reqCritApproval)) {
+                sql.append(" AND (RI_CRITERIA.CRIT_STATUS = 'A') ");
+            }
+            else {
+                sql.append(" AND (RI_CRITERIA.R_STATUS = 'A') ");
+            }
+                
+            if (!StringHelper.isNullorEmpty(request.getPartNumber())) {
+                sql.append(" AND ((RI_CRITERIA.PART_NUMBER = :partNumber) ");
+                sql.append(" OR (RI_CRITERIA.PART_NUMBER IS NULL)) ");
+            }
+
+            if (("F".equals(ignorePartRev)) && !StringHelper.isNullorEmpty(request.getPartRev())) {
+                sql.append(" AND ((RI_CRITERIA.PART_REVISION = :partRevision) ");
+                sql.append(" OR (RI_CRITERIA.PART_REVISION IS NULL)) ");
+            }
+            
+            if (!StringHelper.isNullorEmpty(request.getSupplier())) {
+                sql.append(" AND ((RI_CRITERIA.SUPPLIER = :supplier) ");
+                sql.append(" OR (RI_CRITERIA.SUPPLIER IS NULL)) ");
+            }
+
+            if (!StringHelper.isNullorEmpty(request.getSiteCode())) {
+                sql.append(" AND ((RI_CRITERIA.SITE_CODE = :siteCode) ");
+                sql.append(" OR (RI_CRITERIA.SITE_CODE IS NULL)) ");
+            }
+            
+            if (!StringHelper.isNullorEmpty(request.getPoNumber())) {
+                sql.append(" AND ((RI_CRITERIA.PO_NUMBER = :poNumber) ");
+                sql.append(" OR (RI_CRITERIA.PO_NUMBER IS NULL)) ");
+            }
+            
+            if (request.getPoLine() >= 0L) {
+                sql.append(" AND ((RI_CRITERIA.PO_LINE = :poLine) ");
+                sql.append(" OR (RI_CRITERIA.PO_LINE IS NULL) ) ");
+            }
+            
+            if (("T").equals(reqCritApproval)) {
+                sql.append(" AND CRIT_REV = ");
+                sql.append("  (SELECT MAX (CRIT_REV)");
+                sql.append("   FROM RI_CRITERIA b");
+                sql.append("   WHERE b.CRIT_SN       = RI_CRITERIA.CRIT_SN");
+                sql.append("     AND b.BUSINESS_UNIT = RI_CRITERIA.BUSINESS_UNIT");
+                sql.append("     AND CRIT_STATUS     = 'A'");
+                sql.append("  ) ");
+                sql.append("  AND EXISTS ");
+                sql.append("  (SELECT CRIT_SN ");
+                sql.append("   FROM RI_CRITERIA c");
+                sql.append("   WHERE c.CRIT_SN       = RI_CRITERIA.CRIT_SN");
+                sql.append("     AND c.BUSINESS_UNIT = RI_CRITERIA.BUSINESS_UNIT");
+                sql.append("     AND c.R_STATUS      = 'A' ");
+                sql.append("  ) ");
+            }
+
+            sql.append("ORDER BY DISPLAY_ORDER");
+
+            Session session = sessionFactory.getCurrentSession();
+            SQLQuery query = session.createSQLQuery(sql.toString());
+            query.setParameterList("businessUnits", businessUnits);
+
+            if (("F".equals(ignorePartRev)) && !StringHelper.isNullorEmpty(request.getPartRev())) {
+                query.setParameter("partRevision", request.getPartRev());
+            }
+            if (!StringHelper.isNullorEmpty(request.getSupplier())) {
+                query.setParameter("supplier", request.getSupplier());
+            }
+            if (!StringHelper.isNullorEmpty(request.getSiteCode())) {
+                query.setParameter("siteCode", request.getSiteCode());
+            }
+            if (!StringHelper.isNullorEmpty(request.getPoNumber())) {
+                query.setParameter("poNumber", request.getPoNumber());
+            }
+            if (request.getPoLine() >= 0L) {
+                query.setParameter("poLine", request.getPoLine());
+            }
+            if (!StringHelper.isNullorEmpty(request.getPartNumber())) {
+                query.setParameter("partNumber", request.getPartNumber());
+            }
+
+            List<Object[]> qryResponse = query.list();
+
+            qryResponse.stream().map((item) -> new InspectionPlanDTO(item)).forEachOrdered((dto) -> {
+                response.add(dto);
+            });
+        }
+
+        return response;
+    }
+    
+    private StringBuilder getCommonCriteriaSelectSql(INSP_PLAN_CRIT_TYPE critType) {
+        StringBuilder sql = new StringBuilder(256);
+        sql.append("SELECT DISTINCT COMM.CRIT_CODE, CRIT_DESC, ");
+        sql.append(String.format(" '%s' as CRIT_TYPE, ", critType.getValue()));
+        sql.append(" CRIT_REV, SKILL_LEVEL, PLAN_CODE, ");
+        sql.append(" AQL, NULL AS SAMPLE_SIZE, MEASUREMENT_REQ, ");
+        sql.append(" NULL AS MANUFACTURER, INST_MTSN, NULL AS RECEIVER_NUM, ");
+        sql.append(" CRIT_CODE_ORDER ");
+        return sql;
+    }
+    
+    private StringBuilder getCommonCriteriaApprovalSql() {
+        StringBuilder sql = new StringBuilder(256);
+        sql.append(" AND CRIT_REV = ");
+        sql.append("  (SELECT MAX (CRIT_REV)");
+        sql.append("   FROM RI_COMM_CRIT_HIST b");
+        sql.append("   WHERE b.CRIT_SN       = RI_COMM_CRIT.CRIT_SN");
+        sql.append("     AND b.BUSINESS_UNIT = RI_COMM_CRIT.BUSINESS_UNIT");
+        sql.append("     AND CRIT_STATUS     = 'A')");
+        sql.append("  ) ");
+        sql.append("  AND EXISTS ");
+        sql.append("  (SELECT CRIT_SN ");
+        sql.append("   FROM RI_COMM_CRIT c");
+        sql.append("   WHERE c.CRIT_CODE     = RI_COMM_CRIT.CRIT_CODE");
+        sql.append("     AND c.BUSINESS_UNIT = RI_COMM_CRIT.BUSINESS_UNIT ");
+        return sql;
+    }
+    
+    private List<InspectionPlanDTO> getInspectionPlanCommonCriteriaFor(INSP_PLAN_CRIT_TYPE critType,   
+            List<String> businessUnits, String reqCritApproval, InspectionPlanRequestDTO request, String clauseCode) { 
+
+        List<InspectionPlanDTO> response = new ArrayList<>();
+
+        StringBuilder sql = new StringBuilder(512);
+
+        String criteriaRelationTable = null;
+        String criteriaFieldName = null;
+        String criteriaObjectValue = null;
+        switch (critType) {
+            case COMMODITY:
+                criteriaRelationTable = "RI_COMM_TO_CRIT";
+                criteriaFieldName = "COMM_REF_NUM";
+                criteriaObjectValue = request.getCommodity();
+                break;
+            case PART_GROUP:
+                criteriaRelationTable = "RI_PGRP_TO_CRIT";
+                criteriaFieldName = "PART_GROUP";
+                criteriaObjectValue = request.getPartGroup();
+                break;
+            case CLAUSE_CODE:
+                criteriaRelationTable = "RI_CLAUSE_TO_CRIT";
+                criteriaFieldName = "CLAUSE_CODE";
+                criteriaObjectValue = clauseCode;
+                break;
+        }
+        
+        sql.append(getCommonCriteriaSelectSql(critType));
+
+        if (("T").equals(reqCritApproval)) {
+            sql.append("FROM RI_COMM_CRIT_HIST COMM, ");
+        }
+        else {
+            sql.append("FROM RI_COMM_CRIT COMM, ");
+        }
+        sql.append(String.format(" %s ", criteriaRelationTable));
+
+        sql.append(String.format("WHERE (COMM.BUSINESS_UNIT in (:businessUnits)) AND (%s.BUSINESS_UNIT in (:businessUnits)) ", criteriaRelationTable));
+        sql.append(String.format(" AND (COMM.CRIT_CODE = %s.CRIT_CODE) ", criteriaRelationTable));
+        sql.append(String.format(" AND (%s.%s = :critObj) ", criteriaRelationTable, criteriaFieldName));
+
+        if (("T").equals(reqCritApproval)) {
+            sql.append(getCommonCriteriaApprovalSql());
+        }
+
+        sql.append(String.format("ORDER BY %s.CRIT_CODE_ORDER", criteriaRelationTable));
+
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameterList("businessUnits", businessUnits);
+        query.setParameter("critObj", criteriaObjectValue);
+
+        List<Object[]> qryResponse = query.list();
+
+        qryResponse.stream().map((item) -> new InspectionPlanDTO(item)).forEachOrdered((dto) -> {
+            response.add(dto);
+        });
+
+        return response;
+    }
+    
+    public List<InspectionPlanDTO> getInspectionPlanForCommodityToCommonCriteria(List<String> businessUnits,  
+            String reqCritApproval, InspectionPlanRequestDTO request) { 
+
+        return getInspectionPlanCommonCriteriaFor(INSP_PLAN_CRIT_TYPE.COMMODITY, businessUnits, reqCritApproval, request, "");
+    }
+    
+    public List<InspectionPlanDTO> getInspectionPlanForPartGroupToCommonCriteria(List<String> businessUnits,  
+            String reqCritApproval, InspectionPlanRequestDTO request) { 
+    
+        return getInspectionPlanCommonCriteriaFor(INSP_PLAN_CRIT_TYPE.PART_GROUP, businessUnits, reqCritApproval, request, "");
+    }
+    
+    public List<InspectionPlanDTO> getInspectionPlanForClauseToCommonCriteria(List<String> businessUnits,  
+            String reqCritApproval, InspectionPlanRequestDTO request, String clauseCode) { 
+        
+        return getInspectionPlanCommonCriteriaFor(INSP_PLAN_CRIT_TYPE.CLAUSE_CODE, businessUnits, reqCritApproval, request, clauseCode);
+    }
+    
+    public List<String> getClauseCodes(List<String> businessUnits, String poNumber, long poLine) {
+
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append("select CLAUSE_CODE ");
+        sql.append("from RI_PO_LINE_ITEM_CLAUSE ");
+        sql.append("where BUSINESS_UNIT in (:businessUnits) ");
+        sql.append(" and PO_NUMBER = :poNumber ");
+        sql.append(" and PO_LINE = :poLine ");
+        sql.append("order by CLAUSE_CODE ");
+
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameterList("businessUnits", businessUnits);
+        query.setParameter("poNumber", poNumber);
+        query.setParameter("poLine", poLine);
+
+        List<String> qryResponse = query.list();
+
+        return qryResponse;
     }
     
 }

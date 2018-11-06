@@ -17,7 +17,9 @@ import com.tiptech.tipqadatamodel.domain.RiSetup;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GRouteCodeResponseDTO;
+import com.tiptech.tipqadatamodel.dto.InspectionPlanDTO;
 import com.tiptech.tipqadatamodel.dto.MasterBUDTO;
+import com.tiptech.tipqadatamodel.dto.InspectionPlanRequestDTO;
 import com.tiptech.tipqadatamodel.dto.PurchasingDetailAuditTrailResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PurchasingDetailListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.PurchasingDetailListResponseDTO;
@@ -35,6 +37,7 @@ import com.tiptech.tipqadatamodel.dto.PurchasingDetailClauseListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PurchasingDetailUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.PurchasingDetailUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqaservices.dto.InspectionPlanResponseDTO;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
@@ -71,8 +74,11 @@ public class PurchasingDetailService {
     @Autowired
     private BusinessUnitDAO businessUnitDAO;
     
+    @Autowired
+    private ExportLicenseService exportLicenseSvc;
+    
     public List<PurchasingDetailListResponseDTO> getPurchasingDetailList(PurchasingDetailListRequestDTO request) throws Exception {
-        List<PurchasingDetailListResponseDTO> response;
+        List<PurchasingDetailListResponseDTO> purchasingDetailList;
         HashSet<String> buList = new HashSet<>();
         List<String> businessUList = new ArrayList<>();
         
@@ -91,9 +97,17 @@ public class PurchasingDetailService {
         businessUList.addAll(buList);
         Boolean allowProprietary = exportLicenseDAO.getAllowPropAttachments(request.getLoginId(), businessUnits);
 
-        response = purchasingDetailDao.getPuchasingDetailList(request, allowProprietary, businessUList);
+        purchasingDetailList = purchasingDetailDao.getPuchasingDetailList(request, allowProprietary, businessUList);
 
-        return response;
+        //Filtering with export license
+        List<PurchasingDetailListResponseDTO> resultList = new ArrayList<>();
+        for(PurchasingDetailListResponseDTO poDetail : purchasingDetailList) {
+            if(!exportLicenseSvc.exportRestricted(poDetail.getPartNumber(), "", Boolean.TRUE)){
+                resultList.add(poDetail);
+            }
+        }
+
+        return resultList;
     }
 
     public PurchasingDetailResponseDTO getPurchasingDetail(PurchasingDetailRequestDTO request) throws Exception {
@@ -184,7 +198,7 @@ public class PurchasingDetailService {
     }
 
     public PurchasingDetailUpdateResponseDTO processPurchasingDetailUpdate(PurchasingDetailUpdateRequestDTO request) throws Exception {
-        PurchasingDetailUpdateResponseDTO response = new PurchasingDetailUpdateResponseDTO();
+        PurchasingDetailUpdateResponseDTO response;
     
         logger.debug("loginId: " + request.getLoginId());
         //This call gets the RI Setup record with the highest revision
@@ -244,7 +258,15 @@ public class PurchasingDetailService {
         
         purchasingDetailList = purchasingDetailDao.getPuchasingDetailList(request.getQueryBuilderRequest(), allowProprietary, businessUnits); 
         
-        response.setPurchasingDetailList(purchasingDetailList);
+        //Filtering with export license
+        List<PurchasingDetailListResponseDTO> resultList = new ArrayList<>();
+        for(PurchasingDetailListResponseDTO poDetail : purchasingDetailList){
+            if(!exportLicenseSvc.exportRestricted(poDetail.getPartNumber(), "", Boolean.TRUE)) {
+                resultList.add(poDetail);
+            }
+        }
+        
+        response.setPurchasingDetailList(resultList);
         
         return response;
     }
@@ -281,4 +303,36 @@ public class PurchasingDetailService {
         return response;
     }
 
+    public InspectionPlanResponseDTO getInspectionPlans(InspectionPlanRequestDTO request) {
+        
+        InspectionPlanResponseDTO response = new InspectionPlanResponseDTO();
+        List<InspectionPlanDTO> inspectionPlans = new ArrayList();
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        
+        RiSetup riSetup = riSetupDao.getSiConfig(request.getBusinessUnit());
+        
+        inspectionPlans.addAll(purchasingDetailDao.getInspectionPlanForSpecificCriteria(businessUnits, 
+                riSetup.getIgnorePartRev(), riSetup.getReqCritApproval(), request));
+        
+        if (!StringHelper.isNullorEmpty(request.getCommodity())) { 
+            inspectionPlans.addAll(purchasingDetailDao.getInspectionPlanForCommodityToCommonCriteria(businessUnits, 
+                    riSetup.getReqCritApproval(), request));
+        }
+
+        if (!StringHelper.isNullorEmpty(request.getPartGroup())) { 
+            inspectionPlans.addAll(purchasingDetailDao.getInspectionPlanForPartGroupToCommonCriteria(businessUnits, 
+                    riSetup.getReqCritApproval(), request));
+        }
+        
+        List<String> clauseCodes = purchasingDetailDao.getClauseCodes(businessUnits, request.getPoNumber(), request.getPoLine());
+        
+        clauseCodes.stream().filter((clauseCode) -> (!StringHelper.isNullorEmpty(clauseCode))).forEachOrdered((clauseCode) -> {
+            inspectionPlans.addAll(purchasingDetailDao.getInspectionPlanForClauseToCommonCriteria(businessUnits,
+                    riSetup.getReqCritApproval(), request, clauseCode));
+        });
+
+        response.setInspectionPlans(inspectionPlans);
+
+        return response;
+    }
 }

@@ -13,6 +13,7 @@ import com.tiptech.tipqadatamodel.dto.BidCalculatorResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GItemMasterPartInfoRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GItemMasterPartInfoResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GRouteCodeResponseDTO;
+import com.tiptech.tipqadatamodel.dto.InspectionPlanRequestDTO;
 import com.tiptech.tipqadatamodel.dto.PurchasingDetailAuditTrailResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PurchasingDetailListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.PurchasingDetailListResponseDTO;
@@ -28,6 +29,7 @@ import com.tiptech.tipqadatamodel.dto.PurchasingDetailRequestDTO;
 import com.tiptech.tipqadatamodel.dto.PurchasingDetailResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PurchasingDetailUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.PurchasingDetailUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.InspectionPlanResponseDTO;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
 import com.tiptech.tipqaservices.service.AttachmentsService;
 import com.tiptech.tipqaservices.service.BidCalculatorService;
@@ -295,6 +297,22 @@ public class SupplierManagementController {
             response.add(new GRouteCodeResponseDTO());
             response.get(0).setMessage(e.getMessage());
 
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/SupplierManagement/getInspectionPlans", method = RequestMethod.PUT)
+    public @ResponseBody
+    InspectionPlanResponseDTO getPoInspectionPlans(@RequestBody InspectionPlanRequestDTO req) {
+        InspectionPlanResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                return purchasingDetailService.getInspectionPlans(req);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new InspectionPlanResponseDTO();
+            response.setMessage(e.getMessage());
         }
         return response;
     }

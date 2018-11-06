@@ -52,17 +52,6 @@ public class PurchasingDetailListResponseDTO extends BaseDTO {
     private String mfgPartNumber;
     private String supplierPartNumber;
     private long releaseNumber;
-//    private long shipmentNumber;
-//    private long orderQuantity;
-//    @JsonSerialize(using=JsonDateSerializer.class)
-//    @JsonDeserialize(using=JsonDateDeserializer.class)
-//    private Date dateScheduled;
-//    @JsonSerialize(using=JsonDateSerializer.class)
-//    @JsonDeserialize(using=JsonDateDeserializer.class)
-//    private Date dateMrpNeeded;
-//    @JsonSerialize(using=JsonDateSerializer.class)
-//    @JsonDeserialize(using=JsonDateDeserializer.class)
-//    private Date dateOrginallyPromised;
     private String commodityCode;
     private String partGroup;
     private String partCriticalityCode;
@@ -124,17 +113,6 @@ public class PurchasingDetailListResponseDTO extends BaseDTO {
             long relNum = ((BigDecimal)queryResult[27]).longValue();
             this.releaseNumber = relNum;
         }
-//        if (!isNull(queryResult[28])) {
-//            long num = ((BigDecimal)queryResult[28]).longValue();
-//            this.shipmentNumber = num;
-//        }
-//        if (!isNull(queryResult[29])) {
-//            long qty = ((BigDecimal)queryResult[29]).longValue();
-//            this.orderQuantity = qty;
-//        }
-        //this.dateScheduled = (Date)queryResult[30];
-        //this.dateMrpNeeded = (Date)queryResult[31];
-        //this.dateOrginallyPromised = (Date)queryResult[32];
         this.commodityCode = (String)queryResult[28];
         this.partGroup = (String)queryResult[29];
         this.partCriticalityCode = (String)queryResult[30];
