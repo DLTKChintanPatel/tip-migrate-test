@@ -1,4 +1,4 @@
-// LINT_TAG B8B0D18BF836869579C381DAB2C4BECA235CF02E03806CF3FE0AAA2F2C967096
+// LINT_TAG A7EC9F47F258A88FE0337ACC4EA717DE8BFFCDC58DC49B340E883E12E7EDFA8D
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2881,6 +2881,12 @@ class AppController extends ComponentController {
                                         "isVisible": true,
                                         "name": "Audit Completion",
                                         "url": "app.auditadministration.auditcompletionreport",
+                                        "accessType":  "E"
+                                    },
+                                    {
+                                        "isVisible": true,
+                                        "name": "Audit Schedule",
+                                        "url": "app.auditadministration.auditschedulereport",
                                         "accessType":  "E"
                                     }
                                 ],
