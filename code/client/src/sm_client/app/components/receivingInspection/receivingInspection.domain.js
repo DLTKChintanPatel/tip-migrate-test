@@ -1,14 +1,20 @@
-// LINT_TAG ED14D03B5D7A147AEA1FFB7263DDC35CFD3B580449D1B1A56A639B6C65B1D716
+// LINT_TAG EF1F7113A2CBBA28115226BC80FF4C957D230C4BC79F5AF9B05CACDD6545B4B1
 'use strict';
 import $log from 'hlog';
 
 const AP = new WeakMap();
 class ReceivingInspectionDomain {
-    constructor () {
+    constructor() {
+        // Global
+        this.isScreenReadOnly = true;
+        this.riSetup = {};
+        this.riPwAdmin = {};
+        this.psPwAdmin = {};
+        this.allowViewEditInspections = false;
         this.clear();
     }
 
-    clear () {
+    clear() {
         AP.set(this, {});
         // List Tab
         this.receivingInspectionListData = [];
@@ -19,7 +25,8 @@ class ReceivingInspectionDomain {
 
         // Identification tab
         this.RIIdentDeliveryDateDetailListData = [];
-        
+        this.riIdentRec = {};
+
         // Criteria Tab
         this.RICriteriaListData = [];
         this.currentSelectedRICriteria = {};
@@ -46,7 +53,7 @@ class ReceivingInspectionDomain {
         this.currentRITraceableResultIndex = 0;
     }
 
-    clearQueryCheckBoxData(){
+    clearQueryCheckBoxData() {
         this.queryCheckBoxData.waitingInspection = true;
         this.queryCheckBoxData.startedInspection = false;
         this.queryCheckBoxData.completedInspection = false;
@@ -56,11 +63,23 @@ class ReceivingInspectionDomain {
         this.queryCheckBoxData.skippable = undefined;
     }
 
-    dumpToLog () {
-        $log.info( 'receivingInspectionDomain ', AP.get( this ) );
-    }   
+    setRiSetup(riSetup) {
+        this.riSetup = riSetup;
+    }
 
-    static factory () {
+    setRiPwAdmin(riPwAdmin) {
+        this.riPwAdmin = riPwAdmin;
+        this.allowViewEditInspections = riPwAdmin.allowViewEditInspections == 'T' ? true : false;
+    }
+    setPsPwAdmin(psPwAdmin) {
+        this.psPwAdmin = psPwAdmin;
+    }
+
+    dumpToLog() {
+        $log.info('receivingInspectionDomain ', AP.get(this));
+    }
+
+    static factory() {
         return new ReceivingInspectionDomain();
     }
 }

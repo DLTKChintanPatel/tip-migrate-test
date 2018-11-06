@@ -1,4 +1,4 @@
-// LINT_TAG 120CBFA351F9E10567B5E3FC662D319B82B5FFB281F39E8F50B13DCC17F7B746
+// LINT_TAG 768CD7BBE2DD64E5C6EE816EFCBB722D4854A74E7DDCAA76C1F6552140088141
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../receivingInspection.controller'
@@ -52,8 +52,6 @@ class ReceivingInspectionListController extends ReceivingInspectionController {
     }
 
     loadRIListGrid(params) {
-        console.log("RI params: ",params);
-        console.log("CheckBoxes: ", this.domain.queryCheckBoxData);
         params.waitingInspection = this.domain.queryCheckBoxData.waitingInspection;
         params.startedInspection = this.domain.queryCheckBoxData.startedInspection;
         params.completedInspection = this.domain.queryCheckBoxData.completedInspection;
@@ -65,7 +63,6 @@ class ReceivingInspectionListController extends ReceivingInspectionController {
         } else if ( this.domain.queryCheckBoxData.skippable === false) {
             params.skippable = "F";
         }
-        // Call service to get data and load it
         let self = this;
         this.receivingInspectionListService.queryRIList(params).then( data => {
             $log.info("queryRIList result: ", data);
@@ -74,6 +71,10 @@ class ReceivingInspectionListController extends ReceivingInspectionController {
                 angular.element('#warningMessRiList').modal('show');
             } else {
                 self.domain.receivingInspectionListData = data.riRecords;
+                self.mapSource = new DevExpress.data.DataSource({
+                    store: self.domain.receivingInspectionListData.slice(),
+                    paginate: false
+                });
             }
         });
     }
@@ -137,7 +138,7 @@ class ReceivingInspectionListController extends ReceivingInspectionController {
                             self.domain.currentReceivingInspectionGridResults = items;
                             if (!self.domain.firstRILoad) {
                                 self.domain.currentRIIndex = 0;
-                                self.setRecord(self.domain.currentReceivingInspectionGridResults[self.domain.currentRIIndex]);
+                                self.domain.currentSelectedRI = self.domain.currentReceivingInspectionGridResults[self.domain.currentRIIndex];
                                 self.changeSelectedRow();
                             } else {
                                 self.domain.firstRILoad = false;

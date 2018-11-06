@@ -283,6 +283,14 @@
                             <span class="title">{{vm.vari[0].SI}}</span>
                         </a>
                     </li>
+                    <li class="nav-item" ng-class="{'ng-hide': vm.userData.restrictSupplier}" ng-if="vm.userData.licenseInfo.ri">
+                        <a ng-click="vm.megaMenu('RI')">
+                            <span class="left-menu-icon">
+                                <img src="images/icons/receiving_inspection.png" title="{{vm.vari[0].RECEIVING_INSPECTION}}">
+                            </span>
+                            <span class="title">{{vm.vari[0].RECEIVING_INSPECTION}}</span>
+                        </a>
+                    </li>
                     <li class="nav-item" ng-if="vm.vari[0].ENVIRONMENT != 'PROD' && vm.userData.licenseInfo.ti">
                         <a ng-click="vm.megaMenu('SN')">
                             <span class="left-menu-icon">

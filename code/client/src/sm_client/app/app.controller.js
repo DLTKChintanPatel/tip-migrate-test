@@ -1,4 +1,4 @@
-// LINT_TAG F2B188252807883EB6C773870097BFC6446FF096719D576523C342E1812C1210
+// LINT_TAG 20C9681AE050BF25D249D16377BA036F8FED19D8AFDDD619A014F058CCF1B158
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2123,7 +2123,7 @@ class AppController extends ComponentController {
     }
 
     getReceivingInspection(lang) {
-        let megaMenu = {
+        let megaMenu = (this.userData.restrictSupplier) ? {
             "megaMenu": {
                 "heading": lang.SOURCE_INSPECTION,
                 "menuItem": [
@@ -2138,11 +2138,6 @@ class AppController extends ComponentController {
                                         "url": "app.sourceinspection.sourcelist"
                                     },
                                     {
-                                        "isVisible": this.userCanViewPage('RIfrmRIInspect2'),
-                                        "name": lang.RECEIVING_INSPECTION,
-                                        "url": "app.receivinginspection.receivinginspectionlist"
-                                    },
-                                    {
                                         "isVisible": this.userCanViewPage('RIfrmRiPoLineItem2'),
                                         "name":lang.PURCHASING_DETAIL,
                                         "url": "app.suppliermanagement.purchasingdetail.querybuild",
@@ -2153,6 +2148,22 @@ class AppController extends ComponentController {
                         ]
                     }
                 ]
+            }
+        } : {
+            "megaMenu": {
+                "heading": lang.RECEIVING_INSPECTION,
+                "menuItem": [{
+                    "menuName": lang.PROCESS,
+                    "ul": [{
+                        "li": [
+                            {
+                                "isVisible": this.userCanViewPage('RIfrmRIInspect2'),
+                                "name": lang.RECEIVING_INSPECTION,
+                                "url": "app.receivinginspection.receivinginspectionlist"
+                            },
+                        ]
+                    }]
+                }]
             }
         };
         return megaMenu;

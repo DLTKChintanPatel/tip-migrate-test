@@ -1,4 +1,4 @@
-// LINT_TAG D459D8A0C88BD46FB9646D8B21DA9C95475F2134B04FB228CFA5E7EF9B652DEF
+// LINT_TAG 3D94278E352FDED89C5E4EE14CAD064B9F94F34C18ABC31368B64537D2D7C29C
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -35,35 +35,56 @@ class ReceivingInspectionController extends ComponentController {
             }
         });
 
+        this.domain.isScreenReadOnly = true;
+        if (this.userData && this.userData.menuAccessMap["RIfrmRIInspect2"].accessType == 'E') {
+            this.domain.isScreenReadOnly = false;
+        }
+
+        if (this.objectIsEmpty(this.domain.riSetup)) {
+            this.riSetupData();
+        }
+
+        if (this.objectIsEmpty(this.domain.riPwAdmin) || this.objectIsEmpty(this.domain.psPwAdmin)) {
+            this.getPwAdmin();
+        }
+
     }
 
-    prevRecord() {
-        // TODO:
+    riSetupData() {
+        let params = {
+            businessUnit: this.userData.businessUnit
+        }
+        this.dataService.getSIConfig(params)
+            .then(result => {
+                if (result.data.message) {
+                    this.$state.go('error', {
+                        data: result.data.message
+                    });
+                } else {
+                    this.domain.setRiSetup(result.data.riSetup);
+                }
+            });
     }
 
-    nextRecord() {
-        // TODO:
-    }
 
-    firstRecord() {
-        // TODO:
-    }
+    getPwAdmin() {
+        let params = {
+            loginId: this.userData.loginId,
+            businessUnit: this.userData.businessUnit
+        }
 
-    lastRecord() {
-        // TODO:
-    }
-
-    setRecord(record) {
-        // TODO:
-        this.segmentScope.$broadcast('RECEIVING_INSPECTION_RECORD_CHANGED');
-    }
-
-    cancelChanges() {
-        this.segmentScope.$broadcast('CANCEL_RECEIVING_INSPECTION_CHANGES');
-    }
-
-    saveChanges() {
-        this.segmentScope.$broadcast('SAVE_RECEIVING_INSPECTION_CHANGES');
+        this.dataService.getSiPwAdmin(params)
+            .then(data => {
+                $log.info('get pwadmin: ', data);
+                if (data.message) {
+                    this.$state.go('error', {
+                        data: data.message
+                    });
+                } else {
+                    this.domain.setRiPwAdmin(data.data.riPwAdmin);
+                    this.domain.setPsPwAdmin(data.data.psPwAdmin);
+                }
+            });
     }
 
     checkNavigationValidity() {

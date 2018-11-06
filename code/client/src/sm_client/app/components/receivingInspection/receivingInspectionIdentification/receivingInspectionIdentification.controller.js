@@ -1,4 +1,4 @@
-// LINT_TAG 1F177F251107D151F955A9D75036591DEE573F8A1FAA78441D72439487AB7810
+// LINT_TAG 7FA78822329A6D45DBB7C8491A69CE04E503128C39FE1336BEEE85EFD190282B
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../receivingInspection.controller'
@@ -13,7 +13,7 @@ import {
 
 class ReceivingInspectionIdentificationController extends ReceivingInspectionController {
     constructor(receivingInspectionIdentificationService, dataService, $state, receivingInspectionDomain, $stateParams, $q, $scope, $location, $timeout, receivingInspectionService) {
-        super("receivingInspectionIdentification",receivingInspectionIdentificationService, dataService, $state, receivingInspectionDomain, $stateParams, $q, $scope,$timeout)
+        super("receivingInspectionIdentification",receivingInspectionIdentificationService, dataService, $state, receivingInspectionDomain, $stateParams, $q, $scope,$timeout);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -24,29 +24,26 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
 
         let self = this;
         this.RIIdentDeliveryDateDetailGridConfig = this.listGetDeliveryDateDetailGridConfig(self);
-        $scope.$on('RECEIVING_INSPECTION_RECORD_CHANGED', function (event, arg) {
-            self.initialize(self);
+        $scope.$on('RECEIVING_INSPECTION_RECORD_CHANGED', (event, arg) => {
+            this.initializeRiIdentificationFields();
         });
-
-        this.initialize(this);
+        if (!this.objectIsEmpty(this.domain.currentSelectedRI)) {
+            this.initializeRiIdentificationFields();
+        }
     }
 
-    initialize(me) {
+    initializeRiIdentificationFields() {
         let params = {};
-        let self = me;
-        if (!self) {
-            self = this;
-        }
-        params.risn = self.domain.currentSelectedRI.risn;
-        params.businessUnit = self.userData.businessUnit;
-        self.receivingInspectionIdentificationService.getRIIdent(params).then( data => {
+        params.risn = this.domain.currentSelectedRI.risn;
+        params.businessUnit = this.userData.businessUnit;
+        this.receivingInspectionIdentificationService.getRIIdent(params).then( data => {
             $log.info("getRIIdent results: ", data);
             if ( data.message ) {
-                self.warningMessage = self.getVariMessage(data.message);
+                this.warningMessage = this.getVariMessage(data.message);
                 angular.element('#warningMessRiIdent').modal('show');
             } else {
-                self.domain.riIdentRec = data;
-                self.record = angular.copy(self.domain.riIdentRec);
+                this.domain.riIdentRec = data;
+                this.record = angular.copy(this.domain.riIdentRec);
             }
         });
     }
