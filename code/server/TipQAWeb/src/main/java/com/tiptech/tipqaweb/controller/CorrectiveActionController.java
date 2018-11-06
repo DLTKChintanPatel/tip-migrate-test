@@ -1,4 +1,4 @@
-// LINT_TAG 1DEC4A0E704D84F1553DDE97F877828C6924BE507CE435D31942D9D553836956
+// LINT_TAG 1C30192330F858F0734860A50C02816B615B42FA8EF1FEBCC972C4F70019AEB7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -59,11 +59,13 @@ import com.tiptech.tipqaservices.dto.CaLetterListResponseDTO;
 import com.tiptech.tipqaservices.dto.CaLetterRequestDTO;
 import com.tiptech.tipqaservices.dto.CaLetterUpdateSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.CaLetterUpdateSaveResponseDTO;
+import com.tiptech.tipqaservices.dto.CaProcessCodeListRequestDTO;
 import com.tiptech.tipqaservices.dto.CaProcessReportListResponseDTO;
 import com.tiptech.tipqaservices.dto.CaProcessReportRequestDTO;
 import com.tiptech.tipqaservices.dto.CaProcessReportUpdateSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.CaProcessReportUpdateSaveResponseDTO;
 import com.tiptech.tipqaservices.dto.CaRequestDTO;
+import com.tiptech.tipqaservices.dto.ProcessCodeListResponseDTO;
 import com.tiptech.tipqaservices.dto.ReassignCaRequestDTO;
 import com.tiptech.tipqaservices.dto.ReassignCaResponseDTO;
 import com.tiptech.tipqaservices.dto.RecordLockingRequestDTO;
@@ -826,6 +828,22 @@ public class CorrectiveActionController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new BaseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "ca/getCaProcessCodeList", method = RequestMethod.PUT)
+    public @ResponseBody ProcessCodeListResponseDTO getCaProcessCodeList(@RequestBody CaProcessCodeListRequestDTO aRequest) {
+        ProcessCodeListResponseDTO response = null;
+        try {
+            if (aRequest != null && aRequest.validate()) {
+                response = correctiveActionService.getCaProcessCodeList(aRequest);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new ProcessCodeListResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
