@@ -1,4 +1,4 @@
-// LINT_TAG 36D06599A04F4DD26CDE65657C28A7BA96F53BFF8DA9579995D1254F1AC988C2
+// LINT_TAG 8EC61BF48D986E573B3BCF54580C367086CE7BB062274AEE5BA0E6C569C85336
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../../components.controller';
@@ -99,6 +99,11 @@ class CaTypeController extends ComponentController {
         item.allowTypeEditTaskPlanReqValue = item.allowTypeEditTaskPlanReq == 'T' ? true : false;
         item.editTaskPlanDateCompleteValue = item.editTaskPlanDateComplete == 'T' ? true : false;
         item.activateParallelEmailsValue = item.activateParallelEmails == 'T' ? true : false;
+        item.allowCaInSrRptValue = item.allowCaInSrRpt == 'T' ? true : false;
+        item.appliesToSrValue = item.appliesToSr == 'T' ? true : false;
+        item.useDateResponseReceivedValue = item.useDateResponseReceived == 'T' ? true : false;
+        item.appliesToPsValue = item.appliesToPs == 'T' ? true : false;
+        item.allowPortalViewWoCauseValue = item.allowPortalViewWoCause == 'T' ? true : false;
     }
 
     convertDataForServer(item) {
@@ -123,6 +128,11 @@ class CaTypeController extends ComponentController {
         item.allowTypeEditTaskPlanReq = item.allowTypeEditTaskPlanReqValue == true ? 'T' : 'F';
         item.editTaskPlanDateComplete = item.editTaskPlanDateCompleteValue == true ? 'T' : 'F';
         item.activateParallelEmails = item.activateParallelEmailsValue == true ? 'T' : 'F';
+        item.allowCaInSrRpt = item.allowCaInSrRptValue == true ? 'T' : 'F';
+        item.appliesToSr = item.appliesToSrValue == true ? 'T' : 'F';
+        item.useDateResponseReceived = item.useDateResponseReceivedValue == true ? 'T' : 'F';
+        item.appliesToPs = item.appliesToPsValue == true ? 'T' : 'F';
+        item.allowPortalViewWoCause = item.allowPortalViewWoCauseValue == true ? 'T' : 'F';
     }
 }
 

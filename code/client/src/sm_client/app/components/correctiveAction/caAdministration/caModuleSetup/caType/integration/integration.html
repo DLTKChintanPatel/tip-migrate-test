@@ -1,0 +1,44 @@
+<div id="reporting" class="white-bk">
+    <div class="row">
+        <div class="col-sm-3">
+            <fieldset class="scheduler-border">
+                <legend class="scheduler-border">{{vm.vari[0].SUPPLIER_RATING}}</legend>
+                <div class="row equal-margin">
+                    <div class="col-sm-12 text-right">
+                        <label>{{vm.vari[0].ALLOW_CA_IN_SR_LETTERS}}</label>
+                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.allowCaInSrRptValue"></div>
+                    </div>
+                </div>
+                <div class="row equal-margin">
+                    <div class="col-sm-12 text-right">
+                        <label>{{vm.vari[0].APPLIES_TO_SR}}</label>
+                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.appliesToSrValue"></div>
+                    </div>
+                </div>
+                <div class="row equal-margin">
+                    <div class="col-sm-12 text-right">
+                        <label>{{vm.vari[0].USE_DATE_RESPONSE_RECEIVED}}</label>
+                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.useDateResponseReceivedValue"></div>
+                    </div>
+                </div>
+            </fieldset>
+        </div>
+        <div class="col-sm-6">
+            <fieldset class="scheduler-border">
+                <legend class="scheduler-border">{{vm.vari[0].TYPE_INTEGRATION}}</legend>
+                <div class="row equal-margin">
+                    <div class="col-sm-12 text-right">
+                        <label>{{vm.vari[0].GENERATE_FROM_PORTAL}}</label>
+                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.appliesToPsValue"></div>
+                    </div>
+                </div>
+                <div class="row equal-margin">
+                    <div class="col-sm-12 text-right">
+                        <label>{{vm.vari[0].ALLOW_RECORD_TO_BE_VIEWED_FROM_THE_PORTAL_WITHOUT_AN_ASSIGNED_CAUSE_CODE}}</label>
+                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.allowPortalViewWoCauseValue"></div>
+                    </div>
+                </div>
+            </fieldset>
+        </div>
+    </div>
+</div>
