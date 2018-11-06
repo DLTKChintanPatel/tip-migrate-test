@@ -1,4 +1,4 @@
-// LINT_TAG 2DC07199DA64E12F298C28394B244D0F026928B6003A16A4CF9B52DFFB5E6641
+// LINT_TAG 111B5FB657D8459EAD32ECFB3283AC5AE91EB67F1B4D9180C9EF5A800E3E5253
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -142,6 +142,7 @@ class AppController extends ComponentController {
         this.vari[0].SERIAL_NUMBERS = "LOADING...";
         this.headerBusinessUnitImage;
         this.userObj = {};
+        this.openItemsArray = [];
         this.allowDashboardConfig = false;
         this.buHomeScreenAttachSettings = {
             "isViewOnly": true,
@@ -1824,8 +1825,24 @@ class AppController extends ComponentController {
         }];
     }
 
-    megaMenu(menuName) {
+    updateOpenItems(clickedItem) {
+        console.log('Clicked on ' + clickedItem.url);
+        let recentlyUsed = {
+            url: clickedItem.url,
+            name: clickedItem.name,
+            imageUri: angular.copy(this.clickedItemIconUri)
+        }
+        let isAlreadyExist = this.openItemsArray.find( x => x.url === clickedItem.url );
+        if( !isAlreadyExist ) {
+            this.openItemsArray.unshift(recentlyUsed);
+            if(this.openItemsArray.length > 5) {
+                this.openItemsArray.pop();
+            }
+        }
+    }
 
+    megaMenu(menuName, clickedItemIconUri) {
+        this.clickedItemIconUri = clickedItemIconUri;
         this.isMegaMenu = true;
         this.isFavorite = false;
         switch (menuName) {
