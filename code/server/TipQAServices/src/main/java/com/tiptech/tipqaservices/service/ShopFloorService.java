@@ -1,4 +1,4 @@
-// LINT_TAG 4A02AAAC1A3E64EC7C2CAF387DC56FA3DC3080CBDC76552153457F0245237EC9
+// LINT_TAG 91E15A03729A07AE5F39F8EB06CDF5B33D1D643A232393D1C95B701B323C7BFB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1114,6 +1114,7 @@ public class ShopFloorService {
             if ( tx != null ) {
                 tx.rollback();
             }
+            throw e;
         } finally {
             session.close();
         }
