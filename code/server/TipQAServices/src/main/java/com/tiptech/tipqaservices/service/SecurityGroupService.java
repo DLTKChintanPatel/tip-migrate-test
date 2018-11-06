@@ -187,19 +187,19 @@ public class SecurityGroupService {
     }
     
     private void createPwadminRecords(String securityGroup, String businessUnit) throws Exception {
-        CaPwadmin caPwadmin = null;
-        AcPwadmin acPwadmin = null;
-        ChPwadmin chPwadmin = null;
-        IpPwadmin ipPwadmin = null;
-        NcPwadmin ncPwadmin = null;
-        RiPwadmin riPwadmin = null;
-        SnPwadmin snPwadmin = null;
-        SpcPwadmin spcPwadmin = null;
-        SfePwadmin sfePwadmin = null;
-        SrPwadmin srPwadmin = null;
-        TmPwadmin tmPwadmin = null;
-        AmPwadmin amPwadmin = null;
-        DmPwadmin dmPwadmin = null;
+        CaPwadmin caPwadmin = new CaPwadmin();
+        AcPwadmin acPwadmin = new AcPwadmin();
+        ChPwadmin chPwadmin = new ChPwadmin();
+        IpPwadmin ipPwadmin = new IpPwadmin();
+        NcPwadmin ncPwadmin = new NcPwadmin();
+        RiPwadmin riPwadmin = new RiPwadmin();
+        SnPwadmin snPwadmin = new SnPwadmin();
+        SpcPwadmin spcPwadmin = new SpcPwadmin();
+        SfePwadmin sfePwadmin = new SfePwadmin();
+        SrPwadmin srPwadmin = new SrPwadmin();
+        TmPwadmin tmPwadmin = new TmPwadmin();
+        AmPwadmin amPwadmin = new AmPwadmin();
+        DmPwadmin dmPwadmin = new DmPwadmin();
         this.setDeafultPwadmins(caPwadmin, acPwadmin, chPwadmin, ipPwadmin, ncPwadmin, riPwadmin, snPwadmin, spcPwadmin, sfePwadmin, srPwadmin, tmPwadmin, amPwadmin, dmPwadmin, securityGroup, businessUnit);
         securityDao.saveOrUpdate(caPwadmin);
         securityDao.saveOrUpdate(acPwadmin);
