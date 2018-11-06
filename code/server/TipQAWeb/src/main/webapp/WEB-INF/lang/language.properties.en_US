@@ -6004,3 +6004,6 @@ DEFAULT_RESPONSE_DAYS = Default Response Days
 PREVIEW_CRITERIA = Preview Criteria
 NO_PO_PREVIEW_CRITERIA = This Purchase Order Line does not require inspection. No criteria to display
 ACTIVATE_TASK_PLANNING = Activate Task Planning
+ALLOW_CA_IN_SR_LETTERS = Allow CA in SR Letters
+USE_DATE_RESPONSE_RECEIVED = Use Date Response Received
+ALLOW_RECORD_TO_BE_VIEWED_FROM_THE_PORTAL_WITHOUT_AN_ASSIGNED_CAUSE_CODE = Allow record to be viewed from the Portal without an assigned Cause Code
