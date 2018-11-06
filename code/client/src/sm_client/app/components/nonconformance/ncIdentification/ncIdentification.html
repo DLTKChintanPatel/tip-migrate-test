@@ -492,6 +492,9 @@
 <div class="modal fade" id="traceBySerial" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title text-center">{{vm.vari[0].ADD_SERIAL_NUMBERS_NC}}</h4>
+            </div>
             <div class="modal-body">
                 <div class="row">
                     <div class="col-md-7 col-sm-7">
@@ -564,7 +567,7 @@
                             <div class="col-sm-3">
                                 <button type="button" class="btn btn-default" ng-disable="vm.traceBySerialGridData.length > 0"
                                     ng-attr-title="{{vm.vari[0].REMOVE }}" ng-click="vm.removeSerialNum()">
-                                    <div class="fixed-length" style="width: 50px;">{{ vm.vari[0].REMOVE }}</div>
+                                    <div class="fixed-length" style="width: 60px;">{{ vm.vari[0].REMOVE }}</div>
                                 </button>
                             </div>
                         </div>
