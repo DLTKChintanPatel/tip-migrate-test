@@ -1,4 +1,4 @@
-// LINT_TAG 7B15D1EA4618DC7D7E2F9B666D45FC777D3E10D9C51EFC96DAF20C8D098372E0
+// LINT_TAG E6351C30EF2A7EF1C8C9D0D7AE494505327D65D016AF0267096B8B1C936FB37
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -14,6 +14,7 @@ import com.tiptech.tipqadatamodel.dao.CalineDDAO;
 import com.tiptech.tipqadatamodel.dao.CorrectiveActionDAO;
 import com.tiptech.tipqadatamodel.domain.CaAging;
 import com.tiptech.tipqadatamodel.domain.CaAppr;
+import com.tiptech.tipqadatamodel.domain.CaLetter;
 import com.tiptech.tipqadatamodel.domain.CaProcessReport;
 import com.tiptech.tipqadatamodel.domain.CaTaskPlan;
 import com.tiptech.tipqadatamodel.domain.CalineCaCo;
@@ -21,10 +22,15 @@ import com.tiptech.tipqadatamodel.domain.CalineCls;
 import com.tiptech.tipqadatamodel.domain.CalineD;
 import com.tiptech.tipqadatamodel.domain.Correct;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.CaLetterDTO;
 import com.tiptech.tipqadatamodel.dto.CaProcessReportDTO;
 import com.tiptech.tipqadatamodel.dto.CaProcessReportFullDTO;
 import com.tiptech.tipqadatamodel.dto.LabelValuePairDTO;
 import com.tiptech.tipqaservices.dto.CaBaseDTO;
+import com.tiptech.tipqaservices.dto.CaLetterListResponseDTO;
+import com.tiptech.tipqaservices.dto.CaLetterRequestDTO;
+import com.tiptech.tipqaservices.dto.CaLetterUpdateSaveRequestDTO;
+import com.tiptech.tipqaservices.dto.CaLetterUpdateSaveResponseDTO;
 import com.tiptech.tipqaservices.dto.CaProcessReportListResponseDTO;
 import com.tiptech.tipqaservices.dto.CaProcessReportRequestDTO;
 import com.tiptech.tipqaservices.dto.CaProcessReportUpdateSaveRequestDTO;
@@ -402,7 +408,7 @@ public class CorrectiveActionReportService {
     public CaProcessReportUpdateSaveResponseDTO updateSaveCaProcessReportRecord(CaProcessReportUpdateSaveRequestDTO request) {
         CaProcessReportUpdateSaveResponseDTO response = new CaProcessReportUpdateSaveResponseDTO();
         List<String> businessUnits = new ArrayList<>();
-        businessUnits.add(request.getBusinessUnit());
+        businessUnits.add(request.getCaProcessReportRecord().getBusinessUnit());
         CaProcessReportFullDTO caProcessReportRecord = correctiveActionDAO.getCaProcessReport(request.getCaProcessReportRecord().getCaRptType(), businessUnits);
         CaProcessReport newCaProcessReportRecord = new CaProcessReport();
         if(request.isIsNew()) {
@@ -447,6 +453,63 @@ public class CorrectiveActionReportService {
         CaProcessReportFullDTO caProcessReportRecord = correctiveActionDAO.getCaProcessReport(request.getCaRptType(), businessUnits);
         if (!isNull(caProcessReportRecord)) {
             correctiveActionDAO.deleteCaProcessReportRecord(caProcessReportRecord.getCaRptType(), caProcessReportRecord.getBusinessUnit());
+        } else {
+            response.setMessage("CA_PROCESS_REPORT_NOT_FOUND");
+        }
+
+        return response;
+    }
+    
+    public CaLetterListResponseDTO getCaLetterList(CaLetterRequestDTO request) {
+        CaLetterListResponseDTO response = new CaLetterListResponseDTO();
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        List<CaLetterDTO> caLetterList = correctiveActionDAO.getCaLetterList(request.getConfigName(), businessUnitList);
+        response.setCaLetterList(caLetterList);
+        return response;
+    }
+    
+    public CaLetterUpdateSaveResponseDTO updateSaveCaLetterRecord(CaLetterUpdateSaveRequestDTO request) {
+        CaLetterUpdateSaveResponseDTO response = new CaLetterUpdateSaveResponseDTO();
+        List<String> businessUnits = new ArrayList<>();
+        businessUnits.add(request.getCaLetterRecord().getBusinessUnit());
+        CaLetterDTO caLetterRecord = correctiveActionDAO.getCaLetter(request.getCaLetterRecord().getConfigName(), businessUnits);
+        CaLetter newCaLetterRecord = new CaLetter();
+        if(request.isIsNew()) {
+            if(!isNull(caLetterRecord)) {
+                response.setMessage("DUPLICATE_CA_PROCESS_REPORT");
+                return response;
+            }
+        } else if (!isNull(caLetterRecord)) {
+            String[] excluded = {"introText", "introTextUpdated", "closeText", "closeTextUpdated"};
+            BeanUtils.copyProperties(caLetterRecord, newCaLetterRecord, excluded);
+        } else {
+            response.setMessage("CA_PROCESS_REPORT_NOT_FOUND");
+            return response;
+        }
+        String[] excluded = {"caLetterPk", "businessUnit", "introText", "introTextUpdated", "closeText", "closeTextUpdated"};
+        BeanUtils.copyProperties(request.getCaLetterRecord(), newCaLetterRecord, excluded);
+        if(request.isIsNew()) {
+            newCaLetterRecord.setBusinessUnit(request.getCaLetterRecord().getBusinessUnit());
+        }
+        if(request.getCaLetterRecord().isIntroTextUpdated()) {
+            newCaLetterRecord.setIntroMtsn(memoService.saveMemo("CA", newCaLetterRecord.getBusinessUnit(), request.getCaLetterRecord().getIntroText(), newCaLetterRecord.getIntroMtsn()));
+        }
+        if(request.getCaLetterRecord().isCloseTextUpdated()) {
+            newCaLetterRecord.setCloseMtsn(memoService.saveMemo("CA", newCaLetterRecord.getBusinessUnit(), request.getCaLetterRecord().getCloseText(), newCaLetterRecord.getCloseMtsn()));
+        }
+        correctiveActionDAO.updateSaveCaLetterRecord(newCaLetterRecord, request.isIsNew());
+        caLetterRecord = correctiveActionDAO.getCaLetter(request.getCaLetterRecord().getConfigName(), businessUnits);
+        response.setCaLetterRecord(caLetterRecord);
+        return response;
+    }
+
+    public BaseDTO deleteCaLetterRecord(CaLetterRequestDTO request) throws Exception {
+        BaseDTO response = new BaseDTO();
+        List<String> businessUnits = new ArrayList<>();
+        businessUnits.add(request.getBusinessUnit());
+        CaLetterDTO caLetterRecord = correctiveActionDAO.getCaLetter(request.getConfigName(), businessUnits);
+        if (!isNull(caLetterRecord)) {
+            correctiveActionDAO.deleteCaLetterRecord(caLetterRecord.getConfigName(), caLetterRecord.getBusinessUnit());
         } else {
             response.setMessage("CA_PROCESS_REPORT_NOT_FOUND");
         }

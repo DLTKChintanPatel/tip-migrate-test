@@ -1,4 +1,4 @@
-// LINT_TAG 536BDB5B0D01CC53418EF93BE13246324AE5BA73DC5CB3042158E59E57871C61
+// LINT_TAG 1DEC4A0E704D84F1553DDE97F877828C6924BE507CE435D31942D9D553836956
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -55,6 +55,10 @@ import com.tiptech.tipqaservices.dto.CorrectiveActionCleanupRequestDTO;
 import com.tiptech.tipqaservices.dto.CreateLinkedCAFromAMRequestDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqaservices.dto.CaActionHistoryListResponseDTO;
+import com.tiptech.tipqaservices.dto.CaLetterListResponseDTO;
+import com.tiptech.tipqaservices.dto.CaLetterRequestDTO;
+import com.tiptech.tipqaservices.dto.CaLetterUpdateSaveRequestDTO;
+import com.tiptech.tipqaservices.dto.CaLetterUpdateSaveResponseDTO;
 import com.tiptech.tipqaservices.dto.CaProcessReportListResponseDTO;
 import com.tiptech.tipqaservices.dto.CaProcessReportRequestDTO;
 import com.tiptech.tipqaservices.dto.CaProcessReportUpdateSaveRequestDTO;
@@ -770,6 +774,54 @@ public class CorrectiveActionController {
         try {
             if (aRequest != null && aRequest.validate()) {
                 response = correctiveActionReportService.deleteCaProcessReportRecord(aRequest);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new BaseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "ca/getCaLetterList", method = RequestMethod.PUT)
+    public @ResponseBody CaLetterListResponseDTO getCaLetterList(@RequestBody CaLetterRequestDTO aRequest) {
+        CaLetterListResponseDTO response = null;
+        try {
+            if (aRequest != null && aRequest.validate()) {
+                response = correctiveActionReportService.getCaLetterList(aRequest);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new CaLetterListResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "ca/updateSaveCaLetterRecord", method = RequestMethod.PUT)
+    public @ResponseBody CaLetterUpdateSaveResponseDTO updateSaveCaLetterRecord(@RequestBody CaLetterUpdateSaveRequestDTO aRequest) {
+        CaLetterUpdateSaveResponseDTO response = null;
+        try {
+            if (aRequest != null && aRequest.validate()) {
+                response = correctiveActionReportService.updateSaveCaLetterRecord(aRequest);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new CaLetterUpdateSaveResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "ca/deleteCaLetterRecord", method = RequestMethod.PUT)
+    public @ResponseBody BaseDTO deleteCaLetterRecord(@RequestBody CaLetterRequestDTO aRequest) {
+        BaseDTO response = null;
+        try {
+            if (aRequest != null && aRequest.validate()) {
+                response = correctiveActionReportService.deleteCaLetterRecord(aRequest);
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);

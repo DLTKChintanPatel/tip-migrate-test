@@ -1,4 +1,4 @@
-// LINT_TAG EA013063171FFAD78950E40838D6AA8A3FD99A7F43DEFACF5AA8634E6CB17924
+// LINT_TAG E2E0D0774D8664B42C087929A356101AC1E453D1A121FB8F00B248DDB0CFA384
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -121,7 +121,7 @@ public class CaTypeService {
     public CaTypeUpdateSaveResponseDTO updateSaveCaTypeRecord(CaTypeUpdateSaveRequestDTO request) {
         CaTypeUpdateSaveResponseDTO response = new CaTypeUpdateSaveResponseDTO();
         List<String> businessUnits = new ArrayList<>();
-        businessUnits.add(request.getBusinessUnit());
+        businessUnits.add(request.getCaTypeRecord().getBusinessUnit());
         CaType caTypeRecord = caTypeDAO.getCaType(businessUnits, request.getCaTypeRecord().getType());
         CaType newCaTypeRecord = new CaType();
         if(request.isIsNew()) {
@@ -174,7 +174,7 @@ public class CaTypeService {
     public CaTypeApprGroupRelUpdateSaveResponseDTO updateSaveCaApprGroupRelRecord(CaTypeApprGroupRelUpdateSaveRequestDTO request) {
         CaTypeApprGroupRelUpdateSaveResponseDTO response = new CaTypeApprGroupRelUpdateSaveResponseDTO();
         List<String> businessUnits = new ArrayList<>();
-        businessUnits.add(request.getBusinessUnit());
+        businessUnits.add(request.getCaTypeApprGroupRelRecord().getBusinessUnit());
         CaApprovals newCaApprovalsRecord = new CaApprovals();
         String[] excluded = {"businessUnit", "dateModified", "whoModified", "groupDesc"};
         BeanUtils.copyProperties(request.getCaTypeApprGroupRelRecord(), newCaApprovalsRecord, excluded);
@@ -224,7 +224,7 @@ public class CaTypeService {
     public CaTypeCategoryCdRelUpdateSaveResponseDTO updateSaveCaTypeCategoryCdRelRecord(CaTypeCategoryCdRelUpdateSaveRequestDTO request) {
         CaTypeCategoryCdRelUpdateSaveResponseDTO response = new CaTypeCategoryCdRelUpdateSaveResponseDTO();
         List<String> businessUnits = new ArrayList<>();
-        businessUnits.add(request.getBusinessUnit());
+        businessUnits.add(request.getCaTypeCategoryCdRelRecord().getBusinessUnit());
         CaTypeCategoryCdRel newCaTypeCategoryCdRelRecord = new CaTypeCategoryCdRel();
         String[] excluded = {"businessUnit", "categoryDesc"};
         BeanUtils.copyProperties(request.getCaTypeCategoryCdRelRecord(), newCaTypeCategoryCdRelRecord, excluded);
@@ -272,7 +272,7 @@ public class CaTypeService {
     public CaTypeCauseCdRelUpdateSaveResponseDTO updateSaveCaTypeCauseCdRelRecord(CaTypeCauseCdRelUpdateSaveRequestDTO request) {
         CaTypeCauseCdRelUpdateSaveResponseDTO response = new CaTypeCauseCdRelUpdateSaveResponseDTO();
         List<String> businessUnits = new ArrayList<>();
-        businessUnits.add(request.getBusinessUnit());
+        businessUnits.add(request.getCaTypeCauseCdRelRecord().getBusinessUnit());
         CaTypeCcCdRel newCaTypeCauseCdRelRecord = new CaTypeCcCdRel();
         String[] excluded = {"businessUnit", "causeLongDesc"};
         BeanUtils.copyProperties(request.getCaTypeCauseCdRelRecord(), newCaTypeCauseCdRelRecord, excluded);
@@ -320,7 +320,7 @@ public class CaTypeService {
     public CaTypeCorrectCdRelUpdateSaveResponseDTO updateSaveCaTypeCorrectCdRelRecord(CaTypeCorrectCdRelUpdateSaveRequestDTO request) {
         CaTypeCorrectCdRelUpdateSaveResponseDTO response = new CaTypeCorrectCdRelUpdateSaveResponseDTO();
         List<String> businessUnits = new ArrayList<>();
-        businessUnits.add(request.getBusinessUnit());
+        businessUnits.add(request.getCaTypeCorrectCdRelRecord().getBusinessUnit());
         CaTypeCaCdRel newCaTypeCorrectCdRelRecord = new CaTypeCaCdRel();
         String[] excluded = {"businessUnit", "correctLongDesc"};
         BeanUtils.copyProperties(request.getCaTypeCorrectCdRelRecord(), newCaTypeCorrectCdRelRecord, excluded);
@@ -368,7 +368,7 @@ public class CaTypeService {
     public CaTypeDefectLocRelUpdateSaveResponseDTO updateSaveCaTypeDefectLocRelRecord(CaTypeDefectLocRelUpdateSaveRequestDTO request) {
         CaTypeDefectLocRelUpdateSaveResponseDTO response = new CaTypeDefectLocRelUpdateSaveResponseDTO();
         List<String> businessUnits = new ArrayList<>();
-        businessUnits.add(request.getBusinessUnit());
+        businessUnits.add(request.getCaTypeDefectLocRelRecord().getBusinessUnit());
         CaTypeDefectLocationRel newCaTypeDefectLocRelRecord = new CaTypeDefectLocationRel();
         String[] excluded = {"businessUnit", "defectLocDesc"};
         BeanUtils.copyProperties(request.getCaTypeDefectLocRelRecord(), newCaTypeDefectLocRelRecord, excluded);
@@ -416,7 +416,7 @@ public class CaTypeService {
     public CaTypeFactoryCdRelUpdateSaveResponseDTO updateSaveCaTypeFactoryCdRelRecord(CaTypeFactoryCdRelUpdateSaveRequestDTO request) {
         CaTypeFactoryCdRelUpdateSaveResponseDTO response = new CaTypeFactoryCdRelUpdateSaveResponseDTO();
         List<String> businessUnits = new ArrayList<>();
-        businessUnits.add(request.getBusinessUnit());
+        businessUnits.add(request.getCaTypeFactoryCdRelRecord().getBusinessUnit());
         CaTypeFactoryCodeRel newCaTypeFactoryCdRelRecord = new CaTypeFactoryCodeRel();
         String[] excluded = {"businessUnit", "factoryDesc"};
         BeanUtils.copyProperties(request.getCaTypeFactoryCdRelRecord(), newCaTypeFactoryCdRelRecord, excluded);
@@ -464,7 +464,7 @@ public class CaTypeService {
     public CaTypeProcessCdRelUpdateSaveResponseDTO updateSaveCaTypeProcessCdRelRecord(CaTypeProcessCdRelUpdateSaveRequestDTO request) {
         CaTypeProcessCdRelUpdateSaveResponseDTO response = new CaTypeProcessCdRelUpdateSaveResponseDTO();
         List<String> businessUnits = new ArrayList<>();
-        businessUnits.add(request.getBusinessUnit());
+        businessUnits.add(request.getCaTypeProcessCdRelRecord().getBusinessUnit());
         CaTypeProcessCdRel newCaTypeProcessCdRelRecord = new CaTypeProcessCdRel();
         String[] excluded = {"businessUnit", "processDesc"};
         BeanUtils.copyProperties(request.getCaTypeProcessCdRelRecord(), newCaTypeProcessCdRelRecord, excluded);
@@ -512,7 +512,7 @@ public class CaTypeService {
     public CaTypeStdLnRelUpdateSaveResponseDTO updateSaveCaTypeStdLnRelRecord(CaTypeStdLnRelUpdateSaveRequestDTO request) {
         CaTypeStdLnRelUpdateSaveResponseDTO response = new CaTypeStdLnRelUpdateSaveResponseDTO();
         List<String> businessUnits = new ArrayList<>();
-        businessUnits.add(request.getBusinessUnit());
+        businessUnits.add(request.getCaTypeStdLnRelRecord().getBusinessUnit());
         CaTypeStdLnRel newCaTypeStdLnRelRecord = new CaTypeStdLnRel();
         String[] excluded = {"businessUnit", "standMessMtsn", "attachmentGrp", "attachmentGrpTemplate"};
         BeanUtils.copyProperties(request.getCaTypeStdLnRelRecord(), newCaTypeStdLnRelRecord, excluded);
@@ -560,7 +560,7 @@ public class CaTypeService {
     public CaTypeTaskPlanTempRelUpdateSaveResponseDTO updateSaveCaTypeTaskPlanTempRelRecord(CaTypeTaskPlanTempRelUpdateSaveRequestDTO request) {
         CaTypeTaskPlanTempRelUpdateSaveResponseDTO response = new CaTypeTaskPlanTempRelUpdateSaveResponseDTO();
         List<String> businessUnits = new ArrayList<>();
-        businessUnits.add(request.getBusinessUnit());
+        businessUnits.add(request.getCaTypeTaskPlanTempRelRecord().getBusinessUnit());
         CaTypeTaskPlanTemplate newCaTypeTaskPlanTempRelRecord = new CaTypeTaskPlanTemplate();
         String[] excluded = {"businessUnit", "templateDesc"};
         BeanUtils.copyProperties(request.getCaTypeTaskPlanTempRelRecord(), newCaTypeTaskPlanTempRelRecord, excluded);

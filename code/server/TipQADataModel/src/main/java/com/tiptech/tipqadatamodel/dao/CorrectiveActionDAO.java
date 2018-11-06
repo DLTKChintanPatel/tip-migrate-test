@@ -1,4 +1,4 @@
-// LINT_TAG EF55E43C4B80D5CD026D2A07B8705D6C9DF23AB868EFEF86CFE2E6943EE8577D
+// LINT_TAG E2B8C0E11D23F8DBF21DA43617FEE2FC680A2625E9DEA9DC3181EA9C3ED955F5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,6 +9,7 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.CaAging;
 import com.tiptech.tipqadatamodel.domain.CaAppr;
 import com.tiptech.tipqadatamodel.domain.CaApprovals;
+import com.tiptech.tipqadatamodel.domain.CaLetter;
 import com.tiptech.tipqadatamodel.domain.CaProcessReport;
 import com.tiptech.tipqadatamodel.domain.CalineCaCo;
 import com.tiptech.tipqadatamodel.domain.CalineCaCoHist;
@@ -21,6 +22,7 @@ import com.tiptech.tipqadatamodel.domain.CorrectHist;
 import com.tiptech.tipqadatamodel.domain.GCaCode;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.CAListResultDTO;
+import com.tiptech.tipqadatamodel.dto.CaLetterDTO;
 import com.tiptech.tipqadatamodel.dto.CaLinkedDocumentInsertRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaLinkedDocumentInsertResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CaProcessReportFullDTO;
@@ -1215,17 +1217,98 @@ public class CorrectiveActionDAO extends BaseDAO {
         }
     }
     
-    public Boolean deleteCaProcessReportRecord(String type, String businessUnit) {
+    public Boolean deleteCaProcessReportRecord(String caRptType, String businessUnit) {
         StringBuilder sb = new StringBuilder(2048);
         sb.append("DELETE \n");
         sb.append("FROM CA_PROCESS_REPORT CA_PROCESS_REPORT \n");
         sb.append("WHERE CA_PROCESS_REPORT.CA_RPT_TYPE = :caRptType \n");
-        sb.append("AND CA_TYPE.BUSINESS_UNIT = :businessUnit \n");
+        sb.append("AND CA_PROCESS_REPORT.BUSINESS_UNIT = :businessUnit \n");
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sb.toString());
 
-        query.setParameter("caRptType", type);
+        query.setParameter("caRptType", caRptType);
+        query.setParameter("businessUnit", businessUnit);
+        query.executeUpdate();
+        return true;
+    }
+    
+    public List<CaLetterDTO> getCaLetterList(String configName, List<String> businessUnitList) {
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<CaLetter> criteria = builder.createQuery(CaLetter.class);
+        Root<CaLetter> root = criteria.from(CaLetter.class);
+
+        /** Build Predicate List Begins */
+        final List<Predicate> predicates = new ArrayList<>(2);
+        if(!isNullorEmpty(configName)) {
+            predicates.add(builder.like(root.get("configName"), configName));
+        }
+        predicates.add(builder.in(root.get("businessUnit")).value(businessUnitList));
+        /** Build Predicate List Ends */
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        criteria.orderBy(builder.asc(root.get("configName")));
+        List<CaLetter> recordList = session.createQuery(criteria).getResultList();
+
+        if ( isNull( recordList ) ) {
+            recordList = new ArrayList<>();
+        }
+        ArrayList<CaLetterDTO> dtoList = new ArrayList<>();
+        for(CaLetter record : recordList) {
+            CaLetterDTO dto = new CaLetterDTO();
+            copyProperties(record, dto);
+            dtoList.add(dto);
+        }
+        return dtoList;
+    }
+    
+    public CaLetterDTO getCaLetter(String configName, List<String> businessUnitList) {
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<CaLetter> criteria = builder.createQuery(CaLetter.class);
+        Root<CaLetter> root = criteria.from(CaLetter.class);
+
+        /** Build Predicate List Begins */
+        final List<Predicate> predicates = new ArrayList<>(2);
+        if(!isNullorEmpty(configName)) {
+            predicates.add(builder.like(root.get("configName"), configName));
+        }
+        predicates.add(builder.in(root.get("businessUnit")).value(businessUnitList));
+        /** Build Predicate List Ends */
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        criteria.orderBy(builder.asc(root.get("configNameOrder")));
+        CaLetter record = session.createQuery(criteria).getSingleResult();
+
+        if (!isNull(record)) {
+            CaLetterDTO dto = new CaLetterDTO();
+            copyProperties(record, dto);
+            return dto;
+        }
+
+        return null;
+    }
+    
+    public void updateSaveCaLetterRecord(CaLetter caType, boolean isNew) {
+        Session session = sessionFactory.getCurrentSession();
+        
+        if(isNew) {
+            session.save(caType);
+        } else {
+            session.update(caType);
+        }
+    }
+    
+    public Boolean deleteCaLetterRecord(String configName, String businessUnit) {
+        StringBuilder sb = new StringBuilder(2048);
+        sb.append("DELETE \n");
+        sb.append("FROM CA_LETTER CA_LETTER \n");
+        sb.append("WHERE CA_LETTER.CONFIG_NAME = :configName \n");
+        sb.append("AND CA_LETTER.BUSINESS_UNIT = :businessUnit \n");
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sb.toString());
+
+        query.setParameter("configName", configName);
         query.setParameter("businessUnit", businessUnit);
         query.executeUpdate();
         return true;
