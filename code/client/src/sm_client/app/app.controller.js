@@ -1,4 +1,4 @@
-// LINT_TAG 20C9681AE050BF25D249D16377BA036F8FED19D8AFDDD619A014F058CCF1B158
+// LINT_TAG B8B0D18BF836869579C381DAB2C4BECA235CF02E03806CF3FE0AAA2F2C967096
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2913,13 +2913,13 @@ class AppController extends ComponentController {
                                     {
                                         "isVisible": this.userCanViewPage('AMfrmAmAuditToCrit389'),
                                         "name": lang.AUDIT_TYPE_TO_COMMON_RELATION,
-                                        "url": "app.auditadministration.amaudittypequery",
+                                        "url": "app.amaudittypetocommonrelation.amaudittypequery",
                                         "accessType": this.userData.menuAccessMap["AMfrmAmAuditToCrit389"] ? this.userData.menuAccessMap["AMfrmAmAuditToCrit389"].accessType : "N"
                                     },
                                     {
                                         "isVisible": this.userCanViewPage('AMfrmAmCommodityToCriteria389'),
                                         "name": lang.AM_COMMODITY_TO_COMMON_CRITERIA,
-                                        "url": "app.auditadministration.amcommodityquery",
+                                        "url": "app.amcommoditytocommonrelation.amcommodityquery",
                                         "accessType": this.userData.menuAccessMap["AMfrmAmCommodityToCriteria389"] ? this.userData.menuAccessMap["AMfrmAmCommodityToCriteria389"].accessType : "N"
                                     },
                                     {

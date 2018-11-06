@@ -1,22 +1,20 @@
-// LINT_TAG 92962EBEAEB80FB1D7717559153DB87BD500495B112B30005C506B02B6B72407
+// LINT_TAG 51B825CE932BD92939180B4A7C6FB1F5CA1EC5C4837B5D958FD51A1E20304C6F
 'use strict';
 import $log from 'hlog';
-import AuditAdministrationController from '../../auditAdministration.controller';
-import GridController from '../../../grid/grid.controller';
-import { gridGetSelectedRowKeys , getGridInstance } from '../../../grid/grid.controller';
+import AuditTypeToCommonRelationController from '../amAuditTypeToCommonRelation.controller';
 
-class AmAuditTypeQueryController extends AuditAdministrationController {
-    constructor(amAuditTypeQueryService, dataService, $state, auditadministrationdomain, $stateParams, $q, $scope) {
-        super('amAuditTypeQuery', dataService, auditadministrationdomain, $state, $stateParams, $q, $scope);
+class AmAuditTypeQueryController extends AuditTypeToCommonRelationController {
+    constructor(amAuditTypeQueryService, dataService, $state, amaudittypetocommonrelationdomain, $stateParams, $q, $scope, $timeout) {
+        super('amAuditTypeQuery', dataService, amaudittypetocommonrelationdomain, amAuditTypeQueryService, $state, $stateParams, $q, $scope, $timeout);
         // super.activate();
         this.dataService = dataService;
         this.scope = $scope
         this.amAuditTypeQueryService = amAuditTypeQueryService;
-        this.auditadministrationdomain = auditadministrationdomain;
+        this.domain = amaudittypetocommonrelationdomain;
         this.userData = this.dataService.getUser().getUserData();
-        this.auditadministrationdomain.clearScreenFlags();
-        this.auditadministrationdomain.isAuditTypeRelationActive = true
-        this.auditadministrationdomain.clearAuditTypeToCommCritDomain();
+        // this.domain.clearScreenFlags();
+        this.domain.isAuditTypeRelationActive = true
+        this.domain.clearAuditTypeToCommCritDomain();
         this.scope.$broadcast('STATE_LOADED', this);
     }
 
@@ -32,9 +30,9 @@ class AmAuditTypeQueryController extends AuditAdministrationController {
                 angular.element('#warningMessage').modal('show');
             }
             else{
-                this.auditadministrationdomain.clearAuditTypeToCommCritDomain();
-                this.auditadministrationdomain.setAuditTypeListForUI(data.amTypes);
-                this.$state.go('app.auditadministration.amaudittypelist');
+                this.domain.clearAuditTypeToCommCritDomain();
+                this.domain.setAuditTypeListForUI(data.amTypes);
+                this.$state.go('app.amaudittypetocommonrelation.amaudittypelist');
             }
         })
     }

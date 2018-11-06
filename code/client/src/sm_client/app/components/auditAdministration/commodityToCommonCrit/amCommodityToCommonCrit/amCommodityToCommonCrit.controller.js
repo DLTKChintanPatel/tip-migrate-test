@@ -1,13 +1,13 @@
-// LINT_TAG 1AA59B79B70FF09815C79586B19666909D07F926567438D21351805F80ABFB27
+// LINT_TAG 217D6B5C189567F5C7FB0E6C53CC98EB18D355390C335EE7B0C3AA2B6A9ADBE9
 'use strict';
 import $log from 'hlog';
-import AuditAdministrationController from '../../auditAdministration.controller';
+import CommodityToCommonRelation from '../amCommodityToCommonRelation.controller';
 import GridController from '../../../grid/grid.controller';
 import { gridGetSelectedRowKeys , getGridInstance, gridSelectRows, gridSaveEditData, gridGetRowIndexByKey, gridGetSelectedRowsDataAll } from '../../../grid/grid.controller';
 
-class AmCommodityToCommonCritController extends AuditAdministrationController {
-    constructor(amCommodityToCommonCritService, dataService, $state, auditadministrationdomain, $stateParams, $q, $scope) {
-        super('amCommodityToCommonCrit', dataService, auditadministrationdomain, $state, $stateParams, $q, $scope);
+class AmCommodityToCommonCritController extends CommodityToCommonRelation {
+    constructor(amCommodityToCommonCritService, dataService, $state, amcommoditytocommonrelationdomain, $stateParams, $q, $scope) {
+        super('amCommodityToCommonCrit', dataService, amcommoditytocommonrelationdomain, amCommodityToCommonCritService, $state, $stateParams, $q, $scope);
         // super.activate();
         this.amCommodityToCommonCritListGridContainer = 'amCommodityToCommonCritListGridContainer';
         this.commonCritListGridContainer = 'commonCritListGridContainer'
@@ -15,7 +15,7 @@ class AmCommodityToCommonCritController extends AuditAdministrationController {
         this.queryInactiveCriterias = false;
         this.isScreenReadOnly = false;
         this.amCommodityToCommonCritService = amCommodityToCommonCritService;
-        this.auditadministrationdomain = auditadministrationdomain;
+        this.amcommoditytocommonrelationdomain = amcommoditytocommonrelationdomain;
         this.userData = this.dataService.getUser().getUserData();
         if(this.userData.menuAccessMap.AMfrmAmCommodityToCriteria389.accessType == "V"){
             this.isScreenReadOnly = true
@@ -40,7 +40,7 @@ class AmCommodityToCommonCritController extends AuditAdministrationController {
     }
 
     loadCommonCritList(){
-        let currentCommodityCode = this.auditadministrationdomain.getCurrentCommodityCodeData();
+        let currentCommodityCode = this.amcommoditytocommonrelationdomain.getCurrentCommodityCodeData();
         if(currentCommodityCode && $('#commodityCode').val()){
             let params ={
                 commRef: currentCommodityCode.commRefNum,
@@ -178,7 +178,7 @@ class AmCommodityToCommonCritController extends AuditAdministrationController {
     }
 
     openCommonCritQueryModal(){
-        if( this.auditadministrationdomain.getCurrentCommodityCodeData().commRefNum){
+        if( this.amcommoditytocommonrelationdomain.getCurrentCommodityCodeData().commRefNum){
             angular.element('#commonCriteriaQueryModal1').modal('show');
             this.commonCritListGridData = []
             this.clearFields();
@@ -235,7 +235,7 @@ class AmCommodityToCommonCritController extends AuditAdministrationController {
         let dataGrid = getGridInstance(this.commonCritListGridContainer);
         let selectedCriterias = dataGrid.getSelectedRowsData();
         if(selectedCriterias && selectedCriterias.length > 0){
-            let currentCommodityCode = this.auditadministrationdomain.getCurrentCommodityCodeData();
+            let currentCommodityCode = this.amcommoditytocommonrelationdomain.getCurrentCommodityCodeData();
             let allRecords = []
             let params ={
                 commRef: currentCommodityCode.commRefNum,
@@ -277,7 +277,7 @@ class AmCommodityToCommonCritController extends AuditAdministrationController {
                                     critCodeOrder: selectedCriterias[i].critCodeOrder,
                                     origBusinessUnit: selectedCriterias[i].businessUnit,
                                     businessUnit: this.userData.businessUnit,
-                                    commRefNum: this.auditadministrationdomain.getCurrentCommodityCodeData().commRefNum,
+                                    commRefNum: this.amcommoditytocommonrelationdomain.getCurrentCommodityCodeData().commRefNum,
                                     rStatus: "A"
                                 }
                                 this.amCommodityToCommonCritListGridData.push(criteriaObj)
@@ -297,7 +297,7 @@ class AmCommodityToCommonCritController extends AuditAdministrationController {
     saveCommodityToCommonCritData(){
         let params = {
             auditCommodityCodeToCommonCritList: this.amCommodityToCommonCritListGridData,
-            commRefNum: this.auditadministrationdomain.getCurrentCommodityCodeData().commRefNum,
+            commRefNum: this.amcommoditytocommonrelationdomain.getCurrentCommodityCodeData().commRefNum,
             businessUnit: this.userData.businessUnit,
             parentBusinessUnit: this.userData.masterBusinessUnit,
             allowQueryLbuCodeMaint: this.userData.consolidatedSecurityGroup.allowQueryLbuCodeMaint,
@@ -327,14 +327,14 @@ class AmCommodityToCommonCritController extends AuditAdministrationController {
                 critCodeOrder: selectedCriterias[i].critCodeOrder,
                 origBusinessUnit: selectedCriterias[i].origBusinessUnit,
                 businessUnit: selectedCriterias[i].businessUnit,
-                commRefNum: this.auditadministrationdomain.getCurrentCommodityCodeData().commRefNum,
+                commRefNum: this.amcommoditytocommonrelationdomain.getCurrentCommodityCodeData().commRefNum,
                 rStatus: "A"
             }
             criteriasToBeActivated.push(criteriaObj)
         }
         let params = {
             auditCommodityCodeToCommonCritList:criteriasToBeActivated ,
-            commRefNum: this.auditadministrationdomain.getCurrentCommodityCodeData().commRefNum,
+            commRefNum: this.amcommoditytocommonrelationdomain.getCurrentCommodityCodeData().commRefNum,
             businessUnit: this.userData.businessUnit,
             parentBusinessUnit: this.userData.masterBusinessUnit,
             allowQueryLbuCodeMaint: this.userData.consolidatedSecurityGroup.allowQueryLbuCodeMaint,
@@ -358,7 +358,7 @@ class AmCommodityToCommonCritController extends AuditAdministrationController {
         if(selectedCriteriaRelationToBeDeactivated[0].businessUnit == this.userData.businessUnit){
             let params = {
                 auditCommodityCodeToCommonCritList: selectedCriteriaRelationToBeDeactivated,
-                commRefNum: this.auditadministrationdomain.getCurrentCommodityCodeData().commRefNum,
+                commRefNum: this.amcommoditytocommonrelationdomain.getCurrentCommodityCodeData().commRefNum,
                 businessUnit: this.userData.businessUnit,
                 parentBusinessUnit: this.userData.masterBusinessUnit,
                 allowQueryLbuCodeMaint: this.userData.consolidatedSecurityGroup.allowQueryLbuCodeMaint,
@@ -387,7 +387,7 @@ class AmCommodityToCommonCritController extends AuditAdministrationController {
             critCodeOrder: '',
             origBusinessUnit: '',
             businessUnit: this.userData.businessUnit,
-            commRefNum: this.auditadministrationdomain.getCurrentCommodityCodeData().commRefNum,
+            commRefNum: this.amcommoditytocommonrelationdomain.getCurrentCommodityCodeData().commRefNum,
             rStatus: "A"
         }
 

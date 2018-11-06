@@ -1,21 +1,21 @@
-// LINT_TAG 8422A2F05B5C945539CFB94D081C01119C2505472682F24A4570CA6EDB797594
+// LINT_TAG 8BFF70FAD16B2CED41A06D4A978813C204E42C7C4AEB8F48F0AAAEC2734C4F57
 'use strict';
 import $log from 'hlog';
-import AuditAdministrationController from '../../auditAdministration.controller';
+import CommodityToCommonRelation from '../amCommodityToCommonRelation.controller';
 import GridController from '../../../grid/grid.controller';
 import { gridGetSelectedRowKeys , getGridInstance } from '../../../grid/grid.controller';
 
-class AmCommodityCodeListController extends AuditAdministrationController {
-    constructor(amCommodityCodeListService, dataService, $state, auditadministrationdomain, $stateParams, $q, $scope) {
-        super('amCommodityCodeList', dataService, auditadministrationdomain, $state, $stateParams, $q, $scope);
+class AmCommodityCodeListController extends CommodityToCommonRelation {
+    constructor(amCommodityCodeListService, dataService, $state, amcommoditytocommonrelationdomain, $stateParams, $q, $scope) {
+        super('amCommodityCodeList', dataService, amcommoditytocommonrelationdomain, amCommodityCodeListService, $state, $stateParams, $q, $scope);
         // super.activate();
         this.amCommodityCodeListGridContainer = 'amCommodityCodeListGridContainer';
         this.dataService = dataService;
         this.amCommodityCodeListService = amCommodityCodeListService;
-        this.auditadministrationdomain = auditadministrationdomain;
+        this.amcommoditytocommonrelationdomain = amcommoditytocommonrelationdomain;
         this.userData = this.dataService.getUser().getUserData();
         this.amCommodityCodeListGridConfig = this.getGridConfig();
-        this.amCommodityListGridData = this.auditadministrationdomain.getCommodityListForUI();
+        this.amCommodityListGridData = this.amcommoditytocommonrelationdomain.getCommodityListForUI();
 
         this.mapSource = new DevExpress.data.DataSource({
             store: this.amCommodityListGridData,
@@ -40,11 +40,11 @@ class AmCommodityCodeListController extends AuditAdministrationController {
             dataSource: 'vm.results',
         }
         gridConfig['onInitialized'] = (e) =>{
-            if(!this.isEmpty(this.auditadministrationdomain.commodityGridState)){
-                if(!this.isEmpty(this.auditadministrationdomain.currentCommodityCodeData)){
-                    this.auditadministrationdomain.commodityGridState.selectedRowKeys = this.auditadministrationdomain.currentCommodityCodeData
+            if(!this.isEmpty(this.amcommoditytocommonrelationdomain.commodityGridState)){
+                if(!this.isEmpty(this.amcommoditytocommonrelationdomain.currentCommodityCodeData)){
+                    this.amcommoditytocommonrelationdomain.commodityGridState.selectedRowKeys = this.amcommoditytocommonrelationdomain.currentCommodityCodeData
                 }
-                e.component.state(this.auditadministrationdomain.commodityGridState);
+                e.component.state(this.amcommoditytocommonrelationdomain.commodityGridState);
             }
         }
         let superOnContentReady = gridConfig['onContentReady'];
@@ -55,18 +55,18 @@ class AmCommodityCodeListController extends AuditAdministrationController {
             let filter =  dataGrid.getCombinedFilter();
             let sortOptions =  dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
             if(filter){
-                this.auditadministrationdomain.currentCommodityCodeData = {}
+                this.amcommoditytocommonrelationdomain.currentCommodityCodeData = {}
             }
-            if(!this.isEmpty(this.auditadministrationdomain.currentCommodityCodeData)){
+            if(!this.isEmpty(this.amcommoditytocommonrelationdomain.currentCommodityCodeData)){
                 this.changeSelectedRow();
             }else{
                 e.component.selectRowsByIndexes(0);
-                this.auditadministrationdomain.currentCommodityCodeData = e.component.getSelectedRowsData()[0]
+                this.amcommoditytocommonrelationdomain.currentCommodityCodeData = e.component.getSelectedRowsData()[0]
                 this.updateHeaderInfo(e.component.getSelectedRowsData()[0])
             }   
             this.mapSource.filter(filter ? filter: null);
             this.mapSource.sort(sortOptions ? sortOptions:null);
-            this.auditadministrationdomain.commodityList = this.mapSource.store()._array;
+            this.amcommoditytocommonrelationdomain.commodityList = this.mapSource.store()._array;
             // dataGrid.filter(filter);
             let self_ = this
             if (filter || sortOptions){
@@ -74,14 +74,14 @@ class AmCommodityCodeListController extends AuditAdministrationController {
                 .done(function (items) {
                     $log.info('My filtered datasource', items);
                     
-                    self_.auditadministrationdomain.commodityList= items;
+                    self_.amcommoditytocommonrelationdomain.commodityList= items;
                 });
             }
 
         }
         gridConfig['onSelectionChanged'] = (e) => {    
             $log.info('onSelectionChanged', e);
-            this.auditadministrationdomain.setCurrentCommodityCodeData(e.selectedRowsData[0]);
+            this.amcommoditytocommonrelationdomain.setCurrentCommodityCodeData(e.selectedRowsData[0]);
             this.updateHeaderInfo(e.selectedRowsData[0]);
             
         }
@@ -92,7 +92,7 @@ class AmCommodityCodeListController extends AuditAdministrationController {
         }
         gridConfig['onDisposing'] = (e) => {
             
-            this.auditadministrationdomain.commodityGridState = e.component.state() ;
+            this.amcommoditytocommonrelationdomain.commodityGridState = e.component.state() ;
             $log.info('onDisposing', e);
             
         }
@@ -100,12 +100,12 @@ class AmCommodityCodeListController extends AuditAdministrationController {
     }
 
     changeState(){
-        this.$state.go('app.auditadministration.amcommoditytocommoncrit');
+        this.$state.go('app.amcommoditytocommonrelation.amcommoditytocommoncrit');
     }
 
     updateHeaderInfo(data){
         if(data){
-            this.auditadministrationdomain.currentCommodityRecordIndex = this.auditadministrationdomain.commodityListForUI.indexOf(data);
+            this.amcommoditytocommonrelationdomain.currentCommodityRecordIndex = this.amcommoditytocommonrelationdomain.commodityListForUI.indexOf(data);
             $("#commodityCode").val(data.commRefNum)
             $("#commCodeDesc").val(data.commDesc)
         }
@@ -114,7 +114,7 @@ class AmCommodityCodeListController extends AuditAdministrationController {
 
     changeSelectedRow(){
         let dataGrid = getGridInstance(this.amCommodityCodeListGridContainer);
-        dataGrid.selectRows(this.auditadministrationdomain.currentCommodityCodeData, false);
+        dataGrid.selectRows(this.amcommoditytocommonrelationdomain.currentCommodityCodeData, false);
     }
 
     isEmpty(obj) {
