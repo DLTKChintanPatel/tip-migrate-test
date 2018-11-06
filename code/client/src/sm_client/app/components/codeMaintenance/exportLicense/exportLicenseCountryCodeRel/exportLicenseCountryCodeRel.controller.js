@@ -301,12 +301,12 @@ class ExportLicenseCountryCodeRelController extends ExportLicenseController {
                 dataField: 'countryCode',
                 "allowEditing": true,
                 caption: lang.COUNTRY_CODE,
-                // validationRules: [
-                //     {
-                //         type: "required",
-                //         message: lang.COUNTRY_CODE_REQUIRED
-                //     }
-                // ]
+                validationRules: [
+                    {
+                        type: "required",
+                        message: lang.COUNTRY_CODE_REQUIRED
+                    }
+                ]
             },
             {
                 alignment: 'center',

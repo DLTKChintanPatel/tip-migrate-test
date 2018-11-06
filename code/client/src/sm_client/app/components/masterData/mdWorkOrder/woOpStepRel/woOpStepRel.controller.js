@@ -1,4 +1,4 @@
-// LINT_TAG A50A5570401ED0EE222FEFC39EFB7DFC4AF0914E7CF78B53EC94810506623712
+// LINT_TAG AA0765F81CE120DC749B1560B45A5682763DBA285A986C175CC548013917D2E5
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -292,7 +292,7 @@ class WOOpStepRelController extends MasterDataController {
             let params = {
                 businessUnit: this.userData.businessUnit,
                 isNew: false,
-                workOrderRecord: this.domain.selectedListRow,
+                workOrderRecord: this.convertDatesForServer(this.domain.selectedListRow),
                 woOperationStepsList: this.updatedOpSteps,
                 //skip adding a template
                 skipSpecificRouting: true,
@@ -313,6 +313,7 @@ class WOOpStepRelController extends MasterDataController {
                             this.domain.currentGridResults[this.domain.currentWORecordIndex] = data.data.workOrder;
                         }
                         this.domain.selectedListRow = data.data.workOrder;
+                        this.convertDates(this.domain.selectedListRow);
                         this.auditTrailRouteRev = this.domain.selectedListRow.routeRev;
                         this.maxRouteRev = this.domain.selectedListRow.routeRev;
                         this.opStepListGridData = data.data.woOperationStepsList;

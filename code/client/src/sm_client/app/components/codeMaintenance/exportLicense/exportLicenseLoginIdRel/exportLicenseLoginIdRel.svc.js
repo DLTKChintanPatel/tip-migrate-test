@@ -13,12 +13,12 @@ class exportLicenseLoginIdRelService {
                 dataField: 'loginid',
                 caption: lang.LOGIN_ID,
                 allowEditing: false,
-                // validationRules: [
-                //     {
-                //         type: "required",
-                //         message: lang.LOGINID_REQUIRED
-                //     }
-                // ]
+                validationRules: [
+                    {
+                        type: "required",
+                        message: lang.LOGINID_REQUIRED
+                    }
+                ]
             },
             {
                 alignment: 'center',

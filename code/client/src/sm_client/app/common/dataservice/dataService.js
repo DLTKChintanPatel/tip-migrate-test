@@ -4207,7 +4207,7 @@ class DataService {
         return this.doPut("securityGroup/getAllActiveType", params);
     }
 
-    //Record Lock
+
     findApprovalGroup(params) {
         return this.doPut("ac/getApprovalGroupsList", params);
     }
