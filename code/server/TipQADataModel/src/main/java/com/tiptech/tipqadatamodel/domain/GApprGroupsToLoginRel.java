@@ -1,12 +1,12 @@
-// LINT_TAG 20FC63A831FAADEF2027AC9A7191936D29635E8B1BCBB677F28EE9C1611C6C9
+// LINT_TAG B4190ABBDE55B92509C561A9165FF1D8183F7D9E5919EDF3034D58C0E37980E4
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
 import java.util.Date;
 
 /**
@@ -22,8 +22,8 @@ public class GApprGroupsToLoginRel  extends DomainBase {
      private String appliesToModule;
      private String useAsPrimary;
      private String useAsEscalation;
-     @JsonSerialize(using=JsonDateSerializer.class)
-     @JsonDeserialize(using=JsonDateDeserializer.class)
+     @JsonSerialize(using=JsonDateDetailedSerializer.class)
+     @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
      private Date dateModified;
      private String whoModified;
      private String appliesToApprovals;

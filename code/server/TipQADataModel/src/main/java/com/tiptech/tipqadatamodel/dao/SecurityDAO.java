@@ -1,4 +1,4 @@
-// LINT_TAG C0FA90E5EBBED5395FCF2785791D594F3A27A6CB128575F4A94D407958170E31
+// LINT_TAG 2BE1CE23549EA29D42780A77C18CDD467BFBEB88621EDEA1F741E44CEE8EDECE
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcGtAccess;
@@ -122,20 +122,20 @@ public class SecurityDAO extends BaseDAO {
         sb.append("asg.ALLOW_AM_USE_CRITERIA_STATUS,asg.ALLOW_GT_USE_CRITERIA_STATUS,asg.ALLOW_IP_USE_CRITERIA_STATUS,asg.ALLOW_RI_USE_CRITERIA_STATUS,");
         sb.append("asg.ALLOW_VIEW_ARCHIVE,asg.ALLOW_QUERY_LBU_CODE_MAINT,asg.ALLOW_MODIFY_ALT_OPERATION,asg.LIMIT_USER_TO_CURR_OP ");
         sb.append(" from AC_SECURITY_GROUP asg ");
-        sb.append(" where (asg.BUSINESS_UNIT = :BUSINESS_UNIT) ");
+        sb.append(" where (asg.BUSINESS_UNIT = :BUSINESS_UNIT) AND (asg.R_STATUS = 'A' )");
 
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sb.toString());
         query.addEntity(AcSecurityGroup.class);
         query.setParameter("BUSINESS_UNIT", businessUnit);
         List<AcSecurityGroup> securityGroups = (List<AcSecurityGroup>) query.list();
-        String secGroupDesc = null;
-        for(AcSecurityGroup securityGroup: securityGroups){
-            secGroupDesc = securityGroup.getSecurityDesc();
-            if(secGroupDesc != null) {
-                securityGroup.setSecurityDesc(StringHelper.removeSymbolsAndReplaceSpaceWithUnderScore(secGroupDesc));
-            }
-        }
+//        String secGroupDesc = null;
+//        for(AcSecurityGroup securityGroup: securityGroups){
+//            secGroupDesc = securityGroup.getSecurityDesc();
+//            if(secGroupDesc != null) {
+//                securityGroup.setSecurityDesc(StringHelper.removeSymbolsAndReplaceSpaceWithUnderScore(secGroupDesc));
+//            }
+//        }
         return securityGroups;
     }
 
@@ -711,6 +711,9 @@ public class SecurityDAO extends BaseDAO {
     public <T> List<T> getActiveTypeList(List<String> businessUnitList, Class<T> classType) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(classType);
+        if(classType.getCanonicalName().equals("com.tiptech.tipqadatamodel.domain.ChType")){
+            cr.add(Restrictions.in("RStatus", "A"));
+        }
         cr.add(Restrictions.in("businessUnit", businessUnitList));
         List<T> objectList = (List<T>) cr.list();
         return objectList;
