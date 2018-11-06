@@ -1,4 +1,4 @@
-// LINT_TAG B98485690348D78E95E57A0A14D7831D494A90A4B075121500FF720A3FC953F9
+// LINT_TAG 748E3801CB91451D66955A30B6CF834438104807B97A1C96DD513F68234DFC02
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,6 +9,7 @@ package com.tiptech.tipqaservices.service;
 import com.tiptech.tipqadatamodel.dao.AuditDAO;
 import com.tiptech.tipqadatamodel.dto.AmToCaRelReportDTO;
 import com.tiptech.tipqadatamodel.dto.AmToCaRelationDTO;
+import com.tiptech.tipqadatamodel.dto.AuditCompletionDetailGroupsDTO;
 import com.tiptech.tipqadatamodel.dto.AuditCompletionReportDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
@@ -46,8 +47,8 @@ public class AuditReportService {
     @Autowired
     private ServletContext context;
     
-//    @Autowired
-//    private UserInfo userInfo;
+    @Autowired
+    private UserInfo userInfo;
     
     @Autowired
     private ReportService reportService;
@@ -110,11 +111,11 @@ public class AuditReportService {
         ReportResponseDTO response = new ReportResponseDTO();
         String webAppContextPath = context.getRealPath("");
         String compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"auditCompletionReport" + File.separator + "auditCompletionReport.jasper";
-        response = this.fillAuditCompletionReport(compiledReportFilePath, request);
+        response = this.fillAuditCompletionDetailReport(compiledReportFilePath, request);
         return response;
     }
     
-    public ReportResponseDTO fillAuditCompletionReport(String compiledReportFilePath, AuditCompletionReportDTO request) throws IOException, JRException, IllegalArgumentException, IllegalAccessException, SQLException { 
+    public ReportResponseDTO fillAuditCompletionDetailReport(String compiledReportFilePath, AuditCompletionReportDTO request) throws IOException, JRException, IllegalArgumentException, IllegalAccessException, SQLException { 
         //set date
         DateFormat df = new SimpleDateFormat("MM/dd/yyyy");
         String dateTo = df.format(request.getToDate());
@@ -124,15 +125,35 @@ public class AuditReportService {
         request.setDateTo(dateTo);
         
         
-        List<AmToCaRelationDTO> relationData = new ArrayList<>();
-        //relationData = fillAmToCaRelationData(request);
-        JRBeanCollectionDataSource relationDataSource = new JRBeanCollectionDataSource(relationData);
+        List<AuditCompletionDetailGroupsDTO> completionData = new ArrayList<>();
+        completionData = fillCompletionDetailData(request);
+        JRBeanCollectionDataSource completionDetailedData = new JRBeanCollectionDataSource(completionData);
         
         Map parameters = new HashMap();
         
         parameters.put("reportHeader", "Audit Completion");
-        parameters.put("relationData", relationDataSource);
+        
+        String groupBy = new String();
+        switch(request.getGroupBy())
+        {
+            case "A":
+                groupBy = "Audit Type";
+                break;
+            case "L":
+                groupBy = "Location";
+                break;
+            case "T":
+                groupBy = "Assigned To";
+                break;
+            case "B":
+                groupBy = "Inspected By";
+                break;
+            default:
+                break;
+        }
+        parameters.put("groupBy", groupBy);
         parameters.put("dateRange", dateRange);
+        parameters.put("completionDetailedData", completionDetailedData);
         
         long start = System.currentTimeMillis();
         JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, new JREmptyDataSource());
@@ -142,5 +163,15 @@ public class AuditReportService {
         
         return response;
    
+    }
+    
+    private List<AuditCompletionDetailGroupsDTO>  fillCompletionDetailData(AuditCompletionReportDTO request){
+        List<AuditCompletionDetailGroupsDTO>  response = new ArrayList<>();
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        response = auditDAO.auditCompletionAuditsReport(request, businessUnits, userInfo.getLoginId());
+//        for(AuditCompletionDetailGroupsDTO tempGroup : response){
+//            
+//        }
+        return response;
     }
 }
