@@ -1,4 +1,4 @@
-// LINT_TAG EB006A6FCFC639FF227C4E83AF9C74C76BA81195C4F5BACF24D1187C1BD3DF77
+// LINT_TAG AB7D96098F4CD34DE714519F044397893FB49AF045DF3123225150BABA76CADE
 package com.tiptech.tipqaservices.service;
 
 import com.habarisoft.scroogexhtml.ScroogeXHTML;
@@ -10,8 +10,10 @@ import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.MemoResponseDTO;
 import com.tiptech.tipqaservices.util.DebugUtility;
 import com.tiptech.tipqaservices.util.HtmlToRtfConverter;
+import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStream;
+import java.io.StringReader;
 import java.io.StringWriter;
 import java.security.InvalidParameterException;
 import javax.swing.text.Document;
@@ -142,6 +144,8 @@ public class MemoService {
         return htmlText;
     }
     
+    
+    
     public MemoResponseDTO getMemoTextAuditData(MemoRequestDTO req, String businessUnit) {
         if (isNull(req)){
             throw new IllegalArgumentException(DebugUtility.objToString(req, MemoRequestDTO.class));
@@ -220,7 +224,7 @@ public class MemoService {
     }
     
     public long saveMemoHtml(String moduleType, String businessUnit,String htmlStringMemo, Long instMtsn) throws InvalidParameterException, IOException{
-        String instTextInRtf = isNullorEmpty(htmlStringMemo)? "" : htmlToRtfConverter.covertHTMLToRTF(htmlStringMemo);
+        String instTextInRtf = isNullorEmpty(htmlStringMemo)? "" : htmlToRtfConverter.covertHTMLToRTF(toHtml(htmlStringMemo));
         long tempMtsn;
 
         if (instMtsn == null) {
@@ -231,5 +235,40 @@ public class MemoService {
         //TODO lgh: check to see if memo text is already the same?
         long mtsn = memosDAO.updateMemo(moduleType, instTextInRtf, businessUnit, tempMtsn);
         return mtsn;
+    }
+    
+    public String toHtml(String string) {
+        if (isNullorEmpty(string)) {
+            return "<html><body></body></html>";
+        }
+
+        BufferedReader st = new BufferedReader(new StringReader(string));
+        StringBuffer buf = new StringBuffer("<html><body>");
+
+        try {
+            String str = st.readLine();
+
+            while (str != null) {
+                if (str.equalsIgnoreCase("<br/>")) {
+                    str = "<br>";
+                }
+
+                buf.append(str);
+
+                if (!str.equalsIgnoreCase("<br>")) {
+                    buf.append("<br>");
+                }
+
+                str = st.readLine();
+            }
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+
+        buf.append("</body></html>");
+        string = buf.toString();
+        System.err.println("htmlStringMemo==> " + string);
+        
+        return string;
     }
 }
