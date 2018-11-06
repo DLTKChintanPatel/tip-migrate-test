@@ -1,4 +1,4 @@
-// LINT_TAG 46B30D66B999A0428AB2C1793ECCBBE1E26E80F8E17018DA77451DFDE9A9F568
+// LINT_TAG E9CB4447A87E0E382BD0FFD87F5A1159FBA2B53AD66EB1CF50B93FEA322C4C81
 'use strict';
 import ReceivingInspectionController from './receivingInspection.controller'
 
@@ -52,6 +52,22 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
     setRecord(record) {
         this.domain.currentSelectedRI = record;
         this.segmentScope.$broadcast('RECEIVING_INSPECTION_RECORD_CHANGED');
+    }
+
+    allowFirst(){
+        return this.domain.currentRIIndex != 0 && this.domain.currentReceivingInspectionGridResults.length;
+    }
+    
+    allowPrev(){
+        return this.domain.currentRIIndex != 0 && this.domain.currentReceivingInspectionGridResults.length;
+    }
+    
+    allowNext(){
+        return this.domain.currentRIIndex != this.domain.currentReceivingInspectionGridResults.length-1 && this.domain.currentReceivingInspectionGridResults.length;
+    }
+
+    allowLast() {
+        return this.domain.currentRIIndex != this.domain.currentReceivingInspectionGridResults.length-1 && this.domain.currentReceivingInspectionGridResults.length;
     }
 
     cancelChanges() {

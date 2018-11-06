@@ -1,4 +1,4 @@
-// LINT_TAG 137CE4700299EBF468053A1B94DF700761BE2F3BB477851EE88DBAD03077B5E9
+// LINT_TAG 20C9681AE050BF25D249D16377BA036F8FED19D8AFDDD619A014F058CCF1B158
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2159,8 +2159,7 @@ class AppController extends ComponentController {
                             {
                                 "isVisible": this.userCanViewPage('RIfrmRIInspect2'),
                                 "name": lang.RECEIVING_INSPECTION,
-                                "url": "app.receivinginspection.receivinginspectionlist",
-                                "accessType": this.userData.menuAccessMap["RIfrmRIInspect2"] ? this.userData.menuAccessMap["RIfrmRIInspect2"].accessType : "N"
+                                "url": "app.receivinginspection.receivinginspectionlist"
                             },
                         ]
                     }]

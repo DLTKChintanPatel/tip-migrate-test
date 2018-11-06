@@ -45,10 +45,10 @@
     </div>
 
     <div class="pull-right">
-        <button class="btn" title="Beginning" ng-disabled="vm.domain.currentRIIndex == 0 || vm.domain.currentReceivingInspectionGridResults.length==0" ng-click="vm.firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
-        <button class="btn" title="Back" ng-disabled="vm.domain.currentRIIndex == 0 || vm.domain.currentReceivingInspectionGridResults.length==0" ng-click="vm.prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
-        <button class="btn" title="Forward" ng-disabled="vm.domain.currentRIIndex == vm.domain.currentReceivingInspectionGridResults.length-1 || vm.domain.currentReceivingInspectionGridResults.length==0" ng-click="vm.nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
-        <button class="btn" title="End" ng-disabled="vm.domain.currentRIIndex == vm.domain.currentReceivingInspectionGridResults.length-1 || vm.domain.currentReceivingInspectionGridResults.length==0" ng-click="vm.lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+        <button class="btn" title="Beginning" ng-disabled="!vm.allowFirst()" ng-click="vm.firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+        <button class="btn" title="Back" ng-disabled="!vm.allowPrev()" ng-click="vm.prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+        <button class="btn" title="Forward" ng-disabled="!vm.allowNext()" ng-click="vm.nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+        <button class="btn" title="End" ng-disabled="!vm.allowLast()" ng-click="vm.lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
         <!-- <button class="btn" title="New" ng-disabled="" ng-hide="vm.hideCreate()" ng-click="vm.createSI()" ng-show="vm.siUserAuth.recordSourceInsp == 'T' || vm.siUserAuth.allowDocumentCreation == 'T' || canCreate"><i
                 class="glyphicon glyphicon-plus noMargin"></i></button>
         <button class="btn" title="Delete" ng-disabled="!vm.canDelete()" ng-hide="vm.hideDelete()" ng-click="vm.deleteWarning()"><i

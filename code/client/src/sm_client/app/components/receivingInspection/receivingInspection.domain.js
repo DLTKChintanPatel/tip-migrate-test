@@ -1,4 +1,4 @@
-// LINT_TAG 47138A8C4750C750D3A0E3DBB63151EAD98811BF2743FA789391D53B60B7B6F8
+// LINT_TAG EF1F7113A2CBBA28115226BC80FF4C957D230C4BC79F5AF9B05CACDD6545B4B1
 'use strict';
 import $log from 'hlog';
 
@@ -8,6 +8,9 @@ class ReceivingInspectionDomain {
         // Global
         this.isScreenReadOnly = true;
         this.riSetup = {};
+        this.riPwAdmin = {};
+        this.psPwAdmin = {};
+        this.allowViewEditInspections = false;
         this.clear();
     }
 
