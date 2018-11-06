@@ -1,4 +1,4 @@
-// LINT_TAG 9F2B0AA7BFC3D78B03B48A2ED8FAF643C4C47809BEE0D5465C0EBE8CC0075355
+// LINT_TAG E6E2F42DA756E317FF24E62A085E2BD8B2650A265C4FBC4EA185FB3407029E9F
 'use strict';
 import $log from 'hlog';
 import CaTypeController from '../caType.controller'
@@ -12,6 +12,11 @@ class ActivationController extends CaTypeController {
         this.activationService = activationService;
         this.parentScope = $scope.$parent.$parent;
         let self = this;
+    }
+
+    changedTypeStyle() {
+        this.isTypeStyleStandard = this.domain.currentSelectedRecord.typeStyle == 'S';
+        this.dataModified();
     }
 }
 

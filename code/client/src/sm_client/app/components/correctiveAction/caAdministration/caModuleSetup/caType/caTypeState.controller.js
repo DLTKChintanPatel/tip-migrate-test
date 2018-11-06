@@ -1,4 +1,4 @@
-// LINT_TAG A3A351D10ED97EE656A6DBCB0B9DAFC48203F31F8316F12C02A2999A87676778
+// LINT_TAG A07EF9452E8B7F991AEFADCCFE20EAFB955A1161580361F4100AD8879FF54D7F
 'use strict';
 import CaTypeController from './caType.controller'
 
@@ -144,6 +144,11 @@ class CaTypeStateController extends CaTypeController {
                     this.domain.caTypeGridResults[rowIndex] = this.domain.currentSelectedRecordOriginalData;
                 }
             }
+        } else {
+            this.domain.caTypeGridOriginalData.push(this.domain.currentSelectedRecordOriginalData);
+            this.domain.caTypeGridData.push(this.domain.currentSelectedRecordOriginalData);
+            this.domain.caTypeGridResults.push(this.domain.currentSelectedRecordOriginalData);
+            this.createMapSource();
         }
     }
 
@@ -213,7 +218,7 @@ class CaTypeStateController extends CaTypeController {
             dfltFollowupDays: null,
             dfltRespDays: null,
             disableTaskPlan: "T",
-            disableTaskPlanValue: true,
+            enableTaskPlanValue: false,
             drawingNumValidate: "O",
             drawingRevValidate: "O",
             editAssocDocsWoReverse: "F",

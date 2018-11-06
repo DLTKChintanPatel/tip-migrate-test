@@ -1,4 +1,4 @@
-// LINT_TAG DADD33AE93942ADFA4AAD095800AF6F1D4453C64E63E79EDA45F9F1ED8DD2B86
+// LINT_TAG 36D06599A04F4DD26CDE65657C28A7BA96F53BFF8DA9579995D1254F1AC988C2
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../../components.controller';
@@ -91,7 +91,7 @@ class CaTypeController extends ComponentController {
         item.mustEnterEffectivenessTextValue = item.mustEnterEffectivenessText == 'T' ? true : false;
         item.calcRespWWrkdayValue = item.calcRespWWrkday == 'T' ? true : false;
         item.calcWflDueWithDefFlwDaysValue = item.calcWflDueWithDefFlwDays == 'T' ? true : false;
-        item.disableTaskPlanValue = item.disableTaskPlan == 'T' ? true : false;
+        item.enableTaskPlanValue = item.disableTaskPlan == 'T' ? false : true;
         item.activateTaskPlanningDisValue = item.activateTaskPlanningDis == 'T' ? true : false;
         item.mustCompleteAssignToValue = item.mustCompleteAssignTo == 'T' ? true : false;
         item.restrictTaskCompletionValue = item.restrictTaskCompletion == 'T' ? true : false;
@@ -115,7 +115,7 @@ class CaTypeController extends ComponentController {
         item.mustEnterEffectivenessText = item.mustEnterEffectivenessTextValue == true ? 'T' : 'F';
         item.calcRespWWrkday = item.calcRespWWrkdayValue == true ? 'T' : 'F';
         item.calcWflDueWithDefFlwDays = item.calcWflDueWithDefFlwDaysValue == true ? 'T' : 'F';
-        item.disableTaskPlan = item.disableTaskPlanValue == true ? 'T' : 'F';
+        item.disableTaskPlan = item.enableTaskPlanValue == true ? 'F' : 'T';
         item.activateTaskPlanningDis = item.activateTaskPlanningDisValue == true ? 'T' : 'F';
         item.mustCompleteAssignTo = item.mustCompleteAssignToValue == true ? 'T' : 'F';
         item.restrictTaskCompletion = item.restrictTaskCompletionValue == true ? 'T' : 'F';
