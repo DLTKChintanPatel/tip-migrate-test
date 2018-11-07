@@ -1,8 +1,12 @@
-// LINT_TAG 1969E2D3F2C9F37A47A4486B0BE6F07B17AA28F81ACBE4BB4CE087672AB9EB7D
+// LINT_TAG 3BA0A97A38BE3562DBA27F2EB670192D18C870EDA77921201D7E809C188C2414
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
 import java.util.Date;
 
 /**
@@ -15,12 +19,16 @@ public class IpFirstReceiptAudit  extends DomainBase {
      private String partNumber;
      private String partRevision;
      private String operationCode;
+     @JsonSerialize(using=JsonDateDetailedSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date firstDate;
      private String forceFiOnNextR;
      private long ipFirstRecptId;
      private String businessUnit;
      private long revision;
      private String whoModified;
+     @JsonSerialize(using=JsonDateDetailedSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date dateModified;
      private String partType;
      private String faiType;
@@ -28,11 +36,15 @@ public class IpFirstReceiptAudit  extends DomainBase {
      private Long ipsn;
      private String serialNum;
      private String reviewedBy;
+     @JsonSerialize(using=JsonDateDetailedSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date reviewDate;
      private String faiOrgCode;
      private String poNumber;
      private String faiComplete;
      private String completedBy;
+     @JsonSerialize(using=JsonDateDetailedSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date dateCompleted;
      private String hardCopy;
      private String reasonForReactivation;
@@ -43,6 +55,8 @@ public class IpFirstReceiptAudit  extends DomainBase {
      private long faiScopeAttachGrp;
      private String isFaiScopeTextRevised;
      private String isFaiAttachmentRevised;
+     @JsonSerialize(using=JsonDateDetailedSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date configEffectiveDate;
      private String designChange;
      private String mfgSources;
