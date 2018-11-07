@@ -5856,7 +5856,7 @@ ALL_LICENSE_TYPES = All License Types
 PERMANENT_EXPORT = Permanent Export
 TEMPORARY_EXPORT = Temporary Export
 TEMPORARY_IMPORT = Temporary Import
-PM_DDTC_APPLICANT_REGISTRANT_CODE = PM/DDTC/Applicant/Registrant Code
+PM_DDTC_APPLICANT_REGISTRANT_CODE = PM/DDTC Applicant/Registrant Code
 ACTIVE_DUPLICATE_BU_EXIST = An Active Business Unit already exist in the database. Please re-enter.
 INACTIVE_DUPLICATE_BU_EXIST = An Inactive Business Unit already exist in the database. Please re-enter.
 CONFIRM_BU_DELETE = Are you sure you want to Delete the Business Unit?
@@ -5909,3 +5909,6 @@ CH_MEDWATCH_3500A_REPORT  = CH Medwatch 3500A Report
 DUPLICATE_AM_TYPE_REL_EXIST = A duplicate AM Type Relation already exists. Please re-enter.MANAGE_PUBLIC_GRID_SETTINGS = Manage Public Grid Settings
 REMOVE = Remove
 PLEASE_SELECT_THE_SERIAL_NUMBER = Please select the serial number.
+EXPORT_LICENSE_DESC = Export License Description
+FIND_COUNTRY_CODE = Find Country Code
+PLEASE_ENTER_EXPORT_LICENSE = Please enter Export License before continuing.
