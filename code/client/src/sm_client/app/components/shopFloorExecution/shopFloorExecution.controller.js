@@ -1,4 +1,4 @@
-// LINT_TAG 4BCC6EFEE789004DC5A11CB2D524FBE7192C4FE0EC8A17C54905BEC34E4766FF
+// LINT_TAG 92B95F2EBB08EAF3058E6003B9DEF46EAD664328938A1A631753074482FD455B
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -1633,7 +1633,7 @@ class ShopFloorExecutionController extends ComponentController {
         }
         this.showCurrentOperationSelected = true;
         this.gridCanEdit = !this.recordIsViewOnly;
-        this.tcLowerLevelGridContainer = 'tcLowerLevelGridContainer';
+        this.tcLowerLevelGridContainer = 'tcLowerLevelShopDataGridContainer';
         this.tcLowerLevelConfigGenericName = 'tcLowerLevelShopData';
         this.tcLowerLevelList = this.getTcLowerLevelListForMassDataEntry();
         this.isSerialized = ( this.domain.selectedWorkOrderData.woSerialCount && this.domain.selectedWorkOrderData.woSerialCount > 0 ) ? true : false;

@@ -1,4 +1,4 @@
-// LINT_TAG 90A20EFB93F94A4DDC0472C78B5442F0F7AB4A57E638F793DE89E858E022EC37
+// LINT_TAG C8833AAA05653F5803B0E3E4DAB2C28C5F3D5D1E9BEBB7AD8A550021FE254261
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -52,7 +52,7 @@ class TcDetailController extends TraceableConfigurationController {
         };
         this.snLowerLevelEntry = {};
         this.otherFilter = {
-            "opStepSub": true
+            "opStepSub": false
         };
         this.snUpperLevel = {};
         this.tcLowerLevelList = [];
@@ -67,7 +67,7 @@ class TcDetailController extends TraceableConfigurationController {
         this.snSetupObj = {};
         this.snPwadmin = {};
         this.getPwadmin();
-        this.opStepSub = true;
+        this.opStepSub = false;
         this.massDataEntry = false;
         this.tiOnly = false;
         this.tiMissing = false;
@@ -283,7 +283,7 @@ class TcDetailController extends TraceableConfigurationController {
         if ( this.tcdomain.snSetup.lockUlConfgCmnt == 'F' ) {
             isLockUlConfigCmnt = false;
         }
-        console.log( 'lockUlConfigCmnt' );
+        //console.log( 'lockUlConfigCmnt' );
         return ( ( ( ( typeof ( configurationComplete ) == "undefined" ) || ( configurationComplete == false ) ) && isLockUlConfigCmnt == false ) ? false : true );
     }
 
@@ -307,7 +307,7 @@ class TcDetailController extends TraceableConfigurationController {
         if ( this.tcdomain.snSetup.lockPartRev == 'F' ) {
             isLockPartRev = false;
         }
-        console.log( 'lockPartRev' );
+        //console.log( 'lockPartRev' );
         return ( ( ( ( typeof ( configurationComplete ) == "undefined" ) || ( configurationComplete == false ) ) && isLockPartRev == false ) ? false : true );
     }
 
@@ -1086,7 +1086,7 @@ class TcDetailController extends TraceableConfigurationController {
     clickSave ( snUpperLevel, sfeTcDetailFrom ) {
         snUpperLevel.isUpperLevelCommentsChange = this.isUpperLevelCommentsChange;
         snUpperLevel.businessUnit = this.userData.businessUnit;
-        console.log( 'clickSave' );
+        //console.log( 'clickSave' );
         this.dataService.updateSnUpperLevel( snUpperLevel ).then( data =>{
             let message = data.message;
             if ( message ) {
