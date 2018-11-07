@@ -1,4 +1,4 @@
-// LINT_TAG C8833AAA05653F5803B0E3E4DAB2C28C5F3D5D1E9BEBB7AD8A550021FE254261
+// LINT_TAG 24067D6DA841D1AAD9CF64AA4C7D88EBD5BC5797F1F779CC23709EE453A78372
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -585,7 +585,7 @@ class TcDetailController extends TraceableConfigurationController {
             let dataGrid = getGridInstance( self.tcLowerLevelGridContainer );
             if ( dataGrid && comboFilter ) {
                 dataGrid.filter( comboFilter );
-            } else if ( dataGrid && !comboFilter ) {
+            } else if ( dataGrid && dataGrid.getDataSource() && !comboFilter ) {
                 dataGrid.clearFilter();
             }
         } else {
