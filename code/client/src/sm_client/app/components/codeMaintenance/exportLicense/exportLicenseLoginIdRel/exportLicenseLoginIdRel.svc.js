@@ -1,4 +1,4 @@
-// LINT_TAG 586DA63673AAF1EBCAA6703E2FBD7318D4CB0EE6E997E0893BEDAB0078633B46
+// LINT_TAG A31070B381A43E79BF4C5F438E88C6C1B162962C2E0F7DC9562D8A8714F3C3CB
 'use strict';
 
 class exportLicenseLoginIdRelService {
@@ -63,6 +63,7 @@ class exportLicenseLoginIdRelService {
                 caption: lang.DATE_REVISED,
                 allowEditing: false,
                 cssClass: 'readonly',
+                calculateCellValue: data => this.dataService.dateToFrmtDateDetailed(data.dateModified)
             },
             {
                 alignment: 'center',
