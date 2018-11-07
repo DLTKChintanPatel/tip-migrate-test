@@ -1,3 +1,4 @@
+// LINT_TAG A48C2EC37C44AAA6B4000DADC1B4AE11DE804C01EE04C41BC90765157832594F
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -43,8 +44,8 @@ public class UserChangePasswordRequestDTO extends BaseDTO implements Serializabl
 
     public void setNewpassword(String newpassword) {
         this.newpassword = newpassword;
-    }   
-    
+    } 
+
 
     @Override
     public String toString(){

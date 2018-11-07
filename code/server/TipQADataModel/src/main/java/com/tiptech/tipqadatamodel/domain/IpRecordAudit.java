@@ -1,8 +1,12 @@
-// LINT_TAG 702AFF0C5ABB8692885F418FF96C57D63412B657B20B6D031A4D77F9B9AF147A
+// LINT_TAG C0EA6EA4D371334C733B06C31BB695B51D0DBBCC221433DB8CE102F0B5989FF1
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
 import java.math.BigDecimal;
 import java.util.Date;
 
@@ -16,8 +20,12 @@ public class IpRecordAudit  extends DomainBase {
      private long ipsn;
      private String partNumber;
      private String drawingRev;
+     @JsonSerialize(using=JsonDateDetailedSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date orderDate;
      private String supplier;
+     @JsonSerialize(using=JsonDateDetailedSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date dateInsp;
      private String lotNumber;
      private BigDecimal lotQty;
@@ -32,7 +40,11 @@ public class IpRecordAudit  extends DomainBase {
      private Long lineNumber;
      private String location;
      private String warehouse;
+     @JsonSerialize(using=JsonDateDetailedSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date dueDate;
+     @JsonSerialize(using=JsonDateDetailedSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date dateCompleted;
      private String iptype;
      private String project;
@@ -60,6 +72,8 @@ public class IpRecordAudit  extends DomainBase {
      private String currentOperDesc;
      private String startedBy;
      private String whoModified;
+     @JsonSerialize(using=JsonDateDetailedSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date dateModified;
      private String reinspect;
      private String usedInZ14Samp;

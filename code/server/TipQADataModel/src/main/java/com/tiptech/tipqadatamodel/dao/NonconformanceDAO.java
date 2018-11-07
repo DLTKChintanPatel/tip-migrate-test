@@ -1,4 +1,4 @@
-// LINT_TAG 44F12D1B1AA78278D6FF66507F24EBF680452947581AF9FAD87C5966B433BF21
+// LINT_TAG 9870533FECA272327FE6D74AC7A412CE27FF22A3FA3C955077EE11B700F54D31
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -274,10 +274,6 @@ public class NonconformanceDAO extends BaseDAO {
         writeNonconformance(aNonconformance, false);
     }
     
-    public void updateNonconformance(Nonconform aNonconformance, Session session) throws IllegalAccessException, InvocationTargetException {
-        writeNonconformance(aNonconformance, false, session);
-    }
-
     private void writeNonconformance(Nonconform aNonconformance, boolean isNewRecord) throws IllegalAccessException, InvocationTargetException {
         ZNextId zNextIdNonconform = null;
 
@@ -296,7 +292,14 @@ public class NonconformanceDAO extends BaseDAO {
         tx.setTimeout(10000);
 
         try {
-            writeNonconformance(aNonconformance, isNewRecord, session);
+            if (isNewRecord) {
+                session.save(aNonconformance);
+            } else {
+                session.update(aNonconformance);
+            }
+
+            BeanUtils.copyProperties(aNonconformance, ncHist); //lgh: copying after main table save
+            session.save(ncHist);
 
             tx.commit();
             session.close();
@@ -306,30 +309,7 @@ public class NonconformanceDAO extends BaseDAO {
             throw e;
         }
     }
-
-    private void writeNonconformance(Nonconform aNonconformance, boolean isNewRecord, Session session) throws IllegalAccessException, InvocationTargetException {
-        ZNextId zNextIdNonconform = null;
-
-        if(isNewRecord) {
-            zNextIdNonconform = getNext("NONCONFORM", aNonconformance.getBusinessUnit(), "NCSN");
-            aNonconformance.setNcsn(zNextIdNonconform.getNextId());
-
-            String ncNumber = aNonconformance.getNcType() + getPaddedNcsn(aNonconformance.getNcsn());
-            aNonconformance.setNcnumber(ncNumber);
-        }
-
-        NonconformHist ncHist = new NonconformHist();
-
-        if(isNewRecord) {
-            session.save(aNonconformance);
-        } else {
-            session.update(aNonconformance);
-        }
-
-        BeanUtils.copyProperties(aNonconformance, ncHist); //lgh: copying after main table save
-        session.save(ncHist);
-    }
-
+    
     public List<Ncline> getNclines(long ncsn, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(Ncline.class);

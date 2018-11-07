@@ -19,6 +19,7 @@ public class ExportLicenseUpdateRequestDTO {
     private String loginId;
     private boolean isNew;
     private boolean isDeleting;
+    private boolean isReactivate;
     private boolean isCommentUpdating;
     private String commentText;
 
@@ -77,5 +78,15 @@ public class ExportLicenseUpdateRequestDTO {
     public void setLoginId(String loginId) {
         this.loginId = loginId;
     }
+
+    public boolean isIsReactivate() {
+        return isReactivate;
+    }
+
+    public void setIsReactivate(boolean isReactivate) {
+        this.isReactivate = isReactivate;
+    }
+    
+    
 
 }
