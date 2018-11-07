@@ -1,4 +1,4 @@
-// LINT_TAG C46BAE7FEAFE3FDC555670CD26BE1A0BA053A12016EA3E27BF91A1FA16C15268
+// LINT_TAG 4A99BBD13106D33FE9F281070302489210068D0E399C5530CCCE0DF07ACFAD2F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -22,6 +22,7 @@ import com.tiptech.tipqadatamodel.domain.CalineCls;
 import com.tiptech.tipqadatamodel.domain.CalineD;
 import com.tiptech.tipqadatamodel.domain.Correct;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.CaLateLetterRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaLetterDTO;
 import com.tiptech.tipqadatamodel.dto.CaParetoCountDTO;
 import com.tiptech.tipqadatamodel.dto.CaParetoDTO;
@@ -31,6 +32,7 @@ import com.tiptech.tipqadatamodel.dto.CaProcessReportDTO;
 import com.tiptech.tipqadatamodel.dto.CaProcessReportFullDTO;
 import com.tiptech.tipqadatamodel.dto.LabelValuePairDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.CaBaseDTO;
 import com.tiptech.tipqaservices.dto.CaLetterListResponseDTO;
 import com.tiptech.tipqaservices.dto.CaLetterRequestDTO;
@@ -52,6 +54,7 @@ import java.sql.SQLException;
 import java.text.DateFormat;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -752,5 +755,61 @@ public class CorrectiveActionReportService {
         }
         
         return map;
+    }
+    
+    public ReportResponseDTO generateLateLetterReport(CaLateLetterRequestDTO request) throws JRException, IOException, Exception {
+        ReportResponseDTO response = new ReportResponseDTO();
+        String webAppContextPath = context.getRealPath("");
+        String compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"caLateLetter" + File.separator + "caLateLetter.jasper";
+        response = this.fillLateLetter(compiledReportFilePath, request);
+        return response;
+    }
+    
+    public ReportResponseDTO fillLateLetter(String compiledReportFilePath, CaLateLetterRequestDTO request) throws IOException, JRException, IllegalArgumentException, IllegalAccessException, SQLException {
+        List<String> businessUnits = new ArrayList<>();
+        businessUnits.add(request.getBusinessUnit());
+        CaLetterDTO caLetter = correctiveActionDAO.getCaLetter(request.isActionLetter() ? "LTACTION" : "LTRESPONSE", businessUnits);
+        
+        if(caLetter == null) {
+            ReportResponseDTO response = new ReportResponseDTO();
+            response.setMessage("UNSET_CA_LETTER");
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            return response;
+        }
+        
+        businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        
+        List<Correct> correctData = correctiveActionDAO.getCaLateLetter(request, businessUnits);
+        JRBeanCollectionDataSource caLateLetterDataSource = new JRBeanCollectionDataSource(correctData);
+ 
+        Map parameters = new HashMap();
+        
+        parameters.put("date", new Date().toString());
+        parameters.put("addressLine1", caLetter.getAddressLine1());
+        parameters.put("addressLine2", caLetter.getAddressLine2());
+        parameters.put("addressLine3", caLetter.getAddressLine3());
+        parameters.put("attention", caLetter.getAttention());
+        parameters.put("subjectLine", caLetter.getSubjectLine());
+        parameters.put("salutation", caLetter.getSalutation());
+        parameters.put("intro", (memoService.getMemoText(new MemoRequestDTO("CA", "A", isNull(caLetter.getIntroMtsn())? 0 : caLetter.getIntroMtsn()), caLetter.getBusinessUnit()).getText()));
+        parameters.put("columnHeader1", "CA Number");
+        parameters.put("columnHeader2", "CA Summary");
+        parameters.put("columnHeader3", "Date Created");
+        parameters.put("columnHeader4", "Due Date");
+        parameters.put("columnHeader4", "NC Number");
+	parameters.put("close", (memoService.getMemoText(new MemoRequestDTO("CA", "A", isNull(caLetter.getCloseMtsn())? 0 : caLetter.getCloseMtsn()), caLetter.getBusinessUnit()).getText()));
+        parameters.put("compClose", caLetter.getCompClose());
+	parameters.put("author", caLetter.getAuthor());
+	parameters.put("authTitle", caLetter.getAuthTitle());
+        parameters.put("caLateLetterDataSource", caLateLetterDataSource);
+               
+        long start = System.currentTimeMillis();
+
+        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, new JREmptyDataSource());
+        System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
+        ReportResponseDTO response = new ReportResponseDTO();
+        reportService.exportToPdf(jasperPrint, response, "CA Late Letter.pdf");
+        
+        return response;
     }
 }

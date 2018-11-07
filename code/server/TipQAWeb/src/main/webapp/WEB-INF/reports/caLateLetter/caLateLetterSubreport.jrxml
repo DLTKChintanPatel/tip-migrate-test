@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.3.1.final using JasperReports Library version 6.3.1  -->
+<!-- 2018-11-07T14:32:26 -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="ncCreatePredispSubreport4" pageWidth="555" pageHeight="842" whenNoDataType="AllSectionsNoDetail" columnWidth="555" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="5" uuid="25e9e7a4-fea2-4296-9b0e-0452286e2858">
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
+	<queryString>
+		<![CDATA[]]>
+	</queryString>
+	<field name="headerValue1" class="java.lang.Long"/>
+	<field name="headerValue2" class="java.lang.String"/>
+	<field name="headerValue3" class="java.lang.String"/>
+	<field name="caParetoList" class="java.util.ArrayList"/>
+	<group name="ReportContents"/>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<detail>
+		<band height="17" splitType="Immediate">
+			<textField pattern="M/d/yy">
+				<reportElement positionType="Float" x="310" y="0" width="70" height="15" uuid="b373d73c-b99e-443d-9f86-8f4ed2615d63"/>
+				<textElement textAlignment="Center">
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{caDateCreate}!=null?$F{caDateCreate}:""]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement positionType="Float" x="100" y="0" width="200" height="15" uuid="f6c20819-2da1-45e0-89f4-62389e74e4be"/>
+				<textElement textAlignment="Center">
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{caSummary} != null ?  $F{caSummary} : "<Blank>"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement positionType="Float" x="470" y="0" width="85" height="15" uuid="6e3df9c3-e87a-4ed5-bde4-e6e509351e41"/>
+				<textElement textAlignment="Center">
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{caNcnumber}!=null?$F{caNcnumber}:""]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement positionType="Float" x="0" y="0" width="90" height="15" uuid="afcea667-7484-4cb3-9f9d-cee5040cd978"/>
+				<textElement textAlignment="Center">
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{canumber}]]></textFieldExpression>
+			</textField>
+			<textField pattern="M/d/yy">
+				<reportElement positionType="Float" x="390" y="0" width="70" height="15" uuid="a10e572e-b2e1-4576-b4dc-329caea1e93f"/>
+				<textElement textAlignment="Center">
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{customerDueDate}!=null?$F{customerDueDate}:""]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+</jasperReport>
