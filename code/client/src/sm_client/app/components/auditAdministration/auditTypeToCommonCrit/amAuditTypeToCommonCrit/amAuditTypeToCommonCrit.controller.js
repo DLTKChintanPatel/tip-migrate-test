@@ -1,4 +1,4 @@
-// LINT_TAG 8CAD54BEEBA37631DEB0093938C741CB07E81E8CDC76FFBC8998B1BEDD113323
+// LINT_TAG D3647DC5E582024136541D296D80A43803B89975A6A196DC85A82123E6BF0C9A
 'use strict';
 import $log from 'hlog';
 import AuditTypeToCommonRelationController from '../amAuditTypeToCommonRelation.controller';
@@ -24,7 +24,6 @@ class AmAuditTypeToCommonCritController extends AuditTypeToCommonRelationControl
             this.isScreenReadOnly = true
         }
         this.amAuditTypeToCommonCritListGridConfig = this.getAuditTypeToCommonCritGridConfig();
-        this.commonCritListGridConfig = this.getCommonCritGridConfig();
         this.originalGridData = [];
         this.amAuditTypeToCommonCritListGridData = [];
         this.commonCritListGridData = [];
