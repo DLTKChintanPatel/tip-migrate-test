@@ -1,4 +1,4 @@
-// LINT_TAG D758892F0D616DA92E3505DA9951C462EACB0B45807E72410D9C633C13461384
+// LINT_TAG 7C1B0DCA737191890D66F2356DB7F3FD82553A6BCECF139BE492FCD174C17799
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -60,6 +60,7 @@ import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
+
 @Service(value = "BusinessUnitService")
 @Scope("singleton")
 public class BusinessUnitService {
@@ -254,7 +255,7 @@ public class BusinessUnitService {
             }
             GBusinessUnit buFromDbOld = businessUnitDao.getGBusinessUnit(request.getBusinessUnitObj().getBusinessUnit());
             buFromDbOld.setRStatus("I");
-            businessUnitDao.updateBusinessUnit(buFromDb, buFromDbOld);
+            businessUnitDao.updateBusinessUnit(buFromDb,request.getStrReportHeaderImage(), buFromDbOld);
             
         }
         else if(request.isIsCreating()){
@@ -269,7 +270,7 @@ public class BusinessUnitService {
                 }
             }
             else{
-                this.createBusinessUnit(request.getBusinessUnitObj());
+                this.createBusinessUnit(request.getBusinessUnitObj(), request.getStrReportHeaderImage());
             }
         }
         if(isNullorEmpty(response.getMessage()) && !request.isIsDeleting()){
@@ -296,7 +297,7 @@ public class BusinessUnitService {
         return response;
     }
     
-    private void createBusinessUnit(GBusinessUnit businessUnit) throws Exception{
+    private void createBusinessUnit(GBusinessUnit businessUnit,String lData) throws Exception{
         Session session = sessionFactory.openSession();
         Transaction tx = session.beginTransaction();
         tx.setTimeout(10000);
@@ -305,7 +306,7 @@ public class BusinessUnitService {
             businessUnit.setDateRevised(dateUtils.getCurrentDBDate());
             businessUnit.setBusinessUnitRev(1);
             businessUnit.setRevisedBy(userInfo.getLoginId());
-            businessUnitHelperDao.createBusinessUnitInDb(businessUnit, session);
+            businessUnitHelperDao.createBusinessUnitInDb(businessUnit, lData, session);
             this.handleInsertingSecurityGroupAndPwAdmin(businessUnit, session);
             this.handleSamplingDefaultData(businessUnit, session);
 //            this.handleGtCriteriaData(businessUnit, session); DDD: as discussed not needed as of now 10/19/2018

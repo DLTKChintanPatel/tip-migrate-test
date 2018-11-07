@@ -1,4 +1,4 @@
-// LINT_TAG 3B01F9853977436258149EB68CB809C5BB4C0C3005E006BC0E11D8ABC25E4796
+// LINT_TAG FA33B01AE8F2BD076CA1CC29049997C1FCD0B897F795F4805FCB6DA4AC434AB0
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcIdSecgrpRel;
@@ -11,6 +11,8 @@ import com.tiptech.tipqadatamodel.dto.MasterBUDTO;
 import com.tiptech.tipqadatamodel.dto.ChildBUDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
+import java.nio.charset.Charset;
+import java.sql.Blob;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -314,15 +316,22 @@ public class BusinessUnitDAO extends BaseDAO {
         return result;
     }
     
-    public boolean updateBusinessUnit(GBusinessUnit businessUnitObj, GBusinessUnit businessUnitObjOld) throws Exception {
+    public boolean updateBusinessUnit(GBusinessUnit businessUnitObj, String lData, GBusinessUnit businessUnitObjOld) throws Exception {
         Transaction tx = null;
         Session session = sessionFactory.openSession();
         Boolean success = false;
         try{
            tx = session.beginTransaction();
            tx.setTimeout(1000);
-
+           if(!isNullorEmpty(lData)){
+                //Blob blob = new javax.sql.rowset.serial.SerialBlob(lData.getBytes());
+               Blob blob = org.hibernate.Hibernate.getLobCreator(session).createBlob(lData.getBytes(Charset.forName("UTF-8")));
+               businessUnitObj.setReportHeaderImage(blob);
+            }
+           long oldPk = Long.parseLong((String.valueOf(businessUnitObjOld.getGBusinessUnitPk())));
+           businessUnitObj.setGBusinessUnitPk(0);
            session.save(businessUnitObj);
+           businessUnitObjOld.setGBusinessUnitPk(oldPk);
            session.update(businessUnitObjOld);
            
            AcIdsBum acIdsBum = getAcIdsBumByBusinessUnitAndLoginId(businessUnitObj.getBusinessUnit(), businessUnitObj.getAdministrator(), businessUnitObj.getRevisedBy());

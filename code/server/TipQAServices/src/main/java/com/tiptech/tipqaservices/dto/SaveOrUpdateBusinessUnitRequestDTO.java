@@ -1,4 +1,4 @@
-// LINT_TAG BC37DF66B83E6EC426E3D065685AA4501F15A644FE5F04EC43750AB97AE4FE94
+// LINT_TAG D49B4B44B214F2C6807AB3136670D0F5CEA20CFCA6500E7B71E5E09AA4E3A38E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -19,7 +19,8 @@ public class SaveOrUpdateBusinessUnitRequestDTO extends BaseDTO{
     private boolean isCreating;
     private boolean isUpdating;
     private boolean isDeleting;
-
+    private String strReportHeaderImage;
+    
     public GBusinessUnit getBusinessUnitObj() {
         return businessUnitObj;
     }
@@ -59,8 +60,12 @@ public class SaveOrUpdateBusinessUnitRequestDTO extends BaseDTO{
     public void setIsDeleting(boolean isDeleting) {
         this.isDeleting = isDeleting;
     }
-    
-    
-    
-    
+
+    public String getStrReportHeaderImage() {
+        return strReportHeaderImage;
+    }
+
+    public void setStrReportHeaderImage(String strReportHeaderImage) {
+        this.strReportHeaderImage = strReportHeaderImage;
+    }
 }
