@@ -1,4 +1,4 @@
-// LINT_TAG 111B5FB657D8459EAD32ECFB3283AC5AE91EB67F1B4D9180C9EF5A800E3E5253
+// LINT_TAG AC4BF88DB91BB4C09886C31A8F4C726984EB97EA533EEA82CA7307D9895C69AA
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -260,6 +260,12 @@ class AppController extends ComponentController {
             // this.hasSerials = true;
             $('#warnEmptySerials').modal('show');
         });
+
+        $scope.$on('$stateChangeSuccess', function (event, toState, toParams, fromState, fromParams) {
+            //assign the "from" parameter to something
+            console.log('toState '+toState);
+            self.modifyOpenItemsArray( toState );
+         });
 
         //Available to Admin only
         this.enableLanguage = () => {
@@ -1823,6 +1829,29 @@ class AppController extends ComponentController {
             "parentID": 3,
             "checkBoxVisible": false
         }];
+    }
+
+    modifyOpenItemsArray(toState) {
+        let toStateSplits = toState.name.split('.');
+        for(let openItem in this.openItemsArray) {
+            let possibleParentState = this.openItemsArray[openItem].url.split('.');
+            if(possibleParentState.length > 1) {
+                let count = 0;
+                for(let toStateSplitItem in toStateSplits) {
+                    if(possibleParentState.indexOf(toStateSplits[toStateSplitItem]) > -1) {
+                        count++;
+                    }
+                }
+                if(count > 1) {
+                    this.openItemsArray[openItem].url = toState.name;
+                    return;
+                }
+            }
+        }
+    }
+
+    navigateTo(stateUri) {
+        this.$state.go( stateUri );
     }
 
     updateOpenItems(clickedItem) {
