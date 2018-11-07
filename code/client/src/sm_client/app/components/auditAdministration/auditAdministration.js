@@ -1,4 +1,4 @@
-// LINT_TAG 15920610F3387211B4D2644CE81E3C5D09F393BC294EF1063A387AEFFCB9E7B0
+// LINT_TAG 3B68F8EF2DDD92C8A373A25DC3363A6F7D815DBFF1E515BB7D6D1324097959BB
 
 'use strict';
 import angular from 'angular';
@@ -21,6 +21,7 @@ import amPartGroupList from './partGroupToCommonCrit/amPartGroupList/amPartGroup
 import amToCaRelationReport from './amToCaRelationReport/amToCaRelationReport';
 import auditCompletionReport from './auditCompletionReport/auditCompletionReport';
 import auditScheduleReport from './auditScheduleReport/auditScheduleReport';
+import auditScheduleCalendarReport from './auditScheduleCalendarReport/auditScheduleCalendarReport';
 import 'angular-ui-sortable';
 
 let auditadministration = angular.module('app.auditadministration', [
@@ -37,6 +38,7 @@ let auditadministration = angular.module('app.auditadministration', [
         amPartGroupQuery.name,
         amPartGroupList.name,
         auditScheduleReport.name,
+        auditScheduleCalendarReport.name,
 ])
     .config(($stateProvider, $urlRouterProvider) => {
         $urlRouterProvider.otherwise('/');

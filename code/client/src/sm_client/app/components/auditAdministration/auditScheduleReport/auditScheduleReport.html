@@ -99,6 +99,17 @@
                             </div>
                         </div>
                     </div> 
+                    <div class="row">
+                        <div class="col-md-12">
+                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].EXCLUDE_SUPPLIERS_WITH_A_STATUS_OF}}">{{vm.vari[0].EXCLUDE_SUPPLIERS_WITH_A_STATUS_OF}}</label>
+                            <select class="form-control" ng-model="vm.record.excludeSupplier">
+                                <option value=""></option>
+                                <option value="A">A</option>
+                                <option value="D">D</option>
+                                <option value="U">U</option>
+                            </select>
+                        </div>
+                    </div>
                 </div>
                 <div class="col-md-4">
                     <div class="row">

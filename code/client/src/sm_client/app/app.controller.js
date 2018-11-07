@@ -1,4 +1,4 @@
-// LINT_TAG A7EC9F47F258A88FE0337ACC4EA717DE8BFFCDC58DC49B340E883E12E7EDFA8D
+// LINT_TAG D82226BB30AD19D4A7EFC759BD044318612FF0225FD5AB372DF7152C5A8B433E
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2872,22 +2872,28 @@ class AppController extends ComponentController {
                             {
                                 "li": [
                                     {
-                                        "isVisible": true,
-                                        "name": "Am to Ca Relation",
+                                        "isVisible": this.userCanViewPage('frmAmRelationToCaRpt'),
+                                        "name": lang.AM_TO_CA_RELATION,
                                         "url": "app.auditadministration.amtocarelationreport",
-                                        "accessType":  "E"
+                                        "accessType":  this.userData.menuAccessMap["frmAmRelationToCaRpt"] ? this.userData.menuAccessMap["frmAmRelationToCaRpt"].accessType : "N"
                                     },
                                     {
-                                        "isVisible": true,
-                                        "name": "Audit Completion",
+                                        "isVisible": this.userCanViewPage('frmAuditCompletionReport'),
+                                        "name": lang.AUDIT_COMPLETION,
                                         "url": "app.auditadministration.auditcompletionreport",
-                                        "accessType":  "E"
+                                        "accessType":  this.userData.menuAccessMap["frmAuditCompletionReport"] ? this.userData.menuAccessMap["frmAuditCompletionReport"].accessType : "N"
                                     },
                                     {
-                                        "isVisible": true,
-                                        "name": "Audit Schedule",
+                                        "isVisible": this.userCanViewPage('frmAuditScheduleReport'),
+                                        "name": lang.AUDIT_SCHEDULE,
                                         "url": "app.auditadministration.auditschedulereport",
-                                        "accessType":  "E"
+                                        "accessType":  this.userData.menuAccessMap["frmAuditScheduleReport"] ? this.userData.menuAccessMap["frmAuditScheduleReport"].accessType : "N"
+                                    },
+                                    {
+                                        "isVisible": this.userCanViewPage('frmAuditScheduleCalendarReport'),
+                                        "name": lang.AUDIT_SCHEDULE_CALENDAR,
+                                        "url": "app.auditadministration.auditschedulecalendarreport",
+                                        "accessType":  this.userData.menuAccessMap["frmAuditScheduleCalendarReport"] ? this.userData.menuAccessMap["frmAuditScheduleCalendarReport"].accessType : "N"
                                     }
                                 ],
                             }
