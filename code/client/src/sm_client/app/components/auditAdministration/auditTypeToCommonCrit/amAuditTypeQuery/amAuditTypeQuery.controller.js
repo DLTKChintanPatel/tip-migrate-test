@@ -1,4 +1,4 @@
-// LINT_TAG 51B825CE932BD92939180B4A7C6FB1F5CA1EC5C4837B5D958FD51A1E20304C6F
+// LINT_TAG 20047C60ADF6E39BA27E60372FF184BD19983056E602DDA230EF5855E375625E
 'use strict';
 import $log from 'hlog';
 import AuditTypeToCommonRelationController from '../amAuditTypeToCommonRelation.controller';
@@ -12,27 +12,34 @@ class AmAuditTypeQueryController extends AuditTypeToCommonRelationController {
         this.amAuditTypeQueryService = amAuditTypeQueryService;
         this.domain = amaudittypetocommonrelationdomain;
         this.userData = this.dataService.getUser().getUserData();
-        // this.domain.clearScreenFlags();
         this.domain.isAuditTypeRelationActive = true
-        this.domain.clearAuditTypeToCommCritDomain();
+        if(!this.$state.previousState.name.includes("app.amaudittypetocommonrelation")) {
+            this.domain.clearAuditTypeToCommCritDomain();
+        }
+        
         this.scope.$broadcast('STATE_LOADED', this);
     }
 
     query(){
         let params = {
-            description: this.description,
+            typeDesc: this.description,
             auditTypeCode: this.auditTypeCode ? this.auditTypeCode.toUpperCase(): this.auditTypeCode,
             businessUnit: this.userData.businessUnit
         }
         this.amAuditTypeQueryService.getAuditTypeViewList(params).then(data =>{
             if(data.message){
                 this.warningMessage = data.message
-                angular.element('#warningMessage').modal('show');
+                angular.element('#amAuditTypeQueryWarningModal').modal('show');
             }
             else{
                 this.domain.clearAuditTypeToCommCritDomain();
-                this.domain.setAuditTypeListForUI(data.amTypes);
                 this.$state.go('app.amaudittypetocommonrelation.amaudittypelist');
+                if (data.amTypes && data.amTypes.length) {
+                    this.domain.setAuditTypeListForUI(data.amTypes);
+                    this.domain.currentRecordIndex = 0;
+                } else {
+                    this.domain.setAuditTypeListForUI([]);
+                }
             }
         })
     }

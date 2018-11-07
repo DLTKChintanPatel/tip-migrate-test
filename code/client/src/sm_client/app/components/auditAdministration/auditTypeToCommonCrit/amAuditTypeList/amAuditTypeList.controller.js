@@ -1,22 +1,19 @@
-// LINT_TAG A3D03BC7A80EBE229A73FD2D20E6B998FF1F031ADFAE7FA957B0D4AFA630E0DE
+// LINT_TAG 8CC027C3B9B5FD11D8A58E3713ADA34B6C2CC3DA8C5C54F1519B2D8C59370661
 'use strict';
 import $log from 'hlog';
 import AuditTypeToCommonRelationController from '../amAuditTypeToCommonRelation.controller';
 import GridController from '../../../grid/grid.controller';
-import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, getQueryConfig, getToolBarConfig, initGridStateStoring } from '../../../grid/grid.controller';
+import { getGridInstance, gridDoubleClick } from '../../../grid/grid.controller';
 
 class AmAuditTypeListController extends AuditTypeToCommonRelationController {
     constructor(amAuditTypeListService, dataService, $state, amaudittypetocommonrelationdomain, $stateParams, $q, $scope, $timeout) {
         super('amAuditTypeList', dataService, amaudittypetocommonrelationdomain, amAuditTypeListService, $state, $stateParams, $q, $scope, $timeout);
-        // super.activate();
         this.amAuditTypeListGridContainer = 'amAuditTypeListGridContainer';
         this.dataService = dataService;
         this.scope = $scope
         this.amAuditTypeListService = amAuditTypeListService;
         this.domain = amaudittypetocommonrelationdomain;
         this.userData = this.dataService.getUser().getUserData();
-        // this.domain.clearScreenFlags();
-        // this.domain.isAuditTypeRelationActive = true
         this.amAuditTypeListGridConfig = this.getGridConfig();
         this.amAuditTypeListGridData = this.domain.getAuditTypeListForUI();
         this.mapSource = new DevExpress.data.DataSource({
@@ -27,14 +24,14 @@ class AmAuditTypeListController extends AuditTypeToCommonRelationController {
         this.gridcanedit = false;
         var self = this
 
-        $scope.$on('AUDIT_TYPE_CHANGED',function(event,arg){
+        $scope.$on('AUDIT_TYPE_RECORD_CHANGED',function(event,arg){
             self.changeSelectedRow();
          });
     }
 
     getGridConfig(){
         let gridConfig = new GridController().getGridDefaultConfig();
-        gridConfig['columns'] = this.amAuditTypeListService.getAuditTypeListGridColumns();
+        gridConfig['columns'] = this.amAuditTypeListService.getAuditTypeListGridColumns(this.vari[0]);
         gridConfig['paging'] = {
             pageSize: 10
         }
@@ -64,7 +61,6 @@ class AmAuditTypeListController extends AuditTypeToCommonRelationController {
             }else{
                 e.component.selectRowsByIndexes(0);
                 this.domain.currentAuditTypeData = e.component.getSelectedRowsData()[0]
-                this.updateHeaderInfo(e.component.getSelectedRowsData()[0])
             }   
             this.mapSource.filter(filter ? filter: null);
             this.mapSource.sort(sortOptions ? sortOptions:null);
@@ -83,14 +79,13 @@ class AmAuditTypeListController extends AuditTypeToCommonRelationController {
         }
         gridConfig['onSelectionChanged'] = (e) => {    
             $log.info('onSelectionChanged', e);
-            this.domain.setCurrentAuditTypeCodeData(e.selectedRowsData[0]);
-            this.updateHeaderInfo(e.selectedRowsData[0]);
-            
+            this.domain.setCurrentAuditTypeCodeData(e.selectedRowsData[0]);         
         }
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
-            this.changeState();
-            
+            if (gridDoubleClick(e)) {
+                this.changeState();
+            }
         }
         gridConfig['onDisposing'] = (e) => {
             
@@ -103,15 +98,6 @@ class AmAuditTypeListController extends AuditTypeToCommonRelationController {
 
     changeState(){
         this.$state.go('app.amaudittypetocommonrelation.amaudittypetocommoncrit');
-    }
-
-    updateHeaderInfo(data){
-        if(data){
-            this.domain.currentAuditTypeRecordIndex = this.domain.auditTypeListForUI.indexOf(data);
-            $("#auditType").val(data.auditTypeCode)
-            $("#auditTypeDesc").val(data.typeDesc)
-        }
-
     }
 
     changeSelectedRow(){
