@@ -1,4 +1,4 @@
-// LINT_TAG F80CB1EC7D1D60B13315B3AAEEFB333DCFD6C030A679B4A5C5234708BDE81654
+// LINT_TAG 25028AB909A047F6963951851E40CADA3E9C7C613FDDB06AAC4AF8D9AA25B588
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../../components.controller';
@@ -119,6 +119,55 @@ class CaTypeController extends ComponentController {
         item.fillPcNewValue = item.fillPcNew == 'T' ? true : false;
         item.fillCcWcaValue = item.fillCcWca == 'T' ? true : false;
         item.fillCaWcaValue = item.fillCaWca == 'T' ? true : false;
+
+        item.alwVdFromNewValue = item.alwVdFromNew == 'T' ? true : false;
+        item.alwVdFromWcaValue = item.alwVdFromWca == 'T' ? true : false;
+        item.alwVdFromWaValue = item.alwVdFromWa == 'T' ? true : false;
+        item.alwVdFromWflValue = item.alwVdFromWfl == 'T' ? true : false;
+        item.alwVdFromWclValue = item.alwVdFromWcl == 'T' ? true : false;
+        item.alwVdFromClsValue = item.alwVdFromCls == 'T' ? true : false;
+        item.restrictClsValue =  item.restrictCls == 'T' ? true : false;
+        item.alwRvrsFromClsValue =  item.alwRvrsFromCls == 'T' ? true : false;
+        item.rvrsCmntPrmptValue =  item.rvrsCmntPrmpt == 'T' ? true : false;
+        item.forceReverseCommentValue =  item.forceReverseComment == 'T' ? true : false;
+        item.reasCmntPrmptValue =  item.reasCmntPrmpt == 'T' ? true : false;
+        item.forceReassignCommentValue =  item.forceReassignComment == 'T' ? true : false;
+        item.resetEscIfReassignValue =  item.resetEscIfReassign == 'T' ? true : false;
+        item.limitReassignToAuthorValue =  item.limitReassignToAuthor == 'T' ? true : false;
+        item.editSupplierWoReverseValue =  item.editSupplierWoReverse == 'T' ? true : false;
+        item.editSummaryWoReverseValue =  item.editSummaryWoReverse == 'T' ? true : false;
+        item.editPartWoReverseValue =  item.editPartWoReverse == 'T' ? true : false;
+        item.editAssocDocsWoReverseValue =  item.editAssocDocsWoReverse == 'T' ? true : false;
+        item.editWorkOrderWoReverseValue =  item.editWorkOrderWoReverse == 'T' ? true : false;
+        item.editFactoryWoReverseValue =  item.editFactoryWoReverse == 'T' ? true : false;
+        item.editWorkCenterWoReverseValue =  item.editWorkCenterWoReverse == 'T' ? true : false;
+        item.editFracasWoReverseValue =  item.editFracasWoReverse == 'T' ? true : false;
+        item.editDateRespRecWoReverseValue =  item.editDateRespRecWoReverse == 'T' ? true : false;
+        item.editDateRespDueWoReverseValue =  item.editDateRespDueWoReverse == 'T' ? true : false;
+        item.editDateExtendedWoReverseValue =  item.editDateExtendedWoReverse == 'T' ? true : false;
+        item.editLocationCodeWoReverseValue =  item.editLocationCodeWoReverse == 'T' ? true : false;
+        item.editCaPriorityWoReverseValue =  item.editCaPriorityWoReverse == 'T' ? true : false;
+        item.editAssocPartsWoReverseValue =  item.editAssocPartsWoReverse == 'T' ? true : false;
+        item.editCustDueDateWoReverseValue =  item.editCustDueDateWoReverse == 'T' ? true : false;
+        item.editDateSubCustWoReverseValue =  item.editDateSubCustWoReverse == 'T' ? true : false;
+        item.editProjContWoReverseValue =  item.editProjContWoReverse == 'T' ? true : false;
+        item.editCatOnDiscrepTabValue =  item.editCatOnDiscrepTab == 'T' ? true : false;
+        item.editProcessOnDiscrepTabValue =  item.editProcessOnDiscrepTab == 'T' ? true : false;
+        item.editDefLocOnDiscrepTabValue =  item.editDefLocOnDiscrepTab == 'T' ? true : false;
+        item.editDiscDescOnDiscrepTabValue =  item.restrictCls == 'T' ? true : false;
+        item.editPopupWoReverseDiscValue =  item.editPopupWoReverseDisc == 'T' ? true : false;
+        item.editCauseOnCauseTabValue =  item.editCauseOnCauseTab == 'T' ? true : false;
+        item.editCauseDescOnCauseTabValue =  item.editCauseDescOnCauseTab == 'T' ? true : false;
+        item.editCaOnCauseTabValue =  item.editCaOnCauseTab == 'T' ? true : false;
+        item.editCaDescOnCauseTabValue =  item.editCaDescOnCauseTab == 'T' ? true : false;
+        item.editPopupWoReverseWcaValue =  item.editPopupWoReverseWca == 'T' ? true : false;
+        item.editPrevDescOnCauseTabValue =  item.editPrevDescOnCauseTab == 'T' ? true : false;
+        item.editFlwCommOnFlwTabValue =  item.editFlwCommOnFlwTab == 'T' ? true : false;
+        item.editDateActDueOnFlwTabValue =  item.editDateActDueOnFlwTab == 'T' ? true : false;
+        item.editDateEffOnFlwTabValue =  item.editDateEffOnFlwTab == 'T' ? true : false;
+        item.editQtyEffOnFlwTabValue =  item.editQtyEffOnFlwTab == 'T' ? true : false;
+        item.editUnitEffOnFlwTabValue =  item.editUnitEffOnFlwTab == 'T' ? true : false;
+        item.editPopupWoReverseFlwValue =  item.editPopupWoReverseFlw == 'T' ? true : false;
     }
 
     convertDataForServer(item) {
@@ -163,6 +212,55 @@ class CaTypeController extends ComponentController {
         item.fillPcNew = item.fillPcNewValue == true ? 'T' : 'F';
         item.fillCcWca = item.fillCcWcaValue == true ? 'T' : 'F';
         item.fillCaWca = item.fillCaWcaValue == true ? 'T' : 'F';
+
+        item.alwVdFromNew = item.alwVdFromNewValue == true ? 'T' : 'F';
+        item.alwVdFromWca = item.alwVdFromWcaValue == true ? 'T' : 'F';
+        item.alwVdFromWa = item.alwVdFromWaValue == true ? 'T' : 'F';
+        item.alwVdFromWfl = item.alwVdFromWflValue == true ? 'T' : 'F';
+        item.alwVdFromWcl = item.alwVdFromWclValue == true ? 'T' : 'F';
+        item.alwVdFromCls = item.alwVdFromClsValue == true ? 'T' : 'F';
+        item.restrictCls =  item.restrictClsValue == true ? 'T' : 'F';
+        item.alwRvrsFromCls =  item.alwRvrsFromClsValue == true ? 'T' : 'F';
+        item.rvrsCmntPrmpt =  item.rvrsCmntPrmptValue == true ? 'T' : 'F';
+        item.forceReverseComment =  item.forceReverseCommentValue == true ? 'T' : 'F';
+        item.reasCmntPrmpt =  item.reasCmntPrmptValue == true ? 'T' : 'F';
+        item.forceReassignComment =  item.forceReassignCommentValue == true ? 'T' : 'F';
+        item.resetEscIfReassign =  item.resetEscIfReassignValue == true ? 'T' : 'F';
+        item.limitReassignToAuthor =  item.limitReassignToAuthorValue == true ? 'T' : 'F';
+        item.editSupplierWoReverse =  item.editSupplierWoReverseValue == true ? 'T' : 'F';
+        item.editSummaryWoReverse =  item.editSummaryWoReverseValue == true ? 'T' : 'F';
+        item.editPartWoReverse =  item.editPartWoReverseValue == true ? 'T' : 'F';
+        item.editAssocDocsWoReverse =  item.editAssocDocsWoReverseValue == true ? 'T' : 'F';
+        item.editWorkOrderWoReverse =  item.editWorkOrderWoReverseValue == true ? 'T' : 'F';
+        item.editFactoryWoReverse =  item.editFactoryWoReverseValue == true ? 'T' : 'F';
+        item.editWorkCenterWoReverse =  item.editWorkCenterWoReverseValue == true ? 'T' : 'F';
+        item.editFracasWoReverse =  item.editFracasWoReverseValue == true ? 'T' : 'F';
+        item.editDateRespRecWoReverse =  item.editDateRespRecWoReverseValue == true ? 'T' : 'F';
+        item.editDateRespDueWoReverse =  item.editDateRespDueWoReverseValue == true ? 'T' : 'F';
+        item.editDateExtendedWoReverse =  item.editDateExtendedWoReverseValue == true ? 'T' : 'F';
+        item.editLocationCodeWoReverse =  item.editLocationCodeWoReverseValue == true ? 'T' : 'F';
+        item.editCaPriorityWoReverse =  item.editCaPriorityWoReverseValue == true ? 'T' : 'F';
+        item.editAssocPartsWoReverse =  item.editAssocPartsWoReverseValue == true ? 'T' : 'F';
+        item.editCustDueDateWoReverse =  item.editCustDueDateWoReverseValue == true ? 'T' : 'F';
+        item.editDateSubCustWoReverse =  item.editDateSubCustWoReverseValue == true ? 'T' : 'F';
+        item.editProjContWoReverse =  item.editProjContWoReverseValue == true ? 'T' : 'F';
+        item.editCatOnDiscrepTab =  item.editCatOnDiscrepTabValue == true ? 'T' : 'F';
+        item.editProcessOnDiscrepTab =  item.editProcessOnDiscrepTabValue == true ? 'T' : 'F';
+        item.editDefLocOnDiscrepTab =  item.editDefLocOnDiscrepTabValue == true ? 'T' : 'F';
+        item.editDiscDescOnDiscrepTab =  item.restrictClsValue == true ? 'T' : 'F';
+        item.editPopupWoReverseDisc =  item.editPopupWoReverseDiscValue == true ? 'T' : 'F';
+        item.editCauseOnCauseTab =  item.editCauseOnCauseTabValue == true ? 'T' : 'F';
+        item.editCauseDescOnCauseTab =  item.editCauseDescOnCauseTabValue == true ? 'T' : 'F';
+        item.editCaOnCauseTab =  item.editCaOnCauseTabValue == true ? 'T' : 'F';
+        item.editCaDescOnCauseTab =  item.editCaDescOnCauseTabValue == true ? 'T' : 'F';
+        item.editPopupWoReverseWca =  item.editPopupWoReverseWcaValue == true ? 'T' : 'F';
+        item.editPrevDescOnCauseTab =  item.editPrevDescOnCauseTabValue == true ? 'T' : 'F';
+        item.editFlwCommOnFlwTab =  item.editFlwCommOnFlwTabValue == true ? 'T' : 'F';
+        item.editDateActDueOnFlwTab =  item.editDateActDueOnFlwTabValue == true ? 'T' : 'F';
+        item.editDateEffOnFlwTab =  item.editDateEffOnFlwTabValue == true ? 'T' : 'F';
+        item.editQtyEffOnFlwTab =  item.editQtyEffOnFlwTabValue == true ? 'T' : 'F';
+        item.editUnitEffOnFlwTab =  item.editUnitEffOnFlwTabValue == true ? 'T' : 'F';
+        item.editPopupWoReverseFlw =  item.editPopupWoReverseFlwValue == true ? 'T' : 'F';
     }
 }
 

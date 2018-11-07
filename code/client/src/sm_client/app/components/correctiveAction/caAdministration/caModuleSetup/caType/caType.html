@@ -88,6 +88,12 @@
                     {{vm.vari[0].ESCALATION}}
                 </a>
             </li>
+            <li role="presentation" ui-sref-active="active">
+                <a id="nav_tab_workshift_query" ng-attr-title="{{vm.vari[0].VOID_REVISION_REASSIGNMENT}}" class="inner_tab wrap-label" ui-sref="app.catype.voidrevisionreassignment" aria-controls="tab_disposition"
+                    role="tab">
+                    {{vm.vari[0].VOID_REVISION_REASSIGNMENT}}
+                </a>
+            </li>
         </ul>
         <ui-view></ui-view>
     </div>
