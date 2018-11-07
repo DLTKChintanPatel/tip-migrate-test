@@ -1,4 +1,4 @@
-// LINT_TAG 4BCC6EFEE789004DC5A11CB2D524FBE7192C4FE0EC8A17C54905BEC34E4766FF
+// LINT_TAG 7563AEABE93FA7A4CB0CB94CC8B38C188554C0036EFBD7E4EEE0DC9F01B59E0D
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -1632,8 +1632,9 @@ class ShopFloorExecutionController extends ComponentController {
             this.getSnSetup();
         }
         this.showCurrentOperationSelected = true;
+        this.isOperationalizedBom = false; //Initializing this flag
         this.gridCanEdit = !this.recordIsViewOnly;
-        this.tcLowerLevelGridContainer = 'tcLowerLevelGridContainer';
+        this.tcLowerLevelGridContainer = 'tcLowerLevelShopDataGridContainer';
         this.tcLowerLevelConfigGenericName = 'tcLowerLevelShopData';
         this.tcLowerLevelList = this.getTcLowerLevelListForMassDataEntry();
         this.isSerialized = ( this.domain.selectedWorkOrderData.woSerialCount && this.domain.selectedWorkOrderData.woSerialCount > 0 ) ? true : false;
@@ -3279,6 +3280,11 @@ class ShopFloorExecutionController extends ComponentController {
                 this.mapSource = {};
                 this.newData = {} ;
                 this.tcDetailService.updateTcDetailData( data.itemList, this );
+                if(!this.isOperationalizedBom) {
+                    this.showCurrentOperationSelected = false;
+                } else {
+                    this.showCurrentOperationSelected = true;
+                }
                 setTimeout(function () {
                     self.filterChange(self);
                 }, 300)

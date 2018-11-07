@@ -1,4 +1,4 @@
-// LINT_TAG 45B1CBA65C411C7DA58CB545471A3D673074E422EEDCB99488240632F1671BB6
+// LINT_TAG 71803BA7AAB3A36D345EE5FB985CE7307525DDF1D934EF80AC102986351AFBA4
 'use strict';
 import $log from 'hlog';
 import ExportLicenseController from './../exportLicense.controller';
@@ -27,19 +27,6 @@ class ExportLicenseGridViewController extends ExportLicenseController {
         let self = this;
         $scope.$on('EXPORT_LICENSE_CHANGED', function (event, arg) {
             self.updateGridRow();
-        });
-
-        $scope.$on('REACTIVATE_RECORD', function (event, arg) {
-            self.domain.exportLicenseListGridData.splice(currentRecordIndex, 1);
-            if (self.domain.exportLicenseListGridData.length > 0) {
-                self.domain.currentRecordIndex = 0;
-                self.domain.currentSelectedRecord = self.domain.exportLicenseListGridData[0];
-            } else {
-                self.domain.currentRecordIndex = -1;
-                self.domain.currentSelectedRecord = {};
-            }
-            self.updateGridRow();
-            self.loadExportLicenseData(false);
         });
 
         $scope.$on( 'LANGUAGE_READY', function ( event, arg ) {
@@ -88,6 +75,7 @@ class ExportLicenseGridViewController extends ExportLicenseController {
                     self.domain.currentRecordIndex = self.domain.exportLicenseListGridData.indexOf(self.domain.currentSelectedRecord);
                     self.domain.currentSelectedRecord = self.domain.exportLicenseListGridData[self.domain.exportLicenseListGridData.indexOf(self.domain.currentSelectedRecord)];
                 }
+                self.domain.copycurrentSelectedRecord = angular.copy(self.domain.currentSelectedRecord);
                 self.loadExportLicenseData(false);
             }
         };
@@ -96,6 +84,7 @@ class ExportLicenseGridViewController extends ExportLicenseController {
             if(e.selectedRowsData[0]){
             self.domain.currentRecordIndex = self.domain.exportLicenseListGridData.indexOf(e.selectedRowsData[0]);
             self.domain.currentSelectedRecord = self.domain.exportLicenseListGridData[self.domain.exportLicenseListGridData.indexOf(e.selectedRowsData[0])];
+            self.domain.copycurrentSelectedRecord = angular.copy(self.domain.currentSelectedRecord);
             //self.loadExportLicenseData(false);           
             }
         };
@@ -103,6 +92,7 @@ class ExportLicenseGridViewController extends ExportLicenseController {
             $log.info( 'onRowClick', e );
             if(e.data){
                 self.domain.currentSelectedRecord = e.data;
+                self.domain.copycurrentSelectedRecord = angular.copy(self.domain.currentSelectedRecord);
                 self.loadExportLicenseData(true);
             }
         };

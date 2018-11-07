@@ -1,4 +1,4 @@
-// LINT_TAG 111B5FB657D8459EAD32ECFB3283AC5AE91EB67F1B4D9180C9EF5A800E3E5253
+// LINT_TAG F9531700BD154D03F5EB2E8978D49CD76D718D31578B28CE7273519EFFF702AD
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -260,6 +260,12 @@ class AppController extends ComponentController {
             // this.hasSerials = true;
             $('#warnEmptySerials').modal('show');
         });
+
+        $scope.$on('$stateChangeSuccess', function (event, toState, toParams, fromState, fromParams) {
+            //assign the "from" parameter to something
+            console.log('toState '+toState);
+            self.modifyOpenItemsArray( toState );
+         });
 
         //Available to Admin only
         this.enableLanguage = () => {
@@ -1825,6 +1831,29 @@ class AppController extends ComponentController {
         }];
     }
 
+    modifyOpenItemsArray(toState) {
+        let toStateSplits = toState.name.split('.');
+        for(let openItem in this.openItemsArray) {
+            let possibleParentState = this.openItemsArray[openItem].url.split('.');
+            if(possibleParentState.length > 1) {
+                let count = 0;
+                for(let toStateSplitItem in toStateSplits) {
+                    if(possibleParentState.indexOf(toStateSplits[toStateSplitItem]) > -1) {
+                        count++;
+                    }
+                }
+                if(count > 1) {
+                    this.openItemsArray[openItem].url = toState.name;
+                    return;
+                }
+            }
+        }
+    }
+
+    navigateTo(stateUri) {
+        this.$state.go( stateUri );
+    }
+
     updateOpenItems(clickedItem) {
         console.log('Clicked on ' + clickedItem.url);
         let recentlyUsed = {
@@ -2680,7 +2709,18 @@ class AppController extends ComponentController {
                             {
                                 "name": lang.CODE_MAINTENANCE,
                                 "li": [
-
+                                    {
+                                        "isVisible": this.userCanViewPage('GTfrmGtCategoryCodes262'),
+                                        "name": lang.TOOL_CATEGORY,
+                                        "url": "app.dashboard",
+                                        "accessType": this.userData.menuAccessMap["GTfrmGtCategoryCodes262"] ? this.userData.menuAccessMap["GTfrmGtCategoryCodes262"].accessType : "N"
+                                    },
+                                    {
+                                        "isVisible": this.userCanViewPage('GTfrmGtFedSupplyClass262'),
+                                        "name": lang.FEDERAL_SUPPLY_CLASSIFICATION,
+                                        "url": "app.dashboard",
+                                        "accessType": this.userData.menuAccessMap["GTfrmGtFedSupplyClass262"] ? this.userData.menuAccessMap["GTfrmGtFedSupplyClass262"].accessType : "N"
+                                    },
                                 ]
                             }
                         ]
