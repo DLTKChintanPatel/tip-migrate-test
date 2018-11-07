@@ -1,15 +1,17 @@
-// LINT_TAG F72F1C7BA270514D37DE2F4C5163173B770402BD8667C6D926981E207077183D
+// LINT_TAG D3647DC5E582024136541D296D80A43803B89975A6A196DC85A82123E6BF0C9A
 'use strict';
 import $log from 'hlog';
 import AuditTypeToCommonRelationController from '../amAuditTypeToCommonRelation.controller';
 import GridController from '../../../grid/grid.controller';
-import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, getQueryConfig, getToolBarConfig, initGridStateStoring } from '../../../grid/grid.controller';
+import { getGridInstance } from '../../../grid/grid.controller';
 import { openCommonCriteriaFindForm } from '../../../common/commonCriteriaFindForm/commonCriteriaFindForm.controller';
 
 class AmAuditTypeToCommonCritController extends AuditTypeToCommonRelationController {
-    constructor(amAuditTypeToCommonCritService, dataService, $state, amaudittypetocommonrelationdomain, $stateParams, $q, $scope, $timeout) {
+    constructor(amAuditTypeToCommonCritService, dataService, $state, amaudittypetocommonrelationdomain, $stateParams, $q, $scope, $timeout, $compile) {
         super('amAuditTypeToCommonCrit', dataService, amaudittypetocommonrelationdomain, amAuditTypeToCommonCritService, $state, $stateParams, $q, $scope, $timeout);
         // super.activate();
+        this.$compile = $compile;
+        this.scope = $scope;
         this.amAuditTypeToCommonCritListGridContainer = 'amAuditTypeToCommonCritListGridContainer';
         this.commonCritListGridContainer = 'commonCritListGridContainer'
         this.dataService = dataService;
@@ -21,9 +23,7 @@ class AmAuditTypeToCommonCritController extends AuditTypeToCommonRelationControl
         if(this.userData.menuAccessMap.AMfrmAmAuditToCrit389.accessType == "V"){
             this.isScreenReadOnly = true
         }
-        // this.gridInstance = null;
         this.amAuditTypeToCommonCritListGridConfig = this.getAuditTypeToCommonCritGridConfig();
-        this.commonCritListGridConfig = this.getCommonCritGridConfig();
         this.originalGridData = [];
         this.amAuditTypeToCommonCritListGridData = [];
         this.commonCritListGridData = [];
@@ -31,7 +31,7 @@ class AmAuditTypeToCommonCritController extends AuditTypeToCommonRelationControl
         this.gridcanupdate = !this.isScreenReadOnly;
         this.loadCommonCritList();
         var self = this;
-        $scope.$on('AUDIT_TYPE_CHANGED',function(event,arg){
+        $scope.$on('AUDIT_TYPE_RECORD_CHANGED',function(event,arg){
             self.loadCommonCritList();
          });
 
@@ -43,7 +43,7 @@ class AmAuditTypeToCommonCritController extends AuditTypeToCommonRelationControl
 
     loadCommonCritList(){
         let currentAuditTypeCode = this.domain.getCurrentAuditTypeCodeData();
-        if(currentAuditTypeCode && $('#auditType').val()){
+        if(currentAuditTypeCode){
             let params ={
                 auditTypeCode: currentAuditTypeCode.auditTypeCode,
                 rStatus: "A",
@@ -52,7 +52,7 @@ class AmAuditTypeToCommonCritController extends AuditTypeToCommonRelationControl
             }
             this.amAuditTypeToCommonCritService.getAuditTypeToCommonCriteriaList(params).then(data =>{
                 if(data.message){
-                    this.auditTypeToCommonCritListWarningModal = data.message
+                    this.warningMessage = data.message
                     const modalElem = angular.element('#auditTypeToCommonCritListWarningModal');
                     modalElem.modal('show');
                 }
@@ -66,8 +66,9 @@ class AmAuditTypeToCommonCritController extends AuditTypeToCommonRelationControl
 
 
     getAuditTypeToCommonCritGridConfig(){
+        const self = this;
         let gridConfig = new GridController().getGridDefaultConfig();
-        gridConfig['columns'] = this.amAuditTypeToCommonCritService.getAuditTypeToCommonCritListGridColumns();
+        gridConfig['columns'] = this.amAuditTypeToCommonCritService.getAuditTypeToCommonCritListGridColumns(this.vari[0]);
         gridConfig['paging'] = {
             pageSize: 10
         }
@@ -75,14 +76,6 @@ class AmAuditTypeToCommonCritController extends AuditTypeToCommonRelationControl
 
         gridConfig['bindingOptions'] =  {
             dataSource: 'vm.results',
-            // 'editing.allowUpdating': 'vm.gridcanupdate',  
-            // 'editing.allowAdding': false, 
-        }
-        gridConfig.editing = {
-            mode: "row",
-            allowUpdating: !this.isScreenReadOnly,
-            allowAdding: false,
-            allowDeleting: false
         }
         let superOnContentReady = gridConfig['onContentReady'];
         gridConfig['onContentReady'] = (e) => {   
@@ -109,6 +102,28 @@ class AmAuditTypeToCommonCritController extends AuditTypeToCommonRelationControl
                 return;
             e.rowElement.addClass('myRow').data('keyValue', e.key);
         }
+
+        let superCustomizeColumns = gridConfig.customizeColumns;
+        gridConfig.customizeColumns = (columns, refreshColumnOnly) => {
+            superCustomizeColumns(columns);
+            if(refreshColumnOnly){
+                return;
+            } 
+            $.each(columns, function (index, col) {
+                if (col.dataField === 'critCode') {
+                    col.cellTemplate = (container, options) => {
+                        if (options.data.critCode) {
+                            container.append(`${options.data.critCode} `);
+                        } else {
+                            container.append(`${""} `);
+                        }
+                        if (options.data.businessUnit == self.userData.businessUnit) {
+                            container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right" ng-click="vm.openCommonCritGridFindForm(${options.rowIndex})"></i>`)(self.scope));
+                        }
+                    };
+                }
+            });
+        };
         return gridConfig;   
     }
 
@@ -156,33 +171,12 @@ class AmAuditTypeToCommonCritController extends AuditTypeToCommonRelationControl
         });
     }
 
-    findCommonCrit(){
-        let params = {
-            commonCritCode: this.commonCritCode.toUpperCase(),
-            description: this.commonCritDescription,
-            businessUnit: this.userData.businessUnit,
-            parentBusinessUnit: this.userData.masterBusinessUnit,
-            allowQueryLbuCodeMaint: this.userData.consolidatedSecurityGroup.allowQueryLbuCodeMaint
-        }
-        this.amAuditTypeToCommonCritService.findCommonCritForAudit(params).then(data =>{
-            if(data.message){
-                this.auditTypeToCommonCritListWarningModal = data.message
-                angular.element('#auditTypeToCommonCritListWarningModal').modal('show');
-            }
-            else{
-                this.commonCritListGridData = data.auditCommonCriteriaList
-                angular.element('#amatcomcritresult').trigger('click');
-            }
-        })
-    }
-
     openCommonCritQueryModal(){
-        if(this.domain.getCurrentAuditTypeCodeData().auditTypeCode){
-            angular.element('#commonCriteriaQueryModal3').modal('show');
-            this.commonCritListGridData = []
-            this.clearFields();
-            angular.element('#amatcomcritquery').trigger('click');
-        }
+        this.gridDataCopyBeforeInserting = angular.copy(this.amAuditTypeToCommonCritListGridData);
+
+        this.multiSelectCommonCritFindForm = true;
+        angular.element('#commonCriteriaQuery').modal('show');
+        openCommonCriteriaFindForm(this, 'AM', true);
     }
 
     clearFields(){
@@ -194,104 +188,54 @@ class AmAuditTypeToCommonCritController extends AuditTypeToCommonRelationControl
         this.clearFields();
     }
 
-    getCommonCritGridConfig(){
-        let gridConfig = new GridController().getGridDefaultConfig();
-        gridConfig['columns'] = this.amAuditTypeToCommonCritService.getCommonCritListGridColumns();
-        gridConfig['paging'] = {
-            pageSize: 10
-        }
-        gridConfig['selection'] = {
-            mode: "multiple"
-        }
-        gridConfig['height'] = 300
-        gridConfig['bindingOptions'] =  {
-            dataSource: 'vm.results',
-        }
-        let superOnContentReady = gridConfig['onContentReady'];
-        gridConfig['onContentReady'] = (e) => {   
-            superOnContentReady(e);  
-            $log.info('onContentReady', e);
-            let dataGrid = getGridInstance(this.commonCritListGridContainer);
-            let keys = dataGrid.getSelectedRowKeys();
-            if (keys.length == 0) {
-                e.component.selectRowsByIndexes(0);
-            }
-        }
-        gridConfig['onSelectionChanged'] = (e) => {    
-            $log.info('onSelectionChanged', e);
-        }
-        gridConfig['onRowClick'] = (e) => {
-            $log.info('onRowClick', e);
-        }
-        return gridConfig;   
+    openCommonCritGridFindForm(index) {
+        let dataGrid = getGridInstance(this.amAuditTypeToCommonCritListGridContainer);
+        this.locationGridKey = dataGrid.getKeyByRowIndex(index);
+        this.gridDataCopyBeforeInserting = angular.copy(this.amAuditTypeToCommonCritListGridData);
+        this.oldRecord = this.locationGridKey;
+
+        this.multiSelectCommonCritFindForm = false;
+        angular.element('#commonCriteriaQuery').modal('show');
+        openCommonCriteriaFindForm(this, 'AM', false);
     }
 
-    commonCritGridClickCancel(){
-        angular.element('#commonCriteriaQueryModal3').modal('hide');
-    }
-
-    commonCritGridClickOK(){
+    commonCriteriaFindFormGridClickOK (selectedCriterias) {
         let dataGrid = getGridInstance(this.commonCritListGridContainer);
-        let selectedCriterias = dataGrid.getSelectedRowsData();
-        if(selectedCriterias && selectedCriterias.length > 0){
-            let currentAuditTypeCode = this.domain.getCurrentAuditTypeCodeData();
-            let allRecords = []
-            let params ={
-                auditTypeCode: currentAuditTypeCode.auditTypeCode,
-                businessUnit: this.userData.businessUnit,
-                parentBusinessUnit: this.userData.masterBusinessUnit,
-                allowQueryLbuCodeMaint: this.userData.consolidatedSecurityGroup.allowQueryLbuCodeMaint,
-                activatedCriterias: false,
-                getAllRecords: true
-            }
-            this.amAuditTypeToCommonCritService.getAuditTypeToCommonCriteriaList(params).then(data =>{
-                if(data.message){
-                    this.auditTypeToCommonCritListWarningModal = data.message
-                    angular.element('#auditTypeToCommonCritListWarningModal').modal('show');
-                }
-                else{
-                    if(data.auditTypeToCommonCritList){
-                        for(let i = 0;i<data.auditTypeToCommonCritList.length;i++){
-                            allRecords.push(data.auditTypeToCommonCritList[i].critCode);
-                        }
+        angular.element('#commonCriteriaQuery').modal('hide');
 
-                        dataGrid = getGridInstance(this.commonCritListGridContainer);
-                        selectedCriterias = dataGrid.getSelectedRowsData();
-                        let isCritExist = false;
-                        let duplicateCritCode = ""
-                        for(let i=0;i<selectedCriterias.length ; i++){
-                            if(allRecords.includes(selectedCriterias[i].critCode)){
-                                duplicateCritCode = selectedCriterias[i].critCode
-                                isCritExist = true;
-                                break
-                            }
-                        }
-                        angular.element('#commonCriteriaQueryModal3').modal('hide');
-                        if(isCritExist == true){
-                            this.auditTypeToCommonCritListWarningModal = "Common Criteria Code " + duplicateCritCode +" already exists in the Audit Type to Common Criteria Relation. Please select again."
-                            angular.element('#auditTypeToCommonCritListWarningModal').modal('show');
-                        }
-                        else{
-                            for(let i=0;i<selectedCriterias.length ; i++){
-                                let criteriaObj ={
-                                    critCode: selectedCriterias[i].critCode,
-                                    critDesc: selectedCriterias[i].critDesc,
-                                    critCodeOrder: selectedCriterias[i].critCodeOrder,
-                                    origBusinessUnit: selectedCriterias[i].businessUnit,
-                                    businessUnit: this.userData.businessUnit,
-                                    auditTypeCode: this.domain.getCurrentAuditTypeCodeData().auditTypeCode,
-                                    rStatus: "A"
-                                }
-                                this.amAuditTypeToCommonCritListGridData.push(criteriaObj)
-                            }
+        if (selectedCriterias && selectedCriterias.length) {
+            const currentCritCodes = this.amAuditTypeToCommonCritListGridData.map(crit => crit.critCode);
+            const hasDuplicate = selectedCriterias.some(crit => currentCritCodes.includes(crit.critCode));
 
-                            this.saveAuditTypeToCommonCritData();
-                            this.commonCritListGridData = []
-                            this.clearFields()
-                        }
+            if (hasDuplicate) {
+                this.warningMessage = DUPLICATE_CRITERIA_EXISTS;
+                angular.element('#auditTypeToCommonCritListWarningModal').modal('show');
+            } else if(!this.multiSelectCommonCritFindForm) {
+                this.locationGridKey.critCode = selectedCriterias[0].critCode;
+                this.locationGridKey.critDesc = selectedCriterias[0].critDesc;
+                this.locationGridKey.critCodeOrder = selectedCriterias[0].critCodeOrder;
+                this.locationGridKey.businessUnit = selectedCriterias[0].businessUnit;
+                this.locationGridKey.origBusinessUnit = selectedCriterias[0].businessUnit;
+                this.locationGridKey.rStatus = 'A';
+                this.locationGridKey.auditTypeCode = this.domain.getCurrentAuditTypeCodeData().auditTypeCode;
+                this.relationDataEdited = true;
+                this.relationNewRecord = true;
+            } else {
+                for(let i=0;i<selectedCriterias.length ; i++){
+                    let criteriaObj ={
+                        critCode: selectedCriterias[i].critCode,
+                        critDesc: selectedCriterias[i].critDesc,
+                        critCodeOrder: selectedCriterias[i].critCodeOrder,
+                        origBusinessUnit: selectedCriterias[i].businessUnit,
+                        businessUnit: this.userData.businessUnit,
+                        auditTypeCode: this.domain.getCurrentAuditTypeCodeData().auditTypeCode,
+                        rStatus: "A"
                     }
+                    this.amAuditTypeToCommonCritListGridData.push(criteriaObj)
                 }
-            })
+
+                this.saveAuditTypeToCommonCritData();
+            }
         }
     }
 
@@ -308,7 +252,7 @@ class AmAuditTypeToCommonCritController extends AuditTypeToCommonRelationControl
             }
             this.amAuditTypeToCommonCritService.saveAuditTypeToCommonCritData(params).then(data =>{
                 if(data.message){
-                    this.auditTypeToCommonCritListWarningModal = data.message
+                    this.warningMessage = data.message
                     angular.element('#auditTypeToCommonCritListWarningModal').modal('show');
                 }
                 else{
@@ -347,7 +291,7 @@ class AmAuditTypeToCommonCritController extends AuditTypeToCommonRelationControl
             }
             this.amAuditTypeToCommonCritService.saveAuditTypeToCommonCritData(params).then(data =>{
                 if(data.message){
-                    this.auditTypeToCommonCritListWarningModal = data.message
+                    this.warningMessage = data.message
                     angular.element('#auditTypeToCommonCritListWarningModal').modal('show');
                 }
                 else{
@@ -372,7 +316,7 @@ class AmAuditTypeToCommonCritController extends AuditTypeToCommonRelationControl
             }
             this.amAuditTypeToCommonCritService.saveAuditTypeToCommonCritData(params).then(data =>{
                 if(data.message){
-                    this.auditTypeToCommonCritListWarningModal = data.message
+                    this.warningMessage = data.message
                     angular.element('#auditTypeToCommonCritListWarningModal').modal('show');
                 }
                 else{

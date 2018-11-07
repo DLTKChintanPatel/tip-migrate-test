@@ -1,4 +1,4 @@
-// LINT_TAG 40A9784FB70026C528959016A1AFE57983301EA1628A7213765D2C9FB0DD22BE
+// LINT_TAG A5BAC30F90B57EF68DACD16BA9019D1F9F14D1C5744DDC2DC6A28F803E7AA681
 'use strict';
 import $log from 'hlog';
 
@@ -8,22 +8,22 @@ class AmAuditTypeListService
         this.dataService = dataService;
     }
 
-    getAuditTypeListGridColumns() {
+    getAuditTypeListGridColumns(lang) {
         let columns = [
             {
                 alignment: 'center',
                 dataField: 'auditTypeCode',
-                caption: 'Audit Type'
+                caption: lang.AUDIT_TYPE
             }, 
             {
                 alignment: 'center',
                 dataField: 'typeDesc',
-                caption: 'Description'
+                caption: lang.DESCRIPTION
             }, 
             {
                 alignment: 'center',
                 dataField: 'businessUnit',
-                caption: 'Business Unit'
+                caption: lang.BUSINESS_UNIT
             }
         ];
         return columns;

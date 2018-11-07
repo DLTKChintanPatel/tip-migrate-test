@@ -1,9 +1,7 @@
-// LINT_TAG 50C5F98B35329E88613B63744E049610AFC7F9B9EF0ACA2B930D2E7D8A4BD83D
+// LINT_TAG C9682FED158E1E3D5DDB677B9AAB2B065CBBC70CD2FADF10024D915CBC2E8E34
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
-import GridController from '../../grid/grid.controller';
-import { getGridInstance, getToolBarConfig, initGridStateStoring, gridDoubleClick } from '../../grid/grid.controller';
 
 //insert code here
 class AuditTypeToCommonRelation extends ComponentController {
@@ -24,36 +22,36 @@ class AuditTypeToCommonRelation extends ComponentController {
     }
 
     setRecord ( record, scope ) {
-        this.domain.currentSelectedAuditTypeRecord = record;
+        this.domain.setCurrentAuditTypeCodeData(record);
         this.relationScope.$broadcast( 'AUDIT_TYPE_RECORD_CHANGED' );
     }
 
     // Navigation
     prevRecord () {
-        if ( this.domain.currentAuditTypeToCommonGridResults && this.domain.currentAuditTypeToCommonGridResults.length > 1 && this.domain.currentRecordIndex > 0 ) {
+        if ( this.domain.auditTypeList && this.domain.auditTypeList.length && this.domain.currentRecordIndex > 0 ) {
             this.domain.currentRecordIndex--;
-            this.setRecord( this.domain.currentAuditTypeToCommonGridResults[this.domain.currentRecordIndex], this.Scope );
+            this.setRecord( this.domain.auditTypeList[this.domain.currentRecordIndex], this.Scope );
         }
     }
 
     nextRecord () {
-        if ( this.domain.currentAuditTypeToCommonGridResults && this.domain.currentAuditTypeToCommonGridResults.length > 1 && this.domain.currentRecordIndex < this.domain.currentAuditTypeToCommonGridResults.length - 1 ) {
+        if ( this.domain.auditTypeList && this.domain.auditTypeList.length && this.domain.currentRecordIndex < this.domain.auditTypeList.length - 1 ) {
             this.domain.currentRecordIndex++;
-            this.setRecord( this.domain.currentAuditTypeToCommonGridResults[this.domain.currentRecordIndex], this.Scope );
+            this.setRecord( this.domain.auditTypeList[this.domain.currentRecordIndex], this.Scope );
         }
     }
 
     firstRecord () {
-        if ( this.domain.currentAuditTypeToCommonGridResults && this.domain.currentAuditTypeToCommonGridResults.length > 1 ) {
+        if ( this.domain.auditTypeList && this.domain.auditTypeList.length ) {
             this.domain.currentRecordIndex = 0;
-            this.setRecord( this.domain.currentAuditTypeToCommonGridResults[this.domain.currentRecordIndex], this.Scope );
+            this.setRecord( this.domain.auditTypeList[this.domain.currentRecordIndex], this.Scope );
         }
     }
 
     lastRecord () {
-        if ( this.domain.currentAuditTypeToCommonGridResults && this.domain.currentAuditTypeToCommonGridResults.length > 1 ) {
-            this.domain.currentRecordIndex = this.domain.currentAuditTypeToCommonGridResults.length - 1;
-            this.setRecord( this.domain.currentAuditTypeToCommonGridResults[this.domain.currentRecordIndex], this.Scope );
+        if ( this.domain.auditTypeList && this.domain.auditTypeList.length ) {
+            this.domain.currentRecordIndex = this.domain.auditTypeList.length - 1;
+            this.setRecord( this.domain.auditTypeList[this.domain.currentRecordIndex], this.Scope );
         }
     }
 }

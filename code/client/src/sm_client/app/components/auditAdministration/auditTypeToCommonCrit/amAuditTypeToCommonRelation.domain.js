@@ -1,4 +1,4 @@
-// LINT_TAG DED1BC97B9E6A607B04E07ECE627AAB78E569DC096431D98AEF753646E185DC2
+// LINT_TAG FFD4AF1EAB6A6F8A8AE6C90C8A591437846A3C62080789E0CDA982E8A00B1C48
 'use strict';
 import $log from 'hlog';
 
@@ -31,6 +31,7 @@ class AuditTypeToCommonRelationDomain {
     }
 
     setCurrentAuditTypeCodeData(data){
+        this.currentRecordIndex = this.auditTypeListForUI.findIndex(audit => audit.auditTypeCode === data.auditTypeCode);
         this.currentAuditTypeData = data
     }
 
@@ -43,14 +44,6 @@ class AuditTypeToCommonRelationDomain {
     }
 
     clearAuditTypeToCommCritDomain(){
-        this.auditTypeList = []
-        this.currentAuditTypeData ={};
-        this.currentAuditTypeRecordIndex = 0
-        this.auditTypeListForUI =[]
-        this.auditTypeGridState = {}
-    }
-
-    cleanDomainForAuditTypeToCommonCrit(){
         this.auditTypeList = []
         this.currentAuditTypeData ={};
         this.currentAuditTypeRecordIndex = 0
