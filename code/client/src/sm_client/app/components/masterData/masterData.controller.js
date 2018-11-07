@@ -1,3 +1,4 @@
+// LINT_TAG B805A3B1FB60B747DE6421AC15A06E75C0D8350AADC5DEA6EDB554324681CEA7
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -24,6 +25,50 @@ class MasterDataController extends ComponentController {
 
     workOrderScreen () {
         this.$state.go("app.masterdata.mdworkorder.woquery");
+    }
+
+    convertDates( elem ) {
+        if ( elem.adddate ) {
+            elem.adddate = new Date(elem.adddate);
+        }
+        if ( elem.jobdate ) {
+            elem.jobdate = new Date(elem.jobdate);
+        }
+        if ( elem.schCompleteDate ) {
+            elem.schCompleteDate = new Date(elem.schCompleteDate);
+        }
+        if ( elem.configEffDate ) {
+            elem.configEffDate = new Date(elem.configEffDate);
+        }
+        if ( elem.dateModifiedRouting ) {
+            elem.dateModifiedRouting = new Date(elem.dateModifiedRouting);
+        }
+        if ( elem.hostLastImportDate ) {
+            elem.hostLastImportDate = new Date(elem.hostLastImportDate);
+        }
+    }
+
+    convertDatesForServer( elem ) {
+        let newElem = angular.copy(elem);
+        if ( newElem.adddate ) {
+            newElem.adddate = this.dateToFrmtDate(newElem.adddate);
+        }
+        if ( newElem.jobdate ) {
+            newElem.jobdate = this.dateToFrmtDate(newElem.jobdate);
+        }
+        if ( newElem.schCompleteDate ) {
+            newElem.schCompleteDate = this.dateToFrmtDate(newElem.schCompleteDate);
+        }
+        if ( newElem.configEffDate ) {
+            newElem.configEffDate = this.dateToFrmtDate(newElem.configEffDate);
+        }
+        if ( newElem.dateModifiedRouting ) {
+            newElem.dateModifiedRouting = this.dateToFrmtDate(newElem.dateModifiedRouting);
+        }
+        if ( newElem.hostLastImportDate ) {
+            newElem.hostLastImportDate = this.dateToFrmtDate(newElem.hostLastImportDate);
+        }
+        return newElem;
     }
 }
 

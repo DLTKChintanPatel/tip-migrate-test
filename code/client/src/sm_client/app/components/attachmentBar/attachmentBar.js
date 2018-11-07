@@ -1,4 +1,4 @@
-// LINT_TAG D3F57574489BAABB228C79EB6DC6A2DF0DF968905C6DD19B7BD21194E89FB741
+// LINT_TAG 854D13287E85C57497033D60AB2181C855B0BBE1B622A587C46F15289ED61F27
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -255,10 +255,15 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $scope, $http, $
             let fileExtention = filenameSplit[filenameSplit.length -1];
             if(thisScope.settings.allowedFileTypes.indexOf(fileExtention) == -1){
                 modalSettings = getDefaultModalSettings();
-            
-                modalSettings.modalHeader = "Error:";
-                modalSettings.modalMessage = "Selected file type is not allowed to Upload. Please select allowed file types.";
-                
+
+                if(thisScope.settings.invalidFileMessage){
+                    modalSettings.modalHeader = "Error:";
+                    modalSettings.modalMessage = thisScope.settings.invalidFileMessage;
+                }
+                else{
+                    modalSettings.modalHeader = "Error:";
+                    modalSettings.modalMessage = "Selected file type is not allowed to Upload. Please select allowed file types.";
+                }
                 showModal(modalSettings);
                 
                 fileRef = null;                       
@@ -459,6 +464,24 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $scope, $http, $
         hiddenField.setAttribute( "type", "hidden" );
         hiddenField.setAttribute( "name", "businessUnit" );
         hiddenField.setAttribute( "value", aFile.businessUnit );
+        form.appendChild( hiddenField );
+
+        hiddenField = document.createElement( "input" );
+        hiddenField.setAttribute( "type", "hidden" );
+        hiddenField.setAttribute( "name", "dmsn" );
+        hiddenField.setAttribute( "value", aFile.dmsn );
+        form.appendChild( hiddenField );
+
+        hiddenField = document.createElement( "input" );
+        hiddenField.setAttribute( "type", "hidden" );
+        hiddenField.setAttribute( "name", "docRev" );
+        hiddenField.setAttribute( "value", aFile.docRev );
+        form.appendChild( hiddenField );
+
+        hiddenField = document.createElement( "input" );
+        hiddenField.setAttribute( "type", "hidden" );
+        hiddenField.setAttribute( "name", "dmsnBusinessUnit" );
+        hiddenField.setAttribute( "value", aFile.dmsnBusinessUnit );
         form.appendChild( hiddenField );
 
         document.body.appendChild( form );

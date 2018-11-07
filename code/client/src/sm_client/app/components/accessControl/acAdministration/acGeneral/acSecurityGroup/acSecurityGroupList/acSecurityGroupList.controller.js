@@ -1,4 +1,4 @@
-// LINT_TAG E88ABF08815CA4A4A98CAC519EA1B50D0FE1E075ABF46DF62653E4723693F427
+// LINT_TAG 1028D2C452FB8D1C54E6AD46F956B1D10C053C7D590606FE936DFE0BCD15175
 'use strict';
 import $log from 'hlog';
 import acSecurityGroupController from '../acSecurityGroup.controller';
@@ -55,6 +55,8 @@ class acSecurityGroupListController extends acSecurityGroupController {
                     if(rowData){
                         this.domain.currentRecordIndex = 0;
                         this.domain.currentSelectedRecord = rowData;
+                        this.domain.orignalSelectedData = angular.copy(this.domain.currentSelectedRecord);
+
                     }
                 } else if ( lastSelectedRow ) {
                     this.changeSelectedRow();
@@ -90,6 +92,7 @@ class acSecurityGroupListController extends acSecurityGroupController {
             } else {
                 this.domain.currentSelectedRecord = e.data
                 this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
+                this.domain.orignalSelectedData = angular.copy(this.domain.currentSelectedRecord);
             }
         }
         gridConfig.stateStoring = initGridStateStoring(self, self.gridSecurityGroupListContainer, self.gridSecurityGroupGenericName);

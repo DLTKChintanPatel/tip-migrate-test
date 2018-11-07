@@ -1,4 +1,4 @@
-// LINT_TAG 551C2A129FA43DC9117D89E769A729E9ED8EF9A856D4443D7B9567B98573DB5B
+// LINT_TAG 8DAF23F1E15876DCC9D3AEFEB01D57FD6EE576561CCEDF0BFA3685D2F15A1D52
 'use strict';
 import $log from 'hlog';
 import LoginIdController from '../loginId.controller';
@@ -121,7 +121,7 @@ class loginIdProjectAccessController extends LoginIdController {
                             $log.info('My filtered datasource', items);
                             self.domain.loginIdSupplierAccessGridData = items;
                             if (!self.domain.firstLoad) {
-                                this.currentSelectedProjectAccessRecord = this.loginIdProjectAccessGridData[0];
+                                self.currentSelectedProjectAccessRecord = self.loginIdProjectAccessGridData[0];
                                 self.changeSelectedRow();
                             }
                             else {
@@ -166,13 +166,13 @@ class loginIdProjectAccessController extends LoginIdController {
                     } else {
                         if (data.projectAccessLoginIdList && data.projectAccessLoginIdList.length) {
                             this.loginIdProjectAccessGridData = data.projectAccessLoginIdList;
-                            const uniqueRStatusList = Array.from(new Set(data.projectAccessLoginIdList.map(item => item.rStatus)));
-                            this.allowOrDeny = uniqueRStatusList.length === 1
-                                ? uniqueRStatusList[0]
-                                : undefined;
+                            // const uniqueRStatusList = Array.from(new Set(data.projectAccessLoginIdList.map(item => item.rStatus)));
+                            // this.allowOrDeny = uniqueRStatusList.length === 1
+                            //     ? uniqueRStatusList[0]
+                            //     : undefined;
                         } else {
                             this.loginIdProjectAccessGridData = [];
-                            this.allowOrDeny = 'I';
+                            // this.allowOrDeny = 'I';
                         }
                     }
                 });
@@ -244,7 +244,7 @@ class loginIdProjectAccessController extends LoginIdController {
                     dateModified: result.data.currentDate,
                     priorityRating: data.priorityRating,
                     new: true,
-                    rStatus: this.allowOrDeny,
+                    rStatus: this.domain.currentBusinessUnitDetail.projectAccess == "D"? "I" :"A",
                     loginId: this.domain.currentSelectedLoginIdRecord.loginid,
                     businessUnit: this.domain.currentSelectedLoginIdRecord.businessUnit
                 };
@@ -255,11 +255,11 @@ class loginIdProjectAccessController extends LoginIdController {
                     this.domain.newProjectAccessList = [newProjectAccess];
                 }
 
-                if (!this.loginIdProjectAccessGridData.length) {
-                    this.allowOrDeny = newProjectAccess.rStatus;
-                } else if (this.allowOrDeny !== newProjectAccess.rStatus) {
-                    this.allowOrDeny = undefined;
-                }
+                // if (!this.loginIdProjectAccessGridData.length) {
+                //     this.allowOrDeny = newProjectAccess.rStatus;
+                // } else if (this.allowOrDeny !== newProjectAccess.rStatus) {
+                //     this.allowOrDeny = undefined;
+                // }
 
                 this.loginIdProjectAccessGridData.push(newProjectAccess);
 
@@ -368,22 +368,24 @@ class loginIdProjectAccessController extends LoginIdController {
             projectAccessPromises.push(projectAccessDeletePromise);
         }
 
-        if (this.allowOrDeny) {
-            const allProjectsForUpdate = this.loginIdProjectAccessGridData
-                .filter(row => row.rStatus !== this.allowOrDeny)
-                .map(row => row.project);
+        // let accessType = this.domain.currentBusinessUnitDetail.projectAccess == "D"? "I" :"A";
 
-            const uniqueProjectsForUpdate = [...new Set(allProjectsForUpdate)];
-            const allowOrDenyProjectPromise = this.loginIdProjectAccessService.allowOrDenyProjects({
-                projects: uniqueProjectsForUpdate,
-                allowOrDeny: this.allowOrDeny
-            });
-            projectAccessPromises.push(allowOrDenyProjectPromise);
-        }
+        // if (this.domain.currentBusinessUnitDetail.projectAccess) {
+        //     const allProjectsForUpdate = this.loginIdProjectAccessGridData
+        //         .filter(row => row.rStatus !== accessType)
+        //         .map(row => row.project);
+
+        //     const uniqueProjectsForUpdate = [...new Set(allProjectsForUpdate)];
+        //     const allowOrDenyProjectPromise = this.loginIdProjectAccessService.allowOrDenyProjects({
+        //         projects: uniqueProjectsForUpdate,
+        //         allowOrDeny: accessType
+        //     });
+        //     projectAccessPromises.push(allowOrDenyProjectPromise);
+        // }
 
         this.domain.newProjectAccessList = [];
         this.domain.deletedProjectAccessList = [];
-        this.allowOrDeny = undefined;
+        // this.allowOrDeny = undefined;
 
         return Promise
             .all(projectAccessPromises)
@@ -396,10 +398,15 @@ class loginIdProjectAccessController extends LoginIdController {
     cancelEditMode() {
         this.domain.newProjectAccessList = [];
         this.domain.deletedProjectAccessList = [];
-        this.allowOrDeny = undefined;
+        // this.allowOrDeny = undefined;
         this.domain.isEditMode = false;
 
         this.loadLoginIdProjectAccess();
+    }
+
+    projectAccessChanged(){
+        this.domain.currentBusinessUnitDataModified = true;
+        this.dataModified();
     }
 
 }
