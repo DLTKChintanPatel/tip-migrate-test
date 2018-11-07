@@ -1,3 +1,4 @@
+// LINT_TAG 8DA531E9C1CBB4F9EF3AAE4AF3B9C5F4746D41D22643B98EE6A5F018609333AA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -14,7 +15,6 @@ import java.nio.charset.StandardCharsets;
 import java.security.InvalidParameterException;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import static org.hibernate.annotations.common.util.impl.LoggerFactory.logger;
 import org.springframework.stereotype.Service;
 import org.zefer.pd4ml.PD4Constants;
 import org.zefer.pd4ml.PD4ML;

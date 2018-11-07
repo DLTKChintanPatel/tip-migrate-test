@@ -297,7 +297,7 @@ public class ExportLicenseService {
             
         }
         //Return if there is any invalid data
-        if(!this.validateExportLicenseRelations(businessUnitList, request.getExportLicenseRelations(), response)) {
+        if(!request.isIsReactivate() && !this.validateExportLicenseRelations(businessUnitList, request.getExportLicenseRelations(), response)) {
             return response;
         }
         AcExportLicense exportLicenseDto = request.getExportLicenseRecord();
@@ -324,7 +324,7 @@ public class ExportLicenseService {
             //Save the main export license record
             exportLicenseDAO.saveExportLicense(exportLicense, session);
             //Save the relation
-            if(!request.isIsDeleting()) {
+            if(!request.isIsDeleting() && !request.isIsReactivate()) {
                 List<AcExportLicenseDetail> oldRelations = exportLicenseDAO.getExportLicenseRelation(request.getExportLicenseRecord().getElsn(), request.getExportLicenseRecord().getBusinessUnit());
                 Map<Long, AcExportLicenseDetail> oldRelationsMap = oldRelations.stream().collect(Collectors.toMap(AcExportLicenseDetail::getDetailElsn, Function.identity()));
                 List<AcExportLicenseDetailDTO> relationRecords = request.getExportLicenseRelations();

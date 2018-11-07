@@ -1,4 +1,4 @@
-// LINT_TAG 653E30901B2545D63DACC62989342BD336F10F11F6CEA3DED04585D0E784FC2
+// LINT_TAG EF35F628A650A3FEF0D06336C879334D1FFA17A592B02C770E30C9FF7E1DB8D
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcIdSupplierRel;
@@ -19,7 +19,6 @@ import com.tiptech.tipqadatamodel.domain.AcIdSecgrpRel;
 import com.tiptech.tipqadatamodel.domain.AcIdSecgrpRelAudit;
 import com.tiptech.tipqadatamodel.domain.AcIdsBumAuditExt;
 import com.tiptech.tipqadatamodel.domain.AcIdsBumExt;
-import com.tiptech.tipqadatamodel.domain.GContract;
 import com.tiptech.tipqadatamodel.domain.GProjectIdRel;
 import com.tiptech.tipqadatamodel.domain.GProjectIdRelAudit;
 import com.tiptech.tipqadatamodel.dto.LoginIdDTO;
@@ -66,6 +65,7 @@ public class AccessControlDAO extends BaseDAO {
 
     @Autowired
     private DateUtils dateUtils;
+    
 
     private final class IS_DEFAULT {
         public static final String TRUE = "T";
@@ -797,6 +797,10 @@ public class AccessControlDAO extends BaseDAO {
             PropertyHelper.copyProperties(acIds, acIdsAudit, PropertyHelper.getNullPropertyNames(acIds));
             acIdsAudit.setAcIdsAuditPk(0);
             session.save(acIdsAudit);
+            
+            if(acIds.getRStatus().equals("I")){
+                this.deleteLoginIdApprGrpRelatedInfo(session, acIds.getLoginid());
+            }
 
             transaction.commit();
             session.close();
@@ -812,6 +816,14 @@ public class AccessControlDAO extends BaseDAO {
         }
 
         return isSuccess;
+    }
+    
+    private void deleteLoginIdApprGrpRelatedInfo(Session session, String loginId){
+        StringBuilder sql = new StringBuilder();
+        sql.append(" DELETE FROM G_APPR_GROUPS_TO_LOGIN_REL WHERE LOGINID = :loginId");
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameter("loginId", loginId);
+        query.executeUpdate();
     }
 
     public void saveLoginIdWithSecurityGroups(AcIds acIds, List<AcIdSecgrpRel> securityGroups) throws Exception {
@@ -1008,9 +1020,9 @@ public class AccessControlDAO extends BaseDAO {
 
     public List<AcIdCountryCodeRelAuditDTO> getAcIdCountryCodeRelAuditByLoginId(String loginid) {
         StringBuilder sql = new StringBuilder(2048);
-        sql.append("SELECT AC_ID_COUNTRY_CODE_REL_AUDIT.*, G_COUNTRY_CODE.COUNTRY_NAME FROM AC_ID_COUNTRY_CODE_REL_AUDIT, G_COUNTRY_CODE")
-                .append(" WHERE (AC_ID_COUNTRY_CODE_REL_AUDIT.COUNTRY_CODE = G_COUNTRY_CODE.COUNTRY_CODE(+))")
-                .append(" AND (AC_ID_COUNTRY_CODE_REL_AUDIT.LOGINID = :loginid)")
+        sql.append("SELECT AC_ID_COUNTRY_CODE_REL_AUDIT.*, G_COUNTRY_CODE.COUNTRY_NAME FROM AC_ID_COUNTRY_CODE_REL_AUDIT LEFT JOIN G_COUNTRY_CODE")
+                .append(" ON (AC_ID_COUNTRY_CODE_REL_AUDIT.COUNTRY_CODE = G_COUNTRY_CODE.COUNTRY_CODE)")
+                .append(" WHERE (AC_ID_COUNTRY_CODE_REL_AUDIT.LOGINID = :loginid)")
                 .append(" ORDER BY AC_ID_COUNTRY_CODE_REL_AUDIT.DATE_MODIFIED, AC_ID_COUNTRY_CODE_REL_AUDIT.COUNTRY_CODE");
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
@@ -1281,39 +1293,39 @@ public class AccessControlDAO extends BaseDAO {
         }
     }
 
-    public void allowOrDenyProjects(List<String> projects, String allowOrDeny) throws Exception {
-        List<GContract> gContractList = getContractsForAllowOrDeny(projects, allowOrDeny);
+//    public void allowOrDenyProjects(List<String> projects, String allowOrDeny, List<String> businessUnitList) throws Exception {
+//        List<GContract> gContractList = getContractsForAllowOrDeny(projects, allowOrDeny, businessUnitList);
+//
+//        Transaction tx = null;
+//        Session session = sessionFactory.openSession();
+//        try {
+//            tx = session.beginTransaction();
+//            tx.setTimeout(1000);
+//            for (GContract gContract: gContractList) {
+//                gContract.setRStatus(allowOrDeny);
+//                session.saveOrUpdate(gContract);
+//            }
+//            tx.commit();
+//            session.close();
+//        } catch (IllegalArgumentException e) {
+//            tx.rollback();
+//            session.close();
+//            Exception exception = new Exception(e);
+//            throw exception;
+//        } finally {
+//            session.close();
+//        }
+//
+//    }
 
-        Transaction tx = null;
-        Session session = sessionFactory.openSession();
-        try {
-            tx = session.beginTransaction();
-            tx.setTimeout(1000);
-            for (GContract gContract: gContractList) {
-                gContract.setRStatus(allowOrDeny);
-                session.saveOrUpdate(gContract);
-            }
-            tx.commit();
-            session.close();
-        } catch (IllegalArgumentException e) {
-            tx.rollback();
-            session.close();
-            Exception exception = new Exception(e);
-            throw exception;
-        } finally {
-            session.close();
-        }
-
-    }
-
-    private List<GContract> getContractsForAllowOrDeny(List<String> projects, String allowOrDeny) throws Exception {
-        Criteria criteria = sessionFactory.getCurrentSession().createCriteria(GContract.class);
-        criteria
-                .add(Restrictions.in("project", projects))
-                .add(Restrictions.ne("RStatus", allowOrDeny));
-
-        return criteria.list();
-    }
+//    private List<GContract> getContractsForAllowOrDeny(List<String> projects, String allowOrDeny, List<String> businessUnitList) throws Exception {
+//        Criteria criteria = sessionFactory.getCurrentSession().createCriteria(GContract.class);
+//        criteria.add(Restrictions.in("project", projects));
+//        criteria.add(Restrictions.ne("RStatus", allowOrDeny));
+//        criteria.add(Restrictions.in("businessUnit", businessUnitList));
+//
+//        return criteria.list();
+//    }
 
     public TmWorkShift saveOrUpdateWorkShiftRecord(TmWorkShift record, boolean isNew) throws Exception{
         Transaction tx = null;

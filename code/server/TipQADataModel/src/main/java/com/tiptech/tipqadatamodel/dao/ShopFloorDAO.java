@@ -1,4 +1,4 @@
-// LINT_TAG 7B0D379A2127A78F8F8705D59A408CCBDE3D8D8B299E0725FBB62F16FC163C72
+// LINT_TAG 4F1538F2FCCFFDF9CEA122E86B7134131851FD37565FF1DBA68DE4F9F40CF39A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -30,6 +30,10 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.stream.Collectors;
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Predicate;
+import javax.persistence.criteria.Root;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.apache.maven.shared.utils.StringUtils;
@@ -439,10 +443,14 @@ public class ShopFloorDAO extends BaseDAO {
         SpecificInstructionQueryResponseDTO response = new SpecificInstructionQueryResponseDTO();
         
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria( SnSpecInstructions.class );
-        updateQueryCriteriaForSpecificInstQuery(cr, request, businessUnits);
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<SnSpecInstructions> criteria = builder.createQuery(SnSpecInstructions.class);
+        Root<SnSpecInstructions> root = criteria.from(SnSpecInstructions.class);
         
-        List<SnSpecInstructions> snSpecInstructionsList = cr.list();
+        List<Predicate> predicates = buildPredicatesForSpecInstQuery(builder, root, request, businessUnits);
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        List<SnSpecInstructions> snSpecInstructionsList = session.createQuery(criteria).getResultList();
+        
         List<SnSpecInstructions> specificInstructions = null;
         if ( request.getIncludeAllRevision() == false ) {
             specificInstructions = new ArrayList<SnSpecInstructions>();
@@ -475,43 +483,6 @@ public class ShopFloorDAO extends BaseDAO {
         }
         response.setSpecificInstructionList( specificInstructions );
         return response;
-    }
-    
-    private void updateQueryCriteriaForSpecificInstQuery(Criteria cr, SFEInstructionDataRequestDTO req, List<String> businessUnits) {
-        
-        if ( !isNullorEmpty( req.getOperationCode() ) ) {
-            cr.add( Restrictions.eq( "operationCode", req.getOperationCode() ) );
-        }
-
-        if ( !isNullorEmpty( req.getPartNumber() ) ) {
-            cr.add( Restrictions.eq( "partNumber", req.getPartNumber() ) );
-        }
-
-        if ( !isNullorEmpty( req.getPartRevision() ) ) {
-            cr.add( Restrictions.eq( "partRevision", req.getPartRevision() ) );
-        }
-
-        if ( !isNullorEmpty( req.getWorkOrder() ) ) {
-            cr.add( Restrictions.eq( "workOrder", req.getWorkOrder() ) );
-        }
-
-        if ( req.getStepOrder() != null && req.getStepOrder() != 0L ) {
-            cr.add( Restrictions.eq( "stepOrder", req.getStepOrder() ) );
-        }
-
-        if ( req.getSubStepOrder() != null && req.getSubStepOrder() != 0L ) {
-            cr.add( Restrictions.eq( "stepOrderSub", req.getSubStepOrder() ) );
-        }
-
-        cr.add( Restrictions.in( "businessUnit", businessUnits ) );
-
-        if ( req.getSpecInstSn() != null && req.getSpecInstSn() != 0L ) {
-            cr.add( Restrictions.eq( "specInstSn", req.getSpecInstSn() ) );
-        }
-
-        if ( req.getSpecInstRev() != null && req.getSpecInstRev() != 0L ) {
-            cr.add( Restrictions.eq( "specInstRev", req.getSpecInstRev() ) );
-        }
     }
 
     private void updateCriteriaForSpecificInstructions(Criteria cr, SFEInstructionDataRequestDTO req, List<String> businessUnits, boolean activeOnly) {
@@ -1263,6 +1234,64 @@ public class ShopFloorDAO extends BaseDAO {
         zNextId = getNext( "SN_SPEC_INSTRUCTIONS", businessUnit, "SPEC_INST_SN" );
         long specInstSn = zNextId.getNextId();
         return specInstSn;
+    }
+
+    private List<Predicate> buildPredicatesForSpecInstQuery(CriteriaBuilder builder, Root root, SFEInstructionDataRequestDTO request, List<String> businessUnits) {
+        final List<Predicate> predicates = new ArrayList<>();
+        
+        if (!isNullorEmpty(request.getOperationCode())) {
+            if (request.getOperationCode().contains("%")) {
+                predicates.add(builder.like(root.<String>get("operationCode"), request.getOperationCode()));
+            } else {
+                predicates.add(builder.equal(root.get("operationCode"), request.getOperationCode()));
+            }
+        }
+        
+        if (!isNullorEmpty(request.getPartNumber())) {
+            if (request.getPartNumber().contains("%")) {
+                predicates.add(builder.like(root.<String>get("partNumber"), request.getPartNumber()));
+            } else {
+                predicates.add(builder.equal(root.get("partNumber"), request.getPartNumber()));
+            }
+        }
+        
+        if (!isNullorEmpty(request.getPartRevision())) {
+            if (request.getPartRevision().contains("%")) {
+                predicates.add(builder.like(root.<String>get("partRevision"), request.getPartRevision()));
+            } else {
+                predicates.add(builder.equal(root.get("partRevision"), request.getPartRevision()));
+            }
+        }
+        
+        if (!isNullorEmpty(request.getWorkOrder())) {
+            if (request.getWorkOrder().contains("%")) {
+                predicates.add(builder.like(root.<String>get("workOrder"), request.getWorkOrder()));
+            } else {
+                predicates.add(builder.equal(root.get("workOrder"), request.getWorkOrder()));
+            }
+        }
+
+        if (request.getStepOrder() != null && request.getStepOrder() != 0L) {
+             predicates.add(builder.equal(root.get("stepOrder"), request.getStepOrder()));
+        }
+        
+        if (request.getSubStepOrder() != null && request.getSubStepOrder() != 0L) {
+             predicates.add(builder.equal(root.get("stepOrderSub"), request.getSubStepOrder()));
+        }
+
+        if (businessUnits != null && !businessUnits.isEmpty()) {
+            predicates.add(builder.in(root.get("businessUnit")).value(businessUnits));
+        }
+
+        if (request.getSpecInstSn() != null && request.getSpecInstSn() != 0L) {
+             predicates.add(builder.equal(root.get("specInstSn"), request.getSpecInstSn()));
+        }
+        
+        if (request.getSpecInstRev() != null && request.getSpecInstRev() != 0L) {
+             predicates.add(builder.equal(root.get("specInstRev"), request.getSpecInstRev()));
+        }
+        
+        return predicates;
     }
 
 }

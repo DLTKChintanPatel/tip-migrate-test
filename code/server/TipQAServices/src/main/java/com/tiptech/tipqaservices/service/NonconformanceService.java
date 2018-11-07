@@ -1,4 +1,4 @@
-// LINT_TAG E328CF6FFB64755C61C8E297D2EF437DE821E39F0C4048AD4AD4C6C9C0D90FEC
+// LINT_TAG E1350C753E741AB28BCD24082DE29BFBDFE6E018408E652DFB1CD701DBA718EF
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -5270,7 +5270,7 @@ public class NonconformanceService {
                 nc.setModLinkSn(0L);
                 nc.setModLinkFrom(null);
             }
-            nonconformanceDAO.updateNonconformance(nc, session);
+            nonconformanceDAO.updateNonconformance(nc);
 
             // save memo text if present
             long mtsn = memosDAO.updateMemo("NC", req.getVoidComment(), req.getBusinessUnit(), 0L);

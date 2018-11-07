@@ -14,7 +14,7 @@ import java.util.Date;
 
 public class AcExportLicenseDetailDTO extends AcExportLicenseDetail{
     
-    private String partDescription;
+    private String partDesc;
     private String partType;
     private String firstname;
     private String lastname;
@@ -37,18 +37,18 @@ public class AcExportLicenseDetailDTO extends AcExportLicenseDetail{
         this.setDateModified((Date) result[10]);
         this.setWhoModified((String) result[11]);
         this.setAcExportLicenseDetailPk(((BigDecimal) result[12]).longValue());
-        this.setPartDescription((String) result[13]);
+        this.setPartDesc((String) result[13]);
         this.setCountryName((String) result[14]);
         this.setFirstname((String) result[15]);
         this.setLastname((String) result[16]);
     }
-    
-    public String getPartDescription() {
-        return partDescription;
+
+    public String getPartDesc() {
+        return partDesc;
     }
 
-    public void setPartDescription(String partDescription) {
-        this.partDescription = partDescription;
+    public void setPartDesc(String partDesc) {
+        this.partDesc = partDesc;
     }
 
     public String getPartType() {

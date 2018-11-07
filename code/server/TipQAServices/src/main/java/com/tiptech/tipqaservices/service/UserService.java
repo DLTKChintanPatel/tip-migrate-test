@@ -1,4 +1,4 @@
-// LINT_TAG 2D4D2AAD0569D1A2369FF4841B0BD0868822183FCAA608060B88724ADEB24C9D
+// LINT_TAG 958C4B6BAE0C4492E9C9413BA91BA49DBDD8C93B4728492F95812C90D955CCA1
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -799,7 +799,7 @@ public class UserService {
         return allowDenyMap;
     }
     
-    public UserChangePasswordResponseDTO changeOtherUserPassword(OtherUserChangePasswordRequestDTO request) {
+    public UserChangePasswordResponseDTO changeOtherUserPassword(OtherUserChangePasswordRequestDTO request) throws SQLException {
         UserChangePasswordResponseDTO userChangePasswordResponseDTO = new UserChangePasswordResponseDTO();
         String strPwErrorMessage = null;
         AcIds acIds = businessUnitDAO.getAcIds(request.getLoginId());
@@ -825,7 +825,7 @@ public class UserService {
         return userChangePasswordResponseDTO;
     }
     
-    public UserChangePasswordResponseDTO changepassword(UserChangePasswordRequestDTO userLoginRequestDTO, boolean isPortal, boolean changingOtherPassword, String chgPwNextLogin) {
+    public UserChangePasswordResponseDTO changepassword(UserChangePasswordRequestDTO userLoginRequestDTO, boolean isPortal, boolean changingOtherPassword, String chgPwNextLogin) throws SQLException {
         if (isNull(userLoginRequestDTO)) {
             throw new IllegalArgumentException(DebugUtility.objToString(userLoginRequestDTO, UserChangePasswordRequestDTO.class));
         }
