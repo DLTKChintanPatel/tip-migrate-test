@@ -1,4 +1,4 @@
-// LINT_TAG 6FA143EDFBDB9D9F5B697F8079A8D9174EA38EE4683DB473B02CE19923B7CF45
+// LINT_TAG 76200A5CE3C4F7A9449D49EFD11B608C001667D3B6C6AD3D1D54C4AC4D04927B
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -1939,7 +1939,7 @@ class ncDiscrepancyController extends NonconformanceController {
             };
 
             // if ( memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0 ) {
-            if (this.ncData.nclines[lineIndex].isInvestTextRevised !== 'T') {
+            if (this.ncData.nclines[lineIndex].isInvestTextRevised !== 'T' && memoTextReqDto.mtsn && memoTextReqDto.mtsn != 0) {
                 let memoText = this.domain.getMemoText( memoTextReqDto.mtsn );
 
                 if ( memoText != null ) {

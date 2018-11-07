@@ -1,4 +1,4 @@
-// LINT_TAG 24067D6DA841D1AAD9CF64AA4C7D88EBD5BC5797F1F779CC23709EE453A78372
+// LINT_TAG DF336F92F2A7A07F5432C4E01820976741FB4B8A8BE313C0DC6017AE29535309
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -51,6 +51,7 @@ class TcDetailController extends TraceableConfigurationController {
             "ulTraceCode":      null
         };
         this.snLowerLevelEntry = {};
+        this.isOperationalizedBom = false;
         this.otherFilter = {
             "opStepSub": false
         };

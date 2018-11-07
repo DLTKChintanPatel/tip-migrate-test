@@ -1,4 +1,4 @@
-// LINT_TAG AC4BF88DB91BB4C09886C31A8F4C726984EB97EA533EEA82CA7307D9895C69AA
+// LINT_TAG F9531700BD154D03F5EB2E8978D49CD76D718D31578B28CE7273519EFFF702AD
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2709,7 +2709,18 @@ class AppController extends ComponentController {
                             {
                                 "name": lang.CODE_MAINTENANCE,
                                 "li": [
-
+                                    {
+                                        "isVisible": this.userCanViewPage('GTfrmGtCategoryCodes262'),
+                                        "name": lang.TOOL_CATEGORY,
+                                        "url": "app.dashboard",
+                                        "accessType": this.userData.menuAccessMap["GTfrmGtCategoryCodes262"] ? this.userData.menuAccessMap["GTfrmGtCategoryCodes262"].accessType : "N"
+                                    },
+                                    {
+                                        "isVisible": this.userCanViewPage('GTfrmGtFedSupplyClass262'),
+                                        "name": lang.FEDERAL_SUPPLY_CLASSIFICATION,
+                                        "url": "app.dashboard",
+                                        "accessType": this.userData.menuAccessMap["GTfrmGtFedSupplyClass262"] ? this.userData.menuAccessMap["GTfrmGtFedSupplyClass262"].accessType : "N"
+                                    },
                                 ]
                             }
                         ]
