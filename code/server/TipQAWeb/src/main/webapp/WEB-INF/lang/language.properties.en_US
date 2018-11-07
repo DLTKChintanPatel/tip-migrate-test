@@ -6021,6 +6021,9 @@ USE_CA_TYPE_TO_DEFECT_LOCATION_RELATION = Use CA Type to Defect Location Relatio
 ENABLE_ADDITIONAL_CA_TYPE_TO_APPROVAL_RELATIONS = Enable Additional CA Type to Approval Relations
 REQUIRE_THESE_CODES_TO_BE_FILLED_IN_BEFORE_PROCESSING_IS_ALLOWED_FROM_THE_FOLLOWING_STATUS = Require these Code(s) to be filled in before Processing is allowed from the following status:
 RELATION_TYPES = Relation Types
+ESCALATION_FOR_OVERDUE_WORK_ALL_DATA_IS_NUMBER_OF_DAYS_FROM_LAST_ACTION = Escalation for Overdue Work - All Data is Number of Days from Last Action
+WFL_STAR = WFL*
+FIELD_ALSO_APPLIES_TO_CA_TASK_PLANNING_ESCALATION = * = Field also applies to CA Task Planning EscalationRELATION_TYPES = Relation Types
 COMPLETED_AUDIT = Completed Audit
 STARTED_AUDIT = Started Audit
 WAITING_AUDIT = Waiting Audit
