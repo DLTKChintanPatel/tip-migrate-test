@@ -1,4 +1,4 @@
-// LINT_TAG 91FB1F80EBC4BE4BDC68EAB50260CD6007921C4DD049B354B14BC43373647495
+// LINT_TAG DDB9CF6FA0B2A2F9020C38A78FB0A7B7141DA52951C94FD97EF0D44155932055
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -6,7 +6,7 @@ package com.tiptech.tipqadatamodel.domain;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
 import java.math.BigDecimal;
 import java.util.Date;
 
@@ -19,13 +19,13 @@ public class AmRecordHist  extends DomainBase {
      private long amRecordHistPk;
      private long amsn;
      private String auditType;
-     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonSerialize(using=JsonDateDetailedSerializer.class)
      @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date scheduledDate;
-     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonSerialize(using=JsonDateDetailedSerializer.class)
      @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date dateStarted;
-     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonSerialize(using=JsonDateDetailedSerializer.class)
      @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date dateCompleted;
      private String auditStatus;
@@ -52,14 +52,14 @@ public class AmRecordHist  extends DomainBase {
      private String toBeAudited;
      private String assigneeNotified;
      private String auditedNotified;
-     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonSerialize(using=JsonDateDetailedSerializer.class)
      @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date nextEscDate;
      private String lastEscLoginid;
      private String businessUnit;
      private String startedBy;
      private String whoModified;
-     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonSerialize(using=JsonDateDetailedSerializer.class)
      @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date dateModified;
      private Long attachmentGrp2;
@@ -76,7 +76,7 @@ public class AmRecordHist  extends DomainBase {
      private String scheduleComments;
      private String auditApproved;
      private String whoApproved;
-     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonSerialize(using=JsonDateDetailedSerializer.class)
      @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date dateApproved;
      private Long amRecordPk;

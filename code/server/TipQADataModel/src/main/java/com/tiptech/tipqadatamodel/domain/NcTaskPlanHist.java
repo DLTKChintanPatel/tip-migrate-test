@@ -1,8 +1,12 @@
-// LINT_TAG BAC96BCE558D43AFCAD9815BB32B179C55792801901EF7D01A2805F692B8BC36
+// LINT_TAG 6028DA59118A022CF1665F1EC2EA5D85CC63853DD57F70F85AC2B0691F149C52
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
 import java.util.Date;
 
 /**
@@ -24,21 +28,33 @@ public class NcTaskPlanHist  extends DomainBase {
      private long attachGrpTaskPlan;
      private String isTaskPlanTextRevised;
      private String taskComplete;
+     @JsonSerialize(using=JsonDateDetailedSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date dateCompleted;
      private String completedBy;
      private String inspectComplete;
+     @JsonSerialize(using=JsonDateDetailedSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date dateInspected;
      private String inspectedBy;
      private long revision;
      private String whoModified;
+     @JsonSerialize(using=JsonDateDetailedSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date dateModified;
      private Long taskId;
      private Long predecessorId;
      private Long ncLetterOrd;
      private String assignTo;
+     @JsonSerialize(using=JsonDateDetailedSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date dateActionDue;
+     @JsonSerialize(using=JsonDateDetailedSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date dateExtended;
      private String extendedBy;
+     @JsonSerialize(using=JsonDateDetailedSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date nextEscDate;
      private String lastEscLoginid;
      private Long taskSequence;

@@ -5884,6 +5884,7 @@ MOST_RECENTLY_USED = Most Recently Used
 DEFAULT_SUPPLIER_DELETE_WARNING_WHEN_MULTIPLE_SUPPLIER_EXIST = You cannont delete the deafult Supplier Access Record unless it is the only remaining record. You must first change another recprd to be the default Supplier, then you can delete this record.
 PASSWORDS_DO_NOT_MATCH = The Passwords do not match. Please re-enter.
 RE_ENTER_PASSWORD = Re-enter Password
+CURRENT_OPERATION_ONLY = Current Operation Only
 PLEASE_ENTER_VALID_LOGINID_PASS_COMBINATION = Please enter a valid Login ID and Password combination before continuing.
 USER_SIGNATURE_IMAGE = User Signature Image
 PLEASE_SELECT_VALID_IMAGE_FILE = Please select a valid image file

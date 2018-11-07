@@ -1,4 +1,4 @@
-// LINT_TAG D27232A3DF030CD78C2ACFAC746F6B4E788C7C10D0DFD14158E35FC5D1F987D0
+// LINT_TAG E4C68EBCABC44D4E6802D5346529476B6647316321D541EE8EFC29CC35B4B8FD
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -6,7 +6,7 @@ package com.tiptech.tipqadatamodel.domain;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
 import java.math.BigDecimal;
 import java.util.Date;
 
@@ -24,7 +24,7 @@ public class CalineCaCoHist  extends DomainBase {
      private String correctCode;
      private Long correctMtsn;
      private String revisedBy;
-     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonSerialize(using=JsonDateDetailedSerializer.class)
      @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date revisedDate;
      private String popupComplete;
@@ -44,23 +44,23 @@ public class CalineCaCoHist  extends DomainBase {
      private String isPaAttachmentRevised;
      private String rcaDefined;
      private String rcaPerformedBy;
-     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonSerialize(using=JsonDateDetailedSerializer.class)
      @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date dateRcaDefined;
      private String pcaDefined;
      private String pcaPerformedBy;
-     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonSerialize(using=JsonDateDetailedSerializer.class)
      @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date datePcaDefined;
      private String detailTaskPlanReq;
      private String preventiveAction;
      private String correctiveAction;
-     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonSerialize(using=JsonDateDetailedSerializer.class)
      @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date actionDueDate;
      private String isLetterDeleted;
      private String firstPassYield;
-     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonSerialize(using=JsonDateDetailedSerializer.class)
      @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date firstPassApprovalDate;
      private BigDecimal costOfQuality;
