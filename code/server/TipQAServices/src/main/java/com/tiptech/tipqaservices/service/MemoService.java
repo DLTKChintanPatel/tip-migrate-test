@@ -1,4 +1,4 @@
-// LINT_TAG AB7D96098F4CD34DE714519F044397893FB49AF045DF3123225150BABA76CADE
+// LINT_TAG A91CA447E735027FC3213A2EB6A65D6CAE566BBF08B851011780E330E552037C
 package com.tiptech.tipqaservices.service;
 
 import com.habarisoft.scroogexhtml.ScroogeXHTML;
@@ -224,7 +224,7 @@ public class MemoService {
     }
     
     public long saveMemoHtml(String moduleType, String businessUnit,String htmlStringMemo, Long instMtsn) throws InvalidParameterException, IOException{
-        String instTextInRtf = isNullorEmpty(htmlStringMemo)? "" : htmlToRtfConverter.covertHTMLToRTF(toHtml(htmlStringMemo));
+        String instTextInRtf = isNullorEmpty(htmlStringMemo)? "" : htmlToRtfConverter.covertHTMLToRTF((htmlStringMemo));
         long tempMtsn;
 
         if (instMtsn == null) {
@@ -243,7 +243,7 @@ public class MemoService {
         }
 
         BufferedReader st = new BufferedReader(new StringReader(string));
-        StringBuffer buf = new StringBuffer("<html><body>");
+        StringBuffer buf = new StringBuffer();
 
         try {
             String str = st.readLine();
@@ -255,7 +255,7 @@ public class MemoService {
 
                 buf.append(str);
 
-                if (!str.equalsIgnoreCase("<br>")) {
+                if (buf.length() > 0 && !str.equalsIgnoreCase("<br>")) {
                     buf.append("<br>");
                 }
 
@@ -266,7 +266,7 @@ public class MemoService {
         }
 
         buf.append("</body></html>");
-        string = buf.toString();
+        string = "<html><body>" + buf.toString();
         System.err.println("htmlStringMemo==> " + string);
         
         return string;

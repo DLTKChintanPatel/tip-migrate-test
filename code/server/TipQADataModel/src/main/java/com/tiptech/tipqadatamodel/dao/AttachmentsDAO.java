@@ -1,4 +1,4 @@
-// LINT_TAG C1DD115B9A446144181E427B2219636A83E50FAC6C613629245391294EF696A7
+// LINT_TAG BC517AD0B1C9FBCB6F2E35F123D74E1EB9A199CC8D32B36B20ACB801147E9037
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcCritAttach;
@@ -437,22 +437,35 @@ public class AttachmentsDAO extends BaseDAO {
     }
     
     public AttachmentResponseDTO getDMDocumentFile(long dmsn, String businessUnit) throws SQLException {
+        return getDMDocumentFileByRev(dmsn, "", businessUnit);
+    }
+    
+    public AttachmentResponseDTO getDMDocumentFileByRev(long dmsn, String docRev, String businessUnit) throws SQLException {
         StringBuilder sql = new StringBuilder(200);
         
         sql.append("select * ");
         sql.append(" from DM_REPOSITORY ");
-        sql.append(" where (DMRSN = (select MAX(DMRSN) as DMRSN from DM_RELEASED where DMSN = :DMSN and BUSINESS_UNIT = :BUSINESS_UNIT)) "); 
+        sql.append(" where (DMRSN = (select MAX(DMRSN) as DMRSN from DM_RELEASED where ");
+        sql.append(" DMSN = :DMSN ");
+        if(!StringHelper.isNullorEmpty(docRev)) {
+            sql.append(" AND DOC_REV = :DOC_REV ");
+        }
+        sql.append(" and BUSINESS_UNIT = :BUSINESS_UNIT))");
         sql.append(" and (BUSINESS_UNIT = :BUSINESS_UNIT)");
 
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
         query.addEntity(DmRepository.class);
         query.setParameter("DMSN", dmsn);
+        
+        if(!StringHelper.isNullorEmpty(docRev)) {
+            query.setParameter("DOC_REV", docRev);
+        }
         query.setParameter("BUSINESS_UNIT", businessUnit);
                 
         List<DmRepository> resultList = query.list();
         AttachmentResponseDTO responseDTO = new AttachmentResponseDTO();
-        if (resultList.size() != 0) {
+        if (!resultList.isEmpty()) {
             DmRepository row = resultList.get(0);
             responseDTO.setFilename(row.getFilename());
             responseDTO.setAttachment(row.getDocument());                

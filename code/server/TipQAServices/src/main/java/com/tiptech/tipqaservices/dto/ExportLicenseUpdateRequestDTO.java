@@ -1,4 +1,4 @@
-// LINT_TAG 245908BB7BFF1BB5F2DC36283578A728412C8A121A5D0686DB669C584DD0DDB8
+// LINT_TAG E52053DDD1867082F50A3632861D0DB4A564A1217E55AEFE581C862F53F7DD5C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -19,6 +19,7 @@ public class ExportLicenseUpdateRequestDTO {
     private String loginId;
     private boolean isNew;
     private boolean isDeleting;
+    private boolean isReactivate;
     private boolean isCommentUpdating;
     private String commentText;
 
@@ -77,5 +78,15 @@ public class ExportLicenseUpdateRequestDTO {
     public void setLoginId(String loginId) {
         this.loginId = loginId;
     }
+
+    public boolean isIsReactivate() {
+        return isReactivate;
+    }
+
+    public void setIsReactivate(boolean isReactivate) {
+        this.isReactivate = isReactivate;
+    }
+    
+    
 
 }

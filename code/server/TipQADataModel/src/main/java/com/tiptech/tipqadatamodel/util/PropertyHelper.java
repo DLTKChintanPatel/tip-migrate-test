@@ -1,4 +1,4 @@
-// LINT_TAG 461C3193346EF97CAF58E440A0F75F360ED1736FDB9DE67F146354E6B4D2A03F
+// LINT_TAG A1C85865E0F156E8190C7CC94592EDFB98F03163B66A8A64A1064133515BCA71
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -74,6 +74,14 @@ public final class PropertyHelper {
             Class aType = src.getPropertyType(pd.getName());
             
             isSame = Objects.equals(srcValue, updatedValue); //lgh: checks nulls too
+            
+            if (aType.getSimpleName().equals("String") && !isSame) {    //Double check for null and empty string
+                String srcString = (String) srcValue;
+                String updatedString = (String) updatedValue;
+                if (StringHelper.isNullorEmpty(srcString) && StringHelper.isNullorEmpty(updatedString)) {
+                    isSame = true;
+                }
+            }
             
             if (aType.getSimpleName().equals("BigDecimal") && !isSame) {
                 BigDecimal srcDecimal = (BigDecimal) srcValue;

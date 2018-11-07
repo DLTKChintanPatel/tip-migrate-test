@@ -1,4 +1,4 @@
-// LINT_TAG 46F05B1CC4DCC45C3B844E3D20A0ABDA2A555853FCE7FF9827B2FB2628DA9169
+// LINT_TAG 56294E06654319F44D10B0641E93C6F2E9C46D9B3DF8F1AB725383630075E7B5
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -6,7 +6,7 @@ package com.tiptech.tipqadatamodel.domain;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
 import java.util.Date;
 
 /**
@@ -19,7 +19,7 @@ public class CaFollowupHist  extends DomainBase {
      private Long casn;
      private Long followupMtsn;
      private String revisedBy;
-     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonSerialize(using=JsonDateDetailedSerializer.class)
      @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date revisedDate;
      private String businessUnit;

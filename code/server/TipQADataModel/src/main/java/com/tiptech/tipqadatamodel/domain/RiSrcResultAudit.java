@@ -1,8 +1,12 @@
-// LINT_TAG FE807B8764052181DD4BD22B9822E3DB631B19CE9374897F718AB2CD158D4269
+// LINT_TAG F9BD088CBD13EFF96699565862D0D0DD92E983965CF78F19439C3D74FB1D94C0
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
 import java.math.BigDecimal;
 import java.util.Date;
 
@@ -25,6 +29,8 @@ public class RiSrcResultAudit  extends DomainBase {
      private String operationStatus;
      private Long resultMtsn;
      private Long critSn;
+     @JsonSerialize(using=JsonDateDetailedSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date revisionDate;
      private String critType;
      private Long critCodeOrder;

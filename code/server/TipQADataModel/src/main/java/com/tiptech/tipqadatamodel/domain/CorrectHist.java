@@ -1,4 +1,4 @@
-// LINT_TAG B82CC32947B1C20FE3AAD11BBC5ABE61A12110167FD0FB6F09E8D2B0D9BF5493
+// LINT_TAG F436091153D83AD3536DCDC020648C1954274244DA35B8E77E2FBEFB7E971B5F
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -6,7 +6,7 @@ package com.tiptech.tipqadatamodel.domain;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
 import java.math.BigDecimal;
 import java.util.Date;
 
@@ -29,7 +29,7 @@ public class CorrectHist  extends DomainBase {
      private BigDecimal caQtyNc;
      private BigDecimal caLotQty;
      private BigDecimal caQtyInsp;
-     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonSerialize(using=JsonDateDetailedSerializer.class)
      @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date caDateCreat;
      private String caPo;
@@ -40,16 +40,16 @@ public class CorrectHist  extends DomainBase {
      private String caSupPn;
      private String caDrawNum;
      private String caDrawRev;
-     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonSerialize(using=JsonDateDetailedSerializer.class)
      @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date caDateReq;
-     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonSerialize(using=JsonDateDetailedSerializer.class)
      @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date caDateEff;
-     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonSerialize(using=JsonDateDetailedSerializer.class)
      @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date caDAnswer;
-     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonSerialize(using=JsonDateDetailedSerializer.class)
      @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date caFlwActionDue;
      private String caType;
@@ -62,10 +62,10 @@ public class CorrectHist  extends DomainBase {
      private String caPoOrMo;
      private String caRev;
      private String caRefNcr;
-     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonSerialize(using=JsonDateDetailedSerializer.class)
      @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date caActionBy;
-     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonSerialize(using=JsonDateDetailedSerializer.class)
      @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date caEffectivity;
      private String caEffectUnit;
@@ -74,12 +74,12 @@ public class CorrectHist  extends DomainBase {
      private BigDecimal caReinAcc;
      private BigDecimal caReinDiscr;
      private String caFlwOk;
-     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonSerialize(using=JsonDateDetailedSerializer.class)
      @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date caFlwDate;
      private String caFlwWho;
      private Long followupMtsn;
-     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonSerialize(using=JsonDateDetailedSerializer.class)
      @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date caExtension;
      private String caNcrFlag;
@@ -91,31 +91,31 @@ public class CorrectHist  extends DomainBase {
      private String caProgramcode;
      private Long typeRev;
      private String whoModified;
-     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonSerialize(using=JsonDateDetailedSerializer.class)
      @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date dateModified;
      private String flwWhoModified;
-     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonSerialize(using=JsonDateDetailedSerializer.class)
      @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date flwDateModified;
-     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonSerialize(using=JsonDateDetailedSerializer.class)
      @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date processDateDis;
-     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonSerialize(using=JsonDateDetailedSerializer.class)
      @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date processDateCca;
-     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonSerialize(using=JsonDateDetailedSerializer.class)
      @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date processDateAppr;
-     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonSerialize(using=JsonDateDetailedSerializer.class)
      @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date processDateFlw;
-     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonSerialize(using=JsonDateDetailedSerializer.class)
      @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date processDateCls;
      private String modLinkFrom;
      private Long modLinkSn;
-     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonSerialize(using=JsonDateDetailedSerializer.class)
      @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date nextEscDate;
      private String lastEscLoginid;
@@ -123,7 +123,7 @@ public class CorrectHist  extends DomainBase {
      private Long attachGrpFlw;
      private String popupCompleteIdn;
      private String popupCompleteFlw;
-     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonSerialize(using=JsonDateDetailedSerializer.class)
      @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date dateIdentified;
      private String businessUnit;
@@ -139,7 +139,7 @@ public class CorrectHist  extends DomainBase {
      private String caModelNumber;
      private String workCenter;
      private String fracasIdentifier;
-     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonSerialize(using=JsonDateDetailedSerializer.class)
      @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date dateResponseReceived;
      private String isIdentPopupRevised;
@@ -148,12 +148,12 @@ public class CorrectHist  extends DomainBase {
      private String isApprovalTextRevised;
      private String isApprovalAttachmentRevised;
      private String pcaVerifiedBy;
-     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonSerialize(using=JsonDateDetailedSerializer.class)
      @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date datePcaVerified;
      private String effectVerified;
      private String effectVerifiedBy;
-     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonSerialize(using=JsonDateDetailedSerializer.class)
      @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date dateEffectVerified;
      private Long effectMtsn;
@@ -166,17 +166,17 @@ public class CorrectHist  extends DomainBase {
      private String customerCanumber;
      private String caPartCriticality;
      private String mfgPartNumber;
-     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonSerialize(using=JsonDateDetailedSerializer.class)
      @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date customerDueDate;
-     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonSerialize(using=JsonDateDetailedSerializer.class)
      @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date dateSubmitToCust;
      private String productGroup;
      private String productSubgroup;
      private Long escsn;
      private String firstPassYield;
-     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonSerialize(using=JsonDateDetailedSerializer.class)
      @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date firstPassApprovalDate;
      private String workSupervisor;

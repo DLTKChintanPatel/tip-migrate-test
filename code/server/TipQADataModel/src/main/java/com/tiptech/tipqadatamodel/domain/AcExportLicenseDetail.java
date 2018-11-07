@@ -1,12 +1,12 @@
-// LINT_TAG E73AD90B646B0D44F4375E54BFB95B7E15D9BF17B784F013C5934CAC548CEC49
+// LINT_TAG 38222CB92DA7B46E2C653C7E5DC8E2F8CBEB8B1D0D61E128C5FEB3BAA66C55D5
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
 import java.math.BigDecimal;
 import java.util.Date;
 
@@ -27,8 +27,8 @@ public class AcExportLicenseDetail  extends DomainBase {
      private String permission;
      private String countryCode;
      private String businessUnit;
-     @JsonSerialize(using=JsonDateSerializer.class)
-     @JsonDeserialize(using=JsonDateDeserializer.class)
+     @JsonSerialize(using=JsonDateDetailedSerializer.class)
+     @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
      private Date dateModified;
      private String whoModified;
 

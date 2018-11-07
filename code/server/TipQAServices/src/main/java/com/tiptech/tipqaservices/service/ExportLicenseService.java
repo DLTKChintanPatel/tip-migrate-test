@@ -1,4 +1,4 @@
-// LINT_TAG AE7C4E9FBF6B1ADF1FAEAAADEEC500FB67A80E3270863E17940A67E12CEE600B
+// LINT_TAG 9C83385D16B5B8914332CFE346FD2341FA7626DF29FE2AC2993F2CF4449E01BE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -297,7 +297,7 @@ public class ExportLicenseService {
             
         }
         //Return if there is any invalid data
-        if(!this.validateExportLicenseRelations(businessUnitList, request.getExportLicenseRelations(), response)) {
+        if(!request.isIsReactivate() && !this.validateExportLicenseRelations(businessUnitList, request.getExportLicenseRelations(), response)) {
             return response;
         }
         AcExportLicense exportLicenseDto = request.getExportLicenseRecord();
@@ -324,7 +324,7 @@ public class ExportLicenseService {
             //Save the main export license record
             exportLicenseDAO.saveExportLicense(exportLicense, session);
             //Save the relation
-            if(!request.isIsDeleting()) {
+            if(!request.isIsDeleting() && !request.isIsReactivate()) {
                 List<AcExportLicenseDetail> oldRelations = exportLicenseDAO.getExportLicenseRelation(request.getExportLicenseRecord().getElsn(), request.getExportLicenseRecord().getBusinessUnit());
                 Map<Long, AcExportLicenseDetail> oldRelationsMap = oldRelations.stream().collect(Collectors.toMap(AcExportLicenseDetail::getDetailElsn, Function.identity()));
                 List<AcExportLicenseDetailDTO> relationRecords = request.getExportLicenseRelations();

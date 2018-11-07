@@ -1,4 +1,4 @@
-// LINT_TAG 68D1E2FBC3494881B90B66D4A6B866EF63F2E9D08DCE92D35BA12BD064F02704
+// LINT_TAG EA9DBA112311A2C05ED3FFFF7AF2DEAF68B991A0D4375EDBEA4A6FCB97A3C320
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -107,8 +107,8 @@ public class DispositionCodesDAO {
         Session session = sessionFactory.getCurrentSession();
         // A user can be part of multiple security's, each can have 0-N GSecToDisCdRel records
         //  If there are 0 in the Rel table, the user can see all of them, else see a distict set of the combined values
-        // If useNcToDef then limit the result set to only those GDispCodes that are assigned to this NC Type
-        // If not useNcToDef and 0 GSecToDisCdRel records, user should see all GDispCodes
+        // If useNcToDisRel then limit the result set to only those GDispCodes that are assigned to this NC Type
+        // If not useNcToDisRel and 0 GSecToDisCdRel records, user should see all GDispCodes
 
         Set<String> dispCodesBasedOnSecurity = new HashSet<>();
 
@@ -142,7 +142,9 @@ public class DispositionCodesDAO {
         cr.add(Restrictions.eq("RStatus", "A"));
         List<GDispCodes> defectCodeForNc = cr.list();
 
-        if (!dispCodesBasedOnSecurity.isEmpty() && "T".equals(gBusinessUnit.getForceDefectCodeBySecgroup())) {
+        //If ForceDefectCodeBySecgroup is F then use GSecToDisCdRel only if it's not empty
+        //If ForceDefectCodeBySecgroup is T then force use of GSecToDisCdRel. It doesn't matter if it empty or not
+        if ((!dispCodesBasedOnSecurity.isEmpty() && "F".equals(gBusinessUnit.getForceDefectCodeBySecgroup())) || "T".equals(gBusinessUnit.getForceDefectCodeBySecgroup())) {
             List<GDispCodes> defectCodeForNcFinal = new ArrayList<>();
             for(GDispCodes tempGDispCodes: defectCodeForNc){
                 if(dispCodesBasedOnSecurity.contains(tempGDispCodes.getDisCode())){

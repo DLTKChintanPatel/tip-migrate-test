@@ -1,3 +1,4 @@
+// LINT_TAG 26187BBD7C25B26C5B5528D4A7DE27D534ED4B01938BC4613CFEA4ADC4E223E7
 package com.tiptech.tipqadatamodel.dto;
 
 import com.tiptech.tipqadatamodel.enums.UpdateKind;
@@ -13,10 +14,7 @@ public class AttachmentUpdateRequestDTO extends AttachmentRequestDTO {
     private String storeFile;
     private byte[] attachment;
     private String storeDoc;
-    private Long dmsn;
     private String proprietary;
-    private String dmsnBusinessUnit;
-    private String docRev;
     private String docViewed;
     private boolean reuseAttachGrp;
 
@@ -75,14 +73,6 @@ public class AttachmentUpdateRequestDTO extends AttachmentRequestDTO {
         this.storeDoc = storeDoc;
     }
 
-    public Long getDmsn() {
-        return dmsn;
-    }
-
-    public void setDmsn(Long dmsn) {
-        this.dmsn = dmsn;
-    }
-
 //    public void setDmsn(BigDecimal dmsn){
 //        this.dmsn = dmsn.longValue();
 //    }
@@ -93,22 +83,6 @@ public class AttachmentUpdateRequestDTO extends AttachmentRequestDTO {
 
     public void setProprietary(String proprietary) {
         this.proprietary = proprietary;
-    }
-
-    public String getDmsnBusinessUnit() {
-        return dmsnBusinessUnit;
-    }
-
-    public void setDmsnBusinessUnit(String dmsnBusinessUnit) {
-        this.dmsnBusinessUnit = dmsnBusinessUnit;
-    }
-
-    public String getDocRev() {
-        return docRev;
-    }
-
-    public void setDocRev(String docRev) {
-        this.docRev = docRev;
     }
 
     public String getDocViewed() {
@@ -128,7 +102,7 @@ public class AttachmentUpdateRequestDTO extends AttachmentRequestDTO {
     }    
     @Override
     public String toString(){
-        StringBuilder strBu = new StringBuilder(100)
+        StringBuilder strBu = new StringBuilder(super.toString())
                 .append("Class : ")
                 .append(getClass().getCanonicalName())
                 .append("/n updateKind : ")
@@ -143,17 +117,11 @@ public class AttachmentUpdateRequestDTO extends AttachmentRequestDTO {
                 .append(this.attachment)
                 .append("/n storeDoc : ")
                 .append(this.storeDoc)
-                .append("/n dmsn : ")
-                .append(this.dmsn)
                 .append("/n proprietary : ")
                 .append(this.proprietary)
-                .append("/n dmsnBusinessUnit : ")
-                .append(this.dmsnBusinessUnit)
-                .append("/n docRev : ")
-                .append(this.docRev)
                 .append("/n docViewed : ")
                 .append(this.docViewed);
 
-            return strBu.toString(); 
+            return (strBu.toString()); 
     }
 }
