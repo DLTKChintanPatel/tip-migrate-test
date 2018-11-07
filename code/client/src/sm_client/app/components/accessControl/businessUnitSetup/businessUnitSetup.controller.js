@@ -1,4 +1,4 @@
-// LINT_TAG 945920EFAC053492FC4B237DF5AB2688DF0E34FFB9C3B4FDA6231A00A47EF6EA
+// LINT_TAG D3354079EC2321BA3F841571647E5184BD08699CE90A72A243422B64AFAB41FF
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -213,11 +213,17 @@ class BusinessUnitSetupController extends ComponentController {
             }
         }
 
+        if(buObjReq.reportHeaderImage){
+            var tempReportHeaderImage = angular.copy(buObjReq.reportHeaderImage);
+            delete buObjReq.reportHeaderImage;
+        }
+
         let params = {
             businessUnitObj :   buObjReq,
             isCreating:         buObjReq.gbusinessUnitPk? false: true,
             isUpdating:         buObjReq.gbusinessUnitPk? true: false,
-            isDeleting:         false
+            isDeleting:         false,
+            strReportHeaderImage: tempReportHeaderImage? tempReportHeaderImage : null
             // useHistory:         this.useHistory
         }
         this.dataService.saveOrUpdateBusinessUnit(params).then(data =>{
