@@ -1,4 +1,4 @@
-// LINT_TAG 5D38891DD9C7E40134EDB04218635EDF908F01139C8EBEE6224226EE331C0E8F
+// LINT_TAG 5345685562C2250E9C6169FE498FF02E76F9E8542FD415672B44A169DA0AD7C9
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -15,6 +15,7 @@ import caTypeList from './caTypeList/caTypeList';
 import activation from './activation/activation';
 import integration from './integration/integration';
 import codeUsage from './codeUsage/codeUsage';
+import escalation from './escalation/escalation';
 import messageDialogBox from '../../../../messageDialogBox/messageDialogBox';
 
 let caType = angular.module('app.caType', [
@@ -24,6 +25,7 @@ let caType = angular.module('app.caType', [
         activation.name,
         integration.name,
         codeUsage.name,
+        escalation.name,
         messageDialogBox.name
     ])
     .config(($stateProvider, $urlRouterProvider)=>{

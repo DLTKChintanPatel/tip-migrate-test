@@ -82,6 +82,12 @@
                     {{vm.vari[0].CODE_USAGE}}
                 </a>
             </li>
+            <li role="presentation" ui-sref-active="active">
+                <a id="nav_tab_workshift_query" ng-attr-title="{{vm.vari[0].ESCALATION}}" class="inner_tab wrap-label" ui-sref="app.catype.escalation" aria-controls="tab_disposition"
+                    role="tab">
+                    {{vm.vari[0].ESCALATION}}
+                </a>
+            </li>
         </ul>
         <ui-view></ui-view>
     </div>
