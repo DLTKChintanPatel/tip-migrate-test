@@ -1,4 +1,4 @@
-// LINT_TAG CE2A87058A538A85092B5A2DACC0B32A19EC60355A63CD96BDDD0F3372A1234
+// LINT_TAG 372326B6ED91FAF32AF615BCB2E46DD714793DDCDB5EF6F0DA7A95AFFDB3FB77
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
@@ -469,7 +469,7 @@ public class CriteriaDAO extends BaseDAO{
                         " JOIN AM_COMM_CRIT\n" +
                         " ON AM_COMM_TO_CRIT.CRIT_CODE = AM_COMM_CRIT.CRIT_CODE\n" +
                         " AND AM_COMM_TO_CRIT.ORIG_BUSINESS_UNIT = AM_COMM_CRIT.BUSINESS_UNIT\n" +
-                        " WHERE AM_COMM_CRIT.R_STATUS = 'A' AND AM_COMM_TO_CRIT.R_STATUS = :rStatus \n" +
+                        " WHERE AM_COMM_CRIT.R_STATUS = 'A' \n" +
                         " AND AM_COMM_TO_CRIT.BUSINESS_UNIT IN (:businessUnitList) \n" +
                         " AND AM_COMM_TO_CRIT.COMM_REF_NUM = :commRef");
             
@@ -480,11 +480,11 @@ public class CriteriaDAO extends BaseDAO{
         //Add parameters in:
         query.setParameterList("businessUnitList", businessUnits);
         query.setParameter("commRef", commRef);
-        if (activatedCriterias) {
-            query.setParameter("rStatus", "A");
-        } else{
-            query.setParameter("rStatus", "I");
-        }
+//        if (activatedCriterias) {
+//            query.setParameter("rStatus", "A");
+//        } else{
+//            query.setParameter("rStatus", "I");
+//        }
         
         //Execute query and get response:
         List<Object[]> queryResponseList = query.list();
