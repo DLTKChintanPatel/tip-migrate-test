@@ -1,4 +1,4 @@
-// LINT_TAG D387E4DB098399AE4126802CEFADBC5D049B0F17AEA970B591DFCFBB2A940BC
+// LINT_TAG A15F09C0DC02F98A3B6B57FCF6A399E00B14F6C6B8C054514690BD4DBCCA63D
 'use strict';
 import $log from 'hlog';
 import CommodityToCommonRelation from '../amCommodityToCommonRelation.controller';
@@ -12,9 +12,8 @@ class AmCommodityQueryController extends CommodityToCommonRelation {
         this.dataService = dataService;
         this.scope = $scope
         this.amCommodityQueryService = amCommodityQueryService;
-        this.amcommoditytocommonrelationdomain = amcommoditytocommonrelationdomain;
+        this.domain = amcommoditytocommonrelationdomain;
         this.userData = this.dataService.getUser().getUserData();
-        this.amcommoditytocommonrelationdomain.isCommodityRelationActive = true
         this.scope.$broadcast('STATE_LOADED', this);
         $("#processCode").val("");
         $("#procCodeDesc").val("");
@@ -34,9 +33,8 @@ class AmCommodityQueryController extends CommodityToCommonRelation {
                 angular.element('#warningMessage').modal('show');
             }
             else{
-                this.amcommoditytocommonrelationdomain.cleanDomainForCommodityToCommonCrit();
-                this.amcommoditytocommonrelationdomain.setCommodityListForUI(data.commodityCodeList);
-                // this.amcommoditytocommonrelationdomain.setCommodityList({});
+                this.domain.clearCommodityToCommCritDomain();
+                this.domain.setCommodityListForUI(data.commodityCodeList);
                 this.$state.go('app.amcommoditytocommonrelation.amcommoditycodelist');
             }
         })

@@ -1,3 +1,4 @@
+// LINT_TAG 6E710F3A9FEFA68332ADA11649C72E5635211C1BBDBA4949BD07741AD29886F4
 'use strict';
 import $log from 'hlog';
 
@@ -7,73 +8,42 @@ class AmCommodityToCommonCritService
         this.dataService = dataService;
     }
 
-    getCommodityToCommonCritListGridColumns(){
+    getCommodityToCommonCritListGridColumns(lang){
         let columns = [
             {
                 alignment: 'center',
                 dataField: 'critCode',
-                caption: 'Common Criteria Code'
+                caption: lang.COMMON_CRITERIA_CODE
             }, 
             {
                 alignment: 'center',
                 dataField: 'critDesc',
-                caption: 'Description'
+                caption: lang.DESCRIPTION
             }, 
             {
                 alignment: 'center',
                 dataField: 'critCodeOrder',
-                caption: 'Display Order',
+                caption: lang.DISPLAY_ORDER,
                 sortOrder: 'asc',
                 visible: false
             }, 
             {
                 alignment: 'center',
                 dataField: 'origBusinessUnit',
-                caption: 'Originating Business Unit'
+                caption: lang.ORIGINATING_BUSINESS_UNIT
             },
             {
                 alignment: 'center',
                 dataField: 'businessUnit',
-                caption: 'Business Unit'
+                caption: lang.BUSINESS_UNIT
             }
         ];
-        return columns
-
-    }
-
-    getCommonCritListGridColumns(){
-        let columns = [
-            {
-                alignment: 'center',
-                dataField: 'critCode',
-                caption: 'Common Criteria Code'
-            }, 
-            {
-                alignment: 'center',
-                dataField: 'critDesc',
-                caption: 'Description'
-            }, 
-            {
-                alignment: 'center',
-                dataField: 'passFailRequired',
-                caption: 'Pass or Fail Required'
-            }, 
-            {
-                alignment: 'center',
-                dataField: 'businessUnit',
-                caption: 'Business Unit'
-            }
-        ];
-        return columns
+        return columns;
 
     }
 
     saveCommodityToCommonCritData(request){
         return this.dataService.saveCommodityToCommonCritData(request).then(result => result.data);
-    }
-
-    findCommonCritForAudit(request){
-        return this.dataService.findCommonCritForAudit(request).then(result => result.data);
     }
 
     getCommodityToCommonCriteriaList(request){
