@@ -1,4 +1,4 @@
-// LINT_TAG 91E15A03729A07AE5F39F8EB06CDF5B33D1D643A232393D1C95B701B323C7BFB
+// LINT_TAG E5400E2087EEB0B4B396034B8CD6531E50B7EE0A74F5D203209F8CED9D7C6056
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -651,7 +651,8 @@ public class ShopFloorService {
         List<SnSpecInstructions> instructions = new ArrayList<>();
         if ( transHist.size() > 0 ) {
             instructions = shopFloorDAO.getSpecificInstructionsInstRel( transHist.get( 0 ), req.getBusinessUnit() );
-        } else {
+        } 
+        if(instructions.isEmpty()) {
             instructions = shopFloorDAO.getSpecificInstructionsByWo( req, buList );
             if(instructions.isEmpty()){
                 instructions = shopFloorDAO.getSpecificInstructions( req, buList );
