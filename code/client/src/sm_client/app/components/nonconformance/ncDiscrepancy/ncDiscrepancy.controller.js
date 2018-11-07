@@ -1,4 +1,4 @@
-// LINT_TAG E0D9285A02461D2605A046E7AAC06AFE1CF1841B1DE763BC8E0FD9D46F3AECEC
+// LINT_TAG 76200A5CE3C4F7A9449D49EFD11B608C001667D3B6C6AD3D1D54C4AC4D04927B
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -1369,6 +1369,7 @@ class ncDiscrepancyController extends NonconformanceController {
                         } else {
                             self.ncData.nclines = data.ncLineList;
                             self.ncLineItem = self.getNCLine( self.scope.currentNumber );
+                            self.resetMemoTextFlags();
                             super.ncDataWasSaved();
                             this.checkModifyNcline();
                             this.caChanged.forEach( index => {
@@ -1399,6 +1400,8 @@ class ncDiscrepancyController extends NonconformanceController {
                                 this.oldCaValues.set( i, this.ncData.nclines[i].canumber );
                             }
                             self.dataLoading = true;
+                            this.textLoadedSet.clear();
+                            this.investTextLoadedSet.clear();
                             self.updateViews();
                             setTimeout( function () {
                                 self.dataLoading = false;
@@ -1778,7 +1781,7 @@ class ncDiscrepancyController extends NonconformanceController {
     }
 
     getNCLine ( index ) {
-        //this.resetMemoTextFlags();
+        // this.resetMemoTextFlags();
         if ( index > -1 ) {
             if ( this.ncData.nclines && this.ncData.nclines.length > 0 ) {
                 this.scope.currentNumber = index;
@@ -1936,7 +1939,7 @@ class ncDiscrepancyController extends NonconformanceController {
             };
 
             // if ( memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0 ) {
-            if (this.ncData.nclines[lineIndex].isInvestTextRevised !== 'T') {
+            if (this.ncData.nclines[lineIndex].isInvestTextRevised !== 'T' && memoTextReqDto.mtsn && memoTextReqDto.mtsn != 0) {
                 let memoText = this.domain.getMemoText( memoTextReqDto.mtsn );
 
                 if ( memoText != null ) {
@@ -2059,6 +2062,7 @@ class ncDiscrepancyController extends NonconformanceController {
                 this.assignViewDataSources( this.generalView, this.standardView, this.NCDrawerView );
                 let combinedArrayOfAllSection = [ this.generalView, this.standardView, this.NCDrawerView ];
                 this.lookUpUIElementById = super.createAndLoadLookUpMap( combinedArrayOfAllSection );
+                this.resetMemoTextFlags();
                 super.setHeaderInfo( this.ncRecord, this.parentScope );
                 if ( this.isFromNcUIConfig ) {
                     this.setIsStatusViewOnly( true );

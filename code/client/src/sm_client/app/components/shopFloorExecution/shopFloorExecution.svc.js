@@ -1,4 +1,4 @@
-// LINT_TAG 3BF174CC713E092B3B3D023C708B8081F75ECD41A373B5181675A1381FA9A5E7
+// LINT_TAG EE7724D1C9114F5F77A395A0811B170362B898972E6E8155CED5C48AFFD6DA5D
 'use strict';
 import $log from 'hlog';
 
@@ -227,6 +227,14 @@ class ShopFloorExecutionService {
     getLowerLevelGridColumns ( lang, userCanEdit, isSerialized ) {
         $log.info( "getLowerLevelGridColumns: ", userCanEdit );
         let columns = [
+            {
+                "alignment":    'center',
+                "dataField":    'stepOrder',
+                "allowEditing": false,
+                "visible":      true,
+                "caption":      lang.STEP_ORDER,
+                "cssClass":     'readonly'
+            },
             {
                 "alignment":    'center',
                 "dataField":    'ulSerialNumber',

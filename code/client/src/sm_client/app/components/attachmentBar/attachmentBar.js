@@ -1,4 +1,4 @@
-// LINT_TAG CA167B96CCE0C47D8F7CF4B940DCD0542633FD1DE9FDE478F3CA8ABF3DE7AC3B
+// LINT_TAG 854D13287E85C57497033D60AB2181C855B0BBE1B622A587C46F15289ED61F27
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -464,6 +464,24 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $scope, $http, $
         hiddenField.setAttribute( "type", "hidden" );
         hiddenField.setAttribute( "name", "businessUnit" );
         hiddenField.setAttribute( "value", aFile.businessUnit );
+        form.appendChild( hiddenField );
+
+        hiddenField = document.createElement( "input" );
+        hiddenField.setAttribute( "type", "hidden" );
+        hiddenField.setAttribute( "name", "dmsn" );
+        hiddenField.setAttribute( "value", aFile.dmsn );
+        form.appendChild( hiddenField );
+
+        hiddenField = document.createElement( "input" );
+        hiddenField.setAttribute( "type", "hidden" );
+        hiddenField.setAttribute( "name", "docRev" );
+        hiddenField.setAttribute( "value", aFile.docRev );
+        form.appendChild( hiddenField );
+
+        hiddenField = document.createElement( "input" );
+        hiddenField.setAttribute( "type", "hidden" );
+        hiddenField.setAttribute( "name", "dmsnBusinessUnit" );
+        hiddenField.setAttribute( "value", aFile.dmsnBusinessUnit );
         form.appendChild( hiddenField );
 
         document.body.appendChild( form );
