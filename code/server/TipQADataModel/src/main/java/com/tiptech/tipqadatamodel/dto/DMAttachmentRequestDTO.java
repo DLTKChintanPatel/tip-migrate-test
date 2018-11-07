@@ -1,3 +1,4 @@
+// LINT_TAG 6BCA9CEE2D74F0CF1D6731489C45B506F8BB0053CA847C93C9C735353093B0B1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -13,17 +14,8 @@ public class DMAttachmentRequestDTO extends AttachmentRequestDTO {
 
     private String masterBusinessUnit;
     private String loginId;
-    private String docRev;
     private String filename;
-    private Long dmsn;
 
-    public Long getDmsn() {
-        return dmsn;
-    }
-
-    public void setDmsn(Long dmsn) {
-        this.dmsn = dmsn;
-    }
     
     public String getFilename() {
         return filename;
@@ -49,11 +41,4 @@ public class DMAttachmentRequestDTO extends AttachmentRequestDTO {
         this.loginId = loginId;
     }
 
-    public String getDocRev() {
-        return docRev;
-    }
-
-    public void setDocRev(String docRev) {
-        this.docRev = docRev;
-    }
 }

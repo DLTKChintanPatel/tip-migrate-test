@@ -1,4 +1,4 @@
-// LINT_TAG D3C69A2E669A27D9BF5BED78518E520F12D4A66A5D6B66998D3AA21B3BA9D7B4
+// LINT_TAG E5400E2087EEB0B4B396034B8CD6531E50B7EE0A74F5D203209F8CED9D7C6056
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -141,6 +141,7 @@ import com.tiptech.tipqaservices.enums.ToolUpdateType;
 import static com.tiptech.tipqaservices.util.DebugUtility.objToString;
 import java.io.IOException;
 import java.math.BigDecimal;
+import java.security.InvalidParameterException;
 import java.sql.SQLException;
 import java.text.DateFormat;
 import java.text.ParseException;
@@ -559,7 +560,7 @@ public class ShopFloorService {
         return response;
     }
     
-    public SaveSpecificInstructionResponseDTO saveOrUpdateSpecificInstruction(SaveSpecificInstructionRequestDTO request) throws SQLException {
+    public SaveSpecificInstructionResponseDTO saveOrUpdateSpecificInstruction(SaveSpecificInstructionRequestDTO request) throws InvalidParameterException, IOException, SQLException {
         SaveSpecificInstructionResponseDTO response = new SaveSpecificInstructionResponseDTO();        
         if(!isNull(request) && !isNull(request.getSnSpecificInstruction()) && request.isIsSpecificInstructionDetailUpdated()) {
             SnSpecInstructions specificInstructionToSave = request.getSnSpecificInstruction();
@@ -619,16 +620,16 @@ public class ShopFloorService {
                 }
             }
 
-            if(request.isIsSpecificInstructionCommentUpdated()) {
-                specificInstructionToSave.setSpecInstMtsn(memoService.saveMemo("SN", specificInstructionToSave.getBusinessUnit(), request.getSpecificInstructionCommentText(), 0L));
+            if (request.isIsSpecificInstructionCommentUpdated()) {
+                specificInstructionToSave.setSpecInstMtsn(memoService.saveMemoHtml("SN", specificInstructionToSave.getBusinessUnit(), request.getSpecificInstructionCommentText(), 0L));
             }
-            
-                    specificInstructionToSave.setDateModified(dateUtils.getCurrentDBDate());
-                    specificInstructionToSave.setWhoModified(userInfo.getLoginId());
-                    shopFloorDAO.saveOrUpdateSpecificInstruction(specificInstructionToSave, true);
-                    response.setSnSpecificInstruction(specificInstructionToSave);
-                }
-        
+
+            specificInstructionToSave.setDateModified(dateUtils.getCurrentDBDate());
+            specificInstructionToSave.setWhoModified(userInfo.getLoginId());
+            shopFloorDAO.saveOrUpdateSpecificInstruction(specificInstructionToSave, true);
+            response.setSnSpecificInstruction(specificInstructionToSave);
+        }
+
         return response;
     }
 
@@ -650,7 +651,8 @@ public class ShopFloorService {
         List<SnSpecInstructions> instructions = new ArrayList<>();
         if ( transHist.size() > 0 ) {
             instructions = shopFloorDAO.getSpecificInstructionsInstRel( transHist.get( 0 ), req.getBusinessUnit() );
-        } else {
+        } 
+        if(instructions.isEmpty()) {
             instructions = shopFloorDAO.getSpecificInstructionsByWo( req, buList );
             if(instructions.isEmpty()){
                 instructions = shopFloorDAO.getSpecificInstructions( req, buList );

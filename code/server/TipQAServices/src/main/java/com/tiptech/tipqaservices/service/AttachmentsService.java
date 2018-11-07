@@ -1,4 +1,4 @@
-// LINT_TAG 10335DD9DCEDF8E9F2AEB3D1D617736B7C2B5E57838989CA2127CEAE72119274
+// LINT_TAG E275FE1C659594EAFC39002F69889B6C2105CB1414E2E091F4DB1837307C9905
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
@@ -63,7 +63,13 @@ public class AttachmentsService {
     }
 
     public AttachmentResponseDTO getAttachment(AttachmentRequestDTO aRequest) throws SQLException {
-        AttachmentResponseDTO response = attachmentsDAO.getAttachment(aRequest);
+        AttachmentResponseDTO response = null;
+        if(aRequest.getDmsn() !=0 && aRequest.getDocRev() != null && aRequest.getDmsnBusinessUnit() != null) {
+            response = attachmentsDAO.getDMDocumentFileByRev(aRequest.getDmsn(), aRequest.getDocRev(), aRequest.getDmsnBusinessUnit());
+            response.setFilename(response.getFilename()+"_Rev"+aRequest.getDocRev());
+        } else {
+            response = attachmentsDAO.getAttachment(aRequest);
+        }
         //lgh: kind of a way to get one attachment in an adhoc manner. implemented for the ip result image that displays inline.
         if (aRequest.getAtSn() == 0 && aRequest.getAttachmentGrp() > 0) {
             List<AttachmentResponseDTO> responses = attachmentsDAO.getAttachmentList(aRequest);
