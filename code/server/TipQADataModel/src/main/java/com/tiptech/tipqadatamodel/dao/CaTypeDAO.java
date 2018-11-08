@@ -1,4 +1,4 @@
-// LINT_TAG 1E948141DC394D4E6A8C801D2DEE84E139E4F9881F82EF90F54BA7218089784E
+// LINT_TAG E1A29257E7AFA97C88F346D72AD0170590B5F186DE0041CF960534801E93D5B4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -236,7 +236,7 @@ public class CaTypeDAO {
         sql.append(" AND CA_APPROVALS.CA_TYPE = (:caType) ");
         sql.append(" AND CA_APPROVALS.GROUP_ID = (:groupId) ");
         sql.append(" AND CA_APPROVALS.GROUP_ID = G_APPR_GROUPS.APPROVAL_GROUP");
-        sql.append(" ORDER BY CA_APROVALS.ASMNT_ORDER \n");
+        sql.append(" ORDER BY CA_APPROVALS.ASMNT_ORDER \n");
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
