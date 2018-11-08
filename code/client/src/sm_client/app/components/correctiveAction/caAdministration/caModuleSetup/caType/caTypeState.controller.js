@@ -1,4 +1,4 @@
-// LINT_TAG EF527FB4F69FA46C3F46FF22DCE40CE5AE0B3E2397E1F58FD2389D7130C47AA3
+// LINT_TAG F85F7B66A1F1770D59CFC0D04C76E68E7E7E5EDA48D175CDD532ECCEFFF69CE9
 'use strict';
 import CaTypeController from './caType.controller'
 
@@ -116,6 +116,7 @@ class CaTypeStateController extends CaTypeController {
                     this.domain.currentSelectedRecord = angular.copy(this.domain.currentSelectedRecordOriginalData);
                     this.updateCaTypeGridData();
                     this.clearDomainFlags();
+                    this.scope.$broadcast("CA_TYPE_RECORD_CHANGED");
                 }
             })
         } else {

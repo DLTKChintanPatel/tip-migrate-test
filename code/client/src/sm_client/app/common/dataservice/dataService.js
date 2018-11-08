@@ -1,4 +1,4 @@
-// LINT_TAG C927B455B1490EEFEDF422C878FA5F979E03B410BF80250C86463DBC72E848A4
+// LINT_TAG DBF753E034C0396B5C44D9D0B66682CA0E67B049DAC4AF6F84EA0915ED6816D1
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1747,6 +1747,10 @@ class DataService {
 
     updateSaveCaTypeRecord(params) {
         return this.doPut('ca/updateSaveCaTypeRecord', params);
+    }
+
+    getCaProcessCodeListForCodeUsage(params) {
+        return this.doPut('ca/getCaProcessCodeList', params);
     }
 
     validatePO ( params ) {
