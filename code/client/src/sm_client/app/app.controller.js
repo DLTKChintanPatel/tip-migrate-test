@@ -1,4 +1,4 @@
-// LINT_TAG FDD08430FA745B87836B4914B3591ED067450F8549E44C2950A7A8F7B63843C6
+// LINT_TAG 8F735A8CEEA7C7424327B9B4F2C07BD4B6AF1C2FD43F1E1478B118C02F3B936E
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -3000,7 +3000,7 @@ class AppController extends ComponentController {
                                     {
                                         "isVisible": this.userCanViewPage('AMfrmAmPgrpToCrit389'),
                                         "name": lang.PART_GROUP_TO_COMMON_RELATION,
-                                        "url": "app.auditadministration.ampartgroupquery",
+                                        "url": "app.ampartgrouptocommonrelation.ampartgroupquery",
                                         "accessType": this.userData.menuAccessMap["AMfrmAmPgrpToCrit389"] ? this.userData.menuAccessMap["AMfrmAmPgrpToCrit389"].accessType : "N"
                                     }
                                 ]

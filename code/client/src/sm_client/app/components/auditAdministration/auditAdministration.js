@@ -1,4 +1,4 @@
-// LINT_TAG 1BC9533D157299F857CAAE93F8BB1664F32B67397BCEBE573B9BB41643F575BC
+// LINT_TAG 5089B0A7D20F35B8718CB9A4E88DB58CA76EBE360A3A18CA9CBB981CDB955D85
 
 'use strict';
 import angular from 'angular';
@@ -10,8 +10,6 @@ import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress';
 import auditAdministrationComponent from './auditAdministration.component';
 import auditAdministrationDomain from './auditAdministration.domain';
-import amPartGroupQuery from './partGroupToCommonCrit/amPartGroupQuery/amPartGroupQuery';
-import amPartGroupList from './partGroupToCommonCrit/amPartGroupList/amPartGroupList';
 import amToCaRelationReport from './amToCaRelationReport/amToCaRelationReport';
 import auditCompletionReport from './auditCompletionReport/auditCompletionReport';
 import auditScheduleReport from './auditScheduleReport/auditScheduleReport';
@@ -23,8 +21,6 @@ let auditadministration = angular.module('app.auditadministration', [
         'ui.bootstrap',
         amToCaRelationReport.name,
         auditCompletionReport.name,
-        amPartGroupQuery.name,
-        amPartGroupList.name,
         auditScheduleReport.name,
         auditScheduleCalendarReport.name,
 ])

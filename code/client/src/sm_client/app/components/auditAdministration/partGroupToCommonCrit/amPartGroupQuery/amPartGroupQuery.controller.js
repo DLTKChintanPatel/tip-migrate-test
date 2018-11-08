@@ -1,21 +1,20 @@
-// LINT_TAG 68230C81309F92607292B03A4BDB5BD72840F35F9E8EA5AB2B2ED2A64A76E221
+// LINT_TAG C7B6D137C859AE8B9B1A10B39A27537E162482A0495B3BF14E2DB6131426168F
 'use strict';
 import $log from 'hlog';
-import AuditAdministrationController from '../../auditAdministration.controller';
+import PartGroupToCommonRelationController from '../amPartGroupToCommonRelation.controller';
 import GridController from '../../../grid/grid.controller';
 import { gridGetSelectedRowKeys , getGridInstance } from '../../../grid/grid.controller';
 
-class AmPartGroupQueryController extends AuditAdministrationController {
-    constructor(amPartGroupQueryService, dataService, $state, auditadministrationdomain, $stateParams, $q, $scope, $timeout) {
-        super('amPartGroupQuery', dataService, auditadministrationdomain, $state, $stateParams, $q, $scope, $timeout);
+class AmPartGroupQueryController extends PartGroupToCommonRelationController {
+    constructor(amPartGroupQueryService, dataService, $state, ampartgrouptocommonrelationdomain, $stateParams, $q, $scope, $timeout) {
+        super('amPartGroupQuery', dataService, ampartgrouptocommonrelationdomain, amPartGroupQueryService, $state, $stateParams, $q, $scope, $timeout);
         // super.activate();
         this.dataService = dataService;
         this.scope = $scope
         this.amPartGroupQueryService = amPartGroupQueryService;
-        this.auditadministrationdomain = auditadministrationdomain;
+        this.domain = ampartgrouptocommonrelationdomain;
         this.userData = this.dataService.getUser().getUserData();
-        this.auditadministrationdomain.clearScreenFlags();
-        this.auditadministrationdomain.isPartGroupRelationActive = true
+        this.domain.isPartGroupRelationActive = true
         this.scope.$broadcast('STATE_LOADED', this);
 
     }
@@ -31,10 +30,10 @@ class AmPartGroupQueryController extends AuditAdministrationController {
                 angular.element('#warningMessage').modal('show');
             }
             else{
-                this.auditadministrationdomain.cleanDomainForPartGroupToCommonCrit();
-                this.auditadministrationdomain.setPartGroupListForUI(data.partGroupList);
-                // this.auditadministrationdomain.setPartGroupList({});
-                this.$state.go('app.auditadministration.ampartgrouplist');
+                this.domain.clearPartGroupToCommCritDomain();
+                this.domain.setPartGroupListForUI(data.partGroupList);
+                // this.domain.setPartGroupList({});
+                this.$state.go('app.ampartgrouptocommonrelation.ampartgrouplist');
             }
         })
     }
