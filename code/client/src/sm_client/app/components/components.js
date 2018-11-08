@@ -1,4 +1,4 @@
-// LINT_TAG DEBA6F7D4A549C4E2C05A4FC4504622148E944CB98AD302FFCA6667A1EE33646
+// LINT_TAG 338505ADB656507F2E41AFF593DB1EB3EEC73E34F12DDC6256E992CED6ACD93F
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 import './nonconformance/nonconformance';
@@ -60,6 +60,8 @@ import './accessControl/accessControl';
 import './receivingInspection/receivingInspection';
 import './auditAdministration/auditTypeToCommonCrit/amAuditTypeToCommonRelation';
 import './auditAdministration/commodityToCommonCrit/amCommodityToCommonRelation';
+import './auditAdministration/processToCommonCrit/amProcessToCommonRelation';
+import './auditAdministration/partGroupToCommonCrit/amPartGroupToCommonRelation';
 // import './codeMaintenance/department/department';
 import DataService from '../common/dataservice/dataService';
 import error from './error/error';
@@ -127,6 +129,8 @@ export default angular.module( 'app.components', [
     'app.accessControl',
     'app.receivinginspection',
     'app.amaudittypetocommonrelation',
-    'app.amcommoditytocommonrelation'
+    'app.amcommoditytocommonrelation',
+    'app.amprocesstocommonrelation',
+    'app.ampartgrouptocommonrelation'
 ] )
     .controller( 'ComponentController', ComponentController );

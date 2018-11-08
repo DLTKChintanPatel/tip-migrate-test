@@ -1,4 +1,4 @@
-// LINT_TAG D96370FCDA9A0988BF3BE223C9CE1163C8281619F32DE31E02EE05019B807AFC
+// LINT_TAG 65512AB97F844913932F7771D9F9AB9E85F8615EB0FAAA4FA0D8B57647E170FE
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4302,6 +4302,10 @@ class DataService {
         return this.doPut("ri/getRiIdentRecord", params);
     }
 
+    updateRiIdentificationRecord(params) {
+        return this.doPut("ri/updateRiIdentRecord", params);
+    }
+
     //AC Business Unit Setup
     getAllBusinessUnitList(){
         return this.doPut("/getAllBusinessUnitObjList");
@@ -4491,6 +4495,14 @@ class DataService {
     }
     AmTypeToCommCritAuditList(params){
        return this.doPut('audit/AmTypeToCommCritAuditList', params); 
+    }
+
+    saveAMPartGroupToCommonCritData(params) {
+        return this.doPut('audit/amPartGroupToCommonCritSaveOrUpdate', params);
+    }
+
+    getAMPartGroupToCommonCriteriaList(params) {
+        return this.doPut('audit/getAmPartGroupToCommonCritRelList', params);
     }
 
     static factory ( $q, $http, restService ) {

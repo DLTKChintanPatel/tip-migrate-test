@@ -1,4 +1,4 @@
-// LINT_TAG 6564E5E224AE5AF906E88BA3B26277BCA5148970238091279078CD45306E804C
+// LINT_TAG C150617826DB0FB5EA8BDB5C0ED3E96FBF49D14859A8128CB4E1B696FEAC38E7
 'use strict';
 import $log from 'hlog';
 
@@ -8,22 +8,22 @@ class AmPartGroupListService
         this.dataService = dataService;
     }
 
-    getPartGroupListGridColumns() {
+    getPartGroupListGridColumns(lang) {
         let columns = [
             {
                 alignment: 'center',
                 dataField: 'partGroup',
-                caption: 'Part Group'
+                caption: lang.PART_GROUP
             }, 
             {
                 alignment: 'center',
                 dataField: 'partGroupDesc',
-                caption: 'Description'
+                caption: lang.DESCRIPTION
             }, 
             {
                 alignment: 'center',
                 dataField: 'businessUnit',
-                caption: 'Business Unit'
+                caption: lang.BUSINESS_UNIT
             }
         ];
         return columns;

@@ -1,4 +1,4 @@
-// LINT_TAG D3647DC5E582024136541D296D80A43803B89975A6A196DC85A82123E6BF0C9A
+// LINT_TAG D7F516E27E34A464A988849727382BCCA9820AE46992B643871A4F95BAF03797
 'use strict';
 import $log from 'hlog';
 import AuditTypeToCommonRelationController from '../amAuditTypeToCommonRelation.controller';
@@ -200,7 +200,6 @@ class AmAuditTypeToCommonCritController extends AuditTypeToCommonRelationControl
     }
 
     commonCriteriaFindFormGridClickOK (selectedCriterias) {
-        let dataGrid = getGridInstance(this.commonCritListGridContainer);
         angular.element('#commonCriteriaQuery').modal('hide');
 
         if (selectedCriterias && selectedCriterias.length) {

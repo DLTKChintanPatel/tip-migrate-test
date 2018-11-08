@@ -1,3 +1,4 @@
+// LINT_TAG 5F37019A19D37D29BD4C9F98FD2D3382C46417231BE20B48B9C3E99CC0666D90
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -18,7 +19,7 @@ let amprocessquery = angular.module('amprocessquery', [
         $urlRouterProvider.otherwise('/');
 
         $stateProvider
-            .state('app.auditadministration.amprocessquery', {
+            .state('app.amprocesstocommonrelation.amprocessquery', {
                 url: '/amprocessquery',
                 template: '<amprocessquery></amprocessquery>'
             });

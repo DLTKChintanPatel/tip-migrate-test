@@ -1,4 +1,4 @@
-// LINT_TAG D82226BB30AD19D4A7EFC759BD044318612FF0225FD5AB372DF7152C5A8B433E
+// LINT_TAG BEE168E80B427F640A09A3B1C6F0F6DE81B8E898A32B2F612F3C7B448BEEFBBE
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2961,20 +2961,7 @@ class AppController extends ComponentController {
                         "ul": [
                             {
                                 "name": lang.CODE_MAINTENANCE,
-                                "li": [
-                                     {
-                                        "isVisible": true,
-                                        "name": "Commodity Rel",
-                                        "url": "app.auditadministration.amcommodityquery",
-                                        "accessType":  "E"
-                                    },
-                                    {
-                                        "isVisible": true,
-                                        "name": "Process Rel",
-                                        "url": "app.auditadministration.amprocessquery",
-                                        "accessType":  "E"
-                                    },
-                                ]
+                                "li": []
                             },
                             {
                                 "name": lang.GENERAL,
@@ -2994,13 +2981,13 @@ class AppController extends ComponentController {
                                     {
                                         "isVisible": this.userCanViewPage('AMfrmAmProcToCrit389'),
                                         "name": lang.PROCESS_TO_COMMON_RELATION,
-                                        "url": "app.auditadministration.amprocessquery",
+                                        "url": "app.amprocesstocommonrelation.amprocessquery",
                                         "accessType": this.userData.menuAccessMap["AMfrmAmProcToCrit389"] ? this.userData.menuAccessMap["AMfrmAmProcToCrit389"].accessType : "N"
                                     },
                                     {
                                         "isVisible": this.userCanViewPage('AMfrmAmPgrpToCrit389'),
                                         "name": lang.PART_GROUP_TO_COMMON_RELATION,
-                                        "url": "app.auditadministration.ampartgroupquery",
+                                        "url": "app.ampartgrouptocommonrelation.ampartgroupquery",
                                         "accessType": this.userData.menuAccessMap["AMfrmAmPgrpToCrit389"] ? this.userData.menuAccessMap["AMfrmAmPgrpToCrit389"].accessType : "N"
                                     }
                                 ]
