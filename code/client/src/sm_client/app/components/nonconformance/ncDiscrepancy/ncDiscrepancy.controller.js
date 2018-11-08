@@ -1,4 +1,4 @@
-// LINT_TAG 76200A5CE3C4F7A9449D49EFD11B608C001667D3B6C6AD3D1D54C4AC4D04927B
+// LINT_TAG C22DE3AB26BF5DCD1D89F0A42F0D19B24C8ED3CEE3D15DA4FC2C0D5DF5B652C4
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -910,6 +910,7 @@ class ncDiscrepancyController extends NonconformanceController {
                         this.setElementState("disposition", "F", "O", this.ncType.fillDisNew, this.ncType.editDispOnCreateTab);
                         this.setElementState("processCode", "F", "O", this.ncType.fillPcNew, this.ncType.editProcessOnCreateTab);
                         this.setElementState("defectLocation", this.ncType.lockDefLocFld, "O", this.ncType.fillDefLocNew, this.ncType.editDefectLocOnCreateTab);
+                        this.setElementState("detailTaskPlanReq", "F", "D", "F", "F");
                         break;
                     case "SPR":
                         this.setElementState("causeCode", "F", "O", this.ncType.fillCcSpr, this.ncType.editCauseOnCreateTab);
