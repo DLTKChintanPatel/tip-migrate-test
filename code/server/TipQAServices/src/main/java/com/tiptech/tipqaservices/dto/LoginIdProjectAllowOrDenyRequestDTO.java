@@ -1,4 +1,4 @@
-// LINT_TAG 9401B6ADFD9983521857135056061F6C1B8D3A527BDF2317C24BB3BFF6FA4837
+// LINT_TAG 276BA1F4EE7DA9B384AF931F4B68EDA90F85A582CF3552EB6F8A9EA9728DDF29
 package com.tiptech.tipqaservices.dto;
 
 import java.util.List;
@@ -6,6 +6,7 @@ import java.util.List;
 public class LoginIdProjectAllowOrDenyRequestDTO {
     List<String> projects;
     String allowOrDeny;
+    private String businessUnit;
 
     public List<String> getProjects() {
         return projects;
@@ -22,4 +23,14 @@ public class LoginIdProjectAllowOrDenyRequestDTO {
     public void setAllowOrDeny(String allowOrDeny) {
         this.allowOrDeny = allowOrDeny;
     }
+
+    public String getBusinessUnit() {
+        return businessUnit;
+    }
+
+    public void setBusinessUnit(String businessUnit) {
+        this.businessUnit = businessUnit;
+    }
+    
+    
 }

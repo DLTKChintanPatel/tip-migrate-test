@@ -1,4 +1,4 @@
-// LINT_TAG 2770AE62C2572C473CFD292A9415852A841ECA0407C1ABD37F90CF1DA2B26374
+// LINT_TAG C275C8534DA160D19C349E9F0FB7E3A05C0C4E5BC8A0D9F2B9714073B7761DF2
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -442,7 +442,7 @@ public class TraceableConfigurationListService {
             String phantomPartRev = null;
             for (int i = 0; i < tcTempList.size(); i++) {
                 if (phantomPartRev == null) {
-                    List<LowerLevelResponseDTO> lowerLevelConfiguration = itemDAO.getSnLowerLevel(tcTempList.get(i).getBusinessUnit(), tcTempList.get(i).getUlsn(), tcTempList.get(i).getUlRev(), buList);
+                    List<LowerLevelResponseDTO> lowerLevelConfiguration = itemDAO.getSnLowerLevel(tcTempList.get(i).getBusinessUnit(), tcTempList.get(i).getUlsn(), tcTempList.get(i).getUlRev(), buList, null);
                     for (int j = 0; j < lowerLevelConfiguration.size() && phantomPartRev == null; j++) {
                         if (request.getPartNumber().equals(lowerLevelConfiguration.get(j).getLlPartNumber())) {
                             phantomPartRev = lowerLevelConfiguration.get(j).getLlPartRevision();
@@ -697,7 +697,7 @@ public class TraceableConfigurationListService {
         if (!StringHelper.isNullorEmpty(traceableConfigurationGetResponseDTO.getBusinessUnit())) {
             businessUnits = businessUnitService.getBusinessUnitList(traceableConfigurationGetResponseDTO.getBusinessUnit());
         }
-        List<LowerLevelResponseDTO> lowerLevelResponseDTOList = itemDAO.getSnLowerLevel(traceableConfigurationGetResponseDTO.getBusinessUnit(), traceableConfigurationGetResponseDTO.getUlsn(), traceableConfigurationGetResponseDTO.getUlRev(), businessUnits);
+        List<LowerLevelResponseDTO> lowerLevelResponseDTOList = itemDAO.getSnLowerLevel(traceableConfigurationGetResponseDTO.getBusinessUnit(), traceableConfigurationGetResponseDTO.getUlsn(), traceableConfigurationGetResponseDTO.getUlRev(), businessUnits, null);
         List<LowerConfigurationDTO> lowerConfigurationDTOList = new ArrayList(lowerLevelResponseDTOList.size());
         for (LowerLevelResponseDTO lowerLevelResponseDTO : lowerLevelResponseDTOList) {
             LowerConfigurationDTO lowerConfigurationDTO = new LowerConfigurationDTO();
@@ -1169,7 +1169,7 @@ public class TraceableConfigurationListService {
             businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         }
 
-        List<LowerLevelResponseDTO> lowerList = itemDAO.getSnLowerLevel(req.getBusinessUnit(), req.getUlsn(), req.getUlRev(), businessUnits);
+        List<LowerLevelResponseDTO> lowerList = itemDAO.getSnLowerLevel(req.getBusinessUnit(), req.getUlsn(), req.getUlRev(), businessUnits, null);
         for (LowerLevelResponseDTO lowerList1 : lowerList) {
             TraceableIndenturedChartView tempChart = new TraceableIndenturedChartView();
 
@@ -1358,7 +1358,7 @@ public class TraceableConfigurationListService {
             businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         }
 
-        List<LowerLevelResponseDTO> lowerList = itemDAO.getSnLowerLevel(req.getBusinessUnit(), req.getUlsn(), req.getUlRev(), businessUnits);
+        List<LowerLevelResponseDTO> lowerList = itemDAO.getSnLowerLevel(req.getBusinessUnit(), req.getUlsn(), req.getUlRev(), businessUnits, null);
         for (LowerLevelResponseDTO lowerList1 : lowerList) {
 
             if(StringUtils.isNotEmpty( lowerList1.getLlSerialNumber()) || StringUtils.isNotEmpty( lowerList1.getLotCode()) || StringUtils.isNotEmpty( lowerList1.getHeatCode()) || StringUtils.isNotEmpty( lowerList1.getDateCode())){
@@ -1579,14 +1579,13 @@ public class TraceableConfigurationListService {
                 requestDTO.getWorkOrder(),
                 requestDTO.getUlReceiverNumber(),
                 requestDTO.getUlTraceCode(),
-                requestDTO.getUlOperation(),
                 businessUnits);
 
         for (SnUpperLevelDTO snUpperLevelDto : snUpperLevelDtos) {
             if (snUpperLevelDto.getUlConfigMtsn() == null) {
                 snUpperLevelDto.setUlConfigMtsn(0L);
             }
-            List<LowerLevelResponseDTO> lowerLevelConfiguration = itemDAO.getSnLowerLevel(snUpperLevelDto.getBusinessUnit(), snUpperLevelDto.getUlsn(), snUpperLevelDto.getUlRev(), businessUnits);
+            List<LowerLevelResponseDTO> lowerLevelConfiguration = itemDAO.getSnLowerLevel(snUpperLevelDto.getBusinessUnit(), snUpperLevelDto.getUlsn(), snUpperLevelDto.getUlRev(), businessUnits, requestDTO.getStepOrder());
             if ("T".equals(gbu.getUsePickListCreateConfig())) {
                 for (LowerLevelResponseDTO llConf : lowerLevelConfiguration) {
                     String workOrder = llConf.getWorkOrder();
@@ -1629,7 +1628,7 @@ public class TraceableConfigurationListService {
     }
 
     private List<LowerLevelResponseDTO> getLowerLevelConfiguration(SnUpperLevelDTO snUpperLevelDto, List<String> businessUnits, GBusinessUnit gbu) {
-        List<LowerLevelResponseDTO> lowerLevelConfiguration = itemDAO.getSnLowerLevel(snUpperLevelDto.getBusinessUnit(), snUpperLevelDto.getUlsn(), snUpperLevelDto.getUlRev(), businessUnits);
+        List<LowerLevelResponseDTO> lowerLevelConfiguration = itemDAO.getSnLowerLevel(snUpperLevelDto.getBusinessUnit(), snUpperLevelDto.getUlsn(), snUpperLevelDto.getUlRev(), businessUnits, null);
         if ("T".equals(gbu.getUsePickListCreateConfig())) {
             for (LowerLevelResponseDTO llConf : lowerLevelConfiguration) {
                 String workOrder = llConf.getWorkOrder();
@@ -1673,7 +1672,7 @@ public class TraceableConfigurationListService {
             businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         }
         SnUpperLevel upperRec = itemDAO.getSnUpperLevel(req.getBusinessUnit(), req.getUlsn());
-        List<LowerLevelResponseDTO> lowerList = itemDAO.getSnLowerLevel(upperRec.getBusinessUnit(), upperRec.getUlsn(), upperRec.getUlRev(), businessUnits);
+        List<LowerLevelResponseDTO> lowerList = itemDAO.getSnLowerLevel(upperRec.getBusinessUnit(), upperRec.getUlsn(), upperRec.getUlRev(), businessUnits, null);
 
         //checking lower level upperlevel and if config is complete 
         for (LowerLevelResponseDTO lowerList1 : lowerList) {
@@ -1716,7 +1715,7 @@ public class TraceableConfigurationListService {
         itemDAO.insertSnUpperLevel(upperLevel);
 
         //insert new llRecords
-        List<LowerLevelResponseDTO> lowerLevelDTO = itemDAO.getSnLowerLevel(orgUpperLevel.getBusinessUnit(), orgUpperLevel.getUlsn(), orgUpperLevel.getUlRev(), businessUnits);
+        List<LowerLevelResponseDTO> lowerLevelDTO = itemDAO.getSnLowerLevel(orgUpperLevel.getBusinessUnit(), orgUpperLevel.getUlsn(), orgUpperLevel.getUlRev(), businessUnits, null);
         for (LowerLevelResponseDTO lowerLevel1 : lowerLevelDTO) {
             SnLowerLevel lowerRecord = new SnLowerLevel();
             BeanUtils.copyProperties(lowerRecord, lowerLevel1);

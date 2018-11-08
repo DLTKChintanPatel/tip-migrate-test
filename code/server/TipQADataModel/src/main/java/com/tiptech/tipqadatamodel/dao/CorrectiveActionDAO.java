@@ -1,4 +1,4 @@
-// LINT_TAG 2C941BB89472E24AB51D2E349DA58991DD9476C6FB4FC08953D5A38FE8CEA854
+// LINT_TAG F378E64A18ADEB9B5465A0636AF646D187DB9EA30DD50A5E30023E4C6CE4C22C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -22,6 +22,7 @@ import com.tiptech.tipqadatamodel.domain.CorrectHist;
 import com.tiptech.tipqadatamodel.domain.GCaCode;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.CAListResultDTO;
+import com.tiptech.tipqadatamodel.dto.CaLateLetterRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaLetterDTO;
 import com.tiptech.tipqadatamodel.dto.CaLinkedDocumentInsertRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaLinkedDocumentInsertResponseDTO;
@@ -80,6 +81,9 @@ public class CorrectiveActionDAO extends BaseDAO {
 
     @Autowired
     private SessionFactory sessionFactory;
+    
+    @Autowired
+    private UtilDAO utilDAO;
 
     public List<Correct> getPortalCorrectiveActions(PortalRequestDTO aRequest, List<String> allowedTypes) {
         try {
@@ -1438,7 +1442,7 @@ public class CorrectiveActionDAO extends BaseDAO {
         StringBuilder sb = new StringBuilder( 2048 );
         //Quantity Correcting 
         sb.append(" SELECT DISTINCT " + joinCa + " as groupRow, COUNT(*) as qtySum, de." + groupDesc + " as description \n"
-                + " FROM NONCONFORM as ca \n");
+                + " FROM CORRECT as ca \n");
         sb.append(" LEFT JOIN " + groupTable + " as de ON ca.BUSINESS_UNIT = de.BUSINESS_UNIT and " + joinCa + " = de." + joinGroup + " \n"
                 + " WHERE ca.BUSINESS_UNIT in :businessUnitList \n"
                 + " and ca.CA_TYPE in :ncType \n"
@@ -1581,5 +1585,155 @@ public class CorrectiveActionDAO extends BaseDAO {
             }
         }
         return sb;
+    }
+    
+    public List<Correct> getCaLateLetter(CaLateLetterRequestDTO request, List<String> businessUnits) {
+        Date date = utilDAO.getDBCurrentDate();
+        
+        List<Correct> response = new ArrayList<>();
+        Session session = sessionFactory.getCurrentSession();
+        StringBuilder sb = new StringBuilder( 2048 );
+
+        sb.append(" SELECT DISTINCT ca.CANUMBER, ca.CA_SUMMARY, ca.CA_DATE_CREAT, ca.CUSTOMER_DUE_DATE, ca.CA_NCNUMBER \n");
+        sb.append(" FROM CORRECT AS ca \n");
+        sb.append(" WHERE ca.CUSTOMER_DUE_DATE < (:date) ");
+        sb.append(" AND ca.BUSINESS_UNIT IN (:businessUnits)");
+        
+        if(!isNullorEmpty(request.getSiteCode())) {
+            if(request.getSiteCode().contains("%") || request.getSiteCode().contains("_")) {
+               sb.append(" AND ca.SITE_CODE LIKE (:siteCode) \n"); 
+            } else {
+               sb.append(" AND ca.SITE_CODE = (:siteCode) \n");
+            }
+        }
+        if(!isNullorEmpty(request.getCaSupPn())) {
+            if(request.getCaSupPn().contains("%") || request.getCaSupPn().contains("_")) {
+               sb.append(" AND ca.CA_SUP_PN LIKE (:caSupPn) \n"); 
+            } else {
+               sb.append(" AND ca.CA_SUP_PN = (:caSupPn) \n");
+            }
+        }
+        if(!isNullorEmpty(request.getCanumber())) {
+            if(request.getCanumber().contains("%") || request.getCanumber().contains("_")) {
+               sb.append(" AND ca.CANUMBER LIKE (:canumber) \n"); 
+            } else {
+               sb.append(" AND ca.CANUMBER = (:canumber) \n");
+            }
+        }
+        if(!isNullorEmpty(request.getCaWhoResp())) {
+            if(request.getCaWhoResp().contains("%") || request.getCaWhoResp().contains("_")) {
+               sb.append(" AND ca.CA_WHO_RESP LIKE (:caWhoResp) \n"); 
+            } else {
+               sb.append(" AND ca.CA_WHO_RESP = (:caWhoResp) \n");
+            }
+        }
+        if(!isNullorEmpty(request.getCaPn())) {
+            if(request.getCaPn().contains("%") || request.getCaPn().contains("_")) {
+               sb.append(" AND ca.CA_PN LIKE (:caPn) \n"); 
+            } else {
+               sb.append(" AND ca.CA_PN = (:caPn) \n");
+            }
+        }
+        if(!isNullorEmpty(request.getCaContract())) {
+            if(request.getCaContract().contains("%") || request.getCaContract().contains("_")) {
+               sb.append(" AND ca.CA_CONTRACT LIKE (:caContract) \n"); 
+            } else {
+               sb.append(" AND ca.CA_CONTRACT = (:caContract) \n");
+            }
+        }
+        if(!isNullorEmpty(request.getCaType())) {
+            sb.append(" AND ca.CA_TYPE = (:caType) \n");
+        }
+        if(!isNullorEmpty(request.getCaLocation())) {
+            if(request.getCaLocation().contains("%") || request.getCaLocation().contains("_")) {
+               sb.append(" AND ca.CA_LOCATION LIKE (:caLocation) \n"); 
+            } else {
+               sb.append(" AND ca.CA_LOCATION = (:caLocation) \n");
+            }
+        }
+        if(!isNullorEmpty(request.getFactoryCode())) {
+            if(request.getFactoryCode().contains("%") || request.getFactoryCode().contains("_")) {
+               sb.append(" AND ca.FACTORY_CODE LIKE (:caFactoryCode) \n"); 
+            } else {
+               sb.append(" AND ca.FACTORY_CODE = (:caFactoryCode) \n");
+            }
+        }
+        if(!isNullorEmpty(request.getCaProject())) {
+            if(request.getCaProject().contains("%") || request.getCaProject().contains("_")) {
+               sb.append(" AND ca.CA_PROJECT LIKE (:caProject) \n"); 
+            } else {
+               sb.append(" AND ca.CA_PROJECT = (:caProject) \n");
+            }
+        }
+        if(!isNullorEmpty(request.getCaPriority())) {
+            if(request.getCaPriority().contains("%") || request.getCaPriority().contains("_")) {
+               sb.append(" AND ca.CA_PRIORITY LIKE (:caPriority) \n"); 
+            } else {
+               sb.append(" AND ca.CA_PRIORITY = (:caPriority) \n");
+            }
+        }
+        if(!isNullorEmpty(request.getCaProgramcode())) {
+            if(request.getCaProgramcode().contains("%") || request.getCaProgramcode().contains("_")) {
+               sb.append(" AND ca.CA_PROGRAMCODE LIKE (:caProgramcode) \n"); 
+            } else {
+               sb.append(" AND ca.CA_PROGRAMCODE = (:caProgramcode) \n");
+            }
+        }
+        
+        NativeQuery query = session.createNativeQuery( sb.toString() );
+        query.setParameter("date", date);
+        query.setParameterList("businessUnits", businessUnits);
+        
+        if(!isNullorEmpty(request.getSiteCode())) {
+            query.setParameter("siteCode", request.getSiteCode());
+        }
+        if(!isNullorEmpty(request.getCaSupPn())) {
+            query.setParameter("caSupPn", request.getCaSupPn());
+        }
+        if(!isNullorEmpty(request.getCanumber())) {
+            query.setParameter("canumber", request.getCanumber());
+        }
+        if(!isNullorEmpty(request.getCaWhoResp())) {
+            query.setParameter("caWhoResp", request.getCaWhoResp());
+        }
+        if(!isNullorEmpty(request.getCaPn())) {
+            query.setParameter("caPn", request.getCaPn());
+        }
+        if(!isNullorEmpty(request.getCaContract())) {
+            query.setParameter("caContract", request.getCaContract());
+        }
+        if(!isNullorEmpty(request.getCaType())) {
+            query.setParameter("caType", request.getCaType());
+        }
+        if(!isNullorEmpty(request.getCaLocation())) {
+            query.setParameter("caLocation", request.getCaLocation());
+        }
+        if(!isNullorEmpty(request.getFactoryCode())) {
+            query.setParameter("factoryCode", request.getFactoryCode());
+        }
+        if(!isNullorEmpty(request.getCaProject())) {
+            query.setParameter("caProject", request.getCaProject());
+        }
+        if(!isNullorEmpty(request.getCaPriority())) {
+            query.setParameter("caPriority", request.getCaPriority());
+        }
+        if(!isNullorEmpty(request.getCaProgramcode())) {
+            query.setParameter("caProgramcode", request.getCaProgramcode());
+        }
+        
+        List<Object[]> results = query.list();
+        if(results != null && !response.isEmpty()) {
+            for(Object[] result : results) {
+                Correct entry = new Correct();
+                entry.setCanumber((String)result[0]);
+                entry.setCaSummary((String)result[1]);
+                entry.setCaDateCreat((Date)result[2]);
+                entry.setCustomerDueDate((Date)result[3]);
+                entry.setCaNcnumber((String)result[4]);
+                response.add(entry);
+            }
+        }
+        
+        return response;
     }
 }

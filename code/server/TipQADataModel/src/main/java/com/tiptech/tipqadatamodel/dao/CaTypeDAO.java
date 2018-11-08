@@ -1,4 +1,4 @@
-// LINT_TAG A6941FCB78643A907E52D1F67DFE040527224901E3A8E8D9AA316B48ED40DB31
+// LINT_TAG 1E948141DC394D4E6A8C801D2DEE84E139E4F9881F82EF90F54BA7218089784E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -178,7 +178,7 @@ public class CaTypeDAO {
         StringBuilder sql = new StringBuilder(512);
         sql.append("SELECT CA_APPROVALS.CA_TYPE, ");
         sql.append(" CA_APPROVALS.GROUP_ID, ");
-        sql.append(" CA_APPR_GROUPS.GROUP_NAME, ");
+        sql.append(" G_APPR_GROUPS.GROUP_NAME, ");
         sql.append(" CA_APPROVALS.ASMNT_ORDER, ");
         sql.append(" CA_APPROVALS.BUSINESS_UNIT, ");
         sql.append(" CA_APPROVALS.ORIG_BUSINESS_UNIT, ");
@@ -190,7 +190,7 @@ public class CaTypeDAO {
         sql.append(" WHERE CA_APPROVALS.BUSINESS_UNIT IN (:businessUnits) ");
         sql.append(" AND CA_APPROVALS.CA_TYPE = (:caType) ");
         sql.append(" AND CA_APPROVALS.GROUP_ID = G_APPR_GROUPS.APPROVAL_GROUP");
-        sql.append(" ORDER BY CA_APROVALS.ASMNT_ORDER \n");
+        sql.append(" ORDER BY CA_APPROVALS.ASMNT_ORDER \n");
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
@@ -303,14 +303,14 @@ public class CaTypeDAO {
         StringBuilder sql = new StringBuilder(512);
         sql.append("SELECT CA_TYPE_CATEGORY_CD_REL.CA_TYPE, ");
         sql.append(" CA_TYPE_CATEGORY_CD_REL.CA_CATEGORY, ");
-        sql.append(" GT_CATEGORY.CATEGORY_DESC, ");
+        sql.append(" CA_CATEGORY.CA_CATEGORY_DESC, ");
         sql.append(" CA_TYPE_CATEGORY_CD_REL.BUSINESS_UNIT, ");
         sql.append(" CA_TYPE_CATEGORY_CD_REL.ORIG_BUSINESS_UNIT, ");
         sql.append(" CA_TYPE_CATEGORY_CD_REL.CA_TYPE_CATEGORY_CD_REL_PK ");
-        sql.append(" FROM CA_TYPE_CATEGORY_CD_REL CA_TYPE_CATEGORY_CD_REL, GT_CATEGORY GT_CATEGORY ");
+        sql.append(" FROM CA_TYPE_CATEGORY_CD_REL CA_TYPE_CATEGORY_CD_REL, CA_CATEGORY CA_CATEGORY ");
         sql.append(" WHERE CA_TYPE_CATEGORY_CD_REL.BUSINESS_UNIT IN (:businessUnits) ");
         sql.append(" AND CA_TYPE_CATEGORY_CD_REL.CA_TYPE = (:caType) ");
-        sql.append(" AND CA_TYPE_CATEGORY_CD_REL.CA_CATEGORY = GT_CATEGORY.CATEGORY \n");
+        sql.append(" AND CA_TYPE_CATEGORY_CD_REL.CA_CATEGORY = CA_CATEGORY.CA_CATEGORY \n");
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
@@ -339,15 +339,15 @@ public class CaTypeDAO {
         StringBuilder sql = new StringBuilder(512);
         sql.append("SELECT CA_TYPE_CATEGORY_CD_REL.CA_TYPE, ");
         sql.append(" CA_TYPE_CATEGORY_CD_REL.CA_CATEGORY, ");
-        sql.append(" GT_CATEGORY.CATEGORY_DESC, ");
+        sql.append(" CA_CATEGORY.CA_CATEGORY_DESC, ");
         sql.append(" CA_TYPE_CATEGORY_CD_REL.BUSINESS_UNIT, ");
         sql.append(" CA_TYPE_CATEGORY_CD_REL.ORIG_BUSINESS_UNIT, ");
         sql.append(" CA_TYPE_CATEGORY_CD_REL.CA_TYPE_CATEGORY_CD_REL_PK ");
-        sql.append(" FROM CA_TYPE_CATEGORY_CD_REL CA_TYPE_CATEGORY_CD_REL, GT_CATEGORY GT_CATEGORY ");
+        sql.append(" FROM CA_TYPE_CATEGORY_CD_REL CA_TYPE_CATEGORY_CD_REL, CA_CATEGORY CA_CATEGORY ");
         sql.append(" WHERE CA_TYPE_CATEGORY_CD_REL.BUSINESS_UNIT IN (:businessUnits) ");
         sql.append(" AND CA_TYPE_CATEGORY_CD_REL.CA_TYPE = (:caType) ");
         sql.append(" AND CA_TYPE_CATEGORY_CD_REL.CA_CATEGORY = (:caCategory) ");
-        sql.append(" AND CA_TYPE_CATEGORY_CD_REL.CA_CATEGORY = GT_CATEGORY.CATEGORY \n");
+        sql.append(" AND CA_TYPE_CATEGORY_CD_REL.CA_CATEGORY = CA_CATEGORY.CA_CATEGORY \n");
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());

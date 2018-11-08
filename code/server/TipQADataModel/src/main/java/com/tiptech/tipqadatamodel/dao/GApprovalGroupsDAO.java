@@ -1,4 +1,4 @@
-// LINT_TAG 86845B25EDA373C9F17D31CBBF118B94A8AAC4F0ED0AA7F67FE8599B4C08D7C6
+// LINT_TAG 38D2621993B32989FC0D1EE93DA80867B0CF44CFFEBFC40D41F330A1B37280E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -85,7 +85,7 @@ public class GApprovalGroupsDAO extends BaseDAO{
             /** Build Predicate List Begins */
             final List<Predicate> predicates = new ArrayList<>(6);
             if (!StringHelper.isNullorEmpty(approvalGroup)) {
-                if (approvalGroup.contains("%")) {
+                if (approvalGroup.contains("%") || approvalGroup.contains("_")) {
                     predicates.add(builder.like(root.<String>get("approvalGroup"), approvalGroup));
                 } else {
                     predicates.add(builder.equal(root.get("approvalGroup"), approvalGroup));
@@ -93,7 +93,7 @@ public class GApprovalGroupsDAO extends BaseDAO{
             }
 
             if (!StringHelper.isNullorEmpty(approvalGrpDesc)) {
-                if (approvalGrpDesc.contains("%")) {
+                if (approvalGrpDesc.contains("%") || approvalGrpDesc.contains("_")) {
                     predicates.add(builder.like(root.<String>get("groupName"), approvalGrpDesc));
                 } else {
                     predicates.add(builder.equal(root.get("groupName"), approvalGrpDesc));
