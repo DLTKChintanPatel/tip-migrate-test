@@ -1,4 +1,4 @@
-// LINT_TAG 1AD3077773A8CB9C7E4092F1BB585F01723060D710AF41EFAC2BAD7B6803249A
+// LINT_TAG 65512AB97F844913932F7771D9F9AB9E85F8615EB0FAAA4FA0D8B57647E170FE
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4491,6 +4491,14 @@ class DataService {
     }
     AmTypeToCommCritAuditList(params){
        return this.doPut('audit/AmTypeToCommCritAuditList', params); 
+    }
+
+    saveAMPartGroupToCommonCritData(params) {
+        return this.doPut('audit/amPartGroupToCommonCritSaveOrUpdate', params);
+    }
+
+    getAMPartGroupToCommonCriteriaList(params) {
+        return this.doPut('audit/getAmPartGroupToCommonCritRelList', params);
     }
 
     static factory ( $q, $http, restService ) {

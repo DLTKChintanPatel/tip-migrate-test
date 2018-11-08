@@ -1,4 +1,4 @@
-// LINT_TAG FF1E90ABF4262928126BF0B67E30984B9614AB0F15AAE434C24011C3CBBF1D88
+// LINT_TAG A44A04DBAE683890F32EBC6BF5863E3D5111114B0069CF210A8D887F367EDBE5
 'use strict';
 import $log from 'hlog';
 import ProcessToCommonRelation from '../amProcessToCommonRelation.controller';
@@ -68,7 +68,7 @@ class AmProcessToCommonCritController extends ProcessToCommonRelation {
     getProcessToCommonCritGridConfig(){
         const self = this;
         let gridConfig = new GridController().getGridDefaultConfig();
-        gridConfig['columns'] = this.amProcessToCommonCritService.getProcessToCommonCritListGridColumns(lang);
+        gridConfig['columns'] = this.amProcessToCommonCritService.getProcessToCommonCritListGridColumns(this.vari[0]);
         gridConfig['paging'] = {
             pageSize: 10
         }
