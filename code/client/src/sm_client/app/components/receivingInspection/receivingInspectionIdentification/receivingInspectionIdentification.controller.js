@@ -1,4 +1,4 @@
-// LINT_TAG 9B6A275F4455FC3CCD4DEC0368D429798D058924652DEA5D36F5AA616A4A7DB1
+// LINT_TAG A52621093EB79420625298CB263F6F0C64A3E0AA9004DA4ED2EC2C06F6B64B14
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../receivingInspection.controller'
@@ -45,7 +45,11 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
         this.receivingInspectionIdentificationService = receivingInspectionIdentificationService;
         this.parentScope = $scope.$parent.$parent.vm;
         this.receivingInspectionService = receivingInspectionService;
-        this.isFieldsReadOnly = this.domain.isScreenReadOnly || this.objectIsEmpty(this.domain.currentSelectedRI) || this.domain.currentSelectedRI.inspStatus == 'W';
+
+        this.editAccessBasedOnModuleSetup = this.domain.allowViewEditInspections || (!this.objectIsEmpty(this.domain.currentSelectedRI)  && this.domain.currentSelectedRI.startedBy == this.userData.loginId);
+
+        this.isFieldsReadOnly = this.domain.isScreenReadOnly || this.objectIsEmpty(this.domain.currentSelectedRI) || this.domain.currentSelectedRI.inspStatus == 'W' || !this.editAccessBasedOnModuleSetup;
+
         let self = this;
         this.RIIdentDeliveryDateDetailGridConfig = this.listGetDeliveryDateDetailGridConfig(self);
         $scope.$on('RECEIVING_INSPECTION_RECORD_CHANGED', (event, arg) => {

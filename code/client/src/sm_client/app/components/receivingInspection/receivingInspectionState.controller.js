@@ -1,4 +1,4 @@
-// LINT_TAG A2D31A41B1A9B05836F2A75AEB0CE5861C1CE8AE63E5E131AF3F781F269815D6
+// LINT_TAG 2959E2CD525E7BBD09BD58CD7165EAB7BACB1FAE333F344F98A11B54B1F5380E
 'use strict';
 import ReceivingInspectionController from './receivingInspection.controller'
 
@@ -81,7 +81,7 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
 
     cancelChanges() {
         this.domain.cancelChanges();
-        // this.segmentScope.$broadcast('CANCEL_RECEIVING_INSPECTION_CHANGES');
+        // TODO: this.segmentScope.$broadcast('CANCEL_RECEIVING_INSPECTION_CHANGES');
     }
 
     saveChanges() {
