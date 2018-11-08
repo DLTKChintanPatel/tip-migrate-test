@@ -1,4 +1,4 @@
-// LINT_TAG 1EEBB0636F8CEEB10CD4AD15AF39AE38ADA5DCA79E4FB83BC92A9D384F0D7B04
+// LINT_TAG 4C3024C4784C045C3C0ABB7D5B06635059BAFF424266871F32A0BC05724FD867
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -23,6 +23,7 @@ import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
 import org.hibernate.criterion.DetachedCriteria;
+import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Projections;
 import org.hibernate.criterion.Restrictions;
 import org.hibernate.criterion.Subqueries;
@@ -89,6 +90,7 @@ public class DispositionCodesDAO {
         Criteria cr = session.createCriteria(GDispCodes.class);
         cr.add(Restrictions.in("businessUnit", businessUnits));
         cr.add(Restrictions.eq("RStatus", "A"));
+        cr.addOrder(Order.asc("disCode"));
         List<GDispCodes> gDispositionCodes = cr.list();
         return gDispositionCodes;
     }
@@ -140,6 +142,7 @@ public class DispositionCodesDAO {
         }
         cr.add(Restrictions.in("businessUnit", businessUnits));
         cr.add(Restrictions.eq("RStatus", "A"));
+        cr.addOrder(Order.asc("disCode"));
         List<GDispCodes> defectCodeForNc = cr.list();
 
         //If ForceDefectCodeBySecgroup is F then use GSecToDisCdRel only if it's not empty
@@ -181,6 +184,7 @@ public class DispositionCodesDAO {
         cr.add( Restrictions.in( "businessUnit", businessUnits ) );
         cr.add( Restrictions.eq( "RStatus", "A" ) );
         cr.add( Restrictions.in( "mrpDisCode", mrpList ) );
+        cr.addOrder(Order.asc("disCode"));
         List<GDispCodes> dispositionCodeList = cr.list();
         return dispositionCodeList;
     }
@@ -258,6 +262,7 @@ public class DispositionCodesDAO {
                cr.add(Restrictions.eq("markNoNaAppr", markNoNaAppr));
            }
         }
+        cr.addOrder(Order.asc("disCode"));
         List<GDispCodes> dispositionCodeList = cr.list();
         return dispositionCodeList;
     }
