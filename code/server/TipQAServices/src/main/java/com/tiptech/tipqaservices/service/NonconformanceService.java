@@ -1,4 +1,4 @@
-// LINT_TAG E1350C753E741AB28BCD24082DE29BFBDFE6E018408E652DFB1CD701DBA718EF
+// LINT_TAG B04ED408C077EC7A577F12B9C62773F26E53F2BE66EBDF090AD1926D2FC3D52C
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -3662,7 +3662,9 @@ public class NonconformanceService {
                     //Create out bound record on close
                     doMrbUploadClose(aNonconformance);
                 } else if (!clsOpen && ncTypeHistObj.getPventClsWOpnCa().equals("T")){
-                    response.setMessage("CLOSE_CA");
+                    if(!isCaClosed(aNonconformance)){
+                        response.setMessage("CLOSE_CA");
+                    }
                 } else if (!phyAcct) {
                     if (ncTypeHistObj.getPhysicalAccountability().equals("P")) {
                         response.setMessage("PHYSICAL_ACCOUNTABILITY_PREVENT");
