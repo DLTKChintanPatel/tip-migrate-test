@@ -1,4 +1,4 @@
-<div ng-show="vm.auditadministrationdomain.isCommodityRelationActive">
+<!-- <div ng-show="vm.auditadministrationdomain.isCommodityRelationActive">
     <div class="row white-bk" style="margin:0">
         <div class="col-sm-2 col-xs-1">
             <label>Commodity Code</label>
@@ -139,7 +139,7 @@
                 </a>
             </li>
             <li id="part_group_list" role="presentation" ui-sref-active="active" style="max-width:14em">
-                <!--<li id="auditTypeList" role="presentation">-->
+                <li id="auditTypeList" role="presentation">
                 <a id="tab_1" ng-attr-title="" class="inner_tab wrap-lablel" ui-sref="app.auditadministration.amprocesscodelist"
                     aria-controls="" role="tab">
                         Part Group List
@@ -154,7 +154,7 @@
         </ul>
         <ui-view></ui-view>
     </div>
-</div>
+</div> -->
 
 <div ng-show="!vm.auditadministrationdomain.isProcessRelationActive && !vm.auditadministrationdomain.isCommodityRelationActive && !vm.auditadministrationdomain.isPartGroupRelationActive">
     <ui-view></ui-view>

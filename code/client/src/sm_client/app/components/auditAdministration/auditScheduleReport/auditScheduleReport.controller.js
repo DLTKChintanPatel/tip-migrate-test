@@ -1,4 +1,4 @@
-// LINT_TAG CD5A434C0F7591CAEE7281182AE1D0FA8F6E03F7D08527860D2F9D58CD8EF6EF
+// LINT_TAG BD7399E68157A34470F10DA79BC59253A18FD8FE8E01C50276557659E6DF36CD
 'use strict';
 import $log from 'hlog';
 import auditAdministrationController from '../auditAdministration.controller';
@@ -60,7 +60,23 @@ class auditScheduleReportController extends auditAdministrationController {
     }
 
     triggerReport(){
-        this.downloadReport();
+        let ok = false;
+        if(this.record.waitingAudit){
+            ok = true;
+        }
+        if(this.record.startedAudit){
+            ok = true;
+        }
+        if(this.record.completedAudit){
+            ok = true;
+        }
+        if(ok){
+           this.downloadReport(); 
+        }else{
+            this.scope.$emit("SET_WARNING_MESS",this.vari[0].SELECT_INSPECTION_STATUS_FIRST);
+            angular.element('#warningMess').modal('show');
+        }
+        
     }
 
     downloadReport () {
@@ -112,7 +128,7 @@ class auditScheduleReportController extends auditAdministrationController {
 
         let params = {
             auditType: type,
-            amsn: this.record.amsn,
+            amSn: this.record.amsn,
             supplier: this.record.supplier ? this.record.supplier : "",
             siteCode: this.record.siteCode ? this.record.siteCode : "",
             location: this.record.location ? this.record.location : "",
