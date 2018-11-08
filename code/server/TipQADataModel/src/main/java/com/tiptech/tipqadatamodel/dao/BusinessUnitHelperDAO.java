@@ -1,4 +1,4 @@
-// LINT_TAG D795A624300BC4E8717A6F6BBBFE3202400B042902F781F39569544459E3E6F7
+// LINT_TAG 250BACD3BE9983B199BD2150F6B65856664F5EFBD60ECA335E3C009B92F0F65A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -16,7 +16,10 @@ import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.SnSetup;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.DateUtils;
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import java.math.BigDecimal;
+import java.nio.charset.Charset;
+import java.sql.Blob;
 import java.sql.CallableStatement;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -51,10 +54,14 @@ public class BusinessUnitHelperDAO {
     @Autowired
     SecurityDAO securityDAO;
     
-    public void createBusinessUnitInDb(GBusinessUnit businessUnitObj, Session session) throws Exception {
+    public void createBusinessUnitInDb(GBusinessUnit businessUnitObj, String lData, Session session) throws Exception {
         try{
-
-           session.save(businessUnitObj);
+            if(!isNullorEmpty(lData)){
+                //Blob blob = new javax.sql.rowset.serial.SerialBlob(lData);
+                Blob blob = org.hibernate.Hibernate.getLobCreator(session).createBlob(lData.getBytes(Charset.forName("UTF-8")));
+                businessUnitObj.setReportHeaderImage(blob);
+            }
+            session.save(businessUnitObj);
          
            AcIdsBum acIdsBum = businessUnitDAO.getAcIdsBumByBusinessUnitAndLoginId(businessUnitObj.getBusinessUnit(), businessUnitObj.getAdministrator(), businessUnitObj.getRevisedBy());
            AcIdsBumAudit acIdsBumAudit = new AcIdsBumAudit();

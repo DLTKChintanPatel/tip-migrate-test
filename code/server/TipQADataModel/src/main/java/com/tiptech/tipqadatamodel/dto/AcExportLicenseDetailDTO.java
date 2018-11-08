@@ -1,4 +1,4 @@
-// LINT_TAG 5931D7DE3A9B1CEC6959DA6B0B22E07CF8B191A630A6AB251EC995360AE28833
+// LINT_TAG B7AEC88E4845C23F830D3A4F07DA8814514D5D562DD623AA38ACF775DA9BBB14
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -14,7 +14,7 @@ import java.util.Date;
 
 public class AcExportLicenseDetailDTO extends AcExportLicenseDetail{
     
-    private String partDescription;
+    private String partDesc;
     private String partType;
     private String firstname;
     private String lastname;
@@ -37,18 +37,18 @@ public class AcExportLicenseDetailDTO extends AcExportLicenseDetail{
         this.setDateModified((Date) result[10]);
         this.setWhoModified((String) result[11]);
         this.setAcExportLicenseDetailPk(((BigDecimal) result[12]).longValue());
-        this.setPartDescription((String) result[13]);
+        this.setPartDesc((String) result[13]);
         this.setCountryName((String) result[14]);
         this.setFirstname((String) result[15]);
         this.setLastname((String) result[16]);
     }
-    
-    public String getPartDescription() {
-        return partDescription;
+
+    public String getPartDesc() {
+        return partDesc;
     }
 
-    public void setPartDescription(String partDescription) {
-        this.partDescription = partDescription;
+    public void setPartDesc(String partDesc) {
+        this.partDesc = partDesc;
     }
 
     public String getPartType() {

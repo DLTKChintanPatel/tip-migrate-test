@@ -1,4 +1,4 @@
-// LINT_TAG 2FB5F6EABF13F7BC68F57A35AD1D5F4AE90FAA3C8E19648C95A9B64EBE13DE4B
+// LINT_TAG 641C3218114E45DC890BED12E20DE0E7C3324A9DD5ACF947E5125DF195420995
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcGtAccess;
@@ -20,6 +20,7 @@ import com.tiptech.tipqadatamodel.dto.MenuItemDTO;
 import com.tiptech.tipqadatamodel.dto.SecGroupLoginRelDTO;
 import com.tiptech.tipqadatamodel.dto.SecurityGroupFindFormRequestDTO;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
+import com.tiptech.tipqadatamodel.util.PropertyUtil;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.math.BigDecimal;
 import java.util.ArrayList;
@@ -230,6 +231,7 @@ public class SecurityDAO extends BaseDAO {
             menuItemDTO.setMenuItem((String) row[3]);
             menuItemDTO.setMenuItemDesc((String) row[4]);
             menuItemDTO.setMenuItemDesc(StringHelper.removeSymbolsAndReplaceSpaceWithUnderScore(menuItemDTO.getMenuItemDesc()));
+            System.err.println("THE VALUE FOR KEY "+menuItemDTO.getMenuItemDesc()+ "in language file is : "+ PropertyUtil.getString(menuItemDTO.getMenuItemDesc()));
             menuItemDTO.setMenuType((String) row[5]);
             menuItemDTO.setModuleType((String) row[6]);
             bd = ((BigDecimal) row[7]);
