@@ -1,4 +1,4 @@
-// LINT_TAG A42618DF7BF14B9758D5D53551ACBE7819BF6E7E72AE1854D7DFEAB95F29B2FE
+// LINT_TAG 9BD39569EDCEBD7FA1AC6BD96AB0E5862A8FF335E4E47A116F2AC2387A03CDA
 'use strict';
 import $log from 'hlog';
 import { openAlternatePartFindForm } from '../../common/alternatePartFindForm/alternatePartFindForm.controller';
@@ -1551,6 +1551,7 @@ class NcIdentificationController extends NonconformanceController {
                     } else if (data.workOrder) {
                         let workOrder = data.workOrder;
                         this.workOrder = workOrder;
+                        this.ncRecord.ncLotQty = null;
                         this.checkNcQuantity();
                         this.dataLoading = true;
                         this.ncRecord.ncPn = workOrder.partNumber;
@@ -3216,6 +3217,7 @@ class NcIdentificationController extends NonconformanceController {
         gridConfig.editing = {
             "mode": 'cell'
         };
+        gridConfig.height = 350;
         gridConfig.bindingOptions = {
             "dataSource": 'vm.results',
             'editing.allowUpdating': 'vm.gridcanedit',

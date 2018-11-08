@@ -1,4 +1,4 @@
-// LINT_TAG A9014AC432B3C8CF06ED0999274B8BC6D2891004619A947CD03F5C3AB67E4E89
+// LINT_TAG 6CAE4F549F0109EF3E1A2B6CB5B7EB4DD1516B0C7308137B90E1E18C9C5896B9
 'use strict';
 //import $log from 'hlog';
 import globalProductParametersController from '../globalProductParameters.controller';
@@ -32,6 +32,10 @@ class globalProductParametersActivationController extends globalProductParameter
                 angular.element('#warningMess').modal('show');
             }
         } );
+
+        if($stateParams && $stateParams.accessType){
+            this.domain.viewOnly = $stateParams.accessType != "E";
+        }
     }
 
     getGSetup() {
