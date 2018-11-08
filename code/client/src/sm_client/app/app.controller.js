@@ -1,4 +1,4 @@
-// LINT_TAG 8F735A8CEEA7C7424327B9B4F2C07BD4B6AF1C2FD43F1E1478B118C02F3B936E
+// LINT_TAG BEE168E80B427F640A09A3B1C6F0F6DE81B8E898A32B2F612F3C7B448BEEFBBE
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2961,20 +2961,7 @@ class AppController extends ComponentController {
                         "ul": [
                             {
                                 "name": lang.CODE_MAINTENANCE,
-                                "li": [
-                                     {
-                                        "isVisible": true,
-                                        "name": "Commodity Rel",
-                                        "url": "app.auditadministration.amcommodityquery",
-                                        "accessType":  "E"
-                                    },
-                                    {
-                                        "isVisible": true,
-                                        "name": "Process Rel",
-                                        "url": "app.auditadministration.amprocessquery",
-                                        "accessType":  "E"
-                                    },
-                                ]
+                                "li": []
                             },
                             {
                                 "name": lang.GENERAL,
