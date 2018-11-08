@@ -1,4 +1,4 @@
-// LINT_TAG 93470267C5F65B168850A33EDE6907DD158F1A92CA22F432986A8551A13709B2
+// LINT_TAG A4660A622ADA3465DEF83BDA89BB412EE840E4945CDE61FCF3B18DDDEE457797
 'use strict';
 import $log from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -542,22 +542,22 @@ class SfeListController extends ShopFloorExecutionController {
         for (let i = 0; i < rarr.length; i++) {
             let val = rarr[i];
             switch (compare) {
-                case "EQ":
+                case "EQUALS":
                     if (lval == val) {
                         res = true;
                     }
                     break;
-                case "NE":
+                case "NOTEQ":
                     if (lval != val) {
                         res = true;
                     }
                     break;
-                case "GE":
+                case "GTEQ":
                     if (lval >= val) {
                         res = true;
                     }
                     break;
-                case "LE":
+                case "LTEQ":
                     if (lval <= val) {
                         res = true;
                     }
