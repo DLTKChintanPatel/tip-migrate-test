@@ -1,4 +1,4 @@
-// LINT_TAG ABD4619FE6AE5A00C4C8473826CBF3439A734D39BFC58E9F4F3441FFD96DE025
+// LINT_TAG B6C9D07B9B94EA3BCCC1226AC00FB8DDBED18DAE16F3DE2D5D9908DC05E97F7D
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
@@ -94,6 +94,21 @@ public class ReceivingInspectionController {
             }
         } catch (Exception e) {
             response = new RINonTraceableResultsResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "ri/updateRiIdentRecord", method = RequestMethod.PUT)
+    public RIIdentificationRecordDTO updateRiIdentificationRecord(@RequestBody RIIdentificationRecordDTO req) {
+        RIIdentificationRecordDTO response = null;
+        try {
+            if (true || (req != null && req.validate())) {
+                response = new RIIdentificationRecordDTO();
+            }
+        } catch (Throwable e) {
+            response = new RIIdentificationRecordDTO();
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
         }
