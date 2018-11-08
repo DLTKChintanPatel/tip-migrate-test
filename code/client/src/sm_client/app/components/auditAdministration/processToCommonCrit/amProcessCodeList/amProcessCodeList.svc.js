@@ -1,3 +1,4 @@
+// LINT_TAG 8405A0C64CE5A42565096154C02E6F662F8CE33930761AEEAEBC8FD29AE93D06
 'use strict';
 import $log from 'hlog';
 
@@ -9,22 +10,22 @@ class AmProcessCodeListService
 
     
 
-    getProcessListGridColumns() {
+    getProcessListGridColumns(lang) {
         let columns = [
             {
                 alignment: 'center',
                 dataField: 'processCode',
-                caption: 'Process Code',
+                caption: lang.PROCESS_CODE,
             }, 
             {
                 alignment: 'center',
                 dataField: 'processDesc',
-                caption: 'Description'
+                caption: lang.DESCRIPTION
             }, 
             {
                 alignment: 'center',
                 dataField: 'businessUnit',
-                caption: 'Business Unit'
+                caption: lang.BUSINESS_UNIT
             }
         ];
         return columns;

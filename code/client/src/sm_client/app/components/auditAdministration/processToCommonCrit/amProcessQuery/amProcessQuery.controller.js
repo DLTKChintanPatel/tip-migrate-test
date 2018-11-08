@@ -1,20 +1,20 @@
+// LINT_TAG 9EF875E2C60ACFDFA1FED91707C1C1EB29CF4BF2551FEEC93FE06F27590C6EB2
 'use strict';
 import $log from 'hlog';
-import AuditAdministrationController from '../../auditAdministration.controller';
+import ProcessToCommonRelation from '../amProcessToCommonRelation.controller';
 import GridController from '../../../grid/grid.controller';
 import { gridGetSelectedRowKeys , getGridInstance } from '../../../grid/grid.controller';
 
-class AmProcessQueryController extends AuditAdministrationController {
-    constructor(amProcessQueryService, dataService, $state, auditadministrationdomain, $stateParams, $q, $scope) {
-        super('amProcessQuery', dataService, auditadministrationdomain, $state, $stateParams, $q, $scope);
+class AmProcessQueryController extends ProcessToCommonRelation {
+    constructor(amProcessQueryService, dataService, $state, amprocesstocommonrelationdomain, $stateParams, $q, $scope) {
+        super('amProcessQuery', dataService, amprocesstocommonrelationdomain, amProcessQueryService, $state, $stateParams, $q, $scope);
         // super.activate();
         this.dataService = dataService;
         this.scope = $scope
         this.amProcessQueryService = amProcessQueryService;
-        this.auditadministrationdomain = auditadministrationdomain;
+        this.domain = amprocesstocommonrelationdomain;
         this.userData = this.dataService.getUser().getUserData();
-        this.auditadministrationdomain.clearScreenFlags();
-        this.auditadministrationdomain.isProcessRelationActive = true
+        this.domain.isProcessRelationActive = true
         this.scope.$broadcast('STATE_LOADED', this);
 
     }
@@ -32,10 +32,14 @@ class AmProcessQueryController extends AuditAdministrationController {
                 angular.element('#warningMessage').modal('show');
             }
             else{
-                this.auditadministrationdomain.cleanDomainForProcessToCommonCrit();
-                this.auditadministrationdomain.setProcessListForUI(data.processCodeList);
-                // this.auditadministrationdomain.setCommodityList({});
-                this.$state.go('app.auditadministration.amprocesscodelist');
+                this.domain.clearProcessToCommCritDomain();
+                if (data.processCodeList && data.processCodeList.length) {
+                    this.domain.setProcessListForUI(data.processCodeList);
+                } else {
+                    this.domain.setProcessListForUI([]);
+                }
+                
+                this.$state.go('app.amprocesstocommonrelation.amprocesscodelist');
             }
         })
     }
