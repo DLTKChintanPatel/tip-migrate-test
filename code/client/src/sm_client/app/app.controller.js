@@ -1,4 +1,4 @@
-// LINT_TAG D82226BB30AD19D4A7EFC759BD044318612FF0225FD5AB372DF7152C5A8B433E
+// LINT_TAG 399B74B5EE7619952F56398D27661F8C801D799E36ABA5D98D814055C1CC3E1
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2994,7 +2994,7 @@ class AppController extends ComponentController {
                                     {
                                         "isVisible": this.userCanViewPage('AMfrmAmProcToCrit389'),
                                         "name": lang.PROCESS_TO_COMMON_RELATION,
-                                        "url": "app.auditadministration.amprocessquery",
+                                        "url": "app.amprocesstocommonrelation.amprocessquery",
                                         "accessType": this.userData.menuAccessMap["AMfrmAmProcToCrit389"] ? this.userData.menuAccessMap["AMfrmAmProcToCrit389"].accessType : "N"
                                     },
                                     {

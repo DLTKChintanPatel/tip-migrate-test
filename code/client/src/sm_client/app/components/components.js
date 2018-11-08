@@ -1,4 +1,4 @@
-// LINT_TAG DEBA6F7D4A549C4E2C05A4FC4504622148E944CB98AD302FFCA6667A1EE33646
+// LINT_TAG 1538F54D5E297E593DD0FF8248732F74E327E629A915A73334C10A26E1AE33C4
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 import './nonconformance/nonconformance';
@@ -127,6 +127,7 @@ export default angular.module( 'app.components', [
     'app.accessControl',
     'app.receivinginspection',
     'app.amaudittypetocommonrelation',
-    'app.amcommoditytocommonrelation'
+    'app.amcommoditytocommonrelation',
+    'app.amprocesstocommonrelation'
 ] )
     .controller( 'ComponentController', ComponentController );

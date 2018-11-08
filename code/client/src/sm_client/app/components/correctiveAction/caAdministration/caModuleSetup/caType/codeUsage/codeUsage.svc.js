@@ -1,9 +1,13 @@
-// LINT_TAG D331F5605777F90776B44173FC821026E979E18F1B4E55D11D7BB22ED9D0C645
+// LINT_TAG 8C345846CC04BBB45FA0BA35643D4F98D62A05002396B4538D983A1B45C49CD1
 'use strict';
 
 class CodeUsageService {
     constructor(dataService) {
         this.dataService = dataService;
+    }
+
+    getCaProcessCodeListForCodeUsage(params) {
+        return this.dataService.getCaProcessCodeListForCodeUsage(params).then(result => result.data);
     }
 
     static factory(dataService) {

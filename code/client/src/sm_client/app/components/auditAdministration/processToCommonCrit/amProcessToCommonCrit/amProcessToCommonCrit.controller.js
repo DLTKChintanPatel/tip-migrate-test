@@ -1,28 +1,29 @@
-// LINT_TAG 54425CAE02BF874157EA81FF2C20482C4676566188246362324B5C8A9F453FE9
+// LINT_TAG FF1E90ABF4262928126BF0B67E30984B9614AB0F15AAE434C24011C3CBBF1D88
 'use strict';
 import $log from 'hlog';
-import AuditAdministrationController from '../../auditAdministration.controller';
+import ProcessToCommonRelation from '../amProcessToCommonRelation.controller';
 import GridController from '../../../grid/grid.controller';
 import { gridGetSelectedRowKeys , getGridInstance, gridSelectRows, gridSaveEditData, gridGetRowIndexByKey, gridGetSelectedRowsDataAll } from '../../../grid/grid.controller';
+import { openCommonCriteriaFindForm } from '../../../common/commonCriteriaFindForm/commonCriteriaFindForm.controller';
 
-class AmProcessToCommonCritController extends AuditAdministrationController {
-    constructor(amProcessToCommonCritService, dataService, $state, auditadministrationdomain, $stateParams, $q, $scope) {
-        super('amProcessToCommonCrit', dataService, auditadministrationdomain, $state, $stateParams, $q, $scope);
+class AmProcessToCommonCritController extends ProcessToCommonRelation {
+    constructor(amProcessToCommonCritService, dataService, $state, amprocesstocommonrelationdomain, $stateParams, $q, $scope, $compile) {
+        super('amProcessToCommonCrit', dataService, amprocesstocommonrelationdomain, amProcessToCommonCritService, $state, $stateParams, $q, $scope);
         // super.activate();
+        this.$compile = $compile;
+        this.scope = $scope;
         this.amProcessToCommonCritListGridContainer = 'amProcessToCommonCritListGridContainer';
         this.commonCritListGridContainer = 'commonCritListGridContainer'
         this.dataService = dataService;
         this.queryInactiveCriterias = false;
         this.isScreenReadOnly = false;
         this.amProcessToCommonCritService = amProcessToCommonCritService;
-        this.auditadministrationdomain = auditadministrationdomain;
+        this.domain = amprocesstocommonrelationdomain;
         this.userData = this.dataService.getUser().getUserData();
         if(this.userData.menuAccessMap.AMfrmAmProcToCrit389.accessType == "V"){
             this.isScreenReadOnly = true
         }
-        // this.gridInstance = null;
         this.amProcessToCommonCritListGridConfig = this.getProcessToCommonCritGridConfig();
-        this.commonCritListGridConfig = this.getCommonCritGridConfig();
         this.amProcessToCommonCritListGridData = [];
         this.commonCritListGridData = [];
         this.relatedCriteriaCodeList = [];
@@ -40,8 +41,8 @@ class AmProcessToCommonCritController extends AuditAdministrationController {
     }
 
     loadCommonCritList(){
-        let currentProcessCode = this.auditadministrationdomain.getCurrentProcessCodeData();
-        if(currentProcessCode && $('#processCode').val()){
+        let currentProcessCode = this.domain.getCurrentProcessCodeData();
+        if(currentProcessCode){
             let params ={
                 processCode: currentProcessCode.processCode,
                 businessUnit: this.userData.businessUnit,
@@ -53,17 +54,11 @@ class AmProcessToCommonCritController extends AuditAdministrationController {
             this.amProcessToCommonCritService.getAmProcessToCommonCriteriaList(params).then(data =>{
                 if(data.message){
                     this.warningMessage = data.message
-                    angular.element('#warningMessage').modal('show');
+                    angular.element('#processCodeCritWarningModal').modal('show');
                 }
                 else{
                     this.amProcessToCommonCritListGridData = data.processCodesToCommonCritList
                     this.originalGridData = angular.copy(this.amProcessToCommonCritListGridData);
-                    // if(currentProcessCode.businessUnit != this.userData.businessUnit){
-                    //     this.isScreenReadOnly = true
-                    // }
-                    // else{
-                    //     this.isScreenReadOnly = false
-                    // }
                 }
             })
         }
@@ -71,24 +66,16 @@ class AmProcessToCommonCritController extends AuditAdministrationController {
 
 
     getProcessToCommonCritGridConfig(){
+        const self = this;
         let gridConfig = new GridController().getGridDefaultConfig();
-        gridConfig['columns'] = this.amProcessToCommonCritService.getProcessToCommonCritListGridColumns();
+        gridConfig['columns'] = this.amProcessToCommonCritService.getProcessToCommonCritListGridColumns(lang);
         gridConfig['paging'] = {
             pageSize: 10
         }
         gridConfig['height'] = 500
 
         gridConfig['bindingOptions'] =  {
-            dataSource: 'vm.results',
-            // 'editing.allowUpdating': 'vm.gridcanupdate',  
-            // 'editing.allowAdding': false, 
-        }
-
-        gridConfig.editing = {
-            mode: "row",
-            allowUpdating: !this.isScreenReadOnly,
-            allowAdding: false,
-            allowDeleting: false
+            dataSource: 'vm.results'
         }
 
         let superOnContentReady = gridConfig['onContentReady'];
@@ -116,6 +103,28 @@ class AmProcessToCommonCritController extends AuditAdministrationController {
                 return;
             e.rowElement.addClass('myRow').data('keyValue', e.key);
         }
+
+        let superCustomizeColumns = gridConfig.customizeColumns;
+        gridConfig.customizeColumns = (columns, refreshColumnOnly) => {
+            superCustomizeColumns(columns);
+            if(refreshColumnOnly){
+                return;
+            } 
+            $.each(columns, function (index, col) {
+                if (col.dataField === 'critCode') {
+                    col.cellTemplate = (container, options) => {
+                        if (options.data.critCode) {
+                            container.append(`${options.data.critCode} `);
+                        } else {
+                            container.append(`${""} `);
+                        }
+                        if (options.data.businessUnit == self.userData.businessUnit) {
+                            container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right" ng-click="vm.openCommonCritGridFindForm(${options.rowIndex})"></i>`)(self.scope));
+                        }
+                    };
+                }
+            });
+        };
         return gridConfig;   
     }
 
@@ -163,36 +172,12 @@ class AmProcessToCommonCritController extends AuditAdministrationController {
         });
     }
 
-    findCommonCrit(){
-        let params = {
-            commonCritCode: this.commonCritCode ? this.commonCritCode.toUpperCase() : this.commonCritCode,
-            description: this.commonCritDescription,
-            businessUnit: this.userData.businessUnit,
-            parentBusinessUnit: this.userData.masterBusinessUnit,
-            allowQueryLbuCodeMaint: this.userData.consolidatedSecurityGroup.allowQueryLbuCodeMaint
-        }
-        this.amProcessToCommonCritService.findCommonCritForAudit(params).then(data =>{
-            if(data.message){
-                this.warningMessage = data.message
-                angular.element('#warningMessage').modal('show');
-            }
-            else{
-                this.commonCritListGridData = data.auditCommonCriteriaList
-                angular.element('#amproc2comcritResult').trigger('click');
-            }
-        })
-    }
+    openCommonCritQueryModal(){
+        this.gridDataCopyBeforeInserting = angular.copy(this.amProcessToCommonCritListGridData);
 
-    openCommonCritQueryModalForProcess(){
-        if(this.auditadministrationdomain.getCurrentProcessCodeData().processCode){
-            angular.element('#commonCriteriaQueryModal2').modal('show');
-            this.commonCritListGridData = []
-            this.clearFields();
-            angular.element('#amproc2comcritQuery').trigger('click');
-        }
-        else{
-            angular.element('#commonCriteriaQueryModal2').modal('hide');
-        }
+        this.multiSelectCommonCritFindForm = true;
+        angular.element('#commonCriteriaQuery').modal('show');
+        openCommonCriteriaFindForm(this, 'AM', true);
     }
 
     clearFields(){
@@ -204,101 +189,53 @@ class AmProcessToCommonCritController extends AuditAdministrationController {
         this.clearFields();
     }
 
-    getCommonCritGridConfig(){
-        let gridConfig = new GridController().getGridDefaultConfig();
-        gridConfig['columns'] = this.amProcessToCommonCritService.getCommonCritListGridColumns();
-        gridConfig['paging'] = {
-            pageSize: 10
-        }
-        gridConfig['selection'] = {
-            mode: "multiple"
-        }
-        gridConfig['height'] = 300
-        gridConfig['bindingOptions'] =  {
-            dataSource: 'vm.results',
-        }
-        let superOnContentReady = gridConfig['onContentReady'];
-        gridConfig['onContentReady'] = (e) => {   
-            $log.info('onContentReady');
-            superOnContentReady(e); 
-            let dataGrid = getGridInstance(this.commonCritListGridContainer);
-            let keys = dataGrid.getSelectedRowKeys();
-            if (keys.length == 0) {
-                e.component.selectRowsByIndexes(0);
-            }
-        }
-        gridConfig['onSelectionChanged'] = (e) => {    
-            $log.info('onSelectionChanged', e);
-        }
-        gridConfig['onRowClick'] = (e) => {
-            $log.info('onRowClick', e);
-        }
-        return gridConfig;   
+    openCommonCritGridFindForm(index) {
+        let dataGrid = getGridInstance(this.amProcessToCommonCritListGridContainer);
+        this.locationGridKey = dataGrid.getKeyByRowIndex(index);
+        this.gridDataCopyBeforeInserting = angular.copy(this.amProcessToCommonCritListGridData);
+        this.oldRecord = this.locationGridKey;
+
+        this.multiSelectCommonCritFindForm = false;
+        angular.element('#commonCriteriaQuery').modal('show');
+        openCommonCriteriaFindForm(this, 'AM', false);
     }
 
-    commonCritGridClickCancel(){
-        angular.element('#commonCriteriaQueryModal2').modal('hide');
-    }
+    commonCriteriaFindFormGridClickOK (selectedCriterias) {
+        angular.element('#commonCriteriaQuery').modal('hide');
 
-    commonCritGridClickOK(){
-        let dataGrid = getGridInstance(this.commonCritListGridContainer);
-        let selectedCriterias = dataGrid.getSelectedRowsData();
-        if(selectedCriterias && selectedCriterias.length > 0){
-            let currentProcessCode = this.auditadministrationdomain.getCurrentProcessCodeData();
-            let allRecords = []
-            let params ={
-                processCode: currentProcessCode.processCode,
-                businessUnit: this.userData.businessUnit,
-                parentBusinessUnit: this.userData.masterBusinessUnit,
-                allowQueryLbuCodeMaint: this.userData.consolidatedSecurityGroup.allowQueryLbuCodeMaint,
-                activatedCriterias: false,
-                getAllRecords: true
-            }
-            this.amProcessToCommonCritService.getAmProcessToCommonCriteriaList(params).then(data =>{
-                if(data.message){
-                    this.warningMessage = data.message
-                    angular.element('#warningMessage').modal('show');
-                }
-                else{
-                    if(data.processCodesToCommonCritList){
-                        for(let i = 0;i<data.processCodesToCommonCritList.length;i++){
-                            allRecords.push(data.processCodesToCommonCritList[i].critCode);
-                        }
-                        let isCritExist = false;
-                        let duplicateCritCode = ""
-                        for(let i=0;i<selectedCriterias.length ; i++){
-                            if(allRecords.includes(selectedCriterias[i].critCode)){
-                                duplicateCritCode = selectedCriterias[i].critCode
-                                isCritExist = true;
-                                break
-                            }
-                        }
-                        angular.element('#commonCriteriaQueryModal2').modal('hide');
-                        if(isCritExist == true){
-                            this.warningMessage = "Common Criteria Code " + duplicateCritCode +" already exists in the Process to Common Criteria Relation. Please select again."
-                            angular.element('#warningMessage').modal('show');
-                        }
-                        else{
-                            for(let i=0;i<selectedCriterias.length ; i++){
-                                let criteriaObj ={
-                                    critCode: selectedCriterias[i].critCode,
-                                    critDesc: selectedCriterias[i].critDesc,
-                                    critCodeOrder: selectedCriterias[i].critCodeOrder,
-                                    origBusinessUnit: selectedCriterias[i].businessUnit,
-                                    businessUnit: this.userData.businessUnit,
-                                    processCode: this.auditadministrationdomain.getCurrentProcessCodeData().processCode,
-                                    rStatus: "A"
-                                }
-                                this.amProcessToCommonCritListGridData.push(criteriaObj)
-                            }
+        if (selectedCriterias && selectedCriterias.length) {
+            const currentCritCodes = this.amProcessToCommonCritListGridData.map(crit => crit.critCode);
+            const hasDuplicate = selectedCriterias.some(crit => currentCritCodes.includes(crit.critCode));
 
-                            this.saveProcessToCommonCritData();
-                            this.commonCritListGridData = []
-                            this.clearFields()
-                        }
+            if (hasDuplicate) {
+                this.warningMessage = DUPLICATE_CRITERIA_EXISTS;
+                angular.element('#processCodeCritWarningModal').modal('show');
+            } else if(!this.multiSelectCommonCritFindForm) {
+                this.locationGridKey.critCode = selectedCriterias[0].critCode;
+                this.locationGridKey.critDesc = selectedCriterias[0].critDesc;
+                this.locationGridKey.critCodeOrder = selectedCriterias[0].critCodeOrder;
+                this.locationGridKey.businessUnit = selectedCriterias[0].businessUnit;
+                this.locationGridKey.origBusinessUnit = selectedCriterias[0].businessUnit;
+                this.locationGridKey.rStatus = 'A';
+                this.locationGridKey.processCode = this.domain.getCurrentProcessCodeData().processCode;
+                this.relationDataEdited = true;
+                this.relationNewRecord = true;
+            } else {
+                for(let i=0;i<selectedCriterias.length ; i++){
+                    let criteriaObj ={
+                        critCode: selectedCriterias[i].critCode,
+                        critDesc: selectedCriterias[i].critDesc,
+                        critCodeOrder: selectedCriterias[i].critCodeOrder,
+                        origBusinessUnit: selectedCriterias[i].businessUnit,
+                        businessUnit: this.userData.businessUnit,
+                        processCode: this.domain.getCurrentProcessCodeData().processCode,
+                        rStatus: "A"
                     }
+                    this.amProcessToCommonCritListGridData.push(criteriaObj)
                 }
-            })
+
+                this.saveProcessToCommonCritData();
+            }
         }
     }
 
@@ -306,7 +243,7 @@ class AmProcessToCommonCritController extends AuditAdministrationController {
         if(this.amProcessToCommonCritListGridData && this.amProcessToCommonCritListGridData.length >0){
             let params = {
                 auditProcessCodeToCommonCritList: this.amProcessToCommonCritListGridData,
-                processCode: this.auditadministrationdomain.getCurrentProcessCodeData().processCode,
+                processCode: this.domain.getCurrentProcessCodeData().processCode,
                 businessUnit: this.userData.businessUnit,
                 parentBusinessUnit: this.userData.masterBusinessUnit,
                 allowQueryLbuCodeMaint: this.userData.consolidatedSecurityGroup.allowQueryLbuCodeMaint,
@@ -316,7 +253,7 @@ class AmProcessToCommonCritController extends AuditAdministrationController {
             this.amProcessToCommonCritService.saveProcessToCommonCritData(params).then(data =>{
                 if(data.message){
                     this.warningMessage = data.message
-                    angular.element('#warningMessage').modal('show');
+                    angular.element('#processCodeCritWarningModal').modal('show');
                 }
                 else{
                     this.loadCommonCritList()
@@ -338,14 +275,14 @@ class AmProcessToCommonCritController extends AuditAdministrationController {
                     critCodeOrder: selectedCriterias[i].critCodeOrder,
                     origBusinessUnit: selectedCriterias[i].origBusinessUnit,
                     businessUnit: selectedCriterias[i].businessUnit,
-                    processCode: this.auditadministrationdomain.getCurrentProcessCodeData().processCode,
+                    processCode: this.domain.getCurrentProcessCodeData().processCode,
                     rStatus: "A"
                 }
                 criteriasToBeActivated.push(criteriaObj)
             }
             let params = {
                 auditProcessCodeToCommonCritList:criteriasToBeActivated ,
-                processCode: this.auditadministrationdomain.getCurrentProcessCodeData().processCode,
+                processCode: this.domain.getCurrentProcessCodeData().processCode,
                 businessUnit: this.userData.businessUnit,
                 parentBusinessUnit: this.userData.masterBusinessUnit,
                 allowQueryLbuCodeMaint: this.userData.consolidatedSecurityGroup.allowQueryLbuCodeMaint,
@@ -355,7 +292,7 @@ class AmProcessToCommonCritController extends AuditAdministrationController {
             this.amProcessToCommonCritService.saveProcessToCommonCritData(params).then(data =>{
                 if(data.message){
                     this.warningMessage = data.message
-                    angular.element('#warningMessage').modal('show');
+                    angular.element('#processCodeCritWarningModal').modal('show');
                 }
                 else{
                     this.loadCommonCritList()
@@ -370,7 +307,7 @@ class AmProcessToCommonCritController extends AuditAdministrationController {
         if( selectedCriteriaRelationToBeDeactivated &&  selectedCriteriaRelationToBeDeactivated.length > 0 && selectedCriteriaRelationToBeDeactivated[0].businessUnit == this.userData.businessUnit){
             let params = {
                 auditProcessCodeToCommonCritList: selectedCriteriaRelationToBeDeactivated,
-                processCode: this.auditadministrationdomain.getCurrentProcessCodeData().processCode,
+                processCode: this.domain.getCurrentProcessCodeData().processCode,
                 businessUnit: this.userData.businessUnit,
                 parentBusinessUnit: this.userData.masterBusinessUnit,
                 allowQueryLbuCodeMaint: this.userData.consolidatedSecurityGroup.allowQueryLbuCodeMaint,
@@ -380,7 +317,7 @@ class AmProcessToCommonCritController extends AuditAdministrationController {
             this.amProcessToCommonCritService.saveProcessToCommonCritData(params).then(data =>{
                 if(data.message){
                     this.warningMessage = data.message
-                    angular.element('#warningMessage').modal('show');
+                    angular.element('#processCodeCritWarningModal').modal('show');
                 }
                 else{
                     this.loadCommonCritList()
@@ -399,7 +336,7 @@ class AmProcessToCommonCritController extends AuditAdministrationController {
             critCodeOrder: '',
             origBusinessUnit: '',
             businessUnit: this.userData.businessUnit,
-            processCode: this.auditadministrationdomain.getCurrentProcessCodeData().processCode,
+            processCode: this.domain.getCurrentProcessCodeData().processCode,
             rStatus: "A"
         }
 
@@ -407,7 +344,6 @@ class AmProcessToCommonCritController extends AuditAdministrationController {
         const newRowIndex = this.amProcessToCommonCritListGridData.length - 1;
         const dataGrid = getGridInstance(this.amProcessToCommonCritListGridContainer);
         dataGrid.selectRowsByIndexes(newRowIndex);
-        dataGrid.editRow(newRowIndex);
     }
 
     rowCancelChanges() {
