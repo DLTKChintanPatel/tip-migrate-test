@@ -1,4 +1,4 @@
-// LINT_TAG D98218C89E0394EBF40EABCE14935864D47C454BE94230E18C006CB5F33458A8
+// LINT_TAG E9748803B1AA39D10D5560CFFEEA2C1294336D01F3EA9C8E7A163A17305AD706
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2277,9 +2277,21 @@ class AppController extends ComponentController {
                                 "name": lang.CODE_MAINTENANCE,
                                 "li": [
                                     {
-                                        "isVisible": true,//TODO: need to update
-                                        "name": lang.TASK_CODE,
+                                        "isVisible": true,////Please use DMfrmGTaskCodes649
+                                        "name": lang.TASK_CODE, 
                                         "url": "#"//TODO: need to update
+                                    },
+                                    {
+                                        "isVisible": this.userCanViewPage('DMfrmDmCategoryCode649'),
+                                        "name": lang.DM_CATEGORY,
+                                        "url": "app.dashboard", //dummy one
+                                        "accessType": this.userData.menuAccessMap["DMfrmDmCategoryCode649"] ? this.userData.menuAccessMap["DMfrmDmCategoryCode649"].accessType : "N"
+                                    },
+                                    {
+                                        "isVisible": this.userCanViewPage('DMfrmGKeyword649'),
+                                        "name": lang.KEYWORD,
+                                        "url": "app.dashboard", //dummy one
+                                        "accessType": this.userData.menuAccessMap["DMfrmGKeyword649"] ? this.userData.menuAccessMap["DMfrmGKeyword649"].accessType : "N"
                                     }
                                 ]
                             },
