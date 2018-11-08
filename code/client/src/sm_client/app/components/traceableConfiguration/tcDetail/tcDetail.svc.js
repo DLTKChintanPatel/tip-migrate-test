@@ -1,4 +1,4 @@
-// LINT_TAG 832BA6946F52E77FD0A4579B3BA38133E4E723CC2CEB71D7A9252DD8BAC00DB6
+// LINT_TAG 2B7DDD37F79476C96BD8E54039A0609C5594F3F25E2A9E92083C6AEE0BF22AD1
 'use strict';
 import $log from 'hlog';
 import { getGridInstance } from '../../grid/grid.controller';
@@ -725,10 +725,10 @@ class tcDetailService {
             },
             {
                 "alignment":    'center',
-                "dataField":    'operationCode',
-                "allowEditing": false,
-                "visible":      false,
-                "caption":      lang.OPERATION_CODE
+                "dataField":    'stepOrder',
+                "allowEditing": userCanEdit,
+                "visible":      true,
+                "caption":      lang.STEP_ORDER
             },
             {
                 "alignment":    'center',
@@ -1535,6 +1535,9 @@ class tcDetailService {
                     entry[key] = snLowerLevel[key];
                 }
                 thisScope.tcLowerLevelList.push( entry );
+                if(!thisScope.isOperationalizedBom && snLowerLevel.stepOrder && snLowerLevel.stepOrder != 0) {
+                    thisScope.isOperationalizedBom = true;
+                }
             }
         }
         this.nextId = 0;

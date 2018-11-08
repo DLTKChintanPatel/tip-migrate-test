@@ -1,9 +1,9 @@
-// LINT_TAG 8BFF70FAD16B2CED41A06D4A978813C204E42C7C4AEB8F48F0AAAEC2734C4F57
+// LINT_TAG 65F86BC11132AD0EE2C2DFE5C89CDA533C3C626012739557111E65302FECDE8F
 'use strict';
 import $log from 'hlog';
 import CommodityToCommonRelation from '../amCommodityToCommonRelation.controller';
 import GridController from '../../../grid/grid.controller';
-import { gridGetSelectedRowKeys , getGridInstance } from '../../../grid/grid.controller';
+import { gridGetSelectedRowKeys , getGridInstance, gridDoubleClick } from '../../../grid/grid.controller';
 
 class AmCommodityCodeListController extends CommodityToCommonRelation {
     constructor(amCommodityCodeListService, dataService, $state, amcommoditytocommonrelationdomain, $stateParams, $q, $scope) {
@@ -31,7 +31,7 @@ class AmCommodityCodeListController extends CommodityToCommonRelation {
 
     getGridConfig(){
         let gridConfig = new GridController().getGridDefaultConfig();
-        gridConfig['columns'] = this.amCommodityCodeListService.getCommodityListGridColumns();
+        gridConfig['columns'] = this.amCommodityCodeListService.getCommodityListGridColumns(this.vari[0]);
         gridConfig['paging'] = {
             pageSize: 10
         }
@@ -87,7 +87,9 @@ class AmCommodityCodeListController extends CommodityToCommonRelation {
         }
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
-            this.changeState();
+            if (gridDoubleClick(e)) {
+                this.changeState();
+            }
             
         }
         gridConfig['onDisposing'] = (e) => {

@@ -1,4 +1,4 @@
-// LINT_TAG C493A6D85F0CE70F85BE691A2B36A2D50E1F8C6D66FBE780168BD5D7238DCA76
+// LINT_TAG 7563AEABE93FA7A4CB0CB94CC8B38C188554C0036EFBD7E4EEE0DC9F01B59E0D
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -1632,8 +1632,9 @@ class ShopFloorExecutionController extends ComponentController {
             this.getSnSetup();
         }
         this.showCurrentOperationSelected = true;
+        this.isOperationalizedBom = false; //Initializing this flag
         this.gridCanEdit = !this.recordIsViewOnly;
-        this.tcLowerLevelGridContainer = 'tcLowerLevelGridContainer';
+        this.tcLowerLevelGridContainer = 'tcLowerLevelShopDataGridContainer';
         this.tcLowerLevelConfigGenericName = 'tcLowerLevelShopData';
         this.tcLowerLevelList = this.getTcLowerLevelListForMassDataEntry();
         this.isSerialized = ( this.domain.selectedWorkOrderData.woSerialCount && this.domain.selectedWorkOrderData.woSerialCount > 0 ) ? true : false;
@@ -3261,11 +3262,11 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     getTcLowerLevelListForMassDataEntry () {
+        let self = this;
         let deferred = this.$q.defer();
         let params = {
             "businessUnit": this.userData.businessUnit,
             "workOrder":    this.domain.selectedWorkOrderData.workOrder,
-            "ulOperation":  this.showCurrentOperationSelected ? this.domain.currentOperationInfo.woOperationStepRecord.operationCode : null
         };
         this.tcDetailService.filterTraceableConfiguration( params ).then( data => {
             $log.info( "getTcLowerLevelList: ", data );
@@ -3279,7 +3280,14 @@ class ShopFloorExecutionController extends ComponentController {
                 this.mapSource = {};
                 this.newData = {} ;
                 this.tcDetailService.updateTcDetailData( data.itemList, this );
-                this.tcLowerLevelGridConfig = this.getLowerLevelGridConfig( !this.recordIsViewOnly, this.isSerialized );
+                if(!this.isOperationalizedBom) {
+                    this.showCurrentOperationSelected = false;
+                } else {
+                    this.showCurrentOperationSelected = true;
+                }
+                setTimeout(function () {
+                    self.filterChange(self);
+                }, 300)
                 return deferred.resolve( [] );
             }
         } );
@@ -3425,7 +3433,8 @@ class ShopFloorExecutionController extends ComponentController {
 
     toggleShowCurrentOperation () {
         this.showCurrentOperationSelected = !this.showCurrentOperationSelected;
-        this.getTcLowerLevelListForMassDataEntry();
+        // this.getTcLowerLevelListForMassDataEntry();
+        this.filterChange(this);
     }
 
     openZoomMemoForm ( element ) {
@@ -3495,6 +3504,41 @@ class ShopFloorExecutionController extends ComponentController {
                     this.loadWoOperationsList( this.domain.selectedWorkOrderData, this );
                 } );
             }
+        }
+    }
+
+    filterChange ( self ) {
+        if ( !self ) {
+            self = this;
+        }
+
+        let opFilter = null;
+        let comboFilter = null;
+
+        if ( self.showCurrentOperationSelected ) {
+            if ( self.domain.currentOperationInfo.woOperationStepRecord ) {
+                let currentOp = self.domain.currentOperationInfo.woOperationStepRecord;
+                opFilter = [
+                    // [ "stepOrder", "=", null ],
+                    // "or",
+                    // [
+                        [ "stepOrder", "=", currentOp.stepOrder ]
+                    // ]
+                ];
+            }
+        }
+
+        if ( opFilter ) {
+            comboFilter = [];
+            if ( opFilter ) {
+                comboFilter.push( opFilter );
+            }
+        }
+        let dataGrid = getGridInstance( self.tcLowerLevelGridContainer );
+        if ( dataGrid && comboFilter ) {
+            dataGrid.filter( comboFilter );
+        } else if ( dataGrid && !comboFilter ) {
+            dataGrid.clearFilter();
         }
     }
 }

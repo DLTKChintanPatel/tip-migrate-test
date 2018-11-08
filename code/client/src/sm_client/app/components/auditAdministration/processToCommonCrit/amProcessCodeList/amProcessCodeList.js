@@ -1,3 +1,4 @@
+// LINT_TAG 72D1EB086D8008E18CEBF0B92C4024818658859B986E5566CAF3D75F5298D1A7
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -18,7 +19,7 @@ let amprocesscodelist = angular.module('amprocesscodelist', [
         $urlRouterProvider.otherwise('/');
 
         $stateProvider
-            .state('app.auditadministration.amprocesscodelist', {
+            .state('app.amprocesstocommonrelation.amprocesscodelist', {
                 url: '/amprocesscodelist',
                 template: '<amprocesscodelist></amprocesscodelist>'
             });

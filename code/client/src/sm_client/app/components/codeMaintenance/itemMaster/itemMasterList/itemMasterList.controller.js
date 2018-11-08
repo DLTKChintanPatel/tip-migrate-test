@@ -3,7 +3,7 @@
 import $log from 'hlog';
 import ItemMasterController from '../itemMaster.controller';
 import GridController from '../../../grid/grid.controller';
-import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig, gridGetRowIndexByKey } from '../../../grid/grid.controller';
+import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig, gridGetRowIndexByKey, gridDoubleClick } from '../../../grid/grid.controller';
 import { openPartNumberFindForm } from '../../../common/partNumberFindForm/partNumberFindForm.controller';
 import { openRouteCodeFindForm } from '../../../common/routeCodeFindForm/routeCodeFindForm.controller';
 import { openCountryCodeFindForm } from '../../../common/countryCodeFindForm/countryCodeFindForm.controller';
@@ -29,6 +29,8 @@ class ItemMasterListController extends ItemMasterController {
         this.qyeryButton = false;
         this.repaintGrid = false;
         this.firstLoad = true;
+        this.clickTimer = null;
+        this.lastRowCLickedId = null;
         this.cotsItemArray = ["","T","F"];
 
         var self = this;
@@ -81,6 +83,16 @@ class ItemMasterListController extends ItemMasterController {
             this.repaintGrid = true;
             this.itemmasterdomain.newQueryExecuted = false
             this.itemmasterdomain.currentRecordIndex = 0;
+            if(this.itemmasterdomain.accessType != 'E'){
+                this.itemmasterdomain.createNewDisable = true;
+                this.itemmasterdomain.deleteDisable = true;
+            }
+            else if(this.itemMasterList && this.itemMasterList.length > 0){
+                this.itemmasterdomain.createNewDisable = false;
+                this.itemmasterdomain.deleteDisable = false;
+            }
+        }
+        else{
             if(this.itemmasterdomain.accessType != 'E'){
                 this.itemmasterdomain.createNewDisable = true;
                 this.itemmasterdomain.deleteDisable = true;
@@ -177,11 +189,17 @@ class ItemMasterListController extends ItemMasterController {
             // self.domain.clear();
         };
         gridConfig.onRowClick = ( e ) => {
-            this.itemmasterdomain.currentItemMasterRecordIndex = this.itemmasterdomain.currentGridResults.indexOf( e.data );
-            this.itemmasterdomain.selectedListRow = this.itemmasterdomain.currentGridResults[this.itemmasterdomain.currentItemMasterRecordIndex];
-            this.changeSelectedRow()
-            this.navigateToDetailPage();
-
+            if (this.clickTimer && this.lastRowCLickedId === e.rowIndex) {
+                clearTimeout(this.clickTimer);
+                this.clickTimer = null;
+                this.lastRowCLickedId = e.rowIndex;
+                self.loadClickedRowData(e, true);
+            } else {
+                this.clickTimer = setTimeout(function () {
+                    self.loadClickedRowData(e, false);
+                }, 350);
+            }
+            this.lastRowCLickedId = e.rowIndex;
         };
         gridConfig.onRowRemoving = ( e ) => {
             $log.info( 'onRowRemoving', e );
@@ -197,6 +215,16 @@ class ItemMasterListController extends ItemMasterController {
         };
         return gridConfig;
     }
+
+    loadClickedRowData(e, isNavigate){
+        this.itemmasterdomain.currentItemMasterRecordIndex = this.itemmasterdomain.currentGridResults.indexOf( e.data );
+        this.itemmasterdomain.selectedListRow = this.itemmasterdomain.currentGridResults[this.itemmasterdomain.currentItemMasterRecordIndex];
+        this.changeSelectedRow()
+        if(isNavigate){
+            this.navigateToDetailPage();
+        }
+    }
+
 
     changeSelectedRow () {
         let dataGrid = getGridInstance( this.itemMasterListGridContainer );
@@ -218,10 +246,7 @@ class ItemMasterListController extends ItemMasterController {
     }
     
     navigateToDetailPage(){
-        // if(this.$state.current.name.includes("app.shopfloorexecution.sfeworkinstruction.sfeworkinstructionspecificcriteria")){
-        //     this.$state.go( 'app.shopfloorexecution.sfeworkinstruction.sfeworkinstructionspecificcriteria.sfeworkinstructionspeccritdetail' ); 
-        // }
-        
+        this.$state.go( 'app.itemmaster.itemmasterpartnumber' ); 
     }
 
     storeCurrentBuDataInDomain(record){

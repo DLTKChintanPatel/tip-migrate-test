@@ -1,4 +1,4 @@
-// LINT_TAG C927B455B1490EEFEDF422C878FA5F979E03B410BF80250C86463DBC72E848A4
+// LINT_TAG 65512AB97F844913932F7771D9F9AB9E85F8615EB0FAAA4FA0D8B57647E170FE
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -404,6 +404,34 @@ class DataService {
         //return the promise
         return promise;
     */
+    }
+
+    //Convert date object into detailed date string (mm/dd/yyy hh:mm:ss)
+    dateToFrmtDateDetailed(dateObj) {
+        if (dateObj) {
+            let date = new Date(dateObj);
+            let str = "" + (date.getMonth() + 1);
+            let pad = "00";
+            let month = pad.substring(0, pad.length - str.length) + str;
+            str = "" + date.getDate();
+            let day = pad.substring(0, pad.length - str.length) + str;
+            pad = "0000";
+            str = "" + date.getFullYear();
+            let year = pad.substring(0, pad.length - str.length) + str;
+            pad = "00";
+            str = "" + date.getHours();
+            let hours = pad.substring(0, pad.length - str.length) + str;
+            str = "" + date.getMinutes();
+            let minutes = pad.substring(0, pad.length - str.length) + str;
+            str = "" + date.getSeconds();
+            let seconds = pad.substring(0, pad.length - str.length) + str;
+            let amOrPm = hours >= 12 ? ' pm' : ' am';
+
+            let frmtDate = (month + '/' + day + '/' + year + " " + hours + ":" + minutes + ":" + seconds + amOrPm);
+            return frmtDate;
+        } else {
+            return null;
+        }
     }
 
     //    @RequestMapping(value = "/memo", method = RequestMethod.PUT)
@@ -1719,6 +1747,14 @@ class DataService {
 
     updateSaveCaTypeRecord(params) {
         return this.doPut('ca/updateSaveCaTypeRecord', params);
+    }
+
+    getCaProcessCodeListForCodeUsage(params) {
+        return this.doPut('ca/getCaProcessCodeList', params);
+    }
+
+    getCaTypeApprGroupRelList(params) {
+        return this.doPut('ca/getCaTypeApprGroupRelList', params);
     }
 
     validatePO ( params ) {
@@ -4211,7 +4247,7 @@ class DataService {
         return this.doPut("securityGroup/getAllActiveType", params);
     }
 
-    //Record Lock
+
     findApprovalGroup(params) {
         return this.doPut("ac/getApprovalGroupsList", params);
     }
@@ -4264,6 +4300,10 @@ class DataService {
 
     getRIIdent(params) {
         return this.doPut("ri/getRiIdentRecord", params);
+    }
+
+    updateRiIdentificationRecord(params) {
+        return this.doPut("ri/updateRiIdentRecord", params);
     }
 
     //AC Business Unit Setup
@@ -4455,6 +4495,14 @@ class DataService {
     }
     AmTypeToCommCritAuditList(params){
        return this.doPut('audit/AmTypeToCommCritAuditList', params); 
+    }
+
+    saveAMPartGroupToCommonCritData(params) {
+        return this.doPut('audit/amPartGroupToCommonCritSaveOrUpdate', params);
+    }
+
+    getAMPartGroupToCommonCriteriaList(params) {
+        return this.doPut('audit/getAmPartGroupToCommonCritRelList', params);
     }
 
     static factory ( $q, $http, restService ) {

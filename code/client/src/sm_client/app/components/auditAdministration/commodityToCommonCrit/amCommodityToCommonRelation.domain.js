@@ -1,4 +1,4 @@
-// LINT_TAG DED1BC97B9E6A607B04E07ECE627AAB78E569DC096431D98AEF753646E185DC2
+// LINT_TAG 453E86ADA83DCDE449113ADB6E29F7FA507CAC0EAF4B795EDEA418C0440A8A1
 'use strict';
 import $log from 'hlog';
 
@@ -27,6 +27,7 @@ class CommodityToCommonRelationDomain {
     }
 
     setCurrentCommodityCodeData(data){
+        this.currentRecordIndex = this.commodityListForUI.findIndex(commodity => commodity.commRefNum === data.commRefNum);
         this.currentCommodityCodeData = data
     }
 
@@ -40,14 +41,6 @@ class CommodityToCommonRelationDomain {
 
     setCommodityListForUI(data){
         this.commodityListForUI = data
-    }
-
-    cleanDomainForCommodityToCommonCrit(){
-        this.commodityList = []
-        this.currentCommodityCodeData ={};
-        this.currentCommodityRecordIndex = 0
-        this.commodityListForUI =[]
-        this.commodityGridState = {}
     }
     
     clearCommodityToCommCritDomain(){

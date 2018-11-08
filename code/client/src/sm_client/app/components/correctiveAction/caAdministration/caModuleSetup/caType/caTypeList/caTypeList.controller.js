@@ -1,4 +1,4 @@
-// LINT_TAG 6DCC3404FBE2DDAAE5ADE48151147C42CA2BB183045050E1376E48E540E92465
+// LINT_TAG F2C6AAE4019EA3FA770FB2A0A9967052AFC05050C8FE70A2425DF52FFBF1EC18
 'use strict';
 import $log from 'hlog';
 import CaTypeController from '../caType.controller'
@@ -94,6 +94,7 @@ class CaTypeListController extends CaTypeController {
                     self.caTypeRowData = e.component.getSelectedRowsData(0)[0];
                     if (self.caTypeRowData) {
                         this.domain.currentSelectedRecord = self.caTypeRowData
+                        this.domain.currentSelectedRecordOriginalData = angular.copy(this.domain.currentSelectedRecord);
                     }
                 } else if (lastSelectedRow) {
                     this.changeSelectedRow();

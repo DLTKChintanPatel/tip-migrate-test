@@ -1,4 +1,4 @@
-// LINT_TAG 817CDB1E13CE1D8A1866EA18197EE9DE9CCD76E55A1857C52431CE75C49B195E
+// LINT_TAG 52D7E71D32ACAC993F2DFA6934F23ED2D141E98CF6C49978033305ECE52C97A6
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -19,7 +19,7 @@ let ampartgrouplist = angular.module('ampartgrouplist', [
         $urlRouterProvider.otherwise('/');
 
         $stateProvider
-            .state('app.auditadministration.ampartgrouplist', {
+            .state('app.ampartgrouptocommonrelation.ampartgrouplist', {
                 url: '/ampartgrouplist',
                 template: '<ampartgrouplist></ampartgrouplist>'
             });

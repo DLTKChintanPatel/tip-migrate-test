@@ -1,4 +1,4 @@
-// LINT_TAG F79C8156487922C7E59785A663F9465ADC532B7F95E57323A826F45BFDEFFDCC
+// LINT_TAG 36D39E715F1BCD26FD50472CC1CA953C4538D161EBDBA13D79E2012565C28912
 'use strict';
 import $log from 'hlog';
 import ExportLicenseController from './../exportLicense.controller';
@@ -46,7 +46,13 @@ class ExportLicenseQueryController extends ExportLicenseController {
 
     clearQuery(){
         $log.info( 'clearQuery' );
-        this.domain.queryData = [];
+        this.domain.queryData = {};
+        this.domain.queryData.exportDatePreparedFrom = null;
+        this.domain.queryData.exportDatePreparedTo  = null;
+        this.domain.queryData.exportDateValidTo  = null;
+        this.domain.queryData.exportDateValidFrom = null;
+        this.domain.queryData.exportType = "A";
+        this.domain.active = true;
     }
 
 
@@ -57,8 +63,10 @@ class ExportLicenseQueryController extends ExportLicenseController {
             exportLicenseDesc: this.domain.queryData.exportLicenseDesc,
             exportAgency: this.domain.queryData.exportAgency,
             exportDestCountry: this.domain.queryData.exportDestCountry,
-            exportDatePrepared: this.domain.queryData.exportDatePrepared,
-            exportDateValid: this.domain.queryData.exportDateValid,
+            exportDatePreparedFrom: this.domain.queryData.exportDatePreparedFrom ? this.dateToFrmtDate(this.domain.queryData.exportDatePreparedFrom ) : null,
+            exportDatePreparedTo: this.domain.queryData.exportDatePreparedTo ? this.dateToFrmtDate(this.domain.queryData.exportDatePreparedTo ) : null,
+            exportDateValidTo: this.domain.queryData.exportDateValidTo  ? this.dateToFrmtDate(this.domain.queryData.exportDateValidTo ) : null,
+            exportDateValidFrom: this.domain.queryData.exportDateValidFrom ? this.dateToFrmtDate(this.domain.queryData.exportDateValidFrom ) : null,
             exportType: this.domain.queryData.exportType,
             pmddtcCode: this.domain.queryData.pmddtcCode,
             RStatus: this.domain.active == true ? "A" : "I",

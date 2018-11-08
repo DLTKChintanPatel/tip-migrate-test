@@ -53,9 +53,9 @@
                 class="glyphicon glyphicon-plus noMargin"></i></button>
         <button class="btn" title="Delete" ng-disabled="!vm.canDelete()" ng-hide="vm.hideDelete()" ng-click="vm.deleteWarning()"><i
                 class="glyphicon glyphicon-minus noMargin"></i></button> -->
-        <button class="btn" title="Save" ng-disabled="!vm.canSave()" ng-hide="vm.hideSave()" ng-click="vm.saveData()"><i
+        <button class="btn" title="Save" ng-disabled="!vm.canSave()" ng-click="vm.saveChanges()"><i
                 class="glyphicon glyphicon-ok noMargin"></i></button>
-        <button class="btn" title="Cancel" ng-disabled="!vm.canCancel()" ng-hide="vm.hideCancel()" ng-click="vm.cancelData()"><i
+        <button class="btn" title="Cancel" ng-disabled="!vm.canCancel()" ng-click="vm.cancelChanges()"><i
                 class="glyphicon glyphicon-remove noMargin"></i></button>
         <!-- <button class="btn" ng-attr-title="{{vm.vari[0].AUDIT_TRAIL}}" ng-click="vm.showAuditTrail('RI', vm.risn)"><i
                 class="fa fa-history"></i></button>

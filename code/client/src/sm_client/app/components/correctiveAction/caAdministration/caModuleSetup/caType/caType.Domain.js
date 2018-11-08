@@ -1,4 +1,4 @@
-// LINT_TAG EED3A0DEA1A8DD00486BC47E5488B911EC1E6A759D67DD622DE225718DBC1677
+// LINT_TAG 2D30DACC6B84A6B893A785C7D2EC46FC515975887EAAFA187E7923C4D54AB576
 'use strict';
 import $log from 'hlog';
 
@@ -12,6 +12,7 @@ class CaTypeDomain {
         AP.set(this, {});
         this.recordEdited = false;
         this.newRecord = false;
+        this.relationDataEdited = false;
         this.saveDataDisable = true;
         this.currentRecordIndex = 0;
         this.currentSelectedRecord = {};

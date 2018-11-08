@@ -1,4 +1,4 @@
-// LINT_TAG 50C5F98B35329E88613B63744E049610AFC7F9B9EF0ACA2B930D2E7D8A4BD83D
+// LINT_TAG 676CA81777EB217E4DB9A69ADA35875F6D3E9D4BC8C2278497F8F88B02D1904
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -24,36 +24,36 @@ class CommodityToCommonRelation extends ComponentController {
     }
 
     setRecord ( record, scope ) {
-        this.domain.currentSelectedCommodityRecord = record;
-        this.relationScope.$broadcast( 'AUDIT_TYPE_RECORD_CHANGED' );
+        this.domain.setCurrentCommodityCodeData(record);
+        this.relationScope.$broadcast( 'COMMODITY_CHANGED' );
     }
 
     // Navigation
     prevRecord () {
-        if ( this.domain.currentCommodityToCommonGridResults && this.domain.currentCommodityToCommonGridResults.length > 1 && this.domain.currentRecordIndex > 0 ) {
+        if ( this.domain.commodityListForUI && this.domain.commodityListForUI.length > 1 && this.domain.currentRecordIndex > 0 ) {
             this.domain.currentRecordIndex--;
-            this.setRecord( this.domain.currentCommodityToCommonGridResults[this.domain.currentRecordIndex], this.Scope );
+            this.setRecord( this.domain.commodityListForUI[this.domain.currentRecordIndex], this.Scope );
         }
     }
 
     nextRecord () {
-        if ( this.domain.currentCommodityToCommonGridResults && this.domain.currentCommodityToCommonGridResults.length > 1 && this.domain.currentRecordIndex < this.domain.currentCommodityToCommonGridResults.length - 1 ) {
+        if ( this.domain.commodityListForUI && this.domain.commodityListForUI.length > 1 && this.domain.currentRecordIndex < this.domain.commodityListForUI.length - 1 ) {
             this.domain.currentRecordIndex++;
-            this.setRecord( this.domain.currentCommodityToCommonGridResults[this.domain.currentRecordIndex], this.Scope );
+            this.setRecord( this.domain.commodityListForUI[this.domain.currentRecordIndex], this.Scope );
         }
     }
 
     firstRecord () {
-        if ( this.domain.currentCommodityToCommonGridResults && this.domain.currentCommodityToCommonGridResults.length > 1 ) {
+        if ( this.domain.commodityListForUI && this.domain.commodityListForUI.length > 1 ) {
             this.domain.currentRecordIndex = 0;
-            this.setRecord( this.domain.currentCommodityToCommonGridResults[this.domain.currentRecordIndex], this.Scope );
+            this.setRecord( this.domain.commodityListForUI[this.domain.currentRecordIndex], this.Scope );
         }
     }
 
     lastRecord () {
-        if ( this.domain.currentCommodityToCommonGridResults && this.domain.currentCommodityToCommonGridResults.length > 1 ) {
-            this.domain.currentRecordIndex = this.domain.currentCommodityToCommonGridResults.length - 1;
-            this.setRecord( this.domain.currentCommodityToCommonGridResults[this.domain.currentRecordIndex], this.Scope );
+        if ( this.domain.commodityListForUI && this.domain.commodityListForUI.length > 1 ) {
+            this.domain.currentRecordIndex = this.domain.commodityListForUI.length - 1;
+            this.setRecord( this.domain.commodityListForUI[this.domain.currentRecordIndex], this.Scope );
         }
     }
 }

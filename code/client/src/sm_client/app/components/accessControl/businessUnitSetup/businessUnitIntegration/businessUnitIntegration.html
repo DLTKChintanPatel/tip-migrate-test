@@ -144,10 +144,10 @@
                     <div class="col-md-2 col-sm-2 col-xs-9">
                         <label style="float:right"> {{vm.vari[0].DEFAULT_SITE_CODE }} </label>
                     </div>
-                    <div class="col-md-1 col-sm-2 col-xs-3">
+                    <div class="col-md-2 col-sm-3 col-xs-3">
                         <input type="input" ng-disabled="vm.screenIsViewOnly || vm.domain.currentBuRecord.activateSupplierBySiteCode == 'T'" class="form-control" ng-change="vm.dataModified()" ng-model="vm.domain.currentBuRecord.defaultSiteCode" >
                     </div>
-                    <div class="col-md-6 col-sm-5 col-xs-12">
+                    <div class="col-md-3 col-sm-2 col-xs-12">
                         <label> {{vm.vari[0].INCLUDE_CHILD_SUPPLIERS }} <span><input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()" ng-model="vm.domain.currentBuRecord.includeChildSuppliers" ng-true-value="'T'" ng-false-value="'F'" > </span></label>
                     </div>
                 </div>
