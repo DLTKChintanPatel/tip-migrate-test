@@ -142,6 +142,7 @@ class AppController extends ComponentController {
         this.vari[0].SERIAL_NUMBERS = "LOADING...";
         this.headerBusinessUnitImage;
         this.userObj = {};
+        this.openItemsArray = [];
         this.allowDashboardConfig = false;
         this.buHomeScreenAttachSettings = {
             "isViewOnly": true,
@@ -259,6 +260,12 @@ class AppController extends ComponentController {
             // this.hasSerials = true;
             $('#warnEmptySerials').modal('show');
         });
+
+        $scope.$on('$stateChangeSuccess', function (event, toState, toParams, fromState, fromParams) {
+            //assign the "from" parameter to something
+            console.log('toState '+toState);
+            self.modifyOpenItemsArray( toState );
+         });
 
         //Available to Admin only
         this.enableLanguage = () => {
@@ -1824,8 +1831,47 @@ class AppController extends ComponentController {
         }];
     }
 
-    megaMenu(menuName) {
+    modifyOpenItemsArray(toState) {
+        let toStateSplits = toState.name.split('.');
+        for(let openItem in this.openItemsArray) {
+            let possibleParentState = this.openItemsArray[openItem].url.split('.');
+            if(possibleParentState.length > 1) {
+                let count = 0;
+                for(let toStateSplitItem in toStateSplits) {
+                    if(possibleParentState.indexOf(toStateSplits[toStateSplitItem]) > -1) {
+                        count++;
+                    }
+                }
+                if(count > 1) {
+                    this.openItemsArray[openItem].url = toState.name;
+                    return;
+                }
+            }
+        }
+    }
 
+    navigateTo(stateUri) {
+        this.$state.go( stateUri );
+    }
+
+    updateOpenItems(clickedItem) {
+        console.log('Clicked on ' + clickedItem.url);
+        let recentlyUsed = {
+            url: clickedItem.url,
+            name: clickedItem.name,
+            imageUri: angular.copy(this.clickedItemIconUri)
+        }
+        let isAlreadyExist = this.openItemsArray.find( x => x.url === clickedItem.url );
+        if( !isAlreadyExist ) {
+            this.openItemsArray.unshift(recentlyUsed);
+            if(this.openItemsArray.length > 5) {
+                this.openItemsArray.pop();
+            }
+        }
+    }
+
+    megaMenu(menuName, clickedItemIconUri) {
+        this.clickedItemIconUri = clickedItemIconUri;
         this.isMegaMenu = true;
         this.isFavorite = false;
         switch (menuName) {
@@ -2679,7 +2725,18 @@ class AppController extends ComponentController {
                             {
                                 "name": lang.CODE_MAINTENANCE,
                                 "li": [
-
+                                    {
+                                        "isVisible": this.userCanViewPage('GTfrmGtCategoryCodes262'),
+                                        "name": lang.TOOL_CATEGORY,
+                                        "url": "app.dashboard",
+                                        "accessType": this.userData.menuAccessMap["GTfrmGtCategoryCodes262"] ? this.userData.menuAccessMap["GTfrmGtCategoryCodes262"].accessType : "N"
+                                    },
+                                    {
+                                        "isVisible": this.userCanViewPage('GTfrmGtFedSupplyClass262'),
+                                        "name": lang.FEDERAL_SUPPLY_CLASSIFICATION,
+                                        "url": "app.dashboard",
+                                        "accessType": this.userData.menuAccessMap["GTfrmGtFedSupplyClass262"] ? this.userData.menuAccessMap["GTfrmGtFedSupplyClass262"].accessType : "N"
+                                    },
                                 ]
                             }
                         ]
@@ -2704,7 +2761,7 @@ class AppController extends ComponentController {
                             {
                                 "li": [
                                     {
-                                        "isVisible": this.userCanViewPage('ACfrmLoginIdSetup318'),
+                                        "isVisible": this.userCanViewPage('ACfrmLoginIdSetup318') && this.userCanViewPage('ACtsFormView319'),
                                         "name": lang.LOGIN_ID,
                                         "url": "app.accesscontrol.loginid.loginidquery",
                                         "accessType": this.userData.menuAccessMap["ACfrmLoginIdSetup318"] ? this.userData.menuAccessMap["ACfrmLoginIdSetup318"].accessType : "N"

@@ -1,4 +1,4 @@
-// LINT_TAG ECC3AD69592877711D7B847A86A08F5603FC8D0806006FC3B4BE11374049A2E1
+// LINT_TAG 8ECA3582DD3F46C6E663C2E3C9CB35FA6EB43C89C8269923E2CF871E2324134D
 'use strict';
 import mdRoutingController from '../mdRouting.controller';
 import GridController from '../../../grid/grid.controller';
@@ -291,8 +291,10 @@ class mdRoutingOpStepController extends mdRoutingController {
             "mode": 'cell',
             "allowUpdating": self.domain.active == false ? false : true,
         };
+        let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e ); 
+            superOnContentReady(e);
             var keys = e.component.getSelectedRowKeys();
             if ( keys.length == 0 && !self.newRec) {
                 e.component.selectRowsByIndexes( 0 );
@@ -353,8 +355,12 @@ class mdRoutingOpStepController extends mdRoutingController {
             }
             
         };
-
+        let superCustomizeColumns = gridConfig.customizeColumns;
         gridConfig.customizeColumns = ( columns, refreshColumnOnly ) => {
+            superCustomizeColumns(columns);
+            if (refreshColumnOnly) {
+                return;
+            }
             $.each( columns, function ( index, col ) {
                 if ( col.dataField === 'launchExternalType' ) {
                     col.lookup = {

@@ -1,4 +1,4 @@
-// LINT_TAG BB6C4F0C23E8C7610FCF5B010BDD2082E81821006BF45A9A3DF27D8CA8C4C806
+// LINT_TAG FB084496A29D6DA520BC315A9218855CD630338916075CD10228649A517188B2
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -45,8 +45,9 @@ class AcSecurityGroupController extends ComponentController {
 
     cancelSecurityGroup(){
         if(this.domain.newRecord){
-            if(this.domain.currentSelectedRecord){
+            if(this.domain.orignalSelectedData){
                 this.domain.saveCancel();
+                this.domain.currentSelectedRecord = angular.copy(this.domain.orignalSelectedData);
                 this.Scope.$broadcast('RECORD_CHANGED');
             }else{
                 this.domain.saveCancel();
@@ -54,6 +55,7 @@ class AcSecurityGroupController extends ComponentController {
             }
         }else{
             this.domain.saveCancel();
+            this.domain.currentSelectedRecord = angular.copy(this.domain.orignalSelectedData);
             this.Scope.$broadcast('RECORD_CHANGED');
         }
         
@@ -79,6 +81,7 @@ class AcSecurityGroupController extends ComponentController {
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.domain.currentSelectedRecord = record;
+                    this.domain.orignalSelectedData = angular.copy(this.domain.currentSelectedRecord);
                     if ( this.domain.newRecord == true ) {
                         this.domain.originalGridData.push( record );
                         this.domain.currentRecordIndex = ( this.domain.originalGridData.length - 1 );
@@ -124,10 +127,12 @@ class AcSecurityGroupController extends ComponentController {
                             this.domain.currentRecordIndex--;
                             this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
                         }
+                        this.domain.orignalSelectedData = angular.copy(this.domain.currentSelectedRecord);
                         this.domain.saveCancel();
                         this.setRecord(this.domain.originalGridData[this.domain.currentRecordIndex]);
                     }else{
                         this.domain.currentSelectedRecord = null;
+                        this.domain.orignalSelectedData = angular.copy(this.domain.currentSelectedRecord);
                         this.domain.saveCancel();
                         this.navToQueryTab();
                     }
@@ -159,10 +164,12 @@ class AcSecurityGroupController extends ComponentController {
                             this.domain.currentRecordIndex--;
                             this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
                         }
+                        this.domain.orignalSelectedData = angular.copy(this.domain.currentSelectedRecord);
                         this.domain.saveCancel();
                         this.setRecord(this.domain.originalGridData[this.domain.currentRecordIndex]);
                     }else{
                         this.domain.currentSelectedRecord = null;
+                        this.domain.orignalSelectedData = angular.copy(this.domain.currentSelectedRecord);
                         this.domain.saveCancel();
                         this.navToQueryTab();
                     }
@@ -214,6 +221,7 @@ class AcSecurityGroupController extends ComponentController {
 
     setRecord(record) {
         this.domain.currentSelectedRecord = record;
+        this.domain.orignalSelectedData = angular.copy(this.domain.currentSelectedRecord);
         this.Scope.$broadcast('RECORD_CHANGED');
     }
 

@@ -1,4 +1,4 @@
-// LINT_TAG 1A3298FBF17E3DFF388B782BB02516EE14842F6478045D008469B401DDB1B1D4
+// LINT_TAG A1ABC81411915A7985BAF6953F04086AFF3ECBE7376D583DE2561E7B275D46CC
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../components.controller';
@@ -39,7 +39,6 @@ class ExportLicenseController extends ComponentController {
                 this.springlogout();
             }
         });
-
     }
 
     loadExportLicenseData(onClick) {
@@ -70,70 +69,109 @@ class ExportLicenseController extends ComponentController {
 
     createNewRecord() {
         this.domain.createRecord();
+        this.domain.copycurrentSelectedRecord = angular.copy(this.domain.currentSelectedRecord);
+        this.domain.currentSelectedRecord = {};
+        this.domain.currentSelectedRecord.businessUnit = this.userData.businessUnit;
+        this.domain.currentSelectedRecord.RStatus = "A";
+        this.domain.currentSelectedRecord.acExportLicensePk = 0;
+        this.domain.currentSelectedRecord.exportType = "P";
+        this.domain.currentSelectedRecord.exportLicense = "";
+        this.domain.currentSelectedRecord.exportLicenseDesc = "";
         this.navToFormViewTab();
-        this.scope.$broadcast('CREATE_EXPORT_LICENSE_DATA');
+        // this.scope.$broadcast('CREATE_EXPORT_LICENSE_DATA');
     }
 
     saveData() {
-        let params = {
-            "exportLicenseRecord": this.domain.currentSelectedRecord,
-            "exportLicenseRelations": this.domain.exportLicenseRelations,
-            "loginId": this.userData.loginId,
-            "isNew": this.domain.currentSelectedRecord.acExportLicensePk == 0 ? true : false,
-            "isDeleting": this.isDeleting,
-            "isCommentUpdating": this.domain.currentSelectedRecord.isCommentUpdating,
-            "commentText": this.domain.currentSelectedRecord.memoText
+        this.scope.$broadcast('UPDATE_DATE_FIELDS_IN_REQUEST');
+        if(this.validateCreatingData()){
+            let params = {
+                "exportLicenseRecord": this.domain.currentSelectedRecord,
+                "exportLicenseRelations": this.domain.exportLicenseRelations,
+                "loginId": this.userData.loginId,
+                "isNew": this.domain.currentSelectedRecord.acExportLicensePk == 0 ? true : false,
+                "isDeleting": this.isDeleting,
+                "isReactivate": this.domain.reactivationInProgress,
+                "isCommentUpdating": this.domain.currentSelectedRecord.isCommentUpdating,
+                "commentText": this.domain.currentSelectedRecord.memoText
+            }
+
+            this.dataService.saveUpdateExportLicenseData(params)
+                .then(data => {
+                    $log.info('saveUpdateExportLicenseData: ', data);
+                    if (data.data.message) {
+                        if (data.data.message == "RECORD_NOT_FOUND") {
+                            this.warningMessage = this.vari[0].RECORD_NOT_FOUND;
+                            angular.element('#elWarningModal').modal('show');
+                        } else if (data.data.message == "EL_LOGIN_IDS_IS_INVALID") {
+                            this.warningMessage = this.vari[0].EL_LOGIN_IDS_IS_INVALID;
+                            this.warningMessage = this.getReplacedWarningMessage(this.warningMessage, "%1%", data.data.invalidData);
+                            angular.element('#elWarningModal').modal('show');
+                        }
+                        else if (data.data.message == "EL_PART_NUMBERS_IS_INVALID") {
+                            this.warningMessage = this.vari[0].EL_PART_NUMBERS_IS_INVALID;
+                            this.warningMessage =this.getReplacedWarningMessage(this.warningMessage, "%1%", data.data.invalidData);
+                            angular.element('#elWarningModal').modal('show');
+                        }
+                        else if (data.data.message == "EL_COUNTRY_CODES_IS_INVALID") {
+                            this.warningMessage = this.vari[0].EL_COUNTRY_CODES_IS_INVALID;
+                            this.warningMessage = this.getReplacedWarningMessage(this.warningMessage, "%1%", data.data.invalidData);
+                            angular.element('#elWarningModal').modal('show');
+                        }
+                        else {
+                            this.warningMessage = data.data.message;
+                            angular.element('#elWarningModal').modal('show');
+                        }
+
+                    } else {
+                        this.domain.currentSelectedRecord = data.data.exportLicenseRecord;
+                        this.domain.exportLicenseRelations = data.data.exportLicenseRelations;
+                        this.domain.orignialExportLicenseRelations = angular.copy(this.domain.exportLicenseRelations);
+                        this.domain.currentSelectedRecord.isCommentUpdating = false;
+                        this.domain.copycurrentSelectedRecord = angular.copy(this.domain.currentSelectedRecord);
+                        this.updateExportLicenseGridList(params, data.data);
+                        this.resetNavFlags();
+                        this.scope.$broadcast('RELOAD_DATA');
+                        this.isDeleting = false;
+                    }
+                });
+        }
+    }
+
+    validateCreatingData(){
+        let isValid = true;
+        if(this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.acExportLicensePk == 0 && !this.domain.currentSelectedRecord.exportLicense){
+            isValid = false;
         }
 
-        this.dataService.saveUpdateExportLicenseData(params)
-            .then(data => {
-                $log.info('saveUpdateExportLicenseData: ', data);
-                if (data.data.message) {
-                    if (data.data.message == "RECORD_NOT_FOUND") {
-                        this.warningMessage = this.vari[0].RECORD_NOT_FOUND;
-                        angular.element('#elWarningModal').modal('show');
-                    } else if (data.data.message == "EL_LOGIN_IDS_IS_INVALID") {
-                        this.warningMessage = this.vari[0].EL_LOGIN_IDS_IS_INVALID;
-                        this.warningMessage = this.getReplacedWarningMessage(this.warningMessage, "%1%", data.data.invalidData);
-                        angular.element('#elWarningModal').modal('show');
-                    }
-                    else if (data.data.message == "EL_PART_NUMBERS_IS_INVALID") {
-                        this.warningMessage = this.vari[0].EL_PART_NUMBERS_IS_INVALID;
-                        this.warningMessage =this.getReplacedWarningMessage(this.warningMessage, "%1%", data.data.invalidData);
-                        angular.element('#elWarningModal').modal('show');
-                    }
-                    else if (data.data.message == "EL_COUNTRY_CODES_IS_INVALID") {
-                        this.warningMessage = this.vari[0].EL_COUNTRY_CODES_IS_INVALID;
-                        this.warningMessage = this.getReplacedWarningMessage(this.warningMessage, "%1%", data.data.invalidData);
-                        angular.element('#elWarningModal').modal('show');
-                    }
-                     else {
-                        this.warningMessage = data.data.message;
-                        angular.element('#elWarningModal').modal('show');
-                    }
-
-                } else {
-                    this.domain.currentSelectedRecord = data.data.exportLicenseRecord;
-                    this.domain.exportLicenseRelations = data.data.exportLicenseRelations;
-                    this.domain.orignialExportLicenseRelations = angular.copy(this.domain.exportLicenseRelations);
-                    this.isDeleting = false;
-                    this.domain.currentSelectedRecord.isCommentUpdating = false;
-                    this.updateExportLicenseGridList(params, data.data);
-                    this.resetNavFlags();
-                    this.scope.$broadcast('RELOAD_DATA');
-                    this.isDeleting = false;
-                }
-            });
-
+        if(!isValid){
+            this.warningMessage = this.vari[0].PLEASE_ENTER_EXPORT_LICENSE;
+            angular.element('#elWarningModal').modal('show');
+        }
+        return isValid;
     }
 
     updateExportLicenseGridList(params, result){
-        if(params.isNew){
+        if(this.domain.reactivationInProgress){
+            this.domain.reactivationInProgress = false;
+            this.domain.exportLicenseListGridData.splice(this.domain.exportLicenseListGridData.indexOf(params.exportLicenseRecord), 1);
+            if (this.domain.exportLicenseListGridData.length > 0) {
+                this.domain.currentRecordIndex = 0;
+                this.domain.currentSelectedRecord = this.domain.exportLicenseListGridData[0];
+            } else {
+                this.domain.currentRecordIndex = -1;
+                this.domain.currentSelectedRecord = null;
+            }
+            this.$state.go( 'app.exportlicense.exportlicensegridview', {}, { "reload": 'app.exportlicense.exportlicensegridview' } );
+        }
+        else if(params.isNew){
             this.domain.exportLicenseListGridData.push(result.exportLicenseRecord)
         }
         else if(params.isDeleting){
             this.domain.exportLicenseListGridData.splice(this.domain.exportLicenseListGridData.indexOf(params.exportLicenseRecord), 1);
+            this.$state.go( 'app.exportlicense.exportlicensegridview', {}, { "reload": 'app.exportlicense.exportlicensegridview' } );
+
         }
+
     }
 
     deleteRecord() {
@@ -142,7 +180,9 @@ class ExportLicenseController extends ComponentController {
     }
 
     cancelData() {
-        this.domain.currentSelectedRecord.isCommentUpdating = false;
+        if(this.domain.currentSelectedRecord){
+            this.domain.currentSelectedRecord.isCommentUpdating = false;
+        }
         this.domain.recordEdited = false;
         this.resetNavFlags();
         this.scope.$broadcast('CANCEL_DATA');
@@ -156,7 +196,8 @@ class ExportLicenseController extends ComponentController {
 
 	reactivate(){
         this.domain.currentSelectedRecord.RStatus =  "A";
-        this.scope.$broadcast('REACTIVATE_RECORD');
+        this.domain.reactivationInProgress = true
+        // this.scope.$broadcast('REACTIVATE_RECORD');
         this.saveData();
     }
 
@@ -181,6 +222,7 @@ class ExportLicenseController extends ComponentController {
         if (this.domain.exportLicenseListGridData && this.domain.exportLicenseListGridData.length > 1 && this.domain.currentRecordIndex > 0) {
             this.domain.currentRecordIndex--;
             this.domain.currentSelectedRecord = this.domain.exportLicenseListGridData[this.domain.currentRecordIndex];
+            this.domain.copycurrentSelectedRecord = angular.copy(this.domain.currentSelectedRecord);
             this.loadExportLicenseData(false);
         }
     }
@@ -189,6 +231,7 @@ class ExportLicenseController extends ComponentController {
         if (this.domain.exportLicenseListGridData && this.domain.exportLicenseListGridData.length > 1 && this.domain.currentRecordIndex < this.domain.exportLicenseListGridData.length - 1) {
             this.domain.currentRecordIndex++;
             this.domain.currentSelectedRecord = this.domain.exportLicenseListGridData[this.domain.currentRecordIndex];
+            this.domain.copycurrentSelectedRecord = angular.copy(this.domain.currentSelectedRecord);
             this.loadExportLicenseData(false);
         }
     }
@@ -197,6 +240,7 @@ class ExportLicenseController extends ComponentController {
         if (this.domain.exportLicenseListGridData && this.domain.exportLicenseListGridData.length > 1) {
             this.domain.currentRecordIndex = 0;
             this.domain.currentSelectedRecord = this.domain.exportLicenseListGridData[this.domain.currentRecordIndex];
+            this.domain.copycurrentSelectedRecord = angular.copy(this.domain.currentSelectedRecord);
             this.loadExportLicenseData(false);
         }
     }
@@ -205,6 +249,7 @@ class ExportLicenseController extends ComponentController {
         if (this.domain.exportLicenseListGridData && this.domain.exportLicenseListGridData.length > 1) {
             this.domain.currentRecordIndex = this.domain.exportLicenseListGridData.length - 1;
             this.domain.currentSelectedRecord = this.domain.exportLicenseListGridData[this.domain.currentRecordIndex];
+            this.domain.copycurrentSelectedRecord = angular.copy(this.domain.currentSelectedRecord);
             this.loadExportLicenseData(false);
         }
     }
