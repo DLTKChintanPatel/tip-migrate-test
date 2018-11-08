@@ -78,7 +78,7 @@ public class NonconformHist  extends DomainBase {
      @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date ncDateAppr;
      private String whoModified;
-     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonSerialize(using=JsonDateDetailedSerializer.class)
      @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date dateModified;
      private String operationCode;
