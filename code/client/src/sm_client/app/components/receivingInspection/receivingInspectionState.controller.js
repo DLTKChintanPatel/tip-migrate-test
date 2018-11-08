@@ -1,4 +1,4 @@
-// LINT_TAG 2959E2CD525E7BBD09BD58CD7165EAB7BACB1FAE333F344F98A11B54B1F5380E
+// LINT_TAG 2179D27CDFFB8D0B30125D77D82B6AA4C702E98569DDCBF09E98D2AE09812F3B
 'use strict';
 import ReceivingInspectionController from './receivingInspection.controller'
 
@@ -88,6 +88,7 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
         let Promises = [];
         if (this.domain.isIdentificationTabEdited) {
             let params = angular.copy(this.domain.modifiedRiIdentRec);
+            params.riRecord.dateInsp = this.dateToFrmtDate(new Date(params.riRecord.dateInsp));
             let promise = this.receivingInspectionService.updateRiIdentificationRecord(params).then(data => {
                 if(data.message) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);

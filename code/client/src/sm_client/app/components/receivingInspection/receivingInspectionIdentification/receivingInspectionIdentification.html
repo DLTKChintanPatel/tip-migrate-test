@@ -272,7 +272,7 @@
                 <div class="col-md-6">
                     <div class="equal-margin has-feedback">
                         <label>{{vm.vari[0].DATE_INSPECTION_STARTED}}</label>
-                        <input type="date" ng-disabled="vm.isFieldsReadOnly" class="form-control" ng-model="vm.domain.modifiedRiIdentRec.riRecord.dateInsp" ng-change="vm.valueChanged()" />
+                        <input type="date" ng-disabled="vm.isFieldsReadOnly || vm.domain.riSetup.alwDtEntOnLot == 'F'" class="form-control" ng-model="vm.domain.modifiedRiIdentRec.riRecord.dateInsp" ng-change="vm.valueChanged()" />
                     </div>
                 </div>
             </div>
@@ -324,7 +324,7 @@
                 <div class="col-md-6">
                     <div class="equal-margin has-feedback">
                         <label>{{vm.vari[0].PART_REVISION}}</label>
-                        <input type="text" ng-disabled="vm.isFieldsReadOnly" class="form-control" ng-model="vm.domain.modifiedRiIdentRec.riRecord.partRevision" ng-change="vm.valueChanged()" />
+                        <input type="text" ng-disabled="vm.isFieldsReadOnly || vm.domain.riSetup.allowModPartRev == 'F'" class="form-control" ng-model="vm.domain.modifiedRiIdentRec.riRecord.partRevision" ng-change="vm.valueChanged()" />
                     </div>
                 </div>
             </div>
