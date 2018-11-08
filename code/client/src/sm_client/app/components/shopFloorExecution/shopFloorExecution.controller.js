@@ -1,4 +1,4 @@
-// LINT_TAG 7563AEABE93FA7A4CB0CB94CC8B38C188554C0036EFBD7E4EEE0DC9F01B59E0D
+// LINT_TAG 9B3062AE33A1A969570FCA7C7E19755C2D2C410112C8A4C108E387F887A6DDB7
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -145,7 +145,7 @@ class ShopFloorExecutionController extends ComponentController {
         this.laborTypeDisable = false;
         // this.disableSubMenu();
         // this.sfeOperationQuickGridConfig = this.OperationQuickGetGridConfig( this );
-        this.sfeOperationQuickGridData = [];
+        this.sfeOperationQuickGridData = this.domain.originalOperationGridData && this.domain.originalOperationGridData.length > 0 ? this.domain.originalOperationGridData : [];
         this.witnessCommentsTextElement = {
             "id":         "witComText",
             "isReadOnly": true,
@@ -1859,8 +1859,10 @@ class ShopFloorExecutionController extends ComponentController {
         //document.getElementById( "shopFloorUi" ).style.marginLeft = "250px";
         showFirstPane('ShopFloorSplitter');
         let dataGrid = getGridInstance( this.sfeOperationQuickGridContainer );
-        dataGrid.selectRows( this.domain.currentOperationInfo.woOperationStepRecord, false );
-        dataGrid.refresh();
+        if( dataGrid ) {
+            dataGrid.selectRows( this.domain.currentOperationInfo.woOperationStepRecord, false );
+            dataGrid.refresh();
+        }
     }
 
     hideSideBar () {

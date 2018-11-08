@@ -1,4 +1,4 @@
-// LINT_TAG FD786C15343646EEAC59F347F1ECD24D052F5EBF067B4701E08CB0A324603083
+// LINT_TAG 61CBE45BDEE98FD51AB108374C3959E48B91DAC7BE8F19E88F736D5DC72EFCD
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -18,7 +18,10 @@ let globalProductParametersActivation = angular.module( 'globalproductparameters
             .state( 'app.accesscontrol.globalproductparameters.globalproductparametersactivation', {
                 //"abstract": true,
                 "url":      '/globalproductparametersactivation',
-                "template": '<globalproductparametersactivation></globalproductparametersactivation>'
+                "template": '<globalproductparametersactivation></globalproductparametersactivation>',
+                params: {
+                    accessType: null,
+                },
             } );
     } )
     .directive( 'globalproductparametersactivation', globalProductParametersActivationComponent )

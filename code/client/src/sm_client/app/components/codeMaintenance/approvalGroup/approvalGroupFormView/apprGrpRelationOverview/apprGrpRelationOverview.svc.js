@@ -1,4 +1,4 @@
-// LINT_TAG AF01B581401147F364F3C2C0CD8BC5A05D69ED27FF4E0E016795CB26553A970B
+// LINT_TAG F5ED989A3C72928D7AD5566F02A63602228DC798EA583B54E1637604E5A52E2C
 'use strict';
 
 class apprGrpRelationOverviewService {
@@ -107,7 +107,7 @@ class apprGrpRelationOverviewService {
             {
                 "alignment":    'center',
                 "dataField":    'businessUnit',
-                "caption":      lang.ORIGINATING_BUSINESS_UNIT,
+                "caption":      lang.BUSINESS_UNIT,
                 "allowEditing": false,
                 "cssClass":     'readonly'
             }
