@@ -1,4 +1,4 @@
-// LINT_TAG 1538F54D5E297E593DD0FF8248732F74E327E629A915A73334C10A26E1AE33C4
+// LINT_TAG 795D666E3B0549DAE96C7C22E9BFC89F9A9776A3F86D7D1A99A4968552B2415B
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 import './nonconformance/nonconformance';
@@ -60,6 +60,7 @@ import './accessControl/accessControl';
 import './receivingInspection/receivingInspection';
 import './auditAdministration/auditTypeToCommonCrit/amAuditTypeToCommonRelation';
 import './auditAdministration/commodityToCommonCrit/amCommodityToCommonRelation';
+import './auditAdministration/processToCommonCrit/amProcessToCommonRelation';
 // import './codeMaintenance/department/department';
 import DataService from '../common/dataservice/dataService';
 import error from './error/error';
