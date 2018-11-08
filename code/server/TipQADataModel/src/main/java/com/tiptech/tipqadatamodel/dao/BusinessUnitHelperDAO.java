@@ -1,4 +1,4 @@
-// LINT_TAG 250BACD3BE9983B199BD2150F6B65856664F5EFBD60ECA335E3C009B92F0F65A
+// LINT_TAG 7DAE093A127947EAF3F29C7408810F9EFA545D3176B9BB6722B31F86D7125C00
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2375,7 +2375,7 @@ public class BusinessUnitHelperDAO {
                 
             ResultSet generatedKeys = ps.getGeneratedKeys();
             if (generatedKeys.next()){
-                agentOptionsPk = generatedKeys.getLong("AGENT_OPTIONS_PK");
+                agentOptionsPk = generatedKeys.getLong(1);
             }
         }
                       
