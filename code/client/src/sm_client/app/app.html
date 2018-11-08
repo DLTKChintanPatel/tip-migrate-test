@@ -328,7 +328,7 @@
                         <h3>{{vm.vari[0].MOST_RECENTLY_USED}}</h3>
                     </li>
                     <li ng-repeat="openItem in vm.openItemsArray">
-                        <a ui-sref="{{openItem.url}}({ accessType: openItem.accessType })" data-dismiss="modal" class="nav-link nav-toggle">
+                        <a ng-click="vm.navigateTo(openItem.url)" data-dismiss="modal" class="nav-link nav-toggle">
                             <span class="left-menu-icon">
                                 <img src="{{openItem.imageUri}}">
                             </span>

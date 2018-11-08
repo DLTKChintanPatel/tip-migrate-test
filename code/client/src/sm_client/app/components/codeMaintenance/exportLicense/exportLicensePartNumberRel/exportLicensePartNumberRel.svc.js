@@ -1,4 +1,4 @@
-// LINT_TAG 8681E899E3EB39FC72FF9837DEE4050AF77715260547245BFFC8EC804E729C88
+// LINT_TAG 3EC54D818F9CD939DC392C10C88953542C05B4FF6AF79E0294CC0E047FE254EE
 'use strict';
 
 class exportLicensePartNumberRelService {
@@ -69,6 +69,7 @@ class exportLicensePartNumberRelService {
                 caption: lang.DATE_REVISION,
                 dataType: 'date',
                 cssClass: 'readonly',
+                calculateCellValue: data => this.dataService.dateToFrmtDateDetailed(data.dateModified)
             },
             {
                 alignment: 'center',

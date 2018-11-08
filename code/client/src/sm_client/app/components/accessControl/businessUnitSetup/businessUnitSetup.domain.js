@@ -1,4 +1,4 @@
-// LINT_TAG 26C8F47699287708C12590AE7596254A3B3F36F1F704ABADEFFA58048EA7C180
+// LINT_TAG 378121C4E40DFEFC5C0F23602638731FB5DB0E8B267372A233CCE4B7DEBDEF9A
 import $log from 'hlog';
 
 const OC = new WeakMap();
@@ -65,7 +65,7 @@ class BusinessUnitSetupDomain {
             attachmentInsert: 'T',
             attachmentLink: 'T',
             attachmentRemove: 'T',
-            attachmentWeb: 'T',
+            attachmentWeb: 'F',
             printCsvLblFile: 'T',
             activateProjAccs: 'F',
             sigNumOfPrjCh: null,
