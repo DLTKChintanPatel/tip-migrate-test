@@ -1,4 +1,4 @@
-// LINT_TAG 748E3801CB91451D66955A30B6CF834438104807B97A1C96DD513F68234DFC02
+// LINT_TAG AEA52AD65BB1701048FE19E1F9CA5E60A5279FCC3D29A092E408B1048327D76F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -11,7 +11,10 @@ import com.tiptech.tipqadatamodel.dto.AmToCaRelReportDTO;
 import com.tiptech.tipqadatamodel.dto.AmToCaRelationDTO;
 import com.tiptech.tipqadatamodel.dto.AuditCompletionDetailGroupsDTO;
 import com.tiptech.tipqadatamodel.dto.AuditCompletionReportDTO;
+import com.tiptech.tipqadatamodel.dto.AuditScheduleReportRequestDTO;
+import com.tiptech.tipqadatamodel.dto.auditScheduleDataDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
 import java.io.File;
 import java.io.IOException;
@@ -172,6 +175,86 @@ public class AuditReportService {
 //        for(AuditCompletionDetailGroupsDTO tempGroup : response){
 //            
 //        }
+        return response;
+    }
+    
+    public ReportResponseDTO generateAuditScheduleReport(AuditScheduleReportRequestDTO request) throws JRException, IOException, Exception {
+        ReportResponseDTO response = new ReportResponseDTO();
+        String webAppContextPath = context.getRealPath("");
+        String compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"auditScheduleReport" + File.separator + "auditScheduleReport.jasper";
+        response = this.fillAuditScheduleReport(compiledReportFilePath, request);
+        return response;
+    }
+    
+    public ReportResponseDTO fillAuditScheduleReport(String compiledReportFilePath, AuditScheduleReportRequestDTO request) throws IOException, JRException, IllegalArgumentException, IllegalAccessException, SQLException { 
+        //set date
+        DateFormat df = new SimpleDateFormat("MM/dd/yyyy");
+        String dateTo = df.format(request.getToDate());
+        String dateFrom = df.format(request.getFromDate());
+        String dateRange = dateFrom + " TO " + dateTo;
+        request.setDateFrom(dateFrom);
+        request.setDateTo(dateTo);
+        
+        List<String> auditStatusList = new ArrayList<>();
+        String reportOption = new String();
+        if(request.isWaitingAudit()){
+            auditStatusList.add("W");
+            reportOption = "Waiting Audit";
+        }
+        if(request.isStartedAudit()){
+            if(StringHelper.isNullorEmpty(reportOption)){
+                reportOption = "Started Audit";
+            }else{
+                reportOption = reportOption + ", Started Audit";
+            }
+            auditStatusList.add("S");
+        }
+        if(request.isCompletedAudit()){
+            if(StringHelper.isNullorEmpty(reportOption)){
+                reportOption = "Completed Audit";
+            }else{
+                reportOption = reportOption + ", Completed Audit";
+            }
+            auditStatusList.add("C");
+        }
+        request.setAuditStatus(auditStatusList);
+        
+        
+        List<auditScheduleDataDTO> scheduleData = new ArrayList<>();
+        scheduleData = fillAuditScheduleData(request);
+        JRBeanCollectionDataSource scheduleDataSource = new JRBeanCollectionDataSource(scheduleData);
+        
+        Map parameters = new HashMap();
+        
+        parameters.put("reportHeader", "Audit Schedule");
+        //parameters.put("scheduleData", scheduleDataSource);
+        parameters.put("dateRange", dateRange);
+        parameters.put("groupBy", reportOption);
+        
+        if(request.getGroupBy().equals("A")){
+            parameters.put("reportOption", "Audit Type");
+        }
+        if(request.getGroupBy().equals("D")){
+            parameters.put("reportOption", "Date Scheduled");
+        }
+        if(request.getGroupBy().equals("T")){
+            parameters.put("reportOption", "Assigned To");
+        }
+                
+        long start = System.currentTimeMillis();
+        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, scheduleDataSource);
+        System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
+        ReportResponseDTO response = new ReportResponseDTO();
+        reportService.exportToPdf(jasperPrint, response, "Audit Schedule.pdf");
+        
+        return response;
+   
+    }
+    
+    private List<auditScheduleDataDTO> fillAuditScheduleData(AuditScheduleReportRequestDTO req){
+        List<auditScheduleDataDTO> response = new ArrayList<>();
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        response = auditDAO.auditCompletionAuditsReport(req, businessUnits, userInfo.getLoginId());
         return response;
     }
 }
