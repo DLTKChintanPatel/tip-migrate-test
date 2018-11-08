@@ -1,4 +1,4 @@
-// LINT_TAG F2C7B924DD38225C4C0FCAF25779AA3B5743E969BB49E964A1A62104399AD7AF
+// LINT_TAG AD0E655610CD20CE2F512066DBA54A7C48129052E64C9264750EBEA646ED6CBB
 package com.tiptech.tipqadatamodel.dao;
 
 import static com.tiptech.tipqadatamodel.dao.GApprovalGroupsDAO.logger;
@@ -224,7 +224,7 @@ public class ExportLicenseDAO extends BaseDAO {
                 }
             }
             
-            if (!isNullorEmpty(exportType) && !exportType.equals("A")) {//P, T, I
+            if (!isNullorEmpty(exportType) && (!"A".equals(exportType))) {  //P, T, I
                 predicates.add(builder.equal(root.get("exportType"), exportType));
             }
             
