@@ -1,4 +1,4 @@
-// LINT_TAG C927B455B1490EEFEDF422C878FA5F979E03B410BF80250C86463DBC72E848A4
+// LINT_TAG A8FB7E4310434DC85C38A2F214FF8C085F4B0E9423B8739B393DAF9727730C7E
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4292,6 +4292,10 @@ class DataService {
 
     getRIIdent(params) {
         return this.doPut("ri/getRiIdentRecord", params);
+    }
+
+    updateRiIdentificationRecord(params) {
+        return this.doPut("ri/updateRiIdentRecord", params);
     }
 
     //AC Business Unit Setup
