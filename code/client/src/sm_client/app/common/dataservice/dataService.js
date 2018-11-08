@@ -1,4 +1,4 @@
-// LINT_TAG DBF753E034C0396B5C44D9D0B66682CA0E67B049DAC4AF6F84EA0915ED6816D1
+// LINT_TAG D96370FCDA9A0988BF3BE223C9CE1163C8281619F32DE31E02EE05019B807AFC
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1751,6 +1751,10 @@ class DataService {
 
     getCaProcessCodeListForCodeUsage(params) {
         return this.doPut('ca/getCaProcessCodeList', params);
+    }
+
+    getCaTypeApprGroupRelList(params) {
+        return this.doPut('ca/getCaTypeApprGroupRelList', params);
     }
 
     validatePO ( params ) {
