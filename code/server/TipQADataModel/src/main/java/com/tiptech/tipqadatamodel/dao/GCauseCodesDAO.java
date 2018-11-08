@@ -1,4 +1,4 @@
-// LINT_TAG 6A5A060A39660E742599D9D13F8B62B21106CA833EDA527483483C9F4C7403FD
+// LINT_TAG 9203AE77317AA074B766980358C1B10B93EFD940023B7308CB6A1B12310495F7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -66,6 +66,7 @@ public class GCauseCodesDAO {
         cr.add(Restrictions.in("businessUnit", businessUnitList));
         cr.add(Restrictions.eq("ncTrace","T"));
         cr.add(Restrictions.eq("RStatus", "A"));
+        cr.addOrder(Order.asc("causeCode"));
         List<GCauseCodes> causeCodesForNc = cr.list();   
         return causeCodesForNc;
     }
@@ -118,6 +119,7 @@ public class GCauseCodesDAO {
                cr.add(Restrictions.eq("causeLongDesc", causeLongDesc));
            }
         }
+        cr.addOrder(Order.asc("causeCode"));
         List<GCauseCodes> causeCodesList = cr.list();  
         return causeCodesList;
      }
@@ -191,6 +193,7 @@ public class GCauseCodesDAO {
         if(!StringHelper.isNullorEmpty(causeCode.getCostpointDisposition())){
             cr.add(Restrictions.like("costpointDisposition", causeCode.getCostpointDisposition()));
         }
+        cr.addOrder(Order.asc("causeCode"));
         List<GCauseCodes> causeCodesList = cr.list();  
         return causeCodesList;
      }
