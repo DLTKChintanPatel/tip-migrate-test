@@ -1,4 +1,4 @@
-// LINT_TAG A7DBAA9F8608300033D3FC40AF0F672BE163FCAD8C2D0C7F2D15BC451C5EEE20
+// LINT_TAG 74E1715F4CAC45F2093C8C0C58457AED7B3D9D1F5BE9048BA8F74964A1F88BA5
 'use strict';
 import $log from 'hlog';
 import BusinessUnitSetupController from '../businessUnitSetup.controller';
@@ -77,12 +77,22 @@ class BusinessUnitListController extends BusinessUnitSetupController {
         gridConfig['onSelectionChanged'] = (e) => {    
             $log.info('onSelectionChanged', e);
             this.domain.setCurrentRecord(e.selectedRowsData[0]);
+            this.domain.currentRecordIndex = this.getRowIndex(e.currentSelectedRowKeys[0]);
         }
         gridConfig['onRowClick'] = (e) => {
             $log.info( 'onRowClick', e );
         }
 
         return gridConfig;
+    }
+
+    getRowIndex(bu){
+        for(let i=0;i<this.domain.businessUnitList.length;i++){
+            if(this.domain.businessUnitList[i].businessUnit == bu){
+                return i
+            }
+        }
+        return 0;
     }
 }
 

@@ -1,4 +1,4 @@
-// LINT_TAG CAC3DFF5111CA7DE0017F309AB127CF8B4DB06E3D34E2D1B549091B032C366C9
+// LINT_TAG 44198DF004D81465C38606AE916908C5C56F3FF3FF2D364B79FC9549AA4E69CE
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -157,7 +157,7 @@ class NcTaskPlanController extends NonconformanceController {
 
     getTaskPlanGridConfig ( self ) {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = this.ncTaskPlanService.getTaskPlanGridColumns( this.vari[0], self );
+        gridConfig.columns = this.ncTaskPlanService.getTaskPlanGridColumns( this.vari[0], self);
         gridConfig.editing = {
             "mode": 'cell'
         };

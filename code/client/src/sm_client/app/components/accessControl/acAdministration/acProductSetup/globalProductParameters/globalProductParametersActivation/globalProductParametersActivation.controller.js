@@ -1,7 +1,8 @@
-// LINT_TAG 6CAE4F549F0109EF3E1A2B6CB5B7EB4DD1516B0C7308137B90E1E18C9C5896B9
+// LINT_TAG 56F7AD6ACCB4EDA84E261FCA9687A2FF7FB8B75D2487C91DB478166598D6D598
 'use strict';
 //import $log from 'hlog';
 import globalProductParametersController from '../globalProductParameters.controller';
+import { openLoginIdFindForm } from '../../../../../common/loginIdFindForm/loginIdFindForm.controller';
 
 class globalProductParametersActivationController extends globalProductParametersController {
     constructor(globalProductParametersActivationService, dataService, $state, globalproductparametersdomain, $stateParams, $q, $scope, $timeout) {
@@ -57,6 +58,19 @@ class globalProductParametersActivationController extends globalProductParameter
                 }
             });
     }
+
+    openLoginIdForm(){
+        angular.element("#loginIdQuery").modal("show");
+        openLoginIdFindForm(this,false)
+    }
+
+    loginIdFindFormGridClickOK(selectedRowsData){
+        if(selectedRowsData && selectedRowsData.length > 0){
+            this.domain.currentSelectedRecord.restrictAccessId = selectedRowsData[0].loginId
+            this.domain.recordIsEdited();
+        }
+    }
+
 }
 
 export default globalProductParametersActivationController;
