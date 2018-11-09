@@ -1,4 +1,4 @@
-// LINT_TAG 9D43C329BE5EF1B7A508451B525947A78B274445AC5AB18493736F71A89B2E5A
+// LINT_TAG D6B21DE03BC27AEFBA0662E98721CDBB702A543ED259F09274AAE5DE3732A39
 'use strict';
 
 class BusinessUnitListService {
@@ -36,11 +36,6 @@ class BusinessUnitListService {
                 alignment: 'center',
                 dataField: 'revisedBy',
                 caption: lang.REVISED_BY
-            },
-            {
-                alignment: 'center',
-                dataField: 'dateRevised',
-                caption: lang.DATE_REVISED
             },
             {
                 alignment: 'center',

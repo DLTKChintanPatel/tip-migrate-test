@@ -1,4 +1,4 @@
-// LINT_TAG 9A51D0557B9A3727ED0B198350B53F6A64E039511A553C2324E41B6B08B08F87
+// LINT_TAG D1A2E963C81881EE8CE4AA197C3C00E03D449BF5BCE0CEDF4D8863D792C8682E
 'use strict';
 import $log from 'hlog';
 import DepartmentController from '../department.controller'
@@ -52,6 +52,11 @@ class DepartmentFormViewController extends DepartmentController {
         $scope.$on('SAVE_DEPARTMENT_CHANGES', (event) => {
             self.saveData();
         });
+
+        this.readOnly = false;
+        if(this.domain.accessType != "E"){
+            this.readOnly = true;
+        }
     }
 
     changeRecordTo(record) {

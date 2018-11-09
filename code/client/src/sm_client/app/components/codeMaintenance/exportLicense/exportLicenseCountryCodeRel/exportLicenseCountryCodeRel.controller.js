@@ -1,4 +1,4 @@
-// LINT_TAG 2FB150AA0BE98CED91CA9D723070A81B499100F0ED45E3954005FF3C9DC895C
+// LINT_TAG 366539882AF4D6D2F2F26233DFE2A6BF114C5FF2ECDBEF8CA577D55BBFFB14E5
 'use strict';
 import $log from 'hlog';
 import ExportLicenseController from './../exportLicense.controller';
@@ -162,7 +162,7 @@ class ExportLicenseCountryCodeRelController extends ExportLicenseController {
                             container.append(`${""} `);
                         }
                         if (options.data.businessUnit == self.userData.businessUnit) {
-                            container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right" ng-disabled="vm.isScreenReadOnlyGrid" ng-click="vm.openGridCountryCodeFieldModal(${options.rowIndex})"></i>`)(self.scope));
+                            container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right" style="pointer-events: auto;cursor:pointer" ng-disabled="vm.isScreenReadOnlyGrid" ng-click="vm.openGridCountryCodeFieldModal(${options.rowIndex})"></i>`)(self.scope));
                         }
                     };
                 }

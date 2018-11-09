@@ -48,8 +48,10 @@
                                 <div class="col-md-2 col-sm-2">
                                     <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.domain.viewOnly" ng-change="vm.domain.recordIsEdited()" ng-model="vm.domain.currentSelectedRecord.restrictAccess">
                                 </div>
-                                <div class="col-md-10 col-sm-10">
-                                    <input type="number" class="form-control" ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.restrictAccess == 'F'" ng-change="vm.domain.recordIsEdited()" ng-model="vm.domain.currentSelectedRecord.restrictAccessId">
+                                <div class="col-md-10 col-sm-10" ng-if="vm.domain.currentSelectedRecord.restrictAccess == 'T'">
+                                    <input type="text" class="form-control" ng-disabled="vm.domain.viewOnly" ng-change="vm.domain.recordIsEdited()" ng-model="vm.domain.currentSelectedRecord.restrictAccessId">
+                                    <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);"
+                                        ng-click="!vm.domain.viewOnly && vm.openLoginIdForm()"><i class="fa fa-ellipsis-v" /></span>
                                 </div>
                             </div>
                         </div>
@@ -97,6 +99,9 @@
         </div>
     </div>
 </div>
+
+
+<tiploginidfindform lang='vm.vari[0]' pagescope='vm'></tiploginidfindform>
 
 <!-- Warning Modal -->
 <div class="modal fade" id="globalActivationWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
