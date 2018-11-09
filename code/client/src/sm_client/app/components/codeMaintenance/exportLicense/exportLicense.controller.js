@@ -1,4 +1,4 @@
-// LINT_TAG 9D2729302AB13F270867CE968AD7F0D61BF6E46686215083A179200AD076C96
+// LINT_TAG 3A0F8D6AFCB2F768D4A8965FF3977FAAA487B7D1B37A8F4F464B1305F3E956E1
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../components.controller';
@@ -122,7 +122,7 @@ class ExportLicenseController extends ComponentController {
                             this.warningMessage = this.vari[0][data.data.message] ? this.vari[0][data.data.message] : data.data.message;
                             angular.element('#elWarningModal').modal('show');
                         }
-
+                        this.isDeleting = false;
                     } else {
                         this.domain.currentSelectedRecord = data.data.exportLicenseRecord;
                         this.domain.exportLicenseRelations = data.data.exportLicenseRelations;

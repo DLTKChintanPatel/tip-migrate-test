@@ -1,4 +1,4 @@
-// LINT_TAG F5C4853B84F529EA8734FDEF0D34AD5EEDCA7964EC5D210B71C3C474642D10BB
+// LINT_TAG 6ADFA915A755E804D678ECD0DC8EB062DC856845A6414F41599D24B52BB6034F
 'use strict';
 //import $log from 'hlog';
 import acSecurityGroupController from '../acSecurityGroup.controller';
@@ -27,8 +27,8 @@ class acSecurityGroupSecurityViewController extends acSecurityGroupController {
         });
 
         $scope.$on( 'SAVE_DATA', function ( event, arg ) {
-            if(self.record.securityGroup && self.record.securityGroup != ""){
-                self.saveSecurityGroup(self.record);
+            if(self.domain.currentSelectedRecord.securityGroup && self.domain.currentSelectedRecord.securityGroup != ""){
+                self.saveSecurityGroup(self.domain.currentSelectedRecord);
             }else{
                 let warningMessage = self.vari[0].ENTER_SECURITY_GROUP;
                 self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
