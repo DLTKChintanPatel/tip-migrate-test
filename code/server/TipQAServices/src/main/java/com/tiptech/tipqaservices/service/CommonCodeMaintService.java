@@ -1,4 +1,4 @@
-// LINT_TAG BC79406B3E0DF9C176E0D5911FEABBAAB824822E6487F884BCC0A7769672956D
+// LINT_TAG 7D6E87B3F4751614107FE38318C9D23DF3E418B3FD9382F2C5DFAFEE61DD8AFD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -607,7 +607,7 @@ public class CommonCodeMaintService {
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         GPartGroup partGroup = gPartGroupDAO.getPartGroup(request.getPartGroupRecord().getPartGroup(), businessUnits);
         if(partGroup != null && request.isIsNew() == true){
-            response.setMessage("DUPLICATE_COMM_CODE");
+            response.setMessage("DUPLICATE_PART_GROUP");
         }else{
             GPartGroup updatedGPartGroup;
             if(partGroup != null) {
