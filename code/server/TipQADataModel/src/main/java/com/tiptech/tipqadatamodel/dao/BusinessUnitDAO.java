@@ -231,17 +231,25 @@ public class BusinessUnitDAO extends BaseDAO {
         query.setParameter("loginId", loginId);
         List<Object[]> queryResult = query.list();
         
+        Set<String> mbuList = new HashSet<>();
+        
+        for(Object[] record : queryResult){
+            if(!isNullorEmpty((String)record[2])  && ((String)record[0]).equals((String)record[2])){
+                mbuList.add((String)record[0]);
+            }
+        }
+        
         HashMap<String, MasterBUDTO> masterBuHashMap = new HashMap<>();
         MasterBUDTO mstrBUDTO = null;
         for(Object[] record : queryResult){
             MasterBUDTO masterBUDTO = new MasterBUDTO();
-            if(isNullorEmpty((String)record[2]) || ((String)record[1]).equals("T")){
+            if(isNullorEmpty((String)record[2]) || ((String)record[1]).equals("T") || (!mbuList.contains((String)record[2]) && ((String)record[1]).equals("F"))){
                 masterBUDTO.setBusinessUnit((String)record[0]);
                 if(isNullorEmpty((String)record[2])){
                     masterBUDTO.setParentBu("");
                 }
                 else{
-                    masterBUDTO.setParentBu((String)record[0]);
+                    masterBUDTO.setParentBu((String)record[2]);
                 }
                 masterBUDTO.setBusinessUnitDesc((String)record[3]);
                 masterBUDTO.setBuIsMasterBu((String)record[1]);
@@ -254,7 +262,7 @@ public class BusinessUnitDAO extends BaseDAO {
         String parentBU = null;
         for(Object[] record : queryResult){
             ChildBUDTO childBUDTO = new ChildBUDTO();
-            if (((String) record[1]).equals("F") && !isNullorEmpty((String) record[2]) && !((String) record[2]).equals((String) record[0])) {
+            if (((String) record[1]).equals("F") && !isNullorEmpty((String) record[2]) && !((String) record[2]).equals((String) record[0]) && !isNull(masterBuHashMap.get((String) record[2]))) {
                 childBUDTO.setBuIsMasterBu("F");
                 childBUDTO.setBusinessUnitDesc((String) record[3]);
                 parentBU = (String) record[2];
