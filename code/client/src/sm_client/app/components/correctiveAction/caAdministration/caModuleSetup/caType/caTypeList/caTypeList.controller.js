@@ -1,4 +1,4 @@
-// LINT_TAG AC6696D425DFEBE5560EA257E9658C76DEC6CE574D80203B097D2FB07876B0AC
+// LINT_TAG DDDAFB91EDE0804B99048E623F1CD62D12DDC08D5BD0F4781D03116182CBB7E1
 'use strict';
 import $log from 'hlog';
 import CaTypeController from '../caType.controller'
@@ -64,7 +64,6 @@ class CaTypeListController extends CaTypeController {
         } else {
             this.caTypeFilter();
         }
-        getGridInstance(this.caTypeListGridContainer).refresh();
     }
 
     getCaTypeListCurrentGridConfig(self) {

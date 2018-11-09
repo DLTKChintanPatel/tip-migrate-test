@@ -1,4 +1,4 @@
-// LINT_TAG 4FEE4253BBB65D10170AB379E82E88BD51F9F73CAA1B220CB62A2661A1C9F6F2
+// LINT_TAG C466EFF0CA27E4F8A5236A0471EDC3071705F53044FF6F582234CF036E913C97
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../../components.controller';
@@ -266,10 +266,10 @@ class CaTypeController extends ComponentController {
     toggleHistory () {
         if(!this.domain.showHistory) {
             if(this.domain.currentSelectedRecord) {
-                let param = {
+                let params = {
                     type: this.domain.currentSelectedRecord.type,
                     businessUnit: this.domain.currentSelectedRecord.businessUnit
-                }
+                };
                 this.caTypeService.getCaTypeHistList(params).then(data => {
                     if(data.message) {
                         let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
