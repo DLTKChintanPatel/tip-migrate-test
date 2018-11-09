@@ -1,4 +1,4 @@
-// LINT_TAG 2B740C1FF99A80E385458EA2AFD6DF318067E892973DD19958199752EF915BF5
+// LINT_TAG 8E7CB147176C1C3F55EA01BD384632DF1E8AFF11B9702FB25202F766975954FC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -66,6 +66,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
+import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.RestController;
 
 /**
@@ -123,7 +124,7 @@ public class ShopFloorController {
     }
 
     @RequestMapping( value = "sf/getAssignedSerialNumbersForWO", method = RequestMethod.PUT )
-    public AssignedSerialNumberForWorkOrderResponseDTO getAssignedSerialNumbersForWorkOrder ( @RequestBody WorkOrderRequestDTO req ) {
+    public @ResponseBody AssignedSerialNumberForWorkOrderResponseDTO getAssignedSerialNumbersForWorkOrder ( @RequestBody WorkOrderRequestDTO req ) {
         AssignedSerialNumberForWorkOrderResponseDTO response = null;
         try {
             response = shopFloorService.getAssignedSerialNumberForWO( req );
@@ -137,7 +138,7 @@ public class ShopFloorController {
     }
     
     @RequestMapping( value = "sf/assignSerialNumbersToWO", method = RequestMethod.PUT )
-    public AssignedSerialNumberForWorkOrderResponseDTO assignSerialNumbersToWO ( @RequestBody SerialAssignRequestDTO request ) {
+    public @ResponseBody AssignedSerialNumberForWorkOrderResponseDTO assignSerialNumbersToWO ( @RequestBody SerialAssignRequestDTO request ) {
         AssignedSerialNumberForWorkOrderResponseDTO response = new AssignedSerialNumberForWorkOrderResponseDTO();
         try {
             if (request != null && request.validate()) {
@@ -153,7 +154,7 @@ public class ShopFloorController {
     }
 
     @RequestMapping( value = "sf/autoGenerateSerialNumbers", method = RequestMethod.PUT )
-    public SerialAssignResponseDTO autoGenerateSerialNumbers ( @RequestBody SerialAssignRequestDTO request ) {
+    public @ResponseBody SerialAssignResponseDTO autoGenerateSerialNumbers ( @RequestBody SerialAssignRequestDTO request ) {
         SerialAssignResponseDTO response = new SerialAssignResponseDTO();
         try {
             if (request != null && request.validate()) {
@@ -169,7 +170,7 @@ public class ShopFloorController {
     }
 
     @RequestMapping( value = "sf/reassignSerialNumbersToWO", method = RequestMethod.PUT )
-    public AssignedSerialNumberForWorkOrderResponseDTO reassignSerialNumbersToWO ( @RequestBody SerialAssignRequestDTO request ) {
+    public @ResponseBody AssignedSerialNumberForWorkOrderResponseDTO reassignSerialNumbersToWO ( @RequestBody SerialAssignRequestDTO request ) {
         AssignedSerialNumberForWorkOrderResponseDTO response = new AssignedSerialNumberForWorkOrderResponseDTO();
         try {
             if (request != null && request.validate()) {
@@ -217,7 +218,7 @@ public class ShopFloorController {
     }    
     
     @RequestMapping(value = "sf/getClockedTime", method = RequestMethod.PUT)
-    public SFEClockResponseDTO getViewTimeList(@RequestBody SFEClockRequestDTO req){
+    public @ResponseBody SFEClockResponseDTO getViewTimeList(@RequestBody SFEClockRequestDTO req){
         SFEClockResponseDTO response = null;
         try {
             response = shopFloorService.getViewTime(req);
@@ -231,7 +232,7 @@ public class ShopFloorController {
     
     // TODO this will eventually have to deal with multiple clocked on records
     @RequestMapping(value = "sf/getClockState", method = RequestMethod.PUT)
-    public SFEClockDTO getClockState(@RequestBody SFEClockRequestDTO req) {
+    public @ResponseBody SFEClockDTO getClockState(@RequestBody SFEClockRequestDTO req) {
         SFEClockDTO response = null;
         try {
                 response = shopFloorService.getClockState( req );
@@ -244,7 +245,7 @@ public class ShopFloorController {
     }
 
     @RequestMapping(value = "sf/saveClockOnClockOffRecord", method = RequestMethod.PUT)
-    public SfeClockOnOffResponseDTO saveClockOnClockOffRecord(@RequestBody SaveDataClockOnClockOffRequestDTO req){
+    public @ResponseBody SfeClockOnOffResponseDTO saveClockOnClockOffRecord(@RequestBody SaveDataClockOnClockOffRequestDTO req){
         SfeClockOnOffResponseDTO response = null;
         try {
             if ( req.validate() ) {
@@ -259,7 +260,7 @@ public class ShopFloorController {
     }
     
     @RequestMapping(value = "sf/startWorkOrderOperation", method = RequestMethod.PUT)
-    public BaseDTO startWorkOrderOperation(@RequestBody UpdateWorkOrderOperationStepsRequestDTO req){
+    public @ResponseBody BaseDTO startWorkOrderOperation(@RequestBody UpdateWorkOrderOperationStepsRequestDTO req){
         BaseDTO response = null;
         try {
             shopFloorService.startWorkOrderOperation(req);
