@@ -39,7 +39,8 @@
                 </div>
                 <div class="row">
                     <div class="col-sm-12" id="resultRemarksContainer">
-                        <textarea id="resultRemarks" ng-disabled="vm.domain.inspectDetails.ipRec.inspStatus == 'C'" ng-change="vm.changedMemotext()" ng-model="vm.selectedCriteria.result" class="form-control textarea-smaller" rows="5"></textarea>
+                        <!--<textarea id="resultRemarks" ng-disabled="vm.domain.inspectDetails.ipRec.inspStatus == 'C'" ng-change="vm.changedMemotext()" ng-model="vm.selectedCriteria.result" class="form-control textarea-smaller" rows="5"></textarea>-->
+                        <div id="resultRemarks" contenteditable="true" class="form-control input-md" ng-change="vm.changedMemotext()" ng-model="vm.selectedCriteria.result" style="overflow:auto;resize:both;height:350px"></div>
                     </div>
                 </div>
                 <div class="row">

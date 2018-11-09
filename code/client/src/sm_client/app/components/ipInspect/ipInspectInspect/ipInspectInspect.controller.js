@@ -1,4 +1,4 @@
-// LINT_TAG 4EBD8793A87EEFAEBF8F597C7A9736095F6D3939954467485ED8195DA47416B1
+// LINT_TAG D51CCEDA016B996E135663874A16811F9EE5118BC8F987AEE4EF83466BDF33E8
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -101,6 +101,7 @@ class IpInspectInspectController extends IpInspectController {
         } );
 
         this.ipInspectInspectionGridData = this.inspectionData.specificCriteriaDTOList;
+        $('#resultRemarks').attr('contenteditable',!(this.domain.inspectDetails.ipRec.inspStatus == 'C')); 
         this.ipFaiDetailGridData = [];
         //this.selectedRowIndex = 0;
         this.ipType = this.inspectionData.ipTypeObj;
@@ -264,14 +265,14 @@ class IpInspectInspectController extends IpInspectController {
                 this.selectedCriteria = this.ipInspectInspectionGridData[this.selectedRowIndex];
                 e.component.selectRowsByIndexes( this.selectedRowIndex );
             }
-            $( "#instructionsMemo" ).html( this.selectedCriteria.instructions );
+            //$( "#instructionsMemo" ).html( this.selectedCriteria.instructions );
         };
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
             if ( this.reqSerialMeasurement() && this.domain.getFlagChange() == false && e.selectedRowsData.length > 0 ) {
                 let currentRow = this.ipInspectInspectionGridData.indexOf( e.selectedRowsData[0] );
                 this.selectedCriteria = this.ipInspectInspectionGridData[currentRow];
-                $( "#instructionsMemo" ).html( this.selectedCriteria.instructions );
+                //$( "#instructionsMemo" ).html( this.selectedCriteria.instructions );
                 this.selectedRowIndex = currentRow;
                 this.loadInspectionData();
             } else if ( e.selectedRowsData.length > 0 ) {
@@ -293,7 +294,7 @@ class IpInspectInspectController extends IpInspectController {
                                 saveDefer.then( () => {
                                     let currentRow = this.ipInspectInspectionGridData.indexOf( e.selectedRowsData[0] );
                                     this.selectedCriteria = this.ipInspectInspectionGridData[currentRow];
-                                    $( "#instructionsMemo" ).html( this.selectedCriteria.instructions );
+                                    //$( "#instructionsMemo" ).html( this.selectedCriteria.instructions );
                                     this.selectedRowIndex = currentRow;
                                     e.component.selectRowsByIndexes( this.selectedRowIndex );
                                     this.loadInspectionData();
