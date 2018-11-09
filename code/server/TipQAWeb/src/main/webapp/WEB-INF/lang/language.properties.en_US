@@ -5880,6 +5880,7 @@ PART_NUMBER_RECORD_EXPORT_REL_EXIST = The Following Part Number were Duplucate a
 IS_LICENSE_DELETED = Is License Deleted
 UPPER_PART_NUM = Upper Part Number
 LOWER_PART_NUM = Lower Part Number
+DUPLICATE_PART_GROUP = A duplicate Part Group already exists in the database. Please re-enter.
 MOST_RECENTLY_USED = Most Recently Used
 DEFAULT_SUPPLIER_DELETE_WARNING_WHEN_MULTIPLE_SUPPLIER_EXIST = You cannont delete the deafult Supplier Access Record unless it is the only remaining record. You must first change another recprd to be the default Supplier, then you can delete this record.
 PASSWORDS_DO_NOT_MATCH = The Passwords do not match. Please re-enter.
