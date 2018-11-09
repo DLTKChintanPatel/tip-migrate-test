@@ -1,4 +1,4 @@
-// LINT_TAG 600D7400D9925E8476A3F65A9200265FD2F75228CE70BB5A6F85BF1920A211AB
+// LINT_TAG 2A8C2593601A1C070BBD239DCB826DD19BCDC33CE8E41EFCE05C3528A35AE2FB
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -1657,6 +1657,10 @@ public class InspectionService {
             if(inspectionCriteriaDTO.getResultMtsn() != null && inspectionCriteriaDTO.getResultMtsn() != 0){
                 MemoRequestDTO resultMemoReq = new MemoRequestDTO("IP","A",inspectionCriteriaDTO.getResultMtsn());
                 inspectionCriteriaDTO.setResult(memoService.getMemoText(resultMemoReq, inspectionCriteriaDTO.getBusinessUnit()).getText());
+            }
+            if(inspectionCriteriaDTO.getInstructionsMTSN() != null && inspectionCriteriaDTO.getInstructionsMTSN() != 0){
+                MemoRequestDTO resultMemoReq = new MemoRequestDTO("IP","A",inspectionCriteriaDTO.getInstructionsMTSN());
+                inspectionCriteriaDTO.setInstructions(memoService.getMemoText(resultMemoReq, inspectionCriteriaDTO.getBusinessUnit()).getMemoHtml());
             }
             /**
              * load viewable Attachment, if available
