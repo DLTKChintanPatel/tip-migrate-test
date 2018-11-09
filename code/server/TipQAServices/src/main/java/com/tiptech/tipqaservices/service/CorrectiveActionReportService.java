@@ -1,4 +1,4 @@
-// LINT_TAG 59F5A5C6C80D15577B81C418355767E51195F29F15B10B0A3E17C15EFF72A15
+// LINT_TAG AE47738887A4284978FC1AC4AC5945134F1442815645BDF65E87000D7E303F16
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -26,6 +26,8 @@ import com.tiptech.tipqadatamodel.dto.CaAgingGroupDTO;
 import com.tiptech.tipqadatamodel.dto.CaAgingReportRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaLateLetterRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaLetterDTO;
+import com.tiptech.tipqadatamodel.dto.CaListingCaTypeDTO;
+import com.tiptech.tipqadatamodel.dto.CaListingReportRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaParetoCountDTO;
 import com.tiptech.tipqadatamodel.dto.CaParetoDTO;
 import com.tiptech.tipqadatamodel.dto.CaParetoListDTO;
@@ -905,5 +907,43 @@ public class CorrectiveActionReportService {
         }
         
         return map;
+    }
+    
+    public ReportResponseDTO generateListingReport(CaListingReportRequestDTO request) throws JRException, IOException, Exception {
+        ReportResponseDTO response = new ReportResponseDTO();
+        String webAppContextPath = context.getRealPath("");
+        String compiledReportFilePath;
+        compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"caLateLetter" + File.separator + "caListing.jasper";         
+        response = this.fillListing(compiledReportFilePath, request);
+        return response;
+    }
+    
+    public ReportResponseDTO fillListing(String compiledReportFilePath, CaListingReportRequestDTO request) throws IOException, JRException, IllegalArgumentException, IllegalAccessException, SQLException {
+        List<String> businessUnits = new ArrayList<>();
+        businessUnits.add(request.getBusinessUnit());
+
+        businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        
+        List<CaListingCaTypeDTO> listingData = correctiveActionDAO.getCaListing(request, businessUnits);
+        JRBeanCollectionDataSource caListingGroupDataSource = new JRBeanCollectionDataSource(listingData);
+ 
+        Map parameters = new HashMap();
+
+        SimpleDateFormat simpleDateFormat = new SimpleDateFormat("M/d/yyyy");
+        
+        parameters.put("date", new Date().toString());
+        parameters.put("dateRange", simpleDateFormat.format(request.getCaDateCreatFrom()) + " to "
+                + simpleDateFormat.format(request.getCaDateCreatTo()));
+        parameters.put("reportHeader", "CA Listing");
+        parameters.put("caListingDataSource", caListingGroupDataSource);
+               
+        long start = System.currentTimeMillis();
+
+        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, new JREmptyDataSource());
+        System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
+        ReportResponseDTO response = new ReportResponseDTO();
+        reportService.exportToPdf(jasperPrint, response, "CA Late Letter.pdf");
+        
+        return response;
     }
 }
