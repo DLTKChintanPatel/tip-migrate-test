@@ -1,4 +1,4 @@
-// LINT_TAG E1350C753E741AB28BCD24082DE29BFBDFE6E018408E652DFB1CD701DBA718EF
+// LINT_TAG 38C29545C249F1600FB6127298682B0B1D604C8A193EA70CD578D910A179C568
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -2500,9 +2500,9 @@ public class NonconformanceService {
             }
         }
         for (DefectDTO row: siData.getDefects()) {
-            RiSrcResult riSrcResult = receivingDAO.getRiResult(siData.getBusinessUnit(), row.getModLinkSn(), row.getCritCode(), row.getCritSN(), row.getCritType());
+            RiSrcResult riSrcResult = receivingDAO.getRiSrcResult(siData.getBusinessUnit(), row.getModLinkSn(), row.getCritCode(), row.getCritSN(), row.getCritType());
             riSrcResult.setChildNcsn(ncRecord.getNcsn());
-            receivingDAO.saveRiResult(riSrcResult);
+            receivingDAO.saveRiSrcResult(riSrcResult);
         }
     }
 

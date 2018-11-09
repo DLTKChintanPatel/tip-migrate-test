@@ -1,4 +1,4 @@
-// LINT_TAG 72101472128FBC3B9A0B92A850BF4258942DE329567FE596D16F80F317028CBA
+// LINT_TAG 25D06B0D8D04FE534B6137F5D62EE95D7632A88ACBDA7AA9D8355B82AE28F202
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,7 +7,6 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GHostPurchaseUpdates;
-import com.tiptech.tipqadatamodel.domain.GSetup;
 import com.tiptech.tipqadatamodel.domain.PurchasingDetailClause;
 import com.tiptech.tipqadatamodel.domain.PurchasingDetailUpdatePo;
 import com.tiptech.tipqadatamodel.domain.PurchasingDetailReceipt;
@@ -35,6 +34,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
+import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
@@ -42,8 +42,8 @@ import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
 import org.hibernate.criterion.Restrictions;
+import org.hibernate.query.NativeQuery;
 import org.springframework.beans.BeanUtils;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -53,8 +53,8 @@ public class PurchasingDetailDAO extends BaseDAO {
 
     final static Logger logger = LogManager.getLogger(PurchasingDetailDAO.class);
     
-    @Autowired
-    private GSetupDAO gSetupDAO;
+//    @Autowired
+//    private GSetupDAO gSetupDAO;
     
     public List<PurchasingDetailListResponseDTO> getPuchasingDetailList(PurchasingDetailListRequestDTO request, Boolean allowProprietary, List<String> businessUnitList) {
         StringBuilder sql = new StringBuilder(2048);
@@ -846,66 +846,99 @@ public class PurchasingDetailDAO extends BaseDAO {
             
             StringBuilder sql = new StringBuilder(512);
             //CRIT_TYPE = 'S' - Specific
-            sql.append("SELECT CRIT_CODE, CRIT_DESC, 'S' as CRIT_TYPE, ");
-            sql.append(" CRIT_REV, SKILL_LEVEL, PLAN_CODE, ");
-            sql.append(" AQL, SAMPLE_SIZE, MEASUREMENT_REQ, ");
-            sql.append(" MANUFACTURER, INST_MTSN, NULL AS RECEIVER_NUM ");
-            sql.append("FROM RI_CRITERIA ");
-            sql.append("WHERE (BUSINESS_UNIT in (:businessUnits)) ");
-
-            if (("T").equals(reqCritApproval)) {
-                sql.append(" AND (RI_CRITERIA.CRIT_STATUS = 'A') ");
-            }
-            else {
-                sql.append(" AND (RI_CRITERIA.R_STATUS = 'A') ");
-            }
+            sql.append("SELECT RIC.CRIT_CODE, RIC.CRIT_DESC, 'S' as CRIT_TYPE, ");
+            sql.append(" RIC.CRIT_REV, RIC.SKILL_LEVEL, RIC.PLAN_CODE, ");
+            sql.append(" RIC.AQL, RIC.SAMPLE_SIZE, RIC.MEASUREMENT_REQ, ");
+            sql.append(" RIC.MANUFACTURER, RIC.INST_MTSN, NULL AS RECEIVER_NUM,  ");
+            sql.append(" CRIT_CODE_ORDER, RIC.INSPECTION_LEVEL, RIC.DEFECT_LOCATION, ");
+            sql.append(" RIC.CLASSIFICATION, RIC.CRIT_STATUS, RIC.COMPONENT_PART_NUMBER, ");
+            sql.append(" GIM.PART_DESC, RIC.REFERENCE_LOCATION, RIC.WHO_MODIFIED, ");
+            sql.append(" RIC.CRIT_DATE, RIC.BUSINESS_UNIT, RIC.ATTACHMENT_GRP, ");
+            sql.append(" RIC.ATTACHMENT_GRP_TEMPLATE, RIC.ATTACHMENT_GRP_VIEWABLE, \n");
+            sql.append(" RIC.PRELOAD_QTY_TYPE, RIC.CRIT_SN \n");
+            sql.append("FROM RI_CRITERIA RIC \n");
+            sql.append("LEFT JOIN G_ITEM_MASTER GIM ON GIM.PART_NUMBER = RIC.PART_NUMBER AND GIM.BUSINESS_UNIT IN ( :businessUnits ) \n");
+            sql.append("WHERE (RIC.BUSINESS_UNIT in (:businessUnits)) \n");
+            sql.append(" AND (RIC.CRIT_STATUS = 'A') \n");
+            sql.append(" AND (RIC.R_STATUS = 'A') \n");
                 
             if (!StringHelper.isNullorEmpty(request.getPartNumber())) {
-                sql.append(" AND ((RI_CRITERIA.PART_NUMBER = :partNumber) ");
-                sql.append(" OR (RI_CRITERIA.PART_NUMBER IS NULL)) ");
+                sql.append(" AND ((RIC.PART_NUMBER = :partNumber) ");
+                sql.append(" OR (RIC.PART_NUMBER IS NULL)) \n");
             }
 
             if (("F".equals(ignorePartRev)) && !StringHelper.isNullorEmpty(request.getPartRev())) {
-                sql.append(" AND ((RI_CRITERIA.PART_REVISION = :partRevision) ");
-                sql.append(" OR (RI_CRITERIA.PART_REVISION IS NULL)) ");
+                sql.append(" AND ((RIC.PART_REVISION = :partRevision) ");
+                sql.append(" OR (RIC.PART_REVISION IS NULL)) \n");
             }
             
             if (!StringHelper.isNullorEmpty(request.getSupplier())) {
-                sql.append(" AND ((RI_CRITERIA.SUPPLIER = :supplier) ");
-                sql.append(" OR (RI_CRITERIA.SUPPLIER IS NULL)) ");
+                sql.append(" AND ((RIC.SUPPLIER = :supplier) ");
+                sql.append(" OR (RIC.SUPPLIER IS NULL)) \n");
             }
 
             if (!StringHelper.isNullorEmpty(request.getSiteCode())) {
-                sql.append(" AND ((RI_CRITERIA.SITE_CODE = :siteCode) ");
-                sql.append(" OR (RI_CRITERIA.SITE_CODE IS NULL)) ");
+                sql.append(" AND ((RIC.SITE_CODE = :siteCode) ");
+                sql.append(" OR (RIC.SITE_CODE IS NULL)) \n");
             }
             
             if (!StringHelper.isNullorEmpty(request.getPoNumber())) {
-                sql.append(" AND ((RI_CRITERIA.PO_NUMBER = :poNumber) ");
-                sql.append(" OR (RI_CRITERIA.PO_NUMBER IS NULL)) ");
+                sql.append(" AND ((RIC.PO_NUMBER = :poNumber) ");
+                sql.append(" OR (RIC.PO_NUMBER IS NULL)) \n");
             }
             
             if (request.getPoLine() >= 0L) {
-                sql.append(" AND ((RI_CRITERIA.PO_LINE = :poLine) ");
-                sql.append(" OR (RI_CRITERIA.PO_LINE IS NULL) ) ");
+                sql.append(" AND ((RIC.PO_LINE = :poLine) ");
+                sql.append(" OR (RIC.PO_LINE IS NULL) ) \n");
             }
             
-            if (("T").equals(reqCritApproval)) {
-                sql.append(" AND CRIT_REV = ");
-                sql.append("  (SELECT MAX (CRIT_REV)");
-                sql.append("   FROM RI_CRITERIA b");
-                sql.append("   WHERE b.CRIT_SN       = RI_CRITERIA.CRIT_SN");
-                sql.append("     AND b.BUSINESS_UNIT = RI_CRITERIA.BUSINESS_UNIT");
-                sql.append("     AND CRIT_STATUS     = 'A'");
-                sql.append("  ) ");
-                sql.append("  AND EXISTS ");
-                sql.append("  (SELECT CRIT_SN ");
-                sql.append("   FROM RI_CRITERIA c");
-                sql.append("   WHERE c.CRIT_SN       = RI_CRITERIA.CRIT_SN");
-                sql.append("     AND c.BUSINESS_UNIT = RI_CRITERIA.BUSINESS_UNIT");
-                sql.append("     AND c.R_STATUS      = 'A' ");
-                sql.append("  ) ");
+            if (StringUtils.isNotEmpty(request.getManufacturer())) {
+                sql.append(" AND (RIC.MANUFACTURER = :mfg OR RIC.MANUFACTURER IS NULL) \n");
             }
+            
+            if (StringUtils.isNotEmpty(request.getCustomer())) {
+                sql.append(" AND (RIC.CUSTOMER = :customer OR RIC.CUSTOMER IS NULL) \n");
+            }
+            
+            if (StringUtils.isNotEmpty(request.getFirstarticle())) {
+                sql.append(" AND RIC.FIRSTARTICLE = 'T' \n");
+            }
+            if (StringUtils.isNotEmpty(request.getLotByLot())) {
+                sql.append(" AND RIC.LOT_BY_LOT = 'T' \n");
+            }
+            if (StringUtils.isNotEmpty(request.getPeriodicInsp())) {
+                sql.append(" AND RIC.PERIODIC_INSP = 'T' \n");
+            }
+            if (StringUtils.isNotEmpty(request.getEngineering())) {
+                sql.append(" AND RIC.ENGINEERING = 'T' \n");
+            }
+            if (StringUtils.isNotEmpty(request.getSourceInsp())) {
+                sql.append(" AND RIC.SOURCE_INSP = 'T' \n");
+            }
+            if (StringUtils.isNotEmpty(request.getAppliesToCertify())) {
+                if ("T".equals(request.getAppliesToCertify())) {
+                    sql.append(" AND RIC.APPLIES_TO_CERTIFY = 'T' \n");
+                } else {
+                    sql.append(" AND (RIC.APPLIES_TO_CERTIFY <> 'T' OR RIC.APPLIES_TO_CERTIFY IS NULL) \n");
+                }
+            }
+            
+//            if (("T").equals(reqCritApproval)) {
+//                sql.append(" AND CRIT_REV = ");
+//                sql.append("  (SELECT MAX (CRIT_REV)");
+//                sql.append("   FROM RI_CRITERIA b");
+//                sql.append("   WHERE b.CRIT_SN       = RI_CRITERIA.CRIT_SN");
+//                sql.append("     AND b.BUSINESS_UNIT = RI_CRITERIA.BUSINESS_UNIT");
+//                sql.append("     AND CRIT_STATUS     = 'A'");
+//                sql.append("  ) ");
+//                sql.append("  AND EXISTS ");
+//                sql.append("  (SELECT CRIT_SN ");
+//                sql.append("   FROM RI_CRITERIA c");
+//                sql.append("   WHERE c.CRIT_SN       = RI_CRITERIA.CRIT_SN");
+//                sql.append("     AND c.BUSINESS_UNIT = RI_CRITERIA.BUSINESS_UNIT");
+//                sql.append("     AND c.R_STATUS      = 'A' ");
+//                sql.append("  ) ");
+//            }
 
             sql.append("ORDER BY DISPLAY_ORDER");
 
@@ -931,6 +964,12 @@ public class PurchasingDetailDAO extends BaseDAO {
             if (!StringHelper.isNullorEmpty(request.getPartNumber())) {
                 query.setParameter("partNumber", request.getPartNumber());
             }
+            if (StringUtils.isNotEmpty(request.getManufacturer())) {
+                query.setParameter("mfg", request.getManufacturer());
+            }
+            if (StringUtils.isNotEmpty(request.getCustomer())) {
+                query.setParameter("customer", request.getCustomer());
+            }
 
             List<Object[]> qryResponse = query.list();
 
@@ -944,12 +983,18 @@ public class PurchasingDetailDAO extends BaseDAO {
     
     private StringBuilder getCommonCriteriaSelectSql(INSP_PLAN_CRIT_TYPE critType) {
         StringBuilder sql = new StringBuilder(256);
-        sql.append("SELECT DISTINCT COMM.CRIT_CODE, CRIT_DESC, ");
+        sql.append("SELECT DISTINCT COMM.CRIT_CODE, COMM.CRIT_DESC, ");
         sql.append(String.format(" '%s' as CRIT_TYPE, ", critType.getValue()));
-        sql.append(" CRIT_REV, SKILL_LEVEL, PLAN_CODE, ");
-        sql.append(" AQL, NULL AS SAMPLE_SIZE, MEASUREMENT_REQ, ");
-        sql.append(" NULL AS MANUFACTURER, INST_MTSN, NULL AS RECEIVER_NUM, ");
-        sql.append(" CRIT_CODE_ORDER ");
+        sql.append(" COMM.CRIT_REV, COMM.SKILL_LEVEL, COMM.PLAN_CODE, ");
+        sql.append(" COMM.AQL, NULL AS SAMPLE_SIZE, COMM.MEASUREMENT_REQ, ");
+        sql.append(" NULL AS MANUFACTURER, COMM.INST_MTSN, NULL AS RECEIVER_NUM, ");
+        sql.append(" CRIT_CODE_ORDER, COMM.INSPECTION_LEVEL, COMM.DEFECT_LOCATION, ");
+        sql.append(" COMM.CLASSIFICATION, COMM.CRIT_STATUS, NULL AS COMPONENT_PART_NUMBER, ");
+        sql.append(" NULL AS PART_DESC, COMM.REFERENCE_LOCATION, COMM.WHO_MODIFIED, ");
+        sql.append(" COMM.CRIT_DATE, COMM.BUSINESS_UNIT, COMM.ATTACHMENT_GRP, ");
+        sql.append(" COMM.ATTACHMENT_GRP_TEMPLATE, COMM.ATTACHMENT_GRP_VIEWABLE, ");
+        sql.append(" COMM.PRELOAD_QTY_TYPE, COMM.CRIT_SN \n");
+            
         return sql;
     }
     
@@ -996,30 +1041,55 @@ public class PurchasingDetailDAO extends BaseDAO {
                 criteriaFieldName = "CLAUSE_CODE";
                 criteriaObjectValue = clauseCode;
                 break;
+            default:
+                break;
         }
         
         sql.append(getCommonCriteriaSelectSql(critType));
 
         if (("T").equals(reqCritApproval)) {
-            sql.append("FROM RI_COMM_CRIT_HIST COMM, ");
+            sql.append("FROM RI_COMM_CRIT_HIST COMM ");
         }
         else {
-            sql.append("FROM RI_COMM_CRIT COMM, ");
+            sql.append("FROM RI_COMM_CRIT COMM ");
         }
-        sql.append(String.format(" %s ", criteriaRelationTable));
+        sql.append(String.format("INNER JOIN %s CRT ON CRT.CRIT_CODE = COMM.CRIT_CODE AND CRT.BUSINESS_UNIT IN (:businessUnits)", criteriaRelationTable));
 
-        sql.append(String.format("WHERE (COMM.BUSINESS_UNIT in (:businessUnits)) AND (%s.BUSINESS_UNIT in (:businessUnits)) ", criteriaRelationTable));
-        sql.append(String.format(" AND (COMM.CRIT_CODE = %s.CRIT_CODE) ", criteriaRelationTable));
-        sql.append(String.format(" AND (%s.%s = :critObj) ", criteriaRelationTable, criteriaFieldName));
+        sql.append("WHERE (COMM.BUSINESS_UNIT in (:businessUnits)) \n");
+        sql.append(String.format(" AND (CRT.%s = :critObj) \n", criteriaFieldName));
+        if (StringUtils.isNotEmpty(request.getFirstarticle())) {
+            sql.append(" AND COMM.FIRSTARTICLE = 'T' \n");
+        }
+        if (StringUtils.isNotEmpty(request.getLotByLot())) {
+            sql.append(" AND COMM.LOT_BY_LOT = 'T' \n");
+        }
+        if (StringUtils.isNotEmpty(request.getPeriodicInsp())) {
+            sql.append(" AND COMM.PERIODIC_INSP = 'T' \n");
+        }
+        if (StringUtils.isNotEmpty(request.getEngineering())) {
+            sql.append(" AND COMM.ENGINEERING = 'T' \n");
+        }
+        if (StringUtils.isNotEmpty(request.getSourceInsp())) {
+            sql.append(" AND COMM.SOURCE_INSP = 'T' \n");
+        }
+        if (StringUtils.isNotEmpty(request.getAppliesToCertify())) {
+            if ("T".equals(request.getAppliesToCertify())) {
+                sql.append(" AND COMM.APPLIES_TO_CERTIFY = 'T' \n");
+            } else {
+                sql.append(" AND (COMM.APPLIES_TO_CERTIFY <> 'T' OR COMM.APPLIES_TO_CERTIFY IS NULL) \n");
+            }
+        }
 
         if (("T").equals(reqCritApproval)) {
             sql.append(getCommonCriteriaApprovalSql());
         }
 
-        sql.append(String.format("ORDER BY %s.CRIT_CODE_ORDER", criteriaRelationTable));
+        sql.append("ORDER BY CRT.CRIT_CODE_ORDER");
+        
+        logger.debug(sql.toString());
 
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameterList("businessUnits", businessUnits);
         query.setParameter("critObj", criteriaObjectValue);
 
@@ -1050,25 +1120,50 @@ public class PurchasingDetailDAO extends BaseDAO {
         return getInspectionPlanCommonCriteriaFor(INSP_PLAN_CRIT_TYPE.CLAUSE_CODE, businessUnits, reqCritApproval, request, clauseCode);
     }
     
-    public List<String> getClauseCodes(List<String> businessUnits, String poNumber, long poLine) {
+    public List<String> getClauseCodes(List<String> businessUnits, String poNumber, long poLine, Long releaseNum) {
 
         StringBuilder sql = new StringBuilder(2048);
-        sql.append("select CLAUSE_CODE ");
-        sql.append("from RI_PO_LINE_ITEM_CLAUSE ");
-        sql.append("where BUSINESS_UNIT in (:businessUnits) ");
-        sql.append(" and PO_NUMBER = :poNumber ");
-        sql.append(" and PO_LINE = :poLine ");
+        sql.append("SELECT CLAUSE_CODE ");
+        sql.append("FROM RI_PO_LINE_ITEM_CLAUSE ");
+        sql.append("WHERE BUSINESS_UNIT IN (:businessUnits) ");
+        sql.append(" AND PO_NUMBER = :poNumber ");
+        sql.append(" AND PO_LINE = :poLine ");
+        if (releaseNum != null) {
+            sql.append(" AND RELEASE_NUM = :releaseNum");
+        }
         sql.append("order by CLAUSE_CODE ");
 
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameterList("businessUnits", businessUnits);
         query.setParameter("poNumber", poNumber);
         query.setParameter("poLine", poLine);
-
+        if (releaseNum != null) {
+            query.setParameter("releaseNum", releaseNum);
+        }
+        
         List<String> qryResponse = query.list();
-
+        
         return qryResponse;
     }
     
+    public List<String> getPgrpClauseCodes(List<String> buList, String partGroup) {
+
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append("SELECT CLAUSE_CODE ");
+        sql.append("FROM G_PART_GROUP_TO_CLAUSE_REL ");
+        sql.append("WHERE BUSINESS_UNIT IN (:buList) ");
+        sql.append(" AND PART_GROUP = :partGroup ");
+        sql.append("order by CLAUSE_CODE ");
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameterList("buList", buList);
+        query.setParameter("partGroup", partGroup);
+        
+        List<String> qryResponse = query.list();
+        
+        return qryResponse;
+    }
+       
 }

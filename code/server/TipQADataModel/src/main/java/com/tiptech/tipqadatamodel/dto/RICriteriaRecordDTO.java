@@ -1,4 +1,4 @@
-// LINT_TAG 39349E65D21A58BE8E4786AA0219F60DDF226F4DDB8F4489B4EC51DDDB5A0C29
+// LINT_TAG AE27647A360C0AC7CBFE568A6B09B5FE6D2DBD4E9D6E9BF8E282CD048D76142F
 package com.tiptech.tipqadatamodel.dto;
 
 import java.math.BigDecimal;
@@ -20,7 +20,12 @@ public class RICriteriaRecordDTO {
     private String referenceLocation;
     private String whoModified;
     private Date critDate;
-    private String critRev;
+    private Long critRev;
+    private long instMtsn;
+    private long attachmentGrp;
+    private long attachmentGrpTemplate;
+    private long attachmentGrpViewable;
+    private long riResultPk;
     
     //TODO: Following properties are taken from RI_RESULT table, need to verify if thats correct or not
     private String faiComplete;
@@ -29,15 +34,12 @@ public class RICriteriaRecordDTO {
     private BigDecimal failQty;
     private String defectCode;
     private String critType;
-    private String originatingBusinessUnit;
-    
-    
-    //TODO: we have confusion about these properties, and also are taken from RI_RESULT table, need to verify if thats correct or not
+    private String originatingBusinessUnit; // from criteria businessUnit
     private BigDecimal childNcsn; // confused as Nc Number
     private BigDecimal rejectQty; // confused: as "C"
     
     //TODO: Data Source unknown for the following properties
-    private String status; // unknown
+    private String loginId; // unknown
     private String componentPartDesc; // unknown
     
     //TODO: Attachment Information missing, need to add those properties
@@ -205,11 +207,11 @@ public class RICriteriaRecordDTO {
         this.critDate = critDate;
     }
 
-    public String getCritRev() {
+    public Long getCritRev() {
         return critRev;
     }
 
-    public void setCritRev(String critRev) {
+    public void setCritRev(Long critRev) {
         this.critRev = critRev;
     }
 
@@ -245,12 +247,12 @@ public class RICriteriaRecordDTO {
         this.rejectQty = rejectQty;
     }
 
-    public String getStatus() {
-        return status;
+    public String getLoginId() {
+        return loginId;
     }
 
-    public void setStatus(String status) {
-        this.status = status;
+    public void setLoginId(String loginId) {
+        this.loginId = loginId;
     }
 
     public String getComponentPartDesc() {
@@ -260,6 +262,45 @@ public class RICriteriaRecordDTO {
     public void setComponentPartDesc(String componentPartDesc) {
         this.componentPartDesc = componentPartDesc;
     }
-    
+
+    public long getInstMtsn() {
+        return instMtsn;
+    }
+
+    public void setInstMtsn(long instMtsn) {
+        this.instMtsn = instMtsn;
+    }
+
+    public long getAttachmentGrp() {
+        return attachmentGrp;
+    }
+
+    public void setAttachmentGrp(long attachmentGrp) {
+        this.attachmentGrp = attachmentGrp;
+    }
+
+    public long getAttachmentGrpTemplate() {
+        return attachmentGrpTemplate;
+    }
+
+    public void setAttachmentGrpTemplate(long attachmentGrpTemplate) {
+        this.attachmentGrpTemplate = attachmentGrpTemplate;
+    }
+
+    public long getAttachmentGrpViewable() {
+        return attachmentGrpViewable;
+    }
+
+    public void setAttachmentGrpViewable(long attachmentGrpViewable) {
+        this.attachmentGrpViewable = attachmentGrpViewable;
+    }
+
+    public long getRiResultPk() {
+        return riResultPk;
+    }
+
+    public void setRiResultPk(long riResultPk) {
+        this.riResultPk = riResultPk;
+    }
     
 }
