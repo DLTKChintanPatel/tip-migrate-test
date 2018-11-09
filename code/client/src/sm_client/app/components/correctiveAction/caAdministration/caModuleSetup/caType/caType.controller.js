@@ -1,4 +1,4 @@
-// LINT_TAG 25028AB909A047F6963951851E40CADA3E9C7C613FDDB06AAC4AF8D9AA25B588
+// LINT_TAG 4FEE4253BBB65D10170AB379E82E88BD51F9F73CAA1B220CB62A2661A1C9F6F2
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../../components.controller';
@@ -261,6 +261,54 @@ class CaTypeController extends ComponentController {
         item.editQtyEffOnFlwTab =  item.editQtyEffOnFlwTabValue == true ? 'T' : 'F';
         item.editUnitEffOnFlwTab =  item.editUnitEffOnFlwTabValue == true ? 'T' : 'F';
         item.editPopupWoReverseFlw =  item.editPopupWoReverseFlwValue == true ? 'T' : 'F';
+    }
+
+    toggleHistory () {
+        if(!this.domain.showHistory) {
+            if(this.domain.currentSelectedRecord) {
+                let param = {
+                    type: this.domain.currentSelectedRecord.type,
+                    businessUnit: this.domain.currentSelectedRecord.businessUnit
+                }
+                this.caTypeService.getCaTypeHistList(params).then(data => {
+                    if(data.message) {
+                        let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    } else {
+                        this.domain.showHistory = true;
+                        this.domain.savedCurrentRecordIndex = this.domain.currentRecordIndex;
+                        this.domain.savedCurrentSelectedRecord = this.domain.currentSelectedRecord;
+                        this.domain.savedCaTypeGridOriginalData = this.domain.caTypeGridOriginalData;
+                        this.domain.savedCaTypeGridData = this.domain.caTypeGridData;
+                        this.domain.savedCaTypeGridResults = this.domain.caTypeGridResults;
+                        this.domain.savedCaTypeFilterValue = this.domain.caTypeFilterValue;
+                        this.domain.savedIsScreenReadOnly = this.domain.isScreenReadOnly;
+                        let dateModifiedData = data.caTypeHistList.map(row => {
+                            this.convertDataForUi(row);
+                            return row;
+                        });
+                        this.domain.caTypeGridOriginalData = dateModifiedData;
+                        this.domain.caTypeGridData = angular.copy(dateModifiedData);
+                        this.domain.currentRecordIndex = 0;
+                        this.domain.currentSelectedRecord = this.domain.caTypeGridData[0];
+                        this.domain.caTypeGridResults = [];
+                        this.domain.caTypeFilterValue = "";
+                        this.domain.isScreenReadOnly = true;
+                        this.Scope.$broadcast('CA_SHOW_HISTORY_CHANGED');
+                    }
+                });
+            }
+        } else {
+            this.domain.showHistory = false;
+            this.domain.currentRecordIndex = this.domain.savedCurrentRecordIndex;
+            this.domain.currentSelectedRecord = this.domain.savedCurrentSelectedRecord;
+            this.domain.caTypeGridOriginalData = this.domain.savedCaTypeGridOriginalData;
+            this.domain.caTypeGridData = this.domain.savedCaTypeGridData;
+            this.domain.caTypeGridResults = this.domain.savedCaTypeGridResults;
+            this.domain.caTypeFilterValue = this.domain.savedCaTypeFilterValue;
+            this.domain.isScreenReadOnly = this.savedIsScreenReadOnly;
+            this.Scope.$broadcast('CA_SHOW_HISTORY_CHANGED');
+        }
     }
 }
 
