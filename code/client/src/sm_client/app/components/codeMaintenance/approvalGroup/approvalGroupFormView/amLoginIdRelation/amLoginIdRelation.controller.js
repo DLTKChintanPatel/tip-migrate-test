@@ -1,4 +1,4 @@
-// LINT_TAG 367A06CDA82796504A81EC39F4B27EA51CE7077CA73514AACDFD31AB5904A8EC
+// LINT_TAG A9380AF20C076AA8A50C6BABF1D8A2B1C8764EED57C9832997C1FC28E8A5638
 'use strict';
 import $log from 'hlog';
 import ApprovalGroupController from './../../approvalGroup.controller';
@@ -273,6 +273,7 @@ class AmLoginIdRelationController extends ApprovalGroupController {
             } else {
                 self.disableDeleteButton = false;
             }
+            getGridInstance( this.gridListContainer ).repaint();
 
         };
         gridConfig.onRowClick = (e) => {

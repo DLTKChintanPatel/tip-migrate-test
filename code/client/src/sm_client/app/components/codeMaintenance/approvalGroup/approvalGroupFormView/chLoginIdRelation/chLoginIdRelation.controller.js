@@ -1,4 +1,4 @@
-// LINT_TAG C75226042AA420EB3D756D50E6722DB735A6FC052539C8D144D9A46D5D5B3280
+// LINT_TAG 3A96569AC98F34A3FB7FA5F8D7F78984F29E40E1F093412B66077632AFE1D4BB
 'use strict';
 import $log from 'hlog';
 import ApprovalGroupController from './../../approvalGroup.controller';
@@ -274,7 +274,7 @@ class ChLoginIdRelationController extends ApprovalGroupController {
             } else {
                 self.disableDeleteButton = false;
             }
-
+            getGridInstance( this.gridListContainer ).repaint();
         };
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
