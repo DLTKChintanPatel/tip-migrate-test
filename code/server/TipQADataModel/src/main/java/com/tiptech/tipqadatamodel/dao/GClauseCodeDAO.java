@@ -1,4 +1,4 @@
-// LINT_TAG 295674C6AE641A167710E18849C4B13EF91B2E6096C191F23D3B9E2B42A5D3A
+// LINT_TAG 6B5AFC2A3ABD9AA682A5FFF616188B14776B5B7FF25641D6731C40FA20A24F2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -13,6 +13,7 @@ import java.util.List;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
+import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
@@ -53,7 +54,8 @@ public class GClauseCodeDAO {
                 cr.add(Restrictions.eq("clauseCode", req.getClauseCode()));
             }
         }
-    
+        cr.addOrder(Order.asc("clauseCode"));
+        
         List<GClauseCode> clauseCodes = cr.list();
         return clauseCodes;    
     }

@@ -1,4 +1,4 @@
-// LINT_TAG 57880B65907EF6093668AA95DE95F47E1C734FBFF048E9D8EE48DEBBD801BEB5
+// LINT_TAG 3A7C4DDA034CD110CBC7EE1AB4EE2736D705A1CAA5F6EB67FC3B92D1D9E47384
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -48,6 +48,7 @@ public class CommCodeLoginIdRelationDTO extends BaseDTO implements Serializable{
     private String departmentNumber;
     private String title;
     private String businessUnit;
+    private long GCommCodeToLoginRelPk;
 
     
     
@@ -123,4 +124,12 @@ public class CommCodeLoginIdRelationDTO extends BaseDTO implements Serializable{
     public void setId(String id) {
         this.id = id;
     }*/
+
+    public long getGCommCodeToLoginRelPk() {
+        return GCommCodeToLoginRelPk;
+    }
+
+    public void setGCommCodeToLoginRelPk(long GCommCodeToLoginRelPk) {
+        this.GCommCodeToLoginRelPk = GCommCodeToLoginRelPk;
+    }
 }

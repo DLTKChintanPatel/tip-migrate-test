@@ -1,3 +1,4 @@
+// LINT_TAG CB4DCDB1605A73F31EF68332D620587D445FCE72E32E8E0A6A6BE4B70B25FB4F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,16 +7,15 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.CaTypeDefectLocationRel;
-import com.tiptech.tipqadatamodel.domain.CaTypeProcessCdRel;
 import com.tiptech.tipqadatamodel.domain.GDefectLocation;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import java.util.ArrayList;
 import java.util.List;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
 import org.hibernate.criterion.DetachedCriteria;
+import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Projections;
 import org.hibernate.criterion.Restrictions;
 import org.hibernate.criterion.Subqueries;
@@ -48,7 +48,8 @@ public class DefectLocationDAO {
 
         cr.add(Restrictions.in("businessUnit", businessUnits));
         cr.add(Restrictions.eq("RStatus", "A"));
-
+        cr.addOrder(Order.asc("defectLocation"));
+        
         return (List<GDefectLocation>) cr.list();
     }
     
@@ -65,6 +66,8 @@ public class DefectLocationDAO {
         cr.add(Restrictions.in("businessUnit", businessUnits));
         cr.add(Restrictions.eq("appliesToCa", "T"));
         cr.add(Restrictions.eq("RStatus", "A"));
+        cr.addOrder(Order.asc("defectLocation"));
+        
         List<GDefectLocation> caDefectLocation = cr.list();   
         return caDefectLocation;
       }
@@ -110,6 +113,7 @@ public class DefectLocationDAO {
                cr.add(Restrictions.eq("defectLocDesc", defectLocDesc));
            }
         }
+        cr.addOrder(Order.asc("defectLocation"));
         
         List<GDefectLocation> caDefectLocation = cr.list();   
         return caDefectLocation;
@@ -160,7 +164,7 @@ public class DefectLocationDAO {
         if(!StringHelper.isNullorEmpty(defectLocation.getAppliesToCa())){
              cr.add(Restrictions.eq("appliesToSfe", defectLocation.getAppliesToSfe()));
         }
-        
+        cr.addOrder(Order.asc("defectLocation"));
         List<GDefectLocation> caDefectLocation = cr.list();   
         return caDefectLocation;
      }

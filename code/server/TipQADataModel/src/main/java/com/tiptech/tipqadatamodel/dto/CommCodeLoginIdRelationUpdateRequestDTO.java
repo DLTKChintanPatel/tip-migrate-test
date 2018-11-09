@@ -1,4 +1,4 @@
-// LINT_TAG 35C591F981CE5D06AB9221DFE0D50A8690801D007F4F6B5FD02EF809505DA01D
+// LINT_TAG 59AD414BF0D716512CF130F9E6E968CD09071888318DAA9049880354D5D94035
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -15,6 +15,7 @@ public class CommCodeLoginIdRelationUpdateRequestDTO extends BaseRequestDTO{
     private boolean isUpdate;
     private boolean isDelete;
     private String commRefNum;
+    private long GCommCodeToLoginRelPk;
     private String loginId;
 
     public boolean isIsNew() {
@@ -55,5 +56,13 @@ public class CommCodeLoginIdRelationUpdateRequestDTO extends BaseRequestDTO{
 
     public void setLoginId(String loginId) {
         this.loginId = loginId;
+    }
+
+    public long getGCommCodeToLoginRelPk() {
+        return GCommCodeToLoginRelPk;
+    }
+
+    public void setGCommCodeToLoginRelPk(long GCommCodeToLoginRelPk) {
+        this.GCommCodeToLoginRelPk = GCommCodeToLoginRelPk;
     }
 }
