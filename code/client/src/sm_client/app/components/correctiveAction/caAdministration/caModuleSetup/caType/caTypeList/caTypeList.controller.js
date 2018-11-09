@@ -1,4 +1,4 @@
-// LINT_TAG F2C6AAE4019EA3FA770FB2A0A9967052AFC05050C8FE70A2425DF52FFBF1EC18
+// LINT_TAG DDDAFB91EDE0804B99048E623F1CD62D12DDC08D5BD0F4781D03116182CBB7E1
 'use strict';
 import $log from 'hlog';
 import CaTypeController from '../caType.controller'
@@ -25,6 +25,11 @@ class CaTypeListController extends CaTypeController {
 
         this.scope.$on('CA_TYPE_RECORD_CHANGED', function (event, arg) {
             self.changeSelectedRow();
+        });
+
+        this.scope.$on('CA_SHOW_HISTORY_CHANGED', (event, arg) => {
+            this.caTypeFilter();
+            getGridInstance(this.caTypeListGridContainer).refresh();
         });
 
         this.createMapSource();
@@ -59,7 +64,6 @@ class CaTypeListController extends CaTypeController {
         } else {
             this.caTypeFilter();
         }
-        
     }
 
     getCaTypeListCurrentGridConfig(self) {
@@ -120,7 +124,7 @@ class CaTypeListController extends CaTypeController {
                             } else {
                                 self.domain.firstLoad = false;
                             }
-                        });
+                        });  
                 }
             }
         };

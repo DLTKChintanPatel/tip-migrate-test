@@ -1,4 +1,4 @@
-// LINT_TAG 44DDAF0004584178D3AE8B0B8538DF758AEF796A246F94D2489F353411C702D9
+// LINT_TAG D8040C9DA4748D58ABE543D76500F0D1E1CF24FC8F426D95CEC11B92BED554E
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1739,6 +1739,10 @@ class DataService {
     //As getCaTypeList is declared so Current is added to this method
     getCaTypeCurrentList(params) {
         return this.doPut('ca/getCaTypeList', params);
+    }
+    
+    getCaTypeHistList(params) {
+        return this.doPut('ca/getCaTypeHistList', params);
     }
 
     deleteCaTypeRecord(params) {
