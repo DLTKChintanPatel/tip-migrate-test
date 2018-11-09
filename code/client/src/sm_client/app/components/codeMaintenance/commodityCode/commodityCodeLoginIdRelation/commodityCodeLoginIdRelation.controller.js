@@ -1,4 +1,4 @@
-// LINT_TAG 5B1AAF615A3531446B1701F5A32CC53672F8683D6644898A5BAD10138A5D3A24
+// LINT_TAG 388F742CF9AF75A372526A64F3F55F66C08941A08424AAE06F1DA12C1C6DF05F
 'use strict';
 import $log from 'hlog';
 import CommodityCodeController from '../commodityCode.controller';
@@ -277,6 +277,7 @@ class CommodityCodeLoginIdRelationController extends CommodityCodeController {
                     "isUpdate": !this.newRelation,
                     "isDelete": false,
                     "commRefNum": this.domain.currentSelectedRecord.commRefNum,
+                    "gcommCodeToLoginRelPk" : keyData.gcommCodeToLoginRelPk,
                     "loginId": keyData.loginId,
                     "businessUnit": this.userData.businessUnit
                 };

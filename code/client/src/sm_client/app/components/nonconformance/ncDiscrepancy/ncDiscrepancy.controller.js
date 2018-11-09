@@ -1,4 +1,4 @@
-// LINT_TAG 76200A5CE3C4F7A9449D49EFD11B608C001667D3B6C6AD3D1D54C4AC4D04927B
+// LINT_TAG D688BD19AE12903EF86D91C54B216818C96A672ACC53F62C46679250EEB58D71
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -910,6 +910,7 @@ class ncDiscrepancyController extends NonconformanceController {
                         this.setElementState("disposition", "F", "O", this.ncType.fillDisNew, this.ncType.editDispOnCreateTab);
                         this.setElementState("processCode", "F", "O", this.ncType.fillPcNew, this.ncType.editProcessOnCreateTab);
                         this.setElementState("defectLocation", this.ncType.lockDefLocFld, "O", this.ncType.fillDefLocNew, this.ncType.editDefectLocOnCreateTab);
+                        this.setElementState("detailTaskPlanReq", "F", "D", "F", "F");
                         break;
                     case "SPR":
                         this.setElementState("causeCode", "F", "O", this.ncType.fillCcSpr, this.ncType.editCauseOnCreateTab);
@@ -1684,7 +1685,7 @@ class ncDiscrepancyController extends NonconformanceController {
                 "processCode":                '',
                 "isPopupRevised":             'F',
                 "isAttachmentRevised":        'F',
-                "detailTaskPlanReq":          this.ncType.activateDis == 'T' ? this.ncType.activateTaskPlanningDis : 'F',
+                "detailTaskPlanReq":          this.ncRecord.ncStatus !== "NEW" && this.ncType.activateDis == 'T' ? this.ncType.activateTaskPlanningDis : 'F',
                 "isLetterDeleted":            'F',
                 "referenceDesignator":        null,
                 "investigationMtsn":          0,

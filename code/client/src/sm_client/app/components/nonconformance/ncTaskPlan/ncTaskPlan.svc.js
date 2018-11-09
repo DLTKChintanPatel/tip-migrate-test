@@ -1,3 +1,4 @@
+// LINT_TAG 8DBBA46D2E80FB950B40C5BA9DC3CB03D45F919A4C2C9C406D5ED2DB1D762648
 'use strict';
 import $log from 'hlog';
 
@@ -111,15 +112,15 @@ class ncTaskPlanService {
             {            
                 alignment: 'center',
                 dataField: 'taskCode',
-                caption: lang.CATEGORY_CODE,
+                caption: lang.TASK_CODE,
                 allowEditing: false,
                 cssClass: 'readonly'
             }, 
             {
                 alignment: 'center',
                 dataField: 'taskDesc',
-                caption: lang.CATEGORY_CODE_DESC,
-                allowEditing: false,
+                caption: lang.TASK_CODE_DESC,
+                allowEditing: self.ncPwadmin.allowEditDescTaskPlanTemp == "T" ? true : false,
                 cssClass: 'readonly'
             }, 
             {
