@@ -1,4 +1,4 @@
-// LINT_TAG 1291625C0196A6F30C733489D3FAB1BE5064C111E53A270BB73BEF41D5616A39
+// LINT_TAG B722B01197A5F0B1748B396E98B8747500CD8781DDE0555C85AB84ADAD1F51F
 'use strict';
 import $log from 'hlog';
 import ExportLicenseController from './../exportLicense.controller';
@@ -26,33 +26,26 @@ class ExportLicenseFormViewController extends ExportLicenseController {
         $scope.$on('LANGUAGE_READY', function (event, arg) {
             self.vari = self.dataService.returnLanguage();
         });
-        if (this.domain.currentSelectedRecord) {
-            this.domain.copycurrentSelectedRecord = angular.copy(this.domain.currentSelectedRecord);
-            this.attachmentGrp = this.domain.currentSelectedRecord.attachmentGrp;
-        } else {
-            this.attachmentGrp = 0;
-        }
+        // if (this.domain.currentSelectedRecord) {
+        //     this.domain.copycurrentSelectedRecord = angular.copy(this.domain.currentSelectedRecord);
+        //     this.attachmentGrp = this.domain.currentSelectedRecord.attachmentGrp;
+        // } else {
+        //     this.attachmentGrp = 0;
+        // }
 
         $scope.$on('EXPORT_LICENSE_CHANGED', function (event, arg) {
             self.domain.recordEdited = false;
-            self.isDataModified = false;
-            self.initAttachmentBars();
-            self.setMenuAccess();
-            self.getMemoText();
+            self.initializeData()
         });
 
         $scope.$on('RELOAD_DATA', function (event, arg) {
             self.domain.recordEdited = false;
-            self.isDataModified = false;
-            self.initAttachmentBars();
-            self.setMenuAccess();
-            self.getMemoText();
+            self.initializeData();
         });
 
         $scope.$on('CANCEL_DATA', function (event, arg) {
             self.domain.currentSelectedRecord = angular.copy(self.domain.copycurrentSelectedRecord);
-            self.setMenuAccess();
-            self.getMemoText();
+            self.initializeData();
         });
 
         $scope.$on('UPDATE_DATE_FIELDS_IN_REQUEST', function (event, arg) {
@@ -68,13 +61,6 @@ class ExportLicenseFormViewController extends ExportLicenseController {
         //     // self.getMemoText();
         // });
 
-        $scope.$on('$stateChangeStart', function (event, toState, toParams, fromState, fromParams) {
-            if (self.domain.recordEdited) {
-                event.preventDefault();
-                self.scope.$emit("SET_WARNING_MESS", self.vari[0].SAVE_DATA_WARNING);
-                angular.element('#warningMess').modal('show');
-            }
-        });
 
         $scope.$on('tip:logout', (event) => {
             $log.info("exportLicenseFormView tip:logout");
@@ -90,9 +76,17 @@ class ExportLicenseFormViewController extends ExportLicenseController {
             }
         });
 
+        this.initializeData()
+        
+    }
+
+    initializeData(){
+        this.isDataLoading = true
+        this.isDataModified = false;
         this.initAttachmentBars();
         this.getMemoText();
         this.setMenuAccess();
+        setTimeout(() => { this.isDataLoading = false; }, 600);
     }
 
     initAttachmentBars () {
@@ -155,6 +149,9 @@ class ExportLicenseFormViewController extends ExportLicenseController {
                     }
                 });
             }
+            else{
+                this.domain.currentSelectedRecord.memoText = "";
+            }
         }
     }
 
@@ -186,9 +183,11 @@ class ExportLicenseFormViewController extends ExportLicenseController {
     }
 
     dataModified() {
-        this.domain.recordEdited = true;
-        this.domain.saveDataDisable = false;
-        this.isDataModified = true;
+        if(!this.isDataLoading){
+            this.domain.recordEdited = true;
+            this.domain.saveDataDisable = false;
+            this.isDataModified = true;
+        }
     }
 
     auditTrail() {
@@ -638,7 +637,7 @@ class ExportLicenseFormViewController extends ExportLicenseController {
             case "stateChange":
                 super.cleanup();
                 $log.info( "goingtostate=", super.getGoingToState() );
-                if ( this.isDataModified) {
+                if (!super.getGoingToState().includes("exportlicenseformview") && this.isDataModified) {
                     event.preventDefault();
                     this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     angular.element( '#warningModalFromView' ).modal( 'show' );

@@ -1,4 +1,4 @@
-// LINT_TAG A1ABC81411915A7985BAF6953F04086AFF3ECBE7376D583DE2561E7B275D46CC
+// LINT_TAG 9D2729302AB13F270867CE968AD7F0D61BF6E46686215083A179200AD076C96
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../components.controller';
@@ -77,7 +77,8 @@ class ExportLicenseController extends ComponentController {
         this.domain.currentSelectedRecord.exportType = "P";
         this.domain.currentSelectedRecord.exportLicense = "";
         this.domain.currentSelectedRecord.exportLicenseDesc = "";
-        this.navToFormViewTab();
+        this.domain.currentSelectedRecord.exportCommentMtsn = 0;
+        this.$state.go( 'app.exportlicense.exportlicenseformview', {}, { "reload": 'app.exportlicense.exportlicenseformview' } );
         // this.scope.$broadcast('CREATE_EXPORT_LICENSE_DATA');
     }
 
@@ -118,7 +119,7 @@ class ExportLicenseController extends ComponentController {
                             angular.element('#elWarningModal').modal('show');
                         }
                         else {
-                            this.warningMessage = data.data.message;
+                            this.warningMessage = this.vari[0][data.data.message] ? this.vari[0][data.data.message] : data.data.message;
                             angular.element('#elWarningModal').modal('show');
                         }
 
@@ -172,6 +173,12 @@ class ExportLicenseController extends ComponentController {
 
         }
 
+    }
+
+    deleteWarning(){
+        this.warningYesNoMessage = this.vari[0].DELETE_RECORD_CONFIRM;
+        angular.element("#elWarningYesNoMess").modal("show");
+        this.clickYesSoftWarning = this.deleteRecord;
     }
 
     deleteRecord() {
