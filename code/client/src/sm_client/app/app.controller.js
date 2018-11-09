@@ -1,4 +1,4 @@
-// LINT_TAG F9531700BD154D03F5EB2E8978D49CD76D718D31578B28CE7273519EFFF702AD
+// LINT_TAG 57226BED7F8233DBA55574C0E603294EBB9B40A5FA50FD52B575EA4AF2EC2CBE
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -3048,7 +3048,7 @@ class AppController extends ComponentController {
                                         "accessType": this.userData.menuAccessMap["RIfrmGWarehouse92"] ? this.userData.menuAccessMap["RIfrmGWarehouse92"].accessType : "N"
                                     },
                                     {
-                                        "name": lang.LOCATION,
+                                        "name": lang.LOCATION_CODE,
                                         "url": "app.codemaintenance.locationcode.locationcodequery",
                                         "isVisible": true,
                                         "accessType": "E"

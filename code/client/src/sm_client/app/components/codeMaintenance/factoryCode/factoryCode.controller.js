@@ -1,4 +1,4 @@
-// LINT_TAG 37372A68F6D8BEECAEC00F69668F5FA42FB51A8C928ADF513BB1D2C42173D0D6
+// LINT_TAG 2783C47CF4759DA9F730D91F2D9918B89004D2E8DE85D3C6E81C9BB246934C35
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -60,7 +60,8 @@ class FactoryCodeController extends CodeMaintenanceController {
             .then( data => {
                 $log.info( 'saveUpdateFactoryCode: ', data );
                 if ( data.message ) {
-                    this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    this.segmentScope.$emit("SET_WARNING_MESS", warningMessage);
                     angular.element('#warningMessFactoryCode').modal('show');
                 } else {
                     this.domain.currentSelectedRecord = data.factoryRecord;
