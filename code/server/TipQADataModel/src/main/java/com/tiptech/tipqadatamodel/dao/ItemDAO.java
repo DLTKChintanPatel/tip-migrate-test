@@ -1,4 +1,4 @@
-// LINT_TAG 514E736250411726A96B6D1C0FF649001367C06D48BAEF1B629E8FAD88667755
+// LINT_TAG D3242616741554A54BA33457141033D6132B53DF9A644414A79AFD431738F3A2
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAltItem;
@@ -43,6 +43,7 @@ import org.hibernate.criterion.Projection;
 import org.hibernate.criterion.Projections;
 import org.hibernate.criterion.Restrictions;
 import org.hibernate.criterion.Subqueries;
+import org.hibernate.query.NativeQuery;
 import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -2315,6 +2316,26 @@ public class ItemDAO extends BaseDAO {
         }
 
         return snBomLowerList;
+    }
+    
+    public List<String> getPartFamilies(List<String> buList) {
+        List<String> result;
+        
+        StringBuilder sql = new StringBuilder(256);
+        sql.append("SELECT DISTINCT PART_FAMILY FROM G_ITEM_MASTER ");
+        sql.append("WHERE BUSINESS_UNIT IN ( :buList ) ");
+        
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameterList("buList", buList);
+        
+        result = query.list();
+        
+        if (result == null) {
+            result = new ArrayList<>();
+        }
+        
+        return result;
     }
      
 }

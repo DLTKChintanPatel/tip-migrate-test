@@ -1,9 +1,12 @@
-// LINT_TAG 51E0D439B7D07853DD1FC4FF7113D9F8CE2621DFCC54B76C25637214D5660697
+// LINT_TAG 71FBED13465714E226D07FAB306D91C3C7AE4CD1313D0D65DFB3D136D3467529
 package com.tiptech.tipqaservices.service;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.PurchasingDetailDAO;
 import com.tiptech.tipqadatamodel.dao.ReceivingDAO;
 import com.tiptech.tipqadatamodel.dao.RiSetupDAO;
+import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.RiPoLineItem;
 import com.tiptech.tipqadatamodel.domain.RiRecord;
 import com.tiptech.tipqadatamodel.domain.RiSetup;
@@ -21,6 +24,8 @@ import com.tiptech.tipqadatamodel.dto.ReceivingInspectionDTO;
 import com.tiptech.tipqadatamodel.dto.ReceivingInspectionRecordDTO;
 import com.tiptech.tipqadatamodel.dto.RiAuxIdentInfoDTO;
 import com.tiptech.tipqadatamodel.enums.RecordStatus;
+import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.ProjectAccess;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
@@ -31,8 +36,11 @@ import com.tiptech.tipqaservices.dto.RICriteriaRequestDTO;
 import com.tiptech.tipqaservices.dto.RIIdentificationRequestDTO;
 import com.tiptech.tipqaservices.dto.RIListResponseDTO;
 import com.tiptech.tipqaservices.dto.ReceivingInspectionRequestDTO;
+import com.tiptech.tipqaservices.enums.ValidationType;
 import static com.tiptech.tipqaservices.util.DebugUtility.objToString;
+import com.tiptech.tipqaservices.util.ResultAndMessage;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
@@ -46,6 +54,7 @@ import static java.util.stream.Collectors.toMap;
 import org.apache.commons.beanutils.BeanUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import org.apache.maven.shared.utils.StringUtils;
 import org.springframework.context.annotation.Scope;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -57,7 +66,13 @@ public class ReceivingInspectionService {
     final static Logger logger = LogManager.getLogger(ReceivingInspectionService.class);
 
     @Autowired
+    private BusinessUnitDAO businessUnitDao;
+    
+    @Autowired
     BusinessUnitService businessUnitService;
+    
+    @Autowired
+    private DateUtils dateUtils;
 
     @Autowired
     private ExportLicenseService exportLicenseSvc;
@@ -82,6 +97,9 @@ public class ReceivingInspectionService {
 
     @Autowired
     private UserInfo userInfo;
+    
+    @Autowired
+    private ValidationService validationService;
 
     private void altRejDoc(StringBuilder sql, QuerySpecificDTO curr, Map<String, List> variables) {
         List<String> columns = new ArrayList<>();
@@ -591,6 +609,189 @@ public class ReceivingInspectionService {
         response.setPoClauseDetailList(poClauseDetailList);
         receivingDAO.updatePoDetailViewed(req.getBusinessUnit(), req.getRisn());
         return response;
+    }
+    
+    private void addThisFailure ( Map<String, String[]> fails, ResultAndMessage resultPair, ValidationType validationType, String name, List<String> warningsAccepted ) {
+        
+        boolean fail = !resultPair.isSuccessful;
+        
+        if ( validationType == ValidationType.Lookup ) {
+            fail = fail && !warningsAccepted.contains( name );
+        }
+        
+        String[] pair = { validationType.getText(), resultPair.getMessage() };
+        
+        if ( fail ) {
+            fails.put( name, pair );
+        }
+    }
+    
+    private String validateRiRecord(RiRecord rec, RiSetup riSetup, boolean isNew, List<String> warningsAccepted) throws Throwable {
+        
+        if (isNew) {}
+        
+        ResultAndMessage resultPair;
+        Map<String, String[]> fails = new HashMap();
+        
+        String businessUnit = rec.getBusinessUnit();
+        GBusinessUnit gBusinessUnit = businessUnitDao.getGBusinessUnit(businessUnit);
+        
+        List<String> buList = new ArrayList<>();
+        buList.add(businessUnit);
+        if (gBusinessUnit.getParentBu() != null ) {
+            buList.add(gBusinessUnit.getParentBu());
+        }
+        
+        ValidationType validationType = ValidationType.Off;
+        
+        if (!"S".equals(rec.getIitype()) || "T".equals(riSetup.getAppliesToSiSup())) {
+            validationType = ValidationType.fromString( riSetup.getSupplierValidate() );
+            resultPair = validationService.validateSupplier(rec.getSupplier(), businessUnit, validationType );
+            addThisFailure( fails, resultPair, validationType, "supplier", warningsAccepted );
+
+            if ("T".equals(gBusinessUnit.getActivateSupplierBySiteCode())) {
+                validationType = ValidationType.fromString( riSetup.getSupplierValidate() );
+                resultPair = validationService.validateSupplierSite(rec.getSiteCode(), businessUnit, validationType, rec.getSupplier());
+                addThisFailure( fails, resultPair, validationType, "siteCode", warningsAccepted );
+            }
+        }
+        
+        if (!"S".equals(rec.getIitype()) || "T".equals(riSetup.getAppliesToSiSup())) {
+            validationType = ValidationType.fromString( riSetup.getManufactrValidate());
+            resultPair = validationService.validateManufacturer(rec.getManufacturer(), buList, validationType );
+            addThisFailure( fails, resultPair, validationType, "manufacturer", warningsAccepted );
+        }
+        
+        if (!"S".equals(rec.getIitype()) || "T".equals(riSetup.getAppliesToSiLoc())) {
+            validationType = ValidationType.fromString( riSetup.getLocationValidate());
+            resultPair = validationService.validateLocation(rec.getLocation(), businessUnit, validationType, EnumTypes.MODULE_NAME.RI, "F", null );
+            addThisFailure( fails, resultPair, validationType, "location", warningsAccepted );
+        }
+        
+        if (!"S".equals(rec.getIitype()) || "T".equals(riSetup.getAppliesToSiFac())) {
+            validationType = ValidationType.fromString( riSetup.getFactoryValidate());
+            resultPair = validationService.validateFactory(rec.getFactoryCode(), businessUnit, validationType, EnumTypes.MODULE_NAME.RI );
+            addThisFailure( fails, resultPair, validationType, "factoryCode", warningsAccepted );
+        }
+        
+        if (!"S".equals(rec.getIitype()) || "T".equals(riSetup.getAppliesToSiProgram())) {
+            validationType = ValidationType.fromString( riSetup.getProgramValidate());
+            resultPair = validationService.validateProgram(rec.getProgramCode(), businessUnit, validationType, "F", null, riSetup.getUseProjectToProgram(), rec.getWdsProject() );
+            addThisFailure( fails, resultPair, validationType, "programCode", warningsAccepted );
+        }
+        
+        if (!"S".equals(rec.getIitype()) || "T".equals(riSetup.getAppliesToSiProj())) {
+            validationType = ValidationType.fromString( riSetup.getProjectValidate());
+            resultPair = validationService.validateProject(rec.getWdsProject(), businessUnit, validationType, "F", null );
+            addThisFailure( fails, resultPair, validationType, "wdsProject", warningsAccepted );
+        }
+        
+        if (!"S".equals(rec.getIitype()) || "T".equals(riSetup.getAppliesToSiContract())) {
+            validationType = ValidationType.fromString( riSetup.getContractValidate());
+            resultPair = validationService.validateContract(rec.getContract(), buList, validationType );
+            addThisFailure( fails, resultPair, validationType, "contract", warningsAccepted );
+        }
+        
+        if (!"S".equals(rec.getIitype()) || "T".equals(riSetup.getAppliesToSiPoNumber())) {
+            validationType = ValidationType.fromString( riSetup.getPoNumberValidate());
+            resultPair = validationService.validatePO(rec.getPoNumber(), rec.getLineNumber(), rec.getReleaseNum(), businessUnit, validationType );
+            addThisFailure( fails, resultPair, validationType, "poNumber", warningsAccepted );
+        }
+        
+        if (!"S".equals(rec.getIitype()) || "T".equals(riSetup.getAppliesToSiPartFamily())) {
+            validationType = ValidationType.fromString( riSetup.getPartFamilyValidate());
+            resultPair = validationService.validatePartFamily(rec.getPartFamily(), buList, validationType );
+            addThisFailure( fails, resultPair, validationType, "partFamily", warningsAccepted );
+        }
+        
+        if ( !StringUtils.isEmpty( rec.getPartRevision() ) ) {
+            String temp = riSetup.getCheckPartRev();
+            switch( temp ) {
+                case "N":
+                    validationType = ValidationType.Off;
+                    break;
+                case "M":
+                    validationType = ValidationType.Lookup;
+                    break;
+                case "P":
+                    validationType = ValidationType.Validation;
+                    break;
+                default:
+                    validationType = ValidationType.Off;
+                    break;
+            }
+            resultPair = validationService.validatePartRev( rec.getPartNumber(), rec.getPartRevision(), buList, validationType );
+            addThisFailure( fails, resultPair, validationType, "partRevision", warningsAccepted );
+        }
+        
+        String tempMessage = "";
+        if ( fails.size() > 0 ) {
+            tempMessage = new ObjectMapper().writeValueAsString( fails );
+        }
+        
+        return tempMessage.trim();
+        
+    }
+    
+    private RIIdentificationRecordDTO saveRiIdentificationRecord(RIIdentificationRecordDTO dto, boolean isNew) throws Throwable {
+        RIIdentificationRecordDTO response = new RIIdentificationRecordDTO();
+        
+        RiRecord dtoRec = dto.getRiRecord();
+        
+        RiSetup riSetup = riSetupDAO.getSiConfig(dtoRec.getBusinessUnit());
+        
+        RiRecord riRecord;
+        if (isNew) {
+            riRecord = new RiRecord();
+            riRecord.setReceiverNum(dtoRec.getReceiverNum());
+        } else {
+            riRecord = receivingDAO.getRiRecord(dtoRec.getBusinessUnit(), dtoRec.getRisn(), null);
+        }
+        
+        List<String> ignore = new ArrayList<>();
+        ignore.add( "riRecordPk" );
+        ignore.add( "risn" );
+        ignore.add( "receiverNum");
+        ignore.add( "revision");
+        String[] ignoreArray = new String[ignore.size()];
+        ignoreArray = ignore.toArray( ignoreArray );
+        
+        PropertyHelper.copyProperties( dtoRec, riRecord, ignoreArray );
+        
+        String message = validateRiRecord( riRecord, riSetup, isNew, dto.getUserAcceptedWarnings() );
+        if (message.length() == 0) {
+            long rev = riRecord.getRevision();
+            rev++;
+            riRecord.setRevision(rev);
+            
+            Date dateModified = dateUtils.getCurrentDBDate();
+            riRecord.setWhoModified( userInfo.getLoginId() );
+            riRecord.setDateModified( dateModified );
+            
+            receivingDAO.saveRiRecord(riRecord);
+            
+            RIIdentificationRequestDTO req = new RIIdentificationRequestDTO();
+            req.setBusinessUnit(riRecord.getBusinessUnit());
+            req.setRisn(riRecord.getRisn());
+            response = getRiIdentificationRecord(req);
+            
+        } else {
+            
+            response.setMessage(message);
+            
+        }
+       
+        return response;
+    }
+    
+    public RIIdentificationRecordDTO createRiIdentificationRecord(RIIdentificationRecordDTO req) throws Throwable {
+        //TODO
+        // confirm defaults, etc.
+        return saveRiIdentificationRecord(req, true);
+    }
+    
+    public RIIdentificationRecordDTO updateRiIdentificationRecord(RIIdentificationRecordDTO req) throws Throwable {
+        return saveRiIdentificationRecord(req, false);
     }
 
 }

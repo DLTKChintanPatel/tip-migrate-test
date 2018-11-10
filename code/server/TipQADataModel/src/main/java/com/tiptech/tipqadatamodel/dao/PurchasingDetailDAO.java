@@ -1,4 +1,4 @@
-// LINT_TAG 25D06B0D8D04FE534B6137F5D62EE95D7632A88ACBDA7AA9D8355B82AE28F202
+// LINT_TAG 2355EC45C6FB596D53F72089003F9A2D40D28DB9BC9410F80E6B777FFB90E6F6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -850,7 +850,7 @@ public class PurchasingDetailDAO extends BaseDAO {
             sql.append(" RIC.CRIT_REV, RIC.SKILL_LEVEL, RIC.PLAN_CODE, ");
             sql.append(" RIC.AQL, RIC.SAMPLE_SIZE, RIC.MEASUREMENT_REQ, ");
             sql.append(" RIC.MANUFACTURER, RIC.INST_MTSN, NULL AS RECEIVER_NUM,  ");
-            sql.append(" CRIT_CODE_ORDER, RIC.INSPECTION_LEVEL, RIC.DEFECT_LOCATION, ");
+            sql.append(" RIC.DISPLAY_ORDER, RIC.INSPECTION_LEVEL, RIC.DEFECT_LOCATION, ");
             sql.append(" RIC.CLASSIFICATION, RIC.CRIT_STATUS, RIC.COMPONENT_PART_NUMBER, ");
             sql.append(" GIM.PART_DESC, RIC.REFERENCE_LOCATION, RIC.WHO_MODIFIED, ");
             sql.append(" RIC.CRIT_DATE, RIC.BUSINESS_UNIT, RIC.ATTACHMENT_GRP, ");
@@ -1129,9 +1129,9 @@ public class PurchasingDetailDAO extends BaseDAO {
         sql.append(" AND PO_NUMBER = :poNumber ");
         sql.append(" AND PO_LINE = :poLine ");
         if (releaseNum != null) {
-            sql.append(" AND RELEASE_NUM = :releaseNum");
+            sql.append(" AND RELEASE_NUM = :releaseNum ");
         }
-        sql.append("order by CLAUSE_CODE ");
+        sql.append("ORDER BY CLAUSE_CODE ");
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());

@@ -1,4 +1,4 @@
-// LINT_TAG 1493584DCB2670BE87653B872EF37C895D64E160149EEFBAC6D50665AFE4F657
+// LINT_TAG BCFBCF9924969C65256C0367C532522C2C936CC3686B1BA9016E3DF361AF79B4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -509,11 +509,11 @@ public class ReceivingDAO extends BaseDAO {
         sql.append("FROM G_VENDOR_SURVEY ");
         sql.append("WHERE G_VENDOR_SURVEY.SUPPLIER = :supplier ");
         if(siteCode != null) {
-            sql.append("AND (G_VENDOR_SURVEY.SITE_CODE = :siteCode OR OR G_VENDOR_SURVEY.SITE_CODE = 'N/A') ");
+            sql.append("AND (G_VENDOR_SURVEY.SITE_CODE = :siteCode OR G_VENDOR_SURVEY.SITE_CODE = 'N/A') ");
         }
         sql.append("AND G_VENDOR_SURVEY.BUSINESS_UNIT IN ( :buList ) ");
         
-        logger.debug(sql.toString());
+        logger.debug(sql.toString() + "\n'" + supplier + "'\n'" + siteCode + "'\n'" + buList + "'");
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("supplier", supplier);
         query.setParameterList("buList", buList);
@@ -533,13 +533,13 @@ public class ReceivingDAO extends BaseDAO {
         sql.append("FROM SR_PN_CERT ");
         sql.append("WHERE SR_PN_CERT.BUSINESS_UNIT IN ( :buList ) ");
         if (partNum != null) {
-            sql.append("AND (SR_PN_CERT.PART_NUMBER = :partNum OR OR SR_PN_CERT.PART_NUMER = 'N/A')");
+            sql.append("AND (SR_PN_CERT.PART_NUMBER = :partNum OR SR_PN_CERT.PART_NUMBER = 'N/A') ");
         }
         if(supplier != null) {
-            sql.append("AND (SR_PN_CERT.SUPPLIER = :supplier OR SR_PN_CERT.SUPPLIER = 'N/A') ");
+            sql.append("AND (SR_PN_CERT.SUPPLIER_NUMBER = :supplier OR SR_PN_CERT.SUPPLIER_NUMBER = 'N/A') ");
         }
         if(siteCode != null) {
-            sql.append("AND (SR_PN_CERT.SITE_CODE = :siteCode OR OR SR_PN_CERT.SITE_CODE = 'N/A') ");
+            sql.append("AND (SR_PN_CERT.SITE_CODE = :siteCode OR SR_PN_CERT.SITE_CODE = 'N/A') ");
         }
         if(mfgPart != null) {
             sql.append("AND (SR_PN_CERT.MFG_PART_NUMBER = :mfgPart OR SR_PN_CERT.MFG_PART_NUMBER IS NULL OR SR_PN_CERT.MFG_PART_NUMBER = '') ");
@@ -548,6 +548,7 @@ public class ReceivingDAO extends BaseDAO {
             sql.append("AND (SR_PN_CERT.HOST_ORGANIZATION = :hostOrg OR SR_PN_CERT.HOST_ORGANIZATION IS NULL OR SR_PN_CERT.HOST_ORGANIZATION = '') ");
         }
         
+        logger.debug(sql.toString());
         query = session.createNativeQuery(sql.toString());
         
         query.setParameterList("buList", buList);
