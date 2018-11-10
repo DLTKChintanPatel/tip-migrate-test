@@ -4310,6 +4310,14 @@ class DataService {
         return this.doPut("ri/updateRiIdentRecord", params);
     }
 
+    getRiCriteriaPreview(params) {
+        return this.doPut("ri/getRiCriteriaPreview", params);
+    }
+
+    getRiCriteriaList(params) {
+        return this.doPut("ri/getRiCriteriaList", params);
+    }
+
     //AC Business Unit Setup
     getAllBusinessUnitList(){
         return this.doPut("/getAllBusinessUnitObjList");
