@@ -1,4 +1,4 @@
-// LINT_TAG D8040C9DA4748D58ABE543D76500F0D1E1CF24FC8F426D95CEC11B92BED554E
+// LINT_TAG 286C0EB01EC6DC7A5287C0C3DBDFC234D8FFC2F174B6BBD6CDB01F6EDCE4702E
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4507,6 +4507,10 @@ class DataService {
 
     getAMPartGroupToCommonCriteriaList(params) {
         return this.doPut('audit/getAmPartGroupToCommonCritRelList', params);
+    }
+
+    getCaActionHistoryList(params) {
+        return this.doPut('ca/getCaActionHistoryList', params);
     }
 
     static factory ( $q, $http, restService ) {

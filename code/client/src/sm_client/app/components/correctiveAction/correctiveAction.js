@@ -1,4 +1,4 @@
-// LINT_TAG 2AC3040D9D5E0936256557E432E6D08D904272B29CC80F9F28BBE255C5BA7BE3
+// LINT_TAG 8F36D4EFCA0F4A3D87029CD33351B93463F0B03AEB1E036C2CD5DD4772BD8824
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -18,6 +18,7 @@ import caApprovals from './caApprovals/caApprovals';
 import caFollowUp from './caFollowUp/caFollowUp';
 import caTaskPlan from './caTaskPlan/caTaskPlan';
 import caTypeList from './caTypeList/caTypeList';
+import caActionHistory from './caActionHistory/caActionHistory';
 /// import auditResult from './auditResult/auditResult';
 import correctiveActionDomain from './correctiveAction.domain';
 import infoDrilldownForm from '../common/infoDrilldownForm/infoDrilldownForm';
@@ -36,6 +37,7 @@ let correctiveAction = angular.module('app.correctiveaction', [
      caFollowUp.name,
      caTaskPlan.name,
      caTypeList.name,
+     caActionHistory.name,
      'infodrilldownform',
      caType.name
 ])

@@ -1,4 +1,4 @@
-// LINT_TAG E7AC158746A96BFADBA103FF1F72F4D8CD36B346EC5B1402B9B73B84030DCFCB
+// LINT_TAG 239C90BFE2C03CBD9D11FC9FD93A04F0AF0FE5919F8A66D2E64621030743C958
 'use strict';
 
 class Enums {
@@ -427,6 +427,10 @@ class Enums {
         this.RI_NON_TRACEABLE_RESULT_LIST_GENERIC_NAME = "RINonTraceableResultListGridGenericName";
         this.RI_TRACEABLE_RESULT_LIST_GRID_CONTAINER = "RITraceableResultListGridContainer";
         this.RI_TRACEABLE_RESULT_LIST_GENERIC_NAME = "RITraceableResultListGridGenericName";
+
+        // Corrective Action
+        this.CORRECTIVE_ACTION_ACTION_HISTORY_GRID_CONTAINER = "caActionHistoryGridContainer";
+        this.CORRECTIVE_ACTION_ACTION_HISTORY_GENERIC_NAME = "this.caActionHistoryGenericName";
     }
 }
 
