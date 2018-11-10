@@ -1,3 +1,4 @@
+// LINT_TAG 805847AB6926AA03C0EB654BB64FFE27DC680629B0C9FAD122C66459CC9C8594
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -18,6 +19,15 @@ public class InspectionPlanRequestDTO extends BaseRequestDTO {
     private String siteCode;
     private String commodity;
     private String partGroup;
+    private String manufacturer;
+    private String customer;
+    
+    private String firstarticle;
+    private String lotByLot;
+    private String periodicInsp;
+    private String engineering;
+    private String sourceInsp;
+    private String appliesToCertify;
 
     public String getPartNumber() {
         return partNumber;
@@ -82,6 +92,69 @@ public class InspectionPlanRequestDTO extends BaseRequestDTO {
     public void setPartGroup(String partGroup) {
         this.partGroup = partGroup;
     }
-    
+
+    public String getManufacturer() {
+        return manufacturer;
+    }
+
+    public void setManufacturer(String manufacturer) {
+        this.manufacturer = manufacturer;
+    }
+
+    public String getCustomer() {
+        return customer;
+    }
+
+    public void setCustomer(String customer) {
+        this.customer = customer;
+    }
+
+    public String getFirstarticle() {
+        return firstarticle;
+    }
+
+    public void setFirstarticle(String firstarticle) {
+        this.firstarticle = firstarticle;
+    }
+
+    public String getLotByLot() {
+        return lotByLot;
+    }
+
+    public void setLotByLot(String lotByLot) {
+        this.lotByLot = lotByLot;
+    }
+
+    public String getPeriodicInsp() {
+        return periodicInsp;
+    }
+
+    public void setPeriodicInsp(String periodicInsp) {
+        this.periodicInsp = periodicInsp;
+    }
+
+    public String getEngineering() {
+        return engineering;
+    }
+
+    public void setEngineering(String engineering) {
+        this.engineering = engineering;
+    }
+
+    public String getSourceInsp() {
+        return sourceInsp;
+    }
+
+    public void setSourceInsp(String sourceInsp) {
+        this.sourceInsp = sourceInsp;
+    }
+
+    public String getAppliesToCertify() {
+        return appliesToCertify;
+    }
+
+    public void setAppliesToCertify(String appliesToCertify) {
+        this.appliesToCertify = appliesToCertify;
+    }
     
 }
