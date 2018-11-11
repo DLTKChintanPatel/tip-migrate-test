@@ -6070,7 +6070,8 @@ PREVENTATIVE_ACTION_DESCRIPTION = Preventative Action Description
 FOLLOW_UP_TAB = Follow Up Tab
 DISCREPANCY_TAB = Discrepancy Tab
 ASSOCIATED_PART_NUMBERS = Associated Part Numbers
-CA_TYPE_RELATIONS = CA Type RelationsEXCLUDE_SUPPLIERS_WITH_A_STATUS_OF = Exclude Suppliers with a Status of
+CA_TYPE_RELATIONS = CA Type Relations
+EXCLUDE_SUPPLIERS_WITH_A_STATUS_OF = Exclude Suppliers with a Status of
 AUDIT_SCHEDULE = Audit Schedule
 AUDIT_SCHEDULE_CALENDAR = Audit Schedule Calendar 
 AM_TO_CA_RELATION = AM to CA Relation 
