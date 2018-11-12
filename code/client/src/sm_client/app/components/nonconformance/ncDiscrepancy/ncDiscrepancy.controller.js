@@ -1,4 +1,4 @@
-// LINT_TAG D688BD19AE12903EF86D91C54B216818C96A672ACC53F62C46679250EEB58D71
+// LINT_TAG D6955A3228D14BE99B0FD6481C8C55643DBA4D41D142B4CB3EF90FD80507F6D1
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -1685,7 +1685,7 @@ class ncDiscrepancyController extends NonconformanceController {
                 "processCode":                '',
                 "isPopupRevised":             'F',
                 "isAttachmentRevised":        'F',
-                "detailTaskPlanReq":          this.ncRecord.ncStatus !== "NEW" && this.ncType.activateDis == 'T' ? this.ncType.activateTaskPlanningDis : 'F',
+                "detailTaskPlanReq":          ((this.ncType.activatePre == 'T')) ? this.ncType.activateTaskPlanningDis : 'F',
                 "isLetterDeleted":            'F',
                 "referenceDesignator":        null,
                 "investigationMtsn":          0,

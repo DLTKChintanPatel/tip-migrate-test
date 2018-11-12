@@ -1,4 +1,4 @@
-// LINT_TAG 44198DF004D81465C38606AE916908C5C56F3FF3FF2D364B79FC9549AA4E69CE
+// LINT_TAG 91E6AE5BAEFEE47F1CCDDEEEF6F8CA5687746C3C2CD9FC2CF1A120859648ED54
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -416,6 +416,9 @@ class NcTaskPlanController extends NonconformanceController {
                     } else if ( e.column.dataField === 'dateActionDue' || e.column.dataField === 'dateExtended' && ( this.ncRecord.ncStatus != 'WCL' || ( this.ncPwadmin.allowEditKeyTaskData == 'T' && this.ncRecord.ncStatus == 'WCL' ) ) ) {
                         e.cancel = false;
                     } else if ( e.column.dataField === 'assignTo' && ( this.ncRecord.ncStatus != 'WCL' || ( this.ncPwadmin.allowEditKeyTaskData == 'T' && this.ncRecord.ncStatus == 'WCL' ) ) ) {
+                        e.cancel = false;
+                    }
+                    else if (( this.ncRecord.ncStatus != 'WCL' || ( self.ncPwadmin.allowEditDescTaskPlanTemp == 'T' ))) {
                         e.cancel = false;
                     }
                 }
