@@ -2910,7 +2910,6 @@ TARGET_ONLY = Target Only
 TARIFF_CODE = Tariff Code
 TASKPLAN_INCOMPLETE_WARN = Can not Close NC. Please complete available task plans first.
 TASK_CODE = Task Code
-TASK_CODE = Task Code
 TASK_COMPLETE = Task Complete
 TASK_ID = Task Id
 TASK_ONLY = Task Only
@@ -5913,3 +5912,4 @@ FIND_COUNTRY_CODE = Find Country Code
 PLEASE_ENTER_EXPORT_LICENSE = Please enter Export License before continuing.PLEASE_SELECT_THE_SERIAL_NUMBER = Please select the serial number.
 ADD_SERIAL_NUMBERS_NC = Add Serial Numbers to a Nonconformance
 ASSIGN_TRACEABILITY = Assign Traceability
+TASK_CODE_DESC = Task Code Description
