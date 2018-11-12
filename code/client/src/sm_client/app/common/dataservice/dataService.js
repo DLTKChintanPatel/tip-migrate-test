@@ -1,4 +1,4 @@
-// LINT_TAG BF1DA880D82736DDE3E0A63F9A5F1B04CC80D6872E60B5271670B5B4AF792104
+// LINT_TAG A5BF9AC0A45F798C20D63A47576C8AF4469A1EC9152742FD974CE728296C9A0A
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4563,6 +4563,10 @@ class DataService {
 
     getCaActionHistoryList(params) {
         return this.doPut('ca/getCaActionHistoryList', params);
+    }
+
+    getCaCodeList(params) {
+        return this.doPut('ca/getCaCodeList', params);
     }
 
     static factory ( $q, $http, restService ) {
