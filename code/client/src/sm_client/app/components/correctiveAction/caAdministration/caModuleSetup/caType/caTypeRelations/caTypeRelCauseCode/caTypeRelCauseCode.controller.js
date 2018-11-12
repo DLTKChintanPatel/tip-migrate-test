@@ -1,4 +1,4 @@
-// LINT_TAG A7420F1A633563291970F883F3035C55C6C381BCD6477C195A3EAAFBC76637E3
+// LINT_TAG 8EA812FC5068A40D35874C66732FEBB45A1DC8A5BFDEE7F327081A8648A742FD
 'use strict';
 import $log from 'hlog';
 import CaTypeController from '../../caType.controller';
@@ -152,7 +152,7 @@ class CaTypeRelCauseCodeController extends CaTypeController {
                     col.validationRules = [
                         {
                             type: "required",
-                            message: self.vari[0].ENTER_VALID_CASUE_CODE
+                            message: self.vari[0].ENTER_VALID_CAUSE_CODE
                         },
                     ];
                 }
