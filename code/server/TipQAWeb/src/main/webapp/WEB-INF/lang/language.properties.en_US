@@ -6087,3 +6087,5 @@ ENTER_VALID_CORRECTIVE_CODE = Enter valid Corrective Code
 ENTER_VALID_DEFECT_LOCATION_CODE = Enter valid Defect Location Code
 ADD_SERIALS = Add Serials
 ADD_SERIALS_TO_AN_INSPECTION = Add Serials to an Inspection
+DUPLICATE_COMMON_CRITERIA_CODE_EXISTS = A duplicate Common Criteria Code already Exists in the database. Please re-enter.
+USE_AM_COMM_HISTORY = This Common Criteria Code type already exists in the history record. Do you want to use the history data.
