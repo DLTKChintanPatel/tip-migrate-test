@@ -1,4 +1,4 @@
-// LINT_TAG 8ECA3582DD3F46C6E663C2E3C9CB35FA6EB43C89C8269923E2CF871E2324134D
+// LINT_TAG BD540B34396CDFEAD064912418429DA1807C004B8E0987790130A29A0C48300
 'use strict';
 import mdRoutingController from '../mdRouting.controller';
 import GridController from '../../../grid/grid.controller';
@@ -81,7 +81,7 @@ class mdRoutingOpStepController extends mdRoutingController {
 
     addStepRelation(){
         var self = this;
-        this.domain.recordEdited = true;
+        //this.domain.recordEdited = true;
         this.opRecordedEdited = true;
         this.opNewRecord = true;
         //gridAddRow(this.gridListContainer);
@@ -114,7 +114,8 @@ class mdRoutingOpStepController extends mdRoutingController {
             if(data.operationCode){
                 var duplicate = 0;
                 for(var i=0; i < this.opStepListGridData.length;i++){
-                    if(this.opStepListGridData[i].stepOrder == data.stepOrder){
+                    if((this.opStepListGridData[i].stepOrder == data.stepOrder) &&
+                    ((this.opStepListGridData[i].stepOrderSub == data.stepOrderSub))){
                         duplicate++;
                     }
                 }
@@ -175,8 +176,10 @@ class mdRoutingOpStepController extends mdRoutingController {
                 dataGrid.selectRows(this.selectedStep, false );
             }
         }else{
-            this.selectedStep = this.selectedStepCopy;
-            this.opStepListGridData[this.selectedStepIndex] = this.selectedStepCopy;
+            if (selectedStepCopy) {
+                this.selectedStep = this.selectedStepCopy;
+                this.opStepListGridData[this.selectedStepIndex] = this.selectedStepCopy;
+            }
         }
 
         this.opRecordedEdited = false; 
@@ -184,7 +187,8 @@ class mdRoutingOpStepController extends mdRoutingController {
     }
 
     deleteStepRelation(){
-        this.domain.recordEdited = true;
+        //this.domain.recordEdited = true;
+        this.opRecordedEdited = true;
         this.opStepListGridData.splice(this.selectedStepIndex,1);
         if(this.opStepListGridData.length > 0){
             if(this.selectedStepIndex == 0){
@@ -415,7 +419,7 @@ class mdRoutingOpStepController extends mdRoutingController {
                         }
                     }
 
-                    self.domain.recordEdited = true;
+                    //self.domain.recordEdited = true;
                     self.opRecordedEdited = true;
                 };
             }
@@ -428,7 +432,7 @@ class mdRoutingOpStepController extends mdRoutingController {
                     $log.info( 'onValueChanged', args );
                     e.setValue(args.value);
                     self.opRecordedEdited = true;
-                    self.domain.recordEdited = true;
+                    //self.domain.recordEdited = true;
                 }
             }
 
