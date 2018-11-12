@@ -1,4 +1,4 @@
-// LINT_TAG FB1AB16FA16750D8DE85F6721E483FFA72FF8CD3F97D153EF4884E73EBBF9ECE
+// LINT_TAG F186E4FCB1027E8FFE41B2A57577C0DA6CDBBD4073D314CBDF676D5E56A5FC8E
 'use strict';
 import $log from 'hlog';
 
@@ -381,6 +381,12 @@ class ipInspectInspectService {
                     container[0].innerText = options.data.measure;
                     if ( options.data.measurementType == "A" ) {
                         container.addClass( 'readonly' );
+                    } else {
+                        if (options.data.isMesurementFailed) {
+                            container.css('background-color', 'red');
+                        } else {
+                            container.css('background-color', '');
+                        }
                     }
                 }
             },
