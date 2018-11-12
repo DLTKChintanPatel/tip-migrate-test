@@ -1,4 +1,4 @@
-// LINT_TAG AD0E655610CD20CE2F512066DBA54A7C48129052E64C9264750EBEA646ED6CBB
+// LINT_TAG 186A1F40A118BD237AE5C2378026DA25B441EA66EEC3A7600DB4E6930570CAC6
 package com.tiptech.tipqadatamodel.dao;
 
 import static com.tiptech.tipqadatamodel.dao.GApprovalGroupsDAO.logger;
@@ -285,6 +285,17 @@ public class ExportLicenseDAO extends BaseDAO {
         AcExportLicense record = (AcExportLicense) cr.uniqueResult();
         return record;
     }
+    
+    public AcExportLicense getExportLicenseRecordByName ( String exportLicense, List<String> businessUnitList ) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria( AcExportLicense.class );
+        cr.add( Restrictions.in( "businessUnit", businessUnitList ) );
+        cr.add( Restrictions.eq( "exportLicense", exportLicense ) );
+        AcExportLicense record = (AcExportLicense) cr.uniqueResult();
+        return record;
+    }
+    
+    
     
     public List<AcExportLicenseDetail> getExportLicenseRelation( long elsn, String businessUnit ) {
         Session session = sessionFactory.getCurrentSession();

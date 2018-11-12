@@ -1,4 +1,4 @@
-// LINT_TAG CACCBA9A2472F44525FC79CE29AF1BF8C26D356E11D3F4817CF6F2CB68EE5129
+// LINT_TAG 82355A51F8224F739117BAC0420DDB889B9701E03C4EBB462156632A53A680F1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1038,6 +1038,7 @@ public class ShopFloorService {
             snTransHist.setRetestInsp( transCurr.getReworkStep() );
             snTransHist.setDefectPopupSn(0L);
             snProcDAO.saveSnTransHist( snTransHist, session );
+            session.flush();
         }
 
         AssignedSerialNumberForWorkOrderResponseDTO response = gSerialAssignDAO.getAssignedSerialNumberForWO( buList, request.getBusinessUnit(), request.getWorkOrder(), session );

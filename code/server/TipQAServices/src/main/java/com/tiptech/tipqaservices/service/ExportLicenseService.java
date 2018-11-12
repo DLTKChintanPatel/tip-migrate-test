@@ -1,4 +1,4 @@
-// LINT_TAG F17F57210F2A07605EFB1143776540BAC328C41260F66C6833352FD83779467E
+// LINT_TAG 4C4406931FA26FC0BC47DAB62BC72BD7A7EED004EA5FE62334C45B768D112FEC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -286,7 +286,16 @@ public class ExportLicenseService {
 
         AcExportLicense exportLicense = null;
         if(request.isIsNew()) {
-            exportLicense = new AcExportLicense();
+            exportLicense = exportLicenseDAO.getExportLicenseRecordByName(request.getExportLicenseRecord().getExportLicense(), businessUnitList);
+            if(isNull(exportLicense)){
+                exportLicense = new AcExportLicense();
+            }
+            else{
+                response.setSuccess(false);
+                response.setMessage("DUPLICATE_EXPORT_LICENSE_EXIST");
+                return response;
+            }
+            
         } else {
             exportLicense = exportLicenseDAO.getExportLicenseRecord(request.getExportLicenseRecord().getElsn(), request.getExportLicenseRecord().getBusinessUnit());
             if(exportLicense == null) {

@@ -1,4 +1,4 @@
-// LINT_TAG 7EE2E3867C2D91B14FCD1E49F55E8BF83B4F3CEE4786318E3699AD069EB5CF2
+// LINT_TAG 79239E82119226C6827465199CE4759EB45981DFA657E2B693E3BB975D5E8DE0
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcIdSecgrpRel;
@@ -231,6 +231,14 @@ public class BusinessUnitDAO extends BaseDAO {
         query.setParameter("loginId", loginId);
         List<Object[]> queryResult = query.list();
         
+//        Set<String> mbuList = new HashSet<>();
+//        
+//        for(Object[] record : queryResult){
+//            if(!isNullorEmpty((String)record[2])  && ((String)record[0]).equals((String)record[2])){
+//                mbuList.add((String)record[0]);
+//            }
+//        }
+        
         HashMap<String, MasterBUDTO> masterBuHashMap = new HashMap<>();
         MasterBUDTO mstrBUDTO = null;
         for(Object[] record : queryResult){
@@ -241,7 +249,7 @@ public class BusinessUnitDAO extends BaseDAO {
                     masterBUDTO.setParentBu("");
                 }
                 else{
-                    masterBUDTO.setParentBu((String)record[0]);
+                    masterBUDTO.setParentBu((String)record[2]);
                 }
                 masterBUDTO.setBusinessUnitDesc((String)record[3]);
                 masterBUDTO.setBuIsMasterBu((String)record[1]);
