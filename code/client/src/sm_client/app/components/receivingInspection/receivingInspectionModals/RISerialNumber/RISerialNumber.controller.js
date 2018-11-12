@@ -1,4 +1,4 @@
-// LINT_TAG 947BA8B030831C991691A0FCE2B4B627BC2EE3BF5919C4B60BC7D49D0C766571
+// LINT_TAG 7F141E24E82316E7ACC5EF69E6BE380857B982DD4085DD3E88786E1D971881D7
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../../receivingInspection.controller';
@@ -17,12 +17,15 @@ class RISerialNumberController extends ReceivingInspectionController {
         this.serialNumberParams = {};
         this.currentSelectedSNRecord = {};
         this.RISerialGridContainer = this.enums.RI_ADD_REMOVE_SERIAL_NUMBER_GRID_CONTAINER;
+         $scope.$on('INITIALIZE_SERIAL_MODAL', (event, arg) => {
+            this.loadSerialGrid();
+         });
         this.loadSerialGrid();
     }
 
     loadSerialGrid() {
         this.serialGridConfig = this.getSerialGridConfig();
-        this.RISerialData = [];
+        this.RISerialData = this.objectIsEmpty(this.domain.modifiedRiIdentRec.serials) ? [] : angular.copy(this.domain.modifiedRiIdentRec.serials);
         this.clearSerialFields();
     }
 
@@ -38,8 +41,10 @@ class RISerialNumberController extends ReceivingInspectionController {
     }
 
     clickOK() {
-        this.parentscope[this.saveevent](this.serialNumberParams);
-        angular.element('#riserialnumber').modal('hide');
+        if (this.validateSerialList()) {
+            this.parentscope[this.saveevent](angular.copy(this.RISerialData));
+            angular.element('#riserialnumber').modal('hide');
+        }
     }
 
     generateSerialNums() {
@@ -95,7 +100,11 @@ class RISerialNumberController extends ReceivingInspectionController {
                 }
             } else {
                 let serialsList = data.data.serialNumbers;
-                this.RISerialData = this.RISerialData.concat(serialsList.map(row => { return {serialNumber: row}; }));
+                this.RISerialData = this.RISerialData.concat(serialsList.map(row => {
+                    return {
+                        serialNumber: row
+                    };
+                }));
                 this.serialNumberParams.numberOfSn = this.RISerialData.length;
                 this.invalidInput = false;
             }
@@ -138,6 +147,15 @@ class RISerialNumberController extends ReceivingInspectionController {
         if (this.warningModalOkEvent) {
             this.parentscope[this.warningModalOkEvent]();
         }
+    }
+
+    validateSerialList() {
+        if (this.RISerialData.length > this.serialNumberParams.lotQty) {
+            this.warningMessage = this.vari[0].SERIAL_NUMS_CANNOT_BE_GREATER_THAN_LOT_QTY;
+            angular.element('#warningModalRiSerial').modal('show');
+            return false;
+        }
+        return true;
     }
 
 }

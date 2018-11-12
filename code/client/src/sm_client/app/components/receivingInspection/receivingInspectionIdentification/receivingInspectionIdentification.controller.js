@@ -1,4 +1,4 @@
-// LINT_TAG 590FA43ACEADA5A69B000C97AC6D2F4793ABC8943698AC983CD44BA5DF4D37FD
+// LINT_TAG 164D78A8C8088BB0E6155E3D53F764789E4F858A83EC5A61BBCB9AF9D2FC6670
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../receivingInspection.controller'
@@ -194,10 +194,12 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
 
     openAddOrRemoveSerialModal() {
         openRISerialNumberModal();
+        this.scope.$broadcast('INITIALIZE_SERIAL_MODAL');
     }
 
     updateSerialList(data) {
-        let value = this;
+        this.domain.modifiedRiIdentRec.serials = data;
+        this.valueChanged();
     }
 
     reinspectRecord() {
