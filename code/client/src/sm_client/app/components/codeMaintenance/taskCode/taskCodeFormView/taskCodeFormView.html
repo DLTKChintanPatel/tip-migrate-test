@@ -1,5 +1,46 @@
 <div class=" white-bk" style="padding:20px">
-    <div class="row">
+        <div class="row">
+                <div class="col-md-4 col-sm-6">
+                    <div class="equal-margin">
+                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TASK_CODE}}">{{vm.vari[0].TASK_CODE}}</label>
+                        <input type="text" maxlength="10" class="form-control input-sm" ng-model="vm.domain.queryData.taskCode"
+                            capitalize="true">
+                    </div>
+                    <div class="equal-margin">
+                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
+                        <input type="text" maxlength="50" class="form-control input-sm" ng-model="vm.domain.queryData.taskDesc">
+                    </div>
+                    <div class="equal-margin">
+                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
+                            <input type="text" maxlength="50" class="form-control input-sm" ng-model="vm.domain.queryData.taskDesc">
+                        </div>
+                </div>
+                    <div class="col-md-12 col-sm-12">
+                            <div class="equal-margin">
+                                <div id="" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.sendReminderEmail"></div>&nbsp;<label ng-attr-title="{{vm.vari[0].BUSINESS_UNIT}}">{{vm.vari[0].BUSINESS_UNIT}}</label>
+                            </div>
+                        </div>
+                        <div class="col-md-4 col-sm-6">   
+                    <div class="equal-margin">
+                        <fieldset class="scheduler-border">
+                            <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].LICENSE_TYPE}}">{{vm.vari[0].LICENSE_TYPE}}</legend>
+                            <div class="col-md-12 col-sm-12">
+                                <div class="row" id="radioset">
+                                    <div class="col-md-6 col-sm-6">
+                                        <input type="radio" id="radio1" name="radio" ng-model="vm.domain.queryData.exportType"
+                                            value="A"><label for="radio1">{{vm.vari[0].ALL_LICENSE_TYPES}}</label>
+                                    </div>
+                                    <div class="col-md-6 col-sm-6">
+                                        <input type="radio" id="radio2" name="radio" ng-model="vm.domain.queryData.exportType"
+                                            value="P"><label for="radio1">{{vm.vari[0].PERMANENT_EXPORT}}</label>
+                                    </div>
+                                </div>
+                            </div>
+                        </fieldset>
+                    </div>
+                </div>
+            </div>
+    <!-- <div class="row">
         <div class="col-lg-2 col-md-2 col-sm-6">
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TASK_CODE}}">{{vm.vari[0].TASK_CODE}}</label>
@@ -31,9 +72,9 @@
                 <input type="text" class="form-control" ng-model="vm.record.businessUnit" readonly>
             </div>
         </div>
-    </div>
+    </div> -->
     <fieldset ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.rstatus == 'I' || vm.record.businessUnit != vm.userData.businessUnit">
-        <div class="row">
+        <!-- <div class="row">
             <div class="col-md-8 col-sm-12">
                 <div class="tipitem margin-betn-divs">
                     <p>{{vm.vari[0].PREVENT_TASK_EDITING_IF_PRIOR_TASKS_ARE_INCOMPLETE}}</p>
@@ -90,7 +131,7 @@
                     </div> 
                 </div>
             </div>
-        </div>
+        </div> -->
         <div class="row">
             <div class="col-md-12">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DISPOSITION_TASK_INSTRUCTIONS}}">{{vm.vari[0].DISPOSITION_TASK_INSTRUCTIONS}}</label>

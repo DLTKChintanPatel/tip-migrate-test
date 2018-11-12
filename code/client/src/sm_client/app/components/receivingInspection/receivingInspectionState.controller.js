@@ -1,4 +1,4 @@
-// LINT_TAG 9F87ED2F82598D94C667995C95C65877610AF3F2B6DCA2CC21AE96D841D79022
+// LINT_TAG BE64043463933E0EB759B8787B81ABC5B7B468A9A23361D6C5D74DEE6F6ABF24
 'use strict';
 import ReceivingInspectionController from './receivingInspection.controller'
 import {openRIInitiationModal} from './receivingInspectionModals/RIInitiation/RIInitiation.controller';
