@@ -42,7 +42,12 @@ import commodityCode from './commodityCode/commodityCode';
 import locationCode from './locationCode/locationCode';
 import partGroup from './partGroup/partGroup';
 import exportLicense from './exportLicense/exportLicense';
+import assetStatus from './assetStatus/assetStatus';
+
+// import assetStatus from './assetStatus/assetStatus';
+// import assetstatusQuery from './assetStatus/assetStatusQuery';
 import 'angular-ui-sortable';
+
 
 let codemaintenance = angular.module('app.codemaintenance', [
         'ui.router',
@@ -79,7 +84,9 @@ let codemaintenance = angular.module('app.codemaintenance', [
         commodityCode.name,
         locationCode.name,
         partGroup.name,
-        exportLicense.name
+        exportLicense.name,
+        assetStatus.name
+        
 ])
     .config(($stateProvider, $urlRouterProvider) => {
         $urlRouterProvider.otherwise('/');

@@ -55,14 +55,17 @@ import './processToCommonRelation/processToCommonRelation';
 import './serialAssign/serialAssign';
 import './codeMaintenance/dataSegment/dataSegment';
 import './codeMaintenance/approvalGroup/approvalGroup';
+import './codeMaintenance/assetStatus/assetStatus';
+
 import './workInstruction/workInstruction';
 import './accessControl/accessControl';
 import './receivingInspection/receivingInspection';
-// import './codeMaintenance/department/department';
+import './codeMaintenance/department/department';
 import DataService from '../common/dataservice/dataService';
 import error from './error/error';
 import ComponentController from './components.controller';
 import 'angularjs-dropdown-multiselect';
+
 
 export default angular.module( 'app.components', [
     'app.nonconformance',
@@ -123,6 +126,11 @@ export default angular.module( 'app.components', [
     error.name,
     'angularjs-dropdown-multiselect',
     'app.accessControl',
-    'app.receivinginspection'
+    'app.receivinginspection',
+    'app.assetstatus'
+  
+
+
 ] )
     .controller( 'ComponentController', ComponentController );
+
