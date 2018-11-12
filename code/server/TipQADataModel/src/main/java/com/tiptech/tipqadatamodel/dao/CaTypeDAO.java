@@ -1,4 +1,4 @@
-// LINT_TAG E1A29257E7AFA97C88F346D72AD0170590B5F186DE0041CF960534801E93D5B4
+// LINT_TAG 5A20F050FF6032F37ED2840CC9AD9E6B5E29C339BE281428BD6112E0F78720D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -206,7 +206,9 @@ public class CaTypeDAO {
                 dto.setCaType((String)entry[0]);
                 dto.setGroupId((String)entry[1]);
                 dto.setGroupDesc((String)entry[2]);
-                dto.setAsmntOrder(Long.parseLong(((Number)entry[3]).toString()));
+                if(!isNull(entry[3])) {
+                    dto.setAsmntOrder(Long.parseLong(((Number)entry[3]).toString()));
+                }
                 dto.setBusinessUnit((String)entry[4]);
                 dto.setOrigBusinessUnit((String)entry[5]);
                 dto.setLocateCode((String)entry[6]);
@@ -223,7 +225,7 @@ public class CaTypeDAO {
         StringBuilder sql = new StringBuilder(512);
         sql.append("SELECT CA_APPROVALS.CA_TYPE, ");
         sql.append(" CA_APPROVALS.GROUP_ID, ");
-        sql.append(" CA_APPR_GROUPS.GROUP_NAME, ");
+        sql.append(" G_APPR_GROUPS.GROUP_NAME, ");
         sql.append(" CA_APPROVALS.ASMNT_ORDER, ");
         sql.append(" CA_APPROVALS.BUSINESS_UNIT, ");
         sql.append(" CA_APPROVALS.ORIG_BUSINESS_UNIT, ");
@@ -251,7 +253,9 @@ public class CaTypeDAO {
             dto.setCaType((String)queryResponse[0]);
             dto.setGroupId((String)queryResponse[1]);
             dto.setGroupDesc((String)queryResponse[2]);
-            dto.setAsmntOrder(Long.parseLong(((Number)queryResponse[3]).toString()));
+            if(!isNull(queryResponse[3])) {
+                dto.setAsmntOrder(Long.parseLong(((Number)queryResponse[3]).toString()));
+            }
             dto.setBusinessUnit((String)queryResponse[4]);
             dto.setOrigBusinessUnit((String)queryResponse[5]);
             dto.setLocateCode((String)queryResponse[6]);
@@ -287,7 +291,7 @@ public class CaTypeDAO {
         sb.append(" FROM CA_APPROVALS CA_APPROVALS \n");
         sb.append(" WHERE CA_APPROVALS.CA_TYPE = (:caType) \n");
         sb.append(" AND CA_APPROVALS.GROUP_ID = (:groupId) \n");
-        sb.append(" AND CA_TYPE.BUSINESS_UNIT = (:businessUnit) \n");
+        sb.append(" AND CA_APPROVALS.BUSINESS_UNIT = (:businessUnit) \n");
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sb.toString());

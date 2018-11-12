@@ -1,4 +1,4 @@
-// LINT_TAG E2E0D0774D8664B42C087929A356101AC1E453D1A121FB8F00B248DDB0CFA384
+// LINT_TAG 62535CF65139B389905589BE065C7482911641824F81DF6914FFB07A78E6F874
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -176,7 +176,7 @@ public class CaTypeService {
         List<String> businessUnits = new ArrayList<>();
         businessUnits.add(request.getCaTypeApprGroupRelRecord().getBusinessUnit());
         CaApprovals newCaApprovalsRecord = new CaApprovals();
-        String[] excluded = {"businessUnit", "dateModified", "whoModified", "groupDesc"};
+        String[] excluded = {"dateModified", "whoModified", "groupDesc"};
         BeanUtils.copyProperties(request.getCaTypeApprGroupRelRecord(), newCaApprovalsRecord, excluded);
         if(request.isIsNew()) {
             newCaApprovalsRecord.setCaApprovalsPk(0);
