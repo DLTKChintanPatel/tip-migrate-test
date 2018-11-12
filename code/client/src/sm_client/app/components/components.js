@@ -60,11 +60,13 @@ import './accessControl/accessControl';
 import './receivingInspection/receivingInspection';
 
 import './codeMaintenance/dmCategory/dmCategory';
+import './codeMaintenance/keyWord/keyWord';
 
 import './auditAdministration/auditTypeToCommonCrit/amAuditTypeToCommonRelation';
 import './auditAdministration/commodityToCommonCrit/amCommodityToCommonRelation';
 import './auditAdministration/processToCommonCrit/amProcessToCommonRelation';
 import './auditAdministration/partGroupToCommonCrit/amPartGroupToCommonRelation';
+// import './codeMaintenance/keyWord/keyWord';
 
 // import './codeMaintenance/department/department';
 import DataService from '../common/dataservice/dataService';
@@ -73,6 +75,8 @@ import ComponentController from './components.controller';
 import 'angularjs-dropdown-multiselect';
 
 import dmCategory from './codeMaintenance/dmCategory/dmCategory';
+//import keyWord from './codeMaintenance/keyWord/keyWord';
+// import keyWord from './codeMaintenance/keyWord/keyWord';
 
 export default angular.module( 'app.components', [
     'app.nonconformance',
@@ -138,6 +142,7 @@ export default angular.module( 'app.components', [
     'app.amaudittypetocommonrelation',
     'app.amcommoditytocommonrelation',
     'app.amprocesstocommonrelation',
-    'app.ampartgrouptocommonrelation'
+    'app.ampartgrouptocommonrelation',
+    'app.keyword'
 ] )
     .controller( 'ComponentController', ComponentController );
