@@ -6082,5 +6082,5 @@ STATUS_AFTER = After Stat
 AFTER_RESP = After Resp
 AFTER_DEPT = After Dept
 ENTER_VALID_GROUP_ID = Enter valid Group Id
-ENTER_VALID_CASUE_CODE = Enter valid Cause Code
+ENTER_VALID_CAUSE_CODE = Enter valid Cause Code
 ENTER_VALID_CORRECTIVE_CODE = Enter valid Corrective Code
