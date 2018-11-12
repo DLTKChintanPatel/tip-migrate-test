@@ -1,4 +1,4 @@
-// LINT_TAG 9B84C37BE30E62811653E0E1CD68992FEDA25F65E3A3A094F49A8662AC48EF3F
+// LINT_TAG C3C19F5900CDC3CE006F56022B057D94444CDEA24D7442C7A71A2E14FB9277D5
 'use strict';
 import $log from 'hlog';
 import SubscriptionIdentifierController from '../subscriptionIdentifier.controller'
@@ -13,6 +13,16 @@ class SubscriptionIdentifierQueryController extends SubscriptionIdentifierContro
         this.subscriptionIdentifierQueryService = subscriptionIdentifierQueryService;
         this.parentScope = $scope.$parent.$parent.vm;
         this.subscriptionIdentifierService = subscriptionIdentifierService;
+
+        if($stateParams && $stateParams.accessType){
+            this.domain.accessType = $stateParams.accessType
+            if(this.domain.accessType != "E"){
+                this.domain.readOnly = true;
+            }
+            else{
+                this.domain.readOnly = false;
+            }
+        }
     }
 
     clearQuery() {

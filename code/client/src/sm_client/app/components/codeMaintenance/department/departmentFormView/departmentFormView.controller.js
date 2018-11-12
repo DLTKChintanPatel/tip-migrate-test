@@ -1,4 +1,4 @@
-// LINT_TAG D1A2E963C81881EE8CE4AA197C3C00E03D449BF5BCE0CEDF4D8863D792C8682E
+// LINT_TAG BCE777A98B062683DD1698362CFA71F6B17BD760BDCE1479FA890438CD5235DF
 'use strict';
 import $log from 'hlog';
 import DepartmentController from '../department.controller'
@@ -113,6 +113,7 @@ class DepartmentFormViewController extends DepartmentController {
                 if(!params.isNew) {
                     let departmentRecord = angular.copy(data.departmentRecord);
                     departmentRecord.appliesToDmViewer = (departmentRecord.appliesToDmViewer == 'T') ? true :false;
+                    data.departmentRecord.appliesToDmViewer = departmentRecord.appliesToDmViewer;
                     let index = this.domain.originalGridData.findIndex(row => angular.equals(row,this.domain.currentSelectedRecord));
                     if(index != -1){
                         this.domain.originalGridData[index] = departmentRecord;
@@ -123,6 +124,7 @@ class DepartmentFormViewController extends DepartmentController {
                     this.domain.currentSelectedRecord = departmentRecord;
                     this.record = data.departmentRecord;
                 } else {
+                    data.departmentRecord.appliesToDmViewer = data.departmentRecord.appliesToDmViewer == "T"
                     this.record = data.departmentRecord;
                     this.domain.currentDepartmentGridResults.push(angular.copy(this.record));
                     this.domain.originalGridData.push(angular.copy(this.record));
