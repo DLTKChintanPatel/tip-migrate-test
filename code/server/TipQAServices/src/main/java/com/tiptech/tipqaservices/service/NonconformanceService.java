@@ -1,4 +1,4 @@
-// LINT_TAG E328CF6FFB64755C61C8E297D2EF437DE821E39F0C4048AD4AD4C6C9C0D90FEC
+// LINT_TAG 38C29545C249F1600FB6127298682B0B1D604C8A193EA70CD578D910A179C568
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -2500,9 +2500,9 @@ public class NonconformanceService {
             }
         }
         for (DefectDTO row: siData.getDefects()) {
-            RiSrcResult riSrcResult = receivingDAO.getRiResult(siData.getBusinessUnit(), row.getModLinkSn(), row.getCritCode(), row.getCritSN(), row.getCritType());
+            RiSrcResult riSrcResult = receivingDAO.getRiSrcResult(siData.getBusinessUnit(), row.getModLinkSn(), row.getCritCode(), row.getCritSN(), row.getCritType());
             riSrcResult.setChildNcsn(ncRecord.getNcsn());
-            receivingDAO.saveRiResult(riSrcResult);
+            receivingDAO.saveRiSrcResult(riSrcResult);
         }
     }
 
@@ -5270,7 +5270,7 @@ public class NonconformanceService {
                 nc.setModLinkSn(0L);
                 nc.setModLinkFrom(null);
             }
-            nonconformanceDAO.updateNonconformance(nc, session);
+            nonconformanceDAO.updateNonconformance(nc);
 
             // save memo text if present
             long mtsn = memosDAO.updateMemo("NC", req.getVoidComment(), req.getBusinessUnit(), 0L);

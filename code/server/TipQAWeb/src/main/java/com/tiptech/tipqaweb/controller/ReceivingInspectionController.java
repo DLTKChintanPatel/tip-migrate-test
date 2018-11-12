@@ -1,9 +1,11 @@
-// LINT_TAG ABD4619FE6AE5A00C4C8473826CBF3439A734D39BFC58E9F4F3441FFD96DE025
+// LINT_TAG BE7B6F8BBD0570D516386FE4700AF52FA1C6774FEE2A60FC2EB5EFFDD30EA454
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RIIdentificationRecordDTO;
 import com.tiptech.tipqaservices.dto.RICriteriaListResponseDTO;
+import com.tiptech.tipqaservices.dto.RICriteriaRequestDTO;
+import com.tiptech.tipqaservices.dto.RIIdentificationRequestDTO;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
@@ -11,7 +13,6 @@ import org.springframework.web.bind.annotation.RestController;
 import com.tiptech.tipqaservices.dto.RIListResponseDTO;
 import com.tiptech.tipqaservices.dto.RINonTraceableResultsResponseDTO;
 import com.tiptech.tipqaservices.dto.RITraceableResultsResponseDTO;
-import com.tiptech.tipqaservices.dto.SiIdentificationRequestDTO;
 import com.tiptech.tipqaservices.service.ReceivingInspectionService;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -41,7 +42,7 @@ public class ReceivingInspectionController {
     }
     
     @RequestMapping(value = "ri/getRiIdentRecord", method = RequestMethod.PUT)
-    public RIIdentificationRecordDTO getRiIdentificationRecord(@RequestBody SiIdentificationRequestDTO req) {
+    public RIIdentificationRecordDTO getRiIdentificationRecord(@RequestBody RIIdentificationRequestDTO req) {
         RIIdentificationRecordDTO response = null;
         try {
             if (true || (req != null && req.validate())) {
@@ -55,12 +56,27 @@ public class ReceivingInspectionController {
         return response;
     }
     
-    @RequestMapping(value = "/Ri/getRiCriteriaList", method = RequestMethod.PUT)
-    public RICriteriaListResponseDTO getRiCriteriaList(@RequestBody QueryRequestDTO req) { // QueryRequestDTO should be replaced with original request dto !!!!
+    @RequestMapping(value = "ri/getRiCriteriaPreview", method = RequestMethod.PUT)
+    public RICriteriaListResponseDTO getRiCriteriaPreview(@RequestBody RICriteriaRequestDTO req) {
         RICriteriaListResponseDTO response = null;
         try {
             if (true || (req != null && req.validate())) {
-                response = null;
+                response = receivingInspectionService.getRiCriteriaPreview(req);
+            }
+        } catch (Exception e) {
+            response = new RICriteriaListResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "ri/getRiCriteriaList", method = RequestMethod.PUT)
+    public RICriteriaListResponseDTO getRiCriteriaList(@RequestBody RICriteriaRequestDTO req) { // QueryRequestDTO should be replaced with original request dto !!!!
+        RICriteriaListResponseDTO response = null;
+        try {
+            if (true || (req != null && req.validate())) {
+                response = receivingInspectionService.getRiCriteriaList(req);
             }
         } catch (Exception e) {
             response = new RICriteriaListResponseDTO();
@@ -94,6 +110,21 @@ public class ReceivingInspectionController {
             }
         } catch (Exception e) {
             response = new RINonTraceableResultsResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "ri/updateRiIdentRecord", method = RequestMethod.PUT)
+    public RIIdentificationRecordDTO updateRiIdentificationRecord(@RequestBody RIIdentificationRecordDTO req) {
+        RIIdentificationRecordDTO response = null;
+        try {
+            if (true || (req != null && req.validate())) {
+                response = new RIIdentificationRecordDTO();
+            }
+        } catch (Throwable e) {
+            response = new RIIdentificationRecordDTO();
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
         }

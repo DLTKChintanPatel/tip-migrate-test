@@ -1,4 +1,4 @@
-// LINT_TAG E2B8C0E11D23F8DBF21DA43617FEE2FC680A2625E9DEA9DC3181EA9C3ED955F5
+// LINT_TAG D48F70F1095CD748380ADE444D42223E5A8CB75B2C6C196142077A42242D847B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -22,9 +22,16 @@ import com.tiptech.tipqadatamodel.domain.CorrectHist;
 import com.tiptech.tipqadatamodel.domain.GCaCode;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.CAListResultDTO;
+import com.tiptech.tipqadatamodel.dto.CaAgingGroupDTO;
+import com.tiptech.tipqadatamodel.dto.CaAgingReportRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CaAgingSubgroupDTO;
+import com.tiptech.tipqadatamodel.dto.CaLateLetterRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaLetterDTO;
 import com.tiptech.tipqadatamodel.dto.CaLinkedDocumentInsertRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaLinkedDocumentInsertResponseDTO;
+import com.tiptech.tipqadatamodel.dto.CaListingCaStatusDTO;
+import com.tiptech.tipqadatamodel.dto.CaListingCaTypeDTO;
+import com.tiptech.tipqadatamodel.dto.CaListingReportRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaProcessReportFullDTO;
 import com.tiptech.tipqadatamodel.dto.CorrectiveActionVerifyRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CorrectiveActionVerifyResponseDTO;
@@ -33,6 +40,10 @@ import com.tiptech.tipqadatamodel.dto.PortalRequestDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormCorrectiveActionRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormCorrectiveActionResponseDTO;
+import com.tiptech.tipqadatamodel.dto.CaParetoCountDTO;
+import com.tiptech.tipqadatamodel.dto.CaParetoDTO;
+import com.tiptech.tipqadatamodel.dto.CaParetoListDTO;
+import com.tiptech.tipqadatamodel.dto.CaParetoRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SelectDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
@@ -43,6 +54,7 @@ import java.util.Date;
 import java.util.List;
 import java.util.Map;
 import static java.util.Objects.isNull;
+import java.util.TreeMap;
 import javax.persistence.criteria.CriteriaBuilder;
 import javax.persistence.criteria.CriteriaQuery;
 import javax.persistence.criteria.Predicate;
@@ -76,6 +88,9 @@ public class CorrectiveActionDAO extends BaseDAO {
 
     @Autowired
     private SessionFactory sessionFactory;
+    
+    @Autowired
+    private UtilDAO utilDAO;
 
     public List<Correct> getPortalCorrectiveActions(PortalRequestDTO aRequest, List<String> allowedTypes) {
         try {
@@ -721,10 +736,10 @@ public class CorrectiveActionDAO extends BaseDAO {
 
     public Boolean updateCaRecord(Correct caRecord) throws Exception{
         Transaction tx = null;
-         ZNextId zNextIdNonconform = null;
+         ZNextId zNextIdCorrect = null;
         if(caRecord.getCasn() == 0){
-            zNextIdNonconform = getNext("CORRECT", caRecord.getBusinessUnit(), "CASN");
-            caRecord.setCasn(zNextIdNonconform.getNextId());
+            zNextIdCorrect = getNext("CORRECT", caRecord.getBusinessUnit(), "CASN");
+            caRecord.setCasn(zNextIdCorrect.getNextId());
             String caNumber = caRecord.getCaType() + getPaddedCasn(caRecord.getCasn());
             caRecord.setCanumber(caNumber);
         }
@@ -1312,5 +1327,903 @@ public class CorrectiveActionDAO extends BaseDAO {
         query.setParameter("businessUnit", businessUnit);
         query.executeUpdate();
         return true;
+    }
+
+    public List<CaParetoDTO> caParetoGroupList(CaParetoRequestDTO req, String groupTable, String groupDesc, String joinCa, String joinGroup, List<String> businessUnitList){
+        List<CaParetoDTO> response = new ArrayList<>();
+        Session session = sessionFactory.getCurrentSession();
+        StringBuilder sb = new StringBuilder( 2048 );
+        
+        sb.append(" SELECT DISTINCT " + joinCa + " as groupRow, COUNT( DISTINCT ca.NCSN ) as groupCount, de." + groupDesc + " as description \n"
+                + " FROM CORRECT as ca \n"
+                + " LEFT JOIN CALINE_D as lnd ON ca.BUSINESS_UNIT = lnd.BUSINESS_UNIT and ca.NCSN = lnd.cCASN \n" 
+                + " LEFT JOIN CALINE_CA_CO as lncaco ON ca.BUSINESS_UNIT = ln.BUSINESS_UNIT and ca.NCSN = ln.CASN \n" 
+                + " LEFT JOIN " + groupTable + " as de ON ca.BUSINESS_UNIT = de.BUSINESS_UNIT and " + joinCa + " = de." + joinGroup + " \n" 
+                + " WHERE ca.BUSINESS_UNIT in :businessUnitList \n" 
+                + " and ca.CA_TYPE in :caType \n"
+                + " and ca.CA_STATUS in :caStatus \n");
+        
+        //allow blank groups 
+        if(req.isShowBlank()== false){
+            sb.append("and " + joinCa + " IS NOT NULL \n");
+        }
+ 
+        //add in query fields for nonconform table
+        sb.append(caParetoCorrectSelectSql(req));
+        
+        sb.append(" GROUP BY " + joinCa + ", de." + groupDesc + " \n" 
+                + " HAVING COUNT( * ) > :minPareto \n" 
+                + " ORDER BY groupCount DESC \n" );
+
+        NativeQuery query = session.createNativeQuery( sb.toString() );
+        query.setParameterList("businessUnitList", businessUnitList);
+        query.setParameterList("caStatus", req.getCaStatus());
+        query.setParameterList("caType", req.getCaType());
+        query.setParameter("minPareto", req.getMinPareto());
+        List<Object[]> qlist = query.list();
+        
+        for ( Object item[] : qlist ) {
+            CaParetoDTO dto = new CaParetoDTO();
+            dto.setHeaderValue2((String) item[0] );
+            dto.setHeaderValue1(((Number) item[1]).longValue());
+            dto.setHeaderValue3((String) item[2] );
+            response.add( dto );
+        }
+        
+        return response;
+    }
+    
+    public List<CaParetoListDTO> caParetoCorrectList(CaParetoRequestDTO req, String group, String groupTable, String groupDesc, String joinCa, String joinGroup, List<String> businessUnitList){
+        List<CaParetoListDTO> response = new ArrayList<>();
+        Session session = sessionFactory.getCurrentSession();
+        StringBuilder sb = new StringBuilder( 2048 );
+
+        sb.append(" SELECT DISTINCT ca.CANUMBER, ca.CA_STATUS, ca.CA_DATE_CREAT, ca.CA_SUMMARY, ca.CASN \n"
+                + " FROM CORRECT as ca \n"
+                + " LEFT JOIN CALINE_D as lnd ON ca.BUSINESS_UNIT = lnd.BUSINESS_UNIT and ca.NCSN = lnd.cCASN \n" 
+                + " LEFT JOIN CALINE_CA_CO as lncaco ON ca.BUSINESS_UNIT = ln.BUSINESS_UNIT and ca.NCSN = ln.CASN \n" 
+                + " LEFT JOIN " + groupTable + " as de ON ca.BUSINESS_UNIT = de.BUSINESS_UNIT and " + joinCa + " = de." + joinGroup + " \n"
+                + " WHERE ca.BUSINESS_UNIT in :businessUnitList \n" 
+                + " and ca.CA_TYPE in :caType \n"
+                + " and ca.CA_STATUS in :caStatus \n");
+        if(group != null){
+           sb.append(" and " + joinCa + " = :group \n" );
+        } else {
+            sb.append(" and " + joinCa + " IS NULL \n" );
+        }
+                
+        
+        //add in query fields for nonconform table
+        sb.append(caParetoCorrectSelectSql(req));
+                
+
+        NativeQuery query = session.createNativeQuery( sb.toString() );
+        query.setParameterList("businessUnitList", businessUnitList);
+        query.setParameterList("caStatus", req.getCaStatus());
+        query.setParameterList("caType", req.getCaType());
+        if(group != null){
+            query.setParameter("group", group);
+        }
+        List<Object[]> qlist = query.list();
+        
+        for ( Object item[] : qlist ) {
+            CaParetoListDTO dto = new CaParetoListDTO();
+            dto.setCanumber((String) item[0] );
+            dto.setCaStatus((String) item[1] );
+            dto.setCaDateCreat((Date) item[2] );
+            dto.setCaSummary((String) item[3] );
+            dto.setCasn(((Number) item[4]).longValue());
+            response.add( dto );
+        }
+        
+        return response;
+    }
+    
+    public List<CalineD> caParetoLineDList(Long casn, List<String> businessUnitList){
+        List<CalineD> response = new ArrayList<>();
+        Session session = sessionFactory.getCurrentSession();
+        StringBuilder sb = new StringBuilder( 2048 );
+
+        sb.append(" SELECT lineD.CA_LETTER \n"
+                + " FROM NCLINE_D as lineD \n"
+                + " WHERE lineD.BUSINESS_UNIT in :businessUnitList \n"
+                + " and lineD.CASN = :casn \n" );
+                
+        NativeQuery query = session.createNativeQuery( sb.toString() );
+        query.setParameterList("businessUnitList", businessUnitList);
+        query.setParameter("cash", casn);
+        List<Object[]> qlist = query.list();
+        
+        for ( Object item[] : qlist ) {
+            CalineD dto = new CalineD();
+            dto.setCaLetter((String) item[0] );
+            response.add( dto );
+        }
+        
+        return response;
+    }
+    
+    public List<CaParetoCountDTO> caParetoCountList(CaParetoRequestDTO req, String groupTable, String groupDesc, String joinCa, String joinGroup, List<String> businessUnitList){
+        List<CaParetoCountDTO> response = new ArrayList<>();
+        Session session = sessionFactory.getCurrentSession();
+        StringBuilder sb = new StringBuilder( 2048 );
+        //Quantity Correcting 
+        sb.append(" SELECT DISTINCT " + joinCa + " as groupRow, COUNT(*) as qtySum, de." + groupDesc + " as description \n"
+                + " FROM CORRECT as ca \n");
+        sb.append(" LEFT JOIN " + groupTable + " as de ON ca.BUSINESS_UNIT = de.BUSINESS_UNIT and " + joinCa + " = de." + joinGroup + " \n"
+                + " WHERE ca.BUSINESS_UNIT in :businessUnitList \n"
+                + " and ca.CA_TYPE in :ncType \n"
+                + " and ca.CA_STATUS in :ncStatus \n");
+
+        sb.append("and " + joinCa + " != '' \n");
+        
+        //allow blank groups 
+        if(req.isShowBlank()== false){
+            sb.append("and " + joinCa + " IS NOT NULL \n");
+        }
+
+        sb.append(" GROUP BY " + joinCa + ", de." + groupDesc + " \n" 
+            + " HAVING COUNT(*) > :minPareto \n" 
+            + " ORDER BY qtySum DESC \n" );
+
+        NativeQuery query = session.createNativeQuery( sb.toString() );
+        query.setParameterList("businessUnitList", businessUnitList);
+        query.setParameterList("caStatus", req.getCaStatus());
+        query.setParameterList("caType", req.getCaType());
+        query.setParameter("minPareto", req.getMinPareto());
+        List<Object[]> qlist = query.list();
+        
+        for ( Object item[] : qlist ) {
+            CaParetoCountDTO dto = new CaParetoCountDTO();
+            dto.setGroup((String) item[0] );
+            dto.setQtySum(((Number) item[1]).longValue() );
+            dto.setGroupDesc((String) item[2] );
+            response.add(dto);
+        }
+        
+        return response;
+    }
+    
+    private StringBuilder caParetoCorrectSelectSql(CaParetoRequestDTO req){
+        StringBuilder sb = new StringBuilder( 2048 );
+        if(!isNullorEmpty(req.getDateTo())){
+            sb.append(" and ca.CA_DATE_CREAT < '" + req.getDateTo() + "' \n");
+        }
+        if(!isNullorEmpty(req.getDateFrom())){
+            sb.append(" and ca.CA_DATE_CREAT > '" + req.getDateFrom() + "' \n");
+        }
+        
+        if(!isNullorEmpty(req.getCaPn())) {
+            if(req.getCaPn().contains("%") || req.getCaPn().contains("_")) {
+               sb.append(" and ca.CA_PN Like " + req.getCaPn() + " \n"); 
+            } else {
+               sb.append(" and ca.CA_PN = '" + req.getCaPn() + "' \n");
+            }
+        }
+        if(!isNullorEmpty(req.getCaNumber())) {
+            if(req.getCaNumber().contains("%") || req.getCaNumber().contains("_")) {
+               sb.append(" and ca.CANUMBER Like " + req.getCaNumber() + " \n"); 
+            } else {
+               sb.append(" and ca.CANUMBER = '" + req.getCaNumber() + "' \n");
+            }
+        }
+        if(!isNullorEmpty(req.getCaCommodity())) {
+            if(req.getCaCommodity().contains("%") || req.getCaCommodity().contains("_")) {
+               sb.append(" and ca.CA_COMMODITY Like " + req.getCaCommodity() + " \n"); 
+            } else {
+               sb.append(" and ca.CA_COMMODITY = '" + req.getCaCommodity() + "' \n");
+            }
+        }
+        if(!isNullorEmpty(req.getCaLocation())) {
+            if(req.getCaLocation().contains("%") || req.getCaLocation().contains("_")) {
+               sb.append(" and ca.CA_LOCATION Like " + req.getCaLocation() + " \n"); 
+            } else {
+               sb.append(" and ca.CA_LOCATION = '" + req.getCaLocation() + "' \n");
+            }
+        }
+        if(!isNullorEmpty(req.getWhoModified())) {
+            if(req.getWhoModified().contains("%") || req.getWhoModified().contains("_")) {
+               sb.append(" and ca.WHO_MODIFIED Like " + req.getWhoModified() + " \n"); 
+            } else {
+               sb.append(" and ca.WHO_MODIFIED = '" + req.getWhoModified() + "' \n");
+            }
+        }
+        if(!isNullorEmpty(req.getCaDeptResp())) {
+            if(req.getCaDeptResp().contains("%") || req.getCaDeptResp().contains("_")) {
+               sb.append(" and ca.CA_DEPT_RESP Like " + req.getCaDeptResp() + " \n"); 
+            } else {
+               sb.append(" and ca.CA_DEPT_RESP = '" + req.getCaDeptResp() + "' \n");
+            }
+        }
+        if(!isNullorEmpty(req.getCaPo())) {
+            if(req.getCaPo().contains("%") || req.getCaPo().contains("_")) {
+               sb.append(" and ca.CA_PO Like " + req.getCaPo() + " \n"); 
+            } else {
+               sb.append(" and ca.CA_PO = '" + req.getCaPo() + "' \n");
+            }
+        }
+        if(!isNullorEmpty(req.getCaSupplier())) {
+            if(req.getCaSupplier().contains("%") || req.getCaSupplier().contains("_")) {
+               sb.append(" and ca.CA_SUPPLIER Like " + req.getCaSupplier() + " \n"); 
+            } else {
+               sb.append(" and ca.CA_SUPPLIER = '" + req.getCaSupplier() + "' \n");
+            }
+        }
+        if(!isNullorEmpty(req.getCaFactoryCode())) {
+            if(req.getCaFactoryCode().contains("%") || req.getCaFactoryCode().contains("_")) {
+               sb.append(" and ca.CA_FACTORY_CODE Like " + req.getCaFactoryCode() + " \n"); 
+            } else {
+               sb.append(" and ca.CA_FACTORY_CODE = '" + req.getCaFactoryCode() + "' \n");
+            }
+        }
+        if(!isNullorEmpty(req.getCustomerNumber())) {
+            if(req.getCustomerNumber().contains("%") || req.getCustomerNumber().contains("_")) {
+               sb.append(" and ca.CUSTOMER_NUMBER Like " + req.getCustomerNumber() + " \n"); 
+            } else {
+               sb.append(" and ca.CUSTOMER_NUMBER = '" + req.getCustomerNumber() + "' \n");
+            }
+        }
+        if(!isNullorEmpty(req.getCaContract())) {
+            if(req.getCaContract().contains("%") || req.getCaContract().contains("_")) {
+               sb.append(" and ca.CA_CONTRACT Like " + req.getCaContract() + " \n"); 
+            } else {
+               sb.append(" and ca.CA_CONTRACT = '" + req.getCaContract() + "' \n");
+            }
+        }
+        if(!isNullorEmpty(req.getCaProject())) {
+            if(req.getCaProject().contains("%") || req.getCaProject().contains("_")) {
+               sb.append(" and ca.CA_PROJECT Like " + req.getCaProject() + " \n"); 
+            } else {
+               sb.append(" and ca.CA_PROJECT = '" + req.getCaProject() + "' \n");
+            }
+        }
+        if(!isNullorEmpty(req.getCaPriority())) {
+            if(req.getCaPriority().contains("%") || req.getCaPriority().contains("_")) {
+               sb.append(" and ca.CA_PRIORITY Like " + req.getCaPriority() + " \n"); 
+            } else {
+               sb.append(" and ca.CA_PRIORITY = '" + req.getCaPriority() + "' \n");
+            }
+        }
+        if(!isNullorEmpty(req.getCaProgramcode())) {
+            if(req.getCaProgramcode().contains("%") || req.getCaProgramcode().contains("_")) {
+               sb.append(" and ca.CA_PROGRAMCODE Like " + req.getCaProgramcode() + " \n"); 
+            } else {
+               sb.append(" and ca.CA_PROGRAMCODE = '" + req.getCaProgramcode() + "' \n");
+            }
+        }
+        return sb;
+    }
+    
+    public List<Correct> getCaLateLetter(CaLateLetterRequestDTO request, List<String> businessUnits) {
+        Date date = utilDAO.getDBCurrentDate();
+        
+        List<Correct> response = new ArrayList<>();
+        Session session = sessionFactory.getCurrentSession();
+        StringBuilder sb = new StringBuilder( 2048 );
+
+        sb.append(" SELECT DISTINCT ca.CANUMBER, ca.CA_SUMMARY, ca.CA_DATE_CREAT, ca.CUSTOMER_DUE_DATE, ca.CA_NCNUMBER \n");
+        sb.append(" FROM CORRECT AS ca \n");
+        sb.append(" WHERE ca.CUSTOMER_DUE_DATE < (:date) ");
+        sb.append(" AND ca.BUSINESS_UNIT IN (:businessUnits)");
+        
+        if(!isNullorEmpty(request.getSiteCode())) {
+            if(request.getSiteCode().contains("%") || request.getSiteCode().contains("_")) {
+               sb.append(" AND ca.SITE_CODE LIKE (:siteCode) \n"); 
+            } else {
+               sb.append(" AND ca.SITE_CODE = (:siteCode) \n");
+            }
+        }
+        if(!isNullorEmpty(request.getCaSupPn())) {
+            if(request.getCaSupPn().contains("%") || request.getCaSupPn().contains("_")) {
+               sb.append(" AND ca.CA_SUP_PN LIKE (:caSupPn) \n"); 
+            } else {
+               sb.append(" AND ca.CA_SUP_PN = (:caSupPn) \n");
+            }
+        }
+        if(!isNullorEmpty(request.getCanumber())) {
+            if(request.getCanumber().contains("%") || request.getCanumber().contains("_")) {
+               sb.append(" AND ca.CANUMBER LIKE (:canumber) \n"); 
+            } else {
+               sb.append(" AND ca.CANUMBER = (:canumber) \n");
+            }
+        }
+        if(!isNullorEmpty(request.getCaWhoResp())) {
+            if(request.getCaWhoResp().contains("%") || request.getCaWhoResp().contains("_")) {
+               sb.append(" AND ca.CA_WHO_RESP LIKE (:caWhoResp) \n"); 
+            } else {
+               sb.append(" AND ca.CA_WHO_RESP = (:caWhoResp) \n");
+            }
+        }
+        if(!isNullorEmpty(request.getCaPn())) {
+            if(request.getCaPn().contains("%") || request.getCaPn().contains("_")) {
+               sb.append(" AND ca.CA_PN LIKE (:caPn) \n"); 
+            } else {
+               sb.append(" AND ca.CA_PN = (:caPn) \n");
+            }
+        }
+        if(!isNullorEmpty(request.getCaContract())) {
+            if(request.getCaContract().contains("%") || request.getCaContract().contains("_")) {
+               sb.append(" AND ca.CA_CONTRACT LIKE (:caContract) \n"); 
+            } else {
+               sb.append(" AND ca.CA_CONTRACT = (:caContract) \n");
+            }
+        }
+        if(!isNullorEmpty(request.getCaType())) {
+            sb.append(" AND ca.CA_TYPE = (:caType) \n");
+        }
+        if(!isNullorEmpty(request.getCaLocation())) {
+            if(request.getCaLocation().contains("%") || request.getCaLocation().contains("_")) {
+               sb.append(" AND ca.CA_LOCATION LIKE (:caLocation) \n"); 
+            } else {
+               sb.append(" AND ca.CA_LOCATION = (:caLocation) \n");
+            }
+        }
+        if(!isNullorEmpty(request.getFactoryCode())) {
+            if(request.getFactoryCode().contains("%") || request.getFactoryCode().contains("_")) {
+               sb.append(" AND ca.FACTORY_CODE LIKE (:caFactoryCode) \n"); 
+            } else {
+               sb.append(" AND ca.FACTORY_CODE = (:caFactoryCode) \n");
+            }
+        }
+        if(!isNullorEmpty(request.getCaProject())) {
+            if(request.getCaProject().contains("%") || request.getCaProject().contains("_")) {
+               sb.append(" AND ca.CA_PROJECT LIKE (:caProject) \n"); 
+            } else {
+               sb.append(" AND ca.CA_PROJECT = (:caProject) \n");
+            }
+        }
+        if(!isNullorEmpty(request.getCaPriority())) {
+            if(request.getCaPriority().contains("%") || request.getCaPriority().contains("_")) {
+               sb.append(" AND ca.CA_PRIORITY LIKE (:caPriority) \n"); 
+            } else {
+               sb.append(" AND ca.CA_PRIORITY = (:caPriority) \n");
+            }
+        }
+        if(!isNullorEmpty(request.getCaProgramcode())) {
+            if(request.getCaProgramcode().contains("%") || request.getCaProgramcode().contains("_")) {
+               sb.append(" AND ca.CA_PROGRAMCODE LIKE (:caProgramcode) \n"); 
+            } else {
+               sb.append(" AND ca.CA_PROGRAMCODE = (:caProgramcode) \n");
+            }
+        }
+        
+        NativeQuery query = session.createNativeQuery( sb.toString() );
+        query.setParameter("date", date);
+        query.setParameterList("businessUnits", businessUnits);
+        
+        if(!isNullorEmpty(request.getSiteCode())) {
+            query.setParameter("siteCode", request.getSiteCode());
+        }
+        if(!isNullorEmpty(request.getCaSupPn())) {
+            query.setParameter("caSupPn", request.getCaSupPn());
+        }
+        if(!isNullorEmpty(request.getCanumber())) {
+            query.setParameter("canumber", request.getCanumber());
+        }
+        if(!isNullorEmpty(request.getCaWhoResp())) {
+            query.setParameter("caWhoResp", request.getCaWhoResp());
+        }
+        if(!isNullorEmpty(request.getCaPn())) {
+            query.setParameter("caPn", request.getCaPn());
+        }
+        if(!isNullorEmpty(request.getCaContract())) {
+            query.setParameter("caContract", request.getCaContract());
+        }
+        if(!isNullorEmpty(request.getCaType())) {
+            query.setParameter("caType", request.getCaType());
+        }
+        if(!isNullorEmpty(request.getCaLocation())) {
+            query.setParameter("caLocation", request.getCaLocation());
+        }
+        if(!isNullorEmpty(request.getFactoryCode())) {
+            query.setParameter("factoryCode", request.getFactoryCode());
+        }
+        if(!isNullorEmpty(request.getCaProject())) {
+            query.setParameter("caProject", request.getCaProject());
+        }
+        if(!isNullorEmpty(request.getCaPriority())) {
+            query.setParameter("caPriority", request.getCaPriority());
+        }
+        if(!isNullorEmpty(request.getCaProgramcode())) {
+            query.setParameter("caProgramcode", request.getCaProgramcode());
+        }
+        
+        List<Object[]> results = query.list();
+        if(results != null && !response.isEmpty()) {
+            for(Object[] result : results) {
+                Correct entry = new Correct();
+                entry.setCanumber((String)result[0]);
+                entry.setCaSummary((String)result[1]);
+                entry.setCaDateCreat((Date)result[2]);
+                entry.setCustomerDueDate((Date)result[3]);
+                entry.setCaNcnumber((String)result[4]);
+                response.add(entry);
+            }
+        }
+        
+        return response;
+    }
+    
+    public List<CaAgingGroupDTO> getCaAging(CaAgingReportRequestDTO request, List<String> businessUnits, Map<String, String> groupByMap) {
+        Session session = sessionFactory.getCurrentSession();
+        StringBuilder sb = new StringBuilder( 2048 );
+        boolean showGroupInfo = groupByMap.get("groupTable") != null && groupByMap.get("joinGroup") != null && groupByMap.get("groupDesc") != null;
+
+        sb.append(" SELECT aging.BEFORE_STAT, aging.AFTER_STAT, COUNT(*), SUM(aging.DELAY_MIN) / 60.0, AVG(aging.DELAY_MIN) / 60.0, AVG(aging.DELAY_MIN) / 480.0, " + groupByMap.get("joinCa") + " \n");
+        if(showGroupInfo) {
+            sb.append(" , grp." + groupByMap.get("groupDesc") + " \n");
+        }
+        sb.append(" FROM CORRECT AS ca INNER JOIN CA_AGING as aging ON ca.casn = aging.casn INNER JOIN CA_TYPE as caType ON ca.CA_TYPE == caType.TYPE \n");
+        if(showGroupInfo) {
+            sb.append(" LEFT JOIN " + groupByMap.get("groupTable") + " as grp ON " + groupByMap.get("joinCa") + " = grp." + groupByMap.get("joinGroup") + " \n");
+        }
+        sb.append(" WHERE aging.ACTION_DATE >= (:dateOfActionFrom) AND aging.ACTION_DATE <= (:dateOfActionTo) \n");
+        if(!request.isShowInactiveCaTypes()) {
+            sb.append(" AND caType.R_STATUS = 'A' \n");
+        }
+        sb.append(" AND ca.CA_TYPE in (:caTypes)");
+        sb.append(" AND ca.CA_STATUS in (:caStatuses");
+        sb.append(" AND ca.BUSINESS_UNIT IN (:businessUnits) \n");
+        
+        if(!isNullorEmpty(request.getCanumber())) {
+            if(request.getCanumber().contains("%") || request.getCanumber().contains("_")) {
+               sb.append(" AND ca.CANUMBER LIKE (:canumber) \n"); 
+            } else {
+               sb.append(" AND ca.CANUMBER = (:canumber) \n");
+            }
+        }
+        if(!isNullorEmpty(request.getCaPo())) {
+            if(request.getCaPo().contains("%") || request.getCaPo().contains("_")) {
+               sb.append(" AND ca.CA_PO LIKE (:caPo) \n"); 
+            } else {
+               sb.append(" AND ca.CA_PO = (:caPo) \n");
+            }
+        }
+        if(!isNull(request.getCaLn())) {
+            sb.append(" AND ca.CA_LN = (:caLn) \n");
+        }
+        if(!isNullorEmpty(request.getCaSupplier())) {
+            if(request.getCaSupplier().contains("%") || request.getCaSupplier().contains("_")) {
+               sb.append(" AND ca.CA_SUPPLIER LIKE (:caSupplier) \n"); 
+            } else {
+               sb.append(" AND ca.CA_SUPPLIER = (:caSupplier) \n");
+            }
+        }
+        if(!isNullorEmpty(request.getCaSupPn())) {
+            if(request.getCaSupPn().contains("%") || request.getCaSupPn().contains("_")) {
+               sb.append(" AND ca.CA_SUP_PN LIKE (:caSupPn) \n"); 
+            } else {
+               sb.append(" AND ca.CA_SUP_PN = (:caSupPn) \n");
+            }
+        }
+        if(!isNullorEmpty(request.getCaPn())) {
+            if(request.getCaPn().contains("%") || request.getCaPn().contains("_")) {
+               sb.append(" AND ca.CA_PN LIKE (:caPn) \n"); 
+            } else {
+               sb.append(" AND ca.CA_PN = (:caPn) \n");
+            }
+        }
+        if(!isNullorEmpty(request.getCaCommodity())) {
+            if(request.getCaCommodity().contains("%") || request.getCaCommodity().contains("_")) {
+               sb.append(" AND ca.CA_COMMODITY LIKE (:caCommodity) \n"); 
+            } else {
+               sb.append(" AND ca.CA_COMMODITY = (:caCommodity) \n");
+            }
+        }
+        if(!isNull(request.getPartStdCost())) {
+            sb.append(" AND ca.PART_STD_COST = (:partStdCost) \n");
+        }
+        if(!isNullorEmpty(request.getCaWhoResp())) {
+            if(request.getCaWhoResp().contains("%") || request.getCaWhoResp().contains("_")) {
+               sb.append(" AND ca.CA_WHO_RESP LIKE (:caWhoResp) \n"); 
+            } else {
+               sb.append(" AND ca.CA_WHO_RESP = (:caWhoResp) \n");
+            }
+        }
+        if(!isNullorEmpty(request.getCaContract())) {
+            if(request.getCaContract().contains("%") || request.getCaContract().contains("_")) {
+               sb.append(" AND ca.CA_CONTRACT LIKE (:caContract) \n"); 
+            } else {
+               sb.append(" AND ca.CA_CONTRACT = (:caContract) \n");
+            }
+        }
+        if(!isNullorEmpty(request.getCaLocation())) {
+            if(request.getCaLocation().contains("%") || request.getCaLocation().contains("_")) {
+               sb.append(" AND ca.CA_LOCATION LIKE (:caLocation) \n"); 
+            } else {
+               sb.append(" AND ca.CA_LOCATION = (:caLocation) \n");
+            }
+        }
+        if(!isNullorEmpty(request.getFactoryCode())) {
+            if(request.getFactoryCode().contains("%") || request.getFactoryCode().contains("_")) {
+               sb.append(" AND ca.FACTORY_CODE LIKE (:caFactoryCode) \n"); 
+            } else {
+               sb.append(" AND ca.FACTORY_CODE = (:caFactoryCode) \n");
+            }
+        }
+        if(!isNullorEmpty(request.getCaProject())) {
+            if(request.getCaProject().contains("%") || request.getCaProject().contains("_")) {
+               sb.append(" AND ca.CA_PROJECT LIKE (:caProject) \n"); 
+            } else {
+               sb.append(" AND ca.CA_PROJECT = (:caProject) \n");
+            }
+        }
+        if(!isNullorEmpty(request.getCaPriority())) {
+            if(request.getCaPriority().contains("%") || request.getCaPriority().contains("_")) {
+               sb.append(" AND ca.CA_PRIORITY LIKE (:caPriority) \n"); 
+            } else {
+               sb.append(" AND ca.CA_PRIORITY = (:caPriority) \n");
+            }
+        }
+        if(!isNullorEmpty(request.getCaProgramcode())) {
+            if(request.getCaProgramcode().contains("%") || request.getCaProgramcode().contains("_")) {
+               sb.append(" AND ca.CA_PROGRAMCODE LIKE (:caProgramcode) \n"); 
+            } else {
+               sb.append(" AND ca.CA_PROGRAMCODE = (:caProgramcode) \n");
+            }
+        }
+        if(!isNullorEmpty(request.getCustomerNumber())) {
+            if(request.getCustomerNumber().contains("%") || request.getCustomerNumber().contains("_")) {
+               sb.append(" AND ca.CUSTOMER_NUMBER LIKE (:customerNumber) \n"); 
+            } else {
+               sb.append(" AND ca.CUSTOMER_NUMBER = (:customerNumber) \n");
+            }
+        }
+        if(!isNullorEmpty(request.getWorkCenter())) {
+            if(request.getWorkCenter().contains("%") || request.getWorkCenter().contains("_")) {
+               sb.append(" AND ca.WORK_CENTER LIKE (:workCenter) \n"); 
+            } else {
+               sb.append(" AND ca.WORK_CENTER = (:workCenter) \n");
+            }
+        }
+        
+        sb.append(" GROUP BY " + groupByMap.get("joinCa") + ", aging.BEFORE_STAT, aging.AFTER_STAT \n");
+        
+        NativeQuery query = session.createNativeQuery( sb.toString() );
+        query.setParameter("dateOfActionFrom", request.getDateOfActionFrom());
+        query.setParameter("dateOfActionTo", request.getDateOfActionTo());
+        query.setParameterList("businessUnits", businessUnits);
+        query.setParameterList("caTypes", request.getCaTypes());
+        query.setParameterList("caStatuses", request.getCaStatuses());
+        
+        if(!isNullorEmpty(request.getCanumber())) {
+            query.setParameter("canumber", request.getCanumber());
+        }
+        if(!isNullorEmpty(request.getCaPo())) {
+            query.setParameter("caPo", request.getCaPo());
+        }
+        if(!isNull(request.getCaLn())) {
+            query.setParameter("caLn", request.getCaLn());
+        }
+        if(!isNullorEmpty(request.getCaSupplier())) {
+            query.setParameter("caSupplier", request.getCaSupplier());
+        }
+        if(!isNullorEmpty(request.getCaSupPn())) {
+            query.setParameter("caSupPn", request.getCaSupPn());
+        }
+        if(!isNullorEmpty(request.getCaPn())) {
+            query.setParameter("caPn", request.getCaPn());
+        }
+        if(!isNullorEmpty(request.getCaCommodity())) {
+            query.setParameter("caCommodity", request.getCaCommodity());
+        }
+        if(!isNull(request.getPartStdCost())) {
+            query.setParameter("partStdCost", request.getPartStdCost());
+        }
+        if(!isNullorEmpty(request.getCaWhoResp())) {
+            query.setParameter("caWhoResp", request.getCaWhoResp());
+        }
+        if(!isNullorEmpty(request.getCaContract())) {
+            query.setParameter("caContract", request.getCaContract());
+        }
+        if(!isNullorEmpty(request.getCaLocation())) {
+            query.setParameter("caLocation", request.getCaLocation());
+        }
+        if(!isNullorEmpty(request.getFactoryCode())) {
+            query.setParameter("factoryCode", request.getFactoryCode());
+        }
+        if(!isNullorEmpty(request.getCaProject())) {
+            query.setParameter("caProject", request.getCaProject());
+        }
+        if(!isNullorEmpty(request.getCaPriority())) {
+            query.setParameter("caPriority", request.getCaPriority());
+        }
+        if(!isNullorEmpty(request.getCaProgramcode())) {
+            query.setParameter("caProgramcode", request.getCaProgramcode());
+        }
+        if(!isNullorEmpty(request.getCustomerNumber())) {
+            query.setParameter("customerNumber", request.getCustomerNumber());
+        }
+        if(!isNullorEmpty(request.getWorkCenter())) {
+            query.setParameter("workCenter", request.getWorkCenter());
+        }
+        
+        List<Object[]> results = query.list();
+        Map<String, CaAgingGroupDTO> caAgingGroupMap = new TreeMap<>();
+        if(results != null && !results.isEmpty()) {
+            for(Object[] result : results) {
+                CaAgingSubgroupDTO subgroupDTO = new CaAgingSubgroupDTO();
+                subgroupDTO.setBeforeStatus((String)result[0]);
+                subgroupDTO.setAfterStatus((String)result[1]);
+                subgroupDTO.setCaQty(Long.parseLong(((Number)result[2]).toString()));
+                subgroupDTO.setDelayTime((BigDecimal)result[3]);
+                subgroupDTO.setAvgHoursDelay((BigDecimal)result[4]);
+                subgroupDTO.setAvgDaysDelay((BigDecimal)result[5]);
+                String groupValue = result[6].toString();
+                String groupDesc = null;
+                if(showGroupInfo) {
+                    groupDesc = (String)result[7];
+                }
+                
+                CaAgingGroupDTO groupDTO = caAgingGroupMap.get(groupValue);
+                if(groupDTO == null) {
+                    groupDTO = new CaAgingGroupDTO();
+                    groupDTO.setGroupHeader(groupByMap.get("groupHeader"));
+                    groupDTO.setGroup(groupValue);
+                    groupDTO.setGroupDesc(groupDesc);
+                    groupDTO.setCaAgingList(new ArrayList<CaAgingSubgroupDTO>());
+                    caAgingGroupMap.put(groupValue, groupDTO);
+                }
+                groupDTO.getCaAgingList().add(subgroupDTO);
+            }
+        }
+        
+        for(Map.Entry<String, CaAgingGroupDTO> entry : caAgingGroupMap.entrySet()) {
+            long totalCaQty = 0;
+            BigDecimal totalHoursDelay = BigDecimal.ZERO;
+            BigDecimal totalDaysDelay = BigDecimal.ZERO;
+            CaAgingGroupDTO group = entry.getValue();
+            for(CaAgingSubgroupDTO subgroup : group.getCaAgingList()) {
+                totalCaQty += subgroup.getCaQty();
+                BigDecimal weightedAvgHoursDelay =
+                        subgroup.getAvgHoursDelay().multiply(BigDecimal.valueOf(subgroup.getCaQty()));
+                totalHoursDelay = totalHoursDelay.add(weightedAvgHoursDelay);
+                BigDecimal weightedAvgDaysDelay =
+                        subgroup.getAvgDaysDelay().multiply(BigDecimal.valueOf(subgroup.getCaQty()));
+                totalDaysDelay = totalDaysDelay.add(weightedAvgDaysDelay);
+            }
+            group.setAvgHoursDelay(totalHoursDelay.divide(BigDecimal.valueOf(totalCaQty)));
+            group.setAvgDaysDelay(totalDaysDelay.divide(BigDecimal.valueOf(totalCaQty)));
+        }
+
+        List<CaAgingGroupDTO> response = new ArrayList<>(caAgingGroupMap.values());
+        
+        return response;
+    }
+    
+    public List<CaListingCaTypeDTO> getCaListing(CaListingReportRequestDTO request, List<String> businessUnits) {
+        Session session = sessionFactory.getCurrentSession();
+        StringBuilder sb = new StringBuilder( 2048 );
+        
+        sb.append(" SELECT ca.CANUMBER, ca.CA_PN, ca.CA_QTY_NC, ca.CA_SUMMARY, ca.CA_DATE_CREAT, ca.CUSTOMER_DUE_DATE, ca.CA_EXTENSION, ca.CA_TYPE, ca.CA_STATUS \n");
+        sb.append(" FROM CORRECT AS ca \n");
+        sb.append(" WHERE ca.CA_DATE_CREAT >= (:caDateCreatFrom) AND ca.CA_DATE_CREAT <= (:caDateCreatTo) \n");
+        if(!request.isShowInactiveCaTypes()) {
+            sb.append(" AND caType.R_STATUS = 'A' \n");
+        }
+        sb.append(" AND ca.CA_TYPE in (:caTypes)");
+        sb.append(" AND ca.CA_STATUS in (:caStatuses");
+        sb.append(" AND ca.BUSINESS_UNIT IN (:businessUnits) \n");
+        
+        if(!isNullorEmpty(request.getCanumber())) {
+            if(request.getCanumber().contains("%") || request.getCanumber().contains("_")) {
+               sb.append(" AND ca.CANUMBER LIKE (:canumber) \n"); 
+            } else {
+               sb.append(" AND ca.CANUMBER = (:canumber) \n");
+            }
+        }
+        if(!isNullorEmpty(request.getCaPo())) {
+            if(request.getCaPo().contains("%") || request.getCaPo().contains("_")) {
+               sb.append(" AND ca.CA_PO LIKE (:caPo) \n"); 
+            } else {
+               sb.append(" AND ca.CA_PO = (:caPo) \n");
+            }
+        }
+        if(!isNull(request.getCaLn())) {
+            sb.append(" AND ca.CA_LN = (:caLn) \n");
+        }
+        if(!isNullorEmpty(request.getCaSupplier())) {
+            if(request.getCaSupplier().contains("%") || request.getCaSupplier().contains("_")) {
+               sb.append(" AND ca.CA_SUPPLIER LIKE (:caSupplier) \n"); 
+            } else {
+               sb.append(" AND ca.CA_SUPPLIER = (:caSupplier) \n");
+            }
+        }
+        if(!isNullorEmpty(request.getCaSupPn())) {
+            if(request.getCaSupPn().contains("%") || request.getCaSupPn().contains("_")) {
+               sb.append(" AND ca.CA_SUP_PN LIKE (:caSupPn) \n"); 
+            } else {
+               sb.append(" AND ca.CA_SUP_PN = (:caSupPn) \n");
+            }
+        }
+        if(!isNullorEmpty(request.getCaPn())) {
+            if(request.getCaPn().contains("%") || request.getCaPn().contains("_")) {
+               sb.append(" AND ca.CA_PN LIKE (:caPn) \n"); 
+            } else {
+               sb.append(" AND ca.CA_PN = (:caPn) \n");
+            }
+        }
+        if(!isNullorEmpty(request.getCaCommodity())) {
+            if(request.getCaCommodity().contains("%") || request.getCaCommodity().contains("_")) {
+               sb.append(" AND ca.CA_COMMODITY LIKE (:caCommodity) \n"); 
+            } else {
+               sb.append(" AND ca.CA_COMMODITY = (:caCommodity) \n");
+            }
+        }
+        if(!isNull(request.getPartStdCost())) {
+            sb.append(" AND ca.PART_STD_COST = (:partStdCost) \n");
+        }
+        if(!isNullorEmpty(request.getCaWhoResp())) {
+            if(request.getCaWhoResp().contains("%") || request.getCaWhoResp().contains("_")) {
+               sb.append(" AND ca.CA_WHO_RESP LIKE (:caWhoResp) \n"); 
+            } else {
+               sb.append(" AND ca.CA_WHO_RESP = (:caWhoResp) \n");
+            }
+        }
+        if(!isNullorEmpty(request.getCaContract())) {
+            if(request.getCaContract().contains("%") || request.getCaContract().contains("_")) {
+               sb.append(" AND ca.CA_CONTRACT LIKE (:caContract) \n"); 
+            } else {
+               sb.append(" AND ca.CA_CONTRACT = (:caContract) \n");
+            }
+        }
+        if(!isNullorEmpty(request.getCaLocation())) {
+            if(request.getCaLocation().contains("%") || request.getCaLocation().contains("_")) {
+               sb.append(" AND ca.CA_LOCATION LIKE (:caLocation) \n"); 
+            } else {
+               sb.append(" AND ca.CA_LOCATION = (:caLocation) \n");
+            }
+        }
+        if(!isNullorEmpty(request.getFactoryCode())) {
+            if(request.getFactoryCode().contains("%") || request.getFactoryCode().contains("_")) {
+               sb.append(" AND ca.FACTORY_CODE LIKE (:caFactoryCode) \n"); 
+            } else {
+               sb.append(" AND ca.FACTORY_CODE = (:caFactoryCode) \n");
+            }
+        }
+        if(!isNullorEmpty(request.getCaProject())) {
+            if(request.getCaProject().contains("%") || request.getCaProject().contains("_")) {
+               sb.append(" AND ca.CA_PROJECT LIKE (:caProject) \n"); 
+            } else {
+               sb.append(" AND ca.CA_PROJECT = (:caProject) \n");
+            }
+        }
+        if(!isNullorEmpty(request.getCaPriority())) {
+            if(request.getCaPriority().contains("%") || request.getCaPriority().contains("_")) {
+               sb.append(" AND ca.CA_PRIORITY LIKE (:caPriority) \n"); 
+            } else {
+               sb.append(" AND ca.CA_PRIORITY = (:caPriority) \n");
+            }
+        }
+        if(!isNullorEmpty(request.getCaProgramcode())) {
+            if(request.getCaProgramcode().contains("%") || request.getCaProgramcode().contains("_")) {
+               sb.append(" AND ca.CA_PROGRAMCODE LIKE (:caProgramcode) \n"); 
+            } else {
+               sb.append(" AND ca.CA_PROGRAMCODE = (:caProgramcode) \n");
+            }
+        }
+        if(!isNullorEmpty(request.getCustomerNumber())) {
+            if(request.getCustomerNumber().contains("%") || request.getCustomerNumber().contains("_")) {
+               sb.append(" AND ca.CUSTOMER_NUMBER LIKE (:customerNumber) \n"); 
+            } else {
+               sb.append(" AND ca.CUSTOMER_NUMBER = (:customerNumber) \n");
+            }
+        }
+        if(!isNullorEmpty(request.getWorkCenter())) {
+            if(request.getWorkCenter().contains("%") || request.getWorkCenter().contains("_")) {
+               sb.append(" AND ca.WORK_CENTER LIKE (:workCenter) \n"); 
+            } else {
+               sb.append(" AND ca.WORK_CENTER = (:workCenter) \n");
+            }
+        }
+        
+        NativeQuery query = session.createNativeQuery( sb.toString() );
+        query.setParameter("caDateCreatFrom", request.getCaDateCreatFrom());
+        query.setParameter("caDateCreatTo", request.getCaDateCreatTo());
+        query.setParameterList("businessUnits", businessUnits);
+        query.setParameterList("caTypes", request.getCaTypes());
+        query.setParameterList("caStatuses", request.getCaStatuses());
+        
+        if(!isNullorEmpty(request.getCanumber())) {
+            query.setParameter("canumber", request.getCanumber());
+        }
+        if(!isNullorEmpty(request.getCaPo())) {
+            query.setParameter("caPo", request.getCaPo());
+        }
+        if(!isNull(request.getCaLn())) {
+            query.setParameter("caLn", request.getCaLn());
+        }
+        if(!isNullorEmpty(request.getCaSupplier())) {
+            query.setParameter("caSupplier", request.getCaSupplier());
+        }
+        if(!isNullorEmpty(request.getCaSupPn())) {
+            query.setParameter("caSupPn", request.getCaSupPn());
+        }
+        if(!isNullorEmpty(request.getCaPn())) {
+            query.setParameter("caPn", request.getCaPn());
+        }
+        if(!isNullorEmpty(request.getCaCommodity())) {
+            query.setParameter("caCommodity", request.getCaCommodity());
+        }
+        if(!isNull(request.getPartStdCost())) {
+            query.setParameter("partStdCost", request.getPartStdCost());
+        }
+        if(!isNullorEmpty(request.getCaWhoResp())) {
+            query.setParameter("caWhoResp", request.getCaWhoResp());
+        }
+        if(!isNullorEmpty(request.getCaContract())) {
+            query.setParameter("caContract", request.getCaContract());
+        }
+        if(!isNullorEmpty(request.getCaLocation())) {
+            query.setParameter("caLocation", request.getCaLocation());
+        }
+        if(!isNullorEmpty(request.getFactoryCode())) {
+            query.setParameter("factoryCode", request.getFactoryCode());
+        }
+        if(!isNullorEmpty(request.getCaProject())) {
+            query.setParameter("caProject", request.getCaProject());
+        }
+        if(!isNullorEmpty(request.getCaPriority())) {
+            query.setParameter("caPriority", request.getCaPriority());
+        }
+        if(!isNullorEmpty(request.getCaProgramcode())) {
+            query.setParameter("caProgramcode", request.getCaProgramcode());
+        }
+        if(!isNullorEmpty(request.getCustomerNumber())) {
+            query.setParameter("customerNumber", request.getCustomerNumber());
+        }
+        if(!isNullorEmpty(request.getWorkCenter())) {
+            query.setParameter("workCenter", request.getWorkCenter());
+        }
+        
+        List<CaListingCaTypeDTO> response = new ArrayList();
+        List<Object[]> results = query.list();
+        Map<String, Map<String, List<Correct>>> caTypeMap = new TreeMap<>();
+        if(results != null && !results.isEmpty()) {
+            for(Object[] result : results) {
+                Correct correct = new Correct();
+                correct.setCanumber((String)result[0]);
+                correct.setCaPn((String)result[1]);
+                correct.setCaQtyNc((BigDecimal)result[2]);
+                correct.setCaDateCreat((Date)result[3]);
+                correct.setCustomerDueDate((Date)result[4]);
+                correct.setCaExtension((Date)result[5]);
+                correct.setCaType((String)result[6]);
+                correct.setCaStatus((String)result[7]);
+                List<Correct> entries;
+                Map<String, List<Correct>> caStatusMap;
+                if((caStatusMap = caTypeMap.get(correct.getCaType())) == null) {
+                    caStatusMap = new TreeMap<>();
+                    entries = new ArrayList<>();
+                    entries.add(correct);
+                    caStatusMap.put(correct.getCaStatus(), entries);
+                    caTypeMap.put(correct.getCaType(), caStatusMap);
+                } else if ((entries = caStatusMap.get(correct.getCaStatus())) == null) {
+                    entries = new ArrayList<>();
+                    entries.add(correct);
+                    caStatusMap.put(correct.getCaStatus(), entries);
+                } else {
+                    entries.add(correct);
+                }
+            }
+        }
+        
+        for(Map.Entry<String, Map<String, List<Correct>>> caTypeEntry : caTypeMap.entrySet()) {
+            String caType = caTypeEntry.getKey();
+            List<CaListingCaStatusDTO> caStatusList = new ArrayList();
+            for(Map.Entry<String, List<Correct>> caStatusEntry : caTypeEntry.getValue().entrySet()) {
+                String caStatus = caStatusEntry.getKey();
+                CaListingCaStatusDTO caStatusDTO = new CaListingCaStatusDTO();
+                caStatusDTO.setCaStatus(caStatus);
+                caStatusDTO.setCaList(caStatusEntry.getValue());
+                caStatusList.add(caStatusDTO);
+            }
+            CaListingCaTypeDTO caTypeDTO = new CaListingCaTypeDTO();
+            caTypeDTO.setCaType(caType);
+            caTypeDTO.setCaStatusList(caStatusList);
+            response.add(caTypeDTO);
+        }
+        
+        return response;
     }
 }

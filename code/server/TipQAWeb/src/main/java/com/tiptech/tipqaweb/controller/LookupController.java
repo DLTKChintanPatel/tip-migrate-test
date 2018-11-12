@@ -1,4 +1,4 @@
-// LINT_TAG 1E2B9FE3A5DD088B73701E21CCED42A92079402130F604BC17306AEDAB305B37
+// LINT_TAG 822DD52A62D11334E08760211CB9FD331214B0180A469E72CFA704527399AE0A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -743,7 +743,8 @@ public class LookupController {
         }
         return response;
     }
-    
+
+    @RequestMapping(value = "/find/getAmCommonCriteriaList", method = RequestMethod.PUT)
     public FindFormAmCommonCriteriaResponseDTO getAmCommonCriteriaList(@RequestBody FindFormCommonCriteriaRequestDTO req) {
         FindFormAmCommonCriteriaResponseDTO response = null;
         try {

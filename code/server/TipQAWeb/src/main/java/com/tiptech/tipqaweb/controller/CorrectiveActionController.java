@@ -1,4 +1,4 @@
-// LINT_TAG 1DEC4A0E704D84F1553DDE97F877828C6924BE507CE435D31942D9D553836956
+// LINT_TAG B628AF6A91236D2C29D48BCD4B420AA0CB8ADF13813E65D1EE85A8702844467E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,12 +9,16 @@ package com.tiptech.tipqaweb.controller;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.CAApprovalCommentsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CAApprovalCommentsResponseDTO;
+import com.tiptech.tipqadatamodel.dto.CaAgingReportRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaCreateOrUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaCreateOrUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CaFactoryCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaFactoryCodeResponseDTO;
+import com.tiptech.tipqadatamodel.dto.CaLateLetterRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaLinkedDocumentInsertRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaLinkedDocumentInsertResponseDTO;
+import com.tiptech.tipqadatamodel.dto.CaListingReportRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CaParetoRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaTypesRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaTypesResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CorrectiveActionVerifyRequestDTO;
@@ -59,11 +63,13 @@ import com.tiptech.tipqaservices.dto.CaLetterListResponseDTO;
 import com.tiptech.tipqaservices.dto.CaLetterRequestDTO;
 import com.tiptech.tipqaservices.dto.CaLetterUpdateSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.CaLetterUpdateSaveResponseDTO;
+import com.tiptech.tipqaservices.dto.CaProcessCodeListRequestDTO;
 import com.tiptech.tipqaservices.dto.CaProcessReportListResponseDTO;
 import com.tiptech.tipqaservices.dto.CaProcessReportRequestDTO;
 import com.tiptech.tipqaservices.dto.CaProcessReportUpdateSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.CaProcessReportUpdateSaveResponseDTO;
 import com.tiptech.tipqaservices.dto.CaRequestDTO;
+import com.tiptech.tipqaservices.dto.ProcessCodeListResponseDTO;
 import com.tiptech.tipqaservices.dto.ReassignCaRequestDTO;
 import com.tiptech.tipqaservices.dto.ReassignCaResponseDTO;
 import com.tiptech.tipqaservices.dto.RecordLockingRequestDTO;
@@ -828,6 +834,142 @@ public class CorrectiveActionController {
             response = new BaseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "ca/getCaProcessCodeList", method = RequestMethod.PUT)
+    public @ResponseBody ProcessCodeListResponseDTO getCaProcessCodeList(@RequestBody CaProcessCodeListRequestDTO aRequest) {
+        ProcessCodeListResponseDTO response = null;
+        try {
+            if (aRequest != null && aRequest.validate()) {
+                response = correctiveActionService.getCaProcessCodeList(aRequest);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new ProcessCodeListResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/ca/pareto", consumes = APPLICATION_FORM_URLENCODED_VALUE, method = RequestMethod.POST)
+    public ResponseEntity<byte[]> downloadParetoReport(@ModelAttribute CaParetoRequestDTO req) {
+        ResponseEntity<byte[]> response = null;
+        try {
+            if (req != null && req.validate()) {
+
+                ReportResponseDTO attachment = correctiveActionReportService.generateParetoReport(req);
+
+                byte[] contents = attachment.getAttachment();
+
+                HttpHeaders headers = new HttpHeaders();
+                headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
+                String filename = attachment.getFilename();
+                headers.setContentDispositionFormData("attachment", filename);
+                headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
+                response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+            }
+
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            HttpHeaders headers = new HttpHeaders();
+            headers.setContentDispositionFormData("", "");
+            byte[] contents = new byte[0];
+            response = new ResponseEntity<>(contents, headers, HttpStatus.INTERNAL_SERVER_ERROR);
+            //response.setMessage("Service failed due to unexpected exception.");
+
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/ca/lateLetter", consumes = APPLICATION_FORM_URLENCODED_VALUE, method = RequestMethod.POST)
+    public ResponseEntity<byte[]> downloadLateLetterReport(@ModelAttribute CaLateLetterRequestDTO req) {
+        ResponseEntity<byte[]> response = null;
+        try {
+            if (req != null && req.validate()) {
+
+                ReportResponseDTO attachment = correctiveActionReportService.generateLateLetterReport(req);
+
+                byte[] contents = attachment.getAttachment();
+
+                HttpHeaders headers = new HttpHeaders();
+                headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
+                String filename = attachment.getFilename();
+                headers.setContentDispositionFormData("attachment", filename);
+                headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
+                response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+            }
+
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            HttpHeaders headers = new HttpHeaders();
+            headers.setContentDispositionFormData("", "");
+            byte[] contents = new byte[0];
+            response = new ResponseEntity<>(contents, headers, HttpStatus.INTERNAL_SERVER_ERROR);
+            //response.setMessage("Service failed due to unexpected exception.");
+
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/ca/agingReport", consumes = APPLICATION_FORM_URLENCODED_VALUE, method = RequestMethod.POST)
+    public ResponseEntity<byte[]> downloadAgingReport(@ModelAttribute CaAgingReportRequestDTO req) {
+        ResponseEntity<byte[]> response = null;
+        try {
+            if (req != null && req.validate()) {
+
+                ReportResponseDTO attachment = correctiveActionReportService.generateAgingReport(req);
+
+                byte[] contents = attachment.getAttachment();
+
+                HttpHeaders headers = new HttpHeaders();
+                headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
+                String filename = attachment.getFilename();
+                headers.setContentDispositionFormData("attachment", filename);
+                headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
+                response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+            }
+
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            HttpHeaders headers = new HttpHeaders();
+            headers.setContentDispositionFormData("", "");
+            byte[] contents = new byte[0];
+            response = new ResponseEntity<>(contents, headers, HttpStatus.INTERNAL_SERVER_ERROR);
+            //response.setMessage("Service failed due to unexpected exception.");
+
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/ca/listingReport", consumes = APPLICATION_FORM_URLENCODED_VALUE, method = RequestMethod.POST)
+    public ResponseEntity<byte[]> downloadListingReport(@ModelAttribute CaListingReportRequestDTO req) {
+        ResponseEntity<byte[]> response = null;
+        try {
+            if (req != null && req.validate()) {
+
+                ReportResponseDTO attachment = correctiveActionReportService.generateListingReport(req);
+
+                byte[] contents = attachment.getAttachment();
+
+                HttpHeaders headers = new HttpHeaders();
+                headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
+                String filename = attachment.getFilename();
+                headers.setContentDispositionFormData("attachment", filename);
+                headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
+                response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+            }
+
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            HttpHeaders headers = new HttpHeaders();
+            headers.setContentDispositionFormData("", "");
+            byte[] contents = new byte[0];
+            response = new ResponseEntity<>(contents, headers, HttpStatus.INTERNAL_SERVER_ERROR);
+            //response.setMessage("Service failed due to unexpected exception.");
+
         }
         return response;
     }

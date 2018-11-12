@@ -224,7 +224,7 @@ public class ExportLicenseDAO extends BaseDAO {
                 }
             }
             
-            if (!StringHelper.isNullorEmpty(exportType)) {//P, T, I
+            if (!StringHelper.isNullorEmpty(exportType) && !exportType.equals("A")) {//P, T, I
                 predicates.add(builder.equal(root.get("exportType"), exportType));
             }
             
@@ -242,12 +242,19 @@ public class ExportLicenseDAO extends BaseDAO {
             if (businessUnitList != null && !businessUnitList.isEmpty()) {
                 predicates.add(builder.in(root.get("businessUnit")).value(businessUnitList));
             }
-            if(exportDatePreparedFrom != null && exportDatePreparedTo != null) {
+            if(exportDatePreparedFrom != null) {
                 predicates.add(builder.greaterThanOrEqualTo(root.<Date>get("exportDatePrepared"), exportDatePreparedFrom));
+            }
+            
+            if(exportDatePreparedTo != null){
                 predicates.add(builder.lessThanOrEqualTo(root.<Date>get("exportDatePrepared"), exportDatePreparedTo));
             }
-            if(exportDateValidFrom != null && exportDateValidTo != null) {
+            
+            if(exportDateValidFrom != null) {
                 predicates.add(builder.greaterThanOrEqualTo(root.<Date>get("exportDateValid"), exportDateValidFrom));
+                
+            }
+            if(exportDateValidTo != null){
                 predicates.add(builder.lessThanOrEqualTo(root.<Date>get("exportDateValid"), exportDateValidTo));
             }
             /** Build Predicate List Ends */

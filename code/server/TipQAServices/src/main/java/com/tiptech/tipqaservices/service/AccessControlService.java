@@ -1,4 +1,4 @@
-// LINT_TAG 4F827D81C30E292DDD94569394455C1589ED63654EC1C5315BD3F8F08F32DFAF
+// LINT_TAG 8B9A23AEE22CA37729906FDDC2EEF0DAF4B6F21149483BBBCAD165BFF7EA3814
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -44,7 +44,6 @@ import com.tiptech.tipqaservices.dto.LoginIdProjectAccessAllBusinessUnitsRespons
 import com.tiptech.tipqaservices.dto.LoginIdProjectAccessHistoryResponseDTO;
 import com.tiptech.tipqaservices.dto.LoginIdProjectAccessResponseDTO;
 import com.tiptech.tipqaservices.dto.LoginIdProjectAccessSaveRequestDTO;
-import com.tiptech.tipqaservices.dto.LoginIdProjectAllowOrDenyRequestDTO;
 import com.tiptech.tipqaservices.dto.LoginIdSecurityGroupListRequestDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.StringHelper;
@@ -579,12 +578,13 @@ public class AccessControlService {
         accessControlDAO.saveLoginIdProjectAccess(loginId, businessUnit, project, whoModified);
     }
 
-    public void allowOrDenyProjects(LoginIdProjectAllowOrDenyRequestDTO request) throws Exception {
-        List<String> projects = request.getProjects();
-        String allowOrDeny = request.getAllowOrDeny();
-
-        accessControlDAO.allowOrDenyProjects(projects, allowOrDeny);
-    }
+//    public void allowOrDenyProjects(LoginIdProjectAllowOrDenyRequestDTO request) throws Exception {
+//        List<String> projects = request.getProjects();
+//        String allowOrDeny = request.getAllowOrDeny();
+//        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+//
+//        accessControlDAO.allowOrDenyProjects(projects, allowOrDeny, businessUnitList);
+//    }
     
     public AllBusinessUnitResponseDTO getAllBusinessUnits(LoginIdRequestDTO request) {
         AllBusinessUnitResponseDTO response = new AllBusinessUnitResponseDTO();

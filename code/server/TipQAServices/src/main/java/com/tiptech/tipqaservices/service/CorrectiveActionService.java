@@ -1,4 +1,4 @@
-// LINT_TAG 77986058441F275C2D158BF0C0231A53CE3110103B02BF99794CE62925FDDA54
+// LINT_TAG AB25DBCCE32E678E984702B5BF87179F0482734260D7C2B82D7E9A8B51BFF8EB
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -111,7 +111,9 @@ import com.tiptech.tipqaservices.dto.CreateLinkedCAFromAMRequestDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.QuerySpecificDTO;
 import com.tiptech.tipqaservices.dto.CaActionHistoryListResponseDTO;
+import com.tiptech.tipqaservices.dto.CaProcessCodeListRequestDTO;
 import com.tiptech.tipqaservices.dto.CaRequestDTO;
+import com.tiptech.tipqaservices.dto.ProcessCodeListResponseDTO;
 import com.tiptech.tipqaservices.dto.ReassignCaRequestDTO;
 import com.tiptech.tipqaservices.dto.ReassignCaResponseDTO;
 import com.tiptech.tipqaservices.dto.RecordLockingResponseDTO;
@@ -2233,6 +2235,14 @@ public class CorrectiveActionService {
         CaActionHistoryListResponseDTO response = new CaActionHistoryListResponseDTO();
         List<CaAging> caActionHistoryList = correctiveActionDAO.getCaActionHistoryList(request.getCasn(), request.getBusinessUnit());
         response.setCaActionHistoryList(caActionHistoryList);
+        return response;
+    }
+    
+    public ProcessCodeListResponseDTO getCaProcessCodeList(CaProcessCodeListRequestDTO request) {
+        ProcessCodeListResponseDTO response = new ProcessCodeListResponseDTO();
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        List<GProcessCodes> processCodes = gProcessCodesDAO.getCaProcessCodes(businessUnitList, request.getCaType(), request.getUseCaToProcess());
+        response.setProcessCodeList(processCodes);
         return response;
     }
 }

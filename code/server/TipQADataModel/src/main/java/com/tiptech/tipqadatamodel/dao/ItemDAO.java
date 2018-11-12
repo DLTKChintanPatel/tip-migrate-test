@@ -1,4 +1,4 @@
-// LINT_TAG A08310F0FF5EF5B36D7EF8149EFC9349EEB4701839DA7BEAFBF533436E599BD9
+// LINT_TAG D3242616741554A54BA33457141033D6132B53DF9A644414A79AFD431738F3A2
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAltItem;
@@ -43,6 +43,7 @@ import org.hibernate.criterion.Projection;
 import org.hibernate.criterion.Projections;
 import org.hibernate.criterion.Restrictions;
 import org.hibernate.criterion.Subqueries;
+import org.hibernate.query.NativeQuery;
 import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -246,15 +247,11 @@ public class ItemDAO extends BaseDAO {
         sb.append(" SN_LOWER_LEVEL.CUSTOMER_REPORTABLE, SN_LOWER_LEVEL.LL_PART_PLANNER, SN_LOWER_LEVEL.PHANTOM_NEXT_ASSEMBLY, ");
         sb.append(" SN_LOWER_LEVEL.ECP_NUMBER, SN_LOWER_LEVEL.SN_LOWER_LEVEL_PK, G_ITEM_MASTER.PART_DESC, SN_LOWER_LEVEL.TOTAL_QUANTITY, ");
         sb.append(" G_ITEM_MASTER.PART_CRITICALITY_CODE, G_ITEM_MASTER.EXTERNALLY_MANAGED, ");
-        sb.append(" SN_TRANS_CURR.LAST_OPERATION, SN_TRANS_CURR.STEP_ORDER, SN_TRANS_CURR.STEP_ORDER_SUB  ");
+        sb.append(" SN_LOWER_LEVEL.STEP_ORDER ");
         sb.append(" FROM SN_LOWER_LEVEL  ");
         sb.append(" LEFT JOIN G_ITEM_MASTER ");
         sb.append("        ON (SN_LOWER_LEVEL.LL_PART_NUMBER = G_ITEM_MASTER.PART_NUMBER)  ");
         sb.append("        AND (G_ITEM_MASTER.BUSINESS_UNIT IN (:BUSINESS_UNIT_LIST))   ");
-        sb.append(" LEFT JOIN SN_TRANS_CURR ");
-        sb.append("        ON (SN_TRANS_CURR.PART_NUMBER = SN_LOWER_LEVEL.LL_PART_NUMBER) " );
-        sb.append("        AND (SN_TRANS_CURR.SERIALNUM = SN_LOWER_LEVEL.LL_SERIAL_NUMBER) " );
-        sb.append("        AND (SN_TRANS_CURR.BUSINESS_UNIT = SN_LOWER_LEVEL.BUSINESS_UNIT) " );
         return sb;
     }
     
@@ -308,12 +305,15 @@ public class ItemDAO extends BaseDAO {
         return lowerLevelResponseDTO;
     }
          
-    public List<LowerLevelResponseDTO> getSnLowerLevel(String businessUnit, Long ulsn, BigDecimal ulRev, List<String> businessUnitList) {
+    public List<LowerLevelResponseDTO> getSnLowerLevel(String businessUnit, Long ulsn, BigDecimal ulRev, List<String> businessUnitList, Long stepOrder) {
         StringBuilder sb = getLowerLevelResponseSelect();
         
         sb.append(" WHERE SN_LOWER_LEVEL.LL_ULSN = :LL_ULSN  ");
         sb.append("   AND SN_LOWER_LEVEL.UL_REV = :UL_REV ");
         sb.append("   AND SN_LOWER_LEVEL.BUSINESS_UNIT = :BUSINESS_UNIT ");
+        if(stepOrder != null && !stepOrder.equals(0)) {
+            sb.append("   AND SN_LOWER_LEVEL.STEP_ORDER = :STEP_ORDER ");
+        }
         sb.append(" ORDER BY SN_LOWER_LEVEL.LL_ORDER DESC ");
 
         Session session = sessionFactory.getCurrentSession();
@@ -322,7 +322,9 @@ public class ItemDAO extends BaseDAO {
         query.setParameterList("BUSINESS_UNIT_LIST", businessUnitList);
         query.setParameter("LL_ULSN", ulsn);
         query.setParameter("UL_REV", ulRev);
-
+        if(stepOrder != null && !stepOrder.equals(0)) {
+            query.setParameter("STEP_ORDER", stepOrder);
+        }
         //Execute query and get lowerLevelResponseDTO:
         List<Object[]> queryResponseList = query.list();
         List<LowerLevelResponseDTO> lowerLevelResponseDTO = new ArrayList();
@@ -2314,6 +2316,26 @@ public class ItemDAO extends BaseDAO {
         }
 
         return snBomLowerList;
+    }
+    
+    public List<String> getPartFamilies(List<String> buList) {
+        List<String> result;
+        
+        StringBuilder sql = new StringBuilder(256);
+        sql.append("SELECT DISTINCT PART_FAMILY FROM G_ITEM_MASTER ");
+        sql.append("WHERE BUSINESS_UNIT IN ( :buList ) ");
+        
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameterList("buList", buList);
+        
+        result = query.list();
+        
+        if (result == null) {
+            result = new ArrayList<>();
+        }
+        
+        return result;
     }
      
 }

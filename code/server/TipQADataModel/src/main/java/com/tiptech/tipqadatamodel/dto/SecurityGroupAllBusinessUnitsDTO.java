@@ -1,7 +1,5 @@
-// LINT_TAG 8854F6215D73F2ABF11DB3FCACE0D490BAA20708EBF947155D31AC5CB6761D6
+// LINT_TAG 24DA9B55FBCC6F1497D5F06F6F3C6E3CEE56FAB5C8733AD1E7CD3C4FC60596D7
 package com.tiptech.tipqadatamodel.dto;
-
-import com.tiptech.tipqadatamodel.util.StringHelper;
 
 public class SecurityGroupAllBusinessUnitsDTO {
     private String businessUnit;
@@ -16,7 +14,7 @@ public class SecurityGroupAllBusinessUnitsDTO {
         this.businessUnit = ((String)element[0]);
         this.allowAccess = ((String)element[1]);
         this.securityGroup = ((String)element[2]);
-        this.securityDesc = (StringHelper.removeSymbolsAndReplaceSpaceWithUnderScore((String)element[3]));
+        this.securityDesc = ((String)element[3]);
     }
 
     public String getBusinessUnit() {

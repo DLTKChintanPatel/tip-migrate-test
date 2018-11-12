@@ -1,4 +1,4 @@
-// LINT_TAG B0A5F0FC4848699F450794B70E0653A05F2EE7963AC9C1281B8ED218F2932E99
+// LINT_TAG AE47738887A4284978FC1AC4AC5945134F1442815645BDF65E87000D7E303F16
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -22,10 +22,21 @@ import com.tiptech.tipqadatamodel.domain.CalineCls;
 import com.tiptech.tipqadatamodel.domain.CalineD;
 import com.tiptech.tipqadatamodel.domain.Correct;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.CaAgingGroupDTO;
+import com.tiptech.tipqadatamodel.dto.CaAgingReportRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CaLateLetterRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaLetterDTO;
+import com.tiptech.tipqadatamodel.dto.CaListingCaTypeDTO;
+import com.tiptech.tipqadatamodel.dto.CaListingReportRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CaParetoCountDTO;
+import com.tiptech.tipqadatamodel.dto.CaParetoDTO;
+import com.tiptech.tipqadatamodel.dto.CaParetoListDTO;
+import com.tiptech.tipqadatamodel.dto.CaParetoRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaProcessReportDTO;
 import com.tiptech.tipqadatamodel.dto.CaProcessReportFullDTO;
 import com.tiptech.tipqadatamodel.dto.LabelValuePairDTO;
+import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.CaBaseDTO;
 import com.tiptech.tipqaservices.dto.CaLetterListResponseDTO;
 import com.tiptech.tipqaservices.dto.CaLetterRequestDTO;
@@ -44,7 +55,10 @@ import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
 import java.sql.SQLException;
+import java.text.DateFormat;
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -61,7 +75,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
 
-
 @Service(value = "CorrectiveActionReportService")
 @Scope("singleton")
 public class CorrectiveActionReportService {
@@ -73,16 +86,22 @@ public class CorrectiveActionReportService {
     private UserInfo userInfo;
     
     @Autowired
-    private CorrectiveActionDAO correctiveActionDAO;
-    
-    @Autowired
     private ReportService reportService;
     
     @Autowired
-    private CalineDDAO calineDDAO;
+    private MemoService memoService;
     
     @Autowired
-    private MemoService memoService;
+    private CorrectiveActionDAO correctiveActionDAO;
+    
+    @Autowired
+    DateUtils dateUtils;
+       
+    @Autowired
+    private BusinessUnitService businessUnitService;
+    
+    @Autowired
+    private CalineDDAO calineDDAO;
     
     @Autowired
     private CalineCaCoDAO calineCaCoDAO;
@@ -92,9 +111,7 @@ public class CorrectiveActionReportService {
     
     @Autowired
     private CaTaskPlanDAO caTaskPlanDAO;
-    
-    @Autowired
-    private BusinessUnitService businessUnitService;
+   
     
     public ReportResponseDTO generateCorrectiveActionReport(CaBaseDTO request) throws JRException, IOException, Exception {
         ReportResponseDTO response = new ReportResponseDTO();
@@ -476,14 +493,14 @@ public class CorrectiveActionReportService {
         CaLetter newCaLetterRecord = new CaLetter();
         if(request.isIsNew()) {
             if(!isNull(caLetterRecord)) {
-                response.setMessage("DUPLICATE_CA_LETTER");
+                response.setMessage("DUPLICATE_CA_PROCESS_REPORT");
                 return response;
             }
         } else if (!isNull(caLetterRecord)) {
             String[] excluded = {"introText", "introTextUpdated", "closeText", "closeTextUpdated"};
             BeanUtils.copyProperties(caLetterRecord, newCaLetterRecord, excluded);
         } else {
-            response.setMessage("CA_LETTER_NOT_FOUND");
+            response.setMessage("CA_PROCESS_REPORT_NOT_FOUND");
             return response;
         }
         String[] excluded = {"caLetterPk", "businessUnit", "introText", "introTextUpdated", "closeText", "closeTextUpdated"};
@@ -511,9 +528,422 @@ public class CorrectiveActionReportService {
         if (!isNull(caLetterRecord)) {
             correctiveActionDAO.deleteCaLetterRecord(caLetterRecord.getConfigName(), caLetterRecord.getBusinessUnit());
         } else {
-            response.setMessage("CA_LETTER_NOT_FOUND");
+            response.setMessage("CA_PROCESS_REPORT_NOT_FOUND");
         }
 
+        return response;
+    }
+    
+    public ReportResponseDTO generateParetoReport(CaParetoRequestDTO request) throws JRException, IOException, Exception {
+        ReportResponseDTO response = new ReportResponseDTO();
+        String webAppContextPath = context.getRealPath("");
+        //if(request.getParetoOption().equals("N")){
+           String compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"caPareto" + File.separator + "caPareto.jasper";
+           response = this.fillParetoCaCount(compiledReportFilePath, request); 
+        //} else {
+        //    String compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"caPareto" + File.separator + "caParetoCount.jasper";
+        //    response = this.fillParetoCount(compiledReportFilePath, request);
+        //}
+        
+        return response;
+    }
+    
+    public ReportResponseDTO fillParetoCount(String compiledReportFilePath, CaParetoRequestDTO request) throws IOException, JRException, IllegalArgumentException, IllegalAccessException, SQLException {
+        //get map of joins and column headers
+        Map<String,String> groupMap = setCaParetoGroupBy(request.getGroupBy());
+        //set date
+        DateFormat df = new SimpleDateFormat("MM/dd/yyyy");
+        String dateTo = df.format(request.getDateCreatedTo());
+        String dateFrom = df.format(request.getDateCreatedFrom());
+        String dateRange = dateFrom + " TO " + dateTo;
+        request.setDateFrom(dateFrom);
+        request.setDateTo(dateTo);
+        
+        //get count list
+        List<CaParetoCountDTO> caParetoData = new ArrayList<>();
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+                                                         
+        caParetoData = correctiveActionDAO.caParetoCountList(request, groupMap.get("groupTable"), groupMap.get("groupDesc"), groupMap.get("joinCa") , groupMap.get("joinGroup"), businessUnits);
+        
+        JRBeanCollectionDataSource caParetoGroupDataSource = new JRBeanCollectionDataSource(caParetoData);
+        Map parameters = new HashMap();
+        parameters.put("reportHeader", "NC Pareto");
+        parameters.put("dateRange", dateRange);
+        parameters.put("groupByName", groupMap.get("columnHeader2"));
+        
+        //setheader names depending on quantity type
+        if(request.getParetoOption().equals("Q")){
+            parameters.put("columnHeader1", "Quantity Nonconforming");
+        }
+        if(request.getParetoOption().equals("D")){
+            parameters.put("columnHeader1", "Defect Quantity");
+        }
+        if(request.getParetoOption().equals("C")){
+            parameters.put("columnHeader1", "Cost of Quantity");
+        }
+        parameters.put("columnHeader2", groupMap.get("columnHeader2"));
+        parameters.put("columnHeader3", groupMap.get("columnHeader3"));
+        
+        long start = System.currentTimeMillis();
+        
+        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, caParetoGroupDataSource);
+        System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
+        ReportResponseDTO response = new ReportResponseDTO();
+        reportService.exportToPdf(jasperPrint, response, "NC Pareto.pdf");
+        return response;
+    }
+    
+    public ReportResponseDTO fillParetoCaCount(String compiledReportFilePath, CaParetoRequestDTO request) throws IOException, JRException, IllegalArgumentException, IllegalAccessException, SQLException {        
+        //get map of joins and column headers
+        Map<String,String> groupMap = setCaParetoGroupBy(request.getGroupBy());
+        //set date
+        DateFormat df = new SimpleDateFormat("MM/dd/yyyy");
+        String dateTo = df.format(request.getDateCreatedTo());
+        String dateFrom = df.format(request.getDateCreatedFrom());
+        String dateRange = dateFrom + " TO " + dateTo;
+        request.setDateFrom(dateFrom);
+        request.setDateTo(dateTo);
+        
+        //NC Pareto Data      
+        List<CaParetoDTO> caParetoData = new ArrayList<>();
+
+        fillCaPareto(caParetoData, request, groupMap);
+        JRBeanCollectionDataSource caParetoGroupDataSource = new JRBeanCollectionDataSource(caParetoData);
+ 
+        Map parameters = new HashMap();
+        parameters.put("reportHeader", "CA Pareto");
+        parameters.put("dateRange", dateRange);
+        parameters.put("groupByName", groupMap.get("columnHeader2"));
+        parameters.put("columnHeader1", "Corrective Action Count");
+        parameters.put("columnHeader2", groupMap.get("columnHeader2"));
+        parameters.put("columnHeader3", groupMap.get("columnHeader3"));
+        parameters.put("caParetoGroupDataSource", caParetoGroupDataSource);
+               
+        long start = System.currentTimeMillis();
+
+        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, new JREmptyDataSource());
+        System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
+        ReportResponseDTO response = new ReportResponseDTO();
+        reportService.exportToPdf(jasperPrint, response, "CA Pareto.pdf");
+        
+        return response;
+    }
+
+    private void fillCaPareto(List<CaParetoDTO> caParetoGroupDataSource, CaParetoRequestDTO req, Map<String,String> groupMap) {        
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        List<CaParetoDTO> groupedList = correctiveActionDAO.caParetoGroupList(req, groupMap.get("groupTable"), groupMap.get("groupDesc"), groupMap.get("joinCa") , groupMap.get("joinGroup"), businessUnits);
+        for(CaParetoDTO listItem : groupedList){
+            if(req.getReportOption().equals("D")){
+                listItem.setCaParetoList(caParetoCorrectList(req, listItem.getHeaderValue2(), groupMap.get("groupTable"), groupMap.get("groupDesc"), groupMap.get("joinCa") , groupMap.get("joinGroup")));
+            }
+            caParetoGroupDataSource.add(listItem);
+        }  
+    }
+    
+    private List<CaParetoListDTO> caParetoCorrectList(CaParetoRequestDTO req, String group, String groupTable, String groupDesc, String joinCa, String joinGroup ){
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        List<CaParetoListDTO> response = correctiveActionDAO.caParetoCorrectList(req, group, groupTable, groupDesc, joinCa, joinGroup, businessUnits);
+        for(CaParetoListDTO caList : response){
+            caList.setCaLine(caParetoCaLineList(req, caList.getCasn()));
+        }
+        return response;
+    }
+    
+    private List<CalineD> caParetoCaLineList(CaParetoRequestDTO req, long casn){
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        List<CalineD> response = correctiveActionDAO.caParetoLineDList(casn, businessUnits);
+        return response;
+    }
+    
+    private Map<String,String> setCaParetoGroupBy(String groupBy){
+        Map<String,String> map = new HashMap<>();
+        switch(groupBy){
+            case "partNumber":
+                map.put("joinCa", "ca.CA_PN");//ca column that is being used for join
+                map.put("groupTable", "G_ITEM_MASTER");//Table that is being joined to
+                map.put("joinGroup", "PART_NUMBER");//column used to join to ca table
+                map.put("groupDesc", "PART_DESC");//description from the joined group
+                map.put("columnHeader2", "Part Number");//actual Group by
+                map.put("columnHeader3", "Description");
+                break;
+            case "supplier":
+                map.put("joinCa", "ca.CA_SUPPLIER");
+                map.put("groupTable", "G_VENDOR");
+                map.put("joinGroup", "V_NUMBER");
+                map.put("groupDesc", "V_NAME");
+                map.put("columnHeader2", "Supplier");
+                map.put("columnHeader3", "Description");
+                break;
+            case "customer":
+                map.put("joinCa", "ca.CUSTOMER_NUMBER");
+                map.put("groupTable", "G_CUSTOMER");
+                map.put("joinGroup", "CUSTOMER_NUMBER");
+                map.put("groupDesc", "CUSTOMER_NAME");
+                map.put("columnHeader2", "Customer Number");
+                map.put("columnHeader3", "Customer Name");
+                break;
+            case "causeCode":
+                map.put("joinCa", "lncaco.CAUSE_CODE");
+                map.put("groupTable", "G_CAUSE_CODES");
+                map.put("joinGroup", "CAUSE_CODE");
+                map.put("groupDesc", "CAUSE_LONG_DESC");
+                map.put("columnHeader2", "Cause Code");
+                map.put("columnHeader3", "Description");
+                break;
+            case "caCode": 
+                map.put("joinCa", "lncaco.CORRECT_CODE");
+                map.put("groupTable", "G_CA_CODE");
+                map.put("joinGroup", "CORRECT_CODE");
+                map.put("groupDesc", "CORRECT_LONG_DESC");
+                map.put("columnHeader2", "Corrective Action Code");
+                map.put("columnHeader3", "Description");
+                break;
+            case "categoryCode": 
+                map.put("joinCa", "lnd.CA_CATEGORY_CODE");
+                map.put("groupTable", "CA_CATEGORY");
+                map.put("joinGroup", "CA_CATEGORY");
+                map.put("groupDesc", "CA_CATEGORY_DESC");
+                map.put("columnHeader2", "CA Category Code");
+                map.put("columnHeader3", "Description");
+                break;
+            case "caType":
+                map.put("joinCa", "ca.CA_TYPE");
+                map.put("groupTable", "CA_TYPE");
+                map.put("joinGroup", "TYPE");
+                map.put("groupDesc", "TYPE_DESC");
+                map.put("columnHeader2", "CA Type");
+                map.put("columnHeader3", "Description");
+                break;
+            case "factoryCode":
+                map.put("joinCa", "ca.FACTORY_CODE");
+                map.put("groupTable", "G_FACTORY_CODE");
+                map.put("joinGroup", "FACTORY_CODE");
+                map.put("groupDesc", "FACTORY_DESC");
+                map.put("columnHeader2", "Factory Code");
+                map.put("columnHeader3", "Description");
+                break;
+            case "project":
+                map.put("joinCa", "ca.CA_PROJECT");
+                map.put("groupTable", "G_CONTRACT");
+                map.put("joinGroup", "PROJECT");
+                map.put("groupDesc", "PROJECT_DESC");
+                map.put("columnHeader2", "Project");
+                map.put("columnHeader3", null);
+                break;
+            case "contract":
+                map.put("joinCa", "ca.CA_CONTRACT");
+                map.put("groupTable", "G_CONTRACT");
+                map.put("joinGroup", "CONTRACT");
+                map.put("groupDesc", "PROJECT_DESC");
+                map.put("columnHeader2", "Contract");
+                map.put("columnHeader3", null);
+                break;
+            case "workCenter":
+                map.put("joinCa", "ca.WORK_CENTER");
+                map.put("groupTable", "G_WORK_CENTER");
+                map.put("joinGroup", "WORK_CENTER");
+                map.put("groupDesc", "WC_DESC");
+                map.put("columnHeader2", "Work Center");
+                map.put("columnHeader3", "Description");
+                break;
+            case "locationCode":
+                map.put("joinCa", "ca.CA_LOCATION");
+                map.put("groupTable", "G_LOCATION_CODES");
+                map.put("joinGroup", "LOCATE_CODE");
+                map.put("groupDesc", "LOCATE_CODE_DESC");
+                map.put("columnHeader2", "Location Code");
+                map.put("columnHeader3", "Description");
+                break;                
+            default:
+                break;
+        }
+        
+        return map;
+    }
+    
+    public ReportResponseDTO generateLateLetterReport(CaLateLetterRequestDTO request) throws JRException, IOException, Exception {
+        ReportResponseDTO response = new ReportResponseDTO();
+        String webAppContextPath = context.getRealPath("");
+        String compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"caLateLetter" + File.separator + "caLateLetter.jasper";
+        response = this.fillLateLetter(compiledReportFilePath, request);
+        return response;
+    }
+    
+    public ReportResponseDTO fillLateLetter(String compiledReportFilePath, CaLateLetterRequestDTO request) throws IOException, JRException, IllegalArgumentException, IllegalAccessException, SQLException {
+        List<String> businessUnits = new ArrayList<>();
+        businessUnits.add(request.getBusinessUnit());
+        CaLetterDTO caLetter = correctiveActionDAO.getCaLetter(request.isActionLetter() ? "LTACTION" : "LTRESPONSE", businessUnits);
+        
+        if(caLetter == null) {
+            ReportResponseDTO response = new ReportResponseDTO();
+            response.setMessage("UNSET_CA_LETTER");
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            return response;
+        }
+        
+        businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        
+        List<Correct> correctData = correctiveActionDAO.getCaLateLetter(request, businessUnits);
+        JRBeanCollectionDataSource caLateLetterDataSource = new JRBeanCollectionDataSource(correctData);
+ 
+        Map parameters = new HashMap();
+        
+        SimpleDateFormat simpleDateFormat = new SimpleDateFormat("M/d/yyyy");
+        
+        parameters.put("date", simpleDateFormat.format(new Date()));
+        parameters.put("addressLine1", caLetter.getAddressLine1());
+        parameters.put("addressLine2", caLetter.getAddressLine2());
+        parameters.put("addressLine3", caLetter.getAddressLine3());
+        parameters.put("attention", caLetter.getAttention());
+        parameters.put("subjectLine", caLetter.getSubjectLine());
+        parameters.put("salutation", caLetter.getSalutation());
+        parameters.put("intro", (memoService.getMemoText(new MemoRequestDTO("CA", "A", isNull(caLetter.getIntroMtsn())? 0 : caLetter.getIntroMtsn()), caLetter.getBusinessUnit()).getText()));
+        parameters.put("columnHeader1", "CA Number");
+        parameters.put("columnHeader2", "CA Summary");
+        parameters.put("columnHeader3", "Date Created");
+        parameters.put("columnHeader4", "Due Date");
+        parameters.put("columnHeader4", "NC Number");
+	parameters.put("close", (memoService.getMemoText(new MemoRequestDTO("CA", "A", isNull(caLetter.getCloseMtsn())? 0 : caLetter.getCloseMtsn()), caLetter.getBusinessUnit()).getText()));
+        parameters.put("compClose", caLetter.getCompClose());
+	parameters.put("author", caLetter.getAuthor());
+	parameters.put("authTitle", caLetter.getAuthTitle());
+        parameters.put("caLateLetterDataSource", caLateLetterDataSource);
+               
+        long start = System.currentTimeMillis();
+
+        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, new JREmptyDataSource());
+        System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
+        ReportResponseDTO response = new ReportResponseDTO();
+        reportService.exportToPdf(jasperPrint, response, "CA Late Letter.pdf");
+        
+        return response;
+    }
+    
+    public ReportResponseDTO generateAgingReport(CaAgingReportRequestDTO request) throws JRException, IOException, Exception {
+        ReportResponseDTO response = new ReportResponseDTO();
+        String webAppContextPath = context.getRealPath("");
+        String compiledReportFilePath;
+        if(!"beforeStat".equals(request.getGroupBy())) {
+            compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"caLateLetter" + File.separator + "caAgingNoGroupHeader.jasper";
+        } else {
+            compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"caLateLetter" + File.separator + "caAging.jasper";
+        }            
+        response = this.fillAging(compiledReportFilePath, request);
+        return response;
+    }
+    
+    public ReportResponseDTO fillAging(String compiledReportFilePath, CaAgingReportRequestDTO request) throws IOException, JRException, IllegalArgumentException, IllegalAccessException, SQLException {
+        List<String> businessUnits = new ArrayList<>();
+        businessUnits.add(request.getBusinessUnit());
+        
+        Map<String, String> groupByMap = getCaAgingGroupBy(request.getGroupBy());
+
+        businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        
+        List<CaAgingGroupDTO> agingGroupData = correctiveActionDAO.getCaAging(request, businessUnits, groupByMap);
+        JRBeanCollectionDataSource caAgingGroupDataSource = new JRBeanCollectionDataSource(agingGroupData);
+ 
+        Map parameters = new HashMap();
+
+        SimpleDateFormat simpleDateFormat = new SimpleDateFormat("M/d/yyyy");
+        
+        parameters.put("date", new Date().toString());
+        parameters.put("dateRange", simpleDateFormat.format(request.getDateOfActionFrom()) + " to "
+                + simpleDateFormat.format(request.getDateOfActionTo()));
+        parameters.put("groupByName", groupByMap.get("groupHeader"));
+        parameters.put("reportHeader", "CA Aging");
+        parameters.put("caAgingGroupDataSource", caAgingGroupDataSource);
+               
+        long start = System.currentTimeMillis();
+
+        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, new JREmptyDataSource());
+        System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
+        ReportResponseDTO response = new ReportResponseDTO();
+        reportService.exportToPdf(jasperPrint, response, "CA Late Letter.pdf");
+        
+        return response;
+    }
+    
+    private Map<String,String> getCaAgingGroupBy(String groupBy){
+        Map<String,String> map = new HashMap<>();
+        switch(groupBy){
+            case "caDeptResp":
+                map.put("joinCa", "ca.CA_DEPT_RESP");
+                map.put("groupTable", "G_DEPARTMENTS");
+                map.put("joinGroup", "DEPT_NUMBER");
+                map.put("groupDesc", "DEPT_NAME");
+                map.put("groupHeader", "Department Number");
+                break;
+            case "factoryCode":
+                map.put("joinCa", "ca.FACTORY_CODE");
+                map.put("groupTable", "G_FACTORY_CODE");
+                map.put("joinGroup", "FACTORY_CODE");
+                map.put("groupDesc", "FACTORY_DESC");
+                map.put("groupHeader", "Factory Code");
+                break;
+            case "caType":
+                map.put("joinCa", "ca.CA_TYPE");
+                map.put("groupTable", null);
+                map.put("joinGroup", null);
+                map.put("groupDesc", null);
+                map.put("groupHeader", "CA Type");
+                break;
+            case "actionDate":
+                map.put("joinCa", "aging.ACTION_DATE");
+                map.put("groupTable", null);
+                map.put("joinGroup", null);
+                map.put("groupDesc", null);
+                map.put("groupHeader", "Department Number");
+                break;
+            case "beforeStat":
+                map.put("joinCa", "aging.BEFORE_STAT");
+                map.put("groupTable", null);
+                map.put("joinGroup", null);
+                map.put("groupDesc", null);
+                map.put("groupHeader", "Department Number");
+                break;
+            default:
+                break;
+        }
+        
+        return map;
+    }
+    
+    public ReportResponseDTO generateListingReport(CaListingReportRequestDTO request) throws JRException, IOException, Exception {
+        ReportResponseDTO response = new ReportResponseDTO();
+        String webAppContextPath = context.getRealPath("");
+        String compiledReportFilePath;
+        compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"caLateLetter" + File.separator + "caListing.jasper";         
+        response = this.fillListing(compiledReportFilePath, request);
+        return response;
+    }
+    
+    public ReportResponseDTO fillListing(String compiledReportFilePath, CaListingReportRequestDTO request) throws IOException, JRException, IllegalArgumentException, IllegalAccessException, SQLException {
+        List<String> businessUnits = new ArrayList<>();
+        businessUnits.add(request.getBusinessUnit());
+
+        businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        
+        List<CaListingCaTypeDTO> listingData = correctiveActionDAO.getCaListing(request, businessUnits);
+        JRBeanCollectionDataSource caListingGroupDataSource = new JRBeanCollectionDataSource(listingData);
+ 
+        Map parameters = new HashMap();
+
+        SimpleDateFormat simpleDateFormat = new SimpleDateFormat("M/d/yyyy");
+        
+        parameters.put("date", new Date().toString());
+        parameters.put("dateRange", simpleDateFormat.format(request.getCaDateCreatFrom()) + " to "
+                + simpleDateFormat.format(request.getCaDateCreatTo()));
+        parameters.put("reportHeader", "CA Listing");
+        parameters.put("caListingDataSource", caListingGroupDataSource);
+               
+        long start = System.currentTimeMillis();
+
+        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, new JREmptyDataSource());
+        System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
+        ReportResponseDTO response = new ReportResponseDTO();
+        reportService.exportToPdf(jasperPrint, response, "CA Late Letter.pdf");
+        
         return response;
     }
 }

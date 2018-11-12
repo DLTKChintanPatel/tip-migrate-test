@@ -1,4 +1,4 @@
-// LINT_TAG 2E71AC8AF1C999067ADBEE1D1414E1C7B206AD6BB9D1E0BDBACDF61C10F91027
+// LINT_TAG B08C19E210273D197FED01F6FDCB28DE95C5C9062C32739FC6C7B8380846AC13
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -187,19 +187,19 @@ public class SecurityGroupService {
     }
     
     private void createPwadminRecords(String securityGroup, String businessUnit) throws Exception {
-        CaPwadmin caPwadmin = null;
-        AcPwadmin acPwadmin = null;
-        ChPwadmin chPwadmin = null;
-        IpPwadmin ipPwadmin = null;
-        NcPwadmin ncPwadmin = null;
-        RiPwadmin riPwadmin = null;
-        SnPwadmin snPwadmin = null;
-        SpcPwadmin spcPwadmin = null;
-        SfePwadmin sfePwadmin = null;
-        SrPwadmin srPwadmin = null;
-        TmPwadmin tmPwadmin = null;
-        AmPwadmin amPwadmin = null;
-        DmPwadmin dmPwadmin = null;
+        CaPwadmin caPwadmin = new CaPwadmin();
+        AcPwadmin acPwadmin = new AcPwadmin();
+        ChPwadmin chPwadmin = new ChPwadmin();
+        IpPwadmin ipPwadmin = new IpPwadmin();
+        NcPwadmin ncPwadmin = new NcPwadmin();
+        RiPwadmin riPwadmin = new RiPwadmin();
+        SnPwadmin snPwadmin = new SnPwadmin();
+        SpcPwadmin spcPwadmin = new SpcPwadmin();
+        SfePwadmin sfePwadmin = new SfePwadmin();
+        SrPwadmin srPwadmin = new SrPwadmin();
+        TmPwadmin tmPwadmin = new TmPwadmin();
+        AmPwadmin amPwadmin = new AmPwadmin();
+        DmPwadmin dmPwadmin = new DmPwadmin();
         this.setDeafultPwadmins(caPwadmin, acPwadmin, chPwadmin, ipPwadmin, ncPwadmin, riPwadmin, snPwadmin, spcPwadmin, sfePwadmin, srPwadmin, tmPwadmin, amPwadmin, dmPwadmin, securityGroup, businessUnit);
         securityDao.saveOrUpdate(caPwadmin);
         securityDao.saveOrUpdate(acPwadmin);

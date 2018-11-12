@@ -1,4 +1,4 @@
-// LINT_TAG 82618D9F99C8F06AFB4D78251CA367100B33298E739BB755F01E09CD3E5D0B36
+// LINT_TAG E8E7B003D548B364AF316E6F9CBDC19426FFECF35356246A3D40CBFED50CC2BE
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -6,7 +6,7 @@ package com.tiptech.tipqadatamodel.domain;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
 import java.math.BigDecimal;
 import java.util.Date;
 
@@ -35,16 +35,16 @@ public class RiRecordAudit  extends DomainBase {
      private BigDecimal qtyScrap;
      private BigDecimal qtyMrb;
      private String inspBy;
-     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonSerialize(using=JsonDateDetailedSerializer.class)
      @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date dateRec;
-     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonSerialize(using=JsonDateDetailedSerializer.class)
      @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date dateInsp;
-     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonSerialize(using=JsonDateDetailedSerializer.class)
      @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date dateCompleted;
-     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonSerialize(using=JsonDateDetailedSerializer.class)
      @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date dueDate;
      private String drawingRev;
@@ -58,7 +58,7 @@ public class RiRecordAudit  extends DomainBase {
      private String wdsProject;
      private BigDecimal purchPrice;
      private String inspPriority;
-     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonSerialize(using=JsonDateDetailedSerializer.class)
      @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date shelfLifeExpire;
      private Long timeSpent;
@@ -73,7 +73,7 @@ public class RiRecordAudit  extends DomainBase {
      private String fromHost;
      private BigDecimal origLotQty;
      private Long srcsn;
-     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonSerialize(using=JsonDateDetailedSerializer.class)
      @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date srcDateInserted;
      private String inspStatus;
@@ -87,7 +87,7 @@ public class RiRecordAudit  extends DomainBase {
      private String serializedDateCd;
      private String startedBy;
      private String whoModified;
-     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonSerialize(using=JsonDateDetailedSerializer.class)
      @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date dateModified;
      private String reinspect;
@@ -125,7 +125,7 @@ public class RiRecordAudit  extends DomainBase {
      private Long hostInspId;
      private String whoResp;
      private String countryOfMelt;
-     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonSerialize(using=JsonDateDetailedSerializer.class)
      @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date dateCreated;
      private String supplierPartNumber;
@@ -138,7 +138,7 @@ public class RiRecordAudit  extends DomainBase {
      private String salesOrderNumber;
      private String salesOrderLineNumber;
      private String hostMrpType;
-     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonSerialize(using=JsonDateDetailedSerializer.class)
      @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date hostLastImportDate;
      private String customerNumber;

@@ -1,4 +1,4 @@
-// LINT_TAG 3E2F0C426DD122E9EC4FA95C82B100DB6421513B60A18B920B77D753B701CD99
+// LINT_TAG 7A23F8B39E864FC781D595FE03303CD154024C029CFE186007AAF7BDEA8917C1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1804,7 +1804,7 @@ public class SourceInspectionService {
             for (SiInspectionSaveCritDTO inspectionSaveCritDTO : saveInspectionRowRequestDTO.getRiCrit()) {
                 RiSrcResult riResult = new RiSrcResult();
                 if (!inspectionSaveCritDTO.isIsNewCriteriaRow()) {
-                    riResult = receivingDAO.getRiResult(inspectionSaveCritDTO.getBusinessUnit(), siRecord.getRisn(), inspectionSaveCritDTO.getCritCode(), inspectionSaveCritDTO.getCritSn(), inspectionSaveCritDTO.getCritType());
+                    riResult = receivingDAO.getRiSrcResult(inspectionSaveCritDTO.getBusinessUnit(), siRecord.getRisn(), inspectionSaveCritDTO.getCritCode(), inspectionSaveCritDTO.getCritSn(), inspectionSaveCritDTO.getCritType());
                 }
 
                 if (inspectionSaveCritDTO.isIsTextRevised() && !inspectionSaveCritDTO.isIsBlankInstRevised()) {
@@ -1847,7 +1847,7 @@ public class SourceInspectionService {
                 riResult.setLoginId(saveInspectionRowRequestDTO.getWhoModified());
                 riResult.setRevisionDate(currentDBDate);
                 inspectionSaveCritDTO.setInternalCritType(riResult.getIntCritType());
-                receivingDAO.saveRiResult(riResult);
+                receivingDAO.saveRiSrcResult(riResult);
 
                 if (inspectionSaveCritDTO.isIsSuppressedCriteriaClearing()) {  //JPC 5/3/16 ID#32409 clear all measurement rows for this suppressed criteria
                     List<RiNumResult> riNumResultList = inspectionDAO.getRiNumResultByCrit(riResult.getSrcsn(), riResult.getBusinessUnit(), riResult.getCritCode(), riResult.getCritSn(), riResult.getCritType());

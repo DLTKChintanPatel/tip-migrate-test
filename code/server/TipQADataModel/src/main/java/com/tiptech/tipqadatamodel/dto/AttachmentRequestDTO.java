@@ -1,4 +1,4 @@
-// LINT_TAG 35C69804DB0B01EF3D7C57A78F11A41AFF6E843254B57A6BBD42865673257F02
+// LINT_TAG B426E0E7F646096F143F1EB3115D656EC71FCA4C10598157FBC897050C50E11D
 package com.tiptech.tipqadatamodel.dto;
 
 import com.tiptech.tipqadatamodel.interfaces.TipQADataModelIF;
@@ -20,6 +20,10 @@ public class AttachmentRequestDTO implements TipQADataModelIF {
     private long attachmentGrp;
     //rjs: added for Concatenated views
     private List<Long> attachmentGrpList;
+    
+    private long dmsn;
+    private String docRev;
+    private String dmsnBusinessUnit;
 
     public List<Long> getAttachmentGrpList() {
         return attachmentGrpList;
@@ -98,6 +102,32 @@ public class AttachmentRequestDTO implements TipQADataModelIF {
         
         return result;
     }
+
+    public long getDmsn() {
+        return dmsn;
+    }
+
+    public void setDmsn(long dmsn) {
+        this.dmsn = dmsn;
+    }
+
+    public String getDocRev() {
+        return docRev;
+    }
+
+    public void setDocRev(String docRev) {
+        this.docRev = docRev;
+    }
+
+    public String getDmsnBusinessUnit() {
+        return dmsnBusinessUnit;
+    }
+
+    public void setDmsnBusinessUnit(String dmsnBusinessUnit) {
+        this.dmsnBusinessUnit = dmsnBusinessUnit;
+    }
+    
+    
     
     @Override
     public String toString() {

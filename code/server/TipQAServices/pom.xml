@@ -65,7 +65,7 @@
         <dependency>    
             <groupId>com.pd4ml</groupId>    
             <artifactId>pd4mljava</artifactId>    
-            <version>3.10.3</version>  
+            <version>3.10.7</version>  
         </dependency>
         <dependency>    
             <groupId>com.habarisoft</groupId>    

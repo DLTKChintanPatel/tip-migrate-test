@@ -1,4 +1,4 @@
-// LINT_TAG E2E0D0774D8664B42C087929A356101AC1E453D1A121FB8F00B248DDB0CFA384
+// LINT_TAG 6E34E0C4A364170B543A3C2972C4A83588750F4DE7699D1760F87CFFF25EE08F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -176,7 +176,7 @@ public class CaTypeService {
         List<String> businessUnits = new ArrayList<>();
         businessUnits.add(request.getCaTypeApprGroupRelRecord().getBusinessUnit());
         CaApprovals newCaApprovalsRecord = new CaApprovals();
-        String[] excluded = {"businessUnit", "dateModified", "whoModified", "groupDesc"};
+        String[] excluded = {"dateModified", "whoModified", "groupDesc"};
         BeanUtils.copyProperties(request.getCaTypeApprGroupRelRecord(), newCaApprovalsRecord, excluded);
         if(request.isIsNew()) {
             newCaApprovalsRecord.setCaApprovalsPk(0);
@@ -274,7 +274,7 @@ public class CaTypeService {
         List<String> businessUnits = new ArrayList<>();
         businessUnits.add(request.getCaTypeCauseCdRelRecord().getBusinessUnit());
         CaTypeCcCdRel newCaTypeCauseCdRelRecord = new CaTypeCcCdRel();
-        String[] excluded = {"businessUnit", "causeLongDesc"};
+        String[] excluded = {"causeLongDesc"};
         BeanUtils.copyProperties(request.getCaTypeCauseCdRelRecord(), newCaTypeCauseCdRelRecord, excluded);
         if(request.isIsNew()) {
             newCaTypeCauseCdRelRecord.setCaTypeCcCdRelPk(0);
@@ -322,7 +322,7 @@ public class CaTypeService {
         List<String> businessUnits = new ArrayList<>();
         businessUnits.add(request.getCaTypeCorrectCdRelRecord().getBusinessUnit());
         CaTypeCaCdRel newCaTypeCorrectCdRelRecord = new CaTypeCaCdRel();
-        String[] excluded = {"businessUnit", "correctLongDesc"};
+        String[] excluded = {"correctLongDesc"};
         BeanUtils.copyProperties(request.getCaTypeCorrectCdRelRecord(), newCaTypeCorrectCdRelRecord, excluded);
         if(request.isIsNew()) {
             newCaTypeCorrectCdRelRecord.setCaTypeCaCdRelPk(0);
@@ -370,7 +370,7 @@ public class CaTypeService {
         List<String> businessUnits = new ArrayList<>();
         businessUnits.add(request.getCaTypeDefectLocRelRecord().getBusinessUnit());
         CaTypeDefectLocationRel newCaTypeDefectLocRelRecord = new CaTypeDefectLocationRel();
-        String[] excluded = {"businessUnit", "defectLocDesc"};
+        String[] excluded = {"defectLocDesc"};
         BeanUtils.copyProperties(request.getCaTypeDefectLocRelRecord(), newCaTypeDefectLocRelRecord, excluded);
         if(request.isIsNew()) {
             newCaTypeDefectLocRelRecord.setCaTypeDefectLocRelPk(0);

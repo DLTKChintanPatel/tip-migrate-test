@@ -233,5 +233,10 @@
     <property name="ecpNumber" type="string">
       <column length="30" name="ECP_NUMBER"/>
     </property>
+    <property name="stepOrder" type="java.lang.Long">
+      <column name="STEP_ORDER" precision="10" scale="0">
+        <comment>A numerical value used to reference the Step Order field.</comment>
+      </column>
+    </property>
   </class>
 </hibernate-mapping>
