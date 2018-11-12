@@ -1,4 +1,4 @@
-// LINT_TAG 6B723922A73E47F8FCA007DD318DC843FBCF98AADC24D4DB6BBCF557584799DF
+// LINT_TAG E7DBAEE0245854837DCB30DB1AF8696E5F65BD9D5039AF4FBEC8F7DBE82446D4
 'use strict';
 import $log from 'hlog';
 import DepartmentController from '../department.controller'
@@ -23,6 +23,12 @@ class DepartmentQueryController extends DepartmentController {
 
         if($stateParams && $stateParams.accessType){
             this.domain.accessType = $stateParams.accessType
+            if(this.domain.accessType != "E"){
+                this.domain.readOnly = true;
+            }
+            else{
+                this.domain.readOnly = false;
+            }
         }
 
     }

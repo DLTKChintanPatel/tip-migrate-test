@@ -1,4 +1,4 @@
-// LINT_TAG 2AA41EA242E7079EE16E4F23EDD6F2680BDB3BA809178D8D7D97694734D73877
+// LINT_TAG 266A900171618F242A6E52327083273D6395672CFBE26FA22FE24DD4C9971439
 'use strict';
 import $log from 'hlog';
 
@@ -15,7 +15,8 @@ class DepartmentDomain {
         this.saveDataDisable = true;
         this.originalGridData = [];
         this.currentDepartmentGridResults = [];
-        this.accessType = ""
+        this.accessType = "";
+        this.readOnly = false;
     }
 
     clear () {
