@@ -1,4 +1,4 @@
-// LINT_TAG D51CCEDA016B996E135663874A16811F9EE5118BC8F987AEE4EF83466BDF33E8
+// LINT_TAG D325D2425A7E49CFF42DED331A0628DA3EDDB656F82BCE5083B3B8B138C7590E
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -1614,10 +1614,13 @@ class IpInspectInspectController extends IpInspectController {
                     let multiComplete = 0;
                     let multiFailed = 0;
                     for (var i=0;i<dupRows.length;i++){
-                        if(dupRows[i].measure != null && dupRows[i].measure >= dupRows[i].specMin && dupRows[i].measure <= dupRows[i].specMax){
+                        if(dupRows[i].measure != null && this.isMeasurementPass(dupRows[i].measure, dupRows[i].specMin, dupRows[i].specMax, dupRows[i].specMax.toleranceType) ){
                             multiComplete++;
+                            data.isMesurementFailed = false;
                         }else if(dupRows[i].measure != null){
                             multiFailed++;
+                            data.isMesurementFailed = true;
+                            // this.setFailedMeasurementToRed(dupRows[i]);
                         }
                     }
                     data.passQty = multiComplete;
@@ -1632,10 +1635,13 @@ class IpInspectInspectController extends IpInspectController {
                         }
                     }
                     if(totalDone < 2){
-                        if(data.measure != null && data.measure >= data.specMin && data.measure <= data.specMax){
+                        if(data.measure != null && this.isMeasurementPass(data.measure, data.specMin, data.specMax, data.specMax.toleranceType) ){
                             data.passQty++;
+                            data.isMesurementFailed = false;
                         }else if(data.measure != null){
                             data.failQty++;
+                            data.isMesurementFailed = true;
+                            // this.setFailedMeasurementToRed(data);
                         }
                     }
                  }
@@ -1645,9 +1651,12 @@ class IpInspectInspectController extends IpInspectController {
                 if(data.measure >= data.specMin && data.measure <= data.specMax){
                     data.passQty = data.sampleSize;
                     data.failQty = 0;
+                    data.isMesurementFailed = false;
                 }else{
                     data.passQty = 0;
                     data.failQty = data.sampleSize;
+                    data.isMesurementFailed = true;
+                    // this.setFailedMeasurementToRed(data);
                 }
             }
         }
@@ -1717,6 +1726,39 @@ class IpInspectInspectController extends IpInspectController {
         }
 
     }
+
+    isMeasurementPass(measure, specMin, specMax, toleranceType) {
+        let measurementPass = true;
+        if (toleranceType == null) toleranceType = "T";  //JPC - Inserted blank criteria have no tolernace type and the client receives blank instead of null. In web we will treat it as "T".
+        switch (toleranceType.toUpperCase()) {
+            case "B":
+            case "U":
+            case "M": // Strict
+                measurementPass = ((specMin <= measure) && (measure <= specMax));
+                break;
+            case "N":  //Min only
+                measurementPass = (measure >= specMin);
+                break;
+            case "X":  //Max only
+                measurementPass = (measure <= specMax);
+                break;
+            case "T":
+            case "D":
+                measurementPass = true;
+                break;
+            default:
+                $log.warn("Unknown Tolernace type when evaluating new measurement.");
+        }
+        return measurementPass;
+    }
+
+    // setFailedMeasurementToRed(rowData) {
+    //     let dataGrid = getGridInstance( this.ipInspectInspectionGridContainer );
+    //     let rowIndex = dataGrid.getRowIndexByKey( rowData );
+    //     if ( dataGrid.getCellElement( rowIndex, 'measure' ) ) {
+    //         dataGrid.getCellElement( rowIndex, 'measure' ).addClass( "tip-red-background" );
+    //     }
+    // }
 
     expandIPInspectGrid() {
         this.showInspectionText = false;
