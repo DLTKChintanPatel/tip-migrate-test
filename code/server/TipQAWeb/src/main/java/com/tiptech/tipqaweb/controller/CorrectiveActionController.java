@@ -1,4 +1,4 @@
-// LINT_TAG B628AF6A91236D2C29D48BCD4B420AA0CB8ADF13813E65D1EE85A8702844467E
+// LINT_TAG 42FE3A0B925822DCCE6E33DDC04BF0F62EC99BE978EEA90FD8697E3E95534D37
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -59,6 +59,8 @@ import com.tiptech.tipqaservices.dto.CorrectiveActionCleanupRequestDTO;
 import com.tiptech.tipqaservices.dto.CreateLinkedCAFromAMRequestDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqaservices.dto.CaActionHistoryListResponseDTO;
+import com.tiptech.tipqaservices.dto.CaCodeListRequestDTO;
+import com.tiptech.tipqaservices.dto.CaCodeListResponseDTO;
 import com.tiptech.tipqaservices.dto.CaLetterListResponseDTO;
 import com.tiptech.tipqaservices.dto.CaLetterRequestDTO;
 import com.tiptech.tipqaservices.dto.CaLetterUpdateSaveRequestDTO;
@@ -848,6 +850,22 @@ public class CorrectiveActionController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new ProcessCodeListResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "ca/getCaCodeList", method = RequestMethod.PUT)
+    public @ResponseBody CaCodeListResponseDTO getCaCodeList(@RequestBody CaCodeListRequestDTO aRequest) {
+        CaCodeListResponseDTO response = null;
+        try {
+            if (aRequest != null && aRequest.validate()) {
+                response = correctiveActionService.getCaCodeList(aRequest);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new CaCodeListResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
