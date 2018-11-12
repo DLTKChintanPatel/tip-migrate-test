@@ -1,4 +1,4 @@
-// LINT_TAG 14DED480D6A765016C7ADE847E9805C9792BF9172CC71F6333C6188C0831B9A6
+// LINT_TAG C1706F8727748B4AA2530965386CCE3E3AF3F28A58969D87462D18B4C40972AC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -524,7 +524,7 @@ public class CaTypeDAO {
         sql.append(" G_CA_CODE.CORRECT_LONG_DESC, ");
         sql.append(" CA_TYPE_CA_CD_REL.BUSINESS_UNIT, ");
         sql.append(" CA_TYPE_CA_CD_REL.ORIG_BUSINESS_UNIT, ");
-        sql.append(" CA_TYPE_CA_CD_REL.CA_TYPE_CATEGORY_CD_REL_PK ");
+        sql.append(" CA_TYPE_CA_CD_REL.CA_TYPE_CA_CD_REL_PK ");
         sql.append(" FROM CA_TYPE_CA_CD_REL CA_TYPE_CA_CD_REL, G_CA_CODE G_CA_CODE ");
         sql.append(" WHERE CA_TYPE_CA_CD_REL.BUSINESS_UNIT IN (:businessUnits) ");
         sql.append(" AND CA_TYPE_CA_CD_REL.CA_TYPE = (:caType) ");
@@ -560,7 +560,7 @@ public class CaTypeDAO {
         sql.append(" G_CA_CODE.CORRECT_LONG_DESC, ");
         sql.append(" CA_TYPE_CA_CD_REL.BUSINESS_UNIT, ");
         sql.append(" CA_TYPE_CA_CD_REL.ORIG_BUSINESS_UNIT, ");
-        sql.append(" CA_TYPE_CA_CD_REL.CA_TYPE_CATEGORY_CD_REL_PK ");
+        sql.append(" CA_TYPE_CA_CD_REL.CA_TYPE_CA_CD_REL_PK ");
         sql.append(" FROM CA_TYPE_CA_CD_REL CA_TYPE_CA_CD_REL, G_CA_CODE G_CA_CODE ");
         sql.append(" WHERE CA_TYPE_CA_CD_REL.BUSINESS_UNIT IN (:businessUnits) ");
         sql.append(" AND CA_TYPE_CA_CD_REL.CA_TYPE = (:caType) ");
