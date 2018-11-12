@@ -24,6 +24,7 @@ import com.tiptech.tipqadatamodel.dao.GComplaintCodeDAO;
 import com.tiptech.tipqadatamodel.dao.GInspSkillLevelDAO;
 import com.tiptech.tipqadatamodel.dao.GPartGroupDAO;
 import com.tiptech.tipqadatamodel.dao.GLocationCodeDAO;
+import com.tiptech.tipqadatamodel.dao.GtStatusDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceTaskDAO;
 import com.tiptech.tipqadatamodel.dao.ProgramDAO;
@@ -71,6 +72,7 @@ import com.tiptech.tipqadatamodel.domain.GSubscriptionIdent;
 import com.tiptech.tipqadatamodel.domain.GWarehouse;
 import com.tiptech.tipqadatamodel.domain.GWorkCenter;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderType;
+import com.tiptech.tipqadatamodel.domain.GtStatus;
 import com.tiptech.tipqadatamodel.domain.NcTaskCode;
 import com.tiptech.tipqadatamodel.domain.SaveCodeMaintenanceDepartmentListRequestDTO;
 import com.tiptech.tipqadatamodel.domain.SaveCodeMaintenanceDepartmentListResponseDTO;
@@ -79,6 +81,7 @@ import com.tiptech.tipqadatamodel.domain.SaveCodeMaintenanceSubscriptionIdentRes
 import com.tiptech.tipqadatamodel.domain.SaveCodeMaintenanceWorkShiftRequestDTO;
 import com.tiptech.tipqadatamodel.domain.SaveCodeMaintenanceWorkShiftResponseDTO;
 import com.tiptech.tipqadatamodel.domain.TmWorkShift;
+import com.tiptech.tipqadatamodel.dto.AssetStatusRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CauseCodeListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ClauseCodeListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ClauseCodeListResponseDTO;
@@ -178,6 +181,7 @@ import com.tiptech.tipqadatamodel.dto.WorkOrderTypeUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqaservices.dto.AssetStatusResponseDTO;
 import com.tiptech.tipqaservices.dto.BinLocationListRequestDTO;
 import com.tiptech.tipqaservices.dto.BinLocationListResponseDTO;
 import com.tiptech.tipqaservices.dto.BinLocationUpdateRequestDTO;
@@ -308,7 +312,10 @@ public class CommonCodeMaintService {
 
     @Autowired
     private GLocationCodeDAO gLocationCodeDAO;
-
+    
+    @Autowired
+    private GtStatusDAO gtStatusDAO;
+    
     public BinLocationListResponseDTO getBinLocationList(BinLocationListRequestDTO request) throws Exception {
         BinLocationListResponseDTO response = new BinLocationListResponseDTO();
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
@@ -1214,4 +1221,24 @@ public class CommonCodeMaintService {
         return response;
     }
 
+    public AssetStatusResponseDTO getAssetStatusQueryScreen(AssetStatusRequestDTO req) {
+        AssetStatusResponseDTO response = new AssetStatusResponseDTO();
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<GtStatus> assetStatusQueryScreen = gtStatusDAO.getAssetStatusQueryScreen(businessUnits, req);
+        response.setGtAssetStatusQueryScreen(assetStatusQueryScreen);
+        return response;
+    }
+
+    public AssetStatusResponseDTO saveOrUpdateAssetStatusQueryScreen(AssetStatusRequestDTO req) throws Exception {
+        AssetStatusResponseDTO response = new AssetStatusResponseDTO();
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        GtStatus gtStatus = gtStatusDAO.getAssetStatus(req.getGtStatusCode(), businessUnits);
+        if (gtStatus != null && req.isIsNew()) {
+            response.setMessage("DUPLICATE_STATUS_CODE");
+        } else {
+            gtStatusDAO.saveOrUpdateAssetStatus(req, req.isIsNew());
+            response.setAssetStatus(gtStatusDAO.getAssetStatus(req.getGtStatusCode(), businessUnits));
+        }
+        return response;
+    }
 }
