@@ -1,4 +1,4 @@
-// LINT_TAG D39F877D84EBCC15EC22F9ECBF0C3C05D347085748EE6816B82CF848B104A290
+// LINT_TAG F704B3D409123DD4DE9E6F8E97E0FB4F767E208129A8D784481F1E33340C451
 'use strict';
 import $log from 'hlog';
 import CaTypeController from '../../caType.controller';
@@ -152,7 +152,7 @@ class CaTypeRelDefectLocationController extends CaTypeController {
                     col.validationRules = [
                         {
                             type: "required",
-                            message: self.vari[0].ENTER_VALID_CAUSE_CODE
+                            message: self.vari[0].ENTER_VALID_DEFECT_LOCATION_CODE
                         },
                     ];
                 }
@@ -286,7 +286,7 @@ class CaTypeRelDefectLocationController extends CaTypeController {
                 }
             })
         } else {
-            let warningMessage = this.vari[0].ENTER_VALID_CAUSE_CODE;
+            let warningMessage = this.vari[0].ENTER_VALID_DEFECT_LOCATION_CODE;
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
         }
     }
