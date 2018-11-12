@@ -1,4 +1,4 @@
-// LINT_TAG 286C0EB01EC6DC7A5287C0C3DBDFC234D8FFC2F174B6BBD6CDB01F6EDCE4702E
+// LINT_TAG 4328E8EA09106E75C86CD6E1D5D0868266B0A12F7586F79BF75304B692E56EE
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1759,6 +1759,14 @@ class DataService {
 
     getCaTypeApprGroupRelList(params) {
         return this.doPut('ca/getCaTypeApprGroupRelList', params);
+    }
+
+    updateSaveCaApprGroupRelRecord(params) {
+        return this.doPut('ca/updateSaveCaApprGroupRelRecord', params);
+    }
+
+    deleteCaTypeApprGroupRelRecord(params) {
+        return this.doPut('ca/deleteCaTypeApprGroupRelRecord', params);
     }
 
     validatePO ( params ) {

@@ -1,4 +1,4 @@
-// LINT_TAG A5400AC3066DF7A914E27B8581716C05ED7BA61925F2E466377486B76F5FD475
+// LINT_TAG B1258F505FB1953A9D130AF5C6E3B2C4C2BC3AFC1068E0129F97FCD8179827D
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -8,9 +8,11 @@ import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress';
 import caTypeRelApprovalGroupComponent from './caTypeRelApprovalGroup.component';
 import caTypeRelApprovalGroupService from './caTypeRelApprovalGroup.svc';
+import locationFindFormModule from '../../../../../../common/locationFindForm/locationFindForm';
 
 let caTypeRelApprovalGroup = angular.module('caTypeRelApprovalGroup', [
-        'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid'
+        'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid',
+        locationFindFormModule.name
     ])
     .config(($stateProvider, $urlRouterProvider) => {
         $urlRouterProvider.otherwise('/');
