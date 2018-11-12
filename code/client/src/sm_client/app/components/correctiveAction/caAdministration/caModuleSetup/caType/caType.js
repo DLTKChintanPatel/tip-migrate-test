@@ -1,4 +1,4 @@
-// LINT_TAG 9ED70CC166DAFEDA536A23171E41031F7DEE4DD958317F0E8D448FC6CBBEF026
+// LINT_TAG D4C9B1242267FFF53516CBF5D28A554CE089ACE1078C4866A1F0C09A9850D5A7
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -20,6 +20,7 @@ import voidRevisionReassignment from './voidRevisionReassignment/voidRevisionRea
 import caTypeRelations from './caTypeRelations/caTypeRelations';
 import caTypeRelApprovalGroup from './caTypeRelations/caTypeRelApprovalGroup/caTypeRelApprovalGroup';
 import caTypeRelCauseCode from './caTypeRelations/caTypeRelCauseCode/caTypeRelCauseCode';
+import caTypeRelCorrectiveAction from './caTypeRelations/caTypeRelCorrectiveAction/caTypeRelCorrectiveAction';
 import messageDialogBox from '../../../../messageDialogBox/messageDialogBox';
 
 let caType = angular.module('app.caType', [
@@ -34,6 +35,7 @@ let caType = angular.module('app.caType', [
         caTypeRelations.name,
         caTypeRelApprovalGroup.name,
         caTypeRelCauseCode.name,
+        caTypeRelCorrectiveAction.name,
         messageDialogBox.name
     ])
     .config(($stateProvider, $urlRouterProvider)=>{
