@@ -1,4 +1,4 @@
-// LINT_TAG 92FE3FC087B666B76AFBC833E8C524E9E1E7132688A46E5BCF55280140269E48
+// LINT_TAG 3A6057409822EF7A0D536A1391BE0AB2C8BD3575B79624A39173A4A508595B8A
 'use strict';
 import $log from 'hlog';
 import CaTypeController from '../../caType.controller';
@@ -47,31 +47,10 @@ class CaTypeRelApprovalGroupController extends CaTypeController {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    if(data.caTypeApprGroupRelList != null && data.caTypeApprGroupRelList.length > 0) {
+                    if(data.caTypeApprGroupRelList != null) {
                         this.gridData = data.caTypeApprGroupRelList;
                     } else {
-                        this.gridData = [
-                            {
-                                groupId: 'Shawon', 
-                                asmntOrder: 12,
-                                groupDesc: 'Description',
-                                locateCode: 'locateCode',
-                                dateModifiedText: 'dateModifiedText',
-                                whoModified: 'Shawon',
-                                origBusinessUnit: 'ORA',
-                                businessUnit: 'ORA'
-                            },
-                            {
-                                groupId: 'Shakil', 
-                                asmntOrder: 13,
-                                groupDesc: 'Description',
-                                locateCode: 'locateCode',
-                                dateModifiedText: 'dateModifiedText',
-                                whoModified: 'Shawon',
-                                origBusinessUnit: 'PRD',
-                                businessUnit: 'PRD'
-                            }
-                        ];
+                        this.gridData = [];
                     }
                 }
             })
@@ -81,7 +60,14 @@ class CaTypeRelApprovalGroupController extends CaTypeController {
     getGridConfig() {
         let self = this;
         let gridConfig = new GridController().getGridDefaultConfig();
-        gridConfig.columns = self.caTypeRelApprovalGroupService.getGridColumns(this.vari[0]);
+        let gridColumns = self.caTypeRelApprovalGroupService.getGridColumns(this.vari[0]);
+        if(!this.domain.currentSelectedRecord.enableApprovalRelationValue) {
+            let locationCodeColumnIndex = gridColumns.findIndex(item => item.dataField == 'locateCode');
+            if(locationCodeColumnIndex != -1) {
+                gridColumns.splice(locationCodeColumnIndex, 1);
+            }
+        }
+        gridConfig.columns = gridColumns;
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
@@ -140,8 +126,8 @@ class CaTypeRelApprovalGroupController extends CaTypeController {
                     self.selectedRecordIndex = self.gridData.indexOf(e.data);
                     e.component.selectRowsByIndexes(self.selectedRecordIndex);
                 }
-            } else {
                 self.selectedRelationOriginalData = angular.copy(self.selectedRelation);
+            } else {
                 e.cancel = true;
             }
         }
@@ -308,7 +294,7 @@ class CaTypeRelApprovalGroupController extends CaTypeController {
                 }
             })
         } else {
-            let warningMessage = "Enter a valid Group Id";
+            let warningMessage = this.vari[0].ENTER_VALID_GROUP_ID;
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
         }
     }
