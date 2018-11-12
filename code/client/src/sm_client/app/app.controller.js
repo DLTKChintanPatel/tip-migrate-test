@@ -1,4 +1,4 @@
-// LINT_TAG BEE168E80B427F640A09A3B1C6F0F6DE81B8E898A32B2F612F3C7B448BEEFBBE
+// LINT_TAG 20C9681AE050BF25D249D16377BA036F8FED19D8AFDDD619A014F058CCF1B158
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -142,7 +142,6 @@ class AppController extends ComponentController {
         this.vari[0].SERIAL_NUMBERS = "LOADING...";
         this.headerBusinessUnitImage;
         this.userObj = {};
-        this.openItemsArray = [];
         this.allowDashboardConfig = false;
         this.buHomeScreenAttachSettings = {
             "isViewOnly": true,
@@ -260,13 +259,6 @@ class AppController extends ComponentController {
             // this.hasSerials = true;
             $('#warnEmptySerials').modal('show');
         });
-
-        $scope.$on('$stateChangeSuccess', function (event, toState, toParams, fromState, fromParams) {
-            //assign the "from" parameter to something
-            console.log('toState '+toState);
-            self.modifyOpenItemsArray( toState );
-         });
-
         //Available to Admin only
         this.enableLanguage = () => {
             this.allLanguages = [];
@@ -1695,7 +1687,14 @@ class AppController extends ComponentController {
             "markedFavorite": false,
             "parentID": 0,
             "checkBoxVisible": false
-        }];
+        },
+        {
+            "keyId": 11,
+            "menuHeading": lang.TEST,
+            "markedFavorite": false,
+            "parentID": 4,
+            "checkBoxVisible": false
+        },];
     }
 
     getCHMenu(lang) {
@@ -2322,11 +2321,24 @@ class AppController extends ComponentController {
                                 "name": lang.CODE_MAINTENANCE,
                                 "li": [
                                     {
-                                        "isVisible": true,//TODO: need to update
+                                        "isVisible": this.userCanViewPage('NCfrmNcTaskCode188'),
                                         "name": lang.TASK_CODE,
-                                        "url": "#"//TODO: need to update
+                                        "url": "app.codemaintenance.taskcode.taskcodequery",
+                                        "accessType": this.userData.menuAccessMap["NCfrmNcTaskCode188"] ? this.userData.menuAccessMap["NCfrmNcTaskCode188"].accessType : "N"
+                                    },
+                                    {
+                                        "isVisible": true,
+                                        "name": lang.DM_CATEGORY,
+                                        "url": "app.dmcategory.dmcategoryquery" //dummy one
+                                     //   "accessType": this.userData.menuAccessMap["DMfrmDmCategoryCode649"] ? this.userData.menuAccessMap["DMfrmDmCategoryCode649"].accessType : "N"
+                                    },
+                                    {
+                                        "isVisible": true,
+                                        "name": lang.KEYWORD,
+                                        "url": "app.dashboard", //dummy one
+                                       // "accessType": this.userData.menuAccessMap["DMfrmGKeyword649"] ? this.userData.menuAccessMap["DMfrmGKeyword649"].accessType : "N"
                                     }
-                                ]
+                                 ]
                             },
                             {
                                 "name": lang.GENERAL,

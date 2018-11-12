@@ -58,15 +58,21 @@ import './codeMaintenance/approvalGroup/approvalGroup';
 import './workInstruction/workInstruction';
 import './accessControl/accessControl';
 import './receivingInspection/receivingInspection';
+
+import './codeMaintenance/dmCategory/dmCategory';
+
 import './auditAdministration/auditTypeToCommonCrit/amAuditTypeToCommonRelation';
 import './auditAdministration/commodityToCommonCrit/amCommodityToCommonRelation';
 import './auditAdministration/processToCommonCrit/amProcessToCommonRelation';
 import './auditAdministration/partGroupToCommonCrit/amPartGroupToCommonRelation';
+
 // import './codeMaintenance/department/department';
 import DataService from '../common/dataservice/dataService';
 import error from './error/error';
 import ComponentController from './components.controller';
 import 'angularjs-dropdown-multiselect';
+
+import dmCategory from './codeMaintenance/dmCategory/dmCategory';
 
 export default angular.module( 'app.components', [
     'app.nonconformance',
@@ -120,6 +126,7 @@ export default angular.module( 'app.components', [
     'app.processtocommonrelation',
     'app.datasegment',
     'app.approvalgroup',
+    'app.dmcategory',
     'app.workinstruction',
     'app.itemmaster',
     'app.ncprocessreporttype',
