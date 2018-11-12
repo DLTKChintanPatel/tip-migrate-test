@@ -1,4 +1,4 @@
-// LINT_TAG 20C9681AE050BF25D249D16377BA036F8FED19D8AFDDD619A014F058CCF1B158
+// LINT_TAG 4EEA43F6EBAEF27AE39AF33AA6E99E34089DA0227F438609747E944328E5D8FB
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -1873,6 +1873,8 @@ class AppController extends ComponentController {
         this.clickedItemIconUri = clickedItemIconUri;
         this.isMegaMenu = true;
         this.isFavorite = false;
+        console.log(megaMenu);
+
         switch (menuName) {
             case 'MASTER_DATA': {
                 this.megaMenuItem = this.getMasterDataManagement(this.vari[0]);
@@ -2721,42 +2723,141 @@ class AppController extends ComponentController {
     }
 
     getGageTool(lang) {
+
+        //console.log("getGageTool "+JSON.stringify(lang));
         let megaMenu = {
             "megaMenu": {
                 "heading": lang.GAGE_AND_TOOL_MANAGEMENT,
                 "menuItem": [
                     {
-                        "menuName": lang.PROCESS
-                    },
-                    {
-                        "menuName": lang.REPORTS
-                    },
-                    {
-                        "menuName": lang.ADMINISTRATION,
+                        "menuName": lang.PROCESS,
                         "ul": [
                             {
-                                "name": lang.CODE_MAINTENANCE,
                                 "li": [
                                     {
-                                        "isVisible": this.userCanViewPage('GTfrmGtCategoryCodes262'),
-                                        "name": lang.TOOL_CATEGORY,
-                                        "url": "app.dashboard",
-                                        "accessType": this.userData.menuAccessMap["GTfrmGtCategoryCodes262"] ? this.userData.menuAccessMap["GTfrmGtCategoryCodes262"].accessType : "N"
-                                    },
-                                    {
-                                        "isVisible": this.userCanViewPage('GTfrmGtFedSupplyClass262'),
-                                        "name": lang.FEDERAL_SUPPLY_CLASSIFICATION,
-                                        "url": "app.dashboard",
-                                        "accessType": this.userData.menuAccessMap["GTfrmGtFedSupplyClass262"] ? this.userData.menuAccessMap["GTfrmGtFedSupplyClass262"].accessType : "N"
-                                    },
+                                        "isVisible": this.userCanViewPage('ACfrmLoginIdSetup318'),
+                                        "name": lang.GT_PROCESS,
+                                        "url": "app.accesscontrol.loginid.loginidquery",// app.gageandtool.gtprocess
+                                        "accessType": this.userData.menuAccessMap["ACfrmLoginIdSetup318"] ? this.userData.menuAccessMap["ACfrmLoginIdSetup318"].accessType : "N"
+                                    }
                                 ]
                             }
                         ]
                     },
+                    // {
+                    //     "menuName": lang.REPORTS
+                    // },
                     {
-                        "menuName": lang.SET_UP
-                    }
+                        "menuName": lang.ADMINISTRATION,
+                        "ul": [
+                            
+                            {
+                            "name": lang.CODE_MAINTENANCE,
+                            "li": [
+                                
+                                {
+                                    "isVisible": this.userCanViewPage('GTfrmGtCategoryCodes262'),
+                                    "name": lang.ASSET_CATEGORY, 
+                                    "url": "app.assetstatus.assetstatusquery", //TODO: url
+                                    "accessType": this.userData.menuAccessMap["GTfrmGtCategoryCodes262"] ? this.userData.menuAccessMap["GTfrmGtCategoryCodes262"].accessType : "N"
+                                } ,                                
+                                {
+                                    "isVisible": this.userCanViewPage('GTfrmGtToolClass262'),
+                                    "name": lang.ASSET_CLASSIFICATION,
+                                    "url": "#", //TODO: url
+                                    "accessType": this.userData.menuAccessMap["GTfrmGtToolClass262"] ? this.userData.menuAccessMap["GTfrmGtToolClass262"].accessType : "N"
+                                }  ,                                
+                                {
+                                    "isVisible": this.userCanViewPage('GTfrmGtToolCriticalityCode262'),
+                                    "name": lang.ASSET_CRITICALITY_CODE,
+                                    "url": "#", //TODO: url
+                                    "accessType": this.userData.menuAccessMap["GTfrmGtToolCriticalityCode262"] ? this.userData.menuAccessMap["GTfrmGtToolCriticalityCode262"].accessType : "N"
+                                }  ,                                
+                                {
+                                    "isVisible": this.userCanViewPage('GTfrmGtToolLimitationCode262'),
+                                    "name": lang.ASSET_LIMITATION,
+                                    "url": "#", //TODO: url
+                                    "accessType": this.userData.menuAccessMap["GTfrmGtToolLimitationCode262"] ? this.userData.menuAccessMap["GTfrmGtToolLimitationCode262"].accessType : "N"
+                                }  ,                                
+                                {
+                                    "isVisible":this.userCanViewPage('GTtsToolStatus262'),
+                                    "name": lang.ASSET_STATUS,
+                                    "url": "app.assetstatus.assetstatusquery",
+                                    "accessType": this.userData.menuAccessMap["GTtsToolStatus262"] ? this.userData.menuAccessMap["GTtsToolStatus262"].accessType : "N"
+                                }  ,                                
+                                {
+                                    "isVisible": this.userCanViewPage('GTfrmGtFedSupplyClass262'),
+                                    "name": lang.FEDERAL_SUPPLY_CLASSIFICATION,
+                                    "url": "#", //TODO: url
+                                    "accessType": this.userData.menuAccessMap["GTfrmGtFedSupplyClass262"] ? this.userData.menuAccessMap["GTfrmGtFedSupplyClass262"].accessType : "N"
+                                }  ,                                
+                                {
+                                    "isVisible": this.userCanViewPage('GTfrmGtFedSupplyCode262'),
+                                    "name": lang.FEDERAL_SUPPLY_CODE,
+                                    "url": "#", //TODO: url
+                                    "accessType": this.userData.menuAccessMap["GTfrmGtFedSupplyCode262"] ? this.userData.menuAccessMap["GTfrmGtFedSupplyCode262"].accessType : "N"
+                                }  ,                                
+                                {
+                                    "isVisible": this.userCanViewPage('GTfrmIndustrialSecClassification262'),
+                                    "name": lang.INDUSTRIAL_SECURITY_CLASSIFICATION,
+                                    "url": "#", //TODO: url
+                                    "accessType": this.userData.menuAccessMap["GTfrmIndustrialSecClassification262"] ? this.userData.menuAccessMap["GTfrmIndustrialSecClassification262"].accessType : "N"
+                                }  ,                                
+                                {
+                                    "isVisible": this.userCanViewPage('GTfrmGTIntervalType262'),
+                                    "name": lang.INTERVAL_TYPE,
+                                    "url": "#", //TODO: url
+                                    "accessType": this.userData.menuAccessMap["GTfrmGTIntervalType262"] ? this.userData.menuAccessMap["GTfrmGTIntervalType262"].accessType : "N"
+                                }  ,                                
+                                {
+                                    "isVisible": this.userCanViewPage('GTfrmGtCommCode262'),
+                                    "name": lang.PROCEDURE_CODE,
+                                    "url": "#", //TODO: url
+                                    "accessType": this.userData.menuAccessMap["GTfrmGtCommCode262"] ? this.userData.menuAccessMap["GTfrmGtCommCode262"].accessType : "N"
+                                }  ,                                
+                                {
+                                    "isVisible": this.userCanViewPage('GTfrmGtRepairCodes262'),
+                                    "name": lang.REPAIR,
+                                    "url": "#", //TODO: url
+                                    "accessType": this.userData.menuAccessMap["GTfrmGtRepairCodes262"] ? this.userData.menuAccessMap["GTfrmGtRepairCodes262"].accessType : "N"
+                                }  ,                                
+                                {
+                                    "isVisible": this.userCanViewPage('GTfrmGtStockRooms262'),
+                                    "name": lang.STOCK_ROOM,
+                                    "url": "#", //TODO: url
+                                    "accessType": this.userData.menuAccessMap["GTfrmGtStockRooms262"] ? this.userData.menuAccessMap["GTfrmGtStockRooms262"].accessType : "N"
+                                } ,                                
+                                {
+                                    "isVisible": this.userCanViewPage('GTfrmGtLocationCodes262'),
+                                    "name": lang.STOCK_ROOM_LOCATION,
+                                    "url": "#", //TODO: url
+                                    "accessType": this.userData.menuAccessMap["GTfrmGtLocationCodes262"] ? this.userData.menuAccessMap["GTfrmGtLocationCodes262"].accessType : "N"
+                                }                                
+                            ]
+                        }]
+                     }
+                    //,
+                    // {
+                    //     "menuName": lang.SET_UP,
+                    //     "ul": [
+                    //         {
+                    //         "li": [{
+                    //             "name": lang.BUSINESS_UNIT,
+                    //             "url": "app.accesscontrol.businessunitsetup.businessunitlist",
+                    //             "isVisible": this.userCanViewPage('ACfrmAcBum332'),
+                    //             "accessType": this.userData.menuAccessMap["ACfrmAcBum332"] ? this.userData.menuAccessMap["ACfrmAcBum332"].accessType : "N"
+                    //         },
+                    //         {
+                    //             "name": lang.GLOBAL_PRODUCT_PARAMETERS,
+                    //             "url": "app.accesscontrol.globalproductparameters.globalproductparametersactivation",
+                    //             "isVisible": this.userCanViewPage('ACfrmGSetup332'),
+                    //             "accessType": this.userData.menuAccessMap["ACfrmGSetup332"] ? this.userData.menuAccessMap["ACfrmGSetup332"].accessType : "N"
+                    //         }]
+                    //     }]
+                    // }
                 ]
+
+
             }
         };
         return megaMenu;
@@ -2815,7 +2916,7 @@ class AppController extends ComponentController {
                                 {
                                     "isVisible": this.userCanViewPage('ACfrmGApprGroups330'),
                                     "name": lang.APPROVAL_GROUP,
-                                    "url": "app.approvalgroup.approvalgroupquery",
+                                    "url": "app.approvalgroup",
                                     "accessType": this.userData.menuAccessMap["ACfrmGApprGroups330"] ? this.userData.menuAccessMap["ACfrmGApprGroups330"].accessType : "N"
                                 },
                                 {

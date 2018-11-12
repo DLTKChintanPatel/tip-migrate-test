@@ -1,4 +1,4 @@
-// LINT_TAG 338505ADB656507F2E41AFF593DB1EB3EEC73E34F12DDC6256E992CED6ACD93F
+// LINT_TAG 67B5C9445D314EF882A00C3FC16CB98AB557A96EF1C9E579360505FBC7A59CF7
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 import './nonconformance/nonconformance';
@@ -55,24 +55,31 @@ import './processToCommonRelation/processToCommonRelation';
 import './serialAssign/serialAssign';
 import './codeMaintenance/dataSegment/dataSegment';
 import './codeMaintenance/approvalGroup/approvalGroup';
+import './codeMaintenance/assetStatus/assetStatus';
+
 import './workInstruction/workInstruction';
 import './accessControl/accessControl';
 import './receivingInspection/receivingInspection';
 
 import './codeMaintenance/dmCategory/dmCategory';
+import './codeMaintenance/keyWord/keyWord';
+
 
 import './auditAdministration/auditTypeToCommonCrit/amAuditTypeToCommonRelation';
 import './auditAdministration/commodityToCommonCrit/amCommodityToCommonRelation';
 import './auditAdministration/processToCommonCrit/amProcessToCommonRelation';
 import './auditAdministration/partGroupToCommonCrit/amPartGroupToCommonRelation';
+// import './codeMaintenance/keyWord/keyWord';
 
-// import './codeMaintenance/department/department';
+import './codeMaintenance/department/department';
 import DataService from '../common/dataservice/dataService';
 import error from './error/error';
 import ComponentController from './components.controller';
 import 'angularjs-dropdown-multiselect';
 
 import dmCategory from './codeMaintenance/dmCategory/dmCategory';
+//import keyWord from './codeMaintenance/keyWord/keyWord';
+// import keyWord from './codeMaintenance/keyWord/keyWord';
 
 export default angular.module( 'app.components', [
     'app.nonconformance',
@@ -138,6 +145,12 @@ export default angular.module( 'app.components', [
     'app.amaudittypetocommonrelation',
     'app.amcommoditytocommonrelation',
     'app.amprocesstocommonrelation',
-    'app.ampartgrouptocommonrelation'
+    'app.ampartgrouptocommonrelation',
+    'app.keyword',
+    'app.assetstatus'
+  
+
+
 ] )
     .controller( 'ComponentController', ComponentController );
+

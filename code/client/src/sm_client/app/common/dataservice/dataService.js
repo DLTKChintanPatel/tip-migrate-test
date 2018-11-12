@@ -1,4 +1,4 @@
-// LINT_TAG A5BF9AC0A45F798C20D63A47576C8AF4469A1EC9152742FD974CE728296C9A0A
+// LINT_TAG CDD2723197C13A3C8ADE42331806DC32208891CE965E0D785890A9D54C6B5BBD
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4360,6 +4360,10 @@ class DataService {
 
     getRiCriteriaList(params) {
         return this.doPut("ri/getRiCriteriaList", params);
+    }
+
+    getPartFamilies(params) {
+        return this.doPut("itemMaster/getPartFamilies", params);
     }
 
     //AC Business Unit Setup
