@@ -1,4 +1,4 @@
-// LINT_TAG D325D2425A7E49CFF42DED331A0628DA3EDDB656F82BCE5083B3B8B138C7590E
+// LINT_TAG 23FB9B6CA57D0F4E91D9FFAF87DEF81169612D1DA38E8A87F6DE08145DB3DAC
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -317,6 +317,7 @@ class IpInspectInspectController extends IpInspectController {
                     }
                 }
             }
+            self.calculatePassFailQty(e.row.data);
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
