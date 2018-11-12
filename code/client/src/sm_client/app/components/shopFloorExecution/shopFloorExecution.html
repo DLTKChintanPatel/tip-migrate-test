@@ -768,7 +768,7 @@
         </div>
     </div>
 </div>
-<!--witness Modal
+<!--witness Modal-->
 <div class="modal" id="witnessModal" tabindex="-1" role="dialog" data-backdrop="static" data-keyboard="false">
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
@@ -795,7 +795,7 @@
                     </div>
                     <div ng-if="vm.hasWitnessIframe" ng-hide="vm.witnessAuthenticated">
                         <iframe><p>remove this line for the real iframe</p>
-                            <!-- THIS IS AN IFRAME PLACEHOLDER..->
+                            <!-- THIS IS AN IFRAME PLACEHOLDER..-->
                             <p>Your browser does not support iframes.</p>
                         </iframe>
                     </div>
@@ -822,7 +822,7 @@
                         <input type="number" id="witnessQuantity" ng-readonly="vm.domain.selectedWorkOrderData.woSerialCount != 0 || !vm.witnessAuthenticated" class="form-control ng-pristine ng-untouched ng-valid ng-empty" ng-model="vm.witnessQuantity" ng-change="vm.checkWitnessQuantity()">
                       </div>
                       <div class="col-sm-4" style="padding-top:25px">
-                        <button type="button" class="btn btn-sm btn-primary" ng-disabled = "vm.domain.selectedWorkOrderData.woSerialCount == 0 || !vm.witnessAuthenticated" ng-click="vm.witnessSnAssign()">{{vm.vari[0].SERIAL_NUMBERS}}</button>
+                        <button type="button" class="btn btn-sm btn-primary" ng-disabled = "vm.domain.selectedWorkOrderData.woSerialCount == 0 || !vm.witnessAuthenticated" ng-click="vm.loadWitnessSNForm()">{{vm.vari[0].SERIAL_NUMBERS}}</button>
                       </div>
                       <div class="col-sm-4" style="padding-top:25px">
                         <button type="button" class="btn btn-sm btn-primary pull-right" ng-disabled="!vm.witnessAuthenticated || vm.witnessQuantity <=0" ng-click="vm.validateAndCompleteAddWitness()">{{vm.vari[0].OK}}</button>
@@ -832,7 +832,7 @@
             </div>
         </div>
     </div>
-</div>-->
+</div>
 
 <!-- witness same as user error modal-->
 <div class="modal2 fade" id="witnessSameUserPrevModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel" data-keyboard="false">
@@ -863,7 +863,7 @@
     </div>
 </div>-->
 
-<!-- Serial Number Witness Modal 
+<!-- Serial Number Witness Modal -->
 <div class="modal2" id="witnessSerialModal" tabindex="-1" role="dialog" data-backdrop="static" data-keyboard="false">
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
@@ -922,7 +922,7 @@
             </div>
         </div>
     </div>
-</div>-->
+</div>
 <!-- Witness Comment Warning Modal -->
 <div class="modal3" id="witnessCommentRequiredModal" tabindex="-1" role="dialog" data-backdrop="static" data-keyboard="false">
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
