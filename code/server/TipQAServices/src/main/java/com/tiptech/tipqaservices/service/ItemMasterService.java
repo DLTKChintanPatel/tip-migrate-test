@@ -1,4 +1,4 @@
-// LINT_TAG C8A31C7D9D8A43D8633067B453A3A3032667163F26779C36A6C74A1967E7F840
+// LINT_TAG 8137F68AEB7F6B0449865FF052A66DA3DF15876DE6C46109DC3361CB4674C544
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -23,6 +23,7 @@ import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
+import com.tiptech.tipqaservices.dto.BusinessUnitOnlyRequestDTO;
 import com.tiptech.tipqaservices.dto.CreateOrUpdateOpportunityCountRequestDTO;
 import com.tiptech.tipqaservices.dto.GetAlternatePartListRequestDTO;
 import com.tiptech.tipqaservices.dto.GetAlternatePartListResponseDTO;
@@ -34,6 +35,7 @@ import com.tiptech.tipqaservices.dto.ItemMasterResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveItemMasterMassUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveItemMasterMassUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveItemMasterRequestDTO;
+import com.tiptech.tipqaservices.dto.StringListResponseDTO;
 import java.lang.reflect.InvocationTargetException;
 import java.sql.SQLException;
 import java.util.List;
@@ -403,6 +405,18 @@ public class ItemMasterService {
         }
        
        return response; 
+    }
+    
+    public StringListResponseDTO getPartFamilies(BusinessUnitOnlyRequestDTO req) throws Throwable {
+        StringListResponseDTO response = new StringListResponseDTO();
+        
+        List<String> buList = businessUnitService.getBusinessUnitList( req.getBusinessUnit() );
+        
+        List<String> res = itemDAO.getPartFamilies(buList);
+        
+        response.setList(res);
+        
+        return response;
     }
     
 }

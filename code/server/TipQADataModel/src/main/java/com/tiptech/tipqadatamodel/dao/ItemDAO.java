@@ -1,4 +1,4 @@
-// LINT_TAG D3242616741554A54BA33457141033D6132B53DF9A644414A79AFD431738F3A2
+// LINT_TAG 8AE46F08E299FD934C9E44CA7DA9E1A2DB6A74FE149F582AF80151468F7EDA57
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAltItem;
@@ -2322,8 +2322,10 @@ public class ItemDAO extends BaseDAO {
         List<String> result;
         
         StringBuilder sql = new StringBuilder(256);
-        sql.append("SELECT DISTINCT PART_FAMILY FROM G_ITEM_MASTER ");
+        sql.append("SELECT PART_FAMILY FROM G_ITEM_MASTER ");
         sql.append("WHERE BUSINESS_UNIT IN ( :buList ) ");
+        sql.append("AND PART_FAMILY = PART_NUMBER ");
+        sql.append("ORDER BY PART_FAMILY ASC ");
         
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
