@@ -1,4 +1,4 @@
-// LINT_TAG 246AC10389D61F837CD3EE2A171FA8E5C2FC715A3326BDA8EC47A9D37F025D00
+// LINT_TAG 6E34E0C4A364170B543A3C2972C4A83588750F4DE7699D1760F87CFFF25EE08F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -370,7 +370,7 @@ public class CaTypeService {
         List<String> businessUnits = new ArrayList<>();
         businessUnits.add(request.getCaTypeDefectLocRelRecord().getBusinessUnit());
         CaTypeDefectLocationRel newCaTypeDefectLocRelRecord = new CaTypeDefectLocationRel();
-        String[] excluded = {"businessUnit", "defectLocDesc"};
+        String[] excluded = {"defectLocDesc"};
         BeanUtils.copyProperties(request.getCaTypeDefectLocRelRecord(), newCaTypeDefectLocRelRecord, excluded);
         if(request.isIsNew()) {
             newCaTypeDefectLocRelRecord.setCaTypeDefectLocRelPk(0);
