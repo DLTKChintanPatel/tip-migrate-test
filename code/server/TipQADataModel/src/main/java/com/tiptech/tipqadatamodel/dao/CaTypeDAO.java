@@ -1,4 +1,4 @@
-// LINT_TAG 5A20F050FF6032F37ED2840CC9AD9E6B5E29C339BE281428BD6112E0F78720D
+// LINT_TAG 14DED480D6A765016C7ADE847E9805C9792BF9172CC71F6333C6188C0831B9A6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -414,14 +414,14 @@ public class CaTypeDAO {
         StringBuilder sql = new StringBuilder(512);
         sql.append("SELECT CA_TYPE_CC_CD_REL.CA_TYPE, ");
         sql.append(" CA_TYPE_CC_CD_REL.CAUSE_CODE, ");
-        sql.append(" G_CAUSE_CODE.CAUSE_LONG_DESC, ");
+        sql.append(" G_CAUSE_CODES.CAUSE_LONG_DESC, ");
         sql.append(" CA_TYPE_CC_CD_REL.BUSINESS_UNIT, ");
         sql.append(" CA_TYPE_CC_CD_REL.ORIG_BUSINESS_UNIT, ");
-        sql.append(" CA_TYPE_CC_CD_REL.CA_TYPE_CATEGORY_CD_REL_PK ");
-        sql.append(" FROM CA_TYPE_CC_CD_REL CA_TYPE_CC_CD_REL, G_CAUSE_CODE G_CAUSE_CODE ");
+        sql.append(" CA_TYPE_CC_CD_REL.CA_TYPE_CC_CD_REL_PK ");
+        sql.append(" FROM CA_TYPE_CC_CD_REL CA_TYPE_CC_CD_REL, G_CAUSE_CODES G_CAUSE_CODES ");
         sql.append(" WHERE CA_TYPE_CC_CD_REL.BUSINESS_UNIT IN (:businessUnits) ");
         sql.append(" AND CA_TYPE_CC_CD_REL.CA_TYPE = (:caType) ");
-        sql.append(" AND CA_TYPE_CC_CD_REL.CAUSE_CODE = GT_CATEGORY.CAUSE_CODE \n");
+        sql.append(" AND CA_TYPE_CC_CD_REL.CAUSE_CODE = G_CAUSE_CODES.CAUSE_CODE \n");
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
@@ -450,15 +450,15 @@ public class CaTypeDAO {
         StringBuilder sql = new StringBuilder(512);
         sql.append("SELECT CA_TYPE_CC_CD_REL.CA_TYPE, ");
         sql.append(" CA_TYPE_CC_CD_REL.CAUSE_CODE, ");
-        sql.append(" G_CAUSE_CODE.CAUSE_LONG_DESC, ");
+        sql.append(" G_CAUSE_CODES.CAUSE_LONG_DESC, ");
         sql.append(" CA_TYPE_CC_CD_REL.BUSINESS_UNIT, ");
         sql.append(" CA_TYPE_CC_CD_REL.ORIG_BUSINESS_UNIT, ");
-        sql.append(" CA_TYPE_CC_CD_REL.CA_TYPE_CATEGORY_CD_REL_PK ");
-        sql.append(" FROM CA_TYPE_CC_CD_REL CA_TYPE_CC_CD_REL, G_CAUSE_CODE G_CAUSE_CODE ");
+        sql.append(" CA_TYPE_CC_CD_REL.CA_TYPE_CC_CD_REL_PK ");
+        sql.append(" FROM CA_TYPE_CC_CD_REL CA_TYPE_CC_CD_REL, G_CAUSE_CODES G_CAUSE_CODES ");
         sql.append(" WHERE CA_TYPE_CC_CD_REL.BUSINESS_UNIT IN (:businessUnits) ");
         sql.append(" AND CA_TYPE_CC_CD_REL.CA_TYPE = (:caType) ");
         sql.append(" AND CA_TYPE_CC_CD_REL.CAUSE_CODE = (:causeCode) ");
-        sql.append(" AND CA_TYPE_CC_CD_REL.CAUSE_CODE = GT_CATEGORY.CAUSE_CODE \n");
+        sql.append(" AND CA_TYPE_CC_CD_REL.CAUSE_CODE = G_CAUSE_CODES.CAUSE_CODE \n");
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());

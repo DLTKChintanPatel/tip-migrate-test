@@ -6081,4 +6081,5 @@ STATUS_BEFORE = Before Stat
 STATUS_AFTER = After Stat
 AFTER_RESP = After Resp
 AFTER_DEPT = After Dept
-ENTER_A_VALID_GROUP_ID = Enter A valid Group Id
+ENTER_VALID_GROUP_ID = Enter valid Group Id
+ENTER_VALID_CASUE_CODE = Enter valid Cause Code
