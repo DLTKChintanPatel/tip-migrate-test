@@ -1,4 +1,4 @@
-// LINT_TAG B04ED408C077EC7A577F12B9C62773F26E53F2BE66EBDF090AD1926D2FC3D52C
+// LINT_TAG 2F2D4456A97D7A6D8FA345E827AA7E58D7F446001571D0E1181770B00C2C5898
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -2653,9 +2653,6 @@ public class NonconformanceService {
         if(nclinesD != null && nclinesCls != null && !nclinesCls.isEmpty() && !nclinesD.isEmpty() &&(nclinesCls.size() ==  nclinesD.size())){
             for(int i=0; i< nclinesD.size(); i++){
                 nclinesCls.get(i).setLineQty(nclinesD.get(i).getLineQty());
-                if("F".equals(nonconformance.getNcSerials())){
-                    nclinesCls.get(i).setPhysicalQty(BigDecimal.ZERO);
-                }
             }
         }
         nclinesCls.forEach((ncLineCls) -> {
@@ -3837,7 +3834,8 @@ public class NonconformanceService {
 
         List<NclineCls> nclineClsList = nonconformanceDAO.getNclinesCls(aNonconformance.getNcsn(), aNonconformance.getBusinessUnit());
         if(nclineClsList == null || nclineClsList.isEmpty()){
-            insertIntoNclineClsFromNclineD(nclineDList, insertNcSerialClsIfBlank, aNonconformance.getNcQtyNc());
+            boolean isNonSerialized = "F".equals(aNonconformance.getNcSerials()) && "F".equals(aNonconformance.getNcLotControlled());
+            insertIntoNclineClsFromNclineD(nclineDList, insertNcSerialClsIfBlank, aNonconformance.getNcQtyNc(), isNonSerialized);
         }
     }
 
@@ -3855,7 +3853,7 @@ public class NonconformanceService {
         }
     }
 
-    private void insertIntoNclineClsFromNclineD(List<NclineD> nclineDList, boolean insertNcSerialCls, BigDecimal totalPhysicalQty) throws SQLException, IllegalAccessException, InvocationTargetException{
+    private void insertIntoNclineClsFromNclineD(List<NclineD> nclineDList, boolean insertNcSerialCls, BigDecimal totalPhysicalQty, boolean isNonSerializedNc) throws SQLException, IllegalAccessException, InvocationTargetException{
         boolean hasDisposition = false;
         long ncsn = 0;
         String businessUnit = null;
@@ -3867,13 +3865,18 @@ public class NonconformanceService {
             req.setNcLetter(nclineD.getNcLetter());
             req.setLineNumber(nclineD.getLineNumber());
             BigDecimal physicalQty;
-            if(nclineD.getLineQty().compareTo(physicalQtyLeft) < 0) {
-                physicalQty = nclineD.getLineQty();
-                physicalQtyLeft = physicalQtyLeft.subtract(nclineD.getLineQty());
+            if(isNonSerializedNc && nclineDList.size() > 1) {
+                physicalQty = BigDecimal.ZERO;  //If NC is non serialized andd has multiple letter then set physical qty to ZERO, then let user to enter the value
             } else {
-                physicalQty = physicalQtyLeft;
-                physicalQtyLeft = BigDecimal.ZERO;
+                if(nclineD.getLineQty().compareTo(physicalQtyLeft) < 0) {
+                    physicalQty = nclineD.getLineQty();
+                    physicalQtyLeft = physicalQtyLeft.subtract(nclineD.getLineQty());
+                } else {
+                    physicalQty = physicalQtyLeft;
+                    physicalQtyLeft = BigDecimal.ZERO;
+                }
             }
+            
             if(checkModifyNclineD(req).isModifiable()) {
                 NclineCls nclineCls = new NclineCls();
                 setFildsInNclineCls(nclineCls, nclineD, physicalQty);
