@@ -62,13 +62,14 @@ import './receivingInspection/receivingInspection';
 import './codeMaintenance/dmCategory/dmCategory';
 import './codeMaintenance/keyWord/keyWord';
 
+
 import './auditAdministration/auditTypeToCommonCrit/amAuditTypeToCommonRelation';
 import './auditAdministration/commodityToCommonCrit/amCommodityToCommonRelation';
 import './auditAdministration/processToCommonCrit/amProcessToCommonRelation';
 import './auditAdministration/partGroupToCommonCrit/amPartGroupToCommonRelation';
 // import './codeMaintenance/keyWord/keyWord';
 
-// import './codeMaintenance/department/department';
+import './codeMaintenance/department/department';
 import DataService from '../common/dataservice/dataService';
 import error from './error/error';
 import ComponentController from './components.controller';

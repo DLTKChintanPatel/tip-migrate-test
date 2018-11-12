@@ -79,6 +79,21 @@
     <ui-view></ui-view>
 </div>
 
+<div id="print-view-container">
+    <div class="Header-drawable-wrapper">
+        <ul class="nav nav-tabs" role="tablist">
+            <li id="caList" role="presentation" ui-sref-active="active">
+                <a id="tab_7" ng-attr-title="{{vm.vari[0].APPROVALS_NOTIFICATIONS}}" class="inner_tab wrap-lablel" ui-sref="app.dmcategory.dmcategoryformview.apprsnotifications" aria-controls="tab_disposition"
+                    role="tab">
+                    {{vm.vari[0].APPROVALS_NOTIFICATIONS}}
+                </a>
+            </li>
+            
+        </ul>
+        <ui-view></ui-view>
+    </div>
+</div>
+
 <!-- Warning Modal -->
 <div class="modal fade" id="warningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">

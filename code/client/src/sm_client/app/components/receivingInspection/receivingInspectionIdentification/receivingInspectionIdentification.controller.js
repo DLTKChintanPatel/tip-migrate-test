@@ -1,4 +1,4 @@
-// LINT_TAG 9485FB62D2963299F064503CC3694D27313C44E782F71F6308066A0BF2880C22
+// LINT_TAG 164D78A8C8088BB0E6155E3D53F764789E4F858A83EC5A61BBCB9AF9D2FC6670
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../receivingInspection.controller'
@@ -34,7 +34,9 @@ import {
 } from '../../common/locationFindForm/locationFindForm.controller';
 import {
     showInfoDrilldown
-} from '../../common/infoDrilldownForm/infoDrilldownForm.controller'
+} from '../../common/infoDrilldownForm/infoDrilldownForm.controller';
+
+import {openRISerialNumberModal} from '../receivingInspectionModals/RISerialNumber/RISerialNumber.controller';
 class ReceivingInspectionIdentificationController extends ReceivingInspectionController {
     constructor(receivingInspectionIdentificationService, dataService, $state, receivingInspectionDomain, $stateParams, $q, $scope, $location, $timeout, receivingInspectionService) {
         super("receivingInspectionIdentification", receivingInspectionIdentificationService, dataService, $state, receivingInspectionDomain, $stateParams, $q, $scope, $timeout);
@@ -188,6 +190,20 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
             };
             showInfoDrilldown(this, caption, params)
         }
+    }
+
+    openAddOrRemoveSerialModal() {
+        openRISerialNumberModal();
+        this.scope.$broadcast('INITIALIZE_SERIAL_MODAL');
+    }
+
+    updateSerialList(data) {
+        this.domain.modifiedRiIdentRec.serials = data;
+        this.valueChanged();
+    }
+
+    reinspectRecord() {
+        this.domain.modifiedRiIdentRec.riRecord.reinspect = true;
     }
 
 }

@@ -1,7 +1,7 @@
-// LINT_TAG 2179D27CDFFB8D0B30125D77D82B6AA4C702E98569DDCBF09E98D2AE09812F3B
+// LINT_TAG 9F87ED2F82598D94C667995C95C65877610AF3F2B6DCA2CC21AE96D841D79022
 'use strict';
 import ReceivingInspectionController from './receivingInspection.controller'
-
+import {openRIInitiationModal} from './receivingInspectionModals/RIInitiation/RIInitiation.controller';
 class ReceivingInspectionStateController extends ReceivingInspectionController {
     constructor(dataService, receivingInspectionDomain, receivingInspectionService, $state, $stateParams, $q, $scope, $timeout){
         super('receivingInspection', receivingInspectionService, dataService, $state, receivingInspectionDomain, $stateParams, $q, $scope,$timeout);
@@ -107,6 +107,14 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
             }
         });
         this.segmentScope.$broadcast('SAVE_RECEIVING_INSPECTION_CHANGES');
+    }
+
+    openInitiationModal(){
+        openRIInitiationModal(this);
+    }
+
+    RIInitiationClickOK(data) {
+        let value = this;
     }
 }
 
