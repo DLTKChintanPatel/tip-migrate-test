@@ -1,4 +1,4 @@
-// LINT_TAG F49214AE7FF1DFB7BAF2BDAA71724FC58FF5FC4E0F825E624A5FFC41AA61DCEC
+// LINT_TAG 43D198079FD93EAA8AE43861721976C249C8813137CA405A6D7B47D9DF32F913
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -977,7 +977,11 @@ class DataService {
         if ( gridSetting.selectedRowKeys ) {
             delete gridSetting.selectedRowKeys;
         }
+        if(gridSetting.filterValue) {
+            delete gridSetting.filterValue;
+        }
         var settings = JSON.stringify( gridSetting );
+        
         const params = {
             "loginId":    user.getLoginId(),
             "moduleId":   'WEB',

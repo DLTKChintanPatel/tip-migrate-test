@@ -1,4 +1,4 @@
-// LINT_TAG 4C1BF562BD821F79C8721C07DFD84CD4771E50F062220078D3E7B8289E29273D
+// LINT_TAG 55AE3D0C54718F85689F3DED6BA65A7631A67E8321EB5BA420963C902A08262A
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -111,7 +111,7 @@ class TransferController extends ComponentController {
 
         angular.element('#successForce').modal('hide');
 
-        if ( this.userData.moduleId != this.enums.MODULE_NAME.SFE && this.userData.showDashboard ) {
+        if ( (this.vari[0].DEMO_ENVIRONMENT == 'TRUE' || this.userData.moduleId != this.enums.MODULE_NAME.SFE) && this.userData.showDashboard ) {
             this.$state.go('app.dashboard');
             return;
         }
