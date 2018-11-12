@@ -1,4 +1,4 @@
-// LINT_TAG C2A48A87E08CB2B6B930907E5A2C54010A8241B1D915652F82C7156994ACB844
+// LINT_TAG 573740585A6A09ECF51B542AA635457D4A45FFDECE9CD4C38EB5D704F0DAFBF1
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -16,6 +16,8 @@ import RINonTraceableResult from './receivingInspectionResult/nonTraceableResult
 import receivingInspectionService from './receivingInspection.svc';
 import receivingInspectionDomain from './receivingInspection.domain';
 import messageDialogBox from '../messageDialogBox/messageDialogBox';
+import RIInitiation from './receivingInspectionModals/RIInitiation/RIInitiation.js';
+import RISerialNumber from './receivingInspectionModals/RISerialNumber/RISerialNumber';
 
 import 'angular-ui-sortable';
 let receivingInspection = angular.module('app.receivinginspection', [
@@ -26,7 +28,9 @@ let receivingInspection = angular.module('app.receivinginspection', [
     receivingInspectionCriteria.name,
     RINonTraceableResult.name,
     RITraceableResult.name,
-    messageDialogBox.name
+    messageDialogBox.name,
+    RIInitiation.name,
+    RISerialNumber.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
