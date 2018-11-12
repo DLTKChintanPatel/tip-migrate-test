@@ -1,4 +1,4 @@
-// LINT_TAG 366539882AF4D6D2F2F26233DFE2A6BF114C5FF2ECDBEF8CA577D55BBFFB14E5
+// LINT_TAG ACF82C797C130A13D73D06D47F00C4A69271781D73E0BBDC6C916AC7933CA9C8
 'use strict';
 import $log from 'hlog';
 import ExportLicenseController from './../exportLicense.controller';
@@ -43,6 +43,13 @@ class ExportLicenseCountryCodeRelController extends ExportLicenseController {
             self.domain.exportLicenseRelations = angular.copy(self.domain.orignialExportLicenseRelations);
             self.loadGridData();
         } );
+
+        $scope.$on('EXPORT_LICENSE_CHANGED', function (event, arg) {
+            self.initData();
+            getGridInstance(self.countryCodeRelationListGridContainer).cancelEditData()
+            self.domain.exportLicenseRelations = angular.copy(self.domain.orignialExportLicenseRelations);
+            self.loadGridData();
+        });
 
         $scope.$on('tip:logout', (event) => {
             $log.info("exportLicenseCountryCodeRel tip:logout");
