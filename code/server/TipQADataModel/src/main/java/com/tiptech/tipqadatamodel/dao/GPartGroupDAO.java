@@ -1,4 +1,4 @@
-// LINT_TAG 61718CBC903F3A2B9609985183BFA3D2B1C768F7D07D33D54AA594BFDC8DE04B
+// LINT_TAG E278EC86210FFAC91CC6DBAC00AE39426FA8A679D0A461BD96029651B6B6475D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -91,11 +91,11 @@ public class GPartGroupDAO {
             nativeQueryStr.append(" GClauseCode.CLAUSE_DESC as clauseDesc, ");
             nativeQueryStr.append(" GClauseCode.CLAUSE_MTSN as clauseMtsn, ");
             nativeQueryStr.append(" GClauseCode.ATTACHMENT_GRP as attachmentGrp ");
-            nativeQueryStr.append(" FROM ");
-            nativeQueryStr.append(" G_PART_GROUP_TO_CLAUSE_REL GPartGroupToClauseRel, G_CLAUSE_CODE GClauseCode ");
+            nativeQueryStr.append(" FROM G_PART_GROUP_TO_CLAUSE_REL GPartGroupToClauseRel");
+            nativeQueryStr.append(" INNER JOIN G_CLAUSE_CODE GClauseCode ON GPartGroupToClauseRel.CLAUSE_CODE = GCLauseCode.CLAUSE_CODE ");
+            nativeQueryStr.append("    AND GCLauseCode.BUSINESS_UNIT = GPartGroupToClauseRel.ORIG_BUSINESS_UNIT ");
             nativeQueryStr.append(" WHERE ");
             nativeQueryStr.append(" GPartGroupToClauseRel.PART_GROUP like (:PARTGROUP) ");
-            nativeQueryStr.append(" AND GPartGroupToClauseRel.CLAUSE_CODE = GCLauseCode.CLAUSE_CODE ");
             nativeQueryStr.append(" AND GPartGroupToClauseRel.BUSINESS_UNIT IN (:BULIST) ");
             Session session = sessionFactory.getCurrentSession();
             NativeQuery partGroupToClauseRelQuery = session.createNativeQuery(nativeQueryStr.toString());
