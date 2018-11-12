@@ -1,4 +1,4 @@
-// LINT_TAG CE30A31531EAEBDABC0639472E43F5BAF9F8EDAA397FC610C4C95758CB04D6FA
+// LINT_TAG E6293770D1438AAFBE54CB562DE3F023570E5FE3583CB017DFB4579F8C9B7258
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,11 +8,14 @@ package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.domain.AmPwadmin;
 import com.tiptech.tipqadatamodel.domain.AmType;
+import com.tiptech.tipqadatamodel.dto.AmCommonCriteriaHistRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AmToCaRelReportDTO;
 import com.tiptech.tipqadatamodel.dto.AmTypeToCommCritAuditListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AmTypeToCommCritAuditListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AmTypeToCommCritListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AmTypeToCommCritListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.AuditCommonCriteriaUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.AuditCommonCriteriaUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AuditCompletionReportDTO;
 import com.tiptech.tipqadatamodel.dto.AuditScheduleCalendarReportRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AuditScheduleReportRequestDTO;
@@ -81,7 +84,6 @@ import com.tiptech.tipqaservices.service.PartGroupService;
 import com.tiptech.tipqaservices.service.ProcessCodeService;
 import com.tiptech.tipqaservices.service.RecordLockingService;
 import com.tiptech.tipqaservices.service.UserService;
-import static com.tiptech.tipqaweb.controller.NonconformanceController.logger;
 import java.util.List;
 import javax.servlet.ServletContext;
 import javax.servlet.http.HttpServletRequest;
@@ -480,6 +482,39 @@ public class AuditController {
         return response;
     }
     
+    @RequestMapping(value = "/audit/updateAmCommonCriteria", method = RequestMethod.PUT)
+    public @ResponseBody AuditCommonCriteriaUpdateResponseDTO updateAmCommonCriteria(@RequestBody AuditCommonCriteriaUpdateRequestDTO request) {
+        AuditCommonCriteriaUpdateResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = auditService.updateAmCommonCriteria(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new AuditCommonCriteriaUpdateResponseDTO();
+            response.setMessage("Service failed due to unexpected exception : \n"+ e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            
+        }   
+        return response;
+    }
+    
+    @RequestMapping(value = "/audit/getAmCommonCriteriaHist", method = RequestMethod.PUT)
+    public @ResponseBody GetAuditCommonCriteriaListResponseDTO getAmCommonCriteriaHist(@RequestBody AmCommonCriteriaHistRequestDTO request) {
+        GetAuditCommonCriteriaListResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = auditService.getAmCommonCriteriaHist(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new GetAuditCommonCriteriaListResponseDTO();
+            response.setMessage("Service failed due to unexpected exception : \n"+ e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            
+        }   
+        return response;
+    }
     
     @RequestMapping(value = "/audit/amCommToCommonCritSaveOrUpdate", method = RequestMethod.PUT)
     public @ResponseBody AmCommToCritSaveOrUpdateRequestDTO amCommodityToCommonCritSaveOrUpdate(@RequestBody AmCommToCritSaveOrUpdateRequestDTO request) {
@@ -1023,7 +1058,7 @@ public class AuditController {
         return response;
     }
         
-    @RequestMapping(value = "/audit/amToCaRelationReport", consumes = MediaType.APPLICATION_FORM_URLENCODED_VALUE, method = RequestMethod.POST)
+    @RequestMapping(value = "/audit/amToCaRelationReport", consumes = APPLICATION_FORM_URLENCODED_VALUE, method = RequestMethod.POST)
     public ResponseEntity<byte[]> amToCaRelationReport(@ModelAttribute AmToCaRelReportDTO req) {
         ResponseEntity<byte[]> response = null;
         try {
@@ -1053,7 +1088,7 @@ public class AuditController {
         return response;
     }
     
-    @RequestMapping(value = "/audit/auditCompletionReport", consumes = MediaType.APPLICATION_FORM_URLENCODED_VALUE, method = RequestMethod.POST)
+    @RequestMapping(value = "/audit/auditCompletionReport", consumes = APPLICATION_FORM_URLENCODED_VALUE, method = RequestMethod.POST)
     public ResponseEntity<byte[]> auditCompletionReport(@ModelAttribute AuditCompletionReportDTO req) {
         ResponseEntity<byte[]> response = null;
         try {
@@ -1083,7 +1118,7 @@ public class AuditController {
         return response;
     }
     
-    @RequestMapping(value = "/audit/auditScheduleReport", consumes = MediaType.APPLICATION_FORM_URLENCODED_VALUE, method = RequestMethod.POST)
+    @RequestMapping(value = "/audit/auditScheduleReport", consumes = APPLICATION_FORM_URLENCODED_VALUE, method = RequestMethod.POST)
     public ResponseEntity<byte[]> auditScheduleReport(@ModelAttribute AuditScheduleReportRequestDTO req) {
         ResponseEntity<byte[]> response = null;
         try {
@@ -1113,7 +1148,7 @@ public class AuditController {
         return response;
     }
     
-    @RequestMapping(value = "/audit/auditScheduleCalendarReport", consumes = MediaType.APPLICATION_FORM_URLENCODED_VALUE, method = RequestMethod.POST)
+    @RequestMapping(value = "/audit/auditScheduleCalendarReport", consumes = APPLICATION_FORM_URLENCODED_VALUE, method = RequestMethod.POST)
     public ResponseEntity<byte[]> auditScheduleCalendarReport(@ModelAttribute AuditScheduleCalendarReportRequestDTO req) {
         ResponseEntity<byte[]> response = null;
         try {

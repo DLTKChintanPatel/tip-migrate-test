@@ -1,8 +1,10 @@
-// LINT_TAG 3EF69DE4A725A138B0D190E1F92F21118650368E6F139D9C5EE6A73137C89C7F
+// LINT_TAG A4840362CE1173A68D3F82C361896D6C41485F616F3A8A47BA9E7188B1AC348
 package com.tiptech.tipqaweb.controller;
 
+import com.tiptech.tipqaservices.dto.BusinessUnitOnlyRequestDTO;
 import com.tiptech.tipqaservices.dto.ItemMasterRequestDTO;
 import com.tiptech.tipqaservices.dto.ItemMasterResponseDTO;
+import com.tiptech.tipqaservices.dto.StringListResponseDTO;
 import com.tiptech.tipqaservices.service.ItemMasterService;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -28,9 +30,24 @@ public class ItemMasterController {
             if (req != null && req.validate()) {
                 return itemMasterService.getItemMaster( req );
             }
-        } catch (Exception e) {
+        } catch (Throwable e) {
             logger.error(e.getMessage(), e);
             response = new ItemMasterResponseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "itemMaster/getPartFamilies", method = RequestMethod.PUT)
+    public @ResponseBody StringListResponseDTO getPartFamilies(@RequestBody BusinessUnitOnlyRequestDTO req) {
+        StringListResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                return itemMasterService.getPartFamilies( req );
+            }
+        } catch (Throwable e) {
+            logger.error(e.getMessage(), e);
+            response = new StringListResponseDTO();
             response.setMessage(e.getMessage());
         }
         return response;

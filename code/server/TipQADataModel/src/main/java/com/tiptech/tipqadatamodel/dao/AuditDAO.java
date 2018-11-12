@@ -1,4 +1,4 @@
-// LINT_TAG F23DF785E9FEB9BEED1162ABEF3435A5B3C98A792DAF8375A0001CB56D99E970
+// LINT_TAG CC9E695E43006628EC7CA4E6F55890D815A198366D993149B1CB5234AB22876
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -846,6 +846,58 @@ public class AuditDAO extends BaseDAO{
         cr.add(Restrictions.eq("RStatus", "A"));
         List<AmCommCrit> critList = cr.list();
         return critList;
+    }
+    
+    public AmCommCrit getAmCommonCriteria(String critCode, List<String> businessUnitList) {   
+        StringBuilder sql = new StringBuilder(512);
+        if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
+            sql.append("SELECT * FROM AM_COMM_CRIT  \n");
+        }else{
+            sql.append("SELECT TOP 1 * FROM AM_COMM_CRIT  \n");
+        }
+        
+        sql.append(" WHERE AM_COMM_CRIT.BUSINESS_UNIT IN :businessUnitList \n");
+        
+        if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
+            sql.append(" AND ROWNUM = 1 \n");
+        }
+                
+        if(!StringHelper.isNullorEmpty(critCode)){
+            sql.append("and AM_COMM_CRIT.CRIT_CODE = :critCode \n");
+        }
+ 
+         Session session = sessionFactory.getCurrentSession();
+         SQLQuery query = session.createSQLQuery(sql.toString());
+        
+        if(!StringHelper.isNullorEmpty(critCode)){
+           query.setParameter("critCode", critCode);
+        }
+
+        query.setParameterList("businessUnitList", businessUnitList);        
+        
+        List<Object[]> queryResponse = query.list();
+        AmCommCrit response = new AmCommCrit();
+        for (Object item[] : queryResponse) {
+            response.setCritSn(((Number) item[0]).longValue());
+            response.setCritCode((String)item[1]);
+            response.setCritDesc((String)item[2]);
+            response.setCritRev(((Number) item[3]).longValue());
+            response.setCritDate((Date)item[4]);
+            response.setCritCodeOrder(((Number) item[5]).longValue());
+            response.setWhoModified((String)item[6]);
+            response.setSkillLevel((String)item[7]);
+            response.setInstMtsn(((Number) item[8]).longValue());
+            response.setMinScore(((BigDecimal) item[9]));
+            response.setMaxScore(((BigDecimal) item[10]));
+            response.setWeight(((BigDecimal) item[11]));
+            response.setPassFailRequired((String)item[12]);
+            response.setRStatus((String)item[13]);
+            response.setAttachmentGrp(((Number) item[14]).longValue());
+            response.setBusinessUnit((String)item[15]);
+            response.setAttachmentGrpTemplate(((Number) item[16]).longValue());
+            response.setAmCommCritPk(((Number) item[17]).longValue());
+        }
+        return response;
     }
     
 //    public List<AuditTypeCommonCritDTO> getAuditTypeCommonCriteria(String auditType, String bu, String status) throws Exception {
@@ -2605,5 +2657,45 @@ public class AuditDAO extends BaseDAO{
         }
         
         return response;
+    }
+    
+    public void updateCommonCriteria(AmCommCrit commonCrit, boolean isRecordNew, AmCommCrit currentCrit) throws Exception{
+        Transaction tx = null;
+        ZNextId zNextId = null;
+        if(commonCrit.getAmCommCritPk() == 0 && isRecordNew){
+            zNextId = getNext("AM_COMM_CRIT", commonCrit.getBusinessUnit(), "CRIT_SN");
+            commonCrit.setCritSn(zNextId.getNextId());
+        }
+        Session session = sessionFactory.openSession();
+        try { 
+            tx = session.beginTransaction(); 
+            tx.setTimeout(1000); 
+            if(isRecordNew){
+                session.save(commonCrit); 
+            }
+            else{
+                currentCrit.setRStatus("I");
+                session.save(currentCrit); 
+                session.save(commonCrit); 
+            }
+
+            tx.commit(); 
+            session.close(); 
+        } catch (Exception e) { 
+            if (tx != null) { 
+                tx.rollback(); 
+            } 
+            session.close(); 
+            throw e; 
+        } 
+    }
+    
+    public List<AmCommCrit> getAmCommonCriteriaHist(Long critSn, List<String> buList) {   
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(AmCommCrit.class);
+        cr.add(Restrictions.in("businessUnit", buList));
+        cr.add(Restrictions.eq("critSn", critSn));
+        List<AmCommCrit> critList = cr.list();
+        return critList;
     }
 }
