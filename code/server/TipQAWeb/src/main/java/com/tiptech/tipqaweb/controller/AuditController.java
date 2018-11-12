@@ -14,6 +14,7 @@ import com.tiptech.tipqadatamodel.dto.AmTypeToCommCritAuditListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AmTypeToCommCritListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AmTypeToCommCritListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AuditCompletionReportDTO;
+import com.tiptech.tipqadatamodel.dto.AuditScheduleCalendarReportRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AuditScheduleReportRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AuditSchedulingQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AuditSchedulingTypeRequestDTO;
@@ -1089,6 +1090,36 @@ public class AuditController {
             if (req != null && req.validate()) {
 
                 ReportResponseDTO attachment = auditReportService.generateAuditScheduleReport(req);
+
+                byte[] contents = attachment.getAttachment();
+
+                HttpHeaders headers = new HttpHeaders();
+                headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
+                String filename = attachment.getFilename();
+                headers.setContentDispositionFormData("attachment", filename);
+                headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
+                response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+            }
+
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            HttpHeaders headers = new HttpHeaders();
+            headers.setContentDispositionFormData("", "");
+            byte[] contents = new byte[0];
+            response = new ResponseEntity<>(contents, headers, HttpStatus.INTERNAL_SERVER_ERROR);
+            //response.setMessage("Service failed due to unexpected exception.");
+
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/audit/auditScheduleCalendarReport", consumes = MediaType.APPLICATION_FORM_URLENCODED_VALUE, method = RequestMethod.POST)
+    public ResponseEntity<byte[]> auditScheduleCalendarReport(@ModelAttribute AuditScheduleCalendarReportRequestDTO req) {
+        ResponseEntity<byte[]> response = null;
+        try {
+            if (req != null && req.validate()) {
+
+                ReportResponseDTO attachment = auditReportService.generateAuditScheduleCalendarReport(req);
 
                 byte[] contents = attachment.getAttachment();
 
