@@ -1,4 +1,4 @@
-// LINT_TAG 5A05F71547E6A1F370627F4D076D2B75648720BE2A18847EE28A7502FC588AD9
+// LINT_TAG FAA2E51F35BB5236482E0627F9089E0203EF0A871C0B05BF757152C03E7C457E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -29,6 +29,7 @@ import com.tiptech.tipqadatamodel.dto.AmToCaRelationDTO;
 import com.tiptech.tipqadatamodel.dto.AuditCompletionDetailGroupsDTO;
 import com.tiptech.tipqadatamodel.dto.AuditCompletionReportDTO;
 import com.tiptech.tipqadatamodel.dto.AuditListResultDTO;
+import com.tiptech.tipqadatamodel.dto.AuditScheduleCalendarReportRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AuditScheduleReportRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AuditSchedulingQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CommonCriteriaQueryResponseDTO;
@@ -37,6 +38,7 @@ import com.tiptech.tipqadatamodel.dto.CustomDataDTO;
 import com.tiptech.tipqadatamodel.dto.PassFailCodesDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.SelectDTO;
+import com.tiptech.tipqadatamodel.dto.auditScheduleCalendarDataDTO;
 import com.tiptech.tipqadatamodel.dto.auditScheduleDataDTO;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.StringHelper;
@@ -844,6 +846,58 @@ public class AuditDAO extends BaseDAO{
         cr.add(Restrictions.eq("RStatus", "A"));
         List<AmCommCrit> critList = cr.list();
         return critList;
+    }
+    
+    public AmCommCrit getAmCommonCriteria(String critCode, List<String> businessUnitList) {   
+        StringBuilder sql = new StringBuilder(512);
+        if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
+            sql.append("SELECT * FROM AM_COMM_CRIT  \n");
+        }else{
+            sql.append("SELECT TOP 1 * FROM AM_COMM_CRIT  \n");
+        }
+        
+        sql.append(" WHERE AM_COMM_CRIT.BUSINESS_UNIT IN :businessUnitList \n");
+        
+        if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
+            sql.append(" AND ROWNUM = 1 \n");
+        }
+                
+        if(!StringHelper.isNullorEmpty(critCode)){
+            sql.append("and AM_COMM_CRIT.CRIT_CODE = :critCode \n");
+        }
+ 
+         Session session = sessionFactory.getCurrentSession();
+         SQLQuery query = session.createSQLQuery(sql.toString());
+        
+        if(!StringHelper.isNullorEmpty(critCode)){
+           query.setParameter("critCode", critCode);
+        }
+
+        query.setParameterList("businessUnitList", businessUnitList);        
+        
+        List<Object[]> queryResponse = query.list();
+        AmCommCrit response = new AmCommCrit();
+        for (Object item[] : queryResponse) {
+            response.setCritSn(((Number) item[0]).longValue());
+            response.setCritCode((String)item[1]);
+            response.setCritDesc((String)item[2]);
+            response.setCritRev(((Number) item[3]).longValue());
+            response.setCritDate((Date)item[4]);
+            response.setCritCodeOrder(((Number) item[5]).longValue());
+            response.setWhoModified((String)item[6]);
+            response.setSkillLevel((String)item[7]);
+            response.setInstMtsn(((Number) item[8]).longValue());
+            response.setMinScore(((BigDecimal) item[9]));
+            response.setMaxScore(((BigDecimal) item[10]));
+            response.setWeight(((BigDecimal) item[11]));
+            response.setPassFailRequired((String)item[12]);
+            response.setRStatus((String)item[13]);
+            response.setAttachmentGrp(((Number) item[14]).longValue());
+            response.setBusinessUnit((String)item[15]);
+            response.setAttachmentGrpTemplate(((Number) item[16]).longValue());
+            response.setAmCommCritPk(((Number) item[17]).longValue());
+        }
+        return response;
     }
     
 //    public List<AuditTypeCommonCritDTO> getAuditTypeCommonCriteria(String auditType, String bu, String status) throws Exception {
@@ -2272,7 +2326,7 @@ public class AuditDAO extends BaseDAO{
         return sql.toString();
     }
     
-    public List<auditScheduleDataDTO> auditCompletionAuditsReport(AuditScheduleReportRequestDTO req, List<String> businessUnitList, String loginId){
+    public List<auditScheduleDataDTO> auditScheduleReport(AuditScheduleReportRequestDTO req, List<String> businessUnitList, String loginId){
         
         StringBuilder sql = new StringBuilder(512);
         
@@ -2291,8 +2345,8 @@ public class AuditDAO extends BaseDAO{
         }
         
         sql.append(" WHERE 1=1 \n" +
-                " and am_record.Audit_status IN :auditStatus \n" +
-                " and ( (am_record.R_STATUS = 'A')) \n" +
+                " and AM_RECORD.AUDIT_STATUS IN :auditStatus \n" +
+                " and ( (AM_RECORD.R_STATUS = 'A')) \n" +
                 " AND (AM_RECORD.BUSINESS_UNIT IN :businessUnitList) \n" +
                 " AND  AM_RECORD.AUDIT_TYPE IN :auditType \n" +
                 " AND ( SUBSTRING(am_record.Project,1,25)  not in (select  SUBSTRING(PROJECT,1,25)  from \n" +
@@ -2443,5 +2497,205 @@ public class AuditDAO extends BaseDAO{
         }
         
         return response;
+    }
+    
+    public List<auditScheduleCalendarDataDTO> auditScheduleCalendarReport(AuditScheduleCalendarReportRequestDTO req, List<String> businessUnitList, String loginId){
+        
+        StringBuilder sql = new StringBuilder(512);
+        
+        sql.append(" SELECT  AM_RECORD.BUSINESS_UNIT, AM_RECORD.AMSN,AM_RECORD.AUDIT_TYPE,AM_RECORD.SCHEDULED_DATE,   \n" +
+                " AM_RECORD.DATE_STARTED, AM_RECORD.DATE_COMPLETED,AM_RECORD.AUDIT_STATUS, CORRECT.CANUMBER, CORRECT.CA_STATUS FROM  AM_RECORD \n");
+        
+        if(!StringHelper.isNullorEmpty(req.getPartNumber())){
+            sql.append(" LEFT JOIN AM_AUDIT_TO_PN ON AM_RECORD.AMSN = AM_AUDIT_TO_PN.AMSN AND AM_RECORD.BUSINESS_UNIT = AM_AUDIT_TO_PN.BUSINESS_UNIT \n");
+        }
+        
+        sql.append(" LEFT JOIN CORRECT ON CORRECT.MOD_LINK_SN = AM_RECORD.AMSN AND CORRECT.BUSINESS_UNIT = AM_RECORD.BUSINESS_UNIT AND CORRECT.MOD_LINK_FROM = 'AM' \n");
+        
+        sql.append(" WHERE 1=1 \n" +
+                " and AM_RECORD.AUDIT_STATUS IN :auditStatus \n" +
+                " and ( (AM_RECORD.R_STATUS = 'A')) \n" +
+                " AND (AM_RECORD.BUSINESS_UNIT IN :businessUnitList) \n" +
+                " AND  AM_RECORD.AUDIT_TYPE IN :auditType \n" +
+                " AND ( SUBSTRING(AM_RECORD.PROJECT,1,25)  not in (select  SUBSTRING(PROJECT,1,25)  from \n" +
+                " G_PROJECT_ID_REL WHERE  (LOGINID = :loginId) \n" +
+                " AND (BUSINESS_UNIT IN :businessUnitList)) ) \n");
+        
+        if(req.getAmSn() != null){
+            sql.append("and AM_RECORD.AMSN = " + req.getAmSn() + " \n");
+        }
+        
+        if(!StringHelper.isNullorEmpty(req.getSupplier())){
+           if(req.getSupplier().contains("_") || req.getSupplier().contains("%"))
+           {
+               sql.append("and AM_RECORD.SUPPLIER LIKE '" + req.getSupplier() + "' \n");
+           }
+           else{
+               sql.append("and AM_RECORD.SUPPLIER = '" + req.getSupplier() + "' \n");
+           }
+        }
+        
+        if(!StringHelper.isNullorEmpty(req.getLocation())){
+           if(req.getLocation().contains("_") || req.getLocation().contains("%"))
+           {
+               sql.append("and AM_RECORD.LOCATION LIKE '" + req.getLocation() + "' \n");
+           }
+           else{
+               sql.append("and AM_RECORD.LOCATION = '" + req.getLocation() + "' \n");
+           }
+        }
+        
+        if(!StringHelper.isNullorEmpty(req.getFactoryCode())){
+           if(req.getFactoryCode().contains("_") || req.getFactoryCode().contains("%"))
+           {
+               sql.append("and AM_RECORD.FACTORY_CODE LIKE '" + req.getFactoryCode() + "' \n");
+           }
+           else{
+               sql.append("and AM_RECORD.FACTORY_CODE = '" + req.getFactoryCode() + "' \n");
+           }
+        }
+        
+        if(!StringHelper.isNullorEmpty(req.getAssignedTo())){
+           if(req.getAssignedTo().contains("_") || req.getAssignedTo().contains("%"))
+           {
+               sql.append("and AM_RECORD.ASSIGNED_TO LIKE '" + req.getAssignedTo() + "' \n");
+           }
+           else{
+               sql.append("and AM_RECORD.ASSIGNED_TO = '" + req.getAssignedTo() + "' \n");
+           }
+        }
+        
+        if(!StringHelper.isNullorEmpty(req.getToBeAudited())){
+           if(req.getToBeAudited().contains("_") || req.getToBeAudited().contains("%"))
+           {
+               sql.append("and AM_RECORD.TO_BE_AUDITED LIKE '" + req.getToBeAudited() + "' \n");
+           }
+           else{
+               sql.append("and AM_RECORD.TO_BE_AUDITED = '" + req.getToBeAudited() + "' \n");
+           }
+        }
+        
+        if(!StringHelper.isNullorEmpty(req.getProcessCode())){
+           if(req.getProcessCode().contains("_") || req.getProcessCode().contains("%"))
+           {
+               sql.append("and AM_RECORD.PROCESS LIKE '" + req.getProcessCode() + "' \n");
+           }
+           else{
+               sql.append("and AM_RECORD.PROCESS = '" + req.getProcessCode() + "' \n");
+           }
+        }
+        
+        if(!StringHelper.isNullorEmpty(req.getProgramCode())){
+           if(req.getProgramCode().contains("_") || req.getProgramCode().contains("%"))
+           {
+               sql.append("and AM_RECORD.PROGRAM_CODE LIKE '" + req.getProgramCode() + "' \n");
+           }
+           else{
+               sql.append("and AM_RECORD.PROGRAM_CODE = '" + req.getProgramCode() + "' \n");
+           }
+        }
+        
+        if(!StringHelper.isNullorEmpty(req.getSiteCode())){
+           if(req.getSiteCode().contains("_") || req.getSiteCode().contains("%"))
+           {
+               sql.append("and AM_RECORD.SITE_CODE LIKE '" + req.getSiteCode() + "' \n");
+           }
+           else{
+               sql.append("and AM_RECORD.SITE_CODE = '" + req.getSiteCode() + "' \n");
+           }
+        }
+        
+        if(!StringHelper.isNullorEmpty(req.getPartNumber())){
+           if(req.getPartNumber().contains("_") || req.getPartNumber().contains("%"))
+           {
+               sql.append("and AM_AUDIT_TO_PN.CA_PN LIKE '" + req.getPartNumber() + "' \n");
+           }
+           else{
+               sql.append("and AM_AUDIT_TO_PN.CA_PN = '" + req.getPartNumber() + "' \n");
+           }
+        }
+        
+        if(!StringHelper.isNullorEmpty(req.getDateTo())){
+            sql.append(" and AM_RECORD.SCHEDULED_DATE < '" + req.getDateTo() + "' \n");
+        }
+        if(!StringHelper.isNullorEmpty(req.getDateFrom())){
+            sql.append(" and AM_RECORD.SCHEDULED_DATE > '" + req.getDateFrom() + "' \n");
+        }
+        
+        if(req.getGroupBy().equals("A")){
+            sql.append(" ORDER BY AM_RECORD.AUDIT_TYPE , AM_RECORD.AMSN \n");
+        }
+        if(req.getGroupBy().equals("D")){
+            sql.append(" ORDER BY AM_RECORD.SCHEDULED_DATE , AM_RECORD.AMSN \n");
+        }
+        if(req.getGroupBy().equals("T")){
+            sql.append(" ORDER BY AM_RECORD.ASSIGNED_TO , AM_RECORD.AMSN \n");
+        }
+        
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        
+        query.setParameterList("businessUnitList", businessUnitList);
+        query.setParameterList("auditType", req.getAuditType());
+        query.setParameter("loginId", loginId);
+        query.setParameterList("auditStatus", req.getAuditStatus());
+                
+        List<Object[]> queryResponse = query.list();
+        List<auditScheduleCalendarDataDTO> response = new ArrayList<>();
+        for (Object item[] : queryResponse) {
+            auditScheduleCalendarDataDTO temp = new auditScheduleCalendarDataDTO();
+            temp.setBusinessUnit((String)item[0]);
+            temp.setAmSn(((Number) item[1]).longValue());
+            temp.setAuditType((String)item[2]);
+            temp.setScheduleDate((Date) item[3]);
+            temp.setDateStarted((Date) item[4]);
+            temp.setDateCompleted((Date) item[5]);
+            temp.setAuditStatus((String)item[6]);
+            temp.setCaNumber((String)item[7]);
+            temp.setCaStatus((String)item[8]);
+            response.add(temp);
+        }
+        
+        return response;
+    }
+    
+    public void updateCommonCriteria(AmCommCrit commonCrit, boolean isRecordNew, AmCommCrit currentCrit) throws Exception{
+        Transaction tx = null;
+        ZNextId zNextId = null;
+        if(commonCrit.getAmCommCritPk() == 0 && isRecordNew){
+            zNextId = getNext("AM_COMM_CRIT", commonCrit.getBusinessUnit(), "CRIT_SN");
+            commonCrit.setCritSn(zNextId.getNextId());
+        }
+        Session session = sessionFactory.openSession();
+        try { 
+            tx = session.beginTransaction(); 
+            tx.setTimeout(1000); 
+            if(isRecordNew){
+                session.save(commonCrit); 
+            }
+            else{
+                currentCrit.setRStatus("I");
+                session.save(currentCrit); 
+                session.save(commonCrit); 
+            }
+
+            tx.commit(); 
+            session.close(); 
+        } catch (Exception e) { 
+            if (tx != null) { 
+                tx.rollback(); 
+            } 
+            session.close(); 
+            throw e; 
+        } 
+    }
+    
+    public List<AmCommCrit> getAmCommonCriteriaHist(Long critSn, List<String> buList) {   
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(AmCommCrit.class);
+        cr.add(Restrictions.in("businessUnit", buList));
+        cr.add(Restrictions.eq("critSn", critSn));
+        List<AmCommCrit> critList = cr.list();
+        return critList;
     }
 }
