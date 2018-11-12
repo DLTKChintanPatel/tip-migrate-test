@@ -1,4 +1,4 @@
-// LINT_TAG 49C6BBCC7B9736B9E1B283E16C8D57ABD654BDB97DCED01B53A7599A0E201E5A
+// LINT_TAG 8964FB1AA83EFC1C9CA0C70DCFFDE12417F1A82C031AFE06067ADF0BB3837CD7
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -62,13 +62,13 @@ class OperationCodeDetailsController extends OperationCodeController {
         this.dateModified = this.operationRecord.dateModified ? this.dateToFrmtDate( this.operationRecord.dateModified ) : null;
         this.originalOperationRecord = angular.copy( this.operationRecord );
         this.screenIsViewOnly = false;
-        if ( this.operationRecord.rstatus == "I" || this.operationRecord.businessUnit != this.userData.businessUnit || this.userData.menuAccessMap.SFEfrmGOperation828.accessType == "V" || !this.userData.menuAccessMap.SFEfrmGOperation828.accessType ) {
+        if ( this.operationRecord.rstatus == "I" || this.operationRecord.businessUnit != this.userData.businessUnit || this.domain.accessType == "V" || !this.domain.accessType ) {
             this.screenIsViewOnly = true;
             this.domain.deleteDisable = true;
-            if ( !this.userData.menuAccessMap.SFEfrmGOperation828 ) {
+            if ( !this.domain.accessType ) {
                 this.warningMessage = this.vari[0].NOT_AUTHORIZED_G_OPERATION;
                 this.$state.go( 'error', { "data": this.warningMessage } );
-            } else if ( this.userData.menuAccessMap.SFEfrmGOperation828.accessType == "V" ) {
+            } else if ( this.domain.accessType == "V" ) {
                 this.domain.createNewDisable = true;
             }
         }

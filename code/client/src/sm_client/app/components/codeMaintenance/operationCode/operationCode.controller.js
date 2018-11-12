@@ -1,4 +1,4 @@
-// LINT_TAG 9BC2C8A5308A95F941D40BEFE8BFFF23E53472133AF381FBDE10D14D0625F2A8
+// LINT_TAG 74DB3695703A9D35E6250362CA00142638B52D532E1195CA3CF2BFB2036D1718
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -10,14 +10,14 @@ class OperationCodeController extends ComponentController{
         this.opCodeScope = $scope;
         this.Scope = $scope.vm;
         this.userData = this.dataService.getUser().getUserData();
-        if(!this.userData.menuAccessMap.SFEfrmGOperation828){
-            this.warningMessage = "You are not authorized to access operation Codes";
-            this.$state.go('error', {data: this.warningMessage });
-        } else if(this.userData.menuAccessMap.SFEfrmGOperation828.accessType == "E"){
-            this.screenViewOnly = false;
-        } else if (this.userData.menuAccessMap.SFEfrmGOperation828.accessType =="V"){
-            this.screenViewOnly = true;
-        }
+        // if(!this.userData.menuAccessMap.SFEfrmGOperation828){
+        //     this.warningMessage = "You are not authorized to access operation Codes";
+        //     this.$state.go('error', {data: this.warningMessage });
+        // } else if(this.userData.menuAccessMap.SFEfrmGOperation828.accessType == "E"){
+        //     this.screenViewOnly = false;
+        // } else if (this.userData.menuAccessMap.SFEfrmGOperation828.accessType =="V"){
+        //     this.screenViewOnly = true;
+        // }
          this.vari = this.dataService.returnLanguage();
         // if (!this.vari) {
         //     this.initLanguage($timeout);
