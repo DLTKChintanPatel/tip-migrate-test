@@ -43,6 +43,11 @@
             <div class="fixed-length" style="width: 120px;">{{vm.vari[0].REVERSE }}</div>
         </button>
     </div>
+    <div id="initiate">
+        <button class="btn btn-primary" type="button" title="{{vm.vari[0].INITIATE }}" ng-attr-title="{{vm.vari[0].INITIATE }}" ng-click="vm.openInitiationModal()">
+            <div class="fixed-length" style="width: 120px;">{{vm.vari[0].INITIATE }}</div>
+        </button>
+    </div>
 
     <div class="pull-right">
         <button class="btn" title="Beginning" ng-disabled="!vm.allowFirst()" ng-click="vm.firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
@@ -53,9 +58,9 @@
                 class="glyphicon glyphicon-plus noMargin"></i></button>
         <button class="btn" title="Delete" ng-disabled="!vm.canDelete()" ng-hide="vm.hideDelete()" ng-click="vm.deleteWarning()"><i
                 class="glyphicon glyphicon-minus noMargin"></i></button> -->
-        <button class="btn" title="Save" ng-disabled="!vm.canSave()" ng-hide="vm.hideSave()" ng-click="vm.saveData()"><i
+        <button class="btn" title="Save" ng-disabled="!vm.canSave()" ng-click="vm.saveChanges()"><i
                 class="glyphicon glyphicon-ok noMargin"></i></button>
-        <button class="btn" title="Cancel" ng-disabled="!vm.canCancel()" ng-hide="vm.hideCancel()" ng-click="vm.cancelData()"><i
+        <button class="btn" title="Cancel" ng-disabled="!vm.canCancel()" ng-click="vm.cancelChanges()"><i
                 class="glyphicon glyphicon-remove noMargin"></i></button>
         <!-- <button class="btn" ng-attr-title="{{vm.vari[0].AUDIT_TRAIL}}" ng-click="vm.showAuditTrail('RI', vm.risn)"><i
                 class="fa fa-history"></i></button>
@@ -103,3 +108,6 @@
     </ul>
     <ui-view></ui-view>
 </div>
+
+<!-- Initiation Modal -->
+<riinitiationmodal parentscope="vm" okfunction="RIInitiationClickOK"></riinitiationmodal>

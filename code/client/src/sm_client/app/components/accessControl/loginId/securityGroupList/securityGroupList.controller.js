@@ -1,4 +1,4 @@
-// LINT_TAG 27E2D50F7D6FA9A70859073E8E1648BFF32D3C76E473EB0DC5C07099F927127C
+// LINT_TAG 4A996BBB1BB12020CAE8FE55F61FC5704A940E2226BA54ADF1C3A9A0EF922940
 'use strict';
 import $log from 'hlog';
 import LoginIdController from '../loginId.controller';
@@ -312,7 +312,7 @@ class securityGroupListController extends LoginIdController {
             } else {
                 if (data.allBusinessUnitsData) {
                     this.allBusinessUnitsData = data.allBusinessUnitsData.map(row => {
-                        row.securityDesc = this.vari[0][row.securityDesc];
+                        row.securityDesc = this.vari[0][row.securityDesc] ? this.vari[0][row.securityDesc] : row.securityDesc;
                         return row;
                     });
                 } else {

@@ -1,4 +1,4 @@
-// LINT_TAG 768CD7BBE2DD64E5C6EE816EFCBB722D4854A74E7DDCAA76C1F6552140088141
+// LINT_TAG 15FBD4C02AC808401E32C26AC62D5F964292A8A7D3C30FF9EB1B583F76C30609
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../receivingInspection.controller'
@@ -7,12 +7,13 @@ import {
     getGridInstance,
     getToolBarConfig,
     initGridStateStoring,
+    gridDoubleClick,
     activatePivotGrid,
     updatePivotGridConfig
 } from '../../grid/grid.controller';
 
 class ReceivingInspectionListController extends ReceivingInspectionController {
-    constructor(receivingInspectionListService, dataService, $state, receivingInspectionDomain, $stateParams, $q, $scope, $location, $timeout, receivingInspectionService) {
+    constructor(receivingInspectionListService, dataService, $state, receivingInspectionDomain, $stateParams, $q, $scope, $location, $timeout, receivingInspectionService, messageDialogBoxService) {
         super("receivingInspectionList",receivingInspectionListService, dataService, $state, receivingInspectionDomain, $stateParams, $q, $scope,$timeout)
         this.scope = $scope;
         this.location = $location;
@@ -21,7 +22,7 @@ class ReceivingInspectionListController extends ReceivingInspectionController {
         this.receivingInspectionListService = receivingInspectionListService;
         this.parentScope = $scope.$parent.$parent.vm;
         this.receivingInspectionService = receivingInspectionService;
-
+        this.messageDialogBoxService = messageDialogBoxService;
         this.receivingInspectionGridContainer = this.enums.RECEIVING_INSPECTION_LIST_GRID_CONTAINER;
         this.receivingInspectionGenericName = this.enums.RECEIVING_INSPECTION_LIST_GENERIC_NAME;
 
@@ -67,9 +68,10 @@ class ReceivingInspectionListController extends ReceivingInspectionController {
         this.receivingInspectionListService.queryRIList(params).then( data => {
             $log.info("queryRIList result: ", data);
             if ( data.message ) {
-                self.warningMessage = self.getVariMessage(data.message);
-                angular.element('#warningMessRiList').modal('show');
+                let warningMessage = self.getVariMessage(data.message);
+                self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
+                self.domain.clear();
                 self.domain.receivingInspectionListData = data.riRecords;
                 self.mapSource = new DevExpress.data.DataSource({
                     store: self.domain.receivingInspectionListData.slice(),
@@ -152,9 +154,13 @@ class ReceivingInspectionListController extends ReceivingInspectionController {
             getToolBarConfig(e, self, self.receivingInspectionGridContainer, self.receivingInspectionGenericName, self.gridConfigList, self.vari[0]);
         };
         gridConfig.onRowClick = (e) => {
-            this.domain.currentSelectedRI = e.data
-            this.domain.currentRIIndex = this.domain.receivingInspectionListData.indexOf(e.data);
-            this.changeSelectedRow();
+            if (gridDoubleClick(e)) {
+                this.$state.go('app.receivinginspection.receivinginspectionidentification');
+            } else {
+                this.domain.currentSelectedRI = e.data
+                this.domain.currentRIIndex = this.domain.receivingInspectionListData.indexOf(e.data);
+                this.changeSelectedRow();
+            }
         };
 
         return gridConfig;

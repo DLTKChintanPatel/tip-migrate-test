@@ -1,4 +1,4 @@
-// LINT_TAG 1EEBDF0F5E05A328C4314F24BFCC20CEA3FE48A3771690600CA7C5F0C2D69B40
+// LINT_TAG 7D7D2638D4547EF9D2EC0A8765F6C3A9635AC3F60D6FC0082FC88718C0626E34
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -45,7 +45,7 @@ class TcMassDataEntryController extends TraceableConfigurationController {
         this.tcdomain = traceableconfigurationdomain;
 
         this.otherFilter = {
-            opStepSub: true
+            opStepSub: false
         };
         this.tiOnly = false;
         this.tiMissing = false;

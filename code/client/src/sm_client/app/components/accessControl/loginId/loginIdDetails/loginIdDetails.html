@@ -175,7 +175,7 @@
                         <label>{{vm.vari[0].REVISED_BY}}</label>
                     </div>
                     <div class="col-sm-5 col-md-5" style="padding-left: 0;">
-                        <input type="text" class="form-control" readonly ng-model="vm.domain.currentSelectedLoginIdDetail.whoModified">
+                       <span> <input type="text" class="form-control" readonly ng-model="vm.domain.currentSelectedLoginIdDetail.whoModified"><span ng-click="vm.showInfoDrilldownFrom(vm.domain.currentSelectedLoginIdDetail.whoModified, vm.vari[0].LOGIN_ID, vm.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)" ng-disabled="!vm.domain.currentSelectedLoginIdDetail.whoModified" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="glyphicon glyphicon-info-sign" /></span></span>
                     </div>
                 </div>
             </div>
@@ -248,7 +248,7 @@
                 </div>
             </div>
             <div style="border: 1px solid #e2e0e1; padding: 10px;">
-                <label class="wrap-lablel equal-margin" ng-attr-title="{{vm.vari[0].DIGITAL_SIGNATURE}}">{{vm.vari[0].DIGITAL_SIGNATURE}}</label>
+                <label class="wrap-lablel equal-margin" ng-attr-title="{{vm.vari[0].USER_SIGNATURE_IMAGE}}">{{vm.vari[0].USER_SIGNATURE_IMAGE}}</label>
                 <div class="row equal-margin">
                     <div class="col-sm-12 col-md-12">
                         <attachmentbar class="dropdown"
@@ -356,4 +356,6 @@
 </div>
 
 <tipcountrycodefindform lang="vm.vari[0]" pagescope="vm"></tipcountrycodefindform>
+
+<tipinfodrilldownform lang="vm.vari[0]" pagescope="vm" style="z-index: 1070;"></tipinfodrilldownform>
 

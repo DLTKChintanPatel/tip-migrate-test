@@ -1,4 +1,4 @@
-// LINT_TAG B2094BBEB656AA3EBE76E6D597712E6F109F4C8CE2AEF8601AB0A59926B9DAF0
+// LINT_TAG DC2B3028B766EE52D2A0462A07FEB826C9D05BC2E002E51AEEB235C90E43545A
 
 'use strict';
 import angular from 'angular';
@@ -10,37 +10,19 @@ import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress';
 import auditAdministrationComponent from './auditAdministration.component';
 import auditAdministrationDomain from './auditAdministration.domain';
-import amCommodityToCommonCrit from './commodityToCommonCrit/amCommodityToCommonCrit/amCommodityToCommonCrit';
-import amCommodityCodeList from './commodityToCommonCrit/amCommodityCodeList/amCommodityCodeList';
-import amCommodityQuery from './commodityToCommonCrit/amCommodityQuery/amCommodityQuery';
-import amProcessToCommonCrit from './processToCommonCrit/amProcessToCommonCrit/amProcessToCommonCrit';
-import amProcessQuery from './processToCommonCrit/amProcessQuery/amProcessQuery';
-import amProcessCodeList from './processToCommonCrit/amProcessCodeList/amProcessCodeList';
-import amAuditTypeQuery from './auditTypeToCommonCrit/amAuditTypeQuery/amAuditTypeQuery';
-import amAuditTypeList from './auditTypeToCommonCrit/amAuditTypeList/amAuditTypeList';
-import amAuditTypeToCommonCrit from './auditTypeToCommonCrit/amAuditTypeToCommonCrit/amAuditTypeToCommonCrit';
-import amPartGroupQuery from './partGroupToCommonCrit/amPartGroupQuery/amPartGroupQuery';
-import amPartGroupList from './partGroupToCommonCrit/amPartGroupList/amPartGroupList';
 import amToCaRelationReport from './amToCaRelationReport/amToCaRelationReport';
 import auditCompletionReport from './auditCompletionReport/auditCompletionReport';
+import auditScheduleReport from './auditScheduleReport/auditScheduleReport';
+import auditScheduleCalendarReport from './auditScheduleCalendarReport/auditScheduleCalendarReport';
 import 'angular-ui-sortable';
 
 let auditadministration = angular.module('app.auditadministration', [
         'ui.router',
         'ui.bootstrap',
-        amCommodityToCommonCrit.name,
-        amCommodityCodeList.name,
-        amCommodityQuery.name,
-        amProcessToCommonCrit.name,
-        amProcessQuery.name,
-        amProcessCodeList.name,
-        amAuditTypeQuery.name,
-        amAuditTypeList.name,
-        amAuditTypeToCommonCrit.name,
         amToCaRelationReport.name,
         auditCompletionReport.name,
-        amPartGroupQuery.name,
-        amPartGroupList.name
+        auditScheduleReport.name,
+        auditScheduleCalendarReport.name,
 ])
     .config(($stateProvider, $urlRouterProvider) => {
         $urlRouterProvider.otherwise('/');

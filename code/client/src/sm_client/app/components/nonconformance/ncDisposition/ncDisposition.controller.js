@@ -1,4 +1,4 @@
-// LINT_TAG 6D861522AEBF384DD490CDEDFFB4F5630EBCB508179D1E010481E239DBF148D3
+// LINT_TAG AB9B2B3F3EFE3E11DBE2C3F3A0D62E3139C22657323D05C872F2D1F7FE0A1EBD
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -796,9 +796,9 @@ class ncDispositionController extends NonconformanceController {
             let validate = "O";
             validate = (this.ncType.activateDis == 'T' || this.ncType.activateDispositionManager == 'T') ? "O" : (this.isFromNcUIConfig? "O" : "D");
             this.setElementState("detailTaskPlanReq", (this.ncPwAdmin.allowEditTaskPlanReq == 'F') ? "T" : "F", validate, "F");
-            if ( validate == "O" && this.lookUpUIElementById.detailTaskPlanReq.dataSource ) {
-                this.lookUpUIElementById.detailTaskPlanReq.dataSource.detailTaskPlanReq = this.ncType.activateTaskPlanningDis;
-            }
+            // if ( validate == "O" && this.lookUpUIElementById.detailTaskPlanReq.dataSource ) {
+            //     this.lookUpUIElementById.detailTaskPlanReq.dataSource.detailTaskPlanReq = this.ncType.activateTaskPlanningDis;
+            // }
 
             let readOnly = (this.ncPwAdmin.allowEditInvestigation == "1") ? "T" : "F";
             validate = (this.ncPwAdmin.allowEditInvestigation == "1" || this.ncPwAdmin.allowEditInvestigation == "2") ? "O" : "D";
@@ -1514,7 +1514,8 @@ class ncDispositionController extends NonconformanceController {
                 "causeCode": causeCode,
                 "childDocNcsn": 0,
                 "costOfQuality": 0,
-                "detailTaskPlanReq": this.ncType.activateDispositionManager == 'T' ? "F" : this.ncType.activateTaskPlanningDis,
+                "detailTaskPlanReq": this.ncType.activateDis == 'T' ? this.ncType.activateTaskPlanningDis : 'F',
+                //this.ncType.activateDispositionManager == 'T' ? "F" : this.ncType.activateTaskPlanningDis,
                 "disposition": this.getNcLineForInsertingLine(this.selectedLetter).disposition,
                 "dispMtsn": 0,
                 "dispPn": this.getNcLineForInsertingLine(this.selectedLetter).dispPn,

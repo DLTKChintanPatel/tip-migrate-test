@@ -1,10 +1,11 @@
-// LINT_TAG B64F1A5C257122D3A94284842A3AE55D1C0A2E2BF0965B92D4A4890313D3144C
+// LINT_TAG 40B19BBC0CDBE7EB5EAED135F0A261F52B087ACBB832CE27154948E531843875
 'use strict';
 import $log from 'hlog';
 import LoginIdController from '../loginId.controller';
 import GridController from '../../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig } from '../../../grid/grid.controller';
 import { openCountryCodeFindForm } from '../../../common/countryCodeFindForm/countryCodeFindForm.controller';
+import { showInfoDrilldown } from '../../../common/infoDrilldownForm/infoDrilldownForm.controller'
 
 class LoginIdDetailsController extends LoginIdController {
     constructor(loginIdDetailsService, dataService, $state, loginIdDomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService) {
@@ -34,7 +35,7 @@ class LoginIdDetailsController extends LoginIdController {
         }
         this.refreshData()
         var self = this;
-        this.loginIdCountryCodeGridCanEdit = !(self.domain.isScreenReadOnly);
+        this.loginIdCountryCodeGridCanEdit = false;
 
         $scope.$on('CANCEL_EDIT_MODE', function (event, arg) {
             if (!self.domain.currentSelectedLoginIdDetail.loginid || self.domain.currentSelectedLoginIdRecord.loginid != self.domain.currentSelectedLoginIdDetail.loginid) {
@@ -45,6 +46,10 @@ class LoginIdDetailsController extends LoginIdController {
         $scope.$on('LOGIN_ID_RECORD_CHANGED', function (event, arg) {
             self.loadLoginIdDetails();
         });
+
+        $scope.$on( 'LANGUAGE_READY', function ( event, arg ) {
+            self.vari = self.dataService.returnLanguage();
+        } );
 
         $scope.$on('tip:logout', () => {
             $log.info("loginIdDetails tip:logout");
@@ -79,7 +84,8 @@ class LoginIdDetailsController extends LoginIdController {
             "attachmentGrp": 0,
             "viewingDoc": true,
             "maxNumberOfAttachments": 1,
-            "allowedFileTypes": ["png", "gif", "jpg", "jpeg", "wmf", "tiff", "PNG"]
+            "allowedFileTypes": ["png", "gif", "jpg", "jpeg", "wmf", "tiff", "PNG"],
+            "invalidFileMessage": this.vari[0].PLEASE_SELECT_VALID_IMAGE_FILE
         };
 
         this.setupAttachBars(this.domain.digitalSignatureAttachmentSettings);
@@ -139,6 +145,10 @@ class LoginIdDetailsController extends LoginIdController {
                 e.component.selectRowsByIndexes(0);
             }
         };
+
+        gridConfig.onRowUpdated = (e) =>{
+            this.countryCodeDataChanged();
+        }
 
         gridConfig.stateStoring = initGridStateStoring(self, self.loginIdCountryCodeListGridContainer, self.loginIdCountryCodeListGenericName);
         gridConfig.onToolbarPreparing = (e) => {
@@ -348,6 +358,17 @@ class LoginIdDetailsController extends LoginIdController {
         };
 
         return gridConfig;
+    }
+
+    showInfoDrilldownFrom(fieldData, caption, type) {
+        if (!this.isNullOrEmpty(fieldData) && type != null) {
+            let params = {
+                "drilldownValue": fieldData,
+                "businessUnit": this.domain.currentSelectedLoginIdDetail.dfltBusinessUnit,
+                "drilldownType": type
+            };
+            showInfoDrilldown(this, caption, params)
+        }
     }
 }
 

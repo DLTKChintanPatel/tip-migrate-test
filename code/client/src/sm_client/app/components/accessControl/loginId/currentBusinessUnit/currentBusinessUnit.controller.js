@@ -1,4 +1,4 @@
-// LINT_TAG 6E78643A331E6490488B6D5045CE84E793B57934DFD70758712117303322CE32
+// LINT_TAG 3270956E715882C8859E913C16091114E6EEC51BE97DB666FED1F43718BB2CE2
 'use strict';
 import $log from 'hlog';
 import LoginIdController from '../loginId.controller';
@@ -39,6 +39,10 @@ class CurrentBusinessUnitController extends LoginIdController {
         if (!this.domain.currentSelectedLoginIdDetail.loginid || this.domain.currentSelectedLoginIdRecord.loginid != this.domain.currentSelectedLoginIdDetail.loginid) {
             this.loadLoginIdDetails();
         }
+
+        $scope.$on( 'LANGUAGE_READY', function ( event, arg ) {
+            self.vari = self.dataService.returnLanguage();
+        } );
 
         $scope.$on( 'tip:logout', () => {
             $log.info("currentBusinessUnit tip:logout");

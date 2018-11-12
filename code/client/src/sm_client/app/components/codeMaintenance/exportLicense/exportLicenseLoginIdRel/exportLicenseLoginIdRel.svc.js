@@ -1,4 +1,4 @@
-// LINT_TAG 586DA63673AAF1EBCAA6703E2FBD7318D4CB0EE6E997E0893BEDAB0078633B46
+// LINT_TAG 119B9028B14F0387DED36B276D80CAD207A7886E3430149B66B5705591683693
 'use strict';
 
 class exportLicenseLoginIdRelService {
@@ -13,12 +13,12 @@ class exportLicenseLoginIdRelService {
                 dataField: 'loginid',
                 caption: lang.LOGIN_ID,
                 allowEditing: false,
-                // validationRules: [
-                //     {
-                //         type: "required",
-                //         message: lang.LOGINID_REQUIRED
-                //     }
-                // ]
+                validationRules: [
+                    {
+                        type: "required",
+                        message: lang.LOGINID_REQUIRED
+                    }
+                ]
             },
             {
                 alignment: 'center',
@@ -63,6 +63,7 @@ class exportLicenseLoginIdRelService {
                 caption: lang.DATE_REVISED,
                 allowEditing: false,
                 cssClass: 'readonly',
+                calculateCellValue: data => this.dataService.dateToFrmtDateDetailed(data.dateModified)
             },
             {
                 alignment: 'center',

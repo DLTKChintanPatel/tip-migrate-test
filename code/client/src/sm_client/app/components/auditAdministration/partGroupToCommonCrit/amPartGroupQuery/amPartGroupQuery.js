@@ -1,3 +1,4 @@
+// LINT_TAG C8B641F6A45E654EA5512FAD80E49D1EA2537C3DE717D7D19535B2A40F860D1A
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -18,7 +19,7 @@ let ampartgroupquery = angular.module('ampartgroupquery', [
         $urlRouterProvider.otherwise('/');
 
         $stateProvider
-            .state('app.auditadministration.ampartgroupquery', {
+            .state('app.ampartgrouptocommonrelation.ampartgroupquery', {
                 url: '/ampartgroupquery',
                 template: '<ampartgroupquery></ampartgroupquery>'
             });

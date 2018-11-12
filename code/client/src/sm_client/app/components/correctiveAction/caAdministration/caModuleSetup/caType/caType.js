@@ -1,4 +1,4 @@
-// LINT_TAG 5D38891DD9C7E40134EDB04218635EDF908F01139C8EBEE6224226EE331C0E8F
+// LINT_TAG 190594B6B188E6A745C297143DAE405F2BA77D450B2A19B651A42C9445BBA7EA
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -15,6 +15,13 @@ import caTypeList from './caTypeList/caTypeList';
 import activation from './activation/activation';
 import integration from './integration/integration';
 import codeUsage from './codeUsage/codeUsage';
+import escalation from './escalation/escalation';
+import voidRevisionReassignment from './voidRevisionReassignment/voidRevisionReassignment';
+import caTypeRelations from './caTypeRelations/caTypeRelations';
+import caTypeRelApprovalGroup from './caTypeRelations/caTypeRelApprovalGroup/caTypeRelApprovalGroup';
+import caTypeRelCauseCode from './caTypeRelations/caTypeRelCauseCode/caTypeRelCauseCode';
+import caTypeRelCorrectiveAction from './caTypeRelations/caTypeRelCorrectiveAction/caTypeRelCorrectiveAction';
+import caTypeRelDefectLocation from './caTypeRelations/caTypeRelDefectLocation/caTypeRelDefectLocation';
 import messageDialogBox from '../../../../messageDialogBox/messageDialogBox';
 
 let caType = angular.module('app.caType', [
@@ -24,6 +31,13 @@ let caType = angular.module('app.caType', [
         activation.name,
         integration.name,
         codeUsage.name,
+        escalation.name,
+        voidRevisionReassignment.name,
+        caTypeRelations.name,
+        caTypeRelApprovalGroup.name,
+        caTypeRelCauseCode.name,
+        caTypeRelCorrectiveAction.name,
+        caTypeRelDefectLocation.name,
         messageDialogBox.name
     ])
     .config(($stateProvider, $urlRouterProvider)=>{

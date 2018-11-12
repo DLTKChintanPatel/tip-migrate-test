@@ -1,3 +1,4 @@
+// LINT_TAG 3E26290799A3CFDD6236367C4ED8357D54333CD94C7B4D3F8EF95BD53D88DB5E
 'use strict';
 import $log from 'hlog';
 
@@ -7,34 +8,34 @@ class AmProcessToCommonCritService
         this.dataService = dataService;
     }
 
-    getProcessToCommonCritListGridColumns(){
+    getProcessToCommonCritListGridColumns(lang){
         let columns = [
             {
                 alignment: 'center',
                 dataField: 'critCode',
-                caption: 'Common Criteria Code'
+                caption: lang.COMMON_CRITERIA_CODE
             }, 
             {
                 alignment: 'center',
                 dataField: 'critDesc',
-                caption: 'Description'
+                caption: lang.DESCRIPTION
             }, 
             {
                 alignment: 'center',
                 dataField: 'critCodeOrder',
-                caption: 'Display Order',
+                caption: lang.DISPLAY_ORDER,
                 sortOrder: 'asc',
                 visible: false
             }, 
             {
                 alignment: 'center',
                 dataField: 'origBusinessUnit',
-                caption: 'Originating Business Unit'
+                caption: lang.ORIGINATING_BUSINESS_UNIT
             },
             {
                 alignment: 'center',
                 dataField: 'businessUnit',
-                caption: 'Business Unit'
+                caption: lang.BUSINESS_UNIT
             }
         ];
         return columns

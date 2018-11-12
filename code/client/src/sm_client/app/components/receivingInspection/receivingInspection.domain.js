@@ -1,21 +1,29 @@
-// LINT_TAG EF1F7113A2CBBA28115226BC80FF4C957D230C4BC79F5AF9B05CACDD6545B4B1
+// LINT_TAG 5C5D380C0A5E40859FAF378D24E39497BF98FCA5F9F3722575943C3F80A2FBEC
 'use strict';
 import $log from 'hlog';
 
 const AP = new WeakMap();
 class ReceivingInspectionDomain {
     constructor() {
+        AP.set(this, {});
         // Global
         this.isScreenReadOnly = true;
         this.riSetup = {};
         this.riPwAdmin = {};
         this.psPwAdmin = {};
         this.allowViewEditInspections = false;
+
+        // Query Check boxes
+        this.queryCheckBoxData = {};
+        this.clearQueryCheckBoxData();
+
         this.clear();
     }
 
     clear() {
-        AP.set(this, {});
+        // General 
+        this.recordIsEdited = false;
+
         // List Tab
         this.receivingInspectionListData = [];
         this.currentReceivingInspectionGridResults = [];
@@ -26,6 +34,8 @@ class ReceivingInspectionDomain {
         // Identification tab
         this.RIIdentDeliveryDateDetailListData = [];
         this.riIdentRec = {};
+        this.modifiedRiIdentRec = {};
+        this.isIdentificationTabEdited = false;
 
         // Criteria Tab
         this.RICriteriaListData = [];
@@ -33,10 +43,6 @@ class ReceivingInspectionDomain {
         this.currentRICriteriaGridResults = [];
         this.firstRICriteriaLoad = false;
         this.currentRICriteriaIndex = 0;
-
-        // Query Check boxes
-        this.queryCheckBoxData = {};
-        this.clearQueryCheckBoxData();
 
         // non-traceable Result
         this.RINonTraceableResultData = [];
@@ -61,6 +67,20 @@ class ReceivingInspectionDomain {
         this.queryCheckBoxData.startedSourceInspection = false;
         this.queryCheckBoxData.completedSourceInspection = false;
         this.queryCheckBoxData.skippable = undefined;
+    }
+
+    clearIdentificationTab() {
+        this.isIdentificationTabEdited = false;
+        this.modifiedRiIdentRec = angular.copy(this.riIdentRec);
+    }
+
+    cancelChanges() {
+        this.recordIsEdited = false;
+        this.clearIdentificationTab();
+    }
+
+    checkEditStatusForAllTab() {
+        return this.isIdentificationTabEdited;
     }
 
     setRiSetup(riSetup) {

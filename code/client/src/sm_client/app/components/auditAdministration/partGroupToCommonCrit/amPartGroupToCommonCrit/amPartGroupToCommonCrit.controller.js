@@ -1,0 +1,352 @@
+// LINT_TAG 9A5E3C8E370288FD062D749A3165CA30DE40EF27A6ACF126D0761F089B54A845
+'use strict';
+import $log from 'hlog';
+import PartGroupToCommonRelationController from '../amPartGroupToCommonRelation.controller';
+import GridController from '../../../grid/grid.controller';
+import { getGridInstance } from '../../../grid/grid.controller';
+import { openCommonCriteriaFindForm } from '../../../common/commonCriteriaFindForm/commonCriteriaFindForm.controller';
+
+class AmPartGroupToCommonCritController extends PartGroupToCommonRelationController {
+    constructor(amPartGroupToCommonCritService, dataService, $state, ampartgrouptocommonrelationdomain, $stateParams, $q, $scope, $timeout, $compile) {
+        super('amPartGroupToCommonCrit', dataService, ampartgrouptocommonrelationdomain, amPartGroupToCommonCritService, $state, $stateParams, $q, $scope, $timeout);
+        // super.activate();
+        this.$compile = $compile;
+        this.scope = $scope;
+        this.amPartGroupToCommonCritListGridContainer = 'amPartGroupToCommonCritListGridContainer';
+        this.commonCritListGridContainer = 'commonCritListGridContainer'
+        this.dataService = dataService;
+        this.queryInactiveCriterias = false;
+        this.isScreenReadOnly = false;
+        this.amPartGroupToCommonCritService = amPartGroupToCommonCritService;
+        this.domain = ampartgrouptocommonrelationdomain;
+        this.userData = this.dataService.getUser().getUserData();
+        if(this.userData.menuAccessMap.AMfrmAmAuditToCrit389.accessType == "V"){
+            this.isScreenReadOnly = true
+        }
+        this.amPartGroupToCommonCritListGridConfig = this.getPartGroupToCommonCritGridConfig();
+        this.originalGridData = [];
+        this.amPartGroupToCommonCritListGridData = [];
+        this.commonCritListGridData = [];
+        this.relatedCriteriaCodeList = [];
+        this.gridcanupdate = !this.isScreenReadOnly;
+        this.loadCommonCritList();
+        var self = this;
+        $scope.$on('PART_GROUP_RECORD_CHANGED',function(event,arg){
+            self.loadCommonCritList();
+         });
+
+    }
+
+    getActiveInactiveCriterias(){
+        this.loadCommonCritList();
+    }
+
+    loadCommonCritList(){
+        let currentPartGroupCode = this.domain.getCurrentPartGroupData();
+        if(currentPartGroupCode){
+            let params ={
+                partGroup: currentPartGroupCode.partGroup,
+                rStatus: "A",
+                activatedCriterias: !this.queryInactiveCriterias,
+                getAllRecords: false
+            }
+            this.amPartGroupToCommonCritService.getAMPartGroupToCommonCriteriaList(params).then(data =>{
+                if(data.message){
+                    this.warningMessage = data.message
+                    const modalElem = angular.element('#partGroupToCommonCritListWarningModal');
+                    modalElem.modal('show');
+                }
+                else{
+                    this.amPartGroupToCommonCritListGridData = data.partGroupToCommonCritList
+                    this.originalGridData = angular.copy(data.partGroupToCommonCritList)
+                }
+            })
+        }
+    }
+
+
+    getPartGroupToCommonCritGridConfig(){
+        const self = this;
+        let gridConfig = new GridController().getGridDefaultConfig();
+        gridConfig['columns'] = this.amPartGroupToCommonCritService.getPartGroupToCommonCritListGridColumns(this.vari[0]);
+        gridConfig['paging'] = {
+            pageSize: 10
+        }
+        gridConfig['height'] = 500
+
+        gridConfig['bindingOptions'] =  {
+            dataSource: 'vm.results',
+        }
+        let superOnContentReady = gridConfig['onContentReady'];
+        gridConfig['onContentReady'] = (e) => {   
+            superOnContentReady(e);   
+            $log.info('onContentReady', e);
+            let dataGrid = getGridInstance(this.amPartGroupToCommonCritListGridContainer);
+            let keys = dataGrid.getSelectedRowKeys();
+            if (keys.length == 0) {
+                e.component.selectRowsByIndexes(0);
+            }
+            if(!this.isScreenReadOnly ){
+                this.initDragging(e.element, this);
+            }
+        }
+        gridConfig['onSelectionChanged'] = (e) => {    
+            $log.info('onSelectionChanged', e);
+        }
+        gridConfig['onRowClick'] = (e) => {
+            $log.info('onRowClick', e);
+        }
+        gridConfig['onRowPrepared'] = (e) => {
+            $log.info('rowPrepared', e);
+            if (e.rowType != 'data')
+                return;
+            e.rowElement.addClass('myRow').data('keyValue', e.key);
+        }
+
+        let superCustomizeColumns = gridConfig.customizeColumns;
+        gridConfig.customizeColumns = (columns, refreshColumnOnly) => {
+            superCustomizeColumns(columns);
+            if(refreshColumnOnly){
+                return;
+            } 
+            $.each(columns, function (index, col) {
+                if (col.dataField === 'critCode') {
+                    col.cellTemplate = (container, options) => {
+                        if (options.data.critCode) {
+                            container.append(`${options.data.critCode} `);
+                        } else {
+                            container.append(`${""} `);
+                        }
+                        if (options.data.businessUnit == self.userData.businessUnit) {
+                            container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right" ng-click="vm.openCommonCritGridFindForm(${options.rowIndex})"></i>`)(self.scope));
+                        }
+                    };
+                }
+            });
+        };
+        return gridConfig;   
+    }
+
+    initDragging($gridElement, self) {
+        $gridElement.find('.myRow').draggable({
+            cursor: "move",
+            helper: 'clone',
+            start: function(event, ui) {
+            var $originalRow = $(this),
+                $clonedRow = ui.helper;
+            var $originalRowCells = $originalRow.children(),
+                $clonedRowCells = $clonedRow.children();
+            for (var i = 0; i < $originalRowCells.length; i++)
+                $($clonedRowCells.get(i)).width($($originalRowCells.get(i)).width());
+            $clonedRow
+            .width($originalRow.width())
+            .addClass('drag-helper');
+            }
+        });
+        $gridElement.find('.myRow').droppable({
+            drop: function(event, ui) {
+                let draggingRowKey = ui.draggable.data("keyValue");
+                let targetRowKey = $(event.target).data("keyValue");
+                let draggingIndex = null;
+                let targetIndex = null;
+                draggingIndex = self.amPartGroupToCommonCritListGridData.indexOf(draggingRowKey);
+                targetIndex = self.amPartGroupToCommonCritListGridData.indexOf(targetRowKey);
+                let draggingSequence = null;
+                let targetSequence = null;
+                draggingSequence = draggingRowKey.critCodeOrder;
+                targetSequence = targetRowKey.critCodeOrder;
+                var  draggingDirection = (targetSequence < draggingSequence) ? 1 : -1;
+                var moveTo = angular.copy(self.amPartGroupToCommonCritListGridData[targetIndex]);
+                for (var dataIndex = 0; dataIndex < self.amPartGroupToCommonCritListGridData.length; dataIndex++) {
+                    if ((self.amPartGroupToCommonCritListGridData[dataIndex].critCodeOrder > Math.min(targetSequence, draggingSequence)) && (self.amPartGroupToCommonCritListGridData[dataIndex].critCodeOrder < Math.max(targetSequence, draggingSequence))) {
+                        self.amPartGroupToCommonCritListGridData[dataIndex].critCodeOrder += draggingDirection;
+                    }
+                }
+                self.amPartGroupToCommonCritListGridData[targetIndex].critCodeOrder += draggingDirection;
+                self.amPartGroupToCommonCritListGridData[draggingIndex].critCodeOrder = moveTo.critCodeOrder;
+                $gridElement.dxDataGrid("instance").refresh();
+                $gridElement.dxDataGrid("instance").repaint();
+                self.saveAMPartGroupToCommonCritData()
+            }
+        });
+    }
+
+    openCommonCritQueryModal(){
+        this.gridDataCopyBeforeInserting = angular.copy(this.amPartGroupToCommonCritListGridData);
+
+        this.multiSelectCommonCritFindForm = true;
+        angular.element('#commonCriteriaQuery').modal('show');
+        openCommonCriteriaFindForm(this, 'AM', true);
+    }
+
+    clearFields(){
+        this.commonCritDescription = "";
+        this.commonCritCode = "";
+    }
+
+    closeCommonCritQueryModal(){
+        this.clearFields();
+    }
+
+    openCommonCritGridFindForm(index) {
+        let dataGrid = getGridInstance(this.amPartGroupToCommonCritListGridContainer);
+        this.locationGridKey = dataGrid.getKeyByRowIndex(index);
+        this.gridDataCopyBeforeInserting = angular.copy(this.amPartGroupToCommonCritListGridData);
+        this.oldRecord = this.locationGridKey;
+
+        this.multiSelectCommonCritFindForm = false;
+        angular.element('#commonCriteriaQuery').modal('show');
+        openCommonCriteriaFindForm(this, 'AM', false);
+    }
+
+    commonCriteriaFindFormGridClickOK (selectedCriterias) {
+        angular.element('#commonCriteriaQuery').modal('hide');
+
+        if (selectedCriterias && selectedCriterias.length) {
+            const currentCritCodes = this.amPartGroupToCommonCritListGridData.map(crit => crit.critCode);
+            const hasDuplicate = selectedCriterias.some(crit => currentCritCodes.includes(crit.critCode));
+
+            if (hasDuplicate) {
+                this.warningMessage = DUPLICATE_CRITERIA_EXISTS;
+                angular.element('#partGroupToCommonCritListWarningModal').modal('show');
+            } else if(!this.multiSelectCommonCritFindForm) {
+                this.locationGridKey.critCode = selectedCriterias[0].critCode;
+                this.locationGridKey.critDesc = selectedCriterias[0].critDesc;
+                this.locationGridKey.critCodeOrder = selectedCriterias[0].critCodeOrder;
+                this.locationGridKey.businessUnit = selectedCriterias[0].businessUnit;
+                this.locationGridKey.origBusinessUnit = selectedCriterias[0].businessUnit;
+                this.locationGridKey.rStatus = 'A';
+                this.locationGridKey.partGroup = this.domain.getCurrentPartGroupData().partGroup;
+                this.relationDataEdited = true;
+                this.relationNewRecord = true;
+            } else {
+                for(let i=0;i<selectedCriterias.length ; i++){
+                    let criteriaObj ={
+                        critCode: selectedCriterias[i].critCode,
+                        critDesc: selectedCriterias[i].critDesc,
+                        critCodeOrder: selectedCriterias[i].critCodeOrder,
+                        origBusinessUnit: selectedCriterias[i].businessUnit,
+                        businessUnit: this.userData.businessUnit,
+                        partGroup: this.domain.getCurrentPartGroupData().partGroup,
+                        rStatus: "A"
+                    }
+                    this.amPartGroupToCommonCritListGridData.push(criteriaObj)
+                }
+
+                this.saveAMPartGroupToCommonCritData();
+            }
+        }
+    }
+
+    saveAMPartGroupToCommonCritData(){
+        if(this.amPartGroupToCommonCritListGridData && this.amPartGroupToCommonCritListGridData.length > 0){
+            let params = {
+                auditPgrpToCommonCritList: this.amPartGroupToCommonCritListGridData,
+                partGroup: this.domain.getCurrentPartGroupData().partGroup,
+                businessUnit: this.userData.businessUnit,
+                parentBusinessUnit: this.userData.masterBusinessUnit,
+                allowQueryLbuCodeMaint: this.userData.consolidatedSecurityGroup.allowQueryLbuCodeMaint,
+                loginId: this.userData.loginId,
+                activateCriterias: true
+            }
+            this.amPartGroupToCommonCritService.saveAMPartGroupToCommonCritData(params).then(data =>{
+                if(data.message){
+                    this.warningMessage = data.message
+                    angular.element('#partGroupToCommonCritListWarningModal').modal('show');
+                }
+                else{
+                    this.loadCommonCritList()
+                }
+            })
+        }
+    }
+
+    activatePartGroupToCommonCritData(){
+        let dataGrid = getGridInstance(this.amPartGroupToCommonCritListGridContainer);
+        let selectedCriterias = dataGrid.getSelectedRowsData();
+        let criteriasToBeActivated = []
+        if(selectedCriterias && selectedCriterias.length>0){
+            for(let i=0;i<selectedCriterias.length ; i++){
+                let criteriaObj ={
+                    amAuditToCritPk: selectedCriterias[i].amCommToCritPk,
+                    critCode: selectedCriterias[i].critCode,
+                    critDesc: selectedCriterias[i].critDesc,
+                    critCodeOrder: selectedCriterias[i].critCodeOrder,
+                    origBusinessUnit: selectedCriterias[i].origBusinessUnit,
+                    businessUnit: selectedCriterias[i].businessUnit,
+                    partGroup: this.domain.getCurrentPartGroupData().partGroup,
+                    rStatus: "A"
+                }
+                criteriasToBeActivated.push(criteriaObj)
+            }
+            let params = {
+                auditPgrpToCommonCritList:criteriasToBeActivated ,
+                partGroup: this.domain.getCurrentPartGroupData().partGroup,
+                businessUnit: this.userData.businessUnit,
+                parentBusinessUnit: this.userData.masterBusinessUnit,
+                allowQueryLbuCodeMaint: this.userData.consolidatedSecurityGroup.allowQueryLbuCodeMaint,
+                loginId: this.userData.loginId,
+                activateCriterias: true
+            }
+            this.amPartGroupToCommonCritService.saveAMPartGroupToCommonCritData(params).then(data =>{
+                if(data.message){
+                    this.warningMessage = data.message
+                    angular.element('#partGroupToCommonCritListWarningModal').modal('show');
+                }
+                else{
+                    this.loadCommonCritList()
+                }
+            })
+        }
+    }
+
+    deactivatePartGroupToCommonCritData(){
+        let dataGrid = getGridInstance(this.amPartGroupToCommonCritListGridContainer);
+        let selectedCriteriaRelationToBeDeactivated = dataGrid.getSelectedRowsData();
+        if(selectedCriteriaRelationToBeDeactivated &&  selectedCriteriaRelationToBeDeactivated.length > 0 && selectedCriteriaRelationToBeDeactivated[0].businessUnit == this.userData.businessUnit){
+            let params = {
+                auditPgrpToCommonCritList: selectedCriteriaRelationToBeDeactivated,
+                partGroup: this.domain.getCurrentPartGroupData().partGroup,
+                businessUnit: this.userData.businessUnit,
+                parentBusinessUnit: this.userData.masterBusinessUnit,
+                allowQueryLbuCodeMaint: this.userData.consolidatedSecurityGroup.allowQueryLbuCodeMaint,
+                loginId: this.userData.loginId,
+                activateCriterias: false
+            }
+            this.amPartGroupToCommonCritService.saveAMPartGroupToCommonCritData(params).then(data =>{
+                if(data.message){
+                    this.warningMessage = data.message
+                    angular.element('#partGroupToCommonCritListWarningModal').modal('show');
+                }
+                else{
+                    this.loadCommonCritList()
+                }
+            })
+        }
+        else{
+            
+        }
+    }
+
+    addPartGroupCommonCrit() {
+        const newPartGroupToCommonCrit = {
+            critCode: '',
+            critDesc: '',
+            passFailedRequired: false,
+            businessUnit: this.userData.businessUnit,
+            origBusinessUnit: '',
+            partGroup: this.domain.getCurrentPartGroupData().partGroup,
+        };
+        this.amPartGroupToCommonCritListGridData.push(newPartGroupToCommonCrit);
+        const newRowIndex = this.amPartGroupToCommonCritListGridData.length - 1;
+        const dataGrid = getGridInstance(this.amPartGroupToCommonCritListGridContainer);
+        dataGrid.selectRowsByIndexes(newRowIndex);
+    }
+
+    rowCancelChanges() {
+        this.amPartGroupToCommonCritListGridData = this.originalGridData;
+    }
+}
+
+
+export default AmPartGroupToCommonCritController;

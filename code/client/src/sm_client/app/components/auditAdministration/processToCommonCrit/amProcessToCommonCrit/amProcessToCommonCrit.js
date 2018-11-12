@@ -1,3 +1,4 @@
+// LINT_TAG 7EFC9554DE95598BA72BAA0FA944C0AC17E8FD49A4BA70257D7D0382B1640310
 
 'use strict';
 import angular from 'angular';
@@ -19,7 +20,7 @@ let amprocesstocommoncrit = angular.module('amprocesstocommoncrit', [
         $urlRouterProvider.otherwise('/');
 
         $stateProvider
-            .state('app.auditadministration.amprocesstocommoncrit', {
+            .state('app.amprocesstocommonrelation.amprocesstocommoncrit', {
                 url: '/amprocesstocommoncrit',
                 template: '<amprocesstocommoncrit></amprocesstocommoncrit>'
             });

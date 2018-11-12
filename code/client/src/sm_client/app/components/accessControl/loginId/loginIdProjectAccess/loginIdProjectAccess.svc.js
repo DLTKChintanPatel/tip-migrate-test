@@ -1,4 +1,4 @@
-// LINT_TAG AA2C107C6D4AF17EB63420AC3495E586184899528BDF9B47477819C0F03AB46E
+// LINT_TAG 3E965570A3C210E2080573C63648036ED4A01726621A379F524A902D96017FA3
 'use strict';
 
 class loginIdProjectAccessService {
@@ -37,7 +37,7 @@ class loginIdProjectAccessService {
                 dataField: 'dateModified',
                 caption: lang.DATE_REVISED,
                 allowEditing: false,
-                calculateCellValue: data => this.dateToFrmtDate(data.dateModified)
+                calculateCellValue: data => this.dataService.dateToFrmtDateDetailed(data.dateModified)
             }
         ];
         return columns;
@@ -54,7 +54,7 @@ class loginIdProjectAccessService {
                 alignment: 'center',
                 dataField: 'dateModified',
                 caption: lang.DATE_REVISED,
-                calculateCellValue: data => this.dateToFrmtDate(data.dateModified)
+                calculateCellValue: data => this.dataService.dateToFrmtDateDetailed(data.dateModified)
             },
             {
                 alignment: 'center',
@@ -113,20 +113,6 @@ class loginIdProjectAccessService {
         return columns;
     }
 
-    dateToFrmtDate(dateObj) {
-        let date = new Date(dateObj);
-        var str = "" + (date.getMonth() + 1);
-        var pad = "00";
-        var month = pad.substring(0, pad.length - str.length) + str;
-        str = "" + date.getDate();
-        var day = pad.substring(0, pad.length - str.length) + str;
-        pad = "0000";
-        str = "" + date.getFullYear();
-        var year = pad.substring(0, pad.length - str.length) + str;
-        let frmtDate = (month + '/' + day + '/' +  year);
-        return frmtDate;
-    }
-
     getLoginIdProjectAccess(params) {
         return this.dataService
             .getLoginIdProjectAccess(params)
@@ -167,9 +153,9 @@ class loginIdProjectAccessService {
         return Promise.all(promises);
     }
 
-    allowOrDenyProjects(params) {
-        return this.dataService.allowOrDenyProjects(params);
-    }
+    // allowOrDenyProjects(params) {
+    //     return this.dataService.allowOrDenyProjects(params);
+    // }
 
     static factory ( dataService ) {
         return new loginIdProjectAccessService( dataService );

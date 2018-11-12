@@ -1,4 +1,4 @@
-// LINT_TAG EC6A887DCD0A12BF7EF79BABCA68DAE534AF4D31EB4825B2D1E659BC5629E615
+// LINT_TAG 59C4AF4579F4788902440FA74DED573AB1EA211213D66647D4E15F64B06D214F
 
 'use strict';
 import $log from 'hlog';
@@ -154,7 +154,7 @@ class ItemMasterController extends ComponentController {
                     this.domain.selectedListRow = null;
                     this.domain.modifiedItemMasterRecord = null;
                     this.updateHeaderInfo();
-                    this.$state.go( "app.itemmaster.itemmasterlist" );
+                    this.$state.go( 'app.itemmaster.itemmasterlist', {}, { "reload": 'app.itemmaster.itemmasterlist' } );
                 }
             } );
         }

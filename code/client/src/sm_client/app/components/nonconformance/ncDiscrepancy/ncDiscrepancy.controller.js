@@ -1,4 +1,4 @@
-// LINT_TAG 85C22CFCAE21E860E141BAA0D6978A7F7FC93B22413B6AB8FDB7CB84B8980251
+// LINT_TAG 89A1AF450358A352B6ADACDBF67221B8BAEF5723CDF8D3F6E951884D8FFD3482
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -888,9 +888,9 @@ class ncDiscrepancyController extends NonconformanceController {
                     this.setElementState("detailTaskPlanReq", (this.ncPwAdmin.allowEditTaskPlanReq == 'F') ? "T" : "F", validate, "F");
                 }
 
-                if (validate == "O") {
-                    this.lookUpUIElementById.detailTaskPlanReq.dataSource.detailTaskPlanReq = this.ncType.activateTaskPlanningDis;
-                }
+                // if (validate == "O") {
+                //     this.lookUpUIElementById.detailTaskPlanReq.dataSource.detailTaskPlanReq = this.ncType.activateTaskPlanningDis;
+                // }
         
                 let readOnly = (this.ncPwAdmin.allowEditInvestigation == "1") ? "T" : "F";
                 validate = (this.ncPwAdmin.allowEditInvestigation == "1" || this.ncPwAdmin.allowEditInvestigation == "2") ? "O" : "D";
@@ -1369,6 +1369,7 @@ class ncDiscrepancyController extends NonconformanceController {
                         } else {
                             self.ncData.nclines = data.ncLineList;
                             self.ncLineItem = self.getNCLine( self.scope.currentNumber );
+                            self.resetMemoTextFlags();
                             super.ncDataWasSaved();
                             this.checkModifyNcline();
                             this.caChanged.forEach( index => {
@@ -1399,6 +1400,8 @@ class ncDiscrepancyController extends NonconformanceController {
                                 this.oldCaValues.set( i, this.ncData.nclines[i].canumber );
                             }
                             self.dataLoading = true;
+                            this.textLoadedSet.clear();
+                            this.investTextLoadedSet.clear();
                             self.updateViews();
                             setTimeout( function () {
                                 self.dataLoading = false;
@@ -1681,7 +1684,7 @@ class ncDiscrepancyController extends NonconformanceController {
                 "processCode":                '',
                 "isPopupRevised":             'F',
                 "isAttachmentRevised":        'F',
-                "detailTaskPlanReq":          this.ncType.activateDis == 'F' ? this.ncType.activateTaskPlanningDis : 'F',
+                "detailTaskPlanReq":          this.ncType.activateDis == 'T' ? this.ncType.activateTaskPlanningDis : 'F',
                 "isLetterDeleted":            'F',
                 "referenceDesignator":        null,
                 "investigationMtsn":          0,
@@ -1778,7 +1781,7 @@ class ncDiscrepancyController extends NonconformanceController {
     }
 
     getNCLine ( index ) {
-        //this.resetMemoTextFlags();
+        // this.resetMemoTextFlags();
         if ( index > -1 ) {
             if ( this.ncData.nclines && this.ncData.nclines.length > 0 ) {
                 this.scope.currentNumber = index;
@@ -1936,7 +1939,7 @@ class ncDiscrepancyController extends NonconformanceController {
             };
 
             // if ( memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0 ) {
-            if (this.ncData.nclines[lineIndex].isInvestTextRevised !== 'T') {
+            if (this.ncData.nclines[lineIndex].isInvestTextRevised !== 'T' && memoTextReqDto.mtsn && memoTextReqDto.mtsn != 0) {
                 let memoText = this.domain.getMemoText( memoTextReqDto.mtsn );
 
                 if ( memoText != null ) {
@@ -2059,6 +2062,7 @@ class ncDiscrepancyController extends NonconformanceController {
                 this.assignViewDataSources( this.generalView, this.standardView, this.NCDrawerView );
                 let combinedArrayOfAllSection = [ this.generalView, this.standardView, this.NCDrawerView ];
                 this.lookUpUIElementById = super.createAndLoadLookUpMap( combinedArrayOfAllSection );
+                this.resetMemoTextFlags();
                 super.setHeaderInfo( this.ncRecord, this.parentScope );
                 if ( this.isFromNcUIConfig ) {
                     this.setIsStatusViewOnly( true );

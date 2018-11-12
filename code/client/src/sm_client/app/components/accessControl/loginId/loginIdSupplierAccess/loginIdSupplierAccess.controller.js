@@ -1,4 +1,4 @@
-// LINT_TAG 372A0F6C3B53B168F307F1C97090FE24E12EADA97E5A9AFFB7C9442ACD1B5319
+// LINT_TAG 399454C6BE9921D8B20FAFD600A29F5F6F2F5EF708A7CD3936A2A8A7F0146AE1
 'use strict';
 import $log from 'hlog';
 import LoginIdController from '../loginId.controller';
@@ -101,7 +101,8 @@ class loginIdSupplierAccessController extends LoginIdController {
                         alignment: 'center',
                         dataField: 'siteCode',
                         caption: this.vari[0].SITE_CODE,
-                        visibleIndex: 3
+                        visibleIndex: 3,
+                        allowEditing: this.activateBySiteCode
                     }
                 );
             }
@@ -148,6 +149,11 @@ class loginIdSupplierAccessController extends LoginIdController {
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
 
+        }
+
+        gridConfig.onEditingStart = (e) => {
+            $log.info('onEditingStart', e);
+             e.component.columnOption("siteCode", "allowEditing", this.activateBySiteCode);
         }
 
         gridConfig.onRowClick = (e) => {
@@ -285,7 +291,7 @@ class loginIdSupplierAccessController extends LoginIdController {
                         supplier: data.supplierNumber,
                         supplierName: data.vName,
                         whoModified: this.dataService.getUser().getUserData().loginId,
-                        dateModified: result.data.currentDate,
+                        dateModified: this.dateToFrmtDateDetailed(result.data.currentDate),
                         siteCode: this.activateBySiteCode ? data.siteCode : null,
                         new: true,
                         loginId: this.domain.currentSelectedLoginIdRecord.loginid,
@@ -395,7 +401,7 @@ class loginIdSupplierAccessController extends LoginIdController {
         gridConfig['onContentReady'] = (e) => {
             $log.info('onContentReady');
             superOnContentReady(e);
-            var dataGrid = getGridInstance(this.supplierHistoryGridContainer);
+            var dataGrid = getGridInstance(this.allBusinessUnitsGridContainer);
 
             if (this.activateBySiteCode && !dataGrid.columnOption('siteCode')) {
                 dataGrid.addColumn(

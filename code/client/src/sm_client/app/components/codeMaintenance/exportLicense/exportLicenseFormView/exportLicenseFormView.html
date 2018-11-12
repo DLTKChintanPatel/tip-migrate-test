@@ -2,7 +2,7 @@
     <div class="row">
         <div class="equal-margin col-md-6 col-sm-12">
             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].EXPORT_LICENSE}}">{{vm.vari[0].EXPORT_LICENSE}}</label>
-            <input type="text" class="form-control uppercase" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.exportLicense" ng-disabled="vm.isScreenReadOnly">
+            <input type="text" class="form-control uppercase" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.exportLicense" ng-disabled="vm.isScreenReadOnly" capitalize="true">
         </div>
     </div>
     <div class="row">
@@ -26,13 +26,13 @@
     <div class="row">
         <div class="equal-margin col-md-4 col-sm-12">
             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DATE_PREPARED }}">{{vm.vari[0].DATE_PREPARED}}</label>
-            <input type="date" class="form-control input-sm" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.exportDatePrepared" ng-disabled="vm.isScreenReadOnly">
+            <input type="date" class="form-control input-sm" ng-change="vm.dataModified()" ng-model="vm.exportDatePrepared" ng-disabled="vm.isScreenReadOnly">
         </div>
     </div>
     <div class="row">
         <div class="equal-margin col-md-4 col-sm-12">
             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].LICENSE_VALID_UNTIL}}">{{vm.vari[0].LICENSE_VALID_UNTIL}}</label>
-            <input type="date" class="form-control input-sm" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.exportDateValid" ng-disabled="vm.isScreenReadOnly">
+            <input type="date" class="form-control input-sm" ng-change="vm.dataModified()" ng-model="vm.exportDateValid" ng-disabled="vm.isScreenReadOnly">
         </div>
     </div>
     <!-- License Type Fieldset -->
@@ -43,13 +43,13 @@
                 <div class="col-md-8 col-sm-12">
                     <div class="row" id="radioset">
                         <div class="col-md-3 col-sm-6">
-                            <input type="radio" id="radio2" ng-model="vm.domain.currentSelectedRecord.exportType" name="radio" value="" ng-disabled="vm.isScreenReadOnly"><label>{{vm.vari[0].PERMANENT_EXPORT}}</label>
+                            <input type="radio" id="radio2" ng-model="vm.domain.currentSelectedRecord.exportType" name="radio" value="P" ng-disabled="vm.isScreenReadOnly"><label>{{vm.vari[0].PERMANENT_EXPORT}}</label>
                         </div>
                         <div class="col-md-3 col-sm-6">
-                            <input type="radio" id="radio3" ng-model="vm.domain.currentSelectedRecord.exportType" name="radio" value="" ng-disabled="vm.isScreenReadOnly"><label>{{vm.vari[0].TEMPORARY_EXPORT}}</label>
+                            <input type="radio" id="radio3" ng-model="vm.domain.currentSelectedRecord.exportType" name="radio" value="T" ng-disabled="vm.isScreenReadOnly"><label>{{vm.vari[0].TEMPORARY_EXPORT}}</label>
                         </div>
                         <div class="col-md-3 col-sm-6">
-                            <input type="radio" id="radio4" ng-model="vm.domain.currentSelectedRecord.exportType" name="radio" value="" ng-disabled="vm.isScreenReadOnly"><label>{{vm.vari[0].TEMPORARY_IMPORT}}</label>
+                            <input type="radio" id="radio4" ng-model="vm.domain.currentSelectedRecord.exportType" name="radio" value="I" ng-disabled="vm.isScreenReadOnly"><label>{{vm.vari[0].TEMPORARY_IMPORT}}</label>
                         </div>
                     </div>
                 </div>
@@ -75,17 +75,17 @@
         </div>
         <div class="equal-margin col-md-3 col-sm-6">
             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].REVISION}}">{{vm.vari[0].REVISION}}</label>
-            <input type="text" class="form-control" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.revision"
+            <input type="text" class="form-control"  ng-model="vm.domain.currentSelectedRecord.revision"
                 readonly>
         </div>
         <div class="equal-margin col-md-4 col-sm-6">
             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DATE_REVISED}}">{{vm.vari[0].DATE_REVISED}}</label>
-            <input type="date" class="form-control" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.dateModified"
+            <input type="text" class="form-control" ng-model="vm.dateModified"
                 readonly>
         </div>
         <div class="equal-margin col-md-3 col-sm-6">
             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].REVISED_BY}}">{{vm.vari[0].REVISED_BY}}</label>
-            <input type="text" class="form-control" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.whoModified"
+            <input type="text" class="form-control"  ng-model="vm.domain.currentSelectedRecord.whoModified"
                 readonly>
         </div>
     </div>
@@ -95,7 +95,7 @@
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].COMMENTS}}">{{vm.vari[0].COMMENTS}}</label>
             </span>
             <textarea class="form-control form-control-static" rows="5" ng-change="vm.commentModified()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.domain.currentSelectedRecord.memoText"></textarea>
-            <attachmentbar class="dropdown" settings="vm.exportLicenseFormViewAttachSettings"></attachmentbar>
+            <attachmentbar class="dropdown" settings="vm.exportLicenseFormViewAttachSettings" save-parent="vm.updateExportLicesnseAttachentGrp(attachmentGrp)"></attachmentbar>
         </div>
     </div>
 </div>
@@ -223,14 +223,14 @@
 </div>
 
 <!-- Warning Modal -->
-<div class="modal3" id="warningModalParent" tabindex="-1" role="dialog" data-backdrop="static">
+<div class="modal3" id="warningModalFromView" tabindex="-1" role="dialog" data-backdrop="static">
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-body">
                 <span>{{ vm.warningMessage }}</span>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-sm btn-primary" ng-click="vm.warningClickOk()">{{vm.vari[0].OK}}</button>
+                <button type="button" class="btn btn-sm btn-primary" data-dismiss="modal" ng-click="vm.warningClickOk()">{{vm.vari[0].OK}}</button>
             </div>
         </div>
     </div>

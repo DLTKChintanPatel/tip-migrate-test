@@ -1,4 +1,4 @@
-// LINT_TAG DB95AB5057E0E11712A54628766EFD29780355F9D24B30B1EEDD9F00BB7BC3C6
+// LINT_TAG 65B9098A73194E8775D90AB34476A6A0377757DF33DDF533003E4CDFD847C4A4
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -114,7 +114,12 @@ class DefectLocationFindFormController{
     }
 
     defectLocationGridClickOK(){
-        parentScope.defectLocationFindFormGridClickOK(this.defectLocationRowData);
+        if(!multiSelect) {
+            parentScope.defectLocationFindFormGridClickOK(this.defectLocationRowData);
+        } else {
+            let getSelectedRowsData = gridGetSelectedRowKeys(this.defectLocationListGridContainer)
+            parentScope.defectLocationFindFormGridMutipleClickOK(getSelectedRowsData);
+        }
     }
 
     defectLocationGridClickCancel(){

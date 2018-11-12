@@ -1,4 +1,4 @@
-// LINT_TAG 7A4942D61996EB4DD2EAB1041A72FBBAAC5F3907C5A43B4A3760A7097C0D4C7B
+// LINT_TAG 596A1AB3C6D26B694BB9A06A9AEC7833F9246E1AE4A623ED5825985EA3C14A30
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 import './nonconformance/nonconformance';
@@ -60,12 +60,26 @@ import './codeMaintenance/assetStatus/assetStatus';
 import './workInstruction/workInstruction';
 import './accessControl/accessControl';
 import './receivingInspection/receivingInspection';
+
+import './codeMaintenance/dmCategory/dmCategory';
+import './codeMaintenance/keyWord/keyWord';
+
+
+import './auditAdministration/auditTypeToCommonCrit/amAuditTypeToCommonRelation';
+import './auditAdministration/commodityToCommonCrit/amCommodityToCommonRelation';
+import './auditAdministration/processToCommonCrit/amProcessToCommonRelation';
+import './auditAdministration/partGroupToCommonCrit/amPartGroupToCommonRelation';
+// import './codeMaintenance/keyWord/keyWord';
+
 import './codeMaintenance/department/department';
 import DataService from '../common/dataservice/dataService';
 import error from './error/error';
 import ComponentController from './components.controller';
 import 'angularjs-dropdown-multiselect';
 
+import dmCategory from './codeMaintenance/dmCategory/dmCategory';
+//import keyWord from './codeMaintenance/keyWord/keyWord';
+// import keyWord from './codeMaintenance/keyWord/keyWord';
 
 export default angular.module( 'app.components', [
     'app.nonconformance',
@@ -119,6 +133,7 @@ export default angular.module( 'app.components', [
     'app.processtocommonrelation',
     'app.datasegment',
     'app.approvalgroup',
+    'app.dmcategory',
     'app.workinstruction',
     'app.itemmaster',
     'app.ncprocessreporttype',
@@ -127,6 +142,11 @@ export default angular.module( 'app.components', [
     'angularjs-dropdown-multiselect',
     'app.accessControl',
     'app.receivinginspection',
+    'app.amaudittypetocommonrelation',
+    'app.amcommoditytocommonrelation',
+    'app.amprocesstocommonrelation',
+    'app.ampartgrouptocommonrelation',
+    'app.keyword',
     'app.assetstatus'
   
 

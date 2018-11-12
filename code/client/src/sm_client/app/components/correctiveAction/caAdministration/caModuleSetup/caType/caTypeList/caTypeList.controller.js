@@ -1,4 +1,4 @@
-// LINT_TAG 6DCC3404FBE2DDAAE5ADE48151147C42CA2BB183045050E1376E48E540E92465
+// LINT_TAG D54F0DA221FE6CE814ECD9E8B4497F68C953B3D3D965251CB254397A351B43C0
 'use strict';
 import $log from 'hlog';
 import CaTypeController from '../caType.controller'
@@ -25,6 +25,11 @@ class CaTypeListController extends CaTypeController {
 
         this.scope.$on('CA_TYPE_RECORD_CHANGED', function (event, arg) {
             self.changeSelectedRow();
+        });
+
+        this.scope.$on('CA_SHOW_HISTORY_CHANGED', (event, arg) => {
+            this.caTypeFilter();
+            getGridInstance(this.caTypeListGridContainer).refresh();
         });
 
         this.createMapSource();
@@ -59,7 +64,6 @@ class CaTypeListController extends CaTypeController {
         } else {
             this.caTypeFilter();
         }
-        
     }
 
     getCaTypeListCurrentGridConfig(self) {
@@ -94,6 +98,7 @@ class CaTypeListController extends CaTypeController {
                     self.caTypeRowData = e.component.getSelectedRowsData(0)[0];
                     if (self.caTypeRowData) {
                         this.domain.currentSelectedRecord = self.caTypeRowData
+                        this.domain.currentSelectedRecordOriginalData = angular.copy(this.domain.currentSelectedRecord);
                     }
                 } else if (lastSelectedRow) {
                     this.changeSelectedRow();
@@ -119,7 +124,7 @@ class CaTypeListController extends CaTypeController {
                             } else {
                                 self.domain.firstLoad = false;
                             }
-                        });
+                        });  
                 }
             }
         };

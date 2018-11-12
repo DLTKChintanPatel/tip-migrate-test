@@ -1,11 +1,12 @@
-// LINT_TAG E9CB4447A87E0E382BD0FFD87F5A1159FBA2B53AD66EB1CF50B93FEA322C4C81
+// LINT_TAG 551A172DD2CDD9425BD5BCF6A3F4A6E74DC961DA3B42939F16722CA1703C5289
 'use strict';
 import ReceivingInspectionController from './receivingInspection.controller'
-
+import {openRIInitiationModal} from './receivingInspectionModals/RIInitiation/RIInitiation.controller';
 class ReceivingInspectionStateController extends ReceivingInspectionController {
     constructor(dataService, receivingInspectionDomain, receivingInspectionService, $state, $stateParams, $q, $scope, $timeout){
         super('receivingInspection', receivingInspectionService, dataService, $state, receivingInspectionDomain, $stateParams, $q, $scope,$timeout);
         this.scope = $scope;
+        this.timeout = $timeout;
         this.activate();
     }
 
@@ -70,12 +71,50 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
         return this.domain.currentRIIndex != this.domain.currentReceivingInspectionGridResults.length-1 && this.domain.currentReceivingInspectionGridResults.length;
     }
 
+    canSave() {
+        return !this.domain.isScreenReadOnly && this.domain.recordIsEdited;
+    }
+
+    canCancel() {
+        return !this.domain.isScreenReadOnly && this.domain.recordIsEdited;
+    }
+
     cancelChanges() {
-        this.segmentScope.$broadcast('CANCEL_RECEIVING_INSPECTION_CHANGES');
+        this.domain.cancelChanges();
+        // TODO: this.segmentScope.$broadcast('CANCEL_RECEIVING_INSPECTION_CHANGES');
     }
 
     saveChanges() {
+        let Promises = [];
+        if (this.domain.isIdentificationTabEdited) {
+            let params = angular.copy(this.domain.modifiedRiIdentRec);
+            params.riRecord.dateInsp = this.dateToFrmtDate(new Date(params.riRecord.dateInsp));
+            let promise = this.receivingInspectionService.updateRiIdentificationRecord(params).then(data => {
+                if(data.message) {
+                    this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.domain.riIdentRec = angular.copy(this.domain.modifiedRiIdentRec);
+                    this.domain.clearIdentificationTab();
+                }
+            });
+            Promises.push(promise);
+        }
+        Promise.all(Promises).then(results => {
+            if (!this.domain.checkEditStatusForAllTab()) {
+                this.timeout(()=>{
+                    this.domain.cancelChanges();
+                },0);
+            }
+        });
         this.segmentScope.$broadcast('SAVE_RECEIVING_INSPECTION_CHANGES');
+    }
+
+    openInitiationModal(){
+        openRIInitiationModal(this);
+    }
+
+    RIInitiationClickOK(data) {
+        let value = this;
     }
 }
 

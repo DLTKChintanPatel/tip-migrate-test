@@ -1,4 +1,4 @@
-// LINT_TAG FD714ADAAFB9FFA183E2AEA4BC27F045A915294E58654A1D83B68FA218E32AA5
+// LINT_TAG BFA05F4214E920785D9A8E1E7A0A74C8921AB08F9C874086055F43F134FF1D65
 'use strict';
 const AP = new WeakMap();
 class acSecurityGroupDomain{
@@ -10,6 +10,7 @@ class acSecurityGroupDomain{
         this.recordEdited = false;
         this.newRecord = false;
         this.saveDataDisable = true;
+        this.originalGridData = []
     }
 
     createRecord(){

@@ -1,4 +1,4 @@
-// LINT_TAG 919FB643D75F8C70CDF0150CFE721F96217591FE365AC0C988704FABDDF00D4D
+// LINT_TAG EDFF976F278C809C9DA35D57C55AB2055E40E18C1DD2BD5EE77EA2FBBE910373
 'use strict';
 
 class ncLoginIdRelationService {
@@ -71,12 +71,13 @@ class ncLoginIdRelationService {
                 "dataField":    'dateModified' ? 'dateModified' : null,
                 "caption":      lang.DATE_REVISED,
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass":     'readonly',
+                calculateCellValue: data => this.dataService.dateToFrmtDateDetailed(data.dateModified)
             },
             {
                 "alignment":    'center',
                 "dataField":    'businessUnit',
-                "caption":      lang.ORIGINATING_BUSINESS_UNIT,
+                "caption":      lang.BUSINESS_UNIT,
                 "allowEditing": false,
                 "cssClass":     'readonly'
             },

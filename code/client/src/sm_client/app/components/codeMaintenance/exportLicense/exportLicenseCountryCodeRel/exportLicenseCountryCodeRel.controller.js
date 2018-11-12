@@ -1,4 +1,4 @@
-// LINT_TAG 1B0D981D5B36FAC4E00B4E80A06A4D52D175CD56EE657E66A034ACF6AAA6F69E
+// LINT_TAG 2883BC64F77813F4DB2883D3A7BA4471CFA1BCFDC27F86227A611CC1FF7D401
 'use strict';
 import $log from 'hlog';
 import ExportLicenseController from './../exportLicense.controller';
@@ -301,12 +301,12 @@ class ExportLicenseCountryCodeRelController extends ExportLicenseController {
                 dataField: 'countryCode',
                 "allowEditing": true,
                 caption: lang.COUNTRY_CODE,
-                // validationRules: [
-                //     {
-                //         type: "required",
-                //         message: lang.COUNTRY_CODE_REQUIRED
-                //     }
-                // ]
+                validationRules: [
+                    {
+                        type: "required",
+                        message: lang.COUNTRY_CODE_REQUIRED
+                    }
+                ]
             },
             {
                 alignment: 'center',
@@ -326,9 +326,10 @@ class ExportLicenseCountryCodeRelController extends ExportLicenseController {
                 alignment: 'center',
                 dataField: 'dateModified',
                 "allowEditing": false,
-                caption: lang.DATE_REVISION,
+                caption: lang.REVISED_BY,
                 dataType: 'date',
                 cssClass: 'readonly',
+                calculateCellValue: data => this.dataService.dateToFrmtDateDetailed(data.dateModified)
             },
             {
                 alignment: 'center',

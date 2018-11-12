@@ -1,4 +1,4 @@
-// LINT_TAG 4CD7EBF670E4E9D8C12DE32D64530581442765954CFC6945BF5BE72C3BB6DE87
+// LINT_TAG 3CD135A08E7F1B8C9AE2AD7B6B68A473D49A59C75AC946E2EB7FAF810781F9BD
 'use strict';
 
 class loginIdSupplierAccessService {
@@ -40,7 +40,7 @@ class loginIdSupplierAccessService {
                 dataField: 'dateModified',
                 caption: lang.DATE_REVISED,
                 allowEditing: false,
-                calculateCellValue: data => this.dateToFrmtDate(data.dateModified)
+                calculateCellValue: data => this.dataService.dateToFrmtDateDetailed(data.dateModified)
             }
         ];
 
@@ -58,7 +58,7 @@ class loginIdSupplierAccessService {
                 alignment: 'center',
                 dataField: 'dateModified',
                 caption: lang.DATE_REVISED,
-                calculateCellValue: data => this.dateToFrmtDate(data.dateModified)
+                calculateCellValue: data => this.dataService.dateToFrmtDateDetailed(data.dateModified)
             },
             {
                 alignment: 'center',
@@ -110,20 +110,6 @@ class loginIdSupplierAccessService {
         ];
 
         return columns;
-    }
-
-    dateToFrmtDate(dateObj) {
-        let date = new Date(dateObj);
-        var str = "" + (date.getMonth() + 1);
-        var pad = "00";
-        var month = pad.substring(0, pad.length - str.length) + str;
-        str = "" + date.getDate();
-        var day = pad.substring(0, pad.length - str.length) + str;
-        pad = "0000";
-        str = "" + date.getFullYear();
-        var year = pad.substring(0, pad.length - str.length) + str;
-        let frmtDate = (month + '/' + day + '/' +  year);
-        return frmtDate;
     }
 
     getLoginIdSupplierAccess(params) {

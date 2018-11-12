@@ -1,4 +1,4 @@
-// LINT_TAG 7B7C80BA0F159B3E3363C5E02E2926570AE7EE1C9A055960138DA1ADE5D91170
+// LINT_TAG C5C3C78929DB7026D76F469D4B57571505040EBEB651EAC4AA52B7B0FAA9211D
 'use strict';
 //import $log from 'hlog';
 import acSecurityGroupController from '../acSecurityGroup.controller';
@@ -12,21 +12,15 @@ class acSecurityGroupSecurityViewController extends acSecurityGroupController {
         this.acSecurityGroupSecurityViewService = acSecurityGroupSecurityViewService;
         this.userData = this.dataService.getUser().getUserData();
 
-        if( this.domain.currentSelectedRecord ){
-            this.record = angular.copy(this.domain.currentSelectedRecord);
-        }else{
-           this.record = {}; 
-        }
-
         if(this.domain.recordEdited){
             this.createRecord();
         }
         
         let self = this;
         
-        $scope.$on('RECORD_CHANGED', function( event ){
-            self.record = angular.copy(self.domain.currentSelectedRecord);
-        });
+        // $scope.$on('RECORD_CHANGED', function( event ){
+        //     self.record = angular.copy(self.domain.currentSelectedRecord);
+        // });
 
         $scope.$on( 'CREATE_DATA', function ( event, arg ) {
             self.createRecord();
@@ -53,7 +47,8 @@ class acSecurityGroupSecurityViewController extends acSecurityGroupController {
     }
 
     createRecord(){
-        this.record = {
+        this.domain.currentSelectedRecord = {};
+        this.domain.currentSelectedRecord = {
             securityGroup: "",
             securityDesc: "",
             itarAllowFindPartForm: "F",

@@ -1,4 +1,4 @@
-// LINT_TAG 3D94278E352FDED89C5E4EE14CAD064B9F94F34C18ABC31368B64537D2D7C29C
+// LINT_TAG BB06AECF4E496C86E8AFCEFAC370200B94F1DA59B6FC8E1B125A3EC0C188F382
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -95,6 +95,10 @@ class ReceivingInspectionController extends ComponentController {
     openSaveCancelWarningModal() {
         this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
         // TODO: show warning modal
+    }
+
+    valueChanged() {
+        this.domain.recordIsEdited = true;
     }
 
     cleanup(eventType, event) {

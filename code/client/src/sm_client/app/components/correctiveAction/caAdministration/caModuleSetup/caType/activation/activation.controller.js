@@ -1,7 +1,8 @@
-// LINT_TAG E6E2F42DA756E317FF24E62A085E2BD8B2650A265C4FBC4EA185FB3407029E9F
+// LINT_TAG BB92112ECAD3DAD6E11DADAF91BB102677D26AED06C44EC1A5F869B20C93C0CB
 'use strict';
 import $log from 'hlog';
-import CaTypeController from '../caType.controller'
+import CaTypeController from '../caType.controller';
+import { openLoginIdFindForm } from '../../../../../common/loginIdFindForm/loginIdFindForm.controller';
 
 class ActivationController extends CaTypeController {
     constructor(activationService, dataService, $state, caTypeDomain, $stateParams, $q, $scope, $location, $timeout, caTypeService, messageDialogBoxService) {
@@ -12,6 +13,20 @@ class ActivationController extends CaTypeController {
         this.activationService = activationService;
         this.parentScope = $scope.$parent.$parent;
         let self = this;
+    }
+
+    openLoginIdFindForm(loginIdFindFormFor) {
+        this.loginIdFindFormFor = loginIdFindFormFor;
+        angular.element('#loginIdQuery').modal('show');
+        openLoginIdFindForm(this);
+    }
+
+    loginIdFindFormGridClickOK(selectedRows) {
+        angular.element('#loginIdQuery').modal('hide');
+        if(selectedRows && selectedRows[0] && selectedRows[0].loginId){
+            this.domain.currentSelectedRecord[this.loginIdFindFormFor] = selectedRows[0].loginId;
+            this.dataModified();
+        }
     }
 
     changedTypeStyle() {

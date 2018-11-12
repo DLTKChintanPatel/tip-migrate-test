@@ -1,4 +1,4 @@
-// LINT_TAG EF105B5B40AC946DD1E51E51246DFA5D03A2B12A527D358B3BBDF394688666A3
+// LINT_TAG 38F0D0336D8890C25F00EFC5067891C995C54E0C7B8D00BA601D20E4FA3171DD
 'use strict';
 
 class dmLoginIdRelationService {
@@ -56,12 +56,13 @@ class dmLoginIdRelationService {
                 "dataField":    'dateModified' ? 'dateModified' : null,
                 "caption":      lang.DATE_REVISED,
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass":     'readonly',
+                calculateCellValue: data => this.dataService.dateToFrmtDateDetailed(data.dateModified)
             },
             {
                 "alignment":    'center',
                 "dataField":    'businessUnit',
-                "caption":      lang.ORIGINATING_BUSINESS_UNIT,
+                "caption":      lang.BUSINESS_UNIT,
                 "allowEditing": false,
                 "cssClass":     'readonly'
             },

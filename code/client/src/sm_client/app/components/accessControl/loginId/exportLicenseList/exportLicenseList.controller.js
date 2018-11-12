@@ -1,4 +1,4 @@
-// LINT_TAG 7C79C001DD0587ABF2D4260A3E17A159D0BBA9FCD8DA36FFE916286B047C2D4F
+// LINT_TAG 3503AD2176C215373E3F136CBE7CEA30B6D73DB87D059F26BD575126CF39E3D6
 'use strict';
 import $log from 'hlog';
 import LoginIdController from '../loginId.controller';
@@ -46,7 +46,7 @@ class ExportLicenseListController extends LoginIdController {
         });
 
         $scope.$on('LOGIN_ID_RECORD_CHANGED', function (event, arg) {
-            self.activate();
+            self.getExportLicenseList();
         });
 
         this.activate();

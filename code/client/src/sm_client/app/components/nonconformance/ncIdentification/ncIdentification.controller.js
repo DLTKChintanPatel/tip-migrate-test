@@ -1,4 +1,4 @@
-// LINT_TAG D6CE5C9A909621257A4BEEE37200A6954E9C2800DC44CF69A9399A4422782FA6
+// LINT_TAG 3E211B582144371C23D3E8BA65BFF5717028097FCABA7496D040A74697F6CA91
 'use strict';
 import $log from 'hlog';
 import { openAlternatePartFindForm } from '../../common/alternatePartFindForm/alternatePartFindForm.controller';
@@ -166,7 +166,6 @@ class NcIdentificationController extends NonconformanceController {
     activate() {
         super.activate();
         this.isWorkflowEnabled = false;
-
         //physical Accountability checks
         this.paDateCheckedStatus = null;
         this.isPaCommentsUpdating = false;
@@ -941,6 +940,7 @@ class NcIdentificationController extends NonconformanceController {
 
     createSerial() {
         //Modal for Serial Number generation
+        this.disOkRemoveSerialBtn = true;
         angular.element('#traceBySerial').modal('show');
         this.ncPn = this.ncRecord.ncPn;
         this.loadTraceBySerialGrid();
@@ -1050,6 +1050,7 @@ class NcIdentificationController extends NonconformanceController {
     }
 
     generateSerialNums() {
+        let serialsList = this.traceBySerialGridData;
         let params = {
             "serialPattern": this.serialPattern,
             "startingSerial": this.startSerialNum,
@@ -1084,7 +1085,6 @@ class NcIdentificationController extends NonconformanceController {
                         this.invalidSerialRangeMessage = data.data.message;
                 }
             } else {
-                let serialsList = [];
                 let serialNum = '';
                 for (let i = 0; i < data.data.serialNumbers.length; i++) {
                     serialNum = data.data.serialNumbers[i];
@@ -1092,12 +1092,32 @@ class NcIdentificationController extends NonconformanceController {
                         "serialNumber": serialNum
                     };
                     serialsList.push(serialNumObj);
+                    this.disOkRemoveSerialBtn = false;
                 }
 
                 this.traceBySerialGridData = serialsList;
                 this.numberOfSn = this.traceBySerialGridData.length;
             }
         });
+    }
+
+    removeSerialNum() {
+        if (this.traceBySerialGridSelectedData) {
+            for (var i = 0; i< this.traceBySerialGridData.length; i++) {
+                if (this.traceBySerialGridData[i].serialNumber === this.traceBySerialGridSelectedData) {
+                    this.traceBySerialGridData.splice(i, 1);
+                }
+            }
+            if(this.traceBySerialGridData.length == 0){
+                this.disOkRemoveSerialBtn = true;
+            }else{
+                this.disOkRemoveSerialBtn = false;
+            }   
+            getGridInstance(this.traceBySerialGridContainer).refresh();
+        } else {
+            this.warningMessage = this.vari[0].PLEASE_SELECT_THE_SERIAL_NUMBER;
+            angular.element('#warningMessNcIdent').modal('show');
+        }
     }
 
     validateTraceBySerial() {
@@ -3117,6 +3137,7 @@ class NcIdentificationController extends NonconformanceController {
         gridConfig.editing = {
             "mode": 'cell'
         };
+        gridConfig.height = 350;
         gridConfig.bindingOptions = {
             "dataSource": 'vm.results',
             'editing.allowUpdating': 'vm.gridcanedit',
@@ -3221,6 +3242,7 @@ class NcIdentificationController extends NonconformanceController {
                     // this.followUpAttachSettings.attachmentGrp =   e.selectedRowsData[0].attachGrpFollowup;
                     this.selectedRowIndex = gridGetRowIndexByKey(this.traceBySerialGridContainer, e.selectedRowsData[0]);
                 }
+                this.traceBySerialGridSelectedData = e.selectedRowsData[0].serialNumber;
             }
             if (e.selectedRowsData.length == 0 && e.currentDeselectedRowKeys.length > 0) {
                 e.component.selectRowsByIndexes(this.selectedRowIndex);

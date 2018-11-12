@@ -1,24 +1,23 @@
-// LINT_TAG BCD694A1011A51A49ACB9115CA70FB093A913969D6EC1D313B7F9A553E9E4B16
+// LINT_TAG 94E1A56A7E9331B043FF1A4DEAAF62921B2D9B264F9E95BB8B1A5FE3F27D8D02
 'use strict';
 import $log from 'hlog';
-import AuditAdministrationController from '../../auditAdministration.controller';
+import PartGroupToCommonRelationController from '../amPartGroupToCommonRelation.controller';
 import GridController from '../../../grid/grid.controller';
-import { gridGetSelectedRowKeys , getGridInstance } from '../../../grid/grid.controller';
+import { gridGetSelectedRowKeys , getGridInstance, gridDoubleClick } from '../../../grid/grid.controller';
 
-class AmPartGroupListController extends AuditAdministrationController {
-    constructor(amPartGroupListService, dataService, $state, auditadministrationdomain, $stateParams, $q, $scope) {
-        super('amPartGroupList', dataService, auditadministrationdomain, $state, $stateParams, $q, $scope);
+class AmPartGroupListController extends PartGroupToCommonRelationController {
+    constructor(amPartGroupListService, dataService, $state, ampartgrouptocommonrelationdomain, $stateParams, $q, $scope) {
+        super('amPartGroupList', dataService, ampartgrouptocommonrelationdomain, amPartGroupListService, $state, $stateParams, $q, $scope);
         // super.activate();
         this.amPartGroupListGridContainer = 'amPartGroupListGridContainer';
         this.dataService = dataService;
         this.scope = $scope
         this.amPartGroupListService = amPartGroupListService;
-        this.auditadministrationdomain = auditadministrationdomain;
+        this.domain = ampartgrouptocommonrelationdomain;
         this.userData = this.dataService.getUser().getUserData();
-        this.auditadministrationdomain.clearScreenFlags();
-        this.auditadministrationdomain.isPartGroupRelationActive = true
+        this.domain.isPartGroupRelationActive = true
         this.amPartGroupListGridConfig = this.getGridConfig();
-        this.amPartGroupListGridData = this.auditadministrationdomain.getPartGroupListForUI();
+        this.amPartGroupListGridData = this.domain.getPartGroupListForUI();
         this.mapSource = new DevExpress.data.DataSource({
             store: this.amPartGroupListGridData,
             paginate: false
@@ -27,14 +26,14 @@ class AmPartGroupListController extends AuditAdministrationController {
         this.gridcanedit = false;
         var self = this
 
-        $scope.$on('PART_GROUP_CHANGED',function(event,arg){
+        $scope.$on('PART_GROUP_RECORD_CHANGED',function(event,arg){
             self.changeSelectedRow();
          });
     }
 
     getGridConfig(){
         let gridConfig = new GridController().getGridDefaultConfig();
-        gridConfig['columns'] = this.amPartGroupListService.getPartGroupListGridColumns();
+        gridConfig['columns'] = this.amPartGroupListService.getPartGroupListGridColumns(this.vari[0]);
         gridConfig['paging'] = {
             pageSize: 10
         }
@@ -43,11 +42,11 @@ class AmPartGroupListController extends AuditAdministrationController {
             dataSource: 'vm.results',
         }
         gridConfig['onInitialized'] = (e) =>{
-            if(!this.isEmpty(this.auditadministrationdomain.partGroupGridState)){
-                if(!this.isEmpty(this.auditadministrationdomain.currentPartGroupData)){
-                    this.auditadministrationdomain.partGroupGridState.selectedRowKeys = this.auditadministrationdomain.currentPartGroupData
+            if(!this.isEmpty(this.domain.partGroupGridState)){
+                if(!this.isEmpty(this.domain.currentPartGroupData)){
+                    this.domain.partGroupGridState.selectedRowKeys = this.domain.currentPartGroupData
                 }
-                e.component.state(this.auditadministrationdomain.partGroupGridState);
+                e.component.state(this.domain.partGroupGridState);
             }
         }
         let superOnContentReady = gridConfig['onContentReady'];
@@ -57,18 +56,18 @@ class AmPartGroupListController extends AuditAdministrationController {
             let filter =  dataGrid.getCombinedFilter();
             let sortOptions =  dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
             if(filter){
-                this.auditadministrationdomain.currentPartGroupData = {}
+                this.domain.currentPartGroupData = {}
             }
-            if(!this.isEmpty(this.auditadministrationdomain.currentPartGroupData)){
+            if(!this.isEmpty(this.domain.currentPartGroupData)){
                 this.changeSelectedRow();
             }else{
                 e.component.selectRowsByIndexes(0);
-                this.auditadministrationdomain.currentPartGroupData = e.component.getSelectedRowsData()[0]
+                this.domain.currentPartGroupData = e.component.getSelectedRowsData()[0]
                 this.updateHeaderInfo(e.component.getSelectedRowsData()[0])
             }   
             this.mapSource.filter(filter ? filter: null);
             this.mapSource.sort(sortOptions ? sortOptions:null);
-            this.auditadministrationdomain.partGroupList = this.mapSource.store()._array;
+            this.domain.partGroupList = this.mapSource.store()._array;
             // dataGrid.filter(filter);
             let self_ = this
             if (filter || sortOptions){
@@ -76,25 +75,26 @@ class AmPartGroupListController extends AuditAdministrationController {
                 .done(function (items) {
                     $log.info('My filtered datasource', items);
                     
-                    self_.auditadministrationdomain.partGroupList= items;
+                    self_.domain.partGroupList= items;
                 });
             }
 
         }
         gridConfig['onSelectionChanged'] = (e) => {    
             $log.info('onSelectionChanged', e);
-            this.auditadministrationdomain.setCurrentPartGroupData(e.selectedRowsData[0]);
+            this.domain.setCurrentPartGroupData(e.selectedRowsData[0]);
             this.updateHeaderInfo(e.selectedRowsData[0]);
             
         }
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
-            this.changeState();
-            
+            if (gridDoubleClick(e)) {
+                this.changeState();
+            }
         }
         gridConfig['onDisposing'] = (e) => {
             
-            this.auditadministrationdomain.partGroupGridState = e.component.state() ;
+            this.domain.partGroupGridState = e.component.state() ;
             $log.info('onDisposing', e);
             
         }
@@ -102,12 +102,12 @@ class AmPartGroupListController extends AuditAdministrationController {
     }
 
     changeState(){
-        this.$state.go('app.auditadministration.ampartgrouptocommoncrit');
+        this.$state.go('app.ampartgrouptocommonrelation.ampartgrouptocommoncrit');
     }
 
     updateHeaderInfo(data){
         if(data){
-            this.auditadministrationdomain.currentPartGroupRecordIndex = this.auditadministrationdomain.partGroupListForUI.indexOf(data);
+            this.domain.currentPartGroupRecordIndex = this.domain.partGroupListForUI.indexOf(data);
             $("#partGroup").val(data.partGroup)
             $("#partGroupDesc").val(data.partGroupDesc)
         }
@@ -116,7 +116,7 @@ class AmPartGroupListController extends AuditAdministrationController {
 
     changeSelectedRow(){
         let dataGrid = getGridInstance(this.amPartGroupListGridContainer);
-        dataGrid.selectRows(this.auditadministrationdomain.currentPartGroupData, false);
+        dataGrid.selectRows(this.domain.currentPartGroupData, false);
     }
 
     isEmpty(obj) {

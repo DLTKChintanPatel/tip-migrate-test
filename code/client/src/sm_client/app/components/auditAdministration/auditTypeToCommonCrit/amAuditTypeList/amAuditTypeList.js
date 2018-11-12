@@ -1,3 +1,4 @@
+// LINT_TAG E6B4688746C8ECDFFF70EE4E84798402A19F3812F423D0F0EF5DD57A26066A8A
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -9,7 +10,6 @@ import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress';
 import amAuditTypeListService from './amAuditTypeList.svc';
 import 'angular-ui-sortable';
-import Grid from '../../../grid/grid';
 
 let amaudittypelist = angular.module('amaudittypelist', [
 	'ui.router','dx','ngSanitize','app.common','ui.sortable',
@@ -18,7 +18,7 @@ let amaudittypelist = angular.module('amaudittypelist', [
         $urlRouterProvider.otherwise('/');
 
         $stateProvider
-            .state('app.auditadministration.amaudittypelist', {
+            .state('app.amaudittypetocommonrelation.amaudittypelist', {
                 url: '/amaudittypelist',
                 template: '<amaudittypelist></amaudittypelist>'
             });

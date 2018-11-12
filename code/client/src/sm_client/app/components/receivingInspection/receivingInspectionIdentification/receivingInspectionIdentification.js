@@ -1,13 +1,29 @@
-// LINT_TAG 21F74D81045485413B8C42F18781FDD29AF005E3EDE9D58F402B815E4A37F81B
+// LINT_TAG B7DAE8ED33400F463BBF0C382A2B3C75F1F7F7BA783ECBADC99E3CFEA5DB995F
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
 import 'angular-sanitize';
 import receivingInspectionIdentificationComponent from './receivingInspectionIdentification.component';
 import receivingInspectionIdentificationService from './receivingInspectionIdentification.svc';
+import partCriticalityFindForm from '../../common/partCriticalityFindForm/partCriticalityFindForm';
+import projectFindForm from '../../common/projectFindForm/projectFindForm';
+import contractFindForm from '../../common/contractFindForm/contractFindForm';
+import factoryFindForm from '../../common/factoryFindForm/factoryFindForm';
+import programFindForm from '../../common/programFindForm/programFindForm';
+import warehouseFindForm from '../../common/warehouseFindForm/warehouseFindForm';
+import locationFindForm from '../../common/locationFindForm/locationFindForm';
+import infoDrilldownForm from '../../common/infoDrilldownForm/infoDrilldownForm';
 
 let receivingInspectionIdentification = angular.module('receivingInspectionIdentification', [
-	'ui.router','dx','ngSanitize','app.common', 'grid'
+    'ui.router','dx','ngSanitize','app.common', 'grid',
+    partCriticalityFindForm.name,
+    projectFindForm.name,
+    contractFindForm.name,
+    factoryFindForm.name,
+    programFindForm.name,
+    warehouseFindForm.name,
+    locationFindForm.name,
+    infoDrilldownForm.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

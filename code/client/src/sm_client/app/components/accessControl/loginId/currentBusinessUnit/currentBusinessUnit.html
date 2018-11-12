@@ -35,8 +35,9 @@
         <div class="row">
             <div class="col-sm-8 col-md-8">
                 <div style="border: 1px solid #e2e0e1; padding: 10px;">
-                    <label class="wrap-lablel equal-margin">Menu Item Access</label>
-                    <label class="wrap-lablel equal-margin">Allow user to Maintain Security Access to the following modules as checked: </label>
+                    <label class="wrap-lablel equal-margin">{{ vm.vari[0].MENU_ITEM_ACCESS }}</label>
+                    </br>
+                    <label class="wrap-lablel equal-margin">{{ vm.vari[0].ALLOW_USER_TO_MAINTAIN_SECURITY_ACCESS_TO_FOLLOWING_MODULES_AS_CHECKED }} </label>
                     <div class="row">
                         <div class="col-sm-2 col-md-2">
                             <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.currentBusinessUnitDataChanged()" ng-model="vm.domain.currentBusinessUnitDetail.acTraceValue"></div>
@@ -194,7 +195,7 @@
                             <input type="text" class="form-control" maxlength="30" ng-disabled="vm.domain.isScreenReadOnly" ng-change="vm.currentBusinessUnitDataChanged()" ng-model="vm.domain.currentBusinessUnitDetail.restrictCustomer"><span ng-click="vm.openCustomerFindForm()" ng-hide="vm.domain.isScreenReadOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                         </div>
                         <div class="col-sm-1 col-md-1">
-                            <label class="wrap-lablel" style="width:170px;">{{vm.vari[0].NAME}}</label>
+                            <label class="wrap-lablel" style="width:170px;">{{vm.vari[0].CUSTOMER_NAME}}</label>
                         </div>
                         <div class="col-sm-5 col-md-5" style="padding-left: 0;">
                             <input type="text" class="form-control" ng-model="vm.domain.currentBusinessUnitDetail.restrictCustomerName" readonly>

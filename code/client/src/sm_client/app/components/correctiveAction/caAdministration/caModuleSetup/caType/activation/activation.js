@@ -1,4 +1,4 @@
-// LINT_TAG 7B2B9F1FD8F8B9A000413EA74371D9F9DA8A8E7EDC8E7EDDEB7430E06F28D361
+// LINT_TAG 96332A2FE72845AA62362487F916361D8C440C9183463D892E587BD8B6A612BE
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -8,9 +8,11 @@ import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress';
 import activationComponent from './activation.component';
 import activationService from './activation.svc';
+import loginIdFindForm from '../../../../../common/loginIdFindForm/loginIdFindForm';
 
 let activation = angular.module('activation', [
-        'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid'
+        'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid',
+        loginIdFindForm.name
     ])
     .config(($stateProvider, $urlRouterProvider) => {
         $urlRouterProvider.otherwise('/');

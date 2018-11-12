@@ -1,4 +1,4 @@
-// LINT_TAG C79DF5455CA03AF7C41ADFCAF2028BA7A48108ACFE63C11562D0CEB1E947B682
+// LINT_TAG 28D2FCD2B62EB4DB6FD4DB8B6C864126C8B9A884B513906B01A390A8664131
 'use strict';
 import $log from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -117,8 +117,8 @@ class SfeInstructionsController extends ShopFloorExecutionController {
 
     setSpecificInstructions() {
         this.instructionImage = [];
-        this.memoText = null;
-        $("#instructionsMemo").html("");
+        this.memoText = "";
+        //$("#instructionsMemo").html("");
         $("#instructionsMemo").css("height", 200);
         this.instructionAttachSettings.attachmentGrp = 0;
         this.instructionAttachSettings.attachmentGrpList = 0;

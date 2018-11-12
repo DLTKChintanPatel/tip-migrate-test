@@ -1,4 +1,4 @@
-// LINT_TAG B68C5FED93E8E8310CFEC43D0AF3BDCA5EAA6A07C69420C77BAE81B90F18DA6B
+// LINT_TAG 9184BA527CC055DFFD8A7E97187092C9FF3E8FA50D752579A488E53B80D15244
 'use strict';
 import $log from 'hlog';
 import ExportLicenseController from './../exportLicense.controller';
@@ -16,7 +16,7 @@ class ExportLicenseFormViewController extends ExportLicenseController {
         this.parentScope = $scope.$parent.$parent.vm;
         this.exportLicenseService = exportlicenseservice;
         this.domain = exportlicensedomain;
-        this.getMemoText();
+        this.isDataModified = false;
         this.auditExportLicenseGridContainer = "auditExportLicenseGridContainer";
         this.auditLoginIdRelationListGridContainer = "auditLoginIdRelationListGridContainer";
         this.auditCountryCodeRelationListGridContainer = "auditCountryCodeRelationListGridContainer";
@@ -32,47 +32,41 @@ class ExportLicenseFormViewController extends ExportLicenseController {
         } else {
             this.attachmentGrp = 0;
         }
-        self.exportLicenseFormViewAttachSettings = {
-            "isViewOnly": false,
-            "moduleType": "AC",
-            "canInsertAttachment": true,
-            "maxAttachmentSize": 0,
-            "allowProprietary": false,
-            "canShowProprietary": false,
-            "businessUnit": "",
-            "attachmentGrp": this.attachmentGrp,
-            "viewingDoc": false
-        };
-
-        self.auditExportLicenseAttachSettings = {
-            "isViewOnly": true,
-            "moduleType": "AC",
-            "canInsertAttachment": false,
-            "maxAttachmentSize": 0,
-            "allowProprietary": false,
-            "canShowProprietary": false,
-            "businessUnit": "",
-            "attachmentGrp": 0,
-            "viewingDoc": false
-        };
 
         $scope.$on('EXPORT_LICENSE_CHANGED', function (event, arg) {
             self.domain.recordEdited = false;
+            self.isDataModified = false;
+            self.initAttachmentBars();
+            self.setMenuAccess();
+            self.getMemoText();
+        });
+
+        $scope.$on('RELOAD_DATA', function (event, arg) {
+            self.domain.recordEdited = false;
+            self.isDataModified = false;
+            self.initAttachmentBars();
             self.setMenuAccess();
             self.getMemoText();
         });
 
         $scope.$on('CANCEL_DATA', function (event, arg) {
-            self.domain.currentSelectedRecord = self.domain.copycurrentSelectedRecord;
+            self.domain.currentSelectedRecord = angular.copy(self.domain.copycurrentSelectedRecord);
             self.setMenuAccess();
             self.getMemoText();
         });
 
-        $scope.$on('CREATE_EXPORT_LICENSE_DATA', function (event, arg) {
-            self.domain.copycurrentSelectedRecord = angular.copy(self.domain.currentSelectedRecord);
-            self.domain.currentSelectedRecord = {};
-            // self.getMemoText();
+        $scope.$on('UPDATE_DATE_FIELDS_IN_REQUEST', function (event, arg) {
+            self.updateDatesInRequestObject();
         });
+
+        // $scope.$on('CREATE_EXPORT_LICENSE_DATA', function (event, arg) {
+
+        //     self.domain.currentSelectedRecord.businessUnit = self.userData.businessUnit;
+        //     self.initAttachmentBars();
+        //     self.setMenuAccess();
+        //     self.getMemoText();
+        //     // self.getMemoText();
+        // });
 
         $scope.$on('$stateChangeStart', function (event, toState, toParams, fromState, fromParams) {
             if (self.domain.recordEdited) {
@@ -96,36 +90,76 @@ class ExportLicenseFormViewController extends ExportLicenseController {
             }
         });
 
+        this.initAttachmentBars();
+        this.getMemoText();
         this.setMenuAccess();
+    }
+
+    initAttachmentBars () {
+        this.exportLicenseFormViewAttachSettings = {
+            "isViewOnly": false,
+            "moduleType": "AC",
+            "canInsertAttachment": true,
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": 0,
+            "viewingDoc": false
+        };
+
+        this.auditExportLicenseAttachSettings = {
+            "isViewOnly": true,
+            "moduleType": "AC",
+            "canInsertAttachment": false,
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": 0,
+            "viewingDoc": false
+        };
+
+        this.setupAttachBars( this.exportLicenseFormViewAttachSettings );
+        this.setupAttachBars( this.auditExportLicenseAttachSettings );
+
+        this.exportLicenseFormViewAttachSettings.businessUnit = ( this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.businessUnit) ? this.domain.currentSelectedRecord.businessUnit : this.exportLicenseFormViewAttachSettings.businessUnit;
+        this.auditExportLicenseAttachSettings.businessUnit = (this.domain.currentSelectedRecord &&  this.domain.currentSelectedRecord.businessUnit ) ? this.domain.currentSelectedRecord.businessUnit : this.auditExportLicenseAttachSettings.businessUnit;
+        this.exportLicenseFormViewAttachSettings.attachmentGrp = ( this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.attachmentGrp) ? this.domain.currentSelectedRecord.attachmentGrp : 0;
     }
 
     setMenuAccess(){
         this.isScreenReadOnly = false;
-        if(!this.domain.currentSelectedRecord || this.domain.accessType != "E" ||this.domain.currentSelectedRecord.rstatus != "A"){
+        if(!this.domain.currentSelectedRecord || this.domain.accessType != "E" || (this.domain.currentSelectedRecord.acExportLicensePk > 0 && this.domain.currentSelectedRecord.rstatus != "A") || this.domain.currentSelectedRecord.businessUnit != this.userData.businessUnit){
             this.isScreenReadOnly = true;
         }
         this.exportLicenseFormViewAttachSettings.isViewOnly = this.isScreenReadOnly;
     }
 
     getMemoText() {
-        if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.exportCommentMtsn > 0) {
-            let parm = {};
-            parm.moduleType = 'AC';
-            parm.businessUnit = this.domain.currentSelectedRecord.businessUnit;
-            parm.rStatus = 'A';
-            parm.mtsn = this.domain.currentSelectedRecord.exportCommentMtsn;
-            this.dataService.getStandardRemarkMemo(parm).then(data => {
-                if (data.data.message) {
-                    this.domain.currentSelectedRecord.memoText = "";
-                } else {
-                    this.domain.currentSelectedRecord.memoText = data.data.text;
-                }
-            });
+        if(this.domain.currentSelectedRecord){
+            this.dateModified = this.dateToFrmtDate(this.domain.currentSelectedRecord.dateModified);
+            this.exportDatePrepared = this.frmtDateToDate(this.domain.currentSelectedRecord.exportDatePrepared);
+            this.exportDateValid =  this.frmtDateToDate(this.domain.currentSelectedRecord.exportDateValid);
+            if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.exportCommentMtsn > 0) {
+                let parm = {};
+                parm.moduleType = 'AC';
+                parm.businessUnit = this.domain.currentSelectedRecord.businessUnit;
+                parm.rStatus = 'A';
+                parm.mtsn = this.domain.currentSelectedRecord.exportCommentMtsn;
+                this.dataService.getStandardRemarkMemo(parm).then(data => {
+                    if (data.data.message) {
+                        this.domain.currentSelectedRecord.memoText = "";
+                    } else {
+                        this.domain.currentSelectedRecord.memoText = data.data.text;
+                    }
+                });
+            }
         }
     }
 
     getAuditMemoText() {
-        if (this.currentSelecteAuditExportLicenseRecord && this.currentSelecteAuditExportLicenseRecord.exportCommentMtsn > 0) {
+        if (this.domain.currentSelectedRecord && this.currentSelecteAuditExportLicenseRecord && this.currentSelecteAuditExportLicenseRecord.exportCommentMtsn > 0) {
             let parm = {};
             parm.moduleType = 'AC';
             parm.businessUnit = this.currentSelecteAuditExportLicenseRecord.businessUnit;
@@ -141,13 +175,20 @@ class ExportLicenseFormViewController extends ExportLicenseController {
         }
     }
 
+    updateExportLicesnseAttachentGrp(attachmentGrp){
+        this.domain.currentSelectedRecord.attachmentGrp = attachmentGrp;
+        this.dataModified();
+    }
+
     commentModified() {
         this.domain.currentSelectedRecord.isCommentUpdating = true;
         this.dataModified();
     }
+
     dataModified() {
         this.domain.recordEdited = true;
         this.domain.saveDataDisable = false;
+        this.isDataModified = true;
     }
 
     auditTrail() {
@@ -171,7 +212,7 @@ class ExportLicenseFormViewController extends ExportLicenseController {
                 $log.info('getExportLicenseAuditTrailData ', data);
                 if (data.data.message) {
                     this.warningMessage = data.data.message;
-                    angular.element("#warningModalParent").modal("show");
+                    angular.element("#warningModalFromView").modal("show");
                 } else {
                     if (data.data.exportLicenseHistoryList) {
                         this.auditExportLicenseGridData = data.data.exportLicenseHistoryList;
@@ -303,7 +344,7 @@ class ExportLicenseFormViewController extends ExportLicenseController {
                 $log.info('getExportLicenseData: ', data);
                 if (data.data.message) {
                     this.warningMessage = data.data.message;
-                    angular.element('#warningModalParent').modal('show');
+                    angular.element('#warningModalFromView').modal('show');
                 } else {
                     this.auditExportLicenseRelations = data.data.exportLicenseRelations;
 
@@ -583,6 +624,39 @@ class ExportLicenseFormViewController extends ExportLicenseController {
     updateGridRow() {
         let dataGrid = getGridInstance(this.auditExportLicenseGridContainer);
         dataGrid.selectRows(this.currentSelecteAuditExportLicenseRecord, false);
+    }
+
+    updateDatesInRequestObject(){
+        this.domain.currentSelectedRecord.exportDatePrepared = this.dateToFrmtDate(this.exportDatePrepared);
+        this.domain.currentSelectedRecord.exportDateValid =  this.dateToFrmtDate(this.exportDateValid);
+    }
+
+    cleanup ( eventType, event ) {
+        $log.info( "cleanup eventType =" + eventType );
+        var doLogout = true;
+        switch ( eventType ) {
+            case "stateChange":
+                super.cleanup();
+                $log.info( "goingtostate=", super.getGoingToState() );
+                if ( this.isDataModified) {
+                    event.preventDefault();
+                    this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    angular.element( '#warningModalFromView' ).modal( 'show' );
+                }
+
+                doLogout = false;
+
+                break;
+            case "tip:download":
+                doLogout = false;
+                break;
+            case "unloadHandler":
+            case "tip:logout":
+                $log.info( "unloadHandler" );
+                doLogout = false;
+                break;
+        }
+        return doLogout;
     }
 
 }

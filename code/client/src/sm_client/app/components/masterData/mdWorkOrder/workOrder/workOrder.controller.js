@@ -1,4 +1,4 @@
-// LINT_TAG CB5E839A5AA7807AF7F79314EB031767DB6399F931255ACBF6DEE82612C4E6F3
+// LINT_TAG 14D614820DD2CC4D8288234848C6B94152A9E9799E60409DA772AE42D6377AF6
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -512,50 +512,6 @@ class WorkOrderController extends MasterDataController {
     }
 
     // End Find Form
-
-    convertDates( elem ) {
-        if ( elem.adddate ) {
-            elem.adddate = new Date(elem.adddate);
-        }
-        if ( elem.jobdate ) {
-            elem.jobdate = new Date(elem.jobdate);
-        }
-        if ( elem.schCompleteDate ) {
-            elem.schCompleteDate = new Date(elem.schCompleteDate);
-        }
-        if ( elem.configEffDate ) {
-            elem.configEffDate = new Date(elem.configEffDate);
-        }
-        if ( elem.dateModifiedRouting ) {
-            elem.dateModifiedRouting = new Date(elem.dateModifiedRouting);
-        }
-        if ( elem.hostLastImportDate ) {
-            elem.hostLastImportDate = new Date(elem.hostLastImportDate);
-        }
-    }
-
-    convertDatesForServer( elem ) {
-        let newElem = angular.copy(elem);
-        if ( newElem.adddate ) {
-            newElem.adddate = this.dateToFrmtDate(newElem.adddate);
-        }
-        if ( newElem.jobdate ) {
-            newElem.jobdate = this.dateToFrmtDate(newElem.jobdate);
-        }
-        if ( newElem.schCompleteDate ) {
-            newElem.schCompleteDate = this.dateToFrmtDate(newElem.schCompleteDate);
-        }
-        if ( newElem.configEffDate ) {
-            newElem.configEffDate = this.dateToFrmtDate(newElem.configEffDate);
-        }
-        if ( newElem.dateModifiedRouting ) {
-            newElem.dateModifiedRouting = this.dateToFrmtDate(newElem.dateModifiedRouting);
-        }
-        if ( newElem.hostLastImportDate ) {
-            newElem.hostLastImportDate = this.dateToFrmtDate(newElem.hostLastImportDate);
-        }
-        return newElem;
-    }
 
     convertDate(){
         this.dateModifiedRouting = this.dateToFrmtDate(this.workOrderData.dateModifiedRouting);

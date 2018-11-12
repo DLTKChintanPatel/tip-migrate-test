@@ -1,9 +1,13 @@
-// LINT_TAG 6AA156C25D862306C46C985F564CC642B8CAD5CA843348C5F67BF9B8777EF963
+// LINT_TAG FF372A5C50065C32A72FEFCCF5F325B7F91EEF1E41AD8B86906F364357C5DF05
 'use strict';
 
 class CaTypeService {
     constructor(dataService) {
         this.dataService = dataService;
+    }
+
+    getCaTypeHistList(params) {
+        return this.dataService.getCaTypeHistList(params).then(result => result.data);
     }
 
     deleteCaTypeRecord(params) {
