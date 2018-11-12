@@ -6087,3 +6087,4 @@ ENTER_VALID_CORRECTIVE_CODE = Enter valid Corrective Code
 ENTER_VALID_DEFECT_LOCATION_CODE = Enter valid Defect Location Code
 ADD_SERIALS = Add Serials
 ADD_SERIALS_TO_AN_INSPECTION = Add Serials to an Inspection
+DUPLICATE_STATUS_CODE = Duplicate Status Code Exists
