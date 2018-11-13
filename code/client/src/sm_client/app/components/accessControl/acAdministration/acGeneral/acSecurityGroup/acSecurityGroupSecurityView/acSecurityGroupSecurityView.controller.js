@@ -1,4 +1,4 @@
-// LINT_TAG 6ADFA915A755E804D678ECD0DC8EB062DC856845A6414F41599D24B52BB6034F
+// LINT_TAG 56C89FB30B7CB12E95FA767958AB80F150D008D931A1A669FB46C9364D8C35EA
 'use strict';
 //import $log from 'hlog';
 import acSecurityGroupController from '../acSecurityGroup.controller';
@@ -51,8 +51,8 @@ class acSecurityGroupSecurityViewController extends acSecurityGroupController {
         this.domain.currentSelectedRecord = {
             securityGroup: "",
             securityDesc: "",
-            itarAllowFindPartForm: "F",
-            itarAllowFindProcessForm: "F",
+            itarAllowFindPartForm: "T",
+            itarAllowFindProcessForm: "T",
             allowDashboardConfig: "F",
             allowProprietaryAttachments: "F",
             allowEnterpriseIdChange: "F",
@@ -60,15 +60,15 @@ class acSecurityGroupSecurityViewController extends acSecurityGroupController {
             enablePartControl: "F",
             allowPartHoldRelease: "F",
             allowCombAccessToTooltypes: "F",
-            allowWoCloseVerification: "F",
+            allowWoCloseVerification: "T",
             allowAmUseCriteriaStatus: "F",
             allowGtUseCriteriaStatus: "F",
             allowIpUseCriteriaStatus: "F",
             allowRiUseCriteriaStatus: "F",
             allowViewArchive: "F",
             allowQueryLbuCodeMaint: "F",
-            allowModifyAltOperation: "F",
-            limitUserToCurrOp: "F",
+            allowModifyAltOperation: "T",
+            limitUserToCurrOp: "T",
             allowDenyCaType: "F",
             allowDenyChType: "F",
             allowDenyDmType: "F",
