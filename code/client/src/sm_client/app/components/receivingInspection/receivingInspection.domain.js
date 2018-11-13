@@ -1,4 +1,4 @@
-// LINT_TAG 9A2C59C1248BE2F17FA4108655336C57D512A8FB1636BE28431DD9DF91202F7B
+// LINT_TAG 8E3597266DB7AE0F788999E7339ADC3E1F07F1CFAB66E7715062914A9D10BFCD
 'use strict';
 import $log from 'hlog';
 
@@ -36,6 +36,21 @@ class ReceivingInspectionDomain {
         this.riIdentRec = {};
         this.modifiedRiIdentRec = {};
         this.isIdentificationTabEdited = false;
+        this.drawRedBorderRiIdent = {};
+        this.displayLabelID = {
+            supplier: 'SUPPLIER',
+            siteCode: 'SITE_CODE',
+            manufacturer: 'MANUFACTURER',
+            location: 'LOCATION_CODE',
+            factoryCode: 'FACTORY_CODE',
+            programCode: 'PROGRAM_CODE',
+            wdsProject: 'PROJECT',
+            contract: 'CONTRACT',
+            poNumber: 'PO_NUMBER',
+            partFamily: 'PART_FAMILY',
+            partRevision: 'PART_REVISION'
+        };
+        this.savedDataConfirmMsgs = [];
 
         // Criteria Tab
         this.RICriteriaListData = [];
@@ -71,6 +86,8 @@ class ReceivingInspectionDomain {
 
     clearIdentificationTab() {
         this.isIdentificationTabEdited = false;
+        this.drawRedBorderRiIdent = {};
+        this.savedDataConfirmMsgs = [];
         this.modifiedRiIdentRec = angular.copy(this.riIdentRec);
     }
 

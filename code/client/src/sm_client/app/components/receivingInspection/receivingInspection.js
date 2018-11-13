@@ -1,4 +1,4 @@
-// LINT_TAG 95CFEF4B010E3A4BA6955EFFDCFA3DEE7857E61E932E4F2AA7A81D08E2E8029B
+// LINT_TAG 58FA0B4A87232E2344CA1F221DF09F9E8E18FC7EFAA0DB999F4B1A7D496EACBC
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -19,6 +19,14 @@ import messageDialogBox from '../messageDialogBox/messageDialogBox';
 import RIInitiation from './receivingInspectionModals/RIInitiation/RIInitiation.js';
 import RISerialNumber from './receivingInspectionModals/RISerialNumber/RISerialNumber';
 
+import partNumberFindForm from '../common/partNumberFindForm/partNumberFindForm';
+import partGroupFindForm from '../common/partGroupFindForm/partGroupFindForm';
+import commodityFindForm from '../common/commodityFindForm/commodityFindForm';
+import supplierFindForm from '../common/supplierFindForm/supplierFindForm';
+import manufacturerFindForm from '../common/manufacturerFindForm/manufacturerFindForm';
+import customerFindForm from '../common/customerFindForm/customerFindForm';
+import warehouseFindForm from '../common/warehouseFindForm/warehouseFindForm';
+
 import 'angular-ui-sortable';
 let receivingInspection = angular.module('app.receivinginspection', [
     'ui.router',
@@ -30,7 +38,14 @@ let receivingInspection = angular.module('app.receivinginspection', [
     RITraceableResult.name,
     messageDialogBox.name,
     RIInitiation.name,
-    RISerialNumber.name
+    RISerialNumber.name,
+    partNumberFindForm.name,
+    partGroupFindForm.name,
+    commodityFindForm.name,
+    supplierFindForm.name,
+    manufacturerFindForm.name,
+    customerFindForm.name,
+    warehouseFindForm.name,
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

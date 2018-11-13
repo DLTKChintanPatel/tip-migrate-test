@@ -1,4 +1,4 @@
-// LINT_TAG 9EF3B3800DF0C2FE4DB4259E329658264E22B06D1AB8BCFEDD7520A3CCE84EE8
+// LINT_TAG 92C85A0E35F688701E6BB4078CD90204E97D0E005739DE4C28A34AC6EC694EB5
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../receivingInspection.controller'
@@ -73,6 +73,9 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
                 angular.element('#warningMessRiIdent').modal('show');
             } else {
                 data.riRecord.dateInsp = new Date(data.riRecord.dateInsp);
+                data.partIsOnHold = data.partIsOnHold == 'T' ? true : false;
+                data.riRecord.autoReceiver = data.riRecord.autoReceiver == 'T' ? true : false;
+                data.riRecord.reinspect = data.riRecord.reinspect == 'T' ? true : false;
                 this.domain.riIdentRec = data;
                 this.domain.modifiedRiIdentRec = angular.copy(this.domain.riIdentRec);
             }
