@@ -1,4 +1,4 @@
-// LINT_TAG 4DDF6D4E60AF6D3881CB6384AB58DE7722815EF00935C87E8CBB242A0338F7E2
+// LINT_TAG 40494162C27E56C7F0BE18875937EF2E2DF5638C3848B4EAA4F9A0327946F381
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -20,14 +20,14 @@ let keyWord = angular.module('app.keyword', [
     'ui.bootstrap',
     keyWordQuery.name,
     keyWordList.name,
-    keyWordFormView.name,
-    ncLoginIdRelation.name,
-    amLoginIdRelation.name,
-    caLoginIdRelation.name,
-    chLoginIdRelation.name,
-    dmLoginIdRelation.name,
-    tmLoginIdRelation.name,
-    apprGrpRelationOverview.name
+    // keyWordFormView.name,
+    // ncLoginIdRelation.name,
+    // amLoginIdRelation.name,
+    // caLoginIdRelation.name,
+    // chLoginIdRelation.name,
+    // dmLoginIdRelation.name,
+    // tmLoginIdRelation.name,
+    // apprGrpRelationOverview.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
