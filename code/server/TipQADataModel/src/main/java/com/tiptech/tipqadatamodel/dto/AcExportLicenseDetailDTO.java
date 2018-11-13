@@ -10,6 +10,7 @@ package com.tiptech.tipqadatamodel.dto;
 import com.tiptech.tipqadatamodel.domain.AcExportLicenseDetail;
 import java.math.BigDecimal;
 import java.util.Date;
+import static java.util.Objects.isNull;
 
 
 public class AcExportLicenseDetailDTO extends AcExportLicenseDetail{
@@ -36,7 +37,7 @@ public class AcExportLicenseDetailDTO extends AcExportLicenseDetail{
         this.setBusinessUnit((String) result[9]);
         this.setDateModified((Date) result[10]);
         this.setWhoModified((String) result[11]);
-        this.setAcExportLicenseDetailPk(((BigDecimal) result[12]).longValue());
+        this.setAcExportLicenseDetailPk( !isNull(result[12]) ? ((BigDecimal) result[12]).longValue(): 0);
         this.setPartDesc((String) result[13]);
         this.setCountryName((String) result[14]);
         this.setFirstname((String) result[15]);
