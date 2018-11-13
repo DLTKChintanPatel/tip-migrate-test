@@ -163,7 +163,7 @@ public class InfoDrilldownService {
         FindAssigneeRequestDTO req =  new FindAssigneeRequestDTO();
 
         req.setBusinessUnit(request.getBusinessUnit());
-        req.setBuyer(request.getDrilldownValue());
+        req.setLoginId(request.getDrilldownValue());
         response.put("WORK_SUPERVISOR", request.getDrilldownValue());
         
         Map<String, String> info = getLoginAndResponse(req);
