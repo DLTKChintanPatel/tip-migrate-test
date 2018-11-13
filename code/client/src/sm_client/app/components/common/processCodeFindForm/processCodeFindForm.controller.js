@@ -1,9 +1,10 @@
-// LINT_TAG E8A5DEF262D58FCFF33ACE4D01ECD0B69908FA0FF37EC2A47222AF5DF243EC9C
+// LINT_TAG E4C8067B2F7C2D7783D30290D52439A43E2DBCD557E7C3D05F6DC6CB0E04C3F9
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '../../grid/grid.controller';
 var parentScope = {};
+var multiSelect = false;
 
 class ProcessCodeFindFormController{
 	constructor($stateParams, $state, $q, $scope, dataService){
@@ -73,7 +74,12 @@ class ProcessCodeFindFormController{
         let superOnContentReady = gridConfig['onContentReady'];
         gridConfig['onContentReady'] = (e) => {   
             $log.info('onContentReady');
-            superOnContentReady(e); 
+            superOnContentReady(e);
+            if (multiSelect) {
+                getGridInstance( this.processCodeListGridContainer ).option( 'selection.mode', 'multiple' );
+            } else {
+                getGridInstance( this.processCodeListGridContainer ).option( 'selection.mode', 'single' );
+            } 
             var dataGrid = getGridInstance(this.processCodeListGridContainer);
             var keys = dataGrid.getSelectedRowKeys();
             if (keys.length == 0) {
@@ -214,9 +220,18 @@ class ProcessCodeFindFormController{
 
 }
 
-export function openProcessCodeFindForm(pageScope){
+export function openProcessCodeFindForm(pageScope, selectionModeMultiple){
     angular.element('#fproccdQuery').trigger('click');
     parentScope = pageScope;
+    if (selectionModeMultiple) {
+        if ( selectionModeMultiple == true ) {
+            multiSelect = true;
+        } else {
+            multiSelect = false;
+        }
+    } else {
+        multiSelect = false;
+    }
 }
 
 export default ProcessCodeFindFormController;
