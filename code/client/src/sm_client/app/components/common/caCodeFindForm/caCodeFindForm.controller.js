@@ -1,4 +1,4 @@
-// LINT_TAG 22D6D9CD8234CBD1CEF1588A2B37854167C5BF7CEA47C5E757B422EA55915906
+// LINT_TAG 9C3965895264C6E100FFEF7686A0C362998FABDC2ECB0E31E5B05B7883BE583
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -18,7 +18,7 @@ class CaCodeFindFormController{
 
         controller = this;
 
-        this.caCodeListGridSelectionMode = 'single';
+        this.selectMultiple = false;
 
         $scope.checkBoxToggled = function (e) {
             $log.info(e);
@@ -100,8 +100,11 @@ class CaCodeFindFormController{
         gridConfig['columnAutoWidth'] = true;
         gridConfig['wordWrapEnabled'] = true;
         gridConfig['bindingOptions'] =  {
-            dataSource: 'vm.results',
-            'selection.mode': 'vm.selectionmode'
+            dataSource: 'vm.results'
+        };
+        gridConfig['selection'] = {
+            mode: 'multiple',
+            showCheckBoxesMode: 'never'
         };
         gridConfig['height'] = 320
         let superOnContentReady = gridConfig['onContentReady'];
@@ -190,7 +193,6 @@ class CaCodeFindFormController{
 
 export function openCaCodeFindForm(pageScope, selectMultiple){
     controller.selectMultiple = selectMultiple;
-    controller.caCodeListGridSelectionMode = selectMultiple ? 'multiple' : 'single';
     controller.initialize();
     angular.element('#caCodeQuery').modal('show');
     angular.element('#caCodeQueryTab').trigger('click');

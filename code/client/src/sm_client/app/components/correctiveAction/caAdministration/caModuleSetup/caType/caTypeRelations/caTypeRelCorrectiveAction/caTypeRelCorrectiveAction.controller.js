@@ -1,4 +1,4 @@
-// LINT_TAG 9ECEEE189CED49C85089F1B933F3BB9BDAB8FF3789A0048C8F632E572FC01B61
+// LINT_TAG 6A45BF0B1110D901446C1DAB638A24B5D57C7DEFC745AE18DA97D04FA71BE70B
 'use strict';
 import $log from 'hlog';
 import CaTypeController from '../../caType.controller';
@@ -193,7 +193,7 @@ class CaTypeRelCorrectiveActionController extends CaTypeController {
     caCodeFindFormGridMutipleClickOK(selectedRows) {
         $log.info(`caCodeFindFormGridMutipleClickOK: ${JSON.stringify(selectedRows)}`);
         if(selectedRows && selectedRows.length > 0) {
-            let exist = selectedRows.some(item => this.gridData.some(item2 => item2.correctiveAction == item.correctiveAction));
+            let exist = selectedRows.some(item => this.gridData.some(item2 => item2.correctCode == item.correctCode));
             if(exist) {
                 let warningMessage = this.vari[0].DUPLICATE_CA_TYPE_TO_CAUSE_CD_REL;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
