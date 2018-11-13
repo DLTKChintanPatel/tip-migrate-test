@@ -1,4 +1,4 @@
-// LINT_TAG 328B464EA7B4DF1B07D883B9F8DB1A9B3AD4342613E17ED8C00C23A8E858D6B0
+// LINT_TAG 44739C5D0DF8212CDF68887A682DCE0B9F11C29E505B61BD0EAF09BF4C4137CA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -728,7 +728,7 @@ public class CaTypeDAO {
         sql.append(" G_FACTORY_CODE.FACTORY_DESC, ");
         sql.append(" CA_TYPE_FACTORY_CODE_REL.BUSINESS_UNIT, ");
         sql.append(" CA_TYPE_FACTORY_CODE_REL.ORIG_BUSINESS_UNIT, ");
-        sql.append(" CA_TYPE_FACTORY_CODE_REL.CA_TYPE_DEFECT_LOC_REL_PK ");
+        sql.append(" CA_TYPE_FACTORY_CODE_REL.CA_TYPE_FACTORY_CODE_REL_PK ");
         sql.append(" FROM CA_TYPE_FACTORY_CODE_REL CA_TYPE_FACTORY_CODE_REL LEFT JOIN G_FACTORY_CODE G_FACTORY_CODE ON CA_TYPE_FACTORY_CODE_REL.FACTORY_CODE = G_FACTORY_CODE.FACTORY_CODE ");
         sql.append(" WHERE CA_TYPE_FACTORY_CODE_REL.BUSINESS_UNIT IN (:businessUnits) ");
         sql.append(" AND CA_TYPE_FACTORY_CODE_REL.CA_TYPE = (:caType) ");
@@ -763,7 +763,7 @@ public class CaTypeDAO {
         sql.append(" G_FACTORY_CODE.FACTORY_DESC, ");
         sql.append(" CA_TYPE_FACTORY_CODE_REL.BUSINESS_UNIT, ");
         sql.append(" CA_TYPE_FACTORY_CODE_REL.ORIG_BUSINESS_UNIT, ");
-        sql.append(" CA_TYPE_FACTORY_CODE_REL.CA_TYPE_DEFECT_LOC_REL_PK ");
+        sql.append(" CA_TYPE_FACTORY_CODE_REL.CA_TYPE_FACTORY_CODE_REL_PK ");
         sql.append(" FROM CA_TYPE_FACTORY_CODE_REL CA_TYPE_FACTORY_CODE_REL LEFT JOIN G_FACTORY_CODE G_FACTORY_CODE ON CA_TYPE_FACTORY_CODE_REL.FACTORY_CODE = G_FACTORY_CODE.FACTORY_CODE ");
         sql.append(" WHERE CA_TYPE_FACTORY_CODE_REL.BUSINESS_UNIT IN (:businessUnits) ");
         sql.append(" AND CA_TYPE_FACTORY_CODE_REL.CA_TYPE = (:caType) ");
@@ -830,13 +830,14 @@ public class CaTypeDAO {
         StringBuilder sql = new StringBuilder(512);
         sql.append("SELECT CA_TYPE_PROCESS_CD_REL.CA_TYPE, ");
         sql.append(" CA_TYPE_PROCESS_CD_REL.PROCESS_CODE, ");
-        sql.append(" G_PROCESS_CODE.PROCESS_DESC, ");
+        sql.append(" G_PROCESS_CODES.PROCESS_DESC, ");
         sql.append(" CA_TYPE_PROCESS_CD_REL.BUSINESS_UNIT, ");
         sql.append(" CA_TYPE_PROCESS_CD_REL.ORIG_BUSINESS_UNIT, ");
-        sql.append(" CA_TYPE_PROCESS_CD_REL.CA_TYPE_DEFECT_LOC_REL_PK ");
-        sql.append(" FROM CA_TYPE_PROCESS_CD_REL CA_TYPE_PROCESS_CD_REL LEFT JOIN G_PROCESS_CODE G_PROCESS_CODE ON CA_TYPE_PROCESS_CD_REL.PROCESS_CODE = G_PROCESS_CODE.PROCESS_CODE ");
+        sql.append(" CA_TYPE_PROCESS_CD_REL.CA_TYPE_PROCESS_CD_REL_PK ");
+        sql.append(" FROM CA_TYPE_PROCESS_CD_REL CA_TYPE_PROCESS_CD_REL LEFT JOIN G_PROCESS_CODES G_PROCESS_CODES ON CA_TYPE_PROCESS_CD_REL.PROCESS_CODE = G_PROCESS_CODES.PROCESS_CODE ");
         sql.append(" WHERE CA_TYPE_PROCESS_CD_REL.BUSINESS_UNIT IN (:businessUnits) ");
         sql.append(" AND CA_TYPE_PROCESS_CD_REL.CA_TYPE = (:caType) ");
+        sql.append(" AND G_PROCESS_CODES.BUSINESS_UNIT IN (:businessUnits) ");
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
@@ -865,14 +866,15 @@ public class CaTypeDAO {
         StringBuilder sql = new StringBuilder(512);
         sql.append("SELECT CA_TYPE_PROCESS_CD_REL.CA_TYPE, ");
         sql.append(" CA_TYPE_PROCESS_CD_REL.PROCESS_CODE, ");
-        sql.append(" G_PROCESS_CODE.PROCESS_DESC, ");
+        sql.append(" G_PROCESS_CODES.PROCESS_DESC, ");
         sql.append(" CA_TYPE_PROCESS_CD_REL.BUSINESS_UNIT, ");
         sql.append(" CA_TYPE_PROCESS_CD_REL.ORIG_BUSINESS_UNIT, ");
-        sql.append(" CA_TYPE_PROCESS_CD_REL.CA_TYPE_DEFECT_LOC_REL_PK ");
-        sql.append(" FROM CA_TYPE_PROCESS_CD_REL CA_TYPE_PROCESS_CD_REL LEFT JOIN G_PROCESS_CODE G_PROCESS_CODE ON CA_TYPE_PROCESS_CD_REL.PROCESS_CODE = G_PROCESS_CODE.PROCESS_CODE ");
+        sql.append(" CA_TYPE_PROCESS_CD_REL.CA_TYPE_PROCESS_CD_REL_PK ");
+        sql.append(" FROM CA_TYPE_PROCESS_CD_REL CA_TYPE_PROCESS_CD_REL LEFT JOIN G_PROCESS_CODES G_PROCESS_CODES ON CA_TYPE_PROCESS_CD_REL.PROCESS_CODE = G_PROCESS_CODES.PROCESS_CODE ");
         sql.append(" WHERE CA_TYPE_PROCESS_CD_REL.BUSINESS_UNIT IN (:businessUnits) ");
         sql.append(" AND CA_TYPE_PROCESS_CD_REL.CA_TYPE = (:caType) ");
         sql.append(" AND CA_TYPE_PROCESS_CD_REL.PROCESS_CODE = (:processCode) ");
+        sql.append(" AND G_PROCESS_CODES.BUSINESS_UNIT IN (:businessUnits) ");
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());

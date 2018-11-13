@@ -1,4 +1,4 @@
-// LINT_TAG 6E34E0C4A364170B543A3C2972C4A83588750F4DE7699D1760F87CFFF25EE08F
+// LINT_TAG CAD347ADF3053A453D27B28A1EABC04E35AAA915A7578D8E104ADB85E8B6448
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -418,7 +418,7 @@ public class CaTypeService {
         List<String> businessUnits = new ArrayList<>();
         businessUnits.add(request.getCaTypeFactoryCdRelRecord().getBusinessUnit());
         CaTypeFactoryCodeRel newCaTypeFactoryCdRelRecord = new CaTypeFactoryCodeRel();
-        String[] excluded = {"businessUnit", "factoryDesc"};
+        String[] excluded = {"factoryDesc"};
         BeanUtils.copyProperties(request.getCaTypeFactoryCdRelRecord(), newCaTypeFactoryCdRelRecord, excluded);
         if(request.isIsNew()) {
             newCaTypeFactoryCdRelRecord.setCaTypeFactoryCodeRelPk(0);
@@ -445,7 +445,7 @@ public class CaTypeService {
         businessUnits.add(request.getBusinessUnit());
         CaTypeFactoryCdRelDTO dto = caTypeDAO.getCaTypeFactoryCdRel(request.getCaType(), request.getFactoryCode(), businessUnits);
         if (!isNull(dto)) {
-            caTypeDAO.deleteCaTypeDefectLocRelRecord(dto.getCaType(), dto.getFactoryCode(), dto.getBusinessUnit());
+            caTypeDAO.deleteCaTypeFactoryCdRelRecord(dto.getCaType(), dto.getFactoryCode(), dto.getBusinessUnit());
         } else {
             response.setMessage("CA_TYPE_FACTORY_CD_REL_NOT_FOUND");
         }
@@ -466,7 +466,7 @@ public class CaTypeService {
         List<String> businessUnits = new ArrayList<>();
         businessUnits.add(request.getCaTypeProcessCdRelRecord().getBusinessUnit());
         CaTypeProcessCdRel newCaTypeProcessCdRelRecord = new CaTypeProcessCdRel();
-        String[] excluded = {"businessUnit", "processDesc"};
+        String[] excluded = {"processDesc"};
         BeanUtils.copyProperties(request.getCaTypeProcessCdRelRecord(), newCaTypeProcessCdRelRecord, excluded);
         if(request.isIsNew()) {
             newCaTypeProcessCdRelRecord.setCaTypeProcessCdRelPk(0);
@@ -493,7 +493,7 @@ public class CaTypeService {
         businessUnits.add(request.getBusinessUnit());
         CaTypeProcessCdRelDTO dto = caTypeDAO.getCaTypeProcessCdRel(request.getCaType(), request.getProcessCode(), businessUnits);
         if (!isNull(dto)) {
-            caTypeDAO.deleteCaTypeDefectLocRelRecord(dto.getCaType(), dto.getProcessCode(), dto.getBusinessUnit());
+            caTypeDAO.deleteCaTypeProcessCdRelRecord(dto.getCaType(), dto.getProcessCode(), dto.getBusinessUnit());
         } else {
             response.setMessage("CA_TYPE_PROCESS_CD_REL_NOT_FOUND");
         }
