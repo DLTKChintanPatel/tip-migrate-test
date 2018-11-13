@@ -4267,7 +4267,7 @@ public class NonconformanceService {
     public boolean hastaskPlan(Nonconform nonconformance, NcTypeHist ncTypeHistObj){
         Set letterWithTaskPlan = nonconformanceTaskDAO.getLetterAndLineByTaskPlan(nonconformance.getBusinessUnit(), nonconformance.getNcsn());
 //        NcTypeHist ncTypeHist = ncTypeDAO.getNcTypeHist(nonconformance.getNcType(), nonconformance.getNcTypeRev(), nonconformance.getBusinessUnit());
-        if(nonconformance.getNcStatus().equals("WPD") || nonconformance.getNcStatus().equals("NEW") || nonconformance.getNcStatus().equals("SPR")){
+        if(nonconformance.getNcStatus().equals("WPD") || nonconformance.getNcStatus().equals("SPR")){
             List<Ncline> nclineList = nonconformanceDAO.getNclines(nonconformance.getNcsn(), nonconformance.getBusinessUnit());
             if(ncTypeHistObj.getApplyTaskPlanToEntireNc().equals("T")){
                 if("T".equals(nclineList.get(0).getDetailTaskPlanReq()) && !letterWithTaskPlan.contains(nclineList.get(0).getNcLetter()+"1")){
