@@ -332,7 +332,7 @@ public class SourceInspectionService {
         boolean notNotify = false;
         String supplierStatus = null;
         List<SupplierStatusDTO> status = supplierStatusCodesDao.getStatusBySupplier(request.getSupplier(), request.getSiteCode(), request.getBusinessUnit(), businessUnits);
-        if(status == null){
+        if(status == null || status.isEmpty()){
             notNotify = false;
         }else{
             SupplierStatusDTO supplierDetail = status.get(0);

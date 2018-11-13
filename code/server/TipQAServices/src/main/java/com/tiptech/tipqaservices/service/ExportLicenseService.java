@@ -243,7 +243,14 @@ public class ExportLicenseService {
     
     public ExportLicenseListDTO getExportLicenseQueryResult(ExportLicenseQueryRequestDTO request ) {
         ExportLicenseListDTO response = new ExportLicenseListDTO();
-        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        List<String> businessUnitList = null;
+        if(request.isIncludeChildBU()){
+            businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        }
+        else{
+             businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        }
+       
         List<AcExportLicense> licenseList = exportLicenseDAO.getExportLicenseQueryResult(businessUnitList, request.getExportLicense(), request.getExportLicenseDesc(), request.getExportAgency(), request.getExportDestCountry(), request.getExportDatePreparedFrom(), request.getExportDatePreparedTo(), request.getExportDateValidFrom(), request.getExportDateValidTo(), request.getExportType(), request.getPmddtcCode(), request.getRStatus());
         response.setExportLicenseList(licenseList);
         return response;
@@ -265,6 +272,9 @@ public class ExportLicenseService {
             AcExportLicenseAudit exportLicenseAudit = exportLicenseDAO.getExportLicenseAuditRecord(request.getElsn(), request.getRevision(), request.getBusinessUnit());
             if(exportLicenseAudit != null) {
                 exportLicenseRecord = new AcExportLicense();
+                if(isNull(exportLicenseAudit.getAcExportLicensePk())){
+                    exportLicenseAudit.setAcExportLicensePk(new Long(0));
+                }
                 BeanUtils.copyProperties(exportLicenseAudit, exportLicenseRecord);
             }
         }

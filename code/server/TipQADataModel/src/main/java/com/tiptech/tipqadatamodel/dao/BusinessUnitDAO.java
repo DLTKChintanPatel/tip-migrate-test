@@ -316,7 +316,7 @@ public class BusinessUnitDAO extends BaseDAO {
                     "                   FROM G_BUSINESS_UNIT\n" +
                     "                  WHERE     BUSINESS_UNIT = BU.BUSINESS_UNIT\n" +
                     "                        AND (R_STATUS = BU.R_STATUS)))\n" +
-                    "       AND (BU.R_STATUS = 'A')");          
+                    "       AND (BU.R_STATUS = 'A') ORDER BY BU.BUSINESS_UNIT ASC ");          
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.addEntity(GBusinessUnit.class);

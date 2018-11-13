@@ -1,4 +1,4 @@
-// LINT_TAG 82355A51F8224F739117BAC0420DDB889B9701E03C4EBB462156632A53A680F1
+// LINT_TAG B3041745BD2E89D04511E7348718802825CC2781832362305DD382DE3572C989
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -582,6 +582,14 @@ public class ShopFloorService {
                     specificInstructionToSave.setSnSpecInstructionsPk(0);
 
                     specificInstructionToSave.setSpecInstRev(oldSpecInstruction.getSpecInstRev() + 1);
+                    if(specificInstructionToSave.getSpecInstOrder() == null || specificInstructionToSave.getSpecInstOrder() <= 0L) {
+                        specificInstructionToSave.setSpecInstOrder(1L);
+                    }
+                    if(oldSpecInstruction.getSpecInstOrder() != null && 
+                            specificInstructionToSave.getSpecInstOrder() != null &&
+                            oldSpecInstruction.getSpecInstOrder() >= specificInstructionToSave.getSpecInstOrder()) {
+                        specificInstructionToSave.setSpecInstOrder(oldSpecInstruction.getSpecInstOrder() + 1L);
+                    }
                 } else {
                     response.setMessage("No SnSpecInstructions found to update");
                     return response;
@@ -601,6 +609,10 @@ public class ShopFloorService {
                 }
                 
                 specificInstructionToSave.setSpecInstRev(1);
+                
+                if(specificInstructionToSave.getSpecInstOrder() == null || specificInstructionToSave.getSpecInstOrder() <= 0L) {
+                    specificInstructionToSave.setSpecInstOrder(1L);
+                }
                 
                 long nextSn = shopFloorDAO.getNextSpecificInstructionSn(userInfo.getBusinessUnit());
                 specificInstructionToSave.setSpecInstSn(nextSn);
