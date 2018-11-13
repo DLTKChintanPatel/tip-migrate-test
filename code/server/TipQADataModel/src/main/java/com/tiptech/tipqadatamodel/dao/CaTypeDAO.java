@@ -1,4 +1,4 @@
-// LINT_TAG EC43D38FA8943E9FC057D963BEEF63A2C4C957EDC19ACB4865908D0CA4C62BC1
+// LINT_TAG 44739C5D0DF8212CDF68887A682DCE0B9F11C29E505B61BD0EAF09BF4C4137CA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -837,6 +837,7 @@ public class CaTypeDAO {
         sql.append(" FROM CA_TYPE_PROCESS_CD_REL CA_TYPE_PROCESS_CD_REL LEFT JOIN G_PROCESS_CODES G_PROCESS_CODES ON CA_TYPE_PROCESS_CD_REL.PROCESS_CODE = G_PROCESS_CODES.PROCESS_CODE ");
         sql.append(" WHERE CA_TYPE_PROCESS_CD_REL.BUSINESS_UNIT IN (:businessUnits) ");
         sql.append(" AND CA_TYPE_PROCESS_CD_REL.CA_TYPE = (:caType) ");
+        sql.append(" AND G_PROCESS_CODES.BUSINESS_UNIT IN (:businessUnits) ");
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
@@ -873,6 +874,7 @@ public class CaTypeDAO {
         sql.append(" WHERE CA_TYPE_PROCESS_CD_REL.BUSINESS_UNIT IN (:businessUnits) ");
         sql.append(" AND CA_TYPE_PROCESS_CD_REL.CA_TYPE = (:caType) ");
         sql.append(" AND CA_TYPE_PROCESS_CD_REL.PROCESS_CODE = (:processCode) ");
+        sql.append(" AND G_PROCESS_CODES.BUSINESS_UNIT IN (:businessUnits) ");
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
