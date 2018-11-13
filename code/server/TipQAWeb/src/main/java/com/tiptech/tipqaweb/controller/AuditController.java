@@ -1,4 +1,4 @@
-// LINT_TAG E6293770D1438AAFBE54CB562DE3F023570E5FE3583CB017DFB4579F8C9B7258
+// LINT_TAG 1190CE1B1ECB1C61443623939823C232F12E8CA9CE40A2FE8C8F927110B0A72C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -21,11 +21,15 @@ import com.tiptech.tipqadatamodel.dto.AuditScheduleCalendarReportRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AuditScheduleReportRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AuditSchedulingQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AuditSchedulingTypeRequestDTO;
+import com.tiptech.tipqadatamodel.dto.AuditSpecificCriteriaUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.AuditSpecificCriteriaUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AuditTypeCommonCritRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AuditTypeCommonCritResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AuditTypeCommCritSaveRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetAmProccessCodeListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetAmProccessCodeListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.GetAmSpecificCriteriaListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GetAmSpecificCriteriaListResponseDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.AmAuditToCommSaveOrDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.AmAuditToPartGroupSaveOrDeleteRequestDTO;
@@ -482,6 +486,23 @@ public class AuditController {
         return response;
     }
     
+    @RequestMapping(value = "/audit/getAmSpecificCriteriaList", method = RequestMethod.PUT)
+    public @ResponseBody GetAmSpecificCriteriaListResponseDTO getAmSpecificCriteriaList(@RequestBody GetAmSpecificCriteriaListRequestDTO request) {
+        GetAmSpecificCriteriaListResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = auditService.getAmSpecificCriteriaList(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new GetAmSpecificCriteriaListResponseDTO();
+            response.setMessage("Service failed due to unexpected exception : \n"+ e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            
+        }   
+        return response;
+    }
+    
     @RequestMapping(value = "/audit/updateAmCommonCriteria", method = RequestMethod.PUT)
     public @ResponseBody AuditCommonCriteriaUpdateResponseDTO updateAmCommonCriteria(@RequestBody AuditCommonCriteriaUpdateRequestDTO request) {
         AuditCommonCriteriaUpdateResponseDTO response = null;
@@ -492,6 +513,23 @@ public class AuditController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new AuditCommonCriteriaUpdateResponseDTO();
+            response.setMessage("Service failed due to unexpected exception : \n"+ e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            
+        }   
+        return response;
+    }
+    
+    @RequestMapping(value = "/audit/updateAmSpecificCriteria", method = RequestMethod.PUT)
+    public @ResponseBody AuditSpecificCriteriaUpdateResponseDTO updateAmSpecificCriteria(@RequestBody AuditSpecificCriteriaUpdateRequestDTO request) {
+        AuditSpecificCriteriaUpdateResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = auditService.updateAmSpecificCriteria(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new AuditSpecificCriteriaUpdateResponseDTO();
             response.setMessage("Service failed due to unexpected exception : \n"+ e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
             

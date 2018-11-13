@@ -1,4 +1,4 @@
-// LINT_TAG 52EF2A0E497FCA8FA3CE523C6391C2783D580BAA58FE64C310465FECF66E2058
+// LINT_TAG ED3D2819D2BB8A1A0246AA3CAF9E5D7FA00B6A529725DE80F4C063FA695C1AE4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -19,6 +19,7 @@ import com.tiptech.tipqadatamodel.dao.GPartGroupDAO;
 import com.tiptech.tipqadatamodel.dao.GProcessCodesDAO;
 import com.tiptech.tipqadatamodel.dao.GVendorDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
+import com.tiptech.tipqadatamodel.dao.LocationDAO;
 import com.tiptech.tipqadatamodel.dao.ProgramDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.dao.SrSetupDAO;
@@ -46,6 +47,7 @@ import com.tiptech.tipqadatamodel.domain.GCommCode;
 import com.tiptech.tipqadatamodel.domain.GContract;
 import com.tiptech.tipqadatamodel.domain.GCustomer;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
+import com.tiptech.tipqadatamodel.domain.GLocationCodes;
 import com.tiptech.tipqadatamodel.domain.GOperationStatus;
 import com.tiptech.tipqadatamodel.domain.GPartGroup;
 import com.tiptech.tipqadatamodel.domain.GProcessCodes;
@@ -66,6 +68,8 @@ import com.tiptech.tipqadatamodel.dto.AuditCommonCriteriaUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AuditListResultDTO;
 import com.tiptech.tipqadatamodel.dto.AuditSchedulingQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AuditSchedulingTypeRequestDTO;
+import com.tiptech.tipqadatamodel.dto.AuditSpecificCriteriaUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.AuditSpecificCriteriaUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AuditTypeCommCritSaveRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AuditTypeCommonCritRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AuditTypeCommonCritResponseDTO;
@@ -74,6 +78,8 @@ import com.tiptech.tipqadatamodel.dto.CommonCriteriaQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DMAttachmentRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetAmProccessCodeListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetAmProccessCodeListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.GetAmSpecificCriteriaListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GetAmSpecificCriteriaListResponseDTO;
 import com.tiptech.tipqaservices.dto.AmAuditToCommCodeTabDTO;
 import com.tiptech.tipqaservices.dto.AmAuditToPartNumTabDTO;
 import com.tiptech.tipqaservices.dto.AmAuditToPgrpTabDTO;
@@ -276,6 +282,9 @@ public class AuditService {
     @Autowired
     private ItemDAO itemDAO;
     
+    @Autowired
+    private LocationDAO locationDAO;
+        
     public AuditIdentificationResponseDTO getAuditIdentification(AuditIdentificationRequestDTO req) throws Exception{
         
         AuditIdentificationResponseDTO  response = new AuditIdentificationResponseDTO();
@@ -1271,18 +1280,18 @@ public class AuditService {
         AmCommCrit amCrit = auditDAO.getAmCommonCriteria(request.getAuditCommonCriteria().getCritCode(), businessUnitList);
         //is new
         if(request.getAuditCommonCriteria().getAmCommCritPk() == 0){
-            if(amCrit == null){
+            if(amCrit.getCritSn() == 0){
                 AmCommCrit saveCrit = request.getAuditCommonCriteria();
                 BeanUtils.copyProperties(request.getAuditCommonCriteria(), saveCrit);
                 saveCrit.setCritRev(1);
                 saveCrit.setRStatus("A");
                 saveCrit.setBusinessUnit(request.getBusinessUnit());
-                saveCrit.setWhoModified(userInfo.getBusinessUnit());
+                saveCrit.setWhoModified(userInfo.getLoginId());
                 saveCrit.setCritDate(dateUtils.getCurrentDBDate());
                 if (request.isMemoTextEdited()) {
                     saveCrit.setInstMtsn(memoService.saveMemoHtml("AM", request.getBusinessUnit(), request.getMemoText(), saveCrit.getInstMtsn()));
                 }
-                auditDAO.updateCommonCriteria(saveCrit, true, new AmCommCrit());
+                auditDAO.updateCommonCriteria(saveCrit, true, false, new AmCommCrit());
                 response.setAuditCommonCriteria(auditDAO.getAmCommonCriteria(request.getAuditCommonCriteria().getCritCode(), businessUnitList));
             }
             //if current record is active
@@ -1297,9 +1306,9 @@ public class AuditService {
                         BeanUtils.copyProperties(amCrit, saveCrit);
                         saveCrit.setCritRev(saveCrit.getCritRev() + 1);
                         saveCrit.setRStatus("A");
-                        saveCrit.setWhoModified(userInfo.getBusinessUnit());
+                        saveCrit.setWhoModified(userInfo.getLoginId());
                         saveCrit.setCritDate(dateUtils.getCurrentDBDate());
-                        auditDAO.updateCommonCriteria(saveCrit, false, amCrit);
+                        auditDAO.updateCommonCriteria(saveCrit, false, false, amCrit);
                         response.setAuditCommonCriteria(auditDAO.getAmCommonCriteria(request.getAuditCommonCriteria().getCritCode(), businessUnitList)); 
                     }else{
                         AmCommCrit saveCrit = new AmCommCrit();
@@ -1308,12 +1317,12 @@ public class AuditService {
                         saveCrit.setRStatus("A");
                         saveCrit.setCritSn(amCrit.getCritSn());
                         saveCrit.setBusinessUnit(request.getBusinessUnit());
-                        saveCrit.setWhoModified(userInfo.getBusinessUnit());
+                        saveCrit.setWhoModified(userInfo.getLoginId());
                         saveCrit.setCritDate(dateUtils.getCurrentDBDate());
                         if (request.isMemoTextEdited()) {
                             saveCrit.setInstMtsn(memoService.saveMemoHtml("AM", request.getBusinessUnit(), request.getMemoText(), saveCrit.getInstMtsn()));
                         }
-                        auditDAO.updateCommonCriteria(saveCrit, false, amCrit);
+                        auditDAO.updateCommonCriteria(saveCrit, false, false, amCrit);
                         response.setAuditCommonCriteria(auditDAO.getAmCommonCriteria(request.getAuditCommonCriteria().getCritCode(), businessUnitList));
                     }
                 }else{
@@ -1323,23 +1332,149 @@ public class AuditService {
         }
         else if(request.isIsDeleting()){
             AmCommCrit saveCrit = new AmCommCrit();
-            BeanUtils.copyProperties(request.getAuditCommonCriteria(), saveCrit);
+            BeanUtils.copyProperties(amCrit, saveCrit);
             saveCrit.setRStatus("I");
-            saveCrit.setWhoModified(userInfo.getBusinessUnit());
+            saveCrit.setWhoModified(userInfo.getLoginId());
             saveCrit.setCritDate(dateUtils.getCurrentDBDate());
-            auditDAO.updateCommonCriteria(saveCrit, false, saveCrit);
+            auditDAO.updateCommonCriteria(saveCrit, false, true, saveCrit);
         }
         else{
             AmCommCrit saveCrit = new AmCommCrit();
             BeanUtils.copyProperties(request.getAuditCommonCriteria(), saveCrit);
             saveCrit.setRStatus("A");
-            saveCrit.setWhoModified(userInfo.getBusinessUnit());
+            saveCrit.setWhoModified(userInfo.getLoginId());
             saveCrit.setCritDate(dateUtils.getCurrentDBDate());
+            saveCrit.setCritRev(saveCrit.getCritRev() + 1);
             if (request.isMemoTextEdited()) {
                 saveCrit.setInstMtsn(memoService.saveMemoHtml("AM", request.getBusinessUnit(), request.getMemoText(), saveCrit.getInstMtsn()));
             }
-            auditDAO.updateCommonCriteria(saveCrit, false, request.getAuditCommonCriteria());
+            auditDAO.updateCommonCriteria(saveCrit, false, false, request.getAuditCommonCriteria());
             response.setAuditCommonCriteria(auditDAO.getAmCommonCriteria(request.getAuditCommonCriteria().getCritCode(), businessUnitList));
+        }
+        return response;
+    }
+    
+    public AuditSpecificCriteriaUpdateResponseDTO updateAmSpecificCriteria(AuditSpecificCriteriaUpdateRequestDTO request) throws Exception{
+        AuditSpecificCriteriaUpdateResponseDTO response = new AuditSpecificCriteriaUpdateResponseDTO();
+        List<String> businessUnitList = businessUnitService.getAmListOfCBUAndMBU();
+        AmCriteria amCrit = auditDAO.getAmSpecificCriteria(request.getAmCriteria().getCritCode(), request.getAmCriteria().getPartNumber(),
+                request.getAmCriteria().getSupplier(), request.getAmCriteria().getSiteCode(), request.getAmCriteria().getLocation(), request.getAmCriteria().getAuditType(), businessUnitList);
+        //is new
+        if(request.getAmCriteria().getAmCriteriaPk()== 0){
+            String validations = specificCriteriaValidation(request.getAmCriteria().getAuditType(), request.getAmCriteria().getLocation(), request.getAmCriteria().getSupplier(), request.getAmCriteria().getSiteCode(), request.getAmCriteria().getPartNumber(), businessUnitList);
+            if(isNullorEmpty(validations)){
+                if(amCrit.getCritSn() == 0){
+                    AmCriteria saveCrit = request.getAmCriteria();
+                    BeanUtils.copyProperties(request.getAmCriteria(), saveCrit);
+                    saveCrit.setCritRev(1);
+                    saveCrit.setRStatus("A");
+                    saveCrit.setBusinessUnit(request.getBusinessUnit());
+                    saveCrit.setWhoModified(userInfo.getLoginId());
+                    saveCrit.setCritDate(dateUtils.getCurrentDBDate());
+                    if (request.isMemoTextEdited()) {
+                        saveCrit.setInstMtsn(memoService.saveMemoHtml("AM", request.getBusinessUnit(), request.getMemoText(), saveCrit.getInstMtsn()));
+                    }
+                    auditDAO.updateSpecificCriteria(saveCrit, true, false, new AmCriteria());
+                    response.setAmCriteria(auditDAO.getAmSpecificCriteria(request.getAmCriteria().getCritCode(), request.getAmCriteria().getPartNumber(),
+                                request.getAmCriteria().getSupplier(), request.getAmCriteria().getSiteCode(), request.getAmCriteria().getLocation(),
+                                request.getAmCriteria().getAuditType(), businessUnitList));
+                }
+                //if current record is active
+                else if(amCrit.getRStatus().equals("A")){
+                    response.setMessage("DUPLICATE_SPECIFIC_CRITERIA_CODE_EXISTS");
+                }
+                else{
+                    if(!isNullorEmpty(request.getHistReactivate())){
+                        //use history
+                        if(request.getHistReactivate().equals("Y")){
+                            AmCriteria saveCrit = new AmCriteria();
+                            BeanUtils.copyProperties(amCrit, saveCrit);
+                            saveCrit.setCritRev(saveCrit.getCritRev() + 1);
+                            saveCrit.setRStatus("A");
+                            saveCrit.setWhoModified(userInfo.getLoginId());
+                            saveCrit.setCritDate(dateUtils.getCurrentDBDate());
+                            auditDAO.updateSpecificCriteria(saveCrit, false, false, amCrit);
+                            response.setAmCriteria(auditDAO.getAmSpecificCriteria(request.getAmCriteria().getCritCode(), request.getAmCriteria().getPartNumber(),
+                                request.getAmCriteria().getSupplier(), request.getAmCriteria().getSiteCode(), request.getAmCriteria().getLocation(),
+                                request.getAmCriteria().getAuditType(), businessUnitList));
+                        }else{
+                            AmCriteria saveCrit = new AmCriteria();
+                            BeanUtils.copyProperties(request.getAmCriteria(), saveCrit);
+                            saveCrit.setCritRev(amCrit.getCritRev() + 1);
+                            saveCrit.setRStatus("A");
+                            saveCrit.setCritSn(amCrit.getCritSn());
+                            saveCrit.setBusinessUnit(request.getBusinessUnit());
+                            saveCrit.setWhoModified(userInfo.getLoginId());
+                            saveCrit.setCritDate(dateUtils.getCurrentDBDate());
+                            if (request.isMemoTextEdited()) {
+                                saveCrit.setInstMtsn(memoService.saveMemoHtml("AM", request.getBusinessUnit(), request.getMemoText(), saveCrit.getInstMtsn()));
+                            }
+                            auditDAO.updateSpecificCriteria(saveCrit, false, false, amCrit);
+                            response.setAmCriteria(auditDAO.getAmSpecificCriteria(request.getAmCriteria().getCritCode(), request.getAmCriteria().getPartNumber(),
+                                request.getAmCriteria().getSupplier(), request.getAmCriteria().getSiteCode(), request.getAmCriteria().getLocation(),
+                                request.getAmCriteria().getAuditType(), businessUnitList));
+                        }
+                    }else{
+                       response.setMessage("USE_AM_SPECIFIC_HISTORY"); 
+                    }
+                }
+            }
+        }
+        else if(request.isIsDeleting()){
+            AmCriteria saveCrit = new AmCriteria();
+            BeanUtils.copyProperties(amCrit, saveCrit);
+            saveCrit.setRStatus("I");
+            saveCrit.setWhoModified(userInfo.getLoginId());
+            saveCrit.setCritDate(dateUtils.getCurrentDBDate());
+            auditDAO.updateSpecificCriteria(saveCrit, false, true, saveCrit);
+        }
+        else{
+            AmCriteria saveCrit = new AmCriteria();
+            BeanUtils.copyProperties(request.getAmCriteria(), saveCrit);
+            saveCrit.setRStatus("A");
+            saveCrit.setWhoModified(userInfo.getLoginId());
+            saveCrit.setCritDate(dateUtils.getCurrentDBDate());
+            saveCrit.setCritRev(saveCrit.getCritRev() + 1);
+            if (request.isMemoTextEdited()) {
+                saveCrit.setInstMtsn(memoService.saveMemoHtml("AM", request.getBusinessUnit(), request.getMemoText(), saveCrit.getInstMtsn()));
+            }
+            auditDAO.updateSpecificCriteria(saveCrit, false, false, request.getAmCriteria());
+            response.setAmCriteria(auditDAO.getAmSpecificCriteria(request.getAmCriteria().getCritCode(), request.getAmCriteria().getPartNumber(),
+                            request.getAmCriteria().getSupplier(), request.getAmCriteria().getSiteCode(), request.getAmCriteria().getLocation(),
+                            request.getAmCriteria().getAuditType(), businessUnitList));
+        }
+        return response;
+    }
+    
+    public String specificCriteriaValidation(String auditType, String location, String supplier, String siteCode, String partNumber, List<String> businessUnitList){
+        String response = new String();
+        if(!isNullorEmpty(auditType)){
+            AmType amType = auditDAO.getAmType(auditType, 0, businessUnitList);
+            if(amType == null){
+                response = "ENTER_VALID_AUDIT_TYPE";
+                return response;
+            }
+        }
+        if(!isNullorEmpty(location)){
+            GLocationCodes locationCode = locationDAO.getLocation(location, businessUnitList);
+            if(locationCode == null){
+                response = "ENTER_VALID_LOCATION_CODE";
+                return response;
+            }
+        }
+        if(!isNullorEmpty(supplier)){
+            GVendor vendor = gVendorDAO.getGVendor(supplier, businessUnitList);
+            if(vendor == null){
+                response = "ENTER_VALID_SUPPLIER";
+                return response;
+            }
+        }
+        if(!isNullorEmpty(partNumber)){
+            GItemMaster gItem = itemDAO.getItemMaster(partNumber, businessUnitList);
+            if(gItem == null){
+                response = "ENTER_VALID_PART_NUMBER";
+                return response;
+            }
         }
         return response;
     }
@@ -2505,6 +2640,14 @@ public class AuditService {
         List<String> businessUnitList = businessUnitService.getAmListOfCBUAndMBU();
         List<GProcessCodes> processCodeList = criteriaDAO.getAmProcessCode(req.getProcessCode(), req.getDescription(), businessUnitList);
         response.setProcessCodeList(processCodeList);
+        return response;
+    }
+    
+    public GetAmSpecificCriteriaListResponseDTO getAmSpecificCriteriaList(GetAmSpecificCriteriaListRequestDTO req){
+        GetAmSpecificCriteriaListResponseDTO response = new GetAmSpecificCriteriaListResponseDTO();
+        List<String> businessUnitList = businessUnitService.getAmListOfCBUAndMBU();
+        response.setAmCriteriaList(auditDAO.getAmSpecificCriteriaList(req.getCritCode(), req.getPartNumber(), req.getSupplier(), req.getSiteCode(),
+                req.getLocation(), req.getAuditType(), req.getOrderBy(), req.getrStatus(), businessUnitList));
         return response;
     }
 }

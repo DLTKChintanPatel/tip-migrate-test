@@ -1,4 +1,4 @@
-// LINT_TAG CC9E695E43006628EC7CA4E6F55890D815A198366D993149B1CB5234AB22876
+// LINT_TAG B2868E6B492DB19E5E6559D5C06C1945238EE4C6681B3531C3EA23EFA0C2D0D5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -13,6 +13,7 @@ import com.tiptech.tipqadatamodel.domain.AmAuditToPgrp;
 import com.tiptech.tipqadatamodel.domain.AmAuditToPn;
 import com.tiptech.tipqadatamodel.domain.AmAuditToProc;
 import com.tiptech.tipqadatamodel.domain.AmCommCrit;
+import com.tiptech.tipqadatamodel.domain.AmCriteria;
 import com.tiptech.tipqadatamodel.domain.AmObjComments;
 import com.tiptech.tipqadatamodel.domain.AmRecord;
 import com.tiptech.tipqadatamodel.domain.AmRecordHist;
@@ -866,6 +867,8 @@ public class AuditDAO extends BaseDAO{
             sql.append("and AM_COMM_CRIT.CRIT_CODE = :critCode \n");
         }
  
+        sql.append(" ORDER BY AM_COMM_CRIT.CRIT_REV desc \n");
+        
          Session session = sessionFactory.getCurrentSession();
          SQLQuery query = session.createSQLQuery(sql.toString());
         
@@ -883,10 +886,14 @@ public class AuditDAO extends BaseDAO{
             response.setCritDesc((String)item[2]);
             response.setCritRev(((Number) item[3]).longValue());
             response.setCritDate((Date)item[4]);
-            response.setCritCodeOrder(((Number) item[5]).longValue());
+            if(item[5] != null){
+                response.setCritCodeOrder(((Number) item[5]).longValue());
+            }
             response.setWhoModified((String)item[6]);
             response.setSkillLevel((String)item[7]);
-            response.setInstMtsn(((Number) item[8]).longValue());
+            if(item[8] != null){
+                response.setInstMtsn(((Number) item[8]).longValue());
+            }
             response.setMinScore(((BigDecimal) item[9]));
             response.setMaxScore(((BigDecimal) item[10]));
             response.setWeight(((BigDecimal) item[11]));
@@ -2659,7 +2666,7 @@ public class AuditDAO extends BaseDAO{
         return response;
     }
     
-    public void updateCommonCriteria(AmCommCrit commonCrit, boolean isRecordNew, AmCommCrit currentCrit) throws Exception{
+    public void updateCommonCriteria(AmCommCrit commonCrit, boolean isRecordNew, boolean isDeleting, AmCommCrit currentCrit) throws Exception{
         Transaction tx = null;
         ZNextId zNextId = null;
         if(commonCrit.getAmCommCritPk() == 0 && isRecordNew){
@@ -2673,9 +2680,13 @@ public class AuditDAO extends BaseDAO{
             if(isRecordNew){
                 session.save(commonCrit); 
             }
+            else if(isDeleting){
+                session.update(commonCrit); 
+            }
             else{
+                commonCrit.setAmCommCritPk(0);
                 currentCrit.setRStatus("I");
-                session.save(currentCrit); 
+                session.update(currentCrit); 
                 session.save(commonCrit); 
             }
 
@@ -2697,5 +2708,333 @@ public class AuditDAO extends BaseDAO{
         cr.add(Restrictions.eq("critSn", critSn));
         List<AmCommCrit> critList = cr.list();
         return critList;
+    }
+    
+    public List<AmCriteria> getAmSpecificCriteriaList(String critCode, String partNumber, String supplier, String siteCode, String location, String auditType, String orderBy, String rStatus, List<String> businessUnitList) {   
+        
+        StringBuilder sql = new StringBuilder(512);
+        sql.append(" SELECT ct.* FROM AM_CRITERIA ct \n" + 
+                " INNER JOIN \n" +
+                "       (SELECT CRIT_SN, MAX(CRIT_REV) as maxRev, BUSINESS_UNIT \n" +
+                "       FROM AM_CRITERIA \n" +
+                "       GROUP BY CRIT_SN, BUSINESS_UNIT) mx \n" +
+                " ON ct.CRIT_SN = mx.CRIT_SN AND ct.BUSINESS_UNIT = mx.BUSINESS_UNIT AND ct.CRIT_REV = mx.maxRev \n" +
+                " WHERE 1=1 \n" +
+                " AND ct.BUSINESS_UNIT IN :businessUnitList \n");
+        
+        if(!StringHelper.isNullorEmpty(critCode)){
+           if(critCode.contains("_") || critCode.contains("%"))
+           {
+               sql.append("and ct.CRIT_CODE LIKE :critCode \n");
+           }
+           else{
+               sql.append("and ct.CRIT_CODE = :critCode \n");
+           }
+        }
+        
+        if(!StringHelper.isNullorEmpty(partNumber)){
+           if(partNumber.contains("_") || partNumber.contains("%"))
+           {
+               sql.append("and ct.PART_NUMBER LIKE :partNumber \n");
+           }
+           else{
+               sql.append("and ct.PART_NUMBER = :partNumber \n");
+           }
+        }
+        
+        if(!StringHelper.isNullorEmpty(supplier)){
+           if(supplier.contains("_") || supplier.contains("%"))
+           {
+               sql.append("and ct.SUPPLIER LIKE :supplier \n");
+           }
+           else{
+               sql.append("and ct.SUPPLIER = :supplier \n");
+           }
+        }
+        
+        if(!StringHelper.isNullorEmpty(siteCode)){
+           if(siteCode.contains("_") || siteCode.contains("%"))
+           {
+               sql.append("and ct.SITE_CODE LIKE :siteCode \n");
+           }
+           else{
+               sql.append("and ct.SITE_CODE = :siteCode \n");
+           }
+        }
+        
+        if(!StringHelper.isNullorEmpty(location)){
+           if(location.contains("_") || location.contains("%"))
+           {
+               sql.append("and ct.LOCATION LIKE :location \n");
+           }
+           else{
+               sql.append("and ct.LOCATION = :location \n");
+           }
+        }
+        
+        if(!StringHelper.isNullorEmpty(auditType)){
+           if(auditType.contains("_") || auditType.contains("%"))
+           {
+               sql.append("and ct.AUDIT_TYPE LIKE :auditType \n");
+           }
+           else{
+               sql.append("and ct.AUDIT_TYPE = :auditType \n");
+           }
+        }
+        
+        if(!StringHelper.isNullorEmpty(rStatus)){
+           sql.append("and ct.R_STATUS = :rStatus \n");
+        }
+        
+        if("A".equals(orderBy)){
+            sql.append("ORDER BY ct.AUDIT_TYPE \n");
+        }
+        if("S".equals(orderBy)){
+            sql.append("ORDER BY ct.SUPPLIER \n");
+        }
+        if("M".equals(orderBy)){
+            sql.append("ORDER BY ct.SITE_CODE \n");
+        }
+        
+ 
+         Session session = sessionFactory.getCurrentSession();
+         SQLQuery query = session.createSQLQuery(sql.toString());
+        
+        if(!StringHelper.isNullorEmpty(critCode)){
+           query.setParameter("critCode", critCode);
+        }
+        
+        if(!StringHelper.isNullorEmpty(partNumber)){
+           query.setParameter("partNumber", partNumber);
+        }
+        
+        if(!StringHelper.isNullorEmpty(supplier)){
+           query.setParameter("supplier", supplier);
+        }
+        
+        if(!StringHelper.isNullorEmpty(siteCode)){
+           query.setParameter("siteCode", siteCode);
+        }
+        
+        if(!StringHelper.isNullorEmpty(location)){
+           query.setParameter("location", location);
+        }
+        
+        if(!StringHelper.isNullorEmpty(auditType)){
+           query.setParameter("auditType", auditType);
+        }
+        
+        if(!StringHelper.isNullorEmpty(rStatus)){
+           query.setParameter("rStatus", rStatus);
+        }
+
+        query.setParameterList("businessUnitList", businessUnitList);        
+        
+        List<Object[]> queryResponse = query.list();
+        List<AmCriteria> response = new ArrayList<>();
+        for (Object item[] : queryResponse) {
+            AmCriteria temp = new AmCriteria();
+            temp.setAuditType((String)item[0]);
+            temp.setSupplier((String)item[1]);
+            temp.setProcessCode((String)item[2]);
+            temp.setLocation((String)item[3]);
+            temp.setPartNumber((String)item[4]);
+            temp.setCritSn(((Number) item[5]).longValue());
+            temp.setCritCode((String)item[6]);
+            temp.setCritDesc((String)item[7]);
+            temp.setCritRev(((Number) item[8]).longValue());
+            temp.setCritDate((Date)item[9]);
+            if(item[10] != null){
+                temp.setCritCodeOrder(((Number) item[10]).longValue());
+            }
+            temp.setWhoModified((String)item[11]);
+            temp.setSkillLevel((String)item[12]);
+            if(item[13] != null){
+                temp.setInstMtsn(((Number) item[13]).longValue());
+            }
+            temp.setMinScore(((BigDecimal) item[14]));
+            temp.setMaxScore(((BigDecimal) item[15]));
+            temp.setWeight(((BigDecimal) item[16]));
+            temp.setPassFailRequired((String)item[17]);
+            temp.setRStatus((String)item[18]);
+            temp.setAttachmentGrp(((Number) item[19]).longValue());
+            temp.setBusinessUnit((String)item[20]);
+            temp.setAttachmentGrpTemplate(((Number) item[21]).longValue());
+            temp.setSiteCode((String)item[22]);
+            temp.setAmCriteriaPk(((Number) item[23]).longValue());
+            response.add(temp);
+        }
+        return response;
+    }
+    
+    public AmCriteria getAmSpecificCriteria(String critCode, String partNumber, String supplier, String siteCode, String location, String auditType, List<String> businessUnitList) {   
+        
+        StringBuilder sql = new StringBuilder(512);
+        sql.append(" SELECT ct.* FROM AM_CRITERIA ct \n" + 
+                " INNER JOIN \n" +
+                "       (SELECT CRIT_SN, MAX(CRIT_REV) as maxRev, BUSINESS_UNIT \n" +
+                "       FROM AM_CRITERIA \n" +
+                "       GROUP BY CRIT_SN, BUSINESS_UNIT) mx \n" +
+                " ON ct.CRIT_SN = mx.CRIT_SN AND ct.BUSINESS_UNIT = mx.BUSINESS_UNIT AND ct.CRIT_REV = mx.maxRev \n" +
+                " WHERE 1=1 \n" +
+                " AND ct.BUSINESS_UNIT IN :businessUnitList \n");
+        
+        if(!StringHelper.isNullorEmpty(critCode)){
+           if(critCode.contains("_") || critCode.contains("%"))
+           {
+               sql.append("and ct.CRIT_CODE LIKE :critCode \n");
+           }
+           else{
+               sql.append("and ct.CRIT_CODE = :critCode \n");
+           }
+        }
+        
+        if(!StringHelper.isNullorEmpty(partNumber)){
+           if(partNumber.contains("_") || partNumber.contains("%"))
+           {
+               sql.append("and ct.PART_NUMBER LIKE :partNumber \n");
+           }
+           else{
+               sql.append("and ct.PART_NUMBER = :partNumber \n");
+           }
+        }
+        
+        if(!StringHelper.isNullorEmpty(supplier)){
+           if(supplier.contains("_") || supplier.contains("%"))
+           {
+               sql.append("and ct.SUPPLIER LIKE :supplier \n");
+           }
+           else{
+               sql.append("and ct.SUPPLIER = :supplier \n");
+           }
+        }
+        
+        if(!StringHelper.isNullorEmpty(siteCode)){
+           if(siteCode.contains("_") || siteCode.contains("%"))
+           {
+               sql.append("and ct.SITE_CODE LIKE :siteCode \n");
+           }
+           else{
+               sql.append("and ct.SITE_CODE = :siteCode \n");
+           }
+        }
+        
+        if(!StringHelper.isNullorEmpty(location)){
+           if(location.contains("_") || location.contains("%"))
+           {
+               sql.append("and ct.LOCATION LIKE :location \n");
+           }
+           else{
+               sql.append("and ct.LOCATION = :location \n");
+           }
+        }
+        
+        if(!StringHelper.isNullorEmpty(auditType)){
+           if(auditType.contains("_") || auditType.contains("%"))
+           {
+               sql.append("and ct.AUDIT_TYPE LIKE :auditType \n");
+           }
+           else{
+               sql.append("and ct.AUDIT_TYPE = :auditType \n");
+           }
+        }         
+ 
+         Session session = sessionFactory.getCurrentSession();
+         SQLQuery query = session.createSQLQuery(sql.toString());
+        
+        if(!StringHelper.isNullorEmpty(critCode)){
+           query.setParameter("critCode", critCode);
+        }
+        
+        if(!StringHelper.isNullorEmpty(partNumber)){
+           query.setParameter("partNumber", partNumber);
+        }
+        
+        if(!StringHelper.isNullorEmpty(supplier)){
+           query.setParameter("supplier", supplier);
+        }
+        
+        if(!StringHelper.isNullorEmpty(siteCode)){
+           query.setParameter("siteCode", siteCode);
+        }
+        
+        if(!StringHelper.isNullorEmpty(location)){
+           query.setParameter("location", location);
+        }
+        
+        if(!StringHelper.isNullorEmpty(auditType)){
+           query.setParameter("auditType", auditType);
+        }
+        
+        query.setParameterList("businessUnitList", businessUnitList);        
+        
+        List<Object[]> queryResponse = query.list();
+        AmCriteria response = new AmCriteria();
+        for (Object item[] : queryResponse) {
+            response.setAuditType((String)item[0]);
+            response.setSupplier((String)item[1]);
+            response.setProcessCode((String)item[2]);
+            response.setLocation((String)item[3]);
+            response.setPartNumber((String)item[4]);
+            response.setCritSn(((Number) item[5]).longValue());
+            response.setCritCode((String)item[6]);
+            response.setCritDesc((String)item[7]);
+            response.setCritRev(((Number) item[8]).longValue());
+            response.setCritDate((Date)item[9]);
+            if(item[10] != null){
+                response.setCritCodeOrder(((Number) item[10]).longValue());
+            }
+            response.setWhoModified((String)item[11]);
+            response.setSkillLevel((String)item[12]);
+            if(item[13] != null){
+                response.setInstMtsn(((Number) item[13]).longValue());
+            }
+            response.setMinScore(((BigDecimal) item[14]));
+            response.setMaxScore(((BigDecimal) item[15]));
+            response.setWeight(((BigDecimal) item[16]));
+            response.setPassFailRequired((String)item[17]);
+            response.setRStatus((String)item[18]);
+            response.setAttachmentGrp(((Number) item[19]).longValue());
+            response.setBusinessUnit((String)item[20]);
+            response.setAttachmentGrpTemplate(((Number) item[21]).longValue());
+            response.setSiteCode((String)item[22]);
+            response.setAmCriteriaPk(((Number) item[23]).longValue());   
+        }
+        return response;
+    }
+    
+    public void updateSpecificCriteria(AmCriteria specificCrit, boolean isRecordNew, boolean isDeleting, AmCriteria currentCrit) throws Exception{
+        Transaction tx = null;
+        ZNextId zNextId = null;
+        if(specificCrit.getAmCriteriaPk() == 0 && isRecordNew){
+            zNextId = getNext("AM_CRITERIA", specificCrit.getBusinessUnit(), "CRIT_SN");
+            specificCrit.setCritSn(zNextId.getNextId());
+        }
+        Session session = sessionFactory.openSession();
+        try { 
+            tx = session.beginTransaction(); 
+            tx.setTimeout(1000); 
+            if(isRecordNew){
+                session.save(specificCrit); 
+            }
+            else if(isDeleting){
+                session.update(specificCrit); 
+            }
+            else{
+                specificCrit.setAmCriteriaPk(0);
+                currentCrit.setRStatus("I");
+                session.update(currentCrit); 
+                session.save(specificCrit); 
+            }
+
+            tx.commit(); 
+            session.close(); 
+        } catch (Exception e) { 
+            if (tx != null) { 
+                tx.rollback(); 
+            } 
+            session.close(); 
+            throw e; 
+        } 
     }
 }
