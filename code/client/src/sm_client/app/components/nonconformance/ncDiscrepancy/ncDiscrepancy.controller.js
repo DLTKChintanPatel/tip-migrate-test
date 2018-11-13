@@ -1,4 +1,4 @@
-// LINT_TAG D6955A3228D14BE99B0FD6481C8C55643DBA4D41D142B4CB3EF90FD80507F6D1
+// LINT_TAG B1F1D79B1B3752B42718DB4B9EEB402BEF811F57DE3E46758D5258151EA07FBD
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -1894,7 +1894,7 @@ class ncDiscrepancyController extends NonconformanceController {
             if (this.ncData.nclines[lineIndex].isTextRevised !== 'T') {
                 let memoText = this.domain.getMemoText( memoTextReqDto.mtsn );
 
-                if ( memoText != null ) {
+                if ( this.ncData.nclines[lineIndex].nclineMtsn !== 0 && memoText != null ) {
                     this.ncData.nclines[lineIndex].ncDesc = memoText;
                     deferred.resolve( [] );
                 } else {
@@ -1916,10 +1916,15 @@ class ncDiscrepancyController extends NonconformanceController {
                     // } else {
                     //     this.ncData.nclines[lineIndex].ncDesc = '';
                     // }
+                }else{
+                    this.ncData.nclines[lineIndex].ncDesc = '';
                 }
                 deferred.resolve( [] );
             }
         } else {
+            if ( this.ncData.nclines[lineIndex].nclineMtsn == 0 ) {
+                this.ncData.nclines[lineIndex].ncDesc = '';
+            }
             deferred.resolve( [] );
         }
 
