@@ -6,6 +6,7 @@ import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '.
 
 var parentScope = {};
 var controller = {};
+var multiSelect = false;
 
 class CaCodeFindFormController{
 	constructor($stateParams, $state, $q, $scope, dataService){
@@ -17,8 +18,6 @@ class CaCodeFindFormController{
         this.vari = this.dataService.returnLanguage();
 
         controller = this;
-
-        this.selectMultiple = false;
 
         $scope.checkBoxToggled = function (e) {
             $log.info(e);
@@ -57,11 +56,6 @@ class CaCodeFindFormController{
         this.caCodeListGridData = [];
         this.findForm = {};
         this.correctCodeMRUValues = this.dataService.getMRUList("correctCodeMRU");
-        setTimeout(() => {
-            if(getGridInstance(this.caCodeListGridContainer)) {
-                getGridInstance(this.caCodeListGridContainer).refresh();
-            }
-        }, 100);
     }
 
     findCaCode(){
@@ -102,15 +96,16 @@ class CaCodeFindFormController{
         gridConfig['bindingOptions'] =  {
             dataSource: 'vm.results'
         };
-        gridConfig['selection'] = {
-            mode: 'multiple',
-            showCheckBoxesMode: 'never'
-        };
         gridConfig['height'] = 320
         let superOnContentReady = gridConfig['onContentReady'];
         gridConfig['onContentReady'] = (e) => {   
             $log.info('onContentReady');
-            superOnContentReady(e); 
+            superOnContentReady(e);
+            if ( multiSelect ) {
+                getGridInstance( this.caCodeListGridContainer ).option( 'selection.mode', 'multiple' );
+            } else {
+                getGridInstance( this.caCodeListGridContainer ).option( 'selection.mode', 'single' );
+            }
             var dataGrid = getGridInstance(this.caCodeListGridContainer);
             var keys = dataGrid.getSelectedRowKeys();
             if (keys.length == 0) {
@@ -174,7 +169,7 @@ class CaCodeFindFormController{
 
     caCodeGridClickOK(){
         let rows = getGridInstance(this.caCodeListGridContainer).getSelectedRowsData();
-        if(this.selectMultiple) {
+        if(multiSelect) {
             parentScope.caCodeFindFormGridMutipleClickOK(rows);
         } else {
             parentScope.caCodeFindFormGridClickOK(rows[0]);
@@ -192,8 +187,7 @@ class CaCodeFindFormController{
 }
 
 export function openCaCodeFindForm(pageScope, selectMultiple){
-    controller.selectMultiple = selectMultiple;
-    controller.initialize();
+    multiSelect = selectMultiple;
     angular.element('#caCodeQuery').modal('show');
     angular.element('#caCodeQueryTab').trigger('click');
     parentScope = pageScope;
