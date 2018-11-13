@@ -202,7 +202,8 @@ class Enums {
             "ASSIGNTO":   0,
             "ITEMMASTER": 1,
             "BUYER":      2,
-            "PLANNER":    3
+            "PLANNER":    3,
+            "SUPERVISOR": 4
         };
 
         //MasterData > Data Segment

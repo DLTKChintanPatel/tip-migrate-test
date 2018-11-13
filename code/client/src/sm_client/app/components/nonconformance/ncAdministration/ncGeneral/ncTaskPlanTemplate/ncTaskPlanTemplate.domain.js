@@ -7,6 +7,7 @@ class ncTaskPlanTemplateDomain{
     constructor(){
         AP.set( this, {} );
         this.contractList = {};
+        this.templateNameDataEdited = false;
     }
     
     
