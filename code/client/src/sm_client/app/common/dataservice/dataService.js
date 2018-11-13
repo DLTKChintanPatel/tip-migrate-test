@@ -1,4 +1,4 @@
-// LINT_TAG CDD2723197C13A3C8ADE42331806DC32208891CE965E0D785890A9D54C6B5BBD
+// LINT_TAG 1E1BF7BAB4B9FC55456D5901362BFC08B41E62C5263D69E36B806C79283FA48C
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1803,6 +1803,18 @@ class DataService {
 
     deleteCaTypeDefectLocRelRecord(params) {
         return this.doPut('ca/deleteCaTypeDefectLocRelRecord', params);
+    }
+
+    getCaTypeFactoryCdRelList(params) {
+        return this.doPut('ca/getCaTypeFactoryCdRelList', params);
+    }
+
+    updateSaveCaTypeFactoryCdRelRecord(params) {
+        return this.doPut('ca/updateSaveCaTypeFactoryCdRelRecord', params);
+    }
+
+    deleteCaTypeFactoryCdRelRecord(params) {
+        return this.doPut('ca/deleteCaTypeFactoryCdRelRecord', params);
     }
 
     validatePO ( params ) {
