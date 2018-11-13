@@ -1,4 +1,4 @@
-// LINT_TAG D6B21DE03BC27AEFBA0662E98721CDBB702A543ED259F09274AAE5DE3732A39
+// LINT_TAG F1A7587B970612436BA8B54EE542D70F086DB9220B6AC547AC76A029E9B2C8BA
 'use strict';
 
 class BusinessUnitListService {
@@ -46,7 +46,7 @@ class BusinessUnitListService {
             {
                 alignment: 'center',
                 dataField: 'buIsMasterBu',
-                caption: lang.SET_THIS_BU_AS_MBU,
+                caption: lang.MASTER_BUSINESS_UNIT,
                 dataType: 'boolean',
                 "calculateCellValue": function ( data ) {
                      let cellvalue = ( data.buIsMasterBu == 'T' || data.buIsMasterBu == true ) ? true : false;
