@@ -1,4 +1,4 @@
-// LINT_TAG 6E34E0C4A364170B543A3C2972C4A83588750F4DE7699D1760F87CFFF25EE08F
+// LINT_TAG 1B33CB6F33D752357D00E7DF2E06AAAB30930E50D0F0C97897D2F12EB32A697C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -445,7 +445,7 @@ public class CaTypeService {
         businessUnits.add(request.getBusinessUnit());
         CaTypeFactoryCdRelDTO dto = caTypeDAO.getCaTypeFactoryCdRel(request.getCaType(), request.getFactoryCode(), businessUnits);
         if (!isNull(dto)) {
-            caTypeDAO.deleteCaTypeDefectLocRelRecord(dto.getCaType(), dto.getFactoryCode(), dto.getBusinessUnit());
+            caTypeDAO.deleteCaTypeFactoryCdRelRecord(dto.getCaType(), dto.getFactoryCode(), dto.getBusinessUnit());
         } else {
             response.setMessage("CA_TYPE_FACTORY_CD_REL_NOT_FOUND");
         }
