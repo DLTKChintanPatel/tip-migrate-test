@@ -1,4 +1,4 @@
-// LINT_TAG 641C3218114E45DC890BED12E20DE0E7C3324A9DD5ACF947E5125DF195420995
+// LINT_TAG F6AAC6770FB470039CE836E1F473B1A6A8D8C3E92E4B116480B1597A19796D82
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcGtAccess;
@@ -713,7 +713,7 @@ public class SecurityDAO extends BaseDAO {
     public <T> List<T> getActiveTypeList(List<String> businessUnitList, Class<T> classType) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(classType);
-        if(classType.getCanonicalName().equals("com.tiptech.tipqadatamodel.domain.ChType")){
+        if(classType.getCanonicalName().equals("com.tiptech.tipqadatamodel.domain.ChType") || classType.getCanonicalName().equals("com.tiptech.tipqadatamodel.domain.AmType") ){
             cr.add(Restrictions.in("RStatus", "A"));
         }
         cr.add(Restrictions.in("businessUnit", businessUnitList));
