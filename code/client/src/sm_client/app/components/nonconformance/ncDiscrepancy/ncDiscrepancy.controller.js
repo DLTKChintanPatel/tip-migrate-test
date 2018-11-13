@@ -1,4 +1,4 @@
-// LINT_TAG B1F1D79B1B3752B42718DB4B9EEB402BEF811F57DE3E46758D5258151EA07FBD
+// LINT_TAG A0948DC1C73BD5AADCC36ACEBE125F094C1AD5CCCF93B98D52D985779DBB557E
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -902,7 +902,9 @@ class ncDiscrepancyController extends NonconformanceController {
                     this.lookUpUIElementById.canumber.showSearch = !this.lookUpUIElementById.canumber.isReadOnly;
                     this.lookUpUIElementById.canumber.showRemove = allowCaNumberEdit && this.domain.userHasEditAccess && this.ncRecord && this.ncRecord.ncStatus && !this.ncData.recordAlreadyLocked;
                 }
-        
+                if(this.ncLineItem.detailTaskPlanReq == 'F'){
+                    this.setElementState("detailTaskPlanReq", "F", "D", "F", "F");
+                }
                 switch (this.ncRecord.ncStatus) {
                     case "NEW":
                         this.setElementState("causeCode", "F", "O", this.ncType.fillCcNew, this.ncType.editCauseOnCreateTab);
