@@ -1,4 +1,4 @@
-// LINT_TAG 2F2D4456A97D7A6D8FA345E827AA7E58D7F446001571D0E1181770B00C2C5898
+// LINT_TAG 74C06FA1675B564D32EF487DC6B3AC6E293FC2D2094BE0293897B7105CB872F8
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -3865,8 +3865,11 @@ public class NonconformanceService {
             req.setNcLetter(nclineD.getNcLetter());
             req.setLineNumber(nclineD.getLineNumber());
             BigDecimal physicalQty;
-            if(isNonSerializedNc && nclineDList.size() > 1) {
-                physicalQty = BigDecimal.ZERO;  //If NC is non serialized andd has multiple letter then set physical qty to ZERO, then let user to enter the value
+            //If NC is non serialized 
+            //Has multiple letter 
+            //WCL is not skipped
+            if(isNonSerializedNc && nclineDList.size() > 1 && !insertNcSerialCls) {
+                physicalQty = BigDecimal.ZERO;  //Then set physical qty to ZERO, then let user to enter the value
             } else {
                 if(nclineD.getLineQty().compareTo(physicalQtyLeft) < 0) {
                     physicalQty = nclineD.getLineQty();
@@ -3907,7 +3910,7 @@ public class NonconformanceService {
                     physicalQty = physicalQtyLeft;
                     physicalQtyLeft = BigDecimal.ZERO;
                 }
-                if (physicalQty.compareTo(BigDecimal.ZERO) > 0 && checkModifyNclineD(req).isModifiable()) {
+                if (physicalQty.compareTo(BigDecimal.ZERO) > 0) {
                     NcSerialCls record = new NcSerialCls();
                     record.setBusinessUnit(ncSerialDisp.getBusinessUnit());
                     record.setLineNumber(ncSerialDisp.getLineNumber());
