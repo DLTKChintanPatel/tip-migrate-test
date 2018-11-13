@@ -78,7 +78,7 @@
                     </div>
                     <div class="row">
                         <div class="col-md-12">
-                            <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.domain.recordIsEdited()" ng-model="vm.domain.currentSelectedRecord.allowQueryLbuCodeMaint"/>
+                            <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.domain.recordIsEdited()" ng-if="vm.userData.businessUnitObj.buIsMasterBu == 'F' && !vm.userData.businessUnitObj.parentBu " ng-model="vm.domain.currentSelectedRecord.allowQueryLbuCodeMaint"/>
                             <label>{{vm.vari[0].ALLOW_USER_TO_QUERY_LOCAL_BUSINESS_UNIT_DATA_FROM_THE_MASTER_BUSINESS_UNIT}}</label>
                         </div>
                     </div>
