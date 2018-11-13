@@ -1,4 +1,4 @@
-// LINT_TAG 3EC54D818F9CD939DC392C10C88953542C05B4FF6AF79E0294CC0E047FE254EE
+// LINT_TAG 54E9C02A83830C0286579C60CEB2D5B7AC369A945D70AA3CB6CBB77957DFB99D
 'use strict';
 
 class exportLicensePartNumberRelService {
@@ -66,7 +66,7 @@ class exportLicensePartNumberRelService {
                 alignment: 'center',
                 dataField: 'dateModified',
                 "allowEditing": false,
-                caption: lang.DATE_REVISION,
+                caption: lang.DATE_REVISED,
                 dataType: 'date',
                 cssClass: 'readonly',
                 calculateCellValue: data => this.dataService.dateToFrmtDateDetailed(data.dateModified)
@@ -75,7 +75,7 @@ class exportLicensePartNumberRelService {
                 alignment: 'center',
                 dataField: 'whoModified',
                 "allowEditing": false,
-                caption: lang.WHO_MODIFIED,
+                caption: lang.REVISED_BY,
                 cssClass: 'readonly',
             }
         ];
@@ -114,15 +114,16 @@ class exportLicensePartNumberRelService {
                 alignment: 'center',
                 dataField: 'dateModified',
                 "allowEditing": false,
-                caption: lang.DATE_REVISION,
+                caption: lang.DATE_REVISED,
                 dataType: 'date',
                 cssClass: 'readonly',
+                calculateCellValue: data => this.dataService.dateToFrmtDateDetailed(data.dateModified)
             },
             {
                 alignment: 'center',
                 dataField: 'whoModified',
                 "allowEditing": false,
-                caption: lang.WHO_MODIFIED,
+                caption: lang.REVISED_BY,
                 cssClass: 'readonly',
             }
         ];

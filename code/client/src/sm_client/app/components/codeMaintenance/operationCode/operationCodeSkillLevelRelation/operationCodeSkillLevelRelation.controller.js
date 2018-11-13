@@ -1,4 +1,4 @@
-// LINT_TAG 14DA76B1857EACCC41B614EE2C747C8AA0183544F2D9D8621960DFBD37307B3
+// LINT_TAG 8FAB493B5DF666BB843D7B6D0045A2CACFB300DD0913A176E63CB58410C2A6F5
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -101,11 +101,11 @@ class OperationCodeSkillLevelController extends OperationCodeController {
 
     loadSkillLevelRelationList () {
         this.screenIsViewOnly = false;
-        if ( !this.domain.currentSelectedOperationRecord || this.domain.currentSelectedOperationRecord.rstatus == "I" || this.domain.currentSelectedOperationRecord.businessUnit != this.userData.businessUnit || this.userData.menuAccessMap.SFEfrmGOperation828.accessType == "V" || !this.userData.menuAccessMap.SFEfrmGOperation828.accessType ) {
+        if ( !this.domain.currentSelectedOperationRecord || this.domain.currentSelectedOperationRecord.rstatus == "I" || !this.domain.accessType || this.domain.currentSelectedOperationRecord.businessUnit != this.userData.businessUnit || this.domain.accessType == "V") {
             this.screenIsViewOnly = true;
             this.domain.deleteDisable = true;
             this.domain.saveDataDisable = true;
-            if ( !this.userData.menuAccessMap.SFEfrmGOperation828 ) {
+            if ( !this.domain.accessType ) {
                 this.warningMessage = this.vari[0].NOT_AUTHORIZED_G_OPERATION;
                 this.$state.go( 'error', { "data": this.warningMessage } );
             }

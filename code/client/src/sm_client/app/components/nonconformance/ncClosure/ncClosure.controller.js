@@ -1,4 +1,4 @@
-// LINT_TAG C0E47E3482239BA11CBFB2937F769779684F3F271B80F4929007A1B43FC698C5
+// LINT_TAG A3A111DBE85C5B17263D372077EB05A21D4ED421A9DCAEEA28D4368C7D5A0BBB
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -336,7 +336,6 @@ class ncClosureController extends NonconformanceController {
             this.updateWithNcRecord(this.ncRecord);
             if ( this.ncData.nclinesCls && this.ncData.nclinesCls.length > 0 ) {
                 this.ncLineItem = this.getNCLine( 0 );
-                this.ncLineItem.lineQty = this.getLineQtyFromNclineD( this.ncLineItem.letterAndLine );
                 this.scope.currentNumber = 0;
                 this.scope.highestLine = this.ncData.nclinesCls[this.ncData.nclinesCls.length - 1].letterAndLine;
                 this.scope.lineNumber = this.ncData.nclinesCls[this.ncData.nclinesCls.length - 1].lineNumber;
@@ -424,9 +423,8 @@ class ncClosureController extends NonconformanceController {
         let deferred = this.$q.defer();
 
         if ( cleanup ) {
-            super.saveAndCleanup( params, cleanup ).then( () => {
-                deferred.resolve();
-            });
+            super.saveAndCleanup( params, cleanup );
+            deferred.resolve( [] );
         } else {
             let self = this;
             this.ncClosureService.saveNcClosure( params ).then( data => {
@@ -674,6 +672,7 @@ class ncClosureController extends NonconformanceController {
 
     updateViews (self) {
         $log.info( 'updateViews ncLineItem: ', self.ncLineItem );
+        self.ncLineItem.lineQty = self.getLineQtyFromNclineD( self.ncLineItem.letterAndLine );
         let deferred = this.$q.defer();
         self.ncLineItemOrig = jQuery.extend( true, {}, self.ncLineItem );
         // this.formatDate();
@@ -1167,13 +1166,13 @@ class ncClosureController extends NonconformanceController {
     }
 
     updateQuantityBasedOnGrid () {
-        if ( this.serialAssignGridData ) {
+        if ( this.serialAssignGridData && this.serialAssignGridData.length > 0 ) {
             let quantity = 0;
             for ( let i = 0; i < this.serialAssignGridData.length; i++ ) {
                 quantity = quantity + this.serialAssignGridData[i].quantity;
             }
             this.ncLineItem.physicalQty = quantity;
-            this.updateViews();
+            this.updateViews(this);
         }
     }
 

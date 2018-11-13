@@ -1,9 +1,10 @@
-// LINT_TAG B722B01197A5F0B1748B396E98B8747500CD8781DDE0555C85AB84ADAD1F51F
+// LINT_TAG BAFE609B6C880BA2A48248FF49BE95FE944F2C4C0FEDA09DFFB640D5536DCCE6
 'use strict';
 import $log from 'hlog';
 import ExportLicenseController from './../exportLicense.controller';
 import GridController from './../../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig } from './../../../grid/grid.controller';
+import { showInfoDrilldown } from '../../../common/infoDrilldownForm/infoDrilldownForm.controller'
 
 class ExportLicenseFormViewController extends ExportLicenseController {
     constructor(exportLicenseFormViewService, dataService, $state, exportlicensedomain, $stateParams, $q, $scope, $location, $timeout, exportlicenseservice) {
@@ -313,7 +314,8 @@ class ExportLicenseFormViewController extends ExportLicenseController {
             {
                 alignment: 'center',
                 dataField: 'dateModified',
-                caption: lang.DATE_REVISED
+                caption: lang.DATE_REVISED,
+                calculateCellValue: data => this.dataService.dateToFrmtDateDetailed(data.dateModified)
             },
             {
                 alignment: 'center',
@@ -399,7 +401,8 @@ class ExportLicenseFormViewController extends ExportLicenseController {
                 dataField: 'dateModified',
                 dateType: 'date',
                 caption: lang.DATE_REVISED,
-                allowEditing: false
+                allowEditing: false,
+                calculateCellValue: data => this.dataService.dateToFrmtDateDetailed(data.dateModified)
             },
             {
                 alignment: 'center',
@@ -456,9 +459,10 @@ class ExportLicenseFormViewController extends ExportLicenseController {
                 alignment: 'center',
                 dataField: 'dateRevised',
                 "allowEditing": false,
-                caption: lang.DATE_REVISION,
+                caption: lang.DATE_REVISED,
                 dataType: 'date',
                 cssClass: 'readonly',
+                calculateCellValue: data => this.dataService.dateToFrmtDateDetailed(data.dateModified)
             },
             {
                 alignment: 'center',
@@ -508,9 +512,10 @@ class ExportLicenseFormViewController extends ExportLicenseController {
                 alignment: 'center',
                 dataField: 'dateRevised',
                 "allowEditing": false,
-                caption: lang.DATE_REVISION,
+                caption: lang.DATE_REVISED,
                 dataType: 'date',
                 cssClass: 'readonly',
+                calculateCellValue: data => this.dataService.dateToFrmtDateDetailed(data.dateModified)
             },
             {
                 alignment: 'center',
@@ -560,15 +565,16 @@ class ExportLicenseFormViewController extends ExportLicenseController {
                 alignment: 'center',
                 dataField: 'dateRevised',
                 "allowEditing": false,
-                caption: lang.DATE_REVISION,
+                caption: lang.DATE_REVISED,
                 dataType: 'date',
                 cssClass: 'readonly',
+                calculateCellValue: data => this.dataService.dateToFrmtDateDetailed(data.dateModified)
             },
             {
                 alignment: 'center',
                 dataField: 'whoModified',
                 "allowEditing": false,
-                caption: lang.WHO_MODIFIED,
+                caption: lang.REVISED_BY,
                 cssClass: 'readonly',
             }
         ];
@@ -628,6 +634,17 @@ class ExportLicenseFormViewController extends ExportLicenseController {
     updateDatesInRequestObject(){
         this.domain.currentSelectedRecord.exportDatePrepared = this.dateToFrmtDate(this.exportDatePrepared);
         this.domain.currentSelectedRecord.exportDateValid =  this.dateToFrmtDate(this.exportDateValid);
+    }
+
+    showInfoDrilldownFrom(fieldData, caption, type) {
+        if (!this.isNullOrEmpty(fieldData) && type != null) {
+            let params = {
+                "drilldownValue": fieldData,
+                "businessUnit": this.domain.currentSelectedRecord.businessUnit,
+                "drilldownType": type
+            };
+            showInfoDrilldown(this, caption, params)
+        }
     }
 
     cleanup ( eventType, event ) {

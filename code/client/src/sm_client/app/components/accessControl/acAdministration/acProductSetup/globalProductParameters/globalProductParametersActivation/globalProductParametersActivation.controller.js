@@ -1,4 +1,4 @@
-// LINT_TAG 56F7AD6ACCB4EDA84E261FCA9687A2FF7FB8B75D2487C91DB478166598D6D598
+// LINT_TAG 5C2905802F5A34989730EE0D9A29F527C7199A1C01BE71C938C353D82A478163
 'use strict';
 //import $log from 'hlog';
 import globalProductParametersController from '../globalProductParameters.controller';
@@ -65,6 +65,7 @@ class globalProductParametersActivationController extends globalProductParameter
     }
 
     loginIdFindFormGridClickOK(selectedRowsData){
+        angular.element("#loginIdQuery").modal("hide");
         if(selectedRowsData && selectedRowsData.length > 0){
             this.domain.currentSelectedRecord.restrictAccessId = selectedRowsData[0].loginId
             this.domain.recordIsEdited();
