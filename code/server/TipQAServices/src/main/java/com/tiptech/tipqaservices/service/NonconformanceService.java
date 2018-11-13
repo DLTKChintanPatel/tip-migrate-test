@@ -1,4 +1,4 @@
-// LINT_TAG B04ED408C077EC7A577F12B9C62773F26E53F2BE66EBDF090AD1926D2FC3D52C
+// LINT_TAG 7B871F7533919B9555596437B768D843CE4563291BA76CD77BEC8EF9D2DCD9E8
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -4264,7 +4264,7 @@ public class NonconformanceService {
     public boolean hastaskPlan(Nonconform nonconformance, NcTypeHist ncTypeHistObj){
         Set letterWithTaskPlan = nonconformanceTaskDAO.getLetterAndLineByTaskPlan(nonconformance.getBusinessUnit(), nonconformance.getNcsn());
 //        NcTypeHist ncTypeHist = ncTypeDAO.getNcTypeHist(nonconformance.getNcType(), nonconformance.getNcTypeRev(), nonconformance.getBusinessUnit());
-        if(nonconformance.getNcStatus().equals("WPD") || nonconformance.getNcStatus().equals("NEW") || nonconformance.getNcStatus().equals("SPR")){
+        if(nonconformance.getNcStatus().equals("WPD") || nonconformance.getNcStatus().equals("SPR")){
             List<Ncline> nclineList = nonconformanceDAO.getNclines(nonconformance.getNcsn(), nonconformance.getBusinessUnit());
             if(ncTypeHistObj.getApplyTaskPlanToEntireNc().equals("T")){
                 if("T".equals(nclineList.get(0).getDetailTaskPlanReq()) && !letterWithTaskPlan.contains(nclineList.get(0).getNcLetter()+"1")){
