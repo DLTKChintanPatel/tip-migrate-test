@@ -1,4 +1,4 @@
-// LINT_TAG 5258463FD261E783754A83EA518EF5D5D524E744DFCA59F2399BEACB632B7C14
+// LINT_TAG 5A28EB3078FDE18117637506FAE3E8B1B8A0C1DB9F5C531226AF54DFC13B7731
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -1959,7 +1959,7 @@ class IpInspectController extends ComponentController {
 
     openProcessCodeFindFormModal () {
         angular.element( '#processCodeQuery' ).modal( 'show' );
-        openProcessCodeFindForm( this );
+        openProcessCodeFindForm( this, true);
         this.performNextOperation = this.addProcessCodesToInspectionProcessCode;
     }
 
