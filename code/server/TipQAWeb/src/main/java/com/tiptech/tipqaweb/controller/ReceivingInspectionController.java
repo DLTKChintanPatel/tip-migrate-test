@@ -1,4 +1,4 @@
-// LINT_TAG BE7B6F8BBD0570D516386FE4700AF52FA1C6774FEE2A60FC2EB5EFFDD30EA454
+// LINT_TAG 23B5AA7C8EB7D860CA9E577F947A5503A376076EFBD570BCD42CEB3CA5F7D642
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
@@ -120,8 +120,8 @@ public class ReceivingInspectionController {
     public RIIdentificationRecordDTO updateRiIdentificationRecord(@RequestBody RIIdentificationRecordDTO req) {
         RIIdentificationRecordDTO response = null;
         try {
-            if (true || (req != null && req.validate())) {
-                response = new RIIdentificationRecordDTO();
+            if (req != null) {
+                response = receivingInspectionService.updateRiIdentificationRecord(req);
             }
         } catch (Throwable e) {
             response = new RIIdentificationRecordDTO();

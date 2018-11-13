@@ -6112,3 +6112,5 @@ TRANSFER_OUT_ TRANSACTION = Transfer Out Transactions
 FILTER_ASSET_WITH_THIS_STATUS = Filter Asset(s) with this Status from populating on system Reports
 DUPLICATE_COMMON_CRITERIA_CODE_EXISTS = A duplicate Common Criteria Code already Exists in the database. Please re-enter.
 USE_AM_COMM_HISTORY = This Common Criteria Code type already exists in the history record. Do you want to use the history data.
+PREVIEW = Preview
+INSPECTION_PLAN = Inspection Plan
