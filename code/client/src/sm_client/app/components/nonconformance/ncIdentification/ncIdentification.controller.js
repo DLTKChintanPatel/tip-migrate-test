@@ -3138,7 +3138,7 @@ class NcIdentificationController extends NonconformanceController {
         gridConfig.editing = {
             "mode": 'cell'
         };
-        gridConfig.height = 350;
+        gridConfig.height = 200;
         gridConfig.bindingOptions = {
             "dataSource": 'vm.results',
             'editing.allowUpdating': 'vm.gridcanedit',

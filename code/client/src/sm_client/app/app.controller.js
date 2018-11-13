@@ -1857,11 +1857,12 @@ class AppController extends ComponentController {
     updateOpenItems(clickedItem) {
         console.log('Clicked on ' + clickedItem.url);
         let recentlyUsed = {
-            url: clickedItem.url,
+            id: clickedItem.url,    //Unchangeable
+            url: clickedItem.url,   //It changes when we go to different tab in same screen
             name: clickedItem.name,
             imageUri: angular.copy(this.clickedItemIconUri)
         }
-        let isAlreadyExist = this.openItemsArray.find( x => x.url === clickedItem.url );
+        let isAlreadyExist = this.openItemsArray.find( x => x.id === clickedItem.id );
         if( !isAlreadyExist ) {
             this.openItemsArray.unshift(recentlyUsed);
             if(this.openItemsArray.length > 5) {

@@ -156,8 +156,8 @@ class ncTaskPlanTemplateResultController extends ncTaskPlanTemplateController {
 
     saveTaskPlanUpperData() {
         let params = {
-            ncTaskPlanTemplateUppPk: 0,
-            templateUlsn: 0,
+            ncTaskPlanTemplateUppPk: this.dataObject.ncTaskPlanTemplateUppPk,
+            templateUlsn: this.dataObject.templateUlsn,
             templateName: this.dataObject.templateName,
             templateDesc: this.dataObject.templateDesc,
             businessUnit: this.userData.businessUnit,
