@@ -1,4 +1,4 @@
-// LINT_TAG 9DB1D95EC9BE8A89F2828833DFA1B4CB201F4C8FB5CCB6BF26AD443A8D72F115
+// LINT_TAG 1DEBA698B0D340BA631FCACA83E85C56B0A691248C278FE667CDDBE8D4054E1E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -11,6 +11,8 @@ import com.tiptech.tipqadatamodel.domain.AmType;
 import com.tiptech.tipqadatamodel.dto.AmCommonCriteriaHistRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AmSpecificCriteriaHistRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AmToCaRelReportDTO;
+import com.tiptech.tipqadatamodel.dto.AmTypeFindFormRequestDTO;
+import com.tiptech.tipqadatamodel.dto.AmTypeFindFormResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AmTypeToCommCritAuditListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AmTypeToCommCritAuditListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AmTypeToCommCritListRequestDTO;
@@ -1249,6 +1251,23 @@ public class AuditController {
             //response.setMessage("Service failed due to unexpected exception.");
 
         }
+        return response;
+    }
+    
+    @RequestMapping(value = "/audit/amTypeFindForm", method = RequestMethod.PUT)
+    public @ResponseBody AmTypeFindFormResponseDTO amTypeFindForm(@RequestBody AmTypeFindFormRequestDTO request) {
+        AmTypeFindFormResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = auditService.amTypeFindForm(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new AmTypeFindFormResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            return response;
+        }   
         return response;
     }
 }

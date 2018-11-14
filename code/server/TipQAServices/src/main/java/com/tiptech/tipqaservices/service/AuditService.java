@@ -1,4 +1,4 @@
-// LINT_TAG B0445C5ACF853603FD26419DA056FC15C7472E3C696D52E54F7A7B524C35F6E3
+// LINT_TAG B96096440AF06D3C453F1727EF3837B1B421FE6A7B8C49E784CC0B3C9FB0466F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -57,6 +57,8 @@ import com.tiptech.tipqadatamodel.domain.GVendor;
 import com.tiptech.tipqadatamodel.domain.SrSetup;
 import com.tiptech.tipqadatamodel.dto.AmCommonCriteriaHistRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AmSpecificCriteriaHistRequestDTO;
+import com.tiptech.tipqadatamodel.dto.AmTypeFindFormRequestDTO;
+import com.tiptech.tipqadatamodel.dto.AmTypeFindFormResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AmTypeToCommCritAuditListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AmTypeToCommCritAuditListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AmTypeToCommCritDTO;
@@ -2672,6 +2674,13 @@ public class AuditService {
         AuditCriteriaDropDownInfoResponseDTO response = new AuditCriteriaDropDownInfoResponseDTO();
         List<String> businessUnitList =  businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
         response.setSkillLevelList(gInspSkillLevelDAO.getInspSkillLevelList("", "", "", "", "", "T", businessUnitList));
+        return response;
+    }
+    
+    public AmTypeFindFormResponseDTO amTypeFindForm(AmTypeFindFormRequestDTO req){
+        AmTypeFindFormResponseDTO response = new AmTypeFindFormResponseDTO();
+        List<String> businessUnitList = businessUnitService.getAmListOfCBUAndMBU();
+        response.setAuditTypeList(auditDAO.getAmType(req.getAuditTypeCode(), req.getTypeDesc(), businessUnitList));
         return response;
     }
 }
