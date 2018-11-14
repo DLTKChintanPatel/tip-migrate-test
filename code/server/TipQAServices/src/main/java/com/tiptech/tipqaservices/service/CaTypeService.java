@@ -1,4 +1,4 @@
-// LINT_TAG C0E3028A65733CA7C0D9D11D547F490EC451E46C81225C8EA7AA1C735B08B74C
+// LINT_TAG 222EE1C47BF4BF5DC4936C18E8AAE3EC16816B7A875AB930BB78DAE5B14D6AA1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -226,7 +226,7 @@ public class CaTypeService {
         List<String> businessUnits = new ArrayList<>();
         businessUnits.add(request.getCaTypeCategoryCdRelRecord().getBusinessUnit());
         CaTypeCategoryCdRel newCaTypeCategoryCdRelRecord = new CaTypeCategoryCdRel();
-        String[] excluded = {"businessUnit", "categoryDesc"};
+        String[] excluded = {"categoryDesc"};
         BeanUtils.copyProperties(request.getCaTypeCategoryCdRelRecord(), newCaTypeCategoryCdRelRecord, excluded);
         if(request.isIsNew()) {
             newCaTypeCategoryCdRelRecord.setCaTypeCategoryCdRelPk(0);

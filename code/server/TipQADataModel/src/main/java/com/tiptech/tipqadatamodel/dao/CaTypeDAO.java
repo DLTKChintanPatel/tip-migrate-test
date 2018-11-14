@@ -1,4 +1,4 @@
-// LINT_TAG 450D445AD39E329C578696ED28D281F5553DD846E148A45A1CB5FDB79E487BE0
+// LINT_TAG 504C68931C63193CA1ED28C3FD9AC169C02A918B107BEE13497041FF804FFCBB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -397,7 +397,7 @@ public class CaTypeDAO {
         sb.append("DELETE \n");
         sb.append(" FROM CA_TYPE_CATEGORY_CD_REL \n");
         sb.append(" WHERE CA_TYPE_CATEGORY_CD_REL.CA_TYPE = (:caType) \n");
-        sb.append(" AND CA_TYPE_CATEGORY_CD_REL.GROUP_ID = (:groupId) \n");
+        sb.append(" AND CA_TYPE_CATEGORY_CD_REL.CA_CATEGORY = (:caCategory) \n");
         sb.append(" AND CA_TYPE_CATEGORY_CD_REL.BUSINESS_UNIT = (:businessUnit) \n");
 
         Session session = sessionFactory.getCurrentSession();
