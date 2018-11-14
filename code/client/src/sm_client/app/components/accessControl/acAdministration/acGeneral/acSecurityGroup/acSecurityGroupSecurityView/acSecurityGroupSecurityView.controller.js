@@ -1,4 +1,4 @@
-// LINT_TAG 56C89FB30B7CB12E95FA767958AB80F150D008D931A1A669FB46C9364D8C35EA
+// LINT_TAG 2BF3244EA6B6EEDFCF9DE8A89231C53564951050844DDAEF2862DBF81E033628
 'use strict';
 //import $log from 'hlog';
 import acSecurityGroupController from '../acSecurityGroup.controller';
@@ -69,12 +69,12 @@ class acSecurityGroupSecurityViewController extends acSecurityGroupController {
             allowQueryLbuCodeMaint: "F",
             allowModifyAltOperation: "T",
             limitUserToCurrOp: "T",
-            allowDenyCaType: "F",
-            allowDenyChType: "F",
-            allowDenyDmType: "F",
-            allowDenyNcType: "F",
-            allowDenyAmType: "F",
-            allowDenySprType: "F",
+            allowDenyCaType: "D",
+            allowDenyChType: "D",
+            allowDenyDmType: "D",
+            allowDenyNcType: "D",
+            allowDenyAmType: "D",
+            allowDenySprType: "D",
             RStatus: "A",
             businessUnit: this.userData.businessUnit
         }

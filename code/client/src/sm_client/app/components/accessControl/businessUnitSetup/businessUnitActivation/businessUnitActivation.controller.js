@@ -1,4 +1,4 @@
-// LINT_TAG 46F092A182E97A94759A4AAEA6D5B4D6019A585D12FAFB88463E5A1B007A0A63
+// LINT_TAG 567CD29C729C26FC47913B049DA855EABDE80D0EEFA01B5B721017CC245B293B
 'use strict';
 import $log from 'hlog';
 import BusinessUnitSetupController from '../businessUnitSetup.controller';
@@ -12,7 +12,8 @@ import {
     initGridStateStoring
 } from '../../../grid/grid.controller';
 
-import TreeListController from '../../../treeList/treeList.controller';
+// import TreeListController from '../../../treeList/treeList.controller';
+import { openPersonApprovalGroupModal } from '../../../common/reassigneeFindForm/reassigneeFindForm.controller';
 
 class BusinessUnitActivationController extends BusinessUnitSetupController {
     constructor(dataService, businessUnitSetupDomain, businessUnitActivationService, $state, $stateParams, $q, $scope, $timeout) {
@@ -70,6 +71,18 @@ class BusinessUnitActivationController extends BusinessUnitSetupController {
             }
         }
          
+    }
+
+    //Find Form Start
+    openApprovalGroupFindForm() {
+        openPersonApprovalGroupModal(this, "APPROVAL_FIND_FORM", true);
+    }
+
+    approvalGroupClickOk(selectedRowData) {
+        if(selectedRowData && selectedRowData.apprGrp){
+            this.domain.currentBuRecord.approvalGroup = selectedRowData.apprGrp
+            this.dataModified();
+        }
     }
 
 }
