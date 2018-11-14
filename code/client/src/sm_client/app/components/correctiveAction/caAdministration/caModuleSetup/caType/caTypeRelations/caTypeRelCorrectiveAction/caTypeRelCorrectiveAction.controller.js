@@ -1,4 +1,4 @@
-// LINT_TAG 6A45BF0B1110D901446C1DAB638A24B5D57C7DEFC745AE18DA97D04FA71BE70B
+// LINT_TAG 9F87E07F58429972A29B2458FA3D87F9F8C29B402060DAC14510CDCAE4EEE9F0
 'use strict';
 import $log from 'hlog';
 import CaTypeController from '../../caType.controller';
@@ -227,7 +227,7 @@ class CaTypeRelCorrectiveActionController extends CaTypeController {
 
     caCodeFindFormGridClickOK(selectedRow) {
         $log.info(`caCodeFindFormGridClickOK: ${JSON.stringify(selectedRow)}`);
-        if(selectedRow && selectedRow.correctCode) {
+        if(selectedRow && selectedRow.correctCode && this.selectedRelation) {
             this.selectedRelation.correctCode = selectedRow.correctCode;
             this.selectedRelation.correctLongDesc = selectedRow.correctLongDesc;
             this.selectedRelation.origBusinessUnit = selectedRow.businessUnit;

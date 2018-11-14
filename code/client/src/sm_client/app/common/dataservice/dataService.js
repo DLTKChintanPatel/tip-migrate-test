@@ -1,4 +1,4 @@
-// LINT_TAG B5AEE64C9D5450C8A7E6B338F316452F2D1924530C5579A1D0A94A38963B65C4
+// LINT_TAG 3C8594BFF39265B95CD593E4D5A370E0CDF9C32EE4297F1E3C2890E6CF835329
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1907,6 +1907,10 @@ class DataService {
 
     getCaTaskPlanTemplate ( params ) {
         return this.doPut( 'ca/getCaTaskPlanTemplate', params );
+    }
+
+    getCaTaskPlanTemplateList ( params ) {
+        return this.doPut( 'ca/getCaTaskPlanTemplateList', params );
     }
 
     saveAndCleanupCa ( params, cleanup ) {

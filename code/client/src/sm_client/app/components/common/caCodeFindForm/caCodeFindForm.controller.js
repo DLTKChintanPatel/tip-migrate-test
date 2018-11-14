@@ -1,4 +1,4 @@
-// LINT_TAG 9C3965895264C6E100FFEF7686A0C362998FABDC2ECB0E31E5B05B7883BE583
+// LINT_TAG 388CBDA4AE2CC24B9D0874F3DC437F6122A19714E20A9157529F857849B1CEAD
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -124,7 +124,7 @@ class CaCodeFindFormController{
             },
             {
                 alignment: 'center',
-                dataField: 'correctCodeLongDesc',
+                dataField: 'correctLongDesc',
                 caption: lang.CORRECTIVE_ACTION_CODE_DESC
             },
             {
@@ -162,6 +162,11 @@ class CaCodeFindFormController{
                 caption: lang.APPLIES_TO_SPR,
                 calculateCellVallue: (data) => data.appliesToSpr === 'T'
             },
+            {
+                alignment: 'center',
+                dataField: 'businessUnit',
+                caption: lang.BUSINESS_UNIT
+            }
         ];
 
         return this.columns;
