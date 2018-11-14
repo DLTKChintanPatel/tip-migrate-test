@@ -1,4 +1,4 @@
-// LINT_TAG 877C77C38320DA67ADC79C41701E023851C4B43DD65B6B5C134CC3FD57760D67
+// LINT_TAG 4AE31C242C2EE0AAFCFB8FCFDA215BA1428EECBBBF4D5A0AC9A54F91DF876C4B
 'use strict';
 import $log from 'hlog';
 import ExportLicenseController from './../exportLicense.controller';
@@ -336,7 +336,7 @@ class ExportLicenseCountryCodeRelController extends ExportLicenseController {
                 caption: lang.DATE_REVISED,
                 dataType: 'date',
                 cssClass: 'readonly',
-                calculateCellValue: data => this.dataService.dateToFrmtDateDetailed(data.dateModified)
+                // calculateCellValue: data => this.dataService.dateToFrmtDateDetailed(data.dateModified)
             },
             {
                 alignment: 'center',
