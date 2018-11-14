@@ -1,4 +1,4 @@
-// LINT_TAG B2868E6B492DB19E5E6559D5C06C1945238EE4C6681B3531C3EA23EFA0C2D0D5
+// LINT_TAG B401204BF02BAB02032FCC216339C0BF85B645BF205F58C6A84C6A3F97A38188
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2707,6 +2707,15 @@ public class AuditDAO extends BaseDAO{
         cr.add(Restrictions.in("businessUnit", buList));
         cr.add(Restrictions.eq("critSn", critSn));
         List<AmCommCrit> critList = cr.list();
+        return critList;
+    }
+    
+    public List<AmCriteria> getAmSpecificCriteriaHist(Long critSn, List<String> buList) {   
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(AmCriteria.class);
+        cr.add(Restrictions.in("businessUnit", buList));
+        cr.add(Restrictions.eq("critSn", critSn));
+        List<AmCriteria> critList = cr.list();
         return critList;
     }
     

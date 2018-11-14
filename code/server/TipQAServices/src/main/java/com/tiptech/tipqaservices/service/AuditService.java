@@ -1,4 +1,4 @@
-// LINT_TAG ED3D2819D2BB8A1A0246AA3CAF9E5D7FA00B6A529725DE80F4C063FA695C1AE4
+// LINT_TAG B0445C5ACF853603FD26419DA056FC15C7472E3C696D52E54F7A7B524C35F6E3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -15,6 +15,7 @@ import com.tiptech.tipqadatamodel.dao.CorrectiveActionDAO;
 import com.tiptech.tipqadatamodel.dao.CriteriaDAO;
 import com.tiptech.tipqadatamodel.dao.CustomerDAO;
 import com.tiptech.tipqadatamodel.dao.GCommCodeDAO;
+import com.tiptech.tipqadatamodel.dao.GInspSkillLevelDAO;
 import com.tiptech.tipqadatamodel.dao.GPartGroupDAO;
 import com.tiptech.tipqadatamodel.dao.GProcessCodesDAO;
 import com.tiptech.tipqadatamodel.dao.GVendorDAO;
@@ -55,6 +56,7 @@ import com.tiptech.tipqadatamodel.domain.GProgramCode;
 import com.tiptech.tipqadatamodel.domain.GVendor;
 import com.tiptech.tipqadatamodel.domain.SrSetup;
 import com.tiptech.tipqadatamodel.dto.AmCommonCriteriaHistRequestDTO;
+import com.tiptech.tipqadatamodel.dto.AmSpecificCriteriaHistRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AmTypeToCommCritAuditListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AmTypeToCommCritAuditListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AmTypeToCommCritDTO;
@@ -65,6 +67,7 @@ import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AuditCommonCriteriaUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AuditCommonCriteriaUpdateResponseDTO;
+import com.tiptech.tipqadatamodel.dto.AuditCriteriaDropDownInfoResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AuditListResultDTO;
 import com.tiptech.tipqadatamodel.dto.AuditSchedulingQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AuditSchedulingTypeRequestDTO;
@@ -80,6 +83,7 @@ import com.tiptech.tipqadatamodel.dto.GetAmProccessCodeListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetAmProccessCodeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GetAmSpecificCriteriaListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetAmSpecificCriteriaListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.GetAuditSpecificCriteriaListResponseDTO;
 import com.tiptech.tipqaservices.dto.AmAuditToCommCodeTabDTO;
 import com.tiptech.tipqaservices.dto.AmAuditToPartNumTabDTO;
 import com.tiptech.tipqaservices.dto.AmAuditToPgrpTabDTO;
@@ -284,6 +288,9 @@ public class AuditService {
     
     @Autowired
     private LocationDAO locationDAO;
+    
+    @Autowired
+    private GInspSkillLevelDAO gInspSkillLevelDAO;
         
     public AuditIdentificationResponseDTO getAuditIdentification(AuditIdentificationRequestDTO req) throws Exception{
         
@@ -1348,7 +1355,7 @@ public class AuditService {
             if (request.isMemoTextEdited()) {
                 saveCrit.setInstMtsn(memoService.saveMemoHtml("AM", request.getBusinessUnit(), request.getMemoText(), saveCrit.getInstMtsn()));
             }
-            auditDAO.updateCommonCriteria(saveCrit, false, false, request.getAuditCommonCriteria());
+            auditDAO.updateCommonCriteria(saveCrit, false, false, amCrit);
             response.setAuditCommonCriteria(auditDAO.getAmCommonCriteria(request.getAuditCommonCriteria().getCritCode(), businessUnitList));
         }
         return response;
@@ -1419,6 +1426,9 @@ public class AuditService {
                     }
                 }
             }
+            else{
+                response.setMessage(validations);
+            }
         }
         else if(request.isIsDeleting()){
             AmCriteria saveCrit = new AmCriteria();
@@ -1438,7 +1448,7 @@ public class AuditService {
             if (request.isMemoTextEdited()) {
                 saveCrit.setInstMtsn(memoService.saveMemoHtml("AM", request.getBusinessUnit(), request.getMemoText(), saveCrit.getInstMtsn()));
             }
-            auditDAO.updateSpecificCriteria(saveCrit, false, false, request.getAmCriteria());
+            auditDAO.updateSpecificCriteria(saveCrit, false, false, amCrit);
             response.setAmCriteria(auditDAO.getAmSpecificCriteria(request.getAmCriteria().getCritCode(), request.getAmCriteria().getPartNumber(),
                             request.getAmCriteria().getSupplier(), request.getAmCriteria().getSiteCode(), request.getAmCriteria().getLocation(),
                             request.getAmCriteria().getAuditType(), businessUnitList));
@@ -2648,6 +2658,20 @@ public class AuditService {
         List<String> businessUnitList = businessUnitService.getAmListOfCBUAndMBU();
         response.setAmCriteriaList(auditDAO.getAmSpecificCriteriaList(req.getCritCode(), req.getPartNumber(), req.getSupplier(), req.getSiteCode(),
                 req.getLocation(), req.getAuditType(), req.getOrderBy(), req.getrStatus(), businessUnitList));
+        return response;
+    }
+    
+    public GetAuditSpecificCriteriaListResponseDTO getAmSpecificCriteriaHist(AmSpecificCriteriaHistRequestDTO req){
+        GetAuditSpecificCriteriaListResponseDTO response = new GetAuditSpecificCriteriaListResponseDTO();
+        List<String> businessUnitList = businessUnitService.getAmListOfCBUAndMBU();
+        response.setAmCriteriaList(auditDAO.getAmSpecificCriteriaHist(req.getCritSn(), businessUnitList));
+        return response;
+    }
+    
+    public AuditCriteriaDropDownInfoResponseDTO getAmCriteriaDropDownInfo(){
+        AuditCriteriaDropDownInfoResponseDTO response = new AuditCriteriaDropDownInfoResponseDTO();
+        List<String> businessUnitList =  businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
+        response.setSkillLevelList(gInspSkillLevelDAO.getInspSkillLevelList("", "", "", "", "", "T", businessUnitList));
         return response;
     }
 }
