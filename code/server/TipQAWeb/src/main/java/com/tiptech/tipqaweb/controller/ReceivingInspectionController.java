@@ -1,4 +1,4 @@
-// LINT_TAG 8F3EAAD8947FDD0B7AD7ADDF3F7BA0EFBF04956581428A12DD30A0724873BAA6
+// LINT_TAG C0B10782999A34A79E0C15E2C218DF7BF3E38D6AC88BC4B8CFCD03743C4D5E6A
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
@@ -12,7 +12,6 @@ import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RestController;
 import com.tiptech.tipqaservices.dto.RIListResponseDTO;
 import com.tiptech.tipqaservices.dto.RINonTraceableResultsResponseDTO;
-import com.tiptech.tipqaservices.dto.RIPreviewCriteriaRequestDTO;
 import com.tiptech.tipqaservices.dto.RITraceableResultsResponseDTO;
 import com.tiptech.tipqaservices.service.ReceivingInspectionService;
 import org.apache.logging.log4j.LogManager;
@@ -51,21 +50,6 @@ public class ReceivingInspectionController {
             }
         } catch (Throwable e) {
             response = new RIIdentificationRecordDTO();
-            logger.error(e.getMessage(), e);
-            response.setMessage(e.getMessage());
-        }
-        return response;
-    }
-    
-    @RequestMapping(value = "ri/getRiCriteriaPreview", method = RequestMethod.PUT)
-    public RICriteriaListResponseDTO getRiCriteriaPreview(@RequestBody RIPreviewCriteriaRequestDTO req) {
-        RICriteriaListResponseDTO response = null;
-        try {
-            if (true || (req != null && req.validate())) {
-                response = receivingInspectionService.getRiCriteriaPreview(req);
-            }
-        } catch (Exception e) {
-            response = new RICriteriaListResponseDTO();
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
         }

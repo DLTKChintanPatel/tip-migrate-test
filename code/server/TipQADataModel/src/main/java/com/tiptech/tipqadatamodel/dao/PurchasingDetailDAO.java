@@ -1,4 +1,4 @@
-// LINT_TAG 2355EC45C6FB596D53F72089003F9A2D40D28DB9BC9410F80E6B777FFB90E6F6
+// LINT_TAG FDAF30ACF64B9B604CA47F559A8B330C0797CB51129E17FFD03D811E14D826D0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -855,7 +855,9 @@ public class PurchasingDetailDAO extends BaseDAO {
             sql.append(" GIM.PART_DESC, RIC.REFERENCE_LOCATION, RIC.WHO_MODIFIED, ");
             sql.append(" RIC.CRIT_DATE, RIC.BUSINESS_UNIT, RIC.ATTACHMENT_GRP, ");
             sql.append(" RIC.ATTACHMENT_GRP_TEMPLATE, RIC.ATTACHMENT_GRP_VIEWABLE, \n");
-            sql.append(" RIC.PRELOAD_QTY_TYPE, RIC.CRIT_SN \n");
+            sql.append(" RIC.PRELOAD_QTY_TYPE, RIC.CRIT_SN, ");
+            sql.append(" RIC.SPEC_MIN, RIC.TARGET, RIC.SPEC_MAX, RIC.UNITS2, ");
+            sql.append(" RIC.MIN_DECIMAL_PRECISION, RIC.MEASUREMENT_TYPE \n");
             sql.append("FROM RI_CRITERIA RIC \n");
             sql.append("LEFT JOIN G_ITEM_MASTER GIM ON GIM.PART_NUMBER = RIC.PART_NUMBER AND GIM.BUSINESS_UNIT IN ( :businessUnits ) \n");
             sql.append("WHERE (RIC.BUSINESS_UNIT in (:businessUnits)) \n");
@@ -993,8 +995,9 @@ public class PurchasingDetailDAO extends BaseDAO {
         sql.append(" NULL AS PART_DESC, COMM.REFERENCE_LOCATION, COMM.WHO_MODIFIED, ");
         sql.append(" COMM.CRIT_DATE, COMM.BUSINESS_UNIT, COMM.ATTACHMENT_GRP, ");
         sql.append(" COMM.ATTACHMENT_GRP_TEMPLATE, COMM.ATTACHMENT_GRP_VIEWABLE, ");
-        sql.append(" COMM.PRELOAD_QTY_TYPE, COMM.CRIT_SN \n");
-            
+        sql.append(" COMM.PRELOAD_QTY_TYPE, COMM.CRIT_SN, \n");
+        sql.append(" COMM.SPEC_MIN, COMM.TARGET, COMM.SPEC_MAX, COMM.UNITS2, \n");
+        sql.append(" COMM.MIN_DECIMAL_PRECISION, COMM.MEASUREMENT_TYPE \n");
         return sql;
     }
     

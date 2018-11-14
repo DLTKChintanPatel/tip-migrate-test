@@ -1,4 +1,4 @@
-// LINT_TAG 33058897AAB9B5570980F1FDA529E7820344654C57A680116A2C782DF49C0633
+// LINT_TAG 7571B8B0764B8FA643E16914BD116D199468DC5C9AFF533EAB6068E848079047
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.dto.RequestDTO;
@@ -13,6 +13,27 @@ public class RICriteriaRequestDTO extends RequestDTO {
     private String businessUnit;
     private Long risn;
     private boolean initialize;
+    private boolean preview;
+    
+    private String factoryCode;
+    private String location;
+    private String reinspect;
+    
+    private String receiverNum ;
+    private String iitype ;
+    private String partNumber ;
+    private String partRevision ;
+    private String partGroup ;
+    private String poNumber ;
+    private String lineNumber ;
+    private String commRefNum ;
+    private String supplier ;
+    private String siteCode ;
+    private String manufacturer ;
+    private String partFamily ;
+    private String lotQty ;
+    private String customerNumber ;
+    private String warehouse;
 
     public RICriteriaRequestDTO() {
     }
@@ -40,18 +61,171 @@ public class RICriteriaRequestDTO extends RequestDTO {
     public void setInitialize(boolean initialize) {
         this.initialize = initialize;
     }
+    
+    public boolean isPreview() {
+        return preview;
+    }
+
+    public void setPreview(boolean preview) {
+        this.preview = preview;
+    }
+
+    public String getFactoryCode() {
+        return factoryCode;
+    }
+
+    public void setFactoryCode(String factoryCode) {
+        this.factoryCode = factoryCode;
+    }
+
+    public String getLocation() {
+        return location;
+    }
+
+    public void setLocation(String location) {
+        this.location = location;
+    }
+
+    public String getReinspect() {
+        return reinspect;
+    }
+
+    public void setReinspect(String reinspect) {
+        this.reinspect = reinspect;
+    }
+
+    public String getReceiverNum() {
+        return receiverNum;
+    }
+
+    public void setReceiverNum(String receiverNum) {
+        this.receiverNum = receiverNum;
+    }
+
+    public String getIitype() {
+        return iitype;
+    }
+
+    public void setIitype(String iitype) {
+        this.iitype = iitype;
+    }
+
+    public String getPartNumber() {
+        return partNumber;
+    }
+
+    public void setPartNumber(String partNumber) {
+        this.partNumber = partNumber;
+    }
+
+    public String getPartRevision() {
+        return partRevision;
+    }
+
+    public void setPartRevision(String partRevision) {
+        this.partRevision = partRevision;
+    }
+
+    public String getPartGroup() {
+        return partGroup;
+    }
+
+    public void setPartGroup(String partGroup) {
+        this.partGroup = partGroup;
+    }
+
+    public String getPoNumber() {
+        return poNumber;
+    }
+
+    public void setPoNumber(String poNumber) {
+        this.poNumber = poNumber;
+    }
+
+    public String getLineNumber() {
+        return lineNumber;
+    }
+
+    public void setLineNumber(String lineNumber) {
+        this.lineNumber = lineNumber;
+    }
+
+    public String getCommRefNum() {
+        return commRefNum;
+    }
+
+    public void setCommRefNum(String commRefNum) {
+        this.commRefNum = commRefNum;
+    }
+
+    public String getSupplier() {
+        return supplier;
+    }
+
+    public void setSupplier(String supplier) {
+        this.supplier = supplier;
+    }
+
+    public String getSiteCode() {
+        return siteCode;
+    }
+
+    public void setSiteCode(String siteCode) {
+        this.siteCode = siteCode;
+    }
+
+    public String getManufacturer() {
+        return manufacturer;
+    }
+
+    public void setManufacturer(String manufacturer) {
+        this.manufacturer = manufacturer;
+    }
+
+    public String getPartFamily() {
+        return partFamily;
+    }
+
+    public void setPartFamily(String partFamily) {
+        this.partFamily = partFamily;
+    }
+
+    public String getLotQty() {
+        return lotQty;
+    }
+
+    public void setLotQty(String lotQty) {
+        this.lotQty = lotQty;
+    }
+
+    public String getCustomerNumber() {
+        return customerNumber;
+    }
+
+    public void setCustomerNumber(String customerNumber) {
+        this.customerNumber = customerNumber;
+    }
+
+    public String getWarehouse() {
+        return warehouse;
+    }
+
+    public void setWarehouse(String warehouse) {
+        this.warehouse = warehouse;
+    }
 
     @Override
     protected StringBuffer validateMsg() {
         StringBuffer message = null;
-        if(StringUtils.isEmpty(businessUnit)) {
+        if(StringUtils.isEmpty(getBusinessUnit())) {
             message = addMessage(message, "\nBusiness Unit : ");
-            message.append(businessUnit);
+            message.append(getBusinessUnit());
         }
-        if(risn == null || risn == 0) {
+        if(getRisn() == null || getRisn() == 0) {
             message = addMessage(message, "\nRISN : ");
-            message.append(risn);
+            message.append(getRisn());
         }
         return message;
     }
+
 }

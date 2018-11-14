@@ -1,4 +1,4 @@
-// LINT_TAG A23771680DCB825D7F0999E27218011D8CB9B54CF976C9B048BD21E1EDC3C80E
+// LINT_TAG C65F74B287DA88A71A11746D6EED3D0AB0A2FC5419A22A28D6D455F10A0731B
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -27,6 +27,7 @@ import com.tiptech.tipqadatamodel.dto.ReceivingInspectionDTO;
 import com.tiptech.tipqadatamodel.dto.ReceivingInspectionRecordDTO;
 import com.tiptech.tipqadatamodel.dto.RiAuxIdentInfoDTO;
 import com.tiptech.tipqadatamodel.enums.RecordStatus;
+import com.tiptech.tipqadatamodel.interfaces.SampleKeySelectIF;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.ProjectAccess;
@@ -38,7 +39,6 @@ import com.tiptech.tipqaservices.dto.RICriteriaListResponseDTO;
 import com.tiptech.tipqaservices.dto.RICriteriaRequestDTO;
 import com.tiptech.tipqaservices.dto.RIIdentificationRequestDTO;
 import com.tiptech.tipqaservices.dto.RIListResponseDTO;
-import com.tiptech.tipqaservices.dto.RIPreviewCriteriaRequestDTO;
 import com.tiptech.tipqaservices.dto.ReceivingInspectionRequestDTO;
 import com.tiptech.tipqaservices.enums.ValidationType;
 import static com.tiptech.tipqaservices.util.DebugUtility.objToString;
@@ -499,34 +499,8 @@ public class ReceivingInspectionService {
 
         return res;
     }
-
-    public RICriteriaListResponseDTO getRiCriteriaPreview(RIPreviewCriteriaRequestDTO req) {
-        RICriteriaListResponseDTO response = new RICriteriaListResponseDTO();
-
-        List<String> buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
-
-        // get riSetup
-        RiSetup riSetup = riSetupDAO.getSiConfig(req.getBusinessUnit());
-
-        RiRecord riRecord = receivingDAO.getRiRecord(req.getBusinessUnit(), req.getRisn(), null);
-
-        List<InspectionPlanDTO> res = getCriteriaList(buList, riSetup, riRecord);
-
-        List<RICriteriaRecordDTO> recList = new ArrayList<>();
-        // convert to RICriteriaRecordDTO
-        for(InspectionPlanDTO item : res) {
-            RICriteriaRecordDTO dto = new RICriteriaRecordDTO();
-            PropertyHelper.copyProperties(item, dto);
-            recList.add(dto);
-        }
-
-        response.setRiCriteriaRecords(recList);
-
-        return response;
-    }
     
-    private RIMasterRequestDTO getMasterRequest(RiRecord riRecord, RiSetup riSetup, String useSiteCode) {
-        RIMasterRequestDTO dto = new RIMasterRequestDTO();
+    private void setSampleKeyRequest(RiRecord riRecord, RiSetup riSetup, String useSiteCode, SampleKeySelectIF dto) {
         dto.setPartNumber(riSetup.getDfltKeyRelVal());
         dto.setPartRevision(riSetup.getSubstPartRev());
         dto.setBusinessUnit(riRecord.getBusinessUnit());
@@ -573,7 +547,6 @@ public class ReceivingInspectionService {
             default:
                 break;
         }
-        return dto;
     }
 
     public RICriteriaListResponseDTO getRiCriteriaList(RICriteriaRequestDTO req) {
@@ -635,12 +608,13 @@ public class ReceivingInspectionService {
                 }
             }
             RiMaster riMaster;
-            RIMasterRequestDTO rimastRequest = getMasterRequest(riRecord, riSetup, gBusinessUnit.getActivateSupplierBySiteCode());
+            RIMasterRequestDTO rimastRequest = new RIMasterRequestDTO();
+            setSampleKeyRequest(riRecord, riSetup, gBusinessUnit.getActivateSupplierBySiteCode(), rimastRequest);
             List<RiMaster> riMasterLst = receivingDAO.getRiMaster(rimastRequest);
             if (riMasterLst.isEmpty()) {
                 // build without master
                 riMaster = null;
-            } else if (riMasterLst.size() != 1) {
+            } else if (riMasterLst.size() > 1) {
                 // not in requirements, punt?
                 response.setMessage("Multiple RI_MASTER records found, please contact your supervisor.");
                 return response;
@@ -648,6 +622,7 @@ public class ReceivingInspectionService {
                 // build with master
                 riMaster = riMasterLst.get(0);
             }
+            //
             long ordCnt = 0;
             for (InspectionPlanDTO dto : res) {
                 switch(dto.getPreloadQtyType()) {
@@ -658,7 +633,7 @@ public class ReceivingInspectionService {
                         riResult.setCritCodeOrder(ordCnt);
                         break;
                     case "M":
-                        // TODO find minimum
+                        // TODO find sample size
                         if (riMaster != null) {
                             
                         }

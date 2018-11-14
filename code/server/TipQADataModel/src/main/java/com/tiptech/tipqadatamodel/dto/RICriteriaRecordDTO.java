@@ -1,4 +1,4 @@
-// LINT_TAG AE27647A360C0AC7CBFE568A6B09B5FE6D2DBD4E9D6E9BF8E282CD048D76142F
+// LINT_TAG 768C2ACF19513516699E05089CC5F6D3B897715319A315E571695FB7498053F8
 package com.tiptech.tipqadatamodel.dto;
 
 import java.math.BigDecimal;
@@ -42,7 +42,20 @@ public class RICriteriaRecordDTO {
     private String loginId; // unknown
     private String componentPartDesc; // unknown
     
-    //TODO: Attachment Information missing, need to add those properties
+    // fields added to list
+    private String serialNum;
+    private String piece;
+    private BigDecimal measure;
+    private BigDecimal specMin;
+    private BigDecimal target;
+    private BigDecimal specMax;
+    private String units2;
+    private Long minDecimalPrecision;
+    private String measurementType;
+    private String attribute;
+    private String actionCode;
+    private String findingCode;
+    private Long riNumResultPk;
 
     public RICriteriaRecordDTO() {
     }
@@ -301,6 +314,110 @@ public class RICriteriaRecordDTO {
 
     public void setRiResultPk(long riResultPk) {
         this.riResultPk = riResultPk;
+    }
+
+    public String getSerialNum() {
+        return serialNum;
+    }
+
+    public void setSerialNum(String serialNum) {
+        this.serialNum = serialNum;
+    }
+
+    public String getPiece() {
+        return piece;
+    }
+
+    public void setPiece(String piece) {
+        this.piece = piece;
+    }
+
+    public BigDecimal getMeasure() {
+        return measure;
+    }
+
+    public void setMeasure(BigDecimal measure) {
+        this.measure = measure;
+    }
+
+    public BigDecimal getSpecMin() {
+        return specMin;
+    }
+
+    public void setSpecMin(BigDecimal specMin) {
+        this.specMin = specMin;
+    }
+
+    public BigDecimal getTarget() {
+        return target;
+    }
+
+    public void setTarget(BigDecimal target) {
+        this.target = target;
+    }
+
+    public BigDecimal getSpecMax() {
+        return specMax;
+    }
+
+    public void setSpecMax(BigDecimal specMax) {
+        this.specMax = specMax;
+    }
+
+    public String getUnits2() {
+        return units2;
+    }
+
+    public void setUnits2(String units2) {
+        this.units2 = units2;
+    }
+
+    public Long getMinDecimalPrecision() {
+        return minDecimalPrecision;
+    }
+
+    public void setMinDecimalPrecision(Long minDecimalPrecision) {
+        this.minDecimalPrecision = minDecimalPrecision;
+    }
+
+    public String getMeasurementType() {
+        return measurementType;
+    }
+
+    public void setMeasurementType(String measurementType) {
+        this.measurementType = measurementType;
+    }
+
+    public String getAttribute() {
+        return attribute;
+    }
+
+    public void setAttribute(String attribute) {
+        this.attribute = attribute;
+    }
+
+    public String getActionCode() {
+        return actionCode;
+    }
+
+    public void setActionCode(String actionCode) {
+        this.actionCode = actionCode;
+    }
+
+    public String getFindingCode() {
+        return findingCode;
+    }
+
+    public void setFindingCode(String findingCode) {
+        this.findingCode = findingCode;
+    }
+
+    public Long getRiNumResultPk() {
+        return riNumResultPk;
+    }
+
+    public void setRiNumResultPk(Long riNumResultPk) {
+        this.riNumResultPk = riNumResultPk;
     }
     
 }

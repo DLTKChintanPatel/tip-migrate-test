@@ -1,4 +1,4 @@
-// LINT_TAG A84B89C000BCB830388F52DBA481D9E8FB89E3E49A1E4F9BF85F23800CD1461A
+// LINT_TAG F44ADF7708901558C459AC4DCAE6DECEE856A49AD4E3C958B97FF04CACCC5EB0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,6 +6,7 @@
  */
 package com.tiptech.tipqadatamodel.dto;
 
+import com.tiptech.tipqadatamodel.util.TipUtils;
 import java.math.BigDecimal;
 import java.util.Date;
 import java.util.Objects;
@@ -46,6 +47,13 @@ public class InspectionPlanDTO extends BaseDTO {
     private String preloadQtyType;
     private Long critSn;
     private Long critGroupOrder;
+    private BigDecimal specMin;
+    private BigDecimal target;
+    private BigDecimal specMax;
+    private String units2;
+    private Long minDecimalPrecision;
+    private String measurementType;
+    
 
     public InspectionPlanDTO(Object[] item) {
         this.critCode = (String)item[0];
@@ -90,6 +98,24 @@ public class InspectionPlanDTO extends BaseDTO {
         this.attachmentGrpTemplate = ((Number)item[24]).longValue();
         this.attachmentGrpViewable = ((Number)item[25]).longValue();
         this.preloadQtyType = (String)item[26];
+        if (!isNull(item[27])) {
+            this.critSn = ((Number)item[27]).longValue();
+        }
+        if (!isNull(item[28])) {
+            this.specMin = (BigDecimal)item[28];
+        }
+        if (!isNull(item[29])) {
+            this.target = (BigDecimal)item[29];
+        }
+        if (!isNull(item[30])) {
+            this.specMax = (BigDecimal)item[30];
+        }
+        this.units2 = (String)item[31];
+        if (!isNull(item[32])) {
+            this.minDecimalPrecision = ((Number)item[32]).longValue();
+        }
+        this.measurementType = (String)item[33];
+        
     }
 
     public String getCritCode() {
@@ -323,38 +349,93 @@ public class InspectionPlanDTO extends BaseDTO {
     public void setCritSn(Long critSn) {
         this.critSn = critSn;
     }
+    
+    public BigDecimal getSpecMin() {
+        return specMin;
+    }
+
+    public void setSpecMin(BigDecimal specMin) {
+        this.specMin = specMin;
+    }
+
+    public BigDecimal getTarget() {
+        return target;
+    }
+
+    public void setTarget(BigDecimal target) {
+        this.target = target;
+    }
+
+    public BigDecimal getSpecMax() {
+        return specMax;
+    }
+
+    public void setSpecMax(BigDecimal specMax) {
+        this.specMax = specMax;
+    }
+
+    public String getUnits2() {
+        return units2;
+    }
+
+    public void setUnits2(String units2) {
+        this.units2 = units2;
+    }
+
+    public Long getMinDecimalPrecision() {
+        return minDecimalPrecision;
+    }
+
+    public void setMinDecimalPrecision(Long minDecimalPrecision) {
+        this.minDecimalPrecision = minDecimalPrecision;
+    }
+
+    public String getMeasurementType() {
+        return measurementType;
+    }
+
+    public void setMeasurementType(String measurementType) {
+        this.measurementType = measurementType;
+    }
+    
 
     @Override
     public int hashCode() {
         int hash = 7;
-        hash = 59 * hash + Objects.hashCode(this.critCode);
-        hash = 59 * hash + Objects.hashCode(this.critDesc);
-        hash = 59 * hash + Objects.hashCode(this.critRev);
-        hash = 59 * hash + Objects.hashCode(this.skillLevel);
-        hash = 59 * hash + Objects.hashCode(this.planCode);
-        hash = 59 * hash + Objects.hashCode(this.aql);
-        hash = 59 * hash + Objects.hashCode(this.sampleSize);
-        hash = 59 * hash + Objects.hashCode(this.measurementReq);
-        hash = 59 * hash + Objects.hashCode(this.manufacturer);
-        hash = 59 * hash + (int)(this.instMtsn ^ (this.instMtsn >>> 32));
-        hash = 59 * hash + Objects.hashCode(this.receiverNum);
-        hash = 59 * hash + Objects.hashCode(this.critCodeOrder);
-        hash = 59 * hash + Objects.hashCode(this.inspectionLevel);
-        hash = 59 * hash + Objects.hashCode(this.defectLocation);
-        hash = 59 * hash + Objects.hashCode(this.classification);
-        hash = 59 * hash + Objects.hashCode(this.critStatus);
-        hash = 59 * hash + Objects.hashCode(this.componentPartNumber);
-        hash = 59 * hash + Objects.hashCode(this.componentPartDesc);
-        hash = 59 * hash + Objects.hashCode(this.referenceLocation);
-        hash = 59 * hash + Objects.hashCode(this.whoModified);
-        hash = 59 * hash + Objects.hashCode(this.critDate);
-        hash = 59 * hash + Objects.hashCode(this.businessUnit);
-        hash = 59 * hash + (int)(this.attachmentGrp ^ (this.attachmentGrp >>> 32));
-        hash = 59 * hash + (int)(this.attachmentGrpTemplate ^ (this.attachmentGrpTemplate >>> 32));
-        hash = 59 * hash + (int)(this.attachmentGrpViewable ^ (this.attachmentGrpViewable >>> 32));
-        hash = 59 * hash + Objects.hashCode(this.preloadQtyType);
-        hash = 59 * hash + Objects.hashCode(this.critSn);
-        hash = 59 * hash + Objects.hashCode(this.critGroupOrder);
+        hash = 59 * hash + Objects.hashCode(this.getCritCode());
+        hash = 59 * hash + Objects.hashCode(this.getCritDesc());
+        hash = 59 * hash + Objects.hashCode(this.getCritRev());
+        hash = 59 * hash + Objects.hashCode(this.getSkillLevel());
+        hash = 59 * hash + Objects.hashCode(this.getPlanCode());
+        hash = 59 * hash + Objects.hashCode(this.getAql());
+        hash = 59 * hash + Objects.hashCode(this.getSampleSize());
+        hash = 59 * hash + Objects.hashCode(this.getMeasurementReq());
+        hash = 59 * hash + Objects.hashCode(this.getManufacturer());
+        hash = 59 * hash + (int)(this.getInstMtsn() ^ (this.getInstMtsn() >>> 32));
+        hash = 59 * hash + Objects.hashCode(this.getReceiverNum());
+        hash = 59 * hash + Objects.hashCode(this.getCritCodeOrder());
+        hash = 59 * hash + Objects.hashCode(this.getInspectionLevel());
+        hash = 59 * hash + Objects.hashCode(this.getDefectLocation());
+        hash = 59 * hash + Objects.hashCode(this.getClassification());
+        hash = 59 * hash + Objects.hashCode(this.getCritStatus());
+        hash = 59 * hash + Objects.hashCode(this.getComponentPartNumber());
+        hash = 59 * hash + Objects.hashCode(this.getComponentPartDesc());
+        hash = 59 * hash + Objects.hashCode(this.getReferenceLocation());
+        hash = 59 * hash + Objects.hashCode(this.getWhoModified());
+        hash = 59 * hash + Objects.hashCode(this.getCritDate());
+        hash = 59 * hash + Objects.hashCode(this.getBusinessUnit());
+        hash = 59 * hash + (int)(this.getAttachmentGrp() ^ (this.getAttachmentGrp() >>> 32));
+        hash = 59 * hash + (int)(this.getAttachmentGrpTemplate() ^ (this.getAttachmentGrpTemplate() >>> 32));
+        hash = 59 * hash + (int)(this.getAttachmentGrpViewable() ^ (this.getAttachmentGrpViewable() >>> 32));
+        hash = 59 * hash + Objects.hashCode(this.getPreloadQtyType());
+        hash = 59 * hash + Objects.hashCode(this.getCritSn());
+        hash = 59 * hash + Objects.hashCode(this.getCritGroupOrder());
+        hash = 59 * hash + Objects.hashCode(this.getSpecMin());
+        hash = 59 * hash + Objects.hashCode(this.getTarget());
+        hash = 59 * hash + Objects.hashCode(this.getSpecMax());
+        hash = 59 * hash + Objects.hashCode(this.getUnits2());
+        hash = 59 * hash + (int)(this.getAttachmentGrpViewable() ^ (this.getMinDecimalPrecision() >>> 32));
+        hash = 59 * hash + Objects.hashCode(this.getMeasurementType());
         return hash;
     }
     
@@ -373,7 +454,7 @@ public class InspectionPlanDTO extends BaseDTO {
         if (!StringUtils.equals(o.getCritDesc(), this.critDesc)) {
             return false;
         }
-        if (o.getCritRev() != this.critRev) {
+        if (o.getCritRev() != this.getCritRev()) {
             return false;
         }
         if (!StringUtils.equals(o.getSkillLevel(), this.skillLevel)) {
@@ -382,7 +463,7 @@ public class InspectionPlanDTO extends BaseDTO {
         if (!StringUtils.equals(o.getPlanCode(), this.planCode)) {
             return false;
         }
-        if ( this.aql != null ) {
+        if ( this.getAql() != null ) {
             if (o.getAql() == null) {
                 return false;
             }
@@ -392,7 +473,7 @@ public class InspectionPlanDTO extends BaseDTO {
         } else if (o.getAql() != null) {
             return false;
         }
-        if ( this.sampleSize != null ) {
+        if ( this.getSampleSize() != null ) {
             if (o.getSampleSize() == null) {
                 return false;
             }
@@ -408,13 +489,13 @@ public class InspectionPlanDTO extends BaseDTO {
         if (!StringUtils.equals(o.getManufacturer(), this.manufacturer)) {
             return false;
         }
-        if (o.getInstMtsn() != this.instMtsn) {
+        if (o.getInstMtsn() != this.getInstMtsn()) {
             return false;
         }
         if (!StringUtils.equals(o.getReceiverNum(), this.receiverNum)) {
             return false;
         }
-        if ( this.critCodeOrder != null ) {
+        if ( this.getCritCodeOrder() != null ) {
             if (o.getCritCodeOrder() == null) {
                 return false;
             }
@@ -448,11 +529,11 @@ public class InspectionPlanDTO extends BaseDTO {
         if (!StringUtils.equals(o.getWhoModified(), this.whoModified)) {
             return false;
         }
-        if (critDate != null) {
+        if (getCritDate() != null) {
             if (o.getCritDate() == null) {
                 return false;
             }
-            if (this.critDate.compareTo(o.getCritDate()) != 0) {
+            if (this.getCritDate().compareTo(o.getCritDate()) != 0) {
                 return false;
             }
         } else if (o.getCritDate() != null) {
@@ -461,19 +542,19 @@ public class InspectionPlanDTO extends BaseDTO {
         if (!StringUtils.equals(o.getBusinessUnit(), this.businessUnit)) {
             return false;
         }
-        if (o.getAttachmentGrp() != this.attachmentGrp) {
+        if (o.getAttachmentGrp() != this.getAttachmentGrp()) {
             return false;
         }
-        if (o.getAttachmentGrpTemplate() != this.attachmentGrpTemplate) {
+        if (o.getAttachmentGrpTemplate() != this.getAttachmentGrpTemplate()) {
             return false;
         }
-        if (o.getAttachmentGrpViewable() != this.attachmentGrpViewable) {
+        if (o.getAttachmentGrpViewable() != this.getAttachmentGrpViewable()) {
             return false;
         }
         if (!StringUtils.equals(o.getPreloadQtyType(), this.preloadQtyType)) {
             return false;
         }
-        if ( this.critGroupOrder != null ) {
+        if ( this.getCritGroupOrder() != null ) {
             if (o.getCritCodeOrder() == null) {
                 return false;
             }
@@ -483,7 +564,7 @@ public class InspectionPlanDTO extends BaseDTO {
         } else if (o.getCritGroupOrder() != null) {
             return false;
         }
-        if ( this.critSn != null ) {
+        if ( this.getCritSn() != null ) {
             if (o.getCritSn() == null) {
                 return false;
             }
@@ -493,7 +574,27 @@ public class InspectionPlanDTO extends BaseDTO {
         } else if (o.getCritSn() != null) {
             return false;
         }
+        if (!TipUtils.bigDecimalEqual(this.getSpecMin(), o.getSpecMin())) {
+            return false;
+        }
+        if (!TipUtils.bigDecimalEqual(this.getTarget(), o.getTarget())) {
+            return false;
+        }
+        if (!TipUtils.bigDecimalEqual(this.getSpecMax(), o.getSpecMax())) {
+            return false;
+        }
+        if (!StringUtils.equals(o.getUnits2(), this.getUnits2())) {
+            return false;
+        }
+        if (!TipUtils.longEqual(this.getMinDecimalPrecision(), o.getMinDecimalPrecision())) {
+            return false;
+        }
+        if (!StringUtils.equals(o.getMeasurementType(), this.getMeasurementType())) {
+            return false;
+        }
         
         return true;
     }
+
+    
 }
