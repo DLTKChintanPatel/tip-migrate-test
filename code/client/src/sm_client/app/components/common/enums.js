@@ -1,4 +1,4 @@
-// LINT_TAG 9DD8FF44A4A8E9E54020DDE02EA86F2934F4D45F74D297F96F659F7D2F0DB760
+// LINT_TAG E151B7188E21889AC0110E7E2E82C0C838A7B7DD114120BC672671C643CA15D1
 'use strict';
 
 class Enums {
@@ -428,6 +428,10 @@ class Enums {
         this.RI_TRACEABLE_RESULT_LIST_GRID_CONTAINER = "RITraceableResultListGridContainer";
         this.RI_TRACEABLE_RESULT_LIST_GENERIC_NAME = "RITraceableResultListGridGenericName";
         this.RI_ADD_REMOVE_SERIAL_NUMBER_GRID_CONTAINER = "RIAddRemoveSerialNumberGridContainer";
+
+        // RI Paramaters
+        this.RI_PARAMS_REVISION_HISTORY_GRID_CONTAINER = "RIParamasRevisionHistoryGridContainer";
+        this.RI_PARAMS_REVISION_HISTORY_GENERIC_NAME = "RIParamasRevisionHistoryGridGenericName";
 
         // Corrective Action
         this.CORRECTIVE_ACTION_ACTION_HISTORY_GRID_CONTAINER = "caActionHistoryGridContainer";

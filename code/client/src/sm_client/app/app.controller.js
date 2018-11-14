@@ -1,4 +1,4 @@
-// LINT_TAG 4EEA43F6EBAEF27AE39AF33AA6E99E34089DA0227F438609747E944328E5D8FB
+// LINT_TAG AA6A0B989CD91E2C52F8F2D36D03F779A05D8A173ECA91C0240E7301602EFC90
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2209,6 +2209,17 @@ class AppController extends ComponentController {
                                 "url": "app.receivinginspection.receivinginspectionlist"
                             },
                         ]
+                    }]
+                }, {
+                    "menuName": lang.ADMINISTRATION,
+                    "ul": [{
+                        "name": lang.MODULE_SETUP,
+                        "li": [{
+                            "isVisible": this.userCanViewPage('RIfrmRiSetup480'),
+                            "name": lang.RI_PARAMETERS,
+                            "url": "app.riparameters.revisionhistory",
+                            "accessType": this.userData.menuAccessMap["RIfrmRiSetup480"] ? this.userData.menuAccessMap["RIfrmRiSetup480"].accessType : "N"
+                        }, ]
                     }]
                 }]
             }
