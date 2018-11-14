@@ -1,4 +1,4 @@
-// LINT_TAG D561FF551CFCC58835E28E1FA673BBD6B8044F90607320A3B9DA57BBBE32DCF6
+// LINT_TAG 8F7209792B885D89385A755CB7A7A266B19E6EF5709944093C3E6CE633AB54A6
 'use strict';
 import ReceivingInspectionController from './receivingInspection.controller'
 import {openRIInitiationModal} from './receivingInspectionModals/RIInitiation/RIInitiation.controller';
@@ -258,7 +258,14 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
     }
 
     previewCriteria() {
-
+        let params = angular.copy(this.previewCriteriaFields);
+        this.receivingInspectionService.getRiCriteriaPreview(params).then(data => {
+            if(data.message){
+                // TODO:
+            } else {
+                // TODO:
+            }
+        });
     }
 
     openPartNumberFindForm() {
