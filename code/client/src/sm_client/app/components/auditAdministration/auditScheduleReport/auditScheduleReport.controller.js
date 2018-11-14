@@ -128,7 +128,7 @@ class auditScheduleReportController extends auditAdministrationController {
 
         let params = {
             auditType: type,
-            amSn: this.record.amsn,
+            amsn: this.record.amsn,
             supplier: this.record.supplier ? this.record.supplier : "",
             siteCode: this.record.siteCode ? this.record.siteCode : "",
             location: this.record.location ? this.record.location : "",
