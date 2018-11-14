@@ -1,4 +1,4 @@
-// LINT_TAG 58FA0B4A87232E2344CA1F221DF09F9E8E18FC7EFAA0DB999F4B1A7D496EACBC
+// LINT_TAG 5D14CBCED05C9FB939268E044F007DECF230EE865044FC3F307F01BF0526F2D3
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -26,6 +26,7 @@ import supplierFindForm from '../common/supplierFindForm/supplierFindForm';
 import manufacturerFindForm from '../common/manufacturerFindForm/manufacturerFindForm';
 import customerFindForm from '../common/customerFindForm/customerFindForm';
 import warehouseFindForm from '../common/warehouseFindForm/warehouseFindForm';
+import partFamilyFindForm from '../common/partFamilyFindForm/partFamilyFindForm';
 
 import 'angular-ui-sortable';
 let receivingInspection = angular.module('app.receivinginspection', [
@@ -46,6 +47,7 @@ let receivingInspection = angular.module('app.receivinginspection', [
     manufacturerFindForm.name,
     customerFindForm.name,
     warehouseFindForm.name,
+    partFamilyFindForm.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

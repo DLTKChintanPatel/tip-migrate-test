@@ -232,7 +232,7 @@
                             <div class="col-sm-12">
                                 <label>{{vm.vari[0].PART_FAMILY}}</label>
                                 <input type="text" maxlength="{{vm.element.maxlength}}" ng-model="vm.previewCriteriaFields.partFamily"
-                                    class="form-control" /><span ng-click="" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
+                                    class="form-control" /><span ng-click="vm.openPartFamilyFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                                     class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
                         </div>
@@ -331,5 +331,6 @@
 <tipsupplierfindform lang="vm.vari[0]" pagescope="vm"></tipsupplierfindform>
 <tipmanufacturerfindform lang="vm.vari[0]" pagescope="vm"></tipmanufacturerfindform>
 <tipcustomerfindform lang="vm.vari[0]" pagescope="vm"></tipcustomerfindform>
+<tippartfamilyfindform lang="vm.vari[0]" pagescope="vm"></tippartfamilyfindform>
 <!-- Initiation Modal -->
 <riinitiationmodal parentscope="vm" okfunction="RIInitiationClickOK"></riinitiationmodal>

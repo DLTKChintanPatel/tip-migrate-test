@@ -1,4 +1,4 @@
-// LINT_TAG 5656BB73567F47059B658D4604C030DA807BDFDA7285DFA44E3DCEE4BF01E92E
+// LINT_TAG D561FF551CFCC58835E28E1FA673BBD6B8044F90607320A3B9DA57BBBE32DCF6
 'use strict';
 import ReceivingInspectionController from './receivingInspection.controller'
 import {openRIInitiationModal} from './receivingInspectionModals/RIInitiation/RIInitiation.controller';
@@ -23,6 +23,9 @@ import {
 import {
     openWarehouseFindForm
 } from '../common/warehouseFindForm/warehouseFindForm.controller';
+import {
+    openPartFamilyFindForm
+} from '../common/partFamilyFindForm/partFamilyFindForm.controller';
 class ReceivingInspectionStateController extends ReceivingInspectionController {
     constructor(dataService, receivingInspectionDomain, receivingInspectionService, $state, $stateParams, $q, $scope, $timeout){
         super('receivingInspection', receivingInspectionService, dataService, $state, receivingInspectionDomain, $stateParams, $q, $scope,$timeout);
@@ -322,6 +325,15 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
     warehouseFindFormGridClickOK(data) {
         this.previewCriteriaFields.warehouse = data.warehouse;
         angular.element('#warehouseQuery').modal('hide');
+    }
+
+    openPartFamilyFindForm() {
+        angular.element('#partFamilyQuery').modal('show');
+        openPartFamilyFindForm(this);
+    }
+    partFamilyFindFormGridClickOK(data) {
+        this.previewCriteriaFields.partFamily = data[0].partFamily;
+        angular.element('#partFamilyQuery').modal('hide');
     }
 
 }
