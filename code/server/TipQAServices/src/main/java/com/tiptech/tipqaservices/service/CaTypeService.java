@@ -1,4 +1,4 @@
-// LINT_TAG 127B158300990B64CC67823B4DF14ED8FD768937A626E0A01152664948EAC269
+// LINT_TAG C0E3028A65733CA7C0D9D11D547F490EC451E46C81225C8EA7AA1C735B08B74C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -562,7 +562,7 @@ public class CaTypeService {
         List<String> businessUnits = new ArrayList<>();
         businessUnits.add(request.getCaTypeTaskPlanTempRelRecord().getBusinessUnit());
         CaTypeTaskPlanTemplate newCaTypeTaskPlanTempRelRecord = new CaTypeTaskPlanTemplate();
-        String[] excluded = {"businessUnit", "templateDesc"};
+        String[] excluded = {"templateDesc"};
         BeanUtils.copyProperties(request.getCaTypeTaskPlanTempRelRecord(), newCaTypeTaskPlanTempRelRecord, excluded);
         if(request.isIsNew()) {
             newCaTypeTaskPlanTempRelRecord.setCaTypeTaskPlanTemplatePk(0);
@@ -589,7 +589,7 @@ public class CaTypeService {
         businessUnits.add(request.getBusinessUnit());
         CaTypeTaskPlanTempRelDTO dto = caTypeDAO.getCaTypeTaskPlanTempRel(request.getCaType(), request.getTemplateName(), businessUnits);
         if (!isNull(dto)) {
-            caTypeDAO.deleteCaTypeDefectLocRelRecord(dto.getCaType(), dto.getTemplateName(), dto.getBusinessUnit());
+            caTypeDAO.deleteCaTypeTaskPlanTempRelRecord(dto.getCaType(), dto.getTemplateName(), dto.getBusinessUnit());
         } else {
             response.setMessage("CA_TYPE_TASK_PLAN_TEMP_REL_NOT_FOUND");
         }

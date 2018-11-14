@@ -6123,3 +6123,5 @@ ENTER_VALID_LOCATION_CODE = Please Enter Valid Location Code
 ENTER_VALID_SUPPLIER = Please Enter Valid Supplier
 ENTER_VALID_STANDARD_TEXT = Enter Valid Standard Text
 FIND_PART_FAMILY = Find Part Family
+ENTER_VALID_TASK_PLAN_TEMPLATE = Enter Valid Task Plan Template
+CHANGES_TO_THIS_SCREEN_DO_NOT_IMPACT_THE_RECORD_HISTORY = Note: Changes to this screen do not impact the record history
