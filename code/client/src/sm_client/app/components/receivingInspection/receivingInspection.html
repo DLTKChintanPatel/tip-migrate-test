@@ -50,7 +50,7 @@
     </div>
 
     <div id="initiate">
-        <button class="btn btn-primary" type="button" title="{{vm.vari[0].PREVIEW_CRITERIA }}" ng-attr-title="{{vm.vari[0].PREVIEW_CRITERIA }}" ng-click="vm.openPreviewCriteriaModal()">
+        <button class="btn btn-primary" type="button" title="{{vm.vari[0].PREVIEW_CRITERIA }}" ng-attr-title="{{vm.vari[0].PREVIEW_CRITERIA }}" ng-click="vm.openPreviewCriteriaModal()" ng-disabled="!vm.showPreviewCriteria()">
             <div class="fixed-length" style="width: 120px;">{{vm.vari[0].PREVIEW_CRITERIA }}</div>
         </button>
     </div>

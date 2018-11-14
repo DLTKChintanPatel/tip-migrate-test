@@ -1,4 +1,4 @@
-// LINT_TAG 8F7209792B885D89385A755CB7A7A266B19E6EF5709944093C3E6CE633AB54A6
+// LINT_TAG 57E81ED168AC240AC771E7B9FBBDBDA723FBE8EEC445684AFF61C491FD3F94EF
 'use strict';
 import ReceivingInspectionController from './receivingInspection.controller'
 import {openRIInitiationModal} from './receivingInspectionModals/RIInitiation/RIInitiation.controller';
@@ -102,6 +102,10 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
 
     canCancel() {
         return !this.domain.isScreenReadOnly && this.domain.recordIsEdited;
+    }
+
+    showPreviewCriteria() {
+        return !this.objectIsEmpty(this.domain.currentSelectedRI);
     }
 
     cancelChanges() {
