@@ -232,6 +232,8 @@ public class AuditReportService {
         //parameters.put("scheduleData", scheduleDataSource);
         parameters.put("dateRange", dateRange);
         parameters.put("groupBy", reportOption);
+        parameters.put("totalScheduled", scheduleData.size());
+        
         
         if(request.getGroupBy().equals("A")){
             parameters.put("reportOption", "Audit Type");
