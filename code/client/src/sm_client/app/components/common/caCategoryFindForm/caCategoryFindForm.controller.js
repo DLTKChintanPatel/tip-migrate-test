@@ -1,4 +1,4 @@
-// LINT_TAG 14411E76948AF9BDCFF5C17880C0FC531EE674213989A07C3DF7C67453F36C81
+// LINT_TAG 6B6A99EE6A9590D61F9F52BF4C043412FD321E91E94282469B9E904E70066F33
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -28,6 +28,7 @@ class CaCategoryFindFormController{
     }
 
     findCaCategory(){
+        document.getElementById('findCaCategoryQueryResultTab').click();
         if(this.findForm.caCategory) {
             this.dataService.addMRUEntry("caCategoryMRU", this.findForm.caCategory);
         }
@@ -47,7 +48,6 @@ class CaCategoryFindFormController{
             }
             else{
                 this.caCategoryListGridData = data.data.caCategoryList;
-                document.getElementById('findCaCategoryQueryResultTab').click();
             }
         });
     }
