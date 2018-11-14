@@ -1,4 +1,4 @@
-// LINT_TAG B41033FECA54558473211A6172EAD5976F1B5B582757ACF0686A33786DBC5E6C
+// LINT_TAG 77323045F097B0B712FC30132B4889955383104D141F1287928A44BEB00CD5C8
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4639,6 +4639,10 @@ class DataService {
 
     getCaCodeList(params) {
         return this.doPut('ca/getCaCodeList', params);
+    }
+
+    findAuditTypeList(params) {
+        return this.doPut('audit/amTypeFindForm', params);
     }
 
     static factory ( $q, $http, restService ) {
