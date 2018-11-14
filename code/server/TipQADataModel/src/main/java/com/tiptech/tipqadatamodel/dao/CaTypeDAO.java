@@ -1,4 +1,4 @@
-// LINT_TAG 44739C5D0DF8212CDF68887A682DCE0B9F11C29E505B61BD0EAF09BF4C4137CA
+// LINT_TAG B776EC5D29F223630AA8EE01EBE43B6AA5C7C7532D15D1399D2AB091DE7201D3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -188,6 +188,7 @@ public class CaTypeDAO {
         sql.append(" CA_APPROVALS.CA_APPROVALS_PK ");
         sql.append(" FROM CA_APPROVALS CA_APPROVALS LEFT JOIN G_APPR_GROUPS G_APPR_GROUPS ON CA_APPROVALS.GROUP_ID = G_APPR_GROUPS.APPROVAL_GROUP ");
         sql.append(" WHERE CA_APPROVALS.BUSINESS_UNIT IN (:businessUnits) ");
+        sql.append(" AND G_APPR_GROUPS.BUSINESS_UNIT IN (:businessUnits) ");
         sql.append(" AND CA_APPROVALS.CA_TYPE = (:caType) ");
         sql.append(" ORDER BY CA_APPROVALS.ASMNT_ORDER \n");
 
@@ -234,6 +235,7 @@ public class CaTypeDAO {
         sql.append(" CA_APPROVALS.CA_APPROVALS_PK ");
         sql.append(" FROM CA_APPROVALS CA_APPROVALS LEFT JOIN G_APPR_GROUPS G_APPR_GROUPS ON CA_APPROVALS.GROUP_ID = G_APPR_GROUPS.APPROVAL_GROUP ");
         sql.append(" WHERE CA_APPROVALS.BUSINESS_UNIT IN (:businessUnits) ");
+        sql.append(" AND G_APPR_GROUPS.BUSINESS_UNIT IN (:businessUnits) ");
         sql.append(" AND CA_APPROVALS.CA_TYPE = (:caType) ");
         sql.append(" AND CA_APPROVALS.GROUP_ID = (:groupId) ");
         sql.append(" ORDER BY CA_APPROVALS.ASMNT_ORDER \n");
@@ -311,6 +313,7 @@ public class CaTypeDAO {
         sql.append(" CA_TYPE_CATEGORY_CD_REL.CA_TYPE_CATEGORY_CD_REL_PK ");
         sql.append(" FROM CA_TYPE_CATEGORY_CD_REL CA_TYPE_CATEGORY_CD_REL LEFT JOIN CA_CATEGORY CA_CATEGORY ON CA_TYPE_CATEGORY_CD_REL.CA_CATEGORY = CA_CATEGORY.CA_CATEGORY ");
         sql.append(" WHERE CA_TYPE_CATEGORY_CD_REL.BUSINESS_UNIT IN (:businessUnits) ");
+        sql.append(" AND CA_CATEGORY.BUSINESS_UNIT IN (:businessUnits) ");
         sql.append(" AND CA_TYPE_CATEGORY_CD_REL.CA_TYPE = (:caType) ");
 
         Session session = sessionFactory.getCurrentSession();
@@ -346,6 +349,7 @@ public class CaTypeDAO {
         sql.append(" CA_TYPE_CATEGORY_CD_REL.CA_TYPE_CATEGORY_CD_REL_PK ");
         sql.append(" FROM CA_TYPE_CATEGORY_CD_REL CA_TYPE_CATEGORY_CD_REL LEFT JOIN CA_CATEGORY CA_CATEGORY ON CA_TYPE_CATEGORY_CD_REL.CA_CATEGORY = CA_CATEGORY.CA_CATEGORY ");
         sql.append(" WHERE CA_TYPE_CATEGORY_CD_REL.BUSINESS_UNIT IN (:businessUnits) ");
+        sql.append(" AND CA_CATEGORY.BUSINESS_UNIT IN (:businessUnits) ");
         sql.append(" AND CA_TYPE_CATEGORY_CD_REL.CA_TYPE = (:caType) ");
         sql.append(" AND CA_TYPE_CATEGORY_CD_REL.CA_CATEGORY = (:caCategory) ");
 
@@ -416,6 +420,7 @@ public class CaTypeDAO {
         sql.append(" CA_TYPE_CC_CD_REL.CA_TYPE_CC_CD_REL_PK ");
         sql.append(" FROM CA_TYPE_CC_CD_REL CA_TYPE_CC_CD_REL LEFT JOIN G_CAUSE_CODES G_CAUSE_CODES ON CA_TYPE_CC_CD_REL.CAUSE_CODE = G_CAUSE_CODES.CAUSE_CODE ");
         sql.append(" WHERE CA_TYPE_CC_CD_REL.BUSINESS_UNIT IN (:businessUnits) ");
+        sql.append(" AND G_CAUSE_CODES.BUSINESS_UNIT IN (:businessUnits) ");
         sql.append(" AND CA_TYPE_CC_CD_REL.CA_TYPE = (:caType) ");
 
         Session session = sessionFactory.getCurrentSession();
@@ -451,6 +456,7 @@ public class CaTypeDAO {
         sql.append(" CA_TYPE_CC_CD_REL.CA_TYPE_CC_CD_REL_PK ");
         sql.append(" FROM CA_TYPE_CC_CD_REL CA_TYPE_CC_CD_REL LEFT JOIN G_CAUSE_CODES G_CAUSE_CODES ON CA_TYPE_CC_CD_REL.CAUSE_CODE = G_CAUSE_CODES.CAUSE_CODE ");
         sql.append(" WHERE CA_TYPE_CC_CD_REL.BUSINESS_UNIT IN (:businessUnits) ");
+        sql.append(" AND G_CAUSE_CODES.BUSINESS_UNIT IN (:businessUnits) ");
         sql.append(" AND CA_TYPE_CC_CD_REL.CA_TYPE = (:caType) ");
         sql.append(" AND CA_TYPE_CC_CD_REL.CAUSE_CODE = (:causeCode) ");
 
@@ -521,6 +527,7 @@ public class CaTypeDAO {
         sql.append(" CA_TYPE_CA_CD_REL.CA_TYPE_CA_CD_REL_PK ");
         sql.append(" FROM CA_TYPE_CA_CD_REL CA_TYPE_CA_CD_REL LEFT JOIN G_CA_CODE G_CA_CODE ON CA_TYPE_CA_CD_REL.CORRECT_CODE = G_CA_CODE.CORRECT_CODE ");
         sql.append(" WHERE CA_TYPE_CA_CD_REL.BUSINESS_UNIT IN (:businessUnits) ");
+        sql.append(" AND G_CA_CODE.BUSINESS_UNIT IN (:businessUnits) ");
         sql.append(" AND CA_TYPE_CA_CD_REL.CA_TYPE = (:caType) ");
 
         Session session = sessionFactory.getCurrentSession();
@@ -556,6 +563,7 @@ public class CaTypeDAO {
         sql.append(" CA_TYPE_CA_CD_REL.CA_TYPE_CA_CD_REL_PK ");
         sql.append(" FROM CA_TYPE_CA_CD_REL CA_TYPE_CA_CD_REL LEFT JOIN G_CA_CODE G_CA_CODE ON CA_TYPE_CA_CD_REL.CORRECT_CODE = G_CA_CODE.CORRECT_CODE ");
         sql.append(" WHERE CA_TYPE_CA_CD_REL.BUSINESS_UNIT IN (:businessUnits) ");
+        sql.append(" AND G_CA_CODE.BUSINESS_UNIT IN (:businessUnits) ");
         sql.append(" AND CA_TYPE_CA_CD_REL.CA_TYPE = (:caType) ");
         sql.append(" AND CA_TYPE_CA_CD_REL.CORRECT_CODE = (:correctCode) ");
 
@@ -626,6 +634,7 @@ public class CaTypeDAO {
         sql.append(" CA_TYPE_DEFECT_LOCATION_REL.CA_TYPE_DEFECT_LOC_REL_PK ");
         sql.append(" FROM CA_TYPE_DEFECT_LOCATION_REL CA_TYPE_DEFECT_LOCATION_REL LEFT JOIN G_DEFECT_LOCATION G_DEFECT_LOCATION ON CA_TYPE_DEFECT_LOCATION_REL.DEFECT_LOCATION = G_DEFECT_LOCATION.DEFECT_LOCATION ");
         sql.append(" WHERE CA_TYPE_DEFECT_LOCATION_REL.BUSINESS_UNIT IN (:businessUnits) ");
+        sql.append(" AND G_DEFECT_LOCATION.BUSINESS_UNIT IN (:businessUnits) ");
         sql.append(" AND CA_TYPE_DEFECT_LOCATION_REL.CA_TYPE = (:caType) ");
 
         Session session = sessionFactory.getCurrentSession();
@@ -661,6 +670,7 @@ public class CaTypeDAO {
         sql.append(" CA_TYPE_DEFECT_LOCATION_REL.CA_TYPE_DEFECT_LOC_REL_PK ");
         sql.append(" FROM CA_TYPE_DEFECT_LOCATION_REL CA_TYPE_DEFECT_LOCATION_REL LEFT JOIN G_DEFECT_LOCATION G_DEFECT_LOCATION ON CA_TYPE_DEFECT_LOCATION_REL.DEFECT_LOCATION = G_DEFECT_LOCATION.DEFECT_LOCATION ");
         sql.append(" WHERE CA_TYPE_DEFECT_LOCATION_REL.BUSINESS_UNIT IN (:businessUnits) ");
+        sql.append(" AND G_DEFECT_LOCATION.BUSINESS_UNIT IN (:businessUnits) ");
         sql.append(" AND CA_TYPE_DEFECT_LOCATION_REL.CA_TYPE = (:caType) ");
         sql.append(" AND CA_TYPE_DEFECT_LOCATION_REL.DEFECT_LOCATION = (:defectLocation) ");
 
@@ -731,6 +741,7 @@ public class CaTypeDAO {
         sql.append(" CA_TYPE_FACTORY_CODE_REL.CA_TYPE_FACTORY_CODE_REL_PK ");
         sql.append(" FROM CA_TYPE_FACTORY_CODE_REL CA_TYPE_FACTORY_CODE_REL LEFT JOIN G_FACTORY_CODE G_FACTORY_CODE ON CA_TYPE_FACTORY_CODE_REL.FACTORY_CODE = G_FACTORY_CODE.FACTORY_CODE ");
         sql.append(" WHERE CA_TYPE_FACTORY_CODE_REL.BUSINESS_UNIT IN (:businessUnits) ");
+        sql.append(" AND G_FACTORY_CODE.BUSINESS_UNIT IN (:businessUnits) ");
         sql.append(" AND CA_TYPE_FACTORY_CODE_REL.CA_TYPE = (:caType) ");
 
         Session session = sessionFactory.getCurrentSession();
@@ -766,6 +777,7 @@ public class CaTypeDAO {
         sql.append(" CA_TYPE_FACTORY_CODE_REL.CA_TYPE_FACTORY_CODE_REL_PK ");
         sql.append(" FROM CA_TYPE_FACTORY_CODE_REL CA_TYPE_FACTORY_CODE_REL LEFT JOIN G_FACTORY_CODE G_FACTORY_CODE ON CA_TYPE_FACTORY_CODE_REL.FACTORY_CODE = G_FACTORY_CODE.FACTORY_CODE ");
         sql.append(" WHERE CA_TYPE_FACTORY_CODE_REL.BUSINESS_UNIT IN (:businessUnits) ");
+        sql.append(" AND G_FACTORY_CODE.BUSINESS_UNIT IN (:businessUnits) ");
         sql.append(" AND CA_TYPE_FACTORY_CODE_REL.CA_TYPE = (:caType) ");
         sql.append(" AND CA_TYPE_FACTORY_CODE_REL.FACTORY_CODE = (:factoryCode) ");
 
@@ -836,9 +848,9 @@ public class CaTypeDAO {
         sql.append(" CA_TYPE_PROCESS_CD_REL.CA_TYPE_PROCESS_CD_REL_PK ");
         sql.append(" FROM CA_TYPE_PROCESS_CD_REL CA_TYPE_PROCESS_CD_REL LEFT JOIN G_PROCESS_CODES G_PROCESS_CODES ON CA_TYPE_PROCESS_CD_REL.PROCESS_CODE = G_PROCESS_CODES.PROCESS_CODE ");
         sql.append(" WHERE CA_TYPE_PROCESS_CD_REL.BUSINESS_UNIT IN (:businessUnits) ");
-        sql.append(" AND CA_TYPE_PROCESS_CD_REL.CA_TYPE = (:caType) ");
         sql.append(" AND G_PROCESS_CODES.BUSINESS_UNIT IN (:businessUnits) ");
-
+        sql.append(" AND CA_TYPE_PROCESS_CD_REL.CA_TYPE = (:caType) ");
+        
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
 
@@ -872,10 +884,10 @@ public class CaTypeDAO {
         sql.append(" CA_TYPE_PROCESS_CD_REL.CA_TYPE_PROCESS_CD_REL_PK ");
         sql.append(" FROM CA_TYPE_PROCESS_CD_REL CA_TYPE_PROCESS_CD_REL LEFT JOIN G_PROCESS_CODES G_PROCESS_CODES ON CA_TYPE_PROCESS_CD_REL.PROCESS_CODE = G_PROCESS_CODES.PROCESS_CODE ");
         sql.append(" WHERE CA_TYPE_PROCESS_CD_REL.BUSINESS_UNIT IN (:businessUnits) ");
+        sql.append(" AND G_PROCESS_CODES.BUSINESS_UNIT IN (:businessUnits) ");
         sql.append(" AND CA_TYPE_PROCESS_CD_REL.CA_TYPE = (:caType) ");
         sql.append(" AND CA_TYPE_PROCESS_CD_REL.PROCESS_CODE = (:processCode) ");
-        sql.append(" AND G_PROCESS_CODES.BUSINESS_UNIT IN (:businessUnits) ");
-
+        
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
 
@@ -945,6 +957,7 @@ public class CaTypeDAO {
         sql.append(" CA_TYPE_STD_LN_REL.CA_TYPE_STD_LN_REL_PK ");
         sql.append(" FROM CA_TYPE_STD_LN_REL CA_TYPE_STD_LN_REL LEFT JOIN CA_STD_LINES CA_STD_LINES ON CA_TYPE_STD_LN_REL.MESSAGENUM = CA_STD_LINES.MESSAGENUM ");
         sql.append(" WHERE CA_TYPE_STD_LN_REL.BUSINESS_UNIT IN (:businessUnits) ");
+        sql.append(" AND CA_STD_LINES.BUSINESS_UNIT IN (:businessUnits) ");
         sql.append(" AND CA_TYPE_STD_LN_REL.CA_TYPE = (:caType) ");
 
         Session session = sessionFactory.getCurrentSession();
@@ -984,6 +997,7 @@ public class CaTypeDAO {
         sql.append(" CA_TYPE_STD_LN_REL.CA_TYPE_STD_LN_REL_PK ");
         sql.append(" FROM CA_TYPE_STD_LN_REL CA_TYPE_STD_LN_REL LEFT JOIN CA_STD_LINES CA_STD_LINES ON CA_TYPE_STD_LN_REL.MESSAGENUM = CA_STD_LINES.MESSAGENUM ");
         sql.append(" WHERE CA_TYPE_STD_LN_REL.BUSINESS_UNIT IN (:businessUnits) ");
+        sql.append(" AND CA_STD_LINES.BUSINESS_UNIT IN (:businessUnits) ");
         sql.append(" AND CA_TYPE_STD_LN_REL.CA_TYPE = (:caType) ");
         sql.append(" AND CA_TYPE_STD_LN_REL.MESSAGENUM = (:messagenum) ");
 
@@ -1055,6 +1069,7 @@ public class CaTypeDAO {
         sql.append(" CA_TYPE_TASK_PLAN_TEMPLATE.CA_TYPE_TASK_PLAN_TEMPLATE_PK ");
         sql.append(" FROM CA_TYPE_TASK_PLAN_TEMPLATE CA_TYPE_TASK_PLAN_TEMPLATE LEFT JOIN CA_TASK_PLAN_TEMPLATE_UPPER CA_TASK_PLAN_TEMPLATE_UPPER ON CA_TYPE_TASK_PLAN_TEMPLATE.TEMPLATE_NAME = CA_TASK_PLAN_TEMPLATE_UPPER.TEMPLATE_NAME ");
         sql.append(" WHERE CA_TYPE_TASK_PLAN_TEMPLATE.BUSINESS_UNIT IN (:businessUnits) ");
+        sql.append(" AND CA_TASK_PLAN_TEMPLATE_UPPER.BUSINESS_UNIT IN (:businessUnits) ");
         sql.append(" AND CA_TYPE_TASK_PLAN_TEMPLATE.CA_TYPE = (:caType) ");
 
         Session session = sessionFactory.getCurrentSession();
@@ -1088,6 +1103,7 @@ public class CaTypeDAO {
         sql.append(" CA_TYPE_TASK_PLAN_TEMPLATE.CA_TYPE_TASK_PLAN_TEMPLATE_PK ");
         sql.append(" FROM CA_TYPE_TASK_PLAN_TEMPLATE CA_TYPE_TASK_PLAN_TEMPLATE LEFT JOIN CA_TASK_PLAN_TEMPLATE_UPPER CA_TASK_PLAN_TEMPLATE_UPPER ON CA_TYPE_TASK_PLAN_TEMPLATE.TEMPLATE_NAME = CA_TASK_PLAN_TEMPLATE_UPPER.TEMPLATE_NAME ");
         sql.append(" WHERE CA_TYPE_TASK_PLAN_TEMPLATE.BUSINESS_UNIT IN (:businessUnits) ");
+        sql.append(" AND CA_TASK_PLAN_TEMPLATE_UPPER.BUSINESS_UNIT IN (:businessUnits) ");
         sql.append(" AND CA_TYPE_TASK_PLAN_TEMPLATE.CA_TYPE = (:caType) ");
         sql.append(" AND CA_TYPE_TASK_PLAN_TEMPLATE.TEMPLATE_NAME = (:templateName) ");
 

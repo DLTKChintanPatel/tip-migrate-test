@@ -11,6 +11,7 @@ import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.CaTaskPlanTemplateLowerDTO;
 import com.tiptech.tipqadatamodel.dto.CaTaskPlanTemplateUpperDTO;
 import com.tiptech.tipqadatamodel.dto.CaTypeTaskPlanTemplateDTO;
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import java.util.List;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
@@ -22,6 +23,7 @@ import java.util.ArrayList;
 import java.util.Date;
 import java.util.HashSet;
 import static java.util.Objects.isNull;
+import java.util.Set;
 import org.hibernate.Transaction;
 import org.hibernate.query.NativeQuery;
 import org.springframework.beans.BeanUtils;
@@ -47,7 +49,7 @@ public class CaTaskPlanDAO extends BaseDAO{
         return CaTaskPlan;
     }
      
-    public HashSet getLetterByTaskPlan(String businessUnit, Long casn){
+    public Set getLetterByTaskPlan(String businessUnit, Long casn){
         String sql = 
                 "select distinct CA_LETTER \n" +
                 "from CA_TASK_PLAN \n" +
@@ -59,7 +61,7 @@ public class CaTaskPlanDAO extends BaseDAO{
         query.setParameter("casn", casn);
         query.setParameter("businessUnit", businessUnit);
         List<Object[]> queryResponse = query.list();
-        HashSet letters = new HashSet();
+        Set letters = new HashSet();
         for(Object letter : queryResponse){
             letters.add((String)letter);
         }
@@ -115,6 +117,55 @@ public class CaTaskPlanDAO extends BaseDAO{
         NativeQuery query = session.createNativeQuery(sql.toString());
         if(templateName!=null){
             query.setParameter("templateName", templateName);
+        }
+        query.setParameterList("businessUnits", businessUnits);
+        List<Object[]> queryResponse = query.list();
+        List<CaTaskPlanTemplateUpperDTO> response = new ArrayList<>();
+        
+        for(Object item[] : queryResponse){
+                CaTaskPlanTemplateUpperDTO task = new CaTaskPlanTemplateUpperDTO();
+                task.setTemplateULSN((BigDecimal)item[0]);
+                task.setTemplateName((String)item[1]);
+                task.setTemplateDesc((String)item[2]);
+                task.setBusinessUnit((String)item[3]);
+                task.setWhoModified((String)item[4]);
+                task.setDateModified((Date)item[5]);
+                response.add(task);
+            }
+        
+        return response;
+    }
+    
+    public List<CaTaskPlanTemplateUpperDTO> getTaskPlanTemplateUpper(String templateName, String templateDesc, List<String> businessUnits){
+        StringBuilder sql = new StringBuilder(512);
+        sql.append(
+                "SELECT CA_TASK_PLAN_TEMPLATE_UPPER.* \n" +
+                "FROM CA_TASK_PLAN_TEMPLATE_UPPER \n" +
+                "WHERE \n" +
+                "   CA_TASK_PLAN_TEMPLATE_UPPER.BUSINESS_UNIT IN (:businessUnits) \n");
+
+        if (!isNullorEmpty(templateName)) {
+            if(templateName.contains("%") || templateName.contains("_")) {
+                sql.append(" AND CA_TASK_PLAN_TEMPLATE_UPPER.TEMPLATE_NAME LIKE :templateName ");
+            } else {
+                sql.append(" AND CA_TASK_PLAN_TEMPLATE_UPPER.TEMPLATE_NAME = :templateName ");
+            }
+        }
+
+        if (!isNullorEmpty(templateDesc)) {
+            if(templateDesc.contains("%") || templateDesc.contains("_")) {
+                sql.append(" AND CA_TASK_PLAN_TEMPLATE_UPPER.TEMPLATE_DESC LIKE :templateDesc ");
+            } else {
+                sql.append(" AND CA_TASK_PLAN_TEMPLATE_UPPER.TEMPLATE_DESC = :templateDesc ");
+            }
+        }
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        if(!isNullorEmpty(templateName)){
+            query.setParameter("templateName", templateName);
+        }if(!isNullorEmpty(templateDesc)){
+            query.setParameter("templateDesc", templateDesc);
         }
         query.setParameterList("businessUnits", businessUnits);
         List<Object[]> queryResponse = query.list();

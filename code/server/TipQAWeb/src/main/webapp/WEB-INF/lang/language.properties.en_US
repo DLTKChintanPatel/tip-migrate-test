@@ -6089,7 +6089,7 @@ ADD_SERIALS = Add Serials
 ADD_SERIALS_TO_AN_INSPECTION = Add Serials to an Inspection
 DUPLICATE_STATUS_CODE = Duplicate Status Code Exists
 FIND_CORRECTIVE_ACTION_CODE = Find Corrective Action Code
-DUPLICATE_STATUS_CODE = Duplicate Status Code ExistsASSET_CATEGORY = Asset Category
+ASSET_CATEGORY = Asset Category
 ASSET_CLASSIFICATION = Asset Classification
 ASSET_CRITICALITY_CODE = Asset Criticality Code
 ASSET_LIMITATION = Asset Limitation
@@ -6114,3 +6114,5 @@ DUPLICATE_COMMON_CRITERIA_CODE_EXISTS = A duplicate Common Criteria Code already
 USE_AM_COMM_HISTORY = This Common Criteria Code type already exists in the history record. Do you want to use the history data.
 PREVIEW = Preview
 INSPECTION_PLAN = Inspection Plan
+FIND_CATEGORY = Find Category
+FIND_TASK_PLAN_TEMPLATE = Find Task Plan Template

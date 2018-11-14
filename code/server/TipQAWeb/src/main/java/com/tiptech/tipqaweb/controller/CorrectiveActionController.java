@@ -1,4 +1,4 @@
-// LINT_TAG 42FE3A0B925822DCCE6E33DDC04BF0F62EC99BE978EEA90FD8697E3E95534D37
+// LINT_TAG 93EC62CC0325DE87E1AC2753735ABFC29B95C078D5E9F8C1F9CBEBCB42F67CBE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,9 +7,11 @@
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CAApprovalCommentsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CAApprovalCommentsResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CaAgingReportRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CaCategoryListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CaCreateOrUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaCreateOrUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CaFactoryCodeRequestDTO;
@@ -71,6 +73,7 @@ import com.tiptech.tipqaservices.dto.CaProcessReportRequestDTO;
 import com.tiptech.tipqaservices.dto.CaProcessReportUpdateSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.CaProcessReportUpdateSaveResponseDTO;
 import com.tiptech.tipqaservices.dto.CaRequestDTO;
+import com.tiptech.tipqaservices.dto.CaTaskPlanTemplateListRequestDTO;
 import com.tiptech.tipqaservices.dto.ProcessCodeListResponseDTO;
 import com.tiptech.tipqaservices.dto.ReassignCaRequestDTO;
 import com.tiptech.tipqaservices.dto.ReassignCaResponseDTO;
@@ -195,7 +198,24 @@ public class CorrectiveActionController {
         }
         return response;
     }
-
+    
+    @RequestMapping(value = "/ca/getCaCategoryList", method = RequestMethod.PUT)
+    public @ResponseBody
+    CaCategoryListResponseDTO getCaCategoryList(@RequestBody BaseRequestDTO req) {
+        CaCategoryListResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = correctiveActionService.getCaCategoryList(req);
+            }
+        } catch (Exception e) {
+            response = new CaCategoryListResponseDTO();
+            //System.out.println(req.toString());
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
     @RequestMapping(value = "/ca/getCaTypes", method = RequestMethod.PUT)
     public @ResponseBody
     CaTypesResponseDTO getCaTypes(@RequestBody CaTypesRequestDTO req) {
@@ -257,6 +277,28 @@ public class CorrectiveActionController {
             if (req != null && req.validate()) {
                 List<CaTaskPlanTemplateResponseDTO> taskPlans;
                 taskPlans = correctiveActionService.getTaskPlanTemplate(req);
+                response = new CaTaskPlanTemplateDTO();
+                response.setTaskPlanTemplates(taskPlans);
+            }
+        } catch (Exception e) {
+            response = new CaTaskPlanTemplateDTO();
+            //System.out.println(req.toString());
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/ca/getCaTaskPlanTemplateList", method = RequestMethod.PUT)
+    public @ResponseBody
+    CaTaskPlanTemplateDTO getCaTaskPlanTemplateList(@RequestBody CaTaskPlanTemplateListRequestDTO req) {
+        //CaTaskPlanTemplateDTO response = new CaTaskPlanTemplateDTO();
+        CaTaskPlanTemplateDTO response = null;
+        //List<CaTaskPlanTemplateResponseDTO> taskPlans = null;
+        try {
+            if (req != null && req.validate()) {
+                List<CaTaskPlanTemplateResponseDTO> taskPlans;
+                taskPlans = correctiveActionService.getTaskPlanTemplateList(req);
                 response = new CaTaskPlanTemplateDTO();
                 response.setTaskPlanTemplates(taskPlans);
             }

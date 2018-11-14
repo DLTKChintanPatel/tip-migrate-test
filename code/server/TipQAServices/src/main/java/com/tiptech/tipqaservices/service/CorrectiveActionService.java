@@ -1,4 +1,4 @@
-// LINT_TAG 82760B3A0C78DB2E2CBA86A6FB68270FE5C49B6199793EA7CFAAD14252ADC8A3
+// LINT_TAG 7907818B4EBBD9777F025EA621EE0452492A49247E4902B2B9DC487A192A3388
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -56,9 +56,11 @@ import com.tiptech.tipqadatamodel.domain.GVendor;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.SrSetup;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CAApprovalCommentsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CAApprovalCommentsResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CAListResultDTO;
+import com.tiptech.tipqadatamodel.dto.CaCategoryListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CaCreateOrUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaCreateOrUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CaFactoryCodeRequestDTO;
@@ -115,6 +117,7 @@ import com.tiptech.tipqaservices.dto.CaCodeListRequestDTO;
 import com.tiptech.tipqaservices.dto.CaCodeListResponseDTO;
 import com.tiptech.tipqaservices.dto.CaProcessCodeListRequestDTO;
 import com.tiptech.tipqaservices.dto.CaRequestDTO;
+import com.tiptech.tipqaservices.dto.CaTaskPlanTemplateListRequestDTO;
 import com.tiptech.tipqaservices.dto.ProcessCodeListResponseDTO;
 import com.tiptech.tipqaservices.dto.ReassignCaRequestDTO;
 import com.tiptech.tipqaservices.dto.ReassignCaResponseDTO;
@@ -677,6 +680,14 @@ public class CorrectiveActionService {
         }
         return response;
     }
+    
+    public CaCategoryListResponseDTO getCaCategoryList(BaseRequestDTO request) {
+        CaCategoryListResponseDTO response = new CaCategoryListResponseDTO();
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        List<CaCategory> caCategoryList = caCategoryDAO.getCaCategories(businessUnitList, null, "F");
+        response.setCaCategoryList(caCategoryList);
+        return response;
+    }
 
     public CaTypesResponseDTO getCaTypesToCreate(CaTypesRequestDTO request)throws Exception {
         CaTypesResponseDTO response = new CaTypesResponseDTO();
@@ -855,6 +866,30 @@ public class CorrectiveActionService {
 
                 response.add(temp);
             }
+        }
+
+        return response;
+    }
+    
+    public List<CaTaskPlanTemplateResponseDTO> getTaskPlanTemplateList (CaTaskPlanTemplateListRequestDTO request) throws Exception {
+        List<CaTaskPlanTemplateResponseDTO> response = new ArrayList<>();
+        CaTaskPlanTemplateResponseDTO temp;
+        List<CaTaskPlanTemplateLowerDTO> TaskPlanLower;
+        List<CaTaskPlanTemplateUpperDTO> CaTaskPlanTemplateUpperDTO;
+        //lgh - 1/29/2018: We have no CA Type associated templates, so we need to find templates from the current business unit and any parent business unit.
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+
+        CaTaskPlanTemplateUpperDTO = caTaskPlanDAO.getTaskPlanTemplateUpper(request.getTemplateName(), request.getTemplateDesc(), businessUnitList);
+
+        for(CaTaskPlanTemplateUpperDTO CaTaskPlanTemplateUpperDTO1 : CaTaskPlanTemplateUpperDTO){
+            temp = new CaTaskPlanTemplateResponseDTO();
+
+            TaskPlanLower = caTaskPlanDAO.getTaskPlanTemplateLower(CaTaskPlanTemplateUpperDTO1.getTemplateULSN(), CaTaskPlanTemplateUpperDTO1.getBusinessUnit());
+
+            temp.setTaskPlanTemplateUpper(CaTaskPlanTemplateUpperDTO1);
+            temp.setTaskPlanTemplateLower(TaskPlanLower);
+
+            response.add(temp);
         }
 
         return response;
@@ -1870,7 +1905,7 @@ public class CorrectiveActionService {
     private BaseDTO hasTaskPlans(Correct carecord, CaTypeHist caType) throws Exception{
         BaseDTO response = new BaseDTO();
 //        boolean hasTaskPlan = true;
-        HashSet letterWithTaskPlan = caTaskPlanDAO.getLetterByTaskPlan(carecord.getBusinessUnit(), carecord.getCasn());
+        Set letterWithTaskPlan = caTaskPlanDAO.getLetterByTaskPlan(carecord.getBusinessUnit(), carecord.getCasn());
         List<CalineCaCo> calineCaCo = calineCaCoDAO.getCalineCaCoForCa(carecord.getBusinessUnit(), carecord.getCasn());
         for(int i=0; i<calineCaCo.size(); i++){
             if("T".equals(calineCaCo.get(i).getDetailTaskPlanReq()) && !letterWithTaskPlan.contains(calineCaCo.get(i).getCaLetter())){
