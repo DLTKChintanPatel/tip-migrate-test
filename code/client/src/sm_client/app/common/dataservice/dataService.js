@@ -1,4 +1,4 @@
-// LINT_TAG 3C8594BFF39265B95CD593E4D5A370E0CDF9C32EE4297F1E3C2890E6CF835329
+// LINT_TAG 9C2D4588A13078BB946DEC5367F4FE4323C6A1107AB49CA3BBCF32F81743B2F5
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1827,6 +1827,30 @@ class DataService {
 
     deleteCaTypeProcessCdRelRecord(params) {
         return this.doPut('ca/deleteCaTypeProcessCdRelRecord', params);
+    }
+
+    getCaTypeStdLnRelList(params) {
+        return this.doPut('ca/getCaTypeStdLnRelList', params);
+    }
+
+    updateSaveCaTypeStdLnRelRecord(params) {
+        return this.doPut('ca/updateSaveCaTypeStdLnRelRecord', params);
+    }
+
+    deleteCaTypeStdLnRelRecord(params) {
+        return this.doPut('ca/deleteCaTypeStdLnRelRecord', params);
+    }
+
+    getCaTypeTaskPlanTempRelList(params) {
+        return this.doPut('ca/getCaTypeTaskPlanTempRelList', params);
+    }
+
+    updateSaveCaTypeTaskPlanTempRelRecord(params) {
+        return this.doPut('ca/updateSaveCaTypeTaskPlanTempRelRecord', params);
+    }
+
+    deleteCaTypeTaskPlanTempRelRecord(params) {
+        return this.doPut('ca/deleteCaTypeTaskPlanTempRelRecord', params);
     }
 
     validatePO ( params ) {

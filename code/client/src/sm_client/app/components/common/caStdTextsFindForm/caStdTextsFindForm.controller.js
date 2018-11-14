@@ -1,4 +1,4 @@
-// LINT_TAG 8C635F2E2981F9BB71AEECD187337E16D5BC4F6D192AFAAA7CD258668BF8FEE2
+// LINT_TAG FF5174CA27D458EA0B6D33368EBE1B2CFB798EAFDB50E92ECF36113009E32DC3
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -16,14 +16,11 @@ class CaStdTextsFindFormController{
         this.caStdTextsListGridContainer = 'caStdTextsListGridContainer'
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
-
         controller = this;
-
         this.initialize();
     }
     
     initialize(){
-        findCaStdTexts();
         this.caStdTextAttachmentSettings = {
             "isViewOnly":          true,
             "moduleType":          "NC",
@@ -40,6 +37,14 @@ class CaStdTextsFindFormController{
         this.caStdTextsListGridConfig = this.getCaStdTextsListGridConfig();
         this.caStdTextsListGridData = [];
     }
+    
+    setupAttachBars(settings) {
+        settings.canInsertAttachment = (this.userData.businessUnitObj.attachmentInsert == "T");
+        settings.maxAttachmentSize = this.userData.setupObj.maxAttachmentSize;
+        settings.allowProprietary = (this.userData.consolidatedSecurityGroup.allowProprietaryAttachments == "T");
+        settings.canShowProprietary = (this.userData.businessUnitObj.proprietaryAttachments == "T");
+        settings.businessUnit = this.userData.businessUnit;
+    }
 
     findCaStdTexts(){
         this.caStdTextsListGridData = [];
@@ -54,7 +59,6 @@ class CaStdTextsFindFormController{
                 angular.element('#warningMessCaFindForm').modal('show');
             } else {
                 this.caStdTextsListGridData = data.data.standardTexts;
-                getGridInstance(this.caStdTextsListGridContainer).refresh();
             }
         });
     }
@@ -151,6 +155,7 @@ export function openCaStdTextsFindForm(pageScope, selectMultiple){
     multiSelect = selectMultiple;
     angular.element('#caStdTextsQuery').modal('show');
     parentScope = pageScope;
+    controller.findCaStdTexts();
 }
 
 export default CaStdTextsFindFormController;
