@@ -1,3 +1,4 @@
+// LINT_TAG 1D07C27066B73F0423FFE4D0F3167A18EB1B6F9E030FEE80E8E48FC6562E41B9
 System.config({
   baseURL: "./",
   defaultJSExtensions: true,
@@ -24,7 +25,7 @@ System.config({
 
   map: {
     "AngularPlus/AngularPlus": "github:AngularPlus/AngularPlus@0.9.3",
-    "DevExpress": "github:DevExpress/bower-devextreme@18.1.5",
+    "DevExpress": "github:DevExpress/bower-devextreme@18.2.3",
     "angular": "github:angular/bower-angular@1.6.4",
     "angular-animate": "github:angular/bower-angular-animate@1.6.4",
     "angular-mocks": "npm:angular-mocks@1.6.4",
