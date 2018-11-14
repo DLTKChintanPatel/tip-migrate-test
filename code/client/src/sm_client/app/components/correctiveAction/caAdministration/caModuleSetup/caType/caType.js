@@ -1,4 +1,4 @@
-// LINT_TAG 1E697621C7686AF632F65C2891CFAB564B9A1BD8422957AE8A3CB12F36A85327
+// LINT_TAG 1182C26D945E42E1924867897B540BC92F3F7E02D7EE7E77956F4A2FA8CEAB03
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -24,6 +24,7 @@ import caTypeRelCorrectiveAction from './caTypeRelations/caTypeRelCorrectiveActi
 import caTypeRelDefectLocation from './caTypeRelations/caTypeRelDefectLocation/caTypeRelDefectLocation';
 import caTypeRelFactoryCode from './caTypeRelations/caTypeRelFactoryCode/caTypeRelFactoryCode';
 import caTypeRelProcessCode from './caTypeRelations/caTypeRelProcessCode/caTypeRelProcessCode';
+import caTypeRelStandardText from './caTypeRelations/caTypeRelStandardText/caTypeRelStandardText';
 import messageDialogBox from '../../../../messageDialogBox/messageDialogBox';
 
 let caType = angular.module('app.caType', [
@@ -42,6 +43,7 @@ let caType = angular.module('app.caType', [
         caTypeRelDefectLocation.name,
         caTypeRelFactoryCode.name,
         caTypeRelProcessCode.name,
+        caTypeRelStandardText.name,
         messageDialogBox.name
     ])
     .config(($stateProvider, $urlRouterProvider)=>{
