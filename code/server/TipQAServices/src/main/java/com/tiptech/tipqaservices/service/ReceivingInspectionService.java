@@ -1,4 +1,4 @@
-// LINT_TAG E3B21CA92AB18D74366AFE77877361AB464DBC521118C906B34B352B92EB30C5
+// LINT_TAG A23771680DCB825D7F0999E27218011D8CB9B54CF976C9B048BD21E1EDC3C80E
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -38,6 +38,7 @@ import com.tiptech.tipqaservices.dto.RICriteriaListResponseDTO;
 import com.tiptech.tipqaservices.dto.RICriteriaRequestDTO;
 import com.tiptech.tipqaservices.dto.RIIdentificationRequestDTO;
 import com.tiptech.tipqaservices.dto.RIListResponseDTO;
+import com.tiptech.tipqaservices.dto.RIPreviewCriteriaRequestDTO;
 import com.tiptech.tipqaservices.dto.ReceivingInspectionRequestDTO;
 import com.tiptech.tipqaservices.enums.ValidationType;
 import static com.tiptech.tipqaservices.util.DebugUtility.objToString;
@@ -499,7 +500,7 @@ public class ReceivingInspectionService {
         return res;
     }
 
-    public RICriteriaListResponseDTO getRiCriteriaPreview(RICriteriaRequestDTO req) {
+    public RICriteriaListResponseDTO getRiCriteriaPreview(RIPreviewCriteriaRequestDTO req) {
         RICriteriaListResponseDTO response = new RICriteriaListResponseDTO();
 
         List<String> buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());

@@ -1,4 +1,4 @@
-// LINT_TAG 23B5AA7C8EB7D860CA9E577F947A5503A376076EFBD570BCD42CEB3CA5F7D642
+// LINT_TAG 8F3EAAD8947FDD0B7AD7ADDF3F7BA0EFBF04956581428A12DD30A0724873BAA6
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
@@ -12,6 +12,7 @@ import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RestController;
 import com.tiptech.tipqaservices.dto.RIListResponseDTO;
 import com.tiptech.tipqaservices.dto.RINonTraceableResultsResponseDTO;
+import com.tiptech.tipqaservices.dto.RIPreviewCriteriaRequestDTO;
 import com.tiptech.tipqaservices.dto.RITraceableResultsResponseDTO;
 import com.tiptech.tipqaservices.service.ReceivingInspectionService;
 import org.apache.logging.log4j.LogManager;
@@ -57,7 +58,7 @@ public class ReceivingInspectionController {
     }
     
     @RequestMapping(value = "ri/getRiCriteriaPreview", method = RequestMethod.PUT)
-    public RICriteriaListResponseDTO getRiCriteriaPreview(@RequestBody RICriteriaRequestDTO req) {
+    public RICriteriaListResponseDTO getRiCriteriaPreview(@RequestBody RIPreviewCriteriaRequestDTO req) {
         RICriteriaListResponseDTO response = null;
         try {
             if (true || (req != null && req.validate())) {

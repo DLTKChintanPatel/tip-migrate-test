@@ -1,4 +1,4 @@
-// LINT_TAG FEB162925AC3BF8B064E1B46378CB4A054126F7D8234DBE6F491FA66DE400E4F
+// LINT_TAG 33BB8C715A4F4EB542B6D30B52D42AF70FCC13FEAB1BDC90621B8FB1E509B45C
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.dto.RequestDTO;
@@ -19,6 +19,33 @@ public class RIPreviewCriteriaRequestDTO extends RequestDTO {
     private String lotQty ;
     private String customerNumber ;
     private String warehouse;
+    private String businessUnit;
+    private Long risn;
+    private boolean initialize;
+
+    public String getBusinessUnit() {
+        return businessUnit;
+    }
+
+    public void setBusinessUnit(String businessUnit) {
+        this.businessUnit = businessUnit;
+    }
+
+    public Long getRisn() {
+        return risn;
+    }
+
+    public void setRisn(Long risn) {
+        this.risn = risn;
+    }
+
+    public boolean isInitialize() {
+        return initialize;
+    }
+
+    public void setInitialize(boolean initialize) {
+        this.initialize = initialize;
+    }
 
     public RIPreviewCriteriaRequestDTO() {
     }
