@@ -1,4 +1,4 @@
-// LINT_TAG 198DE192F37F96E59B80BA362BF3F94F1012B42C29BE0C59AD21025676EB65D9
+// LINT_TAG CB9F72B228FC7A034936858A1D97AE4E59ADD847B0DED35FC335B908B6089EEC
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -805,6 +805,9 @@ class ncDispositionController extends NonconformanceController {
             validate = (this.ncPwAdmin.allowEditInvestigation == "1" || this.ncPwAdmin.allowEditInvestigation == "2") ? "O" : "D";
             this.setElementState("ncInvestigation", readOnly, validate, (this.ncType.mustEnterInvestigation == "P") ? "T" : "F", this.ncType.editInvestOnDispTab);
             this.investigationAttachSettings.isViewOnly = readOnly === 'T' || this.getIsStatusViewOnly();
+            if(this.ncLineItem.detailTaskPlanReq == 'F'){
+                this.setElementState("detailTaskPlanReq", "F", "D", "F", "F");
+            }
         } else {
             setTimeout(() => this.enableDisableFields(), 0);
         }

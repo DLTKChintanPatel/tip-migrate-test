@@ -1,4 +1,4 @@
-// LINT_TAG 91E6AE5BAEFEE47F1CCDDEEEF6F8CA5687746C3C2CD9FC2CF1A120859648ED54
+// LINT_TAG DCBA45EE927A40762232946A1F73EA26F339BB3D77963F1C8C657341C298DD5C
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -807,7 +807,7 @@ class NcTaskPlanController extends NonconformanceController {
         let row = this.getSelectedRow();
         if ( row != null ) {
             row.isTaskPlanTextRevised = 'T';
-            row.taskPlanText = this.taskPlanText;
+            row.taskPlanText = angular.copy(this.taskPlanText);
         }
     }
 
@@ -816,7 +816,7 @@ class NcTaskPlanController extends NonconformanceController {
         let row = this.getSelectedRow();
         if ( row != null ) {
             row.isResultTextRevised = 'T';
-            row.resultsText = this.resultsText;
+            row.resultsText = angular.copy(this.resultsText);
         }
     }
 
