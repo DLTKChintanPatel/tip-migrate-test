@@ -1,4 +1,4 @@
-// LINT_TAG F1A7587B970612436BA8B54EE542D70F086DB9220B6AC547AC76A029E9B2C8BA
+// LINT_TAG 4F36FC9E696463E29DCA438D9D7714769CF229E016167F6309F4FE0FC728DF9
 'use strict';
 
 class BusinessUnitListService {
@@ -10,7 +10,8 @@ class BusinessUnitListService {
         let columns = [{
                 alignment: 'center',
                 dataField: 'businessUnit',
-                caption: lang.BUSINESS_UNIT
+                caption: lang.BUSINESS_UNIT,
+                allowReordering: false
             },
             {
                 alignment: 'center',

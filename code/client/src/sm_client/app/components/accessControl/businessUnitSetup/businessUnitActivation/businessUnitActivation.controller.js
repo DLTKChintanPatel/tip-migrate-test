@@ -1,4 +1,4 @@
-// LINT_TAG 567CD29C729C26FC47913B049DA855EABDE80D0EEFA01B5B721017CC245B293B
+// LINT_TAG 7558704075A6EF3B2BDEC8368BDD5C3032D0612634EC08505599AE2381CE271C
 'use strict';
 import $log from 'hlog';
 import BusinessUnitSetupController from '../businessUnitSetup.controller';
@@ -58,7 +58,25 @@ class BusinessUnitActivationController extends BusinessUnitSetupController {
     }
     
     loadInit(){
-        this.agencyCodeList = [ "D","lB","LD","LH","UN","0","1","2","3","4","5","6","7","8","9"];
+        // this.agencyCodeList = [ "D","LB","LD","LH","UN","0","1","2","3","4","5","6","7","8","9"];
+        this.agencyCodeList = {
+            '':"",
+            "D":"D (Code Cage)",
+            "LB": "LB (ANSI TI.220)",
+            "LD": "LD (DoDAAC)",
+            "LH": "LH (EHIBCC)",
+            "UN": "UN (DUNS)",
+            "0": "0 (EAN.UCC)",
+            "1": "1 (EAN.UCC)",
+            "2": "2 (EAN.UCC)",
+            "3": "3 (EAN.UCC)",
+            "4": "4 (EAN.UCC)",
+            "5": "5 (EAN.UCC)",
+            "6": "6 (EAN.UCC)",
+            "7": "7 (EAN.UCC)",
+            "8": "8 (EAN.UCC)",
+            "9": "9 (EAN.UCC)"
+        };
 
         if(this.domain.currentBuRecord){
             if(this.domain.currentBuRecord.buIsMasterBu && this.domain.currentBuRecord.buIsMasterBu == "T"){
