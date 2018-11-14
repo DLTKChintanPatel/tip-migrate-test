@@ -1,8 +1,12 @@
-// LINT_TAG DDA0932C4D2ED73949911721303ADDEADBF1A3D54A00D13E8B55EE40B3DF559E
+// LINT_TAG 5B437C7BBD1D666EEB0F595AC0CAA9280385E25EA619BB4FF5CD91B109494C12
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.math.BigDecimal;
 import java.util.Date;
 
@@ -18,6 +22,8 @@ public class AmType  extends DomainBase {
      private String typeDesc;
      private Long typeOrder;
      private String typeAdmin;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date revDate;
      private String whoModified;
      private String freqType;

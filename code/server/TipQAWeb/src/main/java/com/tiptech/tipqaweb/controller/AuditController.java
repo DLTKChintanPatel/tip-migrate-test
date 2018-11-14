@@ -1,4 +1,4 @@
-// LINT_TAG 1190CE1B1ECB1C61443623939823C232F12E8CA9CE40A2FE8C8F927110B0A72C
+// LINT_TAG 1DEBA698B0D340BA631FCACA83E85C56B0A691248C278FE667CDDBE8D4054E1E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,7 +9,10 @@ package com.tiptech.tipqaweb.controller;
 import com.tiptech.tipqadatamodel.domain.AmPwadmin;
 import com.tiptech.tipqadatamodel.domain.AmType;
 import com.tiptech.tipqadatamodel.dto.AmCommonCriteriaHistRequestDTO;
+import com.tiptech.tipqadatamodel.dto.AmSpecificCriteriaHistRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AmToCaRelReportDTO;
+import com.tiptech.tipqadatamodel.dto.AmTypeFindFormRequestDTO;
+import com.tiptech.tipqadatamodel.dto.AmTypeFindFormResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AmTypeToCommCritAuditListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AmTypeToCommCritAuditListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AmTypeToCommCritListRequestDTO;
@@ -17,6 +20,7 @@ import com.tiptech.tipqadatamodel.dto.AmTypeToCommCritListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AuditCommonCriteriaUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AuditCommonCriteriaUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AuditCompletionReportDTO;
+import com.tiptech.tipqadatamodel.dto.AuditCriteriaDropDownInfoResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AuditScheduleCalendarReportRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AuditScheduleReportRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AuditSchedulingQueryRequestDTO;
@@ -30,6 +34,7 @@ import com.tiptech.tipqadatamodel.dto.GetAmProccessCodeListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetAmProccessCodeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GetAmSpecificCriteriaListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetAmSpecificCriteriaListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.GetAuditSpecificCriteriaListResponseDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.AmAuditToCommSaveOrDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.AmAuditToPartGroupSaveOrDeleteRequestDTO;
@@ -547,6 +552,39 @@ public class AuditController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new GetAuditCommonCriteriaListResponseDTO();
+            response.setMessage("Service failed due to unexpected exception : \n"+ e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            
+        }   
+        return response;
+    }
+    
+    @RequestMapping(value = "/audit/getAmSpecificCriteriaHist", method = RequestMethod.PUT)
+    public @ResponseBody GetAuditSpecificCriteriaListResponseDTO getAmSpecificCriteriaHist(@RequestBody AmSpecificCriteriaHistRequestDTO request) {
+        GetAuditSpecificCriteriaListResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = auditService.getAmSpecificCriteriaHist(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new GetAuditSpecificCriteriaListResponseDTO();
+            response.setMessage("Service failed due to unexpected exception : \n"+ e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            
+        }   
+        return response;
+    }
+    
+    @RequestMapping(value = "/audit/getAmCriteriaDropDownInfo", method = RequestMethod.PUT)
+    public @ResponseBody AuditCriteriaDropDownInfoResponseDTO getAmCriteriaDropDownInfo() {
+        AuditCriteriaDropDownInfoResponseDTO response = null;
+        try {
+            response = auditService.getAmCriteriaDropDownInfo();
+            
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new AuditCriteriaDropDownInfoResponseDTO();
             response.setMessage("Service failed due to unexpected exception : \n"+ e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
             
@@ -1213,6 +1251,23 @@ public class AuditController {
             //response.setMessage("Service failed due to unexpected exception.");
 
         }
+        return response;
+    }
+    
+    @RequestMapping(value = "/audit/amTypeFindForm", method = RequestMethod.PUT)
+    public @ResponseBody AmTypeFindFormResponseDTO amTypeFindForm(@RequestBody AmTypeFindFormRequestDTO request) {
+        AmTypeFindFormResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = auditService.amTypeFindForm(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new AmTypeFindFormResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            return response;
+        }   
         return response;
     }
 }

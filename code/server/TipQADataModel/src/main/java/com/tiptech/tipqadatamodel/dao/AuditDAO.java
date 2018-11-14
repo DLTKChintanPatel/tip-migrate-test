@@ -1,4 +1,4 @@
-// LINT_TAG B2868E6B492DB19E5E6559D5C06C1945238EE4C6681B3531C3EA23EFA0C2D0D5
+// LINT_TAG E54EED7AD7BE156B9415EC3CCD8FE3372E7E3EA2011E8001FCBD471498CF54AD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -226,6 +226,34 @@ public class AuditDAO extends BaseDAO{
         cr.add(Restrictions.disjunction()
                 .add(Restrictions.eq("VLowRating", supplierStatus))
                 .add(Restrictions.eq("VHiRating", supplierStatus))); 
+        cr.add(Restrictions.eq("RStatus", "A"));
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+        List<AmType> amTypeRecord = cr.list();
+        return amTypeRecord; 
+    }
+    
+    public List<AmType> getAmType(String auditTypeCode, String typeDesc, List<String> businessUnits){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(AmType.class);
+        
+        if(!StringHelper.isNullorEmpty(auditTypeCode)){
+            if(auditTypeCode.contains("%")){
+                cr.add(Restrictions.like("auditTypeCode", auditTypeCode));
+            }
+            else{
+                cr.add(Restrictions.eq("auditTypeCode", auditTypeCode));
+            }
+        }
+        
+        if(!StringHelper.isNullorEmpty(typeDesc)){
+            if(typeDesc.contains("%")){
+                cr.add(Restrictions.like("typeDesc", typeDesc));
+            }
+            else{
+                cr.add(Restrictions.eq("typeDesc", typeDesc));
+            }
+        }       
+        
         cr.add(Restrictions.eq("RStatus", "A"));
         cr.add(Restrictions.in("businessUnit", businessUnits));
         List<AmType> amTypeRecord = cr.list();
@@ -2707,6 +2735,15 @@ public class AuditDAO extends BaseDAO{
         cr.add(Restrictions.in("businessUnit", buList));
         cr.add(Restrictions.eq("critSn", critSn));
         List<AmCommCrit> critList = cr.list();
+        return critList;
+    }
+    
+    public List<AmCriteria> getAmSpecificCriteriaHist(Long critSn, List<String> buList) {   
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(AmCriteria.class);
+        cr.add(Restrictions.in("businessUnit", buList));
+        cr.add(Restrictions.eq("critSn", critSn));
+        List<AmCriteria> critList = cr.list();
         return critList;
     }
     
