@@ -1,4 +1,4 @@
-// LINT_TAG 603E04285189B0438C154CEEEBBECE1917A5579D70ACDAFAF67BE14907E3E315
+// LINT_TAG 9CD52B989B862B6872A8E7A3CD3DF89C1CA8134D9B7FEB44F12E29A0590DCE38
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -31,6 +31,7 @@ class CaTaskPlanTemplateFindFormController{
     }
 
     findCaTaskPlanTemplate(){
+        document.getElementById('findCaTaskPlanTemplateQueryResultTab').click();
         if(this.findForm.caTaskPlanTemplate) {
             this.dataService.addMRUEntry("caTaskPlanTemplateMRU", this.findForm.caTaskPlanTemplate);
         }
@@ -51,10 +52,10 @@ class CaTaskPlanTemplateFindFormController{
             else{
                 this.caTaskPlanTemplateListGridData = [];
                 for(let template of data.data.taskPlanTemplates) {
-                    let entry = template.CaTaskPlanTemplateUpper;
-                    entry.templateLower = template.CaTaskPlanTemplateLower;
+                    let entry = template.taskPlanTemplateUpper;
+                    entry.templateLower = template.taskPlanTemplateLower;
+                    this.caTaskPlanTemplateListGridData.push(entry);
                 }
-                document.getElementById('findCaTaskPlanTemplateQueryResultTab').click();
             }
         });
     }
@@ -72,16 +73,16 @@ class CaTaskPlanTemplateFindFormController{
         gridConfig['onContentReady'] = (e) => {   
             $log.info('onContentReady');
             superOnContentReady(e);
-            if ( multiSelect ) {
-                getGridInstance( this.caTaskPlanTemplateUpperListGridContainer ).option( 'selection.mode', 'multiple' );
-            } else {
-                getGridInstance( this.caTaskPlanTemplateUpperListGridContainer ).option( 'selection.mode', 'single' );
-            }
-            var dataGrid = getGridInstance(this.caTaskPlanTemplateUpperListGridContainer);
-            var keys = dataGrid.getSelectedRowKeys();
-            if (keys.length == 0) {
-                e.component.selectRowsByIndexes(0);
-            }     
+            // if ( multiSelect ) {
+            //     getGridInstance( this.caTaskPlanTemplateUpperListGridContainer ).option( 'selection.mode', 'multiple' );
+            // } else {
+            //     getGridInstance( this.caTaskPlanTemplateUpperListGridContainer ).option( 'selection.mode', 'single' );
+            // }
+            // var dataGrid = getGridInstance(this.caTaskPlanTemplateUpperListGridContainer);
+            // var keys = dataGrid.getSelectedRowKeys();
+            // if (keys.length == 0) {
+            //     e.component.selectRowsByIndexes(0);
+            // }     
         };
         gridConfig['onSelectionChanged'] = (e) => {
             $log.info( 'onSelectionChanged', e );
@@ -108,16 +109,16 @@ class CaTaskPlanTemplateFindFormController{
         gridConfig['onContentReady'] = (e) => {   
             $log.info('onContentReady');
             superOnContentReady(e);
-            if ( multiSelect ) {
-                getGridInstance( this.caTaskPlanTemplateLowerListGridContainer ).option( 'selection.mode', 'multiple' );
-            } else {
-                getGridInstance( this.caTaskPlanTemplateLowerListGridContainer ).option( 'selection.mode', 'single' );
-            }
-            var dataGrid = getGridInstance(this.caTaskPlanTemplateLowerListGridContainer);
-            var keys = dataGrid.getSelectedRowKeys();
-            if (keys.length == 0) {
-                e.component.selectRowsByIndexes(0);
-            }     
+            // if ( multiSelect ) {
+            //     getGridInstance( this.caTaskPlanTemplateLowerListGridContainer ).option( 'selection.mode', 'multiple' );
+            // } else {
+            //     getGridInstance( this.caTaskPlanTemplateLowerListGridContainer ).option( 'selection.mode', 'single' );
+            // }
+            // var dataGrid = getGridInstance(this.caTaskPlanTemplateLowerListGridContainer);
+            // var keys = dataGrid.getSelectedRowKeys();
+            // if (keys.length == 0) {
+            //     e.component.selectRowsByIndexes(0);
+            // }     
         };
         return gridConfig; 
     }
