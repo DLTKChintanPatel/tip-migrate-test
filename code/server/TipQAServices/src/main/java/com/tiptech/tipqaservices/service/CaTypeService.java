@@ -1,4 +1,4 @@
-// LINT_TAG CAD347ADF3053A453D27B28A1EABC04E35AAA915A7578D8E104ADB85E8B6448
+// LINT_TAG 127B158300990B64CC67823B4DF14ED8FD768937A626E0A01152664948EAC269
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -514,7 +514,7 @@ public class CaTypeService {
         List<String> businessUnits = new ArrayList<>();
         businessUnits.add(request.getCaTypeStdLnRelRecord().getBusinessUnit());
         CaTypeStdLnRel newCaTypeStdLnRelRecord = new CaTypeStdLnRel();
-        String[] excluded = {"businessUnit", "standMessMtsn", "attachmentGrp", "attachmentGrpTemplate"};
+        String[] excluded = {"standMessMtsn", "attachmentGrp", "attachmentGrpTemplate"};
         BeanUtils.copyProperties(request.getCaTypeStdLnRelRecord(), newCaTypeStdLnRelRecord, excluded);
         if(request.isIsNew()) {
             newCaTypeStdLnRelRecord.setCaTypeStdLnRelPk(0);
@@ -541,7 +541,7 @@ public class CaTypeService {
         businessUnits.add(request.getBusinessUnit());
         CaTypeStdLnRelDTO dto = caTypeDAO.getCaTypeStdLnRel(request.getCaType(), request.getMessagenum(), businessUnits);
         if (!isNull(dto)) {
-            caTypeDAO.deleteCaTypeDefectLocRelRecord(dto.getCaType(), dto.getMessagenum(), dto.getBusinessUnit());
+            caTypeDAO.deleteCaTypeStdLnRelRecord(dto.getCaType(), dto.getMessagenum(), dto.getBusinessUnit());
         } else {
             response.setMessage("CA_TYPE_STD_LN_REL_NOT_FOUND");
         }

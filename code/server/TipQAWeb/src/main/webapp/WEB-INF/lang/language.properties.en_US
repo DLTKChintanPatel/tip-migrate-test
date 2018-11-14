@@ -6121,4 +6121,5 @@ USE_AM_SPECIFIC_HISTORY = This Specific Criteria Code type already exists in the
 ENTER_VALID_AUDIT_TYPE = Please Enter a Valid Audit Type
 ENTER_VALID_LOCATION_CODE = Please Enter Valid Location Code
 ENTER_VALID_SUPPLIER = Please Enter Valid Supplier
+ENTER_VALID_STANDARD_TEXT = Enter Valid Standard Text
 FIND_PART_FAMILY = Find Part Family
