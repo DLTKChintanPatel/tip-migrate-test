@@ -1,4 +1,4 @@
-// LINT_TAG 77E700A81BAE262AD403E8A65BF7D6B2DAE9B7BAC6436F499E7121D7DD2D20EB
+// LINT_TAG F3D0A33FB60CDD7191E00BAA70294649DF6CFEF4A83634295C7A6EAD2795AAA2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -81,6 +81,16 @@ public class GVendorDAO {
         Criteria cr = session.createCriteria(GVendor.class);
         cr.add(Restrictions.eq("VNumber", supplier));
         cr.add(Restrictions.eq("businessUnit", businessUnit));
+//        cr.add(Restrictions.eq("RStatus", "A"));
+        GVendor vendor = (GVendor) cr.uniqueResult();
+        return vendor;
+    }
+    
+    public GVendor getGVendor(String supplier, List<String> businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GVendor.class);
+        cr.add(Restrictions.eq("VNumber", supplier));
+        cr.add(Restrictions.in("businessUnit", businessUnit));
 //        cr.add(Restrictions.eq("RStatus", "A"));
         GVendor vendor = (GVendor) cr.uniqueResult();
         return vendor;

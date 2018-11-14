@@ -1,4 +1,4 @@
-// LINT_TAG 63C1579123EC8EDB573D8F1934B642A79223BA998CF2356F850F74DF165B7063
+// LINT_TAG EBC47B136412EE38E98D1C2A239F58F134BDA61DC121B527A0A865265BB6F2D2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -17,7 +17,7 @@ import com.tiptech.tipqadatamodel.domain.SaveCodeMaintenanceSubscriptionIdentReq
 import com.tiptech.tipqadatamodel.domain.SaveCodeMaintenanceSubscriptionIdentResponseDTO;
 import com.tiptech.tipqadatamodel.domain.SaveCodeMaintenanceWorkShiftRequestDTO;
 import com.tiptech.tipqadatamodel.domain.SaveCodeMaintenanceWorkShiftResponseDTO;
-import com.tiptech.tipqadatamodel.dto.AssetStatusRequestDTO;
+//import com.tiptech.tipqadatamodel.dto.AssetStatusRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CauseCodeListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ClauseCodeListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ClauseCodeListResponseDTO;
@@ -111,7 +111,7 @@ import com.tiptech.tipqadatamodel.dto.WorkOrderTypeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderTypeUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderTypeUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
-import com.tiptech.tipqaservices.dto.AssetStatusResponseDTO;
+//import com.tiptech.tipqaservices.dto.AssetStatusResponseDTO;
 import com.tiptech.tipqaservices.dto.BinLocationListRequestDTO;
 import com.tiptech.tipqaservices.dto.BinLocationListResponseDTO;
 import com.tiptech.tipqaservices.dto.BinLocationUpdateRequestDTO;
@@ -1176,34 +1176,34 @@ public class CommonCodeMaintController {
         return response;
     }
     
-    @RequestMapping(value = "/cm/assetStatusQueryScreen", method = RequestMethod.PUT)
-    public AssetStatusResponseDTO getAssetStatusQueryScreen(@RequestBody AssetStatusRequestDTO req) {        
-        AssetStatusResponseDTO response=null;        
-        try {
-            if (req != null && req.validate()) {
-                response = commonCodeMaintService.getAssetStatusQueryScreen(req);
-            }
-        } catch (Exception e) {
-            logger.error("Exception Occured : " + e.getMessage(), e);
-            response = new AssetStatusResponseDTO();
-            response.setMessage(e.getMessage());
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-        }
-        return response;
-    }
-    
-    
-    @RequestMapping(value = "/cm/saveOrUpdateAssetStatusQueryScreen", method = RequestMethod.PUT)
-    public AssetStatusResponseDTO saveOrUpdateAssetStatusQueryScreen(@RequestBody AssetStatusRequestDTO request) {
-        AssetStatusResponseDTO response = null;
-        try {
-            response = commonCodeMaintService.saveOrUpdateAssetStatusQueryScreen(request);
-        } catch (Exception e) {
-            logger.error(e.getMessage(), e);
-            response = new AssetStatusResponseDTO();
-            response.setMessage(e.getMessage());
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-        }
-        return response;
-    }
+//    @RequestMapping(value = "/cm/assetStatusQueryScreen", method = RequestMethod.PUT)
+//    public AssetStatusResponseDTO getAssetStatusQueryScreen(@RequestBody AssetStatusRequestDTO req) {        
+//        AssetStatusResponseDTO response=null;        
+//        try {
+//            if (req != null && req.validate()) {
+//                response = commonCodeMaintService.getAssetStatusQueryScreen(req);
+//            }
+//        } catch (Exception e) {
+//            logger.error("Exception Occured : " + e.getMessage(), e);
+//            response = new AssetStatusResponseDTO();
+//            response.setMessage(e.getMessage());
+//            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+//        }
+//        return response;
+//    }
+//    
+//    
+//    @RequestMapping(value = "/cm/saveOrUpdateAssetStatusQueryScreen", method = RequestMethod.PUT)
+//    public AssetStatusResponseDTO saveOrUpdateAssetStatusQueryScreen(@RequestBody AssetStatusRequestDTO request) {
+//        AssetStatusResponseDTO response = null;
+//        try {
+//            response = commonCodeMaintService.saveOrUpdateAssetStatusQueryScreen(request);
+//        } catch (Exception e) {
+//            logger.error(e.getMessage(), e);
+//            response = new AssetStatusResponseDTO();
+//            response.setMessage(e.getMessage());
+//            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+//        }
+//        return response;
+//    }
 }
