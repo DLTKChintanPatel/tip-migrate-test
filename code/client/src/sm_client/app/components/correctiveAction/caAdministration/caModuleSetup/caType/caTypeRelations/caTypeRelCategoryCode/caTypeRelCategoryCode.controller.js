@@ -1,4 +1,4 @@
-// LINT_TAG 8B3573B5DBA911F59480402AC65D264018BDE4904AD08E4E83F3A8556B6576E3
+// LINT_TAG A0FC801CF6BF81B00C2DD3FB5DE261E8FFD5B53574D7EC83A59E8BBE1A89AE79
 'use strict';
 import $log from 'hlog';
 import CaTypeController from '../../caType.controller';
@@ -200,7 +200,7 @@ class CaTypeRelCategoryCodeController extends CaTypeController {
                             caTypeCategoryCdRelRecord: {
                                 caType: self.domain.currentSelectedRecord.type,
                                 caCategory: element.caCategory,
-                                origBusinessUnit: self.userData.businessUnit,
+                                origBusinessUnit: element.businessUnit,
                                 businessUnit: self.userData.businessUnit
                             },
                             isNew: true
@@ -223,6 +223,7 @@ class CaTypeRelCategoryCodeController extends CaTypeController {
     caCategoryFindFormGridClickOK(selectedRow) {
         if(selectedRow && selectedRow.caCategory) {
             this.selectedRelation.caCategory = selectedRow.caCategory;
+            this.selectedRelation.origBusinessUnit= selectedRow.businessUnit;
             this.selectedRelation.categoryDesc = selectedRow.caCategoryDesc;
             this.domain.relationDataEdited = true;
         }
