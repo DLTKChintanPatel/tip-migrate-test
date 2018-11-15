@@ -1,4 +1,4 @@
-// LINT_TAG 6D70BA4A78A6D1B7451AC1DC60DCE16ACFFC4DF6FAF89C3CD026D5E3FC1D85FA
+// LINT_TAG 910AE1FBA6212E426853BDD2A55D5076B4202AB49AE8599F6F55A13AE65BFD1F
 'use strict';
 import $log from 'hlog';
 import RiParametersController from '../riParameters.controller';
@@ -35,17 +35,6 @@ class ActivationController extends RiParametersController {
             'allowLblPrintingStarted',
         ];
     }
-
-    isFieldDisabled() {
-        // TODO:
-        return false;
-    }
-
-    isFieldReadOnly() {
-        // TODO:
-        return false;
-    }
-
 }
 
 export default ActivationController;

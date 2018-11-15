@@ -1,4 +1,4 @@
-// LINT_TAG F43F82A695888C56316E901D86E7F5C2FFDF7AB4D431E13F8B251089D3C5C032
+// LINT_TAG C70D8103690D334D449D16CC9988898D9A77FAB37552DCA276FBCE7F7072F64D
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../components.controller';
@@ -123,6 +123,16 @@ class RiParametersController extends ComponentController {
             $('#' + this.domain.focusId).focus();
             this.domain.focusId = "";
         }
+    }
+
+    isFieldDisabled() {
+        // TODO:
+        return false;
+    }
+
+    isFieldReadOnly() {
+        // TODO:
+        return false;
     }
 
 }
