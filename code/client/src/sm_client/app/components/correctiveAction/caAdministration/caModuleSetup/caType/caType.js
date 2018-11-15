@@ -1,4 +1,4 @@
-// LINT_TAG D0DF21F40B475F617060990AA9D997138387068B3D4763B570572B8D883E7034
+// LINT_TAG ECF90E899743FEFA4E2E4D2BA943AF401012B49504F4D8D1B598A7D0A92BA3E0
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -28,6 +28,7 @@ import caTypeRelProcessCode from './caTypeRelations/caTypeRelProcessCode/caTypeR
 import caTypeRelStandardText from './caTypeRelations/caTypeRelStandardText/caTypeRelStandardText';
 import caTypeRelTaskPlanTemplate from './caTypeRelations/caTypeRelTaskPlanTemplate/caTypeRelTaskPlanTemplate';
 import caTypeRelCategoryCode from './caTypeRelations/caTypeRelCategoryCode/caTypeRelCategoryCode';
+import caTypeComments from './caTypeComments/caTypeComments';
 import messageDialogBox from '../../../../messageDialogBox/messageDialogBox';
 
 let caType = angular.module('app.caType', [
@@ -50,6 +51,7 @@ let caType = angular.module('app.caType', [
         caTypeRelStandardText.name,
         caTypeRelTaskPlanTemplate.name,
         caTypeRelCategoryCode.name,
+        caTypeComments.name,
         messageDialogBox.name
     ])
     .config(($stateProvider, $urlRouterProvider)=>{
