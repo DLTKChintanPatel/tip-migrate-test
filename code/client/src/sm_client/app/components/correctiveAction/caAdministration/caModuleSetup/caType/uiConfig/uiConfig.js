@@ -1,4 +1,4 @@
-// LINT_TAG 6F68DB1A11B211FEDE017221848FFCD0198D6265ACBDE593B174D6E8CAFF8675
+// LINT_TAG 8EB1C7F73D61476497051196190D8FFEC05BA468D92EAC22EDB36E677869846C
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -10,10 +10,10 @@ import uiConfigCaCauseCorrectiveAction from './uiConfigCaCauseCorrectiveAction/u
 import uiConfigCaFollowup from './uiConfigCaFollowup/uiConfigCaFollowup';
 import uiConfigCaClosure from './uiConfigCaClosure/uiConfigCaClosure';
 
-import template from './uUiConfig.html!text';
+import template from './uiConfig.html!text';
 import controller from '../caTypeState.controller';
 
-let ncTypeSetupUiConfigComponent = function(){
+let caTypeUiConfigComponent = function(){
     return {
 		template,
 		controller,
@@ -24,7 +24,7 @@ let ncTypeSetupUiConfigComponent = function(){
 	};
 }
 
-let nctypesetupuiconfig = angular.module( 'nctypesetupuiconfig', [
+let catypeuiconfig = angular.module( 'catypeuiconfig', [
     'ui.router',
     'ui.bootstrap',
     uiConfigCaIdentification.name,
@@ -43,5 +43,5 @@ let nctypesetupuiconfig = angular.module( 'nctypesetupuiconfig', [
                 "template": '<catypeuiconfig></catypeuiconfig>'
             } );
     } )
-    .directive( 'nctypesetupuiconfig', ncTypeSetupUiConfigComponent )
-export default nctypesetupuiconfig;
+    .directive( 'catypeuiconfig', caTypeUiConfigComponent )
+export default catypeuiconfig;

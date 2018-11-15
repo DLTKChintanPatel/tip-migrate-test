@@ -1,4 +1,4 @@
-// LINT_TAG A8FF389C865C8B3AF33429BF59D4A9DC62629D98E147B566932C2C1678C64977
+// LINT_TAG 72461FD3E31E4918FD529D1C0ABAAD2177518478713836C2D7049773D0168EDA
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -6,7 +6,7 @@ import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress';
-import Grid from '../../grid/grid';
+import Grid from '../../../../../../grid/grid';
 import caClosureService from '../../../../../caClosure/caClosure.svc';
 import ReassigneeFindForm from '../../../../../../common/reassigneeFindForm/reassigneeFindForm';
 import ZoomMemoForm from '../../../../../../common/zoomMemoForm/zoomMemoForm';
@@ -24,19 +24,19 @@ let caTypeUiConfigCaClosureComponent = function(){
 		bindToController: true
 	};
 };
-let caClosure = angular.module('caTypeUiSetupCaClosure', [
+let caClosure = angular.module('caTypeUiConfigCaClosure', [
 	'ui.router','dx','ngSanitize','app.common', 'grid','reassigneefindform', 'zoommemoform', 'infodrilldownform'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
 
         $stateProvider
-            .state('app.caType.catypeuisetup.caclosure', {
+            .state('app.catype.catypeuiconfig.caclosure', {
                 url: '/caclosure',
                 template: '<caclosure></caclosure>'
             });
     })
-.directive('catypeuisetupcaclosure', caTypeUiConfigCaClosureComponent)
+.directive('catypeuiconfigcaclosure', caTypeUiConfigCaClosureComponent)
 .factory('caClosureService', caClosureService.factory);
 
 export default caClosure;

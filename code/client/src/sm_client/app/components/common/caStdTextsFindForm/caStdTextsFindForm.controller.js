@@ -1,4 +1,4 @@
-// LINT_TAG FF5174CA27D458EA0B6D33368EBE1B2CFB798EAFDB50E92ECF36113009E32DC3
+// LINT_TAG 42945CA30203F07CB32A1D47D59AB1B2267A64E914B8B77AA39C84BCA026396
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -17,6 +17,7 @@ class CaStdTextsFindFormController{
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
         controller = this;
+        this.currentStdTextCode = null;
         this.initialize();
     }
     
@@ -39,7 +40,6 @@ class CaStdTextsFindFormController{
     }
     
     setupAttachBars(settings) {
-        settings.canInsertAttachment = (this.userData.businessUnitObj.attachmentInsert == "T");
         settings.maxAttachmentSize = this.userData.setupObj.maxAttachmentSize;
         settings.allowProprietary = (this.userData.consolidatedSecurityGroup.allowProprietaryAttachments == "T");
         settings.canShowProprietary = (this.userData.businessUnitObj.proprietaryAttachments == "T");
@@ -91,6 +91,7 @@ class CaStdTextsFindFormController{
             $log.info( 'onSelectionChanged', e );
             if(e.selectedRowsData.length === 1) {
                 let rowData = e.selectedRowsData[0];
+                this.currentStdTextCode = rowData.messagenum;
                 let memoRequestDto = {
                     "moduleType": "NC",
                     "rStatus": "A",
@@ -108,6 +109,7 @@ class CaStdTextsFindFormController{
                 this.caStdTextAttachmentSettings.attachmentGrp = rowData.attachmentGrp;
                 this.setupAttachBars(this.caStdTextAttachmentSettings);
             } else {
+                this.currentStdTextCode = null;
                 $("#caStdText").html("");
                 this.caStdTextAttachmentSettings.attachmentGrp = 0;
                 this.setupAttachBars(this.caStdTextAttachmentSettings);

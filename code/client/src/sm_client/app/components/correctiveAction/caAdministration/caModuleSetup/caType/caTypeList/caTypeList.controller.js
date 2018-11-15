@@ -1,4 +1,4 @@
-// LINT_TAG C4881149B7DED09DFF7F48770738D83DA008C28BA85020A861EAAAA84AFA3B8D
+// LINT_TAG 3487BB20E498F0A55518A7AEB2DE893EAA34A7BE9A62A925AAC04003D25FC7A3
 'use strict';
 import $log from 'hlog';
 import CaTypeController from '../caType.controller'
@@ -32,7 +32,7 @@ class CaTypeListController extends CaTypeController {
             getGridInstance(this.caTypeListGridContainer).refresh();
         });
 
-        this.createMapSource();
+        this.domain.createMapSource();
         this.loadData();
     }
 
@@ -49,7 +49,7 @@ class CaTypeListController extends CaTypeController {
                 } else {
                     if(data.caTypeList) {
                         let dateModifiedData = data.caTypeList.map(row => {
-                            this.convertDataForUi(row);
+                            this.domain.convertDataForUi(row);
                             
                             return row;
                         });
@@ -159,7 +159,7 @@ class CaTypeListController extends CaTypeController {
             dataGrid.clearSelection();
             this.domain.currentSelectedRecord = {};
         }
-        this.createMapSource();
+        this.domain.createMapSource();
     }
 }
 
