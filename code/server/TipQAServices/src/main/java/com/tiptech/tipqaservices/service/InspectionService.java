@@ -1,4 +1,4 @@
-// LINT_TAG 2A8C2593601A1C070BBD239DCB826DD19BCDC33CE8E41EFCE05C3528A35AE2FB
+// LINT_TAG 26EFF5F41FB4E90CF0C7670D0A23C48675130135D32603A21106846E767C1DCE
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -3807,6 +3807,12 @@ public class InspectionService {
     public SaveIpCommonCriteriaRequestDTO saveIpCommonCriteriaForMaintenanceScreen(SaveIpCommonCriteriaRequestDTO request) throws Exception {
         List<String> businessUnitList =  businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         IpCommCritWithText requestData = request.getCritRecord();
+        if(requestData.getInstMtsn() == null){
+            requestData.setInstMtsn(0L);
+        }
+        if(requestData.getReviewCommentsMtsn() == null){
+            requestData.setReviewCommentsMtsn(0L);
+        }
         IpCommCrit ipCommonCriteria = null;
         long ipCommCritPk = 0;
         if(request.isIsUpdating()){
