@@ -1,4 +1,4 @@
-// LINT_TAG 3DFCB53A4F92C49F73977899EF79D7E6A977D2B832BBE7E9B03B34AAEE40510A
+// LINT_TAG 1B8BDAAD147DE536EE4408B7CEB20CCDAC5FE4303661674F3B731AFA4CEAA1F2
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -7,7 +7,7 @@ import activationComponent from './activation.component';
 import activationService from './activation.svc';
 
 let RiParamsActivation = angular.module('riParametersActivation', [
-	'ui.router','dx','ngSanitize','app.common', 'grid'
+	'ui.router','dx','ngSanitize','app.common'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

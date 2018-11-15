@@ -50,9 +50,15 @@
             </a>
         </li>
         <li id="activationTab" role="presentation" ui-sref-active="active" style="max-width:7em">
-            <a id="tab_1" ng-attr-title="{{vm.vari[0].ACTIVATION}}" class="inner_tab wrap-lablel" ui-sref="app.riparameters.activation"
+            <a id="tab_2" ng-attr-title="{{vm.vari[0].ACTIVATION}}" class="inner_tab wrap-lablel" ui-sref="app.riparameters.activation"
                 aria-controls="tab_disposition" role="tab">
                 {{vm.vari[0].ACTIVATION}}
+            </a>
+        </li>
+        <li id="integrationTab" role="presentation" ui-sref-active="active" style="max-width:8em">
+            <a id="tab_3" ng-attr-title="{{vm.vari[0].INTEGRATION}}" class="inner_tab wrap-lablel" ui-sref="app.riparameters.integration"
+                aria-controls="tab_disposition" role="tab">
+                {{vm.vari[0].INTEGRATION}}
             </a>
         </li>
     </ul>
