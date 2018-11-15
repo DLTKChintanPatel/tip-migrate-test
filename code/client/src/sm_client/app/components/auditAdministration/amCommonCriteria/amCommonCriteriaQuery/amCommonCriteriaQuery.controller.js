@@ -1,4 +1,4 @@
-// LINT_TAG 3E2D7FE833030B30B3BFD9EE779E3C38FABE32964B7E97E305C112DA2F0FC7A6
+// LINT_TAG F766558D9E8CFB6CF946206C446D857A2FE1CA8B0BBD14268DA92384A502FF9
 'use strict';
 import $log from 'hlog';
 import AmCommonCriteriaController from '../amCommonCriteria.controller';
@@ -62,7 +62,6 @@ class AmCommonCriteriaQueryController extends AmCommonCriteriaController {
                 this.amcommoncriteriadomain.criteriaGridData = data.auditCommonCriteriaList;
                 for ( let row of this.amcommoncriteriadomain.criteriaGridData ) {
                     row.isInstTextRevised = 'F';
-                    row.isReviewTextRevised = 'F';
                 }
                 this.amcommoncriteriadomain.newQueryExecuted = true;
                 this.amcommoncriteriadomain.modifiedCritRecord = null;

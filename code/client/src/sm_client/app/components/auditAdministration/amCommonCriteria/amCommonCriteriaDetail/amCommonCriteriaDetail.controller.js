@@ -1,4 +1,4 @@
-// LINT_TAG 68C44D2D0BFEE40EDF93B053762A5E8BFCE4CCC8E5573FF4BEB86250947AD77F
+// LINT_TAG 778097AA3791B8648C083F7584EC17AB289E023BC852F9428134783E3C648D33
 'use strict';
 import $log from 'hlog';
 import AmCommonCriteriaController from '../amCommonCriteria.controller';
@@ -56,13 +56,13 @@ class AmCommonCriteriaListController extends AmCommonCriteriaController {
         //this.frequencyTypeList = [ "", "D", "W", "M", "Y" ];
         this.qtyTypeList = [ "", "P", "L" ];
         this.initAttachmentBars();
-
-        if(this.amcommoncriteriadomain.doCreateNew) {
-            this.createNewCrit();
-        } else {
-            this.loadDataOnScreen();    
-        }
-
+        this.loadDescriptionListsData().then( ()=>{
+            if(this.amcommoncriteriadomain.doCreateNew) {
+                this.createNewCrit();
+            } else {
+                this.loadDataOnScreen();    
+            }
+        })
         this.amcommoncriteriadomain.createNewDisable = false;
         this.amcommoncriteriadomain.deleteDisable = false;
         this.updateButtons();
@@ -92,7 +92,6 @@ class AmCommonCriteriaListController extends AmCommonCriteriaController {
             "businessUnit":        "",
             "attachmentGrp":       0,
             "viewingDoc":          false,
-            "useDmTemplate":       true
         };
 
         this.setupAttachBars( this.dmTemplateAttachmentSettings );
@@ -111,6 +110,7 @@ class AmCommonCriteriaListController extends AmCommonCriteriaController {
             this.instructionAttachSettings.attachmentGrp = this.critRecord.attachmentGrp;
             this.skillLevelChanged();
             this.updateHeaderInfo( this.critRecord );
+            this.loadInstructionMemoText();
         } else {
             this.amcommoncriteriadomain.deleteDisable = true;
             this.updateHeaderInfo();
@@ -162,6 +162,35 @@ class AmCommonCriteriaListController extends AmCommonCriteriaController {
                 deferred.resolve();
             }
         } );
+        return deferred.promise;
+    }
+    
+
+    loadInstructionMemoText () {
+        var deferred = this.$q.defer();
+        // crit instruction
+        let memoTextReqDto = {
+            "moduleType":   "AM",
+            "rStatus":      "A",
+            "mtsn":         this.critRecord.instMtsn,
+            "businessUnit": this.critRecord.businessUnit
+        };
+
+        if ( memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0 ) {
+            return this.amCommonCriteriaDetailService.getMemoText( memoTextReqDto )
+                .then( data => {
+                    if ( data && data.memoHtml !== null && data.memoHtml !== "" ) {
+                        this.amspecificcriteriadomain.memoText = data.memoHtml;
+                    } else {
+                        this.amspecificcriteriadomain.memoText = '';
+                    }
+                    this.dataLoading = false;
+                    deferred.resolve();
+                } );
+        } else {
+            deferred.resolve();
+        }
+
         return deferred.promise;
     }
 
@@ -314,21 +343,14 @@ class AmCommonCriteriaListController extends AmCommonCriteriaController {
         this.dataChanged();
     }
 
-    visibleAttachmentSaveEvent ( attachmentGrp ) {
-        this.critRecord.attachmentGrpViewable = attachmentGrp;
-        this.critRecord.isVisibleAttachmentRevised = "T";
-        this.dataChanged();
-    }
-
     dmTemplateAttachmentSaveEvent ( attachmentGrp ) {
         this.critRecord.attachmentGrpTemplate = attachmentGrp;
-        this.critRecord.isDmAttachmentRevised = "T";
         this.dataChanged();
     }
 
     instAttachmentSaveEvent ( attachmentGrp ) {
         this.critRecord.attachmentGrp = attachmentGrp;
-        this.critRecord.isInstAttachmentRevised = "T";
+        this.dataChanged();
     }
 
     updateDomainCritObjectOnTabChange () {

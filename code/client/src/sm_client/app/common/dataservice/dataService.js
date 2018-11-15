@@ -1,4 +1,4 @@
-// LINT_TAG 5EBA23EDD61087B3D00722AF62E4F1C88AC4CD3B3A8C98239BFC1DAA89E5BD20
+// LINT_TAG 33B06DC58A79D6227F4759424DF220A2DF9B951DA0B758B599C57CB44C4CF614
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4651,6 +4651,22 @@ class DataService {
 
     getAmCommonCriteriaHistory(params) {
         return this.doPut('audit/getAmCommonCriteriaHist', params);
+    }
+
+    queryAmSpecificCriteria(params) {
+        return this.doPut('audit/getAmSpecificCriteriaList', params);
+    }
+
+    updateAmSpecificCriteria(params) {
+        return this.doPut('audit/updateAmSpecificCriteria', params);
+    }
+
+    getAmSpecificCriteriaHistory(params) {
+        return this.doPut('audit/getAmSpecificCriteriaHist', params);
+    }
+
+    getAmCriteriaDropDownInfo(params) {
+        return this.doPut('audit/getAmCriteriaDropDownInfo', params);
     }
 
     static factory ( $q, $http, restService ) {

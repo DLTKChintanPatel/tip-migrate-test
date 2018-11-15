@@ -1,4 +1,4 @@
-// LINT_TAG 86D03F6DED7B2F271846D45140A629FFC84A70FF4FFB0D36087F09841F3F998C
+// LINT_TAG 4C0309E544B06AA9844F562FBF74E9FD221CB11F61C5748D5C85B80EF22F869
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -155,8 +155,12 @@ class AmSpecificCriteriaController extends ComponentController {
     deleteDataFromDb () {
         if ( !this.domain.deleteDisable && !this.domain.recordCreationInProcess && this.domain.selectedListRow ) {
             let params = {
-                "critCode":     this.domain.selectedListRow.critCode,
-                "businessUnit": this.domain.selectedListRow.businessUnit
+                "amCriteria": this.domain.selectedListRow,
+                "businessUnit": this.userData.businessUnit,
+                "memoText": this.domain.memoText,
+                "memoTextEdited": this.domain.memoTextEdited,
+                "isDeleting": true,
+                "histReactivate": this.domain.histReactivate
             };
             this.amSpecificCriteriaService.deleteAmSpecificCriteria( params ).then( data => {
                 if ( data.message ) {
@@ -212,12 +216,12 @@ class AmSpecificCriteriaController extends ComponentController {
     //     };
     // }
 
-    copyCommonCriterion ( commonCriterion ) {
-        let newCommonCriterion = {};
-        for ( let key in commonCriterion ) {
-            newCommonCriterion[key] = commonCriterion[key];
+    copySpecificCriterion ( specificCriterion ) {
+        let newSpecificCriterion = {};
+        for ( let key in specificCriterion ) {
+            newSpecificCriterion[key] = specificCriterion[key];
         }
-        return newCommonCriterion;
+        return newSpecificCriterion;
     }
 
     clickWarningOk () {
@@ -275,11 +279,12 @@ class AmSpecificCriteriaController extends ComponentController {
     saveDataToDb () {
         $log.info( "saveDataToDb" );
         let params = {
-            "critRecord":           this.domain.modifiedCritRecord,
-            "businessUnit":         this.userData.businessUnit,
-            "isCreating":           ( this.domain.modifiedCritRecord.ipCommCritPk != 0 && this.domain.modifiedCritRecord.ipCommCritPk > 0 ) ? false : true,
-            "isUpdating":           this.domain.modifiedCritRecord.ipCommCritPk > 0 ? true : false,
-            "userAcceptedWarnings": this.domain.userAcceptedWarnings
+            "amCriteria": this.domain.modifiedCritRecord,
+            "businessUnit": this.userData.businessUnit,
+            "memoText": this.domain.memoText,
+            "memoTextEdited": this.domain.memoTextEdited,
+            "isDeleting": false,
+            "histReactivate": this.domain.histReactivate
         };
         this.amSpecificCriteriaService.saveAmSpecificCriteria( params ).then( data =>{
             $log.info( "saveDataToDb result: ", data );
@@ -287,29 +292,56 @@ class AmSpecificCriteriaController extends ComponentController {
                 if ( data.message == "DUPLICATE_CRITERIA_RECORD" ) {
                     this.warningMessage = this.vari[0][data.message];
                     angular.element( "#amSpecificCriteriaParentWarningModal" ).modal( "show" );
-                } else if ( data.message == "IP_CRIT_NOT_FOUND" ) {
+                } else if ( data.message == "AM_CRIT_NOT_FOUND" ) {
                     this.warningMessage = this.vari[0][data.message];
                     angular.element( "#amSpecificCriteriaParentWarningModal" ).modal( "show" );
+                } else if (data.message == "USE_AM_SPECIFIC_HISTORY") {
+                    this.warningYesNoMessage = this.vari[0][data.message];
+                    angular.element('#duplicateCritWarningYesNoModal').modal('show');
                 } else {
                     this.saveFunc = this.saveDataToDb;
                     this.handleValidationErrors( data.message );
                 }
             } else {
                 // this.domain.modifiedCritRecord = null;
-                if ( params.isUpdating ) {
+                if ( params.amCriteria.amCommCritPk ) {
                     let index = this.domain.criteriaGridData.indexOf( this.domain.selectedListRow );
                     if ( index != -1 ) {
-                        this.domain.criteriaGridData[index] = data.critRecord;
+                        this.domain.criteriaGridData[index] = data.amCriteria;
                     }
-                    this.domain.currentGridResults[this.domain.currentCritRecordIndex] = data.critRecord;
+                    this.domain.currentGridResults[this.domain.currentCritRecordIndex] = data.amCriteria;
                 } else {
                     // this.domain.criteriaGridData.push( data.critRecord );
-                    this.domain.currentGridResults.push( data.critRecord );
+                    this.domain.currentGridResults.push( data.amCriteria );
                     this.domain.currentCritRecordIndex = this.domain.currentGridResults.length - 1;
                 }
-                this.setRecord( data.critRecord, this.Scope );
+                this.setRecord( data.amCriteria, this.Scope );
             }
         } );
+    }
+
+    reactivateCrit () {
+        $log.info( "reactivateCrit" );
+        let params = {
+            "amCriteria": this.domain.modifiedCritRecord,
+            "businessUnit": this.userData.businessUnit,
+            "memoText": this.domain.memoText,
+            "memoTextEdited": this.domain.memoTextEdited,
+            "isDeleting": false,
+            "histReactivate": 'Y'
+        };
+        this.amSpecificCriteriaService.saveAmSpecificCriteria( params ).then( data =>{
+            $log.info( "reactivateCrit result: ", data );
+            if ( data.message ) {
+                this.warningMessage = this.vari[0][data.message];
+                angular.element( "#amSpecificCriteriaParentWarningModal" ).modal( "show" );
+            } else {
+                // this.domain.criteriaGridData.push( data.critRecord );
+                this.domain.currentGridResults.push( data.amCriteria );
+                this.domain.currentCritRecordIndex = this.domain.currentGridResults.length - 1;
+                this.setRecord( data.amCriteria, this.Scope );
+            }
+        });
     }
 
     preventWarningMessageClickOk () {
