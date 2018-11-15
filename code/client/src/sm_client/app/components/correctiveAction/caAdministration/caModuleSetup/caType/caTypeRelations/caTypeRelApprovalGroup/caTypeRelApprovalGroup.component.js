@@ -1,4 +1,4 @@
-// LINT_TAG B7957090609E6A35DEF6E902325EED1BABD6A51495067D849AA626921AB774A3
+// LINT_TAG 2575C704BAE86EA6AA574FF5F4B1BCE8113A91E06A497B285169AEC22B315CF9
 'use strict';
 import template from './caTypeRelApprovalGroup.html!text';
 import controller from './caTypeRelApprovalGroup.controller';

@@ -1,4 +1,4 @@
-// LINT_TAG E151B7188E21889AC0110E7E2E82C0C838A7B7DD114120BC672671C643CA15D1
+// LINT_TAG EC929E33710B2BE81E1ED8C84300B1848238AF590F36AD87064D19BC38DEC6D4
 'use strict';
 
 class Enums {
@@ -313,6 +313,12 @@ class Enums {
         this.IP_COMMON_CRITERIA_LIST_GENERIC_NAME = "ipCommonCriteriaList";
         this.IP_COMMON_CRITERIA_HISTORY_LIST_GRID_CONTAINER = "ipCommonCriteriaHistoryListGridContainer";
         this.IP_COMMON_CRITERIA_HISTORY_LIST_GENERIC_NAME = "ipCommonCriteriaHistoryList";
+
+        // AM Common Criteria
+        this.AM_COMMON_CRITERIA_LIST_GRID_CONTAINER = "amCommonCriteriaListGridContainer";
+        this.AM_COMMON_CRITERIA_LIST_GENERIC_NAME = "amCommonCriteriaList";
+        this.AM_COMMON_CRITERIA_HISTORY_LIST_GRID_CONTAINER = "amCommonCriteriaHistoryListGridContainer";
+        this.AM_COMMON_CRITERIA_HISTORY_LIST_GENERIC_NAME = "amCommonCriteriaHistoryList";
 
         //NC Type
         this.NC_TYPE_LIST_GRID_CONTAINER = "ncTypeListGridContainer";
