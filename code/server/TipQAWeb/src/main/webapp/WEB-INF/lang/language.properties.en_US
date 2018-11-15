@@ -6200,3 +6200,6 @@ REQUIRE_NONCONFORMING_QUANTITY = Require Nonconforming Quantity
 REQUIRE_COST_OF_QUALITY = Require Cost of Quality
 WHEN_CHANGING_THE_VALUE_OF_THE_DATE_EXTENDED_FIELD_PROMPT_THE_USER_FOR_A_COMMENT = When Changing the Value of the Date Extended Field Prompt the User for a Comment
 REQUIRE_DATE_EXTENDED_COMMENT = Require Date Extended Comment
+AV_TYPE = A/V Type
+DUPLICATE_AUDIT_TYPE_CODE_EXISTS = A duplicate Audit Type Code already Exists in the database. Please re-enter.
+USE_AM_TYPE_HISTORY = This AM Type Code type already exists in the history record. Do you want to use the history data.
