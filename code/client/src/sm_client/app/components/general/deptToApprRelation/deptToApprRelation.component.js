@@ -1,4 +1,4 @@
-// LINT_TAG D0334967B73D05729BC1695C9A00DC259F1FDE0C1F002DBCE78296D6761211E5
+// LINT_TAG B40D6A0115B1483F3402220E42ECDCD91C832DE4C70C548DB7D804AB1AC7F128
 'use strict';
 import template from './deptToApprRelation.html!text';
 import controller from './deptToApprRelationState.controller';

@@ -1,4 +1,4 @@
-// LINT_TAG 77DAA03C77C77DFD19B38266AD261008F84D146F3EE95E4694EF6EDF23B1E68D
+// LINT_TAG D0DF21F40B475F617060990AA9D997138387068B3D4763B570572B8D883E7034
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -16,12 +16,18 @@ import activation from './activation/activation';
 import integration from './integration/integration';
 import codeUsage from './codeUsage/codeUsage';
 import escalation from './escalation/escalation';
+import uiConfig from './uiConfig/uiConfig';
 import voidRevisionReassignment from './voidRevisionReassignment/voidRevisionReassignment';
 import caTypeRelations from './caTypeRelations/caTypeRelations';
 import caTypeRelApprovalGroup from './caTypeRelations/caTypeRelApprovalGroup/caTypeRelApprovalGroup';
 import caTypeRelCauseCode from './caTypeRelations/caTypeRelCauseCode/caTypeRelCauseCode';
 import caTypeRelCorrectiveAction from './caTypeRelations/caTypeRelCorrectiveAction/caTypeRelCorrectiveAction';
 import caTypeRelDefectLocation from './caTypeRelations/caTypeRelDefectLocation/caTypeRelDefectLocation';
+import caTypeRelFactoryCode from './caTypeRelations/caTypeRelFactoryCode/caTypeRelFactoryCode';
+import caTypeRelProcessCode from './caTypeRelations/caTypeRelProcessCode/caTypeRelProcessCode';
+import caTypeRelStandardText from './caTypeRelations/caTypeRelStandardText/caTypeRelStandardText';
+import caTypeRelTaskPlanTemplate from './caTypeRelations/caTypeRelTaskPlanTemplate/caTypeRelTaskPlanTemplate';
+import caTypeRelCategoryCode from './caTypeRelations/caTypeRelCategoryCode/caTypeRelCategoryCode';
 import messageDialogBox from '../../../../messageDialogBox/messageDialogBox';
 
 let caType = angular.module('app.caType', [
@@ -33,11 +39,17 @@ let caType = angular.module('app.caType', [
         codeUsage.name,
         escalation.name,
         voidRevisionReassignment.name,
+        uiConfig.name,
         caTypeRelations.name,
         caTypeRelApprovalGroup.name,
         caTypeRelCauseCode.name,
         caTypeRelCorrectiveAction.name,
         caTypeRelDefectLocation.name,
+        caTypeRelFactoryCode.name,
+        caTypeRelProcessCode.name,
+        caTypeRelStandardText.name,
+        caTypeRelTaskPlanTemplate.name,
+        caTypeRelCategoryCode.name,
         messageDialogBox.name
     ])
     .config(($stateProvider, $urlRouterProvider)=>{

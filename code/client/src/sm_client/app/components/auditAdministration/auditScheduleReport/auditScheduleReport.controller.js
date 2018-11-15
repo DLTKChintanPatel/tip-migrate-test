@@ -1,4 +1,4 @@
-// LINT_TAG DE41C051736F0733DCA691A7333B99A32408989AA858D43AD884A6C82778A796
+// LINT_TAG 875161B062513CB170FA44644EA09328095BFC7837B5569033078DFEB5B668B9
 'use strict';
 import $log from 'hlog';
 import auditAdministrationController from '../auditAdministration.controller';
@@ -128,7 +128,7 @@ class auditScheduleReportController extends auditAdministrationController {
 
         let params = {
             auditType: type,
-            amSn: this.record.amsn,
+            amsn: this.record.amsn,
             supplier: this.record.supplier ? this.record.supplier : "",
             siteCode: this.record.siteCode ? this.record.siteCode : "",
             location: this.record.location ? this.record.location : "",

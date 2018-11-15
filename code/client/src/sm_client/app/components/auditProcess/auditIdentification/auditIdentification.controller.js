@@ -1,4 +1,4 @@
-// LINT_TAG D8C14F062EAB7626322E6F43F35275085413BF0FBFF229152E23BDEAFA389BE0
+// LINT_TAG 5F4315C0A7D03F5D8380D0BE1CD5E87118107163260FEF66774B8CE9C40AF619
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -1628,7 +1628,7 @@ class AuditIdentificationController extends AuditProcessController {
     //ProcessCode Find Form
 
     openFindFormForProcessCode(){
-        openProcessCodeFindForm(this);
+        openProcessCodeFindForm(this, true);
         angular.element("#processCodeQuery").modal("show");
 
     }
