@@ -132,6 +132,8 @@ import com.tiptech.tipqaservices.dto.DesignAuthorityListResponseDTO;
 import com.tiptech.tipqaservices.dto.DesignAuthorityUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.FactoryCodeListResponseDTO;
 import com.tiptech.tipqaservices.dto.GetPersonnelTitleDTO;
+import com.tiptech.tipqaservices.dto.GtToolCriticalityResponseDTO;
+import com.tiptech.tipqaservices.dto.GtToolCriticalityResponseListDTO;
 import com.tiptech.tipqaservices.dto.SaveOrUpdateTitleOccupationRequestDTO;
 import com.tiptech.tipqaservices.dto.TitleOccupationQueryRequestDTO;
 import com.tiptech.tipqaservices.dto.TitleOccupationQueryResponseDTO;
@@ -1267,13 +1269,13 @@ public class CommonCodeMaintController {
         return response;
     }
     @RequestMapping(value = "/cm/saveOrUpdateAssetCriticality", method = RequestMethod.PUT)
-    public com.tiptech.tipqadatamodel.dto.GtToolCriticalityRequestDTO saveOrUpdateAssetCriticality(@RequestBody com.tiptech.tipqadatamodel.dto.GtToolCriticalityRequestDTO request) {
-        com.tiptech.tipqadatamodel.dto.GtToolCriticalityRequestDTO response = null;
+    public GtToolCriticalityResponseDTO saveOrUpdateAssetCriticality(@RequestBody com.tiptech.tipqadatamodel.dto.GtToolCriticalityRequestDTO request) {
+        GtToolCriticalityResponseDTO response = null;
         try {
             response = commonCodeMaintService.saveOrUpdateAssetCriticalityCode(request);
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
-            response = new com.tiptech.tipqadatamodel.dto.GtToolCriticalityRequestDTO();
+            response = new GtToolCriticalityResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
@@ -1281,13 +1283,13 @@ public class CommonCodeMaintController {
     }
     
     @RequestMapping(value = "/cm/deleteAssetCriticality", method = RequestMethod.PUT)
-    public  com.tiptech.tipqadatamodel.dto.GtToolCriticalityRequestDTO deleteAssetCriticality(@RequestBody com.tiptech.tipqadatamodel.dto.GtToolCriticalityRequestDTO request) {
-         com.tiptech.tipqadatamodel.dto.GtToolCriticalityRequestDTO  response = null;
+    public  GtToolCriticalityResponseDTO deleteAssetCriticality(@RequestBody com.tiptech.tipqadatamodel.dto.GtToolCriticalityRequestDTO request) {
+         GtToolCriticalityResponseDTO  response = null;
         try {
             response = commonCodeMaintService.deleteAssetCriticalityCode(request);
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
-            response = new  com.tiptech.tipqadatamodel.dto.GtToolCriticalityRequestDTO ();
+            response = new  GtToolCriticalityResponseDTO ();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
