@@ -1,4 +1,4 @@
-// LINT_TAG 1DEBA698B0D340BA631FCACA83E85C56B0A691248C278FE667CDDBE8D4054E1E
+// LINT_TAG AC3C135928D1AAC98536136D99F9693DAB572E8BFB97E7CE7CAB01735EF0D087
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -17,6 +17,8 @@ import com.tiptech.tipqadatamodel.dto.AmTypeToCommCritAuditListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AmTypeToCommCritAuditListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AmTypeToCommCritListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AmTypeToCommCritListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.AmTypeUpdateSaveRequestDTO;
+import com.tiptech.tipqadatamodel.dto.AmTypeUpdateSaveResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AuditCommonCriteriaUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AuditCommonCriteriaUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AuditCompletionReportDTO;
@@ -1268,6 +1270,21 @@ public class AuditController {
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
             return response;
         }   
+        return response;
+    }
+    
+    @RequestMapping(value = "/audit/updateSaveAmTypeRecord", method = RequestMethod.PUT)
+    public @ResponseBody AmTypeUpdateSaveResponseDTO updateSaveAmTypeRecord(@RequestBody AmTypeUpdateSaveRequestDTO request){
+        AmTypeUpdateSaveResponseDTO response = null;
+        try {
+            response = auditService.updateSaveAmTypeRecord(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new AmTypeUpdateSaveResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        
         return response;
     }
 }
