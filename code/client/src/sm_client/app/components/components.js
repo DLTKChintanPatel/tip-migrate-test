@@ -1,4 +1,4 @@
-// LINT_TAG 67B5C9445D314EF882A00C3FC16CB98AB557A96EF1C9E579360505FBC7A59CF7
+// LINT_TAG 974DA38DBEF3FBD1B7B685C21199DB7A28774E98C99D224F75F5CADA6914BFD4
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 import './nonconformance/nonconformance';
@@ -63,15 +63,16 @@ import './receivingInspection/receivingInspection';
 
 import './codeMaintenance/dmCategory/dmCategory';
 import './codeMaintenance/keyWord/keyWord';
+import './codeMaintenance/department/department';
 
 
 import './auditAdministration/auditTypeToCommonCrit/amAuditTypeToCommonRelation';
 import './auditAdministration/commodityToCommonCrit/amCommodityToCommonRelation';
 import './auditAdministration/processToCommonCrit/amProcessToCommonRelation';
 import './auditAdministration/partGroupToCommonCrit/amPartGroupToCommonRelation';
-// import './codeMaintenance/keyWord/keyWord';
+import './auditAdministration/amCommonCriteria/amCommonCriteria';
+import './auditAdministration/amSpecificCriteria/amSpecificCriteria';
 
-import './codeMaintenance/department/department';
 import DataService from '../common/dataservice/dataService';
 import error from './error/error';
 import ComponentController from './components.controller';
@@ -147,10 +148,9 @@ export default angular.module( 'app.components', [
     'app.amprocesstocommonrelation',
     'app.ampartgrouptocommonrelation',
     'app.keyword',
-    'app.assetstatus'
-  
-
-
+    'app.assetstatus',
+    'app.amcommoncriteria',
+    'app.amspecificcriteria'
 ] )
     .controller( 'ComponentController', ComponentController );
 

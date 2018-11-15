@@ -1,4 +1,4 @@
-// LINT_TAG 398F729AD277A708BEF5142C2A2ACC0253F515E36373DF94FBD2ABBCF6E0AD7F
+// LINT_TAG DE9952A9BC8BC0BF9C24E017C484E2C247E976C2C5A09B6A98D98375D62C52C5
 'use strict';
 import template from './caTypeRelDefectLocation.html!text';
 import controller from './caTypeRelDefectLocation.controller';

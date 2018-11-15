@@ -1,4 +1,4 @@
-// LINT_TAG 77323045F097B0B712FC30132B4889955383104D141F1287928A44BEB00CD5C8
+// LINT_TAG 3274F2DC3FC97AD1278131A9C29801F58DEB2502C64EF11C0FE26343E100C70C
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4643,6 +4643,14 @@ class DataService {
 
     findAuditTypeList(params) {
         return this.doPut('audit/amTypeFindForm', params);
+    }
+
+    updateAmCommonCriteria(params) {
+        return this.doPut('audit/updateAmCommonCriteria', params);
+    }
+
+    getAmCommonCriteriaHistory(params) {
+        return this.doPut('audit/getAmCommonCriteriaHist', params);
     }
 
     static factory ( $q, $http, restService ) {

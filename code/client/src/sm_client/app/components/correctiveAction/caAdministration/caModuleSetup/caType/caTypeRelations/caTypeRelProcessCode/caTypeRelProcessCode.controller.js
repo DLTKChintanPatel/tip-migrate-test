@@ -1,4 +1,4 @@
-// LINT_TAG 69E65C91B1A1B60179D862320A68D71E562A60600EA24124DFA7E851A3F8E837
+// LINT_TAG B2D49684470AC06956B473EB719F3B906A2650704F3E80FF95B816C12D7C395D
 'use strict';
 import $log from 'hlog';
 import CaTypeController from '../../caType.controller';
@@ -204,7 +204,7 @@ class CaTypeRelProcessCodeController extends CaTypeController {
                                 caTypeProcessCdRelRecord: {
                                     caType: self.domain.currentSelectedRecord.type,
                                     processCode: element.processCode,
-                                    origBusinessUnit: self.userData.businessUnit,
+                                    origBusinessUnit: element.businessUnit,
                                     businessUnit: self.userData.businessUnit
                                 },
                                 isNew: true
@@ -225,6 +225,7 @@ class CaTypeRelProcessCodeController extends CaTypeController {
         } else {
             if(selectedRows && selectedRows[0] && selectedRows[0].processCode) {
                 this.selectedRelation.processCode = selectedRows[0].processCode;
+                this.selectedRelation.origBusinessUnit = selectedRows[0].businessUnit;
                 this.selectedRelation.processDesc = selectedRows[0].processDesc;
                 this.domain.relationDataEdited = true;
             }
