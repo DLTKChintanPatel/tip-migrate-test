@@ -1860,6 +1860,7 @@ class AppController extends ComponentController {
             name: clickedItem.name,
             imageUri: angular.copy(this.clickedItemIconUri)
         }
+        
         let isAlreadyExist = this.openItemsArray.find( x => x.url === clickedItem.url );
         if( !isAlreadyExist ) {
             this.openItemsArray.unshift(recentlyUsed);
@@ -2337,7 +2338,7 @@ class AppController extends ComponentController {
                                     {
                                         "isVisible": true,
                                         "name": lang.KEYWORD,
-                                        "url": "app.dashboard", //dummy one
+                                        "url": "app.keyword.keywordquery", //dummy one
                                        // "accessType": this.userData.menuAccessMap["DMfrmGKeyword649"] ? this.userData.menuAccessMap["DMfrmGKeyword649"].accessType : "N"
                                     }
                                  ]

@@ -11,6 +11,7 @@ import * as dx from 'DevExpress';
 import keyWordService from './keyWord.svc';
 import keyWordQuery from './keyWordQuery/keyWordQuery';
 import keyWordList from './keyWordList/keyWordList';
+import keyWordFormView from './keyWordFormView/keyWordFormView';
 import keyWordDomain from './keyWord.domain';
 
 import 'angular-ui-sortable';
@@ -20,14 +21,14 @@ let keyWord = angular.module('app.keyword', [
     'ui.bootstrap',
     keyWordQuery.name,
     keyWordList.name,
-    keyWordFormView.name,
-    ncLoginIdRelation.name,
-    amLoginIdRelation.name,
-    caLoginIdRelation.name,
-    chLoginIdRelation.name,
-    dmLoginIdRelation.name,
-    tmLoginIdRelation.name,
-    apprGrpRelationOverview.name
+    keyWordFormView.name
+    // ncLoginIdRelation.name,
+    // amLoginIdRelation.name,
+    // caLoginIdRelation.name,
+    // chLoginIdRelation.name,
+    // dmLoginIdRelation.name,
+    // tmLoginIdRelation.name,
+    // apprGrpRelationOverview.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

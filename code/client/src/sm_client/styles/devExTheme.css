@@ -2404,7 +2404,7 @@
     background-color: #f7fafd;
 }
 .dx-checkbox.dx-state-hover .dx-checkbox-icon {
-    border: 1px solid #307abb;
+    border: 1px solid #999999;
 }
 .dx-checkbox.dx-state-focused {
     -webkit-box-shadow: none;
@@ -2425,7 +2425,7 @@
     -ms-border-radius: 2px;
     -o-border-radius: 2px;
     border-radius: 2px;
-    border: 1px solid #bbd4ed;
+    border: 1px solid #999999;
     background-color: #f7fafd;
 }
 .dx-checkbox-checked .dx-checkbox-icon {
@@ -2451,7 +2451,7 @@
     content: '';
     width: 8px;
     height: 8px;
-    background-color: #337ab7;
+    background-color: #666666;
     position: absolute;
     left: 3px;
     top: 3px;

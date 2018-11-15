@@ -10,20 +10,16 @@
     </div>
     <div class="row">
         <div class="col-md-4 col-sm-6">
-            <div class="equal-margin">
-                <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].APPROVAL_GROUP}}">{{vm.vari[0].APPROVAL_GROUP}}</label>
+            <div class="equal-margin form-group">
+                <label class="wrap-lablel ng-attr-title="{{vm.vari[0].KEYWORD}}">{{vm.vari[0].KEYWORD}}</label>
                 <input type="text" class="form-control" ng-model="vm.domain.queryData.keyWord" maxlength="8">
-            </div>
-            <div class="equal-margin">
-                <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
-                <input type="text" class="form-control" ng-model="vm.domain.queryData.groupName" maxlength="40">
             </div>
         </div>
         <div class="col-md-12 col-sm-12">
-            <div class="equal-margin">
+            <div class="equal-margin form-group-checkbox pl128">
                 <div id="forceLoginidUse" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.forceLoginidUse"></div>&nbsp;<label>{{vm.vari[0].FORCE_LOGIN_ID_FOR_APPROVAL_GROUP}}</label>
             </div>
-            <div class="equal-margin">
+            <div class="equal-margin form-group-checkbox pl128">
                 <div id="sendReminderEmail" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.sendReminderEmail"></div>&nbsp;<label>{{vm.vari[0].SEND_REMINDER_TO_LAST_ACTION}}</label>
             </div>
         </div>

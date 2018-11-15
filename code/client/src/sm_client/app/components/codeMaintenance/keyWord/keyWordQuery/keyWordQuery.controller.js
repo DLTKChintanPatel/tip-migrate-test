@@ -70,4 +70,4 @@ class KeyWordQueryController extends KeyWordController {
   
 }
 
-export default keyWordQueryController;
+export default KeyWordQueryController;

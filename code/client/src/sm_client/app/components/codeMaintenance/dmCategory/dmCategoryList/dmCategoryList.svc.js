@@ -11,17 +11,17 @@ class dmCategoryListService {
             {            
                 alignment: 'center',
                 dataField: 'dmCategory',
-                caption: lang.DM_CATEGORY
+                caption: lang.DM_CATEGORY_CODE
             },
             {            
                 alignment: 'center',
-                dataField: 'groupName',
+                dataField: 'dmCategoryDesc',
                 caption: lang.DESCRIPTION
             },
             {            
                 alignment: 'center',
                 dataField: 'forceLoginidUse',
-                caption: lang.FORCE_LOGIN_ID_FOR_APPROVAL_GROUP,
+                caption: lang.REVISED_BY,
                 dataType: 'boolean',
                 width: 260,
                 calculateCellValue: function (data) {
@@ -32,7 +32,7 @@ class dmCategoryListService {
             {            
                 alignment: 'center',
                 dataField: 'sendReminderEmail',
-                caption: lang.SEND_REMINDER_TO_LAST_ACTION,
+                caption: lang.DATE_REVISED,
                 width: 278,
                 calculateCellValue: function (data) {
                     let cellvalue = (data.sendReminderEmail == 'T' || data.sendReminderEmail == true)? true: false;
@@ -47,7 +47,7 @@ class dmCategoryListService {
         ]
         return columns;
     }
-
+    
     static factory ( dataService ) {
         return new dmCategoryListService( dataService );
     }
