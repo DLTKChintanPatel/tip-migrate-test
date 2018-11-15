@@ -1,4 +1,4 @@
-// LINT_TAG FD89720751AD49F82514B7F766B830A460D32906E4F6A55EE69084F3F88CD7AA
+// LINT_TAG 695326F05692299AD88D78B714FBFF30B8F631F99724DE3526597BE4FFE5216A
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -28,6 +28,10 @@ class CaFollowUpController extends CorrectiveActionController {
             this.domain.clear();
             this.caTypeDomain = caTypeDomain;
             this.domain.setCaType(this.caTypeDomain.currentSelectedRecord);
+            
+            $scope.$on('CA_TYPE_RECORD_CHANGED', () => {
+                this.$state.go( this.stateName, {}, { "reload": this.stateName } );
+            });
         }
 
         $scope.$on( 'tip:logout', () => {
@@ -881,120 +885,127 @@ class CaFollowUpController extends CorrectiveActionController {
     /**When user click on validation icons for NcType setup, it doesn't update the actual value in NcType object. So we have to manualy update the NcType in domain object */
     updateCaType(scope) {
         let self = scope;
-        // self.caType.binLocationValidate = self.lookUpUIElementById.binLocationCode.validationType;
-        // self.caType.custNcNumberValidate = self.lookUpUIElementById.customerNcnumber.validationType;
-        // self.caType.customerNumberValidate = self.lookUpUIElementById.customerNumber.validationType;
-        // self.caType.lockCustomerNumber = self.lookUpUIElementById.customerNumber.isLocked ? "T" : "F";
-        // self.caType.lockDueDate = self.lookUpUIElementById.dueDate.isLocked ? "T" : "F";
-        // self.caType.validateFracasIdentifier = self.lookUpUIElementById.fracasIdentifier.validationType;
-        // self.caType.mfgValidate = self.lookUpUIElementById.manufacturer.validationType;
-        // self.caType.lockMfgFld = self.lookUpUIElementById.manufacturer.isLocked ? "T" : "F";
-        // self.caType.manPartNumValidate = self.lookUpUIElementById.mfgPartNumber.validationType;
-        // self.caType.mslLevelValidate = self.lookUpUIElementById.mslLevel.validationType;
-        // self.caType.buyerValidate = self.lookUpUIElementById.ncBuyer.validationType;
-        // self.caType.lockBuyerFld = self.lookUpUIElementById.ncBuyer.isLocked ? "T" : "F";
-        // self.caType.contractValidate = self.lookUpUIElementById.ncContract.validationType;
-        // self.caType.lockContractFld = self.lookUpUIElementById.ncContract.isLocked ? "T" : "F";
-        // self.caType.lockDateCreFld = self.lookUpUIElementById.ncDateCreat.isLocked ? "T" : "F";
-        // self.caType.drawingNumValidate = self.lookUpUIElementById.ncDrawNum.validationType;
-        // self.caType.forceDrawingNum = self.lookUpUIElementById.ncDrawNum.forceRequired ? "T" : "F";
-        // self.caType.drawingRevValidate = self.lookUpUIElementById.ncDrawRev.validationType;
-        // self.caType.forceDrawingRev = self.lookUpUIElementById.ncDrawRev.forceRequired ? "T" : "F";
-        // self.caType.enditemSnValidate = self.lookUpUIElementById.ncEndItemSn.validationType;
-        // self.caType.factryCdValidate = self.lookUpUIElementById.ncFactoryCode.validationType;
-        // self.caType.locationValidate = self.lookUpUIElementById.ncLocation.validationType;
-        // self.caType.lockLocationFld = self.lookUpUIElementById.ncLocation.isLocked ? "T" : "F";
-        // self.caType.lockNcLotQty = self.lookUpUIElementById.ncLotQty.isLocked ? "T" : "F";
-        // self.caType.partCriticalityValidate = self.lookUpUIElementById.ncPartCriticality.validationType;
-        // self.caType.lockPartCriticality = self.lookUpUIElementById.ncPartCriticality.isLocked ? "T" : "F";
-        // self.caType.priorityValidate = self.lookUpUIElementById.ncPriority.validationType;
-        // self.caType.lockPriorityFld = self.lookUpUIElementById.ncPriority.isLocked ? "T" : "F";
-        // self.caType.programValidate = self.lookUpUIElementById.ncProgramcode.validationType;
-        // self.caType.lockProgramFld = self.lookUpUIElementById.ncProgramcode.isLocked ? "T" : "F";
-        // self.caType.projectValidate = self.lookUpUIElementById.ncProject.validationType;
-        // self.caType.lockProjectFld = self.lookUpUIElementById.ncProject.isLocked ? "T" : "F";
-        // self.caType.forceInspectQty = self.lookUpUIElementById.ncQtyInsp.forceRequired ? "T" : "F";
-        // self.caType.rNmbrValidate = self.lookUpUIElementById.ncRecNum.validationType;
-        // self.caType.refDocValidate = self.lookUpUIElementById.ncReferenceDoc.validationType;
-        // self.caType.forceReferenceDoc = self.lookUpUIElementById.ncReferenceDoc.forceRequired ? "T" : "F";
-        // self.caType.forceNcSummary = self.lookUpUIElementById.ncSummary.forceRequired ? "T" : "F";
-        // self.caType.snValidate = self.lookUpUIElementById.ncSupplier.validationType;
-        // self.caType.lockSupplierFld = self.lookUpUIElementById.ncSupplier.isLocked ? "T" : "F";
-        // self.caType.supplierPartValidate = self.lookUpUIElementById.ncSupPn.validationType;
-        // self.caType.lockOperFld = self.lookUpUIElementById.operationCode.isLocked ? "T" : "F";
-        // self.caType.operValidate = self.lookUpUIElementById.operationCode.validationType;
-        // self.caType.partFamilyValidate = self.lookUpUIElementById.partFamily.validationType;
-        // self.caType.plannerValidate = self.lookUpUIElementById.planner.validationType;
-        // self.caType.lockPlannerFld = self.lookUpUIElementById.planner.isLocked ? "T" : "F";
-        // self.caType.processValidate = self.lookUpUIElementById.processCode.validationType;
-        // self.caType.lockProcessFld = self.lookUpUIElementById.processCode.isLocked ? "T" : "F";
-        // self.caType.productGroupValidate = self.lookUpUIElementById.productGroup.validationType;
-        // self.caType.productSubGroupValidate = self.lookUpUIElementById.productSubgroup.validationType;
-        // self.caType.salesOrdLineNumValidate = self.lookUpUIElementById.salesOrderLineNumber.validationType;
-        // self.caType.salesOrdNumValidate = self.lookUpUIElementById.salesOrderNumber.validationType;
-        // self.caType.stepOrderValidate = self.lookUpUIElementById.stepOrder.validationType;
-        // self.caType.requireStepOrder = self.lookUpUIElementById.stepOrder.forceRequired ? "T" : "F";
-        // self.caType.stepOrderSubValidate = self.lookUpUIElementById.stepOrderSub.validationType;
-        // self.caType.requireStepOrderSub = self.lookUpUIElementById.stepOrderSub.forceRequired ? "T" : "F";
-        // self.caType.unitOfMeasureValidate = self.lookUpUIElementById.unitOfMeasure.validationType;
-        // self.caType.wcValidate = self.lookUpUIElementById.workCenter.validationType;
-        // self.caType.lockWorkCntrFld = self.lookUpUIElementById.workCenter.isLocked ? "T" : "F";
-        // self.caType.workSupervisorValidate = self.lookUpUIElementById.workSupervisor.validationType;
-        // self.caType.lockWorkSupervisorFld = self.lookUpUIElementById.workSupervisor.isLocked ? "T" : "F";
-        // self.caType.woValidate = self.lookUpUIElementById.workOrder.validationType;
-        // self.caType.lockSiteCode = self.lookUpUIElementById.siteCode.isLocked ? "T" : "F";
-        // self.caType.failureChainValidate = self.lookUpUIElementById.ncFailChain.validationType;
-        // self.caType.poNumberValidate = self.lookUpUIElementById.ncPo.validationType;
-        // self.caType.lockPoFld = self.lookUpUIElementById.ncPo.isLocked ? "T" : "F";
-        // self.caType.lockPoLineFld = self.lookUpUIElementById.ncLn.isLocked ? "T" : "F";
-        // self.caType.pnValidate = self.lookUpUIElementById.ncPn.validationType;
-        // self.caType.lockPnFldGen = self.lookUpUIElementById.ncPn.isLocked ? "T" : "F";
-        // self.caType.forcePartRevision = self.lookUpUIElementById.ncPnRev.forceRequired ? "T" : "F";
-        // self.caType.gageValidate = self.lookUpUIElementById.ncToolNum.validationType;
-        // self.caType.lockGageCode = self.lookUpUIElementById.ncToolNum.isLocked ? "T" : "F";
+        if (this.userData.isWebAdmin) {
+            // self.caType.binLocationValidate = self.lookUpUIElementById.binLocationCode.validationType;
+            // self.caType.custNcNumberValidate = self.lookUpUIElementById.customerNcnumber.validationType;
+            // self.caType.customerNumberValidate = self.lookUpUIElementById.customerNumber.validationType;
+            // self.caType.lockCustomerNumber = self.lookUpUIElementById.customerNumber.isLocked ? "T" : "F";
+            // self.caType.lockDueDate = self.lookUpUIElementById.dueDate.isLocked ? "T" : "F";
+            // self.caType.validateFracasIdentifier = self.lookUpUIElementById.fracasIdentifier.validationType;
+            // self.caType.mfgValidate = self.lookUpUIElementById.manufacturer.validationType;
+            // self.caType.lockMfgFld = self.lookUpUIElementById.manufacturer.isLocked ? "T" : "F";
+            // self.caType.manPartNumValidate = self.lookUpUIElementById.mfgPartNumber.validationType;
+            // self.caType.mslLevelValidate = self.lookUpUIElementById.mslLevel.validationType;
+            // self.caType.buyerValidate = self.lookUpUIElementById.ncBuyer.validationType;
+            // self.caType.lockBuyerFld = self.lookUpUIElementById.ncBuyer.isLocked ? "T" : "F";
+            // self.caType.contractValidate = self.lookUpUIElementById.ncContract.validationType;
+            // self.caType.lockContractFld = self.lookUpUIElementById.ncContract.isLocked ? "T" : "F";
+            // self.caType.lockDateCreFld = self.lookUpUIElementById.ncDateCreat.isLocked ? "T" : "F";
+            // self.caType.drawingNumValidate = self.lookUpUIElementById.ncDrawNum.validationType;
+            // self.caType.forceDrawingNum = self.lookUpUIElementById.ncDrawNum.forceRequired ? "T" : "F";
+            // self.caType.drawingRevValidate = self.lookUpUIElementById.ncDrawRev.validationType;
+            // self.caType.forceDrawingRev = self.lookUpUIElementById.ncDrawRev.forceRequired ? "T" : "F";
+            // self.caType.enditemSnValidate = self.lookUpUIElementById.ncEndItemSn.validationType;
+            // self.caType.factryCdValidate = self.lookUpUIElementById.ncFactoryCode.validationType;
+            // self.caType.locationValidate = self.lookUpUIElementById.ncLocation.validationType;
+            // self.caType.lockLocationFld = self.lookUpUIElementById.ncLocation.isLocked ? "T" : "F";
+            // self.caType.lockNcLotQty = self.lookUpUIElementById.ncLotQty.isLocked ? "T" : "F";
+            // self.caType.partCriticalityValidate = self.lookUpUIElementById.ncPartCriticality.validationType;
+            // self.caType.lockPartCriticality = self.lookUpUIElementById.ncPartCriticality.isLocked ? "T" : "F";
+            // self.caType.priorityValidate = self.lookUpUIElementById.ncPriority.validationType;
+            // self.caType.lockPriorityFld = self.lookUpUIElementById.ncPriority.isLocked ? "T" : "F";
+            // self.caType.programValidate = self.lookUpUIElementById.ncProgramcode.validationType;
+            // self.caType.lockProgramFld = self.lookUpUIElementById.ncProgramcode.isLocked ? "T" : "F";
+            // self.caType.projectValidate = self.lookUpUIElementById.ncProject.validationType;
+            // self.caType.lockProjectFld = self.lookUpUIElementById.ncProject.isLocked ? "T" : "F";
+            // self.caType.forceInspectQty = self.lookUpUIElementById.ncQtyInsp.forceRequired ? "T" : "F";
+            // self.caType.rNmbrValidate = self.lookUpUIElementById.ncRecNum.validationType;
+            // self.caType.refDocValidate = self.lookUpUIElementById.ncReferenceDoc.validationType;
+            // self.caType.forceReferenceDoc = self.lookUpUIElementById.ncReferenceDoc.forceRequired ? "T" : "F";
+            // self.caType.forceNcSummary = self.lookUpUIElementById.ncSummary.forceRequired ? "T" : "F";
+            // self.caType.snValidate = self.lookUpUIElementById.ncSupplier.validationType;
+            // self.caType.lockSupplierFld = self.lookUpUIElementById.ncSupplier.isLocked ? "T" : "F";
+            // self.caType.supplierPartValidate = self.lookUpUIElementById.ncSupPn.validationType;
+            // self.caType.lockOperFld = self.lookUpUIElementById.operationCode.isLocked ? "T" : "F";
+            // self.caType.operValidate = self.lookUpUIElementById.operationCode.validationType;
+            // self.caType.partFamilyValidate = self.lookUpUIElementById.partFamily.validationType;
+            // self.caType.plannerValidate = self.lookUpUIElementById.planner.validationType;
+            // self.caType.lockPlannerFld = self.lookUpUIElementById.planner.isLocked ? "T" : "F";
+            // self.caType.processValidate = self.lookUpUIElementById.processCode.validationType;
+            // self.caType.lockProcessFld = self.lookUpUIElementById.processCode.isLocked ? "T" : "F";
+            // self.caType.productGroupValidate = self.lookUpUIElementById.productGroup.validationType;
+            // self.caType.productSubGroupValidate = self.lookUpUIElementById.productSubgroup.validationType;
+            // self.caType.salesOrdLineNumValidate = self.lookUpUIElementById.salesOrderLineNumber.validationType;
+            // self.caType.salesOrdNumValidate = self.lookUpUIElementById.salesOrderNumber.validationType;
+            // self.caType.stepOrderValidate = self.lookUpUIElementById.stepOrder.validationType;
+            // self.caType.requireStepOrder = self.lookUpUIElementById.stepOrder.forceRequired ? "T" : "F";
+            // self.caType.stepOrderSubValidate = self.lookUpUIElementById.stepOrderSub.validationType;
+            // self.caType.requireStepOrderSub = self.lookUpUIElementById.stepOrderSub.forceRequired ? "T" : "F";
+            // self.caType.unitOfMeasureValidate = self.lookUpUIElementById.unitOfMeasure.validationType;
+            // self.caType.wcValidate = self.lookUpUIElementById.workCenter.validationType;
+            // self.caType.lockWorkCntrFld = self.lookUpUIElementById.workCenter.isLocked ? "T" : "F";
+            // self.caType.workSupervisorValidate = self.lookUpUIElementById.workSupervisor.validationType;
+            // self.caType.lockWorkSupervisorFld = self.lookUpUIElementById.workSupervisor.isLocked ? "T" : "F";
+            // self.caType.woValidate = self.lookUpUIElementById.workOrder.validationType;
+            // self.caType.lockSiteCode = self.lookUpUIElementById.siteCode.isLocked ? "T" : "F";
+            // self.caType.failureChainValidate = self.lookUpUIElementById.ncFailChain.validationType;
+            // self.caType.poNumberValidate = self.lookUpUIElementById.ncPo.validationType;
+            // self.caType.lockPoFld = self.lookUpUIElementById.ncPo.isLocked ? "T" : "F";
+            // self.caType.lockPoLineFld = self.lookUpUIElementById.ncLn.isLocked ? "T" : "F";
+            // self.caType.pnValidate = self.lookUpUIElementById.ncPn.validationType;
+            // self.caType.lockPnFldGen = self.lookUpUIElementById.ncPn.isLocked ? "T" : "F";
+            // self.caType.forcePartRevision = self.lookUpUIElementById.ncPnRev.forceRequired ? "T" : "F";
+            // self.caType.gageValidate = self.lookUpUIElementById.ncToolNum.validationType;
+            // self.caType.lockGageCode = self.lookUpUIElementById.ncToolNum.isLocked ? "T" : "F";
+        }
     }
 
     /**Set typeCodeSetup to true for each element so that user can value validationType icons such as lock, validate, lookup... */
     activateTypeCodeSetup() {
-        // let combinedArrayOfAllSection = [this.criticalView, this.quantityView, this.standardView, this.partView, this.NCDrawerView];
-        // super.activateTypeCodeSetup(combinedArrayOfAllSection);
+        let combinedArrayOfAllSection = [this.followUpView, this.reinspectionResultView, this.effectivityView, this.d6PermanentCorrectiveView, this.d7EffectivenessView, this.adminDrawerView];
+        super.activateTypeCodeSetup(combinedArrayOfAllSection);
     }
 
-    /**Assign typeCodeChange event so the when user click on validation icons, we can update the ncType in domain. Somehow two way binding doesn't work*/
+    /**Assign typeCodeChange event so the when user click on validation icons, we can update the caType in domain. Somehow two way binding doesn't work*/
     assignTypeCodeChangeEvent() {
-        // let combinedArrayOfAllSection = [this.criticalView, this.quantityView, this.standardView, this.partView, this.NCDrawerView];
-        // super.assignTypeCodeChangeEvent(combinedArrayOfAllSection, this.updateNcType);
+        let combinedArrayOfAllSection = [this.followUpView, this.reinspectionResultView, this.effectivityView, this.d6PermanentCorrectiveView, this.d7EffectivenessView, this.adminDrawerView];
+        super.assignTypeCodeChangeEvent(combinedArrayOfAllSection, this.updateCaType);
     }
 
     /** Save UI layout configuration into the database */
     saveConfiguration () {
-        let caType = this.caType.type;
-        let typeRev = this.caType.typeRev;
-        let followUpView = this.getViewWithoutDataSources( this.followUpView );
-        let reinspectionResultView = this.getViewWithoutDataSources( this.reinspectionResultView );
-        let effectivityView = this.getViewWithoutDataSources( this.effectivityView );
-        let d6PermanentCorrectiveView = this.getViewWithoutDataSources( this.d6PermanentCorrectiveView );
-        let d7EffectivenessView = this.getViewWithoutDataSources( this.d7EffectivenessView );
-        let adminDrawerView = this.getViewWithoutDataSources( this.adminDrawerView );
+        this.saveCaType().then(success => {
+            if (success) {
+                // this.updateRecordsToElementsRelation();
+                let caType = this.caType.type;
+                let typeRev = this.caType.typeRev;
+                let followUpView = this.getViewWithoutDataSources(this.followUpView);
+                let reinspectionResultView = this.getViewWithoutDataSources(this.reinspectionResultView);
+                let effectivityView = this.getViewWithoutDataSources(this.effectivityView);
+                let d6PermanentCorrectiveView = this.getViewWithoutDataSources(this.d6PermanentCorrectiveView);
+                let d7EffectivenessView = this.getViewWithoutDataSources(this.d7EffectivenessView);
+                let adminDrawerView = this.getViewWithoutDataSources(this.adminDrawerView);
 
-        let uiLayout = { "followUpView": followUpView, "reinspectionResultView": reinspectionResultView, "effectivityView": effectivityView, "d6PermanentCorrectiveView": d6PermanentCorrectiveView, "d7EffectivenessView": d7EffectivenessView, "adminDrawerView": adminDrawerView };
-        let uiLayoutString = angular.toJson( uiLayout ); //Angular toJson strips out any $$ properties.
+                let uiLayout = { "followUpView": followUpView, "reinspectionResultView": reinspectionResultView, "effectivityView": effectivityView, "d6PermanentCorrectiveView": d6PermanentCorrectiveView, "d7EffectivenessView": d7EffectivenessView, "adminDrawerView": adminDrawerView };
+                let uiLayoutString = angular.toJson(uiLayout); //Angular toJson strips out any $$ properties.
 
-        let params = {
-            "loginId":      this.userData.loginId,
-            "screenName":   this.name,
-            "typeCode":     caType,
-            "typeRev":      typeRev,
-            "businessUnit": this.userData.businessUnit,
-            "layoutObject": uiLayoutString
-        };
-        $log.info( "UI Layout save obj:", params );
-        super.saveUILayout( params ).then( result => {
-            if ( result.message ) {
-                this.warningMessage = "Error saving UI Layout. The layout was not saved. Error is: " + result.message;
-                angular.element( '#warningMessCaFlw' ).modal( 'show' );
+                let params = {
+                    "loginId": this.userData.loginId,
+                    "screenName": this.name,
+                    "typeCode": caType,
+                    "typeRev": typeRev,
+                    "businessUnit": this.userData.businessUnit,
+                    "layoutObject": uiLayoutString
+                };
+                $log.info("UI Layout save obj:", params);
+                super.saveUILayout(params).then(result => {
+                    if (result.message) {
+                        this.warningMessage = "Error saving UI Layout. The layout was not saved. Error is: " + result.message;
+                        angular.element('#warningMessCaFlw').modal('show');
+                    }
+                });
             }
-        } );
+        });
     }
 
     processToWCL () {

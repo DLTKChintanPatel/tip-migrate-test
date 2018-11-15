@@ -1,4 +1,4 @@
-// LINT_TAG 6D9AE53FCCD8F2F7CAA51743914EE6B96509F028D1D12908EEF77BD59FD92D2D
+// LINT_TAG 9E5390F9DE391AF1DED6E705E463494D9FF09CEF5D484D8C7775BAF5004A9446
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -6,15 +6,15 @@ import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress';
-import Grid from '../../grid/grid';
-import ReassigneeFindForm from '../../common/reassigneeFindForm/reassigneeFindForm';
+import Grid from '../../../../../../grid/grid';
+import ReassigneeFindForm from '../../../../../../common/reassigneeFindForm/reassigneeFindForm';
 import caCauseCorrectiveActionService from '../../../../../caCauseCorrectiveAction/caCauseCorrectiveAction.svc';
 import ZoomMemoForm from '../../../../../../common/zoomMemoForm/zoomMemoForm';
 import infoDrilldownForm from '../../../../../../common/infoDrilldownForm/infoDrilldownForm';
 import template from '../../../../../caCauseCorrectiveAction/caCauseCorrectiveAction.html!text';
 import controller from '../../../../../caCauseCorrectiveAction/caCauseCorrectiveAction.controller';
 
-let caTypeUiSetupCaCauseCorrectiveActionComponent = function(){
+let caTypeUiConfigCaCauseCorrectiveActionComponent = function(){
 	return {
 		template,
 		controller,
@@ -24,19 +24,19 @@ let caTypeUiSetupCaCauseCorrectiveActionComponent = function(){
 		bindToController: true
 	};
 };
-let caCauseCorrectiveAction = angular.module('caTypeUiSetupCaCauseCorrectiveAction', [
+let caCauseCorrectiveAction = angular.module('caTypeUiConfigCaCauseCorrectiveAction', [
 	'ui.router','dx','ngSanitize','app.common', 'grid','reassigneefindform', 'zoommemoform', 'infodrilldownform'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
 
         $stateProvider
-            .state('app.caType.catypeuisetup.cacausecorrectiveaction', {
+            .state('app.catype.catypeuiconfig.cacausecorrectiveaction', {
                 url: '/cacausecorrectiveaction',
                 template: '<cacausecorrectiveaction></cacausecorrectiveaction>'
             });
     })
-.directive('catypeuisetupcacausecorrectiveaction', caTypeUiSetupCaCauseCorrectiveActionComponent)
+.directive('catypeuiconfigcacausecorrectiveaction', caTypeUiConfigCaCauseCorrectiveActionComponent)
 .factory('caCauseCorrectiveActionService', caCauseCorrectiveActionService.factory);
 
 export default caCauseCorrectiveAction;

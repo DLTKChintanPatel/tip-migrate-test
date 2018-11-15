@@ -1,4 +1,4 @@
-// LINT_TAG 91E1CEF92331A3067BF22DDD35EFB407B1F1388691A4F7C84CB71580D4A5FA3E
+// LINT_TAG 1DE3D895D77ECFEDCAF5BCF603390CA3A3672A205FDE2AAC13A0A938461506D2
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -41,6 +41,10 @@ class caDiscrepancyController extends CorrectiveActionController {
             this.caTypeDomain = caTypeDomain;
             this.domain.setCaType(this.caTypeDomain.currentSelectedRecord);
             this.caType = this.domain.getCaType();
+            
+            $scope.$on('CA_TYPE_RECORD_CHANGED', () => {
+                this.$state.go( this.stateName, {}, { "reload": this.stateName } );
+            });
         }
 
         let self = this;
@@ -311,7 +315,7 @@ class caDiscrepancyController extends CorrectiveActionController {
                 "inputBindValue":    "caCategoryDescription",
                 "ngChangeEventName": "updateCategoryCodeDescription",
                 "isLockIconVisible":       true,
-                "isRequiredIconVisible":   true,
+                "isRequiredIconVisible":   false, // true,
                 "isLookupIconVisible":     true,
                 "isNullIconVisible":       true,
                 "isValidationIconVisible": true
@@ -328,7 +332,7 @@ class caDiscrepancyController extends CorrectiveActionController {
                 "inputBindValue":    "processCodeDescription",
                 "ngChangeEventName": "updateProcessCodeDescription",
                 "isLockIconVisible":       true,
-                "isRequiredIconVisible":   true,
+                "isRequiredIconVisible":   false, // true,
                 "isLookupIconVisible":     true,
                 "isNullIconVisible":       true,
                 "isValidationIconVisible": true
@@ -1410,27 +1414,236 @@ class caDiscrepancyController extends CorrectiveActionController {
     /**When user click on validation icons for NcType setup, it doesn't update the actual value in NcType object. So we have to manualy update the NcType in domain object */
     updateCaType(scope) {
         let self = scope;
+        if (this.userData.isWebAdmin) {
+            //    activateFirstPass: "F",
+            //    activateFirstPassValue: false,
+            //    activateHumanFactor: "F",
+            //    activateHumanFactorValue: false,
+            //    activateParallelEmails: "F",
+            //    activateParallelEmailsValue: false,
+            //    activateTaskPlanningDis: "F",
+            //    activateTaskPlanningDisValue: false,
+            //    allowCaInSrRptValue: false,
+            //    allowPopupPrinting: "T",
+            //    allowPortalViewWoCauseValue: false,
+            //    allowTypeEditTaskPlanReq: "F",
+            //    allowTypeEditTaskPlanReqValue: false,
+            //    alwIdentEdit: "F",
+            //    alwRvrsFromClsValue: false,
+            //    alwVdFromClsValue: true,
+            //    alwVdFromNewValue: true,
+            //    alwVdFromWaValue: true,
+            //    alwVdFromWcaValue: true,
+            //    alwVdFromWclValue: true,
+            //    alwVdFromWflValue: true,
+            //    appliesToPsValue: false,
+            //    appliesToSrValue: false,
+            //    approveAssignmnt: null,
+            //    attachmentGrp: 0,
+            //    autoAssignAuthorWa: "F",
+            //    autoAssignAuthorWaValue: false,
+            //    autoAssignAuthorWcl: "F",
+            //    autoAssignAuthorWclValue: false,
+            //    autoAssignAuthorWfl: "F",
+            //    autoAssignAuthorWflValue: false,
+            //    buyerValidate: "O",
+            //    caShowCaDescValue: false,
+            //    caShowCcDescValue: false,
+            //    caTypeClass: "CP",
+            //    calcRespWWrkday: "F",
+            //    calcRespWWrkdayValue: false,
+            //    calcWflDueWithDefFlwDays: "F",
+            //    calcWflDueWithDefFlwDaysValue: false,
+            self.caType.categoryValidate = self.lookUpUIElementById.caCategory.validationType;
+            //    categoryValidate: "O",
+            //    commentsMtsn: 0,
+            //    consolidateTaskPlan: "F",
+            //    consolidateTaskPlanValue: false,
+            //    containment: "F",
+            //    containmentValue: false,
+            //    costValidate: "O",
+            //    custCaNumberValidate: "O",
+            //    custDueDateValidate: "O",
+            //    dateSubmitToCustValidate: "O",
+            self.caType.defLocValidate = self.lookUpUIElementById.defectLocation.validationType;
+            //    defaultContainDays: null,
+            //    dfltFollowupDays: null,
+            //    dfltRespDays: null,
+            //    disableTaskPlan: "T",
+            //    enableTaskPlanValue: false,
+            //    drawingNumValidate: "O",
+            //    drawingRevValidate: "O",
+            //    editAssocDocsWoReverseValue: false,
+            //    editAssocPartsWoReverseValue: false,
+            //    editCaDescOnCauseTabValue: false,
+            //    editCaOnCauseTabValue: false,
+            //    editCaPriorityWoReverseValue: false,
+            //    editCatOnDiscrepTabValue: false,
+            //    editCauseDescOnCauseTabValue: false,
+            //    editCauseOnCauseTabValue: false,
+            //    editCustDueDateWoReverseValue: false,
+            //    editDateActDueOnFlwTabValue: false,
+            //    editDateEffOnFlwTabValue: false,
+            //    editDateExtendedWoReverseValue: false,
+            //    editDateRespDueWoReverseValue: false,
+            //    editDateRespRecWoReverseValue: false,
+            //    editDateSubCustWoReverseValue: false,
+            //    editDefLocOnDiscrepTabValue: false,
+            //    editDiscDescOnDiscrepTabValue: false,
+            //    editFactoryWoReverseValue: false,
+            //    editFlwCommOnFlwTabValue: false,
+            //    editFracasWoReverseValue: false,
+            //    editLocationCodeWoReverseValue: true,
+            //    editPartWoReverseValue: false,
+            //    editPopupWoReverseDiscValue: false,
+            //    editPopupWoReverseFlwValue: false,
+            //    editPopupWoReverseId: "F",
+            //    editPopupWoReverseWcaValue: false,
+            //    editPrevDescOnCauseTabValue: false,
+            //    editProcessOnDiscrepTabValue: false,
+            //    editProjContWoReverseValue: false,
+            //    editQtyEffOnFlwTabValue: false,
+            //    editSummaryWoReverseValue: false,
+            //    editSupplierWoReverseValue: false,
+            //    editTaskPlanDateComplete: "F",
+            //    editTaskPlanDateCompleteValue: false,
+            //    editUnitEffOnFlwTabValue: false,
+            //    editWorkCenterWoReverseValue: false,
+            //    editWorkOrderWoReverseValue: false,
+            //    effectiveness: "F",
+            //    effectivenessValue: false,
+            //    emergencyResponse: "F",
+            //    emergencyResponseValue: false,
+            //    enableApprovalRelationValue: false,
+            //    enditemSnValidate: "O",
+            //    escNotifyNew: null,
+            //    escNotifyWa: null,
+            //    escNotifyWca: null,
+            //    escNotifyWcl: null,
+            //    escNotifyWfl: null,
+            //    escOverdueNew: null,
+            //    escOverdueWa: null,
+            //    escOverdueWca: null,
+            //    escOverdueWcl: null,
+            //    escOverdueWfl: null,
+            //    fillCaWcaValue: false,
+            //    fillCatNewValue: false,
+            //    fillCcWcaValue: false,
+            //    fillPcNewValue: false,
+            //    flwAssignmnt: null,
+            //    flwAssignmntCc: null,
+            //    forceCaDateIdentified: "F",
+            //    forceCaSummary: "F",
+            //    forceCostOfQuality: "F",
+            //    forceDateActionDue: "F",
+            //    forceInspectQty: "F",
+            //    forceLotQty: "F",
+            //    forceNcQty: "F",
+            //    forceProcessDis: null,
+            //    forceReassignCommentValue: false,
+            //    forceReverseCommentValue: false,
+            //    frcCmpltCaPop: "F",
+            //    frcCmpltDisPop: "F",
+            //    frcCmpltFlwPop: "F",
+            //    frcCmpltIdnPop: "F",
+            //    frcDsplyCaPop: "F",
+            //    frcDsplyDisPop: "F",
+            //    frcDsplyFlwPop: "F",
+            //    frcDsplyIdnPop: "F",
+            //    ignorePredecessor: "F",
+            //    limitReassignToAuthorValue: false,
+            //    lockCaLotQty: "T",
+            //    lockCaQtyInsp: "T",
+            //    lockCaQtyNc: "T",
+            self.caType.lockCategoryFld = self.lookUpUIElementById.caCategory.isLocked ? "T" : "F";
+            //    lockDateCreated: "T",
+            self.caType.lockDefLocFld = self.lookUpUIElementById.defectLocation.isLocked ? "T" : "F";
+            //    lockHumanFactorCategory: "F",
+            //    lockPriorityFld: "F",
+            self.caTyhpe.lockProcessFld = self.lookUpUIElementById.processCode.isLocked ? "T" : "F";
+            //    lotNumValidate: "O",
+            //    manPartNumValidate: "O",
+            //    mslLevelValidate: "O",
+            //    mustCompleteAssignTo: "F",
+            //    mustCompleteAssignToValue: false,
+            //    mustEnterCaDesc: "N",
+            //    mustEnterCauseDesc: "N",
+            //    mustEnterContainmentText: "F",
+            //    mustEnterContainmentTextValue: false,
+            //    mustEnterDiscrepancyDesc: "N",
+            //    mustEnterEffectivenessText: "F",
+            //    mustEnterEffectivenessTextValue: false,
+            //    mustEnterPaDesc: "N",
+            //    partCriticalityValidate: "O",
+            //    plannerValidate: "O",
+            //    poNumberValidate: "O",
+            //    printCaPopup: "F",
+            //    printDisPopup: "F",
+            //    printFlwPopup: "F",
+            //    printIdnPopup: "F",
+            //    priorityRatingValidate: "N",
+            //    priorityValidate: "O",
+            self.caTyhpe.processValidate = self.lookUpUIElementById.processCode.validationType;
+        //    processValidate: "O",
+        //    productGroupValidate: "O",
+        //    productSubGroupValidate: "O",
+        //    promptDateExtendedComment: "F",
+        //    quantityValidate: "O",
+        //    reasCmntPrmptValue: false,
+        //    reqFollowupComment: "N",
+        //    reqFollowupCommentTask: "N",
+        //    requireCanumber: "N",
+        //    requireDateExtendedComment: "F",
+        //    resetEscIfReassignValue: true,
+        //    restrictClsValue: false,
+        //    restrictTaskCompletion: "F",
+        //    restrictTaskCompletionValue: false,
+        //    rvrsCmntPrmptValue: false,
+        //    salesOrdLineNumValidate: "O",
+        //    salesOrdNumValidate: "O",
+        //    siteCodeValidate: "O",
+        //    subtierSupplierValidate: "N",
+        //    supplierPartValidate: "O",
+        //    type: "",
+        //    typeCaPopup: 0,
+        //    typeDesc: null,
+        //    typeDisPopup: 0,
+        //    typeFlwPopup: 0,
+        //    typeIdnPopup: 0,
+        //    typeOrder: null,
+        //    typeStyle: "S",
+        //    useCaToCaValue: false,
+        //    useCaToCategoryValue: false,
+        //    useCaToCcValue: false,
+        //    useCaToDefectLocationValue: false,
+        //    useCaToProcessValue: false,
+        //    useCaToStdTextValue: false,
+        //    useCaTypeToFactoryValue: false,
+        //    useDateResponseReceivedValue: false,
+        //    useProjectToProgramValue: false,
+        //    useRiskAssessment: "F",
+        //    useRiskAssessmentValue: false,
+        //    validateHumanFactorCategory: "O",
+        //    waitClsAssignmnt: null,
+        //    waitClsAssignmntCc: null,
+        //    wcaAssignmnt: null,
+        //    wcaAssignmntCc: null,
+        //    woValidate: "O",
+
         // self.caType.binLocationValidate = self.lookUpUIElementById.binLocationCode.validationType;
         // self.caType.custNcNumberValidate = self.lookUpUIElementById.customerNcnumber.validationType;
-        // self.caType.customerNumberValidate = self.lookUpUIElementById.customerNumber.validationType;
-        // self.caType.lockCustomerNumber = self.lookUpUIElementById.customerNumber.isLocked ? "T" : "F";
         // self.caType.lockDueDate = self.lookUpUIElementById.dueDate.isLocked ? "T" : "F";
-        // self.caType.validateFracasIdentifier = self.lookUpUIElementById.fracasIdentifier.validationType;
         // self.caType.mfgValidate = self.lookUpUIElementById.manufacturer.validationType;
         // self.caType.lockMfgFld = self.lookUpUIElementById.manufacturer.isLocked ? "T" : "F";
         // self.caType.manPartNumValidate = self.lookUpUIElementById.mfgPartNumber.validationType;
         // self.caType.mslLevelValidate = self.lookUpUIElementById.mslLevel.validationType;
         // self.caType.buyerValidate = self.lookUpUIElementById.ncBuyer.validationType;
-        // self.caType.lockBuyerFld = self.lookUpUIElementById.ncBuyer.isLocked ? "T" : "F";
-        // self.caType.contractValidate = self.lookUpUIElementById.ncContract.validationType;
-        // self.caType.lockContractFld = self.lookUpUIElementById.ncContract.isLocked ? "T" : "F";
         // self.caType.lockDateCreFld = self.lookUpUIElementById.ncDateCreat.isLocked ? "T" : "F";
         // self.caType.drawingNumValidate = self.lookUpUIElementById.ncDrawNum.validationType;
         // self.caType.forceDrawingNum = self.lookUpUIElementById.ncDrawNum.forceRequired ? "T" : "F";
         // self.caType.drawingRevValidate = self.lookUpUIElementById.ncDrawRev.validationType;
         // self.caType.forceDrawingRev = self.lookUpUIElementById.ncDrawRev.forceRequired ? "T" : "F";
         // self.caType.enditemSnValidate = self.lookUpUIElementById.ncEndItemSn.validationType;
-        // self.caType.factryCdValidate = self.lookUpUIElementById.ncFactoryCode.validationType;
         // self.caType.locationValidate = self.lookUpUIElementById.ncLocation.validationType;
         // self.caType.lockLocationFld = self.lookUpUIElementById.ncLocation.isLocked ? "T" : "F";
         // self.caType.lockNcLotQty = self.lookUpUIElementById.ncLotQty.isLocked ? "T" : "F";
@@ -1438,10 +1651,6 @@ class caDiscrepancyController extends CorrectiveActionController {
         // self.caType.lockPartCriticality = self.lookUpUIElementById.ncPartCriticality.isLocked ? "T" : "F";
         // self.caType.priorityValidate = self.lookUpUIElementById.ncPriority.validationType;
         // self.caType.lockPriorityFld = self.lookUpUIElementById.ncPriority.isLocked ? "T" : "F";
-        // self.caType.programValidate = self.lookUpUIElementById.ncProgramcode.validationType;
-        // self.caType.lockProgramFld = self.lookUpUIElementById.ncProgramcode.isLocked ? "T" : "F";
-        // self.caType.projectValidate = self.lookUpUIElementById.ncProject.validationType;
-        // self.caType.lockProjectFld = self.lookUpUIElementById.ncProject.isLocked ? "T" : "F";
         // self.caType.forceInspectQty = self.lookUpUIElementById.ncQtyInsp.forceRequired ? "T" : "F";
         // self.caType.rNmbrValidate = self.lookUpUIElementById.ncRecNum.validationType;
         // self.caType.refDocValidate = self.lookUpUIElementById.ncReferenceDoc.validationType;
@@ -1454,7 +1663,6 @@ class caDiscrepancyController extends CorrectiveActionController {
         // self.caType.operValidate = self.lookUpUIElementById.operationCode.validationType;
         // self.caType.partFamilyValidate = self.lookUpUIElementById.partFamily.validationType;
         // self.caType.plannerValidate = self.lookUpUIElementById.planner.validationType;
-        // self.caType.lockPlannerFld = self.lookUpUIElementById.planner.isLocked ? "T" : "F";
         // self.caType.processValidate = self.lookUpUIElementById.processCode.validationType;
         // self.caType.lockProcessFld = self.lookUpUIElementById.processCode.isLocked ? "T" : "F";
         // self.caType.productGroupValidate = self.lookUpUIElementById.productGroup.validationType;
@@ -1466,63 +1674,64 @@ class caDiscrepancyController extends CorrectiveActionController {
         // self.caType.stepOrderSubValidate = self.lookUpUIElementById.stepOrderSub.validationType;
         // self.caType.requireStepOrderSub = self.lookUpUIElementById.stepOrderSub.forceRequired ? "T" : "F";
         // self.caType.unitOfMeasureValidate = self.lookUpUIElementById.unitOfMeasure.validationType;
-        // self.caType.wcValidate = self.lookUpUIElementById.workCenter.validationType;
-        // self.caType.lockWorkCntrFld = self.lookUpUIElementById.workCenter.isLocked ? "T" : "F";
         // self.caType.workSupervisorValidate = self.lookUpUIElementById.workSupervisor.validationType;
         // self.caType.lockWorkSupervisorFld = self.lookUpUIElementById.workSupervisor.isLocked ? "T" : "F";
-        // self.caType.woValidate = self.lookUpUIElementById.workOrder.validationType;
-        // self.caType.lockSiteCode = self.lookUpUIElementById.siteCode.isLocked ? "T" : "F";
+        // self.caType.woValidate = self.lookUpUIElementById.workOrder.validationType
         // self.caType.failureChainValidate = self.lookUpUIElementById.ncFailChain.validationType;
         // self.caType.poNumberValidate = self.lookUpUIElementById.ncPo.validationType;
         // self.caType.lockPoFld = self.lookUpUIElementById.ncPo.isLocked ? "T" : "F";
         // self.caType.lockPoLineFld = self.lookUpUIElementById.ncLn.isLocked ? "T" : "F";
-        // self.caType.pnValidate = self.lookUpUIElementById.ncPn.validationType;
-        // self.caType.lockPnFldGen = self.lookUpUIElementById.ncPn.isLocked ? "T" : "F";
         // self.caType.forcePartRevision = self.lookUpUIElementById.ncPnRev.forceRequired ? "T" : "F";
         // self.caType.gageValidate = self.lookUpUIElementById.ncToolNum.validationType;
         // self.caType.lockGageCode = self.lookUpUIElementById.ncToolNum.isLocked ? "T" : "F";
+        }
     }
 
     /**Set typeCodeSetup to true for each element so that user can value validationType icons such as lock, validate, lookup... */
     activateTypeCodeSetup() {
-        // let combinedArrayOfAllSection = [this.criticalView, this.quantityView, this.standardView, this.partView, this.NCDrawerView];
-        // super.activateTypeCodeSetup(combinedArrayOfAllSection);
+        let combinedArrayOfAllSection = [this.generalView, this.responseActionView, this.containmentActionView, this.riskAssessmentView, this.adminDrawerView];
+        super.activateTypeCodeSetup(combinedArrayOfAllSection);
     }
 
-    /**Assign typeCodeChange event so the when user click on validation icons, we can update the ncType in domain. Somehow two way binding doesn't work*/
+    /**Assign typeCodeChange event so the when user click on validation icons, we can update the caType in domain. Somehow two way binding doesn't work*/
     assignTypeCodeChangeEvent() {
-        // let combinedArrayOfAllSection = [this.criticalView, this.quantityView, this.standardView, this.partView, this.NCDrawerView];
-        // super.assignTypeCodeChangeEvent(combinedArrayOfAllSection, this.updateNcType);
+        let combinedArrayOfAllSection = [this.generalView, this.responseActionView, this.containmentActionView, this.riskAssessmentView, this.adminDrawerView];
+        super.assignTypeCodeChangeEvent(combinedArrayOfAllSection, this.updateCaType);
     }
 
     /** Save UI layout configuration into the database */
     saveConfiguration () {
-        let caType = this.caData.caTypes.type;
-        let typeRev = this.caData.caTypes.typeRev;
-        let generalView = this.getViewWithoutDataSources( this.generalView );
-        let responseActionView = this.getViewWithoutDataSources( this.responseActionView );
-        let containmentActionView = this.getViewWithoutDataSources( this.containmentActionView );
-        let riskAssessmentView = this.getViewWithoutDataSources( this.riskAssessmentView );
-        let adminDrawerView = this.getViewWithoutDataSources( this.adminDrawerView );
+        this.saveCaType().then(success => {
+            if (success) {
+                // this.updateRecordsToElementsRelation();
+                let caType = this.caData.caTypes.type;
+                let typeRev = this.caData.caTypes.typeRev;
+                let generalView = this.getViewWithoutDataSources(this.generalView);
+                let responseActionView = this.getViewWithoutDataSources(this.responseActionView);
+                let containmentActionView = this.getViewWithoutDataSources(this.containmentActionView);
+                let riskAssessmentView = this.getViewWithoutDataSources(this.riskAssessmentView);
+                let adminDrawerView = this.getViewWithoutDataSources(this.adminDrawerView);
 
-        let uiLayout = { "generalView": generalView, "responseActionView": responseActionView, "containmentActionView": containmentActionView, "riskAssessmentView": riskAssessmentView, "adminDrawerView": adminDrawerView };
-        let uiLayoutString = angular.toJson( uiLayout ); //Angular toJson strips out any $$ properties.
+                let uiLayout = { "generalView": generalView, "responseActionView": responseActionView, "containmentActionView": containmentActionView, "riskAssessmentView": riskAssessmentView, "adminDrawerView": adminDrawerView };
+                let uiLayoutString = angular.toJson(uiLayout); //Angular toJson strips out any $$ properties.
 
-        let params = {
-            "loginId":      this.userData.loginId,
-            "screenName":   this.name,
-            "typeCode":     caType,
-            "typeRev":      typeRev,
-            "businessUnit": this.userData.businessUnit,
-            "layoutObject": uiLayoutString
-        };
-        $log.info( "UI Layout save obj:", params );
-        super.saveUILayout( params ).then( result =>{
-            if ( result.message ) {
-                this.warningMessage = this.vari[0].ERROR_SAVING_UI_LAYOUT + result.message;
-                angular.element( '#warningMess' ).modal( 'show' );
+                let params = {
+                    "loginId": this.userData.loginId,
+                    "screenName": this.name,
+                    "typeCode": caType,
+                    "typeRev": typeRev,
+                    "businessUnit": this.userData.businessUnit,
+                    "layoutObject": uiLayoutString
+                };
+                $log.info("UI Layout save obj:", params);
+                super.saveUILayout(params).then(result => {
+                    if (result.message) {
+                        this.warningMessage = this.vari[0].ERROR_SAVING_UI_LAYOUT + result.message;
+                        angular.element('#warningMess').modal('show');
+                    }
+                });
             }
-        } );
+        });
     }
 
     showStandardText () {

@@ -1,4 +1,4 @@
-// LINT_TAG 9C2D4588A13078BB946DEC5367F4FE4323C6A1107AB49CA3BBCF32F81743B2F5
+// LINT_TAG 77323045F097B0B712FC30132B4889955383104D141F1287928A44BEB00CD5C8
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1851,6 +1851,22 @@ class DataService {
 
     deleteCaTypeTaskPlanTempRelRecord(params) {
         return this.doPut('ca/deleteCaTypeTaskPlanTempRelRecord', params);
+    }
+
+    getCaTypeCategoryCdRelList(params) {
+        return this.doPut('ca/getCaTypeCategoryCdRelList', params);
+    }
+
+    updateSaveCaTypeCategoryCdRelRecord(params) {
+        return this.doPut('ca/updateSaveCaTypeCategoryCdRelRecord', params);
+    }
+
+    deleteCaTypeCategoryCdRelRecord(params) {
+        return this.doPut('ca/deleteCaTypeCategoryCdRelRecord', params);
+    }
+
+    getCaCategoryList(params) {
+        return this.doPut('ca/getCaCategoryList', params);
     }
 
     validatePO ( params ) {
@@ -4623,6 +4639,10 @@ class DataService {
 
     getCaCodeList(params) {
         return this.doPut('ca/getCaCodeList', params);
+    }
+
+    findAuditTypeList(params) {
+        return this.doPut('audit/amTypeFindForm', params);
     }
 
     static factory ( $q, $http, restService ) {

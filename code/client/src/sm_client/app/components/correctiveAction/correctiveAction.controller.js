@@ -1,4 +1,4 @@
-// LINT_TAG 7CB262799CECACF16EDF7F71FF887FD08531EA29E3705F9CCBCB987FAFE375BA
+// LINT_TAG 79A39A2E55DD23814A34A08864F28FDA617A4C4F6F9F921EC4CBA3F1D8244C41
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -29,6 +29,38 @@ class CorrectiveActionController extends ComponentController {
         $scope.$on( 'UPDATE_LANG', function () {
             self.vari = self.dataService.returnLanguage();
         } );        
+    }
+
+    /**Save screen to custom elements relation in database */
+    updateRecordsToElementsRelation ( ) {
+        let elementIds = {};
+        for ( let element in this.lookUpUIElementById) {
+            if( this.lookUpUIElementById[element].isCustomElement ) {
+                elementIds[this.lookUpUIElementById[element].elementId] = this.lookUpUIElementById[element].isRequired ? "T" : "F";
+            }
+        }
+        if ( this.hasCustomElement && this.isCustomElementUpdated ) {
+            let params = {
+                "enableDataCapture": true,
+                "moduleFk":          this.caType.ncTypePk,
+                "moduleRev":         this.caType.typeRev,
+                "moduleName":        "CA",
+                "loginId":           this.userData.loginId,
+                "elementIds":        elementIds,
+                "screenName":        this.name,
+                "businessUnit":      this.userData.businessUnit
+            };
+            this.dataService.updateRecordsToElementsRelation( params ).then( result => {
+                let message = result.data.message;
+                if ( message ) {
+                    this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                    this.displayErrorMessage( this.warningMessage );
+                } else {
+                    //
+                    this.isCustomElementUpdated = false;
+                }
+            } );
+        }
     }
 
     setHeaderInfo ( rowData, thisScope ) {
@@ -658,6 +690,38 @@ class CorrectiveActionController extends ComponentController {
         this.setHeaderInfo(record, scope);
         this.domain.setCaType([]);
         this.domain.setSelectedListRow(record);
+    }
+
+    saveCaType(){
+        let defer = $.Deferred();
+        let promise = defer.promise();
+        this.caTypeDomain.convertDataForServer(this.caTypeDomain.currentSelectedRecord);
+        let params = {
+            caTypeRecord: this.caTypeDomain.currentSelectedRecord,
+            businessUnit: this.userData.businessUnit,
+            isNew: this.caTypeDomain.newRecord
+        }
+        if(params.caTypeRecord.type && params.caTypeRecord.type != '') {
+            this.dataService.updateSaveCaTypeRecord(params).then(result => {
+                let data = result.data;
+                if(data.message) {
+                    defer.resolve(false);
+                } else {
+                    this.caTypeDomain.currentSelectedRecordOriginalData = data.caTypeRecord;
+                    this.caTypeDomain.convertDataForUi(this.caTypeDomain.currentSelectedRecordOriginalData);
+                    this.caTypeDomain.currentSelectedRecord = angular.copy(this.caTypeDomain.currentSelectedRecordOriginalData);
+                    this.caTypeDomain.updateCaTypeGridData();
+                    this.caTypeDomain.clearFlags();
+                    this.domain.setCaType(this.caTypeDomain.currentSelectedRecord);
+                    this.caType = this.domain.getCaType();
+                    defer.resolve(true);
+                }
+            });
+        } else {
+            this.caTypeDomain.convertDataForUi(this.caTypeDomain.currentSelectedRecord);
+            defer.resolve(false);
+        }
+        return promise;
     }
 }
 

@@ -1,4 +1,4 @@
-// LINT_TAG 925A9149668A10152D1884A183213476F91D9BBEA72652E399D90C034183E695
+// LINT_TAG 39675D2BE8EB55C527DA4BB9A73BA83F33766560F221C1990FF267F23D1B5AA4
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -16,6 +16,7 @@ import activation from './activation/activation';
 import integration from './integration/integration';
 import codeUsage from './codeUsage/codeUsage';
 import escalation from './escalation/escalation';
+import uiConfig from './uiConfig/uiConfig';
 import voidRevisionReassignment from './voidRevisionReassignment/voidRevisionReassignment';
 import caTypeRelations from './caTypeRelations/caTypeRelations';
 import caTypeRelApprovalGroup from './caTypeRelations/caTypeRelApprovalGroup/caTypeRelApprovalGroup';
@@ -26,6 +27,7 @@ import caTypeRelFactoryCode from './caTypeRelations/caTypeRelFactoryCode/caTypeR
 import caTypeRelProcessCode from './caTypeRelations/caTypeRelProcessCode/caTypeRelProcessCode';
 import caTypeRelStandardText from './caTypeRelations/caTypeRelStandardText/caTypeRelStandardText';
 import caTypeRelTaskPlanTemplate from './caTypeRelations/caTypeRelTaskPlanTemplate/caTypeRelTaskPlanTemplate';
+import caTypeRelCategoryCode from './caTypeRelations/caTypeRelCategoryCode/caTypeRelCategoryCode';
 import messageDialogBox from '../../../../messageDialogBox/messageDialogBox';
 
 let caType = angular.module('app.caType', [
@@ -37,6 +39,7 @@ let caType = angular.module('app.caType', [
         codeUsage.name,
         escalation.name,
         voidRevisionReassignment.name,
+        uiConfig.name,
         caTypeRelations.name,
         caTypeRelApprovalGroup.name,
         caTypeRelCauseCode.name,
@@ -46,6 +49,7 @@ let caType = angular.module('app.caType', [
         caTypeRelProcessCode.name,
         caTypeRelStandardText.name,
         caTypeRelTaskPlanTemplate.name,
+        caTypeRelCategoryCode.name,
         messageDialogBox.name
     ])
     .config(($stateProvider, $urlRouterProvider)=>{

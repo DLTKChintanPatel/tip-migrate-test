@@ -1,4 +1,4 @@
-// LINT_TAG 65B85EF95966B7DDB936125A66B0BD8970C69D87802D51C670AC239B5478F63D
+// LINT_TAG 591526C47A4CCF0E6ABF24BA263D6CC3863E37660578C581A8C89A27473EBBCB
 'use strict';
 import 'angular-ui';
 import angular from 'angular';
@@ -7,8 +7,8 @@ import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress';
-import Grid from '../../grid/grid';
-import caIdentificationService from '../../../../../caIdentification.svc';
+import Grid from '../../../../../../grid/grid';
+import caIdentificationService from '../../../../../caIdentification/caIdentification.svc';
 import TipAdminUIDrawer from '../../../../../../common/adminUiDrawer/adminUiDrawer';
 import ReassigneeFindForm from '../../../../../../common/reassigneeFindForm/reassigneeFindForm';
 import TipqaUi from '../../../../../../common/tipqaUi/tipqaUi';
@@ -21,8 +21,8 @@ import FactoryFindForm from '../../../../../../common/factoryFindForm/factoryFin
 import LocationFindForm from '../../../../../../common/locationFindForm/locationFindForm';
 import ZoomMemoForm from '../../../../../../common/zoomMemoForm/zoomMemoForm';
 import infoDrilldownForm from '../../../../../../common/infoDrilldownForm/infoDrilldownForm';
-import template from '../../../../../caIdentification.html!text';
-import controller from '../../../../../caIdentification.controller';
+import template from '../../../../../caIdentification/caIdentification.html!text';
+import controller from '../../../../../caIdentification/caIdentification.controller';
 
 let caTypeUiConfigCaIdentificationComponent = function(){
 	return {
@@ -35,7 +35,7 @@ let caTypeUiConfigCaIdentificationComponent = function(){
 	};
 };
 
-let caIdentification = angular.module('caTypeUiSetupCaIdentification', [
+let caIdentification = angular.module('caTypeUiConfigCaIdentification', [
     'ui.router','dx','ngSanitize','app.common', 'grid','reassigneefindform','supplierfindform','partnumberfindform',
     'ponumberfindform', 'programfindform', 'projectfindform', 'factoryfindform', 'zoommemoform', 'locationfindform',
     'infodrilldownform'
@@ -44,7 +44,7 @@ let caIdentification = angular.module('caTypeUiSetupCaIdentification', [
         $urlRouterProvider.otherwise('/');
 
         $stateProvider
-            .state('app.caType.catypeuisetup.caidentification', {
+            .state('app.catype.catypeuiconfig.caidentification', {
                 url: '/caidentification',
                 template: '<caidentification></caidentification>',
                 params: {
@@ -55,7 +55,7 @@ let caIdentification = angular.module('caTypeUiSetupCaIdentification', [
                 },
             });
     })
-.directive('catypeuisetupcaidentification', caTypeUiConfigCaIdentificationComponent)
+.directive('catypeuiconfigcaidentification', caTypeUiConfigCaIdentificationComponent)
 .factory('caIdentificationService', caIdentificationService.factory);
 
 export default caIdentification;
