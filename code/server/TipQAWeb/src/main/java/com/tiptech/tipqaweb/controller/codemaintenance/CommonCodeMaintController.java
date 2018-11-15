@@ -17,6 +17,7 @@ import com.tiptech.tipqadatamodel.domain.SaveCodeMaintenanceSubscriptionIdentReq
 import com.tiptech.tipqadatamodel.domain.SaveCodeMaintenanceSubscriptionIdentResponseDTO;
 import com.tiptech.tipqadatamodel.domain.SaveCodeMaintenanceWorkShiftRequestDTO;
 import com.tiptech.tipqadatamodel.domain.SaveCodeMaintenanceWorkShiftResponseDTO;
+import com.tiptech.tipqadatamodel.dto.AssetLimitationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AssetStatusRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CauseCodeListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ClauseCodeListRequestDTO;
@@ -111,6 +112,7 @@ import com.tiptech.tipqadatamodel.dto.WorkOrderTypeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderTypeUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderTypeUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqaservices.dto.AssetLimitationResponseDTO;
 import com.tiptech.tipqaservices.dto.AssetStatusResponseDTO;
 import com.tiptech.tipqaservices.dto.BinLocationListRequestDTO;
 import com.tiptech.tipqaservices.dto.BinLocationListResponseDTO;
@@ -1201,6 +1203,49 @@ public class CommonCodeMaintController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new AssetStatusResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/cm/assetLimitation", method = RequestMethod.PUT)
+    public AssetLimitationResponseDTO getAssetLimitation(@RequestBody AssetLimitationRequestDTO req) {
+        AssetLimitationResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = commonCodeMaintService.getAssetLimitation(req);
+            }
+        } catch (Exception e) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new AssetLimitationResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    @RequestMapping(value = "/cm/saveOrUpdateAssetLimitation", method = RequestMethod.PUT)
+    public AssetLimitationResponseDTO saveOrUpdateAssetLimitation(@RequestBody AssetLimitationRequestDTO request) {
+        AssetLimitationResponseDTO response = null;
+        try {
+            response = commonCodeMaintService.saveOrUpdateAssetLimitation(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new AssetLimitationResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/cm/deleteAssetLimitation", method = RequestMethod.PUT)
+    public AssetLimitationResponseDTO deleteAssetLimitation(@RequestBody AssetLimitationRequestDTO request) {
+        AssetLimitationResponseDTO response = null;
+        try {
+            response = commonCodeMaintService.deleteAssetLimitation(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new AssetLimitationResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }

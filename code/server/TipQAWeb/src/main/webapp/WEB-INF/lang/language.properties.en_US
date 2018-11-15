@@ -6182,3 +6182,4 @@ LAST_SHORT_VALUE_USED = Last Short Value Used
 LONG_VERSION = Long Version
 SHORT_VERSION = Short Version
 TRACE_CODE_MANAGEMENT = Trace Code Management
+DUPLICATE_TOOL_LIMITATION_CODE = A duplicate Tool Limitation Code already Exists in the database. Please re-enter.
