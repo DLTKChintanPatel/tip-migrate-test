@@ -1,4 +1,4 @@
-// LINT_TAG 455CA11227207F3846306AA8586BA402578D7FB481AACFC9232A93957357312F
+// LINT_TAG 1858700E9A969916CCC1775DED8E8B012CEAA1172C3A9645BC253D5A47A6BC7B
 'use strict';
 import $log from 'hlog';
 import CaTypeController from '../../caType.controller';
@@ -202,7 +202,7 @@ class CaTypeRelDefectLocationController extends CaTypeController {
                             caTypeCauseCdRelRecord: {
                                 caType: self.domain.currentSelectedRecord.type,
                                 defectLocation: element.defectLocation,
-                                origBusinessUnit: self.userData.businessUnit,
+                                origBusinessUnit: element.businessUnit,
                                 businessUnit: self.userData.businessUnit
                             },
                             isNew: true
@@ -225,6 +225,7 @@ class CaTypeRelDefectLocationController extends CaTypeController {
     defectLocationFindFormGridClickOK(selectedRow) {
         if(selectedRow && selectedRow.defectLocation) {
             this.selectedRelation.defectLocation = selectedRow.defectLocation;
+            this.selectedRelation.origBusinessUnit = selectedRow.businessUnit;
             this.selectedRelation.defectLocDesc = selectedRow.defectLocDesc;
             this.domain.relationDataEdited = true;
         }

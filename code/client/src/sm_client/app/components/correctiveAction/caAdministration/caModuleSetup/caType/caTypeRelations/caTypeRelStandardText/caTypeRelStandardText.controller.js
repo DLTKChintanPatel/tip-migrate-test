@@ -1,4 +1,4 @@
-// LINT_TAG AEA37E74E2E28E72F7C51C1A02DE5532C8DC4D7C407C94D37A1747618025833F
+// LINT_TAG 216A88E67C586FF7B8E4E47E4AD39F801C31A447998F46D80534AAC9DEB86C9D
 'use strict';
 import $log from 'hlog';
 import CaTypeController from '../../caType.controller';
@@ -200,7 +200,7 @@ class CaTypeRelStandardTextController extends CaTypeController {
                             caTypeStdLnRelRecord: {
                                 caType: self.domain.currentSelectedRecord.type,
                                 messagenum: element.messagenum,
-                                origBusinessUnit: self.userData.businessUnit,
+                                origBusinessUnit: element.businessUnit,
                                 businessUnit: self.userData.businessUnit
                             },
                             isNew: true
@@ -223,6 +223,7 @@ class CaTypeRelStandardTextController extends CaTypeController {
     caStdTextsFindFormGridClickOK(selectedRow) {
         if(selectedRow && selectedRow.messagenum) {
             this.selectedRelation.messagenum = selectedRow.messagenum;
+            this.selectedRelation.origBusinessUni= selectedRow.businessUnit,
             this.domain.relationDataEdited = true;
         }
     }

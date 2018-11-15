@@ -1,4 +1,4 @@
-// LINT_TAG E98CBC77E4561526A3476134E5ECFF6D6E245965DBD38D4B1DBB57887C5AA668
+// LINT_TAG 512F90A341EFA464DA6F5BE7D55FC68A930485E899DE23AAF3F5FF6AD435E11
 'use strict';
 import $log from 'hlog';
 import CaTypeController from '../../caType.controller';
@@ -204,7 +204,7 @@ class CaTypeRelFactoryCodeController extends CaTypeController {
                                 caTypeFactoryCdRelRecord: {
                                     caType: self.domain.currentSelectedRecord.type,
                                     factoryCode: element.factoryCode,
-                                    origBusinessUnit: self.userData.businessUnit,
+                                    origBusinessUnit: element.businessUnit,
                                     businessUnit: self.userData.businessUnit
                                 },
                                 isNew: true
@@ -225,6 +225,7 @@ class CaTypeRelFactoryCodeController extends CaTypeController {
         } else {
             if(selectedRows && selectedRows[0] && selectedRows[0].factoryCode) {
                 this.selectedRelation.factoryCode = selectedRows[0].factoryCode;
+                this.selectedRelation.origBusinessUnit = selectedRows[0].businessUnit;
                 this.selectedRelation.factoryDesc = selectedRows[0].factoryDesc;
                 this.domain.relationDataEdited = true;
             }
