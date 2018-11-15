@@ -1,4 +1,4 @@
-// LINT_TAG 1D7641F7087D65A91D718DBEA2D64CA732972E8CB28F9E46278566EAD9ECD04D
+// LINT_TAG C22AD71296268232D22817355903471104EB0842BD3FB91AAD2520388C2C8060
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -6,19 +6,19 @@ import 'angular-sanitize';
 import assetStatusListComponent from './assetStatusList.component';
 import assetStatusListService from './assetStatusList.svc';
 
-let assetStatusList = angular.module('assetstatusList', [
+let assetStatusList = angular.module('assetStatusList', [
 	'ui.router','dx','ngSanitize','app.common', 'grid'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
 
         $stateProvider
-            .state('app.assetstatus.assetstatuslist', {
+            .state('app.codemaintenance.assetstatus.assetstatuslist', {
                 url: '/assetstatuslist',
                 template: '<assetstatuslist></assetstatuslist>'
             });
     })
 .directive('assetstatuslist', assetStatusListComponent)
-.factory('assetstatusListService', assetStatusListService.factory);
+.factory('assetStatusListService', assetStatusListService.factory);
 
 export default assetStatusList;

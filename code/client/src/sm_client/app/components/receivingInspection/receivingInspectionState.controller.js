@@ -1,4 +1,4 @@
-// LINT_TAG C8AD1E7824D5AE94A705C586210B52235DEE8783E13C26C7B54629A2C35B92AD
+// LINT_TAG 1E8535E3958E3EC110002E4DFB4BEF1B95218AB05E128D0F288EC54DF8995C7A
 'use strict';
 import ReceivingInspectionController from './receivingInspection.controller'
 import {openRIInitiationModal} from './receivingInspectionModals/RIInitiation/RIInitiation.controller';
@@ -263,6 +263,7 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
 
     previewCriteria() {
         let params = angular.copy(this.previewCriteriaFields);
+        params.preview = true;
         this.receivingInspectionService.getRiCriteriaPreview(params).then(data => {
             if(data.message){
                 // TODO:

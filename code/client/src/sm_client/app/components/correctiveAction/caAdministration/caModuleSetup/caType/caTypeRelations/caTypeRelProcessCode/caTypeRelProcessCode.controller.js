@@ -1,4 +1,4 @@
-// LINT_TAG 3C4FB9AA2AC3EF4631D47E27BF82535B947782C35FF2BC0F69C1A26DA56F5681
+// LINT_TAG DD304353529DC94DF5DC765E4353F4B4B5107C8E79EE05A78BC94313FB7E483A
 'use strict';
 import $log from 'hlog';
 import CaTypeController from '../../caType.controller';
@@ -29,6 +29,11 @@ class CaTypeRelProcessCodeController extends CaTypeController {
         this.selectedRelation = {};
         this.selectMultipleRelation = false;
         this.gridContainer = "caTypeRelProcessCode";
+        if(this.userData.menuAccessMap.CAfrmCaTypeToProcess160 && this.userData.menuAccessMap.CAfrmCaTypeToProcess160.accessType == 'E') {
+            this.relationIsScreenReadOnly = false;
+        } else {
+            this.relationIsScreenReadOnly = true;
+        }
         this.scope.$on('CA_TYPE_RECORD_CHANGED',function(event,arg){
             self.loadGridData.call(self);
         });
@@ -97,7 +102,7 @@ class CaTypeRelProcessCodeController extends CaTypeController {
             } else {
                 e.component.selectRowsByIndexes(self.selectedRelationIndex);
             }
-            if ((e.selectedRowsData.length > 0) && (e.selectedRowsData[0].businessUnit != self.userData.businessUnit)) {
+            if (self.relationIsScreenReadOnly || ((e.selectedRowsData.length > 0) && (e.selectedRowsData[0].businessUnit != self.userData.businessUnit))) {
                 self.disableDeleteButton = true;
             } else {
                 self.disableDeleteButton = false;
@@ -105,7 +110,7 @@ class CaTypeRelProcessCodeController extends CaTypeController {
         };
 
         gridConfig.onCellClick = (e) => {
-            if (e.data && e.data.businessUnit != self.userData.businessUnit) {
+            if (self.relationIsScreenReadOnly || (e.data && e.data.businessUnit != self.userData.businessUnit)) {
                 self.disableDeleteButton = true;
                 e.component.columnOption("processCode", "allowEditing", false);
             } else {
@@ -145,7 +150,7 @@ class CaTypeRelProcessCodeController extends CaTypeController {
                         } else {
                             container.append(`${""} `);
                         }
-                        if (options.data.businessUnit == self.userData.businessUnit) {
+                        if (!self.relationIsScreenReadOnly && options.data.businessUnit == self.userData.businessUnit) {
                             container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right" ng-click="vm.openGridProcessCodeFindForm(${options.rowIndex})"></i>`)(self.scope));
                         }
                     };
@@ -204,7 +209,7 @@ class CaTypeRelProcessCodeController extends CaTypeController {
                                 caTypeProcessCdRelRecord: {
                                     caType: self.domain.currentSelectedRecord.type,
                                     processCode: element.processCode,
-                                    origBusinessUnit: self.userData.businessUnit,
+                                    origBusinessUnit: element.businessUnit,
                                     businessUnit: self.userData.businessUnit
                                 },
                                 isNew: true
@@ -225,6 +230,7 @@ class CaTypeRelProcessCodeController extends CaTypeController {
         } else {
             if(selectedRows && selectedRows[0] && selectedRows[0].processCode) {
                 this.selectedRelation.processCode = selectedRows[0].processCode;
+                this.selectedRelation.origBusinessUnit = selectedRows[0].businessUnit;
                 this.selectedRelation.processDesc = selectedRows[0].processDesc;
                 this.domain.relationDataEdited = true;
             }

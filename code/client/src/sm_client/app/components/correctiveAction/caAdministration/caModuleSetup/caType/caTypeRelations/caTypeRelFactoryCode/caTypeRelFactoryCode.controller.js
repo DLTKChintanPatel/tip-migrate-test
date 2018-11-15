@@ -1,4 +1,4 @@
-// LINT_TAG E98CBC77E4561526A3476134E5ECFF6D6E245965DBD38D4B1DBB57887C5AA668
+// LINT_TAG A46B243555FD657319DD00E03668B06896B5AA637FB8C3E349BF95B777DEE1DE
 'use strict';
 import $log from 'hlog';
 import CaTypeController from '../../caType.controller';
@@ -29,6 +29,11 @@ class CaTypeRelFactoryCodeController extends CaTypeController {
         this.selectedRelation = {};
         this.selectMultipleRelation = false;
         this.gridContainer = "caTypeRelFactoryCode";
+        if(this.userData.menuAccessMap.CAfrmCaTypeToFactory160 && this.userData.menuAccessMap.CAfrmCaTypeToFactory160.accessType == 'E') {
+            this.relationIsScreenReadOnly = false;
+        } else {
+            this.relationIsScreenReadOnly = true;
+        }
         this.scope.$on('CA_TYPE_RECORD_CHANGED',function(event,arg){
             self.loadGridData.call(self);
         });
@@ -97,7 +102,7 @@ class CaTypeRelFactoryCodeController extends CaTypeController {
             } else {
                 e.component.selectRowsByIndexes(self.selectedRelationIndex);
             }
-            if ((e.selectedRowsData.length > 0) && (e.selectedRowsData[0].businessUnit != self.userData.businessUnit)) {
+            if (self.relationIsScreenReadOnly || ((e.selectedRowsData.length > 0) && (e.selectedRowsData[0].businessUnit != self.userData.businessUnit))) {
                 self.disableDeleteButton = true;
             } else {
                 self.disableDeleteButton = false;
@@ -105,7 +110,7 @@ class CaTypeRelFactoryCodeController extends CaTypeController {
         };
 
         gridConfig.onCellClick = (e) => {
-            if (e.data && e.data.businessUnit != self.userData.businessUnit) {
+            if (self.relationIsScreenReadOnly || (e.data && e.data.businessUnit != self.userData.businessUnit)) {
                 self.disableDeleteButton = true;
                 e.component.columnOption("factoryCode", "allowEditing", false);
             } else {
@@ -145,7 +150,7 @@ class CaTypeRelFactoryCodeController extends CaTypeController {
                         } else {
                             container.append(`${""} `);
                         }
-                        if (options.data.businessUnit == self.userData.businessUnit) {
+                        if (!self.relationIsScreenReadOnly && options.data.businessUnit == self.userData.businessUnit) {
                             container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right" ng-click="vm.openGridFactoryCodeFindForm(${options.rowIndex})"></i>`)(self.scope));
                         }
                     };
@@ -204,7 +209,7 @@ class CaTypeRelFactoryCodeController extends CaTypeController {
                                 caTypeFactoryCdRelRecord: {
                                     caType: self.domain.currentSelectedRecord.type,
                                     factoryCode: element.factoryCode,
-                                    origBusinessUnit: self.userData.businessUnit,
+                                    origBusinessUnit: element.businessUnit,
                                     businessUnit: self.userData.businessUnit
                                 },
                                 isNew: true
@@ -225,6 +230,7 @@ class CaTypeRelFactoryCodeController extends CaTypeController {
         } else {
             if(selectedRows && selectedRows[0] && selectedRows[0].factoryCode) {
                 this.selectedRelation.factoryCode = selectedRows[0].factoryCode;
+                this.selectedRelation.origBusinessUnit = selectedRows[0].businessUnit;
                 this.selectedRelation.factoryDesc = selectedRows[0].factoryDesc;
                 this.domain.relationDataEdited = true;
             }

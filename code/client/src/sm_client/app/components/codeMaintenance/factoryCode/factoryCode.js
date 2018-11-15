@@ -1,4 +1,4 @@
-// LINT_TAG FAE611E62225C7838E97BE3FFF5355858A13EC0FAA09D0C01FB7A22D02F6E04D
+// LINT_TAG E6811120F2F7FB52DC30A1C5CE1D362CD89CFD242BC362EC92CD99620F85DF30
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -10,7 +10,6 @@ import factoryCodeQuery from './factoryCodeQuery/factoryCodeQuery';
 import factoryCodeList from './factoryCodeList/factoryCodeList';
 import factoryCodeFormView from './factoryCodeFormView/factoryCodeFormView';
 import factoryCodeDomain from './factoryCode.domain';
-
 import 'angular-ui-sortable';
 
 let factoryCode = angular.module('factorycode', [
@@ -22,7 +21,6 @@ let factoryCode = angular.module('factorycode', [
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
-
         $stateProvider
             .state('app.codemaintenance.factorycode', {
                 abstract: false,

@@ -1,4 +1,4 @@
-// LINT_TAG 5BE1462DAFCA3782B0088079E2187F908DD694FC44136086AB6B7B3B610673E7
+// LINT_TAG A788C684BFE1CEDBB59FD23A357EF7FCA7BDDAB81C5BC5340A69F7240056D89D
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 import './nonconformance/nonconformance';
@@ -55,8 +55,6 @@ import './processToCommonRelation/processToCommonRelation';
 import './serialAssign/serialAssign';
 import './codeMaintenance/dataSegment/dataSegment';
 import './codeMaintenance/approvalGroup/approvalGroup';
-import './codeMaintenance/assetStatus/assetStatus';
-
 import './workInstruction/workInstruction';
 import './accessControl/accessControl';
 import './receivingInspection/receivingInspection';
@@ -64,14 +62,14 @@ import './receivingInspection/receivingInspection';
 import './codeMaintenance/dmCategory/dmCategory';
 import './codeMaintenance/keyWord/keyWord';
 import './codeMaintenance/department/department';
-
-
 import './auditAdministration/auditTypeToCommonCrit/amAuditTypeToCommonRelation';
 import './auditAdministration/commodityToCommonCrit/amCommodityToCommonRelation';
 import './auditAdministration/processToCommonCrit/amProcessToCommonRelation';
 import './auditAdministration/partGroupToCommonCrit/amPartGroupToCommonRelation';
+import './riAdministration/moduleSetup/riParameters/riParameters.js';
 import './auditAdministration/amCommonCriteria/amCommonCriteria';
 import './auditAdministration/amSpecificCriteria/amSpecificCriteria';
+//import './codeMaintenance/assetStatus/assetStatus';
 
 import DataService from '../common/dataservice/dataService';
 import error from './error/error';
@@ -147,10 +145,13 @@ export default angular.module( 'app.components', [
     'app.amcommoditytocommonrelation',
     'app.amprocesstocommonrelation',
     'app.ampartgrouptocommonrelation',
+
     'app.keyword',
-    'app.assetstatus',
+    //'app.assetstatus',
     'app.amcommoncriteria',
-    'app.amspecificcriteria'
+    'app.amspecificcriteria',
+    'app.riparameters'
+
 ] )
     .controller( 'ComponentController', ComponentController );
 

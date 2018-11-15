@@ -1,4 +1,4 @@
-// LINT_TAG C9CCC8A0076F2B5D10C2EC6645C2B4DD86BFBD9748BD44D116A942646D8C65EA
+// LINT_TAG ACCBD82C0071C20A93F2EB58DD713B8049EFA5CAA43CBDD9F6714E55BFD25E4B
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2210,6 +2210,17 @@ class AppController extends ComponentController {
                             },
                         ]
                     }]
+                }, {
+                    "menuName": lang.ADMINISTRATION,
+                    "ul": [{
+                        "name": lang.MODULE_SETUP,
+                        "li": [{
+                            "isVisible": this.userCanViewPage('RIfrmRiSetup480'),
+                            "name": lang.RI_PARAMETERS,
+                            "url": "app.riparameters.revisionhistory",
+                            "accessType": this.userData.menuAccessMap["RIfrmRiSetup480"] ? this.userData.menuAccessMap["RIfrmRiSetup480"].accessType : "N"
+                        }, ]
+                    }]
                 }]
             }
         };
@@ -2705,9 +2716,10 @@ class AppController extends ComponentController {
                                 "name": lang.MODULE_SETUP,
                                 "li": [
                                     {
-                                        "isVisible": true,//TODO: need to update
+                                        "isVisible": this.userCanViewPage('CAfrmCaType416'),
                                         "name": lang.CA_TYPE,
-                                        "url": "app.catype.catypelist"
+                                        "url": "app.catype.catypelist",
+                                        "accessType": this.userData.menuAccessMap["CAfrmCaType416"] ? this.userData.menuAccessMap["CAfrmCaType416"].accessType : "N"
                             }
                         ]
                             }
@@ -2758,13 +2770,13 @@ class AppController extends ComponentController {
                                 {
                                     "isVisible": this.userCanViewPage('GTfrmGtCategoryCodes262'),
                                     "name": lang.ASSET_CATEGORY, 
-                                    "url": "app.assetstatus.assetstatusquery", //TODO: url
+                                    "url": "app.codemaintenance.assetstatus.assetstatusquery", //TODO: url
                                     "accessType": this.userData.menuAccessMap["GTfrmGtCategoryCodes262"] ? this.userData.menuAccessMap["GTfrmGtCategoryCodes262"].accessType : "N"
                                 } ,                                
                                 {
                                     "isVisible": this.userCanViewPage('GTfrmGtToolClass262'),
                                     "name": lang.ASSET_CLASSIFICATION,
-                                    "url": "#", //TODO: url
+                                    "url": "app.codemaintenance.assetstatus.assetstatusquery", //TODO: url
                                     "accessType": this.userData.menuAccessMap["GTfrmGtToolClass262"] ? this.userData.menuAccessMap["GTfrmGtToolClass262"].accessType : "N"
                                 }  ,                                
                                 {
@@ -2782,7 +2794,7 @@ class AppController extends ComponentController {
                                 {
                                     "isVisible":this.userCanViewPage('GTtsToolStatus262'),
                                     "name": lang.ASSET_STATUS,
-                                    "url": "app.assetstatus.assetstatusquery",
+                                    "url": "app.codemaintenance.assetstatus.assetstatusquery",
                                     "accessType": this.userData.menuAccessMap["GTtsToolStatus262"] ? this.userData.menuAccessMap["GTtsToolStatus262"].accessType : "N"
                                 }  ,                                
                                 {

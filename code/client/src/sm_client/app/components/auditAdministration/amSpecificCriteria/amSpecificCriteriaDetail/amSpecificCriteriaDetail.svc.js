@@ -1,4 +1,4 @@
-// LINT_TAG CD9CC91E5B24325D73D53EA0BA4B8A81E16BC672F340E0A4D29411208D602EF8
+// LINT_TAG 130F0DA0AC47EA3A8B9D4CC91C21630199A221E16E64EC00C65E52797D372B3D
 'use strict';
 
 class amSpecificCriteriaDetailService {
@@ -8,10 +8,6 @@ class amSpecificCriteriaDetailService {
 
     getDescriptionListsData(){
         return this.dataService.getAmCriteriaDropDownInfo().then(result => result.data);
-    }
-
-    getAqlSampleList(request){
-        return this.dataService.getAqlSampleList(request).then(result => result.data);
     }
 
     getMemoText(request) {

@@ -1,72 +1,60 @@
-// LINT_TAG 3E41008E7D342E1C21231C19976EDED08736E9845D40C8D217AD4B218603B0B1
+// LINT_TAG C4A81672E96D2D41FCC4C08875BF4A6B1E60CEBEBEAFBCE249D1B01CD49D75E4
 'use strict';
 import $log from 'hlog';
-import AssetStatusController from '../assetStatus.controller';
-import GridController from '../../../grid/grid.controller';
-import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig } from '../../../grid/grid.controller';
+import AssetStatusController from '../assetStatus.controller'
 
 class AssetStatusQueryController extends AssetStatusController {
-    constructor(assetStatusQueryService, dataService, $state, AssetStatusDomain, $stateParams, $q, $scope, $location, $timeout, approvalgroupservice) {
-        super('assetStatusQueryService', dataService, AssetStatusDomain, assetStatusQueryService, $state, $stateParams, $q, $scope, $timeout, $location);
+    constructor(assetStatusQueryService, dataService, $state, assetstatusdomain, $stateParams, $q, $scope, $location, $timeout, assetstatusservice) {
+        super(assetStatusQueryService, dataService, $state, assetstatusdomain, $stateParams, $q, $scope);
         this.scope = $scope;
-        this.location =  $location;
+        this.location = $location;
+        this.$state = $state;
         this.fromState = $stateParams.fromState;
         this.assetStatusQueryService = assetStatusQueryService;
         this.parentScope = $scope.$parent.$parent.vm;
-        super.activate();
-        this.domain = AssetStatusDomain;
-        this.domain.clear();
-        this.warningMessage = ""
-        this.initializeVariables();
-        let self1= this;
-        $scope.$on('LANGUAGE_READY', function (event, arg) {
-            self1.vari = self.dataService.returnLanguage();
-        });
+        this.assetStatusService = assetstatusservice;
+        this.domain = assetstatusdomain;
+        $scope.$on( 'RECORD_CHANGED', function ( ) {
+            $log.info( 'recordChanged' );
+        } );
+    } 
+    clearQuery(){
+        $log.info( 'clearQuery' );
+        this.domain.queryData = [];
     }
 
-    initializeVariables(){
-        this.segmentName = "";
-        this.appliesToOperation = undefined;
-        this.appliesToNc = undefined;
-        this.appliesToRi = undefined;
-        this.domain.deleteDisable = true;
-        this.domain.createNewDisable = true;
-        this.domain.saveDataDisable = true;
-    }
-
-    performQuery(){
-        let params ={
-            "assetStatus": this.domain.queryData.assetStatus,
-            "groupName": this.domain.queryData.groupName ? this.domain.queryData.groupName : "",
-            "businessUnit": this.userData.businessUnit,
-            "forceLoginidUse": this.domain.queryData.forceLoginidUse == true ? "T" : (this.domain.queryData.forceLoginidUse == false ? 'F' : this.domain.queryData.forceLoginidUse),
-            "sendReminderEmail": this.domain.queryData.sendReminderEmail == true ? "T" : (this.domain.queryData.sendReminderEmail == false ? 'F' : this.domain.queryData.sendReminderEmail),
-            "rstatus": this.domain.active == true ? "A" : "I"
+    queryData(){
+        $log.info( 'queryData' );
+        let params = {
+            assetCode: this.domain.queryData.assetCode,
+            assetDesc: this.domain.queryData.assetDesc,
+            RStatus: this.domain.active == true ? "A" : "I",
+            businessUnit: this.userData.businessUnit,
+            appliesToAm: this.convertCheckbox(this.domain.queryData.appliesToAm),
+            appliesToIp: this.convertCheckbox(this.domain.queryData.appliesToIp),
+            appliesToRi: this.convertCheckbox(this.domain.queryData.appliesToRi),
+            appliesToNc: this.convertCheckbox(this.domain.queryData.appliesToNc),
+            appliesToCa: this.convertCheckbox(this.domain.queryData.appliesToCa),
+            appliesToDm: this.convertCheckbox(this.domain.queryData.appliesToDm)
         };
-        this.assetStatusQueryService.findAssetStatus(params).then(data =>{
-            $log.info("findAssetStatus: ", data);
-            if(data.message){
-                this.warningMessage = this.getVariMessage(data.message);
-                angular.element("#warningModal").modal("show");
-            }
-            else{
-                if(data.groupList){
-                    this.domain.assetstatusGridData = data.groupList
-                } else{
-                    this.domain.assetstatusGridData = []
+        this.listAssetStatus( params )
+            .then( data => {
+                $log.info( 'listAssetStatus: ', data );
+                if ( data.message ) {
+                    this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    angular.element('#warningMesslistAssetStatusQuery').modal('show');
+                } else {
+                    this.domain.originalGridData = data.gAssetStatusList;
+                    this.domain.currentRecordIndex = null;
+                    this.domain.currentSelectedRecord = null;
+                    this.navToListTab();
                 }
-                this.domain.firstLoad = true;
-                this.domain.currentSelectedRecord = {};
-                this.$state.go("app.assetstatus.assetstatusquery");
-            }
-        });
+            } );
     }
 
-    clear(){
-        this.domain.active = true;
-        this.domain.clearQueryData();
+    listAssetStatus( params ) {
+        return this.dataService.listAssetStatus(params).then(result => result.data);
     }
-  
 }
 
 export default AssetStatusQueryController;

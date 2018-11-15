@@ -1,4 +1,4 @@
-// LINT_TAG 1C3634415423209BFEBAF3DE55AC445A0D02F92A5CAE004573BA163996A1CE2A
+// LINT_TAG 5BFAE9A015D77B80AD9C239AF20A04D5142E31FA0C301F24E70810068873C41C
 'use strict';
 import template from './amSpecificCriteriaDetail.html!text';
 import controller from './amSpecificCriteriaDetail.controller';

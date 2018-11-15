@@ -1,4 +1,4 @@
-// LINT_TAG 8B3573B5DBA911F59480402AC65D264018BDE4904AD08E4E83F3A8556B6576E3
+// LINT_TAG FD07040CB39F5DF91109B0388A1F9C6438C9C818958FB481D30890417A0AD0F0
 'use strict';
 import $log from 'hlog';
 import CaTypeController from '../../caType.controller';
@@ -29,6 +29,11 @@ class CaTypeRelCategoryCodeController extends CaTypeController {
         this.selectedRelation = {};
         this.selectMultipleRelation = false;
         this.gridContainer = "caTypeRelCategoryCode";
+        if(this.userData.menuAccessMap.CAfrmCaTypeToCategory160 && this.userData.menuAccessMap.CAfrmCaTypeToCategory160.accessType == 'E') {
+            this.relationIsScreenReadOnly = false;
+        } else {
+            this.relationIsScreenReadOnly = true;
+        }
         this.scope.$on('CA_TYPE_RECORD_CHANGED',function(event,arg){
             self.loadGridData.call(self);
         });
@@ -97,7 +102,7 @@ class CaTypeRelCategoryCodeController extends CaTypeController {
             } else {
                 e.component.selectRowsByIndexes(self.selectedRelationIndex);
             }
-            if ((e.selectedRowsData.length > 0) && (e.selectedRowsData[0].businessUnit != self.userData.businessUnit)) {
+            if (self.relationIsScreenReadOnly || ((e.selectedRowsData.length > 0) && (e.selectedRowsData[0].businessUnit != self.userData.businessUnit))) {
                 self.disableDeleteButton = true;
             } else {
                 self.disableDeleteButton = false;
@@ -105,7 +110,7 @@ class CaTypeRelCategoryCodeController extends CaTypeController {
         };
 
         gridConfig.onCellClick = (e) => {
-            if (e.data && e.data.businessUnit != self.userData.businessUnit) {
+            if (self.relationIsScreenReadOnly || (e.data && e.data.businessUnit != self.userData.businessUnit)) {
                 self.disableDeleteButton = true;
                 e.component.columnOption("caCategory", "allowEditing", false);
             } else {
@@ -145,7 +150,7 @@ class CaTypeRelCategoryCodeController extends CaTypeController {
                         } else {
                             container.append(`${""} `);
                         }
-                        if (options.data.businessUnit == self.userData.businessUnit) {
+                        if (!self.relationIsScreenReadOnly && options.data.businessUnit == self.userData.businessUnit) {
                             container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right" ng-click="vm.openGridCategoryCodeFindForm(${options.rowIndex})"></i>`)(self.scope));
                         }
                     };
@@ -200,7 +205,7 @@ class CaTypeRelCategoryCodeController extends CaTypeController {
                             caTypeCategoryCdRelRecord: {
                                 caType: self.domain.currentSelectedRecord.type,
                                 caCategory: element.caCategory,
-                                origBusinessUnit: self.userData.businessUnit,
+                                origBusinessUnit: element.businessUnit,
                                 businessUnit: self.userData.businessUnit
                             },
                             isNew: true
@@ -223,6 +228,7 @@ class CaTypeRelCategoryCodeController extends CaTypeController {
     caCategoryFindFormGridClickOK(selectedRow) {
         if(selectedRow && selectedRow.caCategory) {
             this.selectedRelation.caCategory = selectedRow.caCategory;
+            this.selectedRelation.origBusinessUnit= selectedRow.businessUnit;
             this.selectedRelation.categoryDesc = selectedRow.caCategoryDesc;
             this.domain.relationDataEdited = true;
         }

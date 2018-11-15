@@ -1,4 +1,4 @@
-// LINT_TAG 96CE33772A121878B603B603FEAE740F588F2F261F91DD823C80C01E6A0685F8
+// LINT_TAG 66839559539131670F74A4429315C4AE769E7E01864375A869614D461752FD76
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -43,9 +43,6 @@ import locationCode from './locationCode/locationCode';
 import partGroup from './partGroup/partGroup';
 import exportLicense from './exportLicense/exportLicense';
 import assetStatus from './assetStatus/assetStatus';
-
-// import assetStatus from './assetStatus/assetStatus';
-// import assetstatusQuery from './assetStatus/assetStatusQuery';
 import 'angular-ui-sortable';
 
 

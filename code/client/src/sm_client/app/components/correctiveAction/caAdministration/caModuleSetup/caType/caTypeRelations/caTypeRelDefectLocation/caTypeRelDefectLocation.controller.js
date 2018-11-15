@@ -1,4 +1,4 @@
-// LINT_TAG 455CA11227207F3846306AA8586BA402578D7FB481AACFC9232A93957357312F
+// LINT_TAG E83D605436EE94C55BE9FF93124AAC12A9B7942E7E49956249099911DB4DDE0A
 'use strict';
 import $log from 'hlog';
 import CaTypeController from '../../caType.controller';
@@ -29,6 +29,11 @@ class CaTypeRelDefectLocationController extends CaTypeController {
         this.selectedRelation = {};
         this.selectMultipleRelation = false;
         this.gridContainer = "caTypeRelDefectLocation";
+        if(this.userData.menuAccessMap.CAfrmCaTypeToDefLoc160 && this.userData.menuAccessMap.CAfrmCaTypeToDefLoc160.accessType == 'E') {
+            this.relationIsScreenReadOnly = false;
+        } else {
+            this.relationIsScreenReadOnly = true;
+        }
         this.scope.$on('CA_TYPE_RECORD_CHANGED',function(event,arg){
             self.loadGridData.call(self);
         });
@@ -97,7 +102,7 @@ class CaTypeRelDefectLocationController extends CaTypeController {
             } else {
                 e.component.selectRowsByIndexes(self.selectedRelationIndex);
             }
-            if ((e.selectedRowsData.length > 0) && (e.selectedRowsData[0].businessUnit != self.userData.businessUnit)) {
+            if (self.relationIsScreenReadOnly || ((e.selectedRowsData.length > 0) && (e.selectedRowsData[0].businessUnit != self.userData.businessUnit))) {
                 self.disableDeleteButton = true;
             } else {
                 self.disableDeleteButton = false;
@@ -105,7 +110,7 @@ class CaTypeRelDefectLocationController extends CaTypeController {
         };
 
         gridConfig.onCellClick = (e) => {
-            if (e.data && e.data.businessUnit != self.userData.businessUnit) {
+            if (self.relationIsScreenReadOnly || (e.data && e.data.businessUnit != self.userData.businessUnit)) {
                 self.disableDeleteButton = true;
                 e.component.columnOption("defectLocation", "allowEditing", false);
             } else {
@@ -145,7 +150,7 @@ class CaTypeRelDefectLocationController extends CaTypeController {
                         } else {
                             container.append(`${""} `);
                         }
-                        if (options.data.businessUnit == self.userData.businessUnit) {
+                        if (!self.relationIsScreenReadOnly && options.data.businessUnit == self.userData.businessUnit) {
                             container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right" ng-click="vm.openGridDefectLocationFindForm(${options.rowIndex})"></i>`)(self.scope));
                         }
                     };
@@ -202,7 +207,7 @@ class CaTypeRelDefectLocationController extends CaTypeController {
                             caTypeCauseCdRelRecord: {
                                 caType: self.domain.currentSelectedRecord.type,
                                 defectLocation: element.defectLocation,
-                                origBusinessUnit: self.userData.businessUnit,
+                                origBusinessUnit: element.businessUnit,
                                 businessUnit: self.userData.businessUnit
                             },
                             isNew: true
@@ -225,6 +230,7 @@ class CaTypeRelDefectLocationController extends CaTypeController {
     defectLocationFindFormGridClickOK(selectedRow) {
         if(selectedRow && selectedRow.defectLocation) {
             this.selectedRelation.defectLocation = selectedRow.defectLocation;
+            this.selectedRelation.origBusinessUnit = selectedRow.businessUnit;
             this.selectedRelation.defectLocDesc = selectedRow.defectLocDesc;
             this.domain.relationDataEdited = true;
         }

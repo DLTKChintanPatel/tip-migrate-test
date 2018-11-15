@@ -1,45 +1,35 @@
-// LINT_TAG 8D8CA887B0298011CDD165AC38E6B9D1FCB2EDADE618DE5FD01134D1FBF820DB
+// LINT_TAG 590D4A3F04BBE2F0F0A99C1024D0A96207F882C126D11FBD1E9C738AFA9BEA7
 'use strict';
 import $log from 'hlog';
-import ComponentController from '../../components.controller';
-import GridController from '../../grid/grid.controller';
-import { getGridInstance, getToolBarConfig, initGridStateStoring, gridDoubleClick } from '../../grid/grid.controller';
+import CodeMaintenanceController from '../codeMaintenance.controller';
 
-class AssetStatusController extends ComponentController {
-    constructor ( name, dataService, asssetstatusdomain, assetstatusservice, $state, $stateParams, $q, $scope, $timeout ) {
-        super( name, dataService, $state, $q, $scope );
-        this.domain = asssetstatusdomain;
+class AssetStatusController extends CodeMaintenanceController {
+    constructor(assetstatusservice, dataService, $state, assetstatusdomain, $stateParams, $q, $scope) {
+        super('assetsStatus', dataService, assetstatusdomain, $state, $stateParams, $q, $scope);
+        this.domain = assetstatusdomain;
         this.Scope = $scope.vm;
-        this.scope = $scope;
-        this.$state = $state;
-        // this.$stateParams = $stateParams;
+        this.segmentScope = $scope;
         this.dataService = dataService;
         this.userData = this.dataService.getUser().getUserData();
-        this.assetstatusservice = assetstatusservice;
+        this.assetStatusService = assetstatusservice;
         this.vari = this.dataService.returnLanguage();
-
-        this.domain.viewOnly = true;
-        this.domain.createNewDisable = true;
-        this.domain.deleteDisable = true;
-        this.domain.saveDataDisable = true;
-        this.domain.saveDataDisable = true;
-        if (this.userData.menuAccessMap.ACfrmGApprGroups330) {
-            if (this.userData.menuAccessMap.ACfrmGApprGroups330.accessType == "E") {
-                this.domain.viewOnly = false;
-                this.domain.createNewDisable = false;
-            }
-        }
 
         if ( !this.vari ) {
             this.initLanguage( $timeout );
         }
+
+        if($stateParams && $stateParams.accessType && $stateParams.accessType == "E"){
+            this.domain.viewOnly = false;
+        }else{
+            this.domain.viewOnly = true;
+        }
         
         let self = this;
-        $scope.$on('UPDATE_LANG', function (event, arg) {
+        $scope.$on('UPDATE_LANG', function ( ) {
             self.vari = self.dataService.returnLanguage();
         });
-        $scope.$on('tip:logout', (event) => {
-            $log.info("ApprovalGroupController tip:logout");
+        $scope.$on('tip:logout', ( ) => {
+            $log.info("OperationCodeController tip:logout");
             this.removeOrAddListeners(false);
             var doLogout = this.cleanup("tip:logout");
             if ( angular.isUndefined(doLogout) ) {
@@ -54,106 +44,134 @@ class AssetStatusController extends ComponentController {
 
     }
 
-    getLoginIdRelationByModule( allRelations, module ) {
-        let relationForModule = allRelations.filter( relation => {
-            return relation.appliesToModule == module;
-        })
-        return relationForModule;
+    triggerSave(){
+        this.segmentScope.$broadcast('SAVE_DATA');
     }
 
-    saveRecord(record) {
-        let idx = this.domain.approvalGroupGridData.findIndex( function(elem) {
-            return (elem.approvalGroup == record.approvalGroup && elem.businessUnit == record.businessUnit);
-        });
-        let done = false;
-        let params = angular.copy(record);
-        return this.dataService.updateApprovalGroup(params).then( data => {
-            $log.info("updateApprovalGroup:", data);
-            if (data.data.message) {
-                this.warningMessage = this.getVariMessage(data.data.message);
-                angular.element("#agWarningModal").modal("show");
-            } else {
-                done = data.data.success;
-                if (done) {
-                    if (idx < 0) {
-                        let newrec = angular.copy(record);
-                        this.domain.approvalGroupGridData.push(newrec);
-                        this.domain.currentSelectedRecord = newrec;
-                        this.domain.currentRecordIndex = this.domain.approvalGroupGridData.length - 1;
-                    } else {
-                        this.domain.currentSelectedRecord = this.domain.approvalGroupGridData[idx];
-                        angular.copy(record, this.domain.currentSelectedRecord);
-                        this.domain.currentRecordIndex = idx;
-                    }
+    saveData(record){
+
+        let params = {
+            isNew: this.domain.newRecord,
+            factoryRecord: record,
+            businessUnit: this.userData.businessUnit
+        }
+
+        this.saveUpdateAssetStatus( params )
+            .then( data => {
+                $log.info( 'saveUpdateAssetStatus: ', data );
+                if ( data.message ) {
+                    this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    angular.element('#warningMessAssetStatus').modal('show');
                 } else {
-                    // should never get here
-                    this.warningMessage = this.vari[0].UPDATE_FAILED;
-                    angular.element("#agWarningModal").modal("show");
-                }
-            }
-        });
-    }
-
-    updateRecord(record, newStatus) {
-        let idx = this.domain.approvalGroupGridData.findIndex( function(elem) {
-            return (elem.approvalGroup == record.approvalGroup && elem.businessUnit == record.businessUnit);
-        });
-        let done = false;
-        let params = angular.copy(record);
-        params.rstatus = newStatus;
-        this.dataService.updateApprovalGroup(params).then( data => {
-            $log.info("updateApprovalGroup:", data);
-            if (data.data.message) {
-                this.warningMessage = this.getVariMessage(data.data.message);
-                angular.element("#agWarningModal").modal("show");
-            } else {
-                done = data.data.success;
-                if (!done) {
-                    // should never get here
-                    this.warningMessage = this.vari[0].UPDATE_FAILED;
-                    angular.element("#agWarningModal").modal("show");
-                }
-                if ( done && idx >= 0 ) {
-                    this.domain.approvalGroupGridData.splice(idx, 1);
-                    if (this.domain.approvalGroupGridData.length > 0) {
-                        this.domain.currentRecordIndex = 0;
-                        this.domain.currentSelectedRecord = this.domain.approvalGroupGridData[0];
+                    this.domain.currentSelectedRecord = data.assetRecord;
+                    if ( this.domain.newRecord == true ) {
+                        this.domain.originalGridData.push( data.assetRecord );
+                        this.domain.currentRecordIndex = ( this.domain.originalGridData.length - 1 );
                     } else {
-                        this.domain.currentRecordIndex = -1;
-                        this.domain.currentSelectedRecord = {};
+                        this.domain.originalGridData[this.domain.currentRecordIndex] = data.assetRecord;
                     }
+                    this.domain.saveCancel();
+                    this.segmentScope.$broadcast('RECORD_CHANGED');
                 }
-            }
-        });
+            } );
         
     }
 
-    // save data
-    saveData(){
-        this.scope.$broadcast('SAVE_DATA');
-    }
-
     cancelData(){
-        this.scope.$broadcast('CANCEL_DATA');
-    }
-
-    createRecord(){
-        $log.info("createRecord");
-        if (this.$state.current.name != 'app.approvalgroup.approvalgroupformview') {
-            this.$state.go('app.approvalgroup.approvalgroupformview', {redirectToState: 'new'});
-        } else {
-            this.scope.$broadcast('CREATE_RECORD');
+        if(this.domain.newRecord){
+            if(this.domain.currentSelectedRecord){
+                this.domain.saveCancel();
+                this.segmentScope.$broadcast('CANCEL_DATA');
+            }else{
+                this.domain.saveCancel();
+                this.navToQueryTab();
+            }
+        }else{
+            this.domain.saveCancel();
+            this.segmentScope.$broadcast('CANCEL_DATA');
         }
+        
     }
 
-    deleteRecord(){
-        this.updateRecord(this.domain.currentSelectedRecord, "I");
-        this.scope.$broadcast('DELETE_RECORD');
+    createNewSegment(){
+        this.domain.createRecord();
+        this.navToFormViewTab();
+        this.segmentScope.$broadcast('CREATE_DATA');
     }
 
-    reactivate(){
-        this.updateRecord(this.domain.currentSelectedRecord, "A");
-        this.scope.$broadcast('REACTIVATE_RECORD');
+    triggerDelete(){
+        this.warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
+        angular.element('#cmWarningDelete').modal('show');
+    }
+
+    deleteSegment(){
+
+        let params = {
+            isNew: false,
+            assetRecord: this.domain.currentSelectedRecord,
+            businessUnit: this.userData.businessUnit
+        }
+        params.assetRecord.RStatus = "I";
+
+        this.saveUpdateAssetStatus( params )
+            .then( data => {
+                $log.info( 'saveUpdateAssetStatus: ', data );
+                if ( data.message ) {
+                    this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    angular.element('#warningMessAssetStatus').modal('show');
+                } else {
+                    this.domain.originalGridData.splice(this.domain.currentRecordIndex,1);
+                    if(this.domain.originalGridData.length > 0){
+                        if(this.domain.currentRecordIndex == 0){
+                            this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
+                        }else{
+                            this.domain.currentRecordIndex--;
+                            this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
+                        }
+                        this.domain.saveCancel();
+                        this.segmentScope.$broadcast('DELETE_DATA');
+                    }else{
+                        this.domain.currentSelectedRecord = null;
+                        this.domain.saveCancel();
+                        this.navToQueryTab();
+                    }
+                }
+            } );
+    }
+
+    reactivateSegment(){
+
+        let params = {
+            isNew: false,
+            factoryRecord: this.domain.currentSelectedRecord,
+            businessUnit: this.userData.businessUnit
+        }
+        params.assetRecord.RStatus = "A";
+
+        this.saveUpdateAssetStatus( params )
+            .then( data => {
+                $log.info( 'saveUpdateAssetStatus: ', data );
+                if ( data.data.message ) {
+                    this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    angular.element('#warningMessAssetStatus').modal('show');
+                } else {
+                    this.domain.originalGridData.splice(this.domain.currentRecordIndex,1);
+                    if(this.domain.originalGridData.length > 0){
+                        if(this.domain.currentRecordIndex == 0){
+                            this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
+                        }else{
+                            this.domain.currentRecordIndex--;
+                            this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
+                        }
+                        this.domain.saveCancel();
+                        this.segmentScope.$broadcast('DELETE_DATA');
+                    }else{
+                        this.domain.currentSelectedRecord = null;
+                        this.domain.saveCancel();
+                        this.navToQueryTab();
+                    }
+                }
+            } );
     }
 
     prevRecord() {
@@ -186,7 +204,7 @@ class AssetStatusController extends ComponentController {
 
     setRecord(record) {
         this.domain.currentSelectedRecord = record;
-        this.scope.$broadcast('RECORD_CHANGED');
+        this.segmentScope.$broadcast('RECORD_CHANGED');
     }
 
     allowPrev () {
@@ -197,7 +215,31 @@ class AssetStatusController extends ComponentController {
         return ( this.domain.originalGridData && this.domain.saveDataDisable && this.domain.currentRecordIndex < ( this.domain.originalGridData.length - 1 ) ) ? true : false;
     }
 
+    navToListTab(){
+        this.$state.go('app.codemaintenance.assetstatuslist');
+    }
 
+    navToQueryTab(){
+        this.$state.go('app.codemaintenance.assetstatusquery');
+    }
+
+    navToFormViewTab(){
+        this.$state.go('app.codemaintenance.assetstatusformview');
+    }
+
+    convertCheckbox(value) {
+        if (value == true) {
+            return 'T';
+        } else if (value == false) {
+            return 'F';
+        } else {
+            return null;
+        }
+    }
+
+    saveUpdateAssetStatus(params) {
+        return this.dataService.saveUpdateAssetStatus(params).then(result => result.data);
+    }
 }
 
 export default AssetStatusController;

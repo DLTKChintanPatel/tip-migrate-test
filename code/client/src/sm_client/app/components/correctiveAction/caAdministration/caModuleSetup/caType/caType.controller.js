@@ -1,4 +1,4 @@
-// LINT_TAG F2B6A90AC83294139D276CB857BE47E0F50713F6F9ADBB27F70DCE75CD446D8E
+// LINT_TAG 79844A3344C3D9E9E80E2887A10FCDA99D1D8EBD5ED988211AF42FF7D2F1699
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../../components.controller';
@@ -35,12 +35,11 @@ class CaTypeController extends ComponentController {
             }
         });
 
-        // let accessType = this.userData.menuAccessMap.ACfrmGCaType330.accessType;
-        // if (accessType == 'E') {
-        //     this.readOnly = false;
-        // } else {
-        //     this.readOnly = true;
-        // }
+        if(this.userData.menuAccessMap.CAfrmCaType416 && this.userData.menuAccessMap.CAfrmCaType416.accessType == 'E' && this.userData.businessUnit == this.domain.currentSelectedRecord.businessUnit) {
+            this.domain.isScreenReadOnly = false;
+        } else {
+            this.domain.isScreenReadOnly = true;
+        }
 
         if(!this.$state.previousState.name.includes("app.catype")){
             this.domain.clear();
@@ -49,6 +48,11 @@ class CaTypeController extends ComponentController {
 
     setRecord(record) {
         this.domain.currentSelectedRecord = record;
+        if(this.userData.menuAccessMap.CAfrmCaType416 && this.userData.menuAccessMap.CAfrmCaType416.accessType == 'E' && this.userData.businessUnit == this.domain.currentSelectedRecord.businessUnit) {
+            this.domain.isScreenReadOnly = false;
+        } else {
+            this.domain.isScreenReadOnly = true;
+        }
         this.domain.currentSelectedRecordOriginalData = angular.copy(this.domain.currentSelectedRecord);
         this.Scope.$broadcast('CA_TYPE_RECORD_CHANGED');
     }
@@ -63,7 +67,7 @@ class CaTypeController extends ComponentController {
         this.domain.saveDataDisable = false;
     }
 
-        prevRecord() {
+    prevRecord() {
         if (this.domain.caTypeGridResults && this.domain.caTypeGridResults.length > 1 && this.domain.currentRecordIndex > 0) {
             this.domain.currentRecordIndex--;
             this.setRecord(this.domain.caTypeGridResults[this.domain.currentRecordIndex]);

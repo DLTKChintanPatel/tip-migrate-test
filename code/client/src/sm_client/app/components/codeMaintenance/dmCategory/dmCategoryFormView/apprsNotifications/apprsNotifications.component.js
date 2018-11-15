@@ -1,4 +1,4 @@
-// LINT_TAG 9BD298D3A9E30CD03EC695206BE562AC97208F50DEF44FE7569CCB4A38B695B9
+// LINT_TAG 34585EA4F421FA8F34767C1C1401DB19603182D974D656057F6C7FDDC1CDCCF2
 'use strict';
 import template from './apprsNotifications.html!text';
 import controller from './apprsNotifications.controller';

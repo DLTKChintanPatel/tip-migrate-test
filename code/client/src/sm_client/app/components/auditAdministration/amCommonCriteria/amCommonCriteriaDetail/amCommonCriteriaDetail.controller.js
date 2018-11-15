@@ -1,4 +1,4 @@
-// LINT_TAG 778097AA3791B8648C083F7584EC17AB289E023BC852F9428134783E3C648D33
+// LINT_TAG 6C3C741CCB75000BED3FFC7CB4A6B3399413A8E06F8F3FB5BE95EB1257CA36F
 'use strict';
 import $log from 'hlog';
 import AmCommonCriteriaController from '../amCommonCriteria.controller';
@@ -180,9 +180,9 @@ class AmCommonCriteriaListController extends AmCommonCriteriaController {
             return this.amCommonCriteriaDetailService.getMemoText( memoTextReqDto )
                 .then( data => {
                     if ( data && data.memoHtml !== null && data.memoHtml !== "" ) {
-                        this.amspecificcriteriadomain.memoText = data.memoHtml;
+                        this.amcommoncriteriadomain.memoText = data.memoHtml;
                     } else {
-                        this.amspecificcriteriadomain.memoText = '';
+                        this.amcommoncriteriadomain.memoText = '';
                     }
                     this.dataLoading = false;
                     deferred.resolve();
@@ -237,78 +237,6 @@ class AmCommonCriteriaListController extends AmCommonCriteriaController {
                 this.generateElementArrayFromObjects( tarr, this.inspectionLevelList, "inspectionLevel" );
                 break;
         }
-    }
-
-    enableDisableBasedOnPlanCode () {
-        this.aqlDisable = false;
-        this.inspectionLevelDisable = false;
-        this.percentQtyDisable = false;
-        if ( this.critRecord.planCode == "%" || this.critRecord.planCode == "F" ) {
-            this.aqlDisable = true;
-            this.inspectionLevelDisable = true;
-            this.percentQtyDisable = false;
-        } else if ( this.critRecord.planCode == "Z14" ) {
-            if ( this.amcommoncriteriadomain.ipSetup.lockoutZCritAql == "T" ) {
-                this.aqlDisable = true;
-                this.critRecord.aql = null;
-            } else {
-                this.aqlDisable = false;
-            }
-
-            if ( this.amcommoncriteriadomain.ipSetup.lockoutZCritInspLevel == "T" ) {
-                this.inspectionLevelDisable = true;
-            } else {
-                this.inspectionLevelDisable = false;
-            }
-        } else if ( this.critRecord.planCode == "1916" ) {
-            let cls = this.critRecord.classification;
-            let level = this.getFieldValue( "classCriticalityCode", cls, "classification", this.classCodeList );
-            switch ( level ) {
-                case 'Minor':
-                case 'Major':
-                case 'Critical':
-                    this.aqlDisable = true;
-                    this.percentQtyDisable = true;
-                    break;
-                default:
-                    this.aqlDisable = false;
-                    this.percentQtyDisable = false;
-                    break;
-            }
-        }
-    }
-
-    requiredToolChanged () {
-        if ( this.critRecord.toolNumbersRequired == "T" ) {
-            this.critRecord.minimumNumberToolsRequired = 1;
-            this.isToolNumberDisable = false;
-        } else {
-            this.critRecord.minimumNumberToolsRequired = 0;
-            this.isToolNumberDisable = true;
-        }
-        this.dataChanged();
-    }
-
-    getAqlSampleListByPlanCode () {
-        var deferred = this.$q.defer();
-        if ( this.critRecord && this.critRecord.planCode && this.critRecord.businessUnit ) {
-            let params = {
-                "businessUnit": this.critRecord.businessUnit,
-                "planCode":     this.critRecord.planCode
-            };
-            this.amCommonCriteriaDetailService.getAqlSampleList( params ).then( data =>{
-                if ( data.message ) {
-                    this.warningMessage = data.message;
-                    angular.element( "#amCommonCriteriaDetailWarningModal" ).modal( "show" );
-                    deferred.reject();
-                } else {
-                    this.aqlArrayList = [];
-                    this.aqlArrayList =  data.aqlSampleList;
-                    deferred.resolve();
-                }
-            } );
-        }
-        return deferred.promise;
     }
 
     generateElementArrayFromObjects ( objectArrayToBeConverted, resultElementArrayList, fieldName ) {

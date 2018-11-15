@@ -1,4 +1,4 @@
-// LINT_TAG DE65F2E2F645A415A7C194CAEDB154511EBA3C680E2FD0652F18C9451B2E9032
+// LINT_TAG 670022E98D8AC2A15A4154344B03171DB02497AC0507FBB55F0B4E1A8BF116E
 'use strict';
 import template from './caTypeRelCategoryCode.html!text';
 import controller from './caTypeRelCategoryCode.controller';
