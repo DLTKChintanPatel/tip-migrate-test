@@ -6130,3 +6130,5 @@ MIN_FOR_CRITERIA_COLUMN = Min
 MAX_FOR_CRITERIA_COLUMN = Max
 UOM = UOM
 AV_TYPE = A/V Type
+DUPLICATE_AUDIT_TYPE_CODE_EXISTS = A duplicate Audit Type Code already Exists in the database. Please re-enter.
+USE_AM_TYPE_HISTORY = This AM Type Code type already exists in the history record. Do you want to use the history data.

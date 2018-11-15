@@ -1,4 +1,4 @@
-// LINT_TAG E54EED7AD7BE156B9415EC3CCD8FE3372E7E3EA2011E8001FCBD471498CF54AD
+// LINT_TAG 4DB926738AA4C7155739773155CA2E9AFEE93F59122C042B49457676B9F276D1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3062,6 +3062,36 @@ public class AuditDAO extends BaseDAO{
                 currentCrit.setRStatus("I");
                 session.update(currentCrit); 
                 session.save(specificCrit); 
+            }
+
+            tx.commit(); 
+            session.close(); 
+        } catch (Exception e) { 
+            if (tx != null) { 
+                tx.rollback(); 
+            } 
+            session.close(); 
+            throw e; 
+        } 
+    }
+    
+    public void updateAmType(AmType amType, boolean isRecordNew, boolean isDeleting, AmType currentType) throws Exception{
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try { 
+            tx = session.beginTransaction(); 
+            tx.setTimeout(1000); 
+            if(isRecordNew){
+                session.save(amType); 
+            }
+            else if(isDeleting){
+                session.update(amType); 
+            }
+            else{
+                amType.setAmTypePk(0);
+                currentType.setRStatus("I");
+                session.update(currentType); 
+                session.save(amType); 
             }
 
             tx.commit(); 
