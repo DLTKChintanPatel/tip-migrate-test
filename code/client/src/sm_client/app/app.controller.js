@@ -1,4 +1,4 @@
-// LINT_TAG C9CCC8A0076F2B5D10C2EC6645C2B4DD86BFBD9748BD44D116A942646D8C65EA
+// LINT_TAG A40D056C2A9B64B40BC0028CF53A2D1741A2F21C87410AAF1948A74DC4765B20
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2210,6 +2210,17 @@ class AppController extends ComponentController {
                             },
                         ]
                     }]
+                }, {
+                    "menuName": lang.ADMINISTRATION,
+                    "ul": [{
+                        "name": lang.MODULE_SETUP,
+                        "li": [{
+                            "isVisible": this.userCanViewPage('RIfrmRiSetup480'),
+                            "name": lang.RI_PARAMETERS,
+                            "url": "app.riparameters.revisionhistory",
+                            "accessType": this.userData.menuAccessMap["RIfrmRiSetup480"] ? this.userData.menuAccessMap["RIfrmRiSetup480"].accessType : "N"
+                        }, ]
+                    }]
                 }]
             }
         };
@@ -2705,9 +2716,10 @@ class AppController extends ComponentController {
                                 "name": lang.MODULE_SETUP,
                                 "li": [
                                     {
-                                        "isVisible": true,//TODO: need to update
+                                        "isVisible": this.userCanViewPage('CAfrmCaType416'),
                                         "name": lang.CA_TYPE,
-                                        "url": "app.catype.catypelist"
+                                        "url": "app.catype.catypelist",
+                                        "accessType": this.userData.menuAccessMap["CAfrmCaType416"] ? this.userData.menuAccessMap["CAfrmCaType416"].accessType : "N"
                             }
                         ]
                             }

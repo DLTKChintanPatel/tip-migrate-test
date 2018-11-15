@@ -1,4 +1,4 @@
-// LINT_TAG C2DF4C08CA962E2D5EA4AB64D18AAF4335471F9570A29B0B53DC05624B6A8398
+// LINT_TAG 216C934CBE6BBD36221D6663D9DC9C83BF0EA0961E9243D1721DC491A36642D0
 'use strict';
 
 class ReceivingInspectionCriteriaService {
@@ -142,6 +142,66 @@ class ReceivingInspectionCriteriaService {
                 alignment: 'center',
                 dataField: 'originatingBusinessUnit',
                 caption: lang.ORIGINATING_BUSINESS_UNIT
+            },
+            {
+                alignment: 'center',
+                dataField: 'serialNum',
+                caption: lang.SERIAL_NUMBER
+            },
+            {
+                alignment: 'center',
+                dataField: 'piece',
+                caption: lang.PIECE
+            },
+            {
+                alignment: 'center',
+                dataField: 'measure',
+                caption: lang.VARIABLE_ACTUAL
+            },
+            {
+                alignment: 'center',
+                dataField: 'specMin',
+                caption: lang.MIN_FOR_CRITERIA_COLUMN
+            },
+            {
+                alignment: 'center',
+                dataField: 'target',
+                caption: lang.TARGET
+            },
+            {
+                alignment: 'center',
+                dataField: 'specMax',
+                caption: lang.MAX_FOR_CRITERIA_COLUMN
+            },
+            {
+                alignment: 'center',
+                dataField: 'units2',
+                caption: lang.UOM
+            },
+            {
+                alignment: 'center',
+                dataField: 'minDecimalPrecision',
+                caption: lang.MINIMUM_DECIMAL_PRECISION
+            },
+            {
+                alignment: 'center',
+                dataField: 'measurementType',
+                caption: lang.AV_TYPE
+            },
+            {
+                alignment: 'center',
+                dataField: 'attribute',
+                caption: lang.ATTRIBUTE
+            },
+            {
+                alignment: 'center',
+                dataField: 'actionCode',
+                caption: lang.ACTION
+            },
+            {
+                alignment: 'center',
+                dataField: 'findingCode',
+                caption: lang.FINDING
             },
         ];
         return columns;

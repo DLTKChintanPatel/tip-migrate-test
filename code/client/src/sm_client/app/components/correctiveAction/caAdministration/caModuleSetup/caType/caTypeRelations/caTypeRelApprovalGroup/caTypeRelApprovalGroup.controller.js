@@ -1,4 +1,4 @@
-// LINT_TAG 2E4AF6933F715B01C4C8CDDC750B3BB6DF78DF5112F581C1A9C7D2A8A8C6A9BB
+// LINT_TAG 2D0BCC4896C0F9D2F3E66FADBC18F29ACD29BA8E9016E1458DD730BDE87AE805
 'use strict';
 import $log from 'hlog';
 import CaTypeController from '../../caType.controller';
@@ -28,6 +28,11 @@ class CaTypeRelApprovalGroupController extends CaTypeController {
         this.selectedRelationIndex = 0;
         this.selectedRelation = {};
         this.gridContainer = "caTypeRelApprovalGroup";
+        if(this.userData.menuAccessMap.CAfrmCaApprovals160 && this.userData.menuAccessMap.CAfrmCaApprovals160.accessType == 'E') {
+            this.relationIsScreenReadOnly = false;
+        } else {
+            this.relationIsScreenReadOnly = true;
+        }
         this.scope.$on('CA_TYPE_RECORD_CHANGED',function(event,arg){
             self.loadGridData.call(self);
         });
@@ -102,7 +107,7 @@ class CaTypeRelApprovalGroupController extends CaTypeController {
             } else {
                 e.component.selectRowsByIndexes(self.selectedRelationIndex);
             }
-            if ((e.selectedRowsData.length > 0) && (e.selectedRowsData[0].businessUnit != self.userData.businessUnit)) {
+            if (self.relationIsScreenReadOnly || ((e.selectedRowsData.length > 0) && (e.selectedRowsData[0].businessUnit != self.userData.businessUnit))) {
                 self.disableDeleteButton = true;
             } else {
                 self.disableDeleteButton = false;
@@ -110,7 +115,7 @@ class CaTypeRelApprovalGroupController extends CaTypeController {
         };
 
         gridConfig.onCellClick = (e) => {
-            if (e.data && e.data.businessUnit != self.userData.businessUnit) {
+            if (self.relationIsScreenReadOnly || (e.data && e.data.businessUnit != self.userData.businessUnit)) {
                 self.disableDeleteButton = true;
                 e.component.columnOption("groupId", "allowEditing", false);
                 e.component.columnOption("asmntOrder", "allowEditing", false);
@@ -154,7 +159,7 @@ class CaTypeRelApprovalGroupController extends CaTypeController {
                         } else {
                             container.append(`${""} `);
                         }
-                        if (options.data.businessUnit == self.userData.businessUnit) {
+                        if (!self.relationIsScreenReadOnly && options.data.businessUnit == self.userData.businessUnit) {
                             container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right" ng-click="vm.openGridApprovalGroupFindForm(${options.rowIndex})"></i>`)(self.scope));
                         }
                     };
@@ -171,7 +176,7 @@ class CaTypeRelApprovalGroupController extends CaTypeController {
                         } else {
                             container.append(`${""} `);
                         }
-                        if (options.data.businessUnit == self.userData.businessUnit) {
+                        if (!self.relationIsScreenReadOnly && options.data.businessUnit == self.userData.businessUnit) {
                             container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right" ng-click="vm.openLocationCodeFindForm(${options.rowIndex})"></i>`)(self.scope));
                         }
                     };

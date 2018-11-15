@@ -1,4 +1,4 @@
-// LINT_TAG 68C44D2D0BFEE40EDF93B053762A5E8BFCE4CCC8E5573FF4BEB86250947AD77F
+// LINT_TAG 5D8F494AED795DCF359C50738ED5C67CCA6F43C7D77DD2CB0A4855E9624A809
 'use strict';
 import $log from 'hlog';
 import AmCommonCriteriaController from '../amCommonCriteria.controller';
@@ -92,7 +92,6 @@ class AmCommonCriteriaListController extends AmCommonCriteriaController {
             "businessUnit":        "",
             "attachmentGrp":       0,
             "viewingDoc":          false,
-            "useDmTemplate":       true
         };
 
         this.setupAttachBars( this.dmTemplateAttachmentSettings );

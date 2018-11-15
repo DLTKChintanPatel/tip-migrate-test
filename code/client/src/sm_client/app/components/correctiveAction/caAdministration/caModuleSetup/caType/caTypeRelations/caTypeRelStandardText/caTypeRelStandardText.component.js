@@ -1,4 +1,4 @@
-// LINT_TAG BBC8A09E10E8D9BAAED7F0E65F44A7B3537C0B66C017B2CA0F5A1E3DABC7B79F
+// LINT_TAG D6CED2061856D3546B254474F7CE32012C2AAFD35A59646D84B8EE0270777EC1
 'use strict';
 import template from './caTypeRelStandardText.html!text';
 import controller from './caTypeRelStandardText.controller';

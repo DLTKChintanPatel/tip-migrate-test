@@ -1,4 +1,4 @@
-// LINT_TAG 4145970FE396B291E9C02A31C2AB656C7D2395C9F42BD925308D66CB0A187EBB
+// LINT_TAG 2C3DB40E5E584CBF6EA659E9BE1B3CF86C6FD0705E9A6561F2FED05A5F3E703F
 'use strict';
 import $log from 'hlog';
 import CaTypeController from '../caType.controller'
@@ -23,7 +23,7 @@ class CaTypeCommentsController extends CaTypeController {
 
     initializeAttachmentBar() {
         this.caTypeAttachmentSettings = {
-            "isViewOnly":          false,
+            "isViewOnly":          this.domain.isScreenReadOnly,
             "moduleType":          "CA",
             "canInsertAttachment": true,
             "maxAttachmentSize":   0,
