@@ -1,4 +1,4 @@
-// LINT_TAG 314F4E3BD6034FBDEC2866024CCB2629AEC697AD7047BDEADE629D73653BFC79
+// LINT_TAG 5EBA23EDD61087B3D00722AF62E4F1C88AC4CD3B3A8C98239BFC1DAA89E5BD20
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1761,6 +1761,114 @@ class DataService {
         return this.doPut('ca/getCaTypeApprGroupRelList', params);
     }
 
+    updateSaveCaApprGroupRelRecord(params) {
+        return this.doPut('ca/updateSaveCaApprGroupRelRecord', params);
+    }
+
+    deleteCaTypeApprGroupRelRecord(params) {
+        return this.doPut('ca/deleteCaTypeApprGroupRelRecord', params);
+    }
+
+    getCaTypeCauseCdRelList(params) {
+        return this.doPut('ca/getCaTypeCauseCdRelList', params);
+    }
+
+    updateSaveCaTypeCauseCdRelRecord(params) {
+        return this.doPut('ca/updateSaveCaTypeCauseCdRelRecord', params);
+    }
+
+    deleteCaTypeCauseCdRelRecord(params) {
+        return this.doPut('ca/deleteCaTypeCauseCdRelRecord', params);
+    }
+
+    getCaTypeCorrectCdRelList(params) {
+        return this.doPut('ca/getCaTypeCorrectCdRelList', params);
+    }
+
+    updateSaveCaTypeCorrectCdRelRecord(params) {
+        return this.doPut('ca/updateSaveCaTypeCorrectCdRelRecord', params);
+    }
+
+    deleteCaTypeCorrectCdRelRecord(params) {
+        return this.doPut('ca/deleteCaTypeCorrectCdRelRecord', params);
+    }
+
+    getCaTypeDefectLocRelList(params) {
+        return this.doPut('ca/getCaTypeDefectLocRelList', params);
+    }
+
+    updateSaveCaTypeDefectLocRelRecord(params) {
+        return this.doPut('ca/updateSaveCaTypeDefectLocRelRecord', params);
+    }
+
+    deleteCaTypeDefectLocRelRecord(params) {
+        return this.doPut('ca/deleteCaTypeDefectLocRelRecord', params);
+    }
+
+    getCaTypeFactoryCdRelList(params) {
+        return this.doPut('ca/getCaTypeFactoryCdRelList', params);
+    }
+
+    updateSaveCaTypeFactoryCdRelRecord(params) {
+        return this.doPut('ca/updateSaveCaTypeFactoryCdRelRecord', params);
+    }
+
+    deleteCaTypeFactoryCdRelRecord(params) {
+        return this.doPut('ca/deleteCaTypeFactoryCdRelRecord', params);
+    }
+
+    getCaTypeProcessCdRelList(params) {
+        return this.doPut('ca/getCaTypeProcessCdRelList', params);
+    }
+
+    updateSaveCaTypeProcessCdRelRecord(params) {
+        return this.doPut('ca/updateSaveCaTypeProcessCdRelRecord', params);
+    }
+
+    deleteCaTypeProcessCdRelRecord(params) {
+        return this.doPut('ca/deleteCaTypeProcessCdRelRecord', params);
+    }
+
+    getCaTypeStdLnRelList(params) {
+        return this.doPut('ca/getCaTypeStdLnRelList', params);
+    }
+
+    updateSaveCaTypeStdLnRelRecord(params) {
+        return this.doPut('ca/updateSaveCaTypeStdLnRelRecord', params);
+    }
+
+    deleteCaTypeStdLnRelRecord(params) {
+        return this.doPut('ca/deleteCaTypeStdLnRelRecord', params);
+    }
+
+    getCaTypeTaskPlanTempRelList(params) {
+        return this.doPut('ca/getCaTypeTaskPlanTempRelList', params);
+    }
+
+    updateSaveCaTypeTaskPlanTempRelRecord(params) {
+        return this.doPut('ca/updateSaveCaTypeTaskPlanTempRelRecord', params);
+    }
+
+    deleteCaTypeTaskPlanTempRelRecord(params) {
+        return this.doPut('ca/deleteCaTypeTaskPlanTempRelRecord', params);
+    }
+
+    getCaTypeCategoryCdRelList(params) {
+        return this.doPut('ca/getCaTypeCategoryCdRelList', params);
+    }
+
+    updateSaveCaTypeCategoryCdRelRecord(params) {
+        return this.doPut('ca/updateSaveCaTypeCategoryCdRelRecord', params);
+    }
+
+    deleteCaTypeCategoryCdRelRecord(params) {
+        return this.doPut('ca/deleteCaTypeCategoryCdRelRecord', params);
+    }
+
+    getCaCategoryList(params) {
+        return this.doPut('ca/getCaCategoryList', params);
+    }
+
     validatePO ( params ) {
         return this.doPut( 'ca/validateAndGetPart', params );
     }
@@ -1839,6 +1947,10 @@ class DataService {
 
     getCaTaskPlanTemplate ( params ) {
         return this.doPut( 'ca/getCaTaskPlanTemplate', params );
+    }
+
+    getCaTaskPlanTemplateList ( params ) {
+        return this.doPut( 'ca/getCaTaskPlanTemplateList', params );
     }
 
     saveAndCleanupCa ( params, cleanup ) {
@@ -4318,6 +4430,10 @@ class DataService {
         return this.doPut("ri/getRiCriteriaList", params);
     }
 
+    getPartFamilies(params) {
+        return this.doPut("itemMaster/getPartFamilies", params);
+    }
+
     //AC Business Unit Setup
     getAllBusinessUnitList(){
         return this.doPut("/getAllBusinessUnitObjList");
@@ -4519,6 +4635,14 @@ class DataService {
 
     getCaActionHistoryList(params) {
         return this.doPut('ca/getCaActionHistoryList', params);
+    }
+
+    getCaCodeList(params) {
+        return this.doPut('ca/getCaCodeList', params);
+    }
+
+    findAuditTypeList(params) {
+        return this.doPut('audit/amTypeFindForm', params);
     }
 
     updateAmCommonCriteria(params) {

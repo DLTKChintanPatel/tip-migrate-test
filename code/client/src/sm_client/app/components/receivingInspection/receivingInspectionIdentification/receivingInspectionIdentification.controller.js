@@ -1,4 +1,4 @@
-// LINT_TAG 9485FB62D2963299F064503CC3694D27313C44E782F71F6308066A0BF2880C22
+// LINT_TAG 479DC8C12BC64DC9171A2C740DD5BF62B306DA1E28E08A2BD2096B22CD74D538
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../receivingInspection.controller'
@@ -34,7 +34,9 @@ import {
 } from '../../common/locationFindForm/locationFindForm.controller';
 import {
     showInfoDrilldown
-} from '../../common/infoDrilldownForm/infoDrilldownForm.controller'
+} from '../../common/infoDrilldownForm/infoDrilldownForm.controller';
+
+import {openRISerialNumberModal} from '../receivingInspectionModals/RISerialNumber/RISerialNumber.controller';
 class ReceivingInspectionIdentificationController extends ReceivingInspectionController {
     constructor(receivingInspectionIdentificationService, dataService, $state, receivingInspectionDomain, $stateParams, $q, $scope, $location, $timeout, receivingInspectionService) {
         super("receivingInspectionIdentification", receivingInspectionIdentificationService, dataService, $state, receivingInspectionDomain, $stateParams, $q, $scope, $timeout);
@@ -71,6 +73,9 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
                 angular.element('#warningMessRiIdent').modal('show');
             } else {
                 data.riRecord.dateInsp = new Date(data.riRecord.dateInsp);
+                data.partIsOnHold = data.partIsOnHold == 'T' ? true : false;
+                data.riRecord.autoReceiver = data.riRecord.autoReceiver == 'T' ? true : false;
+                data.riRecord.reinspect = data.riRecord.reinspect == 'T' ? true : false;
                 this.domain.riIdentRec = data;
                 this.domain.modifiedRiIdentRec = angular.copy(this.domain.riIdentRec);
             }
@@ -188,6 +193,20 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
             };
             showInfoDrilldown(this, caption, params)
         }
+    }
+
+    openAddOrRemoveSerialModal() {
+        openRISerialNumberModal();
+        this.scope.$broadcast('INITIALIZE_SERIAL_MODAL');
+    }
+
+    updateSerialList(data) {
+        this.domain.modifiedRiIdentRec.serials = data;
+        this.valueChanged();
+    }
+
+    reinspectRecord() {
+        this.domain.modifiedRiIdentRec.riRecord.reinspect = true;
     }
 
 }

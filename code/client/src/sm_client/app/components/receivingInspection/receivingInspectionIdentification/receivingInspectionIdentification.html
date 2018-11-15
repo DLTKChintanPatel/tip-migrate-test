@@ -31,7 +31,7 @@
     </div>
     <div class="row">
         <div class="col-md-12">
-            <button type="button" class="btn btn-primary" ng-click="">{{vm.vari[0].ADDREMOVE_SN}}</button>
+            <button type="button" class="btn btn-primary" ng-disabled="vm.domain.riIdentRec.riRecord.traceFromHost == 'T'" ng-click="vm.openAddOrRemoveSerialModal()">{{vm.vari[0].ADDREMOVE_SN}}</button>
             <button type="button" class="btn btn-primary" ng-click="">{{vm.vari[0].ADDREMOVE_TRACEABILITY}}</button>
         </div>
     </div>
@@ -62,7 +62,7 @@
                     <div class="equal-margin has-feedback">
                         <label>{{vm.vari[0].SUPPLIER}}</label>
                         <span ng-show="vm.domain.riSetup.supplierValidate == 'V'" class="required">*</span>
-                        <input type="text" ng-disabled="true" class="form-control" ng-model="vm.domain.modifiedRiIdentRec.riRecord.supplier" ng-change="vm.valueChanged()" /><span ng-click="vm.showInfoDrilldownFrom(vm.domain.modifiedRiIdentRec.riRecord.supplier, vm.vari[0].SUPPLIER, vm.enums.INFO_DRILLDOWN_TYPE.UNKNOWN)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="glyphicon glyphicon-info-sign" /></span>
+                        <input id="supplier" type="text" ng-disabled="true" class="form-control" ng-model="vm.domain.modifiedRiIdentRec.riRecord.supplier" ng-change="vm.valueChanged()" ng-class="{'required-field': vm.domain.drawRedBorderRiIdent['supplier']}"/><span ng-click="vm.showInfoDrilldownFrom(vm.domain.modifiedRiIdentRec.riRecord.supplier, vm.vari[0].SUPPLIER, vm.enums.INFO_DRILLDOWN_TYPE.UNKNOWN)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="glyphicon glyphicon-info-sign" /></span>
                     </div>
                 </div>
 
@@ -78,7 +78,7 @@
                     <div class="equal-margin has-feedback">
                         <label>{{vm.vari[0].SITE_CODE}}</label>
                         <span ng-show="vm.domain.riSetup.supplierValidate == 'V' && vm.domain.userData.businessUnitObj.activateSupplierBySiteCode == 'T'" class="required">*</span>
-                        <input type="text" ng-disabled="vm.isFieldsReadOnly || vm.domain.riSetup.lockSiteCode == 'T'" class="form-control" ng-model="vm.domain.modifiedRiIdentRec.riRecord.siteCode" ng-change="vm.valueChanged()" />
+                        <input id="siteCode" type="text" ng-disabled="vm.isFieldsReadOnly || vm.domain.riSetup.lockSiteCode == 'T'" class="form-control" ng-model="vm.domain.modifiedRiIdentRec.riRecord.siteCode" ng-change="vm.valueChanged()" ng-class="{'required-field': vm.domain.drawRedBorderRiIdent['siteCode']}"/>
                     </div>
                 </div>
 
@@ -101,7 +101,7 @@
                     <div class="equal-margin has-feedback">
                         <label>{{vm.vari[0].PO_NUMBER}}</label>
                         <span ng-show="vm.domain.riSetup.poNumberValidate == 'V'" class="required">*</span>
-                        <input type="text" ng-disabled="vm.isFieldsReadOnly || vm.domain.riSetup.lockPoFld == 'T'" class="form-control" ng-model="vm.domain.modifiedRiIdentRec.riRecord.poNumber" ng-change="vm.valueChanged()" />
+                        <input id="poNumber" type="text" ng-disabled="vm.isFieldsReadOnly || vm.domain.riSetup.lockPoFld == 'T'" class="form-control" ng-model="vm.domain.modifiedRiIdentRec.riRecord.poNumber" ng-change="vm.valueChanged()" ng-class="{'required-field': vm.domain.drawRedBorderRiIdent['poNumber']}"/>
                     </div>
                 </div>
 
@@ -208,7 +208,7 @@
                     <div class="equal-margin has-feedback">
                         <label>{{vm.vari[0].PROJECT}}</label>
                         <span ng-show="vm.domain.riSetup.projectValidate == 'V'" class="required">*</span>
-                        <input type="text" ng-disabled="vm.isFieldsReadOnly || vm.domain.riSetup.lockProjectFld == 'T'" class="form-control" ng-model="vm.domain.modifiedRiIdentRec.riRecord.wdsProject" ng-change="vm.valueChanged()" /><span ng-click="vm.openProjectFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback" ng-hide="vm.isFieldsReadOnly || vm.domain.riSetup.lockProjectFld == 'T'"><i class="fa fa-ellipsis-v"></i></span>
+                        <input id="wdsProject" type="text" ng-disabled="vm.isFieldsReadOnly || vm.domain.riSetup.lockProjectFld == 'T'" class="form-control" ng-model="vm.domain.modifiedRiIdentRec.riRecord.wdsProject" ng-change="vm.valueChanged()" ng-class="{'required-field': vm.domain.drawRedBorderRiIdent['wdsProject']}"/><span ng-click="vm.openProjectFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback" ng-hide="vm.isFieldsReadOnly || vm.domain.riSetup.lockProjectFld == 'T'"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
                 </div>
             </div>
@@ -228,7 +228,7 @@
                     <div class="equal-margin has-feedback">
                         <label>{{vm.vari[0].CONTRACT}}</label>
                         <span ng-show="vm.domain.riSetup.contractValidate == 'V'" class="required">*</span>
-                        <input type="text" ng-disabled="vm.isFieldsReadOnly || vm.domain.riSetup.lockContractFld == 'T'" class="form-control" ng-model="vm.domain.modifiedRiIdentRec.riRecord.contract" ng-change="vm.valueChanged()" /><span ng-click="vm.openContractFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback" ng-hide="vm.isFieldsReadOnly || vm.domain.riSetup.lockContractFld == 'T'"><i class="fa fa-ellipsis-v"></i></span>
+                        <input id="contract" type="text" ng-disabled="vm.isFieldsReadOnly || vm.domain.riSetup.lockContractFld == 'T'" class="form-control" ng-model="vm.domain.modifiedRiIdentRec.riRecord.contract" ng-change="vm.valueChanged()" ng-class="{'required-field': vm.domain.drawRedBorderRiIdent['contract']}"/><span ng-click="vm.openContractFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback" ng-hide="vm.isFieldsReadOnly || vm.domain.riSetup.lockContractFld == 'T'"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
                 </div>
 
@@ -324,7 +324,7 @@
                 <div class="col-md-6">
                     <div class="equal-margin has-feedback">
                         <label>{{vm.vari[0].PART_REVISION}}</label>
-                        <input type="text" ng-disabled="vm.isFieldsReadOnly || vm.domain.riSetup.allowModPartRev == 'F'" class="form-control" ng-model="vm.domain.modifiedRiIdentRec.riRecord.partRevision" ng-change="vm.valueChanged()" />
+                        <input id="partRevision" type="text" ng-disabled="vm.isFieldsReadOnly || vm.domain.riSetup.allowModPartRev == 'F'" class="form-control" ng-model="vm.domain.modifiedRiIdentRec.riRecord.partRevision" ng-change="vm.valueChanged()" ng-class="{'required-field': vm.domain.drawRedBorderRiIdent['partRevision']}"/>
                     </div>
                 </div>
             </div>
@@ -348,7 +348,7 @@
                     <div class="equal-margin has-feedback">
                         <span ng-show="vm.domain.riSetup.factoryValidate == 'V'" class="required">*</span>
                         <label>{{vm.vari[0].FACTORY_CODE}}</label>
-                        <input type="text" ng-disabled="vm.isFieldsReadOnly" class="form-control" ng-model="vm.domain.modifiedRiIdentRec.riRecord.factoryCode" ng-change="vm.valueChanged()" /><span ng-click="vm.openFactoryFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback" ng-hide="vm.isFieldsReadOnly"><i class="fa fa-ellipsis-v"></i></span>
+                        <input id="factoryCode" type="text" ng-disabled="vm.isFieldsReadOnly" class="form-control" ng-model="vm.domain.modifiedRiIdentRec.riRecord.factoryCode" ng-change="vm.valueChanged()" ng-class="{'required-field': vm.domain.drawRedBorderRiIdent['factoryCode']}"/><span ng-click="vm.openFactoryFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback" ng-hide="vm.isFieldsReadOnly"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
                 </div>
 
@@ -356,7 +356,7 @@
                     <div class="equal-margin has-feedback">
                         <span ng-show="vm.domain.riSetup.programValidate == 'V'" class="required">*</span>
                         <label>{{vm.vari[0].PROGRAM_CODE}}</label>
-                        <input type="text" ng-disabled="vm.isFieldsReadOnly" class="form-control" ng-model="vm.domain.modifiedRiIdentRec.riRecord.programCode" ng-change="vm.valueChanged()" /><span ng-click="vm.openProgramFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback" ng-hide="vm.isFieldsReadOnly"><i class="fa fa-ellipsis-v"></i></span>
+                        <input id="programCode" type="text" ng-disabled="vm.isFieldsReadOnly" class="form-control" ng-model="vm.domain.modifiedRiIdentRec.riRecord.programCode" ng-change="vm.valueChanged()" ng-class="{'required-field': vm.domain.drawRedBorderRiIdent['programCode']}"/><span ng-click="vm.openProgramFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback" ng-hide="vm.isFieldsReadOnly"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
                 </div>
             </div>
@@ -365,7 +365,7 @@
                     <div class="equal-margin has-feedback">
                         <span ng-show="vm.domain.riSetup.locationValidate == 'V'" class="required">*</span>
                         <label>{{vm.vari[0].LOCATION_CODE}}</label>
-                        <input type="text" ng-disabled="vm.isFieldsReadOnly" class="form-control" ng-model="vm.domain.modifiedRiIdentRec.riRecord.location" ng-change="vm.valueChanged()" /><span ng-click="vm.openLocationFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback" ng-hide="vm.isFieldsReadOnly"><i class="fa fa-ellipsis-v"></i></span>
+                        <input id="location" type="text" ng-disabled="vm.isFieldsReadOnly" class="form-control" ng-model="vm.domain.modifiedRiIdentRec.riRecord.location" ng-change="vm.valueChanged()" ng-class="{'required-field': vm.domain.drawRedBorderRiIdent['location']}"/><span ng-click="vm.openLocationFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback" ng-hide="vm.isFieldsReadOnly"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
                 </div>
 
@@ -448,7 +448,7 @@
                     <div class="equal-margin has-feedback">
                         <label>{{vm.vari[0].MANUFACTURER}}</label>
                         <span ng-show="vm.domain.riSetup.manufactrValidate == 'V'" class="required">*</span>
-                        <input type="text" ng-disabled="vm.isFieldsReadOnly" class="form-control" ng-model="vm.domain.modifiedRiIdentRec.riRecord.manufacturer" ng-change="vm.valueChanged()" /><span ng-click="vm.showInfoDrilldownFrom(vm.domain.modifiedRiIdentRec.riRecord.manufacturer, vm.vari[0].MANUFACTURER, vm.enums.INFO_DRILLDOWN_TYPE.UNKNOWN)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="glyphicon glyphicon-info-sign" /></span>
+                        <input id="manufacturer" type="text" ng-disabled="vm.isFieldsReadOnly" class="form-control" ng-model="vm.domain.modifiedRiIdentRec.riRecord.manufacturer" ng-change="vm.valueChanged()" ng-class="{'required-field': vm.domain.drawRedBorderRiIdent['manufacturer']}"/><span ng-click="vm.showInfoDrilldownFrom(vm.domain.modifiedRiIdentRec.riRecord.manufacturer, vm.vari[0].MANUFACTURER, vm.enums.INFO_DRILLDOWN_TYPE.UNKNOWN)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="glyphicon glyphicon-info-sign" /></span>
                     </div>
                 </div>
             </div>
@@ -494,7 +494,7 @@
                     <div class="equal-margin has-feedback">
                         <label>{{vm.vari[0].PART_FAMILY}}</label>
                         <span ng-show="vm.domain.riSetup.partFamilyValidate" class="required">*</span>
-                        <input type="text" ng-disabled="true" class="form-control" ng-model="vm.domain.modifiedRiIdentRec.riRecord.partFamily" ng-change="vm.valueChanged()" />
+                        <input id="partFamily" type="text" ng-disabled="true" class="form-control" ng-model="vm.domain.modifiedRiIdentRec.riRecord.partFamily" ng-change="vm.valueChanged()" ng-class="{'required-field': vm.domain.drawRedBorderRiIdent['partFamily']}"/>
                     </div>
                 </div>
             </div>
@@ -537,3 +537,5 @@
 <tipcontractfindform lang="vm.vari[0]" pagescope="vm"></tipcontractfindform>
 <tipprojectfindform lang="vm.vari[0]" pagescope="vm"></tipprojectfindform>
 <tipinfodrilldownform lang="vm.vari[0]" pagescope="vm" style="z-index: 1070;"></tipinfodrilldownform>
+<riserialnumbermodal parentscope="vm" saveevent="updateSerialList" confirmModalYesEvent="reinspectRecord"
+    confirmModalNoEvent="" warningModalOkEvent="reinspectRecord"></riserialnumbermodal>

@@ -1,4 +1,4 @@
-// LINT_TAG D6C364002AFC318581A4089A4BAB92F6435EE840CF5966F925AD9B3955D9F4F0
+// LINT_TAG 96CE33772A121878B603B603FEAE740F588F2F261F91DD823C80C01E6A0685F8
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -42,7 +42,12 @@ import commodityCode from './commodityCode/commodityCode';
 import locationCode from './locationCode/locationCode';
 import partGroup from './partGroup/partGroup';
 import exportLicense from './exportLicense/exportLicense';
+import assetStatus from './assetStatus/assetStatus';
+
+// import assetStatus from './assetStatus/assetStatus';
+// import assetstatusQuery from './assetStatus/assetStatusQuery';
 import 'angular-ui-sortable';
+
 
 let codemaintenance = angular.module('app.codemaintenance', [
         'ui.router',
@@ -79,7 +84,9 @@ let codemaintenance = angular.module('app.codemaintenance', [
         commodityCode.name,
         locationCode.name,
         partGroup.name,
-        exportLicense.name
+        exportLicense.name,
+        assetStatus.name
+        
 ])
     .config(($stateProvider, $urlRouterProvider) => {
         $urlRouterProvider.otherwise('/');

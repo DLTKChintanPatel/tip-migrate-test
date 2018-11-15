@@ -1,3 +1,4 @@
+// LINT_TAG C67F28C7B326DE261D34903A61EA8F32FCAFB32CA24B2F50B44875778A4B2BF
 'use strict';
 import $log from 'hlog';
 import auditAdministrationController from '../auditAdministration.controller';
@@ -58,8 +59,24 @@ class auditScheduleCalendarReportController extends auditAdministrationControlle
             } );
     }
 
+    monthDiff(d1, d2) {
+        var months;
+        months = (d2.getFullYear() - d1.getFullYear()) * 12;
+        months -= d1.getMonth() + 1;
+        months += d2.getMonth();
+        return months <= 0 ? 0 : months;
+    }
+
     triggerReport(){
-        this.downloadReport();
+        let month = this.monthDiff(this.record.dateCreatedFrom, this.record.dateCreatedTo);
+        console.log(month);
+        if(month > 0 && month <= 12){
+            this.downloadReport();
+        }else{
+            this.scope.$emit("SET_WARNING_MESS","Enter valid date range");
+            angular.element('#warningMess').modal('show');
+        }
+        
     }
 
     downloadReport () {

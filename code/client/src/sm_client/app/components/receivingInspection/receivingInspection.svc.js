@@ -1,4 +1,4 @@
-// LINT_TAG FF1E7DE9044BA391A74521F6EDC44C9688AD700B344204DB41214E98781D1DC8
+// LINT_TAG A2A1E74931F337D4788B9624AD7EEC0AE62B23B199839753F08E26B2D88A4562
 'use strict';
 
 class ReceivingInspectionService {
@@ -8,6 +8,10 @@ class ReceivingInspectionService {
 
     updateRiIdentificationRecord(params) {
         return this.dataService.updateRiIdentificationRecord(params).then(result => result.data);
+    }
+
+    getRiCriteriaPreview(params) {
+        return this.dataService.getRiCriteriaPreview(params).then(result => result.data);
     }
 
     static factory ( dataService ) {

@@ -1,4 +1,4 @@
-// LINT_TAG 8A56426956BF55FE86E2140406D66565183818998C30E83A63843E1B4DC8FDBC
+// LINT_TAG 5BE1462DAFCA3782B0088079E2187F908DD694FC44136086AB6B7B3B610673E7
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 import './nonconformance/nonconformance';
@@ -55,20 +55,32 @@ import './processToCommonRelation/processToCommonRelation';
 import './serialAssign/serialAssign';
 import './codeMaintenance/dataSegment/dataSegment';
 import './codeMaintenance/approvalGroup/approvalGroup';
+import './codeMaintenance/assetStatus/assetStatus';
+
 import './workInstruction/workInstruction';
 import './accessControl/accessControl';
 import './receivingInspection/receivingInspection';
+
+import './codeMaintenance/dmCategory/dmCategory';
+import './codeMaintenance/keyWord/keyWord';
+import './codeMaintenance/department/department';
+
+
 import './auditAdministration/auditTypeToCommonCrit/amAuditTypeToCommonRelation';
 import './auditAdministration/commodityToCommonCrit/amCommodityToCommonRelation';
 import './auditAdministration/processToCommonCrit/amProcessToCommonRelation';
 import './auditAdministration/partGroupToCommonCrit/amPartGroupToCommonRelation';
 import './auditAdministration/amCommonCriteria/amCommonCriteria';
 import './auditAdministration/amSpecificCriteria/amSpecificCriteria';
-// import './codeMaintenance/department/department';
+
 import DataService from '../common/dataservice/dataService';
 import error from './error/error';
 import ComponentController from './components.controller';
 import 'angularjs-dropdown-multiselect';
+
+import dmCategory from './codeMaintenance/dmCategory/dmCategory';
+//import keyWord from './codeMaintenance/keyWord/keyWord';
+// import keyWord from './codeMaintenance/keyWord/keyWord';
 
 export default angular.module( 'app.components', [
     'app.nonconformance',
@@ -122,6 +134,7 @@ export default angular.module( 'app.components', [
     'app.processtocommonrelation',
     'app.datasegment',
     'app.approvalgroup',
+    'app.dmcategory',
     'app.workinstruction',
     'app.itemmaster',
     'app.ncprocessreporttype',
@@ -134,7 +147,10 @@ export default angular.module( 'app.components', [
     'app.amcommoditytocommonrelation',
     'app.amprocesstocommonrelation',
     'app.ampartgrouptocommonrelation',
+    'app.keyword',
+    'app.assetstatus',
     'app.amcommoncriteria',
     'app.amspecificcriteria'
 ] )
     .controller( 'ComponentController', ComponentController );
+
