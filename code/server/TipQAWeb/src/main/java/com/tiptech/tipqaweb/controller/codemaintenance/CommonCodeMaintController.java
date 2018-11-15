@@ -17,7 +17,8 @@ import com.tiptech.tipqadatamodel.domain.SaveCodeMaintenanceSubscriptionIdentReq
 import com.tiptech.tipqadatamodel.domain.SaveCodeMaintenanceSubscriptionIdentResponseDTO;
 import com.tiptech.tipqadatamodel.domain.SaveCodeMaintenanceWorkShiftRequestDTO;
 import com.tiptech.tipqadatamodel.domain.SaveCodeMaintenanceWorkShiftResponseDTO;
-//import com.tiptech.tipqadatamodel.dto.AssetStatusRequestDTO;
+import com.tiptech.tipqadatamodel.dto.AssetLimitationRequestDTO;
+import com.tiptech.tipqadatamodel.dto.AssetStatusRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CauseCodeListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ClauseCodeListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ClauseCodeListResponseDTO;
@@ -68,6 +69,8 @@ import com.tiptech.tipqadatamodel.dto.GetWarehouseItemRelationListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetWarehouseItemRelationListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GetWarehouseListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetWarehouseListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.GtCategoryRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtToolCriticalityRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ListCommCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ListFactoryCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.PartGroupClauseCodeRelationListRequestDTO;
@@ -111,7 +114,8 @@ import com.tiptech.tipqadatamodel.dto.WorkOrderTypeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderTypeUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderTypeUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
-//import com.tiptech.tipqaservices.dto.AssetStatusResponseDTO;
+import com.tiptech.tipqaservices.dto.AssetLimitationResponseDTO;
+import com.tiptech.tipqaservices.dto.AssetStatusResponseDTO;
 import com.tiptech.tipqaservices.dto.BinLocationListRequestDTO;
 import com.tiptech.tipqaservices.dto.BinLocationListResponseDTO;
 import com.tiptech.tipqaservices.dto.BinLocationUpdateRequestDTO;
@@ -130,6 +134,10 @@ import com.tiptech.tipqaservices.dto.DesignAuthorityListResponseDTO;
 import com.tiptech.tipqaservices.dto.DesignAuthorityUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.FactoryCodeListResponseDTO;
 import com.tiptech.tipqaservices.dto.GetPersonnelTitleDTO;
+import com.tiptech.tipqaservices.dto.GtCategoryResponseDTO;
+import com.tiptech.tipqaservices.dto.GtCategoryResponseListDTO;
+import com.tiptech.tipqaservices.dto.GtToolCriticalityResponseDTO;
+import com.tiptech.tipqaservices.dto.GtToolCriticalityResponseListDTO;
 import com.tiptech.tipqaservices.dto.SaveOrUpdateTitleOccupationRequestDTO;
 import com.tiptech.tipqaservices.dto.TitleOccupationQueryRequestDTO;
 import com.tiptech.tipqaservices.dto.TitleOccupationQueryResponseDTO;
@@ -1176,34 +1184,162 @@ public class CommonCodeMaintController {
         return response;
     }
     
-//    @RequestMapping(value = "/cm/assetStatusQueryScreen", method = RequestMethod.PUT)
-//    public AssetStatusResponseDTO getAssetStatusQueryScreen(@RequestBody AssetStatusRequestDTO req) {        
-//        AssetStatusResponseDTO response=null;        
-//        try {
-//            if (req != null && req.validate()) {
-//                response = commonCodeMaintService.getAssetStatusQueryScreen(req);
-//            }
-//        } catch (Exception e) {
-//            logger.error("Exception Occured : " + e.getMessage(), e);
-//            response = new AssetStatusResponseDTO();
-//            response.setMessage(e.getMessage());
-//            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-//        }
-//        return response;
-//    }
-//    
-//    
-//    @RequestMapping(value = "/cm/saveOrUpdateAssetStatusQueryScreen", method = RequestMethod.PUT)
-//    public AssetStatusResponseDTO saveOrUpdateAssetStatusQueryScreen(@RequestBody AssetStatusRequestDTO request) {
-//        AssetStatusResponseDTO response = null;
-//        try {
-//            response = commonCodeMaintService.saveOrUpdateAssetStatusQueryScreen(request);
-//        } catch (Exception e) {
-//            logger.error(e.getMessage(), e);
-//            response = new AssetStatusResponseDTO();
-//            response.setMessage(e.getMessage());
-//            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-//        }
-//        return response;
-//    }
+    @RequestMapping(value = "/cm/assetStatusQueryScreen", method = RequestMethod.PUT)
+    public AssetStatusResponseDTO getAssetStatusQueryScreen(@RequestBody AssetStatusRequestDTO req) {        
+        AssetStatusResponseDTO response=null;        
+        try {
+            if (req != null && req.validate()) {
+                response = commonCodeMaintService.getAssetStatusQueryScreen(req);
+            }
+        } catch (Exception e) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new AssetStatusResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    
+    @RequestMapping(value = "/cm/saveOrUpdateAssetStatusQueryScreen", method = RequestMethod.PUT)
+    public AssetStatusResponseDTO saveOrUpdateAssetStatusQueryScreen(@RequestBody AssetStatusRequestDTO request) {
+        AssetStatusResponseDTO response = null;
+        try {
+            response = commonCodeMaintService.saveOrUpdateAssetStatusQueryScreen(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new AssetStatusResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/cm/assetLimitation", method = RequestMethod.PUT)
+    public AssetLimitationResponseDTO getAssetLimitation(@RequestBody AssetLimitationRequestDTO req) {
+        AssetLimitationResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = commonCodeMaintService.getAssetLimitation(req);
+            }
+        } catch (Exception e) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new AssetLimitationResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    @RequestMapping(value = "/cm/saveOrUpdateAssetLimitation", method = RequestMethod.PUT)
+    public AssetLimitationResponseDTO saveOrUpdateAssetLimitation(@RequestBody AssetLimitationRequestDTO request) {
+        AssetLimitationResponseDTO response = null;
+        try {
+            response = commonCodeMaintService.saveOrUpdateAssetLimitation(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new AssetLimitationResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/cm/deleteAssetLimitation", method = RequestMethod.PUT)
+    public AssetLimitationResponseDTO deleteAssetLimitation(@RequestBody AssetLimitationRequestDTO request) {
+        AssetLimitationResponseDTO response = null;
+        try {
+            response = commonCodeMaintService.deleteAssetLimitation(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new AssetLimitationResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+     @RequestMapping(value = "/cm/assetCriticality", method = RequestMethod.PUT)
+    public GtToolCriticalityResponseListDTO getAssetCriticality(@RequestBody GtToolCriticalityRequestDTO req) {
+        GtToolCriticalityResponseListDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = commonCodeMaintService.getAssetCriticalityCode(req);
+            }
+        } catch (Exception e) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new GtToolCriticalityResponseListDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    @RequestMapping(value = "/cm/saveOrUpdateAssetCriticality", method = RequestMethod.PUT)
+    public GtToolCriticalityResponseDTO saveOrUpdateAssetCriticality(@RequestBody GtToolCriticalityRequestDTO request) {
+        GtToolCriticalityResponseDTO response = null;
+        try {
+            response = commonCodeMaintService.saveOrUpdateAssetCriticalityCode(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new GtToolCriticalityResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/cm/deleteAssetCriticality", method = RequestMethod.PUT)
+    public  GtToolCriticalityResponseDTO deleteAssetCriticality(@RequestBody GtToolCriticalityRequestDTO request) {
+         GtToolCriticalityResponseDTO  response = null;
+        try {
+            response = commonCodeMaintService.deleteAssetCriticalityCode(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new  GtToolCriticalityResponseDTO ();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+ @RequestMapping(value = "/cm/assetCategory", method = RequestMethod.PUT)
+    public GtCategoryResponseListDTO getAssetCategory(@RequestBody GtCategoryRequestDTO req) {
+         GtCategoryResponseListDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = commonCodeMaintService.getAssetCategory(req);
+            }
+        } catch (Exception e) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new GtCategoryResponseListDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    @RequestMapping(value = "/cm/saveOrUpdateAssetCategory", method = RequestMethod.PUT)
+    public GtCategoryResponseDTO saveOrUpdateAssetCategory(@RequestBody GtCategoryRequestDTO request) {
+        GtCategoryResponseDTO response = null;
+        try {
+            response = commonCodeMaintService.saveOrUpdateAssetCategory(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new GtCategoryResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/cm/deleteAssetCategory", method = RequestMethod.PUT)
+    public  GtCategoryResponseDTO deleteAssetCategory(@RequestBody GtCategoryRequestDTO request) {
+         GtCategoryResponseDTO response = null;
+        try {
+            response = commonCodeMaintService.deleteAssetCategory(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new  GtCategoryResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
 }
