@@ -1,0 +1,99 @@
+<div role="tabpanel" class="tab-pane active" id="tab_identification">
+    <div class="white-bk" style="padding:20px">
+        <div class="row">
+            <div class="col-sm-7">
+                <div class="row">
+                    <div class="col-sm-6 form-group has-feedback">
+                        <label>{{vm.vari[0].SPECIFIC_CRITERIA_CODE}}</label>
+                        <input type="text" class="form-control input" ng-model="vm.amspecificcriteriadomain.query.critCode" capitalize="true"/>
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-5">
+                <div class="row">
+                        <div class="col-sm-9 col-xs-6"></div>
+                        <div class="col-sm-3 col-xs-6">
+                            <div class="row">
+                                <button class="btn btn-primary" type="button" ng-click="vm.queryClear()" ng-attr-title="{{vm.vari[0].CLEAR}}">{{vm.vari[0].CLEAR}}</button>
+                                <button class="btn btn-primary" type="button" ng-click="vm.queryOk()" ng-attr-title="{{vm.vari[0].OK}}">{{vm.vari[0].OK}}</button>
+                            </div>
+                        </div>
+                </div>
+            </div>
+            <div class="col-sm-7">
+                <div class="row">
+                    <div class="col-sm-6 equal-margin has-feedback">
+                        <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].PART_NUMBER}}">{{vm.vari[0].PART_NUMBER}}</label>
+                        <input type="text" class="form-control" ng-model="vm.specificcriteriadomain.queryObject.partNumber" ng-change="vm.updateField()">
+                            <span ng-click="vm.openPartNumberFind()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback">
+                                <i class="fa fa-ellipsis-v"></i>
+                            </span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-7">
+                <div class="row">
+                    <div class="col-sm-6 equal-margin has-feedback">
+                        <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].SUPPLIER}}">{{vm.vari[0].SUPPLIER}}</label>
+                        <input type="text" class="form-control" ng-model="vm.specificcriteriadomain.queryObject.supplierNumber" ng-change="vm.updateField()">
+                            <span ng-click="vm.openSupplierFind()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback">
+                                <i class="fa fa-ellipsis-v"></i>
+                            </span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-7">
+                <div class="row margin-btn-rows">
+                    <div class="col-sm-6 equal-margin has-feedback">
+                        <label style="width:170px;">{{vm.vari[0].SITE_CODE}}</label>
+                        <input type="text" class="form-control input-sm " list="siteCodeMRUList" ng-model="vm.findForm.siteCode" />
+                        <datalist id="siteCodeMRUList">
+                            <option ng-repeat="mruData in vm.siteCodeMRUValues" value="{{mruData}}"></option>
+                        </datalist>
+                    </div>
+                </div> 
+            </div>
+            <div class="col-sm-7">
+                <div class="row margin-btn-rows">
+                    <div class="col-sm-6 equal-margin has-feedback">
+                        <label style="width:170px;">{{vm.vari[0].LOCATION_CODE}}</label>
+                        <input type="text" class="form-control" ng-model="vm.specificcriteriadomain.queryObject.auditType" ng-change="vm.updateField()">
+                            <span ng-click="vm.openAuditTypeFind()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback">
+                                <i class="fa fa-ellipsis-v"></i>
+                            </span>
+                    </div>
+                </div> 
+            </div>
+            <div class="col-sm-7">
+                <div class="row">
+                    <div class="col-sm-6 equal-margin has-feedback">
+                        <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].AUDIT_TYPE}}">{{vm.vari[0].AUDIT_TYPE}}</label>
+                        <input type="text" class="form-control" ng-model="vm.specificcriteriadomain.queryObject.auditType" ng-change="vm.updateField()">
+                            <span ng-click="vm.openAuditTypeFind()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback">
+                                <i class="fa fa-ellipsis-v"></i>
+                            </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- General warning model -->
+<div class="modal" id="amSpecificCriteriaQueryWarningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.amSpecificCriteriaQueryWarningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}"><div class="fixed-length" style="width: 30px;" ng-click="vm.clickWarningOk()">{{vm.vari[0].OK }}</div></button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Find Form -->
+<tiplocationfindform lang="vm.vari[0]" pagescope="vm"></tiplocationfindform>
+<tippartnumberfindform lang="vm.vari[0]" pagescope="vm"></tippartnumberfindform>
+<tipsupplierfindform lang="vm.vari[0]" pagescope="vm"></tipsupplierfindform>
