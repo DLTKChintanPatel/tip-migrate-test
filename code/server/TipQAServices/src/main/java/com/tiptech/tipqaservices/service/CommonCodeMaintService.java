@@ -25,6 +25,7 @@ import com.tiptech.tipqadatamodel.dao.GInspSkillLevelDAO;
 import com.tiptech.tipqadatamodel.dao.GPartGroupDAO;
 import com.tiptech.tipqadatamodel.dao.GLocationCodeDAO;
 import com.tiptech.tipqadatamodel.dao.GtStatusDAO;
+import com.tiptech.tipqadatamodel.dao.GtToolCriticalityDAO;
 import com.tiptech.tipqadatamodel.dao.GtToolLimitationsDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceTaskDAO;
@@ -74,6 +75,7 @@ import com.tiptech.tipqadatamodel.domain.GWarehouse;
 import com.tiptech.tipqadatamodel.domain.GWorkCenter;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderType;
 import com.tiptech.tipqadatamodel.domain.GtStatus;
+import com.tiptech.tipqadatamodel.domain.GtToolCriticality;
 import com.tiptech.tipqadatamodel.domain.GtToolLimitations;
 import com.tiptech.tipqadatamodel.domain.NcTaskCode;
 import com.tiptech.tipqadatamodel.domain.SaveCodeMaintenanceDepartmentListRequestDTO;
@@ -137,6 +139,7 @@ import com.tiptech.tipqadatamodel.dto.GetWarehouseItemRelationListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetWarehouseItemRelationListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GetWarehouseListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetWarehouseListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.GtToolCriticalityRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ListCommCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.PartGroupClauseCodeRelationListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.PartGroupClauseCodeRelationListResponseDTO;
@@ -203,6 +206,8 @@ import com.tiptech.tipqaservices.dto.DesignAuthorityListRequestDTO;
 import com.tiptech.tipqaservices.dto.DesignAuthorityListResponseDTO;
 import com.tiptech.tipqaservices.dto.DesignAuthorityUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.GetPersonnelTitleDTO;
+import com.tiptech.tipqaservices.dto.GtToolCriticalityResponseDTO;
+import com.tiptech.tipqaservices.dto.GtToolCriticalityResponseListDTO;
 import com.tiptech.tipqaservices.dto.SaveCountryCodeRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveCountryCodeResponseDTO;
 import java.sql.SQLException;
@@ -322,6 +327,9 @@ public class CommonCodeMaintService {
     
     @Autowired
     private GtToolLimitationsDAO gtToolLimitationsDAO;
+    
+    @Autowired
+    private GtToolCriticalityDAO gtToolCriticalityDAO;
 
     public BinLocationListResponseDTO getBinLocationList(BinLocationListRequestDTO request) throws Exception {
         BinLocationListResponseDTO response = new BinLocationListResponseDTO();
@@ -1289,4 +1297,65 @@ public class CommonCodeMaintService {
         }
         return response;
     }
+    
+    public GtToolCriticalityResponseListDTO getAssetCriticalityCode(GtToolCriticalityRequestDTO req) {
+        GtToolCriticalityResponseListDTO response = new GtToolCriticalityResponseListDTO();
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<GtToolCriticality> toolCriticality = gtToolCriticalityDAO.getAssetCriticalityCode(businessUnits, req);
+        List<GtToolCriticalityResponseDTO> toolCriticalityList = new ArrayList<GtToolCriticalityResponseDTO>();
+        for (GtToolCriticality tc : toolCriticality) {
+            GtToolCriticalityResponseDTO gtToolCriticalityResponseDTO = new GtToolCriticalityResponseDTO();
+            gtToolCriticalityResponseDTO.setPriority(tc.getPriority());
+            gtToolCriticalityResponseDTO.setToolCriticalityCode(tc.getToolCriticalityCode());
+            gtToolCriticalityResponseDTO.setToolCriticalityDesc(tc.getToolCriticalityDesc());
+            gtToolCriticalityResponseDTO.setIsDefault(tc.getIsDefault());
+            gtToolCriticalityResponseDTO.setBusinessUnit(tc.getBusinessUnit());
+            toolCriticalityList.add(gtToolCriticalityResponseDTO);
+        }
+        response.setToolCriticalities(toolCriticalityList);
+        return response;
+    }
+
+    public GtToolCriticalityRequestDTO saveOrUpdateAssetCriticalityCode(GtToolCriticalityRequestDTO req) throws Exception {
+        GtToolCriticalityRequestDTO response = new GtToolCriticalityRequestDTO();
+        GtToolCriticality gtToolCriticality = null;
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        gtToolCriticality = gtToolCriticalityDAO.getAssetCriticalityCode(req.getToolCriticalityCode(), businessUnits);
+        if (gtToolCriticality != null && req.isIsNew()) {
+            response.setMessage("DUPLICATE_TOOL_CRITICALITY_CODE");
+        } else {
+            if (req.isIsNew()) {
+                gtToolCriticality = new GtToolCriticality();
+                gtToolCriticality.setIsDefault(req.getIsDefault());
+                gtToolCriticality.setPriority(req.getPriority());
+                gtToolCriticality.setToolCriticalityDesc(req.getToolCriticalityDesc());
+                gtToolCriticality.setToolCriticalityCode(req.getToolCriticalityCode());
+                //set    RStatus & businessUnit
+                gtToolCriticalityDAO.saveOrUpdateAssetCriticalityCode(gtToolCriticality, req.isIsNew());
+
+            } else {
+                gtToolCriticality.setIsDefault(req.getIsDefault());
+                gtToolCriticality.setPriority(req.getPriority());
+                gtToolCriticality.setToolCriticalityDesc(req.getToolCriticalityDesc());
+                gtToolCriticalityDAO.saveOrUpdateAssetCriticalityCode(gtToolCriticality, req.isIsNew());
+            }
+            response.setPriority(gtToolCriticality.getPriority());
+            response.setToolCriticalityCode(gtToolCriticality.getToolCriticalityCode());
+            response.setToolCriticalityDesc(gtToolCriticality.getToolCriticalityDesc());
+            response.setIsDefault(gtToolCriticality.getIsDefault());
+            response.setBusinessUnit(gtToolCriticality.getBusinessUnit());
+        }
+        return response;
+    }
+
+    public GtToolCriticalityResponseDTO deleteAssetCriticalityCode(GtToolCriticalityRequestDTO req) {
+        GtToolCriticalityResponseDTO response = new GtToolCriticalityResponseDTO();
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        GtToolCriticality gtToolCriticality = gtToolCriticalityDAO.getAssetCriticalityCode(req.getToolCriticalityCode(), businessUnits);
+        if (gtToolCriticality != null) {
+            gtToolCriticalityDAO.deleteAssetLimitation(gtToolCriticality);
+        }
+        return response;
+    }
+
 }
