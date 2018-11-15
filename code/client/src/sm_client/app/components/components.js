@@ -55,14 +55,12 @@ import './processToCommonRelation/processToCommonRelation';
 import './serialAssign/serialAssign';
 import './codeMaintenance/dataSegment/dataSegment';
 import './codeMaintenance/approvalGroup/approvalGroup';
-import './codeMaintenance/assetStatus/assetStatus';
-
 import './workInstruction/workInstruction';
 import './accessControl/accessControl';
 import './receivingInspection/receivingInspection';
 
 import './codeMaintenance/dmCategory/dmCategory';
-import './codeMaintenance/keyWord/keyWord';
+//import './codeMaintenance/keyWord/keyWord';
 
 
 import './auditAdministration/auditTypeToCommonCrit/amAuditTypeToCommonRelation';
@@ -146,10 +144,6 @@ export default angular.module( 'app.components', [
     'app.amcommoditytocommonrelation',
     'app.amprocesstocommonrelation',
     'app.ampartgrouptocommonrelation',
-    'app.keyword',
-    'app.assetstatus'
-  
-
 
 ] )
     .controller( 'ComponentController', ComponentController );

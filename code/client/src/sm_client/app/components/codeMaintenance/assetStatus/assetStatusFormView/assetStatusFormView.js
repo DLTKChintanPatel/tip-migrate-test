@@ -13,12 +13,12 @@ let assetStatusFormView = angular.module('assetStatusFormView', [
         $urlRouterProvider.otherwise('/');
 
         $stateProvider
-            .state('app.assetstatus.assetstatusformview', {
+            .state('app.codemaintenance.assetstatus.assetstatusformview', {
                 url: '/assetstatusformview',
                 template: '<assetstatusformview></assetstatusformview>'
             });
     })
-.directive('assetsatusformview', assetStatusFormViewComponent)
-.factory('assetsatusformviewService', assetStatusFormViewService.factory);
+.directive('assetstatusformview', assetStatusFormViewComponent)
+.factory('assetStatusFormViewService', assetStatusFormViewService.factory);
 
 export default assetStatusFormView;

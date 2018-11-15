@@ -43,9 +43,6 @@ import locationCode from './locationCode/locationCode';
 import partGroup from './partGroup/partGroup';
 import exportLicense from './exportLicense/exportLicense';
 import assetStatus from './assetStatus/assetStatus';
-
-// import assetStatus from './assetStatus/assetStatus';
-// import assetstatusQuery from './assetStatus/assetStatusQuery';
 import 'angular-ui-sortable';
 
 

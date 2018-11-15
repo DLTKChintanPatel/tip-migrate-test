@@ -7,14 +7,29 @@ class AssetStatusDomain {
     constructor () {
         AP.set( this, {} );
         this.mapSource = [];
-        this.memoMap = new Map();
-        this.queryData = {};
         this.active = true;
-        this.assetstatusGridData = [];
+        this.queryData = [];
+        this.recordEdited = false;
+        this.newRecord = false;
+        this.saveDataDisable = true;
+        this.originalGridData = [];
     }
 
-    clearQueryData() {
-        this.queryData = {};
+    createRecord(){
+        this.recordEdited = true;
+        this.newRecord = true;
+        this.saveDataDisable = false;
+    }
+
+    recordIsEdited(){
+        this.recordEdited = true;
+        this.saveDataDisable = false;
+    }
+
+    saveCancel(){
+        this.recordEdited = false;
+        this.newRecord = false;
+        this.saveDataDisable = true;
     }
 
     clear () {
@@ -23,7 +38,7 @@ class AssetStatusDomain {
 
     dumpToLog () {
         $log.info( 'AssetStatusDomain ', AP.get( this ) );
-    }   
+    }  
 
     static factory () {
         return new AssetStatusDomain();

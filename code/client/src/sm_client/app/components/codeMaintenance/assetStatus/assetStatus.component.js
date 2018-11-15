@@ -1,7 +1,7 @@
-// LINT_TAG EC79B58DE0961002F12F711146592D20B791F2076764058A151D1E415C6006AB
+// LINT_TAG 715F733AA007C28A8BB0C030F9A8C4553501E2DCA557392D0CAE02E0248EB96B
 'use strict';
 import template from './assetStatus.html!text';
-import controller from './assetStatusState.controller';
+import controller from './assetStatus.controller';
 
 let assetStatusComponent = function(){
 	return {

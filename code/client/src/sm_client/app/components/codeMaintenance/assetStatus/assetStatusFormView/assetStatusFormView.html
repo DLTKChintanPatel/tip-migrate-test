@@ -1,31 +1,88 @@
-Form viewOnly
-<div class=" white-bk" style="padding:20px">
+<div class="white-bk" style="padding:20px">
     <div class="row">
         <div class="col-md-6 col-sm-12">
-            <div class="equal-margin has-feedback">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].FACTORY_CODE}}">{{vm.vari[0].FACTORY_CODE}}</label><span class="red-color" ng-hide="vm.domain.viewOnly || vm.domain.currentSelectedRecord.RStatus == 'I' || vm.domain.newRecord != true">*</span>
-                <input type="text" maxlength="10" id="factoryCode" ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.RStatus == 'I' || vm.domain.newRecord != true" class="form-control" ng-model="vm.record.factoryCode" ng-change="vm.domain.recordIsEdited()" capitalize="true">
+            <div class="equal-margin has-feedback form-group">
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ASSET_STATUS}}">{{vm.vari[0].ASSET_STATUS}}</label><span class="red-color" ng-hide="vm.domain.viewOnly || vm.domain.currentSelectedRecord.RStatus == 'I' || vm.domain.newRecord != true">*</span>
+                <input type="text" maxlength="10" id="assetStatus" ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.RStatus == 'I' || vm.domain.newRecord != true" class="form-control" ng-model="vm.record.assetStatus" ng-change="vm.domain.recordIsEdited()" capitalize="true">
             </div>
         </div>
     </div>
     <fieldset ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.RStatus == 'I' || vm.record.businessUnit != vm.userData.businessUnit">
         <div class="row">
             <div class="col-md-6 col-sm-12">
-                <div class="equal-margin has-feedback">
+                <div class="equal-margin has-feedback form-group">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
                     <input type="text" maxlength="60" class="form-control" ng-model="vm.record.factoryDesc" ng-change="vm.domain.recordIsEdited()">
                 </div>
             </div>
         </div>
         <div class="row">
-            <div class="col-md-2 col-sm-6">
-                <div class="equal-margin has-feedback">
+            <div class="col-md-6 col-sm-6">
+                <div class="equal-margin has-feedback form-group">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].BUSINESS_UNIT}}">{{vm.vari[0].BUSINESS_UNIT}}</label>
                     <input type="text" class="form-control" ng-model="vm.record.businessUnit" readonly>
                 </div>
             </div>
         </div>
         <div class="row">
+            <div class="col-md-6 col-sm-12">
+                <div class="equal-margin has-feedback form-group">
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PREVENT_RECORD}}">{{vm.vari[0].PREVENT_RECORD}}</label>                    
+                    <div class="col-xs-12 col-sm-12 col-md-12">
+                        <div class="row equal-margin form-group-checkbox">
+                            <div id="usestarndardtools" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.usestarndardtools"></div>&nbsp;
+                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].USE_STANDARD_TOOL_ON_INSPECTION}}">{{vm.vari[0].USE_STANDARD_TOOL_ON_INSPECTION}}</label>                           
+                        </div>
+                        <div class="row equal-margin form-group-checkbox">
+                            <div id="preventtransactioncheckout" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.preventtransactioncheckout"></div>&nbsp;
+                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PREVENT_TRANSACTION_CHECKOUT}}">{{vm.vari[0].PREVENT_TRANSACTION_CHECKOUT}}</label>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-xs-12 col-sm-6 col-md-6 mb10">
+                <fieldset class="scheduler-border form-group">
+                    <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].RECALCULATED_CALIBRATION_DUE_DATE}}">{{vm.vari[0].RECALCULATED_CALIBRATION_DUE_DATE}}</legend>
+                    <div class="row">
+                        <div class="col-xs-12 col-sm-12  col-md-12">
+                            <div class="equal-margin form-group-checkbox pl10">
+                                <!-- <div class="col-md-8">
+                                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].OUT_BY_EMPLOYEE_TRANSACTIONS}}">{{vm.vari[0].OUT_BY_EMPLOYEE_TRANSACTIONS}}</label>
+                                </div>
+                                <div class="col-md-1">
+                                    <div id="" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.outbyemployeetrans"></div>
+                                </div> -->
+
+                                <div id="outbyemployeetrans" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.outbyemployeetrans"></div>&nbsp;
+                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].OUT_BY_EMPLOYEE_TRANSACTIONS}}">{{vm.vari[0].OUT_BY_EMPLOYEE_TRANSACTIONS}}</label>
+                            </div>
+                            <div class="equal-margin form-group-checkbox pl10">
+                                <div id="outotsuppliertrans" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.outotsuppliertrans"></div>&nbsp;
+                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].OUT_TO_SUPPLIER_TRANSACTIONS}}">{{vm.vari[0].OUT_TO_SUPPLIER_TRANSACTIONS}}</label>                              
+                            </div>
+                            <div class="equal-margin form-group-checkbox pl10">
+                                    <div id="transferouttrans" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.transferouttrans"></div>&nbsp;<label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TRANSFER_OUT_TRANSACTION}}">{{vm.vari[0].TRANSFER_OUT_TRANSACTION}}</label>
+                                
+                            </div>
+                        </div>
+                    </div>
+                </fieldset>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xs-12 col-sm-6 col-md-6">
+                <div class="equal-margin form-group-checkbox pl10">
+                        <div id="" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.filterassetwithstatus"></div>&nbsp;
+                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].FILTER_ASSET_WITH_THIS_STATUS}}">{{vm.vari[0].FILTER_ASSET_WITH_THIS_STATUS}}</label>
+                  
+                </div>
+            </div>
+        </div>
+        <!-- <div class="row">
             <div class="col-xs-12 col-sm-6 col-md-4">
                 <fieldset class="scheduler-border">
                     <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].APPLIES_TO_MODULE_OR_SCREEN}}">{{vm.vari[0].APPLIES_TO_MODULE_OR_SCREEN}}</legend>
@@ -83,11 +140,11 @@ Form viewOnly
                     </div>
                 </fieldset>
             </div>
-        </div>
+        </div> -->
     </fieldset>
 </div>
 
-<div class="modal" id="warningMessFactoryCodeFormView" tabindex="-1" role="dialog" data-backdrop="static">
+<div class="modal" id="warningMessassetStatusFormView" tabindex="-1" role="dialog" data-backdrop="static">
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-body">

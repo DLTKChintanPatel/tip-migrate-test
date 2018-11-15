@@ -6,19 +6,19 @@ import 'angular-sanitize';
 import assetStatusListComponent from './assetStatusList.component';
 import assetStatusListService from './assetStatusList.svc';
 
-let assetStatusList = angular.module('assetstatusList', [
+let assetStatusList = angular.module('assetStatusList', [
 	'ui.router','dx','ngSanitize','app.common', 'grid'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
 
         $stateProvider
-            .state('app.assetstatus.assetstatuslist', {
+            .state('app.codemaintenance.assetstatus.assetstatuslist', {
                 url: '/assetstatuslist',
                 template: '<assetstatuslist></assetstatuslist>'
             });
     })
 .directive('assetstatuslist', assetStatusListComponent)
-.factory('assetstatusListService', assetStatusListService.factory);
+.factory('assetStatusListService', assetStatusListService.factory);
 
 export default assetStatusList;

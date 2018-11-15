@@ -9,7 +9,10 @@ class AssetStatusService {
     static factory ( dataService ) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new AssetStatusService( dataService );
+    
+    
     }
+    
 }
 
 AssetStatusService.factory.$inject = [ 'dataService' ];

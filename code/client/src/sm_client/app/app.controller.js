@@ -2758,13 +2758,13 @@ class AppController extends ComponentController {
                                 {
                                     "isVisible": this.userCanViewPage('GTfrmGtCategoryCodes262'),
                                     "name": lang.ASSET_CATEGORY, 
-                                    "url": "app.assetstatus.assetstatusquery", //TODO: url
+                                    "url": "app.codemaintenance.assetstatus.assetstatusquery", //TODO: url
                                     "accessType": this.userData.menuAccessMap["GTfrmGtCategoryCodes262"] ? this.userData.menuAccessMap["GTfrmGtCategoryCodes262"].accessType : "N"
                                 } ,                                
                                 {
                                     "isVisible": this.userCanViewPage('GTfrmGtToolClass262'),
                                     "name": lang.ASSET_CLASSIFICATION,
-                                    "url": "#", //TODO: url
+                                    "url": "app.codemaintenance.assetstatus.assetstatusquery", //TODO: url
                                     "accessType": this.userData.menuAccessMap["GTfrmGtToolClass262"] ? this.userData.menuAccessMap["GTfrmGtToolClass262"].accessType : "N"
                                 }  ,                                
                                 {
@@ -2782,7 +2782,7 @@ class AppController extends ComponentController {
                                 {
                                     "isVisible":this.userCanViewPage('GTtsToolStatus262'),
                                     "name": lang.ASSET_STATUS,
-                                    "url": "app.assetstatus.assetstatusquery",
+                                    "url": "app.codemaintenance.assetstatus.assetstatusquery",
                                     "accessType": this.userData.menuAccessMap["GTtsToolStatus262"] ? this.userData.menuAccessMap["GTtsToolStatus262"].accessType : "N"
                                 }  ,                                
                                 {

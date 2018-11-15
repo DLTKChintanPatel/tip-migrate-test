@@ -1,18 +1,18 @@
 // LINT_TAG 4F8D6AC6F676435997D6E8826DF6659DAA43C00890857EE177CE551793F07AC7
 'use strict';
-import AssetStatusController from '../assetStatus.controller';
+import AssetStatusController from '../assetStatus.controller'
 
 class AssetStatusFormViewController extends AssetStatusController {
-    constructor(factoryCodeFormViewService, dataService, $state, factorycodedomain, $stateParams, $q, $scope, $location, $timeout, factorycodeservice) {
-        super(factoryCodeFormViewService, dataService, $state, factorycodedomain, $stateParams, $q, $scope)
+    constructor(assetStatusFormViewService, dataService, $state, assetstatusdomain, $stateParams, $q, $scope, $location, $timeout, assetstatusservice) {
+        super(assetStatusFormViewService, dataService, $state, assetstatusdomain, $stateParams, $q, $scope)
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
         this.fromState = $stateParams.fromState;
-        this.factoryCodeFormViewService = factoryCodeFormViewService;
+        this.assetStatusFormViewService = assetStatusFormViewService;
         this.parentScope = $scope.$parent.$parent.vm;
-        this.factoryCodeService = factorycodeservice;
-        this.domain = factorycodedomain;
+        this.assetStatusService = assetstatusservice;
+        this.domain = assetstatusdomain;
         this.warningMessOkClickAction = null;
 
         this.record = {};
@@ -38,14 +38,14 @@ class AssetStatusFormViewController extends AssetStatusController {
             self.record = angular.copy(self.domain.currentSelectedRecord);
         } );
         $scope.$on( 'SAVE_DATA', function ( ) {
-            if(self.record.factoryCode && self.record.factoryCode != ""){
+            if(self.record.assetStatus && self.record.assetStatus != ""){
                 self.saveData(self.record);
             }else{
                 self.warningMessage = self.vari[0].ENTER_FACTORY_CODE;
                 this.warningMessOkClickAction = () => {
-                    setTimeout(() => { $('#factoryCode').focus(); }, 500);
+                    setTimeout(() => { $('#assetStatus').focus(); }, 500);
                 }
-                angular.element('#warningMessFactoryCodeFormView').modal('show');
+                angular.element('#warningMessAssetStatusFormView').modal('show');
             }
         } );
         $scope.$on( 'CANCEL_DATA', function ( ) {
@@ -71,7 +71,7 @@ class AssetStatusFormViewController extends AssetStatusController {
             if ( self.domain.recordEdited ) {
                 event.preventDefault();
                 self.warningMessage = self.vari[0].SAVE_DATA_WARNING;
-                angular.element('#warningMessFactoryCodeFormView').modal('show');
+                angular.element('#warningMessAssetStatusFormView').modal('show');
             }
             // transitionTo() promise will be rejected with
             // a 'transition prevented' error

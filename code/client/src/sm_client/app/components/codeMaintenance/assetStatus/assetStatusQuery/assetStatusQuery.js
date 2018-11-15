@@ -1,4 +1,4 @@
-// LINT_TAG 4F3A1F36E450CF03B4F0E6336B780E3D246B810552243EC505AA48459F5457B
+// LINT_TAG B9EFCDE92331AC66645CF20D5216AF45001E628112C6BBC071470129F34EA8C
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -6,14 +6,14 @@ import 'angular-sanitize';
 import assetStatusQueryComponent from './assetStatusQuery.component';
 import assetStatusQueryService from './assetStatusQuery.svc';
 
-let assetstatusQuery = angular.module('assetstatusquery', [
+let assetStatusQuery = angular.module('assetStatusQuery', [
 	'ui.router','dx','ngSanitize','app.common', 'grid'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
 
         $stateProvider
-            .state('app.assetstatus.assetstatusquery', {
+            .state('app.codemaintenance.assetstatus.assetstatusquery', {
                 url: '/assetstatusquery',
                 template: '<assetstatusquery></assetstatusquery>'
             });
@@ -21,4 +21,4 @@ let assetstatusQuery = angular.module('assetstatusquery', [
 .directive('assetstatusquery', assetStatusQueryComponent)
 .factory('assetstatusqueryService', assetStatusQueryService.factory);
 
-export default assetstatusQuery;
+export default assetStatusQuery;
