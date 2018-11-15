@@ -1,4 +1,4 @@
-// LINT_TAG F44ADF7708901558C459AC4DCAE6DECEE856A49AD4E3C958B97FF04CACCC5EB0
+// LINT_TAG ACAF26261D8530CB9AAB8228BE46057FB35C2CD95175E24DBE9DF9B10FE5EE0A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,7 +6,7 @@
  */
 package com.tiptech.tipqadatamodel.dto;
 
-import com.tiptech.tipqadatamodel.util.TipUtils;
+//import com.tiptech.tipqadatamodel.util.TipUtils;
 import java.math.BigDecimal;
 import java.util.Date;
 import java.util.Objects;
@@ -574,21 +574,21 @@ public class InspectionPlanDTO extends BaseDTO {
         } else if (o.getCritSn() != null) {
             return false;
         }
-        if (!TipUtils.bigDecimalEqual(this.getSpecMin(), o.getSpecMin())) {
-            return false;
-        }
-        if (!TipUtils.bigDecimalEqual(this.getTarget(), o.getTarget())) {
-            return false;
-        }
-        if (!TipUtils.bigDecimalEqual(this.getSpecMax(), o.getSpecMax())) {
-            return false;
-        }
+//        if (!TipUtils.bigDecimalEqual(this.getSpecMin(), o.getSpecMin())) {
+//            return false;
+//        }
+//        if (!TipUtils.bigDecimalEqual(this.getTarget(), o.getTarget())) {
+//            return false;
+//        }
+//        if (!TipUtils.bigDecimalEqual(this.getSpecMax(), o.getSpecMax())) {
+//            return false;
+//        }
         if (!StringUtils.equals(o.getUnits2(), this.getUnits2())) {
             return false;
         }
-        if (!TipUtils.longEqual(this.getMinDecimalPrecision(), o.getMinDecimalPrecision())) {
-            return false;
-        }
+//        if (!TipUtils.longEqual(this.getMinDecimalPrecision(), o.getMinDecimalPrecision())) {
+//            return false;
+//        }
         if (!StringUtils.equals(o.getMeasurementType(), this.getMeasurementType())) {
             return false;
         }

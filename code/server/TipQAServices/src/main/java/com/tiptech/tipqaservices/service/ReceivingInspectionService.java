@@ -1,4 +1,4 @@
-// LINT_TAG C65F74B287DA88A71A11746D6EED3D0AB0A2FC5419A22A28D6D455F10A0731B
+// LINT_TAG 219954D13BF1780FDB8BA3D168FF74D94654FFFC3862556EFBF0FA48F44CEF31
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -27,7 +27,7 @@ import com.tiptech.tipqadatamodel.dto.ReceivingInspectionDTO;
 import com.tiptech.tipqadatamodel.dto.ReceivingInspectionRecordDTO;
 import com.tiptech.tipqadatamodel.dto.RiAuxIdentInfoDTO;
 import com.tiptech.tipqadatamodel.enums.RecordStatus;
-import com.tiptech.tipqadatamodel.interfaces.SampleKeySelectIF;
+//import com.tiptech.tipqadatamodel.interfaces.SampleKeySelectIF;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.ProjectAccess;
@@ -500,54 +500,54 @@ public class ReceivingInspectionService {
         return res;
     }
     
-    private void setSampleKeyRequest(RiRecord riRecord, RiSetup riSetup, String useSiteCode, SampleKeySelectIF dto) {
-        dto.setPartNumber(riSetup.getDfltKeyRelVal());
-        dto.setPartRevision(riSetup.getSubstPartRev());
-        dto.setBusinessUnit(riRecord.getBusinessUnit());
-        dto.setSupplier(riSetup.getDfltKeyRelVal());
-        dto.setSiteCode(riSetup.getDfltKeyRelVal());
-        dto.setManufacturer(riSetup.getDfltKeyRelVal());
-        dto.setPartFamily(riSetup.getDfltKeyRelVal());
-        
-        switch ( riSetup.getAutoSampKeyRel() ) {
-            case "S":
-                dto.setPartNumber(riRecord.getPartNumber());
-                if ( !"T".equals(riSetup.getIgnorePartRev())) {
-                    dto.setPartRevision(riRecord.getPartRevision());
-                }
-                dto.setSupplier(riRecord.getSupplier());
-                if ( "T".equals(useSiteCode)) {
-                    dto.setSiteCode(riRecord.getSiteCode());
-                }
-                break;
-            case "M":
-                dto.setPartNumber(riRecord.getPartNumber());
-                if ( !"T".equals(riSetup.getIgnorePartRev())) {
-                    dto.setPartRevision(riRecord.getPartRevision());
-                }
-                dto.setManufacturer(riRecord.getManufacturer());
-                break;
-            case "B":
-                dto.setPartNumber(riRecord.getPartNumber());
-                if ( !"T".equals(riSetup.getIgnorePartRev())) {
-                    dto.setPartRevision(riRecord.getPartRevision());
-                }
-                dto.setSupplier(riRecord.getSupplier());
-                if ( "T".equals(useSiteCode)) {
-                    dto.setSiteCode(riRecord.getSiteCode());
-                }
-                dto.setManufacturer(riRecord.getManufacturer());
-                break;
-            case "O":
-                dto.setManufacturer(riRecord.getManufacturer());
-                break;
-            case "F":
-                dto.setPartFamily(riRecord.getPartFamily());
-                break;
-            default:
-                break;
-        }
-    }
+//    private void setSampleKeyRequest(RiRecord riRecord, RiSetup riSetup, String useSiteCode, SampleKeySelectIF dto) {
+//        dto.setPartNumber(riSetup.getDfltKeyRelVal());
+//        dto.setPartRevision(riSetup.getSubstPartRev());
+//        dto.setBusinessUnit(riRecord.getBusinessUnit());
+//        dto.setSupplier(riSetup.getDfltKeyRelVal());
+//        dto.setSiteCode(riSetup.getDfltKeyRelVal());
+//        dto.setManufacturer(riSetup.getDfltKeyRelVal());
+//        dto.setPartFamily(riSetup.getDfltKeyRelVal());
+//        
+//        switch ( riSetup.getAutoSampKeyRel() ) {
+//            case "S":
+//                dto.setPartNumber(riRecord.getPartNumber());
+//                if ( !"T".equals(riSetup.getIgnorePartRev())) {
+//                    dto.setPartRevision(riRecord.getPartRevision());
+//                }
+//                dto.setSupplier(riRecord.getSupplier());
+//                if ( "T".equals(useSiteCode)) {
+//                    dto.setSiteCode(riRecord.getSiteCode());
+//                }
+//                break;
+//            case "M":
+//                dto.setPartNumber(riRecord.getPartNumber());
+//                if ( !"T".equals(riSetup.getIgnorePartRev())) {
+//                    dto.setPartRevision(riRecord.getPartRevision());
+//                }
+//                dto.setManufacturer(riRecord.getManufacturer());
+//                break;
+//            case "B":
+//                dto.setPartNumber(riRecord.getPartNumber());
+//                if ( !"T".equals(riSetup.getIgnorePartRev())) {
+//                    dto.setPartRevision(riRecord.getPartRevision());
+//                }
+//                dto.setSupplier(riRecord.getSupplier());
+//                if ( "T".equals(useSiteCode)) {
+//                    dto.setSiteCode(riRecord.getSiteCode());
+//                }
+//                dto.setManufacturer(riRecord.getManufacturer());
+//                break;
+//            case "O":
+//                dto.setManufacturer(riRecord.getManufacturer());
+//                break;
+//            case "F":
+//                dto.setPartFamily(riRecord.getPartFamily());
+//                break;
+//            default:
+//                break;
+//        }
+//    }
 
     public RICriteriaListResponseDTO getRiCriteriaList(RICriteriaRequestDTO req) {
         RICriteriaListResponseDTO response = new RICriteriaListResponseDTO();
@@ -609,7 +609,7 @@ public class ReceivingInspectionService {
             }
             RiMaster riMaster;
             RIMasterRequestDTO rimastRequest = new RIMasterRequestDTO();
-            setSampleKeyRequest(riRecord, riSetup, gBusinessUnit.getActivateSupplierBySiteCode(), rimastRequest);
+//            setSampleKeyRequest(riRecord, riSetup, gBusinessUnit.getActivateSupplierBySiteCode(), rimastRequest);
             List<RiMaster> riMasterLst = receivingDAO.getRiMaster(rimastRequest);
             if (riMasterLst.isEmpty()) {
                 // build without master
