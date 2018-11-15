@@ -1,4 +1,4 @@
-// LINT_TAG 87A32901328C5AC10275258CAB03C4A2498B5CA604E69F125B7D7D4CBF56873D
+// LINT_TAG B30CC3F07374E41EF947907067FFB5DB77D4097A3074E77F4FF9E363E9C7A78B
 'use strict';
 import $log from 'hlog';
 import CaTypeController from '../../caType.controller';
@@ -29,6 +29,11 @@ class CaTypeRelProcessCodeController extends CaTypeController {
         this.selectedRelation = {};
         this.selectMultipleRelation = false;
         this.gridContainer = "caTypeRelProcessCode";
+        if(this.userData.menuAccessMap.CAfrmCaTypeToProcess160 && this.userData.menuAccessMap.CAfrmCaTypeToProcess160.accessType == 'E') {
+            this.relationIsScreenReadOnly = false;
+        } else {
+            this.relationIsScreenReadOnly = true;
+        }
         this.scope.$on('CA_TYPE_RECORD_CHANGED',function(event,arg){
             self.loadGridData.call(self);
         });
@@ -97,7 +102,7 @@ class CaTypeRelProcessCodeController extends CaTypeController {
             } else {
                 e.component.selectRowsByIndexes(self.selectedRelationIndex);
             }
-            if ((e.selectedRowsData.length > 0) && (e.selectedRowsData[0].businessUnit != self.userData.businessUnit)) {
+            if (self.relationIsScreenReadOnly || ((e.selectedRowsData.length > 0) && (e.selectedRowsData[0].businessUnit != self.userData.businessUnit))) {
                 self.disableDeleteButton = true;
             } else {
                 self.disableDeleteButton = false;
@@ -105,7 +110,7 @@ class CaTypeRelProcessCodeController extends CaTypeController {
         };
 
         gridConfig.onCellClick = (e) => {
-            if (e.data && e.data.businessUnit != self.userData.businessUnit) {
+            if (self.relationIsScreenReadOnly || (e.data && e.data.businessUnit != self.userData.businessUnit)) {
                 self.disableDeleteButton = true;
                 e.component.columnOption("processCode", "allowEditing", false);
             } else {
@@ -145,7 +150,7 @@ class CaTypeRelProcessCodeController extends CaTypeController {
                         } else {
                             container.append(`${""} `);
                         }
-                        if (options.data.businessUnit == self.userData.businessUnit) {
+                        if (!self.relationIsScreenReadOnly && options.data.businessUnit == self.userData.businessUnit) {
                             container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right" ng-click="vm.openGridProcessCodeFindForm(${options.rowIndex})"></i>`)(self.scope));
                         }
                     };

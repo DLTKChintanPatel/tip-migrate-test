@@ -1,7 +1,7 @@
 <div id="reporting" class="white-bk">
     <div class="row">
         <div class="col-sm-12">
-            <textarea class="form-control" rows="15" ng-model="vm.domain.currentSelectedRecord.caTypeCommentsText" ng-change="vm.updateCaTypeCommentsText()"></textarea>
+            <textarea class="form-control" rows="15" ng-model="vm.domain.currentSelectedRecord.caTypeCommentsText" ng-change="vm.updateCaTypeCommentsText()" ng-disabled="vm.domain.isScreenReadOnly"></textarea>
             <attachmentbar class="dropup" settings="vm.caTypeAttachmentSettings" save-parent="vm.saveCaTypeAttachment(attachmentGrp)"></attachmentbar>
         </div>
     </div>

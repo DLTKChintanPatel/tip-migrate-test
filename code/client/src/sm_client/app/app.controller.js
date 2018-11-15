@@ -1,4 +1,4 @@
-// LINT_TAG 29E57569DE2E7C895E48597A51A8E232DB6DE3CCD2603B3576C7099DB35DD523
+// LINT_TAG A40D056C2A9B64B40BC0028CF53A2D1741A2F21C87410AAF1948A74DC4765B20
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2716,9 +2716,10 @@ class AppController extends ComponentController {
                                 "name": lang.MODULE_SETUP,
                                 "li": [
                                     {
-                                        "isVisible": true,//TODO: need to update
+                                        "isVisible": this.userCanViewPage('CAfrmCaType416'),
                                         "name": lang.CA_TYPE,
-                                        "url": "app.catype.catypelist"
+                                        "url": "app.catype.catypelist",
+                                        "accessType": this.userData.menuAccessMap["CAfrmCaType416"] ? this.userData.menuAccessMap["CAfrmCaType416"].accessType : "N"
                             }
                         ]
                             }
