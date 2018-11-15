@@ -1,4 +1,4 @@
-// LINT_TAG A41CC379E49AC228D5467BFEF5CF18511ADC39D86E2C9522AC3CBE158C69ED42
+// LINT_TAG 9202AEE4EBE4A04D085777DBE297B7DE11D5CFFAB51F209EEDE19837EBD1A121
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -13,6 +13,7 @@ import com.tiptech.tipqadatamodel.domain.RiPoLineItem;
 import com.tiptech.tipqadatamodel.domain.RiRecord;
 import com.tiptech.tipqadatamodel.domain.RiRecordAudit;
 import com.tiptech.tipqadatamodel.domain.RiResult;
+import com.tiptech.tipqadatamodel.domain.RiSampLevel;
 import com.tiptech.tipqadatamodel.domain.RiSrcResult;
 import com.tiptech.tipqadatamodel.domain.RiSrcResultAudit;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
@@ -503,7 +504,7 @@ public class ReceivingDAO extends BaseDAO {
         RiRecord riRecord = (RiRecord)cr.uniqueResult();
         return riRecord;
     }
-    
+
     public String[] getRiRecordCertInfo(List<String> buList, String supplier, String siteCode, String partNum, String mfgPart, String hostOrg) {
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sql = new StringBuilder();
@@ -517,7 +518,7 @@ public class ReceivingDAO extends BaseDAO {
             sql.append("AND (G_VENDOR_SURVEY.SITE_CODE = :siteCode OR G_VENDOR_SURVEY.SITE_CODE = 'N/A') ");
         }
         sql.append("AND G_VENDOR_SURVEY.BUSINESS_UNIT IN ( :buList ) ");
-        
+
         logger.debug(sql.toString() + "\n'" + supplier + "'\n'" + siteCode + "'\n'" + buList + "'");
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("supplier", supplier);
@@ -525,19 +526,19 @@ public class ReceivingDAO extends BaseDAO {
         if(siteCode != null) {
             query.setParameter("siteCode", siteCode);
         }
-        
+
         List<String> queryResponse = query.list();
         logger.debug("getRiRecordCertInfo survey count: " + queryResponse.size());
-        
-        for ( String item : queryResponse ) {
+
+        for(String item : queryResponse) {
             vendCert = "T".equals(item) ? "T" : vendCert;
         }
-        
+
         sql.delete(0, sql.length());
         sql.append("SELECT SR_PN_CERT.CERTIFICATION_FLAG ");
         sql.append("FROM SR_PN_CERT ");
         sql.append("WHERE SR_PN_CERT.BUSINESS_UNIT IN ( :buList ) ");
-        if (partNum != null) {
+        if(partNum != null) {
             sql.append("AND (SR_PN_CERT.PART_NUMBER = :partNum OR SR_PN_CERT.PART_NUMBER = 'N/A') ");
         }
         if(supplier != null) {
@@ -552,15 +553,15 @@ public class ReceivingDAO extends BaseDAO {
         if(hostOrg != null) {
             sql.append("AND (SR_PN_CERT.HOST_ORGANIZATION = :hostOrg OR SR_PN_CERT.HOST_ORGANIZATION IS NULL OR SR_PN_CERT.HOST_ORGANIZATION = '') ");
         }
-        
+
         logger.debug(sql.toString());
         query = session.createNativeQuery(sql.toString());
-        
+
         query.setParameterList("buList", buList);
-        if (partNum != null) {
+        if(partNum != null) {
             query.setParameter("partNum", partNum);
         }
-        if (supplier != null) {
+        if(supplier != null) {
             query.setParameter("supplier", supplier);
         }
         if(siteCode != null) {
@@ -572,16 +573,16 @@ public class ReceivingDAO extends BaseDAO {
         if(hostOrg != null) {
             query.setParameter("hostOrg", hostOrg);
         }
-        
+
         queryResponse = query.list();
         logger.debug("getRiRecordCertInfo pn_cert count: " + queryResponse.size());
-        
-        for ( String item : queryResponse ) {
+
+        for(String item : queryResponse) {
             partCert = "T".equals(item) ? "T" : partCert;
         }
-        
+
         String result[] = {vendCert, partCert};
-        
+
         return result;
 
     }
@@ -616,7 +617,7 @@ public class ReceivingDAO extends BaseDAO {
         query.setParameter("risn", risn);
         query.setParameter("busUnit", buList.get(0));
         query.setParameterList("buList", buList);
-        
+
         logger.debug("getRiRecordAuxInfo query: \n" + sql.toString());
 
         List<Object[]> queryResponse = query.list();
@@ -858,7 +859,7 @@ public class ReceivingDAO extends BaseDAO {
 
         return response;
     }
-    
+
     public List<InspectionPlanDTO> getInspectionPlanForDefaultCriteria(List<String> businessUnits,
             String ignorePartRev, InspectionPlanRequestDTO request) {
 
@@ -924,7 +925,7 @@ public class ReceivingDAO extends BaseDAO {
             if(org.apache.commons.lang3.StringUtils.isNotEmpty(request.getCustomer())) {
                 sql.append(" AND (RIC.CUSTOMER = :customer OR RIC.CUSTOMER IS NULL) \n");
             }
-            
+
             sql.append("ORDER BY DISPLAY_ORDER");
 
             Session session = sessionFactory.getCurrentSession();
@@ -968,7 +969,7 @@ public class ReceivingDAO extends BaseDAO {
 
     public List<ReceivingInspectionRecordDTO> queryRiList(List<String> buList, QueryOptionsDTO qOptions, String def1, String def2) throws Exception {
         List<ReceivingInspectionRecordDTO> results = new ArrayList<>();
-        
+
         String defVal = def1 == null ? "N/A" : def1;
         String defRevVal = def2 == null ? "N/A" : def2;
 
@@ -1321,10 +1322,10 @@ public class ReceivingDAO extends BaseDAO {
 
         return results;
     }
-    
-        public List<PoLineClauseCodeRelationDTO> getPoLineClauseCodes(List<String> buList, String poNumber, Long poLine, Long releaseNum) {
+
+    public List<PoLineClauseCodeRelationDTO> getPoLineClauseCodes(List<String> buList, String poNumber, Long poLine, Long releaseNum) {
         StringBuilder sql = new StringBuilder(2048);
-        
+
         sql.append("SELECT POLC.PO_NUMBER, \n");
         sql.append("  POLC.PO_LINE, \n");
         sql.append("  POLC.RELEASE_NUM, \n");
@@ -1341,10 +1342,10 @@ public class ReceivingDAO extends BaseDAO {
         sql.append("WHERE POLC.BUSINESS_UNIT IN (:buList) ");
         sql.append(" AND POLC.PO_NUMBER = :poNumber ");
         sql.append(" AND POLC.PO_LINE = :poLine ");
-        if (releaseNum != null) {
+        if(releaseNum != null) {
             sql.append(" AND POLC.RELEASE_NUM = :releaseNum");
         }
-        
+
         sql.append("ORDER BY CLAUSE_CODE ");
 
         Session session = sessionFactory.getCurrentSession();
@@ -1352,17 +1353,17 @@ public class ReceivingDAO extends BaseDAO {
         query.setParameterList("buList", buList);
         query.setParameter("poNumber", poNumber);
         query.setParameter("poLine", poLine);
-        if (releaseNum != null) {
+        if(releaseNum != null) {
             query.setParameter("releaseNum", releaseNum);
         }
-        
+
         List<Object[]> queryResponse = query.list();
-        
+
         List<PoLineClauseCodeRelationDTO> result = new ArrayList<>();
 
         for(Object[] item : queryResponse) {
             PoLineClauseCodeRelationDTO dto = new PoLineClauseCodeRelationDTO();
-            
+
             dto.setPoNumber((String)item[0]);
             dto.setPoLine(((BigDecimal)item[1]).longValue());
             dto.setReleaseNum(((BigDecimal)item[2]).longValue());
@@ -1371,35 +1372,56 @@ public class ReceivingDAO extends BaseDAO {
             dto.setBusinessUnit((String)item[5]);
             dto.setOrigBusinessUnit((String)item[6]);
             dto.setClauseDesc((String)item[7]);
-            if (item[8] != null) {
+            if(item[8] != null) {
                 dto.setClauseMtsn(((BigDecimal)item[8]).longValue());
             }
             dto.setAttachmentGrp(((BigDecimal)item[9]).longValue());
-            
+
             result.add(dto);
         }
-        
+
         return result;
     }
-        
+
     public List<RiMaster> getRiMaster(RIMasterRequestDTO req) {
         Session session = sessionFactory.getCurrentSession();
 
-            CriteriaBuilder builder = session.getCriteriaBuilder();
-            CriteriaQuery<RiMaster> criteria = builder.createQuery(RiMaster.class);
-            Root<RiMaster> root = criteria.from(RiMaster.class);
-            criteria.select(root).where(
-                    builder.equal(root.get("businessUnit"), req.getBusinessUnit()),
-                    builder.equal(root.get("partNumber"), req.getPartNumber()),
-                    builder.equal(root.get("partRevision"), req.getPartRevision()),
-                    builder.equal(root.get("supplier"), req.getSupplier()),
-                    builder.equal(root.get("siteCode"), req.getSiteCode()),
-                    builder.equal(root.get("manufacturer"), req.getManufacturer()),
-                    builder.equal(root.get("partFamily"), req.getPartFamily())
-            );
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<RiMaster> criteria = builder.createQuery(RiMaster.class);
+        Root<RiMaster> root = criteria.from(RiMaster.class);
+        criteria.select(root).where(
+                builder.equal(root.get("businessUnit"), req.getBusinessUnit()),
+                builder.equal(root.get("partNumber"), req.getPartNumber()),
+                builder.equal(root.get("partRevision"), req.getPartRevision()),
+                builder.equal(root.get("supplier"), req.getSupplier()),
+                builder.equal(root.get("siteCode"), req.getSiteCode()),
+                builder.equal(root.get("manufacturer"), req.getManufacturer()),
+                builder.equal(root.get("partFamily"), req.getPartFamily())
+        );
         List<RiMaster> response = session.createQuery(criteria).getResultList();
-        
+
         return response;
     }
- 
+
+    public RiSampLevel getRiSampLevel(Long masterPk, String planCode, String busUnit) {
+        Session session = sessionFactory.getCurrentSession();
+
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<RiSampLevel> criteria = builder.createQuery(RiSampLevel.class);
+        Root<RiSampLevel> root = criteria.from(RiSampLevel.class);
+        criteria.select(root).where(
+                builder.equal(root.get("businessUnit"), busUnit),
+                builder.equal(root.get("planCode"), planCode),
+                builder.equal(root.get("riMasterPk"), masterPk)
+        );
+        RiSampLevel response = null;
+        try {
+            response = session.createQuery(criteria).getSingleResult();
+        } catch (NoResultException e) {
+            response = null;
+        }
+
+        return response;
+    }
+
 }
