@@ -1,4 +1,4 @@
-// LINT_TAG 1E56041E502B7EA7CA8D6FA5F1037564E9325E7285F24A4D707AE16F2EB0276B
+// LINT_TAG C9CCC8A0076F2B5D10C2EC6645C2B4DD86BFBD9748BD44D116A942646D8C65EA
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -3080,6 +3080,12 @@ class AppController extends ComponentController {
                                 "name": lang.GENERAL,
                                 "li": [
                                     {
+                                        "isVisible": this.userCanViewPage('AMfrmAmCommCrit389'),
+                                        "name": lang.COMMON_CRITERIA,
+                                        "url": "app.amcommoncriteria.amcommoncriteriaquery",
+                                        "accessType": this.userData.menuAccessMap["AMfrmAmCommCrit389"] ? this.userData.menuAccessMap["AMfrmAmCommCrit389"].accessType : "N"
+                                    },
+                                    {
                                         "isVisible": this.userCanViewPage('AMfrmAmAuditToCrit389'),
                                         "name": lang.AUDIT_TYPE_TO_COMMON_RELATION,
                                         "url": "app.amaudittypetocommonrelation.amaudittypequery",
@@ -3102,6 +3108,12 @@ class AppController extends ComponentController {
                                         "name": lang.PART_GROUP_TO_COMMON_RELATION,
                                         "url": "app.ampartgrouptocommonrelation.ampartgroupquery",
                                         "accessType": this.userData.menuAccessMap["AMfrmAmPgrpToCrit389"] ? this.userData.menuAccessMap["AMfrmAmPgrpToCrit389"].accessType : "N"
+                                    },
+                                    {
+                                        "isVisible": this.userCanViewPage('AMfrmAmCriteria389'),
+                                        "name": lang.SPECIFIC_CRITERIA,
+                                        "url": "app.amspecificcriteria.amspecificcriteriaquery",
+                                        "accessType": this.userData.menuAccessMap["AMfrmAmCriteria389"] ? this.userData.menuAccessMap["AMfrmAmCriteria389"].accessType : "N"
                                     }
                                 ]
                             }

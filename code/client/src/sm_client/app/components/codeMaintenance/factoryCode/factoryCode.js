@@ -10,7 +10,6 @@ import factoryCodeQuery from './factoryCodeQuery/factoryCodeQuery';
 import factoryCodeList from './factoryCodeList/factoryCodeList';
 import factoryCodeFormView from './factoryCodeFormView/factoryCodeFormView';
 import factoryCodeDomain from './factoryCode.domain';
-
 import 'angular-ui-sortable';
 
 let factoryCode = angular.module('factorycode', [
@@ -22,7 +21,6 @@ let factoryCode = angular.module('factorycode', [
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
-
         $stateProvider
             .state('app.codemaintenance.factorycode', {
                 abstract: false,

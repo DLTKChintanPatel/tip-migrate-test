@@ -1,4 +1,4 @@
-// LINT_TAG EEDACBA9DBC930F4D5455EDE1F587B551BC7A067E21E106AFA5C4D00D174D880
+// LINT_TAG E4695A495274988B3B51F3A87A0A6DF6B94DC17542AD16B2B38A1ABCD4E6E0D2
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -8,11 +8,10 @@ import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress';
 import caTypeRelCorrectiveActionComponent from './caTypeRelCorrectiveAction.component';
 import caTypeRelCorrectiveActionService from './caTypeRelCorrectiveAction.svc';
-//import correctiveActionFindFormModule from '../../../../../../common/correctiveActionFindForm/correctiveActionFindForm';
+import caCodeFindForm from '../../../../../../common/caCodeFindForm/caCodeFindForm';
 
 let caTypeRelCorrectiveAction = angular.module('caTypeRelCorrectiveAction', [
-        'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid',
-        //correctiveActionFindFormModule.name
+        'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid', caCodeFindForm.name
     ])
     .config(($stateProvider, $urlRouterProvider) => {
         $urlRouterProvider.otherwise('/');

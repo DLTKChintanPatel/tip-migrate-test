@@ -1,4 +1,4 @@
-// LINT_TAG 3957BEF2B68C5C6A2B334E5FC84A779A56D2F484ACB62C9BED0D3B1D24BA5EC1
+// LINT_TAG DA8A3D9B48A9617BA6A0F1F9F4C629BD4BD9EC4B26065630DD4ED92D84F5C3FB
 'use strict';
 import $log from 'hlog';
 import KeyWordController from './../keyWord.controller';
@@ -70,4 +70,4 @@ class KeyWordQueryController extends KeyWordController {
   
 }
 
-export default keyWordQueryController;
+export default KeyWordQueryController;

@@ -1,4 +1,4 @@
-// LINT_TAG C3A4074DC5D758C89481084B2AA09162E12E3C70C7AC46EB30CBC0CDB9DAAD6F
+// LINT_TAG 45ADBEC0DF9EB603A739438844CCDF0338DB0D58ACFBEFBB97644B8B867CD4B9
 'use strict';
 import $log from 'hlog';
 import CaTypeController from '../../caType.controller';
@@ -10,7 +10,7 @@ import {
     gridDoubleClick
 } from './../../../../../../grid/grid.controller';
 
-//import {openCorrectiveActionFindForm} from '../../../../../../common/correctiveActionFindForm/correctiveActionFindForm.controller';
+import { openCaCodeFindForm } from '../../../../../../common/caCodeFindForm/caCodeFindForm.controller';
 
 class CaTypeRelCorrectiveActionController extends CaTypeController {
     constructor(caTypeRelCorrectiveActionService, dataService, $state, caTypeDomain, $stateParams, $q, $scope, $location, $timeout, $compile, caTypeService, messageDialogBoxService) {
@@ -175,59 +175,65 @@ class CaTypeRelCorrectiveActionController extends CaTypeController {
     }
 
     openGridCorrectiveActionFindForm(index) {
+        $log.info('openGridCorrectiveActionFindForm');
         this.selectMultipleRelation = false;
-        // if(!this.domain.relationDataEdited || this.gridData[index] == this.selectedRelation) {
-        //     angular.element('#correctiveActionQuery').modal('show');
-        //     openCorrectiveActionFindForm(this, 'CA', null, this.selectMultipleRelation);
-        // }
+        if(!this.domain.relationDataEdited || this.gridData[index] == this.selectedRelation) {
+            angular.element('#caCodeQuery').modal('show');
+            openCaCodeFindForm(this, this.selectMultipleRelation);
+        }
     }
 
     insertMultipleRelation() {
+        $log.info('insertMultipleRelation');
         this.selectMultipleRelation = true;
-        // angular.element('#correctiveActionQuery').modal('show');
-        // openCorrectiveActionFindForm(this, 'CA', null, this.selectMultipleRelation);
+        angular.element('#caCodeQuery').modal('show');
+        openCaCodeFindForm(this, this.selectMultipleRelation);
     }
 
-    correctiveActionFindFormGridMutipleClickOK(selectedRows) {
-        // if(selectedRows && selectedRows.length > 0) {
-        //     let exist = selectedRows.some(item => this.gridData.some(item2 => item2.correctiveAction == item.correctiveAction));
-        //     if(exist) {
-        //         let warningMessage = this.vari[0].DUPLICATE_CA_TYPE_TO_CAUSE_CD_REL;
-        //         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-        //     } else {
-        //         let self = this;
-        //         selectedRows.forEach(function(element){
-        //             if(element.correctiveAction) {
-        //                 let params = {
-        //                     caTypeCauseCdRelRecord: {
-        //                         caType: self.domain.currentSelectedRecord.type,
-        //                         correctiveAction: element.correctiveAction,
-        //                         origBusinessUnit: self.userData.businessUnit,
-        //                         businessUnit: self.userData.businessUnit
-        //                     },
-        //                     isNew: true
-        //                 }
-
-        //                 self.caTypeRelCorrectiveActionService.updateSaveCaTypeCauseCdRelRecord(params).then(data => {
-        //                     if(data.message) {
-        //                         let warningMessage = self.vari[0][data.message] ? self.vari[0][data.message] : data.message;
-        //                         self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
-        //                     } else {
-        //                         self.gridData.push(data.caTypeCauseCdRelRecord);
-        //                     }
-        //                 });
-        //             }
-        //         });
-        //     }
-        // }
+    caCodeFindFormGridMutipleClickOK(selectedRows) {
+        $log.info(`caCodeFindFormGridMutipleClickOK: ${JSON.stringify(selectedRows)}`);
+        if(selectedRows && selectedRows.length > 0) {
+            let exist = selectedRows.some(item => this.gridData.some(item2 => item2.correctCode == item.correctCode));
+            if(exist) {
+                let warningMessage = this.vari[0].DUPLICATE_CA_TYPE_TO_CAUSE_CD_REL;
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                let self = this;
+                selectedRows.forEach(function(element){
+                    if(element.correctCode) {
+                        let params = {
+                            caTypeCorrectCdRelRecord: {
+                                caType: self.domain.currentSelectedRecord.type,
+                                correctCode: element.correctCode,
+                                origBusinessUnit: element.businessUnit,
+                                businessUnit: self.userData.businessUnit
+                            },
+                            isNew: true
+                        }
+                        
+                        self.caTypeRelCorrectiveActionService.updateSaveCaTypeCorrectCdRelRecord(params).then(data => {
+                            if(data.message) {
+                                let warningMessage = self.vari[0][data.message] ? self.vari[0][data.message] : data.message;
+                                self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
+                            } else {
+                                self.gridData.push(data.caTypeCorrectCdRelRecord);
+                            }
+                        });
+                    }
+                });
+            }
+        }
     }
 
-    correctiveActionFindFormGridClickOK(selectedRow) {
-        // if(selectedRow && selectedRow.correctiveAction) {
-        //     this.selectedRelation.correctiveAction = selectedRow.correctiveAction;
-        //     this.selectedRelation.causeLongDesc = selectedRow.causeLongDesc;
-        //     this.domain.relationDataEdited = true;
-        // }
+    caCodeFindFormGridClickOK(selectedRow) {
+        $log.info(`caCodeFindFormGridClickOK: ${JSON.stringify(selectedRow)}`);
+        if(selectedRow && selectedRow.correctCode && this.selectedRelation) {
+            this.selectedRelation.correctCode = selectedRow.correctCode;
+            this.selectedRelation.correctLongDesc = selectedRow.correctLongDesc;
+            this.selectedRelation.origBusinessUnit = selectedRow.businessUnit;
+            this.selectedRelation.businessUnit = this.userData.businessUnit;
+            this.domain.relationDataEdited = true;
+        }
     }
 
     addRelation() {

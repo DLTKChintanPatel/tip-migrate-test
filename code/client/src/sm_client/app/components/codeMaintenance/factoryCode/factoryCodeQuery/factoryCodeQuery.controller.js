@@ -14,13 +14,10 @@ class FactoryCodeQueryController extends FactoryCodeController {
         this.parentScope = $scope.$parent.$parent.vm;
         this.factoryCodeService = factorycodeservice;
         this.domain = factorycodedomain;
-
         $scope.$on( 'RECORD_CHANGED', function ( ) {
             $log.info( 'recordChanged' );
         } );
-
     } 
-
     clearQuery(){
         $log.info( 'clearQuery' );
         this.domain.queryData = [];

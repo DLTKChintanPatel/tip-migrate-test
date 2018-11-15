@@ -1,4 +1,4 @@
-// LINT_TAG BB06AECF4E496C86E8AFCEFAC370200B94F1DA59B6FC8E1B125A3EC0C188F382
+// LINT_TAG 8BE226FCC4BCF57DF2BD412CE56C69A2F4F0B8268DB8C95B851D43A3F973B435
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -125,6 +125,13 @@ class ReceivingInspectionController extends ComponentController {
                 break;
         }
         return doLogout;
+    }
+
+    doFocus() {
+        if (this.domain.focusId) { //set focus for validation.
+            $('#' + this.domain.focusId).focus();
+            this.domain.focusId = "";
+        }
     }
 
 }

@@ -93,6 +93,12 @@
                 </a>
             </li>
             <li role="presentation" ui-sref-active="active">
+                <a id="tab_0" ng-attr-title="{{vm.vari[0].UI_CONFIG}}" class="inner_tab wrap-lablel" ui-sref="app.catype.catypeuiconfig.caidentification"
+                    aria-controls="" role="tab">
+                    {{vm.vari[0].UI_CONFIG}}
+                </a>
+            </li>
+            <li role="presentation" ui-sref-active="active">
                 <a id="nav_tab_void_revision_reassignment" ng-attr-title="{{vm.vari[0].VOID_REVISION_REASSIGNMENT}}" class="inner_tab wrap-label" ui-sref="app.catype.voidrevisionreassignment" aria-controls="tab_disposition"
                     role="tab">
                     {{vm.vari[0].VOID_REVISION_REASSIGNMENT}}
@@ -102,6 +108,12 @@
                 <a id="nav_tab_ca_type_relations" ng-attr-title="{{vm.vari[0].CA_TYPE_RELATIONS}}" class="inner_tab wrap-label" ui-sref="app.catype.catyperelations.catyperelapprovalgroup" aria-controls="tab_disposition"
                     role="tab">
                     {{vm.vari[0].CA_TYPE_RELATIONS}}
+                </a>
+            </li>
+            <li role="presentation" ui-sref-active="active">
+                <a id="nav_tab_ca_type_comments" ng-attr-title="{{vm.vari[0].COMMENTS}}" class="inner_tab wrap-label" ui-sref="app.catype.catypecomments" aria-controls="tab_disposition"
+                    role="tab">
+                    {{vm.vari[0].COMMENTS}}
                 </a>
             </li>
         </ul>
