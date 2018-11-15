@@ -6182,3 +6182,4 @@ LAST_SHORT_VALUE_USED = Last Short Value Used
 LONG_VERSION = Long Version
 SHORT_VERSION = Short Version
 TRACE_CODE_MANAGEMENT = Trace Code Management
+PASS_OR_FAIL_REQUIRED = Pass or Fail Required
