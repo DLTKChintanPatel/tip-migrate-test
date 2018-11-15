@@ -24,6 +24,7 @@ import com.tiptech.tipqadatamodel.dao.GComplaintCodeDAO;
 import com.tiptech.tipqadatamodel.dao.GInspSkillLevelDAO;
 import com.tiptech.tipqadatamodel.dao.GPartGroupDAO;
 import com.tiptech.tipqadatamodel.dao.GLocationCodeDAO;
+import com.tiptech.tipqadatamodel.dao.GtCategoryDAO;
 import com.tiptech.tipqadatamodel.dao.GtStatusDAO;
 import com.tiptech.tipqadatamodel.dao.GtToolCriticalityDAO;
 import com.tiptech.tipqadatamodel.dao.GtToolLimitationsDAO;
@@ -74,6 +75,7 @@ import com.tiptech.tipqadatamodel.domain.GSubscriptionIdent;
 import com.tiptech.tipqadatamodel.domain.GWarehouse;
 import com.tiptech.tipqadatamodel.domain.GWorkCenter;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderType;
+import com.tiptech.tipqadatamodel.domain.GtCategory;
 import com.tiptech.tipqadatamodel.domain.GtStatus;
 import com.tiptech.tipqadatamodel.domain.GtToolCriticality;
 import com.tiptech.tipqadatamodel.domain.GtToolLimitations;
@@ -139,6 +141,7 @@ import com.tiptech.tipqadatamodel.dto.GetWarehouseItemRelationListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetWarehouseItemRelationListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GetWarehouseListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetWarehouseListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.GtCategoryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtToolCriticalityRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ListCommCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.PartGroupClauseCodeRelationListRequestDTO;
@@ -206,6 +209,8 @@ import com.tiptech.tipqaservices.dto.DesignAuthorityListRequestDTO;
 import com.tiptech.tipqaservices.dto.DesignAuthorityListResponseDTO;
 import com.tiptech.tipqaservices.dto.DesignAuthorityUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.GetPersonnelTitleDTO;
+import com.tiptech.tipqaservices.dto.GtCategoryResponseDTO;
+import com.tiptech.tipqaservices.dto.GtCategoryResponseListDTO;
 import com.tiptech.tipqaservices.dto.GtToolCriticalityResponseDTO;
 import com.tiptech.tipqaservices.dto.GtToolCriticalityResponseListDTO;
 import com.tiptech.tipqaservices.dto.SaveCountryCodeRequestDTO;
@@ -330,6 +335,9 @@ public class CommonCodeMaintService {
     
     @Autowired
     private GtToolCriticalityDAO gtToolCriticalityDAO;
+    
+    @Autowired
+    private GtCategoryDAO gtCategoryDAO;
 
     public BinLocationListResponseDTO getBinLocationList(BinLocationListRequestDTO request) throws Exception {
         BinLocationListResponseDTO response = new BinLocationListResponseDTO();
@@ -1357,5 +1365,52 @@ public class CommonCodeMaintService {
         }
         return response;
     }
+     public GtCategoryResponseListDTO getAssetCategory(GtCategoryRequestDTO req) {
+        GtCategoryResponseListDTO response = new GtCategoryResponseListDTO();
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<GtCategory> category = gtCategoryDAO.getAssetCategory(businessUnits, req);
+        List<GtCategoryResponseDTO> categoryList = new ArrayList<GtCategoryResponseDTO>();
+        for (GtCategory tc : category) {
+            GtCategoryResponseDTO gtCategoryResponseDTO = new GtCategoryResponseDTO();
+            gtCategoryResponseDTO.setCategory(tc.getCategory());
+            gtCategoryResponseDTO.setCategoryDesc(tc.getCategoryDesc());
+            categoryList.add(gtCategoryResponseDTO);
+        }
+        response.setGtCategoryList(categoryList);
+        return response;
+    }
 
+    public GtCategoryResponseDTO saveOrUpdateAssetCategory(GtCategoryRequestDTO req) throws Exception {
+        GtCategoryResponseDTO response = new GtCategoryResponseDTO();
+        GtCategory gtCategory = null;
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        gtCategory = gtCategoryDAO.getAssetCategory(req.getCategory(), businessUnits);
+        if (gtCategory != null && req.isIsNew()) {
+            response.setMessage("DUPLICATE_CATEGORY_CODE");
+        } else {
+            if (req.isIsNew()) {
+                gtCategory = new GtCategory(0, req.getCategory(), req.getCategoryDesc(),
+                        req.getBusinessUnit(), req.getRStatus());
+                gtCategoryDAO.saveOrUpdateAssetCategory(gtCategory, req.isIsNew());
+            } else {
+                gtCategory.setCategoryDesc(req.getCategoryDesc());
+                gtCategoryDAO.saveOrUpdateAssetCategory(gtCategory, req.isIsNew());
+            }
+            response.setCategory(gtCategory.getCategory());
+            response.setCategoryDesc(gtCategory.getCategoryDesc());
+        }
+        return response;
+    }
+
+    public GtCategoryResponseDTO deleteAssetCategory(GtCategoryRequestDTO req) {
+        GtCategoryResponseDTO response = new GtCategoryResponseDTO();
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        GtCategory gtCategory = gtCategoryDAO.getAssetCategory(req.getCategory(), businessUnits);
+        if (gtCategory != null) {
+            gtCategoryDAO.deleteAssetCategory(gtCategory);
+        }
+        return response;
+    }
+    
+   
 }
