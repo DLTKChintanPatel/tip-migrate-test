@@ -92,7 +92,6 @@ class AmCommonCriteriaListController extends AmCommonCriteriaController {
             "businessUnit":        "",
             "attachmentGrp":       0,
             "viewingDoc":          false,
-            "useDmTemplate":       true
         };
 
         this.setupAttachBars( this.dmTemplateAttachmentSettings );
