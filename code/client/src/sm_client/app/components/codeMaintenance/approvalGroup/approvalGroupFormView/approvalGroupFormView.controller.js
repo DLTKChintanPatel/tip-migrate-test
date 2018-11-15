@@ -1,4 +1,4 @@
-// LINT_TAG C8FBCA1DE5A15CA12CE43706CD1B38337B5D8F064EC6527200DA8C89AD80C630
+// LINT_TAG 76869F875B4F8B623D41810D4945CDB8C90954A01089393E98C6C9747884CA57
 'use strict';
 import $log from 'hlog';
 import ApprovalGroupController from './../approvalGroup.controller';
@@ -99,6 +99,9 @@ class ApprovalGroupFormViewController extends ApprovalGroupController {
         if (!this.segmentRecord.approvalGroup) {
         } else {
             this.saveRecord(this.segmentRecord).then( () => {
+                if (this.isNew) {
+                    this.isNew = false;
+                }
                 this.loadData();
                 this.setUserAccess();
             });

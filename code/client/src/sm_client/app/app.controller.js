@@ -1,4 +1,4 @@
-// LINT_TAG 57226BED7F8233DBA55574C0E603294EBB9B40A5FA50FD52B575EA4AF2EC2CBE
+// LINT_TAG 452BDB2C3EA68A86B5002FC1956DCA0E3AED48FE81DB056292569F0BF99C672A
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -369,7 +369,9 @@ class AppController extends ComponentController {
                     angular.element("#selectBU").modal("hide");
                     document.getElementById("defaultBUBtn").disabled = true;
                     document.getElementById("submitBU").disabled = true;
+                    this.openItemsArray = [];
                     this.$state.go("app.dashboard");
+                    
                 }
             });
             $('#txtWorkOrderHeader,#txtPartNumberHeader,#txtOrderQtyHeader,#txtOperationHeader,#txtStepHeader,#txtSubStepHeader,#txtworkOrder').val("");
