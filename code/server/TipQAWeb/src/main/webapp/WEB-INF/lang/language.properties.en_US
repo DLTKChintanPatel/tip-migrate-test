@@ -6126,3 +6126,7 @@ FIND_PART_FAMILY = Find Part Family
 ENTER_VALID_TASK_PLAN_TEMPLATE = Enter Valid Task Plan Template
 CHANGES_TO_THIS_SCREEN_DO_NOT_IMPACT_THE_RECORD_HISTORY = Note: Changes to this screen do not impact the record history
 ENTER_VALID_CATEGORY_CODE = Enter Valid Category Code
+MIN_FOR_CRITERIA_COLUMN = Min
+MAX_FOR_CRITERIA_COLUMN = Max
+UOM = UOM
+AV_TYPE = A/V Type
