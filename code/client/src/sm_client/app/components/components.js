@@ -1,4 +1,4 @@
-// LINT_TAG A788C684BFE1CEDBB59FD23A357EF7FCA7BDDAB81C5BC5340A69F7240056D89D
+// LINT_TAG 3B6CD8D64604DFA7253246C5A725C0C452333AA448C14BB3186E0156DD20DFBE
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 import './nonconformance/nonconformance';
@@ -79,6 +79,8 @@ import 'angularjs-dropdown-multiselect';
 import dmCategory from './codeMaintenance/dmCategory/dmCategory';
 //import keyWord from './codeMaintenance/keyWord/keyWord';
 // import keyWord from './codeMaintenance/keyWord/keyWord';
+//test import 6
+//test import 7
 
 export default angular.module( 'app.components', [
     'app.nonconformance',
