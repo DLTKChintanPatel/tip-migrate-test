@@ -1,4 +1,4 @@
-// LINT_TAG 81A29D3F068CD9EF0FC70C7742B2FFF8AAEECF274735F15D7D1321467049A462
+// LINT_TAG 2E8D2C8F6CB6FD8FAD3C2259C7F0A950FE9CD345137772D753F7D1E8F68DE47E
 'use strict';
 import mdRoutingController from '../mdRouting.controller';
 import GridController from '../../../grid/grid.controller';
@@ -63,6 +63,20 @@ class mdRoutingOpStepController extends mdRoutingController {
             // a 'transition prevented' error
          })
 
+         $scope.$on( 'tip:logout', () => {
+            $log.info("mdRoutingOpStep tip:logout");
+            self.removeOrAddListeners(false);
+            var doLogout = self.cleanup("tip:logout");
+            if ( angular.isUndefined(doLogout) ) {
+                doLogout = true;
+            }
+            if (doLogout) {
+                self.logout(true);
+            } else {
+                self.springlogout();
+            }
+        });
+
     }
 
     addStepRelation(){
@@ -81,6 +95,8 @@ class mdRoutingOpStepController extends mdRoutingController {
             opControlManufacturing: 'F',
             opControlOsp: 'F',
             fromHost: 'F',
+            reworkStep: 'F'
+           
         }
         this.opStepListGridData.push(params);
         this.selectedStepIndex = this.opStepListGridData.length-1;
@@ -189,12 +205,21 @@ class mdRoutingOpStepController extends mdRoutingController {
         angular.element('#yesRoutingOpWarningModal').modal('show');
     }
 
+    trueToT(obj) {
+        obj.opControlManufacturing = obj.opControlManufacturing === true || obj.opControlManufacturing == 'T' ? 'T' : 'F';
+        obj.opControlInspection = obj.opControlInspection === true || obj.opControlInspection == 'T' ? 'T' : 'F';
+        obj.opControlOsp = obj.opControlOsp === true || obj.opControlOsp == 'T' ? 'T' : 'F';
+        obj.reworkStep = obj.reworkStep === true || obj.reworkStep == 'T' ? 'T' : 'F';
+        obj.fromHost = obj.fromHost === true || obj.fromHost == 'T' ? 'T' : 'F';
+    }
+
     applyStepRelation(){
         var allowSave = true;
         for(var i=0; i<this.opStepListGridData.length;i++){
             if(this.RowValidation(this.opStepListGridData[i]) == false){
                 allowSave = false;
             }
+            this.trueToT(this.opStepListGridData[i]);
         }
 
         if(allowSave == true){
@@ -202,7 +227,7 @@ class mdRoutingOpStepController extends mdRoutingController {
                 businessUnit: this.userData.businessUnit,
                 isNew: false,
                 routeCode: this.domain.routingData.routeCode,
-                operationSteps: this.opStepListGridData,
+                operationSteps: this.opStepListGridData
             }
             this.dataService.saveUpdateRouting(params)
             .then(data => {
@@ -266,8 +291,10 @@ class mdRoutingOpStepController extends mdRoutingController {
             "mode": 'cell',
             "allowUpdating": self.domain.active == false ? false : true,
         };
+        let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e ); 
+            superOnContentReady(e);
             var keys = e.component.getSelectedRowKeys();
             if ( keys.length == 0 && !self.newRec) {
                 e.component.selectRowsByIndexes( 0 );
@@ -328,8 +355,12 @@ class mdRoutingOpStepController extends mdRoutingController {
             }
             
         };
-
+        let superCustomizeColumns = gridConfig.customizeColumns;
         gridConfig.customizeColumns = ( columns, refreshColumnOnly ) => {
+            superCustomizeColumns(columns);
+            if (refreshColumnOnly) {
+                return;
+            }
             $.each( columns, function ( index, col ) {
                 if ( col.dataField === 'launchExternalType' ) {
                     col.lookup = {
@@ -400,9 +431,92 @@ class mdRoutingOpStepController extends mdRoutingController {
                     self.domain.recordEdited = true;
                 }
             }
+
+            if ( e.parentType == 'dataRow' ) {
+                if ( e.dataField == 'operationCode' ) {
+                    e.editorElement.addClass( "uppercase" );
+                    //e.editorOptions.maxLength = 20;
+                } else if ( e.dataField == 'launchExternalType' ) {
+                    e.editorElement.addClass( "uppercase" );
+                } else if ( e.dataField == 'deptCode' ) {
+                    e.editorElement.addClass( "uppercase" );
+                } else if ( e.dataField == 'workCenter' ) {
+                    e.editorElement.addClass( "uppercase" );
+                } else if ( e.dataField == 'reworkType' ) {
+                    e.editorElement.addClass( "uppercase" );
+                } else if ( e.dataField == 'operationHours' ) {
+                    e.editorElement.addClass( "uppercase" );
+                } else if ( e.dataField == 'altOperation' ) {
+                    e.editorElement.addClass( "uppercase" );
+                } else if ( e.dataField == 'priorityOverrideType' ) {
+                    e.editorElement.addClass( "uppercase" );
+                } else if ( e.dataField == 'routingSequenceId' ) {
+                    e.editorElement.addClass( "uppercase" );
+                }
+            }
             
         };
 
+    
+        gridConfig.onRowUpdating = ( e ) => {
+            if ( e.newData.operationCode ) {
+                e.newData.operationCode = e.newData.operationCode ? e.newData.operationCode.toUpperCase() : null;
+            }
+            if ( e.newData.launchExternalType ) {
+                e.newData.launchExternalType = e.newData.launchExternalType ? e.newData.launchExternalType.toUpperCase() : null;
+            }
+            if ( e.newData.deptCode ) {
+                e.newData.deptCode = e.newData.deptCode ? e.newData.deptCode.toUpperCase() : null;
+            }
+            if ( e.newData.workCenter ) {
+                e.newData.workCenter = e.newData.workCenter ? e.newData.workCenter.toUpperCase() : null;
+            }
+            if ( e.newData.reworkType ) {
+                e.newData.reworkType = e.newData.reworkType ? e.newData.reworkType.toUpperCase() : null;
+            }
+            if ( e.newData.operationHours ) {
+                e.newData.operationHours = e.newData.operationHours ? e.newData.operationHours.toUpperCase() : null;
+            }
+            if ( e.newData.altOperation ) {
+                e.newData.altOperation = e.newData.altOperation ? e.newData.altOperation.toUpperCase() : null;
+            }
+            if ( e.newData.priorityOverrideType ) {
+                e.newData.priorityOverrideType = e.newData.priorityOverrideType ? e.newData.priorityOverrideType.toUpperCase() : null;
+            }
+            if ( e.newData.routingSequenceId ) {
+                e.newData.routingSequenceId = e.newData.routingSequenceId ? e.newData.routingSequenceId.toUpperCase() : null;
+            }
+        };
+
+        gridConfig.onRowInserting = ( e ) => {
+            if ( e.data.operationCode ) {
+                e.data.operationCode = e.data.operationCode ? e.data.operationCode.toUpperCase() : null;
+            }
+            if ( e.data.launchExternalType ) {
+                e.data.launchExternalType = e.data.launchExternalType ? e.data.launchExternalType.toUpperCase() : null;
+            }
+            if ( e.data.deptCode ) {
+                e.data.deptCode = e.data.deptCode ? e.data.deptCode.toUpperCase() : null;
+            }
+            if ( e.data.workCenter ) {
+                e.data.workCenter = e.data.workCenter ? e.data.workCenter.toUpperCase() : null;
+            }
+            if ( e.data.reworkType ) {
+                e.data.reworkType = e.data.reworkType ? e.data.reworkType.toUpperCase() : null;
+            }
+            if ( e.data.operationHours ) {
+                e.data.operationHours = e.data.operationHours ? e.data.operationHours.toUpperCase() : null;
+            }
+            if ( e.data.altOperation ) {
+                e.data.altOperation = e.data.altOperation ? e.data.altOperation.toUpperCase() : null;
+            }
+            if ( e.data.priorityOverrideType ) {
+                e.data.priorityOverrideType = e.data.priorityOverrideType ? e.data.priorityOverrideType.toUpperCase() : null;
+            }
+            if ( e.data.routingSequenceId ) {
+                e.data.routingSequenceId = e.data.routingSequenceId ? e.data.routingSequenceId.toUpperCase() : null;
+            }
+        };
 
         return gridConfig;
     }

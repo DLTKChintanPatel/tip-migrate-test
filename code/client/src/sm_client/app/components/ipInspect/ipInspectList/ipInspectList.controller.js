@@ -1,3 +1,4 @@
+// LINT_TAG FB50C629E99D4460A27869AD6220B9C2E12A4D8C6AF8909F770589304A00634A
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -13,6 +14,7 @@ class IpInspectListController extends IpInspectController {
         $log.info( "IPInspect Constructor for[", name, "]" );
 
         this.domain = ipinspectdomain;
+        this.$scope = $scope;
 
         this.domain.preventIPInspectionCreation = false;
         this.domain.preventIPInspectionCompletion = false;
@@ -168,7 +170,7 @@ class IpInspectListController extends IpInspectController {
 
             let filter = dataGrid.getCombinedFilter();
             $log.info( 'filter', filter );
-            let sortOptions = dataGrid.getDataSource().sort();
+            let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
 
             var lastSelectedRow = this.domain.ipSelectRow;
             var keys = dataGrid.getSelectedRowKeys();
@@ -212,7 +214,8 @@ class IpInspectListController extends IpInspectController {
             $log.info( 'onRowClick', e );
             if ( e.key ) {
                 self.domain.ipSelectRow = e.key;
-                self.navigateToTab();
+                //self.navigateToTab();
+                this.$scope.$parent.vm.userSelectedIpRow();
             }
         };
         gridConfig.stateStoring = initGridStateStoring( this, this.gridContainer, this.ipListGenericName );
@@ -262,32 +265,6 @@ class IpInspectListController extends IpInspectController {
     changeSelectedRow () {
         let dataGrid = getGridInstance( this.gridContainer );
         dataGrid.selectRows( [ this.domain.ipSelectRow ], false );
-    }
-
-    navigateToTab () {
-        this.domain.setIsStateFromIpUIConfig( false );
-        let ipType = null;
-        if ( this.domain.ipSelectRow.typeCode ) {
-            ipType = this.getIPType( this.domain.ipSelectRow.typeCode );
-        }
-        // navigate to either app.shopfloorexecution.sfeipinspect.sfeipinspectident or app.ipinspect.ipinspectident
-        let base = this.domain.locus === 'SFE' ? 'app.shopfloorexecution.sfeipinspect.sfe' : 'app.ipinspect.';
-        let dest;
-        if ( ipType && ipType.dispIpNcBthHst ) {
-            switch ( ipType.dispIpNcBthHst ) {
-                case 'N':
-                    dest = base + 'ipinspectident';
-                    break;
-                case 'I':
-                case 'C':
-                case 'B':
-                    dest = base + 'ipinspectident';
-                    break;
-                default:
-                    break;
-            }
-            this.$state.go( dest );
-        }
     }
 }
 

@@ -1,0 +1,192 @@
+// LINT_TAG AEA8E0F7D3B39D111CF81EBA775B89316FEDF207A2B2C1307CF756D353C3F18A
+'use strict';
+import $log from 'hlog';
+import StandardDispositionController from '../standardDisposition.controller'
+
+class StandardDispositionFormViewController extends StandardDispositionController {
+    constructor(standardDispositionFormViewService, dataService, $state, standarddispositiondomain, $stateParams, $q, $scope, $location, $timeout, standarddispositionservice) {
+        super(standardDispositionFormViewService, dataService, $state, standarddispositiondomain, $stateParams, $q, $scope)
+        this.scope = $scope;
+        this.location = $location;
+        this.$state = $state;
+        this.fromState = $stateParams.fromState;
+        this.standardDispositionFormViewService = standardDispositionFormViewService;
+        this.parentScope = $scope.$parent.$parent.vm;
+        this.standardDispositionService = standarddispositionservice;
+        this.domain = standarddispositiondomain;
+        this.memoText = "";
+        this.record = {};
+        this.memoTextEdited = false;
+        this.standardDispositionAttachSettings = {
+            "isViewOnly": false,
+            "moduleType": "NC",
+            "canInsertAttachment": true,
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": true,
+            "businessUnit": "",
+            "attachmentGrp": 0,
+            "viewingDoc": false
+        };
+
+        this.dispositionDmAttachSettings = {
+            "isViewOnly": false,
+            "moduleType": "NC",
+            "canInsertAttachment": true,
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": true,
+            "businessUnit": "",
+            "attachmentGrp": 0,
+            "viewingDoc": false,
+            "useDmTemplate": true
+        };
+
+        this.setupAttachBars(this.standardDispositionAttachSettings);
+        this.setupAttachBars(this.dispositionDmAttachSettings);
+        $( "#standardDispositionMemo" ).prop('contenteditable', false );
+        if(this.domain.currentSelectedRecord && this.domain.recordEdited == false){
+            this.recordChange();
+        }
+
+        if(this.domain.recordEdited){
+            this.record.businessUnit = this.userData.businessUnit;
+            this.record = {
+                businessUnit: this.userData.businessUnit,
+                standDispMtsn: 0,
+                attachmentGrp: 0,
+                attachmentGrpTemplate: 0,
+            }
+            this.memoTextEdited = false;
+            this.memoText = "";
+            $( "#standardDispositionMemo" ).prop('contenteditable', true );
+            this.resetAttach();
+        }
+
+        let self = this;
+
+        $scope.$on( 'RECORD_CHANGED', function ( ) {
+            self.recordChange();
+        } );
+        $scope.$on( 'SAVE_DATA', function ( ) {
+            if(self.record.shortDesc && self.record.shortDesc != ""){
+               self.saveData(self.record, $( "#standardDispositionMemo" ).html(), self.memoTextEdited);
+            }else{
+                self.scope.$emit("SET_WARNING_MESS",self.vari[0].ENTER_STANDARD_DISPOSITION_DESCRIPTION);
+                angular.element('#warningMess').modal('show');
+            }
+        } );
+        $scope.$on( 'CANCEL_DATA', function ( ) {
+            self.recordChange();
+        } );
+        $scope.$on( 'CREATE_DATA', function ( ) {
+            self.record = [];
+            self.record = {
+                businessUnit: self.userData.businessUnit,
+                standDispMtsn: 0,
+                attachmentGrp: 0,
+                attachmentGrpTemplate: 0,
+            }
+            $( "#standardDispositionMemo" ).prop('contenteditable', true );
+            self.standardDispositionAttachSettings.attachmentGrp = 0;
+            self.dispositionDmAttachSettings.attachmentGrp = 0;
+            self.memoTextEdited = false;
+            self.memoText = "";
+            // self.resetAttach();
+        } );
+        $scope.$on( 'DELETE_DATA', function ( ) {
+            self.recordChange();
+        } );
+        
+        $scope.$on( '$stateChangeStart', function ( event ) {
+            if ( self.domain.recordEdited ) {
+                event.preventDefault();
+                self.scope.$emit("SET_WARNING_MESS",self.vari[0].SAVE_DATA_WARNING);
+                angular.element('#warningMess').modal('show');
+            }
+            // transitionTo() promise will be rejected with
+            // a 'transition prevented' error
+        } );
+    }
+
+    resetAttach(){
+        this.standardDispositionAttachSettings = {
+            "isViewOnly": false,
+            "moduleType": "NC",
+            "canInsertAttachment": true,
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": true,
+            "businessUnit": "",
+            "attachmentGrp": 0,
+            "viewingDoc": false
+        };
+
+        this.dispositionDmAttachSettings = {
+            "isViewOnly": false,
+            "moduleType": "NC",
+            "canInsertAttachment": true,
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": true,
+            "businessUnit": "",
+            "attachmentGrp": 0,
+            "viewingDoc": false,
+            "useDmTemplate": true
+        };
+
+        this.setupAttachBars(this.standardDispositionAttachSettings);
+        this.setupAttachBars(this.dispositionDmAttachSettings);
+    }
+
+    recordChange(){
+        this.record = angular.copy(this.domain.currentSelectedRecord);
+        this.standardDispositionAttachSettings.attachmentGrp = this.record.attachmentGrp;
+        this.dispositionDmAttachSettings.attachmentGrp = this.record.attachmentGrpTemplate;
+        if(this.domain.viewOnly || this.domain.currentSelectedRecord.rstatus == 'I' || this.record.businessUnit != this.userData.businessUnit){
+            $( "#standardDispositionMemo" ).prop('contenteditable', false );
+        }else{
+            $( "#standardDispositionMemo" ).prop('contenteditable', true );
+        }
+        this.memoTextEdited = false;
+        if(this.record.standDispMtsn && this.record.standDispMtsn > 0){
+            let params = {
+                rStatus: "A",
+                mtsn: this.record.standDispMtsn,
+                moduleType: "NC",
+                businessUnit: this.userData.businessUnit
+            };
+            this.dataService.getMemo( params )
+                .then( data => {
+                    $log.info( 'getMemoText: ', data );
+                    if ( data.data.message ) {
+                        this.scope.$emit("SET_WARNING_MESS",data.data.message);
+                        angular.element('#warningMess').modal('show');
+                    } else {
+                         this.memoText = data.data.memoHtml;
+                    }
+                } );
+            }
+            else{
+                this.memoText = "";
+            }
+        
+    }
+    
+    saveStandardDispositionAttachments ( attachmentGrp ) {
+        this.record.attachmentGrp = attachmentGrp;
+        this.domain.recordIsEdited();
+    }
+    
+    saveDispositionDmAttachments ( attachmentGrp ) {
+        this.record.attachmentGrpTemplate = attachmentGrp;
+        this.domain.recordIsEdited();
+    }
+
+    memoEdit(){
+        this.memoTextEdited = true;
+        this.domain.recordIsEdited();
+    }
+}
+
+export default StandardDispositionFormViewController;

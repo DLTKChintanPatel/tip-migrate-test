@@ -1,4 +1,4 @@
-// LINT_TAG 337DDF54A40BC940FE3F2A59CF125D9DF36DAFDB78314E94D5B98A21BF46CAE1
+// LINT_TAG D9838906DCD882216B0B2891669D164CEA049795B357B4EDCA136FE3666D651C
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -83,7 +83,7 @@ class SpecificInstructionListController extends SpecificInstructionController {
             if(this.domain.specificInstructionGridData.length > 0){
                 let filter = dataGrid.getCombinedFilter();
                 $log.info('filter', filter);
-                let sortOptions = dataGrid.getDataSource().sort();
+                let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
 
                 let lastSelectedRow = self.domain.currentSelectedSpecificInstructionRecord;
                 let keys = dataGrid.getSelectedRowKeys();
@@ -127,9 +127,12 @@ class SpecificInstructionListController extends SpecificInstructionController {
 
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
-            this.domain.currentSelectedSpecificInstructionRecord = e.data
-            this.domain.currentRecordIndex = this.domain.currentSpecificInstructionGridResults.indexOf(e.data);
-            this.$state.go("app.codemaintenance.specificinstruction.specificinstructiondetails");
+            if (gridDoubleClick(e)) {
+                this.$state.go("app.codemaintenance.specificinstruction.specificinstructiondetails");
+            } else {
+                this.domain.currentSelectedSpecificInstructionRecord = e.data
+                this.domain.currentRecordIndex = this.domain.currentSpecificInstructionGridResults.indexOf(e.data);
+            }
         }
 
         gridConfig.stateStoring = initGridStateStoring(self, self.specificInstructionListGridContainer, self.specificInstructionListGenericName);

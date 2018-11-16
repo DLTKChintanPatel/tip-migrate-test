@@ -1,4 +1,4 @@
-// LINT_TAG F014CFF189A12B3B14749440A8305C76D325DDE8781B907F4CEB80AD8DB9E603
+// LINT_TAG E1334F208A78F1F3E660EF52BE64D2A3FF34AA3B44B6DE277232E2C413B10842
 'use strict';
 import $log from 'hlog';
 import IpCommonCriteriaController from '../ipCommonCriteria.controller';
@@ -49,6 +49,7 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
 
         $scope.$on( 'CRIT_RECORD_CHANGED_OR_SAVED_OR_CANCELED', function ( event, arg ) {
             self.isDataModified = false;
+            self.emptyDescriptionFields();
             self.loadDataOnScreen();
         } );
 
@@ -58,7 +59,11 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
         this.initAttachmentBars();
         this.loadDescriptionListsData().then( ()=>{
             this.isDataModified = false;
-            this.loadDataOnScreen();
+            if(this.ipcommoncriteriadomain.doCreateNew) {
+                this.createNewCrit();
+            } else {
+                this.loadDataOnScreen();    
+            }
         } );
 
         this.ipcommoncriteriadomain.createNewDisable = false;
@@ -174,6 +179,7 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
             this.enableDisableMeasurmentReq();
             this.handleTolearenceTypeSelection();
             this.methodChanged();
+            this.inspectLevelChanged();
             if ( !this.critRecord.isInstTextRevised || this.critRecord.isInstTextRevised == "F" ) {
                 this.loadInstructionMemoText();
             } else {
@@ -182,6 +188,7 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
             this.updateHeaderInfo( this.critRecord );
         } else {
             this.ipcommoncriteriadomain.deleteDisable = true;
+            this.updateHeaderInfo();
         }
         this.manageScreenAccess();
         setTimeout( function () {
@@ -193,14 +200,14 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
         this.isToolNumberDisable = false;
         this.isScreenReadOnly = false;
         this.ipcommoncriteriadomain.saveDataDisable = this.ipcommoncriteriadomain.modifiedCritRecord || this.isDataModified ? false : true;
-        if ( this.userData.menuAccessMap.IPfrmIpInspect4.accessType == "V" || ( this.critRecord && this.critRecord.businessUnit != this.userData.businessUnit ) ) {
+        if ( this.ipcommoncriteriadomain.accessType != "E" || ( this.critRecord && this.critRecord.businessUnit != this.userData.businessUnit ) ) {
             this.isScreenReadOnly = true;
-            $( '#ncDescription' ).attr( 'contenteditable', !this.isScreenReadOnly );
+            $( '#instructionsMemo' ).attr( 'contenteditable', !this.isScreenReadOnly );
             this.dmTemplateAttachmentSettings.isViewOnly = this.isScreenReadOnly;
             this.visibleAttachmentSettings.isViewOnly = this.isScreenReadOnly;
             this.instructionAttachSettings.isViewOnly = this.isScreenReadOnly;
             this.ipcommoncriteriadomain.deleteDisable = true;
-            if ( this.userData.menuAccessMap.IPfrmIpInspect4.accessType == "V" ) {
+            if ( this.ipcommoncriteriadomain.accessType != "E" ) {
                 this.ipcommoncriteriadomain.createNewDisable = true;
             }
         } else if ( this.ipcommoncriteriadomain.modifiedCritRecord || this.isDataModified ) {
@@ -279,6 +286,7 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
             this.toleranceControlDisable = true;
             this.measurementReqDisable = true;
             this.critRecord.measurementReq = "F";
+            this.critRecord.allowAttributeSpecs = "F"
             this.emptyCharecteristicFields();
         } else {
             this.measurementReqDisable = false;
@@ -325,7 +333,7 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
         this.ipCommonCriteriaDetailService.getDescriptionListsData().then( data =>{
             if ( data.message ) {
                 this.warningMessage = data.message;
-                angular.element( "#specCriteriaDetailWarningModal" ).modal( "show" );
+                angular.element( "#ipCommonCriteriaDetailWarningModal" ).modal( "show" );
                 deferred.reject();
             } else {
                 this.classCodeList = data.classCodeList;
@@ -361,7 +369,7 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
             if ( !this.critRecord.classification || !this.getFieldValue( "classCriticalityCode", this.critRecord.classification, "classification", this.classCodeList ) ) {
                 this.warningMessage = this.vari[0].CLASSCODE_REQUIRED_1916;
                 this.okExecute = "methodReset";
-                angular.element( "#specCriteriaDetailWarningModal" ).modal( "show" );
+                angular.element( "#ipCommonCriteriaDetailWarningModal" ).modal( "show" );
                 return;
             }
         }
@@ -444,6 +452,7 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
         } else if ( this.critRecord.planCode == "Z14" ) {
             if ( this.ipcommoncriteriadomain.ipSetup.lockoutZCritAql == "T" ) {
                 this.aqlDisable = true;
+                this.critRecord.aql = null;
             } else {
                 this.aqlDisable = false;
             }
@@ -534,11 +543,11 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
             this.ipCommonCriteriaDetailService.getAqlSampleList( params ).then( data =>{
                 if ( data.message ) {
                     this.warningMessage = data.message;
-                    angular.element( "#specCriteriaDetailWarningModal" ).modal( "show" );
+                    angular.element( "#ipCommonCriteriaDetailWarningModal" ).modal( "show" );
                     deferred.reject();
                 } else {
                     this.aqlArrayList = [];
-                    this.generateElementArrayFromObjects( data.aqlSampleList, this.aqlArrayList, "aql" );
+                    this.aqlArrayList =  data.aqlSampleList;
                     deferred.resolve();
                 }
             } );
@@ -634,7 +643,9 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
     }
 
     createNewCrit () {
+        this.ipcommoncriteriadomain.doCreateNew = false;
         this.ipcommoncriteriadomain.recordCreationInProcess = true;
+        this.ipcommoncriteriadomain.saveDataDisable = false;
         this.ipcommoncriteriadomain.deleteDisable = true;
         this.ipcommoncriteriadomain.createNewDisable = true;
         this.critRecord = {};
@@ -680,6 +691,7 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
         this.visibleAttachmentSettings.attachmentGrp = 0;
         this.isToolNumberDisable = true;
         $( "#instructionsMemo" ).html( "" );
+        this.emptyDescriptionFields()
         //this.enableDisableFrequencyFields();
         this.enableDisableMeasurmentReq();
         this.defaultPreloadDataCaptureInfo();
@@ -690,6 +702,7 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
             this.getAqlSampleListByPlanCode();
             this.enableDisableBasedOnPlanCode();
             this.dependentListPopulateDefault();
+            this.inspectLevelChanged();
         }
         if ( this.critRecord.classification ) {
             this.populateDescriptionField( "classificationCodeDesc", "description", "classification", this.classCodeList );
@@ -700,11 +713,13 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
 
     getCritStatusBasedOnParams () {
         let critStatus = "";
-        if ( this.ipcommoncriteriadomain.ipSetup.reqCritApproval = "F" ) {
+        if ( this.ipcommoncriteriadomain.ipSetup.reqCritApproval === "F" ) {
             critStatus = "A";
         } else {
-            if ( this.ipcommoncriteriadomain.ipSetup.reqNewCritReadyAppr == "F" ) {
+            if ( this.ipcommoncriteriadomain.ipSetup.reqNewCritReadyAppr === "F" ) {
                 critStatus = "W";
+                this.critRecord.completedBy = this.userData.loginId;
+                this.critRecord.isCompletedByModified = "T";
             } else {
                 critStatus = "N";
             }
@@ -863,7 +878,7 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
             //     var dataGrid = getGridInstance( self.ipCommonCriteriaListGridContainer );
             //     let filter = dataGrid.getCombinedFilter();
             //     $log.info( 'filter', filter );
-            //     let sortOptions = dataGrid.getDataSource().sort();
+            //     let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
 
             //     var lastSelectedRow = self.ipcommoncriteriadomain.getSelectedListRow();
             //     var keys = dataGrid.getSelectedRowKeys();
@@ -929,6 +944,13 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
             activatePivotGrid( e, self.vari[0], self.pivotGridConfig, self.ncListGridData );
         };
         return gridConfig;
+    }
+
+    emptyDescriptionFields(){
+        this.methodDesc = "";
+        this.classificationCodeDesc = "";
+        this.skillLevelDesc = "";
+        this.inspectionLevelDesc ="";
     }
 
     cleanup ( eventType, event ) {

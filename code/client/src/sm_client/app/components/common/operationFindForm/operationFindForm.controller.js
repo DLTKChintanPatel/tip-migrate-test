@@ -1,3 +1,4 @@
+// LINT_TAG 126FE5B291A189BEB81F301502F4EA851F547382870D43EDB4916AE5975A44B1
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -7,6 +8,7 @@ import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '.
 var parentScope = {};
 var lookupParams = {};
 var ffo;
+var multiSelect = false;
 
 class OperationFindFormController extends ComponentController {
     constructor ( $stateParams, $state, $q, $scope, dataService ) {
@@ -72,6 +74,8 @@ class OperationFindFormController extends ComponentController {
             "appliesTo":              lookupParams.appliesTo,
             "useFactoryToOperation":  ( lookupParams.useFactoryToOperation && lookupParams.useFactoryToOperation == "T" ) ? "T" : "F",
             "factory":                ( lookupParams.factory ) ? lookupParams.factory : "",
+            "filterOpcodeFindForm":   ( lookupParams.filterOpcodeFindForm && lookupParams.filterOpcodeFindForm == "T" ) ? "T" : "F",
+            "workOrder":              ( lookupParams.workOrder ) ? lookupParams.workOrder : "",
 
         };
 
@@ -102,6 +106,11 @@ class OperationFindFormController extends ComponentController {
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady' );
             superOnContentReady( e );
+            if ( multiSelect ) {
+                getGridInstance( this.operationListGridContainer ).option( 'selection.mode', 'multiple' );
+            } else {
+                getGridInstance( this.operationListGridContainer ).option( 'selection.mode', 'single' );
+            }   
             var dataGrid = getGridInstance( this.operationListGridContainer );
             var keys = dataGrid.getSelectedRowKeys();
             if ( keys.length == 0 ) {
@@ -190,7 +199,7 @@ class OperationFindFormController extends ComponentController {
         let selectedRows = dataGrid.getSelectedRowsData();
         angular.element( '#OperationFind' ).modal( 'hide' );
         if ( selectedRows && selectedRows.length > 0 ) {
-            parentScope.selectOperationFind( selectedRows[0] );
+            parentScope.selectOperationFind( selectedRows );
         }
     }
 
@@ -206,11 +215,21 @@ class OperationFindFormController extends ComponentController {
     }
 }
 
-export function openOperationFindForm ( pageScope, params ) {
+export function openOperationFindForm ( pageScope, params,  selectionModeMultiple ) {
     $log.info( "openOperationFindForm" );
     parentScope = pageScope;
     lookupParams = params;
     ffo.setup();
+
+    if ( selectionModeMultiple ) {
+        if ( selectionModeMultiple == true ) {
+            multiSelect = true;
+        } else {
+            multiSelect = false;
+        }
+    } else {
+        multiSelect = false;
+    }
 
     // ffo.lang = parentScope.vari[0];
     // ffo.setup();

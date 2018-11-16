@@ -1,0 +1,353 @@
+// LINT_TAG 1E8535E3958E3EC110002E4DFB4BEF1B95218AB05E128D0F288EC54DF8995C7A
+'use strict';
+import ReceivingInspectionController from './receivingInspection.controller'
+import {openRIInitiationModal} from './receivingInspectionModals/RIInitiation/RIInitiation.controller';
+import {
+    openPartNumberFindForm
+} from '../common/partNumberFindForm/partNumberFindForm.controller';
+import {
+    openPartGroupFindForm
+} from '../common/partGroupFindForm/partGroupFindForm.controller';
+import {
+    openCommodityFindForm
+} from '../common/commodityFindForm/commodityFindForm.controller';
+import {
+    openSupplierFindForm
+} from '../common/supplierFindForm/supplierFindForm.controller';
+import {
+    openManufacturerFindForm
+} from '../common/manufacturerFindForm/manufacturerFindForm.controller';
+import {
+    openCustomerFindForm
+} from '../common/customerFindForm/customerFindForm.controller';
+import {
+    openWarehouseFindForm
+} from '../common/warehouseFindForm/warehouseFindForm.controller';
+import {
+    openPartFamilyFindForm
+} from '../common/partFamilyFindForm/partFamilyFindForm.controller';
+class ReceivingInspectionStateController extends ReceivingInspectionController {
+    constructor(dataService, receivingInspectionDomain, receivingInspectionService, $state, $stateParams, $q, $scope, $timeout){
+        super('receivingInspection', receivingInspectionService, dataService, $state, receivingInspectionDomain, $stateParams, $q, $scope,$timeout);
+        this.scope = $scope;
+        this.timeout = $timeout;
+        this.inspectionTypeList = ['F', 'L', 'P', 'E'];
+        this.activate();
+    }
+
+    activate(){
+        super.activate();
+    }
+
+    prevRecord() {
+        if (this.checkNavigationValidity()) return;
+
+        if (this.domain.currentReceivingInspectionGridResults && this.domain.currentReceivingInspectionGridResults.length > 1 && this.domain.currentRIIndex > 0) {
+            this.domain.currentRIIndex--;
+            this.setRecord(this.domain.currentReceivingInspectionGridResults[this.domain.currentRIIndex]);
+        }
+    }
+
+    nextRecord() {
+        if (this.checkNavigationValidity()) return;
+
+        if (this.domain.currentReceivingInspectionGridResults && this.domain.currentReceivingInspectionGridResults.length > 1 && this.domain.currentRIIndex < this.domain.currentReceivingInspectionGridResults.length - 1) {
+            this.domain.currentRIIndex++;
+            this.setRecord(this.domain.currentReceivingInspectionGridResults[this.domain.currentRIIndex]);
+        }
+    }
+
+    firstRecord() {
+        if (this.checkNavigationValidity()) return;
+
+        if (this.domain.currentReceivingInspectionGridResults && this.domain.currentReceivingInspectionGridResults.length > 1) {
+            this.domain.currentRIIndex = 0;
+            this.setRecord(this.domain.currentReceivingInspectionGridResults[this.domain.currentRIIndex]);
+        }
+    }
+
+    lastRecord() {
+        if (this.checkNavigationValidity()) return;
+
+        if (this.domain.currentReceivingInspectionGridResults && this.domain.currentReceivingInspectionGridResults.length > 1) {
+            this.domain.currentRIIndex = this.domain.currentReceivingInspectionGridResults.length - 1;
+            this.setRecord(this.domain.currentReceivingInspectionGridResults[this.domain.currentRIIndex]);
+        }
+    }
+
+    setRecord(record) {
+        this.domain.currentSelectedRI = record;
+        this.segmentScope.$broadcast('RECEIVING_INSPECTION_RECORD_CHANGED');
+    }
+
+    allowFirst(){
+        return this.domain.currentRIIndex != 0 && this.domain.currentReceivingInspectionGridResults.length;
+    }
+    
+    allowPrev(){
+        return this.domain.currentRIIndex != 0 && this.domain.currentReceivingInspectionGridResults.length;
+    }
+    
+    allowNext(){
+        return this.domain.currentRIIndex != this.domain.currentReceivingInspectionGridResults.length-1 && this.domain.currentReceivingInspectionGridResults.length;
+    }
+
+    allowLast() {
+        return this.domain.currentRIIndex != this.domain.currentReceivingInspectionGridResults.length-1 && this.domain.currentReceivingInspectionGridResults.length;
+    }
+
+    canSave() {
+        return !this.domain.isScreenReadOnly && this.domain.recordIsEdited;
+    }
+
+    canCancel() {
+        return !this.domain.isScreenReadOnly && this.domain.recordIsEdited;
+    }
+
+    showPreviewCriteria() {
+        return !this.objectIsEmpty(this.domain.currentSelectedRI);
+    }
+
+    cancelChanges() {
+        this.domain.cancelChanges();
+        // TODO: this.segmentScope.$broadcast('CANCEL_RECEIVING_INSPECTION_CHANGES');
+    }
+
+    saveChanges() {
+        let Promises = [];
+        if (this.domain.isIdentificationTabEdited) {
+            let params = angular.copy(this.domain.modifiedRiIdentRec);
+            params.riRecord.dateInsp = this.dateToFrmtDate(new Date(params.riRecord.dateInsp));
+            params.partIsOnHold = params.partIsOnHold == true ? 'T' : 'F';
+            params.riRecord.autoReceiver = params.riRecord.autoReceiver == true ? 'T' : 'F';
+            params.riRecord.reinspect = params.riRecord.reinspect == true ? 'T' : 'F';
+            let promise = this.receivingInspectionService.updateRiIdentificationRecord(params).then(data => {
+                if(data.message) {
+                    this.handleValidationErrors(data.message);
+                } else {
+                    this.domain.riIdentRec = angular.copy(this.domain.modifiedRiIdentRec);
+                    this.domain.clearIdentificationTab();
+                }
+            });
+            Promises.push(promise);
+        }
+        Promise.all(Promises).then(results => {
+            if (!this.domain.checkEditStatusForAllTab()) {
+                this.timeout(()=>{
+                    this.domain.cancelChanges();
+                },0);
+            }
+        });
+        this.segmentScope.$broadcast('SAVE_RECEIVING_INSPECTION_CHANGES');
+    }
+
+    openInitiationModal(){
+        openRIInitiationModal(this);
+    }
+
+    RIInitiationClickOK(data) {
+        let value = this;
+    }
+    // Validation part
+
+    handleValidationErrors(message) {
+        let errors;
+        let isJson = true;
+        let self = this;
+        try {
+            errors = JSON.parse(message);
+        } catch (e) {
+            isJson = false;
+        }
+        if (message.indexOf("exception") >= 0 || !isJson) {
+            if (this.vari[0][message]) {
+                this.warningMessage = this.vari[0][message];
+            } else {
+                this.warningMessage = message;
+            }
+            angular.element('#riinspwarningmodal').modal('show');
+        } else {
+            this.domain.focusId = "";
+            this.validData = true;
+            this.domain.savedDataConfirmMsgs = [];
+            this.domain.modifiedRiIdentRec.userAcceptedWarnings = [];
+
+            let str = "";
+            let errorMsg = "";
+            let ekey = "";
+            let dkey = "";
+
+            Object.keys(errors).forEach(key => {
+                let valType = errors[key][0];
+                if (valType == 'V' || valType == 'N') {
+                    self.validData = false;
+                    self.domain.drawRedBorderRiIdent[key] = true;
+                    //
+                    ekey = errors[key][1];
+                    str = self.vari[0][ekey];
+                    dkey = self.domain.displayLabelID[key];
+                    errorMsg += (str.replace("%1%", self.vari[0][dkey]) + '\n');
+                    if (self.domain.focusId == "") {
+                        self.domain.focusId = key;
+                    }
+                } else {
+                    ekey = errors[key][1];
+                    let pair = [key, ekey];
+                    self.domain.savedDataConfirmMsgs.push(pair);
+                }
+            });
+
+            if (!this.validData) {
+                // If there are Errors, user cannot continue.
+                this.domain.savedDataConfirmMsgs = [];
+                this.warningMessage = errorMsg;
+                angular.element('#riinspwarningmodal').modal('show');
+            } else {
+                // If there are Warnings, user must accept them to continue
+                if (this.domain.savedDataConfirmMsgs != []) {
+                    this.showNextWarningMessage();
+                }
+            }
+        }
+    }
+
+    showNextWarningMessage() {
+        if (this.domain.savedDataConfirmMsgs.length) {
+            let key = this.domain.savedDataConfirmMsgs[0][0];
+            let ekey = this.domain.savedDataConfirmMsgs[0][1];
+            let dkey = this.domain.displayLabelID[key];
+
+            this.domain.focusId = key;
+            let createWarningMessage = this.vari[0][ekey];
+            createWarningMessage = createWarningMessage.replace("%1%", this.vari[0][dkey]);
+            this.confirmMessage = createWarningMessage;
+            angular.element('#riconfirmmodal').modal('show');
+        } else {
+            this.domain.focusId = "";
+            this.saveChanges();
+        }
+    }
+
+    confirmModalClickYes() {
+        var self = this;
+        let index = this.domain.savedDataConfirmMsgs.findIndex(function (element) {
+            return element[0] == self.domain.focusId;
+        });
+
+        if (index > -1) {
+            this.domain.savedDataConfirmMsgs.splice(index, 1);
+            this.domain.modifiedRiIdentRec.userAcceptedWarnings.push(this.domain.focusId);
+        }
+        this.showNextWarningMessage();
+    }
+
+    confirmModalClickNo() {
+        this.doFocus();
+    }
+
+    warningClickOk() {
+        this.doFocus();
+    }
+
+    // Preview Criteria
+
+    openPreviewCriteriaModal() {
+        angular.element('#previewCriteria').modal('show');
+        this.clearPreviewCriteriaFields();
+        this.previewCriteriaFields.receiverNum = this.domain.currentSelectedRI.receiverNum;
+    }
+
+    clearPreviewCriteriaFields() {
+        this.previewCriteriaFields = {};
+    }
+
+    previewCriteria() {
+        let params = angular.copy(this.previewCriteriaFields);
+        params.preview = true;
+        this.receivingInspectionService.getRiCriteriaPreview(params).then(data => {
+            if(data.message){
+                // TODO:
+            } else {
+                // TODO:
+            }
+        });
+    }
+
+    openPartNumberFindForm() {
+        angular.element('#partNumberQuery').modal('show');
+        openPartNumberFindForm(this);
+    }
+    partNumberFindFormGridClickOK(data) {
+        this.previewCriteriaFields.partNumber = data[0].partNumber;
+        angular.element('#partNumberQuery').modal('hide');
+    }
+
+    openPartGroupFindForm() {
+        angular.element('#partGroupQuery').modal('show');
+        openPartGroupFindForm(this);
+    }
+    partGroupFindFormGridClickOK(data) {
+        this.previewCriteriaFields.partGroup = data[0].partGroup;
+        angular.element('#partGroupQuery').modal('hide');
+    }
+
+    openCommodityFindForm() {
+        angular.element('#commodityQuery').modal('show');
+        openCommodityFindForm(this);
+    }
+    commodityFindFormGridClickOK(data) {
+        this.previewCriteriaFields.commRefNum = data[0].commRefNum;
+        angular.element('#commodityQuery').modal('hide');
+    }
+
+    openSupplierFindForm() {
+        angular.element('#supplierQuery').modal('show');
+        openSupplierFindForm(this);
+    }
+    supplierFindFormGridClickOK(data) {
+        this.previewCriteriaFields.supplier = data.supplierNumber;
+        angular.element('#supplierQuery').modal('hide');
+    }
+    validateSupplierAndGetSiteCodes() {
+
+    }
+
+    openManufacturerFindForm() {
+        angular.element('#manufacturerQuery').modal('show');
+        openManufacturerFindForm(this);
+    }
+    manufacturerFindFormGridClickOK(data) {
+        this.previewCriteriaFields.manufacturer = data[0].manufacturer;
+        angular.element('#manufacturerQuery').modal('hide');
+    }
+
+    openCustomerFindForm() {
+        angular.element('#customerQuery').modal('show');
+        openCustomerFindForm(this);
+    }
+    customerFindFormGridClickOK(data) {
+        this.previewCriteriaFields.customer = data[0].customer;
+        angular.element('#customerQuery').modal('hide');
+    }
+
+    openWarehouseFindForm() {
+        angular.element('#warehouseQuery').modal('show');
+        openWarehouseFindForm(this);
+    }
+    warehouseFindFormGridClickOK(data) {
+        this.previewCriteriaFields.warehouse = data.warehouse;
+        angular.element('#warehouseQuery').modal('hide');
+    }
+
+    openPartFamilyFindForm() {
+        angular.element('#partFamilyQuery').modal('show');
+        openPartFamilyFindForm(this);
+    }
+    partFamilyFindFormGridClickOK(data) {
+        this.previewCriteriaFields.partFamily = data[0].partFamily;
+        angular.element('#partFamilyQuery').modal('hide');
+    }
+
+}
+
+export default ReceivingInspectionStateController;

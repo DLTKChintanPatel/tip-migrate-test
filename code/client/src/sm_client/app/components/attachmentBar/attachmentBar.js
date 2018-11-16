@@ -1,4 +1,4 @@
-// LINT_TAG 361171A5E25C4F50B8AF106A05FFE48898B46A86C26D8E8A9502BA4E3C0F3D5B
+// LINT_TAG E68595B5D1D06AC149674947C849BA5C986F0B4997A8D5B24F444707F143E6FE
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -255,10 +255,15 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $scope, $http, $
             let fileExtention = filenameSplit[filenameSplit.length -1];
             if(thisScope.settings.allowedFileTypes.indexOf(fileExtention) == -1){
                 modalSettings = getDefaultModalSettings();
-            
-                modalSettings.modalHeader = "Error:";
-                modalSettings.modalMessage = "Selected file type is not allowed to Upload. Please select allowed file types.";
-                
+
+                if(thisScope.settings.invalidFileMessage){
+                    modalSettings.modalHeader = "Error:";
+                    modalSettings.modalMessage = thisScope.settings.invalidFileMessage;
+                }
+                else{
+                    modalSettings.modalHeader = "Error:";
+                    modalSettings.modalMessage = "Selected file type is not allowed to Upload. Please select allowed file types.";
+                }
                 showModal(modalSettings);
                 
                 fileRef = null;                       
@@ -267,7 +272,7 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $scope, $http, $
         }
 
         
-        if (fileRef.size > thisScope.settings.maxAttachmentSize * 1048576) {           
+        if (thisScope.settings.maxAttachmentSize > 0 && fileRef.size > thisScope.settings.maxAttachmentSize * 1048576) {           
             
             modalSettings = getDefaultModalSettings();
 
@@ -461,29 +466,53 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $scope, $http, $
         hiddenField.setAttribute( "value", aFile.businessUnit );
         form.appendChild( hiddenField );
 
+        hiddenField = document.createElement( "input" );
+        hiddenField.setAttribute( "type", "hidden" );
+        hiddenField.setAttribute( "name", "dmsn" );
+        hiddenField.setAttribute( "value", aFile.dmsn );
+        form.appendChild( hiddenField );
+
+        hiddenField = document.createElement( "input" );
+        hiddenField.setAttribute( "type", "hidden" );
+        hiddenField.setAttribute( "name", "docRev" );
+        hiddenField.setAttribute( "value", aFile.docRev );
+        form.appendChild( hiddenField );
+
+        hiddenField = document.createElement( "input" );
+        hiddenField.setAttribute( "type", "hidden" );
+        hiddenField.setAttribute( "name", "dmsnBusinessUnit" );
+        hiddenField.setAttribute( "value", aFile.dmsnBusinessUnit );
+        form.appendChild( hiddenField );
+
         document.body.appendChild( form );
         form.submit();
         document.body.removeChild( form );
     };
 
     this.getFiles = function ( settings ) {
-        var request = {};
+        if( settings ) {
+            var request = {};
 
-        request.moduleType = settings.moduleType;
-        request.businessUnit = settings.businessUnit;
-        request.attachmentGrp = settings.attachmentGrp;
-        request.rStatus = "A";
-        request.atSn = 0;
-        request.atRev = 0;
-        var jsonData = JSON.stringify( request );
-        var url = API_BASE_URL + "getAttachmentList";
-
-        $http.put( url, jsonData )
-            .then( function ( response ) {
-                thisScope.attachments = response.data;
-				enableDisableInsertTab();
-                // $scope.response = response.data;
-            }, function ( response ) { } );
+            request.moduleType = settings.moduleType;
+            request.businessUnit = settings.businessUnit;
+            request.attachmentGrp = settings.attachmentGrp;
+            request.rStatus = "A";
+            request.atSn = 0;
+            request.atRev = 0;
+            //rjs: attachmentGrpList for concatenated views is view only
+            if(settings.attachmentGrpList){
+                request.attachmentGrpList = settings.attachmentGrpList;
+            }
+            var jsonData = JSON.stringify( request );
+            var url = API_BASE_URL + "getAttachmentList";
+    
+            $http.put( url, jsonData )
+                .then( function ( response ) {
+                    thisScope.attachments = response.data;
+                    enableDisableInsertTab();
+                    // $scope.response = response.data;
+                }, function ( response ) { } );
+        }
     };
 
     thisScope.selectDmTemplateFind = function ( row ) {

@@ -18,7 +18,7 @@
                     <input type="checkbox" ng-disabled="true" ng-model="vm.configurationComplete"/>{{vm.vari[0].CONFIGURATION_COMPLETE}}
                 </div>
                 <div>
-                    <input type="checkbox" ng-model="vm.deviceApproved"/>{{vm.vari[0].DEVICE_APPROVED}}
+                    <input type="checkbox" ng-model="vm.tcdomain.tcSelectedRow.deviceApproved" ng-true-value="'T'" ng-false-value="'F'"/>{{vm.vari[0].DEVICE_APPROVED}}
                 </div>
             </div>
             <div class="pull-right">
@@ -183,7 +183,7 @@
                         <label class="wrap-lablel" style="width:95px">{{vm.vari[0].UPPER_LEVEL_COMMENTS}}</label>
                         <label ng-click="vm.openZoomMemoForm(vm.upperLevelTextArea)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);line-height: 20px" class="form-control-feedback glyphicon glyphicon-fullscreen"></label>
                     </span>
-                    <textarea id="" class="form-control" rows="4" ng-model="vm.upperLevelComments" ng-change="vm.updateUpperLevelCommentsText()" ng-readonly="vm.configurationComplete || vm.lockUlConfigCmnt(vm.configurationComplete)"></textarea>
+                    <textarea id="upperLevelComments" class="form-control" rows="4" ng-model="vm.upperLevelComments" ng-change="vm.updateUpperLevelCommentsText()" ng-readonly="vm.configurationComplete || vm.lockUlConfigCmnt(vm.configurationComplete)"></textarea>
                     <attachmentbar class="dropdown" settings="vm.upperLevelAttachSettings" save-parent="vm.saveUpperLevelAttachments(attachmentGrp)"></attachmentbar>
                 </div>
             </div>
@@ -193,7 +193,7 @@
                         <label class="wrap-lablel" style="width:95px">{{vm.vari[0].LOWER_LEVEL_COMMENTS}}</label>
                         <label ng-click="vm.openZoomMemoForm(vm.lowerLevelTextArea)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);line-height: 20px" class="form-control-feedback glyphicon glyphicon-fullscreen"></label>
                     </span>
-                    <textarea id="" class="form-control" rows="4" ng-model="vm.lowerLevelComments" ng-change="vm.updateLowerLevelCommentsText()" ng-readonly="vm.configurationComplete || !vm.allowChangeNontraceFields()"></textarea>
+                    <textarea id="lowerLevelComments" class="form-control" rows="4" ng-model="vm.lowerLevelComments" ng-change="vm.updateLowerLevelCommentsText()" ng-readonly="vm.configurationComplete || !vm.allowChangeNontraceFields()"></textarea>
                     <attachmentbar class="dropdown" settings="vm.lowerLevelAttachSettings" save-parent="vm.saveLowerLevelAttachments(attachmentGrp)"></attachmentbar>
                 </div>
             </div>
@@ -202,7 +202,11 @@
         <div class='row' ng-if="!vm.massDataEntry">
             <div class='col-md-4 col-sm-6 col-xs-12'>  
                 <div>
-                    <input id="opStepSub" type="checkbox" ng-click="vm.filterChange()" ng-model="vm.opStepSub"/>{{vm.vari[0].CURRENT_OP_STEP_SUB_STEP_ORDER}}
+                    <label class="switch">
+                        <input id="opStepSub" type="checkbox" ng-click="vm.filterChange()" ng-model="vm.opStepSub"/>
+                        <span class="slider round"></span>
+                      </label>
+                      <label>{{vm.vari[0].CURRENT_OP_STEP_SUB_STEP_ORDER}}</label>
                 </div>
             </div>
             <div class='col-md-3 col-sm-6 col-xs-12'>  

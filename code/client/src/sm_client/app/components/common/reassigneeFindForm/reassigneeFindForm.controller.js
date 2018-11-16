@@ -1,3 +1,4 @@
+// LINT_TAG 73D2CB82E5074B007120384194FEBF9CC1AD75708C17417E1A35C203CF66530B
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -7,6 +8,8 @@ import Enums from '../../common/enums';
 
 var parentScope = {};
 var fromModuleScreen = "";
+var viewApprovalGroupOnly = false;
+var multiSelect = false;
 
 class ReassigneeFindFormController{
 	constructor($stateParams, $state, $q, $scope, $compile, dataService){
@@ -48,7 +51,7 @@ class ReassigneeFindFormController{
 
     findAssigneeModalClickCancel(){
         angular.element('#findAssigneeModel').modal('hide');
-        if((fromModuleScreen == "AM_IDENTIFICATION") || (fromModuleScreen =="NC_APPROVALS") || (fromModuleScreen == "CA_APPROVALS")){
+        if((fromModuleScreen == "AM_IDENTIFICATION") || (fromModuleScreen =="NC_APPROVALS") || (fromModuleScreen == "CA_APPROVALS") || (fromModuleScreen == "NC_TYPE_APPR") || (fromModuleScreen == "APPROVAL_FIND_FORM")){
             angular.element('#reassignModel').modal('hide');
         }
         else{
@@ -66,7 +69,8 @@ class ReassigneeFindFormController{
             apprGroup = this.assigneeFindForm.apprGrp.toUpperCase()
         }
         let params = {
-            isSearchByPerson: this.searchBy == 'personOrApprGroup'? true: false,
+            isSearchByPerson: this.searchBy == 'person'? true: false,
+            isSearchByApprGrp: this.searchBy == 'apprGroup'? true: false,
             isSearchByCommCode: this.searchBy == 'commCode'? true: false,
             isSearchByEndUsePartModelNumber: this.searchBy == 'endUsePartOrModelNum'?  true: false,
             departmentNumber:this.assigneeFindForm.departmentNumber,
@@ -88,6 +92,11 @@ class ReassigneeFindFormController{
             }
             else{
                 this.assigneeListGridData = data.data.assigneeRecordList;
+                if( viewApprovalGroupOnly || this.searchBy === 'apprGroup') {
+                    this.assigneeListGridData = this.assigneeListGridData.filter(function (row) {
+                        return row.apprGrp? true : false;
+                    });
+                }
             }
         })
     }
@@ -95,7 +104,7 @@ class ReassigneeFindFormController{
     getAssigneeListGridConfig(){
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
         gridConfig['columns'] = []
-        gridConfig['columns'] = this.getAssigneeListGridColumns(this.vari[0], this.$scope, this.$compile);
+        gridConfig['columns'] = this.getAssigneeListGridColumns(this.vari[0]);
         gridConfig['columnAutoWidth'] = true;
         gridConfig['wordWrapEnabled'] = true;
         gridConfig['bindingOptions'] =  {
@@ -105,7 +114,12 @@ class ReassigneeFindFormController{
         let superOnContentReady = gridConfig['onContentReady'];
         gridConfig['onContentReady'] = (e) => {   
             $log.info('onContentReady');
-            superOnContentReady(e); 
+            superOnContentReady(e);
+            if (multiSelect) {
+                getGridInstance(this.assigneeListGridContainer).option( 'selection.mode', 'multiple' );
+            } else {
+                getGridInstance(this.assigneeListGridContainer).option( 'selection.mode', 'single' );
+            } 
             var dataGrid = getGridInstance(this.assigneeListGridContainer);
             var keys = dataGrid.getSelectedRowKeys();
             if (keys.length == 0) {
@@ -148,7 +162,7 @@ class ReassigneeFindFormController{
         this.viewInfoDrilldown(this.assigneeFindForm.apprGrp, this.vari[0].APPROVAL_GROUP, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
     }
 
-    getAssigneeListGridColumns(lang, $scope, $compile){
+    getAssigneeListGridColumns(lang){
         let columns = [
             {
                 alignment: 'center',
@@ -157,7 +171,7 @@ class ReassigneeFindFormController{
                 cellTemplate: (container, options) => {
                     if(options.data.loginId) {
                         container.append(`${options.data.loginId} `);
-                        container.append($compile(`<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownLoginId(${options.rowIndex})"></i>`)($scope));
+                        container.append(this.$compile(`<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownLoginId(${options.rowIndex})"></i>`)(this.$scope));
                     }
                 }
             },
@@ -173,7 +187,7 @@ class ReassigneeFindFormController{
                 cellTemplate: (container, options) => {
                     if(options.data.apprGrp) {
                         container.append(`${options.data.apprGrp} `);
-                        container.append($compile(`<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownApprovalGroup(${options.rowIndex})"></i>`)($scope));
+                        container.append(this.$compile(`<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownApprovalGroup(${options.rowIndex})"></i>`)(this.$scope));
                     }
                 }
             },
@@ -332,6 +346,10 @@ class ReassigneeFindFormController{
             if(fromModuleScreen == "AM_IDENTIFICATION"){
                 parentScope.setValueFromAssigneeFindForm(this.newWhoResp);
                 angular.element('#findAssigneeModel').modal('hide');
+            } else if(parentScope.isAddingApprovalGroupRelation) {
+                let dataGridApp = getGridInstance(this.assigneeListGridContainer);
+                let selectedRows = dataGridApp.getSelectedRowsData();
+                parentScope.approvalGroupFindFormGridClickOK(selectedRows);
             }
             else if(parentScope.isCreateApprovalGroup){
                 if(fromModuleScreen == "CA_APPROVALS"){
@@ -347,7 +365,15 @@ class ReassigneeFindFormController{
                 else if(fromModuleScreen == "NC_APPROVALS"){
                     parentScope.createNCApprovalGroup(this.newWhoResp);
                 }
-            } else {
+            } else if(fromModuleScreen == "NC_TYPE_APPR") {
+                angular.element('#findAssigneeModel').modal('hide');
+                parentScope.approvalGroupClickOk(this.newWhoResp);
+            } 
+            else if(fromModuleScreen == "APPROVAL_FIND_FORM") {
+                angular.element('#findAssigneeModel').modal('hide');
+                parentScope.approvalGroupClickOk(assigneeRowData);
+            } 
+            else {
                 if(this.newWhoResp){
                     this.isNewAssigneeValid = true;
                     angular.element('#findAssigneeModel').modal('hide');
@@ -367,6 +393,9 @@ class ReassigneeFindFormController{
         switch( fromModuleScreen ) {
             case "NC":
                 parentScope.reassignNc(this.newWhoResp);
+                break;
+            case "NC_TYPE_FIELD":
+                parentScope.reassignNcTypeId(this.newWhoResp);
                 break;
             case "CA":
                 parentScope.reassignCa(this.newWhoResp);
@@ -454,6 +483,9 @@ export function openReassignModal(parentType, pageScope, fromModule) {
                 $('#commentSection').hide();
             }
             break;
+        case "NC_TYPE_FIELD":
+            $('#commentSection').hide();
+            break;
         case "CA":
             if ( pageScope.caType.reasCmntPrmpt != 'T' ) {
                 $('#commentSection').hide();
@@ -470,11 +502,21 @@ export function openReassignModal(parentType, pageScope, fromModule) {
     }
 }
 
-export function openPersonApprovalGroupModal(pageScope, fromModule){
+export function openPersonApprovalGroupModal(pageScope, fromModule, approvalOnly, selectionModeMultiple){
     parentScope = pageScope;
     fromModuleScreen = fromModule;
+    viewApprovalGroupOnly = approvalOnly;
     angular.element('#findAssigneeModel').modal('show');
     angular.element('#approvalGroupQueryTab').trigger('click');
+    if (selectionModeMultiple) {
+        if ( selectionModeMultiple == true ) {
+            multiSelect = true;
+        } else {
+            multiSelect = false;
+        }
+    } else {
+        multiSelect = false;
+    }
 }
 
 export default ReassigneeFindFormController;

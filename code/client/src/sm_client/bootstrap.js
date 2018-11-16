@@ -1,6 +1,7 @@
 'use strict';
 import angular from 'angular';
 import appModule from './app/app';
+import './app/common/html/template';
 
 /*
  * As we are using ES6 with Angular 1.x we can't use ng-app directive

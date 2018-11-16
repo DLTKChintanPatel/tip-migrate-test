@@ -1,3 +1,4 @@
+// LINT_TAG 5BED6050F9F5C52C9390A721667D75F5F85C81F70B7949B1AD82D9B0D4426D93
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -5,6 +6,7 @@ import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '.
 
 var parentScope = {};
 var lookupParams = {};
+var multiSelect = false;
 
 class ProgramFindFormController{
 	constructor($stateParams, $state, $q, $scope, dataService){
@@ -84,7 +86,12 @@ class ProgramFindFormController{
         let superOnContentReady = gridConfig['onContentReady'];
         gridConfig['onContentReady'] = (e) => {   
             $log.info('onContentReady');
-            superOnContentReady(e); 
+            superOnContentReady(e);
+            if ( multiSelect ) {
+                getGridInstance( this.programListGridContainer ).option( 'selection.mode', 'multiple' );
+            } else {
+                getGridInstance( this.programListGridContainer ).option( 'selection.mode', 'single' );
+            }  
             var dataGrid = getGridInstance(this.programListGridContainer);
             var keys = dataGrid.getSelectedRowKeys();
             if (keys.length == 0) {
@@ -165,13 +172,23 @@ class ProgramFindFormController{
 
 }
 
-export function openProgramFindForm(pageScope, params){
+export function openProgramFindForm(pageScope, params, selectionModeMultiple){
     angular.element('#fprogQuery').trigger('click');
     parentScope = pageScope;
     if (params) {
         lookupParams = params;
     } else {
         lookupParams ={};
+    }
+
+    if ( selectionModeMultiple ) {
+        if ( selectionModeMultiple == true ) {
+            multiSelect = true;
+        } else {
+            multiSelect = false;
+        }
+    } else {
+        multiSelect = false;
     }
 }
 

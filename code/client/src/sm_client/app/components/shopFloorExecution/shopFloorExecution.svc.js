@@ -1,4 +1,4 @@
-// LINT_TAG B9CAC4C1CA3EF90BB468E87C4E21EA386BCDB6BE100A7F46D1140CDE2DE4609
+// LINT_TAG 4212E87560F8086E7C899DFA1D1DD0AB2C3DB0BB7871D9BF7231E11F05BF29E9
 'use strict';
 import $log from 'hlog';
 
@@ -43,12 +43,12 @@ class ShopFloorExecutionService {
         return this.dataService.updateOperationNotes( request ).then( result => result.data );
     }
 
-    getCustomElementsSavedData ( request ) {
-        return this.dataService.getCustomElementsSavedData( request ).then( result => result.data );
+    getSavedCustomElementDataForSn ( request ) {
+        return this.dataService.getSavedCustomElementDataForSn( request ).then( result => result.data );
     }
 
-    saveCustomElemenetsData ( request ) {
-        return this.dataService.saveCustomElemenetsData( request ).then( result => result.data );
+    saveCustomElementDataForSn ( request ) {
+        return this.dataService.saveCustomElementDataForSn( request ).then( result => result.data );
     }
 
     getMinStepSn ( request ) {
@@ -132,6 +132,18 @@ class ShopFloorExecutionService {
                 "dataField": 'workOrderQty',
                 "caption":   lang.TOTAL_QTY
             },
+            {            
+                alignment: 'center', 
+                dataField: 'preventIfPriorInComplete',
+                caption: lang.PREVENT_PROCESSING_IF_PRIOR_OPERATIONS_ARE_INCOMPLETE,
+                allowEditing: false,
+                dataType: 'boolean',
+                width: 190,
+                calculateCellValue: function (data) {
+                    let cellvalue = (data.preventIfPriorInComplete == 'T' || data.preventIfPriorInComplete == true) ? true : false;
+                    return cellvalue;
+                }
+            },
             {
                 "alignment":          'center',
                 "dataField":          'opControlInspection',
@@ -205,6 +217,7 @@ class ShopFloorExecutionService {
             {
                 "alignment": 'center',
                 "dataField": 'reqSfeWitness',
+                "width": 140,
                 "caption":   lang.SFE_OP_WITNESS_REQUIRED
             }
         ];
@@ -214,6 +227,14 @@ class ShopFloorExecutionService {
     getLowerLevelGridColumns ( lang, userCanEdit, isSerialized ) {
         $log.info( "getLowerLevelGridColumns: ", userCanEdit );
         let columns = [
+            {
+                "alignment":    'center',
+                "dataField":    'stepOrder',
+                "allowEditing": false,
+                "visible":      true,
+                "caption":      lang.STEP_ORDER,
+                "cssClass":     'readonly'
+            },
             {
                 "alignment":    'center',
                 "dataField":    'ulSerialNumber',
@@ -232,14 +253,14 @@ class ShopFloorExecutionService {
             },
             {
                 "alignment":    'center',
-                "dataField":    'ulPartNumber',
+                "dataField":    'llPartNumber',
                 "allowEditing": false,
                 "cssClass":     'readonly',
-                "caption":      lang.PART_NUMBER
+                "caption":      lang.LOWER_LEVEL_PART_NUMBER
             },
             {
                 "alignment":    'center',
-                "dataField":    'partDescription',
+                "dataField":    'partDesc',
                 "allowEditing": false,
                 "cssClass":     'readonly',
                 "caption":      lang.PART_DESCRIPTION

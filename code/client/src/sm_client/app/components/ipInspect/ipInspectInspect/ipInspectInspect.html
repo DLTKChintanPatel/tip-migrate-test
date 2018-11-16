@@ -23,7 +23,7 @@
                 <div class="row">
                     <div class="col-sm-12" id="resultInstructionsContainer">
                          <!-- <textarea id="instructionsMemo" ng-readonly='true' ng-model="vm.selectedCriteria.instructions" class="form-control textarea-smaller" rows="5"></textarea> -->
-                         <div id="instructionsMemo" contenteditable="false" class="form-control input-md" style="overflow:auto;resize:both;height:200px"></div>
+                         <div id="instructionsMemo" contenteditable="false" ng-model="vm.selectedCriteria.instructions" class="form-control input-md" style="overflow:auto;resize:both;height:200px"></div>
                     </div>
                 </div>
                 <div class="row">
@@ -227,7 +227,7 @@
                         <label for="txtToolNumber">{{vm.vari[0].TOOL_NUMBER }}:</label>
                     </div>
                     <div class="col-sm-8">
-                        <input type="text" class="text-uppercase form-control" id="txtToolNumber" ng-model="vm.toolNumEntry.toolNum" ng-readonly="vm.toolNumEntry.toolBeingValidated ">
+                        <input type="text" class=" form-control" id="txtToolNumber" ng-model="vm.toolNumEntry.toolNum" ng-readonly="vm.toolNumEntry.toolBeingValidated " capitalize="true">
                         <!-- || vm.recordIsViewOnly -->
                     </div>
                     <div class="col-sm-1">

@@ -1,3 +1,4 @@
+// LINT_TAG CF16BDD74FB053443DCBCFCA355F16DC04EA0C2AA12FB3D19730258A7CBEB3D7
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
@@ -24,8 +25,9 @@ class SmAssociatedSubtiersController extends SupplierMasterController {
         this.smAssociatedSubtiersGridData = [];
         this.gridCanEdit = false;
         
+        let self = this;
         $scope.$on('UPDATE_LANG',function(event,arg){
-            this.vari = this.dataService.returnLanguage();
+            self.vari = self.dataService.returnLanguage();
         });   
 
         if (!this.domain.accessMap.tsSubtierlist7) {
@@ -47,7 +49,6 @@ class SmAssociatedSubtiersController extends SupplierMasterController {
         this.subtCancel = false;
         this.checkPrerequisites();
 
-        let self = this;
         if (this.vari) {
             this.smAssociatedSubtiersGridConfig = this.getListGridConfig(this.vari);
         } else {
@@ -347,7 +348,6 @@ class SmAssociatedSubtiersController extends SupplierMasterController {
                         this.subtCancel = true
                     }
                     angular.element('#warningMess').modal('show');
-                    ;
                     return;                  
                 } else {
                     dataGrid.cancelEditData();

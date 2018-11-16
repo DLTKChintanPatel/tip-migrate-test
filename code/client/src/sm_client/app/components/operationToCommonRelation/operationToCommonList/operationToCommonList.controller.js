@@ -1,3 +1,4 @@
+// LINT_TAG 2BFE7B64B6A83B19C17D543789850F953DFD9BEE3463E24FC77284ED26BB7B2A
 'use strict';
 import $log from 'hlog';
 import OperationToCommonRelationController from '../operationToCommonRelation.controller';
@@ -31,6 +32,20 @@ class OperationToCommonListController extends OperationToCommonRelationControlle
             "store":    this.domain.operationToCommonGridData,
             "paginate": false
         } );
+
+        $scope.$on( 'tip:logout', () => {
+            $log.info( "opCodeToCommonCriteria tip:logout" );
+            self1.removeOrAddListeners( false );
+            var doLogout = self1.cleanup( "tip:logout" );
+            if ( angular.isUndefined( doLogout ) ) {
+                doLogout = true;
+            }
+            if ( doLogout ) {
+                self1.logout( true );
+            } else {
+                self1.springlogout();
+            }
+        } );
     }
 
     loadData () {
@@ -63,7 +78,7 @@ class OperationToCommonListController extends OperationToCommonRelationControlle
             if ( this.domain.operationToCommonGridData.length > 0 ) {
                 let filter = dataGrid.getCombinedFilter();
                 $log.info( 'filter', filter );
-                let sortOptions = dataGrid.getDataSource().sort();
+                let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
 
                 let lastSelectedRow = self.domain.currentSelectedOperationRecord;
                 let keys = dataGrid.getSelectedRowKeys();
@@ -104,9 +119,12 @@ class OperationToCommonListController extends OperationToCommonRelationControlle
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            this.domain.currentSelectedOperationRecord = e.data;
-            this.domain.currentRecordIndex = this.domain.currentOperationToCommonGridResults.indexOf( e.data );
-            this.$state.go( "app.operationtocommonrelation.operationtocommoncriteria" );
+            if (gridDoubleClick(e)) {
+                this.$state.go( "app.operationtocommonrelation.operationtocommoncriteria" );
+            } else {
+                this.domain.currentSelectedOperationRecord = e.data;
+                this.domain.currentRecordIndex = this.domain.currentOperationToCommonGridResults.indexOf( e.data );
+            }
         };
         return gridConfig;
     }

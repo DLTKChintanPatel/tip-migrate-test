@@ -4,10 +4,12 @@
             <div class="pull-right">
                 <button class="btn btn-primary btn-sm" type="button" name="button" ng-click="vm.showStandardText()" ng-if="!vm.isStatusViewOnly">{{vm.vari[0].STANDARD_TEXT}}</button>
                 <button class="btn btn-primary btn-sm" type="button" name="button" ng-click="vm.openTaskPlanning()" ng-if="vm.caType.disableTaskPlan == 'F' && !vm.isStatusViewOnly" ng-disabled="!vm.hasTaskPlans">{{vm.vari[0].TASK_PLANNING}}</button>
+                <button class="btn btn-sm btn-primary" type="button" name="button" ng-hide="!vm.isFromCaUIConfig && vm.userData.isWebAdmin && vm.caTypeDomain && !vm.caTypeDomain.isScreenReadOnly"
+                        ng-click="vm.addDataSegment()">{{vm.vari[0].ADD_DATA_SEGMENT}}</button>
             </div>
         </div>
 
-        <tipadminuidrawer ng-show="vm.isFromCaUIConfig" sortable-obptions="vm.sortableOptionsAdminDrawer" elements-array="vm.adminDrawerView" lang="vm.vari[0]" is-visible="true"></tipadminuidrawer>
+        <tipadminuidrawer ng-show="vm.isFromCaUIConfig && vm.userData.isWebAdmin" sortable-obptions="vm.sortableOptionsAdminDrawer" elements-array="vm.adminDrawerView" lang="vm.vari[0]" is-visible="true"></tipadminuidrawer>
 
         <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsFollowUpView" ng-model="vm.followUpView">
             <b><span ng-if="vm.caType.typeStyle === 'T'">D7 </span>{{vm.vari[0].FOLLOW_UP}}</b><br/><br/>
@@ -44,9 +46,10 @@
             </div>
             <div style="clear: both;"></div>
         </div>
-        <div class="fixed-footer-button" ng-show="vm.isFromCaUIConfig">
+        <div ng-include="'./app/common/html/global/validationTypeInfo.html'" ng-show="vm.isFromCaUIConfig"></div>
+        <div class="fixed-footer-button" ng-show="vm.isFromCaUIConfig && vm.userData.isWebAdmin && vm.caTypeDomain && !vm.caTypeDomain.isScreenReadOnly">
             <div class="div-display-inline">
-                <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.saveConfiguration()" >{{vm.vari[0].SAVE_CONFIGURATION}}</button>
+                <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.saveConfiguration()">{{vm.vari[0].SAVE_CONFIGURATION}}</button>
             </div>
         </div>
     </div>
@@ -122,6 +125,12 @@
                 <button type="button" class="btn-sm btn-primary" data-dismiss="modal" ng-click="vm.appendStandardText()">{{vm.vari[0].OK }}</button>
             </div>
         </div>
+        <div ng-include="'./app/common/html/global/validationTypeInfo.html'" ng-show="vm.isFromCaUIConfig && vm.userData.isWebAdmin"></div>
+        <div class="fixed-footer-button" ng-show="vm.isFromCaUIConfig && vm.userData.isWebAdmin">
+            <div class="div-display-inline">
+                <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.saveConfiguration()">{{vm.vari[0].SAVE_CONFIGURATION}}</button>
+            </div>
+        </div>
     </div>
 </div>
 
@@ -145,3 +154,6 @@
 <tipinfodrilldownform lang='vm.vari[0]' pagescope='vm'></tipinfodrilldownform>
 
 <tipzoommemoform lang='vm.vari[0]' pagescope='vm'></tipzoommemoform>
+
+<!-- Data segment find form -->
+<tipdatasegmentfindform lang='vm.vari[0]' pagescope='vm'></tipdatasegmentfindform>

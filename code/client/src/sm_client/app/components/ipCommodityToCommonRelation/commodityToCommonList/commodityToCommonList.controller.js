@@ -1,3 +1,4 @@
+// LINT_TAG 7032D1B609E7D16B629326622A9596F805F5CAD2C7331FC0E5448948EC38B3
 'use strict';
 import $log from 'hlog';
 import IpCommodityToCommonRelationController from '../ipCommodityToCommonRelation.controller';
@@ -84,7 +85,7 @@ class CommodityToCommonListController extends IpCommodityToCommonRelationControl
                 this.firstLoad = false;
                 let filter =  dataGrid.getCombinedFilter();
                 $log.info('filter', filter);
-                let sortOptions =  dataGrid.getDataSource().sort();
+                let sortOptions =  dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
 
                 let lastSelectedRow = self.domain.currentSelectedCommodityRecord;
                 let keys = dataGrid.getSelectedRowKeys();
@@ -136,10 +137,13 @@ class CommodityToCommonListController extends IpCommodityToCommonRelationControl
         }
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
-            this.domain.currentCommodityRecordIndex = this.domain.currentCommodityCodeGridResults.indexOf( e.data );
-            this.domain.currentSelectedCommodityRecord = this.domain.currentCommodityCodeGridResults[this.domain.currentCommodityRecordIndex];
-            this.changeSelectedRow()
-            this.$state.go("app.ipcommoditytocommonrelation.commoditytocommoncriteria");
+            if (gridDoubleClick(e)) {
+                this.$state.go("app.ipcommoditytocommonrelation.commoditytocommoncriteria");
+            } else {
+                this.domain.currentCommodityRecordIndex = this.domain.currentCommodityCodeGridResults.indexOf( e.data );
+                this.domain.currentSelectedCommodityRecord = this.domain.currentCommodityCodeGridResults[this.domain.currentCommodityRecordIndex];
+                this.changeSelectedRow()
+            }
         }
         return gridConfig;
     }

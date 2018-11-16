@@ -1,3 +1,4 @@
+// LINT_TAG 9C59CCB236A6FDA579A22E683E65145D512652CC37117322282644CBCBB6694E
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -221,7 +222,7 @@ class CaApprovalsController extends CorrectiveActionController {
             this.dataService.getSupplierDefaultContacts( params ).then( data =>{
                 if ( data.data.message ) {
                     this.warningMessage = this.vari[0].VIEW_PERSON_APPR_GRP;
-                    angular.element( '#warningMess' ).modal( 'show' );
+                    angular.element( '#warningMessCaAppr' ).modal( 'show' );
                 } else {
                     if ( data.data.contactList.length > 0 ) {
                         this.defaultContacts[0] = data.data.contactList[0];
@@ -263,7 +264,7 @@ class CaApprovalsController extends CorrectiveActionController {
                 } else {
                     this.warningMessage = this.vari[0][message];
                 }
-                angular.element( '#warningMess' ).modal( 'show' );
+                angular.element( '#warningMessCaAppr' ).modal( 'show' );
             } else {
                 angular.element( '#findAssigneeModel' ).modal( 'hide' );
                 this.caData.caResults = data.caRecord;
@@ -336,7 +337,7 @@ class CaApprovalsController extends CorrectiveActionController {
     markNotAppli () {
         if ( this.selectedRowData.na != null ) {
             this.warningMessage = "This approval has already been marked.";
-            angular.element( '#warningMess' ).modal( 'show' );
+            angular.element( '#warningMessCaAppr' ).modal( 'show' );
         } else {
             this.infoMessage = "Do you wish to mark as 'Not Applicable' the line assigned to " + this.selectedRowData.presp + " ?";
             angular.element( '#infoMess' ).modal( 'show' );
@@ -346,23 +347,23 @@ class CaApprovalsController extends CorrectiveActionController {
     yesMarkNotAppli () {
         let params = {
 
-            "casn":         this.caRecord.casn,
-            "caType":       this.caType.type,
-            "businessUnit": this.userData.businessUnit,
-            "groupId":      this.selectedRowData.presp,
-            "caWhoResp":    this.userData.loginId,
-            "na":           "T",
-            "caApprPk":     this.selectedRowData.caApprPk,
-            "asmntOrder":   this.selectedRowData.asmntOrder,
-            "revision":     this.selectedRowData.revision,
-            "isInsert":     false
+            "casn":             this.caRecord.casn,
+            "caType":           this.caType.type,
+            "businessUnit":     this.userData.businessUnit,
+            "groupId":          this.selectedRowData.presp,
+            "caWhoResp":        this.userData.loginId,
+            "approvalStatus":   "N/A",
+            "caApprPk":         this.selectedRowData.caApprPk,
+            "asmntOrder":       this.selectedRowData.asmntOrder,
+            "revision":         this.selectedRowData.revision,
+            "isInsert":         false
         };
         this.markNotApplicable = this.caApprovalsService.markNotApplicable( params )
             .then( data => {
                 $log.info( 'Received: ', data );
                 if ( data.message ) {
                     this.warningMessage = data.message;
-                    angular.element( '#warningMess' ).modal( 'show' );
+                    angular.element( '#warningMessCaAppr' ).modal( 'show' );
                 } else {
                     this.caData.caResults = data.caRecord;
                     super.setHeaderInfo( this.caData.caResults, this.parentScope );
@@ -374,7 +375,7 @@ class CaApprovalsController extends CorrectiveActionController {
     markAsApprove () {
         if ( this.selectedRowData.datetimeAppr || this.selectedRowData.approvedby ) {
             this.warningMessage = "This approval has already been marked.";
-            angular.element( '#warningMess' ).modal( 'show' );
+            angular.element( '#warningMessCaAppr' ).modal( 'show' );
         } else {
             let params = {
                 "loginid":            this.userData.loginId,
@@ -387,7 +388,7 @@ class CaApprovalsController extends CorrectiveActionController {
                     $log.info( 'Received: ', data );
                     if ( data.message ) {
                         this.warningMessage = data.message;
-                        angular.element( '#warningMess' ).modal( 'show' );
+                        angular.element( '#warningMessCaAppr' ).modal( 'show' );
                     } else {
                         if ( data.isValid == true ) {
                             this.markAsApprovalMsg = "Do you want to mark as 'Approved' the line assigned to " + this.selectedRowData.presp + " ?";
@@ -404,7 +405,7 @@ class CaApprovalsController extends CorrectiveActionController {
         if ( !this.ApprUserName && !this.ApprPassword ) {
             angular.element( '#changeApprovalModel' ).modal( 'hide' );
             this.warningMessage = "Please enter a valid login and Password combination before continuing.";
-            angular.element( '#warningMess' ).modal( 'show' );
+            angular.element( '#warningMessCaAppr' ).modal( 'show' );
         } else {
             let params = {
                 "loginid":            this.ApprUserName,
@@ -420,7 +421,7 @@ class CaApprovalsController extends CorrectiveActionController {
                     if ( data.message ) {
                         angular.element( '#changeApprovalModel' ).modal( 'hide' );
                         this.warningMessage = data.message;
-                        angular.element( '#warningMess' ).modal( 'show' );
+                        angular.element( '#warningMessCaAppr' ).modal( 'show' );
                         this.apprModelClear();
                     } else {
                         if ( data.isValid == true ) {
@@ -445,23 +446,23 @@ class CaApprovalsController extends CorrectiveActionController {
         var dataGrid = getGridInstance( this.caApprovalsGridContainer );
         let selectedRowData = dataGrid.getSelectedRowsData()[0];
         let params = {
-            "casn":         this.caRecord.casn,
-            "caType":       this.caType.type,
-            "businessUnit": this.userData.businessUnit,
-            "groupId":      selectedRowData.presp,
-            "caWhoResp":    this.ApprUserName ? this.ApprUserName : this.userData.loginId,
-            "na":           "F",
-            "caApprPk":     selectedRowData.caApprPk,
-            "asmntOrder":   selectedRowData.asmntOrder,
-            "revision":     selectedRowData.revision,
-            "isInsert":     false
+            "casn":             this.caRecord.casn,
+            "caType":           this.caType.type,
+            "businessUnit":     this.userData.businessUnit,
+            "groupId":          selectedRowData.presp,
+            "caWhoResp":        this.ApprUserName ? this.ApprUserName : this.userData.loginId,
+            "approvalStatus":   "ACC",
+            "caApprPk":         selectedRowData.caApprPk,
+            "asmntOrder":       selectedRowData.asmntOrder,
+            "revision":         selectedRowData.revision,
+            "isInsert":         false
         };
         this.markNotApplicable = this.caApprovalsService.markNotApplicable( params )
             .then( data => {
                 $log.info( 'Received: ', data );
                 if ( data.message ) {
                     this.warningMessage = data.message;
-                    angular.element( '#warningMess' ).modal( 'show' );
+                    angular.element( '#warningMessCaAppr' ).modal( 'show' );
                 } else {
                     this.caData.caResults = data.caRecord;
                     this.apprModelClear();
@@ -546,7 +547,7 @@ class CaApprovalsController extends CorrectiveActionController {
                 } else {
                     this.warningMessage = this.vari[0][message];
                 }
-                angular.element( '#warningMess' ).modal( 'show' );
+                angular.element( '#warningMessCaAppr' ).modal( 'show' );
             } else {
                 this.caData.caResults = data.caRecord;
                 this.$state.go( 'app.correctiveaction.cafollowup', params );
@@ -607,13 +608,18 @@ class CaApprovalsController extends CorrectiveActionController {
     }
 
     drilldownApprovedBy(index) {
-        let datagrid = getGridInstance(this.gridContainer);
+        let datagrid = getGridInstance(this.caApprovalsGridContainer);
         let key = datagrid.getKeyByRowIndex(index);
         if (key) {
             datagrid.byKey(key).then(data => {
                 this.viewInfoDrilldown(data.approvedby, this.vari[0].APPROVED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
             });
         }
+    }
+
+    displayErrorMessage ( message ) {
+        this.warningMessage = message;
+        angular.element( '#warningMessCaAppr' ).modal( 'show' );
     }
 }
 

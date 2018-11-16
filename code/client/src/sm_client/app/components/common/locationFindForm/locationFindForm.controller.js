@@ -1,3 +1,4 @@
+// LINT_TAG A161C65CF90421AAFE4B064D6AF54501A28DDC94773366A786CD484E9007264E
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -5,6 +6,7 @@ import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '.
 import { openLoginIdFindForm } from '../loginIdFindForm/loginIdFindForm.controller'
 var parentScope = {};
 var lookupParams = {};
+var multiSelect = false;
 
 //Possible module types [AM,CA,CH,DM,GT,IP,NC,RI,SN,TM]
 
@@ -76,7 +78,12 @@ class LocationFindFormController{
         let superOnContentReady = gridConfig['onContentReady'];
         gridConfig['onContentReady'] = (e) => {   
             $log.info('onContentReady');
-            superOnContentReady(e); 
+            superOnContentReady(e);
+            if ( multiSelect ) {
+                getGridInstance( this.locationListGridContainer ).option( 'selection.mode', 'multiple' );
+            } else {
+                getGridInstance( this.locationListGridContainer ).option( 'selection.mode', 'single' );
+            } 
             var dataGrid = getGridInstance(this.locationListGridContainer);
             var keys = dataGrid.getSelectedRowKeys();
             if (keys.length == 0) {
@@ -328,13 +335,23 @@ class LocationFindFormController{
 
 }
 
-export function openLocationFindForm(pageScope, params){
+export function openLocationFindForm(pageScope, params, selectionModeMultiple){
     angular.element('#findlocQuery').trigger('click');
     parentScope = pageScope;
     if (params) {
         lookupParams = params;
     } else {
         lookupParams ={};
+    }
+
+    if ( selectionModeMultiple ) {
+        if ( selectionModeMultiple == true ) {
+            multiSelect = true;
+        } else {
+            multiSelect = false;
+        }
+    } else {
+        multiSelect = false;
     }
 }
 

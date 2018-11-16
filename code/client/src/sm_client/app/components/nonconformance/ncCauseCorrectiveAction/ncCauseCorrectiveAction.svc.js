@@ -1,3 +1,4 @@
+// LINT_TAG 37D4123F23360A182CF74EF5AF2C742576E9D787B40766F3E05C9AD0EBD28A0C
 'use strict';
 import $log from 'hlog';
 
@@ -38,6 +39,10 @@ class ncCauseCorrectiveActionService {
         return this.dataService.getNextStatusAssignTo(request).then(result => result.data);
     }
 
+    checkModifyNclineC(request) {
+        return this.dataService.checkModifyNclineC(request).then(result => result.data);
+    }
+
     getLoginIdGridColumns(lang){
         let columns = [
             {            
@@ -68,6 +73,22 @@ class ncCauseCorrectiveActionService {
 
         ];
         return columns;
+    }
+
+    getSavedCustomElementDataForNc ( request ) {
+        return this.dataService.getSavedCustomElementDataForNc( request ).then( result => result.data );
+    }
+
+    saveCustomElementDataForNc ( request ) {
+        return this.dataService.saveCustomElementDataForNc( request ).then( result => result.data );
+    }
+
+    getAllCustomElements ( params ) {
+        return this.dataService.getAllCustomElements( params ).then( result => result.data );
+    }
+
+    updateRecordsToElementsRelation ( params ) {
+        return this.dataService.updateRecordsToElementsRelation( params ).then( result => result.data );
     }
 
     static factory(dataService) {

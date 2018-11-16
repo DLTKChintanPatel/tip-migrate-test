@@ -2,7 +2,7 @@
 <html lang="en" manifest="app/components/auditProcess/offlineAudit/offlineCache.appcache">
     <head>
         <meta charset="UTF-8">
-        <title>TIPWEB</title>
+        <title>TIPQA</title>
         <link href="/TipQAWeb/views/images/icons/TIPSQM.ico" rel="icon" type="image/x-icon" />
         <link rel="manifest" href="manifest.json">
         <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -11,22 +11,27 @@
         <link rel="stylesheet" href="./styles/bootstrap.css">
         <link rel="stylesheet" href="./styles/dx.common.css">
         <link rel="stylesheet" href="./styles/devExTheme.css">
+        <link rel="stylesheet" href="./styles/daterangepicker.css">
     </head>
     <body class="page-header-fixed page-sidebar-closed-hide-logo page-content-white page-sidebar-fixed" style="overflow-y:hidden">
         <div id="app-container">
             <app></app>
         </div>
-            
+
         <!-- build:js -->
+        <script src="./scripts/quill.min.js"></script>
         <link rel="stylesheet" href="./assets/global/css/jquery.orgchart.min.css">
         <script src="./scripts/jszip.min.js"></script>
         <script src="jspm_packages/system.js"></script>
-        <script src="config.js"></script>       
+        <script src="config.js"></script>
         <script>
             System.import('./bootstrap').catch(console.error.bind(console));
         </script>
         <script>
             System.import('./scripts/jquery.orgchart.min.js').catch(console.error.bind(console));
+            // System.import('./scripts/quill.min.js').catch(console.error.bind(console));
+            System.import('./scripts/moment.min.js').catch(console.error.bind(console));
+            System.import('./scripts/daterangepicker.min.js').catch(console.error.bind(console));
         </script>
         <!-- endbuild -->
 

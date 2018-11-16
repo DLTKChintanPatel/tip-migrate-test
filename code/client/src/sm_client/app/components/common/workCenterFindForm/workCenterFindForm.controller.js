@@ -1,3 +1,4 @@
+// LINT_TAG 880EF5029FE5312BCA36B7E5E3758509D8B280FBB77917B0BD8CBC84BD17C22F
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -104,7 +105,7 @@ class WorkCenterFindFormController {
     }
 
     workCenterGridClickOK(){
-        parentScope.workCenterFindFormGridClickOK(this.workCenterRowData);;
+        parentScope.workCenterFindFormGridClickOK(this.workCenterRowData);
     }
 
     workCenterGridClickCancel(){

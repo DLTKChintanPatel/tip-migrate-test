@@ -1,8 +1,7 @@
+// LINT_TAG 8AA8C857E8F2B5A932A3E5486754F528DD77E1932E42E596E18FDD4B8A57AE2C
 'use strict';
 import $log from 'hlog';
 import SupplierManagementController from '../supplierManagement.controller';
-import GridController from '../../grid/grid.controller';
-import { gridGetSelectedRowKeys, gridGetSelectedRowsDataAll , getGridInstance } from '../../grid/grid.controller';
 
 class PurchasingDetailController extends SupplierManagementController{
     constructor(purchasingDetailService, dataService, suppliermanagementdomain, $state, $stateParams, $q, $scope, $timeout) {
@@ -19,8 +18,9 @@ class PurchasingDetailController extends SupplierManagementController{
 
         this.gridViewDataGrid = this.pdService.gridViewDataGrid;
        
-        $scope.$on('UPDATE_LANG',function(event,arg){
-            this.vari = this.dataService.returnLanguage();
+        let self = this;
+        $scope.$on('UPDATE_LANG',function(){
+            self.vari = self.dataService.returnLanguage();
         });          
         
         this.pdService.shipFirst = false;
@@ -55,7 +55,6 @@ class PurchasingDetailController extends SupplierManagementController{
 
     moveToFirstShipment(){
         this.pdService.shipIndex = 0;
-        this.purchaseData.shipmentNumber = this.pdService.currentPOLine.shipments[this.pdService.shipIndex].shipmentNumber;
         this.pdService.shipFirst = false;
         this.pdService.shipPrev = false;
         if (this.pdService.shipLastIdx > 0) {
@@ -66,66 +65,68 @@ class PurchasingDetailController extends SupplierManagementController{
             this.pdService.shipLast = false;
         }
     }
-    movePrevShipment(){
-        if (this.pdService.shipIndex > 0){
-            this.pdService.shipIndex--;
-            this.purchaseData.shipmentNumber = this.pdService.currentPOLine.shipments[this.pdService.shipIndex].shipmentNumber;
-        }
-        if ( this.pdService.shipIndex == 0 ) {
-            this.pdService.shipFirst = false;
-            this.pdService.shipPrev = false;
-        } else {
-            this.pdService.shipFirst = true;
-            this.pdService.shipPrev = true;
-        }
-        if ( this.pdService.shipIndex == this.pdService.shipLastIdx ) {
-            this.pdService.shipNext = false;
-            this.pdService.shipLast = false;
-        } else {
-            this.pdService.shipNext = true;
-            this.pdService.shipLast = true;
-        }
+
+    // movePrevShipment(){
+    //     if (this.pdService.shipIndex > 0){
+    //         this.pdService.shipIndex--;
+    //         //this.purchaseData.shipmentNumber = this.pdService.currentPOLine.shipments[this.pdService.shipIndex].shipmentNumber;
+    //     }
+    //     if ( this.pdService.shipIndex == 0 ) {
+    //         this.pdService.shipFirst = false;
+    //         this.pdService.shipPrev = false;
+    //     } else {
+    //         this.pdService.shipFirst = true;
+    //         this.pdService.shipPrev = true;
+    //     }
+    //     if ( this.pdService.shipIndex == this.pdService.shipLastIdx ) {
+    //         this.pdService.shipNext = false;
+    //         this.pdService.shipLast = false;
+    //     } else {
+    //         this.pdService.shipNext = true;
+    //         this.pdService.shipLast = true;
+    //     }
         
-    }
-    moveNextShipment(){
-        if (this.pdService.shipIndex < this.pdService.shipLastIdx ){
-            this.pdService.shipIndex++;
-            this.purchaseData.shipmentNumber = this.pdService.currentPOLine.shipments[this.pdService.shipIndex].shipmentNumber;
-        }
-        if ( this.pdService.shipIndex == 0 ) {
-            this.pdService.shipFirst = false;
-            this.pdService.shipPrev = false;
-        } else {
-            this.pdService.shipFirst = true;
-            this.pdService.shipPrev = true;
-        }
-        if ( this.pdService.shipIndex == this.pdService.shipLastIdx ) {
-            this.pdService.shipNext = false;
-            this.pdService.shipLast = false;
-        } else {
-            this.pdService.shipNext = true;
-            this.pdService.shipLast = true;
-        }
-    }
-    moveToLastShipment(){
-        this.pdService.shipIndex = this.pdService.shipLastIdx;
-        this.purchaseData.shipmentNumber = this.pdService.currentPOLine.shipments[this.pdService.shipIndex].shipmentNumber;
-        this.pdService.shipNext = false;
-        this.pdService.shipLast = false;
-        if ( this.pdService.shipIndex == 0 ) {
-            this.pdService.shipFirst = false;
-            this.pdService.shipPrev = false;
-        } else {
-            this.pdService.shipFirst = true;
-            this.pdService.shipPrev = true;
-        }
-    }
+    // }
+
+    // moveNextShipment(){
+    //     if (this.pdService.shipIndex < this.pdService.shipLastIdx ){
+    //         this.pdService.shipIndex++;
+    //         //this.purchaseData.shipmentNumber = this.pdService.currentPOLine.shipments[this.pdService.shipIndex].shipmentNumber;
+    //     }
+    //     if ( this.pdService.shipIndex == 0 ) {
+    //         this.pdService.shipFirst = false;
+    //         this.pdService.shipPrev = false;
+    //     } else {
+    //         this.pdService.shipFirst = true;
+    //         this.pdService.shipPrev = true;
+    //     }
+    //     if ( this.pdService.shipIndex == this.pdService.shipLastIdx ) {
+    //         this.pdService.shipNext = false;
+    //         this.pdService.shipLast = false;
+    //     } else {
+    //         this.pdService.shipNext = true;
+    //         this.pdService.shipLast = true;
+    //     }
+    // }
+    
+    // moveToLastShipment(){
+    //     this.pdService.shipIndex = this.pdService.shipLastIdx;
+    //     //this.purchaseData.shipmentNumber = this.pdService.currentPOLine.shipments[this.pdService.shipIndex].shipmentNumber;
+    //     this.pdService.shipNext = false;
+    //     this.pdService.shipLast = false;
+    //     if ( this.pdService.shipIndex == 0 ) {
+    //         this.pdService.shipFirst = false;
+    //         this.pdService.shipPrev = false;
+    //     } else {
+    //         this.pdService.shipFirst = true;
+    //         this.pdService.shipPrev = true;
+    //     }
+    // }
 
     selectPOLine(rowData){
         this.pdService.purchaseData.poNumber = rowData.poNumber; 
         this.pdService.purchaseData.releaseNumber = rowData.releaseNumber;
         this.pdService.purchaseData.poLineNumber = rowData.poLine;
-        this.pdService.purchaseData.shipmentNumber = rowData.shipmentNumber;
         this.pdService.purchaseData.businessUnit = rowData.businessUnit;
 
         this.pdService.getPurchaseLineData(rowData);
@@ -151,17 +152,11 @@ class PurchasingDetailController extends SupplierManagementController{
         this.selectPOLine(this.pdService.sortedFilteredGpoLineList[this.pdService.opLineIndex]); 
     }
 
-
-    deletePO(){
-// TODO Finish
-    }
-
     savePO() {
         var self = this;
         $log.info("savePO");
         // is a save actually needed?
-        var test = self.pdService;
-        if   ( self.pdService.currentPOLine.routeCode !== self.pdService.newRouteCode ||
+        if (self.pdService.currentPOLine.routeCode !== self.pdService.newRouteCode ||
                self.pdService.TFtoBoolean(self.pdService.currentPOLine.inspRequired) !== self.pdService.newInspRequired ||
                self.pdService.currentPOLine.poLineNotes !== self.pdService.origPoLineNotes ||
                self.pdService.currentPOLine.planningStatus !== self.pdService.newPlanningStatus ||
@@ -190,7 +185,7 @@ class PurchasingDetailController extends SupplierManagementController{
             if (!(self.pdService.newInspRequired == null)) {
                 if (self.pdService.newInspRequired){
                     inspectionRequiredString = "T"
-                } else  {
+                } else {
                     inspectionRequiredString = "F"
                 }
             }
@@ -222,6 +217,155 @@ class PurchasingDetailController extends SupplierManagementController{
         }
         $log.info("canSave: " + this.pdService.canSave);
     }
+
+    inspReqClick() {
+        if (this.pdService.riSetupData.poInspRequiredValidate == 'M') {
+            this.warningMessage = this.vari[0].CONFIRM_INSP_REQUIRED;
+            angular.element("#warnPoInspRequired").modal("show");
+        }
+    }
+
+    clickWarningYes () {
+        this.newInspRequired = true;
+        angular.element("#warnPoInspRequired").modal("hide");
+    }
+
+    clickWarningNo () {
+        //this.newInspRequired = false;
+        angular.element("#warnPoInspRequired").modal("hide");
+    }
+    
+    deletePO(action) {
+        let params = {
+            poNumber: this.pdService.currentPOLine.poNumber,
+            releaseNumber: this.pdService.currentPOLine.releaseNumber,
+            poLine: this.pdService.currentPOLine.poLineNumber,
+            businessUnit: this.pdService.currentPOLine.businessUnit
+        }
+        this.dataService.deletePO(params).then(data => {
+            if (data.message) {
+                this.warningMessage = data.message;
+                this.$state.go('error', { data: this.warningMessage });     
+            }
+            else {
+                //TODO Reload data!
+                //this.pdService.currentPOLine.rstatus = 'A';
+            }            
+        });
+    }
+    
+    viewReactivateButton() {
+        let canReactivate = false;
+        if ( (this.pdService.userCanEdit) 
+            && (this.pdService.currentPOLine.currentPOLine)
+            && (this.domain.pdService.currentPOLine.businessUnit == this.userData.businessUnit)
+            && (this.domain.pdService.currentPOLine.rstatus == 'I')
+           ) {
+            canReactivate = true;
+        }
+        return canReactivate;
+    }
+    
+    reactivatePO(action) {
+        let params = {
+            poNumber: this.pdService.currentPOLine.poNumber,
+            releaseNumber: this.pdService.currentPOLine.releaseNumber,
+            poLine: this.pdService.currentPOLine.poLineNumber,
+            businessUnit: this.pdService.currentPOLine.businessUnit
+        }
+        this.dataService.reactivatePO(params).then(data => {
+            if (data.message) {
+                this.warningMessage = data.message;
+                this.$state.go('error', { data: this.warningMessage });     
+            }
+            else {
+                //TODO Reload data!
+                //this.pdService.currentPOLine.rstatus = 'A';
+            }            
+        });
+    }
+
+    downloadReport () {
+        $log.info( "downloadReport" );
+    }
+
+    //Inspection plan is a report
+    getInspectionPlan() {
+        if (this.pdService.currentPOLine.inspRequired == 'F') {
+            this.warningMessage = this.vari[0].NO_PO_PREVIEW_CRITERIA;
+            angular.element("#warnPoInspRequiredPreviewCrit").modal("show");
+        }
+        else {
+            let params = {
+                businessUnit: this.pdService.currentPOLine.businessUnit,
+                partNumber: this.pdService.currentPOLine.partNumber,
+                partRevision: this.pdService.currentPOLine.partRevision,
+                poNumber: this.pdService.currentPOLine.poNumber,
+                poLine: this.pdService.currentPOLine.poLine,
+                supplier: this.pdService.currentPOLine.supplier,
+                siteCode: this.pdService.currentPOLine.siteCode,
+                commodity: this.pdService.currentPOLine.commodityCode,
+                partGroup: this.pdService.currentPOLine.partGroup
+            }
+            this.dataService.getInspectionPlans(params).then(data => {
+                if (data.message) {
+                    this.warningMessage = data.message;
+                    this.$state.go('error', { data: this.warningMessage });     
+                }
+                else {
+                    //TODO: show inspection plan report using InspectionPlanDTO from InspectionPlanResponseDTO!
+                    //  critCode;
+                    //  critDesc;
+                    //  critType;
+                    //  critRev;
+                    //  skillLevel;
+                    //  planCode;  //method
+                    //  aql;
+                    //  sampleSize;
+                    //  measurementReq;
+                    //  manufacturer;
+                    //  instMtsn;
+                    //  receiverNum;
+                    //plus these below from 
+                    //  this.pdService.currentPOLine.partNumber
+                    //  this.pdService.currentPOLine.partRevision
+                    //  this.pdService.currentPOLine.poNumber
+                    //  his.pdService.currentPOLine.poLineNumber
+                    //  this.pdService.currentPOLine.commodityCode
+                    //  this.pdService.currentPOLine.supplier
+                    //  this.pdService.currentPOLine.siteCode
+                    //  this.pdService.currentPOLine.poLineNotes
+                    //  this.pdService.currentPOLine's attachment filename
+                }            
+            });
+
+            $log.info( "downloadReport" );
+        }
+    }
+
+    clickInspPlanWarningYes () {
+        angular.element("#warnPoInspRequiredPreviewCrit").modal("hide");
+    }
+
+    displayAuditTrail() {
+        let params = {
+            businessUnit: this.pdService.currentPOLine.businessUnit,
+            poNumber: this.pdService.currentPOLine.poNumber,
+            releaseNumber: this.pdService.currentPOLine.releaseNumber,
+            poLine: this.pdService.currentPOLine.poLine
+        }
+        this.dataService.getPoAuditTrail(params).then(data => {
+            if (data.message) {
+                this.warningMessage = data.message;
+                this.$state.go('error', { data: this.warningMessage });     
+            }
+            else {
+                //Display a modal form from result data
+            }
+        });
+    }
+
 }
+
 
 export default PurchasingDetailController;

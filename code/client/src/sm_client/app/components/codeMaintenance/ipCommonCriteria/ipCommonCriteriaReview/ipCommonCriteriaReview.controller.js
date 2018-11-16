@@ -1,4 +1,4 @@
-// LINT_TAG 898954347249A9AE020C8F0D7BC86D2F10262645A1C308F513FAF98AE9A63402
+// LINT_TAG ADC42C52511B27B081531FA3A90DF4EC9D2850CB372AF713EAD04AFC184BB337
 'use strict';
 import $log from 'hlog';
 import IpCommonCriteriaController from '../ipCommonCriteria.controller';
@@ -66,8 +66,8 @@ class IpCommonCriteriaReviewController extends IpCommonCriteriaController {
         this.dataLoading = true;
         this.critRecord = this.ipcommoncriteriadomain.modifiedCritRecord ? angular.copy( this.ipcommoncriteriadomain.modifiedCritRecord ) : angular.copy( this.ipcommoncriteriadomain.selectedListRow );
         if ( this.critRecord ) {
-            // this.dateApproved = this.frmtDateToDate(this.critRecord.dateApproved);
-            // this.dateCompleted = this.frmtDateToDate(this.critRecord.dateCompleted);
+            this.dateApproved = this.dateToFrmtDateDetailed(this.critRecord.dateApproved);
+            this.dateCompleted = this.dateToFrmtDateDetailed(this.critRecord.dateCompleted);
             if ( this.critRecord.isReviewTextRevised == 'F' ) {
                 this.loadReviewCommentMemoText();
             } else {
@@ -82,13 +82,13 @@ class IpCommonCriteriaReviewController extends IpCommonCriteriaController {
 
     manageScreenAccess () {
         this.isScreenReadOnly = false;
-        this.ipcommoncriteriadomain.createNewDisable = true;
+        this.ipcommoncriteriadomain.createNewDisable = false;
         this.ipcommoncriteriadomain.saveDataDisable = this.ipcommoncriteriadomain.modifiedCritRecord ? false : true;
-        if ( this.userData.menuAccessMap.IPfrmIpCriteria121.accessType == "V" || this.ipcommoncriteriadomain.ipSetup.reqCritApproval == "F" || ( this.critRecord && this.critRecord.businessUnit != this.userData.businessUnit ) ) {
+        if ( this.ipcommoncriteriadomain.accessType != "E" || this.ipcommoncriteriadomain.ipSetup.reqCritApproval == "F" || ( this.critRecord && this.critRecord.businessUnit != this.userData.businessUnit ) ) {
             this.isScreenReadOnly = true;
             $( '#reviewApprovalComments' ).attr( 'contenteditable', !this.isScreenReadOnly );
             this.ipcommoncriteriadomain.deleteDisable = true;
-            if ( this.userData.menuAccessMap.IPfrmIpCriteria121.accessType == "V" ) {
+            if ( this.ipcommoncriteriadomain.accessType != "E" ) {
                 this.ipcommoncriteriadomain.createNewDisable = true;
             }
         }
@@ -97,6 +97,7 @@ class IpCommonCriteriaReviewController extends IpCommonCriteriaController {
     dataChanged () {
         if ( !this.dataLoading && !this.isScreenReadOnly ) {
             this.isDataModified = true;
+            this.ipcommoncriteriadomain.createNewDisable = true;
             this.dataChangedParentClass();
         }
     }

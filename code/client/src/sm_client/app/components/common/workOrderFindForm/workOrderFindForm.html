@@ -85,7 +85,7 @@
                             </div>
                             <div class="col-sm-4">
                                 <label>{{vm.vari[0].ROUTE_RELEASED}}</label>
-                                <div dx-check-box='{value: undefined}' ng-model="vm.findForm.routeReleased"></div>
+                                <div id="routeReleased" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.findForm.routeReleased"></div>
                             </div>
                             <div class="col-sm-4">
                                 <label>{{vm.vari[0].WORK_ORDER_STATUS}}</label>
@@ -95,7 +95,12 @@
                         <div class="row margin-btn-rows">
                             <div class="col-sm-4">
                                 <label>{{vm.vari[0].PLANNER}}</label>
-                                <input type="text" class="form-control" ng-model="vm.findForm.planner" />
+                                <div class="input-group add-on" style="width: 100%;">
+                                    <input type="text" class="form-control" ng-model="vm.findForm.planner" />
+                                    <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 35px);" ng-click="vm.drilldownFormPlanner()">
+                                        <i class="glyphicon glyphicon-info-sign" />
+                                    </span>
+                                </div>
                             </div>
                             <div class="col-sm-4">
                                 <label>{{vm.vari[0].SUBJOB_NUMBER}}</label>

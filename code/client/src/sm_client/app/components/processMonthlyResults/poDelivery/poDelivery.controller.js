@@ -1,3 +1,4 @@
+// LINT_TAG 5E1EDE0F3CB0CEE679CE7090C6D9A82B1548A27B6C209101D786338F4752E93A
 'use strict';
 import $log from 'hlog';
 import ProcessMonthlyResultsController from '../processMonthlyResults.controller';
@@ -6,22 +7,20 @@ import AdminUIDrawerController from '../../common/adminUiDrawer/adminUiDrawer.co
 import { gridGetSelectedRowKeys, getGridInstance, getToolBarConfig, initGridStateStoring } from '../../grid/grid.controller';
 class PODeliveryController extends ProcessMonthlyResultsController {
     constructor(poDeliveryService, dataService, $state, processmonthlyresultsdomain, $stateParams, $q, $scope, $timeout) {
-        super('processMonthlyResults', dataService, processmonthlyresultsdomain, poDeliveryService, $state, $stateParams, $q, $scope, $timeout);
+        super('PODelivery', dataService, processmonthlyresultsdomain, poDeliveryService, $state, $stateParams, $q, $scope, $timeout);
         
         this.vari = this.dataService.returnLanguage();  
-        $scope.$on('UPDATE_LANG',function(event,arg){
-            this.vari = this.dataService.returnLanguage();
-        });  
+          
 
         this.poDeliveryService = poDeliveryService;
         this.domain = processmonthlyresultsdomain;
         this.gridContainer = 'gridContainer';
         this.poDeliveryGenericName = this.enums.SUPPLIER_PMR_PODELIVERY_GENERIC_NAME;
         this.gridInstance = null;
+        let self = this;
         if (this.vari) {
             this.gridConfig = this.listGridConfig(this.vari);
         } else {
-            let self = this;
             $scope.$on('LANGUAGE_READY', function (event, arg) {
                 self.vari = self.dataService.returnLanguage();
                 self.gridConfig = self.listGridConfig(self.vari);
@@ -30,14 +29,17 @@ class PODeliveryController extends ProcessMonthlyResultsController {
         if (this.vari) {
             this.gridConfigEarlyLate = this.listGridConfigEarlyLate(this.vari);
         } else {
-            let self = this;
             $scope.$on('LANGUAGE_READY', function (event, arg) {
                 self.vari = self.dataService.returnLanguage();
                 self.gridConfigEarlyLate = self.listGridConfigEarlyLate(self.vari);
             });
         }
+        $scope.$on('UPDATE_LANG',function(event,arg){
+            self.vari = self.dataService.returnLanguage();
+            self.gridConfig = self.listGridConfig(self.vari);
+            self.gridConfigEarlyLate = self.listGridConfigEarlyLate(self.vari);
+        });
         this.userData = this.dataService.getUser().getUserData();
-        var self = this;
         this.activate(self);
         
         this.gridCanEdit = false;

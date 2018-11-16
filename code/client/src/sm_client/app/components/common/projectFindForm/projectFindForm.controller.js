@@ -1,3 +1,4 @@
+// LINT_TAG 56BC9245C8ACF5D505485884E57FFEE789B1D945B4F101EC7A157120F7D80F76
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -5,6 +6,7 @@ import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '.
 
 var parentScope = {};
 var lookupParams = {};
+var multiSelect = false;
 
 class ProjectFindFormController{
 	constructor($stateParams, $state, $q, $scope, dataService){
@@ -68,9 +70,14 @@ class ProjectFindFormController{
         }
         gridConfig['height'] = 320
         let superOnContentReady = gridConfig['onContentReady'];
-        gridConfig['onContentReady'] = (e) => {   
+        gridConfig['onContentReady'] = (e) => {
             $log.info('onContentReady');
-            superOnContentReady(e); 
+            superOnContentReady(e);
+            if ( multiSelect ) {
+                getGridInstance( this.projectListGridContainer ).option( 'selection.mode', 'multiple' );
+            } else {
+                getGridInstance( this.projectListGridContainer ).option( 'selection.mode', 'single' );
+            }
             var dataGrid = getGridInstance(this.projectListGridContainer);
             var keys = dataGrid.getSelectedRowKeys();
             if (keys.length == 0) {
@@ -147,15 +154,29 @@ class ProjectFindFormController{
 
 }
 
-export function openProjectFindForm(pageScope, params){
+export function openProjectFindForm(pageScope, params, selectionModeMultiple, skipOpenTab){
     angular.element('#fprojQuery').trigger('click');
     parentScope = pageScope;
-    openTab(event, 'findProjectQuery');
+
+    if ( selectionModeMultiple ) {
+        if ( selectionModeMultiple == true ) {
+            multiSelect = true;
+        } else {
+            multiSelect = false;
+        }
+    } else {
+        multiSelect = false;
+    }
+
+    if(!skipOpenTab) {
+        openTab(event, 'findProjectQuery');
+    }
     if (params) {
         lookupParams = params;
     } else {
         lookupParams ={};
     }
+
 }
 
 export default ProjectFindFormController;

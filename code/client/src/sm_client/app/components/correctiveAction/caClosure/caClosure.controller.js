@@ -1,4 +1,4 @@
-// LINT_TAG D1DA84FC3086140A7FC5339EEA01AFDE8DB7218858B17B7CFEEAEA6BE9995432
+// LINT_TAG C2A03D9C3C512E777D5533CD82215AA9BCC61D843E1C2A7DB8566645451283B1
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -6,7 +6,7 @@ import CorrectiveActionController from '../correctiveAction.controller';
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
 
 class CaClosureController extends CorrectiveActionController {
-    constructor ( caClosureService, dataService, $state, correctiveactiondomain, $stateParams, $q, $scope, $location, $timeout ) {
+    constructor ( caClosureService, dataService, $state, correctiveactiondomain, $stateParams, $q, $scope, $location, $timeout, caTypeDomain ) {
         super( 'caClosure', dataService, correctiveactiondomain, caClosureService, $state, $stateParams, $q, $scope, $timeout, $location );
 
         this.stateName = $state.current.name;
@@ -25,7 +25,19 @@ class CaClosureController extends CorrectiveActionController {
 
         this.defaultContacts = [];
 
-        if ( this.userData.restrictSupplier ) {
+        if (this.$state.current.name.includes('catypeuiconfig')) {
+            this.isFromCaUIConfig = true;
+            this.domain.clear();
+            this.caTypeDomain = caTypeDomain;
+            this.domain.setCaType(this.caTypeDomain.currentSelectedRecord);
+            this.caType = this.domain.getCaType();
+            
+            $scope.$on('CA_TYPE_RECORD_CHANGED', () => {
+                this.$state.go( this.stateName, {}, { "reload": this.stateName } );
+            });
+        }
+
+         if ( this.userData.restrictSupplier ) {
             this.getDefaultContacts();
         }
         this.parentScope = $scope.$parent.$parent.vm;
@@ -127,7 +139,12 @@ class CaClosureController extends CorrectiveActionController {
                 "isReadOnly":     true,
                 "dataSourceName": "caLineItem",
                 "bindValue":      "caLetter",
-                "width":          "col-xs-6 col-sm-3 col-md-2"
+                "width":          "col-xs-6 col-sm-3 col-md-2",
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false
             },
             {
                 "id":             "letterHighest",
@@ -138,7 +155,12 @@ class CaClosureController extends CorrectiveActionController {
                 "dataSourceName": "scope",
                 "bindValue":      "letterHighest",
                 "width":          "col-xs-6 col-sm-3 col-md-2",
-                "cssClass":       "uppercase"
+                "cssClass":       "uppercase",
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false
             },
             {
                 "id":                      "revisedBy",
@@ -150,7 +172,12 @@ class CaClosureController extends CorrectiveActionController {
                 "bindValue":               "revisedBy",
                 "width":                   "col-xs-6 col-sm-3 col-md-2",
                 "isDrilldown":             true,
-                "drilldownClickEventName": "drilldownRevisedBy"
+                "drilldownClickEventName": "drilldownRevisedBy",
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false
             },
             {
                 "id":             "revisedDate",
@@ -161,6 +188,11 @@ class CaClosureController extends CorrectiveActionController {
                 "dataSourceName": "caLineItem",
                 "bindValue":      "revisedDate",
                 "width":          "col-xs-6 col-sm-3 col-md-2",
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false
             },
             {
                 "id":                      "closureComment",
@@ -174,7 +206,12 @@ class CaClosureController extends CorrectiveActionController {
                 "bindValue":               "closureComment",
                 "width":                   "col-md-12", //default is 'col-xs-12 col-sm-6 col-md-4'
                 "ngChangeEventName":       "updateClosureComment",
-                "zoomMemoEventName":       "openZoomMemoForm"
+                "zoomMemoEventName":       "openZoomMemoForm",
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false
             }
         ];
         this.teamRecognitionView = [
@@ -187,6 +224,11 @@ class CaClosureController extends CorrectiveActionController {
                 "dataSourceName":    "caLineItem",
                 "bindValue":         "teamRecognized",
                 "ngChangeEventName": "setResetTeamRecognition",
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false
             },
             {
                 "id":             "dateTeamRecognized",
@@ -195,7 +237,12 @@ class CaClosureController extends CorrectiveActionController {
                 "isVisible":      true,
                 "isReadOnly":     true,
                 "dataSourceName": "caLineItem",
-                "bindValue":      "dateTeamRecognized"
+                "bindValue":      "dateTeamRecognized",
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false
             },
             {
                 "id":                      "teamRecognizedBy",
@@ -206,7 +253,12 @@ class CaClosureController extends CorrectiveActionController {
                 "dataSourceName":          "caLineItem",
                 "bindValue":               "teamRecognizedBy",
                 "isDrilldown":             true,
-                "drilldownClickEventName": "drilldownTeamRecognizedBy"
+                "drilldownClickEventName": "drilldownTeamRecognizedBy",
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false
             }
         ];
     }
@@ -298,7 +350,7 @@ class CaClosureController extends CorrectiveActionController {
                         } else {
                             this.warningMessage = this.vari[0][message];
                         }
-                        angular.element( '#warningMess' ).modal( 'show' );
+                        angular.element( '#warningMessCaClo' ).modal( 'show' );
                     } else {
                         this.caData.caClosure = data.calineClsList;
                     }
@@ -474,7 +526,7 @@ class CaClosureController extends CorrectiveActionController {
             }
         }
         if ( this.warningMessage ) {
-            angular.element( '#warningMess' ).modal( 'show' );
+            angular.element( '#warningMessCaClo' ).modal( 'show' );
             return false;
         }
         return true;
@@ -501,7 +553,7 @@ class CaClosureController extends CorrectiveActionController {
                 } else {
                     this.warningMessage = this.vari[0][message];
                 }
-                angular.element( '#warningMess' ).modal( 'show' );
+                angular.element( '#warningMessCaClo' ).modal( 'show' );
             } else {
                 this.caData.caResults = data.caRecord;
                 this.caRecord = data.caRecord;
@@ -511,82 +563,113 @@ class CaClosureController extends CorrectiveActionController {
     }
 
     /** Load Ui layout from database. If there is not configuration exist in database it will load default config. */
-    loadUILayout () {
-        let params = {
-            "loginId":      this.userData.loginId,
-            "screenName":   this.name,
-            "typeCode":     this.caType ? this.caType.type : null,
-            "typeRev":      this.caType ? this.caType.typeRev : null,
-            "businessUnit": this.userData.businessUnit
-        };
-        super.loadUILayout( params ).then( result =>{
-            if ( result && angular.isString( result.layoutObject ) ) {
-                this.defaultUiFields();
-                let uiLayoutObj = angular.fromJson( result.layoutObject );
-                if ( uiLayoutObj ) {
-                    $log.info( "Loading custom layout from server" );
-                    let allSavedElements = super.createAndLoadLookUpMap( [ uiLayoutObj.generalView, uiLayoutObj.teamRecognitionView, uiLayoutObj.adminDrawerView ] );
-                    let allDefaultElements = super.createAndLoadLookUpMap( [ this.generalView, this.teamRecognitionView, this.adminDrawerView ] );
-                    if ( uiLayoutObj.generalView ) {
-                        this.generalView = this.mergeUiLayout( uiLayoutObj.generalView, this.generalView, allSavedElements, allDefaultElements );
+    loadUILayout() {
+        this.defaultUiFields();
+        let loadCustomElementPromise = this.loadCustomElements();
+        Promise.all([loadCustomElementPromise]).then(() => {
+            let params = {
+                "loginId": this.userData.loginId,
+                "screenName": this.name,
+                "typeCode": this.caType ? this.caType.type : null,
+                "typeRev": this.caType ? this.caType.typeRev : null,
+                "businessUnit": this.userData.businessUnit
+            };
+            super.loadUILayout(params).then(result => {
+                if (result && angular.isString(result.layoutObject)) {
+                    let uiLayoutObj = angular.fromJson(result.layoutObject);
+                    if (uiLayoutObj) {
+                        $log.info("Loading custom layout from server");
+                        let allSavedElements = super.createAndLoadLookUpMap([uiLayoutObj.generalView, uiLayoutObj.teamRecognitionView, uiLayoutObj.adminDrawerView]);
+                        let allDefaultElements = super.createAndLoadLookUpMap([this.generalView, this.teamRecognitionView, this.adminDrawerView]);
+                        if (uiLayoutObj.generalView) {
+                            this.generalView = this.mergeUiLayout(uiLayoutObj.generalView, this.generalView, allSavedElements, allDefaultElements);
+                        }
+                        if (uiLayoutObj.teamRecognitionView) {
+                            this.teamRecognitionView = this.mergeUiLayout(uiLayoutObj.teamRecognitionView, this.teamRecognitionView, allSavedElements, allDefaultElements);
+                        }
+                        if (uiLayoutObj.adminDrawerView) {
+                            this.adminDrawerView = this.mergeUiLayout(uiLayoutObj.adminDrawerView, this.adminDrawerView, allSavedElements, allDefaultElements);
+                        }
                     }
-                    if ( uiLayoutObj.teamRecognitionView ) {
-                        this.teamRecognitionView = this.mergeUiLayout( uiLayoutObj.teamRecognitionView, this.teamRecognitionView, allSavedElements, allDefaultElements );
-                    }
-                    if ( uiLayoutObj.adminDrawerView ) {
-                        this.adminDrawerView = this.mergeUiLayout( uiLayoutObj.adminDrawerView, this.adminDrawerView, allSavedElements, allDefaultElements );
+                } else {
+                    this.defaultUiFields();
+                    $log.info("using default UI Layout for screen:" + params.screenName + " type:" + this.caType.type);
+                    if (result && result.message) {
+                        $log.warn("Error from server on uiLoad: ", result.message);
                     }
                 }
-            } else {
-                this.defaultUiFields();
-                $log.info( "using default UI Layout for screen:" + params.screenName + " type:" + this.caType.type );
-                if ( result && result.message ) {
-                    $log.warn( "Error from server on uiLoad: ", result.message );
+                this.assingViewDataSources(this.generalView, this.teamRecognitionView, this.adminDrawerView);
+                let combinedArrayOfAllSection = [this.generalView, this.teamRecognitionView, this.adminDrawerView];
+                this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
+                if (this.isFromCaUIConfig) {
+                    // this.setScreenViewOnly();
+                    this.setIsStatusViewOnly(true);
+                    this.uiConfigSetup(); //Only for CaType maintenance
+                } else if (this.caRecord) {
+                    if (((this.caRecord.caStatus && this.caRecord.caStatus !== 'WCL') || !this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, this.caRecord.caWhoResp, this.enums.MODULE_NAME.CA)) || this.caData.recordAlreadyLocked) {
+                        this.setScreenViewOnly();
+                    }
                 }
-            }
-            this.assingViewDataSources( this.generalView, this.teamRecognitionView, this.adminDrawerView );
-            let combinedArrayOfAllSection = [ this.generalView, this.teamRecognitionView, this.adminDrawerView ];
-            this.lookUpUIElementById = super.createAndLoadLookUpMap( combinedArrayOfAllSection );
-            if ( this.domain.getIsStateFromCaUIConfig() == true ) {
-                // this.setScreenViewOnly();
-                this.isCaViewOnly = true;
-                this.isFromCaUIConfig = true;
-            } else if ( this.caRecord ) {
-                if ( ( ( this.caRecord.caStatus && this.caRecord.caStatus !== 'WCL' ) || !this.isSameLoginIdOrValidApprGrpMember( this.userData.loginId, this.caRecord.caWhoResp, this.enums.MODULE_NAME.CA ) ) || this.caData.recordAlreadyLocked ) {
-                    this.setScreenViewOnly();
-                }
-            }
-            this.showHideFieldsBasedOnCaType();
-            this.drawAsterisks();
-            this.updateViews();
-            this.applyMenuItemAccess();
-        } );
+                this.showHideFieldsBasedOnCaType();
+                this.drawAsterisks();
+                this.updateViews();
+                this.applyMenuItemAccess();
+            });
+        });
+    }
+
+        /**Prepare for Nc Type setup. This function will be called only if user is coming from NC Type setup */
+    uiConfigSetup() {
+        this.activateTypeCodeSetup();
+        this.assignTypeCodeChangeEvent();
+    }
+
+    /**When user click on validation icons for NcType setup, it doesn't update the actual value in NcType object. So we have to manualy update the NcType in domain object */
+    updateCaType(scope) {
+        let self = scope;
+    }
+
+    /**Set typeCodeSetup to true for each element so that user can value validationType icons such as lock, validate, lookup... */
+    activateTypeCodeSetup() {
+        // let combinedArrayOfAllSection = [this.criticalView, this.quantityView, this.standardView, this.partView, this.NCDrawerView];
+        // super.activateTypeCodeSetup(combinedArrayOfAllSection);
+    }
+
+    /**Assign typeCodeChange event so the when user click on validation icons, we can update the ncType in domain. Somehow two way binding doesn't work*/
+    assignTypeCodeChangeEvent() {
+        // let combinedArrayOfAllSection = [this.criticalView, this.quantityView, this.standardView, this.partView, this.NCDrawerView];
+        // super.assignTypeCodeChangeEvent(combinedArrayOfAllSection, this.updateCaType);
     }
 
     /** Save UI layout configuration into the database */
     saveConfiguration () {
-        let generalView = this.getViewWithoutDataSources( this.generalView );
-        let teamRecognitionView = this.getViewWithoutDataSources( this.teamRecognitionView );
-        let adminDrawerView = this.getViewWithoutDataSources( this.adminDrawerView );
+        this.saveCaType().then(success => {
+            if (success) {
+                this.updateRecordsToElementsRelation();
+                let generalView = this.getViewWithoutDataSources(this.generalView);
+                let teamRecognitionView = this.getViewWithoutDataSources(this.teamRecognitionView);
+                let adminDrawerView = this.getViewWithoutDataSources(this.adminDrawerView);
 
-        let uiLayout = { "generalView": generalView, "teamRecognitionView": teamRecognitionView, "adminDrawerView": adminDrawerView };
-        let uiLayoutString = angular.toJson( uiLayout ); //Angular toJson strips out any $$ properties.
+                let uiLayout = { "generalView": generalView, "teamRecognitionView": teamRecognitionView, "adminDrawerView": adminDrawerView };
+                let uiLayoutString = angular.toJson(uiLayout); //Angular toJson strips out any $$ properties.
 
-        let params = {
-            "loginId":      this.userData.loginId,
-            "screenName":   this.name,
-            "typeCode":     this.caType.type,
-            "typeRev":      this.caType.typeRev,
-            "businessUnit": this.userData.businessUnit,
-            "layoutObject": uiLayoutString
-        };
-        $log.info( "UI Layout save obj:", params );
-        super.saveUILayout( params ).then( result =>{
-            if ( result.message ) {
-                this.warningMessage = "Error saving UI Layout. The layout was not saved. Error is: " + result.message;
-                angular.element( '#warningMess' ).modal( 'show' );
+                let params = {
+                    "loginId": this.userData.loginId,
+                    "screenName": this.name,
+                    "typeCode": this.caType.type,
+                    "typeRev": this.caType.typeRev,
+                    "businessUnit": this.userData.businessUnit,
+                    "layoutObject": uiLayoutString
+                };
+                $log.info("UI Layout save obj:", params);
+                super.saveUILayout(params).then(result => {
+                    if (result.message) {
+                        this.warningMessage = "Error saving UI Layout. The layout was not saved. Error is: " + result.message;
+                        angular.element('#warningMessCaClo').modal('show');
+                    }
+                });
             }
-        } );
+        });
     }
 
     getDefaultContacts () {
@@ -599,7 +682,7 @@ class CaClosureController extends CorrectiveActionController {
             this.dataService.getSupplierDefaultContacts( params ).then( data =>{
                 if ( data.data.message ) {
                     this.warningMessage = this.vari[0].VIEW_PERSON_APPR_GRP;
-                    angular.element( '#warningMess' ).modal( 'show' );
+                    angular.element( '#warningMessCaClo' ).modal( 'show' );
                 } else {
                     if ( data.data.contactList.length > 0 ) {
                         this.defaultContacts[0] = data.data.contactList[0];
@@ -617,14 +700,14 @@ class CaClosureController extends CorrectiveActionController {
     //     if ( !this.isNullOrEmpty( this.caRecord.casn ) && this.caRecord.casn != 0 ) {
     //         if ( this.userData.restrictSupplier && this.defaultContacts.length == 0 ) {
     //             this.warningMessage = this.vari[0].NO_CONTACT_FOR_REASSIGN;
-    //             angular.element( '#warningMess' ).modal( 'show' );
+    //             angular.element( '#warningMessCaClo' ).modal( 'show' );
     //         } else {
     //             angular.element( '#reassignModel' ).modal( 'show' );
     //             openReassignModal( this.caType, this, "CA" );
     //         }
     //     } else {
     //         this.warningMessage = this.vari[0].SAVE_CA_FIRST;
-    //         angular.element( '#warningMess' ).modal( 'show' );
+    //         angular.element( '#warningMessCaClo' ).modal( 'show' );
     //     }
     // }
 
@@ -641,16 +724,16 @@ class CaClosureController extends CorrectiveActionController {
     //         this.dataService.reassignCa( params ).then( data =>{
     //             if ( data.data.message ) {
     //                 this.warningMessage = data.data.message;
-    //                 angular.element( '#warningMess' ).modal( 'show' );
+    //                 angular.element( '#warningMessCaClo' ).modal( 'show' );
     //             } else {
     //                 this.updateCaRecordFieldAfterReassign( data.data.caRecord );
     //                 this.warningMessage = this.vari[0].CA_REASSIGNED_TO + " " + data.data.caRecord.caWhoResp;
-    //                 angular.element( '#warningMess' ).modal( 'show' );
+    //                 angular.element( '#warningMessCaClo' ).modal( 'show' );
     //             }
     //         } );
     //     } else {
     //         this.warningMessage = this.vari[0].SAVE_CA_FIRST;
-    //         angular.element( '#warningMess' ).modal( 'show' );
+    //         angular.element( '#warningMessCaClo' ).modal( 'show' );
     //     }
     // }
 
@@ -703,6 +786,11 @@ class CaClosureController extends CorrectiveActionController {
         this.zoomElement = element;
         angular.element( "#zoomMemo" ).modal( "show" );
         openZoomMemoForm( this );
+    }
+
+    displayErrorMessage ( message ) {
+        this.warningMessage = message;
+        angular.element( '#warningMessCaClo' ).modal( 'show' );
     }
 }
 

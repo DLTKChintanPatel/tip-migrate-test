@@ -1,3 +1,4 @@
+// LINT_TAG BCC430335134A3595BAAB8E90796786EFC2F0A01B44C047C1D11CD3EC20F5D2D
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -51,6 +52,9 @@ class SFEClockController extends ComponentController {
                     self.failOnWarn = true;
                     angular.element('#sfeClockWarning').modal('show');
                 } else {
+                    if(data.data.clockedOnOperationStatusChanged && data.data.clockedOnOperationStatus && ( data.data.clockedOnOperation == this.sfeDomain.currentOperationInfo.woOperationStepRecord.operationCode )) {
+                        this.sfeDomain.currentOperationInfo.woOperationStepRecord.operationStatus = data.data.clockedOnOperationStatus;
+                    }
                     // resolve
                     let val = {
                         "userId": this.userId,
@@ -423,6 +427,16 @@ class SFEClockController extends ComponentController {
 
     setUserId(id) {
         this.userId = id;
+    }
+
+    openNcNumberFindForm() {
+        angular.element('#nonconformanceQuery').modal('show');
+        openNonconformanceFindForm(this);
+    }
+
+    nonconformanceFindFormGridClickOK(rowData){
+        angular.element('#nonconformanceQuery').modal('hide');
+        this.ncNumber = rowData.ncnumber;
     }
 
     clockOn() {

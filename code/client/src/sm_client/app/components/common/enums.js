@@ -1,4 +1,4 @@
-// LINT_TAG FC423F2CB3E5F3D5F4FF2705B0382419337D284080B31F8A2D525909FD3F47F3
+// LINT_TAG 49311D54A8B993738A7A60563A50179179FCDA2432BA32E5FC6754DEA4EF30F6
 'use strict';
 
 class Enums {
@@ -9,7 +9,7 @@ class Enums {
         this.MODULE_NAME.NC = 'NC';
         this.MODULE_NAME.CA = 'CA';
         this.MODULE_NAME.DM = 'DM';
-        this.MODULE_NAME.SFE = 'SFS'; //Need to rename from 'SFS' to something else when we have have name for Web SFE
+        this.MODULE_NAME.SFE = 'SFE';
 
         /**auditProcess*/
         this.AUDIT_RESULT_GRID_CONTAINER = 'gridContainer';
@@ -61,6 +61,7 @@ class Enums {
         this.SUPPLIER_PURCHASE_GRID_GENERIC_NAME = 'suppurchasegrid';
         this.SUPPLIER_PURCHASE_CLAUSE_GENERIC_NAME = 'suppurchaseclause';
         this.SUPPLIER_PURCHASE_RECEIPT_GENERIC_NAME = 'suppurchasereceipts';
+        this.SUPPLIER_PURCHASE_SHIPMENTS_GENERIC_NAME = 'suppurchaseshipments';
 
         this.SUPPLIER_VIEWMONTH_LIST_GENERIC_NAME = 'supviewmonthlist';
         this.SUPPLIER_VIEWMONTH_BYSUPPLIER_GENERIC_NAME = 'supviewmonthbysupplier';
@@ -204,6 +205,12 @@ class Enums {
             "PLANNER":    3
         };
 
+        //MasterData > Data Segment
+        this.DATA_SEGMENT_LIST_GRID_CONTAINER = "dataSegmentListGridContainer";
+        this.DATA_SEGMENT_LIST_GENERIC_NAME = "dataSegmentList";
+        this.DATA_SEGMENT_HISTORY_GRID_CONTAINER = "dataSegmentAuditTrailGridContainer";
+        this.DATA_SEGMENT_HISTORY_GENERIC_NAME = "dataSegmentAuditTrail";
+
         //Operation to Common Relation
         this.OPERATION_TO_COMMON_LIST_GRID_CONTAINER = "operationToCommonListGridContainer";
         this.OPERATION_TO_COMMON_LIST_GENERIC_NAME = "operationToCommonList";
@@ -239,10 +246,10 @@ class Enums {
         this.SPECIFIC_CRITERIA_HISTORY_LIST_GENERIC_NAME = "specificCriteriaHistoryList";
         this.SPEC_CRIT_WIZ_LIST_GRID_CONTAINER = "specCritWizListGridContainer" ;
         this.SPEC_CRIT_WIZ_LIST_GENERIC_NAME = "specCritWizListGenericName";
-        this.NEW_SPEC_CRIT_WIZ_LIST_GRID_CONTAINER  = "newSpecCritGridContainer"
-        this.NEW_SPEC_CRIT_WIZ_LIST_GENERIC_NAME  = "newSpecCritGenericName"
-        this.PREV_SPEC_CRIT_WIZ_LIST_GRID_CONTAINER  = "prevSpecCritGridContainer"
-        this.PREV_SPEC_CRIT_WIZ_LIST_GENERIC_NAME  = "prevSpecCritGenericName"
+        this.NEW_SPEC_CRIT_WIZ_LIST_GRID_CONTAINER = "newSpecCritGridContainer"
+        this.NEW_SPEC_CRIT_WIZ_LIST_GENERIC_NAME = "newSpecCritGenericName"
+        this.PREV_SPEC_CRIT_WIZ_LIST_GRID_CONTAINER = "prevSpecCritGridContainer"
+        this.PREV_SPEC_CRIT_WIZ_LIST_GENERIC_NAME = "prevSpecCritGenericName"
         this.SPECIFIC_CRITERIA_USAGE_LIST_GRID_CONTAINER = "specificCriteriaUsageListGridContainer";
         this.SPECIFIC_CRITERIA_USAGE_LIST_GENERIC_NAME = "specificCriteriaUsageList";
 
@@ -253,12 +260,194 @@ class Enums {
         this.SPECIFIC_INSTRUCTION_AUDIT_TRAIL_CONTAINER = "specificInstructionAuditTrailContainer";
         this.SPECIFIC_INSTRUCTION_AUDIT_TRAIL_GENERIC_NAME = "specificInstructionDetails";
 
+        //Title Occupation
+        this.TITLE_OCCUPATION_LIST_GRID_CONTAINER = "specificInstructionListGridContainer";
+        this.TITLE_OCCUPATION_LIST_GENERIC_NAME = "specificInstructionList";
+        this.TITLE_OCCUPATION_AUDIT_TRAIL_CONTAINER = "specificInstructionAuditTrailContainer";
+        this.TITLE_OCCUPATION_AUDIT_TRAIL_GENERIC_NAME = "specificInstructionDetails";
+
+        //LoginId
+        this.ACCESS_CONTROL_LOGIN_ID_LIST_GRID_CONTAINER = "accessControlLoginIdListGridContainer";
+        this.ACCESS_CONTROL_LOGIN_ID_LIST_GENERIC_NAME = "accessControlLoginIdListGenericName";
+        this.LOGIN_ID_COUNTRY_CODE_LIST_GRID_CONTAINER = "loginIdCountryCodeListGridContainer";
+        this.LOGIN_ID_COUNTRY_CODE_LIST_GENERIC_NAME = "loginIdCountryCodeList";
+        this.LOGIN_ID_COUNTRY_CODE_AUDIT_TRAIL_LIST_GRID_CONTAINER = "loginIdCountryCodeAuditTrailListGridContainer";
+        this.LOGIN_ID_COUNTRY_CODE_AUDIT_TRAIL_LIST_GENERIC_NAME = "loginIdCountryCodeAuditTrailList";
+        this.LOGIN_ID_AUDIT_TRAIL_LIST_GRID_CONTAINER = "loginIdAuditTrailListGridContainer";
+        this.LOGIN_ID_AUDIT_TRAIL_LIST_GENERIC_NAME = "loginIdAuditTrailList";
+        this.CURRENT_BUSINESS_UNIT_AUDIT_TRAIL_LIST_GRID_CONTAINER = "currentBusinessUnitAuditTrailListGridContainer";
+        this.CURRENT_BUSINESS_UNIT_AUDIT_TRAIL_LIST_GENERIC_NAME = "currentBusinessUnitAuditTrailList";
+        this.ALL_BUSINESS_UNIT_LIST_GRID_CONTAINER = "allBusinessUnitListGridContainer";
+        this.ALL_BUSINESS_UNIT_LIST_GRID_GENERIC_NAME = "allBusinessUnitListGridGenericName";
+        this.LOGIN_ID_SECURITY_GROUP_LIST_GRID_CONTAINER = "loginIdSecurityGroupListGridContainer";
+        this.LOGIN_ID_SECURITY_GROUP_LIST_GENERIC_NAME = "loginIdSecurityGroupList";
+        this.SECURITY_GROUP_AUDIT_TRAIL_GRID_CONTAINER = "securityGroupAuditTrailGridContainer";
+        this.SECURITY_GROUP_AUDIT_TRAIL_GENERIC_NAME = "securityGroupAuditTrail";
+
+        //supplierAccess
+        this.LOGIN_ID_SUPPLIER_ACCESS_GRID_CONTAINER = "loginIdSupplierAccessGridContainer";
+        this.LOGIN_ID_SUPPLIER_ACCESS_GENERIC_NAME = "loginIdSupplierAccessGenericName";
+        this.LOGIN_ID_SUPPLIER_HISTORY_GRID_CONTAINER = "loginIdSupplierHistoryGridContainer";
+        this.LOGIN_ID_SUPPLIER_HISTORY_GENERIC_NAME = "loginIdSupplierHistoryGenericName";
+        this.LOGIN_ID_ALL_BUSINESS_UNITS_GRID_CONTAINER = "loginIdSupplierAllBusinessUnitsGridContainer";
+        this.LOGIN_ID_ALL_BUSINESS_UNITS_GENERIC_NAME = "loginIdSupplierAllBusinessUnitsGenericName";
+
+        //projectAccess
+        this.LOGIN_ID_PROJECT_ACCESS_GRID_CONTAINER = "loginIdProjectAccessGridContainer";
+        this.LOGIN_ID_PROJECT_ACCESS_GENERIC_NAME = "loginIdProjectAccessGenericName";
+        this.LOGIN_ID_PROJECT_HISTORY_GRID_CONTAINER = "loginIdProjectHistoryGridContainer";
+        this.LOGIN_ID_PROJECT_HISTORY_GENERIC_NAME = "loginIdProjectHistoryGenericName";
+        this.LOGIN_ID_PROJECT_ALL_BUSINESS_UNITS_GRID_CONTAINER = "loginIdProjectAllBusinessUnitsGridContainer";
+        this.LOGIN_ID_PROJECT_ALL_BUSINESS_UNITS_GENERIC_NAME = "loginIdProjectAllBusinessUnitsGenericName";
+
+        //Security Group List
+        this.SECURITY_GROUP_LIST_GRID_CONTAINER = "securityGroupListGridContainer";
+        this.SECURITY_GROUP_LIST_GENERIC_NAME = "securityGroupList";
+
+        //Menu Item Access List
+        this.MENU_ITEM_ACCESS_GRID_CONTAINER = "menuItemAccessListGridContainer";
+        this.MENU_ITEM_ACCESS_GENERIC_NAME = "menuItemAccessList";
+
         // IP Common Criteria
         this.IP_COMMON_CRITERIA_LIST_GRID_CONTAINER = "ipCommonCriteriaListGridContainer";
         this.IP_COMMON_CRITERIA_LIST_GENERIC_NAME = "ipCommonCriteriaList";
         this.IP_COMMON_CRITERIA_HISTORY_LIST_GRID_CONTAINER = "ipCommonCriteriaHistoryListGridContainer";
         this.IP_COMMON_CRITERIA_HISTORY_LIST_GENERIC_NAME = "ipCommonCriteriaHistoryList";
-        
+
+        // AM Common Criteria
+        this.AM_COMMON_CRITERIA_LIST_GRID_CONTAINER = "amCommonCriteriaListGridContainer";
+        this.AM_COMMON_CRITERIA_LIST_GENERIC_NAME = "amCommonCriteriaList";
+        this.AM_COMMON_CRITERIA_HISTORY_LIST_GRID_CONTAINER = "amCommonCriteriaHistoryListGridContainer";
+        this.AM_COMMON_CRITERIA_HISTORY_LIST_GENERIC_NAME = "amCommonCriteriaHistoryList";
+
+        // AM Specific Criteria
+        this.AM_SPECIFIC_CRITERIA_LIST_GRID_CONTAINER = "amSpecificCriteriaListGridContainer";
+        this.AM_SPECIFIC_CRITERIA_LIST_GENERIC_NAME = "amSpecificCriteriaList";
+        this.AM_SPECIFIC_CRITERIA_HISTORY_LIST_GRID_CONTAINER = "amSpecificCriteriaHistoryListGridContainer";
+        this.AM_SPECIFIC_CRITERIA_HISTORY_LIST_GENERIC_NAME = "amSpecificCriteriaHistoryList";
+
+        //NC Type
+        this.NC_TYPE_LIST_GRID_CONTAINER = "ncTypeListGridContainer";
+        this.NC_TYPE_LIST_GRID_GENERIC_NAME = "ncTypeList";
+        this.NC_TYPE_HISTORY_LIST_GRID_CONTAINER = "ncTypeHistoryListGridContainer";
+        this.NC_TYPE_HISTORY_LIST_GRID_GENERIC_NAME = "ncTypeHistoryListGeneraicName";
+        this.APPROVAL_GROUP_NC_TYPE_LIST_GRID_CONTAINER = "approvalGroupNcTypeListGridContainer";
+        this.APPROVAL_GROUP_NC_TYPE_LIST_GRID_GENERIC_NAME = "approvalGroupNcTypeListGeneraicName";
+        this.PROCESS_REPORT_NC_TYPE_LIST_GRID_CONTAINER = "processReportNcTypeListGridContainer";
+        this.PROCESS_REPORT_NC_TYPE_LIST_GRID_GENERIC_NAME = "processReportNcTypeListGeneraicName";
+        this.TASK_PLAN_TEMPLATE_NC_TYPE_LIST_GRID_CONTAINER = "taskPlanTemplateNcTypeListGridContainer";
+        this.TASK_PLAN_TEMPLATE_NC_TYPE_LIST_GRID_GENERIC_NAME = "taskPlanTemplateNcTypeListGridGenericName";
+        this.CAUSE_CODE_NC_TYPE_LIST_GRID_CONTAINER = "ncTypeCauseCodeRelationListGridContainer";
+        this.CAUSE_CODE_NC_TYPE_LIST_GRID_GENERIC_NAME = "ncTypeCauseCodeRelationListGeneraicName";
+        this.DEFECT_CODE_NC_TYPE_LIST_GRID_CONTAINER = "ncTypeDefectCodeRelationListGridContainer";
+        this.DEFECT_CODE_NC_TYPE_LIST_GRID_GENERIC_NAME = "ncTypeDefectCodeRelationListGeneraicName";
+        this.DISP_CODE_NC_TYPE_LIST_GRID_CONTAINER = "ncTypeDispCodeRelationListGridContainer";
+        this.DISP_CODE_NC_TYPE_LIST_GRID_GENERIC_NAME = "ncTypeDispCodeRelationListGeneraicName";
+        this.TASK_PLAN_TEMPLATE_UPPER_GRID_CONTAINER = "taskPlanTemplateUpperGridContainer";
+        this.TASK_PLAN_TEMPLATE_LOWER_GRID_CONTAINER = "taskPlanTemplateLowerGridContainer";
+
+        //Item Master
+        this.ITEM_MASTER_LIST_GRID_CONTAINER = "itemMasterListGridContainer";
+        this.ITEM_MASTER_LIST_GENERIC_NAME = "itemMasterListGenericName";
+        this.OPPORTUNITY_COUNT_LIST_GRID_CONTAINER = "opportunityCountListGridContainer";
+        this.OPPORTUNITY_COUNT_LIST_GENERIC_NAME = "opportunityCountListGenericName";
+        this.ALTERNATE_PARTS_LIST_GRID_CONTAINER = "alternatePartsListGridContainer";
+        this.ALTERNATE_PARTS_LIST_GENERIC_NAME = "alternatePartsListGenericName";
+        this.ITEM_MASTER_CONTROL_LIST_GRID_CONTAINER = "itemMasterControlListGridContainer";
+        this.ITEM_MASTER_CONTROL_LIST_GENERIC_NAME = "itemMasterControlListGenericName";
+        this.ITEM_MASTER_CONTROL_AUDIT_LIST_GRID_CONTAINER = "itemMasterControlAuditListGridContainer"
+        this.ITEM_MASTER_CONTROL__AUDIT_LIST_GENERIC_NAME = "itemMasterControlAuditListGenericName";
+        /** DM VIEWER GRID CONFIG */
+        this.DV_LIST_GRID_CONTAINER = "dvListGridContainer";
+        this.DV_LIST_GENERIC_NAME = "dvListGenericName";
+        //Security Group Maintenance
+        this.AC_SECURITY_GROUP_GRID_CONTAINER = "acSecurityGroupGridContainer"
+        this.AC_SECURITY_GROUP_GRID_GENERIC_NAME = "acSecurityGroupList"
+
+        // Code Maintenance
+        this.DEPARTMENT_LIST_GRID_CONTAINER = "CodeMaintenanceDepartmentListGridContainer";
+        this.DEPARTMENT_LIST_GENERIC_NAME = "CodeMaintenanceDepartmentList";
+        this.SUBSCRIPTION_IDENTIFIER_LIST_GRID_CONTAINER = "CodeMaintenanceSubscriptionIdentifierGridContainer";
+        this.SUBSCRIPTION_IDENTIFIER_LIST_GENERIC_NAME = "CodeMaintenanceSubscriptionIdentifier";
+        this.WORK_SHIFT_LIST_GRID_CONTAINER = "CodeMaintenanceWorkShiftGridContainer";
+        this.WORK_SHIFT_LIST_GENERIC_NAME = "CodeMaintenanceWorkShift";
+        this.COUNTRY_CODE_GRID_CONTAINER = "countryCodeGridContainer";
+        this.COUNTRY_CODE_GRID_GENERIC_NAME = "countryCodeGridGenericName"
+        this.RECORD_LOCK_LIST_GRID_CONTAINER = "recordLockListGridData";
+        this.RECORD_LOCK_LIST_GRID_GENERIC_NAME = "recordLockListGridGenericName";
+        this.WAREHOUSE_LIST_GRID_CONTAINER = "masterDataWarehouseListGridData";
+        this.WAREHOUSE_LIST_GENERIC_NAME = "masterDataWarehouseListGenericName";
+        this.WAREHOUSE_PART_NUMBER_LIST_GRID_CONTAINER = "wareHousePartNumberRelationGridContainer";
+        this.WAREHOUSE_PART_NUMBER_LIST_GENERIC_NAME = "wareHousePartNumberRelationGenericName";
+        this.FACTORY_CODE_LIST_GRID_CONTAINER = "factoryCodeListGridContainer";
+        this.FACTORY_CODE_LIST_GENERIC_NAME = "factoryCodeListGenericName";
+        this.COMMODITY_CODE_LIST_GRID_CONTAINER = "commodityCodeListGridContainer";
+        this.COMMODITY_CODE_LIST_GENERIC_NAME = "commodityCodeListGenericName";
+        this.PART_GROUP_LIST_GRID_CONTAINER = "partGroupListGridContainer";
+        this.PART_GROUP_LIST_GENERIC_NAME = "partGroupListGenericName";
+        this.COMMODITY_CODE_LOGIN_ID_RELATION_LIST_GRID_CONTAINER = "commodityCodeLoginIdRelationListGridContainer";
+        this.COMMODITY_CODE_LOGIN_ID_RELATION_LIST_GENERIC_NAME = "commodityCodeLoginIdRelationListGenericName";
+        this.COMMODITY_CODE_CLAUSE_CODE_RELATION_LIST_GRID_CONTAINER = "commodityCodeClauseCodeRelationListGridContainer";
+        this.COMMODITY_CODE_CLAUSE_CODE_RELATION_LIST_GENERIC_NAME = "commodityCodeClauseCodeRelationListGenericName";
+        this.PART_GROUP_CLAUSE_CODE_RELATION_LIST_GRID_CONTAINER = "partGroupClauseCodeRelationListGridContainer";
+        this.PART_GROUP_CLAUSE_CODE_RELATION_LIST_GENERIC_NAME = "partGroupClauseCodeRelationListGenericName";
+        this.LOCATION_CODE_BIN_LOCATION_GRID_CONTAINER = "locationCodeBinLocationGridContainer";
+        this.LOCATION_CODE_BIN_LOCATION_GENERIC_NAME = "locationCodeBinLocationGenericName";
+
+        //Approval Group Maintenance
+        this.APPROVAL_GROUP_LIST_GRID_CONTAINER = "approvalGroupListGridContainer";
+        this.APPROVAL_GROUP_LIST_GENERIC_NAME = "approvalGroupList";
+
+        //Work Order Maintenance
+        this.WO_OPERATION_STEP_GRID_CONTAINER = "woOperationStepGridContainer";
+        this.WO_OPERATION_STEP_GRID_GENERIC_NAME = "woOperationStepList";
+
+        // AC Business Unit Setup
+        this.BUSINESS_UNIT_LIST_GRID_CONTAINER = "businessUnitSetupListGridContainer";
+        this.BUSINESS_UNIT_LIST_GENERIC_NAME = "businessUnitSetupGenericName";
+
+        // Export License
+        this.COUNTRY_CODE_EXPORT_REL_LIST_GRID_CONTAINER = "countryCodeExportRelListGridContainer";
+        this.COUNTRY_CODE_EXPORT_REL_LIST_GRID_GENERIC_NAME = "countryCodeExportRelListGridGenericName";
+        this.LOGIN_ID_EXPORT_REL_LIST_GRID_CONTAINER = "loginIdExportRelListGridContainer";
+        this.LOGIN_ID_EXPORT_REL_LIST_GRID_GENERIC_NAME = "loginIdExportRelListGridGenericName";
+        this.PN_EXPORT_REL_LIST_GRID_CONTAINER = "pnExportRelListGridContainer";
+        this.PN_EXPORT_REL_LIST_GRID_GENERIC_NAME = "pnExportRelListGridGenericName";
+        this.LOWER_PN_EXPORT_REL_LIST_GRID_CONTAINER = "lowerPnExportRelListGridContainer";
+        this.LOWER_PN_EXPORT_REL_LIST_GRID_GENERIC_NAME = "lowerPnExportRelListGridGenericName";
+
+        //Message Dialog Box
+        this.MESSAGE_DIALOG_BOX = {
+            YES: "Yes",
+            NO: "No",
+            CANCEL: "CANCEL",
+            OK: "Ok",
+            YESNO: "YesNo",
+            YESNOCANCEL: "YesNoCancel"
+        };
+
+        //Ca Type List
+        this.CA_TYPE_LIST_GRID_CONTAINER = "caTypeListGridContainer";
+        this.CA_TYPE_LIST_GRID_GENERIC_NAME = "caTypeListGridGenericName";
+
+        // Receiving Inspection
+        this.RECEIVING_INSPECTION_LIST_GRID_CONTAINER = "receivingInspectionGridContainer";
+        this.RECEIVING_INSPECTION_LIST_GENERIC_NAME = "receivingInspectionGridGenericName";
+        this.RECEIVING_INSPECTION_CRITERIA_LIST_GRID_CONTAINER = "receivingInspectionCriteriaGridContainer";
+        this.RECEIVING_INSPECTION_CRITERIA_LIST_GENERIC_NAME = "receivingInspectionCriteriaGridGenericName";
+        this.RI_NON_TRACEABLE_RESULT_LIST_GRID_CONTAINER = "RINonTraceableResultListGridContainer";
+        this.RI_NON_TRACEABLE_RESULT_LIST_GENERIC_NAME = "RINonTraceableResultListGridGenericName";
+        this.RI_TRACEABLE_RESULT_LIST_GRID_CONTAINER = "RITraceableResultListGridContainer";
+        this.RI_TRACEABLE_RESULT_LIST_GENERIC_NAME = "RITraceableResultListGridGenericName";
+        this.RI_ADD_REMOVE_SERIAL_NUMBER_GRID_CONTAINER = "RIAddRemoveSerialNumberGridContainer";
+
+        // RI Paramaters
+        this.RI_PARAMS_REVISION_HISTORY_GRID_CONTAINER = "RIParamasRevisionHistoryGridContainer";
+        this.RI_PARAMS_REVISION_HISTORY_GENERIC_NAME = "RIParamasRevisionHistoryGridGenericName";
+
+        // Corrective Action
+        this.CORRECTIVE_ACTION_ACTION_HISTORY_GRID_CONTAINER = "caActionHistoryGridContainer";
+        this.CORRECTIVE_ACTION_ACTION_HISTORY_GENERIC_NAME = "this.caActionHistoryGenericName";
     }
 }
 

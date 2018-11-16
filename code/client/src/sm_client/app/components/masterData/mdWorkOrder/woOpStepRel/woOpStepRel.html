@@ -1,13 +1,13 @@
-<div class="white-bk">
+<div class="white-bk" style="margin-bottom: 100px">
     <div class="row">
         <div class="col-sm-12 col-md-4 col-lg-4">
             <label for="mdRoutingNum">{{vm.vari[0].CURR_ROUTING_HEADER_REV}}</label>
-            <input class="form-control  text-uppercase input-sm" ng-click="vm.domain.selectedListRow.routeRev">
+            <input class="form-control   input-sm" ng-model="vm.domain.selectedListRow.routeRev" readonly capitalize="true"> 
         </div>
         <div class="col-sm-12 col-md-4 col-lg-4">
             <label for="mdRoutingNum">{{vm.vari[0].AUDIT_TRAIL_ROUTING_HEADER_REV}}</label>
-            <input class="form-control  text-uppercase input-sm">
-        </div>
+            <input type="number" class="form-control input-sm" ng-model="vm.auditTrailRouteRev" ng-change="vm.getRouteCodeData()" min="1" max="{{vm.maxRouteRev}}">
+        </div>  
         <div class="col-sm-12 col-md-4 col-lg-4">
             <div style="padding-bottom: 10px" class="pull-right">
                 <button class="btn btn-md btn-primary" ng-disabled="!vm.domain.recordEdited == true || vm.domain.active == false || vm.domain.screenIsViewOnly == true" ng-click="vm.cancelRequest()">{{vm.vari[0].CANCEL}}</button>
@@ -33,8 +33,17 @@
     </div>
     <div class="row">
         <div class="col-xs-12">
-            <tipgrid gridcontainer="vm.gridListContainer" gridconfig="vm.gridListConfig" results="vm.opStepListGridData" lang="vm.vari[0]"
-                pagescope="vm"></tipgrid>
+            <tipgrid gridcontainer="vm.workOrderStepGridContainer" 
+                gridconfig="vm.gridListConfig" 
+                results="vm.opStepListGridData" 
+                stategenericname= "vm.workOrderStepGridGenericName"
+                selectedgridlayoutconfig= "vm.selectedGridLayoutConfig[vm.workOrderStepGridContainer]" 
+                lang= "vm.vari[0]"
+                securitygroups= "vm.securityGroups"
+                savestate= "vm.saveGridConfigOkClick"
+                deletestate= "vm.onGridConfigDeleteClick"
+                pagescope= "vm">
+            </tipgrid>
         </div>
     </div>
     <div class="row">
@@ -44,7 +53,7 @@
     </div>
     <div class="row">
         <div class="col-sm-12 col-md-12 col-lg-12" id="approvalsContainer">
-            <textarea ng-disabled="vm.domain.active == false || vm.domain.screenIsViewOnly == true" id="instructionsMemo" class="form-control textarea-smaller" rows="7" ng-model="vm.operationNotes.text" ng-attr-title="{{vm.validations.resultRemarks.tooltip}}"></textarea>
+            <textarea ng-change="vm.updateText()" ng-disabled="vm.domain.active == false || vm.domain.screenIsViewOnly == true" id="instructionsMemo" class="form-control textarea-smaller" rows="7" ng-model="vm.operationNotes" ng-attr-title="{{vm.validations.resultRemarks.tooltip}}"></textarea>
         </div>
     </div>
     <div class="row">

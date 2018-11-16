@@ -1,4 +1,4 @@
-// LINT_TAG 6C79D8C8FD810CF342B138FC88146DED85C819879E49DB77AAED1B0A3EAC1F31
+// LINT_TAG 44DD0A1D2970A77DBBBD33FE28B1E1CD3DBBD7E15988ACDE1E88E314CADA9B3D
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -181,7 +181,6 @@ class DataService {
     }
 
     updateLanguagePreferanceToDB ( language ) {
-        this.MRU.language = language;
         let lang = {
             "language": language
         };
@@ -216,6 +215,10 @@ class DataService {
 
     changePassword ( userInfo ) {
         return this.doPut( 'changePassword', userInfo );
+    }
+
+    changeOtherPassword ( userInfo ) {
+        return this.doPut( 'changeOtherUserPassword', userInfo );
     }
 
     getBUObject ( businessUnit ) {
@@ -401,6 +404,34 @@ class DataService {
         //return the promise
         return promise;
     */
+    }
+
+    //Convert date object into detailed date string (mm/dd/yyy hh:mm:ss)
+    dateToFrmtDateDetailed(dateObj) {
+        if (dateObj) {
+            let date = new Date(dateObj);
+            let str = "" + (date.getMonth() + 1);
+            let pad = "00";
+            let month = pad.substring(0, pad.length - str.length) + str;
+            str = "" + date.getDate();
+            let day = pad.substring(0, pad.length - str.length) + str;
+            pad = "0000";
+            str = "" + date.getFullYear();
+            let year = pad.substring(0, pad.length - str.length) + str;
+            pad = "00";
+            str = "" + date.getHours();
+            let hours = pad.substring(0, pad.length - str.length) + str;
+            str = "" + date.getMinutes();
+            let minutes = pad.substring(0, pad.length - str.length) + str;
+            str = "" + date.getSeconds();
+            let seconds = pad.substring(0, pad.length - str.length) + str;
+            let amOrPm = hours >= 12 ? ' pm' : ' am';
+
+            let frmtDate = (month + '/' + day + '/' + year + " " + hours + ":" + minutes + ":" + seconds + amOrPm);
+            return frmtDate;
+        } else {
+            return null;
+        }
     }
 
     //    @RequestMapping(value = "/memo", method = RequestMethod.PUT)
@@ -710,6 +741,10 @@ class DataService {
         return this.doPut( 'Nonconformances/Create', request );
     }
 
+    ncMultiCreate(request) {
+        return this.doPut('nc/multicreate', request);
+    }
+
     //@RequestMapping(value = "/Nonconformances/Update", method = RequestMethod.PUT)
     //public @ResponseBody NonconformanceDTO updateNonconformance(@RequestBody NonconformanceDTO aRequest) {
     nonconformanceUpdate ( request, cleanup ) {
@@ -722,7 +757,7 @@ class DataService {
 
     //@RequestMapping(value = "/Nonconformances/Get", method = RequestMethod.PUT)
     //public @ResponseBody NonconformanceDTO getNonconformance(@RequestBody NonconformanceGetRequestDTO aRequest) {
-    getNonConformances ( request ) {
+    getNonConformance ( request ) {
         return this.doPut( 'Nonconformances/Get', request );
     }
 
@@ -1312,6 +1347,14 @@ class DataService {
         return this.doPut( 'web/getUserPreferences', params );
     }
 
+    saveGUserSettings ( params ) {
+        return this.doPut( 'web/setGUserSettings', params );
+    }
+
+    getGUserSettings ( params ) {
+        return this.doPut( 'web/getGUserSettings', params );
+    }
+
     getAuditTrail ( params ) {
         return this.doPut( '/getAuditTrail', params );
     }
@@ -1326,8 +1369,8 @@ class DataService {
         return this.doPut( 'audit/queryAuditList', params );
     }
 
-    getAuditTypeViewList () {
-        return this.doPut( 'audit/getViewableAuditTypeList' );
+    getAuditTypeViewList ( params ) {
+        return this.doPut( 'audit/getViewableAuditTypeList', params );
     }
 
     getAuditTypeList ( params ) {
@@ -1692,6 +1735,140 @@ class DataService {
         return this.doPut( 'ca/createLinkedCA', params );
     }
 
+    //Corrective Action -> Ca Type 
+    //As getCaTypeList is declared so Current is added to this method
+    getCaTypeCurrentList(params) {
+        return this.doPut('ca/getCaTypeList', params);
+    }
+    
+    getCaTypeHistList(params) {
+        return this.doPut('ca/getCaTypeHistList', params);
+    }
+
+    deleteCaTypeRecord(params) {
+        return this.doPut('ca/deleteCaTypeRecord', params);
+    }
+
+    updateSaveCaTypeRecord(params) {
+        return this.doPut('ca/updateSaveCaTypeRecord', params);
+    }
+
+    getCaProcessCodeListForCodeUsage(params) {
+        return this.doPut('ca/getCaProcessCodeList', params);
+    }
+
+    getCaTypeApprGroupRelList(params) {
+        return this.doPut('ca/getCaTypeApprGroupRelList', params);
+    }
+
+    updateSaveCaApprGroupRelRecord(params) {
+        return this.doPut('ca/updateSaveCaApprGroupRelRecord', params);
+    }
+
+    deleteCaTypeApprGroupRelRecord(params) {
+        return this.doPut('ca/deleteCaTypeApprGroupRelRecord', params);
+    }
+
+    getCaTypeCauseCdRelList(params) {
+        return this.doPut('ca/getCaTypeCauseCdRelList', params);
+    }
+
+    updateSaveCaTypeCauseCdRelRecord(params) {
+        return this.doPut('ca/updateSaveCaTypeCauseCdRelRecord', params);
+    }
+
+    deleteCaTypeCauseCdRelRecord(params) {
+        return this.doPut('ca/deleteCaTypeCauseCdRelRecord', params);
+    }
+
+    getCaTypeCorrectCdRelList(params) {
+        return this.doPut('ca/getCaTypeCorrectCdRelList', params);
+    }
+
+    updateSaveCaTypeCorrectCdRelRecord(params) {
+        return this.doPut('ca/updateSaveCaTypeCorrectCdRelRecord', params);
+    }
+
+    deleteCaTypeCorrectCdRelRecord(params) {
+        return this.doPut('ca/deleteCaTypeCorrectCdRelRecord', params);
+    }
+
+    getCaTypeDefectLocRelList(params) {
+        return this.doPut('ca/getCaTypeDefectLocRelList', params);
+    }
+
+    updateSaveCaTypeDefectLocRelRecord(params) {
+        return this.doPut('ca/updateSaveCaTypeDefectLocRelRecord', params);
+    }
+
+    deleteCaTypeDefectLocRelRecord(params) {
+        return this.doPut('ca/deleteCaTypeDefectLocRelRecord', params);
+    }
+
+    getCaTypeFactoryCdRelList(params) {
+        return this.doPut('ca/getCaTypeFactoryCdRelList', params);
+    }
+
+    updateSaveCaTypeFactoryCdRelRecord(params) {
+        return this.doPut('ca/updateSaveCaTypeFactoryCdRelRecord', params);
+    }
+
+    deleteCaTypeFactoryCdRelRecord(params) {
+        return this.doPut('ca/deleteCaTypeFactoryCdRelRecord', params);
+    }
+
+    getCaTypeProcessCdRelList(params) {
+        return this.doPut('ca/getCaTypeProcessCdRelList', params);
+    }
+
+    updateSaveCaTypeProcessCdRelRecord(params) {
+        return this.doPut('ca/updateSaveCaTypeProcessCdRelRecord', params);
+    }
+
+    deleteCaTypeProcessCdRelRecord(params) {
+        return this.doPut('ca/deleteCaTypeProcessCdRelRecord', params);
+    }
+
+    getCaTypeStdLnRelList(params) {
+        return this.doPut('ca/getCaTypeStdLnRelList', params);
+    }
+
+    updateSaveCaTypeStdLnRelRecord(params) {
+        return this.doPut('ca/updateSaveCaTypeStdLnRelRecord', params);
+    }
+
+    deleteCaTypeStdLnRelRecord(params) {
+        return this.doPut('ca/deleteCaTypeStdLnRelRecord', params);
+    }
+
+    getCaTypeTaskPlanTempRelList(params) {
+        return this.doPut('ca/getCaTypeTaskPlanTempRelList', params);
+    }
+
+    updateSaveCaTypeTaskPlanTempRelRecord(params) {
+        return this.doPut('ca/updateSaveCaTypeTaskPlanTempRelRecord', params);
+    }
+
+    deleteCaTypeTaskPlanTempRelRecord(params) {
+        return this.doPut('ca/deleteCaTypeTaskPlanTempRelRecord', params);
+    }
+
+    getCaTypeCategoryCdRelList(params) {
+        return this.doPut('ca/getCaTypeCategoryCdRelList', params);
+    }
+
+    updateSaveCaTypeCategoryCdRelRecord(params) {
+        return this.doPut('ca/updateSaveCaTypeCategoryCdRelRecord', params);
+    }
+
+    deleteCaTypeCategoryCdRelRecord(params) {
+        return this.doPut('ca/deleteCaTypeCategoryCdRelRecord', params);
+    }
+
+    getCaCategoryList(params) {
+        return this.doPut('ca/getCaCategoryList', params);
+    }
+
     validatePO ( params ) {
         return this.doPut( 'ca/validateAndGetPart', params );
     }
@@ -1728,6 +1905,30 @@ class DataService {
         return this.doPut( 'nc/createOrUpdateApproval', params );
     }
 
+    getNcSubscriptionList ( params ) {
+        return this.doPut( 'subscription/getNcSubscriptionList', params );
+    }
+
+    updateNcSubscriptionRelation ( params ) {
+        return this.doPut( 'subscription/updateNcSubscriptionRelation', params );
+    }
+
+    saveNcSubscriptionRelation ( params ) {
+        return this.doPut( 'subscription/saveNcSubscriptionRelation', params );
+    }
+
+    deleteNcSubscriptionRelation ( params ) {
+        return this.doPut( 'subscription/deleteNcSubscriptionRelation', params );
+    }
+
+    getNcKeyData ( params ) {
+        return this.doPut( 'nc/getKeyData', params );
+    }
+
+    updateNcKeyData ( params ) {
+        return this.doPut( 'nc/updateKeyData', params );
+    }
+
     validateApprovedGrp ( params ) {
         return this.doPut( 'ca/validateApprovedGrp', params );
     }
@@ -1746,6 +1947,10 @@ class DataService {
 
     getCaTaskPlanTemplate ( params ) {
         return this.doPut( 'ca/getCaTaskPlanTemplate', params );
+    }
+
+    getCaTaskPlanTemplateList ( params ) {
+        return this.doPut( 'ca/getCaTaskPlanTemplateList', params );
     }
 
     saveAndCleanupCa ( params, cleanup ) {
@@ -1812,12 +2017,40 @@ class DataService {
         return this.doPut( 'nc/getNcTypes', params );
     }
 
+    getNcTypeListForCodeMaintenance ( params ) {
+        return this.doPut( 'maint/getNcTypeListForBU', params );
+    }
+
+    getCauseCodesForNcType ( params ) {
+        return this.doPut( 'nc/getCauseCodesForNcType', params );
+    }
+
+    getDispositionCodesForNcType ( params ) {
+        return this.doPut( 'nc/getDispositionCodesForNcType', params );
+    }
+
     findSupplierList ( params ) {
         return this.doPut( 'find/supplierList', params );
     }
 
     saveNcIdentification ( params ) {
         return this.doPut( 'nc/createOrUpdate', params );
+    }
+
+    reverseNc ( params ) {
+        return this.doPut( 'nc/reverse', params );
+    }
+
+    checkModifyNcline ( params ) {
+        return this.doPut( 'nc/checkModifyNcline', params );
+    }
+
+    checkModifyNclineC ( params ) {
+        return this.doPut( 'nc/checkModifyNclineC', params );
+    }
+
+    checkModifyNclineD ( params ) {
+        return this.doPut( 'nc/checkModifyNclineD', params );
     }
 
     saveNcDiscrepancy ( params ) {
@@ -1880,16 +2113,20 @@ class DataService {
         return this.doPut( 'nc/getDefectCodeBasedOnDefLocationForNc', params );
     }
 
+    getDefectCodeBasedOnFactoryForNc(params) {
+        return this.doPut('nc/getDefectCodeBasedOnFactoryForNc', params);
+    }
+
+    getDefectCodeBasedOnType(params) {
+        return this.doPut('nc/getDefectCodes', params);
+    }
+
     validateSerialAllotment ( params ) {
         return this.doPut( 'nc/validateSerialAllotment', params );
     }
 
     processToNextNcStatus ( params ) {
         return this.doPut( 'nc/processToNextNcState', params );
-    }
-
-    createNcApproval ( params ) {
-        return this.doPut( 'nc/createOrUpdateApproval', params );
     }
 
     saveCaCoForNc ( params ) {
@@ -2005,10 +2242,87 @@ class DataService {
         return this.doPut( 'nc/getTotalNcQtyForLinkedNC', params );
     }
 
+    ncTypeHistoryList( params ){
+        return this.doPut( 'nc/getNcTypeHistList', params );
+    }
+
+    ncApprovalGroupByNcTypeList( params ){
+        return this.doPut( 'nc/getApprovalGroupByNcType', params );
+    }
+
+    createUpdateDeleteNcApproval( params ){
+        return this.doPut( 'nc/createUpdateDeleteNcApproval', params );
+    }
+
+    getDispositionCodeListForNcType( params ){
+        return this.doPut( 'nc/getDispositionCodeListForNcType', params );
+    }
+
+    getTaskPlanTemplateListForNcType( params ) {
+        return this.doPut( 'nc/getTaskPlanTemplateListForNcType', params );
+    }
+
+    updateTaskPlanTemplateListForNcType( params ) {
+        return this.doPut( 'nc/updateTaskPlanTemplateListForNcType', params );
+    }
+
+    getNcProcessReportTypeRecordsList( params ){
+        return this.doPut( 'nc/getNcProcessReportTypeRecordsList', params );
+    }
+
+    getNcTypeToNcProcessReportType( params ){
+        return this.doPut( 'nc/getNcTypeToNcProcessReportTypeList', params );
+    }
+
+    createUpdateDeleteNcTypeToNcProcReportType( params ){
+        return this.doPut('nc/createUpdateDeleteNcTypeToNcProcReportType', params);
+    }
+
+    getNcTypeToCauseCodeList( params ){
+        return this.doPut( 'nc/getNcTypeToCauseCodeList', params );
+    }
+
+    createUpdateDeleteNcTypeToCauseCodeList( params ){
+        return this.doPut('nc/createUpdateDeleteNcTypeToCauseCodeList', params);
+    }
+
+    getNcTypeToDefectCodeList( params ){
+        return this.doPut( 'nc/getNcTypeToDefectCodeList', params );
+    }
+
+    createUpdateDeleteNcTypeToDefectCodeList( params ){
+        return this.doPut('nc/createUpdateDeleteNcTypeToDefectCodeList', params);
+    }
+
+    getNcTypeToDispositionCodeList( params ){
+        return this.doPut( 'nc/getNcTypeToDispositionCodeList', params );
+    }
+
+    createUpdateDeleteNcTypeToDispCodeList( params ){
+        return this.doPut('nc/createUpdateDeleteNcTypeToDispCodeList', params);
+    }
+
+    deleteNcType(params){
+        return this.doPut('nc/deleteNcTypeRecord', params);
+    }
+
+    saveOrUpdateNcType(params){
+        return this.doPut('nc/saveOrUpdateNcType', params);
+    }
+
+    getNcVoidList(params) {
+        return this.doPut('nc/getNcVoidData', params);
+    }
+
+    voidNonconformance(params) {
+        return this.doPut('nc/voidNonconformance', params);
+    }
+
     // DEMO FOR CREE
     createNcFromCreateNcForm ( params ) {
         return this.doPut( 'nc/createNcForViaCreateForm', params );
     }
+
 
     //Source Inspection
 
@@ -2067,6 +2381,13 @@ class DataService {
     lockSourceInspection ( params ) {
         return this.doPut( 'Si/lock', params );
     }
+
+    //Receiving Inspection
+
+    getPoClauseDetailData ( params ) {
+        return this.doPut( 'Si/getPoClauseDetailList', params );
+    }
+
 
     getProcessMonthlyResultsData ( params ) {
         return this.doPut( 'SupplierPerformance/calculateSupplierRating', params );
@@ -2214,6 +2535,22 @@ class DataService {
 
     getPurchasingDetail ( params ) {
         return this.doPut( 'SupplierManagement/getPurchasingDetail', params );
+    }
+
+    deletePO ( params ) {
+        return this.doPut( 'SupplierManagement/deletePO', params );
+    }
+
+    reactivatePO ( params ) {
+        return this.doPut( 'SupplierManagement/reactivatePO', params );
+    }
+
+    getInspectionPlans( params ) {
+        return this.doPut( 'SupplierManagement/getInspectionPlans', params );
+    }
+    
+    getPoAuditTrail(params) {
+        return this.doPut('getPoAuditTrail', params);
     }
 
     saveSmRecord ( params ) {
@@ -2636,6 +2973,34 @@ class DataService {
         return this.doPut( 'find/findOperationList', params );
     }
 
+    findCountryCodeList ( params ) {
+        return this.doPut( 'find/countryCode', params );
+    }
+
+    findSecurityGroupList ( params ) {
+        return this.doPut( 'find/securityGroup', params );
+    }
+
+    findSubscriptionIdentifierList ( params ) {
+        return this.doPut( 'find/subscriptionIdent', params );
+    }
+
+    findPersonnelTitleList ( params ) {
+        return this.doPut( 'find/personnelTitle', params );
+    }
+
+    findWorkShiftList ( params ) {
+        return this.doPut( 'find/workShift', params );
+    }
+
+    findRecordLockList ( params ) {
+        return this.doPut( 'find/recordLock', params );
+    }
+
+    findClauseCodeList ( params ) {
+        return this.doPut( 'find/getClauseCodes', params );
+    }
+
     //PwAdmins
     getIPPwAdmin () {
         return this.doPut( 'ip/pwAdmin' );
@@ -2668,6 +3033,12 @@ class DataService {
     getSnPwAdmin ( params ) {
         return this.doPut( 'sn/pwAdmin', params );
     }
+
+    getAcPwAdmin ( params ) {
+        return this.doPut( 'ac/pwAdmin', params );
+    }
+
+    //////////// End of PwAdmins
 
     getDmType ( params ) {
         return this.doPut( 'dm/dmType', params );
@@ -2726,8 +3097,8 @@ class DataService {
         return this.doPut( 'sf/assignSerialNumbersToWO', params );
     }
 
-    autoAssignSerialNumbersToWO ( params ) {
-        return this.doPut( 'sf/autoAssignSerialNumbersToWO', params );
+    autoGenerateSerialNumbers ( params ) {
+        return this.doPut( 'sf/autoGenerateSerialNumbers', params );
     }
 
     reassignSerialNumbersToWO ( params ) {
@@ -2801,9 +3172,55 @@ class DataService {
         return this.doPut( '/getItemMasterOnHold', params );
     }
 
+    //Item master
+    getItemMasterList(params){
+        return this.doPut( 'itemMaster/getItemMasterList', params );
+    }
+
     getItemMaster ( params ) {
         return this.doPut( 'itemMaster/getItemMaster', params );
     }
+
+    getOpportunityCountDataForItemMaster ( params ) {
+        return this.doPut( 'itemMaster/getOpportunityCountList', params );
+    }
+
+    getAlternatePartListForItemMaster ( params ) {
+        return this.doPut( 'itemMaster/getAlernatePartList', params );
+    }
+
+    getItemMasterHoldList ( params ) {
+        return this.doPut( 'itemMaster/getItemMasterHoldList', params );
+    }
+
+    getItemMasterAuditTrail ( params ) {
+        return this.doPut( 'itemMaster/getItemMasterHoldAuditList', params );
+    }
+
+    createOrUpdateItemMaster ( params ) {
+        return this.doPut( 'itemMaster/createOrUpdateItemMaster', params );
+    }
+
+    massUpdateItemMaster ( params ) {
+        return this.doPut( 'itemMaster/massUpdateItemMaster', params );
+    }
+
+    activateDeactivateItemMasterRecord ( params ) {
+        return this.doPut( 'itemMaster/deactivateActivateItemMasterRecord', params );
+    }
+
+    saveOrUpdateOpportunityCount ( params ) {
+        return this.doPut( 'itemMaster/createOrUpdateOpportunityCount', params );
+    }
+
+    deleteOpportunityCount ( params ) {
+        return this.doPut( 'itemMaster/deleteOpportunityCount', params );
+    }
+
+    saveOrUpdateItemMasterHold( params ){
+        return this.doPut( 'itemMaster/holdOrReleasePart', params );
+    }
+    //Item Master End
 
     saveSFUserQuery ( params ) {
         return this.doPut( 'sfquery/saveUserQuery', params );
@@ -2815,6 +3232,23 @@ class DataService {
 
     deleteSFMachineQuery () {
         return this.doPut( 'sfquery/deleteMachineQuery' );
+    }
+
+    // Conditional Format
+    getConditionalFormatList(params) {
+        return this.doPut('condformat/getList', params);
+    }
+
+    deleteConditionalFormat(params) {
+        return this.doPut('condformat/delete', params);
+    }
+
+    saveConditionalFormat(params) {
+        return this.doPut('condformat/save', params);
+    }
+
+    getConditionalFormatSetup(params) {
+        return this.doPut('condformat/getSetup', params);
     }
 
     // Find Forms
@@ -2866,6 +3300,10 @@ class DataService {
         return this.doPut( 'find/getWarehouse', params );
     }
 
+    findTaskCodeList ( params ) {
+        return this.doPut( 'find/getTaskCodeList', params );
+    }
+
     unlockIP ( params, cleanup ) {
         if ( cleanup ) {
             return this.doSyncPut( 'ip/unlockLogout', params );
@@ -2876,6 +3314,10 @@ class DataService {
 
     findCommonCriteriaIpList ( params ) {
         return this.doPut( 'find/getIpCommonCriteriaList', params );
+    }
+
+    findCommonCriteriaAmList ( params ) {
+        return this.doPut( 'find/getAmCommonCriteriaList', params );
     }
 
     //Traceable Configuration
@@ -2941,6 +3383,111 @@ class DataService {
     // Specific Instruction
     getSpecificInstructionQueryResult ( params ) {
         return this.doPut( '/getspecificinstructionqueryresult', params );
+    }
+
+    // Title / Occupation
+    getTitleOccupationQueryResult ( params ) {
+        return this.doPut( 'getTitleOccupationQueryResult', params );
+    }
+
+    saveOrUpdateTitleOccupationData ( params ) {
+        return this.doPut( 'saveOrUpdateTitleOccupationData', params );
+    }
+
+    // LoginId
+    getLoginIdQueryResult ( params ) {
+        return this.doPut( 'getloginidqueryresult', params );
+    }
+
+    getLoginIdData( params ) {
+        return this.doPut( 'getloginiddata', params);
+    }
+
+    saveOrUpdateLoginId( params ) {
+        return this.doPut( 'saveorupdateloginid', params);
+    }
+
+    activateOrDeleteLoginId( params ) {
+        return this.doPut("activateOrDeleteLoginId", params);
+    }
+
+    clearFailedLoginCount(params) {
+        return this.doPut("clearfailedlogincount", params);
+    }
+
+    getLoginIdCountryCodeAuditTrail(params) {
+        return this.doPut("getloginidcountrycodeaudittrail", params);
+    }
+
+    getLoginIdAuditTrail(params) {
+        return this.doPut("getloginidaudittrail", params);
+    }
+
+    massUpdateAcIdBum(params) {
+        return this.doPut("massUpdateAcIdBum", params);
+    }
+
+    getCurrentBusinessUnitAuditTrail(params) {
+        return this.doPut("getcurrentbusinessunitaudittrail", params);
+    }
+
+    getAllBusinessUnits(params) {
+        return this.doPut("getAllBusinessUnits", params);
+    }
+
+    // Supplier Access
+    getLoginIdSupplierAccess ( params ) {
+        return this.doPut( 'getLoginIdSupplierAccess', params );
+    }
+
+    getLoginIdSupplierAccessAuditTrail ( params ) {
+        return this.doPut( 'getLoginIdSupplierAccessAuditTrail', params );
+    }
+
+    getLoginIdSupplierAccessAllBusinessUnits ( params ) {
+        return this.doPut( 'getLoginIdSupplierAccessAllBusinessUnits', params );
+    }
+
+    setDefaultLoginIdSupplierAccess ( params ) {
+        return this.doPut( 'setDefaultLoginIdSupplierAccess', params );
+    }
+
+    addLoginIdSupplierAccess ( params ) {
+        return this.doPut( 'saveOrUpdateLoginIdSupplierAccess', params );
+    }
+
+    deleteLoginIdSupplierAccess ( params ) {
+        return this.doPut( 'deleteLoginIdSupplierAccess', params );
+    }
+
+    // Project Access
+    getLoginIdProjectAccess ( params ) {
+        return this.doPut( 'getLoginIdProjectAccess', params );
+    }
+
+    getLoginIdProjectAccessAuditTrail ( params ) {
+        return this.doPut( 'getLoginIdProjectAccessAuditTrail', params );
+    }
+
+    getLoginIdProjectAccessAllBusinessUnits ( params ) {
+        return this.doPut( 'getLoginIdProjectAccessAllBusinessUnits', params );
+    }
+
+    addLoginIdProjectAccess ( params ) {
+        return this.doPut( 'saveOrUpdateLoginIdProjectAccess', params );
+    }
+
+    deleteLoginIdProjectAccess ( params ) {
+        return this.doPut( 'deleteLoginIdProjectAccess', params );
+    }
+
+    allowOrDenyProjects ( params ) {
+        return this.doPut( 'allowOrDenyProjects', params );
+    }
+
+
+    saveOrUpdateAccessControlModule( params ) {
+        return this.doPut( 'saveaccesscontrolmoduledata', params );
     }
 
     getOperationCodeAuditTrail ( params ) {
@@ -3023,10 +3570,11 @@ class DataService {
         return this.doPut( 'dataCapture/getAllElements', params );
     }
 
-    updateElement ( params ) {
-        return this.doPut( 'dataCapture/createOrUpdateElement', params );
+    updateRecordsToElementsRelation ( params ) {
+        return this.doPut( 'dataCapture/updateRecordsToElementsRelation', params );
     }
 
+    //TODO: Delete it if it's not used
     deleteElement ( params ) {
         return this.doPut( 'dataCapture/deleteElement', params );
     }
@@ -3035,16 +3583,45 @@ class DataService {
         return this.doPut( 'dataCapture/activationStatus', params );
     }
 
-    updateCustomDataCaptureActivationStatus ( params ) {
-        return this.doPut( 'dataCapture/activate', params );
+    // updateCustomDataCaptureActivationStatus ( params ) {
+    //     return this.doPut( 'dataCapture/activate', params );
+    // }
+
+    getSavedCustomElementDataForSn ( params ) {
+        return this.doPut( 'sn/dataCapture/getSavedData', params );
     }
 
-    getCustomElementsSavedData ( params ) {
-        return this.doPut( 'dataCapture/getSavedData', params );
+    saveCustomElementDataForSn ( params ) {
+        return this.doPut( 'sn/dataCapture/saveData', params );
     }
 
-    saveCustomElemenetsData ( params ) {
-        return this.doPut( 'dataCapture/saveData', params );
+    getSavedCustomElementDataForNc ( params ) {
+        return this.doPut( 'nc/dataCapture/getSavedData', params );
+    }
+
+    saveCustomElementDataForNc ( params ) {
+        return this.doPut( 'nc/dataCapture/saveData', params );
+    }
+
+    //Data segments
+    findCustomElement ( params ) {
+        return this.doPut( 'dataCapture/findElements', params );
+    }
+
+    getCustomElementByPk ( params ) {
+        return this.doPut( 'dataCapture/getElementByPk', params );
+    }
+
+    createOrUpdateCustomElement ( params ) {
+        return this.doPut( 'dataCapture/createOrUpdateCustomElement', params );
+    }
+
+    deleteCustomElement ( params ) {
+        return this.doPut( 'dataCapture/deleteCustomElement', params );
+    }
+
+    customElementAuditTrail ( params ) {
+        return this.doPut( 'dataCapture/dataSegment/auditTrail', params );
     }
 
     getMinStepSn ( params ) {
@@ -3251,7 +3828,7 @@ class DataService {
     }
 
     updateWorkOrderNotes ( params ) {
-        return this.doPut( ' wo/updateWorkOrderNotes', params );
+        return this.doPut( 'wo/updateWorkOrderNotes', params );
     }
 
     getWoSerialNumbers ( params ) {
@@ -3292,6 +3869,804 @@ class DataService {
 
     getRoutingAuditList ( params ) {
         return this.doPut( 'getRoutingAuditList', params );
+    }
+
+    getContractList ( params ) {
+        return this.doPut( 'ncGeneral/getContractList', params );
+    }
+
+    getContractLocationData ( params ) {
+        return this.doPut( 'ncGeneral/getContractLocationData', params );
+    }
+
+	saveContractToLocationCode ( params ) {
+        return this.doPut( 'ncGeneral/saveContractToLocationCode', params );
+    }
+
+    deleteContractToLocationCode ( params ) {
+        return this.doPut( 'ncGeneral/deleteContractToLocationCode', params );
+    }
+
+    getBinLocationList( params ) {
+        return this.doPut( 'cm/getBinLocationList', params );
+    }
+
+    saveUpdateBinLocation( params ) {
+        return this.doPut( 'cm/updateSaveBinLocation', params );
+    }
+
+    getCauseCodeList( params ) {
+        return this.doPut( 'cm/getCauseCodeList', params );
+    }
+
+    saveUpdateCauseCode( params ) {
+        return this.doPut( 'cm/updateSaveCauseCode', params );
+    }
+
+    saveUpdateCorrectiveActionCode( params ){
+        return this.doPut( 'cm/updateSaveCorrectiveActionCode', params );
+    }
+
+    getCorrectiveActionCodeList( params ){
+        return this.doPut( 'cm/getCorrectiveActionCodeList', params );
+    }
+
+    saveUpdateDesignAuthority( params ){
+        return this.doPut( 'cm/updateSaveDesignAuthority', params );
+    }
+
+    getDesignAuthorityList( params ){
+        return this.doPut( 'cm/getDesignAuthorityList', params );
+    }
+
+	getContractProgramData ( params ) {
+        return this.doPut( 'ncGeneral/getContractProgramData', params );
+    }
+
+    deleteContractToProgramCode ( params ) {
+        return this.doPut( 'ncGeneral/deleteContractToProgramCode', params );
+    }
+
+    saveContractToProgramCode ( params ) {
+        return this.doPut( 'ncGeneral/saveContractToProgramCode', params );
+    }
+
+    saveUpdateDispositionCode ( params ) {
+        return this.doPut( 'cm/updateSaveDispositionCode', params );
+    }
+
+// Security Group List
+    getSecurityGroupList(params) {
+        return this.doPut('getsecuritygrouplist', params);
+    }
+
+    getMenuItemAccessList(params) {
+        return this.doPut('getmenuitemaccesslist', params);
+    }
+
+    saveMenuItemAccessList(params){
+        return this.doPut('savemenuitemaccesslist', params);
+    }
+
+    saveUpdateDefectCode( params ){
+        return this.doPut( 'cm/updateSaveDefectCode', params );
+    }
+
+    getDefectLocationDefectData ( params ) {
+        return this.doPut( 'ncGeneral/getDefectLocationDefectData', params );
+    }
+
+    getNcdefectLocationList ( params ) {
+        return this.doPut( 'ncGeneral/getDefectLocationList', params );
+    }
+
+    deleteDefectLocationToDefectCode ( params ) {
+        return this.doPut( 'ncGeneral/deleteDefectLocationToDefectCode', params );
+    }
+
+    saveDefectLocationToDefectCode ( params ) {
+        return this.doPut( 'ncGeneral/saveDefectLocationToDefectCode', params );
+    }
+
+    getDefectLocationList( params ){
+        return this.doPut( 'cm/getDefectLocationList', params );
+    }
+
+    saveUpdateDefectLocation( params ){
+        return this.doPut( 'cm/updateSaveDefectLocation', params );
+    }
+
+    saveUpdateStandardClosure( params ){
+        return this.doPut( 'cm/updateSaveStandardClosure', params );
+    }
+
+    getStandardClosureList( params ){
+        return this.doPut( 'cm/getStandardClosureList', params );
+    }
+
+    getStandardDispositionList( params ){
+         return this.doPut( 'cm/getStandardDispositionList', params );
+    }
+
+    saveUpdateStandardDisposition( params ){
+       return this.doPut( 'cm/updateSaveStandardDisposition', params );
+    }
+
+    saveUpdateTaskCode( params ){
+        return this.doPut( 'cm/updateSaveTaskCode', params );
+    }
+
+    getTaskCodeList( params ){
+        return this.doPut( 'cm/getTaskCodeList', params );
+    }
+
+
+    getNcTaskPlanTemplateNameData ( params ) {
+        return this.doPut( 'ncGeneral/getNcTaskPlanTemplateNameData', params );
+    }
+
+    getTemplateNameList ( params ) {
+        return this.doPut( 'ncGeneral/getTemplateNameList', params );
+    }
+
+    saveNcTaskPlanTaskCodeTemplate ( params ) {
+        return this.doPut( 'ncGeneral/saveNcTaskPlanTaskCodeTemplate', params );
+    }
+
+    deleteTaskCodeTemplateData ( params ) {
+        return this.doPut( 'ncGeneral/deleteTaskCodeTemplateData', params );
+    }
+
+    saveTaskPlanUpperData ( params ) {
+        return this.doPut( 'ncGeneral/saveTaskPlanUpperData', params );
+    }
+
+    deleteTaskPlanUpperData ( params ) {
+        return this.doPut( 'ncGeneral/deleteTaskPlanUpperData', params );
+    }
+
+    saveUpdateComplaintCode( params ){
+        return this.doPut( 'cm/updateSaveComplaintCode', params );
+    }
+
+    getComplaintCodeList( params ){
+        return this.doPut( 'cm/getComplaintCodeList', params );
+    }
+
+    getDefectList ( params ) {
+        return this.doPut( 'ncGeneral/getDefectList', params );
+    }
+
+    getDefectFactoryData ( params ) {
+        return this.doPut( 'ncGeneral/getDefectFactoryData', params );
+    }
+
+	saveDefectToFactoryCode ( params ) {
+        return this.doPut( 'ncGeneral/saveDefectToFactoryCode', params );
+    }
+
+    deleteDefectToFactoryCode ( params ) {
+        return this.doPut( 'ncGeneral/deleteDefectToFactoryCode', params );
+    }
+
+    saveUpdateWorkCenter( params ){
+        return this.doPut( 'cm/updateSaveWorkCenter', params );
+    }
+
+    getModuleSetupData(params) {
+        return this.doPut('getmodulesetupdata', params);
+    }
+
+    saveOrUpdateNonConformanceModule(params) {
+        return this.doPut('savenonconformancemoduledata', params);
+    }
+
+    getWorkOrderTypeList( params ){
+        return this.doPut( 'cm/getWorkOrderTypeList', params );
+    }
+
+    saveUpdateWorkOrderType( params ){
+        return this.doPut( 'cm/updateSaveWorkOrderType', params );
+    }
+
+	getNcFactoryList ( params ) {
+        return this.doPut( 'ncGeneral/getFactoryList', params );
+    }
+
+    getFactoryDefectData ( params ) {
+        return this.doPut( 'ncGeneral/getFactoryDefectData', params );
+    }
+
+	saveFactoryToDefectCode ( params ) {
+        return this.doPut( 'ncGeneral/saveFactoryToDefectCode', params );
+    }
+
+    deleteFactoryToDefectCode ( params ) {
+        return this.doPut( 'ncGeneral/deleteFactoryToDefectCode', params );
+    }
+    saveUpdateProgramCode( params ){
+        return this.doPut( 'cm/updateSaveProgramCode', params );
+    }
+
+    getProgramCodeList( params ){
+        return this.doPut( 'cm/getProgramCodeList', params );
+    }
+
+    getAllBusinessUnitsDataForSecurityGroup(params){
+        return this.doPut('getLoginIdSecurityGroupListAllBusinessUnitsData',params);
+    }
+
+    getAuditTrailDataForSecurityGroup(params) {
+        return this.doPut('getLoginIdSecurityGroupListAuditTrailData',params);
+    }
+
+    getSecurityGroupListDataForLoginId(params) {
+        return this.doPut('getLoginIdSecurityGroupListData', params);
+    }
+
+    saveLoginIdSecurityGroupListData(params) {
+        return this.doPut('saveLoginIdSecurityGroupListData', params);
+    }
+
+    getFactoryOperationData ( params ) {
+        return this.doPut( 'ncGeneral/getFactoryOperationData', params );
+    }
+
+	saveFactoryToOperationCode ( params ) {
+        return this.doPut( 'ncGeneral/saveFactoryToOperationCode', params );
+    }
+
+    deleteFactoryToOperationCode ( params ) {
+        return this.doPut( 'ncGeneral/deleteFactoryToOperationCode', params );
+    }
+
+    getProcessList ( params ) {
+        return this.doPut( 'ncGeneral/getProcessList', params );
+    }
+
+    getProcessDefectData ( params ) {
+        return this.doPut( 'ncGeneral/getProcessDefectData', params );
+    }
+
+	saveProcessToDefectCode ( params ) {
+        return this.doPut( 'ncGeneral/saveProcessToDefectCode', params );
+    }
+
+    deleteProcessToDefectCode ( params ) {
+        return this.doPut( 'ncGeneral/deleteProcessToDefectCode', params );
+    }
+
+    getNCProgramList ( params ) {
+        return this.doPut( 'ncGeneral/getProgramList', params );
+    }
+
+    getProgramProjectData ( params ) {
+        return this.doPut( 'ncGeneral/getProgramProjectData', params );
+    }
+
+	saveProgramToProjectCode ( params ) {
+        return this.doPut( 'ncGeneral/saveProgramToProjectCode', params );
+    }
+
+    deleteProgramToProjectCode ( params ) {
+        return this.doPut( 'ncGeneral/deleteProgramToProjectCode', params );
+    }
+
+    getNCProjectList ( params ) {
+        return this.doPut( 'ncGeneral/getProjectList', params );
+    }
+
+    getProjectProgramData ( params ) {
+        return this.doPut( 'ncGeneral/getProjectProgramData', params );
+    }
+
+	saveProjectToProgramCode ( params ) {
+        return this.doPut( 'ncGeneral/saveProjectToProgramCode', params );
+    }
+
+    deleteProjectToProgramCode ( params ) {
+        return this.doPut( 'ncGeneral/deleteProjectToProgramCode', params );
+    }
+
+    getProgramNcrApprovalData ( params ) {
+        return this.doPut( 'ncGeneral/getProgramNcrApprovalData', params );
+    }
+
+	saveProgramToNcrApprovalCode ( params ) {
+        return this.doPut( 'ncGeneral/saveProgramToNcrApprovalCode', params );
+    }
+
+    deleteProgramToNcrApprovalCode ( params ) {
+        return this.doPut( 'ncGeneral/deleteProgramToNcrApprovalCode', params );
+    }
+
+    getProjectNcrApprovalData ( params ) {
+        return this.doPut( 'ncGeneral/getProjectNcrApprovalData', params );
+    }
+
+	saveProjectToNcrApprovalCode ( params ) {
+        return this.doPut( 'ncGeneral/saveProjectToNcrApprovalCode', params );
+    }
+
+    deleteProjectToNcrApprovalCode ( params ) {
+        return this.doPut( 'ncGeneral/deleteProjectToNcrApprovalCode', params );
+    }
+
+    getFactoryDispCommentsData ( params ) {
+        return this.doPut( 'ncGeneral/getFactoryDispCommentsData', params );
+    }
+
+	saveFactoryToDispComment ( params ) {
+        return this.doPut( 'ncGeneral/saveFactoryToDispComment', params );
+    }
+
+    deleteFactoryToDispositionComment ( params ) {
+        return this.doPut( 'ncGeneral/deleteFactoryToDispositionComment', params );
+    }
+
+    getNcProcessReportTypeList( params ){
+        return this.doPut( 'nc/getNcProcessReportTypeList', params );
+    }
+
+    saveUpdateNcProcessReportType( params ){
+        return this.doPut( 'nc/saveUpdateNcProcessReportType', params );
+    }
+
+    getLoginIdExportLicenseList ( params ) {
+        return this.doPut( 'getLoginIdExportLicenseList', params );
+    }
+
+    getDayOfWeekData ( params ) {
+        return this.doPut( 'getDayOfWeekData', params );
+    }
+
+    deleteDayData ( params ) {
+        return this.doPut( 'deleteDayData', params );
+    }
+
+    saveDayData( params ){
+        return this.doPut( 'saveDayData', params );
+    }
+
+    getNcListForEsca( params ){
+        return this.doPut( 'ncGeneral/getNcListForEsca', params );
+    }
+
+    saveEscalationData( params ){
+        return this.doPut( 'ncGeneral/saveEscalationData', params );
+    }
+
+    getNcTypeCaRelation( params ){
+        return this.doPut( 'nc/getNcTypeCaRelation', params );
+    }
+
+    findBinLocList(params) {
+        return this.doPut('find/binLocationList', params);
+    }
+
+    updateNcTypeCaRelation(params) {
+        return this.doPut( 'nc/updateNcTypeCaRelation', params );
+    }
+
+    getDepartmentListForCodeMaintenance(params) {
+        return this.doPut('cm/getDepartmentListForCodeMaintenance',params);
+    }
+
+    getRecordLockQueryResult(params) {
+        return this.doPut('getRecordLockQueryResult', params);
+    }
+
+    saveOrUpdateDepartmentListForCodeMaintenance(params) {
+        return this.doPut('cm/saveOrUpdateDepartmentListForCodeMaintenance', params);
+    }
+
+    // Subscription Identifier Maintenance
+    getSubscriptionIdentsForCodeMaintenance(params) {
+        return this.doPut('cm/getSubscriptionIdentsForCodeMaintenance',params);
+    }
+
+    saveOrUpdateSubscriptionIdentForCodeMaintenance(params) {
+        return this.doPut('cm/saveOrUpdateSubscriptionIdentForCodeMaintenance', params);
+    }
+
+    // Work Shift Maintenance
+    getWorkShiftsForCodeMaintenance(params) {
+        return this.doPut('cm/getWorkShiftsForCodeMaintenance',params);
+    }
+
+    saveOrUpdateWorkShiftForCodeMaintenance(params) {
+        return this.doPut('cm/saveOrUpdateWorkShiftForCodeMaintenance', params);
+    }
+
+    getCountryCodeQueryResult(params) {
+        return this.doPut("cm/getCountryCodeQueryResult", params);
+    }
+
+    saveOrUpdateCountryCode(params) {
+        return this.doPut("cm/saveOrUpdateCountryCode", params);
+    }
+
+    //Record Lock
+    getSecurityGroupQueryResult( params ) {
+        return this.doPut("securityGroup/query", params);
+    }
+
+    saveOrUpdateSecurityGroup( params ) {
+        return this.doPut("securityGroup/saveOrUpdate", params);
+    }
+
+    getSecGrpToApprRelList( params ) {
+        return this.doPut("securityGroup/apprGrpRel/list", params);
+    }
+
+    updateSecGrpToApprRel( params ) {
+        return this.doPut("securityGroup/apprGrpRel/update", params);
+    }
+
+    getSecGrpToNcTypeRelList( params ) {
+        return this.doPut("securityGroup/ncTypeRel/list", params);
+    }
+
+    updateSecGrpToNcTypeRel( params ) {
+        return this.doPut("securityGroup/ncTypeRel/update", params);
+    }
+
+    getSecGrpToAmTypeRelList( params ) {
+        return this.doPut("securityGroup/amTypeRel/list", params);
+    }
+
+    updateSecGrpToAmTypeRel( params ) {
+        return this.doPut("securityGroup/amTypeRel/update", params);
+    }
+
+    getSecGrpToCaTypeRelList( params ) {
+        return this.doPut("securityGroup/caTypeRel/list", params);
+    }
+
+    updateSecGrpToCaTypeRel( params ) {
+        return this.doPut("securityGroup/caTypeRel/update", params);
+    }
+
+    getSecGrpToChTypeRelList( params ) {
+        return this.doPut("securityGroup/chTypeRel/list", params);
+    }
+
+    updateSecGrpToChTypeRel( params ) {
+        return this.doPut("securityGroup/chTypeRel/update", params);
+    }
+
+    getSecGrpToDmTypeRelList( params ) {
+        return this.doPut("securityGroup/dmTypeRel/list", params);
+    }
+
+    updateSecGrpToDmTypeRel( params ) {
+        return this.doPut("securityGroup/dmTypeRel/update", params);
+    }
+
+    getSecGrpToSprTypeRelList( params ) {
+        return this.doPut("securityGroup/sprTypeRel/list", params);
+    }
+
+    updateSecGrpToSprTypeRel( params ) {
+        return this.doPut("securityGroup/sprTypeRel/update", params);
+    }
+
+    getSecGrpToDispCdRelList( params ) {
+        return this.doPut("securityGroup/dispCdRel/list", params);
+    }
+
+    updateSecGrpToDispCdRel( params ) {
+        return this.doPut("securityGroup/dispCdRel/update", params);
+    }
+
+    getActiveTypeList( params ) {
+        return this.doPut("securityGroup/getAllActiveType", params);
+    }
+
+
+    findApprovalGroup(params) {
+        return this.doPut("ac/getApprovalGroupsList", params);
+    }
+
+    updateApprovalGroup(params) {
+        return this.doPut("ac/updateApprovalGroup", params);
+    }
+
+    getApprovalLoginIdRelation(params) {
+        return this.doPut("ac/getApprGroupsRelationList", params);
+    }
+
+    updateApprovalLoginIdRelation(params) {
+        return this.doPut("ac/updateApprovalGroupRel", params);
+    }
+
+    removeApprovalLoginIdRelation(params) {
+        return this.doPut("ac/removeApprovalGroupRel", params);
+    }
+
+    getApprGrpRelationOverview(params) {
+        return this.doPut("ac/getApprGrpRelationOverview", params);
+    }
+
+    //Record Lock
+    saveOrUpdateRecordLock(params) {
+        return this.doPut("saveOrUpdateRecordLock", params);
+    }
+
+    unlockRecordLocks(params) {
+        return this.doPut("unlockRecordLocks", params);
+    }
+
+    deleteRecordLock(params) {
+        return this.doPut("deleteRecordLock", params);
+    }
+
+    getCustomerMasterQueryResult(params) {
+        return this.doPut("cm/getCustomerMasterQueryResult", params);
+    }
+
+    getCustomerSites(params) {
+        return this.doPut("cm/getCustomerSites", params);
+    }
+
+    // RI Group
+    queryRIList(params) {
+        return this.doPut("ri/queryRIList", params);
+    }
+
+    getRIIdent(params) {
+        return this.doPut("ri/getRiIdentRecord", params);
+    }
+
+    updateRiIdentificationRecord(params) {
+        return this.doPut("ri/updateRiIdentRecord", params);
+    }
+
+    getRiCriteriaPreview(params) {
+        return this.doPut("ri/getRiCriteriaPreview", params);
+    }
+
+    getRiCriteriaList(params) {
+        return this.doPut("ri/getRiCriteriaList", params);
+    }
+
+    getPartFamilies(params) {
+        return this.doPut("itemMaster/getPartFamilies", params);
+    }
+
+    //AC Business Unit Setup
+    getAllBusinessUnitList(){
+        return this.doPut("/getAllBusinessUnitObjList");
+    }
+
+    saveOrUpdateBusinessUnit(params){
+        return this.doPut("/saveOrUpdateBusinessUnit", params);
+    }
+
+    getBusinessUnitHistory(params){
+        return this.doPut("/getBusinessUnitHistory", params);
+    }
+
+    //Global product Parameters
+    getGSetup(params){
+        return this.doPut("gSetup/get", params);
+    }
+
+    updateGSetup(params) {
+        return this.doPut("gSetup/update", params);
+    }
+
+    getGSetupHist(params){
+        return this.doPut("gSetup/hist", params);
+    }
+
+
+    // Warehouse
+    getWarehouseQueryResult(params) {
+        return this.doPut("cm/getWarehouseQueryResult", params);
+    }
+
+    saveOrUpdateWarehouse(params) {
+        return this.doPut("cm/saveOrUpdateWarehouse", params);
+    }
+
+    getWarehouseItemRelationList(params) {
+        return this.doPut("cm/getWarehouseItemRelationList", params);
+    }
+
+    updateWarehouseItemRelations(params) {
+        return this.doPut("cm/updateWarehouseItemRelations", params);
+    }
+
+    saveUpdateGeneralCustomerData(params) {
+        return this.doPut("cm/saveUpdateGeneralCustomerData", params);
+    }
+
+    saveUpdateCustomerAddress(params) {
+        return this.doPut("cm/saveUpdateCustomerAddress", params);
+    }
+    saveOrUpdateSecurityGroup(params) {
+        return this.doPut("securityGroup/saveOrUpdate", params);
+    }
+
+    getSecGrpToLoginIdList(params) {
+        return this.doPut("securityGroup/loginId/list", params);
+    }
+
+    deleteCustomerAddress(params) {
+        return this.doPut("cm/deleteCustomerAddress", params);
+    }
+
+    saveUpdateFactoryCode( params ){
+        return this.doPut( 'cm/updateSaveFactoryCode', params );
+    }
+
+    listFactoryCodes(params) {
+        return this.doPut("cm/listFactoryCodes", params);
+    }
+
+    saveUpdateCommodityCode( params ){
+        return this.doPut( 'cm/updateSaveCommodityCode', params );
+    }
+
+    listCommodityCodes(params) {
+        return this.doPut("cm/listCommodityCodes", params);
+    }
+
+    saveUpdateCommodityCodeLoginIdRelation(params){
+        return this.doPut('cm/updateSaveCommodityCodeLoginIdRelation', params);
+    }
+
+    listCommodityCodeLoginIdRelations(params){
+        return this.doPut('cm/listCommodityCodeLoginIdRelations', params);
+    }
+
+    getCustomerSiteContactData(params) {
+        return this.doPut("cm/getCustomerSiteContactData", params);
+    }
+
+    deleteCustomerContact(params) {
+        return this.doPut("cm/deleteCustomerContact", params);
+    }
+
+    saveUpdateCustomerContact(params) {
+        return this.doPut("cm/saveUpdateCustomerContact", params);
+    }
+
+    getToolForBuCreate(params) {
+        return this.doPut("getToolForBuCreate", params);
+    }
+
+
+    saveUpdateCustomerPartRel(params) {
+        return this.doPut("saveUpdateCustomerPartRel", params);
+    }
+
+    deleteCustomerPartRel(params) {
+        return this.doPut("deleteCustomerPartRel", params);
+    }
+    
+    inactivateCustomer(params) {
+        return this.doPut("inactivateCustomer", params);
+    }
+
+    reactivateCustomer(params) {
+        return this.doPut("reactivateCustomer", params);
+    }
+	
+    getAllowedModules(params) {
+        return this.doPut("getAllowedModules", params);
+    }
+
+    listClauseCodes(params) {
+        return this.doPut('cm/listClauseCodes', params);
+    }
+
+    listCommodityCodeClauseCodeRelations(params) {
+        return this.doPut('cm/listCommodityCodeClauseCodeRelations', params);
+    }
+
+    saveUpdateCommodityCodeClauseCodeRelation(params) {
+        return this.doPut('cm/updateSaveCommodityCodeClauseCodeRelation', params);
+    }
+
+    listPartGroups(params) {
+        return this.doPut('cm/listPartGroups', params);
+    }
+
+    saveUpdatePartGroup(params) {
+        return this.doPut('cm/updateSavePartGroup', params);
+    }
+
+    listPartGroupClauseCodeRelations(params) {
+        return this.doPut('cm/listPartGroupClauseCodeRelations', params);
+    }
+
+    saveUpdatePartGroupClauseCodeRelation(params) {
+        return this.doPut('cm/updateSavePartGroupClauseCodeRelation', params);
+    }
+
+    getExportLicenseQueryResult(params) {
+        return this.doPut('exportLicense/query', params);
+    }
+
+    getExportLicenseData(params) {
+        return this.doPut('exportLicense/get', params);
+    }
+    
+    saveUpdateExportLicenseData (params){
+        return this.doPut('exportLicense/update', params);
+    }
+
+    getAllLowerLevelPartList (params){
+        return this.doPut('/tc/getSnBOMLower', params);
+    }
+    
+    listLocationCodes(params) {
+        return this.doPut('cm/getLocationCodeList', params);
+    }
+
+    saveUpdateLocationCode(params) {
+        return this.doPut('cm/saveOrUpdateLocationCode', params);
+    }
+
+    listLocationCodeBinLocations(params) {
+        return this.doPut('cm/locCodeBinRelList', params);
+    }
+
+    saveUpdateLocationCodeBinLocation(params){
+        return this.doPut('cm/locCodeBinRelUpdate', params);
+    }
+
+    getExportLicenseAuditTrailData(params){
+        return this.doPut('exportLicense/auditTrailList', params);
+    }
+    AmTypeToCommCritAuditList(params){
+       return this.doPut('audit/AmTypeToCommCritAuditList', params); 
+    }
+
+    saveAMPartGroupToCommonCritData(params) {
+        return this.doPut('audit/amPartGroupToCommonCritSaveOrUpdate', params);
+    }
+
+    getAMPartGroupToCommonCriteriaList(params) {
+        return this.doPut('audit/getAmPartGroupToCommonCritRelList', params);
+    }
+
+    getCaActionHistoryList(params) {
+        return this.doPut('ca/getCaActionHistoryList', params);
+    }
+
+    getCaCodeList(params) {
+        return this.doPut('ca/getCaCodeList', params);
+    }
+
+    findAuditTypeList(params) {
+        return this.doPut('audit/amTypeFindForm', params);
+    }
+
+    updateAmCommonCriteria(params) {
+        return this.doPut('audit/updateAmCommonCriteria', params);
+    }
+
+    getAmCommonCriteriaHistory(params) {
+        return this.doPut('audit/getAmCommonCriteriaHist', params);
+    }
+
+    queryAmSpecificCriteria(params) {
+        return this.doPut('audit/getAmSpecificCriteriaList', params);
+    }
+
+    updateAmSpecificCriteria(params) {
+        return this.doPut('audit/updateAmSpecificCriteria', params);
+    }
+
+    getAmSpecificCriteriaHistory(params) {
+        return this.doPut('audit/getAmSpecificCriteriaHist', params);
+    }
+
+    getAmCriteriaDropDownInfo(params) {
+        return this.doPut('audit/getAmCriteriaDropDownInfo', params);
     }
 
     static factory ( $q, $http, restService ) {

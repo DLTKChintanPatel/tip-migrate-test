@@ -30,7 +30,7 @@
                                 <input type="number" class="form-control" ng-model="vm.domain.queryData.routingNumber">
                             </div>
                             <div class="col-md-6" style="padding-top: 20px">
-                                <div dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.routingReleased" ></div><label> {{vm.vari[0].ROUTING_RELEASED}}</label>
+                                <div id="routingReleased" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.routingReleased" ></div><label> {{vm.vari[0].ROUTING_RELEASED}}</label>
                             </div>
                         </div>
                         <div class="row">
@@ -79,18 +79,18 @@
                         <label class="sr-cat-header-fontsize wrap-lablel" style="width:160px" ng-attr-title="{{vm.vari[0].ROUTING_TYPE}}">{{vm.vari[0].ROUTING_TYPE}}</label>
                         <div class="row">
                             <div class="col-md-6">
-                                <div dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-change="vm.queryRouteTypeChange('primary')" ng-model="vm.queryRouteType.primary" ></div><label> {{vm.vari[0].PRIMARY}}</label>
+                                <div id="primary" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-change="vm.queryRouteTypeChange('primary')" ng-model="vm.queryRouteType.primary" ></div><label> {{vm.vari[0].PRIMARY}}</label>
                             </div>
                             <div class="col-md-6">
-                                <div dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-change="vm.queryRouteTypeChange('standard')" ng-model="vm.queryRouteType.standard" ></div><label> {{vm.vari[0].STANDARD}}</label>
+                                <div id="standard" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-change="vm.queryRouteTypeChange('standard')" ng-model="vm.queryRouteType.standard" ></div><label> {{vm.vari[0].STANDARD}}</label>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-6">
-                                <div dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-change="vm.queryRouteTypeChange('rework')" ng-model="vm.queryRouteType.rework" ></div><label> {{vm.vari[0].REWORK}}</label>
+                                <div id="rework" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-change="vm.queryRouteTypeChange('rework')" ng-model="vm.queryRouteType.rework" ></div><label> {{vm.vari[0].REWORK}}</label>
                             </div>
                             <div class="col-md-6">
-                                <div dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-change="vm.queryRouteTypeChange('other')" ng-model="vm.queryRouteType.other" ></div><label> {{vm.vari[0].OTHER}}</label>
+                                <div id="other" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-change="vm.queryRouteTypeChange('other')" ng-model="vm.queryRouteType.other" ></div><label> {{vm.vari[0].OTHER}}</label>
                             </div>
                         </div>
                         <label class="sr-cat-header-fontsize wrap-lablel" style="width:160px" ng-attr-title="{{vm.vari[0].OPERATION_STEP_RELATION}}">{{vm.vari[0].OPERATION_STEP_RELATION}}</label>
@@ -164,7 +164,7 @@
                 <div class="row">
                     <div class="col-sm-12 col-md-4 col-lg-4 has-feedback">
                         <label for="mdWorkOrder">{{vm.vari[0].WORK_ORDER}}</label>
-                        <input class="form-control  text-uppercase input-sm uppercase" ng-model="vm.domain.dataObject.mdWorkOrder">
+                        <input class="form-control   input-sm uppercase" ng-model="vm.domain.dataObject.mdWorkOrder" capitalize="true">
                         <span ng-click="vm.queryWorkOrder()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                             class="form-control-feedback">
                             <i class="fa fa-ellipsis-v"></i>
@@ -177,25 +177,25 @@
                     </div>
                     <div class="col-sm-12 col-md-4 col-lg-4">
                         <label for="mdWOType">{{vm.vari[0].WORK_ORDER_TYPE}}</label>
-                        <input class="form-control  text-uppercase input-sm" ng-model="vm.domain.dataObject.mdWOType">
+                        <input class="form-control   input-sm" ng-model="vm.domain.dataObject.mdWOType" capitalize="true">
                     </div>
                 </div>
         
                 <div class="row">
                     <div class="col-sm-12 col-md-4 col-lg-4 has-feedback">
                         <label for="mdPartNumber">{{vm.vari[0].PART_NUMBER}}</label>
-                        <input class="form-control  text-uppercase input-sm" ng-model="vm.domain.dataObject.mdPartNumber">
+                        <input class="form-control   input-sm" ng-model="vm.domain.dataObject.mdPartNumber" capitalize="true">
                         <span ng-click="vm.insertPartNumber()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
                             <i class="fa fa-ellipsis-v"></i>
                         </span>
                     </div>
                     <div class="col-sm-12 col-md-4 col-lg-4">
                         <label for="mdPartRevision">{{vm.vari[0].PART_REVISION}}</label>
-                        <input class="form-control  text-uppercase input-sm" ng-model="vm.domain.dataObject.mdPartRevision">
+                        <input class="form-control   input-sm" ng-model="vm.domain.dataObject.mdPartRevision" capitalize="true">
                     </div>
                     <div class="col-sm-12 col-md-4 col-lg-4">
                         <label for="mdSNPatternFormat">{{vm.vari[0].SN_PATTERN_FORMAT}}</label>
-                        <input class="form-control  text-uppercase input-sm" ng-model="vm.domain.dataObject.mdSNPatternFormat">
+                        <input class="form-control   input-sm" ng-model="vm.domain.dataObject.mdSNPatternFormat" capitalize="true">
                     </div>
                 </div>
         
@@ -206,11 +206,11 @@
                     </div>
                     <div class="col-sm-12 col-md-4 col-lg-4">
                         <label for="mdSubJobNumber">{{vm.vari[0].SUB_JOB_NUMBER}}</label>
-                        <input class="form-control  text-uppercase input-sm" ng-model="vm.domain.dataObject.mdSubJobNumber">
+                        <input class="form-control   input-sm" ng-model="vm.domain.dataObject.mdSubJobNumber" capitalize="true">
                     </div>
                     <div class="col-sm-12 col-md-4 col-lg-4 has-feedback">
                         <label for="mdCustomerNumber">{{vm.vari[0].CUSTOMER_NUM}}</label>
-                        <input class="form-control  text-uppercase input-sm" ng-model="vm.domain.dataObject.mdCustomerNumber">
+                        <input class="form-control   input-sm" ng-model="vm.domain.dataObject.mdCustomerNumber" capitalize="true">
                         <span ng-click="vm.openCustomerFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                         <!-- <span ng-click="vm.queryCustomer()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
                             <i class="fa fa-ellipsis-v"></i>
@@ -221,7 +221,7 @@
                 <div class="row">
                     <div class="col-sm-12 col-md-4 col-lg-4">
                         <label for="mdOrderQty">{{vm.vari[0].ORDER_QUANTITY}}</label>
-                        <input type="number" class="form-control  text-uppercase input-sm" ng-model="vm.domain.dataObject.mdOrderQty">
+                        <input type="number" class="form-control   input-sm" ng-model="vm.domain.dataObject.mdOrderQty" >
                     </div>
                     <div class="col-sm-12 col-md-4 col-lg-4">
                         <label for="mdDateReleased">{{vm.vari[0].DATE_RELEASED}}</label>
@@ -236,69 +236,69 @@
                 <div class="row">
                     <div class="col-sm-12 col-md-4 col-lg-4 has-feedback">
                         <label for="mdContract">{{vm.vari[0].CONTRACT}}</label>
-                        <input class="form-control  text-uppercase input-sm" ng-model="vm.domain.dataObject.mdContract">
+                        <input class="form-control   input-sm" ng-model="vm.domain.dataObject.mdContract" capitalize="true">
                         <span ng-click="vm.openContractFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
                             <i class="fa fa-ellipsis-v"></i>
                         </span>
                     </div>
                     <div class="col-sm-12 col-md-4 col-lg-4">
                         <label for="mdWOPriority">{{vm.vari[0].WORK_ORDER_PRIORITY}}</label>
-                        <input type="number" class="form-control  text-uppercase input-sm" ng-model="vm.domain.dataObject.mdWOPriority">
+                        <input type="number" class="form-control   input-sm" ng-model="vm.domain.dataObject.mdWOPriority" >
                     </div>
                     <div class="col-sm-12 col-md-4 col-lg-4">
                         <label for="mdWOOffset">{{vm.vari[0].WORKORDER_OFFSET}}</label>
-                        <input type="number" class="form-control  text-uppercase input-sm" ng-model="vm.domain.dataObject.mdWOOffset">
+                        <input type="number" class="form-control   input-sm" ng-model="vm.domain.dataObject.mdWOOffset" >
                     </div>
                 </div>
         
                 <div class="row">
                     <div class="col-sm-12 col-md-4 col-lg-4 has-feedback">
                         <label for="mdPlanner">{{vm.vari[0].PLANNER}}</label>
-                        <input class="form-control  text-uppercase input-sm" ng-model="vm.domain.dataObject.mdPlanner">
+                        <input class="form-control   input-sm" ng-model="vm.domain.dataObject.mdPlanner" capitalize="true">
                         <span ng-click="vm.drilldownPlanner()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback glyphicon glyphicon-question-sign"></span>
                     </div>
                     <div class="col-sm-12 col-md-4 col-lg-4 has-feedback">
                         <label for="mdProject">{{vm.vari[0].PROJECT}}</label>
-                        <input class="form-control  text-uppercase input-sm" ng-model="vm.domain.dataObject.mdProject">
+                        <input class="form-control   input-sm" ng-model="vm.domain.dataObject.mdProject" capitalize="true">
                         <span ng-click="vm.openProjectFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
                             <i class="fa fa-ellipsis-v"></i>
                         </span>
                     </div>
                     <div class="col-sm-12 col-md-4 col-lg-4">
                         <label for="mdBOMConfigID">{{vm.vari[0].BOM_CONF_ID}}</label>
-                        <input class="form-control  text-uppercase input-sm" ng-model="vm.domain.dataObject.mdBOMConfigID">
+                        <input class="form-control   input-sm" ng-model="vm.domain.dataObject.mdBOMConfigID" capitalize="true">
                     </div>
                 </div>
         
                 <div class="row">
                     <div class="col-sm-12 col-md-4 col-lg-4 has-feedback">
                         <label for="mdProductGroup">{{vm.vari[0].PRODUCT_GROUP}}</label>
-                        <input class="form-control  text-uppercase input-sm" ng-model="vm.domain.dataObject.mdProductGroup">
+                        <input class="form-control   input-sm" ng-model="vm.domain.dataObject.mdProductGroup" capitalize="true">
                         <span ng-click="vm.queryProductGroup()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
                             <i class="fa fa-ellipsis-v"></i>
                         </span>
                     </div>
                     <div class="col-sm-12 col-md-4 col-lg-4 has-feedback">
                         <label for="mdProdSubGroup">{{vm.vari[0].PROD_SUB_GROUP}}</label>
-                        <input class="form-control  text-uppercase input-sm" ng-model="vm.domain.dataObject.mdProdSubGroup">
+                        <input class="form-control   input-sm" ng-model="vm.domain.dataObject.mdProdSubGroup" capitalize="true">
                         <span ng-click="vm.openProductSubGroupFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
                             <i class="fa fa-ellipsis-v"></i>
                         </span>
                     </div>
                     <div class="col-sm-12 col-md-4 col-lg-4">
                         <label for="mdAcctClassCode">{{vm.vari[0].ACCT_CLASS_CODE}}</label>
-                        <input class="form-control  text-uppercase input-sm" ng-model="vm.domain.dataObject.mdAcctClassCode">
+                        <input class="form-control   input-sm" ng-model="vm.domain.dataObject.mdAcctClassCode" capitalize="true">
                     </div>
                 </div>
         
                 <div class="row">
                     <div class="col-sm-12 col-md-4 col-lg-4">
                         <label for="mdRepairNum">{{vm.vari[0].REPAIR_NUMBER}}</label>
-                        <input class="form-control  text-uppercase input-sm" ng-model="vm.domain.dataObject.mdRepairNum">
+                        <input class="form-control   input-sm" ng-model="vm.domain.dataObject.mdRepairNum" capitalize="true">
                     </div>
                     <div class="col-sm-12 col-md-4 col-lg-4 has-feedback">
                         <label for="mdWorkSupervisor">{{vm.vari[0].WORK_SUPERVISOR}}</label>
-                        <input class="form-control  text-uppercase input-sm" ng-model="vm.domain.dataObject.mdWorkSupervisor">
+                        <input class="form-control   input-sm" ng-model="vm.domain.dataObject.mdWorkSupervisor" capitalize="true">
                         <span ng-click="vm.drilldownSupervisor()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback glyphicon glyphicon-question-sign"></span>
                     </div>
                     <div class="col-sm-12 col-md-4 col-lg-4">
@@ -314,10 +314,10 @@
                     </div>
                     <div class="col-sm-12 col-md-4 col-lg-4">
                         <label for="mdSerialNumber">{{vm.vari[0].SERIAL_NUMBER}}</label>
-                        <input class="form-control  text-uppercase input-sm" ng-model="vm.domain.dataObject.mdSerialNumber">
+                        <input class="form-control   input-sm" ng-model="vm.domain.dataObject.mdSerialNumber" capitalize="true">
                     </div>
                     <div class="col-sm-12 col-md-4 col-lg-4">
-                        <div dx-check-box="{value: undefined}" ng-model="vm.domain.dataObject.mdCurrentSNAssignment"></div>
+                        <div id="mdCurrentSNAssignment" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.dataObject.mdCurrentSNAssignment"></div>
                         <label style="margin-left:5px;">{{vm.vari[0].CURRENT_SN_ASSIG_ONLY}}</label>
                     </div>
                 </div>
@@ -325,29 +325,29 @@
                 <div class="row">
                     <div class="col-sm-12 col-md-4 col-lg-4">
                         <label for="mdPartStandardCost">{{vm.vari[0].PART_STANDARD_COST}}</label>
-                        <input type="number" class="form-control  text-uppercase input-sm" ng-model="vm.domain.dataObject.mdPartStandardCost">
+                        <input type="number" class="form-control   input-sm" ng-model="vm.domain.dataObject.mdPartStandardCost" >
                     </div>
                     <div class="col-sm-12 col-md-4 col-lg-4">
                         <label for="mdActualCost">{{vm.vari[0].ACTUAL_COST}}</label>
-                        <input type="number" class="form-control  text-uppercase input-sm" ng-model="vm.domain.dataObject.mdActualCost">
+                        <input type="number" class="form-control   input-sm" ng-model="vm.domain.dataObject.mdActualCost" >
                     </div>
                     <div class="col-sm-12 col-md-4 col-lg-4">
                         <label for="mdTotalIncurCost">{{vm.vari[0].TOTAL_INCUR_COST}}</label>
-                        <input type="number" class="form-control  text-uppercase input-sm" ng-model="vm.domain.dataObject.mdTotalIncurCost">
+                        <input type="number" class="form-control   input-sm" ng-model="vm.domain.dataObject.mdTotalIncurCost">
                     </div>
                 </div>
                 <div class="grooveBorder row" style="margin-top: 10px;">
                     <div class="row">
                         <div class="col-sm-12 col-md-4 col-lg-4 has-feedback">
                             <label for="mdRoutingTemplateUsed">{{vm.vari[0].ROUTING_TEMPLATE_USED}}</label>
-                            <input type="number" class="form-control  text-uppercase input-sm" ng-model="vm.domain.dataObject.mdRoutingTemplateUsed">
+                            <input type="text" class="form-control   input-sm" ng-model="vm.domain.dataObject.mdRoutingTemplateUsed" >
                             <span ng-click="vm.openRouteCode()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
                                 <i class="fa fa-ellipsis-v"></i>
                             </span>
                         </div>
                         <div class="col-sm-12 col-md-4 col-lg-4">
                             <label for="mdRoutingTemplateRev">{{vm.vari[0].ROUTE_TEMPLATE_REV}}</label>
-                            <input type="number" class="form-control  text-uppercase input-sm" ng-model="vm.domain.dataObject.mdRoutingTemplateRev">
+                            <input type="number" class="form-control   input-sm" ng-model="vm.domain.dataObject.mdRoutingTemplateRev" >
                         </div>
                         <div class="col-sm-12 col-md-4 col-lg-4">
                         </div>
@@ -356,11 +356,11 @@
                     <div class="row">
                         <div class="col-sm-12 col-md-4 col-lg-4">
                             <label for="mdRoutingNum">{{vm.vari[0].ROUTING_NUMBER}}</label>
-                            <input class="form-control  text-uppercase input-sm" ng-model="vm.domain.dataObject.mdRoutingNum">
+                            <input class="form-control   input-sm" ng-model="vm.domain.dataObject.mdRoutingNum" capitalize="true">
                         </div>
                         <div class="col-sm-12 col-md-4 col-lg-4">
                             <label for="mdMRPRev">{{vm.vari[0].MRP_REVISION}}</label>
-                            <input class="form-control  text-uppercase input-sm" ng-model="vm.domain.dataObject.mdMRPRev">
+                            <input class="form-control   input-sm" ng-model="vm.domain.dataObject.mdMRPRev" capitalize="true">
                         </div>
                         <div class="col-sm-12 col-md-4 col-lg-4">
                         </div>
@@ -368,11 +368,11 @@
         
                     <div class="row">
                         <div class="col-sm-12 col-md-4 col-lg-4">
-                            <div dx-check-box="{value: undefined}" ng-model="vm.domain.dataObject.routingReleased"></div>
+                            <div id="routingReleased" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.dataObject.routingReleased"></div>
                             <label style="margin-left:5px;">{{vm.vari[0].ROUTING_RELEASED}}</label>
                         </div>
                         <div class="col-sm-12 col-md-4 col-lg-4">
-                            <div dx-check-box="{value: undefined}" ng-model="vm.domain.dataObject.fromHost"></div>
+                            <div id="fromHost" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.dataObject.fromHost"></div>
                             <label style="margin-left:5px;">{{vm.vari[0].FROM_HOST}}</label>
                         </div>
                         <div class="col-sm-12 col-md-4 col-lg-4">
@@ -383,14 +383,14 @@
                     <div class="row">
                         <div class="col-sm-12 col-md-4 col-lg-4 has-feedback">
                             <label for="mdWOTemplateUsed">{{vm.vari[0].WORK_ORDER_TEMPLATE_USED}}</label>
-                            <input class="form-control  text-uppercase input-sm" ng-model="vm.domain.dataObject.mdWOTemplateUsed">
+                            <input class="form-control   input-sm" ng-model="vm.domain.dataObject.mdWOTemplateUsed" capitalize="true">
                             <span class="form-control-feedback" ng-click="vm.openWorkOrderFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)">
                                 <i class="fa fa-ellipsis-v"></i>
                             </span>
                         </div>
                         <div class="col-sm-12 col-md-4 col-lg-4">
                             <label for="mdWOTemplateRev">{{vm.vari[0].WO_TEMPLATE_REV}}</label>
-                            <input type="number" class="form-control  text-uppercase input-sm" ng-model="vm.domain.dataObject.mdWOTemplateRev">
+                            <input type="number" class="form-control   input-sm" ng-model="vm.domain.dataObject.mdWOTemplateRev" >
                         </div>
                         <div class="col-sm-12 col-md-4 col-lg-4">
                         </div>

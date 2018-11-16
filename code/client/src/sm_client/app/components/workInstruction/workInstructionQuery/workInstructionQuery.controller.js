@@ -1,4 +1,4 @@
-// LINT_TAG B5EBDA088E4AF7C6AF7ADB033D5E66BB6125D0C91E231D8464B96525AA5BFE9F
+// LINT_TAG F2BFBA9F8A3EF476E35B6EC6C99B4256218E030DE0FE0FA6E6F315A913885FA
 'use strict';
 import WorkInstructionController from '../workInstruction.controller';
 import $log from 'hlog';
@@ -31,6 +31,9 @@ class WorkInstructionQueryController extends WorkInstructionController {
             this.domain.workInstructions.queryType = "routing"; 
         }
 
+        if($stateParams && $stateParams.accessType){
+            this.domain.accessType = $stateParams.accessType
+        }
         this.loadDropDownInfo()
 
         let self = this
@@ -188,18 +191,23 @@ class WorkInstructionQueryController extends WorkInstructionController {
         this.domain.dataObject.mdWareHouse = "";
         //Serial Number
         //Current SN Assigment only
-        this.domain.dataObject.mdPartStandardCost = "";
-        this.domain.dataObject.mdActualCost = "";
-        this.domain.dataObject.mdTotalIncurCost = "";
+        this.domain.dataObject.mdPartStandardCost = null;
+        this.domain.dataObject.mdActualCost = null;
+        this.domain.dataObject.mdTotalIncurCost = null;
         this.domain.dataObject.mdRoutingTemplateUsed = "";
         this.domain.dataObject.mdRoutingTemplateRev = "";
         this.domain.dataObject.mdRoutingNum = "";
         this.domain.dataObject.mdMRPRev = "";
-        this.domain.dataObject.routingReleased = "";
-        this.domain.dataObject.fromHost = "";
         this.domain.dataObject.mdWOTemplateUsed = "";
         this.domain.dataObject.mdWOTemplateRev = "";
         this.domain.dataObject.mdRoutingType = "";
+
+        this.domain.dataObject.mdDateReleased = null;
+        this.domain.dataObject.mdSerialNumber = "";
+        this.domain.dataObject.mdCurrentSNAssignment = undefined;
+        this.domain.dataObject.routingReleased = undefined;
+        this.domain.dataObject.fromHost = undefined;
+
     }
 
     queryApply() {
@@ -268,6 +276,7 @@ class WorkInstructionQueryController extends WorkInstructionController {
     }
 
     queryWorkOrder() {
+        this.isFromWo = true
         angular.element('#WorkOrderFind').modal('show');
         openWorkOrderFindForm(this);
     }
@@ -374,7 +383,7 @@ class WorkInstructionQueryController extends WorkInstructionController {
 
     selectOperationFind(rowData){
         angular.element('#operationQuery').modal('hide');
-        this.domain.queryData.operationCode = rowData.operationCode;
+        this.domain.queryData.operationCode = rowData[0].operationCode;
     }
 
     openWorkCenter() {
@@ -409,10 +418,17 @@ class WorkInstructionQueryController extends WorkInstructionController {
 
     selectWorkOrderFind ( row ) {
         super.selectWorkOrderFind ( row );
-        if ( row ) {
-            this.domain.dataObject.mdWorkOrder = row.workOrder;
+        if(row){
+            if(this.isFromWo){
+                this.domain.dataObject.mdWorkOrder = row.workOrder
+                this.isFromWo = false
+            }
+            else{
+                this.domain.dataObject.mdWOTemplateUsed = row.workOrder;
+            }
         }
     }
+
     loadFracasIdentifierList(){
         let params = {
             rStatus: "A",

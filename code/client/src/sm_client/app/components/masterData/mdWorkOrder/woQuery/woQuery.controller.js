@@ -1,3 +1,4 @@
+// LINT_TAG B22C2F76429316DA88E1CFB6682FF2FD7F33613121DF756778BBDABB544D2EC2
 'use strict';
 import $log from 'hlog';
 // import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -123,6 +124,8 @@ class WOQueryController extends MasterDataController {
 
     queryApply() {
         this.domain.active = this.dataObject.mdActive;
+        this.domain.currentWoRecordIndex = 0;
+        this.domain.selectedListRow = null;
         let params = this.setBaseParams();
         var self = this;
         this.woQueryService.getWOQueryResult( params ).then( data => {

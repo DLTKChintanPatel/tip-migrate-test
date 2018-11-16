@@ -6,8 +6,8 @@
                 <input type="text" class="form-control uppercase" ng-model="vm.specificcriteriadomain.queryObject.critCode" maxlength="15">
             </div>
             <div class="equal-margin has-feedback">
-                <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].OPERATION_CODE}}">{{vm.vari[0].OPERATION_CODE}}</label>
-                <input type="text" class="form-control" ng-model="vm.specificcriteriadomain.queryObject.operationCode"  ng-change="vm.updateField()"><span ng-click="vm.openOperationFind()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].OPERATION_CODE}}">{{vm.vari[0].OPERATION_CODE}}</label>
+                <input type="text" class="form-control" ng-model="vm.specificcriteriadomain.queryObject.operationCode"  ng-change="vm.updateField()"><span ng-click="vm.openOperationFind()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
             </div>
             <div class=" equal-margin ">
                 <label class="wrap-lablel" style="width:170px;" >{{vm.vari[0].SUB_STEP_ORDER }}</label>
@@ -15,7 +15,7 @@
             </div>
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel" style="width:170px;" >{{vm.vari[0].PART_NUMBER }}</label>
-                <input type="text" ng-model="vm.specificcriteriadomain.queryObject.partNumber" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}"/><span ng-click="vm.openPartFind()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                <input type="text" ng-model="vm.specificcriteriadomain.queryObject.partNumber" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}"/><span ng-click="vm.openPartFind()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 <!-- <select ng-model="vm.specificcriteriadomain.queryObject.partNumber" class="form-control" ng-options="key as value for (key, value) in vm.operationMethodList" ng-disabled="vm.element.isReadOnly" ng-change="vm.specificcriteriadomain.queryObject.operationMethodSet()"></select> -->
             </div>
             <div class="equal-margin">
@@ -24,7 +24,7 @@
             </div>
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel" style="width:170px;" >{{vm.vari[0].CUSTOMER }}</label>
-                <input type="text" ng-model="vm.specificcriteriadomain.queryObject.customer" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}"/><span ng-click="vm.openCustomerFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                <input type="text" ng-model="vm.specificcriteriadomain.queryObject.customer" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}"/><span ng-click="vm.openCustomerFindForm()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
             </div>
             <div class="equal-margin">
                 <label class="wrap-lablel" style="width:170px;" >{{vm.vari[0].REVISED_BY }}</label>
@@ -58,7 +58,7 @@
                 <input type="date" ng-model="vm.specificcriteriadomain.queryObject.dateRevised" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}"/>
             </div>
             <div>
-                <div dx-check-box='{value: undefined}' ng-model="vm.specificcriteriadomain.queryObject.revisionRequired" ></div><label> {{vm.vari[0].REVISION_REQUIRED}}</label>
+                <div id="revisionRequired" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.specificcriteriadomain.queryObject.revisionRequired" ></div><label> {{vm.vari[0].REVISION_REQUIRED}}</label>
             </div>
             <!-- <div class="equal-margin">
                 <label class="sr-cat-header-fontsize wrap-lablel" style="width:270px;" ng-attr-title="{{vm.vari[0].DATA_CAPTURE}}">{{vm.vari[0].DATA_CAPTURE}}</label>
@@ -112,13 +112,13 @@
     </div>
 </div>
 
-<tipoperationfindform lang="vm.specificcriteriadomain.queryObject.vari[0]" pagescope="vm" style="z-index: 1070;"></tipoperationfindform>
+<tipoperationfindform lang="vm.vari[0]" pagescope="vm" style="z-index: 1070;"></tipoperationfindform>
 
-<tipprocesscodefindform lang="vm.specificcriteriadomain.queryObject.vari[0]" pagescope="vm"  style="z-index: 1070;"></tipprocesscodefindform>
+<tipprocesscodefindform lang="vm.vari[0]" pagescope="vm"  style="z-index: 1070;"></tipprocesscodefindform>
 
-<tippartnumberfindform lang="vm.specificcriteriadomain.queryObject.vari[0]" pagescope="vm" style="z-index: 1070;"></tippartnumberfindform>
+<tippartnumberfindform lang="vm.vari[0]" pagescope="vm" style="z-index: 1070;"></tippartnumberfindform>
 
-<tipcustomerfindform lang="vm.specificcriteriadomain.queryObject.vari[0]" pagescope="vm" style="z-index: 1070;"></tipcustomerfindform>
+<tipcustomerfindform lang="vm.vari[0]" pagescope="vm" style="z-index: 1070;"></tipcustomerfindform>
 
 <!-- Warning Modal -->
 <div class="modal fade" id="specCriteriaQueryWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">

@@ -1,4 +1,4 @@
-// LINT_TAG C629B67E63473330313DE25510EA322E27492A5895595E728B96CF1E48C9A0C0
+// LINT_TAG D7DF5200B192239A68085117976CB4D176A9949D900BB719794C15B82C71C4A4
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -117,7 +117,7 @@ class SpecificInstructionQueryController extends SpecificInstructionController {
 
     selectOperationFind(selectRow) {
         angular.element("#OperationFind").modal("hide");
-        this.specificInstructionQuery.operationCode = selectRow.operationCode;
+        this.specificInstructionQuery.operationCode = selectRow[0].operationCode;
     }
     
     openWorkOrderFindForm () {

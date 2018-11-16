@@ -1,3 +1,4 @@
+// LINT_TAG 1ACE47089C121892EDA16377B34DE56422AF6382965055290B219C6A96B9651F
 'use strict';
 import $log from 'hlog';
 import ProcessMonthlyResultsController from '../processMonthlyResults.controller';
@@ -6,29 +7,30 @@ import AdminUIDrawerController from '../../common/adminUiDrawer/adminUiDrawer.co
 import { gridGetSelectedRowKeys, getGridInstance, getToolBarConfig, initGridStateStoring } from '../../grid/grid.controller';
 class PmrCorrectiveActionController extends ProcessMonthlyResultsController {
     constructor(pmrCorrectiveActionService, dataService, $state, processmonthlyresultsdomain, $stateParams, $q, $scope, $timeout) {
-        super('processMonthlyResults', dataService, processmonthlyresultsdomain, pmrCorrectiveActionService, $state, $stateParams, $q, $scope, $timeout);
+        super('PmrCorrectiveAction', dataService, processmonthlyresultsdomain, pmrCorrectiveActionService, $state, $stateParams, $q, $scope, $timeout);
 
         this.vari = this.dataService.returnLanguage();
-        $scope.$on('UPDATE_LANG',function(event,arg){
-            this.vari = this.dataService.returnLanguage();
-        }); 
+        
 
         this.domain = processmonthlyresultsdomain;
         this.pmrCorrectiveActionService = pmrCorrectiveActionService;
         this.gridContainer = 'gridContainer';
         this.pmrCorrectiveActionGenericName = this.enums.SUPPLIER_PMR_CORRECTIVE_GENERIC_NAME;
         this.gridInstance = null;
+        let self = this;
         if (this.vari) {
             this.gridConfig = this.listGridConfig(this.vari);
         } else {
-            let self = this;
             $scope.$on('LANGUAGE_READY', function (event, arg) {
                 self.vari = self.dataService.returnLanguage();
                 self.gridConfig = self.listGridConfig(self.vari);
             });
         }
+        $scope.$on( 'UPDATE_LANG', function () {
+            self.vari = self.dataService.returnLanguage();
+            self.gridConfig = self.listGridConfig(self.vari);
+        });
         this.userData = this.dataService.getUser().getUserData();
-        var self = this;
         this.activate(self);        
         this.gridCanEdit = false;
         this.isRecordViewOnly = true;

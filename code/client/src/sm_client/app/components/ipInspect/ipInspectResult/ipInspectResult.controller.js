@@ -1,4 +1,4 @@
-// LINT_TAG 8866DADF6FBCE1540E38B3DAF1E74BAA31D16684B20A712686AE075259A295CA
+// LINT_TAG D0B7B174F9E1D6F5BA2B59F5C36ECBA0E0C7AA9360C370C5371D7F93AFBD2325
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -7,6 +7,7 @@ import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, gridGetSelect
 import lodash from 'lodash';
 import { openOperationFindForm } from '../../common/operationFindForm/operationFindForm.controller';
 import { openMemoTextFindForm } from '../../common/memoTextFindForm/memoTextFindForm.controller';
+import { runClockOff } from '../../common/sfeClock/sfeClock.controller';
 
 class IpInspectResultController extends IpInspectController {
     constructor ( ipInspectResultService, dataService, $state, ipinspectdomain, $stateParams, $q, $scope, $compile, $location, $timeout, restService, tcDetailService ) {
@@ -1025,9 +1026,31 @@ class IpInspectResultController extends IpInspectController {
                     "qtyMrbNew":          0
                 };
                 this.domain.setFlagChange( false );
+                if(this.domain.locus == "SFE"){
+                   runClockOff(this.userData.loginId, this.domain.externalDomain, this).then(result => {
+                    if ( result.clockedOff ) {
+                        this.getFinalClockState();
+                    } 
+                   }) 
+
+                }
+                
                 this.getData();
             }
         } );
+    }
+
+    getFinalClockState() {
+        let self = this;
+        this.clockStatePromise = this.dataService.getSfeClockState().then(data => {
+            $log.info('getClockState: ', data);
+            if (data.data.message) {
+                self.warningMessage = self.getVariMessage(data.data.message);
+                angular.element('#warningMess').modal('show');
+            } else {
+                self.domain.externalDomain.sfeClockState = data.data.clock;
+            }
+        });
     }
 
     handleValidationErrors ( message ) {
@@ -1808,6 +1831,11 @@ class IpInspectResultController extends IpInspectController {
     }
 
     generateNC () {
+
+        if ( this.ncTypeListGridData.length > 1 ) {
+            let ncTypes = gridGetSelectedRowKeys( this.ncTypeListGridContainer );
+            this.selectedNcType = ncTypes[0];
+        }
         $log.info( 'Selected Criteria: ', this.selectedCriteria );
         //Get each criteria as a NC Defect letter. Serialized may have multiple rows per criteria/defect
         let prevCrit = {};
@@ -2622,7 +2650,7 @@ class IpInspectResultController extends IpInspectController {
     selectOperationFind ( selectedRow ) {
         angular.element( '#OperationFind' ).modal( 'hide' );
         if ( selectedRow ) {
-            this.tccData.operationCode = selectedRow.operationCode;
+            this.tccData.operationCode = selectedRow[0].operationCode;
         }
     }
 

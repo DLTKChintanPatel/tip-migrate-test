@@ -1,4 +1,4 @@
-// LINT_TAG 38965118FA32E972336A8D70808029AB74822E85E43C76D22818BAF97B0EE04
+// LINT_TAG 57F5CB68CB1301EC3A4EFE34E95241D3A8FFE04158CD51453936506F9A9CFCD8
 'use strict';
 import $log from 'hlog';
 import 'angular-ui';
@@ -53,11 +53,11 @@ class SmAssociatedDocumentsController extends SupplierMasterController {
         this.gridCanEdit = !this.isSmAssocViewOnly;
         this.submitGridCanEdit = true;
 
-        $scope.$on( 'UPDATE_LANG', function ( event, arg ) {
-            this.vari = this.dataService.returnLanguage();
-        } );
-
         let self = this;
+        $scope.$on('UPDATE_LANG',function(event,arg){
+            self.vari = self.dataService.returnLanguage();
+        });
+
         $scope.$on( 'SITE_CODE_CHANGED', function ( event, arg ) {
             //self variable is a workaround to access scope variable in events
             if ( self.domain.currentSupplier.businessUnit != self.userData.businessUnit || self.domain.currentSupplier.rstatus != 'A' ) {

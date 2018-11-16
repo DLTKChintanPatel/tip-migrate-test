@@ -459,7 +459,10 @@ class IpInspectInspectController extends IpInspectController {
         } else if ( rowData.row.data.failQty < 1 && rowData.row.data.passQty > 0 ) {
             rowData.row.data.operationStatus = this.ipType.dfltCritStatusOnPass;
         } else if ( rowData.row.data.failQty == 0 && rowData.row.data.passQty == 0 ) {
-            rowData.row.data.operationStatus = this.ipType.dfltCritStatus;
+            //rowData.row.data.operationStatus = this.ipType.dfltCritStatus;
+
+            //The Application shall remove the "Default Criteria Status for Pass Quantity" Criteria Status from the criteria rows  if the Pass qty is edited and the after value = '0'
+            rowData.row.data.operationStatus = "";
         }
     }
 
@@ -558,14 +561,14 @@ class IpInspectInspectController extends IpInspectController {
                 }
 
                 if ( self.ipInspectInspectWarningData.length > 0 && self.ipType.frcDefectCodeFailCrit == "M" ) {
-                    self.ipInspectInspectMessage = self.vari[0].ENTER_DEFECT_ON_FAILED_CRITERIA.replace( "%Data%", self.ipInspectInspectWarningData );
+                    self.ipInspectInspectMessage = self.vari[0].ENTER_DEFECT_ON_FAILED_CRITERIA.replace( "%1%", self.ipInspectInspectWarningData );
                     angular.element( '#ipInspectInspectOk' ).modal( 'show' );
                     self.validationDefer = $.Deferred();
                     self.validationDefer.done( e => {
                         resolve( true );
                     });
                 } else if ( self.ipInspectInspectWarningData.length > 0 && self.ipType.frcDefectCodeFailCrit == "P" ) {
-                    self.ipInspectInspectMessage = self.vari[0].DEFECT_CODE_HAS_NOT_BEEN_ENTERED_ON_THE_FAILED_CRITERIA.replace( "%Data%", self.ipInspectInspectWarningData );
+                    self.ipInspectInspectMessage = self.vari[0].DEFECT_CODE_HAS_NOT_BEEN_ENTERED_ON_THE_FAILED_CRITERIA.replace( "%1%", self.ipInspectInspectWarningData );
                     angular.element( '#ipInspectInspectWarn' ).modal( 'show' );
                     reject( self.ipInspectInspectMessage );
                 } else {
@@ -589,14 +592,14 @@ class IpInspectInspectController extends IpInspectController {
             }
 
             if ( self.ipType.reqResultText == "M" && self.ipInspectInspectWarningData.length > 0 ) {
-                self.ipInspectInspectMessage = self.vari[0].RESULT_TEXT_NOT_ENTERED_ON_CRITERIA.replace( "%Data%", self.ipInspectInspectWarningData );
+                self.ipInspectInspectMessage = self.vari[0].RESULT_TEXT_NOT_ENTERED_ON_CRITERIA.replace( "%1%", self.ipInspectInspectWarningData );
                 angular.element( '#ipInspectInspectOk' ).modal( 'show' );
                 self.validationDefer = $.Deferred();
                 self.validationDefer.done( e => {
                     resolve( true );
                 });
             } else if ( self.ipType.reqResultText == "P" && self.ipInspectInspectWarningData > 0 ) {
-                self.ipInspectInspectMessage = self.vari[0].ENTER_RESULT_TEXT_FOR_CRITERIA.replace( "%Data%", self.ipInspectInspectWarningData );
+                self.ipInspectInspectMessage = self.vari[0].ENTER_RESULT_TEXT_FOR_CRITERIA.replace( "%1%", self.ipInspectInspectWarningData );
                 angular.element( '#ipInspectInspectWarn' ).modal( 'show' );
                 reject( self.ipInspectInspectMessage );
             } else {
@@ -618,14 +621,14 @@ class IpInspectInspectController extends IpInspectController {
                 }
 
                 if ( self.ipInspectInspectWarningData.length > 0 && self.ipType.reqPassFail == "M" ) {
-                    self.ipInspectInspectMessage = self.vari[0].PASS_FAIL_QTY_LESS_THEN_SAMPLE_SIZE_CONTINUE.replace( "%Data%", self.ipInspectInspectWarningData );
+                    self.ipInspectInspectMessage = self.vari[0].PASS_FAIL_QTY_LESS_THEN_SAMPLE_SIZE_CONTINUE.replace( "%1%", self.ipInspectInspectWarningData );
                     angular.element( '#ipInspectInspectOk' ).modal( 'show' );
                     self.validationDefer = $.Deferred();
                     self.validationDefer.done( e => {
                         resolve( true );
                     });
                 } else if ( self.ipInspectInspectWarningData.length > 0 && self.ipType.reqPassFail == "P" ) {
-                    self.ipInspectInspectMessage = self.vari[0].PASS_FAIL_QTY_LESS_THEN_SAMPLE_SIZE.replace( "%Data%", self.ipInspectInspectWarningData );
+                    self.ipInspectInspectMessage = self.vari[0].PASS_FAIL_QTY_LESS_THEN_SAMPLE_SIZE.replace( "%1%", self.ipInspectInspectWarningData );
                     angular.element( '#ipInspectInspectWarn' ).modal( 'show' );
                     reject( self.ipInspectInspectMessage );
                 } else {
@@ -651,7 +654,7 @@ class IpInspectInspectController extends IpInspectController {
             }
 
             if ( self.ipInspectInspectWarningData.length > 0 ) {
-                self.ipInspectInspectMessage = self.vari[0].MEASUREMENT_REQUIRED.replace( "%Data%", self.ipInspectInspectWarningData );
+                self.ipInspectInspectMessage = self.vari[0].MEASUREMENT_REQUIRED.replace( "%1%", self.ipInspectInspectWarningData );
                 angular.element( '#ipInspectInspectWarn' ).modal( 'show' );
                 reject( self.ipInspectInspectMessage );
             } else {
@@ -695,30 +698,30 @@ class IpInspectInspectController extends IpInspectController {
     }
 
     modalContinue () {
-        if ( this.ipInspectInspectMessage == this.vari[0].ENTER_DEFECT_ON_FAILED_CRITERIA.replace( "%Data%", this.ipInspectInspectWarningData ) ) {
+        if ( this.ipInspectInspectMessage == this.vari[0].ENTER_DEFECT_ON_FAILED_CRITERIA.replace( "%1%", this.ipInspectInspectWarningData ) ) {
             angular.element( '#ipInspectInspectOk' ).modal( 'hide' );
             this.validationDefer.resolve( true );
         }
-        if ( this.ipInspectInspectMessage == this.vari[0].RESULT_TEXT_NOT_ENTERED_ON_CRITERIA.replace( "%Data%", this.ipInspectInspectWarningData ) ) {
+        if ( this.ipInspectInspectMessage == this.vari[0].RESULT_TEXT_NOT_ENTERED_ON_CRITERIA.replace( "%1%", this.ipInspectInspectWarningData ) ) {
             angular.element( '#ipInspectInspectOk' ).modal( 'hide' );
             this.validationDefer.resolve( true );
         }
-        if ( this.ipInspectInspectMessage == this.vari[0].PASS_FAIL_QTY_LESS_THEN_SAMPLE_SIZE_CONTINUE.replace( "%Data%", this.ipInspectInspectWarningData ) ) {
+        if ( this.ipInspectInspectMessage == this.vari[0].PASS_FAIL_QTY_LESS_THEN_SAMPLE_SIZE_CONTINUE.replace( "%1%", this.ipInspectInspectWarningData ) ) {
             angular.element( '#ipInspectInspectOk' ).modal( 'hide' );
             this.validationDefer.resolve( true );
         }
     }
 
     modalClickNo () {
-        if ( this.ipInspectInspectMessage == this.vari[0].ENTER_DEFECT_ON_FAILED_CRITERIA.replace( "%Data%", this.ipInspectInspectWarningData ) ) {
+        if ( this.ipInspectInspectMessage == this.vari[0].ENTER_DEFECT_ON_FAILED_CRITERIA.replace( "%1%", this.ipInspectInspectWarningData ) ) {
             angular.element( '#ipInspectInspectOk' ).modal( 'hide' );
             //focus
         }
-        if ( this.ipInspectInspectMessage == this.vari[0].RESULT_TEXT_NOT_ENTERED_ON_CRITERIA.replace( "%Data%", this.ipInspectInspectWarningData ) ) {
+        if ( this.ipInspectInspectMessage == this.vari[0].RESULT_TEXT_NOT_ENTERED_ON_CRITERIA.replace( "%1%", this.ipInspectInspectWarningData ) ) {
             angular.element( '#ipInspectInspectOk' ).modal( 'hide' );
             //focus
         }
-        if ( this.ipInspectInspectMessage == this.vari[0].PASS_FAIL_QTY_LESS_THEN_SAMPLE_SIZE_CONTINUE.replace( "%Data%", this.ipInspectInspectWarningData ) ) {
+        if ( this.ipInspectInspectMessage == this.vari[0].PASS_FAIL_QTY_LESS_THEN_SAMPLE_SIZE_CONTINUE.replace( "%1%", this.ipInspectInspectWarningData ) ) {
             angular.element( '#ipInspectInspectOk' ).modal( 'hide' );
             //focus
         }

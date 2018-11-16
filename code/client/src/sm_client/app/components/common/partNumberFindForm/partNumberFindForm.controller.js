@@ -1,9 +1,11 @@
+// LINT_TAG B81165D857FDC15F8E75D07A62CECDDBC3CF189B00DDACE92A2BA43C2839C4D2
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '../../grid/grid.controller';
 var parentScope = {};
 var singleSelect = false;
+var pnff;
 
 class PartNumberFindFormController {
     constructor ( $stateParams, $state, $q, $scope, dataService ) {
@@ -14,6 +16,7 @@ class PartNumberFindFormController {
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
         this.partNumberListGridConfig = [];
+        pnff = this;
         this.initialize();
         let self = this;
         if ( this.vari ) {
@@ -26,7 +29,7 @@ class PartNumberFindFormController {
         }
     }
 
-    initialize () {
+    initialize() {
         this.partNumberQueryListGridData = [];
         this.findForm = {};
         this.isOKDisabled = false;
@@ -253,6 +256,14 @@ export function openPartNumberFindForm ( pageScope, selectionModeSingle ) {
         }
     } else {
         singleSelect = false;
+    }
+    if(parentScope.pnQueryRouteCode){
+        angular.element( '#fpnumResult' ).trigger( 'click' );
+        pnff.partNumberQueryListGridData = [];
+        pnff.partNumberQueryListGridData= parentScope.pnData;
+        // pnff.findPartNumbers();
+    } else{
+        pnff.initialize();
     }
     // console.log(parentScope.getMultiPartObjectFromThis(fieldName));
 }

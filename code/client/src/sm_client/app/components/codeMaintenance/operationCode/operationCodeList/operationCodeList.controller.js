@@ -1,3 +1,4 @@
+// LINT_TAG C4AB8487049B7C9CE4A167AC9B986A4A22070841F573A906CFE490596229660D
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -69,7 +70,7 @@ class OperationCodeListController extends OperationCodeController {
             if(this.domain.operationCodeGridData.length > 0){
                 let filter =  dataGrid.getCombinedFilter();
                 $log.info('filter', filter);
-                let sortOptions =  dataGrid.getDataSource().sort();
+                let sortOptions =  dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
 
                 let lastSelectedRow = self.domain.currentSelectedOperationRecord;
                 let keys = dataGrid.getSelectedRowKeys();
@@ -112,9 +113,12 @@ class OperationCodeListController extends OperationCodeController {
         }
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
-            this.domain.currentSelectedOperationRecord = e.data
-            this.domain.currentRecordIndex = this.domain.currentOperationCodeGridResults.indexOf(e.data);
-            this.$state.go("app.operationcode.operationcodedetails");
+            if (gridDoubleClick(e)) {
+                this.$state.go("app.operationcode.operationcodedetails");
+            } else {
+                this.domain.currentSelectedOperationRecord = e.data
+                this.domain.currentRecordIndex = this.domain.currentOperationCodeGridResults.indexOf(e.data);
+            }
         }
         gridConfig['stateStoring'] = initGridStateStoring(self, self.operationCodeListGridContainer, self.operationCodeListGenericName);
         gridConfig['onToolbarPreparing'] = (e) => {

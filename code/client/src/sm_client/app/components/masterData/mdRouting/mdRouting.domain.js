@@ -1,3 +1,4 @@
+// LINT_TAG F40905135902DDDD2CF6D1556D10450E547D2E59E9D8A46BFE47D203245458BB
 'use strict';
 import $log from 'hlog';
 
@@ -8,6 +9,7 @@ class mdRoutingDomain {
         this.mapSource = [];
         this.memoMap = new Map();
         this.screenIsViewOnly = false
+        this.routingList = [];
        
     }
 

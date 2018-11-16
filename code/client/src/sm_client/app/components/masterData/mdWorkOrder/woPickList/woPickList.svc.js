@@ -89,6 +89,7 @@ class woPickListService {
             {
                 alignment: 'center',
                 dataField: 'dateModified',
+                dataType: "date",
                 caption: lang.REVISED_DATE
             },
             {

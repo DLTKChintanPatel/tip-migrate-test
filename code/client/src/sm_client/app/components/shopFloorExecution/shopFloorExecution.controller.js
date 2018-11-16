@@ -1,4 +1,4 @@
-// LINT_TAG D301D736D65A244365ED45EF6F04C16BAB7EE2271C07DC76DE33E1D49FD87C82
+// LINT_TAG 190BC9FD9303927ABC4F602452FA088D4B895818B30B770A9CF2773F9FBF6802
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -129,6 +129,11 @@ class ShopFloorExecutionController extends ComponentController {
             self.loadWoOperationsList(self.domain.selectedWorkOrderData, self);
         } );
 
+        $scope.$on( 'UPDATE_OP_STATUS', function () {
+            self.startOperationIfNotStarted();
+        } );
+        
+
         this.allowQEFind = true;
 
         this.getSessionVars();
@@ -197,15 +202,15 @@ class ShopFloorExecutionController extends ComponentController {
         this.setupAttachBars( this.operationAttachSettings );
         this.setupAttachBars( this.lowerLevelAttachSettings );
 
-        $scope.$on( 'SFE_SPLITTER_LOAD', function () {
-            self.showSideBar();
-        } );
+        // $scope.$on( 'SFE_SPLITTER_LOAD', function () {
+        //     self.showSideBar();
+        // } );
 
-        let temp = self.$state.current.name;
-        let count = temp.match( new RegExp('\\.','g') ).length;
-        if(count == 2 && !self.$state.current.name.includes("app.shopfloorexecution.sfelist") && !self.$state.current.name.includes("app.shopfloorexecution.sfeoperations")){
-            this.showSideBar();
-        }
+        // let temp = self.$state.current.name;
+        // let count = temp.match( new RegExp('\\.','g') ).length;
+        // if(count == 2 && !self.$state.current.name.includes("app.shopfloorexecution.sfelist") && !self.$state.current.name.includes("app.shopfloorexecution.sfeoperations")){
+        //     this.showSideBar();
+        // }
         
 
         /*
@@ -375,6 +380,7 @@ class ShopFloorExecutionController extends ComponentController {
                     break;
                 case "PN":
                     params.queryType = "SFE_WO";
+                    // params.showRouteOperations = true;
                     tempCondition.columnValue = "166";
                     tempCondition.operationValue = op;
                     tempCondition.criteriaValue = [ this.QEValue ];
@@ -533,7 +539,7 @@ class ShopFloorExecutionController extends ComponentController {
             // if (self.domain.originalOperationGridData.length > 0) {
             //     let filter = dataGrid.getCombinedFilter();
             //     $log.info('filter', filter);
-            //     let sortOptions = dataGrid.getDataSource().sort();
+            //     let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
 
             //     self.domain.opMapSource.filter(filter ? filter : null);
             //     self.domain.opMapSource.sort(sortOptions ? sortOptions : null);
@@ -615,10 +621,8 @@ class ShopFloorExecutionController extends ComponentController {
 
     selectOperationFind ( selectedRow ) {
         $log.info( "selectOperationFind" );
-        if ( selectedRow ) {
-            this.QEValue = selectedRow.operationCode;
+            this.QEValue = selectedRow[0].operationCode;
             this.addQEMRUEntry( this.QEValue );
-        }
         angular.element( '#OperationFind' ).modal( 'hide' );
     }
 
@@ -997,15 +1001,16 @@ class ShopFloorExecutionController extends ComponentController {
 
             self.enableCompletion( self, isNotAlt && isNotCls && self.canInitiateOp && self.canCompleteOp && self.woIsActive );
             self.enableClockOn( self, isNotAlt && isNotCls && self.canInitiateOp && self.woIsActive );
-            self.enableShopData( self, isNotAlt && self.canInitiateOp && self.woIsActive );
+            self.enableShopData( self, self.canInitiateOp && self.woIsActive );
             self.enableSerialNumbers( self, self.woIsActive );
             self.enableViewTime( self, isNotAlt );
         }
     }
 
-    performValidationForSelectedRow ( selectedRow, parentScope ) {
+    performValidationForSelectedRow ( selectedRow, parentScope, fromSfeList ) {
         $log.info( "performValidationForSelectedRow" );
         let self = parentScope;
+        let self1 = this;
         let params = {
             "operationCode":      selectedRow.operationCode,
             "businessUnit":       self.userData.businessUnit,
@@ -1015,7 +1020,7 @@ class ShopFloorExecutionController extends ComponentController {
             "stepOrder":          selectedRow.stepOrder ? selectedRow.stepOrder.toString() : "",
             "stepOrderSub":       selectedRow.stepOrderSub ? selectedRow.stepOrderSub.toString() : "",
         };
-        self.shopFloorExecutionService.validateUserSkillLevelForOperation( params ).then( data =>{
+        return self.shopFloorExecutionService.validateUserSkillLevelForOperation( params ).then( data =>{
             if ( data.message ) {
                 self.warningMessage = self.getVariMessage(data.message);
                 self.openWarningModel();
@@ -1025,19 +1030,25 @@ class ShopFloorExecutionController extends ComponentController {
                     self.domain.currentOperationInfo.operation = data.operationRecord;
                     self.domain.userHasSkill = true;
 
-                    if ( ( self.domain.currentOperationInfo.hasBeenOverridden && self.domain.currentOperationInfo.woOperationStepRecord.stepOrder == e.data.stepOrder && self.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub == e.data.stepOrderSub && self.domain.currentOperationInfo.woOperationStepRecord.operationCode == e.data.operationCode ) || data.hasSkills ) {
+                    if ( ( self.domain.currentOperationInfo.hasBeenOverridden && self.domain.currentOperationInfo.woOperationStepRecord.stepOrder == selectedRow.stepOrder && self.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub == selectedRow.stepOrderSub && self.domain.currentOperationInfo.woOperationStepRecord.operationCode == selectedRow.operationCode ) || data.hasSkills ) {
                         //process
                         self.enableDisableSubmenuElementsBasedOnSelectedRow( selectedRow, self );
                         self.domain.currentOperationInfo.isOperationEditable = ( selectedRow.operationStatus != "C" && self.domain.selectedWorkOrderData.rstatus != "I" );
                         self.domain.currentOperationInfo.isOperationReadOnly = ( selectedRow.operationStatus == "C" || self.domain.selectedWorkOrderData.rstatus == "I" );
+                        self1.scope.$broadcast( 'OPERATION_CHANGED' );
+                         $log.info( "setCurrentOperation exit" );
+                        return true;
                     } else {
                         self.domain.currentOperationInfo.hasBeenOverridden = false;
                         self.warningMessage = self.vari[0].USER_DOESNOT_HAVE_SKILL_LEVEL_FOR_OPERATION; //Override functionality here will be chnaged in different task
                         self.domain.currentOperationInfo.isOperationEditable = false;
                         self.domain.currentOperationInfo.isOperationReadOnly = false;
                         self.domain.userHasSkill = false;
-                        self.openSkillLevelModal( data, self, 'USER' );
+                        self.openSkillLevelModal( data, self, 'USER', fromSfeList );
                         self.disableSubMenu( self );
+                        self1.scope.$broadcast( 'OPERATION_CHANGED' );
+                        $log.info( "setCurrentOperation exit" );
+                        return false;
                     }
                 } else {
                     //Clocked ON
@@ -1046,10 +1057,14 @@ class ShopFloorExecutionController extends ComponentController {
                     //self.activeClockOn( self, true );
                     self.domain.currentOperationInfo.isOperationEditable = true;
                     self.domain.currentOperationInfo.isOperationReadOnly = false;
+                    self1.scope.$broadcast( 'OPERATION_CHANGED' );
+                    $log.info( "setCurrentOperation exit" );
+                    return true;
                 }
             }
-            self.scope.$broadcast( 'OPERATION_CHANGED' );
-            $log.info( "setCurrentOperation exit" );
+            //moved because returns were causing this to never be reached
+            // self.scope.$broadcast( 'OPERATION_CHANGED' );
+            // $log.info( "setCurrentOperation exit" );
         } );
     }
 
@@ -1091,10 +1106,14 @@ class ShopFloorExecutionController extends ComponentController {
         thisScope.viewTimeDisabled = !isEnabled;
     }
 
-    openSkillLevelModal ( data, thisScope, validFor ) {
+    openSkillLevelModal ( data, thisScope, validFor, fromSfeList ) {
         thisScope.skillLevelWarning = this.vari[0].USER_DOESNOT_HAVE_SKILL_LEVEL_FOR_OPERATION;
         thisScope.skillLevelWarning = thisScope.skillLevelWarning.replace( "%1%", data.operationRecord.operationCode );
-        angular.element( "#skillLevelModal" ).modal( "show" );
+        if( fromSfeList ) {
+            angular.element( "#skillLevelModalSfeList" ).modal( "show" );
+        } else {
+            angular.element( "#skillLevelModal" ).modal( "show" );
+        }
         thisScope.skillLevelInfoGridData = [];
         this.opValidateSkillFor = validFor;
         if ( data.userRequiredSkillLevelAccessInfo ) {
@@ -1378,6 +1397,7 @@ class ShopFloorExecutionController extends ComponentController {
 
     //Show View Clocked Time model
     getViewTimeData () {
+        this.viewTimeGridConfig = this.getViewTimeGridConfig();
         if ( this.domain.selectedWorkOrderData && this.domain.selectedWorkOrderData.workOrder ) {
             let params = {
                 "workOrder":    this.domain.selectedWorkOrderData.workOrder,
@@ -1396,13 +1416,15 @@ class ShopFloorExecutionController extends ComponentController {
                         } else {
                             this.viewTimeGridData = [];
                         }
-                        this.viewTimeGridConfig = this.getViewTimeGridConfig();
+                        var dataGrid = getGridInstance( this.viewTimeGridContainer );
+                        setTimeout( function(){
+                            dataGrid.refresh();
+                        }, 300)
                     }
                 } );
         } else {
             angular.element( "#viewClockedTime" ).modal( "show" );
             this.viewTimeGridData = [];
-            this.viewTimeGridConfig = this.getViewTimeGridConfig();
         }
     }
 
@@ -1414,14 +1436,16 @@ class ShopFloorExecutionController extends ComponentController {
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
             superOnContentReady( e );
-            var dataGrid = getGridInstance( self.viewClockedTimeContainer );
-            var keys = dataGrid.getSelectedRowKeys();
-            if ( keys.length == 0 ) {
-                e.component.selectRowsByIndexes( 0 );
-                this.timeClockedRowData = e.component.getSelectedRowsData( 0 )[0];
-                // this.domain.setSelectedClockedListRow(self.timeClockedRowData);
-                if ( self.timeClockedRowData ) {
-                    this.setViewTimeHeader( self.timeClockedRowData );
+            var dataGrid = getGridInstance( self.viewTimeGridContainer );
+            if ( dataGrid ) {
+                var keys = dataGrid.getSelectedRowKeys();
+                if ( keys.length == 0 ) {
+                    e.component.selectRowsByIndexes( 0 );
+                    this.timeClockedRowData = e.component.getSelectedRowsData( 0 )[0];
+                    // this.domain.setSelectedClockedListRow(self.timeClockedRowData);
+                    if ( self.timeClockedRowData ) {
+                        this.setViewTimeHeader( self.timeClockedRowData );
+                    }
                 }
             }
         };
@@ -1432,7 +1456,7 @@ class ShopFloorExecutionController extends ComponentController {
                 // this.domain.currentClockedRecordIndex = this.domain.clockedGridResults.indexOf(e.data);
                 // this.domain.selectedClockedListRow = this.domain.clockedGridResults[this.domain.currentClockedRecordIndex];
                 // this.domain.setSelectedClockedListRow(rowData);
-                this.changeViewTimeSelectedRow();
+                // this.changeViewTimeSelectedRow();
                 this.setViewTimeHeader( rowData );
             }
         };
@@ -1608,8 +1632,9 @@ class ShopFloorExecutionController extends ComponentController {
             this.getSnSetup();
         }
         this.showCurrentOperationSelected = true;
+        this.isOperationalizedBom = false; //Initializing this flag
         this.gridCanEdit = !this.recordIsViewOnly;
-        this.tcLowerLevelGridContainer = 'tcLowerLevelGridContainer';
+        this.tcLowerLevelGridContainer = 'tcLowerLevelShopDataGridContainer';
         this.tcLowerLevelConfigGenericName = 'tcLowerLevelShopData';
         this.tcLowerLevelList = this.getTcLowerLevelListForMassDataEntry();
         this.isSerialized = ( this.domain.selectedWorkOrderData.woSerialCount && this.domain.selectedWorkOrderData.woSerialCount > 0 ) ? true : false;
@@ -2066,8 +2091,19 @@ class ShopFloorExecutionController extends ComponentController {
                 dataField: 'priorityOverrideType',
                 "visible":   false,
                 caption: lang.PRIORITY_OVERRIDE_TYPE
+            },
+            {            
+                alignment: 'center', 
+                dataField: 'preventIfPriorInComplete',
+                caption: lang.PREVENT_PROCESSING_IF_PRIOR_OPERATIONS_ARE_INCOMPLETE,
+                allowEditing: false,
+                dataType: 'boolean',
+                width: 190,
+                calculateCellValue: function (data) {
+                    let cellvalue = (data.preventIfPriorInComplete == 'T' || data.preventIfPriorInComplete == true) ? true : false;
+                    return cellvalue;
+                }
             }
-
         ];
         return columns;
     }
@@ -2092,6 +2128,7 @@ class ShopFloorExecutionController extends ComponentController {
                             this.warningMessage = data.data.message;
                             angular.element( "#warningModalParent" ).modal( "show" );
                         } else {
+                            console.log(`data.data.serializedWorkOrder: ${JSON.stringify(data.data.serializedWorkOrder)}`);
                             if ( data.data.serializedWorkOrder == true ) {
                                 // Serializes WO
                                 this.serialNumbers = [];
@@ -2294,8 +2331,12 @@ class ShopFloorExecutionController extends ComponentController {
         if(!completeAll && (this.domain.currentOperationInfo.woOperationStepRecord.reqSfeWitness == "P" || this.domain.currentOperationInfo.woOperationStepRecord.reqSfeWitness == "M")){
             this.getWitnessTransQuantity();
             angular.element( "#nonSerializedCompletionModal" ).modal( "show" );
-        }else{
+        }else if ( !completeAll ){
+            angular.element( "#nonSerializedCompletionModal" ).modal( "show" );
+        }
+        else{
             this.completionQty = workOrderQty - mfgQty;
+            //angular.element( "#nonSerializedCompletionModal" ).modal( "show" );
         }
     }
 
@@ -2364,8 +2405,8 @@ class ShopFloorExecutionController extends ComponentController {
             deferred.reject();
         } else if ( completionQty > ( this.domain.currentOperationInfo.woOperationStepRecord.workOrderQty - this.domain.currentOperationInfo.woOperationStepRecord.qtyMfg ) ) {
             angular.element( "#nonSerializedCompletionModal" ).modal( "hide" );
-            let warningMessage = this.vari[0].COMPLETION_QTY_CANNOT_BE_HIGHER_THAN_REMAINING_QTY.replace( "%completionQty%", completionQty );
-            this.warningMessage = warningMessage.replace( "%highestQtyAllowed%", this.domain.currentOperationInfo.woOperationStepRecord.workOrderQty - this.domain.currentOperationInfo.woOperationStepRecord.qtyMfg );
+            let warningMessage = this.vari[0].COMPLETION_QTY_CANNOT_BE_HIGHER_THAN_REMAINING_QTY.replace( "%1%", completionQty );
+            this.warningMessage = warningMessage.replace( "%2%", this.domain.currentOperationInfo.woOperationStepRecord.workOrderQty - this.domain.currentOperationInfo.woOperationStepRecord.qtyMfg );
             angular.element( "#warningModalParent" ).modal( "show" );
             deferred.reject();
         } else if ( this.domain.currentOperationInfo.operation.launchExternalType == 'N' &&
@@ -2383,13 +2424,13 @@ class ShopFloorExecutionController extends ComponentController {
                 if ( data.data.success ) {
                     deferred.resolve();
                 } else if ( this.domain.currentOperationInfo.woOperationStepRecord.reqSfeWitness == 'M' ) {
-                    let warningMessage = this.vari[0].NOT_WITNESSED_NONSERIAL_QTY_WARN;
-                    this.warningMessage = warningMessage.replace( "%1%", totalCompleteQty );
+                    this.warningMessage = this.vari[0].NOT_WITNESSED_NONSERIAL_QTY_WARN;
+                    //this.warningMessage = warningMessage.replace( "%1%", totalCompleteQty );
                     angular.element( "#notWitnessedQuantityWarn" ).modal( "show" );
                     deferred.reject();
                 } else if ( this.domain.currentOperationInfo.woOperationStepRecord.reqSfeWitness == 'P' ) {
-                    let warningMessage = this.vari[0].NOT_WITNESSED_NONSERIAL_QTY_PREV;
-                    this.warningMessage = warningMessage.replace( "%1%", totalCompleteQty );
+                    this.warningMessage = this.vari[0].NOT_WITNESSED_NONSERIAL_QTY_PREV;
+                    //this.warningMessage = warningMessage.replace( "%1%", totalCompleteQty );
                     angular.element( "#notWitnessedQuantityPrev" ).modal( "show" );
                     deferred.reject();
                 }
@@ -2716,8 +2757,8 @@ class ShopFloorExecutionController extends ComponentController {
             "witnessAttachmentGroup": this.witnessCommentAttachSettings.attachmentGrp
         };
         this.dataService.saveSFEWitnessData( params ).then( data =>{
-            if ( data.message ) {
-                this.warningMessage = data.messsage;
+            if ( data.data.message ) {
+                this.warningMessage = data.data.messsage;
                 this.openWarningModel();
             }
             this.clockOffWitness();
@@ -2788,7 +2829,8 @@ class ShopFloorExecutionController extends ComponentController {
         };
         let params = {
             "moduleFk":  this.domain.currentOperationInfo.operation.goperationPk,
-            "moduleRev": this.domain.currentOperationInfo.operation.revision
+            "moduleRev": this.domain.currentOperationInfo.woOperationStepRecord.opcodeRevision,
+            "moduleName": "SN",
         };
         this.customDataCaptureView = [];
         this.customElementData = {};
@@ -2816,9 +2858,12 @@ class ShopFloorExecutionController extends ComponentController {
                             this.customDataCaptureView[i].startStampClickEventName = 'startStampClickEvent';
                             this.customDataCaptureView[i].stopStampClickEventName = 'stopStampClickEvent';
                             this.customDataCaptureView[i].dataSourceName = 'customElementData';
-                            this.customDataCaptureView[i].bindValue = this.customDataCaptureView[i].guiElementsPk;
-                            this.customDataCaptureView[i].bindValue2 = this.customDataCaptureView[i].guiElementsPk + 'v2';
-                            this.customDataCaptureView[i].bindValue3 = this.customDataCaptureView[i].guiElementsPk + 'v3';
+                            if (this.customDataCaptureView[i].elementType === 'timeControlled') {
+                                this.customDataCaptureView[i].width = "col-xs-12 col-sm-8 col-md-8"; //default is 'col-xs-12 col-sm-6 col-md-4'
+                            }
+                            this.customDataCaptureView[i].bindValue = this.customDataCaptureView[i].elementId;
+                            this.customDataCaptureView[i].bindValue2 = this.customDataCaptureView[i].elementId + 'ev2';
+                            this.customDataCaptureView[i].bindValue3 = this.customDataCaptureView[i].elementId + 'ev3';
                             //Convert String to JSON object
                             if ( this.customDataCaptureView[i].attributes ) {
                                 let lData = JSON.parse( this.customDataCaptureView[i].attributes );
@@ -2833,6 +2878,9 @@ class ShopFloorExecutionController extends ComponentController {
                                 this.customDataCaptureView[i].minLimitTc = this.customDataCaptureView[i].minLimitTc ? this.customDataCaptureView[i].minLimitTc : 0;
                                 //this.customElementData[this.customDataCaptureView[i].bindValue4] = this.customDataCaptureView[i].maxLimitTc;
                             }
+                            if (this.customDataCaptureView[i].elementType === 'attachmentbarWithTextarea') {
+                                this.customDataCaptureView[i].attachmentSettings = this.getAttachmentSettings();
+                            }
                         }
                         // this.getSavedElementsData();
                         // this.loadUILayout();
@@ -2842,12 +2890,28 @@ class ShopFloorExecutionController extends ComponentController {
         }
     }
 
+    getAttachmentSettings() {
+        let attachmentSetting = {
+            "isViewOnly":          false,
+            "moduleType":          "SN",
+            "canInsertAttachment": true,
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        "",
+            "attachmentGrp":       0,
+            "viewingDoc":          false
+        };
+        this.setupAttachBars(attachmentSetting);
+        return attachmentSetting
+    }
+
     getSavedElementsData () {
-        let gUiElementsFkList = [];
+        let elementIdList = [];
         if ( this.customDataCaptureView ) {
             for ( var key in this.customDataCaptureView ) {
-                if ( this.customDataCaptureView[key] && this.customDataCaptureView[key].bindValue ) {
-                    gUiElementsFkList.push( this.customDataCaptureView[key].bindValue );
+                if ( this.customDataCaptureView[key] && this.customDataCaptureView[key].elementId ) {
+                    elementIdList.push( this.customDataCaptureView[key].elementId );
                 }
             }
         }
@@ -2863,19 +2927,20 @@ class ShopFloorExecutionController extends ComponentController {
                     this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
                     angular.element( '#warningMess' ).modal( 'show' );
                 } else {
-                    return this.getSavedElementsDataByMinStepSn ( data.stepSn, gUiElementsFkList );
+                    return this.getSavedElementsDataByMinStepSn ( data.stepSn, elementIdList );
                 }
             } );
         }
     }
 
-    getSavedElementsDataByMinStepSn ( minStepSn, gUiElementsFkList ) {
+    getSavedElementsDataByMinStepSn ( minStepSn, elementIdList ) {
         if ( minStepSn ) {
             let params = {
-                "gUiElementsFk": gUiElementsFkList,
-                "moduleSn":      minStepSn
+                "elementId": elementIdList,
+                "moduleSn":  minStepSn,
+                "businessUnit" : this.userData.businessUnit
             };
-            return this.shopFloorExecutionService.getCustomElementsSavedData( params ).then( data => {
+            return this.shopFloorExecutionService.getSavedCustomElementDataForSn( params ).then( data => {
                 let message = data.message;
                 if ( message ) {
                     this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
@@ -2893,18 +2958,63 @@ class ShopFloorExecutionController extends ComponentController {
         if ( dataFromDb && dataFromDb.length > 0 ) {
             for ( let i = 0; i < dataFromDb.length; i++ ) {
                 for ( let j = 0; j < this.customDataCaptureView.length; j++ ) {
-                    if ( dataFromDb[i].guiElementsFk == this.customDataCaptureView[j].guiElementsPk ) {
-                        if ( this.customDataCaptureView[j].elementType === 'number' ) {
-                            this.customElementData[ dataFromDb[i].guiElementsFk ] = Number( dataFromDb[i].elementValue );
-                        } else if ( this.customDataCaptureView[j].elementType === 'date' ) {
-                            this.customElementData[ dataFromDb[i].guiElementsFk ] = this.frmtDateToDate( dataFromDb[i].elementValue );
-                        } else {
-                            this.customElementData[ dataFromDb[i].guiElementsFk ] = dataFromDb[i].elementValue;
+                    if ( dataFromDb[i].elementId == this.customDataCaptureView[j].elementId ) {
+                        switch( this.customDataCaptureView[j].elementType ) {
+                            case 'input':
+                            case 'checkbox':
+                            case 'dropdown':
+                            case 'radiogroup':
+                                this.customElementData[ dataFromDb[i].elementId ] = dataFromDb[i].textValue;
+                                break;
+                            case 'textarea':
+                            case 'attachmentbarWithTextarea':
+                                if( dataFromDb[i].textMtsn ) {
+                                    this.customElementData[ dataFromDb[i].elementId ] = dataFromDb[i].textMtsn;
+                                    this.getMemoTextByMtsn( dataFromDb[i].textMtsn ).then( data => {
+                                        this.customElementData[ dataFromDb[i].elementId ] = data.text;
+                                        this.customDataCaptureView[j].memoTextOriginal = angular.copy(this.customElementData[ dataFromDb[i].elementId ]);
+                                    });
+                                } else {
+                                    this.customElementData[ dataFromDb[i].elementId ] = "";
+                                }
+                                if( dataFromDb[i].attachmentGrp ) {
+                                    this.customDataCaptureView[j].attachmentSettings.attachmentGrp = dataFromDb[i].attachmentGrp;
+                                }
+                                break;
+                            case 'number':
+                                this.customElementData[ dataFromDb[i].elementId ] = dataFromDb[i].numberValue;
+                                break;
+                            case 'date':
+                            case 'datetime':
+                                this.customElementData[ dataFromDb[i].elementId ] = this.frmtDateToDate( dataFromDb[i].dateValue );
+                                break;
+                            case 'timeControlled':
+                                this.customElementData[ dataFromDb[i].elementId] = dataFromDb[i].elapsedTime;
+                                this.customElementData[ dataFromDb[i].elementId + 'ev2'] = this.frmtDateToDate( dataFromDb[i].startTime, true );
+                                this.customElementData[ dataFromDb[i].elementId + 'ev3'] = this.frmtDateToDate( dataFromDb[i].endTime, true );
+                                break;
+                            default:
+                                break;
                         }
                     }
                 }
             }
         }
+    }
+
+    /**Return memotext for mtsn*/
+    getMemoTextByMtsn( mtsn ) {
+        let params = {
+            "businessUnit": this.userData.businessUnit,
+            "moduleType":   'SN',
+            "rStatus":      'A',
+            "mtsn":         mtsn
+        };
+        return this.dataService.getMemoText( params ).then( data => {
+            if ( data.data ) {
+                return data.data;
+            }
+        } );
     }
 
     validateCustomElementData () {
@@ -2924,33 +3034,105 @@ class ShopFloorExecutionController extends ComponentController {
         return isValid;
     }
 
+    getMinStepSn() {
+        if ( this.domain.currentOperationInfo.woOperationStepRecord.stepSn ) {
+            let params = {
+                "businessUnit": this.userData.businessUnit,
+                "stepSn":       this.domain.currentOperationInfo.woOperationStepRecord.stepSn
+            };
+            return this.shopFloorExecutionService.getMinStepSn( params ).then( data => {
+                let message = data.message;
+                if ( message ) {
+                    this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                    angular.element( '#warningMess' ).modal( 'show' );
+                } else {
+                    return data.stepSn;
+                }
+            } );
+        }
+    }
+
     saveCustomElementsData () {
         let dataToSave = this.createCustomElemenetDataDto();
-        let params = {
-            "customElementsData": dataToSave,
-            "moduleSn":           this.domain.currentOperationInfo.woOperationStepRecord.stepSn,
-            "loginId":            this.userData.loginId
-        };
-
-        this.shopFloorExecutionService.saveCustomElemenetsData( params ).then( data => {
-            let message = data.message;
-            if ( message ) {
-                this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
-                angular.element( '#warningMess' ).modal( 'show' );
-            } else {
-                this.startOperationIfNotStarted();
+        this.getMinStepSn().then(minStepSn => {
+            if(minStepSn) {
+                let params = {
+                    "customElementsData": dataToSave,
+                    "moduleSn":           minStepSn,
+                    "loginId":            this.userData.loginId,
+                    "workOrder": this.domain.selectedWorkOrderData.workOrder,
+                    "operationCode": this.domain.currentOperationInfo.woOperationStepRecord.operationCode,
+                    "stepOrder":     this.domain.currentOperationInfo.woOperationStepRecord.stepOrder,
+                    "businessUnit": this.userData.businessUnit,
+                    "moduleFk":  this.domain.currentOperationInfo.operation.goperationPk,
+                    "moduleRev": this.domain.currentOperationInfo.woOperationStepRecord.opcodeRevision
+                };
+                this.shopFloorExecutionService.saveCustomElementDataForSn( params ).then( data => {
+                    let message = data.message;
+                    if ( message ) {
+                        this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                        angular.element( '#warningMess' ).modal( 'show' );
+                    } else {
+                        this.startOperationIfNotStarted();
+                    }
+                } );
             }
-        } );
+        });
     }
 
     createCustomElemenetDataDto () {
         let customElementDataDTO = [];
         if ( this.customElementData ) {
             for ( var key in this.customElementData ) {
-                let data = {};
-                data.guiElementsFk = key;
-                data.elementValue = this.customElementData[key];
-                customElementDataDTO.push( data );
+                if( key.includes('ev2') && !this.customElementData[key.replace('ev2','')]) {
+                    let newKey = key.replace('ev2','');
+                    this.customElementData[newKey] = "";
+                }
+                if( key.includes('ev3') && !this.customElementData[key.replace('ev3','')]) {
+                    let newKey = key.replace('ev3','');
+                    this.customElementData[newKey] = "";
+                }
+            }
+            for ( var key in this.customElementData ) {
+                if(!key.includes('ev2') && !key.includes('ev3')) {
+                    let data = {};
+                    data.elementId = key;
+                    let element = this.customDataCaptureView.find(o => o.elementId == key);
+                    data.guiElementsFk = element.guiElementsPk;
+                    switch( element.elementType ) {
+                        case 'input':
+                        case 'checkbox':
+                        case 'dropdown':
+                        case 'radiogroup':
+                            data.textValue = this.customElementData[key];
+                            break;
+                        case 'textarea':
+                        case 'attachmentbarWithTextarea':
+                            data.memoText = this.customElementData[key];
+                            if(data.memoText != element.memoTextOriginal){
+                                data.isMemoTextChanged = true;
+                            }
+                            if( element.attachmentSettings && element.attachmentSettings.attachmentGrp ){
+                                data.attachmentGrp = element.attachmentSettings.attachmentGrp
+                            }
+                            break;
+                        case 'number':
+                            data.numberValue = Number( this.customElementData[key] );
+                            break;
+                        case 'date':
+                        case 'datetime':
+                            data.dateValue = this.customElementData[key]? this.frmtDateDetailedToDate( this.customElementData[key], true ) : null;
+                            break;
+                        case 'timeControlled'://TODO
+                            data.startTime = this.customElementData[key + 'ev2']? this.frmtDateDetailedToDate( this.customElementData[key + 'ev2'], true ) : null;
+                            data.endTime = this.customElementData[key + 'ev3']? this.frmtDateDetailedToDate( this.customElementData[key + 'ev3'], true ) : null;
+                            data.elapsedTime = this.customElementData[key];
+                            break;
+                        default:
+                            break;
+                    }
+                    customElementDataDTO.push( data );
+                }
             }
         }
         return customElementDataDTO;
@@ -2958,7 +3140,7 @@ class ShopFloorExecutionController extends ComponentController {
     /** Load Ui layout from database. If there is not configuration exist in database it will load default config. */
     loadUILayout () {
         let operationCode = this.domain.currentOperationInfo.operation.operationCode;
-        let typeRev = this.domain.currentOperationInfo.operation.revision;
+        let typeRev = this.domain.currentOperationInfo.woOperationStepRecord.opcodeRevision;
         //let operationCode = 'OPCODE1'
         let params = {
             "loginId":      this.userData.loginId,
@@ -2987,15 +3169,43 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     startStampClickEvent ( element ) {
-        //stamp click on start
-        element.dataSource[element.bindValue2] = this.dateToFrmtDateDetailed( new Date() );
+        if( !element.dataSource[element.bindValue2] ) {
+            //Stemp
+            this.dataService.getCurrentDBTime().then( result => {
+                element.dataSource[element.bindValue2] = this.frmtDateToDate( result.data.currentDate, true );
+            } );
+        } else {
+            //Un-Stemp
+            element.dataSource[element.bindValue2] = "";
+            this.updateTimeDurationFields( element );
+        }
     }
 
     stopStampClickEvent ( element ) {
         //stamp click on stop
-        element.dataSource[element.bindValue3] = this.dateToFrmtDateDetailed( new Date() );
-        // let diff = Math.abs(element.dataSource[element.bindValue2] - element.dataSource[element.bindValue3]);
-        // element.dataSource[element.bindValue4] = Math.floor((diff/1000)/60); // In minutes
+        if( !element.dataSource[element.bindValue3] ) {
+            //Stemp
+            this.dataService.getCurrentDBTime().then( result => {
+                element.dataSource[element.bindValue3] = this.frmtDateToDate( result.data.currentDate, true );
+                this.updateTimeDurationFields( element );
+            } );
+        } else {
+            //Un-Stemp
+            element.dataSource[element.bindValue3] = "";
+            this.updateTimeDurationFields( element );
+        }
+    }
+
+    updateTimeDurationFields( element ) {
+        if( element.dataSource[element.bindValue2] && element.dataSource[element.bindValue3] ) {
+            let diff = Math.abs(element.dataSource[element.bindValue2] - element.dataSource[element.bindValue3]);
+            element.dataSource[element.bindValue] = Math.floor((diff/1000)/60); // In minutes
+        } else {
+            if( !element.dataSource[element.bindValue2] ) {
+                element.dataSource[element.bindValue3] = "";
+            }
+            element.dataSource[element.bindValue] = "";
+        }
     }
 
     openZoomMemoForm ( element ) {
@@ -3052,11 +3262,11 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     getTcLowerLevelListForMassDataEntry () {
+        let self = this;
         let deferred = this.$q.defer();
         let params = {
             "businessUnit": this.userData.businessUnit,
             "workOrder":    this.domain.selectedWorkOrderData.workOrder,
-            "ulOperation":  this.showCurrentOperationSelected ? this.domain.currentOperationInfo.woOperationStepRecord.operationCode : null
         };
         this.tcDetailService.filterTraceableConfiguration( params ).then( data => {
             $log.info( "getTcLowerLevelList: ", data );
@@ -3070,7 +3280,14 @@ class ShopFloorExecutionController extends ComponentController {
                 this.mapSource = {};
                 this.newData = {} ;
                 this.tcDetailService.updateTcDetailData( data.itemList, this );
-                this.tcLowerLevelGridConfig = this.getLowerLevelGridConfig( !this.recordIsViewOnly, this.isSerialized );
+                if(!this.isOperationalizedBom) {
+                    this.showCurrentOperationSelected = false;
+                } else {
+                    this.showCurrentOperationSelected = true;
+                }
+                setTimeout(function () {
+                    self.filterChange(self);
+                }, 300)
                 return deferred.resolve( [] );
             }
         } );
@@ -3216,7 +3433,8 @@ class ShopFloorExecutionController extends ComponentController {
 
     toggleShowCurrentOperation () {
         this.showCurrentOperationSelected = !this.showCurrentOperationSelected;
-        this.getTcLowerLevelListForMassDataEntry();
+        // this.getTcLowerLevelListForMassDataEntry();
+        this.filterChange(this);
     }
 
     openZoomMemoForm ( element ) {
@@ -3281,9 +3499,46 @@ class ShopFloorExecutionController extends ComponentController {
 
     startOperationIfNotStarted () {
         if ( this.domain.currentOperationInfo.woOperationStepRecord.operationStatus === 'W' ) {
-            this.shopFloorExecutionService.startWorkOrderOperation ( this.getWorkOrderStep() ).then( data => {
-                this.loadWoOperationsList( this.domain.selectedWorkOrderData, this );
-            } );
+            if(typeof this.shopFloorExecutionService.startWorkOrderOperation == "function"){
+                this.shopFloorExecutionService.startWorkOrderOperation ( this.getWorkOrderStep() ).then( data => {
+                    this.loadWoOperationsList( this.domain.selectedWorkOrderData, this );
+                } );
+            }
+        }
+    }
+
+    filterChange ( self ) {
+        if ( !self ) {
+            self = this;
+        }
+
+        let opFilter = null;
+        let comboFilter = null;
+
+        if ( self.showCurrentOperationSelected ) {
+            if ( self.domain.currentOperationInfo.woOperationStepRecord ) {
+                let currentOp = self.domain.currentOperationInfo.woOperationStepRecord;
+                opFilter = [
+                    // [ "stepOrder", "=", null ],
+                    // "or",
+                    // [
+                        [ "stepOrder", "=", currentOp.stepOrder ]
+                    // ]
+                ];
+            }
+        }
+
+        if ( opFilter ) {
+            comboFilter = [];
+            if ( opFilter ) {
+                comboFilter.push( opFilter );
+            }
+        }
+        let dataGrid = getGridInstance( self.tcLowerLevelGridContainer );
+        if ( dataGrid && comboFilter ) {
+            dataGrid.filter( comboFilter );
+        } else if ( dataGrid && !comboFilter ) {
+            dataGrid.clearFilter();
         }
     }
 }

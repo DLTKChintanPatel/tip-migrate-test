@@ -1,3 +1,4 @@
+// LINT_TAG C5263BA4ACD45EACC1172E67C55FC21A606F31A93C70F05D60D65B359DFD9042
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -35,15 +36,21 @@ class ProcessMonthlyResultsController extends ComponentController {
         this.fromDateFormat = "";
         this.toDateFormat = "";
         this.vari = this.dataService.returnLanguage();
+        let self = this;
+        
         if (!this.vari){
             this.initLanguage($timeout);
         }
         this.userData = this.dataService.getUser().getUserData();
-        $scope.$on('UPDATE_LANG', function (event, arg) {
-            this.vari = this.dataService.returnLanguage();
+        if(this.userData.restrictSupplier && name === 'processmonthlyresults') {
+            this.supplier = this.userData.restrictSupplier;
+            this.findSupplier();
+        }
+        $scope.$on('UPDATE_LANG', function () {
+            self.vari = self.dataService.returnLanguage();
         });
 
-        $scope.$on('tip:logout', (event) => {
+        $scope.$on('tip:logout', () => {
             $log.info("processMonthly tip:logout");
             this.removeOrAddListeners(false);
             var doLogout = this.cleanup("tip:logout");
@@ -162,6 +169,11 @@ class ProcessMonthlyResultsController extends ComponentController {
                         this.domain.month6Matrix.summary = data.spRatingResult.blendMonth6Summary;
                         this.domain.month12Matrix = data.spRatingResult.blendMonth12Matrix;
                         this.domain.month12Matrix.summary = data.spRatingResult.blendMonth12Summary;
+                        
+                        if (params.supplier == "%") {
+                            this.warningMessage = this.vari[0].CALC_MASS_SUPPLIER_PERFORM;
+                            angular.element('#warnCalcMassSupplierPerform').modal('show');
+                        }
                     }
 
                 });

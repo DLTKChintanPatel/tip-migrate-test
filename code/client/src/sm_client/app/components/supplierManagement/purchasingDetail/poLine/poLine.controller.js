@@ -1,13 +1,14 @@
+// LINT_TAG F9ADAA662B9ABD6FD74C36C145D7F8596413A6B8BFA57A88D38B06F5A374EDE4
 'use strict';
 import $log from 'hlog';
 import PurchasingDetailController from '../purchasingDetail.controller';
 import GridController from '../../../grid/grid.controller';
-import { gridGetSelectedRowKeys , getGridInstance, getToolBarConfig, initGridStateStoring } from '../../../grid/grid.controller';
+import { getGridInstance, getToolBarConfig, initGridStateStoring } from '../../../grid/grid.controller';
 import { openZoomMemoForm } from '../../../common/zoomMemoForm/zoomMemoForm.controller';
 
 class PoLineController extends PurchasingDetailController{
     constructor(poLineService, dataService, suppliermanagementdomain, $state, $stateParams, $q, $scope, $timeout){
-        super(poLineService, dataService,  suppliermanagementdomain, $state,$stateParams, $q, $scope, $timeout);
+        super(poLineService, dataService, suppliermanagementdomain, $state,$stateParams, $q, $scope, $timeout);
         this.domain = suppliermanagementdomain;
         this.dataService = dataService;
         this.poLineService = poLineService;
@@ -33,8 +34,9 @@ class PoLineController extends PurchasingDetailController{
         });
         this.gridcanedit = false;
 
+        let self = this;
         $scope.$on('UPDATE_LANG',function(event,arg){
-            this.vari = this.dataService.returnLanguage();
+            self.vari = self.dataService.returnLanguage();
         });
 
         if ( ! this.poLineService.routeCodeList || this.poLineService.routeCodeList.length == 0 ) {
@@ -207,7 +209,7 @@ class PoLineController extends PurchasingDetailController{
                     $log.info('selectedClauseNote return data', data);
                     this.selectedClauseNote = data;
                 }
-            });;
+            });
 
         }
     }
@@ -285,6 +287,7 @@ class PoLineController extends PurchasingDetailController{
                 continue;
             }
 
+            dataGrid.cellValue(0, "shipmentNumber", clauseInfo.shipmentNumber);
             dataGrid.cellValue(0, "clauseDesc", clauseInfo.clauseDesc);
             dataGrid.cellValue(0, "businessUnit", clauseInfo.businessUnit);
             let userData = self.dataService.getUser().getUserData();
@@ -321,7 +324,7 @@ class PoLineController extends PurchasingDetailController{
         params.clauseCode = cc;
         params.poLine = pol;
         params.poNumber = po;
-        params.shipmentNum = this.poLineService.currentPOLine.shipments[0].shipmentNumber
+        params.shipmentNum = 0;
         var response = self.poLineService.createClause(params);
         // save to model
         dataGrid.saveEditData();

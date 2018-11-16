@@ -1,3 +1,4 @@
+// LINT_TAG D8905241BD552387EB5D4ED074A200146F3B32F50BC463EFCCF5302BCD0C4FD7
 'use strict';
 import $log from 'hlog';
 
@@ -9,22 +10,22 @@ class AmCommodityCodeListService
 
     
 
-    getCommodityListGridColumns() {
+    getCommodityListGridColumns(lang) {
         let columns = [
             {
                 alignment: 'center',
                 dataField: 'commRefNum',
-                caption: 'Commodity Code'
+                caption: lang.COMMODITY_CODE
             }, 
             {
                 alignment: 'center',
                 dataField: 'commDesc',
-                caption: 'Description'
+                caption: lang.DESCRIPTION
             }, 
             {
                 alignment: 'center',
                 dataField: 'businessUnit',
-                caption: 'Business Unit'
+                caption: lang.BUSINESS_UNIT
             }
         ];
         return columns;

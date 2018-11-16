@@ -1,20 +1,21 @@
+// LINT_TAG 37D6D6AA1E69B304A982B5318B13ED14115E1679553B845C02866A8E9EBD5245
 'use strict';
 import $log from 'hlog';
-import AuditAdministrationController from '../../auditAdministration.controller';
+import ProcessToCommonRelation from '../amProcessToCommonRelation.controller';
 import GridController from '../../../grid/grid.controller';
-import { gridGetSelectedRowKeys , getGridInstance } from '../../../grid/grid.controller';
+import { gridGetSelectedRowKeys , getGridInstance, gridDoubleClick } from '../../../grid/grid.controller';
 
-class AmProcessCodeListController extends AuditAdministrationController {
-    constructor(amProcessCodeListService, dataService, $state, auditadministrationdomain, $stateParams, $q, $scope) {
-        super('amProcessCodeList', dataService, auditadministrationdomain, $state, $stateParams, $q, $scope);
+class AmProcessCodeListController extends ProcessToCommonRelation {
+    constructor(amProcessCodeListService, dataService, $state, amprocesstocommonrelationdomain, $stateParams, $q, $scope) {
+        super('amProcessCodeList', dataService, amprocesstocommonrelationdomain, amProcessCodeListService, $state, $stateParams, $q, $scope);
         // super.activate();
         this.amProcessCodeListGridContainer = 'amProcessCodeListGridContainer';
         this.dataService = dataService;
         this.amProcessCodeListService = amProcessCodeListService;
-        this.auditadministrationdomain = auditadministrationdomain;
+        this.domain = amprocesstocommonrelationdomain;
         this.userData = this.dataService.getUser().getUserData();
         this.amProcessCodeListGridConfig = this.getGridConfig();
-        this.amProcessListGridData = this.auditadministrationdomain.getProcessListForUI();
+        this.amProcessListGridData = this.domain.getProcessListForUI();
 
         this.mapSource = new DevExpress.data.DataSource({
             store: this.amProcessListGridData,
@@ -30,7 +31,7 @@ class AmProcessCodeListController extends AuditAdministrationController {
 
     getGridConfig(){
         let gridConfig = new GridController().getGridDefaultConfig();
-        gridConfig['columns'] = this.amProcessCodeListService.getProcessListGridColumns();
+        gridConfig['columns'] = this.amProcessCodeListService.getProcessListGridColumns(this.vari[0]);
         gridConfig['paging'] = {
             pageSize: 10
         }
@@ -39,11 +40,11 @@ class AmProcessCodeListController extends AuditAdministrationController {
             dataSource: 'vm.results',
         }
         gridConfig['onInitialized'] = (e) =>{
-            if(!this.isEmpty(this.auditadministrationdomain.processGridState)){
-                if(!this.isEmpty(this.auditadministrationdomain.currentProcessCodeData)){
-                    this.auditadministrationdomain.processGridState.selectedRowKeys = this.auditadministrationdomain.currentProcessCodeData
+            if(!this.isEmpty(this.domain.processGridState)){
+                if(!this.isEmpty(this.domain.currentProcessCodeData)){
+                    this.domain.processGridState.selectedRowKeys = this.domain.currentProcessCodeData
                 }
-                e.component.state(this.auditadministrationdomain.processGridState);
+                e.component.state(this.domain.processGridState);
             }
         }
         let superOnContentReady = gridConfig['onContentReady'];
@@ -52,20 +53,20 @@ class AmProcessCodeListController extends AuditAdministrationController {
             superOnContentReady(e); 
             let dataGrid = getGridInstance(this.amProcessCodeListGridContainer);
             let filter =  dataGrid.getCombinedFilter();
-            let sortOptions =  dataGrid.getDataSource().sort();
+            let sortOptions =  dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
             if(filter){
-                this.auditadministrationdomain.currentProcessCodeData = {}
+                this.domain.currentProcessCodeData = {}
             }
-            if(!this.isEmpty(this.auditadministrationdomain.currentProcessCodeData)){
+            if(!this.isEmpty(this.domain.currentProcessCodeData)){
                 this.changeSelectedRow();
             }else{
                 e.component.selectRowsByIndexes(0);
-                this.auditadministrationdomain.currentProcessCodeData = e.component.getSelectedRowsData()[0]
+                this.domain.currentProcessCodeData = e.component.getSelectedRowsData()[0]
                 this.updateHeaderInfo(e.component.getSelectedRowsData()[0])
             }   
             this.mapSource.filter(filter ? filter: null);
             this.mapSource.sort(sortOptions ? sortOptions:null);
-            this.auditadministrationdomain.processList = this.mapSource.store()._array;
+            this.domain.processList = this.mapSource.store()._array;
             // dataGrid.filter(filter);
             let self_ = this
             if (filter || sortOptions){
@@ -73,25 +74,27 @@ class AmProcessCodeListController extends AuditAdministrationController {
                 .done(function (items) {
                     $log.info('My filtered datasource', items);
                     
-                    self_.auditadministrationdomain.processList= items;
+                    self_.domain.processList= items;
                 });
             }
 
         }
         gridConfig['onSelectionChanged'] = (e) => {    
             $log.info('onSelectionChanged', e);
-            this.auditadministrationdomain.setCurrentProcessCodeData(e.selectedRowsData[0]);
+            this.domain.setCurrentProcessCodeData(e.selectedRowsData[0]);
             this.updateHeaderInfo(e.selectedRowsData[0]);
             
         }
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
-            this.changeState();
+            if (gridDoubleClick(e)) {
+                this.changeState();
+            }
             
         }
         gridConfig['onDisposing'] = (e) => {
             
-            this.auditadministrationdomain.processGridState = e.component.state() ;
+            this.domain.processGridState = e.component.state() ;
             $log.info('onDisposing', e);
             
         }
@@ -99,12 +102,12 @@ class AmProcessCodeListController extends AuditAdministrationController {
     }
 
     changeState(){
-        this.$state.go('app.auditadministration.amprocesstocommoncrit');
+        this.$state.go('app.amprocesstocommonrelation.amprocesstocommoncrit');
     }
 
     updateHeaderInfo(data){
         if(data){
-            this.auditadministrationdomain.currentProcessRecordIndex = this.auditadministrationdomain.processListForUI.indexOf(data);
+            this.domain.currentProcessRecordIndex = this.domain.processListForUI.indexOf(data);
             $("#processCode").val(data.processCode)
             $("#procCodeDesc").val(data.processDesc)
         }
@@ -113,7 +116,7 @@ class AmProcessCodeListController extends AuditAdministrationController {
 
     changeSelectedRow(){
         let dataGrid = getGridInstance(this.amProcessCodeListGridContainer);
-        dataGrid.selectRows(this.auditadministrationdomain.currentProcessCodeData, false);
+        dataGrid.selectRows(this.domain.currentProcessData, false);
     }
 
     isEmpty(obj) {
@@ -122,7 +125,7 @@ class AmProcessCodeListController extends AuditAdministrationController {
                 return false;
         }
         return true;
-    };
+    }
 
 }
 

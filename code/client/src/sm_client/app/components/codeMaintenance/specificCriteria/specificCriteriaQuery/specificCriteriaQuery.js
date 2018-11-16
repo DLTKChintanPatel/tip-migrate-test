@@ -23,7 +23,10 @@ let specificCriteriaQuery = angular.module('specificCriteriaQuery', [
         $stateProvider
             .state('app.specificcriteria.specificcriteriaquery', {
                 url: '/specificcriteriaquery',
-                template: '<specificcriteriaquery></specificcriteriaquery>'
+                template: '<specificcriteriaquery></specificcriteriaquery>',
+                params: {
+                    accessType : null, 
+                },
             });
     })
 .directive('specificcriteriaquery', specificCriteriaQueryComponent)

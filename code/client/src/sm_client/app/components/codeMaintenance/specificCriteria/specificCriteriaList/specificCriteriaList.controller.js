@@ -1,18 +1,19 @@
+// LINT_TAG E7215750B587CD297360A6E10847D60233664AA68431E5580F8656B5FD9C833C
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../specificCriteria.controller';
 import GridController from '../../../grid/grid.controller';
-import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig } from '../../../grid/grid.controller';
+import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig, gridDoubleClick } from '../../../grid/grid.controller';
 
 class SpecificCriteriaListController extends SpecificCriteriaController {
-    constructor(specificCriteriaListService, dataService, $state, specificcriteriadomain, $stateParams, $q, $scope, $location, $timeout, shopfloorexecutiondomain) {
+    constructor(specificCriteriaListService, dataService, $state, specificcriteriadomain, $stateParams, $q, $scope, $location, $timeout, workinstructiondomain) {
         super('specificCriteriaList', dataService, specificcriteriadomain,specificCriteriaListService, $state, $stateParams, $q, $scope, $timeout, $location);
         this.scope = $scope;
         this.location =  $location;
         this.fromState = $stateParams.fromState;
         this.$state = $state;
         this.specificcriteriadomain = specificcriteriadomain;
-        this.shopfloorexecutiondomain = shopfloorexecutiondomain;
+        this.workinstructiondomain = workinstructiondomain;
         this.specificCriteriaListService = specificCriteriaListService;
         this.parentScope = $scope.$parent.$parent.vm;
         this.userData = this.dataService.getUser().getUserData();
@@ -54,10 +55,37 @@ class SpecificCriteriaListController extends SpecificCriteriaController {
         $scope.$on('CRIT_RECORD_CHANGED_OR_SAVED_OR_CANCELED', function(event,arg){
             self.changeSelectedRow();
          });
-        if(this.$state.previousState.name == "app.shopfloorexecution.sfeworkinstruction.sfeworkinstructionsteprelation"){
+
+         $scope.$on('WORK_INSTRUCTIONS_CLEARED', function(event,arg){
+            self.specificcriteriadomain.criteriaGridData = [];
+            self.specificcriteriadomain.selectedListRow = {};
+            self.specificcriteriadomain.modifiedCritRecord = null;
+            self.specificcriteriadomain.deleteDisable = true;
+            self.specificcriteriadomain.createNewDisable = true;
+            self.specificcriteriadomain.saveDataDisable = true;
+            self.specificcriteriadomain.headerData = {};
+            self.loadListData();
+         });
+
+         $scope.$on('WORK_INSTRUCTIONS_REFRESHED', function(event,arg){
+            self.specificcriteriadomain.selectedListRow = {};
+            self.specificcriteriadomain.modifiedCritRecord = null;
+            self.updateHeaderInfo();
+         });
+
+        if(this.$state.previousState.name.includes("workinstruction")){
+            if($stateParams && $stateParams.accessType){
+                this.specificcriteriadomain.accessType = $stateParams.accessType
+            }
+            if(!this.$state.previousState.name.includes("workinstructionspecificcriteria")){
+                self.specificcriteriadomain.selectedListRow = {};
+                self.specificcriteriadomain.modifiedCritRecord = null;
+            }
             this.domain.deleteDisable = true;
             this.domain.createNewDisable = true;
             this.domain.saveDataDisable = true;
+            this.updateHeaderInfo();
+            $("#workInstructionIpSpecificCriteria").addClass("active");
             this.performQueryForWorkInsSpecCrit().then(() =>{
                 this.loadListData()
             });
@@ -67,8 +95,6 @@ class SpecificCriteriaListController extends SpecificCriteriaController {
             this.domain.deleteDisable = true;
             this.loadListData()
         }
-
-        
 
     }
 
@@ -121,7 +147,7 @@ class SpecificCriteriaListController extends SpecificCriteriaController {
                 var dataGrid = getGridInstance( self.specificCriteriaListGridContainer );
                 let filter = dataGrid.getCombinedFilter();
                 $log.info( 'filter', filter );
-                let sortOptions = dataGrid.getDataSource().sort();
+                let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
 
                 var lastSelectedRow = self.specificcriteriadomain.getSelectedListRow();
                 var keys = dataGrid.getSelectedRowKeys();
@@ -150,6 +176,7 @@ class SpecificCriteriaListController extends SpecificCriteriaController {
                                 self_.specificcriteriadomain.currentRecordIndex = 0;
                                 self_.setRecord( ( self.specificcriteriadomain.getCurrentGridResults()[self_.specificcriteriadomain.currentRecordIndex] ), self.parentScope );
                                 self_.changeSelectedRow();
+                                self_.specificcriteriadomain.createNewDisable = true
                             // } else {
                             //     self_.firstLoad = false;
                             }
@@ -173,32 +200,13 @@ class SpecificCriteriaListController extends SpecificCriteriaController {
             // self.domain.clear();
         };
         gridConfig.onRowClick = ( e ) => {
-            // standard gridDoubleClick doesn't work, as we need both single & double click.
-            // the only difference is whether or not we navigate to the new page
-            // if ( this.clickTimer && this.lastRowCLickedId === e.rowIndex ) {
-            //     clearTimeout( this.clickTimer );
-            //     this.clickTimer = null;
-            //     this.lastRowCLickedId = e.rowIndex;
-            //     // console.log('double');
-            //     self.listGridSelect( e, true );
-            // } else {
-            //     this.clickTimer = setTimeout( function () {
-            //         // console.log('single');
-            //         self.listGridSelect( e, false );
-            //     }, 350 );
-            // }
-            // this.lastRowCLickedId = e.rowIndex;
-            // $log.info('onRowClick', e);
-            // if ( gridDoubleClick(e) ) {
-            //     $log.info('gridDoubleClick', e);
-            //     this.listGridSelect(e, true);
-            // } else {
-            //     this.listGridSelect(e, false);
-            // }
-            this.specificcriteriadomain.currentCritRecordIndex = this.specificcriteriadomain.currentGridResults.indexOf( e.data );
-            this.specificcriteriadomain.selectedListRow = this.specificcriteriadomain.currentGridResults[this.specificcriteriadomain.currentCritRecordIndex];
-            this.changeSelectedRow()
-            this.navigateToDetailPage();
+            if (gridDoubleClick(e)) {
+                this.navigateToDetailPage();
+            } else {
+                this.specificcriteriadomain.currentCritRecordIndex = this.specificcriteriadomain.currentGridResults.indexOf( e.data );
+                this.specificcriteriadomain.selectedListRow = this.specificcriteriadomain.currentGridResults[this.specificcriteriadomain.currentCritRecordIndex];
+                this.changeSelectedRow()
+            }
 
         };
         gridConfig.onRowRemoving = ( e ) => {
@@ -239,17 +247,17 @@ class SpecificCriteriaListController extends SpecificCriteriaController {
 
     performQueryForWorkInsSpecCrit(){
         let deferred = this.$q.defer();
-        if(this.shopfloorexecutiondomain.workInstructions.selectedOperationStep){
-            let selectedOperationStep = this.shopfloorexecutiondomain.workInstructions.selectedOperationStep;
+        if(this.workinstructiondomain.workInstructions.selectedOperationStep){
+            let currentRecord = this.workinstructiondomain.workInstructions.queryType == "routing" ? this.workinstructiondomain.workInstructions.selectedRouting  : this.workinstructiondomain.workInstructions.selectedWo;
+            let selectedOperationStep = this.workinstructiondomain.workInstructions.selectedOperationStep;
             let params ={
                 operationCode: selectedOperationStep.operationCode,
                 stepOrderSub: selectedOperationStep.stepOrderSub,
                 stepOrder: selectedOperationStep.stepOrder,
                 businessUnit: selectedOperationStep.businessUnit,
-                partNumber: this.shopfloorexecutiondomain.workInstructions.selectedWo.partNumber,
-                partRevision: this.shopfloorexecutiondomain.workInstructions.selectedWo.partRevision
+                partNumber: currentRecord ? currentRecord.partNumber :"",
+                // partRevision: currentRecord ? currentRecord.partRevision : ""
             }
-            this.updateHeaderInfo(params);
             this.dataService.getSpecificCriteriaList(params).then(data =>{
                 if(data.data.message){
                     this.warningMessage = data.data.message;

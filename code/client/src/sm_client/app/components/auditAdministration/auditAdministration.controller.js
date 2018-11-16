@@ -1,16 +1,23 @@
+// LINT_TAG 3A788612B856A54598D5A4DFB3E9E724F821567CE29AF71682B38B189A40F630
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
 
 class AuditAdministrationController extends ComponentController {
-    constructor(name, dataService, auditadministrationdomain, $state, $stateParams, $q, $scope) {
-        super(name, dataService, $state, $q, $scope);
+    constructor(name, dataService, auditadministrationdomain, $state, $stateParams, $q, $scope, $timeout) {
+        super(name, dataService, $state, $q, $scope, $timeout);
         this.auditadministrationdomain= auditadministrationdomain;
+        this.dataService = dataService;
+        this.vari = this.dataService.returnLanguage();
         $log.info('Audit Administration Constructor for[', name, ']');
         var self = this
         $scope.$on('STATE_LOADED',function(event,arg){
             self.clearDomainBasedOnState(arg);
          });
+         
+        if ( !this.vari ) {
+            this.initLanguage( $timeout );
+        }
 
     }
 
@@ -152,6 +159,46 @@ class AuditAdministrationController extends ComponentController {
             this.auditTypeDesc = rowData.typeDesc
             this.auditadministrationdomain.currentAuditTypeData = rowData;
             this.scope.$broadcast('AUDIT_TYPE_CHANGED');
+        }
+    }
+
+    
+
+    // Part Group to Common Crit Rel
+    moveToFirstPartGroup(){
+        if(this.auditadministrationdomain.partGroupList && this.auditadministrationdomain.partGroupList.length > 1){
+            this.auditadministrationdomain.currentPartGroupRecordIndex = 0;
+            this.updateHeaderPartGroup(this.auditadministrationdomain.partGroupList[this.auditadministrationdomain.currentPartGroupRecordIndex]);
+        }
+
+    }
+    moveToPrevPartGroup(){
+        if (this.auditadministrationdomain.partGroupList && this.auditadministrationdomain.partGroupList.length > 1 && this.auditadministrationdomain.currentPartGroupRecordIndex > 0){
+            this.auditadministrationdomain.currentPartGroupRecordIndex--;  
+            this.updateHeaderPartGroup(this.auditadministrationdomain.partGroupList[this.auditadministrationdomain.currentPartGroupRecordIndex]);              
+        }
+                        
+    }
+    moveToNextPartGroup(){
+        if (this.auditadministrationdomain.partGroupList && this.auditadministrationdomain.partGroupList.length > 1 && this.auditadministrationdomain.currentPartGroupRecordIndex < this.auditadministrationdomain.partGroupList.length-1){
+            this.auditadministrationdomain.currentPartGroupRecordIndex++;  
+            this.updateHeaderPartGroup(this.auditadministrationdomain.partGroupList[this.auditadministrationdomain.currentPartGroupRecordIndex]);              
+        }
+            
+    }
+    moveToLastPartGroup(){
+        if(this.auditadministrationdomain.partGroupList && this.auditadministrationdomain.partGroupList.length > 1){
+            this.auditadministrationdomain.currentPartGroupRecordIndex = this.auditadministrationdomain.partGroupList.length-1;
+            this.updateHeaderPartGroup(this.auditadministrationdomain.partGroupList[this.auditadministrationdomain.currentPartGroupRecordIndex]); 
+        }
+    }
+
+    updateHeaderPartGroup(rowData){
+        if(rowData){
+            this.partGroup = rowData.partGroup
+            this.partGroupDesc = rowData.partGroupDesc
+            this.auditadministrationdomain.currentPartGroupData = rowData;
+            this.scope.$broadcast('PART_GROUP_CHANGED');
         }
     }
     

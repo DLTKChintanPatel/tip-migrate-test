@@ -4,6 +4,7 @@ import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '../../grid/grid.controller';
 var parentScope = {};
 var mouduleType = "";
+var multiSelect = false;
 
 //Possible module Types (NC, NC_Cause, CA, CH, SPR)
 
@@ -71,6 +72,11 @@ class CauseCodeFindFormController{
         gridConfig['onContentReady'] = (e) => {   
             $log.info('onContentReady');
             superOnContentReady(e); 
+            if ( multiSelect ) {
+                getGridInstance( this.causeCodeListGridContainer ).option( 'selection.mode', 'multiple' );
+            } else {
+                getGridInstance( this.causeCodeListGridContainer ).option( 'selection.mode', 'single' );
+            } 
             var dataGrid = getGridInstance(this.causeCodeListGridContainer);
             var keys = dataGrid.getSelectedRowKeys();
             if (keys.length == 0) {
@@ -124,7 +130,14 @@ class CauseCodeFindFormController{
     }
 
     causeCodeGridClickOK(){
-        parentScope.causeCodeFindFormGridClickOK(this.causeCodeRowData);;
+        if(!multiSelect){
+            parentScope.causeCodeFindFormGridClickOK(this.causeCodeRowData);
+        }
+        else{
+            let getSelectedRowsData = gridGetSelectedRowKeys(this.causeCodeListGridContainer)
+            parentScope.causeCodeFindFormGridMutipleClickOK(getSelectedRowsData);
+        }
+           
     }
 
     causeCodeGridClickCancel(){
@@ -138,10 +151,20 @@ class CauseCodeFindFormController{
     }
 }
 
-export function openCauseCodeFindForm(pageScope, type){
+export function openCauseCodeFindForm(pageScope, type, selectionModeMultiple){
     angular.element('#causeCodeQueryTab').trigger('click');
     parentScope = pageScope;
     moduleType = type;
+
+    if ( selectionModeMultiple ) {
+        if ( selectionModeMultiple == true ) {
+            multiSelect = true;
+        } else {
+            multiSelect = false;
+        }
+    } else {
+        multiSelect = false;
+    }
 }
 
 export default CauseCodeFindFormController;

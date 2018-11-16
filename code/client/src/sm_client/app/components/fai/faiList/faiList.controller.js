@@ -1,7 +1,8 @@
+// LINT_TAG 6A94BABE08292AE009E44DDC04BD98C2523E4B8EE58A02057AE4EBC40849A795
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
-import { getGridInstance, getToolBarConfig, initGridStateStoring } from '../../grid/grid.controller';
+import { getGridInstance, getToolBarConfig, initGridStateStoring, gridDoubleClick } from '../../grid/grid.controller';
 
 import FaiController from '../fai.controller';
 
@@ -75,7 +76,7 @@ class FaiListController extends FaiController {
 
             let filter = dataGrid.getCombinedFilter();
             $log.info( 'filter', filter );
-            let sortOptions = dataGrid.getDataSource().sort();
+            let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
             // if(filter){
             //     this.domain.setSelectedListRow(null);
             // }
@@ -87,6 +88,9 @@ class FaiListController extends FaiController {
                 e.component.selectRowsByIndexes( [ 0 ] );
                 if ( e.component.getSelectedRowsData( 0 )[0] ) {
                     self.domain.setSelectedListRow( e.component.getSelectedRowsData( 0 )[0] );
+                    self.domain.faiListIdx = 0;
+                    self.domain.selectedRow = e.component.getSelectedRowsData( 0 )[0];
+                    self.setCurrentRecordFromSelected();
                 }
             } else if ( lastSelectedRow ) {
                 self.domain.faiListIdx = e.component.getRowIndexByKey( lastSelectedRow );
@@ -110,10 +114,13 @@ class FaiListController extends FaiController {
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
             if ( e.key ) {
-                self.domain.selectedRow = e.key;
-                self.domain.faiListIdx = e.component.getRowIndexByKey( e.key );
-                this.setCurrentRecordFromSelected();
-                this.$state.go( 'app.fai.faiinspect' );
+                if (gridDoubleClick(e)) {
+                    this.$state.go( 'app.fai.faiinspect' );
+                } else {
+                    self.domain.selectedRow = e.key;
+                    self.domain.faiListIdx = e.component.getRowIndexByKey( e.key );
+                    this.setCurrentRecordFromSelected();
+                }
             }
         };
         gridConfig.stateStoring = initGridStateStoring( this, this.gridContainer, this.faiListGridName );

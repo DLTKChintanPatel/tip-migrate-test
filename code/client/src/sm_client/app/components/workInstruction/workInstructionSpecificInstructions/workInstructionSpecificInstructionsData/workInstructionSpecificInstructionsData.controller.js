@@ -1,4 +1,4 @@
-// LINT_TAG B3CB49C6B98CF3B12DC015A4866D93CFD502458DF18A1644D519C38FE1386AFB
+// LINT_TAG 8EB42A8B6CFAAB7EC0F2228ACD5D6C16B757B681C49DA63674786A20425FF79
 'use strict';
 import WorkInstructionSpecificInstructionsController from '../workInstructionSpecificInstructions.controller';
 import GridController from '../../../grid/grid.controller';
@@ -71,10 +71,10 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
         var self = this;
         $scope.$on('SPECIFIC_INSTRUCTION_CHANGED', function(event,arg){
            self.setSpecificInstructionData();
-            if(self.domain.workInstructions.specificInstructions && (self.domain.workInstructions.specificInstructions.partNumber == null || self.domain.workInstructions.specificInstructions.partNumber == "N/A")){
-                self.warningMessage = self.vari[0].NO_PART_NUMBER_ON_RECORD_FOR_SPEC_INST;
-                angular.element('#generalWorkInstructionDataWarningModal').modal('show'); 
-            }
+            // if(self.domain.workInstructions.specificInstructions && (self.domain.workInstructions.specificInstructions.partNumber == null || self.domain.workInstructions.specificInstructions.partNumber == "N/A")){
+            //     self.warningMessage = self.vari[0].NO_PART_NUMBER_ON_RECORD_FOR_SPEC_INST;
+            //     angular.element('#generalWorkInstructionDataWarningModal').modal('show'); 
+            // }
         });
 
         $scope.$on('$stateChangeStart', function(event, toState, toParams, fromState, fromParams){ 
@@ -100,6 +100,7 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
                  self.springlogout();
              }
          } );
+         $("#workInstructionSpecificInstructions").addClass("active");
 
     }
 
@@ -195,7 +196,7 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
             if(self.specificInstructionAuditTrailListGridData.length > 0){
                 let filter =  dataGrid.getCombinedFilter();
                 $log.info('filter', filter);
-                let sortOptions =  dataGrid.getDataSource().sort();
+                let sortOptions =  dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
 
                 let lastSelectedRow = self.specificInstructionAuditTrailSelectedRecord;
                 let keys = dataGrid.getSelectedRowKeys();

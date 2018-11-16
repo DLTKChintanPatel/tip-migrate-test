@@ -1,4 +1,4 @@
-// LINT_TAG 3A7C2F43A34584098AF24DC113CC91363236586B4601328BD63D43412746419A
+// LINT_TAG FB1AB16FA16750D8DE85F6721E483FFA72FF8CD3F97D153EF4884E73EBBF9ECE
 'use strict';
 import $log from 'hlog';
 
@@ -442,6 +442,13 @@ class ipInspectInspectService {
                 "alignment":    "center",
                 "dataField":    'specMax',
                 "caption":      lang.MAX,
+                "allowEditing": false,
+                "cssClass":     'readonly',
+            },
+            {
+                "alignment":    "center",
+                "dataField":    'target',
+                "caption":      lang.TARGET,
                 "allowEditing": false,
                 "cssClass":     'readonly',
             },

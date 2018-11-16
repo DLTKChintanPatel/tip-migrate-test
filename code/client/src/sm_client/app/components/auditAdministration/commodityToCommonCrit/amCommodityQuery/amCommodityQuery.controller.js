@@ -1,21 +1,19 @@
+// LINT_TAG F8A69624D1B43084DAF431B05AE4570D51080B202B5245DCBE13CAB6B21FA318
 'use strict';
 import $log from 'hlog';
-import AuditAdministrationController from '../../auditAdministration.controller';
+import CommodityToCommonRelation from '../amCommodityToCommonRelation.controller';
 import GridController from '../../../grid/grid.controller';
 import { gridGetSelectedRowKeys , getGridInstance } from '../../../grid/grid.controller';
 
-class AmCommodityQueryController extends AuditAdministrationController {
-    constructor(amCommodityQueryService, dataService, $state, auditadministrationdomain, $stateParams, $q, $scope) {
-        super('amCommodityQuery', dataService, auditadministrationdomain, $state, $stateParams, $q, $scope);
+class AmCommodityQueryController extends CommodityToCommonRelation {
+    constructor(amCommodityQueryService, dataService, $state, amcommoditytocommonrelationdomain, $stateParams, $q, $scope) {
+        super('amCommodityQuery', dataService, amcommoditytocommonrelationdomain, amCommodityQueryService, $state, $stateParams, $q, $scope);
         // super.activate();
         this.dataService = dataService;
         this.scope = $scope
         this.amCommodityQueryService = amCommodityQueryService;
-        this.auditadministrationdomain = auditadministrationdomain;
+        this.domain = amcommoditytocommonrelationdomain;
         this.userData = this.dataService.getUser().getUserData();
-        this.auditadministrationdomain.clearScreenFlags();
-        this.auditadministrationdomain.isCommodityRelationActive = true
-        this.auditadministrationdomain.cleanDomainForProcessToCommonCrit();
         this.scope.$broadcast('STATE_LOADED', this);
         $("#processCode").val("");
         $("#procCodeDesc").val("");
@@ -35,10 +33,9 @@ class AmCommodityQueryController extends AuditAdministrationController {
                 angular.element('#warningMessage').modal('show');
             }
             else{
-                this.auditadministrationdomain.cleanDomainForCommodityToCommonCrit();
-                this.auditadministrationdomain.setCommodityListForUI(data.commodityCodeList);
-                // this.auditadministrationdomain.setCommodityList({});
-                this.$state.go('app.auditadministration.amcommoditycodelist');
+                this.domain.clearCommodityToCommCritDomain();
+                this.domain.setCommodityListForUI(data.commodityCodeList);
+                this.$state.go('app.amcommoditytocommonrelation.amcommoditycodelist');
             }
         })
     }

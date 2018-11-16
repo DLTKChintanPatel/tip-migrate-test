@@ -1,4 +1,4 @@
-// LINT_TAG 5DC53BFE71A841D0BDA4CC85184E7113B1210F000F94D8CA61363BA690032064
+// LINT_TAG 7C7950ED771C0EBEBD72DDA34C5515D445BF575886A77FFBC69CA5E3C0E41998
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -20,6 +20,7 @@ import 'angular-ui-sortable';
 import template from './nonconformance.html!text';
 import controller from './nonconformanceState.controller';
 import infoDrilldownForm from '../common/infoDrilldownForm/infoDrilldownForm';
+import LoginIdFindForm from '../common/loginIdFindForm/loginIdFindForm';
 
 let nonconformanceComponent = function () {
     return {
@@ -47,6 +48,7 @@ let nonconformance = angular.module( 'app.nonconformance', [
     ncActionHistory.name,
     'reassigneefindform',
     'infodrilldownform',
+    'loginidfindform',
     'attachmentBar'
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{

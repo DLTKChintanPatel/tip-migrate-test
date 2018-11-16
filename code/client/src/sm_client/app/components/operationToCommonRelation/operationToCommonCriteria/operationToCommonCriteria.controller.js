@@ -1,3 +1,4 @@
+// LINT_TAG CD147E6743BAE96269AD506D0B5786A8756BA65DF0041E5311CD0B78F2156432
 'use strict';
 import $log from 'hlog';
 import OperationToCommonRelationController from '../operationToCommonRelation.controller';
@@ -18,7 +19,14 @@ class OperationToCommonCriteriaController extends OperationToCommonRelationContr
         this.operationToCommonCriteriaGridData = [];
         this.warningMessage = "";
         this.domain.createNewDisable = true;
-        this.screenIsViewOnly = this.userData.menuAccessMap.IPfrmIpOperationToCrit121.accessType != 'E';
+        // this.screenIsViewOnly = this.domain.accessType != 'E' && !(this.userData.businessUnit == this.domain.currentSelectedOperationRecord.businessUnit);
+        if(this.domain.accessType != 'E'){
+            this.screenIsViewOnly = true;
+        }
+        else{
+            this.screenIsViewOnly = !(this.userData.businessUnit == this.domain.currentSelectedOperationRecord.businessUnit);
+        }
+
 
         this.loadData();
         this.gridClean = true;
@@ -28,6 +36,20 @@ class OperationToCommonCriteriaController extends OperationToCommonRelationContr
         } );
         $scope.$on( 'OPERATION_RECORD_CHANGED', function ( event, arg ) {
             self1.loadOpCommonCriteriaList();
+        } );
+
+        $scope.$on( 'tip:logout', () => {
+            $log.info( "opCodeToCommonCriteria tip:logout" );
+            self1.removeOrAddListeners( false );
+            var doLogout = self1.cleanup( "tip:logout" );
+            if ( angular.isUndefined( doLogout ) ) {
+                doLogout = true;
+            }
+            if ( doLogout ) {
+                self1.logout( true );
+            } else {
+                self1.springlogout();
+            }
         } );
     }
 
@@ -72,11 +94,14 @@ class OperationToCommonCriteriaController extends OperationToCommonRelationContr
             "mode": 'infinite'
         };
         gridConfig.height = 500;
+        gridConfig.editing = {
+            "mode": 'row',
+            "allowUpdating": !this.screenIsViewOnly,
+            "allowDeleting": !this.screenIsViewOnly,
+            "allowAdding": !this.screenIsViewOnly
+        };
         gridConfig.bindingOptions = {
             "dataSource":            'vm.results',
-            'editing.allowUpdating': '!vm.screenIsViewOnly',
-            'editing.allowDeleting': '!vm.screenIsViewOnly',
-            'editing.allowAdding':   '!vm.screenIsViewOnly',
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
@@ -97,7 +122,7 @@ class OperationToCommonCriteriaController extends OperationToCommonRelationContr
         };
         gridConfig.onEditingStart = ( e ) => {
             $log.info( 'onEditingStart', e );
-            if ( e.data.businessUnit != this.userData.businessUnit ) {
+            if ( e.data.originatingBusinessUnit != this.userData.businessUnit ) {
                 e.cancel = true;
             } else {
                 e.component.columnOption( "statusCode", "allowEditing", false );
@@ -108,6 +133,10 @@ class OperationToCommonCriteriaController extends OperationToCommonRelationContr
         };
         gridConfig.onRowDeleted = ( e ) => {
             this.gridClean = false;
+        };
+        gridConfig.onRowUpdating = ( e ) => {
+            e.newData.criteriaCode = e.newData.criteriaCode ? e.newData.criteriaCode.toUpperCase() : null;
+            e.newData.warehouse = e.newData.warehouse ? e.newData.warehouse.toUpperCase() : null;
         };
         gridConfig.onRowUpdated = ( e ) =>{
             let defer = $.Deferred();
@@ -122,7 +151,7 @@ class OperationToCommonCriteriaController extends OperationToCommonRelationContr
         gridConfig.onCellPrepared = ( e ) =>{
             if ( e.rowType == "data" && e.column.command == "edit" ) {
                 var $links = e.cellElement.find( ".dx-link" );
-                if ( e.row.data.businessUnit != this.userData.businessUnit ) {
+                if ( e.row.data.originatingBusinessUnit != this.userData.businessUnit ) {
                     $links.filter( ".dx-link-edit" ).remove();
                     $links.filter( ".dx-link-delete" ).remove();
                 }
@@ -139,6 +168,7 @@ class OperationToCommonCriteriaController extends OperationToCommonRelationContr
         gridConfig.onRowInserting = ( e ) => {
             $log.info( 'onRowInserting', e );
             e.data.criteriaCode = e.data.criteriaCode ? e.data.criteriaCode.toUpperCase() : null;
+            e.data.warehouse = e.data.warehouse ? e.data.warehouse.toUpperCase() : null;
 
             let defer = $.Deferred();
             this.insertRow( e.data, defer, e );
@@ -149,7 +179,7 @@ class OperationToCommonCriteriaController extends OperationToCommonRelationContr
         };
         gridConfig.onRowRemoving = ( e ) => {
             $log.info( 'onRowRemoving', e );
-            if ( e.data.businessUnit != this.userData.businessUnit ) {
+            if ( e.data.originatingBusinessUnit != this.userData.businessUnit ) {
                 e.cancel = true;
             } else {
                 let defer = $.Deferred();
@@ -165,13 +195,16 @@ class OperationToCommonCriteriaController extends OperationToCommonRelationContr
             "operationCode": this.domain.currentSelectedOperationRecord.operationCode,
             "criteriaCode":  row.criteriaCode,
             "critCodeOrder": row.critCodeOrder ? row.critCodeOrder : null,
+            "warehouse":     row.warehouse ? row.warehouse : null,
             "businessUnit":  row.businessUnit,
-            "loginId":       this.userData.businessUnit
+            "loginId":       this.userData.loginId
         };
+        console.log(`SAVING: ${JSON.stringify(params)}`);
         this.dataService.saveOrUpdateOperationToCommonCriteria( params ).then( data =>{
             $log.info( 'Received: ', data );
             if ( data.message ) {
                 this.warningMessage = data.message;
+                angular.element("#operationToCommonRelWarningModal").modal("show")
                 defer.reject( this.warningMessage );
             } else {
                 let params2 = {
@@ -181,7 +214,7 @@ class OperationToCommonCriteriaController extends OperationToCommonRelationContr
                 };
                 defer.resolve();
                 this.dataService.getOperationToCommonCriteria( params2 ).then( data2 =>{
-                    $log.info( 'getting full row data:', data );
+                    $log.info( 'getting full row data:', data2 );
                     let element = this.operationToCommonCriteriaGridData.find( function ( item ) {
                         return item.criteriaCode == data2.data.criteriaCode;
                     } );
@@ -189,6 +222,7 @@ class OperationToCommonCriteriaController extends OperationToCommonRelationContr
                     element.criteriaCode = data2.data.criteriaCode;
                     element.description = data2.data.description;
                     element.critCodeOrder = data2.data.critCodeOrder;
+                    element.warehouse = data2.data.warehouse;
                     element.revisedBy = data2.data.revisedBy;
                     element.dateRevised = data2.data.dateRevised;
                     element.originatingBusinessUnit = data2.data.originatingBusinessUnit;
@@ -210,20 +244,27 @@ class OperationToCommonCriteriaController extends OperationToCommonRelationContr
                 "operationCode": this.domain.currentSelectedOperationRecord.operationCode,
                 "criteriaCode":  row.criteriaCode.toUpperCase(),
                 "critCodeOrder": row.critCodeOrder ? row.critCodeOrder : null,
+                "warehouse":     row.warehouse ? row.warehouse : null,
                 "businessUnit":  this.userData.businessUnit,
                 "loginId":       this.userData.loginId,
                 "isNew":         true
             };
+            console.log(`INSERTING: ${JSON.stringify(params)}`);
             this.dataService.saveOrUpdateOperationToCommonCriteria( params ).then( data =>{
-                $log.info( 'inserting row: ', data );
+                $log.info( 'inserting row: ', e );
                 if ( data.data.message ) {
-                    this.warningMessage = data.data.message;
-                    if ( data.data.messsage == "Criteria Relation Exists" ) {
+                    if ( data.data.message == "Criteria Relation Exists" ) {
                         this.warningMessage = this.vari[0].DUPLICATE_CRITERIA_EXISTS;
+                        row.criteriaCode =""
                     } else if ( data.data.message == "No Active Criteria Exists" ) {
                         this.warningMessage = this.vari[0].PLEASE_ENTER_VALID_CRITERIA;
+                        row.criteriaCode =""
+                    }
+                    else{
+                        this.warningMessage = data.data.message;
                     }
                     defer.reject( this.warningMessage );
+                    angular.element("#operationToCommonRelWarningModal").modal("show")
                 } else {
                     let params2 = {
                         "operationCode": this.domain.currentSelectedOperationRecord.operationCode,
@@ -232,7 +273,7 @@ class OperationToCommonCriteriaController extends OperationToCommonRelationContr
                     };
                     defer.resolve();
                     this.dataService.getOperationToCommonCriteria( params2 ).then( data2 =>{
-                        $log.info( 'getting full row data' );
+                        $log.info( 'getting full row data', data2 );
                         let element = this.operationToCommonCriteriaGridData.find( function ( item ) {
                             return item.criteriaCode == data2.data.criteriaCode;
                         } );
@@ -240,6 +281,7 @@ class OperationToCommonCriteriaController extends OperationToCommonRelationContr
                         element.criteriaCode = data2.data.criteriaCode;
                         element.description = data2.data.description;
                         element.critCodeOrder = data2.data.critCodeOrder;
+                        element.warehouse = data2.data.warehouse;
                         element.revisedBy = data2.data.revisedBy;
                         element.dateRevised = data2.data.dateRevised;
                         element.originatingBusinessUnit = data2.data.originatingBusinessUnit;
@@ -307,6 +349,10 @@ class OperationToCommonCriteriaController extends OperationToCommonRelationContr
                     "loginId":       this.userData.loginId
                 };
                 params.opToCritList.push( opToCrit );
+            }
+            else {
+                this.warningMessage = this.vari[0].DUPLICATE_CRITERIA_EXISTS;
+                angular.element("#operationToCommonRelWarningModal").modal("show")
             }
         }
         this.dataService.saveMultipleOperationToCommonCriteria( params ).then( data2 =>{

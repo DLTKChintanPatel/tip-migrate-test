@@ -1,7 +1,9 @@
+// LINT_TAG D0A44F31A9880566A31B398926980998E100803FA2B17B1761FE06752D0FAD0B
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '../../grid/grid.controller';
+
 import ComponentController from '../../components.controller';
 
 var parentScope = {};
@@ -59,7 +61,7 @@ class SFEQueryPopupController extends ComponentController {
         }
     }
 
-    setLocalType(qType) {
+     setLocalType(qType) {
         if ( qType && this.queryType !== qType ) {
             this.queryType = qType;
             this.currentQuery = null;
@@ -609,11 +611,12 @@ class SFEQueryPopupController extends ComponentController {
             isVisible: true,
             isReadOnly: false,
             isRequired: false,
+            showLabel: true,
             drawRedBorder: false,
             dataSourceName: "valsrc",
             dataSource: this.valsrc,
             bindValue: "criteria" + this.bindCounter,
-            displayLabelID: "VALUE",
+            displayLabelID: "CRITERIA",
             width: 'col-xs-12 col-sm-6 col-md-5 col-sm-2',
             ngClickEventName: "deleteCondition"
         };
@@ -662,6 +665,7 @@ class SFEQueryPopupController extends ComponentController {
                 displayLabelID: "CRITERIA",
                 isVisible: true,
                 isReadOnly: false,
+                showLabel: true,
                 isRequired: false,
                 drawRedBorder: false,
                 width: 'col-xs-12 col-sm-6 col-md-5 col-sm-2',
@@ -768,7 +772,6 @@ class SFEQueryPopupController extends ComponentController {
                 }
                 criteriaField.ngClickEvent = (id) => { self.deleteCondition(id) };
                 if (item.criteriaValue) $log.info("criteriaField.length: " + item.criteriaValue.length);
-
                 self.queryView.push(columnField);
                 self.queryView.push(operationField);
                 self.queryView.push(criteriaField);

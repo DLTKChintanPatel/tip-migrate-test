@@ -1,4 +1,4 @@
-// LINT_TAG 9479C8B45476A854834E66B447B557955C47C4C70275D6AFC72A2271B1D32DDD
+// LINT_TAG 7D32D25F78FACC53EF3961B3AACAE57799AD621F5046A992D5BDF51D35596D2B
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -51,8 +51,9 @@ class TcDetailController extends TraceableConfigurationController {
             "ulTraceCode":      null
         };
         this.snLowerLevelEntry = {};
+        this.isOperationalizedBom = false;
         this.otherFilter = {
-            "opStepSub": true
+            "opStepSub": false
         };
         this.snUpperLevel = {};
         this.tcLowerLevelList = [];
@@ -67,7 +68,7 @@ class TcDetailController extends TraceableConfigurationController {
         this.snSetupObj = {};
         this.snPwadmin = {};
         this.getPwadmin();
-        this.opStepSub = true;
+        this.opStepSub = false;
         this.massDataEntry = false;
         this.tiOnly = false;
         this.tiMissing = false;
@@ -283,7 +284,7 @@ class TcDetailController extends TraceableConfigurationController {
         if ( this.tcdomain.snSetup.lockUlConfgCmnt == 'F' ) {
             isLockUlConfigCmnt = false;
         }
-        console.log( 'lockUlConfigCmnt' );
+        //console.log( 'lockUlConfigCmnt' );
         return ( ( ( ( typeof ( configurationComplete ) == "undefined" ) || ( configurationComplete == false ) ) && isLockUlConfigCmnt == false ) ? false : true );
     }
 
@@ -307,7 +308,7 @@ class TcDetailController extends TraceableConfigurationController {
         if ( this.tcdomain.snSetup.lockPartRev == 'F' ) {
             isLockPartRev = false;
         }
-        console.log( 'lockPartRev' );
+        //console.log( 'lockPartRev' );
         return ( ( ( ( typeof ( configurationComplete ) == "undefined" ) || ( configurationComplete == false ) ) && isLockPartRev == false ) ? false : true );
     }
 
@@ -514,14 +515,11 @@ class TcDetailController extends TraceableConfigurationController {
             if ( self.tcdomain.externalDomain && self.tcdomain.externalDomain.currentOperationInfo && self.tcdomain.externalDomain.currentOperationInfo.woOperationStepRecord ) {
                 let currentOp = self.tcdomain.externalDomain.currentOperationInfo.woOperationStepRecord;
                 opFilter = [
-                    [ "operationCode", "=", null ],
-                    "or",
-                    [
-                        [ "operationCode", "=", currentOp.operationCode ],
-                        [ "stepOrder", "=", currentOp.stepOrder ],
-                        [ "stepOrderSub", "=", currentOp.stepOrderSub ]
-                    ]
-
+                    // [ "stepOrder", "=", null ],
+                    // "or",
+                    // [
+                        [ "stepOrder", "=", currentOp.stepOrder ]
+                    // ]
                 ];
             }
         }
@@ -586,8 +584,10 @@ class TcDetailController extends TraceableConfigurationController {
         }
         if ( !self.massDataEntry ) {
             let dataGrid = getGridInstance( self.tcLowerLevelGridContainer );
-            if ( dataGrid ) {
+            if ( dataGrid && comboFilter ) {
                 dataGrid.filter( comboFilter );
+            } else if ( dataGrid && dataGrid.getDataSource() && !comboFilter ) {
+                dataGrid.clearFilter();
             }
         } else {
             if ( self.checkSnUpperLevelFilterChange() ) {
@@ -694,7 +694,7 @@ class TcDetailController extends TraceableConfigurationController {
 
             if ( self.tcLowerLevelList.length > 0 && e.component._isReady ) {
                 let filter = dataGrid.getCombinedFilter();
-                let sortOptions = dataGrid.getDataSource().sort();
+                let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
 
                 let lastSelectedRow = self.currentLowerRecord;
                 let keys = dataGrid.getSelectedRowKeys();
@@ -1005,8 +1005,8 @@ class TcDetailController extends TraceableConfigurationController {
                 this.configurationComplete = true;
                 self.isScreenViewOnly = true;
                 self.gridCanEdit = self.userCanEditLower;
-                self.domain.snUpperLevel = self.snUpperLevel;
             }
+            self.domain.snUpperLevel = self.snUpperLevel;
             self.tcLowerLevelGridConfig = self.getLowerLevelGridConfig( self.vari[0] );
 
             // wait to apply filter so all is prepped before we do
@@ -1087,7 +1087,7 @@ class TcDetailController extends TraceableConfigurationController {
     clickSave ( snUpperLevel, sfeTcDetailFrom ) {
         snUpperLevel.isUpperLevelCommentsChange = this.isUpperLevelCommentsChange;
         snUpperLevel.businessUnit = this.userData.businessUnit;
-        console.log( 'clickSave' );
+        //console.log( 'clickSave' );
         this.dataService.updateSnUpperLevel( snUpperLevel ).then( data =>{
             let message = data.message;
             if ( message ) {
@@ -1595,6 +1595,7 @@ class TcDetailController extends TraceableConfigurationController {
                         self.isScreenViewOnly = true;
                         // wait to apply filter so all is prepped before we do
                         self.$timeout( self.filterChange, 1000, true, self );
+                        this.deviceApproveClick();
                     }
                 } );
             }, reason => {

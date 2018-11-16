@@ -1,7 +1,26 @@
-// LINT_TAG B4B08EFC2068707448D18426165E87D44C829DB13B165B92B1984345C60C0FFE
+// LINT_TAG 6D93B88C21452DA9CF9948377550F28FDED62B8B32E4C4C6C01390BA98534498
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 import './nonconformance/nonconformance';
+import './nonconformance/ncadministration/ncGeneral/contractToLocationRelation/contractToLocationRelation';
+import './nonconformance/ncadministration/ncGeneral/contractToProgramRelation/contractToProgramRelation';
+import './nonconformance/ncadministration/ncGeneral/defectLocationToDefectRelation/defectLocationToDefectRelation';
+import './nonconformance/ncadministration/ncGeneral/ncTaskPlanTemplate/ncTaskPlanTemplate';
+import './nonconformance/ncadministration/ncGeneral/defectToFactoryRelation/defectToFactoryRelation';
+import './nonconformance/ncadministration/ncGeneral/factoryTodefectRelation/factoryTodefectRelation';
+import './nonconformance/ncadministration/ncGeneral/factoryToOperationRelation/factoryToOperationRelation';
+import './nonconformance/ncadministration/ncGeneral/processToDefectRelation/processToDefectRelation';
+import './nonconformance/ncadministration/ncGeneral/programToProjectRelation/programToProjectRelation';
+import './nonconformance/ncadministration/ncGeneral/projectToProgramRelation/projectToProgramRelation';
+import './nonconformance/ncadministration/ncGeneral/programToNcrApprovalRelation/programToNcrApprovalRelation';
+import './nonconformance/ncadministration/ncGeneral/projectToNcrApprovalRelation/projectToNcrApprovalRelation';
+import './nonconformance/ncadministration/ncGeneral/factoryToDispositionRelation/factoryToDispositionRelation';
+import './nonconformance/ncadministration/ncGeneral/dayOfWeek/dayOfWeek';
+import './nonconformance/ncadministration/ncGeneral/ncEscalation/ncEscalation';
+import './nonconformance/ncadministration/ncTypeSetup/ncTypeSetup';
+import './nonconformance/ncadministration/ncProcessReportType/ncProcessReportType';
+import './nonconformance/ncadministration/ncReports/ncReports';
+import './ncvoid/ncvoid';
 import './transfer/transfer';
 import './dashboard/dashboard';
 import './auditprocess/auditprocess';
@@ -12,14 +31,14 @@ import './codeMaintenance/operationCode/operationCode';
 import './codeMaintenance/specificInstruction/specificInstruction';
 import './codeMaintenance/specificCriteria/specificCriteria';
 import './codeMaintenance/ipCommonCriteria/ipCommonCriteria';
+import './codeMaintenance/itemMaster/itemMaster';
 import './auditAdministration/auditAdministration';
 import './correctiveAction/correctiveAction';
-import './nonconformance/nonconformance';
 import './sourceInspection/sourceInspection';
 import './processMonthlyResults/processMonthlyResults';
 import './supplierMaster/supplierMaster';
 import './shopFloorExecution/shopFloorExecution';
-import './supplierManagement/supplierManagement';
+import './supplierManagement/supplierManagement'
 // import './deviceApproval/deviceApproval'
 import './dashboard/dataManager/dataManager';
 import './dashboard/chartWizard/chartWizard';
@@ -34,14 +53,52 @@ import './partGroupToCommonRelation/partGroupToCommonRelation';
 import './ipCommodityToCommonRelation/ipCommodityToCommonRelation';
 import './processToCommonRelation/processToCommonRelation';
 import './serialAssign/serialAssign';
+import './codeMaintenance/dataSegment/dataSegment';
+import './codeMaintenance/approvalGroup/approvalGroup';
 import './workInstruction/workInstruction';
+import './accessControl/accessControl';
+import './receivingInspection/receivingInspection';
+
+import './codeMaintenance/dmCategory/dmCategory';
+import './codeMaintenance/keyWord/keyWord';
+import './codeMaintenance/department/department';
+import './auditAdministration/auditTypeToCommonCrit/amAuditTypeToCommonRelation';
+import './auditAdministration/commodityToCommonCrit/amCommodityToCommonRelation';
+import './auditAdministration/processToCommonCrit/amProcessToCommonRelation';
+import './auditAdministration/partGroupToCommonCrit/amPartGroupToCommonRelation';
+import './riAdministration/moduleSetup/riParameters/riParameters.js';
+import './auditAdministration/amCommonCriteria/amCommonCriteria';
+import './auditAdministration/amSpecificCriteria/amSpecificCriteria';
+//import './codeMaintenance/assetStatus/assetStatus';
+
 import DataService from '../common/dataservice/dataService';
 import error from './error/error';
 import ComponentController from './components.controller';
 import 'angularjs-dropdown-multiselect';
 
+import dmCategory from './codeMaintenance/dmCategory/dmCategory';
+//import keyWord from './codeMaintenance/keyWord/keyWord';
+// import keyWord from './codeMaintenance/keyWord/keyWord';
+
 export default angular.module( 'app.components', [
     'app.nonconformance',
+    'app.ncvoid',
+    'app.nctypesetup',
+    'app.contracttolocationrelation',
+    'app.contracttoprogramrelation',
+    'app.defectlocationtodefectrelation',
+    'app.nctaskplantemplate',
+    'app.defecttofactoryrelation',
+    'app.factorytodefectrelation',
+    'app.factorytooperationrelation',
+    'app.processtodefectrelation',
+    'app.programtoprojectrelation',
+    'app.projecttoprogramrelation',
+    'app.programtoncrapprovalrelation',
+    'app.projecttoncrapprovalrelation',
+    'app.factorytodispositionrelation',
+    'dayofweek',
+    'app.ncescalation',
     'app.auditprocess',
     'app.auditscheduling',
     'app.operationcode',
@@ -51,7 +108,6 @@ export default angular.module( 'app.components', [
     'app.codemaintenance',
     'app.auditadministration',
     'app.correctiveaction',
-    'app.nonconformance',
     'app.sourceinspection',
     'app.processmonthlyresults',
     'app.suppliermaster',
@@ -74,8 +130,27 @@ export default angular.module( 'app.components', [
     'app.partgrouptocommonrelation',
     'app.ipcommoditytocommonrelation',
     'app.processtocommonrelation',
+    'app.datasegment',
+    'app.approvalgroup',
+    'app.dmcategory',
     'app.workinstruction',
+    'app.itemmaster',
+    'app.ncprocessreporttype',
+    'app.ncreports',
     error.name,
-    'angularjs-dropdown-multiselect'
+    'angularjs-dropdown-multiselect',
+    'app.accessControl',
+    'app.receivinginspection',
+    'app.amaudittypetocommonrelation',
+    'app.amcommoditytocommonrelation',
+    'app.amprocesstocommonrelation',
+    'app.ampartgrouptocommonrelation',
+    'app.keyword',
+    //'app.assetstatus',
+    'app.amcommoncriteria',
+    'app.amspecificcriteria',
+    'app.riparameters'
+
 ] )
     .controller( 'ComponentController', ComponentController );
+

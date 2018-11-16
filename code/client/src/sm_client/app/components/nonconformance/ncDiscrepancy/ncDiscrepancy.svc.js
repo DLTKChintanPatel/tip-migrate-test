@@ -1,3 +1,4 @@
+// LINT_TAG 8FBEFA615DA1645F5AA9DAFBE2BC8798B1739B4042FEA6110E20FF089F2BBB89
 'use strict';
 import $log from 'hlog';
 
@@ -72,6 +73,10 @@ class ncDiscrepancyService {
 
     getNextStatusAssignTo(request){
         return this.dataService.getNextStatusAssignTo(request).then(result => result.data);
+    }
+
+    checkModifyNcline(request) {
+        return this.dataService.checkModifyNcline(request).then(result => result.data);
     }
 
     getSerialAssignGridColumns(lang){
@@ -265,6 +270,22 @@ class ncDiscrepancyService {
     //     ];
     //     return columns;
     // }
+
+    getSavedCustomElementDataForNc ( request ) {
+        return this.dataService.getSavedCustomElementDataForNc( request ).then( result => result.data );
+    }
+
+    saveCustomElementDataForNc ( request ) {
+        return this.dataService.saveCustomElementDataForNc( request ).then( result => result.data );
+    }
+
+    getAllCustomElements ( params ) {
+        return this.dataService.getAllCustomElements( params ).then( result => result.data );
+    }
+
+    updateRecordsToElementsRelation ( params ) {
+        return this.dataService.updateRecordsToElementsRelation( params ).then( result => result.data );
+    }
 
     static factory(dataService) {
         return new ncDiscrepancyService(dataService);

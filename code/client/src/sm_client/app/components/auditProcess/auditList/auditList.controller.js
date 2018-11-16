@@ -1,3 +1,4 @@
+// LINT_TAG 89BB1F31A24572EC98171E2163FE538299391D57338171A09445AD5F9FE81796
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -14,7 +15,7 @@ class AuditListController extends AuditProcessController {
         this.auditListGenericName = this.enums.AUDIT_LIST_GRID_GENERIC_NAME;
         this.gridInstance = null;
         this.gridConfig = null;
-        this.pivotGridConfig =  null;
+        this.pivotGridConfig = null;
         this.auditListService = auditListService;
         this.fromState = $stateParams.fromState;
         this.internalUser = (this.userData.restrictSupplier == null ? true : false);
@@ -32,7 +33,7 @@ class AuditListController extends AuditProcessController {
         } else {
             $scope.$on('LANGUAGE_READY', function (event, arg) {
                 self.vari = self.dataService.returnLanguage();
-                self.activate(self);;
+                self.activate(self);
             });
         }
         this.internalUser = (this.userData.restrictSupplier==null? true:false);
@@ -50,7 +51,7 @@ class AuditListController extends AuditProcessController {
             this.queryArg.autoLoad = false;
         }
 
-        if ( this.domain.lastQuery  && this.domain.getAuditList().length < 0) {
+        if ( this.domain.lastQuery && this.domain.getAuditList().length < 0) {
             this.queryArg.autoLoad = false;
             this.refreshData();
         }else{
@@ -106,7 +107,7 @@ class AuditListController extends AuditProcessController {
             var $originalRowCells = $originalRow.children(),
                 $clonedRowCells = $clonedRow.children();
             for (var i = 0; i < $originalRowCells.length; i++)
-                $($clonedRowCells.get(i)).width($($originalRowCells.get(i)).width());
+                {$($clonedRowCells.get(i)).width($($originalRowCells.get(i)).width());}
             $clonedRow
             .width($originalRow.width())
             .addClass('drag-helper');
@@ -128,7 +129,7 @@ class AuditListController extends AuditProcessController {
 
                 draggingIndex = draggingRowKey;
                 targetIndex = targetRowKey;
-                var  draggingDirection = (targetColumn.visibleIndex < dragginColumn.visibleIndex) ? 1 : -1;
+                var draggingDirection = (targetColumn.visibleIndex < dragginColumn.visibleIndex) ? 1 : -1;
                 var moveTo = angular.copy(visibleColumns[targetColumn.visibleIndex]);
                 for (var dataIndex = 0; dataIndex < visibleColumns.length; dataIndex++) {
                     if ((visibleColumns[dataIndex].visibleIndex > Math.min(targetColumn.visibleIndex, dragginColumn.visibleIndex)) && (visibleColumns[dataIndex].visibleIndex < Math.max(targetColumn.visibleIndex, dragginColumn.visibleIndex))) {
@@ -136,8 +137,8 @@ class AuditListController extends AuditProcessController {
                         getGridInstance(self.gridContainer).columnOption(visibleColumns[dataIndex].dataField, "visibleIndex", updatedIndex);
                     }
                 }
-                getGridInstance(self.gridContainer).columnOption(visibleColumns[targetIndex].dataField, "visibleIndex",  visibleColumns[targetIndex].visibleIndex + draggingDirection);
-                getGridInstance(self.gridContainer).columnOption(visibleColumns[draggingIndex].dataField, "visibleIndex",  moveTo.visibleIndex);
+                getGridInstance(self.gridContainer).columnOption(visibleColumns[targetIndex].dataField, "visibleIndex", visibleColumns[targetIndex].visibleIndex + draggingDirection);
+                getGridInstance(self.gridContainer).columnOption(visibleColumns[draggingIndex].dataField, "visibleIndex", moveTo.visibleIndex);
 
                 getGridInstance(self.gridContainer).refresh();
                 getGridInstance(self.gridContainer).repaint();
@@ -178,17 +179,18 @@ class AuditListController extends AuditProcessController {
 
     activate(self) {
         super.activate();
-        this.gridConfig = new GridController().getGridDefaultConfig();      //Load default config from Grid Component
+        this.gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
 
-        this.gridConfig['columns'] = this.auditListService.getAuditListGridColumns(self.vari[0], this.$scope, this.$compile);
+        this.gridConfig.columns = this.auditListService.getAuditListGridColumns(self.vari[0], this.$scope, this.$compile);
         // this.gridConfig['columnResizingMode'] = 'widget';
-        this.gridConfig['columnAutoWidth'] = true;
-        this.gridConfig['wordWrapEnabled'] = true;
-        this.gridConfig['paging'] = {
+        this.baseColumnCount = this.gridConfig.columns.length;
+        this.gridConfig.columnAutoWidth = true;
+        this.gridConfig.wordWrapEnabled = true;
+        this.gridConfig.paging = {
             pageSize: 10
         }
-        this.gridConfig['height'] = 500
-        this.gridConfig['onRowClick'] = (e) => {
+        this.gridConfig.height = 500
+        this.gridConfig.onRowClick = (e) => {
             $log.info('onRowClick');
             self.domain.currentAuditRecordIndex = self.domain.currentGridResults.indexOf(e.data);
             self.domain.setSelectedListRow(self.domain.currentAuditRecordIndex)
@@ -199,8 +201,8 @@ class AuditListController extends AuditProcessController {
                 e.component.state(self.domain.getAuditListState());
             }
         }*/
-        let superOnContentReady = this.gridConfig['onContentReady'];
-        this.gridConfig['onContentReady'] = (e) => {
+        let superOnContentReady = this.gridConfig.onContentReady;
+        this.gridConfig.onContentReady = (e) => {
             superOnContentReady(e);
 
             $log.info('onContentReady');
@@ -211,9 +213,9 @@ class AuditListController extends AuditProcessController {
           //  dataGrid.dataSource.filter(['auditStatus', '<>', 'C']);
 
 
-            let filter =  dataGrid.getCombinedFilter();
+            let filter = dataGrid.getCombinedFilter();
             $log.info('filter', filter);
-            let sortOptions =  dataGrid.getDataSource().sort();
+            let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
             // if(filter){
             //     this.domain.setSelectedListRow(null);
             // }
@@ -256,7 +258,7 @@ class AuditListController extends AuditProcessController {
                 }
         }   
         
-        this.gridConfig['onKeyDown'] = (e) => {
+        this.gridConfig.onKeyDown = (e) => {
             $log.info('onKeyDown', e.jQueryEvent.key);
             switch ( e.jQueryEvent.key ) {
                 case "Enter":
@@ -265,12 +267,12 @@ class AuditListController extends AuditProcessController {
                     break;
             }
         }
-        this.gridConfig['selectedRowKeys'] = [1];
+        this.gridConfig.selectedRowKeys = [1];
         /*this.gridConfig['onDisposing'] = (e) =>{
             self.domain.setAuditListState(e.component.state());
         }*/
-        this.gridConfig['stateStoring'] = initGridStateStoring(this, this.gridContainer, this.auditListGenericName);
-        this.gridConfig['onToolbarPreparing'] = (e) => {
+        this.gridConfig.stateStoring = initGridStateStoring(this, this.gridContainer, this.auditListGenericName);
+        this.gridConfig.onToolbarPreparing = (e) => {
             getToolBarConfig(e, this, this.gridContainer, this.auditListGenericName, this.gridConfigList, this.vari[0], this.qyeryButton);
             //Add refresh button
             let mr = {
@@ -279,7 +281,7 @@ class AuditListController extends AuditProcessController {
                 options: {
                     hint: self.vari[0].REFRESH,
                     icon: "refresh",
-                    onClick: function (e) {
+                    onClick: function () {
                         self.refreshData();
                     }
                 }
@@ -298,31 +300,59 @@ class AuditListController extends AuditProcessController {
     loadAuditList(params) {
         this.domain.currentAuditRecordIndex = 0;
         this.domain.lastQuery = params;
+        var self = this;
         this.dataService.queryAuditList(params)
             .then(data => {
                 $log.info('loadAuditList Received: ', data);
                 if (data.data.message) {
-                    this.$state.go('error', { data: data.data.message });
+                    self.$state.go('error', { data: data.data.message });
                 }
-                this.domain.clearAndInitiate();
-                this.domain.setQuery(params);
-                this.auditListGridData = data.data.auditResponseDTO;
-                this.pivotGridConfig = updatePivotGridConfig(this.auditListGridData);
-                this.mapSource = new DevExpress.data.DataSource({
-                    store: this.auditListGridData,
+                self.domain.clearAndInitiate();
+                self.domain.setQuery(params);
+                self.auditListGridData = data.data.auditResponseDTO;
+                self.buildAdditionalGridColumns(self);
+                self.pivotGridConfig = updatePivotGridConfig(self.auditListGridData);
+                self.mapSource = new DevExpress.data.DataSource({
+                    store: self.auditListGridData,
                     paginate: false
                 });  
-                if (this.auditListGridData) {
-                    this.domain.setAuditList(this.auditListGridData);
-                    if(this.auditListGridData.length > 0){
-                        this.domain.setSelectedListRow(null);
-                        this.domain.currentAuditRecordIndex = 0;
-                        //this.setRecord(this.auditListGridData[0], this.parentScope);
+                if (self.auditListGridData) {
+                    self.domain.setAuditList(self.auditListGridData);
+                    if(self.auditListGridData.length > 0){
+                        self.domain.setSelectedListRow(null);
+                        self.domain.currentAuditRecordIndex = 0;
                     }
-                    else{this.clearHeaderInfo(this.parentScope);}
+                    else{self.clearHeaderInfo(self.parentScope);}
                 }
-                $log.info('RESULTS: ', this.auditListGridData);
+                $log.info('RESULTS: ', self.auditListGridData);
             });
+    }
+
+    clearGridColumnsToBase(dataGrid) {
+        if (this.gridConfig && this.gridConfig.columns) {
+            for (let i = (this.gridConfig.columns.length - 1); i >= this.baseColumnCount; i--) {
+                dataGrid.deleteColumn(i);
+            }
+        }
+    }
+
+    buildAdditionalGridColumns(self) {
+        let dataGrid = getGridInstance(self.gridContainer);
+        self.clearGridColumnsToBase(dataGrid);
+
+        let addon = [];
+        if (self.auditListGridData && self.auditListGridData[0] && self.auditListGridData[0].additionalFields) {
+            addon = self.auditListGridData[0].additionalFields;
+        }
+        for (let i = 0; i < addon.length; i++) {
+            let field = "additionalFields[" + i + "].customValue";
+            let display = self.vari[0][addon[i].displayName];
+            dataGrid.addColumn({
+                "alignment": 'center',
+                "dataField": field,
+                "caption": display
+            });
+        }
     }
 
     refreshData() {

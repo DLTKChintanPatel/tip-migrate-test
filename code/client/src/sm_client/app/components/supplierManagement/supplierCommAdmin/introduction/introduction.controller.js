@@ -1,3 +1,4 @@
+// LINT_TAG 2F8104A8E1928F42D4FDBC532058A5D9C4F104E035028F85D33D58E18B9536F2
 'use strict';
 import $log from 'hlog';
 import SupplierCommAdminController from '../supplierCommAdmin.controller';
@@ -12,8 +13,9 @@ class IntroductionController extends SupplierCommAdminController{
 
         this.todaysDate = new Date();
                
+        let self = this;
         $scope.$on('UPDATE_LANG',function(event,arg){
-            this.vari = this.dataService.returnLanguage();
+            self.vari = self.dataService.returnLanguage();
         });          
                           
     }

@@ -1,3 +1,4 @@
+// LINT_TAG 45D6FAA34D8AC37704C0765DB2D480BBA2120F457148DE4E7161B2C0068457DE
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -6,8 +7,7 @@ import { showInfoDrilldown } from '../../common/infoDrilldownForm/infoDrilldownF
 import Enums from '../../common/enums';
 
 var parentScope = {};
-
-//TODO Not used as of 4/6/2018, remove this all if still not used in a year.
+var multiSelect = false;
 
 class LoginIdFindFormController{
 	constructor($stateParams, $state, $q, $scope, $compile, dataService){
@@ -68,7 +68,7 @@ class LoginIdFindFormController{
 
     getLoginIdListGridConfig(){
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
-        gridConfig['columns'] = this.getLoginIdListGridColumns(this.vari[0], this.$scope, this.$compile);
+        gridConfig['columns'] = this.getLoginIdListGridColumns(this.vari[0]);
         gridConfig['columnAutoWidth'] = true;
         gridConfig['wordWrapEnabled'] = true;
         gridConfig['bindingOptions'] =  {
@@ -78,7 +78,12 @@ class LoginIdFindFormController{
         let superOnContentReady = gridConfig['onContentReady'];
         gridConfig['onContentReady'] = (e) => {   
             $log.info('onContentReady');
-            superOnContentReady(e); 
+            superOnContentReady(e);
+            if ( multiSelect ) {
+                getGridInstance( this.loginIdListGridContainer ).option( 'selection.mode', 'multiple' );
+            } else {
+                getGridInstance( this.loginIdListGridContainer ).option( 'selection.mode', 'single' );
+            }  
             var dataGrid = getGridInstance(this.loginIdListGridContainer);
             var keys = dataGrid.getSelectedRowKeys();
             if (keys.length == 0) {
@@ -93,7 +98,7 @@ class LoginIdFindFormController{
         return gridConfig; 
     }
 
-    getLoginIdListGridColumns(lang, $scope, $compile){
+    getLoginIdListGridColumns(lang){
         let columns = [
             {
                 alignment: 'center',
@@ -102,7 +107,7 @@ class LoginIdFindFormController{
                 cellTemplate: (container, options) => {
                     if(options.data.loginId) {
                         container.append(`${options.data.loginId} `);
-                        container.append($compile(`<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownLoginId(${options.rowIndex})"></i>`)($scope));
+                        container.append(this.$compile(`<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownLoginId(${options.rowIndex})"></i>`)(this.$scope));
                     }
                 }
             }, 
@@ -143,7 +148,7 @@ class LoginIdFindFormController{
                 cellTemplate: (container, options) => {
                     if(options.data.partBuyer) {
                         container.append(`${options.data.partBuyer} `);
-                        container.append($compile(`<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownBuyer(${options.rowIndex})"></i>`)($scope));
+                        container.append(this.$compile(`<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownBuyer(${options.rowIndex})"></i>`)(this.$scope));
                     }
                 }
             },
@@ -154,7 +159,7 @@ class LoginIdFindFormController{
                 cellTemplate: (container, options) => {
                     if(options.data.partPlanner) {
                         container.append(`${options.data.partPlanner} `);
-                        container.append($compile(`<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownPlanner(${options.rowIndex})"></i>`)($scope));
+                        container.append(this.$compile(`<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownPlanner(${options.rowIndex})"></i>`)(this.$scope));
                     }
                 }
             },
@@ -185,7 +190,7 @@ class LoginIdFindFormController{
     }
 
     drilldownLoginId(index) {
-        let datagrid = getGridInstance(this.gridContainer);
+        let datagrid = getGridInstance(this.loginIdListGridContainer);
         let key = datagrid.getKeyByRowIndex(index);
         if (key) {
             datagrid.byKey(key).then(data => {
@@ -195,7 +200,7 @@ class LoginIdFindFormController{
     }
 
     drilldownBuyer(index) {
-        let datagrid = getGridInstance(this.gridContainer);
+        let datagrid = getGridInstance(this.loginIdListGridContainer);
         let key = datagrid.getKeyByRowIndex(index);
         if (key) {
             datagrid.byKey(key).then(data => {
@@ -205,7 +210,7 @@ class LoginIdFindFormController{
     }
     
     drilldownPlanner(index) {
-        let datagrid = getGridInstance(this.gridContainer);
+        let datagrid = getGridInstance(this.loginIdListGridContainer);
         let key = datagrid.getKeyByRowIndex(index);
         if (key) {
             datagrid.byKey(key).then(data => {
@@ -233,9 +238,19 @@ class LoginIdFindFormController{
 
 }
 
-export function openLoginIdFindForm(pageScope){
+export function openLoginIdFindForm(pageScope, selectionModeMultiple){
     angular.element('#findlogQuery').trigger('click');
     parentScope = pageScope;
+
+    if ( selectionModeMultiple ) {
+        if ( selectionModeMultiple == true ) {
+            multiSelect = true;
+        } else {
+            multiSelect = false;
+        }
+    } else {
+        multiSelect = false;
+    }
     
 }
 

@@ -1,4 +1,4 @@
-// LINT_TAG DF045786C75A0A9FC0999780F839BE8C0B9882A166145FD2C6E62C8D18424295
+// LINT_TAG 2F58EBC190324E8E8707973415940C25CD00B966136D343145417C9C290FEF44
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -9,9 +9,10 @@ import { openPersonApprovalGroupModal } from '../../common/reassigneeFindForm/re
 
 class NcApprovalsController extends NonconformanceController {
     constructor ( ncApprovalsService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $compile, $location, $timeout ) {
-        super( 'ncApprovals', dataService, nonconformancedomain, ncApprovalsService, $state, $stateParams, $q, $scope, $timeout, $location );
+        super( 'ncApprovals', dataService, nonconformancedomain, ncApprovalsService, $state, $stateParams, $q, $scope, $compile, $timeout, $location );
         this.stateName = $state.current.name;
         this.location = $location;
+        this.ncScope = $scope;
         this.fromState = $stateParams.fromState;
         this.ncApprovalsService = ncApprovalsService;
         this.siState = this.domain.getSiStateData();
@@ -59,6 +60,9 @@ class NcApprovalsController extends NonconformanceController {
         $scope.$on( 'NC_RECORD_SAVE', function () {
             self.saveData();
         } );
+//        $scope.$on( 'NC_RECORD_REVERSE', ( event, args ) => {
+//            self.reverseRecord( args.newNcStatus );
+//        } );
         $scope.$on( 'NC_RECORD_PROCESS', function () {
             self.process();
         } );
@@ -91,6 +95,7 @@ class NcApprovalsController extends NonconformanceController {
         if ( this.ncRecord ) {
             this.loadNCApprovalsGrid();
             this.commentsAttachSettings.attachmentGrp = this.ncRecord.attachGrpAppr;
+            this.updateWithNcRecord(this.ncRecord);
         }
         this.addApprovalGrp = false;
         if ( this.ncRecord ) {
@@ -98,8 +103,9 @@ class NcApprovalsController extends NonconformanceController {
             if ( this.ncRecord.approvalMtsn ) {
                 this.loadCommentMemoText();
             }
-
-            super.lockNc( this.ncRecord.ncsn );
+            if(!this.getIsStatusViewOnly()) {
+                super.lockNc( this.ncRecord.ncsn );
+            }
         }
     }
 
@@ -162,6 +168,11 @@ class NcApprovalsController extends NonconformanceController {
     setIsStatusViewOnly ( disabled ) {
         this.isStatusViewOnly = disabled;
         this.domain.setProcessEnabled( !disabled );
+        if(this.isStatusViewOnly) {
+            if(this.ncRecord && this.ncRecord.ncsn > 0) {
+                super.unlockNc(this.ncRecord.ncsn);
+            }
+        }
     }
 
     getIsStatusViewOnly () {
@@ -372,17 +383,21 @@ class NcApprovalsController extends NonconformanceController {
         };
         this.ncApprovalsService.processToNextNcStatus( params )
             .then( data =>{
-                if ( data.message ) {
+                if ( data.message && data.message != "IP_MOD_LINK_CAN_NOT_BE_COMPLETED") {
                     this.warningMessage = this.vari[0].COULD_NOT_MOVE_TO_NEXT_NC_STATUS;
                     angular.element( '#warningMessNcAppr' ).modal( 'show' );
                 } else {
+                    if(data.message == "IP_MOD_LINK_CAN_NOT_BE_COMPLETED"){
+                        this.warningMessage = this.vari[0].IP_MOD_LINK_CAN_NOT_BE_COMPLETED;
+                        angular.element('#warningMessNcAppr').modal('show'); 
+                    }
                     let reqParams = {
-                        "ncnumber":       data.ncRecord.ncnumber,
+                        "ncnumber":       this.ncRecord.ncnumber,
                         "loginId":        this.userData.loginId,
                         "businessUnit":   this.userData.businessUnit,
-                        "ncsn":           data.ncRecord.ncsn,
-                        "siteCode":       data.ncRecord.siteCode,
-                        "supplierNumber": data.ncRecord.ncSupplier,
+                        "ncsn":           this.ncRecord.ncsn,
+                        "siteCode":       this.ncRecord.siteCode,
+                        "supplierNumber": this.ncRecord.ncSupplier,
                         "securityGroups": this.userData.securityGroups
                     };
                     this.ncApprovalsService.getNcRecord( reqParams )
@@ -392,7 +407,7 @@ class NcApprovalsController extends NonconformanceController {
                             } else {
                                 this.domain.setNcData( ncData );
                                 this.ncRecord = ncData.ncRecord;
-                                super.setHeaderInfo( this.ncRecord, this.parentScope );
+                                this.updateWithNcRecord(this.ncRecord);
                                 // this.eraseRedBorders();
                                 // Based on NC status change the state
                                 this.changeState();
@@ -439,7 +454,7 @@ class NcApprovalsController extends NonconformanceController {
             } else {
                 angular.element( '#findAssigneeModel' ).modal( 'hide' );
                 this.ncData.ncRecord = data.ncRecord;
-                super.setHeaderInfo( this.ncData.ncRecord, this.parentScope );
+                this.updateWithNcRecord( this.ncData.ncRecord );
                 super.navigateToPage( 'ncapprovals', {}, true );
                 // this.$state.go('app.nonconformance.ncapprovals', {}, {reload: 'app.nonconformance.ncapprovals'});
             }
@@ -531,16 +546,16 @@ class NcApprovalsController extends NonconformanceController {
             }
         } else {
             let params = {
-                "ncsn":         this.ncRecord.ncsn,
-                "ncType":       this.ncType.type,
-                "businessUnit": this.userData.businessUnit,
-                "groupId":      this.selectedRowData.presp,
-                "ncWhoResp":    this.userData.loginId,
-                "na":           "T",
-                "ncApprPk":     this.selectedRowData.ncApprPk,
-                "asmntOrder":   this.selectedRowData.asmntOrder,
-                "revision":     this.selectedRowData.revision,
-                "markNoNaAppr": this.selectedRowData.markNoNaAppr
+                "ncsn":             this.ncRecord.ncsn,
+                "ncType":           this.ncType.type,
+                "businessUnit":     this.userData.businessUnit,
+                "groupId":          this.selectedRowData.presp,
+                "ncWhoResp":        this.userData.loginId,
+                "approvalStatus":   "N/A",
+                "ncApprPk":         this.selectedRowData.ncApprPk,
+                "asmntOrder":       this.selectedRowData.asmntOrder,
+                "revision":         this.selectedRowData.revision,
+                "markNoNaAppr":     this.selectedRowData.markNoNaAppr
             };
             this.createOrUpdateNcApproval = this.ncApprovalsService.createOrUpdateNcApproval( params )
                 .then( data => {
@@ -590,16 +605,16 @@ class NcApprovalsController extends NonconformanceController {
             }
         } else {
             let params = {
-                "ncsn":         this.ncRecord.ncsn,
-                "ncType":       this.ncType.type,
-                "businessUnit": this.userData.businessUnit,
-                "groupId":      this.selectedRowData.presp,
-                "ncWhoResp":    this.ApprUserName ? this.ApprUserName : this.userData.loginId,
-                "na":           "F",
-                "ncApprPk":     this.selectedRowData.ncApprPk,
-                "asmntOrder":   this.selectedRowData.asmntOrder,
-                "revision":     this.selectedRowData.revision,
-                "markNoNaAppr": this.selectedRowData.markNoNaAppr
+                "ncsn":             this.ncRecord.ncsn,
+                "ncType":           this.ncType.type,
+                "businessUnit":     this.userData.businessUnit,
+                "groupId":          this.selectedRowData.presp,
+                "ncWhoResp":        this.ApprUserName ? this.ApprUserName : this.userData.loginId,
+                "approvalStatus":   "ACC",
+                "ncApprPk":         this.selectedRowData.ncApprPk,
+                "asmntOrder":       this.selectedRowData.asmntOrder,
+                "revision":         this.selectedRowData.revision,
+                "markNoNaAppr":     this.selectedRowData.markNoNaAppr
             };
             this.createOrUpdateNcApproval = this.ncApprovalsService.createOrUpdateNcApproval( params )
                 .then( data => {
@@ -723,7 +738,7 @@ class NcApprovalsController extends NonconformanceController {
         } else if ( this.siState == "app.shopfloorexecution.sfetestinspect.sfetestinspectnccreate" ) {
             this.$state.go( 'app.shopfloorexecution.sfetestinspect.sfetestinspectcreate' );
         }
-        else if(this.siState ==  "app.shopfloorexecution.sfeipinspect.sfeipinspectresult"){
+        else if(this.siState == "app.shopfloorexecution.sfeipinspect.sfeipinspectresult"){
             this.$state.go('app.shopfloorexecution.sfeipinspect.sfeipinspectresult')
         }
     }

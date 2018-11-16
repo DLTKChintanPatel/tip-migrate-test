@@ -1,3 +1,4 @@
+// LINT_TAG FB54EBCB63DBF6B7B2918A1A4DA4E4976EFFA82C25239C033A98C1BE90B00F16
 
 import $log from 'hlog';
 
@@ -36,8 +37,8 @@ class AuditAdministrationDomain {
 
         // Part Group to Common Crit Rel
         this.partGroupList = []
-        this.currentpartGroupData ={};
-        this.currentpartGroupRecordIndex = 0
+        this.currentPartGroupData ={};
+        this.currentPartGroupRecordIndex = 0
         this.partGroupListForUI =[]
         this.partGroupGridState = {}
 
@@ -73,10 +74,19 @@ class AuditAdministrationDomain {
         this.auditTypeGridState = {}
     }
 
+    clearPartGroupToCommCritDomain(){
+        this.partGroupList = []
+        this.currentPartGroupData ={};
+        this.currentPartGroupRecordIndex = 0
+        this.partGroupListForUI =[]
+        this.partGroupGridState = {}
+    }
+
     clearScreenFlags(){
         this.isProcessRelationActive = false;
         this.isCommodityRelationActive = false;
         this.isAuditTypeRelationActive = false
+        this.isPartGroupRelationActive = false
     }
 
     // Commodity to Common Crit Rel
@@ -192,11 +202,11 @@ class AuditAdministrationDomain {
         return this.partGroupList
     }
 
-    getCurrentPartGroupCodeData(){
+    getCurrentPartGroupData(){
         return this.currentPartGroupData 
     }
 
-    setCurrentPartGroupCodeData(data){
+    setCurrentPartGroupData(data){
         this.currentPartGroupData = data
     }
 

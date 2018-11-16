@@ -1,3 +1,4 @@
+// LINT_TAG 7DB53E36B22D1EC6A542EBBB0479936D39F8AA9F5C96CBA790485FE4039A3BC9
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -90,13 +91,15 @@ class ReceiverFindFormController {
                 angular.element( '#warningMess' ).modal( 'show' );
             } else {
                 this.receiverListGridData = data.data.receiverList;
+                let datagrid = getGridInstance( this.receiverListGridContainer );
+                datagrid.refresh();
             }
         } );
     }
 
     getReceiverListGridConfig () {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = this.getReceiverListGridColumns( this.vari[0], this.$scope, this.$compile );
+        gridConfig.columns = this.getReceiverListGridColumns( this.vari[0] );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.bindingOptions = {
@@ -135,7 +138,7 @@ class ReceiverFindFormController {
         this.viewInfoDrilldown( this.findForm.inspectedBy, this.vari[0].INSPECTED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO );
     }
 
-    getReceiverListGridColumns ( lang, $scope, $compile ) {
+    getReceiverListGridColumns ( lang ) {
         this.columns = [
             {
                 "alignment": 'center',
@@ -179,7 +182,7 @@ class ReceiverFindFormController {
                 "cellTemplate": ( container, options ) => {
                     if ( options.data.inspBy ) {
                         container.append( `${options.data.inspBy} ` );
-                        container.append( $compile( `<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownInspectedBy(${options.rowIndex})"></i>` )( $scope ) );
+                        container.append( this.$compile( `<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownInspectedBy(${options.rowIndex})"></i>` )( this.$scope ) );
                     }
                 }
             },

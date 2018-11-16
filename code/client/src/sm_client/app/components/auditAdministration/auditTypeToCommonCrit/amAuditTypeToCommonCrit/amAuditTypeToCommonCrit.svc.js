@@ -1,3 +1,4 @@
+// LINT_TAG C393749A83F23D0814531CD0B4FC355F1A091EA7CB3C434F3EA80A591D3EE3C8
 'use strict';
 import $log from 'hlog';
 
@@ -7,61 +8,34 @@ class AmAuditTypeToCommonCritService
         this.dataService = dataService;
     }
 
-    getAuditTypeToCommonCritListGridColumns(){
+    getAuditTypeToCommonCritListGridColumns(lang){
         let columns = [
             {
                 alignment: 'center',
                 dataField: 'critCode',
-                caption: 'Common Criteria Code'
+                caption: lang.COMMON_CRITERIA_CODE
             }, 
             {
                 alignment: 'center',
                 dataField: 'critDesc',
-                caption: 'Description'
+                caption: lang.DESCRIPTION
             }, 
             {
                 alignment: 'center',
                 dataField: 'critCodeOrder',
-                caption: 'Display Order',
+                caption: lang.DISPLAY_ORDER,
                 sortOrder: 'asc',
                 visible: false
             }, 
             {
                 alignment: 'center',
                 dataField: 'origBusinessUnit',
-                caption: 'Originating Business Unit'
+                caption: lang.ORIGINATING_BUSINESS_UNIT
             },
             {
                 alignment: 'center',
                 dataField: 'businessUnit',
-                caption: 'Business Unit'
-            }
-        ];
-        return columns
-
-    }
-
-    getCommonCritListGridColumns(){
-        let columns = [
-            {
-                alignment: 'center',
-                dataField: 'critCode',
-                caption: 'Common Criteria Code'
-            }, 
-            {
-                alignment: 'center',
-                dataField: 'critDesc',
-                caption: 'Description'
-            }, 
-            {
-                alignment: 'center',
-                dataField: 'passFailRequired',
-                caption: 'Pass or Fail Required'
-            }, 
-            {
-                alignment: 'center',
-                dataField: 'businessUnit',
-                caption: 'Business Unit'
+                caption: lang.BUSINESS_UNIT
             }
         ];
         return columns
@@ -70,10 +44,6 @@ class AmAuditTypeToCommonCritService
 
     saveAuditTypeToCommonCritData(request){
         return this.dataService.saveAuditTypeToCommonCritData(request).then(result => result.data);
-    }
-
-    findCommonCritForAudit(request){
-        return this.dataService.findCommonCritForAudit(request).then(result => result.data);
     }
 
     getAuditTypeToCommonCriteriaList(request){

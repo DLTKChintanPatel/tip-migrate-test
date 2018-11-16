@@ -1,3 +1,4 @@
+// LINT_TAG 299BB313128A9E8DA6A2726A4064B5E1CFADCFB34A2254517E4C38EF1CC93F8F
 'use strict';
 import $log from 'hlog';
 import PurchasingDetailController from '../purchasingDetail.controller';
@@ -13,9 +14,18 @@ class QueryBuildController extends PurchasingDetailController{
         
         this.purchaseData = this.queryBuildService.purchaseData;
 
-        $scope.$on('UPDATE_LANG',function(event,arg){
-            this.vari = this.dataService.returnLanguage();
+        let self = this;
+
+        if (this.vari) {
+            this.setLanguageAfterInit();
+        }
+        else {
+            $scope.$on('LANGUAGE_READY', function (event, arg) {
+            self.vari = self.dataService.returnLanguage();
+                self.setLanguageAfterInit();
         });          
+        }
+
         this.queryBuildService.shipFirst = false;
         this.queryBuildService.shipPrev = false;
         this.queryBuildService.shipNext = false;
@@ -26,6 +36,21 @@ class QueryBuildController extends PurchasingDetailController{
                 this.queryBuildService.getDefaultPurchaseData(this.userData);
             }
         }
+
+    }
+
+    setLanguageAfterInit() {
+        this.poLineStatus = {
+            "": this.vari[0].BLANK,
+            "O": this.vari[0].OPEN,
+            "C": this.vari[0].CLOSE,
+            "V": this.vari[0].VD
+        };
+        this.purchaseType = {
+            "": this.vari[0].BLANK,
+            "O": this.vari[0].PURCHASE_ORDER,
+            "S": this.vari[0].PURCHASE_SCHEDULE,
+        };
     }
 
     getQueryData(){

@@ -20,7 +20,10 @@ let IpCommonCriteriaQuery = angular.module( 'ipcommoncriteriaquery', [
         $stateProvider
             .state( 'app.ipcommoncriteria.ipcommoncriteriaquery', {
                 "url":      '/ipcommoncriteriaquery',
-                "template": '<ipcommoncriteriaquery></ipcommoncriteriaquery>'
+                "template": '<ipcommoncriteriaquery></ipcommoncriteriaquery>',
+                params: {
+                    accessType : null, 
+                },
             } );
     } )
     .directive('ipcommoncriteriaquery', ipCommonCriteriaQueryComponent)

@@ -1,3 +1,4 @@
+// LINT_TAG 5415551FE14FE73AC93AC113E7B192B7E106A643F9421226D4B34C629CB18E7E
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -109,9 +110,7 @@ class PartGroupFindFormController{
     clearFields(){
         this.findForm ={}
         this.partGroupRowData = {}
-    }
-
-    
+    }   
 
 }
 

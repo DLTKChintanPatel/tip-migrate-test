@@ -1,3 +1,4 @@
+// LINT_TAG FB3935C2137A17B1F5E087ACB00978D1062758E77B4D9BA6E4D8804317E8AC27
 'use strict';
 import $log from 'hlog';
 
@@ -33,6 +34,22 @@ class OperationToCommonCriteriaService {
                 "dataField":    'criteriaCode',
                 "allowEditing": false,
                 "caption":      lang.SPECIFIC_CRIT_CODE,
+                "customizeText": (e) => e.value ? e.value.toUpperCase() : null,
+                /*cellTemplate = (container, options) => {
+                    if (options.data.criteriaCode) {
+                        container.append(`${options.data.criteriaCode} `);
+                    } else {
+                        container.append(`${""} `);
+                    }
+                   container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right" ng-click="vm.openCommonCriteriaForm(true)"></i>`)(self.$scope));
+                    
+                },
+                validationRules = [
+                    {
+                        type: "required",
+                        message: self.vari[0].ENTER_VALID_CRITERIA_CODE
+                    },
+                ]*/
             },
             {
                 "alignment":    'center',
@@ -46,6 +63,12 @@ class OperationToCommonCriteriaService {
                 "dataField": 'critCodeOrder',
                 "caption":   lang.DISPLAY_ORDER
             },
+            //{
+            //    "alignment": 'center',
+            //    "dataField": 'warehouse',
+            //    "caption":   lang.WAREHOUSE,
+            //    "customizeText": (e) => e.value ? e.value.toUpperCase() : null
+            //},
             {
                 "alignment":    'center',
                 "dataField":    'revisedBy',

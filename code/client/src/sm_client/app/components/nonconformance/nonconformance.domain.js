@@ -1,3 +1,4 @@
+// LINT_TAG 2974E415EEFAC335CD5FB9BE91F3858BB6AEFF496FCE02D89450FF82DDCEB3EA
 'use strict';
 import $log from 'hlog';
 
@@ -15,8 +16,7 @@ class NonconformanceDomain {
         this.isNcSerialized = false;
         this.highestLetter = '';
         this.isStateFromNcUIConfig = false;
-        this.memoMap = new Map();
-
+        
         this.currentNcRecordIndex = 0;
         this.currentGridResults = [];
         this.selectedListRow = null;
@@ -155,19 +155,36 @@ class NonconformanceDomain {
         return this.highestLetter;
     }
 
-    getMemoText ( keyString ) {
-        if ( this.memoMap.has( keyString ) ) {
-            return this.memoMap.get( keyString );
-        } else {
-            return null;
+    getMemoText(keyString) {
+        if (!this.memoMap) {
+            this.memoMap = new Map();
+            $log.info("new memoMap");
         }
+        let retval = null;
+        if (this.memoMap.has(keyString)) {
+            $log.info("getMemoText: ", this.memoMap);
+            retval = this.memoMap.get(keyString);
+        }
+        $log.info("getMemoText retval: ", retval);
+        return retval;
     }
 
     setMemoText ( keyString, keyValue ) {
+        if (!this.memoMap) {
+            this.memoMap = new Map();
+            $log.info("new memoMap");
+        }
+        $log.info("setMemoText: ", keyString, keyValue);
         this.memoMap.set( keyString, keyValue );
+        $log.info("setMemoText: ", this.memoMap);
     }
 
     clearMemoText () {
+        if (!this.memoMap) {
+            this.memoMap = new Map();
+            $log.info("new memoMap");
+        }
+        $log.info("clearMemoText");
         this.memoMap.clear();
     }
 

@@ -1,9 +1,10 @@
+// LINT_TAG B9B32A4E77ADB70E3C3F9DDD96ED7EC7364D69189FCCACDF6B63866DC8BB05C8
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
 import MasterDataController from '../../masterData.controller';
 import GridController from '../../../grid/grid.controller';
-import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig } from '../../../grid/grid.controller';
+import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig, gridDoubleClick } from '../../../grid/grid.controller';
 
 class WOListController extends MasterDataController {
     constructor(woListService, dataService, $state, mdworkorderdomain, $stateParams, $q, $scope, $location, $timeout) {
@@ -102,7 +103,7 @@ class WOListController extends MasterDataController {
             if ( this.domain.getCurrentGridResults().length > 0 ) {
                 let filter = dataGrid.getCombinedFilter();
                 $log.info( 'filter', filter );
-                let sortOptions = dataGrid.getDataSource().sort();
+                let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
                 var lastSelectedRow = this.domain.getSelectedListRow();
                 var keys = dataGrid.getSelectedRowKeys();
                 if ( keys.length == 0 && lastSelectedRow == null ) {
@@ -141,10 +142,14 @@ class WOListController extends MasterDataController {
  
         };
         gridConfig.onRowClick = ( e ) => {
-            if( e.data){
-                this.domain.currentWoRecordIndex = this.domain.currentGridResults.indexOf( e.data );
-                //this.domain.currentGridResults([this.domain.currentWORecordIndex]);
-                this.domain.setSelectedListRow(e.data);
+            if(e.data) {
+                if (gridDoubleClick(e)) {
+                    this.$state.go('app.masterdata.mdworkorder.workorder'); 
+                } else {
+                    this.domain.currentWoRecordIndex = this.domain.currentGridResults.indexOf( e.data );
+                    //this.domain.currentGridResults([this.domain.currentWORecordIndex]);
+                    this.domain.setSelectedListRow(e.data);
+                }
             }
         };
         gridConfig.onRowRemoving = ( e ) => {

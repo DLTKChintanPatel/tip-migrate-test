@@ -1,4 +1,4 @@
-// LINT_TAG 72E3634229D65BE5809AC1284425BDFABAAE9B4EAA27D7183FECD3E0140F838
+// LINT_TAG CAC3DFF5111CA7DE0017F309AB127CF8B4DB06E3D34E2D1B549091B032C366C9
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -7,8 +7,8 @@ import { getGridInstance, gridSaveEditData, gridGetRowIndexByKey, gridGetSelecte
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
 
 class NcTaskPlanController extends NonconformanceController {
-    constructor ( ncTaskPlanService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $location, $filter ) {
-        super( 'ncTaskPlan', dataService, nonconformancedomain, ncTaskPlanService, $state, $stateParams, $q, $scope, $location );
+    constructor ( ncTaskPlanService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $location, $filter, $compile, $timeout ) {
+        super( 'ncTaskPlan', dataService, nonconformancedomain, ncTaskPlanService, $state, $stateParams, $q, $scope, $compile, $timeout, $location );
 
         this.fromState = $stateParams.fromState;
         this.ncTaskPlanService = ncTaskPlanService;
@@ -544,6 +544,7 @@ class NcTaskPlanController extends NonconformanceController {
                         };
                         this.ncTaskPlanService.getNcData( params ).then( result =>{
                             this.domain.setNcData( result );
+                            this.updateWithNcRecord(result.ncRecord);
                             // this.$state.go('app.nonconformance.ncclosure');
                             super.navigateToPage( 'ncclosure' );
                         } );
@@ -606,9 +607,14 @@ class NcTaskPlanController extends NonconformanceController {
         for ( let i = 0;i < this.ncTaskPlanGridData.length;i++ ) {
             if ( this.ncTaskPlanGridData[i].taskComplete == true || this.ncTaskPlanGridData[i].taskComplete == 'T' ) {
                 this.ncTaskPlanGridData[i].taskComplete = 'T';
+                this.ncTaskPlanGridData[i].isTaskCompleting = true;
             } else {
                 this.ncTaskPlanGridData[i].taskComplete = 'F';
                 this.ncTaskPlanGridData[i].dateCompleted = null;
+                this.ncTaskPlanGridData[i].isTaskCompleting = false;
+                if ( this.ncTaskPlanGridData[i].dateCompleted ) {
+                    this.ncTaskPlanGridData[i].isTaskReopening = true;
+                }
             }
             if ( this.ncTaskPlanGridData[i].inspectComplete == true || this.ncTaskPlanGridData[i].inspectComplete == 'T' ) {
                 this.ncTaskPlanGridData[i].inspectComplete = 'T';
@@ -616,6 +622,7 @@ class NcTaskPlanController extends NonconformanceController {
                 this.ncTaskPlanGridData[i].inspectComplete = 'F';
                 this.ncTaskPlanGridData[i].dateInspected = null;
             }
+            
             if ( !continueWithoutResultComment && ( this.isNulllOrEmpty( this.ncTaskPlanGridData[i].resultMtsn ) && this.isNulllOrEmpty( this.ncTaskPlanGridData[i].resultsText ) ) && this.ncType.mustEnterTaskResults != "N" ) {
                 if ( ( this.ncTaskPlanGridData[i].inspectComplete == true || this.ncTaskPlanGridData[i].inspectComplete == 'T' ) || ( this.ncTaskPlanGridData[i].taskComplete == true || this.ncTaskPlanGridData[i].taskComplete == 'T' ) ) {
                     if ( this.ncType.mustEnterTaskResults == "M" && !continueWithoutResultComment ) {
@@ -702,6 +709,7 @@ class NcTaskPlanController extends NonconformanceController {
                         this.ncRecord = data.ncRecord;
                         this.ncDomainData.ncRecord = data.ncRecord;
                         this.domain.setNcData( this.ncDomainData );
+                        this.updateWithNcRecord(this.ncRecord);
                         if ( this.ncRecord.ncStatus == 'CLS' ) {
                             this.recordIsViewOnly = true;
                             this.addDeleteDisable = true;

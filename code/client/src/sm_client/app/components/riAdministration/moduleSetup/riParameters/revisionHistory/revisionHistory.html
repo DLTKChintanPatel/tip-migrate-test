@@ -1,0 +1,30 @@
+<div class=" white-bk" style="padding:20px">
+    <div class="row">
+        <div class='col-xs-12'>
+            <tipgrid 
+                gridcontainer="vm.revisionHistoryGridContainer"
+                gridconfig="vm.revisionHistoryGridConfig"
+                results="vm.domain.revisionHistoryData"
+                stategenericname="vm.revisionHistoryGenericName"
+                selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.revisionHistoryGridContainer]"
+                lang="vm.vari[0]"
+                securitygroups= "vm.securityGroups"
+                pagescope="vm">
+            </tipgrid>
+        </div>
+    </div>
+</div>
+
+<!-- Modal dialogs-->
+<div class="modal2 fade" id="warningMessRevisionHistory" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel" style="margin-top: 40px;">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}" ng-click="vm.warningClickOk()"><div class="fixed-length" style="width: 30px;">{{ vm.vari[0].OK }}</div></button>
+            </div>
+        </div>
+    </div>
+</div>

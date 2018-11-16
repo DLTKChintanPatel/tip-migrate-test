@@ -53,7 +53,7 @@
                     </div> 
                     <div class="row">
                         <div class="col-sm-1">
-                            <div dx-check-box='{value: undefined}' ng-model="vm.findForm.reqBaanAutomation"></div>
+                            <div id="reqBaanAutomation" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.findForm.reqBaanAutomation"></div>
                         </div>
                         <div class="col-sm-11">
                             <label for="Warehouse">{{vm.vari[0].AUTOMATE_INSPECTION_FOR_CERTIFIED_AND_SOURCE_INSPECTED_RECEIVERS}}</label>
@@ -61,7 +61,7 @@
                     </div> 
                     <div class="row">
                         <div class="col-sm-1">
-                            <div dx-check-box='{value: undefined}' ng-model="vm.findForm.autoCompleteReceiver"></div>
+                            <div id="autoCompleteReceiver" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.findForm.autoCompleteReceiver"></div>
                         </div>
                         <div class="col-sm-11">
                             <label for="Warehouse">{{vm.vari[0].AUTOMATICALLY_COMPLETE_ALL_RECEIVERS_ACCOCIATED_WITH_THIS_WAREHOUSE}}</label>

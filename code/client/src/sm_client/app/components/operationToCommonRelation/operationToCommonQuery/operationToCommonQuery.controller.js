@@ -1,3 +1,4 @@
+// LINT_TAG E8A1AD592984041DBBDFA54DC5237308CF983674026C3EDA292FC30A1F549536
 'use strict';
 import $log from 'hlog';
 import OperationToCommonRelationController from '../operationToCommonRelation.controller';
@@ -12,13 +13,29 @@ class OperationToCommonQueryController extends OperationToCommonRelationControll
         this.operationToCommonQueryService = operationToCommonQueryService;
         this.domain = operationtocommonrelationdomain;
         this.warningMessage = "";
-
+        if($stateParams && $stateParams.accessType){
+            this.domain.accessType = $stateParams.accessType
+        }
         this.operationCode = "";
         this.operationDesc = "";
         //this.initializeVariables();
-        this.self1 = this;
+        let self1 = this;
         $scope.$on( 'LANGUAGE_READY', function ( event, arg ) {
             this.self1.vari = this.self1.dataService.returnLanguage();
+        } );
+
+        $scope.$on( 'tip:logout', () => {
+            $log.info( "opCodeToCommonCriteria tip:logout" );
+            self1.removeOrAddListeners( false );
+            var doLogout = self1.cleanup( "tip:logout" );
+            if ( angular.isUndefined( doLogout ) ) {
+                doLogout = true;
+            }
+            if ( doLogout ) {
+                self1.logout( true );
+            } else {
+                self1.springlogout();
+            }
         } );
     }
 
@@ -44,6 +61,7 @@ class OperationToCommonQueryController extends OperationToCommonRelationControll
                 }
                 this.domain.firstLoad = true;
                 this.domain.currentSelectedOperationRecord = {};
+                this.domain.currentRecordIndex = this.domain.operationToCommonGridData.length > 0 ? 0: null;
                 this.$state.go( "app.operationtocommonrelation.operationtocommonlist" );
             }
         } );
@@ -63,7 +81,7 @@ class OperationToCommonQueryController extends OperationToCommonRelationControll
 
     selectOperationFind ( rowData ) {
         angular.element( '#operationQuery' ).modal( 'hide' );
-        this.operationCode = rowData.operationCode;
+        this.operationCode = rowData[0].operationCode;
     }
 }
 

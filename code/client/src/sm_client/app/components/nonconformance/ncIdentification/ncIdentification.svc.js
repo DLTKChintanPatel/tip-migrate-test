@@ -1,4 +1,4 @@
-// LINT_TAG 7487534FB0F1DF26155AB754979B339E7BD5DF0CA3053A7F8AC5908AE2B86C29
+// LINT_TAG A802952FFBC36C3D2204B71B018287A67F7D916E084100083A0C57EBAC19725D
 'use strict';
 
 class ncIdentificationService {
@@ -24,6 +24,22 @@ class ncIdentificationService {
 
     getPartDetail ( params ) {
         return this.dataService.getPartDetail( params ).then( result => result.data );
+    }
+
+    getWorkOrder ( params ) {
+        return this.dataService.getWorkOrder( params ).then( result => result.data );
+    }
+
+    getItemMasterList ( params ) {
+        return this.dataService.getItemMasterList( params ).then( result => result.data );
+    }
+
+    getItemMaster(params) {
+        return this.dataService.getItemMaster(params).then(result => result.data);
+    }
+
+    getWoSerialNumbers ( params ) {
+        return this.dataService.getWoSerialNumbers( params ).then( result => result.data );
     }
 
     getAssociatedReceiversGridColumns ( lang, $scope, $compile ) {
@@ -516,6 +532,22 @@ class ncIdentificationService {
 
     updateAssociatedWorkOrders ( params ) {
         return this.dataService.updateAssociatedWorkOrders( params ).then( result => result.data );
+    }
+
+    getAllCustomElements ( params ) {
+        return this.dataService.getAllCustomElements( params ).then( result => result.data );
+    }
+
+    updateRecordsToElementsRelation ( params ) {
+        return this.dataService.updateRecordsToElementsRelation( params ).then( result => result.data );
+    }
+
+    getSavedCustomElementDataForNc ( request ) {
+        return this.dataService.getSavedCustomElementDataForNc( request ).then( result => result.data );
+    }
+
+    saveCustomElementDataForNc ( request ) {
+        return this.dataService.saveCustomElementDataForNc( request ).then( result => result.data );
     }
 
     static factory ( dataService ) {

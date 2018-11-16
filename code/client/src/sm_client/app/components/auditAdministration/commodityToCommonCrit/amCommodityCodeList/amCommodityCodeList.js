@@ -1,3 +1,4 @@
+// LINT_TAG 8F8634F23153D4AA816234FD3EF4C4C9287F7A628BD4F0C7B77124EEC05C3885
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -18,7 +19,7 @@ let amcommoditycodelist = angular.module('amcommoditycodelist', [
         $urlRouterProvider.otherwise('/');
 
         $stateProvider
-            .state('app.auditadministration.amcommoditycodelist', {
+            .state('app.amcommoditytocommonrelation.amcommoditycodelist', {
                 url: '/amcommoditycodelist',
                 template: '<amcommoditycodelist></amcommoditycodelist>'
             });

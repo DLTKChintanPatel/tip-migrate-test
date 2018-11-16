@@ -1,31 +1,33 @@
+// LINT_TAG 791B7249B7FAD9F40E71C26E7C6F0C0C3D3B2FD4B5509272E6B39D098339303A
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
+import ComponentController from '../../components.controller';
 import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '../../grid/grid.controller';
 var parentScope = {};
 
-class SupplierFindFormController{
-	constructor($stateParams, $state, $q, $scope, dataService){
+class SupplierFindFormController extends ComponentController {
+	constructor($stateParams, $state, $q, $scope, dataService) {
+        super('supplierFindForm', dataService, $state, $q, $scope);
         this.name = 'supplierFindForm';
-        this.dataService = dataService
-        this.supplierListGridContainer = 'supplierListGridContainer'
+        this.dataService = dataService;
+        this.supplierListGridContainer = 'supplierListGridContainer';
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
-        this.initialize();
+        this.initializeForm();
     }
     
-    initialize(){
+    initializeForm(){
         this.supplierListGridConfig = this.getSupplierListGridConfig();
         this.supplierListGridData = [];
-        this.findForm ={}
-
+        this.findForm ={};
     }
 
     isNullOrEmpty(field){
         if(field == '' || field == null || field == 0){
-            return true
+            return true;
         }
-        return false
+        return false;
     }
 
     findSuppliers(){
@@ -80,12 +82,24 @@ class SupplierFindFormController{
         gridConfig['bindingOptions'] =  {
             dataSource: 'vm.results'
         }
-        gridConfig['height'] = 320
+        gridConfig['height'] = 320;
         let superOnContentReady = gridConfig['onContentReady'];
         gridConfig['onContentReady'] = (e) => {   
             $log.info('onContentReady');
             superOnContentReady(e); 
             var dataGrid = getGridInstance(this.supplierListGridContainer);
+
+            if (this.userData.activateSupplierBySiteCode && !dataGrid.columnOption('siteCode')) {
+                dataGrid.addColumn(
+                    {
+                        alignment: 'center',
+                        dataField: 'siteCode',
+                        caption: this.vari[0].SITE_CODE,
+                        visibleIndex: 2
+                    }
+                );
+            }
+
             var keys = dataGrid.getSelectedRowKeys();
             if (keys.length == 0) {
                 e.component.selectRowsByIndexes(0);

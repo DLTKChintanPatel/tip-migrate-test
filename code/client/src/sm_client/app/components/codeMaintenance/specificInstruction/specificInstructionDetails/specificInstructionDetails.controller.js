@@ -1,4 +1,4 @@
-// LINT_TAG 681384F945B9B1EAF4F3F1469F7B052A4E2628C8D52661C34C0C06E13F30D38E
+// LINT_TAG 3C43BBA15F6706A68C42D1E5094643B115C44B9E448B0AB979BFB264623790E0
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -16,6 +16,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
         this.initAttachmentBars();
         this.initializeVariables();
         this.getSnSetUp ();
+        this.getEditorConfig();
         let self = this;
 
         $scope.$on( 'tip:logout', () => {
@@ -56,6 +57,28 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
         $scope.$on( 'AUDIT_TRAIL', function ( event, args ) {
             self.openAuditTrailModal();
         } );
+
+    }
+
+    getEditorConfig() {
+        // this.updateSpecificInstructionText = (e) => {
+        //     if(this.memoTextLoading) {
+        //         this.memoTextLoading = false;
+        //     } else {
+        //         this.domain.dataModified();
+        //         this.isSpecificInstructionCommentUpdated = true;
+        //     }
+        // }
+
+        this.editorConfig = this.getDefaultHtmlEditorConfig();
+        this.editorConfig.height = 350;
+        // editorConfig.readOnly = 'vm.screenIsViewOnly';
+        // this.editorConfig.value = this.specificInstructionRecord.specificInstruction;
+        this.editorConfig.bindingOptions = {
+            value: 'vm.specificInstructionRecord.specificInstruction'
+        }
+        this.editorConfig.onValueChanged = this.updateSpecificInstructionText;
+        this.editorConfig;
     }
 
     reactivateSpecificInstruction () {
@@ -135,6 +158,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
             this.$state.go( 'error', { "data": this.warningMessage } );
         } else {
             this.screenIsViewOnly = this.specificInstructionRecord.RStatus == "I" || !this.userData.menuAccessMap.SNfrmSnSpecInstruct218.accessType || this.userData.menuAccessMap.SNfrmSnSpecInstruct218.accessType == "V";
+            $('#specificInstructionsText').attr('contenteditable',!this.screenIsViewOnly); 
             this.domain.deleteDisable = this.screenIsViewOnly;
             this.domain.recreateDisable = !this.userData.menuAccessMap.SNfrmSnSpecInstruct218.accessType || this.userData.menuAccessMap.SNfrmSnSpecInstruct218.accessType == "V";
             this.domain.createNewDisable = !this.userData.menuAccessMap.SNfrmSnSpecInstruct218.accessType || this.userData.menuAccessMap.SNfrmSnSpecInstruct218.accessType == "V";
@@ -211,7 +235,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
             if ( self.specificInstructionAuditTrailListGridData.length > 0 ) {
                 let filter = dataGrid.getCombinedFilter();
                 $log.info( 'filter', filter );
-                let sortOptions = dataGrid.getDataSource().sort();
+                let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
 
                 let lastSelectedRow = self.specificInstructionAuditTrailSelectedRecord;
                 let keys = dataGrid.getSelectedRowKeys();
@@ -269,7 +293,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
             if ( specificInstrucionRequestDto.mtsn != null && specificInstrucionRequestDto.mtsn != 0 ) {
                 this.specificInstructionDetailsService.getMemoText( specificInstrucionRequestDto )
                     .then( data => {
-                        self.specificInstructionAuditTrailSelectedRecord.specificInstruction = data.text;
+                        self.specificInstructionAuditTrailSelectedRecord.specificInstruction = data.memoHtml;
                     } );
             } else {
                 self.specificInstructionAuditTrailSelectedRecord.specificInstruction = '';
@@ -357,10 +381,14 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
                 this.specificInstructionDetailsService.getMemoText( specificInstrucionRequestDto )
                     .then( data => {
                         self.isSpecificInstructionCommentUpdated = false;
-                        self.specificInstructionRecord.specificInstruction = data.text;
+                        //$( "#specificInstructionsText" ).html( data.memoHtml );
+                        self.specificInstructionRecord.specificInstruction = data.memoHtml;
+                        self.memoTextLoading = true;
                     } );
             } else {
+                //$( "#specificInstructionsText" ).html("");
                 self.specificInstructionRecord.specificInstruction = '';
+                self.memoTextLoading = true;
             }
         }
     }
@@ -368,7 +396,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
     updateSpecificInstructionText () {
         this.domain.dataModified();
         this.isSpecificInstructionCommentUpdated = true;
-        console.log( this.specificInstructionRecord.specificInstruction );
+        //console.log( this.specificInstructionRecord.specificInstruction );
     }
 
     saveData () {

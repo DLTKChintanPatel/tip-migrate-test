@@ -1,4 +1,4 @@
-// LINT_TAG 9CD944A88B248D8AFE7CE2D9BAD3B7DC711B5B352AB6B0D686951BC6E6494CD6
+// LINT_TAG B03C4959110574CE29AA50AB007EEA091D5F5C71138794394F9EF56EA8454D9
 'use strict';
 import $log from 'hlog';
 import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumberFindForm.controller';
@@ -980,10 +980,10 @@ class FaiInspectController extends FaiController {
     }
     selectOperationFind ( selectRow ) {
         angular.element( '#OperationFind' ).modal( 'hide' );
-        if ( this.domain.currentRecord.operationCode != selectRow.operationCode ) {
+        if ( this.domain.currentRecord.operationCode != selectRow[0].operationCode ) {
             this.valChanged();
         }
-        this.domain.currentRecord.operationCode = selectRow.operationCode;
+        this.domain.currentRecord.operationCode = selectRow[0].operationCode;
     }
 
     openFactoryFind () {

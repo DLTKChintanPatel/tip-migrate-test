@@ -1,3 +1,4 @@
+// LINT_TAG F0F74B0DC8F1B31475F7327A89251C628D2B7020F55921B2B85F0F0128782F84
 'use strict';
 
 class CorrectiveActionService {
@@ -26,6 +27,10 @@ class CorrectiveActionService {
             "isCaViewOnly":   data.isCaViewOnly
         };
         return this.dataService.getCaRecord( request ).then( result => result.data );
+    }
+
+    updateSaveCaTypeRecord(params) {
+        return this.dataService.updateSaveCaTypeRecord(params).then(result => result.data);
     }
 
     getCaTypeListGridColumns ( lang ) {

@@ -1,3 +1,4 @@
+// LINT_TAG 941CCAAE231AFCF5F381FC8880D0E13AAA657A1B1B0A9C64F17EFBEC8B9D8F03
 'use strict';
 import $log from 'hlog';
 import PurchasingDetailController from '../purchasingDetail.controller';
@@ -38,7 +39,7 @@ class GridViewController extends PurchasingDetailController{
         });
 
         $scope.$on('UPDATE_LANG',function(event,arg){
-            this.vari = this.dataService.returnLanguage();
+            self.vari = self.dataService.returnLanguage();
         }); 
 
         $log.info('gvc:poLineList-' + this.gridViewService.poLineList.length); 
@@ -69,7 +70,7 @@ class GridViewController extends PurchasingDetailController{
             superOnContentReady(e);   
             var dataGrid = getGridInstance(this.gridContainer);
             let filter =  dataGrid.getCombinedFilter();
-            let sortOptions = dataGrid.getDataSource().sort();
+            let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
             this.mapSource.filter(filter ? filter: null);
             this.mapSource.sort(sortOptions ? sortOptions:null);
             this.gridViewService.sortedFilteredGpoLineList = this.mapSource.store()._array;
@@ -80,7 +81,7 @@ class GridViewController extends PurchasingDetailController{
                     paginate: false
                 });
                 filter =  dataGrid.getCombinedFilter();
-                sortOptions = dataGrid.getDataSource().sort();
+                sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
                 this.mapSource.filter(filter ? filter: null);
                 this.mapSource.sort(sortOptions ? sortOptions:null);
                 this.gridViewService.sortedFilteredGpoLineList = this.mapSource.store()._array;
@@ -121,7 +122,7 @@ class GridViewController extends PurchasingDetailController{
                 options: {
                     hint: self.vari[0].REFRESH,
                     icon: "refresh",
-                    onClick: function (e) {
+                    onClick: function (evt) {
                         self.refreshData();
                     }
                 }
@@ -155,7 +156,7 @@ class GridViewController extends PurchasingDetailController{
         this.gridViewService.purchaseData.poNumber = rowData.poNumber; 
         this.gridViewService.purchaseData.releaseNumber = rowData.releaseNumber;
         this.gridViewService.purchaseData.poLineNumber = rowData.poLine;
-        this.gridViewService.purchaseData.shipmentNumber = rowData.shipmentNumber;
+        //this.gridViewService.purchaseData.shipmentNumber = rowData.shipmentNumber;
         this.gridViewService.purchaseData.businessUnit = rowData.businessUnit;
 
         this.gridViewService.getPurchaseLineData(rowData);

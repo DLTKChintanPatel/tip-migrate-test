@@ -1,4 +1,4 @@
-// LINT_TAG 3FAE916C4381117AD0C8579B08EA2FBE202FE9AC36FB99DF16F3F2EA3F06C098
+// LINT_TAG DA47C681E02DF0BD28A4832B4FA12A7BCF812EF779F80CD592097402F549CAFC
 'use strict';
 import $log from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -103,7 +103,7 @@ class SfeTransactionsController extends ShopFloorExecutionController {
             }
 
             let filter = dataGrid.getCombinedFilter();
-            let sortOptions = dataGrid.getDataSource().sort();
+            let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
 
             this.mapSource.filter( filter ? filter : null );
             this.mapSource.sort( sortOptions ? sortOptions : null );

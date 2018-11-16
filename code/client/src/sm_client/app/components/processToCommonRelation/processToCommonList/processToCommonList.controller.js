@@ -1,8 +1,9 @@
+// LINT_TAG DDA74A6C60DD5C3CC08B6518797BEEF480F3A59288101D4550525BB1442EA919
 'use strict';
 import $log from 'hlog';
 import ProcessToCommonRelationController from '../processToCommonRelation.controller';
 import GridController from '../../grid/grid.controller';
-import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, getQueryConfig, getToolBarConfig, initGridStateStoring } from '../../grid/grid.controller';
+import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, getQueryConfig, getToolBarConfig, initGridStateStoring, gridScrollToRow } from '../../grid/grid.controller';
 
 class ProcessToCommonListController extends ProcessToCommonRelationController {
     constructor ( processToCommonListService, dataService, $state, processtocommonrelationdomain, $stateParams, $q, $scope, $location, $timeout ) {
@@ -27,6 +28,20 @@ class ProcessToCommonListController extends ProcessToCommonRelationController {
             self1.changeSelectedRow();
         } );
 
+        $scope.$on( 'tip:logout', () => {
+            $log.info( "comminCrit tip:logout" );
+            this.removeOrAddListeners( false );
+            var doLogout = this.cleanup( "tip:logout" );
+            if ( angular.isUndefined( doLogout ) ) {
+                doLogout = true;
+            }
+            if ( doLogout ) {
+                this.logout( true );
+            } else {
+                this.springlogout();
+            }
+        } );
+
         this.mapSource = new DevExpress.data.DataSource( {
             "store":    this.domain.processToCommonGridData,
             "paginate": false
@@ -40,6 +55,7 @@ class ProcessToCommonListController extends ProcessToCommonRelationController {
             this.processToCommonListGridData = [];
         }
         this.processToCommonListGridConfig = this.listGetGridConfig( this );
+        setTimeout(() => { gridScrollToRow( this.processToCommonListGridContainer, this.domain.currentRecordIndex ); }, 500);
     }
 
     listGetGridConfig ( self ) {
@@ -63,7 +79,7 @@ class ProcessToCommonListController extends ProcessToCommonRelationController {
             if ( this.domain.processToCommonGridData.length > 0 ) {
                 let filter = dataGrid.getCombinedFilter();
                 $log.info( 'filter', filter );
-                let sortOptions = dataGrid.getDataSource().sort();
+                let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
 
                 let lastSelectedRow = self.domain.currentSelectedProcessRecord;
                 let keys = dataGrid.getSelectedRowKeys();
@@ -104,9 +120,12 @@ class ProcessToCommonListController extends ProcessToCommonRelationController {
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            this.domain.currentSelectedProcessRecord = e.data;
-            this.domain.currentRecordIndex = this.domain.currentProcessToCommonGridResults.indexOf( e.data );
-            this.$state.go( "app.processtocommonrelation.processtocommoncriteria" );
+            if (gridDoubleClick(e)) {
+                this.$state.go( "app.processtocommonrelation.processtocommoncriteria" );
+            } else {
+                this.domain.currentSelectedProcessRecord = e.data;
+                this.domain.currentRecordIndex = this.domain.currentProcessToCommonGridResults.indexOf( e.data );
+            }
         };
         return gridConfig;
     }
@@ -114,6 +133,7 @@ class ProcessToCommonListController extends ProcessToCommonRelationController {
     changeSelectedRow () {
         let dataGrid = getGridInstance( this.processToCommonListGridContainer );
         dataGrid.selectRows( this.domain.currentSelectedProcessRecord, false );
+        gridScrollToRow( this.processToCommonListGridContainer, this.domain.currentRecordIndex );
     }
 }
 

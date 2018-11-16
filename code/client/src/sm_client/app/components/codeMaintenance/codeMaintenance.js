@@ -1,3 +1,4 @@
+// LINT_TAG 66839559539131670F74A4429315C4AE769E7E01864375A869614D461752FD76
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -14,7 +15,36 @@ import supplierStatus from './supplierStatus/supplierStatus';
 import supplierType from './supplierType/supplierType';
 import surveyApproval from './surveyApproval/surveyApproval';
 import specificInstruction from './specificInstruction/specificInstruction';
+import binLocation from './binLocation/binLocation';
+import causeCode from './causeCode/causeCode';
+import correctiveActionCode from './correctiveActionCode/correctiveActionCode';
+import designAuthority from './designAuthority/designAuthority';
+import defectCode from './defectCode/defectCode';
+import dispositionCode from './dispositionCode/dispositionCode';
+import defectLocation from './defectLocation/defectLocation';
+import standardClosure from './standardClosure/standardClosure';
+import standardDisposition from './standardDisposition/standardDisposition';
+import taskCode from './taskCode/taskCode';
+import complaintCode from './complaintCode/complaintCode';
+import workCenter from './workCenter/workCenter';
+import workOrderType from './workOrderType/workOrderType';
+import programCode from './programCode/programCode';
+import department from './department/department';
+import subscriptionIdentifier from './subscriptionIdentifier/subscriptionIdentifier';
+import workShift from './workShift/workShift';
+import titleOccupation from './titleOccupation/titleOccupation';
+import countryCode from './countryCode/countryCode';
+import recordLock from './recordLock/recordLock';
+import customerMaster from './customerMaster/customerMaster';
+import warehouse from './warehouse/warehouse';
+import factoryCode from './factoryCode/factoryCode';
+import commodityCode from './commodityCode/commodityCode';
+import locationCode from './locationCode/locationCode';
+import partGroup from './partGroup/partGroup';
+import exportLicense from './exportLicense/exportLicense';
+import assetStatus from './assetStatus/assetStatus';
 import 'angular-ui-sortable';
+
 
 let codemaintenance = angular.module('app.codemaintenance', [
         'ui.router',
@@ -24,7 +54,36 @@ let codemaintenance = angular.module('app.codemaintenance', [
         supplierStatus.name,
         supplierType.name,
         surveyApproval.name,
-        specificInstruction.name
+        specificInstruction.name,
+        binLocation.name,
+        causeCode.name,
+        correctiveActionCode.name,
+        designAuthority.name,
+        defectCode.name,
+        dispositionCode.name,
+        defectLocation.name,
+        standardClosure.name,
+        standardDisposition.name,
+        taskCode.name,
+        complaintCode.name,
+        customerMaster.name,
+        workCenter.name,
+        workOrderType.name,
+        programCode.name,
+        titleOccupation.name,
+        department.name,
+        subscriptionIdentifier.name,
+        workShift.name,
+        countryCode.name,
+        recordLock.name,
+        warehouse.name,
+        factoryCode.name,
+        commodityCode.name,
+        locationCode.name,
+        partGroup.name,
+        exportLicense.name,
+        assetStatus.name
+        
 ])
     .config(($stateProvider, $urlRouterProvider) => {
         $urlRouterProvider.otherwise('/');

@@ -1,3 +1,4 @@
+// LINT_TAG 13248D276EA308B929B45C3D5B6B1FDB49BA873510017BF0397BC6E672ECD367
 'use strict';
 import mdRoutingController from '../mdRouting.controller';
 import { openNonconformanceFindForm } from '../../../common/nonconformanceFindForm/nonconformanceFindForm.controller';
@@ -26,6 +27,20 @@ class mdRoutingQueryController extends mdRoutingController {
         }
 
         var self = this;
+
+        $scope.$on( 'tip:logout', () => {
+            $log.info("mdRoutingQuery tip:logout");
+            self.removeOrAddListeners(false);
+            var doLogout = self.cleanup("tip:logout");
+            if ( angular.isUndefined(doLogout) ) {
+                doLogout = true;
+            }
+            if (doLogout) {
+                self.logout(true);
+            } else {
+                self.springlogout();
+            }
+        });
 
         $scope.$on('ROUTING_CREATE', function(event,arg){
             self.navigateToRouteTab();
@@ -146,7 +161,7 @@ class mdRoutingQueryController extends mdRoutingController {
 
     selectOperationFind(rowData){
         angular.element('#operationQuery').modal('hide');
-        this.queryData.operationCode = rowData.operationCode;
+        this.queryData.operationCode = rowData[0].operationCode;
     }
 
     openWorkCenter() {

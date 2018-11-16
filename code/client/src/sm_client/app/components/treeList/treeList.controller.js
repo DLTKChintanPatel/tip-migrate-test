@@ -1,3 +1,4 @@
+// LINT_TAG B9276BD4C42F40210819704B43C16A08C70C35D59953EBB8D22900690BA04F67
 'use strict';
 import $log from 'hlog';
 
@@ -64,8 +65,8 @@ class TreeListController{
                 if (!columnChooserView._popupContainer) {
                     columnChooserView._initializePopupContainer();
                     columnChooserView.render();
-                    columnChooserView._popupContainer.on("shown", function (e) {
-                        console.info('colum chooser open event');
+                    columnChooserView._popupContainer.on("shown", function (evt) {
+                        console.info('column chooser open event'+ evt);
                     });
                 }
             },
@@ -97,5 +98,10 @@ class TreeListController{
         angular.element('#'+modal).modal('hide');
     }
 }
+
+// export function SelectRows ( element, keys, preserve ) {
+//     $log.info( 'gridSelectRows' );
+//     getGridInstance( containerName ).selectRows( keys, preserve );
+// }
 
 export default TreeListController;

@@ -22,10 +22,10 @@
             <button class="btn" ng-attr-title="{{vm.vari[0].DELETE}}" ng-disabled="!vm.allowDelete() || vm.domain.screenIsViewOnly == true" ng-click="vm.deleteWorkOrder()">
                 <i class="glyphicon glyphicon-minus noMargin"></i>
             </button>
-            <button class="btn" ng-attr-title="{{vm.vari[0].SAVE}}" ng-disabled="!vm.domain.recordEdited == true || vm.domain.screenIsViewOnly == true" ng-click="vm.saveWorkOrder()">
+            <button class="btn" ng-attr-title="{{vm.vari[0].SAVE}}" ng-disabled="!(vm.domain.recordEdited == true) || vm.domain.screenIsViewOnly == true" ng-click="vm.saveWorkOrder()">
                 <i class="glyphicon glyphicon-ok noMargin"></i>
             </button>
-            <button class="btn" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-disabled="!vm.domain.recordEdited == true || vm.domain.screenIsViewOnly == true" ng-click="vm.cancelWorkOrder()">
+            <button class="btn" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-disabled="!(vm.domain.recordEdited == true) || vm.domain.screenIsViewOnly == true" ng-click="vm.cancelWorkOrder()">
                 <i class="glyphicon glyphicon-remove noMargin"></i>
             </button>
             <button class="btn btn-md btn-primary" ng-disabled="vm.domain.active" ng-click="vm.reactiveWorkOrder() || vm.domain.screenIsViewOnly == true">{{vm.vari[0].REACTIVATE}}
@@ -35,7 +35,7 @@
     <div class="row">
         <div class="col-sm-12 col-md-4 col-lg-4">
             <label for="mdWorkOrder">{{vm.vari[0].WORK_ORDER}}</label>
-            <input class="form-control  text-uppercase input-sm" ng-model="vm.domain.selectedListRow.workOrder">
+            <input class="form-control   input-sm" ng-model="vm.domain.selectedListRow.workOrder" ng-disabled="true" capitalize="true">
         </div>
     </div>
 </div>
@@ -54,7 +54,7 @@
                 {{vm.vari[0].LIST}}
             </a>
         </li>
-        <li id="workOrder" role="presentation" ui-sref-active="active" style="max-width:10em">
+        <li id="workOrderTab" role="presentation" ui-sref-active="active" style="max-width:10em">
             <a id="tab_2" ng-attr-title="{{vm.vari[0].WORK_ORDER}}" class="inner_tab wrap-lablel" ui-sref="app.masterdata.mdworkorder.workorder"
                 aria-controls="tab_disposition" role="tab">
                 {{vm.vari[0].WORK_ORDER}}

@@ -1,3 +1,4 @@
+// LINT_TAG FCF3B216FEA1E7A0C4C6B820923395CAD96F829150B23188EC5A80FD69DF2CA7
 'use strict';
 import $log from 'hlog';
 
@@ -24,7 +25,7 @@ class AuditTypeListService {
             {
                 alignment: 'center',
                 dataField: 'typeRev',
-                caption: lang.TYPE_REV //'Sequence Number'
+                caption: lang.TYPE_REVISION //'Sequence Number'
             }, 
             {
                 alignment: 'center',

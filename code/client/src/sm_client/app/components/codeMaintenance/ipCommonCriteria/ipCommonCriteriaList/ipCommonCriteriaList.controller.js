@@ -1,9 +1,9 @@
-// LINT_TAG 870CD1E4B7F898C8B066D7BA2E0B799856A7616DFBC0C3EB1E040352A91EB97B
+// LINT_TAG 21E52733BF6A8A3C2974881E1C2379B56D698ECAED51D2BAD4E0419E6F56670E
 'use strict';
 import $log from 'hlog';
 import IpCommonCriteriaController from '../ipCommonCriteria.controller';
 import GridController from '../../../grid/grid.controller';
-import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig } from '../../../grid/grid.controller';
+import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig, gridScrollToRow, gridDoubleClick } from '../../../grid/grid.controller';
 
 class IpCommonCriteriaListController extends IpCommonCriteriaController {
     constructor ( ipCommonCriteriaService, dataService, ipcommoncriteriadomain, $state, $stateParams, $q, $scope, $location, $timeout ) {
@@ -28,7 +28,14 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
         this.repaintGrid = false;
         this.firstLoad = true;
         this.ipcommoncriteriadomain.deleteDisable = true;
-        this.ipcommoncriteriadomain.createNewDisable = true;
+        if(this.ipcommoncriteriadomain.accessType != "E"){
+            this.ipcommoncriteriadomain.createNewDisable = true;
+            this.ipcommoncriteriadomain.deleteDisable = true;
+        }
+        else{
+            this.ipcommoncriteriadomain.createNewDisable = false;
+            this.ipcommoncriteriadomain.deleteDisable = false;
+        }
         this.ipcommoncriteriadomain.saveDataDisable = true;
         this.updateButtons();
 
@@ -77,6 +84,9 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
             this.ipcommoncriteriadomain.newQueryExecuted = false;
             this.ipcommoncriteriadomain.currentRecordIndex = 0;
         }
+        if(!this.ipCommonCriteriaList || this.ipCommonCriteriaList.length == 0){
+            this.ipcommoncriteriadomain.deleteDisable = true;
+        }
     }
 
     listGetGridConfig () {
@@ -107,7 +117,7 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
                 var dataGrid = getGridInstance( this.ipCommonCriteriaListGridContainer );
                 let filter = dataGrid.getCombinedFilter();
                 $log.info( 'filter', filter );
-                let sortOptions = dataGrid.getDataSource().sort();
+                let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
 
                 var lastSelectedRow = this.ipcommoncriteriadomain.getSelectedListRow();
                 var keys = dataGrid.getSelectedRowKeys();
@@ -120,7 +130,7 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
                     this.changeSelectedRow();
                 }
 
-                this.ipcommoncriteriadomain.setCurrentGridResults( this.ipcommoncriteriadomain.criteriaGridData );
+                this.ipcommoncriteriadomain.setCurrentGridResults( angular.copy(this.ipcommoncriteriadomain.criteriaGridData) );
 
                 this.mapSource.filter( filter ? filter : null );
                 this.mapSource.sort( sortOptions ? sortOptions : null );
@@ -159,37 +169,22 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
             // this.domain.clear();
         };
         gridConfig.onRowClick = ( e ) => {
-            // standard gridDoubleClick doesn't work, as we need both single & double click.
-            // the only difference is whether or not we navigate to the new page
-            // if ( this.clickTimer && this.lastRowCLickedId === e.rowIndex ) {
-            //     clearTimeout( this.clickTimer );
-            //     this.clickTimer = null;
-            //     this.lastRowCLickedId = e.rowIndex;
-            //     // console.log('double');
-            //     this.listGridSelect( e, true );
-            // } else {
-            //     this.clickTimer = setTimeout( function () {
-            //         // console.log('single');
-            //         this.listGridSelect( e, false );
-            //     }, 350 );
-            // }
-            // this.lastRowCLickedId = e.rowIndex;
-            // $log.info('onRowClick', e);
-            // if ( gridDoubleClick(e) ) {
-            //     $log.info('gridDoubleClick', e);
-            //     this.listGridSelect(e, true);
-            // } else {
-            //     this.listGridSelect(e, false);
-            // }
-            this.ipcommoncriteriadomain.currentCritRecordIndex = this.ipcommoncriteriadomain.currentGridResults.indexOf( e.data );
-            this.ipcommoncriteriadomain.selectedListRow = this.ipcommoncriteriadomain.currentGridResults[this.ipcommoncriteriadomain.currentCritRecordIndex];
-            this.changeSelectedRow();
+            if (gridDoubleClick(e)) {
+                this.$state.go('app.ipcommoncriteria.ipcommoncriteriadetail');
+            } else {
+                this.ipcommoncriteriadomain.currentCritRecordIndex = this.ipcommoncriteriadomain.currentGridResults.indexOf( e.data );
+                this.ipcommoncriteriadomain.selectedListRow = this.ipcommoncriteriadomain.currentGridResults[this.ipcommoncriteriadomain.currentCritRecordIndex];
+                this.changeSelectedRow();
+            }
         };
         gridConfig.onRowRemoving = ( e ) => {
             $log.info( 'onRowRemoving', e );
         };
         gridConfig.onInitNewRow = ( e ) => {
             $log.info( 'onInitNewRow', e );
+        };
+        gridConfig.onRowPrepared = (e) => {
+            $(e.rowElement).attr({'data-row-index': e.rowIndex + 1});
         };
         gridConfig.stateStoring = initGridStateStoring( this, this.ipCommonCriteriaListGridContainer, this.ipCommonCriteriaListGenericName );
         gridConfig.onToolbarPreparing = ( e ) => {
@@ -203,18 +198,14 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
     changeSelectedRow () {
         let dataGrid = getGridInstance( this.ipCommonCriteriaListGridContainer );
         dataGrid.selectRows( this.ipcommoncriteriadomain.selectedListRow, false );
-        this.scrollToSelectedListRow( dataGrid, this.ipcommoncriteriadomain.currentCritRecordIndex );
+        this.scrollToSelectedListRow( this.ipcommoncriteriadomain.currentCritRecordIndex );
         this.updateHeaderInfo( this.ipcommoncriteriadomain.selectedListRow );
     }
 
     // www.devexpress.com/Support/Center/Question/Details/T501746/dxdatagrid-how-to-scroll-to-the-selected-row-on-another-page
-    scrollToSelectedListRow ( dataGrid, rowIndex ) {
+    scrollToSelectedListRow ( rowIndex ) {
         if ( rowIndex >= 0 ) {
-            let pgSize = dataGrid.pageSize();
-            let pageIndex = Math.floor( rowIndex / pgSize );
-            if ( pageIndex !== dataGrid.pageIndex() ) {
-                dataGrid.pageIndex( pageIndex );
-            }
+            gridScrollToRow ( this.ipCommonCriteriaListGridContainer, rowIndex );
         }
     }
 
@@ -331,11 +322,11 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
                 "dataField": 'positiveTolerance',
                 "caption":   lang.POSITIVE_TOLERANCE
             },
-            //{
-            //    alignment: 'center',
-            //    dataField: 'attribute',
-            //    caption: lang.ATTRIBUTE_VARIABLE
-            //},
+            {
+               alignment: 'center',
+               dataField: 'measurementType',
+               caption: lang.ATTRIBUTE_VARIABLE
+            },
             {
                 "alignment": 'center',
                 "dataField": 'toleranceType',
@@ -378,6 +369,11 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
             },
             {
                 "alignment": 'center',
+                "dataField": 'accountability',
+                "caption":   lang.ACCOUNTABILITY_TYPE
+            },
+            {
+                "alignment": 'center',
                 "dataField": 'critStatus',
                 "caption":   lang.CRITERIA_STATUS
             },
@@ -403,11 +399,11 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
                 "dataType":  "date",
                 "caption":   lang.DATE_COMPLETED
             },
-            //{
-            //    alignment: 'center',
-            //    dataField: 'preloadDataCaptureGrid',
-            //    caption: lang.PRELOAD_DATA_CAPTURE_GRID
-            //},
+            {
+               alignment: 'center',
+               dataField: 'preloadQtyType',
+               caption: lang.PRELOAD_DATA_CAPTURE_GRID
+            },
             {
                 "alignment": 'center',
                 "dataField": 'numberRowsPerPiece',
@@ -423,11 +419,11 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
                 "dataField": 'minimumNumberToolsRequired',
                 "caption":   lang.MINIMUM_NUM_OF_TOOL_REQUIRED
             },
-            //{
-            //    alignment: 'center',
-            //    dataField: 'showMeasurementLimits',
-            //    caption: lang.SHOW_MEASUREMENT_LIMITS
-            //},
+            {
+               alignment: 'center',
+               dataField: 'showMeasurementLimits',
+               caption: lang.SHOW_MEASUREMENT_LIMITS
+            },
             {
                 "alignment": 'center',
                 "dataField": 'requireRevision',

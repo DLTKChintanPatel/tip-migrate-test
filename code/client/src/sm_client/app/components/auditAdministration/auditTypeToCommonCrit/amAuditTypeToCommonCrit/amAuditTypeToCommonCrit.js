@@ -1,3 +1,4 @@
+// LINT_TAG FE0B9A5A3D801EB8622A70A8E93FA8D9DA81BFEE0B2C09B9E3B5E1F1AAECE845
 
 'use strict';
 import angular from 'angular';
@@ -10,7 +11,6 @@ import * as dx from 'DevExpress';
 import amAuditTypeToCommonCritComponent from './amAuditTypeToCommonCrit.component';
 import amAuditTypeToCommonCritService from './amAuditTypeToCommonCrit.svc';
 import 'angular-ui-sortable';
-import Grid from '../../../grid/grid';
 
 let amaudittypetocommoncrit = angular.module('amaudittypetocommoncrit', [
 	'ui.router','dx','ngSanitize','app.common','ui.sortable',
@@ -19,7 +19,7 @@ let amaudittypetocommoncrit = angular.module('amaudittypetocommoncrit', [
         $urlRouterProvider.otherwise('/');
 
         $stateProvider
-            .state('app.auditadministration.amaudittypetocommoncrit', {
+            .state('app.amaudittypetocommonrelation.amaudittypetocommoncrit', {
                 url: '/amaudittypetocommoncrit',
                 template: '<amaudittypetocommoncrit></amaudittypetocommoncrit>'
             });
