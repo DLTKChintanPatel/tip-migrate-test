@@ -1,4 +1,4 @@
-// LINT_TAG A68E7D37BCAD4CC5C5071D0C40D6C7D425078019C6C8FBB1585748DE115BF0B3
+// LINT_TAG 6D93B88C21452DA9CF9948377550F28FDED62B8B32E4C4C6C01390BA98534498
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 import './nonconformance/nonconformance';
@@ -79,13 +79,6 @@ import 'angularjs-dropdown-multiselect';
 import dmCategory from './codeMaintenance/dmCategory/dmCategory';
 //import keyWord from './codeMaintenance/keyWord/keyWord';
 // import keyWord from './codeMaintenance/keyWord/keyWord';
-//test import 6
-//test import 7
-//My inport 1
-//My inport 2
-//My inport 3
-//My inport 4
-//My inport 5
 
 export default angular.module( 'app.components', [
     'app.nonconformance',
@@ -152,11 +145,6 @@ export default angular.module( 'app.components', [
     'app.amcommoditytocommonrelation',
     'app.amprocesstocommonrelation',
     'app.ampartgrouptocommonrelation',
-    //My module 1,
-    //My module 2,
-    //My module 3,
-    //My module 4,
-    //My module 5,
     'app.keyword',
     //'app.assetstatus',
     'app.amcommoncriteria',
