@@ -1,3 +1,4 @@
+// LINT_TAG 2DB2E469FCAC44E5AAEE30B84EB84F831B592DD2F6CD080CB0C1B643BE04A9E3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -23,7 +24,7 @@ import org.springframework.transaction.annotation.Transactional;
  *
  * @author SriHarsha
  */
-@Repository(value = "GtCategoryDAO")
+@Repository(value = "GtRepairCdDAO")
 @Transactional
 public class GtRepairCdDAO {
     
