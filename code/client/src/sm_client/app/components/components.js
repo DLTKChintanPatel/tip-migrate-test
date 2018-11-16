@@ -79,6 +79,11 @@ import 'angularjs-dropdown-multiselect';
 import dmCategory from './codeMaintenance/dmCategory/dmCategory';
 //import keyWord from './codeMaintenance/keyWord/keyWord';
 // import keyWord from './codeMaintenance/keyWord/keyWord';
+//My inport 1
+//My inport 2
+//My inport 3
+//My inport 4
+//My inport 5
 
 export default angular.module( 'app.components', [
     'app.nonconformance',
@@ -145,7 +150,11 @@ export default angular.module( 'app.components', [
     'app.amcommoditytocommonrelation',
     'app.amprocesstocommonrelation',
     'app.ampartgrouptocommonrelation',
-
+    //My module 1,
+    //My module 2,
+    //My module 3,
+    //My module 4,
+    //My module 5,
     'app.keyword',
     //'app.assetstatus',
     'app.amcommoncriteria',
