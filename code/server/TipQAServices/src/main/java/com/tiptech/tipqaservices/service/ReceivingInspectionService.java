@@ -1,4 +1,4 @@
-// LINT_TAG 5B17D437A4F1E40DEFD824179C87BF785A86A66B3C51FEE1A10FD656614AC701
+// LINT_TAG 42D8FA29B5A64BD917A36734C77FBAE6525B249F0D1A9315A8E456666813D575
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -794,7 +794,7 @@ public class ReceivingInspectionService {
 
         List<RICriteriaRecordDTO> recList = new ArrayList<>();
         // convert to RICriteriaRecordDTO
-        if(req.isInitialize()) {
+        if(req.isInitialize() || req.isPreview()) {
             // TODO create RI_RESULT RECORDS PER RULE for initialisation
             List<InspectionPlanDTO> res = getCriteriaList(buList, riSetup, riRecord);
             if(res == null || res.isEmpty()) {
