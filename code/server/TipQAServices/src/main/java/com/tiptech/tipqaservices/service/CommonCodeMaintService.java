@@ -26,6 +26,7 @@ import com.tiptech.tipqadatamodel.dao.GPartGroupDAO;
 import com.tiptech.tipqadatamodel.dao.GLocationCodeDAO;
 import com.tiptech.tipqadatamodel.dao.GtCategoryDAO;
 import com.tiptech.tipqadatamodel.dao.GtCommCodeDAO;
+import com.tiptech.tipqadatamodel.dao.GtIntervalDAO;
 import com.tiptech.tipqadatamodel.dao.GtLocationDAO;
 import com.tiptech.tipqadatamodel.dao.GtRepairCdDAO;
 import com.tiptech.tipqadatamodel.dao.GtStatusDAO;
@@ -82,6 +83,7 @@ import com.tiptech.tipqadatamodel.domain.GWorkCenter;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderType;
 import com.tiptech.tipqadatamodel.domain.GtCategory;
 import com.tiptech.tipqadatamodel.domain.GtCommCode;
+import com.tiptech.tipqadatamodel.domain.GtInterval;
 import com.tiptech.tipqadatamodel.domain.GtLocation;
 import com.tiptech.tipqadatamodel.domain.GtRepairCd;
 import com.tiptech.tipqadatamodel.domain.GtStatus;
@@ -153,6 +155,7 @@ import com.tiptech.tipqadatamodel.dto.GetWarehouseListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetWarehouseListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GtCategoryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtCommCodeRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtIntervalRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtLocationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtRepairCdRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtStockRoomRequestDTO;
@@ -228,6 +231,8 @@ import com.tiptech.tipqaservices.dto.GtCategoryResponseDTO;
 import com.tiptech.tipqaservices.dto.GtCategoryResponseListDTO;
 import com.tiptech.tipqaservices.dto.GtCommCodeReponseDTO;
 import com.tiptech.tipqaservices.dto.GtCommCodeReponseListDTO;
+import com.tiptech.tipqaservices.dto.GtIntervalResponseDTO;
+import com.tiptech.tipqaservices.dto.GtIntervalResponseListDTO;
 import com.tiptech.tipqaservices.dto.GtLocationResponseDTO;
 import com.tiptech.tipqaservices.dto.GtLocationResponseListDTO;
 import com.tiptech.tipqaservices.dto.GtRepairCdResponseDTO;
@@ -377,8 +382,10 @@ public class CommonCodeMaintService {
     private GtRepairCdDAO gtRepairCdDAO; 
     
     @Autowired
-    private GtCommCodeDAO gtCommCodeDAO; 
+    private GtCommCodeDAO gtCommCodeDAO;   
 
+    @Autowired
+    private GtIntervalDAO gtIntervalDAO;
     
     public BinLocationListResponseDTO getBinLocationList(BinLocationListRequestDTO request) throws Exception {
         BinLocationListResponseDTO response = new BinLocationListResponseDTO();
@@ -1705,5 +1712,58 @@ public class CommonCodeMaintService {
         return response;
     }
     
+     public GtIntervalResponseListDTO getIntervalType(GtIntervalRequestDTO req) {
+         GtIntervalResponseListDTO response = new GtIntervalResponseListDTO();
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<GtInterval> interval = gtIntervalDAO.getIntervalType(businessUnits, req);
+        List<GtIntervalResponseDTO> intervalList = new ArrayList<GtIntervalResponseDTO>();
+        for (GtInterval iv : interval) {
+            GtIntervalResponseDTO gtIntervalResponseDTO = new GtIntervalResponseDTO();
+
+            gtIntervalResponseDTO.setIntervalType(iv.getIntervalType());
+            gtIntervalResponseDTO.setIntervalDesc(iv.getIntervalDesc());
+            gtIntervalResponseDTO.setAlwInterQtyCheckInUpdate(iv.getAlwInterQtyCheckInUpdate());
+            gtIntervalResponseDTO.setAlwInterQtyPmUpdate(iv.getAlwInterQtyPmUpdate());
+          intervalList.add(gtIntervalResponseDTO);
+        }
+        response.setGtIntervalList(intervalList);
+        return response;
+    }
+
+    public GtIntervalResponseDTO saveOrUpdateIntervalType(GtIntervalRequestDTO  req) throws Exception {
+        GtIntervalResponseDTO response = new GtIntervalResponseDTO ();
+        GtInterval gtInterval = null;
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        gtInterval = gtIntervalDAO.getIntervalType(req.getIntervalType(), businessUnits);
+        if (gtInterval != null && req.isIsNew()) {
+            response.setMessage("DUPLICATE_REPAIR_CODE");
+        } else {
+            if (req.isIsNew()) {
+                gtInterval = new GtInterval(0, req.getIntervalType(), req.getIntervalDesc(),
+                        req.getAlwInterQtyCheckInUpdate(), req.getAlwInterQtyPmUpdate());
+                gtIntervalDAO.saveOrUpdateIntervalType(gtInterval, req.isIsNew());
+            } else {
+                gtInterval.setIntervalDesc(req.getIntervalDesc());
+                gtInterval.setAlwInterQtyCheckInUpdate(req.getAlwInterQtyCheckInUpdate());
+                gtInterval.setAlwInterQtyPmUpdate(req.getAlwInterQtyPmUpdate());
+                gtIntervalDAO.saveOrUpdateIntervalType(gtInterval, req.isIsNew());
+            }
+            response.setIntervalType(gtInterval.getIntervalType());
+            response.setIntervalDesc(gtInterval.getIntervalDesc());
+            response.setAlwInterQtyCheckInUpdate(gtInterval.getAlwInterQtyCheckInUpdate());
+            response.setAlwInterQtyPmUpdate(gtInterval.getAlwInterQtyPmUpdate());
+        }
+        return response;
+    }
+
+    public GtIntervalResponseDTO deleteIntervalType(GtIntervalRequestDTO req) {
+        GtIntervalResponseDTO response = new GtIntervalResponseDTO();
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        GtInterval gtInterval = gtIntervalDAO.getIntervalType(req.getIntervalType(), businessUnits);
+        if (gtInterval != null) {
+            gtIntervalDAO.deleteIntervalType(gtInterval);
+        }
+        return response;
+    }
      
 }

@@ -23,7 +23,7 @@ import org.springframework.transaction.annotation.Transactional;
  *
  * @author SriHarsha
  */
-@Repository(value = "GtCategoryDAO")
+@Repository(value = "GtRepairCdDAO")
 @Transactional
 public class GtRepairCdDAO {
     

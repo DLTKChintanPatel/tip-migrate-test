@@ -71,6 +71,7 @@ import com.tiptech.tipqadatamodel.dto.GetWarehouseListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetWarehouseListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GtCategoryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtCommCodeRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtIntervalRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtLocationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtRepairCdRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtStockRoomRequestDTO;
@@ -143,6 +144,8 @@ import com.tiptech.tipqaservices.dto.GtCategoryResponseDTO;
 import com.tiptech.tipqaservices.dto.GtCategoryResponseListDTO;
 import com.tiptech.tipqaservices.dto.GtCommCodeReponseDTO;
 import com.tiptech.tipqaservices.dto.GtCommCodeReponseListDTO;
+import com.tiptech.tipqaservices.dto.GtIntervalResponseDTO;
+import com.tiptech.tipqaservices.dto.GtIntervalResponseListDTO;
 import com.tiptech.tipqaservices.dto.GtLocationResponseDTO;
 import com.tiptech.tipqaservices.dto.GtLocationResponseListDTO;
 import com.tiptech.tipqaservices.dto.GtRepairCdResponseDTO;
@@ -1576,5 +1579,47 @@ public class CommonCodeMaintController {
         return response;
     }
     
-   
+   @RequestMapping(value = "/cm/getIntervalType", method = RequestMethod.PUT)
+    public GtIntervalResponseListDTO getIntervalType(@RequestBody GtIntervalRequestDTO req) {
+         GtIntervalResponseListDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = commonCodeMaintService.getIntervalType(req);
+            }
+        } catch (Exception e) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new GtIntervalResponseListDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    @RequestMapping(value = "/cm/saveOrUpdateIntervalType", method = RequestMethod.PUT)
+    public GtIntervalResponseDTO  saveOrUpdateIntervalType(@RequestBody GtIntervalRequestDTO request) {
+        GtIntervalResponseDTO response = null;
+        try {
+            response = commonCodeMaintService.saveOrUpdateIntervalType(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new GtIntervalResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/cm/deleteIntervalType", method = RequestMethod.PUT)
+    public  GtIntervalResponseDTO deleteIntervalType(@RequestBody GtIntervalRequestDTO request) {
+         GtIntervalResponseDTO response = null;
+        try {
+            response = commonCodeMaintService.deleteIntervalType(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new  GtIntervalResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
 }

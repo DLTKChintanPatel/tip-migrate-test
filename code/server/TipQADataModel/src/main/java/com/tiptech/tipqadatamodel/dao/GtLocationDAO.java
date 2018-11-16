@@ -24,7 +24,7 @@ import org.springframework.transaction.annotation.Transactional;
  *
  * @author SriHarsha
  */
-@Repository(value = "GtCategoryDAO")
+@Repository(value = "GtLocationDAO")
 @Transactional
 public class GtLocationDAO extends BaseDAO{
     
