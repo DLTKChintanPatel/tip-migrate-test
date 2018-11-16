@@ -1,6 +1,6 @@
 <div id="reporting" class="white-bk">
     <div class="row">
-        <div class="col-sm-7 col-md-7">
+        <div class="col-sm-7 col-md-8">
             <div>
                 <fieldset class="scheduler-border">
                     <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].GENERAL}}">{{vm.vari[0].GENERAL}}</legend>
@@ -17,7 +17,15 @@
                             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DATABASE_UPDATE_REVISION}}">{{vm.vari[0].DATABASE_UPDATE_REVISION}}</label>
                         </div>
                         <div class="col-sm-5 col-md-5" style="padding-left: 0;">
-                            <input type="text" class="form-control" ng-disabled="true" ng-change="vm.domain.recordIsEdited()" ng-model="vm.domain.currentSelectedRecord.dbUpdateRev">
+                            <input type="text" class="form-control" ng-change="vm.domain.recordIsEdited()" ng-attr-title="{{vm.domain.currentSelectedRecord.dbUpdateRev}}" ng-model="vm.domain.currentSelectedRecord.dbUpdateRev" readonly>
+                        </div>
+                    </div>
+                    <div class="row margin-btn-rows">
+                        <div class="col-sm-7 col-md-7 text-right">
+                            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DATABASE_VERSION}}">{{vm.vari[0].DATABASE_VERSION}}</label>
+                        </div>
+                        <div class="col-sm-5 col-md-5" style="padding-left: 0;">
+                            <input type="text" class="form-control" ng-change="vm.domain.recordIsEdited()" ng-attr-title="{{vm.domain.currentSelectedRecord.dbVersionInfo}}"  ng-model="vm.domain.currentSelectedRecord.dbVersionInfo" readonly>
                         </div>
                     </div>
                     <div class="row margin-btn-rows">

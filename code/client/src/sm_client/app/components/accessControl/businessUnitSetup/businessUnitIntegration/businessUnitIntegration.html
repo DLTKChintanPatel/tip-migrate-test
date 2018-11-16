@@ -13,7 +13,7 @@
                                 <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()" ng-model="vm.domain.currentBuRecord.activateProjAccs" ng-true-value="'T'" ng-false-value="'F'" >                                
                             </div>
                         </div>
-                        <div class="row margin-btn-rows">
+                        <div class="row margin-btn-rows" ng-if="vm.domain.currentBuRecord.activateProjAccs == 'T'">
                             <div class="col-md-7 col-sm-7 col-xs-8">
                                 <label style="float:right">{{vm.vari[0].LEFT_MOST_SIGNIFICANT_NUMBER}}</label>
                             </div>
