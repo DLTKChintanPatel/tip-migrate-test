@@ -1,4 +1,4 @@
-// LINT_TAG B86C9AFBF7A3BE68482741CBB8779352C14BEEAB0C17084ACAACF73E8910BE27
+// LINT_TAG F951B2F16031901BFA1D288D2614D6508777E43DBEE2B73C142A174A07FD7036
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -9,6 +9,7 @@ import Enums from '../../common/enums';
 var parentScope = {};
 var fromModuleScreen = "";
 var viewApprovalGroupOnly = false;
+var viewLoginIdOnly = false;
 
 class ReassigneeFindFormController{
 	constructor($stateParams, $state, $q, $scope, $compile, dataService){
@@ -91,11 +92,17 @@ class ReassigneeFindFormController{
             }
             else{
                 this.assigneeListGridData = data.data.assigneeRecordList;
-                if( viewApprovalGroupOnly || this.searchBy === 'apprGroup') {
+                if(fromModuleScreen == "LOGIN_ID"){
+                    this.assigneeListGridData = this.assigneeListGridData.filter(function (row) {
+                        return row.loginId? true : false;
+                    });
+                }
+                else if( viewApprovalGroupOnly || this.searchBy === 'apprGroup') {
                     this.assigneeListGridData = this.assigneeListGridData.filter(function (row) {
                         return row.apprGrp? true : false;
                     });
                 }
+                
             }
         })
     }
@@ -355,7 +362,7 @@ class ReassigneeFindFormController{
                 else if(fromModuleScreen == "NC_APPROVALS"){
                     parentScope.createNCApprovalGroup(this.newWhoResp);
                 }
-            } else if(fromModuleScreen == "NC_TYPE_APPR") {
+            } else if(fromModuleScreen == "NC_TYPE_APPR" || fromModuleScreen == "LOGIN_ID" ) {
                 angular.element('#findAssigneeModel').modal('hide');
                 parentScope.approvalGroupClickOk(this.newWhoResp);
             } 

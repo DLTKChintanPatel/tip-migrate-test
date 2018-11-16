@@ -1,4 +1,4 @@
-// LINT_TAG 20796C1DCF57B039C4DAF2696BC77E41BBC708EE91844F6A42CD8062A2103B60
+// LINT_TAG 294A4096F447ACAF123734734B57B1EDF6DE3BD88B359945B7E718D86E824219
 'use strict';
 import $log from 'hlog';
 import BusinessUnitSetupController from '../businessUnitSetup.controller';
@@ -61,6 +61,7 @@ class BusinessUnitListController extends BusinessUnitSetupController {
         let gridConfig = new TreeListController().getGridDefaultConfig();
         gridConfig['columns'] = this.businessUnitListService.getBusinessUnitListColumns(this.vari[0]);
         gridConfig['height'] = 550
+        gridConfig['allowColumnReordering'] = true
         gridConfig['bindingOptions'] =  {
             dataSource: 'vm.results',
         }

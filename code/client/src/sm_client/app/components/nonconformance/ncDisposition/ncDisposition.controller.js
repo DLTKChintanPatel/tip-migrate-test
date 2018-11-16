@@ -1,4 +1,4 @@
-// LINT_TAG 198DE192F37F96E59B80BA362BF3F94F1012B42C29BE0C59AD21025676EB65D9
+// LINT_TAG 4CE288D8AE7E916E0ABEFFF91C556F6C3B3A656CB10588DAA994ACAA26EB050D
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -805,6 +805,9 @@ class ncDispositionController extends NonconformanceController {
             validate = (this.ncPwAdmin.allowEditInvestigation == "1" || this.ncPwAdmin.allowEditInvestigation == "2") ? "O" : "D";
             this.setElementState("ncInvestigation", readOnly, validate, (this.ncType.mustEnterInvestigation == "P") ? "T" : "F", this.ncType.editInvestOnDispTab);
             this.investigationAttachSettings.isViewOnly = readOnly === 'T' || this.getIsStatusViewOnly();
+            if(this.ncLineItem.detailTaskPlanReq == 'F'){
+                this.setElementState("detailTaskPlanReq", "F", "D", "F", "F");
+            }
         } else {
             setTimeout(() => this.enableDisableFields(), 0);
         }
@@ -1515,8 +1518,8 @@ class ncDispositionController extends NonconformanceController {
                 "causeCode": causeCode,
                 "childDocNcsn": 0,
                 "costOfQuality": 0,
-                "detailTaskPlanReq": this.ncType.activateDis == 'T' ? this.ncType.activateTaskPlanningDis : 'F',
-                //this.ncType.activateDispositionManager == 'T' ? "F" : this.ncType.activateTaskPlanningDis,
+                "detailTaskPlanReq": this.ncType.activateDispositionManager == 'T' ? "F" : this.ncType.activateTaskPlanningDis,
+                //this.ncType.activateDis == 'T' ? this.ncType.activateTaskPlanningDis : 'F',
                 "disposition": this.getNcLineForInsertingLine(this.selectedLetter).disposition,
                 "dispMtsn": 0,
                 "dispPn": this.getNcLineForInsertingLine(this.selectedLetter).dispPn,
