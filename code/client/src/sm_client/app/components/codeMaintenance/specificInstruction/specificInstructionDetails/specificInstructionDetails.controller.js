@@ -1,4 +1,4 @@
-// LINT_TAG 4A0BD101AC51694E23B79E10B53AF179E99A904F1F378DE68F4BB7FFE95AD514
+// LINT_TAG 3C43BBA15F6706A68C42D1E5094643B115C44B9E448B0AB979BFB264623790E0
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -16,6 +16,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
         this.initAttachmentBars();
         this.initializeVariables();
         this.getSnSetUp ();
+        this.getEditorConfig();
         let self = this;
 
         $scope.$on( 'tip:logout', () => {
@@ -56,6 +57,28 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
         $scope.$on( 'AUDIT_TRAIL', function ( event, args ) {
             self.openAuditTrailModal();
         } );
+
+    }
+
+    getEditorConfig() {
+        // this.updateSpecificInstructionText = (e) => {
+        //     if(this.memoTextLoading) {
+        //         this.memoTextLoading = false;
+        //     } else {
+        //         this.domain.dataModified();
+        //         this.isSpecificInstructionCommentUpdated = true;
+        //     }
+        // }
+
+        this.editorConfig = this.getDefaultHtmlEditorConfig();
+        this.editorConfig.height = 350;
+        // editorConfig.readOnly = 'vm.screenIsViewOnly';
+        // this.editorConfig.value = this.specificInstructionRecord.specificInstruction;
+        this.editorConfig.bindingOptions = {
+            value: 'vm.specificInstructionRecord.specificInstruction'
+        }
+        this.editorConfig.onValueChanged = this.updateSpecificInstructionText;
+        this.editorConfig;
     }
 
     reactivateSpecificInstruction () {
@@ -360,10 +383,12 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
                         self.isSpecificInstructionCommentUpdated = false;
                         //$( "#specificInstructionsText" ).html( data.memoHtml );
                         self.specificInstructionRecord.specificInstruction = data.memoHtml;
+                        self.memoTextLoading = true;
                     } );
             } else {
                 //$( "#specificInstructionsText" ).html("");
                 self.specificInstructionRecord.specificInstruction = '';
+                self.memoTextLoading = true;
             }
         }
     }
