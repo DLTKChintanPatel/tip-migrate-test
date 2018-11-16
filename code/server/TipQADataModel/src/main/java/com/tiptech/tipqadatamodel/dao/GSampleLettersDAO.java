@@ -21,7 +21,7 @@ import org.springframework.transaction.annotation.Transactional;
  *
  * @author Paul
  */
-@Repository(value = "GAqlSampleDAO")
+@Repository(value = "GSampleLettersDAO")
 @Transactional
 public class GSampleLettersDAO {
 
