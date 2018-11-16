@@ -1,4 +1,4 @@
-// LINT_TAG CB9F72B228FC7A034936858A1D97AE4E59ADD847B0DED35FC335B908B6089EEC
+// LINT_TAG 4CE288D8AE7E916E0ABEFFF91C556F6C3B3A656CB10588DAA994ACAA26EB050D
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -1518,8 +1518,8 @@ class ncDispositionController extends NonconformanceController {
                 "causeCode": causeCode,
                 "childDocNcsn": 0,
                 "costOfQuality": 0,
-                "detailTaskPlanReq": this.ncType.activateDis == 'T' ? this.ncType.activateTaskPlanningDis : 'F',
-                //this.ncType.activateDispositionManager == 'T' ? "F" : this.ncType.activateTaskPlanningDis,
+                "detailTaskPlanReq": this.ncType.activateDispositionManager == 'T' ? "F" : this.ncType.activateTaskPlanningDis,
+                //this.ncType.activateDis == 'T' ? this.ncType.activateTaskPlanningDis : 'F',
                 "disposition": this.getNcLineForInsertingLine(this.selectedLetter).disposition,
                 "dispMtsn": 0,
                 "dispPn": this.getNcLineForInsertingLine(this.selectedLetter).dispPn,
