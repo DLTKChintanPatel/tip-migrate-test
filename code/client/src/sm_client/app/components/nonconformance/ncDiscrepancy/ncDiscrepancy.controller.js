@@ -1,4 +1,4 @@
-// LINT_TAG 71D53DBBBE8FBEE273593C52602F96BEB4673D4F7B6A9CC3DD196567E4770390
+// LINT_TAG 81BBE7B2C155C084BBD49F9D67B50F61CB79F93923CBAED77DDC89A71FF1363A
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -905,9 +905,7 @@ class ncDiscrepancyController extends NonconformanceController {
                 if(this.ncType.activateTaskPlanningDis == 'F'){
                     this.setElementState("detailTaskPlanReq", "F", "D", "F", "F");
                 }
-                // else{
-                //     this.setElementState("detailTaskPlanReq", "F", "O", "F", "F");
-                // }
+                
                 switch (this.ncRecord.ncStatus) {
                     case "NEW":
                         this.setElementState("causeCode", "F", "O", this.ncType.fillCcNew, this.ncType.editCauseOnCreateTab);
