@@ -70,6 +70,7 @@ import com.tiptech.tipqadatamodel.dto.GetWarehouseItemRelationListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GetWarehouseListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetWarehouseListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GtCategoryRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtCommCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtLocationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtRepairCdRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtStockRoomRequestDTO;
@@ -140,6 +141,8 @@ import com.tiptech.tipqaservices.dto.FactoryCodeListResponseDTO;
 import com.tiptech.tipqaservices.dto.GetPersonnelTitleDTO;
 import com.tiptech.tipqaservices.dto.GtCategoryResponseDTO;
 import com.tiptech.tipqaservices.dto.GtCategoryResponseListDTO;
+import com.tiptech.tipqaservices.dto.GtCommCodeReponseDTO;
+import com.tiptech.tipqaservices.dto.GtCommCodeReponseListDTO;
 import com.tiptech.tipqaservices.dto.GtLocationResponseDTO;
 import com.tiptech.tipqaservices.dto.GtLocationResponseListDTO;
 import com.tiptech.tipqaservices.dto.GtRepairCdResponseDTO;
@@ -1530,5 +1533,48 @@ public class CommonCodeMaintController {
         return response;
     }
     
+    @RequestMapping(value = "/cm/getProcedureCode", method = RequestMethod.PUT)
+    public GtCommCodeReponseListDTO getProcedureCode(@RequestBody GtCommCodeRequestDTO req) {
+         GtCommCodeReponseListDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = commonCodeMaintService.getProcedureCode(req);
+            }
+        } catch (Exception e) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new GtCommCodeReponseListDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    @RequestMapping(value = "/cm/saveOrUpdateProcedureCode", method = RequestMethod.PUT)
+    public GtCommCodeReponseDTO  saveOrUpdateProcedureCode(@RequestBody GtCommCodeRequestDTO request) {
+        GtCommCodeReponseDTO response = null;
+        try {
+            response = commonCodeMaintService.saveOrUpdateProcedureCode(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new GtCommCodeReponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
     
+    @RequestMapping(value = "/cm/deleteProcedureCode", method = RequestMethod.PUT)
+    public  GtCommCodeReponseDTO deleteProcedureCode(@RequestBody GtCommCodeRequestDTO request) {
+         GtCommCodeReponseDTO response = null;
+        try {
+            response = commonCodeMaintService.deleteProcedureCode(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new  GtCommCodeReponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+   
 }

@@ -25,6 +25,7 @@ import com.tiptech.tipqadatamodel.dao.GInspSkillLevelDAO;
 import com.tiptech.tipqadatamodel.dao.GPartGroupDAO;
 import com.tiptech.tipqadatamodel.dao.GLocationCodeDAO;
 import com.tiptech.tipqadatamodel.dao.GtCategoryDAO;
+import com.tiptech.tipqadatamodel.dao.GtCommCodeDAO;
 import com.tiptech.tipqadatamodel.dao.GtLocationDAO;
 import com.tiptech.tipqadatamodel.dao.GtRepairCdDAO;
 import com.tiptech.tipqadatamodel.dao.GtStatusDAO;
@@ -151,6 +152,7 @@ import com.tiptech.tipqadatamodel.dto.GetWarehouseItemRelationListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GetWarehouseListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetWarehouseListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GtCategoryRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtCommCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtLocationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtRepairCdRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtStockRoomRequestDTO;
@@ -224,6 +226,8 @@ import com.tiptech.tipqaservices.dto.DesignAuthorityUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.GetPersonnelTitleDTO;
 import com.tiptech.tipqaservices.dto.GtCategoryResponseDTO;
 import com.tiptech.tipqaservices.dto.GtCategoryResponseListDTO;
+import com.tiptech.tipqaservices.dto.GtCommCodeReponseDTO;
+import com.tiptech.tipqaservices.dto.GtCommCodeReponseListDTO;
 import com.tiptech.tipqaservices.dto.GtLocationResponseDTO;
 import com.tiptech.tipqaservices.dto.GtLocationResponseListDTO;
 import com.tiptech.tipqaservices.dto.GtRepairCdResponseDTO;
@@ -371,6 +375,10 @@ public class CommonCodeMaintService {
     
     @Autowired
     private GtRepairCdDAO gtRepairCdDAO; 
+    
+    @Autowired
+    private GtCommCodeDAO gtCommCodeDAO; 
+
     
     public BinLocationListResponseDTO getBinLocationList(BinLocationListRequestDTO request) throws Exception {
         BinLocationListResponseDTO response = new BinLocationListResponseDTO();
@@ -1646,5 +1654,56 @@ public class CommonCodeMaintService {
         }
         return response;
     }
+    
+     public GtCommCodeReponseListDTO getProcedureCode(GtCommCodeRequestDTO req) {
+         GtCommCodeReponseListDTO response = new GtCommCodeReponseListDTO();
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<GtCommCode> commcode = gtCommCodeDAO.getProcedureCode(businessUnits, req);
+        List<GtCommCodeReponseDTO> commcodeList = new ArrayList<GtCommCodeReponseDTO>();
+        for (GtCommCode cc : commcode) {
+            GtCommCodeReponseDTO gtCommCodeReponseDTO = new GtCommCodeReponseDTO();
+
+            gtCommCodeReponseDTO.setCommRefNum(cc.getCommRefNum());
+            gtCommCodeReponseDTO.setCommDesc(cc.getCommDesc());
+            gtCommCodeReponseDTO.setAppliesToCalibration(cc.getAppliesToCalibration());
+            gtCommCodeReponseDTO.setAppliesToPm(cc.getAppliesToPm());
+          commcodeList.add(gtCommCodeReponseDTO);
+        }
+        response.setGtCommCodeList(commcodeList);
+        return response;
+    }
+
+    public GtCommCodeReponseDTO saveOrUpdateProcedureCode(GtCommCodeRequestDTO  req) throws Exception {
+        GtCommCodeReponseDTO response = new GtCommCodeReponseDTO ();
+        GtCommCode gtCommCode = null;
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        gtCommCode = gtCommCodeDAO.getProcedureCode(req.getCommRefNum(), businessUnits);
+        if (gtCommCode != null && req.isIsNew()) {
+            response.setMessage("DUPLICATE_REPAIR_CODE");
+        } else {
+            if (req.isIsNew()) {
+                gtCommCode = new GtCommCode(0, req.getCommRefNum(), req.getCommDesc(),
+                        req.getBusinessUnit(), req.getRStatus(), req.getAppliesToCalibration(),req.getAppliesToPm());
+                gtCommCodeDAO.saveOrUpdateProcedureCode(gtCommCode, req.isIsNew());
+            } else {
+                gtCommCode.setCommDesc(req.getCommDesc());
+                gtCommCodeDAO.saveOrUpdateProcedureCode(gtCommCode, req.isIsNew());
+            }
+            response.setCommRefNum(gtCommCode.getCommRefNum());
+            response.setCommDesc(gtCommCode.getCommDesc());
+        }
+        return response;
+    }
+
+    public GtCommCodeReponseDTO deleteProcedureCode(GtCommCodeRequestDTO req) {
+        GtCommCodeReponseDTO response = new GtCommCodeReponseDTO();
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        GtCommCode gtCommCode = gtCommCodeDAO.getProcedureCode(req.getCommRefNum(), businessUnits);
+        if (gtCommCode != null) {
+            gtCommCodeDAO.deleteProcedureCode(gtCommCode);
+        }
+        return response;
+    }
+    
      
 }
