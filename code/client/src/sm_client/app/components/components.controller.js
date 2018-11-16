@@ -1,4 +1,4 @@
-// LINT_TAG E7D8733C2988D2553A55712C1F57592CACB85ADAC5126283C50F5AF495B985C7
+// LINT_TAG 292E503497E0172B812F62AB6BA01182FF9A1CA727458E164CEC33C4247C2EC4
 /**
  * Base controller class
  */
@@ -1225,6 +1225,36 @@ class ComponentController {
             warning = message;
         }
         return warning;
+    }
+
+    getDefaultHtmlEditorConfig() {
+        let editorConfig = {
+            height: 500,
+            valueType: 'html',
+            toolbar: {
+                items: [
+                    "undo", "redo", "separator",
+                    {
+                        formatName: "size",
+                        formatValues: ["8pt", "10pt", "12pt", "14pt", "18pt", "24pt", "36pt"] },
+                    {
+                        formatName: "font",
+                        formatValues: ["Arial", "Courier New", "Georgia", "Impact", "Lucida Console", "Tahoma", "Times New Roman", "Verdana"]
+                    },
+                    "separator", "bold", "italic", "strike", "underline", "separator",
+                    "alignLeft", "alignCenter", "alignRight", "alignJustify", "separator",
+                    {
+                        formatName: "header",
+                        formatValues: [1, 2, 3, 4, 5, false]
+                    }, "separator",
+                    "orderedList", "bulletList", "separator",
+                    "color", "background", "separator",
+                    "link", "image", "separator",
+                    "clear", "codeBlock", "blockquote"
+                ]
+            }
+        }
+        return editorConfig;
     }
 
     getSplitterSettings(splitterGenericName) {
