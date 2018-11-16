@@ -1,4 +1,4 @@
-// LINT_TAG B77E291E3290C725E130E959B9D5884C8429DA3317F3CE2330BB39F974C1A19B
+// LINT_TAG B8E0A85DDA6B7472E68F2CEAFA032D076C92C3744A40F9C32E9485C6515DE840
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -714,8 +714,8 @@ class caDiscrepancyController extends CorrectiveActionController {
         this.setElementState( "descriptionText", "F", "O", caType.mustEnterDiscrepancyDesc == "P" ? "T" : "F" );
         this.setElementState( "d2ProblemDefined", "F", this.caType.typeStyle == "T" ? "O" : "D", "F" );
         this.setElementState( "dateContainmentDue", "T", "O", "F" );
-        this.setElementState( "caCategory", "F", caType.categoryValidate, caType.fillCatNew );
-        this.setElementState( "processCode", "F", caType.processValidate, caType.fillPcNew );
+        this.setElementState( "caCategory", caType.lockCategoryFld, caType.categoryValidate, caType.fillCatNew );
+        this.setElementState( "processCode", caType.lockProcessFld, caType.processValidate, caType.fillPcNew );
         this.setElementState( "defectLocation", caType.lockDefLocFld, caType.defLocValidate, "F" );
         if ( caType.containment === 'T' ) {
             this.setElementState( "containmentText", "F", "O", caType.mustEnterContainmentText );
@@ -780,7 +780,7 @@ class caDiscrepancyController extends CorrectiveActionController {
                         } else {
                             this.warningMessage = this.vari[0][message];
                         }
-                        angular.element( '#warningMess' ).modal( 'show' );
+                        angular.element( '#warningMessCaDis' ).modal( 'show' );
                     } else {
                         this.caDiscrepancyData.calineD = data.caLineDList;
                         this.caLineItem = this.getCALine( this.getLetterFromNumber( this.scope.currentNumber ) );
@@ -843,7 +843,7 @@ class caDiscrepancyController extends CorrectiveActionController {
         $log.info( 'clickAdd' );
         if ( this.scope.letterHighest === 'ZZ' ) {
             this.warningMessage = 'You have already created the maximum number of CA Lines. Please delete one and try again.';
-            angular.element( '#warningMess' ).modal( 'show' );
+            angular.element( '#warningMessCaDis' ).modal( 'show' );
             return;
         }
         this.saveData().then( () => {
@@ -1307,7 +1307,7 @@ class caDiscrepancyController extends CorrectiveActionController {
             }
         }
         if ( this.warningMessage ) {
-            angular.element( '#warningMess' ).modal( 'show' );
+            angular.element( '#warningMessCaDis' ).modal( 'show' );
             return false;
         }
         return true;
@@ -1331,7 +1331,7 @@ class caDiscrepancyController extends CorrectiveActionController {
                     //this.warningMessage = this.vari[0][message];
                     this.warningMessage = ( ( this.vari[0][message] ) ? this.vari[0][message] : message );
                 }
-                angular.element( '#warningMess' ).modal( 'show' );
+                angular.element( '#warningMessCaDis' ).modal( 'show' );
             } else {
                 this.caData.caResults = data.caRecord;
                 this.caData.calineCaCo = data.calineCaCo;
@@ -1342,67 +1342,70 @@ class caDiscrepancyController extends CorrectiveActionController {
     }
 
     /** Load Ui layout from database. If there is not configuration exist in database it will load default config. */
-    loadUILayout () {
-        let caType = this.caRecord ? this.caRecord.caType : ( this.domain.getCaType() ? this.domain.getCaType().type : null );
-        let caTypeRev = this.caRecord ? this.caRecord.typeRev : ( this.domain.getCaType() ? this.domain.getCaType().typeRev : null );
-        let params = {
-            "loginId":      this.userData.loginId,
-            "screenName":   this.name,
-            "typeCode":     caType,
-            "typeRev":      caTypeRev,
-            "businessUnit": this.userData.businessUnit
-        };
-        super.loadUILayout( params ).then( result =>{
-            if ( result && angular.isString( result.layoutObject ) ) {
-                this.defaultUiFields();
-                let uiLayoutObj = angular.fromJson( result.layoutObject );
-                if ( uiLayoutObj ) {
-                    $log.info( "Loading custom layout from server" );
-                    let allSavedElements = super.createAndLoadLookUpMap( [ uiLayoutObj.generalView, uiLayoutObj.responseActionView, uiLayoutObj.containmentActionView, uiLayoutObj.riskAssessmentView, uiLayoutObj.adminDrawerView ] );
-                    let allDefaultElements = super.createAndLoadLookUpMap( [ this.generalView, this.responseActionView, this.containmentActionView, this.riskAssessmentView, this.adminDrawerView ] );
-                    if ( uiLayoutObj.generalView ) {
-                        this.generalView = this.mergeUiLayout( uiLayoutObj.generalView, this.generalView, allSavedElements, allDefaultElements );
+    loadUILayout() {
+        this.defaultUiFields();
+        let loadCustomElementPromise = this.loadCustomElements();
+        Promise.all([loadCustomElementPromise]).then(() => {
+            let caType = this.caRecord ? this.caRecord.caType : (this.domain.getCaType() ? this.domain.getCaType().type : null);
+            let caTypeRev = this.caRecord ? this.caRecord.typeRev : (this.domain.getCaType() ? this.domain.getCaType().typeRev : null);
+            let params = {
+                "loginId": this.userData.loginId,
+                "screenName": this.name,
+                "typeCode": caType,
+                "typeRev": caTypeRev,
+                "businessUnit": this.userData.businessUnit
+            };
+            super.loadUILayout(params).then(result => {
+                if (result && angular.isString(result.layoutObject)) {
+                    let uiLayoutObj = angular.fromJson(result.layoutObject);
+                    if (uiLayoutObj) {
+                        $log.info("Loading custom layout from server");
+                        let allSavedElements = super.createAndLoadLookUpMap([uiLayoutObj.generalView, uiLayoutObj.responseActionView, uiLayoutObj.containmentActionView, uiLayoutObj.riskAssessmentView, uiLayoutObj.adminDrawerView]);
+                        let allDefaultElements = super.createAndLoadLookUpMap([this.generalView, this.responseActionView, this.containmentActionView, this.riskAssessmentView, this.adminDrawerView]);
+                        if (uiLayoutObj.generalView) {
+                            this.generalView = this.mergeUiLayout(uiLayoutObj.generalView, this.generalView, allSavedElements, allDefaultElements);
+                        }
+                        if (uiLayoutObj.responseActionView) {
+                            this.responseActionView = this.mergeUiLayout(uiLayoutObj.responseActionView, this.responseActionView, allSavedElements, allDefaultElements);
+                        }
+                        if (uiLayoutObj.containmentActionView) {
+                            this.containmentActionView = this.mergeUiLayout(uiLayoutObj.containmentActionView, this.containmentActionView, allSavedElements, allDefaultElements);
+                        }
+                        if (uiLayoutObj.riskAssessmentView) {
+                            this.riskAssessmentView = this.mergeUiLayout(uiLayoutObj.riskAssessmentView, this.riskAssessmentView, allSavedElements, allDefaultElements);
+                        }
+                        if (uiLayoutObj.adminDrawerView) {
+                            this.adminDrawerView = this.mergeUiLayout(uiLayoutObj.adminDrawerView, this.adminDrawerView, allSavedElements, allDefaultElements);
+                        }
                     }
-                    if ( uiLayoutObj.responseActionView ) {
-                        this.responseActionView = this.mergeUiLayout( uiLayoutObj.responseActionView, this.responseActionView, allSavedElements, allDefaultElements );
-                    }
-                    if ( uiLayoutObj.containmentActionView ) {
-                        this.containmentActionView = this.mergeUiLayout( uiLayoutObj.containmentActionView, this.containmentActionView, allSavedElements, allDefaultElements );
-                    }
-                    if ( uiLayoutObj.riskAssessmentView ) {
-                        this.riskAssessmentView = this.mergeUiLayout( uiLayoutObj.riskAssessmentView, this.riskAssessmentView, allSavedElements, allDefaultElements );
-                    }
-                    if ( uiLayoutObj.adminDrawerView ) {
-                        this.adminDrawerView = this.mergeUiLayout( uiLayoutObj.adminDrawerView, this.adminDrawerView, allSavedElements, allDefaultElements );
+                } else {
+                    this.defaultUiFields();
+                    $log.info("using default UI Layout for screen:" + params.screenName + " type:" + caType);
+                    if (result && result.message) {
+                        $log.warn("Error from server on uiLoad: ", result.message);
                     }
                 }
-            } else {
-                this.defaultUiFields();
-                $log.info( "using default UI Layout for screen:" + params.screenName + " type:" + caType );
-                if ( result && result.message ) {
-                    $log.warn( "Error from server on uiLoad: ", result.message );
-                }
-            }
 
-            this.applyMenuItemAccess();
-            this.assingViewDataSources( this.generalView, this.responseActionView, this.containmentActionView, this.riskAssessmentView, this.adminDrawerView );
-            let combinedArrayOfAllSection = [ this.generalView, this.responseActionView, this.containmentActionView, this.riskAssessmentView, this.adminDrawerView ];
-            this.lookUpUIElementById = super.createAndLoadLookUpMap( combinedArrayOfAllSection );
-            if ( this.isFromCaUIConfig ) {
-                // this.setScreenViewOnly();
-                this.setIsStatusViewOnly( true );
-                this.uiConfigSetup(); //Only for CaType maintenance
-            } else if ( this.caRecord ) {
-                // rjw: following NC pattern as we will be layering in other things like edit without reversing soon
-                let userCanEdit = ( this.domain.userHasEditAccess && this.caRecord && this.caRecord.caStatus && ( this.domain.getIsCaCreating() || !this.caData.recordAlreadyLocked ) );
-                this.canEditThisStatus = ( userCanEdit && ( this.caRecord.caStatus == "NEW" || this.caRecord.caStatus == "NA" ) );
-                if ( !userCanEdit || ( this.userData.restrictSupplier && !this.isSameLoginIdOrValidApprGrpMember( this.userData.loginId, this.caRecord.caWhoResp, this.enums.MODULE_NAME.CA ) ) ) {
-                    this.setScreenViewOnly();
+                this.applyMenuItemAccess();
+                this.assingViewDataSources(this.generalView, this.responseActionView, this.containmentActionView, this.riskAssessmentView, this.adminDrawerView);
+                let combinedArrayOfAllSection = [this.generalView, this.responseActionView, this.containmentActionView, this.riskAssessmentView, this.adminDrawerView];
+                this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
+                if (this.isFromCaUIConfig) {
+                    // this.setScreenViewOnly();
+                    this.setIsStatusViewOnly(true);
+                    this.uiConfigSetup(); //Only for CaType maintenance
+                } else if (this.caRecord) {
+                    // rjw: following NC pattern as we will be layering in other things like edit without reversing soon
+                    let userCanEdit = (this.domain.userHasEditAccess && this.caRecord && this.caRecord.caStatus && (this.domain.getIsCaCreating() || !this.caData.recordAlreadyLocked));
+                    this.canEditThisStatus = (userCanEdit && (this.caRecord.caStatus == "NEW" || this.caRecord.caStatus == "NA"));
+                    if (!userCanEdit || (this.userData.restrictSupplier && !this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, this.caRecord.caWhoResp, this.enums.MODULE_NAME.CA))) {
+                        this.setScreenViewOnly();
+                    }
                 }
-            }
-            this.enableDisableFields();
-            this.updateViews();
-        } );
+                this.enableDisableFields();
+                this.updateViews();
+            });
+        });
     }
 
         /**Prepare for Nc Type setup. This function will be called only if user is coming from NC Type setup */
@@ -1415,275 +1418,12 @@ class caDiscrepancyController extends CorrectiveActionController {
     updateCaType(scope) {
         let self = scope;
         if (this.userData.isWebAdmin) {
-            //    activateFirstPass: "F",
-            //    activateFirstPassValue: false,
-            //    activateHumanFactor: "F",
-            //    activateHumanFactorValue: false,
-            //    activateParallelEmails: "F",
-            //    activateParallelEmailsValue: false,
-            //    activateTaskPlanningDis: "F",
-            //    activateTaskPlanningDisValue: false,
-            //    allowCaInSrRptValue: false,
-            //    allowPopupPrinting: "T",
-            //    allowPortalViewWoCauseValue: false,
-            //    allowTypeEditTaskPlanReq: "F",
-            //    allowTypeEditTaskPlanReqValue: false,
-            //    alwIdentEdit: "F",
-            //    alwRvrsFromClsValue: false,
-            //    alwVdFromClsValue: true,
-            //    alwVdFromNewValue: true,
-            //    alwVdFromWaValue: true,
-            //    alwVdFromWcaValue: true,
-            //    alwVdFromWclValue: true,
-            //    alwVdFromWflValue: true,
-            //    appliesToPsValue: false,
-            //    appliesToSrValue: false,
-            //    approveAssignmnt: null,
-            //    attachmentGrp: 0,
-            //    autoAssignAuthorWa: "F",
-            //    autoAssignAuthorWaValue: false,
-            //    autoAssignAuthorWcl: "F",
-            //    autoAssignAuthorWclValue: false,
-            //    autoAssignAuthorWfl: "F",
-            //    autoAssignAuthorWflValue: false,
-            //    buyerValidate: "O",
-            //    caShowCaDescValue: false,
-            //    caShowCcDescValue: false,
-            //    caTypeClass: "CP",
-            //    calcRespWWrkday: "F",
-            //    calcRespWWrkdayValue: false,
-            //    calcWflDueWithDefFlwDays: "F",
-            //    calcWflDueWithDefFlwDaysValue: false,
             self.caType.categoryValidate = self.lookUpUIElementById.caCategory.validationType;
-            //    categoryValidate: "O",
-            //    commentsMtsn: 0,
-            //    consolidateTaskPlan: "F",
-            //    consolidateTaskPlanValue: false,
-            //    containment: "F",
-            //    containmentValue: false,
-            //    costValidate: "O",
-            //    custCaNumberValidate: "O",
-            //    custDueDateValidate: "O",
-            //    dateSubmitToCustValidate: "O",
             self.caType.defLocValidate = self.lookUpUIElementById.defectLocation.validationType;
-            //    defaultContainDays: null,
-            //    dfltFollowupDays: null,
-            //    dfltRespDays: null,
-            //    disableTaskPlan: "T",
-            //    enableTaskPlanValue: false,
-            //    drawingNumValidate: "O",
-            //    drawingRevValidate: "O",
-            //    editAssocDocsWoReverseValue: false,
-            //    editAssocPartsWoReverseValue: false,
-            //    editCaDescOnCauseTabValue: false,
-            //    editCaOnCauseTabValue: false,
-            //    editCaPriorityWoReverseValue: false,
-            //    editCatOnDiscrepTabValue: false,
-            //    editCauseDescOnCauseTabValue: false,
-            //    editCauseOnCauseTabValue: false,
-            //    editCustDueDateWoReverseValue: false,
-            //    editDateActDueOnFlwTabValue: false,
-            //    editDateEffOnFlwTabValue: false,
-            //    editDateExtendedWoReverseValue: false,
-            //    editDateRespDueWoReverseValue: false,
-            //    editDateRespRecWoReverseValue: false,
-            //    editDateSubCustWoReverseValue: false,
-            //    editDefLocOnDiscrepTabValue: false,
-            //    editDiscDescOnDiscrepTabValue: false,
-            //    editFactoryWoReverseValue: false,
-            //    editFlwCommOnFlwTabValue: false,
-            //    editFracasWoReverseValue: false,
-            //    editLocationCodeWoReverseValue: true,
-            //    editPartWoReverseValue: false,
-            //    editPopupWoReverseDiscValue: false,
-            //    editPopupWoReverseFlwValue: false,
-            //    editPopupWoReverseId: "F",
-            //    editPopupWoReverseWcaValue: false,
-            //    editPrevDescOnCauseTabValue: false,
-            //    editProcessOnDiscrepTabValue: false,
-            //    editProjContWoReverseValue: false,
-            //    editQtyEffOnFlwTabValue: false,
-            //    editSummaryWoReverseValue: false,
-            //    editSupplierWoReverseValue: false,
-            //    editTaskPlanDateComplete: "F",
-            //    editTaskPlanDateCompleteValue: false,
-            //    editUnitEffOnFlwTabValue: false,
-            //    editWorkCenterWoReverseValue: false,
-            //    editWorkOrderWoReverseValue: false,
-            //    effectiveness: "F",
-            //    effectivenessValue: false,
-            //    emergencyResponse: "F",
-            //    emergencyResponseValue: false,
-            //    enableApprovalRelationValue: false,
-            //    enditemSnValidate: "O",
-            //    escNotifyNew: null,
-            //    escNotifyWa: null,
-            //    escNotifyWca: null,
-            //    escNotifyWcl: null,
-            //    escNotifyWfl: null,
-            //    escOverdueNew: null,
-            //    escOverdueWa: null,
-            //    escOverdueWca: null,
-            //    escOverdueWcl: null,
-            //    escOverdueWfl: null,
-            //    fillCaWcaValue: false,
-            //    fillCatNewValue: false,
-            //    fillCcWcaValue: false,
-            //    fillPcNewValue: false,
-            //    flwAssignmnt: null,
-            //    flwAssignmntCc: null,
-            //    forceCaDateIdentified: "F",
-            //    forceCaSummary: "F",
-            //    forceCostOfQuality: "F",
-            //    forceDateActionDue: "F",
-            //    forceInspectQty: "F",
-            //    forceLotQty: "F",
-            //    forceNcQty: "F",
-            //    forceProcessDis: null,
-            //    forceReassignCommentValue: false,
-            //    forceReverseCommentValue: false,
-            //    frcCmpltCaPop: "F",
-            //    frcCmpltDisPop: "F",
-            //    frcCmpltFlwPop: "F",
-            //    frcCmpltIdnPop: "F",
-            //    frcDsplyCaPop: "F",
-            //    frcDsplyDisPop: "F",
-            //    frcDsplyFlwPop: "F",
-            //    frcDsplyIdnPop: "F",
-            //    ignorePredecessor: "F",
-            //    limitReassignToAuthorValue: false,
-            //    lockCaLotQty: "T",
-            //    lockCaQtyInsp: "T",
-            //    lockCaQtyNc: "T",
             self.caType.lockCategoryFld = self.lookUpUIElementById.caCategory.isLocked ? "T" : "F";
-            //    lockDateCreated: "T",
             self.caType.lockDefLocFld = self.lookUpUIElementById.defectLocation.isLocked ? "T" : "F";
-            //    lockHumanFactorCategory: "F",
-            //    lockPriorityFld: "F",
             self.caTyhpe.lockProcessFld = self.lookUpUIElementById.processCode.isLocked ? "T" : "F";
-            //    lotNumValidate: "O",
-            //    manPartNumValidate: "O",
-            //    mslLevelValidate: "O",
-            //    mustCompleteAssignTo: "F",
-            //    mustCompleteAssignToValue: false,
-            //    mustEnterCaDesc: "N",
-            //    mustEnterCauseDesc: "N",
-            //    mustEnterContainmentText: "F",
-            //    mustEnterContainmentTextValue: false,
-            //    mustEnterDiscrepancyDesc: "N",
-            //    mustEnterEffectivenessText: "F",
-            //    mustEnterEffectivenessTextValue: false,
-            //    mustEnterPaDesc: "N",
-            //    partCriticalityValidate: "O",
-            //    plannerValidate: "O",
-            //    poNumberValidate: "O",
-            //    printCaPopup: "F",
-            //    printDisPopup: "F",
-            //    printFlwPopup: "F",
-            //    printIdnPopup: "F",
-            //    priorityRatingValidate: "N",
-            //    priorityValidate: "O",
             self.caTyhpe.processValidate = self.lookUpUIElementById.processCode.validationType;
-        //    processValidate: "O",
-        //    productGroupValidate: "O",
-        //    productSubGroupValidate: "O",
-        //    promptDateExtendedComment: "F",
-        //    quantityValidate: "O",
-        //    reasCmntPrmptValue: false,
-        //    reqFollowupComment: "N",
-        //    reqFollowupCommentTask: "N",
-        //    requireCanumber: "N",
-        //    requireDateExtendedComment: "F",
-        //    resetEscIfReassignValue: true,
-        //    restrictClsValue: false,
-        //    restrictTaskCompletion: "F",
-        //    restrictTaskCompletionValue: false,
-        //    rvrsCmntPrmptValue: false,
-        //    salesOrdLineNumValidate: "O",
-        //    salesOrdNumValidate: "O",
-        //    siteCodeValidate: "O",
-        //    subtierSupplierValidate: "N",
-        //    supplierPartValidate: "O",
-        //    type: "",
-        //    typeCaPopup: 0,
-        //    typeDesc: null,
-        //    typeDisPopup: 0,
-        //    typeFlwPopup: 0,
-        //    typeIdnPopup: 0,
-        //    typeOrder: null,
-        //    typeStyle: "S",
-        //    useCaToCaValue: false,
-        //    useCaToCategoryValue: false,
-        //    useCaToCcValue: false,
-        //    useCaToDefectLocationValue: false,
-        //    useCaToProcessValue: false,
-        //    useCaToStdTextValue: false,
-        //    useCaTypeToFactoryValue: false,
-        //    useDateResponseReceivedValue: false,
-        //    useProjectToProgramValue: false,
-        //    useRiskAssessment: "F",
-        //    useRiskAssessmentValue: false,
-        //    validateHumanFactorCategory: "O",
-        //    waitClsAssignmnt: null,
-        //    waitClsAssignmntCc: null,
-        //    wcaAssignmnt: null,
-        //    wcaAssignmntCc: null,
-        //    woValidate: "O",
-
-        // self.caType.binLocationValidate = self.lookUpUIElementById.binLocationCode.validationType;
-        // self.caType.custNcNumberValidate = self.lookUpUIElementById.customerNcnumber.validationType;
-        // self.caType.lockDueDate = self.lookUpUIElementById.dueDate.isLocked ? "T" : "F";
-        // self.caType.mfgValidate = self.lookUpUIElementById.manufacturer.validationType;
-        // self.caType.lockMfgFld = self.lookUpUIElementById.manufacturer.isLocked ? "T" : "F";
-        // self.caType.manPartNumValidate = self.lookUpUIElementById.mfgPartNumber.validationType;
-        // self.caType.mslLevelValidate = self.lookUpUIElementById.mslLevel.validationType;
-        // self.caType.buyerValidate = self.lookUpUIElementById.ncBuyer.validationType;
-        // self.caType.lockDateCreFld = self.lookUpUIElementById.ncDateCreat.isLocked ? "T" : "F";
-        // self.caType.drawingNumValidate = self.lookUpUIElementById.ncDrawNum.validationType;
-        // self.caType.forceDrawingNum = self.lookUpUIElementById.ncDrawNum.forceRequired ? "T" : "F";
-        // self.caType.drawingRevValidate = self.lookUpUIElementById.ncDrawRev.validationType;
-        // self.caType.forceDrawingRev = self.lookUpUIElementById.ncDrawRev.forceRequired ? "T" : "F";
-        // self.caType.enditemSnValidate = self.lookUpUIElementById.ncEndItemSn.validationType;
-        // self.caType.locationValidate = self.lookUpUIElementById.ncLocation.validationType;
-        // self.caType.lockLocationFld = self.lookUpUIElementById.ncLocation.isLocked ? "T" : "F";
-        // self.caType.lockNcLotQty = self.lookUpUIElementById.ncLotQty.isLocked ? "T" : "F";
-        // self.caType.partCriticalityValidate = self.lookUpUIElementById.ncPartCriticality.validationType;
-        // self.caType.lockPartCriticality = self.lookUpUIElementById.ncPartCriticality.isLocked ? "T" : "F";
-        // self.caType.priorityValidate = self.lookUpUIElementById.ncPriority.validationType;
-        // self.caType.lockPriorityFld = self.lookUpUIElementById.ncPriority.isLocked ? "T" : "F";
-        // self.caType.forceInspectQty = self.lookUpUIElementById.ncQtyInsp.forceRequired ? "T" : "F";
-        // self.caType.rNmbrValidate = self.lookUpUIElementById.ncRecNum.validationType;
-        // self.caType.refDocValidate = self.lookUpUIElementById.ncReferenceDoc.validationType;
-        // self.caType.forceReferenceDoc = self.lookUpUIElementById.ncReferenceDoc.forceRequired ? "T" : "F";
-        // self.caType.forceNcSummary = self.lookUpUIElementById.ncSummary.forceRequired ? "T" : "F";
-        // self.caType.snValidate = self.lookUpUIElementById.ncSupplier.validationType;
-        // self.caType.lockSupplierFld = self.lookUpUIElementById.ncSupplier.isLocked ? "T" : "F";
-        // self.caType.supplierPartValidate = self.lookUpUIElementById.ncSupPn.validationType;
-        // self.caType.lockOperFld = self.lookUpUIElementById.operationCode.isLocked ? "T" : "F";
-        // self.caType.operValidate = self.lookUpUIElementById.operationCode.validationType;
-        // self.caType.partFamilyValidate = self.lookUpUIElementById.partFamily.validationType;
-        // self.caType.plannerValidate = self.lookUpUIElementById.planner.validationType;
-        // self.caType.processValidate = self.lookUpUIElementById.processCode.validationType;
-        // self.caType.lockProcessFld = self.lookUpUIElementById.processCode.isLocked ? "T" : "F";
-        // self.caType.productGroupValidate = self.lookUpUIElementById.productGroup.validationType;
-        // self.caType.productSubGroupValidate = self.lookUpUIElementById.productSubgroup.validationType;
-        // self.caType.salesOrdLineNumValidate = self.lookUpUIElementById.salesOrderLineNumber.validationType;
-        // self.caType.salesOrdNumValidate = self.lookUpUIElementById.salesOrderNumber.validationType;
-        // self.caType.stepOrderValidate = self.lookUpUIElementById.stepOrder.validationType;
-        // self.caType.requireStepOrder = self.lookUpUIElementById.stepOrder.forceRequired ? "T" : "F";
-        // self.caType.stepOrderSubValidate = self.lookUpUIElementById.stepOrderSub.validationType;
-        // self.caType.requireStepOrderSub = self.lookUpUIElementById.stepOrderSub.forceRequired ? "T" : "F";
-        // self.caType.unitOfMeasureValidate = self.lookUpUIElementById.unitOfMeasure.validationType;
-        // self.caType.workSupervisorValidate = self.lookUpUIElementById.workSupervisor.validationType;
-        // self.caType.lockWorkSupervisorFld = self.lookUpUIElementById.workSupervisor.isLocked ? "T" : "F";
-        // self.caType.woValidate = self.lookUpUIElementById.workOrder.validationType
-        // self.caType.failureChainValidate = self.lookUpUIElementById.ncFailChain.validationType;
-        // self.caType.poNumberValidate = self.lookUpUIElementById.ncPo.validationType;
-        // self.caType.lockPoFld = self.lookUpUIElementById.ncPo.isLocked ? "T" : "F";
-        // self.caType.lockPoLineFld = self.lookUpUIElementById.ncLn.isLocked ? "T" : "F";
-        // self.caType.forcePartRevision = self.lookUpUIElementById.ncPnRev.forceRequired ? "T" : "F";
-        // self.caType.gageValidate = self.lookUpUIElementById.ncToolNum.validationType;
-        // self.caType.lockGageCode = self.lookUpUIElementById.ncToolNum.isLocked ? "T" : "F";
         }
     }
 
@@ -1703,7 +1443,7 @@ class caDiscrepancyController extends CorrectiveActionController {
     saveConfiguration () {
         this.saveCaType().then(success => {
             if (success) {
-                // this.updateRecordsToElementsRelation();
+                this.updateRecordsToElementsRelation();
                 let caType = this.caData.caTypes.type;
                 let typeRev = this.caData.caTypes.typeRev;
                 let generalView = this.getViewWithoutDataSources(this.generalView);
@@ -1727,7 +1467,7 @@ class caDiscrepancyController extends CorrectiveActionController {
                 super.saveUILayout(params).then(result => {
                     if (result.message) {
                         this.warningMessage = this.vari[0].ERROR_SAVING_UI_LAYOUT + result.message;
-                        angular.element('#warningMess').modal('show');
+                        angular.element('#warningMessCaDis').modal('show');
                     }
                 });
             }
@@ -1858,7 +1598,7 @@ class caDiscrepancyController extends CorrectiveActionController {
             this.dataService.getSupplierDefaultContacts( params ).then( data =>{
                 if ( data.data.message ) {
                     this.warningMessage = this.vari[0].VIEW_PERSON_APPR_GRP;
-                    angular.element( '#warningMess' ).modal( 'show' );
+                    angular.element( '#warningMessCaDis' ).modal( 'show' );
                 } else {
                     if ( data.data.contactList.length > 0 ) {
                         this.defaultContacts[0] = data.data.contactList[0];
@@ -1920,6 +1660,11 @@ class caDiscrepancyController extends CorrectiveActionController {
         this.zoomElement = element;
         angular.element( "#zoomMemo" ).modal( "show" );
         openZoomMemoForm( this );
+    }
+
+    displayErrorMessage ( message ) {
+        this.warningMessage = message;
+        angular.element( '#warningMessCaDis' ).modal( 'show' );
     }
 }
 

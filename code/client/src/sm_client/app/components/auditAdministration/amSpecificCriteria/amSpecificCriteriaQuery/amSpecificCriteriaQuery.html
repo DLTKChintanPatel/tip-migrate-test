@@ -24,10 +24,10 @@
                 <div class="row">
                     <div class="col-sm-6 equal-margin has-feedback">
                         <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].PART_NUMBER}}">{{vm.vari[0].PART_NUMBER}}</label>
-                        <input type="text" class="form-control" ng-model="vm.specificcriteriadomain.queryObject.partNumber" ng-change="vm.updateField()">
-                            <span ng-click="vm.openPartNumberFind()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback">
-                                <i class="fa fa-ellipsis-v"></i>
-                            </span>
+                        <input type="text" class="form-control" ng-model="vm.amspecificcriteriadomain.query.partNumber">
+                        <span ng-click="vm.openPartNumberFind()" style="pointer-events: auto;cursor:pointer; padding-right:20px;" class="form-control-feedback">
+                            <i class="fa fa-ellipsis-v"></i>
+                        </span>
                     </div>
                 </div>
             </div>
@@ -35,8 +35,8 @@
                 <div class="row">
                     <div class="col-sm-6 equal-margin has-feedback">
                         <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].SUPPLIER}}">{{vm.vari[0].SUPPLIER}}</label>
-                        <input type="text" class="form-control" ng-model="vm.specificcriteriadomain.queryObject.supplierNumber" ng-change="vm.updateField()">
-                            <span ng-click="vm.openSupplierFind()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback">
+                        <input type="text" class="form-control" ng-model="vm.amspecificcriteriadomain.query.supplierNumber">
+                            <span ng-click="vm.openSupplierFind()" style="pointer-events: auto;cursor:pointer;padding-right:20px;" class="form-control-feedback">
                                 <i class="fa fa-ellipsis-v"></i>
                             </span>
                     </div>
@@ -46,7 +46,7 @@
                 <div class="row margin-btn-rows">
                     <div class="col-sm-6 equal-margin has-feedback">
                         <label style="width:170px;">{{vm.vari[0].SITE_CODE}}</label>
-                        <input type="text" class="form-control input-sm " list="siteCodeMRUList" ng-model="vm.findForm.siteCode" />
+                        <input type="text" class="form-control input-sm " list="siteCodeMRUList" ng-model="vm.amspecificcriteriadomain.query.siteCode" />
                         <datalist id="siteCodeMRUList">
                             <option ng-repeat="mruData in vm.siteCodeMRUValues" value="{{mruData}}"></option>
                         </datalist>
@@ -57,8 +57,8 @@
                 <div class="row margin-btn-rows">
                     <div class="col-sm-6 equal-margin has-feedback">
                         <label style="width:170px;">{{vm.vari[0].LOCATION_CODE}}</label>
-                        <input type="text" class="form-control" ng-model="vm.specificcriteriadomain.queryObject.auditType" ng-change="vm.updateField()">
-                            <span ng-click="vm.openAuditTypeFind()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback">
+                        <input type="text" class="form-control" ng-model="vm.amspecificcriteriadomain.query.locationCode">
+                            <span ng-click="vm.openLocationFind()" style="pointer-events: auto;cursor:pointer;padding-right:20px;" class="form-control-feedback">
                                 <i class="fa fa-ellipsis-v"></i>
                             </span>
                     </div>
@@ -68,8 +68,8 @@
                 <div class="row">
                     <div class="col-sm-6 equal-margin has-feedback">
                         <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].AUDIT_TYPE}}">{{vm.vari[0].AUDIT_TYPE}}</label>
-                        <input type="text" class="form-control" ng-model="vm.specificcriteriadomain.queryObject.auditType" ng-change="vm.updateField()">
-                            <span ng-click="vm.openAuditTypeFind()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback">
+                        <input type="text" class="form-control" ng-model="vm.amspecificcriteriadomain.query.auditType">
+                            <span ng-click="vm.openAuditTypeFind()" style="pointer-events: auto;cursor:pointer;padding-right:20px;" class="form-control-feedback">
                                 <i class="fa fa-ellipsis-v"></i>
                             </span>
                     </div>
@@ -97,3 +97,4 @@
 <tiplocationfindform lang="vm.vari[0]" pagescope="vm"></tiplocationfindform>
 <tippartnumberfindform lang="vm.vari[0]" pagescope="vm"></tippartnumberfindform>
 <tipsupplierfindform lang="vm.vari[0]" pagescope="vm"></tipsupplierfindform>
+<tipaudittypefindform lang="vm.vari[0]" pagescope="vm"></tipaudittypefindform>

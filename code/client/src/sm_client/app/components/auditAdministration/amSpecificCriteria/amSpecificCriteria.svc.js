@@ -1,4 +1,4 @@
-// LINT_TAG 38F5D2084F047B8D6B989461B73B3BF1D9B1BD6376F1627B330FD63AAC95605D
+// LINT_TAG 5033612C7FF80E59874195B4BC8657F893A8BF0E9DA74C46BB2191B80ED7DD92
 'use strict';
 import $log from 'hlog';
 
@@ -16,11 +16,11 @@ class amSpecificCriteriaService {
     }
 
     saveAmSpecificCriteria(params) {
-        return this.dataService.saveAmSpecificCriteria(params).then(data => data.data);
+        return this.dataService.updateAmSpecificCriteria(params).then(data => data.data);
     }
 
     deleteAmSpecificCriteria(params) {
-        return this.dataService.deleteAmSpecificCriteria(params).then(data => data.data);
+        return this.dataService.updateAmSpecificCriteria(params).then(data => data.data);
     }
 
     static factory(dataService) {

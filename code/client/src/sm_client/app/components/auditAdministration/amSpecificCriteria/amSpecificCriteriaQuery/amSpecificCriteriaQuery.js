@@ -1,4 +1,4 @@
-// LINT_TAG 5635FD0DA3C8049CA8EF0376BBC8DA25F9753EA9B665DA0B5FFD7EADE3BADA8D
+// LINT_TAG 6B35F05D1C8A4FBBA290FCDE15006CC7A463C0756F2EC484E5CB846F6BDD150
 'use strict';
 import 'angular-ui';
 import angular from 'angular';
@@ -11,9 +11,10 @@ import Grid from '../../../grid/grid';
 import amSpecificCriteriaQueryComponent from './amSpecificCriteriaQuery.component';
 import TipqaUi from '../../../common/tipqaUi/tipqaUi';
 import TipAdminUIDrawer from '../../../common/adminUiDrawer/adminUiDrawer';
+import AuditTypeFindForm from '../../../common/auditTypeFindForm/auditTypeFindForm';
 
 let AmSpecificCriteriaQuery = angular.module( 'amspecificcriteriaquery', [
-    'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid'
+    'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid', AuditTypeFindForm.name
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
         $urlRouterProvider.otherwise( '/' );

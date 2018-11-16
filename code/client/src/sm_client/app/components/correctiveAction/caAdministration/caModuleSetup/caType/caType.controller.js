@@ -1,4 +1,4 @@
-// LINT_TAG C4F4B161B0B3678B20CB563B0D54D6ED55D71C37B0FEDA0CAF6B96F7DD4A8D6C
+// LINT_TAG 6C3A107E0833FE6B4FB660A7E5B391CD59CED97F941BD4187F15CA697147C95B
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../../components.controller';
@@ -35,23 +35,35 @@ class CaTypeController extends ComponentController {
             }
         });
 
-        if(this.userData.menuAccessMap.CAfrmCaType416 && this.userData.menuAccessMap.CAfrmCaType416.accessType == 'E' && this.userData.businessUnit == this.domain.currentSelectedRecord.businessUnit) {
-            this.domain.isScreenReadOnly = false;
-        } else {
-            this.domain.isScreenReadOnly = true;
-        }
-
         if(!this.$state.previousState.name.includes("app.catype")){
             this.domain.clear();
+        }
+
+        if(this.userData.menuAccessMap.CAfrmCaType416 && this.userData.menuAccessMap.CAfrmCaType416.accessType == 'E' && this.userData.businessUnit == this.domain.currentSelectedRecord.businessUnit) {
+            if(!this.domain.showHistory) {
+                this.domain.isScreenReadOnly = false;
+            } else {
+                this.domain.isScreenReadOnly = true;
+            }
+            this.domain.savedIsScreenReadOnly = false;
+        } else {
+            this.domain.isScreenReadOnly = true;
+            this.domain.savedIsScreenReadOnly = true;
         }
     }
 
     setRecord(record) {
         this.domain.currentSelectedRecord = record;
         if(this.userData.menuAccessMap.CAfrmCaType416 && this.userData.menuAccessMap.CAfrmCaType416.accessType == 'E' && this.userData.businessUnit == this.domain.currentSelectedRecord.businessUnit) {
-            this.domain.isScreenReadOnly = false;
+            if(!this.domain.showHistory) {
+                this.domain.isScreenReadOnly = false;
+            } else {
+                this.domain.isScreenReadOnly = true;
+            }
+            this.domain.savedIsScreenReadOnly = false;
         } else {
             this.domain.isScreenReadOnly = true;
+            this.domain.savedIsScreenReadOnly = true;
         }
         this.domain.currentSelectedRecordOriginalData = angular.copy(this.domain.currentSelectedRecord);
         this.Scope.$broadcast('CA_TYPE_RECORD_CHANGED');
@@ -307,13 +319,13 @@ class CaTypeController extends ComponentController {
             fillPcNewValue: false,
             flwAssignmnt: null,
             flwAssignmntCc: null,
-            forceCaDateIdentified: "F",
-            forceCaSummary: "F",
-            forceCostOfQuality: "F",
-            forceDateActionDue: "F",
-            forceInspectQty: "F",
-            forceLotQty: "F",
-            forceNcQty: "F",
+            forceCaDateIdentified: false,
+            forceCaSummary: false,
+            forceCostOfQuality: false,
+            forceDateActionDue: false,
+            forceInspectQty: false,
+            forceLotQty: false,
+            forceNcQty: false,
             forceProcessDis: null,
             forceReassignCommentValue: false,
             forceReverseCommentValue: false,
@@ -328,10 +340,10 @@ class CaTypeController extends ComponentController {
             ignorePredecessor: "F",
             limitReassignToAuthorValue: false,
             locationValidate: "O",
-            lockBuyerFld: "T",
-            lockCaLotQty: "T",
-            lockCaQtyInsp: "T",
-            lockCaQtyNc: "T",
+            lockBuyerFld: "F",
+            lockCaLotQty: "F",
+            lockCaQtyInsp: "F",
+            lockCaQtyNc: "F",
             lockCategoryFld: "F",
             lockContractFld: "F",
             lockCustomerNumber: "F",
@@ -379,13 +391,13 @@ class CaTypeController extends ComponentController {
             productSubGroupValidate: "O",
             programValidate: "O",
             projectValidate: "O",
-            promptDateExtendedComment: "F",
+            promptDateExtendedComment: false,
             quantityValidate: "O",
             reasCmntPrmptValue: false,
             reqFollowupComment: "N",
             reqFollowupCommentTask: "N",
             requireCanumber: "N",
-            requireDateExtendedComment: "F",
+            requireDateExtendedComment: false,
             resetEscIfReassignValue: true,
             restrictClsValue: false,
             restrictTaskCompletion: "F",
@@ -461,7 +473,7 @@ class CaTypeController extends ComponentController {
                         this.domain.caTypeGridData = angular.copy(dateModifiedData);
                         this.domain.currentRecordIndex = 0;
                         this.domain.currentSelectedRecord = this.domain.caTypeGridData[0];
-                        this.domain.caTypeGridResults = [];
+                        this.domain.caTypeGridResults = angular.copy(this.domain.caTypeGridData);
                         this.domain.caTypeFilterValue = "";
                         this.domain.isScreenReadOnly = true;
                         this.Scope.$broadcast('CA_SHOW_HISTORY_CHANGED');

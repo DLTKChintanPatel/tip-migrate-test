@@ -1,4 +1,4 @@
-// LINT_TAG A9CA590DDFC4AE144EB1512401086C31ABBF3D31C038D0F27CCD21BB49B890F3
+// LINT_TAG FB00029096EF5BF5456203E30E7F8C402088EB7E0A912F20070F3FB56AAECDBE
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -292,9 +292,12 @@ class AmCommonCriteriaController extends ComponentController {
                 if ( data.message == "DUPLICATE_CRITERIA_RECORD" ) {
                     this.warningMessage = this.vari[0][data.message];
                     angular.element( "#amCommonCriteriaParentWarningModal" ).modal( "show" );
-                } else if ( data.message == "IP_CRIT_NOT_FOUND" ) {
+                } else if ( data.message == "AM_CRIT_NOT_FOUND" ) {
                     this.warningMessage = this.vari[0][data.message];
                     angular.element( "#amCommonCriteriaParentWarningModal" ).modal( "show" );
+                } else if (data.message == "USE_AM_COMM_HISTORY") {
+                    this.warningYesNoMessage = this.vari[0][data.message];
+                    angular.element('#duplicateCritWarningYesNoModal').modal('show');
                 } else {
                     this.saveFunc = this.saveDataToDb;
                     this.handleValidationErrors( data.message );
@@ -315,6 +318,30 @@ class AmCommonCriteriaController extends ComponentController {
                 this.setRecord( data.auditCommonCriteria, this.Scope );
             }
         } );
+    }
+
+    reactivateCrit () {
+        $log.info( "reactivateCrit" );
+        let params = {
+            "auditCommonCriteria": this.domain.modifiedCritRecord,
+            "businessUnit": this.userData.businessUnit,
+            "memoText": this.domain.memoText,
+            "memoTextEdited": this.domain.memoTextEdited,
+            "isDeleting": false,
+            "histReactivate": 'Y'
+        };
+        this.amCommonCriteriaService.saveAmCommonCriteria( params ).then( data =>{
+            $log.info( "reactivateCrit result: ", data );
+            if ( data.message ) {
+                this.warningMessage = this.vari[0][data.message];
+                angular.element( "#amCommonCriteriaParentWarningModal" ).modal( "show" );
+            } else {
+                // this.domain.criteriaGridData.push( data.critRecord );
+                this.domain.currentGridResults.push( data.auditCommonCriteria );
+                this.domain.currentCritRecordIndex = this.domain.currentGridResults.length - 1;
+                this.setRecord( data.auditCommonCriteria, this.Scope );
+            }
+        });
     }
 
     preventWarningMessageClickOk () {

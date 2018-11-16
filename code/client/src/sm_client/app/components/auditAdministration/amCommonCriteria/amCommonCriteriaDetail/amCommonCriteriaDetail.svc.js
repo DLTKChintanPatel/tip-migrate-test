@@ -1,4 +1,4 @@
-// LINT_TAG F3BDF107BF0E061062057177656F111F19F985932D9669E8EC9FBAC13428DD24
+// LINT_TAG 4CFBEBBE5C66BA0A082E8805E9967B5E02C088F0CFC5F880428B289D907E00AD
 'use strict';
 
 class amCommonCriteriaDetailService {
@@ -7,11 +7,7 @@ class amCommonCriteriaDetailService {
     }
 
     getDescriptionListsData(){
-        return this.dataService.getDescriptionListsData().then(result => result.data);
-    }
-
-    getAqlSampleList(request){
-        return this.dataService.getAqlSampleList(request).then(result => result.data);
+        return this.dataService.getAmCriteriaDropDownInfo().then(result => result.data);
     }
 
     getMemoText(request) {
