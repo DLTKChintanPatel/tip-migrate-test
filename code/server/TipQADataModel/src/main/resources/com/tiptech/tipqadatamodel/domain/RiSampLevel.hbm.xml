@@ -81,7 +81,7 @@ Contributor(s):
             <column name="CURR_LEVEL" length="8" />
         </property>
         <property name="currLvlRev" type="long">
-            <column name="CURR_LVL_REV" precision="10" scale="0">
+            <column name="CURR_LVL_REV" precision="10" scale="0"/>
         </property>
         <property name="discontinue" type="string">
             <column name="DISCONTINUE" not-null="true" length="1" />

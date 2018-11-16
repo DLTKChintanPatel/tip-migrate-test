@@ -22,7 +22,7 @@ import org.springframework.transaction.annotation.Transactional;
  *
  * @author SriHarsha
  */
-@Repository(value = "GtCategoryDAO")
+@Repository(value = "GtStockRoomDAO")
 @Transactional
 public class GtStockRoomDAO extends BaseDAO {
     @Autowired
