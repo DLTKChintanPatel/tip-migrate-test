@@ -1,4 +1,4 @@
-// LINT_TAG 8562CDBF03014A3D84E658D3F64A83C355F68716B15B99ADD4241823C629AD66
+// LINT_TAG 6C3A107E0833FE6B4FB660A7E5B391CD59CED97F941BD4187F15CA697147C95B
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../../components.controller';
@@ -35,23 +35,35 @@ class CaTypeController extends ComponentController {
             }
         });
 
-        if(this.userData.menuAccessMap.CAfrmCaType416 && this.userData.menuAccessMap.CAfrmCaType416.accessType == 'E' && this.userData.businessUnit == this.domain.currentSelectedRecord.businessUnit) {
-            this.domain.isScreenReadOnly = false;
-        } else {
-            this.domain.isScreenReadOnly = true;
-        }
-
         if(!this.$state.previousState.name.includes("app.catype")){
             this.domain.clear();
+        }
+
+        if(this.userData.menuAccessMap.CAfrmCaType416 && this.userData.menuAccessMap.CAfrmCaType416.accessType == 'E' && this.userData.businessUnit == this.domain.currentSelectedRecord.businessUnit) {
+            if(!this.domain.showHistory) {
+                this.domain.isScreenReadOnly = false;
+            } else {
+                this.domain.isScreenReadOnly = true;
+            }
+            this.domain.savedIsScreenReadOnly = false;
+        } else {
+            this.domain.isScreenReadOnly = true;
+            this.domain.savedIsScreenReadOnly = true;
         }
     }
 
     setRecord(record) {
         this.domain.currentSelectedRecord = record;
         if(this.userData.menuAccessMap.CAfrmCaType416 && this.userData.menuAccessMap.CAfrmCaType416.accessType == 'E' && this.userData.businessUnit == this.domain.currentSelectedRecord.businessUnit) {
-            this.domain.isScreenReadOnly = false;
+            if(!this.domain.showHistory) {
+                this.domain.isScreenReadOnly = false;
+            } else {
+                this.domain.isScreenReadOnly = true;
+            }
+            this.domain.savedIsScreenReadOnly = false;
         } else {
             this.domain.isScreenReadOnly = true;
+            this.domain.savedIsScreenReadOnly = true;
         }
         this.domain.currentSelectedRecordOriginalData = angular.copy(this.domain.currentSelectedRecord);
         this.Scope.$broadcast('CA_TYPE_RECORD_CHANGED');
@@ -461,7 +473,7 @@ class CaTypeController extends ComponentController {
                         this.domain.caTypeGridData = angular.copy(dateModifiedData);
                         this.domain.currentRecordIndex = 0;
                         this.domain.currentSelectedRecord = this.domain.caTypeGridData[0];
-                        this.domain.caTypeGridResults = [];
+                        this.domain.caTypeGridResults = angular.copy(this.domain.caTypeGridData);
                         this.domain.caTypeFilterValue = "";
                         this.domain.isScreenReadOnly = true;
                         this.Scope.$broadcast('CA_SHOW_HISTORY_CHANGED');
