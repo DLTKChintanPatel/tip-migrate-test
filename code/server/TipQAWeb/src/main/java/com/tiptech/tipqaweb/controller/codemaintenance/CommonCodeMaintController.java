@@ -70,6 +70,7 @@ import com.tiptech.tipqadatamodel.dto.GetWarehouseItemRelationListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GetWarehouseListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetWarehouseListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GtCategoryRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtLocationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtStockRoomRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtToolCriticalityRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ListCommCodeRequestDTO;
@@ -137,6 +138,8 @@ import com.tiptech.tipqaservices.dto.FactoryCodeListResponseDTO;
 import com.tiptech.tipqaservices.dto.GetPersonnelTitleDTO;
 import com.tiptech.tipqaservices.dto.GtCategoryResponseDTO;
 import com.tiptech.tipqaservices.dto.GtCategoryResponseListDTO;
+import com.tiptech.tipqaservices.dto.GtLocationResponseDTO;
+import com.tiptech.tipqaservices.dto.GtLocationResponseListDTO;
 import com.tiptech.tipqaservices.dto.GtStockRoomResponseDTO;
 import com.tiptech.tipqaservices.dto.GtStockRoomResponseListDTO;
 import com.tiptech.tipqaservices.dto.GtToolCriticalityResponseDTO;
@@ -1387,6 +1390,48 @@ public class CommonCodeMaintController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new GtStockRoomResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    @RequestMapping(value = "/cm/getStockRoomLocation", method = RequestMethod.PUT)
+    public GtLocationResponseListDTO getStockRoomLocation(@RequestBody com.tiptech.tipqadatamodel.dto.GtLocationRequestDTO req) {
+         GtLocationResponseListDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = commonCodeMaintService.getStockRoomLocation(req);
+            }
+        } catch (Exception e) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new GtLocationResponseListDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    @RequestMapping(value = "/cm/saveOrUpdateStockRoomLocation", method = RequestMethod.PUT)
+    public GtLocationResponseDTO  saveOrUpdateStockRoomLocation(@RequestBody GtLocationRequestDTO request) {
+        GtLocationResponseDTO response = null;
+        try {
+            response = commonCodeMaintService.saveOrUpdateStockRoomLocation(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new GtLocationResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/cm/deleteStockRoomLocation", method = RequestMethod.PUT)
+    public  GtLocationResponseDTO deleteStockRoomLocation(@RequestBody GtLocationRequestDTO request) {
+         GtLocationResponseDTO response = null;
+        try {
+            response = commonCodeMaintService.deleteStockRoomLocation(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new  GtLocationResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }

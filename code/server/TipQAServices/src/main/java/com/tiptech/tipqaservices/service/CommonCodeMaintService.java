@@ -25,6 +25,7 @@ import com.tiptech.tipqadatamodel.dao.GInspSkillLevelDAO;
 import com.tiptech.tipqadatamodel.dao.GPartGroupDAO;
 import com.tiptech.tipqadatamodel.dao.GLocationCodeDAO;
 import com.tiptech.tipqadatamodel.dao.GtCategoryDAO;
+import com.tiptech.tipqadatamodel.dao.GtLocationDAO;
 import com.tiptech.tipqadatamodel.dao.GtStatusDAO;
 import com.tiptech.tipqadatamodel.dao.GtStockRoomDAO;
 import com.tiptech.tipqadatamodel.dao.GtToolCriticalityDAO;
@@ -77,6 +78,7 @@ import com.tiptech.tipqadatamodel.domain.GWarehouse;
 import com.tiptech.tipqadatamodel.domain.GWorkCenter;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderType;
 import com.tiptech.tipqadatamodel.domain.GtCategory;
+import com.tiptech.tipqadatamodel.domain.GtLocation;
 import com.tiptech.tipqadatamodel.domain.GtStatus;
 import com.tiptech.tipqadatamodel.domain.GtStockRoom;
 import com.tiptech.tipqadatamodel.domain.GtToolCriticality;
@@ -144,6 +146,7 @@ import com.tiptech.tipqadatamodel.dto.GetWarehouseItemRelationListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GetWarehouseListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetWarehouseListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GtCategoryRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtLocationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtStockRoomRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtToolCriticalityRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ListCommCodeRequestDTO;
@@ -214,6 +217,8 @@ import com.tiptech.tipqaservices.dto.DesignAuthorityUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.GetPersonnelTitleDTO;
 import com.tiptech.tipqaservices.dto.GtCategoryResponseDTO;
 import com.tiptech.tipqaservices.dto.GtCategoryResponseListDTO;
+import com.tiptech.tipqaservices.dto.GtLocationResponseDTO;
+import com.tiptech.tipqaservices.dto.GtLocationResponseListDTO;
 import com.tiptech.tipqaservices.dto.GtStockRoomResponseDTO;
 import com.tiptech.tipqaservices.dto.GtStockRoomResponseListDTO;
 import com.tiptech.tipqaservices.dto.GtToolCriticalityResponseDTO;
@@ -333,20 +338,23 @@ public class CommonCodeMaintService {
     private GLocationCodeDAO gLocationCodeDAO;
 
     @Autowired
-    private GtStatusDAO gtStatusDAO;   
-    
+    private GtStatusDAO gtStatusDAO;
+
     @Autowired
     private GtToolLimitationsDAO gtToolLimitationsDAO;
-    
+
     @Autowired
     private GtToolCriticalityDAO gtToolCriticalityDAO;
-    
+
     @Autowired
     private GtCategoryDAO gtCategoryDAO;
-    
-   @Autowired
+
+    @Autowired
     private GtStockRoomDAO gtStockRoomDAO;
-   
+    
+    @Autowired
+    private GtLocationDAO gtLocationDAO;
+
     public BinLocationListResponseDTO getBinLocationList(BinLocationListRequestDTO request) throws Exception {
         BinLocationListResponseDTO response = new BinLocationListResponseDTO();
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
@@ -1272,6 +1280,7 @@ public class CommonCodeMaintService {
         }
         return response;
     }
+
     public AssetLimitationResponseDTO getAssetLimitation(AssetLimitationRequestDTO req) {
         AssetLimitationResponseDTO response = new AssetLimitationResponseDTO();
         List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
@@ -1282,21 +1291,21 @@ public class CommonCodeMaintService {
 
     public AssetLimitationResponseDTO saveOrUpdateAssetLimitation(AssetLimitationRequestDTO req) throws Exception {
         AssetLimitationResponseDTO response = new AssetLimitationResponseDTO();
-          GtToolLimitations gtToolLimitations = null;
+        GtToolLimitations gtToolLimitations = null;
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
-         gtToolLimitations = gtToolLimitationsDAO.getAssetLimitation(req.getToolLimitationCode(), businessUnits);
+        gtToolLimitations = gtToolLimitationsDAO.getAssetLimitation(req.getToolLimitationCode(), businessUnits);
         if (gtToolLimitations != null && req.isIsNew()) {
             response.setMessage("DUPLICATE_TOOL_LIMITATION_CODE");
         } else {
-            
+
             if (req.isIsNew()) {
-                gtToolLimitations=new GtToolLimitations(0, req.getToolLimitationCode(), req.getToolLimitationDesc(), req.getBusinessUnit(), req.getRStatus());
+                gtToolLimitations = new GtToolLimitations(0, req.getToolLimitationCode(), req.getToolLimitationDesc(), req.getBusinessUnit(), req.getRStatus());
                 gtToolLimitationsDAO.saveOrUpdateAssetLimitation(gtToolLimitations, req.isIsNew());
-            }else{
+            } else {
                 gtToolLimitations.setToolLimitationDesc(req.getToolLimitationDesc());
-                 gtToolLimitationsDAO.saveOrUpdateAssetLimitation(gtToolLimitations, req.isIsNew());
+                gtToolLimitationsDAO.saveOrUpdateAssetLimitation(gtToolLimitations, req.isIsNew());
             }
-           response.setGtToolLimitations(gtToolLimitations);
+            response.setGtToolLimitations(gtToolLimitations);
         }
         return response;
     }
@@ -1313,7 +1322,7 @@ public class CommonCodeMaintService {
         }
         return response;
     }
-    
+
     public GtToolCriticalityResponseListDTO getAssetCriticalityCode(GtToolCriticalityRequestDTO req) {
         GtToolCriticalityResponseListDTO response = new GtToolCriticalityResponseListDTO();
         List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
@@ -1373,7 +1382,8 @@ public class CommonCodeMaintService {
         }
         return response;
     }
-     public GtCategoryResponseListDTO getAssetCategory(GtCategoryRequestDTO req) {
+
+    public GtCategoryResponseListDTO getAssetCategory(GtCategoryRequestDTO req) {
         GtCategoryResponseListDTO response = new GtCategoryResponseListDTO();
         List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         List<GtCategory> category = gtCategoryDAO.getAssetCategory(businessUnits, req);
@@ -1419,7 +1429,7 @@ public class CommonCodeMaintService {
         }
         return response;
     }
-    
+
     public GtStockRoomResponseListDTO getStockRoom(GtStockRoomRequestDTO req) {
         GtStockRoomResponseListDTO response = new GtStockRoomResponseListDTO();
         List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
@@ -1434,8 +1444,8 @@ public class CommonCodeMaintService {
         response.setGtStockRoomList(stockroomList);
         return response;
     }
-     
-     public GtStockRoomResponseDTO saveOrUpdateStockRoom(GtStockRoomRequestDTO req) throws Exception {
+
+    public GtStockRoomResponseDTO saveOrUpdateStockRoom(GtStockRoomRequestDTO req) throws Exception {
         GtStockRoomResponseDTO response = new GtStockRoomResponseDTO();
         GtStockRoom gtStockRoom = null;
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
@@ -1457,13 +1467,72 @@ public class CommonCodeMaintService {
         }
         return response;
     }
-     
-     public GtStockRoomResponseDTO deleteStockRoom(GtStockRoomRequestDTO req) {
+
+    public GtStockRoomResponseDTO deleteStockRoom(GtStockRoomRequestDTO req) {
         GtStockRoomResponseDTO response = new GtStockRoomResponseDTO();
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         GtStockRoom gtStockRoom = gtStockRoomDAO.getStockRoom(req.getStockRoom(), businessUnits);
         if (gtStockRoom != null) {
             gtStockRoomDAO.deleteStockRoom(gtStockRoom);
+        }
+        return response;
+    }
+
+    public GtLocationResponseListDTO getStockRoomLocation(GtLocationRequestDTO req) {
+        GtLocationResponseListDTO response = new GtLocationResponseListDTO();
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<GtLocation> location = gtLocationDAO.getStockRoomLocation(businessUnits, req);
+        List<GtLocationResponseDTO> stockroomList = new ArrayList<GtLocationResponseDTO>();
+        for (GtLocation sr : location) {
+            GtLocationResponseDTO gtLocationResponseDTO = new GtLocationResponseDTO();
+            gtLocationResponseDTO.setLocation(sr.getLocation());
+            gtLocationResponseDTO.setLocationDesc(sr.getLocationDesc());
+            gtLocationResponseDTO.setStockRoom(sr.getStockRoom());
+            gtLocationResponseDTO.setGtype(sr.getGtype());
+            gtLocationResponseDTO.setPrimaryGtLocationContact(sr.getPrimaryGtLocationContact());
+            gtLocationResponseDTO.setSecondaryGtLocationContact(sr.getSecondaryGtLocationContact());
+            gtLocationResponseDTO.setAlternateGtLocationContact(sr.getAlternateGtLocationContact());
+            stockroomList.add(gtLocationResponseDTO);
+        }
+        response.setGtLocationList(stockroomList);
+        return response;
+    }
+
+    public GtLocationResponseDTO saveOrUpdateStockRoomLocation(GtLocationRequestDTO req) throws Exception {
+        GtLocationResponseDTO response = new GtLocationResponseDTO();
+        GtLocation gtLocation = null;
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        gtLocation = gtLocationDAO.getStockRoomLocation(req.getLocation(), businessUnits);
+        if (gtLocation != null && req.isIsNew()) {
+            response.setMessage("DUPLICATE_STOCK_ROOM_LOCATION_CODE");
+        } else {
+            if (req.isIsNew()) {
+                gtLocation = new GtLocation(0, req.getLocation(), req.getLocationDesc(),
+                        req.getStockRoom(), req.getGtype(), /*req.getPrimaryGtLocationContact(), 
+                        req.getSecondaryGtLocationContact(), req.getAlternateGtLocationContact(),*/
+                        req.getBusinessUnit(), req.getRStatus());
+                gtLocationDAO.saveOrUpdateStockRoomLocation(gtLocation, req.isIsNew());
+            } else {
+                gtLocation.setLocationDesc(req.getLocationDesc());
+                gtLocationDAO.saveOrUpdateStockRoomLocation(gtLocation, req.isIsNew());
+            }
+            response.setLocation(gtLocation.getLocation());
+            response.setLocationDesc(gtLocation.getLocationDesc());
+            response.setStockRoom(gtLocation.getStockRoom());
+            response.setGtype(gtLocation.getGtype());
+            response.setPrimaryGtLocationContact(gtLocation.getPrimaryGtLocationContact());
+            response.setSecondaryGtLocationContact(gtLocation.getSecondaryGtLocationContact());
+            response.setAlternateGtLocationContact(gtLocation.getAlternateGtLocationContact());
+        }
+        return response;
+    }
+
+    public GtLocationResponseDTO deleteStockRoomLocation(GtLocationRequestDTO req) {
+        GtLocationResponseDTO response = new GtLocationResponseDTO();
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        GtLocation gtLocation = gtLocationDAO.getStockRoomLocation(req.getStockRoom(), businessUnits);
+        if (gtLocation != null) {
+            gtLocationDAO.deleteStockRoomLocation(gtLocation);
         }
         return response;
     }
