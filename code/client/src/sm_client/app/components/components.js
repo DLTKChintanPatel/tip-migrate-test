@@ -1,4 +1,4 @@
-// LINT_TAG A788C684BFE1CEDBB59FD23A357EF7FCA7BDDAB81C5BC5340A69F7240056D89D
+// LINT_TAG 6D93B88C21452DA9CF9948377550F28FDED62B8B32E4C4C6C01390BA98534498
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 import './nonconformance/nonconformance';
@@ -145,7 +145,6 @@ export default angular.module( 'app.components', [
     'app.amcommoditytocommonrelation',
     'app.amprocesstocommonrelation',
     'app.ampartgrouptocommonrelation',
-
     'app.keyword',
     //'app.assetstatus',
     'app.amcommoncriteria',

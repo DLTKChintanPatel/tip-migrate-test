@@ -1,3 +1,4 @@
+// LINT_TAG AD5C1F5444C95FE264FC0FF9D34CCAEFD72DC51C984DB3BD5A23AB3CD2955927
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -11,9 +12,10 @@ import caClosureService from './caClosure.svc';
 import ReassigneeFindForm from '../../common/reassigneeFindForm/reassigneeFindForm';
 import ZoomMemoForm from '../../common/zoomMemoForm/zoomMemoForm';
 import infoDrilldownForm from '../../common/infoDrilldownForm/infoDrilldownForm';
+import DataSegmentFindForm from './../../common/dataSegmentFindForm/dataSegmentFindForm';
 
 let caClosure = angular.module('caClosure', [
-	'ui.router','dx','ngSanitize','app.common', 'grid','reassigneefindform', 'zoommemoform', 'infodrilldownform'
+	'ui.router','dx','ngSanitize','app.common', 'grid','reassigneefindform', 'zoommemoform', 'infodrilldownform', 'datasegmentfindform'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
