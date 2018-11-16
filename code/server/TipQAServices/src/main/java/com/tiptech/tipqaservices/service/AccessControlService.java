@@ -1,4 +1,4 @@
-// LINT_TAG 46744B066295B6C2290CD4962A9492605EC4EC209E873F5E457CDAE51BF8551F
+// LINT_TAG 458EA6C9470CC7F24632E559071871102E02849F4532E4BD3BF3FA619A55F2C4
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -149,10 +149,11 @@ public class AccessControlService {
             (LoginIdSupplierAccessHistoryRequestDTO request) {
         String loginId = request.getLoginId();
         String businessUnit = userInfo.getBusinessUnit();
-
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(businessUnit);
+        
         LoginIdSupplierAccessHistoryResponseDTO response = new LoginIdSupplierAccessHistoryResponseDTO();
         List<LoginIdSupplierAccessHistoryDTO> loginIdSupplierAccessHistoryDTOS = accessControlDAO
-                .getLoginIdSupplierAccessHistory(loginId, businessUnit);
+                .getLoginIdSupplierAccessHistory(loginId, businessUnitList);
 
         response.setLoginIdSupplierAccessHistoryList(loginIdSupplierAccessHistoryDTOS);
 
@@ -162,10 +163,11 @@ public class AccessControlService {
     public LoginIdSupplierAccessAllBusinessUnitsResponseDTO getLoginIdSupplierAccessAllBusinessUnits
             (LoginIdSupplierAccessAllBusinessUnitsRequestDTO request) throws Exception {
         String loginId = request.getLoginId();
-
+        String businessUnit = userInfo.getBusinessUnit();
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(businessUnit);
         LoginIdSupplierAccessAllBusinessUnitsResponseDTO response = new LoginIdSupplierAccessAllBusinessUnitsResponseDTO();
         List<LoginIdSupplierAccessBusinessUnitDTO> loginIdSupplierAccessBusinessUnitDTOList = accessControlDAO
-                .getLoginIdSupplierAccessAllBusinessUnits(loginId);
+                .getLoginIdSupplierAccessAllBusinessUnits(loginId, businessUnitList);
         response.setLoginIdSupplierAccessBusinessUnitList(loginIdSupplierAccessBusinessUnitDTOList);
 
         return response;
@@ -554,10 +556,11 @@ public class AccessControlService {
 
     public LoginIdProjectAccessAllBusinessUnitsResponseDTO getLoginIdProjectAccessAllBusinessUnits(BaseLoginIdRequestDTO request) {
         String loginId = request.getLoginId();
-
+        String businessUnit = userInfo.getBusinessUnit();
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(businessUnit);
         LoginIdProjectAccessAllBusinessUnitsResponseDTO response = new LoginIdProjectAccessAllBusinessUnitsResponseDTO();
         List<ProjectAccessBusinessUnitDTO> projectAccessBusinessUnitDTOList = accessControlDAO
-                .getLoginIdProjectAccessAllBusinessUnits(loginId);
+                .getLoginIdProjectAccessAllBusinessUnits(loginId, businessUnitList);
 
         response.setProjectAccessBusinessUnitList(projectAccessBusinessUnitDTOList);
         return response;

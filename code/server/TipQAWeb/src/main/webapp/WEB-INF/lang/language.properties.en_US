@@ -5923,3 +5923,4 @@ ASSET_CONTROL = Asset Control
 SPECIAL_CHARACTER_CHANGE_WARNING = Setting or changing the special characters can invalidate existing Item Master Serial Number Control parameters. Please review and revise your existing Item Master settings as needed.
 ITEM_MASTER_CONTROL = Item Master Control
 DATABASE_VERSION = Database Version
+PLEASE_ENTER_LOCATION_CODE = Please Enter Location Code
