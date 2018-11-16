@@ -1,4 +1,4 @@
-// LINT_TAG EF35F628A650A3FEF0D06336C879334D1FFA17A592B02C770E30C9FF7E1DB8D
+// LINT_TAG AC1A0B475E12E6BC801033B857C81DA881E026636CDE705252DBDA29F92B0B2B
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcIdSupplierRel;
@@ -1189,13 +1189,34 @@ public class AccessControlDAO extends BaseDAO {
         return result;
     }
 
-    public List<GProjectIdRelAudit> getLoginIdProjectAccessHistory(String loginid) {
-        Criteria criteria = sessionFactory.getCurrentSession().createCriteria(GProjectIdRelAudit.class);
-        criteria.add(Restrictions.eq("loginid", loginid));
-        criteria.addOrder(Order.asc("dateModified"));
-        List<GProjectIdRelAudit> gProjectIdRelAuditList = criteria.list();
+    public List<GProjectIdRelAudit> getLoginIdProjectAccessHistory(String loginid, String businessUnit, List<String> businessUnitList) {
+        StringBuilder sql = new StringBuilder();
 
-        return gProjectIdRelAuditList;
+        sql.append(" SELECT P.G_PROJECT_ID_REL_AUDIT_PK, P.PROJECT, C.CONTRACT, ");
+        sql.append(" P.WHO_MODIFIED, P.DATE_MODIFIED, C.PRIORITY_RATING, C.RECORDS_STATUS ");
+        sql.append(" FROM G_PROJECT_ID_REL_AUDIT P ");
+        sql.append(" LEFT JOIN G_CONTRACT C ON (P.PROJECT = C.PROJECT) ");
+        sql.append(" AND (C.BUSINESS_UNIT IN (:businessUnitList)) ");
+        sql.append(" WHERE P.LOGINID = :loginid ");
+        sql.append(" AND P.BUSINESS_UNIT = :businessUnit");
+        sql.append(" ORDER BY P.PROJECT ASC ");
+
+        Session session = sessionFactory.getCurrentSession();
+
+        SQLQuery query = session.createSQLQuery(sql.toString());
+
+        query.setParameter("loginid", loginid);
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("businessUnitList", businessUnitList);
+
+        List<Object[]> resultList = query.list();
+
+        List<GProjectIdRelAudit> result = resultList
+                .stream()
+                .map(row -> new GProjectIdRelAudit(row))
+                .collect(Collectors.toList());
+
+        return result;
     }
 
     public List<ProjectAccessBusinessUnitDTO> getLoginIdProjectAccessAllBusinessUnits(String loginid) {

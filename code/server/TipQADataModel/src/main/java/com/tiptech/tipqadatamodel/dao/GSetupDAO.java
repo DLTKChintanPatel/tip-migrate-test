@@ -1,4 +1,4 @@
-// LINT_TAG CB2A6FAD27CE1D1DCD94B46AB1123999470DDBC16671337973AA180DCCCF2DF0
+// LINT_TAG D2739EBE6BFF874608B55C15FBF97A235196E238963A144E5C17376EF7A4EB67
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,6 +7,7 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GSetup;
+import com.tiptech.tipqadatamodel.util.DbVersionInfo;
 import java.util.List;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
@@ -35,6 +36,9 @@ public class GSetupDAO extends BaseDAO {
         .setMaxResults(1);
         
         GSetup result = (GSetup) cr.uniqueResult();
+        
+        DbVersionInfo versionInfo = new DbVersionInfo();
+        result.setDbVersionInfo(versionInfo.getDatabaeVersionInfo(session));
         return result;
     }
     

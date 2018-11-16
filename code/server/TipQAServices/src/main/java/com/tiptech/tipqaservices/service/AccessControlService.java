@@ -1,4 +1,4 @@
-// LINT_TAG 8B9A23AEE22CA37729906FDDC2EEF0DAF4B6F21149483BBBCAD165BFF7EA3814
+// LINT_TAG 46744B066295B6C2290CD4962A9492605EC4EC209E873F5E457CDAE51BF8551F
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -541,10 +541,11 @@ public class AccessControlService {
 
     public LoginIdProjectAccessHistoryResponseDTO getLoginIdProjectAccessHistory(BaseLoginIdRequestDTO request) {
         String loginId = request.getLoginId();
-
+        String businessUnit = userInfo.getBusinessUnit();
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(businessUnit);
         LoginIdProjectAccessHistoryResponseDTO response = new LoginIdProjectAccessHistoryResponseDTO();
         List<GProjectIdRelAudit> loginIdSupplierAccessHistoryDTOS = accessControlDAO
-                .getLoginIdProjectAccessHistory(loginId);
+                .getLoginIdProjectAccessHistory(loginId, businessUnit, businessUnitList);
 
         response.setgProjectIdRelAuditList(loginIdSupplierAccessHistoryDTOS);
 
