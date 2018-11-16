@@ -1,4 +1,4 @@
-// LINT_TAG 541F5CA52E60A5EF281FE9EB86211C060C4D8E5A965ACA477D7ED3C9D7F5CA37
+// LINT_TAG D6E35CBF1B0AF639186C582CEA73E6155445809553AB4B093FB7561C0D035291
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -62,8 +62,8 @@ class CommodityCodeController extends CodeMaintenanceController {
             .then( data => {
                 $log.info( 'saveUpdateCommodityCode: ', data );
                 if ( data.message ) {
-                    this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    angular.element('#warningMessCommodityCode').modal('show');
+                    this.parentScope.warningMessageParent = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    angular.element('#warningMessCommodityCodeParent').modal('show');
                 } else {
                     this.domain.currentSelectedRecord = data.commRecord;
                     if ( this.domain.newRecord == true ) {
@@ -119,8 +119,8 @@ class CommodityCodeController extends CodeMaintenanceController {
             .then( data => {
                 $log.info( 'saveUpdateCommodityCode: ', data );
                 if ( data.message ) {
-                    this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    angular.element('#warningMessCommodityCode').modal('show');
+                    this.warningMessageParent = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    angular.element('#warningMessCommodityCodeParent').modal('show');
                 } else {
                     this.domain.originalGridData.splice(this.domain.currentRecordIndex,1);
                     if(this.domain.originalGridData.length > 0){
@@ -154,8 +154,8 @@ class CommodityCodeController extends CodeMaintenanceController {
             .then( data => {
                 $log.info( 'saveUpdateCommodityCode: ', data );
                 if ( data.message ) {
-                    this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    angular.element('#warningMessCommodityCode').modal('show');
+                    this.warningMessageParent = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    angular.element('#warningMessCommodityCodeParent').modal('show');
                 } else {
                     this.domain.originalGridData.splice(this.domain.currentRecordIndex,1);
                     if(this.domain.originalGridData.length > 0){

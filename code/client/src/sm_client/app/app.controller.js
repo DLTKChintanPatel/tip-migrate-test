@@ -1,4 +1,4 @@
-// LINT_TAG 452BDB2C3EA68A86B5002FC1956DCA0E3AED48FE81DB056292569F0BF99C672A
+// LINT_TAG 9F6A426B23A440AB781202CEFE25A7550A2DC064A6967EDD2CDB1AD03E6CE52D
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2291,7 +2291,7 @@ class AppController extends ComponentController {
                             {
                                 "li": [
                                     {
-                                        "isVisible": true,//TODO: need to update
+                                        "isVisible": false,//TODO: need to update
                                         "name": lang.DOCUMENT_MANAGEMENT,
                                         "url": "#"//TODO: need to update
                                     }
@@ -2309,7 +2309,7 @@ class AppController extends ComponentController {
                                 "name": lang.CODE_MAINTENANCE,
                                 "li": [
                                     {
-                                        "isVisible": true,////Please use DMfrmGTaskCodes649
+                                        "isVisible": false,////Please use DMfrmGTaskCodes649
                                         "name": lang.TASK_CODE, 
                                         "url": "#"//TODO: need to update
                                     },
@@ -2331,7 +2331,7 @@ class AppController extends ComponentController {
                                 "name": lang.GENERAL,
                                 "li": [
                                     {
-                                        "isVisible": true,//TODO: need to update
+                                        "isVisible": false,//TODO: need to update
                                         "name": lang.TASK_PLAN_TEMPLATE,
                                         "url": "#"//TODO: need to update
                                     }
@@ -2464,7 +2464,7 @@ class AppController extends ComponentController {
                                         "url": "app.codemaintenance.capabilitycode"
                                     },
                                     {
-                                        "isVisible": (!this.userData.restrictSupplier),//TODO: need to update
+                                        "isVisible": false,//(!this.userData.restrictSupplier), //TODO: need to update
                                         "name": lang.QUALITATIVE_INDICATOR,
                                         "url": "app.codemaintenance.qualitativeindicator"
                                     },
