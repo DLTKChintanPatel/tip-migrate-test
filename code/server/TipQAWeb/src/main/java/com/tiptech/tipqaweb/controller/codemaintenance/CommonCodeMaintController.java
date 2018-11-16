@@ -71,6 +71,7 @@ import com.tiptech.tipqadatamodel.dto.GetWarehouseListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetWarehouseListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GtCategoryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtLocationRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtRepairCdRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtStockRoomRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtToolClassRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtToolCriticalityRequestDTO;
@@ -141,6 +142,8 @@ import com.tiptech.tipqaservices.dto.GtCategoryResponseDTO;
 import com.tiptech.tipqaservices.dto.GtCategoryResponseListDTO;
 import com.tiptech.tipqaservices.dto.GtLocationResponseDTO;
 import com.tiptech.tipqaservices.dto.GtLocationResponseListDTO;
+import com.tiptech.tipqaservices.dto.GtRepairCdResponseDTO;
+import com.tiptech.tipqaservices.dto.GtRepairCdResponseListDTO;
 import com.tiptech.tipqaservices.dto.GtStockRoomResponseDTO;
 import com.tiptech.tipqaservices.dto.GtStockRoomResponseListDTO;
 import com.tiptech.tipqaservices.dto.GtToolClassResponseDTO;
@@ -1483,4 +1486,49 @@ public class CommonCodeMaintController {
         }
         return response;
     }
+    
+    @RequestMapping(value = "/cm/getRepair", method = RequestMethod.PUT)
+    public GtRepairCdResponseListDTO getRepair(@RequestBody GtRepairCdRequestDTO req) {
+         GtRepairCdResponseListDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = commonCodeMaintService.getRepair(req);
+            }
+        } catch (Exception e) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new GtRepairCdResponseListDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    @RequestMapping(value = "/cm/saveOrUpdateRepair", method = RequestMethod.PUT)
+    public GtRepairCdResponseDTO  saveOrUpdateRepair(@RequestBody GtRepairCdRequestDTO request) {
+        GtRepairCdResponseDTO response = null;
+        try {
+            response = commonCodeMaintService.saveOrUpdateRepair(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new GtRepairCdResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/cm/deleteRepair", method = RequestMethod.PUT)
+    public  GtRepairCdResponseDTO deleteRepair(@RequestBody GtRepairCdRequestDTO request) {
+         GtRepairCdResponseDTO response = null;
+        try {
+            response = commonCodeMaintService.deleteRepair(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new  GtRepairCdResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    
 }
