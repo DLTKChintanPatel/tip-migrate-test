@@ -72,6 +72,7 @@ import com.tiptech.tipqadatamodel.dto.GetWarehouseListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GtCategoryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtLocationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtStockRoomRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtToolClassRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtToolCriticalityRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ListCommCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ListFactoryCodeRequestDTO;
@@ -142,6 +143,8 @@ import com.tiptech.tipqaservices.dto.GtLocationResponseDTO;
 import com.tiptech.tipqaservices.dto.GtLocationResponseListDTO;
 import com.tiptech.tipqaservices.dto.GtStockRoomResponseDTO;
 import com.tiptech.tipqaservices.dto.GtStockRoomResponseListDTO;
+import com.tiptech.tipqaservices.dto.GtToolClassResponseDTO;
+import com.tiptech.tipqaservices.dto.GtToolClassResponseListDTO;
 import com.tiptech.tipqaservices.dto.GtToolCriticalityResponseDTO;
 import com.tiptech.tipqaservices.dto.GtToolCriticalityResponseListDTO;
 import com.tiptech.tipqaservices.dto.SaveOrUpdateTitleOccupationRequestDTO;
@@ -1432,6 +1435,49 @@ public class CommonCodeMaintController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new  GtLocationResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/cm/getAssetClassification", method = RequestMethod.PUT)
+    public GtToolClassResponseListDTO getAssetClassification(@RequestBody GtToolClassRequestDTO req) {
+         GtToolClassResponseListDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = commonCodeMaintService.getAssetClassification(req);
+            }
+        } catch (Exception e) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new GtToolClassResponseListDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    @RequestMapping(value = "/cm/saveOrUpdateAssetClassification", method = RequestMethod.PUT)
+    public GtToolClassResponseDTO  saveOrUpdateAssetClassification(@RequestBody GtToolClassRequestDTO request) {
+        GtToolClassResponseDTO response = null;
+        try {
+            response = commonCodeMaintService.saveOrUpdateAssetClassification(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new GtToolClassResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/cm/deleteAssetClassification", method = RequestMethod.PUT)
+    public  GtToolClassResponseDTO deleteAssetClassification(@RequestBody GtToolClassRequestDTO request) {
+         GtToolClassResponseDTO response = null;
+        try {
+            response = commonCodeMaintService.deleteAssetClassification(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new  GtToolClassResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }

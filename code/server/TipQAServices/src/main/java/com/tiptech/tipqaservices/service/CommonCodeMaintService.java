@@ -28,6 +28,7 @@ import com.tiptech.tipqadatamodel.dao.GtCategoryDAO;
 import com.tiptech.tipqadatamodel.dao.GtLocationDAO;
 import com.tiptech.tipqadatamodel.dao.GtStatusDAO;
 import com.tiptech.tipqadatamodel.dao.GtStockRoomDAO;
+import com.tiptech.tipqadatamodel.dao.GtToolClassDAO;
 import com.tiptech.tipqadatamodel.dao.GtToolCriticalityDAO;
 import com.tiptech.tipqadatamodel.dao.GtToolLimitationsDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
@@ -81,6 +82,7 @@ import com.tiptech.tipqadatamodel.domain.GtCategory;
 import com.tiptech.tipqadatamodel.domain.GtLocation;
 import com.tiptech.tipqadatamodel.domain.GtStatus;
 import com.tiptech.tipqadatamodel.domain.GtStockRoom;
+import com.tiptech.tipqadatamodel.domain.GtToolClass;
 import com.tiptech.tipqadatamodel.domain.GtToolCriticality;
 import com.tiptech.tipqadatamodel.domain.GtToolLimitations;
 import com.tiptech.tipqadatamodel.domain.NcTaskCode;
@@ -148,6 +150,7 @@ import com.tiptech.tipqadatamodel.dto.GetWarehouseListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GtCategoryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtLocationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtStockRoomRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtToolClassRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtToolCriticalityRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ListCommCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.PartGroupClauseCodeRelationListRequestDTO;
@@ -221,6 +224,8 @@ import com.tiptech.tipqaservices.dto.GtLocationResponseDTO;
 import com.tiptech.tipqaservices.dto.GtLocationResponseListDTO;
 import com.tiptech.tipqaservices.dto.GtStockRoomResponseDTO;
 import com.tiptech.tipqaservices.dto.GtStockRoomResponseListDTO;
+import com.tiptech.tipqaservices.dto.GtToolClassResponseDTO;
+import com.tiptech.tipqaservices.dto.GtToolClassResponseListDTO;
 import com.tiptech.tipqaservices.dto.GtToolCriticalityResponseDTO;
 import com.tiptech.tipqaservices.dto.GtToolCriticalityResponseListDTO;
 import com.tiptech.tipqaservices.dto.SaveCountryCodeRequestDTO;
@@ -354,7 +359,10 @@ public class CommonCodeMaintService {
     
     @Autowired
     private GtLocationDAO gtLocationDAO;
-
+    
+    @Autowired
+    private GtToolClassDAO gtToolClassDAO;
+    
     public BinLocationListResponseDTO getBinLocationList(BinLocationListRequestDTO request) throws Exception {
         BinLocationListResponseDTO response = new BinLocationListResponseDTO();
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
@@ -1536,4 +1544,51 @@ public class CommonCodeMaintService {
         }
         return response;
     }
+     public GtToolClassResponseListDTO getAssetClassification(GtToolClassRequestDTO req) {
+        GtToolClassResponseListDTO response = new GtToolClassResponseListDTO();
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<GtToolClass> toolClass = gtToolClassDAO.getAssetClassification(businessUnits, req);
+        List<GtToolClassResponseDTO> toolClassList = new ArrayList<GtToolClassResponseDTO>();
+        for (GtToolClass tc : toolClass) {
+            GtToolClassResponseDTO gtToolClassResponseDTO = new GtToolClassResponseDTO();
+            gtToolClassResponseDTO.setToolClass(tc.getToolClass());
+            gtToolClassResponseDTO.setToolClassDesc(tc.getToolClassDesc());
+            toolClassList.add(gtToolClassResponseDTO);
+        }
+        response.setGtToolClassList(toolClassList);
+        return response;
+    }
+
+    public GtToolClassResponseDTO saveOrUpdateAssetClassification(GtToolClassRequestDTO req) throws Exception {
+        GtToolClassResponseDTO response = new GtToolClassResponseDTO();
+        GtToolClass gtToolClass = null;
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        gtToolClass = gtToolClassDAO.getAssetClassification(req.getToolClass(), businessUnits);
+        if (gtToolClass != null && req.isIsNew()) {
+            response.setMessage("DUPLICATE_TOOL_CRITICALITY_CODE");
+        } else {
+            if (req.isIsNew()) {
+                gtToolClass = new GtToolClass(0, req.getToolClass(), req.getToolClassDesc(),
+                        req.getBusinessUnit(), req.getRStatus());
+                gtToolClassDAO.saveOrUpdateAssetClassification(gtToolClass, req.isIsNew());
+            } else {
+                gtToolClass.setToolClassDesc(req.getToolClassDesc());
+                gtToolClassDAO.saveOrUpdateAssetClassification(gtToolClass, req.isIsNew());
+            }
+            response.setToolClass(gtToolClass.getToolClass());
+            response.setToolClassDesc(gtToolClass.getToolClassDesc());
+        }
+        return response;
+    }
+
+    public GtToolClassResponseDTO deleteAssetClassification(GtToolClassRequestDTO req) {
+        GtToolClassResponseDTO response = new GtToolClassResponseDTO();
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        GtToolClass gtToolClass = gtToolClassDAO.getAssetClassification(req.getToolClass(), businessUnits);
+         if (gtToolClass != null) {
+            gtToolClassDAO.deleteAssetClassification(gtToolClass);
+        }
+        return response;
+    }
+
 }
