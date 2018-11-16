@@ -1,4 +1,4 @@
-// LINT_TAG 1DB779BA5ECD36EE425C2523EFC68FC61FFCF637059AFD32E7FAD944E576471A
+// LINT_TAG 5B07CE83DD3BC4F4C8214756444C9290F58EADD463F7A908C95D67E294C0DC09
 'use strict';
 import $log from 'hlog';
 import LoginIdController from '../loginId.controller';
@@ -285,7 +285,7 @@ class loginIdSupplierAccessController extends LoginIdController {
                 let warningMessage = this.vari[0].DUPLICATE_SUPPLIER_FOR_LOGIN;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
-                if (data && data.vName && data.supplierNumber) {
+                if (data && data.supplierNumber) {
                     const newSupplierAccess = {
                         isDefault: isFirst ? 'F' : 'T',
                         supplier: data.supplierNumber,
