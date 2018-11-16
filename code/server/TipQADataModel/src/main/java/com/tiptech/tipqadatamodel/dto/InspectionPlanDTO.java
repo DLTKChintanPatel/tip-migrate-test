@@ -1,4 +1,4 @@
-// LINT_TAG 72E52CE0061F941702394666A23CEDD2DA8B1EB5562070DE9BE7885EFFA35B0F
+// LINT_TAG C1E09E27798BDAF33FA842489DD73F4F7387771D39DB34A4EE7348C606A71B6B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -55,6 +55,7 @@ public class InspectionPlanDTO extends BaseDTO {
     private Long minDecimalPrecision;
     private String measurementType;
     private Long percentQty;
+    private Long numberRowsPerPiece;
     
 
     public InspectionPlanDTO(Object[] item) {
@@ -118,7 +119,10 @@ public class InspectionPlanDTO extends BaseDTO {
         }
         this.measurementType = (String)item[33];
         if (!isNull(item[34])) {
-            this.minDecimalPrecision = ((Number)item[34]).longValue();
+            this.percentQty = ((Number)item[34]).longValue();
+        }
+        if (!isNull(item[35])) {
+            this.numberRowsPerPiece = ((Number)item[35]).longValue();
         }
     }
 
@@ -410,6 +414,14 @@ public class InspectionPlanDTO extends BaseDTO {
         this.percentQty = percentQty;
     }
     
+    public Long getNumberRowsPerPiece() {
+        return numberRowsPerPiece;
+    }
+
+    public void setNumberRowsPerPiece(Long numberRowsPerPiece) {
+        this.numberRowsPerPiece = numberRowsPerPiece;
+    }  
+    
     @Override
     public int hashCode() {
         int hash = 7;
@@ -448,6 +460,7 @@ public class InspectionPlanDTO extends BaseDTO {
         hash = 59 * hash + (int)(this.getAttachmentGrpViewable() ^ (this.getMinDecimalPrecision() >>> 32));
         hash = 59 * hash + Objects.hashCode(this.getMeasurementType());
         hash = 59 * hash + (int)(this.getPercentQty() ^ (this.getPercentQty() >>> 32));
+        hash = 59 * hash + (int)(this.getNumberRowsPerPiece() ^ (this.getNumberRowsPerPiece() >>> 32));
         return hash;
     }
     
@@ -607,7 +620,9 @@ public class InspectionPlanDTO extends BaseDTO {
         if (!TipUtils.longEqual(this.getPercentQty(), o.getPercentQty())) {
             return false;
         }
-        
+        if (!TipUtils.longEqual(this.getNumberRowsPerPiece(), o.getNumberRowsPerPiece())) {
+            return false;
+        }
         return true;
     }
 
