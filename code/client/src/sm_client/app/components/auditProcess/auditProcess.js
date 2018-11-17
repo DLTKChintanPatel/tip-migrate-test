@@ -1,3 +1,4 @@
+// LINT_TAG 7BBFF28A51AB041E2507F446EA308AEED10496786FA974ECC83485567D5FADB2
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -18,6 +19,7 @@ import auditSchedulingQuery from './auditSchedulingQuery/auditSchedulingQuery';
 // import auditResult from './auditResult/auditResult';
 import auditProcessDomain from './auditProcess.domain';
 import infoDrilldownForm from '../common/infoDrilldownForm/infoDrilldownForm';
+import amType from '../auditAdministration/amType/amType'
 import 'angular-ui-sortable';
 
 let auditProcess = angular.module('app.auditprocess', [
@@ -29,7 +31,8 @@ let auditProcess = angular.module('app.auditprocess', [
     auditResult.name,
     offlineAudit.name,
     'auditSchedulingQuery',
-    'infodrilldownform'
+    'infodrilldownform',
+    amType.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

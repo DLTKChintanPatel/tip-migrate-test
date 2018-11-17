@@ -1,4 +1,4 @@
-// LINT_TAG F1E1DC5A1889920CE664D7984CDA76709268369642DBBCE1C918F202F9CDC5A8
+// LINT_TAG 139B5A2AC46AEF2A5910BD263AA7CFB3E6612CAE7184F34569ACFE2D10FBA62B
 
 'use strict';
 import angular from 'angular';
@@ -14,6 +14,7 @@ import amToCaRelationReport from './amToCaRelationReport/amToCaRelationReport';
 import auditCompletionReport from './auditCompletionReport/auditCompletionReport';
 import auditScheduleReport from './auditScheduleReport/auditScheduleReport';
 import auditScheduleCalendarReport from './auditScheduleCalendarReport/auditScheduleCalendarReport';
+import amType from './amType/amType';
 import 'angular-ui-sortable';
 
 let auditadministration = angular.module('app.auditadministration', [
@@ -23,6 +24,7 @@ let auditadministration = angular.module('app.auditadministration', [
         auditCompletionReport.name,
         auditScheduleReport.name,
         auditScheduleCalendarReport.name,
+        amType.name,
 ])
     .config(($stateProvider, $urlRouterProvider) => {
         $urlRouterProvider.otherwise('/');

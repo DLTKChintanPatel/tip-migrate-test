@@ -1,4 +1,4 @@
-// LINT_TAG D6BBAC5A74306FDE12AEAC72238E96E583D8A1E0EA3BB81AB61E3A3274449903
+// LINT_TAG EFF3D49C187373C15E76BCFBF0F72E83E1190D8C932D0AF39B68010E18499DC0
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -3144,7 +3144,19 @@ class AppController extends ComponentController {
                         ]
                     },
                     {
-                        "menuName": lang.SET_UP
+                        "menuName": lang.SET_UP,
+                        "ul": [
+                            {
+                                "li": [
+                                            {
+                                                "isVisible": true,
+                                                "name": lang.AUDIT_TYPE,
+                                                "url": "app.amtype.amtypelist",
+                                                "accessType": "E"
+                                            }
+                                ]
+                            }
+                        ]
                     }
                 ]
             }
