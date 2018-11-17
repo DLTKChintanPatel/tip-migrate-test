@@ -1,9 +1,4 @@
-// LINT_TAG 2DB2E469FCAC44E5AAEE30B84EB84F831B592DD2F6CD080CB0C1B643BE04A9E3
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
- */
+// LINT_TAG 99B8F3BEAFB17B3FFD0CADECEA3765FF47544AE873335DAC47AB479ADD307E97
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GtCategory;

@@ -1,13 +1,14 @@
-// LINT_TAG 4B3C77A28258A12F511A018CA2E430289C78A8876BCA16776038408ED4495B44
+// LINT_TAG 9E8AA74B0CD80633F9C4681F6D8BE952AA31E55C34A84BD0AE1673DC313F6C0
 package com.tiptech.tipqadatamodel.domain;
 
+import java.io.Serializable;
 import java.util.Date;
 
 /**
  *
  * @author Paul
  */
-public class RiSampLevel {
+public class RiSampLevel implements Serializable {
 
     private String planCode;
     private String currLevel;
@@ -20,7 +21,7 @@ public class RiSampLevel {
     private Long currLvlRev;
     private String useAsSamp;
     private String rStatus;
-    private String business_unit;
+    private String businessUnit;
     private String discontinue;
     private Date changeEvent;
     private long riMasterPk;
@@ -116,12 +117,12 @@ public class RiSampLevel {
         this.rStatus = rStatus;
     }
 
-    public String getBusiness_unit() {
-        return business_unit;
+    public String getBusinessUnit() {
+        return businessUnit;
     }
 
-    public void setBusiness_unit(String business_unit) {
-        this.business_unit = business_unit;
+    public void setBusinessUnit(String businessUnit) {
+        this.businessUnit = businessUnit;
     }
 
     public String getDiscontinue() {

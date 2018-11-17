@@ -6206,3 +6206,6 @@ AV_TYPE = A/V Type
 DUPLICATE_AUDIT_TYPE_CODE_EXISTS = A duplicate Audit Type Code already Exists in the database. Please re-enter.
 USE_AM_TYPE_HISTORY = This AM Type Code type already exists in the history record. Do you want to use the history data.
 PARETO_BY_CA_COUNT = Pareto by CA Count
+USE_AM_TYPE_HISTORY = This AM Type Code type already exists in the history record. Do you want to use the history data.
+AM_TYPE_LIST = Am Type List
+AM_TYPE_FILTER = Am Type Filter
