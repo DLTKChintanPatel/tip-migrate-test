@@ -1,4 +1,4 @@
-// LINT_TAG 6780F00C1D6E29841714E37FD067FC4DC329664BC3646B32F6B5C08EB5809C0B
+// LINT_TAG B0D999FB09D05435E8FEFE7DF1E9C918570F6955C96BEBC012A5291D5DBEA46B
 'use strict';
 import LocationCodeController from '../locationCode.controller'
 import { openLoginIdFindForm } from '../../../common/loginIdFindForm/loginIdFindForm.controller';
@@ -49,13 +49,15 @@ class LocationCodeFormViewController extends LocationCodeController {
             if (self.record.locateCode && self.record.locateCode != "") {
                 self.saveData(self.record);
             } else {
-                self.warningMessage = self.vari[0].ENTER_LOCATION_CODE;
-                self.warningMessOkClickAction = () => {
-                    setTimeout(() => { $('#locateCode').focus(); }, 500);
-                };
-                angular.element('#warningMesslocationCodeFormView').modal('show');
+                self.showWarning();
             } 
         } );
+
+        $scope.$on( 'ERROR_ON_SAVE', function ( event, arg ) {
+            self.warningMessage = self.vari[0][arg];
+         } );
+
+
         $scope.$on( 'CANCEL_DATA', function ( ) {
             self.record = angular.copy(self.domain.currentSelectedRecord);
         } );
@@ -114,14 +116,17 @@ class LocationCodeFormViewController extends LocationCodeController {
             
         }
     }
-
-    warningMessOkClick() {
-        let action = this.warningMessOkClickAction;
-        this.warningMessOkClickAction = null;
-        if(action) {
-            action();
-        }
+    
+    showWarning(){
+        this.warningMessage = this.vari[0].ENTER_LOCATION_CODE;
+        this.warningMessOkClickAction = function(){
+            setTimeout(() => { $('#locateCode').focus(); }, 500);
+        };
+        this.warningMessOkClick = this.warningMessOkClickAction;
+        angular.element('#warningMessLocationCodeFormView').modal('show');
     }
+
+
 
 }
 

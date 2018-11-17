@@ -1,4 +1,4 @@
-// LINT_TAG 2EEE72E374DA636E857E32FA68731ACA8FAF26AA6E2E76390497F8789254E7FF
+// LINT_TAG 5B07CE83DD3BC4F4C8214756444C9290F58EADD463F7A908C95D67E294C0DC09
 'use strict';
 import $log from 'hlog';
 import LoginIdController from '../loginId.controller';
@@ -285,13 +285,13 @@ class loginIdSupplierAccessController extends LoginIdController {
                 let warningMessage = this.vari[0].DUPLICATE_SUPPLIER_FOR_LOGIN;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
-                if (data && data.vName) {
+                if (data && data.supplierNumber) {
                     const newSupplierAccess = {
                         isDefault: isFirst ? 'F' : 'T',
                         supplier: data.supplierNumber,
                         supplierName: data.vName,
                         whoModified: this.dataService.getUser().getUserData().loginId,
-                        dateModified: this.dateToFrmtDateDetailed(result.data.currentDate),
+                        dateModified: result.data.currentDate,
                         siteCode: this.activateBySiteCode ? data.siteCode : null,
                         new: true,
                         loginId: this.domain.currentSelectedLoginIdRecord.loginid,
