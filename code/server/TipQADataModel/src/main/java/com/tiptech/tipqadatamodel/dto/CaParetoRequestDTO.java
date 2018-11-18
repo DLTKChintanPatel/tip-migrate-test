@@ -1,4 +1,4 @@
-// LINT_TAG AD7782A4ACC259D9ABB349D4E5536EC8339223959B533F9825AFB83DF8D666D8
+// LINT_TAG B0B2A84EFB053EA4723B214A2845FE6D5987B5EA188C4A99A169958451A9E253
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -31,7 +31,7 @@ public class CaParetoRequestDTO extends BaseRequestDTO{
     private String caPn;
     private String caCommodity;
     private String caLocation;
-    private String whoModified;
+    private String caWhoResp;
     private String caDeptResp;
     private String caRecNum;
     private String caPo;
@@ -114,12 +114,12 @@ public class CaParetoRequestDTO extends BaseRequestDTO{
         this.caLocation = caLocation;
     }
 
-    public String getWhoModified() {
-        return whoModified;
+    public String getCaWhoResp() {
+        return caWhoResp;
     }
 
-    public void setWhoModified(String whoModified) {
-        this.whoModified = whoModified;
+    public void setCaWhoResp(String caWhoResp) {
+        this.caWhoResp = caWhoResp;
     }
 
     public String getCaDeptResp() {

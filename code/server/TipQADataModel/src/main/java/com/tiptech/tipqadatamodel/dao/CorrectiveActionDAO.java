@@ -1,4 +1,4 @@
-// LINT_TAG 5AB94BC4D2082301ED6DDAE2FFAACFF45186537F80867F9377A2E7747569C753
+// LINT_TAG 28BC066E89A10BCBA22213698C14FCCCCE8590749B242BC4D854E4F86C3188C1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1291,7 +1291,6 @@ public class CorrectiveActionDAO extends BaseDAO {
         predicates.add(builder.in(root.get("businessUnit")).value(businessUnitList));
         /** Build Predicate List Ends */
         criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
-        criteria.orderBy(builder.asc(root.get("configNameOrder")));
         CaLetter record = session.createQuery(criteria).getSingleResult();
 
         if (!isNull(record)) {
@@ -1547,11 +1546,11 @@ public class CorrectiveActionDAO extends BaseDAO {
                sb.append(" and ca.CA_LOCATION = '" + req.getCaLocation() + "' \n");
             }
         }
-        if(!isNullorEmpty(req.getWhoModified())) {
-            if(req.getWhoModified().contains("%") || req.getWhoModified().contains("_")) {
-               sb.append(" and ca.WHO_MODIFIED Like " + req.getWhoModified() + " \n"); 
+        if(!isNullorEmpty(req.getCaWhoResp())) {
+            if(req.getCaWhoResp().contains("%") || req.getCaWhoResp().contains("_")) {
+               sb.append(" and ca.CA_WHO_RESP Like " + req.getCaWhoResp() + " \n"); 
             } else {
-               sb.append(" and ca.WHO_MODIFIED = '" + req.getWhoModified() + "' \n");
+               sb.append(" and ca.CA_WHO_RESP = '" + req.getCaWhoResp() + "' \n");
             }
         }
         if(!isNullorEmpty(req.getCaDeptResp())) {
@@ -1628,9 +1627,11 @@ public class CorrectiveActionDAO extends BaseDAO {
         StringBuilder sb = new StringBuilder( 2048 );
 
         sb.append(" SELECT DISTINCT ca.CANUMBER, ca.CA_SUMMARY, ca.CA_DATE_CREAT, ca.CUSTOMER_DUE_DATE, ca.CA_NCNUMBER \n");
-        sb.append(" FROM CORRECT AS ca \n");
+        sb.append(" FROM CORRECT ca \n");
         sb.append(" WHERE ca.CUSTOMER_DUE_DATE < (:date) ");
         sb.append(" AND ca.BUSINESS_UNIT IN (:businessUnits)");
+        sb.append(" AND ca.CA_STATUS <> 'CLS'");
+        sb.append(" AND ca.CA_STATUS <> 'VD'");
         
         if(!isNullorEmpty(request.getSiteCode())) {
             if(request.getSiteCode().contains("%") || request.getSiteCode().contains("_")) {
@@ -1675,7 +1676,11 @@ public class CorrectiveActionDAO extends BaseDAO {
             }
         }
         if(!isNullorEmpty(request.getCaType())) {
-            sb.append(" AND ca.CA_TYPE = (:caType) \n");
+            if(request.getCaType().contains("%") || request.getCaType().contains("_")) {
+               sb.append(" AND ca.CA_TYPE LIKE (:caType) \n"); 
+            } else {
+               sb.append(" AND ca.CA_TYPE = (:caType) \n");
+            }
         }
         if(!isNullorEmpty(request.getCaLocation())) {
             if(request.getCaLocation().contains("%") || request.getCaLocation().contains("_")) {
@@ -1755,7 +1760,7 @@ public class CorrectiveActionDAO extends BaseDAO {
         }
         
         List<Object[]> results = query.list();
-        if(results != null && !response.isEmpty()) {
+        if(results != null && !results.isEmpty()) {
             for(Object[] result : results) {
                 Correct entry = new Correct();
                 entry.setCanumber((String)result[0]);

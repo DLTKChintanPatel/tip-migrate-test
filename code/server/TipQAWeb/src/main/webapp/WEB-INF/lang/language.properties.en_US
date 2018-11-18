@@ -6209,3 +6209,6 @@ PARETO_BY_CA_COUNT = Pareto by CA Count
 USE_AM_TYPE_HISTORY = This AM Type Code type already exists in the history record. Do you want to use the history data.
 AM_TYPE_LIST = Am Type List
 AM_TYPE_FILTER = Am Type Filter
+REPORT_SELECTION = Report Selection
+LATE_RESPONSE_LETTER = Late Response Letter
+LATE_ACTION_LETTER = Late Action Letter
