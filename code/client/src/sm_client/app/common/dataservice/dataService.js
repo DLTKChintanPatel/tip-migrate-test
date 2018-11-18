@@ -1,4 +1,4 @@
-// LINT_TAG 44DD0A1D2970A77DBBBD33FE28B1E1CD3DBBD7E15988ACDE1E88E314CADA9B3D
+// LINT_TAG 7C4D96894D33B4BBB2C8E52357CC9A90DACFA7D3AEE916E7A4DE177B52F69907
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1867,6 +1867,15 @@ class DataService {
 
     getCaCategoryList(params) {
         return this.doPut('ca/getCaCategoryList', params);
+    }
+
+    //CA Letter
+    getCaLetterList(params) {
+        return this.doPut('ca/getCaLetterList', params);
+    }
+
+    updateSaveCaLetterRecord(params) {
+        return this.doPut('ca/updateSaveCaLetterRecord', params);
     }
 
     validatePO ( params ) {
