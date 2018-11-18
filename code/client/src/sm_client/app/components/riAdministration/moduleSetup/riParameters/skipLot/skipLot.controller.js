@@ -1,4 +1,4 @@
-// LINT_TAG 5E7892A4D73658F7C4116C28E527964B3E9B68231D5EEB71F832135F0E0FE697
+// LINT_TAG B8E2BC264AF5015C1610D98B2E2FBFE304D0EE465D58A0181139535C4D8E52DF
 'use strict';
 import $log from 'hlog';
 import RiParametersController from '../riParameters.controller';
@@ -17,6 +17,12 @@ class SkipLotController extends RiParametersController {
         let self = this;
 
         $scope.$on('RI_REVISION_HISTORY_RECORD_CHANGED', function (event, arg) {});
+        this.checkBoxes = [
+            'skipactive',
+            'skipLotReject',
+            'skipLotScrap',
+            'skipLotMrb',
+        ];
     }
 
 }
