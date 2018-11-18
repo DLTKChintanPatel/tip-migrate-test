@@ -6212,3 +6212,4 @@ AM_TYPE_FILTER = Am Type Filter
 REPORT_SELECTION = Report Selection
 LATE_RESPONSE_LETTER = Late Response Letter
 LATE_ACTION_LETTER = Late Action Letter
+PASS_OR_FAIL_REQUIRED = Pass or Fail Required
