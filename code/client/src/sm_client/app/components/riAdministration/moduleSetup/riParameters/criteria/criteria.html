@@ -5,10 +5,10 @@
             <div class="col-md-6">
                 <div class="row" style="">
                     <div class="col-md-12">
-                        <div>
+                        <div><label>
                             <input type="checkbox" ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()"
                                 ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.currentSelectedRevision.useDefIfnoCrit" />
-                            <label>{{vm.vari[0].USE_DEFAULT_CRITERIA_IF_NONE_IS_ON_FILE_FOR_A_PART_NUMBER}}</label>
+                            {{vm.vari[0].USE_DEFAULT_CRITERIA_IF_NONE_IS_ON_FILE_FOR_A_PART_NUMBER}}</label>
                         </div>
                     </div>
                 </div>
@@ -35,10 +35,10 @@
                 </div>
                 <div class="row" style="">
                     <div class="col-md-12">
-                        <div>
+                        <div><label>
                             <input type="checkbox" ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()"
                                 ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.currentSelectedRevision.statusRequired" />
-                            <label>{{vm.vari[0].REQUIRE_CRITERIA_STATUS_TO_BE_FILLED_IN_BEFORE_COMPLETING_INSPECTION}}</label>
+                            {{vm.vari[0].REQUIRE_CRITERIA_STATUS_TO_BE_FILLED_IN_BEFORE_COMPLETING_INSPECTION}}</label>
                         </div>
                     </div>
                 </div>
@@ -74,28 +74,28 @@
                 </div>
                 <div class="row" style="">
                     <div class="col-md-12">
-                        <div>
+                        <div><label>
                             <input type="checkbox" ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()"
                                 ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.currentSelectedRevision.requireSerialMeasurements" />
-                            <label>{{vm.vari[0].REQUIRE_ENTERING_SERIAL_NUMBERS_WHEN_RECORDING_MEASUREMENTS_ON_SERIALIZED_INSPECTIONS}}</label>
+                            {{vm.vari[0].REQUIRE_ENTERING_SERIAL_NUMBERS_WHEN_RECORDING_MEASUREMENTS_ON_SERIALIZED_INSPECTIONS}}</label>
                         </div>
                     </div>
                 </div>
                 <div class="row" style="">
                     <div class="col-md-12">
-                        <div>
+                        <div><label>
                             <input type="checkbox" ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()"
                                 ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.currentSelectedRevision.ignoreCritCert" />
-                            <label>{{vm.vari[0].IGNORE_CRITERIA_APPLIES_TO_CERTIFIED_FLAG_WHEN_PERFORMING_SOURCE_INSPECTION}}</label>
+                            {{vm.vari[0].IGNORE_CRITERIA_APPLIES_TO_CERTIFIED_FLAG_WHEN_PERFORMING_SOURCE_INSPECTION}}</label>
                         </div>
                     </div>
                 </div>
                 <div class="row" style="">
                     <div class="col-md-12">
-                        <div>
+                        <div><label>
                             <input type="checkbox" ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()"
                                 ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.currentSelectedRevision.activatePlanningCheck" />
-                            <label>{{vm.vari[0].UPDATE_RI_PLANNING_REQUIRED_FOR_ITEM_MASTER_WHEN_CRITERIA_RELATIONS_CHANGE}}</label>
+                            {{vm.vari[0].UPDATE_RI_PLANNING_REQUIRED_FOR_ITEM_MASTER_WHEN_CRITERIA_RELATIONS_CHANGE}}</label>
                         </div>
                     </div>
                 </div>
@@ -139,19 +139,19 @@
                     <legend class="scheduler-border">{{vm.vari[0].CRITERIA_REVIEW_APPROVAL}}</legend>
                     <div class="row" style="">
                         <div class="col-md-12">
-                            <div>
+                            <div><label>
                                 <input type="checkbox" ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()"
                                     ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.currentSelectedRevision.reqCritApproval" />
-                                <label>{{vm.vari[0].REQUIRE_APPROVAL_OF_CRITERIA_CHANGES_PRIOR_TO_USE_IN_PROCESSING_INSPECTIONS}}</label>
+                                {{vm.vari[0].REQUIRE_APPROVAL_OF_CRITERIA_CHANGES_PRIOR_TO_USE_IN_PROCESSING_INSPECTIONS}}</label>
                             </div>
                         </div>
                     </div>
                     <div class="row" style="">
                         <div class="col-md-12">
-                            <div>
+                            <div><label>
                                 <input type="checkbox" ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()"
                                     ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.currentSelectedRevision.reqApprovalDiff" />
-                                <label>{{vm.vari[0].REQUIRE_REVISED_BY_AND_APPROVED_BY_USERS_TO_BE_DIFFERENT}}</label>
+                                {{vm.vari[0].REQUIRE_REVISED_BY_AND_APPROVED_BY_USERS_TO_BE_DIFFERENT}}</label>
                             </div>
                         </div>
                     </div>

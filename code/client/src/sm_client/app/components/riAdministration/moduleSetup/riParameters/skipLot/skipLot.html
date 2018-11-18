@@ -6,9 +6,9 @@
                 <div class="row" style="">
                     <div class="col-md-12">
                         <div>
-                            <input type="checkbox" ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()"
-                                ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.currentSelectedRevision.skipactive" />
-                            <label>{{vm.vari[0].ACTIVATE_SKIPLOT_CONTROL}}</label>
+                            <label><input type="checkbox" ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()"
+                                    ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.currentSelectedRevision.skipactive" />
+                                {{vm.vari[0].ACTIVATE_SKIPLOT_CONTROL}}</label>
                         </div>
                     </div>
                 </div>
@@ -25,18 +25,18 @@
                     <div class="row" style="">
                         <div class="col-md-12">
                             <div>
-                                <input type="checkbox" ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()"
-                                    ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.currentSelectedRevision.skipLotReject" />
-                                <label>{{vm.vari[0].RTV_DISPOSITION_QUANTITY}}</label>
+                                <label><input type="checkbox" ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()"
+                                        ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.currentSelectedRevision.skipLotReject" />
+                                    {{vm.vari[0].RTV_DISPOSITION_QUANTITY}}</label>
                             </div>
                         </div>
                     </div>
                     <div class="row" style="">
                         <div class="col-md-12">
                             <div>
-                                <input type="checkbox" ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()"
-                                    ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.currentSelectedRevision.skipLotScrap" />
-                                <label>{{vm.vari[0].SCRAP_DISPOSITION_QUANTITY}}</label>
+                                <label><input type="checkbox" ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()"
+                                        ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.currentSelectedRevision.skipLotScrap" />
+                                    {{vm.vari[0].SCRAP_DISPOSITION_QUANTITY}}</label>
                             </div>
                         </div>
                     </div>
@@ -46,9 +46,9 @@
                 <div class="row" style="">
                     <div class="col-md-12">
                         <div>
-                            <input type="checkbox" ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()"
-                                ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.currentSelectedRevision.skipLotMrb" />
-                            <label>{{vm.vari[0].RESET_SKIPLOT_STATUS_VALUES_LOTS_SKIPPED_AND_QUALIFICATION_LOTS_BASED_ON_CAUSE_CODE_SETTING}}</label>
+                            <label><input type="checkbox" ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()"
+                                    ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.currentSelectedRevision.skipLotMrb" />
+                                {{vm.vari[0].RESET_SKIPLOT_STATUS_VALUES_LOTS_SKIPPED_AND_QUALIFICATION_LOTS_BASED_ON_CAUSE_CODE_SETTING}}</label>
                         </div>
                     </div>
                 </div>
@@ -63,7 +63,8 @@
                 <div class="row" style="">
                     <div class="col-md-12">
                         <label>{{vm.vari[0].LOGIN_ID_FOR_EMAIL_PROCESSING}}</label>
-                        <input type="text" ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()" class="form-control" ng-model="vm.domain.currentSelectedRevision.skipLotEmailTo" ng-change="vm.valueChanged()" />
+                        <input type="text" ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()" class="form-control"
+                            ng-model="vm.domain.currentSelectedRevision.skipLotEmailTo" ng-change="vm.valueChanged()" />
                     </div>
                 </div>
             </div>
