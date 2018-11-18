@@ -80,6 +80,7 @@ import com.tiptech.tipqadatamodel.dto.AuditSpecificCriteriaUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AuditTypeCommCritSaveRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AuditTypeCommonCritRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AuditTypeCommonCritResponseDTO;
+import com.tiptech.tipqadatamodel.dto.AuditTypeHistoryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CommonCriteriaQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DMAttachmentRequestDTO;
@@ -785,6 +786,13 @@ public class AuditService {
             resposne.setMessage(ex.getMessage());
         }
         return resposne;
+    }
+    
+    public AmTypeListResponseDTO getAuditTypeHistory(AuditTypeHistoryRequestDTO req){
+        AmTypeListResponseDTO response = new AmTypeListResponseDTO();
+        List<String> businessUnitList = businessUnitService.getAmListOfCBUAndMBU();
+        response.setAmTypes(auditDAO.getAmTypeHist(req.getAuditTypeCode(), businessUnitList));
+        return response;
     }
     
     public List<AmAuditToPgrpTabDTO> loadDataIntoPgrpTabDTO(List<Object[]> req){
