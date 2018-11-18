@@ -1,4 +1,4 @@
-// LINT_TAG EFF3D49C187373C15E76BCFBF0F72E83E1190D8C932D0AF39B68010E18499DC0
+// LINT_TAG A686C1A75D486A3EC9499E2D55B35F5670A0ED5C36B8550E596AC88154C9244D
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2708,6 +2708,12 @@ class AppController extends ComponentController {
                                         "name": lang.CA_PARETO,
                                         "url": "app.careports.careportspareto",
                                         "accessType": this.userData.menuAccessMap["CAfrmCaParetoRpt112"] ? this.userData.menuAccessMap["CAfrmCaParetoRpt112"].accessType : "N"
+                                    },
+                                    {
+                                        "isVisible": this.userCanViewPage('CAfrmCaLateNoticeRpt112'),
+                                        "name": lang.CA_LATE_LETTER,
+                                        "url": "app.careports.careportslateletter",
+                                        "accessType": this.userData.menuAccessMap["CAfrmCaLateNoticeRpt112"] ? this.userData.menuAccessMap["CAfrmCaLateNoticeRpt112"].accessType : "N"
                                     },
                                 ]
                             }

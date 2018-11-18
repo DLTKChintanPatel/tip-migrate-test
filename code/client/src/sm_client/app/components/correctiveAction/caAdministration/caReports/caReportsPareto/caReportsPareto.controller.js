@@ -1,4 +1,4 @@
-// LINT_TAG AE1BD42450D48902C0A9309AD34E697C1D9CE57239A83B8D0DA393BA2F974CA1
+// LINT_TAG 7D35C15FA674171B9D7593E7F5AAC051DB3ACC8985ED9C50AA46D8AA0E70C2BA
 'use strict';
 import $log from 'hlog';
 import caReportsController from '../caReports.controller';
@@ -119,7 +119,7 @@ class caReportsParetoController extends caReportsController {
             caPn: this.record.caPn != undefined ? this.record.caPn : "",
             caCommodity: this.record.caCommodity != undefined ? this.record.caCommodity : "",
             caLocation: this.record.caLocation != undefined ? this.record.caLocation : "",
-            whoModified: this.record.whoModified != undefined ? this.record.whoModified : "",
+            caWhoResp: this.record.caWhoResp != undefined ? this.record.caWhoResp : "",
             caDeptResp: this.record.caDeptResp != undefined ? this.record.caDeptResp : "",
             caRecNum: this.record.caRecNum != undefined ? this.record.caRecNum : "",
             caPo: this.record.caPo != undefined ? this.record.caPo : "",
