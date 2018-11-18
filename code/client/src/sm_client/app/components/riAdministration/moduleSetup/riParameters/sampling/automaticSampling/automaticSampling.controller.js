@@ -1,4 +1,4 @@
-// LINT_TAG 869F5641DC9F50E882E12561578F4944EAAB8244EA8B3EB379E6280507D4D83F
+// LINT_TAG 5F09CBCA8A041879C96845CBCE4AF7AA384E2E2693DBAA7DA92F1B401E4FB76F
 'use strict';
 import $log from 'hlog';
 import RiParametersController from '../../riParameters.controller';
@@ -17,7 +17,11 @@ class AutomaticSamplingController extends RiParametersController {
         let self = this;
 
         $scope.$on('RI_REVISION_HISTORY_RECORD_CHANGED', function (event, arg) {});
-
+        this.checkBoxes = [
+            'z14StopSampling',
+            'lockoutZCritAql',
+            'lockoutZCritInspLevel',
+        ];
         this.riInitAutoLevelOptions = [];
         this.z14InitSampLvlOptions = ['Z14R', 'Z14N', 'Z14T'];
         this.initMinorSampLvl1916Options = [];

@@ -1,13 +1,15 @@
-// LINT_TAG 1BC175175A43272FAF8465CA58EF149745477D369D035C5D1EFB274387BF2F13
+// LINT_TAG 3012C34615C80C06EF97C9CC94DE3436C436958D4C00C18A2524BFDEF6DAE0C
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
 import 'angular-sanitize';
 import skipLotComponent from './skipLot.component';
 import skipLotService from './skipLot.svc';
+import loginIdFindForm from '../../../../common/loginIdFindForm/loginIdFindForm';
 
 let RiParamsSkipLot = angular.module('riParametersSkipLot', [
-	'ui.router','dx','ngSanitize','app.common'
+    'ui.router','dx','ngSanitize','app.common',
+    loginIdFindForm.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

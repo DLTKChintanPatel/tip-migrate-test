@@ -1,4 +1,4 @@
-// LINT_TAG 4659E039C8ED833B114E8ACF5026971E84A4A73F01460D3A59AAD2608162EDC2
+// LINT_TAG 9609E6A15133789BBDD81EA3F5AF5E7CC1D54DFB65AAE5FD41579D033A0E7424
 'use strict';
 import $log from 'hlog';
 import RiParametersController from '../../riParameters.controller';
@@ -17,7 +17,11 @@ class GeneralController extends RiParametersController {
         let self = this;
 
         $scope.$on('RI_REVISION_HISTORY_RECORD_CHANGED', function (event, arg) {});
-
+        this.checkBoxes = [
+            'insertAutoSamp',
+            'allowAllNcSamp',
+            'activateSamplingOverride',
+        ];
         this.ncStatusRateOptions = ['WA','WCL','CLS'];
     }
 

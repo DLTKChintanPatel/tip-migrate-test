@@ -60,11 +60,12 @@
                     </div>
                 </div>
 
-                <div class="row" style="">
+                <div class="row has-feedback" style="">
                     <div class="col-md-12">
                         <label>{{vm.vari[0].LOGIN_ID_FOR_EMAIL_PROCESSING}}</label>
                         <input type="text" ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()" class="form-control"
-                            ng-model="vm.domain.currentSelectedRevision.skipLotEmailTo" ng-change="vm.valueChanged()" />
+                            ng-model="vm.domain.currentSelectedRevision.skipLotEmailTo" ng-change="vm.valueChanged()" /><span ng-click="vm.openLoginIdFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
+                                    class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
                 </div>
             </div>
@@ -93,3 +94,4 @@
         </div>
     </fieldset>
 </div>
+<tiploginidfindform lang="vm.vari[0]" pagescope="vm"></tiploginidfindform>

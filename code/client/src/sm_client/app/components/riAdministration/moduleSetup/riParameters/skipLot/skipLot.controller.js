@@ -1,8 +1,8 @@
-// LINT_TAG B8E2BC264AF5015C1610D98B2E2FBFE304D0EE465D58A0181139535C4D8E52DF
+// LINT_TAG 353E15AA9D532180312319193744444A213B8995DCFEA8821FA09A80D202AA1A
 'use strict';
 import $log from 'hlog';
 import RiParametersController from '../riParameters.controller';
-
+import { openLoginIdFindForm } from '../../../../common/loginIdFindForm/loginIdFindForm.controller';
 class SkipLotController extends RiParametersController {
     constructor(skipLotService, dataService, $state, riParametersDomain, $stateParams, $q, $scope, $location, $timeout, riParametersService) {
         super("skipLot", skipLotService, dataService, $state, riParametersDomain, $stateParams, $q, $scope, $timeout)
@@ -23,6 +23,16 @@ class SkipLotController extends RiParametersController {
             'skipLotScrap',
             'skipLotMrb',
         ];
+    }
+
+    openLoginIdFindForm(){
+        angular.element('#loginIdQuery').modal('show');
+        openLoginIdFindForm(this);
+    }
+
+    loginIdFindFormGridClickOK(data){
+        this.domain.currentSelectedRevision.skipLotEmailTo = data[0].loginId;
+        angular.element('#loginIdQuery').modal('hide');
     }
 
 }
