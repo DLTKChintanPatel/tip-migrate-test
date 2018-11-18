@@ -1,4 +1,4 @@
-// LINT_TAG 6864E30045FA345A39C380553C5F480E3307DE3FCD24E91922FF9B4F0F3841A0
+// LINT_TAG 9EC95F9158B9653BA5F0BC99D64586718053BE983D680D9DE6FF89076659E702
 package com.tiptech.tipqaservices.service;
 
 import com.habarisoft.scroogexhtml.ScroogeXHTML;
@@ -270,5 +270,10 @@ public class MemoService {
         System.err.println("htmlStringMemo==> " + string);
         
         return string;
+    }
+    
+    public long copyMemo(String srcModule, long srcMtsn, String srcBusinessUnit, String dstModule, String dstBusinessUnit) throws Exception {
+        long newMtsn = memosDAO.copyMemo(srcModule, srcMtsn, srcBusinessUnit, dstModule, dstBusinessUnit);
+        return newMtsn;
     }
 }

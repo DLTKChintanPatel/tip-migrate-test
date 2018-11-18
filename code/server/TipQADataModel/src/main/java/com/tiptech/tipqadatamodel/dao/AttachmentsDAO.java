@@ -1,4 +1,4 @@
-// LINT_TAG 735098AC8F9C4D9B32471F8522CC6F7F6AB350040AE1AEAE06A8CFCE4951D376
+// LINT_TAG 911A3FD68E62373EDC308C332BC8D0E476A4AF6AA66E22F81968BA958810D97
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcCritAttach;
@@ -38,6 +38,8 @@ import com.tiptech.tipqadatamodel.dto.DMAttachmentRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DMTemplateDTO;
 import com.tiptech.tipqadatamodel.dto.ListDMTemplatesRequestDTO;
 import com.tiptech.tipqadatamodel.enums.UpdateKind;
+import com.tiptech.tipqadatamodel.interfaces.CritAttach;
+import com.tiptech.tipqadatamodel.interfaces.GrpToAttach;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import java.math.BigDecimal;
@@ -56,6 +58,9 @@ import org.springframework.transaction.annotation.Transactional;
 import com.tiptech.tipqadatamodel.util.NextIdGenerator;
 import com.tiptech.tipqadatamodel.util.NextIdGeneratorFactory;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Root;
 import org.apache.logging.log4j.Level;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -737,5 +742,90 @@ public class AttachmentsDAO extends BaseDAO {
             success = true;
         }
         return success;
+    }
+    
+    public long copyAttachmentGroup(String srcModule, long srcAttachmentGrp, String srcBusinessUnit, String dstModule, String dstBusinessUnit) throws Exception {
+        Session session = sessionFactory.getCurrentSession();
+        return copyAttachmentGroup(session, srcModule, srcAttachmentGrp, srcBusinessUnit, dstModule, dstBusinessUnit);
+        
+    }
+    
+    private CritAttach getAttachmentCrit(Session session, Class myClass, long atSn, long atRev, String businessUnit) {
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<CritAttach> criteria = builder.createQuery(myClass);
+        Root<CritAttach> root = criteria.from(myClass);
+        criteria.select(root).where(
+                builder.equal(root.get("businessUnit"), businessUnit),
+                builder.equal(root.get("atSn"), atSn),
+                builder.equal(root.get("atRev"), atRev)
+        );
+        List<CritAttach> critList = session.createQuery(criteria).getResultList();
+        if (!critList.isEmpty()) {
+            return critList.get(0);
+        }
+        return null;
+    }
+    
+    public long copyAttachmentGroup(Session session, String srcModule, long srcAttachmentGrp, String srcBusinessUnit, String dstModule, String dstBusinessUnit) throws Exception {
+        String dstGrpTable = dstModule + "_GRP_TO_ATTACH";
+        String dstCritTable = dstModule + "_CRIT_ATTACH";
+        
+        String sname = srcModule.toLowerCase();
+        String srcName = sname.substring(0,1).toUpperCase() + sname.substring(1);
+        String dname = dstModule.toLowerCase();
+        String dstName = dname.substring(0,1).toUpperCase() + dname.substring(1);
+        
+        String srcGrpClassName = "com.tiptech.tipqadatamodel.domain." + srcName + "GrpToAttach";
+        Class srcGrpClass = Class.forName(srcGrpClassName);
+        String dstGrpClassName = "com.tiptech.tipqadatamodel.domain." + dstName + "GrpToAttach";
+        Class dstGrpClass = Class.forName(dstGrpClassName);
+        
+        String srcCritClassName = "com.tiptech.tipqadatamodel.domain." + srcName + "CritAttach";
+        Class srcCritClass = Class.forName(srcCritClassName);
+        String dstCritClassName = "com.tiptech.tipqadatamodel.domain." + dstName + "CritAttach";
+        Class dstCritClass = Class.forName(dstCritClassName);
+        
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<GrpToAttach> criteria = builder.createQuery(srcGrpClass);
+        Root<GrpToAttach> root = criteria.from(srcGrpClass);
+        criteria.select(root).where(
+                builder.equal(root.get("businessUnit"), srcBusinessUnit),
+                builder.equal(root.get("attachmentGrp"), srcAttachmentGrp),
+                builder.equal(root.get("rStatus"), "A")
+        );
+        List<GrpToAttach> grpList = session.createQuery(criteria).getResultList();
+        
+        long newAtGrp = getNextAttachmentGrp(dstGrpTable, dstBusinessUnit);
+        
+        for (GrpToAttach item : grpList) {
+            if (item.getAtSn() == 0) {
+                continue;
+            }
+            long newAtSn = getNextAtSn(dstCritTable, dstBusinessUnit);
+            CritAttach srcCrit = getAttachmentCrit(session, srcCritClass, item.getAtSn(), item.getAtRev(), item.getBusinessUnit());
+            CritAttach newCrit = (CritAttach)dstCritClass.newInstance();
+            newCrit.setAtRev(1L);
+            newCrit.setAtSn(newAtSn);
+            newCrit.setBusinessUnit(dstBusinessUnit);
+            newCrit.setDmsn(srcCrit.getDmsn());
+            newCrit.setDmsnBusinessUnit(srcCrit.getDmsnBusinessUnit());
+            newCrit.setDocRev(srcCrit.getDocRev());
+            newCrit.setDocViewed(srcCrit.getDocViewed());
+            newCrit.setFilename(srcCrit.getFilename());
+            newCrit.setProprietary(srcCrit.getProprietary());
+            newCrit.setStoreDoc(srcCrit.getStoreDoc());
+            newCrit.setStoreFile(srcCrit.getStoreFile());
+            newCrit.setAttachment(srcCrit.getAttachment());
+            session.save(newCrit);
+            
+            GrpToAttach newGrp = (GrpToAttach)dstGrpClass.newInstance();
+            newGrp.setAttachmentGrp(newAtGrp);
+            newGrp.setAtRev(1L);
+            newGrp.setAtSn(newAtSn);
+            newGrp.setBusinessUnit(dstBusinessUnit);
+            newGrp.setRStatus("A");
+            session.save(newGrp);
+        }
+        return newAtGrp;
     }
 }

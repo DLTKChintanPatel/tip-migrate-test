@@ -1,3 +1,4 @@
+// LINT_TAG F4799330D56B26D7785C07EE3D5FA88A0762A4B989F9AFC8CB54DF20495A8446
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcMemoHist;
@@ -67,6 +68,7 @@ public class MemosDAO extends BaseDAO {
     private long getMemoSN(String moduleType, String rStatus, String businessUnit) {
         String tablename = moduleType + "_MEMO_TEXT";
         //TODO: use the NextID functionality somehow?
+        if (rStatus != null) {}
 
         NextIdGenerator nidg = idFactory.getNextIdGenerator(tablename, businessUnit, "MTSN");
         StatelessSession session = sessionFactory.openStatelessSession();
@@ -77,8 +79,13 @@ public class MemosDAO extends BaseDAO {
     public MemoTextIntfc getMemoText(String moduleType, String rStatus, String businessUnit, long mtsn) {
         return getMemoText(businessUnit, moduleType, rStatus, mtsn, false);
     }
-
+    
     public MemoTextIntfc getMemoText(String businessUnit, String moduleType, String rStatus, long mtsn, boolean useHistory) {
+        Session session = sessionFactory.getCurrentSession();
+        return getMemoText(session, businessUnit, moduleType, rStatus, mtsn, useHistory);
+    }
+
+    public MemoTextIntfc getMemoText(Session session, String businessUnit, String moduleType, String rStatus, long mtsn, boolean useHistory) {
         StringBuilder sql = new StringBuilder(200);
         StringBuilder tableName = new StringBuilder(16);
         tableName.append(moduleType);
@@ -95,7 +102,6 @@ public class MemosDAO extends BaseDAO {
         if ( !useHistory && StringUtils.isNotBlank( rStatus ) ) {
             sql.append("   and (r_status = :RStatus)");
         }
-        Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.addEntity((Class) memoTextTableMap.get(tableName.toString()));
         query.setParameter("BUSINESS_UNIT", businessUnit);
@@ -156,7 +162,24 @@ public class MemosDAO extends BaseDAO {
         query.executeUpdate();
 
     }
+    
+    private void insertMemo(String moduleType, String businessUnit, Clob text, long mtsn) {
+        Session session = sessionFactory.getCurrentSession();
+        insertMemo(session, moduleType, businessUnit, text, mtsn);
+    }
+    
+    private void insertMemo(Session session, String moduleType, String businessUnit, Clob text, long mtsn) {
 
+        StringBuilder sb = new StringBuilder(200);
+        sb.append("INSERT INTO ").append(moduleType).append("_MEMO_TEXT (mtsn, memo_text, r_status, Business_Unit) \n");
+        sb.append("VALUES (:MTSN, :Txt, 'A', :BUSINESS_UNIT) \n");
+        NativeQuery query = session.createNativeQuery(sb.toString());
+        query.setParameter("BUSINESS_UNIT", businessUnit);
+        query.setParameter("MTSN", mtsn);
+        query.setParameter("Txt", text);
+        query.executeUpdate();
+    }
+    
     public long updateMemo(String moduleType, String text, String businessUnit, long mtsn) {
         //First delete the memo, if there is one
         if (mtsn > 0) {
@@ -208,5 +231,24 @@ public class MemosDAO extends BaseDAO {
         }
         resultReader.close();
         return resultString.toString();
+    }
+    
+    public long copyMemo(String srcModule, long srcMtsn, String srcBusinessUnit, String dstModule, String dstBusinessUnit) throws Exception {
+        Session session = sessionFactory.getCurrentSession();
+        return copyMemo(session, srcModule, srcMtsn, srcBusinessUnit, dstModule, dstBusinessUnit);
+    }
+    
+    public long copyMemo(Session session, String srcModule, long srcMtsn, String srcBusinessUnit, String dstModule, String dstBusinessUnit) throws Exception {
+        long dstMtsn = 0;
+        MemoTextIntfc res =  getMemoText(session, srcModule, null, srcBusinessUnit, srcMtsn, false);
+        
+        if (res.getMemoText() != null && res.getMemoText().length() > 0) {
+            //Get a new memo sequence number
+            dstMtsn = getMemoSN(dstModule, "", dstBusinessUnit);
+            //Next insert the memo
+            insertMemo(session, dstModule, dstBusinessUnit, res.getMemoText(), dstMtsn);
+        }
+        
+        return dstMtsn;
     }
 }
