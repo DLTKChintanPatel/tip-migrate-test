@@ -409,5 +409,6 @@
         <mapping resource="com/tiptech/tipqadatamodel/domain/GLocToBinLocRel.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/AmCriteria.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/RiSampLevel.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/CaProcessReport.hbm.xml"/>
     </session-factory>
 </hibernate-configuration>

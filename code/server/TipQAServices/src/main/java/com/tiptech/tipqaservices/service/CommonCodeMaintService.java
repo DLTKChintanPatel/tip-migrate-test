@@ -1,4 +1,4 @@
-// LINT_TAG 7D639CEB36720BA194E401A264DDB550D13833A18468F6092EE7B4456772C0
+// LINT_TAG 3DADC7EE54BA816319A844255E487BEE26E67F7A3053D52C3288E1103A4804A4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -26,6 +26,11 @@ import com.tiptech.tipqadatamodel.dao.GPartGroupDAO;
 import com.tiptech.tipqadatamodel.dao.GLocationCodeDAO;
 import com.tiptech.tipqadatamodel.dao.GtCategoryDAO;
 import com.tiptech.tipqadatamodel.dao.GtCommCodeDAO;
+import com.tiptech.tipqadatamodel.dao.GtFedSupplyClassDAO;
+import com.tiptech.tipqadatamodel.dao.GtFedSupplyCodeDAO;
+import com.tiptech.tipqadatamodel.dao.GtIndustrialSecClassDAO;
+
+import com.tiptech.tipqadatamodel.dao.GtIntervalDAO;
 import com.tiptech.tipqadatamodel.dao.GtLocationDAO;
 import com.tiptech.tipqadatamodel.dao.GtRepairCdDAO;
 import com.tiptech.tipqadatamodel.dao.GtStatusDAO;
@@ -82,6 +87,10 @@ import com.tiptech.tipqadatamodel.domain.GWorkCenter;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderType;
 import com.tiptech.tipqadatamodel.domain.GtCategory;
 import com.tiptech.tipqadatamodel.domain.GtCommCode;
+import com.tiptech.tipqadatamodel.domain.GtFedSupplyClass;
+import com.tiptech.tipqadatamodel.domain.GtFedSupplyCode;
+import com.tiptech.tipqadatamodel.domain.GtIndustrialSecClass;
+import com.tiptech.tipqadatamodel.domain.GtInterval;
 import com.tiptech.tipqadatamodel.domain.GtLocation;
 import com.tiptech.tipqadatamodel.domain.GtRepairCd;
 import com.tiptech.tipqadatamodel.domain.GtStatus;
@@ -153,6 +162,11 @@ import com.tiptech.tipqadatamodel.dto.GetWarehouseListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetWarehouseListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GtCategoryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtCommCodeRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtFedSupplyClassRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtFedSupplyCodeRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtIndustrialSecClassRequestDTO;
+
+import com.tiptech.tipqadatamodel.dto.GtIntervalRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtLocationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtRepairCdRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtStockRoomRequestDTO;
@@ -228,6 +242,15 @@ import com.tiptech.tipqaservices.dto.GtCategoryResponseDTO;
 import com.tiptech.tipqaservices.dto.GtCategoryResponseListDTO;
 import com.tiptech.tipqaservices.dto.GtCommCodeReponseDTO;
 import com.tiptech.tipqaservices.dto.GtCommCodeReponseListDTO;
+import com.tiptech.tipqaservices.dto.GtFedSupplyClassResponseDTO;
+import com.tiptech.tipqaservices.dto.GtFedSupplyClassResponseListDTO;
+import com.tiptech.tipqaservices.dto.GtFedSupplyCodeResponseDTO;
+import com.tiptech.tipqaservices.dto.GtFedSupplyCodeResponseListDTO;
+import com.tiptech.tipqaservices.dto.GtIndustrialSecClassResponseDTO;
+import com.tiptech.tipqaservices.dto.GtIndustrialSecClassResponseListDTO;
+
+import com.tiptech.tipqaservices.dto.GtIntervalResponseDTO;
+import com.tiptech.tipqaservices.dto.GtIntervalResponseListDTO;
 import com.tiptech.tipqaservices.dto.GtLocationResponseDTO;
 import com.tiptech.tipqaservices.dto.GtLocationResponseListDTO;
 import com.tiptech.tipqaservices.dto.GtRepairCdResponseDTO;
@@ -377,8 +400,20 @@ public class CommonCodeMaintService {
     private GtRepairCdDAO gtRepairCdDAO; 
     
     @Autowired
-    private GtCommCodeDAO gtCommCodeDAO; 
+    private GtCommCodeDAO gtCommCodeDAO;   
 
+    @Autowired
+    private GtIntervalDAO gtIntervalDAO;
+    
+    @Autowired
+    private GtFedSupplyClassDAO gtFedSupplyClassDAO;
+    
+    @Autowired
+    private GtFedSupplyCodeDAO gtFedSupplyCodeDAO;
+    
+    @Autowired
+    private GtIndustrialSecClassDAO gtIndustrialSecClassDAO;
+            
     
     public BinLocationListResponseDTO getBinLocationList(BinLocationListRequestDTO request) throws Exception {
         BinLocationListResponseDTO response = new BinLocationListResponseDTO();
@@ -1705,5 +1740,215 @@ public class CommonCodeMaintService {
         return response;
     }
     
-     
+     public GtIntervalResponseListDTO getIntervalType(GtIntervalRequestDTO req) {
+         GtIntervalResponseListDTO response = new GtIntervalResponseListDTO();
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<GtInterval> interval = gtIntervalDAO.getIntervalType(businessUnits, req);
+        List<GtIntervalResponseDTO> intervalList = new ArrayList<GtIntervalResponseDTO>();
+        for (GtInterval iv : interval) {
+            GtIntervalResponseDTO gtIntervalResponseDTO = new GtIntervalResponseDTO();
+
+            gtIntervalResponseDTO.setIntervalType(iv.getIntervalType());
+            gtIntervalResponseDTO.setIntervalDesc(iv.getIntervalDesc());
+            gtIntervalResponseDTO.setAlwInterQtyCheckInUpdate(iv.getAlwInterQtyCheckInUpdate());
+            gtIntervalResponseDTO.setAlwInterQtyPmUpdate(iv.getAlwInterQtyPmUpdate());
+          intervalList.add(gtIntervalResponseDTO);
+        }
+        response.setGtIntervalList(intervalList);
+        return response;
+    }
+
+    public GtIntervalResponseDTO saveOrUpdateIntervalType(GtIntervalRequestDTO  req) throws Exception {
+        GtIntervalResponseDTO response = new GtIntervalResponseDTO ();
+        GtInterval gtInterval = null;
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        gtInterval = gtIntervalDAO.getIntervalType(req.getIntervalType(), businessUnits);
+        if (gtInterval != null && req.isIsNew()) {
+            response.setMessage("DUPLICATE_REPAIR_CODE");
+        } else {
+            if (req.isIsNew()) {
+                gtInterval = new GtInterval(0, req.getIntervalType(), req.getIntervalDesc(),
+                        req.getAlwInterQtyCheckInUpdate(), req.getAlwInterQtyPmUpdate());
+                gtIntervalDAO.saveOrUpdateIntervalType(gtInterval, req.isIsNew());
+            } else {
+                gtInterval.setIntervalDesc(req.getIntervalDesc());
+                gtInterval.setAlwInterQtyCheckInUpdate(req.getAlwInterQtyCheckInUpdate());
+                gtInterval.setAlwInterQtyPmUpdate(req.getAlwInterQtyPmUpdate());
+                gtIntervalDAO.saveOrUpdateIntervalType(gtInterval, req.isIsNew());
+            }
+            response.setIntervalType(gtInterval.getIntervalType());
+            response.setIntervalDesc(gtInterval.getIntervalDesc());
+            response.setAlwInterQtyCheckInUpdate(gtInterval.getAlwInterQtyCheckInUpdate());
+            response.setAlwInterQtyPmUpdate(gtInterval.getAlwInterQtyPmUpdate());
+        }
+        return response;
+    }
+
+    public GtIntervalResponseDTO deleteIntervalType(GtIntervalRequestDTO req) {
+        GtIntervalResponseDTO response = new GtIntervalResponseDTO();
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        GtInterval gtInterval = gtIntervalDAO.getIntervalType(req.getIntervalType(), businessUnits);
+        if (gtInterval != null) {
+            gtIntervalDAO.deleteIntervalType(gtInterval);
+        }
+        return response;
+    }
+    
+    
+     public GtFedSupplyClassResponseListDTO getFederalSupplyClassification(GtFedSupplyClassRequestDTO req) {
+         GtFedSupplyClassResponseListDTO response = new GtFedSupplyClassResponseListDTO();
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<GtFedSupplyClass> fedsupplyclass = gtFedSupplyClassDAO.getFederalSupplyClassification(businessUnits, req);
+        List<GtFedSupplyClassResponseDTO> fedsupplyclassList = new ArrayList<GtFedSupplyClassResponseDTO>();
+        for (GtFedSupplyClass fc : fedsupplyclass) {
+            GtFedSupplyClassResponseDTO gtFedSupplyClassResponseDTO = new GtFedSupplyClassResponseDTO();
+
+            gtFedSupplyClassResponseDTO.setFedSupplyClass(fc.getFedSupplyClass());
+            gtFedSupplyClassResponseDTO.setFedSupplyClassDesc(fc.getFedSupplyClassDesc());
+            
+          fedsupplyclassList.add(gtFedSupplyClassResponseDTO);
+        }
+        response.setGtFedSupplyClassList(fedsupplyclassList);
+        return response;
+    }
+
+    public GtFedSupplyClassResponseDTO saveOrUpdateFederalSupplyClassification(GtFedSupplyClassRequestDTO  req) throws Exception {
+        GtFedSupplyClassResponseDTO response = new GtFedSupplyClassResponseDTO ();
+        GtFedSupplyClass gtFedSupplyClass = null;
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        gtFedSupplyClass = gtFedSupplyClassDAO.getFederalSupplyClassification(req.getFedSupplyClass(), businessUnits);
+        if (gtFedSupplyClass != null && req.isIsNew()) {
+            response.setMessage("DUPLICATE_FED_SUPPLY_CLASS_CODE");
+        } else {
+            if (req.isIsNew()) {
+                gtFedSupplyClass = new GtFedSupplyClass(0, req.getFedSupplyClass(), req.getFedSupplyClassDesc(),req.getBusinessUnit(), req.getRStatus());
+                gtFedSupplyClassDAO.saveOrUpdateFederalSupplyClassification(gtFedSupplyClass, req.isIsNew());
+            } else {
+                gtFedSupplyClass.setFedSupplyClassDesc(req.getFedSupplyClassDesc());
+                
+                gtFedSupplyClassDAO.saveOrUpdateFederalSupplyClassification(gtFedSupplyClass, req.isIsNew());
+            }
+            response.setFedSupplyClass(gtFedSupplyClass.getFedSupplyClass());
+            response.setFedSupplyClassDesc(gtFedSupplyClass.getFedSupplyClassDesc());
+            /*response.setBusinessUnit(gtFedSupplyClass.getBusinessUnit());
+              response.setRStatus(gtFedSupplyClass.getRStatus());*/
+            
+        }
+        return response;
+    }
+
+    public GtFedSupplyClassResponseDTO deleteFederalSupplyClassification(GtFedSupplyClassRequestDTO req) {
+        GtFedSupplyClassResponseDTO response = new GtFedSupplyClassResponseDTO();
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        GtFedSupplyClass gtFedSupplyClass = gtFedSupplyClassDAO.getFederalSupplyClassification(req.getFedSupplyClass(), businessUnits);
+        if (gtFedSupplyClass != null) {
+            gtFedSupplyClassDAO.deleteFederalSupplyClassification(gtFedSupplyClass);
+        }
+        return response;
+    }
+    
+    public GtFedSupplyCodeResponseListDTO getFederalSupplyCode(GtFedSupplyCodeRequestDTO req) {
+         GtFedSupplyCodeResponseListDTO response = new GtFedSupplyCodeResponseListDTO();
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<GtFedSupplyCode> fedsupplycode = gtFedSupplyCodeDAO.getFederalSupplyCode(businessUnits, req);
+        List<GtFedSupplyCodeResponseDTO> fedsupplycodeList = new ArrayList<GtFedSupplyCodeResponseDTO>();
+        for (GtFedSupplyCode fcc : fedsupplycode) {
+            GtFedSupplyCodeResponseDTO gtFedSupplyCodeResponseDTO = new GtFedSupplyCodeResponseDTO();
+
+            gtFedSupplyCodeResponseDTO.setFedSupplyCode(fcc.getFedSupplyCode());
+            gtFedSupplyCodeResponseDTO.setFedSupplyCodeDesc(fcc.getFedSupplyCodeDesc());
+            
+          fedsupplycodeList.add(gtFedSupplyCodeResponseDTO);
+        }
+        response.setGtFedSupplyCodeList(fedsupplycodeList);
+        return response;
+    }
+
+    public GtFedSupplyCodeResponseDTO saveOrUpdateFederalSupplyCode(GtFedSupplyCodeRequestDTO  req) throws Exception {
+        GtFedSupplyCodeResponseDTO response = new GtFedSupplyCodeResponseDTO ();
+        GtFedSupplyCode gtFedSupplyCode= null;
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        gtFedSupplyCode = gtFedSupplyCodeDAO.getFederalSupplyCode(req.getFedSupplyCode(), businessUnits);
+        if (gtFedSupplyCode != null && req.isIsNew()) {
+            response.setMessage("DUPLICATE_FED_SUPPLY_CODE");
+        } else {
+            if (req.isIsNew()) {
+                gtFedSupplyCode = new GtFedSupplyCode(0, req.getFedSupplyCode(), req.getFedSupplyCodeDesc(),req.getBusinessUnit(), req.getRStatus());
+                gtFedSupplyCodeDAO.saveOrUpdateFederalSupplyCode(gtFedSupplyCode, req.isIsNew());
+            } else {
+                gtFedSupplyCode.setFedSupplyCodeDesc(req.getFedSupplyCodeDesc());
+                
+                gtFedSupplyCodeDAO.saveOrUpdateFederalSupplyCode(gtFedSupplyCode, req.isIsNew());
+            }
+            response.setFedSupplyCode(gtFedSupplyCode.getFedSupplyCode());
+            response.setFedSupplyCodeDesc(gtFedSupplyCode.getFedSupplyCodeDesc());
+            /*response.setBusinessUnit(gtFedSupplyClass.getBusinessUnit());
+              response.setRStatus(gtFedSupplyClass.getRStatus());*/
+            
+        }
+        return response;
+    }
+
+    public GtFedSupplyCodeResponseDTO deleteFederalSupplyCode(GtFedSupplyCodeRequestDTO req) {
+        GtFedSupplyCodeResponseDTO response = new GtFedSupplyCodeResponseDTO();
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        GtFedSupplyCode gtFedSupplyCode = gtFedSupplyCodeDAO.getFederalSupplyCode(req.getFedSupplyCode(), businessUnits);
+        if (gtFedSupplyCode != null) {
+            gtFedSupplyCodeDAO.deleteFederalSupplyCode(gtFedSupplyCode);
+        }
+        return response;
+    }
+    
+    public GtIndustrialSecClassResponseListDTO getIndustrialSecurityClassification(GtIndustrialSecClassRequestDTO req) {
+         GtIndustrialSecClassResponseListDTO response = new GtIndustrialSecClassResponseListDTO();
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<GtIndustrialSecClass> industrialsecclass = gtIndustrialSecClassDAO.getIndustrialSecurityClassification(businessUnits, req);
+        List<GtIndustrialSecClassResponseDTO> industrialsecclassList = new ArrayList<GtIndustrialSecClassResponseDTO>();
+        for (GtIndustrialSecClass isc : industrialsecclass) {
+            GtIndustrialSecClassResponseDTO gtIndustrialSecClassResponseDTO = new GtIndustrialSecClassResponseDTO();
+
+            gtIndustrialSecClassResponseDTO.setIndustrialSecClass(isc.getIndustrialSecClass());
+            gtIndustrialSecClassResponseDTO.setIndustrialSecClassDesc(isc.getIndustrialSecClassDesc());
+            
+          industrialsecclassList.add(gtIndustrialSecClassResponseDTO);
+        }
+        response.setGtIndustrialSecClassList(industrialsecclassList);
+        return response;
+    }
+
+    public GtIndustrialSecClassResponseDTO saveOrUpdateIndustrialSecurityClassification(GtIndustrialSecClassRequestDTO  req) throws Exception {
+        GtIndustrialSecClassResponseDTO response = new GtIndustrialSecClassResponseDTO ();
+        GtIndustrialSecClass gtIndustrialSecClass= null;
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        gtIndustrialSecClass = gtIndustrialSecClassDAO.getIndustrialSecurityClassification(req.getIndustrialSecClass(), businessUnits);
+        if (gtIndustrialSecClass != null && req.isIsNew()) {
+            response.setMessage("DUPLICATE_INDUSTRIAL_SECURITY_CLASS_CODE");
+        } else {
+            if (req.isIsNew()) {
+                gtIndustrialSecClass = new GtIndustrialSecClass(0, req.getIndustrialSecClass(), req.getIndustrialSecClassDesc(),req.getBusinessUnit(), req.getRStatus());
+                gtIndustrialSecClassDAO.saveOrUpdateIndustrialSecurityClassification(gtIndustrialSecClass, req.isIsNew());
+            } else {
+                gtIndustrialSecClass.setIndustrialSecClassDesc(req.getIndustrialSecClassDesc());
+                
+                gtIndustrialSecClassDAO.saveOrUpdateIndustrialSecurityClassification(gtIndustrialSecClass, req.isIsNew());
+            }
+            response.setIndustrialSecClass(gtIndustrialSecClass.getIndustrialSecClass());
+            response.setIndustrialSecClassDesc(gtIndustrialSecClass.getIndustrialSecClassDesc());
+            /*response.setBusinessUnit(gtFedSupplyClass.getBusinessUnit());
+              response.setRStatus(gtFedSupplyClass.getRStatus());*/
+            
+        }
+        return response;
+    }
+
+    public GtIndustrialSecClassResponseDTO deleteIndustrialSecurityClassification(GtIndustrialSecClassRequestDTO req) {
+        GtIndustrialSecClassResponseDTO response = new GtIndustrialSecClassResponseDTO();
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        GtIndustrialSecClass gtIndustrialSecClass = gtIndustrialSecClassDAO.getIndustrialSecurityClassification(req.getIndustrialSecClass(), businessUnits);
+        if (gtIndustrialSecClass != null) {
+            gtIndustrialSecClassDAO.deleteIndustrialSecurityClassification(gtIndustrialSecClass);
+        }
+        return response;
+    }
+    
 }

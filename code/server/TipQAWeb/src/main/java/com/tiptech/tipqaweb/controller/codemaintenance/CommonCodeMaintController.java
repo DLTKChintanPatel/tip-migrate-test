@@ -1,4 +1,4 @@
-// LINT_TAG BBEB08DA60CD1FDA5CEA80749AE62D29B254402F32C20619299E7215C672F83F
+// LINT_TAG A91BD527E6CAF20D123CE519C6B53F7A71ACD915AA917A0B91C49BC32A3D82E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -71,6 +71,11 @@ import com.tiptech.tipqadatamodel.dto.GetWarehouseListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetWarehouseListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GtCategoryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtCommCodeRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtFedSupplyClassRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtFedSupplyCodeRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtIndustrialSecClassRequestDTO;
+
+import com.tiptech.tipqadatamodel.dto.GtIntervalRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtLocationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtRepairCdRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtStockRoomRequestDTO;
@@ -143,6 +148,15 @@ import com.tiptech.tipqaservices.dto.GtCategoryResponseDTO;
 import com.tiptech.tipqaservices.dto.GtCategoryResponseListDTO;
 import com.tiptech.tipqaservices.dto.GtCommCodeReponseDTO;
 import com.tiptech.tipqaservices.dto.GtCommCodeReponseListDTO;
+import com.tiptech.tipqaservices.dto.GtFedSupplyClassResponseDTO;
+import com.tiptech.tipqaservices.dto.GtFedSupplyClassResponseListDTO;
+import com.tiptech.tipqaservices.dto.GtFedSupplyCodeResponseDTO;
+import com.tiptech.tipqaservices.dto.GtFedSupplyCodeResponseListDTO;
+import com.tiptech.tipqaservices.dto.GtIndustrialSecClassResponseDTO;
+import com.tiptech.tipqaservices.dto.GtIndustrialSecClassResponseListDTO;
+
+import com.tiptech.tipqaservices.dto.GtIntervalResponseDTO;
+import com.tiptech.tipqaservices.dto.GtIntervalResponseListDTO;
 import com.tiptech.tipqaservices.dto.GtLocationResponseDTO;
 import com.tiptech.tipqaservices.dto.GtLocationResponseListDTO;
 import com.tiptech.tipqaservices.dto.GtRepairCdResponseDTO;
@@ -1405,7 +1419,7 @@ public class CommonCodeMaintController {
         return response;
     }
     @RequestMapping(value = "/cm/getStockRoomLocation", method = RequestMethod.PUT)
-    public GtLocationResponseListDTO getStockRoomLocation(@RequestBody com.tiptech.tipqadatamodel.dto.GtLocationRequestDTO req) {
+    public GtLocationResponseListDTO getStockRoomLocation(@RequestBody GtLocationRequestDTO req) {
          GtLocationResponseListDTO response = null;
         try {
             if (req != null && req.validate()) {
@@ -1576,5 +1590,175 @@ public class CommonCodeMaintController {
         return response;
     }
     
-   
+   @RequestMapping(value = "/cm/getIntervalType", method = RequestMethod.PUT)
+    public GtIntervalResponseListDTO getIntervalType(@RequestBody GtIntervalRequestDTO req) {
+         GtIntervalResponseListDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = commonCodeMaintService.getIntervalType(req);
+            }
+        } catch (Exception e) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new GtIntervalResponseListDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    @RequestMapping(value = "/cm/saveOrUpdateIntervalType", method = RequestMethod.PUT)
+    public GtIntervalResponseDTO  saveOrUpdateIntervalType(@RequestBody GtIntervalRequestDTO request) {
+        GtIntervalResponseDTO response = null;
+        try {
+            response = commonCodeMaintService.saveOrUpdateIntervalType(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new GtIntervalResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/cm/deleteIntervalType", method = RequestMethod.PUT)
+    public  GtIntervalResponseDTO deleteIntervalType(@RequestBody GtIntervalRequestDTO request) {
+         GtIntervalResponseDTO response = null;
+        try {
+            response = commonCodeMaintService.deleteIntervalType(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new  GtIntervalResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/cm/getFederalSupplyClassification", method = RequestMethod.PUT)
+    public GtFedSupplyClassResponseListDTO getFederalSupplyClassification(@RequestBody GtFedSupplyClassRequestDTO req) {
+         GtFedSupplyClassResponseListDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = commonCodeMaintService.getFederalSupplyClassification(req);
+            }
+        } catch (Exception e) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new GtFedSupplyClassResponseListDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    @RequestMapping(value = "/cm/saveOrUpdateFederalSupplyClassification", method = RequestMethod.PUT)
+    public GtFedSupplyClassResponseDTO  saveOrUpdateFederalSupplyClassification(@RequestBody GtFedSupplyClassRequestDTO request) {
+        GtFedSupplyClassResponseDTO response = null;
+        try {
+            response = commonCodeMaintService.saveOrUpdateFederalSupplyClassification(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new GtFedSupplyClassResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/cm/deleteFederalSupplyClassification", method = RequestMethod.PUT)
+    public  GtFedSupplyClassResponseDTO deleteFederalSupplyClassification(@RequestBody GtFedSupplyClassRequestDTO request) {
+         GtFedSupplyClassResponseDTO response = null;
+        try {
+            response = commonCodeMaintService.deleteFederalSupplyClassification(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new  GtFedSupplyClassResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/cm/getFederalSupplyCode", method = RequestMethod.PUT)
+    public GtFedSupplyCodeResponseListDTO getFederalSupplyCode(@RequestBody GtFedSupplyCodeRequestDTO req) {
+         GtFedSupplyCodeResponseListDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = commonCodeMaintService.getFederalSupplyCode(req);
+            }
+        } catch (Exception e) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new GtFedSupplyCodeResponseListDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    @RequestMapping(value = "/cm/saveOrUpdateFederalSupplyCode", method = RequestMethod.PUT)
+    public GtFedSupplyCodeResponseDTO  saveOrUpdateFederalSupplyCode(@RequestBody GtFedSupplyCodeRequestDTO request) {
+        GtFedSupplyCodeResponseDTO response = null;
+        try {
+            response = commonCodeMaintService.saveOrUpdateFederalSupplyCode(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new GtFedSupplyCodeResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/cm/deleteFederalSupplyCode", method = RequestMethod.PUT)
+    public  GtFedSupplyCodeResponseDTO deleteFederalSupplyCode(@RequestBody GtFedSupplyCodeRequestDTO request) {
+         GtFedSupplyCodeResponseDTO response = null;
+        try {
+            response = commonCodeMaintService.deleteFederalSupplyCode(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new  GtFedSupplyCodeResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/cm/getIndustrialSecurityClassification", method = RequestMethod.PUT)
+    public GtIndustrialSecClassResponseListDTO getIndustrialSecurityClassification(@RequestBody GtIndustrialSecClassRequestDTO req) {
+         GtIndustrialSecClassResponseListDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = commonCodeMaintService.getIndustrialSecurityClassification(req);
+            }
+        } catch (Exception e) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new GtIndustrialSecClassResponseListDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    @RequestMapping(value = "/cm/saveOrUpdateIndustrialSecurityClassification", method = RequestMethod.PUT)
+    public GtIndustrialSecClassResponseDTO  saveOrUpdateIndustrialSecurityClassification(@RequestBody GtIndustrialSecClassRequestDTO request) {
+        GtIndustrialSecClassResponseDTO response = null;
+        try {
+            response = commonCodeMaintService.saveOrUpdateIndustrialSecurityClassification(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new GtIndustrialSecClassResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/cm/deleteIndustrialSecurityClassification", method = RequestMethod.PUT)
+    public  GtIndustrialSecClassResponseDTO deleteIndustrialSecurityClassification(@RequestBody GtIndustrialSecClassRequestDTO request) {
+         GtIndustrialSecClassResponseDTO response = null;
+        try {
+            response = commonCodeMaintService.deleteIndustrialSecurityClassification(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new  GtIndustrialSecClassResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
 }
