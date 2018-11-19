@@ -1,0 +1,111 @@
+// LINT_TAG F6A9F89ED6157730653B684893B8A313311A7A138891BCA284A97959AE3FAFD0
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package com.tiptech.tipqadatamodel.dao;
+
+
+import com.tiptech.tipqadatamodel.domain.GtFedSupplyClass;
+
+import com.tiptech.tipqadatamodel.dto.GtFedSupplyClassRequestDTO;
+import com.tiptech.tipqadatamodel.util.StringHelper;
+import java.util.List;
+import org.hibernate.Criteria;
+import org.hibernate.Session;
+import org.hibernate.SessionFactory;
+import org.hibernate.Transaction;
+import org.hibernate.criterion.Restrictions;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Repository;
+import org.springframework.transaction.annotation.Transactional;
+
+/**
+ *
+ * @author SriHarsha
+ */
+@Repository(value = "GtFedSupplyClassDAO")
+@Transactional
+public class GtFedSupplyClassDAO extends BaseDAO {
+    @Autowired
+    private SessionFactory sessionFactory;
+
+    public List<GtFedSupplyClass> getFederalSupplyClassification(List<String> businessUnits, GtFedSupplyClassRequestDTO req) {
+
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GtFedSupplyClass.class);
+        if (!StringHelper.isNullorEmpty(req.getFedSupplyClass())) {
+            if (req.getFedSupplyClass().contains("%") || req.getFedSupplyClass().contains("_")) {
+                cr.add(Restrictions.like("FedSupplyClass", req.getFedSupplyClass()));
+            } else {
+                cr.add(Restrictions.eq("FedSupplyClass", req.getFedSupplyClass()));
+            }
+        }
+        if (!StringHelper.isNullorEmpty(req.getFedSupplyClassDesc())) {
+            if (req.getFedSupplyClassDesc().contains("%") || req.getFedSupplyClassDesc().contains("_")) {
+                cr.add(Restrictions.like("FedSupplyClassDesc", req.getFedSupplyClassDesc()));
+            } else {
+                cr.add(Restrictions.eq("FedSupplyClassDesc", req.getFedSupplyClassDesc()));
+            }
+        }
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+        
+        cr.add(Restrictions.eq("RStatus", "A"));
+        
+        List<GtFedSupplyClass> list = cr.list();
+        return list;
+
+    }
+
+    public GtFedSupplyClass getFederalSupplyClassification(String FedSupplyClass, List<String> businessUnits) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GtFedSupplyClass.class);
+        cr.add(Restrictions.eq("FedSupplyClass", FedSupplyClass));
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+        //cr.add(Restrictions.eq("RStatus", "A"));
+        GtFedSupplyClass response = (GtFedSupplyClass) cr.uniqueResult();
+        return response;
+    }
+
+    public void saveOrUpdateFederalSupplyClassification(GtFedSupplyClass gtFedSupplyClass, Boolean isNewRecord) throws Exception {
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+            if (isNewRecord) {
+                // set RStatus?
+                session.save(gtFedSupplyClass);
+            } else {
+                session.update(gtFedSupplyClass);
+            }
+
+            tx.commit();
+            session.close();
+        } catch (Exception e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            session.close();
+            throw e;
+        }
+    }
+
+    public void deleteFederalSupplyClassification(GtFedSupplyClass fedSupplyClass) {
+        Session session = sessionFactory.openSession();
+        Transaction tx = session.beginTransaction();
+        tx.setTimeout(10000);
+        try {
+            session.delete(fedSupplyClass);
+            tx.commit();
+            session.close();
+        } catch (Exception e) {
+            tx.rollback();
+            session.close();
+            throw e;
+        }
+    }
+    
+    
+}

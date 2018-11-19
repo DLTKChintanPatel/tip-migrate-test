@@ -1,4 +1,4 @@
-// LINT_TAG 45A230712C91857BE9412F12782B134CFE4EBDD613D5A001B7278C0E8D5BC527
+// LINT_TAG 1E0325143C6222C93E4F718A029059F7440BA2BA66F58249CFFF2D7BF0449276
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -761,7 +761,12 @@ public class CorrectiveActionReportService {
     public ReportResponseDTO generateLateLetterReport(CaLateLetterRequestDTO request) throws JRException, IOException, Exception {
         ReportResponseDTO response = new ReportResponseDTO();
         String webAppContextPath = context.getRealPath("");
-        String compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"caLateLetter" + File.separator + "caLateLetter.jasper";
+        String compiledReportFilePath;
+        if(!request.isIncludeImage() || userInfo.getReportHeaderImage() == null) {
+            compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"caLateLetter" + File.separator + "caLateLetter.jasper";
+        } else {
+            compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"caLateLetter" + File.separator + "caLateLetterWithImage.jasper";
+        }
         response = this.fillLateLetter(compiledReportFilePath, request);
         return response;
     }
@@ -784,7 +789,12 @@ public class CorrectiveActionReportService {
         JRBeanCollectionDataSource caLateLetterDataSource = new JRBeanCollectionDataSource(correctData);
  
         Map parameters = new HashMap();
-        
+        byte dearr[] = userInfo.getReportHeaderImage();
+        if (request.isIncludeImage() && dearr != null) {
+            InputStream companyLogoStream = new ByteArrayInputStream(dearr);
+            BufferedImage image = ImageIO.read(companyLogoStream);
+            parameters.put("companyLogo", image);
+        }
         SimpleDateFormat simpleDateFormat = new SimpleDateFormat("M/d/yyyy");
         
         parameters.put("date", simpleDateFormat.format(new Date()));
@@ -799,7 +809,7 @@ public class CorrectiveActionReportService {
         parameters.put("columnHeader2", "CA Summary");
         parameters.put("columnHeader3", "Date Created");
         parameters.put("columnHeader4", "Due Date");
-        parameters.put("columnHeader4", "NC Number");
+        parameters.put("columnHeader5", "NC Number");
 	parameters.put("close", (memoService.getMemoText(new MemoRequestDTO("CA", "A", isNull(caLetter.getCloseMtsn())? 0 : caLetter.getCloseMtsn()), caLetter.getBusinessUnit()).getText()));
         parameters.put("compClose", caLetter.getCompClose());
 	parameters.put("author", caLetter.getAuthor());
