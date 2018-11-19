@@ -1,6 +1,5 @@
-// LINT_TAG 9992AC92D705EDA5E554920E9192AE59170BD8724CEB59DAC9E748B0A891E3B3
+// LINT_TAG 9A68E57FE45B7FD33D291702C37FAC0071B5A3754AC13442CAE013DD87690ED6
 'use strict';
-import '/styles/devExTheme.css!';
 import template from './amTypeIntegration.html!text';
 import controller from './amTypeIntegration.controller';
 
