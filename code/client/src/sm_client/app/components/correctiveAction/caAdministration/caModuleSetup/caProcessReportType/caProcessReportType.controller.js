@@ -1,4 +1,4 @@
-// LINT_TAG 6ACFF99F099571B572D53CC4CCE91B59047EA1CDFC6CABD8D1BF26FC36BFF6CE
+// LINT_TAG 35A301DCC086268692163E3C1528B9D557C9EE01E176BE862E1B93EFF78B5ECC
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../../components.controller';
@@ -208,7 +208,11 @@ class CaProcessReportTypeController extends ComponentController {
             businessUnit: this.domain.currentSelectedRecord.businessUnit,
             isNew: this.domain.newRecord
         }
-        if(params.caProcessReportRecord.caRptType && params.caProcessReportRecord.caRptType != '') {
+        if(!params.caProcessReportRecord.caRptType) {
+            this.messageDialogBoxService.show(this.vari[0].PLEASE_ENTER_A_REPORT_SETUP_TYPE_BEFORE_CONTINUING, this.enums.MESSAGE_DIALOG_BOX.OK);
+        } else if(params.caProcessReportRecord.caRptTypeOrder == null) {
+            this.messageDialogBoxService.show(this.vari[0].PLEASE_ENTER_A_REPORT_SETUP_ORDER_BEFORE_CONTINUING, this.enums.MESSAGE_DIALOG_BOX.OK);
+        } else {
             this.caProcessReportTypeService.updateSaveCaProcessReportRecord(params).then(data => {
                 if(data.message) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
@@ -222,8 +226,6 @@ class CaProcessReportTypeController extends ComponentController {
                     this.scope.$broadcast("CA_PROCESS_REPORT_TYPE_RECORD_CHANGED");
                 }
             })
-        } else {
-            this.messageDialogBoxService.show("Enter CA Type", this.enums.MESSAGE_DIALOG_BOX.OK);
         }
     }
 
