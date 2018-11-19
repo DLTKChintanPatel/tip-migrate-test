@@ -72,6 +72,7 @@ import com.tiptech.tipqadatamodel.dto.GetWarehouseListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GtCategoryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtCommCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtFedSupplyClassRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtFedSupplyCodeRequestDTO;
 
 import com.tiptech.tipqadatamodel.dto.GtIntervalRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtLocationRequestDTO;
@@ -148,6 +149,8 @@ import com.tiptech.tipqaservices.dto.GtCommCodeReponseDTO;
 import com.tiptech.tipqaservices.dto.GtCommCodeReponseListDTO;
 import com.tiptech.tipqaservices.dto.GtFedSupplyClassResponseDTO;
 import com.tiptech.tipqaservices.dto.GtFedSupplyClassResponseListDTO;
+import com.tiptech.tipqaservices.dto.GtFedSupplyCodeResponseDTO;
+import com.tiptech.tipqaservices.dto.GtFedSupplyCodeResponseListDTO;
 
 import com.tiptech.tipqaservices.dto.GtIntervalResponseDTO;
 import com.tiptech.tipqaservices.dto.GtIntervalResponseListDTO;
@@ -1670,5 +1673,46 @@ public class CommonCodeMaintController {
         return response;
     }
     
+    @RequestMapping(value = "/cm/getFederalSupplyCode", method = RequestMethod.PUT)
+    public GtFedSupplyCodeResponseListDTO getFederalSupplyCode(@RequestBody GtFedSupplyCodeRequestDTO req) {
+         GtFedSupplyCodeResponseListDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = commonCodeMaintService.getFederalSupplyCode(req);
+            }
+        } catch (Exception e) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new GtFedSupplyCodeResponseListDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    @RequestMapping(value = "/cm/saveOrUpdateFederalSupplyCode", method = RequestMethod.PUT)
+    public GtFedSupplyCodeResponseDTO  saveOrUpdateFederalSupplyCode(@RequestBody GtFedSupplyCodeRequestDTO request) {
+        GtFedSupplyCodeResponseDTO response = null;
+        try {
+            response = commonCodeMaintService.saveOrUpdateFederalSupplyCode(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new GtFedSupplyCodeResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
     
+    @RequestMapping(value = "/cm/deleteFederalSupplyCode", method = RequestMethod.PUT)
+    public  GtFedSupplyCodeResponseDTO deleteFederalSupplyCode(@RequestBody GtFedSupplyCodeRequestDTO request) {
+         GtFedSupplyCodeResponseDTO response = null;
+        try {
+            response = commonCodeMaintService.deleteFederalSupplyCode(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new  GtFedSupplyCodeResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
 }
