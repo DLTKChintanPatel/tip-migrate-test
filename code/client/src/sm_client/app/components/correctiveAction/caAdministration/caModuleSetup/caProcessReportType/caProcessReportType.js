@@ -1,4 +1,4 @@
-// LINT_TAG 1201561F74F0770E931483F80A9CA4A988EA9C5B211679C47830EFFAB7462625
+// LINT_TAG E0757C80251D0E02CEADD0158A2A10B690BC35C9FC73873FA960C53219EED17C
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -13,6 +13,7 @@ import caProcessReportTypeService from './caProcessReportType.svc';
 import caProcessReportTypeDomain from './caProcessReportType.domain';
 import caProcessReportTypeList from './caProcessReportTypeList/caProcessReportTypeList'
 import caProcessReportTypeGeneral from './caProcessReportTypeGeneral/caProcessReportTypeGeneral';
+import caProcessReportTypeIntroduction from './caProcessReportTypeIntroduction/caProcessReportTypeIntroduction';
 import messageDialogBox from '../../../../messageDialogBox/messageDialogBox';
 
 let caProcessReportType = angular.module('app.caProcessReportType', [
@@ -20,6 +21,7 @@ let caProcessReportType = angular.module('app.caProcessReportType', [
         'ui.bootstrap',
         caProcessReportTypeList.name,
         caProcessReportTypeGeneral.name,
+        caProcessReportTypeIntroduction.name,
         messageDialogBox.name
     ])
     .config(($stateProvider, $urlRouterProvider)=>{
