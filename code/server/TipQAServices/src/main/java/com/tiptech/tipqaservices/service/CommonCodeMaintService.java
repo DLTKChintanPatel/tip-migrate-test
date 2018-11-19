@@ -28,6 +28,7 @@ import com.tiptech.tipqadatamodel.dao.GtCategoryDAO;
 import com.tiptech.tipqadatamodel.dao.GtCommCodeDAO;
 import com.tiptech.tipqadatamodel.dao.GtFedSupplyClassDAO;
 import com.tiptech.tipqadatamodel.dao.GtFedSupplyCodeDAO;
+import com.tiptech.tipqadatamodel.dao.GtIndustrialSecClassDAO;
 
 import com.tiptech.tipqadatamodel.dao.GtIntervalDAO;
 import com.tiptech.tipqadatamodel.dao.GtLocationDAO;
@@ -88,6 +89,7 @@ import com.tiptech.tipqadatamodel.domain.GtCategory;
 import com.tiptech.tipqadatamodel.domain.GtCommCode;
 import com.tiptech.tipqadatamodel.domain.GtFedSupplyClass;
 import com.tiptech.tipqadatamodel.domain.GtFedSupplyCode;
+import com.tiptech.tipqadatamodel.domain.GtIndustrialSecClass;
 import com.tiptech.tipqadatamodel.domain.GtInterval;
 import com.tiptech.tipqadatamodel.domain.GtLocation;
 import com.tiptech.tipqadatamodel.domain.GtRepairCd;
@@ -162,6 +164,7 @@ import com.tiptech.tipqadatamodel.dto.GtCategoryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtCommCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtFedSupplyClassRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtFedSupplyCodeRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtIndustrialSecClassRequestDTO;
 
 import com.tiptech.tipqadatamodel.dto.GtIntervalRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtLocationRequestDTO;
@@ -243,6 +246,8 @@ import com.tiptech.tipqaservices.dto.GtFedSupplyClassResponseDTO;
 import com.tiptech.tipqaservices.dto.GtFedSupplyClassResponseListDTO;
 import com.tiptech.tipqaservices.dto.GtFedSupplyCodeResponseDTO;
 import com.tiptech.tipqaservices.dto.GtFedSupplyCodeResponseListDTO;
+import com.tiptech.tipqaservices.dto.GtIndustrialSecClassResponseDTO;
+import com.tiptech.tipqaservices.dto.GtIndustrialSecClassResponseListDTO;
 
 import com.tiptech.tipqaservices.dto.GtIntervalResponseDTO;
 import com.tiptech.tipqaservices.dto.GtIntervalResponseListDTO;
@@ -405,6 +410,10 @@ public class CommonCodeMaintService {
     
     @Autowired
     private GtFedSupplyCodeDAO gtFedSupplyCodeDAO;
+    
+    @Autowired
+    private GtIndustrialSecClassDAO gtIndustrialSecClassDAO;
+            
     
     public BinLocationListResponseDTO getBinLocationList(BinLocationListRequestDTO request) throws Exception {
         BinLocationListResponseDTO response = new BinLocationListResponseDTO();
@@ -1886,6 +1895,58 @@ public class CommonCodeMaintService {
         GtFedSupplyCode gtFedSupplyCode = gtFedSupplyCodeDAO.getFederalSupplyCode(req.getFedSupplyCode(), businessUnits);
         if (gtFedSupplyCode != null) {
             gtFedSupplyCodeDAO.deleteFederalSupplyCode(gtFedSupplyCode);
+        }
+        return response;
+    }
+    
+    public GtIndustrialSecClassResponseListDTO getIndustrialSecurityClassification(GtIndustrialSecClassRequestDTO req) {
+         GtIndustrialSecClassResponseListDTO response = new GtIndustrialSecClassResponseListDTO();
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<GtIndustrialSecClass> industrialsecclass = gtIndustrialSecClassDAO.getIndustrialSecurityClassification(businessUnits, req);
+        List<GtIndustrialSecClassResponseDTO> industrialsecclassList = new ArrayList<GtIndustrialSecClassResponseDTO>();
+        for (GtIndustrialSecClass isc : industrialsecclass) {
+            GtIndustrialSecClassResponseDTO gtIndustrialSecClassResponseDTO = new GtIndustrialSecClassResponseDTO();
+
+            gtIndustrialSecClassResponseDTO.setIndustrialSecClass(isc.getIndustrialSecClass());
+            gtIndustrialSecClassResponseDTO.setIndustrialSecClassDesc(isc.getIndustrialSecClassDesc());
+            
+          industrialsecclassList.add(gtIndustrialSecClassResponseDTO);
+        }
+        response.setGtIndustrialSecClassList(industrialsecclassList);
+        return response;
+    }
+
+    public GtIndustrialSecClassResponseDTO saveOrUpdateIndustrialSecurityClassification(GtIndustrialSecClassRequestDTO  req) throws Exception {
+        GtIndustrialSecClassResponseDTO response = new GtIndustrialSecClassResponseDTO ();
+        GtIndustrialSecClass gtIndustrialSecClass= null;
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        gtIndustrialSecClass = gtIndustrialSecClassDAO.getIndustrialSecurityClassification(req.getIndustrialSecClass(), businessUnits);
+        if (gtIndustrialSecClass != null && req.isIsNew()) {
+            response.setMessage("DUPLICATE_INDUSTRIAL_SECURITY_CLASS_CODE");
+        } else {
+            if (req.isIsNew()) {
+                gtIndustrialSecClass = new GtIndustrialSecClass(0, req.getIndustrialSecClass(), req.getIndustrialSecClassDesc(),req.getBusinessUnit(), req.getRStatus());
+                gtIndustrialSecClassDAO.saveOrUpdateIndustrialSecurityClassification(gtIndustrialSecClass, req.isIsNew());
+            } else {
+                gtIndustrialSecClass.setIndustrialSecClassDesc(req.getIndustrialSecClassDesc());
+                
+                gtIndustrialSecClassDAO.saveOrUpdateIndustrialSecurityClassification(gtIndustrialSecClass, req.isIsNew());
+            }
+            response.setIndustrialSecClass(gtIndustrialSecClass.getIndustrialSecClass());
+            response.setIndustrialSecClassDesc(gtIndustrialSecClass.getIndustrialSecClassDesc());
+            /*response.setBusinessUnit(gtFedSupplyClass.getBusinessUnit());
+              response.setRStatus(gtFedSupplyClass.getRStatus());*/
+            
+        }
+        return response;
+    }
+
+    public GtIndustrialSecClassResponseDTO deleteIndustrialSecurityClassification(GtIndustrialSecClassRequestDTO req) {
+        GtIndustrialSecClassResponseDTO response = new GtIndustrialSecClassResponseDTO();
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        GtIndustrialSecClass gtIndustrialSecClass = gtIndustrialSecClassDAO.getIndustrialSecurityClassification(req.getIndustrialSecClass(), businessUnits);
+        if (gtIndustrialSecClass != null) {
+            gtIndustrialSecClassDAO.deleteIndustrialSecurityClassification(gtIndustrialSecClass);
         }
         return response;
     }
