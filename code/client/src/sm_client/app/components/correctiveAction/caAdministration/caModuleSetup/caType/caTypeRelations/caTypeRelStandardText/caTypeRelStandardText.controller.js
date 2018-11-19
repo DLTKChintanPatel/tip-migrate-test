@@ -1,4 +1,4 @@
-// LINT_TAG DEAA7462DA0384FD673DA73DABC9433F41FBE99D9944520D107DB8E939D1AFEF
+// LINT_TAG 5DED7B5A8E6B75FF0FAA8053FA346B377B6DAFA26841F0ABFBD65DE044F51522
 'use strict';
 import $log from 'hlog';
 import CaTypeController from '../../caType.controller';
@@ -29,6 +29,11 @@ class CaTypeRelStandardTextController extends CaTypeController {
         this.selectedRelation = {};
         this.selectMultipleRelation = false;
         this.gridContainer = "caTypeRelStandardText";
+        if(this.userData.menuAccessMap.CAfrmCaTypeToStdLines160 && this.userData.menuAccessMap.CAfrmCaTypeToStdLines160.accessType == 'E') {
+            this.relationIsScreenReadOnly = false;
+        } else {
+            this.relationIsScreenReadOnly = true;
+        }
         this.scope.$on('CA_TYPE_RECORD_CHANGED',function(event,arg){
             self.loadGridData.call(self);
         });
@@ -97,7 +102,7 @@ class CaTypeRelStandardTextController extends CaTypeController {
             } else {
                 e.component.selectRowsByIndexes(self.selectedRelationIndex);
             }
-            if ((e.selectedRowsData.length > 0) && (e.selectedRowsData[0].businessUnit != self.userData.businessUnit)) {
+            if (self.relationIsScreenReadOnly || ((e.selectedRowsData.length > 0) && (e.selectedRowsData[0].businessUnit != self.userData.businessUnit))) {
                 self.disableDeleteButton = true;
             } else {
                 self.disableDeleteButton = false;
@@ -105,7 +110,7 @@ class CaTypeRelStandardTextController extends CaTypeController {
         };
 
         gridConfig.onCellClick = (e) => {
-            if (e.data && e.data.businessUnit != self.userData.businessUnit) {
+            if (self.relationIsScreenReadOnly || (e.data && e.data.businessUnit != self.userData.businessUnit)) {
                 self.disableDeleteButton = true;
                 e.component.columnOption("messagenum", "allowEditing", false);
             } else {
@@ -145,7 +150,7 @@ class CaTypeRelStandardTextController extends CaTypeController {
                         } else {
                             container.append(`${""} `);
                         }
-                        if (options.data.businessUnit == self.userData.businessUnit) {
+                        if (!self.relationIsScreenReadOnly && options.data.businessUnit == self.userData.businessUnit) {
                             container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right" ng-click="vm.openGridStandardTextFindForm(${options.rowIndex})"></i>`)(self.scope));
                         }
                     };

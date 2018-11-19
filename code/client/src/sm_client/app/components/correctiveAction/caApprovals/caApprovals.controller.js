@@ -1,4 +1,4 @@
-// LINT_TAG D33E4D3779800871191FFC8769FBE9590768E28F5018EF0D1E6DAB042CF2B8A3
+// LINT_TAG 9C25B4C9FC71A1097ED3D06578782E39CFE6234D4E86669E5F40E193579500D1
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -222,7 +222,7 @@ class CaApprovalsController extends CorrectiveActionController {
             this.dataService.getSupplierDefaultContacts( params ).then( data =>{
                 if ( data.data.message ) {
                     this.warningMessage = this.vari[0].VIEW_PERSON_APPR_GRP;
-                    angular.element( '#warningMess' ).modal( 'show' );
+                    angular.element( '#warningMessCaAppr' ).modal( 'show' );
                 } else {
                     if ( data.data.contactList.length > 0 ) {
                         this.defaultContacts[0] = data.data.contactList[0];
@@ -264,7 +264,7 @@ class CaApprovalsController extends CorrectiveActionController {
                 } else {
                     this.warningMessage = this.vari[0][message];
                 }
-                angular.element( '#warningMess' ).modal( 'show' );
+                angular.element( '#warningMessCaAppr' ).modal( 'show' );
             } else {
                 angular.element( '#findAssigneeModel' ).modal( 'hide' );
                 this.caData.caResults = data.caRecord;
@@ -337,7 +337,7 @@ class CaApprovalsController extends CorrectiveActionController {
     markNotAppli () {
         if ( this.selectedRowData.na != null ) {
             this.warningMessage = "This approval has already been marked.";
-            angular.element( '#warningMess' ).modal( 'show' );
+            angular.element( '#warningMessCaAppr' ).modal( 'show' );
         } else {
             this.infoMessage = "Do you wish to mark as 'Not Applicable' the line assigned to " + this.selectedRowData.presp + " ?";
             angular.element( '#infoMess' ).modal( 'show' );
@@ -363,7 +363,7 @@ class CaApprovalsController extends CorrectiveActionController {
                 $log.info( 'Received: ', data );
                 if ( data.message ) {
                     this.warningMessage = data.message;
-                    angular.element( '#warningMess' ).modal( 'show' );
+                    angular.element( '#warningMessCaAppr' ).modal( 'show' );
                 } else {
                     this.caData.caResults = data.caRecord;
                     super.setHeaderInfo( this.caData.caResults, this.parentScope );
@@ -375,7 +375,7 @@ class CaApprovalsController extends CorrectiveActionController {
     markAsApprove () {
         if ( this.selectedRowData.datetimeAppr || this.selectedRowData.approvedby ) {
             this.warningMessage = "This approval has already been marked.";
-            angular.element( '#warningMess' ).modal( 'show' );
+            angular.element( '#warningMessCaAppr' ).modal( 'show' );
         } else {
             let params = {
                 "loginid":            this.userData.loginId,
@@ -388,7 +388,7 @@ class CaApprovalsController extends CorrectiveActionController {
                     $log.info( 'Received: ', data );
                     if ( data.message ) {
                         this.warningMessage = data.message;
-                        angular.element( '#warningMess' ).modal( 'show' );
+                        angular.element( '#warningMessCaAppr' ).modal( 'show' );
                     } else {
                         if ( data.isValid == true ) {
                             this.markAsApprovalMsg = "Do you want to mark as 'Approved' the line assigned to " + this.selectedRowData.presp + " ?";
@@ -405,7 +405,7 @@ class CaApprovalsController extends CorrectiveActionController {
         if ( !this.ApprUserName && !this.ApprPassword ) {
             angular.element( '#changeApprovalModel' ).modal( 'hide' );
             this.warningMessage = "Please enter a valid login and Password combination before continuing.";
-            angular.element( '#warningMess' ).modal( 'show' );
+            angular.element( '#warningMessCaAppr' ).modal( 'show' );
         } else {
             let params = {
                 "loginid":            this.ApprUserName,
@@ -421,7 +421,7 @@ class CaApprovalsController extends CorrectiveActionController {
                     if ( data.message ) {
                         angular.element( '#changeApprovalModel' ).modal( 'hide' );
                         this.warningMessage = data.message;
-                        angular.element( '#warningMess' ).modal( 'show' );
+                        angular.element( '#warningMessCaAppr' ).modal( 'show' );
                         this.apprModelClear();
                     } else {
                         if ( data.isValid == true ) {
@@ -462,7 +462,7 @@ class CaApprovalsController extends CorrectiveActionController {
                 $log.info( 'Received: ', data );
                 if ( data.message ) {
                     this.warningMessage = data.message;
-                    angular.element( '#warningMess' ).modal( 'show' );
+                    angular.element( '#warningMessCaAppr' ).modal( 'show' );
                 } else {
                     this.caData.caResults = data.caRecord;
                     this.apprModelClear();
@@ -547,7 +547,7 @@ class CaApprovalsController extends CorrectiveActionController {
                 } else {
                     this.warningMessage = this.vari[0][message];
                 }
-                angular.element( '#warningMess' ).modal( 'show' );
+                angular.element( '#warningMessCaAppr' ).modal( 'show' );
             } else {
                 this.caData.caResults = data.caRecord;
                 this.$state.go( 'app.correctiveaction.cafollowup', params );
@@ -615,6 +615,11 @@ class CaApprovalsController extends CorrectiveActionController {
                 this.viewInfoDrilldown(data.approvedby, this.vari[0].APPROVED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
             });
         }
+    }
+
+    displayErrorMessage ( message ) {
+        this.warningMessage = message;
+        angular.element( '#warningMessCaAppr' ).modal( 'show' );
     }
 }
 

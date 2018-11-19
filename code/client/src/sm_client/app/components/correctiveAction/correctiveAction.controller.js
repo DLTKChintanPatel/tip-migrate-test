@@ -1,16 +1,18 @@
-// LINT_TAG DE999CE329ED4E4F98354B50079D07BDBCE4C4981F6731DF5DE49F02E42BA3FE
+// LINT_TAG 6A613A408ACCA42EAC2F99A1AC1C325E69EA4EF487FCCCB7084BFF07F7F8E8B1
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
 import GridController from '../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, gridDoubleClick } from '../grid/grid.controller';
 import { openReassignModal } from '../common/reassigneeFindForm/reassigneeFindForm.controller';
+import { openDataSegmentFindForm } from './../common/dataSegmentFindForm/dataSegmentFindForm.controller';
 
 class CorrectiveActionController extends ComponentController {
     constructor ( name, dataService, correctiveactiondomain, correctiveactionservice, $state, $stateParams, $q, $scope, $timeout ) {
         super( name, dataService, $state, $q, $scope );
         this.domain = correctiveactiondomain;
         this.Scope = $scope.vm;
+        this.timeout = $timeout;
         // this.$stateParams = $stateParams;
         this.caTypeListGridContainer = 'caTypeListGridContainer';
         this.caTypeListConfigGenericName = 'catypelist';
@@ -31,6 +33,40 @@ class CorrectiveActionController extends ComponentController {
         } );        
     }
 
+    /**Load custom element in screen */
+    loadCustomElements ( ) {
+        let params = {
+            "moduleFk":  this.domain.getCaType().caTypePk,
+            "moduleRev": this.domain.getCaType().typeRev,
+            "moduleSn": this.caRecord ? this.caRecord.casn : "",
+            "businessUnit": this.caRecord? this.caRecord.businessUnit : "",
+            "moduleName": "CA",
+            "screenName": this.name
+        };
+        // this.customDataCaptureView = [];
+        this.customElementData = {};
+        if (params.moduleFk && params.moduleFk != 0 && params.moduleRev && params.moduleRev != 0) {
+            return this.dataService.getAllCustomElements(params).then(result => {
+                let data = result.data;
+                let message = data.message;
+                if (message) {
+                    this.warningMemssage = this.vari[0][message] ? this.vari[0][message] : message;
+                    this.displayErrorMessage(this.warningMessage);
+                } else {
+                    if (data.elements && data.elements.length > 0) {
+                        this.hasCustomElement = true;
+                        this.isCustomElementUpdated = false;
+                        for(let i = 0; i < data.elements.length; i++) {
+                            data.elements[i].isCustomElement = true;
+                            this.prepareElementToDisplay(data.elements[i]);
+                            this.adminDrawerView.push(data.elements[i]);
+                        }
+                    }
+                }
+            });
+        }
+    }
+
     /**Save screen to custom elements relation in database */
     updateRecordsToElementsRelation ( ) {
         let elementIds = {};
@@ -42,7 +78,7 @@ class CorrectiveActionController extends ComponentController {
         if ( this.hasCustomElement && this.isCustomElementUpdated ) {
             let params = {
                 "enableDataCapture": true,
-                "moduleFk":          this.caType.ncTypePk,
+                "moduleFk":          this.caType.caTypePk,
                 "moduleRev":         this.caType.typeRev,
                 "moduleName":        "CA",
                 "loginId":           this.userData.loginId,
@@ -722,6 +758,75 @@ class CorrectiveActionController extends ComponentController {
             defer.resolve(false);
         }
         return promise;
+    }
+    
+    /**Called when user click on Add Data segment from CA Type setup */
+    addDataSegment() {
+        let findFormParams = {
+            appliesTo: "CA"
+        }
+        openDataSegmentFindForm(this, false, findFormParams, this.timeout);
+    }
+
+    /**Called when user click on Ok button in data segment find form*/
+    dataSegmentFindFormGridClickOK (selectedRow) {
+        let selectedElements = selectedRow.length > 0 ? selectedRow : null;
+        if( selectedElements ) {
+            for(let i=0; i < selectedElements.length; i++){
+                let duplicateElement = this.lookUpUIElementById[selectedElements[i].elementId];
+                if ( duplicateElement ) {
+                    this.warningMessage = this.vari[0].DUPLICATE_DATA_SEGMENT_IN_TAB;
+                    this.displayErrorMessage( this.warningMessage );
+                } else {
+                    let newElementToAdd = angular.copy( selectedElements[i] );
+                    // newElementToAdd.isRequired = 'T';
+                    this.prepareElementToDisplay( newElementToAdd );
+                    this.adminDrawerView.push( newElementToAdd );
+                    this.lookUpUIElementById[newElementToAdd.id] = newElementToAdd;
+                    this.hasCustomElement = true;
+                    this.isCustomElementUpdated = true;
+                }
+            }
+        }
+    }
+
+    /**Call this function for each custom element */
+    prepareElementToDisplay( elementToView ) {
+        elementToView.id = elementToView.elementId;
+        elementToView.isRequired = elementToView.isRequired === "T" ? true : false;
+        elementToView.mruCapable = elementToView.mruCapable === "T" ? true : false;
+        elementToView.isReadOnly = false;
+        elementToView.isVisible = true;
+        elementToView.isCustomElement = true;
+        elementToView.canDelete = false;
+        if (elementToView.elementType === 'timeControlled') {
+            elementToView.width = "col-xs-12 col-sm-8 col-md-8"; //default is 'col-xs-12 col-sm-6 col-md-4'
+        }
+        //Convert String to JSON object
+        if (elementToView.attributes) {
+            let lData = JSON.parse(elementToView.attributes);
+            for (var key in lData) {
+                elementToView[key] = lData[key];
+            }
+        }
+        elementToView.dataSourceName = 'customElementData';
+        elementToView.ngChangeEventName = "dataModified";
+        elementToView.bindValue = elementToView.elementId;
+        elementToView.bindValue2 = elementToView.elementId + 'ev2';
+        elementToView.bindValue3 = elementToView.elementId + 'ev3';
+        if ( elementToView.defaultSelectedOption ) {
+            this.customElementData[elementToView.bindValue] = elementToView.defaultSelectedOption;
+        }
+        if ( elementToView.maxLimitTc ) {
+            elementToView.minLimitTc = elementToView.minLimitTc ? elementToView.minLimitTc : 0;
+            //this.customElementData[elementToView.bindValue4] = elementToView.maxLimitTc;
+        }
+        if (elementToView.elementType === 'attachmentbarWithTextarea') {
+            elementToView.attachmentSettings = this.getAttachmentSettings();
+            elementToView.attachmentSaveEvent = ( ) => {
+                this[elementToView.ngChangeEventName]( );
+            };
+        }
     }
 }
 

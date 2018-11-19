@@ -1,4 +1,4 @@
-// LINT_TAG 6779CCD82FC35345861C7322E92C9A91C129D9BB0735FB4B90407CFED198E52A
+// LINT_TAG 629C2D0BA8C270E0830359442A6E0FFD611997DA6D8B610148256CE51A13D70B
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1867,6 +1867,28 @@ class DataService {
 
     getCaCategoryList(params) {
         return this.doPut('ca/getCaCategoryList', params);
+    }
+
+    //CA Letter
+    getCaLetterList(params) {
+        return this.doPut('ca/getCaLetterList', params);
+    }
+
+    updateSaveCaLetterRecord(params) {
+        return this.doPut('ca/updateSaveCaLetterRecord', params);
+    }
+
+    //CA Process Report Type
+    getCaProcessReportList(params) {
+        return this.doPut('ca/getCaProcessReportList', params);
+    }
+
+    deleteCaProcessReportRecord(params) {
+        return this.doPut('ca/deleteCaProcessReportRecord', params);
+    }
+
+    updateSaveCaProcessReportRecord(params) {
+        return this.doPut('ca/updateSaveCaProcessReportRecord', params);
     }
 
     validatePO ( params ) {
@@ -4651,6 +4673,30 @@ class DataService {
 
     getAmCommonCriteriaHistory(params) {
         return this.doPut('audit/getAmCommonCriteriaHist', params);
+    }
+
+    queryAmSpecificCriteria(params) {
+        return this.doPut('audit/getAmSpecificCriteriaList', params);
+    }
+
+    updateAmSpecificCriteria(params) {
+        return this.doPut('audit/updateAmSpecificCriteria', params);
+    }
+
+    getAmSpecificCriteriaHistory(params) {
+        return this.doPut('audit/getAmSpecificCriteriaHist', params);
+    }
+
+    getAmCriteriaDropDownInfo(params) {
+        return this.doPut('audit/getAmCriteriaDropDownInfo', params);
+    }
+
+    updateSaveAmTypeRecord(params) {
+        return this.doPut('audit/updateSaveAmTypeRecord', params);
+    }
+
+    getAuditTypeHistory(params) {
+        return this.doPut('audit/getAuditTypeHistory', params);
     }
 
     static factory ( $q, $http, restService ) {

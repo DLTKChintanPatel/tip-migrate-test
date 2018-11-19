@@ -1,4 +1,4 @@
-// LINT_TAG 1543ADF53AC73DDA37C8E4C70605F06AA4FCB48F3239E20E066232B418D41534
+// LINT_TAG F077274683E5AAA7F5C430623697FB2636B97F1CFA2B22D69C63A9F3EF1E61F9
 'use strict';
 import template from './amPartGroupToCommonCrit.html!text';
 import controller from './amPartGroupToCommonCrit.controller';

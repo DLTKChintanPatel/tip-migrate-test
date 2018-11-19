@@ -25,7 +25,7 @@
     <div class="row margin-btn-rows">   
         <div class="col-md-3">
             <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].DISPLAY_ORDER}}">{{vm.vari[0].DISPLAY_ORDER }}</label>
-            <input type="text" ng-model="vm.critRecord.displayOrder" ng-disabled="vm.isScreenReadOnly" class="form-control" ng-change="vm.dataChanged()" ng-class="{'required-field': vm.drawRedBorder}"/>
+            <input type="text" ng-model="vm.critRecord.critCodeOrder" ng-disabled="vm.isScreenReadOnly" class="form-control" ng-change="vm.dataChanged()" ng-class="{'required-field': vm.drawRedBorder}"/>
         </div>
     </div>
     <div class="row margin-btn-rows">
@@ -72,20 +72,17 @@
             <div class="tipitem margin-betn-divs">
                 <label class="section-font-size-header">{{ vm.vari[0].SCORING }}</label>
                 <div class="row margin-btn-rows">
-                    <div class="col-md-4 col-sm-6 col-xs-12">
-                        <label ng-attr-title="{{vm.vari[0].MINIMUM }}" class="fixed-length">
-                            <input type="radio"  ng-change="vm.dataChanged()"  ng-disabled="vm.isScreenReadOnly" ng-model="vm.critRecord.scoringMinimum" value="1"> {{ vm.vari[0].ONE_ROW_PER_CRITERIA }}
-                        </label>  
+                    <div class="col-sm-4">
+                        <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].MINIMUM}}">{{vm.vari[0].MINIMUM }}</label>
+                        <input type="text" ng-model="vm.critRecord.minScore" ng-disabled="vm.isScreenReadOnly" class="form-control" ng-class="{'required-field': vm.drawRedBorder}" readonly/>                
                     </div>
-                    <div class="col-md-4 col-sm-6 col-xs-12"> 
-                        <label ng-attr-title="{{vm.vari[0].MAXIMUM }}" class="fixed-length">
-                            <input type="radio"  ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.critRecord.scoringMaximum" value="M"> {{ vm.vari[0].MINIMUM_SMAPLE_QUANTITY }}
-                        </label>                     
+                    <div class="col-sm-4">
+                        <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].MAXIMUM}}">{{vm.vari[0].MAXIMUM }}</label>
+                        <input type="text" ng-model="vm.critRecord.maxScore" ng-disabled="vm.isScreenReadOnly" class="form-control" ng-class="{'required-field': vm.drawRedBorder}" readonly/>                
                     </div>
-                    <div class="col-md-4 col-sm-6 col-xs-12"> 
-                        <label ng-attr-title="{{vm.vari[0].WEIGHT }}" class="fixed-length">
-                            <input type="radio"  ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.critRecord.scoringWeight" value="M"> {{ vm.vari[0].MINIMUM_SMAPLE_QUANTITY }}
-                        </label>                     
+                    <div class="col-sm-4">
+                        <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].WEIGHT}}">{{vm.vari[0].WEIGHT }}</label>
+                        <input type="text" ng-model="vm.critRecord.weight" ng-disabled="vm.isScreenReadOnly"  class="form-control" ng-class="{'required-field': vm.drawRedBorder}" readonly/>                
                     </div>
                 </div>       
             </div>
@@ -97,7 +94,7 @@
                 <label>{{ vm.vari[0].CRITERIA_INSTRUCTION }}</label>
                 <span ng-show="vm.element.isRequired" class="required">*</span>
                 <!-- <textarea id="" name="" maxlength="{{vm.element.maxlength}}" ng-model="vm.criteriaInsreuctionText" class="form-control" ng-class="{'required-field': vm.drawRedBorder}" style="height:83px"  ng-disabled="vm.isReadOnly" ></textarea> -->
-                <div id="instructionsMemo" contenteditable="true" class="form-control input-md" style="overflow:auto;resize:both;height:150px" ng-model="vm.criteriaInsreuctionText"></div>
+                <div id="instructionsMemo" contenteditable="true" class="form-control input-md" style="overflow:auto;resize:both;height:150px" ng-model="vm.amspecificcriteriadomain.memoText"></div>
             </div>
         </div>
         <div class="row">
@@ -116,7 +113,7 @@
                 {{vm.warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" ng-click="vm.warnClickOK()" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div></button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div></button>
             </div>
         </div>
     </div>

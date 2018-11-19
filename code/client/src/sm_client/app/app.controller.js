@@ -1,4 +1,4 @@
-// LINT_TAG CE0E181E7670D1EA855032D8AA80A01F1B243312F6FA90AC43A88AC950BCAA86
+// LINT_TAG 3FA30FC6CB7EC8AB451BB450140B16A38033F3367F521756AB104FC44E537E47
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2699,7 +2699,25 @@ class AppController extends ComponentController {
                         ]
                     },
                     {
-                        "menuName": lang.REPORTS
+                        "menuName": lang.REPORTS,
+                        "ul": [
+                            {
+                                "li": [
+                                    {
+                                        "isVisible": this.userCanViewPage('CAfrmCaParetoRpt112'),
+                                        "name": lang.CA_PARETO,
+                                        "url": "app.careports.careportspareto",
+                                        "accessType": this.userData.menuAccessMap["CAfrmCaParetoRpt112"] ? this.userData.menuAccessMap["CAfrmCaParetoRpt112"].accessType : "N"
+                                    },
+                                    {
+                                        "isVisible": this.userCanViewPage('CAfrmCaLateNoticeRpt112'),
+                                        "name": lang.CA_LATE_LETTER,
+                                        "url": "app.careports.careportslateletter",
+                                        "accessType": this.userData.menuAccessMap["CAfrmCaLateNoticeRpt112"] ? this.userData.menuAccessMap["CAfrmCaLateNoticeRpt112"].accessType : "N"
+                                    },
+                                ]
+                            }
+                        ]
                     },
                     {
                         "menuName": lang.ADMINISTRATION,
@@ -2716,11 +2734,23 @@ class AppController extends ComponentController {
                                 "name": lang.MODULE_SETUP,
                                 "li": [
                                     {
+                                        "isVisible": this.userCanViewPage('CAfrmCaProcessReport416'),
+                                        "name": lang.CA_PROCESS_REPORT_TYPE,
+                                        "url": "app.caprocessreporttype.caprocessreporttypelist",
+                                        "accessType": this.userData.menuAccessMap["CAfrmCaProcessReport416"] ? this.userData.menuAccessMap["CAfrmCaProcessReport416"].accessType : "N"
+                                    },
+                                    {
+                                        "isVisible": this.userCanViewPage('CAfrmCaLetter416'),
+                                        "name": lang.CA_LETTER,
+                                        "url": "app.caletter",
+                                        "accessType": this.userData.menuAccessMap["CAfrmCaLetter416"] ? this.userData.menuAccessMap["CAfrmCaLetter416"].accessType : "N"
+                                    },
+                                    {
                                         "isVisible": this.userCanViewPage('CAfrmCaType416'),
                                         "name": lang.CA_TYPE,
                                         "url": "app.catype.catypelist",
                                         "accessType": this.userData.menuAccessMap["CAfrmCaType416"] ? this.userData.menuAccessMap["CAfrmCaType416"].accessType : "N"
-                            }
+                                    }
                         ]
                             }
                         ]
@@ -3132,7 +3162,19 @@ class AppController extends ComponentController {
                         ]
                     },
                     {
-                        "menuName": lang.SET_UP
+                        "menuName": lang.SET_UP,
+                        "ul": [
+                            {
+                                "li": [
+                                            {
+                                                "isVisible": true,
+                                                "name": lang.AUDIT_TYPE,
+                                                "url": "app.amtype.amtypelist",
+                                                "accessType": "E"
+                                            }
+                                ]
+                            }
+                        ]
                     }
                 ]
             }

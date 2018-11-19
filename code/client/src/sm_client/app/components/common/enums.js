@@ -1,4 +1,4 @@
-// LINT_TAG EC929E33710B2BE81E1ED8C84300B1848238AF590F36AD87064D19BC38DEC6D4
+// LINT_TAG FE42C5A0844AD3F4F7DEB52AC0B4B01EC8A381BD9E11EB26AECE86B48D0B9E74
 'use strict';
 
 class Enums {
@@ -320,6 +320,12 @@ class Enums {
         this.AM_COMMON_CRITERIA_HISTORY_LIST_GRID_CONTAINER = "amCommonCriteriaHistoryListGridContainer";
         this.AM_COMMON_CRITERIA_HISTORY_LIST_GENERIC_NAME = "amCommonCriteriaHistoryList";
 
+        // AM Specific Criteria
+        this.AM_SPECIFIC_CRITERIA_LIST_GRID_CONTAINER = "amSpecificCriteriaListGridContainer";
+        this.AM_SPECIFIC_CRITERIA_LIST_GENERIC_NAME = "amSpecificCriteriaList";
+        this.AM_SPECIFIC_CRITERIA_HISTORY_LIST_GRID_CONTAINER = "amSpecificCriteriaHistoryListGridContainer";
+        this.AM_SPECIFIC_CRITERIA_HISTORY_LIST_GENERIC_NAME = "amSpecificCriteriaHistoryList";
+
         //NC Type
         this.NC_TYPE_LIST_GRID_CONTAINER = "ncTypeListGridContainer";
         this.NC_TYPE_LIST_GRID_GENERIC_NAME = "ncTypeList";
@@ -423,6 +429,16 @@ class Enums {
         //Ca Type List
         this.CA_TYPE_LIST_GRID_CONTAINER = "caTypeListGridContainer";
         this.CA_TYPE_LIST_GRID_GENERIC_NAME = "caTypeListGridGenericName";
+
+        //CA Process Report Type
+        this.CA_PROCESS_REPORT_TYPE_LIST_GRID_CONTAINER = "caProcessReportTypeListGridContainer";
+        this.CA_PROCESS_REPORT_TYPE_LIST_GRID_GENERIC_NAME = "caProcessReportTypeListGridGenericName";
+
+        //Am Type List
+        this.AM_TYPE_LIST_GRID_CONTAINER = "amTypeListGridContainer";
+        this.AM_TYPE_LIST_GRID_GENERIC_NAME = "amTypeListGridGenericName";
+        this.AM_TYPE_HISTORY_GRID_CONTAINER = "amTypeHistoryGridContainer";
+        this.AM_TYPE_HISTORY_GRID_GENERIC_NAME = "amTypeHistoryGridGenericName";
 
         // Receiving Inspection
         this.RECEIVING_INSPECTION_LIST_GRID_CONTAINER = "receivingInspectionGridContainer";

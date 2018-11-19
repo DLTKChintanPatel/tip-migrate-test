@@ -1,4 +1,4 @@
-// LINT_TAG FD994AD9D41114098EA515A5F4B7142AC71CBCAF707DC91E92674FCB8F4A27B3
+// LINT_TAG 2308900DB546BE0D3159A41A6F563FF24D4E34CB236E316274D083F7B1B21985
 'use strict';
 import template from './revisionHistory.html!text';
 import controller from './revisionHistory.controller';

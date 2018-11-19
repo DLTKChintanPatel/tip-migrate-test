@@ -1,3 +1,4 @@
+// LINT_TAG B78B11E4E533DC5E076AF6C748B16A4E4D877414C8469150AE4BDD70B0A8852E
 'use strict';
 import 'angular-ui';
 import angular from 'angular';
@@ -21,11 +22,12 @@ import FactoryFindForm from '../../common/factoryFindForm/factoryFindForm';
 import LocationFindForm from '../../common/locationFindForm/locationFindForm';
 import ZoomMemoForm from '../../common/zoomMemoForm/zoomMemoForm';
 import infoDrilldownForm from '../../common/infoDrilldownForm/infoDrilldownForm';
+import DataSegmentFindForm from './../../common/dataSegmentFindForm/dataSegmentFindForm';
 
 let caIdentification = angular.module('caIdentification', [
     'ui.router','dx','ngSanitize','app.common', 'grid','reassigneefindform','supplierfindform','partnumberfindform',
     'ponumberfindform', 'programfindform', 'projectfindform', 'factoryfindform', 'zoommemoform', 'locationfindform',
-    'infodrilldownform'
+    'infodrilldownform', 'datasegmentfindform'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

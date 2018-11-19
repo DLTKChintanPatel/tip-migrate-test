@@ -1,4 +1,4 @@
-// LINT_TAG B0E736642821AF23E009B166C4664ECCABBBCEF12DF767038B2DB7FC28EC97C
+// LINT_TAG E0AC87A2B67CE32A5F1DF0F679B351126E4A9CABB70A4CDE23997AAD44A2505
 'use strict';
 import RiParametersController from './riParameters.controller';
 class RiParametersStateController extends RiParametersController {

@@ -1,4 +1,4 @@
-// LINT_TAG 1252C1FA75257E99036C8632C74F9EF533463137E9D0EBF4A17A26A5B30A6B8A
+// LINT_TAG 26A150F2FF6E8F71DCE01E7AFAA405AD540AF3C26D44328C886C751A2E9AD847
 'use strict';
 import $log from 'hlog';
 import auditAdministrationController from '../auditAdministration.controller';
@@ -26,7 +26,7 @@ class auditScheduleCalendarReportController extends auditAdministrationControlle
         this.record.showInactive = false;
         this.record.dateCreatedTo = new Date();
         let fromDate = new Date();
-        fromDate.setDate(fromDate.getDate() - 180)
+        fromDate.setDate(fromDate.getDate() - 365)
         this.record.dateCreatedFrom = fromDate;
         this.vari = this.dataService.returnLanguage();
         this.userData = this.dataService.getUser().getUserData();

@@ -1,0 +1,54 @@
+<div id="reporting" class="white-bk" style="padding:20px">
+    <div class="row">
+        <div class="col-sm-2 text-right">
+            <label>{{vm.vari[0].AM_TYPE_FILTER}}</label>
+        </div>
+        <div class="col-sm-2">
+            <input type="text" class="form-control" ng-keyup="vm.amTypeFilter()" ng-model="vm.domain.amTypeFilterValue" capitalize="true">
+        </div>
+    </div>
+    <div class="row eqaul-margin">
+        <div class='col-sm-12'>
+            <tipgrid 
+                gridcontainer="vm.amTypeListGridContainer"
+                gridconfig="vm.amTypeListCurrentGridConfig"
+                results="vm.domain.amTypeGridData"
+                stategenericname="vm.amTypeListGenericName"
+                selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.amTypeListGridContainer]"
+                lang="vm.vari[0]"
+                securitygroups= "vm.securityGroups"
+                savestate="vm.saveGridConfigOkClick"
+                deletestate="vm.onGridConfigDeleteClick"
+                pagescope="vm">
+            </tipgrid>
+        </div>
+    </div>
+</div>
+
+<!--AM Type Access Audit Trail -->
+<div class="modal" id="amTypeAuditTrail" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px; width:70%;">
+        <div class="modal-content">
+            <div class="modal-header">
+                {{vm.vari[0].AUDIT_TRAIL}}
+            </div>
+            <div class="modal-body">
+                <tipgrid
+                    gridcontainer="vm.amTypeHistoryGridContainer"
+                    gridconfig="vm.amTypeHistoryGridConfig"
+                    results="vm.amTypeHistoryData"
+                    stategenericname="vm.amTypeHistoryGenericName"
+                    selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.amTypeHistoryGridContainer]"
+                    savestate="vm.saveGridConfigOkClick"
+                    deletestate="vm.onGridConfigDeleteClick"
+                    securitygroups= "vm.securityGroups"
+                    lang="vm.vari[0]"
+                    pagescope="vm">
+                </tipgrid>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].OK}}</button>
+            </div>
+        </div>
+    </div>
+</div>

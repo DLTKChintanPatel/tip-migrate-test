@@ -1,4 +1,4 @@
-// LINT_TAG B99E4F28A51C4D258713E666C111884796EE612888C8E30970676587D2BB9951
+// LINT_TAG 6772C81B7EBD0AEB0AE5FCBEFA3D7EFC1B8A821BC277A51E3A574CF04AB7EE52
 'use strict';
 import template from './assetStatusFormView.html!text';
 import controller from './assetStatusFormView.controller';

@@ -1,4 +1,4 @@
-// LINT_TAG 4FC726986933082D0DDE3AFFB5ABE83F9B40A2CEF2C969CD24D91AF4A4746858
+// LINT_TAG 17EC72E29C23858AE06F50D9062A42C83F642DF6B9DC6F0EF13F8042C260F19B
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -16,6 +16,7 @@ import activation from './activation/activation';
 import integration from './integration/integration';
 import codeUsage from './codeUsage/codeUsage';
 import escalation from './escalation/escalation';
+import validation from './validation/validation';
 import uiConfig from './uiConfig/uiConfig';
 import voidRevisionReassignment from './voidRevisionReassignment/voidRevisionReassignment';
 import caTypeRelations from './caTypeRelations/caTypeRelations';
@@ -39,6 +40,7 @@ let caType = angular.module('app.caType', [
         integration.name,
         codeUsage.name,
         escalation.name,
+        validation.name,
         voidRevisionReassignment.name,
         uiConfig.name,
         caTypeRelations.name,

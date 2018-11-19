@@ -1,3 +1,4 @@
+// LINT_TAG 93106861D35FC65C6A081FCED427144170E115298D653E96E5F4AC0E64426661
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -11,9 +12,10 @@ import caFollowUpService from './caFollowUp.svc';
 import ReassigneeFindForm from '../../common/reassigneeFindForm/reassigneeFindForm';
 import ZoomMemoForm from '../../common/zoomMemoForm/zoomMemoForm';
 import infoDrilldownForm from '../../common/infoDrilldownForm/infoDrilldownForm';
+import DataSegmentFindForm from './../../common/dataSegmentFindForm/dataSegmentFindForm';
 
 let caFollowUp = angular.module('caFollowUp', [
-	'ui.router','dx','ngSanitize','app.common', 'grid','reassigneefindform', 'zoommemoform', 'infodrilldownform'
+	'ui.router','dx','ngSanitize','app.common', 'grid','reassigneefindform', 'zoommemoform', 'infodrilldownform', 'datasegmentfindform'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

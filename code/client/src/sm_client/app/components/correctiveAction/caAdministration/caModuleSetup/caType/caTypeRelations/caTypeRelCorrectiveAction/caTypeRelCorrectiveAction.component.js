@@ -1,4 +1,4 @@
-// LINT_TAG 8FC5FACD47D2BF5124DEC8F4076ADFE3B3F197F31F5896A25044CB2209E7CB39
+// LINT_TAG B9EE75C070EA430892F3AF4F7C23B12505CC936CBB4E2A87B6FA2BA47340C5BD
 'use strict';
 import template from './caTypeRelCorrectiveAction.html!text';
 import controller from './caTypeRelCorrectiveAction.controller';

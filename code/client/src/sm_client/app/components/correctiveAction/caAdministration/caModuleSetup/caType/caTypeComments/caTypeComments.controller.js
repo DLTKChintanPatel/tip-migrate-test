@@ -1,4 +1,4 @@
-// LINT_TAG 2C3DB40E5E584CBF6EA659E9BE1B3CF86C6FD0705E9A6561F2FED05A5F3E703F
+// LINT_TAG 47D544C22AB6F7CD51EE8B0649F1634681A7E8E8FD9FD4C946A12A759A1BED57
 'use strict';
 import $log from 'hlog';
 import CaTypeController from '../caType.controller'
@@ -11,11 +11,16 @@ class CaTypeCommentsController extends CaTypeController {
         this.$state = $state;
         this.caTypeCommentsService = caTypeCommentsService;
         this.parentScope = $scope.$parent.$parent;
-        let self = this;
-        this.domain.currentSelectedRecord.caTypeCommentsUpdated = false;
-        this.scope.$on('CA_TYPE_RECORD_CHANGED',function(event,arg){
-            self.initializeAttachmentBar.call(self);
-            self.loadCaTypeComments.call(self);
+        this.loading = false;
+        let editable = document.getElementById('commentsMemo');
+        editable.addEventListener('input', () => { this.updateCaTypeCommentsText(); });
+        this.scope.$on('CA_TYPE_RECORD_CHANGED', (event, arg) => {
+            this.initializeAttachmentBar();
+            this.loadCaTypeComments();
+        });
+        this.scope.$on('CA_SHOW_HISTORY_CHANGED', (event, arg) => {
+            this.initializeAttachmentBar();
+            this.loadCaTypeComments();
         });
         this.initializeAttachmentBar();
         this.loadCaTypeComments();
@@ -42,12 +47,16 @@ class CaTypeCommentsController extends CaTypeController {
     }
 
     updateCaTypeCommentsText() {
-        this.dataModified();
-        this.domain.currentSelectedRecord.caTypeCommentsUpdated = true;
+        if(!this.loading && $('#commentsMemo').html() != this.domain.currentSelectedRecord.caTypeCommentsText) {
+            this.domain.currentSelectedRecord.caTypeCommentsUpdated = true;
+            this.domain.currentSelectedRecord.caTypeCommentsText = $('#commentsMemo').html();
+            setTimeout(() => { this.dataModified(); }, 0);
+        }
     }
 
     loadCaTypeComments() {
-        if (this.domain.currentSelectedRecord) {
+        $('#commentsMemo').attr('contenteditable', !this.domain.isScreenReadOnly);
+        if (this.domain.currentSelectedRecord && !this.domain.currentSelectedRecord.caTypeCommentsUpdated) {
             let caTypeCommentsRequestDto = {
                 "moduleType":   "CA",
                 "rStatus":      "A",
@@ -60,10 +69,17 @@ class CaTypeCommentsController extends CaTypeController {
                         let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
+                        this.loading = true;
                         this.domain.currentSelectedRecord.caTypeCommentsUpdated = false;
                         this.domain.currentSelectedRecord.caTypeCommentsText = data.memoHtml;
+                        $('#commentsMemo').html(data.memoHtml);
+                        setTimeout(() => { this.loading = false; }, 300);
                     }
                 });
+            } else {
+                this.domain.currentSelectedRecord.caTypeCommentsUpdated = false;
+                this.domain.currentSelectedRecord.caTypeCommentsText = '';
+                $('#commentsMemo').html('');
             }
         }
     }
