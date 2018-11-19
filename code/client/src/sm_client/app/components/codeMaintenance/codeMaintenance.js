@@ -1,4 +1,4 @@
-// LINT_TAG 83D62A66E7AECF7E0FECA07D74C398472782EBADAE6FFE29AA8DA116AFC2A88D
+// LINT_TAG F88A4565F75BB92C1DA7F4A3BB4294A18DEE8230CEFB494AC74C5F6C0855A02C
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -43,6 +43,12 @@ import locationCode from './locationCode/locationCode';
 import partGroup from './partGroup/partGroup';
 import exportLicense from './exportLicense/exportLicense';
 import assetStatus from './assetStatus/assetStatus';
+import assetCategory from './assetCategory/assetCategory';
+import assetClassification from './assetClassification/assetClassification';
+import assetCriticalitycode from './assetCriticalitycode/assetCriticalitycode';
+import assetLimitation from './assetLimitation/assetLimitation';
+import federalSupplyClassification from './federalSupplyClassification/federalSupplyClassification';
+import federalSupplyCode from './federalSupplyCode/federalSupplyCode';
 import 'angular-ui-sortable';
 
 
@@ -82,8 +88,14 @@ let codemaintenance = angular.module('app.codemaintenance', [
         locationCode.name,
         partGroup.name,
         exportLicense.name,
-        assetStatus.name
-        
+        assetStatus.name,
+        assetCategory.name,
+        assetClassification.name,
+        assetCriticalitycode.name,
+        assetLimitation.name,
+        federalSupplyClassification.name,
+        federalSupplyCode.name
+
 ])
     .config(($stateProvider, $urlRouterProvider) => {
         $urlRouterProvider.otherwise('/');

@@ -1,4 +1,4 @@
-// LINT_TAG 665FD6FF2D21210B719B995F1D8F5DEAD00EAFDE99B74F3D6BB77262D934AB82
+// LINT_TAG 4ED5A852961E47BFDB5E88306C0DED2126364CF0AE9BE195C8CFCF62AD4F3017
 'use strict';
 
 class AssetStatusService {
@@ -9,9 +9,7 @@ class AssetStatusService {
     static factory ( dataService ) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new AssetStatusService( dataService );
-    
-    
-    }
+        }
     
 }
 

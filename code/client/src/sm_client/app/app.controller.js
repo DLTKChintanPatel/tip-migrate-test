@@ -1,4 +1,4 @@
-// LINT_TAG A40D056C2A9B64B40BC0028CF53A2D1741A2F21C87410AAF1948A74DC4765B20
+// LINT_TAG CE0E181E7670D1EA855032D8AA80A01F1B243312F6FA90AC43A88AC950BCAA86
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2770,25 +2770,25 @@ class AppController extends ComponentController {
                                 {
                                     "isVisible": this.userCanViewPage('GTfrmGtCategoryCodes262'),
                                     "name": lang.ASSET_CATEGORY, 
-                                    "url": "app.codemaintenance.assetstatus.assetstatusquery", //TODO: url
+                                    "url": "app.codemaintenance.assetcategory.assetcategoryquery", //TODO: url
                                     "accessType": this.userData.menuAccessMap["GTfrmGtCategoryCodes262"] ? this.userData.menuAccessMap["GTfrmGtCategoryCodes262"].accessType : "N"
                                 } ,                                
                                 {
                                     "isVisible": this.userCanViewPage('GTfrmGtToolClass262'),
                                     "name": lang.ASSET_CLASSIFICATION,
-                                    "url": "app.codemaintenance.assetstatus.assetstatusquery", //TODO: url
+                                    "url": "app.codemaintenance.assetclassification.assetclassificationquery", //TODO: url
                                     "accessType": this.userData.menuAccessMap["GTfrmGtToolClass262"] ? this.userData.menuAccessMap["GTfrmGtToolClass262"].accessType : "N"
                                 }  ,                                
                                 {
                                     "isVisible": this.userCanViewPage('GTfrmGtToolCriticalityCode262'),
                                     "name": lang.ASSET_CRITICALITY_CODE,
-                                    "url": "#", //TODO: url
+                                    "url": "app.codemaintenance.assetcriticalitycode.assetcriticalitycodequery", //TODO: url
                                     "accessType": this.userData.menuAccessMap["GTfrmGtToolCriticalityCode262"] ? this.userData.menuAccessMap["GTfrmGtToolCriticalityCode262"].accessType : "N"
                                 }  ,                                
                                 {
                                     "isVisible": this.userCanViewPage('GTfrmGtToolLimitationCode262'),
                                     "name": lang.ASSET_LIMITATION,
-                                    "url": "#", //TODO: url
+                                    "url": "app.codemaintenance.assetlimitation.assetlimitationquery", //TODO: url
                                     "accessType": this.userData.menuAccessMap["GTfrmGtToolLimitationCode262"] ? this.userData.menuAccessMap["GTfrmGtToolLimitationCode262"].accessType : "N"
                                 }  ,                                
                                 {
@@ -2800,13 +2800,13 @@ class AppController extends ComponentController {
                                 {
                                     "isVisible": this.userCanViewPage('GTfrmGtFedSupplyClass262'),
                                     "name": lang.FEDERAL_SUPPLY_CLASSIFICATION,
-                                    "url": "#", //TODO: url
+                                    "url": "app.codemaintenance.federalsupplyclassification.federalsupplyclassificationquery", //TODO: url
                                     "accessType": this.userData.menuAccessMap["GTfrmGtFedSupplyClass262"] ? this.userData.menuAccessMap["GTfrmGtFedSupplyClass262"].accessType : "N"
                                 }  ,                                
                                 {
                                     "isVisible": this.userCanViewPage('GTfrmGtFedSupplyCode262'),
                                     "name": lang.FEDERAL_SUPPLY_CODE,
-                                    "url": "#", //TODO: url
+                                    "url": "app.codemaintenance.federalsupplycode.federalsupplycodequery", //TODO: url
                                     "accessType": this.userData.menuAccessMap["GTfrmGtFedSupplyCode262"] ? this.userData.menuAccessMap["GTfrmGtFedSupplyCode262"].accessType : "N"
                                 }  ,                                
                                 {

@@ -1,4 +1,4 @@
-// LINT_TAG 37372A68F6D8BEECAEC00F69668F5FA42FB51A8C928ADF513BB1D2C42173D0D6
+// LINT_TAG 680EA0C8D32CA52995164A1C5B94DC5101ECBBBCCC95D6F87EC783E411235327
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -52,7 +52,7 @@ class AssetStatusController extends CodeMaintenanceController {
 
         let params = {
             isNew: this.domain.newRecord,
-            factoryRecord: record,
+            assetRecord: record,
             businessUnit: this.userData.businessUnit
         }
 
@@ -143,7 +143,7 @@ class AssetStatusController extends CodeMaintenanceController {
 
         let params = {
             isNew: false,
-            factoryRecord: this.domain.currentSelectedRecord,
+            assetRecord: this.domain.currentSelectedRecord,
             businessUnit: this.userData.businessUnit
         }
         params.assetRecord.RStatus = "A";
