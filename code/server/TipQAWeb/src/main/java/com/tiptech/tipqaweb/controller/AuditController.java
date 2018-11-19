@@ -32,6 +32,7 @@ import com.tiptech.tipqadatamodel.dto.AuditSpecificCriteriaUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AuditTypeCommonCritRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AuditTypeCommonCritResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AuditTypeCommCritSaveRequestDTO;
+import com.tiptech.tipqadatamodel.dto.AuditTypeHistoryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetAmProccessCodeListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetAmProccessCodeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GetAmSpecificCriteriaListRequestDTO;
@@ -308,6 +309,22 @@ public class AuditController {
         try {
             if (req != null && req.validate()) {
                 response = auditService.getAvailableAmTypeForEdit(req.getBusinessUnit());
+            }
+        } catch (Exception e) {
+            response = new AmTypeListResponseDTO();
+            System.out.println(req.toString());
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/audit/getAuditTypeHistory", method = RequestMethod.PUT)
+    public @ResponseBody AmTypeListResponseDTO getAuditTypeHistory(@RequestBody AuditTypeHistoryRequestDTO req){
+        AmTypeListResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = auditService.getAuditTypeHistory(req);
             }
         } catch (Exception e) {
             response = new AmTypeListResponseDTO();
