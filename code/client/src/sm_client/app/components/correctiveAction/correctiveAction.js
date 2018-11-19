@@ -1,4 +1,4 @@
-// LINT_TAG 9724A33574FDF06BBAF24B112F6374A5392A1DA876FF8250265BAA2B99B0DFAB
+// LINT_TAG C43A9E2EAC1D6A755FA17360D8F1B647082C1C6EAFF415B37CB7F35FB251E15D
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -25,6 +25,7 @@ import infoDrilldownForm from '../common/infoDrilldownForm/infoDrilldownForm';
 import caType from './caAdministration/caModuleSetup/caType/caType';
 import caReports from './caAdministration/caReports/caReports';
 import caLetter from './caAdministration/caModuleSetup/caLetter/caLetter';
+import caProcessReportType from './caAdministration/caModuleSetup/caProcessReportType/caProcessReportType';
 import 'angular-ui-sortable';
 
 let correctiveAction = angular.module('app.correctiveaction', [
@@ -43,7 +44,8 @@ let correctiveAction = angular.module('app.correctiveaction', [
      'infodrilldownform',
      caType.name,
      caReports.name,
-     caLetter.name
+     caLetter.name,
+     caProcessReportType.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

@@ -1,4 +1,4 @@
-// LINT_TAG 7C4D96894D33B4BBB2C8E52357CC9A90DACFA7D3AEE916E7A4DE177B52F69907
+// LINT_TAG FF16DF94FFE0F4AC8555CC41FA315A0B01128BEAF73231ECB67E4073EB76412F
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1876,6 +1876,19 @@ class DataService {
 
     updateSaveCaLetterRecord(params) {
         return this.doPut('ca/updateSaveCaLetterRecord', params);
+    }
+
+    //CA Process Report Type
+    getCaProcessReportList(params) {
+        return this.doPut('ca/getCaProcessReportList', params);
+    }
+
+    deleteCaProcessReportRecord(params) {
+        return this.doPut('ca/deleteCaProcessReportRecord', params);
+    }
+
+    updateSaveCaProcessReportRecord(params) {
+        return this.doPut('ca/updateSaveCaProcessReportRecord', params);
     }
 
     validatePO ( params ) {

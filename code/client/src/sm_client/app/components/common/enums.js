@@ -1,4 +1,4 @@
-// LINT_TAG C91B44F4185D1EF8E22CDF77C7C009514B3B06A86E6E3283C8C60C1EAC219D9B
+// LINT_TAG CD5010C70DC044C9EF529D65A3B930FEAECE165168343694290475B19AE03184
 'use strict';
 
 class Enums {
@@ -429,6 +429,10 @@ class Enums {
         //Ca Type List
         this.CA_TYPE_LIST_GRID_CONTAINER = "caTypeListGridContainer";
         this.CA_TYPE_LIST_GRID_GENERIC_NAME = "caTypeListGridGenericName";
+
+        //CA Process Report Type
+        this.CA_PROCESS_REPORT_TYPE_LIST_GRID_CONTAINER = "caProcessReportTypeListGridContainer";
+        this.CA_PROCESS_REPORT_TYPE_LIST_GRID_GENERIC_NAME = "caProcessReportTypeListGridGenericName";
 
         //Am Type List
         this.AM_TYPE_LIST_GRID_CONTAINER = "amTypeListGridContainer";
