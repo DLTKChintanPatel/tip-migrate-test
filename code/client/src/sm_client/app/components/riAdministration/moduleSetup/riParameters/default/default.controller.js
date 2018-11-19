@@ -1,4 +1,4 @@
-// LINT_TAG EC7A1F2854B4FCF779ADE46C2B94E338B5B25DB6E27A7DC94EE9E514A03B725A
+// LINT_TAG A198F1CEB1FCF5B571BA429632AA6FA4DE35F836EABA5E6B1577AC0ACCCFA5B0
 'use strict';
 import $log from 'hlog';
 import RiParametersController from '../riParameters.controller';
@@ -17,6 +17,8 @@ class DefaultController extends RiParametersController {
         let self = this;
 
         $scope.$on('RI_REVISION_HISTORY_RECORD_CHANGED', function (event, arg) {});
+        this.inspTypeDfltOptions = ['F','L','P','E'];
+        this.recOrPartPriorOptions = ['R', 'P', 'N'];
     }
 
 }

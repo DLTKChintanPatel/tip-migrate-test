@@ -1,8 +1,10 @@
-// LINT_TAG 43A73FDA35216AB08D30C72D12BC66B058AB4F29883AA90798A838A7EC9FE73A
+// LINT_TAG 8B408DF0CC0573111A1D8D0CDF229B30083B3342534B5B95EC3570A1995C4DD7
 'use strict';
 import $log from 'hlog';
 import RiParametersController from '../riParameters.controller';
-
+import {
+    openZoomMemoForm
+} from '../../../../common/zoomMemoForm/zoomMemoForm.controller';
 class ReportSetupController extends RiParametersController {
     constructor(reportSetupService, dataService, $state, riParametersDomain, $stateParams, $q, $scope, $location, $timeout, riParametersService) {
         super("reportSetup", reportSetupService, dataService, $state, riParametersDomain, $stateParams, $q, $scope, $timeout)
@@ -17,6 +19,29 @@ class ReportSetupController extends RiParametersController {
         let self = this;
 
         $scope.$on('RI_REVISION_HISTORY_RECORD_CHANGED', function (event, arg) {});
+        this.textarea = [
+            {
+            "id": "textarea1",
+            "elementType": "textarea",
+            "dataSourceName": "domain.currentSelectedRevision",
+            "maxlength": 255,
+            "bindValue": "unknown",
+            },
+            {
+            "id": "textarea2",
+            "elementType": "textarea",
+            "dataSourceName": "domain.currentSelectedRevision",
+            "maxlength": 255,
+            "bindValue": "unknown2",
+            }
+        ];
+        this.assignUILayoutDataSources(this.textarea);
+    }
+
+    openZoomMemoForm(index) {
+        this.zoomElement = this.textarea[index];
+        angular.element("#zoomMemo").modal("show");
+        openZoomMemoForm(this);
     }
 
 }

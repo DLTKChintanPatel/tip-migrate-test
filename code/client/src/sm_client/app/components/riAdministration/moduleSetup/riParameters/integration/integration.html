@@ -101,17 +101,17 @@
         <legend class="scheduler-border">{{vm.vari[0].PROVIDE_OUTGOING_REJECTION_DOCUMENT_NUMBER_WHEN_DISPOSITIONING_A_RECEIVER}}</legend>
         <div class="row equal-margin">
             <div class="col-sm-4">
-                <label><input type="radio" ng-model="vm.domain.currentSelectedRevision.unknown" value="0" ng-disabled="vm.isFieldDisabled()"
+                <label><input type="radio" ng-model="vm.domain.currentSelectedRevision.outboundArdType" value="D" ng-disabled="vm.isFieldDisabled()"
                         ng-readonly="vm.isFieldReadOnly()" />{{
                     vm.vari[0].DISABLED }}</label>
             </div>
             <div class="col-sm-4">
-                <label><input type="radio" ng-model="vm.domain.currentSelectedRevision.unknown" value="1" ng-disabled="vm.isFieldDisabled()"
+                <label><input type="radio" ng-model="vm.domain.currentSelectedRevision.outboundArdType" value="A" ng-disabled="vm.isFieldDisabled()"
                         ng-readonly="vm.isFieldReadOnly()" />{{
                     vm.vari[0].ALTERNATE_REJECTION_DOCUMENT_WILL_BE_RECORDED }}</label>
             </div>
             <div class="col-sm-4">
-                <label><input type="radio" ng-model="vm.domain.currentSelectedRevision.unknown" value="2" ng-disabled="vm.isFieldDisabled()"
+                <label><input type="radio" ng-model="vm.domain.currentSelectedRevision.outboundArdType" value="N" ng-disabled="vm.isFieldDisabled()"
                         ng-readonly="vm.isFieldReadOnly()" />{{
                     vm.vari[0].TIPQA_NC_NUMBER_WILL_BE_RECORDED }}</label>
             </div>
