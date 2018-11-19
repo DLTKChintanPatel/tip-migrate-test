@@ -1,4 +1,4 @@
-// LINT_TAG F601639F7F284DB981ADD2B8AF7F789165FC0190D34B3E83C8D7F321F6166419
+// LINT_TAG 79FD4B4504F3E6209EAFCC50FEB2B01A9ABE849099B8BA9C916A230D2BC141B1
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -13,13 +13,14 @@ import FactoryFindForm from '../../../../common/factoryFindForm/factoryFindForm'
 import ProjectFindForm from '../../../../common/projectFindForm/projectFindForm';
 import ContractFindForm from '../../../../common/contractFindForm/contractFindForm';
 import SupplierFindForm from '../../../../common/supplierFindForm/supplierFindForm';
+import ReassigneeFindForm from '../../../../common/reassigneeFindForm/reassigneeFindForm';
 
 let careportslateletter = angular.module( 'careportslateletter', [
     'ui.router',
     'ui.bootstrap',
     LocationFindForm.name, partNumberFindForm.name, ProgramFindForm.name,
     FactoryFindForm.name, ProjectFindForm.name, ContractFindForm.name,
-    SupplierFindForm.name
+    SupplierFindForm.name, ReassigneeFindForm.name
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
         $urlRouterProvider.otherwise( '/' );
