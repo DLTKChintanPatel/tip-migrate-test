@@ -1,13 +1,14 @@
-// LINT_TAG 4EBCE831E79080D7BC0A4B4B34D8516F92F89EF39CFF3416EBA3971FF54F2882
+// LINT_TAG DB4F7AFD7E24950645DA8A12C532C00B0E2D7FE9D6A5607EC71E9577D3854AEB
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
 import 'angular-sanitize';
 import commentsComponent from './comments.component';
 import commentsService from './comments.svc';
+import zoomMemoForm from '../../../../common/zoomMemoForm/zoomMemoForm';
 
 let RiParamsComments = angular.module('riParametersComments', [
-	'ui.router','dx','ngSanitize','app.common'
+	'ui.router', 'dx', 'ngSanitize', 'app.common', zoomMemoForm.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

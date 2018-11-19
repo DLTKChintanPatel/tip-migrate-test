@@ -1,4 +1,4 @@
-// LINT_TAG 8D6AC48CC67C586ECA1A9BF3C508D76CC932DED2FC48FA9FDA0D709C4B08CAB5
+// LINT_TAG F73ECF5E6A32FD0E8B0BCE370DB5B37C211B8DBCBFE79AF9B4E5E4E5B4C2AAF7
 'use strict';
 import $log from 'hlog';
 import AmSpecificCriteriaController from '../amSpecificCriteria.controller';
@@ -33,7 +33,6 @@ class AmSpecificCriteriaQueryController extends AmSpecificCriteriaController {
         }
         this.amspecificcriteriadomain.saveDataDisable = true;
         this.updateButtons();
-        this.critStatusArray = [ "", "N", "W", "A" ];
 
         let self = this;
         $scope.$on( 'tip:logout', () => {

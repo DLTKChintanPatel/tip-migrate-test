@@ -1,4 +1,4 @@
-// LINT_TAG CBE9DE821577DF65103D6F6ABDE39461DFC0E6443A353698ADA7072FF256AB0D
+// LINT_TAG 85DB12183060464FFE164453C2E0730465268AE3F3F1536705603DC4515AAB26
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -9,7 +9,7 @@ import { openReassignModal } from '../../common/reassigneeFindForm/reassigneeFin
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
 
 class AuditResultController extends AuditProcessController {
-    constructor(auditResultService, dataService, $state, auditprocessdomain, $stateParams, $q, $scope, $compile, $timeout) {
+    constructor(auditResultService, dataService, $state, auditprocessdomain, $stateParams, $q, $scope, $compile, $timeout, amTypeDomain) {
         super('auditResult', dataService, auditprocessdomain, auditResultService, $state, $stateParams, $q, $scope, $timeout);
 
         this.gridContainer = this.enums.AUDIT_RESULT_GRID_CONTAINER;
@@ -34,6 +34,15 @@ class AuditResultController extends AuditProcessController {
         this.dataChanged = false
         this.$scope = $scope;
         this.$compile = $compile;
+
+        if (this.$state.current.name.includes('amtypeuiconfig')) {
+            //this.domain.clear();
+            this.domain.isFromUIConfiguration = true;
+            this.amTypeDomain = amTypeDomain;
+            this.domain.setAmType(this.amTypeDomain.currentSelectedRecord);
+            this.loadUILayout(this.domain.getAmType().auditTypeCode, this.domain.getAmType().auditTypeRev);
+        }
+
         this.loadDataBasedOnPreviousState()
         if (this.vari) {
             this.activate(self);

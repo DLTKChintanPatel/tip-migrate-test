@@ -1,13 +1,17 @@
-// LINT_TAG D0F1CB8FFB65B0E04FCBB46402DAF34F361EF1893C57796C1A59B7C2F1667948
+// LINT_TAG 71321B3967D817A6E140A74B61448E58109437FE3977BB028D6D3924ABE0FC41
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
 import 'angular-sanitize';
 import samplingComponent from './sampling.component';
 import samplingService from './sampling.svc';
+import generalSampling from './general/general';
+import automaticSampling from './automaticSampling/automaticSampling';
 
 let RiParamsSampling = angular.module('riParametersSampling', [
-	'ui.router','dx','ngSanitize','app.common'
+    'ui.router','dx','ngSanitize','app.common',
+    generalSampling.name,
+    automaticSampling.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

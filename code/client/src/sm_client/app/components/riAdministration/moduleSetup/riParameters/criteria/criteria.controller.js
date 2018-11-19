@@ -1,4 +1,4 @@
-// LINT_TAG 2077CBD3D84B3CFB85B1BE1E6EA698AEE84022D09619E84B3E3FCD1F455066F7
+// LINT_TAG F8A9A57D0622C597A209470776BA1E3B31E42D8802703444F8011D725DC0F4AA
 'use strict';
 import $log from 'hlog';
 import RiParametersController from '../riParameters.controller';
@@ -17,6 +17,25 @@ class CriteriaController extends RiParametersController {
         let self = this;
 
         $scope.$on('RI_REVISION_HISTORY_RECORD_CHANGED', function (event, arg) {});
+        this.checkBoxes = [
+            'useDefIfnoCrit',
+            'statusRequired',
+            'requireSerialMeasurements',
+            'ignoreCritCert',
+            'activatePlanningCheck',
+            'reqCritApproval',
+            'reqApprovalDiff',
+        ];
+        this.autofillRcvrCritOptions = ['A', 'M', 'N'];
+        this.reqResultTextOptions = ['N', 'M', 'P'];
+        this.reqPassFailOptions = ['N', 'M', 'P'];
+        this.alwPfEdAftMeasOptions = ['N', 'M', 'P'];
+        this.useSupOrPnCertOptions = ['S', 'P', 'B'];
+        this.dfltCritStatusOptions = ['COMP', 'FAIL', 'HOLD', 'INCOMP', 'SOURCE'];
+        this.specGrpOrdOptions = ['1', '2', '3', '4'];
+        this.commGrpOrdOptions = ['1', '2', '3', '4'];
+        this.pgrpGrpOrdOptions = ['1', '2', '3', '4'];
+        this.clauseGrpOrdOptions = ['1', '2', '3', '4'];
     }
 
 }

@@ -25,8 +25,11 @@
                     <div class="col-sm-6 equal-margin has-feedback">
                         <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].PART_NUMBER}}">{{vm.vari[0].PART_NUMBER}}</label>
                         <input type="text" class="form-control" ng-model="vm.amspecificcriteriadomain.query.partNumber">
-                        <span ng-click="vm.openPartNumberFind()" style="pointer-events: auto;cursor:pointer; padding-right:20px;" class="form-control-feedback">
+                        <span ng-click="vm.openPartNumberFind()" list="partNumberMRUList" style="pointer-events: auto;cursor:pointer; padding-right:20px;" class="form-control-feedback">
                             <i class="fa fa-ellipsis-v"></i>
+                            <datalist id="partNumberMRUList">
+                                <option ng-repeat="mruData in vm.partNumberMRUValues" value="{{mruData}}"></option>
+                            </datalist>
                         </span>
                     </div>
                 </div>
@@ -36,8 +39,11 @@
                     <div class="col-sm-6 equal-margin has-feedback">
                         <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].SUPPLIER}}">{{vm.vari[0].SUPPLIER}}</label>
                         <input type="text" class="form-control" ng-model="vm.amspecificcriteriadomain.query.supplierNumber">
-                            <span ng-click="vm.openSupplierFind()" style="pointer-events: auto;cursor:pointer;padding-right:20px;" class="form-control-feedback">
+                            <span ng-click="vm.openSupplierFind()" list="supplierMRUList" style="pointer-events: auto;cursor:pointer;padding-right:20px;" class="form-control-feedback">
                                 <i class="fa fa-ellipsis-v"></i>
+                                <datalist id="supplierMRUList">
+                                    <option ng-repeat="mruData in vm.supplierMRUValues" value="{{mruData}}"></option>
+                                </datalist>
                             </span>
                     </div>
                 </div>
