@@ -1,4 +1,4 @@
-// LINT_TAG 9B3062AE33A1A969570FCA7C7E19755C2D2C410112C8A4C108E387F887A6DDB7
+// LINT_TAG CA898A62AA65DE86330A0ED7F83FE5421F1225E7024E272DDB82E2000B7C9436
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -3305,7 +3305,7 @@ class ShopFloorExecutionController extends ComponentController {
             "mode":          'row',
             'allowUpdating': 'vm.gridcanedit'
         };
-        gridConfig.height = 280;
+        gridConfig.height = 440;
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
             if ( e.selectedRowsData.length > 0 ) {

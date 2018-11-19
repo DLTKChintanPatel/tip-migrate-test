@@ -1,4 +1,4 @@
-// LINT_TAG A1C0B426CC2F9A96A984899B03F8AC2648B7731EE1CEA5D6CF1441F0BD32BB82
+// LINT_TAG D7ABC2DC97B3645B04A413ADA68BFA6835781D9D7CADD870AA4B7B965CB0B071
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -433,10 +433,15 @@ class CaClosureController extends CorrectiveActionController {
     }
 
     setScreenViewOnly () {
-        this.isCaViewOnly = true;
+        this.setIsStatusViewOnly( true );
         this.closureAttachSettings.isViewOnly = true;
         let combinedArrayOfAllSection = [ this.adminDrawerView, this.generalView, this.teamRecognitionView ];
         super.setScreenViewOnly( combinedArrayOfAllSection );
+    }
+
+    setIsStatusViewOnly ( disabled ) {
+        this.isCaViewOnly = disabled;
+        this.domain.setProcessEnabled( !disabled );
     }
 
     applyMenuItemAccess () {
@@ -505,6 +510,7 @@ class CaClosureController extends CorrectiveActionController {
             } else {
                 this.caData.caResults = data.caRecord;
                 this.caRecord = data.caRecord;
+                this.setScreenViewOnly();
                 super.setHeaderInfo( this.caData.caResults, this.parentScope );
             }
         } );
