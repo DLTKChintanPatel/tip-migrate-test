@@ -74,7 +74,7 @@
             <div class="row" style="">
                 <div class="col-md-12">
                     <div>
-                        <label><input type="checkbox" ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()"
+                        <label><input type="checkbox" ng-disabled="vm.isFieldDisabled() || vm.domain.currentSelectedRevision.firstReceipt == 'F'" ng-readonly="vm.isFieldReadOnly()"
                             ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.currentSelectedRevision.forceFiIfFirst" />
                         {{vm.vari[0].FORCE_THE_TYPE_FIELD_TO_BE_F_IF_FIRST_RECEIPT}}</label>
                     </div>
@@ -96,7 +96,7 @@
             <div class="row" style="">
                 <div class="col-md-12">
                     <div>
-                        <label><input type="checkbox" ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()"
+                        <label><input type="checkbox" ng-disabled="vm.isFieldDisabled() || vm.domain.currentSelectedRevision.activateFirstArticle == 'F'" ng-readonly="vm.isFieldReadOnly()"
                             ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.currentSelectedRevision.forceFiIfFirstArticle" />
                         {{vm.vari[0].FORCE_THE_TYPE_FIELD_TO_BE_F_FOR_AS9102_FIRST_ARTICLE_INSPECTION}}</label>
                     </div>
@@ -105,7 +105,7 @@
             <div class="row" style="">
                 <div class="col-md-12">
                     <div>
-                        <label><input type="checkbox" ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()"
+                        <label><input type="checkbox" ng-disabled="vm.isFieldDisabled() || vm.domain.currentSelectedRevision.activateFirstArticle == 'F'" ng-readonly="vm.isFieldReadOnly()"
                             ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.currentSelectedRevision.activateFaiRslt" />
                         {{vm.vari[0].ACTIVATE_RESULT__TRACEABILITY_NO_ENTRY_FIELD_FOR_AS9102_FIRST_ARTICLE_INSPECTION}}</label>
                     </div>
@@ -114,7 +114,7 @@
             <div class="row" style="">
                 <div class="col-md-12">
                     <div>
-                        <label><input type="checkbox" ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()"
+                        <label><input type="checkbox" ng-disabled="vm.isFieldDisabled() || vm.domain.currentSelectedRevision.activateFirstArticle == 'F'" ng-readonly="vm.isFieldReadOnly()"
                             ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.currentSelectedRevision.notifyFai" />
                         {{vm.vari[0].WARN_USER_IF_AS9102_FIRST_ARTICLE_INSPECTION_IS_NOT_COMPLETE_WHEN_AN_INSPECTION_IS_BEING_INITIATED}}</label>
                     </div>
@@ -123,7 +123,7 @@
             <div class="row" style="">
                 <div class="col-md-7">
                     <label>{{vm.vari[0].NUMBER_OF_INACTIVE_MONTHS_REQUIRING_A_NEW_AS9102_FIRST_ARTICLE_INSPECTION}}</label>
-                    <input type="text" ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()" class="form-control"
+                    <input type="text" ng-disabled="vm.isFieldDisabled() || vm.domain.currentSelectedRevision.activateFirstArticle == 'F'" ng-readonly="vm.isFieldReadOnly()" class="form-control"
                         max-length="3" ng-model="vm.domain.currentSelectedRevision.newFaiMonthsNoReceipts" ng-change="vm.valueChanged()" />
                 </div>
             </div>
@@ -224,7 +224,7 @@
                 <div class="row" style="">
                     <div class="col-md-12">
                         <div>
-                            <label><input type="checkbox" ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()"
+                            <label><input type="checkbox" ng-disabled="vm.isFieldDisabled() || vm.domain.currentSelectedRevision.labelSn == 0" ng-readonly="vm.isFieldReadOnly()"
                                 ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.currentSelectedRevision.labelPrompt" />
                             {{vm.vari[0].PROMPT_BEFORE_EACH_LABEL_PRINT}}</label>
                         </div>
@@ -233,7 +233,7 @@
                 <div class="row" style="">
                     <div class="col-md-12">
                         <div>
-                            <label><input type="checkbox" ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()"
+                            <label><input type="checkbox" ng-disabled="vm.isFieldDisabled() || vm.domain.currentSelectedRevision.labelSn == 0" ng-readonly="vm.isFieldReadOnly()"
                                 ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.currentSelectedRevision.allowLblPrintingStarted" />
                             {{vm.vari[0].ALLOW_LABEL_PRINTING_OF_ACCEPTED_PARTS_PRIOR_TO_RECEIVER_COMPLETION}}</label>
                         </div>
