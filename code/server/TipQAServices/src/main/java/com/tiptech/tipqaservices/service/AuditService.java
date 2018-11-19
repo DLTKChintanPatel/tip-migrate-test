@@ -1,4 +1,4 @@
-// LINT_TAG 7F8CD0881E09B9AFD61CC5029AA2EB2CAE45362E96AD49879DD0D2687EB7729B
+// LINT_TAG 7A3F206BD9E37E6DF79D4C2999812204EE0ACEEF31B4063ADDD5B594630F61FD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -10,6 +10,7 @@ import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
 import com.tiptech.tipqadatamodel.dto.CriteriaRowOrderResponseDTO;
 import com.tiptech.tipqadatamodel.dao.AuditDAO;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
+import com.tiptech.tipqadatamodel.dao.CaTypeDAO;
 import com.tiptech.tipqadatamodel.dao.ContractDAO;
 import com.tiptech.tipqadatamodel.dao.CorrectiveActionDAO;
 import com.tiptech.tipqadatamodel.dao.CriteriaDAO;
@@ -41,7 +42,9 @@ import com.tiptech.tipqadatamodel.domain.AmPwadmin;
 import com.tiptech.tipqadatamodel.domain.AmRecord;
 import com.tiptech.tipqadatamodel.domain.AmResult;
 import com.tiptech.tipqadatamodel.domain.AmType;
+import com.tiptech.tipqadatamodel.domain.AmTypeCaTypeRel;
 import com.tiptech.tipqadatamodel.domain.CaPwadmin;
+import com.tiptech.tipqadatamodel.domain.CaType;
 import com.tiptech.tipqadatamodel.domain.Correct;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GCommCode;
@@ -59,6 +62,8 @@ import com.tiptech.tipqadatamodel.dto.AmCommonCriteriaHistRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AmSpecificCriteriaHistRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AmTypeFindFormRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AmTypeFindFormResponseDTO;
+import com.tiptech.tipqadatamodel.dto.AmTypeToCaTypeListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.AmTypeToCaTypeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AmTypeToCommCritAuditListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AmTypeToCommCritAuditListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AmTypeToCommCritDTO;
@@ -82,6 +87,7 @@ import com.tiptech.tipqadatamodel.dto.AuditTypeCommonCritRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AuditTypeCommonCritResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AuditTypeHistoryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CaTypeRelationDTO;
 import com.tiptech.tipqadatamodel.dto.CommonCriteriaQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DMAttachmentRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetAmProccessCodeListRequestDTO;
@@ -147,6 +153,7 @@ import com.tiptech.tipqaservices.dto.LocationCodeRequestDTO;
 import com.tiptech.tipqaservices.dto.LocationCodeResponseListDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.QuerySpecificDTO;
+import com.tiptech.tipqadatamodel.dto.UpdateAmTypeToCaTypeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.UpdateAmTypeToCommCritRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ViewableAuditTypeListRequestDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
@@ -296,6 +303,9 @@ public class AuditService {
     
     @Autowired
     private GInspSkillLevelDAO gInspSkillLevelDAO;
+    
+    @Autowired
+    private CaTypeDAO caTypeDAO;
         
     public AuditIdentificationResponseDTO getAuditIdentification(AuditIdentificationRequestDTO req) throws Exception{
         
@@ -2770,6 +2780,49 @@ public class AuditService {
             auditDAO.updateAmType(saveType, false, false, amType);
             response.setAmType(auditDAO.getAmType(request.getAmType().getAuditTypeCode(), 0, businessUnitList));
         }
+        return response;
+    }
+    
+    public AmTypeToCaTypeListResponseDTO getAmTypeToCaTypeList(AmTypeToCaTypeListRequestDTO req){
+        AmTypeToCaTypeListResponseDTO response = new AmTypeToCaTypeListResponseDTO();
+        List<String> businessUnitList = businessUnitService.getAmListOfCBUAndMBU();
+        List<AmTypeCaTypeRel> relationData = auditDAO.getAmTypeToCaTypeList(req.getAmType(), businessUnitList);
+        for (AmTypeCaTypeRel temp : relationData ){
+            CaTypeRelationDTO relation = new CaTypeRelationDTO();
+            BeanUtils.copyProperties(temp, relation);
+            relation.setDescription(caTypeDAO.getCaType(businessUnitList, relation.getCaType()).getTypeDesc());  
+            response.addCaTypeList(relation);
+        }
+        return response;
+    }
+    
+    public AmTypeToCaTypeListResponseDTO updateAmTypeToCaType(UpdateAmTypeToCaTypeRequestDTO req) throws Exception{
+        AmTypeToCaTypeListResponseDTO response = new AmTypeToCaTypeListResponseDTO();
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        AmTypeCaTypeRel relation = new AmTypeCaTypeRel();
+        BeanUtils.copyProperties(req.getCaType(), relation);
+        if(req.isIsDeleting()){
+            criteriaDAO.deleteObject(relation);
+        }else{
+            CaType catype = caTypeDAO.getCaType(businessUnits, relation.getCaType());
+            if(catype == null){
+              response.setMessage("ENTER_VALID_CA_TYPE");
+            } else{
+
+                if(!isNullorEmpty(relation.getBusinessUnit())){
+                    relation.setBusinessUnit(req.getBusinessUnit());
+                }
+                if(!isNullorEmpty(relation.getAmType())){
+                    relation.setAmType(req.getAuditType());
+                }
+
+                auditDAO.saveOrUpdate(relation);
+            }
+        }
+        if(!isNullorEmpty(req.getMessage())){
+           response = getAmTypeToCaTypeList(new AmTypeToCaTypeListRequestDTO(req.getAuditType())); 
+        }
+        
         return response;
     }
 }
