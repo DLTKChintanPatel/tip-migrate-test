@@ -1,4 +1,4 @@
-// LINT_TAG FE2655E058FC663706C0121EB49987FD9DCE00665A8C79DA9A647B7E4C4BEED5
+// LINT_TAG D39609D6E960AA75386079A8C6E517E8631F2D42EB972156D9FEE016B795F0E1
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -17,28 +17,7 @@ class AmSpecificCriteriaController extends ComponentController {
         if ( !this.vari ) {
             this.initLanguage( $timeout );
         }
-
-        this.getIpSetup();
     }
-
-    getIpSetup () {
-        if (  !this.domain.ipSetup ||  !this.domain.ipSetup.ipsetupSn ) {
-            this.dataService.getIpSetup( {} ).then( data => {
-                if ( data.data.message ) {
-                    this.warningMessage = data.data.message;
-                    angular.element( "#amSpecificCriteriaParentWarningModal" ).modal( "show" );
-                } else {
-                    this.domain.ipSetup = data.data.ipSetup;
-                }
-            } );
-        }
-    }
-    
-
-    //determineAccess() {
-    //    this.domain.editAccess = this.userData.menuAccessMap.IPfrmIpInspect4 === 'E';
-    //    this.domain.viewAccess = this.userData.menuAccessMap.IPfrmIpInspect4 === 'V' || this.userData.menuAccessMap.IPfrmIpInspect4 === 'E';
-    //}
 
     isReviewApprovalEnabled () {
         return this.domain.ipSetup && this.domain.ipSetup.reqCritApproval === 'T';

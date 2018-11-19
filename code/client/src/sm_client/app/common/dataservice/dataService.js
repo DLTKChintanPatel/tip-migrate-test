@@ -1,4 +1,4 @@
-// LINT_TAG FF16DF94FFE0F4AC8555CC41FA315A0B01128BEAF73231ECB67E4073EB76412F
+// LINT_TAG 92A0AF43EDD56ACD3E7580CB5F95ECF642BB69881D9ABAB476EFF1B907A7C85F
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4689,6 +4689,14 @@ class DataService {
 
     getAmCriteriaDropDownInfo(params) {
         return this.doPut('audit/getAmCriteriaDropDownInfo', params);
+    }
+
+    updateSaveAmTypeRecord(params) {
+        return this.doPut('audit/updateSaveAmTypeRecord', params);
+    }
+
+    getAuditTypeHistory(params) {
+        return this.doPut('audit/getAuditTypeHistory', params);
     }
 
     static factory ( $q, $http, restService ) {

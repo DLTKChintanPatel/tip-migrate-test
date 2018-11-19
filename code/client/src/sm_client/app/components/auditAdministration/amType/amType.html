@@ -53,7 +53,7 @@
                 <button class="btn" title="New" ng-disabled="!vm.domain.saveDataDisable || !(vm.userData.menuAccessMap.CAfrmCaType416 && vm.userData.menuAccessMap.CAfrmCaType416.accessType == 'E') || vm.domain.showHistory" ng-click="vm.createNewAmType()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
                 <button class="btn" title="Delete" ng-disabled="!vm.domain.saveDataDisable || vm.domain.isScreenReadOnly || vm.domain.showHistory" ng-click="vm.openDeleteConfirmModal()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
                 
-                <button class="btn" title="Save" ng-disabled="vm.domain.saveDataDisable || vm.domain.isScreenReadOnly || vm.domain.showHistory" ng-click="vm.saveChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                <button class="btn" title="Save" ng-disabled="vm.domain.saveDataDisable || vm.domain.isScreenReadOnly || vm.domain.showHistory" ng-click="vm.updateSaveAmTypeRecord()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
                 <button class="btn" title="Cancel" ng-disabled="vm.domain.saveDataDisable || vm.domain.isScreenReadOnly || vm.domain.showHistory" ng-hide="vm.domain.currentSelectedRecord.rstatus == 'I'" ng-click="vm.cancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>     
             </div>
         </div>
@@ -72,6 +72,12 @@
                 <a id="nav_tab_activation" ng-attr-title="{{vm.vari[0].ACTIVATION}}" class="inner_tab wrap-label" ui-sref="app.amtype.amtypeactivation" aria-controls="tab_disposition"
                     role="tab">
                     {{vm.vari[0].ACTIVATION}}
+                </a>
+            </li>
+            <li role="presentation" ui-sref-active="active">
+                <a id="nav_tab_activation" ng-attr-title="{{vm.vari[0].INTEGRATION}}" class="inner_tab wrap-label" ui-sref="app.amtype.amtypeintegration" aria-controls="tab_disposition"
+                    role="tab">
+                    {{vm.vari[0].INTEGRATION}}
                 </a>
             </li>
             <li role="presentation" ui-sref-active="active">
@@ -95,6 +101,21 @@
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div></button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Yes/No Modal -->
+<div class="modal fade" id="amTypeYesNoParentWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.warningYesNoMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" data-dismiss="modal" ng-attr-title="{{vm.vari[0].NO}}" ng-click="vm.softWarningMessageClickNo()"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].NO}}</div></button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].YES}}" ng-click="vm.softWarningMessageClickYes()"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].YES}}</div></button>
             </div>
         </div>
     </div>

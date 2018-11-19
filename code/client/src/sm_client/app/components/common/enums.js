@@ -1,4 +1,4 @@
-// LINT_TAG CD5010C70DC044C9EF529D65A3B930FEAECE165168343694290475B19AE03184
+// LINT_TAG 74AB594F8F0221B5A904F6C071D419F50650D58476B3DA0D5670D08416869A68
 'use strict';
 
 class Enums {
@@ -437,6 +437,8 @@ class Enums {
         //Am Type List
         this.AM_TYPE_LIST_GRID_CONTAINER = "amTypeListGridContainer";
         this.AM_TYPE_LIST_GRID_GENERIC_NAME = "amTypeListGridGenericName";
+        this.AM_TYPE_HISTORY_GRID_CONTAINER = "amTypeHistoryGridContainer";
+        this.AM_TYPE_HISTORY_GRID_GENERIC_NAME = "amTypeHistoryGridGenericName";
 
         // Receiving Inspection
         this.RECEIVING_INSPECTION_LIST_GRID_CONTAINER = "receivingInspectionGridContainer";

@@ -24,3 +24,31 @@
         </div>
     </div>
 </div>
+
+<!--AM Type Access Audit Trail -->
+<div class="modal" id="amTypeAuditTrail" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px; width:70%;">
+        <div class="modal-content">
+            <div class="modal-header">
+                {{vm.vari[0].AUDIT_TRAIL}}
+            </div>
+            <div class="modal-body">
+                <tipgrid
+                    gridcontainer="vm.amTypeHistoryGridContainer"
+                    gridconfig="vm.amTypeHistoryGridConfig"
+                    results="vm.amTypeHistoryData"
+                    stategenericname="vm.amTypeHistoryGenericName"
+                    selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.amTypeHistoryGridContainer]"
+                    savestate="vm.saveGridConfigOkClick"
+                    deletestate="vm.onGridConfigDeleteClick"
+                    securitygroups= "vm.securityGroups"
+                    lang="vm.vari[0]"
+                    pagescope="vm">
+                </tipgrid>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].OK}}</button>
+            </div>
+        </div>
+    </div>
+</div>

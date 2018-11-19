@@ -1,4 +1,4 @@
-// LINT_TAG D42D181D12CEEEF17C596D0CE84223350358F166EE27E11A7F5A55062297DC64
+// LINT_TAG A12A3D4D5448BE4870D0BCCD7076F4F3EE90314CD704DECE6E6BC0CC852C2B41
 'use strict';
 
 class AmTypeListService {
@@ -34,7 +34,8 @@ class AmTypeListService {
             {
                 alignment: 'center',
                 dataField: 'revDate',
-                caption: lang.DATE_REVISED
+                caption: lang.DATE_REVISED,
+                calculateCellValue: data => this.dataService.dateToFrmtDateDetailed(data.dateModified)
             },
             {
                 alignment: 'center',
@@ -48,6 +49,10 @@ class AmTypeListService {
             }
         ]
         return columns;
+    }
+
+    getAuditTypeHistory(params) {
+        return this.dataService.getAuditTypeHistory(params).then(result => result.data);
     }
 
     static factory(dataService) {

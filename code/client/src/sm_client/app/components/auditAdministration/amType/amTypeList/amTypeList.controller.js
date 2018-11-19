@@ -1,4 +1,4 @@
-// LINT_TAG EEE3133623D7B630B56D49BDF824479C4FD6B4330DB968E122EE08A1C830457A
+// LINT_TAG B8AEFECBB1CEEF1A53652DE355CFB82F46A84354D3A439AF4F966040C4BA844D
 'use strict';
 import $log from 'hlog';
 import AmTypeController from '../amType.controller'
@@ -21,15 +21,32 @@ class AmTypeListController extends AmTypeController {
         this.amTypeService = amTypeService;
         this.amTypeListGridContainer = this.enums.AM_TYPE_LIST_GRID_CONTAINER;
         this.amTypeListGenericName = this.enums.AM_TYPE_LIST_GRID_GENERIC_NAME;
+        this.amTypeHistoryGridContainer = this.enums.AM_TYPE_HISTORY_GRID_CONTAINER;
+        this.amTypeHistoryGenericName = this.enums.AM_TYPE_HISTORY_GRID_GENERIC_NAME;
         let self = this;
+
+        $scope.$on( 'tip:logout', () => {
+            $log.info( "amTypeList tip:logout" );
+            self.removeOrAddListeners( false );
+            var doLogout = self.cleanup( "tip:logout" );
+            if ( angular.isUndefined( doLogout ) ) {
+                doLogout = true;
+            }
+            if ( doLogout ) {
+                self.logout( true );
+            } else {
+                self.springlogout();
+            }
+        } );
 
         this.scope.$on('AM_TYPE_RECORD_CHANGED', function (event, arg) {
             self.changeSelectedRow();
         });
 
         this.scope.$on('AM_SHOW_HISTORY_CHANGED', (event, arg) => {
-            this.amTypeFilter();
-            getGridInstance(this.amTypeListGridContainer).refresh();
+            // this.amTypeFilter();
+            // getGridInstance(this.amTypeListGridContainer).refresh();
+            this.openAuditTrailModal();
         });
 
         this.domain.createMapSource();
@@ -160,6 +177,52 @@ class AmTypeListController extends AmTypeController {
             this.domain.currentSelectedRecord = {};
         }
         this.domain.createMapSource();
+    }
+
+    getAuditTrailGridConfig() {
+        let self = this;
+        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
+        gridConfig.columns = this.amTypeListService.getAmTypeListCurrentGridColumns(this.vari[0]);
+        gridConfig.height = 350;
+        gridConfig.stateStoring = initGridStateStoring(self, self.amTypeHistoryGridContainer, self.amTypeHistoryGenericName);
+        gridConfig.onToolbarPreparing = (e) => {
+            getToolBarConfig(
+                e,
+                self,
+                self.amTypeHistoryGridContainer,
+                self.amTypeHistoryGenericName,
+                self.gridConfigList,
+                self.vari[0]
+            );
+        }
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig['onContentReady'] = (e) => {
+            $log.info('onContentReady');
+            superOnContentReady(e);
+            var dataGrid = getGridInstance(this.amTypeHistoryGridContainer);
+        }
+
+        return gridConfig;
+    }
+
+    openAuditTrailModal() {
+        this.amTypeHistoryGridConfig = this.getAuditTrailGridConfig();
+        const params = {
+            auditTypeCode: this.domain.currentSelectedRecord.auditTypeCode,
+            businessUnit: this.userData.businessUnit
+        };
+        this.amTypeHistoryData = [];
+        this.amTypeListService.getAuditTypeHistory(params).then(data => {
+            let message = data.message;
+            if (message) {
+                this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                if (data.amTypes) {
+                    this.amTypeHistoryData = data.amTypes;
+                }
+            }
+        });
+        angular.element("#amTypeAuditTrail").modal('show');
     }
 }
 
