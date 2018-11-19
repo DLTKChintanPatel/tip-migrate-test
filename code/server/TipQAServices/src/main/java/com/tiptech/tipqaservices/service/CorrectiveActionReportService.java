@@ -1,4 +1,4 @@
-// LINT_TAG 1E0325143C6222C93E4F718A029059F7440BA2BA66F58249CFFF2D7BF0449276
+// LINT_TAG 15FC4B39F896327AC53471119F98E572A9356CFA8BC48C70DBF71233559D838D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -548,6 +548,9 @@ public class CorrectiveActionReportService {
     }
     
     public ReportResponseDTO fillParetoCount(String compiledReportFilePath, CaParetoRequestDTO request) throws IOException, JRException, IllegalArgumentException, IllegalAccessException, SQLException {
+        if(!"causeCode".equals(request.getGroupBy()) && !"caCode".equals(request.getGroupBy())) {
+            request.setShowBlank(false);
+        }
         //get map of joins and column headers
         Map<String,String> groupMap = setCaParetoGroupBy(request.getGroupBy());
         //set date
@@ -587,11 +590,14 @@ public class CorrectiveActionReportService {
         JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, caParetoGroupDataSource);
         System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
         ReportResponseDTO response = new ReportResponseDTO();
-        reportService.exportToPdf(jasperPrint, response, "NC Pareto.pdf");
+        reportService.exportToPdf(jasperPrint, response, "CA Pareto.pdf");
         return response;
     }
     
     public ReportResponseDTO fillParetoCaCount(String compiledReportFilePath, CaParetoRequestDTO request) throws IOException, JRException, IllegalArgumentException, IllegalAccessException, SQLException {        
+        if(!"causeCode".equals(request.getGroupBy()) && !"caCode".equals(request.getGroupBy())) {
+            request.setShowBlank(false);
+        }
         //get map of joins and column headers
         Map<String,String> groupMap = setCaParetoGroupBy(request.getGroupBy());
         //set date

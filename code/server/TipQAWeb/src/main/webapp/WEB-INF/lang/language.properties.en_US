@@ -6326,3 +6326,4 @@ REQUIRE_LINKED_CA_TO_BE_CLOSED_BEFORE_COMPLETING_AUDIT = Require Linked CA to be
 ALLOW_AUDIT_TO_BE_COMPLETED_WHEN_A_CRITERIA_LINE_REQUIRES_A_CA_AND_NO_CA_HAS_BEEN_CREATED = Allow Audit to be Completed When a Criteria Line Requires a CA and No CA has been Created
 TRANSFER_CRITERIA_INSTRUCTION_AND_RESULT_TEXT_WHEN_GENERATING_A_CORRECTIVE_ACTION = Transfer Criteria Instruction and Result Text when Generating a Corrective Action
 USE_AM_TYPE_TO_CA_TYPE_RELATION = Use AM Type to CA Type Relation
+SHOW_BLANK_RECORDS_FOR_CAUSE_CORRECTIVE_ACTION_CODES = Show Blank Records for Cause-Corrective Action Codes

@@ -1,4 +1,4 @@
-// LINT_TAG D74FECDBAAC7183629E0FE915D80699B2129B19F4722B928A65E48AEBB032952
+// LINT_TAG 1481945CDEE2A589185DEE7584978EB0B89043604E4233D8881EFE11A1ADC0E9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -25,7 +25,7 @@ import org.springframework.transaction.annotation.Transactional;
  *
  * @author SriHarsha
  */
-@Repository(value = "GtCategoryDAO")
+@Repository(value = "GtIntervalDAO")
 @Transactional
 public class GtIntervalDAO {
     
