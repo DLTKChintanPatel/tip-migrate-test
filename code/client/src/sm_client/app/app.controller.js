@@ -1,4 +1,4 @@
-// LINT_TAG A686C1A75D486A3EC9499E2D55B35F5670A0ED5C36B8550E596AC88154C9244D
+// LINT_TAG 3981F5F7B9C935A0962F1830D2B2F828E99E69BCDC798FC4B4834417FF5745F9
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2733,6 +2733,12 @@ class AppController extends ComponentController {
                             {
                                 "name": lang.MODULE_SETUP,
                                 "li": [
+                                    {
+                                        "isVisible": this.userCanViewPage('CAfrmCaLetter416'),
+                                        "name": lang.CA_LETTER,
+                                        "url": "app.caletter",
+                                        "accessType": this.userData.menuAccessMap["CAfrmCaLetter416"] ? this.userData.menuAccessMap["CAfrmCaLetter416"].accessType : "N"
+                                    },
                                     {
                                         "isVisible": this.userCanViewPage('CAfrmCaType416'),
                                         "name": lang.CA_TYPE,
