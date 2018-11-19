@@ -6316,3 +6316,14 @@ INSP_TYPE_PERIODIC = (P)eriodic
 INSP_TYPE_ENGINEERING = (E)ngineering
 PROCESS_REPORT_HEADER = Process Report Header
 PROCESS_REPORT_FOOTER = Process Report Footer
+AUTOMATIC_SURVEY_RESULTS_UPDATE_FOR_SUPPLIER_MASTER_SCREEN = Automatic Survey Results Update for Supplier Master Screen
+UPDATE_SUPPLIER_SURVEY_RESULTS = Update Supplier Survey Results
+MANUAL = Manual
+AUTOMATIC = Automatic
+SET_SUPPLIER_STATUS_EQUAL_TO_IF_PERCENT_OF_PASSED_AUDIT_STEPS_IS_GT_OR_EQ = Set Supplier Status Equal To if Percent of Passed Audit Steps is > or =
+SET_SUPPLIER_STATUS_EQUAL_TO_IF_PERCENT_OF_PASSED_AUDIT_STEPS_IS_LT = Set Supplier Status Equal To if Percent of Passed Audit Steps is <
+REQUIRE_LINKED_CA_TO_BE_CLOSED_BEFORE_COMPLETING_AUDIT = Require Linked CA to be Closed Before Completing Audit
+ALLOW_AUDIT_TO_BE_COMPLETED_WHEN_A_CRITERIA_LINE_REQUIRES_A_CA_AND_NO_CA_HAS_BEEN_CREATED = Allow Audit to be Completed When a Criteria Line Requires a CA and No CA has been Created
+TRANSFER_CRITERIA_INSTRUCTION_AND_RESULT_TEXT_WHEN_GENERATING_A_CORRECTIVE_ACTION = Transfer Criteria Instruction and Result Text when Generating a Corrective Action
+USE_AM_TYPE_TO_CA_TYPE_RELATION = Use AM Type to CA Type Relation
+ENTER_VALID_CA_TYPE = Please Enter Valid Ca Type

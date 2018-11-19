@@ -25,7 +25,7 @@ import org.springframework.transaction.annotation.Transactional;
  *
  * @author SriHarsha
  */
-@Repository(value = "GtCategoryDAO")
+@Repository(value = "GtIntervalDAO")
 @Transactional
 public class GtIntervalDAO {
     
