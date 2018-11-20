@@ -2710,7 +2710,7 @@ public class AuditService {
         AmType amType = auditDAO.getAmType(request.getAmType().getAuditTypeCode(), 0, businessUnitList);
         //is new
         if(request.getAmType().getAmTypePk()== 0){
-            if(amType.getAmTypePk() == 0){
+            if(amType == null){
                 AmType saveType = request.getAmType();
                 BeanUtils.copyProperties(request.getAmType(), saveType);
                 saveType.setTypeRev(1);
