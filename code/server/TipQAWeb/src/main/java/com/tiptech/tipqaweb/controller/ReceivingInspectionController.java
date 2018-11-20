@@ -1,4 +1,4 @@
-// LINT_TAG 4F1D647B6199E718DDBE8010CA71B3778A4202270A8E1C988E498166C1FC4C6D
+// LINT_TAG 921844F7FFB6493932DB635C92BA66FB2E462DB61D2570B55BB0A89D9E5CB487
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
@@ -15,6 +15,7 @@ import org.springframework.web.bind.annotation.RestController;
 import com.tiptech.tipqaservices.dto.RIListResponseDTO;
 import com.tiptech.tipqaservices.dto.RINonTraceableResultsResponseDTO;
 import com.tiptech.tipqaservices.dto.RISetupRequestDTO;
+import com.tiptech.tipqaservices.dto.RISetupVersionRequestDTO;
 import com.tiptech.tipqaservices.dto.RITraceableResultsResponseDTO;
 import com.tiptech.tipqaservices.service.ReceivingInspectionService;
 import org.apache.logging.log4j.LogManager;
@@ -118,12 +119,12 @@ public class ReceivingInspectionController {
         }
         return response;
     }
-    
+
     @RequestMapping(value = "ri/getRiSetup", method = RequestMethod.PUT)
-    public RiSetupResponseDTO getRiSetup(@RequestBody  BusinessUnitOnlyRequestDTO req) {
+    public RiSetupResponseDTO getRiSetup(@RequestBody BusinessUnitOnlyRequestDTO req) {
         RiSetupResponseDTO response = null;
         try {
-            if(req != null) {
+            if(req != null && req.validate()) {
                 response = receivingInspectionService.getRiSetup(req);
             }
         } catch (Throwable e) {
@@ -133,9 +134,24 @@ public class ReceivingInspectionController {
         }
         return response;
     }
-    
+
+    @RequestMapping(value = "ri/getRiSetupVersion", method = RequestMethod.PUT)
+    public RiSetupResponseDTO getRiSetupVersion(@RequestBody RISetupVersionRequestDTO req) {
+        RiSetupResponseDTO response = null;
+        try {
+            if(req != null && req.validate()) {
+                response = receivingInspectionService.getRiSetupVersion(req);
+            }
+        } catch (Throwable e) {
+            response = new RiSetupResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
     @RequestMapping(value = "ri/saveRiSetup", method = RequestMethod.PUT)
-    public RiSetupResponseDTO saveRiSetup(@RequestBody  RISetupRequestDTO req) {
+    public RiSetupResponseDTO saveRiSetup(@RequestBody RISetupRequestDTO req) {
         RiSetupResponseDTO response = null;
         try {
             if(req != null) {
