@@ -1,4 +1,4 @@
-// LINT_TAG B522006AF6B152D59DCE1EEE4A436B857C825DC63B5B6298B78979D085229F3C
+// LINT_TAG 9AC48AE314B0BC6ADC35F279EFBBD47F621D3A42C23DF389C887C680155DCD70
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -1578,7 +1578,7 @@ public class CorrectiveActionService {
                 }
                 correctObj.setProcessDateFlw(dateUtils.getCurrentDBDate());
                 if("T".equals(caTypeObj.getAutoAssignAuthorWcl())){
-                    reassignCa(correctObj, req.getBusinessUnit(), caTypeObj, caTypeObj.getAutoAssignAuthorWcl(), true);
+                    reassignCa(correctObj, req.getBusinessUnit(), caTypeObj, correctObj.getCaInspector(), true);
                 }else if(!isNullorEmpty(caTypeObj.getWaitClsAssignmnt())){
                     reassignCa(correctObj, req.getBusinessUnit(), caTypeObj, caTypeObj.getWaitClsAssignmnt(), true);
                 }

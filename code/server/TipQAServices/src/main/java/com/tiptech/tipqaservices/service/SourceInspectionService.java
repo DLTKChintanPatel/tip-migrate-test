@@ -1,4 +1,4 @@
-// LINT_TAG 3E2F0C426DD122E9EC4FA95C82B100DB6421513B60A18B920B77D753B701CD99
+// LINT_TAG 2CCD92A15E4FEBBFDF63A1C1792A0EFAE80D9170EBB82A1CEB3D3FAE2FAF8B92
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -507,8 +507,10 @@ public class SourceInspectionService {
         
         //get supplier status
         List<SupplierStatusDTO> status = supplierStatusCodesDao.getStatusBySupplier(request.getSupplier(), request.getSiteCode(), request.getBusinessUnit(), businessUnits);
-        SupplierStatusDTO supplierStatus = status.get(0);
-        response.setSupplierStatus(supplierStatus);
+        if(!status.isEmpty()) {
+            SupplierStatusDTO supplierStatus = status.get(0);
+            response.setSupplierStatus(supplierStatus);
+        }
         
         String allowRiUseCriteriaStatus = request.getAllowRiUseCriteriaStatus();
         List<GOperationStatus> gOperationStatusList = inspectionDAO.getGOperationStatusForRI(businessUnits, allowRiUseCriteriaStatus);
@@ -837,8 +839,10 @@ public class SourceInspectionService {
         List<GOperationStatus> gOperationStatusList = inspectionDAO.getGOperationStatusForRI(businessUnits, allowRiUseCriteriaStatus);
         //get supplier status
         List<SupplierStatusDTO> status = supplierStatusCodesDao.getStatusBySupplier(request.getSupplier(), request.getSiteCode(), request.getBusinessUnit(), businessUnits);
-        SupplierStatusDTO supplierStatus = status.get(0);
-        response.setSupplierStatus(supplierStatus);
+        if(!status.isEmpty()) {
+            SupplierStatusDTO supplierStatus = status.get(0);
+            response.setSupplierStatus(supplierStatus);
+        }
         response.setgOperationStatusList(gOperationStatusList);
         response.setBusinessUnit(request.getBusinessUnit());
         response.setWhoModified(request.getWhoModified());
