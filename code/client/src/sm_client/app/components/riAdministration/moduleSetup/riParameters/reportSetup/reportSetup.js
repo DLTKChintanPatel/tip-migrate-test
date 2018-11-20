@@ -1,14 +1,13 @@
-// LINT_TAG FC3A609BD44F8BF51FBD6DDB30BAF7F0257E4D8BC69A03D2BE78D666D53D2401
+// LINT_TAG 5BADB73EBA2D9E937E8F8CE2867D2ADC92B2734B80B446B13D951EB01FBD521B
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
 import 'angular-sanitize';
 import reportSetupComponent from './reportSetup.component';
 import reportSetupService from './reportSetup.svc';
-import zoomMemoForm from '../../../../common/zoomMemoForm/zoomMemoForm';
 
 let RiParamsReportSetup = angular.module('riParametersReportSetup', [
-	'ui.router', 'dx', 'ngSanitize', 'app.common', zoomMemoForm.name
+	'ui.router', 'dx', 'ngSanitize', 'app.common'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

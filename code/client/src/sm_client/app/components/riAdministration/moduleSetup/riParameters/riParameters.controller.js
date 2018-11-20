@@ -1,4 +1,4 @@
-// LINT_TAG E6A68AB35AA77EEEA7DEF67D910F626E189C25D9A0C78A329FEE4D9C1F21B27D
+// LINT_TAG BBB17D93CF33CFF7268273CE12F4B8135BE49EB04BE7AC05B18D54D685342EA5
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../components.controller';
@@ -41,39 +41,19 @@ class RiParametersController extends ComponentController {
         }
     }
 
-    riSetupData() {
+    getRiSetup() {
         let params = {
             businessUnit: this.userData.businessUnit
         }
-        this.dataService.getSIConfig(params)
-            .then(result => {
-                if (result.data.message) {
-                    this.$state.go('error', {
-                        data: result.data.message
-                    });
-                } else {
-                    this.domain.setRiSetup(result.data.riSetup);
-                }
-            });
-    }
-
-
-    getPwAdmin() {
-        let params = {
-            loginId: this.userData.loginId,
-            businessUnit: this.userData.businessUnit
-        }
-
-        this.dataService.getSiPwAdmin(params)
+        return this.riParametersService.getRiSetup(params)
             .then(data => {
-                $log.info('get pwadmin: ', data);
                 if (data.message) {
                     this.$state.go('error', {
                         data: data.message
                     });
                 } else {
-                    this.domain.setRiPwAdmin(data.data.riPwAdmin);
-                    this.domain.setPsPwAdmin(data.data.psPwAdmin);
+                    this.domain.setRiSetup(data.riSetup);
+                    this.domain.revisionHistoryData = data.historyList;
                 }
             });
     }
@@ -126,16 +106,14 @@ class RiParametersController extends ComponentController {
     }
 
     isFieldDisabled() {
-        // TODO:
-        return false;
+        return !this.domain.recordIsEdited || this.domain.isScreenReadOnly;
     }
 
     isFieldReadOnly() {
-        // TODO:
-        return false;
+        return !this.domain.recordIsEdited || this.domain.isScreenReadOnly;
     }
 
-    setDefaultValue() {
+    getDefaultValue() {
         let defaultValue = {
             activateSrcInsp: 'F',
             prntNonReqInsp: 'F',
@@ -192,10 +170,10 @@ class RiParametersController extends ComponentController {
             ignoreCritCert: 'T',
             activatePlanningCheck: 'F',
             dfltCritStatus: '',
-            specGrpOrd: '1',
-            commGrpOrd: '1',
-            pgrpGrpOrd: '1',
-            clauseGrpOrd: '1',
+            specGrpOrd: 1,
+            commGrpOrd: 1,
+            pgrpGrpOrd: 1,
+            clauseGrpOrd: 1,
             reqCritApproval: 'F',
             reqApprovalDiff: 'F',
             approvalGroup: '',
@@ -253,6 +231,57 @@ class RiParametersController extends ComponentController {
             skipLotKeyRel: 'S',
             autoSampKeyRel: 'S'
         }
+        return defaultValue;
+    }
+
+    loadCommentsMemo(){
+        return this.getMemoText(this.domain.currentSelectedRevision.commentsMtsn).then(res => {
+            this.domain.currentSelectedRevision.commentsText = res;
+        }).catch(err => {
+            this.warningMessage = err;
+        });
+    }
+
+    loadPageHeaderMemo(){
+        return this.getMemoText(this.domain.currentSelectedRevision.pageHeaderMtsn).then(res => {
+            this.domain.currentSelectedRevision.pageHeaderText = res;
+        }).catch(err => {
+            this.warningMessage = err;
+        });
+    }
+
+    loadPageFooterMemo(){
+        return this.getMemoText(this.domain.currentSelectedRevision.pageFooterMtsn).then(res => {
+            this.domain.currentSelectedRevision.pageFooterText = res;
+        }).catch(err => {
+            this.warningMessage = err;
+        });
+    }
+
+    getMemoText(mtsn) {
+        return new Promise((res, rej) => {
+            if (this.domain.currentSelectedRevision) {
+                let riMemoTextRequestDTO = {
+                    "moduleType": "RI",
+                    "rStatus": "A",
+                    "mtsn": mtsn,
+                    "businessUnit": this.domain.currentSelectedRevision.businessUnit
+                };
+                if (riMemoTextRequestDTO.mtsn != null && riMemoTextRequestDTO.mtsn != 0) {
+                    this.riParametersService.getMemoText(riMemoTextRequestDTO).then(data => {
+                        if (data.message) {
+                            rej(this.vari[0][data.message] ? this.vari[0][data.message] : data.message);
+                        } else {
+                            res(data.memoHtml);
+                        }
+                    });
+                } else {
+                    res('');
+                }
+            } else {
+                res('');
+            }
+        });
     }
 
 }

@@ -1,4 +1,4 @@
-// LINT_TAG 629C2D0BA8C270E0830359442A6E0FFD611997DA6D8B610148256CE51A13D70B
+// LINT_TAG 6374B343B602B559613F27A8C0AEC00D31C3052F24345E081B31494622382228
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4697,6 +4697,10 @@ class DataService {
 
     getAuditTypeHistory(params) {
         return this.doPut('audit/getAuditTypeHistory', params);
+    }
+
+    getRiSetup(params) {
+        return this.doPut('ri/getRiSetup',params);
     }
 
     static factory ( $q, $http, restService ) {

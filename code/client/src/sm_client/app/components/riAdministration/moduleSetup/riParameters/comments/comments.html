@@ -2,10 +2,7 @@
     <div class="row">
         <div class="col-sm-12">
             <label>{{vm.vari[0].COMMENTS}}</label>
-            <span ng-click="vm.openZoomMemoForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
-                class="form-control-feedback glyphicon glyphicon-fullscreen"></span>
-            <textarea id="textarea1" maxlength="" ng-model="vm.domain.currentSelectedRevision.commentText"
-                class="form-control" style="height:107px"></textarea>
+            <div id="riSetupComments" contenteditable="true" class="form-control input-md" style="overflow:auto;resize:both;height:300px" ng-model="vm.unusedHeaderModel"></div>
         </div>
     </div>
     <div class="row">

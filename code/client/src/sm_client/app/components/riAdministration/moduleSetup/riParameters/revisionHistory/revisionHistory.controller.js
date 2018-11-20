@@ -1,4 +1,4 @@
-// LINT_TAG 662C075E05BFEF34B26C8770500DEDB67C6CA341E11A37CE672D4BC25010633B
+// LINT_TAG 61C4217A9A04F15D988399D8502DCD31249445F1D4C806889B431C0846A37F0D
 'use strict';
 import $log from 'hlog';
 import RiParametersController from '../riParameters.controller'
@@ -35,24 +35,15 @@ class RevisionHistoryController extends RiParametersController {
             paginate: false
         });
         this.revisionHistoryGridConfig = this.getListGridConfig(this);
-        
+        this.getRiSetup().then(()=>{
+            this.loadRevisionHistoryGrid(this);
+        });
     }
 
-    loadRevisionHistoryGrid() {
-        let params = {};
-        this.revisionHistoryService.getRevisionHistory(params).then(data => {
-            $log.info("revision history result: ", data);
-            if ( data.message ) {
-                let warningMessage = self.getVariMessage(data.message);
-                self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
-            } else {
-                self.domain.clear();
-                self.domain.revisionHistoryData = data.riRecords;
-                self.mapSource = new DevExpress.data.DataSource({
-                    store: self.domain.revisionHistoryData.slice(),
-                    paginate: false
-                });
-            }
+    loadRevisionHistoryGrid(self) {
+        self.mapSource = new DevExpress.data.DataSource({
+            store: self.domain.revisionHistoryData.slice(),
+            paginate: false
         });
     }
 
@@ -126,7 +117,12 @@ class RevisionHistoryController extends RiParametersController {
         };
         gridConfig.onRowClick = (e) => {
             if (gridDoubleClick(e)) {
-                // this.$state.go('app.riparameters.activation');
+                // TODO: Remove this once valid data comes
+                this.domain.currentSelectedRevision = {
+                    ...this.domain.currentSelectedRevision,
+                    ...this.domain.riSetup,
+                };
+                this.$state.go('app.riparameters.activation');
             } else {
                 this.domain.currentSelectedRevision = e.data
                 this.domain.currentRevisionHistoryIndex = this.domain.revisionHistoryData.indexOf(e.data);

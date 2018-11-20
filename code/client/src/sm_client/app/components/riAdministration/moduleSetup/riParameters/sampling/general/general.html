@@ -57,7 +57,7 @@
                 <div class="row" style="">
                     <div class="col-md-12">
                         <label>{{vm.vari[0].SAMPLING_WILL_EVALUATE_NC_WITH_A_STATUS_GREATER_EQUAL}}</label>
-                        <select ng-model="vm.domain.currentSelectedRevision.ncStatusRate" class="form-control"
+                        <select ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()" ng-model="vm.domain.currentSelectedRevision.ncStatusRate" class="form-control"
                             ng-options="type for type in vm.ncStatusRateOptions"></select>
                     </div>
                 </div>

@@ -96,7 +96,7 @@
                 <div class="row" style="">
                     <div class="col-md-8">
                         <label>{{vm.vari[0].DEFAULT_INSPECTION_TYPE}}</label>
-                        <select ng-model="vm.domain.currentSelectedRevision.inspTypeDflt" class="form-control"
+                        <select ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()" ng-model="vm.domain.currentSelectedRevision.inspTypeDflt" class="form-control"
                             ng-options="type for type in vm.inspTypeDfltOptions"></select>
                     </div>
                     <div class="col-md-4">
@@ -114,7 +114,7 @@
                 <div class="row" style="">
                     <div class="col-md-12">
                         <label>{{vm.vari[0].MAINTAIN_PRIORITY_BY_RECEIVER_OR_PART_NUMBER}}</label>
-                        <select ng-model="vm.domain.currentSelectedRevision.recOrPartPrior" class="form-control"
+                        <select ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()" ng-model="vm.domain.currentSelectedRevision.recOrPartPrior" class="form-control"
                             ng-options="type for type in vm.recOrPartPriorOptions"></select>
                     </div>
                 </div>

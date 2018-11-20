@@ -1,4 +1,4 @@
-// LINT_TAG 40D604F64E2EE3D45C3925F14B365509EE914D475C8A1FC011EB0B0015B9D0C8
+// LINT_TAG 3EBD6A0A2F6E622AD71C675614BE27D98393C6C24FCD4F887054CD60DDC8519A
 'use strict';
 
 class RevisionHistoryService {
@@ -16,7 +16,11 @@ class RevisionHistoryService {
             {
                 alignment: 'center',
                 dataField: 'revisionDate',
-                caption: lang.DATE_REVISED
+                caption: lang.DATE_REVISED,
+                calculateCellValue: (data) => {
+                    let cellValue = this.dateToFrmtDateDetailed(data.revisionDate);
+                    return cellValue;
+                },
             },
             {
                 alignment: 'center',
@@ -26,9 +30,32 @@ class RevisionHistoryService {
         ];
         return columns;
     }
-    
-    getRevisionHistory(params) {
-        // return this.dataService.getRevisionHistory(params).then(result => result.data);
+
+    dateToFrmtDateDetailed(dateObj) {
+        if (dateObj) {
+            let date = new Date(dateObj);
+            let str = "" + (date.getMonth() + 1);
+            let pad = "00";
+            let month = pad.substring(0, pad.length - str.length) + str;
+            str = "" + date.getDate();
+            let day = pad.substring(0, pad.length - str.length) + str;
+            pad = "0000";
+            str = "" + date.getFullYear();
+            let year = pad.substring(0, pad.length - str.length) + str;
+            pad = "00";
+            str = "" + date.getHours();
+            let hours = pad.substring(0, pad.length - str.length) + str;
+            str = "" + date.getMinutes();
+            let minutes = pad.substring(0, pad.length - str.length) + str;
+            str = "" + date.getSeconds();
+            let seconds = pad.substring(0, pad.length - str.length) + str;
+            let amOrPm = hours >= 12 ? ' pm' : ' am';
+
+            let frmtDate = (month + '/' + day + '/' + year + " " + hours + ":" + minutes + ":" + seconds + amOrPm);
+            return frmtDate;
+        } else {
+            return null;
+        }
     }
 
     static factory(dataService) {
