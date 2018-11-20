@@ -1,4 +1,4 @@
-// LINT_TAG 86B90C2976010ED7C324FDFA726D96FB7B1AD9163CD8DAFCBFA8F871B038CDA5
+// LINT_TAG 754FD6F5EC1EA7135E640C9CD405446B3917D49F3E2A8DE1953BB9A078E62CCC
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4432,6 +4432,16 @@ class DataService {
     }
 
     // RI Group
+    getRiSetup(params) {
+        return this.doPut("ri/getRiSetup", params);
+    }
+    getRiSetupVersion(params) {
+        return this.doPut("ri/getRiSetupVersion", params);
+    }
+    saveRiSetup(params) {
+        return this.doPut("ri/saveRiSetup", params);
+    }
+
     queryRIList(params) {
         return this.doPut("ri/queryRIList", params);
     }
