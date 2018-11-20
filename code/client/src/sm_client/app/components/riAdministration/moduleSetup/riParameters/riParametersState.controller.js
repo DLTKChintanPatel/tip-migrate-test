@@ -1,4 +1,4 @@
-// LINT_TAG 9FB93458ABD833A43EC99EA33F15FFD3542C988A0B21105CA2219E70FBE29AA
+// LINT_TAG E427DCF0D80B28BAAA25C22FA02F4249317596453830AE904EC11A3AF587673D
 'use strict';
 import RiParametersController from './riParameters.controller';
 class RiParametersStateController extends RiParametersController {
@@ -112,7 +112,10 @@ class RiParametersStateController extends RiParametersController {
 
     saveChanges() {
         let params = {
-            riSetup: this.domain.currentSelectedRevision
+            riSetup: this.domain.currentSelectedRevision,
+            commentsText: this.domain.currentSelectedRevision.commentsText,
+            pageHeaderText: this.domain.currentSelectedRevision.pageHeaderText,
+            pageFooterText: this.domain.currentSelectedRevision.pageFooterText,
         };
         console.log(params);
         this.riParametersService.createRevision(params).then(data =>{
