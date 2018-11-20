@@ -6338,3 +6338,15 @@ TURN_OFF_USE_OF_PART_REVISION_INSPECTIONS_FIRST_RECEIPTARTICL_SKIP_LOT_AND_SPECI
 SUBSTITUTE_VALUE_TO_BE_USED_WHEN_PART_NUMBER_OPERATION_CODE_OR_PROCESS_CODE_IS_NULL = Substitute Value to be Used When Part Number, Operation Code, or Process Code is Null
 V_TO_TURN_V_ALIDATIONS_ON = V to turn (V)alidations On
 NON_INSPECTION_VALIDATION_CODES = Non-Inspection Validation Codes
+AUDIT_CRITERIA_TAB = Audit Criteria Tab
+DISPLAY_ORDER_OF_AUDIT_TYPE_CRITERIA = Display Order of Audit Type Criteria
+DISPLAY_ORDER_OF_PROCESS_CODE_CRITERIA = Display Order of Process Code Criteria
+DISPLAY_ORDER_OF_PART_GROUP_CRITERIA = Display Order of Part Group Criteria
+DISPLAY_ORDER_OF_COMMODITY_CRITERIA = Display Order of Commodity Criteria
+DISPLAY_ORDER_OF_SPECIFIC_CRITERIA = Display Order of Specific Criteria
+REQUIRE_CRITERIA_STATUS_FIELD_TO_BE_FILLED_IN_BEFORE_COMPLETING_AUDIT = Require Criteria Status Field to be Filled in Before Completing Audit
+INCLUDE_AUDIT_SCORE_TOTALS_ON_OR_DISABLE = Include Audit Score Totals (O)n or (D)isable
+POP_UP_USED = Pop Up Used
+AUDIT_COST = Audit Cost
+MARINE_INDUSTRY_LOCATION = Marine Industry Location
+FORCE_POP_UP_TO_BE_COMPLETE_BEFORE_AUDIT_CAN_BE_CLOSED = Force Pop Up to be Complete Before Audit Can be Closed
