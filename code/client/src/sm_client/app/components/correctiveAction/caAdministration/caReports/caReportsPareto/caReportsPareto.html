@@ -168,6 +168,12 @@
                                 </div>
                                 <div class="row">
                                     <div class="col-md-12">
+                                        <input type="radio" ng-model="vm.record.groupBy" value="customer"/>
+                                        <label>{{vm.vari[0].CUSTOMER}}</label>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-12">
                                         <input type="radio" ng-model="vm.record.groupBy" value="causeCode"/>
                                         <label>{{vm.vari[0].CAUSE_CODE }}</label>
                                     </div>
@@ -280,11 +286,9 @@
                     <fieldset class="scheduler-border">
                         <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].CA_STATUS}}">{{vm.vari[0].CA_STATUS}}</legend>
                         <div class="row">
-                            <div class="col-md-2">
+                            <div class="col-md-6"">
                                 <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.allOpenCaStatus()">{{vm.vari[0].ALL_OPEN}}</button>
-                            </div>
-                            <div class="col-md-2">
-                                <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.clearCaStatus()">{{vm.vari[0].CLEAR}}</button>
+                                <button class="btn btn-sm btn-primary" style="margin-left: 10px;" type="button" name="button" ng-click="vm.clearCaStatus()">{{vm.vari[0].CLEAR}}</button>
                             </div>
                         </div>
                         <div class="row">
