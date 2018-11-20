@@ -74,17 +74,17 @@
                     <legend class="scheduler-border">{{vm.vari[0].SKIP_LOT_RELATION}}</legend>
                     <div class="row equal-margin">
                         <div class="col-sm-6">
-                            <label><input type="radio" ng-model="vm.domain.currentSelectedRevision.unknown" value="0"
+                            <label><input type="radio" ng-model="vm.domain.currentSelectedRevision.skipLotKeyRel" value="S"
                                     ng-disabled="vm.isFieldDisabled() || vm.domain.currentSelectedRevision.skipactive == 'F'" ng-readonly="vm.isFieldReadOnly()" />{{
                                 vm.vari[0].PART_NUMBER_TO_SUPPLIERSITE_CODE }}</label>
                         </div>
                         <div class="col-sm-6">
-                            <label><input type="radio" ng-model="vm.domain.currentSelectedRevision.unknown" value="1"
+                            <label><input type="radio" ng-model="vm.domain.currentSelectedRevision.skipLotKeyRel" value="M"
                                     ng-disabled="vm.isFieldDisabled() || vm.domain.currentSelectedRevision.skipactive == 'F'" ng-readonly="vm.isFieldReadOnly()" />{{
                                 vm.vari[0].PART_NUMBER_TO_MANUFACTURER }}</label>
                         </div>
                         <div class="col-sm-6">
-                            <label><input type="radio" ng-model="vm.domain.currentSelectedRevision.unknown" value="2"
+                            <label><input type="radio" ng-model="vm.domain.currentSelectedRevision.skipLotKeyRel" value="B"
                                     ng-disabled="vm.isFieldDisabled() || vm.domain.currentSelectedRevision.skipactive == 'F'" ng-readonly="vm.isFieldReadOnly()" />{{
                                 vm.vari[0].PART_NUMBER_TO_SUPPLIERSITE_CODE_TO_MANUFACTURER }}</label>
                         </div>

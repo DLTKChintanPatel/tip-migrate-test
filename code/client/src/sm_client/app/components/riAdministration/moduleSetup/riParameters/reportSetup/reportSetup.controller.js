@@ -1,4 +1,4 @@
-// LINT_TAG C529F369149CD88234A052998CEF23C0F9C36529848EEC37F85929DC08DAFE24
+// LINT_TAG F80B21FB4F2DF341ABF23BA17F454E0AE03586CEAB8496C5A31B3EEC33820CAC
 'use strict';
 import $log from 'hlog';
 import RiParametersController from '../riParameters.controller';
@@ -25,14 +25,14 @@ class ReportSetupController extends RiParametersController {
             "elementType": "textarea",
             "dataSourceName": "domain.currentSelectedRevision",
             "maxlength": 255,
-            "bindValue": "unknown",
+            "bindValue": "pageHeaderText",
             },
             {
             "id": "textarea2",
             "elementType": "textarea",
             "dataSourceName": "domain.currentSelectedRevision",
             "maxlength": 255,
-            "bindValue": "unknown2",
+            "bindValue": "pageFooterText",
             }
         ];
         this.assignUILayoutDataSources(this.textarea);

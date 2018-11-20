@@ -15,7 +15,8 @@
                 <div class="row" style="">
                     <div class="col-md-12">
                         <label>{{vm.vari[0].AQL}}</label>
-                        <select ng-model="vm.domain.currentSelectedRevision.aqlDflt" class="form-control" ng-options="type for type in vm.ncStatusRateOptions"></select>
+                        <input type="number" ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()" class="form-control" ng-model="vm.domain.currentSelectedRevision.aqlDflt"
+                            ng-change="vm.valueChanged()" />
                     </div>
                 </div>
                 <div class="row has-feedback" style="">
@@ -34,17 +35,17 @@
                 <legend class="scheduler-border">{{vm.vari[0].FIRST_RECEIPT__FIRST_ARTICLE_RELATION__FROM_SKIP_LOT}}</legend>
                 <div class="row equal-margin">
                     <div class="col-sm-12">
-                        <label><input type="radio" ng-model="vm.domain.currentSelectedRevision.unknown" value="0"
+                        <label><input type="radio" ng-model="vm.domain.currentSelectedRevision.firstRcptKeyRel" value="S"
                                 ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()" />{{
                             vm.vari[0].PART_NUMBER_TO_SUPPLIERSITE_CODE }}</label>
                     </div>
                     <div class="col-sm-12">
-                        <label><input type="radio" ng-model="vm.domain.currentSelectedRevision.unknown" value="1"
+                        <label><input type="radio" ng-model="vm.domain.currentSelectedRevision.firstRcptKeyRel" value="M"
                                 ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()" />{{
                             vm.vari[0].PART_NUMBER_TO_MANUFACTURER }}</label>
                     </div>
                     <div class="col-sm-12">
-                        <label><input type="radio" ng-model="vm.domain.currentSelectedRevision.unknown" value="2"
+                        <label><input type="radio" ng-model="vm.domain.currentSelectedRevision.firstRcptKeyRel" value="B"
                                 ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()" />{{
                             vm.vari[0].PART_NUMBER_TO_SUPPLIERSITE_CODE_TO_MANUFACTURER }}</label>
                     </div>
@@ -68,7 +69,8 @@
                 <div class="row" style="">
                     <div class="col-md-12">
                         <label>{{vm.vari[0].AQL}}</label>
-                        <select ng-model="vm.domain.currentSelectedRevision.asAqlDflt" class="form-control" ng-options="type for type in vm.ncStatusRateOptions"></select>
+                        <input type="number" ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()" class="form-control" ng-model="vm.domain.currentSelectedRevision.asAqlDflt"
+                            ng-change="vm.valueChanged()" />
                     </div>
                 </div>
                 <div class="row has-feedback" style="">
@@ -83,7 +85,7 @@
                 <div class="row has-feedback" style="">
                     <div class="col-md-12">
                         <label>{{vm.vari[0].QUANTITY_OR_PERCENTAGE}}</label>
-                        <input type="text" ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()" class="form-control"
+                        <input type="number" ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()" class="form-control"
                             ng-model="vm.domain.currentSelectedRevision.asPrcntQtyDflt" ng-change="vm.valueChanged()" />
                     </div>
                 </div>
@@ -119,7 +121,7 @@
                 <div class="row has-feedback" style="">
                     <div class="col-md-12">
                         <label>{{vm.vari[0].DEFAULT_NUMBER_OF_DAYS_PRIORITY_DATA_CAN_BE_CLEANED}}</label>
-                        <input type="text" ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()" class="form-control"
+                        <input type="number" ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()" class="form-control"
                             ng-model="vm.domain.currentSelectedRevision.dfltClearDay" ng-change="vm.valueChanged()" />
                     </div>
                 </div>

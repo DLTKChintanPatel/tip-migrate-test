@@ -1,10 +1,10 @@
-// LINT_TAG D2EF0CD01D6908A1CB3363FF55106A4AEE70A0344652CC10F9F28006C27436B8
+// LINT_TAG E6A68AB35AA77EEEA7DEF67D910F626E189C25D9A0C78A329FEE4D9C1F21B27D
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../components.controller';
 
 class RiParametersController extends ComponentController {
-    constructor(name, riParametersService, dataService, $state, riParametersDomain, $stateParams, $q, $scope,$timeout) {
+    constructor(name, riParametersService, dataService, $state, riParametersDomain, $stateParams, $q, $scope, $timeout) {
         super(name, dataService, $state, $q, $scope);
         this.domain = riParametersDomain;
         this.Scope = $scope.vm;
@@ -135,7 +135,7 @@ class RiParametersController extends ComponentController {
         return false;
     }
 
-    setDefaultValue(){
+    setDefaultValue() {
         let defaultValue = {
             activateSrcInsp: 'F',
             prntNonReqInsp: 'F',
@@ -227,6 +227,31 @@ class RiParametersController extends ComponentController {
             initMajorSampLvl1916: '',
             riGoodDays1916: '',
             riBadDays1916: '',
+            sampMthdDflt: '%',
+            aqlDflt: '',
+            inspLevelDflt: '',
+            asSampMthdDflt: '%',
+            asAqlDflt: '',
+            riDfltInspLevel: '',
+            asPrcntQtyDflt: '',
+            inspTypeDflt: 'L',
+            recOrPartPrior: 'R',
+            dfltClearDay: '',
+            defUnits: '',
+            country: '',
+            countryOfMelt: '',
+            skipCoOfOrigin: 'F',
+            skipCoOfMelt: 'F',
+            dfltKeyRelVal: 'N/A',
+            ignorePartRev: 'T',
+            substPartRev: 'N/A',
+            autofillManWSup: 'F',
+            useItemMasterPartGroup: 'F',
+            useItemMasterPartFamily: 'F',
+            useItemMasterCommRefNum: 'F',
+            firstRcptKeyRel: 'S',
+            skipLotKeyRel: 'S',
+            autoSampKeyRel: 'S'
         }
     }
 

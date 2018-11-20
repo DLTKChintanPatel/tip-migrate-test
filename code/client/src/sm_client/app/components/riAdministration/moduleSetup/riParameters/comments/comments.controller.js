@@ -1,4 +1,4 @@
-// LINT_TAG 6DC535A00E9CAC18E65C3CCDF2C7C0CD547A464B121B7DA8AF9C60BB11F24011
+// LINT_TAG CCE1B09EED4E9A2E48460E687889C0BA8B335FB9480A349DB6B40073580A0B4C
 'use strict';
 import $log from 'hlog';
 import RiParametersController from '../riParameters.controller';
@@ -26,7 +26,7 @@ class CommentsController extends RiParametersController {
                 "elementType": "textarea",
                 "dataSourceName": "domain.currentSelectedRevision",
                 "maxlength": 255,
-                "bindValue": "unknown",
+                "bindValue": "commentText",
             }
         ];
         this.assignUILayoutDataSources(this.textarea);
