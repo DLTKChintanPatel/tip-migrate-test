@@ -6331,3 +6331,5 @@ ENTER_VALID_CA_TYPE = Please Enter Valid Ca Type
 SUPPLIER_STATUS_WARN = The Supplier MRP Status is currently %1%. Do you wish to continue?
 DUP_SN_FOR_INSPECT_WARN = A duplicate Serial Number / Part Number combination (Data)  has been found on a previous inspection. Continuing will set this later inspection as a Reinspection. Do you wish to continue?
 DUP_SN_FOR_INSPECT = A duplicate Serial Number / Part Number combination (Data) has been found on a previous inspection. This later inspection will be flagged as Reinspection.
+SHOW_CAUSE_CA = Show Cause/CA
+SHOW_TITLE = Show Title
