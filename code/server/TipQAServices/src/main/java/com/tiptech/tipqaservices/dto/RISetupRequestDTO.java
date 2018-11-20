@@ -1,4 +1,4 @@
-// LINT_TAG 7EE719C814711B3239047F308A39DEDA10584CC6F304504F678791DA195B4A53
+// LINT_TAG FB527DC1F86B8DE10DE08511F32A686316AF6433634B94B34A1982EE81EA2D28
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.domain.RiSetup;
@@ -11,6 +11,9 @@ import com.tiptech.tipqadatamodel.dto.RequestDTO;
 public class RISetupRequestDTO extends RequestDTO {
 
     private RiSetup riSetup;
+    private String commentsText;
+    private String pageHeaderText;
+    private String pageFooterText;
 
     public RISetupRequestDTO() {
     }
@@ -22,7 +25,7 @@ public class RISetupRequestDTO extends RequestDTO {
     public void setRiSetup(RiSetup riSetup) {
         this.riSetup = riSetup;
     }
-
+    
     @Override
     protected StringBuffer validateMsg() {
         StringBuffer message = null;
@@ -31,5 +34,29 @@ public class RISetupRequestDTO extends RequestDTO {
             message.append(riSetup);
         }
         return message;
+    }
+
+    public String getCommentsText() {
+        return commentsText;
+    }
+
+    public void setCommentsText(String commentsText) {
+        this.commentsText = commentsText;
+    }
+
+    public String getPageHeaderText() {
+        return pageHeaderText;
+    }
+
+    public void setPageHeaderText(String pageHeaderText) {
+        this.pageHeaderText = pageHeaderText;
+    }
+
+    public String getPageFooterText() {
+        return pageFooterText;
+    }
+
+    public void setPageFooterText(String pageFooterText) {
+        this.pageFooterText = pageFooterText;
     }
 }
