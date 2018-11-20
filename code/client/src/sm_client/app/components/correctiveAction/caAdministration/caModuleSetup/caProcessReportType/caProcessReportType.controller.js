@@ -1,4 +1,4 @@
-// LINT_TAG 312C25D3E43DDAAC544A88C7A230A81413F3DF3DF27A34F6D04D9C906DB2265A
+// LINT_TAG A278DC977B4798B7E55981B47C1F950FD5EEF63FD2FCAEEB7EC54818408B8BB7
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../../components.controller';
@@ -232,7 +232,7 @@ class CaProcessReportTypeController extends ComponentController {
     cancelChanges() {
         this.domain.currentSelectedRecord = angular.copy(this.domain.currentSelectedRecordOriginalData);
         this.domain.clearFlags();
-        this.scope.$broadcast('CANCEL_CA_PROCESS_REPORT_TYPE_CHANGES');
+        this.scope.$broadcast('CA_PROCESS_REPORT_TYPE_RECORD_CHANGED');
     }
 }
 
