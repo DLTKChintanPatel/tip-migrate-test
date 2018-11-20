@@ -1,6 +1,5 @@
-// LINT_TAG F44D051DAF86232FE3A28C476D0A1FEEF1C9B2BEF3A6D3A717BD5BC6CC17C71
+// LINT_TAG AAE64AB5D8ADB90BE809A55C6152D47D45D02C6C9E8E631E8A9EBCD6D38BEFE6
 'use strict';
-import '/styles/devExTheme.css!';
 import template from './amTypeActivation.html!text';
 import controller from './amTypeActivation.controller';
 

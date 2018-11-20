@@ -1,10 +1,7 @@
-// LINT_TAG C529F369149CD88234A052998CEF23C0F9C36529848EEC37F85929DC08DAFE24
+// LINT_TAG C3C852BEFE8D9DF655747AB35BEB531EA1CF145A3199FC0BE6ACBE59C40F9721
 'use strict';
 import $log from 'hlog';
 import RiParametersController from '../riParameters.controller';
-import {
-    openZoomMemoForm
-} from '../../../../common/zoomMemoForm/zoomMemoForm.controller';
 class ReportSetupController extends RiParametersController {
     constructor(reportSetupService, dataService, $state, riParametersDomain, $stateParams, $q, $scope, $location, $timeout, riParametersService) {
         super("reportSetup", reportSetupService, dataService, $state, riParametersDomain, $stateParams, $q, $scope, $timeout)
@@ -15,33 +12,89 @@ class ReportSetupController extends RiParametersController {
         this.reportSetupService = reportSetupService;
         this.parentScope = $scope.$parent.$parent.vm;
         this.riParametersService = riParametersService;
+        this.timeout = $timeout;
 
         let self = this;
 
         $scope.$on('RI_REVISION_HISTORY_RECORD_CHANGED', function (event, arg) {});
-        this.textarea = [
-            {
-            "id": "textarea1",
-            "elementType": "textarea",
-            "dataSourceName": "domain.currentSelectedRevision",
-            "maxlength": 255,
-            "bindValue": "unknown",
-            },
-            {
-            "id": "textarea2",
-            "elementType": "textarea",
-            "dataSourceName": "domain.currentSelectedRevision",
-            "maxlength": 255,
-            "bindValue": "unknown2",
-            }
-        ];
-        this.assignUILayoutDataSources(this.textarea);
+        this.pageHeaderLoading = false;
+        this.setContentEditableAttributes();
+        let pageHeader = document.getElementById('riSetupPageHeader');
+        pageHeader.addEventListener('input', () => {
+            this.updateRIParamsPageHeaderText();
+        });
+        this.pageFooterLoading = false;
+        let pageFooter = document.getElementById('riSetupPageFooter');
+        pageFooter.addEventListener('input', () => {
+            this.updateRIParamsPageFooterText();
+        });
+
+        this.loadMemoFields();
+        this.scope.$on('CANCEL_RI_PARAMETERS_CHANGES',()=>{
+            this.setContentEditableAttributes();
+            this.loadMemoFields();
+        });
+        this.scope.$on('SAVE_RI_PARAMETERS_CHANGES', () => {
+            this.setContentEditableAttributes();
+            this.loadMemoFields();
+        });
     }
 
-    openZoomMemoForm(index) {
-        this.zoomElement = this.textarea[index];
-        angular.element("#zoomMemo").modal("show");
-        openZoomMemoForm(this);
+    setContentEditableAttributes() {
+        $('#riSetupPageFooter').attr('contenteditable', !this.isFieldDisabled());
+        $('#riSetupPageHeader').attr('contenteditable', !this.isFieldDisabled());
+    }
+
+    setPageHeaderElement() {
+        this.pageHeaderLoading = true;
+        $('#riSetupPageHeader').html(this.domain.currentSelectedRevision.pageHeaderText);
+        this.timeout(() => {
+            this.pageHeaderLoading = false;
+        }, 300);
+    }
+
+    loadMemoFields() {
+        if (!this.objectIsEmpty(this.domain.currentSelectedRevision)) {
+            if (!this.domain.currentSelectedRevision.pageHeaderTextUpdated) {
+                this.loadPageHeaderMemo().then(() => {
+                    this.setPageHeaderElement();
+                });
+            } else {
+                this.setPageHeaderElement();
+            }
+            if (!this.domain.currentSelectedRevision.pageFooterTextUpdated) {
+                this.loadPageFooterMemo().then(() => {
+                    this.setPageFooterElement();
+                });
+            } else {
+                this.setPageFooterElement();
+            }
+        } else {
+            $('#riSetupPageHeader').html('');
+            $('#riSetupPageFooter').html('');
+        }
+    }
+
+    updateRIParamsPageHeaderText() {
+        if (!this.pageHeaderLoading && $('#riSetupPageHeader').html() != this.domain.currentSelectedRevision.pageHeaderText) {
+            this.domain.currentSelectedRevision.pageHeaderTextUpdated = true;
+            this.domain.currentSelectedRevision.pageHeaderText = $('#riSetupPageHeader').html();
+        }
+    }
+
+    setPageFooterElement() {
+        this.pageFooterLoading = true;
+        $('#riSetupPageFooter').html(this.domain.currentSelectedRevision.pageFooterText);
+        this.timeout(() => {
+            this.pageFooterLoading = false;
+        }, 300);
+    }
+
+    updateRIParamsPageFooterText() {
+        if (!this.pageFooterLoading && $('#riSetupPageFooter').html() != this.domain.currentSelectedRevision.pageFooterText) {
+            this.domain.currentSelectedRevision.pageFooterTextUpdated = true;
+            this.domain.currentSelectedRevision.pageFooterText = $('#riSetupPageFooter').html();
+        }
     }
 
 }

@@ -1,4 +1,4 @@
-// LINT_TAG 7223EA664CD24DF162408D59618486701BC0082457B77A6B71BDEBBAA96DA7C8
+// LINT_TAG A4632113C609EF0608F797E2000DA8DD275D416BF14791B8CADBBDC690BEC7B1
 'use strict';
 import $log from 'hlog';
 
@@ -9,8 +9,6 @@ class RiParametersDomain {
         // Global
         this.isScreenReadOnly = true;
         this.riSetup = {};
-        this.riPwAdmin = {};
-        this.psPwAdmin = {};
         this.clear();
     }
 
@@ -27,17 +25,13 @@ class RiParametersDomain {
 
     cancelChanges() {
         this.recordIsEdited = false;
+        this.pageHeaderTextUpdated = false;
+        this.pageFooterTextUpdated = false;
+        this.commentsTextUpdated = false;
     }
     
     setRiSetup(riSetup) {
         this.riSetup = riSetup;
-    }
-
-    setRiPwAdmin(riPwAdmin) {
-        this.riPwAdmin = riPwAdmin;
-    }
-    setPsPwAdmin(psPwAdmin) {
-        this.psPwAdmin = psPwAdmin;
     }
 
     dumpToLog() {

@@ -4,12 +4,12 @@
             <fieldset class="scheduler-border">
                 <legend class="scheduler-border">{{vm.vari[0].REPORT_HEADER}}</legend>
                 <div class="row">
-                    <div class="col-sm-3 text-right">
+                    <div class="col-sm-2 text-right">
                         <label>{{vm.vari[0].SHOW_HEADER}}</label>
                         <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.addPageHeaderValue"></div>
                     </div>
                     <div class="col-sm-9">
-                        <div id="headerMemo" contenteditable="true" class="form-control input-md" style="overflow:auto;resize:both;height:50px" ng-model="vm.unusedHeaderModel"></div>
+                        <div id="headerMemo" contenteditable="true" class="form-control input-md" style="overflow:auto;resize:both;height:100px" ng-model="vm.unusedHeaderModel"></div>
                     </div>
                 </div>
             </fieldset>
@@ -20,7 +20,7 @@
             <fieldset class="scheduler-border">
                 <legend class="scheduler-border">{{vm.vari[0].TITLE}}</legend>
                 <div class="row equal-margin">
-                    <div class="col-sm-3 text-right">
+                    <div class="col-sm-2 text-right">
                         <label>{{vm.vari[0].SHOW_REPORT_TITLE_APP}}</label>
                     </div>
                     <div class="col-sm-9 text-left">
@@ -28,7 +28,7 @@
                     </div>
                 </div>
                 <div class="row equal-margin">
-                    <div class="col-sm-3 text-right">
+                    <div class="col-sm-2 text-right">
                         <label>{{vm.vari[0].TITLE}}</label>
                     </div>
                     <div class="col-sm-9 text-left">
@@ -43,7 +43,7 @@
             <fieldset class="scheduler-border">
                 <legend class="scheduler-border">{{vm.vari[0].ATTENTION}}</legend>
                 <div class="row equal-margin">
-                    <div class="col-sm-3 text-right">
+                    <div class="col-sm-2 text-right">
                         <label>{{vm.vari[0].SHOW_ATTENTION_LINE}}</label>
                     </div>
                     <div class="col-sm-9 text-left">
@@ -51,7 +51,7 @@
                     </div>
                 </div>
                 <div class="row equal-margin">
-                    <div class="col-sm-3 text-right">
+                    <div class="col-sm-2 text-right">
                         <label>{{vm.vari[0].ATTENTION_LINE}}</label>
                     </div>
                     <div class="col-sm-9 text-left">
@@ -66,12 +66,12 @@
             <fieldset class="scheduler-border">
                 <legend class="scheduler-border">{{vm.vari[0].INTRODUCTION}}</legend>
                 <div class="row">
-                    <div class="col-sm-3 text-right">
+                    <div class="col-sm-2 text-right">
                         <label>{{vm.vari[0].SHOW_INTRODUCTION_APP}}</label>
                         <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.showIntroMtsnValue"></div>
                     </div>
                     <div class="col-sm-9">
-                        <div id="introMemo" contenteditable="true" class="form-control input-md" style="overflow:auto;resize:both;height:150px" ng-model="vm.unusedIntroModel"></div>
+                        <div id="introMemo" contenteditable="true" class="form-control input-md" style="overflow:auto;resize:both;height:200px" ng-model="vm.unusedIntroModel"></div>
                     </div>
                 </div>
             </fieldset>

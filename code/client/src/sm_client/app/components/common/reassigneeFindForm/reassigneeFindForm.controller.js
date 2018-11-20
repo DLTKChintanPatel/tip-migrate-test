@@ -1,4 +1,4 @@
-// LINT_TAG 3CB49752F567BB10B2A918415ABA2693C6BA93E1F8DE2857E7404907BD80B1A4
+// LINT_TAG F7FF13F54F0258A60E0B9ABBF8B6DE9D8F4840C650C373B5871D8B96BB77CDE1
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -346,7 +346,7 @@ class ReassigneeFindFormController{
             if(fromModuleScreen == "AM_IDENTIFICATION"){
                 parentScope.setValueFromAssigneeFindForm(this.newWhoResp);
                 angular.element('#findAssigneeModel').modal('hide');
-            } else if(parentScope.isAddingApprovalGroupRelation) {
+            } else if(fromModuleScreen == 'LOGIN_OR_APPROVAL_GROUP' || parentScope.isAddingApprovalGroupRelation) {
                 let dataGridApp = getGridInstance(this.assigneeListGridContainer);
                 let selectedRows = dataGridApp.getSelectedRowsData();
                 parentScope.approvalGroupFindFormGridClickOK(selectedRows);

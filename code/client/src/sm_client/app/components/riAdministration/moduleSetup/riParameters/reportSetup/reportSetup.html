@@ -8,11 +8,7 @@
                     {{vm.vari[0].SHOW_HEADER}}</label>
             </div>
             <div class="col-md-10">
-                <label></label>
-                <span ng-click="vm.openZoomMemoForm(0)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
-                    class="form-control-feedback glyphicon glyphicon-fullscreen"></span>
-                <textarea id="textarea1" maxlength="" ng-model="vm.domain.currentSelectedRevision.unknown" class="form-control"
-                    style="height:107px"></textarea>
+                <div id="riSetupPageHeader" contenteditable="true" class="form-control input-md" style="overflow:auto;resize:both;height:300px" ng-model="vm.unusedHeaderModel2"></div>
             </div>
         </div>
     </fieldset>
@@ -25,11 +21,7 @@
                     {{vm.vari[0].SHOW_FOOTER}}</label>
             </div>
             <div class="col-md-10">
-                <label></label>
-                <span ng-click="vm.openZoomMemoForm(1)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
-                    class="form-control-feedback glyphicon glyphicon-fullscreen"></span>
-                <textarea id="textarea2" maxlength="" ng-model="vm.domain.currentSelectedRevision.unknown2" class="form-control"
-                    style="height:107px"></textarea>
+                <div id="riSetupPageFooter" contenteditable="true" class="form-control input-md" style="overflow:auto;resize:both;height:300px" ng-model="vm.unusedHeaderModel3"></div>
             </div>
         </div>
     </fieldset>

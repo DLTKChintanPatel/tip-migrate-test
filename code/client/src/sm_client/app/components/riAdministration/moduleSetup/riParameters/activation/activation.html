@@ -23,7 +23,7 @@
         <div class="row" style="">
             <div class="col-md-7">
                 <label>{{vm.vari[0].DISPLAY_RI_HISTORY_NC_HISTORY_OR_BOTH_FOR_BEGIN__CONTINUE_AND_EDIT_COMPLETED_INSPECTION_MENU_ITEMS}}</label>
-                <select ng-model="vm.domain.currentSelectedRevision.dispRiNcBthHst" class="form-control" ng-options="type for type in vm.dispRiNcBthHstOptions"></select>
+                <select ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()" ng-model="vm.domain.currentSelectedRevision.dispRiNcBthHst" class="form-control" ng-options="type for type in vm.dispRiNcBthHstOptions"></select>
             </div>
         </div>
         <div class="row" style="">
@@ -208,12 +208,12 @@
                     <legend class="scheduler-border">{{vm.vari[0].LABELS}}</legend>
                     <div class="row equal-margin">
                         <div class="col-sm-6">
-                            <label><input type="radio" ng-model="vm.domain.currentSelectedRevision.labelSn" value="0"
+                            <label><input type="radio" ng-model="vm.domain.currentSelectedRevision.labelSn" ng-value="0"
                                     ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()" />{{
                                 vm.vari[0].NO_LABEL_PRINTING }}</label>
                         </div>
                         <div class="col-sm-6">
-                            <label><input type="radio" ng-model="vm.domain.currentSelectedRevision.labelSn" value="1"
+                            <label><input type="radio" ng-model="vm.domain.currentSelectedRevision.labelSn" ng-value="1"
                                     ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()" />{{
                                 vm.vari[0].ACTIVATE_LABEL_PRINTING }}</label>
                         </div>
