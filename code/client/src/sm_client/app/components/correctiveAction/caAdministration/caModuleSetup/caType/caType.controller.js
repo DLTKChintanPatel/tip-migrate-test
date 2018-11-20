@@ -1,4 +1,4 @@
-// LINT_TAG 69AB0C9CBA0B0BA69B74424465F2FF7FCC6B8610CBF5D0F2B9EE20EE92FD3042
+// LINT_TAG A634A6A8D520D28AE67704AB48707D4602309156DE5A41B88D6A29F12A58EC83
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../../components.controller';
@@ -69,13 +69,8 @@ class CaTypeController extends ComponentController {
         this.Scope.$broadcast('CA_TYPE_RECORD_CHANGED');
     }
 
-    recordIsEdited() {
-        this.domain.recordEdited = true;
-        this.domain.saveDataDisable = false;
-    }
-
     dataModified() {
-        this.domain.isEditMode = true;
+        this.domain.recordEdited = true;
         this.domain.saveDataDisable = false;
     }
 
@@ -491,6 +486,39 @@ class CaTypeController extends ComponentController {
             this.domain.isScreenReadOnly = this.savedIsScreenReadOnly;
             this.Scope.$broadcast('CA_SHOW_HISTORY_CHANGED');
         }
+    }
+
+    checkShouldPreventStateChange() {
+        let shouldPreventStateChange = false;
+        let goingToState = super.getGoingToState();
+        let relationTabList = ['caTypeRelApprovalGroup', 'caTypeRelCategoryCode', 'caTypeRelCauseCode', 'caTypeRelCorrectiveAction', 'caTypeRelDefectLocation', 'caTypeRelFactoryCode', 'caTypeRelProcessCode', 'caTypeRelTaskPlanTemplate', 'caTypeRelStandardText'];
+        let caTypeTabListWithoutListAndUiConfigTab = ['activation', 'caTypeComments', 'codeUsage', 'escalation', 'integration', 'validation', 'voidRevisionReassignment'];
+        if(relationTabList.indexOf(this.name) != -1) {
+            shouldPreventStateChange = this.domain.relationDataEdited;
+        } else if(caTypeTabListWithoutListAndUiConfigTab.indexOf(this.name) != -1) {
+            let allowedState = ['app.catype.activation', 'app.catype.integration', 'app.catype.codeusage', 'app.catype.escalation', 'app.catype.validation', 'app.catype.voidrevisionreassignment', 'app.catype.catypecomments'];
+            shouldPreventStateChange = this.domain.recordEdited && !allowedState.includes(goingToState);
+        }
+        return shouldPreventStateChange;
+    }
+
+    cleanup ( eventType, event ) {
+        $log.info( "cleanup eventType =" + eventType );
+        var doLogout = true;
+        switch ( eventType ) {
+            case "stateChange":
+                super.cleanup();
+                $log.info( "goingtostate=", super.getGoingToState() );
+                let shouldPreventStateChange = this.checkShouldPreventStateChange();
+                if (shouldPreventStateChange) {
+                    event.preventDefault();
+                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                }
+                doLogout = false;
+                break;
+        }
+        return doLogout;
     }
 }
 
