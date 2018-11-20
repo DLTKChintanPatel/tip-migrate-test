@@ -1,6 +1,5 @@
-// LINT_TAG 8F4FBCB8DE06CB092D0924AAE86B15A11578AEE08DAB92DCEEF8451A55BCE0CB
+// LINT_TAG AEA3624E775B8CFE9AAC647DF1A34A658D444E951E1DF3B64CEBFAB5190D1598
 'use strict';
-import '/styles/devExTheme.css!';
 import template from './amTypeCriteria.html!text';
 import controller from './amTypeCriteria.controller';
 

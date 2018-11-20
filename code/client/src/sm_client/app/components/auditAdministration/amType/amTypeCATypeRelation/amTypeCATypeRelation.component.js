@@ -1,6 +1,5 @@
-// LINT_TAG C66E1488BC95F7DADEAA3F09438B33505032B02AA90212CE5683803EFF6B7284
+// LINT_TAG 6878AABBD66B6268CC9F402B8CA0BAF93402E8170C274CD01AF9822BEBAF97EC
 'use strict';
-import '/styles/devExTheme.css!';
 import template from './amTypeCATypeRelation.html!text';
 import controller from './amTypeCATypeRelation.controller';
 
