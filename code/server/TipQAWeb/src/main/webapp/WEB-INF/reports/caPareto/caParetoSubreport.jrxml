@@ -21,7 +21,7 @@
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
 				<textElement textAlignment="Right">
-					<font size="10" isBold="false" pdfFontName="Helvetica-Bold"/>
+					<font size="10" isBold="false"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{headerValue1}]]></textFieldExpression>
 			</textField>
@@ -30,7 +30,7 @@
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
 				<textElement textAlignment="Center">
-					<font size="10" isBold="false" pdfFontName="Helvetica-Bold"/>
+					<font size="10" isBold="false"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{headerValue2} != null ?  $F{headerValue2} : "<Blank>"]]></textFieldExpression>
 			</textField>
@@ -39,7 +39,7 @@
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
 				<textElement textAlignment="Center">
-					<font size="10" isBold="false" pdfFontName="Helvetica-Bold"/>
+					<font size="10" isBold="false"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{headerValue3}!=null?$F{headerValue3}:""]]></textFieldExpression>
 			</textField>
