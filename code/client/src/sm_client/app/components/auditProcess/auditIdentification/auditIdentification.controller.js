@@ -291,7 +291,7 @@ class AuditIdentificationController extends AuditProcessController {
             this.enableDisableFields();
             this.drawAsterisks();
             if(this.$state.current.name.includes('amtypeuiconfig')){
-                this.enableDisableFields();
+                this.enableDisableTypeFields();
             }
             //Updating datasource may fire on change event
             self = this;
@@ -2334,7 +2334,7 @@ class AuditIdentificationController extends AuditProcessController {
         }
     }
 
-    enableDisableFields () {
+    enableDisableTypeFields () {
         let amType = this.domain.getAmType();
         this.setElementState( "4", "F", amType.supplierValidate, "F" ); //SUPPLIER
         this.setElementState( "5", amType.lockSiteCode , amType.siteCodeValidate, "F" ); //SITE_CODE
