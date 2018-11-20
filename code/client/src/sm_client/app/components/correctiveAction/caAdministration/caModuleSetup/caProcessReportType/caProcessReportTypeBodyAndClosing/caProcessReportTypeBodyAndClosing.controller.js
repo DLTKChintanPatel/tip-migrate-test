@@ -1,4 +1,4 @@
-// LINT_TAG 6B6DB58A98A557D01DFCBD2C4DE99F6908032C77AF891A940AD9670A82C954E8
+// LINT_TAG DBEC0386019DAE212ED7A7E7499E7071F203912D58384466FBA6F4CEEBE7B976
 'use strict';
 import $log from 'hlog';
 import CaProcessReportTypeController from '../caProcessReportType.controller'
@@ -102,6 +102,25 @@ class CaProcessReportTypeBodyAndClosingController extends CaProcessReportTypeCon
                 $('#pageFooterMemo').html('');
             }
         }
+    }
+
+    cleanup ( eventType, event ) {
+        $log.info( "cleanup eventType =" + eventType );
+        var doLogout = true;
+        switch ( eventType ) {
+            case "stateChange":
+                super.cleanup();
+                $log.info( "goingtostate=", super.getGoingToState() );
+                let goingToState = super.getGoingToState();
+                if (this.domain.recordEdited && goingToState.includes("app.caprocessreporttype.caprocessreporttypelist")) {
+                    event.preventDefault();
+                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                }
+                doLogout = false;
+                break;
+        }
+        return doLogout;
     }
 }
 
