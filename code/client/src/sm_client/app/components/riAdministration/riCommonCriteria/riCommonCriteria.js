@@ -9,9 +9,9 @@ import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress';
 import riCommonCriteriaService from './riCommonCriteria.svc';
-import riCommonCriteriaQuery from './riCommonCriteriaQuery/riCommonCriteriaQuery';
+//import riCommonCriteriaQuery from './riCommonCriteriaQuery/riCommonCriteriaQuery';
 // import riCommonCriteriaDetail from './riCommonCriteriaDetail/riCommonCriteriaDetail';
-import riCommonCriteriaList from './riCommonCriteriaList/riCommonCriteriaList';
+///import riCommonCriteriaList from './riCommonCriteriaList/riCommonCriteriaList';
 // import riCommonCriteriaUsage from './riCommonCriteriaUsage/riCommonCriteriaUsage';
 import riCommonCriteriaDomain from './riCommonCriteria.domain';
 // import operationFindForm from '../../common/operationFindForm/operationFindForm';
@@ -26,9 +26,9 @@ let riCommonCriteria = angular.module('app.ricommoncriteria', [
     'ui.bootstrap',
     // 'operationfindform','processcodefindform',
     // 'partnumberfindform','customerfindform',
-    riCommonCriteriaQuery.name,
+    //riCommonCriteriaQuery.name,
     // riCommonCriteriaDetail.name,
-    riCommonCriteriaList.name,
+    //riCommonCriteriaList.name,
     // riCommonCriteriaReview.name,
     // riCommonCriteriaUsage.name
 ])
