@@ -1,4 +1,4 @@
-// LINT_TAG CD1985654FC64C8119AA44CA8B662AEAA7EE7841869C5AC1A893E2E61F7B579
+// LINT_TAG 5DE2868E344EB3CC79EDBADF4D5166275FB4BE66927CA718A5B403C596B1875E
 'use strict';
 import $log from 'hlog';
 import KeyWordController from './../keyWord.controller';
@@ -90,6 +90,8 @@ class KeyWordFormViewController extends KeyWordController {
         this.segmentRecord.forceLoginidUse = "F";
         this.segmentRecord.sendReminderEmail = "F";
         this.segmentRecord.rstatus = "A";
+        this.segmentRecord.allowKeyword = "F";
+        this.segmentRecord.appliesToModule = "F";
 
         this.isNew = true;
         this.setUserAccess();

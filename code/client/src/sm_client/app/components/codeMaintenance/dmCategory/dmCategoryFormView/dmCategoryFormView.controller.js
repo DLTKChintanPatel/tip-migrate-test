@@ -1,4 +1,4 @@
-// LINT_TAG C388841566C524413A5FF4EF9EAE1C89C3145C31582D0C6468089D2736DE1645
+// LINT_TAG C1EFD1BDB4D9C8759E78157FE5F720B6FEEA875C0EA150C77B31E5F73698517
 'use strict';
 import $log from 'hlog';
 import DMCategoryController from './../dmCategory.controller';
@@ -69,9 +69,72 @@ class DMCategoryFormViewController extends DMCategoryController {
         if (this.domain.viewOnly) {
             this.screenIsViewOnly = true;
         }
-        
     }
-    
+    saveRecord(record) {
+        // let idx = this.domain.saveDmCategoryDataGridData.findIndex( function(elem) {
+        //     return (elem.saveDmCategoryData == record.saveDmCategoryData && elem.businessUnit == record.businessUnit);
+        // });
+        let done = false;
+        let params = angular.copy(record);
+        return this.dataService.saveDmCategoryData(params).then( data => {
+            $log.info("saveDmCategoryData:", data);
+            if (data.data.message) {
+                this.warningMessage = this.getVariMessage(data.data.message);
+                angular.element("#agWarningModal").modal("show");
+            } else {
+                done = data.data.success;
+                if (done) {
+                    if (idx < 0) {
+                        let newrec = angular.copy(record);
+                        this.domain.saveDmCategoryDataGridData.push(newrec);
+                        this.domain.currentSelectedRecord = newrec;
+                        this.domain.currentRecordIndex = this.domain.saveDmCategoryDataGridData.length - 1;
+                    } else {
+                        this.domain.currentSelectedRecord = this.domain.saveDmCategoryDataGridData[idx];
+                        angular.copy(record, this.domain.currentSelectedRecord);
+                        this.domain.currentRecordIndex = idx;
+                    }
+                } else {
+                    // should never get here
+                    this.warningMessage = this.vari[0].UPDATE_FAILED;
+                    angular.element("#agWarningModal").modal("show");
+                }
+            }
+        });
+    }
+
+    updateRecord(record, newStatus) {
+        let idx = this.domain.saveDmCategoryDataGridData.findIndex( function(elem) {
+            return (elem.saveDmCategoryData == record.saveDmCategoryData && elem.businessUnit == record.businessUnit);
+        });
+        let done = false;
+        let params = angular.copy(record);
+        params.rstatus = newStatus;
+        this.dataService.updateSaveDmCategoryData(params).then( data => {
+            $log.info("updateSaveDmCategoryData:", data);
+            if (data.data.message) {
+                this.warningMessage = this.getVariMessage(data.data.message);
+                angular.element("#agWarningModal").modal("show");
+            } else {
+                done = data.data.success;
+                if (!done) {
+                    // should never get here
+                    this.warningMessage = this.vari[0].UPDATE_FAILED;
+                    angular.element("#agWarningModal").modal("show");
+                }
+                if ( done && idx >= 0 ) {
+                    this.domain.saveDmCategoryDataGridData.splice(idx, 1);
+                    if (this.domain.saveDmCategoryDataGridData.length > 0) {
+                        this.domain.currentRecordIndex = 0;
+                        this.domain.currentSelectedRecord = this.domain.saveDmCategoryDataGridData[0];
+                    } else {
+                        this.domain.currentRecordIndex = -1;
+                        this.domain.currentSelectedRecord = {};
+                    }
+                }
+            }
+        });
+    }
     loadData () {
         $log.info("loadData");
         if (this.domain.currentSelectedRecord) {
@@ -146,6 +209,10 @@ class DMCategoryFormViewController extends DMCategoryController {
                 break;
         }
         return doLogout;
+    }
+
+    addRow() {
+        this.domain.queryDataRow.push({});
     }
     
   

@@ -1,4 +1,4 @@
-// LINT_TAG 67B5C9445D314EF882A00C3FC16CB98AB557A96EF1C9E579360505FBC7A59CF7
+// LINT_TAG 3C7272E95AA89CD0B74A5B2C1B92E1D142A82CA263DD555F710C9FBE88D555FF
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 import './nonconformance/nonconformance';
@@ -62,6 +62,7 @@ import './accessControl/accessControl';
 import './receivingInspection/receivingInspection';
 
 import './codeMaintenance/dmCategory/dmCategory';
+import './codeMaintenance/department/department';
 
 
 import './auditAdministration/auditTypeToCommonCrit/amAuditTypeToCommonRelation';
@@ -69,8 +70,11 @@ import './auditAdministration/commodityToCommonCrit/amCommodityToCommonRelation'
 import './auditAdministration/processToCommonCrit/amProcessToCommonRelation';
 import './auditAdministration/partGroupToCommonCrit/amPartGroupToCommonRelation';
 import './codeMaintenance/keyWord/keyWord';
+//import './codeMaintenance/approvalGroup/approvalGroup';
 
-import './codeMaintenance/department/department';
+import './auditAdministration/amCommonCriteria/amCommonCriteria';
+import './auditAdministration/amSpecificCriteria/amSpecificCriteria';
+
 import DataService from '../common/dataservice/dataService';
 import error from './error/error';
 import ComponentController from './components.controller';
@@ -78,7 +82,7 @@ import 'angularjs-dropdown-multiselect';
 
 import dmCategory from './codeMaintenance/dmCategory/dmCategory';
 import keyWord from './codeMaintenance/keyWord/keyWord';
-// import keyWord from './codeMaintenance/keyWord/keyWord';
+//import approvalGroup from './codeMaintenance/approvalGroup/approvalGroup';
 
 export default angular.module( 'app.components', [
     'app.nonconformance',
@@ -146,10 +150,10 @@ export default angular.module( 'app.components', [
     'app.amprocesstocommonrelation',
     'app.ampartgrouptocommonrelation',
     'app.keyword',
-    'app.assetstatus'
-  
-
-
+    'app.assetstatus',
+    'app.amcommoncriteria',
+    'app.amspecificcriteria',
+    //'app.approvalGroup'
 ] )
     .controller( 'ComponentController', ComponentController );
 

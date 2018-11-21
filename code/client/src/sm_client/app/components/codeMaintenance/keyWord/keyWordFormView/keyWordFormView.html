@@ -1,88 +1,35 @@
 <div id="reporting" class=" white-bk" style="padding:20px">
-    <div class="row">
-        <div class="col-md-8 col-sm-12">
             <div class="row">
                 <div class="col-md-4 col-sm-6">
-                    <div class="equal-margin">
-                        <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DM_CATEGORY}}">{{vm.vari[0].DM_CATEGORY}}</label>
+                    <div class="equal-margin form-group">
+                        <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DM_CATEGORY}}">{{vm.vari[0].KEYWORD}}</label>
                         <input type="text" class="form-control" ng-readonly="vm.screenIsViewOnly && !vm.isNew" ng-model="vm.segmentRecord.keyWord" maxlength="8" ng-change="vm.dataModified();">
                     </div>
-                
-                    <div class="equal-margin">
-                        <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
-                        <input type="text" class="form-control" ng-readonly="vm.screenIsViewOnly" ng-model="vm.segmentRecord.groupName" maxlength="40" ng-change="vm.dataModified();">
-                    </div>
-                    
-                    <div class="equal-margin">
-                        <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].BUSINESS_UNIT}}">{{vm.vari[0].BUSINESS_UNIT}}</label>
+                    <div class="equal-margin form-group">
+                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].BUSINESS_UNIT}}">{{vm.vari[0].BUSINESS_UNIT}}</label>
                         <input type="text" class="form-control" ng-model="vm.segmentRecord.businessUnit" readonly>
                     </div>
-                    
                 </div>
                 <div class="col-md-12 col-sm-12">
                     <div class="equal-margin">
-                        <div id="" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.sendReminderEmail"></div>&nbsp;<label ng-attr-title="{{vm.vari[0].BUSINESS_UNIT}}">{{vm.vari[0].BUSINESS_UNIT}}</label>
+                        <div id="" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.allowKeyword"></div>&nbsp;<label ng-attr-title="{{vm.vari[0].ALLOW_KEYWORD_QUERY_DROPDOWN}}">{{vm.vari[0].ALLOW_KEYWORD_QUERY_DROPDOWN}}</label>
+                    </div>
+                </div>
+                <div class="col-md-4 col-sm-6">
+                    <div class="equal-margin pl128">
+                        <fieldset class="scheduler-border">
+                            <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].APPLIES_TO_MODULE_OR_SCREEN}">{{vm.vari[0].APPLIES_TO_MODULE_OR_SCREEN}}</legend>
+                            <div class="col-md-12 col-sm-12">
+                                <div class="row" id="checkbox">
+                                    <div class="col-md-6 col-sm-6">
+                                        <div id="" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.appliesToModule"></div>&nbsp;<label ng-attr-title="{{vm.vari[0].DM}}">{{vm.vari[0].DM}}</label>
+                                    </div>
+                                </div>
+                            </div>
+                        </fieldset>
                     </div>
                 </div>
             </div>
-        </div>
-    </div>
-    
-    <div class="Header-drawable-wrapper">
-        <ul class="nav nav-tabs" role="tablist">
-            <li id="amLoginIdRelation" role="presentation" ui-sref-active="active" style="max-width:12em">
-                <a id="tab_1" ng-attr-title="{{vm.vari[0].AM_LOGIN_ID_RELATION}}" class="inner_tab wrap-lablel" ui-sref="app.keyword.keywordformview.amloginidrelation" aria-controls="tab_disposition" role="tab">
-                        {{vm.vari[0].AM_LOGIN_ID_RELATION}}
-                </a>
-            </li>
-            <li id="caLoginIdRelation" role="presentation" ui-sref-active="active" style="max-width:12em">
-                <a id="tab_2" ng-attr-title="{{vm.vari[0].CA_LOGIN_ID_RELATION}}" class="inner_tab wrap-lablel" ui-sref="app.keyword.keywordformview.caloginidrelation" aria-controls="tab_disposition" role="tab">
-                        {{vm.vari[0].CA_LOGIN_ID_RELATION}}
-                </a>
-            </li>
-            <li id="chLoginIdRelation" role="presentation" ui-sref-active="active" style="max-width:12em">
-                <a id="tab_3" ng-attr-title="{{vm.vari[0].CH_LOGIN_ID_RELATION}}" class="inner_tab wrap-lablel" ui-sref="app.keyword.keywordformview.chloginidrelation" aria-controls="tab_disposition" role="tab">
-                        {{vm.vari[0].CH_LOGIN_ID_RELATION}}
-                </a>
-            </li>
-            <li id="dmLoginIdRelation" role="presentation" ui-sref-active="active" style="max-width:14em">
-                <a id="tab_4" ng-attr-title="{{vm.vari[0].DM_LOGIN_ID_RELATION}}" class="inner_tab wrap-lablel" ui-sref="app.keyword.keywordformview.dmloginidrelation" aria-controls="tab_disposition" role="tab">
-                        {{vm.vari[0].DM_LOGIN_ID_RELATION}}
-                </a>
-            </li>
-            <li id="ncLoginIdRelation" role="presentation" ui-sref-active="active" style="max-width:12em">
-                <a id="tab_5" ng-attr-title="{{vm.vari[0].NC_LOGIN_ID_RELATION}}" class="inner_tab wrap-lablel" ui-sref="app.keyword.keywordformview.ncloginidrelation" aria-controls="tab_disposition" role="tab">
-                        {{vm.vari[0].NC_LOGIN_ID_RELATION}}
-                </a>
-            </li>
-            <li id="tmLoginIdRelation" role="presentation" ui-sref-active="active" style="max-width:12em">
-                <a id="tab_6" ng-attr-title="{{vm.vari[0].TM_LOGIN_ID_RELATION}}" class="inner_tab wrap-lablel" ui-sref="app.keyword.keywordformview.tmloginidrelation" aria-controls="tab_disposition" role="tab">
-                        {{vm.vari[0].TM_LOGIN_ID_RELATION}}
-                </a>
-            </li>
-            <li id="amLoginIdRelation" role="presentation" ui-sref-active="active" style="max-width:19em">
-                <a id="tab_2" ng-attr-title="{{vm.vari[0].APPROVAL_GROUP_RELATION_OVERVIEW}}" class="inner_tab wrap-lablel" ui-sref="app.keyword.keywordformview.apprgrprelationoverview" aria-controls="tab_disposition" role="tab">
-                        {{vm.vari[0].APPROVAL_GROUP_RELATION_OVERVIEW}}
-                </a>
-            </li>
-        </ul>
-    </div>
-    <ui-view></ui-view>
-</div>
-
-<div id="print-view-container">
-    <div class="Header-drawable-wrapper">
-        <ul class="nav nav-tabs" role="tablist">
-            <li id="caList" role="presentation" ui-sref-active="active">
-                <a id="tab_7" ng-attr-title="{{vm.vari[0].APPROVALS_NOTIFICATIONS}}" class="inner_tab wrap-lablel" ui-sref="app.keyword.keywordformview.apprsnotifications" aria-controls="tab_disposition"
-                    role="tab">
-                    {{vm.vari[0].APPROVALS_NOTIFICATIONS}}
-                </a>
-            </li>
-            
-        </ul>
-        <ui-view></ui-view>
-    </div>
 </div>
 
 <!-- Warning Modal -->

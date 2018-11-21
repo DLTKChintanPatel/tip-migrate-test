@@ -1,4 +1,4 @@
-// LINT_TAG 5EBA23EDD61087B3D00722AF62E4F1C88AC4CD3B3A8C98239BFC1DAA89E5BD20
+// LINT_TAG BAD95337149AAA24037F52EBD31C09CAC9C3A27E3F7AB4E2CDA513895A02FD65
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4651,6 +4651,13 @@ class DataService {
 
     getAmCommonCriteriaHistory(params) {
         return this.doPut('audit/getAmCommonCriteriaHist', params);
+    }
+
+   saveDmCategoryData(params) {
+        return this.doPut('audit/getAmCommonCriteriaHist', params);
+    }
+    saveKeywodFormView(params) {
+        return this.doPut('dm/updateKeyword', params);
     }
 
     static factory ( $q, $http, restService ) {

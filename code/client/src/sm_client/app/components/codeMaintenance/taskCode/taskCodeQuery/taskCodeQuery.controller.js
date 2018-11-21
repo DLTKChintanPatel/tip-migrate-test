@@ -1,8 +1,8 @@
-// LINT_TAG 2F2ABCE9649FFC4D06CC2CDDC269C7E9264F8D1503BE5BC01BC55D4C41469B58
+// LINT_TAG D29F7D59845ECB4DC7034552EB378355BA619DF817CC406EAF36D6D7A2631EC5
 'use strict';
 import $log from 'hlog';
 import TaskCodeController from '../taskCode.controller'
-import { openSkillLevelFindForm } from '../../../common/skillLevelFindForm/skillLevelFindForm.controller';
+//import { openSkillLevelFindForm } from '../../../common/skillLevelFindForm/skillLevelFindForm.controller';
 
 class TaskCodeQueryController extends TaskCodeController {
     constructor(taskCodeQueryService, dataService, $state, taskcodedomain, $stateParams, $q, $scope, $location, $timeout, taskcodeservice) {

@@ -1,4 +1,4 @@
-// LINT_TAG 75113DFB805AA49906311032C0F94E8A7B27DB5729FD03A3B0F5A2EF42FF3FDF
+// LINT_TAG 1156F91A515AE5BF9A62213B5964E88BFEADBE631660A6B62EA801F893F7AC5B
 'use strict';
 
 class keyWordListService {
@@ -11,17 +11,12 @@ class keyWordListService {
             {            
                 alignment: 'center',
                 dataField: 'keyWord',
-                caption: lang.APPROVAL_GROUP
+                caption: lang.KEYWORD
             },
             {            
                 alignment: 'center',
-                dataField: 'groupName',
-                caption: lang.DESCRIPTION
-            },
-            {            
-                alignment: 'center',
-                dataField: 'forceLoginidUse',
-                caption: lang.FORCE_LOGIN_ID_FOR_APPROVAL_GROUP,
+                dataField: 'allowKeywordQueryDropdown',
+                caption: lang.KEYWORD,
                 dataType: 'boolean',
                 width: 260,
                 calculateCellValue: function (data) {
@@ -31,15 +26,15 @@ class keyWordListService {
             },
             {            
                 alignment: 'center',
-                dataField: 'sendReminderEmail',
-                caption: lang.SEND_REMINDER_TO_LAST_ACTION,
+                dataField: 'appliesToModuleOrScreen',
+                caption: lang.APPLIES_TO_MODULE_OR_SCREEN,
                 width: 278,
                 calculateCellValue: function (data) {
                     let cellvalue = (data.sendReminderEmail == 'T' || data.sendReminderEmail == true)? true: false;
                     return cellvalue;
                 }
             },
-            {            
+            {
                 alignment: 'center',
                 dataField: 'businessUnit',
                 caption: lang.BUSINESS_UNIT

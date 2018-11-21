@@ -1,4 +1,4 @@
-// LINT_TAG C9CCC8A0076F2B5D10C2EC6645C2B4DD86BFBD9748BD44D116A942646D8C65EA
+// LINT_TAG AF399325229FF1F6A785BC8A5BC167F56D9FB727D3B360E643F4848DE75BC9AA
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2917,7 +2917,7 @@ class AppController extends ComponentController {
                                 {
                                     "isVisible": this.userCanViewPage('ACfrmGApprGroups330'),
                                     "name": lang.APPROVAL_GROUP,
-                                    "url": "app.approvalgroup",
+                                    "url": "app.codemaintenance.approvalgroup.approvalgroupquery",
                                     "accessType": this.userData.menuAccessMap["ACfrmGApprGroups330"] ? this.userData.menuAccessMap["ACfrmGApprGroups330"].accessType : "N"
                                 },
                                 {
