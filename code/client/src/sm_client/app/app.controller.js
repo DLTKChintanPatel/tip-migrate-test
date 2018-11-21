@@ -1,4 +1,4 @@
-// LINT_TAG 3FA30FC6CB7EC8AB451BB450140B16A38033F3367F521756AB104FC44E537E47
+// LINT_TAG 66D2BC464A82412111CDC7CC49A1FAAE7962C8651F6856381BAA4035C2678EDA
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -26,6 +26,7 @@ class AppController extends ComponentController {
         };
         var self = this;
         this.megaMenuItem = {};
+        this.openItemsArray = [];
         this.recursiveSelectionEnabled = false;
         this.treeViewListGridContainer = 'treeViewListGridContainer';
 
@@ -2220,6 +2221,17 @@ class AppController extends ComponentController {
                             "url": "app.riparameters.revisionhistory",
                             "accessType": this.userData.menuAccessMap["RIfrmRiSetup480"] ? this.userData.menuAccessMap["RIfrmRiSetup480"].accessType : "N"
                         }, ]
+                    },
+                    {
+                        "name": lang.CODE_MAINTENANCE,
+                        "li": [
+                            {
+                                "isVisible": this.userCanViewPage('RIfrmRICommCrit70'),
+                                "name": lang.COMMON_CRITERIA,
+                                "url": "app.ricommoncriteria.ricommoncriteriaquery",
+                                "accessType": this.userData.menuAccessMap["RIfrmRICommCrit70"] ? this.userData.menuAccessMap["RIfrmRICommCrit70"].accessType : "N"
+                            }
+                        ]
                     }]
                 }]
             }
