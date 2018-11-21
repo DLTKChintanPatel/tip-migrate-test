@@ -1,3 +1,4 @@
+// LINT_TAG 1481945CDEE2A589185DEE7584978EB0B89043604E4233D8881EFE11A1ADC0E9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,7 +9,7 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.GtInterval;
 import com.tiptech.tipqadatamodel.domain.GtLocation;
 import com.tiptech.tipqadatamodel.dto.GtIntervalRequestDTO;
-import com.tiptech.tipqadatamodel.dto.GtLocationRequestDTO;
+//import com.tiptech.tipqadatamodel.dto.GtLocationRequestDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.util.List;
 import org.hibernate.Criteria;
@@ -24,7 +25,7 @@ import org.springframework.transaction.annotation.Transactional;
  *
  * @author SriHarsha
  */
-@Repository(value = "GtCategoryDAO")
+@Repository(value = "GtIntervalDAO")
 @Transactional
 public class GtIntervalDAO {
     

@@ -1,4 +1,4 @@
-// LINT_TAG BBEB08DA60CD1FDA5CEA80749AE62D29B254402F32C20619299E7215C672F83F
+// LINT_TAG A91BD527E6CAF20D123CE519C6B53F7A71ACD915AA917A0B91C49BC32A3D82E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1422,7 +1422,7 @@ public class CommonCodeMaintController {
         return response;
     }
     @RequestMapping(value = "/cm/getStockRoomLocation", method = RequestMethod.PUT)
-    public GtLocationResponseListDTO getStockRoomLocation(@RequestBody com.tiptech.tipqadatamodel.dto.GtLocationRequestDTO req) {
+    public GtLocationResponseListDTO getStockRoomLocation(@RequestBody GtLocationRequestDTO req) {
          GtLocationResponseListDTO response = null;
         try {
             if (req != null && req.validate()) {

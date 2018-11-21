@@ -1,4 +1,4 @@
-// LINT_TAG AC3C135928D1AAC98536136D99F9693DAB572E8BFB97E7CE7CAB01735EF0D087
+// LINT_TAG 8F1F4C4C75C26EA718190938B27DF90B9FDDADB0DD7C5598BCB00FC680202329
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -13,6 +13,8 @@ import com.tiptech.tipqadatamodel.dto.AmSpecificCriteriaHistRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AmToCaRelReportDTO;
 import com.tiptech.tipqadatamodel.dto.AmTypeFindFormRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AmTypeFindFormResponseDTO;
+import com.tiptech.tipqadatamodel.dto.AmTypeToCaTypeListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.AmTypeToCaTypeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AmTypeToCommCritAuditListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AmTypeToCommCritAuditListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AmTypeToCommCritListRequestDTO;
@@ -76,6 +78,7 @@ import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.MemoResponseDTO;
 import com.tiptech.tipqaservices.dto.ProcessCodeListDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
+import com.tiptech.tipqadatamodel.dto.UpdateAmTypeToCaTypeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.UpdateAmTypeToCommCritRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ViewableAuditTypeListRequestDTO;
 import com.tiptech.tipqaservices.dto.ReassignAuditRequestDTO;
@@ -1146,6 +1149,40 @@ public class AuditController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new AmTypeToCommCritListResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            return response;
+        }   
+        return response;
+    }
+    
+    @RequestMapping(value = "/audit/updateAmTypeToCaType", method = RequestMethod.PUT)
+    public @ResponseBody AmTypeToCaTypeListResponseDTO updateAmTypeToCaType(@RequestBody UpdateAmTypeToCaTypeRequestDTO request) {
+        AmTypeToCaTypeListResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = auditService.updateAmTypeToCaType(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new AmTypeToCaTypeListResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            return response;
+        }   
+        return response;
+    }
+    
+    @RequestMapping(value = "/audit/getAmTypeToCaTypeList", method = RequestMethod.PUT)
+    public @ResponseBody AmTypeToCaTypeListResponseDTO getAmTypeToCaTypeList(@RequestBody AmTypeToCaTypeListRequestDTO request) {
+        AmTypeToCaTypeListResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = auditService.getAmTypeToCaTypeList(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new AmTypeToCaTypeListResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
             return response;

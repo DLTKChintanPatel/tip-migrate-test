@@ -1,4 +1,4 @@
-// LINT_TAG 598A81E4ACD54ADB4306D460ABEC7DE5DFE6FEDF0C40F996E913E3C92DCABFE1
+// LINT_TAG 989AFAEEAE8DC5565C3C6D4854EE7A64473E194903C57B97824407EDB12596F6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -20,6 +20,7 @@ import com.tiptech.tipqadatamodel.domain.AmRecordHist;
 import com.tiptech.tipqadatamodel.domain.AmResult;
 import com.tiptech.tipqadatamodel.domain.AmResultHist;
 import com.tiptech.tipqadatamodel.domain.AmType;
+import com.tiptech.tipqadatamodel.domain.AmTypeCaTypeRel;
 import com.tiptech.tipqadatamodel.domain.Correct;
 import com.tiptech.tipqadatamodel.domain.GOperationStatus;
 import com.tiptech.tipqadatamodel.domain.GSkillsToEmp;
@@ -3114,4 +3115,14 @@ public class AuditDAO extends BaseDAO{
             throw e; 
         } 
     }
+    
+    public List<AmTypeCaTypeRel> getAmTypeToCaTypeList(String amType, List<String> businessUnits){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(AmTypeCaTypeRel.class);
+        cr.add(Restrictions.eq("amType", amType));
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+        List<AmTypeCaTypeRel> rel = cr.list();
+        return rel; 
+    }
+    
 }

@@ -1,10 +1,11 @@
-// LINT_TAG 768C2ACF19513516699E05089CC5F6D3B897715319A315E571695FB7498053F8
+// LINT_TAG 221741C290304816B4BA550D586D806D3B4AFD3769A4D6F2E1D9386498A194D0
 package com.tiptech.tipqadatamodel.dto;
 
 import java.math.BigDecimal;
 import java.util.Date;
 
 public class RICriteriaRecordDTO {
+
     private String critCode;
     private String critDesc;
     private String planCode;
@@ -26,7 +27,7 @@ public class RICriteriaRecordDTO {
     private long attachmentGrpTemplate;
     private long attachmentGrpViewable;
     private long riResultPk;
-    
+
     //TODO: Following properties are taken from RI_RESULT table, need to verify if thats correct or not
     private String faiComplete;
     private String currentLevel;
@@ -37,11 +38,12 @@ public class RICriteriaRecordDTO {
     private String originatingBusinessUnit; // from criteria businessUnit
     private BigDecimal childNcsn; // confused as Nc Number
     private BigDecimal rejectQty; // confused: as "C"
-    
+
     //TODO: Data Source unknown for the following properties
     private String loginId; // unknown
     private String componentPartDesc; // unknown
-    
+    private String ncStatus; // from nonconform via chileNcsn
+
     // fields added to list
     private String serialNum;
     private String piece;
@@ -419,5 +421,13 @@ public class RICriteriaRecordDTO {
     public void setRiNumResultPk(Long riNumResultPk) {
         this.riNumResultPk = riNumResultPk;
     }
-    
+
+    public String getNcStatus() {
+        return ncStatus;
+    }
+
+    public void setNcStatus(String ncStatus) {
+        this.ncStatus = ncStatus;
+    }
+
 }
