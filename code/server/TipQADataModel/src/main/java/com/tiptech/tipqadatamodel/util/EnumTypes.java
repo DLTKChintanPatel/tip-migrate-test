@@ -1,4 +1,4 @@
-// LINT_TAG 79C7E227C538CED3078058D3B4E1522A60411D7923A33441FD1C595A5603176C
+// LINT_TAG 6E43C923B2B89A7CAC5F39B8D91302BEC9DFCD0447D289050E74ECBF5B9AFF42
 package com.tiptech.tipqadatamodel.util;
 
 public final class EnumTypes {
@@ -77,6 +77,13 @@ public final class EnumTypes {
         NONCONFORM,
         CORRECTIVE_ACTION,
         BLENED
+    };
+    
+    public static enum CA_PENALTY_TYPES {
+        CA_CREATED,
+        LATE_RESPONSE,
+        LATE_ACTION,
+        LATE_ACTION_IN_TASK
     };
     
     public static enum SUPPLIER_PERFORMANCE_BY_MONTH_TYPE {

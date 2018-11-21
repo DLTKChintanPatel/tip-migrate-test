@@ -1,3 +1,4 @@
+// LINT_TAG C83495B48FC75A5116B4276A78AB1F369C2859B6C0AF621A2A47AA4FB011FA11
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -43,18 +44,40 @@ public class SupplierPerformanceCaDAO {
     
     @Autowired
     DateUtils dateUtils;
-    
-    private StringBuilder getSetupSql() {
+     
+    private StringBuilder getSetupSql(EnumTypes.CA_PENALTY_TYPES penaltyType) {
         StringBuilder response = new StringBuilder(2048);
-
-        String targetDate = "(CASE" +
+        response.append(" AND (C.CA_TYPE = T.TYPE) AND (C.BUSINESS_UNIT = T.BUSINESS_UNIT) AND (T.APPLIES_TO_SR = 'T') ");
+        response.append(" AND (C.CA_STATUS IN ('WA', 'WFL', 'WCL', 'CLS')) ");  //Waiting Approval and up...
+        switch(penaltyType) {
+            case CA_CREATED:           
+                response.append(" AND C.PROCESS_DATE_CCA >= :startDateOfMonth ");
+                response.append(" AND C.PROCESS_DATE_CCA <= :endDateOfMonth ");
+                break;
+            case LATE_RESPONSE:
+                String targetDate = "(CASE" +
                             "  WHEN T.USE_DATE_RESPONSE_RECEIVED = 'T' THEN C.DATE_RESPONSE_RECEIVED" +
                             "  ELSE C.PROCESS_DATE_CCA" +
                             " END)";
-        
-        response.append(" AND (C.CA_TYPE = T.TYPE) AND (C.BUSINESS_UNIT = T.BUSINESS_UNIT) AND (T.APPLIES_TO_SR = 'T') ");
-        response.append(" AND (C.CA_STATUS IN ('WA', 'WFL', 'WCL', 'CLS')) ");  //Waiting Approval and up...
-        response.append(String.format(" AND ((%s >= :startDateOfMonth) AND (%s <= :endDateOfMonth)) ", targetDate, targetDate));
+                response.append(String.format(" AND ((%s >= :startDateOfMonth) AND (%s <= :endDateOfMonth)) ", targetDate, targetDate));
+                break;
+            case LATE_ACTION:
+                response.append(" AND C.CA_FLW_ACTION_DUE >= :startDateOfMonth ");
+                response.append(" AND C.CA_FLW_ACTION_DUE <= :endDateOfMonth ");
+                break;
+            case LATE_ACTION_IN_TASK:
+                response.append("AND C.CASN IN\n ");
+                response.append("  (SELECT TP.CASN\n ");
+                response.append("  FROM CA_TASK_PLAN TP\n ");
+                response.append("  WHERE (TP.DATE_ACTION_DUE >= :startDateOfMonth)\n ");
+                response.append("  AND (TP.DATE_ACTION_DUE <= :endDateOfMonth)\n ");
+                response.append("  AND (TP.BUSINESS_UNIT = C.BUSINESS_UNIT)\n ");
+                response.append("  )");
+                break;
+            default:
+                break;
+        }
+       
         response.append(" AND C.CASN IN ");
         response.append("  (SELECT A.CASN ");
         response.append("   FROM CALINE_CA_CO A, G_CAUSE_CODES G ");
@@ -68,7 +91,7 @@ public class SupplierPerformanceCaDAO {
     
     public List<SpSupplierSearch> getCaSuppliersForRating(SupplierPerformanceRequestDTO request, 
             EnumTypes.SUPPLIER_PERFORMANCE_BY_CALC_TYPE calcType, 
-            Date startDateOfMonth, Date endDateOfMonth, List<String> businessUnitMBUList) {
+            Date startDateOfMonth, Date endDateOfMonth, List<String> businessUnitMBUList, EnumTypes.CA_PENALTY_TYPES penaltyType ) {
         
         StringBuilder sql = new StringBuilder(2048);
         StringBuilder sqlCommon = new StringBuilder(2048);
@@ -77,7 +100,7 @@ public class SupplierPerformanceCaDAO {
         
         Boolean bySupplier = (!StringHelper.isNullorEmpty(request.getSupplier()) && !request.getSupplier().contentEquals("%"));
         String theOtherFields = "";
-        switch (calcType) {
+        switch (calcType) { //NOPMD
             case SUPPLIER:
                 theOtherFields = ", null as partNumber, null as commodity";
                 break;
@@ -103,7 +126,7 @@ public class SupplierPerformanceCaDAO {
         sqlCommon.append(" AND (V.V_STATUS <> 'D') ");     //Only (A)pproved and (U)napproved suppliers; no (D)isapproved
         sqlCommon.append(" AND (C.BUSINESS_UNIT = :BU) ");
 
-        switch (calcType) {
+        switch (calcType) {//NOPMD
             //vendor is by default, no need to used here...
             case PART_NUMBER:
                 if (!StringHelper.isNullorEmpty(request.getPartNumber())) {
@@ -129,7 +152,7 @@ public class SupplierPerformanceCaDAO {
                 break;
         }
 
-        sqlCommon.append(getSetupSql());
+        sqlCommon.append(getSetupSql(penaltyType));
         sqlCommon.append(" AND V.PARENT_V_NUMBER is not NULL "); 
         sql.append(sqlCommon); 
         
@@ -172,7 +195,7 @@ public class SupplierPerformanceCaDAO {
             query.setParameter("LETTER_GROUP", request.getPrintGroup());
         }
 
-        switch (calcType) {
+        switch (calcType) {//NOPMD
             case PART_NUMBER:
                 if (!StringHelper.isNullorEmpty(request.getPartNumber())) {
                     query.setParameter("PART_NUMBER", request.getPartNumber());
@@ -205,7 +228,7 @@ public class SupplierPerformanceCaDAO {
     }
 
     public List<SupplierCaTransaction> getSupplierCaRecords(SpSupplierSearch spSupplierSearch, SrSetup srSetup,
-            Date startDateOfMonth, Date endDateOfMonth, List<String> childBusinessUnitList, List<String> businessUnitMBUList) {    
+            Date startDateOfMonth, Date endDateOfMonth, List<String> childBusinessUnitList, List<String> businessUnitMBUList, EnumTypes.CA_PENALTY_TYPES penaltyType) {    
         
         StringBuilder sql = new StringBuilder(2048);
         
@@ -230,7 +253,7 @@ public class SupplierPerformanceCaDAO {
         sql.append("        WHERE (V_NUMBER = :SUPPLIER OR PARENT_V_NUMBER = :SUPPLIER) ");
         sql.append("          AND (G_VENDOR.BUSINESS_UNIT IN (:BU_MBU_LIST)))) ");
         
-        sql.append(getSetupSql());
+        sql.append(getSetupSql(penaltyType));
         
         //To support Multiple Master BU, we MUST limit results to either the current
         //  LBU when ran from there, or if in the MBU we must find records in itself 
