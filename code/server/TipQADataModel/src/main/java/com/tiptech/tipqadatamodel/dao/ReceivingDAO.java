@@ -1,4 +1,4 @@
-// LINT_TAG 30DAB5D08870FAAC6DA81E2CEB7DD350BA98FEDDD1ECCB37515F2578FE09349F
+// LINT_TAG 272F1DD5915CA5D481A76EB0A293F0B52BF449215FF5626E301F401CE216A05F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -15,6 +15,7 @@ import com.tiptech.tipqadatamodel.domain.RiRecordAudit;
 import com.tiptech.tipqadatamodel.domain.RiResult;
 import com.tiptech.tipqadatamodel.domain.RiResultAudit;
 import com.tiptech.tipqadatamodel.domain.RiSampLevel;
+import com.tiptech.tipqadatamodel.domain.RiSetup;
 import com.tiptech.tipqadatamodel.domain.RiSrcResult;
 import com.tiptech.tipqadatamodel.domain.RiSrcResultAudit;
 import com.tiptech.tipqadatamodel.domain.RiTransact;
@@ -31,6 +32,8 @@ import com.tiptech.tipqadatamodel.dto.RIMasterRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ReceiverQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ReceivingInspectionRecordDTO;
 import com.tiptech.tipqadatamodel.dto.RiAuxIdentInfoDTO;
+import com.tiptech.tipqadatamodel.dto.RiSetupHistDTO;
+import com.tiptech.tipqadatamodel.dto.RiSetupResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SelectDTO;
 import com.tiptech.tipqadatamodel.enums.RecordStatus;
 import com.tiptech.tipqadatamodel.util.StringHelper;
@@ -48,6 +51,7 @@ import java.util.stream.Collectors;
 import javax.persistence.NoResultException;
 import javax.persistence.criteria.CriteriaBuilder;
 import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Predicate;
 import javax.persistence.criteria.Root;
 import org.apache.commons.beanutils.BeanUtils;
 import org.apache.commons.lang.StringUtils;
@@ -73,7 +77,7 @@ public class ReceivingDAO extends BaseDAO {
 
     @Autowired
     private SessionFactory sessionFactory;
-    
+
     public List<String> getClauseCodes(List<String> businessUnits, String poNumber, long poLine, Long releaseNum) {
 
         StringBuilder sql = new StringBuilder(2048);
@@ -82,7 +86,7 @@ public class ReceivingDAO extends BaseDAO {
         sql.append("WHERE BUSINESS_UNIT IN (:businessUnits) ");
         sql.append(" AND PO_NUMBER = :poNumber ");
         sql.append(" AND PO_LINE = :poLine ");
-        if (releaseNum != null) {
+        if(releaseNum != null) {
             sql.append(" AND RELEASE_NUM = :releaseNum ");
         }
         sql.append("ORDER BY CLAUSE_CODE ");
@@ -92,12 +96,12 @@ public class ReceivingDAO extends BaseDAO {
         query.setParameterList("businessUnits", businessUnits);
         query.setParameter("poNumber", poNumber);
         query.setParameter("poLine", poLine);
-        if (releaseNum != null) {
+        if(releaseNum != null) {
             query.setParameter("releaseNum", releaseNum);
         }
-        
+
         List<String> qryResponse = query.list();
-        
+
         return qryResponse;
     }
 
@@ -428,10 +432,10 @@ public class ReceivingDAO extends BaseDAO {
         rev++;
         riResult.setRevision(rev);
         session.saveOrUpdate(riResult);
-        
+
         RiResultAudit audit = new RiResultAudit();
         BeanUtils.copyProperties(audit, riResult);
-        
+
         session.save(audit);
     }
 
@@ -887,12 +891,14 @@ public class ReceivingDAO extends BaseDAO {
         sql.append("  RI_NUM_RESULT.ATTRIBUTE, \n");
         sql.append("  RI_NUM_RESULT.ACTION_CODE, \n");
         sql.append("  RI_NUM_RESULT.FINDING_CODE, \n");
-        sql.append("  RI_NUM_RESULT.RI_NUM_RESULT_PK \n");        // 55
+        sql.append("  RI_NUM_RESULT.RI_NUM_RESULT_PK, \n");        // 55
+        sql.append("  NONCONFORM.NC_STATUS \n");
         sql.append("FROM RI_RESULT \n");
         sql.append("INNER JOIN RI_NUM_RESULT ON RI_NUM_RESULT.RISN = RI_RESULT.RISN AND RI_NUM_RESULT.BUSINESS_UNIT = RI_RESULT.BUSINESS_UNIT AND RI_NUM_RESULT.CRIT_CODE = RI_RESULT.CRIT_CODE \n");
         sql.append("LEFT JOIN RI_CRITERIA ON RI_CRITERIA.CRIT_SN = RI_RESULT.CRIT_SN AND RI_CRITERIA.CRIT_REV = RI_RESULT.CRIT_REV AND RI_CRITERIA.BUSINESS_UNIT = RI_RESULT.ORIGINATING_BUSINESS_UNIT \n");
         sql.append("LEFT JOIN G_ITEM_MASTER ON G_ITEM_MASTER.PART_NUMBER = RI_CRITERIA.COMPONENT_PART_NUMBER AND G_ITEM_MASTER.BUSINESS_UNIT IN ( :buList ) \n");
         sql.append("LEFT JOIN RI_COMM_CRIT_HIST ON RI_COMM_CRIT_HIST.CRIT_CODE = RI_RESULT.CRIT_CODE AND RI_COMM_CRIT_HIST.CRIT_REV = RI_RESULT.CRIT_REV AND RI_COMM_CRIT_HIST.BUSINESS_UNIT = RI_RESULT.ORIGINATING_BUSINESS_UNIT \n");
+        sql.append("LEFT JOIN NONCONFORM ON NONCONFORM.NCSN = RI_RESULT.CHILD_NCSN AND NONCONFORM.BUSINESS_UNIT = RI_RESULT.BUSINESS_UNIT");
         sql.append("WHERE RI_RESULT.BUSINESS_UNIT = :busUnit \n");
         sql.append("AND RI_RESULT.RISN = :risn \n");
         sql.append("ORDER BY CRIT_CODE_ORDER ASC ");
@@ -957,6 +963,7 @@ public class ReceivingDAO extends BaseDAO {
             dto.setActionCode((String)item[53]);
             dto.setFindingCode((String)item[54]);
             dto.setRiNumResultPk(((BigDecimal)item[55]).longValue());
+            dto.setNcStatus((String)item[56]);
             if(item[22] != null) {
                 // RI_CRITERIA
                 dto.setAttachmentGrp(((BigDecimal)item[22]).longValue());
@@ -1595,6 +1602,87 @@ public class ReceivingDAO extends BaseDAO {
         List<RiTransact> response = session.createQuery(criteria).getResultList();
 
         return response;
+    }
+    
+    public List<RiTransact> getRiTransactForList(String partNum, List<String> buList, String receiverNum, List<String> serialNums) {
+        Session session = sessionFactory.getCurrentSession();
+
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<RiTransact> criteria = builder.createQuery(RiTransact.class);
+        Root<RiTransact> root = criteria.from(RiTransact.class);
+        
+        final List<Predicate> predicates = new ArrayList<>(4);
+        predicates.add(builder.in(root.get("businessUnit")).value(buList));
+        predicates.add(builder.equal(root.get("partNumber"), partNum));
+        predicates.add(builder.in(root.get("beginningSn")).value(serialNums));
+        if (StringUtils.isNotEmpty(receiverNum)) {
+            predicates.add(builder.notEqual(root.get("receiverNum"), receiverNum));
+        }
+        // Build Predicate List Ends 
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        
+        criteria.select(root).orderBy(
+                builder.asc(root.get("beginningSn"))
+        );
+        List<RiTransact> response = session.createQuery(criteria).getResultList();
+
+        return response;
+    }
+
+    public RiSetupResponseDTO getRiSetup(String businessUnit) {
+
+        RiSetupResponseDTO response = new RiSetupResponseDTO();
+
+        Session session = sessionFactory.getCurrentSession();
+
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<RiSetup> criteria = builder.createQuery(RiSetup.class);
+        Root<RiSetup> root = criteria.from(RiSetup.class);
+        criteria.select(root).where(
+                builder.equal(root.get("businessUnit"), businessUnit)
+        );
+        criteria.select(root).orderBy(
+                builder.desc(root.get("risetupSn"))
+        );
+        List<RiSetup> setupList = session.createQuery(criteria).getResultList();
+
+        if(!setupList.isEmpty()) {
+            response.setRiSetup(setupList.get(0));
+
+            List<RiSetupHistDTO> histList = new ArrayList<>();
+
+            for(RiSetup riSetup : setupList) {
+                RiSetupHistDTO dto = new RiSetupHistDTO();
+                dto.setRisetupSn(riSetup.getRisetupSn());
+                dto.setRevisedBy(riSetup.getRevisedBy());
+                dto.setRevisionDate(riSetup.getRevisionDate());
+                histList.add(dto);
+            }
+
+            response.setHistoryList(histList);
+        }
+
+        return response;
+    }
+    
+    public RiSetup getRiSetupVersion(String businessUnit, long risetupSn) {
+
+        Session session = sessionFactory.getCurrentSession();
+
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<RiSetup> criteria = builder.createQuery(RiSetup.class);
+        Root<RiSetup> root = criteria.from(RiSetup.class);
+        criteria.select(root).where(
+                builder.equal(root.get("businessUnit"), businessUnit),
+                builder.equal(root.get("risetupSn"), risetupSn)
+        );
+        List<RiSetup> setupList = session.createQuery(criteria).getResultList();
+
+        if(!setupList.isEmpty()) {
+            return setupList.get(0);
+        }
+
+        return null;
     }
 
 }
