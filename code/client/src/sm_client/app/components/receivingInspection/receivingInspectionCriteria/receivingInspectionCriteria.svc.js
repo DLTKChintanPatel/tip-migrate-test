@@ -1,4 +1,4 @@
-// LINT_TAG 732B4B11AAED4124978BF0809103CBD9C3F0A4211E470C044D6058EADBA66798
+// LINT_TAG 862858D7DD130FAE616CBA99C294447209CBA29D60E175402004FCA740553AAE
 'use strict';
 
 class ReceivingInspectionCriteriaService {
@@ -30,7 +30,7 @@ class ReceivingInspectionCriteriaService {
             },
             {
                 alignment: 'center',
-                dataField: 'unKnown',
+                dataField: 'currentLevel',
                 caption: lang.CURRENT_LEVEL
             },
             {
@@ -50,17 +50,17 @@ class ReceivingInspectionCriteriaService {
             },
             {
                 alignment: 'center',
-                dataField: 'unKnown',
+                dataField: 'rejectQty',
                 caption: lang.C
             },
             {
                 alignment: 'center',
-                dataField: 'unKnown',
+                dataField: 'passQty',
                 caption: lang.PASS_QUANTITY
             },
             {
                 alignment: 'center',
-                dataField: 'unKnown',
+                dataField: 'failQty',
                 caption: lang.FAIL_QUANTITY
             },
             {
@@ -70,7 +70,7 @@ class ReceivingInspectionCriteriaService {
             },
             {
                 alignment: 'center',
-                dataField: 'unKnown',
+                dataField: 'defectCode',
                 caption: lang.DEFECT_CODE
             },
             {
@@ -85,13 +85,13 @@ class ReceivingInspectionCriteriaService {
             },
             {
                 alignment: 'center',
-                dataField: 'unKnown',
+                dataField: 'childNcsn',
                 caption: lang.NC_NUMBER
             },
             {
                 alignment: 'center',
-                dataField: 'unKnown',
-                caption: lang.STATUS
+                dataField: 'ncStatus',
+                caption: lang.NC_STATUS
             },
             {
                 alignment: 'center',
@@ -110,7 +110,7 @@ class ReceivingInspectionCriteriaService {
             },
             {
                 alignment: 'center',
-                dataField: 'unKnown',
+                dataField: 'componentPartDesc',
                 caption: lang.COMPONENT_PART_NUMBER_DESCRIPTION
             },
             {
@@ -135,7 +135,7 @@ class ReceivingInspectionCriteriaService {
             },
             {
                 alignment: 'center',
-                dataField: 'unKnown',
+                dataField: 'critType',
                 caption: lang.CRITERIA_TYPE
             },
             {

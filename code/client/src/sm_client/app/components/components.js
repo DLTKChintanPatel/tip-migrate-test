@@ -1,4 +1,4 @@
-// LINT_TAG BD86D184D0C216EB04B28A4F4DDD6F218475200817E65A38D74F4B4BDA0C2425
+// LINT_TAG 86597EC4D535421719DD9EC06E3A485853BC87CE645D7BA2FD29999D05FF5CB8
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 import './nonconformance/nonconformance';
@@ -67,6 +67,7 @@ import './auditAdministration/commodityToCommonCrit/amCommodityToCommonRelation'
 import './auditAdministration/processToCommonCrit/amProcessToCommonRelation';
 import './auditAdministration/partGroupToCommonCrit/amPartGroupToCommonRelation';
 import './riAdministration/moduleSetup/riParameters/riParameters.js';
+import './riAdministration/riCommonCriteria/riCommonCriteria';
 import './auditAdministration/amCommonCriteria/amCommonCriteria';
 import './auditAdministration/amSpecificCriteria/amSpecificCriteria';
 //import './codeMaintenance/assetStatus/assetStatus';
@@ -149,7 +150,8 @@ export default angular.module( 'app.components', [
     //'app.assetstatus',
     'app.amcommoncriteria',
     'app.amspecificcriteria',
-    'app.riparameters'
+    'app.riparameters',
+    'app.ricommoncriteria'
 
 ] )
     .controller( 'ComponentController', ComponentController );
