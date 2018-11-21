@@ -1,4 +1,4 @@
-// LINT_TAG 67606A81B8ACE616FD5E669448418B73D8682FD2CF0123990319D08134B2B6A0
+// LINT_TAG 5F3FE18496C567C070E908C09EFB5464A6643EB7ED5AC2FD0766A59397F8BAD8
 'use strict';
 import $log from 'hlog';
 import { openAlternatePartFindForm } from '../../common/alternatePartFindForm/alternatePartFindForm.controller';
@@ -2080,7 +2080,7 @@ class NcIdentificationController extends NonconformanceController {
             "dataSourceName": "ncRecord",
             "bindValue": "ncPn",
             "ngClickEventName": "insertPartNumber",
-            // ngBlurEventName: "lookUpPO",
+            "ngBlurEventName": "findPartNumberDetails",
             "ngChangeEventName": "dataModified",
             "isLockIconVisible": true,
             "isRequiredIconVisible": false,
@@ -4593,6 +4593,33 @@ class NcIdentificationController extends NonconformanceController {
     displayErrorMessage(message) {
         this.warningMessage = message;
         angular.element('#warningMessNcIdent').modal('show');
+    }
+
+    findPartNumberDetails () {
+        angular.element( '#fpnumResult' ).trigger( 'click' );
+        this.partNumberQueryData = [];
+        let params = {
+            "partNumber":         this.ncRecord.ncPn ? ( this.ncRecord.ncPn ).toUpperCase() : this.ncRecord.ncPn,
+            "businessUnit":       this.userData.businessUnit
+        };
+        this.dataService.getPartNumberList( params ).then( data =>{
+            if ( data.data.message ) {
+                this.warningMessage = data.data.message;
+                angular.element( '#warningMessNcIdent' ).modal( 'show' );
+            } else {
+                this.partNumberQueryData = data.data.gItemMasterList[0];
+                this.ncRecord.ncPnDesc = this.partNumberQueryData.partDesc;
+                this.ncRecord.ncPnRev = this.partNumberQueryData.partRevision;
+                this.ncRecord.ncModelNumber = this.partNumberQueryData.modelNumber;
+                this.ncRecord.ncPartCriticality =  this.partNumberQueryData.partCriticalityCode;
+                this.ncRecord.partFamily =  this.partNumberQueryData.partFamily;
+                this.ncRecord.unitOfMeasure =  this.partNumberQueryData.unitOfMeasure;
+                this.ncRecord.productGroup =  this.partNumberQueryData.partGroup;
+                this.ncRecord.productSubgroup =  this.partNumberQueryData.productSubgroup;
+                this.ncRecord.ncEndItemSn =  this.partNumberQueryData.endingSerialNumber;
+
+            }
+        } );
     }
 }
 
