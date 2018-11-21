@@ -1,3 +1,4 @@
+// LINT_TAG 76A45814ACD5ADBBA1D58A7B0B3EC8359E79A13087B27A6F2221ECB563B2C1D7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,10 +7,8 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.CaTypeDefectLocationRel;
-import com.tiptech.tipqadatamodel.domain.CaTypeProcessCdRel;
 import com.tiptech.tipqadatamodel.domain.GDefectLocation;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import java.util.ArrayList;
 import java.util.List;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
@@ -44,6 +43,9 @@ public class DefectLocationDAO {
         }
         else if("IP".equals(moduleType)){
             cr.add(Restrictions.eq("appliesToIp", "T"));
+        }
+        else if("RI".equals(moduleType)){
+            cr.add(Restrictions.eq("appliesToRi", "T"));
         }
 
         cr.add(Restrictions.in("businessUnit", businessUnits));
