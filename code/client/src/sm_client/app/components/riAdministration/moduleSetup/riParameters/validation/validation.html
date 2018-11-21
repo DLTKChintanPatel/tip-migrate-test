@@ -1,3 +1,84 @@
 <div class=" white-bk" style="padding:20px">
-    
+    <div class="row">
+        <div class="col-md-12">
+            <fieldset class="scheduler-border">
+                <legend class="scheduler-border"> {{vm.vari[0].TRACE_CODE_MANAGEMENT}} </legend>
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="row" style="">
+                            <div class="col-md-12">
+                                <div><label>{{vm.vari[0].O_TO_TURN_VALIDATIONS_OFF}}</label></div>
+                                <div><label>{{vm.vari[0].L_TO_TURN_LOOKUPS_ON}}</label></div>
+                                <div><label>{{vm.vari[0].V_TO_TURN_V_ALIDATIONS_ON}}</label></div>
+                                <div><label>{{vm.vari[0].N_TO_TURN_VALIDATIONS_ON_TO_ALLOW_NULL_VALUES}}</label></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="row" style="">
+                            <div class="col-md-12">
+                                <label>{{vm.vari[0].PART_NUMBER}}</label>
+                                <select ng-model="vm.domain.currentSelectedRevision.unknown" class="form-control"
+                                    ng-disabled="vm.isFieldReadOnly() || vm.domain.currentSelectedRevision.allowDefectCode == 'F'"
+                                    ng-options="type for type in vm.validateOptions"></select>
+                            </div>
+                        </div>
+                        <div class="row" style="">
+                            <div class="col-md-12">
+                                <label>{{vm.vari[0].PART_GROUP}}</label>
+                                <select ng-model="vm.domain.currentSelectedRevision.partGroupValidate" class="form-control"
+                                    ng-disabled="vm.isFieldReadOnly() || vm.domain.currentSelectedRevision.allowDefectCode == 'F'"
+                                    ng-options="type for type in vm.validateOptions"></select>
+                            </div>
+                        </div>
+                        <div class="row" style="">
+                            <div class="col-md-12">
+                                <label>{{vm.vari[0].OPERATION_CODE}}</label>
+                                <select ng-model="vm.domain.currentSelectedRevision.unknown" class="form-control"
+                                    ng-disabled="vm.isFieldReadOnly() || vm.domain.currentSelectedRevision.allowDefectCode == 'F'"
+                                    ng-options="type for type in vm.validateOptions"></select>
+                            </div>
+                        </div>
+                        <div class="row" style="">
+                            <div class="col-md-12">
+                                <label>{{vm.vari[0].PROCESS_CODE}}</label>
+                                <select ng-model="vm.domain.currentSelectedRevision.unknown" class="form-control"
+                                    ng-disabled="vm.isFieldReadOnly() || vm.domain.currentSelectedRevision.allowDefectCode == 'F'"
+                                    ng-options="type for type in vm.validateOptions"></select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </fieldset>
+        </div>
+        <div class="col-md-12">
+            <fieldset class="scheduler-border">
+                <legend class="scheduler-border"> {{vm.vari[0].GENERAL}} </legend>
+                <div class="row" style="">
+                    <div class="col-md-12">
+                        <div>
+                            <label><input type="checkbox" ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()"
+                                    ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.currentSelectedRevision.unknown" />
+                                {{vm.vari[0].TURN_OFF_USE_OF_PART_REVISION_INSPECTIONS_FIRST_RECEIPTARTICL_SKIP_LOT_AND_SPECIFIC_CRITERIA}}</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="row" style="">
+                    <div class="col-md-12">
+                        <label>{{vm.vari[0].SUBSTITUTE_VALUE_TO_BE_USED_WHEN_PART_NUMBER_OPERATION_CODE_OR_PROCESS_CODE_IS_NULL}}</label>
+                        <input type="text" ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()" class="form-control"
+                            max-length="3" ng-model="vm.domain.currentSelectedRevision.unknown" ng-change="vm.valueChanged()" />
+                    </div>
+                </div>
+
+                <div class="row" style="">
+                    <div class="col-md-12">
+                        <label>{{vm.vari[0].VALIDATE_NUMBER_OF_TOOLS_ENTERED}}</label>
+                        <select ng-model="vm.domain.currentSelectedRevision.unknown" class="form-control" ng-disabled="vm.isFieldReadOnly() || vm.domain.currentSelectedRevision.allowDefectCode == 'F'"
+                            ng-options="type for type in vm.validateOptions"></select>
+                    </div>
+                </div>
+            </fieldset>
+        </div>
+    </div>
 </div>

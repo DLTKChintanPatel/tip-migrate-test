@@ -4432,6 +4432,16 @@ class DataService {
     }
 
     // RI Group
+    getRiSetup(params) {
+        return this.doPut("ri/getRiSetup", params);
+    }
+    getRiSetupVersion(params) {
+        return this.doPut("ri/getRiSetupVersion", params);
+    }
+    saveRiSetup(params) {
+        return this.doPut("ri/saveRiSetup", params);
+    }
+
     queryRIList(params) {
         return this.doPut("ri/queryRIList", params);
     }
@@ -4705,6 +4715,14 @@ class DataService {
 
     getAuditTypeHistory(params) {
         return this.doPut('audit/getAuditTypeHistory', params);
+    }
+
+    getAmTypeToCaTypeList(params) {
+        return this.doPut('audit/getAmTypeToCaTypeList', params);
+    }
+
+    getRiSetup(params) {
+        return this.doPut('ri/getRiSetup',params);
     }
 
     static factory ( $q, $http, restService ) {

@@ -1,4 +1,4 @@
-// LINT_TAG 14C5B0FEADD146857E7611D006D792D4C7F4448503070E7918D126E1A6A056B2
+// LINT_TAG F635CF25EDDD407623F21B05657C7659ECF1EF8AEB03A9E17C11251795B740F9
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -19,6 +19,7 @@ import poNumberFindForm from '../../../../common/poNumberFindForm/poNumberFindFo
 import SupplierFindForm from '../../../../common/supplierFindForm/supplierFindForm';
 import CustomerFindForm from '../../../../common/customerFindForm/customerFindForm';
 import WorkCenterFindForm from '../../../../common/workCenterFindForm/workCenterFindForm';
+import ReassigneeFindForm from '../../../../common/reassigneeFindForm/reassigneeFindForm';
 
 let careportspareto = angular.module( 'careportspareto', [
     'ui.router',
@@ -26,7 +27,7 @@ let careportspareto = angular.module( 'careportspareto', [
     LocationFindForm.name, partNumberFindForm.name, ProgramFindForm.name,
     FactoryFindForm.name, ProjectFindForm.name, ContractFindForm.name,
     CommodityFindForm.name, DepartmentFindForm.name, SupplierFindForm.name,
-    CustomerFindForm.name, WorkCenterFindForm.name
+    CustomerFindForm.name, WorkCenterFindForm.name, ReassigneeFindForm.name
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
         $urlRouterProvider.otherwise( '/' );

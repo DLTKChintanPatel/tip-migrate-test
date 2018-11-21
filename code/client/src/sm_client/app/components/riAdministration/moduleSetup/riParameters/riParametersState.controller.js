@@ -1,4 +1,4 @@
-// LINT_TAG E0AC87A2B67CE32A5F1DF0F679B351126E4A9CABB70A4CDE23997AAD44A2505
+// LINT_TAG E427DCF0D80B28BAAA25C22FA02F4249317596453830AE904EC11A3AF587673D
 'use strict';
 import RiParametersController from './riParameters.controller';
 class RiParametersStateController extends RiParametersController {
@@ -16,18 +16,18 @@ class RiParametersStateController extends RiParametersController {
     prevRecord() {
         if (this.checkNavigationValidity()) return;
 
-        if (this.domain.currentRevisionHistoryGridResults && this.domain.currentRevisionHistoryGridResults.length > 1 && this.domain.currentSelectedRevision > 0) {
-            this.domain.currentSelectedRevision--;
-            this.setRecord(this.domain.currentRevisionHistoryGridResults[this.domain.currentSelectedRevision]);
+        if (this.domain.currentRevisionHistoryGridResults && this.domain.currentRevisionHistoryGridResults.length > 1 && this.domain.currentRevisionHistoryIndex > 0) {
+            this.domain.currentRevisionHistoryIndex--;
+            this.setRecord(this.domain.currentRevisionHistoryGridResults[this.domain.currentRevisionHistoryIndex]);
         }
     }
 
     nextRecord() {
         if (this.checkNavigationValidity()) return;
 
-        if (this.domain.currentRevisionHistoryGridResults && this.domain.currentRevisionHistoryGridResults.length > 1 && this.domain.currentSelectedRevision < this.domain.currentRevisionHistoryGridResults.length - 1) {
-            this.domain.currentSelectedRevision++;
-            this.setRecord(this.domain.currentRevisionHistoryGridResults[this.domain.currentSelectedRevision]);
+        if (this.domain.currentRevisionHistoryGridResults && this.domain.currentRevisionHistoryGridResults.length > 1 && this.domain.currentRevisionHistoryIndex < this.domain.currentRevisionHistoryGridResults.length - 1) {
+            this.domain.currentRevisionHistoryIndex++;
+            this.setRecord(this.domain.currentRevisionHistoryGridResults[this.domain.currentRevisionHistoryIndex]);
         }
     }
 
@@ -35,8 +35,8 @@ class RiParametersStateController extends RiParametersController {
         if (this.checkNavigationValidity()) return;
 
         if (this.domain.currentRevisionHistoryGridResults && this.domain.currentRevisionHistoryGridResults.length > 1) {
-            this.domain.currentSelectedRevision = 0;
-            this.setRecord(this.domain.currentRevisionHistoryGridResults[this.domain.currentSelectedRevision]);
+            this.domain.currentRevisionHistoryIndex = 0;
+            this.setRecord(this.domain.currentRevisionHistoryGridResults[this.domain.currentRevisionHistoryIndex]);
         }
     }
 
@@ -44,8 +44,8 @@ class RiParametersStateController extends RiParametersController {
         if (this.checkNavigationValidity()) return;
 
         if (this.domain.currentRevisionHistoryGridResults && this.domain.currentRevisionHistoryGridResults.length > 1) {
-            this.domain.currentSelectedRevision = this.domain.currentRevisionHistoryGridResults.length - 1;
-            this.setRecord(this.domain.currentRevisionHistoryGridResults[this.domain.currentSelectedRevision]);
+            this.domain.currentRevisionHistoryIndex = this.domain.currentRevisionHistoryGridResults.length - 1;
+            this.setRecord(this.domain.currentRevisionHistoryGridResults[this.domain.currentRevisionHistoryIndex]);
         }
     }
 
@@ -55,23 +55,23 @@ class RiParametersStateController extends RiParametersController {
     }
 
     allowFirst(){
-        return this.domain.currentSelectedRevision != 0 && this.domain.currentRevisionHistoryGridResults.length;
+        return this.domain.currentRevisionHistoryIndex != 0 && this.domain.currentRevisionHistoryGridResults.length;
     }
     
     allowPrev(){
-        return this.domain.currentSelectedRevision != 0 && this.domain.currentRevisionHistoryGridResults.length;
+        return this.domain.currentRevisionHistoryIndex != 0 && this.domain.currentRevisionHistoryGridResults.length;
     }
     
     allowNext(){
-        return this.domain.currentSelectedRevision != this.domain.currentRevisionHistoryGridResults.length-1 && this.domain.currentRevisionHistoryGridResults.length;
+        return this.domain.currentRevisionHistoryIndex != this.domain.currentRevisionHistoryGridResults.length-1 && this.domain.currentRevisionHistoryGridResults.length;
     }
 
     allowLast() {
-        return this.domain.currentSelectedRevision != this.domain.currentRevisionHistoryGridResults.length-1 && this.domain.currentRevisionHistoryGridResults.length;
+        return this.domain.currentRevisionHistoryIndex != this.domain.currentRevisionHistoryGridResults.length-1 && this.domain.currentRevisionHistoryGridResults.length;
     }
 
     canCreate() {
-        return !this.domain.isScreenReadOnly;
+        return !this.domain.isScreenReadOnly && !this.domain.recordIsEdited;
     }
 
     canSave() {
@@ -84,15 +84,44 @@ class RiParametersStateController extends RiParametersController {
 
     cancelChanges() {
         this.domain.cancelChanges();
-        // TODO: this.segmentScope.$broadcast('CANCEL_RI_PARAMETERS_CHANGES');
+        this.domain.revisionHistoryData.splice(0, 1);
+        this.domain.currentRevisionHistoryIndex = 0;
+        this.domain.currentSelectedRevision = this.domain.currentRevisionHistoryGridResults[this.domain.currentRevisionHistoryIndex];
+        this.segmentScope.$broadcast('CANCEL_RI_PARAMETERS_CHANGES');
     }
 
     createRevision() {
-        // TODO:
+        let newList = [];
+        let  newRevision;
+        if (this.domain.revisionHistoryData.length){
+            newRevision = angular.copy(this.domain.currentSelectedRevision);
+            newRevision.risetupSn = newRevision.risetupSn + 1;
+            newRevision.revisedBy = this.userData.loginId;
+        } else {
+            newRevision = this.getDefaultValue();
+            newRevision.risetupSn = 1;
+            newRevision.revisedBy = this.userData.loginId;
+        }
+        newList.push(newRevision);
+        this.domain.revisionHistoryData = newList.concat(this.domain.revisionHistoryData);
+        this.domain.currentRevisionHistoryIndex = 0;
+        this.domain.currentSelectedRevision = newRevision;
+        this.domain.recordIsEdited = true;
+        this.$state.go('app.riparameters.activation');
     }
 
     saveChanges() {
-        // TODO:
+        let params = {
+            riSetup: this.domain.currentSelectedRevision,
+            commentsText: this.domain.currentSelectedRevision.commentsText,
+            pageHeaderText: this.domain.currentSelectedRevision.pageHeaderText,
+            pageFooterText: this.domain.currentSelectedRevision.pageFooterText,
+        };
+        console.log(params);
+        this.riParametersService.createRevision(params).then(data =>{
+           this.domain.cancelChanges();
+           this.segmentScope.$broadcast('SAVE_RI_PARAMETERS_CHANGES');
+        });
     }
 
     warningClickOk() {

@@ -1,4 +1,4 @@
-// LINT_TAG 5F138518441E7B011C7D57877E65A72B18CA4C1C05ADEA33403731B96F60A314
+// LINT_TAG F22B0D07E96325F69E09587E4A4B141D3B49818B65E881D5EACB2543F33E3AE2
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -139,7 +139,45 @@ class AmTypeController extends ComponentController {
     }
 
     toggleHistory() {
-        this.Scope.$broadcast('AM_SHOW_HISTORY_CHANGED');
+        this.domain.showHistory = !this.domain.showHistory;
+        this.loadAuditTypeListGridData().then(() => {
+            this.Scope.$broadcast('AM_SHOW_HISTORY_CHANGED');
+        });
+    }
+
+    loadAuditTypeListGridData() {
+        let dataPromise;
+        if (!this.domain.showHistory) {
+            let params = {
+                businessUnit: this.userData.businessUnit
+            }
+            dataPromise = this.amTypeService.getAmTypeCurrentList(params);
+        } else {
+            const params = {
+                auditTypeCode: this.domain.currentSelectedRecord.auditTypeCode,
+                businessUnit: this.userData.businessUnit
+            };
+            dataPromise = this.amTypeService.getAuditTypeHistory(params);
+        }
+
+        return dataPromise.then(data => {
+            if(data.message) {
+                let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                if(data.amTypes) {
+                    this.domain.amTypeGridData = data.amTypes;
+                    if (data.amTypes.length) {
+                        this.domain.currentSelectedRecord = this.domain.amTypeGridData[0];
+                        this.domain.currentRecordIndex = 0;
+                    }
+                } else {
+                    this.domain.amTypeGridData = [];
+                }
+                this.domain.amTypeGridOriginalData = angular.copy(this.domain.amTypeGridData);
+                this.domain.firstLoad = true;
+            }
+        });
     }
 }
 

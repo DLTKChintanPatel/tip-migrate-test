@@ -440,6 +440,10 @@ class Enums {
         this.AM_TYPE_HISTORY_GRID_CONTAINER = "amTypeHistoryGridContainer";
         this.AM_TYPE_HISTORY_GRID_GENERIC_NAME = "amTypeHistoryGridGenericName";
 
+        //Am Type CA Type Rel
+        this.AM_TYPE_CA_TYPE_REL_GRID_CONTAINER = "amTypeCATypeRelGridContainer";
+        this.AM_TYPE_CA_TYPE_REL_GRID_GENERIC_NAME = "amTypeCATypeRelGridGenericName";
+
         // Receiving Inspection
         this.RECEIVING_INSPECTION_LIST_GRID_CONTAINER = "receivingInspectionGridContainer";
         this.RECEIVING_INSPECTION_LIST_GENERIC_NAME = "receivingInspectionGridGenericName";

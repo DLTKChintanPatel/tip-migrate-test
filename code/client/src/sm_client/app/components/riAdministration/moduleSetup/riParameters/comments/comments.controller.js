@@ -1,10 +1,7 @@
-// LINT_TAG 6DC535A00E9CAC18E65C3CCDF2C7C0CD547A464B121B7DA8AF9C60BB11F24011
+// LINT_TAG 1AE7B4F63DAEF5533BE3D063C8F53F1CC4C52FAB5745354D7EEEB25E0F4EB898
 'use strict';
 import $log from 'hlog';
 import RiParametersController from '../riParameters.controller';
-import {
-    openZoomMemoForm
-} from '../../../../common/zoomMemoForm/zoomMemoForm.controller';
 class CommentsController extends RiParametersController {
     constructor(commentsService, dataService, $state, riParametersDomain, $stateParams, $q, $scope, $location, $timeout, riParametersService) {
         super("comments", commentsService, dataService, $state, riParametersDomain, $stateParams, $q, $scope, $timeout)
@@ -15,22 +12,59 @@ class CommentsController extends RiParametersController {
         this.commentsService = commentsService;
         this.parentScope = $scope.$parent.$parent.vm;
         this.riParametersService = riParametersService;
-
+        this.timeout = $timeout;
         let self = this;
 
         $scope.$on('RI_REVISION_HISTORY_RECORD_CHANGED', function (event, arg) {});
-
-        this.textarea = [
-            {
-                "id": "textarea1",
-                "elementType": "textarea",
-                "dataSourceName": "domain.currentSelectedRevision",
-                "maxlength": 255,
-                "bindValue": "unknown",
-            }
-        ];
-        this.assignUILayoutDataSources(this.textarea);
         this.getAttachmentSettings();
+        this.setContentEditableAttributes();
+        this.memoLoading = false;
+        let comments = document.getElementById('riSetupComments');
+        comments.addEventListener('input', () => {
+            this.updateRIParamsCommentsText();
+        });
+        this.loadMemoFields();
+        this.scope.$on('CANCEL_RI_PARAMETERS_CHANGES', () => {
+            this.setContentEditableAttributes();
+            this.loadMemoFields();
+        });
+        this.scope.$on('SAVE_RI_PARAMETERS_CHANGES', () => {
+            this.setContentEditableAttributes();
+            this.loadMemoFields();
+        });
+    }
+
+    setCommentsElement(){
+        this.memoLoading = true;
+        $('#riSetupComments').html(this.domain.currentSelectedRevision.commentsText);
+        this.timeout(()=>{
+            this.memoLoading = false;
+        },300);
+    }
+
+    setContentEditableAttributes() {
+        $('#riSetupComments').attr('contenteditable', !this.isFieldDisabled());
+    }
+
+    loadMemoFields() {
+        if (!this.objectIsEmpty(this.domain.currentSelectedRevision)) {
+            if (!this.domain.currentSelectedRevision.commentsTextUpdated) {
+                this.loadCommentsMemo().then(() => {
+                    this.setCommentsElement();
+                });
+            } else {
+                this.setCommentsElement();
+            }
+        } else {
+            $('#riSetupComments').html('');
+        }
+    }
+
+    updateRIParamsCommentsText() {
+        if (!this.memoLoading && $('#riSetupComments').html() != this.domain.currentSelectedRevision.commentsText) {
+            this.domain.currentSelectedRevision.commentsTextUpdated = true;
+            this.domain.currentSelectedRevision.commentsText = $('#riSetupComments').html();
+        }
     }
 
     getAttachmentSettings() {
@@ -46,12 +80,6 @@ class CommentsController extends RiParametersController {
             "viewingDoc": false,
         };
         this.setupAttachBars(this.commentsAttachSettings);
-    }
-
-    openZoomMemoForm(){
-        this.zoomElement = this.textarea[0];
-        angular.element("#zoomMemo").modal("show");
-        openZoomMemoForm(this);
     }
 
 }
