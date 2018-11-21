@@ -26,6 +26,7 @@ import com.tiptech.tipqadatamodel.dao.GPartGroupDAO;
 import com.tiptech.tipqadatamodel.dao.GLocationCodeDAO;
 import com.tiptech.tipqadatamodel.dao.GtCategoryDAO;
 import com.tiptech.tipqadatamodel.dao.GtCommCodeDAO;
+import com.tiptech.tipqadatamodel.dao.GtCommCritDAO;
 import com.tiptech.tipqadatamodel.dao.GtFedSupplyClassDAO;
 import com.tiptech.tipqadatamodel.dao.GtFedSupplyCodeDAO;
 import com.tiptech.tipqadatamodel.dao.GtIndustrialSecClassDAO;
@@ -87,6 +88,7 @@ import com.tiptech.tipqadatamodel.domain.GWorkCenter;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderType;
 import com.tiptech.tipqadatamodel.domain.GtCategory;
 import com.tiptech.tipqadatamodel.domain.GtCommCode;
+import com.tiptech.tipqadatamodel.domain.GtCommCrit;
 import com.tiptech.tipqadatamodel.domain.GtFedSupplyClass;
 import com.tiptech.tipqadatamodel.domain.GtFedSupplyCode;
 import com.tiptech.tipqadatamodel.domain.GtIndustrialSecClass;
@@ -162,6 +164,7 @@ import com.tiptech.tipqadatamodel.dto.GetWarehouseListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetWarehouseListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GtCategoryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtCommCodeRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtCommCritRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtFedSupplyClassRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtFedSupplyCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtIndustrialSecClassRequestDTO;
@@ -242,6 +245,8 @@ import com.tiptech.tipqaservices.dto.GtCategoryResponseDTO;
 import com.tiptech.tipqaservices.dto.GtCategoryResponseListDTO;
 import com.tiptech.tipqaservices.dto.GtCommCodeReponseDTO;
 import com.tiptech.tipqaservices.dto.GtCommCodeReponseListDTO;
+import com.tiptech.tipqaservices.dto.GtCommCritResponseDTO;
+import com.tiptech.tipqaservices.dto.GtCommCritResponseListDTO;
 import com.tiptech.tipqaservices.dto.GtFedSupplyClassResponseDTO;
 import com.tiptech.tipqaservices.dto.GtFedSupplyClassResponseListDTO;
 import com.tiptech.tipqaservices.dto.GtFedSupplyCodeResponseDTO;
@@ -269,7 +274,9 @@ import com.tiptech.tipqaservices.dto.SaveOrUpdateTitleOccupationRequestDTO;
 import com.tiptech.tipqaservices.dto.SuccessDTO;
 import com.tiptech.tipqaservices.dto.TitleOccupationQueryRequestDTO;
 import com.tiptech.tipqaservices.dto.TitleOccupationQueryResponseDTO;
+import java.math.BigDecimal;
 import java.util.ArrayList;
+import java.util.Date;
 import static java.util.Objects.isNull;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -413,6 +420,9 @@ public class CommonCodeMaintService {
     
     @Autowired
     private GtIndustrialSecClassDAO gtIndustrialSecClassDAO;
+    
+    @Autowired
+    private GtCommCritDAO gtCommCritDAO;
             
     
     public BinLocationListResponseDTO getBinLocationList(BinLocationListRequestDTO request) throws Exception {
@@ -1951,4 +1961,65 @@ public class CommonCodeMaintService {
         return response;
     }
     
+    public GtCommCritResponseListDTO getCommonCalibration(GtCommCritRequestDTO req) {
+         GtCommCritResponseListDTO response = new GtCommCritResponseListDTO();
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<GtCommCrit> commcrit = gtCommCritDAO.getCommonCalibration(businessUnits, req);
+        List<GtCommCritResponseDTO> commcritList = new ArrayList<GtCommCritResponseDTO>();
+        for (GtCommCrit cc : commcrit) {
+            GtCommCritResponseDTO gtCommCritResponseDTO = new GtCommCritResponseDTO();
+
+            gtCommCritResponseDTO.setCritCode(cc.getCritCode());
+            gtCommCritResponseDTO.setCritDesc(cc.getCritDesc());
+            
+          commcritList.add(gtCommCritResponseDTO);
+        }
+        response.setGtCommCritList(commcritList);
+        return response;
+    }
+
+    public GtCommCritResponseDTO saveOrUpdateCommonCalibration(GtCommCritRequestDTO  req) throws Exception {
+        GtCommCritResponseDTO response = new GtCommCritResponseDTO ();
+        GtCommCrit gtCommCrit= null;
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        gtCommCrit = gtCommCritDAO.getCommonCalibration(req.getCritCode(), businessUnits);
+        if (gtCommCrit != null && req.isIsNew()) {
+            response.setMessage("DUPLICATE_COMM_CRIT_CODE");
+        } else {
+            if (req.isIsNew()) {
+                gtCommCrit = new GtCommCrit(0, req.getCritSn(), req.getCritCode(),req.getCritRev(), req.getCritDesc(), req.getMeasurementReq(), 
+                        req.getAlwNumValues(), req.getCritDate(), req.getWhoModified(), req.getSpecMin(), req.getSpecMax(), req.getTarget(), req.getNewArticle(),
+                        req.getCalArticle(), req.getInstMtsn(), req.getSkillLevel(),req.getClassification(), req.getAttachmentGrp(), req.getBusinessUnit(),req.getPassFailRequired(),
+                        req.getUnits2(), req.getAppliesToPmNewArticle(), req.getAppliesToPmMonthly(), req.getAppliesToPmQuarterly(), req.getAppliesToPmSemiAnnual(), req.getAppliesToPmAnnual(),
+                        req.getAttachmentGrpTemplate(), req.getAppliesToPmWeekly(), req.getNegativeTolerance(),req.getBilateralTolerance(), req.getPositiveTolerance(), req.getMeasurementType(),
+                        req.getToleranceType(), req.getPreloadQtyType(),req.getNumberRowsPerPiece(), req.getAttachmentGrpViewable(), req.getGdtPrimary(), req.getGdtDescription(), 
+                        req.getToolNumbersRequired(), req.getMinimumNumberToolsRequired(), req.getAllowAttributeSpecs(), req.getAppliesToPmUses(), req.getAppliesToPmIntervals());
+                gtCommCritDAO.saveOrUpdateCommonCalibration(gtCommCrit, req.isIsNew());
+            } else {
+                gtCommCrit.setCritDesc(req.getCritDesc());
+                gtCommCrit.setClassification(req.getClassification());
+                gtCommCrit.setCritCode(req.getCritCode());
+                gtCommCrit.setCritRev(req.getCritRev());
+                
+                gtCommCritDAO.saveOrUpdateCommonCalibration(gtCommCrit, req.isIsNew());
+            }
+            response.setCritCode(gtCommCrit.getCritCode());
+            response.setCritDesc(gtCommCrit.getCritDesc());
+            /*response.setBusinessUnit(gtFedSupplyClass.getBusinessUnit());
+              response.setRStatus(gtFedSupplyClass.getRStatus());*/
+            
+        }
+        return response;
+    }
+
+    public GtCommCritResponseDTO deleteCommonCalibration(GtCommCritRequestDTO req) {
+        GtCommCritResponseDTO response = new GtCommCritResponseDTO();
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        GtCommCrit gtCommCrit = gtCommCritDAO.getCommonCalibration(req.getCritCode(), businessUnits);
+        if (gtCommCrit != null) {
+            gtCommCritDAO.deleteCommonCalibration(gtCommCrit);
+        }
+        return response;
+    }
+        
 }
