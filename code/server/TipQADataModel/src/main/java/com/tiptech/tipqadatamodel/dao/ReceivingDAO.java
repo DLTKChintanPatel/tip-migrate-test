@@ -1,4 +1,4 @@
-// LINT_TAG 68F7FC5C21DCB8788F2F2B54097A32DB4C566505F776F5BDC2BF137E49867DD2
+// LINT_TAG 272F1DD5915CA5D481A76EB0A293F0B52BF449215FF5626E301F401CE216A05F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1604,17 +1604,20 @@ public class ReceivingDAO extends BaseDAO {
         return response;
     }
     
-    public List<RiTransact> getRiTransactForList(String partNum, List<String> buList, List<String> serialNums) {
+    public List<RiTransact> getRiTransactForList(String partNum, List<String> buList, String receiverNum, List<String> serialNums) {
         Session session = sessionFactory.getCurrentSession();
 
         CriteriaBuilder builder = session.getCriteriaBuilder();
         CriteriaQuery<RiTransact> criteria = builder.createQuery(RiTransact.class);
         Root<RiTransact> root = criteria.from(RiTransact.class);
         
-        final List<Predicate> predicates = new ArrayList<>(3);
+        final List<Predicate> predicates = new ArrayList<>(4);
         predicates.add(builder.in(root.get("businessUnit")).value(buList));
         predicates.add(builder.equal(root.get("partNumber"), partNum));
         predicates.add(builder.in(root.get("beginningSn")).value(serialNums));
+        if (StringUtils.isNotEmpty(receiverNum)) {
+            predicates.add(builder.notEqual(root.get("receiverNum"), receiverNum));
+        }
         // Build Predicate List Ends 
         criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
         
@@ -1660,6 +1663,26 @@ public class ReceivingDAO extends BaseDAO {
         }
 
         return response;
+    }
+    
+    public RiSetup getRiSetupVersion(String businessUnit, long risetupSn) {
+
+        Session session = sessionFactory.getCurrentSession();
+
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<RiSetup> criteria = builder.createQuery(RiSetup.class);
+        Root<RiSetup> root = criteria.from(RiSetup.class);
+        criteria.select(root).where(
+                builder.equal(root.get("businessUnit"), businessUnit),
+                builder.equal(root.get("risetupSn"), risetupSn)
+        );
+        List<RiSetup> setupList = session.createQuery(criteria).getResultList();
+
+        if(!setupList.isEmpty()) {
+            return setupList.get(0);
+        }
+
+        return null;
     }
 
 }

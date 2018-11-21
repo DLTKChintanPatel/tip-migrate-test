@@ -1,3 +1,4 @@
+// LINT_TAG 3F417C9EB36478581A5540FF2A75CB7FE0715C154285F024721FAD1A91C5B55D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -5,8 +6,10 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
-import com.tiptech.tipqadatamodel.domain.IpTransact;
 import com.tiptech.tipqadatamodel.domain.RiTransact;
+import com.tiptech.tipqadatamodel.domain.RiTransactHist;
+import com.tiptech.tipqadatamodel.domain.ZNextId;
+import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import java.util.List;
 import static java.util.Objects.isNull;
 import org.apache.logging.log4j.LogManager;
@@ -14,7 +17,6 @@ import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
-import org.hibernate.criterion.Projections;
 import org.hibernate.criterion.Restrictions;
 import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -144,5 +146,37 @@ public class RiTransactDAO extends BaseDAO{
         } 
         return response;
 
+    }
+    
+    public RiTransact saveRiTransact(RiTransact riTransact) {
+        Session session = sessionFactory.getCurrentSession();
+        
+        return saveRiTransact(session, riTransact);
+    }
+    
+    public RiTransact saveRiTransact(Session session, RiTransact riTransact) {
+        boolean isNew = false;
+        if(riTransact.getRiTransactSn() == 0) {
+            isNew = true;
+            // get ritransactSn
+            ZNextId zNext = getNext("RI_TRANSACT", riTransact.getBusinessUnit(), "RI_TRANSACT_SN");
+            riTransact.setRiTransactSn(zNext.getNextId());
+            riTransact.setRevision(1L);
+        } else {
+            long rev = riTransact.getRevision();
+            rev++;
+            riTransact.setRevision(rev);
+        }
+        if (isNew) {
+            session.save(riTransact);
+        } else {
+            session.update(riTransact);
+        }
+        
+        RiTransactHist hist = new RiTransactHist();
+        PropertyHelper.copyProperties(riTransact, hist, PropertyHelper.getNullPropertyNames(riTransact));
+        session.save(hist);
+        
+        return riTransact;
     }
 }
