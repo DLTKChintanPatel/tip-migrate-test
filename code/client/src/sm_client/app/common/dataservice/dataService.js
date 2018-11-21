@@ -1,4 +1,4 @@
-// LINT_TAG 1CEDF0776DCE8DA48099A3A363F3A1ADF7AC08E05CAB7E76649CEF8FC496FE93
+// LINT_TAG 830DBDB8CD2EDE9F9FBC37482E1679D9FFDFAD6364F325368E96589C57321F06
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4454,20 +4454,11 @@ class DataService {
         return this.doPut("ri/updateRiIdentRecord", params);
     }
 
-    getRiCriteriaPreview(params) {
-        return this.doPut("ri/getRiCriteriaPreview", params);
-    }
-
-    getRiCommonCriteriaList(params) {
-        return this.doPut("/ri/commonCriteriaQuery", params);
-    }
-
     getRiCriteriaList(params) {
-        return this.doPut("/ri/getRiCriteriaList", params);
+        return this.doPut("ri/getRiCriteriaList", params);
     }
-
-    getCommCritDescriptionListsData(){
-        return this.doPut("/ri/getCommonCritDetailDropDownInfo", params);
+    saveRiCriterialList(params) {
+        return this.doPut("ri/saveRiCriteriaList", params);
     }
 
     getPartFamilies(params) {
