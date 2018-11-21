@@ -4079,66 +4079,70 @@ input[type=checkbox], input[type=radio] {
   line-height: normal;
   margin-right: 10px;
 }
-.form-group {
-  position: relative;
-  display: flex;
-  margin-bottom: 10px;
-}
-.form-group .form-control {
-  display: block;
-  width: 100%;
-  height: 25px;
-  padding: 6px 12px;
-  font-size: 14px;
-  line-height: 25px;
-  color: #555;
-  background-color: #fff;
-  background-image: none;
-  border: 1px solid #ccc;
-  border-radius: 0px;
-  font-family: Arial, Helvetica, sans-serif;
-  box-shadow: none;
-}
-.form-group .wrap-lablel {
-  white-space: nowrap;
-  text-overflow: ellipsis;
-  display: inline;
-  overflow: hidden;
-  font-size: 14px;
-  font-family: arial;
-  font-weight: 400;
-  width: 170px;
-  text-align: right;
-  margin-bottom: 0;
-  line-height: 25px;
-  padding-right: 10px;
-}
-label {
-  display: inline-block;
-  max-width: 100%;
-  margin-bottom: 0;
-  font-weight: 400;
-  font-family: arial;
-}
-.form-group-checkbox{
-  margin-bottom: 10px;
-}
-.form-group-checkbox .dx-checkbox{
-  margin-right: 10px;
-}
-.nav>li>a:focus, .nav>li>a:hover {
-  text-decoration: none;
-  background-color: #3c76b5;
-  color: #fff;
-  border-color: transparent;
-}
-.nav-tabs>li>a {
-  margin-right: 0px;
-  line-height: 1.42857143;
-  border: 1px solid transparent;
-  border-radius: 4px 4px 0 0;
-  padding-left: 20px;
-  padding-right: 20px;
-}
-.pl128{padding-left: 128px;}
-.mt50{margin-top:50px;}
+
+//////////////////////////
+// The following commented out code is causing form-groups to change appearence
+//////////////////////////
+// .form-group {
+//   position: relative;
+//   display: flex;
+//   margin-bottom: 10px;
+// }
+// .form-group .form-control {
+//   display: block;
+//   width: 100%;
+//   height: 25px;
+//   padding: 6px 12px;
+//   font-size: 14px;
+//   line-height: 25px;
+//   color: #555;
+//   background-color: #fff;
+//   background-image: none;
+//   border: 1px solid #ccc;
+//   border-radius: 0px;
+//   font-family: Arial, Helvetica, sans-serif;
+//   box-shadow: none;
+// }
+// .form-group .wrap-lablel {
+//   white-space: nowrap;
+//   text-overflow: ellipsis;
+//   display: inline;
+//   overflow: hidden;
+//   font-size: 14px;
+//   font-family: arial;
+//   font-weight: 400;
+//   width: 170px;
+//   text-align: right;
+//   margin-bottom: 0;
+//   line-height: 25px;
+//   padding-right: 10px;
+// }
+// label {
+//   display: inline-block;
+//   max-width: 100%;
+//   margin-bottom: 0;
+//   font-weight: 400;
+//   font-family: arial;
+// }
+// .form-group-checkbox{
+//   margin-bottom: 10px;
+// }
+// .form-group-checkbox .dx-checkbox{
+//   margin-right: 10px;
+// }
+// .nav>li>a:focus, .nav>li>a:hover {
+//   text-decoration: none;
+//   background-color: #3c76b5;
+//   color: #fff;
+//   border-color: transparent;
+// }
+// .nav-tabs>li>a {
+//   margin-right: 0px;
+//   line-height: 1.42857143;
+//   border: 1px solid transparent;
+//   border-radius: 4px 4px 0 0;
+//   padding-left: 20px;
+//   padding-right: 20px;
+// }
+// .pl128{padding-left: 128px;}
+// .mt50{margin-top:50px;}
