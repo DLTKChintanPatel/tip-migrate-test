@@ -1,4 +1,4 @@
-// LINT_TAG 921844F7FFB6493932DB635C92BA66FB2E462DB61D2570B55BB0A89D9E5CB487
+// LINT_TAG E788B30060EDB5272116E762FBF2A4ED184E81FBF71A02D869F86C0E977D0D0
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
@@ -6,6 +6,7 @@ import com.tiptech.tipqadatamodel.dto.RIIdentificationRecordDTO;
 import com.tiptech.tipqadatamodel.dto.RiSetupResponseDTO;
 import com.tiptech.tipqaservices.dto.BusinessUnitOnlyRequestDTO;
 import com.tiptech.tipqaservices.dto.RICriteriaListResponseDTO;
+import com.tiptech.tipqaservices.dto.RICriteriaListSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.RICriteriaRequestDTO;
 import com.tiptech.tipqaservices.dto.RIIdentificationRequestDTO;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -66,6 +67,21 @@ public class ReceivingInspectionController {
         try {
             if(true || (req != null && req.validate())) {
                 response = receivingInspectionService.getRiCriteriaList(req);
+            }
+        } catch (Throwable e) {
+            response = new RICriteriaListResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "ri/saveRiCriteriaList", method = RequestMethod.PUT)
+    public RICriteriaListResponseDTO getRiCriteriaList(@RequestBody RICriteriaListSaveRequestDTO req) {
+        RICriteriaListResponseDTO response = null;
+        try {
+            if(true || (req != null && req.validate())) {
+                response = null;
             }
         } catch (Throwable e) {
             response = new RICriteriaListResponseDTO();

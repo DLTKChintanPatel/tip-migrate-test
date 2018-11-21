@@ -1,4 +1,4 @@
-// LINT_TAG 272F1DD5915CA5D481A76EB0A293F0B52BF449215FF5626E301F401CE216A05F
+// LINT_TAG 7A2DFE0FE69607CC48CDDB3F13695B2501145090135D847A27CE4F44F74397A0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -892,7 +892,8 @@ public class ReceivingDAO extends BaseDAO {
         sql.append("  RI_NUM_RESULT.ACTION_CODE, \n");
         sql.append("  RI_NUM_RESULT.FINDING_CODE, \n");
         sql.append("  RI_NUM_RESULT.RI_NUM_RESULT_PK, \n");        // 55
-        sql.append("  NONCONFORM.NC_STATUS \n");
+        sql.append("  NONCONFORM.NC_STATUS, \n");
+        sql.append("  RI_RESULT.RESULT_MTSN \n");
         sql.append("FROM RI_RESULT \n");
         sql.append("INNER JOIN RI_NUM_RESULT ON RI_NUM_RESULT.RISN = RI_RESULT.RISN AND RI_NUM_RESULT.BUSINESS_UNIT = RI_RESULT.BUSINESS_UNIT AND RI_NUM_RESULT.CRIT_CODE = RI_RESULT.CRIT_CODE \n");
         sql.append("LEFT JOIN RI_CRITERIA ON RI_CRITERIA.CRIT_SN = RI_RESULT.CRIT_SN AND RI_CRITERIA.CRIT_REV = RI_RESULT.CRIT_REV AND RI_CRITERIA.BUSINESS_UNIT = RI_RESULT.ORIGINATING_BUSINESS_UNIT \n");
@@ -964,6 +965,9 @@ public class ReceivingDAO extends BaseDAO {
             dto.setFindingCode((String)item[54]);
             dto.setRiNumResultPk(((BigDecimal)item[55]).longValue());
             dto.setNcStatus((String)item[56]);
+            if(item[57] != null) {
+                dto.setResultMtsn(((BigDecimal)item[57]).longValue());
+            }
             if(item[22] != null) {
                 // RI_CRITERIA
                 dto.setAttachmentGrp(((BigDecimal)item[22]).longValue());

@@ -1,8 +1,9 @@
-// LINT_TAG 30EDDC5C3872C2EFE76B452D71DBF9DA1FC4AEAC326937F33E681ED3D22E0683
+// LINT_TAG BE75A09312E8B14178F368C33F874CCC4459A9FBF32369BFAD21D1E1C1B59F09
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.domain.RiTransact;
 import com.tiptech.tipqadatamodel.dto.RequestDTO;
+import java.math.BigDecimal;
 import java.util.List;
 import org.apache.commons.lang3.StringUtils;
 
@@ -31,10 +32,10 @@ public class RICriteriaRequestDTO extends RequestDTO {
     private String partNumber;
     private String partGroup;
     private String poNumber;
-    private String lineNumber;
+    private Long lineNumber;
     private String commRefNum;
     private String partFamily;
-    private String lotQty;
+    private BigDecimal lotQty;
     private String customerNumber;
     private String warehouse;
 
@@ -147,11 +148,11 @@ public class RICriteriaRequestDTO extends RequestDTO {
         this.poNumber = poNumber;
     }
 
-    public String getLineNumber() {
+    public Long getLineNumber() {
         return lineNumber;
     }
 
-    public void setLineNumber(String lineNumber) {
+    public void setLineNumber(Long lineNumber) {
         this.lineNumber = lineNumber;
     }
 
@@ -195,11 +196,11 @@ public class RICriteriaRequestDTO extends RequestDTO {
         this.partFamily = partFamily;
     }
 
-    public String getLotQty() {
+    public BigDecimal getLotQty() {
         return lotQty;
     }
 
-    public void setLotQty(String lotQty) {
+    public void setLotQty(BigDecimal lotQty) {
         this.lotQty = lotQty;
     }
 
