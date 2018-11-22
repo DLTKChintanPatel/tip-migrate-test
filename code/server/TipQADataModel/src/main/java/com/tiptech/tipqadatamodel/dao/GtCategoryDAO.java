@@ -10,6 +10,8 @@ import com.tiptech.tipqadatamodel.domain.GtCategory;
 import com.tiptech.tipqadatamodel.dto.GtCategoryRequestDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.util.List;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
@@ -25,41 +27,51 @@ import org.springframework.transaction.annotation.Transactional;
  */
 @Repository(value = "GtCategoryDAO")
 @Transactional
-public class GtCategoryDAO extends BaseDAO{
+public class GtCategoryDAO extends BaseDAO {
+ final static Logger logger = LogManager.getLogger(GtCategoryDAO.class);
+
     @Autowired
     private SessionFactory sessionFactory;
 
     public List<GtCategory> getAssetCategory(List<String> businessUnits, GtCategoryRequestDTO req) {
 
+        logger.info("getAssetCategory method started");
+        logger.info("input businessUnits"+businessUnits);
+        logger.info("input req"+req);
+        
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GtCategory.class);
         if (!StringHelper.isNullorEmpty(req.getCategory())) {
             if (req.getCategory().contains("%") || req.getCategory().contains("_")) {
-                cr.add(Restrictions.like("Category", req.getCategory()));
+                cr.add(Restrictions.like("category", req.getCategory()));
             } else {
-                cr.add(Restrictions.eq("Category", req.getCategory()));
+                cr.add(Restrictions.eq("category", req.getCategory()));
             }
         }
         if (!StringHelper.isNullorEmpty(req.getCategoryDesc())) {
             if (req.getCategoryDesc().contains("%") || req.getCategoryDesc().contains("_")) {
-                cr.add(Restrictions.like("CategoryDesc", req.getCategoryDesc()));
+                cr.add(Restrictions.like("categoryDesc",req.getCategoryDesc()));
             } else {
-                cr.add(Restrictions.eq("CategoryDesc", req.getCategoryDesc()));
+                cr.add(Restrictions.eq("categoryDesc", req.getCategoryDesc()));
             }
         }
         cr.add(Restrictions.in("businessUnit", businessUnits));
-        
-        cr.add(Restrictions.eq("RStatus", "A"));
-        
+
+        if (!StringHelper.isNullorEmpty(req.getRStatus())) {
+            cr.add(Restrictions.eq("RStatus", req.getRStatus()));
+        }
         List<GtCategory> list = cr.list();
+        logger.info("response:"+list.size()+"--"+list);
+        logger.info("getAssetCategory resp:"+getAssetCategory(req.getCategory(),businessUnits));
+        
         return list;
 
     }
 
-    public GtCategory getAssetCategory(String Category, List<String> businessUnits) {
+    public GtCategory getAssetCategory(String category, List<String> businessUnits) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GtCategory.class);
-        cr.add(Restrictions.eq("Category", Category));
+        cr.add(Restrictions.eq("category", category));
         cr.add(Restrictions.in("businessUnit", businessUnits));
         //cr.add(Restrictions.eq("RStatus", "A"));
         GtCategory response = (GtCategory) cr.uniqueResult();
@@ -104,5 +116,5 @@ public class GtCategoryDAO extends BaseDAO{
             throw e;
         }
     }
-    
+
 }
