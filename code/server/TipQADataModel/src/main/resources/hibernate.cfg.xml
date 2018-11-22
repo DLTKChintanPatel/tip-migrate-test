@@ -407,5 +407,7 @@
     <mapping resource="com/tiptech/tipqadatamodel/domain/GAgentStatus.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/GLocToBinLocRel.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/AmCriteria.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/DmCategory.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/GKeyword.hbm.xml"/>
   </session-factory>
 </hibernate-configuration>
