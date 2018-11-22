@@ -5,7 +5,7 @@ import 'angular-ui-router';
 import 'angular-sanitize';
 import skipLotComponent from './skipLot.component';
 import skipLotService from './skipLot.svc';
-import loginIdFindForm from '../../../../common/loginIdFindForm/loginIdFindForm';
+import loginIdFindForm from '../../../common/loginIdFindForm/loginIdFindForm';
 
 let RiParamsSkipLot = angular.module('riParametersSkipLot', [
     'ui.router','dx','ngSanitize','app.common',

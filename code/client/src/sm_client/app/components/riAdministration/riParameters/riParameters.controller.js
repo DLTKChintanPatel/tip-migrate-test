@@ -1,7 +1,7 @@
 // LINT_TAG BBB17D93CF33CFF7268273CE12F4B8135BE49EB04BE7AC05B18D54D685342EA5
 'use strict';
 import $log from 'hlog';
-import ComponentController from '../../../components.controller';
+import ComponentController from '../../components.controller';
 
 class RiParametersController extends ComponentController {
     constructor(name, riParametersService, dataService, $state, riParametersDomain, $stateParams, $q, $scope, $timeout) {

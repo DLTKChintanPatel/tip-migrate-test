@@ -2,7 +2,7 @@
 'use strict';
 import $log from 'hlog';
 import RiParametersController from '../riParameters.controller'
-import GridController from '../../../../grid/grid.controller';
+import GridController from '../../../grid/grid.controller';
 import {
     getGridInstance,
     getToolBarConfig,
@@ -10,7 +10,7 @@ import {
     gridDoubleClick,
     activatePivotGrid,
     updatePivotGridConfig
-} from '../../../../grid/grid.controller';
+} from '../../../grid/grid.controller';
 
 class RevisionHistoryController extends RiParametersController {
     constructor(revisionHistoryService, dataService, $state, riParametersDomain, $stateParams, $q, $scope, $location, $timeout, riParametersService) {

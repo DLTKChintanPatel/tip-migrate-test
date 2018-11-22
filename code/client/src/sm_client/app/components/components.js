@@ -1,4 +1,4 @@
-// LINT_TAG 86597EC4D535421719DD9EC06E3A485853BC87CE645D7BA2FD29999D05FF5CB8
+// LINT_TAG 85AB771B0435361450453BB9112F7F93C954141E8F7C7A23CC0421E6548A2F4
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 import './nonconformance/nonconformance';
@@ -66,7 +66,7 @@ import './auditAdministration/auditTypeToCommonCrit/amAuditTypeToCommonRelation'
 import './auditAdministration/commodityToCommonCrit/amCommodityToCommonRelation';
 import './auditAdministration/processToCommonCrit/amProcessToCommonRelation';
 import './auditAdministration/partGroupToCommonCrit/amPartGroupToCommonRelation';
-import './riAdministration/moduleSetup/riParameters/riParameters.js';
+import './riAdministration/riParameters/riParameters.js';
 import './riAdministration/riCommonCriteria/riCommonCriteria';
 import './auditAdministration/amCommonCriteria/amCommonCriteria';
 import './auditAdministration/amSpecificCriteria/amSpecificCriteria';
