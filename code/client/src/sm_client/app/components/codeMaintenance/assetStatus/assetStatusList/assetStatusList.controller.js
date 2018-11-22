@@ -1,4 +1,4 @@
-// LINT_TAG A954E5F38DBEA9FEAF7FBDEC160A3A16E3B780270C3AA57FC72B3735ED0D2EB6
+// LINT_TAG BADD6D48242AF7A45AC20549A4CE8EAF78C7BD6FAFEAF49DD8BCB18ABBDAC141
 'use strict';
 import $log from 'hlog';
 import AssetStatusController from '../assetStatus.controller'
@@ -90,48 +90,48 @@ class AssetStatusListController extends AssetStatusController {
         let columns = [
            {            
                alignment: 'center',
-               dataField: 'assetstatus',
-               caption: lang.ASSET_ASTATUS
+               dataField: 'gtStatusCode',
+               caption: lang.ASSET_STATUS
            }, 
            {            
                 alignment: 'center',
-                dataField: 'assetstatusDesc',
+                dataField: 'statusDesc',
                 caption: lang.DESCRIPTION
 
            },
            {            
             alignment: 'center',
-            dataField: 'Use/StandardToolonInspections',
+            dataField: 'preventModUsage',
             caption: lang.USE_STANDARD_TOOL_ON_INSPECTION
 
             },
             {            
                 alignment: 'center',
-                dataField: 'PreventTransactionCheckout',
+                dataField: 'preventTransChkOut',
                 caption: lang.PREVENT_TRANSACTION_CHECKOUT
 
            },
            {            
             alignment: 'center',
-            dataField: 'outbyEmployeeTransactions',
+            dataField: 'recalcCalDueChkOutEmp',
             caption: lang.OUT_BY_EMPLOYEE_TRANSACTIONS
 
             },
             {            
                 alignment: 'center',
-                dataField: 'outtoSupplierTransactions',
+                dataField: 'recalcCalDueChkOutSup',
                 caption: lang.OUT_TO_SUPPLIER_TRANSACTIONS
 
             },
             {            
                 alignment: 'center',
-                dataField: 'transferOutTransactions',
+                dataField: 'recalcCalDueTransOut',
                 caption: lang.TRANSFER_OUT_TRANSACTION
 
             },
-            {            
+            {           
                 alignment: 'center',
-                dataField: 'filterAssetpopulatingonsystemReports',
+                dataField: 'preventToolsFromReport',
                 caption: lang.FILTER_ASSET_WITH_THIS_STATUS 
 
             }

@@ -1,11 +1,11 @@
-// LINT_TAG 680EA0C8D32CA52995164A1C5B94DC5101ECBBBCCC95D6F87EC783E411235327
+// LINT_TAG 7F09A5A19DA175DFF8BCD78C4AF0F88ED2D58BD10CE35E32030B1733C1B4626C
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
 
 class AssetStatusController extends CodeMaintenanceController {
     constructor(assetstatusservice, dataService, $state, assetstatusdomain, $stateParams, $q, $scope) {
-        super('assetsStatus', dataService, assetstatusdomain, $state, $stateParams, $q, $scope);
+        super('assetStatus', dataService, assetstatusdomain, $state, $stateParams, $q, $scope);
         this.domain = assetstatusdomain;
         this.Scope = $scope.vm;
         this.segmentScope = $scope;
@@ -216,15 +216,15 @@ class AssetStatusController extends CodeMaintenanceController {
     }
 
     navToListTab(){
-        this.$state.go('app.codemaintenance.assetstatuslist');
+        this.$state.go('app.codemaintenance.assetstatus.assetstatuslist');
     }
 
     navToQueryTab(){
-        this.$state.go('app.codemaintenance.assetstatusquery');
+        this.$state.go('app.codemaintenance.assetstatus.assetstatusquery');
     }
 
     navToFormViewTab(){
-        this.$state.go('app.codemaintenance.assetstatusformview');
+        this.$state.go('app.codemaintenance.assetstatus.assetstatusformview');
     }
 
     convertCheckbox(value) {

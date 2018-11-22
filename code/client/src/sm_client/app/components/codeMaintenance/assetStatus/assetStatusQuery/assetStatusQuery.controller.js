@@ -1,7 +1,8 @@
-// LINT_TAG 391CB28863D65933D636E5E32D512137C65A7A7731439C5147DD3D507FE84892
+// LINT_TAG D3C20CA1F7E7ED7C23377610C429B8F0E0CD4BE6F1B3D034E5DB8C202CE95EF8
 'use strict';
 import $log from 'hlog';
 import AssetStatusController from '../assetStatus.controller'
+/*import { timingSafeEqual } from 'crypto';*/
 
 class AssetStatusQueryController extends AssetStatusController {
     constructor(assetStatusQueryService, dataService, $state, assetstatusdomain, $stateParams, $q, $scope, $location, $timeout, assetstatusservice) {
@@ -26,16 +27,18 @@ class AssetStatusQueryController extends AssetStatusController {
     queryData(){
         $log.info( 'queryData' );
         let params = {
-            assetCode: this.domain.queryData.assetCode,
-            assetDesc: this.domain.queryData.assetDesc,
-            RStatus: this.domain.active == true ? "A" : "I",
+            gtStatusCode: this.domain.queryData.gtStatusCode,
+            statusDesc: this.domain.queryData.assetDesc,
+            preventModUsage : this.convertCheckbox(this.domain.queryData.preventModUsage),
             businessUnit: this.userData.businessUnit,
-            appliesToAm: this.convertCheckbox(this.domain.queryData.appliesToAm),
-            appliesToIp: this.convertCheckbox(this.domain.queryData.appliesToIp),
-            appliesToRi: this.convertCheckbox(this.domain.queryData.appliesToRi),
-            appliesToNc: this.convertCheckbox(this.domain.queryData.appliesToNc),
-            appliesToCa: this.convertCheckbox(this.domain.queryData.appliesToCa),
-            appliesToDm: this.convertCheckbox(this.domain.queryData.appliesToDm)
+            preventTransChkOut : this.convertCheckbox(this.domain.queryData.preventTransChkOut),
+            recalcCalDueChkOutEmp : this.convertCheckbox(this.domain.queryData.recalcCalDueChkOutEmp),
+            recalcCalDueChkOutSup : this.convertCheckbox(this.domain.queryData.recalcCalDueChkOutSup),
+            recalcCalDueTransOut : this.convertCheckbox(this.domain.queryData.recalcCalDueTransOut),
+            RStatus: this.domain.active == true ? "A" : "I",
+            preventToolsFromReport : this.convertCheckbox(this.domain.queryData.preventToolsFromReport),
+            isNew : this.domain.isNew
+
         };
         this.listAssetStatus( params )
             .then( data => {
@@ -44,7 +47,7 @@ class AssetStatusQueryController extends AssetStatusController {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     angular.element('#warningMesslistAssetStatusQuery').modal('show');
                 } else {
-                    this.domain.originalGridData = data.gAssetStatusList;
+                    this.domain.originalGridData = data.gtAssetStatusQueryScreen;
                     this.domain.currentRecordIndex = null;
                     this.domain.currentSelectedRecord = null;
                     this.navToListTab();

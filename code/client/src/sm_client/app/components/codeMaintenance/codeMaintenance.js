@@ -1,4 +1,4 @@
-// LINT_TAG F88A4565F75BB92C1DA7F4A3BB4294A18DEE8230CEFB494AC74C5F6C0855A02C
+// LINT_TAG AA1733F9C8D80A5255DF735BE4A099653A4299F9D2BA4EE4C33095515E00AC80
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -49,6 +49,12 @@ import assetCriticalitycode from './assetCriticalitycode/assetCriticalitycode';
 import assetLimitation from './assetLimitation/assetLimitation';
 import federalSupplyClassification from './federalSupplyClassification/federalSupplyClassification';
 import federalSupplyCode from './federalSupplyCode/federalSupplyCode';
+import industrialSecurityClassification from './industrialSecurityClassification/industrialSecurityClassification';
+import intervalType from './intervalType/intervalType';
+import procedureCode from './procedureCode/procedureCode';
+import stockRoom from './stockRoom/stockRoom';
+import stockRoomLocation from  './stockRoomLocation/stockRoomLocation';
+import repair from './repair/repair';
 import 'angular-ui-sortable';
 
 
@@ -94,7 +100,16 @@ let codemaintenance = angular.module('app.codemaintenance', [
         assetCriticalitycode.name,
         assetLimitation.name,
         federalSupplyClassification.name,
-        federalSupplyCode.name
+        federalSupplyCode.name,
+        industrialSecurityClassification.name,
+        intervalType.name,
+        procedureCode.name,
+        stockRoom.name,
+        stockRoomLocation.name,
+        repair.name
+        
+        
+
 
 ])
     .config(($stateProvider, $urlRouterProvider) => {

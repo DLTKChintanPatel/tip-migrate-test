@@ -1,4 +1,4 @@
-// LINT_TAG 41028B272A5DDA9101E17959B3795F87A1BA291F7510433D707DC35B168E0ADA
+// LINT_TAG 6FBD5042A95641896F70FD78CF86530B278A5CCA25A5A5EB5545DB2E844B1D8A
 'use strict';
 import $log from 'hlog';
 import AssetClassificationController from '../assetClassification.controller'
@@ -26,25 +26,19 @@ class AssetClassificationQueryController extends AssetClassificationController {
     queryData(){
         $log.info( 'queryData' );
         let params = {
-            assetCode: this.domain.queryData.assetCode,
-            assetDesc: this.domain.queryData.assetDesc,
-            RStatus: this.domain.active == true ? "A" : "I",
-            businessUnit: this.userData.businessUnit,
-            appliesToAm: this.convertCheckbox(this.domain.queryData.appliesToAm),
-            appliesToIp: this.convertCheckbox(this.domain.queryData.appliesToIp),
-            appliesToRi: this.convertCheckbox(this.domain.queryData.appliesToRi),
-            appliesToNc: this.convertCheckbox(this.domain.queryData.appliesToNc),
-            appliesToCa: this.convertCheckbox(this.domain.queryData.appliesToCa),
-            appliesToDm: this.convertCheckbox(this.domain.queryData.appliesToDm)
+            toolClass: this.domain.queryData.toolClass,
+            toolClassDesc: this.domain.queryData.toolClassDesc,
+            RStatus: this.domain.RStatus == true ? "A" : "I",
+            
         };
-        this.listAssetCategory( params )
+        this.listAssetClassification( params )
             .then( data => {
-                $log.info( 'listAssetCategory: ', data );
+                $log.info( 'listAssetClassification: ', data );
                 if ( data.message ) {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    angular.element('#warningMesslistAssetCategoryQuery').modal('show');
+                    angular.element('#warningMesslistAssetClassificationQuery').modal('show');
                 } else {
-                    this.domain.originalGridData = data.gAssetClassificationList;
+                    this.domain.originalGridData = data.gtToolClassList;
                     this.domain.currentRecordIndex = null;
                     this.domain.currentSelectedRecord = null;
                     this.navToListTab();
@@ -57,4 +51,4 @@ class AssetClassificationQueryController extends AssetClassificationController {
     }
 }
 
-export default AssetClassificationController;
+export default AssetClassificationQueryController;

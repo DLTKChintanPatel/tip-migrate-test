@@ -1,4 +1,4 @@
-// LINT_TAG 3E981D63989ED5B01D65B7D4F021C7F1538771157D5B08C46A8A1CF0B843AFB2
+// LINT_TAG 3F7A4C42985323964CFAD273E143C82300892C75C73BAA88A43560CF628436D7
 'use strict';
 import $log from 'hlog';
 import AssetClassificationController from '../AssetClassification.controller'
@@ -90,63 +90,16 @@ class AssetClassificationListController extends AssetClassificationController {
         let columns = [
            {            
                alignment: 'center',
-               dataField: 'assetclassification',
+               dataField: 'toolClass',
                caption: lang.ASSET_CLASSIFICATION
            }, 
            {            
                 alignment: 'center',
-                dataField: 'assetclassificationDesc',
+                dataField: 'toolClassDesc',
                 caption: lang.DESCRIPTION
 
-           },
-           {            
-            alignment: 'center',
-            dataField: 'Use/StandardToolonInspections',
-            caption: lang.USE_STANDARD_TOOL_ON_INSPECTION
+           }
 
-            },
-            {            
-                alignment: 'center',
-                dataField: 'PreventTransactionCheckout',
-                caption: lang.PREVENT_TRANSACTION_CHECKOUT
-
-           },
-           {            
-            alignment: 'center',
-            dataField: 'outbyEmployeeTransactions',
-            caption: lang.OUT_BY_EMPLOYEE_TRANSACTIONS
-
-            },
-            {            
-                alignment: 'center',
-                dataField: 'outtoSupplierTransactions',
-                caption: lang.OUT_TO_SUPPLIER_TRANSACTIONS
-
-            },
-            {            
-                alignment: 'center',
-                dataField: 'transferOutTransactions',
-                caption: lang.TRANSFER_OUT_TRANSACTION
-
-            },
-            {            
-                alignment: 'center',
-                dataField: 'filterAssetpopulatingonsystemReports',
-                caption: lang.FILTER_ASSET_WITH_THIS_STATUS 
-
-            }
-            // },
-            // {            
-            //     alignment: 'center',
-            //     dataField: 'appliesToAm',
-            //     caption: lang.APPLIES_TO_AM,
-            //     calculateCellValue: function (data) {
-            //         let cellvalue = (data.appliesToAm == 'T' || data.appliesToAm == true)? true: false;
-            //         return cellvalue;
-            //     },
-            // },
-           
-            
         ]
         return columns;
     }

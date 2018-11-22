@@ -1,4 +1,4 @@
-// LINT_TAG AE1D8F2140D07CB6D9E28FE2F5EAA7DA54F5B6ACB52736A5920BB7D25943D991
+// LINT_TAG FCD1ECB5B656A38EF32C19C808388E34133FF7F8FAD65FAF93DC95BF63B51211
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -52,7 +52,7 @@ class AssetClassificationController extends CodeMaintenanceController {
 
         let params = {
             isNew: this.domain.newRecord,
-            factoryRecord: record,
+            classificationRecord: record,
             businessUnit: this.userData.businessUnit
         }
 
@@ -63,12 +63,12 @@ class AssetClassificationController extends CodeMaintenanceController {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     angular.element('#warningMessAssetClassification').modal('show');
                 } else {
-                    this.domain.currentSelectedRecord = data.assetRecord;
+                    this.domain.currentSelectedRecord = data.classificationRecord;
                     if ( this.domain.newRecord == true ) {
-                        this.domain.originalGridData.push( data.assetRecord );
+                        this.domain.originalGridData.push( data.classificationRecord );
                         this.domain.currentRecordIndex = ( this.domain.originalGridData.length - 1 );
                     } else {
-                        this.domain.originalGridData[this.domain.currentRecordIndex] = data.assetRecord;
+                        this.domain.originalGridData[this.domain.currentRecordIndex] = data.classificationRecord;
                     }
                     this.domain.saveCancel();
                     this.segmentScope.$broadcast('RECORD_CHANGED');
@@ -108,10 +108,10 @@ class AssetClassificationController extends CodeMaintenanceController {
 
         let params = {
             isNew: false,
-            assetRecord: this.domain.currentSelectedRecord,
+            classificationRecord: this.domain.currentSelectedRecord,
             businessUnit: this.userData.businessUnit
         }
-        params.assetRecord.RStatus = "I";
+        params.classificationRecord.RStatus = "I";
 
         this.saveUpdateAssetClassification( params )
             .then( data => {
@@ -146,7 +146,7 @@ class AssetClassificationController extends CodeMaintenanceController {
             factoryRecord: this.domain.currentSelectedRecord,
             businessUnit: this.userData.businessUnit
         }
-        params.assetRecord.RStatus = "A";
+        params.classificationRecord.RStatus = "A";
 
         this.saveUpdateAssetClassification( params )
             .then( data => {

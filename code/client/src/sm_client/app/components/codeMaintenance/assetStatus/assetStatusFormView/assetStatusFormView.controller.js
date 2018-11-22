@@ -1,4 +1,4 @@
-// LINT_TAG 81C169A8E5DAA7D9B4D9E8C58C50FFD787E89786987A6C843C153D684ED4199C
+// LINT_TAG 8FDC426B23A22CC0B26B1A0ECD95FC502413B5111DEB5EC09A20D051C31C1915
 'use strict';
 import AssetStatusController from '../assetStatus.controller'
 
@@ -22,13 +22,17 @@ class AssetStatusFormViewController extends AssetStatusController {
 
         if(this.domain.recordEdited){
             this.record = {
-                businessUnit: this.userData.businessUnit,
-                appliesToAm: 'T',
-                appliesToIp: 'T',
-                appliesToRi: 'T',
-                appliesToNc: 'T',
-                appliesToCa: 'T',
-                appliesToDm: 'T'
+            gtStatusCode: this.domain.queryData.gtStatusCode,
+            statusDesc: this.domain.queryData.assetDesc,
+            preventModUsage : this.convertCheckbox(this.domain.queryData.preventModUsage),
+            businessUnit: this.userData.businessUnit,
+            preventTransChkOut : this.convertCheckbox(this.domain.queryData.preventTransChkOut),
+            recalcCalDueChkOutEmp : this.convertCheckbox(this.domain.queryData.recalcCalDueChkOutEmp),
+            recalcCalDueChkOutSup : this.convertCheckbox(this.domain.queryData.recalcCalDueChkOutSup),
+            recalcCalDueTransOut : this.convertCheckbox(this.domain.queryData.recalcCalDueTransOut),
+            RStatus: this.domain.active == true ? "A" : "I",
+            preventToolsFromReport : this.convertCheckbox(this.domain.queryData.preventToolsFromReport),
+            isNew : this.domain.isNew
             }
         }
 
@@ -55,12 +59,6 @@ class AssetStatusFormViewController extends AssetStatusController {
             self.record = [];
             self.record = {
                 businessUnit: self.userData.businessUnit,
-                appliesToAm: 'T',
-                appliesToIp: 'T',
-                appliesToRi: 'T',
-                appliesToNc: 'T',
-                appliesToCa: 'T',
-                appliesToDm: 'T'
             }
         } );
         $scope.$on( 'DELETE_DATA', function ( ) {
