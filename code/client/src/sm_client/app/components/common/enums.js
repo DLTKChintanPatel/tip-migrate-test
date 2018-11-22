@@ -1,4 +1,4 @@
-// LINT_TAG FE42C5A0844AD3F4F7DEB52AC0B4B01EC8A381BD9E11EB26AECE86B48D0B9E74
+// LINT_TAG D224815A50FBB3CD2E45B9805FA451B7229AA322FE1468CB1484A775B86BFDB9
 'use strict';
 
 class Enums {
@@ -458,6 +458,10 @@ class Enums {
         // Corrective Action
         this.CORRECTIVE_ACTION_ACTION_HISTORY_GRID_CONTAINER = "caActionHistoryGridContainer";
         this.CORRECTIVE_ACTION_ACTION_HISTORY_GENERIC_NAME = "this.caActionHistoryGenericName";
+
+        // asset action
+        this.ASSET_STATUS_LIST_GENERIC_NAME = "assetStatusListGenericName";
+        this.ASSET_STATUS_LIST_GRID_CONTAINER = "assetStatusGridContainer";
     }
 }
 
