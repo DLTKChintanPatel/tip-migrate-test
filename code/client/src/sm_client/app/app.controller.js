@@ -1,4 +1,4 @@
-// LINT_TAG 3FA30FC6CB7EC8AB451BB450140B16A38033F3367F521756AB104FC44E537E47
+// LINT_TAG 1202F7F138E0E711A5AAAC8EBB6D91B6088A837D74206107FAAF96B13BC95EEA
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2800,25 +2800,25 @@ class AppController extends ComponentController {
                                 {
                                     "isVisible": this.userCanViewPage('GTfrmGtCategoryCodes262'),
                                     "name": lang.ASSET_CATEGORY, 
-                                    "url": "app.codemaintenance.assetcategory.assetcategoryquery", //TODO: url
+                                    "url": "app.codemaintenance.assetcategory.assetcategoryquery",
                                     "accessType": this.userData.menuAccessMap["GTfrmGtCategoryCodes262"] ? this.userData.menuAccessMap["GTfrmGtCategoryCodes262"].accessType : "N"
                                 } ,                                
                                 {
                                     "isVisible": this.userCanViewPage('GTfrmGtToolClass262'),
                                     "name": lang.ASSET_CLASSIFICATION,
-                                    "url": "app.codemaintenance.assetclassification.assetclassificationquery", //TODO: url
+                                    "url": "app.codemaintenance.assetclassification.assetclassificationquery",
                                     "accessType": this.userData.menuAccessMap["GTfrmGtToolClass262"] ? this.userData.menuAccessMap["GTfrmGtToolClass262"].accessType : "N"
                                 }  ,                                
                                 {
                                     "isVisible": this.userCanViewPage('GTfrmGtToolCriticalityCode262'),
                                     "name": lang.ASSET_CRITICALITY_CODE,
-                                    "url": "app.codemaintenance.assetcriticalitycode.assetcriticalitycodequery", //TODO: url
+                                    "url": "app.codemaintenance.assetcriticalitycode.assetcriticalitycodequery",
                                     "accessType": this.userData.menuAccessMap["GTfrmGtToolCriticalityCode262"] ? this.userData.menuAccessMap["GTfrmGtToolCriticalityCode262"].accessType : "N"
                                 }  ,                                
                                 {
                                     "isVisible": this.userCanViewPage('GTfrmGtToolLimitationCode262'),
                                     "name": lang.ASSET_LIMITATION,
-                                    "url": "app.codemaintenance.assetlimitation.assetlimitationquery", //TODO: url
+                                    "url": "app.codemaintenance.assetlimitation.assetlimitationquery",
                                     "accessType": this.userData.menuAccessMap["GTfrmGtToolLimitationCode262"] ? this.userData.menuAccessMap["GTfrmGtToolLimitationCode262"].accessType : "N"
                                 }  ,                                
                                 {
@@ -2830,49 +2830,49 @@ class AppController extends ComponentController {
                                 {
                                     "isVisible": this.userCanViewPage('GTfrmGtFedSupplyClass262'),
                                     "name": lang.FEDERAL_SUPPLY_CLASSIFICATION,
-                                    "url": "app.codemaintenance.federalsupplyclassification.federalsupplyclassificationquery", //TODO: url
+                                    "url": "app.codemaintenance.federalsupplyclassification.federalsupplyclassificationquery",
                                     "accessType": this.userData.menuAccessMap["GTfrmGtFedSupplyClass262"] ? this.userData.menuAccessMap["GTfrmGtFedSupplyClass262"].accessType : "N"
                                 }  ,                                
                                 {
                                     "isVisible": this.userCanViewPage('GTfrmGtFedSupplyCode262'),
                                     "name": lang.FEDERAL_SUPPLY_CODE,
-                                    "url": "app.codemaintenance.federalsupplycode.federalsupplycodequery", //TODO: url
+                                    "url": "app.codemaintenance.federalsupplycode.federalsupplycodequery",
                                     "accessType": this.userData.menuAccessMap["GTfrmGtFedSupplyCode262"] ? this.userData.menuAccessMap["GTfrmGtFedSupplyCode262"].accessType : "N"
                                 }  ,                                
                                 {
                                     "isVisible": this.userCanViewPage('GTfrmIndustrialSecClassification262'),
                                     "name": lang.INDUSTRIAL_SECURITY_CLASSIFICATION,
-                                    "url": "#", //TODO: url
+                                    "url": "app.codemaintenance.industrialsecurityclassification.industrialsecurityclassificationquery",
                                     "accessType": this.userData.menuAccessMap["GTfrmIndustrialSecClassification262"] ? this.userData.menuAccessMap["GTfrmIndustrialSecClassification262"].accessType : "N"
                                 }  ,                                
                                 {
                                     "isVisible": this.userCanViewPage('GTfrmGTIntervalType262'),
                                     "name": lang.INTERVAL_TYPE,
-                                    "url": "#", //TODO: url
+                                    "url": "app.codemaintenance.intervaltype.intervaltypequery",
                                     "accessType": this.userData.menuAccessMap["GTfrmGTIntervalType262"] ? this.userData.menuAccessMap["GTfrmGTIntervalType262"].accessType : "N"
                                 }  ,                                
                                 {
                                     "isVisible": this.userCanViewPage('GTfrmGtCommCode262'),
                                     "name": lang.PROCEDURE_CODE,
-                                    "url": "#", //TODO: url
+                                    "url": "app.codemaintenance.programcode.programcodequery",
                                     "accessType": this.userData.menuAccessMap["GTfrmGtCommCode262"] ? this.userData.menuAccessMap["GTfrmGtCommCode262"].accessType : "N"
                                 }  ,                                
                                 {
                                     "isVisible": this.userCanViewPage('GTfrmGtRepairCodes262'),
                                     "name": lang.REPAIR,
-                                    "url": "#", //TODO: url
+                                    "url": "app.codemaintenance.repair.repairquery",
                                     "accessType": this.userData.menuAccessMap["GTfrmGtRepairCodes262"] ? this.userData.menuAccessMap["GTfrmGtRepairCodes262"].accessType : "N"
                                 }  ,                                
                                 {
                                     "isVisible": this.userCanViewPage('GTfrmGtStockRooms262'),
                                     "name": lang.STOCK_ROOM,
-                                    "url": "#", //TODO: url
+                                    "url": "app.codemaintenance.stockroom.stockroomquery",
                                     "accessType": this.userData.menuAccessMap["GTfrmGtStockRooms262"] ? this.userData.menuAccessMap["GTfrmGtStockRooms262"].accessType : "N"
                                 } ,                                
                                 {
                                     "isVisible": this.userCanViewPage('GTfrmGtLocationCodes262'),
                                     "name": lang.STOCK_ROOM_LOCATION,
-                                    "url": "#", //TODO: url
+                                    "url": "app.codemaintenance.stockroomlocation.stockroomlocationquery",
                                     "accessType": this.userData.menuAccessMap["GTfrmGtLocationCodes262"] ? this.userData.menuAccessMap["GTfrmGtLocationCodes262"].accessType : "N"
                                 }                                
                             ]

@@ -1,4 +1,4 @@
-// LINT_TAG 95254B4093C5D4CBC7351F79E9AECFC60C4825F3DFCE645348170AC2AD3D8598
+// LINT_TAG 5C856F32AFDED753CAAF543E346665790C01E47876076C85D9AC53BCEDF9EC1D
 'use strict';
 import AssetCategoryController from '../assetCategory.controller'
 
@@ -22,13 +22,10 @@ class AssetCategoryFormViewController extends AssetCategoryController {
 
         if(this.domain.recordEdited){
             this.record = {
+                category: this.domain.queryData.category,
+                categoryDesc: this.domain.queryData.categoryDesc,
+                RStatus: this.domain.active == true ? "A" : "I",
                 businessUnit: this.userData.businessUnit,
-                appliesToAm: 'T',
-                appliesToIp: 'T',
-                appliesToRi: 'T',
-                appliesToNc: 'T',
-                appliesToCa: 'T',
-                appliesToDm: 'T'
             }
         }
 
@@ -38,7 +35,7 @@ class AssetCategoryFormViewController extends AssetCategoryController {
             self.record = angular.copy(self.domain.currentSelectedRecord);
         } );
         $scope.$on( 'SAVE_DATA', function ( ) {
-            if(self.record.assetCategory && self.record.assetCategory != ""){
+            if(self.record.categoryDesc && self.record.categoryDesc != ""){
                 self.saveData(self.record);
             }else{
                 self.warningMessage = self.vari[0].ENTER_FACTORY_CODE;

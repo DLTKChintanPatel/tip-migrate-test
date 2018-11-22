@@ -1,4 +1,4 @@
-// LINT_TAG 959BD04BE08A61D1E1B913E486D762F70FDB927D617FCC12235A22E8BECD4185
+// LINT_TAG 6B42E0A67BB5EEB40B01A6EF9D4A5B0DD0A04185591337C4A1A9FBEC2CF611C3
 'use strict';
 import $log from 'hlog';
 import AssetCategoryController from '../assetCategory.controller'
@@ -26,16 +26,11 @@ class AssetCategoryQueryController extends AssetCategoryController {
     queryData(){
         $log.info( 'queryData' );
         let params = {
-            assetCode: this.domain.queryData.assetCode,
-            assetDesc: this.domain.queryData.assetDesc,
+            category: this.domain.queryData.category,
+            categoryDesc: this.domain.queryData.categoryDesc,
             RStatus: this.domain.active == true ? "A" : "I",
             businessUnit: this.userData.businessUnit,
-            appliesToAm: this.convertCheckbox(this.domain.queryData.appliesToAm),
-            appliesToIp: this.convertCheckbox(this.domain.queryData.appliesToIp),
-            appliesToRi: this.convertCheckbox(this.domain.queryData.appliesToRi),
-            appliesToNc: this.convertCheckbox(this.domain.queryData.appliesToNc),
-            appliesToCa: this.convertCheckbox(this.domain.queryData.appliesToCa),
-            appliesToDm: this.convertCheckbox(this.domain.queryData.appliesToDm)
+           
         };
         this.listAssetCategory( params )
             .then( data => {
@@ -44,7 +39,7 @@ class AssetCategoryQueryController extends AssetCategoryController {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     angular.element('#warningMesslistAssetCategoryQuery').modal('show');
                 } else {
-                    this.domain.originalGridData = data.gAssetCategotyList;
+                    this.domain.originalGridData = data.gtCategoryList;
                     this.domain.currentRecordIndex = null;
                     this.domain.currentSelectedRecord = null;
                     this.navToListTab();

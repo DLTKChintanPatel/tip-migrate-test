@@ -1,4 +1,4 @@
-// LINT_TAG 2455A7BB4D719797CDD40E03E53F982C8BB4087CA7C48E66C05C2461DDF8CA2C
+// LINT_TAG B0863E4DB7E246C0BE1AA27BF0160C7AEF67BD4B0908635DC06FBDF534A2FEC1
 'use strict';
 import $log from 'hlog';
 import AssetCategoryController from '../assetCategory.controller'
@@ -90,63 +90,27 @@ class AssetCategoryListController extends AssetCategoryController {
         let columns = [
            {            
                alignment: 'center',
-               dataField: 'assetcategory',
+               dataField: 'category',
                caption: lang.ASSET_CATEGORY
            }, 
            {            
                 alignment: 'center',
-                dataField: 'assetcategoryDesc',
+                dataField: 'categoryDesc',
                 caption: lang.DESCRIPTION
 
            },
            {            
             alignment: 'center',
-            dataField: 'Use/StandardToolonInspections',
-            caption: lang.USE_STANDARD_TOOL_ON_INSPECTION
+            dataField: 'RStatus',
+            caption: lang.ACTIVE
 
-            },
-            {            
-                alignment: 'center',
-                dataField: 'PreventTransactionCheckout',
-                caption: lang.PREVENT_TRANSACTION_CHECKOUT
-
-           },
+          },
            {            
-            alignment: 'center',
-            dataField: 'outbyEmployeeTransactions',
-            caption: lang.OUT_BY_EMPLOYEE_TRANSACTIONS
-
-            },
-            {            
                 alignment: 'center',
-                dataField: 'outtoSupplierTransactions',
-                caption: lang.OUT_TO_SUPPLIER_TRANSACTIONS
+                dataField: 'businessUnit',
+                caption: lang.BUSINESS_UNIT
 
-            },
-            {            
-                alignment: 'center',
-                dataField: 'transferOutTransactions',
-                caption: lang.TRANSFER_OUT_TRANSACTION
-
-            },
-            {            
-                alignment: 'center',
-                dataField: 'filterAssetpopulatingonsystemReports',
-                caption: lang.FILTER_ASSET_WITH_THIS_STATUS 
-
-            }
-            // },
-            // {            
-            //     alignment: 'center',
-            //     dataField: 'appliesToAm',
-            //     caption: lang.APPLIES_TO_AM,
-            //     calculateCellValue: function (data) {
-            //         let cellvalue = (data.appliesToAm == 'T' || data.appliesToAm == true)? true: false;
-            //         return cellvalue;
-            //     },
-            // },
-           
-            
+           }
         ]
         return columns;
     }

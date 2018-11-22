@@ -1,4 +1,4 @@
-// LINT_TAG 629C2D0BA8C270E0830359442A6E0FFD611997DA6D8B610148256CE51A13D70B
+// LINT_TAG 215ABA914D4FCFD03DDBFDCBD4E4EDFB9CDA3B311AD7AA2C66633B86C292A059
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4523,10 +4523,11 @@ class DataService {
         return this.doPut( 'cm/updateSaveFactoryCode', params );
     }
 
-    listFactoryCodes(params) {
-        return this.doPut("cm/listFactoryCodes", params);
-    }
-
+     listFactoryCodes(params) {
+         return this.doPut("cm/listFactoryCodes", params);
+     }
+    
+    
     saveUpdateCommodityCode( params ){
         return this.doPut( 'cm/updateSaveCommodityCode', params );
     }
@@ -4698,6 +4699,33 @@ class DataService {
     getAuditTypeHistory(params) {
         return this.doPut('audit/getAuditTypeHistory', params);
     }
+
+
+    saveUpdateAssetStatus( params ){
+         return this.doPut( 'cm/saveOrUpdateAssetStatusQueryScreen', params );
+    }
+   
+     listAssetStatus(params) {
+        return this.doPut("cm/assetStatusQueryScreen", params);
+    }
+
+    saveUpdateAssetCategory( params ){
+        return this.doPut( 'cm/saveOrUpdateAssetStatusQueryScreen', params );
+   }
+  
+   listAssetCategory(params) {
+       return this.doPut("cm/assetCategory", params);
+   }
+
+   listAssetClassification( params ) {
+    return this.doPut("cm/getAssetClassification", params);
+   }
+
+   
+   
+
+    
+     
 
     static factory ( $q, $http, restService ) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
