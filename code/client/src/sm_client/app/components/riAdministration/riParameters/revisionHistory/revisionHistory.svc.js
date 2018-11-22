@@ -1,4 +1,4 @@
-// LINT_TAG 3EBD6A0A2F6E622AD71C675614BE27D98393C6C24FCD4F887054CD60DDC8519A
+// LINT_TAG E46F98BA4FCE2416E581E841800B4A66D7CDB64F25696BE07EFDB897CFB755B1
 'use strict';
 
 class RevisionHistoryService {
@@ -7,8 +7,7 @@ class RevisionHistoryService {
     }
 
     getListGridColumns(lang) {
-        let columns = [
-            {
+        let columns = [{
                 alignment: 'center',
                 dataField: 'risetupSn',
                 caption: lang.REVISION
@@ -18,7 +17,7 @@ class RevisionHistoryService {
                 dataField: 'revisionDate',
                 caption: lang.DATE_REVISED,
                 calculateCellValue: (data) => {
-                    let cellValue = this.dateToFrmtDateDetailed(data.revisionDate);
+                    let cellValue = (data) ? this.dateToFrmtDateDetailed(data.revisionDate) : '';
                     return cellValue;
                 },
             },

@@ -1,4 +1,4 @@
-// LINT_TAG 87A88DD812305FE0DCE9AE1E9BC878E0F163B12C4432581711E376C1AF0085B7
+// LINT_TAG C763BB7C12A16819792F78444E5D9D4B9C2CE007EC052081FE6E49D12F6D1CC0
 'use strict';
 import $log from 'hlog';
 import RiParametersController from '../riParameters.controller';
@@ -18,6 +18,7 @@ class ValidationController extends RiParametersController {
 
         $scope.$on('RI_REVISION_HISTORY_RECORD_CHANGED', function (event, arg) {});
         this.validateOptions = ['O','L','V','N'];
+        this.nmpOptions = ['N','M','P'];
     }
 
 }

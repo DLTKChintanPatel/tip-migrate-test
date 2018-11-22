@@ -1,4 +1,4 @@
-// LINT_TAG E427DCF0D80B28BAAA25C22FA02F4249317596453830AE904EC11A3AF587673D
+// LINT_TAG AA21E2D4E8DB546604DE8197DE6E2AE2B1C1866DC298A20ACEAEBB063FBE9E7
 'use strict';
 import RiParametersController from './riParameters.controller';
 class RiParametersStateController extends RiParametersController {
@@ -14,7 +14,10 @@ class RiParametersStateController extends RiParametersController {
     }
 
     prevRecord() {
-        if (this.checkNavigationValidity()) return;
+        if (this.checkNavigationValidity()) {
+            this.openSaveCancelWarningModal();
+            return;
+        }
 
         if (this.domain.currentRevisionHistoryGridResults && this.domain.currentRevisionHistoryGridResults.length > 1 && this.domain.currentRevisionHistoryIndex > 0) {
             this.domain.currentRevisionHistoryIndex--;
@@ -23,7 +26,10 @@ class RiParametersStateController extends RiParametersController {
     }
 
     nextRecord() {
-        if (this.checkNavigationValidity()) return;
+        if (this.checkNavigationValidity()) {
+            this.openSaveCancelWarningModal();
+            return;
+        }
 
         if (this.domain.currentRevisionHistoryGridResults && this.domain.currentRevisionHistoryGridResults.length > 1 && this.domain.currentRevisionHistoryIndex < this.domain.currentRevisionHistoryGridResults.length - 1) {
             this.domain.currentRevisionHistoryIndex++;
@@ -32,7 +38,10 @@ class RiParametersStateController extends RiParametersController {
     }
 
     firstRecord() {
-        if (this.checkNavigationValidity()) return;
+        if (this.checkNavigationValidity()) {
+            this.openSaveCancelWarningModal();
+            return;
+        }
 
         if (this.domain.currentRevisionHistoryGridResults && this.domain.currentRevisionHistoryGridResults.length > 1) {
             this.domain.currentRevisionHistoryIndex = 0;
@@ -41,7 +50,10 @@ class RiParametersStateController extends RiParametersController {
     }
 
     lastRecord() {
-        if (this.checkNavigationValidity()) return;
+        if (this.checkNavigationValidity()) {
+            this.openSaveCancelWarningModal();
+            return;
+        }
 
         if (this.domain.currentRevisionHistoryGridResults && this.domain.currentRevisionHistoryGridResults.length > 1) {
             this.domain.currentRevisionHistoryIndex = this.domain.currentRevisionHistoryGridResults.length - 1;

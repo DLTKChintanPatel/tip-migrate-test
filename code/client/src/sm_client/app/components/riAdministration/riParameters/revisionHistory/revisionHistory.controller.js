@@ -1,4 +1,4 @@
-// LINT_TAG 61C4217A9A04F15D988399D8502DCD31249445F1D4C806889B431C0846A37F0D
+// LINT_TAG 3D9022C1E4F683A1981BAC1805C48B7C631EBAE13FEC51CB3287894BF1D22B18
 'use strict';
 import $log from 'hlog';
 import RiParametersController from '../riParameters.controller'
@@ -117,11 +117,6 @@ class RevisionHistoryController extends RiParametersController {
         };
         gridConfig.onRowClick = (e) => {
             if (gridDoubleClick(e)) {
-                // TODO: Remove this once valid data comes
-                this.domain.currentSelectedRevision = {
-                    ...this.domain.currentSelectedRevision,
-                    ...this.domain.riSetup,
-                };
                 this.$state.go('app.riparameters.activation');
             } else {
                 this.domain.currentSelectedRevision = e.data

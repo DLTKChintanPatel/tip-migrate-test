@@ -1,4 +1,4 @@
-// LINT_TAG BBB17D93CF33CFF7268273CE12F4B8135BE49EB04BE7AC05B18D54D685342EA5
+// LINT_TAG A034655554A0D6494D6A158C1866C9D97556B1844095F05623D01A8A743FEF05
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -53,19 +53,37 @@ class RiParametersController extends ComponentController {
                     });
                 } else {
                     this.domain.setRiSetup(data.riSetup);
-                    this.domain.revisionHistoryData = data.historyList;
+                    return this.getAllRiSetupVersion(data.historyList);
                 }
             });
     }
 
+    getAllRiSetupVersion(revisionHistoryData) {
+        let allPromises = [];
+        revisionHistoryData.forEach((revisionData,index) => {
+            let params = {
+                businessUnit: this.userData.businessUnit,
+                risetupSn: revisionData.risetupSn,
+            };
+            allPromises.push(
+                this.riParametersService.getRiSetupVersion(params).then(data => {
+                    this.domain.revisionHistoryData[index] = {
+                        ...revisionData,
+                        ...data.riSetup,
+                    };
+                })
+            );
+        });
+        return Promise.all(allPromises);
+    }
+
     checkNavigationValidity() {
-        // TODO:
-        return false;
+        return this.domain.recordIsEdited;
     }
 
     openSaveCancelWarningModal() {
         this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
-        // TODO: show warning modal
+        angular.element('#riparameterspwarningmodal').modal('show');
     }
 
     valueChanged() {
@@ -78,11 +96,10 @@ class RiParametersController extends ComponentController {
         switch (eventType) {
             case "stateChange":
                 super.cleanup();
-                $log.info("goingtostate=", super.getGoingToState());
-                if (this.checkNavigationValidity()) {
+                if (super.getGoingToState() == 'app.riparameters.revisionhistory' && this.checkNavigationValidity()) {
                     event.preventDefault();
                     this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
-                    // TODO: show warning modal
+                    this.openSaveCancelWarningModal();
                 }
                 doLogout = false;
                 break;
@@ -229,7 +246,19 @@ class RiParametersController extends ComponentController {
             useItemMasterCommRefNum: 'F',
             firstRcptKeyRel: 'S',
             skipLotKeyRel: 'S',
-            autoSampKeyRel: 'S'
+            autoSampKeyRel: 'S',
+            editExpirDate: 'F',
+            checkPartRev: 'N',
+            forceRiMaintCmnts: 'F',
+            invokeTraceControl: 'P',
+            checkDupPnSn: 'M',
+            reqPoLineNumSi: 'F',
+            reqInspectorAttach: 'F',
+            reqInspectorRemarks: 'N',
+            poInspRequiredValidate: 'N',
+            lockInspectionRequired: 'F',
+            gageValidate: 'O',
+            toolNumbersEntered: 'N'
         }
         return defaultValue;
     }

@@ -1,4 +1,4 @@
-// LINT_TAG 1AE7B4F63DAEF5533BE3D063C8F53F1CC4C52FAB5745354D7EEEB25E0F4EB898
+// LINT_TAG DB026C0837DE3FEA756BAB175E8B164A6539827B4E74D318F380209E582A7857
 'use strict';
 import $log from 'hlog';
 import RiParametersController from '../riParameters.controller';
@@ -27,10 +27,12 @@ class CommentsController extends RiParametersController {
         this.scope.$on('CANCEL_RI_PARAMETERS_CHANGES', () => {
             this.setContentEditableAttributes();
             this.loadMemoFields();
+            this.getAttachmentSettings();
         });
         this.scope.$on('SAVE_RI_PARAMETERS_CHANGES', () => {
             this.setContentEditableAttributes();
             this.loadMemoFields();
+            this.getAttachmentSettings();
         });
     }
 
@@ -69,7 +71,7 @@ class CommentsController extends RiParametersController {
 
     getAttachmentSettings() {
         this.commentsAttachSettings = {
-            "isViewOnly": false,
+            "isViewOnly": !this.domain.recordIsEdited,
             "moduleType": "RI",
             "canInsertAttachment": false,
             "maxAttachmentSize": 0,
@@ -80,6 +82,10 @@ class CommentsController extends RiParametersController {
             "viewingDoc": false,
         };
         this.setupAttachBars(this.commentsAttachSettings);
+    }
+
+    commentsAttachmentSaveEvent(attachmentGrp) {
+        this.domain.currentSelectedRevision.attachmentGrp = attachmentGrp;
     }
 
 }

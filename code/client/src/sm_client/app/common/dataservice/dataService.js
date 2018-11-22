@@ -1,4 +1,4 @@
-// LINT_TAG 830DBDB8CD2EDE9F9FBC37482E1679D9FFDFAD6364F325368E96589C57321F06
+// LINT_TAG 155CD131F369191C9BEA7B6F138AFDCB715DF9BE48965FF82AC08EFE18ED6359
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4714,6 +4714,14 @@ class DataService {
 
     getRiSetup(params) {
         return this.doPut('ri/getRiSetup',params);
+    }
+
+    saveRiSetup(params) {
+        return this.doPut('ri/saveRiSetup', params);
+    }
+
+    getRiSetupVersion(params) {
+        return this.doPut('ri/getRiSetupVersion', params);
     }
 
     static factory ( $q, $http, restService ) {
