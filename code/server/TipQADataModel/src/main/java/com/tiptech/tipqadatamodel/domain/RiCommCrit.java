@@ -1,4 +1,4 @@
-// LINT_TAG 8CAF37AE8FD3325F349204BE5B7FCC1E222420E8A83577A13461FB7C198F3B8F
+// LINT_TAG BDF6029F0A6CB85EB670F3E1F5A7D92CD4396E81FFF98CF3F5E1438BB3D1F3C3
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -70,6 +70,15 @@ public class RiCommCrit  extends DomainBase implements RiCommCritIntfc{
      private String allowAttributeSpecs;
      private String defectLocation;
      private Long minimumDecimalPrecision;
+     // Non DB fields
+     private String isInstTextRevised;
+     private String isDmTempAttachmentRevised;
+     private String isVisibleAttachmentRevised;
+     private String instAttachmentRevised;
+     private String instText;
+     private String reviewText;
+     private String isApprovedByModified;
+     private String isCompletedByModified;
 
     public RiCommCrit() {
     }
@@ -147,6 +156,68 @@ public class RiCommCrit  extends DomainBase implements RiCommCritIntfc{
        this.allowAttributeSpecs = allowAttributeSpecs;
        this.defectLocation = defectLocation;
     }
+
+    public RiCommCrit(long riCommCritPk, String critCode, Long critRev, String critDesc, BigDecimal aql, String measurementReq, Date critDate, String whoModified, BigDecimal specMin, BigDecimal specMax, BigDecimal target, String planCode, String units2, String firstarticle, String lotByLot, String classification, String inspectionLevel, String periodicInsp, Long percentQty, String skillLevel, Long instMtsn, String engineering, String appliesToCertify, Long critSn, String sourceInsp, Long spcCritSn, long attachmentGrp, String businessUnit, String approvedBy, Date dateApproved, String critStatus, String accountability, String referenceLocation, long attachmentGrpTemplate, BigDecimal negativeTolerance, BigDecimal bilateralTolerance, BigDecimal positiveTolerance, String measurementType, String toleranceType, String preloadQtyType, Long numberRowsPerPiece, long attachmentGrpViewable, String gdtPrimary, String gdtDescription, String toolNumbersRequired, Long minimumNumberToolsRequired, String allowAttributeSpecs, String defectLocation, Long minimumDecimalPrecision, String isInstTextRevised, String isDmTempAttachmentRevised, String isVisibleAttachmentRevised, String instAttachmentRevised, String instText, String reviewText, String isApprovedByModified, String isCompletedByModified) {
+        this.riCommCritPk = riCommCritPk;
+        this.critCode = critCode;
+        this.critRev = critRev;
+        this.critDesc = critDesc;
+        this.aql = aql;
+        this.measurementReq = measurementReq;
+        this.critDate = critDate;
+        this.whoModified = whoModified;
+        this.specMin = specMin;
+        this.specMax = specMax;
+        this.target = target;
+        this.planCode = planCode;
+        this.units2 = units2;
+        this.firstarticle = firstarticle;
+        this.lotByLot = lotByLot;
+        this.classification = classification;
+        this.inspectionLevel = inspectionLevel;
+        this.periodicInsp = periodicInsp;
+        this.percentQty = percentQty;
+        this.skillLevel = skillLevel;
+        this.instMtsn = instMtsn;
+        this.engineering = engineering;
+        this.appliesToCertify = appliesToCertify;
+        this.critSn = critSn;
+        this.sourceInsp = sourceInsp;
+        this.spcCritSn = spcCritSn;
+        this.attachmentGrp = attachmentGrp;
+        this.businessUnit = businessUnit;
+        this.approvedBy = approvedBy;
+        this.dateApproved = dateApproved;
+        this.critStatus = critStatus;
+        this.accountability = accountability;
+        this.referenceLocation = referenceLocation;
+        this.attachmentGrpTemplate = attachmentGrpTemplate;
+        this.negativeTolerance = negativeTolerance;
+        this.bilateralTolerance = bilateralTolerance;
+        this.positiveTolerance = positiveTolerance;
+        this.measurementType = measurementType;
+        this.toleranceType = toleranceType;
+        this.preloadQtyType = preloadQtyType;
+        this.numberRowsPerPiece = numberRowsPerPiece;
+        this.attachmentGrpViewable = attachmentGrpViewable;
+        this.gdtPrimary = gdtPrimary;
+        this.gdtDescription = gdtDescription;
+        this.toolNumbersRequired = toolNumbersRequired;
+        this.minimumNumberToolsRequired = minimumNumberToolsRequired;
+        this.allowAttributeSpecs = allowAttributeSpecs;
+        this.defectLocation = defectLocation;
+        this.minimumDecimalPrecision = minimumDecimalPrecision;
+        this.isInstTextRevised = isInstTextRevised;
+        this.isDmTempAttachmentRevised = isDmTempAttachmentRevised;
+        this.isVisibleAttachmentRevised = isVisibleAttachmentRevised;
+        this.instAttachmentRevised = instAttachmentRevised;
+        this.instText = instText;
+        this.reviewText = reviewText;
+        this.isApprovedByModified = isApprovedByModified;
+        this.isCompletedByModified = isCompletedByModified;
+    }
+    
+    
     
     public Long getMinimumDecimalPrecision() {
         return minimumDecimalPrecision;
@@ -492,6 +563,72 @@ public class RiCommCrit  extends DomainBase implements RiCommCritIntfc{
     public void setDefectLocation(String defectLocation) {
         this.defectLocation = defectLocation;
     }
+
+    public String getIsInstTextRevised() {
+        return isInstTextRevised;
+    }
+
+    public void setIsInstTextRevised(String isInstTextRevised) {
+        this.isInstTextRevised = isInstTextRevised;
+    }
+
+    public String getIsDmTempAttachmentRevised() {
+        return isDmTempAttachmentRevised;
+    }
+
+    public void setIsDmTempAttachmentRevised(String isDmTempAttachmentRevised) {
+        this.isDmTempAttachmentRevised = isDmTempAttachmentRevised;
+    }
+
+    public String getIsVisibleAttachmentRevised() {
+        return isVisibleAttachmentRevised;
+    }
+
+    public void setIsVisibleAttachmentRevised(String isVisibleAttachmentRevised) {
+        this.isVisibleAttachmentRevised = isVisibleAttachmentRevised;
+    }
+
+    public String getInstAttachmentRevised() {
+        return instAttachmentRevised;
+    }
+
+    public void setInstAttachmentRevised(String instAttachmentRevised) {
+        this.instAttachmentRevised = instAttachmentRevised;
+    }
+
+    public String getInstText() {
+        return instText;
+    }
+
+    public void setInstText(String instText) {
+        this.instText = instText;
+    }
+
+    public String getReviewText() {
+        return reviewText;
+    }
+
+    public void setReviewText(String reviewText) {
+        this.reviewText = reviewText;
+    }
+
+    public String getIsApprovedByModified() {
+        return isApprovedByModified;
+    }
+
+    public void setIsApprovedByModified(String isApprovedByModified) {
+        this.isApprovedByModified = isApprovedByModified;
+    }
+
+    public String getIsCompletedByModified() {
+        return isCompletedByModified;
+    }
+
+    public void setIsCompletedByModified(String isCompletedByModified) {
+        this.isCompletedByModified = isCompletedByModified;
+    }
+    
+    
 
     @Override
     public long getPk() {

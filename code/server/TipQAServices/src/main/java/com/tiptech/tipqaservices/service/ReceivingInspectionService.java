@@ -1,4 +1,4 @@
-// LINT_TAG F69409A12B57E25F34D2219BCFAD801F1FD36EF6DFA32ABF37B9CB559CFCB5F3
+// LINT_TAG 19C85B6B83F2649D87447E9DB6D4AF43248A4224F829ED5DFD423FC36F61570
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -56,6 +56,7 @@ import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.ProjectAccess;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import com.tiptech.tipqaservices.dto.BusinessUnitOnlyRequestDTO;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.MemoResponseDTO;
@@ -68,9 +69,12 @@ import com.tiptech.tipqaservices.dto.RISetupVersionRequestDTO;
 import com.tiptech.tipqaservices.dto.ReceivingInspectionRequestDTO;
 import com.tiptech.tipqaservices.enums.ValidationType;
 import static com.tiptech.tipqaservices.util.DebugUtility.objToString;
+import com.tiptech.tipqaservices.util.HtmlToRtfConverter;
 import com.tiptech.tipqaservices.util.ResultAndMessage;
+import java.io.IOException;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
+import java.security.InvalidParameterException;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.HashMap;
@@ -168,6 +172,9 @@ public class ReceivingInspectionService {
 
     @Autowired
     private ValidationService validationService;
+    
+    @Autowired
+    private HtmlToRtfConverter htmlToRtfConverter;
 
     private void copyClause(Session session, long risn, String businessUnit, String clauseCode, Long srcMtsn, String srcBusinessUnit, Long srcAttachmentGrp) throws Exception {
         RiReceiverClause riClause = new RiReceiverClause();
@@ -1665,6 +1672,20 @@ public class ReceivingInspectionService {
 
         RiSetupResponseDTO response = receivingDAO.getRiSetup(req.getRiSetup().getBusinessUnit());
         return response;
+    }
+    
+    public long saveMemoText(String htmlStringMemo, String businessUnit, Long instMtsn) throws InvalidParameterException, IOException{
+        String instTextInRtf = isNullorEmpty(htmlStringMemo)? "" : htmlToRtfConverter.covertHTMLToRTF(htmlStringMemo);
+        long tempMtsn;
+
+        if (instMtsn == null) {
+                tempMtsn = 0;
+        } else {
+                tempMtsn = instMtsn;
+        }
+        //TODO lgh: check to see if memo text is already the same?
+        long mtsn = memosDAO.updateMemo("RI", instTextInRtf, businessUnit, tempMtsn);
+        return mtsn;
     }
 
 }
