@@ -1,4 +1,4 @@
-// LINT_TAG 5AB94BC4D2082301ED6DDAE2FFAACFF45186537F80867F9377A2E7747569C753
+// LINT_TAG D48F70F1095CD748380ADE444D42223E5A8CB75B2C6C196142077A42242D847B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1334,18 +1334,14 @@ public class CorrectiveActionDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sb = new StringBuilder( 2048 );
         
-        sb.append(" SELECT DISTINCT " + joinCa + " as groupRow, COUNT( DISTINCT ca.CASN ) as groupCount, de." + groupDesc + " as description \n"
-                + " FROM CORRECT ca \n"
-                + " LEFT JOIN CALINE_D lnd ON ca.BUSINESS_UNIT = lnd.BUSINESS_UNIT and ca.CASN = lnd.CASN \n" 
-                + " LEFT JOIN CALINE_CA_CO lncaco ON ca.BUSINESS_UNIT = lncaco.BUSINESS_UNIT and ca.CASN = lncaco.CASN \n" 
-                + " LEFT JOIN " + groupTable + " de ON ca.BUSINESS_UNIT = de.BUSINESS_UNIT and " + joinCa + " = de." + joinGroup + " \n" 
-                + " WHERE ca.BUSINESS_UNIT in :businessUnitList \n");
-        if(req.getCaType() != null && !req.getCaType().isEmpty()) {
-                sb.append(" and ca.CA_TYPE in :caType \n");
-        }
-        if(req.getCaStatus() != null && !req.getCaStatus().isEmpty()) {
-                sb.append(" and ca.CA_STATUS in :caStatus \n");
-        }
+        sb.append(" SELECT DISTINCT " + joinCa + " as groupRow, COUNT( DISTINCT ca.NCSN ) as groupCount, de." + groupDesc + " as description \n"
+                + " FROM CORRECT as ca \n"
+                + " LEFT JOIN CALINE_D as lnd ON ca.BUSINESS_UNIT = lnd.BUSINESS_UNIT and ca.NCSN = lnd.cCASN \n" 
+                + " LEFT JOIN CALINE_CA_CO as lncaco ON ca.BUSINESS_UNIT = ln.BUSINESS_UNIT and ca.NCSN = ln.CASN \n" 
+                + " LEFT JOIN " + groupTable + " as de ON ca.BUSINESS_UNIT = de.BUSINESS_UNIT and " + joinCa + " = de." + joinGroup + " \n" 
+                + " WHERE ca.BUSINESS_UNIT in :businessUnitList \n" 
+                + " and ca.CA_TYPE in :caType \n"
+                + " and ca.CA_STATUS in :caStatus \n");
         
         //allow blank groups 
         if(req.isShowBlank()== false){
@@ -1356,19 +1352,13 @@ public class CorrectiveActionDAO extends BaseDAO {
         sb.append(caParetoCorrectSelectSql(req));
         
         sb.append(" GROUP BY " + joinCa + ", de." + groupDesc + " \n" 
-                + " HAVING COUNT( DISTINCT ca.CASN ) >= :minPareto \n" 
+                + " HAVING COUNT( * ) > :minPareto \n" 
                 + " ORDER BY groupCount DESC \n" );
-        
-        System.out.println(sb.toString());
-        
+
         NativeQuery query = session.createNativeQuery( sb.toString() );
         query.setParameterList("businessUnitList", businessUnitList);
-        if(req.getCaStatus() != null && !req.getCaStatus().isEmpty()) {
-            query.setParameterList("caStatus", req.getCaStatus());
-        }
-        if(req.getCaType() != null && !req.getCaType().isEmpty()) {
-            query.setParameterList("caType", req.getCaType());
-        }
+        query.setParameterList("caStatus", req.getCaStatus());
+        query.setParameterList("caType", req.getCaType());
         query.setParameter("minPareto", req.getMinPareto());
         List<Object[]> qlist = query.list();
         
@@ -1389,17 +1379,13 @@ public class CorrectiveActionDAO extends BaseDAO {
         StringBuilder sb = new StringBuilder( 2048 );
 
         sb.append(" SELECT DISTINCT ca.CANUMBER, ca.CA_STATUS, ca.CA_DATE_CREAT, ca.CA_SUMMARY, ca.CASN \n"
-                + " FROM CORRECT ca \n"
-                + " LEFT JOIN CALINE_D lnd ON ca.BUSINESS_UNIT = lnd.BUSINESS_UNIT and ca.NCSN = lnd.cCASN \n" 
-                + " LEFT JOIN CALINE_CA_CO lncaco ON ca.BUSINESS_UNIT = lncaco.BUSINESS_UNIT and ca.NCSN = lncaco.CASN \n" 
-                + " LEFT JOIN " + groupTable + " de ON ca.BUSINESS_UNIT = de.BUSINESS_UNIT and " + joinCa + " = de." + joinGroup + " \n"
-                + " WHERE ca.BUSINESS_UNIT in :businessUnitList \n");
-        if(req.getCaType() != null && !req.getCaType().isEmpty()) {
-                sb.append(" and ca.CA_TYPE in :caType \n");
-        }
-        if(req.getCaStatus() != null && !req.getCaStatus().isEmpty()) {
-                sb.append(" and ca.CA_STATUS in :caStatus \n");
-        }
+                + " FROM CORRECT as ca \n"
+                + " LEFT JOIN CALINE_D as lnd ON ca.BUSINESS_UNIT = lnd.BUSINESS_UNIT and ca.NCSN = lnd.cCASN \n" 
+                + " LEFT JOIN CALINE_CA_CO as lncaco ON ca.BUSINESS_UNIT = ln.BUSINESS_UNIT and ca.NCSN = ln.CASN \n" 
+                + " LEFT JOIN " + groupTable + " as de ON ca.BUSINESS_UNIT = de.BUSINESS_UNIT and " + joinCa + " = de." + joinGroup + " \n"
+                + " WHERE ca.BUSINESS_UNIT in :businessUnitList \n" 
+                + " and ca.CA_TYPE in :caType \n"
+                + " and ca.CA_STATUS in :caStatus \n");
         if(group != null){
            sb.append(" and " + joinCa + " = :group \n" );
         } else {
@@ -1413,12 +1399,8 @@ public class CorrectiveActionDAO extends BaseDAO {
 
         NativeQuery query = session.createNativeQuery( sb.toString() );
         query.setParameterList("businessUnitList", businessUnitList);
-        if(req.getCaStatus() != null && !req.getCaStatus().isEmpty()) {
-            query.setParameterList("caStatus", req.getCaStatus());
-        }
-        if(req.getCaType() != null && !req.getCaType().isEmpty()) {
-            query.setParameterList("caType", req.getCaType());
-        }
+        query.setParameterList("caStatus", req.getCaStatus());
+        query.setParameterList("caType", req.getCaType());
         if(group != null){
             query.setParameter("group", group);
         }
@@ -1443,7 +1425,7 @@ public class CorrectiveActionDAO extends BaseDAO {
         StringBuilder sb = new StringBuilder( 2048 );
 
         sb.append(" SELECT lineD.CA_LETTER \n"
-                + " FROM NCLINE_D lineD \n"
+                + " FROM NCLINE_D as lineD \n"
                 + " WHERE lineD.BUSINESS_UNIT in :businessUnitList \n"
                 + " and lineD.CASN = :casn \n" );
                 
@@ -1467,15 +1449,11 @@ public class CorrectiveActionDAO extends BaseDAO {
         StringBuilder sb = new StringBuilder( 2048 );
         //Quantity Correcting 
         sb.append(" SELECT DISTINCT " + joinCa + " as groupRow, COUNT(*) as qtySum, de." + groupDesc + " as description \n"
-                + " FROM CORRECT ca \n");
-        sb.append(" LEFT JOIN " + groupTable + " de ON ca.BUSINESS_UNIT = de.BUSINESS_UNIT and " + joinCa + " = de." + joinGroup + " \n"
-                + " WHERE ca.BUSINESS_UNIT in :businessUnitList \n");
-        if(req.getCaType() != null && !req.getCaType().isEmpty()) {
-                sb.append(" and ca.CA_TYPE in :caType \n");
-        }
-        if(req.getCaStatus() != null && !req.getCaStatus().isEmpty()) {
-                sb.append(" and ca.CA_STATUS in :caStatus \n");
-        }
+                + " FROM CORRECT as ca \n");
+        sb.append(" LEFT JOIN " + groupTable + " as de ON ca.BUSINESS_UNIT = de.BUSINESS_UNIT and " + joinCa + " = de." + joinGroup + " \n"
+                + " WHERE ca.BUSINESS_UNIT in :businessUnitList \n"
+                + " and ca.CA_TYPE in :ncType \n"
+                + " and ca.CA_STATUS in :ncStatus \n");
 
         sb.append("and " + joinCa + " != '' \n");
         
@@ -1490,12 +1468,8 @@ public class CorrectiveActionDAO extends BaseDAO {
 
         NativeQuery query = session.createNativeQuery( sb.toString() );
         query.setParameterList("businessUnitList", businessUnitList);
-        if(req.getCaStatus() != null && !req.getCaStatus().isEmpty()) {
-            query.setParameterList("caStatus", req.getCaStatus());
-        }
-        if(req.getCaType() != null && !req.getCaType().isEmpty()) {
-            query.setParameterList("caType", req.getCaType());
-        }
+        query.setParameterList("caStatus", req.getCaStatus());
+        query.setParameterList("caType", req.getCaType());
         query.setParameter("minPareto", req.getMinPareto());
         List<Object[]> qlist = query.list();
         
@@ -1512,11 +1486,11 @@ public class CorrectiveActionDAO extends BaseDAO {
     
     private StringBuilder caParetoCorrectSelectSql(CaParetoRequestDTO req){
         StringBuilder sb = new StringBuilder( 2048 );
-        if(!isNull(req.getDateCreatedTo())){
-            sb.append(" and ca.CA_DATE_CREAT <= DATE '" + req.getDateTo() + "' \n");
+        if(!isNullorEmpty(req.getDateTo())){
+            sb.append(" and ca.CA_DATE_CREAT < '" + req.getDateTo() + "' \n");
         }
-        if(!isNull(req.getDateCreatedFrom())){
-            sb.append(" and ca.CA_DATE_CREAT >= DATE '" + req.getDateFrom() + "' \n");
+        if(!isNullorEmpty(req.getDateFrom())){
+            sb.append(" and ca.CA_DATE_CREAT > '" + req.getDateFrom() + "' \n");
         }
         
         if(!isNullorEmpty(req.getCaPn())) {

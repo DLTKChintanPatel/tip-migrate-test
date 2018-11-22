@@ -23,12 +23,14 @@ public class GDepartments  extends DomainBase {
     }
 
     public long getGDepartmentsPk() {
-        return this.GDepartmentsPk;
+        return GDepartmentsPk;
     }
-    
+
     public void setGDepartmentsPk(long GDepartmentsPk) {
         this.GDepartmentsPk = GDepartmentsPk;
     }
+
+    
     public String getDeptCode() {
         return this.deptCode;
     }

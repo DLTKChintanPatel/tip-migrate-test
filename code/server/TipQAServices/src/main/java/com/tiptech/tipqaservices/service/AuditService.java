@@ -1,4 +1,4 @@
-// LINT_TAG 7F8CD0881E09B9AFD61CC5029AA2EB2CAE45362E96AD49879DD0D2687EB7729B
+// LINT_TAG B96096440AF06D3C453F1727EF3837B1B421FE6A7B8C49E784CC0B3C9FB0466F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -64,8 +64,6 @@ import com.tiptech.tipqadatamodel.dto.AmTypeToCommCritAuditListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AmTypeToCommCritDTO;
 import com.tiptech.tipqadatamodel.dto.AmTypeToCommCritListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AmTypeToCommCritListResponseDTO;
-import com.tiptech.tipqadatamodel.dto.AmTypeUpdateSaveRequestDTO;
-import com.tiptech.tipqadatamodel.dto.AmTypeUpdateSaveResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentUpdateRequestDTO;
@@ -744,7 +742,7 @@ public class AuditService {
         
         AmTypeListResponseDTO response = new AmTypeListResponseDTO();
         try {
-            List<AmType> amTypesResp = new ArrayList<>();
+            List<AmTypeDTO> amTypesResp = new ArrayList<>();
             List<AmType> auditTypes = new ArrayList<>();
             List<String> buList = businessUnitService.getAmListOfCBUAndMBU();
             Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
@@ -753,7 +751,7 @@ public class AuditService {
                 auditTypes = auditDAO.getAmTypeForViewing(buList, auditTypesToView, req.getAuditTypeCode(), req.getTypeDesc());
             }
             for (AmType amType : auditTypes) {
-                AmType amTypeDto = new AmType();
+                AmTypeDTO amTypeDto = new AmTypeDTO();
                 BeanUtils.copyProperties(amType, amTypeDto, PropertyHelper.getNullPropertyNames(auditTypes));
                 amTypesResp.add(amTypeDto);
             }
@@ -768,7 +766,7 @@ public class AuditService {
         
         AmTypeListResponseDTO resposne = new AmTypeListResponseDTO();
         try {
-            List<AmType> amTypesResp = new ArrayList<>();
+            List<AmTypeDTO> amTypesResp = new ArrayList<>();
             List<AmType> auditTypes = new ArrayList<>();
             Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
             List<String> auditTypesToEdit = allowDenyMap.get("AMTypesEdit");
@@ -776,7 +774,7 @@ public class AuditService {
                 auditTypes = auditDAO.getAmTypeForEditing(businessUnit, auditTypesToEdit);
             }
             for (AmType amType : auditTypes) {
-                AmType amTypeDto = new AmType();
+                AmTypeDTO amTypeDto = new AmTypeDTO();
                 BeanUtils.copyProperties(amType, amTypeDto, PropertyHelper.getNullPropertyNames(auditTypes));
                 amTypesResp.add(amTypeDto);
             }
@@ -2683,85 +2681,6 @@ public class AuditService {
         AmTypeFindFormResponseDTO response = new AmTypeFindFormResponseDTO();
         List<String> businessUnitList = businessUnitService.getAmListOfCBUAndMBU();
         response.setAuditTypeList(auditDAO.getAmType(req.getAuditTypeCode(), req.getTypeDesc(), businessUnitList));
-        return response;
-    }
-    
-    public AmTypeUpdateSaveResponseDTO updateSaveAmTypeRecord(AmTypeUpdateSaveRequestDTO request) throws Exception{
-        AmTypeUpdateSaveResponseDTO response = new AmTypeUpdateSaveResponseDTO();
-        List<String> businessUnitList = businessUnitService.getAmListOfCBUAndMBU();
-        AmType amType = auditDAO.getAmType(request.getAmType().getAuditTypeCode(), 0, businessUnitList);
-        //is new
-        if(request.getAmType().getAmTypePk()== 0){
-            if(amType.getAmTypePk() == 0){
-                AmType saveType = request.getAmType();
-                BeanUtils.copyProperties(request.getAmType(), saveType);
-                saveType.setTypeRev(1);
-                saveType.setRStatus("A");
-                saveType.setBusinessUnit(request.getBusinessUnit());
-                saveType.setWhoModified(userInfo.getLoginId());
-                saveType.setRevDate(dateUtils.getCurrentDBDate());
-                if (request.isMemoTextEdited()) {
-                    saveType.setCommentsMtsn(memoService.saveMemoHtml("AM", request.getBusinessUnit(), request.getMemoText(), saveType.getCommentsMtsn()));
-                }
-                auditDAO.updateAmType(saveType, true, false, new AmType());
-                response.setAmType(auditDAO.getAmType(request.getAmType().getAuditTypeCode(), 0, businessUnitList));
-            }
-            //if current record is active
-            else if(amType.getRStatus().equals("A")){
-                response.setMessage("DUPLICATE_AUDIT_TYPE_CODE_EXISTS");
-            }
-            else{
-                if(!isNullorEmpty(request.getHistReactivate())){
-                    //use history
-                    if(request.getHistReactivate().equals("Y")){
-                        AmType saveType = new AmType();
-                        BeanUtils.copyProperties(amType, saveType);
-                        saveType.setTypeRev(saveType.getTypeRev() + 1);
-                        saveType.setRStatus("A");
-                        saveType.setWhoModified(userInfo.getLoginId());
-                        saveType.setRevDate(dateUtils.getCurrentDBDate());
-                        auditDAO.updateAmType(saveType, false, false, amType);
-                        response.setAmType(auditDAO.getAmType(request.getAmType().getAuditTypeCode(), 0, businessUnitList));
-                    }else{
-                        AmType saveType = new AmType();
-                        BeanUtils.copyProperties(request.getAmType(), saveType);
-                        saveType.setTypeRev(amType.getTypeRev()+ 1);
-                        saveType.setRStatus("A");
-                        saveType.setBusinessUnit(request.getBusinessUnit());
-                        saveType.setWhoModified(userInfo.getLoginId());
-                        saveType.setRevDate(dateUtils.getCurrentDBDate());
-                        if (request.isMemoTextEdited()) {
-                            saveType.setCommentsMtsn(memoService.saveMemoHtml("AM", request.getBusinessUnit(), request.getMemoText(), saveType.getCommentsMtsn()));
-                        }
-                        auditDAO.updateAmType(saveType, false, false, amType);
-                        response.setAmType(auditDAO.getAmType(request.getAmType().getAuditTypeCode(), 0, businessUnitList));
-                    }
-                }else{
-                   response.setMessage("USE_AM_TYPE_HISTORY"); 
-                }
-            }
-        }
-        else if(request.isIsDeleting()){
-            AmType saveType = new AmType();
-            BeanUtils.copyProperties(amType, saveType);
-            saveType.setRStatus("I");
-            saveType.setWhoModified(userInfo.getLoginId());
-            saveType.setRevDate(dateUtils.getCurrentDBDate());
-            auditDAO.updateAmType(saveType, false, true, saveType);
-        }
-        else{
-            AmType saveType = new AmType();
-            BeanUtils.copyProperties(request.getAmType(), saveType);
-            saveType.setRStatus("A");
-            saveType.setWhoModified(userInfo.getLoginId());
-            saveType.setRevDate(dateUtils.getCurrentDBDate());
-            saveType.setTypeRev(saveType.getTypeRev()+ 1);
-            if (request.isMemoTextEdited()) {
-                saveType.setCommentsMtsn(memoService.saveMemoHtml("AM", request.getBusinessUnit(), request.getMemoText(), saveType.getCommentsMtsn()));
-            }
-            auditDAO.updateAmType(saveType, false, false, amType);
-            response.setAmType(auditDAO.getAmType(request.getAmType().getAuditTypeCode(), 0, businessUnitList));
-        }
         return response;
     }
 }

@@ -1,4 +1,4 @@
-// LINT_TAG AD7782A4ACC259D9ABB349D4E5536EC8339223959B533F9825AFB83DF8D666D8
+// LINT_TAG 3E06518ED3A749AACB3786C7158EABDDA40D1CB364BC63EBC832F1539D767F74
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -50,11 +50,13 @@ public class CaParetoRequestDTO extends BaseRequestDTO{
     private Long minPareto;
     
     //report options
+    private String reportOption;
+    private String reportStyle;
     private String paretoOption;
     private String groupBy;
     
     private boolean showBlank;
-//    private String includeInactive;
+    private String includeInactive;
     private String dateTo;
     private String dateFrom;
 
@@ -234,6 +236,22 @@ public class CaParetoRequestDTO extends BaseRequestDTO{
         this.minPareto = minPareto;
     }
 
+    public String getReportOption() {
+        return reportOption;
+    }
+
+    public void setReportOption(String reportOption) {
+        this.reportOption = reportOption;
+    }
+
+    public String getReportStyle() {
+        return reportStyle;
+    }
+
+    public void setReportStyle(String reportStyle) {
+        this.reportStyle = reportStyle;
+    }
+
     public String getParetoOption() {
         return paretoOption;
     }
@@ -258,13 +276,13 @@ public class CaParetoRequestDTO extends BaseRequestDTO{
         this.showBlank = showBlank;
     }
 
-//    public String getIncludeInactive() {
-//        return includeInactive;
-//    }
-//
-//    public void setIncludeInactive(String includeInactive) {
-//        this.includeInactive = includeInactive;
-//    }
+    public String getIncludeInactive() {
+        return includeInactive;
+    }
+
+    public void setIncludeInactive(String includeInactive) {
+        this.includeInactive = includeInactive;
+    }
 
     public String getDateTo() {
         return dateTo;

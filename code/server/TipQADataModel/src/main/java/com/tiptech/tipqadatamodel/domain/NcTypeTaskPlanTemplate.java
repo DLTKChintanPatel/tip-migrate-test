@@ -63,9 +63,6 @@ public class NcTypeTaskPlanTemplate  extends DomainBase {
         this.businessUnit = businessUnit;
     }
 
-
-
-
 }
 
 

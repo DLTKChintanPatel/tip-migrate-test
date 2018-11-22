@@ -1,4 +1,4 @@
-// LINT_TAG BBEB08DA60CD1FDA5CEA80749AE62D29B254402F32C20619299E7215C672F83F
+// LINT_TAG EBC47B136412EE38E98D1C2A239F58F134BDA61DC121B527A0A865265BB6F2D2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -17,8 +17,7 @@ import com.tiptech.tipqadatamodel.domain.SaveCodeMaintenanceSubscriptionIdentReq
 import com.tiptech.tipqadatamodel.domain.SaveCodeMaintenanceSubscriptionIdentResponseDTO;
 import com.tiptech.tipqadatamodel.domain.SaveCodeMaintenanceWorkShiftRequestDTO;
 import com.tiptech.tipqadatamodel.domain.SaveCodeMaintenanceWorkShiftResponseDTO;
-import com.tiptech.tipqadatamodel.dto.AssetLimitationRequestDTO;
-import com.tiptech.tipqadatamodel.dto.AssetStatusRequestDTO;
+//import com.tiptech.tipqadatamodel.dto.AssetStatusRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CauseCodeListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ClauseCodeListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ClauseCodeListResponseDTO;
@@ -69,13 +68,6 @@ import com.tiptech.tipqadatamodel.dto.GetWarehouseItemRelationListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetWarehouseItemRelationListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GetWarehouseListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetWarehouseListResponseDTO;
-import com.tiptech.tipqadatamodel.dto.GtCategoryRequestDTO;
-import com.tiptech.tipqadatamodel.dto.GtCommCodeRequestDTO;
-import com.tiptech.tipqadatamodel.dto.GtLocationRequestDTO;
-import com.tiptech.tipqadatamodel.dto.GtRepairCdRequestDTO;
-import com.tiptech.tipqadatamodel.dto.GtStockRoomRequestDTO;
-import com.tiptech.tipqadatamodel.dto.GtToolClassRequestDTO;
-import com.tiptech.tipqadatamodel.dto.GtToolCriticalityRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ListCommCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ListFactoryCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.PartGroupClauseCodeRelationListRequestDTO;
@@ -119,8 +111,7 @@ import com.tiptech.tipqadatamodel.dto.WorkOrderTypeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderTypeUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderTypeUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
-import com.tiptech.tipqaservices.dto.AssetLimitationResponseDTO;
-import com.tiptech.tipqaservices.dto.AssetStatusResponseDTO;
+//import com.tiptech.tipqaservices.dto.AssetStatusResponseDTO;
 import com.tiptech.tipqaservices.dto.BinLocationListRequestDTO;
 import com.tiptech.tipqaservices.dto.BinLocationListResponseDTO;
 import com.tiptech.tipqaservices.dto.BinLocationUpdateRequestDTO;
@@ -139,20 +130,6 @@ import com.tiptech.tipqaservices.dto.DesignAuthorityListResponseDTO;
 import com.tiptech.tipqaservices.dto.DesignAuthorityUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.FactoryCodeListResponseDTO;
 import com.tiptech.tipqaservices.dto.GetPersonnelTitleDTO;
-import com.tiptech.tipqaservices.dto.GtCategoryResponseDTO;
-import com.tiptech.tipqaservices.dto.GtCategoryResponseListDTO;
-import com.tiptech.tipqaservices.dto.GtCommCodeReponseDTO;
-import com.tiptech.tipqaservices.dto.GtCommCodeReponseListDTO;
-import com.tiptech.tipqaservices.dto.GtLocationResponseDTO;
-import com.tiptech.tipqaservices.dto.GtLocationResponseListDTO;
-import com.tiptech.tipqaservices.dto.GtRepairCdResponseDTO;
-import com.tiptech.tipqaservices.dto.GtRepairCdResponseListDTO;
-import com.tiptech.tipqaservices.dto.GtStockRoomResponseDTO;
-import com.tiptech.tipqaservices.dto.GtStockRoomResponseListDTO;
-import com.tiptech.tipqaservices.dto.GtToolClassResponseDTO;
-import com.tiptech.tipqaservices.dto.GtToolClassResponseListDTO;
-import com.tiptech.tipqaservices.dto.GtToolCriticalityResponseDTO;
-import com.tiptech.tipqaservices.dto.GtToolCriticalityResponseListDTO;
 import com.tiptech.tipqaservices.dto.SaveOrUpdateTitleOccupationRequestDTO;
 import com.tiptech.tipqaservices.dto.TitleOccupationQueryRequestDTO;
 import com.tiptech.tipqaservices.dto.TitleOccupationQueryResponseDTO;
@@ -174,16 +151,18 @@ import org.springframework.web.bind.annotation.RestController;
  *
  * @author rs
  */
+
 @RestController(value = "CommonCodeMaintController")
 public class CommonCodeMaintController {
-
+    
     final static Logger logger = LogManager.getLogger(CommonCodeMaintController.class);
-
+    
     @Autowired
     private CommonCodeMaintService commonCodeMaintService;
-
+    
     @Autowired
     private FactoryService factoryService;
+    
 
     @RequestMapping(value = "/cm/listFactoryCodes", method = RequestMethod.PUT)
     public FactoryCodeListResponseDTO listFactoryCodes(@RequestBody ListFactoryCodeRequestDTO req) {
@@ -200,11 +179,11 @@ public class CommonCodeMaintController {
         }
         return response;
     }
-
+    
     @RequestMapping(value = "/cm/listCommodityCodes", method = RequestMethod.PUT)
     public CommCodeListResponseDTO listCommodityCodes(@RequestBody ListCommCodeRequestDTO req) {
         CommCodeListResponseDTO response = null;
-        try {
+        try { 
             if (req != null && req.validate()) {
                 response = commonCodeMaintService.listCommodityCodes(req);
             }
@@ -216,11 +195,11 @@ public class CommonCodeMaintController {
         }
         return response;
     }
-
+    
     @RequestMapping(value = "/cm/listPartGroups", method = RequestMethod.PUT)
     public PartGroupListResponseDTO listPartGroups(@RequestBody PartGroupListRequestDTO req) {
         PartGroupListResponseDTO response = null;
-        try {
+        try { 
             if (req != null && req.validate()) {
                 response = commonCodeMaintService.listPartGroups(req);
             }
@@ -236,7 +215,7 @@ public class CommonCodeMaintController {
     @RequestMapping(value = "/cm/listClauseCodes", method = RequestMethod.PUT)
     public ClauseCodeListResponseDTO listClauseCodes(@RequestBody ClauseCodeListRequestDTO req) {
         ClauseCodeListResponseDTO response = null;
-        try {
+        try { 
             if (req != null && req.validate()) {
                 response = commonCodeMaintService.listClauseCodes(req);
             }
@@ -248,11 +227,11 @@ public class CommonCodeMaintController {
         }
         return response;
     }
-
+    
     @RequestMapping(value = "/cm/listCommodityCodeLoginIdRelations", method = RequestMethod.PUT)
     public CommCodeLoginIdRelationListResponseDTO listCommodityCodeLoginIdRelations(@RequestBody CommCodeLoginIdRelationListRequestDTO req) {
         CommCodeLoginIdRelationListResponseDTO response = null;
-        try {
+        try { 
             if (req != null && req.validate()) {
                 response = commonCodeMaintService.listCommodityCodeLoginIdRelations(req);
             }
@@ -264,11 +243,11 @@ public class CommonCodeMaintController {
         }
         return response;
     }
-
+    
     @RequestMapping(value = "/cm/listCommodityCodeClauseCodeRelations", method = RequestMethod.PUT)
     public CommCodeClauseCodeRelationListResponseDTO listCommodityCodeClauseCodeRelations(@RequestBody CommCodeClauseCodeRelationListRequestDTO req) {
         CommCodeClauseCodeRelationListResponseDTO response = null;
-        try {
+        try { 
             if (req != null && req.validate()) {
                 response = commonCodeMaintService.listCommCodeClauseCodeRelations(req);
             }
@@ -280,11 +259,11 @@ public class CommonCodeMaintController {
         }
         return response;
     }
-
+    
     @RequestMapping(value = "/cm/listPartGroupClauseCodeRelations", method = RequestMethod.PUT)
     public PartGroupClauseCodeRelationListResponseDTO listPartGroupClauseCodeRelations(@RequestBody PartGroupClauseCodeRelationListRequestDTO req) {
         PartGroupClauseCodeRelationListResponseDTO response = null;
-        try {
+        try { 
             if (req != null && req.validate()) {
                 response = commonCodeMaintService.listPartGroupClauseCodeRelations(req);
             }
@@ -296,7 +275,7 @@ public class CommonCodeMaintController {
         }
         return response;
     }
-
+    
     @RequestMapping(value = "/cm/getBinLocationList", method = RequestMethod.PUT)
     public BinLocationListResponseDTO commonCriteriaLookup(@RequestBody BinLocationListRequestDTO request) {
         BinLocationListResponseDTO response = null;
@@ -312,7 +291,7 @@ public class CommonCodeMaintController {
         }
         return response;
     }
-
+    
     @RequestMapping(value = "/cm/updateSaveBinLocation", method = RequestMethod.PUT)
     public BinLocationUpdateResponseDTO updateSaveBinLocation(@RequestBody BinLocationUpdateRequestDTO request) {
         BinLocationUpdateResponseDTO response = null;
@@ -328,7 +307,7 @@ public class CommonCodeMaintController {
         }
         return response;
     }
-
+    
     @RequestMapping(value = "/cm/getCauseCodeList", method = RequestMethod.PUT)
     public CauseCodeListResponseDTO getCauseCodeList(@RequestBody CauseCodeListRequestDTO request) {
         CauseCodeListResponseDTO response = null;
@@ -344,7 +323,7 @@ public class CommonCodeMaintController {
         }
         return response;
     }
-
+    
     @RequestMapping(value = "/cm/updateSaveCauseCode", method = RequestMethod.PUT)
     public CauseCodeUpdateResponseDTO updateSaveCauseCode(@RequestBody CauseCodeUpdateRequestDTO request) {
         CauseCodeUpdateResponseDTO response = null;
@@ -360,7 +339,7 @@ public class CommonCodeMaintController {
         }
         return response;
     }
-
+    
     @RequestMapping(value = "/cm/getCorrectiveActionCodeList", method = RequestMethod.PUT)
     public CorrectiveActionCodeListResponseDTO getCorrectiveActionCodeList(@RequestBody CorrectiveActionCodeListRequestDTO request) {
         CorrectiveActionCodeListResponseDTO response = null;
@@ -376,7 +355,7 @@ public class CommonCodeMaintController {
         }
         return response;
     }
-
+    
     @RequestMapping(value = "/cm/updateSaveCorrectiveActionCode", method = RequestMethod.PUT)
     public CorrectiveActionCodeUpdateResponseDTO updateSaveCorrectiveActionCode(@RequestBody CorrectiveActionCodeUpdateRequestDTO request) {
         CorrectiveActionCodeUpdateResponseDTO response = null;
@@ -392,7 +371,7 @@ public class CommonCodeMaintController {
         }
         return response;
     }
-
+    
     @RequestMapping(value = "/cm/getDesignAuthorityList", method = RequestMethod.PUT)
     public DesignAuthorityListResponseDTO getDesignAuthorityList(@RequestBody DesignAuthorityListRequestDTO request) {
         DesignAuthorityListResponseDTO response = null;
@@ -408,7 +387,7 @@ public class CommonCodeMaintController {
         }
         return response;
     }
-
+    
     @RequestMapping(value = "/cm/updateSaveDesignAuthority", method = RequestMethod.PUT)
     public DesignAuthorityUpdateResponseDTO updateSaveDesignAuthority(@RequestBody DesignAuthorityUpdateRequestDTO request) {
         DesignAuthorityUpdateResponseDTO response = null;
@@ -424,7 +403,7 @@ public class CommonCodeMaintController {
         }
         return response;
     }
-
+    
     @RequestMapping(value = "/cm/updateSaveDefectCode", method = RequestMethod.PUT)
     public DefectCodeUpdateResponseDTO updateSaveDefectCode(@RequestBody DefectCodeUpdateRequestDTO request) {
         DefectCodeUpdateResponseDTO response = null;
@@ -440,7 +419,7 @@ public class CommonCodeMaintController {
         }
         return response;
     }
-
+    
     @RequestMapping(value = "/cm/updateSaveDispositionCode", method = RequestMethod.PUT)
     public DispositionCodeUpdateResponseDTO updateSaveDispositionCode(@RequestBody DispositionCodeUpdateRequestDTO request) {
         DispositionCodeUpdateResponseDTO response = null;
@@ -456,7 +435,7 @@ public class CommonCodeMaintController {
         }
         return response;
     }
-
+    
     @RequestMapping(value = "/cm/updateSaveDefectLocation", method = RequestMethod.PUT)
     public DefectLocationUpdateResponseDTO updateSaveLocationCode(@RequestBody DefectLocationUpdateRequestDTO request) {
         DefectLocationUpdateResponseDTO response = null;
@@ -472,7 +451,7 @@ public class CommonCodeMaintController {
         }
         return response;
     }
-
+    
     @RequestMapping(value = "/cm/getDefectLocationList", method = RequestMethod.PUT)
     public DefectLocationListResponseDTO getDefectLocationList(@RequestBody DefectLocationListRequestDTO request) {
         DefectLocationListResponseDTO response = null;
@@ -488,7 +467,7 @@ public class CommonCodeMaintController {
         }
         return response;
     }
-
+    
     @RequestMapping(value = "/cm/getStandardClosureList", method = RequestMethod.PUT)
     public StandardClosureListResponseDTO getStandardClosureList(@RequestBody StandardClosureListRequestDTO request) {
         StandardClosureListResponseDTO response = null;
@@ -504,7 +483,7 @@ public class CommonCodeMaintController {
         }
         return response;
     }
-
+    
     @RequestMapping(value = "/cm/updateSaveStandardClosure", method = RequestMethod.PUT)
     public StandardClosureUpdateResponseDTO updateSaveStandardClosure(@RequestBody StandardClosureUpdateRequestDTO request) {
         StandardClosureUpdateResponseDTO response = null;
@@ -520,7 +499,7 @@ public class CommonCodeMaintController {
         }
         return response;
     }
-
+    
     @RequestMapping(value = "/cm/getStandardDispositionList", method = RequestMethod.PUT)
     public StandardDispositionListResponseDTO getStandardDispositionList(@RequestBody StandardDispositionListRequestDTO request) {
         StandardDispositionListResponseDTO response = null;
@@ -536,7 +515,7 @@ public class CommonCodeMaintController {
         }
         return response;
     }
-
+    
     @RequestMapping(value = "/cm/updateSaveStandardDisposition", method = RequestMethod.PUT)
     public StandardDispositionUpdateResponseDTO updateSaveStandardDisposition(@RequestBody StandardDispositionUpdateRequestDTO request) {
         StandardDispositionUpdateResponseDTO response = null;
@@ -552,7 +531,7 @@ public class CommonCodeMaintController {
         }
         return response;
     }
-
+    
     @RequestMapping(value = "/cm/getTaskCodeList", method = RequestMethod.PUT)
     public TaskCodeListResponseDTO getTaskCodeList(@RequestBody TaskCodeListRequestDTO request) {
         TaskCodeListResponseDTO response = null;
@@ -568,7 +547,7 @@ public class CommonCodeMaintController {
         }
         return response;
     }
-
+    
     @RequestMapping(value = "/cm/updateSaveTaskCode", method = RequestMethod.PUT)
     public TaskCodeUpdateResponseDTO updateSaveTaskCode(@RequestBody TaskCodeUpdateRequestDTO request) {
         TaskCodeUpdateResponseDTO response = null;
@@ -584,7 +563,7 @@ public class CommonCodeMaintController {
         }
         return response;
     }
-
+    
     @RequestMapping(value = "/cm/getComplaintCodeList", method = RequestMethod.PUT)
     public ComplaintCodeListResponseDTO getComplaintCodeList(@RequestBody ComplaintCodeListRequestDTO request) {
         ComplaintCodeListResponseDTO response = null;
@@ -600,7 +579,7 @@ public class CommonCodeMaintController {
         }
         return response;
     }
-
+    
     @RequestMapping(value = "/cm/updateSaveComplaintCode", method = RequestMethod.PUT)
     public ComplaintCodeUpdateResponseDTO updateSaveComplaintCode(@RequestBody ComplaintCodeUpdateRequestDTO request) {
         ComplaintCodeUpdateResponseDTO response = null;
@@ -616,7 +595,7 @@ public class CommonCodeMaintController {
         }
         return response;
     }
-
+    
     @RequestMapping(value = "/cm/updateSaveWorkCenter", method = RequestMethod.PUT)
     public WorkCenterUpdateResponseDTO updateSaveWorkCenter(@RequestBody WorkCenterUpdateRequestDTO request) {
         WorkCenterUpdateResponseDTO response = null;
@@ -632,7 +611,7 @@ public class CommonCodeMaintController {
         }
         return response;
     }
-
+    
     @RequestMapping(value = "/cm/getWorkOrderTypeList", method = RequestMethod.PUT)
     public WorkOrderTypeListResponseDTO getWorkOrderTypeList(@RequestBody WorkOrderTypeListRequestDTO request) {
         WorkOrderTypeListResponseDTO response = null;
@@ -648,7 +627,7 @@ public class CommonCodeMaintController {
         }
         return response;
     }
-
+    
     @RequestMapping(value = "/cm/updateSaveWorkOrderType", method = RequestMethod.PUT)
     public WorkOrderTypeUpdateResponseDTO updateSaveWorkOrderType(@RequestBody WorkOrderTypeUpdateRequestDTO request) {
         WorkOrderTypeUpdateResponseDTO response = null;
@@ -664,7 +643,7 @@ public class CommonCodeMaintController {
         }
         return response;
     }
-
+    
     @RequestMapping(value = "/cm/updateSaveFactoryCode", method = RequestMethod.PUT)
     public FactoryCodeUpdateResponseDTO updateSaveFactoryCode(@RequestBody FactoryCodeUpdateRequestDTO request) {
         FactoryCodeUpdateResponseDTO response = null;
@@ -680,7 +659,7 @@ public class CommonCodeMaintController {
         }
         return response;
     }
-
+    
     @RequestMapping(value = "/cm/updateSaveCommodityCode", method = RequestMethod.PUT)
     public CommCodeUpdateResponseDTO updateSaveCommodityCode(@RequestBody CommCodeUpdateRequestDTO request) {
         CommCodeUpdateResponseDTO response = null;
@@ -712,7 +691,7 @@ public class CommonCodeMaintController {
         }
         return response;
     }
-
+    
     @RequestMapping(value = "/cm/updateSaveCommodityCodeLoginIdRelation", method = RequestMethod.PUT)
     public CommCodeLoginIdRelationUpdateResponseDTO updateSaveCommodityCodeLoginIdRelation(@RequestBody CommCodeLoginIdRelationUpdateRequestDTO request) {
         CommCodeLoginIdRelationUpdateResponseDTO response = null;
@@ -728,7 +707,7 @@ public class CommonCodeMaintController {
         }
         return response;
     }
-
+    
     @RequestMapping(value = "/cm/updateSaveCommodityCodeClauseCodeRelation", method = RequestMethod.PUT)
     public CommCodeClauseCodeRelationUpdateResponseDTO updateSaveCommodityCodeClauseCodeRelation(@RequestBody CommCodeClauseCodeRelationUpdateRequestDTO request) {
         CommCodeClauseCodeRelationUpdateResponseDTO response = null;
@@ -744,7 +723,7 @@ public class CommonCodeMaintController {
         }
         return response;
     }
-
+    
     @RequestMapping(value = "/cm/updateSavePartGroupClauseCodeRelation", method = RequestMethod.PUT)
     public PartGroupClauseCodeRelationUpdateResponseDTO updateSavePartGroupClauseCodeRelation(@RequestBody PartGroupClauseCodeRelationUpdateRequestDTO request) {
         PartGroupClauseCodeRelationUpdateResponseDTO response = null;
@@ -760,7 +739,7 @@ public class CommonCodeMaintController {
         }
         return response;
     }
-
+    
     @RequestMapping(value = "/cm/getProgramCodeList", method = RequestMethod.PUT)
     public ProgramCodeListResponseDTO getProgramCodeList(@RequestBody ProgramCodeListRequestDTO request) {
         ProgramCodeListResponseDTO response = null;
@@ -776,7 +755,7 @@ public class CommonCodeMaintController {
         }
         return response;
     }
-
+    
     @RequestMapping(value = "/cm/updateSaveProgramCode", method = RequestMethod.PUT)
     public ProgramCodeUpdateResponseDTO updateSaveProgramCode(@RequestBody ProgramCodeUpdateRequestDTO request) {
         ProgramCodeUpdateResponseDTO response = null;
@@ -792,7 +771,7 @@ public class CommonCodeMaintController {
         }
         return response;
     }
-
+    
     @RequestMapping(value = "/cm/getDepartmentListForCodeMaintenance", method = RequestMethod.PUT)
     public CodeMaintenanceDepartmentListResponseDTO getDepartmentListForCodeMaintenance(@RequestBody CodeMaintenanceDepartmentListRequestDTO request) {
         CodeMaintenanceDepartmentListResponseDTO response = null;
@@ -806,7 +785,7 @@ public class CommonCodeMaintController {
         }
         return response;
     }
-
+    
     @RequestMapping(value = "/cm/saveOrUpdateDepartmentListForCodeMaintenance", method = RequestMethod.PUT)
     public SaveCodeMaintenanceDepartmentListResponseDTO saveOrUpdateDepartmentListForCodeMaintenance(@RequestBody SaveCodeMaintenanceDepartmentListRequestDTO request) {
         SaveCodeMaintenanceDepartmentListResponseDTO response = null;
@@ -820,7 +799,7 @@ public class CommonCodeMaintController {
         }
         return response;
     }
-
+    
     @RequestMapping(value = "/cm/getSubscriptionIdentsForCodeMaintenance", method = RequestMethod.PUT)
     public CodeMaintenanceSubscriptionIdentifierResponseDTO getSubscriptionIdentsForCodeMaintenance(@RequestBody CodeMaintenanceSubscriptionIdentifierRequestDTO request) {
         CodeMaintenanceSubscriptionIdentifierResponseDTO response = null;
@@ -834,7 +813,7 @@ public class CommonCodeMaintController {
         }
         return response;
     }
-
+    
     @RequestMapping(value = "/cm/saveOrUpdateSubscriptionIdentForCodeMaintenance", method = RequestMethod.PUT)
     public SaveCodeMaintenanceSubscriptionIdentResponseDTO saveOrUpdateSubscriptionIdentForCodeMaintenance(@RequestBody SaveCodeMaintenanceSubscriptionIdentRequestDTO request) {
         SaveCodeMaintenanceSubscriptionIdentResponseDTO response = null;
@@ -848,7 +827,7 @@ public class CommonCodeMaintController {
         }
         return response;
     }
-
+    
     @RequestMapping(value = "/cm/getWorkShiftsForCodeMaintenance", method = RequestMethod.PUT)
     public CodeMaintenanceWorkShiftResponseDTO getWorkShiftsForCodeMaintenance(@RequestBody CodeMaintenanceWorkShiftRequestDTO request) {
         CodeMaintenanceWorkShiftResponseDTO response = null;
@@ -862,7 +841,7 @@ public class CommonCodeMaintController {
         }
         return response;
     }
-
+    
     @RequestMapping(value = "/cm/saveOrUpdateWorkShiftForCodeMaintenance", method = RequestMethod.PUT)
     public SaveCodeMaintenanceWorkShiftResponseDTO saveOrUpdateWorkShiftForCodeMaintenance(@RequestBody SaveCodeMaintenanceWorkShiftRequestDTO request) {
         SaveCodeMaintenanceWorkShiftResponseDTO response = null;
@@ -880,9 +859,9 @@ public class CommonCodeMaintController {
     @RequestMapping(value = "/getTitleOccupationQueryResult", method = RequestMethod.PUT)
     public TitleOccupationQueryResponseDTO getTitleOccupationQueryResult(@RequestBody TitleOccupationQueryRequestDTO request) {
         TitleOccupationQueryResponseDTO response = null;
-        try {
+        try{
             response = commonCodeMaintService.getTitleOccupationQueryResult(request);
-        } catch (Exception e) {
+        } catch(Exception e) {
             logger.error(e.getMessage(), e);
             response = new TitleOccupationQueryResponseDTO();
             response.setMessage(e.getMessage());
@@ -893,9 +872,9 @@ public class CommonCodeMaintController {
     @RequestMapping(value = "/saveOrUpdateTitleOccupationData", method = RequestMethod.PUT)
     public GetPersonnelTitleDTO saveOrUpdateTitleOccupationData(@RequestBody SaveOrUpdateTitleOccupationRequestDTO request) {
         GetPersonnelTitleDTO response = null;
-        try {
+        try{
             response = commonCodeMaintService.saveOrUpdateTitleOccupationData(request);
-        } catch (Exception e) {
+        } catch(Exception e) {
             logger.error(e.getMessage(), e);
             response = new GetPersonnelTitleDTO();
             response.setMessage(e.getMessage());
@@ -916,7 +895,7 @@ public class CommonCodeMaintController {
         }
         return response;
     }
-
+    
     @RequestMapping(value = "/cm/saveOrUpdateCountryCode", method = RequestMethod.PUT)
     public SaveCountryCodeResponseDTO saveOrUpdateCountryCode(@RequestBody SaveCountryCodeRequestDTO request) {
         SaveCountryCodeResponseDTO response = null;
@@ -931,7 +910,7 @@ public class CommonCodeMaintController {
         }
         return response;
     }
-
+    
     @RequestMapping(value = "/cm/getCustomerMasterQueryResult", method = RequestMethod.PUT)
     public CustomerMasterQueryResponseDTO getCustomerMasterQueryResult(@RequestBody CustomerMasterQueryRequestDTO request) {
         CustomerMasterQueryResponseDTO response = null;
@@ -945,7 +924,7 @@ public class CommonCodeMaintController {
         }
         return response;
     }
-
+    
     @RequestMapping(value = "/cm/getCustomerSites", method = RequestMethod.PUT)
     public CustomerSitesResponseDTO getCustomerSites(@RequestBody CustomerSitesRequestDTO request) {
         CustomerSitesResponseDTO response = null;
@@ -987,7 +966,7 @@ public class CommonCodeMaintController {
         }
         return response;
     }
-
+    
     @RequestMapping(value = "/cm/getWarehouseItemRelationList", method = RequestMethod.PUT)
     public GetWarehouseItemRelationListResponseDTO getWarehouseItemRelationList(@RequestBody GetWarehouseItemRelationListRequestDTO request) {
         GetWarehouseItemRelationListResponseDTO response = null;
@@ -1001,7 +980,7 @@ public class CommonCodeMaintController {
         }
         return response;
     }
-
+    
     @RequestMapping(value = "/cm/updateWarehouseItemRelations", method = RequestMethod.PUT)
     public SuccessDTO updateWarehouseItemRelations(@RequestBody UpdateWarehouseItemRelationListRequestDTO request) {
         SuccessDTO response = null;
@@ -1015,7 +994,7 @@ public class CommonCodeMaintController {
         }
         return response;
     }
-
+    
     @RequestMapping(value = "/cm/saveUpdateGeneralCustomerData", method = RequestMethod.PUT)
     public CustomerMasterSaveGeneralResponseDTO saveGeneralCustomerData(@RequestBody CustomerMasterSaveGeneralRequestDTO request) {
         CustomerMasterSaveGeneralResponseDTO response = null;
@@ -1029,7 +1008,7 @@ public class CommonCodeMaintController {
         }
         return response;
     }
-
+    
     @RequestMapping(value = "/cm/saveUpdateCustomerAddress", method = RequestMethod.PUT)
     public CustomerMasterSaveAddressResponseDTO saveUpdateCustomerAddress(@RequestBody CustomerMasterSaveAddressRequestDTO request) {
         CustomerMasterSaveAddressResponseDTO response = null;
@@ -1043,7 +1022,7 @@ public class CommonCodeMaintController {
         }
         return response;
     }
-
+    
     @RequestMapping(value = "/cm/deleteCustomerAddress", method = RequestMethod.PUT)
     public CustomerMasterSaveAddressResponseDTO deleteCustomerAddress(@RequestBody CustomerMasterDeleteAddressRequestDTO request) {
         CustomerMasterSaveAddressResponseDTO response = null;
@@ -1057,7 +1036,7 @@ public class CommonCodeMaintController {
         }
         return response;
     }
-
+    
     @RequestMapping(value = "/cm/getCustomerSiteContactData", method = RequestMethod.PUT)
     public CustomerSiteContactResponseDTO getCustomerSiteContactData(@RequestBody CustomerSiteContactRequestDTO request) {
         CustomerSiteContactResponseDTO response = null;
@@ -1071,7 +1050,7 @@ public class CommonCodeMaintController {
         }
         return response;
     }
-
+    
     @RequestMapping(value = "/cm/deleteCustomerContact", method = RequestMethod.PUT)
     public CustomerSiteContactResponseDTO deleteCustomerContact(@RequestBody CustomerMasterDeleteContactRequestDTO request) {
         CustomerSiteContactResponseDTO response = null;
@@ -1085,9 +1064,9 @@ public class CommonCodeMaintController {
         }
         return response;
     }
-
+    
     @RequestMapping(value = "/cm/saveUpdateCustomerContact", method = RequestMethod.PUT)
-    public CustomerSiteContactResponseDTO saveUpdateCustomerContact(@RequestBody CustomerMasterSaveContactRequestDTO request) {
+    public CustomerSiteContactResponseDTO saveUpdateCustomerContact(@RequestBody CustomerMasterSaveContactRequestDTO request) { 
         CustomerSiteContactResponseDTO response = null;
         try {
             response = commonCodeMaintService.saveUpdateCustomerContact(request);
@@ -1099,9 +1078,9 @@ public class CommonCodeMaintController {
         }
         return response;
     }
-
+    
     @RequestMapping(value = "/cm/saveUpdateCustomerPartRel", method = RequestMethod.PUT)
-    public CustomerSitesResponseDTO saveUpdateCustomerPartRel(@RequestBody CustomerMasterSavePartNumberRelRequestDTO request) {
+    public CustomerSitesResponseDTO saveUpdateCustomerPartRel(@RequestBody CustomerMasterSavePartNumberRelRequestDTO request) { 
         CustomerSitesResponseDTO response = null;
         try {
             response = commonCodeMaintService.saveUpdateCustomerPartRel(request);
@@ -1113,9 +1092,9 @@ public class CommonCodeMaintController {
         }
         return response;
     }
-
+    
     @RequestMapping(value = "/cm/deleteCustomerPartRel", method = RequestMethod.PUT)
-    public CustomerSitesResponseDTO deleteCustomerPartRel(@RequestBody CustomerMasterDeletePartNumberRelRequestDTO request) {
+    public CustomerSitesResponseDTO deleteCustomerPartRel(@RequestBody CustomerMasterDeletePartNumberRelRequestDTO request) { 
         CustomerSitesResponseDTO response = null;
         try {
             response = commonCodeMaintService.deleteCustomerPartRel(request);
@@ -1127,7 +1106,7 @@ public class CommonCodeMaintController {
         }
         return response;
     }
-
+    
     @RequestMapping(value = "/cm/inactivateOrActiveCustomer", method = RequestMethod.PUT)
     public void inactivateOrActiveCustomer(@RequestBody CustomerMasterInactivateCustomerRequestDTO request) {
         try {
@@ -1136,7 +1115,7 @@ public class CommonCodeMaintController {
             logger.error(e.getMessage(), e);
         }
     }
-
+    
     @RequestMapping(value = "/cm/getLocationCodeList", method = RequestMethod.PUT)
     public LocationCodeListResponseDTO getLocationCodeList(@RequestBody LocationCodeListRequestDTO request) {
         LocationCodeListResponseDTO response = null;
@@ -1152,7 +1131,7 @@ public class CommonCodeMaintController {
         }
         return response;
     }
-
+    
     @RequestMapping(value = "/cm/saveOrUpdateLocationCode", method = RequestMethod.PUT)
     public SaveLocationCodeResponseDTO saveOrUpdateLocationCode(@RequestBody SaveLocationCodeRequestDTO request) {
         SaveLocationCodeResponseDTO response = null;
@@ -1166,415 +1145,65 @@ public class CommonCodeMaintController {
         }
         return response;
     }
-
-    @RequestMapping(value = "cm/locCodeBinRelUpdate", method = RequestMethod.PUT)
-    public @ResponseBody
-    LocCodeBinRelResponseDTO locCodeBinRelUpdate(@RequestBody LocCodeBinRelSaveRequestDTO req) {
+    
+    @RequestMapping( value = "cm/locCodeBinRelUpdate", method = RequestMethod.PUT )
+    public @ResponseBody LocCodeBinRelResponseDTO locCodeBinRelUpdate(@RequestBody LocCodeBinRelSaveRequestDTO req){
         LocCodeBinRelResponseDTO response = new LocCodeBinRelResponseDTO();
         try {
             if (req != null && req.validate()) {
-                response = commonCodeMaintService.locCodeBinRelUpdate(req);
+                response = commonCodeMaintService.locCodeBinRelUpdate( req );
             }
-        } catch (Exception e) {
-            logger.error(e.getMessage(), e);
+        } catch ( Exception e ) {
+            logger.error( e.getMessage(), e );
             response = new LocCodeBinRelResponseDTO();
-            response.setMessage("Service failed due to unexpected exception." + e.getMessage());
+            response.setMessage( "Service failed due to unexpected exception." + e.getMessage() );
         }
         return response;
     }
-
-    @RequestMapping(value = "cm/locCodeBinRelList", method = RequestMethod.PUT)
-    public @ResponseBody
-    LocCodeBinRelResponseDTO locCodeBinRelList(@RequestBody LocCodeBinRelListRequestDTO req) {
+    
+    @RequestMapping( value = "cm/locCodeBinRelList", method = RequestMethod.PUT )
+    public @ResponseBody LocCodeBinRelResponseDTO locCodeBinRelList(@RequestBody LocCodeBinRelListRequestDTO req){
         LocCodeBinRelResponseDTO response = new LocCodeBinRelResponseDTO();
         try {
             if (req != null && req.validate()) {
-                response = commonCodeMaintService.locCodeBinRelList(req);
+                response = commonCodeMaintService.locCodeBinRelList( req );
             }
-        } catch (Exception e) {
-            logger.error(e.getMessage(), e);
+        } catch ( Exception e ) {
+            logger.error( e.getMessage(), e );
             response = new LocCodeBinRelResponseDTO();
-            response.setMessage("Service failed due to unexpected exception." + e.getMessage());
-        }
-        return response;
-    }
-
-    @RequestMapping(value = "/cm/assetStatusQueryScreen", method = RequestMethod.PUT)
-    public AssetStatusResponseDTO getAssetStatusQueryScreen(@RequestBody AssetStatusRequestDTO req) {
-        AssetStatusResponseDTO response = null;
-        try {
-            if (req != null && req.validate()) {
-                response = commonCodeMaintService.getAssetStatusQueryScreen(req);
-            }
-        } catch (Exception e) {
-            logger.error("Exception Occured : " + e.getMessage(), e);
-            response = new AssetStatusResponseDTO();
-            response.setMessage(e.getMessage());
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-        }
-        return response;
-    }
-
-    @RequestMapping(value = "/cm/saveOrUpdateAssetStatusQueryScreen", method = RequestMethod.PUT)
-    public AssetStatusResponseDTO saveOrUpdateAssetStatusQueryScreen(@RequestBody AssetStatusRequestDTO request) {
-        AssetStatusResponseDTO response = null;
-        try {
-            response = commonCodeMaintService.saveOrUpdateAssetStatusQueryScreen(request);
-        } catch (Exception e) {
-            logger.error(e.getMessage(), e);
-            response = new AssetStatusResponseDTO();
-            response.setMessage(e.getMessage());
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-        }
-        return response;
-    }
-
-    @RequestMapping(value = "/cm/assetLimitation", method = RequestMethod.PUT)
-    public AssetLimitationResponseDTO getAssetLimitation(@RequestBody AssetLimitationRequestDTO req) {
-        AssetLimitationResponseDTO response = null;
-        try {
-            if (req != null && req.validate()) {
-                response = commonCodeMaintService.getAssetLimitation(req);
-            }
-        } catch (Exception e) {
-            logger.error("Exception Occured : " + e.getMessage(), e);
-            response = new AssetLimitationResponseDTO();
-            response.setMessage(e.getMessage());
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-        }
-        return response;
-    }
-
-    @RequestMapping(value = "/cm/saveOrUpdateAssetLimitation", method = RequestMethod.PUT)
-    public AssetLimitationResponseDTO saveOrUpdateAssetLimitation(@RequestBody AssetLimitationRequestDTO request) {
-        AssetLimitationResponseDTO response = null;
-        try {
-            response = commonCodeMaintService.saveOrUpdateAssetLimitation(request);
-        } catch (Exception e) {
-            logger.error(e.getMessage(), e);
-            response = new AssetLimitationResponseDTO();
-            response.setMessage(e.getMessage());
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-        }
-        return response;
-    }
-
-    @RequestMapping(value = "/cm/deleteAssetLimitation", method = RequestMethod.PUT)
-    public AssetLimitationResponseDTO deleteAssetLimitation(@RequestBody AssetLimitationRequestDTO request) {
-        AssetLimitationResponseDTO response = null;
-        try {
-            response = commonCodeMaintService.deleteAssetLimitation(request);
-        } catch (Exception e) {
-            logger.error(e.getMessage(), e);
-            response = new AssetLimitationResponseDTO();
-            response.setMessage(e.getMessage());
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-        }
-        return response;
-    }
-
-    @RequestMapping(value = "/cm/assetCriticality", method = RequestMethod.PUT)
-    public GtToolCriticalityResponseListDTO getAssetCriticality(@RequestBody GtToolCriticalityRequestDTO req) {
-        GtToolCriticalityResponseListDTO response = null;
-        try {
-            if (req != null && req.validate()) {
-                response = commonCodeMaintService.getAssetCriticalityCode(req);
-            }
-        } catch (Exception e) {
-            logger.error("Exception Occured : " + e.getMessage(), e);
-            response = new GtToolCriticalityResponseListDTO();
-            response.setMessage(e.getMessage());
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-        }
-        return response;
-    }
-
-    @RequestMapping(value = "/cm/saveOrUpdateAssetCriticality", method = RequestMethod.PUT)
-    public GtToolCriticalityResponseDTO saveOrUpdateAssetCriticality(@RequestBody GtToolCriticalityRequestDTO request) {
-        GtToolCriticalityResponseDTO response = null;
-        try {
-            response = commonCodeMaintService.saveOrUpdateAssetCriticalityCode(request);
-        } catch (Exception e) {
-            logger.error(e.getMessage(), e);
-            response = new GtToolCriticalityResponseDTO();
-            response.setMessage(e.getMessage());
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-        }
-        return response;
-    }
-
-    @RequestMapping(value = "/cm/deleteAssetCriticality", method = RequestMethod.PUT)
-    public GtToolCriticalityResponseDTO deleteAssetCriticality(@RequestBody GtToolCriticalityRequestDTO request) {
-        GtToolCriticalityResponseDTO response = null;
-        try {
-            response = commonCodeMaintService.deleteAssetCriticalityCode(request);
-        } catch (Exception e) {
-            logger.error(e.getMessage(), e);
-            response = new GtToolCriticalityResponseDTO();
-            response.setMessage(e.getMessage());
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-        }
-        return response;
-    }
-
-    @RequestMapping(value = "/cm/assetCategory", method = RequestMethod.PUT)
-    public GtCategoryResponseListDTO getAssetCategory(@RequestBody GtCategoryRequestDTO req) {
-        GtCategoryResponseListDTO response = null;
-        try {
-            if (req != null && req.validate()) {
-                response = commonCodeMaintService.getAssetCategory(req);
-            }
-        } catch (Exception e) {
-            logger.error("Exception Occured : " + e.getMessage(), e);
-            response = new GtCategoryResponseListDTO();
-            response.setMessage(e.getMessage());
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-        }
-        return response;
-    }
-
-    @RequestMapping(value = "/cm/saveOrUpdateAssetCategory", method = RequestMethod.PUT)
-    public GtCategoryResponseDTO saveOrUpdateAssetCategory(@RequestBody GtCategoryRequestDTO request) {
-        GtCategoryResponseDTO response = null;
-        try {
-            response = commonCodeMaintService.saveOrUpdateAssetCategory(request);
-        } catch (Exception e) {
-            logger.error(e.getMessage(), e);
-            response = new GtCategoryResponseDTO();
-            response.setMessage(e.getMessage());
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-        }
-        return response;
-    }
-
-    @RequestMapping(value = "/cm/deleteAssetCategory", method = RequestMethod.PUT)
-    public GtCategoryResponseDTO deleteAssetCategory(@RequestBody GtCategoryRequestDTO request) {
-        GtCategoryResponseDTO response = null;
-        try {
-            response = commonCodeMaintService.deleteAssetCategory(request);
-        } catch (Exception e) {
-            logger.error(e.getMessage(), e);
-            response = new GtCategoryResponseDTO();
-            response.setMessage(e.getMessage());
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-        }
-        return response;
-    }
-
-    @RequestMapping(value = "/cm/getStockRoom", method = RequestMethod.PUT)
-    public GtStockRoomResponseListDTO getStockRoom(@RequestBody GtStockRoomRequestDTO req) {
-        GtStockRoomResponseListDTO response = null;
-        try {
-            if (req != null && req.validate()) {
-                response = commonCodeMaintService.getStockRoom(req);
-            }
-        } catch (Exception e) {
-            logger.error("Exception Occured : " + e.getMessage(), e);
-            response = new GtStockRoomResponseListDTO();
-            response.setMessage(e.getMessage());
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-        }
-        return response;
-    }
-
-    @RequestMapping(value = "/cm/saveOrUpdateStockRoom", method = RequestMethod.PUT)
-    public GtStockRoomResponseDTO saveOrUpdateStockRoom(@RequestBody GtStockRoomRequestDTO request) {
-        GtStockRoomResponseDTO response = null;
-        try {
-            response = commonCodeMaintService.saveOrUpdateStockRoom(request);
-        } catch (Exception e) {
-            logger.error(e.getMessage(), e);
-            response = new GtStockRoomResponseDTO();
-            response.setMessage(e.getMessage());
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-        }
-        return response;
-    }
-
-    @RequestMapping(value = "/cm/deleteStockRoom", method = RequestMethod.PUT)
-    public GtStockRoomResponseDTO deleteStockRoom(@RequestBody GtStockRoomRequestDTO request) {
-        GtStockRoomResponseDTO response = null;
-        try {
-            response = commonCodeMaintService.deleteStockRoom(request);
-        } catch (Exception e) {
-            logger.error(e.getMessage(), e);
-            response = new GtStockRoomResponseDTO();
-            response.setMessage(e.getMessage());
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-        }
-        return response;
-    }
-    @RequestMapping(value = "/cm/getStockRoomLocation", method = RequestMethod.PUT)
-    public GtLocationResponseListDTO getStockRoomLocation(@RequestBody com.tiptech.tipqadatamodel.dto.GtLocationRequestDTO req) {
-         GtLocationResponseListDTO response = null;
-        try {
-            if (req != null && req.validate()) {
-                response = commonCodeMaintService.getStockRoomLocation(req);
-            }
-        } catch (Exception e) {
-            logger.error("Exception Occured : " + e.getMessage(), e);
-            response = new GtLocationResponseListDTO();
-            response.setMessage(e.getMessage());
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-        }
-        return response;
-    }
-    @RequestMapping(value = "/cm/saveOrUpdateStockRoomLocation", method = RequestMethod.PUT)
-    public GtLocationResponseDTO  saveOrUpdateStockRoomLocation(@RequestBody GtLocationRequestDTO request) {
-        GtLocationResponseDTO response = null;
-        try {
-            response = commonCodeMaintService.saveOrUpdateStockRoomLocation(request);
-        } catch (Exception e) {
-            logger.error(e.getMessage(), e);
-            response = new GtLocationResponseDTO();
-            response.setMessage(e.getMessage());
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response.setMessage( "Service failed due to unexpected exception." + e.getMessage() );
         }
         return response;
     }
     
-    @RequestMapping(value = "/cm/deleteStockRoomLocation", method = RequestMethod.PUT)
-    public  GtLocationResponseDTO deleteStockRoomLocation(@RequestBody GtLocationRequestDTO request) {
-         GtLocationResponseDTO response = null;
-        try {
-            response = commonCodeMaintService.deleteStockRoomLocation(request);
-        } catch (Exception e) {
-            logger.error(e.getMessage(), e);
-            response = new  GtLocationResponseDTO();
-            response.setMessage(e.getMessage());
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-        }
-        return response;
-    }
-    
-    @RequestMapping(value = "/cm/getAssetClassification", method = RequestMethod.PUT)
-    public GtToolClassResponseListDTO getAssetClassification(@RequestBody GtToolClassRequestDTO req) {
-         GtToolClassResponseListDTO response = null;
-        try {
-            if (req != null && req.validate()) {
-                response = commonCodeMaintService.getAssetClassification(req);
-            }
-        } catch (Exception e) {
-            logger.error("Exception Occured : " + e.getMessage(), e);
-            response = new GtToolClassResponseListDTO();
-            response.setMessage(e.getMessage());
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-        }
-        return response;
-    }
-    @RequestMapping(value = "/cm/saveOrUpdateAssetClassification", method = RequestMethod.PUT)
-    public GtToolClassResponseDTO  saveOrUpdateAssetClassification(@RequestBody GtToolClassRequestDTO request) {
-        GtToolClassResponseDTO response = null;
-        try {
-            response = commonCodeMaintService.saveOrUpdateAssetClassification(request);
-        } catch (Exception e) {
-            logger.error(e.getMessage(), e);
-            response = new GtToolClassResponseDTO();
-            response.setMessage(e.getMessage());
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-        }
-        return response;
-    }
-    
-    @RequestMapping(value = "/cm/deleteAssetClassification", method = RequestMethod.PUT)
-    public  GtToolClassResponseDTO deleteAssetClassification(@RequestBody GtToolClassRequestDTO request) {
-         GtToolClassResponseDTO response = null;
-        try {
-            response = commonCodeMaintService.deleteAssetClassification(request);
-        } catch (Exception e) {
-            logger.error(e.getMessage(), e);
-            response = new  GtToolClassResponseDTO();
-            response.setMessage(e.getMessage());
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-        }
-        return response;
-    }
-    
-    @RequestMapping(value = "/cm/getRepair", method = RequestMethod.PUT)
-    public GtRepairCdResponseListDTO getRepair(@RequestBody GtRepairCdRequestDTO req) {
-         GtRepairCdResponseListDTO response = null;
-        try {
-            if (req != null && req.validate()) {
-                response = commonCodeMaintService.getRepair(req);
-            }
-        } catch (Exception e) {
-            logger.error("Exception Occured : " + e.getMessage(), e);
-            response = new GtRepairCdResponseListDTO();
-            response.setMessage(e.getMessage());
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-        }
-        return response;
-    }
-    @RequestMapping(value = "/cm/saveOrUpdateRepair", method = RequestMethod.PUT)
-    public GtRepairCdResponseDTO  saveOrUpdateRepair(@RequestBody GtRepairCdRequestDTO request) {
-        GtRepairCdResponseDTO response = null;
-        try {
-            response = commonCodeMaintService.saveOrUpdateRepair(request);
-        } catch (Exception e) {
-            logger.error(e.getMessage(), e);
-            response = new GtRepairCdResponseDTO();
-            response.setMessage(e.getMessage());
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-        }
-        return response;
-    }
-    
-    @RequestMapping(value = "/cm/deleteRepair", method = RequestMethod.PUT)
-    public  GtRepairCdResponseDTO deleteRepair(@RequestBody GtRepairCdRequestDTO request) {
-         GtRepairCdResponseDTO response = null;
-        try {
-            response = commonCodeMaintService.deleteRepair(request);
-        } catch (Exception e) {
-            logger.error(e.getMessage(), e);
-            response = new  GtRepairCdResponseDTO();
-            response.setMessage(e.getMessage());
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-        }
-        return response;
-    }
-    
-    @RequestMapping(value = "/cm/getProcedureCode", method = RequestMethod.PUT)
-    public GtCommCodeReponseListDTO getProcedureCode(@RequestBody GtCommCodeRequestDTO req) {
-         GtCommCodeReponseListDTO response = null;
-        try {
-            if (req != null && req.validate()) {
-                response = commonCodeMaintService.getProcedureCode(req);
-            }
-        } catch (Exception e) {
-            logger.error("Exception Occured : " + e.getMessage(), e);
-            response = new GtCommCodeReponseListDTO();
-            response.setMessage(e.getMessage());
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-        }
-        return response;
-    }
-    @RequestMapping(value = "/cm/saveOrUpdateProcedureCode", method = RequestMethod.PUT)
-    public GtCommCodeReponseDTO  saveOrUpdateProcedureCode(@RequestBody GtCommCodeRequestDTO request) {
-        GtCommCodeReponseDTO response = null;
-        try {
-            response = commonCodeMaintService.saveOrUpdateProcedureCode(request);
-        } catch (Exception e) {
-            logger.error(e.getMessage(), e);
-            response = new GtCommCodeReponseDTO();
-            response.setMessage(e.getMessage());
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-        }
-        return response;
-    }
-    
-    @RequestMapping(value = "/cm/deleteProcedureCode", method = RequestMethod.PUT)
-    public  GtCommCodeReponseDTO deleteProcedureCode(@RequestBody GtCommCodeRequestDTO request) {
-         GtCommCodeReponseDTO response = null;
-        try {
-            response = commonCodeMaintService.deleteProcedureCode(request);
-        } catch (Exception e) {
-            logger.error(e.getMessage(), e);
-            response = new  GtCommCodeReponseDTO();
-            response.setMessage(e.getMessage());
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-        }
-        return response;
-    }
-    
-   
+//    @RequestMapping(value = "/cm/assetStatusQueryScreen", method = RequestMethod.PUT)
+//    public AssetStatusResponseDTO getAssetStatusQueryScreen(@RequestBody AssetStatusRequestDTO req) {        
+//        AssetStatusResponseDTO response=null;        
+//        try {
+//            if (req != null && req.validate()) {
+//                response = commonCodeMaintService.getAssetStatusQueryScreen(req);
+//            }
+//        } catch (Exception e) {
+//            logger.error("Exception Occured : " + e.getMessage(), e);
+//            response = new AssetStatusResponseDTO();
+//            response.setMessage(e.getMessage());
+//            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+//        }
+//        return response;
+//    }
+//    
+//    
+//    @RequestMapping(value = "/cm/saveOrUpdateAssetStatusQueryScreen", method = RequestMethod.PUT)
+//    public AssetStatusResponseDTO saveOrUpdateAssetStatusQueryScreen(@RequestBody AssetStatusRequestDTO request) {
+//        AssetStatusResponseDTO response = null;
+//        try {
+//            response = commonCodeMaintService.saveOrUpdateAssetStatusQueryScreen(request);
+//        } catch (Exception e) {
+//            logger.error(e.getMessage(), e);
+//            response = new AssetStatusResponseDTO();
+//            response.setMessage(e.getMessage());
+//            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+//        }
+//        return response;
+//    }
 }

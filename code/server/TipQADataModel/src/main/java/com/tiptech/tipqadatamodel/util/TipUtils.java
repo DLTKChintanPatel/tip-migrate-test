@@ -1,4 +1,3 @@
-// LINT_TAG 51084FB0EDF9980C31544F45AEC285699E85B966A29799D18B838F40E9F4AA4E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,7 +6,6 @@
 package com.tiptech.tipqadatamodel.util;
 
 import java.io.File;
-import java.math.BigDecimal;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
@@ -63,26 +61,6 @@ public final class TipUtils {
             hexString.append(hex);
         }
         return hexString.toString();
-    }
-    
-    public static boolean bigDecimalEqual(BigDecimal one, BigDecimal two) {
-        if ( one == null && two == null ) {
-            return true;
-        }
-        if ( one == null || two == null ) {
-            return false;
-        }
-        return one.compareTo(two) == 0;
-    }
-    
-    public static boolean longEqual(Long one, Long two) {
-        if ( one == null && two == null ) {
-            return true;
-        }
-        if ( one == null || two == null ) {
-            return false;
-        }
-        return one.longValue() == two.longValue();
     }
 
 }

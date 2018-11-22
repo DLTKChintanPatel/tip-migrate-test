@@ -25,7 +25,7 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController(value = "ApprovalGroupController")
 public class ApprovalGroupController {
 
-    final static Logger logger = LogManager.getLogger(NonconformanceListController.class);
+    final static Logger logger = LogManager.getLogger(ApprovalGroupController.class);
 
     @Autowired
     private ApprovalGroupService approvalGroupService;

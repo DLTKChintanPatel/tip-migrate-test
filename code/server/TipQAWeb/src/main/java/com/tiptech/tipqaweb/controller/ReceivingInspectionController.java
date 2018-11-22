@@ -1,4 +1,4 @@
-// LINT_TAG B2DA6A237B798E5A7CA01AF53CBC9EF69A758A3091A7C4E07BD93DC8BC35FB0C
+// LINT_TAG C0B10782999A34A79E0C15E2C218DF7BF3E38D6AC88BC4B8CFCD03743C4D5E6A
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
@@ -20,17 +20,17 @@ import org.springframework.beans.factory.annotation.Autowired;
 
 @RestController(value = "ReceivingInspectionController")
 public class ReceivingInspectionController {
-
+    
     final static Logger logger = LogManager.getLogger(ReceivingInspectionController.class);
-
+    
     @Autowired
     private ReceivingInspectionService receivingInspectionService;
-
+    
     @RequestMapping(value = "ri/queryRIList", method = RequestMethod.PUT)
     public RIListResponseDTO queryRiList(@RequestBody QueryRequestDTO req) {
         RIListResponseDTO response = null;
         try {
-            if(true || (req != null && req.validate())) {
+            if (true || (req != null && req.validate())) {
                 response = receivingInspectionService.queryRiList(req);
             }
         } catch (Throwable e) {
@@ -40,12 +40,12 @@ public class ReceivingInspectionController {
         }
         return response;
     }
-
+    
     @RequestMapping(value = "ri/getRiIdentRecord", method = RequestMethod.PUT)
     public RIIdentificationRecordDTO getRiIdentificationRecord(@RequestBody RIIdentificationRequestDTO req) {
         RIIdentificationRecordDTO response = null;
         try {
-            if(true || (req != null && req.validate())) {
+            if (true || (req != null && req.validate())) {
                 response = receivingInspectionService.getRiIdentificationRecord(req);
             }
         } catch (Throwable e) {
@@ -55,27 +55,27 @@ public class ReceivingInspectionController {
         }
         return response;
     }
-
+    
     @RequestMapping(value = "ri/getRiCriteriaList", method = RequestMethod.PUT)
     public RICriteriaListResponseDTO getRiCriteriaList(@RequestBody RICriteriaRequestDTO req) { // QueryRequestDTO should be replaced with original request dto !!!!
         RICriteriaListResponseDTO response = null;
         try {
-            if(true || (req != null && req.validate())) {
+            if (true || (req != null && req.validate())) {
                 response = receivingInspectionService.getRiCriteriaList(req);
             }
-        } catch (Throwable e) {
+        } catch (Exception e) {
             response = new RICriteriaListResponseDTO();
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
         }
         return response;
     }
-
+    
     @RequestMapping(value = "/Ri/getRiTraceableResult", method = RequestMethod.PUT)
     public RITraceableResultsResponseDTO getRiTraceableResult(@RequestBody QueryRequestDTO req) { // QueryRequestDTO should be replaced with original request dto !!!!
         RITraceableResultsResponseDTO response = null;
         try {
-            if(true || (req != null && req.validate())) {
+            if (true || (req != null && req.validate())) {
                 response = null;
             }
         } catch (Exception e) {
@@ -85,12 +85,12 @@ public class ReceivingInspectionController {
         }
         return response;
     }
-
+    
     @RequestMapping(value = "/Ri/getRiNonTraceableResult", method = RequestMethod.PUT)
     public RINonTraceableResultsResponseDTO getRiNonTraceableResult(@RequestBody QueryRequestDTO req) { // QueryRequestDTO should be replaced with original request dto !!!!
         RINonTraceableResultsResponseDTO response = null;
         try {
-            if(true || (req != null && req.validate())) {
+            if (true || (req != null && req.validate())) {
                 response = null;
             }
         } catch (Exception e) {
@@ -100,12 +100,12 @@ public class ReceivingInspectionController {
         }
         return response;
     }
-
+    
     @RequestMapping(value = "ri/updateRiIdentRecord", method = RequestMethod.PUT)
     public RIIdentificationRecordDTO updateRiIdentificationRecord(@RequestBody RIIdentificationRecordDTO req) {
         RIIdentificationRecordDTO response = null;
         try {
-            if(req != null) {
+            if (req != null) {
                 response = receivingInspectionService.updateRiIdentificationRecord(req);
             }
         } catch (Throwable e) {
@@ -115,5 +115,5 @@ public class ReceivingInspectionController {
         }
         return response;
     }
-
+    
 }

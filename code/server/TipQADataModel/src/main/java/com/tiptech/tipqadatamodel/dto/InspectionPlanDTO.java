@@ -1,4 +1,4 @@
-// LINT_TAG 1063B87ABA2CBD72AF90A0B077E70CAFA82AFCE1A18836085FC701E042BF7A36
+// LINT_TAG ACAF26261D8530CB9AAB8228BE46057FB35C2CD95175E24DBE9DF9B10FE5EE0A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,7 +7,6 @@
 package com.tiptech.tipqadatamodel.dto;
 
 //import com.tiptech.tipqadatamodel.util.TipUtils;
-import com.tiptech.tipqadatamodel.util.TipUtils;
 import java.math.BigDecimal;
 import java.util.Date;
 import java.util.Objects;
@@ -54,8 +53,6 @@ public class InspectionPlanDTO extends BaseDTO {
     private String units2;
     private Long minDecimalPrecision;
     private String measurementType;
-    private Long percentQty;
-    private Long numberRowsPerPiece;
     
 
     public InspectionPlanDTO(Object[] item) {
@@ -118,12 +115,7 @@ public class InspectionPlanDTO extends BaseDTO {
             this.minDecimalPrecision = ((Number)item[32]).longValue();
         }
         this.measurementType = (String)item[33];
-        if (!isNull(item[34])) {
-            this.percentQty = ((Number)item[34]).longValue();
-        }
-        if (!isNull(item[35])) {
-            this.numberRowsPerPiece = ((Number)item[35]).longValue();
-        }
+        
     }
 
     public String getCritCode() {
@@ -405,23 +397,8 @@ public class InspectionPlanDTO extends BaseDTO {
     public void setMeasurementType(String measurementType) {
         this.measurementType = measurementType;
     }
-
-    public Long getPercentQty() {
-        return percentQty;
-    }
-
-    public void setPercentQty(Long percentQty) {
-        this.percentQty = percentQty;
-    }
     
-    public Long getNumberRowsPerPiece() {
-        return numberRowsPerPiece;
-    }
 
-    public void setNumberRowsPerPiece(Long numberRowsPerPiece) {
-        this.numberRowsPerPiece = numberRowsPerPiece;
-    }  
-    
     @Override
     public int hashCode() {
         int hash = 7;
@@ -459,8 +436,6 @@ public class InspectionPlanDTO extends BaseDTO {
         hash = 59 * hash + Objects.hashCode(this.getUnits2());
         hash = 59 * hash + (int)(this.getAttachmentGrpViewable() ^ (this.getMinDecimalPrecision() >>> 32));
         hash = 59 * hash + Objects.hashCode(this.getMeasurementType());
-        hash = 59 * hash + (int)(this.getPercentQty() ^ (this.getPercentQty() >>> 32));
-        hash = 59 * hash + (int)(this.getNumberRowsPerPiece() ^ (this.getNumberRowsPerPiece() >>> 32));
         return hash;
     }
     
@@ -599,30 +574,25 @@ public class InspectionPlanDTO extends BaseDTO {
         } else if (o.getCritSn() != null) {
             return false;
         }
-        if (!TipUtils.bigDecimalEqual(this.getSpecMin(), o.getSpecMin())) {
-            return false;
-        }
-        if (!TipUtils.bigDecimalEqual(this.getTarget(), o.getTarget())) {
-            return false;
-        }
-        if (!TipUtils.bigDecimalEqual(this.getSpecMax(), o.getSpecMax())) {
-            return false;
-        }
+//        if (!TipUtils.bigDecimalEqual(this.getSpecMin(), o.getSpecMin())) {
+//            return false;
+//        }
+//        if (!TipUtils.bigDecimalEqual(this.getTarget(), o.getTarget())) {
+//            return false;
+//        }
+//        if (!TipUtils.bigDecimalEqual(this.getSpecMax(), o.getSpecMax())) {
+//            return false;
+//        }
         if (!StringUtils.equals(o.getUnits2(), this.getUnits2())) {
             return false;
         }
-        if (!TipUtils.longEqual(this.getMinDecimalPrecision(), o.getMinDecimalPrecision())) {
-            return false;
-        }
+//        if (!TipUtils.longEqual(this.getMinDecimalPrecision(), o.getMinDecimalPrecision())) {
+//            return false;
+//        }
         if (!StringUtils.equals(o.getMeasurementType(), this.getMeasurementType())) {
             return false;
         }
-        if (!TipUtils.longEqual(this.getPercentQty(), o.getPercentQty())) {
-            return false;
-        }
-        if (!TipUtils.longEqual(this.getNumberRowsPerPiece(), o.getNumberRowsPerPiece())) {
-            return false;
-        }
+        
         return true;
     }
 

@@ -1,4 +1,4 @@
-// LINT_TAG BE1C28A654EF46FF056D4D7C9DA39F1E6DC6E88372703318F26F83F92ED84D2C
+// LINT_TAG 31D348E856C19E90279D636DA3EA667E3026637ED65BB3CD2F1DA188EF02C470
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,6 +6,7 @@
  */
 package com.tiptech.tipqaservices.dto;
 
+import com.tiptech.tipqadatamodel.domain.CaType;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 
 /**
@@ -14,14 +15,14 @@ import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
  */
 public class CaTypeUpdateSaveRequestDTO extends BaseRequestDTO {
 
-    private CaTypeDTO caTypeRecord;
+    private CaType caTypeRecord;
     private boolean isNew;
 
-    public CaTypeDTO getCaTypeRecord() {
+    public CaType getCaTypeRecord() {
         return caTypeRecord;
     }
 
-    public void setCaTypeRecord(CaTypeDTO caTypeRecord) {
+    public void setCaTypeRecord(CaType caTypeRecord) {
         this.caTypeRecord = caTypeRecord;
     }
 
