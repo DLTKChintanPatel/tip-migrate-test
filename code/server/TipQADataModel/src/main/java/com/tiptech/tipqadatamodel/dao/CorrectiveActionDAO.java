@@ -1,4 +1,4 @@
-// LINT_TAG 586E9CDAC486B48DD46BAE73281DB19F23DF73A8DB59E7C6F8B8C47463BD817
+// LINT_TAG 352D6754CCEFE7B53372A81C6CF32C8304C201CF9FD81FB3F65641C755760969
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1211,15 +1211,15 @@ public class CorrectiveActionDAO extends BaseDAO {
         /** Build Predicate List Ends */
         criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
         criteria.orderBy(builder.asc(root.get("caRptTypeOrder")));
-        CaProcessReport record = session.createQuery(criteria).getSingleResult();
-
-        if (!isNull(record)) {
+        List<CaProcessReport> recordList = session.createQuery(criteria).getResultList();
+        
+        if(isNull(recordList) || recordList.isEmpty()) {
+            return null;
+        } else {
             CaProcessReportFullDTO dto = new CaProcessReportFullDTO();
-            copyProperties(record, dto);
+            copyProperties(recordList.get(0), dto);
             return dto;
         }
-
-        return null;
     }
     
     public void updateSaveCaProcessReportRecord(CaProcessReport caType, boolean isNew) {
@@ -1291,15 +1291,15 @@ public class CorrectiveActionDAO extends BaseDAO {
         predicates.add(builder.in(root.get("businessUnit")).value(businessUnitList));
         /** Build Predicate List Ends */
         criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
-        CaLetter record = session.createQuery(criteria).getSingleResult();
+        List<CaLetter> recordList = session.createQuery(criteria).getResultList();
 
-        if (!isNull(record)) {
+        if(isNull(recordList) || recordList.isEmpty()) {
+            return null;
+        } else {
             CaLetterDTO dto = new CaLetterDTO();
-            copyProperties(record, dto);
+            copyProperties(recordList.get(0), dto);
             return dto;
         }
-
-        return null;
     }
     
     public void updateSaveCaLetterRecord(CaLetter caType, boolean isNew) {

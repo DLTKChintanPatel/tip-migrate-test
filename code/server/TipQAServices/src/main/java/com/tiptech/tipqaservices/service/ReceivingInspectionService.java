@@ -1,4 +1,4 @@
-// LINT_TAG 19C85B6B83F2649D87447E9DB6D4AF43248A4224F829ED5DFD423FC36F61570
+// LINT_TAG A4BF8A47E80C15BF2D924656B8DA1CB3A14AAE42CBB52E419A39B1EA10674514
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -222,12 +222,15 @@ public class ReceivingInspectionService {
         if(sampSize < 1) {
             sampSize = 1;
         }
+        Date now = dateUtils.getCurrentDBDate();
         switch(dto.getPreloadQtyType()) {
             case "1":
                 nr = buildNumResult(riResult.getRisn(), riResult.getBusinessUnit(), null,
                         riResult.getCritCode(), riResult.getCritSn(), riResult.getCritType(),
                         dto.getMeasurementType(), null);
                 if(session != null) {
+                    nr.setDateModified(now);
+                    nr.setWhoModified(userInfo.getLoginId());
                     receivingDAO.saveRiNumResult(session, nr);
                 }
                 numList.add(nr);
@@ -240,6 +243,8 @@ public class ReceivingInspectionService {
                             riResult.getCritCode(), riResult.getCritSn(), riResult.getCritType(),
                             dto.getMeasurementType(), getTransactSerial(transactList, i));
                     if(session != null) {
+                        nr.setDateModified(now);
+                        nr.setWhoModified(userInfo.getLoginId());
                         receivingDAO.saveRiNumResult(session, nr);
                     }
                     numList.add(nr);
@@ -262,6 +267,8 @@ public class ReceivingInspectionService {
                                 riResult.getCritCode(), riResult.getCritSn(), riResult.getCritType(),
                                 dto.getMeasurementType(), serial);
                         if(session != null) {
+                            nr.setDateModified(now);
+                            nr.setWhoModified(userInfo.getLoginId());
                             receivingDAO.saveRiNumResult(session, nr);
                         }
                         numList.add(nr);
@@ -1144,6 +1151,52 @@ public class ReceivingInspectionService {
         RiSetup riSetup = riSetupDAO.getSiConfig(businessUnit);
 
         RiRecord riRecord = receivingDAO.getRiRecord(businessUnit, req.getRisn(), null);
+        
+        if(req.isPreview()) {
+            // update with preview values
+            if(StringUtils.isNotEmpty(req.getIitype())) {
+                riRecord.setIitype(req.getIitype());
+            }
+            if(StringUtils.isNotEmpty(req.getPartNumber())) {
+                riRecord.setPartNumber(req.getPartNumber());
+            }
+            if(StringUtils.isNotEmpty(req.getPartRevision())) {
+                riRecord.setPartRevision(req.getPartRevision());
+            }
+            if(StringUtils.isNotEmpty(req.getPartGroup())) {
+                riRecord.setPartGroup(req.getPartGroup());
+            }
+            if(StringUtils.isNotEmpty(req.getPoNumber())) {
+                riRecord.setPoNumber(req.getPoNumber());
+            }
+            if(req.getLineNumber() != null) {
+                riRecord.setLineNumber(req.getLineNumber());
+            }
+            if(StringUtils.isNotEmpty(req.getCommRefNum())) {
+                riRecord.setCommRefNum(req.getCommRefNum());
+            }
+            if(StringUtils.isNotEmpty(req.getSupplier())) {
+                riRecord.setSupplier(req.getSupplier());
+            }
+            if(StringUtils.isNotEmpty(req.getSiteCode())) {
+                riRecord.setSiteCode(req.getSiteCode());
+            }
+            if(StringUtils.isNotEmpty(req.getManufacturer())) {
+                riRecord.setManufacturer(req.getManufacturer());
+            }
+            if(StringUtils.isNotEmpty(req.getPartFamily())) {
+                riRecord.setPartFamily(req.getPartFamily());
+            }
+            if(req.getLotQty() != null) {
+                riRecord.setLotQty(req.getLotQty());
+            }
+            if(StringUtils.isNotEmpty(req.getCustomerNumber())) {
+                riRecord.setCustomerNumber(req.getCustomerNumber());
+            }
+            if(StringUtils.isNotEmpty(req.getWarehouse())) {
+                riRecord.setWarehouse(req.getWarehouse());
+            }
+        }
 
         if(req.isInitialize()) {
             //validate the values passed in
@@ -1197,8 +1250,6 @@ public class ReceivingInspectionService {
             try(Session session = sessionFactory.openSession()) {
                 tx = session.beginTransaction();
                 tx.setTimeout(1000);
-
-                riRecordDAO.UpdateSIRecord(session, riRecord);
 
                 for(RiTransact rt : req.getSerialList()) {
                     if(StringUtils.isEmpty(rt.getReceiverNum())) {
@@ -1267,7 +1318,7 @@ public class ReceivingInspectionService {
             List<PartGroupClauseCodeRelationDTO> pgrpClauses = null;
 
             if(req.isInitialize()) {
-                receivingDAO.getPoLineClauseCodes(buList, riRecord.getPoNumber(), riRecord.getLineNumber(), riRecord.getReleaseNum());
+                poClauses = receivingDAO.getPoLineClauseCodes(buList, riRecord.getPoNumber(), riRecord.getLineNumber(), riRecord.getReleaseNum());
                 if(StringUtils.isNotEmpty(riRecord.getPartGroup())) {
                     pgrpClauses = gPartGroupDAO.listPartGroupClauseCodeRelations(riRecord.getPartGroup(), buList);
                 }
@@ -1290,90 +1341,93 @@ public class ReceivingInspectionService {
             }
             //
             long ordCnt = 0;
-
-            for(InspectionPlanDTO dto : res) {
-                RiResult riResult = new RiResult();
-                PropertyHelper.copyProperties(dto, riResult);
-                ordCnt++;
-                riResult.setCritCodeOrder(ordCnt);
-                riResult.setBusinessUnit(riRecord.getBusinessUnit());
-                riResult.setRisn(riRecord.getRisn());
-
-                String planCode = dto.getPlanCode();
-
-                String currentLevel = this.getCurrentLevel(planCode, businessUnit, riMaster, riSetup);
-
-                String inspectLevel = this.getInspectionLevel(planCode, currentLevel, businessUnit, dto);
-                riResult.setInspectionLevel(inspectLevel);
-
-                BigDecimal aql = this.getAql(planCode, currentLevel, businessUnit, dto);
-                riResult.setAql(aql);
-
-                BigDecimal sampleSize = this.getSampleSize(planCode, currentLevel, inspectLevel, aql, businessUnit, dto, riRecord.getLotQty());
-                riResult.setSampleSize(sampleSize);
-
-                BigDecimal rejectQty = this.getRejectQty(planCode, currentLevel, inspectLevel, aql, businessUnit, dto, riRecord.getLotQty());
-                riResult.setRejectQty(rejectQty);
-
-                List<RiNumResult> numList = new ArrayList<>();
-
-                if(req.isInitialize()) {
-                    Transaction tx = null;
-                    try(Session session = sessionFactory.openSession()) {
-
-                        tx = session.beginTransaction();
-                        tx.setTimeout(1000);
-
-                        receivingDAO.saveRiResult(session, riResult);
-
-                        getNumResults(session, numList, riResult, dto, transactList);
-
-                        tx.commit();
-                    } catch (Throwable e) {
-                        if(tx != null) {
-                            tx.rollback();
-                        }
-                        throw (e);
-                    }
-                } else {
-                    getNumResults(null, numList, riResult, dto, transactList);
-                }
-
-                for(RiNumResult numRes : numList) {
-                    RICriteriaRecordDTO critRec = new RICriteriaRecordDTO();
-                    PropertyHelper.copyProperties(riResult, critRec);
-
-                    critRec.setSerialNum(numRes.getSerialNum());
-                    critRec.setPiece(numRes.getPiece());
-                    critRec.setMeasure(numRes.getMeasure());
-                    critRec.setSpecMin(dto.getSpecMin());
-                    critRec.setTarget(dto.getTarget());
-                    critRec.setSpecMax(dto.getSpecMax());
-                    critRec.setUnits2(dto.getUnits2());
-                    critRec.setMinDecimalPrecision(dto.getMinDecimalPrecision());
-                    critRec.setMeasurementType(numRes.getMeasurementType());
-                    critRec.setActionCode(numRes.getActionCode());
-                    critRec.setFindingCode(numRes.getFindingCode());
-                    critRec.setRiNumResultPk(numRes.getRiNumResultPk());
-
-                    recList.add(critRec);
-                }
-
-            }
-            // TODO Clauses
+            
+            Session session = null;
             if(req.isInitialize()) {
-                Transaction tx = null;
-                try(Session session = sessionFactory.openSession()) {
-
+                session = sessionFactory.openSession();
+            }
+            
+            Date now = dateUtils.getCurrentDBDate();
+            
+            Transaction tx = null;
+            try {
+                if(req.isInitialize()) {
                     tx = session.beginTransaction();
                     tx.setTimeout(1000);
+                    
+                    long recRev = riRecord.getRevision();
+                    recRev++;
+                    riRecord.setRevision(recRev);
+                    riRecord.setStartedBy(userInfo.getLoginId());
+                    riRecord.setDateInsp(now);
+                    riRecord.setDateModified(now);
+                    riRecord.setWhoModified(userInfo.getLoginId());
+                    riRecord.setInspStatus("S");
+                    riRecord.setInspBy(userInfo.getLoginId());
+                    riRecordDAO.UpdateSIRecord(session, riRecord);
+                }
 
-                    for(PoLineClauseCodeRelationDTO poDto : poClauses) {
-                        if(clauses.contains(poDto.getClauseCode())) {
-                            continue;
+                for(InspectionPlanDTO dto : res) {
+                    RiResult riResult = new RiResult();
+                    PropertyHelper.copyProperties(dto, riResult);
+                    ordCnt++;
+                    riResult.setCritCodeOrder(ordCnt);
+                    riResult.setBusinessUnit(riRecord.getBusinessUnit());
+                    riResult.setRisn(riRecord.getRisn());
+
+                    String planCode = dto.getPlanCode();
+
+                    String currentLevel = this.getCurrentLevel(planCode, businessUnit, riMaster, riSetup);
+
+                    String inspectLevel = this.getInspectionLevel(planCode, currentLevel, businessUnit, dto);
+                    riResult.setInspectionLevel(inspectLevel);
+
+                    BigDecimal aql = this.getAql(planCode, currentLevel, businessUnit, dto);
+                    riResult.setAql(aql);
+
+                    BigDecimal sampleSize = this.getSampleSize(planCode, currentLevel, inspectLevel, aql, businessUnit, dto, riRecord.getLotQty());
+                    riResult.setSampleSize(sampleSize);
+
+                    BigDecimal rejectQty = this.getRejectQty(planCode, currentLevel, inspectLevel, aql, businessUnit, dto, riRecord.getLotQty());
+                    riResult.setRejectQty(rejectQty);
+
+                    List<RiNumResult> numList = new ArrayList<>();
+
+                    if(req.isInitialize()) {
+                        receivingDAO.saveRiResult(session, riResult);
+                    }
+                    getNumResults(session, numList, riResult, dto, transactList);
+                    
+                    for(RiNumResult numRes : numList) {
+                        RICriteriaRecordDTO critRec = new RICriteriaRecordDTO();
+                        PropertyHelper.copyProperties(riResult, critRec);
+
+                        critRec.setSerialNum(numRes.getSerialNum());
+                        critRec.setPiece(numRes.getPiece());
+                        critRec.setMeasure(numRes.getMeasure());
+                        critRec.setSpecMin(dto.getSpecMin());
+                        critRec.setTarget(dto.getTarget());
+                        critRec.setSpecMax(dto.getSpecMax());
+                        critRec.setUnits2(dto.getUnits2());
+                        critRec.setMinDecimalPrecision(dto.getMinDecimalPrecision());
+                        critRec.setMeasurementType(numRes.getMeasurementType());
+                        critRec.setActionCode(numRes.getActionCode());
+                        critRec.setFindingCode(numRes.getFindingCode());
+                        critRec.setRiNumResultPk(numRes.getRiNumResultPk());
+
+                        recList.add(critRec);
+                    }
+                }
+                // Copy Clauses
+                if(req.isInitialize()) {
+                    if (poClauses != null) {
+                        for(PoLineClauseCodeRelationDTO poDto : poClauses) {
+                            if(clauses.contains(poDto.getClauseCode())) {
+                                continue;
+                            }
+                            copyClause(session, riRecord.getRisn(), businessUnit, poDto.getClauseCode(), poDto.getClauseMtsn(), poDto.getOrigBusinessUnit(), poDto.getAttachmentGrp());
+                            clauses.add(poDto.getClauseCode());
                         }
-                        copyClause(session, riRecord.getRisn(), businessUnit, poDto.getClauseCode(), poDto.getClauseMtsn(), poDto.getOrigBusinessUnit(), poDto.getAttachmentGrp());
-                        clauses.add(poDto.getClauseCode());
                     }
                     if(pgrpClauses != null) {
                         for(PartGroupClauseCodeRelationDTO pgDto : pgrpClauses) {
@@ -1384,13 +1438,17 @@ public class ReceivingInspectionService {
                             clauses.add(pgDto.getClauseCode());
                         }
                     }
-
-                    tx.commit();
-                } catch (Throwable e) {
-                    if(tx != null) {
-                        tx.rollback();
-                    }
-                    throw (e);
+                }
+                
+                tx.commit();
+            } catch (Throwable e) {
+                if(tx != null) {
+                    tx.rollback();
+                }
+                throw (e);
+            } finally {
+                if (session != null) {
+                    session.close();
                 }
             }
 

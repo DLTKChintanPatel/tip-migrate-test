@@ -1,4 +1,4 @@
-// LINT_TAG 221741C290304816B4BA550D586D806D3B4AFD3769A4D6F2E1D9386498A194D0
+// LINT_TAG 628B45F4E267E082637D9F368BEB6C77A0B0718A76672A3DDDB6C5E4ECFAB166
 package com.tiptech.tipqadatamodel.dto;
 
 import java.math.BigDecimal;
@@ -26,6 +26,8 @@ public class RICriteriaRecordDTO {
     private long attachmentGrp;
     private long attachmentGrpTemplate;
     private long attachmentGrpViewable;
+    private long resultMtsn;
+    private String resultText;
     private long riResultPk;
 
     //TODO: Following properties are taken from RI_RESULT table, need to verify if thats correct or not
@@ -58,6 +60,7 @@ public class RICriteriaRecordDTO {
     private String actionCode;
     private String findingCode;
     private Long riNumResultPk;
+    private String numResultCritType;
 
     public RICriteriaRecordDTO() {
     }
@@ -428,6 +431,30 @@ public class RICriteriaRecordDTO {
 
     public void setNcStatus(String ncStatus) {
         this.ncStatus = ncStatus;
+    }
+
+    public String getNumResultCritType() {
+        return numResultCritType;
+    }
+
+    public void setNumResultCritType(String numResultCritType) {
+        this.numResultCritType = numResultCritType;
+    }
+
+    public long getResultMtsn() {
+        return resultMtsn;
+    }
+
+    public void setResultMtsn(long resultMtsn) {
+        this.resultMtsn = resultMtsn;
+    }
+
+    public String getResultText() {
+        return resultText;
+    }
+
+    public void setResultText(String resultText) {
+        this.resultText = resultText;
     }
 
 }
