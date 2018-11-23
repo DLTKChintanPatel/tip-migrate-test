@@ -57,8 +57,8 @@ public class GtCategoryDAO extends BaseDAO {
         }
         cr.add(Restrictions.in("businessUnit", businessUnits));
 
-        if (!StringHelper.isNullorEmpty(req.getRStatus())) {
-            cr.add(Restrictions.eq("RStatus", req.getRStatus()));
+        if (!StringHelper.isNullorEmpty(req.getStatus())) {
+            cr.add(Restrictions.eq("RStatus", req.getStatus()));
         }
         List<GtCategory> list = cr.list();
         logger.info("response:"+list.size()+"--"+list);

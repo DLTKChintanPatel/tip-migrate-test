@@ -1477,8 +1477,9 @@ public class CommonCodeMaintService {
             response.setMessage("DUPLICATE_CATEGORY_CODE");
         } else {
             if (req.isIsNew()) {
-                gtCategory = new GtCategory(0, req.getCategory(), req.getCategoryDesc(),
-                        req.getBusinessUnit(), req.getRStatus());
+                System.out.println(""+req);                
+                gtCategory = new GtCategory(0, req.getCategory().trim(), req.getCategoryDesc().trim(),
+                       req.getStatus().trim(), req.getBusinessUnit().trim());
                 gtCategoryDAO.saveOrUpdateAssetCategory(gtCategory, req.isIsNew());
             } else {
                 gtCategory.setCategoryDesc(req.getCategoryDesc());
